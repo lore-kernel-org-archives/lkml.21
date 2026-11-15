@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290231;
-	b=ZhWQNUDFLJH3bGzQArbtFDRRveqIB7nZ1HR15MbwB8xECsUB/hsWvge9X6y86f7nP2qh
-	 DCyPO5Nory5kzTd8k83CKRQ6pit/WYqlfa5PGS6R0SgjuxSMjMBwOKHdcL1cZ6BZEbopp
-	 vU7qmcNPJvY1zdE0mYdWMGVvXo8Q13J2S/fCOkK8PgohEwNJiPqcqeRzxdlMveHn4OOpU
-	 iAsE+k2c/VbALSI/4yg5gr/jcBYvZrW/pjDs9nGs9zC2gFjS3SGS4F7rtBhL9bA0IAdy6
-	 Cw+tpykb3xbikPOVkmfQiVBq7UmzH9j0iMBWJX5cLDw4hV+yWctXAsZGknkEhM6e0rQ==
+	t=1796290297;
+	b=tx9BOzc/N0MaWV04R3+EQ/K1Ls83Xl5yluHSZuB0UzXsWURdjFqWPvPwskRudZ21eGpt
+	 Oz1YrpqGK4yDmQ8GwNwlhDe6j1xV5Xb535+65GkOum2g5nxvWvp3B9+O6HRp+et6d03xB
+	 6po0Bd9rviXDuJxB95kHsVMjuOqrVuEWhgt9XsPkBc1pvN/+kVxt/uuYlU2O41/HiEgGR
+	 7cXbbj12u5H8qsRtUJ2u5ZfLS/12b1Vqjl+QZXbjBUSHNeMlhhkAOh6Rwi60CUCeDiZ9Q
+	 CMsWMXqgs0clBkIkS2INBw0e49T8b69ClvJNh1FrkQ1ozJEN9Pgs6BbLgEX6FE21E8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290231;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=jw9q5dFLY03hpPaGvaFbIpbQVXZdtMYVcciR+TGVdaQ=;
-	b=SOO6Wtao11FwL98jjDZdlcx9ALiasnMi344zsAXvdQ07Am76inyOjj3puydyBjBMWvCv
-	 Oj7t7ReWM/K3D2i8pDuzC3AMFm6gO1WfCi0S9tF3GGAPvgXtzAabLqqdm+6BeqB+p8kQM
-	 TKiUSL/58wuN5f6V8fymwRWRDOPRCvaTV8rkxSu+exKjqS+jZouQRxvhHXjImW3DxWp1e
-	 IPDnj4nSFcVJOSLN3+iqYdnsY6Q+2ZedvtuOWrAsLkTnVXCbTQOQie7FE5hJe8f75S+Ib
-	 7eDw0A9HPEd68Z43cziDWF+m+ULUqjMj6Xi7whEPOWYXwRbXW+1NGvUSNvOfyXlj8vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290297;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=GhB6d05jb9YVje0E36YXWhSHFl1UHanmiykJJSnEzQ0=;
+	b=by0BydjW1x1Ru/qQCg2Htf1oqAAZlwZL4aXrEOb9BmSOB+YrSUkov0uBaK9JCexNUfsw
+	 E1mOgV8CqD+Jru0oVeFE9MvxjUu7d2zbed6mmV+0FancA8qpubYiLst/7TmPjNJmQmqQN
+	 fwvvZcSHDfYOieRGyJ1yUEJChnbx/C927jDzJsUK8+z8Q1Wqc94bF7/d/MvNAKwTzn3Vp
+	 mo8qKoXx+MsvVNMiY3G1ZiAi+SfxyYf6pPOMJkmHOqDqZaXiPqDk2Dgmdj+UCgmoKGTNV
+	 09IiTjca1uj/NIvxCoFA6DePYiDyYcceKtz2nzfNb2ooolaGaP6Pff7xRoVTFOUNrbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CHjEM1dh;
-	arc=none smtp.remote-ip=91.218.175.135
-Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HeCjHgp/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 409F6606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:30:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 409F6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A149E606A322;
+	Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CHjEM1dh
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=e9qB7n18W40E2+IJ4moAQbZTOfYAPTijUfGmryShYDE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290229; v=1; x=1796895029;
- b=CHjEM1dhCCagAFAiMYczjHsVKtlXtk3Abf1XaiYsDfKuX1QR2q2psJtEqgiPqIjlPlpO/lNc
- lFq4VDBkGWQTcOxDQx5sD6IScuYhPJ4FGr1VmjrF8J7IJaajhyu+0rTZmsFZtTQn53oaNFZYfgy
- qCIojMqBqK0BC+n04tYwNE+8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5b15bc5b97ad0ff5;
-	Thu, 03 Dec 2026 09:30:26 +0000
-X-Mizu-Trace-ID: 5b15bc5b97ad0ff5
-X-Migadu-Flow: FLOW_OUT
-From: Peng Fan <peng.fan@linux.dev>
-Date: Thu, 03 Dec 2026 17:29:20 +0800
-Subject: [PATCH v2 8/8] irqchip/imx-intmux: Factor out
- imx_intmux_teardown_channel()
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeCjHgp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384311F000C1;
+	Thu,  3 Dec 2026 09:31:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290297;
+	bh=GhB6d05jb9YVje0E36YXWhSHFl1UHanmiykJJSnEzQ0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=HeCjHgp/jBRjd2zNW9OVY6MLn3jjRAYC44RX5clkX2qpBBLT4kP/8e9x9TFn+I/eV
+	 0cY/Nybz2UmTlyPUxQWEBj3clVhrZpXtc1ZQIFD72Czv1a9JeXohRubkTS6HoJZ7b3
+	 4qaB1hKHBBtYrAfTCZ8QwY637hDS3zjWvrfn4/6ldtJlpPZsKWeXY6OxRpmPXE6Y8t
+	 ufxqmaVWDvfWFQChAddYnLIBGABtjvu3uywGMY7enwdVDkVFuFpHpy5XXz4FSOWG0T
+	 H0ble/KPKDsV+iu68rUhZhwPqSCwfH6XEL6s2ujc+5M4LlLdQuorzkofyu5AV5jpuk
+	 ak5o11QJuGzpQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id B340C35707E2;
+	Thu, 03 Dec 2026 09:31:33 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: lgirdwood@gmail.com, raoxu <raoxu@uniontech.com>
+Cc: jonas.andreasson@axis.com, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <132236D9B1D977C5+20261109091705.3768527-1-raoxu@uniontech.com>
+References: <132236D9B1D977C5+20261109091705.3768527-1-raoxu@uniontech.com>
+Subject: Re: [PATCH] regulator: tps6287x: Supply range data during
+ registration
+Message-Id: <179476461016.140154.10192189944625498820.b4-ty@b4>
+Date: Sun, 15 Nov 2026 17:43:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,106 +65,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-imx-intmux-v2-8-a6db1eed3b5f@nxp.com>
-References: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
-In-Reply-To: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
-To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
- Marc Zyngier <maz@kernel.org>
-Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
-X-Mailer: b4 0.14.3
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1135; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=A6tIoS/oKXmp1Uv6WO0PrUEWQahTG8ypMD2ou9hVbvs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFzV5L/J3xRapjzU7pHR3KE7bUOnu7iPOrTnW+ITdl2
+ q76/rfrOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR4xYM/x3s1l9Pynrqcftc
+ t69exq+z/npsovfyv2wXlFstp8KSlc/I8Jln75mrbab979Nf5F1cKs860e0Ll/RtBYkzd07cu3j
+ yKzsA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-From: Peng Fan <peng.fan@nxp.com>
+On Mon, 09 Nov 2026 17:17:05 +0800, raoxu wrote:
+> regulator: tps6287x: Supply range data during registration
 
-The per-channel teardown sequence (detach the chained handler, dispose
-all child IRQ mappings, dispose the parent mapping) is open-coded in
-both the probe error path and imx_intmux_remove(). Factor it out into
-imx_intmux_teardown_channel() so the two paths cannot diverge.
+Applied to
 
-The helper takes the driver data directly: probe only calls
-platform_set_drvdata() after the channel loop, so re-fetching it via
-platform_get_drvdata() would dereference NULL on the error path.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-No functional change.
+Thanks!
 
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
----
- drivers/irqchip/irq-imx-intmux.c | 44 ++++++++++++++++------------------------
- 1 file changed, 18 insertions(+), 26 deletions(-)
+[1/1] regulator: tps6287x: Supply range data during registration
+      https://git.kernel.org/broonie/regulator/c/0ea68eed40d3
 
-diff --git a/drivers/irqchip/irq-imx-intmux.c b/drivers/irqchip/irq-imx-intmux.c
-index eeba45f312be..cce21ac8c21d 100644
---- a/drivers/irqchip/irq-imx-intmux.c
-+++ b/drivers/irqchip/irq-imx-intmux.c
-@@ -200,6 +200,21 @@ static void imx_intmux_irq_handler(struct irq_desc *desc)
- 		generic_handle_domain_irq(irqchip_data->domain, pos);
- }
- 
-+static void imx_intmux_teardown_channel(struct intmux_data *data, int i)
-+{
-+	/*
-+	 * Mask the parent interrupt and wait for a handler that is already
-+	 * running to finish before its handler data, chip and mappings are
-+	 * torn down. irq_dispose_mapping() installs no_irq_chip before its
-+	 * own synchronize_irq(), which loses the GIC active-state check.
-+	 */
-+	disable_irq(data->irqchip_data[i].irq);
-+	irq_set_chained_handler_and_data(data->irqchip_data[i].irq, NULL, NULL);
-+	for (unsigned int hwirq = 0; hwirq < 32; hwirq++)
-+		irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain, hwirq));
-+	irq_dispose_mapping(data->irqchip_data[i].irq);
-+}
-+
- static int imx_intmux_probe(struct platform_device *pdev)
- {
- 	struct device_node *np = pdev->dev.of_node;
-@@ -290,20 +305,8 @@ static int imx_intmux_probe(struct platform_device *pdev)
- 
- 	return 0;
- out:
--	while (i--) {
--		/*
--		 * Mask the parent interrupt and wait for a handler that is
--		 * already running to finish before its data and mappings are
--		 * torn down.
--		 */
--		disable_irq(data->irqchip_data[i].irq);
--		irq_set_chained_handler_and_data(data->irqchip_data[i].irq,
--						 NULL, NULL);
--		for (unsigned int hwirq = 0; hwirq < 32; hwirq++)
--			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
--							     hwirq));
--		irq_dispose_mapping(data->irqchip_data[i].irq);
--	}
-+	while (i--)
-+		imx_intmux_teardown_channel(data, i);
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_put_noidle(&pdev->dev);
- err_disable_clk:
-@@ -324,18 +327,7 @@ static void imx_intmux_remove(struct platform_device *pdev)
- 		/* disable all interrupt sources of this channel */
- 		if (ret >= 0)
- 			writel_relaxed(0, data->regs + CHANIER(i));
--		/*
--		 * Mask the parent interrupt and wait for a handler that is
--		 * already running to finish before its data and mappings are
--		 * torn down.
--		 */
--		disable_irq(data->irqchip_data[i].irq);
--		irq_set_chained_handler_and_data(data->irqchip_data[i].irq,
--						 NULL, NULL);
--		for (unsigned int hwirq = 0; hwirq < 32; hwirq++)
--			irq_dispose_mapping(irq_find_mapping(data->irqchip_data[i].domain,
--							     hwirq));
--		irq_dispose_mapping(data->irqchip_data[i].irq);
-+		imx_intmux_teardown_channel(data, i);
- 	}
- 
- 	pm_runtime_disable(&pdev->dev);
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
--- 
-2.56.0
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
