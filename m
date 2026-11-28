@@ -1,100 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795906713;
-	b=yK+nY1p9NBPtzpJgGT2fR3+82FG31Gt5wGDAb+9Rptd1pCldHJRKLhrWjdrbVW8Gwsoz
-	 jgluBhIZkNnEMjDe3dyOqCWyKbfuDu0bC8do8trC7y/KMTyTX2c9jjOkIqSqF8OXacNfj
-	 ZeAJNx0AG3ie85Wl4AEQsgLo4frUkueD8F513bhRSB7yVD2XVe7lF/1Jq5BXeJ19vWmWg
-	 zJxunhj25e0TUU6zY8FGh/2xNybZ6rCA+GAMiug8R64mAD6iC9nnVVOsPuTOgsp4Nm9fk
-	 7h4pybc4Ky4taYRHzNL2q2vuRsd3nU15pHhEQbeDU4wHFsSldbfEo4qh2ihOicW0/mg==
+	t=1795906790;
+	b=mAihSyU8yq0nwkMleH9QnxD0hBmXQJHy8qiCZxKSj2O+vVHOm0AUaHG+7uhLHfQO5qdf
+	 qovsBrQjULL6tWvS7/7wHovPIVDEaY3Mj5QJvSNpcVUrkxxPWkLs7ocVvU+5yDMUiGRBZ
+	 qg8/E4ta2J8AkQlwR2IS8+jcjB6GsDuRBrcKj8xSSlDOnThuqhD+9MbcYoz1D1AGL3Rmg
+	 Vv0gPIGgTTy2+iKdVh8n5B4tNI/fgCeKkXsrOD0UVj+diE02BP6DiD+Hq2Kr/DzK2BB/4
+	 MyYI7K+Uqz3n1+7Vt6kyqWLnL/37AHG/tzIGJCIp3Fx7Miuv7jchslNG/mucQicZdkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795906713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795906790;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:cc:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=eZ/C0MjLctzDUF6Twskdb3vgozRB4N9gCenz5ZATy2M=;
-	b=jXisfbOpwUZ3yWfxLcFlPgJ9Sp1sAjL83l4Dpb8oemDzKkrrmYz+17K/v0NavsWfHK+j
-	 yViTHVo5y/qCYlhSniQgQPL5RUy3IKfqswwIeSRP88XP0hDJUnDukv7CyOFZJYizKZYJ3
-	 32FqV/nu2tw3fRHEz0XzAZWSp3B7zSHs142agPFigrIuBU9uGTLNtZPyHVl/0Ywm+CXDI
-	 /KDyiX+4QFBDRdUPKyuWYl9/lH/SLyR8wm8JFrDwp6KC3wRrCs0KPTmUBnZDgdN3R/Fmw
-	 rFB/4hPmh22Oo5tqAViC2oLlNxE+ABR89PY3o3q54KO1sP+kr1SXJnkl58UXC7S32QA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=HOFenBOczxZpwyQb2YPLrGrSruYpUJCLaeLC3BvKxkU=;
+	b=4qOIAqJmw+qgqcH3g2rlA31CErAMBa0JYiiB67iCX5mZMlpM4LzZPhnIZmMB3/lsRVJp
+	 qJ0WTNM1d7kmnFyVrDDhQu5MUpvB9NxhTMSWve4pRffOKhSzntMgTOO8EctYbsqngOg9r
+	 Ur9e2Lx89661mRBu+GD0dOKuBPDOgMWa3EmuUnx77QrBP/vPAMKyA1Y8YZFoo0cifs+/n
+	 5nAZVONRqII4OMe1NiV5ybiLyMxy3hKpODqxijXI38jEUfVlfSMzvo/OraHZMVYEi5JJH
+	 ge3TkXC0YOEr7rrAMOeal682qtQ3jpyHRvPZapdnEFugyyk+YFpLsp2+kzHlHkePDUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q0aJ0EJx;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmBVktuf;
+	arc=none smtp.remote-ip=74.125.224.139
+Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F04A606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:58:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F04A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3637D606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3637D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q0aJ0EJx
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so180845ad.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 14:58:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmBVktuf
+Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67da3aca3b8so4684490d50.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 14:59:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795906712; x=1796511512; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eZ/C0MjLctzDUF6Twskdb3vgozRB4N9gCenz5ZATy2M=;
-        b=Q0aJ0EJxqJhk5A2nXW8jSvLH9F7W84EDBn8nCBxHTk0+wufkYEJCIOiWrRxh9hV5ud
-         lyp9R3ReE/htt0SAF2Te/B/Me+dYhkpWAp1ZTwXR8DAHhttlIE1wytZEUV1RwZvTIGU6
-         OEk4b8/6dmTspQHU/fW0juggTVLQvfxc5wi+Pe4S7RSFEaAx4npr+I+9+eAYrW7LxIPg
-         hS0sycajFp+un+l5P/MDoncHgzgQtsc8KiffX6XUuDHXfvsqLU8SIjdjJfMgi99cN/ZJ
-         EZSQdO17Cp2ATgqottP3SVEo9T4opMFWvaNM1vqQ8QsU6bky8aauDDc2ogoXA5xDUkPF
-         0Vnw==
+        d=gmail.com; s=20260707; t=1795906789; x=1796511589; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HOFenBOczxZpwyQb2YPLrGrSruYpUJCLaeLC3BvKxkU=;
+        b=EmBVktufrSdcRcwe0XIJiL7bavNua0d2wmib9KcC/UWuwhWbXxp/5hm/mlNdKLHEPx
+         07h/L5AdidfHX7IEpCFQPpedk+NcP53WbY+xmrG5jAN3koLdHJ92iVfKA085w74MvHeu
+         C/Hc6lmpKbzpq9g8sh0qt8aJaiMESlZFN2LEkJ1S+uTURUFLsL05eavw5JQEwLxiMpC7
+         LkQKr4RWKcq11y2U/+2DiFOqkP4UVMqaytsbH/EPFbphJINcAi4fQgVkPYahzfX/xNrW
+         mee/qk4qw4hdLHQVnrbO0YCxpO3wqaZc2/4RoJwTrOocCAktqKMH0vy/iEBc4LVF0nz0
+         sYgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795906712; x=1796511512;
-        h=content-type:mime-version:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eZ/C0MjLctzDUF6Twskdb3vgozRB4N9gCenz5ZATy2M=;
-        b=nbqk1OxRUdy3SgFtNa4dEsN09EiMeFxPEHavMNcWJ+LX1YXu1H2TPvdNz8Cc294uTD
-         rZK9mPvfcc8ZP6CpLjKhfJZEH53m4VH46nVL//hO0iiGMKVMUu65E18MakX8JG8BkHX4
-         P2RoZI9lIC7LSNolguWVzGFKQbkH2kYh3gtYL6eVnEqYEiaElPbwnfWMc+a29pbhoYus
-         UPo5RXKp9XP0fR5klwh22wjI30U+yI15j9WRCVTwf7R9Oh2LAzzQK+yqR9NtrsP0EoVM
-         1Tj8SRG9WCCSNDwvT5SODcB22CpM1X84To16yg3ZB1l+Vk3rx9GhjB6TV96auhLhEhO8
-         TOEg==
-X-Forwarded-Encrypted: i=1; AL+hErH+XFGKBX93XGxd1fNjgrZaBUn2Dw+IKK2WcAR2ZBYuFnPtmN0lz8t9XNkz/068VhLvIyU16Yeyp09ulQo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9li49X3RAD9BxXwL/W9cZ7ZF9rrDCusqDAui+/SFFNqmcw74nu
-	60nvLukC8ej6pFM+lsO6z0TfKP+ySftXqSinS4PfQzGymt+0GEVq7qQQNmvBjnmeIw==
-X-Gm-Gg: AZFdTZeAtEjw3rp8RsMA3aWhsXFXsrCCbuNJIfWPVXQptxZ98/DsFL1kPzeWaT011pp
-	rfulEMc5c6bo4DSnYLzT9Jmf1fuS3mNaoDRAJq8Q9aEoatI9gogFMx4tOynUXlfepuf2cEYi2bJ
-	2Ezspc6s73oofUQBT5Ylv/YleOOehDPKRZidMKzamoUhoFSdVCR01euh+TjJfvv3RuXpiWprNrE
-	uhFf6FRGC902Nr0m4Pdh55+XiONmPeqx6fRnCIMwWBX/L5xrejbGjh1lewh5D8fyr10YG3u/X5n
-	4gEvpVHAY5TrpwiMyoOVGPjBbyAOQ0FJVd/4X6Gpu6OZlAvPLokdY915XOC6m2048xdEgPz2xXP
-	vA3RofFCIGcHnxMqVFB0AZqo80AwgibdjsmKfTppmag9eGdchQc9p+dqG7tJLhu9DECWVtLwOyX
-	7mPotgWpcXUO4I4tqhrNl6U8z48ohLD9FWK2fhyM494cIACFkvdZGj0FC2957nYWhuW1iRjVLnO
-	XB73bmenSBFQamBZfWp6KJ85s6K19/G9N+zSWzKer47XvDbkUVYcu4aOpwPCsMZ0Y8DLz5Vvl8p
-	8AnJzHbaqSS4K/Ybc0MVm97xCGKRZdtcSpzLGximRYO5sO/jkHb8O+yNxVSFs3kH4KnPrDEjv7e
-	f+KkA9c8XNovUkBy/VEcZMwPGtPBjgyrLYSOaxYa2kPv29kHhmcDt2XLKzJn7c73g2zVAb+AxS7
-	Cj70jBQtqeVyU9lwaX4y4b1oDp8oyuhpoxbT89Odv9bQGSc6cyt2T2nsYr2dX2qRLl0UTw
-X-Received: by 2002:a17:902:d98f:b0:2ef:d8bd:38fa with SMTP id d9443c01a7336-2f0666fc5b2mr27465625ad.16.1795906711835;
-        Sat, 28 Nov 2026 14:58:31 -0800 (PST)
-Received: from [2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705] ([2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm47629713a91.4.2026.11.28.14.58.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 14:58:31 -0800 (PST)
-Date: Sat, 28 Nov 2026 14:58:30 -0800 (PST)
-From: David Rientjes <rientjes@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, 
-    "David Hildenbrand (Arm)" <david@kernel.org>, 
-    Vlastimil Babka <vbabka@kernel.org>
-cc: Christoph Lameter <cl@gentwo.org>, 
-    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-    Sarthak Sharma <sarthak.sharma@arm.com>, 
-    Johannes Weiner <hannes@cmpxchg.org>, 
-    Suren Baghdasaryan <surenb@google.com>, 
-    Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-    Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
-    Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
-    linux-kernel@vger.kernel.org
-Subject: [patch resend 1/2] mm: page_alloc_kunit: add synthetic benchmark
- for the page allocator
-Message-ID: <4e414d2f-945e-cf5d-b9c6-2084d3950f5f@google.com>
+        d=1e100.net; s=20260707; t=1795906789; x=1796511589;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HOFenBOczxZpwyQb2YPLrGrSruYpUJCLaeLC3BvKxkU=;
+        b=CnY/VJo3nUFvnbjJHTEwGV0/uclHFkrQO6l4QBlQbRNjoPJ5Z78TOzwdPTBIRwn18g
+         Xkjgu0LPKPpP7JF6t70FWizNIWi0JyJznLPy2L3Wo4zVk7t+UC+pPOxIWzObCjlyqjOC
+         NwasocnhqZQieFW3Am/PJ7Zey+l86UMeXsnkg+amCemh2bllllOFqOwxlgeI3ci7b0TM
+         UqhNWkFYYsZdej+B5T7LSCipDpaLQNKzqPZpa+wVjTfUM3yil4DjmYOHaHHhRTVt04Mj
+         K0ivsZaNHfrClP/G6om1xTx7/OlbGOz0sy8sEsoq2TPUvGIFELvHJXxXT7Ke6uKmFnf3
+         /E6A==
+X-Forwarded-Encrypted: i=1; AL+hErH0/sHDSfFiYEWhJwqJiIX31u3qsUNFX/+CVLd6NzUNCK05QzCtCPmgHKPOC2cR7CFSvUA8zymqxMtV8Vc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ReGCHlQLEsz0vyr+NOGDfSyE6dplyIEwVM9KUpZ8WS3gHOqIz
+	MxojE/BajBJY7Ycp5UvRQS4qyXUAl0nLHPEz+n81ZAGOoaSxjOIZiKo=
+X-Gm-Gg: AZFdTZenp5LUK8ZR63iA77sgCOW9KfONjDQg3aiI0MXrxpGWv/7fZyfJc765A5zU1Xv
+	SPeUfAq/NspNK10W2z0VFCLH5qfhcE+DHUt4xUdB838yGlWw1lEZMutG+FeouI068XoS178IBse
+	9bh1HRmbi7aCnk20/JjkNxDrQ4a+3flTcMjXIhr9QAkO3nv/i8FmgqwrhbFgNxXPZJNkwaenJH0
+	hmgriF+LC9BUTGaT9DKBtkdwv0N3K6IX66jKtadaCNnhG7qYBoQ3jWVFwpLiP48/sIUW7rhNnwX
+	ktCJqT8TStjxKiFCl0yIfbpsvzmjjPJhyIXTR1rw/ZwwfY0z32V9WZyfOwRdP1qFqANtAh6M3W/
+	X3QU9KnckLK/Z9LSnVaOVmz22tquOf5I/M89pc092c3JawGfTSFdrAtooPq0/nYrqbdHCzbixbY
+	ptUPMJfEI/88EkY6+B5Cn7Mf+O1XBUf7ySXuodyusCslR6HoVm5h1XA3TP3TUEISPPM1Y4XhtG3
+	INNrJpCRwFcXM3bifB08Dt92/YjUWha14pIO4P8VDxXgTrmP6CYu+ju+KzzfQxP2D4Y9gWAs5RW
+	IBPVdmdRlpHUgerp3vTORsP/lpAAx21ueYDOgTWIiRd/nZKSuLOJOHdR3QAzx2mHeK1hIt5L5om
+	a8VH3Y5bM1FiqXA==
+X-Received: by 2002:a05:690c:b05:b0:8b3:5d3:4f17 with SMTP id 00721157ae682-8b520329c48mr126809667b3.2.1795906789245;
+        Sat, 28 Nov 2026 14:59:49 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:930:7703:322a:a2])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52033f617sm108711087b3.39.2026.11.28.14.59.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 14:59:48 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: Shivank Garg <shivankg@amd.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Karim Manaouil <kmanaouil.dev@gmail.com>,
+	Frank van der Linden <fvdl@google.com>,
+	Teja Vojjala <tejavojjala@google.com>,
+	Pravin Tamkhane <pravintamkhane@google.com>,
+	Kinsey Ho <kinseyho@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Vinod Koul <vkoul@kernel.org>,
+	Bharata B Rao <bharata@amd.com>,
+	SeongJae Park <sj@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Xuezheng Chu <xuezhengchu@huawei.com>,
+	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
+	Dave Hansen <dave.hansen@intel.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	Rik van Riel <riel@surriel.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Fan Ni <nifan.cxl@gmail.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Nathan Lynch <nathan.lynch@amd.com>,
+	Frank Li <Frank.li@nxp.com>,
+	Dan Williams <djbw@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Mike Day <michael.day@amd.com>,
+	dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH RFC v6 4/5] drivers/migrate_offload: add DMA batch copy driver (dcbm)
+Date: Sat, 28 Nov 2026 14:59:43 -0800
+Message-ID: <20261128225943.66318-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20260630-shivank-batch-migrate-offload-v6-4-da95d7e8b8a2@amd.com>
+References: <20260630-shivank-batch-migrate-offload-v6-0-da95d7e8b8a2@amd.com> <20260630-shivank-batch-migrate-offload-v6-4-da95d7e8b8a2@amd.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,611 +147,233 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-From: Christoph Lameter <cl@gentwo.org>
+On Tue, 30 Jun 2026 07:28:40 +0000, Shivank Garg wrote:
+> Add a simple DMAEngine-based migrator that plugs into the page
+> migration copy-offload infrastructure and batch-copies folios via
+> DMA memcpy channels. It is intended for testing the offload plumbing
+> and as a template for future migrators (SDXI, multi-threaded CPU copy,
+> etc.).
 
-Add a synthetic benchmark that can be used to measure performance of the
-page allocator.  This is used to analyze any improvements or regressions
-in the allocation and free paths, which are among the hottest paths in MM.
+Hi Shivank,
 
-This is the second of three tests that measure the execution times of
-critical MM functions anticipated to be used by developers to measure the
-impact of any core changes that would end up causing workload performance
-issues.  Google has carried these tests internally and kept them updated
-since Christoph posted them back in 2009 for this purpose.
+Following my test report in reply to the cover letter [1], below are
+the code-level findings on dcbm.c. They cover completion ordering,
+channel lifetime and fault recovery, each with a design question.
 
-This can also be used to detect regressions over time, from kernel
-version to kernel version, independent of development use cases.
+The setup, the configurations compared and all results are in [1].
+Each section below names the result it explains and refers to [1]
+for the numbers.
 
-The benchmark covers, for each page order:
+1. Completion ordering on out-of-order channels (Intel DSA)
+-----------------------------------------------------------
+> + if (i == work->src_sgt->nents - 1) {
+> + tx->callback = dma_completion_callback;
+> + tx->callback_param = work;
+> + }
 
- - allocating a batch of pages and then freeing them, from a single thread
- - allocating and immediately freeing a page, from a single thread
- - both of the above concurrently on all online CPUs
- - allocating pages on all CPUs but one and freeing them all from that
-   one CPU (remote free)
+What I saw ([1], section 2):
+- On DSA, the last descriptor's callback ran while earlier copies in
+  the same channel list were still in flight.
+- On a 4 KiB demotion run, the DSA work queue filled up and migration
+  blocked.
+- Counting completion on every descriptor (the diff below) removed
+  both.
 
-Allocations use __GFP_NORETRY | __GFP_NOWARN so that the benchmark does not
-invoke the oom killer on small systems; if memory runs out, the results
-are reported for the pages that could be allocated.
+Where it comes from:
+- submit_dma_transfers() sets DMA_PREP_INTERRUPT and
+  dma_completion_callback only on the last descriptor of each
+  channel's scatter-gather list.
+- On ordered engines such as SDXI v4, that is enough. The driver
+  appends a fenced interrupt descriptor when DMA_PREP_INTERRUPT is
+  set, so the last callback implies the earlier descriptors are done.
+- Intel DSA advertises DMA_COMPLETION_NO_ORDER (Karim's v5 point [2]).
+  Trailing 4 KiB copies can finish, and run the callback, while an
+  earlier 2 MiB THP copy is still in flight.
+- The DSA driver also frees a software descriptor on normal completion
+  only when it was prepared with DMA_PREP_INTERRUPT. Without it, the
+  work queue fills up.
+- The diff below requests an interrupt and counts every descriptor on
+  DMA_COMPLETION_NO_ORDER channels:
+  * work->pending reserves one count for the last descriptor;
+  * it is incremented before each earlier descriptor is submitted;
+  * ordered engines still get a single interrupt per channel list.
 
-The test is run by KUnit or doing modprobe page_alloc_kunit directly.
+  @@ -173,14 +173,19 @@ static int submit_dma_transfers(struct dma_work *work)
+    struct dma_async_tx_descriptor *tx;
+    unsigned long flags = DMA_CTRL_ACK;
+    dma_cookie_t cookie;
+  + bool no_order, last;
+    int i;
 
-Sample output (abbreviated):
- KTAP version 1
- 1..1
-     KTAP version 1
-     # Subtest: page_alloc
-     # module: page_alloc_kunit
-     1..5
-     # page_alloc_test_alloc_then_free: order 0: 1000 ops: alloc_pages -> 4074 cycles (1008 ns/op), __free_pages -> 1240 cycles (298 ns/op)
-     ...
-     ok 1 page_alloc_test_alloc_then_free
-     # page_alloc_test_alloc_free_pair: order 0: 1000 ops: alloc/free pair -> 3036 cycles (746 ns/op)
-     ...
-     ok 2 page_alloc_test_alloc_free_pair
-     # page_alloc_test_concurrent_alloc_then_free: order 0: 4 cpus, 4000 ops: alloc_pages -> 4880 cycles (1208 ns/op), __free_pages -> 4832 cycles (1171 ns/op)
-     ...
-     ok 3 page_alloc_test_concurrent_alloc_then_free
-     # page_alloc_test_concurrent_alloc_free_pair: order 0: 4 cpus, 4000 ops: alloc/free pair -> 3695 cycles (892 ns/op)
-     ...
-     ok 4 page_alloc_test_concurrent_alloc_free_pair
-     # page_alloc_test_remote_free: order 0: 4 cpus, 3000 ops: alloc_pages -> 5763 cycles (1442 ns/op), remote __free_pages -> 1707 cycles (414 ns/op)
-     ...
-     ok 5 page_alloc_test_remote_free
- # page_alloc: pass:5 fail:0 skip:0 total:5
- # Totals: pass:5 fail:0 skip:0 total:5
- ok 1 page_alloc
+  + /* Last-descriptor callback covers earlier ones only on ordered channels. */
+  + no_order = dma_has_cap(DMA_COMPLETION_NO_ORDER,
+  +       work->chan->device->cap_mask);
+    atomic_set(&work->pending, 1);
 
-Signed-off-by: Christoph Lameter <cl@gentwo.org>
-Signed-off-by: David Rientjes <rientjes@google.com>
----
- MAINTAINERS                 |   1 +
- mm/Kconfig                  |  12 +
- mm/Makefile                 |   1 +
- mm/tests/page_alloc_kunit.c | 490 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 504 insertions(+)
- create mode 100644 mm/tests/page_alloc_kunit.c
+    sg_src = work->src_sgt->sgl;
+    sg_dst = work->dst_sgt->sgl;
+    for_each_sgtable_dma_sg(work->src_sgt, sg_src, i) {
+  - if (i == work->src_sgt->nents - 1)
+  + last = i == work->src_sgt->nents - 1;
+  + if (last || no_order)
+    flags |= DMA_PREP_INTERRUPT;
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cc8e9dc4c98f..8747eff14532 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -17927,6 +17927,7 @@ F:	mm/page_reporting.h
- F:	mm/show_mem.c
- F:	mm/shuffle.c
- F:	mm/shuffle.h
-+F:	mm/tests/page_alloc_kunit.c
- F:	scripts/gdb/linux/page_owner.py
- F:	tools/mm/page_owner_filter.c
- F:	tools/mm/page_owner_sort.c
-diff --git a/mm/Kconfig b/mm/Kconfig
-index d6131fb7c1e6..1fa0c824fbe9 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -1492,6 +1492,18 @@ config VMSTAT_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config PAGE_ALLOC_KUNIT_TEST
-+	tristate "KUnit test for the page allocator" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Enable this option to test and benchmark the performance of the
-+	  page allocator: allocating and freeing pages of each order from a
-+	  single thread, concurrently on all CPUs, and freeing pages on a
-+	  different CPU than the one that allocated them.
-+
-+	  If unsure, say N.
-+
- config ARCH_HAS_CHECK_WX
- 	bool
- 
-diff --git a/mm/Makefile b/mm/Makefile
-index f49994e61b03..9e0c4c6c6cbb 100644
---- a/mm/Makefile
-+++ b/mm/Makefile
-@@ -150,4 +150,5 @@ obj-$(CONFIG_EXECMEM) += execmem.o
- obj-$(CONFIG_TMPFS_QUOTA) += shmem_quota.o
- obj-$(CONFIG_LAZY_MMU_MODE_KUNIT_TEST) += tests/lazy_mmu_mode_kunit.o
- obj-$(CONFIG_VMSTAT_KUNIT_TEST) += tests/vmstat_kunit.o
-+obj-$(CONFIG_PAGE_ALLOC_KUNIT_TEST) += tests/page_alloc_kunit.o
- obj-$(CONFIG_MEM_ALLOC_PROFILING) += alloc_tag.o
-diff --git a/mm/tests/page_alloc_kunit.c b/mm/tests/page_alloc_kunit.c
-new file mode 100644
-index 000000000000..3cb78514c060
---- /dev/null
-+++ b/mm/tests/page_alloc_kunit.c
-@@ -0,0 +1,490 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * KUnit synthetic performance benchmark for the page allocator.
-+ *
-+ * (C) 2009 Linux Foundation, Christoph Lameter <cl@gentwo.org>
-+ * (C) 2026 Google LLC, David Rientjes <rientjes@google.com>
-+ */
-+#include <kunit/test.h>
-+#include <linux/completion.h>
-+#include <linux/cpu.h>
-+#include <linux/cpumask.h>
-+#include <linux/err.h>
-+#include <linux/gfp.h>
-+#include <linux/kthread.h>
-+#include <linux/ktime.h>
-+#include <linux/math64.h>
-+#include <linux/minmax.h>
-+#include <linux/mm.h>
-+#include <linux/sched.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/timex.h>
-+#include <linux/topology.h>
-+
-+#define TEST_COUNT 1000
-+
-+/* Highest order used by the concurrent tests, which allocate on every CPU. */
-+#define CONCURRENT_MAX_ORDER min(5, MAX_PAGE_ORDER)
-+
-+/*
-+ * This is a benchmark, not a stress test: fail the allocation rather than
-+ * retry hard or invoke the oom killer if the system is short on memory.
-+ */
-+#define TEST_GFP (GFP_KERNEL | __GFP_COMP | __GFP_NOWARN | __GFP_NORETRY)
-+
-+#define BENCH_FMT_LEN 48
-+
-+struct bench_stat {
-+	cycles_t start_cycles;
-+	u64 start_ns;
-+	u64 cycles;
-+	u64 ns;
-+	u64 ops;
-+};
-+
-+static void bench_start(struct bench_stat *stat)
-+{
-+	stat->start_cycles = get_cycles();
-+	stat->start_ns = ktime_get_ns();
-+}
-+
-+static void bench_stop(struct bench_stat *stat, u64 ops)
-+{
-+	u64 stop_ns = ktime_get_ns();
-+	cycles_t stop_cycles = get_cycles();
-+
-+	stat->cycles = (cycles_t)(stop_cycles - stat->start_cycles);
-+	stat->ns = stop_ns - stat->start_ns;
-+	stat->ops = ops;
-+}
-+
-+static void bench_add(struct bench_stat *sum, const struct bench_stat *stat)
-+{
-+	sum->cycles += stat->cycles;
-+	sum->ns += stat->ns;
-+	sum->ops += stat->ops;
-+}
-+
-+/* Format the average cost of an operation; not all arches have get_cycles() */
-+static const char *bench_fmt(char *buf, const struct bench_stat *stat)
-+{
-+	u64 ops = max(stat->ops, 1);
-+	u64 cycles = div64_u64(stat->cycles, ops);
-+	u64 ns = div64_u64(stat->ns, ops);
-+
-+	if (cycles)
-+		scnprintf(buf, BENCH_FMT_LEN, "%llu cycles (%llu ns/op)", cycles, ns);
-+	else
-+		scnprintf(buf, BENCH_FMT_LEN, "%llu ns/op", ns);
-+	return buf;
-+}
-+
-+/*
-+ * Test 1: Allocate TEST_COUNT pages of each order, then free them all.
-+ */
-+static void page_alloc_test_alloc_then_free(struct kunit *test)
-+{
-+	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
-+	struct bench_stat alloc, free;
-+	struct page **pages;
-+	unsigned int order;
-+	unsigned int nr, i;
-+
-+	pages = kunit_kcalloc(test, TEST_COUNT, sizeof(*pages), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, pages);
-+
-+	for (order = 0; order <= MAX_PAGE_ORDER; order++) {
-+		bench_start(&alloc);
-+		for (nr = 0; nr < TEST_COUNT; nr++) {
-+			struct page *page = alloc_pages(TEST_GFP, order);
-+
-+			if (!page)
-+				break;
-+
-+			/* Touch page */
-+			memset(page_address(page), 22, 4);
-+			pages[nr] = page;
-+		}
-+		bench_stop(&alloc, nr);
-+
-+		bench_start(&free);
-+		for (i = 0; i < nr; i++)
-+			__free_pages(pages[i], order);
-+		bench_stop(&free, nr);
-+
-+		if (!nr) {
-+			kunit_info(test, "order %u: unable to allocate pages\n", order);
-+			continue;
-+		}
-+
-+		kunit_info(test, "order %u: %u ops: alloc_pages -> %s, __free_pages -> %s\n",
-+			   order, nr, bench_fmt(alloc_buf, &alloc),
-+			   bench_fmt(free_buf, &free));
-+	}
-+}
-+
-+/*
-+ * Test 2: Allocate a page of each order and immediately free it, TEST_COUNT
-+ * times.
-+ */
-+static void page_alloc_test_alloc_free_pair(struct kunit *test)
-+{
-+	char buf[BENCH_FMT_LEN];
-+	struct bench_stat pair;
-+	unsigned int order;
-+	unsigned int nr;
-+
-+	for (order = 0; order <= MAX_PAGE_ORDER; order++) {
-+		bench_start(&pair);
-+		for (nr = 0; nr < TEST_COUNT; nr++) {
-+			struct page *page = alloc_pages(TEST_GFP, order);
-+
-+			if (!page)
-+				break;
-+			__free_pages(page, order);
-+		}
-+		bench_stop(&pair, nr);
-+
-+		if (!nr) {
-+			kunit_info(test, "order %u: unable to allocate pages\n", order);
-+			continue;
-+		}
-+
-+		kunit_info(test, "order %u: %u ops: alloc/free pair -> %s\n",
-+			   order, nr, bench_fmt(buf, &pair));
-+	}
-+}
-+
-+/*
-+ * Concurrent tests: one kthread is bound to each online CPU.  All threads
-+ * run phase 1 at the same time and, once every thread has completed it, run
-+ * phase 2 at the same time.
-+ */
-+struct page_alloc_ctx;
-+
-+struct page_alloc_thread {
-+	struct page_alloc_ctx *ctx;
-+	struct task_struct *task;
-+	unsigned int cpu;
-+	struct page **pages;
-+	struct bench_stat alloc;
-+	struct bench_stat free;
-+};
-+
-+struct page_alloc_ctx {
-+	struct page_alloc_thread *threads;	/* indexed by CPU */
-+	void (*phase1)(struct page_alloc_thread *t);
-+	void (*phase2)(struct page_alloc_thread *t);
-+	unsigned int order;
-+	unsigned int free_cpu;	/* CPU doing the frees for remote free */
-+	struct completion ready;
-+	struct completion start1;
-+	struct completion done1;
-+	struct completion start2;
-+};
-+
-+/*
-+ * Allocate TEST_COUNT pages and later free them all again.
-+ */
-+static void alloc_then_free_phase1(struct page_alloc_thread *t)
-+{
-+	unsigned int nr;
-+
-+	bench_start(&t->alloc);
-+	for (nr = 0; nr < TEST_COUNT; nr++) {
-+		struct page *page = alloc_pages(TEST_GFP, t->ctx->order);
-+
-+		if (!page)
-+			break;
-+
-+		/* Touch page */
-+		memset(page_address(page), 14, 4);
-+		t->pages[nr] = page;
-+	}
-+	bench_stop(&t->alloc, nr);
-+}
-+
-+static void alloc_then_free_phase2(struct page_alloc_thread *t)
-+{
-+	unsigned int nr = t->alloc.ops;
-+	unsigned int i;
-+
-+	bench_start(&t->free);
-+	for (i = 0; i < nr; i++)
-+		__free_pages(t->pages[i], t->ctx->order);
-+	bench_stop(&t->free, nr);
-+}
-+
-+/*
-+ * Allocate a page and immediately free it, TEST_COUNT times.
-+ */
-+static void alloc_free_pair_phase1(struct page_alloc_thread *t)
-+{
-+	unsigned int nr;
-+
-+	bench_start(&t->alloc);
-+	for (nr = 0; nr < TEST_COUNT; nr++) {
-+		struct page *page = alloc_pages(TEST_GFP, t->ctx->order);
-+
-+		if (!page)
-+			break;
-+
-+		/* Touch page */
-+		memset(page_address(page), 12, 4);
-+		__free_pages(page, t->ctx->order);
-+	}
-+	bench_stop(&t->alloc, nr);
-+}
-+
-+/*
-+ * Allocate TEST_COUNT pages on every CPU except one, and then free all of the
-+ * pages from that one CPU.
-+ */
-+static void remote_free_phase1(struct page_alloc_thread *t)
-+{
-+	/* Perform no allocations on the freeing CPU */
-+	if (t->cpu == t->ctx->free_cpu)
-+		return;
-+
-+	alloc_then_free_phase1(t);
-+}
-+
-+static void remote_free_phase2(struct page_alloc_thread *t)
-+{
-+	struct page_alloc_ctx *ctx = t->ctx;
-+	unsigned int nr = 0;
-+	unsigned int cpu, i;
-+
-+	/* All frees are completed on a single CPU */
-+	if (t->cpu != ctx->free_cpu)
-+		return;
-+
-+	bench_start(&t->free);
-+	for_each_online_cpu(cpu) {
-+		struct page_alloc_thread *remote = &ctx->threads[cpu];
-+
-+		for (i = 0; i < remote->alloc.ops; i++)
-+			__free_pages(remote->pages[i], ctx->order);
-+		nr += remote->alloc.ops;
-+	}
-+	bench_stop(&t->free, nr);
-+}
-+
-+static int page_alloc_thread_fn(void *data)
-+{
-+	struct page_alloc_thread *t = data;
-+	struct page_alloc_ctx *ctx = t->ctx;
-+
-+	complete(&ctx->ready);
-+	wait_for_completion(&ctx->start1);
-+	ctx->phase1(t);
-+	complete(&ctx->done1);
-+	wait_for_completion(&ctx->start2);
-+	if (ctx->phase2)
-+		ctx->phase2(t);
-+
-+	set_current_state(TASK_INTERRUPTIBLE);
-+	while (!kthread_should_stop()) {
-+		schedule();
-+		set_current_state(TASK_INTERRUPTIBLE);
-+	}
-+	__set_current_state(TASK_RUNNING);
-+	return 0;
-+}
-+
-+/*
-+ * Run @phase1 and then the optional @phase2 concurrently on all online CPUs
-+ * and sum up the results.
-+ *
-+ * Returns the number of CPUs that the test ran on, or -errno if the test
-+ * could not be run.
-+ */
-+static int page_alloc_run_concurrent(void (*phase1)(struct page_alloc_thread *t),
-+				     void (*phase2)(struct page_alloc_thread *t),
-+				     unsigned int order,
-+				     struct bench_stat *alloc,
-+				     struct bench_stat *free)
-+{
-+	struct page_alloc_ctx ctx = {
-+		.phase1 = phase1,
-+		.phase2 = phase2,
-+		.order = order,
-+	};
-+	struct page_alloc_thread *t;
-+	unsigned int nr_threads = 0;
-+	unsigned int cpu, i;
-+	int ret = 0;
-+
-+	memset(alloc, 0, sizeof(*alloc));
-+	memset(free, 0, sizeof(*free));
-+
-+	init_completion(&ctx.ready);
-+	init_completion(&ctx.start1);
-+	init_completion(&ctx.done1);
-+	init_completion(&ctx.start2);
-+
-+	ctx.threads = kcalloc(nr_cpu_ids, sizeof(*ctx.threads), GFP_KERNEL);
-+	if (!ctx.threads)
-+		return -ENOMEM;
-+
-+	/* Keep the set of online CPUs stable while the test is running */
-+	cpus_read_lock();
-+	ctx.free_cpu = cpumask_first(cpu_online_mask);
-+
-+	for_each_online_cpu(cpu) {
-+		t = &ctx.threads[cpu];
-+		t->ctx = &ctx;
-+		t->cpu = cpu;
-+		t->pages = kvcalloc_node(TEST_COUNT, sizeof(*t->pages),
-+					 GFP_KERNEL, cpu_to_node(cpu));
-+		if (!t->pages) {
-+			ret = -ENOMEM;
-+			goto out;
-+		}
-+
-+		t->task = kthread_create_on_node(page_alloc_thread_fn, t,
-+						 cpu_to_node(cpu),
-+						 "pa_kunit/%u", cpu);
-+		if (IS_ERR(t->task)) {
-+			ret = PTR_ERR(t->task);
-+			t->task = NULL;
-+			goto out;
-+		}
-+		kthread_bind(t->task, cpu);
-+		nr_threads++;
-+	}
-+
-+	for_each_online_cpu(cpu)
-+		wake_up_process(ctx.threads[cpu].task);
-+
-+	/* Wait until all threads are running */
-+	for (i = 0; i < nr_threads; i++)
-+		wait_for_completion(&ctx.ready);
-+	complete_all(&ctx.start1);
-+
-+	/* Wait until all threads have completed phase 1 */
-+	for (i = 0; i < nr_threads; i++)
-+		wait_for_completion(&ctx.done1);
-+	complete_all(&ctx.start2);
-+
-+out:
-+	/* Threads exit once they have completed phase 2 */
-+	for_each_online_cpu(cpu) {
-+		t = &ctx.threads[cpu];
-+		if (t->task)
-+			kthread_stop(t->task);
-+		kvfree(t->pages);
-+
-+		bench_add(alloc, &t->alloc);
-+		bench_add(free, &t->free);
-+	}
-+	cpus_read_unlock();
-+	kfree(ctx.threads);
-+
-+	return ret ? ret : nr_threads;
-+}
-+
-+/*
-+ * Test 3: Concurrently allocate TEST_COUNT pages on all CPUs, then
-+ * concurrently free them.
-+ */
-+static void page_alloc_test_concurrent_alloc_then_free(struct kunit *test)
-+{
-+	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
-+	struct bench_stat alloc, free;
-+	unsigned int order;
-+	int cpus;
-+
-+	for (order = 0; order <= CONCURRENT_MAX_ORDER; order++) {
-+		cpus = page_alloc_run_concurrent(alloc_then_free_phase1,
-+						 alloc_then_free_phase2,
-+						 order, &alloc, &free);
-+		KUNIT_ASSERT_GT(test, cpus, 0);
-+
-+		if (!alloc.ops) {
-+			kunit_info(test, "order %u: unable to allocate pages\n", order);
-+			continue;
-+		}
-+
-+		kunit_info(test, "order %u: %d cpus, %llu ops: alloc_pages -> %s, __free_pages -> %s\n",
-+			   order, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
-+			   bench_fmt(free_buf, &free));
-+	}
-+}
-+
-+/*
-+ * Test 4: Concurrently allocate and immediately free pages on all CPUs.
-+ */
-+static void page_alloc_test_concurrent_alloc_free_pair(struct kunit *test)
-+{
-+	struct bench_stat pair, unused;
-+	char buf[BENCH_FMT_LEN];
-+	unsigned int order;
-+	int cpus;
-+
-+	for (order = 0; order <= CONCURRENT_MAX_ORDER; order++) {
-+		cpus = page_alloc_run_concurrent(alloc_free_pair_phase1, NULL,
-+						 order, &pair, &unused);
-+		KUNIT_ASSERT_GT(test, cpus, 0);
-+
-+		if (!pair.ops) {
-+			kunit_info(test, "order %u: unable to allocate pages\n", order);
-+			continue;
-+		}
-+
-+		kunit_info(test, "order %u: %d cpus, %llu ops: alloc/free pair -> %s\n",
-+			   order, cpus, pair.ops, bench_fmt(buf, &pair));
-+	}
-+}
-+
-+/*
-+ * Test 5: Concurrently allocate TEST_COUNT pages on all CPUs but one, then
-+ * free all of the pages from that one CPU.
-+ */
-+static void page_alloc_test_remote_free(struct kunit *test)
-+{
-+	char alloc_buf[BENCH_FMT_LEN], free_buf[BENCH_FMT_LEN];
-+	struct bench_stat alloc, free;
-+	unsigned int order;
-+	int cpus;
-+
-+	if (num_online_cpus() < 2)
-+		kunit_skip(test, "remote free requires at least 2 online CPUs");
-+
-+	for (order = 0; order <= CONCURRENT_MAX_ORDER; order++) {
-+		cpus = page_alloc_run_concurrent(remote_free_phase1,
-+						 remote_free_phase2,
-+						 order, &alloc, &free);
-+		KUNIT_ASSERT_GT(test, cpus, 0);
-+
-+		if (!alloc.ops) {
-+			kunit_info(test, "order %u: unable to allocate pages\n", order);
-+			continue;
-+		}
-+
-+		kunit_info(test, "order %u: %d cpus, %llu ops: alloc_pages -> %s, remote __free_pages -> %s\n",
-+			   order, cpus, alloc.ops, bench_fmt(alloc_buf, &alloc),
-+			   bench_fmt(free_buf, &free));
-+	}
-+}
-+
-+static struct kunit_case page_alloc_test_cases[] = {
-+	KUNIT_CASE(page_alloc_test_alloc_then_free),
-+	KUNIT_CASE(page_alloc_test_alloc_free_pair),
-+	KUNIT_CASE(page_alloc_test_concurrent_alloc_then_free),
-+	KUNIT_CASE(page_alloc_test_concurrent_alloc_free_pair),
-+	KUNIT_CASE(page_alloc_test_remote_free),
-+	{}
-+};
-+
-+static struct kunit_suite page_alloc_test_suite = {
-+	.name = "page_alloc",
-+	.test_cases = page_alloc_test_cases,
-+};
-+kunit_test_suite(page_alloc_test_suite);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Christoph Lameter <cl@gentwo.org>");
-+MODULE_AUTHOR("David Rientjes <rientjes@google.com>");
-+MODULE_DESCRIPTION("KUnit benchmark test for the page allocator");
+    tx = dmaengine_prep_dma_memcpy(work->chan,
+  @@ -192,7 +197,9 @@ static int submit_dma_transfers(struct dma_work *work)
+    return -EIO;
+    }
+
+  - if (i == work->src_sgt->nents - 1) {
+  + if (last || no_order) {
+  + if (!last)
+  + atomic_inc(&work->pending);
+    tx->callback = dma_completion_callback;
+    tx->callback_param = work;
+    }
+
+Question: would you include this check in v7 to handle unordered
+providers (Intel DSA) until device_prep_dma_memcpy_sg() lands, while
+keeping a single interrupt per channel list on ordered providers?
+
+2. Per-batch channel allocation vs. holding channels across batches
+-------------------------------------------------------------------
+> + max_channels = min3(READ_ONCE(nr_dma_channels), nr_folios,
+> +    (unsigned int)MAX_DMA_CHANNELS);
+
+[...]
+
+> + for (i = 0; i < max_channels; i++) {
+> + works[actual_channels].chan = dma_request_chan_by_mask(&mask);
+> + if (IS_ERR(works[actual_channels].chan))
+
+[...]
+
+> + dma_release_channel(works[i].chan);
+
+What I saw ([1], section 1):
+- On SDXI, v6 is slower than CPU copy for move_pages() of THPs, and
+  slower on 8 channels than on 1 for DAMON migrate_cold.
+- On SDXI NUMA hint faults, v6 makes each promoting fault slower than
+  CPU copy.
+- On SDXI unbind under load, v6 warned in every run.
+- Holding channels while offloading is enabled removed all three.
+
+Where it comes from:
+- Each batch requests and releases up to nr_dma_chan channels. The
+  count is capped by the number of folios (min3() above), and the
+  folios are split across the channels.
+- On SDXI v4, each request and release starts and stops a hardware
+  context.
+- move_pages() and hint faults pass one folio per batch. So they pay
+  a context start and stop for every folio.
+- On 8 channels, dma_request_chan_by_mask() plus dma_release_channel()
+  take 23-25 % of the time inside migrate_pages() on DAMON batches
+  (4 % on 1 channel). That accounts for the whole 1 -> 8 drop.
+- Requesting channels per batch does not avoid provider removal. The
+  v6 unbind runs showed two kinds of WARN:
+  * dma_request_chan_by_mask() in the loop above reached
+    sdxi_dma_alloc_chan_resources() while the provider was being torn
+    down, and its unwind hit an ida_free WARN;
+  * a batch still held its channel when the provider unregistered it
+    ("__dma_async_device_channel_unregister called while 1 clients
+    hold a reference").
+- So with either channel model, the client has to stop using a
+  provider's channels before the provider unbinds (or, on DSA, before
+  an idxd work queue is disabled). The DMAengine core has no removal
+  callback that tells it to.
+- My prototype handles this on the client side:
+  * it acquires channels at enable time with a provider filter;
+  * it registers BUS_NOTIFY_UNBIND_DRIVER notifiers on the provider
+    and child buses;
+  * the notifier drops a provider's channels after in-flight batches
+    finish (with your dma_chan_put() fixes [3]).
+
+  chan = dma_request_channel(mask, dcbm_chan_filter, NULL);
+
+  case BUS_NOTIFY_UNBIND_DRIVER:
+  dcbm_drop_dev(dev, true);
+  break;
+
+Question: since dcbm needs to handle provider removal with either
+channel model, would you and Vinod prefer a DMAengine core callback
+that notifies channel holders before channel unregister / work-queue
+disable, or client-side bus notifiers in dcbm as above?
+
+3. Timeouts, faulted channel recovery and CPU fallback policy
+-------------------------------------------------------------
+> + if (works[i].mapped)
+> + dmaengine_terminate_sync(works[i].chan);
+
+What I saw ([1], section 3):
+- On SDXI, a faulted descriptor makes every later batch on its
+  channel wait out the timeout.
+- With several failed channels, v6's one-by-one cleanup adds a drain
+  per channel and led to hung-task reports.
+- Replacing failed channels and draining them in parallel kept rounds
+  near 20 s.
+- On the NUMA hint-fault path, one faulted descriptor still stalls
+  every faulting task for about 20 s.
+
+Where it comes from:
+- After an SDXI address fault, the context stops before the trailing
+  interrupt descriptor, so the callback never runs.
+- tx_status() reports DMA_ERROR 0.1-0.2 ms after submission. dcbm does
+  not poll it, and waits for wait_for_completion_timeout() to expire
+  (10 s).
+- A faulted channel kept in the pool repeats that wait for every
+  batch sent to it. A 1 GiB move_pages() call is 512 single-THP
+  batches, round-robin over 16 channels, so 32 of them land on the
+  dead channel. The first waits 10 s; each later one waits 10 s plus a
+  10 s drain: about 645 s per call.
+- In v6, cleanup_dma_work() then calls dmaengine_terminate_sync() on
+  each affected channel in turn:
+  * each waits up to 10 s in sdxi_dma_synchronize();
+  * 16 failed channels cost 130 s;
+  * when the whole function has stopped, the channel releases that
+    follow also run one by one, about 2.4 s each.
+- Calling dmaengine_terminate_async() on all failed channels, and
+  running their dmaengine_synchronize() in parallel, overlaps the
+  drains into one 10 s window. The work runs on a WQ_MEM_RECLAIM
+  workqueue, so it is safe when dcbm is called from kswapd on
+  demotion.
+- dma_release_channel() is deferred to a background work item. The
+  same work item re-requests replacement channels (the refill).
+- When the refill gets back fewer channels than it released, offloading
+  is marked degraded and batches use CPU copy:
+
+  /* Fewer channels re-acquired than failed channels just released. */
+  if (dcbm_nr_chans - nr < replaced) {
+  dcbm_degraded = true;
+
+- A refill shortfall has two possible causes:
+  * the provider function is in an error state;
+  * another DMAengine client took the freed channels during the
+    refill.
+- I forced the refill to fail on a healthy function (3 runs each):
+  * Without the degraded mode: dcbm carried on with 15 of 16
+    channels at the same rate.
+  * With the degraded mode: dcbm went to CPU copy until offloading
+    was re-enabled.
+- On the hint-fault path, the faulted channel stays in the round-robin
+  until its first timeout. Each faulting task's next single-folio
+  batch lands on it, and waits the 10 s timeout plus a 10 s drain.
+
+Question: when failed channels cannot be replaced after a timeout,
+which should dcbm do?
+- Stay on CPU fallback until offloading is re-enabled.
+- Carry on with the channels it still holds, and retry with a backoff.
+- Rely on error reporting from the provider, so it can tell a failed
+  function from a busy one without waiting out the 10 s timeout.
+
+And should MR_NUMA_MISPLACED stay out of offload until failures are
+detected sooner, for example through a copy-engine choice carried in
+migrate_control, as your migration refactor RFC suggested?
+
+Thanks,
+Ravi
+
+[1] https://lore.kernel.org/all/20261128224616.66122-1-ravis.opensrc@gmail.com/
+[2] https://lore.kernel.org/all/20260619160725.lfcxrbj5go67qy6u@wrangler/
+[3] https://lore.kernel.org/all/20260822-dmaengine-kref-fix-v5-0-d4a4ee47d927@amd.com/
