@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795906332;
-	b=ihTVXziTbq/lPIIYuSCifpq27hU5rM5j8O1vkdQqebE5bLhupvEPZ2I4OvrtQrX2c/iu
-	 CeEd74z9ufvOZ9CHIQcgHHuePZcPt33wGwn6ssIClXqpTajGtNokEZx1AGXjEuocX/LR8
-	 /BQx56qZiVsvMCjlcoGTiA7ulTbKF5GzMgIOtKVcvsnWkv92k5GIomOH+8Z4wueftJIaW
-	 licJm9+hpVYChQfYbhs6AScXlkVjKk4vHDEXZ2QUih4e88lFrr+4+MOubRO7ftj8OhkGU
-	 Khc98rV0E0YQqILbbJZilvKJ6W0yz7Fvs3jzElUjFutG6NGaIHGiTm2buGXJANeAYKQ==
+	t=1795906433;
+	b=acmLZ5mEf9Wp83mSepxaGs0CH1DGM5k+AHPdiFWmIjWBu6V28QPOJ+kKvULmemZqHDor
+	 bO3ms0Q54voUgXyg5WURxGDSwGwBErK3U4kMfP6Ufpd9Lunu3OrbkRHGL/u14uNXCIwjX
+	 FWbWAT1jeX/zCcnfbv0UQfixabsbAB9NG9Fvu+agpbVWQMiL9aRj0ReQYS9oTYStXlQrt
+	 KUO5tFAIFgk5ROmav0P11p5EeFP6sm166+XdoN/aAhKPHP6tzNZQW9Bw6kc8/rqsvNOzo
+	 w7e+IgQ4TY90R1eSiDCVFdq7tWSr0KubXuLO00+K6C/mWRnKSvkffYnMRoqUnfaD3pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795906332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795906433;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:cc:Subject:In-Reply-To:Message-ID:References:
-	 MIME-Version:Content-Type;
-	bh=OIiqSWEANx1pSE+AhZGIp11aaFKV2Uwywb7AafyW+xg=;
-	b=etfzLynn9j1phyWGLhMIimug+V9OU7aNrk+UfeMXkoxKxX5GzcvCyq2ULeezsW3Vm48x
-	 WbpYMmTNjT9Hycg/oU+ijeb615YQYoNyKVJJTr3Qd8OwnttkvzRLpgwq42thvW3JqyOeH
-	 P8/ZU5c1WUgl4LGGXbZrlTFwySPdA2BZQqEFwGGPF2gA9KIQf/0Sazlu838eSpIwoqHyM
-	 iLR9TYxr/FWUyQxYCYAuCBlZUVZLbBV/pUgz3s+9y0mO/cZGjN4jHaXLmiq+KZW92y2pk
-	 jyL0a/avMbgkRKsdQZaS8Ensk+nmS8WkuL0B/85MZnD0rkQ/bBLcsAJqH6ZOA1elfig==
+	 Date:From:To:cc:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=QhXunFCg9nMi5sJyXFrJ7QAHA8XTjj0+Bgp9JM1pETY=;
+	b=VfR93rQJYOI5cJAMQk8alz2RhStmBtYJHA9Lm2YfX6HBKI1xZkpih6KNZHJe1W79zrbv
+	 KsRz/+pgj+XSXMqdORtVTptdzv37orOVFJtdqMi7lLx/qHRZrvq0lcRa6iLpvM/vtdcqA
+	 yTHexsuBtvUI7STfkTA5WF1i6EqVRSmB7vnLwVPjPU5h4eQsN3bpQ83fczDXmTpj5R3Wh
+	 qJZfrM6pjempU3TeB9nSX3eReZJSRLZKKtroURq/oJLVu0KCBRHTwV9OLJRuO/p8ClZ2f
+	 ixkkLSYALDvTHMXy7En0+MouDh5vAyKmvFpyvhIo1fcOSbzCUJDTsUsOeZ5qa8w2+Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gCs5Pk18;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JSK2qJ+S;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43E0606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:52:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A43E0606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AE7606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62AE7606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gCs5Pk18
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so180625ad.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 14:52:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JSK2qJ+S
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so180705ad.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 14:53:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795906331; x=1796511131; darn=vger.kernel.org;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OIiqSWEANx1pSE+AhZGIp11aaFKV2Uwywb7AafyW+xg=;
-        b=gCs5Pk18IZJ427vyv5KvUTxLNOdSHcVSl8zZv/X4PupVv32FmOfM9N59OBv2taVpN5
-         WWEhshWKAAMHrwDJRLlftksBWgELlHTB6iBkRK69a/a8VYlXptT3IGRYrZr/0D5B4qix
-         6S37vFZEWCNL97G6bf+H6f0cciYMKxf+pa+2GWpiY8oYimPfqONh/0J7QWTJT79II0xj
-         p8MTBAFiVBBwsYnDhV7CgxjWjN25dfsPC7L4VgpECnb+6z75jga+y3Vbq1nFJOC5/Foh
-         lEQvjDLduqDH16GbJTNNiWb13ytHIiaP7Xa/sGzWJZoTGAnJffMvHsZeTtvuhFywiubL
-         3fxQ==
+        d=google.com; s=20260707; t=1795906433; x=1796511233; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QhXunFCg9nMi5sJyXFrJ7QAHA8XTjj0+Bgp9JM1pETY=;
+        b=JSK2qJ+S0x81d6746iPMe8Hgs9XKdVF8CofRq00tFi5CKKQUp/XCt9aVQ/+TLtdbSB
+         EB4q+IJ7vSY/uaCbZ7Xn5xZ48wg8uwfaX/hNhv/r3ss71NwAyPafU7mFk0G3gsiIFlG8
+         9Ayeao3dgrS7sP1uJ326V/C22NQ1UywYHRYq9ofGvin231wu9umw4Df8u9o/z2Dtyrbk
+         IAUPxLhNqE/U570JEspekBGAROt65smjyWobF9dlhzlt9FTfTPXCxwYXrokkBhWcZWyt
+         VdQGPnaE1PIMh+kDSMyBzx65c1LeYRWfhyLIPLdizKSRoUeLi0Zqt2ie0eoWZsSXKTJN
+         t6SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795906331; x=1796511131;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OIiqSWEANx1pSE+AhZGIp11aaFKV2Uwywb7AafyW+xg=;
-        b=1bl8GZfIusqpnSNetD65lOdFbqU/FUz1deS0VbXUSScPBLY/M3+ojhfCJsSoFDT8DF
-         4c3f03/YQBROPGNkVFRBp0Kq0BuXhVRBnbiVvUeWPHq4ejYR3RamC01YTDWEukANw+L0
-         JEtIkNZMOmbvoVjBU/n9MsID7VPq6wm4xEFhQiS3uF+N6qO/UWHZ5pR9bS6Ijl+Rz1VD
-         F7F9/bSKHALKOgcql40zF0U5rvU/uSDo3At4ACJyXVbWSIpfefDqAVbAr7uEJEcmrDsK
-         GmPSH4IWQAn6o+DKJro+xETKh90tjav9RQ9Ht2NMNebcdgY6XGJn6npjQSqIIfT/SYLG
-         /+rQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpzeNJUDoNCF4H0jLcybvL6v6oGEbQ50PlmVlhCV58acya+cO7ucpKctMhfPvgViAUafoKO1Kb+dB83wc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Kp26XHJK0W+4jVbjK9mOHP1WMJmmetW0yzLovgvdHdK960jOt
-	o9Wa3SJ7nRtAC8ZVPyF9vMSU43wnLRNtKFinlQHO7RtnT8J3OBk45n+UA/w4StGtGQ==
-X-Gm-Gg: AZFdTZdDuD/91Zc8Xg2PWHu1bDlDYZl4cjpulrH5a2r9dVZ47z5FzeMLiU+fa0OlbOv
-	X9wdWPPF4dU4DZudO27+oP9/0JJWHl0EVSbK1nnkz2NyZfrAnu4KKlNb3CuFrCM0RGioon5SL9i
-	BhEO9qBI/n8M4Aoed+4AT8NfOzcZJyOom+uDq9r44+iG8xda6Lbv/cgoQeXhqgAG983lk7T7GTo
-	Qhm7r7zWJPpbJ6lPAzqwGc3CsBKrwXpwHzOmL5rxVJ6K9T5StsbBQsPhNSO8wXeRXwuyP7M79aA
-	ZRc2oFXB4HJ2RFfGefKQpOp5iOHBXKadcHj4oq07U9Nwtpakijo5VgRiFinz6Q+Uoara/dMg7CF
-	L5RStZ+Afz8RcAuR4sk6BLstl+geM5qKL0QVtTQR3/vE9nXJfbMeAbo/cHU/elKDXc+hakx7Iju
-	kHLG9K+4g4sGFJ/arlMbbPKAqzupBFbnNDO9zfWIVQEkXH+t+ngY7XgwnM5m/ZJFbQdtZPS7W0u
-	8ldOiPVAs09tszBYl8b0ftaZwcW//Fo5UD5eO+x9enGh12hkbvvqJ1nCp/wbtuJfInqITTDVK2i
-	sea+eLn574ikrK/ahFZ+0oaqg/TZHfpPOtM5GYzbCQxdWwDDFgse4bwjpVxElCfUtYFR5COldih
-	8xeYyony9fpxC0OdVNkmWoi2UyiBhf6KnDX7jUWl918hIFKOsAAVxE3fEZ1aOLJZ/YsivZbcw5x
-	Jv0eIgk2M37zEPKByPu9ta56ANEwf2sWbjOugbqvTTcTSBycSf+nbQ1tLbmimx+KQfeYA=
-X-Received: by 2002:a17:903:19c5:b0:2cf:9ec1:ea6e with SMTP id d9443c01a7336-2f0665697e2mr25175015ad.8.1795906330266;
-        Sat, 28 Nov 2026 14:52:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795906433; x=1796511233;
+        h=content-type:mime-version:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=QhXunFCg9nMi5sJyXFrJ7QAHA8XTjj0+Bgp9JM1pETY=;
+        b=bsfHSaAKBtMz4LipYTpBZogYkmDAL5B+6r9etEIn6z9YELVWgmEtgni7FbETVNHGc9
+         wzCEyA6KP3hdJ6jBiiE1iOapN3+2LCRGZJBid+RAGzTuHb8dI2uB+5kY/yRS/ri9CH13
+         H+Cinrq2hzsJEqPp2peA04ymUzWBq9K7rbon2p6pMTieZjA26Ee1CYg0pFW6cwOHEI02
+         eoo1VqvWGntHKqqVsckjv0molIk65OGRKo/WbxJJPHsR7QsrP4gyBbKictNv/de7TlkH
+         fHTJBWqiNkxgoH74pEOA70Nysd/HVDAZgW14rG6DpS87cD0NbVJzmB+PQJvJmm1XGmt7
+         zHLg==
+X-Forwarded-Encrypted: i=1; AL+hErEA90pV5Q9aOteoo3U2CgAPJ8YjjUmpj5yU4hS/fPWilWNF0iS/puYzrATbrIYGrtUeq4ZMhYuBNb2MObs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ec0FK1fKSAvNAl60SIqmaXS+T9+odDblfREPmu+sYQkLpFm9e
+	o7gvLhOIkIi2Q7pd+TpXdzf9ZNHem9hQbNupXkgUjDxq+TBv5c9+xcukry+lAsYmwg==
+X-Gm-Gg: AZFdTZepnmjx3a6g1duljr8JlHFQ7+pwBJHg9DaeeooUa79V96+ZvmSxlPAR3TnbmSk
+	kqVuoFxwHUGaZiJdmm9hcYBki4VPODuwrfQpDdg9lCUl5YL4TepZ6kxlA7a7gCUExgbwXPY0gqH
+	aaHGwTWcZYR7kMaND3jJrGfZDIKVmP8jaACajUWyeLda/E/cRn31tMJE/e0eX4au3srJgRvDB/K
+	PBURVTU1TYHjo0zUYvlt5G7XLZaFro53JeN36WlA+N12UgmWfa+tgtfHB6R+mhly1ShDaGzosoC
+	Fud0PRgVtos43EuKVsyYuVDaIdVK46/XJy8JLYRZpyr2k4moMjK35RT2oEDn/r1anHpOuH9ozNz
+	j3ZmSz31+Txl0qT3X1iQwyiVaLvM5VkFWs4a89Ahr1r1fDXcm//ONRkmJ5sE2fnBz7CYFLosnVw
+	XMv4hmnPEWZswR/PeAvaeLoYNzpdyH8tiWz6kce/2/mGJhVgaraCZkG1K8s6tulIY9zS4gOe4h7
+	WCAJESBqpHwt686jMffsZ+67ozFCnkIDmUGNP06Nb1orZIqf9nB9DQacbF2HVBDcoABu6UbtmX1
+	Db/8b/9QZYPzjui+QoSQhq/nKPD+EHYuZEnIWrcaAjiw+kS1U8hUyquDagwxmPoTqoN4+cblyYB
+	lECbjfczDrMmdPlmSxJeoxKGRUTPZe9CNddbIHxsnTjbeWx/84AqgKC4pTepwGtucF1hfTYWjAO
+	XucropIJCxJU6gVQyY4yD24haFRjHEyq49PvFZiP1OF/z0PaH+mdWHEabu2vkHbhJNfq4=
+X-Received: by 2002:a17:903:ace:b0:2f0:18e:8fe4 with SMTP id d9443c01a7336-2f0666f7f86mr25231115ad.15.1795906432029;
+        Sat, 28 Nov 2026 14:53:52 -0800 (PST)
 Received: from [2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705] ([2a00:79e0:2eb4:9:7f3f:c867:d9c5:c705])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0742996aesm111551935ad.11.2026.11.28.14.52.08
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e457d1sm14495701b3a.30.2026.11.28.14.53.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 14:52:09 -0800 (PST)
-Date: Sat, 28 Nov 2026 14:52:07 -0800 (PST)
+        Sat, 28 Nov 2026 14:53:51 -0800 (PST)
+Date: Sat, 28 Nov 2026 14:53:50 -0800 (PST)
 From: David Rientjes <rientjes@google.com>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-cc: Andrew Morton <akpm@linux-foundation.org>, 
+To: Andrew Morton <akpm@linux-foundation.org>, 
     "David Hildenbrand (Arm)" <david@kernel.org>, 
-    Christoph Lameter <cl@gentwo.org>, 
+    Vlastimil Babka <vbabka@kernel.org>
+cc: Christoph Lameter <cl@gentwo.org>, 
     Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
     Sarthak Sharma <sarthak.sharma@arm.com>, 
     Johannes Weiner <hannes@cmpxchg.org>, 
@@ -94,11 +92,9 @@ cc: Andrew Morton <akpm@linux-foundation.org>,
     Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
     Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
     linux-kernel@vger.kernel.org
-Subject: Re: [patch 0/2] mm: kunit: complete the 2009 mm test suite
+Subject: [patch resend 0/2] mm: kunit: complete the 2009 mm test suite
  trifecta
-In-Reply-To: <c7a2b0d5-352f-4106-bb86-f1629bf2a264@kernel.org>
-Message-ID: <1a21a221-7fc5-d5cb-ad77-afb32faef014@google.com>
-References: <0cf294b9-0ce1-dc6f-7cac-b589c9060271@google.com> <c7a2b0d5-352f-4106-bb86-f1629bf2a264@kernel.org>
+Message-ID: <1a4f2c62-5e7d-e8db-792c-94da59486b35@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,38 +106,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 22 Nov 2026, Vlastimil Babka (SUSE) wrote:
+Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
+staged in mm-unstable.
 
-> On 11/22/26 01:08, David Rientjes wrote:
-> > Follow-up to "mm: vmstat_kunit: add synthetic benchmark for mm stats"
-> > staged in mm-unstable.
-> > 
-> > These are two additional tests from 2009 that we've been carrying
-> > internally since then.  They were converted to use KUnit just like the
-> > vmstat variant.
-> 
-> Please send series in a way that patches have in-reply-to the cover letter
-> (git, b4 does it).
-> 
+These are two additional tests from 2009 that we've been carrying
+internally since then.  They were converted to use KUnit just like the
+vmstat variant.
+---
+Resending with email threading.
 
-Sure, I'll resend with threading.
-
-> Is the slab one current? Christoph indicated in [1] he might have an evolved
-> version?
-> 
-
-This version has simply been evolved in-house since 2009 and based on the 
-upstream feedback for the vmstat kunit variant.  If Christoph has a new 
-version, I think that can be proposed as a follow up.
-
-> [1] https://lore.kernel.org/all/2e88a1d0-3a36-cfd5-3e4b-79cf4c8aae0b@gentwo.org/
-> 
-> > ---
-> >  MAINTAINERS                 |    2 
-> >  mm/Kconfig                  |   26 ++++++
-> >  mm/Makefile                 |    2 
-> >  mm/tests/page_alloc_kunit.c |  490 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-> >  mm/tests/slab_kunit.c       |  614 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-> >  5 files changed, 1134 insertions(+)
-> 
-> 
+ MAINTAINERS                 |    2 
+ mm/Kconfig                  |   26 ++++++
+ mm/Makefile                 |    2 
+ mm/tests/page_alloc_kunit.c |  490 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ mm/tests/slab_kunit.c       |  614 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 1134 insertions(+)
