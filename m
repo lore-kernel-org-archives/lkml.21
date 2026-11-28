@@ -1,102 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795892119;
-	b=1iPuUCu95hHwKgiev9DdZMO94HIn/kz1Smm8s+cPqgI7Qf/lbayzY0BJrOTHkQI6dtZK
-	 TdDqG6zY7GSmBGmtTRu8A4BU+/5e9JtClEjRemogGzF/WRGflH2xKiI+JhksHf55P4m/H
-	 hmXKVkcMolYKcB2xO2iXn9N3lmdny4KzTCZjWSwdxjCT5ZeaeR/CWqA5XVEojDKTykFsk
-	 GKVAzjkIKLnvr2KIewdlVwfLeyzxJuJ/AaU1jzbzOmSWhzFtmx0DWjPh6poUZlwWHQ9UT
-	 x6lVLXroYAHZP628k1bJYqAbYfmcrlwiBb7aFPKvPiUS8Dyf3TyQNu/mi0xknbzNbsg==
+	t=1795892332;
+	b=nR5GKjxs/k5kN55mZNlXrqShv4KA1YBszBsZ0+QTf5WyLRXTd48vURIgIVJV8QhzrX2M
+	 cRQwt8anOipCCv6OHA07LpE1L8wKdL+efHr2NvGkNCjxMRJavUvBydy+r76SoknmfFgWF
+	 +1k1UWwqNgIiLqNLyL/W2M+JDxCZSkYQD7gPMlsGWn+G5HvwWx3wNmOle8P1CQFEPHhnb
+	 3Gl1Fm5YKBcV5OrTUUEI/rw44BwLqY4CScNBNe9MqWyl3mJpimZomJuxkSDL5rmeJrr+N
+	 HbnftEn9lsmbDXWDd9Yhi2hEZLpDlurG+c42QqMNyJXt9pcdorVtm8VKCNm3JKOAaYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795892119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795892332;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IxKnP4Qe8OB2oIuJ/DJoCJ60gHBN8LD3dJtqk0Qybac=;
-	b=PaN+N1POfNq8GwAApbBxKYLhT+C3Aaz6vGy2gOaQbBDBB/1FqOhqnr/Hk9yRuITRXPwt
-	 4qi2kuDspnMOiX7Vi9NMxbzoVO18xTiUAM34DyoFbdcJ3LBnloA/eacIlkWik6SWungel
-	 dCiJN9hUc6Jad1GbwQw4pJxETpZhnEG/qjIPPfuEZY1yJ8LG/I0YfnplGrPBSlSNY1cD/
-	 RzPK8WDIUZd4wVCe1ve7yfuhCWuhf8S7NfeBWDrncIAhC8eF9+S2DHuSPjHXMMXKkTJQq
-	 yYSdjXRMwRQ0VG8OKYLXvHhO7qYNlQ73fC1fl0yX/JGnKQPh2J1JOixXPy6F3OJcSSA==
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=aD4rTXdsn68KfucIZLF2ArLa4ob32Rm7vZ+qOJ10wtw=;
+	b=oFKt62ELLM3kkqkaquGDT1n9UOzVjw4K6evzSwU32eEfNU5dyP1k4NN71pmiTkdY9ymr
+	 ix26nqEJE2o5H0wGtL+UVsjtqJw3KWFXvoYnY/C8KEuKzJRQdTpD34WWZ74hctuwSisSG
+	 vBF7IXmM3QnqF/nZXDkaDfQM0T/CNdvPILxJWMVAZOkn0tbUhyAwdjs/iWNL5jKATCHqK
+	 Q1cxAJdpH+TD7wPKEnXkUljHmC/aVYkluKSiH1hAH3472ndFFvPq+G6MxgnN2q0cOjlvp
+	 OcuCOhLXICAmV5F5cSimBNFLjVr4uU2VbAzaGhYat+pySyQmYt5LCxMM7/PfrhY1gRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="vZ/YK3Hl";
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNEiJkUZ;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32148606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32148606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3ED606A323
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A3ED606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vZ/YK3Hl
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5133831027so1260104366b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:55:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yNEiJkUZ
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-9211efaca89so38226976d6.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795892117; x=1796496917; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IxKnP4Qe8OB2oIuJ/DJoCJ60gHBN8LD3dJtqk0Qybac=;
-        b=vZ/YK3Hlm4zbSByVlzP5NnruTL054h8TpuetWRJUsw7hUU8SEssdE7M4OJfjpgR18b
-         j5PgqusHb0a2RFfxvgsTkJj+fHYHockFMm2Qh56nlpbvBxKK98wfkbNEvhZF3VHU6wBE
-         4O81wmO7m5O+AY2m5Y4FKAKkR09UevD4K03DMklkLOMo9FzBlbZMk5hEm7MSUNOdeigX
-         VjZBdQRdY0H7pOKr6aYZGgsTf3A+JesUuY/qPASWJcShU4Z93U4+P7fj2Fb1M7mYhUMj
-         E1pvI+1ASMTt/Vr3wrLsmzY+G4Vh41j8Rd2IpEYRm6xGhbhTnaVv3kXhEQKz5tUYjP/p
-         h/TQ==
+        d=gmail.com; s=20260707; t=1795892331; x=1796497131; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aD4rTXdsn68KfucIZLF2ArLa4ob32Rm7vZ+qOJ10wtw=;
+        b=yNEiJkUZF8NDD1iTBeRHMVW9ec9Ny9X5Di+BtChgS7ptox/RP0omi0XOOqSPdc9/mo
+         cABZpnauAlvTzGkvWdGRJHvwIuMXYG/nLwuBasbtWbs8MBsINR0oBPDtxIVrCteMZw4n
+         kqaumnKtwSJmOuWnRCcoc0LrlKGA/4Z8LPvW9vZ03V5xFmy0LcG8JMkhxvdwoswjIUTO
+         TbgK9G0jcbwxhIUQPvIvYrac2l0OkJjcPcZNyEB1a0OYjpxRS5XUyd2vWKN5KybnyCXP
+         5Uk4SFqflT5X7M7XmA46syZ2TpYd/2jof6wbpfZ/3mXpXgNL5e2RHnAlBzMePRXQIueO
+         cjkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795892117; x=1796496917;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IxKnP4Qe8OB2oIuJ/DJoCJ60gHBN8LD3dJtqk0Qybac=;
-        b=YTvYHE8r6E2u3bVbqJd4M1EC+yGwJnFvjCsKsoBwt1Nkrj10D+HBVgfhG2977Xb7bj
-         AvCpjW4+MTZouogy3awj0IH91dgodoiikN0nZM5XRckJLq93p8jqpWCHW/AZQ1JszgKH
-         nRBzogUa4tui4aXVeJxSbGxrifyk+AijuAds379fAM9lV6QLP20DwOW0lNqwsHZCbPQG
-         Vanmfq9ruJHIESxhCiLwbEcPhX8KUY+u8/a2dejJbPlvAofxl57totYvX4WgCdha2sXL
-         Fh3+saCOJCg4yLKmRXJ2DJj3/LTV2jrdt7FtBVeHhFgRUkPf/GIXI6D7IhO74IpsHmTe
-         VSkg==
-X-Forwarded-Encrypted: i=1; AL+hErEkSBjZvq0pGbXNVc3ciidFc186/jtA1d4eNBhxnVSNJofJGq4EFVEqCP8rCXhh97gGn5InmIjOAyf4AxE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4tXtEvrPuRQUU6c5a/czLKGFZ+eDn8JWMGJG1dnlo6oZ4k1nB
-	HbtWdcJcB2ODHU11oQKaEcozddbxaTbDqe9OJUvUMt/KktklIdXNofiSZ475Uqw42Q==
-X-Gm-Gg: AZFdTZck9PrzjaVKnTkS9DNhvvSOfIVVZJwNOcpB/Jg4CBq8GzSWsc5eXH2qs1reEaU
-	aBs/dQt7VfrG64IXgmK6YeA9vnzz/05Ux9BhjjvGejh5Mhoj3PaXE5XV2gz+ZoVecipLWcpMl3I
-	GYVN8jKzZCbd8MNbos9q5cSspNqT1m7Yzu84X+abb2a1fHrPCiNh5pFCIlYwbXEuoNKAA1uc3L4
-	N2YKutdixcRNsuwCXhyVe3ngA+f6yurf6jbSGDh4caUxBA/sgnBa2Bb5DU7htJ6HvX5OePmMQdU
-	EoQP1O/u9lrthIR2kf4Hg9LD8B+3eQ2w0dytmUlGCn2bjK+G+CVmuSbtk7xR2t+wJ3WTn2MC9hc
-	T3PfvecnpGcJ2iWpAP3LYNnMFfROCpZ/tCEYiBTv6pnSavvT9+ruHb5LMXGhhG/wjTLhZ5slywk
-	XTslwkxBvcW9sc+Z7v2xq549BQPUuqccM1FVl78j7fGFf8ziZa4PEhVjNERB5NZ6qA9DUi8L15F
-	yvd/05fLXyWQmNzaOOKMgAkyrj7rA9VUVODAedBJs9qcGM6VoWLlsX5BQQ6sZk3L5KMGAaMA4cy
-	aEBY5cnc4TeT17xUydWNlkUR3hJAQlJLUCnQWelRNC0xvEDciF0PW8Qcl7y55WI38WDDmcgX3JM
-	u4rGvnR8TJd7Q20IyBnGo9TdoGqqGRAoFTInxJgObcszvIQG8+KMXPw/Q5o5LQHVgwthSNJmRBL
-	D2+GVIi0bmhR4eWslJSlARJ1kNP6g/8X2molIveWhDawVm2f8EMt4gCZ67GBm4DA1ndSut/YEdV
-	cyb1/S8tPmETz2G7XsKpsJLYsHNHvpnZCe+8IXXndf4VTRfcKzp2AOEwAKvZZMCpN94r89RLBDJ
-	H1WIGWq9611Plg==
-X-Received: by 2002:a17:906:1b45:b0:c4c:f85f:aa2b with SMTP id a640c23a62f3a-c513a817fc7mr1691030166b.24.1795892117061;
-        Sat, 28 Nov 2026 10:55:17 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fcffdcf0sm10555066b.26.2026.11.28.10.55.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:55:16 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Pawel Dembicki <paweldembicki@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register() fails
-Date: Sat, 28 Nov 2026 19:55:20 +0100
-Message-ID: <20261128185520.852955-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1795892331; x=1796497131;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aD4rTXdsn68KfucIZLF2ArLa4ob32Rm7vZ+qOJ10wtw=;
+        b=2JI3yMVoV+pZAjMS7XAQPRkxAWiFLmKq4Hzq1Id5pPLFDJfoyGYB2sjrLhb+7DWcWz
+         kWHk6lmpFuxZayTUrp4WazxUuNDpxunbrw4T505m3I6jTd8Fufyqw/HpTe0lfGEikZld
+         gG8cfvLpc4ZkEkLbWex4yl0DHUvdXcarKd03CxgRMrnjlB1E2K9LuCJSAwf/hr/kj/D5
+         +sF9kZNFtMS0vtk1aTsY+g2fqmdJCJBksOaYoew1hXYaQTJxnAEJvkDELKmc1XjkMTuO
+         DDubxjXwV1YwGvkMlUqMbw0IL2UVo9UI+dCoWAZSxN65ns4TjDQYWUgydwxitCh+BbIR
+         9Oeg==
+X-Forwarded-Encrypted: i=1; AL+hErHcPh/TWOhBq2W7prdvYO2+7gMsh2XEEr0poqmjkiLBSRmXj2itL7/sOC9WGBloxq6uk7bVRRvVLanc5BE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LfdnPeO3EvwzBEz/7bobU0iiMPA2bqgR5ZO/xUhegNjobcvCz
+	dq0vKIBp6zJuGo48KWfTORPbBJuW3c9v9XXr8SYUls5k8cdMbs3J5ikn
+X-Gm-Gg: AZFdTZeY1JIbZfmzj5SCyl2bnoCpmU8EqMl3NM4xlclTf0n7yaxOjuDpa8cwbVpV5XV
+	2d6zpsVPWU+VJE2uTyS3+quqfzXMPIa5zOyP03gOL3EKFHxZwrYjYVYa2wC8d7kZmFpU4Y26602
+	7IcLU3Bb3WU6PuH4F5WSB9w5V0bzjroJ0AgZz9sx5yowywJ4e/NtOl0ovgvzplKCeWN2yoftBvN
+	7IYO57q8QmhjWSYKo8kKCkYzy4nEaMRErqeAOGWy3OitA4g9qOfsY3B/yfYTyqXM5lDXQF5DUoQ
+	41mBQkGoJGY8siZQAEliWpECIexhhg6bcIQdox8Rv9m4sxotFHwm7Vhe8lZwt6LB/pFXJtaMeqe
+	tMzYrEMiS4sDDdj7OLKcNQDRodUd+BSCov1qeWedk0RyWmhAnK+4mrd/D075lkBAJneUDHGMxmf
+	ENW9ef8+jFf2Ukm1Uyf+wuxYBaWpT2uE963FsDio23kj3rjHJLudS0nDCi0Ww6UFpPSjiPIrJPO
+	pFJKQjiGIu1e0Z7+ohPBR/9WP9v8UIGDe3JhWQWCsuOHZwGXBV10bxJTYMEBRdozqRB/YoVArEL
+	cDZd34dkUn5u+UqUgHeK6AzjRb4MPHMfDt55/0uabGWF9fnlO2NWT57LX5kpQbXgrnJbL5ZxKQO
+	zhKra9scAdPD801hM8nUplvzE7Hkbhve/p427InK8OrZl
+X-Received: by 2002:a05:6214:4704:b0:921:21ed:f9d5 with SMTP id 6a1803df08f44-92134af8629mr451470106d6.38.1795892331142;
+        Sat, 28 Nov 2026 10:58:51 -0800 (PST)
+Received: from smtpclient.apple (138-51-64-220-lsn-2.nat.utoronto.ca. [138.51.64.220])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm249639316d6.37.2026.11.28.10.58.50
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 28 Nov 2026 10:58:50 -0800 (PST)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,109 +90,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] staging: greybus: fw-management: align arguments with
+ open parenthesis
+From: Felix Huang <akafelixab@gmail.com>
+In-Reply-To: <awqSwYyS4KWsxaYL@stanley.mountain>
+Date: Sat, 28 Nov 2026 13:58:39 -0500
+Cc: Viresh Kumar <vireshk@kernel.org>,
+ Johan Hovold <johan@kernel.org>,
+ Alex Elder <elder@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ greybus-dev@lists.linaro.org,
+ linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <D7833FD1-FC74-4783-A24D-9DF367912EB1@gmail.com>
+References: <20261127-greybus-align-v1-1-4c096948e389@gmail.com>
+ <awqSwYyS4KWsxaYL@stanley.mountain>
+To: Dan Carpenter <error27@gmail.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-dsa_tag_8021q_register() points ds->tag_8021q_ctx at the new context
-before it sets the ports up, and on a failure frees the context but
-leaves the pointer. dsa_switch_tag_8021q_vlan_add() and
-dsa_switch_tag_8021q_vlan_del() read a non-NULL ds->tag_8021q_ctx as
-"this switch uses tag_8021q", so a later tag_8021q VLAN notification
-walks the freed ctx->vlans and can add an entry to it.
+Thanks for pointing that out. I won't be resubmitting this patch.
 
-felix keeps running after such a failure: when the change to
-ocelot-8021q fails, it stays on its NPI tagger. A bridge join or leave
-on an sja1105 or vsc73xx port in another tree then broadcasts a
-tag_8021q VLAN, which reaches the freed context through felix's CPU
-port.
+Best regards,
+Felix
 
-The failure also leaks the CPU and DSA port entries of the context,
-and the ports set up before the failing one keep their standalone VLAN
-on the user port, the CPU port and the conduit's RX filter. This also
-happens when sja1105 or vsc73xx fail to probe on a bus error.
-
-Tear down the ports that were set up when one fails, free the CPU and
-DSA port entries the failing port left, and clear ds->tag_8021q_ctx
-before freeing the context.
-
-Found by an LLM review (Claude), and reproduced in QEMU with dsa_loop.
-
-Fixes: c64b9c05045a ("net: dsa: tag_8021q: add proper cross-chip notifier support")
-Fixes: e095493091e8 ("net: dsa: tag_8021q: avoid leaking ctx on dsa_tag_8021q_register() error path")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-How it is triggered: a local administrator changes a felix switch to
-ocelot-8021q through dsa/tagging in sysfs and an allocation fails
-during the change; the use-after-free then needs a bridge join or leave
-on an sja1105 or vsc73xx switch in another DSA tree of the same system.
-The leaks also follow an SPI or MDIO error while sja1105 or vsc73xx
-probe. Reachability: felix for the use-after-free, sja1105 and
-vsc73xx at probe for the leaks. Impact: use-after-free read and
-write of struct dsa_8021q_context; otherwise leaked memory and
-conduit VLAN filter entries.
-CVSS 3.1: 4.1 AV:L/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H.
-Workaround: none short of the fix.
-
-Reproduced in QEMU (x86_64, KASAN) with dsa_loop given the tag_8021q
-ops, a change_tag_protocol that registers tag_8021q, a teardown that
-unregisters it while ds->tag_8021q_ctx is set, and a
-tag_8021q_vlan_add() that fails for port 2 (a test-only change): on net
-28a371228, writing vsc73xx-8021q to dsa/tagging fails with -EIO and the
-following rmmod oopses with a KASAN "general protection fault" in
-dsa_switch_tag_8021q_vlan_del(); with the fix the write fails the same
-way and rmmod is clean (one run).
-
-I used Claude (Anthropic) to help write these patches.
- net/dsa/tag_8021q.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
-index f91646e6024..68a82a545eb 100644
---- a/net/dsa/tag_8021q.c
-+++ b/net/dsa/tag_8021q.c
-@@ -398,11 +398,17 @@ static int dsa_tag_8021q_setup(struct dsa_switch *ds)
- 			dev_err(ds->dev,
- 				"Failed to setup VLAN tagging for port %d: %pe\n",
- 				port, ERR_PTR(err));
--			return err;
-+			goto rollback;
- 		}
- 	}
- 
- 	return 0;
-+
-+rollback:
-+	while (port-- > 0)
-+		dsa_tag_8021q_port_teardown(ds, port);
-+
-+	return err;
- }
- 
- static void dsa_tag_8021q_teardown(struct dsa_switch *ds)
-@@ -417,6 +423,7 @@ static void dsa_tag_8021q_teardown(struct dsa_switch *ds)
- 
- int dsa_tag_8021q_register(struct dsa_switch *ds, __be16 proto)
- {
-+	struct dsa_tag_8021q_vlan *v, *n;
- 	struct dsa_8021q_context *ctx;
- 	int err;
- 
-@@ -438,6 +445,13 @@ int dsa_tag_8021q_register(struct dsa_switch *ds, __be16 proto)
- 	return 0;
- 
- err_free:
-+	/* The CPU and DSA port entries of the port that failed */
-+	list_for_each_entry_safe(v, n, &ctx->vlans, list) {
-+		list_del(&v->list);
-+		kfree(v);
-+	}
-+
-+	ds->tag_8021q_ctx = NULL;
- 	kfree(ctx);
- 	return err;
- }
-
-base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
--- 
-2.53.0
+> On Nov 28, 2026, at 3:37=E2=80=AFAM, Dan Carpenter <error27@gmail.com> =
+wrote:
+>=20
+> On Fri, Nov 27, 2026 at 07:24:15PM -0500, Felix Huang via B4 Relay =
+wrote:
+>> From: Felix Huang <akafelixab@gmail.com>
+>>=20
+>> Align multi-line function call arguments with the opening parenthesis
+>> to adhere to the Linux kernel coding style and fix checkpatch.pl
+>> alignment checks.
+>>=20
+>> Signed-off-by: Felix Huang <akafelixab@gmail.com>
+>> ---
+>=20
+> You're working against an old tree.
+>=20
+> regards,
+> dan carpenter
+>=20
 
