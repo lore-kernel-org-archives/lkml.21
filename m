@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795892607;
-	b=MndAD4pktInz4aXX4rvgtQoE97A5j+94Bw6gQXDjPQhTiHY9XtWQWTcuHKcvHjUzjCGX
-	 jHlyZeCIScuSbBDjaMOCgjv3EZb5W0ZUjNqS/2URnz+91hOrj42V7vWPG1+gymFRKEtp6
-	 TLuw4YDiPTyGcscBfKMXlL8UIfw3fxkHXDKjplABaTy0rioM8bhSGksfFZEDAzoqvM8DA
-	 UaK7nrXlyL4Nu0w5tYKNUdHoNu+ASlr1s5WyGxLKFEXangvxnbkjPWMNsjBy7NmGSWk2i
-	 bxdPR9GMWKUs/fGeNjaX4DGELH9Y64j7CykhdSYu13I0iA+7iDQkwXaO76EYj8bIgkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795892607;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
-	b=HqUeM1076Y7SWLizKn6eckEQIC+tf/zUF/pC05CJr0/Vj61eB2U3kJdmjoXTO6MUnxHc
-	 4i+lyiKOsG7eGhD2l3mqktpMUCJ5ph6qhAlAlO9q72DhFGWddXKyViOUvORvFHl1eoDc5
-	 3W55+v9cicA02TtCBk/d/w0pCA8F9tzyuq4qAsDcEJUuDOV1QWeSfuBVVzsOl/n0vSH9E
-	 ObkuxXpy4tTL43u0pP7h9Odxwsj67ZVr/6jm7ZeNKa2bRq6BWaemJZRFt/67iHqUengQI
-	 6OMWG6O02CRJuxczulJWZyGPADmQ7Pr6Si0277dnRS4WEDqTCc5QzZLaenBTXY70GvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ts0WjYZs;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795892703;
+	b=h84HbkeW4aXvBeDAtHMKyuygt//ZLOaA59Bt7XaWLLFgpcLbwmVCIwTbFF9i23GoKgSZ
+	 LL/YX7F/jOR1BYkbhpiQ/T4ENixzZEYi6pukuyGgmeOHi72NufSpsUsMZx/znbHDVQNvx
+	 6LUJq5YS2QgJpjitwheIEoUogH+lTsLhquGTqgIcP6udHgjSzW/c6G65raMplSpPcAOvg
+	 OATNhG3n4gOz/4N7Fq1nXzLPwzX9hOhWRdqhKhh+XlBRlkeUVVicuX30WODSZl8BpvsYJ
+	 prdrPpgOfN5wlpB9NOamMQvBnp8ok5SGM7B0F8C7I9qFMhObifQBB+YX7ntwGyh8pGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795892703;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
+	b=XoSQApe2+Gj+dNqDuOez9CcWfqX8z2c/DWu6n0mnyK7tZfCTfsFXgvgv24BwMtAtLq0K
+	 oo3Or0+wLBWUGicNGzKADpwPAFTNWzoTp2YoiFCwWjSdAKLBrrP2cHSQtT+Uj3hXIdjDV
+	 z5oTUo2wIBbI9SH//X4Yx7OFKjY1ls7IDwO6HSgczvSllRF4dhDweoH0TPfqbM+d17eiG
+	 SfsjpmopvWrMKKqceoBkWEDDo9p4cvtGCi4blqlRxuOt0d2p8FlcOnzgHxFfPhSRYUfp5
+	 +3P4H79QMFggZS1Subz1mhrF5htSh8xdalwTvYe4TWPlWSw6pGT/etaYmEGJi0HYF5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8hqeZWM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA1D606A325;
+	Sat, 28 Nov 2026 19:05:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8hqeZWM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795892703;
+	b=CXjCMlRXbS6bZwT9yAjf6lndPdYdGSNmbQ+Rvo7w337vsmJ/POdHTXNJLKHO3kIXtQ26
+	 52hLOA+90zO7lDCvyBoPS1xJXBQrMaXYWLvopr9VTKKpQFi1oiG8Biqts/IRVs4D5OkqO
+	 FqF5SlyO5thOCVvqvb8zmxylS9KaoIjohmJpWL460Ii7Nbdd8H+QjntZtjlBkJO68V/E7
+	 W5B67PvXOQyY2RBgKQB/j8Sm0PLMnOos9MipXxK6iqc5q6mLb6LIrHP8RRmtNAzZtkPaL
+	 hqEc77kJ5PtoTu8MLruYBc8OsXbGCshvJfyRsNAi/oWouY9qVY+nWC3WW4fyKTb16Ng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795892703;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
+	b=kAmLVg6hriOwlCK5+HSXjX83LXJ520H81yQZZHqKCh+DKHBoS2aEB5JkoSo9kPq2CVEf
+	 k3NgGWCyGIouXLZOCc6l7AuRQf36ApYuzwmIvkgEEnbd8iyyisl/kwd6vFhK1h9xCOZNx
+	 jSUumfl+R316PzW3joplyGLKgTH2O74H2jU9bFbZhOrsFsrFfkTIqmNSDYmxWDi3Fzt4y
+	 ult8bO91ESVMOltDVXtGtGpD1f05gcyMZtfPRIdlciY+WE7F1B9X01fQr2usSnK5h5c/u
+	 7CCgyw2Pr+810AoBU1hOVmWZa4a/QBDgeCbADmEtMAw6wDJH5gxX5uLfH+7EGc2s/7w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD14D606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD14D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ts0WjYZs
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so1202638a91.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 11:03:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795892606; x=1796497406; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
-        b=ts0WjYZsHenlwElUDh5rtarr47h6iHRwLivp0kx3QBAM3mIHeGw5CyPo0Gq7AUFOYl
-         wpGD+UTJWlN4FmXd4Zj2lEgVoFiX3n2Iw3T/1wnFOXZbawT2bkyr57BOsom6V0mBaGrt
-         XrGchj0IE6OgY5o08rWrYjgEMwFfTozk8fKE8f+Z9pmIA33LxN/tVsP3Bwtic/yOMNhL
-         LnTIpn6OJgH1GfLblCzrNk1PKQTCd7FqjZn1AtK6F5U0zgMfRAILEZRPfljVrAlCsHY8
-         PTvN3xjgGAJPxpGD+so19/rMj4qGMNYSHpCcngURZ7C6btuUHfK++B/bt3kmHDMLRECR
-         HEvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795892606; x=1796497406;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XW2vTnpNQpEF+miED8nsZLy+w3EPfY3fsQezaBe7hac=;
-        b=fEikPlD05TzMbV44IbyYFFY5dhDrhWczQtcBte6jppCSTc2YCKf19jxPog4QfKGks9
-         6/tzgbcFkpycOBCOpGYqhrM7Gay+rGKOVemRP2NaZNYXu7IPYb5T4NPfUdpnr0CH5r/O
-         e5tICyjz4vu4n/K9Vjh9viS/CsnuVJLlOToDKDlWszeJOq1+nJkAEv8uhTgcXcnrDeo1
-         QIO5FX9JDDfuUgMEDth4Z88zr45A63NK5znrcFWBP1KICCyXWi9+pqP2dG5UUSkKQzEP
-         9Bf5WljwN3OdshQVSG+SfMDcakg4GNTAIS20m8DN8VjMRsMI8Bt7GW5I1W8lvwdegtoq
-         +2BQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFFqkc28UVcgVuLsRrvw1tViORAYeyi2JgJh3m4XELmk2M3aOAgtvPKJyCsUBh/0CKdduiIC9x5xxZqHM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xaCYMXa92BlDTYvYqsFAkYBj/M7TqOYIzx2AZQCwM+LjPTA93
-	hRoG7Yz3GV54u7bzWEbXaal8AohNGrl8dB4WZAJP/BIwt+23Wn+8SbGhgqbk88DQ
-X-Gm-Gg: AZFdTZcSWiW34pf7W6T+AfUwXfbBgnwZXeXKZS224ZaU4DJaqOZsmpPYlcySqZ2rB20
-	p5c/WJrvGfGE9g8HkX8BFtVEcZGZkoWCs4n4h4t8K/3TuhdyLQexFHz7quLh2gauRPz9QVNg1Oh
-	GwBpawU+dTSuJmOCZZ6n2+voxPfyl6rXWwq/U2yCzJRv6Vd6jlbXA7hdDWx9V1nGMjuat5fuUI1
-	J4VjOy9sJOm6qRbD4ImAvgQQe0fL+LuZISxBEbWuhpDKMLkfv+LQiI48mG6naufnmJtUrjMsfKi
-	XOyZgHQlstfQyEkvUPZE6l/vrEmVypZHpKyEl1uhB82tYE0elJwXNDzcgT4a+8swi8LqOtu8jwk
-	UvZVxa5iw74DUUAWJoZHMMZvjp1W21n4JOeaMjY85zuUdXvcFXHV6aho2E2Cy40nbfkzZPyWI3m
-	heoakAkpjLrz4XLfxD1V8rVYaAcf3Oc/99CDw6Jf4BozE0aY7nbLEPgOcsJGHzYmPRoGVmg7ob7
-	tnnrwcJVGkRzkMqeeYOfkyCDBHGpLn5LTCPA7wMJMuup/f/+nOmwtES7mps/ixQHp6liwJQnUzq
-	WyUSibdY+vvY9K+d4MPgYCzPrq6nn7Mgm6xmEHHVyvuWm6TYPdkEUHzSY2JTq6mY1Y010okicpH
-	R1J2IYCboYr8wNQDXeuwG+Ow1Jt+FWQIYNRPPiyepaePgZQLcUAH4LSe8eqj8BjEwOFVALTbjgC
-	Z1xKdE6tVTnUGR+DYQw08INr8=
-X-Received: by 2002:a17:90b:4ad2:b0:3a4:7730:33dd with SMTP id 98e67ed59e1d1-3b41c99525fmr29215736a91.58.1795892606038;
-        Sat, 28 Nov 2026 11:03:26 -0800 (PST)
-Received: from localhost.localdomain (206.135.124.34.bc.googleusercontent.com. [34.124.135.206])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm44912571a91.13.2026.11.28.11.03.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 11:03:25 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Hugh Dickins <hughd@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Greg Thelen <gthelen@google.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tmpfs: reset the memory policy on remount with mpol=default
-Date: Sat, 28 Nov 2026 11:03:02 -0800
-Message-Id: <20261128190302.24895-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
-References: <20261127230015.30733-1-evanfengff@gmail.com> <20261127161049.aa45a628196a82f90021b0f0@linux-foundation.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 35A941F00893;
+	Sat, 28 Nov 2026 19:05:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795892703;
+	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=n8hqeZWM4OXvCRldwQBGhhvJvofGQ9gpy8TD7eeTrmbzyNzFjXP2sOocQ1uIvAFFt
+	 6f6EKBeTeUiUD61f88vqXJ+oRrMNzEh2bXf6D8HvYQpGoWHrQuUEKjrNRGF2z1fPFJ
+	 uBmiBxf8szsx+KEpT9b6667rw4li8PyFUvPUgL2D5dIgh4GZK2sQORLGdbj2FmkNhD
+	 wmvY7cWrj5TlSdjxAmBIXpKXxfGxoLORUolIRL7lGIKUp4lwUNOrIeoD3eLtQhKxut
+	 zsUlHp0ke3hLay2wmztOELKLig4s6bxA1wIy7/Iz9bdLqicbL67MezQRUNJGWqfppk
+	 uVmoi/zZAXHfg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 85DA04E1EC;
+	Sat, 28 Nov 2026 19:04:59 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 19:04:59 +0000
+Subject: [PATCH] locking/lockdep: Use this_cpu_read() in
+ lockdep_assert_RT_in_threaded_ctx()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,23 +83,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-lockdep-rt-threaded-v1-1-7976173c8c49@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTuJU8WgVzEsaPsrowbItBISw
+ t2tuvwW762UYIpEl2olw6xJx6FAdhWFvhvuYI3F5PbuJOIafo3hGTGxZc69oYuI7OvaH+TYnIO
+ ASjkZbrr8rtf27/T2D4T8XdG2fQBB0i8wdwAAAA==
+X-Change-ID: 20261128-lockdep-rt-threaded-b55b31489c1e
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Waiman Long <longman@redhat.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ syzbot+7227d49ef464b1dff36d@syzkaller.appspotmail.com, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892699; l=1978;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=M6Q70FwjS3gK8WKT+pEZqDFYuamqQecaM5Af55U1tAQ=;
+ b=Y/WatsaFLxjB6zXGU0NNMbw+lDx2F/9HF0A4exN0hoF+QHVf3rt8hBSnsYKxe8kSbWUNtyarJ
+ N3BOOie6Jn3ASHOxjIztadUFFfir+jzTD2I7gYrWsF2t3abRZDDUsS6
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026 16:10:49 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-> So aiui, remounting with mpol=default "succeeds", but new file
-> policies still get the old mempolicy instead of using the "process
-> allocation policy"?
+lockdep_hardirq_context() is raw_cpu_read(). In preemptible code the
+task can migrate between computing the per-CPU address and the load, and
+read another CPU's hardirq_context. complete_all() from process context
+then warns "Not in threaded context on PREEMPT_RT as expected".
 
-Yes. The remount returns 0, /proc/mounts keeps the old mpol=, and
-files created after it are still allocated by the old policy. In a
-2-node guest, after mount mpol=interleave:0-1 and remount,mpol=default,
-a new 32 MB file was still 16 MB on each node. With the patch it is
-all on the node of the writing task.
+Commit baffd723e44d ("lockdep: Revert "lockdep: Use raw_cpu_*() for
+per-cpu variables"") fixed this for the other lockdep_assert_*()
+helpers but missed this one, which reads it via irqflags.h.
 
-> hp2:/usr/src/mm> egrep -r "mempolicy|mpol" tools/testing/selftests/mm
+Use this_cpu_read() like the other helpers.
 
-I can write a selftest for the tmpfs mpol= option if that is welcome.
+Fixes: fddf9055a60d ("lockdep: Use raw_cpu_*() for per-cpu variables")
+Reported-by: syzbot+7227d49ef464b1dff36d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=7227d49ef464b1dff36d
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+Tested on an Orange Pi 5 (RK3588S) with KASAN and PROVE_RAW_LOCK_NESTING:
+before, the WARN hit from a panthor drm_sched kworker (1 in 4 boots of
+the same run); after, 0 lockdep/KASAN reports in 5 boots.
 
-Thanks,
-Yifan
+This patch was developed with Claude (Anthropic), which wrote the code
+and the commit message. I reviewed every change.
+---
+ include/linux/lockdep.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
+index a6451ecbbe9a..d2a6840d03e8 100644
+--- a/include/linux/lockdep.h
++++ b/include/linux/lockdep.h
+@@ -644,7 +644,7 @@ extern void lockdep_assert_in_softirq_func(void);
+ 
+ # define lockdep_assert_RT_in_threaded_ctx() do {			\
+ 		WARN_ONCE(debug_locks && !current->lockdep_recursion &&	\
+-			  lockdep_hardirq_context() &&			\
++			  this_cpu_read(hardirq_context) &&		\
+ 			  !(current->hardirq_threaded || current->irq_config),	\
+ 			  "Not in threaded context on PREEMPT_RT as expected\n");	\
+ } while (0)
+
+---
+base-commit: 8e7c6217be7f8c016975f5b0954f6736b9ac42cf
+change-id: 20261128-lockdep-rt-threaded-b55b31489c1e
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
+
