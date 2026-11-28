@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795890033;
-	b=2NoaH33gT36w0kMpmS2ckKytaL42bOUBt9K0vIC47i4esTID7algCUh240sT2rGt46GN
-	 4RXvsDDgFEpXFOMnpi/geI+7oY1hu+L357ydCHepL85xmkrWJainROgxv7CH2aIfvrhmg
-	 iAxB6rLDxzmdWkjO0+pFwIyqoPpdXPRR4YLJElB1O5JVk1g/8Z3uvETtarKoCVWraQj3W
-	 49CQDmM4PXAUjQmNOSSMOTeE5wgmYrNPcVCVYKPMyO79P7fGs1nexnonwHumJ52qs0AhN
-	 48h5TMb+Vutw0ZxriYC+kycBAZADrhJXh8KK+VJipIk9j8IsPbA4dCdAHUWpxDs1PiQ==
+	t=1795890039;
+	b=GP4T6N2VbdNDLyyOKBxQU+QYB+kmZ1d4HQYpxanBIBqy1Mbh/OxSQRH8yknOUAfSNLLJ
+	 HG3yKDNn39zx5CI4r5RuZABEJiKD9EVxgGQKAIkrd0pT90qp37c8V0mdn+T9jdePBm7Vd
+	 msEo9mWR9kFFj7unNtGSSvzM/caR5DbHvtXb89ScOhb490O7PRFvHq3DKb0CQo07JMj8U
+	 0IOULFgbuYbeaKU3YRTl1ZlKfnncdIohp0HZ8EO027otlS9iS5n3CU3aToSBijPpyuwp5
+	 1P8JzU0UyO1fD9qRv27Jr+Dz6nUJ3L2lC/SEe6LU2+6GSGpmlP/tFOmZI+klDFR84sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795890033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=E+LNoliuJndycOh7l7fxGld1ch53Z7LWjZaE5/JQPQo=;
-	b=bIKb53YgCsYutHep4Mm3pHE4mg9ruU33O2R4lRgSPM7oHYt9c9hoper5ir85iiwtBVFY
-	 IJamkHP+nI9FDqNqWRzTJ1a15W9HuKM53hKIyXEqgjg0LGo42veIRSxahvi5BVEmObyjw
-	 VpnTPCu6vBcjhHqrpz03hOhD5dEX5sVY4PmZ9Rc4XfDxAKc3g35jGddsICKAUKr5sYIVc
-	 L/27rZFCD+JPvo+Q6KLUa42AKVg0F7MPinIH5mL6oA04YMOY4ETmZQLnYcYjiaPNT8yGZ
-	 pY/BdeG67lrWYSBPvhIHoBOE5ZII6DtuE29Mgg639LPounYAoiY0zqxwHSaFDoSovmw==
+	bh=OX/ogoA/Poa1YXYy+DQ2lGJp7WvqKOjJFO4iIIBZCE0=;
+	b=UjuV/DBE9xO2P3DKZeJLDU58FOkPcbNWJy7psSiooIIyil4Jmk4uFOhhZCEi2r82HKhO
+	 mRGPya8FVKLdjHAmWd5SAJDdv3cF13tAZpwttppEqv0L+QbEo1/bnEqEfKOt4s+kINZ7v
+	 dQn7EU+KSr/grB0WOjksu0yUT4h1WPi9DUD4NYHWJx71F0iAom6h10UwLuJ5KKvi3gkzC
+	 kjyFGrdd2a8p7VapPjcrQBXmOwnEPttcZ6DlQ4SYTFdCHugeDsI41QtPZW8JuaWO/JwOn
+	 UjOZAymxKvHRLgh8wuUI6KrUAjux5gTSHpKCF2Yijti/z1X5QdS+Mr4CbV3KxiteiZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05sUCaQd;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRIb4wUI;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69923606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69923606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F4D606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:20:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F4D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=05sUCaQd
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so77126425e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:20:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRIb4wUI
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso91739675e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:20:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795890032; x=1796494832; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795890037; x=1796494837; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E+LNoliuJndycOh7l7fxGld1ch53Z7LWjZaE5/JQPQo=;
-        b=05sUCaQdSspVhhhK5KhCCg6GeAOoFyYms3sHnQ9rkdfdhnvdkRggf1+K+3O+nZ8vFJ
-         HEION1TaIGYFA5kzJhdlPXnX/OC5bw1Sg9L+mKLUrwb0uUdzM1JxtNHJ2ebGiirahihW
-         1uZ25twtkprH4gze+JZc7u6U8p4/3AS7Cbijt5Qt8eIaeO15ktwgqEZA8vxF2GLyrTsJ
-         UC/GJJzT+Hqz2UZ8hjVr/AjAnWe18edMjSd3do09ON912lf5fEmcPZsmpZ1HaNOCccwl
-         Ny/4gWqXhrHPHD/IE09Ab25LjD96H7YRAq2qMdJVA9gx55MjWgRo9WNk1kNzDErxFD8j
-         vETA==
+        bh=OX/ogoA/Poa1YXYy+DQ2lGJp7WvqKOjJFO4iIIBZCE0=;
+        b=mRIb4wUI869tRHmZme3uBIW3rVNFCYKt4GkMEF+kzEqExz06Tlz/+x8jkf5OwIp3AU
+         XDsGaOOgandJiKvvIPf9tFr6sVgSwgjOGCiQrhZfAqz/Qc+3U0tYy8GNaoazko/S02CK
+         LYKR8bu4OpVNAmKWmccEUtIMqfLOPcfgqi44+85fwRv6GddVvwfkGJtKQHk6BIm+ozMs
+         1d27Pp9f7daysEQgu9eu43IS+LMHDq9KfcbyhTnukaQFhi1yj6EWuPH4Vkbxmdj8HPvh
+         +XsvxzbIQADTPdFM0Qi/XqGFVF3CcWESgaBxwUBAzrRygMeWFhy7JdAeLnszwOJcFYDJ
+         dYEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890032; x=1796494832;
+        d=1e100.net; s=20260707; t=1795890037; x=1796494837;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=E+LNoliuJndycOh7l7fxGld1ch53Z7LWjZaE5/JQPQo=;
-        b=EiT+qxf/p3uNCLGXJeqR4NuzpXFxWq93cQ079zK4YEX8b7CG4ZbSRIn4e3K0zq7ll/
-         FBsm8p3+QVkEIaGzd7zF4+YvQvP9fTA35/oq/lp8/190u1kT/3+0j15dxtf3sQfT1DHi
-         yfAbbM8T6WU7zVQBJyOe50Ft02P1c+GCNjhTh7uM5DP7B2a7vU8eDdA6FlehGvf2w16f
-         RbmteIT5x4N7d3fY2n9c27draslTTeaEoqmtcemfoI+bqERiDH3R5fvD+Ob4cO9OMtUT
-         vGqFQVoRH9oi9lzebIHY+lOUsbo27rcwflLPBbE4DkDSxTdnB2Hjf0uXLq+P5m77XkPN
-         4yFw==
-X-Forwarded-Encrypted: i=1; AL+hErHME0EIneYbtgYqrmPMFScHXnOb/IeDN4zMPGYmGsICJQg4S6NqG0bNdR1/ARlwmvZNJ3ktuxdU0wceaZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YFVcrf3813d1oe8ILYNV6OWrH69BhUewQc2IU6eEKNHSiZrdU
-	NmS1Dxq1gmV/ImysdbY84friKOMas7kjiS4PUoCwI10rFJsvhvF6Acb+
-X-Gm-Gg: AZFdTZcw/FlAY8LtQk4VnUakhg6OriZ89QFe0JdIpIxAg1LgD+nxdq1xaYGgqolDujW
-	3w/VAtefUizUrw6J9ZkhYKGfn62CEB9wdSE5eCPDY6mUwehqssA7oE56LAgVVr4ywnFqVnuzNcj
-	ZgbNNRyIZJXEqVsutILqnr4Rh7u+Q6VJfSweCBNncWOhavvQUsXWEB2Zd41t4S7fIZL2q/r+Wqm
-	+EnGx5KttOqKlUajVKNchFlEcrlfCd/n3eF7Z80EXAxmHsMtR9geeawQxMwz8jkUlePKikVB79o
-	ElifZoeUQgwVrTflQKL21dGfWn4PH2YGH0j91GSzbNrnuSXFECslKSqKnaPRf3nHgfWRHD2wp9U
-	aPVQu3cFauh5lwzf333+z7kzZaosIdUNTh5hK5aepmHmshvNFDmmD2i/gtDDiYXFKt5GKtMxs6u
-	ZVUSYR9DbNVGCShjXBeoA/ryfUcd7BwUWce6Wk0uz6qJdjA86RZbt+u000OnEY829wwA/U4V/9+
-	aJSP1OT7wcIn6fcKT9jQ1TH5lDQ8BilbbY8rvIv9aW3hOGfP5s3lyPFJer3OO4/NhVekisTsX/y
-	2AOdJ3R60vDSQ+S/FMRrWAYkzG5O3sX3RMOXVQ==
-X-Received: by 2002:a05:600c:4ecd:b0:4a3:12fb:1ef1 with SMTP id 5b1f17b1804b1-4bb8881e81cmr589857825e9.29.1795890031719;
-        Sat, 28 Nov 2026 10:20:31 -0800 (PST)
+        bh=OX/ogoA/Poa1YXYy+DQ2lGJp7WvqKOjJFO4iIIBZCE0=;
+        b=dou2DfVNwYMRHdlfZFI/CC4/okPnmAP2WKPy+yO4y15lxhlNIoP+xKgVTVISZj8F67
+         uH7v1rRPlv4iq2OUlYqer9cs6pEi2h2bbML6m6M0W48z42oqMvyh/LdkGhpnysZtU++P
+         Bu/77ZQfm1KYxvWx6icUZEoTqdQmCvrWwd6X1GvXV+zCYPuUhSLGOflSSgrf1u9c3Kor
+         nG9IfC4QSr9SQDgJUvyVXjrwx+Jh2m9jChOPKo7gIMHh1kucmJRkOA00TIGDL/DB8Jzd
+         d1uv4+A8gtkQsxhLUYXETj5xyMFM+/ePTIpfjwVTS/tFVwis+8IkIjG+m80LiVFYiHaW
+         OLlw==
+X-Forwarded-Encrypted: i=1; AL+hErHbRZykr9fe5js/xmTIx+xWDVPVPRIQ3WtdcABw+qBGe/cJt7R359c/Y1Tqq85tcBXeo0z97O2xhOMqojc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z926oGfx+1Gkq0cIH/iYj3muPFDCWNaOnbRWL5uZ3gINlWrDdhK
+	Z1bbpnfG8ZrZ57UnQNrU8dby7tgnmbf9DqwUcWJdUECxAzDzJEG06YCO
+X-Gm-Gg: AZFdTZd9iQucAE3fPzb7H9C0M6k0mZZOXwI4N7fO5SAlUas0+pL5K2lwG4ztrHgVSGE
+	DXeV90epsRmBAZB/PoJmKv3eCrFlny22FGYvnNXeKbaKV2O8akGStauexjObprCsjsGQoq5/qjG
+	nH6VL8SuM0G611WdEc8ohAeR8XBthh6CtwxWZcnl2dLJcNGFHs+Q46GThlPm1VK19qPE7L3yfDk
+	HbLopqdBQG1JZXA0+BqqxOFMqX92erhqd6yWnyUL6c8VxQuBLn37cZYSr4Q1cXus6eDqBfnIktA
+	ivY08JBOiNs+dRSmbdwrSyQEDNELb3nmyk0ow6x3n61WF4mtbS6NhF3hN3mLEdLHmeFHO4X2wTJ
+	KuIw1HLSrlv+7dJhfIu0HJLctz7BH4mWy+38aM7vNTS0d4fN3pdKNIOLfLjcR0m1+DxldUavhIt
+	6UR+QXnwnIyFe8f0ztnCfQ9HMgq/aS08DlDqI0AaQpRlP00DyQxE+TGdGem2yl+5dnIs/+Ut2Xr
+	QeucNrzj08o7KSSZe2GisPh8MxdDMY9zUKV4yTZ4K2i1QoCAiCIeKA72rXfsQErw93mDArHlrdU
+	xmLEDos4EbZvo1NWBxcRGdYt6k4YmhfpKj27VigP/p8CKrB5nZXefdSsf7k=
+X-Received: by 2002:a05:600c:c8c:b0:4b7:6942:39bd with SMTP id 5b1f17b1804b1-4bb88820e06mr571907565e9.26.1795890037134;
+        Sat, 28 Nov 2026 10:20:37 -0800 (PST)
 Received: from [10.56.169.198] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.20.24
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.20.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:20:30 -0800 (PST)
+        Sat, 28 Nov 2026 10:20:36 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Sat, 28 Nov 2026 19:19:43 +0100
-Subject: [PATCH v2 5/7] drm/vkms: add a 3D LUT colorop
+Date: Sat, 28 Nov 2026 19:19:44 +0100
+Subject: [PATCH v2 6/7] drm/vkms: add a multiplier colorop
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-colorop-v2-5-6e76c66cf1eb@gmail.com>
+Message-Id: <20261128-colorop-v2-6-6e76c66cf1eb@gmail.com>
 References: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
 In-Reply-To: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
 To: Louis Chauvet <louis.chauvet@bootlin.com>, 
@@ -108,32 +108,28 @@ To: Louis Chauvet <louis.chauvet@bootlin.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add a 3D LUT colorop of 17x17x17 entries, interpolated tetrahedrally.
-The composer locates the cell of the pixel and weights the four corners
-of the tetrahedron its fractions select. Red is the fastest moving
-index, as the uapi documents.
-
-The existing colorops and their order are unchanged.
+Add a multiplier colorop that scales the channels by an S31.32 gain. The
+value is sign-magnitude like the 3x4 matrix, so it goes through
+drm_sm2fixp() first.
 
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/vkms/vkms_colorop.c  |  19 +++++
- drivers/gpu/drm/vkms/vkms_composer.c | 140 +++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_composer.h |   2 +
- drivers/gpu/drm/vkms/vkms_drv.h      |   2 +
- 4 files changed, 163 insertions(+)
+ drivers/gpu/drm/vkms/vkms_colorop.c  | 17 +++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_composer.c | 14 ++++++++++++++
+ drivers/gpu/drm/vkms/vkms_composer.h |  1 +
+ 3 files changed, 32 insertions(+)
 
 diff --git a/drivers/gpu/drm/vkms/vkms_colorop.c b/drivers/gpu/drm/vkms/vkms_colorop.c
-index fdbdad103412..9ffc6e354206 100644
+index 9ffc6e354206..94f419658073 100644
 --- a/drivers/gpu/drm/vkms/vkms_colorop.c
 +++ b/drivers/gpu/drm/vkms/vkms_colorop.c
-@@ -138,6 +138,25 @@ static int vkms_initialize_color_pipeline(struct drm_plane *plane, struct drm_pr
+@@ -157,6 +157,23 @@ static int vkms_initialize_color_pipeline(struct drm_plane *plane, struct drm_pr
  
  	drm_colorop_set_next_property(ops[i - 1], ops[i]);
  
 +	i++;
 +
-+	/* 7th op: 3D LUT */
++	/* 8th op: multiplier */
 +	ops[i] = kzalloc_obj(*ops[i]);
 +	if (!ops[i]) {
 +		drm_err(dev, "KMS: Failed to allocate colorop\n");
@@ -141,10 +137,8 @@ index fdbdad103412..9ffc6e354206 100644
 +		goto cleanup;
 +	}
 +
-+	ret = drm_plane_colorop_3dlut_init(dev, ops[i], plane, &vkms_colorop_funcs,
-+					   VKMS_LUT3D_SIZE,
-+					   DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL,
-+					   DRM_COLOROP_FLAG_ALLOW_BYPASS);
++	ret = drm_plane_colorop_mult_init(dev, ops[i], plane, &vkms_colorop_funcs,
++					  DRM_COLOROP_FLAG_ALLOW_BYPASS);
 +	if (ret)
 +		goto cleanup;
 +
@@ -154,196 +148,49 @@ index fdbdad103412..9ffc6e354206 100644
  
  	return 0;
 diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
-index 56749ecdd17f..671c16854a49 100644
+index 671c16854a49..6aef2a6faf09 100644
 --- a/drivers/gpu/drm/vkms/vkms_composer.c
 +++ b/drivers/gpu/drm/vkms/vkms_composer.c
-@@ -255,6 +255,129 @@ VISIBLE_IF_KUNIT u16 apply_lut32_to_channel_value(const struct drm_color_lut32 *
+@@ -378,6 +378,17 @@ VISIBLE_IF_KUNIT void apply_3dlut_to_pixel(struct pixel_argb_s32 *pixel,
  }
- EXPORT_SYMBOL_IF_KUNIT(apply_lut32_to_channel_value);
+ EXPORT_SYMBOL_IF_KUNIT(apply_3dlut_to_pixel);
  
-+struct lut3d_cell {
-+	u32 r_index, g_index, b_index;
-+	u32 r_fraction, g_fraction, b_fraction;
-+};
-+
-+/*
-+ * Locate the cell of the 3D LUT a pixel falls in and the position inside it.
-+ * The three axes share the same coordinates, so they are computed once for the
-+ * pixel instead of once for each channel.
-+ */
-+static void lut3d_locate_cell(struct lut3d_cell *cell, u32 size,
-+			      u16 r, u16 g, u16 b)
++VISIBLE_IF_KUNIT void apply_multiplier_to_pixel(struct pixel_argb_s32 *pixel,
++						u64 multiplier)
 +{
-+	u32 max_index = size - 1;
-+	u64 position;
++	s64 gain = drm_sm2fixp(multiplier);
 +
-+	position = (u64)r * max_index;
-+	cell->r_index = div_u64_rem(position, U16_MAX, &cell->r_fraction);
-+
-+	position = (u64)g * max_index;
-+	cell->g_index = div_u64_rem(position, U16_MAX, &cell->g_fraction);
-+
-+	position = (u64)b * max_index;
-+	cell->b_index = div_u64_rem(position, U16_MAX, &cell->b_fraction);
-+
-+	if (cell->r_index >= max_index) {
-+		cell->r_index = max_index - 1;
-+		cell->r_fraction = U16_MAX;
-+	}
-+
-+	if (cell->g_index >= max_index) {
-+		cell->g_index = max_index - 1;
-+		cell->g_fraction = U16_MAX;
-+	}
-+
-+	if (cell->b_index >= max_index) {
-+		cell->b_index = max_index - 1;
-+		cell->b_fraction = U16_MAX;
-+	}
++	pixel->r = drm_fixp2int_round(drm_fixp_mul(drm_int2fixp(pixel->r), gain));
++	pixel->g = drm_fixp2int_round(drm_fixp_mul(drm_int2fixp(pixel->g), gain));
++	pixel->b = drm_fixp2int_round(drm_fixp_mul(drm_int2fixp(pixel->b), gain));
 +}
-+
-+/*
-+ * Tetrahedral interpolation of one channel in a 3D LUT. The fractions pick one
-+ * of the six tetrahedra the cell is split into, and the four corners of that
-+ * tetrahedron are weighted.
-+ */
-+static u16 apply_3dlut_to_channel_value(const struct drm_color_lut32 *lut, u32 size,
-+					enum lut_channel channel,
-+					const struct lut3d_cell *cell)
-+{
-+	const struct drm_color_lut32 *v000;
-+	u64 sum;
-+	u16 v000_c, v100_c, v010_c, v001_c;
-+	u16 v110_c, v101_c, v011_c, v111_c;
-+
-+	v000 = &lut[cell->r_index + size * (cell->g_index + size * cell->b_index)];
-+
-+	v000_c = lut32_channel_value(v000, channel);
-+	v100_c = lut32_channel_value(v000 + 1, channel);
-+	v010_c = lut32_channel_value(v000 + size, channel);
-+	v001_c = lut32_channel_value(v000 + size * size, channel);
-+	v110_c = lut32_channel_value(v000 + size + 1, channel);
-+	v101_c = lut32_channel_value(v000 + size * size + 1, channel);
-+	v011_c = lut32_channel_value(v000 + size * size + size, channel);
-+	v111_c = lut32_channel_value(v000 + size * size + size + 1, channel);
-+
-+	if (cell->r_fraction >= cell->g_fraction) {
-+		if (cell->g_fraction >= cell->b_fraction)
-+			sum = (u64)v000_c * (U16_MAX - cell->r_fraction) +
-+			      (u64)v100_c * (cell->r_fraction - cell->g_fraction) +
-+			      (u64)v110_c * (cell->g_fraction - cell->b_fraction) +
-+			      (u64)v111_c * cell->b_fraction;
-+		else if (cell->r_fraction >= cell->b_fraction)
-+			sum = (u64)v000_c * (U16_MAX - cell->r_fraction) +
-+			      (u64)v100_c * (cell->r_fraction - cell->b_fraction) +
-+			      (u64)v101_c * (cell->b_fraction - cell->g_fraction) +
-+			      (u64)v111_c * cell->g_fraction;
-+		else
-+			sum = (u64)v000_c * (U16_MAX - cell->b_fraction) +
-+			      (u64)v001_c * (cell->b_fraction - cell->r_fraction) +
-+			      (u64)v101_c * (cell->r_fraction - cell->g_fraction) +
-+			      (u64)v111_c * cell->g_fraction;
-+	} else {
-+		if (cell->r_fraction >= cell->b_fraction)
-+			sum = (u64)v000_c * (U16_MAX - cell->g_fraction) +
-+			      (u64)v010_c * (cell->g_fraction - cell->r_fraction) +
-+			      (u64)v110_c * (cell->r_fraction - cell->b_fraction) +
-+			      (u64)v111_c * cell->b_fraction;
-+		else if (cell->g_fraction >= cell->b_fraction)
-+			sum = (u64)v000_c * (U16_MAX - cell->g_fraction) +
-+			      (u64)v010_c * (cell->g_fraction - cell->b_fraction) +
-+			      (u64)v011_c * (cell->b_fraction - cell->r_fraction) +
-+			      (u64)v111_c * cell->r_fraction;
-+		else
-+			sum = (u64)v000_c * (U16_MAX - cell->b_fraction) +
-+			      (u64)v001_c * (cell->b_fraction - cell->g_fraction) +
-+			      (u64)v011_c * (cell->g_fraction - cell->r_fraction) +
-+			      (u64)v111_c * cell->r_fraction;
-+	}
-+
-+	return (u16)min_t(u64, DIV_ROUND_CLOSEST_ULL(sum, U16_MAX), U16_MAX);
-+}
-+
-+VISIBLE_IF_KUNIT void apply_3dlut_to_pixel(struct pixel_argb_s32 *pixel,
-+					   const struct drm_color_lut32 *lut,
-+					   u32 size)
-+{
-+	struct lut3d_cell cell;
-+	u16 r = clamp_val(pixel->r, 0, 0xffff);
-+	u16 g = clamp_val(pixel->g, 0, 0xffff);
-+	u16 b = clamp_val(pixel->b, 0, 0xffff);
-+
-+	if (size < 2)
-+		return;
-+
-+	lut3d_locate_cell(&cell, size, r, g, b);
-+
-+	pixel->r = apply_3dlut_to_channel_value(lut, size, LUT_RED, &cell);
-+	pixel->g = apply_3dlut_to_channel_value(lut, size, LUT_GREEN, &cell);
-+	pixel->b = apply_3dlut_to_channel_value(lut, size, LUT_BLUE, &cell);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(apply_3dlut_to_pixel);
++EXPORT_SYMBOL_IF_KUNIT(apply_multiplier_to_pixel);
 +
  
  static void apply_lut(const struct vkms_crtc_state *crtc_state, struct line_buffer *output_buffer)
  {
-@@ -346,6 +469,20 @@ static void apply_1d_lut(struct pixel_argb_s32 *pixel,
- 						clamp_val(pixel->b, 0, 0xffff), LUT_BLUE);
- }
- 
-+static void apply_3d_lut(struct pixel_argb_s32 *pixel,
-+			 const struct vkms_colorop_state *state)
-+{
-+	const struct drm_colorop *colorop = state->colorop;
-+	const struct drm_color_lut32 *lut;
-+
-+	if (!state->data)
-+		return;
-+
-+	lut = state->data->data;
-+
-+	apply_3dlut_to_pixel(pixel, lut, colorop->size);
-+}
-+
- static void apply_colorop(struct pixel_argb_s32 *pixel,
- 			  const struct vkms_colorop_state *state)
- {
-@@ -362,6 +499,9 @@ static void apply_colorop(struct pixel_argb_s32 *pixel,
- 	case DRM_COLOROP_1D_LUT:
- 		apply_1d_lut(pixel, state);
+@@ -502,6 +513,9 @@ static void apply_colorop(struct pixel_argb_s32 *pixel,
+ 	case DRM_COLOROP_3D_LUT:
+ 		apply_3d_lut(pixel, state);
  		break;
-+	case DRM_COLOROP_3D_LUT:
-+		apply_3d_lut(pixel, state);
++	case DRM_COLOROP_MULTIPLIER:
++		apply_multiplier_to_pixel(pixel, state->multiplier);
 +		break;
  	case DRM_COLOROP_FIXED_MATRIX:
  		break;
  	default:
 diff --git a/drivers/gpu/drm/vkms/vkms_composer.h b/drivers/gpu/drm/vkms/vkms_composer.h
-index 6da85efc5524..28323df662a4 100644
+index 28323df662a4..5546ee864504 100644
 --- a/drivers/gpu/drm/vkms/vkms_composer.h
 +++ b/drivers/gpu/drm/vkms/vkms_composer.h
-@@ -24,6 +24,8 @@ u16 apply_lut_to_channel_value(const struct vkms_color_lut *lut, u16 channel_val
- 			       enum lut_channel channel);
- u16 apply_lut32_to_channel_value(const struct drm_color_lut32 *lut, u32 lut_size,
+@@ -26,6 +26,7 @@ u16 apply_lut32_to_channel_value(const struct drm_color_lut32 *lut, u32 lut_size
  				 u16 channel_value, enum lut_channel channel);
-+void apply_3dlut_to_pixel(struct pixel_argb_s32 *pixel,
-+			  const struct drm_color_lut32 *lut, u32 size);
+ void apply_3dlut_to_pixel(struct pixel_argb_s32 *pixel,
+ 			  const struct drm_color_lut32 *lut, u32 size);
++void apply_multiplier_to_pixel(struct pixel_argb_s32 *pixel, u64 multiplier);
  void apply_3x4_matrix(struct pixel_argb_s32 *pixel, const struct drm_color_ctm_3x4 *matrix);
  #endif
  
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 05fba864cf36..d975cb684fd9 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -38,6 +38,8 @@
- /* Entries in the 1D LUT colorop of a plane's color pipeline. */
- #define VKMS_LUT1D_SIZE 256
- 
-+/* Entries per dimension in the 3D LUT colorop of a plane's color pipeline. */
-+#define VKMS_LUT3D_SIZE 17
- /**
-  * struct vkms_frame_info - Structure to store the state of a frame
-  *
 
 -- 
 2.56.1
