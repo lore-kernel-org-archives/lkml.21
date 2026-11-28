@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908728;
-	b=eJowZsMcrcd8VEPF1eErJQ6524ChspLg/guPbiiOs2szwcEn53nbGdEzcBBJRPWh/YOH
-	 DviLnncjW/rYBATuP+dNBvW3DQGUf/Fa99TX8+OPVLzvXhX1SdFXQaedBNjhl1GltVBOo
-	 tvzPgemHbEEAGLoscm2j8JhIxA/VW0pjHPomwJaI1TjYjIfKZIAMXgzRm9WzSlFRooL5r
-	 yxqqKjHq785MLOL7NBQde75yq/MCOyGhFao1JywHZ4dVrJELyTXQX6N96Wfv26eQwbRg8
-	 w07f85VktSyXqF8JLdiGH2GNAEfjTYvxM5dOXI1Bo8DKd1YiRTaead+k85CGgsb8TdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0sJOIclZ9qDMkXfjnmZ5zUNtX2TuAoksMmtGZfqm8lo=;
-	b=rNiw0K24lEAeyTgnRuCEPUL5I1v9O7LLhv0+3iwy7Gv0PycsDK0KJOoE1/3k3EBXb6t0
-	 NAxRa9duGDyQnTvRfQPykGebnDqII5WcHstcyAi8Om5cbnvA1r5Uscfa4dzDGcmQcxa32
-	 LnVsKEzVktjNTJNixgdlLQeXfYEJW88zkCXhcgGrQR3/xwEy8xh2PviyDjCxCLQTydaMT
-	 sjTL3pQg2h1NdGbq+OsTFy8qRQub+GFAodqbDgJvAqKAKJED8R/++1GonYWD/U7Ns7FUo
-	 ty6+0y1rJO6M0lKpdi9YSeKsg6PGqaL1xGuo4G3krV59T/k8VUr0R1giZaFXpwKW8Xg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXrvbCdj;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795908777;
+	b=fkXqw6HL5fRUSAx/tNmovzHs3kqi91Zc3dxDAJ7179UxzrerMRxwlLZN+Awv2q/o6mk4
+	 l+NBy1Ax0qqiAT2Xyfaz1q4e523Fu5MzREY7K3lKKz4qDkJ8oIOm6eajTqc1Fen1pSgz+
+	 8W2l1k4YJ8cc9UDKDxQ52CrjiLoDNWV69Vqv2TXCenSAhGPBF8GAFSRhPmsQy1lesC8Nm
+	 e50Rj6E9FSLzx8pYux23OdNHE8cevU42ol/l+9jIw8RbNDpmKlA2THxsR8YlqNrlyCqKB
+	 Htu7ZPju9aNGfBc5Ya6o+EUuU73LGyoeEWyqrkSqNvOKI85IIaSY5vE9oD547LR5Ibg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795908777;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zDhyJjcKPLTtb+taByALbKAiSZsC7um6gJqL2LcFhg4=;
+	b=Rfd/pl66mzSdYaNAw6N8uy3fUDgusycSKVXLZZ7zVz3Cf1LnyGv1GbPwAHZuj5WIf71U
+	 fae+0pN5V+OfSXpYqZxhsmA5r1xU8h6PhUQuBZQb/3YIez667e35hmiGdn/2LTGD1F7BU
+	 TxzcfzWo44X1ki7b3at50MhRl20nTiCjJPNt76LqxyFufC29SvLtwYXvhaXmPEVaAfxvu
+	 hX125rivLq7XOQe0offSH8FmkXa1oRityDNFTBoFZ2LgOc5HOjO4wtlc4mQ5w/whE40wG
+	 bp1nr+XAwDnWFSSCouSw91TgVULK78cCglgkOhmsIxrjonOTku08r23Xy9vTQcj9KcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fLXJMq/D";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B75606A31C;
+	Sat, 28 Nov 2026 23:32:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLXJMq/D
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795908777;
+	b=L0tITPvYkAz7n5WemhsBJyKa4YNO85ZkA2LOi7Qqan+TRbkfNTALIe43bl3n5eZIJuGW
+	 nO1fUDY4OXLsn18atFHU+YPi4B2aqddHi03geS7VlCGkcLcz2+q579jFHrCnMnP006ZuU
+	 tJV4VKen/+/4ycet680xWmZOL6DOyH0k0TpU3jrGK/ggyfVUuvkiRXGWHo9JighS9ovoW
+	 t6tQOmrxB4qGnWscYD/nMKXW+RQubqWpSvrz6wXSo/TG57buXxzE4yO1N2kermSXSScMz
+	 KW3csPSgeP8hTDAaIHel8DA2/SZl+J8PsYRdVIeSplUSi1I2csDuWjZXaNGuOH25jig==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795908777;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zDhyJjcKPLTtb+taByALbKAiSZsC7um6gJqL2LcFhg4=;
+	b=DQ8AcCasNdB5UniWaJnlco5PZKOM9e+mZr3DkF0PgELxS6fsHt2TcePz2CFoLWUsjDKs
+	 wEw9Z+GCq9ug/K9mCA4D35T7NuktSwk3fuRqFv0tP3yw+TP205dVhnbd3bAn9hRCec+Kx
+	 eTUEnAL6tGVlp/YnZCH01vLhS5Xl0ym8zL7fHzAcw6G8lVCaA3H/7Ltg4ezsa+YEG+Bol
+	 s131TjjS7d0lPt5VPij/cyq/N6ywr+0NOOYAq56QgUh4PYscS9J443CE1AMODoR1RolKC
+	 ekp0tmBEgy2OxXVyBh03Z3lRPBlEt9IkTw56vB8hTwrNYw+JmGGQrM8N7JeV32p7YKA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF6C606A32F
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:32:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF6C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXrvbCdj
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e09aa5264so5397695f8f.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 15:32:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795908726; x=1796513526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0sJOIclZ9qDMkXfjnmZ5zUNtX2TuAoksMmtGZfqm8lo=;
-        b=tXrvbCdjhhGr54G88EJquyM4WHyiRMPvBmULZq3zGwjTjE6tPdy4vWKduKA8fbm1AR
-         k88910OIpLatUHTut/mOgMr1sQQvcJPn3qV+claKfot683HlGcK7JueoRAGURPXhQjo8
-         dLgJbsL7DrazvQvsbgWGvOJJKZHiHpDbY7KitB4Xum2nplZUPpP/aIxPgWxgIP+K02cv
-         mv6hyHHFo5j0sNOUuzzkfEI118vhbE7+6MuGss45jdP4NulhQkB5dshN0AgWkSt8tCWK
-         mBqKSdkHECfeHSJt/YEhbuR8f1pktJwN6HQZEzoVioqwcLsxptSs/jCi+46xSeoZE/rC
-         1Oyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795908726; x=1796513526;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0sJOIclZ9qDMkXfjnmZ5zUNtX2TuAoksMmtGZfqm8lo=;
-        b=Zj2/LIRcaaTxIS4MR7/Yi6jLfLABMuCSZ2xq9M971YTBfJRPj/IL78QRQrICf96qCl
-         Qq1o0KoojeXt1o3pkb1/YNfbsAUHdJG6GJr/rKMUF6Kn56HSpR8au/Uyh4V5tFBPSzGR
-         7yphgEK+Kom6sWARLobryJjxmBrdQb8nGgRMRjAEdz/Q9K0VBEwHQLPcFz03+KuOhRsb
-         kqrn2NrVXNZie29NU14mqXldr9nYbjDDQw2wya1Bx3aJMTRDMQex6Pf/kmRqNFTDxqmr
-         S7s9Cz1gZIrYgfpdgvZN1y29O+OnpIDTMhlx5LLuWv1xuyZi2GJxld/jNmsTZwXV0/Ay
-         iGTw==
-X-Forwarded-Encrypted: i=1; AL+hErGmxxYW5FXvixGrHHVZwyz5NUTQWFfji3ykESOidGzWq8vM/aKt8U1nh6wnrtdcLtWPbfytPskaZ9HNaPo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/E70wrIi668QCbJrMC265/VtxoY2ZsbPyN2UZe1cY6S240iCLr
-	Y1A/0TzxKL3rTK8a7c1WijA5GLBjvWEKcY2mTjAd/Dpu4AOT0lyYPZn8
-X-Gm-Gg: AZFdTZf5PQ6U269iZO59NJaNLvLgz0w3/rzZTYsYRV3a3YhjhmR/e9GYbjMBnYdLO99
-	cegyZRcM5gHo7wATtHRdXY3J2lKnNhPIPJGHiOPDklfaD6xJLDS8aBuVK9UTH54FaSEdvFhC3ax
-	4H/aYvlOCo0O30CrxUsWGc0MLES5PhHEUmX2lZYS7wi5X/9hvtQc4yhQ8+S8EygaYey0r6oJQqN
-	wfwDS1OhLq8Zjthj/sMmNw5hY3+SiQ8npDnOpF3CarZ4WU1c9gUcNotY2WGbFgTnaeWYdrcmlrO
-	vrSoC2zoQ1elTlijI8ZkIQnNmzRoCCV1u4p2yllEdFeFVYyl61mBoflbXKcU1/VmtBLT/lCR3C3
-	ITfXyTCsGv2YrXKZAoypMYSbZm64cg41yV5ivWUXYcNUo1oTZm01jhD1NYPPlDPVU85s0MadPYg
-	3ZyiLFNwBTBenEen5MVU17nvFqHHBf3httstSj0bXjOwHQ7VNFSSGHeWJhPv+4K6v5xZ2hnrd05
-	Qq0q47LmKifHB70vTLFSqSLxmp2otgQqVduQk7F/xizgb9j+IUp/Q4u3kcGVuEEm5rysdjlFhtU
-	B/hqL9SjnWFJSwnrpjCWPHzKHzkO62zuxQ/NZy2zFbcyXB8UGbzoQj1fKoht3MHwycz4YsPX3Ok
-	=
-X-Received: by 2002:a5d:5d0c:0:b0:4c4:64b0:9379 with SMTP id ffacd0b85a97d-4c464b0954bmr519775f8f.57.1795908726256;
-        Sat, 28 Nov 2026 15:32:06 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm10540130f8f.53.2026.11.28.15.32.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:32:05 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Jeff Johnson <jjohnson@kernel.org>
-Cc: wcn36xx@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH ath-next 3/3] wifi: wcn36xx: enable MFP (802.11w) support
-Date: Sun, 29 Nov 2026 02:31:57 +0300
-Message-ID: <20261128233157.966718-4-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261128233157.966718-1-vlwwwwww@gmail.com>
-References: <20261128233157.966718-1-vlwwwwww@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B128B1F000C1;
+	Sat, 28 Nov 2026 23:32:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795908777;
+	bh=zDhyJjcKPLTtb+taByALbKAiSZsC7um6gJqL2LcFhg4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fLXJMq/D/DT1T7EbY+uhN3i904HL11xxsucfNpCYSOBDmyp6jlmAdXlOp0Z1c0g94
+	 rIzJvqppp+QwD6GqmiReu8ZycPHMmPpf/JD+Y+c0z9s6XmDRjqw3ayfdUa19geFqMp
+	 w5hgsx1vSJWO7Xlgu1J08v5wRKNNOyirsAz0yrdoyyvFjYL3GOKGZYHsDuP4dEqIVW
+	 aJtAl8HD5uIttot5QAAtXCFVgGA9fJGSrGEMiO+7XdoPgnHXtrYU4iPccN/KLQMKOv
+	 qPESWuzuJb/2r3dIVH80JbUxkAwBAdkQ29BTh6Xks4cOzS/b7NJMdWJCONmoBRglHE
+	 o+7wMFg2n4HCw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 38F3A4E2B0;
+	Sat, 28 Nov 2026 23:32:56 +0000 (UTC)
+From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
+Date: Sat, 28 Nov 2026 17:32:55 -0600
+Subject: [PATCH v2 1/4] dt-bindings: vendor-prefixes: Add KickPi
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,89 +82,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-k5c-dt-v1-v2-1-eac2647049cd@gmail.com>
+References: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
+In-Reply-To: <20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ Andre Przywara <andre.przywara@arm.com>, 
+ Paul Kocialkowski <paulk@sys-base.io>, 
+ Rajan Yadav <rajanyadav0307@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795908775; l=1315;
+ i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=qtduEcF5xcdlysL8TIQkwsicdt+h8xLmoRokkC9Xer4=;
+ b=LffeeveS9vTabFdLmJdqcsBpMxfVMUdHe1lXkrO2a/7VtnvjmZj11fypBZaYytA3W/RftBnFg
+ su7FtyrvIELDIJ9db2EbxmhHK+eE9xNIF2F/jLmei1ZRagL3xMxWvkC
+X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
+ pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
+X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
+ auth_id=1391
+X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
+Reply-To: rajanyadav0307@gmail.com
+Content-Transfer-Encoding: 7bit
 
-wcn36xx does not currently advertise IEEE80211_HW_MFP_CAPABLE or BIP
-cipher suites, which prevents connecting to networks requiring 802.11w
-Management Frame Protection (MFP), including WPA3-SAE, OWE, and
-WPA2-PSK-SHA256 with MFPR (cfg80211 rejects IGTK installation with
--EINVAL).
+From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-Enable MFP using mac80211 software crypto for protected management
-frames while keeping data frames on the hardware DPU, following the
-same pattern as ath9k, ath5k, carl9170, and rtl8xxxu:
-- Advertise IEEE80211_HW_MFP_CAPABLE and the four BIP cipher suites
-  (AES-CMAC, BIP-CMAC-256, BIP-GMAC-128, BIP-GMAC-256) in
-  wcn36xx_init_ieee80211().
-- Return -EOPNOTSUPP without logging an error for BIP ciphers in
-  wcn36xx_set_key() so mac80211 installs them as software keys.
-- Set IEEE80211_KEY_FLAG_SW_MGMT_TX on CCMP keys during SET_KEY so
-  mac80211 encrypts unicast robust management frames in software,
-  matching wcn36xx_set_tx_mgmt() which always sets bd->dpu_ne = 1.
+KickPi K5C with Allwinner A133 SoC is made by
+Shenzhen Kickpi Digital Technology Co., Ltd.
+Add a vendor prefix for them.
 
-Note that WCN36XX_TXBD_SSN_FILL_DPU_NON_QOS in wcn36xx_set_tx_mgmt()
-does not invalidate CCMP or BIP MICs, since the 802.11 sequence number
-is masked out of CCMP AAD and excluded from BIP AAD. Using software
-crypto for low-rate management frames works uniformly across WCN36xx
-firmware versions and supports all four BIP ciphers.
-
-Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, WCN3620, firmware
-CNSS-PR-2-0-1-c8-00048) across Open, OWE, WPA2-PSK-TKIP,
-WPA2-PSK-CCMP, WPA2-PSK-SHA256 with MFPR, WPA2/WPA3-Transition (both
-PSK and SAE), and WPA3-SAE/SAE-EXT-KEY networks, including encrypted
-TX/RX Deauth and AddBA Action frames as well as broadcast BIP Deauth.
-
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+Link: https://www.kickpi.com/
+Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
- drivers/net/wireless/ath/wcn36xx/main.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Changes in v2:
+- rebased on next-20261127
+- moved AI note from commit message below "---" line
+- the trademark sentence dropped
+- the subject shortened
 
-diff --git a/drivers/net/wireless/ath/wcn36xx/main.c b/drivers/net/wireless/ath/wcn36xx/main.c
-index f7e0a4aa8..f31a55f4e 100644
---- a/drivers/net/wireless/ath/wcn36xx/main.c
-+++ b/drivers/net/wireless/ath/wcn36xx/main.c
-@@ -530,6 +530,13 @@ static int wcn36xx_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 	case WLAN_CIPHER_SUITE_TKIP:
- 		vif_priv->encrypt_type = WCN36XX_HAL_ED_TKIP;
- 		break;
-+	case WLAN_CIPHER_SUITE_AES_CMAC:
-+	case WLAN_CIPHER_SUITE_BIP_CMAC_256:
-+	case WLAN_CIPHER_SUITE_BIP_GMAC_128:
-+	case WLAN_CIPHER_SUITE_BIP_GMAC_256:
-+		/* Handled in software by mac80211 */
-+		ret = -EOPNOTSUPP;
-+		goto out;
- 	default:
- 		wcn36xx_err("Unsupported key type 0x%x\n",
- 			      key_conf->cipher);
-@@ -539,6 +546,8 @@ static int wcn36xx_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 
- 	switch (cmd) {
- 	case SET_KEY:
-+		if (key_conf->cipher == WLAN_CIPHER_SUITE_CCMP)
-+			key_conf->flags |= IEEE80211_KEY_FLAG_SW_MGMT_TX;
- 		if (WCN36XX_HAL_ED_TKIP == vif_priv->encrypt_type) {
- 			/*
- 			 * Supplicant is sending key in the wrong order:
-@@ -1447,6 +1456,10 @@ static int wcn36xx_init_ieee80211(struct wcn36xx *wcn)
- 		WLAN_CIPHER_SUITE_WEP104,
- 		WLAN_CIPHER_SUITE_TKIP,
- 		WLAN_CIPHER_SUITE_CCMP,
-+		WLAN_CIPHER_SUITE_AES_CMAC,
-+		WLAN_CIPHER_SUITE_BIP_CMAC_256,
-+		WLAN_CIPHER_SUITE_BIP_GMAC_128,
-+		WLAN_CIPHER_SUITE_BIP_GMAC_256,
- 	};
- 
- 	ieee80211_hw_set(wcn->hw, TIMING_BEACON_ONLY);
-@@ -1456,6 +1469,7 @@ static int wcn36xx_init_ieee80211(struct wcn36xx *wcn)
- 	ieee80211_hw_set(wcn->hw, HAS_RATE_CONTROL);
- 	ieee80211_hw_set(wcn->hw, SINGLE_SCAN_ON_ALL_BANDS);
- 	ieee80211_hw_set(wcn->hw, REPORTS_TX_ACK_STATUS);
-+	ieee80211_hw_set(wcn->hw, MFP_CAPABLE);
- 
- 	wcn->hw->wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION) |
- 		BIT(NL80211_IFTYPE_AP) |
+Anthropic's Claude Code (Opus 5.5) added the 2 YAML lines in v1.
+For v2 it rebased the patch onto next-20261127 and ran checkpatch,
+dt_binding_check and dtbs_check.
+I reviewed the code line by line, ensuring correctness and purpose
+of change.
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index d307d3f6294f..8dac6e3b7e85 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -927,6 +927,8 @@ patternProperties:
+     description: Keymile GmbH
+   "^khadas,.*":
+     description: Khadas
++  "^kickpi,.*":
++    description: Shenzhen Kickpi Digital Technology Co., Ltd.
+   "^kiebackpeter,.*":
+     description: Kieback & Peter GmbH
+   "^kieweg,.*":
+
 -- 
-2.43.0
+2.34.1
+
 
