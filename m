@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909243;
-	b=sX8cxU5tTvaN38nJwzlfq/88KtzjnhJcx2w7nNRObj41MtUsdlJgey6H6ZM+sIkme6ZO
-	 9Es4V3gumjepWjG42bf19CnINqd8Lk88cy2mkl+iHegmiFnd0i3ZhF44wfGx5XhsM7CQr
-	 aZM0eFiDoXcDm6QMSO9bk+x0s5NYgoZN/TYsNYvme/Y0EIfue0Da9naNp3DUHwTMmwR5Z
-	 YwT3qQHk9cOZysHG042kF6y3SdKvUhIvvAZEFPlOz0bAhRsVjKPsLDi3nFXbO6JZA+sP9
-	 elqt3KVudjOHFCwzS/4JPPpF5+Klmxqv6/tTeAIEfS9azSGbHdxkwq6fYrHK0C13fww==
+	t=1795909239;
+	b=FtRzKb620dv8s4o9bAFn/p0X3gVhSo5qE96//kFKq2LSyGn5MvuCRdanlePtfLWw/em4
+	 fmYfi8cAb+nV5OnivyZ/yw1enpZqMTxoNmmB2VmgJg53sAIAwd2X9xWqSP9NRNuIAYMQv
+	 Ey92mQ/FRuKmxm8bKpxcEXFEyHXt0lqvVRrv9vQLXgofsNnNfiTCwJUjTjU3DydHV57EA
+	 EthJ1qIXO0l8/F6Sm9gftWqSpRelIdXTQeQrAh8Xogi49vrOdYbPIBMcelLEm5eD/OTtO
+	 WBNxe9UicOFi8UgbH1Ig/KoSl6hTQ9uqYE94AGAXUhHPg4Voute9HbVi3E8pIQWIKiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795909239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0uz6Hf36q8V5AK6BSJTuwcIkl4YmEPLjfh0fpS0BB8U=;
-	b=bO9hAH8AN7foQi7JAC5h8cYjjnPOUarL62zqnF6i2hcRUjRYSEn8pty/OvFx//Q9g9EY
-	 rnu0u1sDZuj9Bq8UcZsAh23FgZr/hhmE/pRwi8vNspRxidNfE4sQHpX7iq1B13sp5p53H
-	 ndtqeiVTR0KkhNDwIx5lGhiswlUmzTtmlZLqJ4Ab/tT/OvMjpJiUOYKnBRulFoEL0xKdx
-	 01JuZ8RAmcG5tU3N2U7TnywKumGP3vKSiwuFnFH8nmG6D8B2LnHXY7FKws1L0FMoQIJLu
-	 E2W2JLO/tSazvoVPWRCFROXl3iWikcDdECg1jHVWWyriUFv18NR7uXE3OWRI2dDiqDg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tozmZWON6cgObLbO6nPgjdbm2DM5AvOKdtD63Bd5pe8=;
+	b=Iiy8r4TlzhvM3GiqVO2ES7Zfpq8t5JTySyQVObgoBYrh9E10UeH01Tc8nv8d8oKqoJaj
+	 tW1Me/5KO1CMYkLmBGbMalSlqjHm1lDxWBLF+RTHXqzgFyJV74yIoDtL8DLpBFrbhjMFU
+	 rsN4Dh4O449tj679CA9nQJj2fR4fwGuNDJUz3Ai6U/2Rf5RTpG3s0fbkyC/i63slPabOG
+	 D0nbgCWqn2vO0JVtg39vjy0ECQOAniN8xckI70GdEnIVdZ8+qGqNjPMW5DkFlTmCSv6cN
+	 GBw2um/6w/vTc3enlAFxHZHL5OMXMw9GOz6IpYfK2OAoc+c6OUixHuOzX91WBui8TjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=JFvtKya1;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=TfFpAi8P;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD7A606A6A4
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD7A606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14A5606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14A5606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=JFvtKya1
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5126505cb3so1219779966b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 15:40:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=TfFpAi8P
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so1510711066b.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 15:40:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795909242; x=1796514042; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0uz6Hf36q8V5AK6BSJTuwcIkl4YmEPLjfh0fpS0BB8U=;
-        b=JFvtKya1rEF8Sg192+dqVdatdIZi2iaV4pPq5MQkZHsME17swJAWCt8FpHf3570s1V
-         B8je8fopjoCjI8WGVTOhtID/61lHW7JxIqtNDKwXrEd/h8rYGYtn3go8BUHRnKOqYjfP
-         MbJvqEyILYJim1IRFPEgJ88KO+zF0I/k6DJ09+S/E3Bp+9Px/mA0/ftonXUhq3rbbNTC
-         kjJ9is/fBTT6oEd2Xxcz9pbFLwgOqT7iAMAG5Gh5t8VDmraJaHcVqhPiIv0zQEOOl8YP
-         qJsxopAz3c3pjOYFcj9izTVIclU5RlPYQNt3FQZRMHM5qmQdvwrM+wuGQkg9ga/zAtw9
-         atcA==
+        d=bairaktaris.de; s=google; t=1795909237; x=1796514037; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tozmZWON6cgObLbO6nPgjdbm2DM5AvOKdtD63Bd5pe8=;
+        b=TfFpAi8P7F0jdTjSV2HO7zN0AnYnqYLV/k6YIYBSTw8gwbCaWw6DFDmWqFtlcpUW5m
+         v7kjnC4QNCNU0ef6uCe8rwE4sKSL39Ov7wey7FLBpgsBZT684BfQWYjsHwtdjviLu8u3
+         T9RT+jwcyQJB45Zc5AqqDAwbPSOYlMvPccqlaK2HT+OUpxOBWAhq1Pqlk+tCUAaVNlzn
+         9RzLf4wKdfRMkPnx7DOk/v2fOYpd6QzrSFVVsnUvraQ64LORW3MiTzOXduneqiBaLtYr
+         oMqJeAhbrhyIkfrhejhiiIWzbdzdbACyEGmrUfm/44Gbtn4ytarIfCDmxdoWabRIVdwa
+         t7Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795909242; x=1796514042;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0uz6Hf36q8V5AK6BSJTuwcIkl4YmEPLjfh0fpS0BB8U=;
-        b=nCkaH3qyHiBq2Tm4cF8jWlybeK6YLasqAxFGkm366zBKQg6SXthDsdGq3rkY5yCdkb
-         fJjOf5lFf1mqXDfkLptZFtSbP6Zm5iDXATFwT/tNFxwidvgJzSO+zvvPllyb9GA95V/x
-         pywT5C08D++M8Ydj6CHox7+6uJS6UGp9Rmit2iEns9lL/N4DveWxM4nzDtgdD26km/zT
-         sO4+6Fc8qfvYz/+oKwdAndLPA4aIT1fmluGJqpVizSHwx/jyJOppirJYckzx7xeeS4kR
-         1v4OaDw/NYghBXi6FjswK6Cn45extqNWt1viB90njUBHhEUIBGkOSqMzxW1ikajWUO2S
-         lwqw==
-X-Forwarded-Encrypted: i=1; AL+hErGzNamBcQoCTRcBsL9OWC0LCRA76v1dNK6/eUVxeoLAs7B/w5fz9lIqZqbe5xdTqvPbeh8bQDh/+jxIHcE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MWRufkjlwe8iOmQId+c1Mle87tkXef/N7VbGh7bAb5fX4EzVN
-	XcbbZaIQ+jfZcfx4+rf22RR1lFa78ptp/5VdgHtO7/OvwBAg5ShEo8OQkJcyrpgoHA==
-X-Gm-Gg: AZFdTZenAM+ZA6kvs9x0ztuYLFRxzWaRC7QASfchBK3XfR545hUD5mjwj+Q7StTgjtx
-	lV3HbW5bJKt5LH5NbJ0bwHL5a95tAkQsaYIC3WwCS8YPc99JV+H5KCVGjgHC7rM4hh90i+Ygi+d
-	uQDTm+/pTKNTEyok2VUIm5dIcJb1qsOTQeYKgGQKbWYUqu9KQh0vBd/iFICSja7MNRNPE3hkDi/
-	gEcE9I55Z06T3RNDiMKwynInksHuJjIDQ7D9MjUM6Q49U9eAKxI9Fo3aYaY6RUfG4ffVWTvcqYS
-	ojBy9rZqx+RKj2PE4E99wAlKcftdqLMhPm/4a2aVa2GnF90AN/Qu6ErjZYee5DrXIy+6g3X16EC
-	OZZH0+zHsdSjEn7gOesSysyGzFSpw8xXZLNNdpx/hrsAfaEaDXMnqxhFB2oLjlnzwIrEPsqrwJH
-	c4SkIkOLEEA4tU/H0/JTjG2mnPHKZKuf3cjBjtFnxORNNzgu5GECLuLDSzmLA28PRMpGPh4G3Wn
-	bB+q9H+C6XzE05Mjg/tm0M58eqKhI6RQmEbujHWawMWexGYvaQ5BPLlxvLxR28QYhIozVvGx6Mn
-	9FAubERolEKKst9fpIfqUdVAaj4DUstsZmI/MuQzVfvDXBzj1tibEtAis7tlK9Y9IxzZOAThOSS
-	PtfaYQ5aS+9ttfm+XTPgSd106j9S4pn3xTM0BciP/OOMZ9ru4709DjkOMWPD0ujqlweCdH4sUed
-	aFmS3hSc6G+sNAaQfe+Ncp2AtP3g4/ai61TXqcTNiIM9DdIUpQ84KwgyoXSj5j6MNqJj0gf51eG
-	mLq0864Jx6snpZ9WQcGNaEEUBxUclSxQuSnTwIwV4emNaae1rTLssQn3HM8ybIJhJ59rUEfn5Rf
-	3iLJ20+o2JG7UQ==
-X-Received: by 2002:a17:907:3e28:b0:c41:7e99:c6c2 with SMTP id a640c23a62f3a-c513ac99405mr2485050466b.44.1795909241845;
-        Sat, 28 Nov 2026 15:40:41 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795909237; x=1796514037;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tozmZWON6cgObLbO6nPgjdbm2DM5AvOKdtD63Bd5pe8=;
+        b=XVH9yky8BWGMSk3JskyL6B5wIWiQF5VPPbmNaLmPebW6qeLZi4aWlpvQCOz5B3N3cb
+         gplQe1MR5iDjRXRirlRD72NTxcfYVRgvc/aY72OmlfJtonEMJDQPWebheL7H/UTdnUFG
+         adqLtDthkQU/StjU1WALoY8vOA4jyOrvZMQys2LQTm+0uPZn4Zf6DmUAPR/kQ817I26r
+         je6fELHdk814tQbCpMQ3BdUqO9x42ibDGsppm2QqSZGl0d/iWBASLUlYOkoBiPP2N8Hg
+         BSif5DY+9Cy7OnyV65nBzXYkaTCniuPorGgakuIDI5wzZPQQYeDi3RvgV4VNFzG1zRYB
+         WC+w==
+X-Forwarded-Encrypted: i=1; AL+hErHDkzw1Q5Nd5AWcWmnVuYn/uJ1Tsmrc16A6LJhzjhsIgEctLAQCkFTQx228hYR1JApZAyI+x5X8WL/u3z8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8bINoCl8j/uxNyhX788zaaY2yvNqGcTkUEFwhgF3BiwFXp4F2C
+	345JDdMJniQLLa5FjQDwuVtqFdqgkza1r3fHvXr2olak55CUyQQtqGgGEAIzUUpeiw==
+X-Gm-Gg: AZFdTZcmbHnBhNv9DUhZ4yay4/6f3YsqLEQOxsZb09+Omvgqkgghim6skUBYQp3LDVe
+	syLvs2BPV5jLvwDJkIZ/K/srqF09tuAGFpRXMmsvUGI7JV2KtCDRI1/dnyjbUWQa7YsY16No/Ow
+	qmUlNsnVhYtSKRP+Bl8zrgu0gEnG1iDF4/w0ycAadjI8bCQQ5wCr9F6g4eKzSfp16mz5m3h/cbB
+	/NPaE5VvCfxr4Az6RXgP8LyIdKSTCdsuLrovyJ20mHKxqXYAa6TX4f98D1iC+jw7zZN0po8XRAW
+	7InBoSSGcgK4ciGUDAn1NfqarHj8uJGLTG0KL6nN30Dtp/Ag2ldhscP/HCAPC62IKnjVhs+FG6w
+	CBirmAazo1KKjvv7gx2k4fOB3U8YEbx9uJ6JzkeZcUTENGMGGblgS7YOa0EZ3t36OcObUrBJY/B
+	AdZGx4EOU8ZJrj8DHwKrmweErDd47bBaw3spBniQn0xYyZ5PsdMxj1AWe6cWFUoJrzP7zkK1MBL
+	qOLuAzsjqKRWl9xirj8a7RaN2UJd6Y6BvGS60+Mi5s9IzIEYv5SsXoNOvlH1v4ZzjEIcYPplZja
+	kakdIG80rN6bT1dGxuc9TmmYaG2fzAeTzk/oZMA++BdVIolP2VE7YLFtCTM1otvnwu7mjad4oly
+	dtYP0xZMgKDgCGW/6mST1Ecd6Pkt9QdSRrB8CENpL7/NnA7IpDjk36hAQLKDfHYzDGAALGdH62G
+	6/O8XgIzhYCXP9n5w/hOSowoiarbfjU9m95YcLeoROkXHTrHcrU+xLN/lr0JuF+37bjqJQKalhI
+	wXfLZemGHcIsjEqTuXh4UZO/ngMEW4xKGHxRcUQDuYKy8J/AOJF7lVXKRJCwIGcxg0EN4ffdbzS
+	N74sq9w6AJjiGA4=
+X-Received: by 2002:a17:907:a890:b0:c51:24a3:fdcd with SMTP id a640c23a62f3a-c513aace71fmr2419203666b.17.1795909237082;
+        Sat, 28 Nov 2026 15:40:37 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afec08asm1011946966b.73.2026.11.28.15.40.41
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afec08asm1011946966b.73.2026.11.28.15.40.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:40:41 -0800 (PST)
+        Sat, 28 Nov 2026 15:40:36 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -104,12 +103,10 @@ Cc: linux-wireless@vger.kernel.org,
 	john@phrozen.org,
 	toke@toke.dk,
 	Christopher Griffin <christophergriffin05@gmail.com>
-Subject: [PATCH ath-next v7 03/10] wifi: ath11k: enable airtime queue limits
-Date: Sun, 29 Nov 2026 00:40:32 +0100
-Message-ID: <20261128234039.2255455-4-julius@bairaktaris.de>
+Subject: [PATCH ath-next v7 00/10] wifi: ath11k: airtime queue limits, airtime fairness and a driver TXQ scheduler
+Date: Sun, 29 Nov 2026 00:40:29 +0100
+Message-ID: <20261128234039.2255455-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128234039.2255455-1-julius@bairaktaris.de>
-References: <20261128234039.2255455-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,59 +118,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Without NL80211_EXT_FEATURE_AQL, mac80211 applies no airtime queue limit,
-and a saturated download moves every queued frame into the hardware TX
-rings. Set the bit. mac80211 estimates each frame's airtime from the
-rate ath11k reports through ieee80211_tx_status_ext(), and charges its
-4 us floor while that rate is unset. Only the PPDU stats set it, so
-single pdev chips, which take the rate from the tx completion instead,
-would stay at the floor; set it there as well.
+ath11k sets neither NL80211_EXT_FEATURE_AQL nor
+NL80211_EXT_FEATURE_AIRTIME_FAIRNESS, so a saturated download queues
+every frame in the hardware TX rings, where there is no AQM. This series
+sets both, registers tx and rx airtime, and runs the TXQ scheduler from
+the driver and from tx completion.
 
-With the series and the AP pinned to VHT MCS 0, a TCP download to one
-1x1 VHT80 station keeps 22 Mbit/s while the sender's mean RTT falls from
-526-587 ms to 42-44 ms (three interleaved runs per arm, default limits).
+IPQ8074 AP, TCP download from a wired host to one 1x1 VHT80 station,
+default limits, 20 s, three interleaved runs per arm, measured on v5:
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+                        Mbit/s              sender RTT mean ms
+  auto rate  without    92.9, 94.4, 94.3    111, 232, 231
+             with       93.7, 88.0, 93.6    124,  51, 167
+  VHT MCS 0  without    21.4, 22.3, 22.6    587, 550, 526
+             with       22.9, 22.2, 22.3     44,  42,  43
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v7: no change
-v6: report the tx completion rate on single pdev chips, which stayed at
-the 4 us airtime floor
+The v6 changes to 5/10 (the share of a multi-user PPDU) and 9/10 (ending
+a round on a full MSDU idr) do not act with one single-user station
+below the idr limit, so the table stands. On v6, a routed TCP download
+to one HE160 station at 883 to 923 Mbit/s logged no "failed to transmit
+frame", six runs with aql_enable set to 0 in debugfs and six with it set
+to 1 (IPQ8074 hw2.0, WLAN.HK.2.9.0.1-02146).
 
- drivers/net/wireless/ath/ath11k/dp_tx.c | 6 ++++++
- drivers/net/wireless/ath/ath11k/mac.c   | 1 +
- 2 files changed, 7 insertions(+)
+On v5, airtime weights are accepted but leave a 2x2 HE160 station at 45
+to 49% of the airtime against a 1x1 VHT80 station at 1:1, 4:1 and 1:4,
+because the firmware serves every station with frames queued in turn.
+Ending the round at 256 MSDUs in flight, as Toke suggested, gives the
+HE160 station 65 to 80% at 4:1, but at 1:1 its aggregates shrink from
+258 to 100 MSDUs (one run) and the two-station throughput drops by a
+third, so the series leaves it out.
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index 25a91681a2192..d4c98a2459ff0 100644
---- a/drivers/net/wireless/ath/ath11k/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -650,6 +650,12 @@ void ath11k_dp_tx_update_txcompl(struct ath11k *ar, struct hal_tx_status *ts)
- 			ath11k_mac_he_ru_tones_to_nl80211_he_ru_alloc(ru_tones);
- 	}
- 
-+	/* Single pdev chips have no other source for the rate reported to
-+	 * mac80211, which estimates airtime from it.
-+	 */
-+	if (ab->hw_params.single_pdev_only)
-+		arsta->last_txrate = arsta->txrate;
-+
- 	if (ath11k_debugfs_is_extd_tx_stats_enabled(ar))
- 		ath11k_debugfs_sta_add_tx_stats(arsta, peer_stats, rate_idx);
- 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index ec92c825f809c..bf39005fb0ae4 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -10655,6 +10655,7 @@ static int __ath11k_mac_register(struct ath11k *ar)
- 	ar->hw->sta_data_size = sizeof(struct ath11k_sta);
- 
- 	wiphy_ext_feature_set(ar->hw->wiphy, NL80211_EXT_FEATURE_CQM_RSSI_LIST);
-+	wiphy_ext_feature_set(ar->hw->wiphy, NL80211_EXT_FEATURE_AQL);
- 	wiphy_ext_feature_set(ar->hw->wiphy, NL80211_EXT_FEATURE_STA_TX_PWR);
- 	if (test_bit(WMI_TLV_SERVICE_BSS_COLOR_OFFLOAD,
- 		     ar->ab->wmi_ab.svc_map)) {
+2/10 is new. With the AQL flag set by 3/10, mac80211 charges each frame's
+airtime to its station; ath11k freed a dropped encap offloaded frame
+with ieee80211_free_txskb(), which finds the station only from an
+802.11 header, so the charge stayed with the station. v6 carried a
+mac80211 patch for this [2]; Felix asked for the driver to pass the
+station instead [3], and 2/10 does that. A station hits this when
+ath11k_dp_tx() refuses its frames ("failed to transmit frame"), as on a
+full MSDU idr or while a firmware crash is flushed: once the leaked
+charge reaches the 12000 us high limit, its queue gets no frame until
+it reassociates. Mainline is not affected, since only this series sets
+the AQL flag. Found by an LLM review of the tx status paths.
+
+The series is based on "wifi: ath11k/ath12k: implement TX flow control"
+v8 [1], patches 1-3, which is not in ath-next yet; it applies after them.
+
+I used Claude (Anthropic) to help write these patches.
+
+Changes in v7:
+ - new patch 2: return a dropped encap frame to mac80211 with its
+   station through ieee80211_tx_status_ext(), replacing the mac80211
+   patch [2], as Felix Fietkau asked [3]
+ - patch 1: commit message names patch 2 for the charge of an encap
+   frame
+ - rebased onto ath-next 18d0bedbb5f0
+ - v6: https://lore.kernel.org/all/20261122181145.1015729-1-julius@bairaktaris.de/
+
+Changes in v6 (v6 patch numbers):
+ - patch 1: return the frames in flight to mac80211 on firmware recovery
+ - patch 2: report the tx completion rate on single pdev chips, which
+   stayed at the 4 us airtime floor
+ - patch 4: charge each user of a downlink OFDMA or MU-MIMO PPDU its
+   share of the PPDU duration, the duration divided by num_users, not
+   the whole duration; reported by Christopher Griffin
+ - patch 7: register rx airtime under ab->base_lock; mac80211 frees the
+   station without a grace period after the peer drops it
+ - patch 8: end a round also when the ring's MSDU idr is full, so no
+   frame is dequeued only to be dropped; reported by Christopher Griffin
+ - patch 8: end a round only while a frame is pending, and mark the
+   access category before reading the pending counts, so a completion
+   cannot miss the mark
+ - patch 8: drop the management queue from the commit message; ath11k
+   has no management TXQ
+ - rebased onto ath-next 1983b40acfcb
+ - v5: https://lore.kernel.org/all/20261018174904.1757161-1-julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/all/20261021060725.242681-1-jtornosm@redhat.com/
+[2] https://lore.kernel.org/all/20261122150541.3117507-1-julius@bairaktaris.de/
+[3] https://lore.kernel.org/all/8d674f7c-68db-474f-8cb1-5645542db0ac@nbd.name/
+
+Julius Bairaktaris (10):
+  wifi: ath11k: free tx skbs through ieee80211_free_txskb()
+  wifi: ath11k: report a dropped frame with its station
+  wifi: ath11k: enable airtime queue limits
+  wifi: ath11k: report the pending tx MSDU count in soc_dp_stats
+  wifi: ath11k: report tx airtime and enable airtime fairness
+  wifi: ath11k: schedule TXQs from the driver
+  wifi: ath11k: run the TXQ scheduler on tx completion
+  wifi: ath11k: charge received airtime to the station deficit
+  wifi: ath11k: stop a scheduling round when the hardware is full
+  wifi: ath11k: budget the tx completion handler
+
+ drivers/net/wireless/ath/ath11k/core.c    |   1 +
+ drivers/net/wireless/ath/ath11k/core.h    |   9 +
+ drivers/net/wireless/ath/ath11k/debugfs.c |  10 +
+ drivers/net/wireless/ath/ath11k/dp.c      |  11 +-
+ drivers/net/wireless/ath/ath11k/dp.h      |   6 +-
+ drivers/net/wireless/ath/ath11k/dp_rx.c   |  34 +++-
+ drivers/net/wireless/ath/ath11k/dp_tx.c   | 229 ++++++++++++++++++++--
+ drivers/net/wireless/ath/ath11k/dp_tx.h   |   7 +-
+ drivers/net/wireless/ath/ath11k/mac.c     | 112 +++++++++--
+ drivers/net/wireless/ath/ath11k/mac.h     |   1 +
+ 10 files changed, 383 insertions(+), 37 deletions(-)
+
+
+base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
+prerequisite-message-id: <20261021060725.242681-1-jtornosm@redhat.com>
+prerequisite-patch-id: ff44eb6f1d673e75bc013e3ffc870d7d30252c17
+prerequisite-patch-id: 2cde5e2a788f79e4b8c858a60ec11cd120b1b97e
+prerequisite-patch-id: c86d3c9047c851f45b5d46398850c9d810d82258
 -- 
 2.53.0
 
