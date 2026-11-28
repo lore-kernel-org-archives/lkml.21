@@ -1,69 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904557;
-	b=GPBzqov8l1exTIhmDMkHlfx3HsXzZcKq9YZP8LmvBHMH+fSZcQlyMFVwNYOATcM9L+ZI
-	 /szSK+vTwunXJqADashUeRBHldEPGo6+IcsJFZWF2T48r5kijrRQ47JifmPSZd0iwDbmu
-	 A70K0Q8kjcnrrLMLP+COsUR1w1bgKudkkhCYufpjGFehIDpx+0dkpfKQYcnkRHgIwBHqo
-	 YFn2OX6KnHtjJvpxlUN9x9D3VVz2fvcdCxEMIw0ij966UGXmI2hsOWefmUG12+Aq3N0/K
-	 n7rHnBdFW0jG9tt2wLkmAOOOERv7LYQPibJm0LwAdtqzRow9il56h5ojyWrV2cmU4gw==
+	t=1795904559;
+	b=AjzwveNE7tF8b4FiMqNAsB3RX4da6oUkKjghJyqtcoLjtXitxM1wzbupHecRG5Zh6Uwb
+	 GZ4nPAkGe2CF3i4+HZNoLIvJcRfvat/HTz7yV3NSHVW+aMs0w5jsG1lzhUVlM6hVAWYC4
+	 mGBJ3JU/FdrIXhACxT47rcBQBZnoORVQKw7SmLFWtY/ThrPaAQDJ9lUhYwTe/o/K21oxD
+	 zvSld/4q3Cq2+GapMGhHrqV93nfAVkIe4P9OVnLjTws6NXAeIBfPJPb0PL7LtAIbxzRCc
+	 PKe0v6GXOeifoeePIFlJPbCzDff0055zDYNXQLtai8dxNmsNswspRxKe0DRNWzgoW/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904557;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=ohNKNmY2AuBEct2u2aL62fzizzMddevFgfV/o/aEdI4=;
-	b=xihBRWHJqmLL5C9m9Sqg/B42BS4WK9UQaouFoQFbDtjbwLgB0mphJEQQYaPioLg6mrji
-	 GhKI5v7lK2bJrqmTAOwzqNfvCYNPilvQY7Ro/oAk6zPO/rGXIGuaVhdRO2vCAIjmeaAGb
-	 DwuNVtNP9C+sAbUaqjhVz+YDEnyTdv7Z2bNCddjIvnPEUm/cBGSDxEO/NoOGWa0KdzvBA
-	 7d/XBa98ivWuhfKlXQBLBPQyq0dglhYce3wGc6UFkj7DMx8FW4/dFuTx7T5i8+1wZ/yv6
-	 BxjAt92xf8qsAtn/4HF9dzSxb6/ifvmobvjbZQL8h6kj2yWjkVEoj8EoA1ern+pYKiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904559;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=HMyKAKaxhXFR/M+jV3Pu4pbYMBrjAC+SHscTx1U/GmA=;
+	b=m3ShOW8aCHZRTPD2jI479x1oMLU7WNl1UomGIbqBV4Hij8ba8ZgE2aivzNRd6vpAE3Qj
+	 qDUvBy5gi2aZN4MzPKJLxrrQL+KPz00XVfEIY2S9s7YpIFL7/vRCC73wTLvSa2gkHrnZG
+	 CIYwXddaGFs9dlzdXxGdou/ja94QPkaP3b6/Iws69seISgrWZwR9/IL95d6zoNu5gsFib
+	 pYSsrlyE9qvBfgpFgKGD5N4YTH2jjUQu0OFBbg5jvd5WI662KH55/ZcIEFXr6/ps790RR
+	 8ufXBeYqrclnRBLDiSUTOIx+DSPwZJdVe7W7d6rwXLFLMdVx8J+gVmnI2tJJnKQtUuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=XMMu6uMr;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KtsEu/SU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D1C606A31C;
-	Sat, 28 Nov 2026 22:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D1C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 07165606A32E;
+	Sat, 28 Nov 2026 22:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=XMMu6uMr
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 56BAB410B2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1795904550; bh=ohNKNmY2AuBEct2u2aL62fzizzMddevFgfV/o/aEdI4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=XMMu6uMr3kkxRtoQoWXbkC6l3Ej2STxUQeCF3UFXhY8F5lCdey3R1bQ9/ywFWL8Vj
-	 +VyWEmM2VuHJ0R5DKN7FlLnOy93qfwuJHiO7D7PKdq7Jl9ZkPH4Leop6MICb6euJ6i
-	 LCNVAEEFN1A8cyn+tfKj/sqU3GBb9vqUb0oKtzAuu9Xb31sKkbOOR7wfVGnTAkRuRG
-	 snSb6vR7SMjVFNtvQSnLugVQt6U2OKyVZkTFVsg+n9QUhTxQ85P7/rQooz26jvXZKW
-	 Vj8GYTOdc6uAzELYtUhA5ePqpVppL3jJ734cxf6TV4hAPA9g3H4020tE9C6732pFUz
-	 6ktSM2TSsKHIw==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 56BAB410B2;
-	Sat, 28 Nov 2026 22:22:30 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Weijie Yuan <wy@wyuan.org>, Daniel Pereira <danielmaraboo@gmail.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Alex Shi <alexs@kernel.org>, Yanteng Si
- <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>, Chen-Yu Yeh
- <chenyou910331@gmail.com>, Federico Vaga <federico.vaga@vaga.pv.it>, Akira
- Yokosawa <akiyks@gmail.com>, Carlos Bilbao <carlos.bilbao@kernel.org>,
- Jani Nikula <jani.nikula@linux.intel.com>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] docs: doc-guide: add a guide for translators
-In-Reply-To: <awrmgxPwwPICvTVG@wyuan.org>
-References: <20261119041009.63651-1-danielmaraboo@gmail.com>
- <20261119041009.63651-2-danielmaraboo@gmail.com>
- <awrmgxPwwPICvTVG@wyuan.org>
-Date: Sat, 28 Nov 2026 15:22:29 -0700
-Message-ID: <87pkvok34q.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtsEu/SU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 31A161F000C1;
+	Sat, 28 Nov 2026 22:22:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795904558;
+	bh=HMyKAKaxhXFR/M+jV3Pu4pbYMBrjAC+SHscTx1U/GmA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KtsEu/SUBxh/2aPWa/zUHLi/MF6JWN8HEvO4osStcw9nMEOIKBidFiD4VhgDjefPZ
+	 Au3FQ0qxAypFqj8bf79x1Xu6WhYPuOXVkS4reahUPp9QzA56t3cRAv3J73ShIJSx0D
+	 7RpCl1YYTUVx7tDCgHkVzJRaK1FeCn7MUCA5dnsjW/NY8sJMAt9MwimQnh5pBKSbrH
+	 bAl2NEDY5RLCCIwJJT12zS48oB7oBcq5YD+BquJDdLVAuOhqcV72Qa6TSw6wQ08G65
+	 UdGbFYbgdYpRBxJul+j15g9BGbFxQ/IzH+l7L/YZjPqOLhqlZV6GXNq03p+L0AoTe2
+	 xAlUpaAoJFenQ==
+Date: Sun, 29 Nov 2026 00:22:35 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <awtUK1n3CEbQewry@kernel.org>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
+ <awtQqHzcYX8pyFQ0@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,36 +86,222 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <awtQqHzcYX8pyFQ0@kernel.org>
 
-Weijie Yuan <wy@wyuan.org> writes:
+On Sun, Nov 29, 2026 at 12:07:40AM +0200, Jarkko Sakkinen wrote:
+> On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> > OVERVIEW
+> > ========
+> > 
+> > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> > key_type_trusted. In addition, extend TPMKey support to derive a
+> > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> > hierarchy handles (such as TPM2_RH_OWNER).
+> > 
+> > This allows provisioning an asymmetric key whose private portion stays
+> > sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> > memory, while letting privileged setup load the blob into a keyring and
+> > grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> > can have its X.509 certificate enrolled into MokList while its private
+> > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> > network daemons such as iwd can similarly authenticate with TPM-bound
+> > client keys.
+> > 
+> > Earlier iterations ([2], [3]) added a separate subtype under
+> > key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
+> > CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
+> > key_type_trusted, reusing trusted-key backend selection, authorization
+> > options, and TPM2 HMAC bus sessions without enabling software asymmetric
+> > private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
+> > tpm2-sessions and tpm-buf cleanups from [4] are folded in.
+> > 
+> > [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+> > [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
+> > [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
+> > [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
+> > 
+> > CHANGES
+> > =======
+> > 
+> > v6:
+> > - docs: Move asymmetric trusted-key documentation into modular
+> >   kernel-doc sections and struct/callback comments in
+> >   include/keys/trusted-type.h, include/keys/trusted_tpm.h,
+> >   trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
+> >   provisioning and signing example, and include them from
+> >   Documentation/security/keys/trusted-encrypted.rst.
+> > - Describe motivation and add base-commit metadata.
+> > 
+> > v5:
+> > - tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
+> >   patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
+> >   Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
+> >   and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
+> >   tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
+> > - trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
+> >   into a framework patch ("KEYS: trusted: Add asymmetric key
+> >   operations", adding optional asym_* callbacks on struct
+> >   trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
+> >   patch.
+> > - trusted: Move "KEYS: trusted: Validate public_len before reading key
+> >   attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
+> > 
+> > v4:
+> > - KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
+> >   subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
+> >   asymmetric keys, and switch TURRIS_SIGNING_KEY,
+> >   TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
+> >   CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
+> > - trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
+> >   CONFIG_KEYCTL_PKEY.
+> > - trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
+> >   separate patches for public_len bounds checking, the private backend
+> >   pointer in trusted_key_payload, and TPM2 blob loading.
+> > 
+> > v3:
+> > - KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
+> >   and make it an off-by-default prompt instead of selecting it from
+> >   CONFIG_ASYMMETRIC_KEY_TYPE.
+> > - trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
+> >   CONFIG_KEYCTL_PKEY instead of selecting it.
+> > - trusted: Use unsigned int instead of u16 for data_len and min_len in
+> >   tpm2_unseal_cmd().
+> > - asn1: The reason for not supporting implicit tags was that it follows
+> >   what other functions do in asn1_encoder.c, and is that way coherent.
+> > 
+> > v2:
+> > - lib/asn1_encoder: Remove unreachable !bytes_len branch in
+> >   asn1_encode_integer_bytes().
+> > - tpm: Bounds-check ECC coordinates, defer state updates until after
+> >   validation, and verify subsequent TPM2_RH_NULL primaries against
+> >   chip->null_key_name in tpm2_parse_create_primary().
+> > - trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
+> >   tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
+> > - trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
+> >   and tpm2_asym_parse_signature().
+> > 
+> > VERSIONS
+> > ========
+> > 
+> > v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
+> > v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
+> > v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
+> > v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
+> > v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
+> > 
+> > Cc: dm-devel@lists.linux.dev
+> > Cc: keyrings@vger.kernel.org
+> > Cc: linux-crypto@vger.kernel.org
+> > Cc: linux-doc@vger.kernel.org
+> > Cc: linux-integrity@vger.kernel.org
+> > Cc: linux-kernel@vger.kernel.org
+> > Cc: linux-security-module@vger.kernel.org
+> > Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
+> > Cc: Alasdair Kergon <agk@redhat.com>
+> > Cc: Andrew Morton <akpm@linux-foundation.org>
+> > Cc: Benjamin Marzinski <bmarzins@redhat.com>
+> > Cc: David Gstir <david@sigma-star.at>
+> > Cc: David Howells <dhowells@redhat.com>
+> > Cc: David Laight <david.laight.linux@gmail.com>
+> > Cc: "David S. Miller" <davem@davemloft.net>
+> > Cc: David Woodhouse <dwmw2@infradead.org>
+> > Cc: Eric Biggers <ebiggers@kernel.org>
+> > Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> > Cc: Ignat Korchagin <ignat@linux.win>
+> > Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+> > Cc: James Morris <jmorris@namei.org>
+> > Cc: James Prestwood <prestwoj@gmail.com>
+> > Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> > Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> > Cc: Jonathan Corbet <corbet@lwn.net>
+> > Cc: Jonathan McDowell <noodles@meta.com>
+> > Cc: Lukas Wunner <lukas@wunner.de>
+> > Cc: Marek Behún <kabel@kernel.org>
+> > Cc: Mike Snitzer <snitzer@kernel.org>
+> > Cc: Mikulas Patocka <mpatocka@redhat.com>
+> > Cc: Mimi Zohar <zohar@linux.ibm.com>
+> > Cc: Paul Moore <paul@paul-moore.com>
+> > Cc: Peter Huewe <peterhuewe@gmx.de>
+> > Cc: Randy Dunlap <rdunlap@infradead.org>
+> > Cc: "Serge E. Hallyn" <serge@hallyn.com>
+> > Cc: Shuah Khan <skhan@linuxfoundation.org>
+> > Cc: Sumit Garg <sumit.garg@kernel.org>
+> > 
+> > Jarkko Sakkinen (18):
+> >   KEYS: trusted: Validate public_len before reading key attributes
+> >   KEYS: Factor out KEYCTL_PKEY
+> >   tpm2-sessions: Drop TPM2_NAME_SIZE
+> >   KEYS: trusted: Open code tpm2_buf_append_auth()
+> >   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
+> >   tpm2-sessions: Re-orchestrate tpm2_read_public() use
+> >   tpm-buf: Make tpm_buf_read*() fallible
+> >   KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+> >   lib/asn1_encoder: Add asn1_encode_integer_bytes()
+> >   tpm: Export tpm2_create_primary()
+> >   tpm: Add persistent hierarchies to tpm2_create_primary()
+> >   KEYS: trusted: Extend TPMKey support
+> >   KEYS: trusted: Reject zero-length keys in symmetric consumers
+> >   KEYS: trusted: Add private backend data to trusted_key_payload
+> >   KEYS: trusted: Factor out TPM2 blob loading
+> >   KEYS: trusted: Add asymmetric key operations
+> >   KEYS: trusted: Add asymmetric key support for TPM2
+> >   docs: trusted-encrypted: Document asymmetric trusted keys
+> > 
+> >  .../security/keys/trusted-encrypted.rst       |   77 +-
+> >  crypto/af_alg.c                               |    2 +
+> >  crypto/asymmetric_keys/Kconfig                |   11 +
+> >  crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
+> >  crypto/asymmetric_keys/asymmetric_type.c      |    4 +
+> >  drivers/char/tpm/Kconfig                      |    2 +-
+> >  drivers/char/tpm/tpm-buf.c                    |   56 +-
+> >  drivers/char/tpm/tpm-sysfs.c                  |    2 +-
+> >  drivers/char/tpm/tpm2-cmd.c                   |    9 +-
+> >  drivers/char/tpm/tpm2-sessions.c              |  523 +++---
+> >  drivers/firmware/Kconfig                      |    1 -
+> >  drivers/md/dm-crypt.c                         |    2 +-
+> >  drivers/platform/cznic/Kconfig                |    3 +-
+> >  include/keys/trusted-type.h                   |   67 +-
+> >  include/keys/trusted_tpm.h                    |   45 +-
+> >  include/linux/asn1_encoder.h                  |    3 +
+> >  include/linux/tpm.h                           |   20 +-
+> >  include/linux/tpm_buf.h                       |    6 +-
+> >  include/linux/tpm_command.h                   |   13 +
+> >  lib/asn1_encoder.c                            |   56 +
+> >  security/keys/Kconfig                         |    3 +
+> >  security/keys/Makefile                        |    2 +-
+> >  .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
+> >  security/keys/internal.h                      |    2 +-
+> >  security/keys/keyctl.c                        |    2 +-
+> >  security/keys/trusted-keys/Kconfig            |   15 +
+> >  security/keys/trusted-keys/tpm2key.asn1       |   19 +
+> >  security/keys/trusted-keys/trusted_core.c     |  141 +-
+> >  security/keys/trusted-keys/trusted_tpm1.c     |   24 +
+> >  security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
+> >  30 files changed, 2159 insertions(+), 425 deletions(-)
+> > 
+> > 
+> > base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+> > prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
+> > prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
+> > prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
+> > prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
+> > prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
+> > --
+> > 2.47.3
+> > 
+> 
+> As feature this is larger than userland containers :-) That's about 2000
+> LOC. Both span history from around 2020 work by others than me (credits
+> due, credits given).
 
-> So sorry for bringing up this matter just now, here's what's recently
-> re-discussed in zh_CN:
->
-> Some contributors are adding unused (not referred) labels when sending
-> translations. Basically, in most(?) cases, they see this label in the
-> original English text, so they add it accordingly (and with "sp_").
->
-> So far, sorry that I haven't systematically investigated the situation
-> where these labels are cited. But I have come across some examples where
-> the labels in the original English text were not used at all. So the
-> labels in the newly added translation will definitely not be used. Or
-> there is another situation where the labels used in the original English
-> text come from articles that do not yet exist in this translation, or
-> vice versa.
->
-> For consistency, on the Simplified Chinese side, we have roughly decided
-> to follow the first principle, that is, do not add labels that have not
-> been used; if it needs to be used in the future, then add it in the
-> subsequent patches. However, it should be pointed out that this might
-> require more work from contributors and reviewers, because sphinx does
-> not warn labels that are not in use; therefore I mainly grep them every
-> time.
+And you would not have to fetch far from this (mainly policy commands)
+to allow deviceless TPM usage in some of the use cases of Linux.
 
-Seems reasonable.  Even better, though: if there are unused labels in
-the English docs, send patches to remove them.
-
-Thanks,
-
-jon
+Br, Jarkko
