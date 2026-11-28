@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891855;
-	b=AsuRYVegUpWgmNq5zoxq6e1otq+mmQYvicmn77Ko9CMNCayeHi//LJOmRHuyJ3GCBgPo
-	 PaAQHgD91X/OveVDLXEkRKuT6wSDRI9biD7y0uEdbGYmlLcuSxZnORR4phIlCst69zfS0
-	 fva6VFGksl10q8mXJWWL4G77NXK45q1hgvMGmYKAYLvUggnAa9ZEcYGdhIhTujrmuVnql
-	 4NXvMo8cpxeLTzWhoAFMp75mfJVtv7Y8TeqDeWv2TnVsR8EntOl7roN5NHh7Av9TpKHvn
-	 scwBaXrBHtICIX1XXwzeuBgXP/vGNwsTD2NlOdarDHydkSEk7Z2JyNi/sVnpDADbIiQ==
+	t=1795892119;
+	b=1iPuUCu95hHwKgiev9DdZMO94HIn/kz1Smm8s+cPqgI7Qf/lbayzY0BJrOTHkQI6dtZK
+	 TdDqG6zY7GSmBGmtTRu8A4BU+/5e9JtClEjRemogGzF/WRGflH2xKiI+JhksHf55P4m/H
+	 hmXKVkcMolYKcB2xO2iXn9N3lmdny4KzTCZjWSwdxjCT5ZeaeR/CWqA5XVEojDKTykFsk
+	 GKVAzjkIKLnvr2KIewdlVwfLeyzxJuJ/AaU1jzbzOmSWhzFtmx0DWjPh6poUZlwWHQ9UT
+	 x6lVLXroYAHZP628k1bJYqAbYfmcrlwiBb7aFPKvPiUS8Dyf3TyQNu/mi0xknbzNbsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891855;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=ubIJqfKUT25/y1XR349wX4KHtdQ786gzhGk9uzRMoQs=;
-	b=VYaTg56Wt3RfUGfAcnXyAcnxnyxTRy0wMzGGZzEQVE9CTIBckz0WJ7Xw5K03Y+DtjMlI
-	 Jk+XxlTkgHZ6ga/doFf6tJrc8dQJL508eNh+DRx5o6ZiH++2xNSZef9yCBMFUa9vb4jW5
-	 2jjfsTFBQqJUN8HUGTNufQyGPlPPJAbDBnlBxrWdoNBxxgB1IcwRvbBBU4oH+kth3Dgou
-	 hsVmsB9zXUMWjWpABLhmPjRcqgh3bXZ0A0N8v143IDGx1Spn7Uzgeb5OGl2TC5tvWDlwm
-	 uHc7hqHhjv88s4ifNFmvWS0RCe4aRSkMmF9F8Nu02CmiUldW9TNBMknmrtlyextPVuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795892119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IxKnP4Qe8OB2oIuJ/DJoCJ60gHBN8LD3dJtqk0Qybac=;
+	b=PaN+N1POfNq8GwAApbBxKYLhT+C3Aaz6vGy2gOaQbBDBB/1FqOhqnr/Hk9yRuITRXPwt
+	 4qi2kuDspnMOiX7Vi9NMxbzoVO18xTiUAM34DyoFbdcJ3LBnloA/eacIlkWik6SWungel
+	 dCiJN9hUc6Jad1GbwQw4pJxETpZhnEG/qjIPPfuEZY1yJ8LG/I0YfnplGrPBSlSNY1cD/
+	 RzPK8WDIUZd4wVCe1ve7yfuhCWuhf8S7NfeBWDrncIAhC8eF9+S2DHuSPjHXMMXKkTJQq
+	 yYSdjXRMwRQ0VG8OKYLXvHhO7qYNlQ73fC1fl0yX/JGnKQPh2J1JOixXPy6F3OJcSSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vUW1Pluz;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="vZ/YK3Hl";
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB27606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:50:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB27606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32148606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32148606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vUW1Pluz
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id XJkIxIugQRiNxXNVZx7Fqx; Sat, 28 Nov 2026 18:50:49 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id XNVYx9fqAlaNKXNVYxUTpJ; Sat, 28 Nov 2026 18:50:48 +0000
-X-Authority-Analysis: v=2.4 cv=UbpRSLSN c=1 sm=1 tr=0 ts=6b0b2288
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=uMr1uQFKAAAA:8 a=DzIYGLvEIUcs3yqWY7UA:9 a=QEXdDO2ut3YA:10
- a=mA13xv-6rAYGTomVCS-P:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ubIJqfKUT25/y1XR349wX4KHtdQ786gzhGk9uzRMoQs=; b=vUW1Pluz6kuO
-	cIOrWVWefk2RhCVMRSphJjVitWrKVMC34f1pFjJNYEBCu5I0qLXBBnesRfX4a6xFcmQFun2GDk+w4
-	qZq9CPviwxT3QUpM/3O4zc1jc0z7t+HJfKOjWiB0tDwrJqCBLMG2L9T1VrLE50ClpToA6B7eHtmSx
-	ZPM/Cd401JpVwOMU88bJCZJRUn+Uz51e8TdD4rGSvOC7o2KjG4OT32yrwDzQ688wCvuq9cYJPeSCW
-	6aUZjvvASkJ+/DeK0xFrSk5sn55+g4xDgW2YWOQdGvnbLL8R5oXKMCcqKAi6YYrFdxY3LJ60HC8Py
-	sj/Nvr+JTfm7XINKW//JzQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39948)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xXNVX-00000000cCq-13iP;
-	Sun, 29 Nov 2026 00:20:47 +0530
-Message-ID: <87ba5a17-5007-4d41-8cea-76328e789537@roeck-us.net>
-Date: Sat, 28 Nov 2026 10:50:45 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=vZ/YK3Hl
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5133831027so1260104366b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:55:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795892117; x=1796496917; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IxKnP4Qe8OB2oIuJ/DJoCJ60gHBN8LD3dJtqk0Qybac=;
+        b=vZ/YK3Hlm4zbSByVlzP5NnruTL054h8TpuetWRJUsw7hUU8SEssdE7M4OJfjpgR18b
+         j5PgqusHb0a2RFfxvgsTkJj+fHYHockFMm2Qh56nlpbvBxKK98wfkbNEvhZF3VHU6wBE
+         4O81wmO7m5O+AY2m5Y4FKAKkR09UevD4K03DMklkLOMo9FzBlbZMk5hEm7MSUNOdeigX
+         VjZBdQRdY0H7pOKr6aYZGgsTf3A+JesUuY/qPASWJcShU4Z93U4+P7fj2Fb1M7mYhUMj
+         E1pvI+1ASMTt/Vr3wrLsmzY+G4Vh41j8Rd2IpEYRm6xGhbhTnaVv3kXhEQKz5tUYjP/p
+         h/TQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795892117; x=1796496917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IxKnP4Qe8OB2oIuJ/DJoCJ60gHBN8LD3dJtqk0Qybac=;
+        b=YTvYHE8r6E2u3bVbqJd4M1EC+yGwJnFvjCsKsoBwt1Nkrj10D+HBVgfhG2977Xb7bj
+         AvCpjW4+MTZouogy3awj0IH91dgodoiikN0nZM5XRckJLq93p8jqpWCHW/AZQ1JszgKH
+         nRBzogUa4tui4aXVeJxSbGxrifyk+AijuAds379fAM9lV6QLP20DwOW0lNqwsHZCbPQG
+         Vanmfq9ruJHIESxhCiLwbEcPhX8KUY+u8/a2dejJbPlvAofxl57totYvX4WgCdha2sXL
+         Fh3+saCOJCg4yLKmRXJ2DJj3/LTV2jrdt7FtBVeHhFgRUkPf/GIXI6D7IhO74IpsHmTe
+         VSkg==
+X-Forwarded-Encrypted: i=1; AL+hErEkSBjZvq0pGbXNVc3ciidFc186/jtA1d4eNBhxnVSNJofJGq4EFVEqCP8rCXhh97gGn5InmIjOAyf4AxE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4tXtEvrPuRQUU6c5a/czLKGFZ+eDn8JWMGJG1dnlo6oZ4k1nB
+	HbtWdcJcB2ODHU11oQKaEcozddbxaTbDqe9OJUvUMt/KktklIdXNofiSZ475Uqw42Q==
+X-Gm-Gg: AZFdTZck9PrzjaVKnTkS9DNhvvSOfIVVZJwNOcpB/Jg4CBq8GzSWsc5eXH2qs1reEaU
+	aBs/dQt7VfrG64IXgmK6YeA9vnzz/05Ux9BhjjvGejh5Mhoj3PaXE5XV2gz+ZoVecipLWcpMl3I
+	GYVN8jKzZCbd8MNbos9q5cSspNqT1m7Yzu84X+abb2a1fHrPCiNh5pFCIlYwbXEuoNKAA1uc3L4
+	N2YKutdixcRNsuwCXhyVe3ngA+f6yurf6jbSGDh4caUxBA/sgnBa2Bb5DU7htJ6HvX5OePmMQdU
+	EoQP1O/u9lrthIR2kf4Hg9LD8B+3eQ2w0dytmUlGCn2bjK+G+CVmuSbtk7xR2t+wJ3WTn2MC9hc
+	T3PfvecnpGcJ2iWpAP3LYNnMFfROCpZ/tCEYiBTv6pnSavvT9+ruHb5LMXGhhG/wjTLhZ5slywk
+	XTslwkxBvcW9sc+Z7v2xq549BQPUuqccM1FVl78j7fGFf8ziZa4PEhVjNERB5NZ6qA9DUi8L15F
+	yvd/05fLXyWQmNzaOOKMgAkyrj7rA9VUVODAedBJs9qcGM6VoWLlsX5BQQ6sZk3L5KMGAaMA4cy
+	aEBY5cnc4TeT17xUydWNlkUR3hJAQlJLUCnQWelRNC0xvEDciF0PW8Qcl7y55WI38WDDmcgX3JM
+	u4rGvnR8TJd7Q20IyBnGo9TdoGqqGRAoFTInxJgObcszvIQG8+KMXPw/Q5o5LQHVgwthSNJmRBL
+	D2+GVIi0bmhR4eWslJSlARJ1kNP6g/8X2molIveWhDawVm2f8EMt4gCZ67GBm4DA1ndSut/YEdV
+	cyb1/S8tPmETz2G7XsKpsJLYsHNHvpnZCe+8IXXndf4VTRfcKzp2AOEwAKvZZMCpN94r89RLBDJ
+	H1WIGWq9611Plg==
+X-Received: by 2002:a17:906:1b45:b0:c4c:f85f:aa2b with SMTP id a640c23a62f3a-c513a817fc7mr1691030166b.24.1795892117061;
+        Sat, 28 Nov 2026 10:55:17 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51fcffdcf0sm10555066b.26.2026.11.28.10.55.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 10:55:16 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pawel Dembicki <paweldembicki@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: dsa: tag_8021q: clear the context when dsa_tag_8021q_register() fails
+Date: Sat, 28 Nov 2026 19:55:20 +0100
+Message-ID: <20261128185520.852955-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,116 +106,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 0/9] HID: Make driver_data in hid_device_id a union
-To: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
- linux-input@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Takashi Sakamoto <o-takashi@sakamocchi.jp>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Aleksa Savic <savicaleksa83@gmail.com>, linux-kernel@vger.kernel.org,
- Ping Cheng <ping.cheng@wacom.com>, Jason Gerecke <jason.gerecke@wacom.com>,
- linux-hwmon@vger.kernel.org, "Christian A. Ehrhardt" <lk@c--e.de>
-References: <cover.1795589119.git.u.kleine-koenig@baylibre.com>
- <CAA6zWZLp998F363tRSwJ1VuS6djfnGqPDDWjXC3o=JvYkCuOAQ@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
- RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
- nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
- 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
- gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
- IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
- kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
- VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
- jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
- BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
- ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
- CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
- oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
- VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
- 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
- onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
- DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
- rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
- WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
- qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
- 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
- qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
- 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
- pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
- J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
- pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
- 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
- ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
- I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
- nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
- HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
- JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
- H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
- njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
- dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
- j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
- scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
- zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
- RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
- F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
- FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAA6zWZLp998F363tRSwJ1VuS6djfnGqPDDWjXC3o=JvYkCuOAQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xXNVX-00000000cCq-13iP
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:39948
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 11
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfATMsCzxtXXGZauZmDtmaQBM+NE6T4Yn/hWkb850GwfvQ493B06qnNv90drXzQqjyxnPbU4+CeTvAaXkYgggi8jnuWt81ivKodrkWMs2NCR2ADw4buSv
- B6GUNhIK6C4jFl96wYmIwwC+uk6Xry0HgCPnI33t2a8a/3bGRYax++ZJZFy//Q45vFF2ZVZSlBqnUMtnx8Dh6AEfJ8cfa4mX7wcdriaCRFcfaMXajzPHCC7d
+Content-Transfer-Encoding: 8bit
 
-Hi,
+dsa_tag_8021q_register() points ds->tag_8021q_ctx at the new context
+before it sets the ports up, and on a failure frees the context but
+leaves the pointer. dsa_switch_tag_8021q_vlan_add() and
+dsa_switch_tag_8021q_vlan_del() read a non-NULL ds->tag_8021q_ctx as
+"this switch uses tag_8021q", so a later tag_8021q VLAN notification
+walks the freed ctx->vlans and can add an entry to it.
 
-On 11/25/26 06:23, Pawel Zalewski wrote:
-> For the record I did attempt this in the past [1], this approach was
-> rejected and a series which changes driver_data to be always an
-> integer was created instead [2]. However, I personally much prefer the
-> anonymous union approach, given that it will already be the case in
-> other subsystems. The HID subsystem doesn't need to go its own way and
-> the alternative is slightly uglier in practice (as you end up looking
-> up from tables via an index).
-> 
-> [1] https://lore.kernel.org/linux-input/20260518-mod-devicetable-hid_device_id-v1-0-a08e3989c283@thegoodpenguin.co.uk/
-> [2] https://lore.kernel.org/linux-input/20260727-mod-devicetable-hid_device_id-v3-0-980896ca283e@thegoodpenguin.co.uk/
-> 
-> Reviewed-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+felix keeps running after such a failure: when the change to
+ocelot-8021q fails, it stays on its NPI tagger. A bridge join or leave
+on an sja1105 or vsc73xx port in another tree then broadcasts a
+tag_8021q VLAN, which reaches the freed context through felix's CPU
+port.
 
-I don't know what happened with that series, but it does miss
-at least the hwmon driver which also uses driver_data as pointer
-(patch 5/9 of this series). Personally I don't really care which
-approach is used, though I do content the notion that using
-driver_data as pointer would be an "offender" (unless one declares
-that the Linux kernel would have more than 500 such "offenders".
+The failure also leaks the CPU and DSA port entries of the context,
+and the ports set up before the failing one keep their standalone VLAN
+on the user port, the CPU port and the conduit's RX filter. This also
+happens when sja1105 or vsc73xx fail to probe on a bus error.
 
-On as side note, unless I am missing something, it seems to me that
-both series above might miss drivers/hid/hid-steelseries-arctis.c,
-though possibly I misunderstand the code.
+Tear down the ports that were set up when one fails, free the CPU and
+DSA port entries the failing port left, and clear ds->tag_8021q_ctx
+before freeing the context.
 
-Thanks,
-Guenter
+Found by an LLM review (Claude), and reproduced in QEMU with dsa_loop.
+
+Fixes: c64b9c05045a ("net: dsa: tag_8021q: add proper cross-chip notifier support")
+Fixes: e095493091e8 ("net: dsa: tag_8021q: avoid leaking ctx on dsa_tag_8021q_register() error path")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+How it is triggered: a local administrator changes a felix switch to
+ocelot-8021q through dsa/tagging in sysfs and an allocation fails
+during the change; the use-after-free then needs a bridge join or leave
+on an sja1105 or vsc73xx switch in another DSA tree of the same system.
+The leaks also follow an SPI or MDIO error while sja1105 or vsc73xx
+probe. Reachability: felix for the use-after-free, sja1105 and
+vsc73xx at probe for the leaks. Impact: use-after-free read and
+write of struct dsa_8021q_context; otherwise leaked memory and
+conduit VLAN filter entries.
+CVSS 3.1: 4.1 AV:L/AC:H/PR:H/UI:N/S:U/C:N/I:N/A:H.
+Workaround: none short of the fix.
+
+Reproduced in QEMU (x86_64, KASAN) with dsa_loop given the tag_8021q
+ops, a change_tag_protocol that registers tag_8021q, a teardown that
+unregisters it while ds->tag_8021q_ctx is set, and a
+tag_8021q_vlan_add() that fails for port 2 (a test-only change): on net
+28a371228, writing vsc73xx-8021q to dsa/tagging fails with -EIO and the
+following rmmod oopses with a KASAN "general protection fault" in
+dsa_switch_tag_8021q_vlan_del(); with the fix the write fails the same
+way and rmmod is clean (one run).
+
+I used Claude (Anthropic) to help write these patches.
+ net/dsa/tag_8021q.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/net/dsa/tag_8021q.c b/net/dsa/tag_8021q.c
+index f91646e6024..68a82a545eb 100644
+--- a/net/dsa/tag_8021q.c
++++ b/net/dsa/tag_8021q.c
+@@ -398,11 +398,17 @@ static int dsa_tag_8021q_setup(struct dsa_switch *ds)
+ 			dev_err(ds->dev,
+ 				"Failed to setup VLAN tagging for port %d: %pe\n",
+ 				port, ERR_PTR(err));
+-			return err;
++			goto rollback;
+ 		}
+ 	}
+ 
+ 	return 0;
++
++rollback:
++	while (port-- > 0)
++		dsa_tag_8021q_port_teardown(ds, port);
++
++	return err;
+ }
+ 
+ static void dsa_tag_8021q_teardown(struct dsa_switch *ds)
+@@ -417,6 +423,7 @@ static void dsa_tag_8021q_teardown(struct dsa_switch *ds)
+ 
+ int dsa_tag_8021q_register(struct dsa_switch *ds, __be16 proto)
+ {
++	struct dsa_tag_8021q_vlan *v, *n;
+ 	struct dsa_8021q_context *ctx;
+ 	int err;
+ 
+@@ -438,6 +445,13 @@ int dsa_tag_8021q_register(struct dsa_switch *ds, __be16 proto)
+ 	return 0;
+ 
+ err_free:
++	/* The CPU and DSA port entries of the port that failed */
++	list_for_each_entry_safe(v, n, &ctx->vlans, list) {
++		list_del(&v->list);
++		kfree(v);
++	}
++
++	ds->tag_8021q_ctx = NULL;
+ 	kfree(ctx);
+ 	return err;
+ }
+
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+-- 
+2.53.0
 
