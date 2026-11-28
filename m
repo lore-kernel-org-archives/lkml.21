@@ -1,48 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795904515;
-	b=yten/EDTpqIQUUj2p8KCy089gnNYjsD4B1QhgIzAj8jH7s7X7fmpnYgan6KnB3HixZGR
-	 NorruShA+5rBNHYbJX3WyR52WXqdfN9TFaGyp2c0K7KHAKZwx/URQKv5lPfvkHhBrhP8m
-	 XFgNBaTaZ9E/2ASGag9A5sTbbI7ebs+3IFL+tuKbRH59JfRAj6emAT/hGio3pm6eVDguF
-	 sNbmTz6TmyrzQN2/7EbV2eEQzjW0JIwZpVs2YBNkGwvUmnFc+5aV/+GX4V7oDucA0ciIw
-	 Dpjm0gv1cffnTlsYCzz7tet1aGNjtJ8mNmkYrY014yopBa4lGJKxkZeUAaf2KPD98tA==
+	t=1795904557;
+	b=GPBzqov8l1exTIhmDMkHlfx3HsXzZcKq9YZP8LmvBHMH+fSZcQlyMFVwNYOATcM9L+ZI
+	 /szSK+vTwunXJqADashUeRBHldEPGo6+IcsJFZWF2T48r5kijrRQ47JifmPSZd0iwDbmu
+	 A70K0Q8kjcnrrLMLP+COsUR1w1bgKudkkhCYufpjGFehIDpx+0dkpfKQYcnkRHgIwBHqo
+	 YFn2OX6KnHtjJvpxlUN9x9D3VVz2fvcdCxEMIw0ij966UGXmI2hsOWefmUG12+Aq3N0/K
+	 n7rHnBdFW0jG9tt2wLkmAOOOERv7LYQPibJm0LwAdtqzRow9il56h5ojyWrV2cmU4gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904515;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EwwG1DRybP2dILMC6D4jeOZ5NRukFBS6a+w3U7V4bGc=;
-	b=fnPxfL0Tj0K0xpbTbrsbQXKpWHe/9HLb8B30OsNZAWAjQsU8/aX3cH8ZG5nQGXRtUlbR
-	 C3h754/d0fTbdvGLq9L6yi9sT2TnM2SgzaO9/usq0CSTHLTKFY6TB0zdjIZAyGF2GoSKQ
-	 kkI0lmCK8tWOTkwhwr9sVOrtQI3GdgjLN1LG53oew68+84Rh+9tjNKq0MlHNZ4/H1rTyZ
-	 L2lnefSVGJvU0g96Ra7ED0agUzzoAeoPGK88aog52Nd9CDDL3ZH6Jb0ugHieTQIQkc/c/
-	 ERQIxXYI6xce49frkytbXITlstforQ3N5hwnqPY5RStuTnYFmVh9MLf9RAOnPu5q0EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904557;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=ohNKNmY2AuBEct2u2aL62fzizzMddevFgfV/o/aEdI4=;
+	b=xihBRWHJqmLL5C9m9Sqg/B42BS4WK9UQaouFoQFbDtjbwLgB0mphJEQQYaPioLg6mrji
+	 GhKI5v7lK2bJrqmTAOwzqNfvCYNPilvQY7Ro/oAk6zPO/rGXIGuaVhdRO2vCAIjmeaAGb
+	 DwuNVtNP9C+sAbUaqjhVz+YDEnyTdv7Z2bNCddjIvnPEUm/cBGSDxEO/NoOGWa0KdzvBA
+	 7d/XBa98ivWuhfKlXQBLBPQyq0dglhYce3wGc6UFkj7DMx8FW4/dFuTx7T5i8+1wZ/yv6
+	 BxjAt92xf8qsAtn/4HF9dzSxb6/ifvmobvjbZQL8h6kj2yWjkVEoj8EoA1ern+pYKiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UF9etLAO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=XMMu6uMr;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DB4606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D1C606A31C;
+	Sat, 28 Nov 2026 22:22:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D1C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UF9etLAO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21E441F000C1;
-	Sat, 28 Nov 2026 22:21:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795904515;
-	bh=EwwG1DRybP2dILMC6D4jeOZ5NRukFBS6a+w3U7V4bGc=;
-	h=From:Date:Subject:To:Cc;
-	b=UF9etLAO4YJ/jB+Ph1D9QkeBJaLIu7VZF6g0MwIHIXunfpO44p/9O2mNMOyBwhdB0
-	 1zBdVthj38xutQU/6UhKw595C8xBOT0JEPNN8NhKhNwhQtkDWtpjGAy8bIFobqRHcy
-	 Z9dCrOO5BCGqaVeQOX5ZO8Iv6Hy7zu0t2QO77xVY9XTRR+W8RcMAoDXekGh2tQap3F
-	 E/1ffto1lIxaIP1Ooh3jduOxPT7ueFeWlLSCSW7nDHshT7dRiMHR2zUqRKSTZRc+tg
-	 IJJIZcxE0zj5drioYTYuAdu5KSpKEDu5k0a79YYCivZLSaE6LKyZU9/xk4/mNmsCBT
-	 vC5/y+PN5E13g==
-From: Nathan Chancellor <nathan@kernel.org>
-Date: Sat, 28 Nov 2026 15:21:48 -0700
-Subject: [PATCH] regmap: Make reg_field's definition always visible
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=XMMu6uMr
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 56BAB410B2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1795904550; bh=ohNKNmY2AuBEct2u2aL62fzizzMddevFgfV/o/aEdI4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=XMMu6uMr3kkxRtoQoWXbkC6l3Ej2STxUQeCF3UFXhY8F5lCdey3R1bQ9/ywFWL8Vj
+	 +VyWEmM2VuHJ0R5DKN7FlLnOy93qfwuJHiO7D7PKdq7Jl9ZkPH4Leop6MICb6euJ6i
+	 LCNVAEEFN1A8cyn+tfKj/sqU3GBb9vqUb0oKtzAuu9Xb31sKkbOOR7wfVGnTAkRuRG
+	 snSb6vR7SMjVFNtvQSnLugVQt6U2OKyVZkTFVsg+n9QUhTxQ85P7/rQooz26jvXZKW
+	 Vj8GYTOdc6uAzELYtUhA5ePqpVppL3jJ734cxf6TV4hAPA9g3H4020tE9C6732pFUz
+	 6ktSM2TSsKHIw==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 56BAB410B2;
+	Sat, 28 Nov 2026 22:22:30 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Weijie Yuan <wy@wyuan.org>, Daniel Pereira <danielmaraboo@gmail.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Alex Shi <alexs@kernel.org>, Yanteng Si
+ <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>, Chen-Yu Yeh
+ <chenyou910331@gmail.com>, Federico Vaga <federico.vaga@vaga.pv.it>, Akira
+ Yokosawa <akiyks@gmail.com>, Carlos Bilbao <carlos.bilbao@kernel.org>,
+ Jani Nikula <jani.nikula@linux.intel.com>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] docs: doc-guide: add a guide for translators
+In-Reply-To: <awrmgxPwwPICvTVG@wyuan.org>
+References: <20261119041009.63651-1-danielmaraboo@gmail.com>
+ <20261119041009.63651-2-danielmaraboo@gmail.com>
+ <awrmgxPwwPICvTVG@wyuan.org>
+Date: Sat, 28 Nov 2026 15:22:29 -0700
+Message-ID: <87pkvok34q.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,120 +73,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-regmap-fix-wvisibility-v1-1-9b53e2e85e47@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQ6DIBAAv2L23E0EjZJ+pelBYNE1rTVgq4bwd
- 7EeJ5mZCIE8U4B7EcHTjwN/pgziVoAZuqknZJsZZCkbIaRCT/27m9Hxhuupa37xsqOttFK1q00
- rK8jx7Ckr//HjeXH46pHMct4gpQOUNwegegAAAA==
-X-Change-ID: 20261128-regmap-fix-wvisibility-d3b884f4c723
-To: Mark Brown <broonie@kernel.org>
-Cc: Victor Chernyakin <chernyakin.victor.j@outlook.com>, 
- linux-kernel@vger.kernel.org, Nathan Chancellor <nathan@kernel.org>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3893; i=nathan@kernel.org;
- h=from:subject:message-id; bh=SC4ydSq1clX+Y0F6QdrzZjZoPjAtfUeKUjfULTeZ9Bc=;
- b=owGbwMvMwCUmm602sfCA1DTG02pJDNncwf8v/J/qmGfSfdr53PrclG8Rgnp8OfsLly+3t6hcz
- yJxI5ero5SFQYyLQVZMkaX6sepxQ8M5ZxlvnJoEM4eVCWQIAxenAEzk4HFGho+Xn1S3lbLM5Hay
- z1QqvXg6aE1zyT7uvbwF1yY05Ke/TmRkOMQas9g1XvRAx4/WSrNf5xZO77lw4HTCdYEUrv8rnky
- VYgIA
-X-Developer-Key: i=nathan@kernel.org; a=openpgp;
- fpr=2437CB76E544CB6AB3D9DFD399739260CB6CB716
+Content-Type: text/plain
 
-When building without CONFIG_REGMAP, there are a few warnings/errors
-from stubs because 'struct reg_field' is only defined in a
-CONFIG_REGMAP=y block.
+Weijie Yuan <wy@wyuan.org> writes:
 
-  In file included from drivers/regulator/helpers.c:13:
-  include/linux/regmap.h:2108:53: warning: 'struct reg_field' declared inside parameter list will not be visible outside of this definition or declaration
-   2108 | regmap_reg_field_read(struct regmap *regmap, struct reg_field field,
-        |                                                     ^~~~~~~~~
-  include/linux/regmap.h:2108:63: error: parameter 2 ('field') has incomplete type
-   2108 | regmap_reg_field_read(struct regmap *regmap, struct reg_field field,
-        |                                              ~~~~~~~~~~~~~~~~~^~~~~
-  include/linux/regmap.h:2108:1: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-   2108 | regmap_reg_field_read(struct regmap *regmap, struct reg_field field,
-        | ^~~~~~~~~~~~~~~~~~~~~
-  include/linux/regmap.h:2116:54: warning: 'struct reg_field' declared inside parameter list will not be visible outside of this definition or declaration
-   2116 | regmap_reg_field_write(struct regmap *regmap, struct reg_field field,
-        |                                                      ^~~~~~~~~
-  include/linux/regmap.h:2116:64: error: parameter 2 ('field') has incomplete type
-   2116 | regmap_reg_field_write(struct regmap *regmap, struct reg_field field,
-        |                                               ~~~~~~~~~~~~~~~~~^~~~~
-  include/linux/regmap.h:2116:1: error: function declaration isn't a prototype [-Werror=strict-prototypes]
-   2116 | regmap_reg_field_write(struct regmap *regmap, struct reg_field field,
-        | ^~~~~~~~~~~~~~~~~~~~~~
-  cc1: some warnings being treated as errors
+> So sorry for bringing up this matter just now, here's what's recently
+> re-discussed in zh_CN:
+>
+> Some contributors are adding unused (not referred) labels when sending
+> translations. Basically, in most(?) cases, they see this label in the
+> original English text, so they add it accordingly (and with "sp_").
+>
+> So far, sorry that I haven't systematically investigated the situation
+> where these labels are cited. But I have come across some examples where
+> the labels in the original English text were not used at all. So the
+> labels in the newly added translation will definitely not be used. Or
+> there is another situation where the labels used in the original English
+> text come from articles that do not yet exist in this translation, or
+> vice versa.
+>
+> For consistency, on the Simplified Chinese side, we have roughly decided
+> to follow the first principle, that is, do not add labels that have not
+> been used; if it needs to be used in the future, then add it in the
+> subsequent patches. However, it should be pointed out that this might
+> require more work from contributors and reviewers, because sphinx does
+> not warn labels that are not in use; therefore I mainly grep them every
+> time.
 
-Move the definition of 'struct reg_field' out of the CONFIG_REGMAP block
-so that it is always defined, clearing up the errors.
+Seems reasonable.  Even better, though: if there are unused labels in
+the English docs, send patches to remove them.
 
-Fixes: 39e628387d32 ("regmap: add regmap_reg_field_* APIs")
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
----
- include/linux/regmap.h | 34 +++++++++++++++++-----------------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+Thanks,
 
-diff --git a/include/linux/regmap.h b/include/linux/regmap.h
-index 6194948ff9ed..ab43fb603c80 100644
---- a/include/linux/regmap.h
-+++ b/include/linux/regmap.h
-@@ -212,6 +212,23 @@ struct reg_sequence {
- 	__ret ?: __tmp; \
- })
- 
-+/**
-+ * struct reg_field - Description of an register field
-+ *
-+ * @reg: Offset of the register within the regmap bank
-+ * @lsb: lsb of the register field.
-+ * @msb: msb of the register field.
-+ * @id_size: port size if it has some ports
-+ * @id_offset: address offset for each ports
-+ */
-+struct reg_field {
-+	unsigned int reg;
-+	unsigned int lsb;
-+	unsigned int msb;
-+	unsigned int id_size;
-+	unsigned int id_offset;
-+};
-+
- #ifdef CONFIG_REGMAP
- 
- enum regmap_endian {
-@@ -1454,23 +1471,6 @@ static inline int regmap_assign_bits(struct regmap *map, unsigned int reg,
- 
- int regmap_test_bits(struct regmap *map, unsigned int reg, unsigned int bits);
- 
--/**
-- * struct reg_field - Description of an register field
-- *
-- * @reg: Offset of the register within the regmap bank
-- * @lsb: lsb of the register field.
-- * @msb: msb of the register field.
-- * @id_size: port size if it has some ports
-- * @id_offset: address offset for each ports
-- */
--struct reg_field {
--	unsigned int reg;
--	unsigned int lsb;
--	unsigned int msb;
--	unsigned int id_size;
--	unsigned int id_offset;
--};
--
- #define REG_FIELD(_reg, _lsb, _msb) ((struct reg_field){ \
- 				.reg = _reg,		 \
- 				.lsb = _lsb,		 \
-
----
-base-commit: 222b61e9c570dac6c7a786d039e4c226624b426d
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-change-id: 20261128-regmap-fix-wvisibility-d3b884f4c723
-
-Best regards,
---  
-Cheers,
-Nathan
-
+jon
