@@ -1,88 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795890045;
-	b=mck+JgWzGwmV76tyBCZ+XsmiWrrvgiFOFinQEVlXlgALv/UKBNITngdI9CqbhmuVXiFq
-	 44vDXMKM70eayZ7sZgepip/NqYopIBI4RUehNNweA4lelc1bw2lz2LBnmqu5fq3vXCUoj
-	 f7mutwrYtv+z8CRG0K3oRHjG/+pux1GUkVu9XV4r9XZj/UWKzLpvycyWP7EF/aqNwX8co
-	 Hnw5SnFO0dmLCJHIlHHTBtsNjSjg4zpMcp1iRGwWjfZpYbA3NsFIQLan9bLQtOH+YCOZd
-	 Zow3tTaW6NXHmzoUHVkq3Fe3TUD5gYEfbSB0P3ahLPOHibaac001PAP99yPq5+QQTqA==
+	t=1795890170;
+	b=E+CJrdStoKIs3wgbHzg3OrpY1TYG6cwi3z7/O2KQ+35s/7djZ4OSxS6tLHt3INbWU7Pl
+	 7IFQbiv68/qm+yhYkSmbqqjn7Ae3pCrDqEE64ZKE0mEshD9gAR8HZGDbiRbpwFmcZOKmA
+	 UO1acqe9BlYBiNa0oiTYevR9FF7R6v19n6/t2fEnggZIqUPoXyiQ28mdyjLsqxIqNrYBy
+	 sNMO6rd10fFU/gMHMrUoFWGInCshw66fsnj7EiwWO28GVOkJYFv7khh5+ieBMvSW9mUtr
+	 2r51ltzsYsEDgaxZeMc53sJ1DXLWAzLfwLUQxlDa2Q5SIClSama5eVjJ6k93edLlymw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795890045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=jNYMppZjg59SlB0crJWhtTM6xqZHIPZ/g2F/6Oot1Wc=;
-	b=oE/Mwp91z59efjblNUJE6qVvQ8h1SnPik5fLyem7rvTmogiyJba7vT6LRppSLFRfumbt
-	 ETVvMAGNYDvKxOxWsabm9yH5gp8Hela3UTM/SIgGT8napCP8v/7O2KJQ5zEQPMBidP3sR
-	 LdA44VG5N9JLx7gS31lqfI8tuBn10esRRfv/rTsPx2WeSkyn2tEGr1jRZzBMnzQt4B64t
-	 8xC81fxu3zQCGP7zYAvjpA4nj54gdf5CPBqie4tuRzWVqLIcm2zGBN2wKPAuXLDInFkj7
-	 hCdo+L0buI6WYZbywby7XhAtBDIKpjx7LNj7dIVOrDpjR/VuHJ743EaaWzNoB3GxbXg==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=aV005nlXwa4FadjJiJVdiBlTfLpXomA4NMKCwUnRk8c=;
+	b=snMNG4/xCLRP0kkEmu3QCmU7yCzbOeEmUFv5FdAKlIOoDfi2nqgWyYLxlsz7OXu5fYyj
+	 fLsAnlhYezPWdHzbHJaPnO/2HEIP1GiYmLplZQnzinOJE5NCMQol4QbpWXwFUSzezJ6k7
+	 ug7Z7AEXgwkb1jsmyMMofjEr310w0cr2W9lSA7OjmCA1MaalFo0yZFQZ+yPFPzp3y+0EN
+	 R7zQ1F8HAJtiypdKE6cyuY6uLCkxUdszv2kNexZcL5cw4II8Rdj/3Xf0xLFqTN+pqRl7W
+	 Z+mIEe2pDiwxHmuENHTthmGS3owDoZ5YExfjh6AMuR3vEjhRpRuigbsmtuGrA+YAonw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A/QUHCVF";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gFQ3Zn08;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0253606A321
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0253606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA779606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA779606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A/QUHCVF
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so4967478f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:20:44 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=gFQ3Zn08
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b503e2a87bso93227557b3.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:22:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795890043; x=1796494843; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jNYMppZjg59SlB0crJWhtTM6xqZHIPZ/g2F/6Oot1Wc=;
-        b=A/QUHCVFVsW1/Gr+uXnMvnOsGGVj52zuLdv3daxJIP9DYfYR7DnYGjXpwbvPjYPPFT
-         0nvf+3JZakyqQ/z5TG3jNHtXGuNSDsj/0Q0BnGptR9e1iv7ERtjnGZTqVu+h5ixo6ok3
-         y3Q8QFFZzHhtogPUbzhxSjegUY7zVz4XaW9NvTReLb6mlj/IZpA3fS4bkBeBH4xnv4I1
-         Z16V4u8tCrcVWgDoZdZjCEggQ6oIllyvjP35IDxXRcGD6huI+8wlTUrn9rupptEfoNsw
-         zq2Hlorj7eSx2XyBrQKySBEJ7OInJOvZqVLxAqXFEXJAxo3Or9AqtXhErib9Hvonpkog
-         Mn1g==
+        d=chrisdown.name; s=google; t=1795890169; x=1796494969; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aV005nlXwa4FadjJiJVdiBlTfLpXomA4NMKCwUnRk8c=;
+        b=gFQ3Zn08Kt6gUMcglUm7ISwQT2MTsvnMA3TfVjqEOfUW9sPTB1x4mjJ79b3s10Uoba
+         4/ZLLYtTiWiUG/ZB17NEjVMnxzoDwDHb4xakVhIjdm/4s4yTalXk57mkbHGCHxd8zWXY
+         QaN5pNAyMYAGVPDqqcec4V3D1h0uG0IYliT5k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890043; x=1796494843;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jNYMppZjg59SlB0crJWhtTM6xqZHIPZ/g2F/6Oot1Wc=;
-        b=W98jsajpNsqVpJeIB9mmde0vh1fHXxnzmC/amaq3vlMMjR1YQCLj1LErCcVe7fm4JZ
-         ceoEl+5mavnG/VCTA79BRqx98JaJc/8KhhhTCLP1zkMGTQ/kHmup5bQNWewDl0xHrHaz
-         suVKfAfTuB9ZAxIUkHUDcwTGjpxip3VdXltgLnHh1nIcunkYzrndKiQ8NBWG+jpq3V4A
-         zf71xWNqhRYZBNJ6g2F6GMfVRsL2dt1t6Qb9j3luvXAV1zBN09suwsmt4NUtrDoEZuDY
-         /NDdc5UhIIPXHhZtN8OJMLRUHyms9GyxZ+oWaHVAbMa7sAC92lQM09SZikssvMDJSNKn
-         TJEw==
-X-Forwarded-Encrypted: i=1; AL+hErETIWCZgElPkyjSzxMmrKG+oulbWc5KxluBQ5/2yBaMAj1I4Cvn+kS2sRfBnkNuCdGu6cT/HBfkBqmdntE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+O7PKegX9Nitoc+/2mMGlv3TWj+XNEA/W9ISS42d0pmiV1u2RN
-	EXpojCeQipq2FUHU9/EFY37Q8z1KWJhN4FTmpgFAcL6VZPgchq+ZgkiB
-X-Gm-Gg: AZFdTZenM/q06m4FBaOF6vWla7CXAh5QDe5vdIyZ9A+dYqSUSNT3PEHs4VXqz4TGE+H
-	/uYpDJTFzUj4tRBIwO4aAfOgqSWFv473L9VOsuffwOf+X9guUKZ/wRuGnbrchVD/7AFhiOed0om
-	E/hABAJDxLZrOmjmB3iMXOwTkcVeMz1+nXT7fRSSVBzs9mDolO/6PtGlbViar2JhTV71lz7LRQS
-	YsPUPIs5xdQpzO0DMRHJ2PufosDxUTRx9EHLIha2wS3H8sUJ3hnwMZhqo1mCxVumpJdWzh0g0gk
-	wIySAmbNxG1OTO20iR8PWxK0DRBeuvhNhBCcvy8RTNyaiRda0sNaTOhfDXFA6XAT+tnWDmlWHp9
-	V6JBWA5HGqPjLqawbRlDLI9QoUA8hv2zJu4bMv3Yx5+CigNeyqIKKAJNLrFfbfn9lvxySVlglAQ
-	BvLwOXZC+z4iSWLnN0VZBE85HQ/DRS+myw3m4MehyJt7ZEOjhFy1M+bQTs4Phjg6o4srmD95kZk
-	j20UjkoNR70yQ31QTBlCD7drBpoyXreB9S4EQ2vzF5awa8QBKh3lRD/qYj/GM2XBBve1ftK0go3
-	ss2OczBgusTl3zkPNDmuhUzwQ3gjrWz4fOfY2w==
-X-Received: by 2002:a05:600c:3113:b0:4bb:693e:4c8e with SMTP id 5b1f17b1804b1-4bb88816a53mr607500035e9.21.1795890043043;
-        Sat, 28 Nov 2026 10:20:43 -0800 (PST)
-Received: from [10.56.169.198] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1101005055e9.13.2026.11.28.10.20.37
+        d=1e100.net; s=20260707; t=1795890169; x=1796494969;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aV005nlXwa4FadjJiJVdiBlTfLpXomA4NMKCwUnRk8c=;
+        b=WJBRcqm4OIS5KhWjXq2K1NckYJ8vQTKa65aTKmvsp/d6uoTrk5ihGBhYQqqtuuEzgn
+         X7NmDioGnX8tMgl+ol3z5LZjpHKn2PGmqCulOrPw4WQeIVxZVTBQhPBB1uI575amdmuW
+         oa2b3KLGnl4G0kDB5LBqlX2hmQNIRVS9nVv8KCrm9wZF/T3sVSQ+mZgD4MThQG9HXzkf
+         JrJ00bJkSlWehnf/PVlQa20kDVIcYArPtmVC9oWlV+L8/hpH+k2oHOvh+xUG8xngE9Cj
+         dJ7sQfgi12KxSC3v9vaR+kpQ7OvUWrfEe43aq7HXa7k1v98BuIkjU//Dc4cz/sNYLYyG
+         EWHw==
+X-Forwarded-Encrypted: i=1; AL+hErGQ5DpOuTNxhAArDcmpUV0WZjppTiuvSyvIV5JoebqTQ0wW/CzHdKD6p3cR6LkLcEYb29emaLz7igXTOiA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z898W00hwKiMAaxrSWbbjs+OqwVD6U6/9w589rKuTQHj59hQS8X
+	Xb3RAFwzl1zpzsQkC5rJ6KvtiQ1L8Kt435JtLJ/2xPhV7p5isN7/VsGR7ACVuj2vYzw=
+X-Gm-Gg: AZFdTZchGKXqGk7fOUG+19f3R/NYqrs2xfDm9qc0RW1KTquDlTzKV7Eb/G9bmiIukzu
+	XIYRyGjBW8bZZDacV6ougJ9utj+LX9V+tXksCbEZqqEt9mR0myNJbTW3AnUrsOAgJiCg2WPFnMo
+	PMqcxzq6WcI2gG3yqLqJhg9OnkFmHefrzyGVbIXoQaRD3S7v5u7/M1XMQd/8YHUCcqpru7+dqhT
+	Jkd6saTWunCcAd8Ze4cOtMzs3drY4Piq/qhfRdHLhonp8YdnsK2HoFcCdVMQk9KjANwg5xXKb6c
+	NvcM+4+3JRd+WUaDsjLTDh5/9LX6cJA5RiPZHF4rC7rItLRJ4+5SXHOvGthDNfyyIaZebCcqiR6
+	pxBVkLWCbyWszlN87VfoxXkvOWQxiMNP//5TVtcVYmbUtob9MUkDRqljXn81fH/rRLnfbdC4YaX
+	reUwN6o23mgbcDnudEJT7Yu4vcZ5gD/gkULSes7Uu31gW4bEnEsDQLcMObm4T2uDKPkAU94idAX
+	r4zGrv34s2IhV2mWbN1b05Xqrj3puKULZdiVwMlTfheD0hoiiFlwh6RealZUbOec80blSxRF+1r
+	7dhwQpBqRh6V5eiYKTYrot9PBRoFVFWtL3VHJcvI5lwKXRT5EdatdC2YNGdmbUw1GR9SyAbV+8b
+	fBqRGkILdFVaDSkfR56o75h1Uue+oBNP57iT4+NZJK9d42vrmFnhOvLr6NenlcBnn07Rm+H6K4q
+	slw72Ln3o6Hs48aQMkMQE0r6DXyvpjsW6EuugR7giRxOUg2Gva+DSFsdb4Q60Mf2Q75f0443b2N
+	cTBCslMo0gk8E97K6ChjNQ=
+X-Received: by 2002:a05:690c:e3d2:b0:8b4:f326:c4e3 with SMTP id 00721157ae682-8b5204afe1amr116815887b3.39.1795890168721;
+        Sat, 28 Nov 2026 10:22:48 -0800 (PST)
+Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520330e86sm110398447b3.38.2026.11.28.10.22.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:20:42 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Sat, 28 Nov 2026 19:19:45 +0100
-Subject: [PATCH v2 7/7] drm/vkms: add KUnit coverage for the 3D LUT and
- multiplier colorops
+        Sat, 28 Nov 2026 10:22:47 -0800 (PST)
+Date: Sat, 28 Nov 2026 10:22:46 -0800
+Message-ID: <aaa3dca721f847b40f0bd61f2f2fea9348bd77e3.1795889281.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2] kfence: don't allow static keys mode on x86
+To: Alexander Potapenko <glider@google.com>,
+    Marco Elver <elver@google.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>,
+    Andrew Morton <akpm@linux-foundation.org>,
+    Jonathan Corbet <corbet@lwn.net>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    kasan-dev@googlegroups.com,
+    linux-mm@kvack.org,
+    linux-kernel@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,156 +103,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-colorop-v2-7-6e76c66cf1eb@gmail.com>
-References: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
-In-Reply-To: <20261128-colorop-v2-0-6e76c66cf1eb@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Alex Hung <alex.hung@amd.com>, 
- Robert Mader <robert.mader@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, Simon Ser <contact@emersion.fr>, 
- Daniel Stone <daniels@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-The 3D LUT test uses a 2x2x2 identity LUT with inputs that reach all six
-tetrahedra, and checks that values outside [0, 1] saturate. The
-multiplier test covers gains of 1.0, 0.5, 2.0 and -0.5.
+KFENCE can gate allocations by toggling a static key for each sample, or
+by leaving the key enabled and checking an allocation gate. Static keys
+mode saves a load and compare per allocation, but sends IPIs to all CPUs
+each time it toggles the key, which is twice per sample interval.
 
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+On x86 the saving is too small to be worth that. In an 8 CPU x86 VM, a
+kmem_cache_alloc()/kmem_cache_free() pair takes 8.0ns in static keys
+mode, which is the same as with KFENCE off. With the dynamic branch it
+takes 8.4ns. A kmalloc()/kfree() pair takes 13.3ns in all three.
+
+So static keys mode saves about half a nanosecond per allocation at
+best. At a million allocations a second on a CPU, that accounts for
+0.05% of it. Toggling the key, on the other hand, takes milliseconds on
+machines with hundreds of CPUs and can hurt tail latencies, which is why
+commit 4f612ed3f748 ("kfence: default to dynamic branch instead of
+static keys mode") made the dynamic branch the default.
+
+Given this, let's stop offering CONFIG_KFENCE_STATIC_KEYS on x86. x86
+configs that have it set will get the dynamic branch from now on. Other
+architectures keep the option for now, because we don't have numbers for
+them yet.
+
+Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- drivers/gpu/drm/vkms/tests/vkms_color_test.c | 105 +++++++++++++++++++++++++++
- 1 file changed, 105 insertions(+)
+v1 at https://lore.kernel.org/r/auA7FdubFEDVPB7v@chrisdown.name
 
-diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-index 0d68de6462d9..15f71a977ed9 100644
---- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-+++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-@@ -205,6 +205,108 @@ static void vkms_color_test_lut32_single_entry(struct kunit *test)
- 						     0xffff, LUT_RED));
- }
+v2: Drop the boot parameter and stop offering CONFIG_KFENCE_STATIC_KEYS
+    on x86 instead (Marco)
+
+ Documentation/dev-tools/kfence.rst | 3 ++-
+ lib/Kconfig.kfence                 | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/dev-tools/kfence.rst b/Documentation/dev-tools/kfence.rst
+index b03d1201ddae..88acca8a00e6 100644
+--- a/Documentation/dev-tools/kfence.rst
++++ b/Documentation/dev-tools/kfence.rst
+@@ -264,7 +264,8 @@ through the main allocator's fast-path by relying on static branches via the
+ static keys infrastructure. The static branch is toggled to redirect the
+ allocation to KFENCE. Depending on sample interval, target workloads, and
+ system architecture, this may perform better than the simple dynamic branch.
+-Careful benchmarking is recommended.
++Careful benchmarking is recommended. This option is not available on x86, where
++it saves too little to be worth the IPIs that toggling the static branch sends.
  
-+/*
-+ * A 2x2x2 identity LUT: every corner maps the axis index to the same
-+ * value, so any input has to come back unchanged. The entries are ordered
-+ * with red as the fastest moving index, as the uapi documents.
-+ */
-+static const struct drm_color_lut32 test_lut3d_identity[] = {
-+	{ 0x00000000, 0x00000000, 0x00000000, 0 },
-+	{ 0xffffffff, 0x00000000, 0x00000000, 0 },
-+	{ 0x00000000, 0xffffffff, 0x00000000, 0 },
-+	{ 0xffffffff, 0xffffffff, 0x00000000, 0 },
-+	{ 0x00000000, 0x00000000, 0xffffffff, 0 },
-+	{ 0xffffffff, 0x00000000, 0xffffffff, 0 },
-+	{ 0x00000000, 0xffffffff, 0xffffffff, 0 },
-+	{ 0xffffffff, 0xffffffff, 0xffffffff, 0 },
-+};
-+
-+static void vkms_color_test_lut3d_identity(struct kunit *test)
-+{
-+	static const struct {
-+		u16 r, g, b;
-+	} cases[] = {
-+		{ 0x0000, 0x0000, 0x0000 },
-+		{ 0xffff, 0xffff, 0xffff },
-+		{ 0x8000, 0x8000, 0x8000 },
-+		{ 0xffff, 0x0000, 0x0000 },
-+		{ 0x0000, 0xffff, 0x0000 },
-+		{ 0x0000, 0x0000, 0xffff },
-+		{ 0x8000, 0x4000, 0x1000 },
-+		/* One input per tetrahedron the lists above do not reach. */
-+		{ 0x9000, 0x1000, 0x5000 },
-+		{ 0x5000, 0x1000, 0x9000 },
-+		{ 0x1000, 0x9000, 0x5000 },
-+		{ 0x1000, 0x5000, 0x9000 },
-+	};
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(cases); i++) {
-+		struct pixel_argb_s32 pixel = {
-+			.r = cases[i].r,
-+			.g = cases[i].g,
-+			.b = cases[i].b,
-+			.a = 0xffff,
-+		};
-+
-+		apply_3dlut_to_pixel(&pixel, test_lut3d_identity, 2);
-+
-+		KUNIT_EXPECT_EQ(test, cases[i].r, pixel.r);
-+		KUNIT_EXPECT_EQ(test, cases[i].g, pixel.g);
-+		KUNIT_EXPECT_EQ(test, cases[i].b, pixel.b);
-+		KUNIT_EXPECT_EQ(test, 0xffff, pixel.a);
-+	}
-+}
-+
-+/* A value outside [0, 1] saturates at the LUT input instead of wrapping. */
-+static void vkms_color_test_lut3d_clamp(struct kunit *test)
-+{
-+	struct pixel_argb_s32 pixel = {
-+		.r = -1,
-+		.g = 0x10000,
-+		.b = 0xffff,
-+		.a = 0xffff,
-+	};
-+
-+	apply_3dlut_to_pixel(&pixel, test_lut3d_identity, 2);
-+
-+	KUNIT_EXPECT_EQ(test, 0x0000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0xffff, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0xffff, pixel.b);
-+}
-+
-+static void vkms_color_test_multiplier(struct kunit *test)
-+{
-+	struct pixel_argb_s32 pixel;
-+
-+	/* 1.0 leaves the pixel unchanged. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x8000, .g = 0x4000, .b = 0x2000 };
-+	apply_multiplier_to_pixel(&pixel, 1ULL << 32);
-+	KUNIT_EXPECT_EQ(test, 0x8000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0x4000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0x2000, pixel.b);
-+
-+	/* 0.5 halves every channel. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x8000, .g = 0x4000, .b = 0x2000 };
-+	apply_multiplier_to_pixel(&pixel, 1ULL << 31);
-+	KUNIT_EXPECT_EQ(test, 0x4000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0x2000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0x1000, pixel.b);
-+
-+	/* 2.0 doubles every channel. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x4000, .g = 0x2000, .b = 0x1000 };
-+	apply_multiplier_to_pixel(&pixel, 1ULL << 33);
-+	KUNIT_EXPECT_EQ(test, 0x8000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, 0x4000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, 0x2000, pixel.b);
-+
-+	/* A negative gain flips the sign; the composer clamps it at the end. */
-+	pixel = (struct pixel_argb_s32){ .r = 0x8000, .g = 0x4000, .b = 0x2000 };
-+	apply_multiplier_to_pixel(&pixel, (1ULL << 63) | (1ULL << 31));
-+	KUNIT_EXPECT_EQ(test, -0x4000, pixel.r);
-+	KUNIT_EXPECT_EQ(test, -0x2000, pixel.g);
-+	KUNIT_EXPECT_EQ(test, -0x1000, pixel.b);
-+}
-+
- static void vkms_color_srgb_inv_srgb(struct kunit *test)
- {
- 	u16 srgb, final;
-@@ -474,6 +576,9 @@ static struct kunit_case vkms_color_test_cases[] = {
- 	KUNIT_CASE(vkms_color_test_lut32_three_points),
- 	KUNIT_CASE(vkms_color_test_lut32_single_entry),
- 	KUNIT_CASE(vkms_color_test_lut32_descending),
-+	KUNIT_CASE(vkms_color_test_lut3d_identity),
-+	KUNIT_CASE(vkms_color_test_lut3d_clamp),
-+	KUNIT_CASE(vkms_color_test_multiplier),
- 	KUNIT_CASE(vkms_color_srgb_inv_srgb),
- 	KUNIT_CASE(vkms_color_ctm_3x4_50_desat),
- 	KUNIT_CASE(vkms_color_ctm_3x4_bt709),
+ KFENCE objects each reside on a dedicated page, at either the left or right
+ page boundaries selected at random. The pages to the left and right of the
+diff --git a/lib/Kconfig.kfence b/lib/Kconfig.kfence
+index 6fbbebec683a..0b11010934b6 100644
+--- a/lib/Kconfig.kfence
++++ b/lib/Kconfig.kfence
+@@ -60,6 +60,7 @@ config KFENCE_DEFERRABLE
+ config KFENCE_STATIC_KEYS
+ 	bool "Use static keys to set up allocations" if EXPERT
+ 	depends on JUMP_LABEL
++	depends on !X86 # Saves too little to be worth the IPI broadcasts
+ 	help
+ 	  Use static keys (static branches) to set up KFENCE allocations. This
+ 	  option is only recommended when using very large sample intervals, or
 
+base-commit: 23cd682622886800b912219e307cf46a99f69c10
 -- 
 2.56.1
 
