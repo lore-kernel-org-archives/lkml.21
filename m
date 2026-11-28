@@ -1,61 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795898300;
-	b=lnAb6mo8LTrF6UQvMj4sMGFJp6wkgWpNO45qXv2wyovjndHpSt4jOzGV4FLll8oH+kYM
-	 xWfh0jybeVvL4FYc1BIzbUl72zGsVqBgS+QbxigWXHiN5nqwnXxkOXlV0jpg9q9f/V4W6
-	 EMCHwJbrftY9RtPLWCR2Pp0e/hXrUeaB21Q6pFB44CMIUEe9ClD47b2SlUNZGyVIbSKA3
-	 YBZlhyIvGVW0lojvp7YH5UXxuSA++whZlCpeMO75x5tmuCnXikxx1CcheA4HOQ/QwwFTi
-	 Eg7ExQtZ6D14qCkhDW0nJvspkDDlL1kLcVve++CEsMNZVxgVT9dfI9zyOg2MjqvBcVA==
+	t=1795898341;
+	b=iTkXqoSiLOo3y7Yx9aflp/HFE6bDxNK540BANuI3Ck9OjGxHISoFMGfeKuXl/BfdXKLl
+	 rgVdYIUUeBaDyiucSUyY4KBEIHYKgtHaP6R3DeQrpVK47wTaSzIe+a8+hC9sQp5jh2Pqj
+	 MTEFRZY72sWTxq6mb8QvQUfvcrhM1bim+1qET6sNjU7Y07dKYuFu71aVRoFW39G2kkiob
+	 JBlEid+J1Vbh1ujt/Ab4QS3bSWg9GauMGYrIvQWvk4WosSU/Wg/VOQkM0GMstv5LneGri
+	 qWs1O9xbJdwvASxPKoRMXIyzp49W/VKjl5CqiNBRLLE5RN+vGjI8sJu3deWzbdzkZ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795898300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795898341;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e6Rl/mqqcOWxhQ9um6Zau1kbh0j2VT6sPE0+rgQtrU0=;
-	b=IDurs7f6kvJyJ+JhzR9TXtfv1egBJ/59RtRYPy4FDnuwu1KY4LukVml2DVsYqdVd955Q
-	 iah41ggiJJgS7cWwv7ZR9pmP1svuh7iUet3WxGOz5V9YbyNY+tiXaviwNhS2CdcFCIvV1
-	 1/AM5NKy9FP5yXt0Bs20b0s9T+JiJUPlU2a2NHlTJkhmZQsB+djKqSPuOSpFWXb9dadCG
-	 Eti8f1iLT9K7jnHZlMhy7W0vBNxh462Hhpipkoywb7nu96DyPfbTvM2OyBB1gKgZwLh6V
-	 0x8kNezBRK9yvbcKP1Nx0XWqmg/lcBhn/5fqREVu83T93eXuMecdi1ACYB0odG42xfA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
+	b=vNtcv1Vn7VwPzrw21jtMxZbZ0yY2KSTQKzS6fS9DEq5+qBeEfQ75H9K7PfCEM9gkOcUS
+	 BHKm0otLhCDumAJxQzxdmMu/bg9KI31K9GjC30dQ54h95xTif74ao+9LBQrhz99UIBaxe
+	 Ek1ejK3atF7AIDV7EHZw5ACtSoNMvUePXAzbm+fOUjDu/aIYUJLcgDEa6Aajc9l7nXy9o
+	 WbU9Czye54Gyfshqh/9TaCcfIniABdRbCOObdHDNf10nqvnYS6Ni39Z+3LCFp2DT/zSRE
+	 5dYBC4dKPHBTn7k6GDOb6MB+HGMxAmSCELHtygV2wmy4cVdHQ2Og2QQ7XeMbujQG6ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y781AE9F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A48606A31C;
-	Sat, 28 Nov 2026 20:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A6890606A31C;
+	Sat, 28 Nov 2026 20:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y781AE9F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B631F000C1;
-	Sat, 28 Nov 2026 20:38:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqE0KswP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B9941F000C1;
+	Sat, 28 Nov 2026 20:39:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795898299;
-	bh=e6Rl/mqqcOWxhQ9um6Zau1kbh0j2VT6sPE0+rgQtrU0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y781AE9Ft0u9/DjeYjYShuy/5NIkZznGr5oFeEdrH8G1O02hVlmp/N1KR09NGZQBb
-	 XdNLTXR3xDmlLMWhd5FjauBpC7NaDLclZTc9MjiVRm1il7huV1vugyZ9sHxX+YYQzj
-	 YE2HMjbCtjjiSWhdderploCjRFd47vlAhAb14OPgZSgTSyF34lZJ744HjolOzngKM3
-	 SaqmMVrjkppCBhNMcVmDzr2+2xN0nUNvcm+hptm5eMB1eyCp5rN+nK67zChBbvYEfp
-	 9RL0y3/a/XaYVPVN8ou1HtCf/rqNlJWMHRKwiDx5HTCG7E4MkHjgzAYUM6GrF9ThNT
-	 gIfR8YI+eIODA==
-Date: Sat, 28 Nov 2026 20:38:11 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Michael Hennerich <Michael.Hennerich@analog.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org, linux@analog.com
-Subject: Re: [PATCH v7 3/3] iio: adc: add driver for the MAX34417
- Four-Channel High Dynamic Range Power Accumulator
-Message-ID: <20261128203811.3f4a626f@jic23-hlaptop>
-In-Reply-To: <20261123-topic-sm8x50-iio-max34417-adc-v7-3-d8f87edc5086@linaro.org>
-References: <20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086@linaro.org>
-	<20261123-topic-sm8x50-iio-max34417-adc-v7-3-d8f87edc5086@linaro.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1795898341;
+	bh=GUpnZhSUEaoZZtF21GELcWIJKyXD9PubmbWdvhBhFVs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AqE0KswPPPjxNTLA3Xf0ncqxNX42I99y2HzsWS9dmqN8f3E01TwlVpaYLHRRgb/JI
+	 mFx1+aEnJrUYDiW2YdRbCruH8cBHCes4U3Cq9gdUq4idVEY9l6TemZr+M6blBugM86
+	 wEBhXt2H6NdQRthvGkEfvH1zwBxhCbWoF5mMyO+cRm0+HYRBMIYr2q4bvZ3kSx9Pwa
+	 wI1nJ2ffOxnfYB6Anl2a+0lwOgKFyrhLEaWKeCq/CnYY2VMD5fAmBjZ5D/BQAOFepx
+	 j8ayR/peCwFX80sSYRQujuCFsEKUKlqVqPerlNMZgAxUovN6Q45n3pqoD+cRoUV757
+	 XHha9MnA+mnXw==
+Date: Sat, 28 Nov 2026 22:38:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
+	linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, Jan Kara <jack@suse.cz>,
+	Jeff Layton <jlayton@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
+Message-ID: <aws74ZoYgKwql5q7@kernel.org>
+References: <20261122193539.3334213-1-jarkko@kernel.org>
+ <awYJnFNt9kkBqj59@kernel.org>
+ <awsVeNYhLWEhZYId@kernel.org>
+ <awsvKemo8ZZQGu7e@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,52 +82,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awsvKemo8ZZQGu7e@kernel.org>
 
-On Mon, 23 Nov 2026 18:47:46 +0100
-Neil Armstrong <neil.armstrong@linaro.org> wrote:
-
-> The MAX34417 is a specialized current and voltage monitor used to
-> determine power consumption of portable systems. The driver support
-> getting the channels voltage, average power, accumulated average
-> power and energy over an I2C/SMBUS serial interface.
+On Sat, Nov 28, 2026 at 09:44:46PM +0200, Jarkko Sakkinen wrote:
+> On Sat, Nov 28, 2026 at 07:55:08PM +0200, Jarkko Sakkinen wrote:
+> > On Wed, Nov 25, 2026 at 12:03:08AM +0200, Jarkko Sakkinen wrote:
+> > > 1. Rebased RFC v7 patches with refined LSM support and fixes to the
+> > >    known issues as of today:
+> > >    https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=userland
+> > > 2. SystemD patches:
+> > >    https://github.com/jarkkojs/systemd/commits/userland/
+> > 
+> > Bubblewrap: https://github.com/jarkkojs/bubblewrap/commits/userland
+> > 
+> > README.md update explains all this:
+> > 
+> > 	When supported by the running kernel, bubblewrap opportunistically uses
+> > 	userns_set_idmap() to configure user namespace ID mappings and
+> > 	userland_open() with CLONE_INTO_USERLAND to populate the sandbox mount
+> > 	namespace directly without pivot_root(), falling back to
+> > 	/proc/<pid>/{uid_map,setgroups,gid_map} and classic namespace cloning
+> > 	otherwise.
+> > 
+> > Podman ought to be similar wiring as SystemD so that does not have as
+> > much demonstrative value (but would be equally trivial to accomplish).
 > 
-> The MAX34417 datasheet only specified on how to calculate the
-> accumulated average power, but with the Sample Per Second rate
-> we can easily get accumulated Energy in Joules.
+> README.md update for Podman:
 > 
-> By default the IIO driver only supports single-shot Voltage
-> and Power sensing, but the accumulation can be enabled by
-> enabling the Energy IIO channel which then enables the
-> Continuous Accumulation Mode.
+> 	On Linux kernels supporting `userns_set_idmap(2)` and
+> 	`userland_open(2)`, Podman opportunistically configures user namespace
+> 	ID mappings via `userns_set_idmap(2)` (falling back to
+> 	`/proc/<pid>/{setgroups,uid_map,gid_map}` otherwise) and provides a
+> 	built-in `userland` runtime (`--runtime=userland`, also used
+> 	opportunistically for default pod infra containers with private user
+> 	namespaces) that populates detached mount namespaces and spawns
+> 	container processes directly via `CLONE_INTO_USERLAND` without an
+> 	embryonic init process.
 > 
-> The counter is common to all channels, so when reading a single
-> channel we will copy all accumulators to registers, so in order
-> to permit reading individual channels we must accumulate the
-> other channels in the driver when Continuous Accumulation Mode
-> is enabled.
-> 
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-Hi Neil,
+> https://github.com/jarkkojs/podman/commits/userland/
 
-A few things from sashiko.  They seem on the subtle side so I didn't
-spend the time to figure out if they are right or not. Please take
-a look and if false positives just reply to say so:
-https://sashiko.dev/#/patchset/20261123-topic-sm8x50-iio-max34417-adc-v7-0-d8f87edc5086%40linaro.org
+You can clearly build an engineering practice for integration,
+given that they all follow the same pattern and do not fight
+with the old world.
 
-This is a rare case where I think the ABI is complex enough I'd
-like to see some documentation. Add a driver specific file in 
-Documentation/iio/
+These features clearly so signs of life so at least some of
+the feasible qualities should be part of Cells at minimum.
 
-Talk in particular about which interfaces work only in cam mode
-and which work only when not in cam mode.  Ideally keep it fairly
-short though so not too much to review!
+That said, these features would WFM as they are. They cover
+the job. Not perfect but at least with ~2000 LOC there's a target
+fix instead having targets scattered everywhere in the kernel
+tree.
 
-Otherwise no additional comments from me. This is looking nice.
-
-Thanks,
-
-Jonathan
-
-
+Br, Jarkko
