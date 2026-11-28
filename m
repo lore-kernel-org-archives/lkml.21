@@ -1,93 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910347;
-	b=nVyQ9qO+17vZLoRDRv1suvqIIIJJIAYHffvTXM019/9jBFHI5gXYHSjLXhipqd9agBHR
-	 /aVc7japd4P1Nt4IR1krk9VsxZ2z5u8MYsgfzpWjpZnxTf3zxmbtJ+S1rjYDrzLk6peBK
-	 zg3g5kxitc3yAR7GNXpH2FKs3KiplRFIhqpV4+TYXyHMDRF36QVpIU4SqzeKLiVjU24HH
-	 94HZUhPeA4SPTlmzwMdjTEXiFg5fUG0RVOd0lxoCtZjbMR45c7x0lHNk74+FloinexyLs
-	 vZys/afrFmrt99vO0K+jWpu5BtNd9M+ARnmyO9VapHTn9jizCCuFp4tha0RheR6KZAg==
+	t=1795910346;
+	b=ggSIe0dO9TTx1hMfJkd6bGj7ZtOwTUm7iqUzR/RxV9OHf6aFAW2bEi01n4v+8vKS27bJ
+	 3fo5xMYJOl9dgQxbUeOPDA2q1UrPrYoilndGKZiEpOFM2PLd8YlSoWtS1QNpRaG3UWRo4
+	 5/22sWTMamb325Bo1pPippmgKlLSJn7/gtBrbbyPbFzCaoJMVq8N/LxeqytsKhd8Uvbeq
+	 Dwa2LzRbWlEHig3AQNSnzo2I5hfE3ACcTRq7clvMQDyelojUKwV0xqMhQRBdV74xGJzR/
+	 iCdxIIM/9lkyIWkH1vckxXbi7TmpC/ib7yA02DTxm2KfSY0EJsLeze1LPWCQPcIDqJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910347;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QwWBedYXvg2Pdj9tBVIVBLdQYIJwWxF1Qc9DLbcZvqY=;
-	b=KhG7HxYvbFBdqd6w8KQnPjmRYd4I7nl85DAcu12KMm2PuRLceXoar3ZH3mWXVjvdoYyK
-	 +SU5qbiPN1z5kcPya/uGAjz8lD4FtXREjMGHmmZLJpxMTrp9vr9p1e0L51sqznyoxhxMX
-	 2KO8q2yWUMq5XTGil8sMZt99jKVyp1kDykv1RaWKJSpeCx+IEGxx2ddwyHL6Bc/HZdw3v
-	 bImQHwzNFN+qj9sOo35RKnKK7gzluwqyZRVsMvHTvZJIyjBHvNwrd/H+Pvr3ZobqqoZm5
-	 ZJqDliWO8GpmD13cwq7pP/49JO8myutORRchYmbp69nYGTcBjJw4rxpQ9b/fzTx7R/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910346;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FuHdFH4rF4sBrXt6gxWMai+9/9X1x3N6EMNeTXgXstM=;
+	b=U1fxAfHVUL5m8dj1H3M3mfzRqR35eLkR+zwryxQKVaaFP3XGEBsK5Pr+cgG63muxvh5O
+	 NK2PvNATnxu/5eU/+v6Bv8wnzn/V3Si6gNCKujWMqiCDOidT9CElZCewwI6QYhiUxuKgD
+	 tmgfM9XpSUWqIbV9r2iqtt16EZkBy4M+CWqSQpzeqchZivXg1D5BRIMTFGuRe5XFV4pC7
+	 UflTLz4ZlwOpTQ1JG6MvDwrEGtprJ/wIMhn9NNY+Y8+z/sZ3nY5NFU0KV1GOD7yEJAabx
+	 uc5WCLqhmX9ukdPEJIaq6euneMtVb1lb2gKT1qmfyOy3Z6LyKXc8sd29xDRm3FuMTjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXfsoAei;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUug8PXG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4E051606A6B2;
-	Sat, 28 Nov 2026 23:59:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXfsoAei
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 321071F00A3F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6223606A68F;
 	Sat, 28 Nov 2026 23:59:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUug8PXG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF2111F00929;
+	Sat, 28 Nov 2026 23:59:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910346;
-	bh=QwWBedYXvg2Pdj9tBVIVBLdQYIJwWxF1Qc9DLbcZvqY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QXfsoAeiNDJHdcmom2e5SQ1/l75/uqfr0ibnIrj87592gU5mR9bOlhHn2sQYVztOx
-	 xKVTOGvg85o5Du2R3Gr0SDafPMEHo6n2Hmw+gF6rybvrLRumB0HSsGp1NYkqs5+WDP
-	 pWjz+thvEYDkuWzRjUeQQZxMWQOm4JE2Tuqof81TN+PxWx0WkCJWsQks3lSXwUsPue
-	 iGlc349T2qjSOOJcKYtJjUdBKvtcjlSxF649HrN+p3luiVnBoti8p/J9PtE0po7z61
-	 iZwFSJFv3uy+4UyFezxptof24VPZSV/VbBMwGyY5EU2qP8JpCmAZy8jSZMJjqGWf7C
-	 +MA40L43nwPew==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 12/29] userland: Add core infrastructure
-Date: Sun, 29 Nov 2026 01:57:51 +0200
-Message-ID: <20261128235808.2369970-13-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
+	s=k20260515; t=1795910345;
+	bh=FuHdFH4rF4sBrXt6gxWMai+9/9X1x3N6EMNeTXgXstM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mUug8PXG235Hd0kLapMbHxf7WNBAkz++IJKvSb1RcziRuGwU0xVSZ9rbrvhznngIk
+	 BIDxWIy5o+9Lqpz6r0Go+chWIZDgV8blMpSNcyqwN7s1jFBwnu7FXd0NUpvCHfJ9xP
+	 fGiD/+xzk8ZJAVYbHZTJooVSqmp4/ABP1dYE33No0X/WvV0x4wTjZetcGngbRmst6A
+	 eUWoDV1Ufkh9b92nsnW1rAwAcwMgpl1+PAHtICEoJWybT3CfInHp3fmLYOthAifSGN
+	 5J9GlKCRdm7BVq4Mlc8RBiGt27OVZ976z2IOJjojLqw6/bcxth41Q2lVclgjVHby28
+	 ydVmIV2he3KEQ==
+Date: Sat, 28 Nov 2026 23:58:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>,
+ Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Alice Ryhl <aliceryhl@google.com>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Mark Brown <broonie@kernel.org>, Andi Shyti
+ <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>,
+ linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams
+ AS5600
+Message-ID: <20261128235858.39e8e5f6@jic23-hlaptop>
+In-Reply-To: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,290 +66,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Linux namespaces can be created and entered individually, but userspace
-orchestrators lack a single control object that binds a full detached
-namespace set and an init process lifecycle behind a pollable file
-descriptor. Because this object manages process lifecycle, wait and
-signal delivery, VFS mount delegation, and LSM state rather than
-representing an nsfs namespace entity, model it as a distinct userland
-abstraction.
+On Mon,  9 Nov 2026 22:57:39 +0700
+Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com> wrote:
 
-Add struct userland, its lifecycle states, reference counting, uAPI
-flags, and anonymous inode file operations under CONFIG_USERLAND. Drop
-active and passive namespace references on final release, send SIGKILL
-to the userland init thread group on close when USERLAND_KILL_ON_CLOSE
-is set, and report EPOLLHUP from poll() once the userland reaches
-USERLAND_DEAD.
+> This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
+> position sensor. It also adds fallible I/O, SMBus access, and the IIO
+> abstractions needed by the driver. The driver exposes raw angle and scale
+> through IIO sysfs.
+> 
+> Feedback on the I2C and IIO lifetimes, locking, and device teardown would
+> be appreciated.
+> 
+> The Region-based view models byte-addressed registers and is not a
+> general model for command-indexed 16-bit registers. The standalone
+> word-read helpers accept any SMBus command byte.
+> 
+> The current interface is intentionally limited while a Rust regmap
+> abstraction is unavailable. Feedback on whether this is an appropriate
+> interim approach, or whether the work should wait for regmap, would be
+> appreciated.
 
-Co-developed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- include/linux/userland.h      | 83 +++++++++++++++++++++++++++++++
- include/uapi/linux/userland.h | 24 +++++++++
- init/Kconfig                  | 10 ++++
- kernel/Makefile               |  2 +
- kernel/userland.c             | 94 +++++++++++++++++++++++++++++++++++
- 5 files changed, 213 insertions(+)
- create mode 100644 include/linux/userland.h
- create mode 100644 include/uapi/linux/userland.h
- create mode 100644 kernel/userland.c
+Do we have any like timescale on regmap support?
 
-diff --git a/include/linux/userland.h b/include/linux/userland.h
-new file mode 100644
-index 000000000000..364dd27f0eb0
---- /dev/null
-+++ b/include/linux/userland.h
-@@ -0,0 +1,83 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2026 Opinsys Oy
-+ */
-+
-+#ifndef _LINUX_USERLAND_H
-+#define _LINUX_USERLAND_H
-+
-+#include <linux/refcount.h>
-+#include <linux/spinlock.h>
-+#include <linux/wait.h>
-+#include <uapi/linux/userland.h>
-+
-+#define USERLAND_ALL_FLAGS	(USERLAND_KILL_ON_CLOSE | USERLAND_CLOEXEC)
-+
-+struct file;
-+struct nsproxy;
-+struct pid;
-+struct user_namespace;
-+
-+/**
-+ * enum userland_state - Userland lifecycle states
-+ * @USERLAND_INIT:	Build phase after ``userland_open()`` before any
-+ *			process has entered. ``USERLAND_SHARE_NSFD`` is
-+ *			permitted, ID mappings may be configured on the owning
-+ *			user namespace, and ``"/"`` must be mounted in the
-+ *			mount namespace before entry.
-+ * @USERLAND_FORKING:	Bootstrap phase while the first
-+ *			``clone3(CLONE_INTO_USERLAND)`` call creates PID 1.
-+ *			Concurrent callers wait killably; reverts to
-+ *			%USERLAND_INIT if ``copy_process()`` fails, or advances
-+ *			to %USERLAND_RUNNING once PID 1 is attached.
-+ * @USERLAND_RUNNING:	Live phase while PID 1 is attached. Subsequent
-+ *			``clone3(CLONE_INTO_USERLAND)`` calls join the PID
-+ *			namespace until teardown begins,
-+ *			``USERLAND_GET_NSFD(CLONE_NEWPID)`` and
-+ *			``pidfd_send_signal()`` are enabled, and
-+ *			``USERLAND_SHARE_NSFD`` returns ``-EBUSY``.
-+ * @USERLAND_DEAD:	Terminal phase entered after PID 1 exits and the PID
-+ *			namespace has killed and reaped all member processes.
-+ *			``poll()`` reports ``EPOLLHUP`` and
-+ *			``waitid(P_USERLAND, ...)`` reports PID 1's exit status
-+ *			without consuming it.
-+ *
-+ * State transitions advance from %USERLAND_INIT through %USERLAND_FORKING and
-+ * %USERLAND_RUNNING to %USERLAND_DEAD, reverting from %USERLAND_FORKING to
-+ * %USERLAND_INIT only if the initial bootstrap fork fails.
-+ */
-+enum userland_state {
-+	USERLAND_INIT		= 0,
-+	USERLAND_FORKING	= 1,
-+	USERLAND_RUNNING	= 2,
-+	USERLAND_DEAD		= 3,
-+};
-+
-+struct userland {
-+	refcount_t		usage;
-+	int			exit_code;
-+	struct user_namespace	*user_ns;
-+	struct nsproxy		*ns;
-+	struct pid		*init_pid;
-+	spinlock_t		lock;		/* Guards userland lifecycle state */
-+	wait_queue_head_t	waitq;
-+	unsigned int		flags;
-+	enum userland_state	state;
-+};
-+
-+#ifdef CONFIG_USERLAND
-+void userland_put(struct userland *c);
-+bool userland_is_file(struct file *file);
-+#else
-+static inline void userland_put(struct userland *c)
-+{
-+}
-+
-+static inline bool userland_is_file(struct file *file)
-+{
-+	return false;
-+}
-+#endif /* CONFIG_USERLAND */
-+
-+#endif /* _LINUX_USERLAND_H */
-diff --git a/include/uapi/linux/userland.h b/include/uapi/linux/userland.h
-new file mode 100644
-index 000000000000..ecc9cc3fb539
---- /dev/null
-+++ b/include/uapi/linux/userland.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+/*
-+ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2026 Opinsys Oy
-+ */
-+
-+#ifndef _UAPI_LINUX_USERLAND_H
-+#define _UAPI_LINUX_USERLAND_H
-+
-+/**
-+ * enum userland_flags - Flags for userland_open()
-+ * @USERLAND_KILL_ON_CLOSE:	Send %SIGKILL to userland init on final fd
-+ *				release.
-+ * @USERLAND_CLOEXEC:		Set %O_CLOEXEC on the returned control fd.
-+ *
-+ * Every userland created by userland_open() allocates a full set of
-+ * detached namespaces owned by a fresh user namespace.
-+ */
-+enum userland_flags {
-+	USERLAND_KILL_ON_CLOSE	= 0x00000001,
-+	USERLAND_CLOEXEC	= 0x00000002,
-+};
-+
-+#endif /* _UAPI_LINUX_USERLAND_H */
-diff --git a/init/Kconfig b/init/Kconfig
-index c8a7cfa60a6e..0c5fada1ba88 100644
---- a/init/Kconfig
-+++ b/init/Kconfig
-@@ -1283,6 +1283,16 @@ config NET_NS
- 
- endif # NAMESPACES
- 
-+config USERLAND
-+	bool "Userland support"
-+	depends on NAMESPACES && USER_NS && PID_NS && UTS_NS && IPC_NS && NET_NS && CGROUPS
-+	help
-+	  Allow user space to open and manage isolated userlands and their init
-+	  process lifecycle through an anonymous-inode control file descriptor
-+	  via userland_open(), waitid(P_USERLAND), pidfd_send_signal(),
-+	  USERLAND_GET_NSFD, USERLAND_SHARE_NSFD, FSCONFIG_SET_USERLAND, and
-+	  clone3() with CLONE_INTO_USERLAND.
-+
- config CHECKPOINT_RESTORE
- 	bool "Checkpoint/restore support"
- 	depends on PROC_FS
-diff --git a/kernel/Makefile b/kernel/Makefile
-index 4ff92e24680c..80eb26639776 100644
---- a/kernel/Makefile
-+++ b/kernel/Makefile
-@@ -152,6 +152,8 @@ KCOV_INSTRUMENT_kstack_erase.o := n
- 
- obj-$(CONFIG_SCF_TORTURE_TEST) += scftorture.o
- 
-+obj-$(CONFIG_USERLAND) += userland.o
-+
- $(obj)/configs.o: $(obj)/config_data.gz
- 
- # .config is small, so it is compressed with gzip rather than the image compressor.
-diff --git a/kernel/userland.c b/kernel/userland.c
-new file mode 100644
-index 000000000000..7be0c4b5385b
---- /dev/null
-+++ b/kernel/userland.c
-@@ -0,0 +1,94 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2017-2019 Red Hat, Inc. All Rights Reserved.
-+ * Copyright (C) 2026 Opinsys Oy
-+ */
-+
-+/**
-+ * DOC: Overview
-+ *
-+ * A userland is an anonymous-inode control object opened by ``userland_open()``
-+ * that binds a detached namespace set, an initially empty mount namespace, an
-+ * owning user namespace, and an init process lifecycle.
-+ */
-+#include <linux/poll.h>
-+#include <linux/wait.h>
-+#include <uapi/linux/wait.h>
-+#include <linux/file.h>
-+#include <linux/fs.h>
-+#include <linux/anon_inodes.h>
-+#include <linux/userland.h>
-+#include <linux/sched/signal.h>
-+#include <linux/sched/task.h>
-+#include <linux/slab.h>
-+#include <linux/syscalls.h>
-+#include <linux/uaccess.h>
-+#include <linux/mnt_namespace.h>
-+#include <linux/nsproxy.h>
-+#include <linux/ns_common.h>
-+#include <linux/nsfs.h>
-+#include <linux/pid.h>
-+#include <linux/pid_namespace.h>
-+#include <linux/time_namespace.h>
-+#include <linux/user_namespace.h>
-+#include <linux/idr.h>
-+#include <uapi/linux/userland.h>
-+
-+void userland_put(struct userland *c)
-+{
-+	if (!c || !refcount_dec_and_test(&c->usage))
-+		return;
-+
-+	if (c->ns)
-+		put_nsproxy(c->ns);
-+	if (c->init_pid)
-+		put_pid(c->init_pid);
-+	if (c->user_ns) {
-+		ns_ref_active_put(c->user_ns);
-+		put_user_ns(c->user_ns);
-+	}
-+	kfree(c);
-+}
-+
-+static __poll_t userland_poll(struct file *file, poll_table *wait)
-+{
-+	struct userland *userland = file->private_data;
-+	__poll_t mask = 0;
-+
-+	poll_wait(file, &userland->waitq, wait);
-+
-+	if (READ_ONCE(userland->state) == USERLAND_DEAD)
-+		mask |= EPOLLHUP;
-+
-+	return mask;
-+}
-+
-+static int userland_release(struct inode *inode, struct file *file)
-+{
-+	struct userland *userland = file->private_data;
-+
-+	if (userland->flags & USERLAND_KILL_ON_CLOSE) {
-+		struct pid *pid = NULL;
-+
-+		scoped_guard(spinlock, &userland->lock) {
-+			if (userland->state == USERLAND_RUNNING)
-+				pid = get_pid(userland->init_pid);
-+		}
-+		if (pid) {
-+			kill_pid(pid, SIGKILL, true);
-+			put_pid(pid);
-+		}
-+	}
-+	userland_put(userland);
-+	return 0;
-+}
-+
-+static const struct file_operations userland_fops = {
-+	.poll		= userland_poll,
-+	.release	= userland_release,
-+};
-+
-+bool userland_is_file(struct file *file)
-+{
-+	return file->f_op == &userland_fops;
-+}
--- 
-2.47.3
+Long term I think things should go that way simply to avoid duplication.
+Given the rust bindings we have here are very strongly assuming a register
+interface regmap should in most cases probably replaces these.
+
+The irony is that I'd be much happier seeing an i2c only binding if it
+was for the many i2c devices that don't present a simple register interface.
+
+Note though that this stuff is effectively internal to the kernel so
+I wouldn't mind going forward with I2C register interface now and
+then flipping over to regmap and deprecating the I2C register interface
+later.
+
+Jonathan
+
+> 
+> Based on Linux v7.3.
+> 
+> Thanks to Igor Korotin for the device ownership and bound-client lifetime
+> rework used in patches 3 and 4:
+> https://lore.kernel.org/all/179286358623.55649.5397316745104390556@linux.dev/
+> 
+> Thanks to Shuai Liu for reviewing v6. This version addresses the Clippy
+> warnings, replaces the ignored SMBus doctest, and moves repeated unsafe
+> SMBus calls into safe helpers:
+> https://lore.kernel.org/all/tencent_173B7731E90B9624F9F82613DC3031B70907@qq.com/
+> 
+> ---
+> 
+> Previous versions:
+> 
+>   v6: https://lore.kernel.org/linux-iio/20261004130303.65432-1-muchamadcoirulanwar@gmail.com/
+> 
+> Changes since RFC v6:
+> 
+> - Rebase on top of Linux 7.3.0.
+> - Make register() return Device<T, Registered>, stored in the driver
+>   data, so the IIO device is unregistered before its private data is freed.
+> - Remove the bound parent parameter from IioDriver::read_raw(); the driver
+>   now stores its bound I2C client reference directly.
+> - Drop the parent lifetime parameter from UnregisteredDevice.
+> - Use pin_init::raw_try_init() in Device::build_device().
+> - Document sign conventions for IioVal::IntPlusMicro and
+>   IioVal::IntPlusNano.
+> - Add IIO=y and I2C=y dependencies to CONFIG_AS5600.
+> - Use typed pointer casts and lossless integer conversion to fix Clippy
+>   diagnostics reported by Shuai Liu.
+> - Replace the ignored AS5600 doctest with a generic no_run example.
+> - Move raw SMBus FFI calls and errno conversion into safe bound-client
+>   methods, as suggested by Shuai Liu.
+> 
+> Testing:
+> 
+> Clippy and debug builds completed for ARM with Rust enabled, I2C built
+> in, and AS5600 built as a module.
+> 
+> Runtime testing was performed on a BeagleBone Black with an AS5600 on
+> i2c-2 at 0x36. Raw angle and scale reads worked with the magnet detected,
+> and reads returned ENODATA when the magnet-detected bit was clear.
+> 
+> I2C errors were propagated when the bus was disconnected, and reads
+> recovered after reconnection. Concurrent reads were tested with 10
+> readers, including during 20 unbind/rebind cycles.
+> 
+> Lifecycle testing covered 50 unbind/rebind cycles, 50 module load/unload
+> cycles, module removal during active reads, module removal with an open
+> sysfs file descriptor, and module removal while the I2C bus was in an
+> error state.
+> 
+> KFENCE, UBSAN, lockdep, and kmemleak reported no issues. KASAN was not
+> enabled because 32-bit ARM selects HAVE_RUST only when KASAN is disabled.
+> 
+> Muchamad Coirul Anwar (4):
+>   rust: io: add FallibleIoCapable
+>   i2c: rust: implement SMBus access via IoBackend
+>   rust: add minimal IIO subsystem abstractions
+>   iio: position: add Rust driver for ams AS5600
+> 
+>  drivers/iio/position/Kconfig    |  11 +
+>  drivers/iio/position/Makefile   |   1 +
+>  drivers/iio/position/as5600.rs  | 186 +++++++++++++
+>  include/linux/iio/iio.h         |   6 +-
+>  rust/bindings/bindings_helper.h |   2 +
+>  rust/kernel/bits.rs             |  29 ++
+>  rust/kernel/i2c.rs              | 235 ++++++++++++++++
+>  rust/kernel/iio.rs              | 463 ++++++++++++++++++++++++++++++++
+>  rust/kernel/io.rs               |  62 +++--
+>  rust/kernel/lib.rs              |   2 +
+>  10 files changed, 978 insertions(+), 19 deletions(-)
+>  create mode 100644 drivers/iio/position/as5600.rs
+>  create mode 100644 rust/kernel/iio.rs
+> 
 
