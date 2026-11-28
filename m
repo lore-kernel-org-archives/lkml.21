@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903479;
-	b=pzOoEgf1ymacCKpONJLTpcu96JfuJ9GKkoVj9TNarEHFXcR6IHyo9BhkpUX1BA/RoTcL
-	 c9K/EL8ezFq5uX1VFdHh/YwC2ihEW68DZWtH9x7ipCq/XnUngjDnq0za4aWhbC/EroED2
-	 qd1WcKuqtBzp2ThgnYgk+BzDjeZRY/vYJr82VQWoNWchacUG8wPoxGYuC1o0NerR6lgVa
-	 1L9RRb6HO4+Iiy1UAY13F1G8CYosJiGrszBcVlbnTe7XRQ8ku26WSZp5Lz045P23wuUEy
-	 XBHexFTp7miTW+vJJ8Sye3BwWX1UdF/FUQOriL/pMufTiNWcaqgZRhYq1S34tH5SWYg==
+	t=1795903607;
+	b=VouVU1vDYzdNOdJKJi5Hnui30XT2e8yw+PNjXtHwe7YbeUQrVxSnPganm7nSj0vphozK
+	 lZPGJcOUpEhnR/d+3wsrvw9rzrSb7zMC9YmcnFYgNh//jHR2ymGhgANZiaOXeH31mhLwz
+	 gRSHkAuENWVGA5cs9TIdniQJ3M49cFBCf9aPfBErv4xW1l9otRGm6o+1MTloPNzt7nI3d
+	 0gfOOjMfag/0SXUXvtDUAKduvKGi34AylF0cK7IDN8K1p0O0d9lGVKCoOzucs+4/P2Nhw
+	 FEafQZgc/7PHnnO3YU4D+F9xanrm7846+O4VoyPZiQNyUkBYeetgHNx+2zA6CNFRL4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903479;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5s2L0HALRAHz25j+MNFnuRJYMDFZeyXRSzinufTJdgg=;
-	b=oixVwAIWsAwd2rDH0MSVtMvGRio8yJgm4uTOWqd2uhO+cl8d//Q08v/w6sydrgychrFI
-	 vgk3oYAWc6yVkL1c4hu41TxIDFWZIXyFQ0dpG8tvCKfr21J5hTINsDYgn6KV0b6hsop0p
-	 nhf6MM8Kqtc3ScwfsLRbPXo95Nvlc/eL/DxksVrGkCpAsBR9tjhpee8XsWWGGmNdmvY4e
-	 xgwhiwN01sQC3Uv2Ie/htOqvZypwqnxujuRpmc/KrjAK8rOhmBWLr0dcHxTkv6HNWn9Et
-	 lhfHuqCx1ewqd082II+qCEQzn2qb6py7IynKbRhbWace78Mshgi/tn2yGBA3Xkab8Zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903607;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=tvwW9dmCqyxXu1W0Wr5RtSNo4kMt8+uUCfHe38kSdZo=;
+	b=kEX1YGEAcHUPcz9nJ8uyP3n3LwjTxUQnfHbQ3cEZFisCS/Xz8p96VB1QTXCQfNW9/SUg
+	 fyz5cJi6ljugLk4ZcakrVd79LOmNXhWGOZGK9M4nZ/gEPUwqKVk4YaVMDMAk4iKnSVjM0
+	 IacxKUY1w6Ze86kfk4OesK85RQpHxq0FvLFK/PasyD2JF3eZxgxp1yKx8uRcTo794QJlj
+	 oDASent+XTFQ6YQCmN6wzTTBwbSo8DvTOGKCwzjTJ5TvghYMscwdpoFq0badbuVmWunu3
+	 YBhVuq5yWFZ7JrrzkeF3zpN3KNNRk/auT9VRM8O5Al5jkZrbybSCOtdYhAZUViswhpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmBdzt2x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELrHlN+6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F508606A31C;
-	Sat, 28 Nov 2026 22:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277CF606A31C;
+	Sat, 28 Nov 2026 22:06:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmBdzt2x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08EC1F00893;
-	Sat, 28 Nov 2026 22:04:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELrHlN+6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B817B1F000C1;
+	Sat, 28 Nov 2026 22:06:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903479;
-	bh=5s2L0HALRAHz25j+MNFnuRJYMDFZeyXRSzinufTJdgg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=mmBdzt2xQxd9JcidC5sJUJaI/E5RlGyXzMIEkMF6kqxO+fk7cmJN6f8l1IQzulmJG
-	 xMHEgMicOwWlE/6UmKO9SJNlyRPbomLC8Cbnk7ejaYJ68rWbc28MLoitkbimNtlQc9
-	 wpV8ZSFZWzGkuEwZKWAP23Umdyp1aGlnv1rmXw8lCAoydKD4UGcUmx5R99s8iazX6n
-	 IA54QGL1/W7Y2HzKebRHkxAIQMaX1HkLnYckQmkujIIpo4SWGazIMKaj61bcwPRDbs
-	 V6LaWmlGgQw5G6A6rTovfbCu0LzbsfduP6aIrXHz6urN/c1BNbqVBB/s8b8C1mv2WX
-	 BlHRSoVyLmQEQ==
-Date: Sat, 28 Nov 2026 22:04:31 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Matti Vaittinen
- <matti.vaittinen@fi.rohmeurope.com>, David Lechner <dlechner@baylibre.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Marcelo Schmitt
- <marcelo.schmitt@analog.com>, Joshua Crofts <joshua.crofts1@gmail.com>,
- Radu Sabau <radu.sabau@analog.com>, Janani Sunil <janani.sunil@analog.com>,
- Salih Erim <salih.erim@amd.com>, Jishnu Prakash
- <jishnu.prakash@oss.qualcomm.com>, Antoniu Miclaus
- <antoniu.miclaus@analog.com>, Jakub Szczudlo <jakubszczudlo40@gmail.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/3] Support ROHM BD79111 ADC/GPIO
-Message-ID: <20261128220431.6a5b09d3@jic23-hlaptop>
-In-Reply-To: <cover.1795421473.git.mazziesaccount@gmail.com>
-References: <cover.1795421473.git.mazziesaccount@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1795903606;
+	bh=tvwW9dmCqyxXu1W0Wr5RtSNo4kMt8+uUCfHe38kSdZo=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=ELrHlN+652ZzJO4ER94NWPecum7sh/3eqHM5GrN2ImijWxYUaVMxj/2WzGeGKf2aN
+	 CXUOWLxzwXF4i5+hfzBBOGbnJa8A9+2IaYNg5ZTcA6qdagqUxpnUkkV10Qriz8rueK
+	 HHhPq/aiiGMHQ9dBKJowDehRGueQnao/1Wo4GJKJhZRCOi0mtXE4DkbTWAoQGrhhED
+	 27c4gZYT3VV2w90UQNleSEhHmod7zLCtkStZkqQ0vZoDDDjiyvYQ1pwLvQDVBCAFvB
+	 yIJUL1YCHQERJ5Ttu4Tf2YWL7d72zNfjWPh04mpUxMGV2v+1wluoPddySXPfxQ3p4w
+	 U3LxhIHtSazyw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AEA2B392B1C6;
+	Sat, 28 Nov 2026 22:06:46 +0000 (UTC)
+Subject: Re: [GIT PULL] smb client fixes for 7.4-rc5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
+References: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
+X-PR-Tracked-List-Id: <linux-cifs.vger.kernel.org>
+X-PR-Tracked-Message-Id: <91bbcfd2e96d6129ac2b298165874370@manguebit.org>
+X-PR-Tracked-Remote: https://git.manguebit.org/linux.git tags/cifs-fixes-7.4-rc5
+X-PR-Tracked-Commit-Id: 61c581ea62ee3dcf348b5ba30448b993cf1c1c74
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 088c27249716d8484acbd2fb2bc89f301e11cba4
+Message-Id: <179590360512.2061507.4609762952649286757.pr-tracker-bot@kernel.org>
+Date: Sat, 28 Nov 2026 22:06:45 +0000
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,22 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon, 23 Nov 2026 10:17:58 +0200
-Matti Vaittinen <matti.vaittinen@linux.dev> wrote:
+The pull request you sent on Sat, 28 Nov 2026 17:11:39 -0300:
 
-> Support ROHM BD79111 ADC/GPIO
-> 
-> The ROHM BD79111 is a 12-bit, 16 channel SAR ADC / GPIO IC. Or, a "Signal
-> Monitor Hub IC" as data-sheet describes it. The key difference compared
-> to already supported BD79112 is the reduced number of channels (16,
-> BD79112 had 32) and halved sampling rate (500 KSPS when BD79112
-> data-sheet stated 1 MSPS).
-Applied to the testing branch of iio.git.
+> https://git.manguebit.org/linux.git tags/cifs-fixes-7.4-rc5
 
-Thanks,
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/088c27249716d8484acbd2fb2bc89f301e11cba4
 
-Jonathan
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
