@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.12.242.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795901078;
-	b=BtRReDr89YEwgnEdAPWt5N5RDq15MeUW0gYxtY2HrQHx15/BmbnvohF2IYdOANjgLKQP
-	 wPjaoSM8Jlze7nQH8sES7P3ZQxDmqpZCxRhURh8NBb67zbnq4ZYweEYgBnrz2NoSyBecu
-	 qh3nb5ArQn1CR5etKQ2avYx5c8U1dAnLOLZtGiESNY13xVo714iMOkKAEfhNcPZGa1EMp
-	 HH3gpUKavyoNekHrQjuVleEqLf8cMTVuQmhSfE/Q5xHabo+DroAuonuhVteoFmyh1/2vZ
-	 ThXgavCwoF8l36dmvnYgrdT3mL5iiRhB9wVqHIxPJcvcmLmQVK7z0AacP36j3Fjnv6A==
+	t=1795901090;
+	b=r38dDDTd5/MhIrytDB4uOL14CT+73/V7s8FCVUinpgCx2tHyQJ6npiPUNBQTnc+yVau3
+	 /EXPbhn9rCoL4Rt6jHfBGflIL7AdMA9NRiRJC4ec9lK1PwVI+WhJVoj5a6I1MBVq6E8nh
+	 7OLjbv33yTnZ8y9jMdwneern5GoF4dluuJRIDVgWo7Xf3gOcsxvcJewySYExdgLoopdyR
+	 WJeB74Ub0H8jE6GsJFzh985LhD1AAbYOJR0a+qkVektafoKfFEzXle8iGelBh405PkIHv
+	 0VRyNXjI4DRO51O7lEax5Goxo1J/QHU0pBK0IaSlEoXVB8ehIsIzSpR83q+zEVpEmwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795901078;
-	h=DMARC-Filter:Received:DKIM-Signature:X-ME-Helo:X-ME-Auth:X-ME-Date:
-	 X-ME-IP:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O02And2mFs0AauGjC7sbLOJneyg+0ovKYyqg8rPiEbY=;
-	b=LCkYNUgSUxIit5+wP7exgZ+CSRMu2cS8X9C97/RmCbcKyVo/kbqKz4WnoiX7oLX15Q5t
-	 IkSPp+LWXT1mGuyogptS4PftQg6pVe5RPwz0/zuf8kgIX9YIKcpOzOKOFUuQGWF/YVOq0
-	 XbxCTjAdIde9oOQjWr0OXNoFFd7CapRzEV92SyFvWHr+N+jrsKhGTsmTVcB8H2a0Thuwm
-	 L+33+3922bM2GbUBULM6K57bnrf/no4slYs+NPOLMXj625Ee5Og+hkcjnkSOQBn5ErNYH
-	 5M9Izkz/JTDmtAjCAvcdnisQweiJ4o9OcFHdJ5gp1wxjD0FNV9RbwXTBBssNnh1JYOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795901090;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=qBfaXWn6n3Aa8eX58rxZyE5TXLpwtn8Ek2xYNUBKcps=;
+	b=10sYKcUEwGKHB37wjIeI97WSW4BHBYinfaNB3IJmXKoz7AycO1sxjfcRf1wc/af45jBY
+	 z9CMSF4INSYm1vueXsnAOa2GAgN5kCaDCebwVM4WJgPTrGLKPIPJ4FUDIsfD5VXjL3vbH
+	 ZEs/ui/VLJ3AruPREc6qvyeyB81oFjp3fGxzjQhwtAxobdybDYHRNskOtusLabYIz5Xx2
+	 pMQgH63a1ib8zhrQ02zOShWga0dtfxsOLqCA4ITK/uGwIHXv7kiZo1j7thQnG/g5ZvRXg
+	 1j2yt1DWa+w87M6eYw+3UJ/3oR6LryG5cfKvGCFRQ0w3QtAE20VDyEMvpaV5uly0eWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wanadoo.fr;
-	spf=pass smtp.mailfrom=wanadoo.fr;
-	dkim=pass header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=p3GaGfXJ;
-	arc=none smtp.remote-ip=80.12.242.24
-Received: from smtp.smtpout.orange.fr (smtp-24.smtpout.orange.fr [80.12.242.24])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bojanowski.me;
+	spf=pass smtp.mailfrom=bojanowski.me;
+	dkim=pass header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=ExC03mAk;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AC8606A31C;
-	Sat, 28 Nov 2026 21:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8AC8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wanadoo.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wanadoo.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A357606A321;
+	Sat, 28 Nov 2026 21:24:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A357606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bojanowski.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bojanowski.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wanadoo.fr header.i=@wanadoo.fr header.a=rsa-sha256 header.s=t20230301 header.b=p3GaGfXJ
-Received: from [IPV6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b]
- ([IPv6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b])
-	by smtp.orange.fr with ESMTPSA
-	id XPuCxQ2qHCCXKXPuCxje1X; Sat, 28 Nov 2026 22:24:29 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wanadoo.fr;
-	s=t20230301; t=1795901069;
-	bh=O02And2mFs0AauGjC7sbLOJneyg+0ovKYyqg8rPiEbY=;
-	h=Message-ID:Date:MIME-Version:Subject:To:From;
-	b=p3GaGfXJbkJzMkECIQekcF47Dz7kJ1+4774RhZSfRH7mE1/ZNYBBLqfBGMOtWZH/U
-	 S+KhEM12edEORA+1NN5rRKD0KFmasJu0HXIHtGOZm2g/UGWBDAeZwMOGe43R2VkpHa
-	 csdIZczB1jCsSc/vLpErisFhuvpmIZAgYJnEw+VmR8lQb6L+hatN3br5EyUVDjAg43
-	 ShmLfxXG658gKGvuFDVk4ZENaeXliOhEOTlSxDOQTGjG2ZaCHMtiReMIf5574cdzZE
-	 h2+9L6NkOx1Pd9X8uAoVIKQoUhX6GY9tTTtHH8pWDJNwvwF+28T/O//Qlv7cMjWaeY
-	 +HBxzx9cLqsrg==
-X-ME-Helo: [IPV6:2a01:cb10:785:b00:9f13:a1ff:dc18:901b]
-X-ME-Auth: Y2hyaXN0b3BoZS5qYWlsbGV0QHdhbmFkb28uZnI=
-X-ME-Date: Sat, 28 Nov 2026 22:24:29 +0100
-X-ME-IP: 2a01:cb10:785:b00:9f13:a1ff:dc18:901b
-Message-ID: <abd8cab5-11cb-441e-884c-cb738287a871@wanadoo.fr>
-Date: Sat, 28 Nov 2026 22:24:23 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=ExC03mAk
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jcNbK61Vhz8vHS;
+	Sat, 28 Nov 2026 22:24:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bojanowski.me;
+	s=MBO0001; t=1795901085;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qBfaXWn6n3Aa8eX58rxZyE5TXLpwtn8Ek2xYNUBKcps=;
+	b=ExC03mAkRbKCHwE4LNdQYlvKm4jtihyHhQ5bEhnR3SsgenFQLlXRICDT/RSn1wzD80MLRL
+	62MSHBaVv5YBOh9262b5nq9iRAGodaoqeRlAFVYhEIp2UanV3Yx5co0jYH0HuSHzNlrckm
+	xqRYxrl2zjwUYvuuzj96ZXJzQ3kzmzELl94NrlhiYtTNs1LTVjxRefyb7sKe2S6J+9yGC7
+	vbho+0BVvvSZ3eZbQKT7qJ4Nn9cJ9CQCOJFvTiqdAanErhGn++8NnZCA2SHtWs9w3QN7xa
+	NIl2RweVJIpn5ioSlfa6IeCMPW/S3bgx8RLFhDiFaAJFUU+TNwgi+qfwDiZPZA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of tomasz@bojanowski.me designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=tomasz@bojanowski.me
+From: Tomasz Bojanowski <tomasz@bojanowski.me>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	Hamza Mahfooz <someguy@effective-light.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] hwmon: (nct6683) document unload behaviour, report fan step times
+Date: Sat, 28 Nov 2026 22:24:42 +0100
+Message-ID: <20261128212442.197517-1-tomasz@bojanowski.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128205511.177514-1-tomasz@bojanowski.me>
+References: <20261128205511.177514-1-tomasz@bojanowski.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,112 +78,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: ethernet: cortina: Use
- devm_clk_get_enabled() in gemini_ethernet_port_probe()
-To: Markus Elfring <Markus.Elfring@web.de>, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Hans Ulli Kroll <ulli.kroll@googlemail.com>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Fabio Estevam <festevam@gmail.com>, Florian Fainelli <f.fainelli@gmail.com>,
- Frank Li <Frank.Li@kernel.org>
-References: <1dfbd918-ad30-454c-88f5-8d162ab469ae@web.de>
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-Content-Language: en-US, fr-FR
-In-Reply-To: <1dfbd918-ad30-454c-88f5-8d162ab469ae@web.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jcNbK61Vhz8vHS
 
-Le 28/11/2026 à 17:36, Markus Elfring a écrit :
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Sat, 28 Nov 2026 17:18:49 +0100
-> 
-> * Reuse existing functionality from devm_clk_get_enabled() instead of
->    keeping duplicate source code.
-> 
-> * Delete a clk_disable_unprepare() call on an error handling path.
-> 
-> * Omit the label “unprepare”.
-> 
-> This issue was detected by using the Coccinelle software.
-> 
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
-> ---
->   drivers/net/ethernet/cortina/gemini.c | 30 +++++++++------------------
->   1 file changed, 10 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/cortina/gemini.c b/drivers/net/ethernet/cortina/gemini.c
-> index 3ed8b1ae0bbc..73842a4ddf99 100644
-> --- a/drivers/net/ethernet/cortina/gemini.c
-> +++ b/drivers/net/ethernet/cortina/gemini.c
-> @@ -2517,25 +2517,19 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
->   	port->irq = irq;
->   
->   	/* Clock the port */
-> -	port->pclk = devm_clk_get(dev, "PCLK");
-> -	if (IS_ERR(port->pclk)) {
-> -		dev_err(dev, "no PCLK\n");
-> -		return PTR_ERR(port->pclk);
-> -	}
-> -	ret = clk_prepare_enable(port->pclk);
-> -	if (ret)
-> -		return ret;
-> +	port->pclk = devm_clk_get_enabled(dev, "PCLK");
-> +	if (IS_ERR(port->pclk))
-> +		return dev_err_probe(dev, PTR_ERR(port->pclk),
-> +				     "failed to get and enable a clock\n");
->   
->   	/* Maybe there is a nice ethernet address we should use */
->   	gemini_port_save_mac_addr(port);
->   
->   	/* Reset the port */
->   	port->reset = devm_reset_control_get_exclusive(dev, NULL);
-> -	if (IS_ERR(port->reset)) {
-> -		dev_err(dev, "no reset\n");
-> -		ret = PTR_ERR(port->reset);
-> -		goto unprepare;
-> -	}
-> +	if (IS_ERR(port->reset))
-> +		return dev_err_probe(dev, PTR_ERR(port->reset), "no reset\n");
-> +
->   	reset_control_reset(port->reset);
->   	usleep_range(100, 500);
->   
-> @@ -2596,24 +2590,20 @@ static int gemini_ethernet_port_probe(struct platform_device *pdev)
->   					port_names[port->id],
->   					port);
->   	if (ret)
-> -		goto unprepare;
-> +		return ret;
->   
->   	ret = gmac_setup_phy(netdev);
->   	if (ret) {
->   		netdev_err(netdev,
->   			   "PHY init failed\n");
-> -		goto unprepare;
-> +		return ret;
->   	}
->   
->   	ret = register_netdev(netdev);
->   	if (ret)
-> -		goto unprepare;
-> +		return ret;
->   
->   	return 0;
-> -
-> -unprepare:
-> -	clk_disable_unprepare(port->pclk);
-> -	return ret;
->   }
->   
->   static void gemini_ethernet_port_remove(struct platform_device *pdev)
-
-NACK.
-
-This patch will generate an unbalanced clk_disable_unprepare() call when 
-.remove() is called.
-
-CJ
+A clarification to the cover letter: the reported times are the ones the EC
+is configured with, not always the ones it applies. On pwm16 the duty cycle
+changed by one per configured time at 300, 700 and 1000 ms, but by one per
+200 ms when the time was set to 100 ms. The description of patch 2/2 gives
+these measurements.
