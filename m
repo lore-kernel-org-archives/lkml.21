@@ -1,88 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903065;
-	b=YHGwK+o+mkX2XB+FPGWgaeK/POKTSGaQBFqcLmyPG7YBeF1B3/1vs7eXIRzrBvf/x4Wr
-	 JaLfd12fOI/g31lKeMcOTIhdfn71aVkrlPSNh7y+uSx+Muzf4/3wXKF2/qh6WcyUcx34s
-	 KGfS0sdDI6JAYKVQn8mmjnAPNsz1DUZ8YijhmdZ+n/hSN6vPqgy24ITFFMjZ1jJQnAIQo
-	 Jev4aBNiomxyCtRhLnL0VBpBlPUkDn3qWANg0y4K84VzMIcFB7/Wvl1jSAvc8avHRKB53
-	 LNxwq9jrXanVsLvtZfX78oWW30Zx2A2kble4JWZQnlru9W/ReFtdlM3ieCS9hlwXNDw==
+	t=1795903219;
+	b=me0lO6wDaOTXHfi32j0nxHm2/zcw1YkVmDOiDChKaoEzDGY8G9BQ1eaZWmytuSfL9rXZ
+	 z9KA7rK4VXHbSd+45J+1a7wXK6CoRN90rKD96xI+pA84YvPRRsKYl+S9e2QjfWlyWR1L8
+	 FERHXQ+aQMoHF7k+XQjS3nESRwdYYvnSbvcK5y1plM9PHtS6bZqycyGyJAklnzNsIrCp+
+	 hZlSaXqBHGn2QdQ0KsgieM3T2Ju73nTvbYogoNnRFoOuv+uQobivHzA4FIZvhy79BgsrF
+	 W37e125twCaqrOwbGKYg36izQ9JYoFWWn1m2xNL4Gx9onwH4J1tr4U9EGbpv+JKFS7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903065;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Y0sBSNLWplx7AYGrSw9SLGJl4EuHOZPDPIAMXBib5gE=;
-	b=Q82M/6LwHiVYn0dinGy8jyUi0F7uxoVZEzVXNiUGZq3OlUXSfUwKNiWHcl+h/w1XpjgE
-	 DKjieLMKf1Di4jWe/Z3aiwYvspcOUUMd1NCSAjQgsD4cyGTwJ47TzyBtXRITitiy2FC/L
-	 xM5G0FrlkbEFH5sR9yCYkopWv8RhuVj6yiWnGeQ5S6QggJ39eBaG6s9lBIREGwv0C/8Wc
-	 0ozeEvfLNHExFlDk5BWcGNOCsqMcSac2wpFGUUzW9eNYee9ODVIcOtv0JfHhWjpt96PfT
-	 OlxBDs2I1avUB89DnbokqL3tkHFbKn51tyemffqJTLlsAoZoZER6+HQLJh64WQiW+kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903219;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=61fNCQkXc1ZzCjgd1W718WD8MQWP4E/rMXfAFIaFiKQ=;
+	b=nNaCFhD3J2F7C3+CUpqxQU1Hks1DCd88DyUk40YUFCXMwfG4on8TyufDG8WLAcbnfXVL
+	 h2aBdtveKXeS3W3GoqHO4ItCi3UGN4WI36imua5ob2D0oRUP4DfNRLog0kHN2xKoDrtsO
+	 /kNIiDjo1KyFf9T0dZRnJHnocAUbW/2CooigWNklaRQc3sIp/mBqtzs5cfnVWW/mNSw4H
+	 +9DsqYAB58dX7vt5gKh1wXK4E/onag9bNJ6sgkbjcFy5VZ+5xj2q0/yjiURBXL98KH5Fm
+	 avJiSph4OdS1sVzXZ+gDlRDeOcIlxX1qNLfRP3iVubhLezADsUJ5xLgrZVCgRLp90hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSiQm0BU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JGMNDh/M";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4D78606A325;
-	Sat, 28 Nov 2026 21:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325FD606A323;
+	Sat, 28 Nov 2026 22:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSiQm0BU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B4CCA1F0089A;
-	Sat, 28 Nov 2026 21:57:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGMNDh/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D84E1F000C1;
+	Sat, 28 Nov 2026 22:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903065;
-	bh=Y0sBSNLWplx7AYGrSw9SLGJl4EuHOZPDPIAMXBib5gE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VSiQm0BUrKx8wdbBANaAEuN/DF6fv6FFo3ey/ZHPGENhgXAOZxYwRJ8IxP9WeHQlv
-	 PWW4NJ+Zd/8xZFgmanQ26KdQYzqyyJXz73PzFWQIrhTwizayqxzChRk+vpIsWEge9y
-	 oFfNtbTy0VkpeFg2TnT4pWlbzvJp5xyApt9KlIxSckcQXkkfE/Y7s4Qt6exVJ5vmPl
-	 93gMihhZfYdnFoe7UBvNpcPO6xC1W4kGMncQfb8Rph562X/Di+ch/ozGRpdwQaF0mY
-	 okGM+JA6JftTck/SplDkG5tRoGHAAth8Z0I7IKuttDK5DglXfWlwFGd5h6Nhzyc/7f
-	 WI/xLyIC2kqiw==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 18/18] docs: trusted-encrypted: Document asymmetric trusted keys
-Date: Sat, 28 Nov 2026 23:56:20 +0200
-Message-ID: <20261128215621.2253928-19-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
+	s=k20260515; t=1795903218;
+	bh=61fNCQkXc1ZzCjgd1W718WD8MQWP4E/rMXfAFIaFiKQ=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JGMNDh/MEkA0qhC1orhe6uduVZJ5TChxHTqkx7bQkonoRxe/6PoQLFcH9CYo46AJd
+	 o2tUVBQYSY3+PoxlT1aXgBXApcfH09g7X/5MChm3PX03WqLOkR7gokp7Ers9stZEH2
+	 tfdcK6kcSwMJg1JsGBiQ7zmLpDG+8QabdMsWslWTEr9SkBQyvkJomCBJ2q4NV6wKX8
+	 B+cJe9wiV8Gc9rkYx+Bt5D//aUfsMnxlUMKVKToxDjXUZgXZj87+CeZcdK2NoILhL9
+	 dOSqiJjkn3r35d279J29+kdUNgQ05FmzbbyNF6Hm/WY9YqivLe86hDWBHmw0DZzYG6
+	 4TifW3IUDa0Aw==
+Date: Sat, 28 Nov 2026 22:00:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Radu Sabau via B4 Relay <devnull+radu.sabau.analog.com@kernel.org>
+Cc: radu.sabau@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Ramona
+ Gradinariu <ramona.bolboaca13@gmail.com>, linux-iio@vger.kernel.org,
+ linux@analog.com, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6/7] iio: imu: adis16607: Add FIFO-based buffered
+ capture
+Message-ID: <20261128220010.5d1235fe@jic23-hlaptop>
+In-Reply-To: <20261123-adis-fifo-v1-6-f6ad9e493e19@analog.com>
+References: <20261123-adis-fifo-v1-0-f6ad9e493e19@analog.com>
+	<20261123-adis-fifo-v1-6-f6ad9e493e19@analog.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,103 +64,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Document asymmetric trusted keys and the TPM 2.0 asymmetric backend in
-trusted-encrypted.rst by modularly including the kernel-doc sections,
-data structures, and backend entry points from:
+On Mon, 23 Nov 2026 15:25:30 +0200
+Radu Sabau via B4 Relay <devnull+radu.sabau.analog.com@kernel.org> wrote:
 
-- include/keys/trusted-type.h
-- include/keys/trusted_tpm.h
-- security/keys/trusted-keys/trusted_core.c
-- security/keys/trusted-keys/trusted_tpm2.c
+> From: Radu Sabau <radu.sabau@analog.com>
+> 
+> Add buffered capture via the device's hardware FIFO, the only capture
+> mode this driver supports. Popping the FIFO uses a dedicated command and
+> payload format (FIFO_DATA_CMD, 52 bytes, no checksum). The channels are
+> described as big endian words with the value in their upper bits, as the
+> device sends them, so the samples are copied to the buffer unchanged.
+> 
+> The samples go to a kfifo buffer set up with the adislib kfifo helper,
+> filled from a threaded interrupt: the device raises one interrupt per
+> watermark, not per sample, so there is nothing to trigger on. The
+> watermark-met condition is signaled via DEV_NOK on the device's one
+> interrupt pin, which stays asserted until DIAG_STAT is read and cleared.
+> The interrupt is therefore level-triggered and oneshot, and it is enabled
+> only while the buffer is. DEV_NOK fires on any DIAG_STAT flag, not just
+> FIFO_THRESH_MET, so the handler checks that specific bit before popping
+> anything and leaves interrupts it did not raise to the core. DR_GPIO_MASK
+> stays enabled unconditionally: DR pulses drive the FIFO controller's
+> internal sample enqueue, independent of pin routing.
+> 
+> Watermark is configurable via the standard hwfifo_set_watermark callback
+> and the usual hwfifo_* sysfs attributes. Changing the sampling frequency
+> while the buffer is enabled returns -EBUSY, as the decimation can't change
+> during capture.
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- .../security/keys/trusted-encrypted.rst       | 59 +++++++++++++++++--
- 1 file changed, 55 insertions(+), 4 deletions(-)
+Unless I read it wrong, this changes the driver from doing some useful
+stuff without interrupts being wired, to nothing at all. That is not
+a change we should make in an upstream driver (even if maybe this
+lands in the same cycle).
 
-diff --git a/Documentation/security/keys/trusted-encrypted.rst b/Documentation/security/keys/trusted-encrypted.rst
-index c6a507ef228a..b3aefaf4f0c2 100644
---- a/Documentation/security/keys/trusted-encrypted.rst
-+++ b/Documentation/security/keys/trusted-encrypted.rst
-@@ -2,9 +2,10 @@
- Trusted and Encrypted Keys
- ==========================
- 
--Trusted and Encrypted Keys are two new key types added to the existing kernel
--key ring service.  Both of these new types are variable length symmetric keys,
--and in both cases all keys are created in the kernel, and user space sees,
-+Trusted and Encrypted Keys are two key types in the kernel keyring service.
-+Both types support variable-length symmetric keys generated in the kernel, and
-+Trusted Keys also support loading hardware-bound asymmetric keys when
-+``CONFIG_TRUSTED_KEYS_ASYMMETRIC`` is enabled.  In all cases user space sees,
- stores, and loads only encrypted blobs.  Trusted Keys require the availability
- of a Trust Source for greater security, while Encrypted Keys can be used on any
- system. All user level blobs, are displayed and loaded in hex ASCII for
-@@ -589,7 +590,9 @@ available are::
-                     represents a symmetric key and must be unsealed before
-                     use.
- 
--The trusted key code only uses the TPM Sealed Data OID.
-+The trusted key code uses TPM Sealed Data for symmetric keys and, when
-+``CONFIG_TRUSTED_KEYS_ASYMMETRIC`` is enabled, TPM Loadable Key for
-+asymmetric keys.
- 
- emptyAuth is true if the key has well known authorization "".  If it
- is false or not present, the key requires an explicit authorization
-@@ -621,3 +624,51 @@ DCP Blob Format
- 
- .. kernel-doc:: security/keys/trusted-keys/trusted_dcp.c
-    :identifiers: struct dcp_blob_fmt
-+
-+Asymmetric Trusted Keys
-+=======================
-+
-+Overview
-+--------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_core.c
-+   :doc: Asymmetric Trusted Keys
-+
-+Backend Interface
-+-----------------
-+
-+.. kernel-doc:: include/keys/trusted-type.h
-+   :identifiers: trusted_key_payload trusted_key_ops
-+
-+TPM 2.0 Backend
-+---------------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_tpm2.c
-+   :doc: TPM 2.0 Asymmetric Keys
-+
-+TPM 2.0 Parent Key Resolution
-+-----------------------------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_tpm2.c
-+   :doc: TPM 2.0 Parent Key Resolution
-+
-+TPM 2.0 Algorithms and Encodings
-+--------------------------------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_tpm2.c
-+   :doc: TPM 2.0 Asymmetric Algorithms and Encodings
-+
-+TPM 2.0 Machine Owner Key Example
-+---------------------------------
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_tpm2.c
-+   :doc: TPM 2.0 Machine Owner Key Example
-+
-+TPM 2.0 Driver Reference
-+------------------------
-+
-+.. kernel-doc:: include/keys/trusted_tpm.h
-+   :identifiers: trusted_key_tpm
-+
-+.. kernel-doc:: security/keys/trusted-keys/trusted_tpm2.c
-+   :identifiers: tpm2_asym_query tpm2_asym_eds_op tpm2_asym_verify_signature
--- 
-2.47.3
+Jonathan
+
+> 
+> Signed-off-by: Radu Sabau <radu.sabau@analog.com>
+
+> diff --git a/drivers/iio/imu/adis16607.c b/drivers/iio/imu/adis16607.c
+> index 749ed7445f73..60433c97a855 100644
+> --- a/drivers/iio/imu/adis16607.c
+> +++ b/drivers/iio/imu/adis16607.c
+
+
+
+> +static int adis16607_buffer_postenable(struct iio_dev *indio_dev)
+> +{
+> +	struct adis16607 *st = iio_priv(indio_dev);
+> +	struct adis *adis = &st->adis;
+> +	u16 threshold;
+> +	int ret;
+> +
+> +	adis_dev_auto_lock(adis);
+> +
+> +	/* Flush FIFO to start clean */
+> +	ret = __adis_write_reg_16(adis, ADIS16607_REG_USER_FIFO_CFG,
+> +				  ADIS16607_FIFO_FLUSH_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Enable FIFO with watermark threshold (in word count) */
+> +	threshold = st->fifo_watermark * ADIS16607_FIFO_WORDS_PER_SAMPLE;
+> +	ret = __adis_write_reg_16(adis, ADIS16607_REG_USER_FIFO_CFG,
+> +				  threshold & ADIS16607_FIFO_THR_MASK);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * The device cannot mask DEV_NOK for us: unrouting it leaves the pin
+> +	 * on its weak pull-up, which reads as asserted. Mask it on the host.
+> +	 */
+
+Ah. This is the comment we need for the earlier patches.  Is that generally
+true for all the kfifo supported devices, or should we be using some sort
+of flag to let the adis helper know if this is required?
+
+> +	enable_irq(adis->spi->irq);
+> +
+> +	return 0;
+> +}
+
+>  
+>  /*
+> @@ -814,6 +1158,7 @@ static const struct adis_data adis16607_data = {
+>  	.diag_stat_size = 2,
+>  	.prod_id_reg = ADIS16607_REG_DEV_ID,
+>  	.prod_id = 0x6000,
+> +	.has_fifo = true,
+>  	.unmasked_drdy = true,
+>  	.init = adis16607_init,
+>  	.self_test = adis16607_self_test,
+> @@ -972,7 +1317,19 @@ static int adis16607_probe(struct spi_device *spi)
+>  	indio_dev->info = &adis16607_info;
+>  	indio_dev->modes = INDIO_DIRECT_MODE;
+>  
+> +	if (!spi->irq)
+> +		return dev_err_probe(dev, -EINVAL, "interrupt is required\n");
+
+The driver is upstream without that requirement. We should not add it now as
+I assume it works to some degree without it?  Just modify the reported channels
+etc to have it support current functionality if no irq.  That probably means
+multiple iio_info, possibly channels etc.
+
+
+> +
+> +	/* The core's default; the device watermark follows buffer/watermark */
+> +	st->fifo_watermark = 1;
+> +
+>  	st->adis.ops = &adis16607_ops;
+> +	/*
+> +	 * DEV_NOK is the OR of the DIAG_STAT flags and stays high until
+> +	 * DIAG_STAT is read. Use a level interrupt so a flag raised while it
+> +	 * is already high is not lost.
+> +	 */
+> +	st->adis.irq_flag = IRQF_TRIGGER_HIGH;
+For a modern driver explain why we don't get this from the firmware.
+
+Thanks,
+
+Jonathan
+
+>  
 
