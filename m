@@ -1,71 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795908683;
-	b=X75dSXwm243ZmJp3ZuCx2HxGD6guyVA8HCGJGxqxaiyTpcIGQ1Do56XdnaA7Jly1bmdj
-	 bdeoOzso2o8YCjswhyYJOIcfuUl40LmX1D4NmSUasUu5el7E0pTg6uOKIcSCQSj4U2gBk
-	 qA2b8qBWSZC3MBk6zLZbCq9aOXKSJ04dNVHQD/1/bQ63/WD6Dnto1mk646NifnBtbnP2B
-	 ooMRLfT0OphuwxMdvsqNo7O60NpAfQwg61qADThKJXX/Qhe6zIZVrva1hRP7+z+1EaYc/
-	 Agmv5NZknYuHADQCVaCvLks/MZf0R0HPtC2kNhUtjmy337+m7yxZZU0Lf7me1F8/t4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908683;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=vbwGvIU2i3YR3b72eOYn+RXcoNfUsdulnjfiWoehdxQ=;
-	b=TOwBdisgj/aRViw5sbQM18FLnvtBJU5SJ0dA+xM0YdyGgLyYkLVihpJOoPh+M2M3YqrD
-	 qqUZeO6AN7VfW+6afpuVXiCCz7Pi6S6H1RHzurUrlsfsGPo6SgREg1/sFMZsyo7OPVJmT
-	 x+pyy2CJS3uFI6WyLJMYWiIOvrkP7ywaRw/QOtd3ux6xtnnUe8jToNMuJERn5IVEMOrJy
-	 UsEjyaSGPCFSrWu31VNn0aY7FFUdSDk2j1aSSQu5XwNzW4aRcwiYUrN2QlQbMb5EpPhTJ
-	 eQPzeLF630iMYasmFT0u6lEU7zKiuixYr6Ztue0qjuGurQxJd5uT1JGx+FFS/rx22Aw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=JuI53BIL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795908723;
+	b=hpGLpOKusnqclNdJOZkvZ50XkeDt0Q4cwXJQ4/Olzicp8DhggK9VUms2cZCU6DBTFSE6
+	 R3oyu5+8q+mr3ZeLIIIAVhKae6g3s7EssTRhwVE0jHvV6wTBH71cOP7b/G58zCCE1U2Al
+	 WYvgxt48Nu69lc59XRUt4gkjwBMy1klBUrJcW1wLre1eqpf+wtc05bv2g2uf8ntbJKbIm
+	 pXbrIg84Ez14XWijocaL9gQrtfVPiGSBhaUcc8CZymd3Bby3XGhXuR1YZx1Avu02qJiOs
+	 5WNXvCyA3dQKI7I5Cn+BFCr2PKUFd6clygipoxvDbTT4czzjXt8u/LPJI1GoO9kV4og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795908723;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1942DLziFUPGtPaD3Gzuh6zanRFgCEjE6GBv/0rAIxA=;
+	b=bom6qrCjlxtxqFpZvZBhOwCDppkQ/VYv4DyRDO0CRT4hMM9I2qpNamujh4nySmWMfUYa
+	 L/lu9R/KDx4i/qy/FJhWzJowIBYisIQ1HvS4rvlBTxYUdqtYQX7yNbPkX8D7usMzoaVU2
+	 ydxM8XMc10CXMWyQ4VRZXHWsf8bwBTPrJ/0yrMmGcjXyiW3zpIo6r5oWGc5c3kKlb0H6w
+	 mdCFLGLBzpFMjqEP4LZUJnw2HO1Fa7lJlff4HxcftVqKjBM8Qw11icRMXKqUba25fzPzn
+	 8Ou5HG5udHeJMx5Rwn7zGspDPJoMyGFV8ZBasRN9HiuduS+E0DK3uQDyeHxuSkreojA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M77wIyca;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF651606A31C;
-	Sat, 28 Nov 2026 23:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF651606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B52606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B52606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=JuI53BIL
-ARC-Seal: i=1; a=rsa-sha256; t=1795908668; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=GEkAWCeWA2VprcSYKOpnSRyJOWMPmUeCUGQnbdmb9EFqHOmicyRXpM46TYiNMDUo/636eDdKQZexxMcJbAlPLWGfAoZI+JPjdOze8wh9hAtPVjuwUvMTB7ZO4pAEhN+N+kb2OejFWPkwI1m5lRjJkw36rd2oclcMg2cM/ZZYwLI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795908668; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vbwGvIU2i3YR3b72eOYn+RXcoNfUsdulnjfiWoehdxQ=; 
-	b=LKGCrnRSlrmWmq2dzkiucPW9YKn6xMPgLQ4u44UChV7yG7wVXTO9kymlkP4+8gU5XgaFd4A3+CPK6gF2ikI5zEmuDkYy4b+RFGcL9pqgrvsP0CQxm9aS+CtDm9V6TaNmbFK+tqlQddg6sDXSsPSCS3vrOXi6PbRL7jfQGnVjND4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=JuI53BILk5tb6mfNSk8yIvzo8nTWQidhR31J4Lq81+HsWxhGgvllgM2xK80tc7xDpK7uUmAPXXHBi8lXDmRIRJRgK9Xkf9mnGivofQj4fGp9r8nOl1ovRCqwCokJtC/YCOXKvE8lZ68b5RzMMr6A1x2Hk5i9+d8CcdYy1brjNNE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=vbwGvIU2i3YR3b72eOYn+RXcoNfUsdulnjfiWoehdxQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795908665592160.54898082398608;
-	Sat, 28 Nov 2026 15:31:05 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 8D3351806D6; Sun, 29 Nov 2026 00:31:01 +0100 (CET)
-Date: Sun, 29 Nov 2026 00:31:01 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, 
-	Andi Shyti <andi.shyti@kernel.org>, Corey Minyard <corey@minyard.net>, 
-	Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org, openipmi-developer@lists.sourceforge.net, 
-	platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org
-Subject: Re: [PATCH 8/8] power: supply: sbs-battery: use 4-argument
- i2c_smbus_read_block_data()
-Message-ID: <awtkE0sUnnYAgCWL@venus>
-References: <20261024-i2c-smbus-read-block-data-v1-0-19bb97467982@gmail.com>
- <20261024-i2c-smbus-read-block-data-v1-8-19bb97467982@gmail.com>
- <avELD9tlEfl9Uth7@venus>
- <8ee0713aa3e3cb1e54c0a60f1b32cb86@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M77wIyca
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5453787f8f.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 15:32:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795908721; x=1796513521; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1942DLziFUPGtPaD3Gzuh6zanRFgCEjE6GBv/0rAIxA=;
+        b=M77wIyca/DRDaH/ydTwgwJE70lGeTXJNJlzGihgbvkVDatbR1oTILp+1fVZcugkqk3
+         cXfmq7laRb2g8vU8+3LiWrejd12nVmRLEuLPr3DszFnfb85ENNxV/BvwbimJjqAX0V8u
+         pAOvL9b8sSQuHxJxqlBT05T+MEuQIP3D/3fdWWMAJxQSMwjM1ruYxUdq0yfZV+8xKy89
+         fIa5p2CBNxAf5bNrSN+D6cPB2ttGI8yGd0iVq3YjC2MiPxA0Ciq/809nIaNpFzLh2Ie/
+         rHjVGlqbGVDFKv9cCY48Pdx+BgxtY37SD87mKmCJlJYyVJmjgQVkMsA6iTKGrO14Bw2Y
+         JFnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795908721; x=1796513521;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1942DLziFUPGtPaD3Gzuh6zanRFgCEjE6GBv/0rAIxA=;
+        b=h8w6x2/g9VIqAwz6IOiKJxtbiiTzYcNnAgjC06I/5XQjg31UAvemUbrfvtvHjcxOb/
+         6vukHtVIByzpF882TSwM/MFBJWArFry5EvtUqSXO1oueeLPmi3RcCpvc0GmIv/lFdeCu
+         OE4BiL+CTEPbfBNhMXWkRt5GNUBPMZ+y1+YHZkprGO+Zxk0OhfzQv/sSwe5B/e9XC0pD
+         8czIvOXrpxoKdIaGvEzBTjD3QEQ/BcK1QFedl/qZMhnJSVQr8TYq6ldkNlwGBonZCyle
+         7xYf8xrk8TcFws1jc6UdmSGF+hULnBDO+7lGrnq7d4g6wmzFt6Aykpnxjq4MtpjastxV
+         LzcQ==
+X-Forwarded-Encrypted: i=1; AL+hErHMUOqqnvKDUGTuk+8WdCMerB3HE6JI5OcQWWZ2lVSy2ageX6Ke9XjFMcqcIuSHrx9GceWLYRGUak9rz5I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8h/fsw51ifN44HIefjwB/mdsI7n5QPykN/kRfdHHFoNt8jUVXA
+	MNhJkfxPhpqS+zeWWU4mP07yqcd+MuakmelH+L9tyFTLpz+Teun7vfmG
+X-Gm-Gg: AZFdTZcr5sGWjLqKZwc9KGeL73E32TPpGwQL6SpWczUEMFi1QKVDkVdO8f5fP2iOKrp
+	f4NRlGa5Hh25bSCazpoc3cf8p0XFDdvUa7Def6S9w6s+d1hnkFIRYOViHVwqT34MDNyHylx3nrQ
+	zK3mSjZsW5gVWX1fG3xvYpKf4RbF7CMItNhbjqmL1VTinygGDEJc5y9lJfJwx+TBAwpOCO4+n03
+	E2wvocaaAVZSyOJ5NwHpMgok/V4k4CvOvQhl92zJNMIDmlK/sT5thnVAGL5ncGl05xpAqz5C7ef
+	5LaWpNY+3JQQI6A1OMEa1+Vm0ZP64in+PuR7Mqz7REkd4fjOCJIz8qsAkNlpwh4/ZrHwCaFzyfK
+	SDaGi9jTriVzsLDb63lDuOB+2/yO+v8EGcQBu6NXyIVcP3CIq8mi45TyjXoJls+qCq0G1ABHHen
+	ytZnHHNUP+4LS07FhHRyeGR17cuoS8OkaO3gkDcooqhecsly7h6vlzhd6pLDE7MEJIgkUojMFUX
+	TnB8yMHci/eM2bMOCyUcW6hsW/OQZPUUyz3WoJTckPndIvyTKeHBBltju6ztAIBJCaeQIkdcIAx
+	gsx4FmDaqIjBjTDOzP2tMAm71fGgSo1KdiV0EgojSJg0eApBt07rWFnr5R9lWEeKN0Sd6aXOE/w
+	=
+X-Received: by 2002:a05:6000:29ce:b0:4a4:b2c8:c969 with SMTP id ffacd0b85a97d-4abb0e46a49mr39635867f8f.20.1795908720892;
+        Sat, 28 Nov 2026 15:32:00 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm10540130f8f.53.2026.11.28.15.31.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 15:31:59 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Jeff Johnson <jjohnson@kernel.org>
+Cc: wcn36xx@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Subject: [PATCH ath-next 0/3] wifi: wcn36xx: enable MFP (802.11w) support
+Date: Sun, 29 Nov 2026 02:31:54 +0300
+Message-ID: <20261128233157.966718-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,63 +98,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5a3dncb2cnukrufe"
-Content-Disposition: inline
-In-Reply-To: <8ee0713aa3e3cb1e54c0a60f1b32cb86@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/295.886.39
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+
+This series enables IEEE 802.11w Management Frame Protection (MFP) on
+wcn36xx, allowing stations to connect to WPA3-SAE, OWE, and
+WPA2-PSK-SHA256 (MFPR) networks.
+
+Protected management frames (unicast CCMP and broadcast BIP) are
+handled in software by mac80211 while data frames remain hardware-
+offloaded on the WCNSS DPU, matching the approach used by ath9k,
+ath5k, carl9170, and rtl8xxxu.
+
+Patch 1 fixes wcn36xx_rx_skb() so RX_FLAG_DECRYPTED/IV_STRIPPED/
+MMIC_STRIPPED are only set on hardware-decrypted data frames rather
+than unconditionally on management and unencrypted EAPOL frames.
+
+Patch 2 tracks vif_priv->rekey_data.valid properly across disconnect
+and suspend/resume, and avoids enabling firmware WoWLAN GTK offload
+when MFP is active (where IGTK is managed in software by mac80211).
+
+Patch 3 advertises IEEE80211_HW_MFP_CAPABLE and the BIP cipher suites,
+returns -EOPNOTSUPP cleanly for BIP keys, and sets
+IEEE80211_KEY_FLAG_SW_MGMT_TX on CCMP keys.
+
+Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, WCN3620, firmware
+CNSS-PR-2-0-1-c8-00048) with Open, OWE, WPA2-PSK-TKIP, WPA2-PSK-CCMP,
+WPA2-PSK-SHA256+MFPR, WPA2/WPA3-Transition (both PSK and SAE), and
+WPA3-SAE/SAE-EXT-KEY networks, including encrypted TX/RX Deauth,
+encrypted AddBA Action frames, and broadcast BIP Deauth.
+
+Vladimir Bely (3):
+  wifi: wcn36xx: set RX decryption flags only on encrypted data frames
+  wifi: wcn36xx: track WoWLAN GTK offload validity and skip with MFP
+  wifi: wcn36xx: enable MFP (802.11w) support
+
+ drivers/net/wireless/ath/wcn36xx/main.c | 49 ++++++++++++++++++++++---
+ drivers/net/wireless/ath/wcn36xx/txrx.c |  8 ++--
+ 2 files changed, 49 insertions(+), 8 deletions(-)
 
 
---5a3dncb2cnukrufe
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 8/8] power: supply: sbs-battery: use 4-argument
- i2c_smbus_read_block_data()
-MIME-Version: 1.0
+base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
+-- 
+2.43.0
 
-Hi,
-
-On Sun, Nov 22, 2026 at 10:47:58PM -0800, Dmitry Torokhov wrote:
-> Hi Sebastian,
->=20
-> On Mon, Nov 09, 2026 at 12:52:18AM +0100, Sebastian Reichel wrote:
-> > On Sat, Oct 24, 2026 at 07:48:48PM -0700, Dmitry Torokhov wrote:
-> > > Pass the destination buffer size to sbs_read_string_data(), and pass
-> > > the buffer capacity reserving space for a trailing NUL terminator to
-> > > i2c_smbus_read_block_data().
-> > >=20
-> > > Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> >
-> > Acked-by: Sebastian Reichel <sebastian.reichel@collabora.com>
->=20
-> Thank you for the ack. Will you be applying this patch to your tree, or
-> do you expect me to queue it through mine?
-
-I missed, that I could just apply it. Done now.
-
--- Sebastian
-
---5a3dncb2cnukrufe
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsLZDUACgkQ2O7X88g7
-+ppXjhAAi+sUcgYSVEZT8b2ALz/YuCMxIr/gpXjmaYFl5I+JBJQ01nnPH5rKqqOz
-aKs9kxmPcnkrzKjt05Ve5xhb+2F3fIRr53EeFstVd5Aj5gRYXUokxxnExt7Fyuuw
-k0lezdfqwAJn24iMyQHqumXRRtJfG5bRoOn9vnhB/zlowUN3WWPrHpp1IQVqAxn1
-lMVMy8PPnswbhaOAjFgVnAryLfBm5z9YZdhWQyELed6UF1e9/BLbJz3oxgQ7zbZy
-5zFCIv2oQ6xW5098NVVpUYpgI+iDufsKm7MH4fA/yuXxHyBw1gxIPPtpCvh0ymuS
-r2vgezE7L+9FeeWIA5WN5gB2pB91nkZQ6TIRmuUR0wiMvuC/dYQuEIrHMmJVoAOd
-IiLC7nWw26RLINO0Uc5Cgm4ETegWHVQJHWAdxg8Somk1sHFR0/59KQJux9fsdMn8
-LaGh8f3TF76GDIk16Lr7n0uCCBodOYJjyztchqrPRJh6GOgumXljcoI21+O9RpL7
-bkC86oqNYy+/cJDqwtD8KbD7aog678JlPFGnwMPbEGSV0vZpFBJSHP+etdgFjIx8
-5bHU7b2NLJORpYFV4t2b6bEcHSO7ba1fc4b4KUTFqEzs4OscYKfnYe+chtOV+Jvg
-h95ihoPpnaNd5mA67oshrXq1R+NrhWMTsH1XkIdczw1WeGwAR3Q=
-=7He0
------END PGP SIGNATURE-----
-
---5a3dncb2cnukrufe--
