@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894047;
-	b=o7L8xi/Xp4NqQnBeu9SCZFlFHZUJdyeGkjveif/EhEUB5WWfQq4YeU9XwUqBw76hAqg3
-	 GjInCn8WlGhDzBmfiQZ/n7FjlwV/m177xFtog+cmVUTbIDt35+kA0drkQzaYmJvYF0xZe
-	 yik/B549VCn/wF2lfCg7+F3BxOEtGDpkGRDoYLsK+pOAL27h2atuiUavRS8NFxe05uMf1
-	 kFLVTe1tp9XHviIhO4aEe6hLFjVUAx+TQ0q4/1V/pX4k9kwsy6vxlaYuYFsE9QEp5RauA
-	 f/fmPpic5JGNsoAZ41XCCNGjRomytlsS9yE0ijlsRZFBOUggV9XEFLo7+t0nyhF+7gQ==
+	t=1795894255;
+	b=rDeALVjB2pA2ZW1MXnQdbWY3E7kKJUFEBCj4g6GGkEm2mKmh96TDxK0L5Z65UIfnWXQF
+	 kBUdPmBTGz3LNyGmyQK/vTZRa958JE49JmjaaGhlC7ZYVJjaVGvf8IE3HzSy9ToXz+wr+
+	 Zxwnavvyg9p781p8VTqYeEFyomUJQ6sCA6T46hYjNewupvqx3k+9bPE/dkFkYBbIjfmeu
+	 Cyr/F2loJnb0XJTurrRkQHorZmWtH7Uu9tZl46QjPDaMKHNYKDUl0NT/V+grESkjEAc27
+	 fJlGDRcc9CxFuBhUAhGSt9s7bfzMt5iNVB4sqe3V0KhEJO1NG7jcVYJ4SpHYjwFfS9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894047;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cSAHE0gyoRNVfJW+r1yI7115HXK85PiC4X6/NSih0es=;
-	b=O+VFpWcfg7eS5kBZbiNpMNx4n0YGDI97cRuXMhpSKZumEbC58BdRfkO7ff3jYWy3cnIS
-	 RF6jiIt8miUEb2mUKx3SptJSsQ+2vC5VM40minwdCEtaVxOJj2ZI9Nc8ziGrXXm+lAP/0
-	 w+e0eUiJrUNH+EYmxGxyf5x8cct2luiy4VnDktT7UrEznuRiumy0gv0tQf6UVhsbflKGa
-	 PQLYTDVRQLXuGaNbe1TRn8dDhq9lfIdwoeIGc3RQ6xo6RJbraj2uyckZFC2VmpBkyw1p1
-	 dxSJzjNgs5cAOMbF2FtiOlT8WOBsuJ3gPDhpASX6i2YdmggbdGa352UpKuquM/Umy4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894255;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qWpDhA6YR5pC8vkMLyqWSkrQXWXCXVL+X9oPIHMSI2E=;
+	b=nTHmHoHmP+gc5Dh2qCn5QcUEAH/Ra6j5Ex7vNEPB0I7ArgS20IZzGwq4WUa9WoWz/m6x
+	 0ybhv1BQWWQJDdXsUyjuNDY7DIrv5yp9cb+wfANjib6bwbV54rhcU9jXFTUasT7ogcxjD
+	 ZLjVKLOU/nXtiT1jnJUhqCoWr9hHZMHgSqw+LdDNSc0gnwurrQt+OPq1q04ZfQdWmLkri
+	 zlURoGL3IX27myqP8HCbw3+SXHy5xbTrt5iOEB1dO3DExPqIhZW3ud/ARj6On0nYjlsC3
+	 kF9dNzhiyFvWgs6F+tfWYgGmoAqpcP6iUJhUfzsmfOqpKNE71HTnqau8YQFkWztxldQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nV9V/Miw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0HUVBRA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB7A606A31C;
-	Sat, 28 Nov 2026 19:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EF7606A31C;
+	Sat, 28 Nov 2026 19:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nV9V/Miw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996691F000C1;
-	Sat, 28 Nov 2026 19:27:26 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0HUVBRA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13CD21F00897;
+	Sat, 28 Nov 2026 19:30:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795894047;
-	bh=cSAHE0gyoRNVfJW+r1yI7115HXK85PiC4X6/NSih0es=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nV9V/Miw6pC8HqtLOivkTHaWc/+ojNKhl76qfoyRrEho7vt6Leyy9Iz7gL6i4G1OC
-	 +py/2LFyquTv/0mwJcGLN+/KN1vf/KesJ/hP2cbs1xGA/dvgUTDIEldvASRi0VnaRY
-	 gIrKrWDMOIPNhvU5hjj8XviAmBI9gI+KZTqH03FlmHqmyLobSZswf6qK9b6WGVrmq3
-	 il7R+mi87mW6KlxUQE1xmzrW2r8xurqCRdtUgs0qaPGpzBXEmjdfb8H+3IYocbbxew
-	 kFKeUgkhLj3iWiM7QNx6IVE9Kic2xS4YkeIpmC68KCCxMppJXJSQgTitrVbOM4n2/0
-	 vx6ODWo8OObng==
-Subject:
- Re: [PATCH net v2] can: j1939: reject an out-of-range data packet offset
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
- mkl@pengutronix.de, linux-can@vger.kernel.org, netdev@vger.kernel.org,
- kernel@pengutronix.de, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 19:27:26 +0000
-Message-ID: <179589404616.3135.8619866704479644293@kernel.org>
-In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
-References: <20261124181757.638280-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795894255;
+	bh=qWpDhA6YR5pC8vkMLyqWSkrQXWXCXVL+X9oPIHMSI2E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=J0HUVBRA9hYJs5OXPvpVre4hTO6uctnz9tfEPz8T7vjEaOfI0gPbevnzrxrwOZv+x
+	 Hg2oItxpA28ElOa2SXJSzaabFc3lbimlPed91JW6LAGa9Xap+toE6/Abn6q59PdpjG
+	 Ah2qkFKYXMsZLEFASeCSwHiavGqat5UgFdSBe8oYnp5icSRYkRbmARFZLl7FeQaXI7
+	 7gcXzvl6fH2GnAlPAbijFkGIFM/4ZMZxRkTYpMrxUr1MsbzHW0/k4TgGScANVTEXWO
+	 dV7i0foXUsckhOi7eDfrutRyC1m2LDCPfw551bRZOv+nMA8PTRwzaO4qSAdTRS4kgG
+	 6RaHVn8tb/N2w==
+Date: Sat, 28 Nov 2026 19:30:48 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Daniel Balint <dbalint@google.com>
+Cc: Lee Jones <lee@kernel.org>, linux-iio@vger.kernel.org,
+ mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mwojtas@google.com, Benson Leung
+ <bleung@chromium.org>, Guenter Roeck <groeck@chromium.org>,
+ chrome-platform@lists.linux.dev, Gwendal Grignou <gwendal@chromium.org>
+Subject: Re: [PATCH v2 1/2] iio: adc: add cros_ec_pwrmon driver
+Message-ID: <20261128193025.67ad9040@jic23-hlaptop>
+In-Reply-To: <20261126104757.2860272-2-dbalint@google.com>
+References: <20261126104757.2860272-1-dbalint@google.com>
+	<20261126104757.2860272-2-dbalint@google.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,177 +63,230 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Thu, 26 Nov 2026 10:47:56 +0000
+Daniel Balint <dbalint@google.com> wrote:
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+> Add the ChromeOS EC On-Device Power Monitoring (ODPM) driver to read
+> onboard power-monitoring ADCs (such as PAC194x) wired through the EC.
+> 
+> The driver interfaces with the EC via the existing EC_CMD_PWRMON host
+> command API and EC_MKBP_EVENT_PWRMON events to start/stop accumulation,
+> latch ADC accumulators, and expose cumulative per-rail energy through
+> IIO energy channels and a triggered buffer.
+> 
+> The driver is intentionally buffer-only (no single-shot RAW reads), as
+> EC_PWRMON_LATCH snapshots all rails simultaneously into a timestamped
+> frame.
+> 
+> Signed-off-by: Daniel Balint <dbalint@google.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Given it's a cros_ec driver I've added a few more to the +CC, so they are
+aware the driver is under review.
 
-- [Medium] In net/can/j1939/transport.c, the new out-of-range check in
-  j1939_xtp_rx_dpo_one() cancels the session with J1939_XTP_ABORT_FAULT.
-- [Medium] The new reject path in j1939_xtp_rx_dpo_one() calls
-  j1939_session_timers_cancel() and then j1939_session_cancel() without…
-- [Low] The commit message's reason why rejecting an out-of-range DPO
-  loses nothing is wrong at the boundary.
+The feedback I had is all very minor stuff. 
 
---
+> ---
+>  MAINTAINERS                      |   7 +
+>  drivers/iio/adc/Kconfig          |  13 ++
+>  drivers/iio/adc/Makefile         |   1 +
+>  drivers/iio/adc/cros_ec_pwrmon.c | 370 +++++++++++++++++++++++++++++++
+>  4 files changed, 391 insertions(+)
+>  create mode 100644 drivers/iio/adc/cros_ec_pwrmon.c
 
-can: j1939: reject an out-of-range data packet offset
+> diff --git a/drivers/iio/adc/cros_ec_pwrmon.c b/drivers/iio/adc/cros_ec_pwrmon.c
+> new file mode 100644
+> index 000000000000..685a713dfee2
+> --- /dev/null
+> +++ b/drivers/iio/adc/cros_ec_pwrmon.c
 
-This patch makes j1939_xtp_rx_dpo_one() reject an ETP DPO whose offset is
-not below pkt.total, and cancel the session when that happens. It also
-changes j1939_session_completed() to look up the received message at
-offset 0 instead of at the DPO window. The NULL test stays there as a
-second guard.
 
-Link: https://lore.kernel.org/all/179553126874.3135.14817947057284289051@kernel.org/
+> +struct cros_ec_pwrmon_state {
+> +	struct device *dev;
+> +	struct cros_ec_dev *ec_dev;
+> +	/* Serializes EC host commands and energy accumulation state */
+> +	struct mutex lock;
+> +	/* Protects MKBP event results and collection state */
+> +	spinlock_t event_lock;
+> +	struct notifier_block notifier;
+> +	struct completion comp;
+> +	struct cros_ec_pwrmon_chan *chans;
+> +	unsigned int num_channels;
+> +	unsigned int results_received;
+> +	bool collecting;
+> +	u64 last_time_ms;
+> +	/* Buffer for enabled channel energies plus 64-bit soft timestamp */
 
-> An out-of-range offset has no other legitimate effect either: every data
-> packet that follows is rejected by the "packet > session->pkt.total" test
-> in
-> j1939_xtp_rx_dat_one(), which computes packet from the same dpo, so the
-> session can never complete with data.
+Can we use IIO_DECLARE_BUFFER_WITH_TS(u64, PWRMON_MAX_CHANNELS); for this
+then the comment should become unneeded I think.  Also avoids people wondering
+why we need alignment for the channels (it's there for the timestamp
+but that is perhaps not that obvious!)
 
-[Severity: Low]
-Does this hold at the boundary? j1939_xtp_rx_dat_one() does:
+> +	aligned_u64 scan[PWRMON_MAX_CHANNELS + 1];
+> +};
+> +
+> +/*
+> + * MKBP event handler -- called once per channel event from the EC.
+> + */
+> +static int cros_ec_pwrmon_notify(struct notifier_block *nb,
+> +				 unsigned long queued_during_suspend,
+> +				 void *data)
+> +{
+> +	struct cros_ec_pwrmon_state *st =
+> +		container_of(nb, struct cros_ec_pwrmon_state, notifier);
+> +	struct cros_ec_device *cros_ec = st->ec_dev->ec_dev;
+> +	s64 val;
+> +	u8 ch;
+> +
+> +	if (cros_ec->event_data.event_type != EC_MKBP_EVENT_PWRMON)
+> +		return NOTIFY_DONE;
+> +
+> +	if (cros_ec->event_size < sizeof(cros_ec->event_data.data.pwrmon_data))
+> +		return NOTIFY_OK;
+> +
+> +	ch = cros_ec->event_data.data.pwrmon_data.channel_id;
+> +	val = get_unaligned_le64(&cros_ec->event_data.data.pwrmon_data.value);
+> +
+> +	scoped_guard(spinlock, &st->event_lock) {
 
-	packet = (dat[0] - 1 + session->pkt.dpo);
-	if (packet > session->pkt.total ||
-	    (session->pkt.rx + 1) > session->pkt.total) {
+Up to you given lots of scoped_guard() in here where they are needed but
+you could use a simple guard() here.
 
-With dpo == total and dat[0] == 1, packet == total passes the > test. The
-packet is only rejected later, when j1939_session_skb_get_by_offset()
-returns NULL.
-
-With dpo == total and dat[0] == 0 (the sequence number is never checked
-for zero), packet works out to total - 1. That passes the test, the
-lookup finds the message skb, and the payload is copied into the last
-7-byte slot.
-
-The new dpo >= session->pkt.total check closes both cases, so the code
-itself is fine. Could the commit message describe the bounds check in
-j1939_xtp_rx_dat_one() more precisely? Accepting sequence number 0 may
-also be worth a separate look.
-
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index 8fcfd13e5e6f8..225467843e428 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-
-[ ... ]
-
-> @@ -1823,14 +1828,25 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
->  				 struct sk_buff *skb)
->  {
->  	const u8 *dat = skb->data;
-> +	unsigned int dpo;
->  
->  	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
->  		return;
->  
->  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
->  
-> +	dpo = j1939_etp_ctl_to_packet(dat);
-> +	if (dpo >= session->pkt.total) {
-> +		netdev_info(session->priv->ndev,
-> +			    "%s: 0x%p: data packet offset %u is not below the %u packet(s) of this session\n",
-> +			    __func__, session, dpo, session->pkt.total);
-> +		j1939_session_timers_cancel(session);
-> +		j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
-
-[Severity: Medium]
-Is J1939_XTP_ABORT_FAULT the right abort reason here? Its description in
-enum j1939_xtp_abort is "Maximal retransmit request limit reached", and
-j1939_xtp_abort_to_errno() maps it to ENOTRECOVERABLE.
-
-The file already defines a code for this exact condition, and nothing in
-net/can/j1939/ uses it yet:
-
-	J1939_XTP_ABORT_BAD_EDPO_OFFSET = 12,
-	/* Bad EDPO offset */
-
-j1939_xtp_abort_to_errno() maps that one to EPROTO.
-
-__j1939_session_cancel() passes the chosen code to the peer and to the
-error queue:
-
-	session->err = j1939_xtp_abort_to_errno(priv, err);
-	...
-		j1939_xtp_tx_abort(priv, &session->skcb,
-				   !session->transmission,
-				   err, session->skcb.addr.pgn);
-
-So the TP.Conn_Abort frame tells the peer reason 5 instead of 12. The
-J1939_ERRQUEUE_RX_ABORT queued for this receive session reports
-ENOTRECOVERABLE.
-
-Documentation/networking/j1939.rst lists "Invalid PGN or offset in
-EDPO/ECTS" under EPROTO. It keeps ENOTRECOVERABLE for the retransmit
-limit. The DPO check in j1939_xtp_rx_cmd_bad_pgn() also uses the specific
-J1939_XTP_ABORT_BAD_EDPO_PGN.
-
-The commit message gives j1939_xtp_rx_dat_one() as the precedent. Its
-FAULT, though, covers data packet numbers, not EDPO offsets. Would
-J1939_XTP_ABORT_BAD_EDPO_OFFSET fit better here?
-
-[Severity: Medium]
-Can this path lose the abort timeout? j1939_xtp_rx_dpo() still finds
-sessions in J1939_SESSION_WAITING_ABORT, because
-j1939_session_get_by_addr_locked() matches only on address and direction.
-
-Suppose a second out-of-range DPO arrives after the first one cancelled
-the session, but before the echo of our abort frame is processed:
-
-first bad DPO
-  j1939_session_timers_cancel()
-  j1939_session_cancel()
-    j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS)
-    __j1939_session_cancel()
-      session->state = J1939_SESSION_WAITING_ABORT
-
-second bad DPO
-  j1939_session_timers_cancel()       <- cancels the abort rxtimer
-  j1939_session_cancel()
-    state < J1939_SESSION_WAITING_ABORT is false, so no re-arm
-    j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT)
-
-The WAITING_ABORT branch of j1939_tp_rxtimer() is the only timer-driven
-cleanup for this session. j1939_xtp_tx_abort() ignores allocation and
-can_send() failures, so the abort frame may never be sent or echoed. In
-that case, does the session stay on active_session_list, holding its
-references and receive skb? It would only go away on a new RTS from the
-peer, a peer abort, or the interface going down.
-
-Each such DPO also queues another J1939_ERRQUEUE_RX_ABORT, because that
-call in j1939_session_cancel() is unconditional when session->sk is NULL.
-
-j1939_xtp_rx_rts_session_active() already works around the same problem
-for a second RTS:
-
-		} else if (session->state == J1939_SESSION_WAITING_ABORT) {
-			/* Force deactivation for the receiver.
-			 * If we rely on the timer starting in j1939_session_cancel,
-			 * a second RTS call here will cancel that timer and fail
-			 * to restart it because the state is already WAITING_ABORT.
-			 */
-			j1939_session_deactivate_activate_next(session);
-		}
-
-Before this patch, a DPO in this state went through
-j1939_tp_set_rxtimeout(session, 750), which always re-armed the timer.
-Does the new path need a similar state check or forced deactivation?
-
-> +		return;
+> +		if (!st->collecting)
+> +			return NOTIFY_OK;
+> +
+> +		if (ch < st->num_channels && !st->chans[ch].valid) {
+> +			st->chans[ch].latched_power = val;
+> +			st->chans[ch].valid = true;
+> +			st->results_received++;
+> +			if (st->results_received == st->num_channels)
+> +				complete(&st->comp);
+> +		}
 > +	}
 > +
+> +	return NOTIFY_OK;
+> +}
 
-[ ... ]
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124181757.638280-1-piyus%40iiitd.ac.in
+
+> +static int cros_ec_pwrmon_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct cros_ec_dev *ec_dev = dev_get_drvdata(dev->parent);
+> +	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
+> +	struct ec_params_pwrmon params = {};
+> +	struct ec_response_pwrmon resp;
+> +	struct cros_ec_pwrmon_state *st;
+> +	struct iio_chan_spec *iio_chans;
+> +	struct iio_dev *indio_dev;
+> +	int ret;
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	st = iio_priv(indio_dev);
+> +	st->dev = dev;
+> +	st->ec_dev = ec_dev;
+> +
+> +	spin_lock_init(&st->event_lock);
+> +	init_completion(&st->comp);
+> +
+> +	ret = devm_mutex_init(dev, &st->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Start power accumulators */
+> +	params.cmd = EC_PWRMON_START;
+
+Given params has several fields only some of which are used for certain commands
+it might be clearer to do
+	params = (struct ec_params_pwrmon) {
+		.cmd = EC_PWRMON_START,
+	};
+so it is clear that whole thing is being reinitialized each time.
+This one is up to you given it does bloat the code a bit for a fairly minor
+gain.
+
+> +	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+> +			  &params, sizeof(params), NULL, 0);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to start PACs\n");
+> +	st->last_time_ms = ktime_to_ms(ktime_get_boottime());
+> +
+> +	ret = devm_add_action_or_reset(dev, cros_ec_pwrmon_stop, st);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Get Channel Count */
+> +	params.cmd = EC_PWRMON_GET_CHANNEL_COUNT;
+> +	ret = cros_ec_cmd(cros_ec, 0, EC_CMD_PWRMON + ec_dev->cmd_offset,
+> +			  &params, sizeof(params), &resp, sizeof(resp));
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to get channel count\n");
+> +
+> +	st->num_channels = min(resp.channel_count, PWRMON_MAX_CHANNELS);
+> +	if (!st->num_channels)
+> +		return dev_err_probe(dev, -ENODEV, "No power monitor channels\n");
+> +
+> +	st->chans = devm_kcalloc(dev, st->num_channels, sizeof(*st->chans),
+> +				 GFP_KERNEL);
+> +	if (!st->chans)
+> +		return -ENOMEM;
+> +
+> +	iio_chans = devm_kcalloc(dev, st->num_channels + 1, sizeof(*iio_chans),
+> +				 GFP_KERNEL);
+
+You crossed with the patch switching all these calls to devm_kzalloc_objs()
+but to reduce churn next cycle, perhaps good to base on that now.
+
+> +	if (!iio_chans)
+> +		return -ENOMEM;
+> +
+> +	/* Get Dump Info (Names) */
+> +	for (unsigned int i = 0; i < st->num_channels; i++) {
+> +		iio_chans[i].type = IIO_ENERGY;
+> +		iio_chans[i].indexed = 1;
+> +		iio_chans[i].channel = i;
+> +		iio_chans[i].info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE);
+> +		iio_chans[i].scan_index = i;
+> +		iio_chans[i].scan_type.sign = 'u';
+> +		iio_chans[i].scan_type.realbits = 64;
+> +		iio_chans[i].scan_type.storagebits = 64;
+> +		iio_chans[i].scan_type.endianness = IIO_CPU;
+
+I'd do this lot as the following as it's a little more readable.
+
+		iio_chans[i] = (stuct iio_chan_info) {
+			.type = IIO_ENERGY,
+			.indexed = 1,
+			.channel = i,
+			.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),
+			.scan_index = i,
+			.scan_type = {
+				.sign = 'u',
+				.realbits = 64,
+				.storagebits = 64,
+				.endianness = IIO_CPU,
+			},
+		};
+> +
+> +		params.cmd = EC_PWRMON_DUMP_INFO;
+> +		params.channel_id = i;
+> +		ret = cros_ec_cmd(cros_ec, 0,
+> +				  EC_CMD_PWRMON + ec_dev->cmd_offset,
+> +				  &params, sizeof(params), &resp, sizeof(resp));
+> +		if (ret < 0) {
+> +			dev_warn(dev, "Failed to get dump info for channel %u: %d\n",
+> +				 i, ret);
+> +			continue;
+> +		}
+> +		strscpy(st->chans[i].name, resp.dump_info.channel_name,
+> +			sizeof(st->chans[i].name));
+> +	}
+> +	iio_chans[st->num_channels] = IIO_CHAN_SOFT_TIMESTAMP(st->num_channels);
+
+
+
