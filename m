@@ -1,91 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795900783;
-	b=XcRsr6jsWUgB1bkU7SzrqlPFQNuyl85twre3tzhSXFV8GB3aSZqIdfwMUylU9T4BwKG7
-	 Kb1WNGCSAT48xolcpH6ByvAeRk/t7P66noDT6sCcGwAU4/euxPp7VqfmwpVkX2wloEzlZ
-	 7I1DnGIg2sqOfKC+WS5E2tgHRIPKTe21vuPJ49cuV21xc6UHNXFoFEtUBXUVdR/NSLgqk
-	 81kxsYaOJ/gosz80/c0n0j4fwmTZ5F3e1wTSA1PsBugyxG8VZK79XKGZ0N/aAsZT0BABW
-	 2717LiAupRM3eCFxMKToSlypFkCDM7URAnErkEEzo7KEI5xHElHpg4UKX34AYZmaLsQ==
+	t=1795900785;
+	b=D7QB6wYpLDoPocxowU9Tdd3eSdSlLdUVb/7HCMq/A5VK2Si1B02cwO24pspowd1lOcVl
+	 Vwi3X0UdC6t/ZBMf6i4LeAkN0lTHMAHDIiAWspAKlKyMrHQHECWC7Jb+qKqshdZzibN/n
+	 YtEjve6Z8uFn+VnUHMco17DRUlvLMayQjNRg4hebzG1zhPGn7nDsD/HXlI/YF22EZsP/X
+	 3sr6T6/utl6joYh7WDR+uCcADPzX1Erq6H5ieNr9vQum4GkZqYNO5p15BufXP4hMbFWl3
+	 5FYWLb9BEtVueaBV9A6JPddW7TXt0LLEOHiS2N0mDBEnLcIesOifbkNSUJ8dvxii74A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795900783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795900785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iZ4TurQbEtUz8yuRBGDrsqJRNN91efg2m7aQvlF9E4s=;
-	b=cEAUwPXTbVB6TGmFu+nznTPoL1wN14nh6Em2u/GzQeStgRedHypir4H8Dk7pRuQWgsho
-	 mgJeohLEXOb7EOkzNw48tJLqZAyAiAQhHI0BqiKIn6+fT7d660mc023zvE/sn4QSgBvbl
-	 hyFzcNQ0zAA6SmmMQSUhRn+FJlrFfIDB4q/9I5zC+VKbp5sTITM3hm8dRqVbS9aj4iiJ5
-	 1uizgjiNPsMdwdI3ZpHL3F90wTMMCtfmKVKtYn/WteF74E2rwauphnRELDT83c+DBBRTN
-	 tJZ9mQGk2pfkDpynmN5w9O+4ygGoJpllob465odP53clJRcvj7ctvzMvDfyf3fAyH6Q==
+	bh=kFMW9rnIQJk+daCTDT51Kkl3BETxczuBbrcnQEYu5Gk=;
+	b=wDaOopPASP2YhNUcCi5mOl5BoaqIhRth2OxYRL0rydirssR69ck2J6+Niyl5zx4Tr0oq
+	 jl0WumUmu1oyooC9OptcBQV4Tnjcq9nqrS+2v85m1w6s2YlRRuhVYR+zXCUrYjnhNj+o8
+	 bsmBOSHNbENKLkDHl/Lnql88DRGnIydO2H9zq54TaLehB0GbfOvWOEaq/teB+0+Hv1XDb
+	 6go+836FYQa718sXHF/pETpodFBG44y7IaTbAevC1NhYtkKojyaS+lGm1TBBhO2f8Q0AW
+	 YV1GnZ6R5B087objCg3jchklY7OPWSNO+jTiFu+O4FCXJ1tZCrc8RJJdyDDQp8hXAbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7MKjene;
-	arc=none smtp.remote-ip=209.85.167.175
-Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVD+mwER;
+	arc=none smtp.remote-ip=209.85.167.169
+Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B27C606A32C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B27C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0F8606A68D
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:19:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B0F8606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7MKjene
-Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4a451915d8aso6494715b6e.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 13:19:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVD+mwER
+Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-55650fe1f0dso5129297b6e.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 13:19:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795900782; x=1796505582; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795900784; x=1796505584; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iZ4TurQbEtUz8yuRBGDrsqJRNN91efg2m7aQvlF9E4s=;
-        b=p7MKjene5qEZcQBuWvRNEVo6w06CIqZ/LMd8cWL/Wg8W9cvsshZsXSX4Jnyk0tRbMy
-         j0Rug0gtL58ZkP2i5FYpoVzN5ezPZxCNop2gNiFdpPtCMa10ODYYM5vIDFJka7rsqW8q
-         dDKBA62sQx9KLoXNTScX6CNEUhFcG65Nd/ZXK5OSdW1J5CDAzWWdNnzsL0mxSOZBSyxP
-         5UOwW0BwnpWPN2Ldoz0P9rgY05MoUiIsC3W7bagdeDUL8mdTG1vEC0eVVNX1sV9Crk2o
-         6H7iDe71FDp6g8uG/EXrw/64HvMxRuGiuJMgjvi83gn1Hsbw1AHsUIZYjzflT0KILYnv
-         6Cjw==
+        bh=kFMW9rnIQJk+daCTDT51Kkl3BETxczuBbrcnQEYu5Gk=;
+        b=KVD+mwERjU58MwX3AdmRBJwB1vjDoP3jW5DfPfNsjgtl6ezhwLdyYZ+d/hjPLFq5aC
+         smx2eucON93M+3POhrOUqZ9E9uicYT/rKeVIapU3y2jUK8kO686YcBOCEi31UkDVlfvo
+         8Ny+INUL9QhZcfUsmHOgvJf/PUJ94AbIO0LZ64uu9epfHTX12ufTiQzy3Rjtvd9yVuog
+         YRxAo1RwkquIHMPgEDufAdnrBPnuWtjUiIyHds89ss+mFdV/3B2Y7RG2i3X19zYkAw38
+         +vaQ81gM8pTMKm4OPDL+rrxBnCfrCARHp+g1DFqZsURl5gkFfICfu9wRK8sFnRK+Hbhh
+         j+2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795900782; x=1796505582;
+        d=1e100.net; s=20260707; t=1795900784; x=1796505584;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iZ4TurQbEtUz8yuRBGDrsqJRNN91efg2m7aQvlF9E4s=;
-        b=1B/SW0+x0w0PtBw+AZgJnioOaIwrGgdJhCa2ViS/Pq0wXfNCO9+RjjqKcDwTA7PIec
-         o9yZowuzIb3EiKy7htrswke3HuR+tffxtD7fVpgMxsrPpCHdJAnpP6cmacBjle51EjML
-         B4QX72l2163QxXjKLIhiQaxDKxBcMpYJTdZajt4PCdOBcyHN6/NU6K2KOQZ6WoahNCzI
-         xiySJDzLgil/cDzhZP29P4f9hFOzlWDyWovEZN1r+X4WA0M5NlyJOeFuCPHGvFkYCktP
-         +c4PiBYW67fybdIai3ucQsiOwZ4ysWErfeiJyuOFQAVA2EGOWEzQVNq9WVbezElDp0tx
-         TrbA==
-X-Forwarded-Encrypted: i=1; AL+hErGqGdxtD46HkUtdvoPYue1k1dYAoAJVVbGTg/L9tb+CE3m3C2y3RtLCB+pQeJMxCl0xpy6K04h+OMYSQOM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1t9xOv3pqt/eoLhSOwv2X671xZ+0L7tg9wUmXBu9no77eSWy/
-	LthrdiqIAe6RbONOEPu8Q6tStvDWLYkHdWtGG0xLEBFIReZxMOvR6ePh
-X-Gm-Gg: AZFdTZfQ1se5Gpr+/eblncTgr9Lby6Y/o0FCJSat/rWjS1MIxROcLYP02TquH203FS6
-	LMEfeFBATKhaidOfDwy3Wqc9dTrTelmSan38eNu/gwzluk0h7ACkfjjKI1r29C+YhFiHBX+Ly1P
-	pPoxARORsR2zd5hxekyLY5WgeF74aTX2EkOLAPO8pgY9Y5sRfqxK6kM4/2BTkKSYIkRiXYJva6o
-	99g0ETtJ8VEDcUYPPRsRFEy1jRxpEXrv21TAAT2wQCxaKnNWUq9p+hfxpd+DLc0UPcuOjdkmnvX
-	xLNasxPDLoAcNG5MpgrVCp7cvGMGa9aIOd8YHwH494MmKwfXIiAqCevNV3qeJEMPqT7bMHDImVX
-	RVliticjffnvqkQzhwLrhJ9Y7xlyLdwzjkNYOWmfZkEFC0xkzET0fczCtAsQCHb5CvrLp7I6Ew+
-	vgiVCYYGKiLiGrVKG4IARfjyxzh8r9sLKhv/ReyUWrzetoT6Qkmumckc7bFRrRz6zBaVPiagXaR
-	/NjY2cilSSJfe6iqyWEYbJd+u8tLu56vSsa6OAOX/7JILv9aJ/p5aZh67KriROycWG2VFkEN46N
-	uowt5Iz/bMNRegIUOXDpmsrI2hXZD/d7zXvrGbZcav5vbiHo9XJWwHKcMCfNQbN9aMnnqQOO59f
-	c5V6hXPLSKrTxQiIjMfjqx1q/xzDXDm6G3hmhQmC7l1VEVKE=
-X-Received: by 2002:a05:6808:1992:b0:573:fc:19af with SMTP id 5614622812f47-57a089106d2mr31107763b6e.14.1795900782052;
-        Sat, 28 Nov 2026 13:19:42 -0800 (PST)
+        bh=kFMW9rnIQJk+daCTDT51Kkl3BETxczuBbrcnQEYu5Gk=;
+        b=o7w+/8yYDKN8tJvHB/g+u8Q87avnEuc9BxmmRhKsy1UhCYZM/Sf6IUOGC8y7Le3dgE
+         NlU3Jjvm1mdwKoCQ2GtyyiGkjXERcOWDtLPXoopDdvXQ8sPzNj/k2WgwQ+sqJcdGW2Au
+         r5EY05wa/5cutR2Q0piCYJcLQP6vICnXerLOsj73fAAgF4kA7nuq6k0pp2F7D6VvBpig
+         xvBGm5kOPjev9km5hWZjWvtbEqDZ8eXP6cEFgddMXCxibLqLGxbBpaQGERdOI6bOk8Av
+         cL0lO+7VMdx8tQgbY3s0MJgAgogFgypcc1VnLSqxtCa0C8OL0+MFj22y+aHu0JV8aXiO
+         gIsg==
+X-Forwarded-Encrypted: i=1; AL+hErHX5GZlRFBbRjF/cFjvmmNVCxJcdU3/7/nnGv2ZPKwwzyOBYI3zBbQ92Ip84xRefzR4Q3j7Z9kjBKJP/Qw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9d1aSrX1EwQPqCfHAKlBv/+d2riJ76knNScboh0Hvek/k06ptB
+	VdTA6QBCMTelYVdlJ1KwkEy7C4xypEEe+cVmuLAJrJMr1JhNkzfRnD9B
+X-Gm-Gg: AZFdTZerU4rhAkpoK6WxNhr2XrTEoTHENEnCb0dvnhqWzMxRC08mCxyfmOHAIU0X9a7
+	32HzkJraWwVaYmrE6rhQCMmb8v48dt0BtNAXPBh7hcLvlP29WExEOafzgbecj/WeWUuuhkkhhp7
+	gZiAy5CDQRSRu3tC4onSmfTJtA9d6N7b3IPO4/MmoI1JMIIGolrpdd3htsAwCJFHXgGS1mhvot/
+	WEYkfUXHrx8jxuwfMQRHbWhlctOk87ukfUSXgkNUm4xrgB+HhtkmfbZ4phgcRkpIVg54+Xvo53F
+	oEP4/nuFOMdloGugZ94gvRQ0xsZ0n6qRvUGnZN7KcQccGsLVPQnurPu4GDOvWPa1aCo0jCT3HtL
+	ZfLZyiEp6bXk6xm7/BoaQ8yNRzcVH8jCTsoJU7woMC1yv3eHPGlp0+EgGjU9IRnh821wVdcyPY3
+	pQhok6MLdHh8W9x2dDA+yeSEOyuwydEi9R7tXX2mw2jHB5gR4DVsBWcqKaMVQfzgUvg91l7rgix
+	hF52dtG5uPRhc8sg2QR4pjteK5wmKk5KIswcnbMgMAPvuBEnrolBYUs+Y29om91raEe1of+0f35
+	aM0xMYr1ugBcXfa4exm4yzipYM/IQ1PsoobLgQ4drRccTmKlfBP+lNYcuh9IzofbyrsWiLQtjrN
+	Hqv/XpSV0QqRlcIG/pALyXRSEFSHr+xtrbkqC/YBWQ23CVVk=
+X-Received: by 2002:a05:6808:f13:b0:4e9:df3c:c45c with SMTP id 5614622812f47-57a09c0f808mr27516273b6e.19.1795900784017;
+        Sat, 28 Nov 2026 13:19:44 -0800 (PST)
 Received: from Wes-PC.localdomain (108-212-132-20.lightspeed.irvnca.sbcglobal.net. [108.212.132.20])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a3485a164sm20219780b6e.10.2026.11.28.13.19.40
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a3485a164sm20219780b6e.10.2026.11.28.13.19.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 13:19:41 -0800 (PST)
+        Sat, 28 Nov 2026 13:19:43 -0800 (PST)
 From: Wesley Atwell <atwellwea@gmail.com>
-To: Jan Kara <jack@suse.cz>
-Cc: linux-ext4@vger.kernel.org,
-	Wesley Atwell <atwellwea@gmail.com>,
+To: Chanho Min <chanho.min@lge.com>,
+	Phillip Lougher <phillip@squashfs.org.uk>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Wesley Atwell <atwellwea@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ext2: report failed synchronous inode writes during truncate
-Date: Sat, 28 Nov 2026 14:19:22 -0700
-Message-ID: <kernel-5e344791e4b04a67-v1.atwellwea@gmail.com>
+Subject: [PATCH] squashfs: free full-cache folio array on read error
+Date: Sat, 28 Nov 2026 14:19:24 -0700
+Message-ID: <kernel-c7e112cb88bbba76-v1.atwellwea@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,51 +99,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a file marked synchronous with chattr +S, ext2_setsize() writes the
-changed inode metadata before returning from truncate. It currently
-ignores the result of sync_inode_metadata(). If the inode-table write
-fails, a caller can receive success even though the new size was not
-persisted.
+With CONFIG_SQUASHFS_COMP_CACHE_FULL enabled, SquashFS allocates a
+temporary array of folio pointers before reading a compressed block.
+If the block read fails, squashfs_bio_read_cached() returns without
+freeing that array. It remains allocated after the reader exits and the
+filesystem is unmounted.
 
-On an unmodified kernel from the ext2 for_next tree, a QEMU guest used
-GNU truncate to clear an 8 KiB ext2 file marked +S. A targeted write
-error on that file's inode-table block was reported by ext2, but
-ftruncate() returned 0. After an abrupt guest stop and a fault-free
-read-only mount, the original file and its hash remained. Two separate
-fault runs reproduced this result; the healthy control truncated the
-file durably.
+In an unmodified QEMU guest on the target mainline base, GNU tar made
+one archive pass over a valid SquashFS image with 2,048 distinct files.
+When the backing device returned EIO, tar reported all 2,048 file-read
+errors and exited with status 2, but the kernel retained 4,096 temporary
+arrays, occupying 2 MiB of slab objects after unmount. A healthy tar
+control archived all files. This is a failed backup on a supported but
+opt-in cache configuration under a complete backing-device read failure.
 
-Return the synchronous metadata-write result through ext2_setsize() and
-its existing ext2_setattr() caller. With the same fault, GNU truncate
-now receives EIO in two runs; the healthy control still succeeds. This
-reports failed persistence to userspace. It does not roll back changes
-already made in memory or repair the filesystem after a device error.
+Free the array before returning the I/O error. The normal caching path
+and errno are unchanged. With the fix, the same failed tar scan still
+reported EIO, but all 4,096 arrays were freed; the healthy control still
+archived every file.
 
-OpenAI Codex identified the ignored write result, drafted the fix and
-changelog, and prepared the QEMU truncate tests. Both fault runs on the
-changed kernel returned EIO. The healthy controls persisted the new
-file size on both kernels.
+OpenAI Codex identified the missing cleanup, drafted the fix and
+changelog, and prepared the QEMU archive tests. With the fix, the
+kernel freed all 4,096 tracked arrays during the injected read failure,
+and GNU tar still reported EIO. The healthy archive contained all
+2,048 files.
 
+Fixes: 2e227ff5e272 ("squashfs: add optional full compressed block caching")
 Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
 ---
- fs/ext2/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/squashfs/block.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ext2/inode.c b/fs/ext2/inode.c
-index 1989258aef8a..43d155bb09b6 100644
---- a/fs/ext2/inode.c
-+++ b/fs/ext2/inode.c
-@@ -1266,9 +1266,9 @@ static int ext2_setsize(struct inode *inode, loff_t newsize)
- 	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
- 	mark_inode_dirty(inode);
- 	if (inode_needs_sync(inode))
--		sync_inode_metadata(inode, 1);
-+		error = sync_inode_metadata(inode, 1);
+diff --git a/fs/squashfs/block.c b/fs/squashfs/block.c
+index 2d5850168026..c1dd08aefbcf 100644
+--- a/fs/squashfs/block.c
++++ b/fs/squashfs/block.c
+@@ -145,8 +145,12 @@ static int squashfs_bio_read_cached(struct bio *fullbio,
+ 		bio_put(bio);
+ 	}
  
--	return 0;
-+	return error;
- }
+-	if (err)
++	if (err) {
++#ifdef CONFIG_SQUASHFS_COMP_CACHE_FULL
++		kfree(cache_folios);
++#endif
+ 		return err;
++	}
  
- static struct ext2_inode *ext2_get_inode(struct super_block *sb, ino_t ino,
+ 	if (head_to_cache) {
+ 		int ret = filemap_add_folio(cache_mapping, head_to_cache,
 
-base-commit: cc226183b2c07b301f21af709b2f95c8c7050393
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
