@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795897498;
-	b=Ae2NVCMdxGziK8WUmGwypnjR7B5fFdJW78g8+SfoooUAWxvL9bN9FdZgC4SLqs60twxY
-	 TvM05nBHewciES85eb6UuEQXMsyUK4pKMB6W8+kszm1ie6FQU0ccprS2WaYAI5TudFUBz
-	 W+ZTsk57U7AeB6LqWcZVbhPHc0pBADm+MUXcunpuDhDezopilECZ5iDNt+t12eWKHsqx0
-	 Kz2aeT62A+UsESK7I7dmxKXpzbTznxk5C54nIQleBPk+krk+dmEnG+gCuFYdeprsvofTZ
-	 rqLlm7Li2xafu2S0AdZjGS5ScH/dWH5EaR7Tvn8MMSMYFR+U8SDB4cvzEN8x6wCbmQw==
+	t=1795898146;
+	b=GVgx4ZBxWuw8aKkSYhQcxg0X4m/we7IliV8CkgGyS5fy52clM1p1G3mIn4NI/qokAidO
+	 i9N7ozWsLHV1wxC3GSuF0/2FtAa0DCME1QVLXZOGcCsuEEJ6uXG4SS0X1ZRN+wkhKZwY1
+	 MJMyHAO6C9/A8qW+KyVBfaUnUvXw5iMoztRgpfdlnZE5upD5pRSa85j0/K17WlazCd30k
+	 kmjBDmd+kb1qWgZIoXduT/pRt7eJJ3W0sI/ttktDut3Gnx9B88Z51hNQHQfJX615G2apg
+	 LEVHVgzPQV1JWdKa+VA3OTFzY28JHiBwml6A8f4LwDtwsFAtYbx9JdupPzSTfzMws3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795897498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZDOMv7Iw6ayBhrKfYWvXMf0FuUN4Dnzjt6kzJxDfbJg=;
-	b=q/CvpYE/WFNwV+z0+n84YD+1Kw4DI2ZH0Buu91fXBKe00F3ECHewpz5ZWqFsZa7ia+NG
-	 Wh87xlJOoLKt+JjHvGQCP98DpX4oAkxIpcSPCv6RXLS5Wfr49vinNK7sVjrqvOHrtWcsg
-	 HzWMhKNQnxy1Fguz3uQfFhG8qHimd0byjyhKvLFjS+VYcDAm2OXeyHwL0qKKyyL3Q8A7e
-	 9QDkyqNjBeBhYUzutsYCju6fqe99gTLHVb5RvADSAKxkAR9g9lSFTmXva2syZhlz+zAYE
-	 ADMa42xS6O0qh8mOf/o5ZEMGVlGumyeB4mrE4KsffKWoleSAUnt2ZNkdoSacmMkbK/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795898146;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:MIME-Version:Date:From:
+	 To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
+	b=Lmd/Hu0z4h/AMKe3pxtWRZDnicaNHDL8Nm/U3SP5YVi4AWYVsN2iHMQG8mHT4wKKswqT
+	 lSYs6/fvvX17tZiCN89WdzWrPVaWLGoQ/CPgiHMIeI+IR4A4rTcBgXUbb6NNPgaBAFpZV
+	 Hyl/tr+HElyTB4vUComedlnWSKjb6YhUKaXk+9td3G1ueB8h9R6BcFqhABvmRSAyz1ZeB
+	 K5yqLI0n8dfuhF2ZeX+LL5NGnTievDIbm1rrzDhFPIV5SjBAElSJeJeTGNaco/L/tj6Oj
+	 46YtPKFKVY9p848ge2cB50BHWLMSZiEYO//Iq4NQU+1O7pqkSoOxPbvV614PwrJx3hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DrR2+4YK;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66307606A324
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66307606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9B3606A324
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A9B3606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DrR2+4YK
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55c4e670fc6so68989541cf.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 12:24:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795897497; x=1796502297; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZDOMv7Iw6ayBhrKfYWvXMf0FuUN4Dnzjt6kzJxDfbJg=;
-        b=DrR2+4YKdKSAZtAEFm1Ttv7ipWyEm5P9ESp0eh/A850oHeENpvOUkVgS5PYbC2vnEM
-         8MZinCBHYcyW9vCwViFlic1eFrm5yx7RqS+NigEt8a1iFPdKJjf7RaYxGrki9Nfz4FL8
-         hV69uWMMUbXgx0WWGkvT9BlFzHGm37PwGsnBZXpcQYMnifZL6RSmdYt3dXvAi5FAHj2I
-         y3Z2YexdiG/NQgykhoorLazJbkQecgGgpakMN1C+IXW9u7YD9Htum9/00o7e4RKhYOpJ
-         vIQY9WEJlh+suQUift7YmWZTJbIhibWyIJPIc6eOo8um3tPzD1cMAIIHiTEZVmvyJbGh
-         j8bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795897497; x=1796502297;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZDOMv7Iw6ayBhrKfYWvXMf0FuUN4Dnzjt6kzJxDfbJg=;
-        b=uTfqAcQ9wCeGZiSfEl7ktiiJm8JqvUvEZQJO+Qp+f9HWj/q2ZYzc2cwCa8ZykM5xIx
-         iN4yLrk4hHTqrNKmPZrgWmUjVcQDpCTtG3JDkewEThasS2/eN8ZPjrGN6fsLsbeg5way
-         10MpdVEtVQZ3N61DCdgC+95HFNqnqE+t1YrVBipUUN81xLz/pEX2eFO2zJ74/wyR+kmT
-         +V8QEyYaeAi7M95TR35pkAApgNXNzISrHc1qZcj56gNSXZS/6bYsep2g4RopErtEM9CH
-         SiXUL9Pdw6ccJjDJow+dKdG5VK60qs7pP+GnVoEyLfaLQ/ShfMs4HJxW019vhX48r4uX
-         c2tQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFIt1ieGsrU6iP5EANoKxhjkcOAObXSj8CKZInUp1VSrvZ4tIYnIhreikEyMzII7VQ4OTCDMA+vZvpqow=@vger.kernel.org
-X-Gm-Message-State: APuU4Z867NhqEP8tUxEGjRsBwbKGrX9aTzjibb5tq8udwF+yBY0jSq1X
-	Xe6Dmxg/swTSaJzV9W9BbUMEe5dgGzUxucqhqwIf7lpwd8sV8Vbb5jkA1dOv5vMszN89gCnpryB
-	YRpRtCyo=
-X-Gm-Gg: AZFdTZeSy3oCgh4+Dlvwz8ErSmMqL+w/HMzQEIBiUwv/kUdsXDDdrMdGsi5WszueSSW
-	EPxnDGVxtSOMEXzWqUcA6eaym3VdYDkMRhaE4fIOqcdhZD2Ju8TYPSP7z7xYLPzTbblZYvN4LsU
-	e7RFJz6H/mLAWMUySLBBeg4mAPe2/w5s+riowuaTON7xXhCuaTgEu/cH3mtvQ39o5ow6zHSJ/9G
-	kb2IjEjzMETcSRnPTFMy8blJvEnQIYz3hAZH3Yzv8EjsJ+QCEe64LejODVHWzeTsO9oqHt/hEPn
-	qNeO1hgjXzIyEwuB/FCkxgG5/fLMUkTZAZVyrBzv/JpJRDNfEEv3peFqIQWkx7p7MSFIAqVwwSZ
-	SmMG8a4eDt+THw/OOb6tDSn69pvg72JDnlqZ3L6Der9Gj0vyCLBzL7LBVDg37TDDW8xqh6x5J/N
-	C11rqqbPy/hQSqH6N4V/xGLLh86XmmNZKKtq4ZmjrLSJVBruyFwWID9TzE1BvorCgl15pitBIfE
-	DQ4gqvgU1IK6V9srTxVQ5m3xmRvAa3vazXpn0o4/K2lKxOeq4wTZZTjdtiWTUW5l8Hdb5hA11Az
-	5nwznI8fMPJ6J5AIjtEBfe5yrl/32LzsQPkIGuob14sic5AHmuKAmWey6vCvk3xlcB1cI6MJaq0
-	M1KY3ID51HPWBZQq/xGf0beU=
-X-Received: by 2002:ac8:5e0e:0:b0:55d:32a4:dbff with SMTP id d75a77b69052e-55d76a1fd20mr518924601cf.36.1795897497285;
-        Sat, 28 Nov 2026 12:24:57 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a4e3:fb15:aef5:60c7])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78880604sm241560061cf.24.2026.11.28.12.24.56
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 12:24:56 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Bernard Metzler <bernard.metzler@linux.dev>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 rdma-rc] RDMA/siw: Fix NULL dereference when disconnect races the RTR callback
-Date: Sat, 28 Nov 2026 15:24:52 -0500
-Message-ID: <20261128202452.45307-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128140843.59029-1-bugs@stellman-greene.com>
-References: <20261128140843.59029-1-bugs@stellman-greene.com>
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=a6ISksRX
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id F1A07240106
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:35:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1795898131;
+	bh=TQs8KeF3qOCZCKGNZC6BmMSUbHbh7n768vONY2+i758=;
+	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=a6ISksRXxvR4fCepOkifuyL7qkAEfnYaoD1BUwrYxsVa+lyq0Ie0svSMrusoRBKN5
+	 uZm/k8JblNLcKO+cBQp+mGXtXVpsmhULa5lAgDQRURzXOvUnF9wV+1cNHG39GCB5bs
+	 atxKNERAVeGMS2+hBYOfsfTzFGYfdqPCsMCDOjaI6NpXP+BbVw5dB/B85sLT2jzr1+
+	 Hgn89FO4BUuZiXgtDtGJSkzNzxK/CBTxt5oKzsc2hNbym+2gfIFVk39puWIgeQ/kqF
+	 l4IS3slsIoRGXX/T44BJe5jTnOwxOIKdCI0rJhdbE7YieWt0Uxc2yCRi/XmECDQbd9
+	 ceMtLE+cZvoHA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jcMVT0FZhz9rxD;
+	Sat, 28 Nov 2026 21:35:29 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,112 +59,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 28 Nov 2026 20:35:31 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: 70sp <70sp@protonmail.com>
+Cc: Laurence Oberman <loberman@redhat.com>, Bart Van Assche
+ <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason Gunthorpe
+ <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Thorsten Leemhuis
+ <regressions@leemhuis.info>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe
+ <axboe@kernel.dk>, regressions@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Will
+ Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Subject: Re: [REGRESSION] DMAR fault by Intel H97 SATA controller since
+ "block: Increase =?UTF-8?Q?BLK=5FDEF=5FMAX=5FSECTORS=5FCAP=22=20=28=36=2E?=
+ =?UTF-8?Q?=31=37-rc=31=29?=
+In-Reply-To: <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
+References: <5ad27a97aafbc08a8702d5b90d09cd59@posteo.de>
+ <awSs5Cw3hFkf4O4T@ryzen>
+ <ec36d13e-e4c2-4bfb-8b50-69d4a1628839@leemhuis.info>
+ <87b1bbd8-8113-4890-8623-738b19a9cc7b@leemhuis.info>
+ <a0ff3156-add0-4f7d-8373-09f95bd7036b@acm.org>
+ <2adaf0ef9e1a2fa18590f7d8dbf203c0f7de2be7.camel@redhat.com>
+ <uJluFNYGCCrdvnYT3MatN_4Om8UczTJX_dzxumJxyCAC7F-Ubrekb7LPwlRxhCW0J91UBf-TqeRoJQfgYIYBRvMsPmE-Qs1eAg5zbDP0s58=@protonmail.com>
+ <0edb9525-5068-42e6-b6c3-a1dcebcbcea7@acm.org>
+ <f323c3d62265dfe90fa71514028af4d35f6e2420.camel@redhat.com>
+ <e_efhbm0Vxq0FxO3-QqPkyhGrjzTvBDYmUOsGgmebVSyd0qsXXxYFXwC9sSjRAP06gcpsttHunBLtc0Mmt0cIjEI_0sDXL61lnxHhmuaxWs=@protonmail.com>
+ <l7ImnFzOgVkMzGhZoxCBcI1dAbMnO2NlsstuK-4sh3CyOpWhWAC1RqFIr4CW82iTy3FZe2r1k4EFFtecv5PClmy_mvh10vI9W_W5Z5p-jlo=@protonmail.com>
+Message-ID: <8af3946c0809f007bf0669ec82f701ec@posteo.de>
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Am 27.11.2026 14:57 schrieb 70sp:
+> Hi all,
+>=20
+> I have taken a look at the patches and the entire problem much more in
+> depth, and there probably isn't a significantly better variant to do
+> this.
+>=20
+> In the state before the regression, the kernel was assigning smaller
+> page sizes for some cases, so it wasn't ideal as I thought. I also
+> haven't found a better place for the quirk to belong as there are
+> already exemptions for specific platforms in the code (I thought there
+> weren't). This one is probably fine.
+>=20
+> I am sorry to Bart and Laurence who had to handle this. I thought my
+> patch was bad, so I thought the same about Barts, but it looks like
+> it's the correct way to approach it.
+>=20
+> I was told to repost my patch formally by Lu Baolu (
+> https://lore.kernel.org/regressions/d931a389-c143-4a6a-931c-bc7025bcefb9@=
+linux.intel.com/
+> ), probably because it fixes at least my case.
+Hi =C5=A0imon,
 
-siw_rtr_data_ready() releases sk_callback_lock and then calls
-siw_qp_socket_assoc(), which reads cep->sock->sk before it takes the
-write lock. A concurrent disconnect can disassociate the socket and
-clear cep->sock in that gap.
+thanks for the update. I highly appreciate your high standards.
 
-In QEMU (arm64) on mainline as of 2026-11-28 with KASAN, a test server
-accepted an MPA v2 connection that waits for the peer's RTR frame. The
-server calls rdma_disconnect() when it gets the ESTABLISHED event. The
-peer sent an incomplete RTR header. With a test-only one second delay
-added after the callback unlock, this oopsed:
+I see that your patch sets intel_iommu_superpage=3D0 similarly to the=20
+sp_off command line parameter on Haswell desktop&mobile, whose=20
+datasheets (volume 1) all say: "IGD Intel VT-d engine does not support=20
+superpage and BIOS should disable superpage in default Intel VT-d engine=20
+when iGFX is enabled." I just wonder whether one can use superpages in=20
+the default VT-d engine when the iGFX is disabled. If this was the case,=20
+an additional check whether the iGFX is enabled similarly to Bart's=20
+patch (or by checking bit 4 of the DEVEN register, see section 3.1.14 of=20
+volume 2 of the datasheets) would be great.
 
-  Unable to handle kernel paging request at virtual address dfff800000000003
-  KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-  Internal error: Oops: 0000000096000005 [#1]  SMP
-  pc : siw_rtr_data_ready+0x218/0x2c0
-  lr : siw_rtr_data_ready+0x1ec/0x2c0
-  Call trace:
-   siw_rtr_data_ready+0x218/0x2c0 (P)
-   tcp_data_ready+0xd0/0x3f8
-   tcp_data_queue+0x1898/0x506c
-   tcp_rcv_established+0x94c/0x2e80
+> I think we should wait for confirmation from Tobias and if it's
+> positive, we can send out the final patch closing both cases.
+ From what I can tell, the patch is highly likely to fix the issue,=20
+because it automatically sets intel_iommu_superpage=3D0 similarly to the=20
+sp_off command line parameter that I tested, which resolved the problem.=20
+I am afraid I have only limited access to the system at the moment, and=20
+other than my question above, I don't want to delay the process, because=20
+the patch works correctly on your Haswell system as far as I have=20
+understood, and because setting intel_iommu_superpage=3D0 with your patch=
+=20
+is the same for all Haswell systems.
 
-Take the callback's socket write lock and check that the socket still
-belongs to the same CEP and QP before installing the QP callbacks. If
-it doesn't, do nothing.
+Best regards,
+Tobias Laas
 
-That check relies on the socket being disassociated before the QP is
-released. siw_cm_work_handler() closes and puts the QP before it calls
-siw_socket_disassoc(), so move siw_socket_disassoc() first, as
-siw_qp_cm_drop() already does. The worker now restores the socket's
-original callbacks before closing the QP. The ordering problem was
-found by code review; I have not reproduced a fault on that path.
-
-With the patch and the same one-second test-only delay, the incomplete
-RTR header and rdma_disconnect() test ran without a KASAN report.
-Without the delay, a valid RTR frame connected and disconnected the
-same way as on mainline.
-
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix and this changelog were drafted with OpenAI GPT-6 (Codex) and
-Claude Opus 5.5, and both were reviewed by me.
-
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-
-v2: Disassociate the socket before the release worker closes the QP,
-    as asked in v1 and following Sashiko's review of it:
-    https://lore.kernel.org/linux-rdma/20261128140843.59029-1-bugs@stellman-greene.com/
-    The RTR callback hunk is unchanged.
-
-A reproducer is available on request.
-
- drivers/infiniband/sw/siw/siw_cm.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/siw/siw_cm.c
-index ed49818793ddeb..9fa25c287dc1d8 100644
---- a/drivers/infiniband/sw/siw/siw_cm.c
-+++ b/drivers/infiniband/sw/siw/siw_cm.c
-@@ -181,8 +181,15 @@ static void siw_rtr_data_ready(struct sock *sk)
- 		siw_cm_upcall(cep, IW_CM_EVENT_ESTABLISHED, 0);
- out:
- 	read_unlock(&sk->sk_callback_lock);
--	if (qp)
--		siw_qp_socket_assoc(cep, qp);
-+	if (qp) {
-+		write_lock_bh(&sk->sk_callback_lock);
-+		if (sk_to_cep(sk) == cep && cep->qp == qp) {
-+			qp->attrs.sk = cep->sock;
-+			sk->sk_data_ready = siw_qp_llp_data_ready;
-+			sk->sk_write_space = siw_qp_llp_write_space;
-+		}
-+		write_unlock_bh(&sk->sk_callback_lock);
-+	}
- }
- 
- static void siw_sk_assign_rtr_upcalls(struct siw_cep *cep)
-@@ -1214,6 +1221,9 @@ static void siw_cm_work_handler(struct work_struct *w)
- 
- 		cep->state = SIW_EPSTATE_CLOSED;
- 
-+		if (s)
-+			siw_socket_disassoc(s);
-+
- 		if (cep->qp) {
- 			struct siw_qp *qp = cep->qp;
- 			/*
-@@ -1230,10 +1240,8 @@ static void siw_cm_work_handler(struct work_struct *w)
- 			cep->qp = NULL;
- 			siw_qp_put(qp);
- 		}
--		if (s) {
--			siw_socket_disassoc(s);
-+		if (s)
- 			sock_release(s);
--		}
- 		if (cep->cm_id) {
- 			siw_free_cm_id(cep);
- 			siw_cep_put(cep);
--- 
-2.53.0
-
+> Thank you for listening to me.
+>=20
+> Best regards,
+> =C5=A0imon Posp=C3=ADchal
