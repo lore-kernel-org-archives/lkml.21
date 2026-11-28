@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795890172;
-	b=ruSuP2a7nSRBafXqA1ffMU/C+y7ikNLe8PA4H7aIT3UnRv6BG8BtCR3/3eAgzYRM8j/N
-	 qfCyXoMw0P2qHs89CZPos5dv1MbCO0pdTfJzSoAcHoctZ+b1qRmZKHXOOwy9sxSMUBB9C
-	 IP2GrUg7L1lYecYVY7aybIiGEzVAwugBoe04M31Smlz9J/xAibpmTzb+MIeMcAsC8+uqO
-	 k7OqKpgkYrY1Y5kX2uGAb5tdZzaA8Iu3cqTh/FYoMl1yBLYkhLxixJfKnChoSp992eJQ9
-	 cYPbGQAFpaLGZWoIH6Rn7WhRXYrOxk69dohXPWNBiLCw5jV55YWLUa3kNgKfVKZVr6Q==
+	t=1795890228;
+	b=Gho8np3eyjjMy81dA0y/dcJp9oW0XTdLZfm81+hhoTRpM6O7y/adq1ZCKs0dpWD4Hbox
+	 dkqD0Wvk9ZjycT5WuYgTCfEICcdjYBBAuP16DjqK+NbKu4tFhCGvZSNQqFSXYspSAA2Bq
+	 O+BtGvRe3vlDcdtWuDui1wYh8kn8A2a0ylHAifZ3j5mPXN1DU/XKqFZTUceMKGMuOl1BY
+	 1CxStCGuprQa56TVqlWVSu34mzH3E3YsUH/o1nN00b9whZQtJ/cL2mUJjQvhAAtbNcOzC
+	 EuDjPxaUTJVjB35NoldIveLHpCDyJsDwJdY9f4SnBEaLJxIXPNRN69bjhPxZkuzPp5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795890172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890228;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=GewxSseQFxX2ua2oMn+xv7RIH0WTAoO3BcD1a5gffko=;
-	b=InjUxgOOOeqEBrWNntwr7RlFi90+7w6r90FjIlPOuykeYsK4N3UGBVHonsp4AdtNOldh
-	 Xn+vRM9BUgyHbl2VIE74r7aUDZXNhpItVNrCqkJTX1xp8yqeJBbYt1VRn8Q3Oe/dOn03n
-	 PkOTx4OJUpAnnWQYhNnRLnCPYerwrPQQVPEazRsK54oYDfor4cvziBXJ0p4idrj0bXag/
-	 ad7OBL+4VbN30yiK15Vwv6SkZF3JacDTZ4I+pINB90ZElAPZanNJMe0VBBA4Y1/JQwSZk
-	 19GW//jcaaeOKYnpkGOOEWClZq5Y9mqk02cyGyFMx2k1zxiao9QwL69Lc2lucTEDhAw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JQ8uRDUWF+NQ4T0bTDuUTJs9j6sya5WeJf5kOO78yyY=;
+	b=qZFKiXVCGtPEoiCgJH7Y/4LXlsyPFwOMdcLqHUnGjbPExLlYn2rN69MCNjMWhJgOaZG+
+	 setqH0/UYLWwuy7JU0kNx3/J5y/qxcv0cihajWImZ+r39UuNebVVnVgHRbzBrEbR8zNvS
+	 C3070T50Vi8Bmax8gxWTmlYoZJMQV1HMsNEt0biS+P8S3Ndl0bT5w0jBkpME38Ny4+AIU
+	 Dv+mQjTomPrfs5VvHXJW+WjonyitK5PhY6AtvLRVKjZ5EHaZL8pIoclc+VOdNLsULfoiP
+	 U74hvtE8ceHfXKEOhaR4sbvCwaCWPbMwpjwiEgn7rO+8GVA8+wH3G06SalybmnGR7Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=p6JJu+kj;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPKuNePI;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1071606A324
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:22:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1071606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2013B606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:23:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2013B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=p6JJu+kj
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-675617e81f9so10395709d50.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:22:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CPKuNePI
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386ab9ab619so13031577eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:23:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795890171; x=1796494971; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GewxSseQFxX2ua2oMn+xv7RIH0WTAoO3BcD1a5gffko=;
-        b=p6JJu+kjasLp7oK173u5ZC9ejwvcE9EM9ciUiHzj8r1GRBOwEND7xOXdmkiXc38sgA
-         9vCXyLbyNSdWfH8xGbAWhqStfu436IRCw2tDasGnObWtTy5WUYtPBJ9ebSQtqNyG4Kzn
-         0wmQzZhMdmxEBAowAWj3LBnUBi52aIFvI22ts=
+        d=gmail.com; s=20260707; t=1795890227; x=1796495027; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JQ8uRDUWF+NQ4T0bTDuUTJs9j6sya5WeJf5kOO78yyY=;
+        b=CPKuNePIxfu0Gdzs+QycIJg/y9F64AW/FMTLyXCIM73OdYDJH4NRleQbgaW2tDoVz0
+         yy4mouM8e9w08eLEwT46IeoRMlo4hjwZpEsFBScuPcJKAmLLwVsgckDsC3jT3XV//kja
+         0u8dHFB1tUxyxVBO+oPSkdANRfx7M1PwktcY2/gJ0exBomoXo/mUBQcnw3ohfMB9gf/b
+         ztkG32jcs2F+rbam0sxIuHTe0xUt1NKw9+PWc7RjerwUzrBrQ5slxyE2Flvxqjd627XB
+         fUt9eWvAVXVQXUeMRPHdrIX0gwKQs+yEFheX80cSLxyvdOG6svvGmFa9O+CNbJO3FNPo
+         C+NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890171; x=1796494971;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GewxSseQFxX2ua2oMn+xv7RIH0WTAoO3BcD1a5gffko=;
-        b=Kjj2rMfe9pqC9RuDYp9ew4BfmcJkQKJMyZyIII1CVgNK1H4Uq0Js92E+fPz6a4gNXl
-         LRyOaXWyfXEbeoKrbEKmejrV2depHvX6BsHnpK+EVi8omsUJmyiSpKRDIH+EgXdSBe/g
-         lnAjQRb4ZC05LjNKndYBNKKoVZSV4PjNBZn1GafORePgT8l+8aUTbqgenNuGJK6wj65h
-         RzrBzvcRavhZcbCCmE8cpT89xlDybY+0Z5fStBL54dwYysQmGjYqv+0H/AXgm4nrZtgN
-         sLa7zztfxsid6lVvE8K3z6BxCUiXthcBJ2lgOZbpPeXiVVcnSdR9EhtxGT0WkVdHn1dQ
-         PdWA==
-X-Forwarded-Encrypted: i=1; AL+hErHGJkPj3dd6Xrv97mkb4Dh6R6/zhH5yK8drnKsozV3M5t0k1WD5FBtlzTcv06ZVLopjnu08s8KMWtZrn1I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9T+5gs4QLqW5WCTbBANbrdjBxJ8YNSvxbAqcQ0294eJ+H708D4
-	iUVtWkikEtEjjqM1631oYoM1j4c//WM68I+ZCOFYNFhzqtNEZuCA5c14OpxvEAiNfkY=
-X-Gm-Gg: AZFdTZdRs5FxmGQD1qoHr1a78yXLUe+cpwCszHXVHi8GBvZ513sfNATKxdwETYR05Ec
-	3qKrKhByUMLN6ttPJmFMHYZzzrpspX9Tf+GvJ4Ifs17H81abzsXzHqJ71CWTo3xwHDZHchXlpLv
-	Jo3n5ddjfwKBswVMwqdBIwbTz79X4aYllZUQWC4Pj52CsWHz5UbKq1vKjboE8oYZqqpdbnxefy5
-	EWPxIkmUTIuMKJxl3BZoqFFzzdIDFBYNoSh4jwaz23p3aHl3DKZmP3APUbyk3KvW1XgwDyYu2p6
-	tGijI4p5K8E5U2Ol6zhNNTaa4rRPmjFN9OJT9qyVz3QmVZrgd6Hqul6M1Dn5pUJVO0/dGiYkOFj
-	F6ShjhFO6X8C5Ygixfqrd4iVR0isEPbysjeKhyc9RFIC6G8U6RbgBDQpvGxfs5uZAJ83yAXO2Wl
-	69wxm4lLhdJCDe+8RjiSd8208IY7UIWTLTijtGJoueqv6iw3Gfd1Wco1udH1oOyrGZYuDH9F6Yj
-	wiGCQcoZTXt7mgnbLLcxY3mgYo2VqfeSgB7j15LpZ6PnAPh0VL3K5dd8YO0u1CHmoBQnkWijPQb
-	ws2x6W6bu9BCmPxkptW0bgOFJsd6MeSfIV7p7JFvGMl/dOaC8rrYtfAivkG71W5S5EK6vQX1rxy
-	f0K/jShdt19JIogyrJ6/iLj24JL+/7Giq4OOo7N1RTb5iD9uO4tBzgw1zK3AAgLAEJ0xXIprEF8
-	obwzYzb/a6gQT1NDVPQbhvpBNv4Lh+6jtIBDUJBccQgsvVyOTOCEv/Vz1ShmI4Bulyt7dlh8FLn
-	+518CPxU71kqukADTSq4HM=
-X-Received: by 2002:a05:690e:d5b:b0:67d:be3c:959b with SMTP id 956f58d0204a3-67df44405b4mr9993593d50.70.1795890170939;
-        Sat, 28 Nov 2026 10:22:50 -0800 (PST)
-Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33a1cddsm13017612d50.18.2026.11.28.10.22.49
+        d=1e100.net; s=20260707; t=1795890227; x=1796495027;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JQ8uRDUWF+NQ4T0bTDuUTJs9j6sya5WeJf5kOO78yyY=;
+        b=OZtVFPUdyxS8G42igqKGW9TcwhJtFbwihKZiT5X6qKoMEEHeXv0C8WXmV8dRNH603O
+         2BlHaxlu1UQyutdeUaEqo1sAulxf3w2dbXuZD/pDyxdQgVCScRmMy+ooSjog5Vqmlzkq
+         53LLYMSph5oXSSwRYU6U6bCHdnS/RqR0xnmcaLxkPcGyOOwit9CQ40OA2aUssUp2lp+N
+         Jn1PErxYpTcF49hiad5rWgiUz+J02bw4CeEIexq+sKCpHEBVXgytM3iEFaIv1Xwj2GiE
+         ndvZeDC+m6GEDbucGDwKZb+C+Gb/bqpg1DQpBKu4LyOuReyS+XSd3VFni1Rs6J2mW1Ef
+         7RRA==
+X-Forwarded-Encrypted: i=1; AL+hErFkM5ymScMletuT4vttL7C2koMFkabbpQxbpx+ud45JztiEr6HhWnW97xDN9c2nhmLFyzYu2qRsTI/xV8A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+B56eJbcXoVio++0PMSxW84uita930GppFh7pLhFyqy6MTgQUI
+	agg4eT4FvKbCPd3i6lltnDh6X1LEomOdFhvlyeONibgSOw6c39R7NwOL
+X-Gm-Gg: AZFdTZf0AntSt29Waa+0gWaK4TxyidztlyXn3BiLDAiObJFavLwTxYWLs3Vt9R/3JEw
+	CY4jqFQXmxVC2Y7QpSDlZwIFL60vOK4bCeKQLfhrwtO6SLhxjY+xMC/or2OIsv0xrt/i4K8AQst
+	6MvmI1m3pzIiAn9GGGo7Yt5mt5IEi2TsfQvbpWpR1mCze8A450+pNBNfmPo0+9jX+1Bd3ASRDZW
+	LGeCw2qvAXtORE3np0NKC+nV2zn+ONNIdYPASaSUAyzxOTD+5CpSaTkofLTiXrz4jNvhterqHWD
+	H5oKuIFGlBGKULx3HVB2DedH1DD3IBD1iCFzJER0bUhZVBHDIBbP3R17USVLPu92hWwWT7JdDdk
+	n1KzpitOS+MffeHT7CIw1wTpcq/yrs6+VauyZR0wQrYUurDEMjqze/JPM0GDLy4+e8y2eVax21+
+	4ZPz/0vFICPpdqC6hBVnr00dE4nFv2JwGE6vDn9zGG+3poOTNuaGIhMr6qYHZyCBSGgSYuiRBOh
+	Yt81O5zIuYKMPqrLtgxeNI0PcgEZEO71JW8DEXwmsk/nNeYc3fVSzBjEg4NN2JaO/+DAraV/3Gv
+	TZWn452dRrEMGJozeR4mz0W05gtY0NH+Xfx4kbym1TfcudDbiMPP
+X-Received: by 2002:a05:7300:de44:b0:375:c5e1:931d with SMTP id 5a478bee46e88-3857073ebabmr27949898eec.25.1795890227118;
+        Sat, 28 Nov 2026 10:23:47 -0800 (PST)
+Received: from sumeet-VirtualBox ([58.84.62.188])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm76505422eec.20.2026.11.28.10.23.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:22:49 -0800 (PST)
-Date: Sat, 28 Nov 2026 10:22:48 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>,
-	Dmitry Vyukov <dvyukov@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	kasan-dev@googlegroups.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH] kfence: Allow selecting static keys mode at boot
-In-Reply-To: <CANpmjNNwaeFmVxfPsvdVSc33_DoF_Gcz9DpjGWf6PLD_GZwAyw@mail.gmail.com>
-References: <auA7FdubFEDVPB7v@chrisdown.name>
-	<CANpmjNMunLgXHRqXgW3LnniCX50CLbLYsE3DpY7h=cuvu2vSkA@mail.gmail.com>
-	<20261114150201.d428c3847d573be1@chrisdown.name>
-	<CANpmjNNwaeFmVxfPsvdVSc33_DoF_Gcz9DpjGWf6PLD_GZwAyw@mail.gmail.com>
-Message-ID: <awsb-F0cUJ5fIP2V@chrisdown.name>
+        Sat, 28 Nov 2026 10:23:46 -0800 (PST)
+From: Sumeet Pawnikar <sumeet4linux@gmail.com>
+To: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	linux-pm@vger.kernel.org
+Cc: srinivas.pandruvada@linux.intel.com,
+	amit.kucheria@linaro.org,
+	linux-kernel@vger.kernel.org,
+	sumeet4linux@gmail.com
+Subject: [PATCH] powercap: idle_inject: Fix overflow in duration calculations
+Date: Sat, 28 Nov 2026 23:53:23 +0530
+Message-ID: <20261128182323.7294-1-sumeet4linux@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,32 +98,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Marco,
+The idle injection API accepts run and idle durations independently
+as unsigned int microseconds. Their sum can exceed UINT_MAX. For
+example, a run duration of 1 and an idle duration of UINT_MAX wrap
+the sum to zero, causing idle_inject_set_duration() to discard both
+values. Other sums wrap to a short period, so the timer can wake the
+threads much sooner than the requested interval.
 
-Marco Elver writes:
->While eventual deletion would be my preference, what you say here
->doesn't make sense. "One kernel across the fleet" does not necessitate
->deleting this Kconfig option from the upstream kernel. You control
->your .config, and the Kconfig option is default-off nor is anyone
->forced to enable it.
+Test the durations individually for zero and use u64 for the sum before
+converting it to a timer interval. The full sum of two unsigned int
+microsecond values fits in ktime_t after conversion to nanoseconds.
 
-Sorry, I think I wasn't clear, I wasn't suggesting that we delete it
-upstream :-) My point was that we want one kernel across the fleet, and
-turning the option off in our own config gets us there.
+The multiplication used to pass idle duration and latency to
+play_idle_precise() also overflows on 32-bit systems because it is
+performed before conversion to u64. Widen both operands first.
 
->An intermediate step would be to e.g. not make
->CONFIG_KFENCE_STATIC_KEYS selectable on certain architectures where we
->are sure it causes more problems (global IPIs on systems with 100s of
->CPUs) than performance improvements. We could do that for x86, and I'd
->Ack that right away.
+Built bzImage with i386_defconfig and x86_64_defconfig, idle injection
+enabled, GCC 8.5.0 and W=1. Both kernels passed guest runtime checks in
+QEMU/TCG for zero checks, normal and maximum periods, periodic callbacks,
+stop/restart, and overflow during timer rearming. Kprobes verified the
+actual duration and latency arguments passed to play_idle_precise() on
+both architectures. An unpatched i386 guest failed the four overflow
+checks while passing the normal behavior checks. The tests inspected
+long timer periods without waiting for them to expire; hardware power
+and thermal behavior were not tested.
 
-Sounds good to me. I'll send a v2 which does that for x86 and leaves the
-other architectures alone.
+Backport notes: On trees using ns_to_ktime(), retain that helper and
+widen the sum before multiplication in idle_inject_start(). Changing
+the callback accumulator to u64 also widens its multiplication. On
+trees without c7cd6f04c0df, keep the existing requirement that both
+durations be nonzero and omit the two guard changes. Neither that
+100% idle support change nor the us_to_ktime() cleanup is a backport
+prerequisite.
 
-Thanks!
+Fixes: cd4c0763064f ("powercap: idle_inject: Use higher resolution for idle injection")
+Fixes: c7cd6f04c0df ("powercap: idle_inject: Support 100% idle injection")
+Fixes: 333cff6c963f ("powercap/drivers/idle_inject: Specify idle state max latency")
 
-Chris
+Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+---
+ drivers/powercap/idle_inject.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/powercap/idle_inject.c b/drivers/powercap/idle_inject.c
+index a25eb2018acd..b6a52f7a294a 100644
+--- a/drivers/powercap/idle_inject.c
++++ b/drivers/powercap/idle_inject.c
+@@ -123,7 +123,7 @@ static void idle_inject_wakeup(struct idle_inject_device *ii_dev)
+  */
+ static enum hrtimer_restart idle_inject_timer_fn(struct hrtimer *timer)
+ {
+-	unsigned int duration_us;
++	u64 duration_us;
+ 	struct idle_inject_device *ii_dev =
+ 		container_of(timer, struct idle_inject_device, timer);
+ 
+@@ -158,8 +158,8 @@ static void idle_inject_fn(unsigned int cpu)
+ 	 */
+ 	iit->should_run = 0;
+ 
+-	play_idle_precise(READ_ONCE(ii_dev->idle_duration_us) * NSEC_PER_USEC,
+-			  READ_ONCE(ii_dev->latency_us) * NSEC_PER_USEC);
++	play_idle_precise((u64)READ_ONCE(ii_dev->idle_duration_us) * NSEC_PER_USEC,
++			  (u64)READ_ONCE(ii_dev->latency_us) * NSEC_PER_USEC);
+ }
+ 
+ /**
+@@ -172,7 +172,7 @@ void idle_inject_set_duration(struct idle_inject_device *ii_dev,
+ 			      unsigned int run_duration_us,
+ 			      unsigned int idle_duration_us)
+ {
+-	if (run_duration_us + idle_duration_us) {
++	if (run_duration_us || idle_duration_us) {
+ 		WRITE_ONCE(ii_dev->run_duration_us, run_duration_us);
+ 		WRITE_ONCE(ii_dev->idle_duration_us, idle_duration_us);
+ 	}
+@@ -223,7 +223,7 @@ int idle_inject_start(struct idle_inject_device *ii_dev)
+ 	unsigned int idle_duration_us = READ_ONCE(ii_dev->idle_duration_us);
+ 	unsigned int run_duration_us = READ_ONCE(ii_dev->run_duration_us);
+ 
+-	if (!(idle_duration_us + run_duration_us))
++	if (!idle_duration_us && !run_duration_us)
+ 		return -EINVAL;
+ 
+ 	pr_debug("Starting injecting idle cycles on CPUs '%*pbl'\n",
+@@ -232,7 +232,7 @@ int idle_inject_start(struct idle_inject_device *ii_dev)
+ 	idle_inject_wakeup(ii_dev);
+ 
+ 	hrtimer_start(&ii_dev->timer,
+-		      us_to_ktime(idle_duration_us + run_duration_us),
++		      us_to_ktime((u64)idle_duration_us + run_duration_us),
+ 		      HRTIMER_MODE_REL);
+ 
+ 	return 0;
+-- 
+2.53.0
+
