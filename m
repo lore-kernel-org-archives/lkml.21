@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795890471;
-	b=uqiQ1tyMT27SH6OI/3VO13PtMVU2xlz7Fg5bZo4DPVCHTjxOA40CadFoUvak0yrnNudT
-	 fbB907sN3/F0ezU9YjggQJSlcEY+Ozgu6eXVqyWkCpfWQrOMG/lzvclvQVBJn9XhtnDfE
-	 Agrn6mRLcefkYAV1xt7fuP9MOLxWFd9eUS5EIfq3LZmtMSGLK7mqaBcNrFMtjJLc4MzvM
-	 zksbpTgHGvRdSGejkaYl6S7Cgk2RDXDvxxAkJiX3JX+GCXWPGlyCb5hYCEsYb6JpZBRk0
-	 qYolDz1s4kT5jOrffG+RQcUlnmc6PMjiHG+D68FLFWCHQzHj8y/j7N8kgQJtZBGF2sw==
+	t=1795890473;
+	b=4ZNAU5KsVx7IlkunJFX7eHnza7szzprK3kxbtv1whtM6DygaB1Oc05Zwy0ZVMHKDtsc6
+	 41y75NpA86ps3fSMTOyZ3rZA25ODdWHw8Qn/b/f95eeWT3vFm7MwCGs9CfFijxkEfcsRX
+	 Hi9QDWyOFA/OlOGZz04/JGY6TqQvIq3UkwoWpCFAKs2gotG2JNNo3jd7TbmWo5cQXYMm4
+	 B1PM686Fym3X619U0PMw/tttmD2vW51iohjGtAs78PA0w9OQwumDyqRNOpjK/TobZeJhu
+	 EbOYvRk8dS9LVgpju9b+KN6vHYcne94kKi0xHIx44WVWMzUCyW0CQ08OLe7wi7VBwEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795890471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=B1BpSfpKomnAWXnneMgOIOUIIupPUlkHnrdwJoMfDG8=;
-	b=bMzC8cyCceS8RFvMOXiYzX07HC0OtovUbt0Qt3YHTTEnInDGTOuJqlaYv7RA8LxRC0Hz
-	 gE6/DrGn1Acfj0w/hrKAqgiNz6+zDrHLYhhYxX8yp05lX0ruuWvknHvJhHZTyMRxyR7Gj
-	 0czuyKfPar5jHQij9ZW8Hrqxk3c8mJ0KLa9a9lE7t9bh3ddd1rWw3p8MJcsC+R5S8N+JB
-	 ct2tbEGA0wXp+GffCmNfwdTey0jxsMFxX7C1V1L/EMa+qXSkQfG9Bozdzi1L0infAZsrk
-	 GGVcsbbCeY51VnfvAgPo72ttZXvmBh1apV13SVxJuDXMp7ssBXckfZ0c77jAHvTdBQg==
+	bh=pbqkVKTwkANdfpPS7SBzcnIpwG/tGr47yiVJ82mmtAc=;
+	b=OLrO80nEuywhaIdbDvZU8nK39SzkQwQAJcyIobQ23hTgfLatbcDmxYUNGvZWYwQai1ci
+	 e1PA+E2QTbtUcmmKwj3vHxnhNewQ8Eswf66Drl9TCtCo+jJZ38XX2zXbBTLIA0iy1hPrq
+	 mPCjZq2/AG7m5h75+dSv2DxqS9Q+i8k8wsbMmuH/CuZ/oxhX3FPqKRsjMrvv9JnDA2BYM
+	 xiCHFRT20hSVt0DhH4LQl5FLnkqaXpaTQos2GI/sEOBxNv1T0KDME8CUZBY4vU7GmOaYV
+	 93S/XqtLh+PwHpI3hqvKnMKb5uOWigvzrV5A2Xqlu17RkYq0WIRNIo7yYx44EhVcnlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RQVbPRDs;
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=TeGaDgbI;
+	arc=none smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F2E606A695
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:27:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F2E606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9C960A260E
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:27:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C9C960A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RQVbPRDs
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b335eeb340so78820647b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:27:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=TeGaDgbI
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db3a48dc6so10868662d50.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 10:27:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795890470; x=1796495270; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1795890472; x=1796495272; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=B1BpSfpKomnAWXnneMgOIOUIIupPUlkHnrdwJoMfDG8=;
-        b=RQVbPRDsBt0MSWCiSmKeBaFExm1TPL1sC/9S6zPlFS/KqacMPzrZNim/E+PyvO76KE
-         J3xmiR5DCOf5hfA799R2rg9So/b/GIS1Gtpw6Pe+IWI/1MiGuCtatpCD4SLSS4k7dp/r
-         tUQLXMBwTKhYyfMupnqcB3KXm8kozmVeRUb8Q=
+        bh=pbqkVKTwkANdfpPS7SBzcnIpwG/tGr47yiVJ82mmtAc=;
+        b=TeGaDgbIl+eEro+LhxWC9OR8ut7KfVHjN5krM1mC3+fbw0dbR3K0tsJTR2m52FCL7i
+         i9ORhp+4d1s5Mw0MBnfzQZFustPncbrhFM7kCWTR/xAxrNluYJpAfGyNyvNbd8FwaqkD
+         qHzBJEKgWExHOd+whDXqg/uODblKsc3Z3c2Fk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795890470; x=1796495270;
+        d=1e100.net; s=20260707; t=1795890472; x=1796495272;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B1BpSfpKomnAWXnneMgOIOUIIupPUlkHnrdwJoMfDG8=;
-        b=Nf+knlK8k8f1Hm3dQZ21NCWuPqxziLbHOVtfyC+puxBsxYeC2xd7zYd4TFGa8Bl7Ur
-         xV0xGU2RbSFlbZShfMKPqrmts7zRRQCKo/YBM6CXqL5L2/kqIiY3+fF7pHRGVEWFDszp
-         OIaX4KMKr8dyor1sqLOkDBRSFmn8NF/3h8t/TLdqgViskc4dJ+jd9zUiLtvK60+SGZxM
-         LjvSsANF4ZommBnyqdaBNqb5jzYcvqwULSwBeX5GAp3pElJ4mqlvk9STfk9Dn5F0Qcbp
-         paebn0U8bhKHUGIVxdVsCdnXFbXpVbgB07fjE+at78No0NoohvrwM+2PUA0xEui4SBe9
-         eWug==
-X-Forwarded-Encrypted: i=1; AL+hErGZlfd+FGLv9dE89tqmp8QZzrwUNzmbK0VFuk/pTabYmwzt6/9+5wVrrzkhXpHwXHt+4GlsPbvvNMg9mGo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KCtsBi93Hj0harAzoOWEmBDen65Ffd1FvOdNFa5KSI8/kj9B1
-	E8w+biqNVs+sMEkukLvKWFPlSySO5Tq3e1VmXNotSfm7TdDmTvs1kUk1FxRvabpapHo=
-X-Gm-Gg: AZFdTZeEsOn0RkbOoSF7pZ5viHPT23J+qTYn0X9AqNOxVdn0mO/+09KeQmCieBlhuUi
-	oKWAZY07B+T2kjuDbS73sgBrug5HTAVMpbdCDaKEwQg8H+FYTC+ft37Of2aqcgb6Lk4y6tlRLDi
-	RwTbd4BDLoiknfd91Ua2ZbraemiqME0FnnwUKCSR/CWAYe1vZ+/MKMHbL4wSa8YK+gBvfVRzei/
-	yLl3DFwj8/loQuKk1b43ORzxq4vMPBW+NlvHcjv5iTZ5IvB8hFeX5jGj+qqQtOviXB5IqRZYaKq
-	wImiJCmvnRenxzwLxpEOdJeMvNL4wZ60cZvAXpgvF25EVYle6UBdwwpymARn8e9tvk2OwiiaI06
-	4nyJn2ETUtmKc3DmfA0+8443nKHWQDKWN5N+5JMGDLKDPcOdb5gXdiDupWT6rLFSH5G8D/6YF3P
-	s3QnA/wHmWL7dTt0fgkslyibqXH9ioBMIB9Cu9FO8qFjaK2YKQRRreSb5MEyq2tpNmnwvZSUIjV
-	wLK4aFyVYS6TOf5qHMPMVK5I7+qk2gXDhy8VKC3o7ZxpeXJej12bJsXsVDAAqTs7hc2MFmVh30C
-	MrT9V1zFfrRXcB3CsNgPSKxPHpq0m9W89eAaX3seJx/1lhJQJNbDTpGJHweh9+QN058vG/UKeUj
-	JWAccBy7fIildWZZvilDksBzwQb/b5vG3B8++P7g4gsOZeEuOobxf6HKVVSXqosT6BzP+ivBKew
-	dWNMTwPCedryPLcWzOTWxIP/W1d+IKINnPUfKjRWGKJyoJeDjlZBDZq4sebkbZFZ2P8KDgCXAcs
-	4Sie3mEKGf5qRroa07ZH6w=
-X-Received: by 2002:a05:690c:b99:b0:8b4:e258:454 with SMTP id 00721157ae682-8b520436ec5mr91808717b3.38.1795890470399;
-        Sat, 28 Nov 2026 10:27:50 -0800 (PST)
+        bh=pbqkVKTwkANdfpPS7SBzcnIpwG/tGr47yiVJ82mmtAc=;
+        b=MpIn/y5/rCB6MdNvh94D+JNOz9G3jrC7G72nCJAXClbyDcVyw5yJOsDJ+vrCuJ9NFv
+         /c5t8PVAgsQiJf/c+ECa/Ya5xsf39A5qph7DjSeDmrqRRloyd6cVMW4S8Xi6n/ok9TvQ
+         mv/AV2+0dGgTw9orIEf1SyGv0mmQzQbecM6sYsiT1QUAc35UJ/LJ+2WM/IGeUsX+5Od9
+         km6Lf52n/nF/hUbrVUtnQjqu8YSPiqmZRQuJT8w2bTYNZw2SQCot6BMaTmcPaNzRfuui
+         i4wpC8JM8MylH6nUssTSwTbgDVHp2aLUdJDKYoOTobSi+v8v+H6g5L5goJwdYEH/j1/c
+         CPbw==
+X-Forwarded-Encrypted: i=1; AL+hErG9/2SpUwVjho8UpHz6cpdofXprjEO/XPXZjPsnzo+Prq8VWspJ3tGUmPmcCmJf7NZEjM1498DAOCpNy2w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0hBMrwX4G0M0R739SDBXzUHp6UDn6Aiaqmv0siPTm02dalgYK
+	r9TircWZL9NTNqZwP2cOvJ0xCogyYsloujWHFk+9bIQTjh8QZsribqiYKPEYhopOM/M=
+X-Gm-Gg: AZFdTZfxosiZwxT8KReJ93ezTs8d3kf0Oy3iQvmo8FXUkGBAJrmRff0FSMimiwN8LZN
+	MXNIg8q3ye7uphBnopdzDVBpffaiYs3hRHrAWf3Z8Is6IDov9O3k4KUNWgzRSltNoMkeiXny0Ie
+	TRB+ozw0nCdHDnTc2tYGIc8ZyMFwNN8RaHUJ/Km1P0oqhxrfZDyupUuvSYNzm3rOacbAl/1zLl5
+	ow5A56C9A8qir7uYL1jy/WcChtjbRhZ6+P1yZAKZi7EXTg9YQHQSk2zMCFAT7LYzj2L2M0p8idw
+	q/3TFeVX7rYGr479siMfmUZLNZ41YyZAdyQOpJq/wiC0y9gKeVhjJkCvNuN62mBC6fXrA/eiAVL
+	BapzBrHgetu22kvzVQgE6MjleD5BwyZzQI5htwZY0KdejRrVn4a5i1dSFtbTqdqcpfWmnMAIYvJ
+	nBUxcYC+EGykTREKrLwqAFXl1FvyhV8xBkPQFaxU9fEOP0XR9ekF12kFTn3gs7fl8GwK14jWu15
+	CCNei9O6KJupjGe3xU6cczQTV4Y/q5rRneWSUkEbgTJ4JQbHqzqQtee3umZDYhNJ4SY0r+ryeRR
+	aXjBluooqIJztGfOODR5gyZZFdU9HHi9xs+Z39wxjcjK5Z+EXGJQpQFNOVhS66Ao06rejqI691s
+	/W/2UWnREim7muTFHbBBqq2eOV9oBgaFiDgOwU0RjKq0nQhHOG8HGJXRwM39OjLZAHeNON3qoi+
+	1Wm95ms2erdrfkZnVXYEicKptjzEf3/cTfjsOlnRJJaeyBBucdWkAyC8bzM2HMzrUhf3WnBK7Ft
+	Ao7SucoeSgkfDxSvwiTouI=
+X-Received: by 2002:a05:690e:12c9:b0:67c:41a:bf5b with SMTP id 956f58d0204a3-67df42b592fmr12948184d50.9.1795890472059;
+        Sat, 28 Nov 2026 10:27:52 -0800 (PST)
 Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52028d628sm106305077b3.8.2026.11.28.10.27.47
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67e6aeb61d7sm2519613d50.3.2026.11.28.10.27.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 10:27:48 -0800 (PST)
-Date: Sat, 28 Nov 2026 10:27:47 -0800
+        Sat, 28 Nov 2026 10:27:50 -0800 (PST)
+Date: Sat, 28 Nov 2026 10:27:49 -0800
 From: Chris Down <chris@chrisdown.name>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>,
-	Breno Leitao <leitao@debian.org>, Alexander Graf <graf@amazon.com>,
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
 	Baoquan He <baoquan.he@linux.dev>, Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
 	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH 1/9] kho: Reclaim the metadata page left reserved after
-	kexec
-In-Reply-To: <DMZ9V6MU9XNZ.3J23SCKTSDHB@soleen.com>
+Subject: Re: [PATCH 2/9] kho: Make bootmem reservations visible to fleet
+	monitoring
+In-Reply-To: <avoD9gIBLvMW4vPp@kernel.org>
 References: <cover.1794383544.git.chris@chrisdown.name>
-	<63ca64c004b296a998a3e531f8c0c4964916b70c.1794383544.git.chris@chrisdown.name>
-	<DMZ9V6MU9XNZ.3J23SCKTSDHB@soleen.com>
-Message-ID: <awsdI3VTudcIbihH@chrisdown.name>
+	<c41c639fc5f453d60a265ba42a233f2ea5b48319.1794383544.git.chris@chrisdown.name>
+	<179443886218.2329176.10742245280418377061.b4-review@b4>
+	<20261113003059.056dd036a6546756@chrisdown.name>
+	<avoD9gIBLvMW4vPp@kernel.org>
+Message-ID: <awsdJYYDgmMa0uH9@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,14 +110,38 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi Pasha,
+Hi Mike,
 
-Pasha Tatashin writes:
->This re-ordering can be removed, now that we applied:
->https://lore.kernel.org/all/179508700586.361583.12491114908870226409.b4-ty@b4/
+Mike Rapoport writes:
+>> I can send patches for those separately if you agree that bootmem should be
+>> counted in both.
+>
+>Yes, please :)
 
-Oh thanks! That's great, I've removed the re-ordering then.
+Will do.
 
-Best,
+>We'll need sysfs at some point to lift the requirement for debugfs mount.
+>And I think it can live in /sys/kernel/kho and there we can have incoming
+>and outgoing and the implementation can be in kernel/liveupdate/kho-sysfs.[ch]
+
+That sounds good to me, and that way kexec_core.c doesn't need to know
+about KHO's files at all. In v2 I'll move state, preserved_size and
+restored_size from 6/9 and 7/9 to /sys/kernel/kho/incoming/.
+
+Nothing in this series reports on the outgoing side, so I'll only add
+incoming/ for now. The bootmem size stays out of sysfs, as Pasha asked.
+
+>BTW, kexec_handover_debugfs.c was initially given the "full" name because
+>it lived along kexec_* in kernel. These days I believe we can make it
+>kho-debugfs.c
+
+Pratyush's housekeeping series [1] renames it to kho_debugfs.c, so I'll
+call the new file kho_sysfs.c to match.
+
+>I promise to look at the rest of the series Really Soon :)
+
+Thanks!
 
 Chris
+
+[1] https://lore.kernel.org/r/20261127122536.3708770-3-pratyush@kernel.org
