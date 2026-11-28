@@ -1,140 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795899682;
-	b=HW2CWhOpchMHTzDUz+0Zl6V57xIRBSuYeN75hVF3Kq8Ccyi18HIxsVUQGWqnSPwF5J5Y
-	 R7BkograZzS1eVLBO2aTgYmnImn2sDtn9gOEVJ47o6PYIqazTRPArp8+rH5UiY5/9lw4V
-	 3ok0T6dyTKkWd+lBqLyr8FzaSGnQiiQ5uNTAQ1Gen4GB5XAkmpsHNujpO+E4wguFJ2oRC
-	 fU8La0SgKyWEGLkVT2sCFOTCfyd0rbHDGF4+KMTyUdc4jGgJiaaBnQE0ubfD3DF5FWr7G
-	 bfMl7yrBHGiiOuBKFbkXsOit69uFJyL0M1hRyVb2o0t8LGcBDwkOyn4mbnbechGaTkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899682;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=2IH5+epShH7iHJVdro6vkaBRslklci81af+902TzDYk=;
-	b=NhxVmiumVc/K3NyanlSHxMpj3MTjFpPMzb4qKV7Wkxe3nQTI9QTYtySUY7Q0wFldpC0m
-	 2VHas8b5VsWLPBJSsIOtgsZQj26i6KkxEN897d74yu5ULUvEBQLryB4cPOSSYpkK094EI
-	 geezCR10AHYjYnii8ib/yMm83Q1PIVCsdETlLod43oVjLiDEEbq9XlL6k+QWje8lV/lbR
-	 BDC0OjMR2milUcVsT0yhOBXjZ2vrSOuglEx52KvNfwZqB/E5MV6cSl4oRyIwEngMpmNJc
-	 n8r1KdMFSupIb0G/kaotrgOTblpcuSEyrPpxb0Tt34UfFj+dhIzuDDBLGimh9VO+kIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNTRO6HY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795900351;
+	b=jIf6HL5XVypwtBT7RDklr2MMte3UK0i3r6ctpj8B+A9FkqJ/j9RqA+3J4bdvgw5727fh
+	 1MP5JOPZRBNQBXWcVDhLrrAwX+ruKKqJXuiBzqhEKuWAg75yQt0xmebDsy/mN/p3jfXUC
+	 pJwM3PEsLjVA9N3GkJidKzHJD85Kp1trQcWnIGvbaYpQlQS4ahZqkW7v5Gxq2/o2qZ6lx
+	 4WACpnWBVXm0dxqEpcmspVg/mWzTdR9wFc4FcRG2eMsjeH5B/wtgXZsKayifRVT+xUbdY
+	 u+QMAP0OZtqWA7v1GiiGQrjFKQGVr4lbuQ3KgJj30YjaySejgFbkPCBJE1kUCgb61YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795900351;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=AgqXENfoekwY09jF40JW+AsdgKSlWrYOvCGmqny6ufY=;
+	b=oUsNqiyyxNpdq1EqSphljtHbApPcESs6Pr6qF+z4I2aX2qhTAxDpw/4Kw6Y+Yjmw5x4v
+	 EvylZWzKAg29CwAUXNFAjwDNV8D3Xlv+NmJUJ/nB41GtzpC9U2Cd/ghAXKe215uIHFEvK
+	 jduVpIYKpFMN/5tylQkMrdfDfooNndka9HoDYCVt7l2wyeFmb1RASPn/t+GDlswD+gxxD
+	 cTRVhTeU23wPbpMcpkKgBquyHeenux5uEmHUM9yWJeQEHnA1SafJo/VWQZ/isWARGhon/
+	 SUZxIWm7qG1jTZ8SNoL65/0YcR0RO8lW/FuhtrJCACniegmedpxEvvEBtAbvpzq8y2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=c5a6nNNo;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FCC0606A31C;
-	Sat, 28 Nov 2026 21:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FCC0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B323606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:12:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B323606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cNTRO6HY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795899683; x=1827435683;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=dZF5t65b+AWzqrrLNcg7bOhnH7NktfoAD1SzrN+p3R8=;
-  b=cNTRO6HYRSQxQcY+kGO3S5riT8OYo0kS4Q9OZvaQsm72YlJ0t5bk2Ua7
-   FbGDQMzGM9aNI9mYMm55HY6GTzyGGmx4YTXcDmx7ekz6ieBoMmcl/44jw
-   qvNWORMKpamkqkE+8uB45dTglJYjj6zzgZCaKkrn0Jog6wxv/rxYby3DP
-   9gaCx5P/JfUBCU1+7IopuD7I3RGEizy3zbBvrm8zVUCKoCC/o4D9unV+8
-   Ac/iBMumiSENE8rKK2LQl4GRmARfGq34q+SeS5UTs0AUKURkKLywiFcYG
-   P0icxVd6HyNk02nzcPthu2/Qs/kOl9E45zYbgutmvxUlaZup49e4SDqdT
-   A==;
-X-CSE-ConnectionGUID: P4FzyMB+R7G8ro3rPVfcUg==
-X-CSE-MsgGUID: paEzd9VRT/e0jFU6VbzhKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4675466"
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="4675466"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 13:01:22 -0800
-X-CSE-ConnectionGUID: KPo5owQwR8aB0rw4Y/AO7A==
-X-CSE-MsgGUID: wTH753erQzyRVByfpCz2oQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
-   d="scan'208";a="13217904"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 13:01:21 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sat, 28 Nov 2026 13:01:20 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sat, 28 Nov 2026 13:01:20 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.9) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sat, 28 Nov 2026 13:01:19 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c+vDYAkWJbSl5++N9+5vQ9YqfyiI+n56rpaeDGhk9Icgutdu/V4eQGsFnNpRzDisiN3Isciw+eUjE0d8UmWBzjvLAs0W+QXWJw28H7VJk3vQ3ProTJ1GMCUaXEDTCiMTHhD2/rDzygmpeS4rjKHibfrvxXh8dKoewd7Odogzqik5COYrq/ZPzMBtr1m4oZO9I9Dvfud2oaFNUoOHxCM1d5v6BvSBDbzO+rn7cb/GrWGcTqpi/CKWMhS/8w/FgBraBe8gNesqlb3PRy1+2ZbjOmyej/sF1gJhohTTyTPlJYTAgqa92i8IAmXHq5diZXwGyUa1nELpgsGqbaNkK7gp8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2IH5+epShH7iHJVdro6vkaBRslklci81af+902TzDYk=;
- b=DfX3Db1nAUtdbaadloI8Dd8gFd1LuWlwxR3702hfdYPihkyfTON6Zq+/6g967a2eHU0gMD8KHpKhDoy9NcsmlS969zM4hxa1DUYqznrG83jYkGdP3dOKR5tOkQQKZdWy/YjrnyHrZV6Fcm3I20xHo/+H8ada4IMBNjdvB0jNQ6LGtEZpPqUTwLjk9xXEe+bCDhhDcmEYZfj5pZhmVfGb1y9vdF7+TkJ4ibm1zwqSP97kBA1n10/K9dfLlG8owEAsRiSkNQ4kpsGX4X+EsLqc49rFIaVaKm2ps4rMLJb9fWHBdyn0E4Vpm+yC7jzyT8X4jXUH0LHD8m64CTHek8qIww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MN2PR11MB4645.namprd11.prod.outlook.com (2603:10b6:208:269::20)
- by SJ0PR11MB5815.namprd11.prod.outlook.com (2603:10b6:a03:426::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
- 2026 21:01:15 +0000
-Received: from MN2PR11MB4645.namprd11.prod.outlook.com
- ([fe80::5cb4:804e:bfb4:dad0]) by MN2PR11MB4645.namprd11.prod.outlook.com
- ([fe80::5cb4:804e:bfb4:dad0%2]) with mapi id 15.21.0662.007; Sat, 28 Nov 2026
- 21:01:14 +0000
-Message-ID: <155fe372-42fc-4cdc-84fe-f5966cec85c4@intel.com>
-Date: Sat, 28 Nov 2026 23:01:08 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-net 1/2] igc: Fix Tx stop threshold to cover empty
- frame descriptors
-To: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>, Benoit DE RANCOURT
-	<b2rancourt@gmail.com>, "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
-	"Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
-	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, "Gomes, Vinicius" <vinicius.gomes@intel.com>, "Sasha
- Neftin" <sasha.neftin@intel.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-References: <20261004152840.61222-1-b2rancourt@gmail.com>
- <20261004152840.61222-2-b2rancourt@gmail.com>
- <IA3PR11MB8986BCCFE3F96262762B5B9EE5962@IA3PR11MB8986.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: "Kadosh, MoriyaX" <moriyax.kadosh@intel.com>
-Organization: Intel Israel (74) Limited
-In-Reply-To: <IA3PR11MB8986BCCFE3F96262762B5B9EE5962@IA3PR11MB8986.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TLZP290CA0011.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:9::19) To MN2PR11MB4645.namprd11.prod.outlook.com
- (2603:10b6:208:269::20)
+	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=c5a6nNNo
+DKIM2-Signature:  i=1; m=1; t=1795900348;
+ mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:D1He9kt+XxPGwfA/ffdgNSX9XiMq
+   BanqVS8vFjjL4xxOQ/CVit3CM5PNHRgbCPu1KwczE2gfuLEfyfc7E45LlHCNLr+Hj858/EVs6Di
+   IbQ7tJbkjjdeG1Ua9TUx8BfTpiM8IgRo1GytfvYFPzyZDRk7X1ncYNrj/l+66Rp8Wu12xyP61Vt
+   +nYAYNUTkm5pkh4Uyokdst5aLXrlrYSHbqYrx6OVsLgQCEd0T7HBBtazOhN0Qt51T2n7KWBb2a6
+   +4RMlzTh7aiK2H6IQQzqTjRevgRZbgJw9c7sJzMKcfIaCFloIU2OnGyr4DBoBE07mKTV5eT5Bc3
+   eMqtp0kxoOVw4Q==;
+Message-Instance:  m=1;
+ h=sha256:
+   yrIgZJdmWTZM6SucsrZcnQAl1LytjnCTYMloX5GWiN4=:
+   a9iTizZS5+AzfkIYIQesMiRg1VWlvZ/6ZwaVBQC35bk=,
+  sha512:
+   kQajmtuHkWD1nHrTqQQ9LLmx+gOugamJbgF4On7bG8Ptcy/XyBGZxNR7NUfzW3OGBjR+R7bTQcQluzuISujMlA==:
+   WxgjYG8xD3raH20wL9PdaiiK1d6wZ0qgiKsqHPt5/l7nCfgQTOsaFhvtQpLsNG3mqQVvJjITJRDV2/2oNQBPOg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1795900339; x=1796505139; i=quwenruo.btrfs@gmx.com;
+	bh=AgqXENfoekwY09jF40JW+AsdgKSlWrYOvCGmqny6ufY=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=c5a6nNNoDNOLzhajMYG+bo9jzMwLCbpfjajiLgfUPsTbficObpwUiAeuWOe11jPz
+	 xBsTm7/QlAE1yC69B0TMfuS29lh8eHtJC4byDOUUSmNO6GuR+LFlhbHLzudPC4Ood
+	 3G2QB4PfQLLh27G4MUPQsxIJ5QtFDTDH41xhemxxGJwt4A79fPOQ05Rx5fSDOes4f
+	 HgodyC90ZEmLcxdT+W+mnI5WrD3SGgghUP9TajozUWsKrIouFiEhiebcHYnrLQHju
+	 woyhboQxxSLnHSn3EvHDmVsLQlgKpF022T5nWPloelC/mH5ElPh2qmv+VbPDFZqAd
+	 HwzsHEJzuziMqt3vbw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1MbzyJ-1y4pjB3DpP-00f1tV; Sat, 28
+ Nov 2026 22:12:19 +0100
+Message-ID: <fb362e93-183f-439c-b06b-3769b255ff67@gmx.com>
+Date: Sun, 29 Nov 2026 07:42:13 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,168 +81,278 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN2PR11MB4645:EE_|SJ0PR11MB5815:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89e60a12-bac4-45a8-f01c-08df4d92bd55
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|10067099003|56012099006|11063799006|261021121427099003|261021123027099003|261021135927099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|261009221727099003|261009221227099003|261009223327099003|261009220027099003|261028144727099003|261102123227099003|22082099003|18002099003|4143699003;
-X-Microsoft-Antispam-Message-Info: POVt6ImZG+E+MgNQewIxlUwvhWKMD4dsHt+ApuyEC1jo6fRMhN72fQAScAeMm0J+lMpXIrj25MsuaSK2427Rbxf5tiPRHtpjSm3Je31Zkp4EdWCYVON3yUPCkCM6eDJ1ZgYJ6USBrU/ejqEbZ7IwtWruWrFpx2WFTGc8Svm737TsLhJ9cGgyzQncyzPvsnVwY9BDQXZAFE3Sc0WoxZmqs40GE7m7gfkH85tInahHVgupsAtO4vtZBDCd9080DCalAznXbh9EThKOQXii4xpx9wwFLL20hp0/8PBWlB7iCYHoLnnjTc0rPnY2v0hErZOSe5kP/A4f5lfQk3fVzeIA87yzR3U9oCBdXVrOs9WoP+uJuTGDNFxrHiaO1/yafEtKynCXiyYNyEjGFdE0e2zvi/Q44Qh1bkk5YeQNb632whcuvZ7gRg5Z6Y+t6p2bbJeBKxdFdmhAYJyIjUY+8f5OFz4p9WOuVeiVhZpk5RKqIiFLEeJnoBBJmOOkOjwa4pOUcaz+dqkwuO1w2lNL3jXWARtfbE9fJYMoqBvnEe6HmMOSy5FXWMaDMdAr5hAZFkMEh1rUKactobVHvU0buuytdx+JEU6tztVZfdol6d3wTaeEaUwRyDNdTdvr2GSOBWN3tBIReOUeX/MWRke8T8QNrPPvLGjuq9PH3NZn0Iau4SM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR11MB4645.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261021123027099003)(261021135927099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009223327099003)(261009220027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a2tBaktHUEJNUDYvcGlHaG5VOVlnWS96ckZaS05RcDJNWVJVSHNoakhOK3FG?=
- =?utf-8?B?cnp3cVMzOGZrNENvcFo5MGpjM3hmRUp4cTFScER6VmRCR3VyNmJWdjgyYmQ2?=
- =?utf-8?B?d3J2Q1JaM2FMRFhFbEZxczAzWVQyN09abHdhc3lFMVlzbXdCbG1COFdWdTBv?=
- =?utf-8?B?Q0VOYmpDRUhPNTErSVAvR21EUDdpdFVhY0haTHZFVGFsL1BLZS9xL21tZi9t?=
- =?utf-8?B?akk4a280VnhBYy9FRkpUSmhsT0Jxbm9HMFJQaG5qYy9UcGVrbW5lYWEzNkxu?=
- =?utf-8?B?OVo0MWJYR3dvWlNBUVlabkl4UjMzd0p4TzlndWpuelZtRXZlNlRaVTVpaDFD?=
- =?utf-8?B?aHdLYk56d1BKTDg3aitERGNVVXRGRC9qaHdxZWJEeC9aaUtZN0doVENJblI3?=
- =?utf-8?B?cFB4NFVWMTdRdm5mZnhMZDQ1eEYwUllaZnkzNXNhMklyWFF6Y2ozT3dXc2RW?=
- =?utf-8?B?b3FENmttcndUM0U4UUhCNisxeGdGMzBCSDBYc3RoK0tCcHpMN1l5QVV3TldF?=
- =?utf-8?B?TXUzaEVGcWo0dlVpcWlMQlFEYU5aZUlUd1MwbSt4dUhiVnIvV2hwT1VoeGd5?=
- =?utf-8?B?c093MlU2ZXpuSFE1WU9FRXRxL1E0N0w2RitiM3VxTG1HbjdVYnpLdjE2WDFu?=
- =?utf-8?B?UG1sVVFUenI4S1BZODJjR3hjNDJGZURYL3hCT2laV2Qyb3dPRmZ3dGIvT1BJ?=
- =?utf-8?B?TEtFbktoWTFyOVpsaTMycWQ4M3Iwdkh4VDd0eGVDeC9vTTZtTnE1SGZxdFdG?=
- =?utf-8?B?YjQveFBiZWp5YXR1Ulg0MW5STllWcWRnb0RTZ3RMc1hUVGdOYWhpVGxSY2E5?=
- =?utf-8?B?YWFWTE80OUFXWDVYUWM1U3lTNmVXRHh0OW9iZWlzQXJtUHZPbFRyYTJHYWtu?=
- =?utf-8?B?MVBJRjYxNmJ0ekk0WGF6TkVrMjR5ditDWnlWL2c3MkREMzN5cnlLRm1oRjV5?=
- =?utf-8?B?dmhwQTZwZy9MM0krcG15K0xsK051ZEJJMGV1Umhuays4VGREM21PeWlCRHlC?=
- =?utf-8?B?ZzFLUVArMkRRejViTzVwNzdDbGpLQVpzV0xQRnl0WXdBNFZvZDRwZVQ0Z1dl?=
- =?utf-8?B?aFAxVHZjRldRU0lkTCtkUExZdmwvZklYYmNZM1Y3U0VIWExkQk9sTHppSHI2?=
- =?utf-8?B?dHNCWjdCbjUxaG51c3U4bnF3TFVmZEpER3lOaGx5MmU2YTEwZ2RFODhpZm82?=
- =?utf-8?B?eEdXUmhOaWFxSXN4OXkyV01zK2FCUEtuRGROUkF0ZjkzNkZPL1gxVHcwaFBk?=
- =?utf-8?B?aC9jMG1mMUJ5bTZxNnpxZThEWEdXcDBEQkVmNXh5Z2x3NG1wZ0hkMnk2ZnJB?=
- =?utf-8?B?eDAvYVExaDUyVHVMVzcwYldSdFBjWWJ1L3BZcVJaekxSWk9MQWRwUVlaVEp6?=
- =?utf-8?B?TjNpdk95M2UxamFwQVNkRkxld3BiMHRwV1d2eExTV3Y0ZWduUkRaOWN0Y1Z6?=
- =?utf-8?B?VDhMSnhqK3Q2VHpDdlgzNUpUZk5QY3h4c0RKSHNJejR3OUFWZTQyQ0hKUEo4?=
- =?utf-8?B?K3ZEK1NRMFRpMjVQdDdyUSs1MWdsK05JY0pPem5FQnVpVWxRKzZWS0FCcFFq?=
- =?utf-8?B?dlRlbkI3Ky8rL001bjJpUXNIOWIvMlpVcFJGMVcvWW5PT2R1Slk3YzR4d3ZB?=
- =?utf-8?B?dG9zbFpuMjVpUG8yOWxld3l2RE5vdTVsbzlZVll2RUp0MU5rbHFkdjZJand4?=
- =?utf-8?B?bmJiUFBQWU1XcFc1ejltWU1YUjMwRkExbTFzL056NVZIdFMxZU9ScGluUGd5?=
- =?utf-8?B?MmN4d2VRVGtmcjhqSEdhOEdJUmhZZ3VERy9keng1WGJlTUJTU2xKNG55ck56?=
- =?utf-8?B?YlhiRUF6aGpRS1IwZG5kYkNnK1ExVm55VExTVkt2R3JkWXk4bFVyS3hFR0Nh?=
- =?utf-8?B?c3hyZGd6VVFYVHMrNVZnTkM3UGRrYXhnL0pqUlNyT2NncEhwVXZSSDd0Ylpk?=
- =?utf-8?B?b1FQVlpSc1hNdkxyV0ZUY2VncVJRQU83THJBNXorZGJrdnBCZE1zUlJEMjk4?=
- =?utf-8?B?bEEydWVlYkEza2RwemVKRm1PTEExS1lCRFc4TEpjOE9iVGxBVXF1SDVNVTNS?=
- =?utf-8?B?bFg3U3pucGhHWWRpMGVjY3VZL0tFOU93cWc1UVV1NnIvbG5NL1BEdGxPU29M?=
- =?utf-8?B?VmNzYmJKUUNZbldNeDhvZkdSVmlvR3J5bE1qd0h3V2hqRFJvclJwSk1GNVR6?=
- =?utf-8?B?ZkJjc0RDZ2o0YzlTMUZnbEV1WDgrb1ZLeTFEY3l4UjM3ZE12cU5hOXdPalBk?=
- =?utf-8?B?Z0JWZ1R6OHRtTzA5SnpJWStHcEN2QUdzN1dSTkZmT2Q5OGtXc3VKZmVDcUZQ?=
- =?utf-8?B?b0hNZzF5a2g5Y0JEMXowMzA2eHBFdURlb3FrTm96ZjNmZFczVkhkZz09?=
-X-Exchange-RoutingPolicyChecked: bTBIw0Gp0s9gCS07ektnkImBv9lQtYN9CyyfSHkR0QLx1Be1fClx2+QIQbwh/HjEaRw5R1qkWtQjBTepRFPRWlphvtVf6NRtzfLedPq0zugIFHw+W2au65QSfrW6hK9/bRlIcgVBMi2jgkG5NSWGF1fDmogFc3YP2HQm4/Lgd2wUKdpnh4t+P+ZJzTZTELuNMYf4ZnrKpUuvQj8DavctitQTINQBRGsv+pP+gADwbErY1IP5ByXgjKSAVS8vUaZhN88YXVH34WzyNCJgz2LbDXrWZ6AKiH2dRLSIDfVQl5KESuxOpxonXef84aDaCQceehMl+HNXM8imVO/tk7NRPg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89e60a12-bac4-45a8-f01c-08df4d92bd55
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4645.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 21:01:14.8258
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: F5KzRGbI2tZ2xx2z/V7YOBrunYUu3ZiZ1tzu2Ws7QzY2GSE48t7lAAXoBNpJ6ovLtIxMcyqKp+uXnDmuyPuypg584SyRIZwZ/aaB/DBBq6A=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5815
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: count failed RAID1 scrub repair writes as
+ uncorrectable
+To: atwellwea@gmail.com, Qu Wenruo <wqu@suse.com>,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
+Cc: linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261128-btrfs-scrub-write-error-revalidated-v1-1-be9f21eede17@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
+ BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
+ OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
+ SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
+ BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
+ YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
+ LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
+ AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
+ CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
+ /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
+ GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
+ q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
+ ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
+ CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
+ rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
+ ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
+ 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
+ 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
+In-Reply-To: <20261128-btrfs-scrub-write-error-revalidated-v1-1-be9f21eede17@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:W2jY5JP4DsjGSDRBBrvYe3HD6A8GGV/f/eV6ocm1ZGQV8aN3vnF
+ MYBJXuI082yPvO35b+kad6Y0wI74Vyi2ZAaSKTpwr7HY+bDEVLymSoaZ+VMyRoAz1S8P9V0
+ 0e3NV5KVJqIXGjXvpoqzvL+2wCVZ6fpJgPHt2pOAfHvocaYygD7IuZUS1uxct1Vmru+Yeru
+ TrHRqKhTEt1S/yA8rQG4g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:8rnEguf5NPM=;jcPIUg5JqotXdoXgO3dpE0pWb/H
+ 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
+ ysQA7Yiz87QLvsflwDUgB0=
 
 
 
-On 05/10/2026 13:22, Loktionov, Aleksandr wrote:
-> 
-> 
->> -----Original Message-----
->> From: Benoit DE RANCOURT <b2rancourt@gmail.com>
->> Sent: Sunday, October 4, 2026 5:29 PM
->> To: Nguyen, Anthony L <anthony.l.nguyen@intel.com>; Kitszel,
->> Przemyslaw <przemyslaw.kitszel@intel.com>; intel-wired-
->> lan@lists.osuosl.org
->> Cc: netdev@vger.kernel.org; Andrew Lunn <andrew+netdev@lunn.ch>; David
->> S. Miller <davem@davemloft.net>; Eric Dumazet <edumazet@kernel.org>;
->> Jakub Kicinski <kuba@kernel.org>; Paolo Abeni <pabeni@redhat.com>;
->> Gomes, Vinicius <vinicius.gomes@intel.com>; Sasha Neftin
->> <sasha.neftin@intel.com>; linux-kernel@vger.kernel.org; Benoit DE
->> RANCOURT <b2rancourt@gmail.com>
->> Subject: [PATCH iwl-net 1/2] igc: Fix Tx stop threshold to cover empty
->> frame descriptors
->>
->> Commit db0b124f02ba ("igc: Enhance Qbv scheduling by using first flag
->> bit") raised the number of free descriptors that igc_xmit_frame_ring()
->> requires before mapping a packet from count + 3 to count + 5, to leave
->> room for the empty frame (one context and one data descriptor) that
->> may be inserted ahead of a launch time packet. DESC_NEEDED was left at
->> MAX_SKB_FRAGS + 4. igc_tx_map() uses it to stop the queue in advance,
->> and TX_WAKE_THRESHOLD is derived from it.
->>
->> A queue left running after a transmit therefore only guarantees
->> MAX_SKB_FRAGS + 4 free descriptors, while the next skb with a linear
->> part and MAX_SKB_FRAGS fragments, each fitting in one data descriptor,
->> requires MAX_SKB_FRAGS + 6. igc_xmit_frame_ring() then returns
->> NETDEV_TX_BUSY, which the queue stop logic is meant to prevent.
->>
->> With TSO this happens routinely. On an I226-V (8086:125c) running
->> 7.2.8 with MAX_SKB_FRAGS = 17, routed and locally generated TCP
->> traffic on a CPU-saturated router produced 10890 NETDEV_TX_BUSY
->> returns in three runs of 180 seconds, all for TSO skbs with 16 or 17
->> fragments, with
->> 21 or 22 free descriptors in all but 5 cases. Together with deferred
->> tail writes (xmit_more), these returns led to 25 Tx timeouts and
->> adapter resets in the same runs:
->>
->>    igc 0000:08:00.0 terra: NETDEV WATCHDOG: CPU: 1: transmit queue 2
->> timed out 5353 ms
->>    igc 0000:08:00.0 terra: Reset adapter
->>
->> The following patch addresses the lost tail write itself.
->>
->> Raise DESC_NEEDED to MAX_SKB_FRAGS + 6 to match the admission check.
->> The additional reservation is currently unconditional, including when
->> launch time is disabled; match that existing admission policy in the
->> proactive stop threshold. With MAX_SKB_FRAGS = 17, the queue is now
->> stopped below 23 free descriptors instead of 21. This also raises the
->> completion-based wake threshold from 42 to 46 free descriptors,
->> preserving the existing two-times-stop-threshold policy. Throughput
->> and latency effects were not measured.
->>
->> With this change alone, three runs of the same test on 7.2.8 produced
->> no NETDEV_TX_BUSY and no Tx timeout over 8.8M NETDEV_TX_OK returns,
->> including 613k TSO skbs with 17 fragments.
->>
->> As before commit db0b124f02ba, an skb whose linear part or fragments
->> exceed IGC_MAX_DATA_PER_TXD may still need more descriptors than
->> DESC_NEEDED accounts for.
->>
->> Fixes: db0b124f02ba ("igc: Enhance Qbv scheduling by using first flag
->> bit")
->> Cc: stable@vger.kernel.org
->> Assisted-by: LLM bpftrace
->> Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
->> ---
->>   drivers/net/ethernet/intel/igc/igc.h | 8 ++++++--
->>   1 file changed, 6 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/net/ethernet/intel/igc/igc.h
->> b/drivers/net/ethernet/intel/igc/igc.h
->> index 17f213cc93e4..f1efadbd9f74 100644
->> --- a/drivers/net/ethernet/intel/igc/igc.h
->> +++ b/drivers/net/ethernet/intel/igc/igc.h
->> @@ -575,9 +575,13 @@ enum igc_boards {
->>   #define IGC_MAX_TXD_PWR		15
->>   #define IGC_MAX_DATA_PER_TXD	BIT(IGC_MAX_TXD_PWR)
->>
->> -/* Tx Descriptors needed, worst case */
->>   #define TXD_USE_COUNT(S)	DIV_ROUND_UP((S), IGC_MAX_DATA_PER_TXD)
->> -#define DESC_NEEDED	(MAX_SKB_FRAGS + 4)
->> +
->> +/* Tx descriptor budget for a head and MAX_SKB_FRAGS fragments,
->> + * each fitting in one data descriptor: one context descriptor,
->> + * two descriptors for an optional empty frame, and two spare
->> entries.
->> + */
->> +#define DESC_NEEDED	(MAX_SKB_FRAGS + 6)
->>
->>   struct igc_rx_buffer {
->>   	union {
->>
->> base-commit: a83267db14681b3be481e02a4d5a38177507006c
->> --
->> 2.55.0
-> 
-> Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Moriya Kadosh <moriyax.kadosh@intel.com>
+=E5=9C=A8 2026/11/29 07:21, Wesley Atwell via B4 Relay =E5=86=99=E9=81=93:
+> From: Wesley Atwell <atwellwea@gmail.com>
+>=20
+> When scrub reads a damaged sector from one RAID1 mirror, it can recover
+> that sector from the other mirror and attempt to write it back. If the
+> repair write fails, scrub currently reports the sector as corrected:
+> the final read-error bitmap is clear, while the separate write-error
+> bitmap is ignored by the ordinary stripe reporter.
+>=20
+> In a QEMU guest on the Btrfs for-next tree, btrfs scrub start -B on a
+> local RAID1 filesystem returned success and reported 16 corrected,
+> zero uncorrectable sectors after targeted read and repair-write EIO.
+> The damaged mirror sector remained unchanged on disk, even though the
+> file was still readable from its good copy. A healthy scrub reported no
+> errors, and a writable-repair control restored the damaged sector.
+
+Duplicated unnecessary info. Delete the whole paragraph.
+
+>=20
+> Include failed repair writes in the reporter's final error bitmap and
+> clear the write-error bitmap when a scrub stripe is reused. With the
+> same failed-write workload, scrub now exits 3, reports 16
+> uncorrectable and zero corrected sectors, and no longer logs those
+> sectors as fixed up. The healthy and successful-repair controls still
+> pass. This change addresses the tested mirror-based reporting path;
+> RAID56 parity scrub aggregates errors separately.
+>=20
+> OpenAI Codex identified the reporting omission, drafted this change
+> and changelog, and prepared the QEMU scrub workload. The task asked it
+> to find software-only crypto and filesystem defects, prove a failure
+> during a legitimate Linux workload on an unmodified kernel, and fix
+> only findings that passed the real-user evidence gate. The unmodified
+> and changed kernels were tested on the Btrfs for-next base with healthy,
+> failed-write and successful-repair cases; an independent review checked
+> the source paths and raw on-disk result.
+
+Make the LLM word salad short, and no one cares which agent you use.
+If you need to explicit show how to test, you shouldn't submit such patch.
+
+To be honest, if you know nothing and fully rely on agents to do=20
+everything, you should stop and just send out a bug report.
+This will save everyone time.
+
+>=20
+> Fixes: 0096580713ff ("btrfs: scrub: introduce error reporting functional=
+ity for scrub_stripe")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
+> ---
+> The patch makes ordinary mirror scrub accounting include sectors whose
+> repair writes fail after a successful read from another mirror.
+>=20
+> The task asked Codex to investigate filesystem defects, prove real-user
+> impact on an unmodified kernel, and fix only findings that passed that g=
+ate.
+> ---
+>   fs/btrfs/scrub.c | 16 +++++++++++++++-
+>   1 file changed, 15 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
+> index c8da03e14094..b6dc7b5ec763 100644
+> --- a/fs/btrfs/scrub.c
+> +++ b/fs/btrfs/scrub.c
+> @@ -1023,7 +1023,9 @@ static void scrub_stripe_report_errors(struct scru=
+b_ctx *sctx,
+>   	struct btrfs_fs_info *fs_info =3D sctx->fs_info;
+>   	struct btrfs_device *dev =3D NULL;
+>   	const unsigned long extent_bitmap =3D scrub_bitmap_read_has_extent(st=
+ripe);
+> -	const unsigned long error_bitmap =3D scrub_bitmap_read_error(stripe);
+> +	unsigned long error_bitmap;
+> +	unsigned long read_error_bitmap;
+> +	unsigned long flags;
+>   	u64 physical =3D 0;
+>   	int nr_data_sectors =3D 0;
+>   	int nr_meta_sectors =3D 0;
+> @@ -1063,6 +1065,12 @@ static void scrub_stripe_report_errors(struct scr=
+ub_ctx *sctx,
+>   	}
+>  =20
+>   skip:
+> +	read_error_bitmap =3D scrub_bitmap_read_error(stripe);
+> +	spin_lock_irqsave(&stripe->write_error_lock, flags);
+
+Why need to take this lock at all?
+
+All IO should end before reaching this function.
+
+In fact, if a lock is really needed, then the read_error_bitmap() read=20
+is already racy.
+
+> +	bitmap_or(&error_bitmap, &read_error_bitmap, &stripe->write_error_bitm=
+ap,
+> +		  stripe->nr_sectors);
+> +	spin_unlock_irqrestore(&stripe->write_error_lock, flags);
+> +
+>   	for_each_set_bit(sector_nr, &extent_bitmap, stripe->nr_sectors) {
+>   		const u64 sector_logical =3D stripe->logical +
+>   					   ((u64)sector_nr << fs_info->sectorsize_bits);
+> @@ -1796,6 +1804,12 @@ static int scrub_find_fill_first_stripe(struct bt=
+rfs_block_group *bg,
+>  =20
+>   static void scrub_reset_stripe(struct scrub_stripe *stripe)
+>   {
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&stripe->write_error_lock, flags);
+
+Again, why?
+
+> +	stripe->write_error_bitmap =3D 0;
+> +	spin_unlock_irqrestore(&stripe->write_error_lock, flags);
+> +
+>   	scrub_stripe_reset_bitmaps(stripe);
+>  =20
+>   	stripe->nr_meta_extents =3D 0;
+>=20
+> ---
+> base-commit: 14bf1d1d36414abf5f7f5b8e69a1810617c5f22f
+> change-id: 20261128-btrfs-scrub-write-error-revalidated-c00a17629d27
+>=20
+> Best regards,
+
