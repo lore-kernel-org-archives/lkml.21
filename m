@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795892703;
-	b=h84HbkeW4aXvBeDAtHMKyuygt//ZLOaA59Bt7XaWLLFgpcLbwmVCIwTbFF9i23GoKgSZ
-	 LL/YX7F/jOR1BYkbhpiQ/T4ENixzZEYi6pukuyGgmeOHi72NufSpsUsMZx/znbHDVQNvx
-	 6LUJq5YS2QgJpjitwheIEoUogH+lTsLhquGTqgIcP6udHgjSzW/c6G65raMplSpPcAOvg
-	 OATNhG3n4gOz/4N7Fq1nXzLPwzX9hOhWRdqhKhh+XlBRlkeUVVicuX30WODSZl8BpvsYJ
-	 prdrPpgOfN5wlpB9NOamMQvBnp8ok5SGM7B0F8C7I9qFMhObifQBB+YX7ntwGyh8pGQ==
+	t=1795892787;
+	b=qk7NMlMvL/pFQAupZU6aUO6CPZTv114AS96UO3PKlz9g56K5Iq47MrbAHLHKWcu0kFNL
+	 e0JQn0LKryd/Kqi2/A4IVbrvu48v78uHBwEZVsW71d8mQpZt6zu2SWWyX4Q03U3ytjpp2
+	 b/Tae7IRBOUePcrxvM/rf2VUS6jGx1Qb+gLcR5D4WJommotvn0iWQ1Tt+VtyCnGFsSjX9
+	 sGjsImg/pXy9Xja+Vk/hjCuM1usSfYPOVyjENT/QVIPYr5dWu5DuvIybvpktarEizFPL8
+	 dImcIA34vgWAb/R6PiG1iMbzmS+bkS27emRGOdrS/yD3UyTk4v1DzCuqqFE+UINcJzA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795892703;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
-	b=XoSQApe2+Gj+dNqDuOez9CcWfqX8z2c/DWu6n0mnyK7tZfCTfsFXgvgv24BwMtAtLq0K
-	 oo3Or0+wLBWUGicNGzKADpwPAFTNWzoTp2YoiFCwWjSdAKLBrrP2cHSQtT+Uj3hXIdjDV
-	 z5oTUo2wIBbI9SH//X4Yx7OFKjY1ls7IDwO6HSgczvSllRF4dhDweoH0TPfqbM+d17eiG
-	 SfsjpmopvWrMKKqceoBkWEDDo9p4cvtGCi4blqlRxuOt0d2p8FlcOnzgHxFfPhSRYUfp5
-	 +3P4H79QMFggZS1Subz1mhrF5htSh8xdalwTvYe4TWPlWSw6pGT/etaYmEGJi0HYF5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795892787;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5B30eRt4TrWfMxkEykZnzoaMPZ8pGeMQhfgD/je9Fbw=;
+	b=HX9PPUM3lP6cagb6G8ZSryv5fkgFNZyNBpaQ2P8sjm4f8g8r9lHc17IKm9LObs/tNZKm
+	 nNKhF5cD8vvxl5qM4++bI33HCOovUQPIOpFadLXP8t46LWoT329n7+xywtENJ/EB70iG/
+	 3RQhRz9rwdrYVb6XAt3RjH3DXjLNgKeIvMJp1TpI5nBFJ83Nx1PHu0vIRnm9I88f9hNJZ
+	 tGvB9Qn5Hnq6dz5eUjjbDm7mo1DXsEGumf0KXgIcmjarEFJntTD3HzM5PR4oRFQVcajoG
+	 UrrSr5FlmXlcVKc/seRZJZofRAIJXivcpkZncWqTCslzwu6RualyG0OAirSduHwjBJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8hqeZWM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBNwv6+z;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA1D606A325;
-	Sat, 28 Nov 2026 19:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DD6606A31C;
+	Sat, 28 Nov 2026 19:06:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8hqeZWM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBNwv6+z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892703;
-	b=CXjCMlRXbS6bZwT9yAjf6lndPdYdGSNmbQ+Rvo7w337vsmJ/POdHTXNJLKHO3kIXtQ26
-	 52hLOA+90zO7lDCvyBoPS1xJXBQrMaXYWLvopr9VTKKpQFi1oiG8Biqts/IRVs4D5OkqO
-	 FqF5SlyO5thOCVvqvb8zmxylS9KaoIjohmJpWL460Ii7Nbdd8H+QjntZtjlBkJO68V/E7
-	 W5B67PvXOQyY2RBgKQB/j8Sm0PLMnOos9MipXxK6iqc5q6mLb6LIrHP8RRmtNAzZtkPaL
-	 hqEc77kJ5PtoTu8MLruYBc8OsXbGCshvJfyRsNAi/oWouY9qVY+nWC3WW4fyKTb16Ng==
+	t=1795892787;
+	b=GKiptmS32qqQSZS3appLY9dE6PU4/zrPyJP2I/0UHbdJM78H2C629Obou0yiBL4oo6bg
+	 clGxw4vHGkR1DULzm9Jmmx2mK2XGM7griY3KnKvzctd0py9oQGUq2hRby4RWOAQgqM75Z
+	 AdkBd+i+yG6jik8HJ8CiDGvGXCCvqzz9v5Q40zNRxfwanY/EtIR+1xZiSYMiRCMnn4UE2
+	 jxThlVJ4B82STLFDG+kOjglO3FsNewfRujpALDzxwjER7xL0St7XhR9uQNslvgYhdExDL
+	 C+SJASNCqqq84AVGkQNGVm2As8paXd/KDAUcOTGV13zP9bBCmcJoZ2BiyaHmXXlG2nA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892703;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
-	b=kAmLVg6hriOwlCK5+HSXjX83LXJ520H81yQZZHqKCh+DKHBoS2aEB5JkoSo9kPq2CVEf
-	 k3NgGWCyGIouXLZOCc6l7AuRQf36ApYuzwmIvkgEEnbd8iyyisl/kwd6vFhK1h9xCOZNx
-	 jSUumfl+R316PzW3joplyGLKgTH2O74H2jU9bFbZhOrsFsrFfkTIqmNSDYmxWDi3Fzt4y
-	 ult8bO91ESVMOltDVXtGtGpD1f05gcyMZtfPRIdlciY+WE7F1B9X01fQr2usSnK5h5c/u
-	 7CCgyw2Pr+810AoBU1hOVmWZa4a/QBDgeCbADmEtMAw6wDJH5gxX5uLfH+7EGc2s/7w==
+	c=relaxed/relaxed; t=1795892787;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5B30eRt4TrWfMxkEykZnzoaMPZ8pGeMQhfgD/je9Fbw=;
+	b=a+IBbi03WelGBltr9qQSpBf9MyHlESUuIdcP1fqA/iXOUktFkucpxYg7ptH5kk+z6JCA
+	 rll09harTcG3kASAWE4+NdQNZSf2kPh4ye29JoDNUVEzA6xq4vnhEkzeNmq3TcTZZkKKu
+	 C4DB0oH2cfT0alkJCIlsNTGyaBwuehH6GGkwZjWaARFzv+EBujGWmBeJaH5nE5mMbat/V
+	 rRAZscjetaDzQE9uVyXen7hJEwYpaKCPsi7N9uO3PdXCmCAAGW5XsTg2oC0ey6o4L6cnR
+	 aw1YLUxmegmSnc0cKjPi04S8K4B1V+iHED6jSiVh2Ovylb7N/L3iUoUp3boXUUv460g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 35A941F00893;
-	Sat, 28 Nov 2026 19:05:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D3291F00893;
+	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892703;
-	bh=N8IDsrDnaCfd8w0OxJvwdAqmLFTMSnb/X/Y+tBcm0z0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=n8hqeZWM4OXvCRldwQBGhhvJvofGQ9gpy8TD7eeTrmbzyNzFjXP2sOocQ1uIvAFFt
-	 6f6EKBeTeUiUD61f88vqXJ+oRrMNzEh2bXf6D8HvYQpGoWHrQuUEKjrNRGF2z1fPFJ
-	 uBmiBxf8szsx+KEpT9b6667rw4li8PyFUvPUgL2D5dIgh4GZK2sQORLGdbj2FmkNhD
-	 wmvY7cWrj5TlSdjxAmBIXpKXxfGxoLORUolIRL7lGIKUp4lwUNOrIeoD3eLtQhKxut
-	 zsUlHp0ke3hLay2wmztOELKLig4s6bxA1wIy7/Iz9bdLqicbL67MezQRUNJGWqfppk
-	 uVmoi/zZAXHfg==
+	s=k20260515; t=1795892787;
+	bh=5B30eRt4TrWfMxkEykZnzoaMPZ8pGeMQhfgD/je9Fbw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RBNwv6+zoTKKCxZ98ZnpPHCO9nvXgbS0Wia+tmhLiSDjgnw8hZ1k50wL9VITXyU9y
+	 b/KtiMX4hwPYyqjLtJus7qGtFRddywgmLUv44IjLFwhtHVPUE3BuJR64H0DRgS0ceo
+	 WZcAeZ2+5bSAxFmS0fNrlX7tO4Y6vJuJcpnP9nLW4ecNncVTCph2vUKYXGwN7NtuKd
+	 +xE6O2/Nc5zQAbE7dhGdjvu5E8U3RAA+Ra+sO8AHYTINreYYfBtMcANgwcFczGozgE
+	 xLCH33urnCLGnslbrHpWfy2PPPWzdoG5txe88cuJ/v3lR7xgowyDSd0wYe2fudjY+5
+	 jx70EYon49hoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 85DA04E1EC;
-	Sat, 28 Nov 2026 19:04:59 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0AFE04E1E1;
+	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:04:59 +0000
-Subject: [PATCH] locking/lockdep: Use this_cpu_read() in
- lockdep_assert_RT_in_threaded_ctx()
+Subject: [PATCH v3 0/2] mfd: syscon: Give each syscon its own lockdep class
+Date: Sat, 28 Nov 2026 19:06:23 +0000
+Message-Id: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,79 +84,73 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-lockdep-rt-threaded-v1-1-7976173c8c49@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTuJU8WgVzEsaPsrowbItBISw
- t2tuvwW762UYIpEl2olw6xJx6FAdhWFvhvuYI3F5PbuJOIafo3hGTGxZc69oYuI7OvaH+TYnIO
- ASjkZbrr8rtf27/T2D4T8XdG2fQBB0i8wdwAAAA==
-X-Change-ID: 20261128-lockdep-rt-threaded-b55b31489c1e
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Waiman Long <longman@redhat.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- syzbot+7227d49ef464b1dff36d@syzkaller.appspotmail.com, 
- Arun Iyengar <aiyengar1990@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WOyw6CMBBFf8V0bU1bpFRX/odxUdoBqkCxBSIh/
+ LsFSXwtz+See2dEHpwBj46bETnojTe2DhBtN0gVss4BGx0YMcI4pTTGfvDK1ri06qahwZpGUZb
+ GQrEUUJAaB5l5LIXny4t9l15BtXPLmnBw78JS+44VxrfWDcsbPZ2v6yIjv4s9xRRL0ElykITsU
+ 3HKK2nKnbIVmqt69qmzP50FXXBBYi65FORLn6bpCaP+AtoSAQAA
+X-Change-ID: 20261115-syscon-lockdep-d133fb58c2be
+To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Arnd Bergmann <arnd@arndb.de>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev, 
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892699; l=1978;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892783; l=1735;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=M6Q70FwjS3gK8WKT+pEZqDFYuamqQecaM5Af55U1tAQ=;
- b=Y/WatsaFLxjB6zXGU0NNMbw+lDx2F/9HF0A4exN0hoF+QHVf3rt8hBSnsYKxe8kSbWUNtyarJ
- N3BOOie6Jn3ASHOxjIztadUFFfir+jzTD2I7gYrWsF2t3abRZDDUsS6
+ bh=cl55l6BlQAsqIoctvHm7U067i4K1Kn6CwQBaA/ujpbU=;
+ b=YJAEuAskfeK/igBCqgZCgGezinvd+vqT1fL3VIz7edvNs7BPB0tK2J05vKyv7cwbwGIlhaRoo
+ Ax/XMfFYjjdDnUfJ9m0aX7xzijUCGH3MKE8fczpzAode8DiXLtBCB1m
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+All syscon regmaps share one lockdep class, so on RK3588 lockdep reports
+a false circular dependency and turns itself off. Patch 1 adds an
+optional lockdep key to regmap_config, patch 2 gives each syscon one.
 
-lockdep_hardirq_context() is raw_cpu_read(). In preemptible code the
-task can migrate between computing the per-CPU address and the load, and
-read another CPU's hardirq_context. complete_all() from process context
-then warns "Not in threaded context on PREEMPT_RT as expected".
+Patch 2 needs patch 1, so both could go through regmap with Lee's ack,
+or through mfd with Mark's. Based on regmap for-next; patch 2 also
+merges cleanly with for-mfd-next.
 
-Commit baffd723e44d ("lockdep: Revert "lockdep: Use raw_cpu_*() for
-per-cpu variables"") fixed this for the other lockdep_assert_*()
-helpers but missed this one, which reads it via irqflags.h.
+Tested on an Orange Pi 5 (RK3588S) with a 7.3 based kernel that has
+out-of-tree DisplayPort patches, lockdep and KASAN on. Without the series
+lockdep reports the cycle during boot. With it there is no report and
+lockdep stays on.
 
-Use this_cpu_read() like the other helpers.
+Developed with Claude (Anthropic), which wrote the code and the commit
+messages. I reviewed every change.
 
-Fixes: fddf9055a60d ("lockdep: Use raw_cpu_*() for per-cpu variables")
-Reported-by: syzbot+7227d49ef464b1dff36d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=7227d49ef464b1dff36d
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Tested on an Orange Pi 5 (RK3588S) with KASAN and PROVE_RAW_LOCK_NESTING:
-before, the WARN hit from a panthor drm_sched kworker (1 in 4 boots of
-the same run); after, 0 lockdep/KASAN reports in 5 boots.
+Changes in v3:
+- Move the fix into regmap: new regmap_config.lock_key; syscon passes a
+  per-syscon key and drops its own lock (Lee).
+- Drop the prerequisite, it is in for-mfd-next.
+- Link to v2: https://patch.msgid.link/20261122-syscon-lockdep-v2-1-868056a6a808@gmail.com
 
-This patch was developed with Claude (Anthropic), which wrote the code
-and the commit message. I reviewed every change.
----
- include/linux/lockdep.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
-index a6451ecbbe9a..d2a6840d03e8 100644
---- a/include/linux/lockdep.h
-+++ b/include/linux/lockdep.h
-@@ -644,7 +644,7 @@ extern void lockdep_assert_in_softirq_func(void);
- 
- # define lockdep_assert_RT_in_threaded_ctx() do {			\
- 		WARN_ONCE(debug_locks && !current->lockdep_recursion &&	\
--			  lockdep_hardirq_context() &&			\
-+			  this_cpu_read(hardirq_context) &&		\
- 			  !(current->hardirq_threaded || current->irq_config),	\
- 			  "Not in threaded context on PREEMPT_RT as expected\n");	\
- } while (0)
+Changes in v2:
+- __acquires/__releases: name the argument, not a local (Sashiko).
+- Link to v1: https://patch.msgid.link/20261120-syscon-lockdep-v1-1-aed779a004b8@gmail.com
 
 ---
-base-commit: 8e7c6217be7f8c016975f5b0954f6736b9ac42cf
-change-id: 20261128-lockdep-rt-threaded-b55b31489c1e
+Arun Iyengar (2):
+      regmap: Add an optional lockdep class to struct regmap_config
+      mfd: syscon: Give each syscon its own lockdep class
+
+ drivers/base/regmap/regmap.c | 3 +++
+ drivers/mfd/syscon.c         | 6 ++++++
+ include/linux/regmap.h       | 3 +++
+ 3 files changed, 12 insertions(+)
+---
+base-commit: 222b61e9c570dac6c7a786d039e4c226624b426d
+change-id: 20261115-syscon-lockdep-d133fb58c2be
 
 Best regards,
 --  
