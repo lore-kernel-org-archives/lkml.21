@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=145.253.228.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903948;
-	b=oxDYcwBT9/Wh/yYvtVYTMIpbv669K54GEyAXm+0R7WN6ejh/+nIxeIic8wI2NMs/pfLF
-	 9pf1Ks4xq5zcpTrmjYPHXHzCZ9bU8TDX8htZPla3kAqpilmANuveDxwtPO+qubxE7FHTh
-	 J5aj9U0x+ecg+Te7Sl4lPNZjowVd7SMS/MgGKq34BRj7fozSPJGMZJ9pNa7rJpTu6Dq10
-	 xRfyhWvs6Mf1S9mf1rNaEjaf/J+kzCbN+3OdwVczneey2dpzxSuyghq+Cy+5H3pnXLB10
-	 n+q0k8+PWJjLFOH0U9m4LWOZ0KWGNvaYFGWFkwsft28nW6AU79dP0ytKPwepZBzdzsg==
+	t=1795903967;
+	b=JMf0XB3D/jYSyjJl167euPLn8dvEU4A6hqn0tSBC7rECFc6IuJVoM3JnlhVKL94rmGLW
+	 qT7uhiG8YA8wR8NLFHkz4u2uV+9AXqQFki4X4Z94lUpA9uk3Os/9Mz5JWvyBPJLmZCK1p
+	 us7e25GvnJbqysjkuIedXeM0HRcIkQSVaDgpnVWCd1ar9sq4r3k1a5bwHmJ4+ZKIJDXrF
+	 DR7813C2mOgljwW0RqMDYb0B0Z8TC43OFLnESZGMlBmjOO/eDw6MywlfP/UHXruqWDVrT
+	 0vYjSlspY5uCAskj+YIImqYvP5D5j31p1HPDnoRH6PhzrveW4mddC5uk3scXTD5UCpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903948;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-purgate-server:X-purgate-type:X-purgate:
-	 X-purgate-size:X-purgate-ID;
-	bh=m2Jb5BJaCkvEwr5202RcP7Jh93/i1Wbxlxvwn67XYD8=;
-	b=oH6Ebop6+SEjrtHZp2aivQaJ2WVnlPNQpDMfFXo1G4CVXnVOWIHmNm6Jzs7xKcPeRKsH
-	 uSsQrS3kgPvCwskjHbZm7jqdFfj0UmfLHgjvYWvPIy/leXbB39XoUL71sQnXPXxERXje7
-	 BQaWOfkqgHrn/8qfkoJWwidS4/dbH0RTxRNMvA3GJ8CyJg8JF86ccIiD7VfAHBTEE9Yb0
-	 CbdXeN1TloW5SewunoywbSnelb35KNGKqxymyf1bRhYZYJE9L3xGtmzIsJ1Mn0BWLl5j+
-	 xPjei7OJeuUCFE8r2TBwi3a5XpbD8EyrP79MfkUiIme9y3g95ERoF90n7Q+CexYuWEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903967;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KD0JsXD4UBYx7X13S6Od5kTou3jBKiQTLy8n0NHWBX8=;
+	b=M6MLL+ji8998ehS/KHWgQltC1GZJIwlRCtl7BYazkO7Cl0rKBkQAkHJlf4jvz8PnDdgL
+	 Cw0q/NvuxC26pJBazthNCNNW4dhjGX/qBeMnbuqE5MVzBTbhuH2ksCyr5TD2D3jL4nyU7
+	 KSDQi5YT6n9bvhqif1k5hJYsSTVUojx1Xkq1WITVbTYgBBrWPXJkvB1HHYRkVnQGqEWNk
+	 C80p42nK0A9RskpYMdLDpYVCAw9bPlBKaf2IwZpFu7Xj6KIe+IWNNed4BsmbKX4/k+bI5
+	 vSu1DFSYzcux5wSwUmRI9sCX9byE7OJyBWQ6qfxt8ouAuxekxxsPdVLyBW3sEAz0C4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vodafonemail.de;
-	spf=pass smtp.mailfrom=vodafonemail.de;
-	dkim=pass header.d=vodafonemail.de header.i=@vodafonemail.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=y2dCz98E;
-	arc=none smtp.remote-ip=145.253.228.165
-Received: from mr5.vodafonemail.de (mr5.vodafonemail.de [145.253.228.165])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZHusTx2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F20606A31C;
-	Sat, 28 Nov 2026 22:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38F20606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vodafonemail.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vodafonemail.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB1F606A31C;
+	Sat, 28 Nov 2026 22:12:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=vodafonemail.de header.i=@vodafonemail.de header.a=rsa-sha256 header.s=vfde-mb-mr2-23sep header.b=y2dCz98E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vodafonemail.de;
-	s=vfde-mb-mr2-23sep; t=1795903938;
-	bh=m2Jb5BJaCkvEwr5202RcP7Jh93/i1Wbxlxvwn67XYD8=;
-	h=From:To:Subject:Date:Message-ID:X-Mailer:From;
-	b=y2dCz98EX8exAp2zin/lA50pV2nOhj2Uwa2WTrZE68JweU/EYFhimUKulm6eOcChg
-	 jOAX2PDCAd/BddEbF7x4W81NlLY457v3kPw7RusQWG6TYTFUHVo67uNw45WiW67NDn
-	 ZapBYVRLO7Z5AUVUU65sGEDUQW7m4Fqyax6b5Ygc=
-Received: from smtp.vodafone.de (unknown [10.5.0.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
-	(No client certificate requested)
-	by mr5.vodafonemail.de (Postfix) with ESMTPS id 4jcPfB6Tsyz3sTdv;
-	Sat, 28 Nov 2026 22:12:18 +0000 (UTC)
-Received: from tachyon.qsoe.net (ipservice-092-208-226-177.092.208.pools.vodafone-ip.de [92.208.226.177])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.vodafone.de (Postfix) with ESMTPSA id 4jcPdn2j0Lz95XY;
-	Sat, 28 Nov 2026 22:11:54 +0000 (UTC)
-Received: by tachyon.qsoe.net (Postfix, from userid 516)
-	id BD7FE2E0063; Sat, 28 Nov 2026 23:11:53 +0100 (CET)
-From: Yuri Zaporozhets <yuriz@vodafonemail.de>
-To: Jingoo Han <jingoohan1@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuri Zaporozhets <yuriz@vodafonemail.de>
-Subject: [PATCH] PCI: dwc: Don't warn when the 32-bit MSI address allocation fails
-Date: Sat, 28 Nov 2026 23:11:27 +0100
-Message-ID: <20261128221127.147325-1-yuriz@vodafonemail.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZHusTx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899A81F00893;
+	Sat, 28 Nov 2026 22:12:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795903967;
+	bh=KD0JsXD4UBYx7X13S6Od5kTou3jBKiQTLy8n0NHWBX8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PZHusTx2KXHdTXAFXYaBspJkAKs7mDbqcEwZk590oyVXUGEIPK61XPLAKWFLR/+DY
+	 nPbx4KLYkIeXrmcBGqBSn9gcgJhDS/CeSue6dMSXUQdhx5YTyzXR15uZBcvsIuPXLJ
+	 8MH+XjDPQ0Gheaskk0DPDq1gOLcttsaRGzIiy3Egy9B58OmphXx+59s8XigxKp/XS5
+	 G0kCTv8UUtP9nipasDIO/6gJ4nqE2YeoHV+9JxvG3MFsnRop0Sy1NEeqTjOsijJcp8
+	 ppZDQjaevmrX9Cf5OT74dKDBEYc02qWdsP0I/z8qB+O+EaRwzLuM4worIIuP1+Rz5z
+	 wBMoV4/uJkbZA==
+Date: Sun, 29 Nov 2026 09:12:38 +1100
+From: Dave Chinner <dgc@kernel.org>
+To: Wei Gao <wegao@suse.com>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	"Darrick J . Wong" <djwong@kernel.org>,
+	Chandan Babu R <chandanbabu@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xfs: clear XFS_EOFBLOCKS_RELEASED on truncate down
+Message-ID: <awtR1hscpbpeydnU@dread>
+References: <20261127100929.32124-1-wegao@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,76 +58,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-purgate-server: smtpa03
-X-purgate-type: clean
-X-purgate: clean
-X-purgate-size: 2868
-X-purgate-ID: 155817::1795903938-9CFCDDAF-561169EA/0/0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127100929.32124-1-wegao@suse.com>
 
-Since commit f3a296405b6e ("PCI: dwc: Strengthen the MSI address
-allocation logic"), dw_pcie_msi_host_init() first tries to allocate the
-iMSI-RX target address below 4 GiB, and falls back to a 64-bit address
-if that fails. The fallback exists for platforms that have no 32-bit DMA
-addresses, so on those platforms the first allocation is expected to
-fail. The cfg0_base shortcut taken before it does not apply when the
-"config" window itself is above 4 GiB, as it is on the K3.
+On Fri, Nov 27, 2026 at 10:09:29AM +0000, Wei Gao wrote:
+> Commit f1204d96450f ("xfs: only free posteof blocks on first close")
+> introduced XFS_EOFBLOCKS_RELEASED to avoid freeing speculative
+> post-EOF preallocations across repeated open/write/close cycles.
+> To reset this flag when a file is truncated down, xfs_file_release()
+> relies on the XFS_ITRUNCATED flag:
+> 
+>     if (xfs_iflags_test_and_clear(ip, XFS_ITRUNCATED)) {
+>             xfs_iflags_clear(ip, XFS_EOFBLOCKS_RELEASED);
+>             ...
+>     }
+> 
+> However, XFS_ITRUNCATED is an ephemeral flush-on-close flag that is
+> cleared as soon as dirty pages are written back to disk by background
+> writeback (xfs_vm_writepages()) or explicit fsync (xfs_file_fsync()).
 
-The page allocator cannot know that, and reports the failure with a
-full warn_alloc() splat on every boot. On a SpacemiT K3, whose RAM
-starts at 4 GiB, with gigabytes free:
+Yes, ITRUNCATED is a flush-on-close mitigation for an unsafe
+application overwrite anti-pattern, and fsync() before close negates
+the need for mitigation (i.e. application is attempting to write
+safely) and so removes ITRUNCATED as flush-on-close is no longer
+needed to mitigate broken application file overwrite behaviour.
 
-  page allocation failure: order:0, mode:0xcc4(GFP_KERNEL|GFP_DMA32), [...]
-  Call Trace:
-  [...]
-   warn_alloc+0xea/0x100
-   __alloc_pages_slowpath.constprop.0+0x8bc/0xf4a
-  [...]
-   dmam_alloc_attrs+0x50/0x98
-   dw_pcie_msi_host_init+0xe0/0x26a
-   dw_pcie_host_init+0x2fa/0x45e
-  [...]
-  Mem-Info:
-  [...]
-   free:1442450 free_pcp:0 free_cma:0
-  [...]
-  Failed to allocate 32-bit MSI address
+If we trigger flush on close, the implication is that the
+application is not going to come back to this file and write it
+again. Hence in that case, it is better to also trigger post-eof
+block removal whilst this inode is hot in the CPU cache, rather than
+having to do it at inode reclaim time or via background GC on a cold
+CPU cache.
 
-Pass __GFP_NOWARN to the 32-bit attempt; dmam_alloc_coherent() turns it
-into DMA_ATTR_NO_WARN for the DMA layer as well. The driver's own
-dev_warn() still reports that the 32-bit allocation failed, which is
-what matters: endpoints that only support 32-bit MSI addresses will not
-get MSIs. A failure of the 64-bit attempt is still reported as before.
+> If writeback occurs while the file is being written, or if fsync()
+> is called before close(), XFS_ITRUNCATED is cleared. Consequently,
+> when close() is subsequently called, xfs_iflags_test_and_clear()
+> evaluates to false, XFS_EOFBLOCKS_RELEASED is never cleared, and
+> xfs_free_eofblocks() is skipped.
 
-The K3's PCIe controller is not supported in mainline yet; this was
-seen with an out-of-tree glue driver that calls dw_pcie_host_init(). The
-path is generic, though: any DWC host whose "config" window is above
-4 GiB and which has no memory below 4 GiB takes it.
+Which is perfectly fine, and behaviour as intended. There has been
+an open/write/close behaviour observed, fsync has negated the need
+for flush-on-close but it implies nothing about the already observed
+open-write-close IO pattern that has triggered the
+XFS_EOFBLOCKS_RELEASED file fragmentation mitigation.
 
-The problem was diagnosed, and this change and changelog drafted, with
-an AI coding assistant (Claude, Anthropic). Tested on a SpacemiT K3
-Pico-ITX: the warn_alloc() splat is gone, the dev_warn() remains, and
-the port's devices get their MSIs from the 64-bit target address.
+> If an open reference (such as a loop device) pins the inode in
+> memory, the post-EOF blocks remain allocated permanently, causing
+> tools and tests (such as LTP swapon04) to observe leaked blocks
+> beyond EOF.
 
-Fixes: f3a296405b6e ("PCI: dwc: Strengthen the MSI address allocation logic")
-Signed-off-by: Yuri Zaporozhets <yuriz@vodafonemail.de>
----
- drivers/pci/controller/dwc/pcie-designware-host.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This behaviour does not 'leak blocks beyond EOF'. XFS will reclaim
+then periodically if the inode goes idle (background block GC runs
+every 5 minutes), low free space triggers block GC, or when the
+inode is evicted from the cache.
 
-diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
-index ab343ed53ba5..0ac669c26afe 100644
---- a/drivers/pci/controller/dwc/pcie-designware-host.c
-+++ b/drivers/pci/controller/dwc/pcie-designware-host.c
-@@ -375,7 +375,7 @@ int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
- 	ret = dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
- 	if (!ret)
- 		msi_vaddr = dmam_alloc_coherent(dev, sizeof(u64), &pp->msi_data,
--						GFP_KERNEL);
-+						GFP_KERNEL | __GFP_NOWARN);
- 
- 	if (!msi_vaddr) {
- 		dev_warn(dev, "Failed to allocate 32-bit MSI address\n");
+There is no specification that requires 'st_blocks must exactly
+match the amount of data the application wrote'. XFS has had this
+"post eof block allocation observable by stat" behaviour for a long
+time (i.e.  25+ years).
+
+Further, think about what reflink copies and deduplication imply for
+st_blocks. Do you account shared blocks as allocated to that file or
+not? That's not defined in any specification, either...
+
+Hence any test that assumes all filesystems will have the exact same
+block count reported for a specific amount of data written by an
+application is simply a broken test.
+
+> The issue can be easily and deterministically reproduced on XFS using
+> fsync():
+>  1. Create a file, write data, and close it (sets in-core
+>     XFS_EOFBLOCKS_RELEASED = 1).
+
+Yup, it removed post-eof blocks on close().
+
+>  2. Re-open with O_TRUNC (sets XFS_ITRUNCATED = 1) and write 16 MiB
+>     sequentially (allocates 32 MiB / 65408 blocks due to speculative
+>     preallocation).
+
+Yup, we now have an repeated open/write/close pattern, and we have a
+need for flush-on-close because this is an unsafe overwrite pattern
+(i.e. ITRUNCATED is set)
+
+>  3. Call fsync(fd) before close(): xfs_file_fsync() clears
+>     XFS_ITRUNCATED.
+
+Yup, no need for flush-on-close any more because we don't have to
+mitigate an unsafe application write pattern.
+
+>  4. Call close(fd): xfs_file_release() sees XFS_ITRUNCATED is 0,
+>     leaves XFS_EOFBLOCKS_RELEASED set, and skips xfs_free_eofblocks().
+
+Yup, as intended - there has been an repeated open/write/close
+pattern observed.
+
+>  5. stat() reports st_blocks = 65408 (32 MiB) instead of 32768 (16 MiB).
+>     Any subsequent swapon discard punches only the 16 MiB swap area,
+>     leaving 32648 blocks and failing discard assertions.
+
+Yup, st_blocks is is correct, we've got 32MB of blocks allocated at
+this point for the file, and when the inode is reclaimed or blockgc
+runs, it will be cleaned up back to match EOF.
+
+Everything seems to be working as intended...
+
+Cheers,
+
+Dave.
 -- 
-2.55.0
-
+Dave Chinner
+dgc@kernel.org
