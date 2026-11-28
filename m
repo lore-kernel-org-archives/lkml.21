@@ -1,60 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.87.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903219;
-	b=me0lO6wDaOTXHfi32j0nxHm2/zcw1YkVmDOiDChKaoEzDGY8G9BQ1eaZWmytuSfL9rXZ
-	 z9KA7rK4VXHbSd+45J+1a7wXK6CoRN90rKD96xI+pA84YvPRRsKYl+S9e2QjfWlyWR1L8
-	 FERHXQ+aQMoHF7k+XQjS3nESRwdYYvnSbvcK5y1plM9PHtS6bZqycyGyJAklnzNsIrCp+
-	 hZlSaXqBHGn2QdQ0KsgieM3T2Ju73nTvbYogoNnRFoOuv+uQobivHzA4FIZvhy79BgsrF
-	 W37e125twCaqrOwbGKYg36izQ9JYoFWWn1m2xNL4Gx9onwH4J1tr4U9EGbpv+JKFS7g==
+	t=1795903357;
+	b=tBe9/KgWVDT6L35CzaAKa3d8dHdU4JcH9CYJyxQLtnXl8LfP+9DvG9R7loaarZQUQxxF
+	 dT/+7L6+QY7MXdZqOg3/F5ybdq+wXlPbBvEn49egeMPUEV8veND5HRwL/DbVGmtYjZDA3
+	 ts7JLQLHpQtanMIBT2aVsYDQnmBFv9ohiG7tiBIT61oNz4YJYIjCAI64JcGdzELiSz1sQ
+	 qvtYDQVWzxd1J55pJI62XWFqAXHN8Y4DqdOl6HrAyK38qqSZ9GdJ0LJKknO1SZEUd4qUF
+	 xXWJIwOfKWYBH/yhM0xlasnD25AOYb1Vy5rnfFnZ02jTM5K1/Cq1+MoscoltL+xIjTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903219;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=61fNCQkXc1ZzCjgd1W718WD8MQWP4E/rMXfAFIaFiKQ=;
-	b=nNaCFhD3J2F7C3+CUpqxQU1Hks1DCd88DyUk40YUFCXMwfG4on8TyufDG8WLAcbnfXVL
-	 h2aBdtveKXeS3W3GoqHO4ItCi3UGN4WI36imua5ob2D0oRUP4DfNRLog0kHN2xKoDrtsO
-	 /kNIiDjo1KyFf9T0dZRnJHnocAUbW/2CooigWNklaRQc3sIp/mBqtzs5cfnVWW/mNSw4H
-	 +9DsqYAB58dX7vt5gKh1wXK4E/onag9bNJ6sgkbjcFy5VZ+5xj2q0/yjiURBXL98KH5Fm
-	 avJiSph4OdS1sVzXZ+gDlRDeOcIlxX1qNLfRP3iVubhLezADsUJ5xLgrZVCgRLp90hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903357;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ:
+	 X-Apple-Category-Label;
+	bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=;
+	b=IlskAnt69UyPHxOEUxzj2kt1iCHnfBAXgCzw8iMU1DpciLtIS6hJA9DuXIOHSlb/McsD
+	 +QsfnGMSVpAZ0Uh0OW7AqqYPATDX5j+ShnskckXiCziSGFRwxWLFsSS1UUc+eqEN+D41I
+	 Mk5GLMOVZOFeoKQN5+cvDhS5z1Bh9OUQ9n7peLGMav6GSybizfcunlV1IwHZEhn3CzcXS
+	 Vvtucdx/8oCzz+163zIxRflmQmFN2xTj/xtTxMGgWGMkLRp2N8WyyeD7ulNw+8Kst8b2V
+	 VIJE2bhei/NmOYeknY5ELUkmxEgYxmILnMMuKOCy69bQ1lgcK8Yi/tczI37oMJ7p95g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JGMNDh/M";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D;
+	arc=none smtp.remote-ip=57.103.87.40
+Received: from outbound.qs.icloud.com (qs-2001d-snip4-7.eps.apple.com [57.103.87.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 325FD606A323;
-	Sat, 28 Nov 2026 22:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987B2606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 987B2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGMNDh/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D84E1F000C1;
-	Sat, 28 Nov 2026 22:00:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903218;
-	bh=61fNCQkXc1ZzCjgd1W718WD8MQWP4E/rMXfAFIaFiKQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JGMNDh/MEkA0qhC1orhe6uduVZJ5TChxHTqkx7bQkonoRxe/6PoQLFcH9CYo46AJd
-	 o2tUVBQYSY3+PoxlT1aXgBXApcfH09g7X/5MChm3PX03WqLOkR7gokp7Ers9stZEH2
-	 tfdcK6kcSwMJg1JsGBiQ7zmLpDG+8QabdMsWslWTEr9SkBQyvkJomCBJ2q4NV6wKX8
-	 B+cJe9wiV8Gc9rkYx+Bt5D//aUfsMnxlUMKVKToxDjXUZgXZj87+CeZcdK2NoILhL9
-	 dOSqiJjkn3r35d279J29+kdUNgQ05FmzbbyNF6Hm/WY9YqivLe86hDWBHmw0DZzYG6
-	 4TifW3IUDa0Aw==
-Date: Sat, 28 Nov 2026 22:00:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Radu Sabau via B4 Relay <devnull+radu.sabau.analog.com@kernel.org>
-Cc: radu.sabau@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Ramona
- Gradinariu <ramona.bolboaca13@gmail.com>, linux-iio@vger.kernel.org,
- linux@analog.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 6/7] iio: imu: adis16607: Add FIFO-based buffered
- capture
-Message-ID: <20261128220010.5d1235fe@jic23-hlaptop>
-In-Reply-To: <20261123-adis-fifo-v1-6-f6ad9e493e19@analog.com>
-References: <20261123-adis-fifo-v1-0-f6ad9e493e19@analog.com>
-	<20261123-adis-fifo-v1-6-f6ad9e493e19@analog.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=wHfHuW2D
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPS id 6C39718001EB;
+	Sat, 28 Nov 2026 22:02:32 +0000 (UTC)
+X-ICL-RepId: 01a2242e-6e32-7a1a-a6d9-b88eb83dbcb5
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1795903355; x=1827439355; bh=C55kFjvkcv2uK3KDohjD3OZtHWpTzju7Qi/q4RA3e0Y=; h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme; b=wHfHuW2DfZRD3w2evU5P1phQ1XGxTvba4qyGzqbOpukRIBw2mJWS923D+pUtvV/JZuRLA2FuIADACtFqRfDBXBgrTQAsNXIAFYh4a/QDo/JdeoXoEzQz8GHCMC/h/+o4rj2lAMVBOhuNECPp8otFTRxf11Xo7BNciM4naDdVNXtRFqEJwOBf//XSluFdjaLg8eSWp0jbFoGBW7looQduWy1xxOIBkVggYVe66UOfE6oL9Iyc7mOldWL4G1tAU225hSHncnd8g0txsZozBfp2Hts3ECqDVTswHeGi/ZBsvrbU/wkmvDWoptIK8O2fCbFjr7qncFV29mnW1dETxSldCA==
+Received: from [127.0.0.1] (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-11 (Postfix) with ESMTPSA id 3553B180022E;
+	Sat, 28 Nov 2026 22:02:30 +0000 (UTC)
+From: Sofus Forstreuter <sofus.c@icloud.com>
+Date: Sat, 28 Nov 2026 23:02:20 +0100
+Subject: [PATCH v4 01/17] dt-bindings: media: add apple,avd
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,129 +56,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-avd-v4-1-35ad7d52c842@icloud.com>
+References: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+In-Reply-To: <20261128-avd-v4-0-35ad7d52c842@icloud.com>
+To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
+ Neal Gompa <neal@gompa.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Sofus Forstreuter <sofus.c@icloud.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, Heiko Stuebner <heiko@sntech.de>
+Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6uP7n2ljpJJQ
+ Mi+QbMtzNT92X0uJBQ93gUcz2fsa9Vyg7BuTBRQkRt3+hOZHhDAqFEHnbnVxQTo5TS59fEh7Ym3
+ Py50OoJwu6KcG6RLZf4pdlspzGdyTRw=
+X-Proofpoint-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Authority-Info-Out: v=2.4 cv=IuGL47/g c=1 sm=1 tr=0 ts=6b0b4f7a
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=x7bEGLp0ZPQA:10 a=kLM9Tyy99jAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=AZoGnDOZhPiq548KR6q9:22 a=S9oidJ0X30WSrBQ5NySO:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=v3ZZPjhaAAAA:8 a=WCOQ0BZNcKcpk45iT-AA:9 a=QEXdDO2ut3YA:10
+ a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: TBulYud36mj-e66NVFIG-abqdDsDkNVW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA4NyBTYWx0ZWRfX6iY02FmU+WbB
+ S5j5Vuo950XRJ9uSZVf3W/3yeMVEtPD02g0RU/e1W5CJL3K57gaqH5gdEYnmml5qNxDuEJL7obD
+ Zx0oBRtwIobHnL3KkCNhvzQVJ7bXhHI7sYQSvjaGbPSjw+XgzilRtjPOEhVkouqyv662APWzWHy
+ Y8trWCVny3vNIXk20NW0UQNsn5EXVVHBHUlIBA2L2XuH4Ksdc/JF25KHHwtiajUzUKcqYjcOeaz
+ I5OERlbBdFyRzkYRx/qW5EoDNWKyL7KQ07KuBzAzh2uSvk2Ez0avH8TBbGDsap1tknzE6hX26fS
+ PTppqGgTr4SToM3Ylsbz1krkNJ7vU02xEYiFRfBEi8HSXJdIwbVTiuOMpIns88=
+X-JNJ: AAAAAAABvDUfbULxnG5z4F+/I6Jeh9LdgwQmQzeRfzait5GBcdB7qYEpUB9NC8XS1DoFBh
+ HNFRVCwhUfoobx3qooJJnZmyUF16X5Zczu/VAuJrw1BRPU/4c3XBmWZqsQJ+A8MRDQl6z7
+ KrQ2dmDu+xPEFf4KPwGyTXqjRQuJKbalGdD/wAevqP+P0gubbHTBysRzoLPufFfEVzlNUX
+ 8W6WvMKEnhjGvt1bV5F+yLuSMejCkM94QSpGKxgP3+GGu9wGAQojTXZHNNNxJAdtuFDsIr
+ c2Nsx5s83LNiiMkHOxpjS5d7mRpSZGXaAa4EUft8HKxPfRyLmzyGjPL8Hz62vHaaG1SIo/
+ QCGL2iFTv9g04NdYgsCG54jGDwROOIuyNcwiCqBzLhmsmvD7FiZd2YM6ecHOcGwjDh9v7a
+ o4Lwi2Yxw3dZCXXy9+Y9pphdSgXDQ2Wb+3WYsyL1RtNp7+evfNYkTRnCSZgEkWcFNwhRe/
+ xctr/i7TagHlvDG88RWDBy3wIArfHQOKjrW6jamiqCQHs5Q3fLskwxkhCdPuUf6TWFRtqM
+ ulQ8Obg0JA9EtJTB1elyATg9FArtWoUn+5KQRFTqLx1c3iU7puZ57VMOQFQLbCMd5pHSsM
+ F7Rct6F0TU8QT5eo0PWVxYAgKPu7yO2s9MhJKw1UTsWl5LlMJJEYhcEbRtgtuDexKDwYck
+ Hs304RmpnXLiwFZCFkxVXMKtjH/GHZ3PavGiy6CORNSG1fYl736jyZYDuEnr2aMBx7apxu
+ cdhD+LzLFnwgYxVErXhJlbgpiRzYKWlhx+DBcpgLJGQ6wgM+w+IT8G0HwYYs01ooMxJrCG
+ ncXckMtPIW6mycY/FaQ4gXcT7jEp3asQCcvdtbbyZw/UwzipWG+DOszvUW0dgNi5AQNwEE
+ 99Hwh1FUIHr82VEviI9h0gg6sXxZNmM/4P2bgy7fwXq0trS/LxpCXG6BFpBbW1
+X-Apple-Category-Label: ODA4MzgyMTIwOiRjYXRlZ29yeSRfUGVyc29uYWws
 
-On Mon, 23 Nov 2026 15:25:30 +0200
-Radu Sabau via B4 Relay <devnull+radu.sabau.analog.com@kernel.org> wrote:
+Document the Apple Video Decoder. A hardware video decoder present on
+Apple hardware.
 
-> From: Radu Sabau <radu.sabau@analog.com>
-> 
-> Add buffered capture via the device's hardware FIFO, the only capture
-> mode this driver supports. Popping the FIFO uses a dedicated command and
-> payload format (FIFO_DATA_CMD, 52 bytes, no checksum). The channels are
-> described as big endian words with the value in their upper bits, as the
-> device sends them, so the samples are copied to the buffer unchanged.
-> 
-> The samples go to a kfifo buffer set up with the adislib kfifo helper,
-> filled from a threaded interrupt: the device raises one interrupt per
-> watermark, not per sample, so there is nothing to trigger on. The
-> watermark-met condition is signaled via DEV_NOK on the device's one
-> interrupt pin, which stays asserted until DIAG_STAT is read and cleared.
-> The interrupt is therefore level-triggered and oneshot, and it is enabled
-> only while the buffer is. DEV_NOK fires on any DIAG_STAT flag, not just
-> FIFO_THRESH_MET, so the handler checks that specific bit before popping
-> anything and leaves interrupts it did not raise to the core. DR_GPIO_MASK
-> stays enabled unconditionally: DR pulses drive the FIFO controller's
-> internal sample enqueue, independent of pin routing.
-> 
-> Watermark is configurable via the standard hwfifo_set_watermark callback
-> and the usual hwfifo_* sysfs attributes. Changing the sampling frequency
-> while the buffer is enabled returns -EBUSY, as the decimation can't change
-> during capture.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Neal Gompa <neal@gompa.dev>
+Signed-off-by: Sofus Forstreuter <sofus.c@icloud.com>
+---
+ .../devicetree/bindings/media/apple,avd.yaml       | 127 +++++++++++++++++++++
+ MAINTAINERS                                        |   1 +
+ 2 files changed, 128 insertions(+)
 
-Unless I read it wrong, this changes the driver from doing some useful
-stuff without interrupts being wired, to nothing at all. That is not
-a change we should make in an upstream driver (even if maybe this
-lands in the same cycle).
+diff --git a/Documentation/devicetree/bindings/media/apple,avd.yaml b/Documentation/devicetree/bindings/media/apple,avd.yaml
+new file mode 100644
+index 000000000000..108b4971914a
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/apple,avd.yaml
+@@ -0,0 +1,127 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/apple,avd.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Apple Video Decoder (AVD)
++
++description: |
++  AVD is a stateless video decode IP block present on Apple devices.
++  Notably it includes an ARM Cortex-M3 and associated DMA controller.
++  AVD is capable of decoding H264, H265, VP9 and AV1 on newer SoCs.
++
++  The IP does not change much, with changes being mostly the CM3 having more
++  memory and interrupts.
++
++maintainers:
++  - Sofus Forstreuter <sofus.c@icloud.com>
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - apple,t6030-avd
++              - apple,t6031-avd
++          - const: apple,t8122-avd
++      - enum:
++          - apple,t6000-avd
++          - apple,t6020-avd
++          - apple,t8103-avd
++          - apple,t8112-avd
++          - apple,t8122-avd
++
++  reg:
++    items:
++      - description: DMA control
++      - description: Cortex-M3 code (unsigned)
++      - description: Cortex-M3 sram
++      - description: Mailbox
++      - description: Video decode control
++
++  reg-names:
++    items:
++      - const: piodma
++      - const: code
++      - const: sram
++      - const: mbox
++      - const: ctrl
++
++  iommus:
++    items:
++      - description: Decode related
++      - description: DMA controller
++
++  power-domains:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  interrupts:
++    items:
++      - description: mailbox 0
++      - description: mailbox 1
++      - description: mailbox 2
++      - description: mailbox 3
++      - description: flag 0
++      - description: flag 1
++      - description: DMA status
++    description: |
++      Notably there are no decode related interrupts. All decode related
++      interrupts are sent to the CM3.
++
++  interrupt-names:
++    items:
++      - const: mbox0
++      - const: mbox1
++      - const: mbox2
++      - const: mbox3
++      - const: flag0
++      - const: flag1
++      - const: piodma
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - reg-names
++  - iommus
++  - power-domains
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/apple-aic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        video-codec@289070000 {
++            compatible = "apple,t8122-avd";
++            reg = <0x2 0x89070000 0x0 0x4000>,
++                  <0x2 0x89080000 0x0 0x10000>,
++                  <0x2 0x89092000 0x0 0x14000>,
++                  <0x2 0x890a4000 0x0 0x4000>,
++                  <0x2 0x89100000 0x0 0x10000>;
++            reg-names = "piodma", "code", "sram", "mbox", "ctrl";
++            interrupt-parent = <&aic>;
++            interrupts = <AIC_IRQ 679 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 680 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 681 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 682 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 683 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 684 IRQ_TYPE_LEVEL_HIGH>,
++                         <AIC_IRQ 685 IRQ_TYPE_LEVEL_HIGH>;
++            interrupt-names = "mbox0", "mbox1", "mbox2", "mbox3",
++                              "flag0", "flag1", "piodma";
++            power-domains = <&ps_avd_sys>;
++            resets = <&ps_avd_sys>;
++            iommus = <&avd_dart 0>, <&avd_dart 1>;
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f72ce07a4e38..5dd197078130 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2736,6 +2736,7 @@ F:	Documentation/devicetree/bindings/iommu/apple,dart.yaml
+ F:	Documentation/devicetree/bindings/iommu/apple,sart.yaml
+ F:	Documentation/devicetree/bindings/leds/backlight/apple,dwi-bl.yaml
+ F:	Documentation/devicetree/bindings/mailbox/apple,mailbox.yaml
++F:	Documentation/devicetree/bindings/media/apple,avd.yaml
+ F:	Documentation/devicetree/bindings/mfd/apple,smc.yaml
+ F:	Documentation/devicetree/bindings/net/bluetooth/brcm,bcm4377-bluetooth.yaml
+ F:	Documentation/devicetree/bindings/nvme/apple,nvme-ans.yaml
 
-Jonathan
-
-> 
-> Signed-off-by: Radu Sabau <radu.sabau@analog.com>
-
-> diff --git a/drivers/iio/imu/adis16607.c b/drivers/iio/imu/adis16607.c
-> index 749ed7445f73..60433c97a855 100644
-> --- a/drivers/iio/imu/adis16607.c
-> +++ b/drivers/iio/imu/adis16607.c
-
-
-
-> +static int adis16607_buffer_postenable(struct iio_dev *indio_dev)
-> +{
-> +	struct adis16607 *st = iio_priv(indio_dev);
-> +	struct adis *adis = &st->adis;
-> +	u16 threshold;
-> +	int ret;
-> +
-> +	adis_dev_auto_lock(adis);
-> +
-> +	/* Flush FIFO to start clean */
-> +	ret = __adis_write_reg_16(adis, ADIS16607_REG_USER_FIFO_CFG,
-> +				  ADIS16607_FIFO_FLUSH_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Enable FIFO with watermark threshold (in word count) */
-> +	threshold = st->fifo_watermark * ADIS16607_FIFO_WORDS_PER_SAMPLE;
-> +	ret = __adis_write_reg_16(adis, ADIS16607_REG_USER_FIFO_CFG,
-> +				  threshold & ADIS16607_FIFO_THR_MASK);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * The device cannot mask DEV_NOK for us: unrouting it leaves the pin
-> +	 * on its weak pull-up, which reads as asserted. Mask it on the host.
-> +	 */
-
-Ah. This is the comment we need for the earlier patches.  Is that generally
-true for all the kfifo supported devices, or should we be using some sort
-of flag to let the adis helper know if this is required?
-
-> +	enable_irq(adis->spi->irq);
-> +
-> +	return 0;
-> +}
-
->  
->  /*
-> @@ -814,6 +1158,7 @@ static const struct adis_data adis16607_data = {
->  	.diag_stat_size = 2,
->  	.prod_id_reg = ADIS16607_REG_DEV_ID,
->  	.prod_id = 0x6000,
-> +	.has_fifo = true,
->  	.unmasked_drdy = true,
->  	.init = adis16607_init,
->  	.self_test = adis16607_self_test,
-> @@ -972,7 +1317,19 @@ static int adis16607_probe(struct spi_device *spi)
->  	indio_dev->info = &adis16607_info;
->  	indio_dev->modes = INDIO_DIRECT_MODE;
->  
-> +	if (!spi->irq)
-> +		return dev_err_probe(dev, -EINVAL, "interrupt is required\n");
-
-The driver is upstream without that requirement. We should not add it now as
-I assume it works to some degree without it?  Just modify the reported channels
-etc to have it support current functionality if no irq.  That probably means
-multiple iio_info, possibly channels etc.
-
-
-> +
-> +	/* The core's default; the device watermark follows buffer/watermark */
-> +	st->fifo_watermark = 1;
-> +
->  	st->adis.ops = &adis16607_ops;
-> +	/*
-> +	 * DEV_NOK is the OR of the DIAG_STAT flags and stays high until
-> +	 * DIAG_STAT is read. Use a level interrupt so a flag raised while it
-> +	 * is already high is not lost.
-> +	 */
-> +	st->adis.irq_flag = IRQF_TRIGGER_HIGH;
-For a modern driver explain why we don't get this from the firmware.
-
-Thanks,
-
-Jonathan
-
->  
+-- 
+2.56.0
 
