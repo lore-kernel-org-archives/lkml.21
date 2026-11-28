@@ -1,103 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795887590;
-	b=FYmmJtpUM+2qPs/JelZTuftfoAWtHKWYWAs8BC5CfZflBYm2o/ovT7orxO990Ix1dPmH
-	 EyZUtLyoS9Iz2j5lczKdhlyLC8v7mXN51yrlVFwCfuvYZx+VKD1B4198w9V5BjKBG/oEm
-	 eXV8V9B3KVXOGIZ8dNeHBrob4hYmgmpKKaOAHQd4iD0d9iduCZGuNPwReLdMbrHlJ4mJg
-	 RQePL+rRYTVXlxT7oKVJJD8V90iTG3uFKIXyLg86Tzx2L03b5wSk+HzBd4HEll5kHnOgc
-	 UDnvCMOaQPNdXwyC8x4VH2e5diyQRZutmY4/Qtdd7DIyItjkQwvjV0xhD+fA0IP7SOQ==
+	t=1795887767;
+	b=L7e/dJfTyK5jSYIkQAcDNqCxKQlCBFHxUdVqt/x0sTwI9VcPVurw5em07yiO6UPX3w43
+	 6c9g0c+AbVtUk1g6/N+KMYWhJeFo2vDgvDHjM/8DLzJLtchXQUI0wYIxHPVYF3fprcolH
+	 JotyhjDSo0C1ORMyUclcHg2WG3JN8HKBpJGLsFH2zc92smb91/XIZ60zMZI20n3yqOiXt
+	 jLhXUtwLztNmaFRpWhFKEzczW35k2na1UDuD+LAMfF8F3GRvifm27IdOOZg1BreOMdAvM
+	 PeXrs14oahgcmrVzyZjUysdENC17Clf5IxY8132KoXVtbejj+u3VX4s/aqHRcKibXyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795887590;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-	b=0iHGIHlUraoRkqKfuJGZwQFYXH1hbZQsotAu8GjcLkKZtXsCAnx3/RvVgBngahrLyrwk
-	 HMP870abiF6SwjJ+Aiw5LgQ2LRD336SZz97cv1rSkfQghf84gkQUpvrl1ac/W3LFmTbj9
-	 UdRS+dRTamv8b18n9+jiDolQeov1BhI2e+P6SK3ymicXzdssb37wb7kjr43SseT8wpiuK
-	 4HtCdUQ6/Oj2YxgPPYUKkRMbBoGahL9Oown+wM1MwdEYJ4qTcrSS83PeWBPJb6allnaqb
-	 kuCmHgd7Hz94c4/JHsFyVDv+8K1EyugOTcjDV9MlA1OvYbWKnTITh7RKdKbTuZiIKhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795887767;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=3y8o5rf93bMJe/qkYCNtnd/Fwl4nGibxk4LovORGw/E=;
+	b=Cve1VyPr9jbKeBivTL2l/XhPCRxeKNPDyQQAJVIgqD4EI0WCdqbtlAqVBHgMzWcrue4/
+	 QPcMKHgftyWEvPNsmrMWJjDLKvvNogELp0iRccgQ2Gd62wY7oSoX8Bh24qN4Q67IHSFVS
+	 boDWhMgtYr0RHJyaIVc68Vvp3jfCMEXABCOhadCmSYF4jS8VHVBaGKOwTFtARtvVtTVfo
+	 1/j8+XjcO/pGQm+AvhqrH1IFLE5Vo60Hg6MZxDzRmOruXmvipdKtj0C5numvGi3gMLykk
+	 NLt1R1QqfHUZ3o2mCxvweFHU4keIHEnBs0pj0zvKZi5Jao6pFHjW9BeZzs7YD3M6esg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i/ipviWc";
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BIh0mmPW;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F05606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32F05606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33298606A326
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33298606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i/ipviWc
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so6103074a91.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 09:39:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795887589; x=1796492389; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-        b=i/ipviWcrQbf050UlNPYi8iFBOOLA44Z0qvA0fkZVlHK6U73/wnwLXMG7+FjBvOzJD
-         ebdm2E0c9GDzkERZE9mIevqSjmb8gFI3P6mZCv1m5pZjVuIVa3Zxt9n9uNXcdEhGSSGS
-         S5NW7xaYgsssrGF4ZAtlf083GtHZeaOIeT5KqlWiubDQzp4K/npPRToo0UTOppjhGZSM
-         N1MAcVJwYy96KdaxcMH95GL3hEWmRP6fSZdxb53ddyqUjHxId42GG4u2461y6avayZws
-         6YvhV2P898BIgTptvTv1yIe/bYerm6GVSP5y3+fuEVEiImTvsOBJe9q+MUEsfG/QyNxp
-         eFZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795887589; x=1796492389;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
-         :from:subject:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DPsvdnhtcQ/tR4f8xsM9lCoZbg2vyp43Jjo6UrqTse8=;
-        b=xdtWpa8iCpUTmfRZtJQ+t1hkMwIHY7iW10CIwq6tFzHuv2PPfaGHoqselUyT5zWAnC
-         GvMfZo30ZmN49wAdrIVVe5SwZE7AENh6FwPBlP3iH9Nmn6e4f3Wn7QDZLCtOeBAk3NL3
-         Rg497ht12serii9Jm/nCmqLMDnrNKlz68TW00PEY24I9KO1KtxFQOnl6nLwSVjGemoQD
-         qAQ+Aox6WV1TcdOv1BD0h3ssKlknKkOd8tLkXE935pqbSM6saXiD9t3zHlI8U7lzfQ8B
-         7uI5weJxdbKBsBhx8TSlul08ItCBi62bdM/JYqGaxhk3dSW5thpRqIVlFasDaR5gqDPn
-         +r2w==
-X-Forwarded-Encrypted: i=1; AL+hErFwcwpTIXsiVi3dAZ9AtFnEuhEjR5ViSwDAhFjthIq0xazddJq+5lAlm7/lxKD0iGFcGBJCyvIOoOrl2hc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+/97whJ5HQBlsF7Pw1vduM3sbpsLhYwuW49X510K1GMXezP9jE
-	EeQuoqOY9kclf1u/dc8pdl+jsiFzD1gwa+O2xcH5IMltCjHPFhsWrujD
-X-Gm-Gg: AZFdTZc2Rpc/6Al+kfiFeMXZQPbEV1zkmd0BMJyo+MCCnhkmi27fUqssEP4Dh3gEHTQ
-	bQdLGRFqVAv9UK4t46rXJz+EpEd6CvoJNPirkwkF8tjk0pd5zZiwsloI/x+NOzmw/tprzpbFSAC
-	0+Iu9f8vLGJEq5CNGCV5t64gEzFnGPvsLci25m+VRtMQb4QcDHivAdwRZABuOBDrP6vvihIrBFr
-	EsfaS6MFwEfdw4Mr1IEg3w+wGbeLEQScN0lupb1RmL6ewPyqWN4E61pTyiiwV7aeeejR8t/XHGN
-	ukFzRD2/jNTEz0aa5TEu6W9RwzKZnWQ0KHuBrr0f6M0GKD7KbZf2K40JX25MX1fof3tG746PCR4
-	xyao+Rpp6vsXPZvz1Lth04p5IwgC6n7GLf+j3gL6cO8Dq4ivUDh65t2NDF8G9A5VYF/Tox1nAih
-	77kh+QF9ZcHS8nKQ3L4Nergg1TesPGg4LHb2YbTYG0lRyG2XKyqGb2ebL0yEiLIey1ztGHTvpwa
-	4UMGlFfjEmMOBgljrvwiFQRIF1Qkq4/2vScXfG2eN65AjeHF6o9OAECARwvoqMD6Q+KQ2FmA2CS
-	jrnPsEJtV2Ia4G00vDddE6dmdwImRCfvCSRvXiMXz/wp3FcA2iOepsNDtPTQNA6uD4GhqH6Ygc6
-	yDCtgpf0jg5J5lJ6//jU82sSnmFuN5APj7A==
-X-Received: by 2002:a17:90b:2701:b0:3aa:fdad:7d6e with SMTP id 98e67ed59e1d1-3b41c8d9224mr27424178a91.10.1795887589397;
-        Sat, 28 Nov 2026 09:39:49 -0800 (PST)
-Received: from localhost ([153.61.198.253])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm46725942a91.4.2026.11.28.09.39.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 09:39:49 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 28 Nov 2026 17:39:48 +0000
-Message-Id: <DN710OLH9HHX.1ZTIKOGZ6L7LG@gmail.com>
-Subject: Re: [PATCH v4] rcu: Mark rcu_read_unlock_special() notrace
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Sechang Lim" <rhkrqnwk98@gmail.com>, "Paul E. McKenney"
- <paulmck@kernel.org>, "Frederic Weisbecker" <frederic@kernel.org>, "Neeraj
- Upadhyay" <neeraj.upadhyay@kernel.org>, "Joel Fernandes"
- <jfern@kernel.org>, "Josh Triplett" <josh@joshtriplett.org>, "Boqun Feng"
- <boqun@kernel.org>, "Uladzislau Rezki" <urezki@gmail.com>
-Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Lai Jiangshan" <jiangshanlai@gmail.com>,
- "Zqiang" <qiang.zhang@linux.dev>, "Puranjay Mohan" <puranjay@kernel.org>,
- "Bradley Morgan" <bradley.morgan@linux.dev>, <rcu@vger.kernel.org>,
- <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
-References: <20261128061955.174288-1-rhkrqnwk98@gmail.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BIh0mmPW
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id X3z9xgPmZOOJnXMRixpr7S; Sat, 28 Nov 2026 17:42:46 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id XMRhxBtTd0288XMRhxDKDF; Sat, 28 Nov 2026 17:42:45 +0000
+X-Authority-Analysis: v=2.4 cv=a5Iw9VSF c=1 sm=1 tr=0 ts=6b0b1295
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=iox4zFpeAAAA:8
+ a=_jlGtV7tAAAA:8 a=jRv6SZqfwPPOu8Mw20sA:9 a=CjuIK1q_8ugA:10
+ a=WzC6qhA0u3u7Ye7llzcV:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=3y8o5rf93bMJe/qkYCNtnd/Fwl4nGibxk4LovORGw/E=; b=BIh0mmPWzem1+G318kY6ef1+/C
+	5uk5PLZ2CEJ4JdNo5ZctwpMXv7J9MustqxNy4nGePPVd0xm4MR6WvNczK9hkXsNSU7Fl7iCWTzf9A
+	ThEDA+CVbScVR1yRp99K+n2Tvo7je1G+oRM6Ou5hHamTaaBdHXuH/4/m5QVF76EoSWYpFPp0FqsFr
+	+ClhcrWiAg1lSWZhviYKCCDIOAXCtwQg/C0f+t8gD+5/UMvriIfGHHBGefK0QIkVCMbraRRWBtAuB
+	TovO7mcJEtk+dzbozXZlzzCZLyNgBVQhMBpq2DoQPyn7ghDi2K8pBRafe3JlTpqyK+3ELx1KoHfL1
+	wA0TUdoA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58802 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xXMRh-000000007VH-0TSi;
+	Sat, 28 Nov 2026 23:12:45 +0530
+Date: Sat, 28 Nov 2026 09:42:44 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org, Gary Guo <gary@garyguo.net>
+Subject: Re: [PATCH v2 1/1] hwmon: Add driver for Raspberry Pi RP1 fan
+ tachometer
+Message-ID: <0d047acc-7921-4482-a130-9c630cf3f1eb@roeck-us.net>
+References: <20261124173900.31266-1-andrea.porta@suse.com>
+ <20261124173900.31266-2-andrea.porta@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,12 +88,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124173900.31266-2-andrea.porta@suse.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xXMRh-000000007VH-0TSi
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:58802
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 17
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfPQ65C2TaRJrVhkKwBh+aQ/uM5tUpV42hgTz81zO6HWCe5n1psnIzzFS1e2V+zzlxlXTLDC/rP4UEw1BY7F/4PABqsfT9wEx7gruv9LzjyMwRgIFKDJZ
+ p8NxGXUy1YzaZxpDzO4JtCfmmF2EhHdwDD3M6k2S6X4UWIzB2Gs083quCFOpl1DZFXCDpCGS6bvtEIYabxU6MMemS5D6Ce1eni3dPeoYongNVqbbQCYQaPvY
 
-On Fri, Nov 27, 2026 at 10:19 PM Sechang Lim <rhkrqnwk98@gmail.com> wrote:
-> Mark rcu_read_unlock_special() notrace. rcu_unlock_needs_exp_handling()
-> also runs with .s set, so mark it notrace too.
+On Tue, Nov 24, 2026 at 06:39:00PM +0100, Andrea della Porta wrote:
+> Add a hardware monitoring driver to support the fan tachometer on the
+> Raspberry Pi RP1 southbridge, found on the Raspberry Pi 5.
+> 
+> The RP1 PWM controller block contains an MMIO register that holds the
+> current fan speed in RPM. This register is periodically updated by the
+> RP1 internal firmware based on the tachometer pulses.
+> 
+> The RP1 PWM driver registers a "fan" auxiliary device for the
+> tachometer. This driver binds to it as an auxiliary driver and reads
+> the RPM value through rp1_pwm_read_tachometer(), exported by the PWM
+> driver in the 'RP1_PWM' symbol namespace. Since the auxiliary device is
+> a child of the PWM controller, no Device Tree node is needed and the
+> lifetime of this driver is bound to the one of the PWM controller.
+> 
+> Provides the standard hwmon sysfs attribute 'fan1_input'.
+> 
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
 
-Paul, Joel,
-pls take it via rcu tree.
+Acked-by: Guenter Roeck <linux@roeck-us.net>
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+I assume that the driver will be applied together with the changes introducing
+rp1_pwm_read_tachometer().
+
+Guenter
