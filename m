@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795900782;
-	b=5da5sKWkAS2rBdcDhrnLZIxl2Rn3x6V6blgCbTrLKT0aczAxZr9W7lYprBLCfHbuSgJt
-	 y4GUI6PS2NkxIWCXt9ft8b5wv1aBAm01bQYbo36Pwd2A94IuwgaCh92nkN8EG5rqrygsk
-	 CZYkkjmoFlOBbKIB2RPhlyOloLZjPEkWUDzL+fskFtj9KoLlCxO7qoiJsmvXpmLii9V86
-	 kF68eGFXujuaww5TfwljTjVP3NmVuarn1KTX0tbxgngJdJN4DJ63FKy6Bm9JAQoZ/nS6v
-	 fHGoMfppdjRqWCF/XMBUkjRubZYMuOfg0dmNbjPRB83vdYW7TZAP1ZHdXe0UQnY/LkA==
+	t=1795900783;
+	b=XcRsr6jsWUgB1bkU7SzrqlPFQNuyl85twre3tzhSXFV8GB3aSZqIdfwMUylU9T4BwKG7
+	 Kb1WNGCSAT48xolcpH6ByvAeRk/t7P66noDT6sCcGwAU4/euxPp7VqfmwpVkX2wloEzlZ
+	 7I1DnGIg2sqOfKC+WS5E2tgHRIPKTe21vuPJ49cuV21xc6UHNXFoFEtUBXUVdR/NSLgqk
+	 81kxsYaOJ/gosz80/c0n0j4fwmTZ5F3e1wTSA1PsBugyxG8VZK79XKGZ0N/aAsZT0BABW
+	 2717LiAupRM3eCFxMKToSlypFkCDM7URAnErkEEzo7KEI5xHElHpg4UKX34AYZmaLsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795900782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795900783;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jJn/mIBvpFGze86EWeVJTlkFQhdCqhk98dRSKSw0xuo=;
-	b=BEvKoC0LbBH4g/gRTrKvwNV69bxZGbV2HQHBs3jRnXlHLvIfwIKYwRXJ+3OjBqQKnY4n
-	 76ZI/zhkne2HdQQNPvG8SHeXlZw8vUzyoh2cBiiu2ykuM6UYgMDKYCTBvI0p1e6SYjauI
-	 Ecyr6YNuOQQBUrQw4sARorXdqg+8jgaqeMdQOCvhqOxAgie69SpE4EizxvZBfRkgqY7jj
-	 joMVjb0EmFWK8lhch60lnvfZCto4wkveA/rm8/lWhgnn1p2LxmvBrORX9vHC9OD3kjO7x
-	 cpBWzy9GbvDxxqRFu1ooJ8YhbjlsHeYwxJC+mjXzQF5rJlXEgSFzvROJ4w6ZmS5PrgA==
+	bh=iZ4TurQbEtUz8yuRBGDrsqJRNN91efg2m7aQvlF9E4s=;
+	b=cEAUwPXTbVB6TGmFu+nznTPoL1wN14nh6Em2u/GzQeStgRedHypir4H8Dk7pRuQWgsho
+	 mgJeohLEXOb7EOkzNw48tJLqZAyAiAQhHI0BqiKIn6+fT7d660mc023zvE/sn4QSgBvbl
+	 hyFzcNQ0zAA6SmmMQSUhRn+FJlrFfIDB4q/9I5zC+VKbp5sTITM3hm8dRqVbS9aj4iiJ5
+	 1uizgjiNPsMdwdI3ZpHL3F90wTMMCtfmKVKtYn/WteF74E2rwauphnRELDT83c+DBBRTN
+	 tJZ9mQGk2pfkDpynmN5w9O+4ygGoJpllob465odP53clJRcvj7ctvzMvDfyf3fAyH6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxv0nTBj;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7MKjene;
+	arc=none smtp.remote-ip=209.85.167.175
+Received: from mail-oi1-f175.google.com (mail-oi1-f175.google.com [209.85.167.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C3D606A325
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:19:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C3D606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B27C606A32C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:19:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B27C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxv0nTBj
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4f14642adb4so5599635b6e.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 13:19:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7MKjene
+Received: by mail-oi1-f175.google.com with SMTP id 5614622812f47-4a451915d8aso6494715b6e.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 13:19:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795900781; x=1796505581; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795900782; x=1796505582; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jJn/mIBvpFGze86EWeVJTlkFQhdCqhk98dRSKSw0xuo=;
-        b=wxv0nTBjy04Vwc6/GYje5zBTbgtytjQQavx+5DzKC3mdjqecFlP+Pg7+Csd2kOeq18
-         2TExCq4I0nc1eRtPbQyqe8PNguwcxAdpkTa8BNcW2dFbWvUBaVJpVXcWcF1drFKDLvYf
-         fgI9Qh/3SM+J+9kwkYJ1hmyjJ1DgvnOcoCPjBKku1oyVYGVptFAyl/f0Zt34kd3dHkCq
-         A7wguz0aay8ESp/wjKHkfxGB4B8v5hK6h3x2OyCdztDEaBGat6iFf7oe6z0TrRQ0fClz
-         //mft+eY98T01U/mZsekcSfBXjPsRilpR1PB2jiz7W5cM3By7KY/hg5DTd2S5IUhwADI
-         CpYw==
+        bh=iZ4TurQbEtUz8yuRBGDrsqJRNN91efg2m7aQvlF9E4s=;
+        b=p7MKjene5qEZcQBuWvRNEVo6w06CIqZ/LMd8cWL/Wg8W9cvsshZsXSX4Jnyk0tRbMy
+         j0Rug0gtL58ZkP2i5FYpoVzN5ezPZxCNop2gNiFdpPtCMa10ODYYM5vIDFJka7rsqW8q
+         dDKBA62sQx9KLoXNTScX6CNEUhFcG65Nd/ZXK5OSdW1J5CDAzWWdNnzsL0mxSOZBSyxP
+         5UOwW0BwnpWPN2Ldoz0P9rgY05MoUiIsC3W7bagdeDUL8mdTG1vEC0eVVNX1sV9Crk2o
+         6H7iDe71FDp6g8uG/EXrw/64HvMxRuGiuJMgjvi83gn1Hsbw1AHsUIZYjzflT0KILYnv
+         6Cjw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795900781; x=1796505581;
+        d=1e100.net; s=20260707; t=1795900782; x=1796505582;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jJn/mIBvpFGze86EWeVJTlkFQhdCqhk98dRSKSw0xuo=;
-        b=Q4PPVqcu+STj/d3DKdxtn6unAL3Fb3p9+FMp4ZR5i5eh3fuJtac2UeIJb8zjBuzToX
-         Qyl24Ih9DBGZnryeDHeEmSNlDEhUUhNvBzYvuGBqfNN6jclPONvdZAcNJWK9VaVubwDb
-         TCSW3OP4VvXpKJh4Xv13eCvU/g32v2ti6C5C8Tttz0qFXDedH92/C3EpJlvzrYRqy3ms
-         ntqjRO6q27G4RCrNNG9UsnHzsUfA+MN+lFOAfvD90hZOc/VVsCVW4mix51J1YjDddy5k
-         qqRPHYqdMf79q2YuM9vkZs9fMBNqrf3mkTdYcR27mVtRAqkRKb1LZab5+xZuK0vs/rcR
-         qwFQ==
-X-Forwarded-Encrypted: i=1; AL+hErEU7TkMBWES1ZHS1foCSJInLHWTUQpEXdacaWMPpF/B0JKn6y9InP3ZXIMqbIbqhSNnPpVbc4KZ5uXGYlw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8w+uxIRz24oMbqKIsMTlQlK48HMiM4UrOJyBd3eu25L6Gys+mS
-	UAzWZpKmJIOS9yI45brUAVthDU5wXi9zkH8kHLChJ1xkWcrugK1ZWEi6
-X-Gm-Gg: AZFdTZds6TrPwAcjWLf4Nsh8MXlVSnSVzDofpoJqD/q6gdnvYBZlmTiPOQgk2D7NVNC
-	Kb1QDWTbXOzW/ANlLICafuuUBnn7Pil3sRox/yzUui+wPSzi1a7Y3DlpmhyzAT2YaWFtSbxFX+w
-	Mn/mgypWytvXwEzdgyMx1KYAl55XOGJH8PUy/fGAbT9LkevjGAgIo4hGVjoDr6G67IiOjI7CSP4
-	dCS66yzm1C4/T7hpgOrdmBbTM/cg6IJW39K7XAH5lK7YdNoLtIAEF4s8OVku/MT33wEwiJplnt4
-	JeGpeKsHLZu7KBhxfy6+ywqybdhQi61XhIAY3nx20nj3ud16ixvdUu+Ijb0a5s5fwb8yRFx9GU/
-	Eqla6HSFoaxtxCesfQcP5ruSzaxDYOoA4v4BU1MEr5UZW9U9TKBUTRqDFTQTm4ANSPxTe9OfsYW
-	pt7Px9v28JbHMaPlQwXy5VcsYsw20PCLHsYt0X6E0VAYPRVWdGJQ5YCv/KcO4Pu9NbR5FvNOus2
-	bYSeFgX4X6Tn0jIqx7LnpMWR04qnm1Z+HrFEufOgJPJ1VjqwgVlSOKUJLjIDLNyQgi2gqYtMmxn
-	fnq+B9iLr8IwbAoRo4Oe91Ny/Bpuq9Rs4gy0gKnXxguPBamFcR5McGF/QfIEihFx09ASO+IsiW/
-	Jq4PQs9A7oCYUcgQzaXsoImQw0C6kxdJSMGkTumcUfmK7xj5Tl/NyEyPUhEmUOo9jX/qY
-X-Received: by 2002:a05:6808:c236:b0:539:4d53:170e with SMTP id 5614622812f47-57a0bb79445mr30482954b6e.43.1795900780738;
-        Sat, 28 Nov 2026 13:19:40 -0800 (PST)
+        bh=iZ4TurQbEtUz8yuRBGDrsqJRNN91efg2m7aQvlF9E4s=;
+        b=1B/SW0+x0w0PtBw+AZgJnioOaIwrGgdJhCa2ViS/Pq0wXfNCO9+RjjqKcDwTA7PIec
+         o9yZowuzIb3EiKy7htrswke3HuR+tffxtD7fVpgMxsrPpCHdJAnpP6cmacBjle51EjML
+         B4QX72l2163QxXjKLIhiQaxDKxBcMpYJTdZajt4PCdOBcyHN6/NU6K2KOQZ6WoahNCzI
+         xiySJDzLgil/cDzhZP29P4f9hFOzlWDyWovEZN1r+X4WA0M5NlyJOeFuCPHGvFkYCktP
+         +c4PiBYW67fybdIai3ucQsiOwZ4ysWErfeiJyuOFQAVA2EGOWEzQVNq9WVbezElDp0tx
+         TrbA==
+X-Forwarded-Encrypted: i=1; AL+hErGqGdxtD46HkUtdvoPYue1k1dYAoAJVVbGTg/L9tb+CE3m3C2y3RtLCB+pQeJMxCl0xpy6K04h+OMYSQOM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1t9xOv3pqt/eoLhSOwv2X671xZ+0L7tg9wUmXBu9no77eSWy/
+	LthrdiqIAe6RbONOEPu8Q6tStvDWLYkHdWtGG0xLEBFIReZxMOvR6ePh
+X-Gm-Gg: AZFdTZfQ1se5Gpr+/eblncTgr9Lby6Y/o0FCJSat/rWjS1MIxROcLYP02TquH203FS6
+	LMEfeFBATKhaidOfDwy3Wqc9dTrTelmSan38eNu/gwzluk0h7ACkfjjKI1r29C+YhFiHBX+Ly1P
+	pPoxARORsR2zd5hxekyLY5WgeF74aTX2EkOLAPO8pgY9Y5sRfqxK6kM4/2BTkKSYIkRiXYJva6o
+	99g0ETtJ8VEDcUYPPRsRFEy1jRxpEXrv21TAAT2wQCxaKnNWUq9p+hfxpd+DLc0UPcuOjdkmnvX
+	xLNasxPDLoAcNG5MpgrVCp7cvGMGa9aIOd8YHwH494MmKwfXIiAqCevNV3qeJEMPqT7bMHDImVX
+	RVliticjffnvqkQzhwLrhJ9Y7xlyLdwzjkNYOWmfZkEFC0xkzET0fczCtAsQCHb5CvrLp7I6Ew+
+	vgiVCYYGKiLiGrVKG4IARfjyxzh8r9sLKhv/ReyUWrzetoT6Qkmumckc7bFRrRz6zBaVPiagXaR
+	/NjY2cilSSJfe6iqyWEYbJd+u8tLu56vSsa6OAOX/7JILv9aJ/p5aZh67KriROycWG2VFkEN46N
+	uowt5Iz/bMNRegIUOXDpmsrI2hXZD/d7zXvrGbZcav5vbiHo9XJWwHKcMCfNQbN9aMnnqQOO59f
+	c5V6hXPLSKrTxQiIjMfjqx1q/xzDXDm6G3hmhQmC7l1VEVKE=
+X-Received: by 2002:a05:6808:1992:b0:573:fc:19af with SMTP id 5614622812f47-57a089106d2mr31107763b6e.14.1795900782052;
+        Sat, 28 Nov 2026 13:19:42 -0800 (PST)
 Received: from Wes-PC.localdomain (108-212-132-20.lightspeed.irvnca.sbcglobal.net. [108.212.132.20])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a3485a164sm20219780b6e.10.2026.11.28.13.19.39
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a3485a164sm20219780b6e.10.2026.11.28.13.19.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 13:19:39 -0800 (PST)
+        Sat, 28 Nov 2026 13:19:41 -0800 (PST)
 From: Wesley Atwell <atwellwea@gmail.com>
-To: Yuezhang Mo <yuezhang.mo@sony.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Cc: exfat@lists.linux.dev,
+To: Jan Kara <jack@suse.cz>
+Cc: linux-ext4@vger.kernel.org,
 	Wesley Atwell <atwellwea@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] exfat: free directory cluster when zeroing fails
-Date: Sat, 28 Nov 2026 14:19:21 -0700
-Message-ID: <kernel-7be3083ed7a0fec5-v1.atwellwea@gmail.com>
+Subject: [PATCH] ext2: report failed synchronous inode writes during truncate
+Date: Sat, 28 Nov 2026 14:19:22 -0700
+Message-ID: <kernel-5e344791e4b04a67-v1.atwellwea@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -100,53 +98,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a synchronous exFAT directory needs another cluster,
-exfat_find_empty_entry() allocates one and zeroes it before linking it
-into the directory. If the zeroing write fails, the function returns an
-error but leaves the new cluster allocated. The directory has not grown,
-so the cluster is unreachable and its space remains unavailable.
+For a file marked synchronous with chattr +S, ext2_setsize() writes the
+changed inode metadata before returning from truncate. It currently
+ignores the result of sync_inode_metadata(). If the inode-table write
+fails, a caller can receive success even though the new size was not
+persisted.
 
-In a QEMU guest on the exFAT dev tree, a tar extraction to a dirsync
-volume hit a targeted block write error while extending a directory.
-Tar reported EIO and the new file was absent, but the allocation bitmap
-showed one extra 4 KiB cluster in use after remount. The default
-fsck.exfat check and repair both called the volume clean.
+On an unmodified kernel from the ext2 for_next tree, a QEMU guest used
+GNU truncate to clear an 8 KiB ext2 file marked +S. A targeted write
+error on that file's inode-table block was reported by ext2, but
+ftruncate() returned 0. After an abrupt guest stop and a fault-free
+read-only mount, the original file and its hash remained. Two separate
+fault runs reproduced this result; the healthy control truncated the
+file durably.
 
-Free the newly allocated cluster on the zeroing error and return that
-error, as exfat_alloc_new_dir() already does for the analogous path.
-The healthy extraction still grows the directory. With the fix, the
-failed extraction still reports EIO but the bitmap returns to its
-original free-cluster count after remount.
+Return the synchronous metadata-write result through ext2_setsize() and
+its existing ext2_setattr() caller. With the same fault, GNU truncate
+now receives EIO in two runs; the healthy control still succeeds. This
+reports failed persistence to userspace. It does not roll back changes
+already made in memory or repair the filesystem after a device error.
 
-OpenAI Codex identified the missing rollback, drafted the fix and
-changelog, and prepared the QEMU tar extraction tests. Both kernels
-passed the healthy extraction. Under the injected write error, the fix
-preserved EIO and restored the original free-cluster count after
-remount.
+OpenAI Codex identified the ignored write result, drafted the fix and
+changelog, and prepared the QEMU truncate tests. Both fault runs on the
+changed kernel returned EIO. The healthy controls persisted the new
+file size on both kernels.
 
-Fixes: 5f2aa075070c ("exfat: add inode operations")
 Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
 ---
- fs/exfat/namei.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ fs/ext2/inode.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/exfat/namei.c b/fs/exfat/namei.c
-index 307a2130406e..d077051e7ea2 100644
---- a/fs/exfat/namei.c
-+++ b/fs/exfat/namei.c
-@@ -345,8 +345,11 @@ int exfat_find_empty_entry(struct inode *inode,
- 		if (ret)
- 			return ret;
+diff --git a/fs/ext2/inode.c b/fs/ext2/inode.c
+index 1989258aef8a..43d155bb09b6 100644
+--- a/fs/ext2/inode.c
++++ b/fs/ext2/inode.c
+@@ -1266,9 +1266,9 @@ static int ext2_setsize(struct inode *inode, loff_t newsize)
+ 	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
+ 	mark_inode_dirty(inode);
+ 	if (inode_needs_sync(inode))
+-		sync_inode_metadata(inode, 1);
++		error = sync_inode_metadata(inode, 1);
  
--		if (exfat_zeroed_cluster(inode, clu.dir))
--			return -EIO;
-+		ret = exfat_zeroed_cluster(inode, clu.dir);
-+		if (ret) {
-+			exfat_free_cluster(inode, &clu);
-+			return ret;
-+		}
+-	return 0;
++	return error;
+ }
  
- 		if (ei->start_clu == EXFAT_EOF_CLUSTER) {
- 			ei->start_clu = clu.dir;
+ static struct ext2_inode *ext2_get_inode(struct super_block *sb, ino_t ino,
 
-base-commit: 36edb65f309977762fc001c17dcab748bad4b7c1
+base-commit: cc226183b2c07b301f21af709b2f95c8c7050393
