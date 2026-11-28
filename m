@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795894301;
-	b=SPHDwx9eOd2GU8bwBDWoj7sNmLBePi3MRIcsDVsGA+lk4k23ZMORytnA6w6Yss7XL2Fk
-	 Eo5zXw/zzn+AmqhCIO+ZzIGiyIz++zDYne7U0Aj3KSGh7L8f5ZYUpC3hNbClJgDf2Gf9P
-	 QqBAn7BS1jKhzMlq7GNYZOrZJ30PTCXcBphLOOxn/7urBGNphDN4YeQYpt8h1NiEMP+f/
-	 q3F5PJFXG6trMJ89q48V0By4obEHwBm4kJItmlpk0l5o2h8dQl1esp0jRemcxK+hqc26m
-	 YwqatHGQxQgcE0a3fUZTkTppZAP1MGRWoycx5igC4nIDMfe4YC2d2YCL/vPnKLTMADw==
+	t=1795894303;
+	b=IDTaLB5dDLFJ2cXZ49vWXfzU81MLVKW6GSwftvJmpe8j2lzLgTQcFgScH6pDCdDfmC1a
+	 S5tOZSn8AKc73bH737B1L909pTOr9r0in86dzaQwF+kZMcJTMYBnXNNem8zoHast25E0Q
+	 TqvEiam4n4r4YGWG1fZZKRhLHTIVDy4F4RhqOzdaLMC04/9duMCV+sV4H2JmRnx1RSb3v
+	 Z4dBZ8Y2n/vaT212j+MWgo3ImDiQQ9IneNWEryn3y767+USiVyxwH4JF8vCVsGBfU5Jrj
+	 Jy74xST1o5v9Y8zhUfFTP0AsQWeFlo9Gho5JHk7VhUii95AhNHZwbiQBs91gPZLncAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795894301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795894303;
 	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
 	 Received:X-Original-SENDERIP:X-Original-MAILFROM:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OcfgPos7iqeEpnZPnNPWYsk2G8nHlCG1vsI3FbVSKEI=;
-	b=CDzHcKTOkipFPWn4+v6BD0OVP5nxp/X/Lj6jCL3XFn3PaLze/Gnx+O2VdyZlASymnUZ+
-	 b5TIAuEmy6z5Y3sqY9ksMbWnq+4yF7CNKWcBRvxbm9tIGtkvtPoFj2OaviBY5IaS/SaYP
-	 0G20S0iJZbBTU+B/CcOVEPHFItV6bcmra5p7u94kKI/oSqYuj+wIbilvoEm+nlRvRuVcB
-	 nduTcDjlzebfkdBMwrYjCCr93XtCy1dakapdKjiSCt+KS/VCVtV8F3sOa57YZomlLrKvT
-	 btsEs9iQE3GrMdSUZRLBJ6jTW9cdV0sURg3GWP/g9OSOTDco58qbFXCKBSc1Q2NVt/w==
+	bh=MngNdPscypaonO0l5Gor4LyBlEGi6gvrZHW3fLl/axs=;
+	b=xCDUj3XN+zUiZiP2oQgOrfUzhKwUzcaIkMNdiPRTX+IIFWJCR7fYr9ARxtdOJO7Adrkg
+	 eqp4qAVeeybGLldT8Mt4Q81bKl1hBnz5hPqCFJOJ3Bksw9cNhO/xjJrIpKa+ygqcTl663
+	 +72c1/17mL+zDd/36Q/VJUinti7UftQpszfCsuKqqWGADRw/zRYe387n8agKqg4ehhWLa
+	 OCdfcYWmodU79Ehqwg0CR4ZczvSoAw9bMhLG6FQYPkh9aJJw3ywQr2mKiY7Jer/O7i9R1
+	 0LK8UlAl1SQKnCiHHxLfb8bWwIm38XeEDwgzcVxra+smQQZS8gztBfFqsQcniGlH7Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lge.com;
 	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.51
-Received: from lgeamrelo11.lge.com (lgeamrelo11.lge.com [156.147.23.51])
+	arc=none smtp.remote-ip=156.147.23.53
+Received: from lgeamrelo13.lge.com (lgeamrelo13.lge.com [156.147.23.53])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE902606A329
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE902606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5385A606A686
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5385A606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
 Received: from unknown (HELO lgeamrelo02.lge.com) (156.147.1.126)
-	by 156.147.23.51 with ESMTP; 29 Nov 2026 04:31:33 +0900
+	by 156.147.23.53 with ESMTP; 29 Nov 2026 04:31:35 +0900
 X-Original-SENDERIP: 156.147.1.126
 X-Original-MAILFROM: trieu2.huynh@lge.com
 Received: from unknown (HELO trieu2-huynh-trieuhpn-ubuntu24.bee-live.svc.cluster.local) (10.159.39.62)
-	by 156.147.1.126 with ESMTP; 29 Nov 2026 04:31:32 +0900
+	by 156.147.1.126 with ESMTP; 29 Nov 2026 04:31:35 +0900
 X-Original-SENDERIP: 10.159.39.62
 X-Original-MAILFROM: trieu2.huynh@lge.com
 From: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
@@ -46,9 +46,9 @@ Cc: linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
-Subject: [RFC PATCH 2/6] PM: hibernate: share compression record helpers
-Date: Sun, 29 Nov 2026 04:31:23 +0900
-Message-ID: <20261128193127.16638-3-trieu2.huynh@lge.com>
+Subject: [RFC PATCH 4/6] PM: hibernate: write compress-on-copy records directly
+Date: Sun, 29 Nov 2026 04:31:25 +0900
+Message-ID: <20261128193127.16638-5-trieu2.huynh@lge.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261128193127.16638-1-trieu2.huynh@lge.com>
 References: <20261128193127.16638-1-trieu2.huynh@lge.com>
@@ -63,151 +63,370 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Move the hibernation compression algorithm names (COMPRESSION_ALGO_LZO,
-COMPRESSION_ALGO_LZ4) and compressed record sizing macros (UNC_*, CMP_*,
-bytes_worst_compress()) into kernel/power/power.h so snapshot.c and
-swap.c can share them.  Also factor out write_compressed_record() from
-save_compressed_image() in kernel/power/swap.c so an upcoming direct
-compressed writer can reuse the same bounce-page write loop.
+The compress-on-copy pool already holds compressed data records.  The stock
+compressed writer, however, reads the decompressed stream from
+snapshot_read_next() and compresses it again.  That second pass wastes CPU
+in swap-out and does not use the pool layout.
 
-No functional change.
+Write the pool records directly in the existing compressed image format
+using a single direct-map bounce page so swap_write_page() never receives a
+vmalloc staging address in its synchronous I/O fallback path.  The header
+and metadata pages still go through snapshot_read_next(); the metadata
+chunks are compressed while writing.  The data records are then emitted
+from the pool as a size_t compressed length followed by the compressed
+bytes and page padding.  The writer sets reqd_free_pages(), reports the
+total compressed payload bytes in kbytes to match the stock compressed
+writer, and reuses swap_write_page(), hib_bio_batch and CMP_*/UNC_*.
+
+The CRC still covers the uncompressed metadata and data stream, as required
+by the on-disk format.  It is updated from the metadata pages and from each
+record as it is decompressed for validation.  This keeps the resume path
+and the image header unchanged.
+
+hibernate=nocompress continues to use the stock raw writer and decompresses
+the pool through snapshot_read_next().
 
 Signed-off-by: Nhat-Trieu Huynh-Pham <trieu2.huynh@lge.com>
 ---
- kernel/power/hibernate.c |  3 ---
- kernel/power/power.h     | 20 ++++++++++++++++
- kernel/power/swap.c      | 52 +++++++++++++++++++---------------------
- 3 files changed, 45 insertions(+), 30 deletions(-)
+ Documentation/power/swsusp.rst |   6 +-
+ kernel/power/power.h           |  29 +++++++
+ kernel/power/snapshot.c        |  42 +++++++--
+ kernel/power/swap.c            | 152 ++++++++++++++++++++++++++++++++-
+ 4 files changed, 216 insertions(+), 13 deletions(-)
 
-diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
-index 2bbfd7ffafe5..535509804f57 100644
---- a/kernel/power/hibernate.c
-+++ b/kernel/power/hibernate.c
-@@ -769,9 +769,6 @@ static int load_image_and_restore(void)
- 	return error;
- }
+diff --git a/Documentation/power/swsusp.rst b/Documentation/power/swsusp.rst
+index b6fcf0448f68..0ab7bc6173de 100644
+--- a/Documentation/power/swsusp.rst
++++ b/Documentation/power/swsusp.rst
+@@ -79,8 +79,10 @@ that holds 32-page chunks compressed with the hibernation codec.  The pool is
+ taken from the copy pages already marked in ``copy_bm``; no pointer array and
+ no separate pool allocator are used.  ``copy_data_pages()`` compresses each
+ chunk while creating the image and ``snapshot_read_next()`` decompresses it
+-for the writer.  The on-disk image, the resume path and the CRC layout are
+-unchanged.
++for the writer.  For compressed images the pool records are written directly
++in the existing length-prefixed format; only the metadata pages are
++compressed while writing.  The on-disk image, the resume path and the CRC
++layout are unchanged.
  
--#define COMPRESSION_ALGO_LZO "lzo"
--#define COMPRESSION_ALGO_LZ4 "lz4"
--
- /**
-  * hibernate - Carry out system hibernation, including saving the image.
-  */
+ Enable it with ``hibernate=compress_on_copy``.  With ``on``, the stock
+ copy-page allocation is tried first.  If it completes, the stock image is
 diff --git a/kernel/power/power.h b/kernel/power/power.h
-index 75b63843886e..67b3a982950b 100644
+index a361a8eaa9af..436e097b8675 100644
 --- a/kernel/power/power.h
 +++ b/kernel/power/power.h
-@@ -61,6 +61,8 @@ asmlinkage int swsusp_save(void);
- /* kernel/power/hibernate.c */
- extern bool freezer_test_done;
- extern char hib_comp_algo[CRYPTO_MAX_ALG_NAME];
-+#define COMPRESSION_ALGO_LZO "lzo"
-+#define COMPRESSION_ALGO_LZ4 "lz4"
+@@ -181,6 +181,7 @@ struct snapshot_handle {
+ extern unsigned int snapshot_additional_pages(struct zone *zone);
+ extern unsigned long snapshot_get_image_size(void);
+ extern int snapshot_read_next(struct snapshot_handle *handle);
++unsigned int snapshot_nr_meta_pages(void);
  
- /* kernel/power/swap.c */
- extern unsigned int swsusp_header_flags;
-@@ -105,6 +107,24 @@ static struct kobj_attribute _name##_attr = {	\
- 	.show	= _name##_show,			\
+ /* kernel/power/snapshot.c: compress-on-copy pool */
+ #ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
+@@ -188,6 +189,13 @@ bool snapshot_cocopy_enabled(void);
+ int snapshot_cocopy_set_enabled(bool enable);
+ bool snapshot_cocopy_active(void);
+ void snapshot_cocopy_finish(int error);
++void snapshot_cocopy_read_start(void);
++int snapshot_cocopy_next_record(const void **record, u32 *len);
++void *snapshot_cocopy_unc(void);
++int snapshot_cocopy_compress(const void *src, unsigned int len,
++			     const void **record, u32 *dst_len);
++int snapshot_cocopy_decompress(const void *src, unsigned int len, void *dst,
++			       unsigned int *dst_len);
+ void snapshot_cocopy_release(void);
+ #else
+ static inline bool snapshot_cocopy_enabled(void) { return false; }
+@@ -199,6 +207,27 @@ static inline int snapshot_cocopy_set_enabled(bool enable)
+ 
+ static inline bool snapshot_cocopy_active(void) { return false; }
+ static inline void snapshot_cocopy_finish(int error) {}
++static inline void snapshot_cocopy_read_start(void) {}
++
++static inline int snapshot_cocopy_next_record(const void **record, u32 *len)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline void *snapshot_cocopy_unc(void) { return NULL; }
++
++static inline int snapshot_cocopy_compress(const void *src, unsigned int len,
++					   const void **record, u32 *dst_len)
++{
++	return -EOPNOTSUPP;
++}
++
++static inline int snapshot_cocopy_decompress(const void *src, unsigned int len,
++					     void *dst, unsigned int *dst_len)
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline void snapshot_cocopy_release(void) {}
+ #endif
+ extern int snapshot_write_next(struct snapshot_handle *handle);
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index 92ba3706366d..45be309065f9 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -1664,6 +1664,11 @@ bool snapshot_cocopy_active(void)
+ 	return READ_ONCE(cocopy.active);
  }
  
-+/*
-+ * Bytes we need for compressed data in worst case. We assume(limitation)
-+ * this is the worst of all the compression algorithms.
-+ */
-+#define bytes_worst_compress(x) ((x) + ((x) / 16) + 64 + 3 + 2)
++void *snapshot_cocopy_unc(void)
++{
++	return cocopy.unc;
++}
 +
-+/* We need to remember how much compressed data we need to read. */
-+#define CMP_HEADER	sizeof(size_t)
-+
-+/* Number of pages/bytes we'll compress at one time. */
-+#define UNC_PAGES	32
-+#define UNC_SIZE	(UNC_PAGES * PAGE_SIZE)
-+
-+/* Number of pages we need for compressed data (worst case). */
-+#define CMP_PAGES	DIV_ROUND_UP(bytes_worst_compress(UNC_SIZE) + \
-+				CMP_HEADER, PAGE_SIZE)
-+#define CMP_SIZE	(CMP_PAGES * PAGE_SIZE)
-+
- /* Preferred image size in bytes (default 500 MB) */
- extern unsigned long image_size;
- /* Size of memory reserved for drivers (default SPARE_PAGES x PAGE_SIZE) */
-diff --git a/kernel/power/swap.c b/kernel/power/swap.c
-index 7e43731414e1..09eb3843dffe 100644
---- a/kernel/power/swap.c
-+++ b/kernel/power/swap.c
-@@ -530,24 +530,6 @@ static int swap_writer_finish(struct swap_map_handle *handle,
- 	return error;
- }
- 
--/*
-- * Bytes we need for compressed data in worst case. We assume(limitation)
-- * this is the worst of all the compression algorithms.
-- */
--#define bytes_worst_compress(x) ((x) + ((x) / 16) + 64 + 3 + 2)
--
--/* We need to remember how much compressed data we need to read. */
--#define CMP_HEADER	sizeof(size_t)
--
--/* Number of pages/bytes we'll compress at one time. */
--#define UNC_PAGES	32
--#define UNC_SIZE	(UNC_PAGES * PAGE_SIZE)
--
--/* Number of pages we need for compressed data (worst case). */
--#define CMP_PAGES	DIV_ROUND_UP(bytes_worst_compress(UNC_SIZE) + \
--				CMP_HEADER, PAGE_SIZE)
--#define CMP_SIZE	(CMP_PAGES * PAGE_SIZE)
--
- /* Default number of threads for compression/decompression. */
- #define CMP_THREADS    3
- static unsigned int hibernate_compression_threads = CMP_THREADS;
-@@ -723,6 +705,26 @@ static int compress_threadfn(void *data)
+ static int cocopy_init_codec(void)
+ {
+ 	const char *name = hib_comp_algo[0] ? hib_comp_algo :
+@@ -1706,8 +1711,23 @@ static int cocopy_compress(const void *src, unsigned int len, u32 *dst_len)
  	return 0;
  }
  
-+/*
-+ * @record must be backed by a PAGE_SIZE-padded buffer (CMP_SIZE); trailing
-+ * bytes on the last page are ignored by the reader, which uses @len.
-+ */
-+static int write_compressed_record(struct swap_map_handle *handle,
-+				   void *bounce, const void *record, u32 len,
-+				   struct hib_bio_batch *hb)
+-static int cocopy_decompress(const void *src, unsigned int len, void *dst,
+-			     unsigned int *dst_len)
++/* *record points into cocopy.cmp until the next compress or record read. */
++int snapshot_cocopy_compress(const void *src, unsigned int len,
++			     const void **record, u32 *dst_len)
 +{
-+	unsigned int off;
 +	int ret;
 +
-+	for (off = 0; off < CMP_HEADER + len; off += PAGE_SIZE) {
-+		memcpy(bounce, record + off, PAGE_SIZE);
-+		ret = swap_write_page(handle, bounce, hb);
-+		if (ret)
-+			return ret;
-+	}
++	ret = cocopy_compress(src, len, dst_len);
++	if (ret)
++		return ret;
++
++	*(size_t *)cocopy.cmp = *dst_len;
++	*record = cocopy.cmp;
 +	return 0;
 +}
 +
- static int save_compressed_image(struct swap_map_handle *handle,
- 				 struct snapshot_handle *snapshot,
- 				 unsigned int nr_to_write)
-@@ -903,15 +905,11 @@ static int save_compressed_image(struct swap_map_handle *handle,
- 			 * any garbage at the end will be discarded when we
- 			 * read it.
- 			 */
--			for (off = 0;
--			     off < CMP_HEADER + data[thr].cmp_len;
--			     off += PAGE_SIZE) {
--				memcpy(page, data[thr].cmp + off, PAGE_SIZE);
--
--				ret = swap_write_page(handle, page, &hb);
--				if (ret)
--					goto out_finish;
--			}
-+			ret = write_compressed_record(handle, page,
-+						      data[thr].cmp,
-+						      data[thr].cmp_len, &hb);
-+			if (ret)
-+				goto out_finish;
- 		}
++int snapshot_cocopy_decompress(const void *src, unsigned int len, void *dst,
++			       unsigned int *dst_len)
+ {
+ 	if (cocopy.codec == COCOPY_LZO) {
+ 		size_t out = UNC_SIZE;
+@@ -2004,7 +2024,7 @@ static void cocopy_read_reset(void)
+ 	cocopy.read_started = false;
+ }
  
- 		wait_event(crc->done, atomic_read_acquire(&crc->stop));
+-static void cocopy_read_start(void)
++void snapshot_cocopy_read_start(void)
+ {
+ 	memory_bm_position_reset(&copy_bm);
+ 	cocopy.read_pfn = memory_bm_next_pfn(&copy_bm);
+@@ -2015,7 +2035,8 @@ static void cocopy_read_start(void)
+ 	cocopy.read_started = true;
+ }
+ 
+-static int cocopy_next_record(const void **record, u32 *len)
++/* *record points into cocopy.cmp until the next compress or record read. */
++int snapshot_cocopy_next_record(const void **record, u32 *len)
+ {
+ 	size_t record_len;
+ 	u32 cmp_len;
+@@ -2050,14 +2071,14 @@ static int cocopy_read_next_page(void *dst)
+ 	int error;
+ 
+ 	if (!cocopy.read_started)
+-		cocopy_read_start();
++		snapshot_cocopy_read_start();
+ 
+ 	if (cocopy.read_chunk_pos >= cocopy.read_chunk_pages) {
+-		error = cocopy_next_record(&record, &len);
++		error = snapshot_cocopy_next_record(&record, &len);
+ 		if (error)
+ 			return error;
+-		error = cocopy_decompress(record + CMP_HEADER, len,
+-					  cocopy.unc, &unc_len);
++		error = snapshot_cocopy_decompress(record + CMP_HEADER, len,
++						   cocopy.unc, &unc_len);
+ 		if (error)
+ 			return error;
+ 		if (!unc_len || unc_len > UNC_SIZE ||
+@@ -2848,6 +2869,11 @@ unsigned long snapshot_get_image_size(void)
+ 	return nr_copy_pages + nr_meta_pages + 1;
+ }
+ 
++unsigned int snapshot_nr_meta_pages(void)
++{
++	return nr_meta_pages;
++}
++
+ static int init_header(struct swsusp_info *info)
+ {
+ 	memset(info, 0, sizeof(struct swsusp_info));
+diff --git a/kernel/power/swap.c b/kernel/power/swap.c
+index 09eb3843dffe..9a1c60e7f7da 100644
+--- a/kernel/power/swap.c
++++ b/kernel/power/swap.c
+@@ -951,6 +951,148 @@ static int save_compressed_image(struct swap_map_handle *handle,
+ 	return ret;
+ }
+ 
++/*
++ * Write a compress-on-copy image.  The metadata pages are compressed here;
++ * the data records were compressed in copy_data_pages() and are written from
++ * the pool without another compression pass.  The CRC still covers the
++ * uncompressed metadata and data stream, so it is computed while the records
++ * are decompressed for validation.
++ */
++#ifdef CONFIG_HIBERNATION_COMPRESS_ON_COPY
++static int save_cocopy_image(struct swap_map_handle *handle,
++			     struct snapshot_handle *snapshot,
++			     unsigned int nr_to_write)
++{
++	unsigned int meta_pages = snapshot_nr_meta_pages();
++	unsigned int done = 0, data_pages = 0, nr_pages = 0;
++	unsigned int i, expected, m = max(1U, nr_to_write / 10);
++	char *unc = snapshot_cocopy_unc();
++	struct hib_bio_batch hb;
++	u64 compressed_bytes = 0;
++	unsigned char *page;
++	const void *record;
++	ktime_t start, stop;
++	u32 len, crc = 0;
++	int ret = 0, err2;
++
++	if (WARN_ON_ONCE(nr_to_write < meta_pages))
++		return -EINVAL;
++	expected = nr_to_write - meta_pages;
++
++	page = (void *)__get_free_page(GFP_NOIO | __GFP_HIGH);
++	if (!page) {
++		pr_err("Failed to allocate bounce page\n");
++		return -ENOMEM;
++	}
++
++	hib_init_batch(&hb);
++	handle->crc32 = 0;
++	handle->reqd_free_pages = reqd_free_pages();
++	pr_info("Saving compress-on-copy image data (%u pages)...\n",
++		nr_to_write);
++	start = ktime_get();
++
++	while (done < meta_pages) {
++		unsigned int n = min_t(unsigned int, UNC_PAGES,
++				       meta_pages - done);
++
++		for (i = 0; i < n; i++) {
++			ret = snapshot_read_next(snapshot);
++			if (ret <= 0) {
++				if (!ret)
++					ret = -ENODATA;
++				goto out_finish;
++			}
++			memcpy(unc + i * PAGE_SIZE, data_of(*snapshot),
++			       PAGE_SIZE);
++			crc = crc32_le(crc, data_of(*snapshot), PAGE_SIZE);
++			if (!(nr_pages % m))
++				pr_info("Image saving progress: %3d%%\n",
++					nr_pages / m * 10);
++			nr_pages++;
++		}
++
++		ret = snapshot_cocopy_compress(unc, n * PAGE_SIZE,
++					       &record, &len);
++		if (ret) {
++			pr_err("Compress-on-copy: metadata compression failed\n");
++			goto out_finish;
++		}
++		compressed_bytes += len;
++		ret = write_compressed_record(handle, page, record, len, &hb);
++		if (ret)
++			goto out_finish;
++		done += n;
++	}
++
++	/* Read compressed data records directly from the pool. */
++	snapshot_cocopy_read_start();
++	while ((ret = snapshot_cocopy_next_record(&record, &len)) == 0) {
++		unsigned int unc_len, chunk_pages;
++
++		ret = snapshot_cocopy_decompress(record + CMP_HEADER, len,
++						 unc, &unc_len);
++		if (ret || !unc_len || (unc_len & (PAGE_SIZE - 1))) {
++			ret = -EINVAL;
++			goto out_finish;
++		}
++		chunk_pages = unc_len / PAGE_SIZE;
++		if (data_pages + chunk_pages > expected) {
++			ret = -EINVAL;
++			goto out_finish;
++		}
++
++		compressed_bytes += len;
++		ret = write_compressed_record(handle, page, record, len, &hb);
++		if (ret)
++			goto out_finish;
++
++		for (i = 0; i < chunk_pages; i++) {
++			if (!(nr_pages % m))
++				pr_info("Image saving progress: %3d%%\n",
++					nr_pages / m * 10);
++			nr_pages++;
++		}
++
++		crc = crc32_le(crc, unc, unc_len);
++		data_pages += chunk_pages;
++	}
++	if (ret != -ENODATA)
++		goto out_finish;
++	if (data_pages != expected) {
++		ret = -ENODATA;
++		goto out_finish;
++	}
++
++	handle->crc32 = crc;
++	ret = 0;
++
++out_finish:
++	err2 = hib_wait_io(&hb);
++	hib_finish_batch(&hb);
++	free_page((unsigned long)page);
++	stop = ktime_get();
++	if (!ret)
++		ret = err2;
++	if (!ret) {
++		swsusp_show_speed(start, stop, nr_to_write, "Wrote");
++		pr_info("Image size after compression: %llu kbytes\n",
++			compressed_bytes >> 10);
++		pr_info("Image saving done\n");
++	} else {
++		pr_err("Image saving failed: %d\n", ret);
++	}
++	return ret;
++}
++#else /* !CONFIG_HIBERNATION_COMPRESS_ON_COPY */
++static inline int save_cocopy_image(struct swap_map_handle *handle,
++				    struct snapshot_handle *snapshot,
++				    unsigned int nr_to_write)
++{
++	return -EOPNOTSUPP;
++}
++#endif /* !CONFIG_HIBERNATION_COMPRESS_ON_COPY */
++
+ static int enough_swap(unsigned int nr_pages)
+ {
+ 	unsigned int free_swap = count_swap_pages(root_swap, 1);
+@@ -1005,9 +1147,13 @@ int swsusp_write(unsigned int flags)
+ 	header = (struct swsusp_info *)data_of(snapshot);
+ 	error = swap_write_page(&handle, header, NULL);
+ 	if (!error) {
+-		error = (flags & SF_NOCOMPRESS_MODE) ?
+-			save_image(&handle, &snapshot, pages - 1) :
+-			save_compressed_image(&handle, &snapshot, pages - 1);
++		if (flags & SF_NOCOMPRESS_MODE)
++			error = save_image(&handle, &snapshot, pages - 1);
++		else if (snapshot_cocopy_active())
++			error = save_cocopy_image(&handle, &snapshot, pages - 1);
++		else
++			error = save_compressed_image(&handle, &snapshot,
++						      pages - 1);
+ 	}
+ out_finish:
+ 	error = swap_writer_finish(&handle, flags, error);
 -- 
 2.43.0
 
