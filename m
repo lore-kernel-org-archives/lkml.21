@@ -1,92 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795899521;
-	b=hLDA8NmjecNvCP4zFOOhgqQTqkSIqLChVR0uF+6cRW3i7y0/7JL2OAxRDbjHfQ4JPOmj
-	 JjHf9l67p8K1zq+CLVnVzbnh/XkXvQkhlSTca6qLZ3t3fKD5An0KFQU+CkKzMVLLDpzQD
-	 z3YbZs3SbZmiFAIgxH7RKXrAYvBWjZc0t3ZDzTajpmeRkOwDjOnQqny+pzen17rY7kcTS
-	 KZP/EACz8ZYHg7p8zlVeLLl+qdXZyAGoHED2+AXbO62tDxI6lK+Ov30MUwidUyUCQW7OF
-	 0bbVeQraYPlBpT/95SX2mUziIuVUhRxVbKYEPnCJE30qUyZ9G7WDdT4MsutQuJUCGbA==
+	t=1795899540;
+	b=j2EHpQADHpMoV3cO8lTsdHKA8dr4tZCrJna6WzlphnWyn7l1ymMUysHSQhPAUoQ8tsqp
+	 XsKaNHr2w+/6kzoYtO19KKL0V2aRHcmW5qlkawtuWxg/03AXb9DkLMGdNG9OGRHVM3jE1
+	 aeU/3HcYmL7qh4RwpiG18oSXaxYyMmwmkET14rNYHS9jWwIpXOM6hXKou3zgTSJcqawFz
+	 v6MnZnHa6kmdp5qMKvu16r/JwkWjTxyQh/KqUXE9TOtr7AFlLagDzpVY/oBCGSIxowrah
+	 Z1tskEyCACAbOOmwmpb5/qjHscmLg5byfVjGi1PSeUmOvSBJW0561tKZABylrvpzieg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ohRDh/2fp0FX1M/o/ica+zPbrZ3EdZVD4DzgTrFJ5MY=;
-	b=xVDu9uHbznkS0Pl3mxFP3NqLeOtJXdznZiXkjtvKU68Y80uebNgVsZwt+WlirIt4Aff1
-	 h782lpOBLzfD6u82xaCqYO4+6ZF56prWPvCu6nCgjib9ukAdxmd7O15BVDmog9w2JuFuW
-	 sbIY1UmwADVfP9USr1q0SrQY/rbMNujexJYaPC5AooB8TMjRy2MHrqu1xuDyBXYGzVtfi
-	 w/F9x2alga2KfhF3ZvreyCuKgT49tPmH9MydlMBu2GMFhRWNmD6VPfnvQ96Rfl9wXzXYw
-	 2JbgtaUiPIGUe3sBdZPLDx6/OiH7acf90GKUJt03WCVBmOSEXBKYT/K1EQAMUcUOu8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795899540;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:User-Agent:
+	 References:In-Reply-To:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
+	b=ip5/EXkReR12SXEncSBgt6DG/BuegcolSL22qr3xQSV6ZGxFboUlIqk5gVl0NTJJRAck
+	 r0cay2dY69MvLqwP8KhmsXTg3p49A0u7j5UcMAIKhynpZEeGDnIHrCAw0SRE5BfL56wOw
+	 +0Rslxo2Lvsjrp52vXUN7cbMJPyqc+v9tJSnbc1xPO57vzdFIvHK6+8o7ELZUqoJRzScE
+	 F7Lnu8nwLq0WSeL6f507I6oGE/nKt2A0K0efJ6bvHH0jG3WScyYWjfLP4b/UoUq8YT7kz
+	 PUZry1Jea1aCEMGJLTmNoBMj4MbPVd5ZoPzp6CH7uH68cH3HAyVexGcx+W91ay9jd3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCYPBmXI;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=postmarketos.org;
+	spf=pass smtp.mailfrom=postmarketos.org;
+	dkim=pass header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ;
+	arc=none smtp.remote-ip=91.218.175.70
+Received: from mta0.migadu.com (out-70.mta0.migadu.com [91.218.175.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDFA606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DDFA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 274C5606A324
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 274C5606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=postmarketos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=postmarketos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCYPBmXI
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so6615762f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 12:58:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795899519; x=1796504319; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ohRDh/2fp0FX1M/o/ica+zPbrZ3EdZVD4DzgTrFJ5MY=;
-        b=xCYPBmXIrTV6RqiPulaABLpStQC+BIQ1p6RePTPD1FpvXQkh9KY+7uZL5IHLtr0XF/
-         sUKkhGCHMnST9ECeMQW/BeSdU4ROTGY4BKL36nIGe6+tQp3MFj+RyxCWqj4EClENEJy/
-         LmH9kDFkfYHv9dQC2kfeu6xPuwINkAfjvmaiNQk+N4GRrgloWVGbm5cIFWaEXV5BWHQW
-         q4aOWF2x33McwMsC4p7Y5WTamfO25zUBlvL7e2dfKutkpJkrQ9T237MnuVxjDLRFxxGd
-         fqg0YJxkd9nmjn1b5s9J49HuX2pSLon37F0l0E3lDEZpoqdrgFEveFpue8lllqbC9+vW
-         AM1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795899519; x=1796504319;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ohRDh/2fp0FX1M/o/ica+zPbrZ3EdZVD4DzgTrFJ5MY=;
-        b=BNxuQ45000yOir+OXQXWXeNNumZUtslU/Mv7PQsnOWOxwVyhf9rtWd5GvUrXzrtuZV
-         6jfgRjBZZ2jgydCE4s6MznRKQHW2y9RzasA0bUAy2ZoqUIk2LPU78b+8z5AEyyzHS0ac
-         QF6YN2kzNT88P0dc275+UZXMZ7a5rtzpowymMJ84/npIEnJBGX25MXDko1HQG7YHKnmw
-         f7t2BLDeJxTHfaf5m+yk1TmfczRkkCJKxHtbvP+ijFo2o1wamOaoA/2Rqnv0Bt0DjF5w
-         EMbbXEVi+TJmKBz82E85Y7fr3eUyRTHVOUFlKEhALdSvuKskPsPjmLfMMlltRn08OywR
-         ataw==
-X-Forwarded-Encrypted: i=1; AL+hErFv/Ly3azFi1wwUGESeMDf6s9SbUSWbXU4BWV73vpIOK3IM8Sp0rUm3qe97LkNKW+oH4qNVYJXwYHUppNU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DevsnZdBi2LaIlfXAF62lggQ7kCuDKrpMbik40s4SHwG57IGL
-	Nl4pUsW4q9qtidILyffQb56NsDxUw42ww6c5XQUerLr5HAOM5zJzZ2zK
-X-Gm-Gg: AZFdTZeTfZDQSBU+0Zu+B/PC8CENcgpIkbFXVAXaSJ4RlrDggYvjvqakmeFyrOhIKWc
-	6iQxINiwlwnQgo9CdvS8ako3MgLZlt1XRgVQNfDGO30Rx5GlAdYUf4QTGu8rtw1eW0o964r194w
-	BGswiaM2BO5vZeoaPpJLmdo1ZR/eos9ELhUz62+BnpK4OqsAelNzcYKDfr84jZohjnSYrAKWCJy
-	kpDNo+jFVxCMgm26dJ386/jJ13yHPLqSYL/SSpTqiA/r3S4h5h0OcE2+BQdPFQmrljdZwdFOsOb
-	53P5hu3aWjFaYF2NqIgV35tXHpfo+6G08AEmfdSdSqavWXpNe6wUw/caJhzk7EFgHzjfpnDY0Sy
-	eC2B0/TvOKo1bJHtTfWdZrwGXdqpmUzUugE3rQok/4R1seFLWGC4nbfxLVHIKP2+s4T6HdjOQQP
-	+zpsYJkZTkPRbdujMv4nSVncj7K/D+uQ/t85lBS3XLpz4mVviQm/abCHK8ovaSRmltBbgLIrn7o
-	CbatpZLyyzUMw7ECOpru6m1olphpxEIjcyX6ErgvaHa+l/OOvkAa4crlzHfFBDeWPh4VNB0B1mr
-	kIKUM7FTXoXjFLxitVFIN/GtdZ9yNRk0Dfui
-X-Received: by 2002:a5d:5846:0:b0:4b5:fdc3:33ca with SMTP id ffacd0b85a97d-4b5fdc33455mr35249632f8f.32.1795899518885;
-        Sat, 28 Nov 2026 12:58:38 -0800 (PST)
-Received: from fedora ([2a0c:5a83:4109:1b00:fd92:c2e8:1f4d:3b80])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm62953630f8f.55.2026.11.28.12.58.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 12:58:38 -0800 (PST)
-From: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
-To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
-Subject: [PATCH] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
-Date: Sat, 28 Nov 2026 21:58:32 +0100
-Message-ID: <20261128205832.18165-1-jrodriiguezgmaker@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=postmarketos.org header.i=@postmarketos.org header.a=rsa-sha256 header.s=key1 header.b=P3Ao12PQ
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=swqkilnPBv8LTaixY1a5xNnbkKL2bST10HmVS6vAoF0=;
+ c=simple/simple; d=postmarketos.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795899537; v=1; x=1796504337;
+ b=P3Ao12PQz57RYVd1/cr5bgQSVKj7tTu2Kjzkykfx61x1gauWe49FBUhsslQj9ObjEgVyoqAR
+ /YyscpaG1du4GqYnXQ4A3mLH4vXf4GEYzrIaBMZwPo6FtgfdtGkNUhqF/AXW/S7di0lQsjx8a7l
+ nzLtNOeJmA7FrInkqQqURIDfBOSEE5wV4f4ykw3/YlsMchux1NTcuJmlE0UYu9REBEmSEtTekMg
+ cE/QT/eX9lWtKAY6YKD4yeH9WlvEAlXjo1pQfGLeKGb5IzxPsT1S2impQulNqUnOiDo9VrxjjC4
+ PUMad6IouHaYTqvMDa0fVgEwTdsbYK6sOs0u9JpbzoB5Q==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id db0d9ad53f6f7032;
+	Sat, 28 Nov 2026 20:58:56 +0000
+X-Mizu-Trace-ID: db0d9ad53f6f7032
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 28 Nov 2026 20:58:09 +0000
+From: Ferass El Hafidi <funderscore@postmarketos.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Hans de Goede <hansg@kernel.org>, David Heidelberg <david@ixit.cz>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Val Packett <val@packett.cool>, Hendrik Noack <hendrik-noack@gmx.de>, Ferass El Hafidi <funderscore@postmarketos.org>, Sasha Finkelstein <fnkl.kernel@gmail.com>, Jeff LaBundy <jeff@labundy.com>, linux-input@vger.kernel.org, asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] Input: wacom_w9000 - rely on touchscreen_parse_properties() for resolution
+User-Agent: meli/0.8.13
+References: <20261103044708.2461481-1-dmitry.torokhov@gmail.com> <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
+In-Reply-To: <20261103044708.2461481-3-dmitry.torokhov@gmail.com>
+Message-ID: <tp8cy3.3dx4chclbanza@postmarketos.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,35 +68,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8; format=flowed
 
-Add DMI quirk entry for MSI Crosshair A16 HX D8WGKG (MS-15PL) to enable
-the internal digital microphone (DMIC) on the AMD Audio Coprocessor.
+On Tue, 03 Nov 2026 04:47, Dmitry Torokhov <dmitry.torokhov@gmail.com> wrote:
+>The input core's touchscreen_parse_properties() helper now parses the
+>touchscreen-x-mm and touchscreen-y-mm properties and calculates axis
+>resolution in units per millimeter automatically, including handling
+>axis swapping.
+>
+>Rely on touchscreen_parse_properties() to configure axis resolutions and
+>remove the manual property parsing and resolution assignment block in
+>wacom_w9000_probe(), along with the now-unused local variable.
+>
+>Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+>---
+> drivers/input/touchscreen/wacom_w9000.c | 10 ----------
+> 1 file changed, 10 deletions(-)
+>
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
----
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Acked-by: Ferass El Hafidi <funderscore@postmarketos.org>
 
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 1a2b3c4d5e6f..7a8b9c0d1e2f 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -485,6 +485,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D7WFKG"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D8WGKG"),
-+		}
-+	},
- 	{
- 		.driver_data = &acp6x_card,
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
- 			DMI_MATCH(DMI_PRODUCT_NAME, "Raider A18 HX A7VHG"),
--- 
-2.53.0
+Best regards,
+Ferass
