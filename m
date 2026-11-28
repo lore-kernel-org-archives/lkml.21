@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795896083;
-	b=fC4sqgDXT53U3U5DJ+qEh1STP7opJw3E6rn4wZmvLph4aKhus8FxNzBxJWvge2hdmSsV
-	 2cYyIx5Qfxe09anyn9vHssJJogXa3nU4h5uvD/EMpK9YMy5vtLHu0Vu8Rm7tUgJQwku0L
-	 MuEk5GSYUnRFnqEmk/zf0COgereyqt4HcGiaiCBZ344MX0YY8fKscBDOUThzXzF0QlHKg
-	 z2W4n3b0kERMM70ilwccDCo209ZFjFSP+yKavT9WRVRQiSLoZobsRYIMkPogvkEYLu5yG
-	 Zo07GbpiZRU1w6j/Yx+N4Er0beOGvxuXCmWIY881TYQRXHevqJtaUwCUB7pIJBNNVKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795896083;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=heqydbLAjtfgYMTdmuePunuCRoFt9wn/qJUJqvCxjnE=;
-	b=Sh8oESE7BoICzGc0DEJ086/lQoC6K+WCprYlTjU98uWNvbLHl+5U04agqXGZ8mJA3sj4
-	 GgbkvEnVSkLVD+6uhBNYUPAneYvlr9abeh/EtlZDk2iAQqq4aj9t2BF6QS+kuNXfNyp0S
-	 trTj/XeXYHvWYemjtcEE+3cwaJmP+Nh0532R3d6rYOd9LbtmenFGoZvaDSc4rsDDd/kqC
-	 xNCa0d3QLiiSaq49uT0rmvZ74FFq4TYc1Vr35ohxsZZV2EvD+MCa2EOo/8TYC2ftJ4yDO
-	 M3DVRzaMZm0Mst8bQDzXHFD3iTNQd2IOVe+ksrPLtmSJRsmPkzrOocItTgtFBKFMTzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=N7S6bnPT;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795896104;
+	b=0SfHFosUT1zEI1CBmpuzdUdNn8T0XCplGxp9q11f7ceXjoQmtZavfZXodOZnI2vIf8Ac
+	 UB3Ih7f9jI7NruBtL9ApWYRfhSay07rBSldGCZbx7UBBVrQ2d6VKOBia88WWEblLtehag
+	 Ir2lRsdoh5kT3GH1RYchhorJsau0zQJlomAhcNVN54BQor9DL4DuA11UchR5cEi/kiDDA
+	 RqXaI7dKLSuIe716YoyvKaq02RlEBqn62qiZYWzlsrWlBFYKDfAROoTpCkJ4jMcssg1ZD
+	 XXU162VPkK2sqjv69vioHhPnGnLAKMDSFRG2JlROiSshG1YF37RDSJj1bTn5k/KZXcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795896104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
+	b=MUztPnJPUrGb0qbu63VUwypijVoOeRc77SLHEiXvV1Lzis/KoiuRqoqdpITwHY5Y+7pW
+	 oD/OdtH5CTVCMDHgs1TxqUucqioeNXJL9q1omTgTE/VXmPGV/wGZE+a3HJQohuDcsmtxW
+	 O3kighzARDGrtMJ7aNTpz3L69r9VXAUuFo7Ee5R7B1aDHAWfBYj2eKx4+OL2oumQqHrJ0
+	 tdc8mPZa4iqymvUBlJcxRPS4GM6rxH11tSVXdpAGoSb2bAFC6hsV3f+AYbl+o2I9gL2LZ
+	 95OM30O6F6aTxetMTsVkoOfbe4G9kzTI0CBSQj9Ur7naFuU5ZzeyAgMJGVsXhyO7VfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JoXInyum;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D1F606A31C
-	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D1F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E828D606A323
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:01:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E828D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=N7S6bnPT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795896080; x=1796155280;
-	bh=heqydbLAjtfgYMTdmuePunuCRoFt9wn/qJUJqvCxjnE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=N7S6bnPT05lTwARux/vumDAsTtNHYgkBfovrQ8HLAr9anCPI3NrdAoORDhlnAAGTE
-	 coXjFepxDYNIg87gb9IhhOA6DkM6wBE6jh9Orl/jP5IT6Wb+/kvgYgCECiXnXt5cbR
-	 Q7sD3Y/8gWVk73M70tsExCgh3nlv3lTD3neNuGuCXRQnpImLWLAKm8ZrIlFltNvNQd
-	 DCEARf253zrBibC6frNx5dMXNY+paGwRn5Ua8Z5t89B1T3C9DyELWGnHgaN/b0F537
-	 cmcvos+8BVLEYvbResXOfe2JQMKecbH/EHUf20OrM6zU5C4FI8fTkcMDZ8ui1D3XaA
-	 uTZkhOraxIE8Q==
-Date: Sat, 28 Nov 2026 20:01:12 +0000
-To: Daniel Golle <daniel@makrotopia.org>
-From: Norman Herms <dockseed@proton.me>
-Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, andre.przywara@arm.com, jernej.skrabec@gmail.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, wens@kernel.org, samuel@sholland.org, Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, Cristian Filipescu <filipescu.cristian@gmail.com>, Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v6 2/5] arm64: dts: allwinner: add A733 SoC description
-Message-ID: <jnkvkeEaQj2vKU7QG1lBqq8HVnuERMCGLEfvfOF6jNJ5nil9PzhfwQGgJNSGcFBl8UUyGG0J0e8vFYEiweZ0PMeLXRg7lSX-6uPWoq11114=@proton.me>
-In-Reply-To: <awrsYdpvQe15l8KX@makrotopia.org>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-2@gmail.com> <p3YaXlLJTguQBGnWyMpb1w@gmail.com> <9ab5f851-1b56-49ed-bfdd-46abdbdda1c0@arm.com> <20261127-a733-dt-v6-01-reply@gmail.com> <awrsYdpvQe15l8KX@makrotopia.org>
-Feedback-ID: 144388465:user:proton
-X-Pm-Message-ID: 34c8e3b19402ab00dc13079e18c2b9658c047d53
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=JoXInyum
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb845433b8so326305e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 12:01:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795896102; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z5gvOLwzDMVHoQUp7dhggtM2hVuPrwv27DQZLLRfw486EVBTyYR/yvM66CDtSJ9mpz
+         OdasFyUnxUU5x0tbKO3DbVTOnFqmw4Tn9aK46Ry/+UpcoTIMeO2Q1GR+T7QJ+08bqLg6
+         7uHsXdrycvPxhEQ2DmoMAUWkNXLCRwgAsNogsfiehcFk4RYvYCZGgxLuH9A8rHwK5Lko
+         pfBzjme5mbiwcQ8fbYEXW0o1c06ghw1j6XG5SM98wPLs93U2uJtnG5E3u6Tli/MOBcjX
+         x+SSEa+UBbn72Tt1fL80kvPCkFvBMI2wxJo5CCiIcO/ont4clvOXmtV/BfnKi7j4X0Wz
+         0v0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
+        fh=2Vbt8qPS65/bfPoyEx8PFoYJ/UZuA+03fUCJ1l2cu6A=;
+        b=pm9E+kn6R8JFdsf9O/t2Xg2m1vu71Lac0okRE6FG4p7+nAnJqG7WhfiKmECsg2VRZ3
+         lGYD59ttFfKnv130gaL9zkge9f92GY/C7r2VEcRjuwi2KEoVl5Vr50aXZVcMCdsLvtur
+         606hPrLM0f7Fswl3cLyCJuAyouIJpbamk3pXR8ue1DuiMVx1U234pXtTu+ASlCFjNEJ6
+         Tdbth7To5AW8x2FpYzAAj8qRTLcNUL/yERdxb4mn+ucrMEuhxXrzg9VyFOpH+Pzc1USU
+         sVK4m1bfeBDM/0FZ58630eLnPY329/M67nif7pvxEAmPD68SAN6JK0HoiLfrGWiDOojl
+         WrmQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795896102; x=1796500902; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
+        b=JoXInyumb+tLsINckN3RI9lHjrsmG8tbzPo1bv/Crs0I805HwgCPqUOv6hoiWfc0WT
+         +eDxHszOqOeuFVL4zsfw6aedFcR2nF6pDTW2fZohqL3kdccMoq8MjpAKlpglcnQkDUqO
+         BE/yiIJGO9uNDHkwNkd6c4/M/BvJZCfp7jdrIu+T5HK6caQeLod8ghANKUTX6LU0gNhD
+         qmqiI5fm9SaTtMf2L88Je7gtxv4grf3TIZe0L91kghUoVSx3aH1EWPI69p+rl2FJCemB
+         D2Iw1xGV4q2/pwYq5bLS3mXYC6JISYpdhlM9OjteX2pMlW1w4rw64ifxiQumKW5GwJnZ
+         ocBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795896102; x=1796500902;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uf4mmNKgKW9taVn1FfHFbhlFQd+U+4+Cu1Pl6vSy6hE=;
+        b=EC/vx1Obu0BaSx+HqXGn7R4TqNZHisfBDwff4XUI22OD5F5lF9fEVpIsvDd412C4oB
+         XMm+LhLRqyFkOMLaJSnWNURxm9zSSXCvgbBC20Ny4JvvzQOMlVTaYEasyuyUQ0SG+Qqp
+         z0MBeZ3TvZ/SbrVhcSrlIRlTpEM31HQi78/trcrvu94huAlvmJnIEp1Gd+sdieyj0EW4
+         t0p4Ou5aQBO5zEH1PNjOOijud7cxOUF+6RjWpy7v8o1d8dnvVYW0zLHlQ/g3mbZu1agM
+         jaTPDvq3OZT0MLQfpq+hbwzqJr1q6631PMj64IeXdcPiP0isvkm7T7BqPi1ri8J6U5FJ
+         0Daw==
+X-Forwarded-Encrypted: i=1; AL+hErE+gSNsDmBbaogrD0i8aFa6859ca4EHMEVezW31BZTYbRoyTCvbLqSQkMsk3EmPDDOcXd1tCVsVIACjD3I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ceuuH1oSpUV0Q8MQalROjIgiKdPa6xgA8oQh2GSR2jaOIJmZ6
+	XPst4Fk1pQA2CgVC5fcvl4MicyjQXfebFlwOe2vCw83R9SA+wnfwTfIe7b/9gLCAtThCUoP0uB8
+	aJHZH/PSHLBP9kRFlnTpk+D8WHG5y8cmMliZ34aGm
+X-Gm-Gg: AZFdTZeADJRtM+Ojfi8P871wqHOCOmGLCtbaBtcg+kQXHCq857nxBn5bf1y7D7ih00M
+	B8I0FRfLnOYTc0yIo4GMPV7DDdKsr5zuKZvLfjtsDb5mOneWbdvDferkWYMSq2OiAU8g0aoFCvT
+	9pExKr5M0QseGbaOpRlpQYf9jFf3j2ZU3Aza8zrnLdDOVifzRX+Bm7PCRNu/9P+UgYXJxbt4ENV
+	UBzfkRr8SRfb5U7Fr3ms9Pef3ftCNyktkqrctXuGr5XIzsKkae/+quOjRm3kVo7nofcWzWb4EtG
+	KDpS5IoPOnwmkL6n1F5FaVzDNQWuCi6L7oCCQCDm1dOs/kQAoPH29Rw3oi8uP8VH4yMT4e5vedC
+	87+XsVR/5QSAboUdswwQe5BWTKBRir+TLj584zHGykXmQGhJl6vczUnq5CVBJvpJUwldf+qeMDc
+	lI7GfHyFCqpiShoHIK
+X-Received: by 2002:a05:600c:4e43:b0:4bb:6040:3726 with SMTP id
+ 5b1f17b1804b1-4bb90bd9faemr8057495e9.5.1795896101816; Sat, 28 Nov 2026
+ 12:01:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,58 +105,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261115160105.2507650-1-jiaqiyan@google.com> <20261115160105.2507650-2-jiaqiyan@google.com>
+ <avvdFHtnw2BlE5Vq@chrisdown.name>
+In-Reply-To: <avvdFHtnw2BlE5Vq@chrisdown.name>
+From: Jiaqi Yan <jiaqiyan@google.com>
+Date: Sat, 28 Nov 2026 12:01:28 -0800
+X-Gm-Features: Aa3M54oLN1h6y64f-qo2CyZ0twaAUkYhIZG0NEXwKlPxgPS9dXuuqPOaq1hmY7g
+Message-ID: <CACw3F53Q-h0jHH_JChMqojp6R_Zwx4DuD_Mte3Ve5CWc=01Z8A@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] mm: memfd/hugetlb: memfd-based userspace HugeTLB
+ MFR policy
+To: Chris Down <chris@chrisdown.name>
+Cc: linmiaohe@huawei.com, muchun.song@linux.dev, nao.horiguchi@gmail.com, 
+	william.roche@oracle.com, ljs@kernel.org, vbabka@kernel.org, 
+	tony.luck@intel.com, wangkefeng.wang@huawei.com, willy@infradead.org, 
+	akpm@linux-foundation.org, osalvador@suse.de, rientjes@google.com, 
+	duenwen@google.com, jthoughton@google.com, jgg@nvidia.com, ankita@nvidia.com, 
+	peterx@redhat.com, sidhartha.kumar@oracle.com, ziy@nvidia.com, 
+	skhan@linuxfoundation.org, corbet@lwn.net, david@kernel.org, 
+	dave.hansen@linux.intel.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 02:59:45PM +0000, Daniel Golle wrote:
-> While at it, the mmc2 pin group misses two signals the eMMC socket
-> uses: the data strobe on PC0 and the reset output on PC1, both
-> function 3 like the other MMC2 pins:
+On Mon, Nov 16, 2026 at 8:50=E2=80=AFPM Chris Down <chris@chrisdown.name> w=
+rote:
 >
-> =09mmc2_pins: mmc2-pins {
-> =09=09pins =3D "PC0", "PC1", "PC5", "PC6", "PC8", "PC9",
-> =09=09       "PC10", "PC11", "PC13", "PC14", "PC15", "PC16";
-> =09=09function =3D "mmc2";
-> =09=09...
-> =09};
+> Hi Jiaqi,
+>
+> This generally looks reasonable in principle, but some comments.
 
-On the Radxa Cubie A7S the eMMC uses these two pins as well: its
-schematic (v1.10, page 7) connects EMMC_DS to PC0 and EMMC_RST to PC1,
-and the A733 User Manual (PC_CFG0) lists SDC2-DS and SDC2-RST as
-function 3 on these pins. The A7S has an eMMC footprint on SMHC2, so
-it would use mmc2 as well.
+Thanks a lot for these super helpful review, Chris! Below are
+what I have changed and tested locally over the past couple of weeks.
 
-We tested this group in our A7S device tree, on the eMMC of one of
-our boards: one group with the twelve pins above, drive-strength 30
-and bias-pull-up as in v6, and max-frequency =3D <200000000>. The card
-came up in HS400 with enhanced strobe, and in the same boot we also
-switched it to HS200; both ran at 200 MHz, 8 bit, 1.8 V. In each
-mode, 1 GiB of random data written to a fresh area read back
-identical three times, with no mmc errors. Our own A7S device tree
-keeps PC0 in a group of its own with bias-pull-down, a value we read
-back from the vendor image on this board; with PC0 switched to
-pull-up by register on that tree, HS400ES gave the same result.
+>
+> Jiaqi Yan writes:
+> >+                      if (!mapping_mf_keep_ue_mapped(mapping)) {
+> >+                              ret =3D VM_FAULT_HWPOISON_LARGE |
+> >+                                    VM_FAULT_SET_HINDEX(hstate_index(h)=
+);
+> >+                              goto backout_unlocked;
+> >+                      }
+>
+> This doesn't look right to me. For example, hugetlb_mfill_atomic_pte() al=
+so
+> checks folio_test_hwpoison(), so UFFDIO_CONTINUE on such a folio still fa=
+ils
+> with -EIO. Also, do_migrate_range() calls unmap_poisoned_folio() on any
+> mapped folio with HWPoison set, so offlining the memory block unmaps the
+> hugepage after all.
 
-This ran on our 6.18 based kernel with about 30 out-of-tree
-sunxi-mmc patches for the A733, among them HS400 with enhanced
-strobe, sample and strobe delay tuning and module clock changes,
-bound through an A733 eMMC compatible with the D1 fallback. The
-sunxi-mmc in linux-next masks HS400 and has no tuning, so this shows
-the pin group working, not v6 on linux-next. It was one board and one
-card (DV4032), at room temperature and without a long run. We have
-not tested whether the hardware reset on PC1 works, nor the group
-without PC0 and PC1.
+Agreed, I am adding the support for both cases:
 
-Enzo, the mmc2 node in v6 has no max-frequency. sunxi-mmc sets f_max
-to 52 MHz before mmc_of_parse(), in linux-next as in our tree. On our
-kernel, with the same group but without max-frequency, the eMMC ran
-at a 50 MHz card clock in HS400ES and HS200, with the same data
-result; with max-frequency =3D <200000000> it ran at 200 MHz.
+- hugetlb_mfill_atomic_pte() won't fail with -EIO if the HWPoison
+  folio is in the page cache of an MFD_MF_KEEP_UE_MAPPED memfd,
+  which covers UFFDIO_CONTINUE. VMM during post-copy would need this.
+  A HWPoison anon folio from a private UFFDIO_COPY, however, still
+  fails with -EIO.
 
-Not every A7S comes with the eMMC fitted; one of ours has it, so we
-can test the mmc2 node of the next version on it.
+- do_migrate_range() won't unmap_poisoned_folio() on a folio kept mapped
+  by MFD_MF_KEEP_UE_MAPPED. Such a folio is in use and no
+  longer migratable, so after do_migrate_range(), offlining the memory bloc=
+k now
+  fails with -EBUSY (dissolve_free_hugetlb_folios() fails on it) until user=
+space
+  releases the hugepage, the same as with a long-term pin. I think the
+  policy userspace opted into should win over hot-remove here, and I
+  will document it.
 
-Measured and written up by AI agents (Claude) on my board.
+Also added two new modes in hugetlb-mfr.c to cover both cases: "uffd"
+checks that
+UFFDIO_CONTINUE maps the HWPoison hugepage from a second mapping, and
+"offline" checks that offlining the memory block fails with EBUSY while
+the memory stays accessible.
 
-Norman
+>
+> >+      folio_put(folio);
+> >+
+> >+      /* Refcount now should be zero and ready to dissolve folio. */
+> >+      ret =3D dissolve_free_hugetlb_folio(folio);
+> >+      if (ret)
+> >+              pr_err("failed to dissolve hugetlb folio: %d\n", ret);
+>
+> This isn't a good idea when somebody else still holds a reference, such a=
+s
+> a long term pin from io_uring or iommufd (Jason was asking about the latt=
+er
+> in [1]). dissolve_free_hugetlb_folio() returns -EBUSY, and when that last
+> reference goes away later, free_huge_folio() puts the folio on the free l=
+ist
+> with HWPoison still set. Now, while this sketchy page may well never be
+> handed out again, it is nevertheless counted in free_huge_pages, so a lat=
+er
+> mmap() can end up getting its reservation against it, and as a result, a
+> SIGBUS when it faults. That seems like a real problem for a VMM with
+> passthrough devices.
+>
+> I didn't check in detail, but since the folio has to be dissolved when it=
+s
+> last reference goes, wherever that happens, perhaps one way to fix this
+> would be to do it from free_huge_folio() instead, and treat a HWPoison fo=
+lio
+> there much like a surplus one? That would cover the pinned case, and I th=
+ink
+> it would also let you drop filemap_offline_hwpoison_folio() and the
+> folio_batch changes in remove_inode_hugepages() entirely.
 
+Thanks for this great suggestion. Incorporated it into my next revision.
+free_huge_folio() now takes a HWPoison folio out of the pool and frees
+it with update_and_free_hugetlb_folio(), like it does for a surplus
+folio, instead of enqueuing it. With "mm/page_alloc: only free healthy
+pages in high-order folio" [2], only the healthy pages go back to the
+buddy allocator, and the HWPoison ones are taken off. The folio is
+never counted in free_huge_pages, whoever drops the last reference,
+including an unpin from iommufd or io_uring long after the memfd is
+gone. As you already pointed out, filemap_offline_hwpoison_folio() and the
+folio_batch changes in remove_inode_hugepages() are gone.
+
+This is not specific to MFD_MF_KEEP_UE_MAPPED: an anonymous
+HugeTLB folio pinned when memory_failure() runs hits the same problem
+today. So I am moving this change into the next version of [2], as a new
+patch on top of "only free healthy pages", and this series will still be
+based on it.
+
+During implementing your idea, I found two adjustments to memory_failure()
+have to came with it:
+
+- free_huge_folio() can run in atomic context, so with HVO the folio
+  is freed later by free_hpage_work. me_huge_page() used to drop its
+  refcount and then dissolve and check PageHWPoisonTakenOff(), which
+  could now report MF_FAILED (and make MADV_HWPOISON return -EBUSY)
+  for a page that gets isolated right after. My solution is to make
+me_huge_page()
+  test folio_put_testzero(): if it drops the last reference, it waits for
+  free_hpage_work and then checks PageHWPoisonTakenOff(); otherwise
+  someone (e.g. a pin) still holds the folio, and the result is
+  MF_FAILED as before.
+
+- If in get_huge_page_for_hwpoison(), folio_try_get() fails because the las=
+t
+  reference is being dropped concurrently, I am going to call it
+  MF_HUGETLB_FREEING, instead of MF_HUGETLB_FREED.
+  Unlike MF_HUGETLB_FREED, for MF_HUGETLB_FREEING
+  memory_failure() no longer locks and dissolves the folio, as it could rac=
+e
+  with someone else freeing the same folio to buddy. free_huge_folio() pick=
+s
+  its branch under hugetlb_lock, and hugetlb_update_hwpoison() already
+  marks the folio HWPoison under the same lock, so memory_failure() can let
+  the other pending free takes care of the foilo, and report MF_DELAYED.
+
+To provide coverage for long-term pins: the memory-failure selftest
+now gets anon_hugetlb_pinned (the hugepage is freed at unpin, and all
+remaining free hugepages can be reserved and faulted in without
+SIGBUS) and anon_hugetlb_surplus, and hugetlb-mfr gets a "pin" mode.
+The pin comes from an io_uring fixed buffer, or from gup_test
+(PIN_LONGTERM_TEST_START) when io_uring is not available.
+
+>
+> >+              if (hugetlb_should_keep_hwpoison_mapped(folio, mapping))
+> >+                      /* A new raw HWPoison page in a still mapped huge=
+page. */
+> >+                      ret =3D MF_HUGETLB_IN_USED;
+>
+> This also looks a little wrong, because a 2nd error now gets past here an=
+d
+> reaches the hwpoison_filter() check in try_memory_failure_hugetlb(), whic=
+h
+> calls folio_clear_hugetlb_hwpoison() when the page is filtered. That clea=
+rs
+> HWPoison for the whole folio, earlier errors included. I'd suggest instea=
+d
+> that it only undoes what this call added.
+
+Right, a filtered 2nd error would undo the earlier ones too. Undoing
+only what the current call added is doable: it needs to know whether
+the call set the folio's HWPoison flag, and to remove only its own
+raw_hwp_list entry.
+
+Considering hwpoison_filter() is a debugfs testing aid, I don't think the
+extra code is worth it for that; I simply skip hwpoison_filter() if a
+folio is of
+an MFD_MF_KEEP_UE_MAPPED memfd. If you think the filter should
+be supported, I can reconsider adding the precise undo.
+
+I drafted the next version and ran the new memory-failure and hugetlb-mfr
+selftests with HVO on and off, 1G (boot-time) and 2M (runtime) hugepages,
+errors injected with both corrupt-pfn and MADV_HWPOISON, and the HWPoison
+hugepage released by truncate, close of a sealed memfd, unpin (io_uring
+and gup_test) and after UFFDIO_CONTINUE; everything passes, including
+200 iterations of the anon HugeTLB test with HVO on.
+
+I still need to take a look at the comments from William and Miaohe; hopefu=
+lly
+I can get something ready to post as v5 by Chrismas Eve.
+
+Thanks!
+Jiaqi
+
+>
+> Thanks!
+>
+> Chris
+>
+> [1] https://lore.kernel.org/r/20250120172626.GO5556@nvidia.com
+
+[2] https://lore.kernel.org/linux-mm/20261110053331.2708996-1-jiaqiyan@goog=
+le.com
