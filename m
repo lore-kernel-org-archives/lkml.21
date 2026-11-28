@@ -1,88 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903015;
-	b=BScZ9THwH0DjsvNsMxO3kBbkaeRCVvQs0Y2PwI732Si8Mus+MYDn3uILZ9lwoFTSScIm
-	 KJKLXfnAnj/F4z9cFJ1bjLYjABBM/jMMcTzMC4IHmp3B3KSaWCCCL0oYsFqKWwAM8ql/C
-	 gXNuUN9recj09eDt0x5CH99apMGieWJiijxfcGmSW8njoZminmSmIZgmz05gAsSIZ7l+9
-	 QzaEQfd3bJ5ugzu+YFVAtLJYAeoIP3T1IZirxb+EUTgxq4ZJf9XTVPrW9WqCbBgHsMH8m
-	 4EWk7SADnS30i+7wtpSs+ayq5stJN+MZ+8CUR0YbnE/dyr8Lefy0D0ktFbcDiZ+NE/g==
+	t=1795903017;
+	b=ZM17Qy3Er0DLh7aTThOxrco1X38uTGI+zAeE8TWEO/7Bj95/BjBl9pYBoUubIoyWQ/nD
+	 hiK2KZgWaYwPTVMt/a8kCMy5vkazzFWFPiUEZNbDWtitAfuN87sKSyNhT5pAQlW7hnyEL
+	 W5rG0gWGGUCD23qODBlAYuSG4PWREOXSNPBz1vG9sJ4YZmd/r1WDhV+DTpCbpN9drpx4D
+	 ISIWPr6C1KUMH/ihncYjEp8uT8xFfwWYgine5+vpASdc6872DWdFbMyRsEcL7IwXp8K2n
+	 E3ciQEN9/Vg2Qr/pKleSL+LrBKfxGrykOqZir9NXS/4q693M7w7zJuXyDyYKl6KdQzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903015;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ckJKF95/oQtqNhFPVFlEGqDFM5F8CpGFh4qi3pk2QRc=;
-	b=AEpHYr3w8WJPH97h0Uwvk8x3CxW8nuc8LJwnwYgUTBU+NQdYNXn5UMZSDifR8RgXhCC8
-	 D8K73j3Uvi5PUu2NjQmJHH2xUZDGZQJ4z1zeuIwmr3+h8dOVgZ8Y1oAcBsWxFiv4+rFqw
-	 tScDaTOc1PsRXJV9Ob6GT1eiWlx3AfgUFKlnzIvD4S5FbobfVmoS3peaqoF9cZI0m0Un5
-	 qGPfjprIaATUqn5CBSad+WAax5EpOft4Zz0zsTdxzNUj7mCyeS86Iecrl13HMaoUtBieQ
-	 mkROcJbUbyj+QKNNnumG8W/ZK/c9hQ0lfuD2XhrnALlq5AVrbEx3TSnvhfzlkqS0VRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903017;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LxHom6lURsuYIYMuOMNAt66ry7f5BovRrQbeohPj8zc=;
+	b=IOnKVjGNbpGJrBhOuk0JWukogulUSfyWDwFu443tdOCJflu61MKVwKpHybjwfDWHYecA
+	 kWNIxD61F42GZZ1eamcN++SPW5Q5X4w5kIH0ZnWnkvx8junv/Qubp2xlsSaoc7Jrz1/+3
+	 dgNTOfjUx5R+TMm5GCRykPk5TBzRCBp8sk+X9NM7lBAI/qQcRFTnyUlZ1DCvGGnhRTzd2
+	 YaOJ0br42XYnoHTOcp3DPc2kWmlfRhq5S9FqXiFrqpU8W/Ta1mVfqdjPL8caAexm4+xH+
+	 mKR8Lj/QMPbcdb41dT2Nye8N/764ouHB67z61sLQoIRdlYpprU8vCbE4X/TZNCPC61Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nps2SOqy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbJ2OT05;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8F8DE606A31C;
-	Sat, 28 Nov 2026 21:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B775606A337;
+	Sat, 28 Nov 2026 21:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nps2SOqy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 919611F0092C;
-	Sat, 28 Nov 2026 21:56:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbJ2OT05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C721F00926;
+	Sat, 28 Nov 2026 21:56:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903015;
-	bh=ckJKF95/oQtqNhFPVFlEGqDFM5F8CpGFh4qi3pk2QRc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nps2SOqyo1nXVcw/UJW9PhtyoDekla2nwoDtL1Eolta0uzeh70VkYfgxnCp+NDLYT
-	 wairmx6Za7Ucb/lkx7DWnjAUwDCIK2HO84UeLtPu7U+XOh6YS6CsIpW1vLv0dG8sfb
-	 qJX22jGwYoBwtCzGbVEe+pWPRE9I3Fj4+WhX0aVZawFqhqmOTSiuLJVRLdyqgOx7Fv
-	 XFmdWU+9Lh/6N+BK8zoGMFO+pH7t6o4cmBC5+2YJ39GD1JrSmkDmpdD0mvam/qXkmt
-	 M43Za2TQ8uc4InDje7Gi1P6+UoNqN83GibadqiiaflP08AEKcm3sIBEwT9XNuFzYzV
-	 9ESoq0zqbSpmQ==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 05/18] KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
-Date: Sat, 28 Nov 2026 23:56:07 +0200
-Message-ID: <20261128215621.2253928-6-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
+	s=k20260515; t=1795903016;
+	bh=LxHom6lURsuYIYMuOMNAt66ry7f5BovRrQbeohPj8zc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FbJ2OT05pcFZxonVtMqIPyDJpgwgQwaRpj2K6RiY5lbe8ww/gJhEsW0hzOKCowoAH
+	 WBluBc4deFHhc2sS5YK7VHFId3X4ZsgUGV2hs+2RFBL2728dk0rhnyArnALny+9axL
+	 LuZjdZ2AaR8/IX82gsYQbkvO2aBdmgIhduCFBSvq+ZMGEc5+Wliymzkr7LgyS1bIf4
+	 NyFtNIOw6I+wbhVYl8LXpCyhlLYbwQxr3MApEzh6hCo7LK9oS7xXASzivkTUkqXiok
+	 6vwC2qDWZkeWKTlJAP6IpQbR/Uq2JJzDwUbc6CbXlUEIta9Xf1+Nk28QjeQfzMWXxJ
+	 YS1PXjJGSUFdw==
+Received: by venus (Postfix, from userid 1000)
+	id EC34818004A; Sat, 28 Nov 2026 22:56:54 +0100 (CET)
+Date: Sat, 28 Nov 2026 22:56:54 +0100
+From: Sebastian Reichel <sre@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+	"Rob Herring (Arm)" <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v1 1/1] dt-bindings: power: supply: maxim,max8903:
+ Document MAX8922L and RT9524
+Message-ID: <awtODF0eJU2Ri7ge@venus>
+References: <20260930072450.61836-1-clamor95@gmail.com>
+ <20260930072450.61836-2-clamor95@gmail.com>
+ <179305276926.4032096.5720095014424223708.robh@kernel.org>
+ <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,53 +64,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com>
 
-TPM2_Unseal requires TPM2_ST_SESSIONS, and tpm2_unseal_cmd() always does
-set up either password or HMAC session.
+Hi,
 
-Remove the branch in tpm2_unseal_cmd() conditionally setting
-TPM2_ST_NO_SESSIONS. It is faulty but luckily it is never exercised at
-run-time, and thus does not cause regressions.
+On Sun, Nov 22, 2026 at 09:33:36AM +0200, Svyatoslav Ryhel wrote:
+> вт, 27 жовт. 2026 р. о 00:12 Rob Herring (Arm) <robh@kernel.org> пише:
+> >
+> >
+> > On Wed, 30 Sep 2026 10:24:50 +0300, Svyatoslav Ryhel wrote:
+> > > Document MAX8922L and RT9524, which use a similar charging control pattern
+> > > to the MAX8903. The MAX8903 is set as a fallback for both chips. No driver
+> > > changes are required.
+> > >
+> > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > ---
+> > >  .../bindings/power/supply/maxim,max8903.yaml           | 10 +++++++++-
+> > >  1 file changed, 9 insertions(+), 1 deletion(-)
+> > >
+> >
+> > Acked-by: Rob Herring (Arm) <robh@kernel.org>
+> >
+> 
+> Hello Sebastian! May you please pick this change, it is schema
+> adjustment only and Rob Acked it. Thank you.
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- security/keys/trusted-keys/trusted_tpm2.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+https://lore.kernel.org/linux-pm/179418737983.1255445.14225085624677725079.b4-ty@b4/
 
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 2f7c8e571522..32d90a1f8357 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -470,10 +470,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 			   u32 blob_handle)
- {
- 	struct trusted_key_tpm *private = options->private;
--	struct tpm_header *head;
- 	struct tpm_buf *buf __free(kfree) = NULL;
- 	u16 data_len;
--	int offset;
- 	u8 *data;
- 	int rc;
- 
-@@ -517,15 +515,9 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 		tpm_buf_append_u16(buf, private->blobauth_len);
- 		tpm_buf_append(buf, private->blobauth, private->blobauth_len);
- 
--		if (tpm2_chip_auth(chip)) {
-+		if (tpm2_chip_auth(chip))
- 			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
- 						    NULL, 0);
--		} else  {
--			offset = buf->handles * 4 + TPM_HEADER_SIZE;
--			head = (struct tpm_header *)buf->data;
--			if (tpm_buf_length(buf) == offset)
--				head->tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
--		}
- 	}
- 
- 	rc = tpm_buf_fill_hmac_session(chip, buf);
--- 
-2.47.3
+Greetings,
 
+-- Sebastian
