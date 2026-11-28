@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795892797;
-	b=mSry5fV/qxOVmpM29hmhr06BVNcqCOVKuvvHx0OeqiI7OxPNRREcJ0GJg0ZCBJ6m1X9N
-	 PoKCEYjwfKflQ7IhBSEkJ0tcSzLLYc+3+zjWTUbbNvqsm850skV5OzpzxNn2mmaCYpxML
-	 aYnSseJPV7nhjWTyP27eWWQn8xeAWkLj+u7ySHtdEpXNtUL2eWlJabFu5iRNMXGVM/wtU
-	 GHSj9DdO7duShRMMUtZmk+GVygmBN9LbiIwiEO7e12tujGDMyicuEl3JhwRVb0DWwzWKC
-	 FgEscmJdNW/TAxNJ6OTYwI+qwxY2d7NF6v3z9JW+YqWSaQb1YTLFypBwI8Lwhf7hA8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795892797;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
-	b=Wy12ICxbfGHsP0gB8qR1XZhfPIabnBZV3j+h7Z38Y8khZiuyIEgmJdakVf4+4b72MbLp
-	 ic4aX5hVpy3MsrVqjVrFU+tFhpT4gMjP67TAucasCT3VEN6jbRPtnxMrgTodjbgOgHccV
-	 UyPl+5nzN9KmNyhEOdHMmHQeFxqO9XHE00GtKy4kfTfUBIYRuzSJqpC0VhjsFc0HlPQNK
-	 Wze+uMqfjBMg1sZJ8UN96F3FUwLgF3lQcss1alM1vPhsGjWyq+cQFXUf/Zu6jSDNTiIDb
-	 JoJLS+wQQXBXRzcUyqYKsz+Cg1wV69rOIgQwcJQuGEUdhXgN+mK99HsLTLDj3YIb/vQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfYbsfpB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC9C4606A31C;
-	Sat, 28 Nov 2026 19:06:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfYbsfpB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892797;
-	b=tej10pYztNB+2D4LfPjBefK6dqd6OhlN0VCE2VXdymLfphZ9BmrR5riDF6jJaktAHI1A
-	 BunOQz3+xrYMFZFE5ljh9oSXI5Rf/cVD2GGy8/+9Yg69RbJ8Fc/q0R7HDwHGZetA2eT+U
-	 Vo3APBYDMfEBaZt82CjdovXnm92MDDYpbLHHCYxS7KJFxa+8LC9dGC+ATL0MzQV8LkViE
-	 AXCUiSn9qwV9BZThXN7WfeRP7owwiYB43EF8VLiWslOtG7T4cEBbmDDmbhxiEQ+O1cCq3
-	 ifjSWB9G16KDrQxIJHM3PO+58ZGkrqrkHTXJr9Gw6ZHhS9M6OqOkoExBjrLYs8GrZeQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892797;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
-	b=SGgIEEdjLfyTQOlu/ShXw1I2p2SUfLRhrqWiRwNGEkHP5PB1nLdsYwns+Ndi6aly+VMt
-	 /CKEuAIovRU8LhPJaqkg3lMPkBpGp6vaKj3MEmGlMce0b75De/g66zZABUutGYTgdC+jr
-	 iLAcqbUNcaBII43djJoq7oNRS4mPNgPuuLprr9gUFSE+Mndx7Cv0pK9pR9uGAEtrXE9Ws
-	 QbFy03DgniqUW3nVUC4ayp8wiVAxacV7afSeHrkxRheT0t0PgaYBqj4cjv3wPM9Zn/DYq
-	 qhi+2dRHa+sShxQOwIzadAfHjquFHKhN1hEZ7plwF/pObIRI/NxAQpHUjs539GEnxrQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795893146;
+	b=D1dfH/ra+T0GEa/QKNNyFfcv7+i7v5kdkTgKpkGStEpxp0paZT5hmoz3PRgLwCCzZutz
+	 RxoT/gRuxoWdAx26DDHnRo460N33uXYRNK9EUl/YWmkbobypTO61ezq7VSGD+IGvpbEso
+	 s/HMmMuKqHdHlWhAiY8O3DbDVFW5je1hbFyoQRxrRs3Xn73+3Xf/jeDUL7Kr79W/iND7i
+	 l+a1cho3PqJH1pEYawQ01AKPKb8Wg5gG6fvy0GNIafG+SJjaslQ6EpI1YMsun9CDXGNTm
+	 HqAMDtDIkIB3uxYgeU63vXUKUZ1wVMzaa/5HHsXqBJITYdmeay8JQhy+sF92C92WadA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795893146;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=YXq08i5VhOlOyOnUfeOXATU1bCtCL1/4ucjI9N9pX24=;
+	b=MvPh2/dBSfV80phy4qvQlhZtBhBL8u4c8rlOSrvliJAmby3SKIKEHtMtSYY7JbKg3oag
+	 gUsivXSCFRyyNyTOjMeO3eKLOvrlPyNNsuVdAiqJmDRSeYWu7KJ4j9jm2BN5x+I/JiGWy
+	 Dq21/usZaAI49uhRiZFINr6w6ZUwE7IKIumKujNkVGZlDI0q6dNd77FY+HDFc3Qp6PYxJ
+	 yFY6ro4tvy/hcLylQwATgtdbMLQb5D5lwdlmRUQpMITfTTZHSGdjSwzR6BRSuFgx2Xt4Y
+	 pyApzcKIsxpbDprmVYD1KZrRAckOt5H50HcpnWrCMvV2op0bIbe9v1fQr28K+kx6bWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LmkOnsCa;
+	arc=none smtp.remote-ip=91.218.175.196
+Received: from mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C81661F000C1;
-	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892797;
-	bh=nJV+D/6ZD/ZfIA1IsOtZ4pV5fbIGRSVYUtyJwTJ69w0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CfYbsfpBGUJwncFqQSl4UfEv8PlgwZGWmzyPF+avUGrg+nAAvqDpEg948shjXzhmN
-	 XGvLJZ4Lk9zZ2fNmrehj7q5gAP6m/U4kF5uukesICTGO4ffErdtTn2kb5bomB/lQCI
-	 vDv2Gog4zKSJA0jMr4MS32OJIbeCnjju/3igmN3L2rmumyz5rSFM2RvDL5bmc0fUUl
-	 58EJnF3YS2ZCTIAsr1gvI8WBL6v6MiRFMKA/Csp1rALNAhOZgQOHDXz+HfO4xoxZEE
-	 aeEbHLMlWQAycLvoLEY+AQkRXMd9mijR3nOWpJmudEWymdD6FLJNwkWAV5yGJfcoId
-	 l/k7V8332yaQQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 525074E1FE;
-	Sat, 28 Nov 2026 19:06:24 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:06:25 +0000
-Subject: [PATCH v3 2/2] mfd: syscon: Give each syscon its own lockdep class
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816D5606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816D5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LmkOnsCa
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CfVgOrH0XXa4YazJWm4LTuCtO5/eZT7AW6TbcTaSJ5A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795893142; v=1; x=1796497942;
+ b=LmkOnsCaFQ2OpcTFZAmU++n8TyHyJz98T2F8LFXHrw9rZq+2KvYOze6juJ4W8Zw2EkdOknTi
+ mewsv4QGaJbmJV6A4PDUSSJPYTF/f+/VwapU7BMcVZRET3X4XZDMXI1CCV5RS9tkQcMWd5rldr0
+ JUz+edZ2TeyWHtGPgIVmt4tU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 07b7a0be2df1316c;
+	Sat, 28 Nov 2026 19:12:22 +0000
+X-Mizu-Trace-ID: 07b7a0be2df1316c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f2786136-80b1-47f8-97a0-66beb327f6ef@linux.dev>
+Date: Sat, 28 Nov 2026 20:11:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,86 +58,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
-References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
-In-Reply-To: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev, 
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892783; l=1703;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=4Y01s69EO98KcWO0AfLuI9kE6XE0+tI0DEtJ/8wbdT0=;
- b=gbSHqCRf4fotORvFM2+1n9sWFsOIvq6qJCGRH9Z9rAnUCxVyVZiPP3fdl5+pW6pfJEUM+ax64
- MxQ/Xiz5DPmDwEUlHb8fLV245WvlV0svOdhILBV89N0DmiS4exfw5nJ
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: bus: detect SDCA cascade on peripherals
+ reporting class_id 0
+To: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
+ Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: linux-sound@vger.kernel.org, ckeepax@opensource.cirrus.com,
+ linux-kernel@vger.kernel.org
+References: <20261128-sdw-sdca-cascade-v1-1-a97540779103@oss.qualcomm.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <20261128-sdw-sdca-cascade-v1-1-a97540779103@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 11/28/26 09:03, Gopi Chandra Sekhar Reddy Kanala wrote:
+> sdw_handle_slave_alerts() only reads DP0_INT, and so can only ever see
+> SDCA_CASCADE, when the peripheral enumerates with a non-zero class_id.
+> That is what the SDCA amendment requires, and it holds for most SDCA
+> peripherals.
+> 
+> A peripheral that enumerates with DevId_5 == 0 has its SDCA interrupts
+> left invisible to the bus driver: SDCA_CASCADE is never read, so
+> slave_notify is never set from it, and if the peripheral also masks
+> SCP_INT1.IMPL_DEF there is no other path to it either. Neither
+> handle_nested_irq() nor .interrupt_callback() is ever reached and the
+> SDCA regmap-irq handlers for its Functions never run, so interrupt
+> driven features such as jack detection silently do nothing. WCD9378 is
+> one such peripheral.
+> 
+> Fall back to sdca_data.num_functions when class_id is zero. It is
+> already maintained for every SDCA peripheral: the ACPI path fills it in
+> from the DisCo tables, and a peripheral with no DisCo enumeration seeds
+> it from its own .probe, in both cases long before an SDCA interrupt can
+> be unmasked. No new property or quirk is needed, and nothing changes
+> for a peripheral that reports its class_id correctly.
 
-All syscon regmaps share the lockdep class of the regmap_init_mmio() call
-site. On RK3588 the VO1 GRF calls clk_enable() under its regmap lock, while
-the CRU's GRF gates take the SYS GRF regmap lock under enable_lock. Lockdep
-reports a circular dependency and turns itself off.
+This would work to cover this very odd corner case.
 
-Give each syscon its own class.
+Just wondering if it could be improved to only deal with SDCA cascade
+*if* there are actually interrupts reported. the num_functions > 0
+criterion is rather broad, a device such as a simple amplifier could be
+built in such a way that no interrupts are reported, ever. With the
+suggested solution one would read a register for no good reason. It's
+not that bad, but it's not great either.
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/mfd/syscon.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
-index 21a7fcdd2737..e0d5558b3382 100644
---- a/drivers/mfd/syscon.c
-+++ b/drivers/mfd/syscon.c
-@@ -13,6 +13,7 @@
- #include <linux/err.h>
- #include <linux/hwspinlock.h>
- #include <linux/list.h>
-+#include <linux/lockdep.h>
- #include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-@@ -29,6 +30,7 @@ struct syscon {
- 	struct regmap *regmap;
- 	struct reset_control *reset;
- 	struct list_head list;
-+	struct lock_class_key lock_key;
- };
- 
- static const struct regmap_config syscon_regmap_config = {
-@@ -62,6 +64,9 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
- 	if (!base)
- 		return ERR_PTR(-ENOMEM);
- 
-+	lockdep_register_key(&syscon->lock_key);
-+	syscon_config.lock_key = &syscon->lock_key;
-+
- 	/* Parse the device's DT node for an endianness specification */
- 	if (of_property_read_bool(np, "big-endian"))
- 		syscon_config.val_format_endian = REGMAP_ENDIAN_BIG;
-@@ -162,6 +167,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
- 	regmap_exit(regmap);
- err_regmap:
- 	iounmap(base);
-+	lockdep_unregister_key(&syscon->lock_key);
- 	return ERR_PTR(ret);
- }
- 
-
--- 
-2.55.0
-
+> Signed-off-by: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+> ---
+> A follow-up ASoC series enabling jack detection on the WCD9378 SDCA
+> codec depends on this at runtime; there is no build dependency and it
+> will be posted separately once this is applied.
+> ---
+>  drivers/soundwire/bus.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+> index aeaae5a57c89..4a88b2af7447 100644
+> --- a/drivers/soundwire/bus.c
+> +++ b/drivers/soundwire/bus.c
+> @@ -1693,7 +1693,7 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+>  		goto io_err;
+>  	}
+>  
+> -	if (slave->id.class_id) {
+> +	if (slave->id.class_id || slave->sdca_data.num_functions) {
+>  		ret = sdw_read_no_pm(slave, SDW_DP0_INT);
+>  		if (ret < 0) {
+>  			dev_err(&slave->dev,
+> @@ -1833,7 +1833,7 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+>  			goto io_err;
+>  		}
+>  
+> -		if (slave->id.class_id) {
+> +		if (slave->id.class_id || slave->sdca_data.num_functions) {
+>  			ret = sdw_read_no_pm(slave, SDW_DP0_INT);
+>  			if (ret < 0) {
+>  				dev_err(&slave->dev,
+> 
+> ---
+> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+> change-id: 20261128-sdw-sdca-cascade-8c6ab0089ffb
+> 
+> Best regards,
+> --  
+> Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+> 
 
