@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891136;
-	b=gAei3Xiw6xcnVgW0fWe07gkupL6pYuOlM74hchbClroVPKJlntvzJriOVt+k9Ap6yvRV
-	 lmMcnzmJ++3LQIuqNfnhDTZeb097z/MU7w1gwHgHS7zFazuXDhODKn+Vr6/ls8BNNOQy/
-	 +/5YOyLV93tiPCHQfKY8nFSsCojCnXfQOJbN+qeMqjqhtiSRPv1R28t9SPLobYwLt8ibd
-	 opwpM0MWky9e+JvuPo/+CMSOkRfZqNoMuiwjuixGpsWiqgAfbaDYoJO/KoVmkNRma4XJw
-	 pg2NtZ0gEPQqnyowj3P50tDuzjtcGp9mmBZYMaGCgyQaUABzeodm7g2IcskCD1UJvvw==
+	t=1795891262;
+	b=uszR61sY/CvFKCOshwHVAyNYfSQxDc1Y8qhfhOomlRoSumxoxYLy4C9jXCsgCq/V652s
+	 DxypXQ4VUXL7aom5yDbcdlZtFzi45mju/8ObgLgry25Oo4CLmCDLyYzo4DN4kqvZMj4aW
+	 NwbUh/yV6GGqITidvKiZsLSlmEyiTWX6rFQVhwGarerFDwkB1rK+gCFg1QSSo5/L226IV
+	 LUC7Q47Hx8lY34Llo90rk0tzsxz93Gr6J/NedRri5lcYWceVfvBaOkUMmidETafw3KYuA
+	 1l+Ab8Eu/3b6uZI1IWNPn9LVGmAV8BxlAM9I6wkJJYIO58kxqWTdIUzmG6ZP+pikaLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DwOOw4xYn2Uoheh0fl/Jkw69VqD/uMUi7PuANPAbVJU=;
-	b=Hx98k5cB6f8nTOZcIReDH4b9hCB9bVQ08teI9pokUIXqfnudTs47Bf8M5C/1tlL+/RH3
-	 lRcXB2kd4pBDN1aKFDfPslOPMjGyo0cfQYhFvNOFB0vUuAHTMCBDhD8RA6bchwNYS6dg+
-	 EXd1FvprUEgq46iFkbEnoiw/HvoSDl+rrzm5z1hfdJQuSM51QtDHOupgM/HhnkMsQo3qV
-	 BZ4xW4rOeNAhYzIXQ6RpvmOOgbsL8mG+2aeqzMlecUqv4CSoAG9bdV6JA0yI6bbMXEObA
-	 bNJRi0+mGsi/tVmb/s+QD5q8m60Twcol9FMN+l1E2WYwjW8Iea4UAa1BOFaW4YUrToQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795891262;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bD+u1GSoGUo9De3k7P6T7dy69rP9VHGiIPN7UvmwbWA=;
+	b=OimYS/A/cShJErNHNSb9FiJWBsWgaPAd+QuSRRUMSLEJNtb9G9wD/qFpf7MoQXCgx+zh
+	 BrufW6s/udSXJ0ZGRWKemF/xZlfhrhI9Hi0zTFg4GLCcwm9psL8ahRFNiGydmuvk1Nzqw
+	 5QgqMBeydhWrU+nDC/pG7wvRu42o0N7Py3+TvhwjXI26DGPhGOPlwjDT9Sx88RU3r5icA
+	 +RzG3sISj1mGPwrFs+Dz5qwgObXFr0dRO9fVtSICgK7V5/5hDBG1BhjVqYdk0i+QW2JSK
+	 nTyJSR5AWgQbXQPmlQCqUi/joq5DVLCArQbOBEwv1IUHDWEQiEFBmnCcuNk6ZtFzxOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zoan0ABY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=RbwgLavl;
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E69606A31C;
-	Sat, 28 Nov 2026 18:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C288C606A31C
+	for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C288C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zoan0ABY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA9271F000C1;
-	Sat, 28 Nov 2026 18:38:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795891135;
-	bh=DwOOw4xYn2Uoheh0fl/Jkw69VqD/uMUi7PuANPAbVJU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Zoan0ABYm9yF52zdSKwwpjJqXgNVC5MMv4Ato6hXph8ueuYlzt9gJoLGwhdTh7dti
-	 0Y7IpksJs1ah3HXTEtSix9F0VPz/9RE18qONWxi6fEzkvcxNO8DGiaYButrVcEe7J5
-	 1F6YcEV4C/JEzf4a5H3VpRoOn0WtdS6WrMw2XA1s1xbLV1JaRCH38Mo8VnLy7xnj44
-	 Z1Ol21ZTt+bPe7DfmL39crY0z5GtKMyL7poqaymaIw2bwfZwTtWBY0ag7Cv4Ttdkey
-	 D64of4L1cZdxm71BqANr69Y/N3d+xkPDkWHYA5qow75/AymWIjWAYQWnDroJKoeGmW
-	 uMKPrJAJQViKQ==
-Date: Sat, 28 Nov 2026 18:38:52 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Fabio Forni <development@redaril.me>
-Cc: Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
- <johan@kernel.org>, Peter Rosin <peda@lysator.liu.se>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, driver-core@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-iio@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
-Message-ID: <20261128183852.086c86fc@jic23-hlaptop>
-In-Reply-To: <a08267fa-5a8d-4945-85f9-a9476a476b04@redaril.me>
-References: <20261128-iio_rescale_platform_ids-v2-0-4c35f16c4f77@redaril.me>
-	<20261128-iio_rescale_platform_ids-v2-1-4c35f16c4f77@redaril.me>
-	<20261128002732.7c47a16d@jic23-hlaptop>
-	<a08267fa-5a8d-4945-85f9-a9476a476b04@redaril.me>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=RbwgLavl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795891258; x=1796150458;
+	bh=bD+u1GSoGUo9De3k7P6T7dy69rP9VHGiIPN7UvmwbWA=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=RbwgLavlkVS0/L0ruPFWmBOTig4e8iD1a5xVR9C5+s4rIkNpIoUglBuN4u/D4flSg
+	 xIkUh1gs6nxWjsyn7GhzR9m3P3zU7om0+Hv+qdRXbxzzb/js8wWntiKOHYP4dWuY9b
+	 vcD9YFFGIABWE6vO6EmbW/GfhfuwVCsvGdWrd7mV5alaXUNop5NJJOkzmSXnSZyyTn
+	 MmHToCCZ+7B7DcaT9SISvmysFETFUu9X8trbjBGGG0RkMIS4VtzFAIOHTEY/UsRuid
+	 FDz/7HX4LJhJOHM10x08PMCyzRuLeaIeJ5j+/J07PjT2kcjNjBbi1rqXVij6TpQew5
+	 pti8+/owz7BNA==
+Date: Sat, 28 Nov 2026 18:40:46 +0000
+To: Daniel Golle <daniel@makrotopia.org>, Alastair D'Silva <alastair@d-silva.org>
+From: Norman Herms <dockseed@proton.me>
+Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>, linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>, netdev@vger.kernel.org, devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
+Message-ID: <3226b5c8-c10b-457f-85e4-a3dc43d31d1f@proton.me>
+In-Reply-To: <awroPiqKWB6Wl7yE@makrotopia.org>
+References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech> <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech> <20261125115320.3692954-1-alastair@d-silva.org> <awroPiqKWB6Wl7yE@makrotopia.org>
+Feedback-ID: 144388465:user:proton
+X-Pm-Message-ID: d272de9c8153ee5d3cbf5de6e19d8b3b21a01606
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,42 +64,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 28 Nov 2026 10:04:48 +0100
-Fabio Forni <development@redaril.me> wrote:
+On Sat, Nov 28, 2026 at 02:42:06PM +0000, Daniel Golle wrote:
+> Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
 
-> Hello Jonathan,
-> 
-> On 28/11/26 01:27, Jonathan Cameron wrote:
-> > On Sat, 28 Nov 2026 00:22:09 +0100
-> > Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org> wrote:
-> >   
-> >> From: Fabio Forni <development@redaril.me>
-> >>
-> >> device_get_match_data() retrieves driver data through the device's
-> >> fwnode. However, software nodes don't implement
-> >> fwnode->device_get_match_data(), so for a platform device that is
-> >> dynamically instantiated, device_get_match_data() is of no use.
-> >> platform_get_device_id() can be used instead, but this doesn't make the
-> >> driver code abstract enough.
-> >>
-> >> Add the platform_get_match_data() helper, so that driver data can be
-> >> retrieved from platform_device's fwnode *or* device_id as a fallback.  
-> > I'd have added a reference to similar cases like i2c_get_match_data()
-> > or spi_get_device_match_data()  
-> 
-> Good idea, I'll do that in v3. I'll wait a few days to let others add comments.
-> 
-> > and perhaps have followed the naming in there for the return variable.
-> > Both call it match.  
-> 
-> Alright. I think you want me to return NULL instead of -ENODATA as well?
-> The other helpers do so.
+The A733 User Manual v1.00 groups them in its memory map (chapter 2):
+under MSI_LITE0_SYS it lists GMAC0, DMAC0 and the crypto engine
+(CE_NS, CE_S, CE_KEY_SRAM), together with the MSI_LITE0 registers and
+SECURE_DEBUG_CFG.
 
-I hadn't particularly noted that difference but yes, consistency on that
-would help reduce mistakes.
+I checked this on a Radxa Cubie A7S from userspace with devmem, clearing
+one gate at a time and restoring it right after:
 
-Jonathan
+- ahb-msi-lite0 (0x5c0 bit 16) cleared: the GMAC0 MAC_Version register
+  (0x4500110) reads 0 instead of 0x2053, and a value written to
+  CE_TDA0_NS or to the descriptor address register of an idle DMAC0
+  channel reads back as 0. With the gate set again, all three read back
+  correctly.
+- mbus-msi-lite0 (0x5e0 bit 29) or bus-msi-lite0 (0x594 bit 0) cleared:
+  register access to all three is unchanged.
+
+So DMAC0 and CE need ahb-msi-lite0 for register access as well. If the
+gates go into the consumer nodes, the DMAC0 and CE nodes would have to
+list ahb-msi-lite0 too, not only GMAC0. Whether they also need
+mbus-msi-lite0 for DMA is open; I did not test DMA with that gate
+cleared.
+
+The board ran a 6.18 kernel whose CCU driver does not touch these gates.
+
+Measured and written up by AI agents (Claude) on my board.
+
+Norman
 
