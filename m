@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795899191;
-	b=a6gO9QcV/BXjz0TgewJuPGTehAJIjxToA9AUKU+COqxRCuOqTq4mWXk9/oiiB2h0Wrwo
-	 A2bBWGWjsVCgjpCJnFxGEXCdeuLgk3sptFmZSkp6CcDQ4R7WRFiajeZa+BYx3NAfLdkIu
-	 bZ341hy+gQvyGCSeHU5f/GmCgqk/Q01xsIUf7lrUDkAwn7nax5uqeBbM7UvXtoT/yZa+e
-	 PW8NGcCIT3HVr0tZAUFgni1R28+bsEvLRWeKhPm4f+Qj1KPsoDtYUgThRqdZ3OQMymFam
-	 fodlNxuXrzhIHi5aEdWWWKQEV1fjUzbR6pYy+7PYfOuxI2Egg3jg5yoKk/Ps6FOFRbA==
+	t=1795899255;
+	b=2tLzt3j8pwjLnYDGAaRW4F7sSHeiN4WxqJQAutyuZXyl6AvwNtVwc17pbd8g8p6+xsiB
+	 L9dUaNUpEq+6/d/Cfl9TG30UminF4UMUbQiI+SfCYnqWWlKSdDC6a0nx+V5Ynkl3FMF0I
+	 FXnG/pmOhbRg6yPyJhHO+D67PpYu9hG4wQcR/MJmrR7j9yVuI49TCONmnHhRwXVf3N5lG
+	 Z3R1TkUxj7v22bDvCemsOPEOMMq5WBNt7cUB8vFH1UXosJdwTSZgoLHZKMhdK4ZacPck7
+	 TsIRSRrX9cR6dzgP4kJFeu2Z+D6oRwPAmmC7WAbbXZwtP2vdDmV+Xebi29iAh4k5wyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795899191;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JHWunCFh0Qshr5rAdVnc7/5pFj1Yiw51PeIAnEYl7zs=;
-	b=i9IpZy3xcV6RFZZjQcdoW+kxsE8EyCOmfxuPzA8jEcydWlL7zwmCyMBhxFO1fCbQtT9L
-	 G8rKolUtTtU79uobwnHChnF5YivC5NzoTMbFAg8SvQ3xtYEVUYSdON3GvKPbxgXOzx6Vm
-	 9xnB+pKB/tTUXtpJ9NiXkFobIqbgSNJWt5cjXpeJrgi8oB+lgVLjW/yqkPeTrCCeIuRcz
-	 KOwRF2Cv7zgvP6JpQuawvr+N4zDsVB8IvLTLT4cLTBjz7ZzzmSVUs9r7g4/dJkF8CuFl6
-	 +UwOaIlXXpXUZ498ZU8yyRhd+SQamD3hvbaJL55+LVVnKypXHEtFSj3dtE5sUkajkIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795899255;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=SJdDCTzV2nTT0JJCmMjblSPwDYHE8IRno2FLETU6rrk=;
+	b=Se6MHoXtqIJ1X7ba/vXJMPSYfjtqO1BfNQJ2mxeK9OUSgX5xBQV1+P1f+krNEVfJwIr8
+	 pnf43Px7GideEik48+2ywnUts0b7iHU8SILVuyQj+5oO3lbeMlyvzo4RbIgsDefoN1ZSy
+	 +c75FDaz42dgSAm4eXTcQ545ssy8wKEmSn1Wa1opOLbDivJRSHn+MPkfiyXrMmwRT8fj8
+	 TVdUMDjmVwV0jymbYim1BdGdWN5FzwYq/dEChaUslJG0b7tIJJRLr3bW0sexKpskWmOGo
+	 TRsFv3/764T37qh/Rq8UcORvt53SPq89srDpVCyZKUumrfygT2kEpWs4+MYQgspKiKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAtx1H2i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b="JLI1Jr/K";
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D7E606A31C;
-	Sat, 28 Nov 2026 20:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68771606A31C;
+	Sat, 28 Nov 2026 20:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68771606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MAtx1H2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D82E1F000C1;
-	Sat, 28 Nov 2026 20:53:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795899190;
-	bh=JHWunCFh0Qshr5rAdVnc7/5pFj1Yiw51PeIAnEYl7zs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MAtx1H2ibPo6LnL3fqqO43EzwYZA8UwqMF6Ah43ltkz91vKUqdAU5iYaB0XJPEw7r
-	 h91S4npyMlE8N2vGO2SU1atDno+y8CUOsrQr4o19tV/bTgt0wkTGuPrCbxgFTKCzle
-	 6XY3BP+JMrd+Rk32UZtSJGDiIW9lLJTjWgwZvDf+tHIhc4H3x+Z1hUXKFa2K7ycrY8
-	 AAobwZdsf8XQev1W+lM8XX9ra+lNmlA3BRul5DL9FoFD5G5DMxFyqhlGWWwyHsTrCd
-	 1m7sRb2EtH2uwx99LwY/8/QLj70Clc0dxQ1mR/jv15rb9WtR+WvqtNCjcr+tCo0wd7
-	 UjPmAjcsyPtlA==
-Date: Sat, 28 Nov 2026 20:53:00 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-iio@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v3 3/4] iio: adc: Add support for MAX8907 ADC cell
-Message-ID: <20261128205300.5361ccb0@jic23-hlaptop>
-In-Reply-To: <awSaBqLabqZ68ak9@ashevche-desk.local>
-References: <20261123150725.212836-1-clamor95@gmail.com>
-	<20261123150725.212836-4-clamor95@gmail.com>
-	<awSNc2piI26LgyAU@ashevche-desk.local>
-	<CAPVz0n2yBtFh-TJ13cH8WXtiyzR3tOrbhACyq8MThi_6+7DOYg@mail.gmail.com>
-	<awSaBqLabqZ68ak9@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=JLI1Jr/K
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 21A23A03F0;
+	Sat, 28 Nov 2026 21:54:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1795899251; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=SJdDCTzV2nTT0JJCmMjblSPwDYHE8IRno2FLETU6rrk=;
+	b=JLI1Jr/KMnVwKi5RsODfnAxMmDRZ1CX8s3SnOsC5NVfi7sZuWoBtDzjfjpjF7zss3+W/tb
+	YX6m8Tty5yi6v3AxgrFZBXr0Fauw5Zt3vRXe34k1lVkUtWGC5rbzMVGLUb4z12q6lzmOM3
+	Pd7ZWxzH9ovs+9nFT+eJoRjma80KIpSyGHxNuDnmAZpUepfxFjB+CAeRXA7DyTIUdOx4qS
+	xangomFF40aQiUgGt5lwUPBc15RgKt1uHXxtRvbxnNvIMi45N9/v3N8+ya3a91UhQG6F/1
+	0wVQR+vAt8WGhtmx189enL+yKTzdzhyB1wqz+WIb/F/0L51zjN2Q5pRE557eeQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,64 +53,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Date: Sat, 28 Nov 2026 21:54:08 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: netdev@vger.kernel.org, Doug Berger <opendmb@gmail.com>, Broadcom
+ internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Andrew
+ Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
+ <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, linux-kernel@vger.kernel.org, Mlody12 mlody12
+ <kudzo51@gmail.com>
+Subject: Re: [PATCH net-next v7 1/4] net: phy: Map C45 probe read errors to
+ -ENODEV during bus scan
+In-Reply-To: <20261124185820.3954716-2-florian.fainelli@broadcom.com>
+References: <20261124185820.3954716-1-florian.fainelli@broadcom.com>
+ <20261124185820.3954716-2-florian.fainelli@broadcom.com>
+Message-ID: <f6eaee9793482f85ee22f67ee198277d@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-
-> ...
+On 24.11.2026 19:58, Florian Fainelli wrote:
+> get_phy_c22_id() maps a bus read error of -EIO or -ENODEV to -ENODEV, 
+> so
+> that mdiobus_scan_bus_c22() carries on with the next address when 
+> nothing
+> answers. get_phy_c45_ids() only does so for phy_c45_probe_present(); a
+> failed read of the devices in package registers is turned into -EIO, 
+> which
+> mdiobus_scan_bus_c45() treats as fatal and which makes the whole
+> __mdiobus_register() fail.
 > 
-> > > > +     ret = regmap_read_poll_timeout(regmap, MAX8907_REG_TSC_STA_INT, value,
-> > > > +                                    !(value & MAX8907_MASK_NREF_OK), 10, 1000);  
-> > >
-> > >         ret = regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT, value,
-> > >                                        !(value & MAX8907_MASK_NREF_OK),
-> > >                                        10, 1 * USEC_PER_MSEC);
-> > >  
-> > 
-> > hmm, replace 1000 (4 chars, pretty readable) with USEC_PER_MSEC (12
-> > chars and twice wrapped line and needs tinkering or looking into
-> > units.h), I don't think so.  
+> MDIO controllers that report a read from an empty address as a bus 
+> error
+> (e.g. MDIO_READ_FAIL on the UniMAC MDIO block) and that provide 
+> read_c45()
+> with unmasked addresses therefore cannot be registered: the C45 scan 
+> fails
+> on the first empty address. mdio-bcm-unimac does not provide read_c45()
+> yet, this is enabled by "net: mdio: mdio-bcm-unimac: Add Clause 45
+> support" later in this series.
 > 
-> Because the point is missed? We have tons of much longer multipliers that kill
-> two birds with one stone:
-> - avoiding possible typos when many 0:s are in them (one can be missed or too many)
-> - hinting reader of the units of the used values without even looking into the docs
-> - (and reading 1...MSEC is quite natural, without counting 0:s and thinking how
->    many of them and what 1000 microseconds, after spending time on the
->    documentation, means in practice)
+> Make get_phy_c45_devs_in_pkg() apply the same mapping as 
+> get_phy_c22_id()
+> to its first read (MDIO_DEVS2): a failure with -EIO or -ENODEV there 
+> means
+> that nothing answered and is reported as -ENODEV. A failure of the 
+> second
+> read (MDIO_DEVS1) happens once the first one succeeded, i.e. once the 
+> MMD
+> has answered, and is still reported as -EIO so that the PHY is not 
+> silently
+> skipped.
 > 
-> Please, use multipliers where it's makes code better to understand for
-> unprepared reader.
+> get_phy_c45_ids() then handles -ENODEV in the two places that look for 
+> a
+> device at an address: the loop over the MMDs and the MMD 0 fallback. In 
+> the
+> loop, an MMD that does not answer is handled like one that reads as all 
+> Fs,
+> except that the remaining MMDs are not probed: the scan goes straight 
+> to
+> MMD 0, and -ENODEV is only returned if that does not answer either, so 
+> PHYs
+> that only respond on MMD 0 are still found while an empty address costs 
+> a
+> bounded number of bus reads. Carrying on with the remaining MMDs is not 
+> an
+> option: the vendor MMD presence check done on the way fails with the 
+> same
+> bus error on such a controller and ends the scan before MMD 0 is 
+> reached.
 > 
-> ...
+> This patch does not change how the other errors are reported: the 
+> vendor
+> MMD presence check done while reading the identifiers and the reads of 
+> the
+> per-MMD identifiers themselves only happen once a device has answered, 
+> and
+> their error is returned as is. The kernel-doc therefore documents "a
+> negative error code" rather than -EIO as the only alternative.
 > 
-> > I would like to hear what Jonathan has to say.  
+> This is not limited to mdiobus_scan_bus_c45(): get_phy_c45_ids() is 
+> reached
+> through get_phy_device(bus, addr, true) and phy_get_c45_ids() by every 
+> C45
+> caller. For those, a failed devices in package read is now reported as
+> -ENODEV instead of -EIO, which is what C22 callers already get:
 > 
-> OK.
+> - fwnode_mdiobus_register_phy() for "ethernet-phy-ieee802.3-c45" nodes:
+>   __of_mdiobus_parse_phys() logs that the device is missing and 
+> registers
+>   the bus without it, instead of failing the registration.
+> - sfp_sm_probe_phy(): the mdio-i2c buses report a PHY that does not
+>   answer as a read of all Fs, so nothing changes for an absent PHY. The
+>   only error that can reach this code is an I2C transport error (-EIO) 
+> on
+>   a RollBall module: it is now handled like the -ENODEV that C22 
+> modules
+>   already get, i.e. retried and, if it persists, reported as "no PHY
+>   detected" instead of "mdiobus scan returned -EIO" and SFP_S_FAIL.
+> - gpy_probe() through phy_get_c45_ids(): the driver core treats -ENODEV 
+> as
+>   a silent match rejection rather than a probe failure.
+> 
+> Fixes: 17b447539408 ("net: phy: c45 scanning: Don't consider -ENODEV 
+> fatal")
+> Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 
-So a mixed reply.  In majority of cases I'd agree with Andy that the documentation
-value would make it a good idea, but let us look at the code in question. 
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 
-        ret = regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT, value,
-                                        !(value & MAX8907_MASK_NREF_OK),
-                                       10, 1 * USEC_PER_MSEC);
+> [...]
 
-So the reason I don't like it here is that 10 and the result that we represent
-them in different ways.  So I do slightly prefer the 1000 here as then we can
-see immediately that we have a reasonable ratio of poll to timeout.
-
-These are subtle so there is often no perfect answer particularly when
-like this we have timeout and timing related functions with no great consistency
-on timebase.
-
-It could be made explicit.
-
-	timeout_usecs = 1 * USEC_PER_MSEC;
-
-        ret = regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT, value,
-                                        !(value & MAX8907_MASK_NREF_OK),
-                                       timeout_usecs / 100, timeout_usecs);
-Which I think is the clearest of all options for this - but at cost of
-a local variable - hence not perfect either!
-
-Jonathan
+Thanks,
+Nicolai
