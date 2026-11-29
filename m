@@ -1,65 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970548;
-	b=rgZTjQz/aZhKi+9TV8KtJf9eHA2KAyMIvcg5yYwNZcUKhTS8l5j2OwHshu6w7WKshr7Y
-	 8pJDAQD7Elg2iVobknLzR/U0lgtQ2fuNRmzDYsKpvBBzCwyKs/aFTOkO0n/fZPiCRxyVw
-	 jlkTOAyU29q6yq3rgaWUg62sIRDMzHTF9NvMYFAfD1RDP+/qhB7dyQtmD/ttibpKZCSrQ
-	 NiPHgoG8xyBtL9z/khetv6rjhrLANw8rwW++juq28CWrLnx1R76CCIAu+5t15GIESy+gz
-	 kv7zz0xnT3PU0u/DVAwxW1j6Zrpyz49nB3WQpqXl8ErFnjH5EQ6m/YjthRJAwwzVHOg==
+	t=1795970846;
+	b=3HVFdNE1qMzyIZeuVp2hNcvdX4ojjILVibc6FevmENPVysxDjs0wYeterqmQYXSC/cCS
+	 IP4UjC3wvXQW6RRu151wgJv2iYvLc+U/TsDdYqnpg7Ridks502mTe7ecyVXMoZGx837ZO
+	 XS3HbJN6PA3ZskSUTh5v3n1ayb/9+pGwdo2IojNdC5W3e+9Q3FOlBz7FJLL9F6j7gtWyQ
+	 93X8yXc/jJjaKAObjyxDPHqw5r86dV4Qq3TSy916Y2mi6nwgM24pcAT3JD/jO0Z152y79
+	 z4Q/r2i80uut0+Hlr9JhI7MqaxFJUL37Zko0b7X+5cAsZdwaUcD3MAtic7H65jfvvNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970548;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=;
-	b=St7sXHHmbqdYrlgYnV3kCFuBjAaRcvP/DfRNJgD2OrpEfcdG4v0Fi8JYIgBgugFGxFc+
-	 3JV+dPH8CuLsIhbiz8HiurlHxtWUAhyXrKAdKFkKCwJDKlh8txNVDgEOTASYWqERfALx/
-	 BS5DoIzap5wmtZnF0qZerGHkG8rrTCUrQAzZ8PUqPlhr6w8LOX8EK/YItrBnIPkGhZRq/
-	 +gu2vofO4ky8WktqSQdQoJlh8lhS8CFqCsx+zdx6m0wTJATdA2B1oH3btG2ghIycRLOIY
-	 ARsmAac4fi014l3FLrQvyiBiODLC9NgEcFS45IupkcbQse/Ctl9Af9cLsCndWbTjG4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970846;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1UFlB73vECQaXjejw1Njt2IU+PealPXCtYGiP4rg7iM=;
+	b=4yUWdJeGaf11DeC9v3a2hPH31G8DpgXuA2fgiMQXcTplzBi5DfKZ+tIwKlJUJ/jCveWC
+	 mm/6Js4oGc8vWiF1/h0sGwojUnC0zr/GnvwuZ1ZBNa3RRyoM7Ylg1/ryYIGRHMvN3A+/5
+	 mpziM1n4C95BVbP9we5AIRpHPL7uyylDvTY1Xckso79iDpfGwdH9zTmQ+H8Shoyr3Ra+L
+	 k2YUwn6C3DHFrpmpdsPqOKw1hH9kJ1e/D+Ry7nhW6gVsKXYabhv/7Ho5WTnydRulTMTIQ
+	 Dr5yot+mt0+ffDznOWtMiCmAS5GR7o+8HenV4p4fvwOnTgsfHiCOlOlw8Lmfso6Y5mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FamFcW+i;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDD2606A31C;
-	Sun, 29 Nov 2026 16:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDD2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D38606A31C;
+	Sun, 29 Nov 2026 16:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D38606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=; b=pxGAcs4QromTjS9b4YT5Z6p1Z/
-	hnDITyf+7Ytx6Kk60/FQVIaY+3r7v/2Bt8zlUog/QAocqmd85JSxUFp3l7FUPmIPlWwCahqqxNMuB
-	VJ+kLjr8x5AuJaI7XSyzyqVaUeeiKtr+1dVvW2th/hWRv+K3ASKqXVuSGKu3h5ASIg09t2wERWBe8
-	ikqDnGkyvveg8JFg7H2J58Kn81jSwwCTbObVnKl9epOFuSxbRMk7Shnd+0D2kCjndG8Cxl0XQpVZR
-	HllGyu70piGaUI3dNiyIza/5u5WGToOIbG2zsF2POOAYae0AK72WVESHf1eUBnF6dQgnI87QypuCy
-	s2GbE4IQ==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: lee@kernel.org, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Thomas Abraham <thomas.ab@samsung.com>,
- Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org
-Subject:
- Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
- notifier
-Date: Sun, 29 Nov 2026 17:42:17 +0100
-Message-ID: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
-In-Reply-To: <20261127192620.3443537-6-lee@kernel.org>
-References:
- <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-6-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FamFcW+i
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATDBZoq2981003;
+	Sun, 29 Nov 2026 16:47:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=1UFlB73vECQaXjejw
+	1Njt2IU+PealPXCtYGiP4rg7iM=; b=FamFcW+iHyLz7FKDJAzmfMoY1vOftyo3V
+	0nQfrydogX71C5fOr43GWUYO1GLFvq0KvtJbyQosA/D0yro/OaGraTDL8LoYuyyw
+	xbYqEYPK1Xf+N+YFgXPMXXpoIyrtsHw4PKDfqvJpFZSFGdRMFh4s86oSZ3VU931c
+	CC3VWRVwSuBahpj5yVjanngfnQpZ4GGmro7lq+GRePtTlAAYYvG0rAgflz3BZKJs
+	Jj43rPsj9pwr2ceklLaLwHyFg0IJ/0dFzLsjKmrEcPG6qBrvNXsx6j6/Rqj/vwPn
+	ROQ3VhBZV/PP8qhlQERgwMXxKzvR27g3T8KKBG0fLaIGGpYnPsE+g==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsvpqq-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 16:47:08 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALdYZ3958610;
+	Sun, 29 Nov 2026 16:47:08 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8a9jsx23-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 29 Nov 2026 16:47:08 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6ATGkEff24183396
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 29 Nov 2026 16:46:14 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7A9E758060;
+	Sun, 29 Nov 2026 16:47:06 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B652E5803F;
+	Sun, 29 Nov 2026 16:47:05 +0000 (GMT)
+Received: from li-505aefcc-3230-11b2-a85c-f1e8e6da9e06.ibm.com.com (unknown [9.61.147.237])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 29 Nov 2026 16:47:05 +0000 (GMT)
+From: Cam Miller <cam@linux.ibm.com>
+To: jpb@kernel.org, joro@8bytes.org, will@kernel.org
+Cc: robin.murphy@arm.com, iommu@lists.linux.dev,
+        virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+        schnelle@linux.ibm.com, mjrosato@linux.ibm.com
+Subject: [RFC linux v2 1/3] iommu/virtio: Fix out-of-order teardown in viommu_remove()
+Date: Sun, 29 Nov 2026 11:47:02 -0500
+Message-ID: <20261129164704.279261-2-cam@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261129164704.279261-1-cam@linux.ibm.com>
+References: <20261129164704.279261-1-cam@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,85 +93,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: SjO-jRN-iJ5f1Ap97_Z4Z_Zr_PURklJN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfX0guiUAPhrx5V
+ uGjSZB5NvGNWf3Z29Vy9mUUZzQVBPjeIhXyaUXbc38j/IvbNQ9nv30IeIRzrnEGzB08vHXAyyoy
+ DLlvQfv6cy02hfvWaolYN8Z+TfkWD480bKWCRiZlJXbOjz9HgYhWtk9/vwtTJm1XD7w99iX32eL
+ Q1oygRZCzUYYfAGwrCAwDhNtn3UyjEr1+SQaWS3/00R2jzR4UFQik9uLCd/fd2z47hteaBtGYa7
+ xZm/Sg/yESU+1JiEyJkmzdxe5jCwIeyDlMIyBVC/jFIJHujtdo8iPjfLerNgLlLGS9sFI+TMdJ+
+ skcx1gwZBkN1ra/U6Aqty5axB9Npb9IEm+7l2hijUHUAaRaRDGiJjCfOp6YsbJs0Jhi7swGQoS4
+ 6N/MVqa4z2AZ15iJ3uIgDUq1Xb6zldpS43cxh/QLan7+lc5OKQ88LH58wwJlP8/nqUx7MzbFXKA
+ rqJaCkGJ5CCj8bdHq/g==
+X-Proofpoint-GUID: SjO-jRN-iJ5f1Ap97_Z4Z_Zr_PURklJN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfXyGf8jm+oNyZN
+ cG8PuCFxfNVggNX4ll3CIQy2qQSC9RCy9DD1rSN+pISr1pl5JITvtt1WcTNheWpEwX6KNvGKwIZ
+ SzwLYaEX1hhoQQX5iyBA3MNJtaBGqFE=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0c570d cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8 a=LnuibQuAgLjWrwTcLYkA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290066
 
-Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Lee Jones:
-> rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
-> allocating cpuclk->rate_table, and on clk_register() failure frees
-> cpuclk->rate_table before unregistering the notifier.  A concurrent
-> parent rate change can therefore observe a NULL rate_table while
-> rate_count is already non-zero, or dereference the freed rate_table
-> before clk_notifier_unregister() completes.
->=20
-> Allocate and populate cpuclk->rate_table before calling
-> clk_notifier_register(), and reverse the error-path teardown so the
-> notifier is unregistered before cpuclk->rate_table is freed.
->=20
-> Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
-> Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245cc=
-d06
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
->  1 file changed, 13 insertions(+), 13 deletions(-)
->=20
-> diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cp=
-u.c
-> index eb6b8b878e4d..27d5b6f6987d 100644
-> --- a/drivers/clk/rockchip/clk-cpu.c
-> +++ b/drivers/clk/rockchip/clk-cpu.c
-> @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char=
- *name,
->  		goto free_alt_parent;
->  	}
-> =20
-> -	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
-> -	if (ret) {
-> -		pr_err("%s: failed to register clock notifier for %s\n",
-> -				__func__, name);
-> -		goto free_alt_parent;
-> -	}
-> -
->  	if (nrates > 0) {
-> -		cpuclk->rate_count =3D nrates;
->  		cpuclk->rate_table =3D kmemdup_array(rates, nrates, sizeof(*rates),
->  						   GFP_KERNEL);
->  		if (!cpuclk->rate_table) {
->  			ret =3D -ENOMEM;
-> -			goto unregister_notifier;
-> +			goto free_alt_parent;
->  		}
-> +		cpuclk->rate_count =3D nrates;
-> +	}
-> +
-> +	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
-> +	if (ret) {
-> +		pr_err("%s: failed to register clock notifier for %s\n",
-> +		       __func__, name);
-> +		goto free_rate_table;
->  	}
-> =20
->  	cclk =3D clk_register(NULL, &cpuclk->hw);
->  	if (IS_ERR(cclk)) {
-> -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
-> +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
->  		ret =3D PTR_ERR(cclk);
-> -		goto free_rate_table;
-> +		goto unregister_notifier;
->  	}
-> =20
->  	return cclk;
+Fix bug in viommu_remove() by swapping out-of-order IOMMU unregistration and
+sysfs removal steps.
 
-nothing against this patch, but it's interesting that sashiko did not
-notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-pattern?
+Other IOMMU drivers all call iommu_device_unregister() before
+iommu_device_sysfs_remove(). Before this change, viommu_remove() had
+incorrectly reversed this ordering, leading to the following kernel
+oops.
 
-(notifier before ratet-table and rate-count before kmemdup)
+  BUG: kernel NULL pointer dereference, address: 0000000000000030
+  ...snip...
+  RIP: 0010:sysfs_remove_link_from_group+0x10/0x40
+  ...snip..
+  Call Trace:
+   <TASK>
+  ...snip...
+   ? sysfs_remove_link_from_group+0x10/0x40
+   iommu_deinit_device+0x2a/0xe0
+   __iommu_group_remove_device+0xb0/0xe0
+   ? __pfx_remove_iommu_group+0x10/0x10
+   remove_iommu_group+0x35/0x60
+   bus_for_each_dev+0x83/0xd0
+   iommu_device_unregister+0x3d/0xb0
+   viommu_remove+0x25/0x60
+   virtio_dev_remove+0x3c/0x90
+  ...snip...
 
+iommu_device_sysfs_remove() will set iommu->dev = NULL after tearing
+down the corresponding sysfs entry. Then iommu_device_unregister() will
+iterate over every endpoint device attached to the IOMMU and reference
+the null iommu->dev pointer, specifically via call
+sysfs_remove_link_from_group(&iommu->dev->kobj, ...).
 
-Heiko
+Fixes: edcd69ab9a32 ("iommu: Add virtio-iommu driver")
+Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
+Signed-off-by: Cam Miller <cam@linux.ibm.com>
+---
+ drivers/iommu/virtio-iommu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/iommu/virtio-iommu.c b/drivers/iommu/virtio-iommu.c
+index 587fc13197f1..a08474eeed58 100644
+--- a/drivers/iommu/virtio-iommu.c
++++ b/drivers/iommu/virtio-iommu.c
+@@ -1254,8 +1254,8 @@ static void viommu_remove(struct virtio_device *vdev)
+ {
+ 	struct viommu_dev *viommu = vdev->priv;
+ 
+-	iommu_device_sysfs_remove(&viommu->iommu);
+ 	iommu_device_unregister(&viommu->iommu);
++	iommu_device_sysfs_remove(&viommu->iommu);
+ 
+ 	/* Stop all virtqueues */
+ 	virtio_reset_device(vdev);
+-- 
+2.54.0
 
