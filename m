@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795951302;
-	b=rrfGOoSl3vkg85xcWPT58rC5vFNzAd8dMp1VhtN84+io/zo7j4qf28xSq0aYJGJ94+7+
-	 WkSsPydTy5AK2RyMbQ0FeyaDBDNk1WnwBJ/D8+Xso045Hn4PoFPF43qrCa26hvFmyCarw
-	 y6sdFQ9lKPxNsekR3YLcLqvzLeD8fzIYHp8+AhPgldt3PeJTj5+530QOpx+wm9ZHY13cs
-	 QIfHovzSCiiilxffFXXWXHMaQ/gcxdaTU028ZImLlIfx3O6LN2UdE0wwG2eFh6505HScX
-	 QAieqoC9WioBjsi0iChvHhPJk915y1PpdTmFoesqb0mP+X4d6YUPUcOno5wdtHozD3w==
+	t=1795951376;
+	b=3/rbOfEapVniBglGmhll4m+wxZLL8Qogm/QiqzF7CqJEIEkoNP6az1gPBO8cmTKxhFvt
+	 Suvs5mIDdGpHEkt9BL4qIpa2awPxLC6xj14hYtwmPqyWp0x2mJY+XH1BnlmHe3WjeIdzv
+	 GQ8XTjNy0ugRSjuRpGas0bNI5JXq7Inu/WThc3em4GS5gYJMS9KzGdPkl4gWT5/mdN0u1
+	 SZQCWfLIbSbNhYymEzyy0IwzkDJFQ/PfQQc7k/skGeZ/LLHc1R+wP65cGZVnIwt1gxGw4
+	 +0lursz7vEEXfoIlllgNv4UjgSJvbP3Of2FM/KfUmRVuHCfKAkV0uOp751JKn49sGXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795951302;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=h5K/6csH315LqSUy54liNmn0iqD2so/Hh3xHtKe7Ki0=;
-	b=16bY4fKBwX5Levs6OZy+ASpJPhv8lPgCzY5MfVPLzgGQWh0oJFa5jKql0zcTvMb3SEk0
-	 gn8xis2IfWCwnMn319kqFSNZgCefc3w0HMiZIxDhyhV+jJtxcqOP3CYnlBW/af9QoV+d2
-	 u7D3ujc3j5bNiojYDQC3w6qEcXCEGyyVxIpXwlWuOfC9oonNTDhEl78ANZvWYrk7opqXM
-	 vMdFxjUISSoxGd9cDwY1eTmcnTyXvCPWLPUAgtqo/3B3G1SJqRoHB7AvhFwk1uTpo4NYM
-	 xr7mYQt4bWytZwTxVnIK6+ZrXwbEBjnAZbOd5jgBFcKxc1B2+XFhBZqZCkdjdBmZlfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951376;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6qT08H10VeDi7/qCk/+kj8I3OD0qOLCPfKashb/lo7Y=;
+	b=GRxNpURbXUU25ndx4SgnEszHvjAeQ4hRTlg4i8s4M8BmnfLJ5qGG9G0JAP8yIe/vp6Za
+	 BOgnD3IyfDj6t6zXl068dCcINL3b4bfsnGQKzgcFF/tlUvCrEE+xyS/tHZ1HdEvWRo8wC
+	 ma+zFaDNjr4uw7br5nhywfWhNMSanm+Kb5NbBXAuaa31fXCWTq/2EHNJgp4x7eQLbrZg2
+	 3BRlp7VTMQmE4wlax3sR71+RKPuLYt80DPQrzqnJPt1QRncf+owwwsEnQjX5D/hXpre6O
+	 uWh6sW7hfKMG+/cY5OU9i0lnDKjiB0pEmYUhJ3rmt3ok5mPQ/kz8nHVRfczpxnYjniw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Bt193bgA;
-	arc=none smtp.remote-ip=95.215.58.122
-Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CC5606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CC5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19483606A31C;
+	Sun, 29 Nov 2026 11:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Bt193bgA
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=g/rdbyVSB56YeleAsLhH5mIC+e727HI2LsvpGNa8f/k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795951298; v=1; x=1796556098;
- b=Bt193bgANS85DshGnOFXu6oURM8vxAiDT4R2UnY0rDPa6ZXh8DL++ODeYCRokwZf/DOOPNI1
- yJImZUPFBlz0Of9KwiXbatNspawoUY2+VNvBUjBm2w42wWC8xspvBGNL9/WmQv7aYSIrPwu+tpq
- Kwc4wGZ8hGypbCZEjH2MIBpA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 056b15d9f90b999e;
-	Sun, 29 Nov 2026 11:21:38 +0000
-X-Mizu-Trace-ID: 056b15d9f90b999e
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 29 Nov 2026 11:21:39 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: zhenwenliang@google.com
-CC: avagin@google.com, brauner@kernel.org, kees@kernel.org,
- linux-kernel@vger.kernel.org, luto@amacapital.net, wad@chromium.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_seccomp=3A_Use_wq=5Fhas=5Fsleeper=28?=
- =?US-ASCII?Q?=29_when_an_unused_filter_wakes_its_waiters?=
-In-Reply-To: <20261129024631.271472-1-zhenwenliang@google.com>
-Message-ID: <6679D757-5731-43D1-9BC3-B41E396F200D@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3C21F000C1;
+	Sun, 29 Nov 2026 11:22:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795951375;
+	bh=6qT08H10VeDi7/qCk/+kj8I3OD0qOLCPfKashb/lo7Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DT1sciqUcpxVyO6fafEH8Cc9sTAMw0AzB3j2H8RRsRF8MjkcucL+efqwesT0nRrNv
+	 OpC/9+Pk4FvAzNFyzPJswnYNy0Yh34+qvHJO/2xV50+XHnQVSlqg8TdTVk3PBEOZTH
+	 tS8niBJZGM2uKrPLmou7oRPS+4JlqerDbZHzSjtDe4sT8ZXMspVT0kyYABlgvK8l0s
+	 ehfJiybt9VilKg5j/FtdeJkUsf4MztB7f3prKbp+N+K2YWMJf4Qzu33Xxd4gokOepY
+	 x8VrN9YGf1y12CnY0GeSf47qLai7f70oEx/zuEGuLwPUYggXvGvDW7JBwMRQYJXuWg
+	 8cihmli7gOgoQ==
+Message-ID: <937939b6-5762-4ec3-a650-6942e5cf61bf@kernel.org>
+Date: Sun, 29 Nov 2026 12:22:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,81 +51,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv3 2/4] powerpc/watchdog: Disable preemption in
+ arch_touch_nmi_watchdog()
+To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Venkat Rao Bagalkote <venkat88@linux.ibm.com>, linux-kernel@vger.kernel.org,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, stable@vger.kernel.org
+References: <cover.1795441238.git.ritesh.list@gmail.com>
+ <8a70fa42449a63a73b8340d3296974cc519b5826.1795441238.git.ritesh.list@gmail.com>
+ <awZ2qXSxXPO3XUUb@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+ <o6bdjkq1.ritesh.list@gmail.com>
+ <76a1d48f-7425-4cd9-a88b-dbb453c6f95c@kernel.org>
+ <jylzkbvr.ritesh.list@gmail.com> <33slw1da.ritesh.list@gmail.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <33slw1da.ritesh.list@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 29 November 2026 02:46:31 GMT, Zhenwen Liang <zhenwenliang@google.com>
-wrote:
->__seccomp_filter_orphan() drops the last user of a filter with
->refcount_dec_and_test() and wakes the notifier's waiters only if
->waitqueue_active() sees them. refcount_dec_and_test() provides release
->ordering, and acquire ordering when it returns true, but it is not a
->full barrier: its store to filter->users is not ordered before the
->later lockless load in waitqueue_active().
->
->The waiters add themselves to filter->wqh before they check users.
->recv_wait_event() calls prepare_to_wait_event(), whose
->set_current_state() is a full barrier, and then refcount_read();
->seccomp_notify_poll() calls poll_wait(), which ends with smp_mb(), and
->then refcount_read(). As the comment above waitqueue_active() explains,
->the waker needs a full barrier too. Without it, a waiter can read the
->old value of users while the waker sees an empty wait queue, and no
->wakeup is sent. SECCOMP_IOCTL_NOTIF_RECV can then sleep until a signal
->arrives; this applies since commit 95036a79e7b5 ("seccomp: interrupt
->SECCOMP_IOCTL_NOTIF_RECV when all users have exited"), which made it
->return once the filter is unused. A poll(), select() or epoll waiter
->can likewise miss EPOLLHUP and sleep until a timeout, a signal or
->another event.
->
->Use wq_has_sleeper(), which issues smp_mb() before it checks the wait
->queue. This covers both waiters, since they share this waker.
->smp_mb__after_atomic() is not used here: it is defined for the atomic_t
->operations, not for the refcount_t API.
->
->For both waiters, the outcome is allowed by the Linux kernel memory
->model for a litmus test derived from the code, and by the AArch64 and
->PPC architecture models for a litmus test of the same pattern. The fix
->was checked with herd7 on litmus tests derived from the patched code
->(LKMM, AArch64, PPC models: forbidden).
->
->Maintainers may want this change for stable.
->
->The problem was found, and this patch prepared, with the help of a
->formal analysis tool we are developing that uses AI assistance; I have
->reviewed the analysis and the patch.
->
->Compile-tested on arm64 (clang) and x86-64 (gcc) with W=1; not
->runtime-tested.
+Hi Ritesh,
 
-Small bit too verbose. Sigh.. please shorten down the description a bit,
-it's a one line fix, nevertheless,
+Le 28/11/2026 à 14:07, Ritesh Harjani a écrit :
+> 
+> Hi Christophe,
+> 
+> Ritesh Harjani (IBM) <ritesh.list@gmail.com> writes:
+> 
+>> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> writes:
+>>
+>>> Le 25/11/2026 à 10:58, Ritesh Harjani a écrit :
+>>>> Mukesh Kumar Chaurasiya <mkchauras@gmail.com> writes:
+>>>>
+>>>>> On Mon, Nov 23, 2026 at 07:21:51PM +0530, Ritesh Harjani (IBM) wrote:
+>>>>>> touch_nmi_watchdog() can be called from preemptible context, e.g.
+>>>>>> sysrq-w via /proc/sysrq-trigger. The powerpc implementation uses
+>>>>>> smp_processor_id(), so with DEBUG_PREEMPT we get:
+>>>>>>
+>>>>>>     root@buildroot:/# echo w > /proc/sysrq-trigger
+>>>>>>     sysrq: Show Blocked State
+>>>>>>     BUG: using smp_processor_id() in preemptible [00000000] code: bash/238
+>>>>>>     caller is arch_touch_nmi_watchdog+0x3c/0xd4
+>>>>>>     CPU: 0 UID: 0 PID: 238 Comm: bash Not tainted 7.4.0-rc2-00029-g7664547149ae-dirty #126 PREEMPT
+>>>>>>     Call Trace:
+>>>>>>      dump_stack_lvl+0x138/0x150 (unreliable)
+>>>>>>      check_preemption_disabled+0x120/0x158
+>>>>>>      arch_touch_nmi_watchdog+0x3c/0xd4
+>>>>>>      show_state_filter+0xf0/0x338
+>>>>>>      sysrq_handle_showstate_blocked+0x24/0x38
+>>>>>>      __handle_sysrq+0x134/0x3a8
+>>>>>>      write_sysrq_trigger+0x178/0x22c
+>>>>>>      proc_reg_write+0xf4/0x150
+>>>>>>      vfs_write+0xfc/0x71c
+>>>>>>      ksys_write+0x8c/0x150
+>>>>>>      system_call_exception+0x310/0x590
+>>>>>>      system_call_vectored_common+0x15c/0x2ec
+>>>>>>     ---- interrupt: 3000 at 0x7ffd01755b98
+>>>>>>
+>>>>>> Unlike the generic version, which only sets a flag, we update the CPU's
+>>>>>> timebase stamp and its SMP watchdog pending bit, so a migration in
+>>>>>> between touches the state of a CPU we are no longer on.
+>>>>>>
+>>>>>> Disable preemption across the update. While at it, let's also mark the
+>>>>>> function as notrace (since we might be within a tracer when this
+>>>>>> function gets called).
+>>>>> Do we need to also mark wd_smp_clear_cpu_pending as notrace?
+>>>>>
+>>>>
+>>>> aah yes, I didn't see that there is another function which is not
+>>>> inlined. Thanks for spotting that. The reason I added "notrace" was
+>>>> mainly to have consistency with kernel/watchdog.c which is due to this
+>>>> commit:
+>>>>
+>>>> cb9d7fd51d9f ("watchdog: Mark watchdog touch functions as notrace")
+>>>>
+>>>>
+>>>> However, after looking more closely now, I don't think we need notrace
+>>>> here at all. To simply put, on powerpc, we don't use stop_machine() from
+>>>> within arch_ftrace_update_code() like how arch/arm does and besides, I
+>>>> think it is even safe for one cpu to be executing the instruction on
+>>>> powerpc, while another cpu modifying that atomically.
+>>>
+>>> But haven't we identified in another discussion that it might be needed
+>>> to use stop_machine() ? See
+>>> https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fall%2Fqzh06fxn.ritesh.list%40gmail.com%2F&data=05%7C02%7Cchristophe.leroy%40csgroup.eu%7Ca7e4473668e84432906208df4d51244b%7C8b87af7d86474dc78df45f69a2011bb5%7C0%7C0%7C639314683044236632%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=C0E9zD2jpQQUZaWl9COwKyiqLGupuxRB9XlvH0uWjVo%3D&reserved=0
+>>>
+>>
+>> Yes, that is why I also quoted second reason too on why we don't need it
+>> on powerpc. But here is the detailed explaination of what I understood -
+>> while looking at the history of changes on why "notrace" was added to
+>> some arch (like arm or to the generic definition) in the first place.
+>>
+>> On ARM, ftrace call sites were patched under stop_machine() and the code
+>> used to rely on other CPUs not executing any call site meanwhile. (Note
+>> that this itself is not needed on PowerPC see commit ee456bb346e7).
+>> However, with a THUMB-2 instruction set on ARM, a 4byte instruction is
+>> only 2 byte aligned, so while patching the instruction it can result
+>> into a 2 x 16bit stores. Now after commit ce4f06dcbb5d ("stop_machine:
+>> Touch_nmi_watchdog() after MULTI_STOP_PREPARE"), stopped cpus started
+>> calling the watchdog touch functions (which were not marked notrace yet)
+>> from multi_cpu_stop(), so a stopped cpu could therefore execute the
+>> ftrace call site of those functions between the two stores. This
+>> resulted into kernel crashes as seen on ARM while enabling/disabling
+>> ftrace on ARM kernels built with THUMB-2 instruction set.
+>> Therefore commit cb9d7fd51d9f ("watchdog: Mark watchdog touch functions
+>> as notrace") was needed on ARM to fix these crashes.
+>>
+>> So I still think we don't need a "notrace" on arch_touch_nmi_watchdog()
+>> on powerpc, even if tomorrow, we extend the use of stop_machine() for
+>> patching usecase, as we discussed on that other thread.
+>>
+> 
+> Just wondering if this answer your concerns? I see that others have
+> provided their Tested-by on v4 of this patch series. If that looks ok to
+> you - I was hoping if we could get that series queued up in powerpc's
+> next. Thoughts?
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Yes your response makes sense, i'm fine with it.
 
->
->Fixes: 99cdb8b9a573 ("seccomp: notify about unused filter")
->Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
->---
-> kernel/seccomp.c | 2 +-
-> 1 file changed, 1 insertion(+), 1 deletion(-)
->
->diff --git a/kernel/seccomp.c b/kernel/seccomp.c
->index 3eecba5ccdef..1f48bfdb3076 100644
->--- a/kernel/seccomp.c
->+++ b/kernel/seccomp.c
->@@ -534,7 +534,7 @@ static inline void seccomp_filter_free(struct seccomp_filter *filter)
-> static void __seccomp_filter_orphan(struct seccomp_filter *orig)
-> {
-> 	while (orig && refcount_dec_and_test(&orig->users)) {
->-		if (waitqueue_active(&orig->wqh))
->+		if (wq_has_sleeper(&orig->wqh))
-
-makes sense.
-
-> 			wake_up_poll(&orig->wqh, EPOLLHUP);
-> 		orig = orig->prev;
-> 	}
->
-
---- Thanks!
+Christophe
