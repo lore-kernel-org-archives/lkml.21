@@ -1,88 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795985911;
-	b=ribp5PwCHnoe47JvINXXmZIGw9P/gGfVmw+cx4dpd83PfADk3+YCkevHH6gjoq7J0ZsN
-	 4IGJ10StiklaerBhr8e93LW90AbDVDBXLIT+qYvn/VH92O3YG9FuZaXXMvAyBWiyPFPgm
-	 E9+gO4VL/RQ3u8eULy/+QX7Ehbna6tmtzCyInrajzveDEhi/HrsCjITFLosPHJKq4KWTT
-	 lDE1Basb0RZvBTkYRJtc3r3cS5QFCRyedSflPYrSnbNR5lD9e+1n6NFBML/+kuZNWWmU5
-	 VEnclHcqXtWfMDivAwF82Kv/o+I0YhTL2lkLOecymkQqvn3siZHikPALyJUsLeX9HSA==
+	t=1795986047;
+	b=VkFgwLbkavBo0TGSiWUBSccZs+EGtxp0a5NUyag5L26RcZx/cJPopE1hR6HBbBy9V2x+
+	 pWzNv7fFTkMfueGZ1Zv+a/xQsr8WCioY7XwYD3/6o7ckOJZyio14L8vAZdXsRrKzRHAki
+	 td0Zat9oYUYwUeRhsWRDnh+vaSkZXl34wQhApDX1VVkXgybhLw0ht0EX5rpWlQAw4klN2
+	 47XXxscyvh2Cd+IxGGhL8G5kHLlo0wtahidvTBjRykQa5gKDPz2YsPUWWC/SxEfnU7HgP
+	 uN2O3rMptZl7m70rBuvgG4wx9RE9fVmIje53v9Q185XpBr2PvkEsfEsFOvx1SvubDAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795985911;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EtOP1vdwfxryVb/tJEfCPKft4mqde4nAMMOSFL6/wvw=;
-	b=tELNHI+jwulyxHX0UFgvECKSnlJ+/wFz6Zd20hZqs3JrG/65HW/uEYx/x4koSRlI7YHL
-	 nEn567EWDDT/B+p+eKbd8Z1eZVBYOAgshg/eEC55x6sDZqY+J5HKUUHYfmZx+3Jw+L7Nu
-	 gdOh0gV5QCURYpNKQCg+2y2ysYvnQOlNI7lndLsgZxeLhwzyXRRLty5ztTVHeYK12nKpW
-	 Q1DYKxjCnV21paQJ6eufWsT0c+3NSqpRamvr0uvxRxQv/SpiniC/okYkkoDRyVA5KvmKp
-	 BwtnTkF+UvjvzD7OWHUzd3uILpuSlNWjpMOp85LgHGo6xN6CtF3ZHaD2oEb8BfY5CDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986047;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=0DIApQ8zQO+2U83ynsWGKf1vQUO976CGqgkKACjYmOQ=;
+	b=VL1dXUHD3yvodcuxLUAx8VK8RXaBR3n0TMuswdZ4pXyuRs+z3ZbrgEHA4RakqsKqLLyb
+	 c9/Y1jU3cSvM1mEVBdEdGMIivYmRpW9W5dMFBub6WHUBynwN2wfFROykCM+CLm/T5pSa1
+	 ebBuKgMK2AT/zYuKQ1puP97twK91kBbBRukUR1/eHNEQZtAG6gxprPaetk9AXVR3fXw/o
+	 tzlDRxIw713jOIKqlcPpelv+GfHAo6q7mYBKdfDZm1BVZfRbpab2AI0hAR740exRlBK76
+	 tK3yhjr6PFp9lhEsHLzLtlLGoqzjdkoClFRxRjuzTpMnrGllMnHep0K268rBFdU8L2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmJ+4CZF;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.com;
+	spf=pass smtp.mailfrom=gmx.com;
+	dkim=pass header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=toG54xSU;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C576606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C576606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968BC606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:00:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 968BC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmJ+4CZF
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-48e47347279so5931656f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:58:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795985910; x=1796590710; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EtOP1vdwfxryVb/tJEfCPKft4mqde4nAMMOSFL6/wvw=;
-        b=mmJ+4CZF1p28FSjbt6fClUvWUjjPMLgt9HmLl6sHfpnrdx13GYHJ0Nx8d/dGUFMZ3m
-         TzZJH6V/5oIAnnwXh0RI0/RUEv3KqokdZJuyHfoPAaQsGtAfaW8zCQQUuri9fcVG4hDF
-         La1GfkTCJM9srP6Vb2thmjNwi8Oh0PdpCHXHJL907y3l6nquLdFkZYCORVyXxIBXVd0B
-         k6Ej+7qmd3zuesI/fcxU/EEeSkRNxm4/nE3yyxhuq8Zxv++breQZ+Nf9gMYuaenk6TDV
-         9X6Wu65RyXENrKpHqmx6ytmuO4MprJnrtXYRGrlA0jkHUjEFrp3iwR4ceY9ikrubI+0C
-         9CGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795985910; x=1796590710;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EtOP1vdwfxryVb/tJEfCPKft4mqde4nAMMOSFL6/wvw=;
-        b=xD2YzO4bbXtVs00m5De7NmKRrsot8tHMhvjeajN7dcigl8pmhU3b0AccqjPCCagdyf
-         SN0XLdgnPETO8CBtoZoRwIaHH4it7wqxzfUSB2y6m2h5k0KQXTcDEbjeuYM6UrSkQMZH
-         JsHuTumi47/RzbBInFcb5lJWnYZlmZ8C7Zm+GtHnykVUOYaNqKW6o5MmrnA6jv0FTJrP
-         E8vKvMiuSxASVm/At5iYhhtkZzD2h5x/mG8aBw0AOE4ArXysjaHoHwh2k89pkK/ImTVb
-         p+U0NEafr8vgMOncqYpqrRRrAoWEcRA0RCu25WCrr5Ex8RTjCyHJLAzsqmCmk5bRLWiz
-         /OGw==
-X-Forwarded-Encrypted: i=1; AL+hErEwh41YhPMgPuSb9DKcPnTU2ZWofxhXTM2ftn2oSsuH7jkosOxG8kqmXnZU1cPEHKXH6CRZ6rE9lQW1UQQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LpKaCZkMN+r0hQ/sxxrxPbpQoA9aRt0IjaM6svoA3u8QnMKEg
-	NtRWaWL2hN/iMs2sGpb9M+c/vYA9tZcTKU4XWECl9ftYxDuzlmNYh3PX
-X-Gm-Gg: AZFdTZeilIBGke39rU1aBuSK8QRl8YTBkQTB1+7ffc0K8YOq163vhv6V2J/ZdXsF71y
-	PSKFJHYmJ6R+FxBn4qRZknKweq/rNC+Mhl5Kax9R6pdzXaLMUWCLOSgxJC5Ad3H8fn6MLtn+UOG
-	CTOE7HIXAJYc2AZePOKcu5htNCzK/aPOQDidlexb0XWDGepCrsReow1lwEmE8bR2UZI1da4PVu+
-	0uQpyoKrCRNpQyHiFNEqzDoLrSt2QdH0wK95gYXMC7cVIaUYWcoJOfGQ1aX89cCB/UuCZFehFHo
-	QN45hQkq+joeoObWnHWOtxTLTgggZyhiPRrrKfPyWIFgI6599NYjyqBOa7V/cyXfEEDvNopNJZe
-	AAhMUlrhhBm3H1kif7z++5o55+q0L981FQcjEHORUKtuyVFsxUWN3VxhQT7OP7xOlxhbrIVhl6n
-	4QDTYxiHX1z3PaY4usvF3tmf973YgCEZlF7ynikIRrJC6NKjMXp2d/mIiByRjUMPGs8HCaM3CIA
-	qk+pq8Tyg/3fExnU7U5ZAZSHvDHLpRxYzkp6Hh0GaiqBoSQrbI3SdY2eu/LbYnL7kwikfIJU4fo
-	/k/aNK/96OcFLgzAjQ2KW3uz
-X-Received: by 2002:a5d:5f52:0:b0:4b7:adf9:409f with SMTP id ffacd0b85a97d-4b9384f26cemr29868229f8f.49.1795985909477;
-        Sun, 29 Nov 2026 12:58:29 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm61751180f8f.52.2026.11.29.12.58.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:58:28 -0800 (PST)
-Message-ID: <3593414a-266e-452d-9725-f7699f6976e3@gmail.com>
-Date: Sun, 29 Nov 2026 21:58:25 +0100
+	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=toG54xSU
+DKIM2-Signature:  i=1; m=1; t=1795986044;
+ mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.com;
+ s=s31663417:rsa-sha256:OlRZmubJbCRurHl4SLbePoVRg1Tx
+   zHpeulKZUDxCubAC/CZM7vwAMlxxAatPVC8xXT2GxsMuBbDImOF75w1CYarCIH43X7tLEpqnIfF
+   Hqg5UIa7HdnsYp+yS4ccl1nYlj8k1S1RIfIEMby1wvQkKjvZmLXpXcV5IYVVLX0cj7TtHZzBerR
+   Xypt4KxwB06ZmU936JGX9FN3Z4NjuWOyPJ8F7ECjyTUllMBBrN4fWzmVWT6touZqdAY7MagXLFq
+   RyoMn5MYTq7BkZTX2QwvpK3wU+QZO5bq84hcnoC7uvMizoIxVZpxuLO6/vTquh59Qs0Ei3yr7Sl
+   2KLI/xmKzJLyLA==;
+Message-Instance:  m=1;
+ h=sha256:
+   ync1k3MY8PuPCYf3i0P1PcnApOFOhiqGNC6ia1ZJwuc=:
+   h3ptACT2qByRf0tTkuht+SYTc317UlSg2qrpfOqrUTY=,
+  sha512:
+   KAg0SkwwYUn1DdIfwheA9ZIsFL4Q5t3NqLbM8BnNGn1CprKitxjgjTk84p2o7Kg8git00L51kwrLVSq2fzXa6w==:
+   q1BtOvPxOqKaBE85gGwrH4+f+jJ6FsVZY+21+fm8HQiM1tNc/tQ3gqaxRuGdGgPEpWKWzb0oIZqdQdKUvQhqlQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
+	s=s31663417; t=1795986022; x=1796590822; i=quwenruo.btrfs@gmx.com;
+	bh=0DIApQ8zQO+2U83ynsWGKf1vQUO976CGqgkKACjYmOQ=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=toG54xSU/tSiCrRMt4S23v21OKN8paAxOGaJ9wcDjVStP0yY3kAdBVyBEO+F3UZc
+	 V+OoAcRInzbNtEEB/czlrjOFYP//Zbs+trwXV+4BoNnKoUBOkkDZ0j+VDJ29jSep/
+	 0x5mcQBm21Tn9Dui421yK9/JsIt4R95WfiDJpOeQiTodAf8/m36SrcLXT72q1ZqcP
+	 heF9bCVv5KKgUdrYJRVloZ3zG/nK3mQvSaPgXjnd043+bIuhBQ1TIvNFR2gZF5Zza
+	 CGfSJKuz//SK1fyna9vjl50Uhrc82Npv8axGuLkruLGcHR7Sz3cskjuY3h9MrCZVH
+	 rEl5O5aJQq1CXjDOwA==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.174]) with ESMTPSA (Nemesis) id 1N63RQ-1yZWhh3o9Q-010ELr; Sun, 29
+ Nov 2026 22:00:22 +0100
+Message-ID: <945b0a58-b806-4f97-a685-70387235b9c8@gmx.com>
+Date: Mon, 30 Nov 2026 07:30:17 +1030
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,108 +82,247 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 18/32] mm: consistently check MMF_UNSTABLE when populating
- in CoW mappings
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
+Subject: Re: [PATCH 0/6] btrfs: trim unused space when relocating data extents
+To: Ismael Luceno <ismael@iodev.co.uk>, linux-btrfs@vger.kernel.org,
+ David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Qu Wenruo <wqu@suse.com>,
+ Anand Jain <asj@kernel.org>, Filipe Manana <fdmanana@suse.com>
+References: <20261129133125.3293-1-ismael@iodev.co.uk>
 Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-18-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Qu Wenruo <quwenruo.btrfs@gmx.com>
+Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
+ BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
+ OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
+ SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
+ BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
+ YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
+ LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
+ AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
+ CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
+ /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
+ GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
+ q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
+ ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
+ CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
+ rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
+ ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
+ 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
+ 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
+In-Reply-To: <20261129133125.3293-1-ismael@iodev.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:TCiyjnXTIr+k69604cVh7yCH22Q4iuhPUhMFwA717agmSr4pYnm
+ slTdWTZ+MNYaN185Yy+dwUVrBUYu9E2nLSR9e4kwmgc8RH3zith88srXB7NyVbWGRVRuHkU
+ DxxBcUd74vmg1NHy3EcEajjGUKDU8C2nc7qMr/m2ZtnZHqyU5vvp+M/6NHn0HnUJ+EwxfzM
+ ckZoD+xPbqJvRR8pwpWEw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:QD3V/r67atI=;ptv8xc/WzoFvCNEe79Vjk8f7B+h
+ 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
+ KSzvA6Dqbnol9v89L4Rmaz5MmesWXU/wuD
 
-On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> The OOM reaper and process_mrelease() zap private mappings of a target
-> MM, including CoW'ed anonymous folios. Re-populating these page table
-> entries is bad: it will look like a memory corruption to anybody still
-> accessing the MM. For example, a read fault could map a pagecache folio
-> where the process previously mapped a CoW'ed anon folio.
-> 
-> We must consistently disallow populating page table entries in CoW
-> mappings if MMF_UNSTABLE is set, and we must check under the page table
-> lock.
-> 
-> We are still missing checks when populating empty page table entries
-> in CoW mappings in:
-> - filemap_map_pages() (fault-around)
-> - do_set_pmd() (fault-around, MADV_COLLAPSE)
-> - the vmf_insert_*() helpers (fs DAX, drivers)
-> - UFFDIO_COPY, UFFDIO_ZEROPAGE, UFFDIO_CONTINUE and UFFDIO_MOVE
-> 
-> Let's fix it by adding these checks. To avoid duplicating code, add
-> vma_may_populate_pgtable() and document it properly. Also extend the
-> documentation of check_stable_address_space().
-> 
-> Also fix the check in finish_fault(), which must really happen under the
-> page table lock to handle races with the OOM reaping correctly.
-> 
-> After reaping, populating page table entries in CoW mappings now
-> consistently fails (e.g., with SIGBUS or -EFAULT).
-> 
-> At some point we should probably consistently just use
-> vma_may_populate_pgtable() when populating; also, we can think about
-> checking for the existence of an anon_vma instead of checking for CoW
-> mappings. We should also make __oom_reap_task_mm() check for
-> vma_is_cow_mapping() instead.
-> 
-> This has low urgency, as the target MM is about to go away anyway. No
-> need to CC stable.
-> 
-> Fixes: aac453635549 ("mm, oom: introduce oom reaper")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-LGTM:
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+=E5=9C=A8 2026/11/30 00:01, Ismael Luceno =E5=86=99=E9=81=93:
+> A data balance copies every data extent whole, including bytes that no
+> file references. Those dead bytes stay allocated, and an overwritten
+> file keeps its old extents until every reference to them is gone.
+>=20
+> This series copies only the referenced bytes. For each old extent, the
+> referenced ranges are collected and laid out in one new allocation, and
+> each file extent is remapped to its own range. Dead bytes are not copied=
+,
+> so they are freed with the old block group.
 
--- 
-cheers,
-jose a. p-a
+Won't this introduce extra backref walk during relocation?
+That can be very expensive for heavily shared data extents, meanwhile=20
+may even not result any space saving.
+
+
+Despite the above backref overhead, the idea of removing bookend extents=
+=20
+at relocation time is pretty clever.
+This solution avoids the heavy backref tax at extent truncation time.
+
+
+But sashiko is already reporting 9 high level problems and 11 medium=20
+level bugs, I think you would like to get them addressed.
+
+Thanks,
+Qu
+
+>=20
+> Patches 2-6 support this change: a helper that preallocates one allocati=
+on
+> for several file extents, NOCOW writeback into relocation extents, a sca=
+n
+> of the running transaction for references, a retry for references that
+> survive the update stage, and a group length derived from its members.
+>=20
+> Testing
+>=20
+> Measured in QEMU guests, one run per kernel. Base is f2805cb. Series is
+> this six-patch series. Every run passed btrfs check. Timings are not
+> reported, because they varied more between runs than between kernels.
+>=20
+> - Holes: a 64 MiB extent with 16 dead 1 MiB holes, then a balance. Data
+>    used 80 MiB -> 64 MiB (base -> series). Extents stay at 33.
+> - Random overwrites: a 256 MiB file with 600 random 4 KiB overwrites, th=
+en
+>    a balance. Data used 258.32 MiB -> 258.32 MiB (base) and 258.32 MiB -=
+>
+>    256.00 MiB (series).
+> - Read: a 64 MiB file written as 32 2 MiB chunks with 1 MiB overwritten =
+in
+>    the middle of each, then a direct sequential read. Device read reques=
+ts
+>    136 -> 136 (base) and 136 -> 134 (series).
+> - Overhead: the same layout, a balance, then a rewrite of the first 80%.
+>    Whole extent bytes are the distinct on-disk extents the file referenc=
+es,
+>    at full size. Overhead is whole minus referenced (64 MiB).
+>=20
+>    Base: whole 96 -> 96 -> 72 MiB; overhead 32 -> 32 -> 8 MiB (write,
+>          balance, rewrite)
+>    Series: whole 96 -> 64 -> 65 MiB; overhead 32 -> 0 -> 1 MiB
+>=20
+>    Metadata after the balance: base 288 KiB, series 240 KiB.
+>=20
+> - xfstests: the existing trim test passes on the series. The new tests i=
+n
+>    the xfstests series (btrfs/361-363) pass on the series with zero byte=
+s
+>    left beyond the file size, and fail on base with 16 MiB, 2.33 MiB and=
+ 8
+>    MiB left.
+>=20
+> The three tests are sent to fstests@vger.kernel.org as a separate series=
+,
+> submitted together with this one:
+> "[PATCH 0/3] btrfs: test that balance frees dead bytes of data extents".
+>=20
+> Ismael Luceno (6):
+>    btrfs: add prealloc helper for sharing one allocation
+>    btrfs: allow NOCOW writeback into data relocation extents
+>    btrfs: relocate only referenced bytes of a data extent
+>    btrfs: scan the running transaction for data extent references
+>    btrfs: retry a block group that references survive the update stage
+>    btrfs: derive relocation group length from its members
+>=20
+>   fs/btrfs/btrfs_inode.h | 14 ++
+>   fs/btrfs/inode.c       | 182 ++++++++++++++-
+>   fs/btrfs/relocation.c  | 505 ++++++++++++++++++++++++++++++++++-------
+>   3 files changed, 613 insertions(+), 88 deletions(-)
+>=20
+
