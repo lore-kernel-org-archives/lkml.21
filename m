@@ -1,71 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975225;
-	b=hc2uhJ55lPNQ+jyBnzdR8nOUTvYa1HIPITt7cya3/EexBllV2DtkpdRzsoe8co98P37m
-	 4xOZvEUsB+/sFzFqekQB3Rn5ABpTlarWmRVFwGqLnbaSPd4y21GF9sSphCCwhyeHEFBf+
-	 Z3rWATlHtwCv3aNLn0mb9PY+DWykuB5Ll8pM6lKIHaahrl47awIwwvL74/fh7HaV4WlJm
-	 v7ZePIKfdFdi8NDIA/6APRNNfUNBYAH8g0tBH24O8hLK+czSAGlqMvI7/1KKoUyG+qDMV
-	 dBTYvbkN/tkqFX1yfGaGRfpxr93kvJMwDPVdN7XYqKVrn7uTlrN6Q4d3ySt+Rw84Dtg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975225;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8KHxixDZwj7XFKetOIXE0ssHAFHgLIHkDHmDe1lE6GY=;
-	b=QcacsYjUhsS/ZUwk/LL1CrqzUvKXMHjoHS32CbHwtRWcOLhVozueIRa9Eb+D0+PP8vjQ
-	 R6b0szZsZsfvE+vM7NWCo3HJcJriwNG/tw77lS+cdlAam0pyjup6lq6J0xPK0S8P1/zH3
-	 nFC0QZEZxZz1HapKcCJuTRnWpbxk4RjfWUnEiAE9lGf46xAUrNoCxeDpLH1M3UTOgsKUs
-	 nrdwavdAO1xmgn89dTL5IRzlOTmo7u2nbXXkKlLMQr/oHKRx5c2a+B228KwKORSQ7EZW6
-	 GVZxpEF6zV0WDohaGsB6BGt9poa7bQhOl/oOoreca6TqSqf++cgfEXtt+2ioLeEbh9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=kvODXAoP;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795975555;
+	b=0qWBdntjba5+/T7H6hWvgbzFnu7HSWIkKFPqenF3FBDSr4IPdu9iyF4Bed8AmbcP4YHR
+	 NXqTLVh4kTZ+zGMxsvDg+sU39Xs2ngUQp3l2Jmvd+UGrR4BK2J/CSmKNgXi52QI38jPjg
+	 rLETQNJFzxOylVLbpQq85U86CtzjL4di4yoZPxhSTGOEFGZItY2LyUvDPAtCblh/uj0Op
+	 MCnMYCe3MZlwoF2V1VW6LXWerLks12wrQ/L33UqytLfhv5cWcCKsvOE7A8JpnX7aZfZCA
+	 zBhoNppSvdrxkTxNiCcfzLBldwxrBZ4VrEcbuHRmnxRNlFWga7PIJP9p2nNvsxoZg+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975555;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=D7erM/L/p2h/Vz2w9y3K+x4IQOvXj+bN59yJgAIeUj4=;
+	b=YUrbok7b8bdy/RY6If/pAt1So5tbV4W7aHiwLiWWq5PMcjWySLo1zn2zPVAWctIiEKeu
+	 Cr8ExSRvHrbmC5xRjdBfYe+x2+brfYMpIVy6DOBTkTEsiLbkwPdofn5hH9AYtlVliBoXo
+	 h2AqMZzXbJklFWbmKl8yZf4H4Uazn1qhnGWll26lWjTE/sBW0RlvY0h1DH+/QOqeJ68Wa
+	 UNJpIVbAqLm3dQMO3Y//V9ilv2lw2AaBhwRxz/3DnC7JeU9enIq4HuWpGpvGXazkdhRPb
+	 4xYmHBYcuEUqCbzApr3dSFEwwqjusGaxttckIuaz9ao496AE+JN9ZO2s7660i6rzV4A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cGfM5aT9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202F0606A681;
-	Sun, 29 Nov 2026 18:00:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202F0606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542D6606A33A;
+	Sun, 29 Nov 2026 18:05:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542D6606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=kvODXAoP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=8KHxixDZwj7XFKetOIXE0ssHAFHgLIHkDHmDe1lE6GY=; b=kvODXAoPHHRIz3fk3T8CtbEcQ4
-	f1/2jvQym2MKkofMM3iY8jcCZd9Xe2lZSWIl/AYwdZCpb859l8Q8EgUNLxj+JbiT4tembpTf6ezZ2
-	heLtIoFXgLznWHdc0rQaE6FEwIT9fvqvpzROlgeLNfxzDlMrI1tT029Y1qjDB27J3Z7Gkfw+paheq
-	GrYmMstX3B43tQk+MrJNKnspzLPK4bagGEZC/zk/oD1cjkkR6zjXs0pozZOE6RyLSMeN4bRMVW237
-	Gb7kPcfmR1WEgoOD+9I6+l3hKY4MF1TBb3ZGNeNRZYvEKu3eLlty1Tx+2x3dviNyVcr8dVDkGNaXj
-	i+rYKARw==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Vinod Koul <vkoul@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Damon Ding <damon.ding@rock-chips.com>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Dave Jones <s.dave.jones@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v6 0/4] Add eDP support for RK3568
-Date: Sun, 29 Nov 2026 19:00:05 +0100
-Message-ID: <179597519571.476244.3892798492051593111.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261114083339.600986-1-damon.ding@rock-chips.com>
-References: <20261114083339.600986-1-damon.ding@rock-chips.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cGfM5aT9
+ARC-Seal: i=1; a=rsa-sha256; t=1795975537; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=c2hyYlLt3jg45VE11ivPhjd7WFvTnrO/jh2wvb2uEpTyVmpEyKc3g6CxDnGf+yyDnjB139NsZOVa9cKIo67lNdz9WTZ1d4ty/4huFvRjScXhAjm7dl37nHNhms1eVP0kfehAbt27MuQ198S3HKumGwIg596WKge3YxgHiAtGx68=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1795975537; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=D7erM/L/p2h/Vz2w9y3K+x4IQOvXj+bN59yJgAIeUj4=; 
+	b=J1qsokYHqVsq2GjruJuXOavWUoFz0eLvV5zZu7A+1mqd+uG6gWzI/xifWo5C/BMHGUugdlPK1/1T16kIL7NPxjGO9prn7CX2HJ4/j1FiXwxj6yeicdm7N6v2sf31EQ4SuXraBwPZn+UCG2Sd1Cf+2fuvoX7keWDyh/EB/4iQuaQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=cGfM5aT9r+vHOEeMmZlK3ZLXMh3WM2FokSNKw8PaJYLKegawdoXnXb283xgf0DtriHCs/V6nEcND+8God7/qZRaqtIU8yANXkf3SN1215dHbzZxpXsfsD2Nb2LotHw+2l28j4XJFgMThEqIuA1rRSJjMEpHE4kzXo49yLTgV/d8VfM0ed5mgO4k0nFjhXmbJGYwSw8IwrEuufIKXdofIrvsS0/ODV762bOxizMriAXeL4iVYoDlYbu+MAiOVYe3vgudQsPDQMo7FopzpJHFtnnd9z+zohZXYGlbM/UkoPFX2pW+dKR/CE2ByDwHf+JfJsg/1evoBWKkoAPQWeFyErw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=D7erM/L/p2h/Vz2w9y3K+x4IQOvXj+bN59yJgAIeUj4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1795975535574225.71624223204617;
+	Sun, 29 Nov 2026 10:05:35 -0800 (PST)
+Message-ID: <03e0b9c1bb8605695173539e35be25a7d49230a1.camel@rong.moe>
+Subject: Re: [PATCH] platform/x86: ideapad-laptop: don't warn about
+ keyboard backlight type 0
+From: Rong Zhang <i@rong.moe>
+To: Arnav Kapoor <kapoorarnav43@gmail.com>, Hans de Goede
+ <hansg@kernel.org>,  Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
+ <ilpo.jarvinen@linux.intel.com>
+Cc: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson
+ <mpearson-lenovo@squebb.ca>,  "Derek J . Clark"
+ <derekjohn.clark@gmail.com>, Stuart Hayhurst <stuart.a.hayhurst@gmail.com>,
+ 	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261126073107.765676-1-kapoorarnav43@gmail.com>
+References: <20261126073107.765676-1-kapoorarnav43@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 02:00:30 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,25 +72,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.1-4 
+X-ZohoMailClient: External
 
+Hi Arnav,
 
-On Sat, 14 Nov 2026 16:33:35 +0800, Damon Ding wrote:
-> Picked from:
-> https://lore.kernel.org/all/20261030064905.2248999-1-damon.ding@rock-chips.com/
-> 
-> The 'rockchip,rk3568-edp' display binding, the RK3568 support for the
-> Analogix DP bridge driver and the RK3568 support for the Rockchip
-> Analogix DP driver have been applied to the drm-misc-next tree.
-> 
-> [...]
+Thanks for working on this.
 
-Applied, thanks!
+On Thu, 2026-11-26 at 13:01 +0530, Arnav Kapoor wrote:
+> On the Lenovo V14 G2 ITL (82KA), which has no keyboard backlight, every
+> boot logs:
+>=20
+>   ideapad_acpi VPC2004:00: Unknown keyboard type: 0
+>=20
+> followed by "Keyboard backlight control not available". The KBLC type
+> query (Arg0 =3D=3D 1) in this machine's DSDT reads KBGC from the EC but
+> always returns Zero, and KBLC also returns Zero whenever the EC is not
+> available or LFCM cannot be acquired. So 0 is not an unknown backlight
+> type but the value for "no KBLC keyboard backlight", which the driver
+> already handles by leaving features.kbd_bl unset.
+>=20
+> Only warn for non-zero values, and add the missing newline to the
+> message.
+>=20
+> Fixes: ecaa1867b524 ("platform/x86: ideapad-laptop: Add support for keybo=
+ard backlights using KBLC ACPI symbol")
+> Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[3/4] arm64: dts: rockchip: rk356x: Add eDP controller and phy nodes
-      commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-Best regards,
--- 
-Heiko Stuebner <heiko@sntech.de>
+Thanks,
+Rong
+
+> ---
+> Tested on a V14 G2 ITL (BIOS GGCN55WW) with the 7.0.14-based
+> kernel: reloading the stock ideapad-laptop logs the warning, the same
+> module with this patch applied doesn't, and the rest of the probe output
+> and the sysfs state (platform profiles, fn_lock, camera_power,
+> usb_charging, charge_types) are unchanged. Build-tested (W=3D1) on pdx86
+> for-next.
+>=20
+>  drivers/platform/x86/lenovo/ideapad-laptop.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platf=
+orm/x86/lenovo/ideapad-laptop.c
+> index d2344dcd6945..d5679ff2e8ab 100644
+> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
+> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+> @@ -2627,9 +2627,9 @@ static int ideapad_check_features(struct ideapad_pr=
+ivate *priv)
+>  =09=09=09} else if (val =3D=3D KBD_BL_TRISTATE_AUTO_TYPE) {
+>  =09=09=09=09priv->features.kbd_bl =3D true;
+>  =09=09=09=09priv->kbd_bl.type =3D KBD_BL_TRISTATE_AUTO;
+> -=09=09=09} else {
+> +=09=09=09} else if (val) {
+>  =09=09=09=09dev_warn(&priv->platform_device->dev,
+> -=09=09=09=09=09 "Unknown keyboard type: %lu",
+> +=09=09=09=09=09 "Unknown keyboard type: %lu\n",
+>  =09=09=09=09=09 val);
+>  =09=09=09}
+>  =09=09}
+>=20
+> base-commit: 61c0dac952b9308884936d05cce97565a5c89af4
