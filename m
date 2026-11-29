@@ -1,137 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988076;
-	b=tl+ABWzoIKsOHSSNRs+HhBrxx45XHEDNyJXypJb6A2jqE+lePcCPZONvi0Iqd7AGpbCZ
-	 yyatNwkiA9o30rouOkwuJ0id4qvjDCXsrm881QHxtoACVuyGOPq7cmPxxCYiTVAGKjQgh
-	 73l/uEQ+Bo+W/PhlAeVAWhJfw3Gd80MeGraIuIGcC9KWyVeXb9E6QMG+RrqM1a7jVIeLl
-	 IqtrFPqFUsMMoAhMHoLQ/udyYk+Wdg6510a9ecMPlkAiQ3k3AgYTwRSgKxSJ58iZ7k/P9
-	 P782NejYK0mUD55JCCKKtrVQACZ4Gbe9VS+HlrACEdMUr3hXf/paNZ4ZH70rjzBFrKw==
+	t=1795988647;
+	b=FlCxgCHsefmxiQXhopPFggWi69AlplwpOA4x2YQktkJ8rpy680/xxjrslgzDyI4jtFn9
+	 EsRmxustKQiGpmMdtZuy2o6Bp8X3c0CrV/UJFmbOkNxGC9q+LHzu2iPk8uIPbcaEBrXq5
+	 MyRk87R0sjkPUiXwQkup3NGBXIVMN6pdfJhHZIy2myQJ2cLv/aqEQH2oiu6sHCinBdlrX
+	 U2JMyVLKGvFv6FDSuOLqVRpIgrAPyMvpAtZD9LaXI0iE3z9XwilK09shSD2lBKQKH2BcK
+	 7tNxSr18vGjAU8cGlhYFjw2wo1x0gMYUAHwjD8TE/vTTTuAjpwZMnf2Opnq1N+aKjvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988076;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=n/4VZ7nVHNMeVsBo8A1rFyijwIjJDPxIuKDhcmNmX1g=;
-	b=ArxgAftM7tOiuhaWC9uG+2IQCxJLvybhZBS7fRUMV6uXSYdJ6rUFr68yWq4m3o41J5/z
-	 O1CnDDOKfQndV8VwgjFe7vl7gpT6IH1TmgmybSNiBUuL23Efw21XUY1EYBoUR53Ys82EZ
-	 z92csMFAYjjKnhzFesHhJOJgiuBrVJHIDkk3zFji9hm2uNAkTw4c3XDGUBxXWks06gzIn
-	 Hl2w4RZHixEmSQzKrZq69GW1LLc8HtWJhSbvNomSZu+7kuvxgCLHjJer4TWVkUte5durl
-	 N9lHm1Z2zF3Yocf+Ahch1eqPTEPmkQCdQXdBk7o5b5sCypYavMWZNt5bJl5rRlD8sVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988647;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 User-Agent;
+	bh=aCetZevyhOlkg5f3xGJlLc35C0Bc9tQjhoKZP1DUvig=;
+	b=zwVKh8WNt+EyGmxNM5qfnUzKJmYCU29bk2t3ffbtcOahL5yda7e6oLt0P4r5VMFPBOdx
+	 vOquXOR9Eo6dprNxcI2n/Ca8BGjjT52QC9lK4Ap2xVbBrUh1b1gLaGg/qKVmTvjFtpI6Q
+	 F7FZQdmY14vk6J/+CeufhKKqsO38o6IIbez2VnRMzGgMriSmbSQxA13akgBS+hW6D7TFD
+	 H/s57c6uf/4q3d6s+4mjqL4HHsQN5pivLqDAQVQvQm02wL5G6HI3zvAH/BMcnRk8UlZcx
+	 uBXuHgQUbuFntMq0o9qk3Nrf5bJL5hrLFFCaoKmri/3v+kQ0giMfrelAakMoSx+gMpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ownmail.net;
-	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=mWZ1H27r;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=gsKo+ow7;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bnkJ3uyC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C405606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C405606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17774606A31C;
+	Sun, 29 Nov 2026 21:44:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=mWZ1H27r;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=gsKo+ow7
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfout.stl.internal (Postfix) with ESMTP id DE4241D0053F
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:34:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Sun, 29 Nov 2026 16:34:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1795988074;
-	 x=1796074474; bh=n/4VZ7nVHNMeVsBo8A1rFyijwIjJDPxIuKDhcmNmX1g=; b=
-	mWZ1H27r3aPlgFYNuZyStwOi/GMEnoIlJRRD9UYDltxgF6NopkhPHocaPHYzifLw
-	WjF45T150ba01ND0Iq7ruZ+GBeodj8D0ON6IGWnYWkZzgTO+VTyz25bp90dllrKp
-	S02hNRps3NBuNRJ7TlAh96P4T9tflXhiAkUAoQKntHZEBXqc2IXdyQVFf5DNQW17
-	PTknMh2R8lUcAbCaWjaBmI8e3DEFsvW99hwLD4ttFlxmDVhQU+LP0/G6UuzADbay
-	+Pkzqww8zP5che1uN9o5aJPNIFwH7zeVy53o3ztUu9DKPTnECFQb1nmYbVoTZimm
-	UXvRw12/c8STMzIHPcNDsQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795988074; x=1796074474; bh=n
-	/4VZ7nVHNMeVsBo8A1rFyijwIjJDPxIuKDhcmNmX1g=; b=gsKo+ow7zpS619jAf
-	ThX/2cZZIS5hbnrGhfH0BhfQAPDoo/5qtbAMvdZOPyBJftHCYXZfMcOYC/tbA9DX
-	9vLNP8tzBPNDLbysjjxkCVT3mFuoLkAP8o/1vthWAKoLWDyEcttySvNr2qefXwxk
-	wxOmjrFdSNF0Q8Bt6q12za39uTCX6a+nlHmpA3Eg5H1wONLyzAtVbZFhWH/AKGlO
-	h6ZJrqGVKHygtoCF7lIjLH0yG47zX9EIXg7sXAstIJ+PsIEwUOt3fUg4ULA8NGUm
-	s/mmA+BQWfYXLYuzjZD85OYgB8DdmEsb3Mc597zkLbU+x6Tl+749kT45/eTVZttp
-	2eocA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795988074; d=ownmail.net;
-	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:ghjGF9NdO08PrHqiIylsefdLTUOzGKPXw/cSR5DWwLFBqQa
-	m28ltugiJRRNgN76tQFg74x2xb8AXjTcjfQ7fv/zDEfuyYAecQ2cQc0FQvWfWUgI
-	AsVs4+XCBkFBRjqaDROkXYTtKEmAWJcQsGPYOXC5+VmkkxLOJvq4TiV6a3DcWRpq
-	RrwcDe08e4B2SVHtGmdQRMsFaUbJYcbyhu5VzSniTDyMReq8tbhvMxB+5FE/Mi83
-	+sDNJsB5akazYalHPgsmHt/oyilbLUjFLe4CBYbTu70sXoxloqhp33P+IFIHhiUA
-	JOZcRE9vul0xnz8KYhWG2vSVE8a7lQ5GF81m2oA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,reply-to,subject,
-	to;
-Message-Instance: m=1; h=sha256:A9JoGhcYCGHBWFVa9I+WGDm4jHSSYu/XaavBZyAqHDw=:k+jQreKxUpf6fI/BL7k7NHY8HCtILR3ke4W3tmaNIuU=;
-X-ME-Sender: <xms:apoMawpS06lDek9I4y5jgZRGCjbp8eOOD2s7q6yekkfdL19nMledXw>
-    <xme:apoMa9lHyozvLFfopPanvMYQNo5nscsiGrh58WuBrEzLCPcc3TTOycvsItwEh6FY8
-    IU7dCftBV_wJ1daMQxX7iqIomuHWfbV2_3KAqmgasvmQ6AJiwA>
-X-ME-Received: <xmr:apoMa6TfqMq_X4FyP4DbKRBxuINMTiV8s0FhsIkKDnvZR4rqVbwPjLjNq5UvIramqVdmo6_FYzxzWBq19_-nbs1lM35S69U>
-X-ME-Proxy-Cause: dmFkZTERuyqcLHBk8qrtJT0jNR2fvUsESQgJk9unHqY9jX9wE6FhL9iKDpYWVXOnP0mNCJ
-    aVdYvG9YJa00KYx9biW/42BP6eXd6+ZTADzba4HSAvfKf6I5zI0YpzaxZ0Cp8TL3hTpIuP
-    EtqvHWsdbKZnVNhdYZEbf+n96Q1VX9ODmGVpJyFotFMSR8iA6Meypg6ililxhrU5L37Enu
-    YSYbVy9qd6HOKA5Icr/GC2TtrMKUsZ90Drnst1FhwNtEEe2sKXQdybIGMXZyRR2uVU619B
-    gThw2TdBRih6yY8r+k24Pct3pGA/6+DkIG1e8oRFU+LkTcTUIbKJlknRS/Oiw2Zyc7uINE
-    7uqPk34FM0tZ3gs2dEt64CjWIw4GLhieCDX92E0RCTZcIBF4EhxIpOVjHI+vM6/N8IbufZ
-    oDlV1FY/oC43ZlBTSxTUp/BbibhbbAdY5RIiZUmGu6qBu/fIOCIoBg/9KyaLwswhY0CTvo
-    estiNPkeTy5TgzEW52jPIYlxLHOg+PALMDHUW0czfHEzCXOtS7xFo5Ctn4I2Cv1Pszp0UI
-    /NK5mMfA6hAW4zlsbhS0Wx7UzzVm1lgkZexocXcY4A918mHfLh90CrN4eEcelktuGvkYaY
-    TT5x+EWCVnVWOgwQsG86Lh4gmEHgVfAmU3PVRzze5l1WADTXQjGkk6vSsblA
-X-ME-Proxy: <xmx:apoMa_DIuoqODFRBhw9tc9F3AQTPbhhv0JHzvqsO1OZ5KaV-YNowGw>
-    <xmx:apoMa6oirlnRTkbW5oUh3oY8bnDZd1CQzs83YTkTJLKsbfP4Xmm-2g>
-    <xmx:apoMa9hV039lDvSteEJ9LKegKIuieNgMDDVqJ5ig-xxDBBpz_EiY8g>
-    <xmx:apoMa3zlh_KXYJBR21OQa33L6WAsadvhrtT_6aLnBhf4vv7ccWj5Ww>
-    <xmx:apoMazF9DO5p3lN8RYpajFiDjvquS0nwQ1ZoPDf-SwpoiIxd27a1xu7s>
-Feedback-ID: i9d664b8f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:34:28 -0500 (EST)
-From: NeilBrown <neilb@ownmail.net>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Jan Harkes <jaharkes@cs.cmu.edu>,
-	coda@cs.cmu.edu,
-	Jan Kara <jack@suse.cz>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jeff Layton <jlayton@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	codalist@coda.cs.cmu.edu,
-	linux-fsdevel@vger.kernel.org,
-	linux-um@lists.infradead.org,
-	linux-afs@lists.infradead.org
-Subject: [PATCH v4 8/8] afs: lookup_atsys to drop and reclaim lock.
-Date: Mon, 30 Nov 2026 08:21:44 +1100
-Message-ID: <20261129213259.2837044-9-neilb@ownmail.net>
-X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
-In-Reply-To: <20261129213259.2837044-1-neilb@ownmail.net>
-References: <20261129213259.2837044-1-neilb@ownmail.net>
-Reply-To: NeilBrown <neil@brown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bnkJ3uyC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334151F00896;
+	Sun, 29 Nov 2026 21:43:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795988646;
+	bh=aCetZevyhOlkg5f3xGJlLc35C0Bc9tQjhoKZP1DUvig=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bnkJ3uyCIoX2s1Vgv8ivRflwYBAi42Ekmlm/17zvJGxqiKkFZsbShhi7EAUqDO2Da
+	 bpVA0Vn5LwMnNloD0nqnyfRsZXTcZCYUy0JNw2Hf5t5rvPdOpeuo2ztFFrqjnEwjMx
+	 RW1uQNBDeY7MPoe7kk9DS0E/IhK17SYiob2jibMUpXoeHmrCtS9CzKtmgPwZylJGcq
+	 K7KWLxCutG/j90ZgGSJmargri0s3skXZhyCeld+t2EsDupbM/NhEt8jAU9UddvchU+
+	 NUsg71ko2nYaWtZYX8L1DIpI+lZUtQJEE7jrWlCzwgLrNl3/q4znXYoTto6xpXkVhF
+	 AP9JSb3dd4+IQ==
+Date: Sun, 29 Nov 2026 16:43:53 -0500
+From: Brian Masney <masneyb@kernel.org>
+To: Drew Fustini <fustini@kernel.org>
+Cc: Lee Jones <lee@kernel.org>, Joel Stanley <jms@oss.tenstorrent.com>,
+	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-riscv@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+Message-ID: <awycmXTyaNYNlVPJ@x1g10>
+References: <20261127132958.2714501-1-lee@kernel.org>
+ <awu9rfdD9BpYDGVX@thelio>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -141,92 +64,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awu9rfdD9BpYDGVX@thelio>
+User-Agent: Mutt/2.4.3 (2026-10-09)
 
-From: NeilBrown <neil@brown.name>
+Hey Drew,
 
-If afs is asked to lookup a name ending with @sys, it needs to look up
-a different name for which it might need to allocate a dentry with
-d_alloc_parallel().
-This is done while the parent lock is held which will be a problem in
-a future patch where the ordering of the parent lock and
-d_alloc_parallel() locking is reversed.
+On Sat, Nov 28, 2026 at 09:52:45PM -0800, Drew Fustini wrote:
+> On Fri, Nov 27, 2026 at 01:29:36PM +0000, Lee Jones wrote:
+> > The Common Clock Framework invokes .enable callbacks in atomic context
+> > with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
+> > atlantis_clk_pll_enable() is registered as the .enable callback yet
+> > waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
+> > interval, triggering a sleep-in-atomic bug via usleep_range().
+> > 
+> > Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
+> > .is_prepared instead of .enable, .disable, and .is_enabled so that the
+> > PLL lock wait executes under the sleeping prepare_lock rather than
+> > atomic enable_lock.
+> > 
+> > Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller driver")
+> > Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725735
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> > v1 => v2:
+> >  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_prepared so PLL lock polling runs under the sleeping prepare_lock instead of enable_lock, per Brian Masney's review.
+> >  - Keep regmap_read_poll_timeout() rather than switching to the atomic variant.
+> >  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation change.
+> >  - Drop the other patches from v1 that were already applied or superseded.
+> 
+> Reviewed-by: Drew Fustini <fustini@kernel.org>
+> 
+> Brian - should I take this through tenstorrent-clk-for-next, or are you
+> planning to apply it?
 
-There is no actual need to hold the lock during this nested lookup.  The
-original dentry will never be used - it is left unhashed and a dentry
-with the alternate name is returned.
+I'm fine either way. Let me know what you prefer.
 
-With this patch we unlock the directory and unlock (d_lookup_done) the
-dnetry early and reclaim the directory lock later.  Then we use
-lookup_noperm_unlocked() for the nested lookup.
-
-Signed-off-by: NeilBrown <neil@brown.name>
----
- fs/afs/dir.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
-
-diff --git a/fs/afs/dir.c b/fs/afs/dir.c
-index b40e02143224..b4f2bcdc35b3 100644
---- a/fs/afs/dir.c
-+++ b/fs/afs/dir.c
-@@ -913,7 +913,8 @@ static struct inode *afs_do_lookup(struct inode *dir, struct dentry *dentry)
- /*
-  * Look up an entry in a directory with @sys substitution.
-  */
--static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)
-+static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry,
-+				       unsigned int flags)
- {
- 	struct afs_sysnames *subs;
- 	struct afs_net *net = afs_i2net(dir);
-@@ -938,6 +939,18 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)
- 	refcount_inc(&subs->usage);
- 	read_unlock(&net->sysnames_lock);
- 
-+	/*
-+	 * We need the directory to be unlocked so we can perform other lookups.
-+	 * We don't need the lock any more, we just need the name which we
-+	 * have taken a copy of.
-+	 * We won't be instantiating this dentry, so end lookup now.  This
-+	 * makes it safe to take the parent lock in lookup_noperm_unlocked().
-+	 */
-+	d_lookup_done(dentry);
-+	if (flags & LOOKUP_SHARED)
-+		inode_unlock_shared(dir);
-+	else
-+		inode_unlock(dir);
- 	for (i = 0; i < subs->nr; i++) {
- 		name = subs->subs[i];
- 		len = dentry->d_name.len - 4 + strlen(name);
-@@ -947,7 +960,7 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)
- 		}
- 
- 		strcpy(p, name);
--		ret = lookup_noperm(&QSTR(buf), dentry->d_parent);
-+		ret = lookup_noperm_unlocked(&QSTR(buf), dentry->d_parent);
- 		if (IS_ERR(ret) || d_is_positive(ret))
- 			goto out_s;
- 		dput(ret);
-@@ -958,6 +971,10 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)
- 	 */
- 	ret = NULL;
- out_s:
-+	if (flags & LOOKUP_SHARED)
-+		inode_lock_shared(dir);
-+	else
-+		inode_lock_nested(dir, I_MUTEX_PARENT);
- 	afs_put_sysnames(subs);
- 	kfree(buf);
- out_p:
-@@ -1003,7 +1020,7 @@ struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,
- 	    dentry->d_name.name[dentry->d_name.len - 3] == 's' &&
- 	    dentry->d_name.name[dentry->d_name.len - 2] == 'y' &&
- 	    dentry->d_name.name[dentry->d_name.len - 1] == 's')
--		return afs_lookup_atsys(dir, dentry);
-+		return afs_lookup_atsys(dir, dentry, flags);
- 
- 	afs_stat_v(dvnode, n_lookup);
- 	inode = afs_do_lookup(dir, dentry);
--- 
-2.50.0.107.gf914562f5916.dirty
-
+Brian
