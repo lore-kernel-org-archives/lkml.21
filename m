@@ -1,92 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.191.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795964820;
-	b=xmkO0UsisAv5R1/hpvbk5ruPR+aToii0iaZcjRCAyZg06NcyzCNWPiXxIFJoXOfYM+vz
-	 53XngC/IY08e8SS8Jb2Sa7xv4VhSqgmdWPWkWx7Aaau2QHttIoExLJkutKQw1zLKsjGG8
-	 JWmKA4O0be0NUTD5OiNqB9PzCCbxT8akpyMA9hXWXQKfNURmvoVOZdIeLLqk6klHDCh1j
-	 y9Rmo4b+vRpK9ngZPNKJZiPF9q5DjFNM/zyItu/3IgSDTNSFLFG++f2ANL/iViysZJZM0
-	 eOTKPGkonDkFT0wzJyan9DCi5uB7UxUauIWI/aQtX0y9GWjRv5q7Ec4n5+vFyQi9R0g==
+	t=1795964825;
+	b=3wlBEJ1+KzEzprHBgmQ0UT7wSthLY/6yvRNdcwb9gHSVctaSO85Hipm8alrM9drMpYBM
+	 Z7ov166dO4F45c243ner2hokgckDKeRnmtZCsVHHYmDA3EW2yj9WSZP3tEhdhZgQyWYAn
+	 6bFohCaxSYhbtSQhr3gcyEG9iApi2ruzABu+pUrm4Rv8R7pzvkAcSHAoHrUKt6RuKdSbh
+	 CX34A09vmTBPOWp0uWys5d8GFsaWQFbbUD8YE3SBnfvNIKQxqqp/w0vxjzuFUhETP3ccP
+	 2j5+Q3Aki4mPEUXGf6/Mmn9ItrcodFGcZzAzVU0z1tHZCD77Cz4Yz4xwScuW0WxD3yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964820;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:From:To:Cc:Subject:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=uZd13IGUb6VYblkQkxbBGkYYHKT2sAu63UpUy4G4esg=;
-	b=ARZ+s1zoTCy9m1vnS6Ql8q6Laom2nR7cf5zc3WHE281+QE7eFjLD8I4V4gAfSiVz7oAw
-	 ABRdRavb3GXST1KMTZDiKSRkz5du0kEGrKGAUAVbN7d/wza2ZhL40BOSqX/+vXaFGjbXY
-	 ofj1uoy8y+7kwz4GD9sLs/W/9jcjlJ3BoVbnYevKlcCjvm22SyZDCEXjXqpklWNuEDFg5
-	 oGxqv7T/Em3yvjphN73HneCxSmK5XOvquwfP2SqCHIxogGgfPqhbrWstQ45TTPM691dGs
-	 9rB4i32f3CZcV3Dn++PLvE2VG8nDF+b0m9x88Yohzijtt3nSLipkgZ7w8mh04/ozkUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964825;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=oKLlzoWb2GyfJuzb4mDJj+3ptHgqWrpkEo3RBCiamKE=;
+	b=KEKEZeWANwtCRDmXMVMLLW3X1xy2NlbD1wAkwkMnDXpXvD+5Jf+rm6x1KcB08ZblZABm
+	 cQ8hu6aQQHAPS/0Ujn8EchOXZtTJgabsrsuSd2cki4885CrJG3VNGRGcdl9chaeotyfPU
+	 3PORzD/E8xPYHYhlIHaayNsH6/dXdseGVy3XiNelLXGSj7jRp1IV0VSNzkf9yDhOga/hx
+	 yyYPXAE/3YhwABRv8/tGPU9i7Pf2+1i1z/I1g+E0IRRIKcri1Jyweq3UWBqwNCZP4vfFA
+	 b0HfCt7SL7dfQN5GbvekhJnNvrU9av1sA2X74eCJZBA+tURbq38VYxK4FttS0gyiZiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wn0oWzxb;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KzS1Cwrr;
+	arc=none smtp.remote-ip=66.163.191.204
+Received: from sonic312-23.consmr.mail.ne1.yahoo.com (sonic312-23.consmr.mail.ne1.yahoo.com [66.163.191.204])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62B4606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:06:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B62B4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC2D606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:07:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC2D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wn0oWzxb
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4e2fcc300so82535627b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:06:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795964819; x=1796569619; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uZd13IGUb6VYblkQkxbBGkYYHKT2sAu63UpUy4G4esg=;
-        b=wn0oWzxb39y8DwcxohUkmZ+RkF6XtPJKZ+FKhDozN7up0SSo5F5rBoKR+IqOcn/BV4
-         AQKgFiXs3TVzwFYgTO8Awph1YpPLc2QB/fdG/QQGMuwBxoISEEDwQrmrpZFekxC1z6N5
-         kFCCR/tzoEJzJ7uip8l6goEF5kHoErxTLn+/0iUv6N48feEFhWXQaYEA/lZGfqFnkKgZ
-         wv6RBRcqxjJBzjMOF0ZXly9CQWA80JaEV+jFbqhsyYc3g2WSk26cEp+0/vd9JWAzWJc7
-         9buybM3xyG/g32ls0wzb4wXll1rek9cKy49xccxFVBviYRLihuBJITvla2edOMED3Zfh
-         8qXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795964819; x=1796569619;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uZd13IGUb6VYblkQkxbBGkYYHKT2sAu63UpUy4G4esg=;
-        b=fW+9xn2qlV42HJbo4FCAjQJeT87OBgS5hSPK9FbLmvTjZJZ/iIWwa/bnpmR3J9UQYS
-         vuHJ+9Urmxx5szAhSMV5qO4nroCDrdn6wUQRu5ylC02X9KY2abOPJ6UOTBvElsXmrVkR
-         DGqPLcicevqzuFw3QFz3bNk/47cNAGoszzYv53N8zZCCqtpgn5sRc6J0GfAXSPI5yY/x
-         p9Il64AVjMESt+EXc+Nvp7kouUYIAtcZnAijbTR9wIQDuk+SUlWln51Gw4I2kU28LmmL
-         JSr2vny2j1q9W+99L1O3xbWU9S/C/sXbN+Ht+9vFoYfkK6hcUu8uIsquBxx36JDZ0e1E
-         c+Rw==
-X-Forwarded-Encrypted: i=1; AL+hErHX5bJHpiCcIeNlI+fLDeOtQRvbn89Dr5TpSxHDBj521XerKNFJ4rKyznA5u7nCw7VEFruYB4d4/rrJlss=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4fWrEcot00cyADLpn7rhM4gbkDSSsEjkLi7NRXbAhnLziAVJf
-	nBmiJ+Nl/CnN507t4iimBlVdhBrEOPu+MvygYcheAdB61v4Bo/0KY9BiFnHlvkOTieE=
-X-Gm-Gg: AZFdTZccm44qkN3SC55479pxByFtHXZJDAmqDe3+fucUZ6cTS9c9lm3uj3vC5VJrfQu
-	oklji/CbagTaM0p14Gxkytw5rmQxLEu9+4mbRTp+M/zIcatFyEmqAbOcdDwCxM5MMHb2no/gyd9
-	QH8lIr4hU7DnrhH/zMPrBBf5LS8GUA4VFHBGLxSyWW39qzkNhDBJ3m5yQ9Ki3HS/0zrumG4nJlA
-	umsTt9ixeK3Nk19rqpXBJXonog1bJjgZQEnhYDBs7aDYo0B6X7TQXEuKouMCZsYx7vwDE+hp845
-	13G0qOegErGxcH5tAFWR9ENW/l6JnCmUF6wPlHWjjqn5czDEuc9OnFzdtkCkOiZKZaiUaN5DuI3
-	J0dZCYfjED6t98co6FVe6PgN05APkCLL9cl0LoCjrEnJubyNrGqK+aCEvBXKxb4xTTQPOSiweS1
-	w09n+K/cy8Cj2NwgjIwzSRHsjM6ppG0/mBp+bUV1IYtwJxCyhNnmuzbaieWFNKK1v5idVSPIsLR
-	54MykjGK9UYwD59knitCm+ZAaU2W7poN9yEmK6PcEsxWf9BhU6E3xP/IJyn+/lqUloicHCIuc1O
-	LIjbGpxqoffOPGY=
-X-Received: by 2002:a05:690c:650c:b0:8b5:341:a109 with SMTP id 00721157ae682-8b52049cda8mr115418917b3.52.1795964818690;
-        Sun, 29 Nov 2026 07:06:58 -0800 (PST)
-Received: from [192.168.56.1] (104.244.89.145.16clouds.com. [104.244.89.145])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm270930086d6.37.2026.11.29.07.06.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 07:06:58 -0800 (PST)
-Message-ID: <6b0c3f92.edd7c018.6fd88.e89b@mx.google.com>
-Date: Sun, 29 Nov 2026 07:06:58 -0800 (PST)
-From: zhengzongmin <zhengzongmin8@gmail.com>
-To: shaggy@kernel.org, jfs-discussion@lists.sourceforge.net
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] jfs: skip BTROOT tlocks when releasing metapage pins in txAbort
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KzS1Cwrr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795964824; bh=oKLlzoWb2GyfJuzb4mDJj+3ptHgqWrpkEo3RBCiamKE=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=KzS1CwrrL8SjsY8h9iR8E+8vaRMEzqbZdqs+b0/PY3lbVtQ6DsKsxNA1o06zCKZa3gjibkDZ/bLt/uSkBVdSmNveMz0/V1qIJAu6Q63T6ptldTNYql3Yz6eQvM1JcV9/skW/tgcaiURPpjfay2Qq7VLoVGLnIrSEt9r3boS/5EH3afhNlZwR5xnuubInUshXZEacD+xbMK1yRE9lUIt/gkYGMT69UlGGsLXxWOTQ6U8cddHPmuhRJvfSt6n8+R80cEaUqnjO5QBocLApNG2tMw72ZTWR5ZJlCoVmpdIMlyA4UtIG+525jMg+tjzC/d1aMp00RA7WUJTN25Awz4aBxw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795964824; bh=W8+qUaKDGd3JW2G9Puom9zY+bO83pga5qWhTOcMFOY7=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=NICRabQ3ZLwXOiP2FQFIfHXROdaRclkF5AVXj5QrTXpGS/hbPqlU8QVev5R/EIXUKD30inr1mU6jEoHZ2VeZLo4t36ii52R67/RCsSn1Tvfjtm0kgEGeCWvFqHGcwyrZ0JQnksd6WN5hFCoceScCNO4CBggKopwjMsREnUYbCWSX5PRfkN3UZJb2XijuO1inZVHCONZ6/+NAocLxbtXwAtxys+GozHCkksdmX3lB1RotFXQZ0E7c3iZXHU+YLuYuhn1qP/fPdyPNSWwrxQyWVCqpm5oqSwuElt1a/4eoYXSxBgaaIEtEo9cb+9GGuXuvTED39c3+AutvAyQDFYVdQA==
+X-YMail-OSG: WgU9lNMVM1kWbWj6PFiYD3adXI8QjkpyetFsz6OnkXloAqVRu.y1cu8g_8wiqKD
+ qN3o7LC7RMr8.o.FASbKlIKc6_Em6.oFgi3.xoUZbr6gu.LdcgHV0lyg_OXCs8ppp3ftTlTfkzxx
+ VErWmDPcMnbkh0YF_OdGH9FtJ4F9mxuk2uUIBYQQ1nt0uYAJKU25WtzUVp_SpGsHl_HPH0PM0IuP
+ .F.S03mb_BxuFP8bZjnQM7p4.ui.CDWWJbal9NO4AMfbB0WCKE5AMYo_5pQ.huSb8XUTtLuAuHjB
+ mDvXHYgdJgw4..ePaPxkMb141PqnWalKJlFUSj7sPNfLbhOhukP.ZjgUkz3G0XgnezY786LQ9F._
+ Z9k2AR_kq8pgGitD2ZSe4cqsvNRIUyVDWLg_Tktg9R1hBmgA_gLqymTb04GrhdvC.DQfesPgReSd
+ J2gDQF0eKsEQAsKtSxl4X1q91dP_ZPwAArGQA4gmpoD.L8pcMWNBKnO8iv9nKpK6YzaT.BC.go.i
+ F3_oBFyZTMA0drCe2xI4qnhKNChkf60IkMd1hXfkfkmVSYM9eGmNjhQnT75Szt9UdxOUtnsqtroj
+ 9JG2uHDCgmBIjvDoQeDnWx3vfgIzrCWI13hjfRIqGTFOm5pZMwLv_42DvgswnrtM65ihFLxv0gFP
+ lrNruMQpiOXjDSrrHQogrXttR8fF0Jt20kBhPHIW2ddV6avF8GKDiTL38PT.8nrDvNTaj1PTQHxj
+ 160.I.ELPbuNGLR3KvOnRaKAXOrALlYrrug.FMsLdvywZE2F103SRHaZvy2d1tRdqkw6nP0LuTPy
+ o34wIXYfAYmVj3nd3NgeoK30FDlmzhsOF33S5DkJjc8Q9IDdQEHM68xCT932XVV73lu9kgcwEaPV
+ 3fc7endqApiIGqMtYo.jM29R_uUN4HPkzPHQeps0rdqv2J.dXht2XFaONnu1jtwB6bSLZRzn78o3
+ r4wu_Yws6D1WPI6dk.tvBaGMN33w6IxclU3LfEyNad0X3JeKIIKDkfXiEvgA3YfVYFRP3GIQENws
+ ROTryNreYnP4VqT9TyIHG8WHNM512S4d2YdCFhSB.7CkxnkjxLigBxnvEIDTWEIaoXer6du0rGiN
+ khgqWOKId4dtsU_NKXHScr.5KkH8DGbsLjnBreNqKwSOog9GArUM.6lhfTBw6jDIfyU43PbxxzB.
+ fzLrUykChp5tFF_.RJfE.5ZTS0b4zkdfnunlZfJjcmn5VwiqCWBf6OSZdZ36yUJF9wKQetoiIW4Q
+ fPPBeB_cLBGIicmU4sL1JYCsb1dNRL78SNjFYQP3joIEwg5x7kK0sDSwFep54wsbM9xdnW80ysjo
+ ad.0DRjBbxT7uFYCfWAaXAi6cuDS5I9JoDObrmlobybldcQ7lh7Bo.Ewe.jumMX6C2XZHJuoTdZ.
+ gdzgUPbQH9XtaQ0jgC.9f8U77nbWJx5YEgJj5pQt88lBn9TxY20m1DYEAA9dv4h5qCQUpYDXOqzK
+ jp3JDEbYbdCOqpOJd7n_KA92bFABrVHz0zfR_TrmYGpAAgViV1F0LobO68yfUgDsZtrUHdL7Ry05
+ bDmV8VFk8yrMlvSWmx94NxHN8OHbJPoVrGOowizzefa_ZnYYTpPP62pcKMEYsugVzm.aelQYiYip
+ GnObeP96Bqi5_lw56.Y4c1OzobSxfru8qumYOkwuJEh5lVbgK.3j8vXEnb12mX81TYCpUgipK_u3
+ Dvv8YXU7AW_18FNUBH5nddqZuai5DQETt_50nlXkG62k2.xHeA.zwNmgiWqQVsA0zBBzGPs4hx_e
+ hnbCMmr6J8vDQ_3TKKigKfDqHIY5MdRSLj4A3aaT7TyImMMbfocdArGX7UgykdTkAhp.x_Rq_9gT
+ GfcIWOtAiAknYTmPCCUyygro_tcYbd9rRzv80LgCkIn4YvUMHPqGTt6EnZYsVgGUFHfasdeLyZWo
+ 5dXGQr7YT9h9FENLh0EM1XCfILSMrvMlwdTNjWw5qdx.Eqcc2JLHMIvF2MUP0qHJY71lMKTQUem5
+ gLWLhR.sbudu32.0afqCNVcfXsAJrcSjFbnNBYM6ryuzGyRb1I_mpLWWb_3sKyHh4Bx8X7DNqvGf
+ YD7tfA3BQO_yiz49PK8djxmUYl8xuBoB5Ut7ZCdsBnglUZr6p1Z5G1CnLXrRAxtAIyZWwjmXXCJZ
+ tI96GmXKxRi5kjkhYC_V8y7M63YSYfm8G1wMoF93ZLXj3Un8VHQ4psHXFoANNH8UpeN1KADw.pGU
+ _UHQQK_e7zOIB7SvGvdXEGgstARf8XXvEwELJxT9axhT3wwg7Nc_hoi4cc3kntW2tysP_YS2rSET
+ wALZnLhl7ncm2QPtifHBnejrEtgZ3EHXGIo_.uw--
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 3c7f9d4a-6f07-49b1-b2db-fff46778731c
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic312.consmr.mail.ne1.yahoo.com with HTTP; Sun, 29 Nov 2026 15:07:04 +0000
+Received: by hermes--production-ir2-7c4859dc89-jpc6b (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6aa8edea2c435ff0277586adbcd6130b;
+          Sun, 29 Nov 2026 15:06:59 +0000 (UTC)
+Message-ID: <12ac8542-fd62-4217-9640-1b94a4503e37@yahoo.com>
+Date: Sun, 29 Nov 2026 16:06:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,52 +84,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH net-next v16 03/15] net: dsa: realtek: rtl8365mb: refactor
+ forcemode handling
+To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com>
+Content-Language: pl
+In-Reply-To: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com>
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-From: zhengzongmin <zhengzongmin8@gmail.com>
-Date: Sun, 29 Nov 2026 23:03:24 +0800
-Subject: [PATCH] jfs: skip BTROOT tlocks when releasing metapage pins in
- txAbort
+Move the external interface force-mode configuration behind struct
+rtl8365mb_family_info, so that family D can provide its own versions
+without is_d() checks in the shared code. The existing code becomes
+the family C implementation and is otherwise unchanged. The
+mac_link_up() and mac_link_down() callbacks call it through the family
+info.
 
-syzbot reported a slab-use-after-free read in txUnlock() on an aborted
-transaction (extid 706dff62c3dd6a366ff9).
+No functional change.
 
-diWrite() rebinds an inode's inline B+tree root locks (xtlid/blid,
-marked tlckBTROOT) to the on-disk inode-extent metapage without taking a
-metapage_nohomeok() pin. txUnlock() correctly skips such locks with a
-tlckBTROOT check, but txAbort() does not: on abort it calls
-LogSyncRelease(mp) for every COMMIT_PAGE metapage with mp->lsn set,
-over-decrementing mp->nohomeok to zero. That lets writeback free the
-metapage before an earlier lazy transaction reaches txUnlock(), which
-then reads freed memory.
-
-Skip tlckBTROOT tlocks in txAbort(), matching txUnlock().
-
-Reported-by: syzbot+706dff62c3dd6a366ff9@syzkaller.appspotmail.com
-Signed-off-by: zhengzongmin <zhengzongmin8@gmail.com>
+Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Tested-by: Oleg Gavrilov <gabonpivovich@gmail.com>
+Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
- fs/jfs/jfs_txnmgr.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/dsa/realtek/rtl8365mb.h      |  3 ++
+ drivers/net/dsa/realtek/rtl8365mb_main.c | 44 ++++++++++++++----------
+ 2 files changed, 29 insertions(+), 18 deletions(-)
 
-diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
-index 083dbbb..a5f1ed3 100644
---- a/fs/jfs/jfs_txnmgr.c
-+++ b/fs/jfs/jfs_txnmgr.c
-@@ -2618,8 +2618,15 @@ void txAbort(tid_t tid, int dirty)
- 			 * transaction(s) but has not been paged, i.e.,
- 			 * it may be on logsync list even though it has not
- 			 * been logged for the current tx.)
-+			 *
-+			 * A tlckBTROOT tlock only rebinds an inode's inline
-+			 * B+tree root to the dinode metapage in diWrite() and
-+			 * never took a metapage_nohomeok() pin, so releasing it
-+			 * here would drop a reference we never acquired. Match
-+			 * txUnlock() and skip these locks.
- 			 */
--			if (mp->xflag & COMMIT_PAGE && mp->lsn)
-+			if (!(tlck->type & tlckBTROOT) &&
-+			    (mp->xflag & COMMIT_PAGE) && mp->lsn)
- 				LogSyncRelease(mp);
- 		}
- 		/* insert tlock at head of freelist */
--- 
-2.55.0.windows.3
+diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
+index 7b0c710..390ff0a 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb.h
++++ b/drivers/net/dsa/realtek/rtl8365mb.h
+@@ -15,6 +15,9 @@ struct rtl8365mb_family_info {
+ 	enum rtl8365mb_family family;
+ 	const struct rtl8365mb_jam_tbl_entry *jam_table;
+ 	size_t jam_size;
++	int (*ext_config_forcemode)(struct realtek_priv *priv, int port,
++				    bool link, int speed, int duplex,
++				    bool tx_pause, bool rx_pause);
+ };
+ 
+ const struct rtl8365mb_family_info *
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+index 8c59b1e..d124702 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+@@ -348,15 +348,15 @@
+ #define RTL8365MB_PORT_SPEED_1000M	2
+ 
+ /* External interface force configuration registers 0~2 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG1		0x1311 /* EXT1 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG2		0x13C4 /* EXT2 */
+-#define RTL8365MB_DIGITAL_INTERFACE_FORCE_REG(_extint) \
+-		((_extint) == 0 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG0 : \
+-		 (_extint) == 1 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG1 : \
+-		 (_extint) == 2 ? RTL8365MB_DIGITAL_INTERFACE_FORCE_REG2 : \
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG1		0x1311 /* EXT1 */
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG2		0x13C4 /* EXT2 */
++#define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG(_extint) \
++		((_extint) == 0 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0 : \
++		 (_extint) == 1 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG1 : \
++		 (_extint) == 2 ? RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG2 : \
+ 		 0x0)
+-#define   RTL8365MB_DIGITAL_INTERFACE_FORCE_EN_MASK		BIT(12)
++#define   RTL8365MB_C_DIGITAL_INTERFACE_FORCE_EN_MASK		BIT(12)
+ #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_NWAY_MASK		BIT(7)
+ #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK	BIT(6)
+ #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK	BIT(5)
+@@ -701,10 +701,15 @@ struct rtl8365mb_extint {
+ 	unsigned int supported_interfaces;
+ };
+ 
++static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
++					    bool link, int speed, int duplex,
++					    bool tx_pause, bool rx_pause);
++
+ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+ 	.family = RTL8365MB_FAMILY_C,
+ 	.jam_table = rtl8365mb_c_init_jam,
+ 	.jam_size = ARRAY_SIZE(rtl8365mb_c_init_jam),
++	.ext_config_forcemode = rtl8365mb_c_ext_config_forcemode,
+ };
+ 
+ /**
+@@ -1649,9 +1654,9 @@ static const struct phylink_pcs_ops rtl8365mb_pcs_ops = {
+ 	.pcs_link_up = rtl8365mb_pcs_link_up,
+ };
+ 
+-static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+-					  bool link, int speed, int duplex,
+-					  bool tx_pause, bool rx_pause)
++static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
++					    bool link, int speed, int duplex,
++					    bool tx_pause, bool rx_pause)
+ {
+ 	const struct rtl8365mb_extint *extint =
+ 		rtl8365mb_get_port_extint(priv, port);
+@@ -1706,7 +1711,7 @@ static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+ 		r_duplex = 0;
+ 	}
+ 
+-	val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_EN_MASK, 1) |
++	val = FIELD_PREP(RTL8365MB_C_DIGITAL_INTERFACE_FORCE_EN_MASK, 1) |
+ 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
+ 			 r_tx_pause) |
+ 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
+@@ -1716,7 +1721,7 @@ static int rtl8365mb_ext_config_forcemode(struct realtek_priv *priv, int port,
+ 			 r_duplex) |
+ 	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK, r_speed);
+ 	ret = regmap_write(priv->map,
+-			   RTL8365MB_DIGITAL_INTERFACE_FORCE_REG(extint->id),
++			   RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG(extint->id),
+ 			   val);
+ 	if (ret)
+ 		return ret;
+@@ -1832,12 +1837,14 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
+ {
+ 	struct dsa_port *dp = dsa_phylink_to_port(config);
+ 	struct realtek_priv *priv = dp->ds->priv;
++	const struct rtl8365mb_family_info *fi;
+ 	struct rtl8365mb_port *p;
+ 	struct rtl8365mb *mb;
+ 	u8 port = dp->index;
+ 	int ret;
+ 
+ 	mb = priv->chip_data;
++	fi = rtl8365mb_get_family_info(priv);
+ 	p = &mb->ports[port];
+ 	cancel_delayed_work_sync(&p->mib_work);
+ 
+@@ -1848,8 +1855,8 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
+ 	 */
+ 	if (phy_interface_mode_is_rgmii(interface) ||
+ 	    rtl8365mb_interface_is_serdes(interface)) {
+-		ret = rtl8365mb_ext_config_forcemode(priv, port, false, 0, 0,
+-						     false, false);
++		ret = fi->ext_config_forcemode(priv, port, false, 0, 0,
++					       false, false);
+ 		if (ret)
+ 			dev_err(priv->dev,
+ 				"failed to reset forced mode on port %d: %pe\n",
+@@ -1868,12 +1875,14 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
+ {
+ 	struct dsa_port *dp = dsa_phylink_to_port(config);
+ 	struct realtek_priv *priv = dp->ds->priv;
++	const struct rtl8365mb_family_info *fi;
+ 	struct rtl8365mb_port *p;
+ 	struct rtl8365mb *mb;
+ 	u8 port = dp->index;
+ 	int ret;
+ 
+ 	mb = priv->chip_data;
++	fi = rtl8365mb_get_family_info(priv);
+ 	p = &mb->ports[port];
+ 	schedule_delayed_work(&p->mib_work, 0);
+ 
+@@ -1883,9 +1892,8 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
+ 	 */
+ 	if (phy_interface_mode_is_rgmii(interface) ||
+ 	    rtl8365mb_interface_is_serdes(interface)) {
+-		ret = rtl8365mb_ext_config_forcemode(priv, port, true, speed,
+-						     duplex, tx_pause,
+-						     rx_pause);
++		ret = fi->ext_config_forcemode(priv, port, true, speed,
++					       duplex, tx_pause, rx_pause);
+ 		if (ret) {
+ 			dev_err(priv->dev,
+ 				"failed to force mode on port %d: %pe\n", port,
+--
+2.53.0
+
