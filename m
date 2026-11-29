@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960840;
-	b=jrhKCd9D2RnRXoGknYQGC9VH0YB+LcRfSDC28lzzHZcBl0Q2rJJcZV6MXItOdcGnBsdp
-	 tFhNhLJ57YhL4XW45rLehyb1/rvJOmIU3g8Dyaw75n6Kfv25SyyPf5u3u9GcFCt7ybpA4
-	 GeRNWnQ7N8pI64c9kXBet4ZJyFJIknrMPCDLkkU6Z7kYoW0mmE/H0sS0DpuyB2vCmnBAv
-	 PtFGyRrsUGsQNOUsf1JiiredV/jyijZSzn15DfQsg1+g1LcWyE9a/ZMkjzRL4dDJaNQNO
-	 +Csnn95yXvcNqOTTdVfbgXoLZwvZRfRHrqDBmhE47s03XkjXtj8bYrtwjFI+4zd4M2w==
+	t=1795960937;
+	b=mYJDiC+WdicwXqYFsm6HxPrP1ki86e2ImHKgDNQ4EnEzcALszLm6rv7gvWIrNvjL8Luz
+	 q8pPcpXzuELuj1GmJ29ijw8m05aoKyVs23b4JThtBZSNKTV1Mytiq+IA25PAZX8h/4l83
+	 6avlwutmAbga5YmpI0IGdE6EvCz+oB6jcDGARlpBoQow1G/xUyyH5Zhz3+87KqakhsDVc
+	 D85mm0R+jR3v8iivM+Qeen2vrLngC0n2zxF0Br0Bd6QzFMOuSk/Jw6oWsbNu4to+MfRa6
+	 HYsGoGl3S6ZjYA7AvdawAi4fQBmsmCitMjueUUpn4GwGa56f7cHbmSuw2AiOcDP7ZEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960840;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=8C4+I1c8YWubiVAPcuYxakrcDrJhLLtF4NJHsjW6YxE=;
-	b=THW0yglZCbKUeK4lJYNj+hfFuUpDkxXNZRRlFLWVA4A/uo0POXnwFolzxfj470VPJRZG
-	 4CD/LfmPwHnruQkIYR0ZD5tdJOBpE8gQ3hB5d3sAjJ6dMdzt5eEzVH+B1HKhdzTKNfVYg
-	 uJVkW9R0fIifLvJDnx6JazNUOP7+KmnzykhlEk1r6JiV3fuFdY/vCR7z1b+XX42zhwlWC
-	 ou6wbt10hHtKFQ8TP3le8yiRdtZbWqhCWXNTbT/vNuQ6re06XRP5SDTDb3YzWSAFtQRlc
-	 7PpEl8+uGcp1SC24egLNVODrGFoeVMpsd5qRRNJjZr9ODzy44FTYpft31Cjhw/OIWkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960937;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EZNhgxwffYYcjAbHMjoWxWrQXq5cF6pcLzXRo9RSGdA=;
+	b=cmbgPfNyOypzKZ0EreDGXwIJntyRInukmnFXH5TGAQ3iyCg4J7oL7ZxUtrinoJ6pV8zt
+	 54A364JbwaUM6w/UiZyE7xnfo+jG42y7ve6Nskl4JMcUC3dD2MyCnEBKjSMYGe039JrlU
+	 Izttl5vS50NlabUrxeZBLMT94qtt3nuqAvqJT73pCLHEkShbB7HLpzmOfKaUxWIa6yLcc
+	 xYr49wSF+1UcKZrZMYKV1l6YrrLE0ya9WcOSkgKimW8M/ROWBHvDrPmRmLAapb8XQE+Xu
+	 eLkJTLhGAwhfFhb0k2VTkokBDWQy0AFeYZx3u/YIeOlLFjYNldJehutXgYkfSPPLYDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OsGk2qo2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GeaUOsJN;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=de+piYhC;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5124F606A32E;
-	Sun, 29 Nov 2026 14:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5124F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387A5606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 387A5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=OsGk2qo2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GeaUOsJN
-Date: Sun, 29 Nov 2026 14:00:27 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1795960830;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8C4+I1c8YWubiVAPcuYxakrcDrJhLLtF4NJHsjW6YxE=;
-	b=OsGk2qo2xtIuwTrdrre0/7LseRBzAudbbaOXBByQ5neIlCse5dvnL4JWeeRooRFZM7UMZo
-	3nI28a5SIoUcTYQO5uitO8d2R4EpaATmt5LEatBH4LrwF6nWOpn6MKOr7BKGeZVECWl6U9
-	Y6ZPHisyGK8B1DyVn/ybYqGySzDBKn1pvjdrgus2MrZjamZDpLOPMfOtZGiXMQr2xZytVA
-	cnUsvZ2wBPPcKy5PUxcywcdE7NpCrhjqVSLzE223Nj4ua86oXDjrv/u6Sm7k0ZXgfrDO/r
-	/MSSdLsekB3GgqNLZFdHBF9SCEqtDAg6zMxkipmsReOrkSp4J0XLLAPNcj19oQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1795960830;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8C4+I1c8YWubiVAPcuYxakrcDrJhLLtF4NJHsjW6YxE=;
-	b=GeaUOsJNV27vcObGVU1UJymkNzuRTd2ooD3almFfI9ahprSDyx4Q6ZBgNrK0dLpkXINeCC
-	a3DHWTaCGCxErDBw==
-From: "tip-bot2 for Fernand Sieber" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/urgent] sched/core: Rank DL server picks as deadline in
- the core-wide pick
-Cc: Fernand Sieber <sieberf@amazon.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261112161548.78189-4-sieberf@amazon.com>
-References: <20261112161548.78189-4-sieberf@amazon.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=de+piYhC
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so4623136b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:02:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795960935; x=1796565735; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EZNhgxwffYYcjAbHMjoWxWrQXq5cF6pcLzXRo9RSGdA=;
+        b=de+piYhC2ln7x2DXEawhhfKw4tUEraD+esKJ+eeOzH/nZ5PAuOjZGdJKk6Y/DJ4fTo
+         6kTIR+u0OKN6Fqak6J2MwE99gtKt/bUGvt3/tXvvZNnB0flPknJd4W2laFnjS8WKsNjH
+         718M6aG4Hlk1++Ky1nJLU39oKUW4LgXBvYARtN+jzXr00KOjc7S7KlA1TmC5Xbmr5ANJ
+         ygljfNsOouudyhq6SEhuCpG9fTt9d5zodkfqBBZXxHHfEArBnWO7rZHJwhELXdc/BEFD
+         HC50fn63CJ/SxtOUbNl+JJrx4OFm/vftcGS7KtPPIjmeYDKNWBTeHeqOLNDe5E9DXL3g
+         c5MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795960936; x=1796565736;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EZNhgxwffYYcjAbHMjoWxWrQXq5cF6pcLzXRo9RSGdA=;
+        b=mcScrnkwY/z9DY1kIFJyiJLQyBmrWX11mq3bIc6Q0xrLoT/ymLQJNmcAdyasvie5Kv
+         SATwlrUhDGvk9MSHMQfEaMb3kQAYWQ8SD6incbiXHGt6ExiM1hg4woeVRaGkXOT1S+JG
+         6qvhGjMcwLQ+Nfv/evO2Kx6oPKpTxnVxhwTfUH+XlTzgbBc9U9d8xCz9Aw80+LdEoVLj
+         ic1moSyHYi9uz60UsVYM21J4Slj/SGPEkO5QzrHZHPPFfjbX3Gpyw5HsuVkf4P7gARWY
+         luSe9rkLZUpT+vanWV8kOnSshjbWtAX03lxJO2TMKFE8p7FAOcapi+dZXp5AutUu7b7u
+         AVag==
+X-Forwarded-Encrypted: i=1; AL+hErFkQ5Sl3z1CtDvLicS9OKkyCofQQmVH9qK3w+T5JZQJWcaQJ01yYOvoaqsV9Dwmfq75RCxtzChT+6L570M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xIAyjctymm0MIK6bjSly4YicOwBDelSIT4ToaZ1UTVI2R7/hd
+	YUFM7fGCEtyg3ckUWjJG8hLdx2XKaXVc4uzt8dY+sYTasfkRzAwb54zv
+X-Gm-Gg: AZFdTZdI/0CZyaRPYN3YzaFA7ueR92qiGmW7vO716JevS4MOCFX4y+YkdjGQBw+8yc8
+	daZNwqpzJo+B+OFZB8INIcj6LYg13cHp/bK7v3z/7KVbRVzphiw/xWU8f0f3kVkEDCwkBYjQfsp
+	NPidrFyMQNl5qvpC3aaHDL1Ei2/vUNFAQvDZLbEgd1Me0T+dRYkrfDEGGbrFa7TdUfX8Z9oqvMb
+	VFEou1QyxLJtbop5fHie+vIEgdzE/TeWy2+BJNXqc00cuLyBxdJ6TYwm2GvkpCXSfQr9jUdGJfl
+	DT+jmlY+Q4NDcG0ED0qzn7FRPY6GIMymX4swc9AuxEDVgYP6QkJy84I7qDKzgFis7vrOZ/JGVPC
+	FIUnlP61ExYKvZgMW75qX27NGZkiiMaSEAfRECbs3epT/4025eQWdGfakx+Pt8OIJOvpdlkraE7
+	zWjZyhNiQxUVxtqVEpddNP9aZIErO0QkKeLN8gonCuh1XDIQFOR8w6yPYS4heuc1KnjIcY+6NUW
+	Skv286j5dtnofQ3qj20Meh9EeN2o+N761Qx9chfCUUn02XcF4Av0MiLkWe1fQtH8mbB/zHxBa6u
+	eV9JrvmOkIsxmdZ6kAX3NV9LVLXpfYJ6v7hZr4TQN2/ArEQZGz9PlcqiyVczZPgQGp0hkuZQ8wb
+	Ln+Snf96sUqmy53TbpfL94sY92hLrsqmpb1Zwb0wNGuExE7W5a4uLJImb1g==
+X-Received: by 2002:a05:6a00:94fb:b0:891:3049:8ef8 with SMTP id d2e1a72fcca58-8c87d5169c8mr27024703b3a.47.1795960935439;
+        Sun, 29 Nov 2026 06:02:15 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e456a7sm15946274b3a.29.2026.11.29.06.02.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 06:02:15 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: midi2: do not repeat a MIDI 1.0 message at a request boundary
+Date: Sun, 29 Nov 2026 23:02:09 +0900
+Message-Id: <20261129140209.547953-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,167 +99,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179596082758.1190409.3375537221335737018.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the sched/urgent branch of tip:
+In MIDI 1.0 mode (altset 0) process_midi1_transmit() converts UMP data
+from user space into USB-MIDI 1.0 packets through a per-cable byte
+buffer (midi2->midi1_port[cable].buf/pending). process_midi1_byte()
+returns true when the packet it just wrote filled the USB request
+(req_buf_size - length <= 4) and the request was queued:
 
-Commit-ID:     edf8ee40167473828c1ae20ab9c6442f2e66dded
-Gitweb:        https://git.kernel.org/tip/edf8ee40167473828c1ae20ab9c6442f2e6=
-6dded
-Author:        Fernand Sieber <sieberf@amazon.com>
-AuthorDate:    Thu, 12 Nov 2026 18:15:46 +02:00
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Sun, 29 Nov 2026 14:54:20 +01:00
+	memcpy(req->buf + req->length, p, sizeof(p));
+	req->length += sizeof(p);
+	...
+	if (midi2->info.req_buf_size - req->length <= 4) {
+		queue_request_ep_raw(req);
+		*req_p = NULL;
+		return true;
+	}
 
-sched/core: Rank DL server picks as deadline in the core-wide pick
+and process_midi1_pending_buf() then keeps byte c at the head of the
+buffer:
 
-Commit 4b26cfdd3956 ("sched/core: Fix priority checking for DL server
-picks") made the core-wide selection rank a task picked through a DL
-server as deadline, so that a fair task competing with RT tasks under
-core scheduling still gets its server's bandwidth. It keys on
-p->dl_server, which pick_task() used to set.
+	if (process_midi1_byte(midi2, cable, port->buf[c], req_p)) {
+		port->pending -= c;
+		if (port->pending)
+			memmove(port->buf, port->buf + c, port->pending);
+		return true;
+	}
 
-Since commit bd9bbc96e835 ("sched: Rework dl_server"), pick_task()
-records the server in rq->dl_server and p->dl_server is only set once
-the task is switched in. The core-wide selection still ranks each
-sibling's pick with prio_less(), so a task the sibling's server has
-just picked ranks as a plain fair or ext task and loses to an RT task
-on another sibling. The server's CPU then runs a task with the RT
-task's cookie or is forced idle, and the fair task gets none of the
-server's bandwidth for as long as the RT task runs.
+Byte c has already been turned into a packet, but it is kept at the
+head of the buffer and the running-status state is not advanced, so on
+the next pass it is converted again with the same state: the last MIDI
+1.0 message of every full request (127 packets = 508 bytes) is sent
+twice.
 
-Rank each sibling's pick by the server it came through, rq_i->dl_server.
-prio_less() keeps using p->dl_server for the core tree, whose tasks are
-not being picked.
+Reproduced by having the gadget write 1000 distinct MIDI 1.0 note-on
+UMPs to /dev/snd/umpC<card>D0 while the host reads the MIDI 1.0 IN
+endpoint:
 
-Fixes: bd9bbc96e835 ("sched: Rework dl_server")
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://patch.msgid.link/20261112161548.78189-4-sieberf@amazon.com
+host /dev/bus/usb/001/002, gadget /dev/snd/umpC3D0, MIDI 1.0 IN ep 0x81, sending 1000 note-ons
+DUPLICATE note-on #126 (note 126 vel 1) = packet 127, byte offset 508 of the stream
+DUPLICATE note-on #252 (note 124 vel 2) = packet 254, byte offset 1016 of the stream
+DUPLICATE note-on #382 (note 126 vel 3) = packet 385, byte offset 1540 of the stream
+DUPLICATE note-on #508 (note 124 vel 4) = packet 512, byte offset 2048 of the stream
+DUPLICATE note-on #638 (note 126 vel 5) = packet 643, byte offset 2572 of the stream
+DUPLICATE note-on #764 (note 124 vel 6) = packet 770, byte offset 3080 of the stream
+DUPLICATE note-on #894 (note 126 vel 7) = packet 901, byte offset 3604 of the stream
+RESULT sent=1000 received_packets=1007 note_on=1007 in_order=1000 duplicates=7 other=0 transfers=11
+
+Advance the state and drop byte c too when the request is full.
+
+Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) support")
+Cc: stable@vger.kernel.org
+Assisted-by: ZCode:GLM-5.4
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 ---
- kernel/sched/core.c | 51 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 35 insertions(+), 16 deletions(-)
+ drivers/usb/gadget/function/f_midi2.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index c9890ed..07ec834 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -196,12 +196,13 @@ __read_mostly int scheduler_running;
- DEFINE_STATIC_KEY_FALSE(__sched_core_enabled);
-=20
- /* kernel prio, less is more */
--static inline int __task_prio(const struct task_struct *p)
-+static inline int __task_prio(const struct task_struct *p,
-+			      const struct sched_dl_entity *dl_server)
- {
- 	if (p->sched_class =3D=3D &stop_sched_class) /* trumps deadline */
- 		return -2;
-=20
--	if (p->dl_server)
-+	if (dl_server)
- 		return -1; /* deadline */
-=20
- 	if (rt_or_dl_prio(p->prio))
-@@ -223,12 +224,19 @@ static inline int __task_prio(const struct task_struct =
-*p)
-  * ge(a,b) :=3D !l(a,b)
-  */
-=20
--/* real prio, less is less */
--static inline bool prio_less(const struct task_struct *a,
--			     const struct task_struct *b, bool in_fi)
-+/*
-+ * real prio, less is less
-+ *
-+ * @a_dl_server and @b_dl_server are the DL servers @a and @b run on
-+ * behalf of, if any.
-+ */
-+static inline bool __prio_less(const struct task_struct *a,
-+			       const struct sched_dl_entity *a_dl_server,
-+			       const struct task_struct *b,
-+			       const struct sched_dl_entity *b_dl_server,
-+			       bool in_fi)
- {
--
--	int pa =3D __task_prio(a), pb =3D __task_prio(b);
-+	int pa =3D __task_prio(a, a_dl_server), pb =3D __task_prio(b, b_dl_server);
-=20
- 	if (-pa < -pb)
- 		return true;
-@@ -239,18 +247,13 @@ static inline bool prio_less(const struct task_struct *=
-a,
- 	if (pa =3D=3D -1) { /* dl_prio() doesn't work because of stop_class above */
- 		const struct sched_dl_entity *a_dl, *b_dl;
-=20
--		a_dl =3D &a->dl;
- 		/*
--		 * Since,'a' and 'b' can be CFS tasks served by DL server,
-+		 * Since 'a' and 'b' can be tasks served by a DL server,
- 		 * __task_prio() can return -1 (for DL) even for those. In that
- 		 * case, get to the dl_server's DL entity.
- 		 */
--		if (a->dl_server)
--			a_dl =3D a->dl_server;
--
--		b_dl =3D &b->dl;
--		if (b->dl_server)
--			b_dl =3D b->dl_server;
-+		a_dl =3D a_dl_server ?: &a->dl;
-+		b_dl =3D b_dl_server ?: &b->dl;
-=20
- 		return !dl_time_before(a_dl->deadline, b_dl->deadline);
- 	}
-@@ -266,6 +269,12 @@ static inline bool prio_less(const struct task_struct *a,
- 	return false;
- }
-=20
-+static inline bool prio_less(const struct task_struct *a,
-+			     const struct task_struct *b, bool in_fi)
-+{
-+	return __prio_less(a, a->dl_server, b, b->dl_server, in_fi);
-+}
-+
- static inline bool __sched_core_less(const struct task_struct *a,
- 				     const struct task_struct *b)
- {
-@@ -6316,6 +6325,7 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
- 	__must_hold(__rq_lockp(rq))
- {
- 	struct task_struct *next, *p, *max;
-+	struct sched_dl_entity *max_dl_server;
- 	bool fi_before =3D false;
- 	bool core_clock_updated =3D (rq =3D=3D rq->core);
- 	unsigned long cookie;
-@@ -6429,6 +6439,7 @@ restart:
- 	 * Tie-break prio towards the current CPU
- 	 */
- 	max =3D NULL;
-+	max_dl_server =3D NULL;
- 	for_each_core_cpu_wrap(i, rq) {
- 		rq_i =3D cpu_rq(i);
-=20
-@@ -6452,8 +6463,16 @@ restart:
- 		rq_i->core_pick =3D p;
- 		rq_i->core_dl_server =3D rq_i->dl_server;
-=20
--		if (!max || prio_less(max, p, fi_before))
-+		/*
-+		 * p->dl_server is only set once @p runs; rank a pick that
-+		 * came through a DL server by that server.
-+		 */
-+		if (!max || __prio_less(max, max_dl_server,
-+					p, rq_i->dl_server,
-+					fi_before)) {
- 			max =3D p;
-+			max_dl_server =3D rq_i->dl_server;
-+		}
- 	}
-=20
- 	cookie =3D rq->core->core_cookie =3D max->core_cookie;
+diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
+--- a/drivers/usb/gadget/function/f_midi2.c
++++ b/drivers/usb/gadget/function/f_midi2.c
+@@ -925,6 +925,7 @@ static bool process_midi1_byte(struct f_
+ 		}
+ 
+ 		if (midi2->info.req_buf_size - req->length <= 4) {
++			port->state = next_state;
+ 			queue_request_ep_raw(req);
+ 			*req_p = NULL;
+ 			return true;
+@@ -952,9 +953,9 @@ static bool process_midi1_pending_buf(st
+ 		for (c = 0; c < port->pending; c++) {
+ 			if (process_midi1_byte(midi2, cable, port->buf[c],
+ 					       req_p)) {
+-				port->pending -= c;
++				port->pending -= c + 1;
+ 				if (port->pending)
+-					memmove(port->buf, port->buf + c,
++					memmove(port->buf, port->buf + c + 1,
+ 						port->pending);
+ 				return true;
+ 			}
