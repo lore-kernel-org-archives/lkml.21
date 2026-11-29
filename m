@@ -1,68 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937820;
-	b=sbWHsLKOi0+rt7pvkx+oc5e/P+WhR6ZmAyM2ZuE6qGV4ds4f/Gx9ni4rp1a2jcZFUoHX
-	 9yqTWpa1VkWydFp4ZMpNMgdQ036LtP5vGoxi/dO9W5KZ13l48Ii15f55sL/AmKSUF3EaP
-	 iX1u/NJBemA/Wy4CPuloXIQlpet7+aDU1Bonq18/e8D7Yxbu1qchsQup8bGBBwhweIz8j
-	 NyjVdE1OT0L0MLetNpQuJe/ORNvy5FQgCUGfVbZSkG6sNinEzKgFWOcJgn4uXIXLHx9ch
-	 nmatPoaXhGpBWN0g2neQII7dnj0DmlkBYPnuqJlL/BG2bbBBdzBQ8Z+isizKrD6lveQ==
+	t=1795937830;
+	b=qFeHMQDMYR3oWPLlHfzLbWWbAluHKQycTk4mFksq68e0L5zMngIEjk6NfLEs9gQ4IVnI
+	 /DZvHHnmsAzvIwJ4Led0BXnMZzwYPIFzMSW4MgPWr923Z5TtEe3wiRzEmh2LN2q82eCGc
+	 VTn1rIbtt4/DyOe7h1bF6paTc8i2eyxc148xGsutUaBXv0wy+ED67rFliHHiS2y+jHgt0
+	 S3Ed3UiFfEY3cLhaohCsLAz4bJzq26RaAtpQicHRRU8rZvfGtCppcd4n/h9OGEQyUbDQc
+	 kjYNngynsbel+JhfNQPRmvpJB64JnhVrq+iBne2TM7UwEAtFWcLQMy2+RiWC28sI1Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937820;
-	h=DMARC-Filter:DKIM-Signature:Cc:Subject:Message-Id:To:From:
-	 X-Lms-Return-Path:Content-Type:In-Reply-To:X-Original-From:User-Agent:
-	 Content-Transfer-Encoding:Received:Reply-To:Date:Mime-Version:
-	 References;
-	bh=a1dLIjLNNbrD97va3FbO4TATuCiNDR2HfyZmG907lWo=;
-	b=HvHu8JFsdx8hHYW7b7eEmC1ihicIoIVngX2vueDmc+weJfj76+AKrXD37mg4XkQJ1EJ2
-	 Iho/0K+dqsgrDhbEt/Gpb1f9xX26QD7p3ALEVjdHAF+vyIYbkngYJztunim94X7LeA5HA
-	 YNrc2jO/EppftFahuUXoxSH1R+absR2HzZyX+9diFy57ngxZzVDHvTq1626MOy2d0vglQ
-	 E8H9x9avCvPHiYr7m3bmpNGxmdnEbYfvVISiul3dl6x8WSXI7MmCzHqyhUQvXuV7EOlfJ
-	 1BiVQCmoYMSTut657tad0LoHFhKrQ5taQZJq1e2HhjcRbZPmiT3CVgexgHXKUfCENFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937830;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B8e5HKLQPjiewefcw3UmEbt8O+zGd5jVIMRqzWZmXx4=;
+	b=f/IztTHTy4bWKBB8sszOkBjWI1GkPxwGvbMAEnf59YjV9nO3oWk6MmY9qaVAs7PdJnTL
+	 JTA30giYg90AgLCBkAP4p5Am3HjhZC5uuKRWyFQZ+x9LPiO+V/cfhjXcxTSqe2gvrJujp
+	 2IWkMnYVttL9fgTlkIXPpq6tZTl0C9/VqD+JhLCI1R4eS/ZQ3tDOoWQMhGBl+hRGmfx5D
+	 SAd1XxjMFTALqCwxz8wz4rUIqHO6i1rTyIY10yhQma+3k3fKcKXGukTRbQzPoA8ZQPG6R
+	 j5K1QS5haLXvYWAhZFtgLiy5WFgE8RM8MXASvqaazIds56hsSO4GN3TNgFRKQPrG5Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gEVkMGVr;
-	arc=none smtp.remote-ip=209.127.231.43
-Received: from va-2-43.ptr.blmpb.com (va-2-43.ptr.blmpb.com [209.127.231.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rmzph2ly;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA943606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA943606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E60606A68D;
+	Sun, 29 Nov 2026 07:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gEVkMGVr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795937814;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=a1dLIjLNNbrD97va3FbO4TATuCiNDR2HfyZmG907lWo=;
- b=gEVkMGVrd55r0NrzOztwvF6Dl3ryu3+ZXmHlRTUWfmD1sDd29zdgGbMPugGE8w7OHpuxA8
- Y0LAxkKXzW8t8mQrymWmj3pazSFXj2DR+/rSnBQibd8aCG1liSNsbxOONAqEWki0PufCF/
- D4N4Usc7b9d6fVcKWGefaXL4qkDj64Ej5mNZtJ4E/LvNqyCKvY3CTdXaRnWa/UhoVD718m
- 02LT4iAJG3cxpT6fSsFtwnrQltL5ahPN2IRtmD+lbt+i5WTsMu9ZFoBdKzlRpl7pkf8R4L
- FXYaxCTcO+hf+T6fsGQG80/W6zwFD7RK0glgp3tTDhkGgTrmz1qBloonjYy/lg==
-Cc: <dm-devel@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
-	<magiclinan@didiglobal.com>, <xiao@kernel.org>, <neil@brown.name>, 
-	<agk@redhat.com>, <snitzer@kernel.org>, <mpatocka@redhat.com>, 
-	<bmarzins@redhat.com>, 
-	<syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com>
-Subject: Re: [PATCH v2 2/2] md/raid10: Preserve recovery flags on reshape abort
-Message-Id: <d490c53f-01f2-44e3-af60-066b076a9028@fygo.io>
-To: <nenkov2004@gmail.com>, <linux-raid@vger.kernel.org>, <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-From: "yu kuai" <yukuai@fygo.io>
-X-Lms-Return-Path: <lba+26b0bd616+bf38d1+vger.kernel.org+yukuai@fygo.io>
-Content-Type: text/plain; charset=UTF-8
-In-Reply-To: <20261120111757.4705-3-nenkov2004@gmail.com>
-X-Original-From: yu kuai <yukuai@fygo.io>
-User-Agent: Mozilla Thunderbird
-Content-Transfer-Encoding: quoted-printable
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 07:36:53 +0000
-Reply-To: yukuai@fygo.io
-Date: Sun, 29 Nov 2026 15:36:49 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rmzph2ly
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D3D1F00923;
+	Sun, 29 Nov 2026 07:37:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937829;
+	bh=B8e5HKLQPjiewefcw3UmEbt8O+zGd5jVIMRqzWZmXx4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Rmzph2lymdFxJAowzuZuSqqNdPD8CMxcD4EBRb2TRn2N1CzMMhP/pM3M6u7jN+Zkv
+	 81cSEwpQZY1fbQNC7xn+PEZIsTXjXjwFrg/D1DRWEtttdCnd4MmcSVWa36I4GNrK42
+	 0iBjX7km5NxCu4/gRqS28/S36dKUsZHW+/ZYrEumHWeHQSuKvz0E8aAXGYL8ZRaSaD
+	 tHq0qCOntbOCpGvGo5FzOJ+2P6PMW6SiFJO88wHPdmgkpq7ar1ipFNEaNw5k1rMlcq
+	 Mdoqyq99JbLZvxD44GeePkJ+AJuCQu3sWphcB/buTX4JFdQGmRQ3J3QiaFqllasMlS
+	 v/2SocNvaWRyQ==
+Date: Sat, 28 Nov 2026 21:37:08 -1000
+Message-ID: <38c909525dee2f92cd70b57574a6d0e2@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] cgroup: fix the css parameter names in the descendant iterator docs
+In-Reply-To: <20261129014132.57404-1-ndokutovich@gmail.com>
+References: <20261129014132.57404-1-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,30 +56,13 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com> <20261120111757.4705-3-nenkov2004@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-=E5=9C=A8 2026/11/20 19:17, nenkov2004@gmail.com =E5=86=99=E9=81=93:
+Applied to cgroup/for-7.5.
 
-> raid10_start_reshape() can fail before it updates the recovery flags.
-> Its abort path clears the entire recovery word, including the
-> MD_RECOVERY_FROZEN bit that dm-raid requires until raid_resume().
->
-> Keep the recovery word intact when rolling back reshape setup. The
-> preceding dm-raid change clears MD_RECOVERY_WAIT on failure in the
-> caller that set it.
->
-> Fixes: bb63a7019df9 ("md/raid10: resize bitmap when required during resha=
-pe.")
-> Reported-by:syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com
-> Closes:https://syzkaller.appspot.com/bug?extid=3D8b22a0459202f76b4096
-> Signed-off-by: Hristos Nenkov<nenkov2004@gmail.com>
-> ---
->   drivers/md/raid10.c | 1 -
->   1 file changed, 1 deletion(-)
+Thanks.
 
-Applied patch 2.
-
---=20
-Thanks,
-Kuai
+--
+tejun
