@@ -1,102 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979435;
-	b=KabEmXi2DZHpSwvzO/Q9X5nx7U3ktCbWDDskXEFlPjzCWPS7PIx64xQ6cDYtkg9rRhak
-	 PT5tSEtQ6EHdNBNzr0dPvMCmVWET97a7WcM96G1kC6zLiYjlL6Pxm53LyphWW8pm0h9BZ
-	 Gspi4wTzYCHDGtuA3K53j6ocWih3JAEMqcC7Rze3+meAJjCeut8c3wWXLwyOl8t3GC66k
-	 S8OFP94+4579gpMnUAylMfl9vkxciiw5/ADhz0zvK478j50zoglp7r0zM+7p/K+DEJZ/W
-	 5YXaGGl1gTUIkD0OT0FqG6KPBG8b+mHvlhh4HVqMUpwp/xi5F0cP0KS6f/iYDl57Gsw==
+	t=1795979656;
+	b=0CgL8UhZCsvUz+Fh0h6xnHGnzRaMjAe9EAJgRi/AipJ5/wxvjS5Y833j6ubVnyF3kZ1k
+	 dBRz6Nf4Mg1/eKPOsoc8IiR2t2tRQ4gx55ymrNM9Tll4HJIZ3fiLdH7VJwbnsPDRjkpYQ
+	 e7qzeL7RCevAK/kk5xF4CTXuc7/M8myo5qnbjfWUh1j+Wt1O5hHAfqoxA4QBVPNoFxv0e
+	 IPL+t3IIlAUzw4FZ15aB7hN4PGUk7poomyid8GRm4myKFnL+t7OXFVfcLsA+Jzp2Cmou0
+	 WDVG/M5VL0/FrFRk/1qNfq3Q3ERR6RN4DnV0aXS9JbhTuEN3JO48Vk45kPMX52OC6rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=12HSyjQ8kNgnDOmnzWuJEapznmWz9W4u27+aWOGucIs=;
-	b=pZMSHGnl3P/UnhuefkFIKHyu0kPfeBAYv6+K9TWCD0c2JzdDWU+FZH3OPIZhxyLbw610
-	 CZ29B4PsSjSeRmzfJakCA3uurf33rFn6AKbpfICY0G0BZq1KU+D4hEFRRK8iHeMQ3HliG
-	 Au7h4e9VoMhcbnAKv7kZkRjv/pB2GMsjGUJBlhSFMgaCI+wpR3IyTZfGlNKX/STd9pFcb
-	 HxhR5B8vsoHwrLvykZZM2MQdF3+p2VWBRDGOuuchq+qRlC/GJElpj7BBnvmcnvt1TF6ea
-	 sCv6vbvbQvxMQaEUQFjBD8zr5/W6EiGcsXdASTgqQBhtgFV/dWVDqj4yTvMbIwWdCVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979656;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
+	b=ESy0HqAbvGeI/RTHskvgKg1xfHU5UXlC9+DnUfrl9brWOEdxgC7cFFSj0ni/wueoKMTg
+	 bCQNJQdIEP8rLlRjFDk/M0rHd/VUM2ah40ua59NwYjuoxTIHarFPpRgrYdziTvLwKuXzh
+	 My1aXQTVsKgolqwUhjsM9dKPv3dpxuZqS3fay1szVHJh6BSbYJQr1iLFmzsKcVySCr28p
+	 Ig9dHqjuv+EpS8rn0fZaA1QJcL/wiaW6xepaZRrFfc24yE/zwdYe8vPLA6+aLbycAfbO1
+	 ts1ZYFYVttkxGvjnSi/4+bqoWl3LAWKCQrsA+RiXaUPXLNXjHtz0T9ZVr4Rku8zctpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkvdOLC;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2706B606A339
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:10:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2706B606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BB606A31C;
+	Sun, 29 Nov 2026 19:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkvdOLC
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9496473b511so1163748185a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:10:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795979434; x=1796584234; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=12HSyjQ8kNgnDOmnzWuJEapznmWz9W4u27+aWOGucIs=;
-        b=qlkvdOLC1PWuJ6KHZigVPF0mtMMzHwAAhqG89+jg/RRZtkKbZ6x9PDk2+UwWmvRElK
-         CaziS740iNL8D4IlaHZJ0EsqQGbJG7QHdNf6XVJRmC9yDORnyrFCSxGFNxaCsdfKafWi
-         LBygCbJpMbtNXM7TIYvu3OYilK2nRqieUdjXi2fbDfUC6O6IHNV1C5/O8ZvJ/8fht/n8
-         HdDSCiKmdXB8X6rzhzZjCm6DJuPL2AGGltvJZCyeiFc3Sbjpg2xSlYTeNX+fm/0goOqJ
-         UCyytGTkY369qplRFsQk9Dwj6yEd9dYJkgVloiMGOmW+oVdBIVlnvQjj09JzuMwZ0zBo
-         kmyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795979434; x=1796584234;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=12HSyjQ8kNgnDOmnzWuJEapznmWz9W4u27+aWOGucIs=;
-        b=hAgJLoHPhDT2T98xVMMyFXH4QR/itEXEpseyn14mg/q2SYnLm2nJTH2JPuIaN20Mku
-         p+oqKCmKlbO6kXN0jwzjHMN7X/2r7hJwk3cJg3rDGWRT6EPf7kF4iUGek9vGyzTfkFAH
-         XD53dBMCKiz2TAhY+3W2rOmgHSF0M1f6KwXmEFQmdARt52iUcsh8xDq6xZLjDvp0K73Y
-         Dba+cuKh46cnJGoFXHpHhdCheURfg8heIO916WFb7WuwCHxNfgbKlWb9J490Fw4cgi+O
-         Up47gtvTfFONqMsdFwKfrhRS87EbuCqSYNMt41VArrxpBcE0wFNNpbUkUfQ6Xwcy8IGO
-         XBMA==
-X-Forwarded-Encrypted: i=1; AL+hErGeKWiCbv9Zv35xdx8aKmvPUwudmRViOZCo76wUQh8/wFOKV9Dw3XAw/0ZDcmk6Et2hYwhkDobS0d8ym7w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+U3cQnUuRMWdiWPR1hqkQmSOWcjs9flAmNaG7qfMmYQxBqmbGD
-	s2JGSld1v+85MiiFwey65pX6eFKJ/zRqsvsgmzwcsztuZhqg+wDA7p07V2yaMA7dN6U=
-X-Gm-Gg: AZFdTZdoQAsRQwoTzGjEm+i9R9HEW2sFpR24a1hkg9x1wWr6yf18zPrzV9g7FDVxaVn
-	AAC1cLWFWWq/mD7+iDD4+Jw41E+gklt0FC1fKjadWwnkpHjLDzKtXrk0aYXAxK1uu2g3VJ617QI
-	Gx3zecnQ5G4x66X5n39SiWBTnLnKoenvq4cmPKHI7uuuIDKFMUBjFLOBdwQVLSzx6d9DBH/wqzQ
-	eMTSQ65GIo+DzSQ0Tivx6S8KhNtGfqJhtQTrJDJbJDWc3GfrPIh5XgTV/83eXjKYxOqphnl3h7E
-	9SIgiLqs5w5McFbjSKnyXoVMZAIMVkHAXyafNIM0UDEgbMzWCNxu8FF6MYmJ7PK6QRpHGe14CmZ
-	/5X819MCq1K/ckvU/P8H3UnGRlYkU5E+8+zSqMVqL5aFDhiF2STIbgaABh9AzGKHPn6CsdYC/u7
-	bTc8DDBo9YHZwTT4k0lkW8uqHFOKz96NlzH7jKSKOAVApSVYw5aAESwgfw3Nodt4CioN6SUtYAd
-	Wpae7xEol2+VUvTQuMPpHnw3u5Bup3db6fnhq7EJwUWOqoDYR28AVpTeBpJYUBHzHHIRhXzlWRT
-	hF8Rv9LMbZ8wc39eEKjbLzz+az6OrQZgO5DPQ/lLUpoOtzTz5rYv2dcnuhNJmHhOy27w/8Ayhu1
-	wIE45pYt8uhFABSL+eLb7xQ==
-X-Received: by 2002:a05:620a:1727:b0:949:8109:67e7 with SMTP id af79cd13be357-949b3815a51mr5705896285a.36.1795979433953;
-        Sun, 29 Nov 2026 11:10:33 -0800 (PST)
-Received: from runnervm3lb7s.1twmjawpi4yejnswvcxnlxfa3a.cx.internal.cloudapp.net ([68.154.54.97])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3c2abesm2349638685a.26.2026.11.29.11.10.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:10:33 -0800 (PST)
-From: TAKANO Mitsuhiro <takano32@gmail.com>
-To: Vaibhav Agarwal <vaibhav.sr@gmail.com>,
- Mark Greer <mgreer@animalcreek.com>, Johan Hovold <johan@kernel.org>,
- Alex Elder <elder@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
- linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
-Subject: Re: [PATCH] staging: greybus: audio: bound sscanf() string widths to
- NAME_SIZE
-Date: Sun, 29 Nov 2026 19:10:33 +0000
-Message-Id: <179597943322.2192.3402077950481261767@gmail.com>
-In-Reply-To:
- <20261128-b4-greybus-audio-sscanf-bounds-v1-1-0477ec86d253@gmail.com>
-References:
- <20261128-b4-greybus-audio-sscanf-bounds-v1-1-0477ec86d253@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D021F00896;
+	Sun, 29 Nov 2026 19:14:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795979656;
+	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ZZ+JQmoaNmJtQ4nJh9xoXSSv7JoBa2X9jsYO7MGmb9HnzPDvqlN4QjfvrX2srT8M4
+	 rR3Ok0rmsy8yw8yTmskeLVTPXgN82BY8/oOPcSsPx8QsgCikSD8WctGlG3AiG5eSRP
+	 6UbE4POZsGJh2iC0WfRDt2miGUDFU6snD7i5I+GxLly6jQlmuuRU+QjjhdRVHOqeMG
+	 a7klrFC9dCoNe7sPjbCJfFd37bsTQ6E9tfcgfu2PRZsRt5Mda0ogFlSGUMm0Hp3CYu
+	 9euVK+DwFIOo0lsD1VgnPpYlj2b4LRdvhzZY8TBT1pGGCbl+WNJYbP3gPOuZwrcRJh
+	 VtOOH1M9O7vnQ==
+Date: Sun, 29 Nov 2026 19:14:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Amit
+ Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
+ <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
+ <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
+ <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
+ <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
+ QCOM PMIC5 Gen4 ADC
+Message-ID: <20261129191407.0597e44e@jic23-hlaptop>
+In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
+	<20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
+	<awAdgHggEZtBnyYK@ashevche-desk.local>
+	<df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,11 +75,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi all,
+On Sun, 29 Nov 2026 19:42:14 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-Sorry for the noise (and for the earlier HTML reply that bounced from the
-lists). I missed Greg's policy on AI-assisted patches in drivers/staging/
-without hardware testing, so I am withdrawing this patch.
+> Hi Andy,
+> 
+> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
+> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:  
+> >> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
+> >> for improved performance, mostly at the hardware level.
+> >>
+> >> One significant software change is that ratiometric conversion resolution
+> >> has been increased from 14 bits to 16 bits, so the maximum value of
+> >> these measurements needs to be updated for Gen4. Add a new scaling
+> >> function for thermistor channels which use this type of conversion.
+> >>
+> >> It is possible that the master PMIC has ADC of one generation and it needs
+> >> to communicate with another PMIC with ADC of a different generation. For
+> >> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
+> >> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
+> >> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
+> >> ensure that their conversions are handled correctly.
+> >>
+> >> In the latest PMIC arbiter version (v8), there can be up to 4 buses
+> >> under the PMIC arbiter and 32 PMICs under each bus. In order to
+> >> support communication between ADC on the master PMIC and ADCs on any
+> >> of the other PMICs, a field of width 2 bits is added for bus index
+> >> and the bits for SID are extended from 4 to 5 bits, in the SID
+> >> register. Add support for this.  
+> > 
+> > ...
+> >   
+> >> -	/* Write SID */
+> >> -	buf[0] = FIELD_PREP(ADC5_GEN3_SID_MASK, prop->sid);
+> >> +	/* Write SID and bus_id*/  
+> > 
+> > Missed space.
+> >   
+> >> +	buf[0] = FIELD_PREP(ADC5_GEN4_BUS_INDEX_MASK, prop->bus_index) |
+> >> +		 FIELD_PREP(ADC5_GEN4_SID_MASK, prop->sid);  
+> > 
+> > ...
+> >   
+> >> -static const struct adc5_data adc5_gen3_data_pmic = {
+> >> -	.full_scale_code_volt = 0x70e4,
+> >> -	.adc_chans = adc5_gen3_chans_pmic,
+> >> -	.info = &adc5_gen3_info,
+> >> -	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> >> -			   { 85, 340, 1360 },
+> >> -	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
+> >> -			   { 15, 100, 200, 300,
+> >> -			     400, 500, 600, 700,
+> >> -			     1000, 2000, 4000, 8000,
+> >> -			     16000, 32000, 64000, 128000 },
+> >> -};  
+> > 
+> > Seems like this is existing piece and you moved it up. Please, split that part
+> > to a separate prerequisite patch.  
+> 
+> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
+> which came before this point, but that was not really needed, as I could use a
+> forward declaration instead. I'll move it back here and keep a forward declaration
+> for it in the next patch version.
 
-Mitsuhiro
+Moving it is better, but simple code moves can be separate patches so that
+reviewers can immediately see that you are just moving code. Otherwise
+they are looking closely to spot what changed!
+
+
+> 
+
