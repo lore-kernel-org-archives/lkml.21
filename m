@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795922086;
-	b=ywNt4sN6S4ehq0cooIPjcqs0ir4A+qckVLCKNBzpP+p22wk9H+SAu7c6RILX5ZZyGyER
-	 red6/tb8IC9rvSHqWONhnBuZVTddem9REtclSajekfH8EEer3goCPJ87ohUGbHe4pVxaR
-	 PiRofkSB1CJtbGJetxI+8oqZLOnzDF1tzFxXfZyfnp2jUp51eu14gwyUoGywc1gptBo+f
-	 HvlGtCZ+TCFAwt/wM4DOr/v1Jaf6F42hJ07gEKJtoqe9E6CNLfYI9f9RXgEbwOYSL33GZ
-	 uLy6yAQxKbSH5NJSeBvy62AQ05/nsvchKLftYRBvJSsDHyYxmvZsXp+6Q3EMRjRdIXg==
+	t=1795922088;
+	b=iDKLi1QCDjmz2ohCr61SdgLehdHo6IhPhh5liTMUSSNCRvmi146rPG3WzhV14DXRi+6U
+	 zrc7AVTdm/kM3NjYTC0baqoT7dPizeyo8m3z0pK6wmnxoUqyIOdIVDVGI7gsgtNExqCQy
+	 fw1F8h3+agQIzqs/YzKnHzgM+dlkGc9DZqbGPZIFtZ09YUzmRZFK803lh++QsDKU2Y5cH
+	 GnZ1eKz47eqQKMJkdaHCW4jX0z9o6/TpqyeM83ihDwwjFNAOVoAU/D5au5MyASGG26ujG
+	 vMKoTuQrKz7wpSH5wGLSWoZ6yLk6L3IPo2nx3QicueTTRjAk6FkIGSKQ7y4WzGnxT6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922088;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pWlPTYBuhSoHgfN2IMpJc3dV7mlLsRTV6K0PAnKjPPA=;
-	b=1nvVEJK7jg78Nl68PSOYyoxdpMtEhkhBF1+lxUcSJNG128m2Rx5yG+5XisRMqlLexF8e
-	 v1dd9kg2xs5p4QPjRaENPsWEUT4khGNH2Xl0yZVFaHO/TKMjKiwcN3Xs1wKdX5NWtP6Zz
-	 As+DKfMDcQSU3FBbWhCpNhtSW577zXRb3nvDpF1y5XvI6RlYNLvHGlU2wbfQIAWRLm2xr
-	 AxYFf9WcQnYhc4iF86JHxz01AjvstSVHWKNct4tH72FR0napp+F8m6W0L69gGG1Spq2fA
-	 3RC3EsJjKPKzthsPhwh2xmkNyn2JxN2qRhk7OWxMQZmmBzKhGi152d0P6dMWT8BZECA==
+	bh=XOGvYCeAY5h45oQbPN7+O5UbrGIPcNgHYbT16X0FJJI=;
+	b=j2/4kwiX85EoOc9rIqKGvsPuzeAzT4ZFMlBdZPeGpopRSxWUGR0XvgtYvawttoVWpSWO
+	 ZAkc7//E52FKVGqwUbq+VBV/KLtovAwQ//zRSThyPGXYAnsWts4sYPxEOyCuIGp3O6q13
+	 97Pd9/Xr+KLLCWpCVtdEhksVB5mhByvIBKkkg1Cavtfk8Eo4KjxuwyLvVf4kNWxz/Ldfk
+	 ZXlH/nDo+HgHyEytN9HZL9QfgFQ41hxL3g5aE2wc8qmHReK1gX+PwO4Rcu06EfWLVuAsg
+	 n2GljQC/KnwAHDHctcMrY29PojLxg6WUZlVPUNVPecuxopV4HgdIjwn/DB2Vpvzo9/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fTWOk/rU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2O3a7fj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EA7606A31C;
-	Sun, 29 Nov 2026 03:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1940E606A32F;
+	Sun, 29 Nov 2026 03:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fTWOk/rU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 785131F000C1;
-	Sun, 29 Nov 2026 03:14:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B2O3a7fj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0381D1F000C1;
+	Sun, 29 Nov 2026 03:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795922086;
-	bh=pWlPTYBuhSoHgfN2IMpJc3dV7mlLsRTV6K0PAnKjPPA=;
+	s=k20260515; t=1795922087;
+	bh=XOGvYCeAY5h45oQbPN7+O5UbrGIPcNgHYbT16X0FJJI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fTWOk/rU9rJ+GH04WtiuXrqmNpcarA29dsVvDUyhAzlKRSN1sAbPNCoB/wZJeIVvL
-	 nKDL2QnQ6aA2ZShfJpi6WDuHua7bGH7ZY3njqQ9CBNhR1p3pMPnvgvEd9uNY30esW4
-	 szeqAy3YzkEjOwwQQ9rCYogfcz9PWwRdcd59QfvgkykKpdXXGy1G3cAbP/2nOqrjyn
-	 EvitxhFRQwNwmeqJXxH5dDfrS357BiKynkyaOFwVemWsAQuQRcyRFWuAhZ7hayGozm
-	 HC+bY8tGLRNcCaRlEE5x9HuHvrOr+HrCvXvzrUC6CwZerKQbBhp51vnPTNY0/L3B7M
-	 SSFVqDAC5j8gQ==
+	b=B2O3a7fjnDSZi4zMUQlLr+Mx1icRZ6OikRDx77Xhy6qa9+pegAMjNtA267lS+/xUg
+	 0G7kXK+2X8GIq321nI/t0BoVoXxfojnZ+QAJd6Hak9KjPYP1dXZjksLATegKmV8H9u
+	 PU6ndhySxJkSTcy3rFWv7NHAGoseDW51v4kZPFF38OUjJMtD4o3ckA1C51Og9mzaOb
+	 W8mYO+FpNfMQgVVG+7ElYd67RhBpiImKbt6bT10L7yPXEf5Cs9wDP6ddGazXTTtHav
+	 6rqFbBcqxl6YV3+SXilIWNUyul1ngakJHg82uryIEPXEad+PTeQz4U2g7a+NIKvWP3
+	 Qp/QRqOYxXMqg==
 Subject:
- Re: [PATCH net] r8169: recheck the TX descriptor after a vector-map interrupt
+ Re: [PATCH net-next v4] mctp i2c: add sysfs control for mux child netdevs
 From: netdev-bot+sashiko@kernel.org
-To: montrealtango@gmail.com
-Cc: netdev@vger.kernel.org, hkallweit1@gmail.com, javen_xu@realsil.com.cn,
- nic_swsd@realtek.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 03:14:45 +0000
-Message-ID: <179592208502.3146.8715233436463560934@kernel.org>
-In-Reply-To: <20261125022643.1169045-1-montrealtango@gmail.com>
-References: <20261125022643.1169045-1-montrealtango@gmail.com>
+To: kenny_hsieh@jabil.com
+Cc: netdev@vger.kernel.org, jk@codeconstruct.com.au, matt@codeconstruct.com.au,
+ andi.shyti@kernel.org, peda@lysator.liu.se, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 03:14:46 +0000
+Message-ID: <179592208656.3146.6280669830648235309@kernel.org>
+In-Reply-To: <20261125025411.986998-1-kenny_hsieh@jabil.com>
+References: <20261125025411.986998-1-kenny_hsieh@jabil.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Critical: 0 · High: 0 (1) · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,159 +76,245 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch may leave the same race open on the RX side.
-- [Low] The flush read added to rtl_tx() is `RTL_R8(tp,
-  IMR_CLEAR_VEC_MAP_REG)`, an 8-bit read of register 0x0d00.
+- [Medium] This net-next feature patch also fixes two races in existing
+  code, but it has no Fixes: tag and is not sent to net.
+- [Medium] A sysfs add can attach a netdev to an I2C adapter whose
+  device_add() later fails.
+- [Low] The new sysfs ABI does not document which network namespace the
+  netdev lands in.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it sits in the
-  loop the patch modifies.
+- [High] This problem wasn't introduced by this patch, but the new sysfs
+  path makes it easier to hit.
 
 --
 
-r8169: recheck the TX descriptor after a vector-map interrupt
+mctp i2c: add sysfs control for mux child netdevs
 
-In vector-map interrupt mode (irq_nvecs > 1), this patch makes rtl_tx()
-check the first pending TX descriptor a second time if it still looks
-owned by the chip. Before the second check it reads IMR_CLEAR_VEC_MAP_REG
-to make the descriptor write-back visible. The goal is to stop completed
-packets from staying unreaped until the TX watchdog resets the chip.
+This patch adds two write-only attributes, add_mctp_controller and
+remove_mctp_controller, to the mctp-i2c controller device. They let
+userspace create or remove MCTP netdevs for busses in the controller's mux
+tree that have no devicetree node. It also makes mctp_i2c_add_netdev() skip
+adapters that already have a netdev, and handles BUS_NOTIFY_REMOVED_DEVICE
+in the bus notifier.
 
-> diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
-> index f151ab6813932..76b96f31017dd 100644
-> --- a/drivers/net/ethernet/realtek/r8169_main.c
-> +++ b/drivers/net/ethernet/realtek/r8169_main.c
-> @@ -5228,6 +5228,7 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
->  		   int budget)
->  {
->  	unsigned int dirty_tx, bytes_compl = 0, pkts_compl = 0;
-> +	bool recheck = tp->irq_nvecs > 1;
->  	struct sk_buff *skb;
->  
->  	dirty_tx = tp->dirty_tx;
-> @@ -5237,8 +5238,17 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
->  		u32 status;
->  
->  		status = le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
+> diff --git a/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
+> new file mode 100644
+> index 0000000000000..4efbc888c7bb8
+> --- /dev/null
+> +++ b/Documentation/ABI/testing/sysfs-bus-i2c-devices-mctp
+> @@ -0,0 +1,27 @@
 
-[Severity: High]
-This isn't a bug introduced by this patch, but is a read barrier missing
-between the cur_tx load and the opts1 load in rtl_tx()?
+[ ... ]
 
-The producer side in rtl8169_start_xmit() does:
-
-	txd_first->opts1 |= cpu_to_le32(DescOwn | FirstFrag);
-
-	/* rtl_tx needs to see descriptor changes before updated tp->cur_tx */
-	smp_wmb();
-
-	WRITE_ONCE(tp->cur_tx, tp->cur_tx + frags + 1);
-
-The consumer side in rtl_tx() does:
-
-	while (READ_ONCE(tp->cur_tx) != dirty_tx) {
-		unsigned int entry = dirty_tx % NUM_TX_DESC;
-		...
-		status = le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
-
-Nothing on the reader side, such as smp_rmb() or smp_load_acquire(),
-pairs with that smp_wmb(). The opts1 address depends only on the local
-dirty_tx. The control dependency through the while condition does not
-order a later load on arm64 or POWER.
-
-On a weakly ordered CPU, can TX NAPI see the new cur_tx but still read
-the zeroed opts1 that rtl8169_unmap_tx_skb() left on the previous pass?
-DescOwn would then look clear, and rtl_tx() would treat a descriptor that
-was just queued as completed. It would unmap the buffer and memset the
-descriptor and the tx_skb slot. It would then call napi_consume_skb() on
-an skb the NIC may still fetch, or leak the skb if the tx_skb load was
-also stale. Finally it would advance dirty_tx past an entry that is still
-in flight.
-
-The new continue path reads both values again after the register read,
-but they are still unordered relative to each other. Would an smp_rmb()
-before the opts1 load, or smp_load_acquire(&tp->cur_tx), close this?
-
-> -		if (status & DescOwn)
-> -			break;
-> +		if (status & DescOwn) {
-> +			/* The vector-map TX interrupt can arrive before the
-> +			 * descriptor write-back is visible. A register read
-> +			 * makes it visible; look once more.
-> +			 */
-> +			if (!recheck)
-> +				break;
-> +			recheck = false;
-> +			RTL_R8(tp, IMR_CLEAR_VEC_MAP_REG);
+> +Description:
+> +		Write-only, on each bound mctp-i2c-controller device.
+> +
+> +		Writing an I2C bus name such as "i2c-30" to add_mctp_controller
+> +		creates an MCTP network device for that bus, and writing it to
+> +		remove_mctp_controller removes it. The bus must be the
+> +		controller's root bus or a mux child below it. Adding a bus
+> +		that already has a network device fails with EEXIST, and
+> +		removing one that has none fails with ENODEV.
 
 [Severity: Low]
-Why read IMR_CLEAR_VEC_MAP_REG for the flush? Everywhere else in the
-driver this register is only written, as a 32-bit write-1-to-clear mask
-register:
+Which network namespace does the new netdev end up in? The add path runs
+mctp_i2c_controller_write()->mctp_i2c_add_netdev(), which does:
 
-rtl_irq_disable():
-	RTL_W32(tp, IMR_CLEAR_VEC_MAP_REG, 0xffffffff);
+	dev_net_set(ndev, current->nsproxy->net_ns);
 
-rtl8169_disable_hw_interrupt_msix():
-	RTL_W32(tp, IMR_CLEAR_VEC_MAP_REG, BIT(message_id));
+So the netdev for the physical bus is created in the writer's netns. That
+happens, for example, under ip netns exec or inside a privileged container.
 
-This is the only read of it, at any width.
+The capable(CAP_NET_ADMIN) check only tests the initial user namespace.
+remove_mctp_controller looks the netdev up in mcli->devs and never compares
+namespaces. A writer in any netns can therefore remove a netdev that lives
+in another one, including devicetree-created netdevs in init_net.
 
-The driver already has a helper for this purpose:
+Could the ABI description and the commit message say this? Right now only
+the v3 changelog below the --- line says "The netdev goes in the writer's
+netns now", and that text won't reach git history.
 
-static void rtl_pci_commit(struct rtl8169_private *tp)
-{
-	/* Read an arbitrary register to commit a preceding PCI write */
-	RTL_R8(tp, ChipCmd);
-}
+[ ... ]
 
-The commit message compares this with the legacy IntrStatus read. In
-vector-map mode the counterpart of that read would be ISR_VEC_MAP_REG,
-not IMR_CLEAR_VEC_MAP_REG.
+> diff --git a/drivers/net/mctp/mctp-i2c.c b/drivers/net/mctp/mctp-i2c.c
+> index b02476d338bbf..ecc3036d54a35 100644
+> --- a/drivers/net/mctp/mctp-i2c.c
+> +++ b/drivers/net/mctp/mctp-i2c.c
 
-Is a byte read of this mask-clear register known to have no side effects
-on every chip that uses vector-map mode? If Realtek did not specify this
-register, could the patch use rtl_pci_commit() instead, or document why
-this register was chosen?
+[ ... ]
 
-> +			continue;
-> +		}
+> @@ -876,6 +894,9 @@ static int mctp_i2c_add_netdev(struct mctp_i2c_client *mcli,
+>  	}
+>  
+>  	WARN_ON(!mutex_is_locked(&driver_clients_lock));
+> +	if (mctp_i2c_find_dev(mcli, adap))
+> +		return 0;
+> +
 
 [Severity: Medium]
-Is the RX side open to the same race? The commit message blames the
-vector-map interrupt model and says the legacy handler is safe because it
-reads IntrStatus before polling.
+Does this early return also fix an existing race that has nothing to do
+with the new sysfs attributes?
 
-The RX vectors use the same hard IRQ handler as TX. That handler only
-does MMIO writes before it schedules NAPI:
+mctp_i2c_probe() walks the bus under driver_clients_lock:
 
-rtl8169_interrupt_msix() {
-	...
-	rtl8169_disable_hw_interrupt_msix(tp, message_id);
-	rtl8169_clear_hw_isr(tp, message_id);
+	i2c_for_each_dev(mcli, mctp_i2c_client_try_attach);
 
-	napi_schedule(napi);
-	...
+device_add() puts the adapter on the bus klist in bus_add_device() before
+it sends BUS_NOTIFY_ADD_DEVICE. So the probe walk can add a netdev first,
+and then mctp_i2c_notify_add() calls mctp_i2c_add_netdev() again for the
+same adapter.
+
+Before this patch, the second netdev failed registration with -EEXIST and
+the driver logged errors. If the probe and the adapter registration ran in
+different network namespaces, a second netdev was registered for the same
+adapter.
+
+The new BUS_NOTIFY_REMOVED_DEVICE case in mctp_i2c_notifier_call() looks
+similar:
+
+	case BUS_NOTIFY_DEL_DEVICE:
+	/* A sysfs write can add a netdev after DEL_DEVICE */
+	case BUS_NOTIFY_REMOVED_DEVICE:
+
+device_del() sends BUS_NOTIFY_DEL_DEVICE but leaves the adapter on the bus
+klist until bus_remove_device(). i2c_del_adapter() also doesn't hold
+core_lock across device_unregister().
+
+A controller probe walk in that window can reach
+mctp_i2c_client_try_attach()->mctp_i2c_add_netdev() for the adapter being
+deleted, and takes a reference on adap->dev. Before this patch nothing
+removed that netdev, and i2c_del_adapter() then waited on adap->dev_released
+forever.
+
+The code comment and the commit message credit only the sysfs write for the
+REMOVED_DEVICE case. The probe walk duplicate is described as part of the
+feature rather than as a fix.
+
+Would it make sense to split these two fixes out and send them to net with
+Fixes: tags, so that stable kernels get them as well?
+
+[ ... ]
+
+> @@ -1077,6 +1089,79 @@ static void mctp_i2c_remove(struct i2c_client *client)
+>  	mutex_unlock(&driver_clients_lock);
+>  }
+>  
+> +/* Returns the named adapter in mcli's mux tree, with a reference held */
+> +static struct i2c_adapter *mctp_i2c_find_named(struct mctp_i2c_client *mcli,
+> +					       const char *name)
+> +{
+> +	struct i2c_adapter *adap = NULL, *root = NULL;
+> +	struct device *dev;
+> +
+> +	dev = bus_find_device_by_name(&i2c_bus_type, NULL, name);
+
+[Severity: Medium]
+Can this find an adapter whose device_add() hasn't finished yet and later
+fails?
+
+i2c_register_adapter()->device_add() puts the adapter on the bus klist in
+bus_add_device() and only then calls dpm_sysfs_add(). A write to
+add_mctp_controller can land in that window and find the adapter here.
+
+mctp_i2c_get_adapter() only checks dev->type, so mctp_i2c_add_netdev() goes
+on to register a netdev. The midev holds a reference on adap->dev from
+mctp_i2c_midev_init(), and the netdev has adap->dev as its parent through
+SET_NETDEV_DEV().
+
+If dpm_sysfs_add() then fails, device_add() unwinds without sending any bus
+notification:
+
+drivers/base/core.c:device_add() {
+    ...
+ DPMError:
+	device_set_driver(dev, NULL);
+	bus_remove_device(dev);
+    ...
 }
 
-In rtl8169_poll_msix_rx()->rtl_rx(), the loop still stops at the first
-owned descriptor and never checks it again:
+BUS_NOTIFY_REMOVED_DEVICE is only sent from device_del(), so
+mctp_i2c_notifier_call() never calls mctp_i2c_notify_del() for this
+adapter. i2c_register_adapter() then blocks in its error path, because the
+netdev still holds its references:
 
-	status = le32_to_cpu(rtl8169_rx_desc_opts1(tp, desc));
-	if (status & DescOwn)
-		break;
+drivers/i2c/i2c-core-base.c:i2c_register_adapter() {
+    ...
+	init_completion(&adap->dev_released);
+	put_device(&adap->dev);
+	wait_for_completion(&adap->dev_released);
+    ...
+}
 
-rtl8169_poll_msix_rx() then completes NAPI and re-enables the vector:
+A write to remove_mctp_controller can't recover from this. The adapter is
+no longer on the klist, so mctp_i2c_find_named() returns -ENODEV. Only
+unbinding the controller frees the netdev.
 
-	if (work_done < budget && napi_complete_done(napi, work_done))
-		rtl8169_enable_hw_interrupt_msix(tp, message_id);
+The existing probe walk has the same window, but this sysfs path adds a
+trigger that userspace controls.
 
-If RX write-back can lag the MSI-X message the same way, the received
-frame would stay in the ring until another frame raises a new RX
-interrupt. Was RX checked for this? If RX is safe, could the commit
-message say why?
+[ ... ]
+
+> +static ssize_t mctp_i2c_controller_write(struct device *dev, const char *buf,
+> +					 size_t count, bool add)
+> +{
+> +	struct mctp_i2c_client *mcli = i2c_get_clientdata(to_i2c_client(dev));
+> +	struct i2c_adapter *adap;
+> +	int rc = 0;
+> +
+> +	if (!capable(CAP_NET_ADMIN))
+> +		return -EPERM;
+> +
+> +	mutex_lock(&driver_clients_lock);
+> +	adap = mctp_i2c_find_named(mcli, buf);
+> +	if (IS_ERR(adap)) {
+> +		rc = PTR_ERR(adap);
+> +		goto out;
+> +	}
+> +
+> +	if (add && mctp_i2c_find_dev(mcli, adap))
+> +		rc = -EEXIST;
+> +	else if (add)
+> +		rc = mctp_i2c_add_netdev(mcli, adap);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but this path lets userspace
+call mctp_i2c_add_netdev() as often as it likes. That makes an existing
+double free in its error path easier to hit.
+
+Suppose mctp_register_netdev() fails after register_netdevice() has passed
+the name check. register_netdevice() then calls ndo_uninit, which for this
+driver is mctp_i2c_ndo_uninit()->mctp_i2c_midev_free(midev).
+
+That covers failures in netdev_check_ops, netdev_do_alloc_pcpu_stats,
+dev_index_reserve, NETDEV_POST_INIT and netdev_register_kobject. It also
+covers a NETDEV_REGISTER notifier veto, such as
+mctp_dev_notify()->mctp_register() returning -ENOMEM, which goes through
+unregister_netdevice_queue(). A name collision doesn't trigger it, since
+dev_get_valid_name() fails before ndo_init.
+
+mctp_i2c_add_netdev() then frees midev a second time:
+
+drivers/net/mctp/mctp-i2c.c:mctp_i2c_add_netdev() {
+    ...
+err:
+	if (midev)
+		mctp_i2c_midev_free(midev);
+	if (ndev)
+		free_netdev(ndev);
+	return rc;
+}
+
+The second mctp_i2c_midev_free() calls list_del() on an entry that is
+already poisoned. It also calls put_device() on midev->adapter->dev and
+mcli->client->dev again, which can underflow those refcounts and free the
+devices early.
+
+The changelog says the double free is fixed separately in net (now at v5),
+but that fix isn't in this tree. If this patch lands first, can the bug be
+reached through add_mctp_controller?
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125022643.1169045-1-montrealtango%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125025411.986998-1-kenny_hsieh%40jabil.com
