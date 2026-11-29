@@ -1,72 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795920444;
-	b=SE2oA/DeHD4JthFZYVIIUjbu8hk49nXPT2xEYOlug/AWNWhlqK4AhPRpkuIdzrlAXOM0
-	 E7au9Kwas35ZMuZEpQ2A8iQlUPTLVGk6IxuvcYvR4B0AgBPv+ZxQo8D9NOAAm7JJke5hu
-	 vhUleSCC5zTUkQG57ys/QMnZ5AmC3o07+Pi2Ldjh4rvcH4lF6p71r2hBCYUEaDZ0Nhhad
-	 /sY1Vlq8feOYZjwgsbcnMSk4+9EQ8fi4QiQmVZuCEK16Tergo3r4/zeQquja0DgtsetFc
-	 SLvM+/MNVfVQU9iJe3HTqfQnbrN4Al524+oTwu5LiLrMfBkhPgfH0CbLuS2paBvoPLw==
+	t=1795920461;
+	b=UnxDBsabcDVexg4vCLpaJTwn4TgBIM9j87625lwmdEQEgEWznfuYRTLCogb8tej6QZGI
+	 cDRLxZ/YRTVXvewjGQ6SEO9j+pWXhcIFR2dkUMmThPJuY2P9cmYI5/5FffT3eAat0MU1B
+	 XIQ+F1KeHJEMBGZNgEhK4XRgr3ynoMeJSbn/I1B5y0LTEdjD/Xy4krax6yoybxuVkdZ/T
+	 3wFY7edqhFgtEMbaBaFUuSk0LRXDdm/5UUnDWrMHh8Ws9wjadAKP/cQGgaqS4KJbT88RY
+	 L8xrw6iB9H3YK5M5Z6omX+2Jj3V8/N9vTNTuBPqu28NJPDWU2u1XCkFZZX5KkOg5M+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920461;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wPJvdPWMvhkn7jGnVQmFqlwYiS3Vvfo8eJHiHiN7fiI=;
-	b=Sr2fKKFUh8Ee4QdovcP2Zkr6Mcwzkmm8MbL7yiaAmXO940DNFydcN1NIZLtEtLac1H0D
-	 6P93PYD6/1+KnqBrF+ezJ+2+DdI2sfEhAKjA6M5N88XTDaK4bk5/jVbCYz9AbYO/+AHHR
-	 SPhISDwTOQFE0SoagYYTSeagrVNVMSRzQkYYsI8OPDE1SBGmXqc6cfQu0C63vXTXeDT8f
-	 MmwpPCFdszDz3DhM1RWsuEMqgdg2pi9H0lLYBGFI4aS0Se5LCg1/4ql/HIv9KxV40d+D5
-	 RKRYYWfZfk/okQjFT6YLR05AC/mqEF8qrF0EJMmYJxLFTdj2wyTFE+aCwSP7W9nYEig==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:
+	 References:In-Reply-To;
+	bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
+	b=1qATX1kovV/Mhgn6eXQq6dD6pwejZwF/WhPgTkkiG8lqm4M1lLdoRA6AFOzaLkPQZ9uM
+	 EJbO2rfpiTwVYNFwtNBCuvBPJ7mFbxlDrvnFSJVmFALVBZ9Ccot+lv1kOhApgGPTMpDvv
+	 jTgLelSLGNUz2RIof67uKS+uocGDNG8oR+kEhNIzzlV16NopG48yS8SVVvWHAZ43Q8pXD
+	 74ECZX+qXhDWVeb5ZyMlRvj0+IFXBQJaynynqNDwCdKXMrP8JP9Yp2BAv1XjOWcI3nTam
+	 nEJ+Hl5yNr++VKGmxGTLTdu1APMvYfsdFPinypivj1bDq1gL79VMF1ghplTSwm9nTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="eAke8C2/";
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="td3/sl7A";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D39E3606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D39E3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E89606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E89606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eAke8C2/
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2edd25534afso76005215ad.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:47:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=td3/sl7A
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so8445233f8f.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:47:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795920443; x=1796525243; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wPJvdPWMvhkn7jGnVQmFqlwYiS3Vvfo8eJHiHiN7fiI=;
-        b=eAke8C2/ykF125/VD90q6oWA2ycq1Q1QnaRHPGj7AhQbAgrqSt40RVdsMWVwDe2hG8
-         FGIpzhyYM7XGZSx6Z5MLVU/olOsdF2jrLjmktu1AA6VJnxoqQIM7AZNUz/AGaatvgCLg
-         56fsNrhcz4672ErGb07zBfcHmHuNIHkc6X8MOfjHDs5OHJAoBB6i+ZcFt82ZlJiMnx8e
-         uzovM52Ca0f4XnkqeIJaUBsY1jnN5WhuBnwWnsa4nC0G91v2FVWDj1oguK7VbUPPWvYU
-         6XwTtgEaAwJKpHiaSahjTVVIgb1pBhCDsu2VRWwdKuQIC774d7/1aiIztmvN7R1OW5Tt
-         w+vQ==
+        d=gmail.com; s=20260707; t=1795920459; x=1796525259; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
+        b=td3/sl7A+WXuvoEEo3h2Z9rc6FUdbuWy0Ivlw2vEzRaO7nupoRNHidLn23X0Jx/IyX
+         dAyrka2FGwvYNYJQLyzdeL9/vUr6f98tPF8fsCcwR7iuJoFfJHldLROzB94/CDglD1Wa
+         MSx6XCK2UHna/xJVwHUG/YbJY9qKXJXiIX+qBzc+gPkrSBxvt/cjPpijFYK1sFXB7KqP
+         5GKNjtsIi2XpeqXNWZyukNIscIVYzxQHgDZ8k/Gag/BFS4bk9HX3glHC0fu+MC9JZ171
+         jm9crWQfiRn+ults2Jo8ZWSUhdaQ/91LFzm9iEIEZnhmaPz9eRUmzoX3OgiIxDQao6Tj
+         Bocw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795920443; x=1796525243;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wPJvdPWMvhkn7jGnVQmFqlwYiS3Vvfo8eJHiHiN7fiI=;
-        b=dJWXiaOoJuYjrPFdkjvwh/+Jtm6J0/igAimbC2bidU14p7+77P5y2aNrORzXES1Te8
-         h+I0mU18BBeCn+zCwNM9N9dNkaaapnPahSp8GROu3zsgeEPwTS3MXjedwR+Ob2viWScl
-         vD5K15F9s+1xaTKSyoJO7nhzokNdIuk1qvOGkWspNC0nOSrA24BhcC7D8S33IEV8ceQU
-         G2etqsPj/O1Rvwk1xJy6UPzkLJ4BNDp00RIfkdw5MEtqnl4y1deCYi3l7+7wp+Bz2S4J
-         zBp0riPH+zlOntJ2A15oRWhYTi/wvxPWQe6mjry0oZeM+lJToE1fF3EbgrSrLc8foYts
-         SFtg==
-X-Forwarded-Encrypted: i=1; AL+hErGbJ/254vY8ABqePwLHHsNJn0eDPZUVOwyTUDTOMKoRQq0zRzi+gMY7fD43WzxqZ5+rkqYCHMQv5TyHQIE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sckOVn4nKtKH4tXAvwatbHUQQlm9KNYUxtumEKeGynhdVQLhM
-	4zHgCoS2t+yp2BSilOFXpUc3g9TcQl+UbRnlbLSiqcgbZu7Xia159kfOkakxcWhsQJztiebNYS0
-	b+q/5gzrkbSshoMG08rTUhst09MhAZg==
-X-Received: from pllh2.prod.google.com ([2002:a17:902:7482:b0:2f0:4ed9:64dd])
- (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:ce0b:b0:2ed:102c:f24 with SMTP id d9443c01a7336-2f03f1e0c06mr300368215ad.53.1795920442814;
- Sat, 28 Nov 2026 18:47:22 -0800 (PST)
-Date: Sun, 29 Nov 2026 02:47:22 +0000
+        d=1e100.net; s=20260707; t=1795920459; x=1796525259;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
+        b=BD1N53NCIDX9dR62Dg+bE+615VkwPERO19ZeiuSMskxkcFrXohEhpgCx4sSlAaytdN
+         Qkp7XvTm6MiRQJVtRAWlKhgCfIjUFi6IRSvpe47449r3zK9cxZfAs+GCGe9N3ptqeOhZ
+         gowK9hTPz2eLkFs0/Ovj0IUUBVx9YvIx94F2b3nzMYM2x6CdeI1HZ48V0755CDDChauZ
+         N8GrKonTVG3q3kFLd294W/ICya6ZpHpzH2MjuQtxgbc/HutW1fQMKDAw5qh+tPKogZPg
+         PX5eVBTTZK8xy3yOaV9K+WHVfMNAvVfUSrBaDTQFxDXjTOHY8Frgokg3h5pPR5Y7Bc1x
+         NC2g==
+X-Forwarded-Encrypted: i=1; AL+hErFDrfHXXmeeXI+fUy7K8MyH5ffvijAPkcdBh4QTjJhuGN9+gK96ETUuLEiBHlTdFPn1bzXNOUH2vefoc5Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/GdDPuA1FLO9zyA6WIVzI3msnSnIyKwxNfDMhkKPur0apyr938
+	RNqcvmhaCzPHZQEfjX82Zqe9QyUHZUCLBnYg0fShmdV8Qze5XAF9wLIv
+X-Gm-Gg: AZFdTZcGObWUFZk2WreMxYQ3hbDnJCCFSs5XvQPfGFRUEx42uDTypuB2FRxODZYsrt7
+	REVfjE2FewZwalfGCNUynQ6NghcIGM/3j8mAuRx/enVsvDpnRj05QbcBbxGhcaaDzSLoEuvUo8S
+	ZgsLrdQdAS4OQv5HNBwsYHIDJbg6fmPtZdGPht4sxZ9FA7htO3zLMekwXuQs+9PoPRN+a8N1Ces
+	ykotQHfLg+mIqken/kIdXGjQUenUAHUjugfutJ10LmAe1V8hYE3gf0vAQGUgKJXVtqB3M7SSdPh
+	yPRUKyheDkw+L0RCVtudN65ufQzBjQW2RHA1o5yz0Ob1WIoNBK/oN9/0DA0ydKszlxyVB+e6yCj
+	Gh6tEHyc5V/v182I0F+VsQD+2GSMdYHGfADwj76aTpfFMbRtuiB+1AapK1yQfByO63lKV2SbXZj
+	nIfgPg1S74ceER/RqzE8yOv92Dkv2nXSULyYgp/76WqviNEo8dTyKkN2fL7V/t/dZcv51O/rpDf
+	7ZAqhVD8mL5zoXmS8jocd1M2nJEfPErhc5YrKlq1v1bM7L0muyH/Ad5EHdMuDAARQy/k1wLlaCy
+	+4/BgZaqzahy0vIfw665BjLt7uiYMdZRf/35bHp2lNtTA9SqSc20FhdJgcX//mHJ1sZ4q7ULa2e
+	1UOM=
+X-Received: by 2002:a05:6000:188b:b0:4af:e519:cce8 with SMTP id ffacd0b85a97d-4afe519cf4fmr48254184f8f.34.1795920459360;
+        Sat, 28 Nov 2026 18:47:39 -0800 (PST)
+Received: from localhost (93-38-122-106.ip70.fastwebnet.it. [93.38.122.106])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm64385658f8f.14.2026.11.28.18.47.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 18:47:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,69 +88,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129024722.281255-1-zhenwenliang@google.com>
-Subject: [PATCH] mei: me: fix a lost wake-up in mei_me_pg_legacy_intr()
-From: Zhenwen Liang <zhenwenliang@google.com>
-To: Alexander Usyskin <alexander.usyskin@intel.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed;
+ boundary=2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Sun, 29 Nov 2026 03:47:30 +0100
+Message-Id: <DN7CO169EDVY.1EYSF07L5VNGK@gmail.com>
+Subject: Re: [PATCH v3 0/5] Add f*_xflags_{rw,ro}_mask flags to the fileattr
+ API
+From: "koraynilay" <koray.fra@gmail.com>
+To: "koraynilay" <koray.fra@gmail.com>, "Namjae Jeon"
+ <linkinjeon@kernel.org>, "Hyunchul Lee" <hyc.lee@gmail.com>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Eric Biggers" <ebiggers@kernel.org>, "Theodore Y
+ . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander
+ Viro" <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>
+Cc: "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
+ <rdunlap@infradead.org>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton"
+ <jlayton@kernel.org>, "Jan Kara" <jack@suse.cz>, "Alexander Aring"
+ <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, "Andrey
+ Albershteyn" <aalbersh@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
+ "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
+ <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
+ Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
+ <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+ <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
+ <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-unionfs@vger.kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261129024233.2361718-1-koray.fra@gmail.com>
+In-Reply-To: <20261129024233.2361718-1-koray.fra@gmail.com>
 
-mei_me_pg_legacy_intr() sets dev->pg_event and hw->pg_state and then
-calls wake_up(&dev->wait_pg) only if waitqueue_active() finds a waiter.
-The waiter, mei_me_pg_legacy_exit_sync(), drops device_lock before
-wait_event_timeout(), so the lock does not order the two sides, and
-nothing orders the store to pg_event before the lockless
-waitqueue_active() load. As described in the comment above
-waitqueue_active(), the waker can then see an empty queue while the
-waiter still reads the old pg_event, and the waiter is not woken.
-The waiter's wait_event_timeout() expires after dev->timeouts.pgi (1 s)
-and it then rechecks pg_event under device_lock, so the effect is a
-delay of up to 1 s, not a hang.
+--2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Call wake_up() unconditionally. It takes the wait queue lock, under
-which the waiter adds itself to the queue, so either the waiter sees
-the new pg_event or the waker sees the waiter. Commit 8c27b1bce059
-("mei: me: reduce the scope on unexpected reset") likewise replaced a
-waitqueue_active() check with an unconditional wake_up() for
-wait_hw_ready in this file.
+...
+> [4]: https://koraynilay.neocities.org/linuxdocs/fileattr
 
-The same change to this function was posted in 2015 by Kosuke Tatsukawa
-as part of a wider patch that also changed client.c and hw-txe.c; it
-received no reply. This patch changes only mei_me_pg_legacy_intr(); the
-other sites are not addressed here.
+And of course I had to forget something.
 
-In the herd7 x86-TSO model, a litmus test of the pattern is allowed
-before this change and forbidden after it.
+https://koraynilay.neocities.org/vfs-masks/fileattr
+				 ^^^^^^^^^ correct link for [4].
 
-The problem was independently rediscovered, and this patch prepared,
-with the help of a formal analysis tool we are developing that uses AI
-assistance; I have reviewed the analysis and the patch.
+> [5]: https://koraynilay.neocities.org/vfs-masks/overlayfs-fileattr-bugs
+...
 
-Compile-tested on x86-64 (clang) with W=1; not runtime-tested.
+--2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Fixes: 3dc196eae1db ("mei: me: wait for power gating exit confirmation")
-Link: https://lore.kernel.org/all/17EC94B0A072C34B8DCF0D30AD16044A02874774@BPXM09GP.gisp.nec.co.jp/
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
----
- drivers/misc/mei/hw-me.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/misc/mei/hw-me.c b/drivers/misc/mei/hw-me.c
-index 1c3ab9eb8b1b..4486209c9be9 100644
---- a/drivers/misc/mei/hw-me.c
-+++ b/drivers/misc/mei/hw-me.c
-@@ -1099,8 +1099,7 @@ static void mei_me_pg_legacy_intr(struct mei_device *dev)
- 
- 	dev->pg_event = MEI_PG_EVENT_INTR_RECEIVED;
- 	hw->pg_state = MEI_PG_OFF;
--	if (waitqueue_active(&dev->wait_pg))
--		wake_up(&dev->wait_pg);
-+	wake_up(&dev->wait_pg);
- }
- 
- /**
--- 
-2.56.1.839.g22a8290db9-goog
+iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawuSQgAKCRDmj22qf5IG
+XGkRAPsEQIKTw9jQMSOJEVyq+lWPDBymiyIaGRxCy4XCrSCNhAEA6qucYhcj65pp
+AV+gigiVTqiLvrc72bQitX3xl08o9AQ=
+=/3QR
+-----END PGP SIGNATURE-----
 
+--2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44--
