@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.212
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977359;
-	b=ydPT4nm4ZVvxzaX7zPCLPE85hyCbqITq/e2fwN20rOtiK0EMht6VK+yCfEvob6I7pt6/
-	 rPgeCq+Tb4OUkVjDv5Zq3xxgrHbeuZtyyt9uKkT9YAEVVjSG7o24E8OHDEgFxGPOnD3zN
-	 p/ExosG/eqk+KhEQ32pfOT4MWykMssLWTIoLP6CzxJrL92IkXyQ/+/xF2yXV1npxbQAod
-	 tqReePrpqo2TzaFi9O8mmn8Wqtu7tvQfGsAxS98UiWwCIX97CHa4QuxO52mMnd8GC3uqz
-	 QJIiBBxA0lVS2i5LU7ytaKrOJbySlrd2MUUSobYeGYfrTKG0RC+qM3ptI5R/sguenMg==
+	t=1795977360;
+	b=4EQlx6EeWykiPDYh+Mhr+Zhxp2V0w7Mf17+o/kN7r3TMWty9U2SY4u+nUcPD6jK/mO8c
+	 hHaLJG11+WaSLbLrp4knk7Z85L2LW5SmH4gaqiVlUjh2IWwHZ2onytCLpWabDOIBx5eaz
+	 Jw5YkEzRz32gyRVkr82qsaMkVBf+CD0RBDiDormv7O/c6Dfz+pZ8d1NS7cYNjHXePGbPg
+	 X5P1SiRhBuBW6zNrkct5VXYkblqplQqRQLxgVsEkr5bwdIR+zF8iIEfWMsEhWq/rhlLGS
+	 JP5vyRhi76TZA7HiRjTxgZnKuCwBnvbTiYnA6G2VEm7wLJh1HLMhr5YdUNzT2iCT35A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977360;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eX5RCcizbTQwfs0IBxsnOAX6hE/NW7ep6WRLaZGq6aQ=;
-	b=zmAI/iPOLnZBzAcqA6j8XPBYdO7k1BecOBDoETLds6S9JK3SuD7h7IU1Ec50L44e4BQV
-	 vCRZpmoeoti8jW6Vpqga/DdlOo3gIpmooNpkVXBEZ7zsyzuEjjBaZmJZD0vBaFjRLeQ3X
-	 S8nGJoV6OTQ2EH425cw7O+hHQ0J0PMbTPz/9VLB3sDuY49yMshKa4FSSAXup/+WGzYQ4y
-	 81vbMTQzgO/P3tC4f3n5lc+oILJIQGMKGXw/JIp/kmwKCmwFCmbZr9tYG47olTwkhMvGT
-	 ZBPvNCZaaARuwOFT7L5WpWzPlla4+8aILBcL7RoFcv8gZe1L0OXi6kTJhQhTTDrjJhQ==
+	bh=oRpgu0OAlPd9WKCVhxdNzRja5vdk3DOgt8hyzwypjQs=;
+	b=njF6hw9ZXI5eIoSxSn/HxLLd/bgRKDvPcN6p17M6xXztb64S6EmkIXmBLfEvqGpHFG67
+	 c5elDBStBGTC1YUOZORYOT8WdtDu15hNw/2KXL070cAaM7KHh0ctpnWJuUzCM3goyP8U9
+	 QsgPdaSe7Ph4N/IjikhMhF2dDqPJWDEmqwKRJDL/hfeAyqfouMtN87yK1bM9sEzBk3fUo
+	 d1svCXUn5QbjY55aRv23PPWVTxgMSK0TySJgk+ifUieXBhSTogvU/c/upGA0j3aE4X07R
+	 RW7cvRiOW6w/grHai7TPifIPwPdf9WN8cm6mlctAwR+FAl0rsrjNOZvya3EP9imiwgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mlZJPG8r;
-	arc=none smtp.remote-ip=91.218.175.212
-Received: from mta0.migadu.com (out-212.mta0.migadu.com [91.218.175.212])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=amwkxjR6;
+	arc=none smtp.remote-ip=95.215.58.170
+Received: from mta1.migadu.com (out-170.mta1.migadu.com [95.215.58.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FDA606A339
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65FDA606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35969606A681
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:35:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35969606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mlZJPG8r
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=amwkxjR6
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aa1+K4p/1h0ILivyRBDL6auZ/Jo42FZeiDrO/s3LJF8=;
+DKIM-Signature: a=rsa-sha256; bh=TsoQr9smTVjVgi2DC3FKp5HxfLzQ7wF/XfnEK4OcXWY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795977356; v=1; x=1796582156;
- b=mlZJPG8rlZaZ7GvjQjO3oT5HVBd5i1Xra87VyThw49aeCTXEbqO9y0TBPjQA2EeKyQB751jV
- Ud74pDVH1echkLaxYyfTawD1yxwVfCUOp7x3HZzhiI/EPdHZ29o6W1NDQFukJyetUEcfuOT7K9P
- jhxf0w/bmU092aA46ga9kiE4=
+ t=1795977358; v=1; x=1796582158;
+ b=amwkxjR68rxAOSBC15152wVGejHbe63TvhwaEYSMg3RSZqiQR9DaNF4QHBo+w+9f8XLHa8sZ
+ U5X01efi4ohdHaneFsVJ1qTkwctoZb5rBJLJy7yITfpIj1wmoqiOsyGhCaRzRuJsrSvvWwdXg/S
+ EK9JJ0N76fpDZjtaQqTFc7A4=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 09b0f708a5565917;
-	Sun, 29 Nov 2026 18:35:56 +0000
-X-Mizu-Trace-ID: 09b0f708a5565917
+Received: by smtp.migadu.com with ESMTPS id 9717562910eb023a;
+	Sun, 29 Nov 2026 18:35:58 +0000
+X-Mizu-Trace-ID: 9717562910eb023a
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -63,11 +63,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Meta kernel team <kernel-team@meta.com>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 3/9] cgroup/freezer: don't update the frozen state of removed cgroups
-Date: Sun, 29 Nov 2026 10:35:18 -0800
-Message-ID: <20261129183524.1052436-4-shakeel.butt@linux.dev>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 4/9] cgroup/freezer: test the freeze trap bit under siglock
+Date: Sun, 29 Nov 2026 10:35:19 -0800
+Message-ID: <20261129183524.1052436-5-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261129183524.1052436-1-shakeel.butt@linux.dev>
 References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
@@ -82,131 +81,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir
-until cgroup is depopulated"), rmdir can remove a cgroup while an exiting
-task is still linked to it. The task is unlinked later, in
-cgroup_task_dead(). This breaks the freezer counts:
+When a task leaves the frozen state while its cgroup is still freezing,
+for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
+and TIF_SIGPENDING so that the task traps again. It tests
+JOBCTL_TRAP_FREEZE without siglock.
 
- - rmdir takes the cgroup out of the ancestors' nr_frozen_descendants only
-   if it is frozen, and a cgroup with an exiting task is not. When the task
-   is unlinked, cgroup_update_frozen() marks the dead cgroup frozen and
-   counts it again in every ancestor. The count stays one too high, so a
-   freezing ancestor reports frozen=1 too early or never.
+cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
+siglock. If the task sees only the first store, it can return to user
+space while it is counted as frozen, until the wakeup kick arrives. Take
+siglock before the test. The window is a few instructions wide, and this
+was not reproduced.
 
- - If the removed cgroup was the parent's last unfrozen descendant, the
-   parent is not checked again and stays at frozen=0.
-
-Clear CSS_ONLINE, fix the ancestors' counts and check the parent again in
-one css_set_lock section, and make cgroup_update_frozen() skip dead
-cgroups. cgroup_is_dead() can now run with only css_set_lock held, while
-other bits of the same flags word change under cgroup_mutex, so use
-READ_ONCE() and WRITE_ONCE() for CSS_ONLINE. The parent's check relies on
-the previous patch.
-
-Reproduced in a VM: freeze G/P, kill the only task in G/P/C while its exit
-is held on an fsfreeze'd filesystem, remove G/P/C, and let the task finish.
-G/P, empty and freezing, reports frozen=0, and a later freeze of G never
-completes. This patch fixes both.
-
-Fixes: 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir until cgroup is depopulated")
-Cc: stable@vger.kernel.org # v7.0+
+Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- include/linux/cgroup.h  |  2 +-
- kernel/cgroup/cgroup.c  | 33 +++++++++++++++++++--------------
- kernel/cgroup/freezer.c |  8 ++++++++
- 3 files changed, 28 insertions(+), 15 deletions(-)
+ kernel/cgroup/freezer.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 2afb4cb2bb4f..1fea62e5028c 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -462,7 +462,7 @@ static inline bool css_is_self(struct cgroup_subsys_state *css)
- 
- static inline bool cgroup_is_dead(const struct cgroup *cgrp)
- {
--	return !(cgrp->self.flags & CSS_ONLINE);
-+	return !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE);
- }
- 
- static inline void cgroup_get(struct cgroup *cgrp)
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 3d56f7417fb6..73da6bfb9ebf 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -6397,25 +6397,17 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 	 * further task migration and child creation by disabling
- 	 * cgroup_kn_lock_live().  The latter makes the csets ignored by
- 	 * the migration path.
-+	 *
-+	 * Exiting tasks can stay linked to @cgrp until cgroup_task_dead().
-+	 * Take @cgrp out of its ancestors' descendant counts in the same
-+	 * css_set_lock section, so that cgroup_update_frozen() for those
-+	 * tasks sees @cgrp dead and leaves the counts alone.
- 	 */
--	cgrp->self.flags &= ~CSS_ONLINE;
--
- 	spin_lock_irq(&css_set_lock);
-+	WRITE_ONCE(cgrp->self.flags, cgrp->self.flags & ~CSS_ONLINE);
- 	list_for_each_entry(link, &cgrp->cset_links, cset_link)
- 		link->cset->dead = true;
--	spin_unlock_irq(&css_set_lock);
--
--	for_each_css(css, ssid, cgrp)
--		kill_css_sync(css);
--
--	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
--	css_clear_dir(&cgrp->self);
--	kernfs_remove(cgrp->kn);
--
--	if (cgroup_is_threaded(cgrp))
--		parent->nr_threaded_children--;
- 
--	spin_lock_irq(&css_set_lock);
- 	for (tcgrp = parent; tcgrp; tcgrp = cgroup_parent(tcgrp)) {
- 		tcgrp->nr_descendants--;
- 		tcgrp->nr_dying_descendants++;
-@@ -6426,8 +6418,21 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 		if (test_bit(CGRP_FROZEN, &cgrp->flags))
- 			tcgrp->freezer.nr_frozen_descendants--;
- 	}
-+
-+	/* @cgrp may have been the last unfrozen descendant of a freezing parent */
-+	cgroup_update_frozen(parent);
- 	spin_unlock_irq(&css_set_lock);
- 
-+	for_each_css(css, ssid, cgrp)
-+		kill_css_sync(css);
-+
-+	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
-+	css_clear_dir(&cgrp->self);
-+	kernfs_remove(cgrp->kn);
-+
-+	if (cgroup_is_threaded(cgrp))
-+		parent->nr_threaded_children--;
-+
- 	cgroup1_check_for_release(parent);
- 
- 	ret = blocking_notifier_call_chain(&cgroup_lifetime_notifier,
 diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 6ecb42084ecc..a85f8897ffa2 100644
+index a85f8897ffa2..b905df5e416b 100644
 --- a/kernel/cgroup/freezer.c
 +++ b/kernel/cgroup/freezer.c
-@@ -53,6 +53,14 @@ void cgroup_update_frozen(struct cgroup *cgrp)
- 
- 	lockdep_assert_held(&css_set_lock);
- 
-+	/*
-+	 * An exiting task can stay linked to a cgroup after rmdir.
-+	 * cgroup_destroy_locked() took the cgroup out of its ancestors' counts
-+	 * when it cleared CSS_ONLINE.  Leave its state alone from then on.
-+	 */
-+	if (cgroup_is_dead(cgrp))
-+		return;
-+
- 	do {
- 		bool frozen;
- 
+@@ -127,10 +127,17 @@ void cgroup_leave_frozen(bool always_leave)
+ 		cgroup_update_frozen(cgrp);
+ 		WARN_ON_ONCE(!current->frozen);
+ 		current->frozen = false;
+-	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
++	} else {
++		/*
++		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
++		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
++		 * parent returns to user space right after this.
++		 */
+ 		spin_lock(&current->sighand->siglock);
+-		current->jobctl |= JOBCTL_TRAP_FREEZE;
+-		set_thread_flag(TIF_SIGPENDING);
++		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
++			current->jobctl |= JOBCTL_TRAP_FREEZE;
++			set_thread_flag(TIF_SIGPENDING);
++		}
+ 		spin_unlock(&current->sighand->siglock);
+ 	}
+ 	spin_unlock_irq(&css_set_lock);
 -- 
 2.53.1-Meta
 
