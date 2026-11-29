@@ -1,80 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.84.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972518;
-	b=aIG3+zHUeEXF08xmlXpUGBVnLIRDFU39X6rQJ70s/H/m6or/uzk69rUhrdl4mF80dDzN
-	 QBVu/cZmNHvuE9AqtPguspgmo6jSZ2bmMlXxm3LTJLJjmEGdFG+lE7Dtgx0FBtnais6I3
-	 Hig2IEeCxJt6GrF+8eRDMd2i66BViUT2Hdtwx9GsDB0cUN8NO3kedgvuSD30BbDmGwxR6
-	 YDef1cww3p0WPKSpvqe3mkBG262HBjzsVBCZzfCa2cevLylExdqO23dvg1RLXifM7L3jG
-	 qRy2RLQ8cvgWqMrnavcwEv/cvEMKnc5eskkgFP1kXy4t6X7k3Fm48uQvxOnRyiXthbw==
+	t=1795972584;
+	b=OxBOwqXl8tBh7PKbN7WlTlNa39g4vH6zNzw5eNaWaiDhxfLf9D0Kv4glsJjo9XTpzL/w
+	 CDz7MrnjmOoPlGqFTVd8lO5SZJcssBPaIIo8Extiw3plH31b37OjvxQdiuF+cuLTsU1kN
+	 kqHqlyrEAKs+XxsOc7WWrrG133objOfavAdc88J98ZRI1PA4pFKYdRZanK7ce111lBr1m
+	 j668kZev0TLfx6HvV04I/aoWaZfRJnWNB0AFfd0h0ahQiZ+ph8vyS5D3oUi4fJMaXWuj9
+	 YoB/fPB2eSrpuBh20ydi0lCJulpg5SbzTf2b6iJSlmDA56EUe4RIA0tVRlRrrxsdUQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972518;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 X-Mailer:X-Report-Abuse:Feedback-ID:X-smtpcorp-track:From:To:Cc:
-	 Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=VPrnLSbwzk3CsP7DeAb5lcEPbebmvAn1EMJikD7j01Y=;
-	b=oeWbbf1idudA0xNvF0OMzQQsLTg5mnQC2vRvz/Ea5dO51leaXgwbsUajsVFfKieaP+ZY
-	 k0tOVH64PEs2JFVkNrj+aCu8V8RZEd7HZQsgG0Y65UGhGoF4Py46D3bIbe8K9bTLWOcCj
-	 6NqS2DWMSX4xGy0rojjO29ufuO+SQ6SMhiaO7JfcHaQ4MakfjQBRYp0NFNX8ZSNeH0vTM
-	 CNtLtFo1LGPDS35bQ1J5tpxEPGi/NqYVnjVRCvUg9rGcAD3N6DzUeyUFehXrtHFgovWYs
-	 KwSzJlNH4H3rZtELuLwU65n6jb71iyv2Sl/gw72r2dJIpR71vG6cMVK0xOIhc0PLqAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cblGXJCVCpbkBfV3ZEd6KceoP2aJzZZEX+rIdDk10+E=;
+	b=3s4HsW6rtOFClRs20C/GcYcOBQI4UqEIXSkMc9ZQCxGijjnbkVlqDVctsU273E/n5FsN
+	 KwyLyX6acOZTar4VGqLLb7zs/PU7vYVm3LbkGFb0BM1FM6HZK8JGvV+VjD/gyzxma6lHx
+	 o400VXV+xRUhDU1tptWuwCbEtoETbO5X59pTJ57euVpZtYCI+cespSU1EGBcAtU2EdWY1
+	 80rP5e6VBQZ/Klrxg6PxJ+2yGUW6jtV8gWHldU82yq2ewB0G72Gs6Y7KHQGoWRQX1l1bV
+	 jjffmgcpQTsMy0tm8GSFnb5HwJWHFIOX36IqhLYsx3kRNoued+jjKcMorzXtpO/DWoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fkr.dev;
-	spf=pass smtp.mailfrom=em1020969.fkr.dev;
-	dkim=pass header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=s1020969 header.b=XrLqdCSn;
-	dkim=pass header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=default header.b=IORpXDeX;
-	arc=none smtp.remote-ip=158.120.84.197
-Received: from e3i197.smtp2go.com (e3i197.smtp2go.com [158.120.84.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4ULb+oF;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27CCB606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27CCB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fkr.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1020969.fkr.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4F6606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:16:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4F6606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=s1020969 header.b=XrLqdCSn;
-	dkim=pass (2048-bit key) header.d=fkr.dev header.i=@fkr.dev header.a=rsa-sha256 header.s=default header.b=IORpXDeX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fkr.dev;
- i=@fkr.dev; q=dns/txt; s=s1020969; t=1795972510; h=from : subject : to
- : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=VPrnLSbwzk3CsP7DeAb5lcEPbebmvAn1EMJikD7j01Y=;
- b=XrLqdCSnxAWqbRpXFeH9yLkxftZU7k0D6pEVR8gFIkc0VtHUsc3BBASv55nhY8M4GG0M7
- CcoOKUKNwEQyqir+jiVnfv5vn4/y/P+j+QKvS3cm76kV+jG5XApzNDEOzkybIE/MOLZFrSg
- ZBjXQyW+GbBu7iUusE0rBheDpDvCfjrSxKRqCUMqDQeyVclfrqXLbThybVnL3lQiBG0YgXa
- R/PmrrhMemj6WwrswcHkcc2VwhlktrISDb7HCd28EhXJW5DcHmrLJdOWWtrjbgQvq3RTAdf
- AohWF8XCj0l6/XAOBuEJVkoeOOx+InJZRHCnTOu+I4dP0dkVIpN+cvgOqosw==
-Received: from [10.244.246.9] (helo=fkr.dev)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
-	(Exim 4.100.1)
-	(envelope-from <florian.krischer@fkr.dev>)
-	id 1xXiTQ-AIkwcC8nQFy-VHEY;
-	Sun, 29 Nov 2026 17:14:01 +0000
-DKIM-Signature: a=rsa-sha256; bh=VPrnLSbwzk3CsP7DeAb5lcEPbebmvAn1EMJikD7j01Y=; c=relaxed/relaxed; d=fkr.dev;
- h=Subject:Subject:Sender:To:To:Cc:Cc:From:From:Date:Date:MIME-Version:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Reply-To:In-Reply-To:Message-Id:Message-Id:References:Autocrypt:Openpgp;
- i=@fkr.dev; s=default; t=1795972439; v=1; x=1796404439;
- b=IORpXDeXUrBPl/+i5sQfbseIg2mdiStbgdKknAXQyR1LrJVH2W1Dy8aJNQ0Hd9IwRaVPZYGE
- 17surP9iHuz+LHbD/XA2ghM2AEYahlppBWc28EWBgff5XJ6dKadPqEbrAlRFOOudTTLrC2Xnz/k
- fph4nG1truucE+ul2F6iVAvj9icxoMGPD0/k4EAtI7GjJb9BfiBSnopDKkcEOyemGa7P0TivPBh
- fRVMzOTubMV7Kz5cokvEm4oEKKxSGtHZ8bfejf23Xmh3hY/2AeHm0aACOU39CGHgBst5jLQCs6M
- QK2vYPc6Glp0Fd7C/yfg7YXOGGE+qrLDm75z2EX4X5yWg==
-Received: by fkr.dev (envelope-sender <florian.krischer@fkr.dev>) with
- ESMTPS id 02711cb3; Sun, 29 Nov 2026 17:13:59 +0000
-X-Mailer: git-send-email 2.56.1
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1020969m:1020969amTSgpp:1020969soYNE20OGN
-X-smtpcorp-track: 8fv-EgbGyVUp.R9UuE09NC07c.KbOwTwVx1Uy
-From: Florian Krischer <florian.krischer@fkr.dev>
-To: Dmitry Osipenko <digetx@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4ULb+oF
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3863db981d4so13658564eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:16:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795972583; x=1796577383; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cblGXJCVCpbkBfV3ZEd6KceoP2aJzZZEX+rIdDk10+E=;
+        b=G4ULb+oFbNW5aCK719vVr/eTegmyP6YM/6n4CQ+mEVeA/2BZcd0BqESdECxA9CMAGQ
+         gp12Qb619CvEzotwk5dBHRsDEyqFOePgQHTUrJYtF250snua1SFSL/gk6mO6pQmoRGUY
+         SC3zsql36QeZASlQurmTYJqCEC3pv6tshMXb6Z7LQ15/eCXIoi98OUyLrO4rtmaQFYMg
+         rP/Ez2nCxug+OTIoiMuPFC5dd9ol11yJhtWREjtBJj7hQX+4WRHVTJKWzuo/6N9Wl8Oq
+         ka7pUkjGLsMycbcLrRO0DErxS7L9/SDiaRfUOw8HJ5lvU50ZpiE4OHdzXk8gpmXKjH4j
+         Ze9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795972583; x=1796577383;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cblGXJCVCpbkBfV3ZEd6KceoP2aJzZZEX+rIdDk10+E=;
+        b=FY6Mh0P9MUfGjPNWpcJdepZyyYD0JsTtwaL/PY6kJZwelRYPOaQuMnTs7DpzsZ6ctE
+         zlH9JpouVEv4tCprEpItE/tcxGUeiupHmlkQLl0eAer1dunN9gM7GOBV0c0lMl39OcB5
+         M/jK3nj5lHUpBIBn4G6PEqYrVTyFTuPvUsIbRNjqp9uty22bt01DjIxVRA6Spe6VUHWs
+         p/47xVmyQeP+YbSIxojzHE2/v3x/UC5oFFSGP18hIqMSWAi4Mpxw3e6D/NSfDkfJLr7C
+         5teBjjLL/+E9i1mYnO6Bqcv02/GCWSHfYMGAp8rG4xXzdYvnd0k/45JPTLs3yafBGh+D
+         2EXw==
+X-Forwarded-Encrypted: i=1; AL+hErEVHbgyvKL96wbwtCwHSoonQfa2VQCuYc/XWgfmPl2XevBk77usUCteBO6iE/cLmnU8KxpAlQ5/LsJRuT8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XxBPDFYvvlwE7VwdsVx1n3ZhUFPmRctsHqImG9bVNAxHePzOf
+	T9f4a6AcqBC2YDAL1KhnlytVSVSU6dbHf+1gwzCCRo1t6tn2Wal8J+mT6DBDqg==
+X-Gm-Gg: AZFdTZcWcKo+/DtICA0QICKC3xrIidR+N9Nurc9Lg35Xm688oFwaLA/yYmndIOwPj5K
+	lvy+2SZEuoUTz1CQfuuU5tcZs32BSKqWMcVqj8/6NWQGl5Id6muJEilfcCBjczaz77a2Xv2FKBB
+	de3SWa9oanWSdDiEIx1d/j4MSi7eeIS0pOR+306gzn3/UO5O1KlaA9ukf47kMrLXgPT0p4kxCH4
+	BQ1xTYuaZFEXfK0700J0p+kn8svvBEN7TE33Yxs68m5BO9IrsblDL7c2Y9KGkyoBaL3gG/t5tsh
+	jGfY/uiOo/+Z2V4tpXFYtI+M62Ul86QrJhVRLuf6KbcNmwZxX+HefUiaRvNEz/kLzqw+p/o09/9
+	Jav5smclJawFqhyCSiqwkdZHck/WCtz3R1S6jKm4JNrdrQC3Ips2U765cRdAF5NrJ08PBLCp0a+
+	x0VZfqNX6Y7zAbj4S3KZCrr9URfEm17o6MXBe65PBMLVQ1ZZSL8Lhj709D/Qyreg+H/xPABQZEx
+	Ew8Qzx2XJFG4DKxGVdA/X0pkNZZG6iqOD+N4d/k0P9zu2REGrc0jIyAZzYfnmGQt/AN9InG9ho5
+	iNhMOWCJkiVAtxeEts5Lfj/oytNVwtCFr35XmIAxNoNW3IL86ottk3U21MDa/rOl0Iaj
+X-Received: by 2002:a05:7300:430a:b0:379:7bb6:9c4b with SMTP id 5a478bee46e88-385717083eamr37465295eec.39.1795972583053;
+        Sun, 29 Nov 2026 09:16:23 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm16866080eec.12.2026.11.29.09.16.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:16:22 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: =?UTF-8?q?Am=C3=A9lie=20Delaunay?= <amelie.delaunay@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: tegra-vde: fix mutex ownership across decode completion
-Date: Sun, 29 Nov 2026 18:13:58 +0100
-Message-ID: <20261129171358.3664181-1-florian.krischer@fkr.dev>
+Subject: [PATCH] dmaengine: stm32-dma: drop the runtime PM reference when suspend is refused
+Date: Mon, 30 Nov 2026 00:16:16 +0700
+Message-Id: <20261129171616.487312-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,122 +99,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-VDE starts a mem2mem decode while holding vde->lock in the job callback,
-but tegra_decode_complete() runs in a workqueue and releases it through
-tegra_vde_decode_abort(). Unlocking a mutex from a different task violates
-mutex ownership and triggers a DEBUG_MUTEXES warning.
+stm32_dma_pm_suspend() returns -EBUSY when a channel is still enabled,
+without dropping the runtime PM reference it took, so the controller
+stays runtime resumed.
 
-Use a binary semaphore for decode and system-sleep serialization so the
-completion worker can release it. Return the semaphore if forced runtime
-suspend fails, allowing later decode or suspend operations to proceed.
+Call pm_runtime_put_sync() before returning -EBUSY.
 
-Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
-Signed-off-by: Florian Krischer <florian.krischer@fkr.dev>
+Fixes: 05f8740a0e6f ("dmaengine: stm32-dma: add suspend/resume power management support")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- drivers/media/platform/nvidia/tegra-vde/h264.c |  6 +++---
- drivers/media/platform/nvidia/tegra-vde/vde.c  | 10 ++++++----
- drivers/media/platform/nvidia/tegra-vde/vde.h  |  3 ++-
- 3 files changed, 11 insertions(+), 8 deletions(-)
+ drivers/dma/stm32/stm32-dma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Build-tested for ARM with W=1 against media-committers/next.
-On ASUS SL101 with DEBUG_MUTEXES, the baseline and patched v7.4-rc4
-kernels each completed 3/3 60-frame H.264 decodes with identical output
-hashes. The baseline logged the cross-task mutex warning; the patched
-kernel did not.
-The patched kernel also completed one LP1 suspend/resume cycle; all
-three post-resume decodes matched the baseline hashes.
+diff --git a/drivers/dma/stm32/stm32-dma.c b/drivers/dma/stm32/stm32-dma.c
+index ba8121d37f51..5e1bf8cdedb3 100644
+--- a/drivers/dma/stm32/stm32-dma.c
++++ b/drivers/dma/stm32/stm32-dma.c
+@@ -1738,6 +1738,7 @@ static int stm32_dma_pm_suspend(struct device *dev)
+ 		scr = stm32_dma_read(dmadev, STM32_DMA_SCR(id));
+ 		if (scr & STM32_DMA_SCR_EN) {
+ 			dev_warn(dev, "Suspend is prevented by Chan %i\n", id);
++			pm_runtime_put_sync(dev);
+ 			return -EBUSY;
+ 		}
+ 	}
+-- 
+2.25.1
 
-Thanks for taking a look.
-
-diff --git a/drivers/media/platform/nvidia/tegra-vde/h264.c b/drivers/media/platform/nvidia/tegra-vde/h264.c
-index 2a2211671..f4e1ac8f4 100644
---- a/drivers/media/platform/nvidia/tegra-vde/h264.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/h264.c
-@@ -539,7 +539,7 @@ static int tegra_vde_decode_begin(struct tegra_vde *vde,
- 	unsigned int macroblocks_nb;
- 	int err;
- 
--	err = mutex_lock_interruptible(&vde->lock);
-+	err = down_interruptible(&vde->lock);
- 	if (err)
- 		return err;
- 
-@@ -588,7 +588,7 @@ static int tegra_vde_decode_begin(struct tegra_vde *vde,
- 	pm_runtime_put_autosuspend(dev);
- 
- unlock:
--	mutex_unlock(&vde->lock);
-+	up(&vde->lock);
- 
- 	return err;
- }
-@@ -613,7 +613,7 @@ static void tegra_vde_decode_abort(struct tegra_vde *vde)
- 
- 	pm_runtime_put_autosuspend(dev);
- 
--	mutex_unlock(&vde->lock);
-+	up(&vde->lock);
- }
- 
- static int tegra_vde_decode_end(struct tegra_vde *vde)
-diff --git a/drivers/media/platform/nvidia/tegra-vde/vde.c b/drivers/media/platform/nvidia/tegra-vde/vde.c
-index c3097085a..c4f953e67 100644
---- a/drivers/media/platform/nvidia/tegra-vde/vde.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/vde.c
-@@ -333,7 +333,7 @@ static int tegra_vde_probe(struct platform_device *pdev)
- 
- 	INIT_LIST_HEAD(&vde->map_list);
- 	mutex_init(&vde->map_lock);
--	mutex_init(&vde->lock);
-+	sema_init(&vde->lock, 1);
- 	init_completion(&vde->decode_completion);
- 
- 	err = tegra_vde_iommu_init(vde);
-@@ -431,11 +431,13 @@ static __maybe_unused int tegra_vde_pm_suspend(struct device *dev)
- 	struct tegra_vde *vde = dev_get_drvdata(dev);
- 	int err;
- 
--	mutex_lock(&vde->lock);
-+	down(&vde->lock);
- 
- 	err = pm_runtime_force_suspend(dev);
--	if (err < 0)
-+	if (err < 0) {
-+		up(&vde->lock);
- 		return err;
-+	}
- 
- 	return 0;
- }
-@@ -449,7 +451,7 @@ static __maybe_unused int tegra_vde_pm_resume(struct device *dev)
- 	if (err < 0)
- 		return err;
- 
--	mutex_unlock(&vde->lock);
-+	up(&vde->lock);
- 
- 	return 0;
- }
-diff --git a/drivers/media/platform/nvidia/tegra-vde/vde.h b/drivers/media/platform/nvidia/tegra-vde/vde.h
-index abac0221d..2e013c4f0 100644
---- a/drivers/media/platform/nvidia/tegra-vde/vde.h
-+++ b/drivers/media/platform/nvidia/tegra-vde/vde.h
-@@ -13,6 +13,7 @@
- #include <linux/iova.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
-+#include <linux/semaphore.h>
- #include <linux/types.h>
- #include <linux/workqueue.h>
- 
-@@ -102,7 +103,7 @@ struct tegra_vde {
- 	void __iomem *vdma;
- 	void __iomem *frameid;
- 	struct device *dev;
--	struct mutex lock;
-+	struct semaphore lock;
- 	struct mutex map_lock;
- 	struct list_head map_list;
- 	struct reset_control *rst;
-
-base-commit: fb8b2c10a588f1384b98280b1c32307da9db4747
