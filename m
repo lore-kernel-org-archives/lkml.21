@@ -1,103 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991394;
-	b=Y9W3w/RU+XVEvffcjAOemQiQC9db2bgXct0CE+lmxTJJsn7GV7pwtCflnuna6RHXO4jQ
-	 ZpV4GpEzTBYmLWgQR3HW7NXAb06iTYQQVMJTQKoKalhSWpyBeSR38GWTx8Fw/VMwoby5k
-	 cDKm8+GxTtrVDLv/0pbJDlz376XhM+A+8bs6gSGdxWD82EC7HuxmfTHUeLFaFTxtUMW1G
-	 iPI3IYsOTWWMdlvXWJTJBlKa3ej1eGSxf0piN2ly4fSxdAb3RjotiqFOkKMZlqsuZRn1b
-	 kG4V5b3idAVfz30UEvhBEX8m2I/2zh5dneXxeH9hNyV6atI4HDXdt+h5s3G8d5aDO8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991394;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
-	b=JIz43No6kUXpWdiRNJxy6Tmx0wzrR4VS0gPkPTnajn5oBEO4b3EwececjhZdVsw9rfjl
-	 vmqN3Qbpz2dEp17MVnhF3kgkAO+Xjt/DD069R8tWasFAHUio+Ru5rAYO62GeyKaVNtm9g
-	 eiZPKXlOSJEE5D657DfWV3UX4KODKS0awGwPziCjjve6BTA1IvoeDrxKExK5h+v8EXEd2
-	 AzQ+GAw/3zbEWfJU5XN1NgPysBm2MlRF8tMS6zpiecIPAoeiIjNQYDg9R5M/UO63np/9w
-	 oLyBzBqHp3ppj/6k5fKoXpSU6+rSQUJz7Lq/on+c1uHtzFpaqQv76/eBmVtRZgBzyvg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="Je5/7ZUz";
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795991420;
+	b=PxFCA4rWHVU4pTdRocxrYY4xloxPUhxWvHKRfiI91AYnBg6bHMI4PrYaT7mwtRkimm3/
+	 kl8RPgmXeOeky8+2T9Ov4kQrM8dTv8aJGIYc0fEsMyNpPagitXfH6dgPRjXVcMTcnyZ2E
+	 OlY2GCjRgeL83PN8eCHL25p1nzSPeiOrQ86BrGDlCHY3AfcLQCWHSuVIeT73ycAJwnx3B
+	 RvatT16bdgwKriTDzeKkhNXjYD79/Mzn3KEs2nhkdSrBGvQ4GTzrDzfBfDoMne8rFpCup
+	 8C195K8hMjjE7HKcVzHAfp+UKw56ZZK2t1QqUdUmndUp6j8BYdImxtZIV5e2LS83eMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991420;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FgdQvN0cDgw06do/phiNML6eN8FhJwyUWhqsXRTQO+A=;
+	b=XSBNR/6UNi63qG7kbmVhtGmzJpaAC1nze6Vh95LTbnrQDd2420p4KCAlGvzg64DkC9MX
+	 8s+iazh9MwwHVlPQ4ggJciT2ncjClL7kBxu4vBtBK3nAi8xscm/yORvKAI/oP9rHmfLtN
+	 h0t94Gt1PuTJoQpTDVRLpARijU8RlctVU3F8OhWflCKSzVfdbCuKjr5c1x6dox2tf6NWI
+	 LNBqWcbeSilvAzPQaeDkORoOVUwjv4DztmQSIh/oRLWta8NU4aL7Y7pLLseSD/V4UMCHL
+	 IPj7uB1EtqYRKaDA9XGPMMn/GiHwIfAHP8kBelm2mVPksew2KEra+MNCC44XEokbRxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MnsjsZ7a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.31
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010031.outbound.protection.outlook.com [52.101.85.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4399F606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4399F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A35606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79A35606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Je5/7ZUz
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c51a14bd405so607578266b.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:29:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795991393; x=1796596193; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
-        b=Je5/7ZUzQXXp0jkRuX0QEsmn2P97zCDFmd+Ic2unhElB0Gh+eu5xIWNTSPEQALsHJq
-         m1azDKSDzzR7GCbWwxo8ijGMCGiBr05R/MVbeWyB1bI46DagNONyvQ86OmGdlsl0clg7
-         R+NYxxqxL4GOUx43eNNjTQuPLwjvWL66tT+OrkFY3PX7NfjMn1V70APXzA6BVbYS2YUS
-         RBi51P3ZbNMTw/79LCujPAcOYCAYj8GS3/6SZoR2c28dVLh2RpBGr/mrNDPL+lExOCnD
-         eV4bnmArBZLYEX27oPY4ySjNumRnTGni3pPj7o65XhMda4Wo6/dkoNcDZoT0aZqEFYQA
-         MU4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795991393; x=1796596193;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u0xfh+GvomeXYz/ZPJIG5wXmU9pca48htxbx++zu1P0=;
-        b=KAzIU4hQVJNxazLuALVPSVca/vhstHwTd8PgVWGv68F6yrXJfFFg4i8ckG8Bpo/54j
-         LGOu43SHJPTmKrrEjzNVQEoPPW2s51nOmDBiE1LUEMbdk72D6yqCcRzJ0vrnf4z47rLL
-         Y0CD1sttlcyr2p0DGcQDdrbAQZYg4a99C9WhbXPxOln9dcy6Oo3EYkMezCi48V5H8FmU
-         tHG0wWnMNATex62GvAycJkXRDhOby+dkNG0kr+eL6IclSSVZ08BLew3xQvOs0smGUSEP
-         ZsdPRimhFU52W1c48PApsh77yEFKtc35duqc70ilWDhe2t9kzVb5c4trk9nsKCTcsN3i
-         5/Pg==
-X-Forwarded-Encrypted: i=1; AL+hErEWanOyTMZbYn24AQjVGKwYrcjMzF348N6rbERbEzmn4FCzyJE0mpCF5iDY2bdVG1p7kzicKu2RrJVGj5Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GXr643BMCfFrLaxbuGYBcEyCYwIGzuzt3dUTvf0s/LIFWOmxu
-	KYX0dnr/V0GjgtcC5FQKr3CR9tBXCjjtfaU4q44hmSqW2ihjc3UlFBIGMBwusD+SLw==
-X-Gm-Gg: AZFdTZc8wR6X2fWD8bLlkJDzFt2uezh6PmsohWDRG8tAPXUd8tEZ5MtkEAFaj0Xivfb
-	i+GvpGHEUF9JgGqtCzENLJcRrWNjKiIw+RNU+3NjRNkWRHgL3e+o/ST4+YCkFgT4jL7TyDnM62B
-	G0fQHWbBemOXc3fWdclQuJTS/HjWH3+OhNVlRre7v7acacHxwB8zyxblXxVjmGf0ukGB6UOk23U
-	3JNevn2DwHsejHi5RPpMZdb/OtaSxUixjoifblwf9UFPjT4TX4ERmH0XyRuWSlLfe8FpjO41Ldx
-	NrZt2eSpWG93rKGz7nVckpi7gHM2XCkE4MMF3uhEnPMY14YsDdCIX0bjG9JTEC1vUYOSAJGPwCo
-	VRokL7CS1Yil+ezxh2kF/y9H/iIc9+2x0uPP2yvdPcHFvq1/c8KI1QDehSQkSVPtLZoat9bELrl
-	AdPQuuoA8srjsQCqCelTfK+07UFr8fKNVcqPgVVTHaUTNrjh83qWgFvIwwy09SGCOsaOqjuaS08
-	J8Lknb6d0pYF4lrrp2UfP2Wup60LyxI+0VRVWhxFzegsePHDpWsTKCKFMtiyIbhvcicfOvShpsJ
-	O/Btpt3n3FDoiwMH3+On5RY2JqehAGlFcUn/092GoFW6iwykK5LTzXAeKkcM53agVtpUbWlOkcI
-	rOtidki2tF+PvAZReWAWoH8gW/lnMQndw0cV7mlYJ3vcgI7WpjBYUyHa6EDJb4zJuryRX+USodw
-	EAQ9cjWzy75qj1vFWz/xI2LvYdbdnip6JHJ5szN2dqENRHywxZ9a7HgiWYihRk+YuI4JYO+zEKc
-	iVvUSOFPKWJ/+KfSWK+SZ/n+Q6Lwke6iYZJ2Oy9UXh85aEebTfD2yYd+E0zw7hdLz0ZVG0vKstV
-	Pcg6dgSya1HR2dYj8yOcbjBOafcaQQXvTg==
-X-Received: by 2002:a17:907:9693:b0:c4c:ddd1:d006 with SMTP id a640c23a62f3a-c513ab47f40mr2290103966b.38.1795991392620;
-        Sun, 29 Nov 2026 14:29:52 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc679bsm1100463766b.63.2026.11.29.14.29.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:29:52 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
-	George Moussalem <george.moussalem@outlook.com>,
-	Ziyang Huang <hzyitc@outlook.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RFT] clk: qcom: gcc-ipq5018: pick the GMAC1 125 MHz config by the UNIPHY rate
-Date: Sun, 29 Nov 2026 23:29:51 +0100
-Message-ID: <20261129222951.2110053-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MnsjsZ7a
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mm3DSlMXkzy+jhLikmUgTLQsp3h96PtYvdgy7AIMExrle2wIY4J8vIKVehLX/FizRkNUptxarIv/bkoRTfqzct8CUvPLrQghCg4n23SOQXQYotty/CTKEDH7MwD53B93Pn7u2QfB+O8+2RWJ1o/W4dn9A1MxaajTsmVV4n45Lnte2PDuygPqgGKSy/yOW72zAdnqpjBvP9Iem6waVUuFOjWXZDwl6+KLU4HBXfp9FRiK9AELCmGpVGPQzuiTdyiL8HO48027uyOEDMcR5lXwfGCo7j98KNkzM/g0QcA3R1s/vR9yjcZrTMwR9yksjHWUmb0i/QaAOI7DORMIS0eO2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FgdQvN0cDgw06do/phiNML6eN8FhJwyUWhqsXRTQO+A=;
+ b=Mm8AEP+TE1M8571iAc5L5851WNNZGr02Efq2f54Bn1zWl5wC3GpmfRBxwJLyw/0KN6Owu0wvTweo723EdZsqMAIiAMpCxcvQlQRAdCKwi7B/iFZdkjGXOldV5AhN/B6swCeV7wjfNcFzIu/txfdCeDgEhEHfa1pfQW9QB/BYS/JIxuyrL2Lb5pYqZqivExhzs5ByzgFSza16URyUKPI3mUJt3jtREZXttnZUcN6UvLSjMoEYWtBghioFZ9PY0PI0ml56fqy/AS5o8Pz4oI9uzxxFQGkoKBBlp9XPhiJkGbEUp473Rho3EoE2KKN3FHLrUQuDwr0+LTouIQ6tOklqgQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FgdQvN0cDgw06do/phiNML6eN8FhJwyUWhqsXRTQO+A=;
+ b=MnsjsZ7a9SGDGxU0sd4QOD6r/hORTdTHB/MI9IjukxeVxwqrRdc9hV0ODD0E1ZHmJty8yJG56c4Qr7um4FvmR/SGcCCd1gucG1m5IlwInFDabdLpNZMe4YgQargRFOyAInyEF9H2KlH+AU43L6Za7leL4L/+CFV9T6MSk1QNnLs=
+Received: from CH0PR13CA0030.namprd13.prod.outlook.com (2603:10b6:610:b1::35)
+ by IA0PR12MB8350.namprd12.prod.outlook.com (2603:10b6:208:40d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
+ 2026 22:30:14 +0000
+Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
+ (2603:10b6:610:b1:cafe::a1) by CH0PR13CA0030.outlook.office365.com
+ (2603:10b6:610:b1::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.9 via Frontend Transport; Sun, 29
+ Nov 2026 22:30:14 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.0 via Frontend Transport; Sun, 29 Nov 2026 22:30:13 +0000
+Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 16:30:08 -0600
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, the arch/x86 maintainers <x86@kernel.org>,
+	<linux-kernel@vger.kernel.org>
+CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
+	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
+	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
+Subject: [RFC PATCH 00/27] x86/shstk: More shadow stack enablement and path to IDT support
+Date: Sun, 29 Nov 2026 22:29:25 +0000
+Message-ID: <20261129222953.9124-1-kprateek.nayak@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,135 +110,405 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|IA0PR12MB8350:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8ae42538-e02e-4c86-08a6-08df4e6855ef
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|376014|82310400026|10067099003|56012099006|261028144727099003|261022113327099003|261026140227099003|261026121527099003|261022075727099003|261021123027099003|261102123227099003|261022105027099003|261021121427099003|261009223027099003|18002099003|11063799006|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	kvDuO41zacqs8AaZAsn5tDDXD/zawEWH+GYG2IXfxUfeh1K/dbjLoxmf4YVYH60ClzSWYEMp1oaSbNn1mloqmY8SWtq83ozHlUkxp+UyrLXDADbPzVRZGNisZmzyhV9WGHZyJ+UsDq6s1nBZPXcSBZzFNU665YjpRDmjJ79ZD0+xFDdCcIIzF0bqZ+CEMkRXuXLQJPesuBUFkJQNmx2BMuVTzPxuZztN2HZj59rheO4t7T5WNf/1SbCzH6NO79LP/k9B3jJ/OZs9857rugUwqL3MNfk2REPN++5DLtYNjQlKB3j2VJXlWCx59bE7FJ22ev0er8G52oSihiTLoCvUOEjeMpsS67xoyFOIRkOKTJDKuIz+OCFmn/hr41onicth5Et9aF753msvaMimSuginGelLu1t72VSQrzSQj8YYry0SGp//Xn/TOxuP2opbuNgg7lLCgIy/2IjOPJTAbPXeTcNgq94QdXkYZDSPTBOOEE0MuPfy71JGMW58zfHWZKfbPRwqK53JqebUimW3uUodhtT3I5UtC7vWxzuIyg0hLfqYQUdWctF9/Js6bhZkNf1LIraccXRcZPCpbhAbiuTU5Bl7WKd4uKz+NxmBlTGW7AbMphCLIGm8QNQamaOy/ce+n5G4E+RlEOeukD9NIBNDtctQ8C+JWxe0eGX1UgldtM=
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(10067099003)(56012099006)(261028144727099003)(261022113327099003)(261026140227099003)(261026121527099003)(261022075727099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	o5HVt7+s4cZPd8o4tYb45SO7+M33xoQfnCKc0jLlXPSewalgXSfyjPnkPfPCw9iP8QGkjcsz7nEL0Y5q7DbnJMabHcEH1dBtvQFsSlEn+i4hFiyRaiWuUXX4DrRD4yNIjmOlHOUl0pa1sl7V4GixXSgKgmKL/MYJLxhbPLOW4249xK8mtPmfOFHKo4GMzC3Okpfex26IjxiW6cqyHdLah33pKEmLFUTl5cIGUzquHmr5yWY1/vKfRBIFt+TOynKFhr7wHupLXxSMGlCrMd0lbjua0A9HEpanthENeqvMWIcWwv+3z1Ga2hB5mFb9ZwCJMbamyfTYt7fMISKIHt0HQ3Cfw8talBpFJ/nAq+6uXh5OJKZTxcfNBGO4jt55HkQuO0rCjsDt/RTUUbFnSOhUMpFaOuumcLMcokC7c9t6dbs7wSLiZSmg+c6wN6S2VWoU
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:30:13.4869
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8ae42538-e02e-4c86-08a6-08df4e6855ef
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH7PEPF0000001C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8350
 
-The GMAC1 RX and TX frequency tables list 125 MHz twice: UNIPHY / 2.5
-for a UNIPHY at 312.5 MHz (2500BASE-X) and UNIPHY / 1 for a UNIPHY at
-125 MHz (SGMII). With a plain freq_tbl and clk_rcg2_ops,
-qcom_find_freq() returns the first entry whose rate is not below the
-request, so the second entry is never used: at 1000 Mbps in SGMII the
-RCG divides the 125 MHz UNIPHY clock by 2.5 and gives the MAC 50 MHz.
+Disclaimer: A large part of my understanding of shadow stack and some
+parts of this series are from interactions with AI agents. Please
+forgive any slop.
 
-Describe both configs under one 125 MHz entry of a freq_multi_tbl and
-switch the two RCGs to clk_rcg2_fm_ops, as gcc-ipq8074 does for its
-port 5 and port 6 clocks. __clk_rcg2_select_conf() then takes the
-config whose output from the parent's current rate equals the request,
-which is UNIPHY / 1 in SGMII and UNIPHY / 2.5 in 2500BASE-X.
 
-Fixes: e3fdbef1bab8 ("clk: qcom: Add Global Clock controller (GCC) driver for IPQ5018")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Introduction
+============
+
+A query on supervisor shadow stacks brought Dave's series [1] to my
+attention and getting it to boot on a zEn6 machine revealed a couple
+early problems.
+
+1. AMD processors supporting FRED don't have SERIALIZE and sync_core()
+   defaults to IRET-to-self which tries to pop a { CS, LIP, SS } frame
+   that doesn't exist on shadow stack.
+
+2. The kernel text patching requires emulating RET and CALL
+   instructions. RET is simple enough and follows similar footsteps as
+   regs_set_return_ip() but emulating CALL is more challenging since,
+   unlike the regular stack that has FRED REDZONE, the shadow stack has
+   no gaps to push a return frame.
+
+The code that got to prompt was horrible so over the past couple of
+weeks I tried to understand shadow stacks better and hopefully have
+turned the essence of initial slop that booted to prompt into a
+reviewable series.
+
+This is a more principled approach to enabling a bunch of features to
+work with shadow stacks on FRED enabled systems and beyond. Ugly is
+reserved for the end.
+
+
+Write-to-CR2 for serialization
+==============================
+
+CPUs that don't have SERIALIZE and have X86_FEATURE_KERN_SHSTK will
+default to using write-to-CR2 as serializing step. write-to-CR2 is
+available widely and although the comment in sync_core() suggests XEN
+may have some issues here, CONFIG_X86_KERE_SHADOW_STACK cannot be
+compiled with XEN yet so we'll consider write-to-CR2 as a temporary
+measure.
+
+Making IRET-to-self work needs 3 dummy CALLs + 3 WRSS to setup the
+shadow stack which might be too heavy handed for sync_core().
+
+
+Enabling shaddow stack at early boot
+====================================
+
+The idle tasks are given their own shadow stack and are switched in with
+restorprevss at early boot just after enabling shadow stacks in S_CET.
+This avoids complicated handling in context switch path.
+
+Note: Enable, disable kernel shadow stack helpers are ugly since they
+have to be __always_inline so they can be called from spots with a
+shallow stack to enable shadow stack with a single return entry.
+
+start_kernel() and start_secondary() both are noreturn and a shallow
+call location in their chain is a good point to enable shadow stacks
+with just a single return slot whose corresponding RET jumps into the
+noreturn function.
+
+
+CALL emulation
+==============
+
+Call emulation requires a RET frame to be inserted below the FRED entry
+frame. FRED frame is a { CS, LIP, SSP } pushed onto the shadow stack.
+
+To make our lives easy, we push a corresponding metadata frame onto the
+regula stack on top of pt_regs to make the following container:
+
+  struct {
+	u64 metadata;	/* Context */
+	u64 ssp;	/* SSP at FRED_ENTRY */
+	pt_rega *regs;
+  }
+
+For CALL emulation, regs_emulate_call() helper will use the SSP from
+this context to overwrite the CS in the FRED frame with the return IP.
+The original CS and LIP are moved one slot up to make:
+
+    ...        ...
+  +-----+    +-----+
+  | CS  |    | RET |
+  | LIP | -> +-----+
+  | SSP |    | CS  |
+  +-----+    | LIP | <- Jump to CALL site
+             +-----+ <- Top of stack
+
+Text patching events always occur at same FRED level and SSP always
+points to address 3 slots down. regs_emulate_call() will then notify
+FRED_EXIT of the patching by setting a flag in the metadata.
+
+FRED_EXIT will see this flag and do a dummy call, fixup stack, and
+overwrite the top of shadow stack with a SSP of three slots down to
+complete the FRED frame which matches for ERETS. After an ERETS, the
+fist RET will mismatch but rest of the RETs are balanced in RSB.
+
+This is also the same method of doing a direct call via ORIG_RAX in
+ftrace_regs_caller and has been adopted here.
+
+
+Ftrace, Kprobe, Rethooks
+========================
+
+Tracing can occur in three context - int3, fentry call, or a fentry
+trampoline like:
+
+  caller
+    traced function
+      int3
+        asm_fred_entrypoint_kernel
+          exec_int3()
+            rethook_hook()
+
+  caller
+    call traced_function
+      call ftrace_caller
+        call ftrace_handlers
+          rethook_hook()
+
+  caller
+    call traced_function
+      jmp optprobe_template_entry
+        call probe_handlers
+          rethook_hook()
+
+
+In each of these context, regs->ip modification, and regs->sp[0] changes
+need to target a specific shadow stack frame to ensure the shadow stack
+is consistent with the actual redirection.
+
+Each context builds a copy of pt_regs and the same metadata frame can be
+constructed here with the SSP at the time of pt_regs snapshot. The
+metadata advertises if it came from a FRED entrypoint, ftrace caller, or
+optprobe.
+
+Based on the context, either FRED frame is modified, or corresponding
+slot on shadows tack is modified to either hijack the return from
+function, or return from ftrac caller.
+
+Note: To keep any exploit surface minimal, the ftrace_.*caller do not
+correct the shadow stack. The ftrace / kprobe handlers are expected to
+use the CET aware regs_* helper to steer regs->ip or add a return
+trampoline.
+
+The return trampolines are also made context aware to set regs->ip back
+to the original caller.
+
+Note: This may break a bunch of modules but for everyone's safety, they
+must adapt. It is easy to sync the shadow stack at ftrace_.*caller but
+is that the right thing to do?
+
+
+BPF JIT
+=======
+
+BPF JIT only unwinds the stack (incsspq), skip's ftrace_caller's return
+from the direct trampoline (incsspq) or can override return with a
+trampoline (error injection).
+
+All three are covered with the addition of context information. BPF JIT
+only has to emit an incsspq in the unwinder and tasmpoline return.
+
+
+Retpolines, SRSO, CALL Thunks
+=============================
+
+All three can fix their shadow stack by either doing a WRSS of the
+correct return address for retpoline, or do an incsspq for SRSO and CALL
+depth stuffing.
+
+Fill RSB loop also uses incsspq to dispose the frames injected by the
+stuffing.
+
+As a consequence, all the thunks are much bigger since registers cannot
+be clobbered and rdsspq, incsspq both need a register operand. SRSO
+loses the handle_interrupted_saferet() fixup since it emulates a CALL,
+LEA, RET sequence and an incsspq between that is complicated thus making
+those systems slower and unsafe to interrupts during Safe-RET :-(
+
+A possible way to solve this is to push a stack canary before pushing
+additional data to restore and use the canary position + whether
+regs->ip is past incsspq to emulate the RET while restoring register
+state and stack.
+
+When this started out, I didn't realize we may get to IDT systems so
+interrupted SRSO is still unhandled in the series.
+
+Since shadow stacks can be disabled during offline, suspend, kexec, and
+during early start_secondary, patched retpoline, SRSO thunk cannot
+assume wrss / incsspq is available else it will fault. All thunks need
+to first do a rdsspq to see if shadow stack is enabled or not and then
+continue which adds to the thunk size.
+
+
+KEXEC, Suspend-Resume, Hibernation
+==================================
+
+All have to save SSP and disable shadow stack on the way out. On the way
+back in, read the saved data to enable shadow stacks again and restore
+the SSP at the same nesting level.
+
+All are adapted to fit the existing save restore pattern in their path
+except KDUMP.
+
+
+Path to IDT
+===========
+
+At this point, the handling of patching was very modular and just
+pushing the metadata frame around the pt_regs at IDT entry just worked
+since the same { CS, LIP, SSP } is pushed for kernel events.
+
+There are additional setssbsy, clrssbsy handling to assert the SSP0
+token in the syscall path and there is a need for supervisor token at
+base for INT_SSP_TAB but apart from that, things are simple.
+
+Nested NMI is as complicated as stack management and the NMI from kernel
+has to clear the IST gate 1 shadow stack (which makes SSP0), switch back
+to the same shadow stack past the hardware populated frames, write two
+copies (inner and outer) on top and continue.
+
+The structure of shadow stack is as follows:
+
+  +-------------------------------+
+  | supervisor token              |
+  +-------------------------------+
+  | Original CS                   |
+  | Original LIP                  | Hardware overwrites this slot
+  | Original SSP                  |
+  +-------------------------------+
+  | Inner CS                      |
+  | Inner LIP                     | Copied from first NMI
+  | Inner SSP                     |
+  +-------------------------------+
+  | Outer CS                      |
+  | Outer LIP                     | For the IRET from first NMI
+  | Outer SSP                     |
+  +-------------------------------+
+
+A nested NMI will use the same shadow stack, the hardware overxrwrites
+the lower frames, sees it is nested, and will modify the outer shadow
+stack frame to make the first NMI return back to repeat_nmi.
+
+If there are no nested NMIs, the outer frame is used for IRET which is
+same as th original frame. This has been tested on a DEBUG_ENTRY kernel
+with  sysrq trigger, kprobe on NMI, and perf record going at it but did
+not #CP/#GP/#DF do I'm assuming it works.
+
+
+Testing
+=======
+
+Changes have been tested on a Zen6 (1024 CPUs; FRED), Zen4 (512 CPUs;
+IDT, SRSO), and a Granite Rapids (256 CPUs; IDT) server with Ftrace
+selftest, BPF selftest, and NMI stress test on a DEBUG_ENTRY kernel.
+
+
+Credits
+=======
+
+All the credits for the effort goes to Dave. Without the strong
+foundations from his series, this iteration would not have been
+possible.
+
+
+How to apply
+============
+
+These patches cleany apply on top of Dave's series from [1] which in
+turn in applied on top of v7.3-rc6. For convenience a tree is present
+at:
+
+  https://github.com/kudureranganath/linux.git x86/shstk_rfc_v1
+
+Tree also contains a reference build config that I have been testing
+with. Your mileage may vary.
+
+References
+==========
+
+[1] https://lore.kernel.org/all/20261021195120.E61EC737@davehans-spike.ostc.intel.com/
+
 ---
+Andrew Cooper (1):
+  x86/entry: Parameterize kernel shadow stack handling at FRED entry
 
-Notes:
-    RFT: a run on an IPQ5018 board with GMAC1 in SGMII or 2500BASE-X is
-    welcome. George and Ziyang are in Cc for the OpenWrt patch that
-    comments out the UNIPHY / 2.5 entries of both tables for the same
-    reason; with this change that patch is no longer needed and 1 Gbps on
-    a 2500BASE-X link keeps its config.
-    
-    The selection was run in a userspace harness that compiles
-    qcom_find_freq(), qcom_find_freq_multi(), calc_rate() and
-    __clk_rcg2_select_conf() with the GMAC1 RX table of this driver:
-    
-      before (freq_tbl, clk_rcg2_ops)
-        SGMII 1G         uniphy 125 MHz,   request 125 MHz   -> / 2.5 = 50 MHz
-        2500BASE-X 2.5G  uniphy 312.5 MHz, request 312.5 MHz -> / 1 = 312.5 MHz
-        2500BASE-X 1G    uniphy 312.5 MHz, request 125 MHz   -> / 2.5 = 125 MHz
-      after (freq_multi_tbl, clk_rcg2_fm_ops)
-        SGMII 1G         uniphy 125 MHz,   request 125 MHz   -> / 1 = 125 MHz
-        2500BASE-X 2.5G  uniphy 312.5 MHz, request 312.5 MHz -> / 1 = 312.5 MHz
-        2500BASE-X 1G    uniphy 312.5 MHz, request 125 MHz   -> / 2.5 = 125 MHz
-    
-    I used Claude (Anthropic) to help write these patches.
+K Prateek Nayak (26):
+  x86/perf_regs: Rename pt_regs_offset array to prevent build failure
+  x86/cet: Fix build for KERN_SHADOW_STACK and !USER_SHADOW_STACK
+  x86/cet: Make kernel shadow stack #CP fatal instead of livelocking
+  x86/sync_core: Don't use IRET-to-self with kernel shadow stacks
+  x86/process: Initialize and enable kernel shadow stack at boot
+  x86/entry: Handle int3 text patching with kernel shadow stack
+  x86/retpoline: Handle retpolies and thunks with kernel shadow stack
+  x86/ftrace: Prepare ftrace trampolines to handle shadow stack
+  x86/kprobes: Prepare optprobe trampoline to handle shadow stacks
+  x86/rethook: Prepare the rethook trampoline to handle shadow stack
+  x86/cet: Make regs_set_return_ip() helpers context aware
+  x86/cet: Introduce regs_set_return_trampoline() for rethook trampoline
+  x86/ftrace,livepatch: Use CET helpers for ftrace regs->ip and
+    trampoline redirection
+  x86/rethook: Make the trampoline insert and return shadow stack aware
+  x86/error_inject: Use CET helpers to insert just_return_func
+    trampoline
+  x86/kprobes: Use CET helpers in kprobe core to modify regs->ip
+  x86/bpf: Make BPF JIT aware of CET handling
+  x86/shstk: Remove profiling related dependencies for KERN_SHADOW_STACK
+  x86/shstk: Disable kenrel shadow stack when CPU is offlined
+  x86/shstsk: Allow suspend-resume and hibernation with kernel shadow
+    stack
+  x86/shstk: Save and restore shadow stack pointer during kexec
+  x86/idt: Map MCE shadow stack and populate the INT_SPP table
+  x86/process: Initialize shadow stack for IDT systems
+  x86/entry: Prepare IDT entry for shadow stacks
+  x86/syscall: Toggle shadow stack busy on entry and exit from syscall
+  x86/entry: Handle shadow stack on nested NMI
 
- drivers/clk/qcom/gcc-ipq5018.c | 44 ++++++++++++++++++++--------------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+ arch/x86/Kconfig                      |  51 ----
+ arch/x86/entry/calling.h              |  99 ++++++++
+ arch/x86/entry/entry_64.S             | 350 ++++++++++++++++++++------
+ arch/x86/entry/entry_64_compat.S      |  10 +
+ arch/x86/entry/entry_64_fred.S        |  39 +--
+ arch/x86/include/asm/alternative.h    |   3 +-
+ arch/x86/include/asm/cpu.h            | 106 ++++++++
+ arch/x86/include/asm/cpu_entry_area.h |   2 +
+ arch/x86/include/asm/entry-common.h   |  19 +-
+ arch/x86/include/asm/fred.h           |   7 -
+ arch/x86/include/asm/ftrace.h         |   7 +-
+ arch/x86/include/asm/insn-eval.h      |  27 +-
+ arch/x86/include/asm/nospec-branch.h  |  82 +++++-
+ arch/x86/include/asm/suspend.h        |   2 +
+ arch/x86/include/asm/sync_core.h      |  11 +
+ arch/x86/include/asm/text-patching.h  |   7 +-
+ arch/x86/include/asm/traps.h          |   1 +
+ arch/x86/kernel/Makefile              |   3 +-
+ arch/x86/kernel/acpi/wakeup_64.S      |   6 +
+ arch/x86/kernel/alternative.c         |   4 +-
+ arch/x86/kernel/asm-offsets.c         |   3 +
+ arch/x86/kernel/cet.c                 | 348 +++++++++++++++++++++++--
+ arch/x86/kernel/cpu/common.c          |   2 +
+ arch/x86/kernel/ftrace.c              |  20 +-
+ arch/x86/kernel/ftrace_64.S           | 121 +++++++--
+ arch/x86/kernel/idt.c                 |  30 +++
+ arch/x86/kernel/kprobes/core.c        |  14 +-
+ arch/x86/kernel/kprobes/ftrace.c      |   2 +
+ arch/x86/kernel/kprobes/opt.c         |  28 ++-
+ arch/x86/kernel/machine_kexec_64.c    |   4 +
+ arch/x86/kernel/perf_regs.c           |   6 +-
+ arch/x86/kernel/process.c             |  68 ++++-
+ arch/x86/kernel/rethook.c             |  42 +++-
+ arch/x86/kernel/shstk.c               |   8 +-
+ arch/x86/kernel/smpboot.c             |   3 +
+ arch/x86/kernel/traps.c               |   4 +-
+ arch/x86/kernel/vmlinux.lds.S         |   8 +
+ arch/x86/lib/error-inject.c           |   2 +-
+ arch/x86/lib/retpoline.S              |  92 ++++++-
+ arch/x86/mm/cpu_entry_area.c          |  27 ++
+ arch/x86/mm/pat/set_memory.c          |  17 ++
+ arch/x86/net/bpf_jit_comp.c           |  18 +-
+ arch/x86/power/hibernate.c            |   2 +
+ arch/x86/power/hibernate_32.c         |  16 +-
+ arch/x86/power/hibernate_asm_64.S     |   7 +
+ kernel/bpf/helpers.c                  |   3 +-
+ kernel/trace/fgraph.c                 |   1 +
+ 47 files changed, 1471 insertions(+), 261 deletions(-)
 
-diff --git a/drivers/clk/qcom/gcc-ipq5018.c b/drivers/clk/qcom/gcc-ipq5018.c
-index 37ccdc44a8..d749d940bf 100644
---- a/drivers/clk/qcom/gcc-ipq5018.c
-+++ b/drivers/clk/qcom/gcc-ipq5018.c
-@@ -682,13 +682,17 @@ static struct clk_regmap_div gmac0_tx_div_clk_src = {
- 	},
- };
- 
--static const struct freq_tbl ftbl_gmac1_rx_clk_src[] = {
--	F(2500000, P_UNIPHY_RX, 12.5, 0, 0),
--	F(24000000, P_XO, 1, 0, 0),
--	F(25000000, P_UNIPHY_RX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_RX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_RX, 1, 0, 0),
--	F(312500000, P_UNIPHY_RX, 1, 0, 0),
-+static const struct freq_conf ftbl_gmac1_rx_clk_src_125[] = {
-+	C(P_UNIPHY_RX, 2.5, 0, 0),
-+	C(P_UNIPHY_RX, 1, 0, 0),
-+};
-+
-+static const struct freq_multi_tbl ftbl_gmac1_rx_clk_src[] = {
-+	FMS(2500000, P_UNIPHY_RX, 12.5, 0, 0),
-+	FMS(24000000, P_XO, 1, 0, 0),
-+	FMS(25000000, P_UNIPHY_RX, 2.5, 0, 0),
-+	FM(125000000, ftbl_gmac1_rx_clk_src_125),
-+	FMS(312500000, P_UNIPHY_RX, 1, 0, 0),
- 	{ }
- };
- 
-@@ -696,12 +700,12 @@ static struct clk_rcg2 gmac1_rx_clk_src = {
- 	.cmd_rcgr = 0x68030,
- 	.parent_map = gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0_map,
- 	.hid_width = 5,
--	.freq_tbl = ftbl_gmac1_rx_clk_src,
-+	.freq_multi_tbl = ftbl_gmac1_rx_clk_src,
- 	.clkr.hw.init = &(struct clk_init_data) {
- 		.name = "gmac1_rx_clk_src",
- 		.parent_data = gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0,
- 		.num_parents = ARRAY_SIZE(gcc_xo_uniphy_gcc_rx_uniphy_gcc_tx_ubi32_pll_gpll0),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_fm_ops,
- 	},
- };
- 
-@@ -722,13 +726,17 @@ static struct clk_regmap_div gmac1_rx_div_clk_src = {
- 	},
- };
- 
--static const struct freq_tbl ftbl_gmac1_tx_clk_src[] = {
--	F(2500000, P_UNIPHY_TX, 12.5, 0, 0),
--	F(24000000, P_XO, 1, 0, 0),
--	F(25000000, P_UNIPHY_TX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_TX, 2.5, 0, 0),
--	F(125000000, P_UNIPHY_TX, 1, 0, 0),
--	F(312500000, P_UNIPHY_TX, 1, 0, 0),
-+static const struct freq_conf ftbl_gmac1_tx_clk_src_125[] = {
-+	C(P_UNIPHY_TX, 2.5, 0, 0),
-+	C(P_UNIPHY_TX, 1, 0, 0),
-+};
-+
-+static const struct freq_multi_tbl ftbl_gmac1_tx_clk_src[] = {
-+	FMS(2500000, P_UNIPHY_TX, 12.5, 0, 0),
-+	FMS(24000000, P_XO, 1, 0, 0),
-+	FMS(25000000, P_UNIPHY_TX, 2.5, 0, 0),
-+	FM(125000000, ftbl_gmac1_tx_clk_src_125),
-+	FMS(312500000, P_UNIPHY_TX, 1, 0, 0),
- 	{ }
- };
- 
-@@ -736,12 +744,12 @@ static struct clk_rcg2 gmac1_tx_clk_src = {
- 	.cmd_rcgr = 0x68038,
- 	.parent_map = gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0_map,
- 	.hid_width = 5,
--	.freq_tbl = ftbl_gmac1_tx_clk_src,
-+	.freq_multi_tbl = ftbl_gmac1_tx_clk_src,
- 	.clkr.hw.init = &(struct clk_init_data) {
- 		.name = "gmac1_tx_clk_src",
- 		.parent_data = gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0,
- 		.num_parents = ARRAY_SIZE(gcc_xo_uniphy_gcc_tx_uniphy_gcc_rx_ubi32_pll_gpll0),
--		.ops = &clk_rcg2_ops,
-+		.ops = &clk_rcg2_fm_ops,
- 	},
- };
- 
-
-base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
 -- 
-2.53.0
+2.43.0
 
