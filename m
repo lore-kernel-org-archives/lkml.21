@@ -1,96 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795940311;
-	b=ekoVAyLbt2Ece/clnQ0XS7cpjVNwMIji6gMQebncWKT8E1m8k3VJ9arWfqMd7hx6T3zG
-	 QqW/vowkSaDV4VxKIi2GfEH4brTZeoK2n7uFPUrQUbjxVnonHWro5IuufO7f8y/HZ9nKs
-	 1X6wmsvZcPWPUQvQhHnfIln+NhD1SxXroWBsCx7NOcXHad+TzPvcCFE69pb3//YBCBIdM
-	 7UN+3iIXXKDYRjA9dnz8wiG2nZAB0/ByWzrj0tu01d0lr0qoUkrQrLIy8AY9yYpNCAtFw
-	 yef/1TEdHhe78sXhSYrQDHsHPVelGDlHJaWof8a40IWMYMLvITA0CYoEKkgDDMQl3Dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940311;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7LThuvAZ219TzpYwrMPiAqbpeZGoLDYdnFLXIUU4pvY=;
-	b=M3BqCUU8gskTwFG6Ez5zRGGhfIUFIuXNoVlqlEny/C1tQ14SII0vw8tZ/+k3Ol05wPX3
-	 w+V9E6voOhqQDFviDHLm3JnHlSZMZPcTGCSHoAn6RwEpINgRxhQiDmy8pmKoaXcD5eftk
-	 eQmPOEer8Wdus2/7p58HT1VHIfZjuf/rA+xENusa2B2toKw/jr9FzaTk2OYyOsHIb+vVG
-	 1gUuWFVg0Cjtx3gJq6YGW16Fntz200rm2n8QFg8FOlHHxyyxn8/jjj6TCEYfyINE9mAxZ
-	 TBq6cXwuCBOFrGsj0JM8VC6nQW6nRPml+2P+FoQQZjg4cdu9zNaigWiN1wwCAOEjYvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dATzFMS7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.0
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013000.outbound.protection.outlook.com [40.93.196.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795940312;
+	b=n+3JfhDweKr3b6fG8BIHSpIDcbFGHv2BuuX5VJhKtCwqCu0j19eOBl6nTlIJ7aCRJ/o9
+	 BwbHP1Nbf9WstMtH7U+kXtLQRyRwtsml0XOlVilYFlUWVXT9K/mQuSyoJ6aW8vHLP3rx+
+	 PlYYgddZVQCStlGHv3gbBhlQpseqcQ79BGsLu+r2WU69rra5qLqeuKpJixbs2CO/6+dHg
+	 zY+GxcvkqS6k6wp1Ng0ahQ+6T1I8qJmoB52VGVInMo7/lMal1XIPplTnbN2kh1NsS8z8V
+	 GHv4r7CLxiaQKrSw0NlkVDG8wYHvzHMndhkjKtW/shf6bnoJXcV6w/Nxl6/xfiSZO7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940312;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/nFtrIR9X3crNLq1mWwJFg2fl3f3/wID56L+j64yLFQ=;
+	b=qB46SazOQUVGDW46VfXrjH2Vyu6UmCWnmgp4VlBx1snpz98tmIH+bq5uzxR11c2em0Kh
+	 rMH+ZNv/i4kwtI3R4Aod79KrGTa23Qm814BzQ4OknU0W8KVwjzlib40Pz/fdp7S0kOtmO
+	 Y2u02M0ihOeYbYRtnsOxBIEJiLTFu4axfaZ4DZzScKyUAh4qUjmbdW10XLYGvvuq5WMg/
+	 DFRxq9Uw7DJ7UmvJGU2ylY6HBceg/569TWXMK11x7qYWm8GgXHMWKiLXsdvfdCwZ8iyZV
+	 2OPZwDamTG+g/7N0Y1yR895IkQfTUol09K1JFU/lRpPJiY59HJE1M7PWDnR2JbuGyyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b="p/PdbzNF";
+	arc=none smtp.remote-ip=91.218.175.242
+Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACAB2606A31C;
-	Sun, 29 Nov 2026 08:18:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACAB2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B25606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:18:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B25606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dATzFMS7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MFS00X9NcHpsO8iWFGQBXKN9I+/DXGuRo/Zh7CDs+BzPzvum+siPVYHY6cVED9bceFSxFzcxC+Fr+kUynGus3Og/6xjsro8iIxT72lptY4HgSIHuEXDsnibzJvBivgU6KFGS6svshekIYedSNOZvJ/NCde3fptqG8xiCkOSI2M0ghYRykyzzEn+7dQMYPYOwnQNM1zNXqhJ6dbACaWe8a94jYq5NKPdCPASudgahkC7UOqCg1YBlrBSNNeEZNv2vQRQg4jKXJWiXsYg2IbuVR1G8IG7+a/ckfZyMfH4S5kdE11RLfayflT/gZ0CcuQpofFz9S7X/TAVgFBtZUo28jg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7LThuvAZ219TzpYwrMPiAqbpeZGoLDYdnFLXIUU4pvY=;
- b=lbYXUkIhOUi+B4En0b+oiy2RYDz0COAgToGpx1EKFLv90PvGsRjzxZP5vdsaZMbVwKm4QChALM5iRxu2J2Z1YmclS7Wt1ebf81BNoLNugTAJ8AEgGfPHjtKznsPaHbmGQ4JhFARfA05MSM+gKl6/si0EHCiB6wz2Uns2gByko6o8DMgJ+939rskEc46CcyVDz+YDSsW2W/jEqnlfvsTMOpkqUPmg+ZqGphp9DtAqPKD0andRgpR4fWJTZ1nZ6LXjlxHrQRhnmoUn2Vf2CLa+FnVNcPT1zuwP2rroaVfggc64DuAewvEgt4U72iarZpzCAV3gsK4rJKtNCRN/gPtMsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7LThuvAZ219TzpYwrMPiAqbpeZGoLDYdnFLXIUU4pvY=;
- b=dATzFMS7GM/q72NZZ4ysO60iMoI4vPfhGtE96FpQfVVoFik1sJ2qJCZPA0nH5AWy41iybQLONaXeR2gDbu4k6RhC1/eOMhID0XyJe5HAP2VqxsQyDqiSsJzo8cLVzoFSwV4rDoy9VrAYwn1YY4aKO2dKmzcAOKUf9NufGmGvx1ay9bLBPrpuYnRrKVzFAn8M8WSbEWpGvKA7YNCctz0FdH5D1+W7yOeZMaALdu+lDe9ZmBrISB7NY6G/qDJt5HWSST3rj1F8eGWTd5OIjjBvr6ohgkt5SXiyLkADX7ryCgN1bv89vHAkzc3hLvOfyugrLZNjuKsohIZ1pZyZhQNhHA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by CY3PR12MB9553.namprd12.prod.outlook.com (2603:10b6:930:109::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 08:18:27 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 08:18:27 +0000
-Date: Sun, 29 Nov 2026 10:18:20 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Tom <tomasbortoli@gmail.com>
-Cc: netdev <netdev@vger.kernel.org>, David Miller <davem@davemloft.net>,
-	dsahern@kernel.org, eric.dumazet@gmail.com, kuba@kernel.org,
-	willemdebruijn.kernel@gmail.com,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net] udp: don't apply socketless ICMP PMTU/redirect
- updates on end hosts
-Message-ID: <20261129081820.GB536787@shredder>
-References: <CAAHj5qjM7BoGKD35gVCn_XCf6ec-LKq7-5_1YMewOYfskyATjQ@mail.gmail.com>
- <20261126080401.GA540848@shredder>
- <CAAHj5qj6fcr0td6uz=8yHnnmuuf2j0_1qdL5kto4O1eHT3XCmQ@mail.gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAHj5qj6fcr0td6uz=8yHnnmuuf2j0_1qdL5kto4O1eHT3XCmQ@mail.gmail.com>
-X-ClientProxiedBy: TL2P290CA0008.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::11) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=p/PdbzNF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bIkXgIAvn7FIKbroYVjYSxSrW1jMkjSeoc3oLPBM5yo=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795940309; v=1; x=1796545109;
+ b=p/PdbzNFrEEa7+80QZbgciEwHSQ0rhljt0uHktFgRtbdNTMFRDwHwsHdbFZ7v4Lj3caH4mTb
+ Jiylxm4rTlLH9ag0l1gKrvRBCKq9ZR9tDukvC+0pXiCMjCQbUvgeOCUoH3JALSnJmWwrF77z/TA
+ aYWegm4La4tUmH/K7X2XrFOAzl53y8vp5zQH/6BVcf2kUczfWV4+G+0JFJ9K1YtsFOvpPW4YygP
+ AeAIzZgPyngtttSfElWAyymi2q9myH+PbYRMcBW5xaBMlRJGK16+3ARn57TV+fPHlmTvxtQnRYd
+ Ykb3kNThSX58AJ1N1Ps7SJFbCEIpYAHIcJs+TabHtbj3w==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 31b759bbeb5ad77b;
+	Sun, 29 Nov 2026 08:18:28 +0000
+X-Mizu-Trace-ID: 31b759bbeb5ad77b
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 29 Nov 2026 16:18:23 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Jonathan Corbet <corbet@lwn.net>
+Cc: Daniel Pereira <danielmaraboo@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Alex Shi <alexs@kernel.org>,
+	Yanteng Si <si.yanteng@linux.dev>, Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>,
+	Federico Vaga <federico.vaga@vaga.pv.it>,
+	Akira Yokosawa <akiyks@gmail.com>,
+	Carlos Bilbao <carlos.bilbao@kernel.org>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] docs: doc-guide: add a guide for translators
+Message-ID: <awvfz5mt248Tu8x-@wyuan.org>
+References: <20261119041009.63651-1-danielmaraboo@gmail.com>
+ <20261119041009.63651-2-danielmaraboo@gmail.com>
+ <awrmgxPwwPICvTVG@wyuan.org>
+ <87pkvok34q.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,71 +76,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|CY3PR12MB9553:EE_
-X-MS-Office365-Filtering-Correlation-Id: 46c23850-d1cd-45e1-e34c-08df4df1586e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|261009223027099003|22082099003|18002099003|10067099003|56012099006|11063799006|261026121527099003|261026140227099003|261022075727099003|261022105027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	DvPdqUn9JqSVSguDMnbkW7BWo8vdZjlZZq2Y3UL/BbFuwWqQtpBAQsWxL/yGsuRKpId5vJdgFVfdN2RjK3N+z/jaj1via4ojXfifHNIKKRljPBrO/j9OZ0acQQiP3q3lHmlABxlYWvpoL5pyEJMiZT7M6bp/CPrlCTpccmILIRcMBVYi4fERzo9Psp2hZAUOLJJ8jAaWiQj5a20taJkfU17fK2P5NXCRjPKihiMhNcu9gj2YWXCfDWpiGKD5n6tqON21f4SuFKLog86YSayQho90Sw4tw30pM0C4nz/+BrGjCIy/+S/Z5rD1wAyOw1umwmAw2HANinOPHkiktqd0pFOr1q2mO7+uJ1QdKNOAH/c1GiWuYS5pGCRupxdRbWygt/r7GpMEBwvnWffRFcD5PFgnHujpnN3WOMFy2noh3wlQqNzBueLXGiLBlC5e+HTU+73/QqciwafJi37FPOpYmv8ZzZk22Jd+yn7gHSyu8t6Eostk/9VlxHEeLIvOgXZ5iimKAA1VtP+PszTbpPT8HO7U3/lj6vA1ZGc9iAuNwyhsPGwWGCXYeKeLl/j7CpH9Hui9eCeJXb+HIYj4AL789DTLvFRrKthr7148r9RccBaztwuAU/zAqyGUfgAcVeHYS9O1P6dt8bikHrggLvjj+mTzC0vxinCt/q0INq7LFfg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(11063799006)(261026121527099003)(261026140227099003)(261022075727099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7KQQX45Brhz4FgNzdghLtzATn5+J6Gtb2G5XMzMXkA2ZHEChI35yWoGxiUs8?=
- =?us-ascii?Q?kF54fc5ovSg+FFVX70Yvdfr7St/jmMMB2Xzr/0akUYE7ql+tTxSP0hLGfTfW?=
- =?us-ascii?Q?AgDOx89e+2ZCS8xy3AcyMD/VA2Q2cXWu4vRB0/TojFfgWX4lkucrhVK2iyIS?=
- =?us-ascii?Q?fcQA2/w2UG4XON8DHsWHEaAJtVOEQ78nuqF78Zi74QjM9dPG21hEK29gCdGg?=
- =?us-ascii?Q?hIHsdRZBMOROwr1gVkApWdduLvJnyI6Td0E6GV4uokLOMXNQ85JaThdx45Kc?=
- =?us-ascii?Q?wH3T6w+9cQmAa3aZGun4VDb216ppfiS+GaT0u8pIv3D+iCWDrsBmAXlXLnmb?=
- =?us-ascii?Q?NgLsw0035IEizyiaZScgfBTLZbYSR9lxFUNhrZsCreDI06LIWZj0awz6GSi/?=
- =?us-ascii?Q?Ipf5xhl4jDqdlfY2FmOEFVXEOtgyJubNnCx8y4GHwsKx7dqPUQtSl298XMwr?=
- =?us-ascii?Q?8+G3ElJlxOW5jZXBYbmRGgDEVP7GO+BrOBihq/0Ua94ehErrgPj5VpfLixsY?=
- =?us-ascii?Q?RcvGCXDrJQtm2u1Rzva2YHADLYGbtvlf8KoBODrB3Bl69AKm/UHOE6bkLIe1?=
- =?us-ascii?Q?KyYlqB867cuvdW/FsHVhAABpKMeIdvwK+Sd0XMYEhDFuGnjgo8E7+pQaCHVe?=
- =?us-ascii?Q?eFz/6UwxPFL4E3EjkPsqsdYw7AYv79P5zxM211L8dS0TXdKjDUEdWTwQTV8x?=
- =?us-ascii?Q?YeXAKvKQc8+/yZ7vKJAELYInZFHIvvshYcf1aH1hjwCD+K8eaePdxzmSKs33?=
- =?us-ascii?Q?SgoS2JCQU8b6fdEYQPH4ZviulKn6Fq3ISpFpsvqwOQ+TJiIkRuEKEuUg1LB2?=
- =?us-ascii?Q?Z7cEIxoOSwt9yUplskoAHK2Tt855h58CBNmhRakmHadELNEC/uTMRhceOD6B?=
- =?us-ascii?Q?7+Wy7LayTIreEzdaJ2fFXYH+CdmVPUZnfIcoA9Qd7eSuTQK7L2lb2jc8rMH7?=
- =?us-ascii?Q?htBqhBXcKxcpqQ5Iqx0UF9hnAHEyQdSBHVhWW/GiTGJVDB+Xj9uRY9bbVztw?=
- =?us-ascii?Q?/w7OIuMl2QBpUEa0kbrh1d2EuQ+U0AI9nTr6vjkneD+H9kOUfV7TI7hr50mX?=
- =?us-ascii?Q?8Mxao+myPY5yJNv5u4s3uFv2IIjecL9w3O3UucSLf36vxl2ZkmVsAK65R4tX?=
- =?us-ascii?Q?2PIdAMMgYaUPL9VTBSxPJulF/ZEq02zz8M2DwGlUV95RWXqmnS3paAGhjTnd?=
- =?us-ascii?Q?mZYclLA1l2tX+i2PbH+AZfmWDb0rGQVfmOgAw2tBmC17r54wa/iClpvOV2hq?=
- =?us-ascii?Q?5kfpqUXU6Pmvdx9luUVmZluT1MpeIm93CI7moDiTU+FCnbQMsyt56vidAkg8?=
- =?us-ascii?Q?dpYa3bzrLeERmFw4ViXbtlVNyOgbz0pjxG4tXox63MZ4Wsk2cH4rv664CL/r?=
- =?us-ascii?Q?6Hbm7V7lTh8A2o+ABPi08kwn34fV5FwiO6pVkhiPWt/zf9bd6pxiUEd4lVNY?=
- =?us-ascii?Q?d3YIlXjkBipGfYMiwqbTQFX/vrYFeLZLm1rSkZsYBDvsCHZ89bbczSfdgV8o?=
- =?us-ascii?Q?j+TP+TeDoAGYlIGpLX3ltutlYISF7v4xWXmaMXmPEKxOVHt7zZtHp1cC2xy2?=
- =?us-ascii?Q?O6UI/EDS5Bb2A5Uvu5DygpIkMvRWy3CupgCNe0wHc5195ImGZUyHKVMLFuew?=
- =?us-ascii?Q?ghzki9tYaf7nWj6YRDnknqTuvRTrrTPKhoagt7vnPKsIqceaZFbdTSb9TrgM?=
- =?us-ascii?Q?RfpA8ScP8zNrRZ+hJ2nMdOA7BFMjrJtVudZKHvogkDOV7F1t?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 46c23850-d1cd-45e1-e34c-08df4df1586e
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 08:18:27.6747
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4jZzxtCiwKpm2yWWw50RnIvL+7usjiqELWhyYXLJbxk+eRC29ZX7jsFSWl0wbGAy23yCGvMntjx9xVns5q2zNQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9553
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87pkvok34q.fsf@trenco.lwn.net>
 
-On Sat, Nov 28, 2026 at 01:54:20PM +0100, Tom wrote:
-> How could an off-path attacker probe the FNHE cache to discover the
-> ephemeral port of a connected UDP socket?  Prior to ac76cab and
->  ac76cab50e89.
+On Sat, Nov 28, 2026 at 03:22:29PM -0700, Jonathan Corbet wrote:
+> Weijie Yuan <wy@wyuan.org> writes:
+> 
+> > So sorry for bringing up this matter just now, here's what's recently
+> > re-discussed in zh_CN:
+> >
+> > Some contributors are adding unused (not referred) labels when sending
+> > translations. Basically, in most(?) cases, they see this label in the
+> > original English text, so they add it accordingly (and with "sp_").
+> >
+> > So far, sorry that I haven't systematically investigated the situation
+> > where these labels are cited. But I have come across some examples where
+> > the labels in the original English text were not used at all. So the
+> > labels in the newly added translation will definitely not be used. Or
+> > there is another situation where the labels used in the original English
+> > text come from articles that do not yet exist in this translation, or
+> > vice versa.
+> >
+> > For consistency, on the Simplified Chinese side, we have roughly decided
+> > to follow the first principle, that is, do not add labels that have not
+> > been used; if it needs to be used in the future, then add it in the
+> > subsequent patches. However, it should be pointed out that this might
+> > require more work from contributors and reviewers, because sphinx does
+> > not warn labels that are not in use; therefore I mainly grep them every
+> > time.
+> 
+> Seems reasonable.  Even better, though: if there are unused labels in
+> the English docs, send patches to remove them.
 
-The original attack is described here:
+Yes indeed, I forgot to mention that I'll proceed to see how to insert
+the content here into our current docs soon. I was a bit off last night,
+so also, what I wrote above ended up being a little awkward and
+incoherent, ouch.
 
-https://dl.acm.org/doi/pdf/10.1145/3460120.3486219
+Anyway, I don't feel strongly about whether my comments above need to be
+addressed in this series, so the series could still go in for 7.5? We,
+or I can later send follow-up patches for discussion later, since this
+affects the English docs as well, not only translations.
 
-And it was mitigated using:
+P.S. I saw that you were in the hospital. Hope you're feeling better
+now! :-)
 
-https://lore.kernel.org/netdev/20210829221615.2057201-1-eric.dumazet@gmail.com/
-
-But this mitigation was proved to be insufficient.
+Thanks!
