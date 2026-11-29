@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916482;
-	b=sLl33nZYVLUAw+fwIcdwFh8S2/q/YpJhBwClke2HG6Fh8wqmOxvZpZb5xcfAQIWBfpHr
-	 KMp2tIO5oqTywalm6F01CE0USjjX3VJiQ9awa44X/F0rzx8l3BYO32K+mz9eVIGdhBlxU
-	 E5qFBGTUKVrLOoTB31bQOkfPZhgI5y1qK1qu7QNMNY4WcZ2bMSDE53YCMomzlzw8xPe5h
-	 SiyTM+dhcuaS4W7prZ7ZaKcTughenMKmG9OinY76gnyRgPvlSCOsYNQzJS3zb4zeVik5m
-	 SaHTJe77Ke38H4Uxyi6Fx/e3tppHT0IOkRKcWNXthcbWBuXu3SyN4+un/vvKgrkpKPg==
+	t=1795916484;
+	b=CbnlIS0uwUmV5CZBa+lIsrjP+F4tATYoHK36Sd5jQc8CVtYMRN3l4ZIY+/7OPtMWGze7
+	 7mnullDdV7xbXkK8CxZ4lWdR9b12wtcgb2vKDaB+DwciYpIoAfdM2n0rB0/H0WQomqN85
+	 GPgpXVHzZt2BD/CRAyyVeEacUNJo3JV/Pd9VT+JhUNgFMZn/nbSfv3EpwBP3yRXqHqBYr
+	 Ma8ZDqsNkB47EacFyUKZlbOXimnrYuJVwDPGwvvBSXuqTFRgbg+DZpt6V2wZ7wyRp2pOd
+	 7A5zcBsXRVFuOLDPy446Dk5GcEE9F1bc794Zc547vmocZsKpxDMeRaWU/xX/wy4Ii7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OFoavDw1AHC8yEUrsaOp9SqI5ho+bC7qjr8aMEhXnNg=;
-	b=LsKdM3J32Ktc6WgXwr1ZT5kX8y22pOuXJew8WtN7axDfgOEgnw5T0K/tPI9aFmiQBebv
-	 fpritUnmXZcnnRKNH7REVbxlb98QkqQmyz5Igbko0Ehqtojbz4TGeHEIFwTr/CB7PMV4/
-	 0Qanor8IlTOcVMTV3j+ip1cZLkriZwYcynvkbsj7uy580budf1ZkvygSaD7zmppgdzVWP
-	 7LmFsIVLsSgWxdI+ziT4TYEAradbhKBUQctsjoLBokIlI4J08pecuUviqzSYlurZd5aUb
-	 FyS8sNK14b+/tSbAeUl73O3+giTRZLScf7iFg7lalAzVaiArmoco3B2/mLk2cXx2NlQ==
+	bh=kSj7pDrXAP+/hvwKTbkrZkuMCUjQH8GFPL5O5FPIsdA=;
+	b=QdjUFOZz4rMRCGeZ/WDOmrQJnmzFLgiUulx0xxuQLb4v8aNkPtppNRjj3jGyDroLyI7w
+	 EqjU7zamAPNKfjLheQPlQHBmX96Pcdq1un9O0lZePGS/gXTb6mdraTKG1MJ2Duw9QV/0D
+	 8SmvInf2aojVXUWq8fnOHCQebRQnHjOZ+LALK1SAYDG8d4ygy9pGAeVihELtfM+8qx6vq
+	 70eJ+Gs0O78V0EB0AAfMgpYlF/p8bl0E7WPkR81xpJUSuT/21lehU7BMWf4JeAq5Gnptr
+	 FjDNVQWHhtso47eXAr4PJre6YBaU8m18xScm7WZHPGgCuNmQW+LOz9K1wVsygGv9CfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oXuwQGS4;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLqcBrwR;
+	arc=none smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C7B606A681
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C7B606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F69606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F69606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oXuwQGS4
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9496317b730so1075763885a.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLqcBrwR
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5366ae57896so94558641cf.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916480; x=1796521280; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795916483; x=1796521283; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OFoavDw1AHC8yEUrsaOp9SqI5ho+bC7qjr8aMEhXnNg=;
-        b=oXuwQGS4IZHqw0IGP8zWnlp6uGXW7VE1324Cdy1L6QQxfSFqeA7qz6sNnO+Jt6ebKo
-         i1nTacy2w+zWGsRV39NRglwTZPHiX+cjT2seIfL9i7wSBlmAkxhGeKJ3oVoF/Nh2KsJV
-         Uo5DG54xLa6R4bpR2wUH7z0umyN0y0NSMxKaQdc0mJ2gL3a6QrqO/v4KYOltm6b/KgxB
-         3hd0G07ngdXvUrpjQxcUVn9uw2nKUXvrolWxo9cTt+U3L34reed31TCr7s2BffB82eGh
-         4UqOQalOe6bmAE7OHjqpTimXMrXgDos0HoXGbL1ex/U2mowHV2ydwp2NAek+DCWvy77T
-         Ei5g==
+        bh=kSj7pDrXAP+/hvwKTbkrZkuMCUjQH8GFPL5O5FPIsdA=;
+        b=FLqcBrwRjkCsFDAoxY+Jq25zu2n8crRBGSjVVEbPeQHCDuDyMCIgyWj9zup6mXnErC
+         yGSmoXAL6c3cq6w1peSuf+18j4QqE4RtfKbS3oyoXQtBzyhmKwFst5ygdrtdOMvp+3On
+         nmMySgh5mjulBHHtoc/jNd0/NJeqV6jPl3velxsg0V5vh2NC0CwICjPkPp31He/ETxNB
+         ZLNHs/MI2V66Yh9W0iCEuFtrByrlCp5kSBqJcNSaYopSqvf8xe/fBEbD3TccaCzfF5CN
+         eL40HJSzoBg1I32U7D0L34JO5xRASo0DbZri3X6Qap9/GAcIN23MNHnbsncky+ko2+AH
+         V5jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916480; x=1796521280;
+        d=1e100.net; s=20260707; t=1795916483; x=1796521283;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OFoavDw1AHC8yEUrsaOp9SqI5ho+bC7qjr8aMEhXnNg=;
-        b=PyM4Dzmu1ZOuvx9hxqa0zGj7655loHzPRrT1OrEqL/+Oon0yIzHNANa9/eNFrOLS2b
-         iAQRKyN8CpiDsk8tDmXT5LLvzJ4Jw5FYSSJUhdBwP0F+eogDuT/FqOcnwvll7CHBVaGs
-         ue0nEiV02bfqGelwyzjxG4tU8nGiB8YdsUoqSB+UP1iwp+EOP2fTlnC6kpZ5f2JUo5Be
-         2qXNrsFGG0wemIuc+r57rRvsjAu3DW7UNpqxWMBAB9f233EuZqMxa/iljHHANtBRGW/2
-         yBPnyntZYR2xYuENQiQtR3w2JT9JOdm2CxasjWUT0/llG1ssCQ2JmxW1g3MduFjn0p69
-         tCNA==
-X-Forwarded-Encrypted: i=1; AL+hErFqV1wMky5Sk4zlf5p8W0dN2iX2nBYxUVMN0eFXQya/4nbpImg+Ue8oqsT6g0qNXA0G4SEmCKAINFGnT50=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SuYX6At5VVmMQ4q1y6Ygrpv7OJccDQZZHJh67k2vGAN+A67lH
-	CEIYU/BionVgIDH4ZQ1w0P6WrKLfCZIOKOv94LGo/T5WCEutuSyF2VIarBCPqB4nSo+pDg==
-X-Gm-Gg: AZFdTZd8tZRTHI/hQapbUcTTH0KNZcYczPTwjvAqKgkc6wALw8PNMqUF3KmzkjN2zEQ
-	Toyxww/evs7CiegY4hsCrHRWd+xq+Vwr0WqvmbK31Y2+lPMKsOr9aosFI4CoCY9mg4FNVtApxyB
-	eA5aOdvG9fqCx/qxAHQLGhTSBfuNAg6nudnma+54802cAjOKovay5vv7iQE5Yyj5voTQeVJ7Ur3
-	bmJ36+EkWtm/EYlc266DAikJItpSx4h3ECAoPihZlUoW1Pmw5DB2sFrVuqAn0AtE2oORrsF7oJc
-	4zHHhiMUsSXptvxg73o0oWBxlogNKBS+I//QvmhHuOoNei0TTNmVtCiTEEdO7HWDQhXsQeFPwqz
-	UUQiTwAZ2dHS7Y307D76JEau3MhVLNH/5ru2NmDsJIjSVFmH6+7eQqCXIqEWHnR4Ex2VfhSSdN9
-	kV84ALpOlX57Grz4mRvvVbQ6wl7dI28Nm4cby84f4x9rysUvBVYb0UcCrqm1eOGwrC8g4Er37rg
-	vna7XChVOM4dNJgFKKlnHHSjXoXGptCwqMdEdW2QO0nB4K0J8C8s2mEMSK8t7HRpGfCX2Xc2Vfs
-	Kfqfcbn16W1sLIjkyGgZ9m06I3EHHfA5sU+IyONM4QSciuVoOvHsBZNyn14mTy5XI19JrmMDhez
-	0n2wV
-X-Received: by 2002:a05:620a:199b:b0:93e:bcbf:4ad with SMTP id af79cd13be357-949ba9cafe0mr5421254085a.33.1795916480693;
-        Sat, 28 Nov 2026 17:41:20 -0800 (PST)
+        bh=kSj7pDrXAP+/hvwKTbkrZkuMCUjQH8GFPL5O5FPIsdA=;
+        b=Y2a45ORVnhS21OxCTLIrCTUGEKqSBupnhX8z7XYyquuh+v2YGCZRQrIlEEqV4SejcR
+         aaMfjUf2M1+iteMQ+gNJXg5dgYq3HRqOhW0sQ05YRCJmGUjbg5rS+HUAbBWG/7oFgQwK
+         Kb92ShjrFUFZD7JWI78oysUOVxHlRisGfF/+bQRsxleWjFYZisDassDAMAX9LX6JlU23
+         E5HgPeWVOzmEG7RRe8M6nYsQ9VBp1VeeM7Z9cR9BZMirDvDVndg9NoDrAHb27HR3Yuad
+         8uu2mrJ7JCNHM6K20bc60372kpIzwDt3LCfLrxVOrqoC2vbNvIfPSd3SlYEt4NnbM9YO
+         1FIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGej3yOJoc+PwFYiMPh95FPbg9Jq/dU2AW7/ST5jYmQWQni5CL5x3iNEWg1dOGLKcYA+ky4a1/MbmV0QUA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1oM9Ixr9ZZuKrCXY3TJJFBo9Me0NgyrtgGMefcBOI56Th7fud
+	Q+sclvyEGbu5LhJGUL405qqOm/6kMX5epAoXIhMuWJhKKOIwW1UQozd4
+X-Gm-Gg: AZFdTZe+uVCqAFZMok0Sj71zJk9J5hH67bqmbiZY/027e7WM9P6xFQAjAXgBtybVdx8
+	4cJXHbD9vUV1jPhnfUCEwXMAZvLXV5vmtQq736nI4PkCbH2myQbOERuwK0aGjtNeWrqKYyZkdRh
+	cfXMv1RpKfJMPQ1S9zE3tIvajUDVRlLxKKQimIJSi6p6+5zW3vnOzKU9y3ahO9tqz0welu9XMC/
+	OjbTT3ygb9kxluVFY882ZvOzMUGmBvsrlxOxhKgu0haxqRiEnVwPUNZ2oKzQhFk209Y8BPK23Rk
+	ymgWnwgJ7ccChZe/+gjmVWEl1AvbfGlZdqlHzwLbEleM4CED2IaEhNkHWZKtLfDKCPuRAVuAgFm
+	i+8IYUad6aABC4dGWnem3z6l2C+auiXBFaA6u2kQm9kug9SIBaOcu4lVjK3YerTG2GTv9s94YeF
+	FIHVjd0jlzNcbZgpcRCR6TfWqFTa/Ylci2FvfKvl6O03Kr6c1dL5Cq48fPiTgPBvfVPKwYgLL3y
+	FwFgWITrRbPLpahkPfEEuGz0MvL7xKO7IxxhUw/qeVJFLg8Jw1Rgf/L+Xc8NJlgY9u8QKnKVqzU
+	SLsw4WvzcWV4VR1qcGSiQ05VC9YqDSssV3og8snMmRoQuHVP/kWUh0Vuew4k8bZC2u50XRFb7TA
+	E9JHR
+X-Received: by 2002:ac8:598e:0:b0:55d:2f53:4e89 with SMTP id d75a77b69052e-55d76aef4c7mr552707481cf.71.1795916483270;
+        Sat, 28 Nov 2026 17:41:23 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb38319asm2196242785a.16.2026.11.28.17.41.19
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78451407sm247792091cf.2.2026.11.28.17.41.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:41:20 -0800 (PST)
+        Sat, 28 Nov 2026 17:41:22 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH] platform/x86: isst: drop members from isst_perf_level_info's kernel-doc
-Date: Sun, 29 Nov 2026 04:41:18 +0300
-Message-ID: <20261129014118.57344-1-ndokutovich@gmail.com>
+Subject: [PATCH] vduse: drop the stale v1 member from vduse_iotlb_entry_v2's doc
+Date: Sun, 29 Nov 2026 04:41:20 +0300
+Message-ID: <20261129014121.57356-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,29 +101,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel-doc lists @logical_cpu and @clos, but the structure has
-neither: it only carries the per-level fields.  The two lines do not
-belong to it.
+The structure used to embed struct vduse_iotlb_entry as member v1.  The
+fields were flattened into vduse_iotlb_entry_v2 later, but the
+kernel-doc still lists @v1.
 
-Fixes: ea009e4769fa ("platform/x86: ISST: Add SST-PP support via TPMI")
+Fixes: ebcff9dacaf2 ("vduse: avoid adding implicit padding")
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- include/uapi/linux/isst_if.h | 2 --
- 1 file changed, 2 deletions(-)
+ include/uapi/linux/vduse.h | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/include/uapi/linux/isst_if.h b/include/uapi/linux/isst_if.h
-index 40aa545101a3..7092771bdf4c 100644
---- a/include/uapi/linux/isst_if.h
-+++ b/include/uapi/linux/isst_if.h
-@@ -260,8 +260,6 @@ struct isst_tpmi_instance_count {
-  * struct isst_perf_level_info - Structure to get information on SST-PP levels
-  * @socket_id:	Socket/package id
-  * @power_domain_id:	Power Domain id
-- * @logical_cpu: CPU number
-- * @clos:	Clos ID to assign to the logical CPU
-  * @max_level: Maximum performance level supported by the platform
-  * @feature_rev: The feature revision for SST-PP supported by the platform
-  * @level_mask: Mask of supported performance levels
+diff --git a/include/uapi/linux/vduse.h b/include/uapi/linux/vduse.h
+index b7f8c04a0a44..2fb458ea7ef9 100644
+--- a/include/uapi/linux/vduse.h
++++ b/include/uapi/linux/vduse.h
+@@ -298,7 +298,11 @@ struct vduse_iova_info {
+ /**
+  * struct vduse_iotlb_entry_v2 - entry of IOTLB to describe one IOVA region
+  *
+- * @v1: the original vduse_iotlb_entry
++ * @offset: the mmap offset on the returned file descriptor
++ * @start: start of the IOVA region
++ * @last: last of the IOVA region
++ * @perm: access permission of the IOVA region
++ * @padding: padding to align @asid
+  * @asid: address space ID of the IOVA region
+  * @reserved: for future use, needs to be initialized to zero
+  *
 -- 
 2.43.0
 
