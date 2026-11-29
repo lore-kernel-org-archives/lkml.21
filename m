@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795957318;
-	b=qApBrVyUIxQoAyIYcb6ncxkn3GGfWvg2UyAwIKa1jAC7MFTpV4IYEBukLpNRErMvIeqU
-	 +GVV70pdZ4h2VQPiS9kiQ7+ktzUrwthcBmqDvdBWIcSNqNtp4htWA2P6ku0FYhg8pt8OP
-	 MsjzU5UQoiXhwPvZ5I484BFLfKLLvRnnuNoQpQDFRxz5CX+rZvMe7hABgLCTb4fe74V+s
-	 QlRVnyTPR67YS8TLXfP23RblCmUFg41RtmXRMHgFnaZiTRkppf6QVdiArIx6Dg0pQtLLN
-	 ouwmBNEwFFKNboYJhBDbLO5keN+Xzru9UPZ0TZa0T0OxGAXIAP81u4CRxqqS7S0NXoA==
+	t=1795957320;
+	b=dZuneDYLfUdzu3yzXBJVcxDo0SopFR75UHc8cjmytYTv5Z5MctbW3JII1PD60Y9N1K/n
+	 i6c12NR2W5ydxltMzgZOCUrKogPfQHSaU2Lj1i0uxVOdxj2A84GZ8cpqCvBsqNzmfv8X3
+	 ARt7bmnXjKhIY9+4qbviprmX2ZwJ0y9GtO8SCU/cUL8nepbD9WdKeWpqDMaoASOuzEbRG
+	 oyOSTyP3eEeD1TPSW98yAoOyqxvPAgYznqFdPkD9Vrk7mbhC4hlW+9yCtSSZmffrIuEab
+	 WVpqM9rdamnHhZT1N8P2mOHmkCntSE87JxvoIU0EsmoOqUztT2/I8d2bfcAEWbjFQzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795957318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957320;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=EU8D9ve/ssG5uQMPZ+Z278qw5+jlVjB60K2BKYicl68=;
-	b=vfWAY1qqIEAV7LpIYZQQqPENDS7nbzJRLGJBKtsuE7kHueA7pgOzApMbgYLpbxB+dWE2
-	 yxg7XLDMHWAml+olZkFGfOw2b3YxCZUWJlrPVVRczsSc4RTU9m3fDNbiuxqCHg/N53ymX
-	 DrmXCB0VksOuR3txhogX8m8+ou7tW8rJMZI7M7M+kUSEtR4k6uIjhcttmn7HVzg7R7nf/
-	 d7qC7T+gmweqhWeFCWGDQGB78JeeCcPYv0bKdjbl2w6eJiHqvj5twVjHn7f3KfhpYLMcf
-	 XuPGFJHyiN8lKxEUOiImT3Lsj0tHnCjQ3pRJAM1uzoLypk/luxr9WmG+fZLRo3B70ZA==
+	bh=I7N1H8nRIUPfsq5YllUOQogPmWxLZ9/ie/GNDxTEQv0=;
+	b=mQO1JDrdawuxNqS190WMGQ5dIaHr/UGfCxFW7LXR/mbZFZt9NdRCesd1MXZrr1uJ8EiE
+	 iDs9AOO9Kgrx6ml8qJBujRDoqWb3FkN7L8XvUJ23FCDG6Jt0ccej98b0tZgyxK4tjeHkS
+	 UzxWiQVA69S37PMMlr4J+OJ5xOEMrTnWnEb/OqwogWb2LgEELB1ZxRZm+0Wm6JdG3rnVs
+	 8P5mO6L7aFggKIUFd/MirfKTLZFk4DfR/1JMnfI4PEIUPH17GGxKKGAySRFr9qb0gKbHj
+	 OSnECr3fgv1uwYHJn26E6Ril6cEDqWM6LqL5duYQuzzXDV2EdEn/oA/5ZuuaL55St/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0wJjlkV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zea0cnYi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33271606A31C;
-	Sun, 29 Nov 2026 13:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12362606A323;
+	Sun, 29 Nov 2026 13:01:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0wJjlkV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33E681F000C1;
-	Sun, 29 Nov 2026 13:01:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zea0cnYi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD08B1F00896;
+	Sun, 29 Nov 2026 13:01:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795957317;
-	bh=EU8D9ve/ssG5uQMPZ+Z278qw5+jlVjB60K2BKYicl68=;
+	s=k20260515; t=1795957319;
+	bh=I7N1H8nRIUPfsq5YllUOQogPmWxLZ9/ie/GNDxTEQv0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k0wJjlkVPzb2nA89NKlkedJgok4lX/wMMwyIeUnwBgFE6XMvTl2WUwZNDVuqUKGFY
-	 fBd8oV/a1UIYLF0PcHRWV8btoF4unjLNT672ZHuE5jItCJpMqsnmf/RmgMa5Q1o/d1
-	 bnEyTFHyqSEoo9dls05oCCKlORP09FJ+bOIlJMh6OgjM0KS2VQs13/v5h9cey59TDX
-	 3xE7jqUQ+hl37F4I98QFgbp/n3esCryFDd+gIbWJvZUhDTkZEb1qfD68uVQ33/gAag
-	 BFVyi7ilsUmoDkFYOkwPAQBjk4Pfg91N+ZfTgdop39vO10VCO+iGMbaZNybimkSOTh
-	 M9mJRO6RwnSXw==
-Subject: Re: [PATCH net] tcp: do not BUG on an unreadable urgent byte
+	b=Zea0cnYi+0Ov3v4++4YhY5SL13loU5lKbYNL9VRK7gt2EoBlx6yMLuVXdaKYqP7oN
+	 qJHKyjSqwg4CGq7H8FeW1pf59JP/SFfFWaiRMprHWpaQwk+/HQ8jZrl+kIAtz+dRJg
+	 NbjxJ3YiL7QYUXYjDCRPkcODhONlFwYdw30tMv+atG/8Y+/XK8eBSEFKDHayQSJyWN
+	 jDWgPVULyF4Bwqvv2oRkDqH1PIHhvwE9h3W23VkrnUw+vwJrSu33mv04Bwvqppo7bf
+	 wQdsXGYVTAp5Ufe5XFDZ/Omwe83/WTbXCLyS/VnTWRIn6PKjHCC1iSTcPqAq+tmJTm
+	 K8J3+2NpAariA==
+Subject: Re: [PATCH net-next] bonding: undo enslave state when XDP setup fails
 From: netdev-bot+sashiko@kernel.org
-To: graypanda.inzag@gmail.com
-Cc: edumazet@kernel.org, ncardwell@google.com, gwanhyunlee@gmail.com,
- kuniyu@google.com, davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, almasrymina@google.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 13:01:56 +0000
-Message-ID: <179595731672.3146.1831155978625976646@kernel.org>
-In-Reply-To: <20261125124212.4145820-1-graypanda.inzag@gmail.com>
-References: <20261125124212.4145820-1-graypanda.inzag@gmail.com>
-X-sashiko-severity: Medium
+To: hangbin.liu@linux.dev
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ bpf@vger.kernel.org
+Date: Sun, 29 Nov 2026 13:01:58 +0000
+Message-ID: <179595731839.3146.9352124638865415714@kernel.org>
+In-Reply-To: <20261125-bond_xdp_rollback-v1-1-35dddaa337ba@kylinos.cn>
+References: <20261125-bond_xdp_rollback-v1-1-35dddaa337ba@kylinos.cn>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,7 +68,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,145 +76,216 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message says TCP_URG_READ "lets the receive path
-  skip the hole until copied_seq passes urg_seq".
-- [Low] The commit message describes the bug only through a synthetic
-  reproducer (a test-only netfilter module that puts a loopback MSG_OOB…
-- [Low] The patch gives TCP_URG_READ a second meaning.
+- [High] The second bond_slave_ns_maddrs_del() that the patch adds at
+  err_close in bond_enslave() (drivers/net/bonding/bond_main.c:2402)…
+- [Low] The patch fixes leaks visible to users after a failed
+  bond_enslave(): stale promiscuity/allmulti counts and synced uc/mc…
+- [Low] The commit author is 'Hangbin Liu <hangbin.liu@linux.dev>', but
+  the only Signed-off-by is 'Hangbin Liu <liuhangbin@kylinos.cn>'.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the
+  bond_enslave() error labels the patch extends still do not undo…
 
 --
 
-tcp: do not BUG on an unreadable urgent byte
+bonding: undo enslave state when XDP setup fails
 
-tcp_urg() used to call BUG() when skb_copy_bits() could not read an
-urgent byte that sits in an unreadable fragment. This patch removes the
-BUG(). When the copy fails, it sets tp->urg_data to TCP_URG_READ and
-returns, so a later segment cannot retry the stale urgent pointer.
+This patch adds undo steps at err_dec_slave_cnt in bond_enslave() for
+the ns maddrs, promiscuity, allmulti and synced addresses when one of
+the XDP checks fails. It also adds a second bond_slave_ns_maddrs_del()
+at err_close, meant for the case where the new slave was selected active
+and is then demoted on the error path.
 
-> tcp_urg() checks that the urgent byte offset is within skb->len and
-> then calls skb_copy_bits(). The byte can still lie in an unreadable
-> Device Memory fragment. In that case skb_copy_bits() returns -EFAULT
-> and tcp_urg() calls BUG().
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
 [Severity: Low]
-Could the commit message say that any remote TCP peer can reach this
-BUG()? Could it also say that io_uring zcrx receivers are affected, not
-only Device Memory?
-
-The reproducer described is a test-only netfilter module on loopback.
-On a header-split devmem or io_uring zcrx queue, the TCP header is in the
-linear area and the payload is in net_iov frags.
-__skb_fill_netmem_desc() marks the skb unreadable for any net_iov netmem:
-
-include/linux/skbuff.h:__skb_fill_netmem_desc() {
-    ...
-	skb->unreadable = true;
-    ...
-}
-
-A peer that sends an in-window segment with URG set and the urgent
-pointer in the payload (for example with send(..., MSG_OOB)) reaches it
-like this:
-
-tcp_rcv_established()          /* slow path */
-  tcp_urg()
-    tcp_check_urg()            /* sets TCP_URG_NOTYET */
-    skb_copy_bits()            /* !skb_frags_readable() -> -EFAULT */
-      BUG()                    /* before this patch */
-
-Backporters and security triage need both of these facts.
-
-> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> index d9a66a1342efd..50c0da17923e4 100644
-> --- a/net/ipv4/tcp_input.c
-> +++ b/net/ipv4/tcp_input.c
-> @@ -6390,8 +6390,10 @@ static void tcp_urg(struct sock *sk, struct sk_buff *skb, const struct tcphdr *t
->  		/* Is the urgent pointer pointing into this packet? */
->  		if (ptr < skb->len) {
->  			u8 tmp;
-> -			if (skb_copy_bits(skb, ptr, &tmp, 1))
-> -				BUG();
-> +			if (skb_copy_bits(skb, ptr, &tmp, 1)) {
-> +				WRITE_ONCE(tp->urg_data, TCP_URG_READ);
-> +				return;
-> +			}
-
-[Severity: Medium]
-The commit message says TCP_URG_READ "lets the receive path skip the hole
-until copied_seq passes urg_seq". Does that hold for every receive path
-that can see unreadable skbs?
-
-tcp_recvmsg_locked() steps over the byte and clears urg_data later:
-
-net/ipv4/tcp.c:tcp_recvmsg_locked() {
-    ...
-				if (!urg_offset) {
-					if (!sock_flag(sk, SOCK_URGINLINE)) {
-						WRITE_ONCE(*seq, *seq + 1);
-						urg_hole++;
-    ...
-skip_copy:
-		if (unlikely(tp->urg_data) && after(tp->copied_seq, tp->urg_seq)) {
-			WRITE_ONCE(tp->urg_data, 0);
-    ...
-}
-
-io_uring zero-copy RX also receives net_iov skbs. It reads through
-io_zcrx_tcp_recvmsg()->tcp_read_sock()->__tcp_read_sock(), and that path
-only stops at urg_seq:
-
-net/ipv4/tcp.c:__tcp_read_sock() {
-    ...
-			/* Stop reading if we hit a patch of urgent data */
-			if (unlikely(tp->urg_data)) {
-				u32 urg_offset = tp->urg_seq - seq;
-				if (urg_offset < len)
-					len = urg_offset;
-				if (!len)
-					break;
-			}
-    ...
-}
-
-Nothing on this path steps over the byte or clears TCP_URG_READ.
-tcp_recv_urg() also returns -EINVAL for that state, so recv(MSG_OOB)
-cannot clear it either.
-
-Once copied_seq reaches urg_seq, will every zcrx read return 0? If so,
-io_zcrx_tcp_recvmsg() turns that into -EAGAIN, and the connection stalls
-after a peer sends one urgent byte into the payload.
-
-__tcp_read_sock() already stops at urg_seq for readable TCP_URG_VALID
-bytes, so the stall comes from an existing read_sock limitation that
-this new state now feeds into. The commit message does not mention the
-read_sock/zcrx path.
-
-The commit message also rules out clearing urg_data because it "would
-drop the urgent-byte hole and make ordinary recvmsg() hit -EFAULT on the
-unreadable byte". On a real devmem socket, wouldn't plain recvmsg()
-without MSG_SOCK_DEVMEM already get -EFAULT on any unreadable skb? That
-reason may only apply to the loopback test harness.
+This isn't a bug, but the author address is hangbin.liu@linux.dev and
+the only Signed-off-by uses liuhangbin@kylinos.cn. checkpatch reports a
+From:/Signed-off-by: email address mismatch. Could the two addresses be
+made to match?
 
 [Severity: Low]
-This isn't a bug, but could this new use of TCP_URG_READ get a comment?
+Should this have Fixes: tags?
 
-Until now the only writer was tcp_recv_urg(), where the state means the
-application already took the byte with MSG_OOB. Here it means the urgent
-byte is in an unreadable fragment and was never delivered. Neither the
-urg_data state definitions in include/net/tcp.h nor this call site
-document that second meaning.
+The promisc/allmulti/address leak on the XDP failure paths appears to
+come from 9e2ee5c7e7c3 ("net, bonding: Add XDP support to the bonding
+driver"). The ns maddr leak appears to come from 8eb36164d1a6
+("bonding: add ns target multicast address to slave device").
 
->From userspace, the result looks like this:
+The earlier related fix a978095699641d ("bonding: fix slave_cnt leak on
+XDP enslave failure") carries Fixes: 9e2ee5c7e7c3.
 
-  tcp_check_urg() has already called sk_send_sigurg()
-  SIOCATMARK in tcp_ioctl() reports at-mark, since urg_data != 0
-  tcp_poll() never sets EPOLLPRI, since that needs TCP_URG_VALID
-  recv(MSG_OOB) returns -EINVAL under the "No URG data to read" check
+> diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+> index 776afdb9df43e..a3daf005b444d 100644
+> --- a/drivers/net/bonding/bond_main.c
+> +++ b/drivers/net/bonding/bond_main.c
+> @@ -2364,7 +2364,16 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  
+>  /* Undo stages on error */
+>  err_dec_slave_cnt:
+> +	bond_slave_ns_maddrs_del(bond, new_slave);
+>  	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
+> +	if (!bond_uses_primary(bond)) {
+> +		if (bond_dev->flags & IFF_PROMISC)
+> +			dev_set_promiscuity(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_ALLMULTI)
+> +			dev_set_allmulti(slave_dev, -1);
+> +		if (bond_dev->flags & IFF_UP)
+> +			bond_hw_addr_flush(bond_dev, slave_dev);
+> +	}
 
-An application that got SIGURG but never read the byte gets the same
--EINVAL as for a byte it already consumed. It cannot tell that the urgent
-byte was lost. The commit message says -EINVAL is intended, but the code
-does not document the overloaded state.
+[Severity: High]
+This is a pre-existing issue and this patch did not introduce it. The
+error labels being extended here still skip several steps that
+__bond_release_one() performs.
+
+In 802.3ad mode, bond_enslave() calls bond_3ad_bind_slave(new_slave).
+No error label calls bond_3ad_unbind_slave(). Only __bond_release_one()
+does:
+
+drivers/net/bonding/bond_main.c:__bond_release_one() {
+    ...
+	if (BOND_MODE(bond) == BOND_MODE_8023AD)
+		bond_3ad_unbind_slave(slave);
+    ...
+}
+
+bond_3ad_state_machine_handler() runs from ad_work under mode_lock and
+rcu_read_lock, not RTNL. That means it can run after the slave is linked
+and before the XDP or sysfs failure.
+
+The newly bound port is not AD_PORT_SELECTED, so ad_port_selection_logic()
+picks it up. With no matching LAG it takes the first free aggregator,
+which can belong to another existing slave:
+
+drivers/net/bonding/bond_3ad.c:ad_port_selection_logic() {
+    ...
+			free_aggregator->lag_ports = port;
+			free_aggregator->num_of_ports++;
+
+			rcu_assign_pointer(port->aggregator, free_aggregator);
+    ...
+}
+
+The error path then unlinks the slave, and bond_free_slave() calls
+kfree(SLAVE_AD_INFO(slave)).
+
+Can the other slave's aggregator->lag_ports then point to freed memory?
+Later ticks would read it through __agg_active_ports() and
+ad_agg_selection_logic(), and write through __set_agg_ports_ready().
+
+__bond_xdp_check() allows 802.3ad with XDP, so the XDP failure labels
+can reach this. The bond_sysfs_slave_add() failure path can reach it
+too.
+
+Separately, netdev_compute_master_upper_features() and bond_set_carrier()
+ran with the failing slave counted:
+
+	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt + 1);
+	netdev_compute_master_upper_features(bond->dev, true);
+	bond_set_carrier(bond);
+
+They do not run again after slave_cnt is decremented and the slave is
+unlinked.
+
+Could the bond keep carrier on, or keep stale features, with zero
+slaves? One example is the first slave of a bond that already has an XDP
+program and that fails the XDP checks.
+
+Also, in TLB/ALB modes, the sysfs failure path never undoes
+bond_alb_init_slave() with bond_alb_deinit_slave().
+
+>  
+>  err_sysfs_del:
+>  	bond_sysfs_slave_del(new_slave);
+> @@ -2390,6 +2399,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+>  	slave_disable_netpoll(new_slave);
+>  
+>  err_close:
+> +	bond_slave_ns_maddrs_del(bond, new_slave);
+
+[Severity: High]
+Is there a matching add for this second bond_slave_ns_maddrs_del() on any
+path?
+
+The commit message says:
+
+  If the new slave was selected active before the failure, err_detach
+  demotes it via bond_change_active_slave(NULL) and bond_hw_addr_swap()
+  re-adds them after the first removal
+
+In bond_change_active_slave(), the swap runs before the old active slave
+is flagged inactive:
+
+drivers/net/bonding/bond_main.c:bond_change_active_slave() {
+    ...
+	if (bond_uses_primary(bond))
+		bond_hw_addr_swap(bond, new_active, old_active);
+    ...
+	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
+		if (old_active)
+			bond_set_slave_inactive_flags(old_active,
+						      BOND_SLAVE_NOTIFY_NOW);
+    ...
+}
+
+So when bond_hw_addr_swap() calls bond_slave_ns_maddrs_add(bond,
+old_active), the slave is still active and the gate rejects it:
+
+drivers/net/bonding/bond_options.c:slave_can_set_ns_maddr() {
+	return BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP &&
+	       !bond_is_active_slave(slave) &&
+	       slave->dev->flags & IFF_MULTICAST;
+}
+
+The re-add therefore does nothing. By the time err_close runs, though,
+the slave is flagged backup. This del then passes the gate and calls
+dev_mc_del() for every NS target MAC.
+
+In active-backup mode with arp_validate and ns_ip6_target set, each of
+these cases seems to end at net -1:
+
+  - The new slave was selected active. The add in bond_enslave() is +1.
+    The del of new_active in bond_hw_addr_swap() is -1. The
+    err_dec_slave_cnt del is skipped (slave active). The err_detach
+    re-add is skipped (still active). The err_close del is -1. This case
+    was balanced before the patch.
+
+  - The new slave stayed backup. The add is +1, the err_dec_slave_cnt
+    del is -1 and the err_close del is -1.
+
+  - Older failure paths reach err_close after
+    bond_set_slave_inactive_flags() in the BOND_MODE_ACTIVEBACKUP case.
+    These are the netpoll enable, netdev_rx_handler_register(),
+    bond_master_upper_dev_link() and bond_sysfs_slave_add() failures.
+    They now run a del even though bond_slave_ns_maddrs_add() never ran.
+
+The commit message also says:
+
+  on every other path it is a harmless no-op, since deleting an address
+  that is not on the mc list does nothing.
+
+dev_mc_del() ends up in __hw_addr_del_entry(), which decrements
+ha->refcount without checking who owns the reference, and frees the
+entry when it reaches zero.
+
+Another owner may hold the solicited-node MAC 33:33:ff:xx:xx:xx on the
+slave, for example a packet socket with PACKET_MR_MULTICAST, or a VLAN
+or macvlan upper. Can this del drop that owner's reference and remove
+the hardware filter? That owner's later delete would then fail with
+-ENOENT.
+
+The err_dec_slave_cnt del already undoes the add on the XDP failure
+paths. Could the err_close call be dropped?
+
+Related, and not introduced by this patch: because of the same ordering
+in bond_change_active_slave(), a slave demoted on an ordinary failover
+also becomes a backup without NS maddrs.
+
+>  	if (!netif_is_bond_master(slave_dev))
+>  		slave_dev->priv_flags &= ~IFF_BONDING;
+>  	dev_close(slave_dev);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125124212.4145820-1-graypanda.inzag%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125-bond_xdp_rollback-v1-1-35dddaa337ba%40kylinos.cn
