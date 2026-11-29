@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795993583;
-	b=OEaoFl+G8YxfqHWwWE3w39A/mnDgu47Ioy9mCDmlB/TRh0aOnuP0EZaoa4I1KGky34Uh
-	 bzxrYqi9bEuaPIXSDLHw4dwaD2KZNXE/7Qa045kJfZrsqp2GeiBTmUYxUrES374txybU+
-	 LvjputhgeZbuT/cUdEz+k1XzQF2B2Ma5iUWC+tVyCqtuFeMB5PiRVOBUKhfm8kCbvVwgK
-	 owOuyAXbVnPHWmAIGbP504gLGX13T4bDIo2vTdmcc/pvQQlcsyGEeIjn4aDfrIVeA173W
-	 AO/gb8WL5p3tuu5QbcpwsXpj2aQ86MhboD8DxmJBGSG0iG3K73AirngNO1yWqQ9MWdw==
+	t=1795993585;
+	b=lrVJtB87/zx6ltWCnhFniKQ31hflF+eKAINre4SgpasX4lrtgQ0UfuAvb/pPFYrBz9qx
+	 hUOOStl1FyaVPGe/ZsWStU6nxE8AXk7y68tGr2Bx/Y/mG8iF1JVMpjNL57HT8A6IWWAlY
+	 TW37ye1lMlv4LlAW42Db71pwRBbf8dFSjPQ3emJE6EySVu/y23aZIcC5XyjwTzjvpcI7V
+	 hbCQ5Jd1q1vAEraT8oMspD/aLIXhbPr8oztSKD0h2rej9oFfpmB7dCeZ0EJ6Dv2zHyRMc
+	 I1N8dutUdUgbAcY8LhvyNxWhGZnPu81A/3d5jXzGMjiJFj6+qrJcoHstDSImY9NIxzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795993583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795993585;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vCSuUob2CmrulIg2RJ/lSsNcM4UPBQNq7Qom6HmGy38=;
-	b=eJtIQmI8pcVnx8fBRlGkZWXci54yac1edK3p3a4wv9H3sYdu7RKiZIR8811KhwlpXBYL
-	 l1m0UjnE5su3kjnQekqZcZo7xTrFTeTFRU2RjCq7oBZtPAP8Ssl8FnaCOMy1hreulsaFD
-	 qOE2sdt66dSRPCLE4MYNJmM7XgDoWemqYZ0P6QgNoMfo9gq4SHku6le/xsaJ5MdpGL7Dx
-	 Nehy8dkBvQorfAPpnmAi8kjjzyW4NKEW6kDWPQ6iupZsC5S24KuT1X2ayouo2iSwErCTX
-	 8u+erZ5332uWg1bkDz0FjZLDYneM3dW1CNWjUU0rmuaY4qSXrXbOOjgFxl34M65s7eg==
+	bh=WkkPuq5tNr+TLMvQhiW+fzQBO0e76WILHXlkwAiGW7s=;
+	b=z7jtLlJ/QBlmGbZ7rVIl3s6meWwt21/MAFENSHyDXcbLRf9fRuiP4uIvK1R52pxo5n4H
+	 EH72NtctPPT9ZHWakMIqQ2v5JmDC5Qa3zLVSPJEfpTier6V/3SDB7072uJJtNw37sWPgw
+	 3KR7hAuYr9jEP2jEYgyaoSWO3bHmqrpS9xOtIg3Jz585pFiSdsvAqI1l4wgk36dF8XrXH
+	 S/P2SGnP8KQaYcI/0hKmTSRy2FGyEfEnwY8/U09COPRHIOsQNvTQ7ZKkUmolxZUcgzV14
+	 DgFS1jyd65tTD29gXxH/hSRQmqxdNrBk9HgY4j4K0Zwuq4SgpKAm2ElkgGaqY2XQXBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NVGA9f10;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImwFxREU;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54FC606A33A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:06:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A54FC606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC15E606A6A0
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC15E606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NVGA9f10
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a2f4ca0dcfso5640489f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:06:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ImwFxREU
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a42b34e930so8694167f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:06:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795993581; x=1796598381; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795993583; x=1796598383; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=vCSuUob2CmrulIg2RJ/lSsNcM4UPBQNq7Qom6HmGy38=;
-        b=NVGA9f10AqpygOcVHD0X8nDtxyIRBCwf3DAF1mgT92fzPxgm13x4WxA8LdI+6NGENP
-         GCEgJ0cPq83wjsDYOLQ4blHNLT9gN8aPqU9JaEqnk6MNlvdwq5mVfFUZkxcV2hyngfLS
-         Y5k9oNxuBO8iIrHVd4OrCviEOx6MWTeXUEPSpuZ6L0khE2niWUQK+7XYOiN3gjogw7dz
-         ZqGulrirhGzxBz0CQlqJxmZwkByQA6cXkrLk0XIeDaHagETSlIr1pdnnB+NVqFvsSzEM
-         eT0Ys/j+GhRNg+BhXgP98vSFg4YRW9vngwoIH0TUu3XsOQOud4X+T4DWbEdgxp7iCSaZ
-         HoUg==
+        bh=WkkPuq5tNr+TLMvQhiW+fzQBO0e76WILHXlkwAiGW7s=;
+        b=ImwFxREUTCUjnio6QHq/Mk+vXom2O5pi7W3V92qXr4p+Cs15kUb88DLOk4xO4GBcKB
+         tt6iEtfbw0vtyIBVUmhBl4HBKBV+k1zSnu4PPWcYPtaFWPeqQBn5rspvB9fTGHt01h9h
+         mCS3ifCJR4LRrFqwsk9P18c7maR4n00SAnRBRiMZl9gDrv6coFI38o4VvYhR7o7uT/+Q
+         SpqSxKkkRkn/yrVy+MZXku9Ak+Mv10wnA1b7ZrHLrctC2WM0UnBz9T9W32lLHjpz7fj1
+         1hNLh/SLr1JnhW3VNCGUJlk408DSdEof8Nhvh0qWz4ZVZo2aUxlu9/6PToY54VrM3mE2
+         944g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795993581; x=1796598381;
+        d=1e100.net; s=20260707; t=1795993583; x=1796598383;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=vCSuUob2CmrulIg2RJ/lSsNcM4UPBQNq7Qom6HmGy38=;
-        b=o1uv1wZbaqBK6Ij+PB5236pyCoJDtoPkBr5nfsj9kUf+YzxCyVqsSQCXFRADCjxIB8
-         3kE7myONzOcqZnNzZBWGWmiuW5bSFvQgXZJv20RuwVp4vJjQgjZUBitbWr+iiLga0lo1
-         HoaGskxvrCaJQ+VqpaKbwhkXCpSmbX5EvzAnuGYWydkLavyYnKVPsIiVd79vodrfStL5
-         64KOxRVLe35KoByqMBBdoIcrh7SLs8irOPn2bCb9L0Ws3ZjzyPlyT3G62CvRqJ/NDvmJ
-         3JiR+9lS2h1rs3VvRAOgf29Ym7YCPPo/14qBI/YFHJwyvJd286YlcCapPly9JP8ktWvo
-         7woA==
-X-Forwarded-Encrypted: i=1; AL+hErFGEwNiPephGg/8u0feqqZFoPcY59cWl2tqhJB0l+fYfURPfO3Gy8HkR7hJEagysRWRGu3cm0jpPp/gKuQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rFEiSkUQqWwAehZ9YinLgJjpWHMeGctrvFjsu3752VSEdMYub
-	01D3hGri3Gkl3jT2mF62lX0JEsJ79VfQ2EVPaX5NLCJP/dJnPx7TRFHn
-X-Gm-Gg: AZFdTZfS8RmT/EB8zqp3U12uf+aRVEDFQ1oK3S8VYAZZ/QkEY1KsV5rxB+DVYdMUPH6
-	X1fKGnvn6RmstYrkjc3ZfofdfakoqCPCDbpEOgCmEmiDAS+4Pq1MfdYLsifK3tz/hxAvH0r2haN
-	RbruudrvHbQYuH2W+yUsi0CujxgjW6ZCyiOuA7fHcaC2BmP6kaK8SiRoWgV2/e8UKOVvRFhm8/e
-	50fuSprRBx5hcP364K9XLBArBYOkjLmxabtUMIVOvOvwyt5On5rv8WE4YZqWqUpXmztZ58gm6Pq
-	kbVD1/vIKF+D9rIw5E2vYs4VdUB86BBN0Ar8m+I5ADX12FdSOxXkIU8PHwEOJtImLGdCw5JMFg2
-	OtGo+tjm9jwzPza/I3r6eEuSIoWtx+e6UbR9edaXTuYzt7g3t9HZg0UbzlZlb+0lUV6a+uDF/Nt
-	9ye1migrIaXSDHLBsfJtUCCa55Qtt3M+INO7wVzeIPsP4JMAl6GLXFSAklPNrsWtmGV1ALI4+WP
-	jj0FErxm8xBEYITb5E7fym1V8O32QjQDQKdH0Ab3W3b8H6dD6/frGikJKFPxwL2tDfWeLvUgFS7
-	Zo7Vf3P+k07ryhOlj29iXZIKYEpw70P/cq7Xm+/id7tcUkizNMSuMVXbMML6YHvD1V3oAw5vW05
-	PgFU44cKizaf4QlTc4g==
-X-Received: by 2002:a05:6000:2401:b0:4b4:2ce4:6dc4 with SMTP id ffacd0b85a97d-4b42ce46e8amr44931257f8f.48.1795993580865;
-        Sun, 29 Nov 2026 15:06:20 -0800 (PST)
+        bh=WkkPuq5tNr+TLMvQhiW+fzQBO0e76WILHXlkwAiGW7s=;
+        b=yUiKaKc2dIkDn8gyXG24SgQEE6+fqHEDgnU4dbf663rKCaIjhVUNLJlKR6urPahQBN
+         CYQKWI0VjVSKpeuAQkGodhHhH+0xCaqD8y0PKIOdTRWPC+zQecuCJnNoz9/rCoxLXvLl
+         6e2UK5yruKsUaD5BXLTxX8CK/pKZxYWu08jRZPBaA0fd+ScbzTL7UBAogW12Hwfn/gaU
+         bSjY5gRKec4mrYZIH24EQSveFFFEPC6pSmHJLBIZUEFlp0a/AUrlqGd9IfDSv/xvh5n8
+         5Umwt7esRYBssQEeC3mynD3W528R7y/HlAcq5tk9RHaL0PowgtJU3M4diAZcWw8SXQKn
+         3KEA==
+X-Forwarded-Encrypted: i=1; AL+hErFHreGVbBx/+xNKfTt6yzNAa4b8evv3p359Vuxb0F53g0OAQcuD7ITjUFwMuUEg/qC0xgV5oX7nzvwfCYM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eI+i/YNN9WRwMv+tLg1z2/r/LOFqrqTbvsv3HZv/xO8YRgR2z
+	+P/+w83Yc/4B7/lTMJAlbun/WVWj5l4Hv1z9NQSmW15Y/Mo2sN+dLPtJ
+X-Gm-Gg: AZFdTZfdjv3yPDJxgsc2n7BNqE8J40w1sO0SinikHwx0dHfQ4VvwL1BayJ6IxYEXgqi
+	fL5LkPb4gpuxn0PUkFxeRMjLWphWlLQ55fZ/beWt7rh1yNqBVJXvOSRZiZ1TfeGFsAL/eoXkQLd
+	7zuEPxL4xHegWM+K+6ERQYgmg3zQhomjF48wVHzs+ZRA/Xm9biLMiGhgAjt+GJ+bE2YBD+iHoHL
+	+Xzslq2wNKIdMI6goxSL0xjJsfQZcF5bGshNBztKbIJW5FhjytuRdd42evE0oAlIswymqe+qER3
+	RT/AYnmV6himjE/ZENa0cBN9f7XjwJYoxmGAAkbPc29p8CBdqWnBJHMIBhjh5jQLAwdRcXRdEgZ
+	RdEX/jY0+asdW+/wmw8YEtfnCIl+AsPXgU300yzWE7jpGSY7M1S6sOOnPCasFv1A0flDBd3WNvE
+	CLeSXH+mYekQ5TOYp72w51tmCRIGQDp7xPsyL605EtrVCu87qjaXqZf4KlAwU9DCEBCR+F1NM0M
+	vWbAgdgBT9dNwf6z9W7SLWF/K8R1ObCu1CxgLGdIeUrmUPfu/Pa7jR5dp8tmOoTmkBqpfUP1ZIE
+	QvAuBZ8kHO5NBBKPnVFYFkjRIfXi/SgEtMwOXyGYhER64x/Prn+NgX9gkfV7lfp68E9ecqikh8Y
+	EK3l9ePgM5GaqUJsR8A==
+X-Received: by 2002:a05:6000:290b:b0:4b7:8363:682 with SMTP id ffacd0b85a97d-4b7836306d3mr38286419f8f.16.1795993583234;
+        Sun, 29 Nov 2026 15:06:23 -0800 (PST)
 Received: from Ansuel-XPS24 (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm58448894f8f.56.2026.11.29.15.06.19
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm58448894f8f.56.2026.11.29.15.06.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:06:20 -0800 (PST)
+        Sun, 29 Nov 2026 15:06:22 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -111,9 +111,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	llvm@lists.linux.dev
-Subject: [PATCH net-next v23 01/15] net: phylink: make PCS phylink instance access RCU protected
-Date: Mon, 30 Nov 2026 00:05:31 +0100
-Message-ID: <20261129230558.612526-2-ansuelsmth@gmail.com>
+Subject: [PATCH net-next v23 02/15] net: phylink: keep and use MAC supported_interfaces in phylink struct
+Date: Mon, 30 Nov 2026 00:05:32 +0100
+Message-ID: <20261129230558.612526-3-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129230558.612526-1-ansuelsmth@gmail.com>
 References: <20261129230558.612526-1-ansuelsmth@gmail.com>
@@ -128,105 +128,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In the context of phylink_pcs_change(), phylink instance is dereferenced
-from the pcs pointer present in the phylink_pcs struct.
+Add in phylink struct a copy of supported_interfaces from phylink_config
+and make use of that instead of relying on phylink_config value.
 
-There is currently a fragility where this pcs pointer is never set NULL in
-phylink_destroy() and would reference invalid memory after phylink instance
-is freed.
+This in preparation for support of PCS handling internally to phylink
+where a PCS can be removed or added after the phylink is created and we
+need both a reference of the supported_interfaces value from
+phylink_config and an internal value that can be updated with the new
+PCS info.
 
-In this scenario, if a PCS driver calls phylink_pcs_change(), invalid
-memory can be dereferenced and phylink_link_changed() is called on freed
-memory.
-
-To address this, make the phylink pointer saved in phylink_pcs struct RCU
-protected and access it under an RCU read lock. Use rcu_assign_pointer()
-to update the pointer in phylink_major_config().
-
-Also correctly reset the phylink instance pointer on phylink_destroy() and
-unconditionally synchronize RCU to wait for any in-flight
-phylink_pcs_change() calls, even if phylink_major_config() already cleared
-the association.
-
-Fixes: 24699cc1ff3e ("net: phylink: add support for PCS link change notifications")
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/net/phy/phylink.c | 22 +++++++++++++++++++---
- include/linux/phylink.h   |  2 +-
- 2 files changed, 20 insertions(+), 4 deletions(-)
+ drivers/net/phy/phylink.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index d1f1142a98a4..d736604b86f4 100644
+index d736604b86f4..20759fe47eaa 100644
 --- a/drivers/net/phy/phylink.c
 +++ b/drivers/net/phy/phylink.c
-@@ -17,6 +17,7 @@
- #include <linux/phy_link_topology.h>
- #include <linux/phy_port.h>
- #include <linux/phylink.h>
-+#include <linux/rcupdate.h>
- #include <linux/rtnetlink.h>
- #include <linux/spinlock.h>
- #include <linux/timer.h>
-@@ -1295,10 +1296,10 @@ static void phylink_major_config(struct phylink *pl, bool restart,
- 		phylink_pcs_disable(pl->pcs);
+@@ -63,6 +63,12 @@ struct phylink {
+ 	/* The link configuration settings */
+ 	struct phylink_link_state link_config;
  
- 		if (pl->pcs)
--			pl->pcs->phylink = NULL;
-+			rcu_assign_pointer(pl->pcs->phylink, NULL);
- 
- 		if (pcs)
--			pcs->phylink = pl;
-+			rcu_assign_pointer(pcs->phylink, pl);
- 
- 		pl->pcs = pcs;
- 	}
-@@ -2157,6 +2158,16 @@ void phylink_destroy(struct phylink *pl)
- 	if (pl->link_gpio)
- 		gpiod_put(pl->link_gpio);
- 
-+	if (pl->pcs)
-+		rcu_assign_pointer(pl->pcs->phylink, NULL);
-+
 +	/*
-+	 * Unconditionally wait for readers that may have obtained this
-+	 * phylink through a PCS while phylink_major_config() was clearing
-+	 * the association.
++	 * What interface are supported by the current link.
++	 * Can change on removal or addition of new PCS.
 +	 */
-+	synchronize_rcu();
++	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
 +
- 	cancel_work_sync(&pl->resolve);
- 	kfree(pl);
- }
-@@ -2621,10 +2632,15 @@ EXPORT_SYMBOL_GPL(phylink_mac_change);
-  */
- void phylink_pcs_change(struct phylink_pcs *pcs, bool up)
+ 	/* The current settings */
+ 	phy_interface_t cur_interface;
+ 
+@@ -633,7 +639,7 @@ static int phylink_validate_mask(struct phylink *pl, struct phy_device *phy,
+ static int phylink_validate(struct phylink *pl, unsigned long *supported,
+ 			    struct phylink_link_state *state)
  {
--	struct phylink *pl = pcs->phylink;
-+	struct phylink *pl;
+-	const unsigned long *interfaces = pl->config->supported_interfaces;
++	const unsigned long *interfaces = pl->supported_interfaces;
  
-+	rcu_read_lock();
-+
-+	pl = rcu_dereference(pcs->phylink);
- 	if (pl)
- 		phylink_link_changed(pl, up, "pcs");
-+
-+	rcu_read_unlock();
- }
- EXPORT_SYMBOL_GPL(phylink_pcs_change);
+ 	if (state->interface == PHY_INTERFACE_MODE_NA)
+ 		return phylink_validate_mask(pl, NULL, supported, state,
+@@ -1808,7 +1814,7 @@ static int phylink_create_sfp_cage_port(struct phylink *pl)
+ 	port->is_mii = true;
+ 	port->active = true;
  
-diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-index a7b6294cc4a0..27515d0bc57e 100644
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -494,7 +494,7 @@ struct phylink_pcs_ops;
- struct phylink_pcs {
- 	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
- 	const struct phylink_pcs_ops *ops;
--	struct phylink *phylink;
-+	struct phylink __rcu *phylink;
- 	bool poll;
- 	bool rxc_always_on;
- };
+-	phy_interface_and(port->interfaces, pl->config->supported_interfaces,
++	phy_interface_and(port->interfaces, pl->supported_interfaces,
+ 			  phylink_sfp_interfaces);
+ 	phy_port_update_supported(port);
+ 
+@@ -2111,6 +2117,9 @@ struct phylink *phylink_create(struct phylink_config *config,
+ 	__set_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state);
+ 	timer_setup(&pl->link_poll, phylink_fixed_poll, 0);
+ 
++	phy_interface_copy(pl->supported_interfaces,
++			   pl->config->supported_interfaces);
++
+ 	linkmode_fill(pl->supported);
+ 	linkmode_copy(pl->link_config.advertising, pl->supported);
+ 	phylink_validate(pl, pl->supported, &pl->link_config);
+@@ -2243,7 +2252,7 @@ static int phylink_validate_phy(struct phylink *pl, struct phy_device *phy,
+ 		 * those which the host supports.
+ 		 */
+ 		phy_interface_and(interfaces, phy->possible_interfaces,
+-				  pl->config->supported_interfaces);
++				  pl->supported_interfaces);
+ 
+ 		if (phy_interface_empty(interfaces)) {
+ 			phylink_err(pl, "PHY has no common interfaces\n");
+@@ -3062,12 +3071,12 @@ static phy_interface_t phylink_sfp_select_interface(struct phylink *pl,
+ 		return interface;
+ 	}
+ 
+-	if (!test_bit(interface, pl->config->supported_interfaces)) {
++	if (!test_bit(interface, pl->supported_interfaces)) {
+ 		phylink_err(pl,
+ 			    "selection of interface failed, SFP selected %s (%u) but MAC supports %*pbl\n",
+ 			    phy_modes(interface), interface,
+ 			    (int)PHY_INTERFACE_MODE_MAX,
+-			    pl->config->supported_interfaces);
++			    pl->supported_interfaces);
+ 		return PHY_INTERFACE_MODE_NA;
+ 	}
+ 
+@@ -3946,14 +3955,14 @@ static int phylink_sfp_config_optical(struct phylink *pl)
+ 
+ 	phylink_dbg(pl, "optical SFP: interfaces=[mac=%*pbl, sfp=%*pbl]\n",
+ 		    (int)PHY_INTERFACE_MODE_MAX,
+-		    pl->config->supported_interfaces,
++		    pl->supported_interfaces,
+ 		    (int)PHY_INTERFACE_MODE_MAX,
+ 		    pl->sfp_interfaces);
+ 
+ 	/* Find the union of the supported interfaces by the PCS/MAC and
+ 	 * the SFP module.
+ 	 */
+-	phy_interface_and(pl->sfp_interfaces, pl->config->supported_interfaces,
++	phy_interface_and(pl->sfp_interfaces, pl->supported_interfaces,
+ 			  pl->sfp_interfaces);
+ 	if (phy_interface_empty(pl->sfp_interfaces)) {
+ 		phylink_err(pl, "unsupported SFP module: no common interface modes\n");
+@@ -4191,7 +4200,7 @@ static int phylink_sfp_connect_phy(void *upstream, struct phy_device *phy)
+ 
+ 	/* Set the PHY's host supported interfaces */
+ 	phy_interface_and(phy->host_interfaces, phylink_sfp_interfaces,
+-			  pl->config->supported_interfaces);
++			  pl->supported_interfaces);
+ 
+ 	phy_set_upstream_port(phy, pl->sfp_cage_port);
+ 
 -- 
 2.55.0
 
