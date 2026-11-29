@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977756;
-	b=t5cLS03LuQHNfRwqgr9MXAaWIwcdBNkFMiTuTmMyX0wgFTOVF2sae/pH54nQBJ3QfllY
-	 v24BFmT8dkBwiPs9FW9bkyMKAB902/cVu75pC6PXKSl7GZqILpGpDBIWZsAAB/CxbEy2S
-	 M9EaLjxogiWyQmwYfiDT2McjbRxCO/kTsPngBc39ppu9k7bLnFBfN90VlN70KD88kR3hZ
-	 1nDCjE2w6gCGokcITtFqTMRnPQ6xNsIPsvrLzmnpEyN6Nf1gDuyu2Am8wlSEROw/B/c+R
-	 c8cO02O9QU/r0qsiI95E1FCPsk0W6OluIiJuTtzWlBbKp8wPJUg65pZ1LTUUpNwMtqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977756;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=rN6wf9IA5Tg8aRIdECTGiplAj89wEdW/3qPOrb9lz7s=;
-	b=E7t0G18HjwmUgAJfuqvDaqed0sQZgSJEuIoWxav2pUARy2S2GUg7Gd23y4SIkN7iER5y
-	 o9qWKSP7t6zSHJ2gattmyvIB1AFhs1uqouNrl6wCA3mJ7VrPdqQwbsPv546J+LA9fb6My
-	 PVmL9knxqM8kcUw+iyyqaR7/iJ5CGHgMZHaVH4AkpeDvtR03qZrMTV3nv4KCvNjyEKIOv
-	 a01rkwuKq/3XIwPMYQxZeVCJas4bxR4XBpDfSGbiApN2WaxXsRnKEaTKrZA7lgPu6FenE
-	 H0YbM/fBRAa/4uHiIbrRGdOe2lX0PspHtCiMVAI7RkHuLafs+S9cd1P1E/LS8ui0ybQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rizvi.nu;
-	spf=pass smtp.mailfrom=rizvi.nu;
-	dkim=pass header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lrYLY7ac;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795978155;
+	b=HAAy2zp3EVvJTv3XkFEeSddvMvcEtBLjGgWtZCyRgwQplbvEO0/4uw6leexk5C+QvGx8
+	 NCctMydQH9dEK+kIcSXuuvMeNHKA+zu+NSJGEuaOesnCois6fap/YJOA9q75lzAXFvzmn
+	 hdPpb/iF3H4iBa9piNHCz2JiK7dmar5VHXS6BlYDnC/Ofv3JSnph8E7rUjAaozW9sYJxM
+	 biuZtChocKuq3YdSKdxUA+dvYL/m/Bpjrjg6w/GtZf9Hw+quc6d6Eqc6T2BPungQg2eMp
+	 8eDLOBYgczr6ymw7jX7KuTKujCufjUX0TfzMa8YL7+5uWL99Rf8ttFVdKnoyO2cS3qA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978155;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LDFHnJc3ebTgY68XGO3//Fz6WVAaFS56FrW1nwVQa84=;
+	b=2Jhh4eraFbJd02JsDW+l/BgdMzDHDLQ7BBp9w8d0TSmrGtIc0MQuT1TgO0kmYqP6OY1d
+	 u2B6sI5SlXoVpc6yrY5uqmIclcCSPpqWNzYFtdtz57squYa+69uJFjOz8v3XLX8ejaQ2E
+	 THt9jDEoMeUhJAuOSsODFfHgflUPAyoKnF7t9322U5e/vTUsRW7PaKm+G7NrR9VazJkpj
+	 UycHHHILTBEbcvkpb3UNVICSZJntISoS8Z1Emg1Re6LpiSzYWuZO9PDYKcjcPlhWPQTIA
+	 qbjhpmQjtcs6YwWPF7Z1ZyvDWd2+7ASB1hD3/CkDgv5rCRPghPaGYyKCb+/e4/UxCEg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp0W606i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B34606A323;
+	Sun, 29 Nov 2026 18:49:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp0W606i
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795978155;
+	b=bX4xZkKQ7HJlRJ0oeKp0uKZPrPJZvb5TpBGj2pEhdc2D664nOVBlnHlHcrhp5ufSakJs
+	 ZHtqw7MwJvugWEwx0QRq06hRmCcAeuwFEhHu1UHe2heRd7neSdm78wmqbuHJxKOBMroU/
+	 nmkvOsSqqOKSjOGDF/tza+0LPn3yE8cWBPT7yZbeiZ5QhXAJocZHHAunfFE/AWRiB/IMH
+	 rGkttL/cJyiDiWLG0e2wiYLQR3H3R8OXPNlSXl5eMDY+yTtzCDbVfNgUJTBG8J5fBmlHx
+	 6LP86lX9EM3xvBY88gcYmuwae+q+Wwfe1J4X12MbwlnXLR2ivzU92EdFaBBpndHiThA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795978155;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LDFHnJc3ebTgY68XGO3//Fz6WVAaFS56FrW1nwVQa84=;
+	b=rItne8V649K1KIVlmEAv8jERp6pEcCMItxOv8UaVUCIqmz2+mIqAY8ryqaxYnoiSXkEB
+	 5QT85IGyiTYSwRxk6P0xUQNB3QftjGK4Q1wU2bz22MD2wejhZKbFFcQbR8nUQCr6bZYVm
+	 Fj8BYBQ3Xj/2aWbpds0Pl9rbop3IZu1FWMvNESXk2tNGEBHLQdLPTSeyZiyPbULo7O8f1
+	 615zF6zVC2XTmSEJK9EsXv+NFmNWn7suUnbYqC2RyWi5/zaOBxHEmAThGdTO13vOvn7yz
+	 OV2LQYOHFaSFAklX3ToTQ8/GmG5a0+qTj3xgXEIlBW6qjNaTSysn137ubbFaAnDFKaw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A16606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A16606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rizvi.nu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rizvi.nu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rizvi-nu.20260707.gappssmtp.com header.i=@rizvi-nu.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lrYLY7ac
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-53644ab1f7bso86235541cf.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:42:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rizvi-nu.20260707.gappssmtp.com; s=20260707; t=1795977755; x=1796582555; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rN6wf9IA5Tg8aRIdECTGiplAj89wEdW/3qPOrb9lz7s=;
-        b=lrYLY7ac4MKJ+fki2+B4s7Pt60y+sThX2mJqVOGWM3lAf1UhWZdlTYh/YUOfZ3MCH0
-         E/Yv6zcQ+Rv5k4Hs89seMGrpAK2+q20BhvB3BZzpPMqJQIqqeyxz6anRd5O/JVR0w1BP
-         Wzy3+e4+eyxm9erydWmmUnvLJcRjBndLELXBMa2eMd1YArSQPVzn8/gPJu7ogRv3+M7H
-         BsiFAmK/mwy+W1BLBG9FtmINYGpALCMhc9mmIn2jju2HjvIF4i+gKzyNlEpfA/u3NmB5
-         dKofh0CIs/VctF8cZLbTsVDIcA7fx0n2mnkVGIDMN7h93+BQH+WT/4J7d4nugevtNhtf
-         ev4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795977755; x=1796582555;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rN6wf9IA5Tg8aRIdECTGiplAj89wEdW/3qPOrb9lz7s=;
-        b=Jk0gce0loWih/wmkTT1MWk8LeAji0IBQh0UG0ryvl8KYXs5C+zasZmPtKBM77YY+nA
-         9XmEX8Lc+cQTySaYG+FqjKj5MSQu42k7fuUjaCHIpRhKyyvkNoOsOMOCjcikr4x66n4g
-         SpbOW5uL7eTF/CAhayLgVbIm+qvHVBkC8bj2MCe51chMFlmjEfqR62BrIROZpZLmc9Uw
-         98tqIIPn/haEK//LWJz75OvA62NjObLnG+H7XTuCHVBwc0htemdFOzlHmxXkX/ub9+Nt
-         FAcDpNVXR3QspgBzt3OenM20Hl7mNMcFiyFfKc9bAYR4bhLwk5woKQFQUUK/6Z9GKCum
-         Ndaw==
-X-Forwarded-Encrypted: i=1; AL+hErEyAWeUBhjIxyHpylZliLsHjnBtZ8f+TlqPe2+SoyIHtyWMx91G9bCWhHYPnN9O9Q0Kin9qKYJLDHgxrJ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rfhQLH9lbNn0xKtYf0wWHXiFglrv1GqpHXCcD2ZWBg98CmIY7
-	iyM3Vfftsc9RI8MAH/CAZSz0YE3lwKkpDxNfiXx1UQ8OaNcfFZoRgqtxgznYezwISxY=
-X-Gm-Gg: AZFdTZdSIfGc5c1aW81F8yVP6eVbZ6FUAKppyiL4mEukSb5V13q4DaLNnt5S03kiaXH
-	HTY3+fkbzDkhRJx0wgQOBB3NlVpo4nI4+9n4Twomd6X7Dm0J9Mg5jd3TiDghb0K7TROyC96QX/a
-	GdLPiEH4EzmkPXqjaWZEWvdaAj5/Ic3qeb47tFi/kX+saDM2Dj58QuLMZ5590Sfu/85cj/bS0z2
-	mch0TfsdxISQXABDimUhxMC+x54dODrwhme+cVG/giw58hmWsEqXxdyljvDh+cfln7JiykODOx4
-	8i1nEhIowfkAG+MyoSXShD0VWHb6onfXXIfSmi1sW5uBTiwnFZY3JIxgTCJYSuyomyrUEKxED0K
-	qxJ1emt9zFyX8ceVCaRY8HKyN4AUZbjyXxK1BoeiyYw+KMCJHeGWV3sXpvycurU76Y3tPC404Ti
-	VN9ufIsUp651Za3J2SN8nPnvbkN+bDJdRria/siFqYkb24I+gymIgGkNdY91fBH3oQzjqemJt58
-	oip0ggZ+GvevfuDccmmYu38OqLfyjz+IXyzHttvpWSfPAxRF+kfYILU+DzrmdnLsjy/zqcKl92K
-	L2nDe5wdK1L6YTFDc+J2EuLBAH8o7uQWRQz1VXZ0MynLCxUkQuV3LQ7m6cO20Pc=
-X-Received: by 2002:a05:622a:1b10:b0:530:430d:87f7 with SMTP id d75a77b69052e-55d76a713d4mr515682271cf.47.1795977754805;
-        Sun, 29 Nov 2026 10:42:34 -0800 (PST)
-Received: from localhost (pool-100-38-3-176.nycmny.fios.verizon.net. [100.38.3.176])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7887b610sm257770441cf.23.2026.11.29.10.42.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:42:34 -0800 (PST)
-From: Shan Rizvi <shan@rizvi.nu>
-To: Samuel Wheeler <swheel33@gmail.com>, Hans de Goede <hansg@kernel.org>, Ilpo =?utf-8?q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Akhil Boyapati <boyakhil978@gmail.com>, Shang En Sim <sim@shangen.org>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261111-omnibook-8eb4-v1-1-3127f45cc338@gmail.com>
-References: <20261111-omnibook-8eb4-v1-0-3127f45cc338@gmail.com> <20261111-omnibook-8eb4-v1-1-3127f45cc338@gmail.com>
-Subject: Re: [PATCH 1/2] platform/x86: hp-wmi: Only use the low byte of the thermal profile
-Date: Sun, 29 Nov 2026 13:42:04 -0500
-Message-ID: <179597772412.39.14132285344011156605@rizvi.nu>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	by smtp.kernel.org (Postfix) with ESMTPS id F0CFB1F00896;
+	Sun, 29 Nov 2026 18:49:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795978155;
+	bh=LDFHnJc3ebTgY68XGO3//Fz6WVAaFS56FrW1nwVQa84=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mp0W606iHO4siAu+uAL54G/oLc4bbHIquyVX7cxWSk5D49Y51hBthCkVRlptc9+Q6
+	 p4Y1lznCSd7TCAU9Scxgx5mG+V2XspjoZ4u8eQ91v0Ub2aOhHEKW+oAE+ZXPnpTG7d
+	 DoOdLLY0N6/kbZC/GEvvSkJtbfuG52m8UpcGiZUH31PJYvN4ydHa+K9DCCnU3rSA4B
+	 DaZnQ2qY4R621gx+jnK4uAef2CgmiOTnQ/Ss3AUmp7ar5nkC97CBsJJNzXt38Ig1R4
+	 reXwSVKrkuFlr16Tw3ciOj9+Jt0lghtEvNKVtvzte2fJechzMhSRUGIEeDbUa6ayrC
+	 52etZiDtzhzuA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 703654E55D;
+	Sun, 29 Nov 2026 18:49:10 +0000 (UTC)
+From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 19:49:07 +0100
+Subject: [PATCH v2] rust_binder: Reuse the free-index node in the range
+ allocator
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,32 +83,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-perf-binder-range-allocator-v2-1-dfb801051c61@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAKJzDGsC/42Oyw6CMBBFf4V07agtb1f+h2FR2gHGQCEtEgzh3
+ 21xbeLyzNw5czfm0BI6dos2ZnEhR6PxIE4RU500LQJpz0xcRca5yGBC20BNRqMFewRk349KzqO
+ FpojjUstcJzpj3jBZbGg97I/qy+5VP1HNQRkStXQItfeoLowCXn7IfR0LAzkFBtc5HHfk/OJ9d
+ F94ePJfzYUDh1yXIkmLVOdxem8HSf1ZjQOr9n3/AM4LkV0VAQAA
+X-Change-ID: 20261126-perf-binder-range-allocator-f8339da7d4d6
+To: Alice Ryhl <aliceryhl@google.com>, Carlos Llamas <cmllamas@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: =?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>, 
+ Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795978150; l=5881;
+ i=peder.bergan@gmail.com; s=kernel-contributions;
+ h=from:subject:message-id;
+ bh=w45B9cQw4zLnqSvbmHnxQROkJ2Hx4cbmCsSh3Z7Q+ZU=;
+ b=mFMNF2ud2e5AU76HhZdToEyb8zFw+B4ghenveYSoBYzv6Ji8PtavSpC6UPuwrZK3pkU+gZwLs
+ dXSNWkkWOlVCOZng++ervhe3H9m4nxYUpqzFF4K8j/5KLRv5OJsXc7o
+X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
+ pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
+X-Endpoint-Received: by B4 Relay for
+ peder.bergan@gmail.com/kernel-contributions with auth_id=1395
+X-Original-From: Peder Bergan <peder.bergan@gmail.com>
+Reply-To: peder.bergan@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Samuel, Akhil, Hans, and Ilpo,
+From: Peder Bergan <peder.bergan@gmail.com>
 
-Corroborating this on an HP OmniBook X Flip Laptop 16-cc0xxx (board HP
-8EA2, BIOS Insyde F.07):
+A tree reservation prepares a spare free-index node so releasing the
+buffer can reinsert the free range without allocating under the
+process spinlock. When the allocator selects a range, it removes and
+frees that range's existing free-index node.
 
-- Disassembling SSDT4 shows the same GTPS/STPS layout: GTPS packs the
-  active thermal profile in byte 0 ((RDMB(0xC3) & 0x0F) - 1), EC status
-  flags in byte 1, and the posture/SAR byte RDMB(0x3D) (clamped to 0x04)
-  in byte 2; STPS writes only byte 0 back to EC 0xC3 and calls WPMF().
-- On stock 7.2.15, HPWMI_THERMAL_PROFILE_QUERY (0x4c) returns 0x00041101
-  in balanced mode, causing /sys/class/platform-profile/platform-profile-1/profile
-  to fail with -EINVAL ("platform_profile: Failed to get profile for
-  handler hp-wmi").
-- Masking to the low byte fixes platform_profile on 8EA2: initial read
-  returns "balanced" and round-tripping cool, quiet, performance, and
-  balanced all read back cleanly.
+Keep a mutable cursor at the selected free-index node and remove the
+node through that cursor after finding the corresponding descriptor.
+This avoids searching the free tree again to remove the same node.
 
-Also cross-referencing Akhil Boyapati's earlier patch for board 8C15
-(<20261026030658.119596-1-boyakhil978@gmail.com>) and Ilpo's Nov 9
-review requesting a named mask with FIELD_GET() and standard if (tp < 0)
-error handling (<741290aa-a266-7589-5372-1554d281c632@linux.intel.com>):
-I verified the FIELD_GET(HP_THERMAL_PROFILE_MASK, tp) variant on 8EA2 as
-well.
+Convert the detached node into an RBTreeNodeReservation and store it
+with the buffer. The release path can initialize the key after
+coalescing the range. This reduces preparation from three fresh node
+allocations to two and avoids one free under the process spinlock
+per successful tree reservation, for both exact fits and splits.
 
-Tested-by: Shan Rizvi <shan@rizvi.nu>
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+---
+Changes in v2:
+- Run rustfmt on drivers/android/binder/range_alloc/tree.rs.
+- Remove the selected free-index node through the mutable cursor (Alice).
 
-Thanks,
-Shan Rizvi
+v1: https://lore.kernel.org/rust-for-linux/20261126-perf-binder-range-allocator-v1-1-7d924585d735@gmail.com/
+
+OpenAI Codex assisted with coding and testing.
+---
+ drivers/android/binder/range_alloc/tree.rs | 60 ++++++++++++------------------
+ 1 file changed, 24 insertions(+), 36 deletions(-)
+
+diff --git a/drivers/android/binder/range_alloc/tree.rs b/drivers/android/binder/range_alloc/tree.rs
+index f0cd46f223d56..ad2b42811a560 100644
+--- a/drivers/android/binder/range_alloc/tree.rs
++++ b/drivers/android/binder/range_alloc/tree.rs
+@@ -139,12 +139,6 @@ pub(crate) fn debug_print(&self, m: &SeqFile) -> Result {
+         Ok(())
+     }
+ 
+-    fn find_best_match(&mut self, size: usize) -> Option<&mut Descriptor<T>> {
+-        let free_cursor = self.free_tree.cursor_lower_bound(&(size, 0))?;
+-        let ((_, offset), ()) = free_cursor.current();
+-        self.tree.get_mut(offset)
+-    }
+-
+     /// Try to reserve a new buffer, using the provided allocation if necessary.
+     pub(crate) fn reserve_new(
+         &mut self,
+@@ -164,32 +158,34 @@ pub(crate) fn reserve_new(
+             self.free_oneway_space
+         };
+ 
+-        let (found_size, found_off, tree_node, free_tree_node) = match self.find_best_match(size) {
+-            None => {
++        let (cursor, desc) = self
++            .free_tree
++            .cursor_lower_bound_mut(&(size, 0))
++            .and_then(|cursor| {
++                let ((_, offset), ()) = cursor.current();
++                let desc = self.tree.get_mut(offset)?;
++                Some((cursor, desc))
++            })
++            .ok_or_else(|| {
+                 pr_warn_ratelimited!("ENOSPC from range_alloc.reserve_new - size: {}\n", size);
+-                return Err(ENOSPC);
+-            }
+-            Some(desc) => {
+-                let found_size = desc.size;
+-                let found_offset = desc.offset;
++                ENOSPC
++            })?;
++        let found_size = desc.size;
++        let found_off = desc.offset;
+ 
+-                // In case we need to break up the descriptor
+-                let new_desc = Descriptor::new(found_offset + size, found_size - size);
+-                let (tree_node, free_tree_node, desc_node_res) = alloc.initialize(new_desc);
+-
+-                desc.state = Some((
+-                    DescriptorState::new(is_oneway, debug_id, pid),
+-                    desc_node_res,
+-                ));
+-                desc.size = size;
+-
+-                (found_size, found_offset, tree_node, free_tree_node)
+-            }
+-        };
++        // Keep the removed index node so releasing this buffer can restore a free range
++        // without allocating under the lock.
++        let free_node_res = cursor.remove_current().1.into_reservation();
++        desc.state = Some((
++            DescriptorState::new(is_oneway, debug_id, pid),
++            free_node_res,
++        ));
++        desc.size = size;
+         self.free_oneway_space = new_oneway_space;
+-        self.free_tree.remove(&(found_size, found_off));
+ 
+         if found_size != size {
++            let remainder = Descriptor::new(found_off + size, found_size - size);
++            let (tree_node, free_tree_node) = alloc.initialize(remainder);
+             self.tree.insert(tree_node);
+             self.free_tree.insert(free_tree_node);
+         }
+@@ -430,35 +426,27 @@ fn try_change_state<F, Data>(&mut self, f: F) -> Result<Data>
+ pub(crate) struct ReserveNewTreeAlloc<T> {
+     tree_node_res: RBTreeNodeReservation<usize, Descriptor<T>>,
+     free_tree_node_res: FreeNodeRes,
+-    desc_node_res: FreeNodeRes,
+ }
+ 
+ impl<T> ReserveNewTreeAlloc<T> {
+     pub(crate) fn try_new() -> Result<Self> {
+         let tree_node_res = RBTreeNodeReservation::new(GFP_KERNEL)?;
+         let free_tree_node_res = RBTreeNodeReservation::new(GFP_KERNEL)?;
+-        let desc_node_res = RBTreeNodeReservation::new(GFP_KERNEL)?;
+         Ok(Self {
+             tree_node_res,
+             free_tree_node_res,
+-            desc_node_res,
+         })
+     }
+ 
+     fn initialize(
+         self,
+         desc: Descriptor<T>,
+-    ) -> (
+-        RBTreeNode<usize, Descriptor<T>>,
+-        RBTreeNode<FreeKey, ()>,
+-        FreeNodeRes,
+-    ) {
++    ) -> (RBTreeNode<usize, Descriptor<T>>, RBTreeNode<FreeKey, ()>) {
+         let size = desc.size;
+         let offset = desc.offset;
+         (
+             self.tree_node_res.into_node(offset, desc),
+             self.free_tree_node_res.into_node((size, offset), ()),
+-            self.desc_node_res,
+         )
+     }
+ }
+
+---
+base-commit: 917fcbf033154a6c8d83cfa6c88f012b71eb37b2
+change-id: 20261126-perf-binder-range-allocator-f8339da7d4d6
+
+Best regards,
+--  
+Peder Bergan <peder.bergan@gmail.com>
+
+
