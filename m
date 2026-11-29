@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.144.164.164
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990407;
-	b=Fob5Zcqwq6zchm5eieIs0jkIkjwnXx5SOPweaDV8Y2M8fdQqjTxmEAwaAog4guPOexDj
-	 oocB/MaY3tFTMMPv+o6itiYJMdB2ZcPTnTWT9RnW8Jg7GwceJLF7tZAd4LUPV0kapgBjF
-	 3U7Wr8IAiacEcgUWJqh48LPS2ZVVJlJvoR24uGDWha+tF6EDJ+PyNdnSCU6hgxpjmQoKb
-	 kVxHiMYCAFGa35iZGawoYgW0S4+TufWb6aABQdd4DeL781vu43i05HahDnuGvwMnt67Y6
-	 GZxYzMiv9ltQEc8MY6a579WUlhUcXdaI/hmoInbpIaSOj+LovczeZ5o7sCBemlhGE9w==
+	t=1795990505;
+	b=xShGbht2Me23fb01hkyUT4k9rgFQZV8WpXEGxMSwiXxTcOnf02jh72i9mNanP+P20Z/z
+	 dEobGuVUREOHDPXPrRCgSTLLbirIU7mjWInqBizsKVhHAsgDzooltI49uEeKPwtBGnGJQ
+	 BCAEIEbaRXmctI4qmLJEP6m7M/CMOmwT+5dG5rlyRrvprOmjkqFWMeRqn3MT6Kn20GOY0
+	 5HSbFrCDQSW/5sloxSFeyQNitZrcj16X7drEPr4lThDtVzMIi+t9vfDXiZWesQvnNHpYq
+	 sWSWrWJpxMzVr/i5fEbsaJJN5CLdebt5wfpbtfzy7vOyPg2rRtBcOclKn8JXUJL9Fnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990407;
-	h=DMARC-Filter:Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+tM39PLfWiPqbg0KUb63uPCJqU62iQs7JGEsJxRt2U8=;
-	b=Ayxhvq7V2hq3YsLuWIIA9/d9ytLU3N+d6NAZY40Hm9lknaHtV6LYeoaJs6WWk3xGULzI
-	 vlp8OSVDs9lDk1zzcujmUT1Vx1URdhTPyAumwxTjNilYfkv/xLqvdydEqw5YjVcT7icZw
-	 rnVhthnghNRjqyV/STnYfN+YLA8nGlbjUNKF9AvMKjlJugjJ9hmrHcts4kzvJoSKwmV8A
-	 aW0wUljbJUGCef7URf4RqopcLotx4k/CIwRV3MJP/v6Xh8GpVGTD4Z9oYWbswZwwbtIP3
-	 EVJ68D7GEMsJR4MYxXEnkTPnSlGFKjRLMxcVk670beUKwPqXb+5nXHJUMEV3/rGOrig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990505;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XnEP5tVApNTnDkt28jfwvTEqBcIL5uqsbKU8jnw2TIw=;
+	b=Qkf27C0EmOceaBLD91hnVOdRjBarIwrwJtuzAfYrAUQEC8ETnNGsDexznCMGcTwFF4UY
+	 hG3JUgigmegz7naY675DR6yDjXzLomNOtruvQnNmieIeTxD65H6tGntZFfQFfMdyX+pDY
+	 8emLQpDJqaTzRTKO0vINOdWNWlWEbcBL/KfNqH9HGbP8Sij3Q8fS4VGbwjQ7NLj5QlV2M
+	 hORg4FxX6+NDmV6KpaeinxSsLUSLsgnHFazTZOv4ymN4hz7UxWq48xCZrpmCaE5nwnZdW
+	 iOd2ZYVl3creZfLiuGFm5aQ8e21fiwTN2BZUowlHvXzDE1mlLIT81BE51kBGTgFQDUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=somainline.org;
-	spf=pass smtp.mailfrom=somainline.org;
-	arc=none smtp.remote-ip=5.144.164.164
-Received: from relay03.th.seeweb.it (relay03.th.seeweb.it [5.144.164.164])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HEU57C6E;
+	arc=none smtp.remote-ip=91.218.175.241
+Received: from mta0.migadu.com (out-241.mta0.migadu.com [91.218.175.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FEF5606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FEF5606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=somainline.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=somainline.org
-Received: from ehlo.thunderbird.net (94-211-6-86.cable.dynamic.v4.ziggo.nl [94.211.6.86])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by m-r1.th.seeweb.it (Postfix) with ESMTPSA id 6D6781F89B;
-	Sun, 29 Nov 2026 23:13:17 +0100 (CET)
-Date: Sun, 29 Nov 2026 23:13:18 +0100
-From: Marijn Suijten <marijn.suijten@somainline.org>
-To: alex.andries.aa@gmail.com,
- =?UTF-8?Q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org,
- =?UTF-8?Q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-Subject: Re: [PATCH] drm/msm/dpu: use single DSC encoder when slice_count is 1
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
-References: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
-Message-ID: <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753EB606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:15:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 753EB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HEU57C6E
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PqIiH6zf4bnuiG8mMPsD+fUlfXeGtUR/dhvHoAzptvA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795990501; v=1; x=1796595301;
+ b=HEU57C6E5BpRmG44Qabzmw6g5sVkXHXWITGnQq6LfbM0pBjX0hEnYeE9o8okGqSfzqeju5cV
+ iS/cjyOXlOmCK9I4+f3Td1vYydn7nwlTniWWUbmTjJFTmL1Jqc3eOyypodP1zV0geR2x6nEl2o5
+ p+KfqKhDyvK+d07P7xMGIDuc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e1641c9bc1a6da3d;
+	Sun, 29 Nov 2026 22:15:00 +0000
+X-Mizu-Trace-ID: e1641c9bc1a6da3d
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 29 Nov 2026 22:15:00 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: oleg@redhat.com
+CC: akpm@linux-foundation.org, brauner@kernel.org, ebiederm@xmission.com,
+ linux-kernel@vger.kernel.org, thnkslprpt@gmail.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/2=5D_signal=3A_fix/simplify_=2Esi=5Fs?=
+ =?US-ASCII?Q?igno_checks_in_dequeue=5Fsynchronous=5Fsignal=28=29?=
+In-Reply-To: <aww3-2LIfZqiIWMK@redhat.com>
+Message-ID: <1B900F51-11F7-4279-BEA1-35988038FA37@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,81 +66,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain;
  charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On 19 November 2026 01:47:58 CET, "Alexandru Andrie=C8=99 via B4 Relay" <de=
-vnull+alex=2Eandries=2Eaa=2Egmail=2Ecom@kernel=2Eorg> wrote:
->From: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+On 29 November 2026 14:34:35 GMT, Oleg Nesterov <oleg@redhat.com> wrote:
+>- Use SI_FROMKERNEL() instead of the open-coded check.
 >
->dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
->catalog->dsc_count >=3D 2, even when the panel only uses a single DSC
->slice (dsc->slice_count =3D=3D 1)=2E
+>- Pre-calculate the unblocked synchronous signal "mask" to avoid
+>  checking .si_signo twice.
 >
->A single slice cannot be split across two DSC encoders: merge mode
->halves the per-encoder input width below slice_width and, on DPU 7=2E0+,
->computes num_active_slice_per_enc =3D dsc->slice_count / 2 =3D 0 in
->dpu_hw_dsc_config_1_2(), dividing by zero in
->_dsc_calc_output_buf_max_addr()=2E
+>- Use siginmask() instead of sigmask() to avoid shift UB if
+>  .si_signo >= SIGRTMIN (on 32-bit, or on MIPS where _NSIG is 128).
 >
->Require dsc->slice_count >=3D 2 before selecting 2 DSC encoders on a
->single interface so single-slice panels use 1 DSC encoder=2E
+>  This can only happen if a task sends a SI_FROMKERNEL RT signal to
+>  itself and we could probably disallow this, but siginmask() makes
+>  the code cleaner anyway.
 >
->Fixes: b6090ffb30f3 ("drm/msm/dpu: Fall back to a single DSC encoder (1:1=
-:1) on small SoCs")
-
-Your AI hallucinated the wrong fixes tag=2E
-
-Before that commit, everything was assumed to be 2 and my patch makes a sp=
-ecific attempt to not change any of the original fauly behaviour except whe=
-n there is truly no more than 1 DSC encoder in the topology (not even when =
-it's already reserved in RM, that's the next step)=2E
-
->Cc: stable@vger=2Ekernel=2Eorg
->Signed-off-by: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+>Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 >---
->Testing:
->- Tested on a Xiaomi MIX 4 (SM8350, DPU 7=2E0) with a 1080x2400@120Hz
->  single-DSI single-slice DSC panel; dual-DSI topologies were not
->  hardware-tested=2E
+> kernel/signal.c | 18 +++++++-----------
+> 1 file changed, 7 insertions(+), 11 deletions(-)
 >
->AI disclosure:
->- Debugged and drafted with assistance from Gemini 4 Carbon
->  (Antigravity), and reviewed and tested on hardware by the submitter=2E
->---
-> drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec | 5 +++--
-> 1 file changed, 3 insertions(+), 2 deletions(-)
->
->diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec b/drivers/gpu/=
-drm/msm/disp/dpu1/dpu_encoder=2Ec
->index 0a6be69a3e83=2E=2Effccee6b41f1 100644
->--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
->+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
->@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder=
- *drm_enc,
-> 		/*
-> 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
-> 		 * when Display Stream Compression (DSC) is enabled,
->-		 * and when enough DSC blocks are available=2E
->+		 * and when enough DSC blocks and slices are available=2E
-> 		 * This is power-optimal and can drive up to (including) 4k
-> 		 * screens=2E
-> 		 */
-> 		WARN(topology->num_intf > 2,
-> 		     "DSC topology cannot support more than 2 interfaces\n");
->-		if (topology->num_intf >=3D 2 || dpu_kms->catalog->dsc_count >=3D 2)
->+		if (topology->num_intf >=3D 2 ||
->+		    (dpu_kms->catalog->dsc_count >=3D 2 && dsc->slice_count >=3D 2))
-> 			topology->num_dsc =3D 2;
-> 		else
-> 			topology->num_dsc =3D 1;
->
->---
->base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
->change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
->
->Best regards,
->-- =20
->Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->
+>diff --git a/kernel/signal.c b/kernel/signal.c
+>index dd770e68faee..482db380a498 100644
+>--- a/kernel/signal.c
+>+++ b/kernel/signal.c
+>@@ -676,21 +676,17 @@ static int dequeue_synchronous_signal(kernel_siginfo_t *info)
+> 	struct task_struct *tsk = current;
+> 	struct sigpending *pending = &tsk->pending;
+> 	struct sigqueue *q, *sync = NULL;
+>+	unsigned long mask;
+> 
+>-	/*
+>-	 * Might a synchronous signal be in the queue?
+>-	 */
+>-	if (!((pending->signal.sig[0] & ~tsk->blocked.sig[0]) & SYNCHRONOUS_MASK))
+>+	/* Might a synchronous signal be in the queue? */
+>+	mask = (pending->signal.sig[0] & ~tsk->blocked.sig[0]) & SYNCHRONOUS_MASK;
+>+	if (!mask)
+> 		return 0;
+> 
+>-	/*
+>-	 * Return the first unblocked synchronous signal in the queue.
+>-	 */
+>+	/* Return the first synchronous signal in the queue. */
+
+I may be stupid here, but why did you drop unblocked?
+
+> 	list_for_each_entry(q, &pending->list, list) {
+>-		/* Synchronous signals have a positive si_code */
+>-		if ((q->info.si_code > SI_USER) &&
+>-		    (sigmask(q->info.si_signo) & SYNCHRONOUS_MASK) &&
+>-		    !sigismember(&tsk->blocked, q->info.si_signo)) {
+>+		if (SI_FROMKERNEL(&q->info) &&
+>+		    siginmask(q->info.si_signo, mask)) {
+> 			sync = q;
+> 			goto next;
+> 		}
 >
 
+--- Thanks!
