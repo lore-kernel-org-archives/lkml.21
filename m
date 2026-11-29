@@ -1,97 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795930221;
-	b=EZX+gmhbKh3Me8qxUgnMEWJferU9VrihRFENQYzPKLf5Ss7CLxWINnObNRIQ+uho4d56
-	 w8gcy7GN3+rZYjN7xHdS8j2C7AdXhp6Yz+//2IjcU9LwBHiAQJ2uy6wWpFAF1WOHlf58M
-	 8nBZIT3elLxiwjQZ2zILzhpW96d9qNP2r7P16f6bdQa9Wr11UdE6q078U+2OGIhsq2HQu
-	 cysfiIw+fP6DNNrLYNtrgZmHdZk1apOiOQ3/aCt8ks2j9d6Dazfvr2CRgi2c5DnuAcIbN
-	 dF5Prp4dwn+xeQYyaEc8VDhafgzga4tiu5R81FjtnpuOwjEv2mSZDHTFH6Z5jD7l0GQ==
+	t=1795930704;
+	b=rHxe9VMkA/3SYm13lunAo7sH2I8Sfw/I8szCRP1Tf49dgt1M1O6x9vSrhGZBAEuM3sVC
+	 DsaXHRmVDIPP00V4A+xnPHC9XXWdtFFZoYOYKyr3nl5WaVZ/7jHfvX7RMKHv6asTBhekU
+	 NV0/XbZUnZxdziZW89FsJpCHcn92+6Ws5vnkisIIG/GJwBBgrBz31DBT745cnswBT3plj
+	 T/FfQaS4BVAdF54uqVaUq6vIeqa3zZN0SAOZRbEhmc5CT1lxwEwEOSXDtpFq5/szxLle0
+	 0KC/YEH9OqjhgI83Kp2FWoZfhMYGI+od6E0ieCt9lAt78WJjpx+CzU95FlH1boeF6+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930704;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
-	b=Z5UbrV6U879v1x6r3ptSZAS8srEepfhK8zDUH67FAt/WuaFJldzI4nTNAPJPA2zE+wZX
-	 Ubzsr5ylU9EEhTPY5OEaAF/IifbLluxOivsG+nXpwIsgwwka9j+KUq8ILAaEkzxy5grDE
-	 HAOm7mGTZ3u6Fv3xVbltQM3tuVLRC40uWxB1w71km7VoHDdoyPmfxIxQ5uqHrQA5rPb1j
-	 oaJqZe/b1YBv66okCgB+Sh2PTywp2m55NGaVxDNa3oVDCuLiRhVzKp4RZuHzWGbkxFyzj
-	 Vxkd0kOYktLUsm3ESASn8mrtMeNdoNqhemBxpiXwdOg4b+e1184dvFJz2GN6eHaAF2w==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
+	b=ql5paj1nxym6A3s8nhQVuzgZX+PNTeWpRdFZFFO2cWm18PhqI8R5OO0VUmKjhuVHiAJ7
+	 SyroR7bwL77+0gMQPlep9SdZ+qUEdAbxZHjL8f5IOc0OYqeDJqznsm2HDffzQ5DLDZroD
+	 UP5tjRA1TAkcko0Y+0qPVT9fUWT3CkogWHbcVSmhtqrB6iQnVp7vBNzOPGlmn/gnAJJmC
+	 pDPszYL6IaKRQKVBmyQJRgz/z0ByFAw+dMP0YGCcvbQpKxJEfXXnGNVJlAIwvTmewCTMj
+	 9EqmriF9G8d+lDj5DfU5C9BuzOsUHCAO7GltOefM4X/XwXybJU4SDEFngLObfim6QIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H4M9G3iG;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BRoI8kx7;
+	arc=none smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF90606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EF90606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60584606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60584606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H4M9G3iG
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f14313e64eso622945ad.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:30:20 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=BRoI8kx7
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67c24619b19so8030281d50.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:38:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795930220; x=1796535020; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
-        b=H4M9G3iGbxX4ihJahyBfK8KNdKXr+hqz8yVW/JwNycIc63OAQ8ECqVq5+Cj3qq2vcC
-         JWeF3cJtAjUih+Olj2fiY+sTEh12YyRkW76cwoSEqaSzI6XKCwvJNQhTcrMaUCn1kNzL
-         2BDA1lOsRuM6I3IVho3YzUyfD6HX1hjCzPRqU7MW5stTXDfFRdBBssUCIoB4spWugyXP
-         UjJ/PvT9FqR+zT3tJ53YSEEUtRTnHMTmxfADE54ID3Kjq7Ouqk7dpYiBJmylbGPvc5OI
-         xt99dHnp5YvhHzqfegeVCxLB9Fjyksjl68Z+mW35wWJMQOn0tLuNXWNrhMVBJjqt1XCf
-         13Ew==
+        d=chrisdown.name; s=google; t=1795930703; x=1796535503; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
+        b=BRoI8kx77Lje6oujHU8+iDtqGQcJ9jZniMvT069JYqb53LmlJtH2b/stn2+6xcRbXj
+         jxtSqsfIeRiFFMK/Tx8gkQZqUtOld/JyXEnJQyS3c+t1egs1o/HbXsufc1UFp67WnZVS
+         3v9jzusJZbxuzM78E2hT9XOt4ih9BqLl31HVo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930220; x=1796535020;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
-        b=LR8JBbynZIEa8+04mHGHwU2BRIQ8A135Y2cUX99ABmy0sTFOdCNbdtEtE58NaEf3wD
-         n/YRyVb39HCOUtSBBLkq3df+CKpJBLFQGuRqmFHinkpwPc5yfAkkJByObCFZjvFm5+nN
-         j5mTuM17uG3DExtFOKhIsWmu7FkodAxfkf7vCJPBkX5/HB6BLvEmgBLCHoZX+SJILFSg
-         /eaB3ELQZR2jOb1n4y3aj4Qtn2KkAnFluY/mMslWkQ3Am5s9UHlWJIBIzI4XjhYxCDNr
-         jLRl6CFIDuKfCaJWoWzsEZD5vkd/BWO2MlS3klZ7G3ymU5mNdg1jVN6TczxKym24S/oe
-         VKfg==
-X-Forwarded-Encrypted: i=1; AL+hErH5dg+TbStTYqk2pEkVIcmjIMZ1IstmI1ET8l6oyVYdEsxdRGqW7cHuGBo8cQbYttH0KrXVVLaUqqtDTps=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Og56mp2GaUzBY2k+bWR9ahvnIULj/wwj55i4uNnZDUyRqWviR
-	ymXu7M7zSthne0lDfoGzOK/NFQHCiec3CsakdX9pjd6PP4t4G3qEBEYQ
-X-Gm-Gg: AZFdTZfkaH9BpfqeIC9Mw836S4/4p+wIXjbjf2/fQWn5Wyh+dH9qqzLN7xbUxX58xG4
-	F4lONeyi5WbHg8GC098Fte6ERwVtQfldE/4FVbFFdn450yTAQaSYwMsUERVDkXftKX7v7+fm47o
-	cGehwxIdR0Ptstu7imp+ItMewrdAWxmKW7kzbSY/HNSX49cSwS+TNm7Y/sJh6PRq0k5cwATVJLq
-	734x9zhfPOt9ao8gN+F03+Kmt2yg9I3UbIqYwJlDbfMY4ySR9+fQnXAVj9K9r235tQf0bUY3d6J
-	3cAFyuWWFIlnArnHDsYiq6CjXBPkT5dLEVAtPQAConBNdq7eNg4D+gYlF4hgUlZLFs7bL+QuZX4
-	j/JVB+aGbfw413VT6fSb8Fowam7Pe27wAjz0KdTmVYhOr/3CihoZITjUO46/ZhEU58dRKL05Hxn
-	QGZ7B2rtVH0/H/YUVKef5YOfBTsUIn6Jo4hyRXmIMgFBC1HPDm0xLCvjiOqGrNC4KfW/wziqkfc
-	ue8ONzhABbrnlIgsBlgpFgBAR1S5xSxg5RQ4lLDYAxiztu576bH7xREOhuELUZnF2aYCbyb93eG
-	uPabVIx+wdJy8bDIPTEbXHsb6Lks1XhmUWB+JcQKbE174Z4=
-X-Received: by 2002:a17:902:ea0c:b0:2f0:3123:899c with SMTP id d9443c01a7336-2f03f0c1f37mr287938635ad.5.1795930220102;
-        Sat, 28 Nov 2026 21:30:20 -0800 (PST)
-Received: from AERO17.orionisli.com ([64.118.142.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1a8asm143959965ad.24.2026.11.28.21.30.13
+        d=1e100.net; s=20260707; t=1795930703; x=1796535503;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9FttyNcYSVGzmj6T4rCZmInrhX5l+Xx6kfi60R/YjQg=;
+        b=NjETndKITJsAoTbd8JlqhyOaFOU8WQZf5X5KcgOZUxvSAUaDwaCbg9O8xCpCHw5GyP
+         4g4IH2C9AsR4yGpXcju851DfMsGDLA+o6PBP7loJcEZ2ck0t7ZktaDWadpUTSR2fK7ag
+         8dcS1ef95BQClpfbr5Qcy4QyEoVoAE+wdDCskf6LgjuUE8FkQm64GNkPwqdlkINBUJjP
+         XrPqhgRWK2HVnzecTGqRTmJcMhcdHYCX1TYehh+jlwNsDh1ysyB/+Xnb/PhqyUia698K
+         u3/+MmumKo6JxE7Hu4VigOAphO7q4JzYNMq7f9LTnORTVbLA/61mwtr1qGluIzEPX1OT
+         b2IA==
+X-Forwarded-Encrypted: i=1; AL+hErENJX3SdKpad5FbwSVIRLf3lpyQX4CHd8hHD6lqJDtEPNh64X19TU0eKLWDExIUg+DxqSt3GrmGAzSs5d8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+P9RNp49i3f+3Q+psss9b8snP+XqWYPxnyprrdZBfNN4NZ7y4/
+	2Ba7XOQ0m+tAcwgQKbbEbfyAnCFkP4PoqKyI9fHxeCgZKE7cOzL7BJl8E6yYAVoHeQU=
+X-Gm-Gg: AZFdTZfZWMRITM01IztB+PgemnCrYqUMQ/0Z/pqQAKX69XMvSYwNeImqzjRwYP85SRa
+	sCXutYJ0KyJCnZ/Vx1oJD5rFYjDnG1vxTpxpNcRCLAEX/IjyBnCf87yYDYGXj+XAJD1NNqy2W0s
+	U1nvmLjhKRcyec2he3z0KaXq7exuY2dbg1DDL4zMW7qmfL7HVqzrIfJDo/pvL/fJ/V3V7IhVEXa
+	DGxMdpgCOkEWdCMVbYfq++LV3P59JCrUgxx6KqRxU/pvDu1heAcR9tPAj1cgXby/Q/nEuGRXAgm
+	PZFUPbcCvZfdqMMhEFPnID40lSAMCzUgBxyKBynpXQz92mdn4vQWRNfEU6G9BzgUk3KzJGxUasJ
+	Ce2yBVcsRMd1bugm/tWpdyIT2oENIhpP0lOS/ONhd+Ld5wQsMy0amWzLqjwgdf7AekEz+Jnodkp
+	oyz28J+pmaRaLy0QSAJB3LyOn/j+GXt3NTFJ7Uua348cRABw9o/c8ACKt8hn6FLV85N7VOnKidj
+	deqxCfN3HdYAmZoC9ZG6eEqkKzFkzwYuh7HyobWDfDFx7SrjQ0f6+Nu2eEJ3ZDJz8Y1r0u+Pzlc
+	Ig4uNeB8FjjmhIVAe4SbatYg/ab0h8JcIUR5LBna9Rhh+OQegzBmKjTDlRRKVuLwkgVaG9usxNS
+	+U8LSOj4fPbnVORXxJdLIiqZeBibNd4bO2CaxmS8agEn4rClFsvZ3R4+26lmXZuKz76DC7tDm4g
+	z8y+9fExFOV+Et9afGb9W4tcMSqAc2g+mntqSu6cXuXy3G3Ab85/NVERjdsbK4Ioikr4BfWwLiI
+	myWeSqKzhWZOb8IBxSW0cgovLzbb/0Yt84FbkhMlXcO
+X-Received: by 2002:a05:690e:4505:10b0:67d:be72:879b with SMTP id 956f58d0204a3-67df44c230emr9163292d50.81.1795930703490;
+        Sat, 28 Nov 2026 21:38:23 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3353258sm13785173d50.9.2026.11.28.21.38.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:30:19 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Danilo Krummrich <dakr@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Lyude Paul <lyude@redhat.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	nouveau@lists.freedesktop.org
-Subject: [PATCH] drm/nouveau/intr: do not unmask hardware interrupts while unarmed
-Date: Sun, 29 Nov 2026 13:30:08 +0800
-Message-ID: <20261129053008.70733-1-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sat, 28 Nov 2026 21:38:22 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:38:19 -0800
+Message-ID: <cover.1795930577.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v2 0/3] kernfs: Build paths in linear time with respect to
+	depth
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+    Serge Hallyn <serge.hallyn@ubuntu.com>,
+    Ingo Molnar <mingo@redhat.com>,
+    Peter Zijlstra <peterz@infradead.org>,
+    Juri Lelli <juri.lelli@redhat.com>,
+    Vincent Guittot <vincent.guittot@linaro.org>,
+    Dietmar Eggemann <dietmar.eggemann@arm.com>,
+    Steven Rostedt <rostedt@goodmis.org>,
+    Ben Segall <bsegall@google.com>,
+    Mel Gorman <mgorman@suse.de>,
+    Valentin Schneider <vschneid@redhat.com>,
+    K Prateek Nayak <kprateek.nayak@amd.com>,
+    Yonghong Song <yonghong.song@linux.dev>,
+    Alexei Starovoitov <ast@kernel.org>,
+    Daniel Borkmann <daniel@iogearbox.net>,
+    Andrii Nakryiko <andrii@kernel.org>,
+    Eduard Zingerman <eddyz87@gmail.com>,
+    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+    driver-core@lists.linux.dev,
+    cgroups@vger.kernel.org,
+    bpf@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,111 +118,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-During device initialization in nvkm_device_init(), nvkm_intr_rearm()
-iterates through all legacy subdevices and calls nvkm_intr_subdev_add(),
-which in turn calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
+kernfs_path_from_node() walks back up from the leaf for each name in the
+path, so the work grows with the square of the depth, and reading
+/proc/<pid>/cgroup does that with IRQs off and css_set_lock held.
+Patch 1 builds the path in a single walk instead. As Tejun suggested on
+v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
+than its start. Reads of /proc/<pid>/cgroup, and of /proc/<pid>/mountinfo
+with a cgroup mount rooted at such a path, fail again as they did before
+v6.8, when the name loop stopped reporting truncation. Patches 2 and 3
+update sched/debug and cgroup_iter, which assumed that the start of the
+path would be kept or that nothing would be left in the buffer.
 
-nvkm_intr_allow_locked() directly writes to the hardware interrupt
-enable registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask the
-subdevice's interrupt, and nvkm_inth_allow() then restores local CPU
-interrupts via spin_unlock_irqrestore().
+Patches 2 and 3 depend on patch 1. Patch 2 will conflict with tip's
+sched/core, where acf8d1424c1a ("sched/fair: Use
+list_for_each_entry_rcu() in print_cfs_stats()") moves
+SEQ_printf_task_group_path() to kernel/sched/sched.h. The resolution is
+to make the same change to the macro there, since otherwise the path
+gets "..." at both ends.
 
-However, at this point, device->intr.armed is still false because arming
-is performed only at the end of nvkm_intr_rearm(). On platforms where
-the GPU interrupt is level-triggered and directly wired to an interrupt
-controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
-assertion immediately triggers the top-level interrupt handler
-nvkm_intr().
+v2:
 
-In nvkm_intr(), because device->intr.armed is false, the handler bails
-out early and returns IRQ_NONE without reading, acknowledging, or
-masking the interrupt source:
+- Keep the end of the path and return -E2BIG when it doesn't fit,
+  instead of wrapping around the buffer to keep the start (Tejun)
+- Say which reads now fail when the path doesn't fit
+- Stop walking as soon as the buffer is full
+- Update the kernel-doc for the kernfs_path*() functions to match
+- Add patches to move sched/debug's "..." to the start of a truncated
+  path, and to update the comment in cgroup_iter's fdinfo
+- Add numbers for more realistic depths, and for the effect on fork and
+  exit on other CPUs (Tejun)
+- Say that it's up to the parent to set cgroup.max.depth when delegating
+  a subtree (Tejun)
+- Drop Fixes: and Cc: stable, since this now changes behaviour as well as
+  speed
+- Rebase onto driver-core-next
 
-  spin_lock(&device->intr.lock);
-  if (!device->intr.armed)
-      goto done_unlock;
+v1: https://lore.kernel.org/r/au_pnu4s141ylqHD@chrisdown.name
 
-Because the interrupt line remains continuously asserted, this causes an
-immediate, tight interrupt storm (100,000 unhandled interrupts), leading
-the kernel to disable the IRQ line with "nobody cared":
+Chris Down (3):
+  kernfs: Build paths in linear time with respect to depth
+  sched/debug: Mark a truncated group path at the start
+  bpf: Describe cgroup_iter's fdinfo path for paths which don't fit
 
-  irq 142: nobody cared (try booting with the "irqpoll" option)
-  CPU: 0 UID: 0 PID: 361 Comm: (udev-worker)
-  Hardware name: NVIDIA Jetson TX2 Developer Kit (DT)
-  Call trace:
-   ...
-   handle_fasteoi_irq+0xe0/0x180
-   gic_handle_irq+0x3c/0xc0
-   _raw_spin_unlock_irqrestore+0x18/0x40 (P)
-   nvkm_intr_subdev_add_dev+0x6c/0x88 [nouveau]
-   nvkm_intr_rearm+0x138/0x1f8 [nouveau]
-   nvkm_device_init+0x118/0x290 [nouveau]
-  handlers:
-  [<...>] nvkm_intr [nouveau]
-  Disabling IRQ #142
+ fs/kernfs/dir.c          | 70 ++++++++++++++++++++++++++--------------
+ include/linux/kernfs.h   |  6 ++--
+ kernel/bpf/cgroup_iter.c |  3 +-
+ kernel/sched/debug.c     | 12 +++----
+ 4 files changed, 55 insertions(+), 36 deletions(-)
 
-Fix this issue by:
-1. Only writing to the hardware allow/block registers in
-   nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
-   device->intr.armed is true. While unarmed, only the software interest
-   mask (intr->mask) is updated, and nvkm_intr_rearm() will program the
-   accumulated mask under spin_lock_irq() when arming the device.
-   
-2. If an unexpected interrupt arrives while unarmed, explicitly calling
-   nvkm_intr_unarm_locked() in nvkm_intr() to silence top-level
-   interrupt generation immediately.
-3. Marking ret = IRQ_HANDLED when unhandled interrupts are blocked by the
-   IRQ storm mitigation logic in nvkm_intr().
 
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
----
- drivers/gpu/drm/nouveau/nvkm/core/intr.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-index f31aca949..0397a630a 100644
---- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-@@ -91,7 +91,7 @@ static void
- nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
- {
- 	intr->mask[leaf] |= mask;
--	if (intr->func->allow) {
-+	if (intr->subdev->device->intr.armed && intr->func->allow) {
- 		if (intr->func->reset)
- 			intr->func->reset(intr, leaf, mask);
- 		intr->func->allow(intr, leaf, mask);
-@@ -120,7 +120,7 @@ static void
- nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
- {
- 	intr->mask[leaf] &= ~mask;
--	if (intr->func->block)
-+	if (intr->subdev->device->intr.armed && intr->func->block)
- 		intr->func->block(intr, leaf, mask);
- }
- 
-@@ -172,8 +172,10 @@ nvkm_intr(int irq, void *arg)
- 
- 	/* Disable all top-level interrupt sources, and re-arm MSI interrupts. */
- 	spin_lock(&device->intr.lock);
--	if (!device->intr.armed)
-+	if (!device->intr.armed) {
-+		nvkm_intr_unarm_locked(device);
- 		goto done_unlock;
-+	}
- 
- 	nvkm_intr_unarm_locked(device);
- 	nvkm_pci_msi_rearm(device);
-@@ -215,6 +217,7 @@ nvkm_intr(int irq, void *arg)
- 					nvkm_debug(intr->subdev, "intr%d: %08x\n",
- 						   leaf, intr->stat[leaf]);
- 					nvkm_intr_block_locked(intr, leaf, intr->stat[leaf]);
-+					ret = IRQ_HANDLED;
- 				}
- 			}
- 		}
+base-commit: f62fba71a846ebe59423bfd057af023b418935a0
 -- 
 2.56.1
 
