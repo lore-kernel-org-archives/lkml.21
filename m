@@ -1,62 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996139;
-	b=CEB+39HaLxSLbQYUdU3UhiBy9F6tBSNxeVL+rPBELBv9P4k3X29RDN2+9VR9fU6flV/6
-	 LYISR+NlKUzJ9SleMoQlcteBFIQ0P/ZQDqBPXFVDSZl09xfWp8RHntqyHm9HpzGuxElwJ
-	 iPezo7YmyPW8sXxOth2qexGdOwncpLXJIZhOWg/sNBOg7Dr3KbSucspZG7pfWl0qm4rJ4
-	 3aFwk/D8SSWIVKlg5GphU/w/0ede7EZO8fMdmvRerhzmJx8TtPKm7iV/NOAZRRx49W/PS
-	 OgHYbSu9yOdZ8wTMbpTHpuJpX7ZDObBAuLqr+m4z5+wo+O10AyP6JGfhOkJC8jl/4vg==
+	t=1795996202;
+	b=o8gBcAPfIoBIVOcocw79Q31L52gxFIncshc7V4iVV0zLJBlLgDsTh7fksXlmyqT5Hwnl
+	 EHLz86QcDPgAspBlFBvoopiNE32QvxRXfeAmI2FCM6uGEm0xaeQgvhsfyWu2px8g8qhid
+	 m7S7deZ4nRmczyJHv9oD9xPXs18sJhSfbGEnDhuCWVQjbJb2BVe4VuJiIb5Ixr0lqveJc
+	 9w/T8xEEtshsDis5LokskUKJpfguDLIYMCgueg9wWFLdI+muuvGA0Q9Su185Eq62RHUjs
+	 vOsrQfVjL68sdERC8aOFle7A/MiEyKK9N5iEI4ex6cV6MtKoZa+2YL1nekEgzyhNfEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996139;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=IFen7R3//LjMlNUJfv+JYcsoDo7BIU2tUX62vXiAQvtPpCfifFS2a9cXgnzCMOA77a4v
-	 Iwcd+4Xu7YKa4/09Y6n9V+AMbBsWhU5F2p4eYH2fDHB6CbF2WOWkdyTNBrMQ0rEw4XcDl
-	 cfZdVAa6L7NwFZl9S7wg2D4w+hhB0EXijM+UTZSUb7X1XfloZrQpgsLrlppCZziZ1x5ns
-	 s8Mn4QSe3+vMVSdHiJ36SHkI9/KWbtoiWCusXdKHGrEODIEHC9Co6eT16LsB41IahochS
-	 BnrMeaH8AgEeVeBUnUfAbfNnnPzg/UJUZH8CfaOIVjGsirGVj/LsvC6OCCR/StFfKCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996202;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=;
+	b=JY1Hxbv67/OBgZaGVsRO0pEMwo1t2icTdzEnnka38GN45MBO0UUfE7SE54uALGXCCPL2
+	 LYqBtV2o25uT+Usn24uqXbItkw2hfwWAff4/MRFDTkqo+Ajee3gXecxRdE72ONeA6J7Gq
+	 4hzWt5LnGVFVj+Y0PfeoX9Dzqhyw1C2j7hR0XtzCPBScw7cou1wx++xiXMmyVsvpbTnZw
+	 dY1pkpY3gL43h27gWdiElugH342PQc04VEoW/OWGzGxxpEAwVs73rUtJ8227Qn8pp9rUf
+	 EXT6Ry8/0IsfefhQQECaQUl7Ztt+41kDPXqLuI2/+j2iO7a7IAe5LF79yhVI24wM6XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McL88HzD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=joshtriplett.org;
+	spf=pass smtp.mailfrom=joshtriplett.org;
+	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25313606A31C;
-	Sun, 29 Nov 2026 23:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E81606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E81606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=McL88HzD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4D61F00897;
-	Sun, 29 Nov 2026 23:48:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795996138;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=McL88HzDkX0ZlcgGXLcjpLUNfz2a6MMHwf8gtX2/LMZYyCcDhMN87EyTMKSf5DZ7c
-	 TO9nMkoheidbrsRNkO6nsh1liAJGmqZV9/e1TYHVbM+9Zzig5CtTvTrCYL78gubYWF
-	 xCF0GnlJn0ztDaf1t+btpzczoaQBx3P+7hzuHRxu5qRrGL650TQYrQfxaeYSpjgQS9
-	 Kij9KrALYRMZc9O45h87tp5KP6AaN7seRLJUgfKLcm+tyhCeyFvjIxQHhZo3XhX8x3
-	 0TAtoeMD+Gm9SrOhd4/3ItgwJN+rQGZi+MOXRN6FLsO2daIZ5vYcrC8BIJAADgK6ze
-	 YB+Obn4n/S4Aw==
-From: netdev-bot+sinfo@kernel.org
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
- Kory Maincent <kory.maincent@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, Russell Senior <russell@personaltelco.net>
-Subject: Re: [PATCH net] net: pse-pd: realtek-pse-mcu: ensure MCU does dynamic
- power management
-Date: Sun, 29 Nov 2026 23:48:56 +0000
-Message-ID: <179599613698.3305.304132668682797940@kernel.org>
-In-Reply-To: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-References: <20261129234635.3357243-1-jonas@jonasjelonek.de>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id D5CF87A0512
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:50:00 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:50:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	joshtriplett.org; h=cc:cc:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1795996199;
+	 x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=; b=
+	MkWxEooUJkx07WLjOogern74hcyYIexFBXWP/eEcInTQYxz78WMHhb3KqzKGVvxz
+	8RkVKL2lXejt7V0F9FZk2zCxC9gGgTqc6ukJHdoYs1WdwGG99O4sYcdSi3On5M1W
+	C42A4+B4ulmhFhTZLSPZNZ/Q4Ab9lS5coI/8kioqP2+Dc9J5lX5ZurnjLvx05QnQ
+	MuAnjAgGViHKqjRqt8w0O8++jzA2fWEhI2i3B/y2vLl0n3egj4881GM8w+6jr11x
+	wEc0DIdHc1ZJxT/qU5gRbiRXblqsKv/WJn9LHIcNglt6lfPn5lJ2yVRBl4L8GJpm
+	w34VvwVX9DToCkSPU6rFuA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1795996199; x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5ASha
+	RWOIzg4M=; b=e3DS4urtmIdLdyFd3s2C57al67zccOluqcz1sP1esz2b6ZsVb4B
+	BkHyFDvwBfgvFJ8EgLg3JGzj5hrtQzUDLMlAjAJ7WidJcpbmNM7FO2gq55lD89gf
+	Ze9JNuLit/NbA5dPxQuGRusbk/PJyHt/BCJ6BFhBV7o0nJ8ZZLcTPaZSMq1Uwx6G
+	vs78i2P95zEU5b7csDzmFzpCZcglKumf0ERp42sQvVmiitsqYTZlaVzwsWZPAkFs
+	mBQXKJrr6Zul9s2eIg6ZEGVJPp2hqW0WIAEw3zWBo5VCGB3eol2iurkcgTzNLpHT
+	xCKlzRf1bfKHxR5QwPVFWKsCdyeBPdRO/Qw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=joshtriplett.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795996199; d=joshtriplett.org;
+	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:wddJ0N+3yFsuKfvfFf0r6g0TGZWpGohaghybMV6BYbKwwCf
+	RQfSFT77GjvPUGRcH8wVOPTrlDxL2ra+hj+i3bQOHvDBikt6W2Q4RlvRMnd+G9M1
+	g6dBmzaa6wXF0dIMDpdJvxDswsWCZITtm3zlJfB3KlD8O/xckHZlrQsy/9lALrAl
+	PURkq1d/BjL4I9/25fSIZlZ5kGW8ii9Q8dj/J+aeX/xMSrLbbBhjgEe7ydbl9+gF
+	tFJkQBtO3nTueQHS8MKDAXrslVHGqJX1+SW0X6Czh0Df2HwFcLEXMQXMBMTlPSIk
+	qwKqfgugaGhWSu96mmQ5YWp3EQmsW5/GKpc+s6w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:jhQ1GDIn6cb6ai1yVG+UFSj1pCtog1Zu9YhNrGwyeCU=:gw0YkQgLIIRRknGKtYKk7oTlw2U2PQoKY4nMrWsjJb8=;
+X-ME-Sender: <xms:J7oMa117O-YRWviWBpyLssAxHMT2iACEGTZsgCDF0vCSwOHWrl5mKQ>
+    <xme:J7oMa2J0MirxgbrXnHTvEKUEz7mCNRnuERDLnFjvij35xY2mv93ivSBFAZy0jXCNM
+    rd9_5x_m7Hp4Ewo4ZOtZhXLC0SvpsQlqriPbUiohlheO4OebgEsF_aI>
+X-ME-Received: <xmr:J7oMa1z1PQbKErXoP9F82PUCAqrsJfUGsLDzXUHm5xHmsciIP0DmFVKOfQ>
+X-ME-Proxy-Cause: dmFkZTEc9e55/8yAdcBjoA4Amau8vfvOrYqfoAwShvA9SWwp2lqfNbvio0uc2XWTs5XTU5
+    mqVlBiSTGpQol1ZIuwCnIB0vAG/ysaWVhRO4QUofCxEM6rKf6JTxdxdbdTF4akryTFdO3R
+    0H4mCZ2om9Ikz20DTZz2QgGDLkQFR6+lgqWS9BI0SEUTYkARzFEjWKiMCgHfsCXbY0S4NA
+    7QRc/5pXBl3PeP1Djz00AIRr4hcfQIQ/kp1FBucK2jYyaTLBc+j9q+P5InHOpb6/w3IePk
+    cKIV0piRPvt9/xv93N0Yok55nJFLbV/PVgho0S044dEYY7m3W4n+WvAxpupZZoMgTo6cOD
+    G9Xxsir+g0dFBgJ+cOZ8zmvLcwFWW1kWueSorUiDYmet5Psgfrzk5K+lXRryFxKZoY88QY
+    ycNvzWZswNpFNFYl6X/DPAq7MVO0f57h42TBial/ow8gmqaF2Yyw8aWolMxERc2SpU5xSR
+    RMHLth/jo7ITppQQkXHt+m5a7KmO3PnezdHHXUAfmlzWuPDTCwQmVG84xr6kMQU6dy6nlA
+    dsJZdY2eetI5vyGEt2UBfwthY3JkSBV3okqhq4Wf0gHuTKXYvEBAO1glosvHVvU7tHOumY
+    buFO+fdX2FfNlqoWQSmB8bpyZpGIoP8LfTVlPxBvvj295J97aDqYyfJTRoTA
+X-ME-Proxy: <xmx:J7oMa0UbC9rZM8aY-hU9ZEE0akuti1Vg8InrLoWfDPCupxxrl7kXFw>
+    <xmx:J7oMa1hYY15BDiwEqrdFLQh9GUDKDo92-kJj_9CXZI2r6KNNEu0VSQ>
+    <xmx:J7oMa0DLtKdDE_b2PLTk98poO6PqR-ZM17G6Iyfr0VuH1tJRa2csoA>
+    <xmx:J7oMa7uY1N0yF-LrrLj0Fa65rkclO0Qrvv2Z3ZfzzFcIujIH77BizQ>
+    <xmx:J7oMa3xFtEWWktw0MJIFnXtYuyIVStBwpHLieZODo1EUXntmnTbbFOAx>
+Feedback-ID: i83e94755:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 18:49:58 -0500 (EST)
+Date: Sun, 29 Nov 2026 15:49:58 -0800
+From: Josh Triplett <josh@joshtriplett.org>
+To: David Carlier <devnexen@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
+Message-ID: <awy6Jmb_focbBy8n@localhost>
+References: <20261129212732.805592-1-devnexen@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,26 +123,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
 
-Hi!
+On Sun, Nov 29, 2026 at 09:27:30PM +0000, David Carlier wrote:
+> pidfd_getfd() on a task that shares the caller's fd table duplicates one
+> of the caller's own descriptors. This is the only case that forces a
+> pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
+> 
+> Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
+> the target shares the caller's fd table: the caller, its threads, or a
+> CLONE_FILES task that has not unshared. The check is on the fd table
+> rather than the thread group. A tgid comparison in userspace misses
+> CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
+> 
+> ELOOP is open to change. It only has to differ from EINVAL so that
+> userspace can tell an old kernel from a refused target.
+> 
+> Suggested by Josh Triplett.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Thank you. This looks reasonable to me, and I don't think it's otherwise
+possible race-free in userspace without kcmp.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+The other option would be to *only* reject a pidfd that refers to the
+current process, and allow one referring to another process that happens
+to share the fd table. However, I think the behavior in this patch
+series is more useful.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Reviewed-by: Josh Triplett <josh@joshtriplett.org>
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+> [1] https://github.com/rust-lang/libs-team/issues/939
