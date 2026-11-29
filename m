@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984059;
-	b=gawzPJhtGrcKk7if1twqPtb156IXWwyqF0n5Tc4JFFp8xEHkrvXMwJ9+plOxSB9wdF3A
-	 GftXldBE/FI32O0LtMPSQmCcsq8w6ibiCzW/4u2HhG/L74uPo/WExsBRKJgiK2Jg7RxSU
-	 woyseNUG9qXFxqr40rQMkPvYLc5p3cFopwC0JcZdrVbLxdErHfxCHN0xyM+E+qj2lwELI
-	 ereP2I3DAThfcXTZYgfHl+2clhGhTTeLIyZ4zywF323jvSMiWKN3nVEK55IVXqHh4zbiL
-	 gE8tBMzG6Qk8odmLovRGKc9fyhyssJK84sMtfk+hhEwokH1GcAG9L9rBgGP/rE/VBkw==
+	t=1795984177;
+	b=z/MUFd69y30KMZefe4S1/xRoX+0fIve5hQwivkfpDR+mTLFqeoaI8A3+52y4eeaVwbDV
+	 xdCWUac3Yj2ZbGac9UJNZDZYqvi4rf0T0ENJr71Dj9ViOmdGm2BcM/URh+J3g6K5pzjQK
+	 K1oAu8ggyGVnpRfs1DiMvd2HZk2atGp6DKuu0rklL13o68zVI6cEKHEsnDjRrKENB4IWi
+	 0o+89ZeAtGkwazvkVrdIhG/IbSslatWjMr+jv0g+tq28vmMbWw3nqao00etmIS+lpfEHQ
+	 3FPEBTtUezR3xZO38gxRIJKTVLCs+GDPlzhYeZHgItIfj0Lb7oLalCdjykdaK2y8rhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984177;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pz0RoovWdgJVNv2mmvUyP0sFoWm9M8dVqjIscbS25F0=;
-	b=xas60Zfnl0u+uDKr9TH4cucbFXdzDAkfBKzHNp0BFbQ3NIIj0lMejE4ZWPdNOaXMU/8J
-	 hmnOy17jmbMIyNW0X/+sc6n/oILB7IgEu9KRBmcBXRFQJI8HaIFE0z2i0jxdfRkJ10/HS
-	 IPmRKjfilQuCiKAPhzMzUtRawp5sXT1nSRvxjLkcPc5eAKLOnsb1h73Sff4iGw2S27adN
-	 tXIg2S2BbZWO5xI0VnOUNyU2bG+vHovER99R85oPZ9eCvxUadg+p/chJtZzsB7CymmL4Z
-	 tPfCEvnZSSVbBiSKHw3JC6D9LooHpGJcTCfnhJKX3A9DoAARP3eEqG2PnOb8Qmy1+Mw==
+	bh=TNboyudNu0fBR8wqDvgFEIhig6kvxylklVzDkKClRBA=;
+	b=VSVJ6zzlGu0SjcpZjrhhWXGFGHjepnkW+okeigfgonU8Nynnc++rhtqpEKs7jRvYOc7U
+	 rVCzgp/mJJ+VUMrvyaAZUP4lNLScZnqEQMlhUj4l4cZv0fOaCdVBXpJob5+7jCwUR2AVc
+	 qphYlptqX65HNbAEAvdmLOYoXx8ozJDf3cWI0g9KLJjVI65lkADP50XFSTSqMViepIbOc
+	 60L9nmFYDmkZgKAtW1xOCSLZwaNu6w+Yc8ZK0WuOupWFbJ/jjlwawb1RfrKwwTqJaNnMs
+	 s1IBs2xSV6g90Rg+M+CroRKQswpyeDtdUzY/Y1IcszRGEyBbvV3noAp0OW/9AattsKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRpI2H9U;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z58pQDRb;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FEC606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9FEC606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C757606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C757606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRpI2H9U
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a358881793so5120367f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:27:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z58pQDRb
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-49412eb1474so6448371f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:29:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795984057; x=1796588857; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795984176; x=1796588976; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pz0RoovWdgJVNv2mmvUyP0sFoWm9M8dVqjIscbS25F0=;
-        b=GRpI2H9Ub4FZq2/KqnX1pwRyL2E7YzL+W8FlF4MV8o9R1EE2QQjD1xSwa8U+Ey0yfb
-         SOwEvHthHCSnVtKFXq/3MoM2Mx7G+6UAuwuLCrhXc24DU1x0bruAJxDpY5gyg0ziHmwR
-         51iezigPyvqTgQV2C1Zp330boGGjkQ7IdV571iDAG+scZlxd0v8vOUBW+7mrg7qKxhvv
-         Pn7ThACnZ/eHH29oPUBQSiuoRre0svhxWgfsvp7GjocyvWqMYk2CjWQiU6l396reOt7P
-         Air/bGAg1BFfOgr6g2q1/9ScKx7kB4BKkeCYGHPY1zOkTiVc0L/jfHiVpassw6w6UofC
-         SUqQ==
+        bh=TNboyudNu0fBR8wqDvgFEIhig6kvxylklVzDkKClRBA=;
+        b=Z58pQDRbARREsUCu+3K4zrj9lGqfF4smcbj8+MQTHmq/zBm+ZPM2QhsvS1jeGq/tnf
+         J6FPyLlrwJtSkGT4xY4U6XhSxjTDrM2tTkZtC3LpwgPTDwzS5yB6ivyzvFOwk2FD4ijT
+         WD4Q8rlw+4lgA49/xHmrI5iKedue4texHT0VowNglixMa5H6nYerH6MqcjeMV2W8tEsq
+         wKWMos6+2fEHZU+6S1FfOm9yj0IJBT5I+m5ZoQUxTaMStSGXu2jRLT4UDabLKECV5Z4M
+         gAPVQkDjRZBEWY/Z7cdZqa5d+MbNeFExkfI8hgdigho8WUePm9yJuaj88ZheRhUU0xIf
+         yN4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795984057; x=1796588857;
+        d=1e100.net; s=20260707; t=1795984176; x=1796588976;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pz0RoovWdgJVNv2mmvUyP0sFoWm9M8dVqjIscbS25F0=;
-        b=Rr05Z3NTGT8vfj4RkToe/UKvHnz62Vk58pCrusX25P/5yUCSshu35fQKWQL2m1hiRO
-         sVMprQrlaD52l0oMJSp/zhYQ1myomwEG9FFxKeNcxfE+9UyA7HQ31Hmd/F0VFQQOQi6w
-         WqAX6LKLykxmjI43dJ+EFLuBT4d08QcEYEM2W8ESDNDZJ+d/yb+bBpNqwB0G571wTkda
-         oeOiG29M67CQ+hf7KYS1YSrbqBRwV7ysPB0Jw4r4D3BCnkmlDTNaoZ6QlS5x3GDrwSPj
-         f24pgNpua497Ed/cyFQ37xGVAiwMSQ2Swv4lU0UT2/i5JUDL9+AvyuraELOgjyruhD3L
-         hzyw==
-X-Forwarded-Encrypted: i=1; AL+hErG3ikUwWTOqw/422nm5MZjQWvOCsfyxLCE7YcOum+yshTVwi3aQW7BfBZGZto9bqJFeiGBzwmDBlXeDBFc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yMXyw+BhU4IAAjOpI2zeeemdhzLRrhxe3JU7PTPM/WmgdahfU
-	+0mKWlnj1uoVl14P1OYp8hO5SllzJ1bAgTGWaYC3++Mm7JA1IjCmmvOd
-X-Gm-Gg: AZFdTZfMLhOBSoBB7lz9+vy+fDr7VM73UBsFxToH3GZ/IgIsPiSISkKachANH6xrCs4
-	IE0UHi/Z0ifRI3U6Jc5OO1wugmvv8euAI/wFFJeIiI8KLAUF3z6jw742J2Hng7mtVuTwqCAqPOS
-	BSYUDjGwDg/WX3YRBkPy9980m8xSvtufUletxzmI5tBWzQXoAEw0dJhD8jqaP10N1IvdnYN3L2j
-	byxNopxpa40CRUVgPFHgeXa37Cal/rpj2zs0lHKW0QJVjWLXMkE7n0mr3MvAREYB7mgQ4iftAsd
-	ktoS29Wq+gPc2E/SG3fCGi9H1N2Rn1J2175kpAlq0xdd6yPK6YnHYjafmh0CW/gz5wOZ1BiaN+Z
-	M0S22Uef9nccAYR7PUcOQwxHoCIQNHOeXN2IWQgGK4furS37ytSgeNCtdP2KoYr7fix11Dvliyx
-	Yq416nxGQgF9IJE76RzVoO5orKUQWQzEa7eJVRN3d3SYyz62Vx9PzafvKAZXwdaME20Gt50gA07
-	n0/iqEJ2J9yena3NkcrJemfWbbEHv8jzP3+ORd+VzvOTXubWTGQRLOCM0eRBFhOKFUsQ/99RZQY
-	MBfoocXhOt3ymCibwq+P4EHYK1Ke9RXhKy90d8MDEYlpzA==
-X-Received: by 2002:a05:6000:4211:b0:4bf:35cf:ba89 with SMTP id ffacd0b85a97d-4bf35cfbaf0mr15953567f8f.19.1795984056930;
-        Sun, 29 Nov 2026 12:27:36 -0800 (PST)
+        bh=TNboyudNu0fBR8wqDvgFEIhig6kvxylklVzDkKClRBA=;
+        b=BztWEh1LGbVxTPNW/NrP8LRaW1k++VA0+g8giJl0LHDJFgo++O9bNDNV2GrjiSXjSJ
+         AMsTLvm4Tr12DYGhYwzV7eP3rW27hKfWul998ACg9yrmP72fYZntKqwLxy1t6luRuZPr
+         rVtGqh9gW8wvlPHlvVbjsXuLVPEN5r5+RdtKt5kMngByTmpPpHnoWZbIVU4u8ol4yUhl
+         +NPcx3bKSmDAauBaTy1Y5/1d7W/8SfI6VkOMaBjPBXXo/EXL7dy8xWfgff+sdOc0jGzp
+         lGaA+wIMvsGrojzR0bu5OuS2tc0+V9OippSzs7jzFUf6h/3sUpYmt8gPlxmFPXg+/6xB
+         GV5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHYc2hDphbIPA+MyLVDWBjsw77e9iPs1+Jnp6fLnYqRTirzPxCarPBjsoNs/07jZggpro2Cau+oRit2ZZo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+me3hTnfD1GaNNiHl7OylCZZ/0t6wJJM7nAuxVRbdtwqWZnMh
+	GBzfg34rpM0G8HM1MbYcnBiT7vJ3vO7xUM+nH070JfG2w5UWZFpEHuGL
+X-Gm-Gg: AZFdTZdgb2J2eBWAEpfzPuXEfIAcXtgKEQMUo+/Q9SrqtG+6jQSR4lAuM1aAft6C0um
+	wXLgjMZLn5Za0ScARLfM5J8SS/tIsQ6bdW3P0NwWUoO1G8iMJYX7y+hqhlLUwKoP+admquvw3pa
+	3f6GmZ0pLqb0oEUy+1Idn+bRREvNNJ1MP0xdYTJuJ4c/gwCc7gYl3S/20EejBxJXhln0rX7kypn
+	6At4u+kyljb3YzU16mGNMIEeu8SjE/55ydP3TNBglOnK3RlaqZSCaFFOACeegk/l+UV9LNqr0dV
+	mJ4tCh/3Mu58unAdmDKZx9U8lcOGd7YmS8VCRvnfAJkSHotgXfCdzFk8rsWid3Q+1mhW08Sp04W
+	H3w1n4SY0afpWhlDiQkxjNnf8cvL9vce2bBJGqF5D2XM2JXAk6CRN3YS6DhyA1Yie8zq8yxZiIc
+	/sxXS7s7a9eTs4nVSFtULiDLNmmRzbnHcQRgjA78V3c0LFeD2LkrMvu6NiXzLp4jwsvzYp4Cah3
+	rXWOf/kJ5iW5dV2lZxNXThByNkDZCtiWJzbZkeAF3N5r7itJW68x6tL8Zfo4qvvwfB2cvB1akDC
+	0uLxTXvkbS+gzB7xSpfMzPGs
+X-Received: by 2002:a05:6000:481c:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4abb6d04fbdmr57320250f8f.45.1795984175656;
+        Sun, 29 Nov 2026 12:29:35 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm69136700f8f.24.2026.11.29.12.27.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b5f6sm56593387f8f.34.2026.11.29.12.29.30
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:27:36 -0800 (PST)
-Message-ID: <a3e3424b-194c-40a1-8106-735f3fde16de@gmail.com>
-Date: Sun, 29 Nov 2026 21:27:32 +0100
+        Sun, 29 Nov 2026 12:29:34 -0800 (PST)
+Message-ID: <834f8d8e-902f-433d-8cae-bc543fb2a457@gmail.com>
+Date: Sun, 29 Nov 2026 21:29:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,8 +93,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
- locked
+Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
 To: "David Hildenbrand (Arm)" <david@kernel.org>,
  Hugh Dickins <hughd@google.com>, Baolin Wang
  <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
@@ -141,54 +140,29 @@ To: "David Hildenbrand (Arm)" <david@kernel.org>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Chris Mason <mason@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
+> the rest of the range. Consequently, the exit of the task can be delayed
+> for a while for a large range.
 > 
-> A collapse that races with chattr +j on an ext4 file can store a PMD
-> folio in a mapping whose maximum folio order no longer allows it, as
-> the maximum folio order can change once the page cache is empty.
+> Let's fix it by checking for a fatal signal before each PMD, simply
+> breaking out of the loop. User space will never see the return value,
+> so no need to return -EINTR.
 > 
-> ext4_change_inode_journal_flag() empties the page cache and then lowers
-> the maximum folio order under the invalidate_lock. But collapsing only
-> checks early, in file_thp_enabled() under the mmap_lock, and
-> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-> triggers:
+> This has low urgency, as it only delays the exit of the task. No need to
+> CC stable.
 > 
->     madvise_collapse()                ext4_change_inode_journal_flag()
->     ==================                ================================
->     mmap_read_lock()
->     file_thp_enabled()
->     mmap_read_unlock()
->                                       filemap_invalidate_lock()
->                                       truncate_pagecache()
->                                       ext4_set_inode_mapping_order()
->                                       filemap_invalidate_unlock()
->     collapse_file()
->       page_cache_sync_readahead()
->       xas_store(new_folio)
-> 
-> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-> out of journal credits, resulting in SIGBUS and an ext4 file system error.
-> 
-> Let's fix it by checking again once we have the page cache folios locked,
-> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-> the race now fails with -EINVAL, like one that starts after the chattr.
-> 
-> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-> 
-> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; adjust comment and description ]
+> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+> Reported-by: Chris Mason <mason@kernel.org>
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
 LGTM:
