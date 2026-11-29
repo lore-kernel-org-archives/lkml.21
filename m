@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.64
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991822;
-	b=t3S4GgKmyOzI61Txrvg6YdVskCo4EATZP5Bkkoqd0IVqIg97Wml7aUOWbVMz92wiZ/tW
-	 xFOIM4A1XJVB8Kv/2hTwmO584xYg12XzqxjtvrqloFeHLDlXHl9D219laOVhf1ZEiQ7dm
-	 T8cGki4c4fGlxGpNELh/2ky9PEGGrcPEcw6Vv84jbqf5XbUhMDZyaPcpp1hLrR5YL2ARa
-	 NISYZDJn4CJg97QfQ6edzmLJIrQZm+5+CKzCQHeWEFWCwVr2vprpIQWu1m4eYwJSDUqkW
-	 2kUb6KMwhmhqNR8ozARb/PJlfatznodNKUrSTt2Xs79Zh3/cRo4FpQwk9MZR55ALBOw==
+	t=1795991840;
+	b=kcGx4bzN1krfxivFpfpJaQo9Z5u53nTf8UrImTIuORg3/DrFavLNFSsGKw+MiaRvQden
+	 FI1rzBO7ThWcV6HRO6o0ikUJri7Z36L7hzFQGuDuZZqGAJ/BVJkhDKIHxnMON4r7VuesT
+	 9qdIF60GsBLv4Bams1QbIQRMiIQFLMJz8J/7w9Xq/IlgbF5DLFJJRcKbtN76ID2hSIQFm
+	 EWlxLkUGAprbNvcLoHgDmfmaYFrXGgSyJGnP5cD1pNPSxvNZ08jspWDzwBdVEv5s0Fd3Y
+	 IELCfmWg2eCSQOJJD8TrcaE2OpN0LcGEno5E1+LZ4fP6jlJn2Ksiwt91zVshDWt6tPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991840;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=P1pGM8wn0PZd+6qezYPlm/ulTRwUcAk1HQw8Saosb8M=;
-	b=Ft3YxtVIJMPzIolm+/XcH8mp0eImxwk88h/WT4SGHYz6O4jt4WEcQrezkQfA2sISjgXT
-	 rgikq24GPZOTTvO5qEvucnWVGTcBURHaICa2TqMSdBqZQ+yNUfjPQFvEkeho5PNeAxLT6
-	 NQP3CY+Mm5IHuuAbEqYJn02rh2yhy5ADdA0s75wLFt7BroJqf+LIRJbqyGgSyX8k0IAne
-	 Iar8bBRA4i5l/HXz4Q/cv59gevv8k9Cal6qzK19g4e59GxVzbH+2Ky9UTX9MZ8uQvFMt7
-	 L8/r9+K4E3HXPEkmiQ1tsV7FCCemcEsLXrIaHHMg9tpSjitjFTEo21DmsMKZyYEI6cQ==
+	bh=cg/s3GGmQMOxJOhQrfQ5p6oIpYRC0uOFYW6IKPcdp9g=;
+	b=uYPygnshAZLdk/O8zuWHeMCa19OJFT+kD9nCbbcrunNGJm81cZYnslA0fOiGkZb4P0DA
+	 pUZzekk9dCzaxe/5v6jo0M2JRLbWSo5Mk8ZBT6A0N5LH5n3STo4kCd79OSBarh+uh/w8L
+	 nNguMqzedF4TSSLz7qoGkds2vFFI6lSuhM5+G/PiOATLdTyE/tqYJirrDYLc59Slbt0Xu
+	 41g4td5RIXUgKeD6ha567dJCITrbfhVWdS4gU7jlARsYVYZEtBc6Ri3I7oUbl9/6Z3y5S
+	 6Z/b67Py7aO4GsAl7ALwt+WOkiZcSYygjBOkzMYJ65AwuI1Q+VL6ZaKM43jrc2u8oTQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sdGtUT2D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.5
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012005.outbound.protection.outlook.com [52.101.43.5])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0tRzfVqg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.64
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013064.outbound.protection.outlook.com [40.107.201.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22876606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:37:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22876606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C043606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C043606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sdGtUT2D
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0tRzfVqg
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YqXIAIT2KriYS8ctmI+H34ZraaMgyzdiJqORUY+psr/fUGPBLZ6aLlpoD6WoINzS1nrxw/cTlj+kgYqvCZkGi/XKLSyUqvq8/TqUv9hs03xjBOCSrc5SBXeFRmcMjAaiAs6ox/A/kao6kSIUX/aFU4dHLssZu4kXIKpvKu7jpQ46YDEdEQlJdzTMYkkD0w8yWXEnpX2/XvbJ7Nz8Ytu5cLuNu3OIK/qrfNRIeA0GGU5X9/Ocq9ZPjzMdii6hTygq4f18Y3gn+DVU2k2Tyf9Jj+pUCmb6PMMPgiSxUQuYT/WDYDxBCEtIxqtM4X4ydph2filx0DoonlFrUDcS8KQssw==
+ b=NPTg0QsNgq9fGETI/KzxlWBeiyssB37qc86H6NGQt1Qa7vWNGZHRQzhZeE59ty9GkXm2te/iB3cAFWDZRXQvYbPVIjrLCDyzfnSQex/IocE4rdgwFMiivRej2OPCd5i5yvxM6NHTQ3BX0/Y+A4Ek3bszBjcNDygqkO5a9dm3diCzV8AIU/5aCLY0GyaePhJKzjUOv3b4OHARmmcYStREcgD02mplUcYNDpcnmdF0ifo9y4KsWjUB2lhz0w/W6s0Sg4NYo2K9J4Wp9SrZAY19hAavkjNXe3/cP2mf9TGxnCHoomXP0TVt+ixG14cf0uYmCGegO+nhPTKVAJkgzwkmqQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=P1pGM8wn0PZd+6qezYPlm/ulTRwUcAk1HQw8Saosb8M=;
- b=UKolpJVacEQ/WsXpc3DqaGn6hoAb4CZok0y//WEq0xyHC7Sd2jKWdZx61d/mBY4IGTou1Rc35/4izLeDIAn0SR2PAbrdqSDOq7xXJ99xkkQYPzE390QwRCsMMGRCingEa+g83svjHUdvnpnYTcNywkpGz7bxg36biHmD7DaC3WS9w8YsTroT54vl7D9O5fAf+rBB22MwlLBIvteAgSIVvvhUBASuJdp3dDCIqITWuCA8CCW0C6mwavgZviYkK2LTwgH1C+Qz5LR71pGl9V4xN2NcNMdWbdjMUBIt2ojT1tN8Vn43SG9ta/1MFAO9Q0ox6Q5y77tQPxZdBBevzXNBYA==
+ bh=cg/s3GGmQMOxJOhQrfQ5p6oIpYRC0uOFYW6IKPcdp9g=;
+ b=KakQa021ELqcfKHHNX1cJ0igTRitzvw7NygPkGHqZilygG9L5QqNfU4QvXyRPnOV8IE2P/eAtsJ1fgyB+DnKiwonu2NInYyfQjUiJZz/vmgvefyqR7y5wd/W7kTJygmVehK0d2lN9hsq5brIk8L+dxNI5Ji+0RF9qmums1izrdO14+0qET2lMmyq8nsI3n5yPtAGih88M3kvkwWQuoaXxiNms5x+6NYTxl7TnFoqhSNhsxXqSV+M/pVgGEYs22A3l5lthl5VKsHTChmCl3nHi06QBiJ4ndYDSnmDCQS4N/1ngk/2cP3ppT7AgP59qP9+SH8WNM+84KgpxI8GLa4AAg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=P1pGM8wn0PZd+6qezYPlm/ulTRwUcAk1HQw8Saosb8M=;
- b=sdGtUT2D+IY3PxGFNSatlW5ORfwug6JZ5+mGSoIDIm9w1YDObg4nIQQnUPTHuf5TPTBK5iesCZQmgJrAqDYA17ieJibi+ePxGbB9lHyVwBMh+CoPWYuAR0RmRPuHgveyitpHnoJrcU0zE7fahr8ZF2oLbu0PaLuwSzz8FE/yuMM=
-Received: from CY8PR02CA0004.namprd02.prod.outlook.com (2603:10b6:930:4d::21)
- by DS4PR12MB9563.namprd12.prod.outlook.com (2603:10b6:8:282::12) with
+ bh=cg/s3GGmQMOxJOhQrfQ5p6oIpYRC0uOFYW6IKPcdp9g=;
+ b=0tRzfVqgyry8qDucxmaPxi3IEL5zcBOPsoXyra6YyFJ0M937fbk/iXtC1yas4MSDdFgP2FnCPSeFVwSRHpIGckEsh828ubSHfQBhTYfCYCdcJAbssNT47HO4wImEbU1q8lw++JNbSZSNhifPiT9hKqI+NUAo/GdswpetnHqRFug=
+Received: from DM6PR07CA0084.namprd07.prod.outlook.com (2603:10b6:5:337::17)
+ by IA1PR12MB6138.namprd12.prod.outlook.com (2603:10b6:208:3ea::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 22:36:57 +0000
-Received: from CY7PEPF000000F5.namprd05.prod.outlook.com
- (2603:10b6:930:4d:cafe::92) by CY8PR02CA0004.outlook.office365.com
- (2603:10b6:930:4d::21) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 22:37:15 +0000
+Received: from CY7PEPF000000F4.namprd05.prod.outlook.com
+ (2603:10b6:5:337:cafe::8) by DM6PR07CA0084.outlook.office365.com
+ (2603:10b6:5:337::17) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:36:56 +0000
+ 29 Nov 2026 22:37:15 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000F5.mail.protection.outlook.com (10.167.247.153) with Microsoft
+ CY7PEPF000000F4.mail.protection.outlook.com (10.167.247.152) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:36:56 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:37:14 +0000
 Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:36:51 -0600
+ 2026 16:37:09 -0600
 From: K Prateek Nayak <kprateek.nayak@amd.com>
 To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
 	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
@@ -96,9 +96,9 @@ CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
 	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
 	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 23/27] x86/idt: Map MCE shadow stack and populate the INT_SPP table
-Date: Sun, 29 Nov 2026 22:29:48 +0000
-Message-ID: <20261129222953.9124-24-kprateek.nayak@amd.com>
+Subject: [RFC PATCH 24/27] x86/process: Initialize shadow stack for IDT systems
+Date: Sun, 29 Nov 2026 22:29:49 +0000
+Message-ID: <20261129222953.9124-25-kprateek.nayak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
 References: <20261129222953.9124-1-kprateek.nayak@amd.com>
@@ -117,194 +117,157 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F5:EE_|DS4PR12MB9563:EE_
-X-MS-Office365-Filtering-Correlation-Id: 141b0114-bbb9-4c59-01ab-08df4e694655
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F4:EE_|IA1PR12MB6138:EE_
+X-MS-Office365-Filtering-Correlation-Id: fa89c4f6-bc4e-4e31-c4df-08df4e6950c0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|7416014|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026121527099003|261022113327099003|261021121427099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|7416014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	7JZ8oVCwNbz3F2oxzyh84zUmFbBZhCuV7a4crXxy4jZwtgpGve2deiA7f1TVCh715pRpIdiZxoGc8IzdsqKBMQkOVyZjurCOCk50GFcpyNTpdcxljjT2+W18WURLisEZI0c2WqYrJRyVPKBWpUxqmUsMmg1qEwntTv1UMPy4ZOfMSxBjddQ9u8Lla+/Hb3w80TokLtipJZcbqAJsuhdmx8rEYUdvYGXLXTnozz8luhPwasdq//FkBw675vvi6ra/KToZXIRv0rnx+UI1l7TpZHGzR8xy4oHrtbL0bGaChdJzc1zGxQq11bjPx9FdzPDE2IaEtdBtFlHjxNPlbFUoeETPFooyQQj1vT9f/deNI3U5tR7/b+jOtY11qIF9DavAkVaYcO1QwHyzoYYuH6MpH1grEbxZQ21O5Srs2TPh9SlM9EYd7yMTcBHAgn9GLu1GNB2U3bMG+etfjhS4XXr2AocLtoyLHcHOwErCcJNgq0nYcmHF1TyZAhnMFucRXuZC9lkJQOLaaiXw4XIxJhIZ5+DISSNWqOvgZYZygkLlfD8eD+OquZo5asvZCc5Np8m6K9T4orloNjaRK7uGfY+IGfNJXjiac5VtpTUwVnZKTj5lRHlDToP7iVzLUvdjClIsBEzfUHBX2K/j8Qs0kJt7W4eLeMbV2xrctgahnDmaQqzoOIOcIimPIE5yXjbnwC6EoRY8QNSSOusFF5FveVjKtA==
+	Rzm6iseG/90lN5Gmhk9Yzki7+Ma0D66jrwa2K7gVwO2Wg05aroP/FYsw/1V/qU2atzXvLw4eNTClFmh9MnvrqyU6MttRmVDzTkir47tGbmoKP+i0HzXF2EdHW9lgbzYb1KFjLK0O0Zc4VQfdqX3pG/DnCwl43zQMCd+l5GdTkE34eaCF3icVkoZLfM4tOCE1dEgfu6wahSu25/VE+tbjI2RsRA8UOuZ/jIjOhzod2sq6RpdbPqP0HIFPxUg9WmW+JaecYo+Wg57b2W5NCHz3NysuuILZZ8zxb4J/N41GOGPwV7NsMOPZ3ySKsPsRuSlJwqNEviVMSvhzk8aMQKooHSe6eAh/y+fcv7LwG0KuaJ4gOpFsYP++s49BbqoI8Y56XGCCX5j8xSkEeJ3lauWTrnJhk2z9WmVNmICl1/KGf6GIfZFQn1xhMcHp1zqOEMASOXeMD5QvMo0qJZGPwzpOtuuTmOr0gOjopur20eI/Av62G7v/TS60A7KUZ5PdJQ+yqX1wqz3UGIYI7WEV7NRSboOXpr/fzdheVI/dxf/rhuDKQlQtXSF184XMV2SJ5ZPRv2u2eoApCVFjUGXGplOSBowr1g/oEqtZvmXOcQL8pIDlyX0X5W5jQliRYvc7eKM/cS/gNHMA3WrN3DR81VlqzHW0jMoUzP9ycF4yKOs5Bm4mcHzqBbQVfj5o8axc0wPSjTwD/ZrHDTO2asVYBa4rnA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(7416014)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261022113327099003)(261021121427099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(7416014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	/1TW5sNREJEM6FlWYS+Uf9DuU49xOiZYM8TlxMkls84DcCUhyolvJ7r6VkV5BtG3txbdA3SRFPhrD1x83PaFMhsxVzF9S8+zzqhDoeZ9OVpfZwRqA0oR8TFfd8sRKOKK5o3JQ8msNAWVSj9bVJRvmh4HyfIZvSdkCpZQaVFlnSUVm10GGQ1zkoBdh0HY2PjQjGBuotQdyVuui4xC3a9yoYTYB7o5oVQBnrv6wpQKx6QvBqFn0TKHclk6u5w+85u/lA1juFSXXnrHC3pB6ZvSIzBr1d6iy00UDuMd7yF/C3Z2AObN4vVJ4hWKwchytuaS6EYap1k3B1Zcgci4gYpmrqqlD5HIci4GS+r2h68ep7X2h7tshWYnpL9LrzyKgphmOLCThx34CA9hOGUKSCAq3c/s/1hBI/oYCMBKRUvABpMraxmlg+6c7c+VcOy4Avmj
+	fgb//WSXtkIz1EwFmYMDjJ4i313y8V3p4+DMoRYTwd/0bFWtB+2gbD7bKQd/TOHxyhJFgVS1/YLyVFlgb3NzZMmgcW2BWrs6tye7OMRvFxhNKp4ggjcyPVw3DqXLNlKHG45/3pe4Frx7Pgj8KPRYhUmy2zby4tR80jorisjRX/JUvSkq6ueQcHj0vYUlD9HCSKmEWS9voYx3Ewl60VQYIEeskV+8gidBbxFcpngicowWbRTBmg43LbhZcCKQBIvN//zUCLSxYG38N1S0vT+Y9HA/IhdDnY74eo1C3rkEztcUwzEYxjTrNRxwNcYVrc8iu2IrlK4u3gKW4L4SN8OXl3sWUZhVkglXBcJHWWUtS6dq30SLlDQChCDfvVEhsgqeUf6Z916Iarqjpf2ghBRw5kmy6VjjQH0kCIdBQEjJetu/kHVQvBbeBjm4nnYSeNM6
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:36:56.7536
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:37:14.2362
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 141b0114-bbb9-4c59-01ab-08df4e694655
+X-MS-Exchange-CrossTenant-Network-Message-Id: fa89c4f6-bc4e-4e31-c4df-08df4e6950c0
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F5.namprd05.prod.outlook.com
+	CY7PEPF000000F4.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9563
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6138
 
-In preparation for IDT handling of shadow stacks, allocate the MCE
-shadow stack too and map it similar to other shadow stack areas on IDT
-init path.
+On IDT systems, the bottom of the stack should always have a supervisor
+token that can be marked busy by the hardware. Populate the supervisor
+token in the fist slot and, like FRED path, populate the first return
+address and the restore token below.
 
-IDT systems need a supervisor token to mark shadow stack busy at the top
-entry. Use the R/W estacks alias to populate the entry corresponding to
-the linear address of the top slot.
+Since SSP0 should point to the supervisor slot, set SSP0 to one slot
+below task_shstk_top() that contains the supervisor token.
 
-IDT systems additionally require populating the INT_SSP table that maps
-the shadow stacks to IST gates. Initialize the SSP table in
-MSR_IA32_INT_SSP_TAB before enabling shadow stacks.
+The SSP0 reset is no longer limited to FRED enabled systems. Use
+MSR_IA32_PL0_SSP to reference the MSR instead of the FRED alias.
 
 Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
 ---
- arch/x86/include/asm/cpu.h            |  2 ++
- arch/x86/include/asm/cpu_entry_area.h |  2 ++
- arch/x86/include/asm/traps.h          |  1 +
- arch/x86/kernel/idt.c                 | 30 +++++++++++++++++++++++++++
- arch/x86/mm/cpu_entry_area.c          | 27 ++++++++++++++++++++++++
- 5 files changed, 62 insertions(+)
+ arch/x86/include/asm/cpu.h          |  4 +++-
+ arch/x86/include/asm/entry-common.h | 19 ++++++++++++++++++-
+ arch/x86/include/asm/fred.h         |  7 -------
+ arch/x86/kernel/process.c           | 17 +++++++++++++++--
+ 4 files changed, 36 insertions(+), 11 deletions(-)
 
 diff --git a/arch/x86/include/asm/cpu.h b/arch/x86/include/asm/cpu.h
-index e9b0907b1a2b..e8227cc1336b 100644
+index e8227cc1336b..8c91a3ee59d8 100644
 --- a/arch/x86/include/asm/cpu.h
 +++ b/arch/x86/include/asm/cpu.h
-@@ -9,6 +9,7 @@
- #include <linux/percpu.h>
+@@ -138,8 +138,10 @@ static __always_inline unsigned long disable_kernel_shstk(void)
+ static __always_inline void cpu_setup_kernel_shstk(bool boot_cpu)
+ {
+ 	struct task_struct *tsk = current;
++	u64 ssp0 = (u64)task_shstk_top(tsk) - sizeof(unsigned long);
+ 	unsigned long shstk_top;
  
- #include <asm/ibt.h>
-+#include <asm/traps.h>
- #include <asm/msr-index.h>
- #include <asm/thread_info.h>
- #include <asm/special_insns.h>
-@@ -150,6 +151,7 @@ static __always_inline void cpu_setup_kernel_shstk(bool boot_cpu)
- 	BUG_ON(!tsk->thread.kshstk_ssp);
++
+ 	if (!cpu_feature_enabled(X86_FEATURE_KERN_SHSTK))
+ 		return;
+ 
+@@ -152,7 +154,7 @@ static __always_inline void cpu_setup_kernel_shstk(bool boot_cpu)
  	shstk_top = (unsigned long)tsk->thread.kshstk_ssp;
  
-+	load_ssp_table();
- 	wrmsrq(MSR_IA32_FRED_SSP0, shstk_top);
+ 	load_ssp_table();
+-	wrmsrq(MSR_IA32_FRED_SSP0, shstk_top);
++	wrmsrq(MSR_IA32_PL0_SSP, ssp0);
  	enable_kernel_shstk(shstk_top);
  }
-diff --git a/arch/x86/include/asm/cpu_entry_area.h b/arch/x86/include/asm/cpu_entry_area.h
-index 676feba17d27..014212159fe5 100644
---- a/arch/x86/include/asm/cpu_entry_area.h
-+++ b/arch/x86/include/asm/cpu_entry_area.h
-@@ -34,6 +34,7 @@
- 	char	DB_shadow_stack[EXCEPTION_SHADOW_STKSZ];	\
- 	char	DB_stack[EXCEPTION_STKSZ];			\
- 	char	MCE_stack_guard[guardsize];			\
-+	char	MCE_shadow_stack[EXCEPTION_SHADOW_STKSZ];	\
- 	char	MCE_stack[EXCEPTION_STKSZ];			\
- 	char	VC_stack_guard[guardsize];			\
- 	char	VC_stack[optional_stack_size];			\
-@@ -145,6 +146,7 @@ DECLARE_PER_CPU(struct cpu_entry_area *, cpu_entry_area);
- DECLARE_PER_CPU(struct cea_exception_stacks *, cea_exception_stacks);
  
- extern void setup_cpu_entry_areas(void);
-+extern void init_idt_shadows_stacks(unsigned int cpu);
- extern void cea_set_pte(void *cea_vaddr, phys_addr_t pa, pgprot_t flags);
+diff --git a/arch/x86/include/asm/entry-common.h b/arch/x86/include/asm/entry-common.h
+index 470ac946afba..10960d8237c9 100644
+--- a/arch/x86/include/asm/entry-common.h
++++ b/arch/x86/include/asm/entry-common.h
+@@ -56,6 +56,23 @@ static inline void arch_exit_work(unsigned long ti_work)
+ 		switch_fpu_return();
+ }
  
- extern struct cpu_entry_area *get_cpu_entry_area(int cpu);
-diff --git a/arch/x86/include/asm/traps.h b/arch/x86/include/asm/traps.h
-index 3f24cc472ce9..0f99535fe31f 100644
---- a/arch/x86/include/asm/traps.h
-+++ b/arch/x86/include/asm/traps.h
-@@ -19,6 +19,7 @@ asmlinkage __visible noinstr struct pt_regs *vc_switch_off_ist(struct pt_regs *e
- 
- extern int ibt_selftest(void);
- extern int ibt_selftest_noendbr(void);
-+extern void load_ssp_table(void);
- 
- #ifdef CONFIG_X86_F00F_BUG
- /* For handling the FOOF bug */
-diff --git a/arch/x86/kernel/idt.c b/arch/x86/kernel/idt.c
-index 90a22e24a9eb..85aaf841f813 100644
---- a/arch/x86/kernel/idt.c
-+++ b/arch/x86/kernel/idt.c
-@@ -180,10 +180,40 @@ static struct desc_ptr idt_descr __ro_after_init = {
- 	.address	= (unsigned long) idt_table,
- };
- 
-+#define INT_SSP_TABLE_SIZE	8
-+
-+struct int_ssp_table {
-+	unsigned long	*int_ssp[INT_SSP_TABLE_SIZE];
-+};
-+
-+static DEFINE_PER_CPU(struct int_ssp_table, ssp_table);
-+
-+#define load_int_ssp_table(_vec)								\
-+	do {											\
-+		unsigned long *__shstk = (unsigned long *)__this_cpu_shadow_top_va(_vec);	\
-+		table->int_ssp[IST_INDEX_ ##_vec + 1] = __shstk - 1;				\
-+	} while(0)
-+
-+void load_ssp_table(void)
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++static inline void update_ssp0(void)
 +{
-+	struct int_ssp_table *table = this_cpu_ptr(&ssp_table);
++	if (current->thread.kshstk_ssp) {
++		u64 top = (u64)task_shstk_top(current);
 +
-+	if (cpu_feature_enabled(X86_FEATURE_FRED))
-+		return;
++		/* On IDT systems, restore past the token. */
++		if (!cpu_feature_enabled(X86_FEATURE_FRED))
++			top -= sizeof(unsigned long);
 +
-+	load_int_ssp_table(DB);
-+	load_int_ssp_table(NMI);
-+	load_int_ssp_table(DF);
-+	load_int_ssp_table(MCE);
-+
-+	wrmsrq(MSR_IA32_INT_SSP_TAB, (u64)table->int_ssp);
++		wrmsrns(MSR_IA32_PL0_SSP, top);
++	}
 +}
++#else /* !CONFIG_X86_KERN_SHADOW_STACK */
++static inline void update_ssp0(void) { }
++#endif /* CONFIG_X86_KERN_SHADOW_STACK */
 +
- void load_current_idt(void)
+ static inline void arch_exit_to_user_mode_prepare(struct pt_regs *regs,
+ 						  unsigned long ti_work)
  {
- 	lockdep_assert_irqs_disabled();
- 	load_idt(&idt_descr);
-+	init_idt_shadows_stacks(smp_processor_id());
- }
+@@ -65,7 +82,7 @@ static inline void arch_exit_to_user_mode_prepare(struct pt_regs *regs,
+ 		arch_exit_work(ti_work);
  
- #ifdef CONFIG_X86_F00F_BUG
-diff --git a/arch/x86/mm/cpu_entry_area.c b/arch/x86/mm/cpu_entry_area.c
-index 7c1f04e7651a..f182e2f82f12 100644
---- a/arch/x86/mm/cpu_entry_area.c
-+++ b/arch/x86/mm/cpu_entry_area.c
-@@ -167,6 +167,29 @@ static void __init percpu_setup_exception_stacks(unsigned int cpu)
- 	cea_map_stack(DB,  shadow_stack, PAGE_KERNEL_SHSTK);
- 	cea_map_stack(NMI, shadow_stack, PAGE_KERNEL_SHSTK);
- 	cea_map_stack(DF,  shadow_stack, PAGE_KERNEL_SHSTK);
-+	cea_map_stack(MCE, shadow_stack, PAGE_KERNEL_SHSTK);
-+}
-+
-+#define shstk_get_top_slot(ptr, stack)				\
-+	(unsigned long *)((u8*)(ptr)->stack## _shadow_stack +	\
-+			  EXCEPTION_SHADOW_STKSZ) - 1
-+
-+#define cea_init_shadow_stack(name) do {						\
-+		unsigned long *estacks_alias = shstk_get_top_slot(estacks, name);	\
-+		unsigned long *cae_alias = shstk_get_top_slot(&cea->estacks, name);	\
-+		*estacks_alias = (unsigned long)cae_alias;				\
-+	} while (0)
-+
-+void init_idt_shadows_stacks(unsigned int cpu)
-+{
-+	struct exception_stacks *estacks = per_cpu_ptr(&exception_stacks, cpu);
-+	struct cpu_entry_area *cea = get_cpu_entry_area(cpu);
-+
-+	/* Map the per-CPU exception shadow stacks: */
-+	cea_init_shadow_stack(DB);
-+	cea_init_shadow_stack(NMI);
-+	cea_init_shadow_stack(DF);
-+	cea_init_shadow_stack(MCE);
+ 	fred_update_rsp0();
+-	fred_update_ssp0();
++	update_ssp0();
+ #ifdef CONFIG_COMPAT
+ 	/*
+ 	 * Compat syscalls set TS_COMPAT.  Make sure we clear it before
+diff --git a/arch/x86/include/asm/fred.h b/arch/x86/include/asm/fred.h
+index 57c7e78c787a..477b0b2605a7 100644
+--- a/arch/x86/include/asm/fred.h
++++ b/arch/x86/include/asm/fred.h
+@@ -105,13 +105,6 @@ static __always_inline void fred_update_rsp0(void)
+ 		__this_cpu_write(fred_rsp0, rsp0);
+ 	}
  }
- #else
- static void __init percpu_setup_exception_stacks(unsigned int cpu)
-@@ -176,6 +199,10 @@ static void __init percpu_setup_exception_stacks(unsigned int cpu)
- 	cea_map_percpu_pages(&cea->doublefault_stack,
- 			     &per_cpu(doublefault_stack, cpu), 1, PAGE_KERNEL);
- }
+-static __always_inline void fred_update_ssp0(void)
+-{
+-#ifdef CONFIG_X86_KERN_SHADOW_STACK
+-	if (current->thread.kshstk_ssp)
+-		wrmsrns(MSR_IA32_FRED_SSP0, (u64)task_shstk_top(current));
+-#endif
+-}
+ #else /* CONFIG_X86_FRED */
+ static __always_inline unsigned long fred_event_data(struct pt_regs *regs) { return 0; }
+ static inline void cpu_init_fred_exceptions(void) { }
+diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
+index 357c815d4522..661932d894cb 100644
+--- a/arch/x86/kernel/process.c
++++ b/arch/x86/kernel/process.c
+@@ -206,8 +206,21 @@ void prep_kernel_shadow_stack(struct task_struct *tsk,
+ 	 * Write the return address for the first RET: and point the task's
+ 	 * kshstk_ssp to the top slot.
+ 	 */
+-	*ss_top_slot = (unsigned long)ret_addr;
+-	tsk->thread.kshstk_ssp = task_shstk_top(tsk) - sizeof(unsigned long);
++	if (cpu_feature_enabled(X86_FEATURE_FRED)) {
++		*ss_top_slot = (unsigned long)ret_addr;
++		tsk->thread.kshstk_ssp = task_shstk_top(tsk) - sizeof(unsigned long);
 +
-+void init_idt_shadows_stacks(unsigned int cpu)
-+{
-+}
- #endif
++	} else {
++		unsigned long *shstk_top = task_shstk_top(tsk);
++
++		/* Supervisor token for PL0_SSP */
++		*ss_top_slot = (unsigned long)(shstk_top - 1);
++
++		ss_top_slot -= 1;
++		/* Token for first return. */
++		*ss_top_slot = (unsigned long)ret_addr;
++		tsk->thread.kshstk_ssp = shstk_top - 2;
++	}
  
- /* Setup the fixmap mappings only once per-processor */
+ 	/*
+ 	 * Back up one more frame and write the token for rstorssp when this
 -- 
 2.43.0
 
