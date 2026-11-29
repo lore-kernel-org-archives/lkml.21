@@ -1,59 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928053;
-	b=PrEv3n2VfEwzIZu0A6IGUrMU1IUXTxdn1dGlktX6E0HoOElP0HugosWVfXRPT6RApbkp
-	 Bgl+0gm032z0aa3ENWAP/9ZarstvAiLvzLfkAM07sxPlpFBY+/FZa1sImP2Eek+N0qMfY
-	 bOfeFNBycHNBQGWE2Co0Janv9P+n0YzGSSrOShubKvKv6/pYCOcGpJe1UR9k/aV6BaJvE
-	 Vg1RWbIyaWMw22ZMYL+KaiqDVhPjbz1w1CT9VGcRt/o1AVnQ7z1w/EZuGW28cp9bXGIeV
-	 e+WLTkjyT/aWJe2ZRPUV4SOAF5UgWpfYQ+jj2hIwSX6JFK6VUxC+VVJ0YgbcP3d1Jew==
+	t=1795928185;
+	b=V5p2JsGXxGFzjcBVb4C9qi5/4DCar0142DPlNNRbknUerTs77xovHIZcuurKltiud/A/
+	 MBOWSOVzOHlxql8lpqXj5m5ufuhgGqcqI5mnwpCiktOCXArbrzaNZzrw15lQhlP+IvT/B
+	 L90ISy3iCWhO7RzsPSgfoPTuZwpsXVBhalqVnuKWgRwZO808Jk+F7JsmnYJ8F3pJRWgGj
+	 rTRxLEEY7ylzxcWvN7Mezk86Dsy+3pmi8xdXDL0E9DRLdXnXIyNGHrO8NktZJtCsyS/Rp
+	 EVxpGWpceZ32gewBYdHAc5kdimNvgoHqYXuJvWvY4K/Z++1bvoAGmpUgYhm74x5kN6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928053;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
-	b=vSdzUwBXMZJsnurMxizMtBPlBsOsQsyD3lkkiyq1AjciICeZzUpiRnr+S+/pQvbbPpLL
-	 M9QgfJAO8zi0pAdxugJMMHN2ye0UK+G+Pwp/a43Cw+sJxib6hsGfdwo6UNV5f42bHYier
-	 Jdcakk6q8h/0XiIvpfNsLDHRM9+TKeNkKhZhR6nLNyWazCq3/ExcwGP1KG2Ln6Qr/Kyvc
-	 +l5XhV7wTam9JnS0jqE3cvXmXo4MDq4r1trMEs9lq2D87bsB231ee7MiNo7+LqbLvQcDc
-	 Gb+pCSeuU7xWthJyaqnmc339SuZPO06Wvt7o1tEbiXFzPtVsqUgFQs3BAlCJoUD25Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928185;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=/et/Lv+XPuWwF2Jig4KIxGiHvqq/1Pc9AqN79ILeGDw=;
+	b=p7y/Z0R3GFkzbifPWa5rC4A+BnVM7Aw8/cwVXShcoFZ3cPGKJDVkGKooxZNuEHAmixCk
+	 b54rOi4idEfiT4eUSiIh8yBXkml8BQN2k03ISRleQF1dDkUe6CtOTWtVa5K3s5fd63/Hi
+	 n1g0W/gFqETihEkSF7RImuWvcXWab+JSg8QuH245OGHP4idb2ZZXGm//ntuQ4kGwTb+wQ
+	 7FmSCykSy+ayJLUJ3aeMzyVCMIcv6biHltsLMtiNVUaoa4lVqmhwkfkpZTfEv0P5SIBAh
+	 xVJ/G9yb50+hFL0N48zxYx79r3fg98B+djyja4YcaBi5WIM+jg5ZnLftDcTskDHcu9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=L7aYneox;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PCWe8DDU;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E089606A31C;
-	Sun, 29 Nov 2026 04:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE7D606A68E
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:56:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE7D606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D091F000C1;
-	Sun, 29 Nov 2026 04:54:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795928053;
-	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Jzn6OOZO7WKY/GwN9DU733YkHiGL/T2gKXQhzGYQvTI+S8uTyTxKHWDbMs0rV4wCM
-	 cErclgG82sAsqO3s3INQZrnEpQ5QwhEJDqI+JemS5BKd+LXOPRBTsYJNvRXaWghBrt
-	 KCVbpt3LIpF0h7MVz1PvRwW+Pyz3WUvrqmsA0Av/vvhMvmiSfA3hURfva15f9dvrYp
-	 2B1rZvzvjpiiEVEZO1BZwk7/LDPoi/vWKU25yzzFFcVUbTqOJ00aojCgEV9qxb3DcD
-	 MLuGUoh6Xn7m3w8d9Iv12WPnhD38Mn6cBJm8w0Gro8Hewb2ARa2ZfVzJxMJOH/M7dw
-	 ZW79dQudEacFw==
-Subject: Re: [PATCH wireless v2] wifi: mac80211: do not copy the mesh RSN IE
- twice into the beacon
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Sun, 29 Nov 2026 04:54:12 +0000
-Message-ID: <179592805216.3146.5975241126695201853@kernel.org>
-In-Reply-To: <20261125043805.883952-1-piyus@iiitd.ac.in>
-References: <20261125043805.883952-1-piyus@iiitd.ac.in>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=L7aYneox;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PCWe8DDU
+DKIM-Signature: a=rsa-sha256; b=L7aYneoxufJU+dZoGAGhh6Er4y7ML1Ul5ZBJYw9clW4O92MKwSG3aGRi5SKfk6STBpGS9Ul5lFMYwM6Xrsuq4Mk8OQZeXs2w+Yrx3OV7/9mlgMpL7pR08pjj03L12YiaqfGaityyW8zbtiyMgqz+Bh/5/3tsmdTeayk16LSbv2TaJLPGCmjivKjIk+iLC45BBC34xZhXYwZI03KUX/A0xHl7FTnYECZjmPsF4IX4uURQsos2E1ddqjYx5eNIF5hP3rdqsw0IRWgGvP8PjXiWz3q5RzigltI2Sz+TSseFsqwSmf8w738fzjLvm+Ow4tgkYGJ4cF//zgT2DLcNd5s7uA==; s=purelymail3; d=atomlin.com; v=1; bh=szf95xRCqeQFAPoRHMQ5ykcDnjwjK69Arsgqtl0oZYM=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=PCWe8DDU0OiXbq6sud4yOkQTe5AA8mCkReAEYiJ2UefYZnxZ+CRNFBawOq5RVfP7/1DAA/iTkRPl4FplNt58XkJKH91/21suTG+EAY0fqATXD8ULVJRj3dhPfF8WsfNxVVMgc8gK3zd7f0YKhx8vE5zy0rj7bQQJawao32FMja3SFofKxPh0qwCMDBhhmqJqJmkx7jkKNY0MnDIbe0mkH+qjkbo02aU6iBENcsdOVPB3AuxrfEY0EwSD9YEES2M/d4/ZMVaZQBya8XCCabGMTuIc6kIk3oL8KzQauSvAne4UUsML0rbAWsYa9vty+UdONufWNR1tCkZvAuQ04dKqCQ==; s=purelymail3; d=purelymail.com; v=1; bh=szf95xRCqeQFAPoRHMQ5ykcDnjwjK69Arsgqtl0oZYM=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 782039210;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 29 Nov 2026 04:54:41 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v17 05/10] blk-mq: use hk cpus only when isolcpus=managed_irq is enabled
+Date: Sat, 28 Nov 2026 23:54:29 -0500
+Message-ID: <20261129045436.255364-6-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,121 +97,412 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Daniel Wagner <wagi@kernel.org>
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Extend the capabilities of the generic CPU to hardware queue (hctx)
+mapping code, so it maps housekeeping CPUs and isolated CPUs to the
+hardware queues evenly.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Example mapping result:
 
-- [High] The fix is incomplete.
+    16 online CPUs
 
---
+    isolcpus=3Dmanaged_irq,2-3,6-7,12-13
 
-wifi: mac80211: do not copy the mesh RSN IE twice into the beacon
+        Queue mapping:
+                hctx0: default 0 2
+                hctx1: default 1 3
+                hctx2: default 4 6
+                hctx3: default 5 7
+                hctx4: default 8 12
+                hctx5: default 9 13
+                hctx6: default 10
+                hctx7: default 11
+                hctx8: default 14
+                hctx9: default 15
 
-This patch makes mesh_add_rsn_ie() search only the part of the mesh IE
-blob that comes before the first vendor element. An RSN element placed
-behind a vendor element is then no longer emitted by both
-mesh_add_rsn_ie() and mesh_add_vendor_ies(). The search bound is clamped
-to ifmsh->ie_len, because ifmsh->ie_len is a u8 that can be truncated
-from the netlink attribute length.
+        IRQ mapping:
+                irq 42 affinity 0 effective 0  nvme0q0
+                irq 43 affinity 0 effective 0  nvme0q1
+                irq 44 affinity 1 effective 1  nvme0q2
+                irq 45 affinity 4 effective 4  nvme0q3
+                irq 46 affinity 5 effective 5  nvme0q4
+                irq 47 affinity 8 effective 8  nvme0q5
+                irq 48 affinity 9 effective 9  nvme0q6
+                irq 49 affinity 10 effective 10  nvme0q7
+                irq 50 affinity 11 effective 11  nvme0q8
+                irq 51 affinity 14 effective 14  nvme0q9
+                irq 52 affinity 15 effective 15  nvme0q10
 
-Link: https://lore.kernel.org/all/20261124003526.78471-2-piyus@iiitd.ac.in/
+In this scenario, the system has 16 online CPUs with 6 isolated cores
+(2, 3, 6, 7, 12, and 13) and 10 housekeeping cores (0, 1, 4, 5, 8, 9,
+10, 11, 14, and 15):
 
-> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
-> index 8f88141253758..c86be97bc9219 100644
-> --- a/net/mac80211/mesh.c
-> +++ b/net/mac80211/mesh.c
-> @@ -377,14 +377,32 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+    1.  Queue allocation and ownership
 
-[ ... ]
+        Rather than allocating 16 hardware queues, the block layer
+        allocates only 10 hardware contexts (hctx0 to hctx9),
+        corresponding strictly to the 10 housekeeping CPUs. The 6
+        isolated CPUs do not own dedicated hardware queues; instead,
+        they are mapped across the existing active housekeeping queues
+        (e.g. isolated CPU 2 shares hctx0 with CPU 0). This ensures
+        tasks running on isolated CPUs can still issue I/O without
+        restriction.
 
-> +	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
-> +	prefix = min_t(size_t, prefix, ifmsh->ie_len);
-> +
->  	/* find RSN IE */
-> -	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
-> +	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
+    2.  Interrupt routing
 
-[Severity: High]
-Do the two helpers still use the same boundary when the split position
-is 256 or more?
+        All device interrupts, including the NVMe admin queue (irq 42)
+        and the 10 I/O completion queues (irq 43 to 52), target
+        housekeeping CPUs exclusively. When a task on isolated CPU 2
+        issues I/O via hctx0, the resulting completion interrupt (irq
+        43) fires on housekeeping CPU 0. Consequently, isolated CPUs are
+        never interrupted by device hardware, guaranteeing zero latency
+        disturbance for isolated workloads.
 
-mesh_add_vendor_ies() stores the same ieee80211_ie_split_vendor() result
-in a u8:
+A corner case is when the number of online CPUs and present CPUs
+differ and the driver asks for less queues than online CPUs, e.g.
 
-net/mac80211/mesh.c:mesh_add_vendor_ies() {
-	u8 offset, len;
-	...
-	offset = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+    8 online CPUs, 16 possible CPUs
 
-	if (offset < ifmsh->ie_len) {
-		len = ifmsh->ie_len - offset;
-		data = ifmsh->ie + offset;
-		...
-		skb_put_data(skb, data, len);
-	}
-}
+    isolcpus=3Dmanaged_irq,2-3,6-7,12-13
+    virtio_blk.num_request_queues=3D2
 
-As the new comment says, the split can return a value past
-ifmsh->ie_len when ifmsh->ie_len was truncated. Suppose that value is
-256:
+        Queue mapping:
+                hctx0: default 0 1 2 3 4 5 6 7 8 12 13
+                hctx1: default 9 10 11 14 15
 
-  mesh_add_rsn_ie() clamps prefix to ifmsh->ie_len.
+        IRQ mapping
+                irq 27 affinity 0 effective 0 virtio0-config
+                irq 28 affinity 0-1,4-5,8 effective 5 virtio0-req.0
+                irq 29 affinity 9-11,14-15 effective 0 virtio0-req.1
 
-  mesh_add_vendor_ies() wraps offset to 0 and copies the whole
-  [0, ie_len) range verbatim.
+This corner case demonstrates behaviour when hardware queue counts are
+constrained (only 2 request queues) on a system with CPU hotplug (8
+CPUs online out of 16 possible):
 
-Here is an example. A JOIN_MESH with a 511-byte NL80211_MESH_SETUP_IE
-leaves ifmsh->ie_len at 255 after copy_mesh_setup(). The blob is laid
-out like this:
+    1.  Coarse queue grouping
 
-  offset 0:   RSN, len 252 (254 bytes)
-  offset 254: non-vendor element, len 0 (2 bytes)
-  offset 256: non-vendor element, len 253 (255 bytes)
+        Because the driver requests only 2 queues, the 10 possible
+        housekeeping CPUs are partitioned into two groups: hctx0
+        receives CPUs 0-1, 4-5, and 8, while hctx1 receives CPUs 9-11
+        and 14-15. All isolated CPUs (both online cores 2-3, 6-7 and
+        offline cores 12-13) are mapped to hctx0 to share submission
+        capacity without allocating excess queues.
 
-The split walk goes 0 -> 254 -> 256 and returns 256. Then:
+    2.  Isolation and hotplug protection in interrupt affinity
 
-  mesh_add_rsn_ie() gets prefix = 255, finds the RSN element and emits
-  254 bytes.
+        Although hctx0 serves both housekeeping and isolated CPUs, the
+        resulting interrupt affinity mask for irq 28 (affinity
+        0-1,4-5,8) strictly includes only the housekeeping cores,
+        completely excluding isolated cores 2-3, 6-7, and 12-13.
+        Furthermore, for hctx1 (irq 29), whose assigned housekeeping
+        CPUs (9-11, 14-15) are currently offline, the kernel routes the
+        effective interrupt to an available online housekeeping core
+        (CPU 0), guaranteeing that interrupts never spill onto isolated
+        cores under any hotplug state.
 
-  mesh_add_vendor_ies() gets offset = (u8)256 = 0 and emits another 255
-  bytes, which contain the same RSN element.
+Noteworthy is that for the normal/default configuration (without
+isolcpus=3D) the mapping will change for systems which have non
+hyperthreading CPUs. The main assignment loop will completely rely that
+group_mask_cpus_evenly to do the right thing. The old code would
+distribute the CPUs linearly over the hardware context:
 
-ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes only once in
-tail_len, and then does:
+    queue mapping for /dev/nvme0n1
+            hctx0: default 0 8
+            hctx1: default 1 9
+            hctx2: default 2 10
+            hctx3: default 3 11
+            hctx4: default 4 12
+            hctx5: default 5 13
+            hctx6: default 6 14
+            hctx7: default 7 15
 
-	bcn->tail_len = skb->len;
-	memcpy(bcn->tail, skb->data, bcn->tail_len);
+The assign each hardware context the map generated by the
+group_mask_cpus_evenly function:
 
-Wouldn't this be the same slab-out-of-bounds write in
-ieee80211_mesh_build_beacon(), even with no vendor element in the blob?
+    queue mapping for /dev/nvme0n1
+            hctx0: default 0 1
+            hctx1: default 2 3
+            hctx2: default 4 5
+            hctx3: default 6 7
+            hctx4: default 8 9
+            hctx5: default 10 11
+            hctx6: default 12 13
+            hctx7: default 14 15
 
-This route also existed before the patch. However, the commit message
-says:
+In case of hyperthreading CPUs, the resulting map stays the same.
 
-    Search only the part of the blob that comes before the first vendor
-    element, so the two emitters cover disjoint ranges and their combined
-    output fits the budget.
+Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
+Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ block/blk-mq-cpumap.c | 184 +++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 166 insertions(+), 18 deletions(-)
 
-The note below the fold also says:
+diff --git a/block/blk-mq-cpumap.c b/block/blk-mq-cpumap.c
+index 705da074ad6c..d63c29801054 100644
+--- a/block/blk-mq-cpumap.c
++++ b/block/blk-mq-cpumap.c
+@@ -17,13 +17,32 @@
+ #include "blk.h"
+ #include "blk-mq.h"
+=20
++/**
++ * blk_mq_num_queues - Calculate number of queues for multiqueue devices
++ * @mask:=09CPUs to consider for the queue count
++ * @max_queues:=09The maximum number of queues the hardware/driver
++ *=09=09supports. If max_queues is 0, the argument is
++ *=09=09ignored.
++ *
++ * Calculates the number of queues to allocate from @mask, restricting the
++ * count to housekeeping CPUs when isolcpus=3Dmanaged_irq is enabled.
++ *
++ * Return: Number of queues to allocate (at least 1).
++ */
+ static unsigned int blk_mq_num_queues(const struct cpumask *mask,
+ =09=09=09=09      unsigned int max_queues)
+ {
+ =09unsigned int num;
+=20
+-=09num =3D cpumask_weight(mask);
+-=09return min_not_zero(num, max_queues);
++=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
++=09=09num =3D cpumask_weight_and(mask, housekeeping_cpumask(HK_TYPE_MANAGE=
+D_IRQ));
++=09else
++=09=09num =3D cpumask_weight(mask);
++=09/*
++=09 * Ensure that a count of zero does not inadvertently result in
++=09 * allocating the maximum number of queues.
++=09 */
++=09return min_not_zero(num ?: 1U, max_queues);
+ }
+=20
+ /**
+@@ -33,7 +52,8 @@ static unsigned int blk_mq_num_queues(const struct cpumas=
+k *mask,
+  *=09=09ignored.
+  *
+  * Calculates the number of queues to be used for a multiqueue
+- * device based on the number of possible CPUs.
++ * device based on the number of possible CPUs. This helper
++ * takes isolcpus settings into account.
+  */
+ unsigned int blk_mq_num_possible_queues(unsigned int max_queues)
+ {
+@@ -48,7 +68,8 @@ EXPORT_SYMBOL_GPL(blk_mq_num_possible_queues);
+  *=09=09ignored.
+  *
+  * Calculates the number of queues to be used for a multiqueue
+- * device based on the number of online CPUs.
++ * device based on the number of online CPUs. This helper
++ * takes isolcpus settings into account.
+  */
+ unsigned int blk_mq_num_online_queues(unsigned int max_queues)
+ {
+@@ -56,23 +77,92 @@ unsigned int blk_mq_num_online_queues(unsigned int max_=
+queues)
+ }
+ EXPORT_SYMBOL_GPL(blk_mq_num_online_queues);
+=20
++/**
++ * blk_mq_map_fallback - Map all possible CPUs to the first queue of @qmap
++ * @qmap:=09CPU to hardware queue map
++ *
++ * Map all possible CPUs to the first hardware context of @qmap, respectin=
+g
++ * @qmap->queue_offset so secondary maps do not route into the default map=
+.
++ */
++static void blk_mq_map_fallback(struct blk_mq_queue_map *qmap)
++{
++=09unsigned int cpu;
++
++=09for_each_possible_cpu(cpu)
++=09=09qmap->mq_map[cpu] =3D qmap->queue_offset;
++}
++
++/**
++ * blk_mq_map_queues - Create default CPU to hardware queue mapping
++ * @qmap:=09CPU to hardware queue map
++ *
++ * Distribute housekeeping CPUs across @qmap->nr_queues according to NUMA
++ * and CPU locality, and spread any remaining isolated CPUs evenly across
++ * the active hardware queues.
++ */
+ void blk_mq_map_queues(struct blk_mq_queue_map *qmap)
+ {
+-=09const struct cpumask *masks;
++=09struct cpumask *masks;
++=09const struct cpumask *constraint;
+ =09unsigned int queue, cpu, nr_masks;
++=09unsigned long *active_hctx;
+=20
+-=09masks =3D group_cpus_evenly(qmap->nr_queues, &nr_masks);
+-=09if (!masks) {
+-=09=09for_each_possible_cpu(cpu)
+-=09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset;
+-=09=09return;
+-=09}
++=09active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
++=09if (!active_hctx)
++=09=09goto fallback;
+=20
+-=09for (queue =3D 0; queue < qmap->nr_queues; queue++) {
+-=09=09for_each_cpu(cpu, &masks[queue % nr_masks])
++=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
++=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
++=09else
++=09=09constraint =3D cpu_possible_mask;
++
++=09/* Map CPUs to the hardware contexts (hctx) */
++=09masks =3D group_mask_cpus_evenly(qmap->nr_queues, constraint, &nr_masks=
+);
++=09if (!masks)
++=09=09goto free_fallback_hctx;
++
++=09/*
++=09 * Iterate directly over the generated CPU masks.
++=09 * Calculate the final, highest hardware queue index that maps to this
++=09 * mask. This skips all intermediate overwrites and safely evaluates
++=09 * active_hctx only for queues that survive the mapping.
++=09 */
++=09for (unsigned int idx =3D 0; idx < nr_masks; idx++) {
++=09=09queue =3D qmap->nr_queues - 1 -
++=09=09=09((qmap->nr_queues - 1 - idx) % nr_masks);
++
++=09=09for_each_cpu(cpu, &masks[idx])
+ =09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
++
++=09=09__set_bit(queue, active_hctx);
+ =09}
++
++=09/*
++=09 * If the active_hctx bitmap is empty, attempting to route unassigned
++=09 * CPUs will map them out-of-bounds. Fall back instead.
++=09 */
++=09if (bitmap_empty(active_hctx, qmap->nr_queues))
++=09=09goto free_fallback;
++
++=09/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
++=09queue =3D find_first_bit(active_hctx, qmap->nr_queues);
++=09for_each_cpu_andnot(cpu, cpu_possible_mask, constraint) {
++=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
++=09=09queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1=
+);
++=09}
++
+ =09kfree(masks);
++=09bitmap_free(active_hctx);
++
++=09return;
++
++free_fallback:
++=09kfree(masks);
++free_fallback_hctx:
++=09bitmap_free(active_hctx);
++
++fallback:
++=09blk_mq_map_fallback(qmap);
+ }
+ EXPORT_SYMBOL_GPL(blk_mq_map_queues);
+=20
+@@ -109,24 +199,82 @@ void blk_mq_map_hw_queues(struct blk_mq_queue_map *qm=
+ap,
+ =09=09=09  struct device *dev, unsigned int offset)
+=20
+ {
+-=09const struct cpumask *mask;
++=09cpumask_var_t mask;
++=09const struct cpumask *constraint;
++=09unsigned long *active_hctx;
+ =09unsigned int queue, cpu;
+=20
+ =09if (!dev->bus->irq_get_affinity)
++=09=09goto map_software;
++
++=09active_hctx =3D bitmap_zalloc(qmap->nr_queues, GFP_KERNEL);
++=09if (!active_hctx)
+ =09=09goto fallback;
+=20
++=09if (!zalloc_cpumask_var(&mask, GFP_KERNEL)) {
++=09=09bitmap_free(active_hctx);
++=09=09goto fallback;
++=09}
++
++=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
++=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
++=09else
++=09=09constraint =3D cpu_possible_mask;
++
++=09/* Map CPUs to the hardware contexts (hctx) */
+ =09for (queue =3D 0; queue < qmap->nr_queues; queue++) {
+-=09=09mask =3D dev->bus->irq_get_affinity(dev, queue + offset);
+-=09=09if (!mask)
+-=09=09=09goto fallback;
++=09=09const struct cpumask *affinity_mask;
++
++=09=09affinity_mask =3D dev->bus->irq_get_affinity(dev, offset + queue);
++=09=09if (!affinity_mask)
++=09=09=09goto free_map_software;
+=20
+-=09=09for_each_cpu(cpu, mask)
++=09=09for_each_cpu_and(cpu, affinity_mask, constraint) {
+ =09=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
++=09=09=09cpumask_set_cpu(cpu, mask);
++=09=09}
++=09}
++
++=09/*
++=09 * Evaluate active_hctx after mapping to handle overlapping masks.
++=09 * This ensures queues that were overwritten do not falsely pass valida=
+tion.
++=09 */
++=09for_each_cpu(cpu, mask) {
++=09=09queue =3D qmap->mq_map[cpu] - qmap->queue_offset;
++=09=09__set_bit(queue, active_hctx);
++=09}
++
++=09/*
++=09 * If no assigned CPU matches the constraint, the active_hctx
++=09 * bitmap will be empty. Fall back instead of routing out of bounds.
++=09 */
++=09if (bitmap_empty(active_hctx, qmap->nr_queues))
++=09=09goto free_fallback;
++
++=09/* Map any unassigned CPU evenly to the hardware contexts (hctx) */
++=09queue =3D find_first_bit(active_hctx, qmap->nr_queues);
++=09for_each_cpu_andnot(cpu, cpu_possible_mask, mask) {
++=09=09qmap->mq_map[cpu] =3D qmap->queue_offset + queue;
++=09=09queue =3D find_next_bit_wrap(active_hctx, qmap->nr_queues, queue + 1=
+);
+ =09}
+=20
++=09bitmap_free(active_hctx);
++=09free_cpumask_var(mask);
++
+ =09return;
+=20
++free_fallback:
++=09bitmap_free(active_hctx);
++=09free_cpumask_var(mask);
++
+ fallback:
++=09blk_mq_map_fallback(qmap);
++=09return;
++
++free_map_software:
++=09free_cpumask_var(mask);
++=09bitmap_free(active_hctx);
++map_software:
+ =09blk_mq_map_queues(qmap);
+ }
+ EXPORT_SYMBOL_GPL(blk_mq_map_hw_queues);
+--=20
+2.55.0
 
-    This patch is safe without it: the clamp makes the bound no wider than
-    ifmsh->ie_len whatever ifmsh->ie_len happens to be.
-
-The patch is tagged for stable as a standalone fix. A backport of only
-this patch would therefore still leave the overrun in place.
-
-Could the u8 truncation itself be removed instead? One option is to
-reject setup->ie_len > 255 in copy_mesh_setup(). Another is to widen
-ifmsh->ie_len and the offset and len locals in mesh_add_vendor_ies() to
-size_t. Either one would also make the new clamp unnecessary.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125043805.883952-1-piyus%40iiitd.ac.in
