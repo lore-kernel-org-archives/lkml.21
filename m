@@ -1,100 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.55.182.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795949275;
-	b=pa0UFh7eaZ3aZu2frBla1G4WmLEtNqEu7uYLqggt/xlZyVynNhpayRFArMPHAljpwc5X
-	 3QJuVo5bjDUvDDcWVie1VPIy3lvGsuqmeZtGXFs0oqLxfdN1/m4OjDFUrZu6imzD0t0xD
-	 Hh+5P4WedApQRuSjiaiTqlkecSz9g4ZtqwuzsiloD9rMvypKqN3b07K1aq72ETQGjglTw
-	 yeIlcgfiNLsGPO+JXbCbAgnIHq8eKmcYLC8ZeWV8QF0kg8JFMA5GByFB9o25DcNkKqfYj
-	 YuGHcbH9wXCUd87T1gF4gX1QKVGotEZbnLz+JuCVGw+By0pnZfbsrrHtGTv2GcNqihQ==
+	t=1795949334;
+	b=UtxwEdH81aPq5d/lnfZnDtksgoB3wuqkRagT8jwET/f8ZcYWP6NOA1oMtafabhe6jy8+
+	 s42HC5gxKqM5fbbDiEhFsPfWCL/omxfaLBdcPMtqUHO7XEykvsnujpvGE7I1g8RhZ8Ywg
+	 FH8TKw/UcTKBdD21dqbIABf/FPeCc7fEx6tO6r8kWSX68cVjqpa4hWuRbi0YcXcPIwhI7
+	 0fzPbYnWp8tCff8/25mXKSzvVcdkEK/r/NdCgGLdikEiSVyS0Zyo2qjEH4pnY2whpSqlS
+	 eIWz9SwmTZciZ8ayrqNLY8V9Gs9u953PbJmQyHjxDeybZ2j9eovIzcEGQgyVxW5KTWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795949275;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=feG89iBHqn4vEGVkaWia700k6TUfC3QeFFCdIzcfItE=;
-	b=etKAC8iAOc3A4DuMaxubcHPui2extAc5eHewxUjPumgC7bsH3kJotQzcg2jwTOyrSNs+
-	 Znuxs5AzO+V6OCubm2rIGHVklkNDkuBtsSeSy+MPdvv+8XxCUELsxosS+t4mqLqto2vc/
-	 SP095puxia/SssdcYHDfTUsOwo9BKINf9ndaPV3R1vCJVO8gMJ+md7wvuwztCEcvkqri8
-	 TJ1GT/eXekvPFgl6hnGV87zAGdzByPmfFMkfnCQMKzuTQAw5K6qo2bzBe7ZVt7V1G+f/4
-	 X5GskjIbfAUsYmjMq/xEH31VutN11MGWSrcH8JfTD/dfK7lP+cS9125wPjPUYEK80IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795949334;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:In-Reply-To:References:Message-Id;
+	bh=G6JHF/xRCZV5Wr9pYQCuNzMTAJnlLelH5RVkMZdD4vQ=;
+	b=0vEl+mBPbYw7voLVHsoN1ohD2cd4Pgysd2yjni6eYz3L3WcbsGEfu51JQAoD+QfVAxhT
+	 fqHTy072MYGlXya8FTFxPl78dim+7+p6+o30r4u63sD1RHtdXsKOoBUyJqm9m3mQ0AFlt
+	 Ca0j4LxwdiBdxzqX44d+FhIUGpAsoL2SlhU9Lbkb1aJYjU/8HwMwUWJTtdcgRSEykgFwb
+	 HdJd3aSdvZvUZ49cSHmV1cXtYm7jro3Ji2EaH9ZxFJewmfM12ZmN6MfX0BmbyrTecH372
+	 SZOTKvsIFWneEhvCMU9U+/SWSAyJgE711/5g00Ws61UX/nWqu/NdXCmVOhTQjfkEZHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jF7I6vOb;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=docomonet.jp;
+	spf=pass smtp.mailfrom=docomonet.jp;
+	dkim=pass header.d=docomonet.jp header.i=@docomonet.jp header.a=rsa-sha256 header.s=20240125 header.b=Cn4asTMz;
+	arc=none smtp.remote-ip=180.55.182.99
+Received: from ocn-ckd-mts-122c34.ocn.ad.jp (ocn-ckd-mts-122c34.ocn.ad.jp [180.55.182.99])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D45606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61D45606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24460606A323;
+	Sun, 29 Nov 2026 10:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24460606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=docomonet.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docomonet.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jF7I6vOb
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso95027225e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:47:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795949274; x=1796554074; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=feG89iBHqn4vEGVkaWia700k6TUfC3QeFFCdIzcfItE=;
-        b=jF7I6vObpSARyPcc7GXQkfSePqjpVb2TqCe/GP9cPcwE5p4THj0mcgato9tvt2MBS5
-         hOJPC/Ua8oZigGqUwZJLbfZxcKWTF+PGic7vbBmzpFYyZyzUIZobNXJ2AC+RPJgLET5U
-         VJP2DVyzjoCBxH6mYf5CCgwXg5XihK74BpySG9Tfxd5G1blNLSbJ0eQ8ZKDNuo1bG/nW
-         TP31FAv1CBtSQB5Rh1v1sTwyxQjXZ3wfITZ37N96TfBW1uqQ6E54Q1KAok2eUH89t08A
-         tayUvybcBAUz45EH2EnBBMLTwuq6RtrZdUmNtrTCWgXhgUz6Z3SOmcacA35hDUNpwcPO
-         PBBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795949274; x=1796554074;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=feG89iBHqn4vEGVkaWia700k6TUfC3QeFFCdIzcfItE=;
-        b=YRGN+f09nzECfOfNGVES7IA9fhC1DWMhlajsKTLDGxP68LgjesK6KXZPrwAqADUO0r
-         zqXc1ZN8ylmhy8o4T+ZjVu4tUO6vCn6xvK1tn/h61LT00fpNPu9z74KqPIWrXNMj83+j
-         SAeEFdtq7oytVc4g0dQD1Fb218iWhyZylefhM2H5E7NGLOcBrVPiTrH89ubemHylqo0S
-         JFvI/QlQKdJgAtoXlU+320IuAGwVb6/+TPbBB6UeVWlq9CeRX3kBaYU4IKYburRsVN1n
-         x1pVk4cvksmtruJzgqALXxxwCxKaWcG6e8yjD2JJG7LoDiwNbUXyY0Iml7JT0qDYEyII
-         Btcg==
-X-Forwarded-Encrypted: i=1; AL+hErFmldqJUWoF3ud57P0S7B4PVo7r2wFZUs52gCnDXb6vvoKZDqw2E/QO+JzPWjyG8JJh7aXrqLtKSgUhkYI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85DnW3ahmz0o0VqJogIrJd/h8yiI+TEWNeG/Bif1VWjEFx3P9G
-	DeQAs3xPh5XBBR55FDcFEgBiYkhv11k6jlkG6NVYE5/06vu1c9ELdSClSIc0Qw==
-X-Gm-Gg: AZFdTZeuzeVqZNrXcNxwDzSRJkef2qnFMWOiHy/h/ym1sCUJUFAqWAGHqOw7nVJYmYZ
-	iTDK/l3cZWr7+KQsvmhJFtDys5OlN98FiHDjJzrqHfOovejk2Q4/hiEoWGFMYmA+KgCmRpGF0Ov
-	umHKUMcBPX6iBsy9exRncaT3Al2Q7UGFJo+niWC2ys9d5WPMQno048B1RjrPSnQ2QW9qfAwWblV
-	sUFyPQBg2I9qZKOXQGAUBVgi5D+ehRi7PSYDXpkvGUb5JRrJ7W6vdgKLPg9/s046L0OnwfIAc8W
-	oRVv/vBV5wZlpD/witgo6PFoK+v9SqSZsTOqUqVmz5byWByyQ5R712Q7B5aiDZL5ldV2Qmj3FNx
-	kCOlly29RgDD5qT1lF6JBC1JWtdaq3lpcnNz2MvGhj9MMlsbC5kjuVdSll+cHAjpWAZA9Xkgo09
-	O0br/qiJFQb2uWKZXjlYZ5N9HQkJKcYFLMJW0EXOnVM7a9hdX9s+BrE6v3J405w8K7J2uaAbEsw
-	vpO9NtgOYbD7lzICXVVfDog78clZweHVS4fAsJ8qRaJKzoqdactWyK4wZ1MruOdusN5/Tb8rKCa
-	0CTnqnmYH5jwbijcwZwBaYGmJtdxPJ8tcxsTQHiAeLfnep5CW181AGy3RAjeVMfSTa4vAx52ECJ
-	kS5dQREYfN813lSv1iy7+Cu2sSB3Snop8CgieCsrbmglcqXUF3vHKjuB0CibhsNwx/Uvjsr6N
-X-Received: by 2002:a05:600c:3b1d:b0:4bb:6991:2330 with SMTP id 5b1f17b1804b1-4bb8881a890mr622690555e9.22.1795949273714;
-        Sun, 29 Nov 2026 02:47:53 -0800 (PST)
-Received: from DESKTOP-0KSTGNI.localdomain ([156.213.214.110])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm941716655e9.10.2026.11.29.02.47.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 02:47:53 -0800 (PST)
-From: Temitope obabi <obabitemitope765@gmail.com>
-To: thierry.reding@kernel.org,
-	mperttunen@nvidia.com
-Cc: airlied@gmail.com,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rostedt@goodmis.org,
-	obabitemitope765@gmail.com
-Subject: Re: [PATCH] gpu: host1x: Remove unused host1x_channel_release tracepoint
-Date: Sun, 29 Nov 2026 12:46:42 +0200
-Message-ID: <20261129104642.611-1-obabitemitope765@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261114162006.3673-1-obabitemitope765@gmail.com>
-References: <20261114162006.3673-1-obabitemitope765@gmail.com>
+	dkim=pass (1024-bit key) header.d=docomonet.jp header.i=@docomonet.jp header.a=rsa-sha256 header.s=20240125 header.b=Cn4asTMz
+Received: from ocn-spm-mts-105c1.ocn.ad.jp (ocn-spm-mts-105c1.ocn.ad.jp [153.128.190.234])
+	by ocn-ckd-mts-122c34.ocn.ad.jp (Postfix) with ESMTP id CC81B2C000BD1;
+	Sun, 29 Nov 2026 19:48:44 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=docomonet.jp;
+	s=20240125; t=1795949324;
+	bh=y9IG+SXkTb272tXemjcW58MlQe8rFyEXWwm4XBDOOis=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Cn4asTMzdoN4l0GNVHPrWzpLxDrnjC8WUQiDUsJ7VkSuHz7/rWXKGifdkTuks1ULj
+	 OfY93HUwzSNTwWz9mLk4wtNbdII9RtAYtX/98L+eX+JBNQxN060qVqIiDCoywc/bT5
+	 j4yT9iSFjDphDeoOPPS6r8LtWMiCQq9GzK9ty7b4=
+Received: from ocn-vc-mts-109c1.ocn.ad.jp ([153.149.236.232])
+ by ocn-spm-mts-105c1 with ngmta
+ id 9990b1cd-18ec7e653ff9ec30; Sun, 29 Nov 2026 19:48:44 +0900
+Received: from ocn-sdpx-mts-111c1.ocn.ad.jp ([153.128.117.205])
+ by ocn-vc-mts-109c1 with ngmta
+ id 8a552321-18ec7e65015136b4; Sun, 29 Nov 2026 19:48:43 +0900
+Received: from docomonet.jp (p3688129-ipoe.ipoe.ocn.ne.jp [153.238.101.128])
+	by ocn-sdpx-mts-111c1.ocn.ad.jp (Postfix) with ESMTPA;
+	Sun, 29 Nov 2026 19:48:43 +0900 (JST)
+From: "Shigeaki Asai" <y-asai.0816@docomonet.jp>
+To: Young-Jun Hong <nirvanah@nirvanahyj.com>
+Cc: Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] iommu/io-pgtable-arm: use inner shareable for Mali LPAE on a non-coherent GPU
+Date: Sun, 29 Nov 2026 19:48:43 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,12 +71,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Mailer: HidemaruMail 7.47 (WinNT,A00)
+In-Reply-To: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com> <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
+Message-Id: <6DD7FEF33C53392F3006A@docomonet.jp>
 
-Hi,
 
-A gentle ping on this patch. It removes the host1x_channel_release
-tracepoint, which has no callers. Please let me know if you would like
-any changes.
+On 11/6/26 14:41, Young-Jun Hong wrote:
+> io-pgtable marks every ARM_MALI_LPAE PTE outer shareable (SH = 2).
 
-Thanks.
+Tested on an ODROID-XU4 (Exynos 5422, Mali-T628 r0p1),
+kernel 7.3.4, LibreELEC with Kodi.
+
+With this patch, the board ran for about 4 hours without freezes or
+errors. H.264 1080p60 (over 10 minutes) played three times and HEVC
+1080p30 (over 8 minutes) once, without any panfrost errors.
+
+Without this patch, the Kodi GUI never appeared after the splash
+screen, and the following messages were logged repeatedly:
+[   25.284080] panfrost 11800000.gpu: AS_ACTIVE bit stuck
+[   25.295125] panfrost 11800000.gpu: gpu soft reset timed out, attempting hard reset
+...
+
+Tested-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
+
+(I used Claude (AI) to help read the logs and to check my English.)
+
+
