@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795930087;
-	b=lZfuJkWewogaltB41bgI5K7OjnHHgrVr8UXM9KqY0PZA7AxZN77j2W2oDwNuHyYkR0fJ
-	 E65ReWUhE21PhXW3F6IksLfltmT1RK5mCVZ3uBOrn68Aaw1W4SphB0Me9Ou75N2yhDw0J
-	 gVwnS1DLdyDkKCu0T62eOPVwUk7XsQudvWhlSGxbOpVLM66iGvjeLqVcGNlPxSHjyccyR
-	 gITcVek4Ofrlvs39+9ZiRXNL10Y+4jOelA2DQ9UcfKvjqJRNon78jhareHVQXI/9gBsDN
-	 7Mr10DGdGJOj4iN7IqRIjsVFNEgPpqVFlKxR1772x3Az5BXRIQGiNk8Lv5EFmfQhAsg==
+	t=1795930122;
+	b=zrYSNu7H7OTboegXttxtGTu2GrzuBEuVVcI4rUW9ycMG8ycwrUuh+riJMJozYzXlnzkk
+	 gOrI4V8RXlfIUkxwgRuXtuxCseAQ+Q9lmF6hdTluaflW1tlKf3AUDbH0W2rx0GqJ24PS8
+	 hVKfWTO3hEqeFeQpCBXkMDbFOD+mslDDkE2SO54K//TEjPQIY7kMdd2qahqBaWq1jyli/
+	 aGjhVaLUsaMPy3414CxJLwYTuHSkW0z4NYWuu9jipM3bwFCYWeVckZceLcTpiItP1NO/C
+	 FQfWGMeiU57yabeSgGqXHig6NWmdNxKg+e8DdeW+wmMj9qvzjAJi4oRzGq6WFcXhe7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-	b=mXwTzh9aYBIMGiEAL6+hrDWuT1AzUO7ulc6RkAWFQW9FInhqIP88bZV/iLHuP7EFb3y/
-	 IxVSQFQ0N0TQIYU7ky27SYzBAqE4842LYiZ5jgI7ccLlGfvNX/2hayy5e2y6xNOBQJTiQ
-	 moK9x0qsbRBbuduqNcWDXREGi2adPsm11sD/xEMFYoNsfvdfxxJqZlWYQcvAaGiL2LGPe
-	 HFfJsrx7z5ZL0ezMWw/fWGEiM1svYlK4lEd2Tuief5jSMWpVM3gABwgVUQ6tBYbIo1yaj
-	 zjayOTtJVpzxo19hjREJzYD5nWiR1VhPO2oY+AkVe2x8BL7eXecXYz49jdmOLk+spJQ==
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
+	b=yxtTBLfi/q2RWJ7KX+6R2tHlKjt/vLJix5pQGGMjsDttMoA5DMmXLOQM56HL7cuB03Fh
+	 XTfif8tE2LbMMfvYMLo7nLXP4Hu9Nh37UuNvB9iHp1+LF7wyvbjPhWevYvg2IEPzgzDXP
+	 YYjPgXWhRsiLOrno4Q1ELa1AJeyzkOjOwJ8+vN9it7D3xsBCRg5BOCL8Yoz+gsyDnQBki
+	 XScEo17uBB9NLvujfbBS+DpxrU36ty9w0j6CCVrqiHyQLtsr58w/x7KWdQXbArX6Sx0n7
+	 1bGL8f6LWCjhvUaiqllruk2viGMsB6JAlt9doeg/yiKpngf91P9vMfM+SCtr3+BtidQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=tPlTZuKU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P0fcB/pH";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A46606A324
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A46606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555BC606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555BC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=tPlTZuKU
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso4263582f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:28:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795930085; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P0fcB/pH
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4395d31228so1605900666b.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:28:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795930121; cv=none;
         d=google.com; s=arc-20260327;
-        b=J7YnXkfirhor4dk3+cYuLcvacDdFRq6O3M5JuTFNNGVN+CMT/ns08ncEDaWArae47s
-         qxDML/vFjASrsfE8G0PgG62ytTX4MfRhedPeKRykSsQY1SOkIEaaBEjcfkBfGpKacIwe
-         aH40hf3VozVTFvSSmJ7LX9z2JBH4d5b2tUabYHWZfAb2DdejwZvEdbT+xn6RXUh0vlHY
-         578ktxg7erbp4Jou3J6tUH46I7PNMAXjoR4KbM0sS/tEyG5ZTWOCXIh+10DiVJ58s41n
-         YoZgi1EPanOR8NifglhWQvfnz8aaeiquI0PuTxNzxsiqsItOoXHw67pgsCahmWJyYo9a
-         fyjw==
+        b=fwYug8rqZl25r1qAo2nKnOpDCjKlMtLBJtKGK9gYT50a7fKzoMcNMqoRlRtEk8/eGp
+         wroC1FG9JLB9aGYYXTnV+vTS6kcy0jkqgbyPYDP7YkIts0JzVwXwUyqTV7voNRB02IZ3
+         q5HlPbYcXwqgE8vG9INqFYlfoy0yoAaOK+Oa7pxr4olFxw60pbp/hBpvnt+zDeIuy9ep
+         kMT7PMRfASn5hE9rJqDKqAcn4Mcj2v1vJg56rdmwbKvLH/2LuUeaEfWrG+cC51/ybeoZ
+         teMRyZsSGcJfskSfVLa3OsYrVzfC9bxzGIU/bdbENB0tPZwq3m/gmzMvEmR2hAfZoPIP
+         Divg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-        fh=OPsCbiFE1yoQMJfGGUpf/9/h9vnTmsPxO7lLq8QNNFQ=;
-        b=qHR8Gtw/CAHRNSSQ8Hzp1OZCqw5RVMZvpSm4iDMQPlrMT4p2WFvnQSOaFB98iqSzqs
-         6yWrG95xC95+wgdYqtWq4jS4hayCCA4kBV0C6i1mxQpqWeze2QHzZ+AV8meNNncf+xZR
-         KnAOWroS1NxB0Y6a+AutrbJkRoGSOYhS2PPuEzjeyvXQNbN1cJ8oqvADzholckCz1+1p
-         n4fi3sdDkPn3Ca/7OTnB/psVefq66D1EvSvP7gu8mVHErJQQ+xvtkISMacbsShf08F7g
-         jgOE0D1IxMfeFvG8m5RfIE4xp4YSXQnW3CRZGQSvY11PySGagtKpQ0dk9enL80e4ZyqO
-         PW4w==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
+        fh=9ND/UHARAUgZc5gmIeZmDXJURWn1ya4m1gduVC+doyI=;
+        b=n7A04vEmTTJFkT5Kv7gcsIEcq4+dnKbL4t3hpH7dHfs03O8yjJ3vILSAHnG+p0tTxC
+         Lffrj9H7KqsGRq1iQSboFo2md1PzsyJSc0GyMq1ldGsZxI4YHa9uEztnx+dxSbYnK/9l
+         Vv/4PmZm4AzXrcdEWXrgfvkbazdyjuy5mDU9SV6x4t1LndOMKWqUIJRoZFg7EWteaV4t
+         pornM9e1CnobHxBR57ai3fg7VMB2jsxusvhigvNF4ZM3vPKu81mnR0JPyoZP4c+ToswW
+         CpK6ksuwQJRcsiJVupIYZ6d3EK7/d/sF3qeL3NDOLlTQCn5z1i73jBauYl5BszNbP9U2
+         Rs2g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1795930085; x=1796534885; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-        b=tPlTZuKUS29QaobwKT16PP5N+ilI8gRS6fMNqGkdQgKcg8omCiWm30ZtT2W0z+bIDD
-         /Z8FLES9ETJqiqHNrbB1cvUPgu6vpaz5svYFI5wXDnSG0pPpHzCkdiOoLhonsc1Fg0rj
-         eZEPwWtLCWhUglpHALH8ApFYYcZMrcAtZXH66REz2CWvx5+eC9Y8NnV5z/1eVLjnQJgS
-         iI3rxkAQ35WQcB19jYC65c7H3JxibL/HB8ExHN+i+d+05HcN2TV3tXlXWFn3YT0mWbIu
-         lefOj3t6ZfEU0l4acVT1lFWcrZJ0OWsNJEl6T2hY7nWlE5rPjZ5fioJ5zx5awwk2t5AJ
-         tFYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930085; x=1796534885;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795930121; x=1796534921; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x2CE+Szs28RApEkk9/gwwaft2pFwROYv6bYW6bx/52A=;
-        b=CZm9mb6YMCx0ErNi/yWY4Mr/2oJc9WQGNxxObKf3IsnoOOJzuZN+g3luIOnLmX+D8H
-         wbS0HEILmim2i8bq7EbpXUrQL9+Dj+7R1HtbS7sjrgln5cYIsSLPK4TRaThc0fSGfhr9
-         vMmqnZSFyo8GkKDDwQOvet2MoR3J97ocA0UjEgHLmlkKL5oGhs8oMTXM5pgabtCiqS1q
-         TaxRzbzn0MYZqgijbldJ90p/RHlAWUx2RjhDfQTIHoorH5AoQf7XvOVaZOoXksF7xzzf
-         vOpt8BRgkMhdoR+13bmxv4wPpINUsHZORjDbWlx4wwhuoM3FyRop41X2enrEh/VQSCy3
-         iRHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBXdr7b321XqEIbNQflf0YUD8rb66wgnghJ+AowPY60QGyrS2nu4b0cqo/inADnWtAjJWd54ZlgDdCQQ8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3e/lYMu7tmhgRhdf0mOdV7xm7e4b7HYO/W4JRoSu00hlKliqJ
-	C1ewr6baWSxny/60RNFHU6/z0UqBjDLV6BG1hMWI/do7ScAkjYAb0XxBSSAVU3NLcm1uIfsFqO7
-	nBpMtRnb51ZomeM0rJKp5IL6fQCfkVf0TqJ75IpJgKg==
-X-Gm-Gg: AZFdTZfCs+PZEWBYkv8HbZMIjRgQlxSj5Tl06JLY67WW9EiCJCLejR4ma6GdmgG1uT3
-	bFR4zjM5obTwEmADlzJUHSimWAgC4TMlnHSvkrxNtH5OAsIwp8C/5bTzZVFWnCXF40WqNEH6hRG
-	nAPO0AoPS93sQkgo0q9DH3bNQJzskgZPLPZJazPlBw19BuNJVokTe2eREbDhJa/5znFK8X0gSm6
-	ypRa2mRVfoKlZuStDuICIZjuSPYWgTZF2UD2oUdjwwPyPEAAzaFAlPrpQUvXt9Mtp4xtqIzUxkW
-	RVen7xLhb84tLOuFycfyYSiIBCEk8WTlUppiH0NNItlWOCvtKSkf6gvYJz5waTsOxOphFMkf+PO
-	UpB6Thm4+JAuIGU/SoGlPHBE4q9xDMh96N6NJ0PNnjuQLmbAc01hVtgQxC94690SYYtfQw5r6co
-	y/i6QFsK3aptlk4lsJzLysYVm0p5kQkeGRQcLIZ5oHUI1YDhGKCux7rKAO
-X-Received: by 2002:a05:6000:2906:b0:4a3:777a:a964 with SMTP id
- ffacd0b85a97d-4aba58de987mr58927214f8f.0.1795930085440; Sat, 28 Nov 2026
- 21:28:05 -0800 (PST)
+        bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
+        b=P0fcB/pHOQDG9q5I5FnoNNYSiOgAyTjq2Z/tt0mJTLpPz4+vZyAgO1hiz2crjLQLDA
+         O8Pjha5ZTPruSTo36xiPtZsHx2kkOGD47/+zj9vgaxsuf7N66ohpzQlrJOZV8IsJf6U3
+         jDllA/yZfuY2go5MjIi8RdroEAf+77zcNq0ONk7Sxy2BlQ+bf5f2p/1QK5YWrA3sz/nU
+         gWUA2FGHuZZtxkKOhirDVT8OUAPt8QKaCt+1JXQbkvJLLFyx9sxMnVmixH5oTm4Q6Zxt
+         wYN5dJL14RfYwQqvaTu5ieCUbXZpq0LacCQVeW7WUkT37glg3jvmKpJITIwgF7W9YnyG
+         TfOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795930121; x=1796534921;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
+        b=DMB45s+YQkjbyACdscLfzEaSj8DXvXjuDIf9Xd4DbXgBsmqTHljaIDpMDWwryhkY6a
+         M3hAovC3KcHeeknT+lrm9OZvVbFIAs6RUYemhbbScW4WcRTrnsvnVNYLouCCQVulsxt3
+         DlIUB3zrhfI99rt+tVWT5uH1xk3Ypbb0w9hl35KHoVhjH7DlMt1UnVF0DgHVvJDWyYtx
+         1sAw3Pk8s0LxKoJFkmVEqTpoy4dEu2Oy713kCpH7Jv9/8EolkelBCwJ/Ue/vENI+ZLGf
+         Dci2B4jqAMwKLBH/LpZvtUhDMq6pW1wvTT388lBGUhXs5LhBtKtt8ReGpXKhk8mbrEE7
+         fBzw==
+X-Forwarded-Encrypted: i=1; AL+hErFoSOjOGLHcXxUvEE01paD1ee+Uie2yPgnDJ2u3lkg1qGEB0/Ll+6hBxnoxXXKWGV0oVT5hiIZmf2/IN2E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aXz6Qq5sl/S+iA7ISea0kKYXEdd9Rnj7J9gXpVeef8SsiqsEx
+	WF/ihasBPtjPEhKzAQbmkQ4CnsJzh7XmyAL9tS4Su3zxGy4EjqtiidpaQoFQ+73lElY/q7kahc3
+	XrJ9QiOfPCM2NzPIdg/mU6uNJAL2zPVM=
+X-Gm-Gg: AZFdTZdAIiVSX4Ug1dV20e3XDggRccK1kL/N3RkF+/bU1YhbNcY/pFwDJaeLmaYDTvT
+	pNNnCosvRm9jpcoHy+VYJ2vdPGtsXfE9y/d1AQmejZLC/MLZb2qcs6OtIr0qnsPSStx9aXcvq3/
+	fRnHB3cKz+tKb4muFD9xUO5ytBupnGP7U1PmTkV22aReMgLzkacLAnWjv18TC7qVsQ/t5+vX0S3
+	WBvc43Ac6N392QxROc1K4cmqlIAecSM0lQQeu9xggYKpeW/KBV7imQTpXi5vQBV/Nx/UYNSJ73K
+	VR9O4Ms9LeXrIX27uiVc7yEVMEV1pWoMh/Q3x68PeG1NAsnpt6Ea/0dir+xclzM+s0gmVL2Pz31
+	JJrf8oUEsnxG6hx4SP4qRmi3wObFG2tDaKnvtHN4SG6ZJN9HSn/VfGZLqCq89SQRBmmmiE+f0OL
+	fESY2uYeELArfjP4iqao9MY5K4Czkc/qYTggGgs8Fjf2LfnA==
+X-Received: by 2002:a17:906:d54d:b0:c51:cbde:cbd7 with SMTP id
+ a640c23a62f3a-c51cbded0bbmr812746666b.17.1795930120492; Sat, 28 Nov 2026
+ 21:28:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,156 +104,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com>
-In-Reply-To: <OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Sun, 29 Nov 2026 10:57:53 +0530
-X-Gm-Features: Aa3M54rW7Q9V6BD_mvxCU9PzCBB7X6o8Y197f4Rn4h1YUuvvQsbebK3q5w-UfD4
-Message-ID: <CAAhSdy1XFMQDja52KKYA9VOfQ313PdMSYFBPaxjXwL_rXBT-fA@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] RISC-V: KVM: Preserve resident guest Vector state
-To: Andy Chiu <tchiu@tenstorrent.com>
-Cc: Atish Patra <atish.patra@linux.dev>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	Paul Walmsley <pjw@kernel.org>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, Xiaochun Yu <yxcnew@outlook.com>
+References: <20261126-sm7250-v15-0-492014ec0a52@gmail.com>
+In-Reply-To: <20261126-sm7250-v15-0-492014ec0a52@gmail.com>
+From: Sreeshankar K <sreeshankar0910@gmail.com>
+Date: Sun, 29 Nov 2026 10:58:28 +0530
+X-Gm-Features: Aa3M54pF6q18yQUobQnwaUX3n4srkMhXTg5xU4Ly8dj3Ez0n20mPez2oCohWU9M
+Message-ID: <CAA-+ukL0g9_ODtW3Ww-nmMAkziCZktxj6W1FCib14Jc1QOPteg@mail.gmail.com>
+Subject: Re: [PATCH RESEND v15 0/8] Add initial support for Qualcomm SM7250 SoC
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Taniya Das <taniya.das@oss.qualcomm.com>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Robert Marko <robimarko@gmail.com>, Guru Das Srinagesh <linux@gurudas.dev>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Andy,
-
-On Tue, Oct 27, 2026 at 6:52=E2=80=AFPM slack up <yxcnew@outlook.com> wrote=
-:
+On Thu, 26 Nov 2026 at 10:28, Sreeshankar K <sreeshankar0910@gmail.com> wrote:
 >
-> From: Xiaochun Yu <yxcnew@outlook.com>
+> This patchset introduces foundational upstream support for the Qualcomm SM7250
+> SoC (internally codenamed Lito).
 >
-> kvm_arch_vcpu_put() saves the guest Vector state and restores the host
-> register file. A later vCPU load on the same hart saves the host again an=
-d
-> requests a full guest restore, even when no host user touched the Vector
-> data registers in between.
+> SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
+> octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
+> and 6x Silver Cortex-A55) and Adreno 620 GPU.
 >
-> This RFC keeps the guest Vector register file resident across a vCPU
-> put/load pair when it is safe to do so. A matching load restores only the
-> control CSRs; all uncertain cases retain the existing full-restore path.
+> This patchset is organized as follows:
+> > Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
+> RPMh clocks/power domains, GCC and cpufreq hardware).
+> > Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
+> > Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
+> interrupt controllers, clock providers, power domains, and reserved memory.
 >
-> The series is intentionally conservative:
+> >-----------------------------------------------------------------------------<
+> Merged patches:
+> dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
+> soc: qcom: socinfo: Add SM7250 SoC ID
+> dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
+> clk: qcom: rpmh: Add SM7250 rpmh clocks
+> dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
+> pmdomain: qcom: rpmhpd: Add RPMh power domains
+> dt-bindings: arm: cpus: Document Kryo 475 CPUs
+> dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
 >
-> - every dirty vCPU put still saves the guest state, so guest memory remai=
-ns
->   authoritative for migration and userspace access;
-> - a per-hart owner records an opaque vCPU identity, an allocation cookie =
-and a
->   state generation, without retaining a dereferenceable vCPU pointer;
-> - task Vector save/restore/discard, kernel-mode Vector use, preemptible k=
-ernel
->   Vector task resume and CPU state changes invalidate a resident guest be=
-fore
->   the registers can be reused;
-> - reset, dirty saves and KVM_SET_ONE_REG advance the generation;
-> - KVM_SET_ONE_REG advances the generation before copy_from_user(), becaus=
-e a
->   partial copy can modify the destination and still return EFAULT;
-> - the optimization is guarded by a read-only module parameter and default=
-s to
->   disabled. The generic invalidation sites are guarded by a static key.
+> Pending patches:
+> dt-bindings: clock: Add SM7250 global clock controller
+> clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> dt-bindings: thermal: lmh: Document SM7250 LMh
+> thermal/qcom/lmh: Add support for Qualcomm SM7250
+> dt-bindings: firmware: qcom,scm: Document SM7250 SCM
+> dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+> arm64: dts: qcom: Add SM7250 devicetree file
+> >------------------------------------------------------------------------------<
 >
-> Patch 1 establishes the generic invalidation boundary without changing KV=
-M
-> behavior. Patch 2 adds the owner tracking, CSR-only restore and tracepoin=
-ts.
-> Patch 3 adds focused lifetime, ONE_REG and partial-fault regression tests=
-.
+> Changelog [v15]:
+> [PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> > Update the patch to fix apply conflicts with Linux 7.4-rc3
 >
-> This series currently depends on the separately posted build fix:
+> Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
+> Changelog [v14]:
+> Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
 >
->   Message-ID: <OSQPR01MB6326DDE9C2F390EA3F0F444EC2662@OSQPR01MB6326.apcpr=
-d01.prod.exchangelabs.com>
->   Link: https://lore.kernel.org/all/OSQPR01MB6326DDE9C2F390EA3F0F444EC266=
-2@OSQPR01MB6326.apcprd01.prod.exchangelabs.com/
+> Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
+> Changelog [v13]:
+> Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
+> [PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
+> > Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
+> [PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
+> > Add 6-2 cpu configuration LMh support for SM7250 SoC.
+> [PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
+> > Place the nodes in acesending order.
 >
-> Ze Huang <ze.huang@oss.qualcomm.com> independently tested that prerequisi=
-te
-> with GCC 16.2.1 and Clang 23.1.3 and supplied a Tested-by tag in this rep=
-ly:
+> Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
+> Changelog [v12]:
+> [PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
+> > Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
+> schema of SM7250 matches with SM8250 for clock-controller node.
+> [PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
+> > Add LMh compatible.
+> [PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
+> > Remove cluster wise sorting of cpus.
+> > Add LMh node.
 >
->   Link: https://lore.kernel.org/all/DMCBQSJ0B22A.2TDXAXPJNPZL2@oss.qualco=
-mm.com/
+> Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
+> Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v11]:
+> [PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
+> > Drop hw_ctl clock branches
+> > Populate default values for GDSCs
 >
-> Validation on Torvalds master 21a7f44fd076:
+> Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v10]:
+> [PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
+> > Update .halt_check and .ops are per the review.
 >
-> - CONFIG_RISCV_ISA_V=3Dy, CONFIG_KVM=3Dm: full Image + modules build;
-> - CONFIG_RISCV_ISA_V=3Dn, CONFIG_KVM=3Dm: full Image + modules build;
-> - lifetime, ONE_REG and partial-fault tests pass with the fast path disab=
-led
->   and enabled;
-> - nested KVM/RVV smoke passes 3/3 with the fast path enabled;
-> - the smoke trace recorded 785 owner hits, 784 CSR-only restores and eigh=
-t
->   conservative full fallbacks, with no trace-buffer overwrite;
-> - no emergency, alert, critical or error messages were present in dmesg.
+> Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v9]:
+> [PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> > Make all clk_init_data instances const across the driver.
 >
-> Development note: OpenAI Codex was used in an extended interactive sessio=
-n to
-> assist with source analysis, implementation and selftest drafting, experi=
-ment
-> orchestration, patch review and changelog preparation. The prompts focuse=
-d on
-> modeling per-hart ownership as a cache-validity problem, enumerating Vect=
-or
-> register invalidation boundaries, reproducing partial KVM_SET_ONE_REG wri=
-tes
-> and reviewing the resulting patches. The build and runtime results above =
-were
-> collected from the stated test environment rather than inferred by the mo=
-del.
+> Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v8]:
+> Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
 >
-> The nested QEMU result demonstrates functional behavior and event counts =
-only;
-> it is not presented as a performance result. Hardware performance measure=
-ment
-> remains future work.
+> Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v7]:
+> [PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> > Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
 >
-> Feedback is especially welcome on whether the generic invalidation callba=
-ck is
-> an acceptable RISC-V Vector/KVM boundary, whether the default-off module
-> parameter is useful for the first version, and whether the behavior patch
-> should be split further after the interface direction is agreed.
+> Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v6]:
+> [PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> > Make all clk_init_data instances const across the driver.
 >
-> Xiaochun Yu (3):
->   riscv: vector: Add a guest owner invalidation hook
->   RISC-V: KVM: Preserve guest Vector state across vCPU put/load
->   KVM: riscv: selftests: Add Vector owner regression tests
+> Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v5]:
+> [PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
+> > Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
+> > Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
+>   to one item per line.
+> > Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
+> > Move compatible property to first.
+> > Remove clock-frequency property for timer.
 >
->  arch/riscv/include/asm/kvm_host.h             |   4 +
->  arch/riscv/include/asm/kvm_vcpu_vector.h      |  54 +++-
->  arch/riscv/include/asm/processor.h            |   1 +
->  arch/riscv/include/asm/vector.h               |  31 +++
->  arch/riscv/kernel/kernel_mode_vector.c        |  38 +++
->  arch/riscv/kvm/trace.h                        |  98 +++++++
->  arch/riscv/kvm/vcpu.c                         |  54 +++-
->  arch/riscv/kvm/vcpu_vector.c                  | 252 +++++++++++++++++-
->  tools/testing/selftests/kvm/Makefile.kvm      |   3 +
->  .../kvm/riscv/vector_owner_fault_test.c       | 147 ++++++++++
->  .../kvm/riscv/vector_owner_lifetime_test.c    | 127 +++++++++
->  .../kvm/riscv/vector_owner_onereg_test.c      | 191 +++++++++++++
->  12 files changed, 976 insertions(+), 24 deletions(-)
->  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_fault_=
-test.c
->  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_lifeti=
-me_test.c
->  create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_onereg=
-_test.c
+> Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v4]:
+> [PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> > Update .fw_name with .index
+> [PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> > Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
+> > Added power-domains for cpus and apps_rsc
 >
+> Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v3]:
+> [PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
+> > Updated the way of registering critical clocks.
+> > Made some more clock critical.
+>         GCC_VIDEO_XO_CLK
+>         GCC_CAMERA_XO_CLK
+>         GCC_DISP_XO_CLK
+>         GCC_NPU_CFG_AHB_CLK
+>         GCC_CPUSS_AHB_CLK
+>         GCC_NPU_BWMON_CFG_AHB_CLK
+>   These clocks are flagged as critical in gcc-lito.c
 >
-> base-commit: 21a7f44fd0765fcc5194130b28767786eba1d1e7
-> prerequisite-patch-id: 370f0468ecd4354950ab075162058e4b7c31768b
-> --
-> 2.43.0
-
-We need more reviews on this one. Can you please have a look at this series=
- ?
+> Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
+> Changelog [v2]:
+> [PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
+> [PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
+> > Added SM7250 cpufreq hardware
+>
+> Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
+>
+> Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
+> ---
+Hello everyone, kindly review this patchset. I didn't get any
+review for v15 after 2weeks of waiting. This is the RESEND patch of v15.
 
 Regards,
-Anup
+Sreeshankar K
