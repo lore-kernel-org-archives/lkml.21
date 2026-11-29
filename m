@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980769;
-	b=IEAr7ON11tUyjTrzdzK4ITJn4MVsXUqRpLYjJKy09sLLN3n6o1kBVnELZjtnNvr7z6Ok
-	 vhqBpYeRpYLonnSBl01IsduXRqgm4Shd9EXV4AMDt/gk0rhvaYiAnV66P5VabfMC0yAUJ
-	 Q3139AOQsvYRcf8W/ngJYoUl+YwY6DUqkWY4cTp7Rq9SfxLhQdPZ+CSBk06EBvPHK84iL
-	 iq8+8WJl6XRFurQcXoTL5izYaMMuktopIRu9TXN7EwG8rXpQMsc6415vPJSC49UiV2qAG
-	 XycNDHfwd+Cm/hqHbBfnUFuWTG//TnCiR4Ccag3RVvH8Se640TYwYCJWQYuXs8yjbDA==
+	t=1795980772;
+	b=lzcLTRQMZb3H2NzFy+Y6P7wmUiBQT3Mf+uga8ZM2ab1zXlCwhIEDOvl+sva1uSGHub9S
+	 Hqr6H9Rxf0EdLcUPgCvz6pDzZozjtCite8+5mQ/wWEAG8DhBND13uFHDrv2d2sh9SddK+
+	 Ko5q4rEPV10NUGhprjfQQx7LSD2eq8f+pLnAzQcFda+zYusvdWGMrcbLq1bE6jZEavXPa
+	 hFVYRLkUgHUJaLJ8dpY78jwIKxDH4doVUFyHGELuDLKxCtF4XilAKhpv31oFf/+tS+nmY
+	 pltwUPpzYd1yx0aKMMLrOwim98JnTu8GmIvcxecklVyCFkZnDRAQ9GLZUKvSX/v1TTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980772;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
-	b=CsKk5/UJ4WGiMfTHYS+IxWbH5eky5BYMJFd4qTZtN2AXDMaZI9qH+V9ngEcAGeTtz1V7
-	 T1wKsX/bjQDoMkGKhkFHL0RaqnHrT+V1yVC5Tk64XcsBtLjEM+QJ/LZP3eujHJWGB13zn
-	 yHXY5xAaNVePOPmaQeLn5j267E1kmbeSbh7N6jf0te+KtX8FVeqx48Vi+eUUNLoz9eKpy
-	 UgU8IdvUj8+MhFggETT7+FQyMz1ONES5rU+Fjlrt333hN43XCbD0fKehydEGI5CPjxJbL
-	 JLVbKk+Nsu1Lf1ObeH0P6EDNgYG6uczDyrojdq4ALO9Fq6rCnE2MPpQnHakoJqk2JCw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UBC3CgaJeeb9etwBa8kk/M6zvnh8p/wNVLBxKe0KIgg=;
+	b=QE3g7b7saBxmJxv02GYn9oqebSIGKrOsW4VxSpLaizDbT1IwAvlnqiRdc0D26f0kcyAx
+	 LgGBDmo5KJoOcvDY/WWQXgePgV7lsAWPsfc8/JRxTYcnyZ5fEk7zzZ//LKO/QyU/pF4CU
+	 vkcMiL92eTosGGZMCJnXr1F/l147T2Ro9a3tjLiOfT8DDJuS30Njt3ecUlhZYeG2Q4UEB
+	 3YaDnzRBx7XFaOUTmZQgF/I7qnwk+ipPHjDq7QtVBJ5EWPdWQ7Gfelj6Wgwi1WQbGSbYl
+	 diA8bhCLMuDP95WkLSRwBkQB9c4IkliR2ypyuHD78yszqoJFWwfQZwhdpCHANnv0vpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSRNuzzH;
-	arc=none smtp.remote-ip=209.85.208.172
-Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAmBPof+;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C62606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C62606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04B4606A334
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:32:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04B4606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSRNuzzH
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ae417eb235so81267531fa.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:32:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAmBPof+
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so6038088f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:32:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795980767; x=1796585567; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
-        b=MSRNuzzH5Z12uzwBVCmGHmj0ao/X4I66rDrbWK6EY9lZL0WmrSWB5YUIrjZquvcTHB
-         ZOgDuPI75VayvUn0rgwp5Dbk+Plo7I6Fi9BIj+VqEs2I4Dc3qnQF/3O/i+k6JxZUgMpt
-         jwNrGltBf21Xt8Wx0WELtCK6afvILPn0sgbkszMUQwr86sfxrPNDI6kbmWVLgKTxaJ1R
-         DRM3nZEPJQPv5ENh5j4s+mSL8ZCmH+yycadzpkWR7Ft6TjMTivRTcMDZCWpRW6GMgXAC
-         qSXG6c4j3ktlDTAp6I6qxAZ6IhBxxulNltg5ke5nIRT9Kc+2E4Kc7vaFMPYwREHE1fxi
-         0CKg==
+        d=gmail.com; s=20260707; t=1795980770; x=1796585570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UBC3CgaJeeb9etwBa8kk/M6zvnh8p/wNVLBxKe0KIgg=;
+        b=xAmBPof+VuRshrJUZTwQ3ghVX2XHn0b9liv+1tX9sqPHRGQP6KyeUeVXRnV9WsDSDS
+         +lJ6hDdbgubAqenH6+IUNN/WgU5srqwtF/H1Uo/3TlNgDFvFOQTtkmp7VV4aSamII3Kh
+         iWPlb1g1CVamVgQ1Px2i2Bq6aj1aKc8Yb0b9VhYbD8VxE4jRvq+EPQ18fx0K1jvZDgYQ
+         T5wkaOTra8X6VLedpbwbdgGXjgOGmurcKJV0XguM5ccuiuIoxMyRsRC4QKbnWhutUk7b
+         RYbiwJR72wIUR9fc4+ADHL0fNoAniO6VT5cKOy2LHmfCEeYhal4K9VIY8c5dV6oXRDN8
+         wBAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980767; x=1796585567;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=brYaekldFT3x6ZLTMGXvb4OA1dPMlRmSbktkEcUZSEw=;
-        b=l0NbPpyzng6XznMdL8kQ3tkdRxJGGryOTgzW2JakF7CT6ua2t8gEXc+7wsaN+D8xF8
-         8kImNl206SJl8kz4E8DKh5nAaMDFHGJJAt0Fontt5kyhVXn8XVshA1IvyQdHPdngc7bb
-         RMlxv/K3+uOupCb7zyBZDc7sNh9GHf/6TwLbWXT0RqRPX+fd/KjFNEK3wHCSCeDhvZRW
-         ZC7yJHu9Hg5egU5mp/8/uanJEbLUixL7BUA4S43W3KUskUZzavaed23F14kV+eqOqDZ6
-         YF+TnD5SJZRKi6V0MWVUH52PuuA78PnYOJ26a49Bn9qbmPApTw2tYQp+VlP/Kwign4bC
-         70mw==
-X-Forwarded-Encrypted: i=1; AL+hErE1kq0y0WTmbQbzoosgTK8XnAaPxJZVW5w7krv3wO9aJEXyexb3GoEsT3o/uGyUQktFmo1bnCJy7Fzla5U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Nh1KJYtlOmwy47DPEAz6iwr6jAArS2jZITMwJ00pzEnbOvjp0
-	IdJo/+ut9ZZpjqX9DO34hzGCp0xJhrR435f5Mb/t6U/jKwOg+B9bOVbI
-X-Gm-Gg: AZFdTZcOp5/whAhS4ET41wKp6VzSHPFc2E7yETxiYl2pBJQiOqtIiukkQZ3Hkfvz70E
-	dEzSzHPXhUPBQhdIsC6lGrYyHzObP/sQvX9FqaVVNxvicsRFYE0gSlZWGNkc1izNVecsJmneH/9
-	7bjxovX0x9NuPthUh9mRwvajFFuWTML/kKdWiXPbAux9uGUMuRtXmrofp45N2PO5aPNK5BwBxFJ
-	XHpqxZbpMP5ly0FyJ3r+00ym526E9cROrmDdXjqkLKievVi+oc799CIvbVMon5QDmVpiMzDaVt+
-	Op42mmCUNxlG+Y+gpJSYGYomOhwLpPNxr5xhJtMflTZAvdxZlgtcbbS5GzC8fgzoYITuUORtpOc
-	mrsXoNGx+oJQ2qBVycKELgCrFNHPA+Mi9Lh+UiGFcE+jSsunUgJbLoTb+OIZUUDi/AvpGpuTeYp
-	wsHCOPdzckJuEo4jNV06xHaZ8guWrul0nwssuK+BzFPJs51Fs1yYqZCof8xvq+8FtZq1ScNZ2U4
-	Lp+ppS7jLl9t9Ii2TP+7Gaecig6r+GBw9jG1V4IXOpl3cMGiTN5XKS2hwObIjWq5dAiuBeC7Y/n
-	Dxg1J6r7guyIHxCiCegP4lAMqtzktw==
-X-Received: by 2002:a05:6512:3983:b0:5c1:5704:e088 with SMTP id 2adb3069b0e04-5c1bc80e60dmr9769204e87.47.1795980766927;
-        Sun, 29 Nov 2026 11:32:46 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.32.44
+        d=1e100.net; s=20260707; t=1795980770; x=1796585570;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UBC3CgaJeeb9etwBa8kk/M6zvnh8p/wNVLBxKe0KIgg=;
+        b=srWQ3gjuRJiNU90E8V60KsxGUDQzgze/EOdEzsIz0RrUfbpEFyJ5aoGTr4FqdPQVnr
+         Idu1o3snLiXizcOBPodoq13DrdZ9NUnFux/nnTBU7Wz2k9uFmiP6FP7bD3xwGpiREizM
+         LrUp8vhZqs1sHWIoBxSyJQWrEpqlM3qajzs5HH1nWBy2mFw8+YkJmYSD/2/m7iCpK91J
+         tZ28CpoSlGHlkrqktdketRyFWD5kFhwcofLfUw/dqDANwvuP3V3yAlaQVoLHFvQ3V069
+         7GSIyJh+57UcBtXXoHrvAbqp9y8mnqLqm6Gng53B8fJtJjkf4GvFTO3qIXFtyMD38K7B
+         bSBA==
+X-Forwarded-Encrypted: i=1; AL+hErFrhYwLBHsFltRQRVr6j8Ygyf9u5gexKcYHtY+3uaQzo8DV2AdgCQlcqR0t+Z3zZc1neO6Oz02RFcwhYkg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kIQulRj51jrbazDh1A0yYK5qnZLacgtRViKsmGnL+NV3jo0y4
+	eyMwQ2GFfkgvcu9mBJ4b9L+YAVHccuWyONr+h7rd4qDQHi3YGt0tRtQ/
+X-Gm-Gg: AZFdTZeVWDccjlo/K88CrahpBMCNkwXaPpwwo+EUE9r6LvWmXsfQDc6VOo/nhEmJUtP
+	svQfF4+sr0QS6qK+QYUQ5AjaJX5NVkNLJubMYoy6K6bXi2Flvxen+O5hEKcS1oj3csFFgIYa9Uh
+	QozR69qAS2OSBFV8yRJkTUaqgcoe/IyZ6c6R/d0iA27WEE10c4NZ8Sp4d3Qxk8X2VRmLWk2JSy2
+	6OBkmlw/FnomNQKTup76ESSYeEXqnn2QjW3FYNU8eC2ESgTUf2maLVDTHFSJh2xcv2a8VfpW4Po
+	SoXv4f1L0bRYOlWmlmcNdIL0w3S5LK3HZm25P05Qg+iTZbXZoB+xH3sz7AR/DdzUpGHan3O8i6T
+	Zye3phowLXnTL3pLIWQ+ulr3vYvI0ovx+JwDVf1YWgSLFUuch6yjndqBJ/c5JfE7eHUsRnw3h9n
+	Wt1O/F53gVMZ1XwCICIkEfnYocbFijZhriJGZ5l44HNCVxm/pa9CbOVxsHJku8+v/5L/AFQpDuw
+	P9GM/QXN0/33eyiQxOnb0ULTivEkS3weBzY5tUHrhLhc7jeKvYQY7jkKgI/8s99zH4ZZGtRhYs3
+	fU1GGvNwelfQ7PBTXx8BhZWuFYAq9EwoTSk=
+X-Received: by 2002:a05:600c:37c6:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bb88812a84mr637118565e9.13.1795980770113;
+        Sun, 29 Nov 2026 11:32:50 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9846sm1011344615e9.11.2026.11.29.11.32.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:32:46 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable errors
-Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        Sun, 29 Nov 2026 11:32:49 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Christian Loehle <christian.loehle@arm.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] sched/fair: Skip PELT on !CONFIG_SMP
+Date: Sun, 29 Nov 2026 20:32:48 +0100
+Message-ID: <20261129193248.858301-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <f5f09e6d-a69e-497f-a740-a24849b75b6c@arm.com>
+References: <f5f09e6d-a69e-497f-a740-a24849b75b6c@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,52 +106,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The MT8196 variant can fail to prepare the EB clock if its provider is
-removed after lookup and no managed device link serializes removal
-with probe. mtk_mfg_mt8196_init() ignores the error and reads the
-revision register without acquiring a clock reference. If the read
-returns, the unmatched release can trigger the clock framework's
-already-disabled and already-unprepared warnings when the respective
-counts are zero. Variant initialization then reports success.
+Hi Christian,
 
-Return the clock error before reading the revision register. The
-existing dev_err_probe() path reports and propagates the error. After
-a successful clock enable, release the temporary clock reference after the
-read.
+> We can still use them for DVFS, i.e. schedutil, can't we?
 
-Static review verified the error
-and success paths, and the driver object built with arm64 defconfig.
-git diff --check and checkpatch.pl passed. Runtime and hardware
-reproduction were not performed.
+Not with CONFIG_SMP=n: CPU_FREQ_GOV_SCHEDUTIL still depends on SMP, so
+such a kernel has no schedutil. If that dependency is dropped, the
+skip would have to follow schedutil instead of SMP.
 
-Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
- drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> Besides, the entire point of the commit was to get rid of the SMP ifdeffery
+> and this is introducing them in a worse way.
 
-diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-index 093f8fac2a2cd..a52e71b3912af 100644
---- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-+++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
-@@ -597,13 +597,16 @@ static const char *const mtk_mfg_mt8196_regulators[] = {
- static int mtk_mfg_mt8196_init(struct mtk_mfg *mfg)
- {
- 	void __iomem *e2_base;
-+	int ret;
- 
- 	e2_base = devm_platform_ioremap_resource_byname(mfg->pdev, "hw-revision");
- 	if (IS_ERR(e2_base))
- 		return dev_err_probe(&mfg->pdev->dev, PTR_ERR(e2_base),
- 				     "Couldn't get hw-revision register\n");
- 
--	clk_prepare_enable(mfg->clk_eb);
-+	ret = clk_prepare_enable(mfg->clk_eb);
-+	if (ret)
-+		return ret;
- 
- 	if (readl(e2_base) == MFG_MT8196_E2_ID)
- 		mfg->ghpm_en_reg = RPC_DUMMY_REG_2;
--- 
-2.34.1
+I went by the cover letter of the series, which asked for UP
+improvements through "well-placed IS_ENABLED(CONFIG_SMP) kind of
+toggles". If seven of them in fair.c are too many for 7-22 % on the
+round trips of a UP board, is there a form you would accept?
+
+Mehmet
