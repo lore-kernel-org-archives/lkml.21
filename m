@@ -1,144 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929396;
-	b=AagTkeHfypTreiSAnokzPuyysR0PIn5Mfd6goPOpk02sq/BDPs2rLRV/G+9FDG6xAV3x
-	 7Kk/hJhdiS7o9fUAn+Fzcg09E3i/iI2d6CqJQWRX/Npm/pu8z8IOLzxmzRJNY1v01rNrB
-	 GaRAgzcPkntBvHpOsiHxkkLTI0tSjRU4O+jxCD+KEI9tGGoMS8VWiVmCiH1zDjIvDHBUn
-	 uE2yA4/L6oYsUh4rFK0k27aRykRQzbWz7sdYHmUVNRisbggo9Elrnxg2MrzAznaicsEEh
-	 XhsXLvgEET9PJ2TCEbUVmC4MfTuU7x+Hqo63XkIqQjS3zW5mwS9NV+yWP4ewxKXBe7Q==
+	t=1795929520;
+	b=JUzdzxywGh5wlhO9Zu4Rej/NP210cVtVy34mW4dDqb3ibHCbojxwOhG7Tb8RAQY4h9c/
+	 wwAtSvnnMPjHPZDI2oIFerlM41TzWOdnt4X6qh2N3JWBVpP9zd6+Ypc7ZbjV4GbPXjW58
+	 h0WHwralNacVgPnX5/EmdoMuucBmJ2J3zUF4E1gAyeAvubl1bGy0qALD4iPEn07ZeWexk
+	 1ZBMflmu17oaa+J5ANg4Ms3zMR4Sl0qjX2O/5DuZdebKJKv8pjD+J2peBctc4n1NdKoBe
+	 qgrVocCrQoZroyM219eK05pEc8FJ6PV7nPkK/tpRbsunGk1IpbgZ0236e9ZFIF168+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-	b=Ex3Y4KrxycMPiATfuE5HM/F6gaIxc2G2v5/e7WSuEbH+TD57CCtOo8k7bXr+GUxqFhfJ
-	 RVxhUuyzQEjRbHkNxIgHxoQTtHMNiH+2T+Xlv0Ndt9CMf+SPs19bwKCapVqLIz9YCnI96
-	 jxWxMCR+B7KdeMmEFO8JM1ALCWgQMVmL56JMXyTxUZ9en1gsDRPQ+wvuVMaRBZy8AwkIj
-	 wrOhQZdDNU+sjaRalcfwL3R1zpxgzghnemZnjwZtMBR2epdIVDCTMbwV/K9uSxXZFFD/v
-	 DKgSsTh6JFsXikGKPlFVMnFBzo/Lq1sKEm8ATHBoWrrJcq+NHpJOR4olUHC8KlB17Fg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KN2MjU1LMg74XyaU1M5w7o/8xkfxlZSxU+iWydJWEEU=;
+	b=BUtaxuEWI4q0A0H/VgyJkeKQqyK5EyPJX5CyOdOSPRci3v+xk6hYDXAu0/et/LMxWhQt
+	 TowhTcQ9B99gryc+3mlI2EIvlqy5ySh3SqGhiSLwAo4C8m7CyWjUZkxdLnrzP204zFX0I
+	 VJMeZUx+mwoEEMlr4+wzamObHZNnaQtfIdRk6KGoDYZ+NZHcYvphPrHn9/s1jynOqgTHI
+	 5WhEI7zW1WJq4yJjlYM10unwiOJurhxMHFxAeGfnabYoQwdK18RUhf60Y3JZDvSQi003G
+	 CIrLsS3/oC4VdLy78RU+Yn+u6iRoeZ4lhAY4FrEyDdPU6DH7KYTs3/vE1Feet30Sm9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFh3Jind;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2978C606A324
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2978C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F23606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96F23606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mGWt0Be+
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4d07494b0so98806127b3.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:16:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFh3Jind
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71b47eede22so5520934eaf.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:18:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795929395; x=1796534195; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=mGWt0Be+ah338qt/qOVZAmCzV4dx2CZtYtMAP0/Uvp1F5hgWzVtZD/24mjrYMKWGMb
-         6Sh3zILXEm75LJkwU0pfA2RGfqWCJMe30lW2adRCY6ep/F3K+aeMb0B6FROX/wZoTqMm
-         mwLL8ITpuALmwjpmFfwuBRSO85rSb8VEV/quI=
+        d=gmail.com; s=20260707; t=1795929518; x=1796534318; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KN2MjU1LMg74XyaU1M5w7o/8xkfxlZSxU+iWydJWEEU=;
+        b=aFh3JindhFg4o5oQWsAxOulZgDZCVTkKFO6LITQDs7J+C+ynT28hO4OhcqgjYziOx+
+         tfOjI6xnODbtY01tZ4JYdH/lC7unf8nLP7Lb0lXbuoH815u+YM+mba8D8JHjgea0vRx6
+         p0an4fmb9S9V3UiP0LlVNZ/BQGB9ozD3cX4UMXbDx7YAnl1UWc1Rsw0DAWud1H162bNB
+         f2eEDmAm2FGCc1C4paQ6ciPHCKy1jivQ5YT9xnAZjwyxhWGmSVk74WNCFQzSSA4eC8AX
+         1d69dZziOH5AIEEsyqV6Wylmi0vqBMiskv4aiERuvx3Y8whKSNYJP9mfdwYUiK0QyNaJ
+         FGAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929395; x=1796534195;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=dbdxe9rsqGiSOUsqEUhumHDlTMZfqJJFq4wIW9FhZOTil9JeQm56HenIwFlnGKH/GV
-         MGmhXnCpsu0VkNOtPwqpRhIeyV3jRbDxEEGlX/6XNzxey0e1wRERCYYhJgUhr32PZvnP
-         1ycKvOkChLU0Ia6I9Ye1QMLmTyizyYq2pno85vDlTFzjgTwuX6RjPxXoUoJP8n+MTyaN
-         oUp+eMLmeTQp/HAh41zh/bwErx5PETISSPzdEIxiFNOBXRs+R9afXxtYyCSGNaGQcsOa
-         8OH/45xOopVWZXDS7xiPfOPjFhTLXww664/oig22ynEDa8V+nAaivfgYzK7H6Cotlpz3
-         hx2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHvDS5FCmTA4AzgAd1nvlnPBza+ONGbBoFctSnIWEITR0B2sRn11i66xk/ezvExwJ73laSD5+So+hZ8byU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Gt7ILySJ1/G3AjU+C6eI53ZAce9qfxFanIIc9rW2iobntpzHc
-	d27srCl8eUaQ8entcuDLtd2Tvp5g4KbRWEtBVCZ7YayhDxnb6hQMRCGwhDMN1BGNMTc=
-X-Gm-Gg: AZFdTZfdI19ODF0+eX43TfEutNMUsajRzrBxFolaeg2wuHucNY6FZN2qXGkmvCQo1sh
-	/KOLZyDe166Phf84Qi6tqXQhliPXwr46Wlia625e7FEFbW8BX1AHMWQI1dML0Q6H9NR5OA9+GWJ
-	EOkA/73zJnrmAgW7/uNP9RI0uaDhFWagoHE9Kfndr0d4KjyIu6+FS6HxcHydEZbE2EiOhKrVGgb
-	NHLujsNjX/4YXU3Czj+XnwtNhbpbmFm+901rlxOl8baXiw3EGbjs7i8Ushf1dezQJzu4anhY7Yw
-	8diFOB7lJw7iKAZ//4Vp2DcxAEqPjV0FCY3cxTidxPmDknmMmDdYxIKcUJ96gtn7Irf0If+3vky
-	TZsrqRKqxHB9QV94y2ZlDGhYp3m0OHvY+Uv/le/8gdJZkUfQ5ipZarmIyIdboz4WWO4Crsg3vUh
-	a8CDRySTZmVjkbztTQfe+OotaHpF9Ql+EHG1efSUYJ0oLXJFaHmFmFpiOeHheLh1A5wPVFKm1fy
-	/orRV8H5W2a1EzvMYpEURSaZoJwE5IXcMvmjQlcAJsgjnIkDhexmOwfpjf2tDT4Vnzn7d4252el
-	m2EBtlVcnSkvO3Y6RO57Xc3WpzNXtQ2DmHDXkty8rMCp8vB8hi9vDRSRHy4w52Yv809H4rd3PWM
-	KK4FSuzET+/gYhd+8JdwQW8I2+n3P+y6Tpwt68OKs0MEN+ncP27EoLyAX0jgRNYyn5rfQD24QjF
-	su+c2A7NHs2BOqnp4GEWC3w8ZZ6Vx18av0Z7rZTRPVRxrLO0iNhCPbn1kBr+vFkW7Zi2jHQD2Tq
-	AobO5VsHZhYlr3Ea536NgA=
-X-Received: by 2002:a05:690c:9986:b0:8b4:c8f1:666f with SMTP id 00721157ae682-8b52047a8a1mr106267807b3.17.1795929395170;
-        Sat, 28 Nov 2026 21:16:35 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm114089737b3.37.2026.11.28.21.16.31
+        d=1e100.net; s=20260707; t=1795929518; x=1796534318;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KN2MjU1LMg74XyaU1M5w7o/8xkfxlZSxU+iWydJWEEU=;
+        b=KCni+Z5ZBrZfJ3SCECL/vEtpqlMohM3lccVJsFtsvTbNd/QvZ8MpK2CVsszDEuyIoa
+         dqqcfDETvi+UGmnRmpI3uzqCIqkZwrkzNKWdhPrcHga3Y5vJDSzpI6UE9hivvqWuT++1
+         QuiFDsjznsATJ7JrJOEU389i4uS/zoIPgzKdEDBvDRfW7d/fXI3lfJG2d9L40LhoWsjK
+         zGKf0zjZcW/dH3C9l+R5OyszDUduqZ+9YzkJ4XawDnWGSDDkLNcdr6+XZBdoZppEqwxD
+         fGzZNAb1tUFmT9mk9TtVAQZzR0htck9G6rQtngXV2dxGuHjblt1xW1LbxWLmkyhulwAh
+         x3cQ==
+X-Forwarded-Encrypted: i=1; AL+hErFT7+oMAnL9QF78AyT3+njmXUmA/faTP/iLnuSHW3cKPecspfwCa7d0NEKH4OJcQB+2zNLIM5azdyCYgkw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/K3aSb3L3EpGFICDGMeuCtGvmEp6E6p1/wyFM3n3QNIeECFtLO
+	fdIiAmlkFogpqvRdq2O5wV+XBCg9uoMLURnzjsmz8sP4tH+rvZQq8iE9
+X-Gm-Gg: AZFdTZc/x+IsSATyGXyCJAlR4ZC+RQM/XyxbVjh+fN0msaBHwvB2+woLgUyIVux3iwo
+	gfcZ2M8T3IgAdYwtQFOisjDyaRVQrzWE+SIE9plozlvETRk4MJhS+3CWonpKOG9dNYcWY/cdD+G
+	TbxiHvuYPxazc+JGphoc3fdkWLawYuZrcGkfMSBWiToaeQZueoB0AdKVDimfVdCbDdUG0S7h16Q
+	8JQVRhX++DElK5pC3DhUsnbOleytCt+72NuNDY6Q2kqqH+RNn/NZWiKGBc3HY0On1Q9ooFrCKqs
+	6xRhAEGjV7FusuEqPjbs5L3KGfwFnjjdFg8cp95ggy2TBh0I4Gk+u1g9Lw2+BU6TYDqTKEskY+w
+	wTs7KvaLE+1+2wlTA1P/h36wLbbZwC2hG+Isf2StVM1HxW29N0wWFDDZ3SYNejcEqc5A4vMQjsU
+	7nm+vYxzIcbEMRYaUzWtbJhaHoFHFXvteLsPEGQ2T8NbH/MRtoCfuJbXlZDq/E7kTOf6ROXUoXL
+	MIQ0Rcl6H/3VWmmgok6QoumDKRO+2CsDIfid2F0KGSFUyciEH+d9cIZDNjc5BlnrmolG/GKfTxZ
+	mm42h0Wd0tHXQDwMgx/OVEhMvFM=
+X-Received: by 2002:a05:6820:808:b0:71b:1653:93cf with SMTP id 006d021491bc7-71b394d5f46mr26504875eaf.51.1795929518508;
+        Sat, 28 Nov 2026 21:18:38 -0800 (PST)
+Received: from localhost.localdomain ([107.192.152.67])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380e5472sm21007101eaf.14.2026.11.28.21.18.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:16:33 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:16:29 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>, Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org,
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>,
-	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org, Niklas Schnelle <schnelle@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev,
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linux-um@lists.infradead.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
-	for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-Message-ID: <awu1LR649K_1PMrJ@chrisdown.name>
+        Sat, 28 Nov 2026 21:18:37 -0800 (PST)
+From: John Ho <jckmail23@gmail.com>
+To: seanjc@google.com,
+	pbonzini@redhat.com,
+	kvm@vger.kernel.org
+Cc: tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	linux-kernel@vger.kernel.org,
+	kernel-janitors@vger.kernel.org,
+	John Ho <jckmail23@gmail.com>
+Subject: [PATCH] KVM: SVM: Replace stale references to svm_ir_list_add in comments
+Date: Sun, 29 Nov 2026 05:13:39 +0000
+Message-ID: <20261129051339.93508-1-jckmail23@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -148,38 +103,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Harry,
+Replace stale references to svm_ir_list_add() with avic_pi_update_irte().
 
-Harry Yoo (Meta) writes:
->While I tried to make sure the sweep is exhaustive, there can be a
->missing conversion. However that is not a correctness problem:
->the objects are just no longer charged to memcgs. Patch 13 adds
->VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
->missing conversion.
+Commit c3d591c91f9c99a35f8cf80d28ea689214a1acf3 ("KVM: SVM: Take and
+hold ir_list_lock across IRTE updates in IOMMU") removed and folded
+svm_ir_list_add() into avic_pi_update_irte(). As such,
+svm_ir_list_add(), referenced by the changed comments, no longer exists
+as a function. Its functionality, including usage of ir_list_lock to
+ensure up-to-date entry information, is mirrored in avic_pi_update_irte().
 
-This series looks good, thank you. But in terms of documentation, I
-think we are a little bit light on where the SLAB_MAY_ACCOUNT
-requirement is written down. Right now it's only written next to
-SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-adding __GFP_ACCOUNT won't see it. Could you also perhaps put it in
-the __GFP_ACCOUNT comment in gfp_types.h and in
-Documentation/core-api/memory-allocation.rst, which both still describe
-__GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-also still says that only KMALLOC_NORMAL objects are skipped, so that
-could be fixed in patch 14 as well.
+Based on kvm-x86/next branch.
 
-I wouldn't block on that, but it would be good to improve this. I've
-looked through these and am happy with them, and have tested where
-possible so you can add:
+Signed-off-by: John Ho <jckmail23@gmail.com>
+---
+ arch/x86/kvm/svm/avic.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Reviewed-by: Chris Down <chris@chrisdown.name>
+diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
+index 1a184d167fb5..acce9ba11d6e 100644
+--- a/arch/x86/kvm/svm/avic.c
++++ b/arch/x86/kvm/svm/avic.c
+@@ -1063,9 +1063,9 @@ static void __avic_vcpu_load(struct kvm_vcpu *vcpu, int cpu,
+ 	/*
+ 	 * Grab the per-vCPU interrupt remapping lock even if the VM doesn't
+ 	 * _currently_ have assigned devices, as that can change.  Holding
+-	 * ir_list_lock ensures that either svm_ir_list_add() will consume
++	 * ir_list_lock ensures that either avic_pi_update_irte() will consume
+ 	 * up-to-date entry information, or that this task will wait until
+-	 * svm_ir_list_add() completes to set the new target pCPU.
++	 * avic_pi_update_irte() completes to set the new target pCPU.
+ 	 */
+ 	raw_spin_lock_irqsave(&svm->ir_list_lock, flags);
+ 
+@@ -1126,8 +1126,8 @@ static void __avic_vcpu_put(struct kvm_vcpu *vcpu, enum avic_vcpu_action action)
+ 	 * Take and hold the per-vCPU interrupt remapping lock while updating
+ 	 * the Physical ID entry even though the lock doesn't protect against
+ 	 * multiple writers (see above).  Holding ir_list_lock ensures that
+-	 * either svm_ir_list_add() will consume up-to-date entry information,
+-	 * or that this task will wait until svm_ir_list_add() completes to
++	 * either avic_pi_update_irte() will consume up-to-date entry information,
++	 * or that this task will wait until avic_pi_update_irte() completes to
+ 	 * mark the vCPU as not running.
+ 	 */
+ 	raw_spin_lock_irqsave(&svm->ir_list_lock, flags);
+-- 
+2.56.1
 
-For patches 1, 13 and 14:
-
-Tested-by: Chris Down <chris@chrisdown.name>
-
-Chris
