@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955031;
-	b=WtDKq6aVqUrvErdwhjyEex1dwc1shoyGrjPHEHb1maDAluP4g4CkNUEy647EISLOlcMJ
-	 Wmuj4z7AZ8/xu3bO6R7qOFIQ+EIpO9jdKcerbXbOHKzJQ0oJtdlhC8giSzgnWGgWnilhz
-	 u7j1ZDwmZ7+aYqoC9MRXWHR4lE+8VItbQWy5Ie3NAqYm/VyPRjIS8J3sZ8hN1u2GMlgsK
-	 hbC3KW7azJaTAnrHOfBmZcqHKLWyvG58GDL21FpCYHRNRK/mA9GDrcXpCclR/tmD4Bt98
-	 u9yNld0aPieKR9C9haR7nRRBpEZ5Wqo0nT341b9cau2aqH0qogdrTw7lhr7xIvUKJNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955031;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=L+Ihd8/tdq4avvOeMIHnCzt/3W1zNc0qMG57SeYwdgU=;
-	b=O8upbbxHPv5KCwdIzr8DV6Gw3LjbQGghQoQtn9ufbXLZ3tmUVDFcG6iMzOEMvrxVjhZn
-	 Ej2LMZWRhOHRmc67C69kWPuVcUBHjM3vZOFtq/Hq1jFMCx0xG4E+eUFcnVMfqjeebuafS
-	 i2bmIR9Bxi+YAe0q+efOsncFMtl0Jk8zRUsFw8tv0d9wXJODLS4GbUldQ6kVvYmgmjJJH
-	 awxli2+shgygwuaZ8+kmgvcEqKg2PTMcycHcv4D1Wk/cflhMVEL37kQbjRpr1ESFSNR3b
-	 hOP8iRLl1PCgB2nosfkz5/MTRu3rSbCUX8STzcCNp3hEA4DcLeZ/1M6UsROC5quZ1Uw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQQpddxT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795955217;
+	b=i+1AyVx0zTdT7T47opFbAEpW9aTHPyRRUHJTOMV3a73nt76vhr6ajjeqfiz6umVkNjai
+	 vsoaC4tVEBueTJKlSstCGvJlcY2EYZbEtq1Fb8bCPVbngexTUJUmxJJ+qU9dekKB+NjlE
+	 1H1+tn4fgnj6P97FwwIpoRP3Q8DEkV+P6kijUXjcy88gq6o5AYM9/4wWqeBcdtA/fQ7eb
+	 y4s8YYahPz5RaDvqVt8T7ybOuqWIiRh/aGES+xCHS4eGfdFbHoTKzRAnrcBTt0KzrtEFb
+	 8RgE0KbLW59JipfGVkT0i5tNjokKcigOOg/bCPAuejdOEXaw+fBeYMpCgTm0W1pl9sA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+	b=qZA9qGljTAcBiiPQZ+NohtbjkZDTHeld2AafE6NTw0GHJsOE9SahFFfu0C02ZDHsmS9x
+	 LTPQw5IAAer8ZHUOsay4/3HPzMgjHFb8cKO3xeC3sFUbY/EkAd3gyQaAXUx73K3oyDNIt
+	 z+eDxpQEkAaucrFoXt2GLGXtxlDzuyuXpzLfiBJOlKNxAMESCMGkaK18PrUyjyUGPd6yh
+	 3C++D1xjNKZvBd7wReW0kHetJoLmLvVjA4TFa8aBhsG7b4e/R4xa6hq0t4VLghzv2j+xr
+	 x9//fFnpSkJKKXqDBEZ36q8l1v0SvACMJcCin7mUqva0glBsSc7mEGNONZVPefkQ1Zw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyms7BK8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EBF3A606A31C;
-	Sun, 29 Nov 2026 12:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC92E606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC92E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQQpddxT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D22341F00898;
-	Sun, 29 Nov 2026 12:23:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955030;
-	bh=L+Ihd8/tdq4avvOeMIHnCzt/3W1zNc0qMG57SeYwdgU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TQQpddxTmahKMQzn8Y1Wh82llWun717x1l+EF1u93ggnS56Zzb/7/P487KLybX3Xi
-	 HQTzqHxLCZs+/orw4/+p8P/Yq9lzoVkuuuyeVVa74vNMSwM5sBx2zbke91A43r0177
-	 RkxhL/iwp3w95xa0GYjnBEIc3xTWLk8RAe9ZO8LKaVGQRk6sQHBnY4Ng4jPhof43qs
-	 OmpjMdxb7qXYCJUDdSPE0tkqHMsd8YqmeXHe6hP4zV0leSMSrZVI+XyTTqGRdDl/Us
-	 yVSh7GzmPzTMww/j2hnBCl65mT5SncFKIAucHzhnVtbB4nTgm+McY3CeCv7+9447JT
-	 f1y7C2yQcWVNw==
-Date: Sun, 29 Nov 2026 14:23:46 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Matthew Garrett <mjg59@srcf.ucam.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <awwZUkqkzxLZ-LZy@kernel.org>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyms7BK8
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71b0d330acfso6989899eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:26:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795955216; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ao3VufbOSBZtTi05Glxy60+mswXl+ym2zDRjbiODLRr97P6K+dxlTyR9yvCRN/FZWa
+         WzbDxoER0xUcFQefQacYukVjY0XfXJmEPKJbE89PIZH7m3e/bVSsp/+puyubm3vOkzmb
+         1RgsbRwPUiJrE+f32Eorxtrc0OzGFOy72kBO2BFldqYC/YNDAx/TJyd3+xWL5PWRQklR
+         Oi3/wA3TRTY6L/gxBfxH0h4oJgJ65xuJiXNfz7NwouJAjJJOG8YaEicQ9CNaKD6vDORx
+         pYGJwExyVMuDWGIaXrtd+PjzxmYYTFjeRWAJ+cPxi2LyNZW4agQyUb87XWVSTFUG4LIl
+         qmsw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+        fh=gCq99vzWhDb+p0YdfvehRRLhUQ9xNH6ncvpEDzxjeAQ=;
+        b=YfPMkb52mECXF/e/Psr6FJwJTmmy2H2PDqz1RicGT8uxczKwbls4t/Ci/ipkcVDrlX
+         eUxVPnvyXZkHWaDPIPeHcjLjfXzklXnDnCIC6nnHgYd5QVmJ6TwQxZxAhAJhd2jwcrHl
+         +CmSLP/uLW3HrXBNW5Ka4ytv3jTKGRSqncbE++nxxlQpH6AV7MLjrPxZJwop94Rsep25
+         fzwHZsWupgYwMq62/zFIC3OZ2/xa9LGoPB36lNJkBUvgE57HLUrM5oxTHMYFQx6z6WT5
+         EZDFWBCLAwtB9/oFKnDZMhwtRXqxQlWPwa39E5AaiQvU0DAk/g+yTODiKYsnmhduaQSZ
+         67aQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795955216; x=1796560016; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+        b=lyms7BK8/1PgUDIBDBWiREvH7eh7YlmTjfq23ddTFNsJVLkiTWt9Xu7TCAuLHfs445
+         0ishITB9SVL3rW7TgpHNOOCQAC8bJv+iF/sFjCDaVk0YKLHT2K+6vykmQO9LIvSkoHh/
+         8N3Q8p/YfWr2mbrADUtN/6lbPBhZGK+fMG9N4OEhcAJnsaVqUDxiRfZMRvKdXmvIibrT
+         2BHsENwXP52TTLY49JRBVuyHLD41g74vxMmV/27kdexXxH6/M6Zid5juyfEipWxwdLZ2
+         TWFMjCaS/fTuHALKlmy3Sox7DMbmrUJMEuwrmhd8dDesuLc2koYS2DiMgtjhV/BYq4dq
+         6Kvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795955216; x=1796560016;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=i50v+stC71udLglXFZSkQavJjLYCMb/XXe8xvzFpvbg=;
+        b=a5KZL8DE1ziyVPIa7a4uXkCeAZ1n9R7u3v1jzFPM6DwhU/u3wGlvkoDuXRjl1tgovx
+         CKHAuLm+iw+bCMWJr8062h2hQ92uI/EnJmcnqGKuq/LcTYI3Wzkm2uDIZqDrR+HSfgxM
+         L3FwpkFUWg620JirKaEyc1BvY/r07E7UtZ19UpcaW8ULpfKDcb/H76QMWG8J8ojFHTZH
+         BHi8GtRUXDZ2feHbf6WNUZ3g8L3dvHO6/TI84wO8u51JCtm7YiguJqFTxZOeP68+wHBG
+         TUtFJ50khitP69dqqmffSs7UqsKPpwKxcDCo/r1xST5Zj8tMvcUS7QqEzdb/Rbp79Nse
+         ppjw==
+X-Forwarded-Encrypted: i=1; AL+hErGTzTuF76TRksNL5s2ys/UFfwD1BMDxYUBuQQOEORgyDraQ0spk+IDY5E81MN3ii/EP/TcFCTZS0QNoXrg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/OTY1N32IT/YPs/WlcblNCqyvn8lsI9wRZRzs16Uvs/lLpxHrO
+	aT4RXHhClV9ETkePz+InJJxjGHhDOpY6g3fRoMttmSv9pQjd4SZBUjRO0sCWO/MRDN9P2dIcm2Y
+	hznbf8x5NCzMrJbWRHxqfnkKznu2ZvdM=
+X-Gm-Gg: AZFdTZdh2hCoz7KSqW7Y/238hDPLs7uvXdrvVBYneRGxMoYG0hNXOZNioMivq703NPU
+	eb0VypQki+jAEevknZ0aJE1Kqb9sytO6xsjm2Dpe1nTmQjxh8QvSGdGrQMkVToSkV0a3yWS5aib
+	fw+3LSFrDmhLnL/6g1WssMmHSLEeaWiNSSSdF1jhQuaULmN7WBSpOPc4gINSMR72HdoljTl3P1a
+	LUGGvrWhjwipx5HOuOQP2+y1SNfKF6g+IoXiEcey8l0NmWLya447vX+PtWHW1Ng+hJi/CBAhHrm
+	9Aa4AH9PHoZaTFDxoFb3bnyALyUsxKBC1AcJjbyhwzOCJyvQWTlWBu8RHkOvY3v9+QfIngc31IX
+	R/FG+ZQU3Yha7WnmxY9iN93XPZLGRcE4lKPlPVkPysZbVrolNH4pifoE7a4KizbX7GaY=
+X-Received: by 2002:a05:6820:a001:b0:71a:f98b:3be7 with SMTP id
+ 006d021491bc7-71b3956f157mr18784198eaf.26.1795955215734; Sun, 29 Nov 2026
+ 04:26:55 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 07:26:55 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,220 +103,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
+From: YoungJoon Lee <getfeus@gmail.com>
+Date: Sun, 29 Nov 2026 07:26:55 -0500
+X-Gm-Features: Aa3M54qDkdOYnr1VMd4ydQF6aeALG9XnxJPgTDAHKtQ3-htJEUlrmRBRBteg5sU
+Message-ID: <CA+m4KrBkbTK9CrQXQ5Oci0LoSJ+LisLhnRh8qj5dh=zDkOUSLw@mail.gmail.com>
+Subject: [PATCH v3] cpuidle: psci: Skip Gaokun3 cluster power-down in s2idle
+To: ulfh@kernel.org
+Cc: rafael@kernel.org, daniel.lezcano@linaro.org, christian.loehle@arm.com, 
+	krzk@kernel.org, linux-pm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> key_type_trusted. In addition, extend TPMKey support to derive a
-> transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> hierarchy handles (such as TPM2_RH_OWNER).
-> 
-> This allows provisioning an asymmetric key whose private portion stays
-> sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> memory, while letting privileged setup load the blob into a keyring and
-> grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> can have its X.509 certificate enrolled into MokList while its private
-> key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> network daemons such as iwd can similarly authenticate with TPM-bound
-> client keys.
-> 
-> Earlier iterations ([2], [3]) added a separate subtype under
-> key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
-> CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
-> key_type_trusted, reusing trusted-key backend selection, authorization
-> options, and TPM2 HMAC bus sessions without enabling software asymmetric
-> private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
-> tpm2-sessions and tpm-buf cleanups from [4] are folded in.
-> 
-> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
-> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
-> 
-> CHANGES
-> =======
-> 
-> v6:
-> - docs: Move asymmetric trusted-key documentation into modular
->   kernel-doc sections and struct/callback comments in
->   include/keys/trusted-type.h, include/keys/trusted_tpm.h,
->   trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
->   provisioning and signing example, and include them from
->   Documentation/security/keys/trusted-encrypted.rst.
-> - Describe motivation and add base-commit metadata.
-> 
-> v5:
-> - tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
->   patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
->   Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
->   and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
->   tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
-> - trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
->   into a framework patch ("KEYS: trusted: Add asymmetric key
->   operations", adding optional asym_* callbacks on struct
->   trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
->   patch.
-> - trusted: Move "KEYS: trusted: Validate public_len before reading key
->   attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
-> 
-> v4:
-> - KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
->   subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
->   asymmetric keys, and switch TURRIS_SIGNING_KEY,
->   TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
->   CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
-> - trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
->   CONFIG_KEYCTL_PKEY.
-> - trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
->   separate patches for public_len bounds checking, the private backend
->   pointer in trusted_key_payload, and TPM2 blob loading.
-> 
-> v3:
-> - KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
->   and make it an off-by-default prompt instead of selecting it from
->   CONFIG_ASYMMETRIC_KEY_TYPE.
-> - trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
->   CONFIG_KEYCTL_PKEY instead of selecting it.
-> - trusted: Use unsigned int instead of u16 for data_len and min_len in
->   tpm2_unseal_cmd().
-> - asn1: The reason for not supporting implicit tags was that it follows
->   what other functions do in asn1_encoder.c, and is that way coherent.
-> 
-> v2:
-> - lib/asn1_encoder: Remove unreachable !bytes_len branch in
->   asn1_encode_integer_bytes().
-> - tpm: Bounds-check ECC coordinates, defer state updates until after
->   validation, and verify subsequent TPM2_RH_NULL primaries against
->   chip->null_key_name in tpm2_parse_create_primary().
-> - trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
->   tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
-> - trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
->   and tpm2_asym_parse_signature().
-> 
-> VERSIONS
-> ========
-> 
-> v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
-> v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
-> v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
-> v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
-> v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
-> 
-> Cc: dm-devel@lists.linux.dev
-> Cc: keyrings@vger.kernel.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-integrity@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-security-module@vger.kernel.org
-> Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
-> Cc: Alasdair Kergon <agk@redhat.com>
-> Cc: Andrew Morton <akpm@linux-foundation.org>
-> Cc: Benjamin Marzinski <bmarzins@redhat.com>
-> Cc: David Gstir <david@sigma-star.at>
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: David Laight <david.laight.linux@gmail.com>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: David Woodhouse <dwmw2@infradead.org>
-> Cc: Eric Biggers <ebiggers@kernel.org>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Ignat Korchagin <ignat@linux.win>
-> Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: James Prestwood <prestwoj@gmail.com>
-> Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Jonathan Corbet <corbet@lwn.net>
-> Cc: Jonathan McDowell <noodles@meta.com>
-> Cc: Lukas Wunner <lukas@wunner.de>
-> Cc: Marek Behún <kabel@kernel.org>
-> Cc: Mike Snitzer <snitzer@kernel.org>
-> Cc: Mikulas Patocka <mpatocka@redhat.com>
-> Cc: Mimi Zohar <zohar@linux.ibm.com>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Peter Huewe <peterhuewe@gmx.de>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: Sumit Garg <sumit.garg@kernel.org>
-> 
-> Jarkko Sakkinen (18):
->   KEYS: trusted: Validate public_len before reading key attributes
->   KEYS: Factor out KEYCTL_PKEY
->   tpm2-sessions: Drop TPM2_NAME_SIZE
->   KEYS: trusted: Open code tpm2_buf_append_auth()
->   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
->   tpm2-sessions: Re-orchestrate tpm2_read_public() use
->   tpm-buf: Make tpm_buf_read*() fallible
->   KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
->   lib/asn1_encoder: Add asn1_encode_integer_bytes()
->   tpm: Export tpm2_create_primary()
->   tpm: Add persistent hierarchies to tpm2_create_primary()
->   KEYS: trusted: Extend TPMKey support
->   KEYS: trusted: Reject zero-length keys in symmetric consumers
->   KEYS: trusted: Add private backend data to trusted_key_payload
->   KEYS: trusted: Factor out TPM2 blob loading
->   KEYS: trusted: Add asymmetric key operations
->   KEYS: trusted: Add asymmetric key support for TPM2
->   docs: trusted-encrypted: Document asymmetric trusted keys
-> 
->  .../security/keys/trusted-encrypted.rst       |   77 +-
->  crypto/af_alg.c                               |    2 +
->  crypto/asymmetric_keys/Kconfig                |   11 +
->  crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
->  crypto/asymmetric_keys/asymmetric_type.c      |    4 +
->  drivers/char/tpm/Kconfig                      |    2 +-
->  drivers/char/tpm/tpm-buf.c                    |   56 +-
->  drivers/char/tpm/tpm-sysfs.c                  |    2 +-
->  drivers/char/tpm/tpm2-cmd.c                   |    9 +-
->  drivers/char/tpm/tpm2-sessions.c              |  523 +++---
->  drivers/firmware/Kconfig                      |    1 -
->  drivers/md/dm-crypt.c                         |    2 +-
->  drivers/platform/cznic/Kconfig                |    3 +-
->  include/keys/trusted-type.h                   |   67 +-
->  include/keys/trusted_tpm.h                    |   45 +-
->  include/linux/asn1_encoder.h                  |    3 +
->  include/linux/tpm.h                           |   20 +-
->  include/linux/tpm_buf.h                       |    6 +-
->  include/linux/tpm_command.h                   |   13 +
->  lib/asn1_encoder.c                            |   56 +
->  security/keys/Kconfig                         |    3 +
->  security/keys/Makefile                        |    2 +-
->  .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
->  security/keys/internal.h                      |    2 +-
->  security/keys/keyctl.c                        |    2 +-
->  security/keys/trusted-keys/Kconfig            |   15 +
->  security/keys/trusted-keys/tpm2key.asn1       |   19 +
->  security/keys/trusted-keys/trusted_core.c     |  141 +-
->  security/keys/trusted-keys/trusted_tpm1.c     |   24 +
->  security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
->  30 files changed, 2159 insertions(+), 425 deletions(-)
-> 
-> 
-> base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
-> prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
-> prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
-> prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
-> prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
-> prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
-> --
-> 2.47.3
-> 
-> 
+On a Huawei MateBook E Go (Gaokun3, GK-W7X, firmware 2.18), s2idle
+does not resume successfully when the SC8280XP cluster idle state
+with PSCI suspend parameter 0x4100c344 is used.
 
-Cc: Matthew Garrett <mjg59@srcf.ucam.org>
+Match the board compatible and the parsed PSCI idle state parameter.
+Let the default system governor select a state first, then reject
+power-down if it selects the affected state during s2idle. Keep the
+DT state and runtime governor so runtime idle and the RPMh
+next-wakeup lookup retain their configuration.
 
-This has some intersection to lockdown-hibernate mostly doing likely
-useful initial shoehorning in terms of exporting functions and stuff.
+On the same GK-W7X, a power-button test without an RTC alarm
+resumed in the same boot after about 122 seconds. The cluster idle
+counter advanced from 130 to 1014 across the observation window,
+while its s2idle count stayed at zero. This test kernel also
+contained the separate RPMh KTIME_MAX guard.
 
-Br, Jarkko
+Link: https://lore.kernel.org/r/CA+m4KrB1p2u_y92phm-xpn3up=kebi1OmiVc3X4CCdFzHT9-5Q@mail.gmail.com
+Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
+---
+Changes in v3:
+- Replace the DT node-name check with the parsed PSCI suspend parameter.
+- Check the selected state after the default governor runs.
+
+--- a/drivers/cpuidle/cpuidle-psci-domain.c
++++ b/drivers/cpuidle/cpuidle-psci-domain.c
+@@ -18,6 +18,7 @@
+ #include <linux/psci.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
++#include <linux/suspend.h>
+
+ #include "cpuidle-psci.h"
+ #include "dt_idle_genpd.h"
+@@ -44,6 +45,40 @@
+ 	return 0;
+ }
+
++#define GAOKUN3_CLUSTER_SUSPEND_PARAM	0x4100c344
++
++static bool gaokun3_cluster_idle_state(const struct genpd_power_state *state)
++{
++	const u32 *param = state->data;
++
++	return param && *param == GAOKUN3_CLUSTER_SUSPEND_PARAM;
++}
++
++static bool gaokun3_has_cluster_idle_state(const struct generic_pm_domain *pd)
++{
++	unsigned int i;
++
++	for (i = 0; i < pd->state_count; i++)
++		if (gaokun3_cluster_idle_state(&pd->states[i]))
++			return true;
++
++	return false;
++}
++
++static bool gaokun3_cluster_system_power_down_ok(struct dev_pm_domain *pd)
++{
++	struct generic_pm_domain *genpd = pd_to_genpd(pd);
++
++	if (!pm_domain_cpu_gov.system_power_down_ok(pd))
++		return false;
++
++	/* The firmware fails to resume from this state during s2idle. */
++	return pm_suspend_target_state != PM_SUSPEND_TO_IDLE ||
++	       !gaokun3_cluster_idle_state(&genpd->states[genpd->state_idx]);
++}
++
++static struct dev_power_governor gaokun3_cluster_gov;
++
+ static int psci_pd_init(struct device_node *np, bool use_osi)
+ {
+ 	struct generic_pm_domain *pd;
+@@ -76,6 +111,13 @@
+
+ 	/* Use governor for CPU PM domains if it has some states to manage. */
+ 	pd_gov = pd->states ? &pm_domain_cpu_gov : NULL;
++	if (pd_gov && use_osi && of_machine_is_compatible("huawei,gaokun3") &&
++	    gaokun3_has_cluster_idle_state(pd)) {
++		gaokun3_cluster_gov = pm_domain_cpu_gov;
++		gaokun3_cluster_gov.system_power_down_ok =
++			gaokun3_cluster_system_power_down_ok;
++		pd_gov = &gaokun3_cluster_gov;
++	}
+
+ 	ret = pm_genpd_init(pd, pd_gov, use_osi);
+ 	if (ret)
