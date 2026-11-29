@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795964973;
-	b=ePl2YQV4Ofy94vp207CS9gaPKoylYTuC+2h6f3LrDCHlhVrwT4WH0Cm/WTgR4QNJwE6v
-	 UBQVhXaDK4s4vARElMpGUffQ+k7qw1Q8mfCqOJYtTk9NdwG+4fQcQaHsTGx8EercSoZb1
-	 5zoHkS4JMr+Ipg7+4ciwC+GPSJPwu5c0KUXmBtbHMR3UofcPZ0lIj1KsRAbh2K8m2cH1i
-	 0V5gnNtGVPkZgaXVIkel0/VykAOi3Z3C/aM/IsLkhmIBt64UQGlFeAp5t9GJ+yge2Z2Po
-	 pTWMwFfnmRb4WDDSmgwvz+Odt769mdGWGfdHLzaT8o12v//dfmkOlvO75AvwVX1EQew==
+	t=1795965005;
+	b=sIidSB9YhGnLeLswV5OsLvKH3ukNrsPBY6vu1IpTYk1+EmSKNEaP9wN/WrJJ10pn6DY5
+	 cORs1iQyNtfOLWx1Kpk+7KCZTDRBwfKFok80/+ZzzAiMSKpHhyu609TvOER5eSPQioMU1
+	 1rGysILQK8yLkwD513DbMeoY3haGaazuj71U8Xi8OZq7lvGXr0JllkZKGT/b41g9dOXGw
+	 kJiTMm7hrAhgtdlIGEwZQGH82JZ/S1lMvfh0hKIHX0dBd6KbIZesfcvUkp5agkSKHRMTd
+	 BIyXgTCtU2WhRURr6UqPpnSNXYQ9OLiyhZ7VpNwWTZ760wRY/+MXCCYjj4w7p9zGROw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964973;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-type:
-	 Content-Transfer-Encoding;
-	bh=WhTgDvSOWr3Bp4xIs0jtK+SShYYOetn3DS86Bbz9ksY=;
-	b=AooWcKHwl8Jo0Z69uI1Zz9d01EvjNl36W5KTvscEd36Vja6TMuzwyovsqukDJttViTsR
-	 cPb1vgVCkMNJnGFXBzeYUAdAg03QNx4YGw45LlT8nCAqR7OGw+VMKWzcsrNPNPefQ/w4Q
-	 vgZIg7fwyELrV0/8nrDnZxmMkUOGTWp2yXF2ioSAUyj63IGjEYQTRD1cPHsM4YnRyYZm5
-	 Hzci7YaYguDirCiWJjfXiCCpWuPOqykZgpDkfOjQscCFVrzIMc1l9vokyXCkIXGZUJ2ur
-	 3yW7J2btA1G4OBQx8lM4iObmMDhDH7phJHpndoQOUGS6ZC4m5antn025Un+ky3c1GRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965005;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=xj8hGaB+w5/HuYX2sEqctoaS1b6nV3KG3jd4EMvMqPU=;
+	b=lC3KjnxFtTk5f0mxrL7MTJAIhwUPMum+3GG8xIg/VuvoYQYFnu7WVjoDraVXPDyJQruX
+	 9A9XgVwxHmXPcV2uDl4efilVEEgT0JMM9DWbmJ8R0/FEKKwUfsrtQIlGWl8ydzwWKopBQ
+	 ZVymnJ+wS8G2aQzCfb3jVKV6qvpa8aIKMqm6XYgChBMk3WvzfDFAOXpVNFK+Vs6u/7sL1
+	 JXUu2NbxT5QL/AwEZQio3h1Rva6mobWq0bU/koyYxFJ6tqtEVSDLgicgv0nQyvg/jtXOP
+	 9wxu7MGUgNdGFS5Wog5wnsVNlek9sQIrDn7WEg6g7+xXCia9ZEBZ+ii2u11h1Ld1qgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DCST2LWV;
-	arc=none smtp.remote-ip=95.215.58.142
-Received: from mta1.migadu.com (out-142.mta1.migadu.com [95.215.58.142])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQSA+1lI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2AF606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E2AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5CA606A323;
+	Sun, 29 Nov 2026 15:10:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DCST2LWV
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=AeroXwOiSnewwUBRqFMq6gBg0t/vzgxukveCT3NZEks=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795964970; v=1; x=1796569770;
- b=DCST2LWVgv/MZfsu4rRu2z2CjksXQdU8lnnX7G2R9GEyAtm9GDrRwxSYKpURL5hTZNe8zO9O
- REzEQlemhLyfow1IfN81gqFoNog+9h/prc2IXMh/jRD+NW7GL9YIWh6FLhEKuu1hFOhkAI6uVLU
- OHc6JCHksHDJQ/Q6uPIOvlGo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id cd83ed35f59582bf;
-	Sun, 29 Nov 2026 15:09:30 +0000
-X-Mizu-Trace-ID: cd83ed35f59582bf
-X-Migadu-Flow: FLOW_OUT
-From: Baoquan He <baoquan.he@linux.dev>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org,
-	david@kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	urezki@gmail.com,
-	hannes@cmpxchg.org,
-	corbet@lwn.net,
-	nphamcs@gmail.com,
-	baohua@kernel.org,
-	youngjun.park@lge.com,
-	shikemeng@huaweicloud.com,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	kunwu.chan@gmail.com,
-	klarasmodin@gmail.com,
-	linux-kernel@vger.kernel.org,
-	baoquan.he@linux.dev,
-	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v7 14/14] mm, swap: skip the overcommit probe when removing xswap
-Date: Sun, 29 Nov 2026 23:07:55 +0800
-Message-ID: <20261129150755.191662-15-baoquan.he@linux.dev>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129150755.191662-1-baoquan.he@linux.dev>
-References: <20261129150755.191662-1-baoquan.he@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQSA+1lI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7F31F000C1;
+	Sun, 29 Nov 2026 15:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795965005;
+	bh=xj8hGaB+w5/HuYX2sEqctoaS1b6nV3KG3jd4EMvMqPU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=RQSA+1lINyZ0wZ0eHkBvfd8PC4OzHdl7y3ys47wTfGq7pc1u32Qcj80J90tT+0QA7
+	 SO7cEV5OawU7i4cmjOYfVG9YJ6rvLpPJseNFZvHb3WcY6VVfTmV8H++MEdBiVb+iDj
+	 SKRedXDCT+m8MWPPWRUiv3BW+rKuYMija1Z3Y28oDyRdR89wlRSYZEBU52amr0InN7
+	 k8Kdj/702O1sApOsYEO3NdcUKRAKa+M+3qr0FRSWAlAA4ZXi5ZD8fbx957m0n80Ujm
+	 ItCsAFuOddR88nNz6BbwRd4ws9QQ7PNZj9H72f0CtK2/eancpPIWxr+gI++qVXHFgV
+	 rO0ezyfAp0Oug==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34839392B1FB;
+	Sun, 29 Nov 2026 15:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,51 +53,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-type: text/plain
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net/x25: inherit the listening socket's security
+ label
+ on accept
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179596500400.2331421.4556531715783053824.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 15:10:04 +0000
+References: <20261123-x25-v1-1-4432d3892f8b@gmail.com>
+In-Reply-To: <20261123-x25-v1-1-4432d3892f8b@gmail.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: davem@davemloft.net, kuba@kernel.org, ms@dev.tdt.de, edumazet@kernel.org,
+ pabeni@redhat.com, netdev@vger.kernel.org, linux-x25@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ paul@paul-moore.com
 
-From: Baoquan He <hebaoquan@kylinos.cn>
+Hello:
 
-swap_info_remove() probes whether Committed_AS still fits under the
-commit limit left after the device's pages are subtracted. An xswap
-device's pages are its address space, not backing storage, but they
-raised the commit limit at creation. A workload can commit into that
-headroom, after which the probe refuses to destroy the device.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Skip the probe for xswap until the overcommit accounting for it is
-settled. Real swap devices keep the existing protection.
+On Mon, 23 Nov 2026 00:31:20 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> x25_make_new() creates the socket that accept() returns by copying
+> fields from the listening socket, but it never clones the listening
+> socket's LSM security state -- there is no security_sk_clone(osk, sk).
+> The accepted socket therefore keeps the security state that was newly
+> allocated for it in x25_alloc_socket(), instead of inheriting the
+> listening socket's security state.
+> 
+> [...]
 
-Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
----
- mm/swapfile.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Here is the summary with links:
+  - [net] net/x25: inherit the listening socket's security label on accept
+    https://git.kernel.org/netdev/net/c/c972b41fe1a5
 
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 3a84dbd7a54c..c650db1e1159 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -3667,10 +3667,17 @@ SYSCALL_DEFINE1(swapoff, const char __user *, specialfile)
-  */
- static int swap_info_remove(struct swap_info_struct *p)
- {
--	if (!security_vm_enough_memory_mm(current->mm, p->pages))
--		vm_unacct_memory(p->pages);
--	else
--		return -ENOMEM;
-+	/*
-+	 * The device's pages are its address space, not backing storage.
-+	 * The commit limit it added may have been committed against, so
-+	 * skip the probe until the limit stops counting that space.
-+	 */
-+	if (!(p->flags & SWP_XSWAP)) {
-+		if (!security_vm_enough_memory_mm(current->mm, p->pages))
-+			vm_unacct_memory(p->pages);
-+		else
-+			return -ENOMEM;
-+	}
- 
- 	spin_lock(&p->lock);
- 	del_from_avail_list(p, true);
+You are awesome, thank you!
 -- 
-2.54.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
