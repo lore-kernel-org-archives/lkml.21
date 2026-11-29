@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795951270;
-	b=1yZGX5udyBVQ4UPJ81IYEx0KB27YFqyHWFSNfQc6xaiVakZwGbotHXNQzG0PlAkhxiu9
-	 LA6fTFwNIpoGDFBhkj6Y8FB3Wh0sGmqblxeG5cyB4G+SSgu7YISkRYWwnJzYEqpprgVux
-	 g0vjSki6Tjs/9D9XLqKC44z2BCH9go1McD5HObpyWnzn43gmetrR8fvlYFOcEyS5j+iqS
-	 wgB6enqNRMSaiyQyKaekWSZ/QSxsmAbFfBiBU1jt3L+b9GLF1JRV427ZRlquxoCTk80Ee
-	 HMWu05hwBAtdBpF+FWDH6eOmfXPKVNY1sg2MQfF3CrJBWtRBolAQ1FO9EHv+OlUwnOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795951270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-	b=40rhRqNBTLmWvLgG5thP8Ufgptp286FlnGbYpB8aYX1AR1GsrZhO7VbsNG+IpxBYMUFg
-	 /hs3QYpPXqzDi+VGPjUL6cKJCfCLKAJk5wCxJmLLUANWguRqBIPXRepwUyLYL+82E2QB9
-	 IWTF91fve3BAibpdGKFu1nQ1VG1Xve5Js7G4UV+9j8+PwfXZZ6O1KgxE014u8aUUEhw/3
-	 lbRyDN7kyWJHox/v+PgI7bRbMQbZtXFh1jtp4/ZqMfTgUSTtqaPSgZyCSZaYwFfCNsNg/
-	 AcTXKHSHa26VfP7DHdX/KRRJ78mGrSsrvFiNjkJUofnRzwK+5uLkKIGZLOecaVvmzFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeFQwAjD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.122
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795951302;
+	b=rrfGOoSl3vkg85xcWPT58rC5vFNzAd8dMp1VhtN84+io/zo7j4qf28xSq0aYJGJ94+7+
+	 WkSsPydTy5AK2RyMbQ0FeyaDBDNk1WnwBJ/D8+Xso045Hn4PoFPF43qrCa26hvFmyCarw
+	 y6sdFQ9lKPxNsekR3YLcLqvzLeD8fzIYHp8+AhPgldt3PeJTj5+530QOpx+wm9ZHY13cs
+	 QIfHovzSCiiilxffFXXWXHMaQ/gcxdaTU028ZImLlIfx3O6LN2UdE0wwG2eFh6505HScX
+	 QAieqoC9WioBjsi0iChvHhPJk915y1PpdTmFoesqb0mP+X4d6YUPUcOno5wdtHozD3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951302;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=h5K/6csH315LqSUy54liNmn0iqD2so/Hh3xHtKe7Ki0=;
+	b=16bY4fKBwX5Levs6OZy+ASpJPhv8lPgCzY5MfVPLzgGQWh0oJFa5jKql0zcTvMb3SEk0
+	 gn8xis2IfWCwnMn319kqFSNZgCefc3w0HMiZIxDhyhV+jJtxcqOP3CYnlBW/af9QoV+d2
+	 u7D3ujc3j5bNiojYDQC3w6qEcXCEGyyVxIpXwlWuOfC9oonNTDhEl78ANZvWYrk7opqXM
+	 vMdFxjUISSoxGd9cDwY1eTmcnTyXvCPWLPUAgtqo/3B3G1SJqRoHB7AvhFwk1uTpo4NYM
+	 xr7mYQt4bWytZwTxVnIK6+ZrXwbEBjnAZbOd5jgBFcKxc1B2+XFhBZqZCkdjdBmZlfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Bt193bgA;
+	arc=none smtp.remote-ip=95.215.58.122
+Received: from mta1.migadu.com (out-122.mta1.migadu.com [95.215.58.122])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA28606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA28606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CC5606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:21:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CC5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeFQwAjD
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c51d016c75dso364415966b.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:21:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795951268; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UsVrybWspptzq13XGOMMNLH7CtzMcoSfOLsRe6W3fMFrFTbDYkEZCgt1D4BQfI6ciK
-         z1cbtn/Kggci2sGBwBH+Lbmw/TvPQCr3F3HzOzmyeJVvdsTxMbyMwHhzgS9Isu8i9kv4
-         9onHsn16o4iHLHFk/TV+60+Y3CkZVmcYfwoxbLn3JnZvn6nkeJz1IujhYM5h4JuiDUM8
-         ALxs8fVsnJSwX5ZjSEQ4ZeeMdGwECnFR7iDsq9FhGUjogk9Qh5XUtiiCCpHQQUahzowA
-         P/0rq+ZQZJBa8TCcn+NU8xNKvXrFhg2oBnZxxfyW9yWYxgV0bfk9oIqpoJIFH9TFOWJ2
-         WSrA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-        fh=Lh0gEDka+BQYrUtzBqtFalD0YpYYDCL1MICzQTMEco8=;
-        b=B6/e0k1XfO9pAuh3eON2EqXecbFNqWGcJLLBdizIvhVWl07Pb1/O1xCLrv4CRw8rSZ
-         LZEFwHfZMo8AxIY1uwkR1ykGM0ewtoNV4AKVffsuGF7BczODQtZxMzq2e6YCgG+E5/6Y
-         7OsjTQfkd1TovZx4NfQFvrvC4glVZEKWzSsUPeEKf6wuM+qw1bxGm6YNRxfeCUS50e9Y
-         gz2wzqcwzG2xjTpr1uwqXTQftHKNNRsa0PQUfbGBQbnT7b48wuXl1uVKjj2UQ2z/w3cd
-         11gS1hJlkioNMSON7u1i0fide7nPQIBzzij/yR1D8XzhFJxcbiXAuQB/qN/Sc0bkOMMr
-         RDhA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795951268; x=1796556068; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-        b=CeFQwAjDS3ENJ/aSNhmmVtCXfSLnGCiUyhlx4dhWpT+k3VK3iPuZ3vRrJYbwuJvjbK
-         Q82qIKDWmSQRTz8ck+SzLDlxDJj0dz9iEpUgTrCliDjTgpyAVX9yCcccZgNPtIFlsMc/
-         fjbI4XYshwNYiPmLUJxe2dCeUtOzuOLSuJXijnzLEJQdzfzlGI5Lck+K8W6n4HK9nZkU
-         JwfQKwCjOvdW9yHtWIrp1y81sgPNlsZVfh1B/KF2EQLiqN+9lU++8Z+5FpknPeZCl/We
-         7T+j/mS/4Eaov1IykNYwKYjd7htVT2JsJok5iGay4f1jo9Y6ATJnkKC3yPYNRwyzAMZo
-         7htw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795951268; x=1796556068;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-        b=bkOI14vbZEpnkUo+zaAd6WBrL7Mx4PeFglOGkMzaTyfixS91eDoMiHxvsT/Fgnnxuy
-         erV3Qj5MBqhYlxMb/cXMHEpg7SZlpC6+1mv60yWN5t+PUsKTXc36woNafMK7jeBVlV4s
-         Mrt2F22N+EdcamRgwCVewKqNHtybHvixzjnCs0USIE7UkZNufeQaPJ6oe/1kkN+03u6v
-         ZVSK0ox3OdpI84RdnUgkwUC8BumYnh6lg3kCFquhpWSWhTB+4xaIS1KjnTphVtsYnyI+
-         zwpGLxZIvcpgTr1Si0MnzUyTmBAD4l8TGSN65UzmyobQBFIOWfMjKjE8ly2wzkZ2yP1b
-         HoNA==
-X-Forwarded-Encrypted: i=1; AL+hErHTCvtTxJfIIad5w4keCJYf2B/SSXGcDo6fs3d7sp3dYqIqQn+5C+aa67jfOlKrx4HuQRxZnlMb5/glwCo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yUjONYMifZg6bNl00EHPAnFM2yp4TS+6/Hb7Jj8ibXGGzcRLa
-	riUlZe37fGnUxk6qS7ys3o09JGpnJCzaef1hxrUkXHJtiOGcadtYTMeXoyLz/sSnRMP56rgGA/9
-	+NsYQRkXwTftkKdFNywHZTPoIjep55nM=
-X-Gm-Gg: AZFdTZdFlh/qMVY3JZqDNcdsmuAyMVZeFAchWRdzGfX5utWZpeh37BQ31UMAk0aOUxK
-	kSTZDkuYhqJzhg1ih3ZkMDuSjdtO8mCSZny6nJdHQCU8zfxVlA5j9gadnKPumiuow98TTSOOLev
-	TeP3IGIzfhzZ9l0bGxGjpFN3yXg33HNGCqC76wYK5+kjoJbBsDU9/eFRddYKM6OJUJ/yzE+bn1H
-	E2j4gAqvVBTQrvy+S8XWUgagHfu18QYgHIsi7QOxDW3nibpA6KAJMl/A7NDnF0XcyiO13ZxQvEg
-	0JI4VYrj5Lgt2BiOS+V93eO+E1U0BuVWGh0LnHsJSPuL4J8X0vp+l3wer6ORqX3wVYh9DsEqjMu
-	tuOZbbXEOFXh5WcTJeeSYkuRIYsVkSChZn/uOTnh21eh71+sRSHZyiS896V8paLM89+qOftY=
-X-Received: by 2002:a17:907:7b92:b0:c51:df9b:8836 with SMTP id
- a640c23a62f3a-c51df9b8986mr536105166b.8.1795951268110; Sun, 29 Nov 2026
- 03:21:08 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Bt193bgA
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=g/rdbyVSB56YeleAsLhH5mIC+e727HI2LsvpGNa8f/k=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795951298; v=1; x=1796556098;
+ b=Bt193bgANS85DshGnOFXu6oURM8vxAiDT4R2UnY0rDPa6ZXh8DL++ODeYCRokwZf/DOOPNI1
+ yJImZUPFBlz0Of9KwiXbatNspawoUY2+VNvBUjBm2w42wWC8xspvBGNL9/WmQv7aYSIrPwu+tpq
+ Kwc4wGZ8hGypbCZEjH2MIBpA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 056b15d9f90b999e;
+	Sun, 29 Nov 2026 11:21:38 +0000
+X-Mizu-Trace-ID: 056b15d9f90b999e
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 29 Nov 2026 11:21:39 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: zhenwenliang@google.com
+CC: avagin@google.com, brauner@kernel.org, kees@kernel.org,
+ linux-kernel@vger.kernel.org, luto@amacapital.net, wad@chromium.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_seccomp=3A_Use_wq=5Fhas=5Fsleeper=28?=
+ =?US-ASCII?Q?=29_when_an_unused_filter_wakes_its_waiters?=
+In-Reply-To: <20261129024631.271472-1-zhenwenliang@google.com>
+Message-ID: <6679D757-5731-43D1-9BC3-B41E396F200D@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,150 +64,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org> <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
-In-Reply-To: <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Sun, 29 Nov 2026 19:20:31 +0800
-X-Gm-Features: Aa3M54q8v7ICUJhCcRSKG6_3jMsRFeCif4JhCNwJEx3cOyCqTLNS0Fx9tF7H7sQ
-Message-ID: <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
-Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zhang Peng <zippermonkey@icloud.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
-	=?UTF-8?B?Q2VuayBZxLFsbWF6?= <cenk@deepfinresearch.com>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>, 
-	Sasha Levin <sasha.levin@oracle.com>, Rik van Riel <riel@redhat.com>, Ingo Molnar <mingo@kernel.org>, 
-	Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrea Arcangeli <aarcange@redhat.com>, 
-	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 18, 2026 at 5:22 PM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
-> try_to_unmap() with TTU_BATCH_FLUSH zaps the PTEs, transfers the PTE
-> dirty bit to the folio and defers the TLB flush. Until the TLB is
-> flushed, other CPUs might still access the folio through stale TLB
-> entries.
-
-Thanks for taking care of this!
-
-> Fix it by reclaiming folios in batches of up to 64 folios:
+On 29 November 2026 02:46:31 GMT, Zhenwen Liang <zhenwenliang@google.com>
+wrote:
+>__seccomp_filter_orphan() drops the last user of a filter with
+>refcount_dec_and_test() and wakes the notifier's waiters only if
+>waitqueue_active() sees them. refcount_dec_and_test() provides release
+>ordering, and acquire ordering when it returns true, but it is not a
+>full barrier: its store to filter->users is not ordered before the
+>later lockless load in waitqueue_active().
 >
->  (a) Lock each folio, check whether we want to reclaim it, and unmap it.
->      Keep the folio locked if any deferred TLB flush is pending after
->      unmapping it, otherwise unlock it right away.
+>The waiters add themselves to filter->wqh before they check users.
+>recv_wait_event() calls prepare_to_wait_event(), whose
+>set_current_state() is a full barrier, and then refcount_read();
+>seccomp_notify_poll() calls poll_wait(), which ends with smp_mb(), and
+>then refcount_read(). As the comment above waitqueue_active() explains,
+>the waker needs a full barrier too. Without it, a waiter can read the
+>old value of users while the waker sees an empty wait queue, and no
+>wakeup is sent. SECCOMP_IOCTL_NOTIF_RECV can then sleep until a signal
+>arrives; this applies since commit 95036a79e7b5 ("seccomp: interrupt
+>SECCOMP_IOCTL_NOTIF_RECV when all users have exited"), which made it
+>return once the filter is unused. A poll(), select() or epoll waiter
+>can likewise miss EPOLLHUP and sleep until a timeout, a signal or
+>another event.
+>
+>Use wq_has_sleeper(), which issues smp_mb() before it checks the wait
+>queue. This covers both waiters, since they share this waker.
+>smp_mb__after_atomic() is not used here: it is defined for the atomic_t
+>operations, not for the refcount_t API.
+>
+>For both waiters, the outcome is allowed by the Linux kernel memory
+>model for a litmus test derived from the code, and by the AArch64 and
+>PPC architecture models for a litmus test of the same pattern. The fix
+>was checked with herd7 on litmus tests derived from the patched code
+>(LKMM, AArch64, PPC models: forbidden).
+>
+>Maintainers may want this change for stable.
+>
+>The problem was found, and this patch prepared, with the help of a
+>formal analysis tool we are developing that uses AI assistance; I have
+>reviewed the analysis and the patch.
+>
+>Compile-tested on arm64 (clang) and x86-64 (gcc) with W=1; not
+>runtime-tested.
 
-I'm not sure locking that many folios at once is safe under pressure.
-Our first TLB batch flush series internally kept every folio locked,
-but we found that unlock them improved performance further for
-some workloads so we switched to the posted version from Peng.
-But to fix the flush issue we do have to keep them locked though.
+Small bit too verbose. Sigh.. please shorten down the description a bit,
+it's a one line fix, nevertheless,
 
-There is no deadlock, but seems fragile. e.g. shmem_get_folio_gfp()
-takes a plain folio_lock(), so a thread faulting a parked folio waits for
-the whole batch while holding mmap_lock, and the batch can be
-blocked by any non-trylock part of rmap/splitting. The per-folio hold
-time is much longer too. Maybe we can optimize other parts later
-instead if there is any actual regression.
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-> Allocating swap space can otherwise only sleep when allocating memory
-> for the swap table, which cannot enter direct reclaim or compaction,
-> as reclaim runs with PF_MEMALLOC.
+>
+>Fixes: 99cdb8b9a573 ("seccomp: notify about unused filter")
+>Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+>---
+> kernel/seccomp.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
+>
+>diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+>index 3eecba5ccdef..1f48bfdb3076 100644
+>--- a/kernel/seccomp.c
+>+++ b/kernel/seccomp.c
+>@@ -534,7 +534,7 @@ static inline void seccomp_filter_free(struct seccomp_filter *filter)
+> static void __seccomp_filter_orphan(struct seccomp_filter *orig)
+> {
+> 	while (orig && refcount_dec_and_test(&orig->users)) {
+>-		if (waitqueue_active(&orig->wqh))
+>+		if (wq_has_sleeper(&orig->wqh))
 
-I'm trying to make the swap table allocation sleepless, so we no longer
-need to worry about that :-D Lian and Chris are pushing on the swap
-queue series and it should come after that.
+makes sense.
 
-> +               if (!may_sync_discard)
-> +                       return -EBUSY;
->                 if (swap_sync_discard())
->                         goto again;
+> 			wake_up_poll(&orig->wqh, EPOLLHUP);
+> 		orig = orig->prev;
+> 	}
+>
 
-Hopefully the swap side can get rid of this too. The discard attempt is a
-historical thing to avoid OOM on super slow discarding devices, reclaim
-throttling (which is being unified for MGLRU) can handle that instead.
-
-> +struct staged_folios {
-> +       /* Locked folios, waiting for the TLB flush. */
-> +       struct list_head unflushed;
-> +       /* Unlocked folios, after the TLB flush (if required). */
-> +       struct list_head flushed;
-> +       /* Number of folios in the current batch. */
-> +       unsigned int nr_folios;
-> +};
-
-Using a list is usually bad for performance IMO, Peng used a folio_batch,
-which I'm also a bit concerned about stack usage-wise.. The overhead
-could be trivial though, I tested this series and it's working
-
-Ultimately I think we want just one or two unified batches for the whole
-reclaim loop: from the very begiing of the call stack,
-SWAP_CLUSTER_MAX is 32 which is the typical starting budget
-under pressure, close to the folio_batch limit 31 already, and
-we have a few of them already too.
-
-> +       /* Collect more folios until we have enough or there are no more. */
-> +       if (staged->nr_folios < MAX_STAGED_FOLIOS && !list_empty(folio_list))
-> +               return NULL;
-> +
-> +       /* Flush the TLB and unlock the folios that waited for the flush. */
-> +       staged_folios_flush(staged);
-
-folio_list can get repopulated from shmem (pageout() passes it to
-shmem_writeout()), so the loop can leave N already-flushed folios behind and
-get NULL from it. Should be fine, but it blurs the two stages.
-
-> +       while (!list_empty(folio_list) || !staged_folios_empty(&staged)) {
-...
-> +               folio = staged_folios_next(&staged, folio_list);
-> +               if (folio) {
-> +                       nr_pages = folio_nr_pages(folio);
-> +                       goto reclaim_staged;
-> +               }
-
-This looks... really weird; it will be much cleaner with Peng's cleanup I
-guess.
-
-> +reclaim_staged:
-> +               if (!folio_trylock(folio))
-> +                       goto keep;
-> +
-> +               /*
-> +                * We failed to unmap the folio, or it was mapped again while it
-> +                * was unlocked.
-> +                */
-> +               if (folio_mapped(folio))
-> +                       goto activate_locked;
-> +               /*
-> +                * While the folio was unlocked, writeback might have started, or
-> +                * it might have been poisoned.
-> +                */
-> +               if (folio_test_writeback(folio) ||
-> +                   folio_contain_hwpoisoned_page(folio))
-> +                       goto keep_locked;
-
-The writeback part may better at least have a folio_set_reclaim() so they
-don't miss a rotation? Better if we can reuse the pre-stage checks by
-splitting that part out properly.
-
-I tested this on x86 under pressure (40 GiB in one process with
-swap, 4 processes concurrently, and 4 memcg-limited cgroups reclaiming
-concurrently): TLB shootdown IPIs dropped by 90%, wall time by 30%.
-Clean page cache seems unchanged, and on arm64 nothing changes
-either. Really nice result!
-
-So it looks good to me, just a few nits and a lot of cleanup to be done.
-
-Reviewed-by: Kairui Song <kasong@tencent.com>
+--- Thanks!
