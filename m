@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929677;
-	b=uw/h9jGtWf6ullA69jyHYRVzhBcRve6/A6u5FNhQ66fwdrETnj+TDAJByWY3t5QE8ggM
-	 nmeEbeexbj3nKkv5G04za9Le5YU2v8bL+Rit9cQy1+3OwLxYoBj6nqHv4CFsa/hT8MJ44
-	 wQ0umOKhboUkjA6oQ7N5RLICfMk4yV6f0W2PoWDoDvoSMKJRHnfBP6Joiu0urgATLA/IF
-	 H6Kjuk2NA4IuhFWan7RP2xc9FKVo4PHX0MdtkFd5tlsqpzJ/hnyo7uIodmd2FpIIfgs52
-	 bcy3y/0vU/pYghaFX1TcZR8j2V1x4lVkNrMAyGfLPplVTOWxCupkdwOM6gCXc148EVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929677;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795929727;
+	b=Ql1wbfeEjbN51ZmDfKD0ig2OFCNFsXcsA31tTtf9OHlK8rEUbpbLX6XbUICaBb/ALI5D
+	 V3Zfb3YMlYTnN1Wl2Kl1r2w00cENaJwy1qFFlCVG1wxqlt5GqPqYiqSl5ZYXUCbD8oDf4
+	 ty1dIX33Gxt2NQN3gN3w9oZbtduq2nX09Udo4LTkpoOgDbZq/JKMjvwXuGnEyek00iz75
+	 MBlRNsGG5GUnjFxr3s6vfCbyikX+Y2bbOOKea7vx81LsY2tHhZDYXdi/Xphl3h84JbwSY
+	 /jUdz/D+hLEVUdQRFmb5KJuQkGZdpA2JmpcTt1Clz1l5MAD9ednBbisi+rLg/FmjFHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929727;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=IYw01PHk9RMJHthy0gSw6B5M2B+JQ+uuoFp5Y+I2ldw=;
-	b=xbKs4MoJytZVjcQHGuZnXOOskiem7cxoP92fZfEDcJkfKNEF8jTRAlpaLhT82439Qt09
-	 HJBoZVMX6SQIS7vDB6BWpusAMktfBaNcuSI3BX6XGhnMUjzBaERJOjPPA1eOrJHFjpU/l
-	 eo6xVPpidBVX4uRE5sImd6VvrLPds6fvzHCXR8gDvRzM2AJSzkJTaHuK5Z0iEADwSqUjL
-	 cmDsxyByh8tHZtKP0I17jTXWk6QvvYLSPFVNyh6auvjkp9vCPFn+ZRzuvSuAW4E6grtsm
-	 hJDNXavJrIpF+qgjdhmkJnI0dk5/ELQ8zJipSeNsDh1oPtYCzAnU8x7WAPab+Xk6EhA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d+zIH1gi;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
+	b=TbiyZJLT/JKPBn0v5e3jwe1iT8Qv1caUBkeT1QZUwmwD9VIXX6lMaGdX8etejBc/KwjW
+	 g1+6yXGFmDfZmskzJ5yFQZLMxrOFy3wONiMvh0J4hu0K4scuDDzDszSD6bp30o34z25xs
+	 RDpFI/Mvrj0caeH4C2Gdnlvy+zZhauwoxby976BFKuynThx/hXrEv0ELTp0ThMxMoWu6h
+	 P1DbhGjUpsEuKy2AgoKkebX/nE+vNXY9jerxMUxopCS24wzVw7dy7ah2KVxhzlTwp0B6Q
+	 eGVtXeBdWRtMNvDm5ca7ktN+DL78DiTwK3DzLhtd/FDucQKBi9ktkI6p0wJ4+nhcb4g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=bnyprvEy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9645606A324
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9645606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA0C606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA0C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d+zIH1gi
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so65975927b3.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:21:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=bnyprvEy
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so64998435e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:22:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795929725; cv=none;
+        d=google.com; s=arc-20260327;
+        b=szVdaxge1X6i5BeHIkOW6gvcxiS8J6NkpYR0j6AEtj4b+jE/+IFULlfKYIV4nzUhXM
+         eYihw0lm7JVyoC8FP0a0Z7A4cXCs1aePt/OwNCf9jtga2t1MGAbinG0B8ZMl1LKKw1P1
+         cACTPNcksN7SQF9HSFf4sEvEcLiL6pAd9zagb2o0cAeY88QnpKF03OlEgu5ooX+jP36E
+         P4sgX/XIRp3lLt0OoJfoYAh04OjhtT4hT0nM5wWOCfs4f0+cbaTIs2X0jhiH/jfVfMM4
+         vgVzYwgLlP/7vLbtox4BmMXeqrhcoa8f+DpYROrb5OsOmceu7uCbADj0I2qeycrPDGxS
+         pCFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
+        fh=qWUrx7DP23o/uv+4TtsnwE/9RjHDU7Fp06CRjq8jVeE=;
+        b=do2HYeTO25G/9Oz8cBsrEFgyiRSuYJp5OS4fWQmIiyj/HwGGgrsHlpMAB6B7LCakrS
+         meZ9lb831g+T1voYBf5f2K5URjhorhf/JecYC5zDgguuXghU4c9sgbWom+2OJe5Mzrsk
+         YDdCAUKqMRSps8fmwxCqmPBwCMVSZ+q8mVs07XJ9Bn1rIKOo6b8/x81M3Gi2EPNYBe2n
+         YNPgz0OCD3Ui8Nf6WKFqWXx8IB/m8H3CbdmEuJRnxtCoefKqTVJr68/jwIwwrwCxIsPE
+         KYL3+Xhqg0S9KO9ZT9mx7bGqB6vos+lM2UlKORvZDu/crr9iMe6BS4fIsYm+2QinTj9J
+         5Sxg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795929676; x=1796534476; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+        d=brainfault.org; s=google; t=1795929725; x=1796534525; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=IYw01PHk9RMJHthy0gSw6B5M2B+JQ+uuoFp5Y+I2ldw=;
-        b=d+zIH1gistEn9Lf4sWXtblv+FQDla505gAsnclvgiuRdrPUMsAzFlaTunpjhy9VBaG
-         H5oExXO+o1+/u2JfILKACTuGV0R8p3pwxUJD/5fBsImzqxo9mXVktPyOroT50W3ACI86
-         Chw68pLe61ckx25EcnciU5nA/4ufn3O9cHq9E=
+        bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
+        b=bnyprvEy0uBR3c7dic4uOd6w04og6ObQdD860A8+7MdLjEi7dVrl0aha71TqGjhKvc
+         1FMWSVldZ7t2uXCokuDX2obzchaatGGMWU09MbBJwnxfbbxFCHUZJlWzM06+5Tx9Blj7
+         XlUM1mKdDWMKvhu74b6kj+S9MOeH+ifMfVE6XmHr88b+Ze07/30UgnowaH7kWN0kdynd
+         tQTU6wz011InlFBj+WAJY8XJJ8e/bOXjttp7FbTE44zYe9ctzZ1zA9ijBeuSdTa0WsLT
+         KGD42r823c+Q/7nUZSwLgv/BLOZT9DJg1jekm35nMTEsQLhxTpoWRiSxu6sWDVqNmalH
+         6B1w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929676; x=1796534476;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1795929725; x=1796534525;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IYw01PHk9RMJHthy0gSw6B5M2B+JQ+uuoFp5Y+I2ldw=;
-        b=2t45O44Ge5zFiTQyRDbCNUPmXckJFT2TQEpOemC29KyF+X6xYtd4SNSJ2pcMNXZzeF
-         4Z0Ne6mgxSF8VcZw/yZkluja+iQ8q3GjfFiHqgISfl9HCRE6RtF45O3u1iCGmUzS1VlE
-         mZmekBKz8Lgg9HCowleFVB20DkFRv4I328Nf17XzGTALZzKsFIGTf3qxN7Xd4Lcr5IHr
-         uQkey0DQXsuiOQVrigbfOq26Wfejd1HjNQos4Ik/N1R2Y/GuwruAQNVssL4pq3IizGvH
-         H3ACqiGVRoLnL4T5G2M1lZuWodzsXKsL4tFHGECaZQwi6DJzXSfTCXJ7VU5XMwy31ALA
-         SWIw==
-X-Forwarded-Encrypted: i=1; AL+hErEjM/MpIUh0fStr137GAwjHjQ37q7KOw00TtSI7rcNeOXfhIFtUv4Yvygld46Wclb7+gSBbGJbqwnd6/q8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9du6f0+1wlopG7hU8B1LTJ8O5GQE5b3yUyRD+touLi3M714YK2
-	Wl1wh8RsUxEAkdF2SgLrYWXHy7/zliLMK1dwGJicmcy5Cv+BxkObe33KiHcKo4vyuUA=
-X-Gm-Gg: AZFdTZeOpYKM4l0PggHjaOWR9Dr3dkAhM66e4bHhkU/YzSqjKBafzZeHsw1KPNSdHQ/
-	Eq/KSpwsM1Jn8PlQaLk0SYyqXb4Na3aApLGn7kPhnNb2/7Hct3jTbtdCjZfzxDOpckBQivTGq1h
-	IMXcqU7eLH3Xpt3FlkApVBksnmpX912LREYTYpBoxUdDiJgsMNC3hMuSve2w0Q5jw8Tp9uH68Qr
-	C8M3cpVuiLWoKnEp870Bp7uVAgGbQ3bgmC6vzI4CMBQQ3iYMPTn9bN8dBLJiKTfTyyiuqvvu9DN
-	kHJR84BaaQfTjXesqAITKUwAp9Ht/jKLwbNf4rHFqyBtGNTxvCyMBCT1ZuZci5S5VbSrMOd/DqP
-	8Hbn8mU4ak6R0l5h6awhg6JjN55V364oWLfE6M5Fp2uEDCNTamiMQn1wrP0JqLX3JnPttZEeWpV
-	guA4aTcJ/l2iDIOeDeUT3WqGTPENpnkVYOGHvmiTUIAuG9MCtznsbUYH7FmLdzDnrsj4pbYSuBI
-	eAow5Pw0EMX3Zo4bJYSbgn69pLMqS+UHKsARWHSChCSV98uugdgf3Z57Bn34YNmGvGyYqR8GPWY
-	/H8gGir3QLaaCn4Fi3Le0xaqqk/qB5Y3dP40IX++F7ZbXLA14E8Mvlig8YhzpCByacCyOudVbfv
-	WWgBPWFBhpw4D6kcvkATrEI9sNj4PLuh+V3dFgJvjRoYlBvedwuHQv0bphYcEmNvglbrTDSyvOf
-	8vvujxxhxo/PVDQJ4P1WkuQbsDZDR1xwG8L8yyEcjj62Gx9Jl6NDsyOSqjd22fwGa18OcqbLbDv
-	SJdH7mDVJWCL/8/PZQdZpU=
-X-Received: by 2002:a05:690c:c9b:b0:8b4:d8f4:8cba with SMTP id 00721157ae682-8b5205041d4mr136900727b3.59.1795929675921;
-        Sat, 28 Nov 2026 21:21:15 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520309d3esm113870017b3.30.2026.11.28.21.21.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:21:14 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:21:11 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
-	Marco Elver <elver@google.com>, GONG Ruiqi <gongruiqi@huaweicloud.com>,
-	Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening features
-	at boot
-In-Reply-To: <8b6e489a-eb73-4b2a-ac65-dfadc8c73bfc@kernel.org>
-References: <cover.1794506262.git.chris@chrisdown.name>
-	<8b6e489a-eb73-4b2a-ac65-dfadc8c73bfc@kernel.org>
-Message-ID: <awu2R73hy6gULDkz@chrisdown.name>
+        bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
+        b=hbKEJiM0ehUSkgqT/m5Z7oip12SQttwqAMqrCZbKiBF2Nys98I2hew9Q0Nvdfvab+8
+         /QdlI4HVH6bN7glHxHPr4Poz42+oy16/SUykeHxRob63L2rGtALBIKHOsuNw0bCwDsUx
+         KFro9LLa6ErWjb7H5vrhsk+w6oROeg8eMxTwFCZnRUala7wDo7SnAd4EE1N7d3KgJKy7
+         3zfh0CQsVefAMOyviKWpq6BhECc9SG6UEImyfxyFkUCg4yM8GaXouGFAzp0OW1S1ccWD
+         FXak/BETim1IoKz6hfV3K62D7/Qtbw3y/GPIFPPgM9jDXNW58cqwaC0UUcibg0HM4ZUB
+         rNZw==
+X-Forwarded-Encrypted: i=1; AL+hErEpdDYzLO2XPVKWifLHftCkN0JNNzl4bYiAoMF+VXYV/GpFgC1Com483wzoB1+S3Yl7o6b0AF9zzNo5a4Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8snU4VApLQikj4h3prXeVxWhqYb5jmdz45dJCBf5baIc1SNKHB
+	GI3zfG6XwuxUw+V2bD65TfZz4l9HCnG6mWdykmsIxEopiIXumc1RkVXlnmI7A1iycj2lEvzcvMF
+	1lQEa7PcoKtj/ftWZFudUW/TXXvv9gQRvTteX+7wyZA==
+X-Gm-Gg: AZFdTZdDke8kFwh6jaPC+u/D9vXpiFrucuFCMJIt9Swf57Y8tPxyS29XL73hSo1QlEw
+	ntMzTkISGC8bzp3LmL9CBOj7fyGzgmR/QaFIq1EN/WCFrZvzLuIVuxIGvK6gHa7pij5xsIpfyXv
+	6P32jzabMTqOmYoDyuvklbt8VH0l7+KHxWv3cBe1g4LYTI1Qw7I4zlo5ow0+GGdtn+HSAIfR5bk
+	UMYPTc7V0MKnOEWm2bfGljjL9Dco1aUzWWhZH8vDPQR1lJpsgkuF3Gc4pBcUlg5XstcDAdtOMJ9
+	jzr4FPQpAAOyX2pwGbTJkC1HRnKUq6QjULmCCOAdJ1uNyNG0wSV6YUJzoYiiv5Znt+lfBh9tktb
+	58nH1Km2eALH2nS0wiC4UJg2PVcOhHpCtMUWnSl57R66CZ8lm7+/vr4y28ZWNcTvsgC2x1jJgFF
+	aC8nGhdAz8igVW76v7L1ZXwARYEZcylcif2ITqqwYTT1TU3vQyEcUR4Mzj
+X-Received: by 2002:a05:600c:4f50:b0:4a2:1612:637a with SMTP id
+ 5b1f17b1804b1-4bb888063f3mr737052625e9.16.1795929725074; Sat, 28 Nov 2026
+ 21:22:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,41 +105,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+References: <cover.1793223506.git.paul.white.kernel@gmail.com>
+In-Reply-To: <cover.1793223506.git.paul.white.kernel@gmail.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Sun, 29 Nov 2026 10:51:53 +0530
+X-Gm-Features: Aa3M54rZmdp5O_393g5YQlFhDseiS4kUgOBO2uGcepqUIEob0SgM0e9kU_HRdfk
+Message-ID: <CAAhSdy2Kk_Wn6gYU+rzYkS-XzZPbFU7PTP1QyC9S-g4yH4kOgw@mail.gmail.com>
+Subject: Re: [PATCH v2 0/2] KVM: riscv: Unify and optimize FP register loops
+To: Paul White <paul.white.kernel@gmail.com>
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Vlastimil,
-
-Vlastimil Babka (SUSE) writes:
->I'm not thrilled about the "default to on". We usually do these features
->opt-in. Now our distro kernel would likely need to have these "disable this"
->options in the default command line, with documentation to remove it for a
->hardened setup.
+On Thu, Oct 29, 2026 at 4:13=E2=80=AFAM Paul White <paul.white.kernel@gmail=
+.com> wrote:
 >
->But yeah doing it opt-in, the hardened setups would now have to start
->passing the extra params to enable this, even if until now enabling the
->config option was enough. Also not great, but we can argue they are still
->the minority?
+> The change to both patches in this series is a
+> structural/architectural one. Both functions set_reg and get_reg use
+> identical code to locate the register the application specified in the
+> token even though they do different things with that location
+> information: the set_reg function adds data the application requested
+> to send to that identified location  (in the copy_from_user function)
+> while the get_reg function retrieves what data is at that identified
+> location and sends it to the application (using the copy_to_user
+> function). Everything else is the same. That is the only difference
+> between the code.
 >
->Of course there's always the possibility of adding another _DEFAUT_ON
->configs. Not great either. Sigh.
+> Therefore I was able to apply the same solution to both of the
+> function's finding-the-requested-register parts (which is everything
+> up until the final if statement) which were filled with redundancy.
+> The solution I came up with is to create local variables for the
+> entire function for all the variables of the original code that would
+> be different, depending on the floating point type. Then once I ask
+> whether it is a double floating point or single floating point mode, I
+> assign the aforementioned variables to the values they should have for
+> that mode so that when I go through the if statements that ask whether
+> the requested register number is a status control register or data
+> register, I only have to go through it once because the respective
+> floating point values/addresses would have been assigned to the
+> aforementioned local variables, so the whole code kind of changes or
+> is tailored to the floating point type.
+>
+> This architectural change/solution will make the cpu execute the code
+> faster (as the cpu will have less decisions to make and the bare-metal
+> math used to figure out the address of the register is executed faster
+> by the cpu than looking up object properties and array indexes), is
+> more maintainable, and is more readable.
+>
+> ---
+> v2:
+>   - Both patches had the same flawed line of code. The checking if the
+>     token's size was 32 or 64 bits line allowed token's with mismatched
+>     sizes & types to pass. I fixed this by checking it had the right
+>     size for its type by replacing the u32/u64 parts with a
+>     mode-dependent local variable, byte_offset.
+>
+> Paul White (2):
+>   KVM: riscv: Eliminate redundancy in get_reg function via pointers
+>   KVM: riscv: Eliminate redundancy in set_reg function via pointers
 
-Yes, it is ugly. Given that Harry asked for one of those [1], how about
-a single SLAB_HARDENING_DEFAULT_ON for both features in v4? With it set
-to n, a distro kernel can build them in and a hardened setup only needs
-to add slab_hardening=on (slab_hardening= will replace slab_buckets=
-and kmalloc_partition= in v4, as Marco suggested [2]).
+No need to have separate patch for get_reg and set_reg function
+because the overall idea and approach is same which is also reflected
+in the commit description.
 
-It can still default to y in order that existing configs don't quietly lose
-these features. The downside is that SLAB_BUCKETS defaults to
-SLAB_FREELIST_HARDENED, which this series makes default y, so a defconfig
-kernel would get the buckets built in and on at boot. Or would you rather
-have n anyway, with hardening.config setting it to y?
+Create a single patch with the following subject:
+"KVM: riscv: Eliminate redundancy in get/set_reg_fp functions"
 
-Thanks!
+Please also address issue pointed by sashiko-bot in PATCH2
 
-Chris
-
-[1] https://lore.kernel.org/r/avdbfEfQHpF9Ez-e@thinkstation
-[2] https://lore.kernel.org/r/CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com
+Regards,
+Anup
