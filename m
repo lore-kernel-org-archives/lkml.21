@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989321;
-	b=rgw/JGgc2Qhx+uy67rj5JhESo7MQM7mwuBUxXLyps7Ctu2HJK2cWth+66p9p0ybbRNzJ
-	 Dl35aSV420OLIv6JKXq4pV6ux7ba25RuOUS9ZhoOKTPnfzRRmCKoYRY3DnyNGMW5sEg5N
-	 1FtrNFxQs8YPDeWfst8GN7GT6Sa6NmYseXqZ4S8DnrHmH+mWlNEI2YKphIB+WGnejd6dG
-	 63dn+RXcGngtNEC2SWbgAm915KnTEIziI9LZXQK1fM5We3N/ikKPvqldVH/4WG55FiqGZ
-	 gs3MBxdjxFMZgGfpOALTzacO1hBOZEExDqCPSTtnscleOd8Mi1tu2tO81MP3akMNPcw==
+	t=1795989331;
+	b=3ZZ7gVFH/4IDQDqbZQOjHkHW01mIqeAkaNYkNo8/hhYErVFTTKvghMuIvTFr9onyYM/z
+	 CrsM2mZr0TJZ3o94H/i752agXtJIdFniR2DI4IYD87ZggE3vLYln6suIYamzGmzXZyz/I
+	 YC44j5JM7aVggiSJWe0LvwbpnmWJfrfUT7pD1urfNfJie01uzGEzVXImlIQUgy9C/8LFC
+	 ObAxJq+B+yGbmgd3ZiE5by7dMPiHTrnps6QdSFxBTmkgKCxQ5RygE5MtP3F0cnCtrIiqu
+	 REWn4ABY/begbfbCUU3hizKH7LNncoumTRtg3gheKkU/kRjzKeu7Yw6XlgzOeUypwtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989331;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:
-	 References:In-Reply-To;
-	bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
-	b=qNwljk9kwzYBez8/D9pZuHyRkGokFQYgCg3Jm762CVJFDsxQjtWl6KiJJLldTyNwvNvW
-	 ZYwMwjdVhCKWqNo/yX7Q4scVhdyJ4m3LoaQAKT9ma577XuK/G35GDegoir/RsiGoerCCy
-	 zeGEsTr/d0NZQT5PAkadGA8EppOs4dt2ekE5wLZq4uKuGB4KFbxW0Rgw0DB+dbPWp5D1y
-	 R0Y1XpdBFf85/eeCZLU83V/8ISjXckZFmXdNjk3QTo0FosFunAS2KNqt2g2lLWlovhQlC
-	 wB7/EKROcE4StqHKhPehApr5cXge6S+hQ+NsCD+EIGM+fABqRsVF85j/cx6o5m/4vsQ==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type;
+	bh=xOsIdjUbmCASkQmVt/nUOEYMM0MXdEf2q4aJBjBQEz4=;
+	b=TttcXBDMeCw5KLOuz4giWBs8CvD4DB47tN0MBZYk2bl/A7v6ATd1Ah3C8h7fuo27Ugo/
+	 JMhQsCS7TobfU/QlW7xHISkwm36eNuv/S6NhWk71Q1K2ESkBKVxIylIDzMFOSJ5hOUK+7
+	 Az/zcBruX0KU95bWn4OubSYHveU+A97Cs4O7+XpHOccly1USWzvIxYWJhQgyEECJHaJYs
+	 EbdHuk1mpG3Vj2L7xz/dpw/MYdbkqpYaop0V+ZXma/0yjh82MJrbhV7I5YsATxtRTSFxG
+	 uf189QFNdst/iyTAvRBI/+cXiE3qbH0OosoKdi9wUrmlnRT6X/2WKegQRahYnDl3M7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpWVcoY9;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ4uyXWa;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DBF606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:55:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33DBF606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE50606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE50606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpWVcoY9
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso4464452f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:55:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ4uyXWa
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so103184795e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795989319; x=1796594119; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
-        b=WpWVcoY9o8B2czkCOM0sh6j3I09TTwvuAE5Zytz6HO8JhPW1vSXcU/rCtp+r6rpJ1t
-         8WlK+ctD3fpnNpKm0U5fnvRCNf2rz7e+fDLyuehTKJV2NLlF+CjN8KsnJxRYgZEIOxme
-         r2yih42BtlJrSuty3lykvk6V47ZyYIRV5LtK+qpsucxk/hM+0bOtvF6iJ98tt2GuzZuB
-         3ZHzNUJduTEYgV/yeSNXLvLxel/VN0dne/3rMMhUH85IFq23Zq4VLlbeUX0rHMapgils
-         vsRHRymy0ut5lFfVHdU0/3nxwFJme9HL+P9FEr3UcjYfnOd9QY8hILAAza+iHJB2GqUb
-         04cQ==
+        d=gmail.com; s=20260707; t=1795989329; x=1796594129; darn=vger.kernel.org;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xOsIdjUbmCASkQmVt/nUOEYMM0MXdEf2q4aJBjBQEz4=;
+        b=DQ4uyXWawfBVQsbs2p36uckKIT7gU2twSw8SYOpaETuQ1c4qEBdCKAimY/IsGIlo76
+         kzwPYhvXCVm6pOv+31PLmaxBN4/cYZMdBN/JYBMrYWQGQIVkFJdyWIXx1OKIVpHybmX/
+         7u/TvfXhi8zQEW/PkWMLE++0eUFCbdgo4lHQnxfP5V4eBH/50bjzWAhwzhRHpkNuNrT6
+         q0FSbbQbQd5yK4WUPVTbfV3xZDNLkRHYevM674jtZQUpjEVIXgKVwCLz4ekz1P5pieZB
+         Pi8sn7ybYfD1lObWyl0Rzj1ZJ+KNSiGOekVimQdT+rtqjUhceONM8IhXdQYLP9r4xf5b
+         tQug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989319; x=1796594119;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GjWcfWDnSewTRzk5MRlK+k2JMeETf2SM2R8BlTiBfTE=;
-        b=Gs4sFloElmYGLO6YFGexkl2T2snVwBz/Z6xl+oJByJjO5btugDiwX7Rcc4DbAqYq5n
-         Kkh++bGcXxG45g4tkNdgZElybnVH/hT2/rxDlfQH7tW3tzXWErBx/PoJBsYcSHXZuR29
-         UEdTMusW1oRiib2m5LRI29w7pVUhsKcqkk0OnsDgYH5FBg8RXhZdszXhe+GU1h1gnTdY
-         4Z2SpkQj7sih6xaj8WgrWIxH1w3c5FRMWNGqUqD8aiTSnzXvbKrpfoR/1bX0zFrrWCVo
-         37Kwuse7r3qd9uKkbFXstnwoscrRQ0vD8SK0YbiZ2SKEdXg7GdaBifCvFbzzpjROKgcH
-         fbvQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLE75I3jwvw6uZyogS4+FZNxtg76q0NOeUYJcufGgP86h+HyOWlzHbaIdJ3KcjARf9ClgpB8jfmYCFRBE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Vr+AWFyA0rwyqAU6kX/6he7GJLjBJRUcXzjnvgJ4RY2kxop8/
-	ESe5hH6hBUGvX+ZYNiaoMqDkwNq+cTbOdxqUqA155puLvYjYc3JCGoyt
-X-Gm-Gg: AZFdTZeOMewQ5wQWp/WEJD5SzWAX+9vKlmqOZ6OwpU/aRJld66v8nRIsTIBToCZHukC
-	oMjnXQW5Im2STGh8fCVKPmCNZ6yPEPk9vYV6R75YmyBvpSgRKfwZenqKwfef2hP6Jd1a+ee0lhh
-	EQBQh4garYHF//rxOe30kRPFwiUYylzGISeZq94uCGn5XPjl581XTQNhY823AM2f2Ed9Ryt+81O
-	giSTaJmnuRNXkZPbBm9Wz0YqGDA+UrderMgVPfR9Gew7EYmbh32if/MAryHgN9AICdzRO/9QB80
-	WPP06RJoo5TgorXicmEDZD8ASbqj93Dq01tQ4S09BLRYJAYvCl6sRn0gz6E9bg6Kyj9tvYcvioe
-	1Pv0//RT49b1i9GBpsWlaMGS/F/lBU47/YI1je6AKyv6+IzK/ncUmfCcnLZ+U34tIdNm2X8Kkun
-	EwyCTkwdTchu9AwXS9RKmuh4OxSZesGF0rtIcSEBRtOSjSPHf+5OujveO7qaTD1/TOVtRZuVaBT
-	imOnpdtQjguMUWHwCUw2O3iMcx/Uha13m4zXcBTOIKs8Wv+2INanvFYzSi8dpi88Dz8esJ5TrBm
-	xl4F85QkGpjLOR3gj2cKkwPE5g==
-X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id ffacd0b85a97d-4abb5fa17f2mr64462412f8f.40.1795989319461;
-        Sun, 29 Nov 2026 13:55:19 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d55sm60188730f8f.5.2026.11.29.13.55.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:55:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795989329; x=1796594129;
+        h=content-type:mime-version:references:in-reply-to:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xOsIdjUbmCASkQmVt/nUOEYMM0MXdEf2q4aJBjBQEz4=;
+        b=ntwG0UUYuaEPXa4WRBDpSB+PJA3ju1KzI41grjuLNcpV7VQIQd78nLIrCudT8D0k0y
+         hYW+EadqTLIZx6hScfuGO8pgOv1nkNlPBeH17RJgy7UEJp7HYNuO2sQ8/EOIYGa3jmax
+         47oL860c82j7mYPCwLjBPpz9AC5HckGj2N7ga8YclYfKHAo1tJhqaDHSyjr9uxEAatSs
+         gDeIH3V31m3mObn68IfbDeThCB6xBgkDrgDUcuDg46sKdJFgJed58Yxd8pc5Tvk0qtaZ
+         6J+eO3GxAI5sJ0eenWJp13QRNN4d93T703mCGCQ1iFYukVRsjf8KofTCt4+vHokSnE1Y
+         crPg==
+X-Forwarded-Encrypted: i=1; AL+hErGnk19l28PI5es0q70IiIxOW+UvYrDarFygfKB/Vgq/ByP5PbycoM6wRFMxYV6gvLIvXvu0FnsgG+Zp99g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8THlVgV/ifB9/2yT5QLYPdRCXcODtt3luN8EvLx/UOPyJC6cyh
+	URgKmJ0p6rMV1I95STa/a+8jesCKFNtNPbjg/vElD+hJzfKf93BDn7b9
+X-Gm-Gg: AZFdTZcpjgz6ZRmM+2xk5wrQtkHdentBnhoYhzzs4NfNiGAxFikwi5+FK4mc+SEFSoX
+	sdVbsj8q53qbybKDyra2CGCmYbqErqPwP1sgjeTmyRaFFtWlHY1eIuIi0x3TCOvKWhi/jscgkBO
+	BPbjDLuv/RzNasNra+ilkvLxRYqK/CKxz/2Tn4zeTQSDMqB0I0oH2MPgK+gyoXzr74VHj7k5FNT
+	XXXtLp3pBLguusX+EdzITBl529mDPanfc6HgB1rT/BZ5wTjpwse2ogLIvpYQckQRzscfvEjgzCb
+	hx5nlzP8wLekJw7HTkqa2Tnl0dl+YblvKlLsnotymJPeN4sSG3i/QV/4CjA/LAqVIlQMU0yHpyu
+	rIKJlWPlfvrBQRJb1CT/KDbmRZKY/p8PtQTFSbwJhocDFcjZbJHc2/SmkEpBHmz7+lPJHC4VpNr
+	Rjnwab85hLHhmb+kKCciO4B5lw7kcU0E+K0TOX1SfLI+JwZ6cNieuHG0BTugYY/G1ydBmljyQoD
+	kjQ09Ci6r4vI834ltmE3uZDWbkCr3IZLK7ZnOIqh+q0Z+VrhqBhgeWLI5pwPtulIXcStYUSCXgY
+	LCMMrUQk5YC9pCNQeGuWSj3pHH0Zj0FHshWHJDRO7lMBEIrGmXfoQYb6WbJ1gWEUzQ==
+X-Received: by 2002:a05:600c:5246:b0:4bb:6de4:2f7c with SMTP id 5b1f17b1804b1-4bb8881c5bdmr646615225e9.20.1795989329268;
+        Sun, 29 Nov 2026 13:55:29 -0800 (PST)
+Received: from silicon.doe.home ([197.250.160.208])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm900047355e9.7.2026.11.29.13.55.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 13:55:28 -0800 (PST)
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+To: Russell King <linux@armlinux.org.uk>,
+ Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Arnd Bergmann <arnd@arndb.de>, Rob Herring <robh@kernel.org>,
+ Navid Ghahremani <ghahramani.navid@gmail.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Subject:
+ Re: [PATCH v3] ARM: l2c: honour status = "disabled" on the L2 cache node
+Date: Mon, 30 Nov 2026 00:55:19 +0300
+Message-ID: <WL7WQU0STBiX270NzP56bw@gmail.com>
+In-Reply-To: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
+References: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,167 +99,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 22:55:17 +0100
-Message-Id: <DN812U4PSXRJ.3CIKRGTNDHO15@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 3/5] vfs: add COMPR/ENCRYPT xflags from
- FS_COMPR_FL/FS_ENCRYPT_FL
-From: "koraynilay" <koray.fra@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-4-koray.fra@gmail.com>
- <CAOQ4uxhizfmELpBDVN2d8J_yABXTrvZEAAVPatixVj99cH_LMQ@mail.gmail.com>
- <DN7WI1DL7U19.G3OYMUYQGEL0@gmail.com>
- <CAOQ4uxhZSebgF1NBBtPg4UXZeUNOeaN3ORzxyyzbx=BnX-sryA@mail.gmail.com>
-In-Reply-To: <CAOQ4uxhZSebgF1NBBtPg4UXZeUNOeaN3ORzxyyzbx=BnX-sryA@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPartew_0gPviTKiHBlMgvhePdA";
+ micalg="pgp-sha256"; protocol="application/pgp-signature"
 
---55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c
+--nextPartew_0gPviTKiHBlMgvhePdA
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
+Date: Mon, 30 Nov 2026 00:55:19 +0300
+Message-ID: <WL7WQU0STBiX270NzP56bw@gmail.com>
+In-Reply-To: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
+References: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
+MIME-Version: 1.0
 
-On Sun Nov 29, 2026 at 10:30 PM CET, Amir Goldstein wrote:
-> On Sun, Nov 29, 2026 at 7:20=E2=80=AFPM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> On Sun Nov 29, 2026 at 11:11 AM CET, Amir Goldstein wrote:
->> > On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.co=
-m> wrote:
->> >>
->> >
->> > "vfs: add COMPR/ENCRYPT xflags from FS_COMPR_FL/FS_ENCRYPT_FL"
->> >
->> > This is not the best description of this change.
->> >
->> > A better description would be
->> >
->> > "vfs: advertise COMPR/ENCRYPT xflags in file_getattr()"
->> >
->> > Which is exactly the behavior change that I asked you to spell out.
->> > You spelled it out in the cover letter, but not here.
->>
->> Hmm ok yeah now I understand what you mean.
->> I should make the commit more about "let userspace know we have these
->> too" instead of just a "add missing flags".
->>
->> > The commit message should also mention FS_IOC_FSGETXATTR
->> > but for brevity the subject above is enough.
->>
->> what about this?
->>
->> "vfs: fileattr: advertise COMPR/ENCRYPT xflags on get"
->>
->> and the masks patch could become:
->>
->> "vfs: fileattr: add xflags masks to internal and user API"
->>
->
-> I see no reason to go there
->
-> "fs: advertise COMPR/ENCRYPT xflags in file_getattr()"
->
-> is better because it names the actual syscall name.
+Am Donnerstag, 19. November 2026, 13:09:22 Ostafrikanische Zeit schrieb=20
+Agustin Santiago Isasmendi:
+> l2x0_of_init() looks the L2 cache node up by compatible and enables the
+> cache whatever its status property says, so a device tree cannot keep
+> the L2 cache off.
+>=20
+> On the ZTE ZX279128S (dual Cortex-A9, L2C-310 r3p3) a PCIe read on one
+> CPU deadlocks against an L2C-310 line operation by physical address or a
+> Cache Sync on the other CPU, and the board hangs within seconds of WiFi
+> traffic.  Running with the L2 cache off avoids the deadlock, so a board
+> needs a way to say so.
 
-Hmm ok.
+To give this patch a nudge, and in case someone was waiting for me:
 
-> fs: is more standard practice than vfs: in this code base.
+Acked-by: Stefan D=C3=B6singer <stefandoesinger@gmail.com> # as ZTE ZX main=
+tainer
 
-Ah, I did see a bunch of commits had only fs: but didn't think it was
-most of them, will change it.
+I can't say too much as my ZTE ZX SoC has no PCI at all, but the explanatio=
+n=20
+of the hardware problem and choice of workaround makes sense to me.
 
-> fs: add xflags masks to fileattr API
->
-> is just fine as a subject IMO.
->
->> > The commit message should also mention FS_IOC_FSGETXATTR
->> (And I'll add this to the description)
->>
->> >> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT to be used in the vfs
->> >> _masks API upgrade for fs/ntfs ([1] and newer versions).
->> >>
->> >> Following the FS_XFLAG_CASEFOLD example, put FS_XFLAG_COMPR in
->> >> FS_XFLAG_RDONLY_MASK but not in FS_XFLAG_COMMON, since it's read-writ=
-e
->> >> for some filesystems and read-only for others, to avoid breaking
->> >> existing filesystems.
->> >
->> > This sentence is very hard to understand, because it is missing some
->> > important information.
->> > The CASEFOLD flag (and now COMPR) is only read-write via the legacy
->> > SETFLAGS ioctl and read-only via the xflag apis.
->> > Also in your documentation patch, you list them as RO/RW which does no=
-t
->> > fully convey this meaning.
->> > Don't forget why you started this patch set - BTIME is also going to b=
-e RO
->> > on some fs and RW on others, but in a very different category than tho=
-se two.
->> >
->> >>
->> >> Following the FS_XFLAG_VERITY example, put FS_XFLAG_ENCRYPT in
->> >> FS_XFLAG_RDONLY_MASK and in FS_XFLAG_COMMON, since it's read-only for
->> >> all filesystems.
->> >
->> > ... in all the uapi flavors.
->>
->> Hmm, yes, but I should mention both "uapi flavors" and "filesystems",
->> since casefold can be toggled only with SETFLAGS, but not on all
->> filesystems, while saying that ENCRYPT is read-only for all uapi
->> flavours doesn't mean that no filesystems supports setting it (well, in
->> this case that's true, but in general there could be a filesystem that
->> decides to expose a FS-specific ioctl to enable/disable
->> FS_XFLAG_ENCRYPT and that reports FS_XFLAG_ENCRYPT in fileattr_get).
->>
->> Anyway, I'll change the message to be more easily readable and mention
->> these cases.
->>
->
-> Just try to keep it minimal but also accurate.
->
-> The fact that ENCRYPT is settable via another API is very much
-> non interesting for this context, so just need to find a phrasing that
-> is not incorrect but also conveys the rules about when it is ok to
-> put a flag in the common mask.
-
-Yes, what I'll say there will probably also depend on the new comments
-for the constants in fileattr.h.
-
-Thanks,
-koraynilay
-
-> Thanks,
-> Amir.
-
---55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c
+--nextPartew_0gPviTKiHBlMgvhePdA
 Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawyfRQAKCRDmj22qf5IG
-XH5iAP46YExFZZcFyPb92rBl6Y72Y7Y14QPf3eqau18EqGwKdwD+IwLX24o/3OA+
-9x1El7f5H4f/LPi7X5Yi9aQxKb7deA8=
-=NChg
+iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsMn0cbFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoiFzwP/3tTVCCGI1sDcHsA1Rhm
+F598IuxXPt2OEbyDGKrIAGcvVTdqctSRP3iMrw57B/H2pgu2P2ytnGsP29gTGRzK
+1+pIS8nJtVcbo/g2Wn6IFd4WqyMh956JYYZd4IebOU3OqkXIFqnmR56MKmN8H+/h
+AM/aI920XTyTFpwXhekHVrCWHzKmwISkkwpHuiZwFd8S7YYDd/MzFE7qmaDzS/W9
+YZNgJWqAkkwz6+W6UQPpuow8oe3VxtctHQwRElqHnD4bvZ6YiFke4ldtINAQ3ycd
+PH4V4c172nQp0nT/5bJP2vXO5tcjAe/fcVAJf2Nk+F49/syEOrfUsa8MW2Wd77ke
+nFrrLXqnR4x6OkIq3NAmLah9OBu8MTPSgPKVocV10NbGW/6z7i/xAoZ1hREcWOL+
+TqddK5rO2pxTOmcdZAjj58GpCmV5fRIEjdRkJVHNhbnEktnz1kBnbQil7NcCVE/W
+KDunJbT/qWUfmkE7NSgdXGwTHlcJR6bVUmRB4E0jlGGg17xS+F5bKSyUZFnAko6h
+AWKDbW6JO2Lni3Z5Fu1ZvOPfmubuw9t9NRobpAXjVWVG4lNeyGMziIyQrCbMQ6jW
+9yRitCImBO4PXZ8X4/oI3WOQM24N4x6elWA9vizaWtd/Pxh+b4Kfj+pGnodRNQhq
+rTmCVaYLqvVnwxHaiPlq5XE7
+=A7PD
 -----END PGP SIGNATURE-----
 
---55d938c1187735d86cbf36ff5442822b1788f20fb9bab89bb4d96a9af24c--
+--nextPartew_0gPviTKiHBlMgvhePdA--
+
+
+
