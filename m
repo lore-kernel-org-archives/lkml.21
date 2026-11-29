@@ -1,84 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980909;
-	b=Dqbnjilz5xZ7k6GRtdmiO0VMWrruM2BG7cXHdeYGiCYqb+1ZQ8NsvlEU1ayjOblKvSb0
-	 nNqZ5ybqE77ifkBHZbTpJZaCeACSBmBiRBzZLD01njV+xIqtTtj0vdlw8cn7TMejEsDrM
-	 oT17vujriSICiSupTQLT2b80+ROUrK6jOqM4IbYPbRhbOJd7jwunfz0VGsqGIPD7tQ8F8
-	 +AAGPj8D/0mm+IHYiAxRUA7Li0opKtc7F4Hg+SxhcTyPsZkLdX2zFO5aCJwJMSC22YhkJ
-	 zBgiUhOASCvCS3L7D5NbmGr015ac/hVkwnHjeE2r9acA+X4wDe26+MsbQpt29QJMi4Q==
+	t=1795980963;
+	b=YIo451ZwANcFCJSOVcEGlscMffidVmsJaDl+LooKphyyNU5qzxdJ/llnIY7ZILP7d4v2
+	 +wsU5w9CwERbJL3fGiAcnA3Ld0qxwyuDnqmDdfMavvwoRkQAwKviVGRqi68oCmJpVwI8D
+	 XH/tCiXROsSn/pWGGam8Fynh4VN73HofHoC/lWkkgHINU9y97rf+D5xMp9R/uhfKqBiQn
+	 ArrQCVZxa/T2TLij3Y9ZwT8/IiUcw5UF1o9sBo5Yb+ChuoPcAH3XyGFz90yftudcLmion
+	 F1Wm3N0OuwsKZDKeLV1Jgh0s5/xK2H3HyLVblo+t7oQK2oaXBZRsPHV3yq+fn31QHeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980909;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lE3+/fKBFdzZ8rGgzr/zQ1U5LWbNxMoUvQsY3s6zrrI=;
-	b=w/LWKRK/EVB49q+SBo765uI84ozuowjPrcNxJuJuA3NSAEwKMIbqUceqktKajGD4Cc+0
-	 RQoH+iD1JOUyh6BqpNbN6PEFfPF/0vrdl9qSH3YWyS+pwSyyJKXRWdHVK5v3FNLtvwcKc
-	 qzObOMqzhGusCx4WUgSn4W/1tS2pQhUStYw7cH+urlEIoa9E25BuKtxAi+QR5VxmoYfoS
-	 EohZnNI7rB6+K/q52MT5J5WIj120F+ChHcRO2LYSLba0oFYbZ5MFFisYNCVLd9LcLcrx8
-	 VS+Vw4GNW5OlGrVjAt7aG5sGEjDtvcGQqh/yfQWSKUm+MfSeoXCe+lZ6m8bYR+sIY6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980963;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=iMUJkIeYsb5uVFhMOlniNZVnDNNEOlS7KBkdDwwxPQU=;
+	b=L15aySwUaFVokxRnAjD4X6YgTaej9dnLHpo1YzoD+94QhBarEAFsiZyNd7ALQiwYHjmT
+	 YH0ZvAChA5Uaf5g25ybQm4cHMdDifAzn/2+dRC/u/pjBSTqCKMVAIeuevH/yXJfCn6GXe
+	 elqbVectP/29MXyFu6V8XVdjybpCLotdYU2NZ4GF59kE8Nf+vqeZDh0fsn0x1lc6gX+cO
+	 udwF35VbLg4sJ8ihIeDwTh65ke9dgiezBy/aPrZzALj/FagOzMyRAQeYTBc4bN3rI0jvU
+	 SKZKMCdwT20jh+7Ov0Qt4osmVOnSoSD+YU10sd+/TtUrRvhFOgj0yCbNeqxp6iOqoXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eACrNK9D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MttnD0Lk;
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 510EC606A31C;
-	Sun, 29 Nov 2026 19:35:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7848F606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7848F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eACrNK9D
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CCE661F00896;
-	Sun, 29 Nov 2026 19:35:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795980908;
-	bh=lE3+/fKBFdzZ8rGgzr/zQ1U5LWbNxMoUvQsY3s6zrrI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eACrNK9DQOw5XxFsZyQrPm7xl1KkxVNgIx9Gzhm6kBjRio4txvE0rpsjKQLrJaz+V
-	 NcVZOLDxZzfi89OF94Lf86UKJpBnoQtNQHbp4NbNX1cst+NZhyRpHrspzJIpsgqjO5
-	 7JX9P7EgDGYkpF5mr8Un3ewP0ZYgDE308EkwgZt6AuLhVitys0rwR+pcu5bHfQmleO
-	 RFQX94mmxGHKv1w754jPaS2IKJTjoz+j0Y6VR5VFzUawnpq4kgPn3tHEMDq3ittnGG
-	 sR460nSpt+h/GAlyyBXjFzEq5Z4woTxwQuKuh/ABL5tZzwp+vRkyGGmzSnSgqm/fAZ
-	 AURWae21pj3eA==
-Date: Sun, 29 Nov 2026 21:35:04 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 00/14] KEYS: Drop key_type_dead
-Message-ID: <awx-aETVVeXvL8cU@kernel.org>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
- <awxcqd5pArbBbCs9@kernel.org>
- <awx8-p5_ylfbt2Gd@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MttnD0Lk
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c148d4dbfbso8011786e87.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:36:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795980962; x=1796585762; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iMUJkIeYsb5uVFhMOlniNZVnDNNEOlS7KBkdDwwxPQU=;
+        b=MttnD0LkiCwQf2YZMxO6nMqUaMKHEMCicWHM/hbnobvXlryHGy+Qo7OujIM2VtfQcH
+         GatKOLIWFS/iOwNvrFXK4WkoR3cyvZvs7Rwf2vZwTiSLVNgOY/X2XZU9ZK8tEtjX158/
+         ysGt0nS5fJ2vqRc0vmCmwiBF1F35f2mtSfB4JZ3uZrroysDNHpOZnmoFPwadnf4VX2j6
+         PUjBnvKGbqmxAWuZkv0IKWBxidCqOTiBM2hXUou7Jo8MjBNDDnDdq4l2IdADOpw1FCBt
+         DYWDkyky0xmMuKj9zcosHeKO/+vVr3QQHjZ1DB0LGQAKxB14n95jkXzezPF7bPZXl7fe
+         wSfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980962; x=1796585762;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iMUJkIeYsb5uVFhMOlniNZVnDNNEOlS7KBkdDwwxPQU=;
+        b=PkoRuZC25nAbsT3KEqgcEMA8VyhwopAQlgAzBKOCb/PpsG+C3quOVVQ+n50CeI4QPT
+         ha5YBYtjOSPII3SRnu6uUW05Qhy/xAeMN4V5yy2rdeONTQu6zWnoKk2KjO6r6LSeD4bm
+         XXkho6JyNEKqGswPAX5NGomowSiu9dxRb9a6Z+2W7sn3IlvpXfmivEfiAtnGGRX5Q/Aa
+         EVHYuvoQlq28RBr3taDkqpt1IFsbsj+8sNHFEJZe8PYwu7twxlcLPVbjhopUx6mIZWNk
+         KgrfIlQ5ie+m61DEm1tKpfE8i/GbbSKT0YYZO5MLYD3p8NGCzP+pgReWrOnZT5RFtmN/
+         CN8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHa+wTPEzLQrw5rm95nnXEtOGe4xBHbilYX1tB+iZdW7HsSJvarYvcTHiEtkincsw7Pc1LG1wTdvkcv8hs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vF9fnmGENGq7QkfeWFJAjLXuz1+UXleWivLjUzsMEsGct471E
+	QKd1QRSQ7RDSoL92/nmzFiyMSrzfyIk4dVCa+MmJeHPMhFbu3dmzIyZz
+X-Gm-Gg: AZFdTZfzRw+jPA9FJqQI+pwxEgDh+zhSu/+Jkgoa7lsTxbjh65pCUk1s58MMwf8xwO/
+	+Md3Zpiztytsqie0dWLN3+JLh9hishGQ1y1LX0geQHoouxLAx7BinwCGzfZ/hurL1kOoQzQ/qsa
+	xrpoEWvhTRm9O2UFk/LE09yLB3OtVwv2NnQBAQRnl9hFrOJlA4itJeJQb59Azy99ytwA2fOJ29s
+	Ire5lWk+kCe17PaMxHKN4yMQJpnZ5sHneCT7XqgA+7QJw2A6hZCDcQZOyKmv6MX+cuWS77p7KT0
+	CZsmcuuwJN4PFmoJK3NC81FGjRzafoOLQOZ+dM98Glyt/CIwH8h8nOOv5DPSyoBLvdJTrGHOipX
+	yC+JBZ5xPKsXWKX0VIUk71oMbWJIQP2nr1bSevJKrE3JR35V9hCcRZJRbiw13Gk7Qn2HoG5LNKn
+	eWGFK+Me7+i8pDtK7g+QYlU6IxG7SxM4/VWZ+g8ax1dRS/WlXlTRsRvoWdJxozwD04tNNbNkGp0
+	axJolCj/lLEwMAAdIsWC6b31+mtHB6S5BXy25e0PEIrRDPpvyYhhgHkuNieMEPi/72m0yQbELS3
+	Vx/zHqNZOuDe9aQy/oS3Mj/vjL+Yhw==
+X-Received: by 2002:a05:6512:1384:b0:5c1:7da5:7171 with SMTP id 2adb3069b0e04-5c1bc844a07mr10352910e87.56.1795980961531;
+        Sun, 29 Nov 2026 11:36:01 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.35.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:36:01 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: [PATCH] serial: samsung: Handle clock enable errors in noirq resume
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,38 +100,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awx8-p5_ylfbt2Gd@kernel.org>
 
-On Sun, Nov 29, 2026 at 09:29:02PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Nov 29, 2026 at 07:11:09PM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Nov 29, 2026 at 07:05:29PM +0200, Jarkko Sakkinen wrote:
-> > > This installation of the series is mainly published due the improved
-> > > draining code that filters according to the key type. Teardown is further
-> > > softened by a dedicated fail-tolerant WQ and chunked reading.  There is no
-> > > rush to merge this but getting the influenced subsystems to review their
-> > > part would be important and valuable so that we can start planning
-> > > scheduling with likely earliest ETA of v7.6.
-> > 
-> > v7.5 lands rhashtable migration (from assoc_array). For neither there
-> > is a perfect timing to land them as they do a "from old to new
-> > world" change but by staging these "vector fixes" the whole process
-> > is manageable. Nothing that unusual or unforeseen.
-> 
-> Although getting patches up to chunk based processing would make sense
-> already for v7.5, if that is possible (with a relaxed tone, would be
-> nice that's all).
-> 
-> That would simplify the changes for key_type_dead removal i.e., this
-> patch set, and we would get part of the code that needs to work properly
-> into production sooner.
+On Exynos5433 TM2 and TM2e, the audio UART gets its controller clock
+from the audio CMU. If the CMU is runtime-suspended and runtime PM is
+still disabled during noirq resume, preparing the clock can fail with
+-EACCES. The S3C6400 resume callback ignores the error, attempts to
+write the interrupt mask without acquiring the controller clock, and
+releases an unacquired clock reference. The clock framework warns
+when the enable or prepare count is zero.
 
-For chunked processing I could bring up keygcbench to kselftest. It's
-right now a C program with eBPF probe (also in C)  but I probably want
-to port it to Python (while keeping already function eBPF probe in C).
+Return the clock error before writing the interrupt mask. If enabling
+a present baud clock fails, release the controller clock before
+returning the error. The PM core reports the error and continues
+system resume.
 
-That would also help catching up some obvious perf regressions in the
-future.
+The drafting input was the source
+review of the noirq clock failure. Verification included source
+inspection of the clock paths, an ARM64 Exynos driver object build
+with CONFIG_PM_SLEEP=y, checkpatch, and git diff --check. No runtime
+or hardware reproduction was performed.
 
-Br, Jarkko
+Fixes: a8a1781b8726 ("serial: samsung: enable clock before accessing interrupt mask resister")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ drivers/tty/serial/samsung_tty.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+index 7ce8f2f993e21..72018a1fbd87e 100644
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -2103,14 +2103,24 @@ static int s3c24xx_serial_resume_noirq(struct device *dev)
+ 		switch (ourport->info->type) {
+ 		case TYPE_S3C6400: {
+ 			u32 uintm = 0xf;
++			int ret;
+ 
+ 			if (ourport->tx_enabled)
+ 				uintm &= ~S3C64XX_UINTM_TXD_MSK;
+ 			if (ourport->rx_enabled)
+ 				uintm &= ~S3C64XX_UINTM_RXD_MSK;
+-			clk_prepare_enable(ourport->clk);
+-			if (!IS_ERR(ourport->baudclk))
+-				clk_prepare_enable(ourport->baudclk);
++
++			ret = clk_prepare_enable(ourport->clk);
++			if (ret)
++				return ret;
++			if (!IS_ERR(ourport->baudclk)) {
++				ret = clk_prepare_enable(ourport->baudclk);
++				if (ret) {
++					clk_disable_unprepare(ourport->clk);
++					return ret;
++				}
++			}
++
+ 			wr_regl(port, S3C64XX_UINTM, uintm);
+ 			if (!IS_ERR(ourport->baudclk))
+ 				clk_disable_unprepare(ourport->baudclk);
+-- 
+2.34.1
