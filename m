@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795946133;
-	b=J0nq0a7FetySaCPBw0RI2cg3XgYnBKny2qcuGISruokz0mk++IuHLFT+VydA+db19fKw
-	 VGPlvOXzX4C+TVjaM29EotTIlAmCRs1himLRGLYD2Ujc3ydGcicD5OuVCooBqb99LOdtB
-	 B7PJ3tDgap0mYBo46i2H4VHCkfNEB8j2zp6tSB2c53dv7/jP4v/uWjMMh3oTqOy/Xx99i
-	 U5WF/wNNeaJIn5zXwWhJ5C1aYaXrrBQlcSBBayumV6jR4j/5BHFbSRMXIhBV8gS1wkEoH
-	 NPKv7ZvxPf370Uer27xzHhGhkr7AfNtZ4yGPm2YEH3+gZWKz4GnDHYVzvPiPRWBVeUQ==
+	t=1795946370;
+	b=ozhnbtQ+W2Z07FH2ObyR3uohGteh+D/4xf8KzSfcnwS7cgCBYG315G8ZZ51rY+uBQwCG
+	 jW4AJFKQScybGsJyZxqDQaSqD9QBm7n07h6k9qEZDKGIoxMDgouXdL5VyY3PMNvaJO7PZ
+	 alECer7jEFB/3laT1hMGwdQbxnjVsfwUHPv6+Sf8B/eI3+JyDFUNwgSjhCfV2qq/xEaKw
+	 inr4Ecu91wQHE2KALj11B271w4GjyOLJIeS7hQuke4Rx9Y7RGDYrzCpd0VKIC0t5oDwiG
+	 //4ukC7bDyKOOpM/16ckDj43ASLQdYMHjCIMtqBfE2fty76xTerFjclLVScryz8NOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946370;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LMz2YIv4QM+RkGiWVq25tIaPgyGAwYex2a/lKh/VQ7I=;
-	b=V5G3/L710k3e9LhxM74vS/AO7dznCol6XqMeqbFyLH+jx1BRcvs+VkpAIX6iHc5YlWKA
-	 YoboAXyc0uGhbo9rzJiJwIXKHX1UTqd18uTatB6nKQEchIiFBZvpHygy90pIxrbB13MkX
-	 BQbNs5Ds4lV10P6cs0DHotVAXXnvP4W4cNY15JZS4vxsMQhqVsLJcX9Uwlbm9IsVgh8s5
-	 1StgT/ETr/GZOEOCDQptJCnqrDeuQ0F0VoqNh56XJ0wtsYooL2baKWEsiG5NHC0erVtKO
-	 lWbHfzSe0KQjPS541w2fgtaQZpoGuB+Rgd6KVgXPAd10fLsPnSn0GBX81znJSTf/70w==
+	bh=n8DkK/udYxorlFhnMKVreUMStE/0uxjtcsSQQ68hIko=;
+	b=oUC7jxU9j7ZAPQpzgOPVQ5DJLn9REZlFyQRHP6Ck/f3YKc4lZdQSCOqahBhA5gKLIeiU
+	 ywxC2MVZU5BRJy/+P8sNC12h3iVNX6QB2opRLwZ4zbmL/fS6VdnmQqRulwdR5pjjPriCC
+	 r/ZyxLagcZ8Hzczrg8BzoFNjTGhfaxo9/v4V4NZpn+1PzQ/8GgEo/AFDVrK7+3nWAp+7k
+	 MpMITfvJWD4ayFP2nQdwiT2j/84lSz/A4wNUgQojzwLfiTVdn/cg1wYZGDoNp5u1Ku5P5
+	 2+a+PknhY/MV7cyAO7HvTNLm/ll9cDyeQh9F6HWMayQJGSrPsb75M0NgIaSjSrdsggg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niSiZb4F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSh2m7qO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E29606A31C;
-	Sun, 29 Nov 2026 09:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25FED606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:59:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niSiZb4F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 979201F000C1;
-	Sun, 29 Nov 2026 09:55:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RSh2m7qO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3CA1F00898;
+	Sun, 29 Nov 2026 09:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946132;
-	bh=LMz2YIv4QM+RkGiWVq25tIaPgyGAwYex2a/lKh/VQ7I=;
+	s=k20260515; t=1795946369;
+	bh=n8DkK/udYxorlFhnMKVreUMStE/0uxjtcsSQQ68hIko=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=niSiZb4F6BM11ono9W2DItvMA+YcTkfJIwGKaVfU7f6y2MV28s7skzxG5CeyX3E5F
-	 LluoSoDZp4efK89gsf8c9WuetwumAzQL4e46jyLwCskxYvg88LbkDlqa9Jzf2bpK/o
-	 qZ/NmNLmdnT4YAWcoD6bxe4vxhHXUAnpJdDMejqUWfB6x9t0j2M2UgVRa0R3nTaWIj
-	 FrQcamIdtD7fTQhRW1UhT8NDnnx4x1bRw2XJjprB/zxXKWAaJIGYO/j3VCyM2pxlue
-	 JJlJfCGUqkBb+82W/8pYc4zv66QhFDulBOD5ke+FZCvnOuImz6qETh36THh6ATs3Zl
-	 m9HTXZISTEvvg==
-Date: Sun, 29 Nov 2026 10:55:28 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
-	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Flemin Jose <flemin.jose@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, virtualization@lists.linux.dev, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: virtio: Add Qualcomm DCP transport
-Message-ID: <20261129-spry-meticulous-anaconda-3ad018@quoll>
-References: <20261126-jshekhar-qcom-virtio-dcp-v1-0-7b49bda74916@oss.qualcomm.com>
- <20261126-jshekhar-qcom-virtio-dcp-v1-1-7b49bda74916@oss.qualcomm.com>
+	b=RSh2m7qORCgmN3vsZOl8GzvJfC71cjiALbLuUwmPkL+PqIpWkodl6tHSyilhzzHvH
+	 xPCM46lKVIjGaXUeLIzoMpQJzA+WPuZO8eWXU9sHCN9OkeB9ACEIbFZbNM3hZ89fDi
+	 /9ewRrKzisXGZwsoxQbOWge3WmLKhGg5Yd2OJSG/g0vFJQo8//lBQzkb5i9TILkW3u
+	 gpFs/2dM8GfcKd+KClSYV1KnJaKZs5jE+DEvMDxMc7jDh6+VEG8EBOClKGnHhiS6HU
+	 voH1VmtZJqYQOrZLORpzhCiNoWt2PUTImjgr/xT7Gk6OnPpF9ka4YxC3h+/DeshJCe
+	 FpA4CR4v+h51g==
+Date: Sun, 29 Nov 2026 11:59:21 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Shradha Gupta <shradhagupta@linux.microsoft.com>,
+	Thomas Huth <thuth@redhat.com>,
+	Sourabh Jain <sourabhjain@linux.ibm.com>,
+	Pingfan Liu <piliu@redhat.com>,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	Anton Blanchard <anton@samba.org>, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Russell King <linux@armlinux.org.uk>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] kexec: use phys_addr_t in generic
+ crash_free_reserved_phys_range()
+Message-ID: <awv3eVjAiS-5bdk2@kernel.org>
+References: <tencent_0EE98A1C2110785434DE9692533FF737DD07@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,112 +67,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126-jshekhar-qcom-virtio-dcp-v1-1-7b49bda74916@oss.qualcomm.com>
+In-Reply-To: <tencent_0EE98A1C2110785434DE9692533FF737DD07@qq.com>
 
-On Thu, Nov 26, 2026 at 11:53:59AM +0530, Jayant Shekhar wrote:
-> +maintainers:
-> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-> +
-> +description: |
-> +  Qualcomm DCP VirtIO transport. The IPCC power-notify channel and
-> +  associated interrupts are required before the transport can access its
-> +  MMIO registers. This is a Qualcomm-specific transport and must not use the
-> +  generic virtio-mmio driver. The DCP VirtIO function is described as a child
-> +  node and is assigned to the registered VirtIO device by this transport.
-> +
-> +properties:
-> +  compatible:
-> +    const: qcom,dcp-virtio
+Hi,
 
-Both this and descripton feels like describing driver.
+On Sat, Nov 28, 2026 at 04:19:03PM +0800, Jingyi Sun wrote:
+> The generic crash_free_reserved_phys_range() takes the range as
+> unsigned long, but its only caller, __crash_shrink_memory(), passes
+> resource_size_t values from crashk_res / crashk_low_res. On 32-bit
+> architectures with a 64-bit phys_addr_t that do not provide their own
+> helper (e.g. ARM with LPAE), a crash kernel region above 4GiB is then
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts-extended:
+Which helper that would be?
 
-There is no such syntax. Please use existing sources as an
-example/starting point.
+> truncated to its low 32 bits when /sys/kernel/kexec_crash_size is
+> shrunk: free_reserved_page() is called on unrelated low-memory pages,
+> while the pages that were actually released from the reservation stay
+> reserved forever.
+> 
+> This was observed on QEMU (virt, cortex-a15, ARM_LPAE, 6G) with
+> "mem=1G@0x40000000 mem=512M@0x140000000 crashkernel=64M@0x150000000":
+> after "echo 0 > /sys/kernel/kexec_crash_size" the HighMem zone's
+> managed page count stayed unchanged, while the low-memory zone grew by
+> 16384 pages (64MiB), i.e. the pages at 0x50000000-0x53ffffff were
+> "freed" instead of 0x150000000-0x153ffffff. x86_64 with the same layout
+> behaves correctly.
 
-> +    minItems: 2
-> +    maxItems: 2
-> +    description: The VirtIO-MMIO and DCP power-notify interrupts, in that order.
-> +
-> +  iommus:
-> +    maxItems: 1
-> +
-> +  iommu-ranges:
-> +    $ref: /schemas/types.yaml#/definitions/uint32-array
-> +    description: |
-> +      The firmware-visible IOVA range, specified using the parent bus's
-> +      #address-cells followed by its #size-cells. The DCP transport uses two
-> +      cells for each, encoding a 64-bit IOVA base followed by a 64-bit range
-> +      size.
-> +    items:
-> +      - description: IOVA base, high cell
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +      - description: IOVA base, low cell
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +      - description: IOVA range size, high cell
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +      - description: IOVA range size, low cell
-> +        $ref: /schemas/types.yaml#/definitions/uint32
-> +
-> +  dma-coherent: true
-> +
-> +  mboxes:
-> +    maxItems: 1
-> +
-> +  mbox-names:
-> +    const: dcp-power-tx
-> +
-> +  display-subsystem:
-> +    $ref: ../display/msm/qcom,dcp.yaml#
+How is x86_64 related?
+ 
+> Use phys_addr_t for the range and the loop variable, and PHYS_PFN() to
+> derive the PFN.
+> 
+> Fixes: c0bb9e45f3a7 ("kdump: Allow shrinking of kdump region to be overridden")
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-1. Need full paths.
-2. Fails tests, fails merging.
+Other than nits in the changelong the patch looks good, thanks!
 
+> ---
+>  include/linux/kexec.h | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/kexec.h b/include/linux/kexec.h
+> index bac11e940e74..e21dcc316bf9 100644
+> --- a/include/linux/kexec.h
+> +++ b/include/linux/kexec.h
+> @@ -484,12 +484,12 @@ static inline phys_addr_t boot_phys_to_phys(unsigned long boot_phys)
+>  #endif
+>  
+>  #ifndef crash_free_reserved_phys_range
+> -static inline void crash_free_reserved_phys_range(unsigned long begin, unsigned long end)
+> +static inline void crash_free_reserved_phys_range(phys_addr_t begin, phys_addr_t end)
+>  {
+> -	unsigned long addr;
+> +	phys_addr_t addr;
+>  
+>  	for (addr = begin; addr < end; addr += PAGE_SIZE)
+> -		free_reserved_page(boot_pfn_to_page(addr >> PAGE_SHIFT));
+> +		free_reserved_page(boot_pfn_to_page(PHYS_PFN(addr)));
+>  }
+>  #endif
+>  
+> 
+> base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+> -- 
+> 2.43.0
+> 
 
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts-extended
-> +  - iommus
-> +  - iommu-ranges
-> +  - dma-coherent
-> +  - mboxes
-> +  - mbox-names
-> +  - display-subsystem
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/interrupt-controller/irq.h>
-> +    #include <dt-bindings/mailbox/qcom-ipcc.h>
-> +
-> +    / {
-
-Nope
-
-> +        compatible = "qcom,hawi-mtp", "qcom,hawi";
-> +        model = "Qualcomm Technologies, Inc. Hawi MTP";
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-
-No, really. Neither needed nor correct.
-
-> +
-> +        virtio@9be8000 {
-
-Not correct, how this can be in top-level?
-
-Best regards,
-Krzysztof
-
+-- 
+Sincerely yours,
+Mike.
