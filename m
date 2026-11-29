@@ -1,53 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979438;
-	b=q58UaQRDDbOMRQFIN674kVbwjNc3MebyR03jV0CpR5lq59TyjY6kmszMXFLyNtzzzzwA
-	 PDcgyuHVj9sFACZa7snt5KVLdGw3arpib4ahDQZZPBdsLzZtDpEVOh75xrkvnysGF7zPi
-	 mbRL2v3kCmfUtAVMBdgXRE5JAAgcwAjMQlkArqSwiOptOjSrI1sSoRVvZiJ1flWqah5tP
-	 nzxywRjf2k27ojmn9jxKSXFao+3oUHrXR8O98Q7g7Amdpk7o/OYpj5M8uJXejGxdUr6Ba
-	 qJ2taAaxl6syMG5m3cVZ/yeZgEDT70uF0VoHEyHZuE/hch9Mr4LFqQAjxqRc49MJ9Gw==
+	t=1795979435;
+	b=KabEmXi2DZHpSwvzO/Q9X5nx7U3ktCbWDDskXEFlPjzCWPS7PIx64xQ6cDYtkg9rRhak
+	 PT5tSEtQ6EHdNBNzr0dPvMCmVWET97a7WcM96G1kC6zLiYjlL6Pxm53LyphWW8pm0h9BZ
+	 Gspi4wTzYCHDGtuA3K53j6ocWih3JAEMqcC7Rze3+meAJjCeut8c3wWXLwyOl8t3GC66k
+	 S8OFP94+4579gpMnUAylMfl9vkxciiw5/ADhz0zvK478j50zoglp7r0zM+7p/K+DEJZ/W
+	 5YXaGGl1gTUIkD0OT0FqG6KPBG8b+mHvlhh4HVqMUpwp/xi5F0cP0KS6f/iYDl57Gsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979438;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=klg+tUhTup52UOVun7jgtIw6hAhw/+mzeUdZoEbq4dQ=;
-	b=kci1niqWJveOi/NQ833APNoZkmge5I4vg/dy+yamjQZRJ3mrXJMbhCET0gXS3sV/lGKX
-	 iFNIj97hFCBZcJs7odm2uMlT4LuwRB6GQSi8xIq9obA54F16ynU2jL9/M7MYdYVPWyDIE
-	 iLKsZ1cN0g3/R2ywKZkjm7Aj80631c+lH7BKfQnoaVssOaYhJhNkC5RRNlv82XLcZ5SEp
-	 sZDZ8kXg0ouzxU8Cy4MWmKUvPjOusOLyy/UDxwH21IrPIvSg6C/KthRKwm9+kIl+ND0pu
-	 5g85EJytCfVC22t2PqsmFTaCjPpM233U9sr5FJG8kT43XD0rg5pbMbo1+qx2YaNaNqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=12HSyjQ8kNgnDOmnzWuJEapznmWz9W4u27+aWOGucIs=;
+	b=pZMSHGnl3P/UnhuefkFIKHyu0kPfeBAYv6+K9TWCD0c2JzdDWU+FZH3OPIZhxyLbw610
+	 CZ29B4PsSjSeRmzfJakCA3uurf33rFn6AKbpfICY0G0BZq1KU+D4hEFRRK8iHeMQ3HliG
+	 Au7h4e9VoMhcbnAKv7kZkRjv/pB2GMsjGUJBlhSFMgaCI+wpR3IyTZfGlNKX/STd9pFcb
+	 HxhR5B8vsoHwrLvykZZM2MQdF3+p2VWBRDGOuuchq+qRlC/GJElpj7BBnvmcnvt1TF6ea
+	 sCv6vbvbQvxMQaEUQFjBD8zr5/W6EiGcsXdASTgqQBhtgFV/dWVDqj4yTvMbIwWdCVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2Ey9Ur1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkvdOLC;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E085D606A680;
-	Sun, 29 Nov 2026 19:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2706B606A339
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:10:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2706B606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E2Ey9Ur1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1937B1F00899;
-	Sun, 29 Nov 2026 19:10:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979437;
-	bh=klg+tUhTup52UOVun7jgtIw6hAhw/+mzeUdZoEbq4dQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=E2Ey9Ur1Fsot+RAE49TP+YgPaGRfVbCEIxOHDlpwX63xEzd8xppJobWaMntkv7cRo
-	 RxniXcCgX/4msmaamsolzUh4kqGZ12JarfJTnL6nBUa8Rn7ZqD6YRv3/53c5OypC5L
-	 6te/4dfP3EmcgocVKNADBHjBbH9o2MXIQ50r4aw7HPWknHmQiohOjrHYHhH1hG2uSf
-	 +KnbhKBGGG+H7lb/bzvOq3kcLOnYchaSx+AtVIKY+qiBH2zjUZGOq9D0MA6jDmbMmY
-	 teX/uy93xx/iuwbmBN7jwuZIOE3G4OQvGb745fRBny/8jGAW0zzXipYlnUSE98EfHB
-	 cgJj3syulesUw==
-Date: Sun, 29 Nov 2026 09:10:36 -1000
-Message-ID: <e7400e9857d370843a5e9f099ca470fb@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org, alexei.starovoitov@gmail.com, cgroups@vger.kernel.org, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org, cuitao@kylinos.cn, ameryhung@gmail.com
-Subject: Re: [RFC PATCH v14 1/4] blk-iocost: add BPF struct_ops cost model support
-In-Reply-To: <20261118131029.797007-2-cui.tao@linux.dev>
-References: <20261118131029.797007-1-cui.tao@linux.dev> <20261118131029.797007-2-cui.tao@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qlkvdOLC
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-9496473b511so1163748185a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:10:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795979434; x=1796584234; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=12HSyjQ8kNgnDOmnzWuJEapznmWz9W4u27+aWOGucIs=;
+        b=qlkvdOLC1PWuJ6KHZigVPF0mtMMzHwAAhqG89+jg/RRZtkKbZ6x9PDk2+UwWmvRElK
+         CaziS740iNL8D4IlaHZJ0EsqQGbJG7QHdNf6XVJRmC9yDORnyrFCSxGFNxaCsdfKafWi
+         LBygCbJpMbtNXM7TIYvu3OYilK2nRqieUdjXi2fbDfUC6O6IHNV1C5/O8ZvJ/8fht/n8
+         HdDSCiKmdXB8X6rzhzZjCm6DJuPL2AGGltvJZCyeiFc3Sbjpg2xSlYTeNX+fm/0goOqJ
+         UCyytGTkY369qplRFsQk9Dwj6yEd9dYJkgVloiMGOmW+oVdBIVlnvQjj09JzuMwZ0zBo
+         kmyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795979434; x=1796584234;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=12HSyjQ8kNgnDOmnzWuJEapznmWz9W4u27+aWOGucIs=;
+        b=hAgJLoHPhDT2T98xVMMyFXH4QR/itEXEpseyn14mg/q2SYnLm2nJTH2JPuIaN20Mku
+         p+oqKCmKlbO6kXN0jwzjHMN7X/2r7hJwk3cJg3rDGWRT6EPf7kF4iUGek9vGyzTfkFAH
+         XD53dBMCKiz2TAhY+3W2rOmgHSF0M1f6KwXmEFQmdARt52iUcsh8xDq6xZLjDvp0K73Y
+         Dba+cuKh46cnJGoFXHpHhdCheURfg8heIO916WFb7WuwCHxNfgbKlWb9J490Fw4cgi+O
+         Up47gtvTfFONqMsdFwKfrhRS87EbuCqSYNMt41VArrxpBcE0wFNNpbUkUfQ6Xwcy8IGO
+         XBMA==
+X-Forwarded-Encrypted: i=1; AL+hErGeKWiCbv9Zv35xdx8aKmvPUwudmRViOZCo76wUQh8/wFOKV9Dw3XAw/0ZDcmk6Et2hYwhkDobS0d8ym7w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+U3cQnUuRMWdiWPR1hqkQmSOWcjs9flAmNaG7qfMmYQxBqmbGD
+	s2JGSld1v+85MiiFwey65pX6eFKJ/zRqsvsgmzwcsztuZhqg+wDA7p07V2yaMA7dN6U=
+X-Gm-Gg: AZFdTZdoQAsRQwoTzGjEm+i9R9HEW2sFpR24a1hkg9x1wWr6yf18zPrzV9g7FDVxaVn
+	AAC1cLWFWWq/mD7+iDD4+Jw41E+gklt0FC1fKjadWwnkpHjLDzKtXrk0aYXAxK1uu2g3VJ617QI
+	Gx3zecnQ5G4x66X5n39SiWBTnLnKoenvq4cmPKHI7uuuIDKFMUBjFLOBdwQVLSzx6d9DBH/wqzQ
+	eMTSQ65GIo+DzSQ0Tivx6S8KhNtGfqJhtQTrJDJbJDWc3GfrPIh5XgTV/83eXjKYxOqphnl3h7E
+	9SIgiLqs5w5McFbjSKnyXoVMZAIMVkHAXyafNIM0UDEgbMzWCNxu8FF6MYmJ7PK6QRpHGe14CmZ
+	/5X819MCq1K/ckvU/P8H3UnGRlYkU5E+8+zSqMVqL5aFDhiF2STIbgaABh9AzGKHPn6CsdYC/u7
+	bTc8DDBo9YHZwTT4k0lkW8uqHFOKz96NlzH7jKSKOAVApSVYw5aAESwgfw3Nodt4CioN6SUtYAd
+	Wpae7xEol2+VUvTQuMPpHnw3u5Bup3db6fnhq7EJwUWOqoDYR28AVpTeBpJYUBHzHHIRhXzlWRT
+	hF8Rv9LMbZ8wc39eEKjbLzz+az6OrQZgO5DPQ/lLUpoOtzTz5rYv2dcnuhNJmHhOy27w/8Ayhu1
+	wIE45pYt8uhFABSL+eLb7xQ==
+X-Received: by 2002:a05:620a:1727:b0:949:8109:67e7 with SMTP id af79cd13be357-949b3815a51mr5705896285a.36.1795979433953;
+        Sun, 29 Nov 2026 11:10:33 -0800 (PST)
+Received: from runnervm3lb7s.1twmjawpi4yejnswvcxnlxfa3a.cx.internal.cloudapp.net ([68.154.54.97])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3c2abesm2349638685a.26.2026.11.29.11.10.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:10:33 -0800 (PST)
+From: TAKANO Mitsuhiro <takano32@gmail.com>
+To: Vaibhav Agarwal <vaibhav.sr@gmail.com>,
+ Mark Greer <mgreer@animalcreek.com>, Johan Hovold <johan@kernel.org>,
+ Alex Elder <elder@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
+Subject: Re: [PATCH] staging: greybus: audio: bound sscanf() string widths to
+ NAME_SIZE
+Date: Sun, 29 Nov 2026 19:10:33 +0000
+Message-Id: <179597943322.2192.3402077950481261767@gmail.com>
+In-Reply-To:
+ <20261128-b4-greybus-audio-sscanf-bounds-v1-1-0477ec86d253@gmail.com>
+References:
+ <20261128-b4-greybus-audio-sscanf-bounds-v1-1-0477ec86d253@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,73 +106,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 
-Hello, Tao.
+Hi all,
 
-On Wed, Nov 18, 2026 at 09:10:26PM +0800, Tao Cui wrote:
-> +	const struct iocost_model_ops	*attached;
-> +	struct bpf_link			*attached_link;
-> +	/* either NULL (linear) or ->attached */
-> +	const struct iocost_model_ops __rcu *bpf_model;
+Sorry for the noise (and for the earlier HTML reply that bounced from the
+lists). I missed Greg's policy on AI-assisted patches in drivers/staging/
+without hardware testing, so I am withdrawing this patch.
 
-Can you put these inside #ifdef CONFIG_BLK_CGROUP_IOCOST_BPF and go through
-helpers with stubs where they're used outside the struct_ops code, e.g. in
-ioc_cost_model_write()?
-
-> @@ -2657,6 +2723,41 @@ static u64 calc_vtime_cost(struct bio *bio, struct ioc_gq *iocg, bool is_merge)
-...
-> +			cost = model->calc_cost(bio, is_merge ? IOCOST_CALC_MERGE : 0);
-> +			return min(cost, VTIME_PER_SEC);
-
-Maybe calc_vtime_cost() and calc_vtime_cost_builtin() can take IOCOST_CALC_
-flags from the callers instead of the is_merge bool?
-
-Also, what's the justification for capping the cost at VTIME_PER_SEC?
-
-> @@ -3535,11 +3680,12 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
-...
-> -	seq_printf(sf, "%s ctrl=%s model=linear "
-> +	seq_printf(sf, "%s ctrl=%s model=%s "
->  		   "rbps=%llu rseqiops=%llu rrandiops=%llu "
->  		   "wbps=%llu wseqiops=%llu wrandiops=%llu "
->  		   "flushiops=%llu\n",
-
-ctrl and the coefficients describe the linear model and don't mean anything
-while a BPF model is selected. Can you add a name[] member to
-iocost_model_ops and print that instead when the model is bpf? Something
-like:
-
-  252:1 model=bpf name=<name>
-
-> +static void ioc_bpf_unreg(void *kdata, struct bpf_link *link)
-> +{
-...
-> +	/* del_gendisk() is in progress or done. ioc_rqos_exit() detaches. */
-> +	bdev = blkdev_get_no_open(new_decode_dev(ops->dev), false);
-> +	if (!bdev)
-> +		return;
-
-Looking the device up by dev_t again here is what makes iocost hold its own
-reference on the map and handle the window after the bdev is unhashed. I
-wonder whether it'd be simpler to make .unreg the only detach path:
-
-- .reg keeps the device reference it already has and stores the pointer in
-  a private member of iocost_model_ops, like hid_bpf_ops->hdev. .unreg
-  reaches the queue through it and drops the reference.
-
-- ioc_rqos_exit() runs under rq_qos_mutex and can't detach the link
-  directly, but it can queue a work item which calls link->ops->detach()
-  so that the usual .unreg runs. It'd need to hold the link for that,
-  maybe with bpf_link_inc_not_zero().
-
-The link holds the map until .unreg has run, so iocost wouldn't need its
-own reference on it. The device reference would be there only for .unreg
-calls which run after rq_qos_exit(), from the work item or from a link
-close racing the removal. Can you add a comment explaining that?
-
-Thanks.
-
---
-tejun
+Mitsuhiro
