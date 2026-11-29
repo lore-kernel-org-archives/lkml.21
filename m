@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795955766;
-	b=bpmwXhuC7khc/NT4WGw/q+lFZMTBG4+cUuEyYVXX2xfta6CdXc2CfZPAjRlD1SE4Io4+
-	 Ku0MSmuEpK3iy/dZGRDzzmweUezjq7xp1kNvRhjS+Y0X2itSZXm8gZ78OxM9kVCrGcGzM
-	 maZiNQJ0LnglRtXVOKkywi/Te8p79jSKHzzAu1/NEob8B7atB74LB238MXbVPw7M9vp74
-	 K3DNX8ywRACLzeKbopODxYpwWT7eYySfsTyr7dP8CLWygUHiMLfTTKtsVfdObb144faF1
-	 3zCnFmxQxCFPAkQ7DydjkrestbmaQfI5GaX3ceMUtT3s8G3q2YICVqj5litD6KFLgDw==
+	t=1795955822;
+	b=ziqmsAlWgr4Nuh6Do0w5QiwMn9S1jvMrV88+a+ecSLTACmbRtibCwwM3MlfhwrjDskUL
+	 wjJL6l8jyiJkJAb8jrLIpIqTc8QOiVZAaBBlpDOx+6NbayWHx0bfRRqgTUFgCPr/GDAUY
+	 G2XNIJl4bRUREi1YQwN6YMSSg1yxKiYOhP8o0Z1vadEy8F7CQTw9Z0VhMNvmJ7E9rmAHJ
+	 +YZ4G2sBWPuUtpQsstVElwLyitLW+T4j5cA/gbMpTI8lNQknFzHktQ7b4ue8UzUUPnzyh
+	 CNlb1DwhcSwJiV2WuuQvHmhvhFVcQe8rqgsi0WUcIeb/qI95AgcixsbKE9jf3MdQ/5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955766;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=OL4Iq119Jc/1l6KFwhM3T2P6H/ELSBFHrcug/h/tgGU=;
-	b=HdzcpXyVt9YWQRLKt8SMKsKpozJn5BPdkuNgvIBEowL+4ZKGcsGXWq84O7aFpBa6Y7A8
-	 VVWIws2TF4bVLDnle83maM6gt9luiDRECFO2E8HCYLPxNw0pVLNEjJKJcBr4pfsQbew0U
-	 kG0AlGHkN2huvOZR7lbnNrBKpNbBQRLsVM1b1TuJkWA56F+EQXxDGOKBZf5Ou8b7Omw9m
-	 eyOgwxd0z7UI86N0VyOxllkSSpHser/4QEQNgmSiPrd/tuA8X+vu4BXu3lmXQN/TNDyhk
-	 1kT5j7TZmnRAyhpGoNT74O2Wzkfwakg87C743u2DcW7VpNdiQ3JvysOjJ1wi70FJUyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955822;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TPt5OK/vAHQNFfyV2w2mEiNukgPSwLY8xg+aSN42nyc=;
+	b=Ri45GJCYrX9u2QmcLYx3bQ1d/vHZjdzKfyabl7MAQ01+vv0fo9+cYsXU0vurVdoMHsQ3
+	 pSuf99wnMk5jeWgkQ3JNUYc69acyRlxFa5gfIIaaZIgtPSzkIlMGRfyV2c/2nU984Qu9p
+	 TeeJIubW2cjAR16q0xElHDCCuaVho9UJiJclSeELVif0/AJi8ihW0GJjoqzHdTQCI7QTn
+	 ct7HfD3lpUtgo+yjKcjXU6/3LgXMWxu/xp0vrvxtDPSHZWNMKO0Co6qPfYT7FIHCJt8dr
+	 DENiqgZ7b27poA0/Fb7TmLHwUPiO1pvkPDj4yjyB4+J95V6F5SkZOuxpVdYS9+/mYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4CQGhzq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sebyxo7+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D7A606A323;
-	Sun, 29 Nov 2026 12:36:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D586606A31C;
+	Sun, 29 Nov 2026 12:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4CQGhzq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DCAB1F000C1;
-	Sun, 29 Nov 2026 12:36:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955765;
-	bh=OL4Iq119Jc/1l6KFwhM3T2P6H/ELSBFHrcug/h/tgGU=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=J4CQGhzqGucUFLO2ymUA1XTsYHCNmlcH8XAIsRIRLOZs5ADnUj+9uVBy/1KJ+VPI9
-	 I3RZlk29pRgWqZPp8KZu36QbprUAiu862CvAzihx/I0Owu3xQqncg5Y/V5VchWrRof
-	 dTXPiKMQpX4E3SMGyNKRxpbm+mjACaDhofF632ngUFLDyq5fyr2Vi+Rtew9xA6zfpw
-	 xLXlIgb+DjatjEg9efQQJ4DQtIbHATGv9iu3qGGX1r/ucZowYnmnQ1aCbjeOrHwkXM
-	 4lmvUVyvULmuzH1rLBVV9n+mHLH0WoHqZdQq5l9JFiFXxX51In4KPctU04gKgeCLXK
-	 f87Yt6MwY9NPg==
-From: Leon Romanovsky <leon@kernel.org>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>, 
- Andrew Stellman <bugs@stellman-greene.com>
-Cc: Zhu Yanjun <yanjun.zhu@linux.dev>, Jason Gunthorpe <jgg@ziepe.ca>, 
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261128191732.30232-1-bugs@stellman-greene.com>
-References: <20261128191732.30232-1-bugs@stellman-greene.com>
-Subject: Re: [PATCH rdma-next] RDMA/rxe: Release responder MR on receive CQ
- overflow
-Message-Id: <179595576258.1478132.2686542613834297770.b4-ty@kernel.org>
-Date: Sun, 29 Nov 2026 14:36:02 +0200
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sebyxo7+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9EC1F000C1;
+	Sun, 29 Nov 2026 12:37:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1795955822;
+	bh=TPt5OK/vAHQNFfyV2w2mEiNukgPSwLY8xg+aSN42nyc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=sebyxo7+81Ss2iJUHIRoRCdpIk4/eSPFn+lAQJ+Y0vpGeMQvBLiNbVpsiGV5fa1vf
+	 CG/W0Ny6sSGUnsgYSObEb76Z2ehdFvWWPtNF6PDemDsmTdSMRWf3x6Yu7q3vJMdZb7
+	 6zmAgK0/8lxOBcyDPCPzsynCkQAqzdeNWzSIS3+c=
+Date: Sun, 29 Nov 2026 13:36:59 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: takano32@gmail.com
+Cc: Bryan O'Donoghue <pure.logic@nexus-software.ie>,
+	Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
+	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: greybus: loopback: change async field type from
+ int to u32
+Message-ID: <2026112931-unbeaten-wrongness-de23@gregkh>
+References: <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,66 +56,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15-dev-3ae27
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
 
-
-On Sat, 28 Nov 2026 14:17:32 -0500, Andrew Stellman wrote:
-> When rxe_cq_post() fails in do_complete() because the receive CQ is
-> full, rxe_receiver() goes from RESPST_ERR_CQ_OVERFLOW straight to
-> RESPST_ERROR and skips cleanup(). For an RDMA WRITE with immediate
-> data, qp->resp.mr keeps its reference, so deregistering the MR while
-> the QP still exists waits for the pool timeout and then warns:
+On Sat, Nov 28, 2026 at 10:29:21PM +0000, TAKANO Mitsuhiro via B4 Relay wrote:
+> From: TAKANO Mitsuhiro <takano32@gmail.com>
 > 
->   rxe0: cq#4 rxe_cq_post: queue full
->   ------------[ cut here ]------------
->   WARNING: drivers/infiniband/sw/rxe/rxe_pool.c:212 at __rxe_cleanup+0x230/0x2bc, CPU#4: cq_overflow_rep/371
->   Modules linked in:
->   CPU: 4 UID: 1000 PID: 371 Comm: cq_overflow_rep Not tainted 7.4.0-rc4-g7cd8495c0f16 #18 PREEMPT(full)
->   Hardware name: linux,dummy-virt (DT)
->   pstate: 61400005 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
->   pc : __rxe_cleanup+0x230/0x2bc
->   lr : __rxe_cleanup+0x22c/0x2bc
->   sp : ffff8000827f7680
->   x29: ffff8000827f7680 x28: 0000000000000000 x27: 0000000000000000
->   x26: ffff8000827f7a20 x25: 1ffff000104feeda x24: 0000000000000000
->   x23: ffff0000c1898c10 x22: 0000000000000001 x21: ffff0000e0b8cf48
->   x20: ffff0000c1898c28 x19: ffff0000c1898c00 x18: 0000000000000000
->   x17: 0000000000000000 x16: 0000000000000000 x15: ffffb8805418cf00
->   x14: ffff00029d6ba300 x13: 0000000000000006 x12: ffff600018313187
->   x11: 1fffe00018313186 x10: ffff600018313186 x9 : dfff800000000000
->   x8 : ffff0000c1898c30 x7 : 0000000000000001 x6 : ffff600018313186
->   x5 : ffff0000c1898c30 x4 : ffff600018313187 x3 : 1ffff000104feeb2
->   x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
->   Call trace:
->    __rxe_cleanup+0x230/0x2bc (P)
->    rxe_dereg_mr+0x6c/0x1d4
->    ib_dereg_mr_user+0xdc/0x220
->    uverbs_free_mr+0x38/0x60
->    destroy_hw_idr_uobject+0x6c/0xc8
->    uverbs_destroy_uobject+0xc4/0x5e0
->    uobj_destroy+0x64/0x110
->    ib_uverbs_cmd_verbs+0xa5c/0x31a0
->    ib_uverbs_ioctl+0x184/0x2a4
->    __arm64_sys_ioctl+0x128/0x1a8
->    invoke_syscall+0x74/0x2c0
->    el0_svc_common.constprop.0+0xac/0x230
->    do_el0_svc+0x40/0x58
->    el0_svc+0x38/0xa0
->    el0t_64_sync_handler+0xa0/0xe4
->    el0t_64_sync+0x198/0x19c
->   ---[ end trace 0000000000000000 ]---
->   rxe0: mr#4 rxe_dereg_mr:  cleanup failed, err = -110
+> The sysfs attribute for async is defined with
+> gb_dev_loopback_rw_attr(async, u), which uses "%u" in both
+> sysfs_emit() and sscanf(..., &gb->async). However, struct gb_loopback
+> declares async as int rather than an unsigned type.
 > 
-> [...]
+> Change async to u32 to match the "%u" format specifier and the other
+> unsigned attributes in struct gb_loopback.
+> 
+> Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+> ---
+> Verification: compile-tested on x86_64 with CONFIG_GREYBUS_LOOPBACK=m
+> (make W=1 drivers/staging/greybus/loopback.o; 0 warnings) and checked
+> with scripts/checkpatch.pl --strict. Checked against linux-next
+> (next-20261127) and lore.kernel.org for duplicates. Not runtime-tested on
+> Greybus hardware.
+> 
+> The change and the changelog text were produced with an AI coding
+> assistant (Gemini) working from the tree; I reviewed the diff and the
+> reasoning, and I am responsible for the submission.
 
-Applied, thanks!
-
-[1/1] RDMA/rxe: Release responder MR on receive CQ overflow
-      https://git.kernel.org/rdma/rdma/c/a8671ee9bde181
-
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
+Odd your LLM didn't read:
+	https://lore.kernel.org/r/2026080354-skater-urgent-31b2@gregkh
+:(
 
