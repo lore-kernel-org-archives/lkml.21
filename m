@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973884;
-	b=qJEkB8Qp6n1W+990+m8erwYjDpapshF00te/0AyMHw5T6msVHrjqOSxAsbJKc+idH3a3
-	 sUYxWFGcLq1csxToZEVtziN8KPKTXqRCU/CtxbYz9FwCsbYPuGOBL8qJ2feuyFV8fR2MK
-	 BkeAGTTpdzisfOLBj7PrmUiFDVKtiaLc//TE8bfwEnqDsAqMiljCOwLb46DVzCnAFMw9Y
-	 /yy7R1M5zv1FVqqAzEgO/2wutv9bqnMGMe/n7BR53wBzhTup5wv/We3xOxYSrKjgN4xrs
-	 rd4GSgH92B3oAdiHZC49ppqB5UjkZ+MRd/4LcuxczUP2pOFGZh391ej/VuWwIOeahpA==
+	t=1795973904;
+	b=2N+zsiFXuXxu7/3hOdPOwhn611Ea0nrzYxIP3JuwQOz5RFjKCMIGvBaxJGdOQtGRxKhI
+	 /0yfZDQfxhDKOkuz2U2qlaUqS5Tx5raZdDEbLOFImf4jeAqJRy4X9uGQG/2DYQBr7mEke
+	 RLTJSOSmAWqQeo44dl5B9sfJB3Z30vR0iNnZlUmLQb/lAVxsqbGBw1o6XWMRKpVp/kuK+
+	 EIZZrMqTY2E2veIs9r8H6G9wM5n6IiGsC4Utc1RKkEev9aKmo/l3AwrOp7VZKrTQqWyRN
+	 fuH6NYuEAmYmDDlfGn90Wzk4AUtWOoUmrqB8Avj/oGlKulW2l4HFDYUCQvFDBsP0cjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973904;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
-	b=4ASlw97tmCELdDHQ47cpwekQqNpkiL5avRgC1/Wf97sqmdF1z5doUtLa/a1MoAEAT1xY
-	 xvA455gKqAaiICCjnzwdeuJEaI8jIiNmm2BdwpubMYzafAny0MNrM4jBQIMi/3CAQnR3D
-	 4HRlFU/LUNWbDfOUNQmk80RL2KPpIw9M+wA+lwUwHhG4E78AB7lUts6jfG2JrR74+PCFF
-	 ivRTSLmVSOTvtTmargogDp778cjHXE6euIvlC6kaG6fHDz91Hr7Ca3/fQzKEBcpYQ8l1I
-	 sbPyvjNRYFED+AulcRG03DCcdB49C1mL2uCSGHqIFBSy9FY0/iP2c2VW+J0OwojUCxw==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=0BkpJ//pg85/5PkwmT9dRFMAcSx0+NUCLXZNYYaM0ac=;
+	b=ZzIXLQxSvCEzGp9GT1ZpzVqYtrjUjCsVPnAy/Ovt0C5vGyOzPYW+54n47B6nw2K9K34y
+	 VXyMiECKkzUAzEcr/0NwMV/I2pJCcz92D2xHiYcDDByaWdyhGTUZV4dcMEpx1TxWTXAZR
+	 fxbJ7LjhuOrC9jrX7jSZeKuujVZHgxkAsQJZlsYJ5+Aza3NyfBcDJOMbF2ix1lEB8kDXa
+	 d9nSD0AO0WlPaWmRKn5nPLcXFmiMdW4zfasKNmNOaiHmltzskK1kP8nyAstz1vpJ1VN6L
+	 JAqe4jpPQv17x8/btQ5taqFTOpf3IaAte44XMw8GL09FUjZXe6HCGRrQHKoJMRrazfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gMNV8qEc;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYFCQaiC;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B916D606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B916D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510A2606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 510A2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=gMNV8qEc
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c6c06b3321so7690203b3a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:38:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZYFCQaiC
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso307622f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:38:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1795973883; x=1796578683; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
-        b=gMNV8qEcwDkUpp6rAkIM5EKCJI+m8FNX+iwcV0NzFvp6VdfOnoDXe25qYZJb08OtCc
-         zfnVxIYUwgdo/mJapLWnGyLQswnZVz1iYpecXWsFGVbmoA9EpSxvNZmO0UrNfyjMfwmO
-         bWdvPGIUJt6BSbkyePsQw08cl5Iv5zfTTZ7Oc=
+        d=gmail.com; s=20260707; t=1795973903; x=1796578703; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0BkpJ//pg85/5PkwmT9dRFMAcSx0+NUCLXZNYYaM0ac=;
+        b=ZYFCQaiC48jbxRp04IyjIPpk3PpFIFUen97fJqpTeiWoAmyQ1IBN+143PxwT1Gd3Ag
+         6dZyVpV7nycG+Iqt1zx214OVFGfef/s/JN9fmWToSpM7aBxvuQS1nHAn5/YSHO59+NJR
+         aGPqPjHymMI2wA25LB7ld+xwE/eRFuq3u/M+cqoN5KcVPeh/STNrPTofSD+SFACtPX/9
+         Nic6qNZckLiGJ4iBofKZXdrdzRVgZpdUwY4Ze0yTMyXqqNTK6HYj/M4awx6GhR5HgnZ4
+         6ypaC7v/1Gnp8fOopspUMioUT72QMSHUX3TmiG2m3mn3urmPVwuZb2lYvjF9CULLQ8jW
+         ZT1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795973883; x=1796578683;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6Nqnsu+dl+OCdFhk9xRWU4MCRgp1xmqQbyg/8HA+x+I=;
-        b=c1j1ochq6vjsnE/3MN3tcdF8geb1tNlMDd99IMWW4LuDk5l9OQJ7lolxe9hYCRC4q3
-         RVxgfMmPh1PzR+4aWAvJ14p7K2wlBs5QwX8ViqcyGe9EmaH1CCMQ4ZYymPZ9//G4/pM9
-         3pH1AZoyBGi2FNPG5rpBTurfvtUmRg0uFMG2ar+nPMD3/VYjMq7BP7nQZdr4zjp5NubA
-         OuxxCpIp3w1SP/yVa6w6s1OrqsCZaYvFDLYeao79Yv24+KFEDKpJgH1D17v21EwPRXGl
-         6n9CxE2jLoduyATBXF4ERZZdxE6QznYl7WCQ6unCejvgFcCSwO8iKPxqRcphzGFwNQZ1
-         cGyA==
-X-Forwarded-Encrypted: i=1; AL+hErG0qCXFOinHyRUeNE5/V1JLpc/YPm7vQz5xw4SKK6+6tYbXlQYLs7QF+/84Z04rHspBrTpycmtUQqa39Zg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YzA9QyV6OaqY5Yfbr56lF0SWAjvJb+KaUDSdAQLayPyuUMNkx
-	/yJdP7x4wpfcmaX3dy6xOViDTY0Jg1soUVsROH/Lun9Ey9dfnIWcD7DGC8hhGVhXAOI=
-X-Gm-Gg: AZFdTZe9eWBa7J56ckS4pqbmApWgRvttH4TNNHDRW+nlnbFr5fMrcBuz3ovaMCxOYwb
-	V3wgbw7/ZvtWMKraO3fUpYQ+Xhg7uD9pXcPi23uoClj7cAnEk3L+H3pTbDvLipoc/bGMmp0FMvc
-	lPQjjFCZZWtlqDHyaZnLynbn44fFmKQueqke9k+AReqXNASJMI694J6RRdXu5JczQLla8Qu2nBk
-	lkwjZVaxksInUeEWBUpT9hZN0Piw4iNO0+8PPxcJ4vLsR4Hv0EDIqOTBrwnRBifYsU/y4zB2MPE
-	MjKaZ3L7ZknzkHQRiJUts6KZPttWsN7YZnl6kAx2OdxDWSiQL8mSZeSg5FRVZFCUq14MKybshU2
-	j4N7He28gPuHXhaDVfqfMCLjzvm5XjTuBeGhSYXf6eA/0K9pvesL6L5CzT0XZzlivVV7mNI0YCJ
-	q6sIbi7pKxpSUEuFIz8M6GYckhW6mQGo4PRE7GZSL99LCYTA8iynJ2sBV8AMqog/BDV/8UcpzBc
-	ZeAGCenBnDZ8EAogdgpSyMFoBuwG/da+wbK+JKLaEmC6j3y/tgkUuD5GbnhIemhOyOb8YAclde2
-	J7ouTvZO5I/ak3qro65m7Klqbx+eup+XVCK3M83YVOvGSc9/2OdsTq8qoiy5/YipIv0RA8ynrit
-	Qowzp+LeHs87XPH3dnxgXxChyDYOkqb3E3LVqSIdroV0BMcn79/S0Qgbj8L7mJFpTZDbG0Qt2IL
-	jLQsmzKUqSfg==
-X-Received: by 2002:a05:6a00:94e3:b0:88b:7278:ebf4 with SMTP id d2e1a72fcca58-8c87bdb41dcmr31378148b3a.18.1795973882966;
-        Sun, 29 Nov 2026 09:38:02 -0800 (PST)
-Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077fe3fsm16612514b3a.4.2026.11.29.09.37.57
+        d=1e100.net; s=20260707; t=1795973903; x=1796578703;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0BkpJ//pg85/5PkwmT9dRFMAcSx0+NUCLXZNYYaM0ac=;
+        b=PzuhZz7GjPStBYZ4vKOCYkl/OFBV2/+Ho3XRl76sjdb7XA7IwstlWJDyIZAQsJSA3G
+         tmkgAFA3trPB57psMNP9XQK2Z4d5sq6jK88fzutTgNGR6BOacw0zHcHDuHXazMmc+IWe
+         U6YMFjszJl8QU/Q+ZabnDoFnqa+m2HSAk4MwVKDcNPsWPFkoFCodr/O3s89OoRIUjK4l
+         jR4Pu2tmXfQUNUsSWXRnJ4RXJfmRxtpAgglpmp/f0uP1f/gMNscLE8mRird1C2cV1sm7
+         KRLAgzqUj1Q2EORJAwvKIj8KTG11CXKd89gswp8mCwjMH5FvdS8+JyaeXKQdyRYGC5WQ
+         sgnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoE8Aqs/Vgu4HWHJh7c3pjYM2LhstOkCCABAtSNleqgaxuvCc135Z423z5X8+jNpQyMjz8rTEO8XgZHa0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bNcmAvsrkWQA+ZqsxCiYogNmgWZgHmnspNVmg5N5AF2zZMmux
+	MH4KBSronpRhXl5osURzAgwfjqH+3xrCIi59zPF/JJlxkNEn8oDCpWVmysGcpxvs
+X-Gm-Gg: AZFdTZeMtaNEZOnKUT6d0eZS/kDe29v6w7UwYMcGXaGuuh4ucarWZrGZBkyooEtaynY
+	YXAhzJjY+Qt6WGrayeT3FHKM98fY8nSBy4hXnZDGjYOrK8pwbWtA4oK5R3dI46xBm5VZfDMTHUF
+	bPmSSYfYy9lY2mJ4MVQUY/cm4EvuuwwzC3n6h+Z9EbKieo1yBrVsErGWgyupYvdItBhfXs+cycc
+	59lyPeYtmdfQcTAODcWWMrzTYg7OrIak/8GZGm6cEXYxlIuRkKPZgasg5s3IvFXCpKYOJofd0+j
+	tInHGQwYkZTlsbRAECZ4G1hq1u9OtVDj0qJ0OioJni9x2B7U9mPGxwlkw30IGCnVfzvl9zx+iQq
+	2k0LjnNU1brpoxtw2n/6dffjaT0LOmMNsGINP4xgx0tKYaPLcqM1TdCKgPCL3Vi7K8N3rlokYbL
+	nQGbD16LieiAFKVn4Rcq+MZRHtjSuALVVSI8TJS8t9Yzy85VmBlOku+0auLuiqDiTI6PQhc4gOw
+	OXwPHpcmMTypV1F9N9AIZ45jQpyvAkZgoiLL6VeXrqTqt1fXmTq6Jrg4jsMGU2WRR2wTZstTzPI
+	g6jRBDbtbW+GxJFXT47FXFPTjuGl1pFy+uI14NlJS0UoSJscePgDPixjJFayeIiZc7EWrJ5iG4T
+	VJ8PvBPTNjGE=
+X-Received: by 2002:a05:600c:45d4:b0:4bb:5df4:685b with SMTP id 5b1f17b1804b1-4bb88926da4mr631949495e9.23.1795973902408;
+        Sun, 29 Nov 2026 09:38:22 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3c4dsm50354158f8f.46.2026.11.29.09.38.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:38:02 -0800 (PST)
-From: Piyus Kedia <piyus@iiitd.ac.in>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Cong Wang <xiyou.wangcong@gmail.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev-bot+sashiko@kernel.org,
-	kapil@presceralabs.ai
-Subject: [PATCH net v4] net/sched: act_csum: bound the IPv6 jumbo payload length
-Date: Sun, 29 Nov 2026 23:07:55 +0530
-Message-Id: <20261129173755.1896739-1-piyus@iiitd.ac.in>
-X-Mailer: git-send-email 2.34.1
+        Sun, 29 Nov 2026 09:38:22 -0800 (PST)
+Date: Sun, 29 Nov 2026 17:38:16 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, Thomas
+ Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through
+ PTR_ALIGN()
+Message-ID: <20261129173816.1e27aa56@pumpkin>
+In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
+References: <20261129085612.22266-1-jackwallner@gmail.com>
+	<20261129085612.22266-8-jackwallner@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,195 +102,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-tcf_csum_ipv6_hopopts() trusts the 32-bit payload length from an
-IPV6_TLV_JUMBO hop-by-hop option without checking it against the skb:
+On Sun, 29 Nov 2026 00:56:09 -0800
+Jack Wallner <jackwallner@gmail.com> wrote:
 
-        *pl = ntohl(*(__be32 *)(xh + off + 2));
+> PTR_ALIGN() rounds a pointer up by casting it to unsigned long, aligning
+> the integer and casting the result back. Compilers do not track which
+> object a pointer points into across that round trip, so
+> __builtin_object_size() and __builtin_dynamic_object_size() report
+> "unknown" for the result. FORTIFY_SOURCE then cannot bound a memcpy() or
+> similar call made through an aligned pointer.
+> 
+> Compute only the padding as an integer and add it to the original
+> pointer instead. The resulting address is the same, and both GCC and
+> Clang keep the object size. With
+> 
+> 	char *heap = kmalloc(200, GFP_KERNEL);
+> 	char *p = PTR_ALIGN(heap + 3, 64);
+> 
+> __builtin_dynamic_object_size(p, 0) is SIZE_MAX before this patch and
+> the number of bytes left in the allocation after it (136 if kmalloc()
+> returned a 64 byte aligned address), on GCC 13.3 and on Clang 18. The
+> same holds for pointers into stack objects and into struct members.
+> 
+> The argument has to be evaluated once and used twice, so PTR_ALIGN()
+> becomes a statement expression. Every current user is inside a function.
+> The casts use __force so that sparse stays quiet for the callers that
+> align __user and __iomem pointers.
+> 
+> The alignment itself compiles to the same instructions as before: at
+> -O2, GCC 13.3 on x86-64 and Clang 18 on x86-64, i386, arm, arm64,
+> riscv64 and powerpc64le emit identical code for the old and the new
+> form. In allmodconfig builds the text of the roughly 100 objects that
+> use PTR_ALIGN() grows by 0.09 to 0.15 percent in total on x86-64, i386,
+> arm64 and powerpc and by 0.35 to 0.5 percent on arm and riscv, the new
+> test case included. I attribute that to the compiler now carrying an
+> object size to more call sites.
 
-tcf_csum_ipv6() adds sizeof(struct ipv6hdr) to *pl and passes the
-resulting ipl to the per-protocol handlers as the packet extent.  For a
-jumbo option near 2^32, ipl + ntkoff in tcf_csum_skb_nextlayer() wraps
-to a small unsigned value, so pskb_may_pull() succeeds without pulling
-while ipl < hl stays false.  The transport handlers then read and write
-past the end of the skb:
+scripts/bloat-o-meter will tell you exactly where the changes are.
+It might be that the code is actually larger in a few places.
 
-- tcf_csum_ipv6_udp()'s UDPLITE path passes the coverage length to
-  csum_partial(), triggering an out-of-bounds read up to 65535 bytes.
-  The resulting checksum is written into the transmitted packet, and the
-  coverage length comes from the packet too, so differencing two
-  coverages discloses the bytes past the skb exactly.
-- tcf_csum_ipv6_tcp(), tcf_csum_ipv6_icmp(), and the UDPLITE ul == 0
-  path pass ipl - ihl (> 2^31) to csum_partial()'s signed int len.  On
-  x86_64 without KASAN, arch/x86/lib/csum-partial_64.c uses bitwise
-  length checks and reads up to 63 bytes out of bounds (lib/checksum.c
-  under KASAN returns early on len <= 0, hiding these three).
-- Checksum stores write past the validated header into tailroom or
-  skb_shared_info without tripping KASAN.
+> 
+> PTR_ALIGN_DOWN() is left alone on purpose. Rounding down commonly gives
+> a pointer to before the start of the object the argument points into,
+> such as the start of the page holding it, and that pointer must not be
+> bounds checked against the smaller object. It has 25 users, most of them
+> page table and page start arithmetic, and can be looked at separately.
+> 
+> One thing does change for callers. Where GCC can see that the argument
+> points into a member of a structure, the result is now bounded by that
+> member as well (__builtin_dynamic_object_size(p, 1)), and FORTIFY_SOURCE
+> warns about a memcpy() through it that runs past the end of the member.
+> Two callers in crypto/ stepped past a member on purpose. The first patch
+> of this series changes them.
+> 
+> The same goes for Clang's -fsanitize=local-bounds
+> (CONFIG_UBSAN_LOCAL_BOUNDS, which UBSAN_BOUNDS with UBSAN_TRAP enables):
+> an access through the result into an object whose size Clang can see is
+> now bounds checked, where the cast used to hide it. A kernel built with
+> Clang 18, UBSAN_BOUNDS and UBSAN_TRAP passes the fortify KUnit suite and
+> the crypto self-tests with and without this series. I did not test that
+> configuration beyond that.
+> 
+> To find the callers that could get a new FORTIFY report I had the
+> compiler list them. I built allmodconfig with a temporary PTR_ALIGN()
+> that calls a function declared with __attribute__((warning)) whenever
+> __builtin_dynamic_object_size() of the result is known, which reports
+> each call site after inlining. That covered the C files that use
+> PTR_ALIGN() and the directories that reach it through header helpers
+> (crypto/, lib/crypto/, drivers/crypto/, block/, drivers/md/, fs/crypto/,
+> security/keys/ and the net and driver directories that use those
+> helpers), with GCC 13.3 for x86-64, i386 and arm64 and with Clang 18 for
+> x86-64 and arm64. Code that builds only for other architectures is not
+> covered.
+> 
+> A size is visible at 69 call sites. At 62 of them it is the size of the
+> whole allocation or stack buffer being aligned, so a report there would
+> be a real overflow. At 7, with GCC only, it is the size of a struct
+> member: the two crypto callers above, and drivers/dma/ste_dma40.c (2),
+> drivers/i2c/busses/i2c-ismt.c (2) and
+> drivers/net/ethernet/broadcom/bnxt/bnxt.c (1), where the member is the
+> buffer being aligned. Of those three drivers only i2c-ismt.c passes the
+> result to a fortified function, and its copies fit: at most 32 bytes at
+> offset 1 of a buffer with at least 33 bytes left after alignment.
+> 
+> Link: https://github.com/KSPP/linux/issues/191
+> 
+> The change and this changelog were written by an AI coding assistant
+> (Claude, run in Claude Code) at my direction. See the cover letter for
+> how it was used and tested.
+> 
+> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
+> ---
+>  include/vdso/align.h | 23 ++++++++++++++++++++++-
+>  1 file changed, 22 insertions(+), 1 deletion(-)
+> 
+> diff --git a/include/vdso/align.h b/include/vdso/align.h
+> index 02dd8626b..0b9fbac98 100644
+> --- a/include/vdso/align.h
+> +++ b/include/vdso/align.h
+> @@ -8,7 +8,28 @@
+>  #define ALIGN(x, a)		__ALIGN_KERNEL((x), (a))
+>  #define ALIGN_DOWN(x, a)	__ALIGN_KERNEL((x) - ((a) - 1), (a))
 
-Unprivileged users can hit this via CONFIG_USER_NS + CAP_NET_ADMIN, or
-remotely from a guest/container behind a bridge or act_mirred egress
-redirect where frames reach tc without passing ipv6_rcv() jumbo checks.
+How did that happen?
+Why isn't it just ((x) & ~((a) - 1))
+(One of the three versions that were merged when ALIGN_DOWN() was created
+did do that.)
 
-  BUG: KASAN: slab-out-of-bounds in csum_partial+0x103/0x1f0
-  lib/checksum.c:119
-  Read of size 4 at addr ffff8880259642c0 by task syz-executor/13111
-   tcf_csum_ipv6_udp+0x19e/0x250 net/sched/act_csum.c
-   tcf_csum_ipv6+0x63c/0x780 net/sched/act_csum.c:549
-   tcf_csum_act+0x34d/0x480 net/sched/act_csum.c:601
-   tcf_action_exec+0x109/0x390 net/sched/act_api.c:1161
-   tcf_classify+0x13d/0x440 net/sched/cls_api.c:1875
-   tc_run+0x31a/0x460 net/core/dev.c:4491
-   __dev_queue_xmit+0x1a7e/0x2390 net/core/dev.c:4890
-   ip6_output+0x280/0x400 net/ipv6/ip6_output.c:248
-   rawv6_send_hdrinc+0xb90/0x1170 net/ipv6/raw.c:663
-  The buggy address is located 0 bytes to the right of
-   allocated 704-byte region [ffff888025964000, ffff8880259642c0)
+>  #define __ALIGN_MASK(x, mask)	__ALIGN_KERNEL_MASK((x), (mask))
+> -#define PTR_ALIGN(p, a)		((typeof(p))ALIGN((unsigned long)(p), (a)))
+> +
+> +/*
+> + * Only the distance to the boundary is computed as an integer. Applying it
+> + * to the original pointer, instead of casting the aligned integer back to a
+> + * pointer, lets the compiler keep track of the object being pointed into, so
+> + * __builtin_object_size() and __builtin_dynamic_object_size() still work on
+> + * the result. @p must be a pointer: use ALIGN() for integers such as
+> + * dma_addr_t.
 
-Fix this by validating the jumbo option in tcf_csum_ipv6_hopopts() the
-same way nf_ip6_check_hbh_len() does: require payload_len == 0,
-pkt_len > IPV6_MAXPLEN, and enough bytes after the network header to
-back the claimed length.  Also use check_add_overflow() in
-tcf_csum_skb_nextlayer() so length arithmetic cannot wrap.
+Too long.
 
-Per Documentation/process/generated-content.rst: the out-of-bounds read
-was found by an AI-driven fuzzing harness developed jointly by Kapil
-Vaswani and myself, which exercised the csum action under KASAN on
-x86_64.  The analysis, changelog, and patch were written with the
-assistance of an LLM and reviewed by hand; the before/after testing
-below the --- was run by us.  Additional affected paths were identified
-while addressing AI-generated reviews on the list and verified directly
-in the tree.
+> + *
+> + * PTR_ALIGN_DOWN() keeps the integer round trip on purpose: its result often
+> + * points before the start of the object that @p points into (the start of
+> + * the page holding it, for example), which must not be bounds checked
+> + * against that object.
 
-Link: https://lore.kernel.org/r/20261112075159.3552470-1-piyus@iiitd.ac.in
-Link: https://lore.kernel.org/r/20261112075445.3555341-1-piyus@iiitd.ac.in
-Link: https://lore.kernel.org/r/20261119133557.3214802-1-piyus@iiitd.ac.in
-Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets checksums")
-Suggested-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
----
-v4: tcf_csum_skb_nextlayer() checks its sums with check_add_overflow()
-    rather than the second pskb_may_pull() v3 added, and hl becomes
-    unsigned int to match ihl/ipl/jhl.  That check did not do what its
-    comment claimed: where skb->len >= hl + ntkoff it passes with a
-    wrapped ipl still in hand, and where ipl + ntkoff cannot wrap it is
-    redundant, since ipl >= hl already gives hl + ntkoff <= ipl + ntkoff.
-    Changelog and comments cut.  The jumbo bound is unchanged from v2
-    apart from its comment.
-v3: added that pskb_may_pull(), now replaced.
-v2: changelog only - the exposure of the three csum_partial() callers on
-    a kernel built without KASAN.  The code was unchanged from v1.
+Doesn't belong here at all.
 
-Tested on 7.3.1 with KASAN, in a single-VM qemu rig, same .config and
-image before and after; only net/sched/act_csum.o and the relink differ:
+David
 
-              jumbo length  payload_len   before            after
-  variant A   0xFFFFFFCA    16            KASAN, VM lost    ok, exit 0
-  variant B   0xFFFFFFCA    0             KASAN, VM lost    ok, exit 0
-  control     none (PadN)   16            not run           ok
-
-Both faulting runs reach csum_partial() through the trace above.  After
-the patch both programs run to completion with every setup step
-succeeding and all four sendto() calls accepted, so the packets do travel
-the egress path and the action refuses the length.  The control is the
-same program with the jumbo option replaced by a PadN and a UDP-Lite
-length of 8, run on the patched kernel to show the walker still accepts
-an ordinary hop-by-hop option.
-
-Reproducer: not included here.  This bug was found with AI assistance,
-which Documentation/process/security-bugs.rst says to treat as public;
-the same paragraph says not to post the reproducer publicly.  It is a
-short shell script plus a ~40-line C sender, tested, and available on
-request.
-
- net/sched/act_csum.c | 39 +++++++++++++++++++++++++++++++++------
- 1 file changed, 33 insertions(+), 6 deletions(-)
-
-diff --git a/net/sched/act_csum.c b/net/sched/act_csum.c
-index 5fff52a8ca90..de314e88659a 100644
---- a/net/sched/act_csum.c
-+++ b/net/sched/act_csum.c
-@@ -16,6 +16,7 @@
- #include <linux/rtnetlink.h>
- 
- #include <linux/skbuff.h>
-+#include <linux/overflow.h>
- 
- #include <net/ip.h>
- #include <net/ipv6.h>
-@@ -136,9 +137,16 @@
- 				    unsigned int jhl)
- {
- 	int ntkoff = skb_network_offset(skb);
--	int hl = ihl + jhl;
-+	unsigned int hl, total;
- 
--	if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
-+	/*
-+	 * ipl comes from the packet header and can be close to U32_MAX,
-+	 * so ipl + ntkoff can wrap to a small value and cause pskb_may_pull()
-+	 * to succeed without pulling. Guard the additions against overflow.
-+	 */
-+	if (ntkoff < 0 || check_add_overflow(ihl, jhl, &hl) || ipl < hl ||
-+	    check_add_overflow(ipl, (unsigned int)ntkoff, &total) ||
-+	    !pskb_may_pull(skb, total) ||
- 	    skb_try_make_writable(skb, hl + ntkoff))
- 		return NULL;
- 	else
-@@ -449,7 +457,8 @@
- 	return 0;
- }
- 
--static int tcf_csum_ipv6_hopopts(struct ipv6_opt_hdr *ip6xh, unsigned int ixhl,
-+static int tcf_csum_ipv6_hopopts(struct sk_buff *skb,
-+				 struct ipv6_opt_hdr *ip6xh, unsigned int ixhl,
- 				 unsigned int *pl)
- {
- 	int off, len, optlen;
-@@ -463,13 +472,30 @@
- 		case IPV6_TLV_PAD1:
- 			optlen = 1;
- 			break;
--		case IPV6_TLV_JUMBO:
-+		case IPV6_TLV_JUMBO: {
-+			unsigned int avail = skb->len - skb_network_offset(skb);
-+			u32 pkt_len;
-+
- 			optlen = xh[off + 1] + 2;
- 			if (optlen != 6 || len < 6 || (off & 3) != 2)
- 				/* wrong jumbo option length/alignment */
- 				return 0;
--			*pl = ntohl(*(__be32 *)(xh + off + 2));
-+			pkt_len = ntohl(*(__be32 *)(xh + off + 2));
-+			/*
-+			 * Per RFC 2675 (and matching nf_ip6_check_hbh_len()),
-+			 * a jumbogram must have payload_len == 0, an option
-+			 * length > IPV6_MAXPLEN, and enough bytes in the skb
-+			 * to cover the claimed payload.
-+			 */
-+			if (pkt_len <= IPV6_MAXPLEN ||
-+			    ipv6_hdr(skb)->payload_len)
-+				return 0;
-+			if (avail < sizeof(struct ipv6hdr) ||
-+			    pkt_len > avail - sizeof(struct ipv6hdr))
-+				return 0;
-+			*pl = pkt_len;
- 			goto done;
-+		}
- 		default:
- 			optlen = xh[off + 1] + 2;
- 			if (optlen > len)
-@@ -521,7 +548,7 @@
- 				goto fail;
- 			ip6xh = (void *)(skb_network_header(skb) + hl);
- 			if ((nexthdr == NEXTHDR_HOP) &&
--			    !(tcf_csum_ipv6_hopopts(ip6xh, ixhl, &pl)))
-+			    !(tcf_csum_ipv6_hopopts(skb, ip6xh, ixhl, &pl)))
- 				goto fail;
- 			nexthdr = ip6xh->nexthdr;
- 			hl += ixhl;
--- 
-2.43.0
+> + */
+> +#define PTR_ALIGN(p, a)							\
+> +({									\
+> +	typeof(p) __ptr_align_p = (p);					\
+> +	unsigned long __ptr_align_v = (unsigned long)__ptr_align_p;	\
+> +									\
+> +	(__force typeof(p))((void __force *)__ptr_align_p +		\
+> +			    (ALIGN(__ptr_align_v, (a)) - __ptr_align_v)); \
+> +})
+>  #define PTR_ALIGN_DOWN(p, a)	((typeof(p))ALIGN_DOWN((unsigned long)(p), (a)))
+>  #define IS_ALIGNED(x, a)		(((x) & ((typeof(x))(a) - 1)) == 0)
+>  
 
