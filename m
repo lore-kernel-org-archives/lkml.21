@@ -1,76 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962428;
-	b=sZ66LslbzBxFBAnLT9eH5vIBFY8xUsK2tr1O8tz8JUzxrVvLDLtNmVKgAFlGxZUtZYJ8
-	 GSMs1KQuVVvRmLgyffm0Ty6MHF4SNzfv0LXaXNCp2bVQyHvkEM7wbHuFCdm4m9sDB59qV
-	 wVtgMClhsDrQtQ24KB4IsgndWxYKD6dyU4JJeOtFtTHngR4iIclgEGlYFnM+50Hgmwfur
-	 9gGHBX/Lnmj6uQTUkh/Br/Oh6rzzRk7F51LoCIJa13T/4bY+lTKJHPu+2Wp0VrvYO21Mi
-	 lAuJqStNuctg24Jb9f8mc9jNNUuowIbej1FOVWDxu719ncaN/nXEwfAkjgFSAKzDymQ==
+	t=1795962668;
+	b=k6/Qgm1Wzo4k77D8a9WMSKDjBctRD4hzHVWa/0oBEzLCH4Xp+PPZY3xLOtc2TVrQ1t+r
+	 2DHljnbNV+UtBEuNuTT2h7o6Su8hWCWCk3WkDBBT7npa8yP0hY7YxrSQgO89xzotZZY2r
+	 wADcP1SBC7ZusvqLJmhVVuxhHHLVUiLB++AWd4GwzAXVjoKImH+komNuahxEV49vllAWX
+	 I6mx6jHsvBGxndjqnlGGzyR7v3hECLLfHSFmAqOH0XSctKTBDj8PmR88x5UoFixXqg7Lm
+	 4ZtDoCoKksKosv5bS+rMZds1ZaQPf3WbN7nvNcf1t1wnIaECzbff1hB3Ht5dZjKgbxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962428;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=43tyGHAK6bA2o+6dVlNfY/LeRZneuwusuU8XYRvV1wQ=;
-	b=DA0LU9LXPnUwuro0Z5Ey3jYrLSEViRHPrRqdm6YmGd8uK3e/aTynexoVM4z5nYBd08wt
-	 EDZv3cL0YSM/+8R7tCZAOIf/2nci4A859eaitkbj9ieVoOJ2X4M1h6WdFVFlQav71YjzP
-	 mKjPcqx10XcDdR/aickU1+GWkecwWBmf4fCHzyVeDU58degrLxW8uDR5POx1L4ZLXGFg4
-	 +LEkcPtWm3Hm2DcNgqbrCnIAJ5BRzxRRBeB4zNgG5akqmvMcvwkiBNacs3mCn2R5e9Td1
-	 lW3wv3MBG2N5Spe44mH3rHVof9n7y3xgRZrVgm2c610KCMatDXAiX8IR+KFc3r6s2OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962668;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
+	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
+	b=ZVK0iscs+1Cl/ZfpQoOC4tLfX+RpCl8cUgEbztrhiNgvfuiiWA31/n42HV23q4SIPCYX
+	 28OXu467ffiE+AdOHhc27YJd32JWK1UYXNGNVVOmmgZ224mvxZywaRaL2Uv1xTkW2edO/
+	 +XFm7LmE+ue4y+ag42qlW0cAZZ83rfcaULLBKaqY/RO7ibBhjnNlwmriIjtXdXtz1zOGR
+	 TBZlptY5OZGBvKGw3MGVO9nM6oHvPsIMq8/hry7C9xMNkhTiuq52Eij9sBq998/wom8nz
+	 fIzw+WqxnXCtPDsJvPzR0pExYbt8Kt8zKLX4ZNq5Th3d6HpWExayk+Wxgp98VvFVZWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mZAunU5y;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5MQvhxi;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D97606A31C;
-	Sun, 29 Nov 2026 14:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D97606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1EE606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D1EE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=mZAunU5y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795962422; bh=43tyGHAK6bA2o+6dVlNfY/LeRZneuwusuU8XYRvV1wQ=;
-	h=From:Date:Subject:To:Cc;
-	b=mZAunU5yniLuHthzsChYIbzthox5hnqypIhj5mD1DPLX7On/r7L+GPWBB4iz2Vyqa
-	 gWgAXzayO4vvp+mVYJD4+MErCWgxWr+WHtbybbih7etHse3r+XT8WZKBkfsuvK9x/J
-	 Z4dANabrrVxL+3VU3kv/C2lSyNOHTB4Pywc5T79Q=
-Received: from [127.0.1.1] ([5.195.0.150])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795962358t12pi4idf
-Message-ID: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3Jua13au3AC8/iiqwpjOfJQEIoaEvP9kxv0qbSu0UednZa0AcSFGv
-	 pXSJ4q47lBJtbzfK50X5zk182Jcc4c5V8MpwRsH6fBHN1tR64g8p4SLqp6Wy1ey1MdJ69rZC/hSV
-	 nlr0PNS4dQRFyYOFlbo9hq9jiiXeY8AEPqj0XRBM8YSyrXqjMNxCMJNWl8j+pTpEeGGO56x+kifv
-	 IppNxQPmTtTgxgSFzvb21iq0Q8YHxzyy0mAFzgngoyiGceSXOphEXfWKIyl1LaCJfub+BS7LZM6W
-	 5ysaNycuLkIBZMVlgCnXi4W6vrBMDWJ7lecrc7ZDSCSOkXenSeOBjKdGqcnzWXHr0JD5VmwTYMDL
-	 b5g2taoDNeyfk/Z5dbg7FT4d9RYeyJtcbUie6Zb7f7rPVb35ziK1d9rxHZjsmm3GDMqysP3gt7zN
-	 Wi+1tFXH5nl2n8INldyU1mI8azKb0fZKeV4lIWlwhuhdUdlMoFj8LPHNzkAMAMr9udzVKtC4Itj/
-	 j/sbv/sLYgHVYCkCNyBlSXHG3CfMme3pCOn8Bv8YOuce8XEAIot2ZEYb3J5tgmUymwB76AuAPUS6
-	 p+b+nlInyMKNGpivMP0eKa8I4SgDg/SXJ6H2/W3718QIVXWWUh9TAs1GH4Fj/emN6BJv3p3hW3qn
-	 wqwIsVuWU67yJ40AnVYiOekR//9G1a4riGP6KZYHaFMUiq/qpYuc+nxO49PB700AKUwrdVYULyq1
-	 4nSKwoyQoB3JSk/V5gavMyz95QW0PQz9FZ0+uz8vELbKRfSIGrSpk7CGpsjw4W3ToVsyrhE2tt0S
-	 tL3Rn60+8TamuSullUP2SLOjtmjNEzzuhVqHiSiLOw7loz+2a2N1GtTmAfyU4xL64ga4EqifvXX7
-	 DYToSkfiKtbX0wL43SNT+z5AjcXYIZhEvY+qEgJp0zwleGKv7IekdSd8eXWJ/mZOf32N7TS3p4kl
-	 aQubhn59vU8UJiu8nTjBzJ6NHyipWdsxmY8iCTYaVj0KIz9jGpR7z2PZyqYhJXdlGQGLIiTGoUnv
-	 OuRQydyGQNR4g3+cXIKvwJ/uc7hA1hTPWIYUyhXd2UOljDv06fXzqiEvZ/7cSh1FHRX3X0n75z3o
-	 kaHfze
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 17:02:36 +0400
-Subject: [PATCH] thermal: rcar: handle runtime resume failures during probe
-To: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5MQvhxi
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-921367ef6b3so69155226d6.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:31:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795962667; x=1796567467; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
+        b=S5MQvhxifajPlTvW9Gi4l85N+SVh3uXeyxZFBIBiVVXLI51YhX1JG9CIFXzhir9U+T
+         bBfMtJfv2zNwrSIvaotDMdsF9e3W+byyaex2Yab/F0TpMib5IIXTuq5BdAiBIytE2QKb
+         uGqqNkiPU3Q+YKP1558iQdp6ydVgL9vOYFd+40PoVl0FtYqYtMPVimul9OX3gQIEfxpy
+         hhUFYAXxP/rKereJTLqRvy6DUmuq23KCPzDHz+SVh7VkxEA9A4lEugQHWkMB1nJ8oID6
+         Tl7cfh/E0phf+TcPMIDfeSnmJn2ldrmYfEyvOY7ThqSx5el3K9xR21B+ljtUQzgl1K7x
+         VLYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795962667; x=1796567467;
+        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
+         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aeET0vEm3v28kwkVD87T4k6f9kuB/JFtGq606KK8QdY=;
+        b=1DJzvd/LoX2+L/+3gdJ4Csn9HSQvwPmcemnyD2LF/NbJqxjvOoG4GjLleqHCrPrMOD
+         xWecZWsqNBgSRh3RFjYqQ9W5xNqMsVjwMdisg93xLnxUSUmPA/k04noXG4WuSg05bWH+
+         wawi3SvPUIYfNV/OBEXROcILBpCpR5juUsAodIHS+44e6VpSkRllkejd5iGSyIiSfNAq
+         eqnVloDCask3reeiaBpPh9jDtsKte76U7e5dWiTh6KCL7iHXxkhlEBksDtLOIG/r/N8+
+         Ba6kJJmFm6H7DY/nmFRukbk8mmB7/KdZ81S2q4aKUiWD/LZq7gXnaIFEVCNacPU7BKbw
+         rYuA==
+X-Gm-Message-State: APuU4Z/jLG2EglCv/kpo/Hs6YmaBUJxj7C+WsaL8QGN5epz/D4xyso1x
+	bsR0c2e7Q+hERTd/S+U7AQsnGHp3IZ082ELfshaWGHQuW/o3A6kcQc12
+X-Gm-Gg: AZFdTZd1VZeulx4amspbC1x2wotI6dBPsT2Akb+kr9pU3s7Ofeg9OujdCo2F7bKyVIU
+	7gvopx17mVLBPRBFWtm6r4MDgRYEbrhL0wPnooF5x2lOJ8V+VlrqNiHHmvfdImAixDAdMWQR7Do
+	2OPtVtjUMUUzuEV9S+Ici4Qmea4Rn1Lb4t2MseC2M/oH8s45ZCcUmJr7/aU+AnfunnueFiIpPfT
+	30Ix6/Vaoz5PTsol3Y8SmLN9de2jk1Z2qKfL/Hffl7maPypVEPWISjRlVco0kZikaZe07IPihxb
+	l/WNNn5AetAZzCLddDPqBdKlQ2PmbSQuix2I6UyLy9qoAqkAKG1NjPTsKFBB5lJEChoEYw7yc95
+	ljdPpAbMUkYeHUqp8ac5FsCKbH+8Mvv/AAI7wpqIKvMbuXe+qCcslKxCXRk9hFyjb3Cbw4JdO9j
+	lM5TjMZBofcGQHcPUGxitoUtsKbYChGVd9rOleB0CEpyJgB0fZR6O9mgExT64OTBniXug4Qumud
+	kx5HgjtcdNIdn+VqvamFSTh9C9aJnW5sutk+tX9Cm1mpGBDg+Xlx/FH6ImoMSIDlFOcBGbvO2Iy
+	HBnbfy1RcnaSi+pV
+X-Received: by 2002:a05:6214:861f:b0:91e:7aca:9344 with SMTP id 6a1803df08f44-92134a78f39mr561458426d6.17.1795962666941;
+        Sun, 29 Nov 2026 06:31:06 -0800 (PST)
+Received: from [192.168.56.1] (104.244.89.145.16clouds.com. [104.244.89.145])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217efd0637sm114520386d6.42.2026.11.29.06.31.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 06:31:06 -0800 (PST)
+Message-ID: <6b0c372a.1800fd7e.25977e.57fb@mx.google.com>
+Date: Sun, 29 Nov 2026 06:31:06 -0800 (PST)
+From: zhengzongmin <zhengzongmin8@gmail.com>
+To: linux-usb@vger.kernel.org, netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] USB: hso: fix skb leak on device close and teardown
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,41 +93,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <8372d095231a1a122af6.1.20261129142558938441@1298662399.qq.com>
 
-rcar_thermal_probe() ignores the synchronous runtime resume result and
-continues to sensor MMIO and thermal-zone registration after the PM core
-reports failure.
+From: zhengzongmin <zhengzongmin8@gmail.com>
+Date: Sun, 29 Nov 2026 18:59:36 +0800
+Subject: [PATCH] USB: hso: fix skb leak on device close and teardown
 
-Use pm_runtime_resume_and_get(), which retains a usage reference only
-after a successful resume. On failure, disable runtime PM and return the
-original error before hardware initialization.
+hso_net_start_xmit() stashes an outgoing skb in odev->skb_tx_buf when
+hso_get_activity() returns -EAGAIN. Neither hso_net_close() nor
+hso_free_net_device() frees that skb, so when the device is brought
+down or disconnected before it resumes, the skb and its head buffer
+are permanently leaked. syzbot hit this with an IPv6 Router
+Solicitation packet allocated by ndisc_send_rs().
 
-Fixes: 51d45d25948b ("thermal: rcar: add pm_runtime_xxx() support")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Free the stashed skb in both paths. dev_kfree_skb() is NULL-safe, so
+no extra check is needed, and clear the pointer afterwards.
+
+Reported-by: syzbot+bf62ca9997f43d2fa521@syzkaller.appspotmail.com
+Signed-off-by: zhengzongmin <zhengzongmin8@gmail.com>
 ---
- drivers/thermal/renesas/rcar_thermal.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/net/usb/hso.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb61..c6535b9cdd0fe 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -414,7 +414,11 @@ static int rcar_thermal_probe(struct platform_device *pdev)
- 	common->dev = dev;
+diff --git a/drivers/net/usb/hso.c b/drivers/net/usb/hso.c
+index 71caa37..2f46d51 100644
+--- a/drivers/net/usb/hso.c
++++ b/drivers/net/usb/hso.c
+@@ -726,6 +726,11 @@ static int hso_net_close()
+ 	/* no longer running */
+ 	clear_bit(HSO_NET_RUNNING, &odev->flags);
  
- 	pm_runtime_enable(dev);
--	pm_runtime_get_sync(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret) {
-+		pm_runtime_disable(dev);
-+		return ret;
-+	}
++	/* Release a packet stashed by hso_net_start_xmit() when the device
++	 * was busy. Otherwise it leaks when the device is brought down. */
++	dev_kfree_skb(odev->skb_tx_buf);
++	odev->skb_tx_buf = NULL;
++
+ 	hso_stop_net_device(odev->parent);
  
- 	for (i = 0; i < chip->nirqs; i++) {
- 		int irq;
+ 	/* done */
+@@ -2357,6 +2362,11 @@ static void hso_free_net_device()
+ 	if (hso_net->net)
+ 		unregister_netdev(hso_net->net);
+ 
++	/* A stashed skb may survive hso_net_close() if the device was never
++	 * brought up; make sure it is freed on the teardown path too. */
++	dev_kfree_skb(hso_net->skb_tx_buf);
++	hso_net->skb_tx_buf = NULL;
++
+ 	/* start freeing */
+ 	for (i = 0; i < MUX_BULK_RX_BUF_COUNT; i++) {
+ 		usb_free_urb(hso_net->mux_bulk_rx_urb_pool[i]);
 -- 
-2.34.1
-
+2.55.0.windows.3
