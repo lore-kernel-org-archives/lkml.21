@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974765;
-	b=TFhOskb6WQUOzRzVrLOAWfoujA7fqwJJrhfCflK4PSOR4LeqtmnyRPjOX+aqFOtpHqgp
-	 gzU/9z1wWQaMlIjEr3nqHwadkL/QiddALtdeFBhGTh0rwboL2sE/JtM0tOb4Xqibec8c3
-	 +XIX3CEAcc9s/yHLojKgfxXbV89YPlDsVIfKpTKimhg8lZGhuFw0icYcfcb3oFq81p6BL
-	 NQld72Xekcx7FXt6Q9Ndd6poKzLxCeVJiAV9L5i/xe9S4/8JOhyn2e9vbalceJZihigJ+
-	 qZoaiw+3Y1ovh9o0NvooW3yPNkhQMYdzLU8Ju259actJKc6RH+uh8wozYDEKlP6bodw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974765;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:User-Agent;
-	bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
-	b=UPPOpAAOSUislEFoVDWpt1KBv7w6HbcZpiU1OUSaL6IDAyhT3+dR6uq4EajJTnCxpzaT
-	 kcSSzMH9uK4r+gJd57EM0VUjpHRCyYv6mMHgF2IHWkb8sINslmSRvr1CiefLHTBu5+6hV
-	 e/SHGhdNY3fppKsNi0FkJlf81QjzPo3SFuw8/GvEwogjpHZsWqVuiNOzz606CTOBG0ECk
-	 wxepm4e/ZVOe430nuLzdzvyzdEajVsSHRPIDU2HGX1VN9Udrewg/WghYENL0nKp8QaUPh
-	 f8hT9Pj5+ok2sO9o8NVAr8P08dXMwpniDRorQOgqLyETtr/Ec/UCk4mzt9uVIQLTfsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcEKFlPz;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795974883;
+	b=Myj6v/qtA8I6z7wUOgNIx9RKXTt93qEjfA5UivzhZQnwTORatH1DV/7+1xuXLgjZEI5c
+	 lYBzg8hxQRqPANVBF91fdD41C8pPdlNVAnQHBqfi169bdPdQXe6GkW2wbotzby7UYtsxV
+	 TCah/6CsAqGhBLh5fwxogidtrAbTiBzP5HbcFX/zceDwWzljVM4BPeeUByovQoQTRB1W0
+	 HvUFo/7PqoxKykWOXgQ/sHnVgkDLQRGUCI1AxxP2pLlg9UdzZ4GFXuITEKuAMyu8+57DD
+	 XmqNkyS9d05ihmL77TAvQZGUfIuD1FXYr8+QEF1OCPF9/W3nuGtOBUYrxoHojCoj/Vw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974883;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=;
+	b=k3fkJC7nZTR8nykLmh3/D2u1eQITlMYpt6oWmItEm20KqRCSmIMM1XQupO33GKfok4L2
+	 xn5pu4UPqYFZi6iwyaVlpL87VuJtzIXpgbY2tmDxWX3OVOR4ByEZrteXV3vQC8vbb/A6V
+	 SWNowtOiWS8YaoFOs5CzWZk4U2dIvjlelYkgG74nYv0WPezsvAyHxsSgf2mvSXzpoWfHL
+	 u3RKHrnId0bO8eGIDB+9lAjhvcAWRY2zF1KYF/3uDNebUuhckrjLV3z40bbC5TeE6Q1q+
+	 SipCgI+NhVe+4tB2AHGwS3Ugvz1KVv/5MNPuLD+JQ75rnXo2VoKby7V+kt4Y5vJeLHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=N3pjtRbN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20C0606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:52:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F20C0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2491606A323;
+	Sun, 29 Nov 2026 17:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2491606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcEKFlPz
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33fb4680717so665315eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:52:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795974764; x=1796579564; darn=vger.kernel.org;
-        h=user-agent:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
-        b=ZcEKFlPzeoxOqNujvZl4DkNTv6OPE4PUwU8S+ZvpT67BOIZxB4hioX3r4L06YW6Mk8
-         tXhY+Id9P8XB9CBC/JpvPn9D9A9XdvH51SO6xbGdtQiQZyE9h8hXdYySVNxK967REa9s
-         43ObNSrMqmqiO4Fi6N9mxWb7FfGqW/wG4aQnPiC6Tmt+5P+BMcXz4CzW/O2OyPdGr1UP
-         9srAMzqu6vzY517O8cY1gjbgM27s0iiX4UJF+u8cR7XxXF2JtmioytabBZKkQkGu8oSI
-         m+1PQejDlrG2KXEKC2GzjDVAbINpaZdgdwARaTmVtCBd5KyASmodAoT0Wr4YyoeZDGW6
-         kYuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795974764; x=1796579564;
-        h=user-agent:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6O60BMW28OwzmifnjLvjd0DVc+1+4CqzgM9Q+CuVIbE=;
-        b=oZJ9XuH0Fn7oJQARNfCcxXv52c7FxzsnbE1Dh+DVZd5YyZsrVSEdExDUppjz+Sx7nE
-         q4qQAyt7FJgaIhgZt4eaxAMNjNKUig84BMixc1l1IY1Zk/cSGqH3oIgLp/eF+PaRQo4m
-         WyZsDAYf95MeWCchYBZxmfRXC438bzeKwWmaYHp1PLM5T2xyOAJUpVgaMLvPH6OmWX77
-         wruIc0MSwwElod/eWZhekSMs7MimZOVlixFXqS8ILoARQPTDmME/RnNMP918mOEJM+GD
-         m7CbAWaPnxpBbDIS0FpH7aA3YotEKJxxams9wCf1yxyydSVg+IPH8jeTZMPOM4Frpohv
-         X1pg==
-X-Forwarded-Encrypted: i=1; AL+hErFgiSYe9WfnLC3W4E+tN4tP8xaqn+bdp9q+T/Uirip/WQFzY9EZRPoN/ui/NNPqWjshLKjDX45bINWrAvA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gZUW05Er7hMF2VoFxK4H8WZIuOaqB++FG9csg1FL5Vxw3khdi
-	3tvj4qdJescoVr0OKqG6i0jpN+E21pSvwpXQgnAWNkXFTbF/FixDH971
-X-Gm-Gg: AZFdTZd3ygdDskJgU0xHcN2VIXtwxn+7wXR5bfZgs8Qqld2Va86wyN0Iwutfo8H0EJt
-	9r9cScqYbaudOzfVMUJa5EFnl+YeplCDkxajHarRWdaa+tVwVNAqDUMpXlCmRMYvM3ekOB8v/pO
-	Rt49xdpdpt9iaBNXaWeV/lDgWSX7ILBImxR30hG9avuSuO0speKO4EMCvaL/DVmZzciAyigp4G2
-	eatHirYZkOhqS8PvAOFAT14JZ8vV4N2WfxQHI+z5eKFWNbOYk574cdZFhx1O+4etv3yt7WIvYgT
-	efr42aTKycFt+rKsk2oui8eR1Fbukt7XHdDvizwXSFUwXASBghOBeSspRWCGLwXmdntTKn9qCnL
-	dQ+S1h0K/ZegTpEHoBj3bcH9VXLHf/OyWyd473PvL3pJEnfIDGDXQ1VwoaRVtvnwjCRWeIiIAKD
-	OoR9qZO/w00DdXqdm5jbZJWvSJjIZkwKNf9A1NnQd4dUGLqS2bGR8/2gr2uzVZNDacLl2qNxoBj
-	IGHj8Ky1JzdcmfF84EwbbqjglWaPttkA4E8kLB9r5nlwpGAEHUOUX3kzkfaCBZxT1AQj5sCP91m
-	XVgwpJp7vSTEhDpCztitq3xWdYeOXnJSNUfDwGYv5ynsapLqmamE/y+rlGevP5BZuS8mtbL2Lzs
-	5NmT1ZZ8W9heRKMAkSg==
-X-Received: by 2002:a05:7300:f498:b0:386:a716:916b with SMTP id 5a478bee46e88-386a7169544mr25174331eec.31.1795974764026;
-        Sun, 29 Nov 2026 09:52:44 -0800 (PST)
-Received: from asus-ux3405ca ([2400:9800:1fb:2697:73c:c835:c2f3:172f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm84200918eec.20.2026.11.29.09.52.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:52:43 -0800 (PST)
-Date: Mon, 30 Nov 2026 00:52:39 +0700
-From: Muhammad Huda Nugroho <mhudan21@gmail.com>
-To: mani@kernel.org, jeff.hugo@oss.qualcomm.com
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] bus: mhi: host: pci_generic: Enlarge the generic
- Qualcomm IP_HW0 rings to 512
-Message-ID: <20261129175239.Kyoce%mhudan21@gmail.com>
-User-Agent: mail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=N3pjtRbN
+ARC-Seal: i=1; a=rsa-sha256; t=1795974866; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FHcIcjVMhp6DukDoK0VCzMjlFF7M+FQ3N/70/yEkWUfBLPe85yFcmgIx+J+Rpf8sy3sVVUERlNGDFznefc45sJDEDq1Ko6NMaxZ6b7CJA6Z/r0v3n7zVzCx/IOYYUwPMR1kEHAEvcSWDl5jnX4kfK5RIY2LC4IfGqJokOlutNuM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1795974866; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=; 
+	b=PIWWIC1QNVUPzfwEjGxVLh0ApreM5g6Vx3h903JIiot+vIsM08GKhAiIBr6thvhWiCk9Jn65TCB08D2vbUeYh0e+RqrZRLZa9yJq7K+bo0omEt0JJspuBZtq09eC9qOgIiEgLzXzZF3m2g6JyHgq2lPKkOnTBKpr8HX2SZja0V8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=N3pjtRbNL99K/BVn5N5MfwssqMLiKzy+DEOl8BgVCK6t9Z4Waka5GHb4ognE43iOmYZ2YCu7vW18loOjeZTuxTdfwcIu6erL+UjYtyT2IdzBytjrPEh/DoEhNFH1QlEBExwnMrRLQ01d708TmJ5B3sLCpEYmCJoeswkTzoC+lOi888XeGkF5X4QRr5/lDG/TDj7gaeoAx52eDmsWu952aFcnBAzRCpvrBpHnckqa9aOYT62zQ3WCnSJp530lPS1s/GyxKhEVHiq+q2EjARJBMxepZkZcjhhfvY3L0GvvhHVvPY+2nBYfZ7cO/RHWxa3HJceOV2i5zvp1GObxesq0Hw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17959748635245.764992169899756;
+	Sun, 29 Nov 2026 09:54:23 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v5 00/13] HID: Add hid-plugin framework & convert
+ hid-haptic into a generic plugin
+Date: Mon, 30 Nov 2026 01:52:24 +0800
+Message-Id: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,57 +60,143 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XNQW7DIBCF4atErEsFA4xxVr1H1QWGIaZVTASu1
+ Sry3YvTjRUvnzTfP3dWqSSq7Hy6s0JLqilPbZiXE/Ojmy7EU2ib9ai1xt7xMQU+utucPP+65sA
+ 1WdIgoiUTWVO3QjH9PIrvH/+7fg+f5Octs12Mqc65/D5eLnK7YyAApRRwqC+SC+5UIIOAwQV6K
+ 3m6vF4zsS2+wI5LceTQ+GCVcQI7PyA8cbXn6shV49SF6GyH6EV44nrHwRy5blyoTipn+4gGd3x
+ d1z/PyXytfAEAAA==
+X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-modem_qcom_v1_mhi_channels gives the hardware-accelerated IP_HW0 UL/DL
-channels 128 ring descriptors. On a Quectel RG520N-EB (SDX6x) behind a
-dual-core Cortex-A53 (IPQ5018) that is too shallow: under sustained
-downlink the DL ring drains faster than mhi_net's delayed-work refill can
-replenish it, the ring runs empty, and the modem's hardware DL engine then
-stops for good - rx frozen, tx still flowing, link still up, and nothing
-short of a modem reset recovers it. It wedged after 30-43k packets, a few
-tens of MB.
+Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+The hid-haptic already supports the Haptic usage page, but it only works
+with hid-multitouch. I am also working on adding support for the
+LampArray usage page recently [1].
 
-Give the two channels 512 descriptors. 512 x 16-byte TRE is 8 KiB of ring
-per direction, and the deeper ring absorbs the refill latency: the same
-board now sustains 648 MB (450,768 rmnet packets at ~2.0k packets/s) with
-no stall, no rx error and no drop, where it used to wedge an order of
-magnitude earlier. The dedicated HW DL event ring (2048 entries) already
-satisfies the "event ring >= 2x channel ring" rule.
+The two drivers have a common characteristic, i.e., they targets
+specific HID usage pages instead of specific devices. This leads to
+additional linkage dependences because the device drivers need to call
+functions provided by the usage page drivers.
 
-512 is also what Qualcomm's own out-of-tree pcie_mhi driver uses
-(NUM_MHI_IPA_IN/OUT_RING_ELEMENTS), and what two profiles in this file,
-mhi_sierra_em919x and mhi_mv3x, already use for channels 100 and 101.
+Logically, the dependence should be reversed, i.e., a usage page driver
+should be an optional component of the associated device driver and is
+only loaded by the device driver when the device has the usage page.
 
-Note that the table is shared: mhi_qcom_sdx24_info, mhi_qcom_sdx55_info,
-mhi_qcom_sdx65_info and mhi_qcom_sdx75_info all reference it, so every
-generic Qualcomm modem matched to one of them gets the larger rings, not
-just the RG520N-EB this was measured on. The cost is the extra 8 KiB of
-coherent DMA per direction and per channel.
+Introduce hid-plugin framework for loadable plugin modules to achieve
+the said logical dependence. Each plugin has a unique hid_plugin_id when
+enabled, so that HID drivers can connect to it accordingly. The
+framework loads the plugin module when needed. Once loaded (or if the
+plugin is builtin), plugin connection only requires an RCU dereference
+plusing an module refcount increment. Once connected, the plugin's
+private data is initialized with its pointer stored in hid_device.
 
-What has not been measured is a faster link: the testing above ran at
-25-35 Mbps, and a link several times quicker could drain even a
-512-descriptor ring within one worker delay.
+On HID driver removal, all HID plugins are automatically disconnected.
+When a plugin turns out to be unsuitable for the associated HID device,
+it's disconnected early to release the resources.
 
-Signed-off-by: Muhammad Huda Nugroho <mhudan21@gmail.com>
+When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+to the plugin helper functions are eliminated by the compiler.
+
+With the framework, convert hid-haptic to the first plugin. After the
+conversion, it connects to hid-input and becomes a generic plugin.
+
+The first few patches fix pre-existing bugs in hid-haptic and
+hid-multitouch. Then the later patches refactor hid-haptic, implement
+the hid-plugin framework and finish the conversion.
+
+I volunteer to maintain the framework as well as its plugins, including
+hid-haptic and future ones.
+
+Thanks Benjamin Tissoires for the inspiration for the implementation.
+
+[1]: I know Texudo folks are working on adding hid-lamparray to connect
+it to hid-generic. I am not in favor of their design, so I decided to
+write a new one. In my local tree, I've had an independent
+implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+submit it once this series settles.
+
+Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- drivers/bus/mhi/host/pci_generic.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes in v5:
+- Manage HID plugins' private data in the framework
+- Disconnect all connected HID plugins on HID driver removal
+- Add debug printk()s to track (dis)connection and (un)registration
+- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+  plugins depend on it
+  - Enable HID_PLUGIN by default to ease Kconfig migration
+  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+    old value
+- Connect hid-haptic to hid-inpput
+- Convert hid-haptic to a generic plugin
+- Add a quirk flag for Logitech MX Master 4
+- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
 
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index ca9ef4a..9635ab0 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -328,8 +328,8 @@ static const struct mhi_channel_config modem_qcom_v1_mhi_channels[] = {
- 	MHI_CHANNEL_CONFIG_DL_FP(35, "FIREHOSE", 32, 0),
- 	MHI_CHANNEL_CONFIG_UL(46, "IP_SW0", 64, 2),
- 	MHI_CHANNEL_CONFIG_DL(47, "IP_SW0", 64, 3),
--	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 128, 4),
--	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 128, 5),
-+	MHI_CHANNEL_CONFIG_HW_UL(100, "IP_HW0", 512, 4),
-+	MHI_CHANNEL_CONFIG_HW_DL(101, "IP_HW0", 512, 5),
- };
- 
- static struct mhi_event_config modem_qcom_v1_mhi_events[] = {
--- 
-2.55.0
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+- Drop synchronize_rcu() during registration as other drivers do, as
+  there is nothing to protect
+- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
+
+Changes in v3:
+- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+- Fix the return value of hid_haptic_connected_to_input() when
+  hid-haptic is disabled (ditto)
+- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
+
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
+
+---
+Rong Zhang (13):
+      HID: haptic: Get rid of input_ff_destroy() in error paths
+      HID: haptic: Fix use-after-free when draining workqueue
+      HID: haptic, multitouch: Check haptic prerequisite properly
+      HID: haptic: Postpone GET_REPORT to init
+      HID: Add hid-plugin framework for loadable plugin modules
+      HID: haptic: Convert to a loadable plugin module
+      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+      HID: Add Ordinal page defines
+      HID: haptic: Handle list reports separately and make auto trigger optional
+      HID: haptic: Decouple from hid-multitouch and support other devices
+      HID: haptic: Add quirk table
+      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+      HID: haptic: Add quirk flag for Logitech MX Master 4
+
+ MAINTAINERS                  |   7 +
+ drivers/hid/Kconfig          |  24 ++-
+ drivers/hid/Makefile         |   4 +-
+ drivers/hid/hid-core.c       |   3 +
+ drivers/hid/hid-haptic.c     | 444 ++++++++++++++++++++++++++++---------------
+ drivers/hid/hid-haptic.h     | 181 ++++++++++++------
+ drivers/hid/hid-input.c      |  50 ++++-
+ drivers/hid/hid-multitouch.c |  41 +---
+ drivers/hid/hid-plugin.c     | 172 +++++++++++++++++
+ drivers/hid/hid-plugin.h     | 208 ++++++++++++++++++++
+ include/linux/hid.h          |  25 +++
+ 11 files changed, 906 insertions(+), 253 deletions(-)
+---
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+
+Thanks,
+Rong
 
