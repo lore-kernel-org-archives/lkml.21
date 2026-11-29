@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795927818;
-	b=BMBDFq7qpNOPt8cARh9TC/kmTaaIiQO2T7g4VIcKrpd+y6EpUdf/Fv3wA5dWg5n0b0jK
-	 768CtRf1P6/iDXOAoVTEWGpJMpBiHAZVRQjzKYiSh0eQp1GKHg8Ros5ZqfbaTWvDwjK8W
-	 4yQ5u+VGP04Ppz/g5TIynmaO8lh7h7hF9gg8q0XhAbM//e+gRz4cz0aXd6KpP3Z4AK5H9
-	 mdwepZVe09lI/WXRndAbO7c3nB0Sb4GRuTscJHp56iAt19LzyUvfC56l2+a5hTAXmE4fs
-	 vYm77AHo1aa2YBka/Ygh+7ALnbu0HO+ckxocs7HsIhWHGysdpOYUMeuhiKhiIS139rw==
+	t=1795928053;
+	b=PrEv3n2VfEwzIZu0A6IGUrMU1IUXTxdn1dGlktX6E0HoOElP0HugosWVfXRPT6RApbkp
+	 Bgl+0gm032z0aa3ENWAP/9ZarstvAiLvzLfkAM07sxPlpFBY+/FZa1sImP2Eek+N0qMfY
+	 bOfeFNBycHNBQGWE2Co0Janv9P+n0YzGSSrOShubKvKv6/pYCOcGpJe1UR9k/aV6BaJvE
+	 Vg1RWbIyaWMw22ZMYL+KaiqDVhPjbz1w1CT9VGcRt/o1AVnQ7z1w/EZuGW28cp9bXGIeV
+	 e+WLTkjyT/aWJe2ZRPUV4SOAF5UgWpfYQ+jj2hIwSX6JFK6VUxC+VVJ0YgbcP3d1Jew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795927818;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=I5215P+Gba7qRsJu+wv/lZWPsjA7r4ucEG6tTypfqc8=;
-	b=NwB5BJJWEUGkVzJI22AEiSsgOMMXio/9y67y82nPhpOKF1mSTSXeekLCRt9HLtzcc9ZF
-	 iYOh39/mCbHVqM0ipPo9T35dnYt6tlDn/zVPz2kc76L7dn7ZowkfIyPbiz3Ou+p1Mm0v3
-	 J1Wi0bDV6jXed0ztTPoIRxLU/uF9h2B5ZjeZ5e9ygyMASGJhu0NCSpyAGuTNoQ/YTWFlN
-	 96ARabrHuo8BgAdlrlAKJ2N6thl0xSnF+v7n4su1HyZhecdsvu685MJQ7UPZiib8zU7OY
-	 YFf6RzGXdX/Rh5jGWMR5LtPgfdpnHt1oSFe4ENYQKSCKmaFC1gNVYG3VwcOTUO1DHKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928053;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
+	b=vSdzUwBXMZJsnurMxizMtBPlBsOsQsyD3lkkiyq1AjciICeZzUpiRnr+S+/pQvbbPpLL
+	 M9QgfJAO8zi0pAdxugJMMHN2ye0UK+G+Pwp/a43Cw+sJxib6hsGfdwo6UNV5f42bHYier
+	 Jdcakk6q8h/0XiIvpfNsLDHRM9+TKeNkKhZhR6nLNyWazCq3/ExcwGP1KG2Ln6Qr/Kyvc
+	 +l5XhV7wTam9JnS0jqE3cvXmXo4MDq4r1trMEs9lq2D87bsB231ee7MiNo7+LqbLvQcDc
+	 Gb+pCSeuU7xWthJyaqnmc339SuZPO06Wvt7o1tEbiXFzPtVsqUgFQs3BAlCJoUD25Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=JxBcw0KB;
-	arc=none smtp.remote-ip=74.125.82.227
-Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D135D606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D135D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E089606A31C;
+	Sun, 29 Nov 2026 04:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=JxBcw0KB
-Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-386ab9ab619so13544232eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:50:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1795927817; x=1796532617; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I5215P+Gba7qRsJu+wv/lZWPsjA7r4ucEG6tTypfqc8=;
-        b=JxBcw0KB+bFS2bjDWMKe9Q73/LyTJtxkQa/DBgyEHwaoEnK4+y337xcu05LmBEtSqF
-         /u+rmTejTLD9eY90ksjxOZagzTm6GQ6oCXWeYqtvBhVreW6c13b7OSJ5WNFsZgIrdNNk
-         9BP+NqUwWHIvJTvpNalHysfncGT98DXpdIrhxZ9d09gJhDM+HV1MIDgag0EZlfLgl0Xc
-         g+BaiC+iyRTHK8NyxorHJwGt3cYb5/GA8Go1JuK/n/MIwKM2OqziNHbWhVfJOS5fOWFe
-         Oqc6cfgZYAV7OlSTFjdjJeajVtRQDmvhikt2fl66++iD2OP+MZXTwAVS1pTlZNvE++CN
-         uhpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795927817; x=1796532617;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I5215P+Gba7qRsJu+wv/lZWPsjA7r4ucEG6tTypfqc8=;
-        b=jLQErkLIbpeFJqm+vQB91SfeaUH7mI0D0+sk6lXJKiepsMMo3yMO7PeetP38BrBCIL
-         W/5HfpMvFjJ+nTXqoWdLYC1bjIf9xiSy+/3cO7bfJzaIW+Ze10jyubKS5QEcGBi1SR5K
-         jOyZwPwiI3ixa+LPz5FPROT8HI2fJigdqpzPK7rjaLBmyTh1nKmkS58FRufxPkA/getH
-         ITBHtVO+GC9j2tSF0ofW98XEi8B6Qz/skqEqkpKh0LXlXgiS/wfDqYX5z7ZwJkcLcQkU
-         +iSYYvRoBp51He6YmCjSuegHQf7Qpe9AoTSOHN7LI722n1aPNTn4xJNUfD71rvinaRVL
-         RUeA==
-X-Forwarded-Encrypted: i=1; AL+hErE2TqSmCTAWfqiuzXnXbtCyzQhXcNP3bd1akpdbShxPpgX+1tp5txG2JqGSTTVQDQkjnlAEksPdgA0i+vU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8wwzinbNp3hJzFMm79ijRvEZ6N6RlFc6q3aHHHHUfNeK+RD9B3
-	tdmeuMCc4RsQwj82zsSSooGUEOXRrsQO8ZgfIJQgSctZqIMKV35cXxw1l++PVtUEyc87NFWBfTd
-	jcJHNH6/0lx1tCI747UkCd+XO95LQhK9IrMlIX99j5cfEWNYOJAmU
-X-Gm-Gg: AZFdTZfkFGlGE3gYZdDJLy3KpNi3AcijF/jyP+NIm1BHObart9Pbd5+JenxANCUh8Df
-	NQvkc8bm1yIXsVvBqdebGCmkKG2+nFwkU9ICQuRxHWjSs7TUU6wNsVwLVUq25ZkeG9jhj8o+9O3
-	2Wtsc+aXktCmyUCfnkZl4DWbkeeK9W/0dzN4AKlia4q+ius++lk2QLWIfukix8reLvrL/oo89xS
-	mZKXRS2Y3SFp3+9Gd4cwvE7SdjJhGarqPhDh9Jk3YusKum7eDgnXd6tNnFvd9XNAvGcd/iZc/41
-	y56fcGk8PwwaYelKrBRbNW+1WChjqctuBx4/MlYbVySr2oWNg7njvVk0HXssPhBFAzHI9qbqREG
-	I7BcnrDTIjkd3Qfx7xaJJIVN9TlA=
-X-Received: by 2002:a05:7300:1486:b0:383:6eb6:5730 with SMTP id 5a478bee46e88-38570e24c0fmr34906432eec.32.1795927817091;
-        Sat, 28 Nov 2026 20:50:17 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38566dd1e87sm4856399eec.11.2026.11.28.20.50.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 20:50:17 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec 1/3] xfrm: iptfs: don't let the inner MTU wrap around
-Date: Sat, 28 Nov 2026 21:50:09 -0700
-Message-ID: <10ceac4a-a93a-4ed9-9ea5-356c931664fe@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
-References: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jzn6OOZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D091F000C1;
+	Sun, 29 Nov 2026 04:54:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795928053;
+	bh=BtleunbLOZkJceP7xR12iGexmaMyyDwRyihDJ7ZE9h0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Jzn6OOZO7WKY/GwN9DU733YkHiGL/T2gKXQhzGYQvTI+S8uTyTxKHWDbMs0rV4wCM
+	 cErclgG82sAsqO3s3INQZrnEpQ5QwhEJDqI+JemS5BKd+LXOPRBTsYJNvRXaWghBrt
+	 KCVbpt3LIpF0h7MVz1PvRwW+Pyz3WUvrqmsA0Av/vvhMvmiSfA3hURfva15f9dvrYp
+	 2B1rZvzvjpiiEVEZO1BZwk7/LDPoi/vWKU25yzzFFcVUbTqOJ00aojCgEV9qxb3DcD
+	 MLuGUoh6Xn7m3w8d9Iv12WPnhD38Mn6cBJm8w0Gro8Hewb2ARa2ZfVzJxMJOH/M7dw
+	 ZW79dQudEacFw==
+Subject: Re: [PATCH wireless v2] wifi: mac80211: do not copy the mesh RSN IE
+ twice into the beacon
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Sun, 29 Nov 2026 04:54:12 +0000
+Message-ID: <179592805216.3146.5975241126695201853@kernel.org>
+In-Reply-To: <20261125043805.883952-1-piyus@iiitd.ac.in>
+References: <20261125043805.883952-1-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,100 +63,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-__iptfs_get_inner_mtu() subtracts the SA's overhead from the outer MTU
-without checking that it fits. With an IPv4 MTU of 68 and AES-CBC-256
-with HMAC-SHA512-256 (80 bytes of overhead) it wraps to almost 4G,
-IP-TFS builds oversized packets, and with ESP offload esp_xmit() panics
-on a fragment of one. An unprivileged user can set this up in a user
-namespace:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-  skbuff: skb_under_panic: ... len:66 put:-14 ... dev:v0
-   esp_xmit+0x398/0x7c0
-   validate_xmit_xfrm+0x65d/0x710
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Return 0 when no data fits and drop such packets; the get_inner_mtu
-callback then returns 1, as xfrm_state_mtu() does.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Made with an AI coding assistant, reviewed by the submitter.
+- [High] The fix is incomplete.
 
-Fixes: 4b3faf610cc6 ("xfrm: iptfs: add new iptfs xfrm mode impl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
----
-Found by an AI code review agent.
-Validated in KVM guests on unmodified ipsec master with ESP offload
-built in, without kernel changes or fault injection: an SA that uid
-65534 set up in namespaces of its own over a 68-byte MTU panics the
-kernel on 2 of 2 boots. The reproducer is available to the maintainers
-on request.
-Tested: with this series the same setup survives 2 of 2 boots with
-panic_on_warn=1, and IP-TFS drops the packets (XfrmOutError).
-Not tested: an IPv6 outer header, hardware ESP offload, the existing
-net selftests.
+--
 
- net/xfrm/xfrm_iptfs.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+wifi: mac80211: do not copy the mesh RSN IE twice into the beacon
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 0313a43aa8a97..c204f41a57f59 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -2215,10 +2215,11 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
- 		skb->protocol = x->outer_mode.family == AF_INET ? htons(ETH_P_IP) :
- 								  htons(ETH_P_IPV6);
- 
--		if (skb->len > mtu && xtfs->cfg.dont_frag) {
-+		if (!mtu || (skb->len > mtu && xtfs->cfg.dont_frag)) {
- 			/* We handle this case before enqueueing so we are only
- 			 * here b/c MTU changed after we enqueued before we
--			 * dequeued, just drop these.
-+			 * dequeued, just drop these. An mtu of 0 means that the
-+			 * outer MTU cannot carry any data at all.
- 			 */
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
- 
-@@ -2490,17 +2491,25 @@ static int iptfs_prepare_output(struct xfrm_state *x, struct sk_buff *skb)
-  * @x: xfrm state.
-  * @outer_mtu: the outer mtu
-  *
-- * Return: Correct MTU taking in to account the encap overhead.
-+ * Return: Correct MTU taking in to account the encap overhead, or 0 if the
-+ * outer MTU leaves no room for data.
-  */
- static u32 __iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
- {
- 	struct crypto_aead *aead;
--	u32 blksize;
-+	u32 blksize, overhead, payload;
- 
- 	aead = x->data;
- 	blksize = ALIGN(crypto_aead_blocksize(aead), 4);
--	return ((outer_mtu - x->props.header_len - crypto_aead_authsize(aead)) &
--		~(blksize - 1)) - 2;
-+	overhead = x->props.header_len + crypto_aead_authsize(aead);
-+	if (outer_mtu <= overhead)
-+		return 0;
-+
-+	payload = (outer_mtu - overhead) & ~(blksize - 1);
-+	if (payload <= 2)
-+		return 0;
-+
-+	return payload - 2;
- }
- 
- /**
-@@ -2517,7 +2526,8 @@ static u32 iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
- 	/* If not dont-frag we have no MTU */
- 	if (!xtfs->cfg.dont_frag)
- 		return x->outer_mode.family == AF_INET ? IP_MAX_MTU : IP6_MAX_MTU;
--	return __iptfs_get_inner_mtu(x, outer_mtu);
-+	/* Like xfrm_state_mtu() for the other modes, never return 0 */
-+	return __iptfs_get_inner_mtu(x, outer_mtu) ?: 1;
- }
- 
- /**
+This patch makes mesh_add_rsn_ie() search only the part of the mesh IE
+blob that comes before the first vendor element. An RSN element placed
+behind a vendor element is then no longer emitted by both
+mesh_add_rsn_ie() and mesh_add_vendor_ies(). The search bound is clamped
+to ifmsh->ie_len, because ifmsh->ie_len is a u8 that can be truncated
+from the netlink attribute length.
+
+Link: https://lore.kernel.org/all/20261124003526.78471-2-piyus@iiitd.ac.in/
+
+> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+> index 8f88141253758..c86be97bc9219 100644
+> --- a/net/mac80211/mesh.c
+> +++ b/net/mac80211/mesh.c
+> @@ -377,14 +377,32 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+
+[ ... ]
+
+> +	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+> +	prefix = min_t(size_t, prefix, ifmsh->ie_len);
+> +
+>  	/* find RSN IE */
+> -	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
+> +	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
+
+[Severity: High]
+Do the two helpers still use the same boundary when the split position
+is 256 or more?
+
+mesh_add_vendor_ies() stores the same ieee80211_ie_split_vendor() result
+in a u8:
+
+net/mac80211/mesh.c:mesh_add_vendor_ies() {
+	u8 offset, len;
+	...
+	offset = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+
+	if (offset < ifmsh->ie_len) {
+		len = ifmsh->ie_len - offset;
+		data = ifmsh->ie + offset;
+		...
+		skb_put_data(skb, data, len);
+	}
+}
+
+As the new comment says, the split can return a value past
+ifmsh->ie_len when ifmsh->ie_len was truncated. Suppose that value is
+256:
+
+  mesh_add_rsn_ie() clamps prefix to ifmsh->ie_len.
+
+  mesh_add_vendor_ies() wraps offset to 0 and copies the whole
+  [0, ie_len) range verbatim.
+
+Here is an example. A JOIN_MESH with a 511-byte NL80211_MESH_SETUP_IE
+leaves ifmsh->ie_len at 255 after copy_mesh_setup(). The blob is laid
+out like this:
+
+  offset 0:   RSN, len 252 (254 bytes)
+  offset 254: non-vendor element, len 0 (2 bytes)
+  offset 256: non-vendor element, len 253 (255 bytes)
+
+The split walk goes 0 -> 254 -> 256 and returns 256. Then:
+
+  mesh_add_rsn_ie() gets prefix = 255, finds the RSN element and emits
+  254 bytes.
+
+  mesh_add_vendor_ies() gets offset = (u8)256 = 0 and emits another 255
+  bytes, which contain the same RSN element.
+
+ieee80211_mesh_build_beacon() reserves ifmsh->ie_len bytes only once in
+tail_len, and then does:
+
+	bcn->tail_len = skb->len;
+	memcpy(bcn->tail, skb->data, bcn->tail_len);
+
+Wouldn't this be the same slab-out-of-bounds write in
+ieee80211_mesh_build_beacon(), even with no vendor element in the blob?
+
+This route also existed before the patch. However, the commit message
+says:
+
+    Search only the part of the blob that comes before the first vendor
+    element, so the two emitters cover disjoint ranges and their combined
+    output fits the budget.
+
+The note below the fold also says:
+
+    This patch is safe without it: the clamp makes the bound no wider than
+    ifmsh->ie_len whatever ifmsh->ie_len happens to be.
+
+The patch is tagged for stable as a standalone fix. A backport of only
+this patch would therefore still leave the overrun in place.
+
+Could the u8 truncation itself be removed instead? One option is to
+reject setup->ie_len > 255 in copy_mesh_setup(). Another is to widen
+ifmsh->ie_len and the offset and len locals in mesh_add_vendor_ies() to
+size_t. Either one would also make the new clamp unnecessary.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125043805.883952-1-piyus%40iiitd.ac.in
