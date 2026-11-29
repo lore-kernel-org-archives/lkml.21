@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989541;
-	b=YYdQcy5Fu5C2MXbTdQaXn5EmWwgdyGv6MYDLa4Pj+Tz7UHLA+0vHvebFgZbZBvtLVCbP
-	 5ErGQI7rubcUd9JJ6gxhMxyEfTJCkjrKC2vHFq9DuYs3TEmcvTZp5opTpmpuFLHCsdo1A
-	 ih33wi4TX1UBjVjMK5a/BtbryveNrARgA8HDcTXdr9fBlQ+os27W9XCQkV90pq6KsH9Qy
-	 gnhOqdN+FIOBK0NMpNQIvuTh37I/zfMAQKrp7QeXfYoKH4TR3I8iMn+2JJ0iAm3pQkGlm
-	 VtljJTfsPFxN/5tyt98Zv6WChxAqRg26KNdYzug/kuFWpTfkViC1BnpgfffQdghKJzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989541;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=f7Oi2VU29VEOxVu5vVtP0yO9atW8ypM08g5NucaU90g=;
-	b=YpeoiFNReoYrWkd5GqEB6KXwnsz15imtUVgWCKoYN1m7hMHTOkpyhs8htrnYLStLLN3f
-	 L7geyTmfrg+pLpsBeRFwcmpiN9cYE3WVYXTblcG++p/Eh5V0IUuY14A7uKd8nWDoBsbvb
-	 b+OyRHGqP2tO59n/QWtp+ZqE8exI7wHGTsz0sB37yg54+2qiuibn/Jzs9bXpZIgL2WmG9
-	 gsEnMSQ6o2IR7DrK4F2dEayuLaYXkszGYCc2DIcJTOZUprW1Ipbb5xGkE8X2m7FphSqXV
-	 gOpmODD7ImMfJ2qwZ90rWalcSLQ4xR0A/evq/EZyDzUcvzZ5UixAEFQRmBI1L5B/IFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795989720;
+	b=5fuC2JPSAlDfCkVAMjmmybmQgZNc43bAq04QwnX4icrj1w7Hj02xmpWadctyLo1pJHIZ
+	 4+z6zEg0GAK/oUjouaGy3QqQnxDT/YkhRbeRugE1t1L8G+R5POcHuhHLPEaDAcqPkPuhN
+	 /qfaQ8tIamlLF68q1IZJUNAlZ7fkUlZ1xcDceI7F3NeaqIeXRtiqaIo4y9sol+xBMWgVX
+	 aTBekMJMJb+ygPapkHMW22Fg6UvQMNJ23sDdsoaSR3dfH7+qbwj2zLEwXlxrJBMw6eLJb
+	 5VXm7uCq3Vq6DsCBRM7zMxKge9rjc+Qcc+HoaUBRZdKrRBIO87j/upWK2PNzm6l0BUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989720;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mpwseUV+uYDLiOfU5K+bJNDYGQUymnIJqG8c0CX82Q0=;
+	b=4u/qvvFqWAOfNcmpXV5RAqkfa/Jwxq9yS0nrw9P/PWF4zHC0EHqZX1/YWufHTUXNhQ2b
+	 imsbD2FFlgMSNkQVFOQI8V0QJ2tgMFAFG83eo7ndJr9okTFX7Qz0FfQy4B7D/JBuatLoz
+	 qoYB/ROjo4Ixi/JbCu2P3ff/GNdZka3aafutrxcipDwzs+uPUdrz3Ic8+Yjzoa9TDpHK1
+	 k2zl+6flt6PiHu1QK5hSWAF5qvdN0BDoIt+jc7P2tAQDLTxrYS7TES0N56KhEw9zVDd7n
+	 x6aesaSHHLnA1gWOF5NHTatdcsVbUGpe+PTQTkZerQWXBaruX/hd0nqahNWdT1oo7Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiZDJuL7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F7C606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:59:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F7C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cddc250d815so3668319a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:59:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989540; x=1796594340;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=f7Oi2VU29VEOxVu5vVtP0yO9atW8ypM08g5NucaU90g=;
-        b=XC4GSt5z29YNd4hHOHqwJSh3gSy2d2UOKWNyqtObsT25MKEJaxfqlyW0p5KXWEX40h
-         8ZbPRG3Tgqg2Tj3akVMr4N+AtEjqCZo8ZEUAC0SP7HvovNRgW+ejwBgfAjTmdqv3hQXR
-         8it9W5kLgQKTuY9BvdWoPqTQ60tel8Cc27n0/AxNvjfBTSW2irkGBTrLQFgjKPYmPiUH
-         w9dLXRQamesIuBPyFvYXHA2IX5t6FO0CzlXF+EafIloaA7WCPO5kjL5lscN85DWEUHSK
-         VRlFIl8wy/5O4yCoajO9FuCUgagG/GNaKVL9rTZqfTKlVfrhaolcHPQRT9efFu2s309n
-         AUaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUOSXt2k2He3eeIbhoJM7gqlu+BEo96CR+Kd54y6g9lbnjHHHUoS6Dpf+1jn97RiXYU3dh16rh4vJl4Ok=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/RxqkVl/mM1VS7LhxrZiWl0PamA0SIqM8z31ppP6Z3rBVq4b9+
-	bc9ADvD9moVEAO4HpCqr+OcU5LTYzEIH7Ag5UworHA4Qb59MHY+M16Sd/do4jkp+
-X-Gm-Gg: AZFdTZf4e7enxJqUfb2NIbYzF1VoY15MAsREJrHra8HH4WnDyeHukDwKV4uvTgNJznI
-	ZzXBD9scVzLuvZLSfHBz56x2WOrSVkW/5z2c6wG755wF5zkeuxZVfi6CuGq7ruO0c/E7pa+Vspi
-	WoAhf3Kljno+/4lgqEN9NCpx5I6x5JTEbEQ5tGMllJ4Ee+t0BHOI1aQxyyaa/6thXUqrf6l2uMU
-	8YIxn5j83jPN0Fk4Erl/k0/rLyv1xjKCKlt3lnW2AgXH93m1UIubd09+DJrAJxnZfnGZMzpRld/
-	KXfLupVgc9SWFA3IGA0DtxOw/BXBVO8Od2uvrLJw8azI68LVGkY+WMMwgfdon0NBInwWK4o5eoh
-	WoEy7RwEuAXmseH5oLyC6pnpMR4h+Nto6fBi2IDcD5OaukYqbw3XhI1hS4vZO47Obtc1Z8Ja5Di
-	bxdhewoF7jhln7io41ic1yLcwd8VlCksxOwWT+wG0oG53or5WxiEqNNRJ60u9EfBaVVPJ8yKjhr
-	z6GSU+naJvbIMEt2cZOOZfRV2VwkCDL8LilbuA9jhkMZMQwy8tUWl1LWBWzWnc40HMEXVLdlmsT
-	78GDTOdoKOAi7M+oSa8a8qxAtiJzd8dWlyShfjcLxh3B4uYlVC4qJeS4alBlP113JsAxHZes+Lg
-	9gAXAPtWykr1hlJ+sTTQRJ95dCLsuBov8xT6yVJ+wC16+
-X-Received: by 2002:a17:90b:2f8c:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b41c9612cdmr28572627a91.58.1795989540435;
-        Sun, 29 Nov 2026 13:59:00 -0800 (PST)
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com. [74.125.82.175])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578d771sm50780230a91.1.2026.11.29.13.58.59
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:59:00 -0800 (PST)
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3866a784546so13854586eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:58:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHJSWhndqq3feJpGoLe8/lGbvc+dUBg+plYhyf06orZT9DDUaNzPYdwvLdLKDu6WYsZZK3RB86bbTI69r0=@vger.kernel.org
-X-Received: by 2002:a05:7301:391c:b0:384:df31:69fd with SMTP id
- 5a478bee46e88-3856fb6a672mr35426187eec.14.1795989539346; Sun, 29 Nov 2026
- 13:58:59 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFAA606A32A;
+	Sun, 29 Nov 2026 22:02:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiZDJuL7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795989720;
+	b=i+goBntTKzoOH034OrAm99TMfN13e/zfFijQLptSHJZym7ASsd6lERZFPl5ERCzhp+tQ
+	 2MUZpTf+wO0i+UHoLHEPiHB8oLUXNxr81yp9FtHzlsV9A/66FYPVFCGE1qW5QlVfHcBvu
+	 uqdwR0OYL+aIHzZDFd2EV2R1fDX2jiE2PIG0gohYg8pFDzIf6ILdgmHsajiIC0BeN9gvY
+	 evQLLMVOJwSQ+2aL1FsS3wUTz/+GnVkl/tAkOR5Ir8vlfh9OViUw0AL8eonFx1Bd5BHgh
+	 m1icIi5a/4WQzbuyPNx/Qj13tnUUVTHj5ks5thDxBQARNy5pzA1HPeKer0uNfCsSVAw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795989720;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mpwseUV+uYDLiOfU5K+bJNDYGQUymnIJqG8c0CX82Q0=;
+	b=OSJN84YM6XlbU75fQSzjFO+YHLbm/nOjF6YtkjhbIhlhU5hBmXEzwdJbUHmHr5MQ4wlt
+	 eontg4FSTMoTx+vpdM0wN1UUeuvEch7FUDEvUIfL5X8wLkW6lZXpWzJAWiQSskr1hTOIS
+	 8F8P0b7WSuJvEodNPZYbKIsBFWp81uwmSSzvuNM1j4y1ClmnGQgrFvTkg2jVTwTkV+4Ht
+	 Brfor0yRlioUVFNKeeBgoaTjlKf2oG/EBjZNafeiFsiX4DsC/rbqFaz/X+qlBXFFRt0l1
+	 rZcMYxhkB8XYidujCguMLsipl4WZiVN91J8EmmMPz/eNpS2UnGJqyvak9J1jmMhUMtg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0066D1F0089A;
+	Sun, 29 Nov 2026 22:01:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795989720;
+	bh=mpwseUV+uYDLiOfU5K+bJNDYGQUymnIJqG8c0CX82Q0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NiZDJuL7lq3lRwpsOjUPlwu7NFfejPsI7EkyA27IXHC/CbPU9ABLKf60do2cFtfuR
+	 RCOIvMvzHAcxI40IKotllbykWL4jxvuHPGswv8LZmtfJKZQnGTfK9QUUvgJAAccnu6
+	 u+9utXk5Ire5pA8ySePSsfQYsymCp+ZBcBv6A8u5Fp+wTVckazPnwO3P/Cz8DP9YN7
+	 0hX6ZHE0hWmusAUjvlrJAL95YhK/IQocedS1jBprjjfWGl4IeaG/XY/dLCQCRTOcgy
+	 Vl721LEDAdWdCiVeLpuP8M7tlAopR36SD33RrfTcwRTJS8Mg+s16hE/qNo9PiOVC+q
+	 fs+FphiVpu2ag==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8149F4E5CC;
+	Sun, 29 Nov 2026 22:01:53 +0000 (UTC)
+From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
+Date: Sun, 29 Nov 2026 23:01:46 +0100
+Subject: [PATCH v2 2/3] firmware: qcom: scm: Allow QSEECOM on Lenovo
+ IdeaPad 5 models
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,58 +83,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-omap-mcbsp-tdm-slot-v2-0-3e3aae215952@telaak.dev>
- <20261123-omap-mcbsp-tdm-slot-v2-2-3e3aae215952@telaak.dev> <ca701bc3-7651-4cde-9694-5d48d540e27b@bitmer.com>
-In-Reply-To: <ca701bc3-7651-4cde-9694-5d48d540e27b@bitmer.com>
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Sun, 29 Nov 2026 16:58:48 -0500
-X-Gmail-Original-Message-ID: <CAPY4CJ7X8nnLmQgBN91a05kd6aTZXAxC63pAf2DULemwfGjYrA@mail.gmail.com>
-X-Gm-Features: Aa3M54oviliFwPbzX0s9q7PkushjzBH1u-DJ63XdA-LUkFx6BIsdbKQtMtoDgRQ
-Message-ID: <CAPY4CJ7X8nnLmQgBN91a05kd6aTZXAxC63pAf2DULemwfGjYrA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] ASoC: ti: omap-mcbsp: Implement set_tdm_slot
-To: Jarkko Nikula <jarkko.nikula@bitmer.com>
-Cc: Sen Wang <sen@ti.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-x1-ideapad-slim5x-v2-2-2afd9ddee194@oldschoolsolutions.biz>
+References: <20261129-x1-ideapad-slim5x-v2-0-2afd9ddee194@oldschoolsolutions.biz>
+In-Reply-To: <20261129-x1-ideapad-slim5x-v2-0-2afd9ddee194@oldschoolsolutions.biz>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795989712; l=1004;
+ i=jens.glathe@oldschoolsolutions.biz; s=20240919;
+ h=from:subject:message-id;
+ bh=C008LvBo+2Pze2i7OiVJslwsKhFN0AJg+8LZJlPHB4Q=;
+ b=JciW57KNVzYj4nEBD51GUNpESyopq3QBa2QO8fpOfd840yqX0HSHMGIYu5ozzVLoyZcK7RMp1
+ RQd8iE4c4H4AB1iJFJR12i1JBpkV/HR4vQlDd0iB4w8b+o0kkBLXB7a
+X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
+ pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
+X-Endpoint-Received: by B4 Relay for
+ jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
+X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Reply-To: jens.glathe@oldschoolsolutions.biz
+Content-Transfer-Encoding: 7bit
 
-Hi Jarkko,
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-On 11/29/26 3:04 PM, Jarkko Nikula wrote:
->> + /* Rate and sysclk the slots were configured for */
->> + unsigned int slot_rate;
->> + unsigned int slot_sysclk;
-> Is there need for slot_sysclk tracking if omap_mcbsp_dai_set_dai_sysclk()
-> would reject changed frequency whenever mcbsp->configured? Now it checks
-> the mcbsp->active case.
+QSEECOM is required for EFI variables on these machines. Match
+the generic "lenovo,ideapad-5" fallback so both the LCD and
+OLED IdeaPad Slim 5x 14Q8X9 device trees are covered without
+duplicating allowlist entries.
 
-Good point. I added it because set_dai_sysclk() only refuses a change
-while McBSP is running, so the sysclk could still change between the two
-directions' hw_params(). Refusing it while configured covers that, so v3
-will return -EBUSY there and drop slot_sysclk.
+Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+---
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
->> +static unsigned int omap_mcbsp_slot_sysclk(struct omap_mcbsp *mcbsp)
->> +{
->> + if (mcbsp->sysclk_fclk && mcbsp->in_freq != clk_get_rate(mcbsp->fclk))
->> + return 0;
->> +
->> + return mcbsp->in_freq;
->> +}
-> What is the case when mcbsp->in_freq != clk_get_rate(mcbsp->fclk)? Does
-> it mean below omap_mcbsp_dai_set_dai_sysclk() is called with incorrect
-> FCLK frequency what SoC is not using? Maybe mcbsp->in_freq !=
-> clk_get_rate(mcbsp->fclk) can be validated already there and return
-> with -EINVAL?
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index fa94eaa020c3e..2f60d360240a0 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2245,6 +2245,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "huawei,gaokun3" },
+ 	{ .compatible = "lenovo,flex-5g" },
+ 	{ .compatible = "lenovo,ideacentre-mini-01q8x10" },
++	{ .compatible = "lenovo,ideapad-5" },
+ 	{ .compatible = "lenovo,thinkbook-16" },
+ 	{ .compatible = "lenovo,thinkpad-t14s" },
+ 	{ .compatible = "lenovo,thinkpad-t14s-gen7" },
 
-Yes, that's the case: simple-card's mclk-fs calls set_sysclk(cpu, 0,
-rate * mclk-fs) in hw_params, and clk_id 0 is
-OMAP_MCBSP_SYSCLK_CLKS_FCLK. McBSP has no MCLK output, so that value is
-wrong for it.
+-- 
+2.53.0
 
-v3 will check it in set_dai_sysclk() and drop sysclk_fclk, along with
-omap_mcbsp_slot_sysclk(). I'll refuse it only when slots are set: as
-clock consumer McBSP ignores the sysclk, and a board using mclk-fs for
-its codec would otherwise start failing hw_params.
 
-Thanks for the review,
-Joseph
