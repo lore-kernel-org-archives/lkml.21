@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944034;
-	b=kBkcscCcBf7rIyMqcN/AGuxmuRixhpRHgvm1+VIYbmnBleD/ae23eveZvimWX7l9SY1y
-	 UtG+uPot6eaBGsOb+yIxIEwggJM+5yVZAdZ7quTU7mPIQp29kjUximBR71z9MwSbi2Kju
-	 5czOlI21UPmRiwpfDk3laku9ucO+0cJbYP/lJA/PCXoi7q22JDwd+SV1sqfHJgXlmN1V7
-	 HhzmtDO6U4hiulnZQlbQI4OL6xLXvZIo5dKlAyhKsNupUoyHlhN44l7rJ8JMNHoEwUIsa
-	 bNSE/84mfUXeyRClcJHo+Cyws0XZj18xSC3n7MwaF7dSAG9KsaVzM826zcLmsXguccA==
+	t=1795944038;
+	b=sHTRw171RWk7sjo20/slpYr9Ix3elgy4D7b1gTcUh6Sz2noz2cDBacWOlJuGgyXcsv77
+	 BY8kWfoiLmCtDlnFgar4t5RWFqNNCShiBDR6O44Ad7Ksnjl/2KHltQ9Io3KK8SQWYjD9u
+	 obDfK36cJYuGJPKlshiZHCf8eipdkyg0PDuM/x3kg/OwQV9I7bAL1W4aMp+XCQnUUcVaL
+	 gr2AxU3+dPHm6G9N560HRzX+RgEnjX3x30sdUT16RTvfoB/VPoiF2AFdWvB74MZiMb1dx
+	 SMVDrfKnd5NG8j3ZwnxS21mjDBGH7lmTMKZq8Gwrn5l6GYXE3s/Fi3lr8bt66q3hvmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d/JXmKae9l6LsAh5gG/d1SQhhp/tgnKrE+sYHjvEo3g=;
-	b=gWQtOigHAyZlxlAXHlJOMLSlmjDWJu0b6sDp4ToO7CkJPEfGlZDGvHANk1i5KHOFPagq
-	 IVbOpmfHjibaJhyXJYPe7nQ69dyN2Fv4Balxbdp+q0l/AguzB4WZJfEZwQuyTFgk30qu4
-	 ZZvg8f2GW3NKciIEtOopSle+dyOiamxlK4bFdy1wslOYjxAPyWcuspPCgRVL9TNfc2ovo
-	 kKGVU2IBen+VLdbi/E8ucSwcHD8PriIHZ2LhpLBAWJt32dD+NgH+VYaZ+1bGzl546suFZ
-	 uX7c2PN4UHprWItNQvX3er46Dn7JRhAoTVg/BhFOXJG8aSneo1ENR0xQFW3zbMply3Q==
+	bh=39iGWRRQqR8yKv0AwomLNItSoTikitqdAru2JhevBow=;
+	b=NIReAax7oOkEBWEDoYch2GA5qz21lnEneBOG9syKfEBHR290raOzE2gq1+AHKuyjeiJI
+	 bAETEgF8W4ugUGPO7GkW+Ut7RXukV25M6PVcakLuj1XRAoiV3+VibchD3IWlW7NPZ5pPL
+	 bqG7/p+XceIuAXh7leZXWDvB8KXkDaimFL6CB6rUnDM8QjQffTLflbKCBkuubZs/sqO93
+	 p/XNtbiZNDyKKwieQjGIHKlrlvSy7WcvVPQhbDnIlDgrBkYda2fftXjeTi7hydyaso1xp
+	 wXydmM6QgLGf9wSng8Ma1Pq9AwpnG9aUPFAKKKXoOFCYYu6Win/ecNv1Meh5CvKC/6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxz2av0E;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qMfnx6r5;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7363D606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7363D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD95606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD95606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxz2av0E
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso3974508f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:20:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qMfnx6r5
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so5889050f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:20:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795944033; x=1796548833; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795944036; x=1796548836; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d/JXmKae9l6LsAh5gG/d1SQhhp/tgnKrE+sYHjvEo3g=;
-        b=kxz2av0Ei3fDPxtYupTdGk4vGQiwa+TJ8l5OgqgB9UNLo7ZuDKZu4C85oRP3ykY7br
-         S1Bs92l1PG36yIloIvDoNFtKuo5t8ZQDggQ3DE1EjtDwdba8Qs7ttERHWBjEteeCnsSi
-         Ht7xpOdWfpCUXSc54Xgj6JlLVLKtCPmWaAq25kbWCrfR4NSDeAgEkLxo5oLzhgSyCSsp
-         Yp6gadrkOldeqqLfYiRnJpjOut45dAqWZuL4awVSQ2OQjJCpjdl/yqP5Dq08JujrqgC5
-         GEPvIZ8BCl80Dz0b0pSF932W5vt0ydfwM3qpALoelrimkPWajSnUYekwlKROB2HND/Q9
-         4Aug==
+        bh=39iGWRRQqR8yKv0AwomLNItSoTikitqdAru2JhevBow=;
+        b=qMfnx6r5UeufdRFyEASwuUPRG44+sZtUud8dqKlsiCyBMfP34U0pzJdkJu6CQprCNJ
+         1djqfqgGvf+76XtFoP+Opr09iFqBaH8My6lOGThySH+RL0duGSGqVntqeoigJ2XrLwzb
+         8CRYLfcffYpgkfHNth1gWRnHtirQw+dzKZE/onvLltOl5PQeA7W+z1xYiYUZryiiVWoi
+         0TfUZBPd/bqcATcJJ47TeKYDOGo9Kq2rOxrm6y/upIAY8CvmcONJ1ge7cZy50uMz9WOE
+         mWjHltxpSkMJ+C4CU+W1Lz9OtOMUOLvjImx15vw7wDYwwCUYst0Dr8RI0X16YXv+CF6v
+         +/FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944033; x=1796548833;
+        d=1e100.net; s=20260707; t=1795944036; x=1796548836;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d/JXmKae9l6LsAh5gG/d1SQhhp/tgnKrE+sYHjvEo3g=;
-        b=ZyCmsJNou6quJxPjunaxmwtcpDmSoyabDDSROj3ukd+8it5MW32YUdDJIPUN5g7rbO
-         ODRgSIFnE5F8rM9MbdiRdo1AbQB+nfxR9A9QE5w3GRDXBUYS1DrEI4lcsa9V/79q6ecL
-         NwnrRS+QOGA7Gfp3RztLIZ7h5bdhyCE8ivDZ62Ci5vFG8lwXlIT1VES5UF3p5VzwZW6l
-         KTcZnbedzY3PP7xb5Aq1onn+39o64bjFq18fzRrfJWUQL0WMaU2CGyi1x7ut7UOM1fVk
-         LzPNQx8vEp6sVGNlpbvWSQzCbqlgI038ULSjYEGEQS7YZmfhQNcdT6ULY026cHNNHKp3
-         Kcbg==
-X-Forwarded-Encrypted: i=1; AL+hErEVTsmZFxLkwHM5BfVoQOhxDaXApnQNWA5WxZutYcr2fTSz8oIA4iEDCjtVNNsc4TnWrucIJ8CzXollqz4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xtKm4LIHMhEO3KSh6NmlNCoGWHkyfUqs1PX6TMlSe5yrzPefp
-	GUWx+WKQG+WqXjtDbTAFKgID6smd2D7MeLzPfYSNGQDIoIUpHp6UoZAG
-X-Gm-Gg: AZFdTZfoX7EYxa/4i/6yquNFX/NOkOsEL0N/Ma1HeofZtGdHH1Jsifi4qmIUQk9uIxR
-	4kh/74Nb31qSk/6nITWuvP5C6TLYbXHxrQBDWXtTjKDpPMc33U1VTL6eA7Fk0fgEx7mjVa+OGOJ
-	7Q3meW8kGwnw9pzLkrEzqlxHpG5Kl9608UBqeNdntseOF+DanQV/RsJeSH5dMUl+m+rvCrHOmJq
-	Y1x4V6X/CFNJJIV/nIZXthHoRHLKjO9s0mY8SgHgoubYblgG6OLgNakEtaGQ689A+PAp1Gw+G0l
-	Ipw/mYcl8EBvnkden6QokZ1Fy10CngKfMhS3Lv71HIn/3RrIMNZJq2qAyVQAybKF5EuiR8KyoSD
-	kAx1mGcSyXUFHWuJ4n63RI/jayuxnZfPFwg64BgAgEebcOvKSpeMIXnYpHcNRydLV9fpB84oLqC
-	BIFiultycRcDNI90jSmkcohEJQJOebdYd2d3i4vsuQRoeRRNJRTxsnvfO9LUi8rfBJYjlq5+f5X
-	VKNYPK7FHgHab8B4Avv1xz1jasnbzSvFlQ4UuZszEP40CN0U3B9aWbon+KwqB1OJiMisJcL6xCB
-	Lo2XY66HMZ5IIJMok2/dTCWWXsAmKFP91fkOsYzsPSX+4p5h1EKRr1r8xz+u2NhvpaAqbWVzyd4
+        bh=39iGWRRQqR8yKv0AwomLNItSoTikitqdAru2JhevBow=;
+        b=A12nRwNiaq+jfkBFYjckpFbl19MAWoefhUq7P9gjTK8yGJpknFhcLwunUoI/oR7dSu
+         urF9Et6HBTtsuDZL61HMVwinnIs/XvOWFhDT5WRjHqma/N62gCEWjR/o9oQRzVu/bC4b
+         DqfNRcUj5LkaCAX694DEwGIisc0Bo3Zf5aQVwAleEbNmSwo65Bri5ZOPGtH0RYkBAIpw
+         lLrxDlgugyiIf+WdAPT/q68H1SxDToCi8jM8l7ERTPD8ZZGGi/TIUy7SxlpS2h4G+Rmn
+         nrfGXjKoJTl0VkvloDngmelRDYXtJSCQyk0KFpRRx2vOlJrHyXkHBT9rYBxmDRuQPlKl
+         m/WA==
+X-Forwarded-Encrypted: i=1; AL+hErF/9dU9Px/QNLfL+H971Oh2IeCOJl7sacijsa7EAmAhNAjVoBw/ll5NIokLl0zZsjNFLbpcNrgEw3Mf9mk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1RLIYT1NAQfve253oRO2U18rSknZFZ0qPeb0jXrrQ4HeUuqVq
+	uTS9lPjrcZvAB8zCLIcEYDDf5F8O7aFiCka3EbI3y2yQgRBPg5YaR5qk
+X-Gm-Gg: AZFdTZdPiozeylylZfyzz8LDpbTyDJAFVNqp9kC0kqIVnCsVn2CWFIAlkgF+YDazOg3
+	jA+THXL32V3mGgnXAYQEDrPxnwkRTY6JTKkQsjsDYnx9sKRdqETCXN28SRdDFrbQH7Dc/wEleJ/
+	0E0A2MHZq8/+BrFxOeEJl4nF8g4Q3ti4CxzolaB+XzwZp1MwUdXN3rucmS/90iNb6vuAyK3LXOA
+	0OdqCcHtWuk0ZNWPfqzEZ+0P1igbVhXU8ZJ53GZ7JB8+NNyPf8qMh86uH6E776O9JD0LtUUc0bg
+	DLZXEHJ7kvOrPyJQ200c6p2jPBgJrF3NKHcZWiIv+hOwfMDzv6tU6SUOMbjC8ePHnnpuVv2pAhn
+	mCzBwQMKCz5iI389YRpmkYaSN3aepS4rzHHJha6xDkPSBM+JocQyOfKjiLTtHPRhsum3e+ApgOs
+	kXesMuymB8rCtYI703zZz6pkSPUT7DiVVlV9+DlInLiyAHWdXAOtF15KVvwUPxxeJ0A19CJlOnE
+	Y+Gvv2ZpXDDX3gJ4Iq14HvnXE0azgTT+VcMgC+vonAdWhQntsmmc+CUhpeMeZ5XtiloNelFRZ9k
+	TZzo6TRIah1EXylZAre9JMqke99dsUHZi+NDRp6bDftRbm78O0eSjaIBtP4zW0OH7dkjIBSnBLk
 	=
-X-Received: by 2002:a05:6000:26ca:b0:4a9:faef:7aae with SMTP id ffacd0b85a97d-4abafd02fdcmr64172712f8f.5.1795944032682;
-        Sun, 29 Nov 2026 01:20:32 -0800 (PST)
+X-Received: by 2002:a05:6000:41d2:b0:4a7:5eea:fd1a with SMTP id ffacd0b85a97d-4abab4f5a9fmr59034510f8f.1.1795944035576;
+        Sun, 29 Nov 2026 01:20:35 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm60800423f8f.39.2026.11.29.01.20.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm60800423f8f.39.2026.11.29.01.20.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 01:20:32 -0800 (PST)
+        Sun, 29 Nov 2026 01:20:34 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -90,9 +90,9 @@ Cc: Jaroslav Kysela <perex@perex.cz>,
 	linux-kernel@vger.kernel.org,
 	Vladimir Bely <vlwwwwww@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] ASoC: qcom: q6asm: don't advance dsp_buf on failed write or read
-Date: Sun, 29 Nov 2026 12:20:27 +0300
-Message-ID: <20261129092028.239529-2-vlwwwwww@gmail.com>
+Subject: [PATCH v3 2/2] ASoC: qcom: q6asm-dai: retry playback queuing on -EAGAIN
+Date: Sun, 29 Nov 2026 12:20:28 +0300
+Message-ID: <20261129092028.239529-3-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129011802.1025539-1-vlwwwwww@gmail.com>
 References: <20261129011802.1025539-1-vlwwwwww@gmail.com>
@@ -107,130 +107,161 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-q6asm_write_async() and q6asm_read() increment port->dsp_buf under
-ac->lock and release the lock before calling apr_send_pkt().  If
-apr_send_pkt() fails (for example with -EAGAIN when the SMD FIFO is full
-during a playback write burst on MSM8916), dsp_buf has already moved on
-even though the DSP never received that buffer.  Subsequent writes then
-send out-of-sequence period addresses and tokens, and any retry skips the
-failed period.
+q6asm_dai_ack() sends one ASM_DATA_CMD_WRITE_V2 APR packet per available
+period in a tight loop.  On SoCs with a small SMD FIFO (such as MSM8916),
+an initial playback write burst or a buffer with many periods can fill the
+FIFO, making rpmsg_trysend() return -EAGAIN.  q6asm_dai_ack() currently
+aborts and propagates -EAGAIN to ALSA, causing userspace writes to fail
+and playback to stall.
 
-Hold ac->lock across apr_send_pkt() (which is atomic and non-blocking via
-rpmsg_trysend()) and only advance port->dsp_buf when the packet was
-actually accepted.  Also clear port->buf and port->dsp_buf under ac->lock
-in q6asm_audio_client_free_buf() (freeing the saved pointer after unlock)
-and reject q6asm_write_async()/q6asm_read() with -EINVAL when !port->buf
-or !port->num_periods, preventing races with concurrent unmap.
+Move playback period queuing into a helper q6asm_dai_queue_playback()
+called with the PCM stream lock held.  Handle appl_ptr wrap around
+runtime->boundary, guard against appl_ptr moving behind queue_ptr (e.g.
+on SNDRV_PCM_IOCTL_RESET or appl_ptr rollback) by requiring
+avail <= runtime->buffer_size, and stop cleanly on -EAGAIN without
+returning an error.
 
-Fixes: 68fd8480bb7b ("ASoC: qdsp6: q6asm: Add support to audio stream apis")
-Fixes: fdbb53d318aa ("ASoC: qdsp6: q6asm: do not sleep while atomic")
+Defer playback queuing in q6asm_dai_ack() until snd_pcm_running(substream)
+and queue initial periods in q6asm_dai_trigger() after q6asm_run_nowait()
+succeeds so a pre-start burst cannot exhaust the SMD FIFO and fail
+SNDRV_PCM_TRIGGER_START with -EAGAIN.  Retry any remaining periods in
+event_handler() on ASM_CLIENT_EVENT_CMD_RUN_DONE and under a single
+pcm_stream_lock_irqsave critical section with
+snd_pcm_period_elapsed_under_stream_lock() on
+ASM_CLIENT_EVENT_DATA_WRITE_DONE.
+
+Fixes: e386c2cf3df2 ("ASoC: qcom: q6asm-dai: schedule all available frames to avoid dsp under-runs")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
 Changes in v3:
-- Fix Fixes: trailer subject for 68fd8480bb7b and add Fixes: fdbb53d318aa
-  (reported by Sashiko AI review).
+- Only queue in q6asm_dai_ack() when snd_pcm_running(substream), queue
+  initial playback periods in q6asm_dai_trigger() after q6asm_run_nowait()
+  succeeds, and retry on ASM_CLIENT_EVENT_CMD_RUN_DONE so a full SMD FIFO
+  cannot fail SNDRV_PCM_TRIGGER_START with -EAGAIN (reported by Sashiko AI).
+- Use snd_pcm_period_elapsed_under_stream_lock() inside the same
+  pcm_stream_lock_irqsave guard in event_handler().
+- Fix the Fixes: trailer subject.
 
 Changes in v2:
-- Clear port->buf and port->dsp_buf under ac->lock in
-  q6asm_audio_client_free_buf() and reject q6asm_write_async()/q6asm_read()
-  when !port->buf or !port->num_periods.
+- Bound avail <= runtime->buffer_size and serialize event_handler() via
+  pcm_stream_lock_irqsave + snd_pcm_running(substream).
 
- sound/soc/qcom/qdsp6/q6asm.c | 44 ++++++++++++++++++++++--------------
- 1 file changed, 27 insertions(+), 17 deletions(-)
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 75 ++++++++++++++++++++++++++------
+ 1 file changed, 61 insertions(+), 14 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm.c b/sound/soc/qcom/qdsp6/q6asm.c
-index ee1930e41..54408fd64 100644
---- a/sound/soc/qcom/qdsp6/q6asm.c
-+++ b/sound/soc/qcom/qdsp6/q6asm.c
-@@ -427,13 +427,16 @@ static int __q6asm_memory_unmap(struct audio_client *ac,
- static void q6asm_audio_client_free_buf(struct audio_client *ac,
- 					struct audio_port_data *port)
- {
-+	struct audio_buffer *buf;
- 	unsigned long flags;
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
+index 57cbce2bb..b88f431de 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -179,6 +179,40 @@ static const struct snd_compr_codec_caps q6asm_compr_caps = {
+ 	.descriptor[0].formats = 0,
+ };
  
- 	spin_lock_irqsave(&ac->lock, flags);
- 	port->num_periods = 0;
--	spin_unlock_irqrestore(&ac->lock, flags);
--	kfree(port->buf);
-+	port->dsp_buf = 0;
-+	buf = port->buf;
- 	port->buf = NULL;
-+	spin_unlock_irqrestore(&ac->lock, flags);
-+	kfree(buf);
- }
- 
- /**
-@@ -1541,6 +1544,10 @@ int q6asm_read(struct audio_client *ac, uint32_t stream_id)
- 
- 	spin_lock_irqsave(&ac->lock, flags);
- 	port = &ac->port[SNDRV_PCM_STREAM_CAPTURE];
-+	if (!port->buf || !port->num_periods) {
-+		spin_unlock_irqrestore(&ac->lock, flags);
-+		return -EINVAL;
-+	}
- 	q6asm_add_hdr(ac, &pkt->hdr, pkt_size, false, stream_id);
- 	ab = &port->buf[port->dsp_buf];
- 	pkt->hdr.opcode = ASM_DATA_CMD_READ_V2;
-@@ -1552,16 +1559,16 @@ int q6asm_read(struct audio_client *ac, uint32_t stream_id)
- 	read->seq_id = port->dsp_buf;
- 	pkt->hdr.token = port->dsp_buf;
- 
--	port->dsp_buf++;
--
--	if (port->dsp_buf >= port->num_periods)
--		port->dsp_buf = 0;
--
--	spin_unlock_irqrestore(&ac->lock, flags);
- 	rc = apr_send_pkt(ac->adev, pkt);
--	if (rc == pkt_size)
-+	if (rc == pkt_size) {
- 		rc = 0;
--	else
-+		port->dsp_buf++;
-+		if (port->dsp_buf >= port->num_periods)
-+			port->dsp_buf = 0;
-+	}
-+	spin_unlock_irqrestore(&ac->lock, flags);
++/*
++ * Queue the periods the application has written so far. Each period is one
++ * APR packet sent with rpmsg_trysend(), and a burst can fill the small SMD
++ * FIFO (-EAGAIN). That is not an error: stop and retry when the DSP signals
++ * CMD_RUN_DONE or DATA_WRITE_DONE. Caller must hold the PCM stream lock.
++ */
++static int q6asm_dai_queue_playback(struct q6asm_dai_rtd *prtd)
++{
++	struct snd_pcm_runtime *runtime = prtd->substream->runtime;
++	int ret;
 +
-+	if (rc)
- 		pr_err("read op[0x%x]rc[%d]\n", pkt->hdr.opcode, rc);
- 
- 	return rc;
-@@ -1657,6 +1664,10 @@ int q6asm_write_async(struct audio_client *ac, uint32_t stream_id, uint32_t len,
- 
- 	spin_lock_irqsave(&ac->lock, flags);
- 	port = &ac->port[SNDRV_PCM_STREAM_PLAYBACK];
-+	if (!port->buf || !port->num_periods) {
-+		spin_unlock_irqrestore(&ac->lock, flags);
-+		return -EINVAL;
++	while (prtd->state == Q6ASM_STREAM_RUNNING) {
++		snd_pcm_sframes_t avail = runtime->control->appl_ptr - prtd->queue_ptr;
++
++		if (avail < 0)
++			avail += runtime->boundary;
++		if (avail < runtime->period_size || avail > runtime->buffer_size)
++			break;
++
++		ret = q6asm_write_async(prtd->audio_client, prtd->stream_id,
++					prtd->pcm_count, 0, 0, 0);
++		if (ret == -EAGAIN)
++			break;
++		if (ret < 0)
++			return ret;
++
++		prtd->queue_ptr += runtime->period_size;
++		if (prtd->queue_ptr >= runtime->boundary)
++			prtd->queue_ptr -= runtime->boundary;
 +	}
- 	q6asm_add_hdr(ac, &pkt->hdr, pkt_size, false, stream_id);
++
++	return 0;
++}
++
+ static void event_handler(uint32_t opcode, uint32_t token,
+ 			  void *payload, void *priv)
+ {
+@@ -187,11 +221,29 @@ static void event_handler(uint32_t opcode, uint32_t token,
  
- 	ab = &port->buf[port->dsp_buf];
-@@ -1673,15 +1684,14 @@ int q6asm_write_async(struct audio_client *ac, uint32_t stream_id, uint32_t len,
- 
- 	write->flags = wflags;
- 
--	port->dsp_buf++;
+ 	switch (opcode) {
+ 	case ASM_CLIENT_EVENT_CMD_RUN_DONE:
++		if (substream &&
++		    substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
++			scoped_guard(pcm_stream_lock_irqsave, substream) {
++				if (substream->runtime &&
++				    snd_pcm_running(substream) &&
++				    q6asm_dai_queue_playback(prtd) < 0)
++					pr_err_ratelimited("q6asm-dai: Error queuing playback buffer\n");
++			}
++		}
+ 		break;
+ 	case ASM_CLIENT_EVENT_CMD_EOS_DONE:
+ 		break;
+ 	case ASM_CLIENT_EVENT_DATA_WRITE_DONE:
+-		snd_pcm_period_elapsed(substream);
++		if (substream) {
++			scoped_guard(pcm_stream_lock_irqsave, substream) {
++				snd_pcm_period_elapsed_under_stream_lock(substream);
++				/* Push any periods left behind by a full SMD FIFO */
++				if (substream->runtime &&
++				    snd_pcm_running(substream) &&
++				    q6asm_dai_queue_playback(prtd) < 0)
++					pr_err_ratelimited("q6asm-dai: Error queuing playback buffer\n");
++			}
++		}
+ 		break;
+ 	case ASM_CLIENT_EVENT_DATA_READ_DONE:
+ 		snd_pcm_period_elapsed(substream);
+@@ -321,20 +373,13 @@ static int q6asm_dai_ack(struct snd_soc_component *component, struct snd_pcm_sub
+ {
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
+ 	struct q6asm_dai_rtd *prtd = runtime->private_data;
+-	int i, ret = 0, avail_periods;
 -
--	if (port->dsp_buf >= port->num_periods)
--		port->dsp_buf = 0;
--
--	spin_unlock_irqrestore(&ac->lock, flags);
- 	rc = apr_send_pkt(ac->adev, pkt);
--	if (rc == pkt_size)
-+	if (rc == pkt_size) {
- 		rc = 0;
-+		port->dsp_buf++;
-+		if (port->dsp_buf >= port->num_periods)
-+			port->dsp_buf = 0;
-+	}
-+	spin_unlock_irqrestore(&ac->lock, flags);
+-	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK && prtd->state == Q6ASM_STREAM_RUNNING) {
+-		avail_periods = (runtime->control->appl_ptr - prtd->queue_ptr)/runtime->period_size;
+-		for (i = 0; i < avail_periods; i++) {
+-			ret = q6asm_write_async(prtd->audio_client, prtd->stream_id,
+-					   prtd->pcm_count, 0, 0, 0);
++	int ret = 0;
  
- 	return rc;
- }
+-			if (ret < 0) {
+-				dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
+-				return ret;
+-			}
+-			prtd->queue_ptr += runtime->period_size;
+-		}
++	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
++	    snd_pcm_running(substream)) {
++		ret = q6asm_dai_queue_playback(prtd);
++		if (ret < 0)
++			dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
+ 	}
+ 
+ 	return ret;
+@@ -353,6 +398,8 @@ static int q6asm_dai_trigger(struct snd_soc_component *component,
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+ 		ret = q6asm_run_nowait(prtd->audio_client, prtd->stream_id,
+ 				       0, 0, 0);
++		if (!ret && substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
++			ret = q6asm_dai_queue_playback(prtd);
+ 		break;
+ 	case SNDRV_PCM_TRIGGER_STOP:
+ 		ret = q6asm_cmd_nowait(prtd->audio_client, prtd->stream_id,
 -- 
 2.43.0
 
