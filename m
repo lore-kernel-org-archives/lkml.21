@@ -1,81 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795953145;
-	b=WqM61dQsz56tdVEggL/CB9b6yl1gFIHnQH07+TG1rMfWpZ8o6G1F60Y4kxUF2dLDrZq4
-	 odC0Cqvhpomgs7O+YQrtWDD/9XxIma1Gxz90RcbrrugKFbVHyVBi0YshzMgcPELo4tY7Y
-	 fvdiCExCr9Z3/0YKRrcXagKqN1napxyVESLrxcNpJsxGpkzUjmUnU6vLuyCC5qbw1Sl6h
-	 NvrP7x2d8EeTKXC0zcJHeshMGhjDXFaKm6MXU8ZbRbmiPuZgitB/iiPoAXnymJ89Vpvmp
-	 qlw69mutVNtD6HT35K7qjVKMflhw0jcle3tSr4uG3Ffq2no0y76O20SvwrdiutiHpxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953145;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=WAUYxhv0vB83YDZ8HT1pI2OUJIE6FerF+7V/RjNBtHU=;
-	b=fzsl4m/+5HurNjUdlKxlJIKIp0eNjbNVjKHgOLYIGr5PhEoqeX5QSrlsPTgtCuOYOSO2
-	 3syYXl1INLzZbeZZ6FLS143mh2IAWpd9K5ZOfSdxRp3zllctxCf+5/vQG42tYF5btHvGP
-	 El7sXH9/f1SH806XiNsvWR40HYj1GtfWAv7VHEemnZRRQzK1myqFSpnvfWzZQAG683xTT
-	 /Z2xbcyqwKRVXl54SNUN5y6jEqd45QmSO1NfjqESk/2wzEXWHj8+6AaIt9OFlTmISYp0l
-	 BLE7sMrmXKt23+tj6Jy0mPjoD+/HM/iw5GEdXB6GIvdGzw2AbfJctI5kJj+5p8Xpx0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLL4MKGu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795953285;
+	b=DJQ0GyU5wf7soqsDjJV1EaEJqrPI2Y9jEiJ4G/N70r7TSYUeGyDCVMGPxn7EpwKEDuWb
+	 n6PGuEA0Rz0B2pm0Lf/sImTCoJvMUPs9ghvZ9cnuYplvK9be8UxmtnvJbkogL2L30aJ3I
+	 sXX68cww7wRwOEmmOKQcPKEp6qadJYtoGdVCBXOubKUA4rb2nplUW/WslFsUO4maaBqDe
+	 0AmDnZH14SBQMz0Mt3hlaWS0RJS1+3eOuVFU5nBETwKQXT6+XhJZnQ1qMlNIIcxHHQfVv
+	 PPKaUtwhpMHWeMoYefbUjmtU/0bulgVbuBH47gPRdL8R+qthhkdsDmhAmogbF30U4Dw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953285;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-NV-OnPremToCloud:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fja41JQemtA9B+OViW8y7KLJkvJq6q1mu0ahKgDaQ8E=;
+	b=b+8zZ94V9jOiCpCHJsgtC26uVuAhFev0WRdu0lhCpKEKaUUJ4EiC09P9fj8R5uf49HCw
+	 zmz4/92HSTVSI7fELB4VP64MH36oGB8+91JC/WRhG+0R4QIbRa/Fzwy8XVEOaWUn+207K
+	 2Vk0r4kwS042k8+QkjD7V34VdhbMu7PVXj4kz9jFJiTj+qkubra0ZLAauW0Sk6T18MjT9
+	 uNx6uPGZfa8u/vV1lxSCtOjWDA8QOLnI2GaH8dN2Q3d8kmi/SWfLC0qGi4dAZgkOZl9IO
+	 5Jk1IqY18TXDITLN0DbaO17X7ROpy0uXZnJS1TwdgNV+XB6VSvCvyq0ghpgriQcYBbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uqAYAgFm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.16
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012016.outbound.protection.outlook.com [52.101.53.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE52E606A68F;
-	Sun, 29 Nov 2026 11:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F561606A339;
+	Sun, 29 Nov 2026 11:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F561606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLL4MKGu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B283A1F00896;
-	Sun, 29 Nov 2026 11:52:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795953144;
-	bh=WAUYxhv0vB83YDZ8HT1pI2OUJIE6FerF+7V/RjNBtHU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DLL4MKGu84N6q/qF0nc6sS+qmoh7aHcdyI14vg935LqLcYsYi0JxDMr5VNC23kAxO
-	 udg0wXuh57o0wEudrBUTk8mFMOMc6CaxELYa9nk4oAZVDERlIIp2dZqsAlZ+H2BiEG
-	 OxEhiZUTd7bPHQg6paqrp7R7A3cOETiQnHEAS/1VPRdoMKsrSO3YFrlAOsbsv2t1pj
-	 248LiMhO/B1lPIvBff9aeRz1iy1W4/f5H552xresDCQUhZ/Pp4WBFm5KzpmYbwXWfN
-	 w9aL6zEAqRAxy3bFHAV9mURl1l95awx0DkFMIo0STlXsA9Il/29eKSYv5b+xCRRj8H
-	 P4EI+4zZ8JpRQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xXdSA-00000004d4S-0ttU;
-	Sun, 29 Nov 2026 11:52:22 +0000
-Date: Sun, 29 Nov 2026 11:52:21 +0000
-Message-ID: <86mrqryhvu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	shuah@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3 1/4] KVM: arm64: nv: Locate the VNCR page in the host page from its PA
-In-Reply-To: <20261128011447.3588988-2-justin.he@arm.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-2-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uqAYAgFm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xwMSeS0dSjQVaW/MkVFsRHIEIiqQQ7H33OoOBbMkkNe6n8fKKCjifdztwgOjTamjneMLTIYMTl5DvpXdZOoI/sW1EfngxzDSPM2EoQO9/BIYoHKiSFzrzP8R0sf3b0UAOGBhUrDkbZhzDBUL7KV6fW3STvBNSMHPL/JL+l1Qu7IhEOSOKYqnJrfGoxSynBH7jt4G4xvR0dkU/TOBfLNKKvcpg9Wu4ellA5dpVvY2Ck4dtYNUuAFr99UyOZ3RsZTuaOwaDIG6mgfefMcUg7mvpwb0U6f8M/YVUAVChI8z8gmHgcc7k5UaXw9pnIL9j+hqbtuJIF0zQ3h9P1sCHXqkJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fja41JQemtA9B+OViW8y7KLJkvJq6q1mu0ahKgDaQ8E=;
+ b=kmAlUrB6dqwfSBY7sSkEOpjBTLUqzHEWIokaupl/JggDnphzg/9oO/4iABiLurjNbc9CrIH3HcGUjajooMkzE1fXW9gkhm42aMd9N0Lt6fS+R64Gk2k09tz8lA/8E2XRlyl7FL/tXoEmVuCWzRTZIJOF0LfZDZ4960uW3oWV9m2aR+CC06Qh2L/9H+0Z6/O2pXETJo8+2mhB3njrc8etIpF2X1AKM4vpcO+noF4INQegUvc/bEinFgWIZYtlWiWv84M+ivux4HBkAiphI7MF6KqHfUb1+m+xyJLCCmr34K/ugtkR0PMwfhVKZQOMB/4ebQ4MydPNYSQcK15t4igMPw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.233) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fja41JQemtA9B+OViW8y7KLJkvJq6q1mu0ahKgDaQ8E=;
+ b=uqAYAgFmiHB/8ObJY6sCw6tSYf9n0zxoDwp6RVuX2MBSGxqjerL7dGNJJd6tHPjsdAD0iU6is2093pl28J3drDUJcuwmTUg2+hjh8JuJNGdJt1RzUM4LRwPwouKMX+nMx6A1r+i340IXCQyB4U0oH0jMu3Bhs/H36xXwlzxpFSTkli1BurMu5C9gU+nGHeBurY90b0L0INGyDQAhHNVhBdyTxoORt4e9loKVKipoNchzShhq6G6TEE7drjEAF8JyszWomfz2Pvnh7AI1GwgpESEvg72IJpP4qpDdwZVEyIwYYWXZl6bF8lAZh12mEM876C8FGhOqV98gJEtMxMuLCQ==
+Received: from BN0PR07CA0021.namprd07.prod.outlook.com (2603:10b6:408:141::16)
+ by IA1PR12MB7615.namprd12.prod.outlook.com (2603:10b6:208:428::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
+ 2026 11:54:36 +0000
+Received: from BL6PEPF0006C3DF.namprd02.prod.outlook.com
+ (2603:10b6:408:141:cafe::4) by BN0PR07CA0021.outlook.office365.com
+ (2603:10b6:408:141::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 11:54:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.233) by
+ BL6PEPF0006C3DF.mail.protection.outlook.com (10.167.249.234) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 11:54:36 +0000
+Received: from drhqmail202.nvidia.com (10.126.190.181) by mail.nvidia.com
+ (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 03:54:29 -0800
+Received: from drhqmail201.nvidia.com (10.126.190.180) by
+ drhqmail202.nvidia.com (10.126.190.181) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 29 Nov 2026 03:54:28 -0800
+Received: from [192.168.122.1] (10.127.8.10) by mail.nvidia.com
+ (10.126.190.180) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Sun, 29 Nov 2026 03:54:27 -0800
+From: Edward Srouji <edwards@nvidia.com>
+Date: Sun, 29 Nov 2026 13:54:13 +0200
+Subject: [PATCH rdma-rc] RDMA/mlx5: Don't WARN on a user iova that can't be
+ mapped
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,131 +108,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261129-mlx5-no-warn-page-size-v1-1-02b15ebaea8c@nvidia.com>
+X-B4-Tracking: v=1; b=H4sIAGQSDGsC/x2MywqEMAwAf0VyNmC7PtBfEQ+xza4BrZKCyor/b
+ vE4MDMXRFbhCF12gfIuUdaQwOQZuInCj1F8YrCFrY2xLS7zWWFY8SANuFESovwZfUNMTfUpnR8
+ hxZvyV8533IP6hVAdDPf9AAwHr51xAAAA
+X-Change-ID: 20261129-mlx5-no-warn-page-size-d7aea7534cdb
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
+CC: <linux-rdma@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Yishai Hadas
+	<yishaih@nvidia.com>, Edward Srouji <edwards@nvidia.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953266; l=2004;
+ i=edwards@nvidia.com; s=20251029; h=from:subject:message-id;
+ bh=U/dbuW2exSfs4RizUHWYPkL5ISVYqNhk5AuiOMZDWdw=;
+ b=e9NZbZ/6XtrgiKR2+G3rVshTqQ/Q9ZtiY+8Pyql93UVS/XKQ61xuD7dZwwelWJyGxAG7Rf/NV
+ 1As7mCKxLDvArp+hcAXA2c61Esa4ZiR8Qb22AvhKFmZa3u+Cx5HtQoR
+X-Developer-Key: i=edwards@nvidia.com; a=ed25519;
+ pk=VME+d2WbMZT5AY+AolKh2XIdrnXWUwwzz/XLQ3jXgDM=
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DF:EE_|IA1PR12MB7615:EE_
+X-MS-Office365-Filtering-Correlation-Id: 45dfad5e-6988-4152-fd94-08df4e0f8a8f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261021135927099003|261022105027099003|261102123227099003|261009223027099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	eErhdPaagJgWdH7wS0VjxJiIPC44Svkf9sKSw0T9BINgzJl16knBIByM4es2JIoS+BRvqG+mTCsA9OeRR1Zd2rMAZOsFiCtP3RM7Ecn36J3mNX6bV29+xydJzq00s9/iZcmHF/4VkInPIRSUNlIP1IS4UG3QHFtxsmu1yD0/nUCYcVZhTIhl3dR7n4Opo+tyXZB3Ye99p0Kq8AFY7BQ5IqkK7ob+uKRt9kDUjr5qfshNzETay6UUl6xy9HKtHNQ26oN8LPXb3y0HpxcnTyoJ8R66JqSP1rh3Q+hVkGXK7+cd6jljwiDBo1AirQQqpYxmF8gnG/Sl0XhNDb+v+W2ZhXy7hLRUVIMAaypdrG1j/3cp8kE/zPW3Bw+aovRdDuhPd9fjjZXUHl0h02wWws9hqFaGMYilkvqzmpBoXDcP07ZLQeWg+WDgHxcOJ5xA8EecHdcZ3jjTmLBTIj2o4Lw620Y3cf4ONfsqbDhRamJ7pS+Uu+4ejE39duszcUQW6NDWNq+gjBnDMmZzJuTRsFsF3B+YXxC6BzVZVd1msTZpFTzPyimn3XYuzBsZ7YmUzQLp8QyFda2SCcsJC/wRRlrbEXrS0isja0CLlrbJd85LV1PgJkZOpCzW/t9mb5n1pSwCanHe9t9WQTKgnW21tkC1QUzhgeqCSWQ/rLdHpD963pcyyDaeFe3gMlDUNJORRVr3ZQAbIQSrvqYCf9gKzM5JLQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261021135927099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	11DbVRpVRCxlTVdJBy5LnzFE18CrJKvh1nSszDdqTor/E4WFTwFYrmmUhHASVWFVGvprR3ovV0sez+vYjT8lv5dPyNOszzb7gT8/4R7xQGIgvUvZ20qqmwcwJMbPSMv+Pv5aUjQl5LHLRVhVg2WCvDeq5lAeSe1RJE1/uveNjF0AC+eXsibc2ltYbAXWOjfLZGAlSkzg2Gd4dz2bTsGgJzCVMUkRQunXUtNaqJl2GZnHHXEU+s1ILysgCXxW4vhNO8+DHCJ/LVv86NdyeGv2E7oHp/+mo1n1oFbyasBunZrIGfklj8BA7QTPZnCG7xN5zDTiagllqxM7RafD9f3XRaoNkjrEtrB5dUQ4cIpvcsWV/vFWhwA+GgGQKALhNcdwPFjGBB0QAQGmiMYP7WyUD1CkL+qJaqsaXnN22whYNl45ydNNPI5bwmAOOhNgCC1J
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 11:54:36.4284
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 45dfad5e-6988-4152-fd94-08df4e0f8a8f
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL6PEPF0006C3DF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7615
 
-On Sat, 28 Nov 2026 01:14:44 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> VNCR_EL2 only needs to be 4K aligned. On a host with 16K or 64K pages,
-> kvm_translate_vncr() records the host page that contains the guest
-> hypervisor's VNCR page, and that host page is mapped at the VNCR fixmap.
-> __compute_hcr() then takes the offset of the VNCR page in the host page
-> from bits [PAGE_SHIFT-1:12] of the guest's VNCR_EL2, which is a VA.
-> 
-> If the guest hypervisor uses a stage-1 granule smaller than the host
-> page, these bits of the VA and of the PA can differ. The nested context
-> then accesses another 4K page of the guest instead of the VNCR page.
->
+From: Yishai Hadas <yishaih@nvidia.com>
 
-That's a pretty dubious setup, given that a guest hypervisor cannot
-use a S2 that is smaller than the host page size, and therefore would
-have to use a S1 size different from its S2. Possible, but unlikely.
+alloc_cacheable_mr() and can_use_umr_rereg_pas() warn when no page size
+fits the MR. The WARNs rely on ib_umem_find_best_pgsz() never returning
+0 for drivers that support PAGE_SIZE, as its kdoc promises.
 
-> Take the offset from the PA that the walk returns, and keep it in
-> vt->hpa. Use it only while the VNCR page is mapped. Otherwise the
-> fixmap is clear, the access faults and KVM translates VNCR_EL2 again,
-> so the offset does not matter.
-> 
-> Tested on a Neoverse-N2 host running 16K and 64K page kernels, with the
-> selftest added later in this series. The test maps the VNCR page at a VA
-> whose bits [15:12] differ from those of its PA. With the offset taken
-> from the VA, the nested context reads 0 instead of the value in the VNCR
-> page. With this patch, it reads the expected value.
+commit 09ea6837a043 ("RDMA/umem: Be careful about boundary
+conditions in ib_umem_find_best_pgsz()") broke that promise, the
+function now returns 0 when iova + length overflows. The iova is
+provided by the user on MR registration and rereg, so any user can
+trigger the WARN and panic a system running with panic_on_warn.
 
-That's for the test commit message, not this.
+Drop the WARN in both places, and handle it as any other bad input.
 
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-232440@kernel.org/
-> Fixes: 73e1b621b25d ("KVM: arm64: nv: Program host's VNCR_EL2 to the fixmap address")
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/include/asm/kvm_nested.h | 1 +
->  arch/arm64/kvm/hyp/vhe/switch.c     | 9 +++++++--
->  arch/arm64/kvm/nested.c             | 8 +++++++-
->  3 files changed, 15 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-> index 0f899addafa8..bc54a4b2e863 100644
-> --- a/arch/arm64/include/asm/kvm_nested.h
-> +++ b/arch/arm64/include/asm/kvm_nested.h
-> @@ -432,6 +432,7 @@ int __kvm_find_s1_desc_level(struct kvm_vcpu *vcpu, u64 va, u64 ipa,
->  /* VNCR management */
->  int kvm_vcpu_allocate_vncr_tlb(struct kvm_vcpu *vcpu);
->  int kvm_handle_vncr_abort(struct kvm_vcpu *vcpu);
-> +unsigned long kvm_vncr_page_offset(struct kvm_vcpu *vcpu);
->  void kvm_handle_s1e2_tlbi(struct kvm_vcpu *vcpu, u32 inst, u64 val);
->  
->  u16 get_asid_by_regime(struct kvm_vcpu *vcpu, enum trans_regime regime);
-> diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-> index 3f2390a13173..0d15beea418c 100644
-> --- a/arch/arm64/kvm/hyp/vhe/switch.c
-> +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-> @@ -94,8 +94,13 @@ static u64 __compute_hcr(struct kvm_vcpu *vcpu)
->  		if (guest_hcr & HCR_EL2_NV) {
->  			u64 va = __fix_to_virt(vncr_fixmap(smp_processor_id()));
->  
-> -			/* Inherit the low bits from the actual register */
-> -			va |= __vcpu_sys_reg(vcpu, VNCR_EL2) & GENMASK(PAGE_SHIFT - 1, 0);
-> +			/*
-> +			 * The fixmap maps the host page that contains the VNCR
-> +			 * page. Locate the VNCR page in it from its PA: with a
-> +			 * smaller guest granule, the VA may have another offset.
-> +			 */
-> +			if (host_data_test_flag(L1_VNCR_MAPPED))
-> +				va |= kvm_vncr_page_offset(vcpu);
+Fixes: 09ea6837a043 ("RDMA/umem: Be careful about boundary conditions in ib_umem_find_best_pgsz()")
+Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
+Signed-off-by: Edward Srouji <edwards@nvidia.com>
+---
+ drivers/infiniband/hw/mlx5/mr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This is a bit gross. If nothing is mapped in the fixmap, then the page
-offset doesn't matter, does it? The comment is also pretty confusing.
-It should read something like:
+diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
+index 176f87ba062cd1f2dc8ca20f2a4018cb8df361b6..e3fc6cd06c2d03b01f0e6a60a71ee1cd5f76ea18 100644
+--- a/drivers/infiniband/hw/mlx5/mr.c
++++ b/drivers/infiniband/hw/mlx5/mr.c
+@@ -452,7 +452,7 @@ static struct mlx5_ib_mr *alloc_cacheable_mr(struct ib_pd *pd,
+ 	else
+ 		page_size = mlx5_umem_mkc_find_best_pgsz(dev, umem, iova,
+ 							 access_mode);
+-	if (WARN_ON(!page_size))
++	if (!page_size)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	mr = _mlx5_frmr_pool_alloc(dev, umem, access_flags, access_mode,
+@@ -1111,7 +1111,7 @@ static bool can_use_umr_rereg_pas(struct mlx5_ib_mr *mr,
+ 
+ 	*page_size =
+ 		mlx5_umem_mkc_find_best_pgsz(dev, new_umem, iova, access_mode);
+-	if (WARN_ON(!*page_size))
++	if (!*page_size)
+ 		return false;
+ 	return (mr->ibmr.frmr.key.num_dma_blocks) >=
+ 	       ib_umem_num_dma_blocks(new_umem, *page_size);
 
-	/*
-	 * Inherit the offset in the fixmap page from the PA bits
-	 * obtained after translating the guest's VA.
-	 */
-	 va |= offset_in_page(vcpu->arch.vncr_tlb->hpa);
+---
+base-commit: e7732ec135b501e87ab060d992b3b5f2ec4396c9
+change-id: 20261129-mlx5-no-warn-page-size-d7aea7534cdb
 
->  			write_sysreg_s(va, SYS_VNCR_EL2);
->  
->  			/* Force NV2 in case the guest is forgetful... */
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..08582fbc09d5 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1643,7 +1643,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  		}
->  
->  		vt->gva = va;
-> -		vt->hpa = pfn << PAGE_SHIFT;
-> +		vt->hpa = (pfn << PAGE_SHIFT) | offset_in_page(vt->wr.pa);
-
-You should also make sure that when this is fed to set_fixmap(), the
-sub-page bits are cleared. Yes, it currently does the right thing, but
-I don't want to rely on this.
-
->  		vt->hpa_writable = writable;
->  		vt->valid = true;
->  		atomic_set(&vt->cpu, -1);
-> @@ -1683,6 +1683,12 @@ static void handle_vncr_perm(struct kvm_vcpu *vcpu)
->  	kvm_inject_nested_sync(vcpu, esr);
->  }
->  
-> +/* Offset of the VNCR page in the host page mapped at the VNCR fixmap */
-> +unsigned long kvm_vncr_page_offset(struct kvm_vcpu *vcpu)
-> +{
-> +	return offset_in_page(vcpu->arch.vncr_tlb->hpa);
-> +}
-
-And this helper can go.
-
-Thanks,
-
-	M.
-
+Best regards,
 -- 
-Without deviation from the norm, progress is not possible.
+Edward Srouji <edwards@nvidia.com>
+
