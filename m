@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968768;
-	b=2+YWaAWDIaNbdXKvXPI1I+rONAzPvt1l7H6XzfIINOr5j7xAokmAt8nxbhbMRvPCdHTj
-	 /96fkgVZ2s83pgEx5ppHKY0MtSebpjLYafYP1oPriEc1mBunyBZ2CRIEhjozpOq1joHkm
-	 zVF6n9rWWMXAL/4dWtlkF3g6D6cTcaXC5TngCKULnzPabQvarDPqa0iz6IfG/ZZXFZeYr
-	 HZgW5NCOGPS3wmpFscePHMw19/WP3Ncpzlduy3L7e4/ytCI0nrjAEd13ZlwL1UmME+KqL
-	 1GypYPmq2dUyVqRnm5Ub22kTWZt/HewvZoGk+K+lYWz7KAx+xA36OU/zfcnMCwZ9YPQ==
+	t=1795968892;
+	b=wkr5HDupaxWtUc6TfPaef6I2sDLUfDjdH/nlCgsfir6Va6oowrmTncqxYzMEPmL0Xz7I
+	 MfCfzoB+Fq7xX8VjK2WdBdXgi3s6GRx2AWa2800jsdngq2yrPhfj1aKcO+KWN12LK3sSm
+	 DN+q1gzYs+w1JTW6RbYGtqu9JJci7DPL87Hx9hRf6PK4AogvIQlnQC0vm4i6RwT4yL0ST
+	 oStfxXJvH7zEpEQuIpsE/OA0CepHZdLa8jbsM5JfjRyco9cYYx5JJnZK4vNuO2RnzdQlD
+	 F4nP7wTOMug4IOnFNKokVuESwAhNgCWe9FAXOIBOW36ROkbLQffn8cUecDTztqZ+p4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-	b=AEASMdhe0IrUsZNLwPVUH9Z5iQUDy6BWPge8QKsAGyr3fD8dVIU7OsbRyhZNmwM21PE4
-	 M24bQJAvn+f4yPI0Y95C7xpvnpgVzdzVbALVp3Eijyvu08JoNL9b/4JtDDT+mUqfHuwqV
-	 ZUS9VgjCyfCcQ24Tbi21VgE+URbagdDpwlxPOKVpu8J810HKJqxR23frlNv+5Zl6dqCzx
-	 eck07b+/x7Mi26bBF9pYcldV7bgiESOBvmOPTDArRQXtToHdHyHa+yehfM9QmbPI4vSv8
-	 16/a8hZkzchVnsPlqxKDzJ8ieKIr0WAdi9xfZdoFEdKjMi4pVhpIFeA6gSW7N3TvVTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968892;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Z7xDJ4pPcPlZFdXD6q5KSXF48I6d3nDZ7YHClU4uQ+0=;
+	b=pgdI02Pl3LHNRYhzUq6CdPuvIeETCHjrdWw44aXIfxS8cBEyYC2Gs9hTfvLd8B5yRTiR
+	 4BMEAwZfZtYYJklU01SZkTLaJ887y6B79aOou9Oi1b9MI5bmWlacdocMJWLYOq27DdAkw
+	 m9tOTR+feAAeNvS5lOUtlrGA4oBCXzIr/ntivc/c6/ffTkHzsGO4vBUJvoNSrjjK6y5nL
+	 ZIcHG6EBJJ9dLv2QE3nR7d/cCCWaGi2pp3WTOuxq7kv6ikOpNoSvy78Xw7LwLUskSthTF
+	 7wL26dcAsVKjKIHCrn1ZBFGP8cIqiA7UOtI0YzXlYIl+q6ldq3ZFn2HLgXBhIKk/cng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=capBLkIL;
+	arc=none smtp.remote-ip=95.215.58.39
+Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE412606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE412606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BACA606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BACA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385d8a00598so16277952eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:12:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795968766; x=1796573566; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-        b=Tt2b5wb5ikzhQPtekXqe+xem8N8JWVplr+MyP79HbN2HHlAPu0ehrKi/ER34INpspF
-         ArRLRe8JpHbfXZZIYEb5OxDzr+2Rpnf/tTWtSuFobt0VtpW/CILVWODTcke+volIfeAj
-         QPA0jBDnSdlPQMu3TlMXvornOR8vlIHlVpJrzWYnjQMCEl+o030CxvTSVQ9kZRH0ai3J
-         JWOAZulOwdw2ZkyuLSzFjuMQjAmS31Epk0MEr0rF4aRMKqXx1Klc4E1ih4F/MMUd+/QS
-         fbJTQxo0nx6a7kWii0AAzRb5AbGRm6rye5h+lSkU9oDhbs1zMO6bAWMdnxPoW2tXuMfI
-         e/AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795968766; x=1796573566;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
-        b=ypXkMdlypBBvR167/6wMLgpI4nCysOfnQ7P/FNlJdPCB2QSUZ+PAFYXxX141iIdF3Y
-         RSQXKALYS1ltnoB/z3a/+GQDq1uu1gcNaeVNMBxr2P0qGx5bXxEMwtEW1TfRvslHGKAL
-         ZFpKpg7P6SlFtaR4Sk+Dn4279DicVSPUw7+P3oI++so0k5FbpUm4s7IUNivC3qP4LZJH
-         rkg+cOVWiOCVg7eLnPZh0QV4bZ81348RaEPsXagvfmjOXe1mXJxF2QUbbllzZBzCi1iU
-         ZJMo4dzS64L7Pt6/EUTE4Qw8+eyfrR2q7i/2BkD+38/JlInn5D9S7PldRSi2ekWL/R5L
-         h7Sg==
-X-Forwarded-Encrypted: i=1; AL+hErGZtP2AeFT0vp+dUbctTiz266b2jluwk3AFI+DmAXISmZ8/EOWQNS2CeDgwZfig6yL5Ive5RbP4JbcG7nc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Pm1kG4hCi/QczE8tvKRiwsewl/1xC4tfqBXJOA6mfrWNNMF8Q
-	fezaneQIEYXFhWNTabUXSMDU7DSS8dTyEonz2u4FbFzG7MA9UCH6xmj0
-X-Gm-Gg: AZFdTZeBO3g6/pWKVEJgTiwKemexnAG62IGAVpglVloEe7/14v87wW93buNqEvPt0YO
-	EvmpBzSVVx4nvSwgmVvHl0MlNyz3HDnPxsfm1nDlZCftJ7mnO0ZKiFzIsnDyd9g10FdaubjYDIB
-	ps/Jnvg4GzUpawhIt7AIM41VWF+tVfvoXbcXeanEUfCUUAnMZD8Q7hRyoAYqHpmRZm7va2UG7ld
-	kAXtdM6QMfEDhsspw76bMijtIrddk6/yvac7jFM2/7A2LPIRoGet4VDwN5Gzo9j+EWytFUMRYN9
-	g2KcV29W7cdCiQqCInx6675YxefVOXbDFCM370ZZxckVR4aqVZgxsqvwg1DSkUH6ccHnj10InK+
-	pjRJEv2V6PD6Pg1+lQO7a/VkPAz5QAu11UivNYVS+QCO+Om2p2wsiTN6W5rUsY38HM4UxqCm4+M
-	vL/6witEas/qNe333LAwgmx+DWIlU3x4sikzgoLKzO2QxVyFESCVdFggDUCZAnxl+IgbNKoWVGw
-	BTHJhjJlD0kxGKx5p8ZZwH5TWQzvE/kGleFCB9MxhIOsN1mIZAJCgdKLu+BlvkPQQOD68JGQ5O1
-	X/fyQE8y8ImZci3I3GKcRl/rDH6WLUx7plNHe1OmYs2b+qrf5WnP7OsQqnjdENlLyFvhX34XNqY
-	mPA==
-X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr28096451eec.11.1795968765942;
-        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm96677539eec.6.2026.11.29.08.12.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	co+685321905e91e206@bugs.sh
-Subject: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie request sockets
-Date: Sun, 29 Nov 2026 08:12:29 -0800
-Message-ID: <20261129161228.4185092-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=capBLkIL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=NEmawtvFQM+01v580MU2DI2A4m3IKbqCXrms8B5EsN4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795968888; v=1; x=1796573688;
+ b=capBLkILWFGqUS/FiCcwInoheTZ4cSXmoCs3KXWROhFZ5uxYaPU535d4h4SJznuA9T14M1/V
+ khS/lgOZ6rbI6EGKLp85adYo+PoWy/CETi3Wlk2O/LhgTCPUTw91S8ZsGsTPUc6XciJQwTdmZtq
+ k3ScokCyNN3x8Xvu4v6q/hKs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1f4ffb168135f312;
+	Sun, 29 Nov 2026 16:14:48 +0000
+X-Mizu-Trace-ID: 1f4ffb168135f312
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <4c64f737-3809-46e3-b86f-99298ed8b778@linux.dev>
+Date: Sun, 29 Nov 2026 16:14:43 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,82 +58,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 1/3] net: ti: icssg-prueth: Fix TX timestamp
+ cleanup crash
+To: Meghana Malladi <m-malladi@ti.com>, diogo.ivo@siemens.com,
+ philippe.schenker@impulsing.ch, haokexin@gmail.com, devnexen@gmail.com,
+ horms@kernel.org, jacob.e.keller@intel.com, pabeni@redhat.com,
+ kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
+ andrew+netdev@lunn.ch
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, srk@ti.com,
+ Vignesh Raghavendra <vigneshr@ti.com>, danishanwar@ti.com
+References: <20261110122700.1849634-1-m-malladi@ti.com>
+ <20261110122700.1849634-2-m-malladi@ti.com>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <20261110122700.1849634-2-m-malladi@ti.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-bpf_sk_assign_tcp_reqsk() allocates a request socket with
-inet_reqsk_alloc(ops, sk, false), stores the listener in
-req->rsk_listener without taking a reference, and attaches it to the
-skb with skb->destructor = sock_pfree.  Because neither the request
-socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
-listener pointer is only valid within the ingress RCU read-side
-critical section.
+On 10/11/2026 12:26, Meghana Malladi wrote:
+> prueth_cleanup_tx_ts() incorrectly frees ERR_PTR(-EBUSY) slots. The TX
+> path reserves slots with ERR_PTR(-EBUSY) before storing the real skb
+> pointer. Use IS_ERR_OR_NULL() to skip these reserved slots during
+> cleanup, preventing NULL pointer dereference and freeing errors.
+> 
+> Fixes: e2dc7bfd677fc ("net: ti: icssg-prueth: Move common functions into a separate file")
+> Signed-off-by: Meghana Malladi <m-malladi@ti.com>
+> ---
+> 
+> Changes from v2(v3-v2):
+> - Added this commit in the series which fixes the pre-existing issues
+>    flagged by sashiko
+> 
+>   drivers/net/ethernet/ti/icssg/icssg_common.c | 9 ++++++---
+>   1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/ti/icssg/icssg_common.c b/drivers/net/ethernet/ti/icssg/icssg_common.c
+> index 4a7d1a6f470b..8cb2ad2ebece 100644
+> --- a/drivers/net/ethernet/ti/icssg/icssg_common.c
+> +++ b/drivers/net/ethernet/ti/icssg/icssg_common.c
+> @@ -1426,10 +1426,13 @@ void prueth_cleanup_tx_ts(struct prueth_emac *emac)
+>   	int i;
+>   
+>   	for (i = 0; i < PRUETH_MAX_TX_TS_REQUESTS; i++) {
+> -		if (emac->tx_ts_skb[i]) {
+> +		/* Slot may hold ERR_PTR(-EBUSY) if the TX path reserved it
+> +		 * but has not yet stored the real skb pointer.  Skip the free
+> +		 * but still clear the slot so it can be reused.
+> +		 */
+> +		if (!IS_ERR_OR_NULL(emac->tx_ts_skb[i]))
+>   			dev_kfree_skb_any(emac->tx_ts_skb[i]);
+> -			emac->tx_ts_skb[i] = NULL;
+> -		}
+> +		emac->tx_ts_skb[i] = NULL;
+>   	}
+>   }
+>   EXPORT_SYMBOL_GPL(prueth_cleanup_tx_ts);
 
-__nf_queue() lets the skb outlive that critical section while waiting
-for a userspace verdict.  Its prefetched-socket check only handles
-!sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
-sk_fullsock() is false for request sockets, and
-nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
-If the listener is closed and its RCU grace period elapses while the
-packet is queued, reinjection returns the freed req->rsk_listener from
-skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
-
-  BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
-   include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
-   net/ipv4/tcp_ipv4.c:2121)
-  Read of size 1 at addr ffff888025542812 by task exploit/194
-  Call Trace:
-   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
-   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
-   ip_local_deliver_finish (net/ipv4/ip_input.c:241)
-   ip_local_deliver (net/ipv4/ip_input.c:262)
-   ip_rcv_finish (net/ipv4/ip_input.c:492)
-   nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
-   nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
-   ...
-   __x64_sys_sendto (net/socket.c:2286)
-
-Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
-__nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
-nf_queue() drops the skb.  Calling skb_orphan() instead would discard
-the validated request socket and cause tcp_v[46]_rcv() to fail
-cookie_tcp_check() and send a spurious RST on reinjection.  Matching
-on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
-also avoids a data race against reqsk_timer_handler() updating
-num_timeout in the same bitfield byte on hashed request sockets.
-
-Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
-Reported-by: <co+685321905e91e206@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Assisted-by: LLM
----
-Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
-owned by prefetched socket assignments"
-(20261124151244.1423343-2-razor@blackwall.org), which rewrites the
-skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
-20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
-skb_do_redirect() escape).  This check needs to stay outside the
-!sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
-struct nf_queue_entry is preferred over dropping these packets, happy
-to send a v2 with that approach instead.
-
- net/netfilter/nf_queue.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
-index 166d05e994ac..ee9d2ee49855 100644
---- a/net/netfilter/nf_queue.c
-+++ b/net/netfilter/nf_queue.c
-@@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
- 	if (skb_sk_is_prefetched(skb)) {
- 		struct sock *sk = skb->sk;
- 
-+		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
-+		    !refcount_read(&sk->sk_refcnt))
-+			return -ENOTCONN;
-+
- 		if (!sk_is_refcounted(sk)) {
- 			if (!refcount_inc_not_zero(&sk->sk_refcnt))
- 				return -ENOTCONN;
--- 
-2.56.1
-
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
