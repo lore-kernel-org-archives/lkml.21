@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963348;
-	b=W71bXORvjQ8S0zMTKAHsTltg03NVTjZ5R4BAqt1TOGt2wgmqUbFUCZ0NX0fCnLS6rmxH
-	 NQfYc9u8akSbZbgUXHOA/GMViq7OjGzxjunVgSuz1fHuuPV5U/g/m2KKLIpPhpUoeBk88
-	 67IM1Sv/9Rm9DSEw1oegxhTK1FmYTmhyDL3fUNKw+mBQ48buzhTDoPSFlIhp6PgSiO/a5
-	 Vj4aoSWzhIOgyZMoWt43WPVke0W3yDyzpazcHkg7SrVl9e7rSQkcEQrxQD71g6VuxzXI+
-	 Jhr+nqbRPupCAdJvFg09YVwNmyC73Ywei/eiMO/r43ucqaftFlB9Zybr1b72SuG4dZQ==
+	t=1795963350;
+	b=c3F9STasa4Z7fa0uT2CEJtmsI0BI2TwmXh/CjKXzxgDr0m/lYddz3anKDXV7nRkjjL8q
+	 zpQDHLsJZXZaznxZ678RfXtuhYCjYOAOIawzKeLnvEMTvwORS29CYcHspxSmOpw9hXhOi
+	 uWy6RDLy8IajnQzwYSCkia2k+CotFpH1nSPFXSrhg+V/vyrAz9WzUnI/uZKhy0MZAPaKB
+	 aMIqCPUiMM3BuB1WcS4NsrtvaWxkLR/X9GW/cFk2TJUFTsJEGEjY7m1jW5jZ9y46Sd6D7
+	 tT4imUQkAiKSCAjv3ErBndF4Q9/UnXE6vKil+X/tPtEaZPTV+9SQcn9aod+CvcmvHVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EeBfHLm6+XB0U6YAgPYjdpRv74gX3P7C4iCv4xrTO/0=;
-	b=lOyYkpfgwK0+vU06v3/AKqDaOC/XJmyTj6aHs+ymc4LZ4kyrMV17VAp+zMgQ+EsHeK7g
-	 3p7d0I6HbAUYkEv1wlgW1Gah/hgVe+KqkbG1jshtQ0p1cTBozBJgP9BT0QHCkPi60gsbt
-	 s9BVVaNoXb25/rDjk6XaLrW1VuWvTnIinEOknDFkj3OW6DRAD9URDlKusOq2s78oLtVOt
-	 UF7EPsHIDpi+TCrRJcxjmgAiBBQQLh+Z9R2rIOdc3Gc0HL2XBlrCY3P4GQZMd9maxqy0B
-	 73rHigiwxTqYItC1B6Qutph0VWWa7KtLJ4Q8qX5eGr8MmMWIv//z6EvO6ZjQ0grqdlw==
+	bh=qt7lb2H/Ffn4a5QWme7+f5ueOPRnIbcs9gJ56sK/SNM=;
+	b=Rye4xqYjWhfb0slJR5HW5ej7V24Of4KaGjie/4unAxlItUfGkfGaihivC5AhsAzX4WkO
+	 izUpGI4mqZ5YnuC4qelpc0499fPaKbR+AObt37y7rjGTZ38Xl0Fj3xX2h5hRoH3S48gAN
+	 YQ3CHnhD095UxVS+5X7k4fxTNJbTtWJIATboLjZDOxyFTBWKF4WWGaUs5z/AIAgubFVZO
+	 kRRl2mDTFHc8KSOQ1YvVIYiu7ia/jfUaxD6h1oLUEbSeyJfWw7j7RoRdxh8Gi+z+CgeuG
+	 v/L6sg+MOwX6NqOYscrhMQjJ9n33M6jluPNn03z8w2Y0JKjzfAUxD8FaMPulbGJObaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="U/N/XrEN";
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=LZucFvBk;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D99606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D99606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C9D606A69B
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48C9D606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U/N/XrEN
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c50e26763a4so627693466b.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:42:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=LZucFvBk
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1695210566b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:42:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795963346; x=1796568146; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1795963348; x=1796568148; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EeBfHLm6+XB0U6YAgPYjdpRv74gX3P7C4iCv4xrTO/0=;
-        b=U/N/XrENXzxymbXdQDPFGwiy3Ibnews8hesQfD4EFjkUckj2OTPnW9gUB+Gs/P2Obg
-         5CkhrXERVhIvo8jzkZ/9d6R3cqwLnuNmdzBGG6Qnxo/wumf2as+ta0twjeUx/LxTUbq4
-         OjMv2r5ynrzkVEBVLIy+TAznduYQjxPy372J0tiNdno/SSWTJrzRwoqb0QZDn4cVw/7S
-         3F0Cw9Lwkl/3sDZba3NdWdjgMxzgC+gHGpNyPhlAQmDz5Xet8D5K6bk021Aj9lKmPwMB
-         42dHupNLqsmBCrudU007LvxmVbUuJcEtPR0fELcpko4xiRaI/pLzqG4CVsalWmZGyvew
-         xUww==
+        bh=qt7lb2H/Ffn4a5QWme7+f5ueOPRnIbcs9gJ56sK/SNM=;
+        b=LZucFvBkL4kNeAaGt46hzI1zb1qftlFBXJiR62oR527iSs0B6pZs5MACezSEHTSGWb
+         /I1SoX85jAFWc+MHyUNblt9QACqlyvJvsNKArvTvItwehoqjJsYJMWrPQ4uKuywfPlpG
+         KFSXpfP4uteAC0YYDQpiUgpnQnN3VFEsZBCftggovfxvjZBP71MAeCkYmmA/B96XSzgC
+         ikNLb5qHDMy5o35w/3y4nGdfWzgVixCppiGLhFXmmZCL10v03fsVQKJnz2SY0vV1pyJv
+         UdvFaCTqHObIuKtJ5vIhG1DIeCdv4GyBVPV9GxpP1YZpOXdiTkz1iIePMWcvEdMrI3C5
+         /LHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963346; x=1796568146;
+        d=1e100.net; s=20260707; t=1795963348; x=1796568148;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EeBfHLm6+XB0U6YAgPYjdpRv74gX3P7C4iCv4xrTO/0=;
-        b=mAW6pvjKU4RBF43uOmkUEBXf95BqDkqaUYDS3codGAaq5Jwxryl/3FjOLD0FC3AbgO
-         u91DZoLwIkmArUA2RkUQf87zDEoquMDqY3R39Jie3mzbJlQ0EE5r+8wUPcUnxD+33GPS
-         RhvnC/GoCFh8Smb/fXoAN4U2c2kQWLKkDS4pMgjstE2TyDucJkbKyVChdIuIacgluOSd
-         E3LLOKKLjJXe6jrXnpowDsKA8GNxHMmdFrTQbUXxv7oz5uQnzplyHEwpW4AWdMK8yTde
-         ICCtpQKY9uzHy9fhhXC3ziUrslyqFuJ+MyaulPri/nFqOIbkTr+f7gzGLp/dULY8OmjJ
-         BLkg==
-X-Forwarded-Encrypted: i=1; AL+hErE5Z1Nrbvv0u2NzNsJsxLWKeov+zMsrwrYMXp+/w0859hzgNt6feCjNaRVqnf1lTH5HXVmjsSzxxaQR+PA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4FhuhkLlpxiQnY2Fzy5HOqpUsumUBZCtAP+bQLMav9kWUZR8+
-	U7I0is2xn/de1YscQDHHW4wCfV14xqrb/c80tx1L/vez+kgh2sff0xknBN4l9n13LA==
-X-Gm-Gg: AZFdTZfJ+Ro7Uc6TrvZCBSLSmYtS5wOBXrE/bHjARqi+yJ6WVMJN53spV/xP3jE/MnT
-	bevfx00LH+FRXziz2tEWB86cGLBePzFRVnpV2K8SZxLiLA3npishs2KRec/pRtoRV3/1McZESkL
-	Zta++O6fYvNoq2BBr9cC249aw1mS0w1jIaOB1MKXuzJJtqDzyMNelARKWTVBsVVCH3akljKEMvm
-	2kMObMv6spoNZsSq52g3NRdpD6BFcpceQlDF4tLzHBLQocLSiGrpwjLMtZ9v7eihorHIwNaAmTJ
-	W3th8gkkcIhb7ZR1VX6ce6JpMJ0H9Bk9BBYeLpZWwTeoXtHnmrhjCOS52dxFQMQKeAvrRoxFGCP
-	++4iffbGTzQuKUgTR5xsS0BFdbQxkLoy3CGuvrvMd06t15Iu+DGb/igPZCp+dA/KsR0uav6XzKv
-	uejYLsNu9zF/h9j/U4CpqUnlVYt20wTKR/iNuOXc2n4ojTUTjuqd3SxGh5n47KTPsHnx54y5Azt
-	qG3vjDlYac2Fv725SGfwebmVsghGJcmN7RdpUOc2BJuuo/H3IrmdRGWKu6vyd7gnEIs7VFyrGzj
-	xxDXxCDfC0VHBGUQjTo0GTSkKfhlFUfcy3dUhmwDY/OJZ8VktISCiVKFFguqEhZ0rX8Cu156bCw
-	VT6DUPeaSxZpLDgpnGQ137XBWMbW2mKSXJYpbasaharr67c1/bLZl1VgxL3Of4Ow+YnwwBbuKUB
-	Krqwbbkb5dpAk/zxQxIvBiZQuR7EIwmw/jk9q2M0UF/84m0brNtmg49yhoo8vaFZS20P3x/idMT
-	Ibn7arwRFhTja0pys0OrYnLy7jmYmGPY3yVasTeIUXElfHWg/pc3Sj944Tl/k2nQyOJZ4hJCKdh
-	/wPtM0dKcBYE
-X-Received: by 2002:a17:906:88d:b0:c49:91a9:c7e4 with SMTP id a640c23a62f3a-c513ab0430amr1724848766b.27.1795963346013;
-        Sun, 29 Nov 2026 06:42:26 -0800 (PST)
+        bh=qt7lb2H/Ffn4a5QWme7+f5ueOPRnIbcs9gJ56sK/SNM=;
+        b=pP53W7z3CGKTJHyIzAtH7t4eDbVttMshcJLN1VfVMGF8cfY5cEPa6MUqO8esc3K+tk
+         sQPeZCCXU5dWgBGccIUyWntivc46LfAIXH+damTCt5iXsKx0tRab5fuA8gfuEKrGmdN7
+         WuMKIYPoLIEB3pohOABRo60YF1QKiz7SnHsT9+e0j9rhVfyKYFE9X88PVcljSGu2c0Ou
+         ewOFKXz+ezg6dkp5DmWAodqD0gBdWKCkZsKSNTF6L8UdbF0UD7UrjPdFq7g23TuT+giu
+         RsXSqEtVAmzsnizyhkAlMki9oS57nG4zRvxkvhUjdujRfQmgZmBi3eVRY3OQtHUIDBVn
+         4MQg==
+X-Forwarded-Encrypted: i=1; AL+hErGswlbl8/NPaJxbohfJAZrv3sSbyaL9A6eMEaCxknJG412dzZoHIRQmQYFxUfoV2hD34rhF3ZoqJhbz2pM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+B4c42nSwd9dIpa2TgF+MzXx8n2PX7hHj2Ugm7ReC47mG5PwCM
+	VSUa12Rftx6WczsWBTdQgB60CC5eSpq2F8BfARVSKip64FGjlHaX3VwowuPuDLe+5g==
+X-Gm-Gg: AZFdTZdJ7FHYAWS5yDj4tduOXBTP7smMzdiQf/R60YXxQs/osUHOkZKvPJvOt8vi7kX
+	SBdG5K8Q32V0WL2MVH5RxnYY3dILUKr9mka912n5Y0O7S9Qua97ZNWGpm6UgoOKGRlxnzzajb01
+	NhWDEYKi/1Glx5okqZVvlZh/uzraZ4bguKfG9F+ugG7/buNPBUYontS6imoCQqaDfQ0a+gUgZ5i
+	hsgSlO77CXfgCXf00xItwLy9ci6iXXdRPW9mBl18iTMqR+1tm1qy8kFxNkKXlBkhmQ9zM40knEo
+	weLMOGgB/c98GDX9WGev+DzKjk/Q0Y9dLHTx0v8Lg3dSaI/yO6dnHoTLYUsaJQU/dUydOEFjj1N
+	+N4xMSbMhJVj+9q1/D2sizXRAnIGad4BofPHu1JjEiCtYREhr+UhHyvDsWYCP+H96K6lBxTW424
+	1yTQ//OiPIenojXeyIuFOtQFOZ5+AofYab7N6eYs1u6RZBe3g+r0gAgOXPWiXJPDfe09X8gJTb5
+	k6aXlehQTivzF5PAjn2fl//HKiK/w/KGI+kcwTRQcWC/qaGEhUAYvWlPfUAsETMea8tYGvCW6br
+	TxxJBddxKiUP3M2TP2bfWI4QhPpaSdm2XSOU/rTUPmhKuZT8UvKF7ADAvYJkrgk/IbQzOx37E/s
+	joZgoX4tLeAMIGDi3HN20Lk2sB1PUh1PWpTgOj2wAavkhZ+/I6QdBG6mRXablmOiM5pqqDIToLf
+	HxDQ7bk8yPvHTfMlTI2rvpl2xLB0/RiYJ7o5DVQSijxfq86uREeCvjGYQQPsWyXSj/M2Hw3RM7I
+	2gZmnTMJprO3LiSsi10QGU+J2MNd6ZVfLERRcLxmBDcWOOczaWOy6Yi2z1qQ0Dzt4ZxfS19jN/u
+	HNR+QHp3CxRn
+X-Received: by 2002:a17:907:3cc5:b0:c2e:40a0:7978 with SMTP id a640c23a62f3a-c513aace8bbmr2243762066b.9.1795963347501;
+        Sun, 29 Nov 2026 06:42:27 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad01ae8sm1114653966b.9.2026.11.29.06.42.25
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad01ae8sm1114653966b.9.2026.11.29.06.42.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:42:25 -0800 (PST)
+        Sun, 29 Nov 2026 06:42:26 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>,
 	Johannes Berg <johannes@sipsolutions.net>
@@ -95,9 +95,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
 	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
-Subject: [PATCH ath-next 2/3] wifi: ath11k: keep a lone low-rate PPDU from the rate given to mac80211
-Date: Sun, 29 Nov 2026 15:42:18 +0100
-Message-ID: <20261129144219.1443259-3-julius@bairaktaris.de>
+Subject: [PATCH ath-next 3/3] wifi: ath11k: set the AQL limits of a station from its PPDUs
+Date: Sun, 29 Nov 2026 15:42:19 +0100
+Message-ID: <20261129144219.1443259-4-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129144219.1443259-1-julius@bairaktaris.de>
 References: <20261129144219.1443259-1-julius@bairaktaris.de>
@@ -112,150 +112,281 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 estimates the airtime of each frame it dequeues from the rate
-of the station's last TX status, and AQL charges the station that
-estimate. ath11k reports the rate of the station's last PPDU, so one
-PPDU sent at a basic rate makes every frame dequeued until the next
-PPDU statistics cost tens of times its airtime, and AQL holds the
-station back for that time. On an IPQ8074 AP, 0.14 % of the data PPDUs
-to a station receiving 89 Mbit/s went out at 6 Mbit/s, about 11 a
-second.
+With the same 12 ms AQL high limit for every station, a station that
+the AP is the bottleneck for keeps up to 12 ms of airtime queued in
+the firmware, and each of its frames waits behind it. The firmware
+needs much less to stay busy: two of the station's PPDUs, one on the
+air and one being built, and the airtime of the frames on the air until
+their TX completion is reaped, which for a lone completion waits for
+the completion interrupt timer (1000 us).
 
-Keep a running average of the station's PPDU rates, and do not report
-a rate more than four times below it unless eight PPDUs in a row have
-one, so that a real drop of the rate still reaches mac80211 after eight
-PPDUs. The station's statistics still show the rate of each PPDU.
+Set each station's high limit per access category with
+ieee80211_sta_set_aql_limits() from what the PPDU statistics show:
+
+  high = 2 x PPDU duration x charge per air time + 1000 us
+
+and at least 2 ms, with the low limit at half of it. mac80211 caps it
+at the radio's limit. The PPDU duration is the average fes_duration of
+the station's PPDUs. mac80211 charges a frame from the last reported
+rate and an assumed aggregate size, not from the PPDU it goes out in,
+so the PPDU term is scaled by what mac80211 charged for the frames
+dequeued for the station over 20 ms against the on-air time of the
+station's PPDUs that started in those 20 ms. A limit is only set when
+it moves by an eighth or more, and at most every 20 ms.
 
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/core.h  |  5 ++++
- drivers/net/wireless/ath/ath11k/dp_rx.c |  2 +-
- drivers/net/wireless/ath/ath11k/dp_tx.c |  2 +-
- drivers/net/wireless/ath/ath11k/mac.c   | 37 +++++++++++++++++++++++++
- drivers/net/wireless/ath/ath11k/mac.h   |  2 ++
- 5 files changed, 46 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.h  |  33 +++++++
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 125 ++++++++++++++++++++++++
+ drivers/net/wireless/ath/ath11k/mac.c   |  10 ++
+ 3 files changed, 168 insertions(+)
 
 diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index d28e0c043f5ed..16bea4c4d9bc9 100644
+index 16bea4c4d9bc9..d9643bca20668 100644
 --- a/drivers/net/wireless/ath/ath11k/core.h
 +++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -533,6 +533,8 @@ struct ath11k_per_ppdu_tx_stats {
- };
- 
+@@ -535,6 +535,38 @@ struct ath11k_per_ppdu_tx_stats {
  DECLARE_EWMA(avg_rssi, 10, 8)
-+/* a bitrate in 100 kbit/s, over about the last 16 PPDUs */
-+DECLARE_EWMA(txrate, 4, 16)
+ /* a bitrate in 100 kbit/s, over about the last 16 PPDUs */
+ DECLARE_EWMA(txrate, 4, 16)
++/* over about the last 8 samples */
++DECLARE_EWMA(aql, 4, 8)
++
++/**
++ * struct ath11k_sta_aql - what sets the AQL limits of a station for an AC
++ * @charged: the airtime mac80211 charged for the frames the driver
++ *	dequeued, in usec; written under ar->txq_lock of the access category,
++ *	and only the difference of two reads is used, so it may wrap
++ * @ppdu_us: the on-air time of the station's PPDUs, in usec
++ * @charge_per_air: the charge per usec of the station's on-air time, in
++ *	1/1000
++ * @win_start: start of the window @charge_per_air is sampled over, in usec
++ *	of the firmware's PPDU start times
++ * @win_air_us: on-air time of the PPDUs that started in the window
++ * @win_charged: @charged at the start of the window
++ * @win_on: the window has started
++ * @high_us: the high limit last set
++ * @set_jiffies: when @high_us was set
++ *
++ * All but @charged are protected by ab->base_lock.
++ */
++struct ath11k_sta_aql {
++	u32 charged;
++	struct ewma_aql ppdu_us;
++	struct ewma_aql charge_per_air;
++	u32 win_start;
++	u32 win_air_us;
++	u32 win_charged;
++	bool win_on;
++	u32 high_us;
++	unsigned long set_jiffies;
++};
  
  struct ath11k_per_peer_cfr_capture {
  	enum ath11k_cfr_capture_method cfr_method;
-@@ -555,7 +557,10 @@ struct ath11k_sta {
- 	struct work_struct set_4addr_wk;
- 	struct rate_info txrate;
- 	u32 peer_nss;
-+	/* the rate given to mac80211, ath11k_mac_sta_report_txrate() */
+@@ -561,6 +593,7 @@ struct ath11k_sta {
  	struct rate_info last_txrate;
-+	struct ewma_txrate txrate_avg;
-+	u8 txrate_low;
+ 	struct ewma_txrate txrate_avg;
+ 	u8 txrate_low;
++	struct ath11k_sta_aql aql[IEEE80211_NUM_ACS];
  	u64 rx_duration;
  	u64 tx_duration;
  	u8 rssi_comb;
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 1e4080caaa80d..2c80bd8066fed 100644
+index 2c80bd8066fed..15c40f943403a 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1511,7 +1511,7 @@ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
+@@ -1364,6 +1364,112 @@ int ath11k_dp_htt_tlv_iter(struct ath11k_base *ab, const void *ptr, size_t len,
+ 	return 0;
+ }
+ 
++/* The firmware keeps a station busy with this many of its PPDUs queued */
++#define ATH11K_AQL_PPDUS		2
++/* The lowest high limit set, in usec */
++#define ATH11K_AQL_MIN_US		2000
++/* charge_per_air is sampled over windows of this long */
++#define ATH11K_AQL_WINDOW_US		20000
++/* A longer window is the station going idle, and gives no sample */
++#define ATH11K_AQL_IDLE_US		100000
++/* The on-air time a window needs to give a sample */
++#define ATH11K_AQL_MIN_AIR_US		2000
++/* A smaller change of the high limit, or one this soon, is not set */
++#define ATH11K_AQL_INTERVAL_MS		20
++
++static u8 ath11k_dp_tid_to_ac(u8 tid)
++{
++	switch (tid & 7) {
++	case 1:
++	case 2:
++		return IEEE80211_AC_BK;
++	case 4:
++	case 5:
++		return IEEE80211_AC_VI;
++	case 6:
++	case 7:
++		return IEEE80211_AC_VO;
++	default:
++		return IEEE80211_AC_BE;
++	}
++}
++
++/**
++ * ath11k_dp_aql_ppdu() - derive the AQL high limit of a station from a PPDU
++ * @aql: the station's state for the access category of the PPDU
++ * @start: the PPDU's start time, in usec of the firmware's clock
++ * @air_us: the PPDU's on-air time, in usec
++ * @high_us: the high limit to set
++ *
++ * The firmware keeps a station busy while it holds about two of its PPDUs,
++ * one on the air and one being built, and mac80211 refunds the airtime of
++ * the frames on the air only once their completion is reaped, which for a
++ * lone completion waits for the TX completion interrupt timer. The high
++ * limit is that need, in the usec of mac80211's charge that AQL compares:
++ *
++ *   high = ATH11K_AQL_PPDUS x ppdu_us x charge_per_air / 1000 + timer
++ *
++ * at least ATH11K_AQL_MIN_US. mac80211 charges a frame from the last
++ * reported rate and an assumed aggregate, so its charge is not the on-air
++ * time: charge_per_air is the airtime charged for the frames dequeued over
++ * a window against the on-air time of the PPDUs that started in it.
++ *
++ * Context: holds ab->base_lock.
++ *
++ * Return: true when @high_us is to be set.
++ */
++static bool ath11k_dp_aql_ppdu(struct ath11k_sta_aql *aql, u32 start,
++			       u32 air_us, u32 *high_us)
++{
++	u32 charged = READ_ONCE(aql->charged);
++	unsigned long ratio;
++	u32 elapsed, want;
++	u64 sample;
++
++	ewma_aql_add(&aql->ppdu_us, air_us);
++
++	if (!aql->win_on) {
++		aql->win_on = true;
++		aql->win_start = start;
++		aql->win_air_us = air_us;
++		aql->win_charged = charged;
++	} else {
++		elapsed = start - aql->win_start;
++		if (elapsed < ATH11K_AQL_WINDOW_US) {
++			aql->win_air_us += air_us;
++		} else {
++			if (elapsed <= ATH11K_AQL_IDLE_US &&
++			    aql->win_air_us >= ATH11K_AQL_MIN_AIR_US &&
++			    charged != aql->win_charged) {
++				sample = (u64)(charged - aql->win_charged) * 1000;
++				sample = div_u64(sample, aql->win_air_us);
++				ewma_aql_add(&aql->charge_per_air,
++					     clamp_t(u64, sample, 50, 4000));
++			}
++			aql->win_start = start;
++			aql->win_air_us = air_us;
++			aql->win_charged = charged;
++		}
++	}
++
++	ratio = ewma_aql_read(&aql->charge_per_air) ?: 1000;
++	want = ATH11K_AQL_PPDUS * ewma_aql_read(&aql->ppdu_us) * ratio / 1000 +
++	       HAL_SRNG_INT_TIMER_THRESHOLD_TX;
++	want = max_t(u32, want, ATH11K_AQL_MIN_US);
++
++	if (aql->high_us &&
++	    (abs_diff(want, aql->high_us) < aql->high_us / 8 ||
++	     time_before(jiffies, aql->set_jiffies +
++			 msecs_to_jiffies(ATH11K_AQL_INTERVAL_MS))))
++		return false;
++
++	aql->high_us = want;
++	aql->set_jiffies = jiffies;
++	*high_us = want;
++
++	return true;
++}
++
+ static void
+ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
+ 				struct htt_ppdu_stats *ppdu_stats, u8 user)
+@@ -1384,6 +1490,9 @@ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
+ 	u8 tid = HTT_PPDU_STATS_NON_QOS_TID;
+ 	u8 airtime_tid;
+ 	bool is_ampdu = false;
++	bool aql_set = false;
++	u32 aql_high = 0;
++	u8 aql_ac = 0;
+ 
+ 	if (!(usr_stats->tlv_flags & BIT(HTT_PPDU_STATS_TAG_USR_RATE)))
+ 		return;
+@@ -1511,6 +1620,18 @@ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
  	if (tx_duration)
  		ieee80211_sta_register_airtime(sta, airtime_tid, tx_duration, 0);
  
--	memcpy(&arsta->last_txrate, &arsta->txrate, sizeof(struct rate_info));
-+	ath11k_mac_sta_report_txrate(arsta);
++	/*
++	 * The frames of every user of an MU PPDU are on the air for all of
++	 * it, so the limit takes the whole duration.
++	 */
++	if (tid < HTT_PPDU_STATS_NON_QOS_TID && common->fes_duration_us) {
++		aql_ac = ath11k_dp_tid_to_ac(tid);
++		aql_set = ath11k_dp_aql_ppdu(&arsta->aql[aql_ac],
++					     common->ppdu_start_tstmp_us,
++					     common->fes_duration_us,
++					     &aql_high);
++	}
++
+ 	ath11k_mac_sta_report_txrate(arsta);
  
  	/* PPDU stats reported for mgmt packet doesn't have valid tx bytes.
- 	 * So skip peer stats update for mgmt packets.
-diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index fc3e3cb8f8b29..db1ece088bbe4 100644
---- a/drivers/net/wireless/ath/ath11k/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -692,7 +692,7 @@ void ath11k_dp_tx_update_txcompl(struct ath11k *ar, struct hal_tx_status *ts)
- 	 * mac80211, which estimates airtime from it.
- 	 */
- 	if (ab->hw_params.single_pdev_only)
--		arsta->last_txrate = arsta->txrate;
-+		ath11k_mac_sta_report_txrate(arsta);
+@@ -1530,6 +1651,10 @@ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
+ 			ath11k_debugfs_sta_add_tx_stats(arsta, peer_stats, rate_idx);
+ 	}
  
- 	if (ath11k_debugfs_is_extd_tx_stats_enabled(ar))
- 		ath11k_debugfs_sta_add_tx_stats(arsta, peer_stats, rate_idx);
++	/* mac80211 frees the station once the peer has dropped it */
++	if (aql_set)
++		ieee80211_sta_set_aql_limits(sta, aql_ac, aql_high / 2, aql_high);
++
+ 	spin_unlock_bh(&ab->base_lock);
+ 	rcu_read_unlock();
+ }
 diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index e82efca9ac8d7..b7b9ebfacf3ec 100644
+index b7b9ebfacf3ec..f991b08a1ce14 100644
 --- a/drivers/net/wireless/ath/ath11k/mac.c
 +++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6637,6 +6637,43 @@ static void ath11k_mac_wait_reconfigure(struct ath11k_base *ab)
- 				    ATH11K_RECONFIGURE_TIMEOUT_HZ);
- }
+@@ -10154,6 +10154,7 @@ static int ath11k_mac_tx_push_txq(struct ath11k *ar, struct ieee80211_txq *txq)
+ 		.sta = txq->sta,
+ 	};
+ 	struct ieee80211_hw *hw = ar->hw;
++	struct ath11k_sta_aql *aql = NULL;
+ 	struct dp_tx_ring *tx_ring;
+ 	struct hal_srng *tcl_ring;
+ 	struct sk_buff *skb;
+@@ -10162,6 +10163,11 @@ static int ath11k_mac_tx_push_txq(struct ath11k *ar, struct ieee80211_txq *txq)
+ 	int ret;
+ 	u8 ring_id;
  
-+/* A PPDU rate this many times below the average is an outlier, and this many
-+ * outliers in a row are the station's rate.
-+ */
-+#define ATH11K_TXRATE_OUTLIER_DIV	4
-+#define ATH11K_TXRATE_OUTLIER_RUN	8
++	lockdep_assert_held(&ar->txq_lock[txq->ac]);
 +
-+/**
-+ * ath11k_mac_sta_report_txrate() - set the rate given to mac80211
-+ * @arsta: the station, with the rate of its last PPDU in txrate
-+ *
-+ * mac80211 estimates the airtime of each frame it hands to the driver from
-+ * the rate of the last TX status, and AQL charges the station that
-+ * estimate. A single PPDU sent at a rate far below the station's usual
-+ * one, a basic rate for example, would multiply the charge of every frame
-+ * dequeued until the next PPDU is reported. Keep such a rate from the
-+ * reported one, unless ATH11K_TXRATE_OUTLIER_RUN PPDUs in a row have it.
-+ *
-+ * Context: holds ab->base_lock.
-+ */
-+void ath11k_mac_sta_report_txrate(struct ath11k_sta *arsta)
-+{
-+	unsigned long avg = ewma_txrate_read(&arsta->txrate_avg);
-+	u32 rate = cfg80211_calculate_bitrate(&arsta->txrate);
++	if (txq->sta)
++		aql = &ath11k_sta_to_arsta(txq->sta)->aql[txq->ac];
 +
-+	if (!rate)
-+		return;
-+
-+	ewma_txrate_add(&arsta->txrate_avg, rate);
-+
-+	if ((unsigned long)rate * ATH11K_TXRATE_OUTLIER_DIV < avg &&
-+	    ++arsta->txrate_low < ATH11K_TXRATE_OUTLIER_RUN)
-+		return;
-+
-+	arsta->txrate_low = 0;
-+	arsta->last_txrate = arsta->txrate;
-+}
-+
- static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- {
- 	struct ath11k *ar = hw->priv;
-diff --git a/drivers/net/wireless/ath/ath11k/mac.h b/drivers/net/wireless/ath/ath11k/mac.h
-index b78a357b5472e..4e9fd2efca308 100644
---- a/drivers/net/wireless/ath/ath11k/mac.h
-+++ b/drivers/net/wireless/ath/ath11k/mac.h
-@@ -13,6 +13,7 @@
+ 	ring_selector = ar->ab->hw_params.hw_ops->get_ring_selector(txq->ac);
+ 	ring_id = ring_selector % ar->ab->hw_params.hal_params->num_tx_rings;
+ 	tx_ring = &ar->ab->dp.tx_ring[ring_id];
+@@ -10197,6 +10203,10 @@ static int ath11k_mac_tx_push_txq(struct ath11k *ar, struct ieee80211_txq *txq)
+ 			break;
+ 		}
  
- struct ath11k;
- struct ath11k_base;
-+struct ath11k_sta;
++		if (aql)
++			WRITE_ONCE(aql->charged, aql->charged +
++				   ieee80211_info_get_tx_time_est(IEEE80211_SKB_CB(skb)));
++
+ 		ret = ath11k_mac_tx(hw, &control, skb);
  
- struct ath11k_generic_iter {
- 	struct ath11k *ar;
-@@ -161,6 +162,7 @@ struct ath11k *ath11k_mac_get_ar_by_vdev_id(struct ath11k_base *ab, u32 vdev_id)
- struct ath11k *ath11k_mac_get_ar_by_pdev_id(struct ath11k_base *ab, u32 pdev_id);
- 
- void ath11k_mac_drain_tx(struct ath11k *ar);
-+void ath11k_mac_sta_report_txrate(struct ath11k_sta *arsta);
- void ath11k_mac_tx_push_pending(struct ath11k *ar, u8 ac);
- void ath11k_mac_peer_cleanup_all(struct ath11k *ar);
- void ath11k_mac_tx_mgmt_pending_free(struct ath11k *ar);
+ 		spin_unlock_bh(&tx_ring->wake_tx_lock);
 -- 
 2.53.0
 
