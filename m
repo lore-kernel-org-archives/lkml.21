@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795955581;
-	b=evwMj7SR9SDmBb7t4f39TmKLJ/y4j7SGpqYu3dewJv2t6/XEwe3RUAmELXno5RCGrXVw
-	 XzP1kIRaT2TFJ33jVSGlnJ0VmL1jKaT8prfjS9zTH6r+5OMRbHAGRjvSzdL3QEOmT9YtL
-	 97Yalk2VdK0nEKR/i2fxl1i5tahIOSXxQLIxCCj/4YToX+XBvETLNNc9SEvRP0eHmFTk8
-	 NfhbhnOsDwiNRJYVl70bJFewSCSDFwZcySln2VGEsikwQeRucdWhDi5fMJK8X5SgXc1Vl
-	 hXL1jfXbyK4TzJi8WIBWUXyI43NkLpv307o+QDxJlRbcb5cYjwGnx5Du2RQKnU+Qtnw==
+	t=1795955575;
+	b=e/NV+gZI8msB0/ZUXaPi8O17poJjApAUGZaa6t6dexjrzkCz7+iNkTpW7YgO75N1ma9R
+	 +R/6mmLfPRefMUy9YuXXZUu7DGAIBE3IpJdJaPz6/dI0t11ri1zVcbFOEIT5Du+DFDuqY
+	 PRMxtpf+yuCzH4qEeWxWVF1yTCTGIi46pxLQsu5Kg5lzGLF/exzFLbV4tAaRTbLiQhU74
+	 /vGYMN9IIgTctzi1OllD3//nj5BHWfApKB5Dznoo4SRpfeEZGwXr0OKevAc2A1IYA+wp6
+	 pzu2Q0EIQrAgHSApA95xBoyggzGaqQv38UH0WdftVOxv1Pon9MlXNwwrsTNi2is/fow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955575;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=xO+cBHxUG5JartQW0qXagPrUjqUvTuuWD3KmZfl4teM=;
-	b=RnnYyx1sBkyh8xX/9gxLvZzvl2L4DIX5J2VZnTNRz3mp90MeRISjRrEgtjra7gxUray1
-	 cnDT3c/rJuN6BE/G0ufsnIxIN/i8ORNkyRf1in5Y+PncFzBA3lHdPy1AjXEjRw37mUagj
-	 8I8I4x418M3shN/MSkoTNc1L/mOCc/hEH3egHYuzFXaZ0Frwmz7psvukjiUU+WFvhSBT0
-	 0GhuAb+2XiPAep8Tr1Yehc+R3ClxzCXaMC6yLOimDeCrp+0yzizIm+Bah91RWqMi1NaIt
-	 q2+GSCz7X1VuaPhpvV/5IhIOLBhSDxizSpxE/BWsNEdZ2BQBcmlL4v3BQqkH/KE+YOg==
+	bh=GH0JIjEz5Mql19Bb5izGXCrW/u9b6meCFxkgt5ZwPRk=;
+	b=O3kbGU3ymERcl/2Tlgq6de00PMeuWf8vUok2bZwCbhGfn63vcstcHaiROc1+oO2UtL1s
+	 LWdPQKCKg07xunlEHdinJmLuKYbqvsXJ1X3aYWwLaRi63j2t0XNJwffc5U8+SXsRGF9qL
+	 PrVaAsNwZvKfCNtOZ0ZrQGdReiY4ejZ+ITOvrGqDd4SikzN6PNFTi3wYffeffWRM71g49
+	 pAon47a55BQXbANd6SBgukybyi6uKK59+iulDDrS+/hXTyD2GCMzd6ymK2Pgn6UbyaKrP
+	 MpQPD2p4vxQwsH/o0CpY85gnjFwcevDuSFinjcIq2lYIyzBEUU0sDY7xqC3fHkTp8CA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB6jkIs3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auD3QdDW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5919D606A69D;
-	Sun, 29 Nov 2026 12:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933F9606A325;
+	Sun, 29 Nov 2026 12:32:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RB6jkIs3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auD3QdDW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955580;
-	b=eqF2Ys2a4DFh0Y2EVF911yJMHc1rnKiycyIFA3d4sjAQ6lo++IBEwoY7LslpWp18H3or
-	 +cCMXD4WxKdHrajnXR4d8oZ3JFzNPVL5ght0LuF3gkCYAmhyj3ixY2LjlTXEL4yFPJ3CK
-	 H6dioIY2idSmS6yOZV6Nxc+cn10bvA9K+0WU13Jcjz+Yq33ybLONfeMOugRsLK4uUNjzC
-	 sZPpriz4UpZa5zIfyNzD8B+v8d8/ArVt9XeLTz13IfBEE4PwKJcbn/byv54vlys9rWXK/
-	 QzEJNaYwM+yXmFFJgrJv6X9BA9yNtHykXJGKbVaEjbra6UpN1hmxSxiyXXDIF/I1E9w==
+	t=1795955575;
+	b=jSnXm4UYn4iMgyj0Lu6XHz7IPXjhBUc0HqyCmAKFiAsatszCQf/DWEureNf/4GRcxHVu
+	 wcHOwRLREGm7Ewn1k2BZ8nVvL79w2/mAFgCDzVkOmRLUimcQhsYl7VKK4p2K6M36Wbp+g
+	 +GmZr/GmqGzuNNAzUtoxLXGITokYdEHBX/5Q8kc0FutuAiKRe2zRf/au4Sd8EKfX4rXmY
+	 Yp7y+KAP/Pm20yMzjh+LkPuTU90wuHXCzpYoVZTx4T0a4/KTgNcPxuxnjE7mEjM3hhllE
+	 6GpM0Jztdee2xNGwo0ERb7j7zF63pZ3FcgnNwdeI4rHvU3bUAlrO+AVagMC0eZymPaA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955580;
+	c=relaxed/relaxed; t=1795955575;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=xO+cBHxUG5JartQW0qXagPrUjqUvTuuWD3KmZfl4teM=;
-	b=lUCDfdi2/Uv7fUpfW7MKWw1ivx5JyYtQiVkTWIdYqGGOW1waWZWDw3QoTxHhayn5EnD5
-	 ywnzyM1S/B2nB71sa2ymbNSSaRXyzWPCP2MgeT7pQPjkzRDdtFwbTugLgjpffXYNsf72M
-	 6hzVx0m1UzdQHLcQRjQAo0ycaoTfgbARl07AK7vBMtsqBQl7R2+b+nnGxlL1fYd6hQcWX
-	 /w4DoLfjclKUGBvl89Qyk05zm7akEbNJjTHXeyr/XzCSwlfebue6i0YhtCoXT+4h5u85z
-	 kaWcswJi2defzWZzp7pi+Rob+yGFuymkoD4OJBc8JR3ri3cA7VtN64Yy7j9Um166jvA==
+	bh=GH0JIjEz5Mql19Bb5izGXCrW/u9b6meCFxkgt5ZwPRk=;
+	b=bYQYGLIeu0TNNCewLRkU50f/kTxPH0WTETW2MpDQUEmaw4XnOj7dbhOEtqSEU97v2qjk
+	 gRBbQfgvRfKU98cAwk+oMMAnxC7F1Nm3BO8z3Qn3wR3cpRnf+zOSiJzGzCxLfHdSQtyDy
+	 9J0ulpjFRsjxBvlaMKmXWCHg2QcuzCMLaBOoqQfgChAFkzmn3DzA1ERBfj0K9AZ6LK1z5
+	 gYk+6BqaZ1zf3CsH65+6+j5+/RT+X4oLGUdQr7efdZfSixVbkL/OG+M2Y2/+TX4Zi5UCi
+	 JilXFFgRAktbRpShCRuuLAViCTKlw9BH7UeGfKndLAxhgLIVQrMt6JZ0+oL5+a1rQQQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80ADE1F02814;
-	Sun, 29 Nov 2026 12:32:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 483791F0093B;
+	Sun, 29 Nov 2026 12:32:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955580;
-	bh=xO+cBHxUG5JartQW0qXagPrUjqUvTuuWD3KmZfl4teM=;
+	s=k20260515; t=1795955575;
+	bh=GH0JIjEz5Mql19Bb5izGXCrW/u9b6meCFxkgt5ZwPRk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RB6jkIs3AQf4GGj42AoM/dwlFgCZERw/YIQoqfUGwzMQqmH8bI3xQ7cN3TRUclAsV
-	 8XOKBSn+65wvrqCDLaxJTUt40Df1sEEQuyH//FVqvPIHCFMipyE90CxdsCkAaoGdek
-	 zq9GqBhTdfjKuHqwxcfdaS1e2yXDQLPWne/5K0LL5R3oLs0v95dDu7AmL4DdocRxhn
-	 87ywjtqZXtwPEpU3Agn6UyhXHBjDNprGt7c3fmJfCJM7LkHZHR2ml+ftjJTpOxIdtM
-	 0JRKai07ldq/3O6XKrej3JEowoL2slushvA4r0zSHIhCrcZG4PFCKilz1rpXLjoU3x
-	 Mv+XmusUuHu+Q==
+	b=auD3QdDWTJI/3BKfJ8LM2wvMc6hUf+L+4eBS+JmGhPgSoGdxaYyCysy+vbrKi5Htr
+	 A/FPW76ZUXhkqb59Eqi8WQp2kkCMvZUJ11rWEsrfvf+U4NHmB1lrP9n8bkbAzZpp8m
+	 QY3cd85KCCyvIHw16WlpcjR7XYjIhlmH+1Z53X6O4oCLCstUAcdbhC45GONVZQq9yw
+	 rQ0HNXa0Q9f8LmF+64/VoL8KJu61QXhV1LAHlsvpN3wZNBnSl58Re0f5GlSCD8io4e
+	 Mfkb7IbPurKtRWCtvzM6MaFkBA3xxouT87b4UUu7cQ440Lmi/gn//wJ3mokEcta9L5
+	 X/D1oGnHay4Qg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9FE324E4C1;
+	by lkml.kernel.org (Postfix) with ESMTP id 179E94E4B1;
 	Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:28 +0800
-Subject: [PATCH v4 16/16] riscv: defconfig: spacemit: k3: enable display
- driver
+Date: Sun, 29 Nov 2026 20:32:24 +0800
+Subject: [PATCH v4 12/16] MAINTAINERS: add SpacemiT K3 display driver entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,7 +84,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-16-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-12-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -112,11 +111,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=1139;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=1120;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=QKkF4d/VwnIyB/SU3j90dAWMUkLbKv3OeAphCoYRcyk=;
- b=FKExomKGxpiFVSWPhZ8EzHlRbgQsvse0psoFoit8pRjEI9GoJXmcG/qy/5crqOZlNBcuaJNdJ
- ZOez7t6XvqnA+qWF5pvx/F7m/VmGBkeQFErDiAu2Za6lYDrV/NjggXg
+ bh=mTECPNU9I8y32qASJh6ag5rksRiokbv3g9bsDsncyjc=;
+ b=OQuPxKyRlCh/AMqnO/+azI1pU2Y1Xhf3rJWohgDXdG4zugeK14lf8qRuJNfCHJPjZgvs9osOC
+ 1uERQrxG6vrA1qtK7gfNHUt8EjX+GT0CliW/+8jtuMsPRWQcVv3X7iV
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -126,43 +125,45 @@ Reply-To: codykang.hk@gmail.com
 
 From: Cody Kang <codykang@vsit.ai>
 
-Enable the Saturn DPU as a module, matching the other DRM drivers in
-this defconfig, and the DP/eDP controller, which is built into that
-module; the DP PHY follows through the controller's select. Enable the
-display connector driver as well: the CoM260-IFX ends its DisplayPort
-output in a dp-connector node.
+Cover the Saturn DPU, the Innosilicon DP/eDP controller, the DP PHY and
+their bindings.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- SPACEMIT_INNO_DP is a bool now (Guodong Xu)
-- enable DRM_DISPLAY_CONNECTOR, which the CoM260-IFX DisplayPort output
-  needs
-v3:
 - no change
+v3:
+- add Guodong Xu as maintainer
+- list Cody Kang with the vsit.ai address
 v2:
 - no change
 ---
- arch/riscv/configs/defconfig | 3 +++
- 1 file changed, 3 insertions(+)
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-index 04ae305d5511b..7fe3d44155569 100644
---- a/arch/riscv/configs/defconfig
-+++ b/arch/riscv/configs/defconfig
-@@ -192,8 +192,11 @@ CONFIG_MEDIA_SUPPORT=m
- CONFIG_MEDIA_PLATFORM_SUPPORT=y
- CONFIG_VIDEO_CADENCE_CSI2RX=m
- CONFIG_DRM=m
-+CONFIG_DRM_DISPLAY_CONNECTOR=m
- CONFIG_DRM_RADEON=m
- CONFIG_DRM_NOUVEAU=m
-+CONFIG_DRM_SPACEMIT=m
-+CONFIG_SPACEMIT_INNO_DP=y
- CONFIG_DRM_SUN4I=m
- CONFIG_DRM_VIRTIO_GPU=m
- CONFIG_FB=y
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0afa391498d0e..24ebe51efd3a9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26453,6 +26453,17 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/sound/spacemit,k1-i2s.yaml
+ F:	sound/soc/spacemit/k1_i2s.c
+ 
++SPACEMIT K3 DISPLAY DRIVER
++M:	Cody Kang <codykang@vsit.ai>
++M:	Guodong Xu <docular.xu@gmail.com>
++L:	dri-devel@lists.freedesktop.org
++L:	linux-riscv@lists.infradead.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/spacemit/
++F:	Documentation/devicetree/bindings/phy/spacemit,k3-inno-dp-phy.yaml
++F:	drivers/gpu/drm/spacemit/
++F:	drivers/phy/spacemit/phy-k3-inno-dp.c
++
+ SPACEMIT RESET CONTROLLER DRIVER
+ M:	Guodong Xu <docular.xu@gmail.com>
+ L:	linux-riscv@lists.infradead.org
 
 -- 
 2.43.0
