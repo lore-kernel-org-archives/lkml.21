@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991667;
-	b=U54Xr/yuWkQ2JG3MNn49XSXeACA3kkrHvXriAInv/QCX0QLVX/shgiJ+tHfCLT+uLDND
-	 OhZnIrVUnl/S93bn8qoByzyFATHfxQmjcLpTxYP2VYGINlnKefJ4par+gv+gd2g7ouETM
-	 /MILgjmi0CbcBDlEmyiBi3oCBkUTOHbHBjamvhyw57b0CvP9KejhFOAHeDGv8iND5CDJ/
-	 an2IWp1cuHLihPD0oFlO8aqLXZtFgkF2E5TMTLpbz60W/70XneibvI1iCqnnDWIYrUUXo
-	 p/rs2E18ivK1yeoYbWvQ+QV20npTslkpoFt/BUbzcKWriLzBL70wJArxBnSvkPb4/lA==
+	t=1795991686;
+	b=F+k9MRBptz3HdPkrmg0m/PygnEzbmMfQtLXrEcg4iKiwVGWkdyiwc/3lxiOIpxHXlFKE
+	 NJVzMXdMWmL+zROefoSGQRGiZxZflh/cBotKVzeTJoLfwNhvX9XRWxQPQQ6x4X/1fCGtJ
+	 Y60hnS9I2W/iU+sPWNmhEyJ8ijepvxE5OIKeDRAwl5cVm7eGbc0CAU4VUdoI4JIJ2z9hr
+	 3rwe0jpoSTUeesoUKwODottFEbKfh6XtgAcpAT4I29P+X1guFkv+0xOmkqQ75sPrYgZAo
+	 NJZRpAlyEH87nRZe6CqY7UKxRMubNPfEU90TBQiEyTpMBY30qhgadVv0KHQMBSOXlag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991686;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,52 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SJKEMrY7gKzLex7CAebOJ2iaEpQZu0QFgPI8C/uXSS0=;
-	b=S0O5pWmWm8luRBGEM+5RE+EQubNfnnskaeJ8JdAWr4f75ORUvQKzWxfIlE9UiyyRHeBK
-	 BzpIDAGZzbrAl3ryzLvEX48FFRCLs7kLMIbrQZuEq9EPbFmw1RhbMZZIi1oaSreA+gIYW
-	 iMqml4L7d8IGV/d/6Z9svNgsGAbHdXiCub4j/vUQa4/VLnYmoo59GTTYsiwYA8vi54pMI
-	 KPIO1dYrly2yu5NcelRygjF+Eo9CsKXCYkkMHZObLOVJ+sqeQFw040b156r1DK8oymzXL
-	 W5sAct5k1GdaHKd4GhJLKk0IAn4C1/WPJnkIS9HUz+POFAC5QpH52wnzpcTTebPWeMg==
+	bh=r2vj6R1Ei5yTUodQ3r5TcFps3yRYNwW+UUU7AluFiL8=;
+	b=QNS0Vowq5qrsncj2YZphrXmrSzrVYIIY/sl4zpo5T3yNNUTPdLzCj1ZRArvOwEWPGoCx
+	 MeXDFw742kN7a4Ss3ulu1Zpy4tsCUzBxfbup1Fd4tfTY3OL8vlX+uEqUAses5QdKqIjoq
+	 X8VU0qHDo0NQraB+YEbmiEQHQYBMi9Ff5plNrA0KAubYSKrDZH9Wn90kTvzkLGWU9ohdc
+	 YiP6/svO4AVQSLEH5mIH5T7pPbawgxbCUXhrLnneJgRUm9xMyTFiKERNUl62GxR1B8N8P
+	 G7EgrqDJusmMxBztxmk26Mob3XBALk8gnM1heAzos/F7mVYvJtSqXvPzAhjgdHcUnRQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tUgBwm0w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.32
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012032.outbound.protection.outlook.com [52.101.53.32])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A910LH7H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.13
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010013.outbound.protection.outlook.com [52.101.61.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE70B606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE70B606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CCE606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17CCE606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tUgBwm0w
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A910LH7H
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZuEl6C5qjQFibOfaCuObxRDcPs1ab5Ur8Y1U8HI0f/Fa0EVZn9xYTBZ5buA4ITY6CGJfPL2cYVpDP16d6s87/N8bSMxeZ+magzh3YH8vGDUh5XkChQRAqvVvPZYtg3kuMfquUxGSliiAU/uQ6uUy3N4ga7pUUTePQB+G9u7VvvoaK9aAjQYWKo1uLJG/EBVHwglXOEHlk4dGF9Q/lfW1XTF3rdWvH+1BnJ2WwnWNMrgYgwTTApZnBiRejLj05mlppNMHnv7m1MXjqltYtu8woYvO8bKzFwMXYZcbaiyazMc6pziNO37SUI9FO7z/ea5T1+hN+dQTyAiR5KQ485JYLg==
+ b=V8QWlBrtDtGJXTrlNiPs6CC9R/u9Hz1te0Jf1TbUlArE3Ch5CTtv51y1Xl00HPn3hcl2t0tWeeThITzOPW4Azf8dy3PL7J/BVgtoO3x7MwH6ypSPTjzi73sT/d+QUi9rUP7Vy9oP90YtlM+mgzSwzZmYwh9gi6x/q/yoHKUrhBNzbq+Ujr8G6u//vSXyRWqVot40AIvn1YssIEjB6yl5JL665HEiZodbpqcpK2OHPkcQ5BkhiBT4Sl9Ggf4XNZ4jSt/YDElHQDrJtoMbQazv3sqQEOj/KqLd4yrtzBuAbwfwsMmvZ/dmpVHKg9M+NQmYb6INJhWy1IWncr42KWhthg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SJKEMrY7gKzLex7CAebOJ2iaEpQZu0QFgPI8C/uXSS0=;
- b=mzzpOQnph+ZkQleKvO7sDJ5YotXgvUfAJtATQEctO46KBSm1TJmAm8W8MLHrnox1ltIdvEI8S4BfMPr2pI35/R+1fRO60B2QasHqnfQpoGb/HHNKVMwsb+VOrl2ZufYqWD0IO2yH0/inqYJIArAXiRjqWig1Gh2PhMllUhzCtFmIC06ewq9YuNkuwDBcDQ06c9fdx9LeVbY8zVIEmIQohWNDp4RFkm2sxSzxHPJYEAW08fexcwZFNf1gz/iUQOz7/m+nsGgUFlqmUbPIA+ZJb177Kr8cCNKBpd0he7/ddwDgB2hXyPICBa1j/N+7o6Iqrh0G2Noz4sWLiHZfUj51qw==
+ bh=r2vj6R1Ei5yTUodQ3r5TcFps3yRYNwW+UUU7AluFiL8=;
+ b=h+RbnkKDI0BmGmxyayPlve+/jtQV9RXXGYQQajWz2LeCHJJXa9mw0Zl72wKzSVeoZJRwdbWxq7TTT/Xp75bOAt8qR7pEcsVGjRyJGiem6oam9PHtDIgEM7orARMx7QNekG49AYitw5ru+qhDvzl0cl/gnYL4XmpGNRMEpM5ryMYjG8r+4LLztGoaIcubnDZAyu3ZswzR04Jck3HestlhOlayskDVo4JUlsDhNP4ZRTiQq0O06OnlJ/1yclKgAYOFRd/23DNxP30iwjSisN8qEe7CCWmu8l7Cty/KdYv0/iGKNVI7JPOjHRXYIkXwszyfht3cgzIxhdJPBDhomy/teA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SJKEMrY7gKzLex7CAebOJ2iaEpQZu0QFgPI8C/uXSS0=;
- b=tUgBwm0wlMUZadzJtMw3lUYyULxqMmVPqd4VEscPZPr4sDFRXNI/xbthzn/Ou4O1jW8/7PUpiKfiIUn9yLOHUs/MG5rSRD1OMZRP5xn60fJfdcPsp8+RcOc1t1cViGdnJ+Glu7NWafn3iW9b0+DzZlAP24281d6rqgDSculjdfk=
-Received: from DS1PR06CA0021.namprd06.prod.outlook.com (2603:10b6:8:23e::6) by
- DM4PR12MB5914.namprd12.prod.outlook.com (2603:10b6:8:67::21) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Sun, 29 Nov 2026 22:34:20 +0000
-Received: from CY7PEPF000000F2.namprd05.prod.outlook.com
- (2603:10b6:8:23e:cafe::a8) by DS1PR06CA0021.outlook.office365.com
- (2603:10b6:8:23e::6) with Microsoft SMTP Server (version=TLS1_3,
+ bh=r2vj6R1Ei5yTUodQ3r5TcFps3yRYNwW+UUU7AluFiL8=;
+ b=A910LH7HO0RRbHp51bd6PjD+TyDDzAqLraQniWMisoV6tZqLoVye3F3KURfanP1DFVgCQvBZ9vyXhYmG3P0nKfYY9fWMca2dEryJT1kL5UyU8CpWB7SGz/3G3MPVMbVAsRD3A6x1Ukan5AQKqI1XToaSTcqNiv2mXvZ0jfyIzro=
+Received: from CY5PR20CA0021.namprd20.prod.outlook.com (2603:10b6:930:3::8) by
+ PH8PR12MB6962.namprd12.prod.outlook.com (2603:10b6:510:1bd::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
+ 2026 22:34:37 +0000
+Received: from CY7PEPF000000F0.namprd05.prod.outlook.com
+ (2603:10b6:930:3:cafe::31) by CY5PR20CA0021.outlook.office365.com
+ (2603:10b6:930:3::8) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:34:20 +0000
+ 29 Nov 2026 22:34:37 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -79,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000F2.mail.protection.outlook.com (10.167.247.150) with Microsoft
+ CY7PEPF000000F0.mail.protection.outlook.com (10.167.247.148) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:34:19 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:34:36 +0000
 Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:34:15 -0600
+ 2026 16:34:32 -0600
 From: K Prateek Nayak <kprateek.nayak@amd.com>
 To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
 	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
@@ -95,9 +96,9 @@ CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
 	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
 	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 14/27] x86/ftrace,livepatch: Use CET helpers for ftrace regs->ip and trampoline redirection
-Date: Sun, 29 Nov 2026 22:29:39 +0000
-Message-ID: <20261129222953.9124-15-kprateek.nayak@amd.com>
+Subject: [RFC PATCH 15/27] x86/rethook: Make the trampoline insert and return shadow stack aware
+Date: Sun, 29 Nov 2026 22:29:40 +0000
+Message-ID: <20261129222953.9124-16-kprateek.nayak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
 References: <20261129222953.9124-1-kprateek.nayak@amd.com>
@@ -116,125 +117,69 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F2:EE_|DM4PR12MB5914:EE_
-X-MS-Office365-Filtering-Correlation-Id: 01555ed2-bfaf-487d-e5a6-08df4e68e8ab
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F0:EE_|PH8PR12MB6962:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7b9ab1d6-4436-4452-fab4-08df4e68f2f2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|7416014|10067099003|56012099006|261026121527099003|261022075727099003|261021123027099003|261021121427099003|261021135927099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	uDWNsSDJI48i9BijmS3tJqyGN86ZoYLVgf89lo1dwF5A8mtT22MJ/yeagghDvdrz5uGMaYQzkC2ymAHwVb2Y9KzvtpM1ELtgmdt2AndwtypOs72ApsLcCGQhiiF5hlTn8vONE4kyCyySW0vUlfzYWLMQyTvIEdoDkpH3J3OaNf/NXQgTtWYdeSANggBCTXMTgE2UHhsxbdRfGrD8dFUxfdR6W4P5XNVu61yUOpEW0kgwgtzZeV7kPqqfm4ZVhASy2IRxiMxXmkkk/ZqqcAqzDNKbzt9zxcHe1HDpJT+4Xe0+Fzlxe8NaVOf5uCneslePOvefyvxbMg5WfchpygkXWnbagdZlXwvVVa/7ylq1dvkTWIOEng1myZ6GnWCgpnHMRYg37XvxPWcfSpB+pQuqQs6ce77LMPLSkUKVZKa86nDu8bgoL8qhEB+CwyVnNoeNIHhGNG+Wtim3ksu5JBJgK/NC/q0dJgigpXcE14t+FRVlg2cGvd5xffNDcvmZFvvTnQh37q7FzMfz1dojBUkGpaiE50LrjNDMRFsenamimQRqRs8oE/z1ys/+V/MlOlnTrs/OOp+1rDSMddyXTYYaUhDr+ds9RAh48FnWrNJ0oCvGbl/NJxasrvUeCjN6aFG69T3OY4aNg7OUxDsbMAKJtcr+Z4ZhDjtXmI/fKVQUuhxESXvkQ5Y+mvqe00/dwNgYOqqZi+xAcBOaL/PY9qDF+w==
+	/jLB7wTjzIQa0JYMliANxBm9FL8XN3sDD4uff2g8CJx+5gdifSiR9T12Vqv+VMnjDXhkbGhFq3kJX7IKtZcOuS24qNg0t6UKxSflLHgJ2WyLHY4UFWSCiR5bCl2OsirgfflaNd0o4mw1zFjFT+IQxlJOzE/4CPS4AQJPsG8awng8882/kb0Q3g0m7TZ3Wj7CF+WzM6ZWVcxAYsCFRin9cykBwSCtU7+76fw76HI5iNrh34bI7plLbTqxBGV4CtM2DHGenuXVOkPRcXDpURbudxyKFHx9SkqkP964gY3/YZny6dC5+2vMqcKVGnPOVEK1L43Qpv++sC9pI+z69zBx/S0PrFZrR5BC1QRSGTAdNPtu2Xtl9qty5jv54drqebw3kQvCmt03EbH+GtDtJFnHCQpFMivkW5YNrZTx+Y+cnhHvDATpYx+Vruqchsmj5cu2gMaS6AJmEgEB6e/3Ja86bnwDP8gLntaWSG9hdcu4xkV7XgFxIn4MvSX17BuDWGrmalEknOzlpCj10GpoBjTa+h+7EpKD8yPRltYmkH6OSpk2S+YpKxIT/YcRaF6XrNHmLp7ge3KwloeBhUYUjo1lu/xAWxjX3vU78faJggI9/8MDX/DNUejr24CVkA6PY7ov0ROIktD9ksHqVQW7SSauUZMju2bC7DTAl7rg+O3JDAoEPNQMkRDO7SG4Sf95iNjVPH6Lw9B9JNAZgqzM3ErHag==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(7416014)(10067099003)(56012099006)(261026121527099003)(261022075727099003)(261021123027099003)(261021121427099003)(261021135927099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	sjRdhuoJa2n11V1DvJW37njkx7ZUtw/sYXsHpcRpFKzniWmzAFB5kB+tyoUMyxTuLciTgX7KMASMA8hx4iCQODwVj3IOvQMevaNC4ghIJAYJjiPFpfG8GSESc5+wbLfLqf+ztEJrJhiZlWylkYdp1tnnVMAqwLcUk6uZDPxOMzlPkKPtgzkI+ZnY2nLIHRhXnCD3JEBP1gR9849tenI1WtWYliC2l3rSz2KFCoocFYtVWMcmYoR7HOQY3tuk6cjz8RnaAOkJvQ5YValQ3rT+zfF9Uew8o4P1nc92ddmwPaabM67AAENyBnD8zKdndQ5tSOkxKbG3c7nCoM+dngzgdbgkbL5YBMuslO7Xn8I67pCdUzLMOB34DwcaOnOtzzdp78pEKIzRYZGee89EwufeV9v61hMlV9VH3lQvDoZJMy78Djz2fzCfdRf6dhSVhZw2
+	LNd+TArqQGT8YJkRLiSilCIpKsqUjf1OrHjBkxKFD2Uk+2ymtnc3E5dRZqviLhRumBgHFlt/P8qn8/zuoazeHRT55HgltwNln3nikCV4rLiTblNsvJ4hok6gsPqCVdRcoCa/CwyBn7106gM1358SxBTKi2BQIgVa37RcTSXRsA7oZJh8sE6fP51s/ae/6bsPhPCSnhXjhLsoGVEWfybTXN2OgccsOHV8MNr6NjtZjPfh/MvbwRncCRTxXBmHGLDIm1T3j7TrlG5rfX24WCeDQe8en1nzmqqRyyW4tEDPuAWypZh2M/ZFvu5btRdaCbtoW0rOJvNo2xlc3YcEwGqG3cj8DoMGeCZu77Q+3V/DvkomnRsSqBwCiObrgN/xF0/l/bl3U8A0MZ92RG/KpdFklf0o55Q7YJst7bSD0ZtaQ//Y6Yma8ImtYwS8DB8yTmAq
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:34:19.6170
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:34:36.8624
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01555ed2-bfaf-487d-e5a6-08df4e68e8ab
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7b9ab1d6-4436-4452-fab4-08df4e68f2f2
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F2.namprd05.prod.outlook.com
+	CY7PEPF000000F0.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5914
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6962
 
-Ftrace core uses ftrace_regs_set_instruction_pointer() to redirect
-regs->ip both from ftrace_caller and from ftrace_return_to_handler
-return trampoline. Use regs_set_return_ip() to redirect function
-execution while correcting the shadow stack.
-
-Livepatch too uses ftrace_regs_set_instruction_pointer() to redirect the
-execution to the livepatched function. As a consequence, using CET
-helper for the regs->ip redirection also enables livepatching.
-
-Use regs_set_ret_trampoline() to insert the return_to_handler
-trampoline.
+Use the CET helper regs_set_ret_trampoline() to insert the rethook
+trampoline and regs_set_return_ip() to correct the return address to the
+caller from the return trampoline's handler.
 
 Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
 ---
- arch/x86/include/asm/ftrace.h |  7 +++++--
- arch/x86/kernel/ftrace.c      | 20 ++++++++++++++++++--
- kernel/trace/fgraph.c         |  1 +
- 3 files changed, 24 insertions(+), 4 deletions(-)
+ arch/x86/kernel/rethook.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/include/asm/ftrace.h b/arch/x86/include/asm/ftrace.h
-index c56e1e63b893..de4f71566a36 100644
---- a/arch/x86/include/asm/ftrace.h
-+++ b/arch/x86/include/asm/ftrace.h
-@@ -68,9 +68,12 @@ arch_ftrace_get_regs(struct ftrace_regs *fregs)
- 		(_regs)->flags = 0;			\
- 	} while (0)
+diff --git a/arch/x86/kernel/rethook.c b/arch/x86/kernel/rethook.c
+index 974ef400b1b3..a5f92c3feedd 100644
+--- a/arch/x86/kernel/rethook.c
++++ b/arch/x86/kernel/rethook.c
+@@ -145,17 +145,23 @@ void arch_rethook_fixup_return(struct pt_regs *regs,
  
--#define ftrace_regs_set_instruction_pointer(fregs, _ip)	\
--	do { arch_ftrace_regs(fregs)->regs.ip = (_ip); } while (0)
- 
-+void ftrace_regs_set_instruction_pointer(struct ftrace_regs *fregs,
-+					 unsigned long ip);
-+
-+#define ftrace_regs_set_instruction_pointer \
-+	ftrace_regs_set_instruction_pointer
- 
- static __always_inline unsigned long
- ftrace_regs_get_return_address(struct ftrace_regs *fregs)
-diff --git a/arch/x86/kernel/ftrace.c b/arch/x86/kernel/ftrace.c
-index 17d6edfcb7e0..245deb44075f 100644
---- a/arch/x86/kernel/ftrace.c
-+++ b/arch/x86/kernel/ftrace.c
-@@ -651,11 +651,16 @@ void prepare_ftrace_return(unsigned long ip, unsigned long *parent,
- 	if (unlikely(skip_ftrace_return()))
- 		return;
- 
-+	/*
-+	 * This is only used for !CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS
-+	 * (implying !X86_64) and does not need shadow stack handling.
-+	 */
- 	if (!function_graph_enter(*parent, ip, frame_pointer, parent))
- 		*parent = return_hooker;
+ 	/* Replace fake return address with real one. */
+ 	*frame_pointer = correct_ret_addr;
++	regs_set_return_ip(regs, correct_ret_addr);
  }
+ NOKPROBE_SYMBOL(arch_rethook_fixup_return);
  
- #ifdef CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS
-+
- void ftrace_graph_func(unsigned long ip, unsigned long parent_ip,
- 		       struct ftrace_ops *op, struct ftrace_regs *fregs)
+ void arch_rethook_prepare(struct rethook_node *rh, struct pt_regs *regs, bool mcount)
  {
-@@ -668,9 +673,20 @@ void ftrace_graph_func(unsigned long ip, unsigned long parent_ip,
- 		return;
++	unsigned long ip = (unsigned long)arch_rethook_trampoline;
+ 	unsigned long *stack = (unsigned long *)regs->sp;
  
+ 	rh->ret_addr = stack[0];
+ 	rh->frame = regs->sp;
  
--	if (!function_graph_enter_regs(*parent, ip, 0, parent, fregs))
-+	if (!function_graph_enter_regs(*parent, ip, 0, parent, fregs)) {
-+		regs_set_ret_trampoline(regs, return_hooker);
- 		*parent = return_hooker;
-+	}
+ 	/* Replace the return addr with trampoline addr */
+-	stack[0] = (unsigned long) arch_rethook_trampoline;
++	stack[0] = ip;
++
++	/* First return trampoline; Override shadow stack. */
++	if (rh->ret_addr != ip)
++		regs_set_ret_trampoline(regs, ip);
  }
--#endif
-+
-+void ftrace_regs_set_instruction_pointer(struct ftrace_regs *fregs,
-+					 unsigned long ip)
-+{
-+	struct pt_regs *regs = &arch_ftrace_regs(fregs)->regs;
-+
-+	regs_set_return_ip(regs, ip);
-+}
-+
-+#endif /* CONFIG_HAVE_DYNAMIC_FTRACE_WITH_ARGS */
- 
- #endif /* CONFIG_FUNCTION_GRAPH_TRACER */
-diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
-index ed455b53513b..2ec8140e5c33 100644
---- a/kernel/trace/fgraph.c
-+++ b/kernel/trace/fgraph.c
-@@ -822,6 +822,7 @@ __ftrace_return_to_handler(struct ftrace_regs *fregs, unsigned long frame_pointe
- 		ftrace_graph_stop();
- 		WARN_ON(1);
- 		/* Might as well panic. What else to do? */
-+		ftrace_regs_set_instruction_pointer(fregs, (unsigned long)panic);
- 		return (unsigned long)panic;
- 	}
- 
+ NOKPROBE_SYMBOL(arch_rethook_prepare);
 -- 
 2.43.0
 
