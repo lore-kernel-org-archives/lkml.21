@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795941961;
-	b=EMOHxF0TKfjA9ZGp7/Mz+fM6eSD5aWOVHYqe7Dy23V3MWIhWGydekL42cStXwVemy78R
-	 yDVMSVKO3kre9+DnEEkQT8tiPiVG7Jrq8zP9UnTkvMbf5xlYV6WHVHPYJiGfnFJbVNdek
-	 NONTTH3lC7+jhHWa2gR40AQ+wyWsQyaxd/yc27WZMh5v8DnjF70XyGAvh0J3F5QcLzIpS
-	 J53H2aAIrCm/RgEQJ/6CMJQtAli2XM/LtaOqHYkVLDYYlBUmexqhQGN8PZG5gtMYnfmA2
-	 MhBeI3z8wO91+YDG+k/UVAi6A1MTKSj4JKrSCkcE15RVkYODOQwHkHpj9hhH+emIcrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795941961;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eo7U2FbnxS53nD69A1zV7ucNbyAlXOqAqRxbzjv8iNU=;
-	b=PEPzuiEGDUA3walPBW8b1T7lFjtdbx2SzUh573FTUvzwaW34US/c3mSTJ2FEOes95Xgp
-	 1eaDHU+8cAEk0ArbQo1TSvfX15+pBLaUD+xFGU/l2MuT89/+vkUizgu1QqpW/8KrxT+VP
-	 qnqyytx9mWhY1OjQsp+qGEdg/E0ZfGiWwiOL+ISlcX186X354HuSaa2LwbmrALvjkVCIr
-	 JT77KAcJpCVFYkcaMzl3GThL9XjzYSxSJYMTkGJNxsPoYfknLiYxsdke5zYeCSz5fHzOs
-	 nArwEzR5kqUwpfyrzaRxd5TzVBcc15Df3aUf+TsQp3m0kCv+iqcHyRt5fAKOR7aOIkw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGACdhW4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795942164;
+	b=eqXqW89eMdU0NVAKw1IVaWPeyCfiVU0MyCQNiufg904T4JKjy/iA/Q881wOmrBNIUsle
+	 4mf0u7Dhqt/SAAcMX1kBvDv/Kws9DRKZQ1fuTm3ZIMnvIkf6kdu/fwQbfOFtrxJmvvdUO
+	 CaZZh7UVzPEOWNYICW7rhM6DlRp9P1yydh0gBVakjjB8jJd+aRwfS6pvpWHiSGBPb3mNx
+	 LJ7IrByFuhOhWf923bEN6rhs2QXsOSTp8JVklPNCnmmLihxDOr0FJjaqus5x1SUtIekUd
+	 fTgGuIgW00jUFxgOFs3xt4QQ2JXBym1aBvR6Ox+SYNAGODJYTKn2nkiJZRI8jKAZ2hQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942164;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+	b=AwYUHVGOpJAZX2ERCpp0IFofb8VmMRiwokVC2rmpUAVDQPETshe5nKr3qiQkev7ZDXQK
+	 52foRYfNTkz3boyDafrqfNO+34J4BbBngTJL6exN5sp3Uft6PrjMpdGY6jnZJMWovczbg
+	 4uBFtQ+O8/aRomuLoD23eMzfnJ8/SdmzB6Uo/YFeYEqSkHtRQmL0Q196yQYT4XKgi46bw
+	 /YzEYU/4rQOmgTcbiMmLVb7XW4ZLmxLi23piXSa5qFcUdLFUPojofiYU+Sle1ASrNZSOL
+	 7jXl8DXKPJgtsvipmDnIKJIZ2wY+6HukVZYeVVIaB0Q/L7Z8ZiMdiCXWdfcd2dFPigg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Lyd/Cpwh";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A54F606A31C;
-	Sun, 29 Nov 2026 08:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9A0606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9A0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGACdhW4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6BF1F00898;
-	Sun, 29 Nov 2026 08:45:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795941961;
-	bh=eo7U2FbnxS53nD69A1zV7ucNbyAlXOqAqRxbzjv8iNU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VGACdhW4CUkzvGLctZCduKKCNHrzq3vEElABCOoWu2OvGq49ISNd4dgEqcbYCjoVf
-	 Vj8o6VfFNn8LG0QDZ+jGqHQizHfYEUHI6rvS4NeTFYpiPsiD5k9Nk7Ee6wLzsqFEXP
-	 HkUM1mkHvo1lAAN69FoegMVc/zOW3g7spTY1XdReKjuGYpSNbf/DjuAZZwNf/EQoAx
-	 An6Kyj35hvFJslpgDYkaitfbaky86k8Cy5o2W7PNIo9sK+7CcEhkh1oS7RT8JjFK2B
-	 BpWqEwlS3X+QwF9P3yRzTJQErdLvxImsDBYF6aouNmy3A8Xb+67pXK3WU28kWTiqff
-	 W5IBYc5t4kEvQ==
-Message-ID: <c182f78c-49b7-4526-a3ef-fd56c1b12c0e@kernel.org>
-Date: Sun, 29 Nov 2026 09:45:53 +0100
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Lyd/Cpwh
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9496577d4c4so1082519385a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lNxFd8XDfaI2xjuRiZWkoPlpGVJRStx155suxeHxJ0jtstEsewJLyIxHSRks4Qtt0E
+         iwUYeHBsGA0T1WKp22CQ6lqX2fMp/E0yy+zIdi8zV0uKaVmUB3EWNBLxyex+mwSjkUTE
+         7gkGnS5d9B3o11Yx9P0X1U1eSNlirgdO02g2QyGj6drtwE+QJJqooRJGE3CYW+NmS/CL
+         4jJbl1LsqRq3+Z3W4uILgJaPerz4PJ3ToD2yPwDLskABppclT2lGPOlZoDHigdQa/iRs
+         uu7H05014gGyt2ncVa4udsQYAcU0qoxAaMuzmCqdGBZO7c+NmP5trj8plAHkCPg8Nuba
+         E7jA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        fh=fZjrBxJCR7wfNKWjzirftPI/VLt99+jpmzRPd94A6SI=;
+        b=dPE+Qxgj0RrJ1kUWGBf4N4KhMf3n/3U917nfx6bqO0+FHP8y9z30pYX3D1R7JOX6v9
+         XHOJTLuD4yHOJqzFAw8p3NdTNS9rZ6lI/1UfZFkChhEDwnqJLulKnys56k59LTszQ7X1
+         dCbBjZZs6Uhwg/RCzMNeicbd7w+jeQ5WRgcLgjDZpq6IqOk1ZBlheC671+aUT6DA4GEH
+         L+fUDBnGqYWlM8TAfrbq6ZGcihDp4LkyBep711SUPBgLtuY1DMw4VeGonKTxwZkixlGb
+         Aje69mADpiXprrZMz8q9r4te+31gbSxIPbkmfLQY5iYI7uZHVmd2RHxqAZgHDkBqJnWE
+         tLCQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162; x=1796546962; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        b=Lyd/CpwhziaZqroXW4mHNbNKcri2pR3UEOLTUdH/hTeWW9m90ATVAiYVX+K2s7ziTb
+         Dik+Y/M4yWBhHXZquvGyN9S8iuukn6SR8au+PSspd09Neqvys4Y5ixgpDSIrfGibwFpv
+         xWCTToPGKjFJBVq1fg9A4O37Bz338U1txqqBjaXT/auzra2VcbeEV5EH3dYlAENCQRpu
+         O2d3l9gwj864TOZUiJTnD6rUdTLjQbfr/mkOqrxpPJgKWgKELiwCr04pic9r+b19HXbT
+         vP/DKwcRm1q+4a/bjIUhOMy9ZD+lCllu+pXRGrEAzMS94EJsIWwWsT7OWKS/6s570FTy
+         wKug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795942162; x=1796546962;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
+        b=tYCgXwUBpxFO7w+VipryNVGvw32WMtndUbCc/xyp3KSRaM6OS1psimEZkbWBzJFm3s
+         oMf42btv2lYfeW6/JmPePGSV4smklUF/dlbkzxq2eM2cCO5CYKPH7h+PVgPN15JCyLio
+         juIk8OTa5kZb8pjkVGAVu/gRLwfyBkbXxhLbUkbctv00SgSZCMKyorB0AK3s/mlqmklu
+         Eweywj4pUhFEl3wacSvzS6Z+XbAvP2mWvmUriU1p3Zh86CeK1iy37PPZUcTghHN6R7Wp
+         FvtERw27AIcrK6Ezzum2gPPg9lbDJPR/hx8KZ8IvyS8aH9Nstc7h2GUJfBuK2cPx48M6
+         3Oww==
+X-Forwarded-Encrypted: i=1; AL+hErE0EHmrtDXSc8v6mLX1yP2IdWOx7wioBQEiW5HEblp80VJR7m/qwJcV9sBwjNn6D5/gveVaFhhBtqlYxZQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3tf1KEsZC3VU6y2tV7pRjahZWvhIG5Ku4mwC92mH+JmDusW9T
+	INygcgj/u+bjyW5zZEhyLfZxXuHAueArTZy9dYLyMQy2Fxnu8TcZcQmCJ+abi1f1vqV5ulAxe2g
+	97rwnLZHEK3xvoy9UE1lN+hcKkh3IPA6tNp7Nl3QctA==
+X-Gm-Gg: AZFdTZfQOwyvJSoDHZtVtibZnuZPox66p4gNUWeYC577ItBvNOxeNJM6hmOqnSXQJfx
+	kIsNbUzrVROxSExtAMnhknWixQfw3dYWC1iKXdsR+fc76uFOylMrsXOE+mYOuAnIpzSOYCmd4pV
+	gji7NW5j4pFc4ripWGcWsfIIc9rx0E2AxjVr3i8TF4K9I0kEp6r327/BWZ2dVRRVG+l4p/2aW7A
+	S+K7PzJXj+QgBvM7quLy/QB1fEdrWV+obvTmYYtZPsP6YeXNhYBCHAAKUfQRmq/HbI6dJteGmRW
+	wXmpmbzvjriCdcS6FmBFcTQ/g9nTptQXeNpuhz8s14z9wf6OuwkzyOdfg/iYi7bIKBh3B6AMI3q
+	+v7dBKbRX/K+4VRkw4TzpmWrpjHWbb8mOYQYL9IohXNldTESTVy0ryYEVNR7VNEyehqCVX/TzZ2
+	0xPCZyOkOnedVbX4GiHDE=
+X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
+ af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
+ 00:49:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,206 +105,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/util: don't let get_cmdline() stall on file-backed
- arguments
-To: Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Chris Mason <mason@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>, audit@vger.kernel.org
-References: <cover.1795891579.git.chris@chrisdown.name>
- <3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <3b7ddf9df487575f1fafa7c35d8653ba0181329e.1795891579.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
+ <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net> <20261026-illegal-gifted-rooster-047a1a@quoll>
+In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 09:49:10 +0100
+X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
+Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
+Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
+	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/29/26 06:51, Chris Down wrote:
-> get_cmdline() reads a task's arguments with access_process_vm(), and
-> in the setproctitle() case reads on into its environment. Since
-> commit 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from
-> file-backed areas"), /proc/pid/cmdline and /proc/pid/environ pass
-> FOLL_ANON so that they only read anonymous memory, but get_cmdline()
-> was left alone and still faults in whatever is mapped there.
-> 
-> The task decides what is mapped at arg_start. It can mmap() a file
-> over its arguments, or move arg_start with prctl(PR_SET_MM_MAP), which
-> needs no capability. If that file is on a FUSE filesystem whose server
-> the user runs, the read blocks for as long as the server holds back
-> the reply.
-> 
-> That matters when the reader is somebody else. Yama reads the target's
-> command line when it reports a denied ptrace attach, and the msm and
-> etnaviv drivers read the command line of the task whose job hung the
-> GPU from their hang recovery path, msm with gpu->lock held. So the
-> task that hung the GPU can also hold up the recovery.
-> 
-> For example, take a FUSE server that waits three seconds before it
-> answers a read, and an unprivileged task that maps a file from it and
-> points arg_start there. When another of the user's tasks tries to
-> attach to it and Yama denies the attach, ptrace() takes the full three
-> seconds to fail:
-> 
->     PTRACE_ATTACH returned -1 (Operation not permitted) after 3.002s
->     ptrace attach of "FUSEARGS x"[109] was attempted by "/tmp/cmdtest file /tmp/fm/f"[110]
-> 
-> Let's pass FOLL_ANON here too, so that get_cmdline() reads the same
-> memory as /proc/pid/cmdline. A task whose arguments are not in
-> anonymous memory gets an empty command line (audit logs
-> proctitle=(null)), as /proc already shows it. The task decides what
-> its arguments say anyway, so this doesn't let it hide anything from
-> audit. With this applied, the attach above fails straight away.
-> 
-> This doesn't help device mappings with a vm_ops->access handler. GUP
-> already refuses those, and __access_remote_vm() then falls back to
-> ->access whatever the flags. [1] stops that fallback for FOLL_ANON,
-> and with both applied get_cmdline() no longer reaches device memory
-> either.
-> 
-> [1]: https://lore.kernel.org/r/20261122-access_shite-v2-1-808d8d2aa700@kernel.org
-> 
-> Fixes: 7f7ccc2ccc2e ("proc: do not access cmdline nor environ from file-backed areas")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  mm/util.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/mm/util.c b/mm/util.c
-> index 338f259b0035..c250aa088046 100644
-> --- a/mm/util.c
-> +++ b/mm/util.c
-> @@ -1048,7 +1048,8 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
->  	if (len > buflen)
->  		len = buflen;
->  
-> -	res = access_process_vm(task, arg_start, buffer, len, FOLL_FORCE);
-> +	res = access_process_vm(task, arg_start, buffer, len,
-> +				FOLL_FORCE | FOLL_ANON);
->  
->  	/*
->  	 * If the nul at the end of args has been overwritten, then
-> @@ -1064,7 +1065,7 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
->  				len = buflen - res;
->  			res += access_process_vm(task, env_start,
->  						 buffer+res, len,
-> -						 FOLL_FORCE);
-> +						 FOLL_FORCE | FOLL_ANON);
->  			res = strnlen(buffer, res);
->  		}
->  	}
+On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+>
+> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
+> > Allow specifying a second sub-mailbox that could be used by the firmwar=
+e
+> > in addition to the first one, which is taken by remoteproc.
+> >
+> > This is required by firmware that doesn't use rpmsg for their
+> > communication with the Linux kernel.
+> >
+> > Assisted-by: LLM
+>
+> Drop
+>
+> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+>
+> DCO mismatch.
+>
+> >
+> > ---
+> >
+> > v3:
+> > - Initial version
+> > ---
+> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
+++++----
+> >  1 file changed, 6 insertions(+), 4 deletions(-)
+> >
+> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
+oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > index 278b88b7f906..d6319c8e96f8 100644
+> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > @@ -51,10 +51,12 @@ properties:
+> >
+> >    mboxes:
+> >      description: |
+> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
+> > -      communication with the remote processor. This property should ma=
+tch
+> > -      with the sub-mailbox node used in the firmware image.
+> > -    maxItems: 1
+> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
+> > +      communication with the remote processor. The first is the one th=
+e
+> > +      remoteproc core uses and should match the sub-mailbox node used =
+in the
+> > +      firmware image. The second is optional.
+>
+> Instead list the items with description and minItems: 1. Don't repeat
+> constraints in free form text.
 
-I was about to send out the following in a bigger batch I was preparing:
+All feedback taken in v4, thanks.
 
-commit 43092c5d9f6e0f10eb8ad761436dcbc14b043743
-Author: Chris Mason <mason@kernel.org>
-Date:   Wed Nov 18 22:16:20 2026 +0100
+Tomeu
 
-    mm: read only anonymous memory in get_cmdline()
-
-    get_cmdline() returns internally what /proc/<pid>/cmdline would expose
-    to user space. Both implementations are separate (which should probably
-    be cleaned up at some point). Commit 7f7ccc2ccc2e ("proc: do not access
-    cmdline nor environ from file-backed areas") restricted only the procfs
-    implementation to anonymous memory, and missed get_cmdline().
-
-    Consequently, other subsystems that read the command line of another
-    task through get_cmdline(), such as Yama, can get stuck in an
-    uninterruptible sleep if the command line is backed by a file, for
-    example on FUSE.
-
-    Let's fix it by passing FOLL_ANON in get_cmdline() as well.
-
-    This can change the command line reported by various subsystems,
-    primarily in audit records or logs. /proc/<pid>/cmdline has behaved
-    like this since v4.17, and the task controls its command line anyway, so
-    it's not really bad if this interface fails in more (uncommon) scenarios.
-
-    This has medium urgency, as unprivileged users can trigger it using FUSE.
-
-    Fixes: a90902531a06 ("mm: Create utility function for accessing a tasks commandline value")
-    Cc: stable@vger.kernel.org
-    Signed-off-by: Chris Mason <mason@kernel.org>
-    [ david: simplify description, drop comment ]
-    Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-
-diff --git a/mm/util.c b/mm/util.c
-index 338f259b00351..c250aa088046d 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1048,7 +1048,8 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-        if (len > buflen)
-                len = buflen;
-
--       res = access_process_vm(task, arg_start, buffer, len, FOLL_FORCE);
-+       res = access_process_vm(task, arg_start, buffer, len,
-+                               FOLL_FORCE | FOLL_ANON);
-
-        /*
-         * If the nul at the end of args has been overwritten, then
-@@ -1064,7 +1065,7 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-                                len = buflen - res;
-                        res += access_process_vm(task, env_start,
-                                                 buffer+res, len,
--                                                FOLL_FORCE);
-+                                                FOLL_FORCE | FOLL_ANON);
-                        res = strnlen(buffer, res);
-                }
-        }
-
-
-Guess which commit description I prefer ;)
-
--- 
-Cheers,
-
-David
+> > +    minItems: 1
+>
+> Best regards,
+> Krzysztof
+>
