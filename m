@@ -1,61 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972380;
-	b=brDSax+JtCvXZwvQWs2AbBZK/4A7iV+fqcC+16l3zPic5+9vYajNTIUFjIrAlPLxi6VK
-	 FqPZjp1ndamRmWYDITLMpcOsRw/ifY+AoRemk0WaZxeFTPvs2fLpq5JSkckXgFn6iHrvH
-	 neGoKNYqmRhe15YAE2swjL+vWE3Vt/zqHBJ1tsKANT+NM71Z6mp7dsbU12qeQG1higk3z
-	 cMLfE+WKvfKApdBPbJILZqA6/zeFuVJWipHL6EE+bC8X4V/guzI02aiSw1v7/VhVpdRBS
-	 DejZzHMlSZPIZw6w7nK/EhW6r3d4Zlifpv9l/3prk1RVvyQgw3r8I5SsKhTpKTDmvOQ==
+	t=1795972440;
+	b=oj32Nmdo5E8GUS9D+NgnXgvyYDAlmi+/CkYfAiPEf/0j80rfGb4A7je2V53DAdsopwht
+	 o1auNamHNL0rpjg0YqgOOiNGvWMaroM/bme93RVUJ7YQZscjRZ43nEfBsXhjKARkGDEH0
+	 uCPnWXMGA3qPfs9Z5EkFC5qAwhvtVaYcg08iOKqgJUoBvCRJGL07MxGbUDI1qFUkCTao1
+	 d2tgpB4eYQVJ+VR5HNV8aEas8apn5UjR3jSLtkXc9Ryynv8cELUNdth3kZglXULfmy6Z9
+	 cOBfnmvhrdwuBlu7/5wXi7yTM7eUy10v+eQM1d0PM/SNoAaXjRpW4i3EJlmy7Z844Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972380;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=GuPGXfTX3Ju+pBwD8YWKXfH5MHBYnePqcs0cVcgEW5M=;
-	b=T+Kvj4nMyY2m/UJLnsphcUUBMgCv+SdQP5J7wItG40ATVXlgKNY8BfewOVrAC7YsuU++
-	 RBk+sz5XB9cKV/swTiCU0zoaWXkmwqmwbalokqQY1mQhP8UEGiLxYoZvGnZrPOw+LwGtU
-	 vrmZe+Ln1Os0p5PnTt6hu4AyBoaft/O55s7Qctdc7Em8TWHXMokT6uqborYaGowNYZX+m
-	 6xzRTwWeEAwos/ZrnbdBwLEIdtdTZ7EQKBhfUIYwcYcxeTVxX0sEvhwmlBSa004myIDtB
-	 wN8KDJ9hYmTpATPa00ScRrFmaRP/+T/f9Pdif9IQaNqzEFWSb7OpScCkOsh9VtKW/KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972440;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=C2jNpdxtwHtlPtiGPVaZooJ8YiMjFJQammJtl91P+uI=;
+	b=NUyS4MUA5Z69HU4E/Om4mRnDeposEimbQxqXZmKI8FaSHWXD1Y7hv1KWwmINI4YARNt1
+	 doE3n1iyOJ0BWtAjcTPOgDVsSDIoOl3v+MLYoubSJUX8YNjERO1LYXXtzkmUAMU7up6h3
+	 UesXDJxThPzmhxWOHvNIhfZZkqvg4iZPKX5OrogzfG8ikl4mNk4RS/G8nVpgS/msZWgfD
+	 h9lG3vpedL34+cWsvX2aUGqiUW1ksPhW8ei5+mo+fmyED0yIg+OW8fUud33OG7nFVHMwA
+	 CPOD/yotfQbt/H28nPVQ49f+zMwkaV+pzzV8JiVkfyodhIaRV48U2yOIgdUgIHuPS3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=d+okpkvl;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B6H/Peag";
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E9F606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E9F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E7C606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:13:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E7C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=d+okpkvl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=GuPGXfTX3Ju+pBwD8YWKXfH5MHBYnePqcs0cVcgEW5M=; b=d+okpkvlnQ/nbib0Z7vOSFvjPO
-	fDiLIwt9XpM+/MowW8QXGKMk3my23Q+dHklKRi7Dun803u2xtxB+IbHWtmN0paOYN78HTioa+9Rfy
-	YlCh8hJpM/PLQUWG4acw/vvTCJlJNL8CjUA8sfmA5tFf8HbYwCrh4LeaJW00o4hGxvYjCXtIaA3kM
-	KOpz4V0thOA25yZoYfU7VcVLSLKCDv6BAFYThJiqy6B5vkmvk6IYKXJ5tfxFX55ca5oFfylacOi3/
-	1U5zqg7LnFP1qE1HCwG7Hgu2sbTmmTBpJw2V+neMIxDLVu16Shr+FzXdR/0O/fB9MSdwWELuoJodC
-	FRXOT5KQ==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, aiyengar1990@gmail.com
-Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] phy: rockchip: samsung-hdptx: Power down the lanes on
- phy_power_off()
-Date: Sun, 29 Nov 2026 18:12:52 +0100
-Message-ID: <53_xeZk5SIWsPxtDV7trpA@sntech.de>
-In-Reply-To: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
-References: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B6H/Peag
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386cf1041cdso8050368eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:13:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795972439; x=1796577239; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C2jNpdxtwHtlPtiGPVaZooJ8YiMjFJQammJtl91P+uI=;
+        b=B6H/PeagU1Dvq0O06JpRRdHBiWgECj9z3upUzcxA1H6rax8nB6JY2vZs2pjrLOdcMa
+         56WEhHNvJnyD3DlFkSvSDdzA9j0am1mvX08WWTXsSMkBC13kgJce3/poTxHEE/yDTYxd
+         L+TNBOlq3POygMRARt2Lrd/IExbVcfH593+qYQ0K2czSyuSlxXINAF0XmVByEZQ3RFOf
+         2Z1BIKItVd4U2h/lSmfUSNTjqcIpxga49oAwlGVyb/MhZPKKsgq/7Y2EjCBene9bCyLt
+         irUdeNPUF44fR1K7fWf7BNCUVFW3FkMk9ZOled5mFrIRMsbnTvE3brgOuAdr7R9SZTP3
+         0z/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795972439; x=1796577239;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C2jNpdxtwHtlPtiGPVaZooJ8YiMjFJQammJtl91P+uI=;
+        b=Hz8HNGAYsLdfMAewMk2+W6EWXYcJ1zTtlwraw/OLQ8WbcFHGfWxBH7yeLJkhM84iRf
+         llvaCEhngS6B+xjP3346mkaJS7ewfCfLSfqHkjkOof5syeLCOlh94SSeR5IENjU07nOA
+         EGDtiK179LEkdRA6wlNMz6atL6PEPyGBgle4i6Imkp/GlmqQgU+QDcqj/GAyaWgaqIdf
+         BYnKTXu8Gr8KKS2oicA8+LXSFsfOaI25JuM7qwkMNKvsxwe1xOlWf3uNo0KLakywnsE9
+         +kudW2qo4k5dOJ0HcdaUv1I38Jvv0cJGac+4/ekz/Q61v0msqm6ZXxxl+P1DuibdIXxP
+         nrMA==
+X-Forwarded-Encrypted: i=1; AL+hErEgCeCgieZ7d9o7W+J9PXrv8A+r9kRqhHNnpwd+jdIoMTsWXuTiL2U3Vkg21vrZTMD2ZYNxDwcZp6GWZKk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UjE0hp+2bdt8Fc9esLhLWWyH5Ibcf3t45BH7saMunW9+aHcbq
+	Vdcl+V/DnoSPK1dlR5vdxunSJfvwsguoPrCHfqFQtEDTdf53ua4o+WDf
+X-Gm-Gg: AZFdTZeBL/zldXn8bHxQODCX8tPpzaTN/DnuGd7BtkfuNMZPi6LNZP3CDhl5uzY6As8
+	9v8HKqjWGgacqbchJDGjpRfH9NvaIUHefrSEW0vc/zLeKU+kokg+U2H3vDteFuwaVDt32rlQUsj
+	ThhIjFjDzXrTZqWeojBp0EKGnD3efRDkEB6eOOpgYhsDqgZLt08gTIudgSPyYZP/ftKbMf9fhus
+	GXJU86qCve/lBpVfjw4C+Vw3Ci6QO18eBX9KS4s8j/VliM20yjfEn+3cWgfcZGNO+ZskHZKFSMf
+	DtklyAs8IGuuzSM3ZlT1EFQkBIuDSubaTQyKZHVpIlTB3F5MvUfqK6W3WActnKkP1xwMKABzDb+
+	swO+dPpnR+HoxBpMqa9gO4si12wvIfeiYXiZMj3SpTWFta4CWxjQrnYPPreR5daCA56SIZwiCnY
+	+foFjsql/U5qtyWOXIjFq/9ywh+OzQZWm2Ud6LurHVWP4sbuwjDYAxC/r3rRHBk69omt4ZF1ZcM
+	PBTaXqfK/1EjIBwZud/qCmUyZGW4YDgQEHr6JlVynSvmAMZXfAGWrS5ROMEmYRd3HZ9jzEmHSCE
+	ADCWJpDmWXDHBR9e6OYoNcZ/j44BnSpZgjdfGjBylLESp3PvIbifajsgLR5F84x48VJp
+X-Received: by 2002:a05:693c:37c8:b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-386a0d136aemr34978135eec.34.1795972438820;
+        Sun, 29 Nov 2026 09:13:58 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm103414908eec.24.2026.11.29.09.13.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:13:58 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: ndfc: clean up the NAND chip if registration fails
+Date: Mon, 30 Nov 2026 00:13:53 +0700
+Message-Id: <20261129171353.476707-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,47 +96,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Am Dienstag, 10. November 2026, 08:16:41 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Arun Iyengar via B4 Relay:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
->=20
-> Since the PHY became a clock provider, rk_hdptx_phy_power_off() does
-> nothing but drop the shared usage count, and the PHY is only really
-> disabled when that count reaches zero.  The count is also held by every
-> clock consumer of the PHY PLL, so with a clock reference outstanding
-> the lanes keep driving the link after the HDMI controller has asked for
-> the PHY to be powered off.
->=20
-> On RK3588 a clock reference is almost always outstanding: the VOP lists
-> the PHY clock among its clocks so it can source its DCLK from it, and
-> the Rockchip power domain driver puts every clock of a device under
-> pm_clk, which prepares the PHY clock (i.e. bumps the usage count)
-> whenever the VOP is runtime active.  As soon as any other video port is
-> in use, e.g. a DP output, switching the HDMI CRTC off therefore leaves
-> the HDMI lanes enabled and the TMDS clock on the cable, so the sink
-> never sees the link go away.  The lanes stay on until the whole VOP
-> goes to runtime suspend.
->=20
-> The lanes belong to the PHY consumer alone, whereas the PLL is shared
-> with the clock consumers.  Hence disable the lane output and hold the
-> lanes in reset in rk_hdptx_phy_power_off() regardless of the usage
-> count, and keep leaving the PLL to the count.  This is the state the
-> PHY is in between PLL and lane bring-up anyway, and the next
-> rk_hdptx_phy_power_on() restores the lanes through the regular
-> rk_hdptx_post_enable_lane() path, so no additional PLL re-init is
-> needed.  The vendor driver does the same: its power_off callback only
-> clears the lane enable bits, leaving the PLL to the clock refcount.
->=20
-> The DP mode is left untouched: its PLL is not exposed as a clock and
-> the lanes are torn down by rk_hdptx_dp_reset() from the usage count.
->=20
-> Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider=
- support")
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+If mtd_device_register() fails in ndfc_chip_init(), the probe fails and
+ndfc_remove() never runs, so nothing calls nand_cleanup() for the chip
+that nand_scan() set up.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Call nand_cleanup() when mtd_device_register() fails.
 
+Fixes: a808ad3b0d28 ("[MTD] [NAND] ndfc driver")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/mtd/nand/raw/ndfc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/mtd/nand/raw/ndfc.c b/drivers/mtd/nand/raw/ndfc.c
+index d7b119028a71..9f9d124eb0e5 100644
+--- a/drivers/mtd/nand/raw/ndfc.c
++++ b/drivers/mtd/nand/raw/ndfc.c
+@@ -174,6 +174,8 @@ static int ndfc_chip_init(struct ndfc_controller *ndfc,
+ 		goto err;
+ 
+ 	ret = mtd_device_register(mtd, NULL, 0);
++	if (ret)
++		nand_cleanup(chip);
+ 
+ err:
+ 	of_node_put(flash_np);
+-- 
+2.25.1
 
