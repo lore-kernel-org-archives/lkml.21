@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994603;
-	b=bpPdZxKO+kP4N0FOklMJ5mGFg0mdOg930zIicjPeuEEeK/72RZLG9Ys5O812fGDAZGVW
-	 yo+JQ7lHaU1qW8V7Yd+7+iVuRPenMM842eWhCBofSKlwVFc7xELIQUd3mnVgwOuA376HX
-	 m5YwQd0gvqi8oJUO/OEs0tYrBtA3m/tH3Vfd0WNYT1tYEbtHJZ/+vLQ65jQumQ3XL4L6d
-	 fp7T1xfuhMzam6bYIaw0hXokHXHooPOFwcVuvtIe1jMOVNXLTm4l903cvwK9b1HpSy+aL
-	 XmVSH9s0wO93Jg8E2qfSfNoucp9wUXTpcUBYhUiZj/GeMJ7j9RWuIRu94QMjLeFuBQw==
+	t=1795994699;
+	b=RfFQW/FSQGLxqXbTXwIcbkrVCnalvmuSATT+h+ZCUaPtIs7tvVOG0K/d150OFaUpz/q3
+	 2Mj4AHkQUlUnxTAHVV5R5GDK++M2RhKgfXJYHxD9NkQsIfAMhmx9EPl8rXEpiQZdKB3w1
+	 yYgd312Mubp18SnT68lCpYWdBbPZW+o6KVdpY6wW9WVeivHHsogD2KmnrqTml/lG+MPvX
+	 coRo8lcYAQTrTqhr1Psp/LJsiSNPMNPn4alBerOaYvYKkkUyca80qFDprCDlU0hP12L5W
+	 kzUuXcM4jBCQ/44k8ZVZ+EYsQNB52pT2cDFAmYS7XWTcof545iL5B44LWjctaW9Qfog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994603;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=J9Rmwxhkk6rL/3Lh/RkutHdOyWa8ipkuO/LfxtnJh24=;
-	b=QzfB0lrYANNxB/ZkPkeFAmw/fQoNSO2CBCPTkHtZCXcI2F1p8J4jKlJZ7FVQuOgnLR1x
-	 8uuAqZ7mYKLfrN4PwiD+azdryCbOUuvQhGSE7x5GSPt7oDAJ2/muK2I1nqLNVISYXOHZ5
-	 MqOKFhX69838BNH/VR1pMcu09+/5XpZcyBU33mWSqHIym9+rO1Bw6BfpoqlF7XXdbMch9
-	 yC1Fuq3WIZKCUhTFUNbvO5tqj4FLnPAa+vBaK2y2fIp/7htsXlDjHyRIr37hUiE443JQv
-	 rnfdtPkJEo0y64WPsCc3xwJcMPwxhpeKlJxF9L7xjqbCbn8JAcGc4Nt3u5IyZdwiHGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994699;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+XDNIVkymzTaC6psS1At8EihwqrEro+ArJRdMW6t42Y=;
+	b=HyXaDGIGwbLgkl6S7tW5ZfzQIC+djzelvy9QDHyftXcAZqkGpeavg2YbLQRB9Zf9MHaz
+	 sAbYh9UytHdU9gXLpsgKHUpZ8t4pwJZ5X9j28l9Op5FvZFTf+Ervulk0yHL2cUwAHtQo4
+	 tQw8bGzrcZz2pOgoQ0Km1+9XeMx803vS2QPeeL2ul9DJqudqNV3/i4yZw6CJ4y1nwyWVv
+	 d5m4PgqVchzRfpj+MIUg/Fr0EWb3uL2+7AQiK3EbEhfVo5C0PfznOrivG7e+mXcXdI85K
+	 wr/Ih7LybjgGnieEbR2+bVJuN1Sbr3Xgebc4PFEJuU85PzikQ6uj+AwJUKa8ZixKA1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz5zgHmw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MnVdsmBR;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF94A606A327;
-	Sun, 29 Nov 2026 23:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91328606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91328606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tz5zgHmw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08C031F0089B;
-	Sun, 29 Nov 2026 23:23:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795994603;
-	bh=J9Rmwxhkk6rL/3Lh/RkutHdOyWa8ipkuO/LfxtnJh24=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tz5zgHmwTljgp4W7ziy1Za4WVKAge99+qtLxiWNUCIG3jr5UrbnLWBRefHwz0+FfJ
-	 OP5gvGEjvEobQF0maaEOSNQZ/kHptf+znv5W8+wcnDNNjQNQ0bHt17cQF1z5T8uskR
-	 a7S0qCj3OeH4LE4HujOU3wenGi3E2WvLPXK0Qtr0WANlKGUjy/7SX+ob2Ky/oCXu/N
-	 wg5Un/gGtEW9f2uYd8FpRNN5nTjykGjdmShpCwd9UvEkAW4WKiSdi57vbHBji0OgcE
-	 paUNIxDaLHPhnlebbWyzSzVQ6klYyyQkeIHiWy/NQdDpZ0PcClEPgpvC8SlcKVSsz1
-	 2xXUULh+NM3Yg==
-Date: Sun, 29 Nov 2026 15:23:20 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
-Message-ID: <20261129232320.GC2118@sol>
-References: <20261128215621.2253928-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MnVdsmBR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795994698; x=1827530698;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=frHXeP3ieGjsJCQS8/csctM2oAAItYaVki4+pHhRu6w=;
+  b=MnVdsmBRsPDaKLDeKousDo7MnfhYjWrahYhhHynvxlyskqIkUpvZwgfO
+   wFUasjJ+JUgV7oHqD/HpcERopAMxGFWwBvAeHbnVNwEFRow7VsbCqL058
+   hB0ElgeaK7LZeYjDRzJw1kWaNvxWW6/7EO/c5v+GfV66g9AV7hsdkxJU8
+   2l8B5scTEZSuYgrQoROD2Ebzj0EJHVheQQzpJazZyFnr6kJxkzaxOBFGP
+   hNlNuJs7Yon4orEoDdeyxoR04I0/aDmXBsQXlv1C2/KRmeXiIjqdwIcl6
+   gk0eZRVp56yTx//4b15FArmdx8UF0ywn65PIrUPGTjcaxOWYvgxu2RiGX
+   A==;
+X-CSE-ConnectionGUID: 97a9PsyQR1O3quDJeskhgg==
+X-CSE-MsgGUID: WI7baZxUSa+qy6wsOOHhgQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4880679"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4880679"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 15:24:57 -0800
+X-CSE-ConnectionGUID: OnUlsOpBTKGMmkUDmZszlw==
+X-CSE-MsgGUID: +H2dUA9+TYaVX9S/mserGg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="13105911"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 29 Nov 2026 15:24:54 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXoGJ-00000001ZgL-0rD5;
+	Sun, 29 Nov 2026 23:24:51 +0000
+Date: Mon, 30 Nov 2026 07:24:19 +0800
+From: kernel test robot <lkp@intel.com>
+To: Qais Yousef <qyousef@layalina.io>, Ingo Molnar <mingo@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Christian Loehle <christian.loehle@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Qais Yousef <qyousef@layalina.io>, Wei Wang <wvw@google.com>
+Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
+ imbalanced uclamp_rq
+Message-ID: <20261130072230.6mbHPGsN-lkp@intel.com>
+References: <20261129184052.15594-4-qyousef@layalina.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,42 +91,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
+In-Reply-To: <20261129184052.15594-4-qyousef@layalina.io>
 
-On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
-> (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
-> key_type_trusted. In addition, extend TPMKey support to derive a
-> transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
-> hierarchy handles (such as TPM2_RH_OWNER).
-> 
-> This allows provisioning an asymmetric key whose private portion stays
-> sealed to the TPM rather than sitting in plaintext on disk or in kernel
-> memory, while letting privileged setup load the blob into a keyring and
-> grant signing or decryption access via KEYCTL_PKEY_* without exposing
-> /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
-> UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
-> can have its X.509 certificate enrolled into MokList while its private
-> key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
-> network daemons such as iwd can similarly authenticate with TPM-bound
-> client keys.
+Hi Qais,
 
-Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
-unprivileged attack surface.  Unprivileged processes will be able to do
-add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
-operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
+kernel test robot noticed the following build warnings:
 
-At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
-just like CONFIG_ASYMMETRIC_KEY_PKEY.
+[auto build test WARNING on tip/sched/core]
+[also build test WARNING on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
+[cannot apply to tip/auto-latest]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-But the motivation (over using the existing /dev/tpm*) seems suspect.
-Is anyone actually planning to use this, and if so, why?  And why does
-the entire flow including add_key() need to be usable by an unprivileged
-user, and even support things like public key operations that do not
-need the TPM at all?
+url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
+base:   tip/sched/core
+patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
+patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+config: nios2-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130072230.6mbHPGsN-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130072230.6mbHPGsN-lkp@intel.com/reproduce)
 
-- Eric
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130072230.6mbHPGsN-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> kernel/sched/fair.c:7948:6: warning: no previous prototype for 'task_is_throttled' [-Wmissing-prototypes]
+    7948 | bool task_is_throttled(struct task_struct *p) { return false; }
+         |      ^~~~~~~~~~~~~~~~~
+
+
+vim +/task_is_throttled +7948 kernel/sched/fair.c
+
+  7942	
+  7943	static bool account_cfs_rq_runtime(struct cfs_rq *cfs_rq, u64 delta_exec) { return false; }
+  7944	static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
+  7945	static inline void sync_throttle(struct task_group *tg, int cpu) {}
+  7946	static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
+  7947	static void task_throttle_setup_work(struct task_struct *p) {}
+> 7948	bool task_is_throttled(struct task_struct *p) { return false; }
+  7949	static void dequeue_throttled_task(struct task_struct *p, int flags) {}
+  7950	static bool enqueue_throttled_task(struct task_struct *p) { return false; }
+  7951	static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
+  7952	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
