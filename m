@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795976488;
-	b=E1rGLacKWyLHwn3PBR+HHeHGa4IR0qKV0WOgh1Lpm8LIlZEMNUD4xcFmI/QZ9drLAa3p
-	 nAWHSpxVamDFkc/YcuLVEsnCrgHgMwzXhW0AFW/uqIzWwanaUcduLak2uRpeOc/KZ3jZl
-	 00aOUuxJ3EBHiz+jyeioKI1bcf4N8cFyRFdLkanLcap88WPNaPHDpymYXoOBtoYwzu6VL
-	 KO06XdLEy19ZzQQgdJ9ic08K+dfT9YDf9Kfu9qp7yXSJ5jK82e6OWZHkjJ4Xbj17F05Zw
-	 4CCGrXxjfQ9p0MUsz/Rd2tQKq3JGkUFLm4OX5VRAuOXy+lRJsFN4h9pdVRiCUISOMNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976488;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=;
-	b=cPZ8YAH/u+mjTy0V/HnK7OYOjajqJaGBvCBoodZaT681MrIBSILBJnfcnyXoPXUM8cB8
-	 WATnIKKJhWhwDehSdYuNsILuGoT44XhjdGjzy1rVmLgwo/xZICy+iJYqPAKHh3jPIO4ob
-	 tI1eA/OfNHaShOs2yj2joANnNUHRt/aF1w2bIn4RYj6LGCFgzF/WggSummsbO23Vi3Mn2
-	 Xi8ZkVa4Hg7oaP5loD0L/LFbBF2RVXa6apZu2gNvgzGmWSbWDZGlk2RS3ul/fRnJqwEOt
-	 D8At1VViWL/7vo5Rw7b7uvZ1Gk28KVTJVdzlttaVe//dubDcxcFwLXmuzXHCAy8MQLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Zohj1vEw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
-Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795976525;
+	b=RLbYZQ6V34oxvAxGZ1/+CtyDrC+LlQWKgQ6jbMbP4ZGxFt2dppG74Lx9i9FKnzx8h7xE
+	 o4bqxzMP5c4pg2LBvdhzaA5bd3KoRMARdwOGT+VsPuduXsKUwap41WQTniSywyNy7LauP
+	 abNNbm4/ZBalkD/QbqAMOec+8cHcAglHVeYCDegPHiDkd9a4ZreseuDFdMLnzFToXFpi2
+	 ONmomhhWygbE1n0xLZzdAIzpq5Y3BKBtzA7nxzIyrte7oXV4rTKIN+R4mja1e+LP/5dU4
+	 sAPnvnKAVRvPNLWk611ME0SlLs9Ce2xhqa/SDZBbA78wPARoeYGkfZm+t8Zh5rdSVNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976525;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kbEjYixzTXEub2Id/OKzRek/8TgM6wMfGduGuOyX7fc=;
+	b=U+lydGVElaQ9fffJp0ZFDL/KGQ2ZDzrJOF+oIYSM2kb4M6AIoVYJKViQTpBFZGm0a2T1
+	 rp9MA2SgkQJDHZSLYqP8V9f57adoOJ8v/3y7GnFrAwRnGheUYzou7+xghNXwW/MbJTDcl
+	 n1mM8wmJwA29LaeEOcgmlo4eQJHZqduGKxRoIumgBNRCMe/d39EPU5L4VN7bwOF9HSqsP
+	 PNHhA9fb6HyXdmRCBpzYdhlGZyVP/aasEBJDUSQnZAnxGY3y/cwbIGCaDcLTHwdugQQah
+	 yezBSJB7mHeD/oTcleR46utRskY9nK+5aL6SV+HUt7cHPgbJrVP95oUaQ6vMHJh4IFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=P3mJDqp+;
+	arc=none smtp.remote-ip=44.245.243.92
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333F8606A31C;
-	Sun, 29 Nov 2026 18:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 333F8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE2D606A31C;
+	Sun, 29 Nov 2026 18:22:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE2D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Zohj1vEw
-ARC-Seal: i=1; a=rsa-sha256; t=1795976440; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=FzTdP6i8S6LpW5J0GBHPz0EbN4BeP0yP5bsv+gW/hXklwOtslcMvBOVCZZ53jvN6M7/GPbcw/Lnj3wflqw527qozCXiV38JIlIF0OhrQ3YlqQAHcyp2l3/ufwWqKXNsPVffwvJHK7yPVxnA7tclIAdV40bpPtfnkVltZE8JxDbw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1795976440; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=; 
-	b=lEKnYPoX0rqyBfoWSy4NAUbrR3lo5KXHNU6PXTnIGgGhTIcajyjO5vFvDEWnHSydRUGAbyGzsrlM7bChoKJoxwYX55HR6E1baGzBKmVKmUcWigB/ml1qsMic3FIX6IMf4l8iXJokFOpxJVYOxiIy0cszYxunmVp3UvUBfJ2JDXY=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=Zohj1vEwkjuTi519MB91VJwKiDvuGcT6WIifSQZF0+foJkfGUvlZ2DBTWGYcDltFLCzcdHLtSOOANKGCdFCDsi7gCiHwhu03CHGXENIiOH9ASHAguA5Bqr5k2plqVCIOavE9oVa6fYcohIQqfwX331R9q3pkRgdPuwIOeqWOUyY=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=CHosJ+ehSyuIlKS5CkFkkkpdhIA53nv3qpjreEaDKUY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1795976437952383.2108449917009;
-	Sun, 29 Nov 2026 19:20:37 +0100 (CET)
-Date: Sun, 29 Nov 2026 20:20:36 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: Enrique Hernández Bello <ehbello@gmail.com>, shawn.lin@rock-chips.com, lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org, devicetree@vger.kernel.org, linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
-Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive delay configurable
-Message-ID: <20261129-rockchip-pcie-ltssm-order-1@iav.lv>
-In-Reply-To: <179596114526.2288.5995800864070065544.b4-reply@b4>
-References: <20261104215848.2087944-1-ehbello@gmail.com> <20261104215848.2087944-3-ehbello@gmail.com> <179596114526.2288.5995800864070065544.b4-reply@b4>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=P3mJDqp+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1795976521; x=1827512521;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=kbEjYixzTXEub2Id/OKzRek/8TgM6wMfGduGuOyX7fc=;
+  b=P3mJDqp+d+ChX/NWBleHAd/zc46WugeZ1LRRTVtjUAs0giMV3b6sLmGJ
+   MJDeDd0PllXd5W8pRzkH7PDMhvcuonHtJK6fSBqbPCoJgwnySzqm7jhzA
+   GafzZi3XvY/abWGQKao/90TdunRSwlLrfHWUILaC7++XBq2wC/q8AHCEm
+   x73vHl6GqGxoh4arZ34F4zH23wDZ0skUrWEjteDn26T037NR386qKBFUQ
+   JZZdy+QEVEWF66uLD7AxFUAL7EbTl+trbZK3dxhRTxe7GLahz6OAbcUze
+   c4QiKfTzmh0WLkKoy3KT9kmn5NV1xWG+EXYa6OKyRsv+EcOf9EMWE0pxd
+   A==;
+X-CSE-ConnectionGUID: v7qtM1bxQUu1TzCCpnj8Ug==
+X-CSE-MsgGUID: eUS3GPehRMWZshH/2I9CQA==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="34939675"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:21:58 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:26171]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.6.41:2525] with esmtp (Farcaster)
+ id cb552a80-6dde-4001-9113-7868ab2b96f4; Sun, 29 Nov 2026 18:21:58 +0000 (UTC)
+X-Farcaster-Flow-ID: cb552a80-6dde-4001-9113-7868ab2b96f4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:21:58 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:21:54 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v2 00/23] nitro_enclaves: Fix enclave release, command retries and the CPU pool
+Date: Sun, 29 Nov 2026 18:21:29 +0000
+Message-ID: <cover.1794820000.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,24 +92,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
-> Basically, I just moved the LTSSM start after PERST# deassert and increased the
-> status check to 1s as per the spec.
+While working with AI on the nitro_enclaves driver, it stumbled over a few
+issues in the code. None of them are out of the ordinary, but they all fix
+legit corner cases that are better to have fixed upstream.
 
-The diff does not move the start of training: rockchip_pcie_init_port()
-already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
-PCIE_CLIENT_CONFIG write before the core resets are released. The moved
-write only sets the bit again, so the 1 s timeout is the only change.
-To start training after PERST#, init_port() would have to clear the bit
-for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
+While at it, I also realized that the MAINTAINERS file is outdated.
+Alexandru Ciobotaru no longer works on Nitro Enclaves. I'm taking over
+the maintainer role instead.
 
-Enrique, a test on the ROCK Pi 4C that needs no register change:
-move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
-The pulse stays ~100 ms, but training starts only just before PERST#
-is released.
+Alex
 
---
-Igor Velkov <iav@iav.lv>
+Changes in v2:
+
+  - Rebase onto v7.4-rc4+
+  - Move the MAINTAINERS update to the front
+  - New patch "nitro_enclaves: Request write access to enclave memory regions"
+    to require write permission when pinning an enclave's memory
+  - New patch "nitro_enclaves: Online and offline pool CPUs with no pool lock held"
+    so that no driver lock is held across CPU hotplug (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool when driver registration fails"
+    so that a failed module init does not leave the pool CPUs offline (Sashiko)
+  - New patch "nitro_enclaves: Free the CPU pool that ne_exit() does not see"
+    for a module load that fails or an rmmod that races a ne_cpus write
+  - Add the Fixes: tag on the interrupt setup reorder (Sashiko)
+  - Clear a rejected boot-time ne_cpus value (Sashiko)
+  - Refuse a CPU list that does not fit the parameter buffer
+
+v1: https://lore.kernel.org/r/cover.1794300000.git.graf@amazon.com
+
+Alexander Graf (23):
+  MAINTAINERS: Take over the Nitro Enclaves driver
+  nitro_enclaves: Release the reference on a rejected region page
+  nitro_enclaves: Request write access to enclave memory regions
+  nitro_enclaves: Split freeing the slot from freeing the enclave
+  nitro_enclaves: Ignore the reply of a failed slot info command
+  nitro_enclaves: Retry a command the device asks us to retry
+  nitro_enclaves: Stop sending commands to a broken device
+  nitro_enclaves: Set up the device state before requesting its
+    interrupts
+  nitro_enclaves: Online and offline pool CPUs with no pool lock held
+  nitro_enclaves: Wait for file operations before unbinding the PCI
+    device
+  nitro_enclaves: Let the region tracking arrays fall back to vmalloc
+  nitro_enclaves: Do not return enclave threads to a replaced CPU pool
+  nitro_enclaves: Do not report a torn down CPU pool as set
+  nitro_enclaves: Keep the CPU pool when the new CPU list does not parse
+  nitro_enclaves: Put the CPU pool back when the new CPU list is refused
+  nitro_enclaves: Initialise the CPU pool mutex statically
+  nitro_enclaves: Free the CPU pool when driver registration fails
+  nitro_enclaves: Free the CPU pool that ne_exit() does not see
+  nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
+  nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+  nitro_enclaves: Let 32-bit processes use the ioctl interface
+  nitro_enclaves: Index CPU pool cores by sibling mask
+  nitro_enclaves: Time the wait for the device to turn off by the clock
+
+ MAINTAINERS                               |   2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 804 ++++++++++++++++------
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  24 +-
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 236 ++++++-
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |   4 +
+ 5 files changed, 814 insertions(+), 256 deletions(-)
+
+
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+-- 
+2.47.1
+
