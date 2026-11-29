@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944020;
-	b=C6vLJBMTVCEq4DUfxKFUxwW/nKgmPFC3+V/WkupZXcnjWVoj6NM5um+ZJhc0Ijnz48SX
-	 aNjZSaM08rSk+9WAZZYSnK6SJSsFpHL2zk9WJb//euJPGZEdOOW0TK5t49PGSB+nC75v/
-	 QfLeCq/2Omv0EgWmCtUcZ64rUBdZ2JermXMbLaiC/0MUApeZ99P5V3kHg0XpbEm9yqByy
-	 kV01R/34WV06QE4UXYszMJvuKmQE0ir9OtBL0dZ7qwehTEvgfvqvIAA6v1FMj6gyxZpyd
-	 /sByK/DT0aa/dF5fbgCnPpM6Goec8fDFmXycFm7meUGb8pcTrCh21aZA33JY0O82XhQ==
+	t=1795944033;
+	b=ajRsxxaVYMIE538Er6giyub00FZu+0WPF+4OT+xkJoaCuMQAxP0q2BqIxfgHYc0QLqcR
+	 dS1jVOr8/Ta6iShkNgjFESI2rs6g8cUBOxF0OC9ZvuOGFxsFhKIlquYzr2+i5wBjqNvsa
+	 JyQ4ov0k4ww1nFHzpPMZK+zo59hhF7GKWbCPvtmTsq/vC6zePx7kBynj6xRUGCNSRpjXZ
+	 209xWJnoXgfLtKVz7Fa38nv3j56O0MJlg6qyEdAFCz50C6w375mYsjxsvmN/H4C6v7VIh
+	 gkZs5dD1Uiouzk7O7BdxKBIyboNrIY5RdS5HH47MioTxZhXTAqWTrRRkRW+cPn8U6Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944020;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=v1FQ9j7J0W5vFn+DSoLVlvKAn3ACH0S4S+CglZ2IFL8=;
-	b=gDP36xouLklqUCf1/CZilqCtvjKg7V0MmS6mO5pcivNoD4WXdmCc4HKeOyz8Q0i7u8W3
-	 +epsQjxYUPpo90T+HQFnFWBTAAgj+zYo957oDzJH2ed1Vl7b+hFGg9qhJJk1IYqlwOBji
-	 D5EIIOH/xB1fBStA4HT+oTr1C1tKvUPdfUmWJG9+kuyNLqQLqeUf+v7oOcgPUDFQ/novg
-	 OyuJfHsXi5bd9Ky0uJaWxzhJkSghRrj48cXKz6MDNU3H2r0Nd6BuVTp1R/eN+DHdIR6Xu
-	 yjRY48v93gnkHNBWcEhCdBO2nWUyhCeDQnvJnXKWMkBHC+w1agwwdaiEwKtmYbicI2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IpM0tXOrvGfRg8XqaWHjNEG/Hf6deUU8BZFcDuKIy5Q=;
+	b=m3QdHYEmBtKGgDtoxLJfkcf8zX7x11wogYwRO18AhCKLZWv4UfC8G2Ks9FsY7hfI7XfB
+	 sPvtbsup83nyrofV0f7K5H1NOUBBPd/AdOLOP8yxEAc/EKG7nqOsRdn0NmBmU31Og7V4b
+	 QqyWnlvtGdLiUlowwI0ApiC9CTqPaHbI3oY3LuoCG6SVVPRHs2wDTRdWSSK4K/2Ur0ZVL
+	 f+sRVJG9dp888g/TEy9zJWqEMe6EaL4kfXpCdF8pG357YPYeOxMv72C4KGZH65xVOj9/y
+	 jGPjSf+5cV1g1iKfumNMajrpcW2QvpCUpLUGFJ3NN36dnF3+QwacPYIlLXtjVN3JETA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DVxdAgM;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDC8606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDDC8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8520e83f715so9117578a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:20:19 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4869D606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4869D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DVxdAgM
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso8452548f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:20:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795944032; x=1796548832; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IpM0tXOrvGfRg8XqaWHjNEG/Hf6deUU8BZFcDuKIy5Q=;
+        b=0DVxdAgM+x1Rns4sKaK2nZSN8C7PtoasZJeiKQLSOSU9yQCH0dVGPAs4nAounGtDjE
+         t87BK6w1YlDq7BCwt+KtKz/6E6JwNC5IWC1ERMsQZayuWdPMm5PUjdviwpRtBHRqGWih
+         oAxxnFOH3V88wVp9J4JiECRpOLnt3dGgi4LomGn4W1TFrPqz/PCyOCXBx4rsWbmdbHL5
+         DoFFl4EOkEk9W5PXmeyVajFVFU/4egL2Y43tXRKOpS7WVJOULAYcJNIQyNs5SApRitNG
+         B/s5+5L5q4O+P0KPALFEXi7VOZGOqv/eIZEzrGXhehMHGylczcR/AOQL/+ex7+q391Rh
+         +29g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944018; x=1796548818;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=v1FQ9j7J0W5vFn+DSoLVlvKAn3ACH0S4S+CglZ2IFL8=;
-        b=cY5UJZQxxtfp9mhjjWj/sDV90GIj9RcwBopqJALb5dE+SFR/1xWn5v9dudoGTHIS2W
-         jKEcHuVViwnOXidIlw6n2skQiSvxiRvTaPAZI7tp6TjkjIB/UlAOfnoq1+hCycagW1xB
-         tggSOJldLnCeeFN/So+uvidmGnKUh934qYwk405FIr7zcKtpmN2NaDZP09Ta+U3NwvVb
-         soJA9wq1mKKxIBsHD0kIpwSDZsDv3I3rGhyuIfhzQN0Zmkj625nfQaT3KuXUI2tX3ad7
-         iFUzDpNRThURDqKixQS1cyUalMcoASH4290MG9kBLBHn5ZfIFKSGAOtbr1pNaqOh9jVq
-         nkFw==
-X-Forwarded-Encrypted: i=1; AL+hErFDfy7gtUs+S4KvIydDjdP+pA+/q9UZwCFCoQg1U+K6si7G5lVZjkD2fKfH+ThrsH112X8yp37JGiXSbtE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9v4drbf9QCUHWQ4Ufo0FTev6FuoILN5zE8MZ4hMIqeovO1dfCi
-	4AiH1iyCiyIoCgKQVz+YDl3Y4GhFn7yiIdG7EAYxNQK/Csf/FLIJJs1yIXzHmYGyJsEsIURRQTw
-	VSvJeDn/sZpV1WNWy3YsSLnKfooRqkx7kUVD5+usAAJboDSjFwtOM/3ZckoQ=
+        d=1e100.net; s=20260707; t=1795944032; x=1796548832;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IpM0tXOrvGfRg8XqaWHjNEG/Hf6deUU8BZFcDuKIy5Q=;
+        b=t65M6sE8YzsUB/bLRyYTJtTs3Q0c6navdmyuWIruvlOLTOHDG8m/CdNpuI6FF1ZhEI
+         jQiPmLvBpJCEZDFqGbVHAbMIT2bDpacW/o4E0EQNIiyVliG1nfgD+s03QZsuUDFUPwa/
+         VX6e9FmC8JObivDnLLNfWTbEqO/piDzN0cNt7RWH12s5gHniJ2yR+TnhwncaKWpZCTCf
+         BKcBjBcGTLslbFC4HgdsMogYnPme4SpF8c5pWnAt+R5NBVnGsBq+hdu2rC7tnETFIynn
+         paMzZvrAXATJWqbXD6v9AVDkz41YRyoFvt16CZsYvy+UlMlQvh53zNGr7nsH2ndk20kE
+         AKlg==
+X-Forwarded-Encrypted: i=1; AL+hErEFXSewuHDjxMDhmIR3fSUGJAycpWlXJFFGR8DtOgFPaTqAXV37G+8B49VSZX5FwKGAEEOuBEDARdtUyoA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wIBgevSV1UOVUeM9Mq85rtKXU9B5Tbo0fLfIQKZR+1rcQxYO+
+	yNf/9zTlJMFs0UkWhbhe6QtOl+GuA87Ile95Os15GGDJOt96kQZZWPKy
+X-Gm-Gg: AZFdTZfEpiANV/0/FVObRZkVdBJe0SYdk423/Ba6x++BGZw38RHxlpg9e7AI4UDHPNf
+	kkCjl0WG6kcquiXL9uU7ElDln4nCmjPmACwunTND7Kjw4vYkfkvjrbgQ9JkMeucvIE6sb5ZKV2y
+	/UN+8gbkk/i1BRcVp+f1mSBI6kPV3ZLWdtJmhU6i3pu5Th33iHY6WLIexHtwajmuBwR2iI8peF4
+	IDNp8CVtHRNAkKUa9SUfrPrmx7Op+MmB1uzzx5iQlMnbury7ddhssM05dePXU/0SK+yooEUlC+t
+	IcpHk9n3e0U8GqUFVxMu9CfNqkGLkjIftHNq+hTVoeVtl+tQwB+k72NP6MykHSAgogSoi1Zbc6O
+	R3He454hSxjNuNl4uoKTs6lw/x8mcN3ySlrFYym5LCUec8cK1dYCjxkZeLkPN2HrrA5a74lxYL7
+	Kh5PmmE3iScHwJhqrItyEZ4wkgWDjuFWNW5NQX8Jeg45yq+ad1bXuAvgPZetlJT4UT4aaaArJG/
+	uLb16Wq4GFUYvHanU7IkjZ48dJaiukZwPO4ljH1MNu/kIxvJt6OJX2T8ssEnjC8N6gALvEh4Rsf
+	0z9yS2lpEXnRCB7mHxImXEVg/ZlyHgPpIds7LqaGRuwcucPC1+jNWf9XIbfjPHDfbcZoIrL6a6H
+	TKDqF8tEnCyjROF0LrKg1YA==
+X-Received: by 2002:adf:e744:0:b0:4aa:2afc:e63c with SMTP id ffacd0b85a97d-4abb400a6bbmr47328847f8f.38.1795944031531;
+        Sun, 29 Nov 2026 01:20:31 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm60800423f8f.39.2026.11.29.01.20.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 01:20:30 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Subject: [PATCH v3 0/2] ASoC: qcom: qdsp6: handle SMD FIFO -EAGAIN in q6asm playback
+Date: Sun, 29 Nov 2026 12:20:26 +0300
+Message-ID: <20261129092028.239529-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129011802.1025539-1-vlwwwwww@gmail.com>
+References: <20261129011802.1025539-1-vlwwwwww@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,148 +104,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c168:b0:4b9:e6ab:d07b with SMTP id
- 5614622812f47-57a0a40a176mr30278971b6e.27.1795944018790; Sun, 29 Nov 2026
- 01:20:18 -0800 (PST)
-Date: Sun, 29 Nov 2026 01:20:18 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0bee52.b0baff64.3572de.01bc.GAE@google.com>
-Subject: [syzbot] [scsi?] WARNING in free_percpu
-From: syzbot <syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com>
-To: James.Bottomley@HansenPartnership.com, hare@suse.de, 
-	linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	martin.petersen@oracle.com, ming.lei@redhat.com, mkp@kernel.org, 
-	sumanesh.samanta@broadcom.com, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+On SoCs with a small SMD FIFO (such as MSM8916), a playback burst in
+q6asm_dai_ack() can fill the FIFO so rpmsg_trysend() returns -EAGAIN.
+Today q6asm_write_async() still advances port->dsp_buf on that failed
+send, and q6asm_dai_ack() fails the write with -EAGAIN.
 
-syzbot found the following issue on:
+Patch 1 keeps port->dsp_buf unchanged when apr_send_pkt() fails and
+protects port->buf teardown under ac->lock.  Patch 2 defers queuing
+until trigger start, stops cleanly on -EAGAIN, and retries on
+CMD_RUN_DONE and DATA_WRITE_DONE under the PCM stream lock while the
+stream is running.
 
-HEAD commit:    8d7fe9885c62 Merge tag 'hid-for-linus-2026112301' of git:/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15809b09580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=1cf189394a856f11
-dashboard link: https://syzkaller.appspot.com/bug?extid=4138704b4276d9a57251
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+Changes in v3 (addressing Sashiko AI review):
+- Patch 1: fix Fixes: trailer subjects and add Fixes: fdbb53d318aa.
+- Patch 2:
+  - Defer playback queuing in q6asm_dai_ack() until
+    snd_pcm_running(substream) and queue after q6asm_run_nowait() in
+    q6asm_dai_trigger() (with CMD_RUN_DONE retry) so a full SMD FIFO
+    before start cannot fail SNDRV_PCM_TRIGGER_START with -EAGAIN.
+  - Combine snd_pcm_period_elapsed_under_stream_lock() and
+    q6asm_dai_queue_playback() under a single pcm_stream_lock_irqsave.
+  - Fix the Fixes: trailer subject.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Changes in v2:
+- Patch 1: clear port->buf and port->dsp_buf under ac->lock in
+  q6asm_audio_client_free_buf() and check !port->buf || !port->num_periods
+  in q6asm_write_async() and q6asm_read().
+- Patch 2: bound avail <= runtime->buffer_size; serialize event_handler()
+  with ack/stop/XRUN/prepare/close via pcm_stream_lock_irqsave and
+  snd_pcm_running(substream).
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/940496b3bc81/disk-8d7fe988.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/2529ca02613a/vmlinux-8d7fe988.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/97cf161a9f0d/bzImage-8d7fe988.xz
+Vladimir Bely (2):
+  ASoC: qcom: q6asm: don't advance dsp_buf on failed write or read
+  ASoC: qcom: q6asm-dai: retry playback queuing on -EAGAIN
 
-The issue was bisected by AI to:
-
-commit c548e62bcf6adc7066ff201e9ecc88e536dd8890
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Fri Jan 22 02:33:08 2021 +0000
-
-    scsi: sbitmap: Move allocation hint into sbitmap
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=9d4aee9e-face-40dc-b232-714c95f1928b
-
-AI-generated root cause summary:
-In `sbitmap_init_node()` (`lib/sbitmap.c`), if `init_alloc_hint()` succeeds in
-allocating `sb->alloc_hint` via `alloc_percpu_gfp()` and the subsequent
-`kvzalloc_node()` for `sb->map` fails, the error path calls
-`free_percpu(sb->alloc_hint)` without resetting `sb->alloc_hint` to `NULL`. When
-`scsi_alloc_sdev()` (`drivers/scsi/scsi_scan.c`) fails in
-`scsi_realloc_sdev_budget_map()`, it tears down the device via
-`__scsi_remove_device()`, which drops the final device reference and invokes
-`scsi_device_dev_release()` -> `sbitmap_free(&sdev->budget_map)`. Because
-`sdev->budget_map.alloc_hint` still holds the dangling pointer to the
-already-freed per-CPU area, `sbitmap_free()` calls `free_percpu()` on it a
-second time, triggering the `WARN_ON_ONCE(1)` in `free_percpu()`
-(`mm/percpu.c`).
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4138704b4276d9a57251
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c548e62bcf6a ("scsi: sbitmap: Move allocation hint into sbitmap")
-
-------------[ cut here ]------------
-1
-WARNING: mm/percpu.c:2262 at free_percpu mm/percpu.c:2262 [inline], CPU#1: syz.9.1840/15973
-WARNING: mm/percpu.c:2262 at free_percpu+0x7cd/0x1510 mm/percpu.c:2239, CPU#1: syz.9.1840/15973
-Modules linked in:
-CPU: 1 UID: 0 PID: 15973 Comm: syz.9.1840 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-RIP: 0010:free_percpu mm/percpu.c:2262 [inline]
-RIP: 0010:free_percpu+0x7cd/0x1510 mm/percpu.c:2239
-Code: 49 29 c7 4d 01 ef 4c 39 fd 0f 82 12 fa ff ff e9 00 f9 ff ff e8 34 bf a9 ff 48 8b 34 24 48 c7 c7 40 14 1a 90 e8 34 99 90 09 90 <0f> 0b 90 e9 46 ff ff ff e8 16 bf a9 ff 48 3b 1d 1f fa 2a 0c 0f 84
-RSP: 0018:ffffc9000543f548 EFLAGS: 00010286
-RAX: 8000000000000001 RBX: ffff888023a82400 RCX: 0000000000000000
-RDX: 0000000000000004 RSI: ffffffff8e62d962 RDI: 0000000000000001
-RBP: 0000000000008c98 R08: 0000000000000001 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000000 R12: 0000607edd7a7c98
-R13: 0000000000000000 R14: ffff888023a82480 R15: 0000000000008c98
-FS:  00007f0d6dfb46c0(0000) GS:ffff888122561000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000200000007000 CR3: 000000005a0c3000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- sbitmap_free include/linux/sbitmap.h:187 [inline]
- scsi_device_dev_release+0x5fc/0x12b0 drivers/scsi/scsi_sysfs.c:482
- device_release+0xd2/0x270 drivers/base/core.c:2640
- kobject_cleanup lib/kobject.c:689 [inline]
- kobject_release lib/kobject.c:720 [inline]
- kref_put include/linux/kref.h:65 [inline]
- kobject_put+0x1f7/0x640 lib/kobject.c:737
- put_device+0x1f/0x30 drivers/base/core.c:3886
- __scsi_remove_device+0x2a3/0x430 drivers/scsi/scsi_sysfs.c:1527
- scsi_alloc_sdev+0xc2a/0xe90 drivers/scsi/scsi_scan.c:384
- scsi_probe_and_add_lun+0x555/0xd30 drivers/scsi/scsi_scan.c:1227
- __scsi_scan_target+0x1a3/0x4b0 drivers/scsi/scsi_scan.c:1803
- scsi_scan_channel+0x1b6/0x1e0 drivers/scsi/scsi_scan.c:1897
- scsi_scan_host_selected+0x307/0x3f0 drivers/scsi/scsi_scan.c:1922
- scsi_scan drivers/scsi/scsi_sysfs.c:151 [inline]
- store_scan+0x435/0x480 drivers/scsi/scsi_sysfs.c:191
- dev_attr_store+0x58/0x80 drivers/base/core.c:2509
- sysfs_kf_write+0xf2/0x150 fs/sysfs/file.c:145
- kernfs_fop_write_iter+0x3e0/0x5f0 fs/kernfs/file.c:345
- new_sync_write fs/read_write.c:575 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:667
- ksys_write+0x12a/0x250 fs/read_write.c:719
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f0d6d1a9a19
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f0d6dfb4028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 00007f0d6d435fa0 RCX: 00007f0d6d1a9a19
-RDX: 0000000000000005 RSI: 00002000000004c0 RDI: 0000000000000007
-RBP: 00007f0d6d239156 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f0d6d436038 R14: 00007f0d6d435fa0 R15: 00007ffd731f8988
- </TASK>
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 75 ++++++++++++++++++++++++++------
+ sound/soc/qcom/qdsp6/q6asm.c     | 44 +++++++++++--------
+ 2 files changed, 88 insertions(+), 31 deletions(-)
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+base-commit: 626d2233d48884f22c16011a6e44f905824bd8e0
+-- 
+2.43.0
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
