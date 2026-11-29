@@ -1,66 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910658;
-	b=Te+xfuq2DiGoD6hSSOh1jfTzQIX22S2BtsTOxFxJOOhQhh5hCDKmFxp4ggHOiVxxfd7A
-	 l/zFbtUIiAwkQ5O8q6Z2FFs27SJYm0BNWvaLRlFbbe30uqNPqJL4WuWlygRKluU+SUAI/
-	 NEg9KVn8B9w9gGsKEYYgDv6vIXIZcMTZ+6Q+/klPu63G3O2Or40c5adBX9C0HGunK4huS
-	 48G/gQXid9/9r0pBfNUK/RpQbIgObqqOwllbnI49cKDGnfqZq2ZY5eGMu4JjvkOFYPHkE
-	 Ke448NrEtoi0pM7ijzmNw9mJ6UJsSaRfPjW3KVAgW+sakhF5qashbi4qBECGWVRsXCA==
+	t=1795910708;
+	b=0hy7Hjmr5HzRpC/Fwr0S+i2kr8JWYxGBhsnk8QkG1kLGlUU/nZAmvZLicrpaOl+GD9Aj
+	 hxrvbNHaCnWsrNy172vI81h+UbZfmedC3PxLSsmXm8YjRo1YExgY5V1PR/lx0Qx/SrudG
+	 oxJPW/Tef204Sat/R01BL8SOI6jGFEpQQbNJFlzXK6gi43GcawbxduVUg9M2uebRAIzO9
+	 8Hrq0DIDUTIboMb05VxHHJBoqRQXAIyuGLTAGtonR15dULBj577j568Ycqgky7am4UHwe
+	 F5YKSFhNy2/RoXWxiCDfByVv/nyu9OAAZlueyJUT96YrbQk6YWx/P7ps/WR+mX1nguQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910658;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910708;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8YroR7lcqrT9INWaQ+PHxbfQ+vNj58fhfDwYO0bDjJg=;
-	b=Yfnkh5fxxh228HVo/4sWglDEbHWExvj7cRTCQwfKoGsareGyw24SMh6acNUqOhL5ZlGh
-	 oGnpfrMeDH4261aSYkZ5solUy1wsZlf/GX5Ip8U+XvDqz9GPCa4IHyOzt1Z4ZLUZoOYqS
-	 tCzvjhRhifzrZ5ajpBTSQj1Pe0uriyVFlq9X35o7sdY48Wa0GesUAso6JuKJ1Yp6QMn5o
-	 qGXg7xt22T33xDPC9HplkThxLYgwlgg2hJtp1cadRPDiMvawnQF/7vuOuAwu73aIxIQE3
-	 Cv82WRJXqQTcHcQsrYZUfgjwZEXZwmZAkftv/QjyD/zuAVMZ7JIJ1/lZLDSE+jQ8eeA==
+	bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+	b=ZEUewYx9LzBdLWI/0LEpqTiG/6rh4h3cI9xdcFw0HWjKhsyynnt3azQkylBZbO54DBxO
+	 4YESSb7uC7BswGQx090ggvYUevfW1NN7aqtsm0a4Xw1TXPqO5ISNTkZ3AqeYgC1Q757jD
+	 wj2T2GNQzAVyvWmtx22ieAxMGhl+thhQ8b8WQMyez+q06SGLNDnz58aL28iQXB5UbBLaE
+	 oFaHQCwX+Nbpfm1Y9+vWu/X2098K/aB3LrYRIclT6c4A/XxoOZcB3pQnauCgC6+/qtG9g
+	 L5gapFZ901RE4XgukqfMyIPH5v+yQy2nvKo9pr//tFnIco/E/W9raojbpOJtkDMzEEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3VblsRT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDNpZVaJ;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CAE606A31C;
-	Sun, 29 Nov 2026 00:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA30606A321
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:05:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA30606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3VblsRT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 406BB1F00897;
-	Sun, 29 Nov 2026 00:04:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910658;
-	bh=8YroR7lcqrT9INWaQ+PHxbfQ+vNj58fhfDwYO0bDjJg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=B3VblsRTGKpnaBRG9jzBWTADe2jVfMeUcOHnGql+B+X4yL4vmKeCZGEBnflMDn9Ap
-	 ZKg/XEqmTGt+h1/4hz+ANjfqNS+gZULWAFGnJf25tPIIT9VxIRLl0K5R2RGUWvj7Mh
-	 P+HVrOnCikEfdo1gYt2ecv2yDnO7gYlpSTeyNVIO6m3+kFj9G0Ef5YiVrVhrDtOpPP
-	 4X6x56WO6fsSO+ihjNb71iAA/JawpITiurg4SJdLlgdTC/FfUL2ufumPrRd6/0vxkn
-	 Shdku8U9c5M2PfnvA1IAyB7pyGtAVucEuLuFeywAZukIwFrrFbLxqXMKRdeKJKgY78
-	 6Bt0AegfoyhZA==
-Date: Sun, 29 Nov 2026 00:04:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: "Nagavarapu, Dileep Kumar" <dnagavar@amd.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Michal Simek <michal.simek@amd.com>, Conall
- O'Griofa <conall.ogriofa@amd.com>, linux-iio@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- git@amd.com, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-Subject: Re: [PATCH v5 14/16] iio: adc: xilinx-xadc: Split driver into core
- and platform files
-Message-ID: <20261129000410.40db836b@jic23-hlaptop>
-In-Reply-To: <awXDzR6tSPHh64SZ@ashevche-desk.local>
-References: <20261110050201.1850399-1-dileepkumar.nagavarapu@amd.com>
-	<20261110050201.1850399-15-dileepkumar.nagavarapu@amd.com>
-	<avNGcpcemoeE3J7O@ashevche-desk.local>
-	<42949fe9-b336-40e7-8a8e-43f6d24da9bc@amd.com>
-	<awVzDqxuwsOjoFCi@ashevche-desk.local>
-	<f7273b47-0835-4afb-9e45-ddf729f05b8e@amd.com>
-	<awXDzR6tSPHh64SZ@ashevche-desk.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDNpZVaJ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso83852955e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:05:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795910706; x=1796515506; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+        b=BDNpZVaJKtE1GZMQxEPLM5RkYM5LEkLESDxVUS6QAl7cDw3yPdwppg1aTonxHk2v7c
+         gqyb6YBWTD9T5yXigpEQ7Hl6OsOqfD+4Z9dn3WSc2iX/0X4cBPEswz/LAmQB4ScWegR2
+         i8mipOVNi30S2eUntFwVgf3skEkhZsTnQMFqECdjuTZHdNjsrc3/kk1M4ipuvdXaTUar
+         rPXouaxIPpvO+5IZ0ZzjZAGZwS7qykXx1Td/MwwAP8hjoUmYLwCAE30oB+Th9Pk6IIyZ
+         I6osZC8Li487AEgNWPb8cMpBa+hDwsEBcgdU2UZ+/HJxZJKqDX/vJOiaMU0J5ZJuaTIg
+         b2Ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795910706; x=1796515506;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vQ6W3xYO82jyo5NebOgNoPYj81uNlPppxlMvspwHYL4=;
+        b=qM3QtN6CTzxlEwREenaz04RriacSzM/Sumdcv/qk8JfbRZtqSnTdpopiKzD+7Ronfn
+         Ffl3cfcRrYkJh1rel3uFDySeBldrN9IaZywl3Frf6+77HxxRrxAVGyKFX8N7WqD5UmBX
+         AouswsARhz9+3Sm/+GCyURuyl8ToWvtqH4nRB51V3LJvfYtJBqIzf2lyAetx38X9eaPK
+         pnImc98QK9gvpggAjuu+MocwUsLBkyenM1+SHqkMq19WkU0QNpdVnRF0KetesWeOvnQ3
+         mxMbgkXfukSPa2WhpqIsBREQKDLe30xnvZkDM+q4q7NyHnRdweH72nIKmAZ9uzfoHowf
+         p88Q==
+X-Forwarded-Encrypted: i=1; AL+hErEJAob5T6Gf/usRakXq5LA4yEQQn7TdPa7Ci9+sOAicy2l7/2HdZTxtkmFCEsSX4S9PNlhuRdsit3vokRM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3VySb9usHmPIN7Gwa8hPsl8BMiR7gW/xnSD1ElVgFL0s5yt3f
+	epIbkRMAmR+DgX0v2CO0ZZ2RX9MFLyvtSlKrJNYDVxBzEQX6wFpaCMQ+
+X-Gm-Gg: AZFdTZca5mx4CV60oTG6mYUdMh5nrlLXqw0nOt6Q8HS9hhbioJiM4CzVzYSE8FzKZzb
+	tdPYcTJTZplBrBzJp77vqWvBgqFYKOcr9xQUpTlMwCeT1IUErtvzVboVmTC9Kc9XeviV6ayaG2D
+	TD9Fko+qgwLAY6SbmLgS1RQYqG7sgllo2WGF/rs4nhaKH62V46urvPwOXb0cDU17RqQECjnRMpX
+	I/c8ESVxcwTJitIre3MtQfCGgy41kqkw/eTNm7e0zQKwS8xYMzVfyJB4Cssk2JoNtUGQmh9Ww0O
+	pPTkdD5ydRhMq2kniS2t6CVZn/tIWDNkCvaKDXdPAm5v6tunujbwelrPuXvHVGrI8UtStFrh2g/
+	ZLX0Bvl0khlfl4kS18kV5sgk7owFY2ZgsvtOA1VP0NzmhjAXVMuYlz4KxgF70EoIvLbYMU/XbWO
+	9uTmB53F8xuLF2XVadnp41o7/oA/LjZ9XyfCZNjD2CxoXLum7v+2/VFLYbNZwko4oydjqsfX3cI
+	bfeLBYC6+mHyoVrTgovNDNEnqelQVbuQIfJiRZ6LKdhAEye3onSkk+zpA5mgGYcOvdVJWBFBNvr
+	6V44yf08r2cl9uaRhRSQSpEaUOldvNMAGPjs4QeRk+ZD9A/7arLa+Sb1CCdL9GocskvIy/VucRg
+	=
+X-Received: by 2002:a05:600c:8184:b0:4a3:5a7b:6002 with SMTP id 5b1f17b1804b1-4bb8881e969mr557106955e9.28.1795910706591;
+        Sat, 28 Nov 2026 16:05:06 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm160689085e9.0.2026.11.28.16.05.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 16:05:05 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Subject: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when BLOCK_DMA_WITHIN_FRAME is set
+Date: Sun, 29 Nov 2026 03:05:02 +0300
+Message-ID: <20261129000502.983904-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,93 +105,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 24 Nov 2026 19:05:17 +0200
-Andy Shevchenko <andriy.shevchenko@intel.com> wrote:
+Since DSI 6G v1.2, dsi_ctrl_config() sets
+DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME so the hardware itself defers
+SW-triggered command DMA until the blanking period.
 
-> On Tue, Nov 24, 2026 at 10:23:29PM +0530, Nagavarapu, Dileep Kumar wrote:
-> > On 11/24/2026 4:50 PM, Andy Shevchenko wrote:  
-> > > On Tue, Nov 24, 2026 at 04:33:59PM +0530, Nagavarapu, Dileep Kumar wrote:  
-> > > > On 11/10/2026 9:59 PM, Andy Shevchenko wrote:  
-> > > > > On Tue, Nov 10, 2026 at 10:31:59AM +0530, Dileep Kumar Nagavarapu wrote:  
-> 
-> ...
-> 
-> > > > > > ---
-> > > > > >    drivers/iio/adc/Kconfig                       |   8 +-
-> > > > > >    drivers/iio/adc/Makefile                      |   5 +-
-> > > > > >    drivers/iio/adc/xilinx-xadc-core.c            | 690 +--------------
-> > > > > >    drivers/iio/adc/xilinx-xadc-events.c          |   1 +
-> > > > > >    ...inx-xadc-core.c => xilinx-xadc-platform.c} | 818 +-----------------
-> > > > > >    drivers/iio/adc/xilinx-xadc.h                 |  27 +
-> > > > > >    6 files changed, 72 insertions(+), 1477 deletions(-)  
-> > > > > 
-> > > > > This is weird statistics... I think it's a bug in Git. What it did, it copies
-> > > > > -core.c twice and uses statistics on each file after that without duplicating
-> > > > > the *original* amount of lines.  
-> > > > 
-> > > > I generated the patches using the following command: "git format-patch \
-> > > >     -M \
-> > > >     -C10% \
-> > > >     --histogram \
-> > > >     --base=origin/togreg \
-> > > >     --cover-letter \  
-> > >   
-> > > >     --subject-prefix="PATCH v5" \  
-> > > 
-> > > Hint: You can use -v5 instead of the above long parameter.
-> > >   
-> > > >     origin/togreg..HEAD"
-> > > >   
-> >   
-> > > > If I remove the 10% similarity threshold from the command,  
-> > > 
-> > > 10% is way too low threshold!  
-> > 
-> > Is it OK to use `-M -C --histogram` (default thresholds) instead?  
-> 
-> Yes.
-> 
+Software still runs dsi_wait4video_eng_busy() before every command in
+video mode, which waits for VIDEO_DONE and then sleeps 2-4 ms to skip
+BLLP. On panels with short vertical blanking (e.g. 24 lines / ~0.41 ms
+at 60 Hz on Samsung AMS452EF01), that sleep always misses the blanking
+window and pushes the command to the next frame, costing ~2 frames per
+DCS transfer (~275 ms for a 7-command backlight update).
 
-No.  This makes it very difficult to see what is actually moving.
+Return early from dsi_wait4video_eng_busy() on DSI 6G >= v1.2 where
+BLOCK_DMA_WITHIN_FRAME is enabled, matching the existing comment in
+msm_dsi_host_xfer_prepare(). Tested on MSM8916 (Samsung Galaxy A3,
+SM-A300F), reducing a 7-command backlight update from ~275 ms to ~36 ms.
 
-I found the result to be near unreviewable in patch form. I want to
-see stuff disappear from one file and appear in another and -C destroys that.
-So please don't use -C. 
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Jonathan
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index d92659d80..1f13e64a9 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -1222,6 +1222,16 @@ static void dsi_wait4video_eng_busy(struct msm_dsi_host *msm_host)
+ 	if (!(msm_host->mode_flags & MIPI_DSI_MODE_VIDEO))
+ 		return;
+ 
++	/*
++	 * With BLOCK_DMA_WITHIN_FRAME enabled in dsi_ctrl_config(), the
++	 * hardware holds the DMA until the blanking period itself. Sleeping
++	 * past VIDEO_DONE misses short blankings and costs a whole frame per
++	 * command.
++	 */
++	if (msm_dsi_host_version_geq(msm_host, MSM_DSI_VER_MAJOR_6G,
++				     MSM_DSI_6G_VER_MINOR_V1_2))
++		return;
++
+ 	data = dsi_read(msm_host, REG_DSI_STATUS0);
+ 
+ 	/* if video mode engine is not busy, its because
 
-> > With it, xilinx-xadc-platform.c is shown as a new file with all lines as
-> > additions rather than as a copy of xilinx-xadc-core.c. The statistics
-> > then look like this:
-> > 
-> >  drivers/iio/adc/Kconfig                |   8 +-
-> >  drivers/iio/adc/Makefile               |   5 +-
-> >  drivers/iio/adc/xilinx-xadc-core.c     | 688 +------------------------
-> >  drivers/iio/adc/xilinx-xadc-events.c   |   1 +
-> >  drivers/iio/adc/xilinx-xadc-platform.c | 677 ++++++++++++++++++++++++
-> >  drivers/iio/adc/xilinx-xadc.h          |  28 +
-> >  6 files changed, 733 insertions(+), 674 deletions(-)
-> > 
-> > Are these statistics OK?  
-> 
-> Yes.
-> 
-> > > > xilinx-xadc-platform.c is no longer detected as a copy of the original
-> > > > xilinx-xadc-core.c, which is not the expected output.
-> > > > Is there a better command or approach that would allow Git to recognize
-> > > > xilinx-xadc-platform.c as being split from the original file while also
-> > > > producing meaningful diff statistics?  
-> > > 
-> > > But it's not a full copy. Have you tried to apply the patch from the mailing
-> > > list and see if `git am` correctly recognises the split?  
-> > 
-> > Yes. I applied the v5 series from the mailing list with `git am`
-> > and all patches applied without errors  
-> 
-> So, then it seems like a Git bug as I pointed earlier, and hence it's fine
-> to use 10% threshold in _this_ case.
-> 
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+-- 
+2.43.0
 
