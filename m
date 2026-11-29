@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962117;
-	b=Ev3vEXyyVcIm4Jq3lYU2iOcLh4GEtc+CJQksmciJxC/OPPiQ7P4Z5xgEPsKPvoEICSNK
-	 AVinhj6bb4lc5thhFGxo0Xns+st1ugXUDBqiYJSRAa+mkBRyK1tw8vz9yF+iJu8X1pNUH
-	 pGewVgq7XsCYdnmuQiXWkRI/lC2DaRizq1Uy70m4g+53M+ayDxjbyMgW6pkuGk78cqgzu
-	 lo0iBusaIOrOr/blQBBP0S04GlkJjC8Ck2MqWBn1JaFVJuqTxiTm7LTNkSmOuxJJDjvn3
-	 2BD/PAl/PwT/jD9Mdj7PbyqenCBah9MihB9jQWX47dWISDuNLJCQF9UqSyoMeb61M6Q==
+	t=1795962178;
+	b=0G0Swej8FAKn6m4No5lUSvE2zj1XYPAKNte6z1Z0f0ytwrJLEfShQO8F2DF4AW80eGwB
+	 R6rMJ0uhHKW6CpZlxVczgK0RMRZkL83D1Mk2Zd7UxmbEhXkHqMaA9woOTPmV+jA0VZFaD
+	 Ore9V6MmkWvqMEXsI2381iiUhjlY8DIFHpNlLUhvnojYYi7HsKQ8gQC+FnjMgGJsG+MMj
+	 CA2kpB3mxw9E2BZpdCYCALczARml089P7HOjM88yQhqwCts7ZloSR3YlVfn1QMJDjNFFW
+	 tZ8kDXCEw0U8KJUjWtOuENOxJkWFLEiEPPWWLWyFbdLzhT3ovp8g0B2TtXbblmFYHpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962178;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=6I82Ah9mK5PR+dKWI5ovpRsrJW5+Hu803iVOeCTFscI=;
-	b=GP2D+cTRYpbTt4kl8KwxxOKQqnjJaPJztkJAtJkRDZzfj5vwww57Tzv/yuJe5SHjZCfS
-	 a8EXN9HjSn4VZTP2aPBr2y8EjIcL6Xk2qjAVVNkxtDRwnuP70fOAkhdIUKxyME0ctB01W
-	 w04er5VjTkM85PttIAkmW0/TKx7txbfChLnSVuHYzGq6z7bYf5vUWHgHPFsnRG/CyV9vt
-	 X34hHrtL5z+LWgkTbvjoAMBYi/HTU/aJKJoV1+kR/4IGaVS0X53jnHsJulF8RtZ+5Mdf9
-	 1TJAaLgHJzAvlpbGGbvQMN3RvqJ6UpQGnmi+ogt4/rfZz7NjW4gkOuzee0zq1W/o/AQ==
+	bh=KhdppdwW1rSkAKVfo0YwOKAQ7eWQT5y9tbdpC+CeMko=;
+	b=n/ww+LuujW4R5gu1JzIeD4DzDWHWOdUxJfJtl1YTbUyB69xRfFXGfbZdHSogKW6nllSB
+	 26gOT/AWSnUdWMgfEch9MCVW8LG7KP8ACG7ovALMa+k8zhK3lH8uLpOsxqjh48UidFsFA
+	 DRyrlk6CqLyH4DDeIRavpLCzAONw3H03WnqUhFGROlH8JrFVExxQYonivCEsmFjP+d21U
+	 14ot5lwSdE5o0cVPMMAxZvq3r4Vaq4uOc6gLXx54Z8ptk1w/oEv/1jdkeBXLr2eY6hEWs
+	 gXwPrL6IL7/j0dNQr0bSGiuH7bOwf/evknGUOyVynvqcIqaGgkKTlCTG9P2bwdXcwMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MWMqvEZM;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="HClDD/6m";
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5272A606A31C;
-	Sun, 29 Nov 2026 14:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5272A606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F58D606A31C;
+	Sun, 29 Nov 2026 14:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F58D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MWMqvEZM
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=HClDD/6m
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795962111; bh=6I82Ah9mK5PR+dKWI5ovpRsrJW5+Hu803iVOeCTFscI=;
+	t=1795962172; bh=KhdppdwW1rSkAKVfo0YwOKAQ7eWQT5y9tbdpC+CeMko=;
 	h=From:Date:Subject:To:Cc;
-	b=MWMqvEZMa8qS5/cIPilXW++TmviCdgyrp9hRBj+LGUKV+gy/YJd1R//mkuUMa9Hmf
-	 hKk1k7YzSFQOOa04ybLcX71GpLMadlmxFNBgnkpd8f2rGBVhbiWrP6Npo2M39DQdSS
-	 9Ab6XrSTk83GlDrlbRYWP1Ehl/tC0tA4YKgIwWjM=
+	b=HClDD/6mzVDehBdTGG6KpXAymuY65RFySPN9LnkDRe+NP3NrWtPz9fMIEyROXz3RG
+	 v2xHtOL9SWE9Vx9ky1Aola+4keOw1obOSBWuv3TjwcNxrW/z+CMgbUSNzQ3cTy5Yl3
+	 VFOoxrSDogETKHgTLYJDhO3CLKexFSTQ1LJ330ME=
 Received: from [127.0.1.1] ([5.195.0.150])
 	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
 	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795962048to5xf579o
-Message-ID: <tencent_202F54A564BD43D13D24892EA0133020D806@qq.com>
-X-QQ-XMAILINFO: MqG4KXyEKpQyEFOhqMQwYHKOvMHMCQi4LgLwq1nB6XGFxn9B0QkrogNUSVAtyH
-	 gG84bHpV0bUdKkO+b1J2zk+ATMf9S+bc2e1dXua8Z0MyCiB55WnBl3cUbpfMMMzKpj0g61yqkklB
-	 hDhultIcjt2Id4LVoPXmgk07n04hiIv4w3WKzAmqzAdbJdNR4M6goOIsQO4NPsIeg/PKR0Y6Xejp
-	 S0jt8nGN917/G58sI58bMsdNuJfKnRN0PH2fF0ShZ9sPIc+OFqWua9+DusVzRYyBigm0rTtmla5F
-	 6yfTNRg88MPidHNJ48THugxTJJAG1sWn7F4U11bia4GuKlCSrspcQ5f6yHy6BB+YOVULjRDDIXdK
-	 5rZbYi9bj4nUQ2Bb/Vuf1iqiVIDseSeu7Kld/7mDpxdtL1U9Hw77riX8p2J6UAyJI6x1N9+1diKu
-	 B+hu3eqi2W/lQa6VABs+5AbY4y0GRaNH/zYvWdbhOlycaZgPkHuUOZTCNHK1lIE8wEzliQhRz5gD
-	 7SGpfZ9PT99/qfKTr8s8bhlD+75y0fkE3KW5bE8fvrR0PSY2Xqn8ijcky8BvQWpM2zsjscYpvCMv
-	 CJTBUjK/Q8eUMQO2KkaBoBk9PIsEdgIVrNzkjmdNQeMAcQg9yxZdfEV+Z8s4bAKxX3R8AHJUaHyR
-	 YjHOyCvH/AngGJu0tKcOg5w+nr9oI4X8ahTcHm6+WH3/3xgdj13v9pfWHvQw6wpe53f9sAWTMwdo
-	 Gf8kG6qxHkClkBxqy1r3J7gtTH8c9MCUseYfHaNQfpentRp05l0wO/EzC0Gyyzvrs4CC1uCK+WKx
-	 n91mVZPH3Wc1wrx1ErwDN9uWJ5WrjcBg9vpm3crTS27GeoZ6PURPO7sDEMPDb2+uKSvuOiAcVTJZ
-	 49GI5llhSdbdI1mo7tOfL4QyF9nUcYf03W3BhWDfgs5uvxHj2nf6EtDVEmKzQmqY2o5YQUtCaChq
-	 vQaHbbs4gehwYlVwukpXe5Edmj/bjlDnG5c1+oDjM+PJCDP6wmzxm6FzeIn2V/mwSNREFu62yr+v
-	 tSOcCuYYgRtQRs8S2BbBzEqVhdjz5lQXNaiN+pTNM54a4yHWKlq0k+zHD+R0lfkKM74sng3922w0
-	 JZtpA2
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-mid: xmsmtpt1795962110tkibjbx0u
+Message-ID: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
+X-QQ-XMAILINFO: NCmjBvJFq6XNK5hPUJmMYQnhw//bNoVaNuTIoyTuOPUN3UAP5qR9qBZ+UoDkRd
+	 7DWvVBviROXfBalBvUF6WSApZ1Obn7BFXGm6yqTlB2hiKfBsgbhog7CM+95xpb8+hrwBxtsdpr7A
+	 NIGYtKMJchs/8Xsw9JJjmVCzffM0+zOilqumFJ8ebUqpgXyqTF/X3VSOZ049tr+47METa/EVjbaE
+	 WTzYgl+OAUoEc9KAQH9GOFYvkf1/1MMmtauFGCj15ZsezuMdu1UzJAFA7C4YdO4QKdlnwNXjT8aa
+	 UYLBt5FBwv9aVAyK7z0xHHREg7KIj4BxG+eHvAua7RrZ8uVJPK2nGlr4Zq8Chu5J2TQNYJM4cx5T
+	 f8WCPstjEj6t6lYJZHReGqoWHaQaKKQQcmjM3sN3H1mV4NQvnz9XXSqU22kqVhx4SgFlwMDPKKqS
+	 7O9f1ydip/qI9BulpUfYF8Voozbw9P6yx68FWZsG+M5QTeAk2+N+ncSOnQxRQQemZOTPxiwU791N
+	 ZoPD16UPK8bzsnVuoqWvN1fwyTjgekluxcb7Ni0nga0Pilgu64VxELShrv2oe5Ebt/zQFLquxscg
+	 8PbmAdn3EwxpQc7NE4eHL/AGD/zhJcwCc/DtfEwZA1VGzfEOdHiE7DHuuTWGyKKtqBgnVLnzeo4q
+	 xSDWefCgQkqVovMSFzzNXPXzEqASmitXbT4FyEApoVT7eNYVOmkpN/ZcAQuM8g5gg0satIIk5sWu
+	 Sl1fRpthTo7zOcGoJBSexSzlRJUglCLWWjB5DFRFBPIZSlowLbLZz+jSKItej0ft7adjl5VYqKF3
+	 OS7PnomA+jobadNBzZhVzgUZTPk7QXKl7Bmg8X2qVz9xc0rZK1YfPsqnGEd8HuUTiM1JJWHua8w6
+	 v9HzzRNg2+YnhRbVsQXV0HLjZMFz0jySG6tLxP503/3aGj/j1/NpQeyULgAryDaoVcL8WyQZZMTn
+	 xeSIJ07bVa/7+I5hhRzqX7Z+ZR3V2on64jMnQT23/Tfoalq7T/9vHNDtpysMUMP0Geo86g4HE1ws
+	 /zsH1Ye7hD3nODym9WSsnZTELutMo6Bei1GHqbwVRYy+HHDPQ3RNo4LowjhMci5nTk7mxO7g==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:49:59 +0400
-Subject: [PATCH] i2c: microchip-corei2c: remove clients before disabling clock
-To: Conor Dooley <conor.dooley@microchip.com>,
- Daire McNamara <daire.mcnamara@microchip.com>,
- Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-riscv@lists.infradead.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 16:53:25 +0400
+Subject: [PATCH] dmaengine: jz4780: handle clock enable failures
+To: Paul Cercueil <paul@crapouillou.net>, Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, linux-mips@vger.kernel.org,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,36 +76,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <5920de06b81a7d3a05dc.1.20261129142048335570@1298662399.qq.com>
+X-OQ-MSGID: <df6806c347198b6261d6.1.20261129142150075443@1298662399.qq.com>
 
-mchp_corei2c_remove() disables the controller clock before removing the
-adapter. Adapter deletion synchronously invokes bound client remove
-callbacks, and those callbacks can issue transfers through their existing
-client handle.
+jz4780_dma_probe() ignores the result of clk_prepare_enable() and
+continues to configure controller registers, request resources, and
+register the DMA controller. A parent-clock failure can therefore publish
+a controller without a successful clock activation. Later probe cleanup
+can also attempt to disable a clock that was never enabled.
 
-Keep the controller clock enabled while clients are removed, and disable
-it after client teardown has completed.
+Propagate the activation error before touching the controller.
 
-Fixes: 64a6f1c4987e ("i2c: add support for microchip fpga i2c controllers")
+Fixes: d894fc6046fe ("dmaengine: jz4780: add driver for the Ingenic JZ4780 DMA controller")
 Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
- drivers/i2c/busses/i2c-microchip-corei2c.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/dma-jz4780.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-microchip-corei2c.c b/drivers/i2c/busses/i2c-microchip-corei2c.c
-index e5fa28f20228c..7e772893f4a4b 100644
---- a/drivers/i2c/busses/i2c-microchip-corei2c.c
-+++ b/drivers/i2c/busses/i2c-microchip-corei2c.c
-@@ -620,8 +620,8 @@ static void mchp_corei2c_remove(struct platform_device *pdev)
- {
- 	struct mchp_corei2c_dev *idev = platform_get_drvdata(pdev);
+diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
+index e610aba094188..c1438bf3336b0 100644
+--- a/drivers/dma/dma-jz4780.c
++++ b/drivers/dma/dma-jz4780.c
+@@ -902,7 +902,9 @@ static int jz4780_dma_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
  
--	clk_disable_unprepare(idev->i2c_clk);
- 	i2c_del_adapter(&idev->adapter);
-+	clk_disable_unprepare(idev->i2c_clk);
- }
+-	clk_prepare_enable(jzdma->clk);
++	ret = clk_prepare_enable(jzdma->clk);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable clock\n");
  
- static const struct of_device_id mchp_corei2c_of_match[] = {
+ 	/* Property is optional, if it doesn't exist the value will remain 0. */
+ 	of_property_read_u32_index(dev->of_node, "ingenic,reserved-channels",
 -- 
 2.34.1
 
