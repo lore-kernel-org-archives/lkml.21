@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795946951;
-	b=xg3ZTdlBJtUNWxwyXj2oo8F7/d5OKKUNYC8smkCuwkxqSmcGLH0kVkg4fcKVK0jO6+kO
-	 yUWZRYHzi69YnvA5+TvYDVn+5Jd2otDlincv90rL73KMSybQjGKV6G7SiCzotmxj3xyQb
-	 x836v9nkjuDiHEdJjoa69dfKD7uc6VLhl+Fx6aKafak9HuvaqVkVitCCjNRzhm9EfnWsL
-	 MfxrrS2claOhLpinAZ4XnlyYZGk/NJTitAZsKEgLZrtTVd2gKWchpKOx/SDlvDOPjNrir
-	 jgtQyqXVzPPmzk7xCW3XY4pwvcd/d+2W1MZc7hLGNO0uFyRYGq54SDxzzOhyeRep0vw==
+	b=5uGi3Ke9tpxPMkK+ER8dwVnMaPrEca2Db9rXm3P/4J7/ylgk5863em3+RXXnp8sZIgId
+	 JyYUQItnQ0fZG00ZQUYYvPFLwitCAmpCV2shpMQ0XVJJduUmoy7yJ1K3HWQCI9XoWAdn4
+	 cWN6t5zfLj3lJ7T1w7Uwgot0cez1hLh0jaQd88mpfc6ivzAanRTmBpbPMPiSK/zjHT002
+	 IZjNlQURUJN6scSKEi92H0pWw1hc/cBMf9cCufEE8DbhGQNz7DiTb8ipNr9gjkx0Mto7F
+	 MSqdZcMuknTMQBkzhcfm2NcKgSDsaZBPyfSa2UyFvUOTaz1sUiKxgy7h7xIrd92flKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795946951;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=k2F2AeC5bAaqsrsDi9GbXWh9gsEFwgYfJnUNo/fl9tc=;
-	b=P/W1cdph7hUTcNGW2RIF4NQQa66DNSrG23XPuRLt1EKVsmtuGEVRVvZcvbrODq7Qz3yi
-	 4EEbmm+imc1ggJ7z6yjTt8Noqxnl1AXRE6pjJ2wfBBFyaIyS+DH8PqmmXiavKvYTX1PVQ
-	 eKtgRB1X/gue+WhiXLSyx3Rr+nAn+ckRaXSNl7+6UugoSE/Vn2gen9bn1THKEG5iMH5fN
-	 ykrwV0G3dIq+B7pOMnc4fbXMPhFGhc+xNbBBpiGJ8X54Rs6u32vVujaizFqosXhRJK5fj
-	 o0arjXZ6fLgJlVEr6n4MATCeFvhdpdAR68pkbPgyNfZAz0tGDUUgB1rqGFUcBR2tuAQ==
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qbCQ5R6PbV/EsJLtswhQf92fs5tltMDUfu4hdVUAz5w=;
+	b=H4hAeuSIuTbz/0o/yTui6lO31Gwx8+XljI3BPoaCNO7BxqkSSbg2S0T8ajYRwle63xQJ
+	 LDlvD0Qm8xxyDC2WZ+9Co5JXUP0AxPNfWdSESKdF25IZgaSuQx1kknDg/LBf2OJAZZwS6
+	 fw8Q+D7enLlLuLWut3JLk8nzQn26WiM6I37dvLB67lart0ybo6Tahl0ZanyPeRgGBWdz7
+	 YJg1X2/cibf7KEAyZd/t54iczrJbVUvzH/x38SJ/TjmO951vlBH1vh4GP65/0zNbt2eei
+	 +vI9D2iB7HXS0cfKYkjmNWP+oAnOerrtz3DSFYfGUUez4pjmJFd8jxZFuHO4VcxSJqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldaZpGwH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8udjvDS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927AC606A31C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92835606A323;
 	Sun, 29 Nov 2026 10:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldaZpGwH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89491F0089C;
-	Sun, 29 Nov 2026 10:09:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8udjvDS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C70F01F0093B;
+	Sun, 29 Nov 2026 10:08:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795946951;
-	bh=k2F2AeC5bAaqsrsDi9GbXWh9gsEFwgYfJnUNo/fl9tc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ldaZpGwHueFikFWBFVdNHlOCFgUhDBxf2s9eZzczC2dx3BLZm6Hublb2q2sy4mJpi
-	 sRdihvf8aWqtuEQ8oMA4tDrxnpGWoAIuXtf+EzCYOsV3NTG/MiV6j3M0x1d/4I1cb0
-	 NaHyaJeIqE+QCX+MYuiFB0zBhSnhcP9xa7NiOfCiu3IsJ2UPLoX7+DQdEg44hqNfrW
-	 iu1AZ2RVPHaET1Uw7t0qY7GeSGfrkvwqp8PnIcE05XrQF4bsvGyzr0xSwg5vrRPB3C
-	 +gVs5gZK5QZ3iriTBzYDnw0b72IvfWYbikjhLqi99++0zQDywYLXGZKFBK46VPQE51
-	 WmRzRORl2DPLw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: snambakam@microsoft.com, Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Andrew Morton <akpm@linux-foundation.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v2 2/5] bootconfig: Support stacked initrd bootconfigs and bootconfig= selection
-Date: Sat, 28 Nov 2026 01:16:22 +0000
-Message-ID: <20261128011620.54399-3-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261128011620.54399-1-mhiramat@kernel.org>
-References: <20261128011620.54399-1-mhiramat@kernel.org>
+	s=k20260515; t=1795946950;
+	bh=qbCQ5R6PbV/EsJLtswhQf92fs5tltMDUfu4hdVUAz5w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=A8udjvDSzcKbNuRJoLshJEgChVlZlLfn6UC6VxgBdbO1YxlSPmWhAfPmYUzDrkE7K
+	 Qfv1fJ6JnyqNw5skJAYb8C+L5zPzkdzi7cuRX8sSU4NSb+M1xnKm2tsDoIn0JIiHdq
+	 4JwcT3Tb7bIdpXaBuhcr6zuDM2KzSByk6duWICrpWzhVoWwSJSFMUcjxLDLina6JXM
+	 llCwwkhzHtqiwZPVMeTU9DzX0ItUczIiKqmzwZpPMq6IOR78Q51ki6fCD2dr52exXa
+	 EoN2dHX+naAJmlK+XPyBOWeaAK4NZ83iS13YznVcRakJ33YqUsrLc2d7MUm37+jbjB
+	 +8LlaYZjWNYHw==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Sun, 29 Nov 2026 11:06:38 +0100
+Subject: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,596 +53,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2939; i=david@kernel.org;
+ h=from:subject:message-id; bh=v18LjUKX2xXVMC/ffVr+r77098g5DslESQaba6SkGTk=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2ovu7ebtW/+KbvAEK6wuqgs8+QvmuE/3385dXLmz
+ euuiYZfOkpZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjIAlOGP3zKHFycwty+33rm
+ iQQUvYxLW9nNVNKxXH596pHDvQ3XAxkZHtW5xBR3SJ6fz5pQrz7d1U0jk3dWN28A85erP6LZzIW
+ 5AA==
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Allow an initrd image to carry up to XBC_CONFIG_MAX (32) stacked
-"#BOOTCONFIG" trailers and select which subset to load at boot via
-bootconfig=[+][<sel>,...].
+MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+through find_pmd_or_thp_or_none() before verifying that the VMA is still
+as expected.
 
-When peeling trailers backwards from initrd_end, populate a static
-xbc_configs[XBC_CONFIG_MAX] array from the tail so entries land directly
-in forward stack order (0 .. count - 1) without extra allocations. All
-valid trailers are always stripped from initrd_end so initramfs
-unpacking is unaffected even when bootconfig is not enabled or more than
-XBC_CONFIG_MAX trailers are attached. If an individual block has a
-malformed ID header or duplicates an earlier block's ID, only that block
-is ignored so valid blocks (including block 0) can still load.
+Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+(hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+a pointer to a PMD table.
 
-Define block 0 (the first block immediately after initramfs) as the
-default bootconfig rather than the outermost trailer: this ensures that
-appending optional debug/scenario overlays to an image does not alter
-what bare "bootconfig" loads by default, and places the default config
-first in stack-order merging so later overlays can override keys with
-":=" or "+=".
+Consequently, we can end up interpreting the memory mapped by a PUD leaf
+as a PMD table.
 
-Note on command-line ABI: previously "bootconfig=" with an empty value
-was treated the same as bare "bootconfig". With parameterized selection,
-"bootconfig=" now clears any earlier "bootconfig=..." selection on the
-command line (for example, overriding a UKI's built-in .cmdline), except
-when CONFIG_BOOT_CONFIG_FORCE=y is set, which continues to force block 0
-so the Kconfig's unconditional-bootconfig guarantee is preserved.
+Let's fix it by performing the thp_vma_allowable_order() check before
+the page table walk.
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+by rejecting any pgd/p4d/pud leaves.
+
+This has high urgency, as unprivileged users can trigger it, although
+getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+in most setups.
+
+Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-Changes in v2:
- - Fall back to index 0 in setup_boot_config() under
-   CONFIG_BOOT_CONFIG_FORCE=y even when bootconfig=<sel> matches no
-   entry, and document why bootconfig_cmdline_requested() forces early
-   prepending only when no active selection is present.
+ mm/khugepaged.c | 10 +++++-----
+ mm/rmap.c       |  6 +++---
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
- .../admin-guide/kernel-parameters.txt         |  10 +
- arch/x86/kernel/setup.c                       |   7 +-
- include/linux/bootconfig.h                    |   3 +
- init/main.c                                   | 261 +++++++++++++-----
- lib/bootconfig.c                              | 128 +++++++--
- 5 files changed, 311 insertions(+), 98 deletions(-)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd9..b514ec59c810 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -652,8 +652,18 @@ Kernel parameters
- 			Format: integer
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 93d4a6f159e81..b133c378dac72 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1894,11 +1894,6 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+ 	    !range_in_vma(vma, haddr, haddr + HPAGE_PMD_SIZE))
+ 		return SCAN_VMA_CHECK;
  
- 	bootconfig	[KNL,EARLY]
-+	bootconfig=[+][<sel>][,<sel>...]
- 			Extended command line options can be added to an initrd
- 			and this will cause the kernel to look for it.
-+			When multiple bootconfig files are attached to the
-+			initrd, each <sel> may be a bootconfig <id>, a 0-based
-+			<index>, or empty (selecting index 0, e.g.
-+			"bootconfig=,debug"). Selected configs are merged in
-+			initrd stack order. Bare "bootconfig" selects index 0;
-+			leading "+" appends to a prior selection (or to index 0
-+			if none preceded it); empty "bootconfig=" clears any
-+			prior selection (unless CONFIG_BOOT_CONFIG_FORCE=y is
-+			set, which forces index 0 when no config is selected).
- 
- 			See Documentation/admin-guide/bootconfig.rst
- 
-diff --git a/arch/x86/kernel/setup.c b/arch/x86/kernel/setup.c
-index 19fc8e1714e6..b92482f2216b 100644
---- a/arch/x86/kernel/setup.c
-+++ b/arch/x86/kernel/setup.c
-@@ -927,11 +927,10 @@ void __init setup_arch(char **cmdline_p)
- #ifdef CONFIG_CMDLINE_FROM_BOOTCONFIG
- 	/*
- 	 * Prepend the build-time-rendered embedded "kernel" keys here so
--	 * parse_early_param() below sees them, using the same opt-in as the
--	 * runtime parser, plus the build-time CONFIG_BOOT_CONFIG_FORCE.
-+	 * parse_early_param() below sees them, using the same opt-in and
-+	 * index 0 selection rule as the runtime parser.
- 	 */
--	if (bootconfig_cmdline_requested(boot_command_line, NULL) ||
--	    IS_ENABLED(CONFIG_BOOT_CONFIG_FORCE))
-+	if (bootconfig_cmdline_requested(boot_command_line, NULL))
- 		xbc_prepend_embedded_cmdline(boot_command_line,
- 					     COMMAND_LINE_SIZE);
- #endif
-diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
-index 899cb7ac6b64..9b7f77c18c90 100644
---- a/include/linux/bootconfig.h
-+++ b/include/linux/bootconfig.h
-@@ -371,6 +371,9 @@ static inline const char *xbc_get_embedded_bootconfig(size_t *size)
- /* Bootconfig opt-in detection, shared by setup_arch() and setup_boot_config() */
- #ifdef CONFIG_BOOT_CONFIG
- bool __init bootconfig_cmdline_requested(const char *boot_cmdline, int *end_offset);
-+bool __init xbc_select_cmdline_configs(const char *boot_cmdline,
-+				       struct xbc_config *cfgs, int count,
-+				       int *end_offset);
- #endif
- 
- /* Build-time-rendered bootconfig cmdline prepended in setup_arch() */
-diff --git a/init/main.c b/init/main.c
-index f14780345051..fc3d8fe14e37 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -266,80 +266,117 @@ static int __init loglevel(char *str)
- early_param("loglevel", loglevel);
- 
- #ifdef CONFIG_BLK_DEV_INITRD
--static void * __init get_boot_config_from_initrd(size_t *_size)
-+static int __init get_boot_config_from_initrd(struct xbc_config *cfgs,
-+					      int max_cfgs, int *count)
- {
- 	u32 size, raw_size, csum;
- 	char *data;
- 	u8 *hdr;
--	int i;
-+	int i, total = 0;
- 
--	if (!initrd_end || initrd_end < initrd_start ||
--	    initrd_end - initrd_start < BOOTCONFIG_FOOTER_SIZE)
--		return NULL;
+-	/* Fast check before locking page if already PMD-mapped */
+-	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+-	if (result == SCAN_PMD_MAPPED)
+-		return result;
 -
--	data = (char *)initrd_end - BOOTCONFIG_MAGIC_LEN;
--	/*
--	 * Since Grub may align the size of initrd to 4, we must
--	 * check the preceding 3 bytes as well.
--	 */
--	for (i = 0; i < 4; i++) {
--		if (!memcmp(data, BOOTCONFIG_MAGIC, BOOTCONFIG_MAGIC_LEN))
--			goto found;
--		data--;
--	}
--	return NULL;
-+	if (count)
-+		*count = 0;
+ 	/*
+ 	 * If we are here, we've succeeded in replacing all the native pages
+ 	 * in the page cache with a single hugepage. If a mm were to fault-in
+@@ -1909,6 +1904,11 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+ 	if (!thp_vma_allowable_order(vma, vma->vm_flags, TVA_FORCED_COLLAPSE, PMD_ORDER))
+ 		return SCAN_VMA_CHECK;
  
-+	while (initrd_end && initrd_end >= initrd_start &&
-+	       initrd_end - initrd_start >= BOOTCONFIG_FOOTER_SIZE) {
-+		data = (char *)initrd_end - BOOTCONFIG_MAGIC_LEN;
-+		/*
-+		 * Since Grub may align the size of initrd to 4, we must
-+		 * check the preceding 3 bytes for the outermost trailer.
-+		 */
-+		if (total == 0) {
-+			for (i = 0; i < 4; i++) {
-+				if (!memcmp(data, BOOTCONFIG_MAGIC,
-+					    BOOTCONFIG_MAGIC_LEN))
-+					goto found;
-+				data--;
-+			}
-+			break;
-+		} else if (memcmp(data, BOOTCONFIG_MAGIC,
-+				  BOOTCONFIG_MAGIC_LEN)) {
-+			break;
-+		}
- found:
--	hdr = (u8 *)(data - 8);
--	if ((unsigned long)hdr < initrd_start)
--		return NULL;
-+		hdr = (u8 *)(data - 8);
-+		if ((unsigned long)hdr < initrd_start)
-+			break;
- 
--	raw_size = get_unaligned_le32(hdr);
--	csum = get_unaligned_le32(hdr + 4);
-+		raw_size = get_unaligned_le32(hdr);
-+		csum = get_unaligned_le32(hdr + 4);
- 
--	if (raw_size > XBC_DATA_MAX_PADDED) {
--		pr_err("bootconfig size %u is greater than max size %d\n",
--			raw_size, XBC_DATA_MAX);
--		return NULL;
--	}
-+		if (raw_size > XBC_DATA_MAX_PADDED) {
-+			pr_err("bootconfig size %u is greater than max size %d\n",
-+			       raw_size, XBC_DATA_MAX);
-+			break;
-+		}
- 
--	if (raw_size > ((unsigned long)hdr - initrd_start)) {
--		pr_err("bootconfig size %u is greater than initrd size %lu\n",
--			raw_size, initrd_end - initrd_start);
--		return NULL;
--	}
-+		if (raw_size > ((unsigned long)hdr - initrd_start)) {
-+			pr_err("bootconfig size %u is greater than initrd size %lu\n",
-+			       raw_size, initrd_end - initrd_start);
-+			break;
-+		}
- 
--	data = ((void *)hdr) - raw_size;
-+		data = ((void *)hdr) - raw_size;
- 
--	size = xbc_exclude_padding(data, raw_size);
--	if (size > XBC_DATA_MAX) {
--		pr_err("bootconfig size %u is greater than max size %d\n",
--			size, XBC_DATA_MAX);
--		return NULL;
--	}
-+		size = xbc_exclude_padding(data, raw_size);
-+		if (size > XBC_DATA_MAX) {
-+			pr_err("bootconfig size %u is greater than max size %d\n",
-+			       size, XBC_DATA_MAX);
-+			break;
-+		}
- 
--	if (xbc_calc_checksum(data, raw_size) != csum) {
--		pr_err("bootconfig checksum failed\n");
--		return NULL;
-+		if (xbc_calc_checksum(data, raw_size) != csum) {
-+			pr_err("bootconfig checksum failed\n");
-+			break;
-+		}
++	/* Quick check if already PMD-mapped before locking the folio. */
++	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
++	if (result == SCAN_PMD_MAPPED)
++		return result;
 +
-+		/*
-+		 * Remove bootconfig from initramfs/initrd. Since the initrd
-+		 * memory (including the bootconfig) is freed with initrd_end,
-+		 * save the original end to free the whole region later.
-+		 */
-+		if (!initrd_mem_end)
-+			initrd_mem_end = initrd_end;
-+		initrd_end = (unsigned long)data;
-+		total++;
-+
-+#ifdef CONFIG_BOOT_CONFIG
-+		if (cfgs && max_cfgs > 0) {
-+			struct xbc_config *slot;
-+
-+			if (total <= max_cfgs) {
-+				slot = &cfgs[max_cfgs - total];
-+			} else {
-+				memmove(&cfgs[1], &cfgs[0],
-+					(max_cfgs - 1) * sizeof(*cfgs));
-+				slot = &cfgs[0];
-+			}
-+			if (xbc_parse_id_header(data, size, slot) < 0) {
-+				slot->name = "";
-+				slot->name_len = 0;
-+				slot->data = NULL;
-+				slot->size = 0;
-+				slot->enabled = false;
-+			}
-+		}
-+#endif
- 	}
+ 	/*
+ 	 * Keep pmd pgtable while the uffd bit is in use; see comment in
+ 	 * retract_page_tables().
+diff --git a/mm/rmap.c b/mm/rmap.c
+index 81a97b94ca4b9..e7e2a0df1780b 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -883,15 +883,15 @@ pmd_t *mm_find_pmd(struct mm_struct *mm, unsigned long address)
+ 	pmd_t *pmd = NULL;
  
--	/*
--	 * Remove bootconfig from initramfs/initrd. Since the initrd memory
--	 * (including the bootconfig) is freed with initrd_end, save the
--	 * original end to free the whole region later.
--	 */
--	if (!initrd_mem_end)
--		initrd_mem_end = initrd_end;
--	initrd_end = (unsigned long)data;
--	if (_size)
--		*_size = size;
-+	if (!cfgs || total == 0)
-+		return 0;
+ 	pgd = pgd_offset(mm, address);
+-	if (!pgd_present(*pgd))
++	if (!pgd_present(*pgd) || pgd_leaf(*pgd))
+ 		goto out;
  
--	return data;
-+	if (count)
-+		*count = total > max_cfgs ? max_cfgs : total;
-+
-+	return total;
- }
- #else
--static void * __init get_boot_config_from_initrd(size_t *_size)
-+static int __init get_boot_config_from_initrd(struct xbc_config *cfgs,
-+					      int max_cfgs, int *count)
- {
--	return NULL;
-+	if (count)
-+		*count = 0;
-+	return 0;
- }
- #endif
+ 	p4d = p4d_offset(pgd, address);
+-	if (!p4d_present(*p4d))
++	if (!p4d_present(*p4d) || p4d_leaf(*p4d))
+ 		goto out;
  
-@@ -444,29 +481,92 @@ static int __init warn_bootconfig(char *str)
- 	return 0;
- }
+ 	pud = pud_offset(p4d, address);
+-	if (!pud_present(*pud))
++	if (!pud_present(*pud) || pud_leaf(*pud))
+ 		goto out;
  
-+static struct xbc_config xbc_configs[XBC_CONFIG_MAX] __initdata;
-+
-+static void __init drop_bad_boot_configs(struct xbc_config *cfgs, int count)
-+{
-+	int i, j;
-+
-+	for (i = 0; i < count; i++) {
-+		if (!cfgs[i].data || !cfgs[i].name_len)
-+			continue;
-+		for (j = i + 1; j < count; j++) {
-+			if (cfgs[j].data &&
-+			    cfgs[j].name_len == cfgs[i].name_len &&
-+			    !memcmp(cfgs[j].name, cfgs[i].name,
-+				    cfgs[i].name_len)) {
-+				cfgs[j].data = NULL;
-+				cfgs[j].size = 0;
-+			}
-+		}
-+	}
-+}
-+
-+static void __init report_bad_boot_configs(const struct xbc_config *cfgs,
-+					   int count, int total)
-+{
-+	int i;
-+
-+	if (total > XBC_CONFIG_MAX)
-+		pr_err("bootconfig: too many bootconfigs in initrd (%d > %d), ignoring extra blocks\n",
-+		       total, XBC_CONFIG_MAX);
-+
-+	for (i = 0; i < count; i++) {
-+		if (cfgs[i].data)
-+			continue;
-+		if (cfgs[i].name_len)
-+			pr_err("bootconfig: duplicate ID '%.*s' in block %d, ignored\n",
-+			       (int)cfgs[i].name_len, cfgs[i].name, i);
-+		else
-+			pr_err("bootconfig: invalid ID header in block %d, ignored\n",
-+			       i);
-+	}
-+}
-+
- static void __init setup_boot_config(void)
- {
--	const char *msg, *data;
--	int pos, ret, offs;
-+	const char *msg, *embed_data;
-+	struct xbc_config *cfgs = NULL;
-+	int pos, ret, offs, total, count = 0, err_idx = -1, i;
- 	size_t size;
- 	bool from_embedded = false;
-+	bool any_enabled = false;
- 
--	/* Cut out the bootconfig data even if we have no bootconfig option */
--	data = get_boot_config_from_initrd(&size);
--	/* If there is no bootconfig in initrd, try embedded one. */
--	if (!data) {
--		data = xbc_get_embedded_bootconfig(&size);
--		from_embedded = true;
-+	/* Cut out all bootconfig trailers even if we have no bootconfig option */
-+	total = get_boot_config_from_initrd(xbc_configs, XBC_CONFIG_MAX, &count);
-+	if (count > 0) {
-+		cfgs = &xbc_configs[XBC_CONFIG_MAX - count];
-+	} else {
-+		/* If there is no bootconfig in initrd, try embedded one. */
-+		embed_data = xbc_get_embedded_bootconfig(&size);
-+		if (embed_data) {
-+			if (xbc_parse_id_header(embed_data, size,
-+						&xbc_configs[0]) < 0) {
-+				xbc_configs[0].name = "";
-+				xbc_configs[0].name_len = 0;
-+				xbc_configs[0].data = embed_data;
-+				xbc_configs[0].size = size;
-+				xbc_configs[0].enabled = false;
-+			}
-+			cfgs = &xbc_configs[0];
-+			count = 1;
-+			total = 1;
-+			from_embedded = true;
-+		}
- 	}
- 
--	bootconfig_found = bootconfig_cmdline_requested(boot_command_line, &offs);
-+	if (count > 0)
-+		drop_bad_boot_configs(cfgs, count);
-+
-+	bootconfig_found = xbc_select_cmdline_configs(boot_command_line,
-+						      cfgs, count, &offs);
- 	if (!(bootconfig_found || IS_ENABLED(CONFIG_BOOT_CONFIG_FORCE)))
- 		return;
- 
- 	/* Offset of the init arguments after a "--", located by the helper. */
- 	initargs_offs = offs;
- 
--	if (!data) {
-+	if (!count) {
- 		/* If user intended to use bootconfig, show an error level message */
- 		if (bootconfig_found)
- 			pr_err("'bootconfig' found on command line, but no bootconfig found\n");
-@@ -475,16 +575,35 @@ static void __init setup_boot_config(void)
- 		return;
- 	}
- 
--	ret = xbc_init(data, size, &msg, &pos);
-+	report_bad_boot_configs(cfgs, count, total);
-+
-+	for (i = 0; i < count; i++) {
-+		if (cfgs[i].enabled && cfgs[i].data) {
-+			any_enabled = true;
-+			break;
-+		}
-+	}
-+	if (!any_enabled) {
-+		if (!IS_ENABLED(CONFIG_BOOT_CONFIG_FORCE) || !cfgs[0].data)
-+			return;
-+		cfgs[0].enabled = true;
-+	}
-+
-+	ret = xbc_init_configs(cfgs, count, &msg, &pos, &err_idx);
- 	if (ret < 0) {
--		if (pos < 0)
-+		if (err_idx >= 0)
-+			pr_err("Failed to parse bootconfig [%d%s%.*s]: %s at %d.\n",
-+			       err_idx, cfgs[err_idx].name_len ? ":" : "",
-+			       (int)cfgs[err_idx].name_len,
-+			       cfgs[err_idx].name, msg, pos);
-+		else if (pos < 0)
- 			pr_err("Failed to init bootconfig: %s.\n", msg);
- 		else
- 			pr_err("Failed to parse bootconfig: %s at %d.\n",
--				msg, pos);
-+			       msg, pos);
- 	} else {
--		xbc_get_info(&ret, NULL);
--		pr_info("Load bootconfig: %ld bytes %d nodes\n", (long)size, ret);
-+		xbc_get_info(&ret, &size);
-+		pr_info("Load bootconfig: %zu bytes %d nodes\n", size, ret);
- 		/*
- 		 * keys starting with "kernel." are passed via cmdline. When
- 		 * this bootconfig came from the embedded source and
-@@ -519,7 +638,7 @@ static void __init exit_boot_config(void)
- static void __init setup_boot_config(void)
- {
- 	/* Remove bootconfig data from initrd */
--	get_boot_config_from_initrd(NULL);
-+	get_boot_config_from_initrd(NULL, 0, NULL);
- }
- 
- static int __init warn_bootconfig(char *str)
-diff --git a/lib/bootconfig.c b/lib/bootconfig.c
-index cd5180a49117..95ae82735cd9 100644
---- a/lib/bootconfig.c
-+++ b/lib/bootconfig.c
-@@ -115,33 +115,54 @@ bool __init xbc_embedded_cmdline_applied(void)
- }
- #endif	/* CONFIG_CMDLINE_FROM_BOOTCONFIG */
- 
--/* parse_args() callback: flag when the "bootconfig" parameter is present. */
--static int __init bootconfig_optin(char *param, char *val,
--				   const char *unused, void *arg)
-+struct xbc_cmdline_select_ctx {
-+	struct xbc_config *cfgs;
-+	int count;
-+	bool seen;
-+	bool active;
-+	bool warn;
-+};
-+
-+/* parse_args() callback: track opt-in and update enabled bootconfig entries. */
-+static int __init xbc_cmdline_select_cb(char *param, char *val,
-+					const char *unused, void *arg)
- {
--	if (!strcmp(param, "bootconfig"))
--		*(bool *)arg = true;
-+	struct xbc_cmdline_select_ctx *ctx = arg;
-+
-+	if (strcmp(param, "bootconfig"))
-+		return 0;
-+
-+	if (!val) {
-+		ctx->active = true;
-+	} else if (*val == '\0') {
-+		ctx->active = false;
-+	} else if (*val == '+') {
-+		if (!ctx->seen || val[1] != '\0')
-+			ctx->active = true;
-+	} else {
-+		ctx->active = true;
-+	}
-+
-+	if (ctx->cfgs)
-+		__xbc_enable_configs(ctx->cfgs, ctx->count, val,
-+				     &ctx->seen, ctx->warn);
-+	else
-+		ctx->seen = true;
-+
- 	return 0;
- }
- 
--/**
-- * bootconfig_cmdline_requested() - Was "bootconfig" passed on the cmdline?
-- * @boot_cmdline: kernel command line to inspect (not modified)
-- * @end_offset: if non-NULL, set to the offset of the init arguments that
-- *		follow a "--" separator, or 0 when there is none
-- *
-- * Parse a private copy of @boot_cmdline (parse_args() is destructive) and
-- * report whether "bootconfig" is present before the "--" separator.
-- * setup_arch() uses this to gate prepending the build-time embedded cmdline;
-- * setup_boot_config() uses it for the runtime opt-in and to locate the init
-- * arguments via @end_offset. Sharing one parser keeps the early and late
-- * paths agreeing on what counts as opt-in. CONFIG_BOOT_CONFIG_FORCE is not
-- * folded in here; callers apply it where they need it.
-- */
--bool __init bootconfig_cmdline_requested(const char *boot_cmdline, int *end_offset)
-+static bool __init xbc_parse_cmdline_bootconfig(const char *boot_cmdline,
-+						struct xbc_config *cfgs,
-+						int count, int *end_offset,
-+						bool warn)
- {
- 	static char tmp_cmdline[COMMAND_LINE_SIZE] __initdata;
--	bool found = false;
-+	struct xbc_cmdline_select_ctx ctx = {
-+		.cfgs = cfgs,
-+		.count = count,
-+		.warn = warn,
-+	};
- 	char *err;
- 
- 	if (end_offset)
-@@ -149,7 +170,7 @@ bool __init bootconfig_cmdline_requested(const char *boot_cmdline, int *end_offs
- 
- 	strscpy(tmp_cmdline, boot_cmdline, COMMAND_LINE_SIZE);
- 	err = parse_args("bootconfig", tmp_cmdline, NULL, 0, 0, 0,
--			 &found, bootconfig_optin);
-+			 &ctx, xbc_cmdline_select_cb);
- 	if (IS_ERR(err))
- 		return false;
- 
-@@ -157,7 +178,68 @@ bool __init bootconfig_cmdline_requested(const char *boot_cmdline, int *end_offs
- 	if (end_offset && err)
- 		*end_offset = err - tmp_cmdline;
- 
--	return found;
-+	return ctx.active;
-+}
-+
-+/**
-+ * bootconfig_cmdline_requested() - Should embedded bootconfig cmdline apply?
-+ * @boot_cmdline: kernel command line to inspect (not modified)
-+ * @end_offset: if non-NULL, set to the offset of the init arguments that
-+ *		follow a "--" separator, or 0 when there is none
-+ *
-+ * Parse a private copy of @boot_cmdline (parse_args() is destructive) and
-+ * report whether the default (index 0 / embedded) bootconfig is selected
-+ * before the "--" separator, or forced by CONFIG_BOOT_CONFIG_FORCE when no
-+ * active selection overrides it. setup_arch() uses this to gate prepending
-+ * the build-time embedded cmdline, matching setup_boot_config()'s runtime
-+ * selection rule.
-+ */
-+bool __init bootconfig_cmdline_requested(const char *boot_cmdline, int *end_offset)
-+{
-+	struct xbc_config emb = { .name = "", .name_len = 0, .enabled = false };
-+	const char *data;
-+	size_t size;
-+	bool active;
-+
-+	data = xbc_get_embedded_bootconfig(&size);
-+	if (data && xbc_parse_id_header(data, size, &emb) < 0) {
-+		emb.name = "";
-+		emb.name_len = 0;
-+	}
-+
-+	active = xbc_parse_cmdline_bootconfig(boot_cmdline, &emb, 1,
-+					      end_offset, false);
-+	/*
-+	 * Force early prepending only when no active selection is present.
-+	 * An active selector that does not match @emb may still match a
-+	 * named initrd bootconfig; if it matches nothing at runtime under
-+	 * CONFIG_BOOT_CONFIG_FORCE=y, setup_boot_config() falls back to
-+	 * index 0 and applies kernel.* via the runtime parser instead.
-+	 */
-+	if (IS_ENABLED(CONFIG_BOOT_CONFIG_FORCE) && !active)
-+		return true;
-+
-+	return active && emb.enabled;
-+}
-+
-+/**
-+ * xbc_select_cmdline_configs() - Select bootconfig entries from cmdline
-+ * @boot_cmdline: kernel command line to inspect (not modified)
-+ * @cfgs: array of bootconfig descriptors from initrd or embedded fallback
-+ * @count: number of entries in @cfgs
-+ * @end_offset: if non-NULL, set to the offset of init arguments after "--"
-+ *
-+ * Evaluate all "bootconfig" parameters before "--" left-to-right and update
-+ * @cfgs[i].enabled accordingly.
-+ *
-+ * Return: true if bootconfig remains active after parsing @boot_cmdline.
-+ */
-+bool __init xbc_select_cmdline_configs(const char *boot_cmdline,
-+				       struct xbc_config *cfgs, int count,
-+				       int *end_offset)
-+{
-+	return xbc_parse_cmdline_bootconfig(boot_cmdline, cfgs, count,
-+					    end_offset, true);
- }
- 
- #endif	/* __KERNEL__ */
+ 	pmd = pmd_offset(pud, address);
+
 -- 
-2.43.0
+2.56.1
 
