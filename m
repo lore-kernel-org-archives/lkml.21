@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795919970;
-	b=37twMj0B2zN3vgZj/6HFtPS0yRUwOii921Dzzfa+SALBuCGwK6i0UCHNjYKrUXhCoJWv
-	 NZM3LrtpYWY23OD28Shdja5DBBXKspee769SXgMfeC70gKIhdnioVb6eAUl+AHzyXf6/D
-	 CcgWu9Uv6PSboJKPGrniweyjUqOAnvgk0ueva3FoshHiyw0PGnDU1/NMk1nzqx7sAMmir
-	 1h3dppj8VHvomkx3mxbP9IbEJveEs2ZDRpCCVymRrpAk16HGee/+u3FYP9wyb6oOYyxq3
-	 K1Hc3irRtE6ti22Ypn1vhHpIYGOmzh4gVC32idMFw6LfeWXxefol3xUiuQN2MsTas7Q==
+	t=1795919986;
+	b=UkKyGyQY2c9gwzpRcx8ZWiCR7E+rvRA2PLWAIdZX2VDS2VFN6spwD5vG+BUS7mWqFo3L
+	 F0oIJAf3nDLEUk5W3XpOcGTq47JkFY1QPgrlM0yjDX31Lujzlt+FOYnqpqPDV8EXUuS7y
+	 FzvIup3kHH6V3rp10SR0dn/17tAALmJQL/24FM/A/0PFQq9G+MHofuC008SPcN0nDHjU8
+	 eVz9cyFqnpJOSkVpK98Kv1SdjVcwR7O/OoZPu6Zjsj9Y+B1D8LUGlv8Au8HZpSyvmNdww
+	 SxYLe79o302qKJyQtofg8vxbBZ4c7XXD97B/GK7mWUEGsJOV4Kuz/bB+guEqkV05EUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795919970;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=UP56xp49nx1FGJuL50S92fOwh1ErDtFp2ZncMot91XcXM7bs5A4EamjM8+FFYo7OOITj
-	 +Zj//+84tVBRj/BWJ9EnpTTLyakiXmV7noJDwvn6/9R+nqkB8sDoT/rBz8yFCohCpGKGa
-	 CVCu+hnZc/SdVkAyBZPKYWrSmMosZM6EyNwjgbMX3fkuES3tr4yAw/cY+8tJJsAVZXMgc
-	 dc8vAZKVU5ODRIJpJYk0C4P8HzRM4a2A4VdsBVfcjH6rJmPxFz6PLTOChkAwh90WAmpt+
-	 wGcGpwa640t8R6rpVGVGXBxwodmz3+rNRuISntvC3uFA9CkCvtCR2jDzPwt5Zq9zV7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795919986;
+	h=DMARC-Filter:DKIM-Signature:Reply-To:Message-Id:References:Received:
+	 Cc:From:Date:In-Reply-To:Subject:Mime-Version:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:Content-Type:To:X-Original-From:User-Agent;
+	bh=oHPAZh3FQa77CCe5DNlXdO4BQe7qWKkc17j/l+acaz0=;
+	b=j9WqLhM/7xSQVVrxPWBRcwFLDt5XpEX6VRCjS2uODAZowjVj2On8Kr5W7R1Owe1P9nKe
+	 1BqY8yp5x6fJ2UCMBAaXqBVysDm7N8to4YRVjn3v355DidUcNWZ1SE1uIY8IxTN0lrlQt
+	 ztFUbT73i2ftqrJ9POVkEE9AgR757tP+ykIVupu3Kv22XrMN+tKytk3H636cYgPOg8nAo
+	 Llpl6VYBa11FicinzPrZYK0QIYk3StcKDY5bkZnn11x6Fw0o9ppXVtY6TO1l0JPFEUAHP
+	 4/RVHN6A/Rnpe3u1rmGZHrXe6ClLClUYufTqNjOSCzDD3T/LLaEkg6pL2tIoMR3m6uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=bWyPdH2s;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jRCWl4XY;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E83A0606A323;
-	Sun, 29 Nov 2026 02:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83A0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=OkTYXlOr;
+	arc=none smtp.remote-ip=209.127.231.42
+Received: from va-2-42.ptr.blmpb.com (va-2-42.ptr.blmpb.com [209.127.231.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D33F606A324
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D33F606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=bWyPdH2s;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=jRCWl4XY
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6AT2cjhX003114;
-	Sun, 29 Nov 2026 03:38:51 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id AC6C61203EC;
-	Sun, 29 Nov 2026 03:38:40 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1795919921; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=bWyPdH2sbKSqGDapcnGm5Xvc63jsC8xASTmlTp+S0XZdNAuXL3nRp6zuoj2HbH6zaLo56q
-	C9Ejh+Tc82Yry3Aw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1795919921; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0ef1+cqNWec1X+h1MrMRJK91yBfRKw+I8gcpqcORqY=;
-	b=jRCWl4XY6HIbLqbRvfPx398l1LJg0UmTeYRQQ0setPdBbH7UsSJ+c8f7I/rSaLI7YS/N9k
-	s/XESdwJYlhY2k/T9C4M9wppWcY4ZYkF2tM5J8dVVj9Jr3F1nbCVnBAN2X1d4qU3ZLuQyl
-	FEa/3ZdyUUxXN42VD2JImIdE0wy32V2bmaxchFMu+rmp0zO6EFAARzF1z1Oi6GdV6A8/hO
-	qR3Dk4AK3OUvK1eW7aN2meduHHPoVqnkZaIr0Bj4IuK9AiFrclUfnDgWvdCMh7Xs8zlstA
-	HDECyrJ5Wbos2U/uAH7dWH+IZ0pLfoG7XLl+FcF5Jblt/xPUg//DTAy7mZsWvQ==
-Date: Sun, 29 Nov 2026 03:38:40 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Stefano Salsano <stefano.salsano@uniroma2.it>,
-        Andrea Mayer
- <andrea@common-net.org>,
-        Andrea Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v5 0/5] seg6: add End.X PSP flavor support and
- selftests
-Message-Id: <20261129033840.46dc8c08c460a5d9914ee56f@uniroma2.it>
-In-Reply-To: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=OkTYXlOr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795919976;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=oHPAZh3FQa77CCe5DNlXdO4BQe7qWKkc17j/l+acaz0=;
+ b=OkTYXlOrDy95mhn3rwRQgX//RpLAF1Rq0jew19bPGUQu7Qs4fHAyCY7RnPjmUj4WtEXfjD
+ FT5ZCm34JdHBeW1jHqiYMiA2RTxjaIXyRd5Ynp03KcMT6gV6/Xxn4OyasaOmHKWu7m27Gb
+ J9XAjDjSb/59Du3JUphlPGeiFLfl/yhTPGUIleOReLU7YVpKX+5dfiBcEqt+BdD2s/kFGj
+ TpS9Plv3qk6hZMFQnNrUnlJZh9noPJggZPomMkov80cngVa08eEhMXFt1dtcUGQ45bSWBz
+ 9I/T+TOWo8xrTD/7HSlAo2UZQSfTtlsDM+88N1dEp1WI6a0w6rzsmRVSHxqB7Q==
+Reply-To: yukuai@fygo.io
+Message-Id: <7cae17a1-1094-435f-9426-c282b68894f5@fygo.io>
+References: <20261120210833.625156-1-kovalev@altlinux.org>
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 02:39:34 +0000
+Cc: <linux-kernel@vger.kernel.org>, <lvc-project@linuxtesting.org>
+From: "yu kuai" <yukuai@fygo.io>
+Date: Sun, 29 Nov 2026 10:39:30 +0800
+In-Reply-To: <20261120210833.625156-1-kovalev@altlinux.org>
+Subject: Re: [PATCH v2] md/raid5: reject an invalid chunk size when continuing a reshape
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,40 +61,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+X-Lms-Return-Path: <lba+26b0b9067+a572ba+vger.kernel.org+yukuai@fygo.io>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+To: "Vasiliy Kovalev" <kovalev@altlinux.org>, "Song Liu" <song@kernel.org>, 
+	"Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, "yu kuai" <yukuai@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+User-Agent: Mozilla Thunderbird
 
-On Thu, 26 Nov 2026 14:27:22 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+=E5=9C=A8 2026/11/21 5:08, Vasiliy Kovalev =E5=86=99=E9=81=93:
 
-> This series adds End.X PSP flavor handling in seg6local and extends the
-> SRv6 selftests to cover it.
+> raid5_run() handles an array that claims an in-progress reshape
+> (reshape_position !=3D MaxSector) before any later chunk-size validation.
+> It computes
 >
-> Patch 1 splits the final forwarding step out of end_flv8986_core() so
-> RFC8986 flavor logic can be reused outside the End path.
+> 	chunk_sectors =3D max(mddev->chunk_sectors, mddev->new_chunk_sectors);
+> 	new_data_disks =3D mddev->raid_disks - max_degraded;
+> 	if (sector_div(here_new, chunk_sectors * new_data_disks)) {
+> 	...
+> 	sector_div(here_old, chunk_sectors * (old_disks-max_degraded));
 >
-> Patch 2 uses that to add End.X PSP support through the same
-> end_flv8986_core() path.
+> The disk counts are checked earlier in this block, but the chunk sizes
+> are not: the md/chunk_size sysfs attribute and a v1.x superblock can set
+> them to any int value. The divisor is then zero for a zero chunk size,
+> and for any product that is a multiple of 2^32, since sector_div()
+> truncates the divisor to 32 bits, e.g. 2^30 sectors with four data
+> disks:
 >
-> Patches 3-4 refactor the PSP selftest setup/cleanup so flavor tests can
-> be added more cleanly.
+> md/raid:md0: not clean -- starting background reconstruction
+> Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+> CPU: 3 UID: 0 PID: 1414 Comm: syz.1.18 Not tainted 7.4.0-rc1-next-2026110=
+4-alt-syz-box-drivers_md_bcache #1 PREEMPT(lazy)
+> RIP: 0010:raid5_run+0x5a8/0x27b0 drivers/md/raid5.c:8116
+> Call Trace:
+>   <TASK>
+>   md_run+0xea5/0x2a00 drivers/md/md.c:6808
+>   do_md_run+0x32/0x660 drivers/md/md.c:6909
+>   md_ioctl+0x2ab2/0x4040 drivers/md/md.c:8541
+>   blkdev_ioctl+0x5a9/0x6e0 block/ioctl.c:798
+>   vfs_ioctl fs/ioctl.c:51 [inline]
+>   __do_sys_ioctl fs/ioctl.c:597 [inline]
+>   __se_sys_ioctl fs/ioctl.c:583 [inline]
+>   __x64_sys_ioctl+0x18a/0x210 fs/ioctl.c:583
+>   do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+>   do_syscall_64+0x112/0x630 arch/x86/entry/syscall_64.c:89
+>   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> RIP: 0033:0x00007f562441a40b
+>   </TASK>
 >
-> Patch 5 adds End.X PSP connectivity coverage and updates the selftest
-> policy parser to accept an explicit action field.
+> Writing 8 (bytes) to md/chunk_size, a non-MaxSector reshape_position and
+> then RUN_ARRAY on a raid5 array is enough to trigger it.
 >
-> The goal is to make End.X PSP behavior consistent with End PSP, while
-> keeping the selftest structure easier to extend for later flavors.
+> check_reshape() and raid5_start_reshape() already reject a zero chunk
+> size, but an interrupted reshape is resumed by raid5_run() itself and
+> goes through neither of them.
 >
-> Run all srv6 selftests on debug kernel. All passed without error.
+> Require mddev->chunk_sectors to be a power of two of at least a page,
+> as setup_conf() does for new_chunk_sectors: max() lets a valid
+> new_chunk_sectors hide it, and setup_conf() copies it to
+> prev_chunk_sectors unchecked. Also reject a chunk size that makes either
+> product overflow int.
 >
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> [snip]
+> Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+>
+> Fixes: f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 r=
+eshape")
+> Cc:stable@vger.kernel.org
+> Signed-off-by: Vasiliy Kovalev<kovalev@altlinux.org>
+> ---
+> v2: also validate mddev->chunk_sectors, which max() could hide behind a
+>      valid new_chunk_sectors (Sashiko review).
+>
+> v1:https://lore.kernel.org/all/20261120184801.614123-1-kovalev@altlinux.o=
+rg
+>
+>   drivers/md/raid5.c | 12 ++++++++++++
+>   1 file changed, 12 insertions(+)
 
-Hi Hangbin,
+Applied. This is a corner case and I don't think user can really reach this=
+ problem.
 
-thanks for the v5. I'm looking at the whole series and I will follow up.
-
-Ciao,
-Andrea
+--=20
+Thanks,
+Kuai
