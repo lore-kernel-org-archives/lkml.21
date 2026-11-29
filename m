@@ -1,97 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956621;
-	b=PeUI5wwMwfQLgozMusWBy/D1MI3hJM8dtA3jK0+bfIqpYosQDb6IM9Hvv1m0hWNzGMnT
-	 ZEC16zszbQLJntLcqh2rLG8gr6tpJ4/vx8PtEtFti3XiiG6cuU26uhr4Wx4enLcL1udoR
-	 NX7LlHombORmzUbhcz3Ekez3nCTA6tmsDNDB0EZSBL/OPG0REZp7PoGhLq7CsT7yxT7ws
-	 zjHq/9QANbG8BdV+kM8Y4RswQ8BDJsP+pNj2CtyDjgp5KSYplWp2PqcvR3x2GOO+o09Eh
-	 bu6nO/3FpkMgL44pKdj/fl/Fu+8nltjmrirk8YGxVYKh2SJyy1rYKQZyEFP3Uo4aCsQ==
+	t=1795956733;
+	b=LjmECctCiy3c6YkdLYsbtg74onVHAz2u0bDMmwdtXR1bGXyVsAEDEHx+EbObilApWnbz
+	 ALfoNRMqpv1yliDExaUlR68U41XWQvKFW7WjA+rO0G3WjzvTzNB3sqI+nsIIbnEUmylZJ
+	 5umViKxA1FgSZ5lcC3X5FKuWJ6w7/OiJC9RXJPR2CEPm7Hw5yH5RWF+5N2E43I8GWgMpK
+	 /1IkSKDt2qEjtxqP/QGCr52nsVnA6AfvbZi1WjzksbRd3M6KMLRePMcGxc3nWPYSFFhop
+	 bZNJdOpCYLmAEAfvqBkVBl25EqhJoUIFoRBsuGKxMIfZhHwxAkkSt2x5j1ZdMXKs7Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mu7TbOTvalcRlWzjLlVCnxi4bTObH9GMAYbM+uO1kYQ=;
-	b=TOz+40z6ZxE/zPwUiyrssTXK7fVHjoloSzlRcMFURZeMCBQ13tKoH44qejpBOzIXcqlE
-	 HqP7QhEBdzBu9rlDCc6PBKrgZw9RP2Ov8WYV5Mma1SpGOvAbQ8B9KD66SBSVP4CvYoVlH
-	 yBha/fac7ONdkVHcV5dDrMd1YLaDuoDfyExmWmBEteumfoAyU1p+m52iRrw3J+jFVlL0u
-	 iLLQuKpJ5Beg5LwpCB+z5uZi9lMekZDLecV0yJ1zEcXXNO4PlvvU5z6byiEgU6FG78IFF
-	 m+7pZtI5cd88e9WHkr4OxmJFHyAe0rJD6FbS13eRtN5TX2IeIamCiIwIwjW4amF6Evw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=1Y0JtwhI5zJutsMiptMKzkPnYd9NKPPz5IZbebiZByQ=;
+	b=L/wkw3yo1Mrypp+0osb4HqDObUBRz+Pef0YPxq+M8rq5COosTxPc4HqRWCu+UmKBZSOe
+	 z+3xAChDKED3cS5T+a4r/IzsRULNGX8+HnaAtPjHPibPFNb2iBsXZCrG/x8em3u5E4v3x
+	 8hRlzknpN7HAGB1izPPOfwQio38RCKuxQMQ8Ax19WxJ9PZcctiaF/0c1/ebPl4THGDcN7
+	 6E8BS41CLrg0Ai8+vsJohvqeozNr7095h8/TtcQpktzIkatOqXP3V1pOwmjAOZIohUM/U
+	 UkZPX75hNwN7oAxgF5pGMZG98CbeApFWJKYE7PCuzwMEOdFETfSWcUGUNy6/jZiI2BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jHvPYB8Z;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nban7fm9;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4AF606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:50:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D4AF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44804606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:52:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44804606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jHvPYB8Z
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdece95eca4so855899a12.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:50:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nban7fm9
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41b099809so8012709a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:52:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795956620; x=1796561420; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mu7TbOTvalcRlWzjLlVCnxi4bTObH9GMAYbM+uO1kYQ=;
-        b=jHvPYB8ZRQkE8aO+Ila8OaZJsvmuOHzftdznOzrxSIL5EeqFgBUtQ0Gm6Jytd+XYbT
-         09n/9ps47ZOxUAF8RCpv5/Vv0gx7BP9UQJ/6vrOgpf2XEe2fZwqyXJPuFONPUtsPwPQo
-         U+2XoCJ0tHThjGjTQfgGSCeMhl2iBT7QWt81m5SPBoa40TMCl3bFRJykLSyCNf187rGh
-         TX9/DhmzDyM4ksht3tLTNpnPEtdt2CCOXMJK9wboHEtd6JVURkSURTc3DRMRVf+L3xX9
-         LKIs6nLvhJWyBX1XOjqfoaRuF5qn8Hqh/1j+vSQ8pP3GDVFC5yYdsrecOtrDRGoiQnJ+
-         E6SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795956620; x=1796561420;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+        d=google.com; s=20260707; t=1795956732; x=1796561532; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mu7TbOTvalcRlWzjLlVCnxi4bTObH9GMAYbM+uO1kYQ=;
-        b=iJWfMfeNj+Nsf7/aDyM6qr/quTHvc7MzM0pOdiH1WmUdKKEC7+F9MVJ0009F8Ri/em
-         WPR4uHqFPXz2mbOsp2xv580PsFEPvBMTQgURSpNlpFRBK2LhG/3lPAlNM3t7dsxP6VsZ
-         5NL2syAWQQyKaZ/EHIZF9+Y1Upv/+AmUJINIHsMJY/CELxm5EcH7fpB9e+/tfyg1p2yM
-         y2Vc/jYOSnowF+LCahjzf4HZuZh6N8Gl/hB8d0Sf6HgcwpVN5RIRQIl6yjeGzYS66eS1
-         wZStiQdL8cHXCd6mFAnex2ao9VOrmuZpo3xDdaW7NTK5HYLlCYJxMVJTw9fBGNPRrQkY
-         dvsA==
-X-Forwarded-Encrypted: i=1; AL+hErFUMo3/3uEIwcq8hGSCP+U5Y6UZde5xAqWQN89tZxEa997fyPlyY2qDr7xO2UJOYsumckqEXvxm2I2guBc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/P6l5Wjc+ntOrCinTHpCBd3yLKhDV54sk1xhh0e1ijR7K6urqu
-	PDTpOzWx8gxoNRjhDyDK07AfKobLnESQr191TU30EJ51vwpXH1cvunEg
-X-Gm-Gg: AZFdTZdwmmIqikwPWJKpy3KIW3RXfh/HSpB7F5opsYcyWsq26Hc+ePCcpgmQ8P3/eCe
-	611hyHDgP5B2VcdE1jrd7TmS1EZ2rrjORVZ+AnY6olLKCzDYW3XUIbvQd6veAHO8VfXFIF/kapl
-	8oVs0iR9YV3k+I5AEFXUNYaSVvYCmoRiJ1gUufKu3ZGtSyIw7caUStVYP4g4cA91Aw7pVAYkS9S
-	w4/cyiEfrtfx5V+tq87jSLon/b90eCBAQdM5VVjWXsRZuLZCZJ0JPFs+qVmwSm9vtCUyAxB1Eoo
-	usu1s+sRXlodqhqv+1oEgnkmkMV2zg/a+lyiTDZhgDzQbdLZeqQSMgNm73QZOlOUQYZXhHNYE4p
-	yQyzOHUnSEgd4S/VF4QVgBxTET5JhzkTq/kz7AwwpG3EV6VUrhJvaf0X0R2U1TIBBJDVKZmUt9+
-	L44R4iQBWcTlvdkw67gHA1JY0bSKSB1elVia+MnCmUQAii/yatlHw1BmSziv5RmyqSp3vwGx7gU
-	08YXfHXRdbsb22z9jTsBImTRwUbmknVB6R0mXjNxdspTQTUQCsGtXmnuGA+/6V0CGhPZmAFSMRO
-	ZXvMCDQy8Mz/XQ6LVYBWu9vTyGiSSuPR8+W5DYgx6sMT
-X-Received: by 2002:a17:90b:3810:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b41c9cf6famr28284358a91.27.1795956620590;
-        Sun, 29 Nov 2026 04:50:20 -0800 (PST)
-Received: from localhost.localdomain ([61.255.248.240])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d639fdsm50677365a91.10.2026.11.29.04.50.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:50:18 -0800 (PST)
-From: Song jeonghak <thdwjdgkr123@gmail.com>
-To: Richard Weinberger <richard@nod.at>,
-	David Woodhouse <dwmw2@infradead.org>
-Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
-	Shuai Liu <847807867@qq.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+250fde257a3eebba4426@syzkaller.appspotmail.com
-Subject: Re: [PATCH] jffs2: keep alloc_sem held when a write retry cannot reserve space
-Date: Sun, 29 Nov 2026 21:48:04 +0900
-Message-ID: <20261129124804.93427-1-thdwjdgkr123@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261102173342.314251-1-thdwjdgkr123@gmail.com>
-References: <20261102173342.314251-1-thdwjdgkr123@gmail.com>
+        bh=1Y0JtwhI5zJutsMiptMKzkPnYd9NKPPz5IZbebiZByQ=;
+        b=Nban7fm9cRhqWnw2zG9M3QbF0CNpZs9xdH3NV2VhH5QHvyMyUiSzSYdjCShdrAa5zY
+         5vShSEVV5ootcG6Z7zx7w8t+EPgVbRpY45FDHP4izu5cWqmmpfgCryKT96Re9znduqvJ
+         v0JjuZ+7T5Rk7uHCLojOoIw8KuzSZeXAREvf/LxswDDwrXTkCHgzskvuFlU6EDXeK4an
+         XMD3Op15G3eSju6C0SrXwenD8dRdiZ+hKygt5fCFiVpoylpnCsxZP9SdPGE/rW7uanCo
+         Igqqim8xyUZ8qz3r8bpUpScBQHLHIkMduQ/f76ArG8fUJ1RtHSl6UEijWdJFN1iEWygD
+         ywaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795956732; x=1796561532;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1Y0JtwhI5zJutsMiptMKzkPnYd9NKPPz5IZbebiZByQ=;
+        b=h4yuZgJuhhWs/ahqol63//rCFKKDD/oM6LIBuGBtOwrSqBPF1SRcdSJCiBZk8N/35C
+         5Spv/+KzHdJJEwW3B9jVSkhBcEV60kNFgyeD023ggFOEQiUjdpN0UFbyK8c8N0Eguukr
+         cpL8SXs7Gq1r0+DZQ3h/QIEQGHtQ+GwptVLoH3kyhdrIH8QpartWMptFd/G4a6rC32lE
+         cP5KF0fAH1uG1pygfxktjQwo0QMKNqkRHp3SA/DtWGyxeEoxnFqD5ZhdBdhGJMy7bIXP
+         DBeJOen+93B18+3ZeOoXMykaSCD7rTAsBrrG1uwTgYg2rKBtlS8T1gdPxAoo6boaWYJU
+         rwtg==
+X-Forwarded-Encrypted: i=1; AL+hErFTUcWNFCaF9e/r9aWiQ+J/5XC3FAMqO4tKC2IH2wbn7okcWD3oZ7+qFyFSvAPUxUdZ7AdrUx0pEUQAwOY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+b0OitUSFrNsOoI59XiAnww2KuF0Ip4XHKqwEASmXMUvX4HKBQ
+	Y/ZGOfGZ6xJBrR8XgXAJ4mA/88UkFwenETKGia3Nldahq4VTXKjbgnC6mzFYIhz/XuvXMuNEXXT
+	Cy5QXLY62yHccAFTGXxw1lGZylMbJaQ==
+X-Received: from pjbta8.prod.google.com ([2002:a17:90b:4ec8:b0:3b1:4df2:459b])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:5244:b0:3b4:fd89:5f57 with SMTP id 98e67ed59e1d1-3b4fd8969b9mr13945391a91.35.1795956732418;
+ Sun, 29 Nov 2026 04:52:12 -0800 (PST)
+Date: Sun, 29 Nov 2026 12:52:11 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,23 +75,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129125211.1181693-1-zhenwenliang@google.com>
+Subject: [PATCH v2] seccomp: Use wq_has_sleeper() when an unused filter wakes
+ its waiters
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Kees Cook <kees@kernel.org>
+Cc: Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
+	Christian Brauner <brauner@kernel.org>, Andrei Vagin <avagin@google.com>, linux-kernel@vger.kernel.org, 
+	Bradley Morgan <bradley.morgan@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Richard, David,
+__seccomp_filter_orphan() checks waitqueue_active() after
+refcount_dec_and_test(), which is not a full barrier, so a waiter in
+recv_wait_event() or seccomp_notify_poll() can read the old users count
+while the waker sees an empty queue. The wakeup is then lost and
+SECCOMP_IOCTL_NOTIF_RECV or poll() keeps sleeping. Use wq_has_sleeper(),
+which issues the smp_mb() the waker needs.
 
-Gentle ping on this patch. It fixes the double unlock of c->alloc_sem
-reported by syzbot when the write retry in jffs2_write_dnode() or
-jffs2_write_dirent() cannot reserve space.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Shuai Liu has independently reproduced the bug and tested the fix on
-v7.4-rc3 and replied with a Tested-by. The patch still applies to
-next-20261126.
+Fixes: 99cdb8b9a573 ("seccomp: notify about unused filter")
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+v2: Shorten the changelog (Bradley Morgan). No code change.
+v1: https://lore.kernel.org/r/20261129024631.271472-1-zhenwenliang@google.com/
 
-Zhihao, I have added you to Cc since you have been reviewing recent
-jffs2 patches. Any comments would be welcome.
+ kernel/seccomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Is there anything else needed from my side?
+diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+index 3eecba5ccdef..1f48bfdb3076 100644
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ -534,7 +534,7 @@ static inline void seccomp_filter_free(struct seccomp_filter *filter)
+ static void __seccomp_filter_orphan(struct seccomp_filter *orig)
+ {
+ 	while (orig && refcount_dec_and_test(&orig->users)) {
+-		if (waitqueue_active(&orig->wqh))
++		if (wq_has_sleeper(&orig->wqh))
+ 			wake_up_poll(&orig->wqh, EPOLLHUP);
+ 		orig = orig->prev;
+ 	}
+-- 
+2.56.1.839.g22a8290db9-goog
 
-Thanks,
-Song jeonghak
