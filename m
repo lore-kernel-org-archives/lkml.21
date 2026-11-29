@@ -1,76 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959554;
-	b=MQ7yTWXJgRACKGqgBr04t6teHj5vwDYneJ+0RS3IZmtFdLMh4lM9QAROj1dHM1R2VbaM
-	 8njh/5W0vVEwYQ91HN6Qk6sneLhwcXigNqOzX93A+lFV3nYYc7GprgpxXj7HHoOH+m9rG
-	 JPLzllZnak6huzcfHSxtjhrB4rzaY50ClnvUC0HfoTB/LBnPdsfqsXXcDlEFJZp0iyhTI
-	 E1VEghIARVMq5RLrg7jj1l4/ocnfXHt+YMl4pj3x232sSQ8TlQoQ45T/36wr6DJP921Rj
-	 VcqHIFeUyumrAOSu5GoV/pj2ELMd4Dmi+mY9P/tAbD6oIMc8Zt3y9fTnf+tywKSQgfQ==
+	t=1795959620;
+	b=egOrdYnNPQ+GwyyK53QWCcnKUngGBIs6tttBWS8+Hke2U9ilo6IrCyVEJSc3aM9hAD3D
+	 41UEJKoLKElaa7oBxZ5AP/JEJNiEFwDIayykUfrZ5IJ9hMddplZy9mCyn4+YSVtO64XW4
+	 NsTdZkYXdO27tpGi67S+Y8DToV4yeQVzbLoGC+mfNEBeRM5CJ7SQJw55zdq5JJCl9fAGH
+	 AAa7puqsd0KvUukq0/yMgbfYdGERpM1FRLDCogFidKeJ+/5mnSgW+y7vTEwMvkCmFt1TS
+	 8YS58zm4VlgtGLy46/nZsbzMMn9lZOfoWReNc5fyVY2NUkuoICCT8eVUqKFAioVHURg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959554;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IPK6NiTqW4IQdmIC0SEraI2nqExtIOmfXNVa3yu7aYA=;
-	b=PTUp6SCN1j8CiI3MvDeufop47guzVTYrrMx345K2YtYAOf0MP80KijMN01e/XbV03u+z
-	 dNdLaSynWgvfQZLst1ogISz4+yL8At8tZm36LHf/U1mrlmcQZzrhz3Wact6WtBPGcYjtU
-	 NMkOLJtsqz3L3IPk8gd0JdIz27sodBipG3zUiB3b52GLMOwG0EjHTje3Eq9kaAqtXdNvD
-	 rvaZuoRA/2FcHxTtUevrtXl+VJRGW0TFyYTrqtk43xBWhEEi0o6YoDpLE9Ez00oGfPudG
-	 7LcrECyxWYhqgr66OUGybKjwzwEIZVjuTpOBHJe+PsqauEnG/ZfPhO79DQRxUqZ4P8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BVWZfnfoBsPVq5HtDzs49BLJPZOblp3rXTnloC64goI=;
+	b=g6d+d41M+IyLuhxQpxNAsskROguqpNt8ay61kOXQGtFk8iURdkkZGpK7D9+WshO3qpSx
+	 0+Ons1tfJrHUcCel0aG7uewrP0T1mErxrVn8JLZdPayry6aW0t5KPt8kao1JlSyCNaZWE
+	 k8o8OmlJaWBlIm5IHgX0zYbmXdjFxlBn5jtGckiVC7SnTauJugKSZpulbI9jZoekLaVP/
+	 r1mpp9kRU2qQsxTDyUpMdPnpO5jzeLj45ey8mZFYACu2OFdPGKm6NnTKpqaasRgyjJPQQ
+	 O3hqOUTHHlv4EC18Fnq+D1O5xclwLOhVRmhIcXIZZZNWIy3Q/6ompKGMouXpaOrCw+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMxrWEMq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMyQF8uj;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3196C606A329;
-	Sun, 29 Nov 2026 13:39:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB48606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:40:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB48606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMxrWEMq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588B81F000C1;
-	Sun, 29 Nov 2026 13:39:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795959553;
-	bh=IPK6NiTqW4IQdmIC0SEraI2nqExtIOmfXNVa3yu7aYA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WMxrWEMqSl8tn3xnhLqlXR1Uhcio8+yavjeVD+zviIpem3XmEqEksPU/7U90oBBMS
-	 br56lZfy+DGueuFug4pw9LBpl8YznfxM2kFcAsIUX4TMAZN3AIyYF6fRRifXYbaCiz
-	 KP2Tvq7CtFKnBFav8JpCkwHIIfCBU53ShaLVBvTIwwbTEPioZm7ufY5S1JaiCutS1P
-	 qyP96qW+ZxIHsr1ooZzIWYNeUUe0fMhbNIG2+SVHiwewComjRDSVFuu1Vifb3MYfMQ
-	 OqDh3UZG/HYv406vOJJo0Q5RqY4/7679AiEDOvoamFWjRzIH6l5+SN4fESOgi7XAbT
-	 RTe+ggl1gDE1A==
-Date: Sun, 29 Nov 2026 15:39:11 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Willy Tarreau <w@1wt.eu>, Mark Brown <broonie@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
-	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <20261129133911.GK774860@unreal>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
- <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
- <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local>
- <awjopqoCJqwChwnF@laps>
- <awlCy3vDs0fKx1ku@gremlin>
- <20261129131317.GI774860@unreal>
- <awwqQQ61mfpfOlmv@laps>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMyQF8uj
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3ae6b4c669fso8068009a91.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:40:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795959619; x=1796564419; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BVWZfnfoBsPVq5HtDzs49BLJPZOblp3rXTnloC64goI=;
+        b=rMyQF8ujsDM0q95ccNRLCq5IDZBnChEc6bSMborKhrXiNIP2Poy0hugxcHCLWU2ywI
+         Cq6WNM+6gogUNzEwZdzvGyl54vw+dmU6vzjrbr1lsZiUetrlW3PYkCuk1WavsSZDCoPT
+         bZqVyBjd3LNjJ4+jMHuPahE74vHKBJSJaAbu0ER/2ZVE91v9+LN5gMgub27qePWaAbWo
+         /smCNHNIJt6g9at1L0/8LTYYjSqIfNeuAKGaUaX/Gpl41ZLzZI0KC2O34VXxWYeDJncM
+         +N1NJxEme3QttNdaw312a4WSfuOGImUiPk8xD1Ny0P33hawMWzBD7K9LYX20ou/NbHUY
+         OEEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795959619; x=1796564419;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BVWZfnfoBsPVq5HtDzs49BLJPZOblp3rXTnloC64goI=;
+        b=ILMv9UUu/kpPA7vF61wjx3+hZkFgAeUXfZXJJuOlHdLgMQt50B3UkGYovIxO+GvW/+
+         I2rNvvczgsIdrF8Zq0uJqdzE5gv+f2we0gK4nyPOiLOOSQgqhmSC+nI6WjILvPP31u5K
+         eQ/sE3psh5kt+pAd5g2nbD9VoB5cTLOo39qZkMG8S6i3mZPQVSvVIcsMmi4hAyf5VkF0
+         GqYIwjYRcUFauLwmSH2mygIlO5kd3PGDj8v6UW3I/uHlDLieb6/5lHJGYfJfNPf65mle
+         TKSJdkIvf0TuFuiKnseVyHfcs0aQ1YIqIfcpXA/rbRCg40dHX+u/1qTkeYpEEt5/iOVU
+         WZ+w==
+X-Forwarded-Encrypted: i=1; AL+hErFTxXz03AkcdcKA379p+q1vRovMmBIhhw3DnNUhAa923iwgTLtq1MjtjWZh4e2HjylMFCyv1pPWpbppyBg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/JAArYHDdsXxgKpq5SoBvrwlDhqL9kA81uYltTqEb6qpZ1eG+x
+	qoFubAg8/GXbUvdMx3tYZYq0isiuBoHzXc7aIKbHw3nzTI7ilab50OAy
+X-Gm-Gg: AZFdTZfvw/jWOMd9tgW/CFfwcoq/j4E6nnjhxiZ9CMF9atiae9XR9Si2zIAGRJeOdfC
+	NGSMcdQIU0/q4PF2JDxd/NNFN5YcIrgyTOiXq/IBnJfExNEZ1H0QCbceGuMe9ozWfZTgFkH0SFt
+	h2DK2gpb4Mrx7nCMw4qXVZ5fh5yuWYZk8rSye58fFDkcJjsXL/g1Zq10xZZ21MD9O5H4C6QidfW
+	ySya3NAJ8Lfk+iScNv7DFMymr07jKIAGF7yIRV6cmjVVoAZQ4YL8gpR+6xX1KkY4EUXf7pgJrTQ
+	9Y1Tgae+FHry58uFcEm823D8K2aZnMJOiMWkfOX6djdeDPFCesXPa5eNx58LFPez4SX1jW408D/
+	BFfQkxIo6ha/J9b2sC5cETmUntP6Q184hCRCBcF++Z1+JY5miNOA5Z57Yf9EIvIkpdmTtZVyy3l
+	yOr4MeCw3pVkEghfVw7h9BfNTv4grQXfEOzClnto/3gggiwFH4Y+kDO+obJdRCjlLXTfVCo+aVX
+	51dRAnqKdDaZm7XNY7WfBrwhEIMfcA9p/5UNlzQdx3PtXX9k/p3AKTQDCuxh5LR7mr4NeEiAxzB
+	solARMREFte9NPuozUfmf2pHpc6XHeI=
+X-Received: by 2002:a17:90a:e54a:b0:3b0:9310:b255 with SMTP id 98e67ed59e1d1-3b41c961506mr14393461a91.36.1795959619184;
+        Sun, 29 Nov 2026 05:40:19 -0800 (PST)
+Received: from thangnn-ASUS.. ([2a09:bac5:d459:2e1e::498:15])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b457a58d04sm20797724a91.0.2026.11.29.05.40.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 05:40:18 -0800 (PST)
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+To: syzbot+a262610586e32d5c8d7a@syzkaller.appspotmail.com
+Cc: aconole@redhat.com,
+	echaudro@redhat.com,
+	i.maximets@ovn.org,
+	netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [syzbot] [openvswitch?] BUG: workqueue lockup in ovs_dp_masks_rebalance
+Date: Sun, 29 Nov 2026 20:40:13 +0700
+Message-ID: <20261129134014.116386-1-ngocthang2710.1999@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b0b0348.8ccee5ca.1045fd.0298.GAE@google.com>
+References: <6b0b0348.8ccee5ca.1045fd.0298.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,31 +101,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awwqQQ61mfpfOlmv@laps>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 08:36:01AM -0500, Sasha Levin wrote:
-> On Sun, Nov 29, 2026 at 03:13:17PM +0200, Leon Romanovsky wrote:
-> > On Fri, Nov 27, 2026 at 09:18:34AM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > +cc Laurent who is probably interested in this and AI policy stuff in general.
-> > 
-> > <...>
-> > 
-> > > P.S. I see you have cc'd (what I assume are) a list of interested parties/those
-> > > who contributed AI-related documentation, as a member of both of those cohorts,
-> > > could I ask to be included going forwards please? :)
-> > 
-> > Just subscribe to workflows@vger.kernel.org. It's all about AI these days.
-> 
-> I can ask helpdesk@ to create a ai@ mailing list if folks are interested.
+#syz invalid
 
-I personally fine with workflows@, IMHO this is the right place to talk about AI too.
+This is CPU starvation of the per-CPU kworker on CPU 1. It is not an
+openvswitch bug. ovs_dp_masks_rebalance() is simply the work item that
+happened to be in flight when the watchdog fired.
 
-Thanks
+The C reproducer is not a plain user of OVS. As root it:
+  - sets workqueue.watchdog_thresh to 10s,
+  - disables RT throttling (sched_rt_runtime_us = -1),
+  - shrinks the CPU 1 fair_server runtime to 5ms,
+  - pins a busy-looping SCHED_FIFO task and 10 nice -20 busy loops
+    to CPU 1.
+A nice 0 kworker on that CPU gets almost no CPU time after that, so
+any work item that needs more than a few ms of CPU stalls the pool.
+The 11/25 crash without a reproducer looks the same. The syzkaller
+program set SCHED_FIFO/SCHED_RR priority on its threads, the log shows
+"sched: DL replenish lagged too much", and pool 6 has wg_packet_tx_worker
+in flight for 46s next to the OVS work.
 
-> 
-> -- 
-> Thanks,
-> Sasha
-> 
+I ran the reproducer in QEMU (x86_64, 2 vCPUs, KASAN) on
+4f069ab1ec24 with the same OVS load: 400 datapaths x 200 masks,
+8 child netns, packet churn. Each run lasts ~90s:
+
+  mode                          lockups   rebalance duration
+  as-is (RT spinner + hogs)     5-6       (victim varies)
+  10 nice -20 hogs, no RT       0-2       ~28-40 s wall
+  no hogs, no RT, same OVS load 0         ~70-90 ms
+
+In the as-is run, the stalled work item was request_firmware_work_func
+/ mld, not OVS. The pool dump reports 8 ovs_dp_masks_rebalance works as
+pending, and the stall only follows which work is on CPU 1. With the
+CPU hogs removed, one rebalance pass over 80000 masks takes about 80ms
+under KASAN, and no lockup is reported.
+
+Adding cond_resched() or splitting the work in OVS would not change
+anything. The kernel is fully preemptible here and the worker is
+already preempted (preempt_schedule_irq in the trace). The worker is
+simply never picked again because of the scheduling policy root chose.
+
+Thanks,
+Nguyen Ngoc Thang
