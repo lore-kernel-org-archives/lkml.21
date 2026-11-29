@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959911;
-	b=UKz75dxXW/PZmM40UrrIk4QfunYUl8qyLZKoIIVPnf10a9UpagpMtzp+kp0a985/+s+d
-	 unWMSYYrhAZRgPXj2EKt76TqJ5Vt4LYHelIv4dAJYnVlZyd3bsbquf5b+BYwt8+MlCpA5
-	 csk9NjJZYOY36Pfx+Vgbz9V2HB8nN6JDMPXSWdtpqy/NyrHhhzrTYWewkTiPTSuoH03eQ
-	 p+E7ZMkzpQ+IC2uSECCIAfGqyS3xcq4np33n8cyGnsyujIIqL6gG8GaNXbD6XE2E+L29f
-	 F+Ue0SOg+CtLma/twegqtBv3XbOs0hWZs1HuVe8ST/9k7CPCu4WM+ju2AxtsunjLIbA==
+	t=1795959920;
+	b=FE6wGbIZsn7PwGGBpTHUqv5BXkwG3HCVgCAjxRwsAs22gw2HppUhA9sEnKYN6Nb0O1Io
+	 CNBV1R67lOcFqnjHYmc4/ih4bi/6yQF70ZZCmiV7a8HI2/olOLcEPIGvsl/4x5aTSiwdi
+	 bUIiI9rbpDIvZwZgIHu4DP4DKlXxRLR0GyJdTEfBR9/Ra+5a1hiXjvCoqA87hHDKZ2wpo
+	 eWuC0yF3EXwyWY8I3C83Ps/t9zayqNAQv3+rKKz3Clb3KpzvZ9xbgs+Kmbhc9QMpsvHNU
+	 8WMyiV3Kpwp/sE8iRNHr/u28r6KDdq3eILtvyc+TGFb2XiwEnIGy4CP5OrvKzdNQlmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959911;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ujeNeJOpE9EgWvuzcYECM7RUCCaFaMW5qYCT2r5ELcg=;
-	b=AkmWm0o3dw7TobiGGE6DGMGEA6HjerThKcwMNQMZ5gLLRxUYtjX+WjUTMhPFK1IMiksC
-	 Sw/O9xh4VDdc2qPI9yqj0vPgxRcGxboAnTPNn/4BgHpBZLz2JsW+TaUtyiaAqfdT1msRK
-	 S+6Qiri6TBfYclq0+YAyFANDbgHwSyIqNrtLzgxG4LOSP0Px9fiqRpsFT9B1V3zVQeoBU
-	 Rjaj1cBUhAyUH3WJAM9U0v07lrhnTTWJs5uKMd+lJB/9VYMMTUryZGI12C0dD3qou4xPm
-	 ZobxwLIbAmz5wX1Ge2Ace0yFRQyPCqquxNNu9HAznRWOaxtPbl6jml7iwiuFpsXMYKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959920;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=OpIqeG90Jbt16RgcQVSDHLdPEatN9Qe5N4AbpgBY8TY=;
+	b=d5cof5RlJQOCRu0CvubsZUIm4ojyrPcInnLOdI229I5gGDJ0tJBlrIdveXv3ZIeq8r9s
+	 CNn2lv6YL6eQEAhAGwuiOfIaF+b/rcunFZB9SYT95Dl+wnT5lcsUwbHShp0pZOCVGUeBc
+	 Y7k0aCgdzJsIp9VTpadrxlPL7ehnlPftZNYj/0ZHHb48FxB5/7apsAzatxNiWGMlRgcsG
+	 fcbzOYZLakNFJYFlRtg7do07Ahd/lPCAPosmN8r0fnj6OwI3Ik4zUY6p358HEMWWc1idw
+	 CIlvTrD6pcmvqhdUNBzFHZBzJDiilfZnBNGikZk5XHgnBt6E5IOfRnF1A8eATvkb8Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TIel+j4+;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I5D+t6bH;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401A4606A32D
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:45:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401A4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF3F606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:45:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF3F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TIel+j4+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795959906; bh=ujeNeJOpE9EgWvuzcYECM7RUCCaFaMW5qYCT2r5ELcg=;
-	h=From:To:Cc:Subject:Date;
-	b=TIel+j4+okKSXMAs7bvQ2qYeXJoK8EhDdph6EL2O8GNqGbCGumbrb3egWIe+KUXNJ
-	 PVz8BZ6cAgLXdIFkBHf9yznFMpeU2K2J7VVt6j3+9jQhcGrX/RcyRqo8K3ejDOl2hF
-	 y6xcoW6e7y0VA1m8Op0c4GHzWHRPnlzHAFZsqvuE=
-Received: from ws006419.mbzu.ae ([5.195.0.150])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id B4392433; Sun, 29 Nov 2026 21:45:03 +0800
-X-QQ-mid: xmsmtpt1795959903ty7e66u44
-Message-ID: <tencent_96163941EEE8A6382901B2FEA2549AD41B0A@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499ug4E9Ijh6GyykAbn2zOHAADxdP7p48evh6k0NaCr7rmPbdy4EhT
-	 9Ftmrg1q3dv//gJyO/BugtfkIdVXqF/5Zhn/xXWZXhNlLcBAToBQwJ5xJhcdtRf1ax1oRumK5LeI
-	 XsLxpz1sLfrvdnDOrmHx5zMGe8PHk39SHTnJD6kvXVJLjw/V/plb8eHX+0SyXZ8jCv163IGfq6zF
-	 wRCq2JJYfnL27Zt6FpbWCc3Kv+CWxRiie7DhxODa2B6fSwYvFLXxph/R2xI4nL/Qqm6y7vZLa0/N
-	 nN94FNVTCezRziDdKJRsEc1vwTWgUk0EMo+jfcLbgS5HoF2Pz9t4LtvYaBf1lcynVc4XEXzTMAB7
-	 UA4WdvkgPoB4OERgTGvM1Uo/o6ydXz4LJCyuGAknO8OUOakYAf3jQYhyb8ZxzHL/KzT4bz6Q6TYF
-	 P+7NrGJi8NeOB98xN0ZLWDlAdI0t/BvlZaqsPJw2d8akooQbE1TXObdR+ghfPB+ubQYIhUe8vR1E
-	 UnhHNDP71iIL06DtuKu9Msfg568KPPq1Cp1PENyFEfzTAizsRi3jTI6qxLaVAfJHVSCZxLIxe6hg
-	 k7dCMwO82aGYtgcile94YC7ytIg9NmK7vlU5Eo2ZkO7i5zvf2yJdqywNNdbBRJ9HaMXQmdmOb8qc
-	 gVLCPvD1OnRCRnlEGXBjpLs51hg+++icroN6jpf4LuXGrLccHc6RrB7h5hWhsdYjeZy7aLFrS4d7
-	 JMFLcHGqkc8lhsItYjSszmJmSDgkTQM6Sz6YJ/qRuXLnmGy/xXSpWsCKy0oSX57cI2xayvq5/nsl
-	 jQ041Fq54Ft/S9oIV1Pko+4VQih52pZFjKXvmO9Y7sGfxJIVWshKpGHAEAKdc9u7KJiEB3wcQ4xY
-	 KXuLVfo7v4BUUCbI9EkRS8Pc/4Wk5jq+7ioLW1S08sp10ql9GNIL1uFZ6rSSDn4WQ967CPBprcIQ
-	 qqjk4Oom5oFJeqQgNrDJ8Pu9jeaspQq3BvaTUokNf3MORlREGHJAweJyOsKawm0Ws2/pN8cgo+ty
-	 x5ODvNCnjrGf8LN9kKjXfAqiXGJyNOpkpr/3nbppXEDMBI7XoVKNqIGCZe2NE=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Jiawen Liu <1298662399@qq.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] regulator: fp9931: handle no-PM cleanup registration failure
-Date: Sun, 29 Nov 2026 17:45:03 +0400
-X-OQ-MSGID: <20261129134503.1622414-1-1298662399@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=I5D+t6bH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Op
+	IqeG90Jbt16RgcQVSDHLdPEatN9Qe5N4AbpgBY8TY=; b=I5D+t6bHcSdYkFCoBf
+	KoxZo+sSNZF7SzV/wI79/5Olksncma5z16GZxb7lfXGTMHPgpUshbXygLuZfj6T5
+	rnMWVMiDNqZcZ0lrKsH3lAtcPGquqfM3+26EZMjPKPd9I5dIbsJZ75gwBvniNdkm
+	AljGbL8bxmwdqxZh117M5GUhQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3XzJWLAxrhynYLw--.41943S2;
+	Sun, 29 Nov 2026 21:44:56 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: cw00.choi@samsung.com,
+	krzk@kernel.org,
+	lee@kernel.org,
+	beomho.seo@samsung.com,
+	jaewon02.kim@samsung.com
+Cc: linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] mfd: max77843: Unregister the charger client on probe failure
+Date: Sun, 29 Nov 2026 21:44:16 +0800
+Message-Id: <20261129134416.1727318-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,38 +65,53 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3XzJWLAxrhynYLw--.41943S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kr4xWF17WF18KFy5uw15urg_yoW8JFyUpa
+	yDGayjyryaqr4UKF1DAr4rXFyrW392k34xuFW8Za4aqr1YvryakFyDt343KFyUGFW8tF1x
+	tr43t348ZFyDKaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEpVbDUUUUU=
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7Rj+bWsMLFhIuAAA3F
 
-Without runtime PM, fp9931_probe() powers the chip up manually and
-registers a devres action to power it down again. If registering that
-action fails, the reset helper immediately releases the temperature-enable
-GPIO and VIN regulator, but the ignored error lets probe continue using
-hardware that may now be unpowered.
+max77843_chg_init() allocates a new i2c device but this
+device is not unregistered if something fails later.
+Add a goto label to unregister this device to prevent
+a potential resource leak.
 
-Propagate the registration failure before timing setup or regulator and
-hwmon registration.
-
-Fixes: 12d821bd13d4 ("regulator: Add FP9931/JD9930 driver")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Fixes: c7f585fe46d8 ("mfd: max77843: Add max77843 MFD driver core driver")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
- drivers/regulator/fp9931.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/mfd/max77843.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/regulator/fp9931.c b/drivers/regulator/fp9931.c
-index da0f5dd87f2f2..280aadbec2421 100644
---- a/drivers/regulator/fp9931.c
-+++ b/drivers/regulator/fp9931.c
-@@ -464,7 +464,10 @@ static int fp9931_probe(struct i2c_client *client)
- 		if (ret < 0)
- 			return ret;
- 
--		devm_add_action_or_reset(&client->dev, disable_nopm, data);
-+		ret = devm_add_action_or_reset(&client->dev, disable_nopm,
-+					       data);
-+		if (ret)
-+			return ret;
+diff --git a/drivers/mfd/max77843.c b/drivers/mfd/max77843.c
+index d38f1da5e080..781b374ab736 100644
+--- a/drivers/mfd/max77843.c
++++ b/drivers/mfd/max77843.c
+@@ -143,20 +143,22 @@ static int max77843_probe(struct i2c_client *i2c)
+ 				 (unsigned int)~MAX77843_INTSRC_MASK_MASK);
+ 	if (ret < 0) {
+ 		dev_err(&i2c->dev, "Failed to unmask interrupt source\n");
+-		goto err_pmic_id;
++		goto err_chg_i2c;
  	}
  
- 	ret = setup_timings(data);
+ 	ret = mfd_add_devices(max77843->dev, -1, max77843_devs,
+ 			      ARRAY_SIZE(max77843_devs), NULL, 0, NULL);
+ 	if (ret < 0) {
+ 		dev_err(&i2c->dev, "Failed to add mfd device\n");
+-		goto err_pmic_id;
++		goto err_chg_i2c;
+ 	}
+ 
+ 	device_init_wakeup(max77843->dev, true);
+ 
+ 	return 0;
+ 
++err_chg_i2c:
++	i2c_unregister_device(max77843->i2c_chg);
+ err_pmic_id:
+ 	regmap_del_irq_chip(max77843->irq, max77843->irq_data_topsys);
+ 
 -- 
-2.34.1
+2.25.1
 
