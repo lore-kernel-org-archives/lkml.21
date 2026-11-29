@@ -1,95 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969289;
-	b=EWEH33kZMw5mf088FKHWfRPJS+VM6BD/TIZBvto3ycQej1GKSFSeZwJ/6oa+8W6erKW2
-	 JNcDmCLm4/DuARhhhTpANoe3L7fLsif53diUsF+qnUKpVitUctbzsDuO7hNWCxdaBojry
-	 W4NWDw33i+m4/Sd+HZsPt10QHsYgg5RlcoSDd1XQi925XKgvb8seBOakuDNQoFvFdMc2X
-	 9Lc8peQVBdABoOcYEaSKQU3kngjFstX0qDzUUztyIhflLw2737mtYtUU9fINl4Csid/Q+
-	 Lh0yoC9hDEjqWiflpxX5y/zdj6Ew4iZTajv7I5D1TWT5Gc//jaKBBfKeLw6/fPdia9A==
+	t=1795969297;
+	b=dGbI40xhIqhPL9yK3eSeC/IV6e3nT75qYZJpYqCy2BhUz5j4hCl7erhqz3HH4PwQnAGA
+	 eZZi0AZkK/fTJ+Op1ghFN18zDoVn7vexkZIb+ZYdjbhTaoOS8N6eBZlqPAh0JVWi6vhGz
+	 DF1eL0ryWmDEohsL3u4mm1fMczIXPYQJj3a9AIXAjKPH5GxsaA8YLimFAQE9f4zJ5aX+h
+	 iUWMd5b9blugyUHHqqOmA5L9eXWAfez/ztQOuHyhEv/RDJenho0jdAN+r3C/V8dUtPE7O
+	 ifB2JMRFOoAe9iuw5ASXcDSE04Gls0xOr80X5n6y/H81Fa6vtuwWHoLXJxm3oqcCqVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969297;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qBTNaT2T5qPvynSVbanbomP0sqBc10RGLaSL9RStzMg=;
-	b=NJiPchybCpYQKIlkqNlJ08mUjWrABSzE3znJXoFZsQQEZL5pj0P8nridGYdUz/x4of+E
-	 dCnY3y1IAZDn+l7eE3jJmHJnkRVaQxdsI/8IfHUDdvNEPa3Wn/nPWnOun8SEGI4lNzgF7
-	 rQhN/xgTqSSog1ZofVC5VbZtK6CFeX02pMSLPPNHaNB3mJKmJfbiHKyI2Hn7GWMKTRVDY
-	 +vm1Oaj8iMKo/ACpFPDnantmEMV9IzxARp7O4OSewXYh8FUsBndMUlmhlf/iasSAGkaY1
-	 9mNCGHamR5ct1d3z1kuPFqts1ZjP0Jcs+HKAG8TShQPMIdX9jZaJ9M+vMtnyfTUtRGQ==
+	bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
+	b=dLXmHxasIAGz11qY793TKmnE5u1/ER0z8zcBiROqW6QM0yx6C240+ChHurC0R1eqb/ua
+	 ltKLtJlRhfNQmPD6LgOABGpziZs+ZQFm7keiTeRm0Xf4ewWQhx9jHXQ9c1702ddJXfdvW
+	 ANeWkUsX+LhF9u2jJavTbo+AZNURu139g/BrmgEJxJtrqew5jN6YVWzny77tfybxAwh+h
+	 rkEacuKAvryHTzgo/w/UaYUfChIeLixMPlZdezpSgxx+73hzPvd4cQytjVBmUQxh7bEkP
+	 qF9XqZS/aeaQTsCBGoyxiLXJG7QFiKOno1ybVAwYRZSskT/pcAFkrXH+UCRn1ZYAJNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXNloyvl;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=embeddedlinux.blog;
+	spf=pass smtp.mailfrom=embeddedlinux.blog;
+	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=eyuIEtXH;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6815E606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6815E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C959606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C959606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXNloyvl
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386bd881d39so1726654eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:21:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=eyuIEtXH
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f045b921caso54656965ad.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795969288; x=1796574088; darn=vger.kernel.org;
+        d=embeddedlinux.blog; s=google; t=1795969295; x=1796574095; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qBTNaT2T5qPvynSVbanbomP0sqBc10RGLaSL9RStzMg=;
-        b=NXNloyvlSCH6lW80L/jVDh7rOXZLGV6kX3IfFzuSxc+/1yRhgZlh4AG1G81h8P3jL1
-         SENWhfsu2bhfk08kOrn/fnLylt/ryx7lhaXgyVVp4XAjvyvSpRxJ9Nm2H4ebBKPYKRGd
-         6m6dMrXHDuHfpf2qXXCCi4riOLlYI708oxU949p+6pR4BUkDYVo3ZqhwFqI9XBsOkuV9
-         Vezeg3XOa6Y6pJhtbQA5vFoUzM1BFStdA6WA8EmLH99mtg2i+CzW6nYunijFF6J28nEK
-         0oaIwbfCX3syJEwJ53E4KTjDV0MqFiU82DoJmXNegeK1b9sZbiau8ZFkZlmoBREuTFSP
-         kw8g==
+        bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
+        b=eyuIEtXHB9ry9SuPRoYKti4EIuBzh9pMLWwwUEglglVlnCivQOG6jxtKUUKeaTzGwJ
+         SX6J1Ur+7E6cr+SJUOEPPwIXG6XIsx+yQl9iuWtYFGK4QkTvuX+fYLjn9+ekaGIepfDO
+         7MXAx8AV2mqolTpc/4WOAQ/MiA36NjG1zAF1Yg6NZHzOt1zZ51e5fMULrrtcqnihvSp5
+         ZqQYuBwLliJ4iSqi+qZA1zNUXEvr7oqcHWhP3ldcUUf5qzAiO043I6r6Wy1qMhZMTJmj
+         jDzeYjkWEeQOCvywbEDZj+cU7+aC21ujsXhdViSJ3+fYTHq59k1Sk7BgdD+iPvBGWuGF
+         kyyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795969288; x=1796574088;
+        d=1e100.net; s=20260707; t=1795969295; x=1796574095;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qBTNaT2T5qPvynSVbanbomP0sqBc10RGLaSL9RStzMg=;
-        b=agPCxPwwKO0gwICZMR6RrnJTozAy+H2EUIRwN3GZ8Sm+zo7klQ365wtymtMFpzYkdG
-         S0FXeuF0kqXKCyyWzVBybX7mpnyZeGvxMUg4Dxum+AT8ohnhnD3e0HT005EFZwHrGEo+
-         tcP+5OdolJQREip6sXsei8KPfG1SOxf/3UmHkQVT+VMLjGYtLJAfPv/H/HJr/xRPmV/I
-         DC+xkWtUiN0T7+Tr2nrjjt3MWFgKe4SkwMAFav7n7SkdM3ysRS/VU4nYLr13qz8k2NAi
-         DIlfXhasjfSHDSziZsYaH6GOY3V8slrrajISB6uhvUTgy8DzqJ+UNxWBZlOfTlpjRQA4
-         DcFw==
-X-Forwarded-Encrypted: i=1; AL+hErFpJ8vIhwRDjixilOY9qNVAkKepW0QdgFff2ipKbOvjn3vHFjRJ583Z9Kn9VgzBRgCqwFIDShmsIQIujp8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z98/Pk+714pDO5gZsyKUU/AqHWZGPSqJPdxHRC92Ig6Y3443S27
-	582a91pMC9Q3OvLZUHsRQJ87ijo3KGQFO7dnDvTshIoAGZ8aV/2X2KQb
-X-Gm-Gg: AZFdTZey0t4xSvTK0/wbWJ/PoMwJdTNM0/ICupKg6G1T+Cn3dCQkGrzdx+I5+o2S6A0
-	KenJkxlT08+4eDe21AhsZqG7RZFDeNJPoK1MYoC28WyR0O8z9rHdRIvsVdvdONQW2wGlaBwophR
-	ctBEAHNRN6gq2bGgUhLh/MFmbbMoTmPLk0ZwD9uIwE7TgtsutQTHXij5bM0bw4SHdSv6HHTZ+ww
-	0YjVIZpogFhuyPFS3gksNXQPztEnFqIyO6PtWCM+fWqSEZWMlblS5WGfJPLQcoAEsxbh2BzBKOj
-	an2GMsY8ZtjiQtHFhNvG9EcvB+j6hw/0bSLp3Zinch4Nly93GvBH+A2o1jUtcVCWxpPxl36ZJtf
-	qVxbUzbwibf2tEWygSfTeySsxFVQU8OYiztJ9itSFzWcPgBSnoJ+tIECu0bTVtZztCsSHX+DXoz
-	C7dwLZfHtvBC9ZT5ssxV4GDqmqASrotoKl/LIdlu7dEH09gHRQ6vVVofU0G/5IWYP9FRlIriFn8
-	la2Nx3GLv+bSbiMJxDNiXR+Z5WqpdearV7K60U5DYgG9jlhIWxJC7ubVjHwuNRZfwGfo1Tqek9Z
-	89QzfOio3ZkPj4CqIr4LCurBC7o=
-X-Received: by 2002:a05:7300:bf27:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-3856c9a7dd1mr33951920eec.3.1795969288457;
-        Sun, 29 Nov 2026 08:21:28 -0800 (PST)
-Received: from isthelight ([2a09:bac5:d469:137d::1f1:19d])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm58972711eec.9.2026.11.29.08.21.25
+        bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
+        b=zpWEOGAbqwqXAL+1lZTr39nrQFyoCmm3oNw5XRfvjhXGY7R9Ng73vY/v4jOVoq2Jju
+         GcFetyARubr3JcntUbYtnxLKOlZ9pBZAZBMfFyKbgg+2mWgHPSKgI+HI9VIR50qf9kKo
+         lnyvCT/40lJicD7+iCjx+OEzMKQII8w0jrgNYjUVVG8dAIe28SPKTMn79gI4Gn5MWGuZ
+         jlV2+u2bJBEJX8yKO7BsxbJQzCzbYLmWtWxMfqK4Bzb/ZO4ZC0ACanOKXh/rEuCA3luC
+         2iIP5robm8GWWHEgYEXfNoRQzCJvMppSy5lBt2waV5ktPNPIzhvBS5Q60Fw0kOO/7sVp
+         LTmw==
+X-Forwarded-Encrypted: i=1; AL+hErFcf6csVFKHgfWeT1NiuaBAE4nTpDIQ7ooVpGt9Pb5zOmexQ63Ct93+GP2SZx0NNWpRzpW7KnA0JOK1Yog=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zIvTORJZZm5o0DOyJyje/tqMT0lpGrr1U8v/YQQ8u9j0MPYX/
+	C6ocNhqIpHHbdec+DOuYm6j7PHNIvkkQHFb+rQgYAwwZWU6IaVKeXKhnFVprW8wqLphq
+X-Gm-Gg: AZFdTZdONafmYoqD42L385KGlbO/hXvgJoAXr+D/vU4xH7DjddmmjpyIXRgHZx7UWyY
+	bv7iM9YTihGO4mgiMvuLQUCzUUzxfZC2wF/vF8FtNmjhk00hxVGyN5PBJvEAamd1UcAq32gGA1M
+	lQES1G4oIavOJPJqtrkU/vFD4AyC5Qs2Fn3EY03GqDFLxZM7/mKLv6T9SFeOT5gvqVRCVzkNWD9
+	YsSt3qMZHRdBqsZyz8dnqw1V8y7qgGwFb0KkSzibZPrpAgtWQrCcwhegLL8WavaS9+AHA0s78n0
+	yqxZL67vlFeOSXhEzN8uHdbV90+6kA6dZ3vZ4cpB8qmuF4+DLpIuuRyDSKcKJGlN84loh/jo4O5
+	KvGO4VwsbwfYR6Yf8yN7mGRq/BeQUMuMMWfvuHPj4TkzFX6sAzpwAe66i8n7aTYgpNS8lfiq8TC
+	GoZ1uzaxj8mQxc+cy7HpbcstPpRu/FDMR5QMes17yhy40eHjNbpgAhvHfgmG9fWyBzj4yr1CwE5
+	aoQUhAIq/XFhWnLR7vkqRq6khoZTb91SJKM5vZ3P8YWE+26V4l/+0gzkTa1XjQ3yNfMSH/nOjch
+	yvh4id7gLdgTQWGVFbBmxBWLOY6xqsM4jI6TBFO/2A==
+X-Received: by 2002:a17:902:ea0c:b0:2ef:f3fc:e610 with SMTP id d9443c01a7336-2f03f1cf406mr361997835ad.57.1795969295496;
+        Sun, 29 Nov 2026 08:21:35 -0800 (PST)
+Received: from ltu.. ([171.245.23.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c6e50sm151622885ad.13.2026.11.29.08.21.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:21:27 -0800 (PST)
-From: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org,
+        Sun, 29 Nov 2026 08:21:33 -0800 (PST)
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: linux-watchdog@vger.kernel.org,
+	Maxime Ripard <mripard@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Kailang Yang <kailang@realtek.com>,
-	SungHwan Jung <onenowy@gmail.com>,
-	Breno Baptista <brenomb07@gmail.com>,
-	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-Subject: [PATCH] ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
-Date: Sun, 29 Nov 2026 23:21:19 +0700
-Message-ID: <20261129162120.38166-1-nguyenthanhnhat397@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>
+Subject: [PATCH] dt-bindings: watchdog: sunxi: add Allwinner A733 compatible string
+Date: Sun, 29 Nov 2026 23:21:18 +0700
+Message-Id: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,112 +109,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-alc2xx_fixup_headset_mic() configures vendor COEF 0x45 for CTIA
-combo-jack headset mic routing only during HDA_FIXUP_ACT_PRE_PROBE.
-Because COEF 0x45 is not preserved across S3 suspend/resume, the
-headset microphone stops working after waking from sleep.
+The Allwinner A733 SoC has a watchdog compatible with the one in the
+A523: the control, configuration and mode registers sit at the same
+offsets, with the same key fields and timeout encoding, and the same
+choice between a clock derived from the high-frequency oscillator and
+the 32 kHz one.
 
-Commit 655a830a248d ("ALSA: hda/realtek: Fix distorted headphone audio
-on Acer Predator PHN16-71") pulses Reset HP JD (COEF 0x4a BIT(15)) on
-HDA_FIXUP_ACT_INIT for Acer Predator PHN16-71 (Realtek ALC245,
-1025:170f). However, restoring COEF 0x45 alone (0xc689 -> 0x5289) or
-pulsing COEF 0x4a BIT(15) before restoring COEF 0x45 still leaves
-headphone audio distorted and the headset mic non-working until the
-headset is unplugged and replugged. Restoring COEF 0x45 first and then
-pulsing COEF 0x4a BIT(15) restores both cleanly.
+Add the A733 compatible string, with the A523 one as a fallback. The
+A523 entry is already in the list of IPs with two clock inputs, which
+the A733 watchdog has as well.
 
-Add 0x10ec0245 to alc_combo_jack_hp_jd_restart() and invoke both the
-COEF 0x45 update and alc_combo_jack_hp_jd_restart() during
-HDA_FIXUP_ACT_INIT in alc2xx_fixup_headset_mic(). This makes the
-PHN16-71-specific ALC245_FIXUP_ACER_HP_JD_RESET wrapper redundant, so
-remove it and point 1025:170f back to ALC245_FIXUP_ACER_MICMUTE_LED
-(which chains to ALC2XX_FIXUP_HEADSET_MIC).
-
-Verified on Acer Predator PHN16-71 with a custom build of this tree
-across cold boot, S3 suspend/resume, and unplug/replug.
-
-An AI coding assistant was used to analyze the codec driver behavior
-and interpret COEF register values.
-
-Fixes: c8c0a03ec1be ("ALSA: hda/realtek - Fixed ASUS platform headset Mic issue")
-Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
 ---
- sound/hda/codecs/realtek/alc269.c | 25 ++++++-------------------
- 1 file changed, 6 insertions(+), 19 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4ccbb10ee7e0..bb88ab43bce6 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -1477,17 +1477,6 @@ static void alc245_fixup_minisforum_jack_detect(struct hda_codec *codec,
- 		alc_update_coef_idx(codec, 0x4a, BIT(15), 0);
- }
- 
--static void alc245_fixup_acer_hp_jd_reset(struct hda_codec *codec,
--					  const struct hda_fixup *fix,
--					  int action)
--{
--	if (action == HDA_FIXUP_ACT_INIT) {
--		/* Pulse Reset HP JD */
--		alc_update_coef_idx(codec, 0x4a, BIT(15), BIT(15));
--		alc_update_coef_idx(codec, 0x4a, BIT(15), 0);
--	}
--}
--
- /* turn on/off mic-mute LED per capture hook via VREF change */
- static int vref_micmute_led_set(struct led_classdev *led_cdev,
- 				enum led_brightness brightness)
-@@ -3060,6 +3049,7 @@ static void alc285_fixup_invalidate_dacs(struct hda_codec *codec,
- static void alc_combo_jack_hp_jd_restart(struct hda_codec *codec)
- {
- 	switch (codec->core.vendor_id) {
-+	case 0x10ec0245:
- 	case 0x10ec0274:
- 	case 0x10ec0294:
- 	case 0x10ec0225:
-@@ -3990,6 +3980,10 @@ static void alc2xx_fixup_headset_mic(struct hda_codec *codec,
- 		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
- 		spec->parse_flags |= HDA_PINCFG_HEADSET_MIC;
- 		break;
-+	case HDA_FIXUP_ACT_INIT:
-+		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
-+		alc_combo_jack_hp_jd_restart(codec);
-+		break;
- 	}
- }
- 
-@@ -4644,7 +4638,6 @@ enum {
- 	ALC233_FIXUP_LENOVO_GPIO2_MIC_HOTKEY,
- 	ALC245_FIXUP_BASS_HP_DAC,
- 	ALC245_FIXUP_ACER_MICMUTE_LED,
--	ALC245_FIXUP_ACER_HP_JD_RESET,
- 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED,
- 	ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED,
- 	ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO,
-@@ -7483,12 +7476,6 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC2XX_FIXUP_HEADSET_MIC,
- 	},
--	[ALC245_FIXUP_ACER_HP_JD_RESET] = {
--		.type = HDA_FIXUP_FUNC,
--		.v.func = alc245_fixup_acer_hp_jd_reset,
--		.chained = true,
--		.chain_id = ALC245_FIXUP_ACER_MICMUTE_LED,
--	},
- 	[ALC245_FIXUP_CS35L41_I2C_2_MUTE_LED] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc245_fixup_hp_mute_led_coefbit,
-@@ -7679,7 +7666,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x166c, "Acer Predator PH16-71", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1679, "Acer Nitro 16 AN16-41", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x169a, "Acer Swift SFG16", ALC256_FIXUP_ACER_SFG16_MICMUTE_LED),
--	SND_PCI_QUIRK(0x1025, 0x170f, "Acer Predator PHN16-71", ALC245_FIXUP_ACER_HP_JD_RESET),
-+	SND_PCI_QUIRK(0x1025, 0x170f, "Acer Predator PHN16-71", ALC245_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x171e, "Acer Nitro ANV15-51", ALC245_FIXUP_ACER_MICMUTE_LED),
- 	SND_PCI_QUIRK(0x1025, 0x172c, "Acer Nitro ANV16-41", ALC2XX_FIXUP_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1025, 0x1731, "Acer Predator PHN16-72", ALC245_FIXUP_ACER_MICMUTE_LED),
+Notes:
+    Tested on an Orange Pi Zero 3W (A733). The sunxi_wdt driver from
+    next-20261127, built as a module for the board's vendor 6.6 kernel,
+    bound to the watchdog at 0x02050000 through this compatible pair, and
+    keep-alive, magic close and the expiry reset all worked.
+    
+    WDT_CFG bit 8 was measured on the same board, in interrupt-only mode
+    with a 4 s interval: it fired after 3.906 s with bit 8 = 1 (the
+    32.768 kHz clock) and after 4.094 s with bit 8 = 0 (about 31.25 kHz,
+    from the 26 MHz DCXO side). That is the A523's assignment; the A733
+    user manual (V1.00) describes this bit the other way around.
+    
+    The node will follow on top of the A733 .dtsi under review:
+    https://lore.kernel.org/all/20261126-a733-cubie-a7s-dt-v6-0@gmail.com/
 
-base-commit: 0910688e9191b9cd32cd49bb459a9d2d797c8f77
+ .../devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml  | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
+index b70a6b45a..c49abea74 100644
+--- a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
+@@ -34,6 +34,9 @@ properties:
+           - const: allwinner,sun20i-d1-wdt-reset
+           - const: allwinner,sun20i-d1-wdt
+       - const: allwinner,sun55i-a523-wdt
++      - items:
++          - const: allwinner,sun60i-a733-wdt
++          - const: allwinner,sun55i-a523-wdt
+ 
+   reg:
+     maxItems: 1
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 -- 
-2.56.1
+2.34.1
 
