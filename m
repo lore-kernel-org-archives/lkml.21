@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795964466;
-	b=5D9EvtLswzylEdBdDgw89YiWg5bkzfjerb6ejcJ62ew+kVRvBzNKgFiQ4x9/0SM8mp0f
-	 +VQoXPKvz+CfYg+FRTfyYfX+XEiWXaXVkkWlaGUXw/oFEVsf24rI27oUB2pvyn6ZPgNPo
-	 /Vuqgxcv/7R1KvVlG8JHqlqfFKSRS29R+iiaGVe00qiN/2LIjO+ElNS1RRDV0ISsFL6uS
-	 kc1ZiMSaper7lzCmHHYajUkn7A7G4Zp0aVCPqitcSfXMMemwVKdnGdZgzvy0vAQhoDsYl
-	 nW6Ggja2gfcomVvTqFKGTFrJ/ksmhCbNVUdGAgnrJrrQOzvle5HnX3Cs+y6dO3agk6g==
+	t=1795964464;
+	b=4mQlK96vuWMM9g4h2uQhuWLP+ZiQk1ferha3o7H0niqgiuiig0AL9a22YGVaE9hpqpDO
+	 VANpDefuXaLIFiwFZ5IqFqaHAXBp96pFWM2Uf6jfeOFaxXfkBkF4ebkoMlU2AWqyCaWyE
+	 0+ukFRDspgvfUYnISx6Gh7gfBdZNFGjz17NIbYgl1hQG4GnYrLfYwMXROWCNE78U9dFEv
+	 arNme6ls3/7839YWO8TZTbW9OwHG9XoVQj765ixvIqHjStAyvFVdDyqSJu3581GlzLggU
+	 XnpHVzk4m6BIZ3URz/zM9DhdeZREBb7yvOXdxfQ+gkNYLRrGE+/lAISeFT8JcOqt2Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964464;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=q6z6YcDGlhBVEjWPA9LlnPFpsOA3dGj7VO+SSk7Q1Gs=;
-	b=JDcp5xfgljHY2Hk7l3psIAdrU8Cy1TTF3LKGLiPo5psRYqrNjugcW6D4mJnrpQtYwvk9
-	 zwhEj5CAAwTQGj//L+ZEBN2jyis1t87m6z/1MHsOhAeojQcnJueM0ssxnU+iSEDvKW/9x
-	 ZEsQ4+Du3mAbTBdevu9SDdCJGx+p+5baRPCAA3pdOurWTsox9AWzVMZl5PgDCt2I5MluI
-	 /QSpxYyl55Nhtop1iz7OMPbu0+BVkFIDXhvbh8kAwlb5UC9b+/CDs6X7fx/OZvLy1fm/e
-	 Fezg0nLxXicryeNWBK/WJiPe75rZC8VBhUBrMeVlG1D0IVCVYkvP2hCRuV4iePoDKiQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pYHWnwJT1OW7tBBig6wmwBnO0rOR40IPiaf5mMOvKHc=;
+	b=Nhy/jYZVhO3WukWScXFxlSCD3Va9ea90bVih+W/FG5H5Rh4y0G5M8JqxyWwGtupl2k1S
+	 CaZrFnRH/pO/D9z8//llkkUiM5iPvP3NpBAfiRSvTkMx6MuYdf1lWAIqgUaKgfUwHZ2td
+	 WKO5FwzlG58N8bm+QtQGBTcvR7sQzywD2QMejWvn2G+hFjkK2Ro4DGeOXx8pTJyocgTtC
+	 EW5LMIEtDEoFisl4GDTlc2Y8JaJC5Q2iafmkuHyAEExG80JMro36jxw1ZyADPbeA/3F8t
+	 mV/StUoh1ze5fvi/rOFqp/Ofneu5znZ6hW/5SZgn1u4O1fY1oKFfgI+u6W8UEirOdEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHAq+lt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuciLLS0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04417606A327;
-	Sun, 29 Nov 2026 15:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E7C606A32A;
+	Sun, 29 Nov 2026 15:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHAq+lt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200091F000C1;
-	Sun, 29 Nov 2026 15:01:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuciLLS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE611F00897;
+	Sun, 29 Nov 2026 15:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795964465;
-	bh=q6z6YcDGlhBVEjWPA9LlnPFpsOA3dGj7VO+SSk7Q1Gs=;
+	s=k20260515; t=1795964464;
+	bh=pYHWnwJT1OW7tBBig6wmwBnO0rOR40IPiaf5mMOvKHc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YqHAq+ltt3tmn8Vw0OHZ/wdCG6b0bmvJnEB2+olIh7yBJUitrIQYgsid034ydeUXC
-	 +HqpLPGTJlIKN20UvqfEGc9HMRQdLpophCzEAQA1+tbJjAo9Sjm3mpP2g8ITzHUh8O
-	 ssrj+wsVu7uUO8+u6CKlXuHT/tb/ozltRUjobmeQQWSsiUURo7CbpUCiQAl54UzyoD
-	 8McEgjUWg73oSv2nFicHgAowA69mdb7vIoj6TY8XSz+wJpasgjLN+KbSj8ZarbxQjL
-	 yvihZxjq1hzE2fbJzc4aVkDlHbtXptemcs+QQ2D5ussQJhNF7yA6XwEEtjmv6H2KHa
-	 VYvJLdUU4CB9w==
-Date: Sun, 29 Nov 2026 20:30:56 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Thomas Gleixner <tglx@kernel.org>, mhklinux@outlook.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
-	lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, bhelgaas@google.com, 
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org
-Subject: Re: [PATCH v4 1/1] PCI: hv: Spread load across CPUs when selecting
- effective affinity CPU
-Message-ID: <aww87E-SZl-fT9Hu@debian>
-References: <20261101021928.52649-1-mhklinux@outlook.com>
+	b=WuciLLS08kMZ+VbeMzrZ/7rUl34f5pQIbvReDaprVeKfHd/5wqqtm46EcUgnMoqhA
+	 q1MGTa8K18KEQPazf8Xsp3b/bzJSe6OMYYzMCVZPMPI0BlN1435Atkk9FiKEbqpUIg
+	 5eesexKTTDVwcJ6gL410JV6aqLv8RiK/JpEPZSrnbGVIGrQ0FdJciABBXhAkJ3dSAx
+	 npxiOQQiQhrnQuuEQxTiTzgSlCq//gaCbU+1l5K8O9puUkVYZqKtuATS9E4zqCWAQm
+	 8nI7tCvGi9gcvouKI5NJvXC9gaJv6pE1gQYn2VJdQR6I/h9FECT7L+uNvjGfhXaowY
+	 ZXGflhS7UJqLg==
+Date: Sun, 29 Nov 2026 16:00:59 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] crypto: atmel-ecc - fix missing ECDH public key
+ validation
+Message-ID: <aww-K5pU7QvldhHN@kernel.org>
+References: <20261128215039.27155-1-rc4d5a@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,55 +58,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261101021928.52649-1-mhklinux@outlook.com>
+In-Reply-To: <20261128215039.27155-1-rc4d5a@protonmail.com>
 
-+ Thomas (for inputs on IRQ affinity)
+v4 fails to apply with the following error:
 
-On Sat, Oct 31, 2026 at 07:19:28PM -0700, Michael Kelley wrote:
-> In a system with multiple devices with the same configuration (such as
-> NVMe controllers), the affinity masks are the same for all such devices.
-> Linux typically must select a single CPU from each mask to be the effective
-> affinity. If a fixed algorithm is used, such as picking the first CPU
-> in the mask, interrupts from multiple devices are assigned to the same
-> CPUs, while other CPUs are not assigned any interrupts, producing an
-> interrupt load imbalance.
+  patch fragment without header at line 71: @@ -146,6 +148,20 @@ static int atmel_ecdh_generate_public_key(struct kpp_request *req)
+
+More comments below.
+
+On Sat, Nov 28, 2026 at 09:51:00PM +0000, Ryan Prinz wrote:
+> atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
+> to the ATECC508A/608A/608B secure element without software validation;
+> only req->src_len is checked.
 > 
-> On x86, the "APIC" IRQ chip avoids this problem by spreading the
-> interrupts across the CPUs in an affinity mask. It tracks the number
-> of IRQs assigned to each CPU, and chooses the CPU in the mask that
-> has the fewest assignments. Because Hyper-V vPCI device IRQs eventually
-> parent to APIC, the spreading done by APIC accrues to Hyper-V vPCI
-> devices, so all is good in x86 systems.
+> Validate the point in software before it reaches the I2C command, the
+> same check crypto_ecdh_shared_secret() performs for the generic
+> "ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
+> and reject the request if it fails.
 > 
-> On arm64, the "ITS" IRQ chip for the GICv3+ITS does the same kind of
-> spreading for LPI interrupts. But Hyper-V provides guest VMs only with
-> a virtual GICv3, not including an ITS or LPI support. IRQs for vPCI
-> devices on arm64 are mapped to SPIs and parented to the "GICv3" IRQ
-> chip. The GICv3 IRQ chip always chooses the first CPU in the affinity
-> mask as the effective affinity, producing an interrupt load imbalance
-> for Hyper-V vPCI devices in arm64 systems.
-> 
-> The Hyper-V vPCI driver already has an arm64-specific IRQ chip to
-> allocate and managed SPIs for use by vPCI devices. Solve the imbalance
-> problem by extending this IRQ chip to implement a "set affinity"
-> function that tracks SPIs assigned to each CPU, and chooses the
-> least-loaded CPU as the effective affinity. Then invoke the parent
-> IRQ chip (GICv3) to actually set that single CPU as the effective
-> affinity in the virtual GICv3 hardware. As a result, IRQs are spread
-> across CPUs like on x86 and interrupt load imbalances are avoided.
->
+> Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC driver")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> ---
 
-I'd like to get Thomas's opinion here. He already helped us implement the IRQ
-affinity support in DWC driver [1]. From my initial look, this patch mostly
-duplicates the GIC ITS LPI implementation. So I need an Ack from Thomas to
-confirm this is the correct approach.
+[...]
 
-- Mani
+> This has not been tested on hardware.
 
-[1] https://patch.msgid.link/20251128212055.1409093-3-rrendec@redhat.com
+[...]
 
--- 
-மணிவண்ணன் சதாசிவம்
+> AI Disclosure: An AI assistant was used to assist with the
+> analysis and testing. I have verified the vulnerability, the fix, and
+> the test results myself and take responsibility for this contribution,
+> per Documentation/process/coding-assistants.rst.
+
+The Fixes: tag should be fine, but please drop "I have verified the
+vulnerability, the fix, and the test results myself". Your notes say it
+wasn't tested on hardware, and there's no evidence the device accepts a
+bad key.
+
+> --- a/drivers/crypto/atmel-ecc.c
+> +++ b/drivers/crypto/atmel-ecc.c
+> @@ -17,8 +17,10 @@
+>  #include <linux/of.h>
+>  #include <linux/scatterlist.h>
+>  #include <linux/slab.h>
+>  #include <linux/workqueue.h>
+> -#include <crypto/internal/kpp.h>
+> -#include <crypto/ecdh.h>
+> -#include <crypto/kpp.h>
+> +#include <crypto/ecc_curve.h>
+> +#include <crypto/ecdh.h>
+> +#include <crypto/internal/ecc.h>
+> +#include <crypto/internal/kpp.h>
+> +#include <crypto/kpp.h>
+>  #include "atmel-i2c.h"
+
+Sorry, I should have been clearer about the grouping. I'd keep
+<crypto/internal/*> as a group before the other <crypto/*> includes,
+with each group sorted. That also keeps the diff small:
+
+  +#include <crypto/internal/ecc.h>
+   #include <crypto/internal/kpp.h>
+  +#include <crypto/ecc_curve.h>
+   #include <crypto/ecdh.h>
+   #include <crypto/kpp.h>
+
+> +static int atmel_ecdh_peer_pubkey_valid(const u8 *pubkey_buf)
+
+The function name reads like a predicate, but it returns 0 or an errno.
+atmel_ecdh_validate_peer_pubkey() would be clearer imo.
+
+Thanks,
+Thorsten
