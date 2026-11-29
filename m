@@ -1,71 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972127;
-	b=Y6CsqYbLKo5GXbh71ZjmlLCumf2t3/5H8wZRKYbvI8pfsEiiX3uQcZDlc7eXbvGZTMsW
-	 zfG2DhnzRE/aeMNp6ox40xXhomAV/NU53o05aTjOzmfAnVFm1O3XIPfaHfyEiGXvd0AgK
-	 gFKnmbeq2+o7BQd6Xc0qU2936k0f+N/S5HCDCY+8NGUKgmX4HsltsTpTbSvZkmI8OYVAs
-	 x53vXKoQy/entIM+68p+KGVAtaf4Zg47PEHaP8aQ4Omw74ozrw/ET8e9zEEh6JcInkhlD
-	 YqL9nRMRDks27uWMiAumLINhQ/wNKOkqXyJ3c0jIZRexV/zGsGdMSC/OIbMtY4Q5UpQ==
+	t=1795972250;
+	b=HDcMS2Avs3sUeNU7xyQ0agZocTsdzffJNCmITKhY4426noxoWKo+3eTzxAfXxgZgyuZG
+	 qhEJsoiSpwjt8JpHnbhcMxXQz9OEEgX46aEKa3eciwSUXZ8g+sa+J/sfKNMjHkxFbHqYg
+	 B5AU5s4oxLEnpPaGnr5hJ/g9ix1sTc0QvThrCuyysXDRSsArOE2Xp4ejqOLK2zdJ3jsfv
+	 LjuMKG8wb2fdeFQqW4t8t1yaXYDo99/pmHylB95hbGfSJ4ecPTiuFnO+y5kaeyXIaqXdU
+	 MJhe+Hw1n5fTqnlWfCLSABDidvcRhDxRoJ/FKLn6vQXrjj47XaVzcOOgfBsAm31ltTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972127;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=8iokAkutejR4WSjdbzZ40MiR85EduwVQWWjZ5gzDrkM=;
-	b=wUqf71Qu54xaI1YnN3iB9jaUAzdtRHkDBTkctD9SbYFXh2KrLI0I9c9nNne8KqQQALhV
-	 8NZneqMcoBrhyockVQHSM2PBO9FneUob0jb7dv4r2/sntApseAtIli7t+y7x9i88jmomA
-	 Xlh4AkdgXPR3FYU18IBBXLK7xTCeGPD7JmHE3USS+7j6TI1859yoi6G73bJ+7pDbxU9ho
-	 lai/jQDYusQPKMopu2JM+/RiLeH9U43SRINeXukZAQ5K/TA/jDlujRigNSsPJvq06aPCy
-	 1bOkCyhj1Mp9YI5eHX59q/YKszVTogkDsEAT7wVKoxEj7Eb0Ldxq/DslW+RSp1Fjz1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972250;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dv0GsCFFv/rEz2jZQGkAa5/jlCyHjMjnbQ3Us8h1RCk=;
+	b=XGrNLB0uZXOvVFl4AO+K/zH1gE1LIjZhqUxmS639+3AdwKDFsLBSDEuC+MmmgyDjNnFj
+	 I62kvypJuACjZI8NvKl5H29OVTtwcqvmsqud3P/rjhyvcB26jpBOwUnxjQPZh0I2nUqB6
+	 tCjEPhdwNcJQizR75pAlRvtnWQdBQ/Y5rzITuOXM+IEt1lA1Am8xQjs/wyqzgQyzy80Ku
+	 6va7eic01mCvvJO23YDCn3/n//hjfJjJ/JzCOZXU0EZPfk2eQeqkdrTxAEhonhdCbUNvy
+	 mgFOJo1YG1GsvIkLBshFZl+q6bdavcyl0+deemkSksH/MjObqKlt5wr0dt9z36r25Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=ZR6vrmbM;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1YTnMyJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD98606A325;
-	Sun, 29 Nov 2026 17:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BD98606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FB9606A31C;
+	Sun, 29 Nov 2026 17:10:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=ZR6vrmbM
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 02CA1410B2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1795972126; bh=8iokAkutejR4WSjdbzZ40MiR85EduwVQWWjZ5gzDrkM=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=ZR6vrmbMw8xyB7Zhwxrd8Fy3DLqHiWRJOBbl74ClS6wEsIk7Lm99KASILSo17lzKB
-	 cTN1hnnKiTFcU35FfXz1aPx988Y57yYmhkns1hI5Vwub4mLoSqSWh/VA/2X1BFqprm
-	 0uaaiinErFk2xMzt79LTDRJMTeUJyWzcaIILusd9OPQwMkfPa6fnNgkSgGz621ETDF
-	 +Remwf4xqoHnP3QlT/4F8R1AO+ZHBn5RKwHF2V7UMo+esIAdIWr2oB7+cW2WEBcS7d
-	 pC4jXsu20B4+0V3XM4s8Te5GsPIONWTQkLSRa8ure9oHaTQXW0ZBgw7KBxEF0lofaW
-	 Pxis/MRAbZLSQ==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 02CA1410B2;
-	Sun, 29 Nov 2026 17:08:45 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Weijie Yuan <wy@wyuan.org>
-Cc: Daniel Pereira <danielmaraboo@gmail.com>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Alex
- Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>, Dongliang Mu
- <dzm91@hust.edu.cn>, Chen-Yu Yeh <chenyou910331@gmail.com>, Federico Vaga
- <federico.vaga@vaga.pv.it>, Akira Yokosawa <akiyks@gmail.com>, Carlos
- Bilbao <carlos.bilbao@kernel.org>, Jani Nikula
- <jani.nikula@linux.intel.com>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] docs: doc-guide: add a guide for translators
-In-Reply-To: <awvfz5mt248Tu8x-@wyuan.org>
-References: <20261119041009.63651-1-danielmaraboo@gmail.com>
- <20261119041009.63651-2-danielmaraboo@gmail.com>
- <awrmgxPwwPICvTVG@wyuan.org> <87pkvok34q.fsf@trenco.lwn.net>
- <awvfz5mt248Tu8x-@wyuan.org>
-Date: Sun, 29 Nov 2026 10:08:45 -0700
-Message-ID: <87h5gzk1k2.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1YTnMyJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DF01F00896;
+	Sun, 29 Nov 2026 17:10:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795972249;
+	bh=dv0GsCFFv/rEz2jZQGkAa5/jlCyHjMjnbQ3Us8h1RCk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=o1YTnMyJYu2Kx1FnPd6PAD+dTFRImXdz2CWCKkIZs57cBSAYT7AjZdv0Lq3SrJ0kA
+	 b3fx+hpU0X/OHwMRrZxO8POPLk1/4B7vv9I/E3wK8JLbtIrTJ9gsn+KdgKziv8k15W
+	 UXdLKmi+7viMWaT3i4MdOGaFhJgUVlnB2XYMChX2YWshuM36j5ASAJHZ/RZVyYyk7s
+	 zvDVqEx9cNw+D3l6PFx1dMVxFNozz5DlIP+3tuE6B+S3x7pbLTf3S14kshxyZV2SH5
+	 dsDifr5n0DpFb/E4GJxmtdm4BZWIfzzOHwO7GR1JKC8Xs8tmlJPRlmR6shVOsBbIG9
+	 yLfqCRj1+ic7w==
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Alexander Graf <graf@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	David Matlack <dmatlack@google.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>,
+	kexec@lists.infradead.org,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Subject: Re: (subset) [PATCH 0/6] kho: housekeeping
+Date: Sun, 29 Nov 2026 19:10:35 +0200
+Message-ID: <179597220659.115987.4105340839208849041.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261127122536.3708770-1-pratyush@kernel.org>
+References: <20261127122536.3708770-1-pratyush@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,16 +70,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Weijie Yuan <wy@wyuan.org> writes:
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-> P.S. I saw that you were in the hospital. Hope you're feeling better
-> now! :-)
+On Fri, 27 Nov 2026 12:25:26 +0000, Pratyush Yadav wrote:
+> From: "Pratyush Yadav (Google)" <pratyush@kernel.org>
+> 
+> Hi,
+> 
+> This series is a collection of miscellaneous cleanups for KHO. The
+> patches are all independent of each other for the most part. They are
+> kept in a series mainly to keep things easier to track and manage.
+> 
+> [...]
 
-Thanks.
+I applied the first 5 to liveupdate-7.5 branch of liveupdate/linux.git tree,
+thanks!
 
-I'm back home and slowly working my way back up to full functionality;
-some things will still be slow.
+[1/6] kho: build KHO objects into a single kho.o
+      commit: 3c7a9caf484ed44c71101eb27b63147bb2d0fb74
+[2/6] kho: use acronym for KHO .c files
+      commit: 50ae3858fa14e2e2f9886d77bd3bb9239e802043
+[3/6] kho: move kho_{block,radix_tree}.h into include/linux/kho/
+      commit: 419644f1b6e4c660bf27c7afc6e166347ba73458
+[4/6] kho: use unsigned long for kho_preserve_pages() and co when KHO=n
+      commit: a671e49e2b950ec9ba054ebe53fb9ec372ad3cfa
+[5/6] kho: fix kernel-doc return for kho_alloc_preserve()
+      commit: 89b624f9d2f0344500bbea673ca15f3fc3d7ec61
 
-jon
+tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
+branch: liveupdate-7.5
+
+--
+Sincerely yours,
+Mike.
+
