@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981497;
-	b=KJVmymUk/5RFfXWcsF1E8cNLjl+leALYY9E0fAYetzc8ZbDyZaYo2cs93Nb5u4njlv1M
-	 xZhVe1voLZqV+iVN8l88APcAVDCmvrN+evSr5l2NlDx5x1lgxKrorcqqdAilKupqfKSy/
-	 HiAXx/pnc4WBTkm7TTH96lVDqe6v89hjuZrJsjjuE7Up40GNsoZpNGxX0lAUSpL+K7HgB
-	 D8Ilddt/EukE8YA7MKep7Tj+LnbP4XjSClDZe62WRcyH3qACw7fV1LGQXl056QMJXufxw
-	 o+LBA6HHLRuktIg3LqxQf3I1SEPBoIe6aHJiKny6Dlrd26lnwTTXN3AEWWlzRMYa5wA==
+	t=1795981629;
+	b=YK4QuV/L/9q4muxbyvfGtx721irliCwLWcfsSBqIGmRvgO2GCPSJwwbq1A7B+gxw+yWo
+	 SIysU5QckvLOiXwLkV8OkSZUr10ukCK+oaqhVZfTy2LgQJNyTa0UYF4zJsK+J6N7jn/Er
+	 a9bE147VN4TzK2H78gF9Qkak2ntiVhEtWUAGUXLzTfYIjzHzb5GszpB769xXtfjmyvsAf
+	 sGTW5I+zXoe/EcaOSIBbe792sU8Nb9Ly5FgbeG8Qvzrf6OFSpVGwDE6mWk/dZM55km1CG
+	 iX8oVg/Y3f1zie2SH4A/nny8GMX4J21BZgRB/D5jipb3QBSnclC1JRdJyG+2Fk+oY1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981497;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981629;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/QNFOwuH9JhjnFtm23kqEJYA3qzXyu+4Ijbb7MOg9PA=;
-	b=dKhxwRvS9DPfTWTbeuDhISJTTZ24aGvYp/P/80SC3ix9YpHzGqfsJsDybGlJMuYFAKUj
-	 wWiJKDNhOcUM3MlDsvIPgS6GwKaNUOADtm9iiz/gq6DcgscA1Ns93WXrH+ldwqCibWpxR
-	 rYmajcbQXEsku3w1h2VxHUCAEuEU3Xt8+zGBnYmceXKNyEOjE1zodW6usoHK3dmFjSeLT
-	 FrthlRNF4P+Cv/dKbZg04iysFlG46+mEnXUhRdYA1nc5Ow3YXTCyO6gU6hydKXRnyfiR2
-	 juDiU3at2ZMXhe+kvWamgXqgYcPdsTTync/U1WAAofbjdm1ffgg9r5RL2XG3L/nWuJA==
+	bh=aHsnc2BjhZGn+bM57eTJQD/5QDT5VlnlJgB6tACww90=;
+	b=rZjsEUxv5Bq+YUPAPKpZO5Qc19O/hjXYuWHoZpbIr6SzEnjTHx5AV9NLThGUNtjMhwt+
+	 vqET6V9LUPzF2/K1zlS+SrY1uWZIwezWm8RN5QdBODH/tQ/CLsKLKAK4I09xHl0nGeN/1
+	 jQwFHHbfZKb4/rzy5hB5OhsklJ8FRqD+eOCUaBNBn8x8tWzRo9jfCJ9StVZpAPshdjYwD
+	 KNjbWRAfrx5oZ7WfUxC/sYaOAIahdBLqs4hBcmrRn4PqLRFfhqoxoQIqWtlG1MNQnWWJc
+	 /0b2L9fgaQswu8nD+9jdvS/YgIlOxwDV4Iatw6zJ7T/9Ch0jDFAEqOYfTdEnYdYE1UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYitybGC;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCEAj1Iq;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29753606A337;
-	Sun, 29 Nov 2026 19:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29753606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F7C606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:47:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F7C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IYitybGC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795981498; x=1827517498;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=ihB9VqnxbD5wQK7AbLj7QOyPJmJrjwF+K/r1GH0j+2I=;
-  b=IYitybGCWOp3Ili404KtJSgohnpSQD7BoLuyTox52f66cpTLCqbadNVd
-   QUsnsoXpZmaC5j29V3kMp/VzstjkAK/CxtWGVdcDE5lrVbpVOoqJSIMdw
-   d2Fm/AgvnFzIfOJI3syxuYWuD6WsoXPAn3Rlh5sReTJ/EYRs9Q9Pq46X1
-   SwGDZ/SbBsnIIjtfYvmB1MV3fAxMr8PabJyUDf0ww+RhvQ1AxYbb4zZfF
-   atYHQSxkb0wX9Xz8Xwd4vx5uO7XXaPT0PYIJkthNpc6ddB7ksGStrKbjn
-   d2fbqbcB7EGWTtxDiQk+0EoQFsGtOYsGgxTb8HgxFR4w3QGxKHXlUjgHT
-   A==;
-X-CSE-ConnectionGUID: KkfcpKukRsGuheBA2AW4mg==
-X-CSE-MsgGUID: wceKSuNgTIiMryukFP1rLA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4720134"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4720134"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 11:44:56 -0800
-X-CSE-ConnectionGUID: mUzOcJQBRhS5mccsdhKsKw==
-X-CSE-MsgGUID: /AshS5yqTmS7xWutaNULjQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12896569"
-Received: from spandruv-desk.jf.intel.com ([10.54.55.20])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 11:44:56 -0800
-From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kapoorarnav43@gmail.com,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Subject: [PATCH v2 2/2] platform/x86/intel-uncore-freq: Fix deadlock when removing attributes
-Date: Sun, 29 Nov 2026 11:44:45 -0800
-Message-ID: <20261129194445.2805447-3-srinivas.pandruvada@linux.intel.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
-References: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NCEAj1Iq
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so67022515e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:47:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795981626; x=1796586426; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aHsnc2BjhZGn+bM57eTJQD/5QDT5VlnlJgB6tACww90=;
+        b=NCEAj1IqzcJEcDnLAzBTXjfuYI149+2o3MnfNcNwYnIlfjp9F63R3F9okw3AKlFKXN
+         ukxAxyo9tqESZHKCGok5pU5U0+2PqhkrTuYwLe7wxLmt+BR+8dL0w+63crRVm9gL/TTW
+         vt01JW+HrVXgUPACszhdBOgNCIhqBiJua3wpgodSSDZGuuUONlEdZwFZqIWaeQoaWRXY
+         50cRjyQSwGymLLdKBNHREkE13toASJii2SgBaJwuCdYHyBEkVRhW9VgK22pSowHbZzpB
+         EZ2t6i8ZRwjZ9uMq95LYRzsJnQWt8UKWOvQlgCCzNql3DE6rkRSd/eoW1+D0RZgZU31C
+         nuJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795981626; x=1796586426;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aHsnc2BjhZGn+bM57eTJQD/5QDT5VlnlJgB6tACww90=;
+        b=YEioIcH8tS3+Yxpglc56SLfo//0lxgv1EO12sdyjmLTYGIzQIiziUVkJ1bUCIO0svO
+         PdBoL2ovJQUiteKwI4DR0507xPXAm9sLNIW88D4aPjS9Qy7omPosoG7x5lHZJGWlatOz
+         +7kEtZIf45QMWfQtGBTLOUrTtKE1qmyvtATSFa+iBr3VU+e1ibk4ENqwjQeS53c2VQ0z
+         NAAwa1aAlpn6WOv0gVbXtDaNuFSTxMKqZ8jfkBOpBbGs+kVYnDgisKggX8MFBnpyTpid
+         JQe84QGqMrsDqxFF/c8RzzS6hn7Gz9w8wC1l6PatV9UFhqvYgjj+/8tuyj5taGrHRW2K
+         2Jmw==
+X-Forwarded-Encrypted: i=1; AL+hErGYbbFaYt+0+96q5xPbvVFva1iamB36lcgqeNkRqjwz7wMRgZCSSSNvh6Vl03c/dzGrfvUUNH2QnWEehXI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ws2km4MjPYwLE/Zivz3m2uCynHtjpdYyfUke9uJLr+oHboeXJ
+	ha2ouCieEkmWFaLi3A/GE0gNCAMWeTdMJDTdLps70vT88Z6tZbhh6Eyz
+X-Gm-Gg: AZFdTZdphm8syWLwUmHEg4IK7WQCEgS6hQ0cxIEGVHqhrfpbOx5Ft/g23HZaKltpib6
+	9RvkZxJ82ItgLEpSWXIY0r8hcPQkdbDQaDifRsfIDynkgUSw1AZSl+JizMOv6f83ONO0i0ethMj
+	9fdqakEJWY0FLyb2Mn/+QNYBbNcF0zPT6HOE5bExK/47Hb7wTe9hS05s91yaATYKjCuYRZHGleM
+	Zm8X4xye3MZrB8QaHkCAMrmQJ+cAVUW2LCuoCirtGwkaNL83Gt7SH4ai9autA/C0Qida0FyoDen
+	M1wKW8OvNgpCwjQN/zyfH8knEeyWU5s976g2Pti3sxoZf2rQzvofNOLvH627aIw6QUBiao6pDqq
+	Xu3IDEr4tvMWDPfdSybaE6qqVeS4ysBSzhNFbphONkCO0w9y0HektK7AWBmVbRlUrQPT3BB0kEz
+	ByQhobi4P5OMevq/Ar3VPPUJcYzyfZVmByKotPIzFZcoisokvKw8MRE2jxBCpIcz0pOwu+/EzUU
+	WRxYmdbYpFUdfTu2sieVis0nelR1igfgZrRsaesaisD9anYPpBAgThvRXV9q1hVEhbj3mB0bJ7b
+	KaFbkEF00XLKyMJ9+IhCJwK3
+X-Received: by 2002:a05:600c:34d0:b0:4bb:6a5a:7839 with SMTP id 5b1f17b1804b1-4bb889428eamr632363045e9.34.1795981626001;
+        Sun, 29 Nov 2026 11:47:06 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm938688665e9.12.2026.11.29.11.47.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 11:47:05 -0800 (PST)
+Message-ID: <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+Date: Sun, 29 Nov 2026 20:47:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,88 +92,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-uncore_freq_remove_die_entry() holds uncore_lock while removing the
-attribute group of an entry. Removing attributes waits for active sysfs
-callbacks of these attributes to finish. But the show and store callbacks
-take uncore_lock, which results in an ABBA deadlock:
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> While punching a shmem/tmpfs hole, regular page faults in the range wait
+> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+> repeatedly walk the file's VMAs to unmap these pages, while holding
+> i_rwsem.
+> 
+> Consequently, punching a hole can become very slow if userfaultfd keeps
+> filling the range, blocking other writers. Any user that can read the
+> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+> 
+> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+> return -EAGAIN when faults in the range are blocked, so user space can
+> retry, instead of waiting in the uffd code.
+> 
 
-  CPU0                              CPU1
-  ----                              ----
-  kernfs_fop_read_iter()
-    show_attr()                     uncore_freq_remove_die_entry()
-                                      mutex_lock(&uncore_lock)
-      mutex_lock(&uncore_lock)        delete_attr_group()
-                                        sysfs_remove_group()
-                                          waits for CPU0
+the -EAGAIN approach looks good to me.
 
-Mark the entry as not valid with an invalid control CPU under
-uncore_lock, and remove the attribute group after releasing it. Free
-the seqnum_id after the attribute group is removed, so that the name
-can't be used by a new entry while the old attributes still exist.
+[snip]
 
-Adding and removing the same entry is serialized by the callers: CPU
-hotplug callbacks in the MSR based driver, and device probe and remove
-in the TPMI driver. Callbacks running before the attributes are removed
-are safe: the MSR based driver returns -ENXIO for an invalid control CPU,
-and the TPMI driver MMIO is unmapped only after the device is removed.
+> +/* Disallow placing folios while hole-punch or a pin scan is in progress. */
+> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
 
-Fixes: ae7b2ce57851 ("platform/x86/intel/uncore-freq: Use sysfs API to create attributes")
-Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
----
-v2:
-	Use scoped_guard as suggested by Ilpo
+to me this reads weird. I would drop the pin scan part, since only the
+hole punch sets ->waitq.
 
- .../uncore-frequency-common.c                 | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+otherwise LGTM:
 
-diff --git a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c
-index 6051aa040abf..57e5941ae43e 100644
---- a/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c
-+++ b/drivers/platform/x86/intel/uncore-frequency/uncore-frequency-common.c
-@@ -5,6 +5,7 @@
-  * All rights reserved.
-  *
-  */
-+#include <linux/cleanup.h>
- #include <linux/cpu.h>
- #include <linux/module.h>
- #include "uncore-frequency-common.h"
-@@ -311,19 +312,24 @@ EXPORT_SYMBOL_NS_GPL(uncore_freq_add_entry, "INTEL_UNCORE_FREQUENCY");
- 
- void uncore_freq_remove_die_entry(struct uncore_data *data)
- {
--	mutex_lock(&uncore_lock);
--	/* Nothing to remove, if the entry was not added or already removed */
--	if (!data->valid)
--		goto uncore_unlock;
-+	scoped_guard(mutex, &uncore_lock) {
-+		/* Nothing to remove, if the entry was not added or already removed */
-+		if (!data->valid)
-+			return;
-+
-+		data->control_cpu = -1;
-+		data->valid = false;
-+	}
- 
-+	/*
-+	 * Removing the attributes waits for active sysfs callbacks, which take
-+	 * uncore_lock. So this can't be done while holding uncore_lock.
-+	 */
- 	delete_attr_group(data, data->name);
--	data->control_cpu = -1;
--	data->valid = false;
-+
-+	/* Free the ID after the attributes with the name using it are removed */
- 	if (data->domain_id != UNCORE_DOMAIN_ID_INVALID)
- 		ida_free(&intel_uncore_ida, data->seqnum_id);
--
--uncore_unlock:
--	mutex_unlock(&uncore_lock);
- }
- EXPORT_SYMBOL_NS_GPL(uncore_freq_remove_die_entry, "INTEL_UNCORE_FREQUENCY");
- 
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
 -- 
-2.56.0
-
+cheers,
+jose a. p-a
