@@ -1,69 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972784;
-	b=wMnYvQlXDrdiq5AzAyqk0E2ufeMUTMkPYV1YQBN7qsFfyWnykR4fkmdPNet9UqVQE3IP
-	 xhttpkblyzr/js3D2EuUfljFAY6WKR8X654sfiHs7ws1RhhzbSyUguUFf9Ag+65T+IMGq
-	 KLLaWxRsepbykjopnMl8AuXMv6W43RUZEAAAHkbFn74iedKFyHhlu+OzazLSNKWlOnO3X
-	 oD07Mr62f+6EZVLUD4S5DimxQ1wGxLIbAFs7Md04m6A+t7G5BizYn6gSlB9ecgigNlaZh
-	 44HO1IpGkBJu5MIXPzXkvO6irztDiNlXgfTZNB3sdG6rMij8R7+KKric80ghjbzh6dg==
+	t=1795972815;
+	b=YFJFDKcwr23HAoNtZ5rC612N/1CFVyMlR1BJB+65c3pA2BXTpyRVo3st7offdEzWed0y
+	 YPpC9Z+WHaP9kfQWwAJo8ZPMUd3ZrbtdzZBBFUHIdrD5DMoRU9wnikeTGgD6DqBlrSh03
+	 Vbz17eT6bUOfkMhn1bW6GuzNSOk0l1Ooc5bXM/3F4IFhvWEd2Sve2xTdX6snTBq9FcEUj
+	 gdsQNz9hrZSsiPwrznHx8pbJ8pTzBk1wMZHEQqpFP9oCQHoxXErYbHEeAvpTyZPo7R1fz
+	 oz8cDzsSZHnLCoS3l+uDwMgEJHVbmINySP+Jz8Kbh01fhdL+RbNKldrO2mEK414Rtdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972784;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=v2mjNCYzCjPGZmC0CNXgtZtzPuOLo4XZ1Z8a/aiz/Rc=;
-	b=aCb6D7uImm01/VKMgBoX0kTuB9K72PTfhRZAIlQBd2D702fw3y2UMUFNTTZgKVuqcMhi
-	 l/gwYAx3lSWx9DKP0T+4Taci19tCOrHEVLJSXmzXEEk7l9d9sH5MB4sJkqstrYM6XOPHg
-	 UrucPMKvGkJjmLWhsbLvY2miHcq6RjvrQa6Q28LjVciOTiMOhrDFtNCcPBQ1gXITFiZow
-	 a0unWE3ZKc47QuKqfzr9CrJxjRQuZP9u0UcHoEdBmoDqK524SAFJ6/g2JtO6N7o0uXGJw
-	 nk+6z21sAud+6WDaMm4Zu3HJat8J8wrJTGOL5a7uQtKwr6OxF564GvTSGAoKKXuergQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972815;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=B8+GPoENfil6nlKW8hnaLXHnI149SxSfliaZqkj3UEc=;
+	b=YMqDbMfZWyuR2j/AmaSsSU2odVDDir3xE14kNt4RYkzTB0wIljK7NYqX70OfUReqDbNB
+	 r7bLK6PH4QU1wiiMZYnLh9lfn+RBYxF+cqGVjk91x2DhXUyH6csbum6ya9/mqDZIsh2H8
+	 oFWgUkxJiDUGCDMNtuarHH0QEobh82XOUQGEo+viJN5+ohsX/ZKqkdBLC5N5oJG3QHwf4
+	 ZzmjOSrYosKcsEuAHL2yq+Pf2K4Ptw1tzrrhmQ6uBv4t8t9rLN+82uRC512DFyUg3/hHv
+	 eA7C130cnZzok5OggPBJJgutn5Tp/sT73gv+snTmBi+6v9+dlNam7nOo0+erpjn6AMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="t/XARFxd";
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6CMIvlj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF14606A329;
-	Sun, 29 Nov 2026 17:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CF14606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69B1606A31C;
+	Sun, 29 Nov 2026 17:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=t/XARFxd
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jcv634xSvzKnQn;
-	Sun, 29 Nov 2026 18:19:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1795972779;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=v2mjNCYzCjPGZmC0CNXgtZtzPuOLo4XZ1Z8a/aiz/Rc=;
-	b=t/XARFxdJUnJVKv90LydFqxsL3pjkY/Ui/hjg/Kzuc2wpu2wOWWEJPaffSAJX2I77fTmq9
-	vCzNJ8ZmlvNP7foT1enywkTSBmbc7+ZP2vSXEu7o4TyIoscyNFdXeHCeP8L4IAggSKz5Y4
-	77BpwXzaH98Ut+gqfrutbXUXLuY24vy/fP3qLh5kGYrOMJ87W8sVkJO70EpIyt4AUlXm+a
-	ZAdLdhNtpVZdChBqE0PN6ooNmQBq4jytELGC9ICd7bZM62NePqRIjUgWT3goHW0t6Fgj8m
-	em1czalcPTVMzXoGDN6vmKu8I/GLeO6uwkhdVW83ixlDaKw9LfW22D+I+5354A==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-usb@lists.infradead.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>,
-	Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] dt-bindings: extcon: ptn5150: Document CON_DET enable
-Date: Sun, 29 Nov 2026 18:19:10 +0100
-Message-ID: <20261129171935.280160-1-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6CMIvlj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBEED1F00896;
+	Sun, 29 Nov 2026 17:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795972815;
+	bh=B8+GPoENfil6nlKW8hnaLXHnI149SxSfliaZqkj3UEc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P6CMIvljBM2eEn5DMsCGRglv6DcC/WMGQzyEEE0COBWtI1g7EAvj6x2J4sC2Ozv9s
+	 MVnpxGlho9JdJ05s38so0G1QBZYQp9CnCaEGdy/SMfqlpUIhOrCvq8sj1mmFJrH9qt
+	 qoJJdKEiqrP8PlxfAjH38F3VdvOkazX0UeNuiIIYn/0YxAppSt4IA7PJ8WBEbQA/GJ
+	 anH309JgZwh/VcSMpLZpiEPTXFtKffv6gs5GKvDFyPkjqZho+YZl6kuN3ET/Wj4Xar
+	 nNs6mIw3O9PbL74Ba8cTmNPJROQQ1SecY9YzE3fRnJ4ZDQWtDPlzH5rhBwhGSbETi3
+	 GZoMVO9gCeDWg==
+Date: Sun, 29 Nov 2026 14:20:11 -0300
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Athira Rajeev <atrajeev@linux.ibm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+Message-ID: <awxey0an0NZxalnu@phoenix2>
+References: <20261125192312.34134-1-acme@kernel.org>
+ <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,43 +65,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: e71dbb26cdf3a963426
-X-MBO-RS-META: snw6srn6wzwpg81wtmmppy1iswnn5j4k
+In-Reply-To: <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
 
-Document boolean property "nxp,con-det-enable", which selects whether the
-CON_DET signal is output on Pin 5 of the chip. Chip default is disabled,
-which is also the behavior when the property is not present.
+On Sun, Nov 29, 2026 at 04:32:33PM +0530, Athira Rajeev wrote:
+> > On 26 Nov 2026, at 12:52 AM, Arnaldo Carvalho de Melo <acme@kernel.org> wrote:
+> > On aarch64 (Raspberry Pi 4, Cortex-A72, clang 19), the full suite as
+> > root, run sequentially, measured 101119 of 232961 lines (43.41%), 75800
+> > of 171070 in tools/perf/ (44.31%), 142 passed, 133 subtests, 47 skipped,
+> > two timed out and one failed (130, the stat test; 17 now selects an
+> > absent CPU instead of an online one).  The parallel test mode starts
+> > every test at once and times out on the four cores, hence --sequential
+> > and --timeout (18).
 
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Chanwoo Choi <cw00.choi@samsung.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: MyungJoo Ham <myungjoo.ham@samsung.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+> Hi Arnaldo,
 
-diff --git a/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml b/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
-index 79f88b5f4e5cc..dc7af415e4dee 100644
---- a/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
-+++ b/Documentation/devicetree/bindings/extcon/extcon-ptn5150.yaml
-@@ -45,6 +45,11 @@ properties:
-   connector:
-     $ref: /schemas/connector/usb-connector.yaml#
+Hi Athira,
  
-+  nxp,con-det-enable:
-+    type: boolean
-+    description:
-+      Enable CON_DET output on pin 5.
-+
- required:
-   - compatible
-   - interrupts
--- 
-2.53.0
+> Thanks for adding coverage support to perf. I tried this on powerpc and it
+> helps to see where the coverage gaps are.
 
+Excellent!
+
+> Steps and adding just snippet:
+ 
+> $ make -C tools/perf coverage-prep
+> $ make -C tools/perf coverage
+> $ make -C tools/perf coverage-table COVERAGE_ARGS="--all"
+ 
+> Output of 'make -C tools/perf coverage':
+ 
+> warning: some tests failed, coverage is still collected
+> ==> Merging 1930 profile files (3.7G)
+> ==> Generating report
+> warning: 2 functions have mismatched data
+ 
+> Total: 93762 of 212725 lines covered (44.08%)
+> perf: 72088 of 152293 lines covered (47.34%)
+ 
+> Baseline saved: /root/perf-tools-next/tools/perf/cov/baseline.txt
+ 
+> tools/perf (no tests/ or bench/), 100+ executable lines:
+> the 20 biggest uncovered gaps, start here when adding coverage tests.
+> --all for every file: make -C tools/perf coverage-table COVERAGE_ARGS="—all”
+> 
+> ┌──────────────────────────────────────────┬───────────────┬───────────────────────────┬───────────────┬───────────────────────────┐
+> │ File                                     │         Lines │         Coverage          │         Funcs │         Coverage          │
+> ├──────────────────────────────────────────┼───────────────┼───────────────────────────┼───────────────┼───────────────────────────┤
+> │ util/intel-pt.c                          │        0/3244 │ ░░░░░░░░░░░░░░░░░░   0.0% │         0/143 │ ░░░░░░░░░░░░░░░░░░   0.0% │
+> │ util/intel-pt-decoder/intel-pt-decoder.c │        0/3208 │ ░░░░░░░░░░░░░░░░░░   0.0% │         0/119 │ ░░░░░░░░░░░░░░░░░░   0.0% │
+> │ builtin-script.c                         │      988/3221 │ █████░░░░░░░░░░░░░  30.7% │        40/124 │ █████░░░░░░░░░░░░░  32.3% │
+> │ builtin-sched.c                          │     1539/3737 │ ███████░░░░░░░░░░░  41.2% │        61/141 │ ███████░░░░░░░░░░░  43.3% │
+> │ util/auxtrace.c                          │       90/2035 │ ░░░░░░░░░░░░░░░░░░   4.4% │        14/128 │ █░░░░░░░░░░░░░░░░░  10.9% │
+> │ util/annotate.c                          │      592/2348 │ ████░░░░░░░░░░░░░░  25.2% │        49/125 │ ███████░░░░░░░░░░░  39.2% │
+> │ builtin-trace.c                          │     1942/3659 │ █████████░░░░░░░░░  53.1% │       135/198 │ ████████████░░░░░░  68.2% │
+> │ util/sort.c                              │      749/2427 │ █████░░░░░░░░░░░░░  30.9% │        70/246 │ █████░░░░░░░░░░░░░  28.5% │
+> │ util/session.c                           │     1038/2690 │ ██████░░░░░░░░░░░░  38.6% │        60/125 │ ████████░░░░░░░░░░  48.0% │
+> │ util/header.c                            │     2467/3941 │ ███████████░░░░░░░  62.6% │       150/180 │ ██████████████░░░░  83.3% │
+ 
+> For coverage “all”
+ 
+> make -C tools/perf coverage-table COVERAGE_ARGS="--all"
+> make: Entering directory '/root/perf-tools-next/tools/perf'
+> every tools/perf file, tests and benches included, most covered first.
+> 
+> ┌───────────────────────────────────────────────┬───────────────┬───────────────────────────┬───────────────┬───────────────────────────┐
+> │ File                                          │         Lines │         Coverage          │         Funcs │         Coverage          │
+> ├───────────────────────────────────────────────┼───────────────┼───────────────────────────┼───────────────┼───────────────────────────┤
+> │ builtin-version.c                             │         12/12 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> │ tests/bitmap.c                                │         33/33 │ ██████████████████ 100.0% │           3/3 │ ██████████████████ 100.0% │
+> │ tests/event_update.c                          │         63/63 │ ██████████████████ 100.0% │           5/5 │ ██████████████████ 100.0% │
+> │ tests/kmod-path.c                             │       112/112 │ ██████████████████ 100.0% │           3/3 │ ██████████████████ 100.0% │
+> │ tests/mem.c                                   │         34/34 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> │ tests/pe-file-parsing.c                       │           4/4 │ ██████████████████ 100.0% │           1/1 │ ██████████████████ 100.0% │
+> │ tests/pfm.c                                   │           6/6 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> │ tests/sdt.c                                   │           4/4 │ ██████████████████ 100.0% │           1/1 │ ██████████████████ 100.0% │
+> │ tests/subcmd-help.c                           │         79/79 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> │ tests/thread-map.c                            │         86/86 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> │ tests/thread-maps-share.c                     │         47/47 │ ██████████████████ 100.0% │           1/1 │ ██████████████████ 100.0% │
+> │ tests/util.c                                  │         49/49 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> │ tests/workloads/datasym.c                     │         19/19 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> │ tests/workloads/inlineloop.c                  │         26/26 │ ██████████████████ 100.0% │           5/5 │ ██████████████████ 100.0% │
+> │ trace/beauty/fs_at_flags.c                    │         22/22 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> 
+> 
+> Notes:
+> - The default table is ordered by uncovered lines, so on powerpc the
+> x86/arm-only files (intel-pt*, arm-spe, kvm) rank first at 0%. They
+> can't be exercised on this arch, so the useful targets here are
+
+I think we can have in the codebase simple perf.data files with Intel
+pt, coresight records, sometimes we find problems that are relevant to
+the most plausible use case for those encodings when doing cross
+analysis.
+
+> builtin-script.c, builtin-sched.c, util/annotate.c and util/sort.c.
+> - --all sorts the other way (most covered first) and includes tests/
+> and bench/.
+> 
+> Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+
+Thanks a lot!
+
+there's another series posted that add more perf test tests, new ones
+and additions to existing ones eggs will most likely bump the code
+that's tested/covered in ppc64.
+
+- Arnaldo
