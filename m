@@ -1,77 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.201.17.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974162;
-	b=DyTnUOhLA76xKjAZIdn1YWl/KMSjdfEVNI3YqaNh2Eyx+L25tBUd4PCXFn9/x7S6Ep++
-	 vFoqe6paXoiDVhTH+5drhb0dJjcIG69RQJwjUekeFiom4+2dRU0yK6Mak2uqOSQJgcfkK
-	 scrhhSd55HHOZp3ntn5LItWvvAbipycr62XUKHHAdI6mvNCuLIfzUWeVM26qEGrWyh5h3
-	 7Nl17QCKocI5CkY2njTLvJlj54gYYHdX/ZFfUAcNdIV8gYub0eKoyH29b6DqBlBbjpwrU
-	 D2TDoBOTaAF08lDar0LTNCoFG0ZU5oevtccgpbeZiylzUYzXhWO0mIJ4HkhWNFAYiyA==
+	t=1795974194;
+	b=TcLSsfsC4jFRQ4Ut3yoY80mrdpf7ZaAHQARov9C8D7EOazXxDXI+y+b8Rkeb51Ib5HsO
+	 nOy6Q6U7IIQ8SC11HCSFcmpDpSI+Onis14H+6xSyjbahWmhc3SGgJ01zsNsZJUm4ss8Ro
+	 dq70WI79PDxEbeBNvo09IPpMxy1n8XfPasRzaGHlPGpyFyjFZ/amPtH6XcOxeqC9v3m76
+	 39hKXxcxeNt9DGhpN4MDvsNhM51MubB8ed/XRCey0pBbSoR8pWhtyg2A4rAdNY/YneI56
+	 8fBRe70RdTLavikXUyyavL2qsOVQjrKcv/YJdOJS6uIeeJpEaCaBM/JufbnXnBycu/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974162;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Originating-IP:
-	 X-Spampanel-Domain:X-Spampanel-Username:X-Spampanel-Outgoing-Class:
-	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
-	 X-Report-Abuse-To:X-Complaints-To;
-	bh=iO10p9xhmZSTl612WAlV/0xCaa3/GHdnUhvYWZONmlA=;
-	b=MBTpEolVVoBqgq3+srqCve/z5rfop7eKy3KVAwKBfhxTozzkKtnoTvwlExT4P3lli/uj
-	 Qr2ZUr9waEu1r3fDZDo0lvBr1q3ywvCGnC94szYS1RThJ8ZjjUcLQznTHT6YjIchUa1jp
-	 dDCWwU8G7tAugRDVXeu5krnlBHMBlAPmWy2nJZJKiya7Sa1yfwOqkk9DSuZKlwEvJGWeo
-	 BPNw/QfH3rW7Jgc8q5FtYkKYX7IVjFghZ8CHBi+loYG4k3yKuRX2S2Ng+IYKSLhaJTmZm
-	 u/5VTJy5WLhhRv77pOn6tGUghk+ctAMVU4kNxJ2SY4rbDK+IAcF31F6GF/iT4E6kHrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974194;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=lGjoEO+As6JO0MI7fhZoR+Nr17Dz6cADb9n0eIje3hk=;
+	b=HPXWt+mbs/6EcWo5h7WES58irXMfWjU6wNeXBl099yJP+Ji1NMRINYYDWWkgnx11udnI
+	 reZwlZPr3GZyYuqaMQMD5VgEqIbXuhlmkNkIrVuRhcTa+KeVzPUU/jc58HmobwCasMmxr
+	 osO0ELPQcQtEhIS2lk6wofSDm/IVgWIGHOP5zSHql3ZEFm7DXS/Wxg49cQXPlvzy4Ef6v
+	 pQODbF4OJfeZj7i1NmjCPMZYCmNPeZo03ulp//+PjNdOy1fPwU74w2T+b4WWtWrUNnuA4
+	 TG9Ff1k/V1JOtSZqwJkvcT2YWnHnthRkLzCQ4wWB69ZK+6in+vykphHxPDEXzdYEx6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=leekindness.com;
-	spf=pass smtp.mailfrom=leekindness.com;
-	dkim=pass header.d=leekindness.com header.i=@leekindness.com header.a=rsa-sha256 header.s=default header.b=Hz3oAsUO;
-	arc=none smtp.remote-ip=185.201.17.174
-Received: from out13-174.antispamcloud.com (out13-174.antispamcloud.com [185.201.17.174])
+	dmarc=pass header.from=bojanowski.me;
+	spf=pass smtp.mailfrom=bojanowski.me;
+	dkim=pass header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b="rl8LAS/R";
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EEC606A329;
-	Sun, 29 Nov 2026 17:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EEC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=leekindness.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leekindness.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A78606A323;
+	Sun, 29 Nov 2026 17:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A78606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bojanowski.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bojanowski.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leekindness.com header.i=@leekindness.com header.a=rsa-sha256 header.s=default header.b=Hz3oAsUO
-Received: from s11995.lon1.stableserver.net ([198.38.92.234])
-	by mx321.antispamcloud.com with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.94.2)
-	(envelope-from <lee@leekindness.com>)
-	id 1xXiv1-009LnX-2s; Sun, 29 Nov 2026 18:42:33 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=leekindness.com; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=iO10p9xhmZSTl612WAlV/0xCaa3/GHdnUhvYWZONmlA=; b=Hz3oAsUOVsBUFEjJdIs7abgGEv
-	0XM6k8+8fTh70saEcg+HTzgikBzMpPSp+G1K9+lLyPk28MiZmfDlCciUXLDFFlm+nNlSyP2awvofl
-	sHPuD4ZUFQiGY3HOqsFklgcCxR2KZ+CfAhLRXMCwKIXlJkaXnS7f1ERNLD/cJW75PegrqDPdaAAOi
-	KjXo9Un9o1cGd6rQ7WFT3JYAGRO+wHnTM71p0IJxMOEM8+kHgkFFwHyKc4DrjTLLYy3BLAFCDClRg
-	pqgsimHIZfUIHkIWYHXoDahkxGzhPXl9lJeec3fGw+t/uRTLR31n/CdcBnY7Vo3H3i+kse/K4zWuh
-	HZrtLE1g==;
-Received: from [46.102.203.23] (port=38456 helo=deerhope)
-	by s11995.lon1.stableserver.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <lee@leekindness.com>)
-	id 1xXiuz-0000000BJZv-2pYv;
-	Sun, 29 Nov 2026 17:42:29 +0000
-From: Lee Kindness <lee@leekindness.com>
-To: platform-driver-x86@vger.kernel.org
-Cc: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Lee Kindness <lee@leekindness.com>
-Subject: [PATCH] platform/x86: asus-wmi: Accept buffer result from DSTS
-Date: Sun, 29 Nov 2026 17:42:13 +0000
-Message-ID: <20261129174213.26021-1-lee@leekindness.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=rl8LAS/R
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jcvd91JgHz8sqG;
+	Sun, 29 Nov 2026 18:43:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bojanowski.me;
+	s=MBO0001; t=1795974189;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=lGjoEO+As6JO0MI7fhZoR+Nr17Dz6cADb9n0eIje3hk=;
+	b=rl8LAS/RSijb6x9J3BP9ZugaTu2073yAKdqw1MJoNK+RDXpKyjAaIOzYU229GvDkbyCYhT
+	JHbKEc+12WNBh3Xzc5YjjSMiSLeHNVXllDwrucUXfoqI1/xDAyXgdmC71CePvmMHo82j+n
+	Pj2JOV1oR34vXaI8sXaQ8eCg69dOW6DrKGb/dXP66schw6fXaz2l3/6x/CSxcRnEVDGvek
+	UEwjcHAHJU/SOEd3Nw4cen5sGqbhk0pstGednyLwq+x6p81LeN5r6JNwG0UubIFQaZZs3v
+	TlY17TpCt+9L/pmjlD0MmEmaVyWe2GZB1LdzrWOcWsuVAWNS5GRy7hspg38rWA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of tomasz@bojanowski.me designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=tomasz@bojanowski.me
+From: Tomasz Bojanowski <tomasz@bojanowski.me>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: linux-hwmon@vger.kernel.org,
+	Hamza Mahfooz <someguy@effective-light.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] hwmon: (nct6683) Return -EBUSY if a fan curve is no longer supported
+Date: Sun, 29 Nov 2026 18:43:05 +0100
+Message-ID: <20261129174305.813063-1-tomasz@bojanowski.me>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,102 +76,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Get-Message-Sender-Via: s11995.lon1.stableserver.net: authenticated_id: lee@leekindness.com
-X-Authenticated-Sender: s11995.lon1.stableserver.net: lee@leekindness.com
-X-Spampanel-Domain: s11995.lon1.stableserver.net
-X-Spampanel-Username: 198.38.92.234
-Authentication-Results: antispamcloud.com; auth=pass smtp.auth=198.38.92.234@s11995.lon1.stableserver.net
-X-Spampanel-Outgoing-Class: ham
-X-Spampanel-Outgoing-Evidence: Combined (0.02)
-X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuXO50VuLtAE2aWd/K5vYNhmovMqDqCO+h6k
- d0q9XNj0Ziu2SmbhJN1U9FKs8X3+Nt3wjdeFDoGeTcmuhB4NNwdqp1+P6iAEXSIG1XFU1l4udIJL
- M0i5ZAms0EHrvcCaVINDKVJdQ44otFmDQvSFlTqnGnT3EFAinyrilm9zau/FuzkQt9Nb4Ml7QXdk
- EetczWAJwUJOzAi4an8zlrhEjaV4vxD1uZV44e9SpOl2blCBA7ubyJcscJCC/8jhyq4eIIJWBb39
- uS1TjWG2Inx+Ts2QrtVmombMJ4e2pn5C0yBMHZ0fE47nEjvubMSTLAkKCKclZzoe+TZdeH39wA4E
- grA4pE2PuLHIFQdBY9qb1rRWgyz0f29FZkQs6Ir87R/YNAvTQtqlOgXLnoUohbsHYT5JkF7HUT5d
- ZrRIIx2PaoSYM8j5QdeoJuaqY0KQ3jEvDt25uyv1s3UyKrPauaViz5Zaml1Rgy60HHpi6hFshtRi
- boHdseHFpMNHysGUenUjbRuslZR5ze6F1rMH13JWV81tIalq2non5U47bQG+nRhWTWtCvm6hl5Vx
- iL475B7YrnsOLgrvtr44m7rblUZvt4tlFcyMbq87awI3mjutbUFVog2FxVgE7SkvtWKxkgySOE2m
- jhaG/t7hemlhJ+woX3OFaJ17mLigUJ/SqHZlD6O8vmKG5zKMP+7RLwGBuarvMqH22W/xZHnWJ+K2
- swzb3+t/9dk4kgKrQX9S0SvTFF0gaSCIcleQOIflBS+ZFCqASiIpsduWQ6jdWGTRb1GKwC/Xf/wA
- NAVUBNRypNx4j4mlGnMcN6qoXPjenLhIOF1oeRbx7PHN9yRzRTEnnCN5ac9luMdcQ1Ku3+XR0m20
- eeSB6cXqEJKYFyV4mqwvFml7qO89X8HF2AGrCXi2zSvaspra1bmsbCgEbyjco/aaSNecqgNQirsh
- PtbPMmGWEnPH+fsRFZ4oobg8BBg3Jq+ntzj0PoZzfeiGON2oRCP4UNtdxe6hQGFHIY8zTfeb6fPH
- I6PYbunlpmFqidK9KA1zyv4cLNUlrvsk3bZQQq7SLkOUR4xpXoIlKaBTyl+1suTEKEyG8KKje/Ys
- KdMK8otoiABu2VE1kco3W4IDRR8XBQeVsCQ5wbs6/Gy5vZhTDEfFJ8uoN+OB0tpKDiMBS6ON3Am7
- Dk8m3hwW3egnsZtS33XCuua64ES/1JPlsdu+J2Iiht5rwytzyq4nhu0+m3/YUu4UGU0drkgaD1VY
- P9E1xwlpw6FSEucXvae2Wx6VfP4I94J5IUE1kUpYlEALtrPTSJnE53bmOrYMXsZ3jUFHXe1Fvg==
-X-Report-Abuse-To: spam@quarantine15.antispamcloud.com
-X-Complaints-To: abuse@antispamcloud.com
+X-Rspamd-Queue-Id: 4jcvd91JgHz8sqG
 
-On the ASUS Zenbook S14 UX5406AA (BIOS UX5406AA.310) the WMNB method
-returns an 8-byte buffer instead of an integer when DSTS is called for
-ASUS_WMI_DEVID_RSOC (0x00120057). The first dword holds the usual status
-bits, including ASUS_WMI_DSTS_PRESENCE_BIT, and the second dword holds
-the current charge limit:
+Before writing a point of a fan curve, the driver checks that it still
+supports the curve which is set in the EC. If it does not, nothing is
+written, so this is not an I/O error. Return -EBUSY instead of -EIO.
 
-    If ((IIA0 == 0x00120057))
-    {
-        Name (BCMV, Buffer (0x08) { ... })
-        CreateDWordField (BCMV, Zero, BCML)
-        CreateDWordField (BCMV, 0x04, BCMH)
-        ...
-        Local0 = 0x00010000
-        ...
-        BCML = Local0
-        Return (BCMV)
-    }
+Writing pwmN_auto_channels_temp already returns -EBUSY if its check of the
+current temperature source fails.
 
-asus_wmi_evaluate_method3() only handles ACPI_TYPE_INTEGER results and
-treats anything else as 0. asus_wmi_dev_is_present() therefore reports
-RSOC as absent, the battery hook is never registered and
-charge_control_end_threshold is not exposed, even though setting the
-limit through DEVS works on this machine.
+-EIO is still returned if the EC does not take the new curve. Document
+both, and that the check includes whether the curve sets a duty cycle.
 
-Accept a buffer of at least four bytes and use its first dword as the
-result. Integer results are handled as before.
+Compile tested.
 
-Tested on a UX5406AA: charge_control_end_threshold is now present and
-upower/GNOME can set an 80% charge limit.
-
-The firmware analysis and this patch were prepared with the help of an
-AI coding assistant (Claude Opus 5.5, Anthropic); see the notes below.
-
-Signed-off-by: Lee Kindness <lee@leekindness.com>
+Signed-off-by: Tomasz Bojanowski <tomasz@bojanowski.me>
 ---
- drivers/platform/asus/asus-wmi.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Proposed in: https://lore.kernel.org/linux-hwmon/20261117071645.587863-1-tomasz@bojanowski.me/
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 1b75a2cbc372..257776373e83 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -41,6 +41,7 @@
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
-+#include <linux/unaligned.h>
- #include <linux/units.h>
- 
- #include <acpi/battery.h>
-@@ -395,6 +396,14 @@ static int asus_wmi_evaluate_method3(u32 method_id,
- 	obj = (union acpi_object *)output.pointer;
- 	if (obj && obj->type == ACPI_TYPE_INTEGER)
- 		tmp = (u32) obj->integer.value;
-+	/*
-+	 * Some firmware returns a buffer from DSTS instead of an integer, with
-+	 * the status bits in the first dword, e.g. for ASUS_WMI_DEVID_RSOC on
-+	 * the Zenbook S14 UX5406AA.
-+	 */
-+	else if (obj && obj->type == ACPI_TYPE_BUFFER &&
-+		 obj->buffer.length >= sizeof(u32))
-+		tmp = get_unaligned_le32(obj->buffer.pointer);
- 
- 	pr_debug("Result: 0x%08x\n", tmp);
- 	if (retval)
+I used an AI assistant (Claude Code) during development, including for
+the test scripts and for comparing the EC register dumps. I reviewed all
+of the changes and take responsibility for them.
 
-base-commit: 61c0dac952b9308884936d05cce97565a5c89af4
+ Documentation/hwmon/nct6683.rst | 11 ++++++-----
+ drivers/hwmon/nct6683.c         |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/hwmon/nct6683.rst b/Documentation/hwmon/nct6683.rst
+index 1afdf4788d82..bbed349e03a3 100644
+--- a/Documentation/hwmon/nct6683.rst
++++ b/Documentation/hwmon/nct6683.rst
+@@ -89,11 +89,12 @@ temperatures and the duty cycles of the curve do not decrease and the
+ temperatures are at most 127 degrees Celsius; otherwise they are
+ read-only. They can be written in manual and in automatic mode. In manual
+ mode, a new curve is used after switching to automatic mode. Writing a
+-point returns -EIO if the curve no longer meets these conditions or if the
+-EC does not take the new curve. Temperatures are clamped to 0-127 degrees
+-Celsius and duty cycles to 0-255, and both to the values of the adjacent
+-points, so the points have to be written from point 7 to point 1 to raise
+-a curve and from point 1 to point 7 to lower it.
++point returns -EBUSY if the curve no longer sets a duty cycle or no longer
++meets these conditions, and -EIO if the EC does not take the new curve.
++Temperatures are clamped to 0-127 degrees Celsius and duty cycles to
++0-255, and both to the values of the adjacent points, so the points have
++to be written from point 7 to point 1 to raise a curve and from point 1 to
++point 7 to lower it.
+ 
+ pwmN_auto_channels_temp is writable if, when the driver is loaded, the
+ curve uses a single temperature which can be selected; otherwise it is
+diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+index 36565afe8297..ac47cb9d7691 100644
+--- a/drivers/hwmon/nct6683.c
++++ b/drivers/hwmon/nct6683.c
+@@ -1342,7 +1342,7 @@ static int nct6687dr_curve_set_point(struct device *dev, int ch, int p,
+ 	/* Do not touch a curve which is no longer supported */
+ 	if (!nct6687dr_curve_read(data, ch, &old) ||
+ 	    !nct6687dr_curve_valid(&old)) {
+-		err = -EIO;
++		err = -EBUSY;
+ 		goto unlock;
+ 	}
+ 
+
+base-commit: 8d0f79f49fb10c9f07fee6720551113272a1812b
 -- 
-2.55.0
+2.56.1
 
