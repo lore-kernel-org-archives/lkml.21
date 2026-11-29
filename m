@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.34.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943119;
-	b=Jf4qKdqQaNOh8kCfT0U66JS2jovcfilRmVP0SCXMgJGyt+Ws/QLM9RrywhVJLQQeYYDw
-	 D/ZBkzI+0FjQttECHAEj4G7/KipxJRZsPxrA1U83W1hNB1XyyyEk0j2HWa9DZYLNkUPSU
-	 53/Pt2wSAYiEjE+UZ+O+z9oqpkI7EU/OS3Gt7XVSzSCyS+zaAv+mM3+mlDR//P7CgcYbV
-	 AI1+TJmAbc8sCGFVBzUxhvvWelTUEU3s9LDvukKwlcTxu+7U9ItYLxD9GO7EcyKSc9aNj
-	 inFQt+wNG7yTWoIUAjFyBdeet4f6aBBmDoQ99nKP4bsCTtkQLMhawsgbjJXr7zqFHQQ==
+	t=1795943121;
+	b=eX8nuwzt6X6ahMF8Y4fRR454KcxZhPQCyadEnlJANFuWj7jS1mAlxWJpJISS5xOM+cGY
+	 eJdXhayQJjFbR44Z4NpgFaAOV+CB/fYAf5siHYfQfuYXNEdw7lMWTWPuPJcqodcAQ8+tq
+	 CmSq4vdjl5/zmJFtUPQ0l7U1tGugBjzxvoXjZcScOtv7XNWlrv2FeCe741n+qFrKUFMIW
+	 qhATvKLE3E677UY/0/RFhAF6QeiZEt8CbQJhchvUEaW15dw+38aZB0yVEWolZuRezz+70
+	 pJX7W5uWA+Hb4f8knqT5NYwxTvVSVjWCZ+UgdLxf9snLM6xrnKLTBxG+xS70Oh4+nTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943121;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=U9+Op5BxqktN9W0x8w5/52hwFzU0bWa6+jF5VKos480=;
-	b=LyX6/paTRZtbHlqAejQlIs4sfnRxtxfh3uy6Jqn2uD6Zw7q5e6lBhGIKH+zgp8oIIrI+
-	 rnSRlyzLxt3nS5PC9Og6cS5CJBBhmIZAQT3FDIRF2AH8AZjJEfFoETeg7+oDnvyZVSwyB
-	 UXIrYLAforaF4fyUJko0bJF19/tW00n4GTsuEl847MZf7M6wZ1Z3n4EwAbNKwEL0Jz+fE
-	 gZMXFP3LebpKz2fncRrKMd5ISWnIz7KHxJEo6r2X7gaMrKVTm7HhvpbWAsGeJjs8t5l78
-	 lFlzF67vW2YrSqZvJc+OJgnkl/yKck6JbSPI/rmBkDY0UI65DxfYeIFp3Or9UQr0xjw==
+	bh=tt/fXx9N66xA35XKN4S/0CJzQ2P2N2KkVq/w5nLzNiI=;
+	b=mTsoRM+arAXNo8Dli/e0SykkXAyoQ5t/T1f2zNaG7WBD04QtC/5ddSaplKyTE0+GTf94
+	 vjz1S9jPA1rOxPMdK7WpkFFvHLUMwBesvY33o3gNCg43vWDJR5uQLhcOXEUUVi7FqQlE2
+	 CDoVPhRb1v2l9v6EfjLW3l+Gf1OLs3n7ogN2E0E4YEXnbpuwUwZj3fbLsCjT31ND4vlcU
+	 GHbHakA8ctAURPN5IH9bwAzSsUFC3bDIlKMzKDgMQ2jIcTrlBme4tchBdd1F0F3REHqMa
+	 O+Rx3AfR2ccVJaco+2uIrr3OLGDz1nc8B04Of9k26enl6hKKi1D0xZ2Xnz0fRXLW+Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
@@ -24,20 +24,20 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from inva020.nxp.com (inva020.nxp.com [92.121.34.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C9A606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C9A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 607FE606A685
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 607FE606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Received: from inva020.nxp.com (localhost [127.0.0.1])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id C57301A0012;
-	Sun, 29 Nov 2026 10:05:16 +0100 (CET)
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id EDACA1A0011;
+	Sun, 29 Nov 2026 10:05:18 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 6729B1A0011;
-	Sun, 29 Nov 2026 10:05:16 +0100 (CET)
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 8FA051A0002;
+	Sun, 29 Nov 2026 10:05:18 +0100 (CET)
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 3D3D518000B6;
-	Sun, 29 Nov 2026 17:05:15 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 6563D18000B1;
+	Sun, 29 Nov 2026 17:05:17 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org,
@@ -51,9 +51,9 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v23 2/5] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
-Date: Sun, 29 Nov 2026 14:35:03 +0530
-Message-Id: <20261129090506.101213-3-lakshay.piplani@nxp.com>
+Subject: [PATCH v23 3/5] regulator: p3h2x4x: Add driver for on-die regulators in NXP P3H2x4x i3c hub
+Date: Sun, 29 Nov 2026 14:35:04 +0530
+Message-Id: <20261129090506.101213-4-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261129090506.101213-1-lakshay.piplani@nxp.com>
 References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
@@ -71,32 +71,25 @@ X-Virus-Scanned: ClamAV using ClamSMTP
 
 From: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
 
-Add core MFD support for the NXP P3H2x4x (P3H2440/P3H2441/P3H2840/P3H2841)
-family of multiport I3C hub devices. These devices connect to a host via
-I3C/I2C/SMBus and expose multiple downstream target ports.
-
-All variants share the same register interface. Read the implemented
-target-port count from DEV_CAPAB, so no per-compatible driver data is
-required.
+The NXP P3H2x4x family integrates on-die regulators alongside I3C hub
+functionality. This driver registers the regulators using the MFD
+framework and exposes them via the regulator subsystem.
 
 Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
 Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
 Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Mark Brown <broonie@kernel.org>
 
 ---
 Changes in v23:
  - Rebase onto v7.4-rc4.
 
 Changes in v22:
- - Factor common I2C and I3C MFD probe initialization into
-   p3h2x4x_probe(), removing duplicated initialization logic.
- - Keep transport-specific device validation and regmap initialization in
-   the respective probe functions.
- - Use dev_set_drvdata() in the shared probe path to publish the common
-   MFD device state.
- - Rename the I2C device ID from "nxp-i3c-hub" to "p3h2x4x" for
-   device-specific naming.
+ - Replace device_set_of_node_from_dev() with
+   platform_device_set_of_node_from_dev() so the inherited OF
+   node reference is released when the platform device is
+   unregistered.
 
 Changes in v21:
  - Rebased onto v7.4-rc2; no functional changes
@@ -105,367 +98,416 @@ Changes in v20:
  - No change
 
 Changes in v19:
- - Retain only nxp,p3h2840 in the OF match table because the other
-   variants use it as their fallback compatible
+ - No change
 
 Changes in v18:
  - Rebased onto v7.3-rc1; no intended driver behaviour changes
 
 Changes in v17:
- - No change
+ - Add .enable_time = 5000 through P3H2X4X_LDO_ENABLE_TIME_US to all four
+   LDO descriptors, so the regulator core applies the post-enable
+   settling delay
 
 Changes in v16:
- - Use a named initializer for struct i2c_device_id
-  ({ .name = "nxp-i3c-hub" })
- - Keep the shared header in include/linux/mfd/ (struct p3h2x4x is shared by
-   the mfd parent and its regulator/i3c-hub children). The i3c_hub_priv
-   back-pointer is retained for IBI routing, with documented publish/clear
-   ordering
+ - Mark the p3h2x4x_regulators[] descriptor array as const
+ - Keep the standard MFD dev_get_drvdata(pdev->dev.parent) parent-context
+   access and the shared include/linux/mfd/ header (used only by the parent
+   and its children)
 
 Changes in v15:
- - Read the device capability register to determine whether the device has
-   four or eight target ports
- - Store the detected target-port count in the shared MFD data
- - Add OF match entries for all P3H2440, P3H2441, P3H2840 and P3H2841
-   variants
- - Add a shared hub-context pointer for use by the IBI handler without
-   overwriting the MFD parent's driver data
+ - No change
 
 Changes in v14:
- - Clean up MFD driver comments, formatting, variable names and author
-   information
- - Define and document the I3C hub DCR value in hexadecimal form
- - Use direct regmap bit-width values instead of local macros
- - Add a shared protected_reg_lock for protected register accesses across
-   P3H2X4X child drivers
+ - Use the shared MFD protected_reg_lock instead of a regulator-private mutex
+   to serialize protected register access across P3H2X4X child drivers
+ - Rework protected register handling into explicit unprotect/protect helpers
+   and restore the original protection state after each regulator operation
+ - Ensure protected registers are restored even if enable, disable or
+   set_voltage_sel fails
 
 Changes in v13:
- - Use i3c_device helpers (i3cdev_to_dev()) instead of direct struct access
-   to maintain API abstraction
- - Avoid including internal I3C headers and use public device headers instead
- - Ensure proper device matching by relying on manufacturer ID checks in probe
+ - Serialize register unlock/modify/lock sequences using a device-level mutex to
+   avoid races between regulators.
+ - Ensure proper module auto-loading by adding platform device ID table.
+ - Improve error handling in register guard paths to avoid operating on locked hub.
 
 Changes in v12:
- - No change, added Reviewed-By tag
+ - No change
 
 Changes in v11:
- - Use MFD_CELL_NAME() for child device registration
- - Rename local variables for consistency
- - Rename driver names to follow subsystem conventions:
-   - Use '-' instead of '_' in driver names
-   - Drop the "_drv" suffix from driver names
+ - No change, added Reviewed-By tag
 
 Changes in v10:
- - Drop redundant is_p3h2x4x_in_i3c flag
+ - No change
 
 Changes in v9:
- - Renamed macros to follow consistent uppercase naming conventions
- - Made REGMAP selects in the P3H2X4X MFD Kconfig conditional,
-   to avoid I3C/I2C dependency issues
+ - No change
 
 Changes in v8:
  - No change
 
 Changes in v7:
- - Use new config I3C_OR_I2C
+ - No change, added Reviewed-By tag
 
 Changes in v6:
- - No change
+ - Use DEFINE_LOCK_GUARD_1 for reg lock/unlock
 
 Changes in v5:
- - Corrected the ordering in the Makefile and Kconfig for MFD_P3H2X4X
  - Updated dev_err_probe() for regmap_init failure.
  - Updated module description
 
 Changes in v4:
- - Split the driver into three separate patches(mfd, regulator and I3C hub)
- - Added support for NXP P3H2x4x MFD functionality
+ - Split the driver into three separate patches (mfd, regulator and I3C hub)
+ - Introduced driver for on-die regulators in NXP P3H2x4x I3C hub
 ---
 ---
- MAINTAINERS                 |   2 +
- drivers/mfd/Kconfig         |  13 +++
- drivers/mfd/Makefile        |   1 +
- drivers/mfd/p3h2840.c       | 156 ++++++++++++++++++++++++++++++++++++
- include/linux/i3c/device.h  |   2 +
- include/linux/mfd/p3h2840.h |  41 ++++++++++
- 6 files changed, 215 insertions(+)
- create mode 100644 drivers/mfd/p3h2840.c
- create mode 100644 include/linux/mfd/p3h2840.h
+ MAINTAINERS                                   |   1 +
+ drivers/regulator/Kconfig                     |  10 +
+ drivers/regulator/Makefile                    |   1 +
+ drivers/regulator/p3h2840_i3c_hub_regulator.c | 289 ++++++++++++++++++
+ 4 files changed, 301 insertions(+)
+ create mode 100644 drivers/regulator/p3h2840_i3c_hub_regulator.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 44540a1eb2b8..39a773e392f9 100644
+index 39a773e392f9..010a3aa8896c 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -20330,6 +20330,8 @@ L:	linux-kernel@vger.kernel.org
- L:	linux-i3c@lists.infradead.org
+@@ -20331,6 +20331,7 @@ L:	linux-i3c@lists.infradead.org
  S:	Maintained
  F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
-+F:	drivers/mfd/p3h2840.c
-+F:	include/linux/mfd/p3h2840.h
+ F:	drivers/mfd/p3h2840.c
++F:	drivers/regulator/p3h2840_i3c_hub_regulator.c
+ F:	include/linux/mfd/p3h2840.h
  
  NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
- M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 87ed55c155f0..680d81a0e572 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -631,6 +631,19 @@ config MFD_MX25_TSADC
- 	  i.MX25 processors. They consist of a conversion queue for general
- 	  purpose ADC and a queue for Touchscreens.
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index 83a76b78e58c..44ec57bef101 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -1039,6 +1039,16 @@ config REGULATOR_NEX10000UB
+ 	  This driver supports the NEX10000UB single inductor - dual output
+ 	  power supply specifically designed for display panels.
  
-+config MFD_P3H2X4X
-+	tristate "NXP P3H2X4X I3C Hub Device"
-+	depends on I3C_OR_I2C
-+	select MFD_CORE
-+	select REGMAP_I3C if I3C
-+	select REGMAP_I2C if I2C
++config REGULATOR_P3H2X4X
++	tristate "NXP P3H2X4X regulator support"
++	depends on MFD_P3H2X4X
 +	help
-+	  Enable Support for NXP P3H244x/P3H284x I3C HUB device using I3C/I2C
-+	  communication interface.
++	  This driver provides support for the voltage regulators of the
++	  P3H244x/P3H284x multi-function I3C Hub device.
 +
-+	  This driver provides support for I3C hub and regulator, each subdriver
-+	  can be enabled independently depending on the required functionality.
++	  Say M here if you want to include support for this regulator as
++	  a module. The module will be named "p3h2840_i3c_hub_regulator".
 +
- config MFD_PF1550
- 	tristate "NXP PF1550 PMIC Support"
- 	depends on I2C=y && OF
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index f8101d2a9ce9..f3780584e97e 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -122,6 +122,7 @@ obj-$(CONFIG_MFD_MC13XXX)	+= mc13xxx-core.o
- obj-$(CONFIG_MFD_MC13XXX_SPI)	+= mc13xxx-spi.o
- obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
- 
-+obj-$(CONFIG_MFD_P3H2X4X)	+= p3h2840.o
- obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
- 
- obj-$(CONFIG_MFD_NCT6694)	+= nct6694.o
-diff --git a/drivers/mfd/p3h2840.c b/drivers/mfd/p3h2840.c
+ config REGULATOR_PALMAS
+ 	tristate "TI Palmas PMIC Regulators"
+ 	depends on MFD_PALMAS
+diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+index 6aabcc54382a..b6f62dc69978 100644
+--- a/drivers/regulator/Makefile
++++ b/drivers/regulator/Makefile
+@@ -130,6 +130,7 @@ obj-$(CONFIG_REGULATOR_QCOM_RPMH) += qcom-rpmh-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_SMD_RPM) += qcom_smd-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_SPMI) += qcom_spmi-regulator.o
+ obj-$(CONFIG_REGULATOR_QCOM_USB_VBUS) += qcom_usb_vbus-regulator.o
++obj-$(CONFIG_REGULATOR_P3H2X4X) += p3h2840_i3c_hub_regulator.o
+ obj-$(CONFIG_REGULATOR_PALMAS) += palmas-regulator.o
+ obj-$(CONFIG_REGULATOR_PCA9450) += pca9450-regulator.o
+ obj-$(CONFIG_REGULATOR_PF0900) += pf0900-regulator.o
+diff --git a/drivers/regulator/p3h2840_i3c_hub_regulator.c b/drivers/regulator/p3h2840_i3c_hub_regulator.c
 new file mode 100644
-index 000000000000..54eb078a3906
+index 000000000000..111bf1c522c6
 --- /dev/null
-+++ b/drivers/mfd/p3h2840.c
-@@ -0,0 +1,156 @@
++++ b/drivers/regulator/p3h2840_i3c_hub_regulator.c
+@@ -0,0 +1,289 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright 2025-2026 NXP
-+ *
-+ * Authors:
-+ *	Aman Kumar Pandey <aman.kumarpandey@nxp.com>
-+ *	Vikash Bansal <vikash.bansal@nxp.com>
-+ *	Lakshay Piplani <lakshay.piplani@nxp.com>
-+ *
-+ * NXP P3H2x4x multi-port I3C hub.
++ * NXP P3H2X4X regulator driver file contain functions for enable/disable regulator
++ * and voltage set/get.
 + */
-+#include <linux/i2c.h>
-+#include <linux/i3c/device.h>
-+#include <linux/mfd/core.h>
++#include <linux/bitfield.h>
++#include <linux/cleanup.h>
 +#include <linux/mfd/p3h2840.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
 +#include <linux/regmap.h>
++#include <linux/regulator/driver.h>
 +
-+static const struct mfd_cell p3h2x4x_devs[] = {
-+	MFD_CELL_NAME("p3h2x4x-regulator"),
-+	MFD_CELL_NAME("p3h2x4x-i3c-hub"),
++#define P3H2X4X_LDO_AND_PULLUP_CONF				0x19
++#define P3H2X4X_LDO_ENABLE_DISABLE_MASK				GENMASK(3, 0)
++#define P3H2X4X_CP0_EN_LDO				        BIT(0)
++#define P3H2X4X_CP1_EN_LDO				        BIT(1)
++#define P3H2X4X_TP0145_EN_LDO					BIT(2)
++#define P3H2X4X_TP2367_EN_LDO					BIT(3)
++
++#define P3H2X4X_NET_OPER_MODE_CONF				0x15
++#define P3H2X4X_VCCIO_LDO_CONF					0x16
++#define P3H2X4X_CP0_VCCIO_LDO_VOLTAGE_MASK			GENMASK(1, 0)
++#define P3H2X4X_CP0_VCCIO_LDO_VOLTAGE(x)	\
++		FIELD_PREP(P3H2X4X_CP0_VCCIO_LDO_VOLTAGE_MASK, x)
++#define P3H2X4X_CP1_VCCIO_LDO_VOLTAGE_MASK			GENMASK(3, 2)
++#define P3H2X4X_CP1_VCCIO_LDO_VOLTAGE(x)	\
++		FIELD_PREP(P3H2X4X_CP1_VCCIO_LDO_VOLTAGE_MASK, x)
++#define P3H2X4X_TP0145_VCCIO_LDO_VOLTAGE_MASK			GENMASK(5, 4)
++#define P3H2X4X_TP0145_VCCIO_LDO_VOLTAGE(x)	\
++		FIELD_PREP(P3H2X4X_TP0145_VCCIO_LDO_VOLTAGE_MASK, x)
++#define P3H2X4X_TP2367_VCCIO_LDO_VOLTAGE_MASK			GENMASK(7, 6)
++#define P3H2X4X_TP2367_VCCIO_LDO_VOLTAGE(x)	\
++		FIELD_PREP(P3H2X4X_TP2367_VCCIO_LDO_VOLTAGE_MASK, x)
++#define P3H2X4X_LDO_COUNT					4
++#define P3H2X4X_LDO_ENABLE_TIME_US				5000
++
++struct p3h2x4x_regulator_dev {
++	struct regulator_dev *rp3h2x4x_dev[P3H2X4X_LDO_COUNT];
++	struct p3h2x4x *p3h2x4x;
++	struct regmap *regmap;
 +};
 +
-+static const struct regmap_config p3h2x4x_regmap_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = 0xFF,
++struct p3h2x4x_reg_state {
++	unsigned int orig;
++	bool restore;
 +};
 +
-+/* Read port count from the device capability register (4- or 8-port variant). */
-+static int p3h2x4x_read_num_target_ports(struct device *dev,
-+					 struct p3h2x4x *ddata)
++static void p3h2x4x_reg_guard_enter(struct regulator_dev *rdev)
 +{
-+	unsigned int val;
++	struct p3h2x4x_regulator_dev *priv = rdev_get_drvdata(rdev);
++
++	mutex_lock(&priv->p3h2x4x->protected_reg_lock);
++}
++
++static void p3h2x4x_reg_guard_exit(struct regulator_dev *rdev)
++{
++	struct p3h2x4x_regulator_dev *priv = rdev_get_drvdata(rdev);
++
++	mutex_unlock(&priv->p3h2x4x->protected_reg_lock);
++}
++
++DEFINE_LOCK_GUARD_1(p3h2x4x_reg, struct regulator_dev,
++		    p3h2x4x_reg_guard_enter(_T->lock),
++		    p3h2x4x_reg_guard_exit(_T->lock));
++
++static int p3h2x4x_reg_unprotect(struct regulator_dev *rdev,
++				 struct p3h2x4x_reg_state *state)
++{
 +	int ret;
 +
-+	ret = regmap_read(ddata->regmap, P3H2X4X_DEV_CAPAB, &val);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to read device capability\n");
++	state->restore = false;
 +
-+	ddata->num_target_ports = (val & P3H2X4X_TARGET_PORT_COUNT) ?
-+		P3H2X4X_TARGET_PORTS_8 : P3H2X4X_TARGET_PORTS_4;
++	ret = regmap_read(rdev->regmap, P3H2X4X_DEV_REG_PROTECTION_CODE,
++			  &state->orig);
++	if (ret)
++		return ret;
++
++	if (state->orig == P3H2X4X_REGISTERS_UNLOCK_CODE)
++		return 0;
++
++	ret = regmap_write(rdev->regmap, P3H2X4X_DEV_REG_PROTECTION_CODE,
++			   P3H2X4X_REGISTERS_UNLOCK_CODE);
++	if (ret)
++		return ret;
++
++	state->restore = true;
 +
 +	return 0;
 +}
 +
-+/*
-+ * Shared probe path for both transports. The bus-specific probe functions
-+ * validate the device and initialize the regmap, then hand over here.
-+ */
-+static int p3h2x4x_probe(struct device *dev, struct regmap *regmap,
-+			 struct i3c_device *i3cdev)
++static int p3h2x4x_reg_protect(struct regulator_dev *rdev,
++			       struct p3h2x4x_reg_state *state)
 +{
-+	struct p3h2x4x *ddata;
-+	int ret;
++	if (!state->restore)
++		return 0;
 +
-+	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
-+	if (!ddata)
++	return regmap_write(rdev->regmap, P3H2X4X_DEV_REG_PROTECTION_CODE,
++			    state->orig);
++}
++
++static int p3h2x4x_regulator_enable(struct regulator_dev *rdev)
++{
++	struct p3h2x4x_reg_state state;
++	int ret, ret2;
++
++	guard(p3h2x4x_reg)(rdev);
++
++	ret = p3h2x4x_reg_unprotect(rdev, &state);
++	if (ret)
++		return ret;
++
++	ret = regulator_enable_regmap(rdev);
++	ret2 = p3h2x4x_reg_protect(rdev, &state);
++
++	return ret ? ret : ret2;
++}
++
++static int p3h2x4x_regulator_disable(struct regulator_dev *rdev)
++{
++	struct p3h2x4x_reg_state state;
++	int ret, ret2;
++
++	guard(p3h2x4x_reg)(rdev);
++
++	ret = p3h2x4x_reg_unprotect(rdev, &state);
++	if (ret)
++		return ret;
++
++	ret = regulator_disable_regmap(rdev);
++	ret2 = p3h2x4x_reg_protect(rdev, &state);
++
++	return ret ? ret : ret2;
++}
++
++static int p3h2x4x_regulator_set_voltage_sel(struct regulator_dev *rdev,
++					     unsigned int sel)
++{
++	struct p3h2x4x_reg_state state;
++	int ret, ret2;
++
++	guard(p3h2x4x_reg)(rdev);
++
++	ret = p3h2x4x_reg_unprotect(rdev, &state);
++	if (ret)
++		return ret;
++
++	ret = regulator_set_voltage_sel_regmap(rdev, sel);
++	ret2 = p3h2x4x_reg_protect(rdev, &state);
++
++	return ret ? ret : ret2;
++}
++
++static const struct regulator_ops p3h2x4x_ldo_ops = {
++	.list_voltage = regulator_list_voltage_table,
++	.map_voltage = regulator_map_voltage_iterate,
++	.set_voltage_sel = p3h2x4x_regulator_set_voltage_sel,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.enable = p3h2x4x_regulator_enable,
++	.disable = p3h2x4x_regulator_disable,
++	.is_enabled = regulator_is_enabled_regmap,
++};
++
++static const unsigned int p3h2x4x_voltage_table[] = {
++	1000000,
++	1100000,
++	1200000,
++	1800000,
++};
++
++static const struct regulator_desc p3h2x4x_regulators[] = {
++	{
++		.name = "ldo-cp0",
++		.of_match = of_match_ptr("ldo-cp0"),
++		.regulators_node = of_match_ptr("regulators"),
++		.volt_table = p3h2x4x_voltage_table,
++		.n_voltages = ARRAY_SIZE(p3h2x4x_voltage_table),
++		.ops = &p3h2x4x_ldo_ops,
++		.type = REGULATOR_VOLTAGE,
++		.owner = THIS_MODULE,
++		.enable_reg = P3H2X4X_LDO_AND_PULLUP_CONF,
++		.enable_mask = P3H2X4X_CP0_EN_LDO,
++		.enable_time = P3H2X4X_LDO_ENABLE_TIME_US,
++		.vsel_reg = P3H2X4X_VCCIO_LDO_CONF,
++		.vsel_mask = P3H2X4X_CP0_VCCIO_LDO_VOLTAGE_MASK,
++	},
++	{
++		.name = "ldo-cp1",
++		.of_match = of_match_ptr("ldo-cp1"),
++		.regulators_node = of_match_ptr("regulators"),
++		.volt_table = p3h2x4x_voltage_table,
++		.n_voltages = ARRAY_SIZE(p3h2x4x_voltage_table),
++		.ops = &p3h2x4x_ldo_ops,
++		.type = REGULATOR_VOLTAGE,
++		.owner = THIS_MODULE,
++		.enable_reg = P3H2X4X_LDO_AND_PULLUP_CONF,
++		.enable_mask = P3H2X4X_CP1_EN_LDO,
++		.enable_time = P3H2X4X_LDO_ENABLE_TIME_US,
++		.vsel_reg = P3H2X4X_VCCIO_LDO_CONF,
++		.vsel_mask = P3H2X4X_CP1_VCCIO_LDO_VOLTAGE_MASK,
++	},
++	{
++		.name = "ldo-tpg0",
++		.of_match = of_match_ptr("ldo-tpg0"),
++		.regulators_node = of_match_ptr("regulators"),
++		.volt_table = p3h2x4x_voltage_table,
++		.n_voltages = ARRAY_SIZE(p3h2x4x_voltage_table),
++		.ops = &p3h2x4x_ldo_ops,
++		.type = REGULATOR_VOLTAGE,
++		.owner = THIS_MODULE,
++		.enable_reg = P3H2X4X_LDO_AND_PULLUP_CONF,
++		.enable_mask = P3H2X4X_TP0145_EN_LDO,
++		.enable_time = P3H2X4X_LDO_ENABLE_TIME_US,
++		.vsel_reg = P3H2X4X_VCCIO_LDO_CONF,
++		.vsel_mask = P3H2X4X_TP0145_VCCIO_LDO_VOLTAGE_MASK,
++	},
++	{
++		.name = "ldo-tpg1",
++		.of_match = of_match_ptr("ldo-tpg1"),
++		.regulators_node = of_match_ptr("regulators"),
++		.volt_table = p3h2x4x_voltage_table,
++		.n_voltages = ARRAY_SIZE(p3h2x4x_voltage_table),
++		.ops = &p3h2x4x_ldo_ops,
++		.type = REGULATOR_VOLTAGE,
++		.owner = THIS_MODULE,
++		.enable_reg = P3H2X4X_LDO_AND_PULLUP_CONF,
++		.enable_mask = P3H2X4X_TP2367_EN_LDO,
++		.enable_time = P3H2X4X_LDO_ENABLE_TIME_US,
++		.vsel_reg = P3H2X4X_VCCIO_LDO_CONF,
++		.vsel_mask = P3H2X4X_TP2367_VCCIO_LDO_VOLTAGE_MASK,
++	},
++};
++
++static int p3h2x4x_regulator_probe(struct platform_device *pdev)
++{
++	struct p3h2x4x *p3h2x4x = dev_get_drvdata(pdev->dev.parent);
++	struct p3h2x4x_regulator_dev *p3h2x4x_regulator;
++	struct regulator_config rcfg = { };
++	struct device *dev = &pdev->dev;
++	struct regulator_dev *rdev;
++	int i;
++
++	p3h2x4x_regulator = devm_kzalloc(dev, sizeof(*p3h2x4x_regulator), GFP_KERNEL);
++	if (!p3h2x4x_regulator)
 +		return -ENOMEM;
 +
-+	ret = devm_mutex_init(dev, &ddata->protected_reg_lock);
-+	if (ret)
-+		return ret;
++	p3h2x4x_regulator->p3h2x4x = p3h2x4x;
++	p3h2x4x_regulator->regmap = p3h2x4x->regmap;
 +
-+	ddata->regmap = regmap;
-+	/* The hub child driver retrieves information from i3cdev. */
-+	ddata->i3cdev = i3cdev;
++	platform_set_drvdata(pdev, p3h2x4x_regulator);
 +
-+	ret = p3h2x4x_read_num_target_ports(dev, ddata);
-+	if (ret)
-+		return ret;
++	platform_device_set_of_node_from_dev(pdev, dev->parent);
 +
-+	/* Child drivers fetch the shared state from their parent. */
-+	dev_set_drvdata(dev, ddata);
++	rcfg.dev = dev;
++	rcfg.regmap = p3h2x4x_regulator->regmap;
++	rcfg.driver_data = p3h2x4x_regulator;
 +
-+	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
-+				   p3h2x4x_devs, ARRAY_SIZE(p3h2x4x_devs),
-+				   NULL, 0, NULL);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to add sub devices\n");
-+
++	for (i = 0; i < ARRAY_SIZE(p3h2x4x_regulators); i++) {
++		rdev = devm_regulator_register(&pdev->dev, &p3h2x4x_regulators[i], &rcfg);
++		if (IS_ERR(rdev))
++			return dev_err_probe(dev, PTR_ERR(rdev), "Failed to register %s\n",
++					     p3h2x4x_regulators[i].name);
++		p3h2x4x_regulator->rp3h2x4x_dev[i] = rdev;
++	}
 +	return 0;
 +}
 +
-+static int p3h2x4x_device_probe_i3c(struct i3c_device *i3cdev)
-+{
-+	struct device *dev = i3cdev_to_dev(i3cdev);
-+	struct i3c_device_info devinfo;
-+	struct regmap *regmap;
-+
-+	i3c_device_get_info(i3cdev, &devinfo);
-+	if (I3C_PID_MANUF_ID(devinfo.pid) != I3C_MANUF_ID_NXP)
-+		return -ENODEV;
-+
-+	regmap = devm_regmap_init_i3c(i3cdev, &p3h2x4x_regmap_config);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap),
-+				     "Failed to register HUB regmap\n");
-+
-+	return p3h2x4x_probe(dev, regmap, i3cdev);
-+}
-+
-+static int p3h2x4x_device_probe_i2c(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct regmap *regmap;
-+
-+	regmap = devm_regmap_init_i2c(client, &p3h2x4x_regmap_config);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap),
-+				     "Failed to register HUB regmap\n");
-+
-+	return p3h2x4x_probe(dev, regmap, NULL);
-+}
-+
-+static const struct i3c_device_id p3h2x4x_i3c_ids[] = {
-+	I3C_CLASS(I3C_DCR_HUB, NULL),
-+	{ /* sentinel */ },
++static const struct platform_device_id p3h2x4x_regulator_id[] = {
++	{ .name = "p3h2x4x-regulator" },
++	{ }
 +};
-+MODULE_DEVICE_TABLE(i3c, p3h2x4x_i3c_ids);
++MODULE_DEVICE_TABLE(platform, p3h2x4x_regulator_id);
 +
-+static const struct i2c_device_id p3h2x4x_i2c_id_table[] = {
-+	{ .name = "p3h2x4x" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(i2c, p3h2x4x_i2c_id_table);
-+
-+static const struct of_device_id p3h2x4x_i2c_of_match[] = {
-+	{ .compatible = "nxp,p3h2840", },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, p3h2x4x_i2c_of_match);
-+
-+static struct i3c_driver p3h2x4x_i3c = {
++static struct platform_driver p3h2x4x_regulator_driver = {
 +	.driver = {
-+		.name = "p3h2x4x-i3c",
++		.name = "p3h2x4x-regulator",
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 +	},
-+	.probe = p3h2x4x_device_probe_i3c,
-+	.id_table = p3h2x4x_i3c_ids,
++	.probe = p3h2x4x_regulator_probe,
++	.id_table = p3h2x4x_regulator_id,
 +};
-+
-+static struct i2c_driver p3h2x4x_i2c = {
-+	.driver = {
-+		.name = "p3h2x4x-i2c",
-+		.of_match_table = p3h2x4x_i2c_of_match,
-+	},
-+	.probe = p3h2x4x_device_probe_i2c,
-+	.id_table = p3h2x4x_i2c_id_table,
-+};
-+module_i3c_i2c_driver(p3h2x4x_i3c, &p3h2x4x_i2c);
++module_platform_driver(p3h2x4x_regulator_driver);
 +
 +MODULE_AUTHOR("Aman Kumar Pandey <aman.kumarpandey@nxp.com>");
 +MODULE_AUTHOR("Vikash Bansal <vikash.bansal@nxp.com>");
 +MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
-+MODULE_DESCRIPTION("NXP P3H2X4X I3C HUB multi function driver");
++MODULE_DESCRIPTION("NXP P3H2X4X I3C HUB Regulator driver");
 +MODULE_LICENSE("GPL");
-diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
-index e30ea2cb13cb..24b8819db6ef 100644
---- a/include/linux/i3c/device.h
-+++ b/include/linux/i3c/device.h
-@@ -86,9 +86,11 @@ struct i3c_xfer {
- /**
-  * enum i3c_dcr - I3C DCR values
-  * @I3C_DCR_GENERIC_DEVICE: generic I3C device
-+ * @I3C_DCR_HUB: I3C hub device
-  */
- enum i3c_dcr {
- 	I3C_DCR_GENERIC_DEVICE = 0,
-+	I3C_DCR_HUB = 0xC2,
- };
- 
- #define I3C_PID_MANUF_ID(pid)		(((pid) & GENMASK_ULL(47, 33)) >> 33)
-diff --git a/include/linux/mfd/p3h2840.h b/include/linux/mfd/p3h2840.h
-new file mode 100644
-index 000000000000..eb4792de5440
---- /dev/null
-+++ b/include/linux/mfd/p3h2840.h
-@@ -0,0 +1,41 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright 2025-2026 NXP
-+ */
-+
-+#ifndef _LINUX_MFD_P3H2840_H
-+#define _LINUX_MFD_P3H2840_H
-+
-+#include <linux/bits.h>
-+#include <linux/mutex.h>
-+#include <linux/types.h>
-+
-+/* Device Information Registers */
-+#define P3H2X4X_DEV_CAPAB					0x0a
-+#define P3H2X4X_TARGET_PORT_COUNT				BIT(3)
-+
-+/* Downstream target port counts per variant. */
-+#define P3H2X4X_TARGET_PORTS_4					4
-+#define P3H2X4X_TARGET_PORTS_8					8
-+
-+/* Device Configuration Registers */
-+#define P3H2X4X_DEV_REG_PROTECTION_CODE				0x10
-+#define P3H2X4X_REGISTERS_LOCK_CODE				0x00
-+#define P3H2X4X_REGISTERS_UNLOCK_CODE				0x69
-+#define P3H2X4X_CP1_REGISTERS_UNLOCK_CODE			0x6a
-+
-+#define I3C_MANUF_ID_NXP					0x011b
-+
-+struct p3h2x4x_i3c_hub_dev;
-+
-+struct p3h2x4x {
-+	struct i3c_device *i3cdev;
-+	struct regmap *regmap;
-+	/* Number of downstream target ports (4 or 8). */
-+	u8 num_target_ports;
-+	/* Serializes protected register unlock/lock sequences across MFD children. */
-+	struct mutex protected_reg_lock;
-+	/* Hub context for the IBI handler to reach hub state via the parent i3cdev. */
-+	struct p3h2x4x_i3c_hub_dev *i3c_hub_priv;
-+};
-+#endif /* _LINUX_MFD_P3H2840_H */
 -- 
 2.25.1
 
