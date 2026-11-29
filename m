@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980315;
-	b=r86m5xvljAyYlBiGQ7/ccOYaIeR/WQQ5oxNz/VSGFYl6Y4QNITVUru/6eBYEp45gt3o3
-	 TutlvHzvUfNZpgMMUEQIoLExgGfVjyAP7oU8nj2OjBf166o9Ay6CsVbkVERihq5bk32xm
-	 9IvCQ1LB7huj8W4TUqT3va++RwNGvDvEFRl8fBoQS4I7aEnecyv7MixOjKzr3qJh1B/xw
-	 C7GcVZ13rkjAXzeyp/8yxt+ED4KkPJJsR5vy+i/+aSnSpvgCdC4r5yrXo75wBfLsWKNXQ
-	 ycTB4jQLK0S4NrIb1h6wXh1UL+n/UTDp5086PGXWloklYUelb2Ftu3LkTls0v13k0kQ==
+	t=1795980324;
+	b=GoNGAry1D84fHgZw3Lvc4TPVSnl7iIZU29XTkxGRI4SA5SZWMkS22o8hszXjVLZ7Rw+x
+	 s6fSxjM6eL6eouzQoCwXguwjFKMgk8D0P9jN6vjJ0GLJQmbPTYipQGJ4+h+dvxpDjrkc/
+	 z/D0g6aG5ULuRlQaMOFEH3uWT8FodzjZbga3/Kol1Oj8aLL5cL6c2T+txnq72do0codum
+	 jBWeDC2AUOUpnaaeUsg1Ezi1BEmhd775W/kow7Tp5pCadreLDzSw9VqOo0NblcLVqUaQ1
+	 YgmT27nx5NnemGYOdqMN7abEefh/m9KSkcvTOqDMrAoJDCcajOEBFSyikv+pD7I3Pog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980315;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=A/lvO/PgRH9cwbp8B8l+1R3Y4qxM2o69t+v25utXRas=;
-	b=HMu6ERPGajXOeXVNZhLiRbp1WtHzjHb/zjiLQX69Kgr7BDhUwQFjgPhVkmHgCL82EUbo
-	 itdWNRDY6Ibc1iN32qg6GC2UjSHoOMvcye8QIqPKLcXFeo1rnQ2Dr3QFfKQUeR/x6kkSJ
-	 7dXm54lg6L2PuYQndi5sIRl5qqKFkgaa0Jimxi4zAo0GZ74K1UK8uNxwblD5gChbRvPBt
-	 jADHhfOybcsWElr3CJgBc8FwZQ3noT8ncrTyzjLgJObSRaQhP+NO1Yxp9dXY77hKjj70Y
-	 vX+ipPHMXm1Lsdrn6/zoQ0FmggCtNqNRE53feTGneHI0QvdxjCdh4UUlK9u9sDyPrWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980324;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=biiiVRE6psh29x5puEuPkw1Vyqz3K11tE/bwxrpFlpc=;
+	b=UM2XTrE5B2jVZsswbStzijyk/0vu5a82DPBZIgJojG1iB145/4HBsgfeGiXkWnFL0RC6
+	 vxu3l4lGpi98cEufdnB13sjaSxtgLc/YhtyhFbEZmcxoeMe0+B1KrOxnosCkWssUZ4Ld1
+	 YWND9oMD1++8gmTEnh2Q9Ob1q877RHwqQMUW40WdEdRAXGW9FM81RxP3l0vkxIyTQ8N9+
+	 LJ4RpTCEkqZEJnKlvfsMieTsIaNlURTFOdYKZo/E5mLynwrt++I0Ru4rCBXjVVRvOpkKf
+	 Ihy+RP5+b9B9ieFNmSi4WgJi5DuAwJRRKp6LWc3qw4/VdwmR8G/cDDZyhVIsRGNaHRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="P/PK9PkJ";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5FFA3606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFA3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dAbUWs1I;
+	arc=none smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24356606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:25:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24356606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=P/PK9PkJ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5AE9C1575;
-	Sun, 29 Nov 2026 11:25:10 -0800 (PST)
-Received: from [10.57.71.175] (unknown [10.57.71.175])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A048F3F86F;
-	Sun, 29 Nov 2026 11:25:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1795980313; bh=cQ+gwwEW0kNRaH4hOP9oMb43vg+y+jfavLENzjVy7fg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=P/PK9PkJYbwsLJY4qyBNfWamKgggUJrusPqV21UexrrtSu9Y8zqSK+N38/s6teaUy
-	 3W1wF0IJkqo05g2M3kh06DXDnbNv0r/NHcvLfhsuOxy0DmuSKnV4zdcYYLy2BqKxYd
-	 2iRAcUH6JYWFaKHYZ2dkQ01u8s32Ot01r9sAiLMA=
-Message-ID: <f5f09e6d-a69e-497f-a740-a24849b75b6c@arm.com>
-Date: Sun, 29 Nov 2026 19:25:08 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=dAbUWs1I
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67c58f18765so7369140d50.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:25:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1795980323; x=1796585123; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=biiiVRE6psh29x5puEuPkw1Vyqz3K11tE/bwxrpFlpc=;
+        b=dAbUWs1Ivn66zv63Qk/LkkWHIx7xMtkct+aRYF+pgkKq+weyufaZfWxc+kIp+ryBM3
+         /XJC0SQJ41AkEN2R+o9m1iy0gDEC6guneOFBzKvsfXOZHu7mCUZwumW6S0cO4WcaN/6U
+         TvUpQKM6I7KQOeWROLn/+u3ECfLjVQwO3YmKA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980323; x=1796585123;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=biiiVRE6psh29x5puEuPkw1Vyqz3K11tE/bwxrpFlpc=;
+        b=soVP9tBl/CV507RPSY5cHr4h6/345Yy0G6Av61+wUQs0AYHx58P/d+gATBa2Ba3bBO
+         xDhKNqs7vNoiY3kTgChcI32LcD0dBnk/nuLNbRHO7Mt5kMwbripi0pXsKBPL3WEZ1uY6
+         WL4MMBeqErJm3myLL3fWjpnpz3guE3izGK/xTuswrPyMnUSkPaFb6Ue2wY8TLQWB0/JW
+         Bv8gvtCqfLslQK1IwgD2oIZDEUnd1TZ/Z5Iy+fu0sj57UtfKo/zrocT8r+WPab5FMwsy
+         WfODph2n7e3J+/uiJ13IpRjuPQYc9NKzvlms5Y1EUvn7HIg51DiROdNsh5irbjvARkaD
+         pXqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMn3kHnHEFX5wUCBp1aqq9SBXdoC3p7i8FEs5dDj4XDzIJWKbpFt7by0UNAybP92zf4D4Frt+cLrprxfk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NOZOUXraxmIFQ1186W05/9CZN+/xxsXm59y6/vpNmEtq5Jqvz
+	h8SrgippoeUTqm0m8vOwMn1iy7XRgqrmB+owBTK7xuQUp6KJZmxzUltdlnBBANLIsIc=
+X-Gm-Gg: AZFdTZdXbC8lIMyMTM6gB4wD5LXSBNhDiXscqz7d0jBkSO0YuGrxwhaQDaaLse+OcPq
+	/7meduIoY9zPdaZQJcgfLyA45b/uOxAWiGd3tkyAaBmE2BA9e+tbcvBemQ1q+CUc/uKZ5hh+fjF
+	MIJx+2kTt4oTaU/6JmnKpGV9JQktFrbRxVFynTe1Xb9DXII2CNx2sArXFquXwkEqFBtvoMdhpA6
+	N2COR38ksMtyrZsOT5uBf5sxbuYSBbyk7pQTs4Xq4sIttCisFo9YmQQhJErPGxQAC8KJUQK6C6P
+	IFfbtqjvLFxz6F52Pm+wzHvcsvXLBqN14nyt9ePWkJam7zmUxkNJ71I/cNVx5I1/cszYA9mAkpl
+	kXT+mWvGpQaTP1RZxbzeuM831QXq6g7SQacXdsIQJaib9TD9y4WFMNisjedknqs7TkbAzD756sB
+	8rEXccemUpGlWwrQzJ7qJpLM5veWGGM9utnpUKDYHBf9bmfa1voBzHsXl4CE5gDaEvzGBTwAJyW
+	qr6ew3Wa7PZ7rzkPsLBLHj9AYj2yc6dEMkwvokoK240zq0NuIb3+ITVh5WpZzyB+MN1Y8B4iqQR
+	gVC3aio1eHtK0QoETbJptZqYbNX8xXlKdKr/IS0LtpNA7SVvvxxvjL5jN1mukh/8VaBxgwFSEtm
+	i+WlGIcIHyOO16EqMA1/ZRvir0+HDKmzl+Joskh5ApobiNX6anpkYwpLG1WJyBH6szcTaPLlWWg
+	94D4K+AV6bPCyZccoi3MRAdADfqkGAOCSnnfU7ah2ZoGzAz1Frt3Uxcz1W34zdSAbTX0G+jZXJu
+	tZ1fJFlXbzktOswU72XpX2+v5nqyWkz2Lx2OQWFWTHpUg==
+X-Received: by 2002:a05:690e:c8:b0:67c:23f2:4262 with SMTP id 956f58d0204a3-67df44bcccemr6693565d50.82.1795980323116;
+        Sun, 29 Nov 2026 11:25:23 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67e7c416511sm2272433d50.6.2026.11.29.11.25.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:25:22 -0800 (PST)
+Date: Sun, 29 Nov 2026 11:25:21 -0800
+Message-ID: <cover.1795967558.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v3 0/5] scsi: sd: Fix WRITE SAME(10) data corruption
+To: "Martin K. Petersen" <mkp@kernel.org>,
+    "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+Cc: Christoph Hellwig <hch@lst.de>,
+    linux-scsi@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com,
+    sashiko-bot@kernel.org,
+    Bart Van Assche <bvanassche@acm.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,173 +99,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] sched/fair: Skip PELT on !CONFIG_SMP
-To: Mehmet Fide <mehmet.fide@gmail.com>, Ingo Molnar <mingo@redhat.com>,
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org
-References: <20261129191929.854496-1-mehmet.fide@gmail.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261129191929.854496-1-mehmet.fide@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On 11/29/26 19:19, Mehmet Fide wrote:
-> Since commit cac5cefbade9 ("sched/smp: Make SMP unconditional") a
-> CONFIG_SMP=n kernel runs the PELT updates of the fair class. Before it,
-> !SMP had stubs for update_load_avg(), which only called
-> cfs_rq_util_change(), for {attach,detach,remove}_entity_load_avg() and
-> for util_est_{enqueue,dequeue}().
-> 
-> On a single CPU nothing needs these averages: there is nothing to
-> balance, and schedutil, and with it UCLAMP_TASK, depends on SMP. The
-> group shares read them, but on one CPU a runnable group gets tg->shares
-> in every cgroup_mode with or without them, but for "tasks", which
-> scales tg->shares by the runnable average.
-> 
-> Return early from these functions again on !CONFIG_SMP, with the
-> IS_ENABLED(CONFIG_SMP) toggles the cover letter of the series suggested
-> for the UP overhead. detach_entity_cfs_rq() again tests
-> se->avg.last_update_time, which stays 0 without the updates, only on
-> SMP.
-> 
-> Round trips between two tasks on a Toradex Colibri VF50 (NXP Vybrid
-> VF500, a single Cortex-A5, CONFIG_SMP=n, PREEMPT_VOLUNTARY, HZ=100,
-> FAIR_GROUP_SCHED), in us, the mean of three boots, and of two boots for
-> a build with -falign-functions=32:
-> 
->                       default build      -falign-functions=32
->                       before   after     before   after
->   pipe                   224     178        189     148
->   futex                  272     221        248     213
->   unix stream            397     367        372     322
->   sched_yield, 2 calls    35      40         43      28
-> 
-> In both builds the instructions per round trip go from 11800-11840 to
-> 10170 for the pipe and from 4805 to 4020 for sched_yield. sched_yield
-> depends on the code layout: its L1 I-cache misses per round trip go
-> from 66 to 98 in the default build, and from 98 to 45 in the other.
-> 
-> Link: https://lore.kernel.org/all/20250528080924.2273858-1-mingo@kernel.org/
-> Signed-off-by: Mehmet Fide <mehmet.fide@gmail.com>
-> ---
-> 
-> Notes:
->     RFC because I do not know whether the PELT updates on UP are wanted
->     for something I missed, and whether the RT, DL, IRQ and HW pressure
->     averages should get the same treatment: they were !SMP stubs before
->     cac5cefbade9 too and still run, as I measured only the fair class.
+With scsi_debug and 512-byte logical blocks, a 1 MiB discard at 2 TiB
+succeeds, but it's the first MiB of the disk that gets discarded. This
+happens because the starting LBA wraps to zero, because it doesn't fit
+in WRITE SAME(10).
 
-We can still use them for DVFS, i.e. schedutil, can't we?
-Besides, the entire point of the commit was to get rid of the SMP ifdeffery
-and this is introducing them in a worse way.
+Write zeroes can also run out of bits for the block count. With a
+0x20000-block WRITE SAME limit, a 64 MiB hole punch sends a count of
+zero and leaves the whole range as it was. scsi_debug doesn't unmap
+anything when the count is zero, but in SBC it is intended to imply that
+every block from the LBA to the end of the disk should be unmapped
+unless the device sets WSNZ.
 
->     
->     With the patch, /proc/<pid>/sched and the sched debugfs files show the
->     initial averages, and cgroup_mode "tasks" uses one task per group.
->     
->     Tested on the VF50 before and after: cgroup v2 cpu.weight 100:300 gives
->     a 1:3 split, cpu.max of 20 % gives 2010 of 10000 ms, cgroup moves,
->     policy and nice changes, fork and exec; the same on a PROVE_LOCKING and
->     DEBUG_ATOMIC_SLEEP kernel without a report. kernel/sched builds with W=1
->     without new warnings for ARM multi_v7_defconfig, x86_64 defconfig,
->     x86_64 with SMP=n, FAIR_GROUP_SCHED and CFS_BANDWIDTH, and tinyconfig.
->     systemd reported the boot 0.18 s (0.6 %) faster, the median of ten each.
-> 
->  kernel/sched/fair.c | 29 ++++++++++++++++++++++++-----
->  1 file changed, 24 insertions(+), 5 deletions(-)
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 2d9d3d68626..159b3eb53c2 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -5908,11 +5908,16 @@ update_cfs_rq_load_avg(u64 now, struct cfs_rq *cfs_rq)
->   */
->  static void attach_entity_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *se)
->  {
-> +	u32 divider;
-> +
-> +	if (!IS_ENABLED(CONFIG_SMP))
-> +		return;
-> +
->  	/*
->  	 * cfs_rq->avg.period_contrib can be used for both cfs_rq and se.
->  	 * See ___update_load_avg() for details.
->  	 */
-> -	u32 divider = get_pelt_divider(&cfs_rq->avg);
-> +	divider = get_pelt_divider(&cfs_rq->avg);
->  
->  	/*
->  	 * When we attach the @se to the @cfs_rq, we must align the decay
-> @@ -5963,6 +5968,9 @@ static void attach_entity_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *s
->   */
->  static void detach_entity_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *se)
->  {
-> +	if (!IS_ENABLED(CONFIG_SMP))
-> +		return;
-> +
->  	dequeue_load_avg(cfs_rq, se);
->  	__update_sa(&cfs_rq->avg, util, -se->avg.util_avg, -se->avg.util_sum);
->  	__update_sa(&cfs_rq->avg, runnable, -se->avg.runnable_avg, -se->avg.runnable_sum);
-> @@ -6058,9 +6066,17 @@ static inline void util_est_update(struct sched_entity *se)
->  /* Update task and its cfs_rq load average */
->  static inline void update_load_avg(struct cfs_rq *cfs_rq, struct sched_entity *se, int flags)
->  {
-> -	u64 now = cfs_rq_clock_pelt(cfs_rq);
-> +	u64 now;
->  	int decayed;
->  
-> +	/* Load balancing and schedutil, the users of PELT, need SMP */
-> +	if (!IS_ENABLED(CONFIG_SMP)) {
-> +		cfs_rq_util_change(cfs_rq, 0);
-> +		return;
-> +	}
-> +
-> +	now = cfs_rq_clock_pelt(cfs_rq);
-> +
->  	/*
->  	 * Track task load average for carrying it to new CPU after migrated, and
->  	 * track group sched_entity load average for task_h_load calculation in migration
-> @@ -6123,6 +6139,9 @@ static void remove_entity_load_avg(struct sched_entity *se)
->  	struct cfs_rq *cfs_rq = cfs_rq_of(se);
->  	unsigned long flags;
->  
-> +	if (!IS_ENABLED(CONFIG_SMP))
-> +		return;
-> +
->  	/*
->  	 * tasks cannot exit without having gone through wake_up_new_task() ->
->  	 * enqueue_task_fair() which will have added things to the cfs_rq,
-> @@ -6172,7 +6191,7 @@ static inline void util_est_enqueue(struct cfs_rq *cfs_rq,
->  {
->  	unsigned int enqueued;
->  
-> -	if (!sched_feat(UTIL_EST))
-> +	if (!IS_ENABLED(CONFIG_SMP) || !sched_feat(UTIL_EST))
->  		return;
->  
->  	/* Update root cfs_rq's estimated utilization */
-> @@ -6188,7 +6207,7 @@ static inline void util_est_dequeue(struct cfs_rq *cfs_rq,
->  {
->  	unsigned int enqueued;
->  
-> -	if (!sched_feat(UTIL_EST))
-> +	if (!IS_ENABLED(CONFIG_SMP) || !sched_feat(UTIL_EST))
->  		return;
->  
->  	/* Update root cfs_rq's estimated utilization */
-> @@ -15495,7 +15514,7 @@ static void detach_entity_cfs_rq(struct sched_entity *se)
->  	 * - A task which has been woken up by try_to_wake_up() but is
->  	 *   waiting for actually being woken up by sched_ttwu_pending().
->  	 */
-> -	if (!se->avg.last_update_time)
-> +	if (IS_ENABLED(CONFIG_SMP) && !se->avg.last_update_time)
->  		return;
->  
->  	/* Catch up with the cfs_rq and remove our load when we leave */
+Let's only use the WRITE SAME(10) modes when a 32-bit LBA can address
+the whole disk, and keep the queue limits and the modes in step so that
+requests fit in the count. A request that still doesn't fit is failed
+instead of being truncated.
+
+v3:
+
+- Update the unmap write zeroes limit in zeroing_mode_store(), and
+  check and change the mode there under the limits lock with the queue
+  frozen (Bart)
+- Change max_write_same_blocks with the queue frozen as well (Bart)
+- Set a grown capacity under the limits lock, so that a revalidate
+  running at the same time can't leave the disk bigger than its modes
+  can address (Sashiko, Bart)
+- Fail requests that don't fit in WRITE SAME(10) in
+  sd_setup_write_same10_cmnd(), for the ones that the modes and the
+  limits can't stop (Bart)
+- Drop the patch that disabled discard when the granularity is above
+  the discard limit. That belongs in the block layer, and the new check
+  stops the truncation in the meantime (Bart)
+- Check the gendisk capacity as well in sd_can_use_ws10(), since
+  sdkp->capacity is zero while a removable disk has no medium (Bart)
+- Use U32_MAX in sd_can_use_ws10(), and fix the comment about the
+  capacity in provisioning_mode_store() (Bart)
+
+v2:
+
+- Don't select or accept the WRITE SAME(10) modes when a 32-bit LBA
+  can't address the whole disk, instead of checking each request
+  (Christoph)
+- Clear max_hw_wzeroes_unmap_sectors when the zeroing mode doesn't
+  unmap, since the zeroing mode can now change on a resize
+- Change the modes with the queue frozen, so that queued requests are
+  not sent in a mode they were not sized for
+- Disable discard when the granularity is above the discard limit,
+  since the block layer doesn't split discards in that case
+
+v2: https://lore.kernel.org/r/cover.1795842371.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1794069087.git.chris@chrisdown.name
+
+Chris Down (5):
+  scsi: sd: Fix stale max_hw_wzeroes_unmap_sectors after a mode change
+  scsi: sd: Fix data corruption in WRITE SAME(10) write zeroes
+  scsi: sd: Fix data corruption in WRITE SAME(10) discards
+  scsi: sd: Fix WRITE SAME(10) count truncation when the mode changes
+  scsi: sd: Fix truncation of WRITE SAME(10) requests that don't fit
+
+ drivers/scsi/sd.c | 124 +++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 106 insertions(+), 18 deletions(-)
+
+
+base-commit: efd68f17acca65f581b9f2fa9ba50c8643ab544d
+-- 
+2.56.1
 
