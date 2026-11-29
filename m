@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921924;
-	b=QbYEa58VbIa8VSK94ZJKIulpUV1dbwrqXR7qUcsRLjqj5uu8QxMieGRBfay0+3DQYDyZ
-	 hNcoON0E8zunXHTlLFmmhLkEj82cpdwyHvXhlY0ufR9At5ccBHFlPk6NuFMOvZjd8e7iX
-	 cSC8jBPoAWuo6BK9qgThkmc1AgvLHL7eZvra6RWF3xsUKFCifMJ/hSJSUweLp5dXCVytd
-	 aNqnsi36SCB2qvPvBXIvvXG/cxc1AtZSar+w1hR9cmErthUNVbBteAy0fZ2mfwxEIPF34
-	 YMlfupBTM4d0ZzdlPGRX20OXmTThthpgABs9pNI6ZwmeB5Pdtg8NqwF2Rp1BL6t5OZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921924;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=S7NOj3uHHLubNV+5muJuPf5YFGLLHf+PEA8TQoSMtuw=;
-	b=A/gClchkKaKaru25Ea4MOxPFgdkyEMpQy77kGDSORxeSbFqDPRO4R/lT+/3MZgbfN3WA
-	 czm4HsADJptyflF2rBQkhOfryyf4eyEkOH4DPvbVi3Zmd/RntwGlhOkD+fivxXQBYEqd2
-	 5SAlEUUONmjiO/I6nMEQVKRLB26qo4D98mqJ9DOevFItVI9JqEaOBt27IavI2zntRU5bD
-	 znG9jCYRE5vHwJujsc+j+we/G9mjFAt3T9v8w6LE5lNRFu9KC7u/PeiT2LWS7811zWP/V
-	 9E9H7SekC1NSoqEKAUVyaicIFlsVmcoWs143cL/ckD+MQaMz3bd6BXyzRQCMxYh1lkQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="2uEU/xdX";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795922017;
+	b=PUFKed9j5Xm+NJesill9G18mu0qXsEqKFnvlJwDZ8E9VQJpEyySFj8lDZR5TfN0LAivI
+	 mmzraNjMLZI6ytFn/1nVbz3Uh8dr4isX4kzorOzUlODt+hPg2zCFgrycNaP06UXaBl1mF
+	 /6obPfLtVTy5do+0yBy5peIvWITfmO1Jfb4wDe1XlpfjTg+0VXYv7OHdCfRrN+RTIrRt0
+	 Tx/BG9VmheV5aw4Ev/7b5ot2hLEWPNm/Ex2rdpninB62b5QApJU7f2DsyxWOvehkKOVTX
+	 MJad87Bnza0VG/WROVGPmItfOLr2PDymeBdQVOtHqTFIbvYDzJ+PPq1WPtJ8bG6Lisg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922017;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
+	b=hC4XgkfeU50Q9u267Cj4xA4gFz8+Zn74jDO3zARXOUSEbRen4FYyhFTeSH/DwQ697Bh4
+	 UhYF3/V/WwKzdEk5EFa1hNlucapVO36/VBC5sIShKwemdIit725Vhmizhwd9LnxLEIFKu
+	 hU148dK4uNIB5gqHta9LGlPEpyG2w/u75BvuuzDkgUeYW0idka4/oo5UoUlr5F/fFGiSx
+	 JjBoWoiAh+1STmEQp6xNNuwdWxGrHp56lE26/axSjUKAGWWGCgdIfCWlzFcbio+8L9Dms
+	 VeJ/VfFZjpR16o/25yz/psrLGHYDBxylMRjRM8z08/TDvIpXG53yL7CpVd8P+N/nN9A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM8tLOBI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE22606A31C;
-	Sun, 29 Nov 2026 03:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C53606A31C;
+	Sun, 29 Nov 2026 03:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2uEU/xdX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B17D1F000C1;
-	Sun, 29 Nov 2026 03:12:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795921923;
-	bh=S7NOj3uHHLubNV+5muJuPf5YFGLLHf+PEA8TQoSMtuw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=2uEU/xdXjiJ0hAA2YRrHkDpq0yIgs5siKuaxxOaQq0eglWHidgsFbfk69Gt/YpvIO
-	 /5qPgg+U7ZFedEuqpkPwmaYKqKH3xUk1wgETlnzsuTTsH0gbuGKiiIin5qrNf4NWH7
-	 e6eNdUrWmdr+KaRlaj6v0GIUv/bZTital1VOgaxQ=
-Date: Sat, 28 Nov 2026 19:12:03 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Qian Xiao <heyheyco@gmail.com>
-Cc: Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, Krystian Kaniewski
- <krystianmkaniewski@gmail.com>
-Subject: Re: [PATCH v3] xarray: fix index jumping backwards in
- xas_find_marked()
-Message-Id: <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org>
-In-Reply-To: <20261127222110.3755894-1-heyheyco@gmail.com>
-References: <20261126190847.3064508-1-heyheyco@gmail.com>
-	<20261127222110.3755894-1-heyheyco@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM8tLOBI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795922017;
+	b=iiliWYSec+cG8JYdrOUFOCebDLqxbej+0o0ckAymiCa+btn08w1RMRrkkf+FYoqbAq6l
+	 w2RlwVS8vKC5rcYH904Cbt9Qwtq4dzhT4yybPrylfUlrzPoVYLvjhd0PI3xb03EnxQnLO
+	 8Yt9OsZw7tK+9kyIT6Uh09Gn2VF4X3m+0i3D4NCUrMNZa/jnKVjyWQQ0cQCoMLKb7CgcK
+	 38lCdi+6gsYkGLEbN2s2LolcS+YGDD0IhmteGUxn5eAHlEGptw61exvnytWbApWRYYzuy
+	 X2A3MWWzrbuCv3J49VsgcjBcVB/r8+B5DHotTrcDQ7nnkua3dPJ9jaCnu3vHH6lgEAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795922017;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
+	b=vp8PcKWRAjXJSxPPZUUsEyoKS1eXS3qNfQMwnJCay7LQcO1rcL9pWu/Qi8Xi3rQH1iPK
+	 9rkeOlddMZ2sZIt54loNMj+zyIuaM5a4PSwDEXvT2xEn1Vg2tAIApE5JNiR1vd7ZuJpnu
+	 BPEXG0ZJoiEOMTAB1dpQFTG3ngJB5NHRM6PM7SGNPaFQbXFaICdGPONnEB20gdtWASXtd
+	 M4KikrCs239iwOPEhL0ygm+WIqiW7z+Ckq//7e5UU0Z9T0GSttbuwIVQcIDfJWtKgY1sg
+	 5v9NxrTjL3OgD5fJWeBRg/u1zCC+tgodeOcw2V4RDS8EYjXv+5aBg5WWMkXCf0yIJlg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5EDC21F00896;
+	Sun, 29 Nov 2026 03:13:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795922016;
+	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kM8tLOBIRDg5Pl2yUS++sj9sNwPc3gAqTuAV+7hkLzxMKm/RiHNJQrXNNwBaai6g9
+	 +6ZTmMrA9nSGsAUo1J2ni37Ie/iPDWKCfG/8uUAWzKB5ZVGuFMaaArBQcrqrJdvnBt
+	 niIC4yzw4hc4SJid4a6xua7vm/IeleEfkZSZP6o021IkiDs4hp9g1d0xhZ37jYLhF3
+	 gizVBH3tCXpPXXwCugvp6U6nk+ObH0sOnLpXGTLE5lW+I8o4nOQjQTdacxnfhZExbW
+	 dDX071aYp8dBKykEOxzOl5Qk9w3rH1s4CMVYFQiak0Y8SOzzz9ExQ548g2Q0jvZ5TK
+	 1bbniH4aC6+hA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B2FB04E30C;
+	Sun, 29 Nov 2026 03:13:35 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sat, 28 Nov 2026 21:11:28 -0600
+Subject: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
+ resume
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,48 +82,157 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAN+XC2sC/yXM0QpAMBSA4VfRubbaRhteRS5mDg5CG1Ly7obLr
+ /7+Czw6Qg9FdIHDgzwtc4CII7C9mTtk1ASD5FIJITM21nvHJp5xppXROlEy56mF0K8OWzq/V1n
+ 99ns9oN3eAdz3A/pOkcttAAAA
+X-Change-ID: 20261128-kbug-l080-76a77362904c
+To: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org, Philipp Stanner <pstanner@redhat.com>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795922015; l=5152;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=+PekEe/DCS+Da0lseHP312Y4/SnPNRazxK36WfbL9kk=;
+ b=FT9gJnJM0cz1FC51BTxIolpZtxsj5uVN3/2DjEtNgX8k/vwVtU2mnVCRKlM7B+jZmku6Dbo7Q
+ u/bSex2iVLoDeHFee2PXCpb/pTH/rj8/UIeiE6ML493Y7ZTV16QwHTR
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
 
-On Fri, 27 Nov 2026 14:21:09 -0800 Qian Xiao <heyheyco@gmail.com> wrote:
+From: Weidong Wang <weidongw@illinois.edu>
 
-> xas_find() keeps xa_index when a lookup starts inside a multi-index
-> entry stored in a non-leaf node, and aligns xa_offset with that index
-> before advancing. xas_find_marked() still does neither.
-> 
-> Walking from a sibling slot to the canonical slot calls
-> xas_move_index(), so a start index such as 127 becomes 0. After the
-> cursor has been walked, xa_offset can also stay on the canonical slot
-> while xa_index is inside a later slot of the same entry. The next
-> xas_find_marked() then recomputes xa_index from the stale offset. If
-> the entry is split, the call returns a marked entry below the index
-> already reached. xas_find() returns the following entry in the same
-> situation.
-> 
-> Resolve the sibling without moving xa_index. Before advancing a cursor
-> that has already been walked, set xa_offset from xa_index the same way
-> xas_find() does. xas_next_marked() uses that path when the offset and
-> index disagree, as xas_next_entry() already does. xas_pause() aligns
-> xa_offset before its existing calculation, so the resume index stays at
-> the end of the entry.
-> 
-> If the tree changes while a sibling is being resolved, do not descend
-> into a node that does not contain xa_index, and do not move xa_index
-> backwards. Compare the next marked slot with get_offset() instead of
-> recomputing xa_index with a 32-bit shift. Return XA_RETRY_ENTRY.
-> xa_find_after() handles that retry before xas_sibling(), so a rewind
-> that then retries restarts the walk. Callers that use xas_retry()
-> restart from the same index.
+ata_pci_device_do_suspend() drops the enable reference taken at probe
+time with pci_disable_device(), and ata_pci_device_do_resume() takes it
+back with pcim_enable_device().
 
-What is the relationship between this and Krystian's identically-named
-patch? 
-https://lore.kernel.org/20260904121301.200049-1-krystianmkaniewski@gmail.com
+Since commit f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
+pcim_enable_device() adds a new pcim_disable_device() devres action on
+every call instead of reusing a single devres entry. The action
+registered at probe time is not removed by the pci_disable_device() on
+suspend, so each suspend/resume cycle leaves one more disable action on
+the device while the enable count stays at one.
 
-> The userspace XArray test suite passed.
+When the driver is then detached (unbind, module unload, hot-unplug),
+every action calls pci_disable_device(). The first one drops the enable
+count to zero; each further one triggers
 
-> The kernel was not built.
+  WARNING: disabling already-disabled device
 
-Well that isn't encouraging :(
+in pci_disable_device() and makes the enable count negative. With a
+negative count, a later bind of the device no longer disables it on
+detach, as pci_disable_device() only does so when the count reaches
+exactly zero.
+
+Use pci_enable_device() in ata_pci_device_do_resume(). It balances the
+pci_disable_device() of ata_pci_device_do_suspend() and leaves the
+probe time devres action as the only one.
+
+pata_cs5520 is the one user of ata_pci_device_do_resume() whose suspend
+callback does not disable the device. It was only balanced because
+every resume added both an enable reference and a disable action. Open
+code its resume without the enable call so that its enable count does
+not grow with the change above. As the count was already above zero
+there, the enable call did not touch the hardware, so this does not
+change what is done to the device.
+
+This does not cover a detach while the device is still disabled, that
+is after a failed ata_pci_device_do_resume() or a removal before the
+resume callback ran. The probe time action then still calls
+pci_disable_device() with a zero enable count. Before the commit below,
+pcim_release() checked pci_is_enabled() for that; pcim_disable_device()
+does not, and libata cannot cancel that action. This needs a change in
+drivers/pci/devres.c and is left for a separate patch.
+
+Found by code inspection with an automated source scanner. Reproduced
+in QEMU with ata_piix: after two suspend/resume cycles with pm_test set
+to "devices", unbinding the driver triggers the warning above and
+leaves the enable count at -2. With this patch the unbind is clean and
+the count is 0. The pata_cs5520 change is compile tested only.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The case of a detach while the device is still disabled (failed resume)
+is left out, see the commit message: it would need a pci_is_enabled()
+check in pcim_disable_device(). I can send that as a separate patch if
+the PCI side agrees.
+
+pata_mpiix never enables the device at probe but uses these helpers;
+that older imbalance is not touched here.
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/ata/libata-core.o drivers/ata/pata_cs5520.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/ata/libata-core.c |  8 +++++++-
+ drivers/ata/pata_cs5520.c | 12 ++++++++----
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index f41ab71fc9e2..587a393d2753 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -6622,7 +6622,13 @@ int ata_pci_device_do_resume(struct pci_dev *pdev)
+ 	pci_set_power_state(pdev, PCI_D0);
+ 	pci_restore_state(pdev);
+ 
+-	rc = pcim_enable_device(pdev);
++	/*
++	 * Balance the pci_disable_device() done on suspend. The devres action
++	 * registered by pcim_enable_device() at probe time is still in place,
++	 * so do not use pcim_enable_device() here or one more disable action
++	 * would be added on every resume.
++	 */
++	rc = pci_enable_device(pdev);
+ 	if (rc) {
+ 		dev_err(&pdev->dev,
+ 			"failed to enable device after resume (%d)\n", rc);
+diff --git a/drivers/ata/pata_cs5520.c b/drivers/ata/pata_cs5520.c
+index 3163c8d9cef5..4337db7f9359 100644
+--- a/drivers/ata/pata_cs5520.c
++++ b/drivers/ata/pata_cs5520.c
+@@ -225,11 +225,15 @@ static int cs5520_reinit_one(struct pci_dev *pdev)
+ {
+ 	struct ata_host *host = pci_get_drvdata(pdev);
+ 	u8 pcicfg;
+-	int rc;
+ 
+-	rc = ata_pci_device_do_resume(pdev);
+-	if (rc)
+-		return rc;
++	/*
++	 * The device was not disabled on suspend, so do not enable it again
++	 * as ata_pci_device_do_resume() would: that would leave the enable
++	 * count unbalanced.
++	 */
++	pci_set_power_state(pdev, PCI_D0);
++	pci_restore_state(pdev);
++	pci_set_master(pdev);
+ 
+ 	pci_read_config_byte(pdev, 0x60, &pcicfg);
+ 	if ((pcicfg & 0x40) == 0)
+
+---
+base-commit: 3391ac405dca60fb78c1ae129240848b631b11eb
+change-id: 20261128-kbug-l080-76a77362904c
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
 
