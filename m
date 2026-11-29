@@ -1,58 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795914387;
-	b=D5NqLbdc+MTOJUQ0YR3FzMkD7xoEFWZyKyFdL/3LOculv/oiJYajTPBJnJfGKA3sCdC0
-	 7zzc9+Xk4COb9KnUU+gbWNfZItiGakSDde2cCKMNY8nifb3uzrqS4wPgaSzpaGm26y5Sg
-	 CfOzQr6Ul0uPlnaJdzcvfBRPl/uNtib6hPyWBkjldBbugObuYXICmarDcCSmzKVc6jUUl
-	 ppY8oMP8hFNrKppWf/9xh4v1hEVmBMLHbzaJDtLWg8dKU0g77uWbey6eOvYdF2zxUkHja
-	 Onh/923YB8fcIbS7OEDOpcgxdQRETM15NYMTRHpC2Iy4JpUyBzAj+ACJC8xxP+M1FPw==
+	t=1795914867;
+	b=1+Fov4uMiPorhLeZ2mnrAbACrt4ZJdF34boSG0TOQ8SJOugy0nyntv8edJd5+76KdIvK
+	 KiAMsIYz7CIe2wbQrGX9WYOsktx+ZKNrZHUOXwjpRQ8m/5WkBOgvgV02qR4ZTHy76/qK4
+	 4aEncayZtvARjGb3Me4zl4kwJfzscn8gcrx9mMXEdB+Vi8t/Mc/PuYboUV0mqJcb+Qh7B
+	 V2EySDMrmqEAsYmL6VPzgf7OFcPfjGapmfurKReGnemdptDS4l8z9DwZTpSnf11Myjt7U
+	 1+lwBBNFmWs86lH7DRSScOJ6BrzWUW1pShYefZlkIdcU7C6u6azdjvxyTuVJ9pxjVWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795914387;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=x/SeFsgpbC9/Be88RHIOUINQ7Y9ndsxgr8UepO8s4VA=;
-	b=uQqBHbRR2/68TVs38RvWzgV9fPutKwaQF6KWF6S5ZZkkWqK2fFZAULJql+7V2+Hsa9+S
-	 H7FNsF6K0dj2udP6gKWwXmt1eBuOiKlfYTMf2c9q57kcmCVM9FLfngiIiqq/AGPpROgM2
-	 Vwo7Qt6SGU3jFIESIcaf/OLyp8lGo1Yos8gk/XaN4cOqu3aRYz/5y3SGamOI3DhQEDyyY
-	 mQKXnoNu4Be9IUCKu1RDQd7IPcMCkeOiTTTD2DhQmm4x5wlAg8WuzdAPZDwYwmk6B6l6S
-	 KsMAQekmt0d8H3+Q7qICTq5xbvB/iHc1RoyqdjfcT4uRaYMd7rPxFL5keaHtbkw6vvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795914867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JaoipX89hVoB/h8jH7GmWq4A4TV+4eK9hUQuNQb01nY=;
+	b=Yodqh/V04Ls0u2ybGYAXqJccLf9C3ivFLZiCxqY8+NFqooq3LwYYwEsJbCtcC8eRzPUh
+	 rE5bil6ciXKuyIx3YFMfyUOLVwHk6NvWH91DCgGH/Ivh6jqXoHHmIXUX1jmwRQrt4SG56
+	 IutW3Jv1aU6aHeYoqP+a2chL49NVbiG5Rw9878S4bmGnj9x3ZvqZbQk8YQK+MdXBQqYaZ
+	 mxyoa/QS4NLiidq0mqMF3IRJEGmoVx9/Wy4Q9RfyfJrAxPi86VIN543ZHuX6VijD1GmUs
+	 HerQTf3n7fX8SJlgZi3WccGnGzvszOR5atpJeTKyZsCQTUEVXtZZDDByU9c/lpoaQsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooPGmxBn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmwGZCw4;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BA0606A31C;
-	Sun, 29 Nov 2026 01:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E640606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E640606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooPGmxBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893B51F000C1;
-	Sun, 29 Nov 2026 01:06:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795914387;
-	bh=x/SeFsgpbC9/Be88RHIOUINQ7Y9ndsxgr8UepO8s4VA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ooPGmxBnCplRhcnDLXZs5Co6nwmB9aC+b0U+w/J9TUInSuE34rbudeoiZkgp+hl0k
-	 lPs9bMJODiQDcoi7gjjofgAA6dZlUKpm8Hp+U+RIbOjbqUXh0kmsVYZin5xSdbswhJ
-	 72dViA7jRrddmhevdfvPa97x+Vswfq+xuBqdbIRsxbDn3xmY4CWDvn/f+t9fKbX0XS
-	 GMvK/0liZyu4OnFjmP2fEJE+cmeh6oTDcL7WS1JEYHSDDNjsdQBEimLbQToF+Ar6lJ
-	 eWe1BSNoTl9tGj4zFCHcNzR5anhZUILCLrPQoJtBo3B4xp8KaTNkLrKJEnnPqesf+m
-	 D50jwcioQ7AJA==
-Message-ID: <7efff03de5428b1f203e1d5d44aafcba547cfed9.camel@kernel.org>
-Subject: Re: [PATCH v2] NFS: defer access-cache entry and group_info free
- past RCU
-From: Trond Myklebust <trondmy@kernel.org>
-To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 20:06:25 -0500
-In-Reply-To: <20261026105230.1150218-1-teel4res@gmail.com>
-References: <20261026105230.1150218-1-teel4res@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmwGZCw4
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b467581b98so87640045e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:14:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795914866; x=1796519666; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JaoipX89hVoB/h8jH7GmWq4A4TV+4eK9hUQuNQb01nY=;
+        b=pmwGZCw4KnqMryFZ6lR9fagY7l3fET5PmArl5uOMap1lUxAUj0n9pVRMTlO9PFwuZq
+         yff5sDCydswRuxxyBfR9kyWIHeABNsDW/XUNO2SOPrl0sPzzSeDwh8H5e194Q0Jtl7wi
+         yMwdF6YMd4kttSbbCN5w8kPYS+SH+Ryoh72ry65+92rpez8nopOopmAEvWOtXo4Va37/
+         7v7w5az3cXd+O2fNMwyIP0nCn1pbPs3v1E7dcux9AEdwmBpEBPuYalajPHJ1hozolZN1
+         w6ytGiGCpxlEPazvufSAewWUqvtU5LvxVyKetTAlwI1MMv+3IgFfITGVmjBxJuZJ2jtD
+         puVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795914866; x=1796519666;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JaoipX89hVoB/h8jH7GmWq4A4TV+4eK9hUQuNQb01nY=;
+        b=DvHWmGMH6FKZngRSqjb1YI7gBo2qflDT9K0jDM5v3F9uQVKG/BsCAPtIGDJeZrwp7b
+         fwCduAWYuwgEfYLpsNWz7E1Gn6qQKw5hY4RX2nwbD7c1u2QXtGbz6XkLSQFv/BE1q1z+
+         GPFtFBJgOGmmEXOEw5Lk0bvkRCQxY/W/f3zktHqCVQNfaJjv1U6CtqVbc+073uREj6kK
+         8V85WD88VTHKQHLVyPiSb6ssgN71d83+Rs3DrEiK70zRhDk8DMpgPAf0vTBvK/gkc9Pg
+         73kOttOTiCQgN9JCaKEulSnjEhGZsHFWiLvu6/H9ijnyDIfZxlrM1MwL+X/v8ZseloLr
+         oCvw==
+X-Forwarded-Encrypted: i=1; AL+hErFLtggKkkYor67Ay+xD0jcPyKoFm4v+nab0k4haqg28mlS4xCz50973JKA/SmqDr3ZpwSnbkyWNGcNGBFc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/60YG74Xg3ivwWO5UksH9ciaG2Pyhbd5JCmAsPMdleTFzWzaXh
+	xEn3q81OYinZlCJzRYdkaxXVgLbVK6nLJcJ9MBFSAz3HfJcZ0BH63mht
+X-Gm-Gg: AZFdTZdhEe/6l+WYimr2mYyYpqb7JOaT9XPoKZ+japgJV8rIPBtyBw1oTWuOqrjzQJy
+	728CRF+K6YTUunSF6uYn0c3/CKjpFKE+l1k/VSBG7gW9/daiENKAsuOBEhIVYnUKMblNIZTg1/w
+	f26Sz1uP9sdJ8LTzAyti7juZvbvqVctfiJBNIP4Y310EgKHshZEsNH3CHbRCmUxisWOzdbd74dR
+	dwbQxZh39qJZ67CA8knijtT++Y3jj8ll/tS4IbqktuPXhnkUr71Chf/uzeHoF+l/voEXeePBc5+
+	5nF7L7g/RhUlOE9weXytDyqmgF4ACXAGk3LTpuyH3PEqLH64HmT9saZBECpchoZLNo72xDRIb02
+	61+TfI0o/Q11thm4tJL6pb092TYvghy/rrRjmwiXRtPn1R1GapT6Yub0TYVqxOIekrPPtPKFxhw
+	oxYLZeXZIDgjURiOt0ol4jte8X/VEPrz46vvz/VJJBjssAbQ/pC3w5uAP/MtMDAmlFcpsx7re0J
+	aW1yAFnnBow8kvBiJ28aS2iKAscf6ToygSIi0N5n//OGhbdswnd+Me6egt0LV68DE/Si1Fqmhpv
+	eiwy8SEyydtrRVlkS73abuS21Tu7B+onzgtF+50uC28EClTOvVBZcUlHoYarScqKSFrXv5IEANI
+	=
+X-Received: by 2002:a05:600c:670b:b0:4a6:30c3:1114 with SMTP id 5b1f17b1804b1-4bb88922df3mr554005625e9.12.1795914865840;
+        Sat, 28 Nov 2026 17:14:25 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm477160375e9.3.2026.11.28.17.14.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 17:14:24 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Subject: Re: [PATCH] drm/msm/dsi: skip dsi_wait4video_eng_busy() when BLOCK_DMA_WITHIN_FRAME is set
+Date: Sun, 29 Nov 2026 04:14:22 +0300
+Message-ID: <20261129011422.1009919-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-239188@kernel.org>
+References: <20261129000502.983904-1-vlwwwwww@gmail.com> <sashiko-outbox-239188@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,109 +108,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-10-26 at 03:52 -0700, Cheng Yongkang wrote:
-> nfs_access_free_entry() drops the group_info reference synchronously
-> while the nfs_access_entry itself is only freed after an RCU grace
-> period.=C2=A0 The lockless lookup path (nfs_access_get_cached_rcu() ->
-> access_cmp()) can still be walking group_info->ngroups/gid[] after
-> the
-> entry was replaced and unlinked, so put_group_info() can reach
-> groups_free() -> kvfree() under a reader and free the array it is
-> reading: a slab-use-after-free read.
->=20
-> put_group_info() may end in kvfree(), so it cannot run from a plain
-> RCU
-> callback.=C2=A0 Defer both the group_info reference drop and the entry
-> free
-> to process context after a grace period with queue_rcu_work() on
-> nfsiod_workqueue.=C2=A0 The entry accounting (nfs_access_nr_entries) and
-> all
-> call-site locking are unchanged; the work only drops the reference
-> and
-> frees the entry.
->=20
-> On a 7.3 KASAN kernel, the following workload triggers the report: a
-> userspace NFSv3 server plus eight readers doing faccessat() with 2048
-> supplementary gids, and serialized credential replacements that
-> detach
-> the previous killer's group_info reference.
->=20
-> =C2=A0BUG: KASAN: use-after-free in nfs_access_get_cached+0xb8f/0xf80
-> =C2=A0Read of size 4 at addr ... by task poc/9552
-> =C2=A0Call Trace:
-> =C2=A0 nfs_access_get_cached
-> =C2=A0 nfs_do_access
-> =C2=A0 nfs_permission
-> =C2=A0 inode_permission
-> =C2=A0 do_faccessat
-> =C2=A0Page last allocated by task ...:
-> =C2=A0 __kvmalloc_node_noprof
-> =C2=A0 __se_sys_setgroups
-> =C2=A0Page last freed by task ...:
-> =C2=A0 nfs_access_free_entry
-> =C2=A0 nfs_access_add_cache
-> =C2=A0 nfs_do_access
->=20
-> The trigger needs CAP_SETGID in the guest for the setgroups-based
-> credential churn; the faulty read path is the ordinary access(2) /
-> faccessat(2) path used by any NFS user.
->=20
-> Link:
-> https://lore.kernel.org/all/20261025180329.349613-1-teel4res@gmail.com/
-> Fixes: 6238aec83f3f ("NFS: don't store 'struct cred *' in struct
-> nfs_access_entry")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-> ---
-> v2: add Link, Fixes and stable tags, and remove local validation
-> details from the
-> commit message.
->=20
-> =C2=A0fs/nfs/dir.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 21 +++++++++++++++++----
-> =C2=A0include/linux/nfs_fs.h |=C2=A0 3 ++-
-> =C2=A02 files changed, 19 insertions(+), 5 deletions(-)
->=20
-> diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-> --- a/fs/nfs/dir.c
-> +++ b/fs/nfs/dir.c
-> @@ -2898,10 +2898,25 @@
-> =C2=A0module_param(nfs_access_max_cachesize, ulong, 0644);
-> =C2=A0MODULE_PARM_DESC(nfs_access_max_cachesize, "NFS access maximum tota=
-l
-> cache length");
->=20
-> -static void nfs_access_free_entry(struct nfs_access_entry *entry)
-> +static void nfs_access_free_entry_work(struct work_struct *work)
-> =C2=A0{
-> +=09struct nfs_access_entry *entry =3D
-> +=09=09container_of(to_rcu_work(work), struct
-> nfs_access_entry, rcu_work);
-> +
-> =C2=A0=09put_group_info(entry->group_info);
-> -=09kfree_rcu(entry, rcu_head);
-> +=09kfree(entry);
-> +}
-> +
-> +static void nfs_access_free_entry(struct nfs_access_entry *entry)
-> +{
-> +=09/*
-> +=09 * The entry can still be reached by RCU readers that
-> dereference
-> +=09 * its group_info in access_cmp().=C2=A0 Drop the group_info
-> reference
-> +=09 * only after a grace period, in process context because
-> +=09 * put_group_info() may end in kvfree().
-> +=09 */
-> +=09INIT_RCU_WORK(&entry->rcu_work, nfs_access_free_entry_work);
-> +=09queue_rcu_work(nfsiod_workqueue, &entry->rcu_work);
+Thanks for the review. Indeed, BLOCK_DMA_WITHIN_FRAME arbitrates
+command-mode MDP vs DMA rather than video-mode BLLP, so gating the
+video-mode wait on it is wrong and skipping dsi_wait4video_eng_busy()
+unconditionally would risk triggering DMA near the end of BLLP on
+other video-mode panels (and dsi_ctrl_config() was renamed to
+dsi_ctrl_enable()).
 
-Why is this a workqueue job and not just an RCU callback?
-
-
---=20
-Trond Myklebust
-Linux NFS client maintainer, Hammerspace
-trondmy@kernel.org, trond.myklebust@hammerspace.com
+Please drop this patch.
