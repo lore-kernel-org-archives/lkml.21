@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795918482;
-	b=DPLBSX/O2a31b0JYpVz9/Vjii29U9lIlPw9G1upIoemcrmOfeBPZEDNET/jf/GucCuIo
-	 obGfCxg5IBvUPfBJn/8drB529GxdErKjVBP5HvV1ZgQ0Y/iEmJoLoFjqgf7CE6G736htN
-	 EI9pAtKit/5K2yTNbzTnj3JozF8FwmBEtJlGwzLBVJOjft44gEjsq4oTAN0DQCQx7BFAk
-	 PzFbF0Bsi8QkT7TrjRCOuv3prrOKxH7IaQkPWl7jNq0/OxsE9pS+asPArMQnwU5Tpnkki
-	 N/F310Po3kgrBCW23AwyB+NI5UFa+mDV1Zj5tVoBfR7kvrqXS+wVovxYalsabPD6XYA==
+	t=1795918483;
+	b=hCiUSJBvOZM0f7BLPL1jXd5z9CSihcZ0Yr0UEMCjjy16lUV3+GGZHRxR2qYtSLOIdRFS
+	 AqkoNoQOLtAwC1IgbfV4e74FBIaW4neoJNuwUKl3ThQoBfgzoptFjMSPQl8GWC2Duvez1
+	 kPLOWv+71+EFSviDK4TmSdF4vPR6h/XN5b50jyY3AmMWT0hhrfELt4qotihSLo932dg9P
+	 hqJuRoAhLuuXZIA5NUbo077fGxaUYi8chvSFO5Uby0pZIq638an+U3Cb2+71HWMO2nrA+
+	 Sx8pkFXKBi8jefRZvW8Mj01K0jAJXmtwOqQainvDb6fJysxHJn4XfnINlMh1ZBKFaFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795918482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795918483;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jiHKV8W03e4Lm0snVf3xzBY+9iVZZDNw4J+MrcBxIvw=;
-	b=lO4WEEXqq306lctUqF/yRg6VmObSlJRFGKhXO5b/tQ3rwGdwMKx+KpBAdd3166BvFuQz
-	 D/XizytEi1Q0e7v8eryzcNXH2ppsZzKlWcBD9Cv9InMHgUC0m0hYi+gZRepkKGc4sbgpI
-	 bbljkbTP6VMzlic2aMgOAfc7SqEC9eRw0cdXWCbGG8ZNdVQfElKj2iVRNerhCKhNOAnD/
-	 Qd43brd5lYCbT1HjxYSxyQlOhA0wP79PyWN4IMM6Az1Fv+AYicdJWxtU8GcLeNhkxe0Uq
-	 cEMURgU+vA/hvEDYwNr6Xlw0d3YTUauzeQW3o96oiCWlrxr9QQRPeIB4Nw6S5YilqCw==
+	bh=iJDvne977J9hGYVcc2MQbJ+XSNWIZUtVo5KuGGHm0cM=;
+	b=aJepsuxSJSQRVXHaDqM9MbFvoj995su678Qc7UmLTitQ0Ug6FZr7TB/xv8Hs+JI9Hlv1
+	 lwRjZ7W+7Nw1dA7ev4E8YsO+5t3X1Z2X5z7mWaCBxL/pcwqdXNO5gxhypeN7KNyUr5X3L
+	 qNCAljbsMCcY7MoiQ6hrANP9bFIw1Nv9iWiyKMDYP0unxRLpb4H6amRaB41/g7tj9xifW
+	 ZYGqhYpN/YdCqb+3SgLWKjlrvAFGdm6SS6gK8XMcuHh6DcZlr9Z1vvjI/1M8eGZmNaG4S
+	 uwPfNKr8ouqbPfCZVv3Cte3FpHhBNda1Y9fhcHn4+DCT0uOxn4ubDT6Tc/KBo49NzYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jb4E1owy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOaqE1AE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE8A606A32F;
-	Sun, 29 Nov 2026 02:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB23606A33F;
+	Sun, 29 Nov 2026 02:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jb4E1owy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806391F000C1;
-	Sun, 29 Nov 2026 02:14:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOaqE1AE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D52651F0089A;
+	Sun, 29 Nov 2026 02:14:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795918482;
-	bh=jiHKV8W03e4Lm0snVf3xzBY+9iVZZDNw4J+MrcBxIvw=;
+	s=k20260515; t=1795918483;
+	bh=iJDvne977J9hGYVcc2MQbJ+XSNWIZUtVo5KuGGHm0cM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jb4E1owygwFQleLALl63Yr6QIaChIleFE9I0iLDkbqe3UaB0tlOTGCU7UuNY+6R6S
-	 uxA7aq20UTuJ9Z2D2tFA23Wsb58tT27B4PfQC5jWF3iMttXSliIPJqUEmsxas+cuqZ
-	 rl6U1DHhaBX0/hAv1u2pi43bQz8E5xua38kJkoBVp97EDw3lLZqz0bEnWAVUvlWhGc
-	 PS/wJu4kmxWWkusZtqgmqeo4O2UpcNIYwU6JXcaFhp6ToIlHyMeqpIFGd41lj2Nr4w
-	 0C/Mx27GqJNiGVRJsttvcIdtKB2YJTf1vvjggzjBlR8Aox9R+tkbf1GiC4AK6NEkh5
-	 v7ZrgueQYXstg==
-Subject: Re: [PATCH ipsec 2/4] xfrm: Serialize device state teardown
+	b=aOaqE1AEkOqzBJBKh16Ug5vM70de357aRrBq2upfcYaXoi0OlqDtTXL7/wCTDop6D
+	 eZLJ2kI6UUY5fZwDNAPvwHdD4PMaTJxvamu+kAQ5DB4FZ55oRtlVMYctPmWYjagLTz
+	 CFOzTbIjGYVdeeQ+qK7eF9sOs1+Z7R4BWbRVHXqQ6MusBBLKPMb2nquvlGSPQE3Jlu
+	 2chFZ6y0p1YO42LC2Gz5n/z8QlXI1CVB4lDSK6deTZtOk9W73TTT55f5v9dA+x95lH
+	 1dw6/ejkMuEQozA6N7uvtsO7Q+S8Na2+VL5h9NveVrxz2hG5a/LFDkpUKKnOtbSGv/
+	 7JthrdMi0O2SQ==
+Subject: Re: [PATCH ipsec 3/4] xfrm: Wait for an RCU grace period before
+ freeing device state
 From: netdev-bot+sashiko@kernel.org
 To: jianbol@nvidia.com
 Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
@@ -48,11 +49,11 @@ Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  horms@kernel.org, fw@strlen.de, linux-kernel@vger.kernel.org,
  cjubran@nvidia.com
-Date: Sun, 29 Nov 2026 02:14:41 +0000
-Message-ID: <179591848106.3135.4138564500710245659@kernel.org>
-In-Reply-To: <20261125013412.1123866-3-jianbol@nvidia.com>
-References: <20261125013412.1123866-3-jianbol@nvidia.com>
-X-sashiko-severity: High
+Date: Sun, 29 Nov 2026 02:14:42 +0000
+Message-ID: <179591848241.3135.5652486461526198891@kernel.org>
+In-Reply-To: <20261125013412.1123866-4-jianbol@nvidia.com>
+References: <20261125013412.1123866-4-jianbol@nvidia.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,255 +77,153 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new `!dev` rejection in xfrm_dev_offload_ok() does not stop
-  xfrm_dev_direct_output() from using a NULL device, although the commit…
-- [Medium] xfrm_dev_state_flush() now skips states on
-  xfrm_state_dev_gc_list whose refcount is already zero (`if…
+- [Medium] The patch removes the synchronous xfrm_dev_state_free() after
+  xfrm_state_delete() in xfrm_dev_state_flush() (net/xfrm/xfrm_state.c,…
+- [Low] The new synchronize_rcu() in xfrm_dev_state_flush()
+  (net/xfrm/xfrm_state.c:1041) runs with RTNL held.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch's
-  design depends on it.
+- [High] This problem wasn't introduced by this patch, but the patch
+  leaves a second caller of the same use-after-free.
 
 --
 
-xfrm: Serialize device state teardown
+xfrm: Wait for an RCU grace period before freeing device state
 
-This commit makes xfrm_dev_state_free() claim the device by clearing
-xso->dev under x->lock and xfrm_state_dev_gc_lock. Only one caller then
-unlinks the state and calls xdo_dev_state_free(). xfrm_dev_state_flush()
-now takes a state reference before moving entries off the device GC list,
-and xfrm_dev_offload_ok() rejects offloaded states with no device.
-
-Link: https://lore.kernel.org/netdev/20260908224854.1591115-1-kuba@kernel.org/
-
-> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-> index f153bf695b9dd..3bbb970cd337f 100644
-> --- a/net/xfrm/xfrm_device.c
-> +++ b/net/xfrm/xfrm_device.c
-> @@ -422,11 +422,11 @@ bool xfrm_dev_offload_ok(struct sk_buff *skb, struct xfrm_state *x)
->  	int mtu;
->  	struct dst_entry *dst = skb_dst(skb);
->  	struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
-> -	struct net_device *dev = x->xso.dev;
-> +	struct net_device *dev = READ_ONCE(x->xso.dev);
->  	bool check_tunnel_size;
->  
->  	if (!x->type_offload ||
-> -	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED && x->encap))
-> +	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED ? !!x->encap : !dev))
->  		return false;
-
-[Severity: High]
-
-The commit message says this check stops xfrm_output() from using "the
-NULL device in xfrm_dev_direct_output()". Does it cover that case?
-
-The !dev test only looks at the local READ_ONCE() copy, and that copy is
-never passed back to the caller. For a tunnel mode packet offload state
-with !skb->sk, xfrm_output() does:
-
-net/xfrm/xfrm_output.c:xfrm_output() {
-    ...
-	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET) {
-		if (!xfrm_dev_offload_ok(skb, x)) {
-    ...
-		if (x->props.mode == XFRM_MODE_TUNNEL && !skb->sk)
-			return xfrm_dev_direct_output(sk, x, skb);
-    ...
-}
-
-xfrm_dev_direct_output() then runs the LOCAL_OUT netfilter hooks. After
-that it reads x->xso.dev again with a plain load and no NULL check:
-
-net/xfrm/xfrm_output.c:xfrm_dev_direct_output() {
-    ...
-	err = skb_dst(skb)->ops->local_out(net, sk, skb);
-	if (unlikely(err != 1))
-		return err;
-    ...
-	skb->dev = x->xso.dev;
-	__skb_push(skb, skb->dev->hard_header_len);
-	return dev_queue_xmit(skb);
-}
-
-Suppose xfrm_dev_state_free() runs WRITE_ONCE(xso->dev, NULL) on another
-CPU between the check and that read. Can skb->dev->hard_header_len then
-dereference NULL?
-
-In this commit the window looks wide. The first loop of
-xfrm_dev_state_flush() calls xfrm_dev_state_free() right after
-xfrm_state_delete(), while forwarded packets on other CPUs can still be
-sending on the bundle:
-
-	err = xfrm_state_delete(x);
-	xfrm_dev_state_free(x);
-
-The later commit in the series, "xfrm: Wait for an RCU grace period
-before freeing device state", narrows the window but does not seem to
-close it. synchronize_rcu() only waits for readers that were already
-running when the grace period started.
-
-For example, take a forwarded skb held by NFQUEUE in FORWARD or
-POST_ROUTING. It still has a refcounted bundle dst that pins x. It can be
-reinjected through nf_reinject() in a new RCU section after x has been
-deleted. xfrm_output() does not check km.state on the packet offload path.
-
-Would it be more robust to pass the checked dev into
-xfrm_dev_direct_output()? Another option is to READ_ONCE() it there,
-check for NULL and drop the packet.
+This patch removes the xfrm_dev_state_free() call that ran right after
+xfrm_state_delete() in xfrm_dev_state_flush(). Device state freeing now
+depends on the dev GC list collection pass or on the state GC. It also
+adds a synchronize_rcu() between collecting the states and calling
+xfrm_dev_state_free(), so that a grace period separates
+xdo_dev_state_delete() and xdo_dev_state_free().
 
 > diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-> index 3eb012ed86576..8465ae0647427 100644
+> index 8465ae0647427..9883fb3545f8f 100644
 > --- a/net/xfrm/xfrm_state.c
 > +++ b/net/xfrm/xfrm_state.c
-> @@ -790,20 +790,28 @@ EXPORT_SYMBOL_GPL(xfrm_dev_state_delete);
->  void xfrm_dev_state_free(struct xfrm_state *x)
->  {
-
-[ ... ]
-
-> +	spin_lock_bh(&x->lock);
-> +	spin_lock(&xfrm_state_dev_gc_lock);
-> +	dev = xso->dev;
-> +	if (!dev || !dev->xfrmdev_ops) {
-> +		spin_unlock(&xfrm_state_dev_gc_lock);
-> +		spin_unlock_bh(&x->lock);
-> +		return;
->  	}
-> +	if (!hlist_unhashed(&x->dev_gclist))
-> +		hlist_del(&x->dev_gclist);
-> +	WRITE_ONCE(xso->dev, NULL);
-> +	spin_unlock(&xfrm_state_dev_gc_lock);
-> +	spin_unlock_bh(&x->lock);
-> +
-> +	if (dev->xfrmdev_ops->xdo_dev_state_free)
-> +		dev->xfrmdev_ops->xdo_dev_state_free(dev, x);
-> +	netdev_put(dev, &xso->dev_tracker);
->  }
-
-[Severity: High]
-
-This isn't a bug introduced by this patch, but the new locking scheme
-depends on it. The commit message says "x->lock also keeps xso->dev
-stable for the stats updates that hold it". However, not every stats
-caller holds x->lock.
-
-copy_to_user_state() in net/xfrm/xfrm_user.c does this with only
-xfrm_cfg_mutex held:
-
-	if (x->xso.dev)
-		xfrm_dev_state_update_stats(x);
-
-There are two ways to reach it. One is xfrm_get_sa() ->
-xfrm_state_netlink() -> dump_one_state(), with just a state reference.
-The other is xfrm_notify_sa(), after xfrm_del_sa() has already put the
-state on xfrm_state_dev_gc_list.
-
-The mlx5 callback accepts xfrm_cfg_mutex as enough protection and reads
-x->xso.dev again:
-
-drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c:mlx5e_xfrm_update_stats() {
-	struct mlx5e_ipsec_sa_entry *sa_entry = to_ipsec_sa_entry(x);
-	...
-	struct net *net = dev_net(x->xso.dev);
-	...
-	lockdep_assert(lockdep_is_held(&x->lock) ||
-		       lockdep_is_held(&net->xfrm.xfrm_cfg_mutex) ||
-		       lockdep_is_held(&net->xfrm.xfrm_state_lock));
-	...
-}
-
-xfrm_dev_state_flush() runs from the netdev notifier and takes neither
-xfrm_cfg_mutex nor xfrm_state_lock around xfrm_dev_state_free(). That
-function clears xso->dev and then calls mlx5e_xfrm_free_state(), which
-does kfree(sa_entry).
-
-Could an XFRM_MSG_GETSA, or the notification sent for XFRM_MSG_DELSA,
-race with NETDEV_DOWN and hit dev_net(NULL)? Could it use sa_entry after
-it has been freed?
-
-With this patch the NULL write now happens before the driver free, which
-seems to make the dev_net(NULL) case more likely. The synchronize_rcu()
-added later in the series won't help here, because this reader is not in
-an RCU read-side section.
-
-> @@ -974,6 +982,7 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
-
-[ ... ]
-
-> @@ -1012,21 +1021,29 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+> @@ -1000,7 +1000,6 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+>  				spin_unlock_bh(&net->xfrm.xfrm_state_lock);
 >  
->  	mutex_lock(&xfrm_state_gc_mutex);
->  	spin_lock_bh(&xfrm_state_dev_gc_lock);
-> -restart_gc:
->  	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
->  		xso = &x->xso;
+>  				err = xfrm_state_delete(x);
+> -				xfrm_dev_state_free(x);
 >  
->  		if (xso->dev == dev) {
-> -			spin_unlock_bh(&xfrm_state_dev_gc_lock);
-> -			xfrm_dev_state_free(x);
-> -			spin_lock_bh(&xfrm_state_dev_gc_lock);
-> -			goto restart_gc;
-> +			if (!refcount_inc_not_zero(&x->refcnt))
-> +				continue;
+>  				xfrm_audit_state_delete(x, err ? 0 : 1,
+>  							task_valid);
 
 [Severity: Medium]
+With the synchronous free gone, can a state deleted by the flush end up
+neither on flush_list nor visible to xfrm_flush_gc()?
 
-What happens to a state whose last reference is dropped at the same time
-as this flush?
+The commit message covers two cases. Either the collection pass finds the
+state with a reference left, or the flush dropped the last reference.
+What happens when some other holder (an skb secpath, a dst bundle, a
+netlink handler) drops the last reference after the flush loop's
+xfrm_state_put() but before the collection pass?
 
-xfrm_state_put() does refcount_dec_and_test() first. Only after that does
-__xfrm_state_destroy() queue the GC work:
+xfrm_state_put()->__xfrm_state_destroy() does:
 
-net/xfrm/xfrm_state.c:__xfrm_state_destroy() {
-	...
-	spin_lock_bh(&xfrm_state_gc_lock);
-	hlist_add_head(&x->gclist, &xfrm_state_gc_list);
-	spin_unlock_bh(&xfrm_state_gc_lock);
-	schedule_work(&xfrm_state_gc_work);
-}
+    spin_lock_bh(&xfrm_state_gc_lock);
+    hlist_add_head(&x->gclist, &xfrm_state_gc_list);
+    spin_unlock_bh(&xfrm_state_gc_lock);
+    schedule_work(&xfrm_state_gc_work);
 
-The putter could be preempted or interrupted after the refcount reaches
-zero but before schedule_work(). One example is a preemptible netlink
-handler dropping its xfrm_state_lookup() reference. The flush would then
-see refcount 0 here and skip the state.
+spin_unlock_bh() can run pending softirqs or act as a preemption point
+before schedule_work() is reached. If the collection pass in
+xfrm_dev_state_flush() runs during that gap, it sees a zero refcount and
+skips the state:
 
-The xfrm_flush_gc() at the end is only flush_work(&xfrm_state_gc_work),
-so it does not wait for work that has not been queued yet.
+    if (!refcount_inc_not_zero(&x->refcnt))
+        continue;
 
-In that case xfrm_dev_down() or xfrm_dev_unregister() could return while:
+flush_list may then be empty, so synchronize_rcu() is skipped.
+xfrm_flush_gc()->flush_work() also returns at once, because the work is
+not queued yet.
 
-  - xso->dev still points at the device
-  - the netdev_hold() reference is still held
-  - xdo_dev_state_free() has not run yet
+Would xfrm_dev_state_flush() then return for NETDEV_DOWN or
+NETDEV_UNREGISTER with xso->dev still set, the netdev reference still
+held and xdo_dev_state_free() not yet called?
 
-The driver callback would run later from the GC worker, after the flush
-has already returned.
+The state GC would free it later, but only after the device is down. On
+unregister, netdev_wait_allref would wait for it. On mlx5, operations
+such as mlx5_eswitch_block_ipsec could fail for a while because the SA
+is still there.
 
-Before this patch the flush called xfrm_dev_state_free() on every matching
-dev_gc_list entry regardless of refcount, serialized with GC by
-xfrm_state_gc_mutex. Is this gap intended? It also appears to remain at
-the end of the series.
-
-> +			hlist_del_init(&x->dev_gclist);
-> +			/* xfrm_dev_state_free() may consume dev_gclist. The
-> +			 * reference prevents state GC from using gclist until
-> +			 * this flush removes it and drops the reference.
-> +			 */
-> +			hlist_add_head(&x->gclist, &flush_list);
->  		}
+Before this patch, the flush loop freed the states it deleted while it
+still held a reference. The earlier "xfrm: Serialize device state
+teardown" patch in this series added the zero-refcount skip, and this
+patch now applies it to the states the flush deletes.
 
 [ ... ]
 
-> +	hlist_for_each_entry_safe(x, tmp, &flush_list, gclist) {
-> +		hlist_del_init(&x->gclist);
-> +		xfrm_dev_state_free(x);
-> +		xfrm_state_put(x);
-> +	}
-> +
->  	xfrm_flush_gc();
+> @@ -1038,6 +1037,9 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+>  	spin_unlock_bh(&xfrm_state_dev_gc_lock);
+>  	mutex_unlock(&xfrm_state_gc_mutex);
 >  
->  	return err;
+> +	if (!hlist_empty(&flush_list))
+> +		synchronize_rcu();
+> +
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch. The
+commit message says the required ordering is
+xdo_dev_state_delete() -> synchronize_rcu() -> xdo_dev_state_free(), but
+the grace period is only added here.
+
+Does bond_ipsec_del_sa_all() in drivers/net/bonding/bond_main.c have the
+same use-after-free?
+
+It runs when the active slave changes, via bond_change_active_slave().
+For each offloaded SA it calls delete and then free back to back on the
+old slave:
+
+drivers/net/bonding/bond_main.c:bond_ipsec_del_sa_all() {
+    ...
+		if (ipsec->xs->km.state != XFRM_STATE_DEAD)
+			real_dev->xfrmdev_ops->xdo_dev_state_delete(real_dev,
+								    ipsec->xs);
+		spin_unlock_bh(&ipsec->xs->lock);
+
+		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
+			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
+								  ipsec->xs);
+    ...
+}
+
+With an mlx5 slave, mlx5e_xfrm_del_state() removes sa_entry with
+xa_erase_bh(&ipsec->sadb, ...). mlx5e_xfrm_free_state() then calls
+kfree(sa_entry). At the same time, the RX path on the old slave can be
+in:
+
+mlx5e_ipsec_offload_handle_rx_skb()
+    rcu_read_lock();
+    sa_entry = xa_load(&ipsec->sadb, sa_handle);
+    ...
+    xfrm_state_hold(sa_entry->x);
+    rcu_read_unlock();
+
+If xa_load() ran before the erase, can xfrm_state_hold(sa_entry->x) read
+freed memory after the kfree()?
+
+The hardware RX rule is only removed later, inside free_state, by
+mlx5e_accel_ipsec_fs_del_rule(). Tagged packets can keep arriving during
+this window. The commit message doesn't mention this path. Should it
+also get a grace period between delete and free?
+
+[Severity: Low]
+xfrm_dev_state_flush() is only called from xfrm_dev_down() and
+xfrm_dev_unregister() in net/xfrm/xfrm_device.c. Both are netdev
+notifier handlers that run under RTNL. Would synchronize_net() be a
+better fit here?
+
+synchronize_net() switches to synchronize_rcu_expedited() when
+rtnl_is_locked(). With synchronize_rcu(), each device with offloaded SAs
+adds a full normal grace period to RTNL hold time. During batched
+unregister or netns dismantle, these grace periods run back to back.
+
+In the same call, xfrm_flush_gc() may also wait for
+xfrm_state_gc_task(), which runs its own synchronize_rcu().
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125013412.1123866-1-jianbol%40nvidia.com
