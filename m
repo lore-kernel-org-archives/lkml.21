@@ -1,101 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795922868;
-	b=onDIKfYWt4pfpiuf0Ocjg1rDx3aRn4AQoCU069vaZzdc1mxoHpYLYp9X5iG1RGNhOPV8
-	 CBOcHOIFL35k+HOHMUwER95edpw9Xsdslvi6+USPWcG98vlJm7UJzlV0uYMDEjqALwyY3
-	 o/S6wvjkll6MW5CIh6YoJQLnIT2ycXk86oGJLrimeATE7gG6GvOdz8SOADz6uV0SogCB1
-	 BwJuBiILovx8hbujLfpKE0WgffkGcyKP8WkyHega8UMTNS4KmQI8O8G9Nq5B1eKQVx8UZ
-	 jzZ59TJ171A966rvHjFNBmf4iwl53tT1J6fXEuuCAa906fKUmxvybepF1KMkCwRMioQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922868;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795923085;
+	b=n+oaAspNgl9CAIx8db5Sc+AlzKimYsUULdoULff25cSmj5WOXvA/BqRlgoy5Zp57eFuu
+	 dj/p1eG+tPdjzXRwB0CF/awTiKUgiB7Hcg5RVV2Mr3aXS+VzER/OYakm9KEBmdqtHVW8Z
+	 MTU2/5UpNHJR2ZWyROlloQUwssSRWHNBQEJpJBjyAdTGbqdnWI+1bBEmgK+SlAbN371Ba
+	 QQbuJIzcA87YciGGCiQZPiK7sC8YTp7twogRn8N6lV2eko4Uo+ENK+/kVxZrRQNlBx4rU
+	 uK9ncLnKIBgOEycYqYsOIMIYyPJ/IESMpFa6IV0OwWjnyebIX28Ja5oPkf9A5S5taBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795923085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=noSxcHYEuGkMfD53R+3SHUsS40EiE6SHfEe29Fb5q3A=;
-	b=5ezAoXSOIdHnvtS9qkC3Ut+ltSYIFJKFG7z64aTzJ6ZilLoaCwYZeEOSMUXi2a8fB7mb
-	 537wnx6DEYvztZH8HKRFb0Etzt1wB45YZRIHoND8cWFgCkhjFuqIdbGcE5Tfc7clvprcL
-	 MIvedRo5eJh/RPs42B7Xfhcv3zOMmXlN1TYrzkt4JwqfqsE5VxCHD1Rnw8hLduciswT0d
-	 koG+1Oui20C4miMxKitpqNyHG9c2FmLnrl8/MCGXewx66/GiV3kxVT5Ncs76DuAjiXaSm
-	 gYyaLLT3s7+KB2eSpsL/WspxmfYPkenUd4NVpoNDoID1RzChZXzuTgajSWmT9YPp3ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=thdt124e;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Yft0TECMaK2/eZQ16pkQDwUA7tQ48zezN0rn78WW+LE=;
+	b=osLhyxh2kd0FY4vFvaZbfVD5JRpLdJCJxTRuM2gGU67SxSx9TsQ07YFyoSyJd+AYkcL0
+	 EJW5ubo+VbT+3hsS+JSqz+ybe6E7DvEEgbkM9uUQl9P0ZrW3dVuTz0An3vGW4RAp9tB8N
+	 VL7ZjpHnpio0Raj4sIF7LfnB8s1E2zqHWygL8dVFWEBeQioW9mXl47BZOqJjZMjBMuXlh
+	 5ZlCHMRpvaLX+XuCCdVFL6pJvc2gOOTIORwOTy/m0M+QMHNRjcitUWwwwIJJJvR1e99Jt
+	 KpKyFD43RC8tu04E+m3YYDe5O0h5VRn5kG8xoBfJs15EYrgA847IG4kKxnXEXrd/5Ng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=tEin8VoZ;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D31FE606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D31FE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE0F606A324
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE0F606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=thdt124e
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso3904661f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:27:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795922866; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lGiUQWTAR2uCXbZ93D5528luXsLy/ax+MO+A2h7Bbg7ZyaAYdPZeQ2B970sWBq5q4O
-         /rJb1+wCiwv2aRcKhEMQzyoO8Khnh7886J7QhVXHV3X+hvnxt9rKBJhOPu32lFguVxtl
-         nKB1l+r6SeT5d3BSGXTAy7c50WRjm8MeZrwIH/O6wCpqaJrsXT83xZlBRCWjSTnGW1CK
-         J9XGjfU43z0v2XLQl5W8vHqJk3/cRVidtoWXP7SQLOSMw7JWi6YY+ezRSDtBJygsm16w
-         CqyEC+mk+y73Y2poyhV5Q1Xk90KImeMnUpchcr0fmp5aU3JbPeOQJuDozzVS/63K/ANx
-         g8hA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=noSxcHYEuGkMfD53R+3SHUsS40EiE6SHfEe29Fb5q3A=;
-        fh=00mEpKLU6QGDX5UxkJDYzC7IJWszmIljYXaJ6mTmizs=;
-        b=PG7h3lzfvv4EhJyswcBHs7A2StDbntQ2eBHDvVsCTpEyyhwsjrVnApIhKumQgmE5Tm
-         kqdRRlIVid0s3agWDWU77nfrbXJXXnm/Gl/vZzLMaf0RgtXyww6CG3aOK7VIDg35kjWh
-         btc6+W/Pi+V7Jbv8zbZmofOu4DuJ9NwCnRpV6qX7yF1GRcO3RJAh24UMJ8peS56qb0Ce
-         U+VtEtg4Nukgwr7uP17w22GclMTZXt827NUornyrz9enZfyq5Y8v67ph5IaK5uVR4Kix
-         zNnp+fzoO4mE2OOOhOgkeWcM5mvtVgsKkis7WdCj/B+QmHNeN1DEfxqwyIVjH9Okubh2
-         Vh7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=tEin8VoZ
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so949738eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:31:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1795922866; x=1796527666; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=noSxcHYEuGkMfD53R+3SHUsS40EiE6SHfEe29Fb5q3A=;
-        b=thdt124ezXvQNFgO6R3h6b17w1YI98OsvIV8TvXh0twHOS7oTARyVhzm3qklVwYqC2
-         V2lQM2mZlpqVnZglY6aj0Jrq3lFZ8Yd9GFdAK0N7EVWbbXNdXCXjFd0FJmCmFKUJhGlW
-         5YkidankoODxJXAm7xIlM+doyjp+rUm8/R1dwP/vKH+jQedjc6J4jV/JmvaP3UqxK4Ez
-         HHjObcqnYLQYQnrA6apEO75ZL2DODF6dJV85PHUQLcauQl6Y3tQZzrdizQd8m66BD8dA
-         Tp7OqsMfDrcC16dwpiOi6X4LU9TaZMFERNwwQ+neSve/bncxOsRyNaeFNtncIKFbpcTQ
-         0E/Q==
+        d=asu.edu; s=google; t=1795923083; x=1796527883; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yft0TECMaK2/eZQ16pkQDwUA7tQ48zezN0rn78WW+LE=;
+        b=tEin8VoZEMXuWZWaph94e8YAJ9R+c3pTNYSejmgWtmQQTzTOYLrhEt/KdNHYYxsqQh
+         sHhGI0c1ZA9SWnJlvlNwMxVfvWL3dh6k2LvIDFNHARhZ7qjmevy3GHfI8miA1jkVMEv9
+         WteOWFkJyy5ykUT0Jpa06XuQV6tPFoJJs4ewZBJVBkG2PyR3jt7IL66Sa3Mq56/rjOZM
+         ZzaFSBtKPiKFqhAnkTKc8vfScg6fptSjMlffV2x/isHt65ofN8MRq+q/j86YUbPn4zTN
+         cC0upuqLJzVbL9wz6FhQ9T5Z+vegDiOLn7GzDfc4E8qPlz3ZtibojBBn3d3EZeNxNeKs
+         H12Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795922866; x=1796527666;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=noSxcHYEuGkMfD53R+3SHUsS40EiE6SHfEe29Fb5q3A=;
-        b=nQfJc02Cv8Q12yz3EqzdkOF2Cd9gtbEi11hsogvPtj9nRoijTtXFO31yIQ1lLOzxNz
-         VWvPrNRR/RtwhsgQguV2qxjpvP8Zm204Miz3PFThNkziuwFUCPs8YXxk4RR4pVq+i7Ba
-         iXviYa2QDUHv+NU8K2qdcIVhO4LxLpBqUDmJu7rxnMaVQiWZDtUVS1bHZfDgB6SLX6++
-         mzmatO1rH4el4F42nPoCc5Zj6rT9IOzdhoiSHdU/UHt3JkEvV9Mm8+1fx3vVXV9LeijO
-         zDvq35gLgAAFJcc0w+z0tqlCXy3QEPHw4tLT8M0MHP0MphJ8j9OyWQaFFQqlCpzrL1HF
-         iEng==
-X-Forwarded-Encrypted: i=1; AL+hErGI9uxEeNM8/fr0rpTP3NKl1p00j1oTcrFYGwg+Gl1ZGbhdUNQ0nblP/nbXU819TVx0EpdTcfvLWb9NEAw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5/3lr/T23letH/Yu4LZVgmWJKw2tVp3JB64qXbctHGvcYs8fE
-	XhxWKdS02tWdibMHjmpPvt+fwE4w/c/g9PDKThPmyxv72ng12J8wXnRfjABrdIz/B0umAv5ZxRk
-	Kmu2vwMk/J4T/z0VDV86NXkcXje+7cb/W/z6nGH8+KA==
-X-Gm-Gg: AZFdTZeczakK3MVBi3qG/P/vum/i5R7wyUqIl+sf+7JUFjhrBCXyUhlGvvvHrbRSrND
-	zuu43uuLwIzjpZVtKpmBJwJSFVvpIDfDfzzfMOL8i+qLFEHQTq8pNMcvb4V9B9kggGyVctwC9hG
-	RZQRX4iyfmru36nMi8l6ArglVRdZ/axn5pMC86vPVuePDEXsF6BCzg5/q2w9kbtpqzNsUusfRYx
-	y3uzgNi9Vb3eBOx1pR+kNJ3ZrTPX3vP0YNcK4dEH1f6+o/vxyEgt56XZMVswHnIRX3PuSUuUnwf
-	zNldyzaR62Cr25+tIiOy8trTQxwR1Xk9kOmKLwIdoKX0IFMEQUULWXdzXGOS2mYr4OgiPxOL/qv
-	dmCs/tpzrtARPsv9hdw5dkBZIjDYCW1+Lx4fRrIPuVuqFcRdyV//0+26ux9pL2My5RKRYyqgsaO
-	vk77VN3eczeL/lq6dgpEy55u6RlHYcRpyjq6DqQ/VKuty0iqg9UNW93pdy
-X-Received: by 2002:a5d:59c3:0:b0:491:632f:2c8f with SMTP id
- ffacd0b85a97d-4aa4e01e2e6mr70714563f8f.2.1795922865701; Sat, 28 Nov 2026
- 19:27:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795923083; x=1796527883;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yft0TECMaK2/eZQ16pkQDwUA7tQ48zezN0rn78WW+LE=;
+        b=Xb7zR76AVZVQjV3abXOhygVN9Cg1t8DCJj0UpBxSV2DdZ3Sb7nq3hKg6WelQL2rO5s
+         TrFpZ7M4R3Cp1BETrR32qBApe54nR3f2b0j9JXZQQFF/ERRMPz8HyGQs2k/5HgnkjVA6
+         1Iewdd6ZnsNK4FOw3Wy15jujjNwMo10L2bXeTly2R1gQnJ2Js7ykiGlpFHN06LkRCxCM
+         kuppfdOHmWN8Aj5LfzppTEnBmGlsC1eiHuqZnnuR5t6WDbl+cslGmPaF5Hf/wUlm4AVg
+         9bl2lLgnox168/KMvNSgwbSt33JY7Eu8j/gyfFN9u9iJwFff7FqIQnGpOcaHgXj37nh/
+         ihCw==
+X-Forwarded-Encrypted: i=1; AL+hErEP2LtYbRzVC194v+2kuhfixndFQ3PdXv3NCNoInTxfNQVqFEN6A9NcnKyBw66O3iO5sE/0cf6dnpRiaxE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/W4/NB200rKieAUkytwyaYfCqOz1BMTCtpY4jlKCOtjBQfQy6
+	TN83cFMh8BjpMZnCmxqccOvWfVUt8sPlmZUCqmC4YMJH/GSgOpB/NeJBCK89PrZ7Pg==
+X-Gm-Gg: AZFdTZdt/0MdHmOb+JXySz5afYBHJOEg9I5az/vOs1BgKNzyPkkXqtaBJHTAeUpmi8w
+	099b27XA3Eu/6DZ7fjKbVkIyz5VQ4iT+C3eMvqUzGaMTX1ma6s9pW4fmh609Hh7ysLTTaZE1Vd8
+	CXUoEDw12Uxz/kbxgRAd5pAmlhLIVfLCL2yp6FFCKgKSvom2zZ/ZTKPbE6siMxn6HfQ553Qw8SX
+	+NyGwde3MumlZKsVspYAJ6pDdXnYiIXJy02rwfrZ0ymeT/BkLDU6hK28MWNeKUG5J/I1kRXMRiS
+	oLDEmR96ssFMDHb/2UN+NpkJUrL5WLKhHGezUsPr6tanfMa0FcxaE6T+UKVc/TB0rUg1RpPHXdH
+	KbJtzQE4lqaocRXfGloKMLyNSFeT6cDiAAp56cWuT0X2K/W7cnBSVXjRDJb2mVccVsSWecti54u
+	6B3YfkEdpuMrHw3gHSO296dbrAUwzPbWZv/EVJnZs/oB0c8FAv8tNViAma3f/h0ffixEFmlOZLo
+	ph3+2lflPhqD/ybeH7/Bi5QpUsbT6jJ4kw6q5gcboz12Rpjh1ERNrb7gQfnVJXUfhJvJLDYvGrv
+	/A28DgIukwBgifT6JCSgkndLSFVmqsMt0xl0NAf92zu5tSXzOQCrXX1FRGjTcjDB4zQB
+X-Received: by 2002:a05:7300:f68e:b0:369:f291:49da with SMTP id 5a478bee46e88-38571814b1dmr28797829eec.40.1795923083442;
+        Sat, 28 Nov 2026 19:31:23 -0800 (PST)
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm97503694eec.24.2026.11.28.19.31.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 19:31:23 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+d6d1a359db0eecaf@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>
+Subject: [PATCH wireless] wifi: mac80211: keep AP_VLAN link state consistent on set_links failure
+Date: Sat, 28 Nov 2026 20:31:16 -0700
+Message-ID: <20261129033116.3361033-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,101 +97,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126145530.634759-1-shankar.c@oss.qualcomm.com>
-In-Reply-To: <20261126145530.634759-1-shankar.c@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Sun, 29 Nov 2026 08:57:34 +0530
-X-Gm-Features: Aa3M54pzGcOEIAS0AjHbMXdr-S-dm-0pHYGnBTop6o6VQGko2na9P7-vc3kDB94
-Message-ID: <CAAhSdy38a1gJ5z3OsO=Utmt3Ny-=G5yHwb68aOCszTpyeAEM1Q@mail.gmail.com>
-Subject: Re: [PATCH] irqchip/riscv-imsic: Use the global config for ACPI
- fwnode lookup
-To: Shankar C <shankar.c@oss.qualcomm.com>
-Cc: tglx@kernel.org, radu@rendec.net, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, sunilvl@oss.qualcomm.com, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	shankar@fw64.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 8:25=E2=80=AFPM Shankar C <shankar.c@oss.qualcomm.c=
-om> wrote:
->
-> The IMSIC firmware node is already available through the global
-> configuration, so the separate ACPI fwnode pointer duplicates that
-> state.
->
-> Signed-off-by: Shankar C <shankar.c@oss.qualcomm.com>
-> ---
->  drivers/irqchip/irq-riscv-imsic-early.c | 9 +--------
->  include/linux/irqchip/riscv-imsic.h     | 9 ++++++++-
->  2 files changed, 9 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/irqchip/irq-riscv-imsic-early.c b/drivers/irqchip/ir=
-q-riscv-imsic-early.c
-> index 06726a062b75..0fb5484d0cd7 100644
-> --- a/drivers/irqchip/irq-riscv-imsic-early.c
-> +++ b/drivers/irqchip/irq-riscv-imsic-early.c
-> @@ -248,17 +248,10 @@ IRQCHIP_DECLARE(riscv_imsic, "riscv,imsics", imsic_=
-early_dt_init);
->
->  #ifdef CONFIG_ACPI
->
-> -static struct fwnode_handle *imsic_acpi_fwnode;
-> -
-> -struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev)
-> -{
-> -       return imsic_acpi_fwnode;
-> -}
-> -EXPORT_SYMBOL_GPL(imsic_acpi_get_fwnode);
-> -
->  static int __init imsic_early_acpi_init(union acpi_subtable_headers *hea=
-der,
->                                         const unsigned long end)
->  {
-> +       struct fwnode_handle *imsic_acpi_fwnode;
->         struct acpi_madt_imsic *imsic =3D (struct acpi_madt_imsic *)heade=
-r;
->         int rc;
->
-> diff --git a/include/linux/irqchip/riscv-imsic.h b/include/linux/irqchip/=
-riscv-imsic.h
-> index b7be1aad7774..692be2321046 100644
-> --- a/include/linux/irqchip/riscv-imsic.h
-> +++ b/include/linux/irqchip/riscv-imsic.h
-> @@ -96,7 +96,14 @@ static inline const struct imsic_global_config *imsic_=
-get_global_config(void)
->
->  #if IS_ENABLED(CONFIG_ACPI) && IS_ENABLED(CONFIG_RISCV_IMSIC)
->  int imsic_platform_acpi_probe(struct fwnode_handle *fwnode);
-> -struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev);
-> +
-> +static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device =
-*dev)
-> +{
-> +       if (imsic_get_global_config())
-> +               return imsic_get_global_config()->fwnode;
-> +
-> +       return NULL;
-> +}
+An AP_VLAN's links are tracked in both wdev.valid_links (cfg80211) and
+vif.valid_links (mac80211). ieee80211_apvlan_link_setup() and
+ieee80211_update_apvlan_links() update the cfg80211 view first, as
+ieee80211_link_init() requires, and then ignore the error from
+ieee80211_vif_set_links(). If the link allocation fails, the two views
+disagree. On open, the VLAN then has no mac80211 links, falls back to
+deflink, and ieee80211_link_vlan_copy_chanctx() dereferences the NULL
+ap->vif.link_conf[0]:
 
-Instead of calling imsic_get_global_config() two times, how about the follo=
-wing:
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000091: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000488-0x000000000000048f]
+  RIP: 0010:ieee80211_link_vlan_copy_chanctx (net/mac80211/chan.c:2548)
+  Call Trace:
+   ieee80211_do_open (net/mac80211/iface.c:1507)
+   ieee80211_open (net/mac80211/iface.c:476)
+   __dev_open (net/core/dev.c:1762)
+   __dev_change_flags (net/core/dev.c:10026)
+   netif_change_flags (net/core/dev.c:10091)
+   dev_change_flags (net/core/dev_api.c:68)
+   devinet_ioctl (net/ipv4/devinet.c:1189)
+   inet_ioctl (net/ipv4/af_inet.c:1009)
+   sock_do_ioctl (net/socket.c:1328)
+   sock_ioctl (net/socket.c:1449)
+   __x64_sys_ioctl (fs/ioctl.c:598)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception
 
-static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device *de=
-v)
-{
-    struct imsic_global_config *global =3D imsic_get_global_config();
+Make ieee80211_apvlan_link_setup() take the link set and use it for
+both updates. It saves wdev.valid_links and restores it if
+ieee80211_vif_set_links() fails, as nl80211_add_link() and
+ieee80211_set_sta_4addr() already do. Fail ieee80211_do_open() on
+error; on update, the VLAN keeps its current links.
 
-    return (global) ? global->fwnode : NULL;
-}
+Cc: stable@vger.kernel.org
+Fixes: 90233b0ad215 ("wifi: mac80211: Create separate links for VLAN interfaces")
+Reported-by: co+d6d1a359db0eecaf@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ net/mac80211/ieee80211_i.h |  2 +-
+ net/mac80211/iface.c       |  6 ++--
+ net/mac80211/link.c        | 56 +++++++++++++++++---------------------
+ 3 files changed, 30 insertions(+), 34 deletions(-)
 
->  #else
->  static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device =
-*dev) { return NULL; }
->  #endif
-> --
-> 2.47.3
->
+diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
+index 7a64aef6890d..ed05927f195f 100644
+--- a/net/mac80211/ieee80211_i.h
++++ b/net/mac80211/ieee80211_i.h
+@@ -2260,7 +2260,7 @@ static inline void ieee80211_vif_clear_links(struct ieee80211_sub_if_data *sdata
+ 	ieee80211_vif_set_links(sdata, 0, 0);
+ }
+ 
+-void ieee80211_apvlan_link_setup(struct ieee80211_sub_if_data *sdata);
++int ieee80211_apvlan_link_setup(struct ieee80211_sub_if_data *vlan, u16 links);
+ void ieee80211_apvlan_link_clear(struct ieee80211_sub_if_data *sdata);
+ 
+ /* tx handling */
+diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
+index 63a371c79183..b0af77e3c178 100644
+--- a/net/mac80211/iface.c
++++ b/net/mac80211/iface.c
+@@ -1432,11 +1432,13 @@ int ieee80211_do_open(struct wireless_dev *wdev, bool coming_up)
+ 		       sizeof(sdata->vif.hw_queue));
+ 		sdata->vif.bss_conf.chanreq = master->vif.bss_conf.chanreq;
+ 
++		res = ieee80211_apvlan_link_setup(sdata, master->vif.valid_links);
++		if (res)
++			goto err_stop;
++
+ 		sdata->crypto_tx_tailroom_needed_cnt +=
+ 			master->crypto_tx_tailroom_needed_cnt;
+ 
+-		ieee80211_apvlan_link_setup(sdata);
+-
+ 		break;
+ 		}
+ 	case NL80211_IFTYPE_AP:
+diff --git a/net/mac80211/link.c b/net/mac80211/link.c
+index f43c0dec8cc9..b79ae41e2f39 100644
+--- a/net/mac80211/link.c
++++ b/net/mac80211/link.c
+@@ -14,8 +14,6 @@
+ 
+ static void ieee80211_update_apvlan_links(struct ieee80211_sub_if_data *sdata)
+ {
+-	unsigned long rem = ~sdata->vif.valid_links &
+-				    GENMASK(IEEE80211_MLD_MAX_NUM_LINKS - 1, 0);
+ 	struct ieee80211_local *local = sdata->local;
+ 	unsigned long add = sdata->vif.valid_links;
+ 	struct wiphy *wiphy = local->hw.wiphy;
+@@ -24,6 +22,7 @@ static void ieee80211_update_apvlan_links(struct ieee80211_sub_if_data *sdata)
+ 	struct sta_info *sta;
+ 
+ 	list_for_each_entry(vlan, &sdata->u.ap.vlans, u.vlan.list) {
++		unsigned long links;
+ 		int link_id;
+ 
+ 		if (vlan->wdev.use_4addr) {
+@@ -36,45 +35,40 @@ static void ieee80211_update_apvlan_links(struct ieee80211_sub_if_data *sdata)
+ 		if (add == vlan->vif.valid_links)
+ 			continue;
+ 
+-		for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
+-			vlan->wdev.valid_links |= BIT(link_id);
+-			ether_addr_copy(vlan->wdev.links[link_id].addr,
+-					sdata->wdev.links[link_id].addr);
+-		}
++		ieee80211_apvlan_link_setup(vlan, add);
+ 
+-		for_each_set_bit(link_id, &rem, IEEE80211_MLD_MAX_NUM_LINKS) {
+-			vlan->wdev.valid_links &= ~BIT(link_id);
+-			eth_zero_addr(vlan->wdev.links[link_id].addr);
+-		}
+-
+-		ieee80211_vif_set_links(vlan, add, 0);
+-
+-		for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
++		links = vlan->vif.valid_links;
++		for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+ 			link = sdata_dereference(vlan->link[link_id], vlan);
+ 			ieee80211_link_vlan_copy_chanctx(link);
+ 		}
+ 	}
+ }
+ 
+-void ieee80211_apvlan_link_setup(struct ieee80211_sub_if_data *sdata)
++int ieee80211_apvlan_link_setup(struct ieee80211_sub_if_data *vlan, u16 links)
+ {
+-	struct ieee80211_sub_if_data *ap_bss = container_of(sdata->bss,
+-					    struct ieee80211_sub_if_data, u.ap);
+-	u16 new_links = ap_bss->vif.valid_links;
+-	unsigned long add;
+-	int link_id;
+-
+-	if (!ap_bss->vif.valid_links)
+-		return;
+-
+-	add = new_links;
+-	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
+-		sdata->wdev.valid_links |= BIT(link_id);
+-		ether_addr_copy(sdata->wdev.links[link_id].addr,
+-				ap_bss->wdev.links[link_id].addr);
++	struct ieee80211_sub_if_data *ap = container_of(vlan->bss,
++					struct ieee80211_sub_if_data, u.ap);
++	u16 orig_links = vlan->wdev.valid_links;
++	unsigned long add = links & ~orig_links;
++	unsigned long rem = orig_links & ~links;
++	int link_id, ret;
++
++	vlan->wdev.valid_links = links;
++	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS)
++		ether_addr_copy(vlan->wdev.links[link_id].addr,
++				ap->wdev.links[link_id].addr);
++
++	ret = ieee80211_vif_set_links(vlan, links, 0);
++	if (ret) {
++		vlan->wdev.valid_links = orig_links;
++		return ret;
+ 	}
+ 
+-	ieee80211_vif_set_links(sdata, new_links, 0);
++	for_each_set_bit(link_id, &rem, IEEE80211_MLD_MAX_NUM_LINKS)
++		eth_zero_addr(vlan->wdev.links[link_id].addr);
++
++	return 0;
+ }
+ 
+ void ieee80211_apvlan_link_clear(struct ieee80211_sub_if_data *sdata)
+-- 
+2.43.0
 
-Regards,
-Anup
