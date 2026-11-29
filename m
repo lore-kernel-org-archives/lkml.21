@@ -1,53 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970210;
-	b=TNqzp1jEqUziwP4wV5XUQUFVKndS0VWyM6mw4p+4lP8YTrqpL5xHZL41wq6Irgi1Hl8D
-	 odr5HRf6ZJxCeyGLZa8Fg4T08KTcP58lm0CVog23HZ00UETg/MYNeKUnnPyjt1aKX+gis
-	 10UeTXtYSS1+S+epWl/X68jpsJ7oGGWtgtlPoQhWaNhqB+fLA5iLBM00uiwuCdBQ85ahH
-	 8x0oOrrqMkqOxjhHFLnl4tvCgqhoKcFUGLzCGyTXDUu3VVpNOAPSnRUM61PZoD2KJkhwF
-	 IwbhYsgQg7nJXKbPEmT9lNOKypsaRsO7p5vvcvWJs2E0+cV3jgGh2FAPQBkEJJTpnfQ==
+	t=1795970284;
+	b=hZyF+H0cMsyEe+JXiwnJy4VaFPvYoWp7BD3f8EyE37MWHMTysENCUo7lG3Nm/+LynQLY
+	 5SXlsCBL1Kev0LXIquVZ10UYVUvHSO/KjZQAfeaAgpRAFcW6VBMS1kT+1tCOS5FSCIg3O
+	 isTMW59+6ulMxpC+EWBPXXpmvzejS6/INStEQb8nkvsbUnPB8abn17jW91F3Ho3aIkqdM
+	 qyMCg/lfvLh5kupOiQ5ijwGUi9i/G4A999OE6tOo3i05DbCW3LRuUiT7e9ETN07byVFD2
+	 qnN/Ab1fqlnrZGRf0FTY5v9e8E0tGCBhGLpe19+fSll/Om4jXBRxJyikQ6hbS/xJLcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970210;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970284;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=V6a6nVLw7G1Bc9PPOqtpvClc+iVHYPZZ3fqGZ2ZSkzM=;
-	b=DAKGBA8B0HuxFhUZkM4tlIzeQTFeCsfbl6GF2whL6YjBLnsWu7tkVg8RxfiM/dbiMSyy
-	 LG7GKyuKy5w96kHLjja2KuCV2fuMka/SU3FFwO/xQy1HneHeB3tr3sPYdZybt16wWxfXG
-	 eyIsi8cmRLUpru3FH+2jZA8jKu4x+hv4ILDB2Tzs8zw4bk4wCP9vBZwve/r7wqkSLGS8r
-	 WtIfksN8Gvn331mV1KWreyQtwVX/OZ+sEpF35VY37qRieng0QBLw791VmA869PkB6Gu3b
-	 C+vihsvYK+RqrR94LSu+jGZA3EZ8UMmyumMDJW3JYmHhABVaRSEhRUT9+dbnHkYewZg==
+	bh=wvKXoveb4fgD646Ud0DYcPI5JOpCx47v9fDxEO4XfUg=;
+	b=c+RZdYV/ncnJFo/JmU0Wa6Ra1scgkyyGlBqCbUl/zkUOnUOTmLqauVdC3botqxnyC/UK
+	 Qytrwydi7pWzett4YAIH8jNu0+TKl50rigl5aA+YKHkfnFL0ZV7AkYSmQeLh47vrW3DQF
+	 /qPPAMegyd+ZCcSf8CAA/DA97+buVvRJsVyA6U5HzqGWLeImxK4CXuF4u8vLJ+Vm30b65
+	 h2PaMPuYh5bjkvIiV80w9Xn4hVbgEYcxY7hY5SUQ4GV6ZhQqPY7wMR1YumI79OR+CbARx
+	 86jhWzG+TA/qMs6bcVleVRCrPhHbPx7+CUMxcPxs7BMjR4wcJf/duNIdHXMpziVjz5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igkq4Fia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=dMZkzbwP;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3492B606A31C;
-	Sun, 29 Nov 2026 16:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99D2606A31C;
+	Sun, 29 Nov 2026 16:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C99D2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igkq4Fia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC931F000C1;
-	Sun, 29 Nov 2026 16:36:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795970209;
-	bh=V6a6nVLw7G1Bc9PPOqtpvClc+iVHYPZZ3fqGZ2ZSkzM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=igkq4FiatoYoaJoF2yjhd8lSEK27B9vE/9wr3ckYcucj8E0xnTtb5AXU2S8SnTm+h
-	 tkzVgfg6rKRanlBjwXG8DUuclRYJNfixw+g0zuq+4+eM3uA3bj7YoxQ30tAilaevY5
-	 aSwayy0gzTRKushY3SY/hqwvWASFI3Go0wLhIu6CcBMvZvM2AHsZwUQ/TWBFbDc+3V
-	 5S2qTJtLR23CIrl163d9XnVbIQo/kxet/1N/mWHTzoWHzzA3CvNkwsVb9MiMCGtqET
-	 yytw7800L0V7NX4dwuUF41TTyy6v7VsQOW2NHouLo2O9v2G8wwa05N1fqHPjW6fbux
-	 o8qsb53jUXCxQ==
-Date: Sun, 29 Nov 2026 06:36:48 -1000
-Message-ID: <dfbd9b50c0347421de8438667a535ee7@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Serge Hallyn <serge.hallyn@ubuntu.com>, Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, driver-core@lists.linux.dev, cgroups@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 0/3] kernfs: Build paths in linear time with respect to depth
-In-Reply-To: <cover.1795930577.git.chris@chrisdown.name>
-References: <cover.1795930577.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=dMZkzbwP
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jctB328hzzlfvps;
+	Sun, 29 Nov 2026 16:38:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1795970280; x=1798562281; bh=wvKXoveb4fgD646Ud0DYcPI5
+	JOpCx47v9fDxEO4XfUg=; b=dMZkzbwPv7KBxtO03vvBFQDe7aXV7JjwKPz/PMgX
+	W9k0lIs61iB3Jtj+iMUcFWoD8NUeRyIwrIFqAZ7vCpoNSmukdJVF/Im4XiQDLkLe
+	DilOIfwIj4nj8sRfSUShRpXzx+8cvNts+HYGDtKBsrzzxymkXTrp9A414y0ubiKs
+	urgXN4V0q5BvKIT7OThllo3c2PQk9z/ZunLOIGRXUeyiirAM0kuSQupqsrjZRGaZ
+	+mjCSy+TB7e9BY78YAok5rp44V0kmTz1XKtNmLkYQZXE0P7Y3fLHPb6SHka93uY4
+	oIptDxw/bn8oDJUlEQLam+JsA3LHUeYIzGh7MWfkLyQl3w==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id dtDHKDSAsrCJ; Sun, 29 Nov 2026 16:38:00 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jctB0128RzlfvpK;
+	Sun, 29 Nov 2026 16:38:00 +0000 (UTC)
+Message-ID: <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
+Date: Sun, 29 Nov 2026 08:37:55 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,30 +70,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: ufs: core: disable exception work before
+ removing hwmon
+To: Yaohan Li <shunsheng1218@gmail.com>, "Martin K . Petersen"
+ <mkp@kernel.org>,
+ "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
+ Bean Huo <beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261126111400.2828356-1-shunsheng1218@gmail.com>
+ <20261127072503.3922964-1-shunsheng1218@gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261127072503.3922964-1-shunsheng1218@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hello, Chris.
+On 11/26/26 11:25 PM, Yaohan Li wrote:
+ > Fixes: e88e2d32200a ("scsi: ufs: core: Probe for temperature 
+notification support")
+ > Cc: stable@vger.kernel.org # v6.10+
 
-On Sat, Nov 28, 2026 at 09:38:19PM -0800, Chris Down wrote:
-> Patch 1 builds the path in a single walk instead. As Tejun suggested on
-> v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
-> than its start.
-...
-> Patches 2 and 3
-> update sched/debug and cgroup_iter, which assumed that the start of the
-> path would be kept or that nothing would be left in the buffer.
+The Fixes tag looks inaccurate to me. Commit e88e2d32200a added
+ufs_hwmon_probe() and ufs_hwmon_remove(), but did not touch
+ufshcd_exception_event_handler(). Calling ufs_hwmon_notify_event() from
+eeh_work was introduced in the next commit:
 
-The patches look good to me in general. Two things:
+Fixes: 322c4b29ee1f ("scsi: ufs: core: Add temperature notification 
+exception handling")
 
-- I think it'd be better to handle "..." in kernfs itself: when the path
-  doesn't fit, kernfs_path_from_node_locked() puts "..." at the start of
-  the buffer. Then sched/debug only needs to drop its suffix.
+More generally, the missing teardown of hba->eeh_work in ufshcd_remove()
+goes back to commit 66ec6d59407b ("[SCSI] ufs: Add support for host
+assisted background operations"), as eeh_work can also outlive
+ufshcd_remove() even without hwmon.
 
-- Can you please also make pr_cont_kernfs_path() print what's in the
-  buffer when the path doesn't fit, instead of "(name too long)"?
+The code change itself looks good to me. Hence:
 
-Thanks.
-
---
-tejun
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
