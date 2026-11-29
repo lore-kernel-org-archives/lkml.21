@@ -1,54 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912587;
-	b=KGeiiBZAA+IfAIPeuB0otHfn4hPwFeKQEX+ENYe/jq33T23nk0TmSwe6Qw3TK2oV11rd
-	 BahkVzo37oyWbp7p23ozbwY/gCQm53MCpoEnYzC4UZeYtJyRtmVRvjHbHmsAHYmDdy2pl
-	 SndG9mFFVc+VcV1rhMxYfCI/eXc8rvZUbX/wdnkxfqHqQEF+8r2vwg/5fXRMZJUQ35n/s
-	 KpoU/3vPmnE4edOmXBaQlXIap2nUheT41so1dxMZkV0JQqlouvlSv4inSYHVUtGiXuTJ9
-	 hfAJ/IIVt2zn3YRYFD3VmegrPfpHNqAnVXTWeZu3JQU+hcCVBX7q0FQ/N1XZCQG0z4A==
+	t=1795912598;
+	b=vF83f2UW6TohDMhQ6y1/FcDq8x9PZQVEAH1QJnQ9OkrD678oaJDDRWc9yG32nMSPJ3CI
+	 dd07OrUEvZGer7/DBrjgqJmxs7jYiCi1VyDOmP35IFymAdGMzzwUVP/gATquhfxrgnt55
+	 be9/7zq8mNN0NAPbcVKaPgi78glnz04S1JBiZVDaz+TJk0eoDnENgh/R27BAgClJo6sxw
+	 lhwz7JKN8UfgDPKH+1c8K/FBJeEmnLSF6hemJom4KyI533jsV+mglfZ3P6dSw8qtZNKWO
+	 5tKBUCP1DSwGN+e9C5/JnUW+okIcHEqq0CFQIvhbHi9q6H4GHzl8uQ3LJFtER1oOPEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912587;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EQJil8fexHSWVR8uca/jMpJ9f82+uAnW8vvjzZo7B0I=;
-	b=QOGOLXp2wr6avcYTD7IA5DuQtXbWP3+RlNJ2e51Kroo2xNweSuCmhTvLObv3w1MI6B0A
-	 lGQiRDYgPFSDFE7PQWx9FcIUQ7jbQIfgKE4UKkz3cZfBPhi3ly21KrNtjA2y0OuoZ4OIG
-	 nfkFVqyrE9NGG9AOSAto+7UpnGQtUVJDzLi+CJPOK8FwRjyMmLc/NdC34gQ4a3M7WEDHl
-	 ItUBrDTePOk7dWUbwGjoxK4+4qblUCRdQpwDtcKwXyK3uOIrNP8L/WfRvKfarlfjLOKjt
-	 GmC9ln5B1Fauw2f8Helw+UubmmWsxfjvDyDPijGNSoeKWlKt/DK/U9orYDD8pH6XxZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912598;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+fzp2/88NdYkpwUPKKl8KDmXyevdtAxoMSKmzUw4sME=;
+	b=Lv5uoGvLGS7JKoVhjiAJEVApx/NsbyY/JL/3+H0PukcVQEBBorqAt5xH79cF13biYab+
+	 Iu23jYieScbMOvgmBv2mI+cpfLmMngiTouJRHxBeMay/0Gh/QtcGm65yiA9CaOas/KMcW
+	 lVtS4Q7v/7vNbPzsijvlL00FX73pdAGx+P82SxDHVNKf7Br6dsje5YY3sIHOb94VaStGI
+	 klouzPJImfLrYKwaxlBBTlVBPN2P4HmeN4Xxg//uwwWgpiS/5iE6MhmHKq6uFIQB/Swo8
+	 qtOAj8NBlX67mOvQ+PRO8MPJ7xiR7VMa3zleCWop1iYp4fuaABXmqh2AU2bleBnJ7uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACJrouNZ;
-	arc=none smtp.remote-ip=91.218.175.73
-Received: from mta0.migadu.com (out-73.mta0.migadu.com [91.218.175.73])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ7cQ0kf;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD94606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD94606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F916606A324;
+	Sun, 29 Nov 2026 00:36:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F916606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ACJrouNZ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VVRAscIXrugAH0BGCeqTbQcdj0lV0klkm6NmMNV5Ylc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795912584; v=1; x=1796517384;
- b=ACJrouNZm6Gnqa1PSAPfiXiEaikMxR0p6+yRcZwQnxiZihdjr7bCA1LdJnRKs8PTzW1+2ul8
- 4rzk8LHwkkqONBVgxvpBIq3LXRjjw5ehUbkVrcUHA3x3sr7PULOXMLZQGirIV/7KkpdlQMn6riN
- pFQDIGLqOPsE8CPECTmb1ZTA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a92ac5320260c7ae;
-	Sun, 29 Nov 2026 00:36:24 +0000
-X-Mizu-Trace-ID: a92ac5320260c7ae
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
-Date: Sat, 28 Nov 2026 16:36:17 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LZ7cQ0kf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795912599; x=1827448599;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8XvjrPCC9wQqod3MJciZh24ynHhqd+2hT/B5wzQ3DaA=;
+  b=LZ7cQ0kf2PG6T8hImuLH/ufpFVAVgtUMXuIDcwsUloP1qMUXWg+ZzwWZ
+   1S0XEIo+t04cVBAq2bo2aK1Uji9Rrb6Lzi+P/hciCai2rM6/PQk6US2lk
+   UOKwrfT0lqntNVqAOj6sOWNla3vFbphd4mPEwgFq8MdUDO6PpktSMUMBb
+   IVlCmj3zUNKVEZdw6HJes5rvy0wZoys9yl0oVoY33gGapIE0xRXXG+s8a
+   YzPKehxmlVNyr0BPKEsfuBRtlhRYcXVqsW1jPqm9wgYaSf0SYZ2vTgTTp
+   4mhPEgzhQIQA4aryiQd28vKq3hNJrOgarsSr3W9oHasZyt3E0TTd6dWlI
+   Q==;
+X-CSE-ConnectionGUID: cR85wi00SzqP1OOt77HF+Q==
+X-CSE-MsgGUID: rZEIXPojTam0rc707X/7uw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4624070"
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="4624070"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 16:36:38 -0800
+X-CSE-ConnectionGUID: fuQxkAxmQ4mcyre/431kqA==
+X-CSE-MsgGUID: 33P1xuPpQGWzS2jmbhLG/w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="12774911"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa005.fm.intel.com with ESMTP; 28 Nov 2026 16:36:35 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXSu8-00000001YBh-0Txn;
+	Sun, 29 Nov 2026 00:36:32 +0000
+Date: Sun, 29 Nov 2026 08:36:04 +0800
+From: kernel test robot <lkp@intel.com>
+To: Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+Message-ID: <20261129082229.8EW1ds3V-lkp@intel.com>
+References: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,45 +87,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-To: Andrew Stellman <bugs@stellman-greene.com>,
- Zhu Yanjun <zyjzyj2000@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
- <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
- <20261129001904.79077-1-bugs@stellman-greene.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261129001904.79077-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
+
+Hi Patrick,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on 9437ee8b6cf607e883b36e44bd755968daaebd48]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Patrick-Delaunay/dt-bindings-power-st-add-STM32MP-PM-domain/20261127-191825
+base:   9437ee8b6cf607e883b36e44bd755968daaebd48
+patch link:    https://lore.kernel.org/r/20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310%40changeid
+patch subject: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+config: i386-buildonly-randconfig-1005-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129082229.8EW1ds3V-lkp@intel.com/config)
+compiler: clang version 22.1.8 (https://github.com/llvm/llvm-project ca7933e47d3a3451d81e72ac174dcb5aa28b59d1)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129082229.8EW1ds3V-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129082229.8EW1ds3V-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/pmdomain/core.c:986:13: error: use of undeclared identifier 'pm_wq'
+     986 |         queue_work(pm_wq, &genpd->power_off_work);
+         |                    ^~~~~
+>> drivers/pmdomain/core.c:1247:26: error: no member named 'ignore_children' in 'struct dev_pm_info'
+    1247 |                 if (!dev || dev->power.ignore_children)
+         |                             ~~~~~~~~~~ ^
+>> drivers/pmdomain/core.c:3915:17: error: no member named 'runtime_error' in 'struct dev_pm_info'
+    3915 |         if (dev->power.runtime_error)
+         |             ~~~~~~~~~~ ^
+>> drivers/pmdomain/core.c:3917:22: error: no member named 'disable_depth' in 'struct dev_pm_info'
+    3917 |         else if (dev->power.disable_depth)
+         |                  ~~~~~~~~~~ ^
+>> drivers/pmdomain/core.c:3919:22: error: no member named 'runtime_status' in 'struct dev_pm_info'
+    3919 |         else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
+         |                  ~~~~~~~~~~ ^
+   drivers/pmdomain/core.c:3920:32: error: no member named 'runtime_status' in 'struct dev_pm_info'
+    3920 |                 p = status_lookup[dev->power.runtime_status];
+         |                                   ~~~~~~~~~~ ^
+   6 errors generated.
+--
+>> drivers/pmdomain/governor.c:90:18: error: no member named 'ignore_children' in 'struct dev_pm_info'
+      90 |         if (!dev->power.ignore_children)
+         |              ~~~~~~~~~~ ^
+   1 error generated.
+
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for PM_GENERIC_DOMAINS
+   Depends on [n]: PM [=n]
+   Selected by [y]:
+   - STM32MP_PM_DOMAIN [=y] && (ARCH_STM32 || COMPILE_TEST [=y])
 
 
-在 2026/11/28 16:19, Andrew Stellman 写道:
-> On Sat, Nov 28, 2026 at 09:21:58AM -0800, Zhu Yanjun wrote:
->> Please also modify rxe_mr_fill_pages_from_sgt() to account for
->> mr_page_size(mr) relative to PAGE_SIZE when populating MR page
->> entries and offsets, and remove the obsolete WARN_ON() check.
-> Thanks for looking at this. As far as I can see, that case can't
-> happen on current rdma for-rc and mainline. The only caller of
-> rxe_mr_fill_pages_from_sgt() is rxe_mr_init_user(), which calls
-> rxe_mr_init() first, and that sets mr->ibmr.page_size = PAGE_SIZE.
-> Nothing changes it before the fill. The 4 KiB MR pages this patch is
-> about come from fast registration, which goes through rxe_map_mr_sg()
-> and rxe_set_page() instead.
->
-> So I'd like to keep this patch to the copy and flush bound.
+vim +/pm_wq +986 drivers/pmdomain/core.c
 
-Do you make tests in your local host? Or just use AI to make static 
-analysis?
-
-Yanjun Zhu
+c8f0ea45169c57 drivers/base/power/domain.c Geert Uytterhoeven 2014-11-10  976  
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  977  /**
+86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  978   * genpd_queue_power_off_work - Queue up the execution of genpd_power_off().
+a3d09c73492e57 drivers/base/power/domain.c Moritz Fischer     2016-01-27  979   * @genpd: PM domain to power off.
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  980   *
+86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  981   * Queue up the execution of genpd_power_off() unless it's already been done
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  982   * before.
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  983   */
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  984  static void genpd_queue_power_off_work(struct generic_pm_domain *genpd)
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  985  {
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02 @986  	queue_work(pm_wq, &genpd->power_off_work);
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  987  }
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  988  
 
 -- 
-Best Regards,
-Yanjun.Zhu
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
