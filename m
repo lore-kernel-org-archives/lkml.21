@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950215;
-	b=4hw8YKJzCLaKnwLXcRwmVdaFmsHLSlThfndbDn//NROcO3ZYB0caTDX73w5uh7PTVNmG
-	 k4Y5nTMhd+5WPibQMj7qAFKH5IBm/iuwLUb/GSWiamAWgJYZ3+YejLSV93vQO7bNQumSh
-	 ZZ2P23OVi/gesYe2C2d9b3qo3pTUNKEkP8KTmIhoOA1ftpU719Dxx9hjbwdUgaaI6ieiv
-	 VYM3k/4vU0URC5SrYXMXG5p2s5f2XFlrqW94z5daXT4MFMv8/7TB9V5WuzafLRM9VUEcj
-	 ZiY4giayUs9D8im0cRX2rhqzvnvH1kDvaFbfMtGcWRcl0vygDjyCkpa45IFzrLYOBYA==
+	t=1795950230;
+	b=n26Cv46n87ywecS7taRv8rhUr8sFlGKwxbK3QqIDZvcnIBLvPERYK/Ey3D7zLr/0Pw3J
+	 fUpRziKFriHMq/aDnVjj5O+By35M6LiM50/DEVHPuwrK0TKyD8wSodhyNEfph8XG+ViPA
+	 fHJjDv8Fb7fj8Wap/gYVp7vF0IY2xZm4m5Arq0vU6474clgk1Bs1U/6FoEygPRAEzXpHs
+	 qxqr4wGietnfjy4vIvt4mZWCPoe7iaUpcFPCNT/9KgDYJBDE/szQGWod4bJp/Hto3t7JR
+	 rv6DceyQ5bUSfKDW6/qzMuZcouN8M9VZki1iWRDP2J42/zK+nBeoY3+OYav0tgOBCHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950215;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZXQcYMgDn157m37RZl3xnREnstChVXLjFUsQCnz8eG4=;
-	b=pUsxuF9AH2z5Ji1XvSbx8mr5odwvshVrCV8BrPnXRznAiP3dSsQMa81ua4spEG1tqKzc
-	 eYWAu/eV0UfmnNP/JU10KQAxSGCmBF656IWg4o14wvya75pfDJMOxaEDm4CSLkfkwmY3q
-	 WO9JjJH4YaHR0Og82G+BOHLR1HCQLjUnYBxepQNRgehXqlntIGgd7kLIB+v8Y4cfGyl0I
-	 W0f/KGS5846Vvb7B+7bNF4c//c7B/LhAvk/RJuASsnVgUJ16zE6kBaCV9cBIg3M+Nl4T2
-	 4OkzOzYDin7LZtVpLsLQgC2O9lMuvPDvfvGlyHPYfkLPkPCqYkQBA+3xYnCbr4xzuzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950230;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=b4L6CkyrEmpLkapu1rilKx3rLni41kTtMNt9LUbY1k8=;
+	b=Oo/pZdU5eH3JSNkfKUXVzncolsZhK8/nviasYHUr0SWE6jvtBFpRp5pMcsirSGq0NO8h
+	 yVAvivXqi3p5oLAgYNeSrZSxK982f8EMovB+bx62RED5diMp15KaUUAJfgQ74Pmd6mu5B
+	 JaDojYU6+HYf/6zQMK50OEpuOorg4OUqJKGHPW9bzVZMlhU3IT9HqtS/mQ6Uu9CipxNUh
+	 +r0VQkWIx8XA6DBQMkf1K1fHJ4XnlU85uTQqGbRhJs6nMfgk+tMvKOafxp81kLNJ6Rgc4
+	 AoMFZom9NxTAWJErJnLFxnvpS+1btaZ2yHLKhYhUocbuWHZ6YeaFZPfhnyX1o6vkfGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hFk3f4Zi;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJFILKpk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F00606A31C;
-	Sun, 29 Nov 2026 11:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F00606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5885F606A31C;
+	Sun, 29 Nov 2026 11:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hFk3f4Zi
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATAZ2oR083755;
-	Sun, 29 Nov 2026 11:02:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ZXQcYM
-	gDn157m37RZl3xnREnstChVXLjFUsQCnz8eG4=; b=hFk3f4ZiCxWtLiSlXui5yK
-	0ulDD8fMBZtbVBFQadnbuounCBVRtakJg8THpW8Qw0JY+STuL4IqzQsyIBCCHEcD
-	C6bBpcDylieGPD/fF4Ypq/cqi898DIDTpd8bXHPuEPhY7HkIROx6iexqaOU/944e
-	m+S7mA+GGwTfhWCR0uDT6eB7lH6LRnaiGAAGlHlfgnPt+wzjsljSM3ZAlQKhDo2U
-	ILUdiBtrdvul/iRBeb3Zec7OxjtpYwlq911JngMbLrRRZLhxRubhiZ/Nyx2siupS
-	V1RIkDro1sUadgXklAFacksc58/U8uM1GpSIOlGODjO60kvfvXgF8kSYcoSiBQ5Q
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mck42r9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 11:02:52 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALc1x2477180;
-	Sun, 29 Nov 2026 11:02:52 GMT
-Received: from smtprelay01.fra02v.mail.ibm.com ([9.218.2.227])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s1aw6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 11:02:51 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay01.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6ATB2o3M41615618
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 29 Nov 2026 11:02:50 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 072012004F;
-	Sun, 29 Nov 2026 11:02:50 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 134A120043;
-	Sun, 29 Nov 2026 11:02:47 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.124.209.15])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Sun, 29 Nov 2026 11:02:46 +0000 (GMT)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJFILKpk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5987F1F00897;
+	Sun, 29 Nov 2026 11:03:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795950229;
+	bh=b4L6CkyrEmpLkapu1rilKx3rLni41kTtMNt9LUbY1k8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mJFILKpktHi2Qbhzk6V0Md7++0vdobtBsc2k0ziHWqGyzMwt4tBdm8rYfHZa0efKc
+	 Z0BNwzmXbqN87N+Bll/UxFSn1T4wre6PGHB0V2Ng9fVXDbHd+7fNNJVBcJVwNbwER3
+	 bJNZcrT2Pphzzlt3BaU09avn4mMfdVKAokXR8qi4fZI3japKEWyqqc5UzYs6dVN+r/
+	 2p5ZZF7qlsJUVElKhVWWEJG3mpAV+lMX2hnGtlOnaGJchJpotgbaVnojbpodRjIrZm
+	 4c8wT2D5yRreWy0o9Up7eYGMhGrfgWFfanq0vVl72GOohxeQGecb2RqFI+TjbrzVRt
+	 QToyK10t2WFYQ==
+Date: Sun, 29 Nov 2026 12:03:45 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
+Message-ID: <awwD4Mnb1qtKSfHx@devuan>
+References: <20261129085612.22266-1-jackwallner@gmail.com>
+ <20261129085612.22266-8-jackwallner@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,524 +57,202 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
-Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
- fixes it found
-From: Athira Rajeev <atrajeev@linux.ibm.com>
-In-Reply-To: <20261125192312.34134-1-acme@kernel.org>
-Date: Sun, 29 Nov 2026 16:32:33 +0530
-Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-        Thomas Gleixner <tglx@linutronix.de>,
-        James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-        Ian Rogers <irogers@google.com>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
-        linux-perf-users@vger.kernel.org,
-        Arnaldo Carvalho de Melo <acme@redhat.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kyhn5sud5zmscrzx"
+Content-Disposition: inline
+In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
+
+
+--kyhn5sud5zmscrzx
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
-References: <20261125192312.34134-1-acme@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-X-Mailer: Apple Mail (2.3864.300.41.1.7)
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA0MiBTYWx0ZWRfXwJROZDAU0yMh
- s/kDY0hICKM1kj0MUb6axf3zAvqhJCajwLmnPiRmcPelgtM6Z4YErK8xxv1yQKVMu4vaOL3ymf+
- u8sHMDSPtGOGrxDex5Dqb4HFyP4EKMU=
-X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0c065d cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=20KFwNOVAAAA:8 a=VnNF1IyMAAAA:8 a=UJ1a9JDP9z05ETqp_GwA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA0MiBTYWx0ZWRfX+dyRZyu+JjxK
- qzrE+OIb+m0pa6e5WJng8UGiBjzhC1lxlRcm1rDkzwMptIbqLPE7qgEIIVwpzsnXgCgZcNmCEoR
- J7FQe1lWdHsKHVcmNyYR8LG9jEublrij0fY48HVMj0r9+M6dO+C3FvoVhqAK/j0Dn76dL7+uqJl
- 6YKBxc4e/M71CX2mLr8fVMCVXk0wcD2oz8Do4FL/cZ2IEyoeLBZS+PguYj8ZXQJYpQkBJuYfU3r
- ipuY4/xfFgciU9WTLyVki+fnCkMKaQ8wZC97ZkgsgNqkVJJqug/xy51Ih+v2lR1V28RRjqcOtaQ
- Av9dZEKwCFbzKlmIUD2VXD/T7PqMHBMFJwSGjeZPbdX3pgojB1nN4HlgBwOOseuLXH0kvRMvKbN
- 2YJMxhpXsjS7YvmKNX6UEUB/uA4k3CkaxKdxE5Sb8IXhg+YhH1oekhvasRVQLOtPRNew3gJQo2Q
- zZQYYoo7OOGAJ3Ee3gg==
-X-Proofpoint-GUID: OXi81ZOl3ud6u-xjOl3SRdsMpCH3-OQ-
-X-Proofpoint-ORIG-GUID: 5tHcLZewp43ZbVjI7HD6Do1VPwUKWvfY
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- clxscore=1011 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611290042
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
+Message-ID: <awwD4Mnb1qtKSfHx@devuan>
+References: <20261129085612.22266-1-jackwallner@gmail.com>
+ <20261129085612.22266-8-jackwallner@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
 
+Hi Jack,
 
-
-> On 26 Nov 2026, at 12:52=E2=80=AFAM, Arnaldo Carvalho de Melo =
-<acme@kernel.org> wrote:
+> Date: 2026-11-29 00:56:09-0800
+> From: Jack Wallner <jackwallner@gmail.com>
+>
+> PTR_ALIGN() rounds a pointer up by casting it to unsigned long, aligning
+> the integer and casting the result back. Compilers do not track which
+> object a pointer points into across that round trip, so
+> __builtin_object_size() and __builtin_dynamic_object_size() report
+> "unknown" for the result. FORTIFY_SOURCE then cannot bound a memcpy() or
+> similar call made through an aligned pointer.
 >=20
-> From: Arnaldo Carvalho de Melo <acme@redhat.com>
+> Compute only the padding as an integer and add it to the original
+> pointer instead. The resulting address is the same, and both GCC and
+> Clang keep the object size. With
 >=20
-> Hi,
+> 	char *heap =3D kmalloc(200, GFP_KERNEL);
+> 	char *p =3D PTR_ALIGN(heap + 3, 64);
 >=20
-> Nothing measured how much of perf the test suite reaches.  Patches =
-18-19
-> add coverage.sh, which builds perf with clang source based coverage, =
-runs
-> the full test suite and reports line and function coverage, and
-> coverage-table.sh, which renders the biggest uncovered gaps over the
-> whole tree, not only the files the tests already touch.
+> __builtin_dynamic_object_size(p, 0) is SIZE_MAX before this patch and
+> the number of bytes left in the allocation after it (136 if kmalloc()
+> returned a 64 byte aligned address), on GCC 13.3 and on Clang 18. The
+> same holds for pointers into stack objects and into struct members.
 >=20
-> Patches 1-7 are the fixes the first runs found, 8-17 their tests and =
-the
-> test fixes.  1 is a build fix for the GTK UI, which the coverage build
-> needs; 5 and 6 are parser changes, not regression fixes.
+> The argument has to be evaluated once and used twice, so PTR_ALIGN()
+> becomes a statement expression. Every current user is inside a function.
+> The casts use __force so that sparse stays quiet for the callers that
+> align __user and __iomem pointers.
 >=20
->  - The GTK UI was not linked with EXTRA_CFLAGS, so the coverage build
->    never saw its counters (1).
->  - Absolute addressing was missing from the data type resolver (2);
->    movabs was not parsed (6).
->  - --insn-stat was printed before the samples were accounted (3).
->  - FEATURE-DUMP did not record features checked outside FEATURE_TESTS
->    (4).
->  - The flexible array member row showed 0.00% while the member said
->    100.00% (7).
+> The alignment itself compiles to the same instructions as before: at
+> -O2, GCC 13.3 on x86-64 and Clang 18 on x86-64, i386, arm, arm64,
+> riscv64 and powerpc64le emit identical code for the old and the new
+> form. In allmodconfig builds the text of the roughly 100 objects that
+> use PTR_ALIGN() grows by 0.09 to 0.15 percent in total on x86-64, i386,
+> arm64 and powerpc and by 0.35 to 0.5 percent on arm and riscv, the new
+> test case included. I attribute that to the compiler now carrying an
+> object size to more call sites.
 >=20
->  - Tests cover the x86 operand parser (8), DW_OP_addrx globals (9, =
-test
->    only: fixed upstream by c3991e42f58a3650), the flexible array path
->    (10), a struct pointer kept in a register at -O2 (11) and annotate
->    stats (12).
->  - Intel PT virtual LBR, dlfilter zeroed IP and LBR inline unwinding
->    test fixes (13-15).
+> PTR_ALIGN_DOWN() is left alone on purpose. Rounding down commonly gives
+> a pointer to before the start of the object the argument points into,
+> such as the start of the page holding it, and that pointer must not be
+> bounds checked against the smaller object. It has 25 users, most of them
+> page table and page start arithmetic, and can be looked at separately.
 >=20
-> The full root run used for this series, with clang DWARF 4 on this AMD
-> host, measured 112185 of 236044 lines (47.53%), 86374 of 174097 in
-> tools/perf/ (49.61%), 170 passed, 160 subtests, 27 skipped and one
-> failure (21.2, the known Tracepoint event kernel regression).  The =
-total
-> includes libbpf and the dlfilters; the Rust workload is built and run =
-but
-> is not instrumented.
+> One thing does change for callers. Where GCC can see that the argument
+> points into a member of a structure, the result is now bounded by that
+> member as well (__builtin_dynamic_object_size(p, 1)), and FORTIFY_SOURCE
+> warns about a memcpy() through it that runs past the end of the member.
+> Two callers in crypto/ stepped past a member on purpose. The first patch
+> of this series changes them.
 >=20
-> That one failure makes the coverage target exit 1 after writing the
-> report and the baseline; the data above is from that completed run.
+> The same goes for Clang's -fsanitize=3Dlocal-bounds
+> (CONFIG_UBSAN_LOCAL_BOUNDS, which UBSAN_BOUNDS with UBSAN_TRAP enables):
+> an access through the result into an object whose size Clang can see is
+> now bounds checked, where the cast used to hide it. A kernel built with
+> Clang 18, UBSAN_BOUNDS and UBSAN_TRAP passes the fortify KUnit suite and
+> the crypto self-tests with and without this series. I did not test that
+> configuration beyond that.
 >=20
-> On aarch64 (Raspberry Pi 4, Cortex-A72, clang 19), the full suite as
-> root, run sequentially, measured 101119 of 232961 lines (43.41%), =
-75800
-> of 171070 in tools/perf/ (44.31%), 142 passed, 133 subtests, 47 =
-skipped,
-> two timed out and one failed (130, the stat test; 17 now selects an
-> absent CPU instead of an online one).  The parallel test mode starts
-> every test at once and times out on the four cores, hence --sequential
-> and --timeout (18).
+> To find the callers that could get a new FORTIFY report I had the
+> compiler list them. I built allmodconfig with a temporary PTR_ALIGN()
+> that calls a function declared with __attribute__((warning)) whenever
+> __builtin_dynamic_object_size() of the result is known, which reports
+> each call site after inlining. That covered the C files that use
+> PTR_ALIGN() and the directories that reach it through header helpers
+> (crypto/, lib/crypto/, drivers/crypto/, block/, drivers/md/, fs/crypto/,
+> security/keys/ and the net and driver directories that use those
+> helpers), with GCC 13.3 for x86-64, i386 and arm64 and with Clang 18 for
+> x86-64 and arm64. Code that builds only for other architectures is not
+> covered.
 >=20
-> The harness, the tests and the review fixes were developed with an AI
-> coding assistant (OpenCode): it drafted the scripts and tests, ran the
-> coverage probes, and proposed the fixes for the review findings.  This
-> round's edits were built and re-run with the annotate and data type
-> tests; the coverage table was regenerated from a test suite run.
+> A size is visible at 69 call sites. At 62 of them it is the size of the
+> whole allocation or stack buffer being aligned, so a report there would
+> be a real overflow. At 7, with GCC only, it is the size of a struct
+> member: the two crypto callers above, and drivers/dma/ste_dma40.c (2),
+> drivers/i2c/busses/i2c-ismt.c (2) and
+> drivers/net/ethernet/broadcom/bnxt/bnxt.c (1), where the member is the
+> buffer being aligned. Of those three drivers only i2c-ismt.c passes the
+> result to a fortified function, and its copies fit: at most 32 bytes at
+> offset 1 of a buffer with at least 33 bytes left after alignment.
 >=20
-> What changed from v12:
+> Link: https://github.com/KSPP/linux/issues/191
 >=20
->  - 2, 5, 8: take a bare hex operand for an absolute address only in
->    AT&T disassembly, where an immediate carries $; Intel syntax prints
->    both bare (Namhyung).  The operand parser test now covers it.
->  - 3, 12: print the stats before the annotations in stdio without
->    --code-with-type, where they are final after the resort, and after
->    them where they are still counted during the output (Namhyung).
->  - 19: one executed/total count and one coverage bar per metric, lines
->    and funcs in the same format (Namhyung).  Ship the script =
-executable
->    so the Make target and coverage.sh can run it; skip zero-line files
->    in -f so they take the missing-data error path.
+> The change and this changelog were written by an AI coding assistant
+> (Claude, run in Claude Code) at my direction. See the cover letter for
+> how it was used and tested.
 >=20
-> What changed from v11:
+> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
+> ---
+>  include/vdso/align.h | 23 ++++++++++++++++++++++-
+>  1 file changed, 22 insertions(+), 1 deletion(-)
 >=20
->  - 12: skip the archs without operand extraction, whose insn-stat
->    totals are zero by design; compare the bad counters numerically.
->  - 18: keep the built python extension so a second root run passes
->    the python tests, purging only its setuptools object cache.
->=20
-> Best regards,
->=20
-> - Arnaldo
-Hi Arnaldo,
+> diff --git a/include/vdso/align.h b/include/vdso/align.h
+> index 02dd8626b..0b9fbac98 100644
+> --- a/include/vdso/align.h
+> +++ b/include/vdso/align.h
+> @@ -8,7 +8,28 @@
+>  #define ALIGN(x, a)		__ALIGN_KERNEL((x), (a))
+>  #define ALIGN_DOWN(x, a)	__ALIGN_KERNEL((x) - ((a) - 1), (a))
+>  #define __ALIGN_MASK(x, mask)	__ALIGN_KERNEL_MASK((x), (mask))
+> -#define PTR_ALIGN(p, a)		((typeof(p))ALIGN((unsigned long)(p), (a)))
+> +
+> +/*
+> + * Only the distance to the boundary is computed as an integer. Applying=
+ it
+> + * to the original pointer, instead of casting the aligned integer back =
+to a
+> + * pointer, lets the compiler keep track of the object being pointed int=
+o, so
+> + * __builtin_object_size() and __builtin_dynamic_object_size() still wor=
+k on
+> + * the result. @p must be a pointer: use ALIGN() for integers such as
+> + * dma_addr_t.
+> + *
+> + * PTR_ALIGN_DOWN() keeps the integer round trip on purpose: its result =
+often
+> + * points before the start of the object that @p points into (the start =
+of
+> + * the page holding it, for example), which must not be bounds checked
+> + * against that object.
+> + */
+> +#define PTR_ALIGN(p, a)							\
+> +({									\
+> +	typeof(p) __ptr_align_p =3D (p);					\
 
-Thanks for adding coverage support to perf. I tried this on powerpc and =
-it
-helps to see where the coverage gaps are.
+This 'typeof(p)' could be replaced with just 'auto', right?
 
-Steps and adding just snippet:
+> +	unsigned long __ptr_align_v =3D (unsigned long)__ptr_align_p;	\
+> +									\
+> +	(__force typeof(p))((void __force *)__ptr_align_p +		\
 
-$ make -C tools/perf coverage-prep
-$ make -C tools/perf coverage
-$ make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+The attribute makes more sense before the type, not in between.
+I see both uses already existing in the kernel, but attributes shouldn't
+go there.
 
-Output of 'make -C tools/perf coverage':
-
-warning: some tests failed, coverage is still collected
-=3D=3D> Merging 1930 profile files (3.7G)
-=3D=3D> Generating report
-warning: 2 functions have mismatched data
-
-Total: 93762 of 212725 lines covered (44.08%)
-perf: 72088 of 152293 lines covered (47.34%)
-
-Baseline saved: /root/perf-tools-next/tools/perf/cov/baseline.txt
-
-tools/perf (no tests/ or bench/), 100+ executable lines:
-the 20 biggest uncovered gaps, start here when adding coverage tests.
---all for every file: make -C tools/perf coverage-table =
-COVERAGE_ARGS=3D"=E2=80=94all=E2=80=9D
-
-=
-=E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=90
-=E2=94=82 File                                     =E2=94=82         =
-Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=94=82=
-         Coverage          =E2=94=82
-=
-=E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=A4
-=E2=94=82 util/intel-pt.c                          =E2=94=82        =
-0/3244 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91=E2=96=91=E2=96=91   0.0% =E2=94=82         0/143 =E2=94=82 =
-=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91   0.0% =E2=94=82
-=E2=94=82 util/intel-pt-decoder/intel-pt-decoder.c =E2=94=82        =
-0/3208 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91=E2=96=91=E2=96=91   0.0% =E2=94=82         0/119 =E2=94=82 =
-=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91   0.0% =E2=94=82
-=E2=94=82 builtin-script.c                         =E2=94=82      =
-988/3221 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  30.7% =E2=94=82        40/124 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  32.3% =E2=94=82
-=E2=94=82 builtin-sched.c                          =E2=94=82     =
-1539/3737 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  41.2% =E2=94=82        61/141 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  43.3% =E2=94=82
-=E2=94=82 util/auxtrace.c                          =E2=94=82       =
-90/2035 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91=E2=96=91=E2=96=91   4.4% =E2=94=82        14/128 =E2=94=82 =
-=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  10.9% =E2=94=82
-=E2=94=82 util/annotate.c                          =E2=94=82      =
-592/2348 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  25.2% =E2=94=82        49/125 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  39.2% =E2=94=82
-=E2=94=82 builtin-trace.c                          =E2=94=82     =
-1942/3659 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  53.1% =E2=94=82       135/198 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  68.2% =E2=94=82
-=E2=94=82 util/sort.c                              =E2=94=82      =
-749/2427 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  30.9% =E2=94=82        70/246 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  28.5% =E2=94=82
-=E2=94=82 util/session.c                           =E2=94=82     =
-1038/2690 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  38.6% =E2=94=82        60/125 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  48.0% =E2=94=82
-=E2=94=82 util/header.c                            =E2=94=82     =
-2467/3941 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  62.6% =E2=94=82       150/180 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=
-=91=E2=96=91  83.3% =E2=94=82
-
-For coverage =E2=80=9Call=E2=80=9D
-
-make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
-make: Entering directory '/root/perf-tools-next/tools/perf'
-every tools/perf file, tests and benches included, most covered first.
-
-=
-=E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=90
-=E2=94=82 File                                          =E2=94=82        =
- Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=94=82=
-         Coverage          =E2=94=82
-=
-=E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=A4
-=E2=94=82 builtin-version.c                             =E2=94=82        =
- 12/12 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/bitmap.c                                =E2=94=82        =
- 33/33 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           3/3 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/event_update.c                          =E2=94=82        =
- 63/63 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           5/5 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/kmod-path.c                             =E2=94=82       =
-112/112 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           3/3 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/mem.c                                   =E2=94=82        =
- 34/34 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/pe-file-parsing.c                       =E2=94=82        =
-   4/4 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/pfm.c                                   =E2=94=82        =
-   6/6 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/sdt.c                                   =E2=94=82        =
-   4/4 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/subcmd-help.c                           =E2=94=82        =
- 79/79 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/thread-map.c                            =E2=94=82        =
- 86/86 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/thread-maps-share.c                     =E2=94=82        =
- 47/47 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/util.c                                  =E2=94=82        =
- 49/49 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/workloads/datasym.c                     =E2=94=82        =
- 19/19 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 tests/workloads/inlineloop.c                  =E2=94=82        =
- 26/26 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           5/5 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
-=E2=94=82 trace/beauty/fs_at_flags.c                    =E2=94=82        =
- 22/22 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88=E2=96=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
-=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
-=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
-=88=E2=96=88 100.0% =E2=94=82
+	(__force void *)
 
 
-Notes:
-- The default table is ordered by uncovered lines, so on powerpc the
-x86/arm-only files (intel-pt*, arm-spe, kvm) rank first at 0%. They
-can't be exercised on this arch, so the useful targets here are
-builtin-script.c, builtin-sched.c, util/annotate.c and util/sort.c.
-- --all sorts the other way (most covered first) and includes tests/
-and bench/.
+Have a lovely day!
+Alex
 
-Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
-
-Thanks
-Athira
-
->=20
-> Arnaldo Carvalho de Melo (19):
->  perf build: Link the GTK UI with EXTRA_CFLAGS
->  perf annotate: Handle absolute addressing in data type profiling
->  perf annotate: Print the stats where the counters are final
->  perf build: Record the features checked outside FEATURE_TESTS
->  perf annotate-x86: Record immediates in a 64-bit field
->  perf annotate-x86: Parse movabs like a mov
->  perf annotate-data: Count flexible array accesses for the whole =
-struct
->  perf test: Exercise the x86 operand parser
->  perf test: Exercise DW_OP_addrx global variables
->  perf test: Exercise the flexible array member path
->  perf test: Exercise data type resolution from a register
->  perf test: Exercise the annotate stats output
->  perf test: Fix the Intel PT virtual LBR check
->  perf test: Drop samples without an IP in the dlfilter test
->  perf test: Skip the LBR inline unwinding check when unsupported
->  perf test: Skip the trace summary BPF tests without kernel BTF
->  perf test: Avoid online CPUs in the offline stat test
->  perf scripts: Add a coverage harness for perf
->  perf scripts: Add a coverage table
->=20
-> tools/perf/.gitignore                         |   1 +
-> tools/perf/Documentation/perf-annotate.txt    |   2 +-
-> tools/perf/Makefile                           |  15 +-
-> tools/perf/Makefile.config                    |   8 +
-> tools/perf/Makefile.perf                      |  12 +-
-> tools/perf/builtin-annotate.c                 |  68 ++-
-> tools/perf/scripts/coverage-table.sh          | 339 ++++++++++++
-> tools/perf/scripts/coverage.sh                | 494 ++++++++++++++++++
-> tools/perf/tests/Build                        |   1 +
-> tools/perf/tests/annotate-ops.c               | 184 +++++++
-> tools/perf/tests/builtin-test.c               |   4 +
-> tools/perf/tests/shell/addr2line_inlines.sh   |  19 +-
-> tools/perf/tests/shell/annotate_stats.sh      | 186 +++++++
-> .../perf/tests/shell/data_type_flex_array.sh  | 135 +++++
-> tools/perf/tests/shell/data_type_global.sh    |  73 +++
-> tools/perf/tests/shell/data_type_register.sh  |  86 +++
-> tools/perf/tests/shell/script_dlfilter.sh     |   2 +-
-> tools/perf/tests/shell/stat.sh                |  21 +-
-> tools/perf/tests/shell/test_intel_pt.sh       |  10 +-
-> tools/perf/tests/shell/trace_summary.sh       |   9 +
-> tools/perf/tests/tests.h                      |   4 +
-> tools/perf/tests/workloads/Build              |   6 +
-> tools/perf/tests/workloads/flex_array.c       |  71 +++
-> tools/perf/tests/workloads/global_data.c      |  57 ++
-> tools/perf/tests/workloads/regptr.c           |  60 +++
-> tools/perf/ui/browsers/annotate-data.c        |   7 +-
-> tools/perf/util/annotate-arch/annotate-x86.c  |  58 +-
-> tools/perf/util/annotate-data.c               |  27 +-
-> tools/perf/util/annotate-data.h               |   8 +
-> tools/perf/util/annotate.c                    |  31 +-
-> tools/perf/util/annotate.h                    |  13 +-
-> 31 files changed, 1954 insertions(+), 57 deletions(-)
-> create mode 100755 tools/perf/scripts/coverage-table.sh
-> create mode 100755 tools/perf/scripts/coverage.sh
-> create mode 100644 tools/perf/tests/annotate-ops.c
-> create mode 100755 tools/perf/tests/shell/annotate_stats.sh
-> create mode 100755 tools/perf/tests/shell/data_type_flex_array.sh
-> create mode 100755 tools/perf/tests/shell/data_type_global.sh
-> create mode 100755 tools/perf/tests/shell/data_type_register.sh
-> create mode 100644 tools/perf/tests/workloads/flex_array.c
-> create mode 100644 tools/perf/tests/workloads/global_data.c
-> create mode 100644 tools/perf/tests/workloads/regptr.c
->=20
+> +			    (ALIGN(__ptr_align_v, (a)) - __ptr_align_v)); \
+> +})
+>  #define PTR_ALIGN_DOWN(p, a)	((typeof(p))ALIGN_DOWN((unsigned long)(p), =
+(a)))
+>  #define IS_ALIGNED(x, a)		(((x) & ((typeof(x))(a) - 1)) =3D=3D 0)
+> =20
 > --=20
-> 2.56.0
+> 2.43.0
 >=20
 >=20
 
+--=20
+<https://www.alejandro-colomar.es>
+
+--kyhn5sud5zmscrzx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMBoYACgkQ64mZXMKQ
+wqksoQ//aq3mQGnG5V5YlxFwdkMuEY1uZiWAo4i+PXWy9+pAYEs34cQAWg+7wKQA
+GIa0VZo3yLrjkwowEGmQaM1b+nn1Nys/zJMirR6hDKnLRQHjFowsKFX7wl1GYA3I
+HlgVrUGkGlgT5ZkVW3zkTETOUoAWTn7VrlyQZm0Uqac13SNvcTGJ1OoYyfs+ygSn
+Bx0o0a+1GE/6uxoY5TX3lPCdN2t7sHQOZNxnk+1/7ofFh2lHMYcUVTmxeEPavoCu
+LK7slgdScRH46Zk1s+cQ1ub2dswP6k/qz/r0LQMBzVBi168kPAAYaI32Hoj0KUZj
+XXDLLFv4JXpbwCHdammsfzvxzPEXDRSTEyaft13VXkk8DI13rMqnzoRAUD5beMCE
+PnyltPKeWYFo1V+/m0vGf/HAF3UsgMF+hEdR3AFtAprMRogVsqXhd9udjiLshf7/
+6gy6Df440bMGBuv/8GyWfDXFIC8pN1kYcrezXuIFcw90OdavwySlNRIsnkPAMDqp
+zkQCmqmpAwDmDKbN6k0xqs8N/x4rx3Q5IdLPbbj7EkAuQ1FvXdkX8By3Diht6q4Y
+ofSlvXyKEoYhbR/mF8Xd9Z6eNLTPx48yF/avYDsscu2Ny7pJzwpcimCo3NepsEWb
+eH+oOlc71y3tBaW4PaqbPjrgYYVOhUWv8su2DcBoE8KigeriiKg=
+=ciqD
+-----END PGP SIGNATURE-----
+
+--kyhn5sud5zmscrzx--
