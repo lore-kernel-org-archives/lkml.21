@@ -1,102 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910990;
-	b=XSmNJGwLS4tUvecMADBPvLOSx4aVJhLxXsfu/E7RXxUtI5QwzlNGUplbQEX8mGY3QmvX
-	 WDTOk15LEp1M76M1lQ4g7ye8pCUTPd+dTqOM07BeyOLNGNVAfWg/Ls11NcHkKsBGz1KhQ
-	 5sANPE9x8kUxlOIs9Mu0kTLXBwsL6o9cIwkKjLvf3eMKYvO6g68ao+lSgGYq4x7anQpmJ
-	 4szea/6T8BUoTx0fVVHNgBshnLGdvi24rx7nJARWbwPjqaO92oI6ux6A3voF+GDtxVAMK
-	 ePMIKjavzgHI4AMjyo/plO/CqxTRKh5TJB4f6BdNS/bwTFmJ4a/KeaKIlyz/57tKR1A==
+	t=1795911062;
+	b=dpgPX2o55uc5neC4hU423qk2kcew1W7joyQciDvESZJe2FYGM5NM5enRorYnJmXNAyIu
+	 t4/utQiI3ed/q2KKzVXY026fXoIvnZiJ3/lKKFvRP3ToJOV/Kw6HWsBGHFFYMIh86tMaC
+	 IAwxPyUHajdddvLh7hCwT2rkdmh+qOihdWS5FQ7uTHPABTKB7oqvS62Lh+8ajUlGa9sAO
+	 lDkajNDXQNavxVayyeEwek6D3K9PfYcoombyujUONR+LjJjt8u54MWjcFN3roGYgu4Z8p
+	 pZH2SKdpRG7LkJhlDqspNLusOfonFfqlKIHYaPy/R+lHQzP9ZqUDVUUEUVaSgae/oyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795911062;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
-	b=AF1KqI4e5auFnLf0kxYfR7cPQ44j0RhnhOi7EabhQvyzysy+mXKkDg/smd20dU8z8uwG
-	 ZI9y4MVcLlI8aMBheWWCs/OHOBVuSHHbCw5dWCVb72B1TnXNeV7/yLF5jCcee62sDVS5y
-	 imNB9cwV41FIn4Z9gMx+N6XNYohHDgfGObjZ5u0H7mzXrEsKUBH1H2CT0AB9cWCTFZpL0
-	 OU9fDAhlj4KjCx5BTH0qugd+87Fg0eAJcGPIiK8nZRW3FZmVaO8CNOD67aFRVClyw0Gn9
-	 g7sFefAS73R+mRVvwj4vsZeWhLCRgk6VRbBWw4p+oz5gsF4KMQyoSjfeYvfXBuTEGNg==
+	bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+	b=hPSPoFb/nzgp0gj+To2cb/j0ZZPT5hXlv+8yqCNgMrvWOz/qcpjQ9qkPr3Usn5tD+Jel
+	 1NupvbgnBKHatPu6dg2TVgYgOKlawSgA9K4rtXT8JT3LZ1LAP5c281bMmUifZDm/YveEW
+	 +cqssF9vL7Z0I9JOTMr+8Uapl9A3Z1D3ifkBVj61IlsZ+fRYoL3yxTn0GWZoE8Tpt/uUy
+	 mu1nTWnRldRVTSBChnjm1/0jYY+kioaruJL9B5Uf2vzt9hRljek+xasVHCoc9YTtXJxY9
+	 nrrJ0OmdWOwNgZwxTPnT4dw9mZ2/yzGEL9gwCa7xDWS4h0RAevrhUQsygKu/DF4/I4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhpdHpIJ;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3RfQrDB;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210BD606A321
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:09:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210BD606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41CA606A321
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C41CA606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhpdHpIJ
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso8778f8f.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:09:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3RfQrDB
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dee593f18so8785349f8f.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:11:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795910988; x=1796515788; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
-        b=lhpdHpIJkQ7UDlv439C8s48fQHZXYQBT0PeG9FIjYaXb1mzJuLRgo0KWfn7EgsILKB
-         wi1tkQNKjFBqCTz3RdCozzk/WOTSGQ73jlsGDxxsj2WfURbEZopBsUzYsjiATqkKf1E2
-         RGjdWarh2sKcZ3iuQ1TDkq6NoL25YE/KeCo9ViQHxkAdPU33eGvuRuuE6A/gkMPHqv7S
-         aL8IdIpSG2ICyJCcpIRG2EBs/l6sU/LsaxYT8xjsrgdTgPxjx5bZmixDj6nYBHIsU9Lj
-         /W9gyB2pbunLqL0iv1Tt2Dguq+pwmFQJIJlAipILLJQAVHOm9qlR/3NBVzkUVghH6bqZ
-         Y+zA==
+        d=gmail.com; s=20260707; t=1795911060; x=1796515860; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+        b=E3RfQrDBQ1XYAB+SKRhKSU4j5V2EdLmi1Ppht4X1/1UJOT4hARCMd7zXJEThR3Z0rP
+         SR0DjYskOPiAUdcNIwXiZtgBwzduECITOw+HzhAJALvTUFx476Mfr/C/2oKDOrTCjIQk
+         I0c/P7stAV4As7KBzi1dNCCO3Lo9QT5gE0Q+K9WfCiUtMKIl/zFBAvtNbLAk8HRr3Ifg
+         eDUjxvOByahv3YcLm5dleRmurAP6rxFEYysLJUPaXdfxej5DkFnyQJJRsimYWYckjHQQ
+         TRqJmCtIn6Gyzp5PH7H1nx4MGrVQNOH7nSd4ENO/eowgrO8liByGS1PUqG5KQs6Q+si4
+         2FlQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795910988; x=1796515788;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
-        b=PfD92mLvfPQ7jq/UqsX5C5EY144d0E+18AdZDKrSliSADMZFddm3Rj96iYfLqGvwbl
-         RWIW+HYY+qeN1hRJwxF6scqdmPtbdKoQtHeECSZV+1naX5a3rSz0WtPNqKj7uhmjGWHn
-         sLYjcK8Fq/7U+nZyyxU10I0M8mGgXpaoCO8/aDg32Y0h2Jb3RdIPFxW5O6cD1GK00keH
-         O7rbFzr/JyLvthtXvwK26mKLKJhfvZCEm5aRm+j0iXjh1rDtxNbHcdBbbUtuffO7HcaP
-         UtFLJeInEXHYAZ1ZbA+WZfUgA8NXl8vJprxEaYqSBR5QHizML6+6m0JJPLcXcX6mTh/Z
-         KEmw==
-X-Forwarded-Encrypted: i=1; AL+hErFBSqWerfRrNygEwdxZ3uyvLsBzl9Eu9Cgw8aGMbbeQqLPli5LxIJ7wjNlrsvpTgkWnefTTJZ+waZs2L7E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Zw0EehcX8hjjXvMiwVe6Lgwf23HzC+Iu/N7FXNRKpU1kFQ7EA
-	MX8lhpsWOLpbUdinNwD4qoF0NF9uefA3cWpbOdfGadTAQffAAVyLLjY78d+FpQA0bZicAw==
-X-Gm-Gg: AZFdTZf3JZVojSP5Be8Jo8xDp4x85+fIyv7gOuEAwvZzo7NALFO5tm/t5hvFksfa0cq
-	XED/zrjx2RqLEkDmfjT/VcunxT/TO/fHbHJLCPafWa8/wBXHcRN/aSqWVXNMJFobUQvBomK0igg
-	UgZxq7KsAoGRu6p95XoV14xRT8HP2Wzx1fkwGXn6v4irahlOe+QKCKcNpJjB8xUrPciAxCf9lC7
-	+71To708ZGxz7snWgEMZNVQTvhvzV0LfI4EMNFSYHvsQ95K4n3O9bvtrwBTVFHcy/AcbF5E6SYH
-	UfW9M5BNkCFremxxMl7bDp3nhaaFqxMSlhCmvhBku6xrsh6zA9o6W0yhUWYNKn8DEiBBwN3c3Tu
-	tAbAKax78SYyzVhkXrG0big+JM84PoAYqE8DkD9rCAnkVGk8MqSsasJESPBAoWZd2pLCeB4ePF5
-	KM5kvVAzWeUckuHnCBU0gNKfVq/jbsYF5yk8P7/4zlUiQXZE6y7RIxtf5GEcYi06Uke5yRLkIhZ
-	eamwnYUKya91BtwSmk5yvyZsBi0tDzWdJ8jNluf88d2Q0jZNUpDVcD3UoVzXNJ55a7mmiHbIpGo
-	k+GZwz/17uEKIp0y80Dw3Dt4SiuQWDCollFgQqP6gYfMqKFQXln/1AwEKuIblBs2rH7XPfOEW2Y
-	=
-X-Received: by 2002:a5d:5c05:0:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4b7760c729emr33823961f8f.24.1795910988389;
-        Sat, 28 Nov 2026 16:09:48 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm40677127f8f.19.2026.11.28.16.09.45
+        d=1e100.net; s=20260707; t=1795911060; x=1796515860;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OE3A/vZJNV/YisOClcXHkNFadBi/E2qVOntokV9x424=;
+        b=D6fBPiyHJmNDOO93A/IkevU3TItrIeW7z4pID/r24YZ60F7PBeg3cx7uKeVcv25U+K
+         NXUGDajZxV8TnU1o/v3uoVE4Y3l4yjeXxLwsYKqcCHufrl8PAHZS8RzpK0BHEVBdyrRI
+         gwdqtricFZlcKFk5dTduoWhaKu5stDToOiQwQUdWMVjqaMOl+T0b+H088qTyJilJRTk6
+         52vDYenPiEpEi4Iqqj5Y2f9k1YOXmOveBO2CWBtcz0v9KfBSxJjjunl6mzdtbdd6EB97
+         Zx+URWqxrMluOe9Lml0s/fsT/WoizmghnAp7I+o21Gk2d2zzJPwR3JIkjRfAVHi7eMBa
+         9N6A==
+X-Forwarded-Encrypted: i=1; AL+hErHp9d79GoRmjdtcer31kqTkBbECiSVfXga6/YvaXHELs2gbenmulzuJeR8HhHMoBBuXNSqyAK5SJ80aGkw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9wH3rFbGpHY2BT8eCTclkKvDiaM+0qG0Cq7DlOGu+6AHdCANcW
+	2aEyYAMDOgQKkTiJRzxcARnvbd/m4BzgmkK5z6IUvAClAHzqSXGw3Sni
+X-Gm-Gg: AZFdTZfW7iqvp0fPoSjzOGzjzdTbEXhi99Sh/pAx1TjhhbrPP3cflIMzz+Idvd6RP+k
+	UamD++DQ11SrUD7InLvPnAjsok4A1QMgr1hOfp4SfN4uWoc2+BT9O8Wu/jCzmj2uigopLq/tTMj
+	SLtVzTFprmTR5J0Icw/p1vmQi30Uk3yC2Pne8rMyZThujLX/mXoOrOPhkKNkdYxRTvRS3BJJsfv
+	7VD3t/3LGksBol38igV54Qx0EK4JdrtRc+nenOhMTFpu5X1hgmmXl3WrHGBygY/s5gvrQf0LVPz
+	Yp5HMiPCNkes+qckINlL72HUK/yUA+X3uewZbPXygbaCXWQE7m6BibrhG+6WcUOjO+ZV5Xymd6c
+	y+z4VbZH25Ge+tZrEVdtAMuh8EZp8X7OPJ3O5lS14Ma0QuLX2Zq11akdO5Kb5bW1vZDpFD0hVvl
+	223JyT1L0556noL57bYjvJ8JJtu+eQanxjVS3qiV3VXVq6HZeGEK9MZM10DJkD+hBdxfCqkNZYG
+	fyClZlyKs63HTKkZ8vsgfaQFh6IPBpBV9fs2VqecQlWUyLkX4cGcKjbMysKEVSisxdq8PCDYNd9
+	nMshUlg0aRmCpwkisXiUfykYgSpVgxGnT2oSk19exUs4YO+mfZvK6lEvZD8cRzuf6hL1Hrbc7yL
+	EI7daAtHug3GLrGK6NH07/eFsNIuHZokGc08gQ+MYQ8+6MOs+YmQxyohx5viuSB0GpFwxlAR1Rd
+	/bdygd
+X-Received: by 2002:a05:600c:3511:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bb88828304mr610231205e9.34.1795911060047;
+        Sat, 28 Nov 2026 16:11:00 -0800 (PST)
+Received: from kali (adsl-94.46.190.7.tellas.gr. [46.190.7.94])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm874384555e9.12.2026.11.28.16.10.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:09:47 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/msm/gem: defer shared GPU VM teardown until last VMA user
-Date: Sun, 29 Nov 2026 03:09:44 +0300
-Message-ID: <20261129000944.986285-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Sat, 28 Nov 2026 16:10:59 -0800 (PST)
+From: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+To: linuxppc-dev@lists.ozlabs.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: robh@kernel.org,
+	krzk@kernel.org,
+	conor+dt@kernel.org,
+	mpe@ellerman.id.au,
+	npiggin@gmail.com,
+	chleroy@kernel.org,
+	ritesh.list@gmail.com,
+	sshegde@linux.ibm.com,
+	maddy@linux.ibm.com,
+	sashiko-bot@kernel.org,
+	Lefteris Koutrakis <lefteris.koutrakis@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v10 1/2] dt-bindings: vendor-prefixes: Add WatchGuard Technologies, Inc.
+Date: Sat, 28 Nov 2026 19:10:53 -0500
+Message-ID: <20261129001054.1546828-1-lefteris.koutrakis@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,119 +109,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the conversion to drm_gpuvm, msm_gem_close() tears down the
-object's VMAs in ctx->vm whenever a userspace GEM handle is closed.
+Add the vendor prefix for WatchGuard Technologies, Inc.
 
-On GPUs without per-process pagetables (a2xx..a5xx, or when private VM
-creation falls back to the global GPU VM), every context shares
-priv->gpu->vm. When a buffer is shared between processes (e.g. an
-application and a compositor via dma-buf), closing the handle in one
-process unmaps the buffer from the shared GPU VM while the other process
-is still using it, causing continuous GPU IOMMU faults and display
-corruption.
-
-Skip tearing down ctx->vm in msm_gem_close() when ctx->vm ==
-priv->gpu->vm, and instead tear down the global GPU VM mapping in
-msm_gem_vma_put() once vma_ref drops to zero (the same mechanism already
-used for the shared kms->vm). Otherwise the drm_gpuvm_bo keeps a
-reference on the GEM object and every GPU-mapped buffer leaks.
-
-Check has_vma() under the object's reservation lock first so GPUs with
-per-process pagetables (where user objects are not mapped in
-priv->gpu->vm) avoid waiting on fences or taking the global GPU VM lock.
-
-Tested on MSM8916 / Adreno 306 (Samsung Galaxy A3, SM-A300F): eliminates
-GPU IOMMU faults without leaking GEM objects.
-
-Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+Signed-off-by: Lefteris Koutrakis <lefteris.koutrakis@gmail.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/msm_gem.c | 45 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index 6ee0e7d14..88a46ec3c 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -56,6 +56,7 @@ static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
- static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- {
- 	struct msm_context *ctx = file->driver_priv;
-+	struct msm_drm_private *priv = obj->dev->dev_private;
- 	struct drm_exec exec;
- 
- 	update_ctx_mem(file, -obj->size);
-@@ -77,6 +78,17 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	if (msm_context_is_vmbind(ctx))
- 		return;
- 
-+	/*
-+	 * GPUs without per-process pagetables (a2xx..a5xx, or when private VM
-+	 * creation falls back to the global GPU VM) hand every context
-+	 * priv->gpu->vm.  Tearing down VMAs there on handle close unmaps
-+	 * buffers that other processes still use (e.g. a dma-buf shared with
-+	 * the compositor), which then fault on their stale iova.
-+	 * msm_gem_vma_put() above tears them down after the last user.
-+	 */
-+	if (priv->gpu && ctx->vm == priv->gpu->vm)
-+		return;
-+
- 	/*
- 	 * TODO we might need to kick this to a queue to avoid blocking
- 	 * in CLOSE ioctl
-@@ -89,8 +101,22 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	drm_exec_fini(&exec);     /* drop locks */
- }
- 
-+static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-+{
-+	struct drm_gpuvm_bo *vm_bo;
-+
-+	guard(gem_lock)(obj);
-+
-+	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
-+		if (vm_bo->vm == vm)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- /*
-- * Get/put for kms->vm VMA
-+ * Get/put for shared (kms->vm and global gpu->vm) VMAs
-  */
- 
- void msm_gem_vma_get(struct drm_gem_object *obj)
-@@ -105,6 +131,23 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, every context maps the object in
-+	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
-+	 * and the reference it holds on the object, once the last user is
-+	 * gone.  Check has_vma() first so GPUs with per-process pagetables
-+	 * don't wait on fences or lock the global GPU VM.
-+	 */
-+	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-+		struct drm_exec exec;
-+
-+		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
-+				      MAX_SCHEDULE_TIMEOUT);
-+		msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
-+		put_iova_spaces(obj, priv->gpu->vm, true, "vma_put");
-+		drm_exec_fini(&exec);     /* drop locks */
-+	}
-+
- 	if (!priv->kms)
- 		return;
- 
-
-base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..898bb9396454 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1891,6 +1891,8 @@ patternProperties:
+     description: Wanchanglong Electronics Technology（SHENZHEN）Co.，Ltd.
+   "^wand,.*":
+     description: Wandbord (Technexion)
++  "^watchguard,.*":
++    description: WatchGuard Technologies, Inc.
+   "^waveshare,.*":
+     description: Waveshare Electronics
+   "^wd,.*":
 -- 
-2.43.0
+2.53.0
 
