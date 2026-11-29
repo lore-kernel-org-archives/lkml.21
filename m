@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989331;
-	b=3ZZ7gVFH/4IDQDqbZQOjHkHW01mIqeAkaNYkNo8/hhYErVFTTKvghMuIvTFr9onyYM/z
-	 CrsM2mZr0TJZ3o94H/i752agXtJIdFniR2DI4IYD87ZggE3vLYln6suIYamzGmzXZyz/I
-	 YC44j5JM7aVggiSJWe0LvwbpnmWJfrfUT7pD1urfNfJie01uzGEzVXImlIQUgy9C/8LFC
-	 ObAxJq+B+yGbmgd3ZiE5by7dMPiHTrnps6QdSFxBTmkgKCxQ5RygE5MtP3F0cnCtrIiqu
-	 REWn4ABY/begbfbCUU3hizKH7LNncoumTRtg3gheKkU/kRjzKeu7Yw6XlgzOeUypwtg==
+	t=1795989354;
+	b=vH6Bkr9bPAV59K2dTP7ylQdp6dtSeuTXj25vAMFQQq6/MTvLUfE7Zm4/2uJAaFSFMXqh
+	 lytl7K9e1K/85DVr++lIU7Gf5ZwC2fhZ7+Ftr5MPJQw0fOb7vXpXEuHhNQqayMbgZC8tt
+	 OOR/curP76Jo6iINE3lR0lNjHCokHPrFxvHK4Wac8GQ9ZQRqbicvT3XUVPyKPg89gNxxs
+	 2JPBp6QjVZM1swA8QzpRrWJtGlDfzOQUGOEKA/4cf5TquPjdu0sU6kSVyncETHGbJlWN1
+	 k8YSihEyMjKQ+ujY52FgK0d/Rj9T8cHPeigog4+BYPJK/CC9oQqHtT/E9zgUPvCy8ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989354;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=xOsIdjUbmCASkQmVt/nUOEYMM0MXdEf2q4aJBjBQEz4=;
-	b=TttcXBDMeCw5KLOuz4giWBs8CvD4DB47tN0MBZYk2bl/A7v6ATd1Ah3C8h7fuo27Ugo/
-	 JMhQsCS7TobfU/QlW7xHISkwm36eNuv/S6NhWk71Q1K2ESkBKVxIylIDzMFOSJ5hOUK+7
-	 Az/zcBruX0KU95bWn4OubSYHveU+A97Cs4O7+XpHOccly1USWzvIxYWJhQgyEECJHaJYs
-	 EbdHuk1mpG3Vj2L7xz/dpw/MYdbkqpYaop0V+ZXma/0yjh82MJrbhV7I5YsATxtRTSFxG
-	 uf189QFNdst/iyTAvRBI/+cXiE3qbH0OosoKdi9wUrmlnRT6X/2WKegQRahYnDl3M7w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=0O4ChF+pVaXsPPtzv7gIhtOynFSCFstX76eVzakNTYM=;
+	b=Esdyzu862wmzaaW2gxhnQJPfQfND6U9cTQCnoMLIB87koJ43Dc0rjFEBeeq7vMZzz/vl
+	 ftHWk71luaap6af6jWAdCilG8uaz5bVBFK0Z/G16ViFZrlnYi1ddcorcZ7YdCwbPGjgIV
+	 OrXjcyKl7Qa825eWQQo3ss+jhGB9xx9xXpHkzjaxqkxKgx8Z2CjrvhJkhdY95EhjRuHFw
+	 vFLes/nvltN8P5EoJbMMqcFlqzo3rxschwdrhEty6cu2an3N+3Hsc985Q3sfiz9gAhkKU
+	 ws4vm3VbwEiX6pc/i5blgbO3nNp1FQ5XgUPJ3fM5YBbZHBG4q45SkdZ5TdYLIE2c4Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ4uyXWa;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+6oOtQI;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE50606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE50606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B561F606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:55:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B561F606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ4uyXWa
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so103184795e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:55:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h+6oOtQI
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b2382bf051so4986426b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:55:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795989329; x=1796594129; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xOsIdjUbmCASkQmVt/nUOEYMM0MXdEf2q4aJBjBQEz4=;
-        b=DQ4uyXWawfBVQsbs2p36uckKIT7gU2twSw8SYOpaETuQ1c4qEBdCKAimY/IsGIlo76
-         kzwPYhvXCVm6pOv+31PLmaxBN4/cYZMdBN/JYBMrYWQGQIVkFJdyWIXx1OKIVpHybmX/
-         7u/TvfXhi8zQEW/PkWMLE++0eUFCbdgo4lHQnxfP5V4eBH/50bjzWAhwzhRHpkNuNrT6
-         q0FSbbQbQd5yK4WUPVTbfV3xZDNLkRHYevM674jtZQUpjEVIXgKVwCLz4ekz1P5pieZB
-         Pi8sn7ybYfD1lObWyl0Rzj1ZJ+KNSiGOekVimQdT+rtqjUhceONM8IhXdQYLP9r4xf5b
-         tQug==
+        d=gmail.com; s=20260707; t=1795989353; x=1796594153; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0O4ChF+pVaXsPPtzv7gIhtOynFSCFstX76eVzakNTYM=;
+        b=h+6oOtQIXyapN3qD90lVMsodpBVInezBgYXnwvX6LMkGByQP0i+WC8gb3TRxCyV6C7
+         0x2g2ZqIfvep8KssXWpAiTL772hNX1RzlyP8nBpG8YeEJBBskROMSblt/l6l/PVeD90t
+         umfHHtuYOfW5KgwcRRMan6Wgm9FH8k0oqfwHysBcj5jJgXkP4BBbpU54p4XAPEXI9CDW
+         n4HjrdQMfTPkPfQ3tgDCWANoJc2Eha8SU3HgzhzkTB0no2/Yvr56Im0eg7kuXt0JNvDu
+         nC3DHveHKnP4U0PX8LYWk0OBYEVmL+Y6mqVkDTCwF1fEQ9nu7BTFB34nb3pTUymTieDY
+         0YhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989329; x=1796594129;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xOsIdjUbmCASkQmVt/nUOEYMM0MXdEf2q4aJBjBQEz4=;
-        b=ntwG0UUYuaEPXa4WRBDpSB+PJA3ju1KzI41grjuLNcpV7VQIQd78nLIrCudT8D0k0y
-         hYW+EadqTLIZx6hScfuGO8pgOv1nkNlPBeH17RJgy7UEJp7HYNuO2sQ8/EOIYGa3jmax
-         47oL860c82j7mYPCwLjBPpz9AC5HckGj2N7ga8YclYfKHAo1tJhqaDHSyjr9uxEAatSs
-         gDeIH3V31m3mObn68IfbDeThCB6xBgkDrgDUcuDg46sKdJFgJed58Yxd8pc5Tvk0qtaZ
-         6J+eO3GxAI5sJ0eenWJp13QRNN4d93T703mCGCQ1iFYukVRsjf8KofTCt4+vHokSnE1Y
-         crPg==
-X-Forwarded-Encrypted: i=1; AL+hErGnk19l28PI5es0q70IiIxOW+UvYrDarFygfKB/Vgq/ByP5PbycoM6wRFMxYV6gvLIvXvu0FnsgG+Zp99g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8THlVgV/ifB9/2yT5QLYPdRCXcODtt3luN8EvLx/UOPyJC6cyh
-	URgKmJ0p6rMV1I95STa/a+8jesCKFNtNPbjg/vElD+hJzfKf93BDn7b9
-X-Gm-Gg: AZFdTZcpjgz6ZRmM+2xk5wrQtkHdentBnhoYhzzs4NfNiGAxFikwi5+FK4mc+SEFSoX
-	sdVbsj8q53qbybKDyra2CGCmYbqErqPwP1sgjeTmyRaFFtWlHY1eIuIi0x3TCOvKWhi/jscgkBO
-	BPbjDLuv/RzNasNra+ilkvLxRYqK/CKxz/2Tn4zeTQSDMqB0I0oH2MPgK+gyoXzr74VHj7k5FNT
-	XXXtLp3pBLguusX+EdzITBl529mDPanfc6HgB1rT/BZ5wTjpwse2ogLIvpYQckQRzscfvEjgzCb
-	hx5nlzP8wLekJw7HTkqa2Tnl0dl+YblvKlLsnotymJPeN4sSG3i/QV/4CjA/LAqVIlQMU0yHpyu
-	rIKJlWPlfvrBQRJb1CT/KDbmRZKY/p8PtQTFSbwJhocDFcjZbJHc2/SmkEpBHmz7+lPJHC4VpNr
-	Rjnwab85hLHhmb+kKCciO4B5lw7kcU0E+K0TOX1SfLI+JwZ6cNieuHG0BTugYY/G1ydBmljyQoD
-	kjQ09Ci6r4vI834ltmE3uZDWbkCr3IZLK7ZnOIqh+q0Z+VrhqBhgeWLI5pwPtulIXcStYUSCXgY
-	LCMMrUQk5YC9pCNQeGuWSj3pHH0Zj0FHshWHJDRO7lMBEIrGmXfoQYb6WbJ1gWEUzQ==
-X-Received: by 2002:a05:600c:5246:b0:4bb:6de4:2f7c with SMTP id 5b1f17b1804b1-4bb8881c5bdmr646615225e9.20.1795989329268;
-        Sun, 29 Nov 2026 13:55:29 -0800 (PST)
-Received: from silicon.doe.home ([197.250.160.208])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm900047355e9.7.2026.11.29.13.55.25
+        d=1e100.net; s=20260707; t=1795989353; x=1796594153;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0O4ChF+pVaXsPPtzv7gIhtOynFSCFstX76eVzakNTYM=;
+        b=c8rKTVWQHK/uFGaghlcLas9tB1vW+aavGrLBe+amQhRDqAJTBKkm+It22vN5Knr/nX
+         v+jhVBnS8FBVZz0Gi+BUi5jVWkigoh93V30Jdsyajw9EUkDe+RgrPf40WxwayflDBXnX
+         cg2DnER2s+FbPOzq+pYQU8Lm7Bb/e1kM8/CwDOlB/jkjg8dZJ6eG3bEMWyOfh6pdJVgB
+         pltaG/agY03qnmqurecj1ZZenHMpFRa3/z/5hB13oTmcrcFyyo6dYrkyvSjBQ4TKnao8
+         ahUNONN8Ifnye5/Iyc4YG4T1Jk2DtTfE6RpTqIl8T9+xFrwXYDIOwjBY117zPKPqJW1R
+         7//g==
+X-Gm-Message-State: APuU4Z8R8Ej4KzUpDYtUyY1gUSfVj7zqmvigwpAVtvSLxbmA5V4LSECj
+	FTjZiDF8IgkWlV1lk8unL8pg/cd5YttKCtB7f00W1Lmhu7jO9a5LaVg5MAbgkQ==
+X-Gm-Gg: AZFdTZdbrvD0FB/6/BRHs4eIoSBkyXuQBEHKD7ujNjTtl6Lfew1KUv1VqoIvwQB4cgm
+	LyET2ByIYGFWS4X3msZtJ5zkcrJtH+5PrGv+/vMACmZDqWRATEvsBwnRc1w5+l6NmBn+y+6nVEc
+	pMifn/l8HHC6cTnythhQd5TDcU+gBqYl6CTkM3at1lEbZ+ph9j+f6AtmaOD5YVdMYFhRnQBvIah
+	ZgQEkJfrpNImZe9ARmBMd2gNH67q4UkYM7wsnnSRax4mS1c840/9dK/n+IOkjgfNguReYGMD0bT
+	TR4nn4VmWCXGXrpfRR/+vTAhzVKc9q7NKYltXR9tXgbfYL+XdHjYIgpv0UpkZeXC4kGLdMDjYIA
+	nQ4NAQKCio0xEDGjdGo38lUhHNRus3HgD7DnyhuBCUzfYqYXH/Wf1CjFS1aq9ZpVCxwfVWDY7Il
+	vDCEVhLs+ycMppMVt7mKk+3X2t9TpcpOPcU8fg9bH8N5kyMKLU4w1sV7JlX1V/JofJ6QaKKM0dr
+	l5OxF5J7qiVcz/J//6flUmtg4U5bnI+MccResMh4t7QymQV1xlWtbpGsRbEsjkIXfkcE9kJcfok
+	LBY2YoFHAlJOp5J7o0Cujrt9fesMGoTe94j6NWHzWEXh7ljk/HCqpWcor2sR5vteGK5U7D/YVt3
+	oyAFBCPiV9c76yD2BOD4S/G9kacAsZ6zt1g1l3HfqFImz/+j4hNjBA0PD2GrH+TYwkPwVkBdXBw
+	+trA==
+X-Received: by 2002:a05:6a00:4299:b0:8a0:7dc4:95c0 with SMTP id d2e1a72fcca58-8c87b8da5a6mr30058000b3a.15.1795989353000;
+        Sun, 29 Nov 2026 13:55:53 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cbe173453dsm13073852b3a.25.2026.11.29.13.55.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:55:28 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Russell King <linux@armlinux.org.uk>,
- Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Arnd Bergmann <arnd@arndb.de>, Rob Herring <robh@kernel.org>,
- Navid Ghahremani <ghahramani.navid@gmail.com>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Subject:
- Re: [PATCH v3] ARM: l2c: honour status = "disabled" on the L2 cache node
-Date: Mon, 30 Nov 2026 00:55:19 +0300
-Message-ID: <WL7WQU0STBiX270NzP56bw@gmail.com>
-In-Reply-To: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
-References: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
+        Sun, 29 Nov 2026 13:55:52 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	egc112@msn.com,
+	Rosen Penev <rosenp@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: [PATCH v2] nvmem: brcm_nvram: don't cut NVRAM data shorter than its header length
+Date: Sun, 29 Nov 2026 13:55:51 -0800
+Message-ID: <20261129215551.20747-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,64 +96,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPartew_0gPviTKiHBlMgvhePdA";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+Content-Transfer-Encoding: 8bit
 
---nextPartew_0gPviTKiHBlMgvhePdA
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-Date: Mon, 30 Nov 2026 00:55:19 +0300
-Message-ID: <WL7WQU0STBiX270NzP56bw@gmail.com>
-In-Reply-To: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
-References: <20261119100922.2722103-1-isasmendi.agus@gmail.com>
-MIME-Version: 1.0
+brcm_nvram_copy_data() sizes the data by stripping trailing bytes that
+equal the last byte of the region. NVRAM content itself ends with NUL
+bytes, so when the region is padded with 0x00 instead of erased 0xff,
+the loop also strips the end of the content. Since
+commit a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
+the header length is checked against that size, and such NVRAM is now
+rejected. On an ASUS RT-N16, whose CFE pads NVRAM with zeros:
 
-Am Donnerstag, 19. November 2026, 13:09:22 Ostafrikanische Zeit schrieb=20
-Agustin Santiago Isasmendi:
-> l2x0_of_init() looks the L2 cache node up by compatible and enables the
-> cache whatever its status property says, so a device tree cannot keep
-> the L2 cache off.
->=20
-> On the ZTE ZX279128S (dual Cortex-A9, L2C-310 r3p3) a PCIe read on one
-> CPU deadlocks against an L2C-310 line operation by physical address or a
-> Cache Sync on the other CPU, and the board hangs within seconds of WiFi
-> traffic.  Running with the L2 cache off avoids the deadlock, so a board
-> needs a way to say so.
+  brcm_nvram 1dff8000.nvram: NVRAM length (2600) exceeds data size (2596)
 
-To give this patch a nudge, and in case someone was waiting for me:
+Extend the data to the length in the header when that fits in the
+mapped region. The buffer still covers every byte the parser reads,
+so the out-of-bounds protection is kept.
 
-Acked-by: Stefan D=C3=B6singer <stefandoesinger@gmail.com> # as ZTE ZX main=
-tainer
+Fixes: a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ v2: remove Assisted-By tag
+ drivers/nvmem/brcm_nvram.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-I can't say too much as my ZTE ZX SoC has no PCI at all, but the explanatio=
-n=20
-of the hardware problem and choice of workaround makes sense to me.
-
---nextPartew_0gPviTKiHBlMgvhePdA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmsMn0cbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMywyAAoJED0TvMhUTxoiFzwP/3tTVCCGI1sDcHsA1Rhm
-F598IuxXPt2OEbyDGKrIAGcvVTdqctSRP3iMrw57B/H2pgu2P2ytnGsP29gTGRzK
-1+pIS8nJtVcbo/g2Wn6IFd4WqyMh956JYYZd4IebOU3OqkXIFqnmR56MKmN8H+/h
-AM/aI920XTyTFpwXhekHVrCWHzKmwISkkwpHuiZwFd8S7YYDd/MzFE7qmaDzS/W9
-YZNgJWqAkkwz6+W6UQPpuow8oe3VxtctHQwRElqHnD4bvZ6YiFke4ldtINAQ3ycd
-PH4V4c172nQp0nT/5bJP2vXO5tcjAe/fcVAJf2Nk+F49/syEOrfUsa8MW2Wd77ke
-nFrrLXqnR4x6OkIq3NAmLah9OBu8MTPSgPKVocV10NbGW/6z7i/xAoZ1hREcWOL+
-TqddK5rO2pxTOmcdZAjj58GpCmV5fRIEjdRkJVHNhbnEktnz1kBnbQil7NcCVE/W
-KDunJbT/qWUfmkE7NSgdXGwTHlcJR6bVUmRB4E0jlGGg17xS+F5bKSyUZFnAko6h
-AWKDbW6JO2Lni3Z5Fu1ZvOPfmubuw9t9NRobpAXjVWVG4lNeyGMziIyQrCbMQ6jW
-9yRitCImBO4PXZ8X4/oI3WOQM24N4x6elWA9vizaWtd/Pxh+b4Kfj+pGnodRNQhq
-rTmCVaYLqvVnwxHaiPlq5XE7
-=A7PD
------END PGP SIGNATURE-----
-
---nextPartew_0gPviTKiHBlMgvhePdA--
-
-
+diff --git a/drivers/nvmem/brcm_nvram.c b/drivers/nvmem/brcm_nvram.c
+index 1935fe64e7ae..e0ed18890f83 100644
+--- a/drivers/nvmem/brcm_nvram.c
++++ b/drivers/nvmem/brcm_nvram.c
+@@ -66,8 +66,10 @@ static int brcm_nvram_read(void *context, unsigned int offset, void *val,
+ 
+ static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device *pdev)
+ {
++	struct brcm_nvram_header header;
+ 	struct resource *res;
+ 	void __iomem *base;
++	size_t len;
+ 
+ 	base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 	if (IS_ERR(base))
+@@ -89,6 +91,16 @@ static int brcm_nvram_copy_data(struct brcm_nvram *priv, struct platform_device
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * NVRAM content ends with NUL bytes, so when the padding is 0x00 (as
++	 * written by CFE) the loop above also strips the end of the content.
++	 * Don't cut the data shorter than the length in its header.
++	 */
++	memcpy_fromio(&header, base, sizeof(header));
++	len = le32_to_cpu(header.len);
++	if (len > priv->data_len && len <= priv->nvmem_size)
++		priv->data_len = len;
++
+ 	priv->data = devm_kzalloc(priv->dev, priv->data_len, GFP_KERNEL);
+ 	if (!priv->data)
+ 		return -ENOMEM;
+-- 
+2.56.1
 
