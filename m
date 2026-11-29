@@ -1,82 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795974651;
-	b=X7P1LVChQOMMDCOYtw+fZSuIPTL8Z6Y33yszgviOHD9Zu6dVpjo8BZe0cYY4Hk0uFhVH
-	 PTeUX93rQB77xgIuV4Zs8aXtwzsJYf60tHSEuetqF/QCFlxfympBK7IzKGyW9ZXds1uGl
-	 YjHQg3IcrX3GBcMCLlQJgnx05Dz6v9bJssj53WTq+vv4Gnffartrhg0ji/8jWBkH04xo3
-	 VhV8vksmwrDkVjqJRE+xobB5AExHbmGkH3etuj2fLzqctB7dkOoXAmdJuEPPimI5kHyji
-	 SOJn/4AYy/+iZ8GrsUJQeQrBHPuHe0WRLqnqT9jmvrGnDrH2qa2TF4y/GV8Of1rU0BQ==
+	t=1795974655;
+	b=h529Q3sYPV/9XV2SzSPkNvHlLRSUCrwbe8++eF2zmWpCpYiUbt7deKQA6gBAJFwCaCVm
+	 olJ8ZH8/WouK3PuazWg+SajZr2luw1qnQY1QAn0l8uK0Uped9+tkAOLGYi5wEd86/fm8+
+	 BsFDIqVE12vEB0WDX/G27gaFleCEkqNZ060Kso6QRggj6aGOm7+TBBX+iEFc3JSVZjFqS
+	 /71Q/IiXS2n0xMzXqsn7X9HVfvqV6zT2qmqzBIPvNBU3lkoSB63yo78A3koPeLLzpoDbA
+	 0qszK3n0NVCavGHGgXf6p73+iSSrAJEQ4GwoRQQXmZa8vygtKM1i/tz1rK+dz3klApg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974655;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KpNz6n7cuQySkyOVTm3JjT6IziuXTngYertWKTKxDOE=;
-	b=FjoDdjq+bgjVpva2i1sHIXN2Ek3ZtQv3pheXjrcBjyvw7swNrj653KWHqMmZfCcvemDl
-	 9TgRzbHSC1Rg/5zdNPPUCdumuYph1xpfVXHO/Vlk+ukrcjgWXg5Gec/VhDsGv/Z1E8GPo
-	 tEL5zJNJ9F0ksiPjTvy7tfuw3evtd+XZ1biRER7S8t6C2hlZtVoKeFIy+nWPhg2JKk2gK
-	 zmLQr/+fZFxdVDahLmsZ+KSYwB6UtCzRyLBVXj4DOjBAiQwaNI6hIsPOuqJqM4oBefj2V
-	 MW1G1emR/XDD59QVfgMchVvdWn2AgYVnZ0H8V1LsJIEXWQ8MlfkJOcOp/rSuUyyfDLg==
+	bh=uQNE8VcyDkt3iYfAGJRPrnR210DwMt3dJTU8s2zBFdg=;
+	b=qMCwa/ead42WV9eIFCdVhwBXvYFnLOUW7wFE5d/HGeHMlODJGrUqeectoQBmLoDlDHEX
+	 W84fE/T/gxYZwkoonG92C/afobzxPtKf0nC/5lgKsrPZNWA+BfYJR4JgZMylh7MktrxRY
+	 ocyneyLlYKkrs4cRx8Wm7rmJT76alZxs7ROYyE6lK6p0LNwn6ur27Ljh3gfygJPzZpPPk
+	 84Od+kmSA7mTdy6oH1iOXsi/D2HobXpj2zCzStxtRXkrm70XZyZzHgSh9CE2JHLYJzDgz
+	 7enxo+LAenum4GzC+HQuBC1kXsweqHpGAD8JXfhiGjKQbyJCDxa70AaOOp8/U44e4OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iiitd.ac.in;
 	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=bNmfiowp;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BIEAnN6A;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62480606A33D
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:50:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62480606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C398606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:50:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C398606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=bNmfiowp
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38692f62b22so14158346eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:50:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BIEAnN6A
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386d1859e1cso3912319eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:50:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1795974650; x=1796579450; darn=vger.kernel.org;
+        d=iiitd.ac.in; s=google; t=1795974654; x=1796579454; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KpNz6n7cuQySkyOVTm3JjT6IziuXTngYertWKTKxDOE=;
-        b=bNmfiowpT6qlBL372Z2xkFE+vSkyA2PGSxxbNu3i3YZMRRU6ec+TYYAddeJYwppf37
-         NF2DGEvGQplQ2jI3lh7oMS0f0BrkOpA7ncH9kd/gYAmtlJKz1lEl1bA2QaUQKuGpt2RJ
-         Mo24xQ8UdxnGIMB7SARg9cenAam9HwH6ZjJo0=
+        bh=uQNE8VcyDkt3iYfAGJRPrnR210DwMt3dJTU8s2zBFdg=;
+        b=BIEAnN6Ax26mG6ZtAsZrT8vcnCU+6cxOLNlEbsO404KLzrxSClt6zMzlptLAfejJWW
+         5nEViME7WcjO6PmeQ/A/T1zaGQXg9QYZCEKb2oEFMnc5xLRWeHFqiNf4nthjLQ/xL29O
+         0r7SIon7sZfNWWVrh6PomMwEftGs4knIF4sOE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795974650; x=1796579450;
+        d=1e100.net; s=20260707; t=1795974654; x=1796579454;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KpNz6n7cuQySkyOVTm3JjT6IziuXTngYertWKTKxDOE=;
-        b=v4HXwY/2hjPPyrwGBciebnXi3IALB7Mtf/8g1Q8jRrGbs3KjM5lWvfYvx5436Mvtwe
-         h4GBtdYfhvM+Wy3uUUS/UVKLC8Zu3hcwX5s7UE6IGcI4JSEYTVRy0QVkbU/dUl+FusBu
-         tK9AzdwnxHkeVf5Ibv3Xxe2S6Px0ghVytm2UED4XXXRItZpmKVCkg6ddeTu76IbnOfyz
-         TqkPrBk9ulvF9aFxBTSCtNz+Z84p2CwzZ8p2RnWWsr2sY3Idy1sr77xpQ7v8fV2JbIP6
-         mt4Ci4rF7+wO/Kr2e3cI2uNJO9paLOnL25B4BUKTKVBd1aArKQr+ziteJ6bf+jWn4vNH
-         4Qzg==
-X-Forwarded-Encrypted: i=1; AL+hErGf1GsQ0p/0vUUEn7SUrYEK8zIwaL6IiU6rpwgZw9eMQ2OykYcUzvBUrmc2uqXlldfzCqyPIHp9ITGGakw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YjNJAZSCFKwpTVWcVmWJwql2HXXHL70S+I/uYiuERQXbPFzX1
-	lvrdYO3H/brJCRliPEGoU08bMVhTRnFrGnihU689D0wstDUjcxkl1ShocJRp3QemixE=
-X-Gm-Gg: AZFdTZfindk8jH/lIZV9stbA0jty4AcbkXoPUsdxqmbJipnjEmayv9NEzwTtsjD3VIl
-	QV+eekTFy9HfsnZDwLDuwZ4mGQzsIOqGMbHBx8FszHcTlzNM4rtpwt20yJJkv7xwpRvMyVU8sD5
-	O9qu2BLqdoEWIEIv6XRYzmrj+EwPXPdM/JFtdZyFU1q4YZ41CeYBRpryWt57tQK/lYKttBLoujE
-	KSwBRr4ahsqaiCfOgfGNIaCeLQ5bUCBNZa84guNDYw3siUcDtMzC2IW8p7nTe7VlNhqbgZvVp18
-	qgSEQ4JyCGrF1NTcck9TG8+AZd9MqnDBFeZwS06YctHvvyz5OBHq80iyBCey+muLu94mdbfSJy8
-	GDi+XmpKGHhGO1y6fjZbRN/Bj+IQ6g6ppbk/DrOqgZdGTIx9DYyBJ1M0fPnkOAPy/Kxy4X0E6Sl
-	OVKXPs9nH5Qj30pei4hWibLqN7BODOs73cu/1Q8Aq1KqLET4Ps4n6Mz3nqG+MktqriRpiBcL/4Q
-	ifV5x16ZGjt94qvzzwc4ZGkf81HNkAlfQhxmFbaS3mIdsuWFi5hD7QHp0O83NWZRy8ec7jCyuQu
-	mpj8fsGKNyyUOPuCQBjm98dTpMLqlJwLmJsM8iq2nOx0DOt7KN6jCrJKZui7oC1b3UCj8Stodkj
-	q5EwCO7kMr++fepRtXUvcRe+5pGl4Fhy/2pYxT7GyQGjgqXNaEVQcFyodtZjEEvLhK8n39/kp1Q
-	wAOnbKnaiWyg==
-X-Received: by 2002:a05:7300:c00f:10b0:384:bc32:fe6b with SMTP id 5a478bee46e88-3856e63b194mr35770211eec.13.1795974650517;
-        Sun, 29 Nov 2026 09:50:50 -0800 (PST)
+        bh=uQNE8VcyDkt3iYfAGJRPrnR210DwMt3dJTU8s2zBFdg=;
+        b=fgueiK8R9BsHv1DHcsR/pe86ufB+h3GPsih5D1sE2+lmKxTa5ryfSak/IvTDEfZY+d
+         jKXgtfkiAZeVgq9A/zope8ZnXlaHH84g/pWkAjpVV3Tv3AMQQ0Ymw+3AEzUJ7lDrP5bf
+         HcJt21Yvtvxv6QirdAIX+m89lt1WfaUehec01ye0dBsFf0Sihq3nFy6EpPS0H2HSmQB5
+         h4R/DcAdtzJcQ74NNtWumI0ruSK9GcArXPpr+Pz39miCsSpC4OmrjHYFrfCfh5BkwL5A
+         E1OmkXi8wzKQQTPFtHdrU3rqchC4KduiZ3Fc+HBg/msmnGyOcnC4wKRdHgBPfMIncITX
+         JVrA==
+X-Forwarded-Encrypted: i=1; AL+hErH/nl4EpLxZBscJGnaYYcfrlGI6NGAlTkranrOp20E+MGgasjWKjOPHtXSyru5Qat3/qxGTDVzhtp9mErU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YXNHWuMyfuyEevFb66ottrqwvDvZAzOd38YnyyWwsQSIf3gcL
+	9rLB7PpsBDLgl68T2+ikaEwu0el1XES2xClAj6dyt4UY0ZbJNvKj2FBsjCsnk6XR008=
+X-Gm-Gg: AZFdTZejn9GgpLrwhSzn4pGbzrfCReMPeq6vNWvin7i78N1yPbYwhP7fcwOzYkrsSVO
+	wJG5mE/TDEfqIdFM0zIftIzDqCn1UxxI0IDktRBigNWIFjthLAkZqlIycj0NSts9a2nDh0FbHMP
+	z3jw7/2tk/6a6iWkqZjqEmkSDVJFrzpIGjTpeKqU5zF5oopZtmLChUCbfXcqP2A4ogQWGin/kF4
+	DBsveXHhPT893zoWGp1dFz1cuGjzIrmub+gxlohcAIk6RLLxuQMMUqeA8vmJfpDsgJD9kHcJgp6
+	Jtz5UMiZ8IT+dnbtlF5+USE9FjO8he+gIHp0trq7H9VCzVn3Igl0dvnIkVxjT/02yNNsmW0HQQ9
+	7WYxuOpv8QPOROv3tLFKidnNZ/XM4ZLEwParYejmbQ219ljFUaadfGMNqD6XdSqV9XIDqoGH9Ny
+	M5rNSYS1wZWEI8mxckmEkdNjUKmjVBZqPwrj6XRJiaID5fn4a6XpeD58Dfx5jkZ75LRaFDK3ys9
+	KtoOFhZK0YCU7jDjigOhGNwdMjxn0Xo95b6mKKDjRNzR3NP+V6Jcj8Zeaa4yIdNX67UERIwZSEt
+	m2i+tvdDNXCpUAqL/9CDwJTfrLmVSA/mEpPhednDEJjWjmR5N4YJrMuRqZv+KUIrS5n4M01Z1He
+	WMcLJtruiWOhaUfdvauUMB1PG1FPoYzOhhs6Gu5rAl2gtMH9RN0nFdjRxpaxGUL5R
+X-Received: by 2002:a05:693c:20ce:20b0:381:761b:f335 with SMTP id 5a478bee46e88-3856f94eda0mr30798363eec.6.1795974654158;
+        Sun, 29 Nov 2026 09:50:54 -0800 (PST)
 Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm35681030eec.2.2026.11.29.09.50.47
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm35681030eec.2.2026.11.29.09.50.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:50:50 -0800 (PST)
+        Sun, 29 Nov 2026 09:50:53 -0800 (PST)
 From: Piyus Kedia <piyus@iiitd.ac.in>
 To: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
@@ -87,9 +86,9 @@ Cc: NeilBrown <neil@brown.name>,
 	Tom Talpey <tom@talpey.com>,
 	linux-kernel@vger.kernel.org,
 	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: [PATCH v2 1/3] SUNRPC: name a listener socket before publishing its transport
-Date: Sun, 29 Nov 2026 23:20:39 +0530
-Message-Id: <20261129175041.1907678-2-piyus@iiitd.ac.in>
+Subject: [PATCH v2 2/3] SUNRPC: read a new listener's port before publishing its transport
+Date: Sun, 29 Nov 2026 23:20:40 +0530
+Message-Id: <20261129175041.1907678-3-piyus@iiitd.ac.in>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261129175041.1907678-1-piyus@iiitd.ac.in>
 References: <20261129175041.1907678-1-piyus@iiitd.ac.in>
@@ -104,72 +103,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-svc_addsock() publishes the new transport and then reads it back:
+_svc_xprt_create() has the same ordering as svc_addsock() had:
 
-	svc_add_new_perm_xprt(serv, &svsk->sk_xprt);
-	return svc_one_sock_name(svsk, name_return, len);
+	svc_add_new_perm_xprt(serv, newxprt);
+	newport = svc_xprt_local_port(newxprt);
 
-svc_add_new_perm_xprt() puts the transport on sv_permsocks and clears
-XPT_BUSY, so an nfsd thread can pick it up immediately.  The socket need
-not be connected: an unbound AF_INET SOCK_STREAM descriptor passes every
-check here, and for such a socket svc_tcp_init() has already called
-svc_xprt_deferred_close(), because sk_state is neither TCP_SYN_RECV nor
-TCP_ESTABLISHED.  XPT_CLOSE is set before the transport is visible, so
-the dequeuing thread deletes it at once and drops the list reference -
-the only one a new transport holds.  The svc_sock is freed before
-svc_add_new_perm_xprt() has returned, and svc_one_sock_name() reads
-svsk->sk_sk out of it:
+Once XPT_BUSY is clear the creating thread has dropped its only
+reference, so newxprt may be gone before the port is read.
+ed2849d3ecfa ("sunrpc: prevent use-after-free on clearing XPT_BUSY")
+read the port first for exactly this reason; 39b553013719 moved the read
+back after publication when it factored this code out of
+svc_create_xprt().
 
-  BUG: KASAN: slab-use-after-free in svc_one_sock_name+0x23/0x150
-  Read of size 8 at addr ffff888026d502c0 by task repro/9512
-   svc_one_sock_name+0x23/0x150
-   svc_addsock+0x38d/0x3a0
-   write_ports+0x608/0x9e0
-   vfs_write+0x218/0x810
+I have no reproducer for this one - a freshly created listener does not
+get XPT_CLOSE set the way svc_addsock()'s unconnected socket does - but
+the rule holds either way, so swap the two statements back.
 
-  Freed by task 9512:
-   kfree+0x1c9/0x660
-   svc_xprt_put+0x398/0x540
-   svc_addsock+0x37b/0x3a0
-
-Same task and the same write(2): the free is at svc_addsock+0x37b and
-the read at +0x38d.  It is reached by writing a descriptor number to
-/proc/fs/nfsd/portlist.
-
-Format the name before publishing, while this thread still owns the
-transport.  Nothing between the two statements changes what
-svc_one_sock_name() prints, and the transport is still published when the
-name does not fit, as before.
-
-Over 500 attempts on v7.4-rc4-00571-g9437ee8b6cf6 with KASAN and
-kasan_multi_shot, 483 of them accepted, this fired 29 times.  With the
-patch, 490 accepted attempts produced no report.
-
-We found this with a syzkaller-based fuzzing harness driven by an AI tool.
-
-Fixes: b41b66d63c73 ("[PATCH] knfsd: allow sockets to be passed to nfsd via 'portlist'")
-Cc: stable@vger.kernel.org
+Fixes: 39b553013719 ("svcrpc: share some setup of listening sockets")
+Suggested-by: Chuck Lever <cel@kernel.org>
 Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
 Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 ---
- net/sunrpc/svcsock.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/sunrpc/svc_xprt.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-index 498c5096eef9..17116b188db1 100644
---- a/net/sunrpc/svcsock.c
-+++ b/net/sunrpc/svcsock.c
-@@ -1660,8 +1660,10 @@ int svc_addsock(struct svc_serv *serv, struct net *net, const int fd,
- 	if (salen >= 0)
- 		svc_xprt_set_local(&svsk->sk_xprt, sin, salen);
- 	svsk->sk_xprt.xpt_cred = get_cred(cred);
-+	/* svc_add_new_perm_xprt() drops this thread's only reference */
-+	err = svc_one_sock_name(svsk, name_return, len);
- 	svc_add_new_perm_xprt(serv, &svsk->sk_xprt);
--	return svc_one_sock_name(svsk, name_return, len);
-+	return err;
- out:
- 	sockfd_put(so);
- 	return err;
-
-base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+diff --git a/net/sunrpc/svc_xprt.c b/net/sunrpc/svc_xprt.c
+index 08cfe8a31189..74b50326d67c 100644
+--- a/net/sunrpc/svc_xprt.c
++++ b/net/sunrpc/svc_xprt.c
+@@ -290,8 +290,9 @@ static int _svc_xprt_create(struct svc_serv *serv, const char *xprt_name,
+ 			return PTR_ERR(newxprt);
+ 		}
+ 		newxprt->xpt_cred = get_cred(cred);
+-		svc_add_new_perm_xprt(serv, newxprt);
++		/* svc_add_new_perm_xprt() drops this thread's only reference */
+ 		newport = svc_xprt_local_port(newxprt);
++		svc_add_new_perm_xprt(serv, newxprt);
+ 		return newport;
+ 	}
+  err:
