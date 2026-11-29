@@ -1,116 +1,116 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973579;
-	b=KE2T2Er51V04tnCU6k6dcD24/4rrUpcr132vrawtS2REliIxkRM9OJWEFUGBxWoiMgZ7
-	 IXCBmgM7kL6uNDv2bmc6qPd6Jh9IYxoiAMwq/kgobPzpjv7mV8bBrWJTq3p1vF+R5ai0k
-	 L46f2kbTvSrZGWR2cr2Fb2Ppn9GxbNcDxkVdYrv4gDcT/nJz+T37d42RiRz8dfBhmj9yv
-	 mS4TEXFFzEDT7qctCowhPBhV2wFff/h/lPpIqCztqljDdaoKah1D2Iu+DDEops3jf7m/q
-	 +wqc7YG5Jiq++gKcgedZuO6WFpKn5tDSip/G3hlYO+Vc250hGoOUXNLyunZ0y59yIpw==
+	t=1795973582;
+	b=o+DT8KXkdhUx2K7C5KDX49EsPF47pVVbtWyc+NUZ696QpfLW0V1ugqPTCHGp0KgplJwo
+	 yfN6DNckq3RCacdhxnevW1g6UGbUh1fTv0/ha8ynULVrDmCQIEvuv4V/eUBiKZYaCy9a3
+	 bM4OdakGFWeaugwep8FE1Gs1WU7OIErP1Lzw4yE0sizMBNdP5tVvcg/JjJf2hdm3asw1z
+	 IHeb8mKim4v9HQnfxt5ObUMEsjkNcO35qG8UaQakW1yDR+ThtzTTaNUdlXpS/qx9pgR16
+	 G/VEKRvnswSwQjSQldDDz5SIUDcfcL/TdL8EZ2/bVZB4jDvpea5dA9TeresBE8R/XAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973582;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CUn62US8ErW0qc3MVze5YGN+6hM7OtkIFT9rJrSTP8g=;
-	b=T+en1pgBDfMclogjVbhN56IUqHNwZxoB5bDXfSkHUPkLdCLP1LfsIUCYXJnOjsGbe5ey
-	 vvvb0wc7IeJtTfsuAKVoL/ZaUTbnDSWm0AN7+7nhSH21O6f06hn3rCoj0B8PiBBis5kee
-	 Xf5RFJom7w3mXSEzNyNUcK74lrInGeN7fOjnCkWOYUv2rhC5zzVc3aPTtXfDsHGnd2H/c
-	 1jF/Lis+VVrLniyH4xhc1e/WKUp95Qhrm0Myk/T51AXUGoSARbaZfwGu2sdBf4c714une
-	 TeFQf+Hn5yT6yYeJdT7crqb3L5j+gxwqNbzDNaulOxs++W19hbaWqed+8EijtWHov3w==
+	bh=P86eJuMSPhGPrWoeVjBkplqTaHvHZCEl+aYjIBQUMnI=;
+	b=W30+1Z1zCKrK+OCONZSdJcDB1MsptfXnhv7IJXDO+UttFI0L8S5smb6QljkSQ5jv7elo
+	 e1t4MrMrwcaNWvY63kzSJSLUI9lOTGXYBaYtv5ckLmAlajcBtBQm8jD4wHMRU8+n8CpXf
+	 hJ/Z7J3ZDmXeyhu9JAQWteSJjdM8l3C8DHSClhcQt2pF1WvxKEJE28pKPLGXgIqcySEZw
+	 P+VRAwoLbuyTPDqlonsboxW7+EKX2KY25FUZVnXyN5z4KlD2nGmV2yAEqLFvnakrd1FKA
+	 HGoCVOBFc4uxkC6oCh8xL7M8GfMLK9pmSHxbjgb9tPf8a0kyKag7dl6TMERI7y7gB7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=jannau.net;
 	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=62AteX0J;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=OFp5SYQh;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=K5gFmC++;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=R90IxQMT;
 	arc=none smtp.remote-ip=202.12.124.145
 Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AADF606A335
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AADF606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01870606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01870606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=62AteX0J;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=OFp5SYQh
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=K5gFmC++;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=R90IxQMT
 Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 06A241D0032C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:32:58 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:32:58 -0500
+	by mailfout.stl.internal (Postfix) with ESMTP id 7650E1D0030F
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:33:01 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:33:01 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795973577;
-	 x=1796059977; bh=CUn62US8ErW0qc3MVze5YGN+6hM7OtkIFT9rJrSTP8g=; b=
-	62AteX0JMNjRCANVMX3DnT2D0DDhwUVpXunaplzZseKtJuA/1tJX+eqY8O7NzTus
-	bv7bPoxky+wIlOvb5ZOWvC9273JKqgDuapEcDKeX58nrQmnLcjBaHGdWbziEX4un
-	aIQ88RQ08dYw4z6EC/FmBOlBQcO2c/eJq79lqlAMOVAs0mrV/hjYbMATaW+Rqw17
-	jYz2Qfq9i7Zyg4IHuUAC4H3Vx+mt4t5Ix+A+SQgWtb0GRpNoclERzCXy+OQkQXbg
-	8DCtphTz690amaUrrelAUquKVTA5J81MTdn7LC7sWn715jojtWzAaCPYdiM6kBqA
-	5g++wLrNnwIBNSK1Wc0v0A==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1795973581;
+	 x=1796059981; bh=P86eJuMSPhGPrWoeVjBkplqTaHvHZCEl+aYjIBQUMnI=; b=
+	K5gFmC++z0vEy8cl6lImygrYx2bv24/9NFpIEUym6QE1arB6WbbY+QgrYiZqCdap
+	MvJPuQKyo+YxZ3B2+C2mF/K/szkDd2ZZ1se1oPscmlHI2Ae9N4206f3Se2LUltwk
+	x5oG1L7pCcSx2MSWwWOJ8/qR+2N0f9fo3+b8UBfs4/z/KYCfZIZgdWln8nhTgSd7
+	UtcyGa4CVxnbGwwwFBfTGaRbKHnGQVyNE869cGA+nsrDQDHcNQJEGdowT0VvIRdK
+	NvJ2PFR2Aki4clyMRTZKLr1kYX3XmpBVORI1vLUx1mr219QRbnRwh6OoUVjRMmZ3
+	FJABdgdhVlFl0wfMXHP9og==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795973577; x=
-	1796059977; bh=CUn62US8ErW0qc3MVze5YGN+6hM7OtkIFT9rJrSTP8g=; b=O
-	Fp5SYQhMgxR1cwNO3qrXGT87oeETqSCALTN181culOl9uprvmpvMTPjC7gG5S6Ei
-	qiBD2dRDX+nTkZD1duAjuMl4FbIt09JOYKjlm2V/mlCabLAcTf6OCy2UO74eBiwL
-	MBwwGWwlny/HLDp6+l9FZM8IUWdGHQ5GaIVKisCACR/7xALUcyFv65ubYJjfvdXq
-	5R2dFdsRGUTwsY3xkyTnUtlMmMAAMKDWmlHUHnhvPcwaIqfod5PhdzxXE3hytCy7
-	A4UjxKWOKh/1R8qm3rExb4BygiLVV2o6o0egZinBzI14wPOW3BHvJq7Z56wAB2sh
-	w9oMX3UTRn0JD9huRMuPQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795973581; x=
+	1796059981; bh=P86eJuMSPhGPrWoeVjBkplqTaHvHZCEl+aYjIBQUMnI=; b=R
+	90IxQMTt9AQ17lGdxPRo1jPGNTUACOFG3fOeHwiiWJ6i/pSZ2C5ZpnoXnm9Z4K+z
+	TAKSUZKhhxudIZLvRTEMa8003Vtd63rZNaqIUXM9d4HFWDFJR2a0B4ckSEhAX0kr
+	tkGtUYE0Oqr7104Jqfdv/K/g6wZTDQDDPh8gY6dhWee/v9HLtMzzqyQhRMrSngSU
+	JXFOplPKzKqaB781kQBgTNc9oCN365GvK39x7HT40a7yWbSHCLEkmQxggbdhDvsi
+	raNwOftJ44JvI11ARRr+K5VR6OM84M4ueDy/F3dOcY6ExqOovd0J/bognZTihswa
+	IyFFR2BVguAVKmuPZENuw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795973577; d=jannau.net;
+DKIM2-Signature: i=1; m=1; t=1795973581; d=jannau.net;
 	mf=PGpAamFubmF1Lm5ldD4=;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:FgXuXODzRwJFwYLJAJ6e4abJNKr5Uo6gnaIey7BV3CiuWM7
-	DWy9Da8RNDXj6ji/V/aDxor0y89xnyJE4by+fK0Uv+GHd6mlFLeCyRr2pTItZ8at
-	ePWxku2jLhYS+2EMXEqnQZUCj036LWcFjJ3DTwPOiBsV5IROSE1SxutFWQ3A+51D
-	q4zjqkXZHkn0vkJ+jl9XEc3YwbbNToPz4UeTVPcWAUR6Pof3ATXirtb7BUQkXcJJ
-	Qp1vrZEgXMmRDaRzcn1dmWi3JGaqj7NecHyntpi1SNIjEfq43vDhR3xyWfe82K1T
-	z7iJZ/rgjeDBVcDKLUV9x4KUoHZ52Pob5kiMdXA==;
+	s=fm2:rsa-sha256:HTHa0GEqTbLbVvkhaalegRwkccx8ysWwTleJdXhV1VJLTQ2
+	bCHFjlecvspvxHrMAiolzVoTsFm7aKc6GSoqdO7bGuzW+OK5Z3VlWFLoVTAIdxYS
+	y3mL20zdV6a0ALMlrSx/80GidBAvBY2da4IYjj7nrAUTQsKfZLx5BmBIXM02WFpF
+	vNelpbAJ51xQdS/dBDoCyr8WVO99H4BL/8n3Zens2LTRcA8/IID+4RjaCxcOlYk4
+	bzOG+1+nCgezn7s4pGRVr7EKlK0lxEB8PJA1oI6xvP3m7vrmzRc61VkCiqNcAaGC
+	ThdB6L/A5dwHNq4qzQ2OxK+AJretRhnMN1SRNuA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cj1YXoez5OTqwvd+shLzOGnt6vO3ymsBlY/drRqwMTA=:D/cslPXmHDYvMtGUwjiSM2i1GhrbQnRpDw63GJXWQ7I=;
-X-ME-Sender: <xms:yWEMa9wgZRn8kkcHBB6HFXkRElBjpzJKVltO6xLuZm3iNWLYAwenHA>
-    <xme:yWEMazQdZ5flFp0iRZgIAr7_UcSQRSd3yEk59DRMmXirsLX-HMFxdReOlSSc2twJd
-    1EDA9vIcEz4IYrCs_8tW9nIweSCSkFnf_tsUGSVY-VvsnCsnU1WIt4>
-X-ME-Received: <xmr:yWEMayKQ1LI4giDYnFj6BNmmCuI3c7OiCCaSm5Gl7zXVfT_gE70CmSV9wFUfu6kivCAqNMLw5OIZW3gNIqb7ppSf3IJa4Y7QXRz62Q>
-X-ME-Proxy-Cause: dmFkZTFhmGFFoyHBT8LjQgLAXq4d5xR5ZDTqreuIvSKkToGKf8+LjbrPqXJ5Qyuj+fsi4R
-    rF+RlArSPZ2pr9XUUkQ0+4or9ErWq0HkqWPg1KQ9IbG78C1npUFS0A6r5wCsIzpWwxKmzL
-    Iinf3WeS93lmOAgf5T9fWRWM4h33hjhb4cw62GVToI+OEgQR2n1UNsku1y6Nc2lJZ0YolT
-    /cLLlIXKvDmEcmzaiu9ZIrhE9i4ZZi3teIZt4CLrB3scPHwjs5MH7855HcYrxRvRTZ0UGh
-    tv9Zlql4G4uLiJYg4Nla3Qjm9qTCHh/XwD6PWRAQ+lU9HAVxKxzF07H3HbX71i75jPRQJZ
-    2wrxJbiTq3Fotwb5mYF8zA7vCASCk+9Bx+hCIUXJi5yynF/Z+ooktPN7MZdbc7asQ7GPOr
-    wSRdvBMzqQDKI0P13jmAo/dZtWJjunzeIFq3udB01hc6g7STXug9anF3FRr0DD0WqLXAZT
-    Mx72oZi8+hewQQN0Xo4+qdE5bkNCFnyYc5GeJ5TjB0cqb2YFqgJfR+FXh4ahvaT37j2W+k
-    hBdv+SFlt/Mna/Be2XzE9+hAoYok+uY+X2gpN/8jKkcn9XummOjT5nAHlzy8fiXs7DKmPn
-    irktVrIzXTXnjnNqNYlp+YVUDAoF/8ioOxZcaAyhb/dKrNVDik3T2uuf/Zcw
-X-ME-Proxy: <xmx:yWEMayX7yTuix7l6sdPwweK7bpB_MSAHIjnL7B4rDv6Ya2AVe0MznA>
-    <xmx:yWEMa-TuORKg8JfMS9OyaHDvlKZylyQiChTfnamfOsumooVAR5zFtQ>
-    <xmx:yWEMayAV9CPSG1L---WIWLCEBBk9jzGGzHKrIL8kP2qeHzIoFLMwgg>
-    <xmx:yWEMa1ICtsrtMl1lw8K4z5ytJKnXk7ibBr6_ST9wSCZLrLD-S6hF5g>
-    <xmx:yWEMa7swea4UcW1ZProM5AFCPzXeUjTcHn24niDtb-8Zvhnt6ryKllqB>
+Message-Instance: m=1; h=sha256:KqZ77l9DKNaFrMDMeY+K6wChHyxHIp++JnRNvdmV+MI=:uijJRyXN4Yxi0PE1cUuJcA6jfx0b2qb9NPekBjyJYkQ=;
+X-ME-Sender: <xms:zWEMa-qH2ZsUlWD6iXHYLdVlZ2_BW62I3hTb1s03S6p3Z5MNgAreyg>
+    <xme:zWEMayqSddwyWL9n0i7_eQO15gcyh_VsHkdZhVQj1WZaLufPYGibAw97KqMNylCZf
+    5Nf-jV0FP1-r4CufXI_exf4zv1-Vwd7vnVZxtmiy-IAMlxbBUqeyCQ>
+X-ME-Received: <xmr:zWEMa-Bg2T0nbm6UW8oH0SkIvoeA4xZc1w2HzwjHm7nGLdIh0K56xRhkfxixLkFGqs1f4pAopE8K4tXWnYgHOjl_q8rto60V3yYf1g>
+X-ME-Proxy-Cause: dmFkZTFQbORf59bO7VqlMjTjx9zIGzr9HPoBlRQTwUBLctL2ouEzB9iQBc2ahpqgI0Yskz
+    vtypaogV66ZexqZbpRYA1zCVcMjYBrkAYTMeSAzV3AYtVZLqUC9eXMyHpDVADU8dw0xHVx
+    Cnc9u1GHXCe4uc3cKLEqTKjJ39UUIl6X1+eyoMNJ9fTOcoHYGX87sPi+oetcGCHQ6C4Kis
+    onCn/+P1IkL8WwEnADcIpe9CPxpHprilLjRokX6JjYAbkay2E1dVrUcZif6e7s8x967Fy3
+    bdMkwJKFTbIX52DBaOwYc0ur0S72SZergwvhQiBYaO7tyQXhwIGBS/OJCGStkIHB2IIoHZ
+    oxZtUi5BO42LcH5d0H4ApeVFq1hstF9MhqJlIourJdblugh0PaEtWoJBXtzpbCNSc7QF5L
+    gJ2kVLk3xAeiylfCANfWuA7kdyV3d1jQoCaZe0xqEXzScI5L8mDRIGgGR++4bLclDKrCsy
+    AX0NC8NBwZ4c2EQIiiO12dVmJOkVPnJKT4pP3hYAPGq8cn7VZj6/OO0aRZPYUMFtL2FVMD
+    zzhukTM3c2Gyh/+aK0cVU+vX6P9zExJSrWqo6O3b3mFtq0rN5+bh8mf1wSxstNmUf6KB2W
+    ZmIi7YUHpL4P37B1ZSPwZer69/JTUVUIm7yKm/HakApplmuQgQ90q2AyO63Q
+X-ME-Proxy: <xmx:zWEMawuQifNmo3gDbhGCKwQl6KQQYDcpreOe1LY-PyexpQxBAfhptA>
+    <xmx:zWEMa9L4miZWli2YK04ytzcsPk76RDa9A5B2oSmL82iPWJHVEEnS4Q>
+    <xmx:zWEMa3YjmYtZ3vfApNBw5JUS9BM0jGnEnJm1hZbyos1G4BHLJgfMeA>
+    <xmx:zWEMa_BgJgJTB_uFMY1kqE_rsT7RSgwtU8le7cL8t1NtmobZ0GRdkQ>
+    <xmx:zWEMayn_rB_HQgc8s_OcPpRhwh3aRGGHWh_HX1I0BoJKo-3UPA4I8xAm>
 Feedback-ID: i47b949f6:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 12:32:57 -0500 (EST)
+ 29 Nov 2026 12:33:00 -0500 (EST)
 From: Janne Grunau <j@jannau.net>
-Date: Sun, 29 Nov 2026 18:32:47 +0100
-Subject: [PATCH v4 1/3] net: atlantic: AQC113: Clamp L2 filter count to [1,
- 38]
+Date: Sun, 29 Nov 2026 18:32:48 +0100
+Subject: [PATCH v4 2/3] net: atlantic: AQC113: Limit multicast filters to
+ available slots
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,7 +122,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-1-a3dcbe04967d@jannau.net>
+Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-2-a3dcbe04967d@jannau.net>
 References: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
 In-Reply-To: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
 To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
@@ -132,51 +132,172 @@ To: Sukhdeep Singh <sukhdeeps@marvell.com>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Janne Grunau <j@jannau.net>, stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1686; i=j@jannau.net;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6889; i=j@jannau.net;
  s=yk2025; h=from:subject:message-id;
- bh=D/cslPXmHDYvMtGUwjiSM2i1GhrbQnRpDw63GJXWQ7I=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMMCSx8uSnmyJ2Tl4/vSqYab8q6bKrnUfXp0+HOg/
- 7xjZxfId5SyMIhxMciKKbIkab/sYFhdoxhT+yAMZg4rE8gQBi5OAZjIqWUM/2tdJGsOicTu9lzi
- ELHv8f/r21S+lHAXrtxxZn5yZe+muAMM/2ud69fP3HEuQ0JJQy1tn8Cv/6vUSkUrVScXC1s2Xtr
- 7lh8A
+ bh=uijJRyXN4Yxi0PE1cUuJcA6jfx0b2qb9NPekBjyJYkQ=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMOFH4T8g++IuGpf/p93502+1r5gFc3P5413V24oi
+ xd/EXO7o5SFQYyLQVZMkSVJ+2UHw+oaxZjaB2Ewc1iZQIYwcHEKwEQWZzL80z80c2vKNp+O4rVB
+ bw4VCtxq+fno1Okrma83C59fwDx3ojIjw7GuKXHVa97cOLVm8SOfuYdsrE9vYc+//3THuq4VK0/
+ ZbeQHAA==
 X-Developer-Key: i=j@jannau.net; a=openpgp;
  fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-Clamp l2_filter_count to 1 to `HW_ATL2_MAC_MAX - l2_filters_base_index`.
-One slot is required for the MAC address. The validation of the firmware
-supplied l2_filters_base_index ensures that at least 1 slot is
-avialable.
-The upper bound ensures that only valid L2 filter slots are programmed.
+Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
+L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
+filter slots based on the firmware-assigned L2 filter base index.
+On Apple silicon systems with AQC113 the firmware returns
+`l2_filters_base_index = 9` and `l2_filter_count = 29` which is
+less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
+Add a new `struct aq_hw_ops` function pointer
+hw_get_multicast_address_max to query the number of available L2 filter
+slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
+and hw_atl2 may return a smaller value based on l2_filter_count..
+aq_nic_set_multicast_list() uses the number of available L2 filter slots
+to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
+on the number of unicast and multicast addresses.
 
 Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
 Cc: stable@vger.kernel.org
 Signed-off-by: Janne Grunau <j@jannau.net>
 ---
- drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
+ drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
+ drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
+ drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
+ 5 files changed, 32 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
-index dc9b2ef4640b..38e9dd0477ed 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
-@@ -4,6 +4,7 @@
-  */
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+index 338c956ad1f7..98b37d025e67 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+@@ -374,6 +374,8 @@ struct aq_hw_ops {
  
- #include <linux/iopoll.h>
-+#include <linux/minmax.h>
+ 	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
+ 				     u8 reg_start_addr, int len, u8 *data);
++
++	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
+ };
  
- #include "aq_hw.h"
- #include "aq_hw_utils.h"
-@@ -628,7 +629,8 @@ int hw_atl2_utils_get_filter_caps(struct aq_hw_s *self)
- 	priv->l2_filters_base_index = filter_caps.l2_filters_base_index;
- 	if (priv->l2_filters_base_index >= HW_ATL2_MAC_MAX)
- 		priv->l2_filters_base_index = HW_ATL2_MAC_UC;
--	priv->l2_filter_count = filter_caps.l2_filter_count;
-+	priv->l2_filter_count = clamp(filter_caps.l2_filter_count, 1U,
-+				      HW_ATL2_MAC_MAX - priv->l2_filters_base_index);
- 	priv->etype_filter_base_index = filter_caps.ethertype_filter_base_index;
- 	priv->etype_filter_count = filter_caps.ethertype_filter_count;
- 	priv->etype_filter_tag_top =
+ struct aq_fw_ops {
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+index 42e0fe9248f2..8ef54be36037 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+@@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ 	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
+ 	unsigned int packet_filter = ndev->flags;
+ 	struct netdev_hw_addr *ha = NULL;
++	unsigned int mc_address_max;
+ 	unsigned int i = 0U;
+ 	int err = 0;
+ 
++	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
++
+ 	self->mc_list.count = 0;
+-	if (netdev_uc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
++	if (netdev_uc_count(ndev) > mc_address_max) {
+ 		packet_filter |= IFF_PROMISC;
+ 	} else {
+ 		netdev_for_each_uc_addr(ha, ndev) {
+@@ -990,7 +993,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ 
+ 	cfg->is_mc_list_enabled = !!(packet_filter & IFF_MULTICAST);
+ 	if (cfg->is_mc_list_enabled) {
+-		if (i + netdev_mc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
++		if (i + netdev_mc_count(ndev) > mc_address_max) {
+ 			packet_filter |= IFF_ALLMULTI;
+ 		} else {
+ 			netdev_for_each_mc_addr(ha, ndev) {
+@@ -1000,7 +1003,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+ 		}
+ 	}
+ 
+-	if (i > 0 && i <= AQ_HW_MULTICAST_ADDRESS_MAX) {
++	if (i > 0 && i <= mc_address_max) {
+ 		self->mc_list.count = i;
+ 		err = hw_ops->hw_multicast_list_set(self->aq_hw,
+ 						    self->mc_list.ar,
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+index 8de2cdd09213..6bc187153a9c 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+@@ -944,6 +944,11 @@ static int hw_atl_a0_hw_fl3l4_set(struct aq_hw_s *self,
+ 	return aq_hw_err_from_flags(self);
+ }
+ 
++static unsigned int hw_atl_a0_get_multicast_address_max(struct aq_hw_s *self)
++{
++	return AQ_HW_MULTICAST_ADDRESS_MAX;
++}
++
+ const struct aq_hw_ops hw_atl_ops_a0 = {
+ 	.hw_soft_reset        = hw_atl_utils_soft_reset,
+ 	.hw_prepare           = hw_atl_utils_initfw,
+@@ -978,4 +983,6 @@ const struct aq_hw_ops hw_atl_ops_a0 = {
+ 	.hw_get_regs                 = hw_atl_utils_hw_get_regs,
+ 	.hw_get_hw_stats             = hw_atl_utils_get_hw_stats,
+ 	.hw_get_fw_version           = hw_atl_utils_get_fw_version,
++
++	.hw_get_multicast_address_max = hw_atl_a0_get_multicast_address_max,
+ };
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+index 6c25ad264b19..639ec472aa0d 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+@@ -1777,6 +1777,11 @@ static int hw_atl_b0_read_module_eeprom(struct aq_hw_s *self, u8 dev_addr,
+ 	return err;
+ }
+ 
++static unsigned int hw_atl_b0_get_multicast_address_max(struct aq_hw_s *self)
++{
++	return AQ_HW_MULTICAST_ADDRESS_MAX;
++}
++
+ const struct aq_hw_ops hw_atl_ops_b0 = {
+ 	.hw_soft_reset        = hw_atl_utils_soft_reset,
+ 	.hw_prepare           = hw_atl_utils_initfw,
+@@ -1836,4 +1841,6 @@ const struct aq_hw_ops hw_atl_ops_b0 = {
+ 
+ 	.hw_get_mac_temp         = hw_atl_b0_get_mac_temp,
+ 	.hw_read_module_eeprom   = hw_atl_b0_read_module_eeprom,
++
++	.hw_get_multicast_address_max = hw_atl_b0_get_multicast_address_max,
+ };
+diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+index 25dd7150aaaf..b6d16ea1e670 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
++++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+@@ -777,7 +777,7 @@ static int hw_atl2_hw_multicast_list_set(struct aq_hw_s *self,
+ 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
+ 	int err = 0;
+ 
+-	if (count > (HW_ATL2_MAC_MAX - HW_ATL2_MAC_MIN)) {
++	if (count > (priv->l2_filter_count - 1)) {
+ 		err = -EBADRQC;
+ 		goto err_exit;
+ 	}
+@@ -1602,6 +1602,13 @@ static int hw_atl2_hw_vlan_ctrl(struct aq_hw_s *self, bool enable)
+ 	return aq_hw_err_from_flags(self);
+ }
+ 
++static unsigned int hw_atl2_get_multicast_address_max(struct aq_hw_s *self)
++{
++	struct hw_atl2_priv *priv = self->priv;
++
++	return min(priv->l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX);
++}
++
+ const struct aq_hw_ops hw_atl2_ops = {
+ 	.hw_soft_reset        = hw_atl2_utils_soft_reset,
+ 	.hw_prepare           = hw_atl2_utils_initfw,
+@@ -1661,4 +1668,6 @@ const struct aq_hw_ops hw_atl2_ops = {
+ 	.hw_get_clk_sel          = hw_atl2_hw_get_clk_sel,
+ 	.extract_hwts            = NULL,
+ 	.hw_extts_gpio_enable    = NULL,
++
++	.hw_get_multicast_address_max  = hw_atl2_get_multicast_address_max,
+ };
 
 -- 
 2.56.1
