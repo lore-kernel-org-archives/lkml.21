@@ -1,69 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950956;
-	b=oaTFkjBna1w5b29XttAh5r03Y+60YhJNtwuwlnqwacjwbKltYevRVIfJwPoHPlTeqLkp
-	 1e0CUx9HJ5fSgktGR7okVnB5n7XIySF1MfqIMathLS9pF9y3WMQKa4k+sm2OYAIaSrbJf
-	 nemkrOvnPqQjbl1WgRlaMip599s+WQEFKDAGkrbSyHRkfba83sV0UxQ+rRTeQF/pb9vRV
-	 ZodDg3HyB8pngGxQnlyHfkyhfoZNQBnwUlPmIzdeQazI0gT8KWBK8qwWdnpw3fHVrfFZc
-	 jH7BXdJroeco1Aqm5mdMuE2gUwM4kGMmIt8zwMGKLcNwMOwpQeNHnFA7DFaXWxXGobw==
+	t=1795951016;
+	b=zys7gp4a2H41WN0ynwv48CtbcMgKV0kr5dLU4Z5eUsFKXWPKJxaea7YMz2TnYBtlJ2Wd
+	 kpJ0udy04LB+fvcLmaPPDJFhad1PuEybJjwNgEpKpPOAxQ7cf53DNGg313ZvTRMRjRCI2
+	 TH/X31uGxQwC+eFxYDX4KoyemyxR4vEj2gtKGE2d5qPYrYysaEZ7v7vxRygBoVYXi1aPj
+	 dlFNmMWxXXal19v2IAHSWMG5SCAxGRttSD2XTQKcJ8OEdyaWcD4M7Vwz/JM8IVVSA3AOE
+	 antzBxyMONKtck2cqrmra9wVDOD7nkcN8OghGSyLsYYrV9+B1E1e8Of8suqhUhoAb5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950956;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=bc0gQ/CJ4EwMgFg+fzuNx4MWFBEUnFT3YKfo8R31DjA=;
-	b=Y0iLPhFX3yBkPeqEc/hD8ClK9oMwjggRikQJbtn69bFPSru1WnabGkBGO5qze4RYmDoA
-	 kG5KO5UHRTCatJiNlZgKxlS01RGq6AZIXtAFNpo30JHvM4sJifBNLuokP2OOo+/H1letl
-	 T2lENPhqWGrX23P4oqG8HJRVQ3eYXqpVTmYIUyabqJNykyx3KcXKTv2pScFPE62uzezNg
-	 bfE1gI0SX7GH+2qe5Wilydt5VFurwBetQLKhFFQbiYQGBH7gdsrzTJawqpE0PM44e1eOp
-	 BE9VARX/CIRMGERZYuWyTMxUcFC4q1Q9wBs0Muir0IUcuRDrLm76BolXtaJmh3KGNJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951016;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=rt28tDOGdfhgvRT8u87hiGV6rWh26t7na0x94a3usYo=;
+	b=oYv90zSsjaCfCJ3q7DItWUqDasiwmTjEt83WXtmDUJmt9vsUve9EbNzmlvWbBlaKd9XR
+	 VwDqpveyEumOtS38cDfl7wEjqAhlLxQYASo3lAisydj0BlWCB0KQr9j8Uo7CLhW4Sorob
+	 1DjbWOE2L//isIvhDt8I9gMsTn+G7SHRXfji0ig3eiQpU9JZ4skfKXdQ7SamRNtHGB3tt
+	 JfgKraCI9Gep57o+Mu0o8CO+gLdAcUg+kM0hugYBXDNIWtmehU/26B2HZ+Pvi5ZYHbiM0
+	 uRrBCIzvGgQbfyq6BzXdZ1h/2rbul9/VoFRmylM+nATx/kFbqyLpqy4UCXYbA8wJ7jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=M6BVKoYW;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="OWj/6whP";
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11EE606A31C;
-	Sun, 29 Nov 2026 11:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11EE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A7D606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4A7D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=M6BVKoYW
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jcl2C6lW6z8XrrJ;
-	Sun, 29 Nov 2026 19:15:47 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1795950947;
-	bh=bc0gQ/CJ4EwMgFg+fzuNx4MWFBEUnFT3YKfo8R31DjA=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=M6BVKoYW1zZ73kr/0Px1vTR1fMJ0EW7t1vCifVKd0Bd77pXTFqSK5O4cfT6QxlcrQ
-	 zeTIlqm4tq7mKyO0Dfzw1vV0svns0p2t6TlxY15aSZRO278Do2j3Nc+s/LC51XuKfa
-	 CEZmwMy/euBy46b2oK0jgc0TYkJGhX8QRk3l4621IufbFT0/BupL6gZ/mJb8Bx+Wfz
-	 UB/ZquUbt3fRw232uI5VnOLhrjkqWABtMtaM3ITox4kooRnygFkc6OSaO5N50NVE7G
-	 ryKvp7tdlbb7SP3dzDAROGO1vL1Qo0muSHHGcefcgyrdbk6kGh0NxHh+/zMw9k6l4b
-	 hBoIMXG8QDJGg==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl1.zte.com.cn with SMTP id 6ATBFgoL090997;
-	Sun, 29 Nov 2026 19:15:42 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Sun, 29 Nov 2026 19:15:43 +0800 (CST)
-X-Zmail-TransId: 2afb6b0c095f287-eddca
-X-Mailer: Zmail v1.0
-Message-ID: <20261129191543050yV5IoG-U8XHFg9TxelCzY@zte.com.cn>
-In-Reply-To: <CAPx+jO8n=0mY7ASqA1Be-sVgsCw8ZaTf2F-Jne9hMHwmJCrvsA@mail.gmail.com>
-References: 20261103185344752TLpWp9rb9fhJW6zaJT5TX@zte.com.cn,CAPx+jO8n=0mY7ASqA1Be-sVgsCw8ZaTf2F-Jne9hMHwmJCrvsA@mail.gmail.com
-Date: Sun, 29 Nov 2026 19:15:43 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OWj/6whP
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a35e1d2dddso77503505e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795951014; x=1796555814; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rt28tDOGdfhgvRT8u87hiGV6rWh26t7na0x94a3usYo=;
+        b=OWj/6whPz23idrg48KLqCv4yXjSaQ+EJMHKQLpBjAfOhJiNjgggdDlCgGcVj3O4yyh
+         kI3gtPbK//+H9FgyZEzj4OSB67no1Hu2YSEg4pzKcy4PnxWJVrJr79OxS44epW4+sZ5g
+         cZ2ZiydhHzr4rlSbtf+Gx0GRUKY9+MkTgxVxH7xkaZcRApBMlE70g3wxi8weFKz9ypKJ
+         xtKSAqRnIZC994BmkJ3VB8JnyZ/56LP7P6hl49gFYlkX0WQ2irZaD2hvDF4Bk4ecjrvN
+         X3lbcN3P8P9gwUhdz6oK86oYdT4vySj3FL1duyMYdw+LLOBka5ddSKdU6OJvm8R4MlI+
+         j4HQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795951014; x=1796555814;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rt28tDOGdfhgvRT8u87hiGV6rWh26t7na0x94a3usYo=;
+        b=SON+dD+FG2lwifAGv05OV15Qk0P0Hsm44PZUln1PfKbH/pnjEO9gjg7b380OO16pae
+         oT/NcWDxU/gyapBtfkKFKzfHXvugYpF4InKlZZgX26Gq+ol3McjTGPSx3loouhIUAPb6
+         MP0xz/xARf6t3Dp8WrQTxeMOvm0Z5cygAnRqq5ROLhsv2n8LE7plGSlFac8Y9Ps5UKTW
+         FIo3qQhUVos4/GV2hRZpcleBzR6l0FsUDA70XIyrAfgA90SEpgocjSVzb+UNB0NTL+2k
+         UJGMXpz+UIL4QKSGqMKUwgFY2jh2AK9U6Td5om+UoB05g4ifUOa+JC+rHR83pJHyJmei
+         dXSQ==
+X-Forwarded-Encrypted: i=1; AL+hErHeg5MVrBgbYfJo9zbSFwlL6i13HgqmdrG0yPzWPInBR7YLcINvRJEQG3EZNO1h2Xb9JDyFUZr7jBrR4sc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1EZ4HEFu7/2+JpQHYH2+VPFCeYCCuK70RzWZtndjTYjBvjj6N
+	DG6UEk039zmAzGM8xrJBeOj8kmeQyGi02mFlBmkU/FrjcyByHS82labU/IwTY9edPwj1jp8v7Wa
+	7R1pVIU/Vlz5E1fOvpw==
+X-Received: from wrf5-n2.prod.google.com ([2002:a05:6000:43c5:20b0:4a3:4620:1d69])
+ (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:3b94:b0:4bb:6f41:39be with SMTP id 5b1f17b1804b1-4bb8880ca3cmr735385485e9.15.1795951013899;
+ Sun, 29 Nov 2026 03:16:53 -0800 (PST)
+Date: Sun, 29 Nov 2026 11:16:52 +0000
+In-Reply-To: <20261128153529.143070-1-adhyanshverma2010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,38 +79,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <ulf.hansson@oss.qualcomm.com>
-Cc: <ulfh@kernel.org>, <linux-mmc@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gbW1jOiBibG9jazogY2hlY2sgbW1jX2Jsa19nZXQoKSBpbiB0aGUgc3lzZnMgY2FsbGJhY2tz?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6ATBFgoL090997
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Sun, 29 Nov 2026 19:15:48 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B0C0963.000/4jcl2C6lW6z8XrrJ
+References: <20261128153529.143070-1-adhyanshverma2010@gmail.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129111652.1264306-1-aliceryhl@google.com>
+Subject: Re: [PATCH] rust_binder: return ENOMEM on shrinker allocation failure
+From: Alice Ryhl <aliceryhl@google.com>
+To: Adhyansh Verma <adhyanshverma2010@gmail.com>
+Cc: Alice Ryhl <aliceryhl@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Carlos Llamas <cmllamas@google.com>, 
+	"=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
+	Christian Brauner <brauner@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Ulf,
+On Sat, Nov 28, 2026 at 09:05:29PM +0530, Adhyansh Verma wrote:
+> In Shrinker::register(), __list_lru_init() is called to initialize the
+> list_lru. When it succeeds, ret is 0. Subsequently, shrinker_alloc() is
+> called to allocate the shrinker. If memory allocation fails, shrinker is
+> null and the error cleanup path executes:
+>
+>     unsafe { bindings::list_lru_destroy(self.list_lru.get()) };
+>     return Err(Error::from_errno(ret));
+>
+> Because ret is still 0 from the earlier successful __list_lru_init(),
+> Error::from_errno(0) is called.
+>
+> Per rust/kernel/error.rs, passing 0 to Error::from_errno() is considered
+> a kernel bug. It triggers a pr_warn! warning ("attempted to create Error
+> with out of range errno: 0") and falls back to EINVAL instead of
+> returning ENOMEM to indicate the allocation failure.
+>
+> Fix this by returning Err(ENOMEM) directly when shrinker_alloc() returns
+> null.
+>
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> Signed-off-by: Adhyansh Verma <adhyanshverma2010@gmail.com>
 
-> How did you reproduce this? Did you verify this on HW?
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 
-The report was based on code inspection. I couldn't reproduce the
-failure, and I didn't test on physical hardware. In arm64 QEMU with
-sdhci-pci and an emulated SD card, reads and writes on already-open
-force_ro descriptors returned -ENODEV after removal on both the
-baseline and patched kernels. The QEMU test covered force_ro on SD.
-
-I missed the ordering in mmc_blk_remove_req(). It calls del_gendisk()
-before dropping the driver's reference to mmc_blk_data. During
-del_gendisk(), device_del() removes the attribute group. Kernfs
-prevents new callbacks and waits for those already in progress.
-The same teardown applies to the eMMC boot disks.
-
-I'm withdrawing the patch.
-
-Thanks,
-Shao
+Alice
