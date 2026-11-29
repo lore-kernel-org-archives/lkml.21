@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968892;
-	b=wkr5HDupaxWtUc6TfPaef6I2sDLUfDjdH/nlCgsfir6Va6oowrmTncqxYzMEPmL0Xz7I
-	 MfCfzoB+Fq7xX8VjK2WdBdXgi3s6GRx2AWa2800jsdngq2yrPhfj1aKcO+KWN12LK3sSm
-	 DN+q1gzYs+w1JTW6RbYGtqu9JJci7DPL87Hx9hRf6PK4AogvIQlnQC0vm4i6RwT4yL0ST
-	 oStfxXJvH7zEpEQuIpsE/OA0CepHZdLa8jbsM5JfjRyco9cYYx5JJnZK4vNuO2RnzdQlD
-	 F4nP7wTOMug4IOnFNKokVuESwAhNgCWe9FAXOIBOW36ROkbLQffn8cUecDTztqZ+p4Q==
+	t=1795968919;
+	b=TI+JBj+Snsig0V/I+2nihuDkVehSY2sn6dv338P1Sjcxq1+vaLSxhGlZzDOu6Z0B4y7f
+	 WwVjx66unj0UmCO5HJVIPemTO2zPcbdCy7R2PNdSfoiwU1VFxhyuRBGd6Up9WuNzA/1Iw
+	 18RFhy3pJfzBBXPV093JtwYWzWeSU0t4QXXfy6x0C39d1LeoceP1ix+H0hneI9EgM/bEf
+	 a/DfCB9U6KPhuQrZuVNSyGCxggytw3CJl6Neh3dLyFj2u7l4mKIFF9C51ldmmu05OYnvp
+	 cur5Aauuv7Jp6kTzFNBBa3VVMTbtg0ugrOJ1YOu8/jVqePVvyptWq8hLOOox2dsAuUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968892;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Z7xDJ4pPcPlZFdXD6q5KSXF48I6d3nDZ7YHClU4uQ+0=;
-	b=pgdI02Pl3LHNRYhzUq6CdPuvIeETCHjrdWw44aXIfxS8cBEyYC2Gs9hTfvLd8B5yRTiR
-	 4BMEAwZfZtYYJklU01SZkTLaJ887y6B79aOou9Oi1b9MI5bmWlacdocMJWLYOq27DdAkw
-	 m9tOTR+feAAeNvS5lOUtlrGA4oBCXzIr/ntivc/c6/ffTkHzsGO4vBUJvoNSrjjK6y5nL
-	 ZIcHG6EBJJ9dLv2QE3nR7d/cCCWaGi2pp3WTOuxq7kv6ikOpNoSvy78Xw7LwLUskSthTF
-	 7wL26dcAsVKjKIHCrn1ZBFGP8cIqiA7UOtI0YzXlYIl+q6ldq3ZFn2HLgXBhIKk/cng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968919;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=rmGw+PzhsoKYlTnIKlMqyzV+aLvcqkb71fMjyb91xqM=;
+	b=Eqx6p2xkDKYLZAAEtNCV2fAdaEdXhxX508hsboZct9EgAUDOX8LbhIVUO7gA5T93yBwW
+	 Uznnf0Qb7Suj+AYKwSKPm36oBwzdF8H5jkeWU4Vhy/P37q0ZnZxXXU2hUYeUypohn+bVp
+	 2UpDQCvHRcXtDm6vt625ZGIQWvPJUlfpdRtwiBCC7+3DdzYNInR/0qsSFVYqVLUeptG2q
+	 6sIxzOePF4O2l8xLl3N6hFCDF3atkoeDVJStzclOWdKADHudnzzk2W0Dp7p/GeEqsxx6h
+	 sR7AsuYbuNbGwTqJvkTbQsvBsZ+R1Fi1yrHR9vElERjoLw9dgibUrfo0gdzGiwqPF9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=capBLkIL;
-	arc=none smtp.remote-ip=95.215.58.39
-Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b="tbZ/lw8F";
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BACA606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BACA606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F38E606A325;
+	Sun, 29 Nov 2026 16:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F38E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=capBLkIL
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NEmawtvFQM+01v580MU2DI2A4m3IKbqCXrms8B5EsN4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795968888; v=1; x=1796573688;
- b=capBLkILWFGqUS/FiCcwInoheTZ4cSXmoCs3KXWROhFZ5uxYaPU535d4h4SJznuA9T14M1/V
- khS/lgOZ6rbI6EGKLp85adYo+PoWy/CETi3Wlk2O/LhgTCPUTw91S8ZsGsTPUc6XciJQwTdmZtq
- k3ScokCyNN3x8Xvu4v6q/hKs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1f4ffb168135f312;
-	Sun, 29 Nov 2026 16:14:48 +0000
-X-Mizu-Trace-ID: 1f4ffb168135f312
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4c64f737-3809-46e3-b86f-99298ed8b778@linux.dev>
-Date: Sun, 29 Nov 2026 16:14:43 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=tbZ/lw8F
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=rmGw+PzhsoKYlTnIKlMqyzV+aLvcqkb71fMjyb91xqM=; b=tbZ/lw8F+WO4X7La4YOcjLTMzp
+	t839W1CT4dyUEraNxmQLvlkaGSBAS/1H5eiqigtFNYcB5uFyPDD/MXqvGN4Nh07GGx37qEQz8gijT
+	DPxHfBmiazRL8g+YIAX36wIqfiRubfMVhA1WcvskH5JkmNBMMFaU1g8JIMQ45h3C6l+3xFANNrHw6
+	5ysoMtGP8UBb4Yjxm05q7vKEJ6FxQ2qS1BmpnorXe8ylCZmclo2g1ftn4aTeDHWReEJkzDLMRWSME
+	WlKC7toBMOqom+92UZkbxP8bgBmvv2fkMHedQP18MjSaVNDu8F6gxP5vI/2sUN9Ugnp7owuByI4CA
+	bcINKzdw==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: linux-rockchip@lists.infradead.org, Abduwaris Nurmemet <daabu@qq.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH 1/3] dt-bindings: pinctrl: rockchip: document io-1v8-domains
+Date: Sun, 29 Nov 2026 17:14:54 +0100
+Message-ID: <xpo2DErXRhaLkAFzEYdQWg@sntech.de>
+In-Reply-To: <tencent_9AD984A6BE60BE89025645C689A413032507@qq.com>
+References:
+ <20261129071403.4890-1-daabu@qq.com>
+ <tencent_9AD984A6BE60BE89025645C689A413032507@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,62 +65,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 1/3] net: ti: icssg-prueth: Fix TX timestamp
- cleanup crash
-To: Meghana Malladi <m-malladi@ti.com>, diogo.ivo@siemens.com,
- philippe.schenker@impulsing.ch, haokexin@gmail.com, devnexen@gmail.com,
- horms@kernel.org, jacob.e.keller@intel.com, pabeni@redhat.com,
- kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
- andrew+netdev@lunn.ch
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, srk@ti.com,
- Vignesh Raghavendra <vigneshr@ti.com>, danishanwar@ti.com
-References: <20261110122700.1849634-1-m-malladi@ti.com>
- <20261110122700.1849634-2-m-malladi@ti.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261110122700.1849634-2-m-malladi@ti.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On 10/11/2026 12:26, Meghana Malladi wrote:
-> prueth_cleanup_tx_ts() incorrectly frees ERR_PTR(-EBUSY) slots. The TX
-> path reserves slots with ERR_PTR(-EBUSY) before storing the real skb
-> pointer. Use IS_ERR_OR_NULL() to skip these reserved slots during
-> cleanup, preventing NULL pointer dereference and freeing errors.
-> 
-> Fixes: e2dc7bfd677fc ("net: ti: icssg-prueth: Move common functions into a separate file")
-> Signed-off-by: Meghana Malladi <m-malladi@ti.com>
-> ---
-> 
-> Changes from v2(v3-v2):
-> - Added this commit in the series which fixes the pre-existing issues
->    flagged by sashiko
-> 
->   drivers/net/ethernet/ti/icssg/icssg_common.c | 9 ++++++---
->   1 file changed, 6 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/ti/icssg/icssg_common.c b/drivers/net/ethernet/ti/icssg/icssg_common.c
-> index 4a7d1a6f470b..8cb2ad2ebece 100644
-> --- a/drivers/net/ethernet/ti/icssg/icssg_common.c
-> +++ b/drivers/net/ethernet/ti/icssg/icssg_common.c
-> @@ -1426,10 +1426,13 @@ void prueth_cleanup_tx_ts(struct prueth_emac *emac)
->   	int i;
->   
->   	for (i = 0; i < PRUETH_MAX_TX_TS_REQUESTS; i++) {
-> -		if (emac->tx_ts_skb[i]) {
-> +		/* Slot may hold ERR_PTR(-EBUSY) if the TX path reserved it
-> +		 * but has not yet stored the real skb pointer.  Skip the free
-> +		 * but still clear the slot so it can be reused.
-> +		 */
-> +		if (!IS_ERR_OR_NULL(emac->tx_ts_skb[i]))
->   			dev_kfree_skb_any(emac->tx_ts_skb[i]);
-> -			emac->tx_ts_skb[i] = NULL;
-> -		}
-> +		emac->tx_ts_skb[i] = NULL;
->   	}
->   }
->   EXPORT_SYMBOL_GPL(prueth_cleanup_tx_ts);
+Am Sonntag, 29. November 2026, 08:14:01 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Abduwaris Nurmemet:
+> Add the io-1v8-domains bitmask property.  It tells the pinctrl driver
+> which I/O domains are supplied with 1.8V instead of 3.3V.
+>=20
+> Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
 
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+v2 [0] sent 2 hours later, dropped this patch
+
+
+[0] https://lore.kernel.org/linux-rockchip/tencent_8CBF26AEE0A30976D669C6FF=
+243C03645907@qq.com/
+
+
+
