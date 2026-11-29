@@ -1,101 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795973568;
-	b=GzDmOpPa8nzEAvssVNzl3qSb1v9EbVF77FiQvhkkLddXRSRglRkAVM+ULuhs2AFdqAIA
-	 i/HQ2ehOJheejzfA6DQFQJzgVqmrrnobjXtf73uFG/8uWOL5cucSDOvlPSWnLhb+2ft8X
-	 gj6paLFf/EYv7frH/n6dxTFrrtyIInwkvdBJ01figmHpZmk6Kai6p74BEd/M5FMmWJoqO
-	 6gxHuiJWxeGtPesgKC3MfKzWEB9Uz4SQrg/MfQDKJ8aFAxm0lDhGSQb9tpry0zcf2q0Wo
-	 PVNEZwI0tNW2XBP/wjOoeLO1gZv+iPOoo92b8y/0RSz3Q6/DxeRNHgp8dG0YML1cs1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973568;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+V8SQyI+TG06SjyQ5kvuagYGgqH/UYmbaQCeWsKB8Yg=;
-	b=OgjAYWiGZqY9kzxh9bvfcsf/rNkB/EGcOuCBvUz010i2ru3evk9f4IywN0HrXZSlLBya
-	 DtrkiqiSjscrpEVCfEpFb4l0qjBAWgPiccPXOQqaiFUIplfgn9a3YfPDZpG9XxLtOQkwu
-	 Uq9Z7NG9tjVR947eqBQI0JMb9RmDMmCqAK95FisHlaY00/blObhhG5fOix0VYaqmqdn2B
-	 MhIhdnk3fXBWpgOHxN7a0ltuxY9BWtGy7eF1hgvz50fVt8mNCqt/VjAcVvfQSa1vAJIlQ
-	 27mh2DcXABUlQ2EQoN+/0WbEva6n0Y2/CPaABF/5Zhb/DyrBgimtFPFCFPNTeXaT0EQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AAmJXDrf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795973576;
+	b=pr7LEFdeUnLDuGbBknjZe0vURaFCcjYjz4dIyD8JRcIj34/+Lq6iKpOG+jMSRFzxBq0r
+	 9PWLtjW6e2+0Scu+LRyVpRNwqeshFoG3pUn3BH3QKUziaYkX1uLXlvbqnq6CeWvF13IS5
+	 XbE/Nzqa0ySAkT8gDS+aKtlBZJQJWVXp9c0pIQISTHVuwLtgIwzkaTaeoqdaYAPVuqxP+
+	 eaDzluu39Pa1vjFQ8v7ndhHFg+hnGcKeks6cHKb0ICcp6D0Te3lCRl+vVLJqNAhKr1F0D
+	 gmXbWB548nn0bQwyVEonUNAwMnqccDk3xgJTmSKGCckQ+03TbiM668DGysuAeIdDhCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973576;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=fWJ/mJW7iTHcKjn+Ud4j4i6Py01cVDZG2lmby9BGpBc=;
+	b=5iGYAAy/OenThWu0BMsFeHWYrWd4h3AzfoD4PFBFkkqtTfpUaYlXxg3imJNsOUak84OF
+	 yzLe0h0iLmoxp5ny/Gw2c7kEbVEJDailwHEPO/EE819rSI7O/zM5tLBPWhVndBMOnM3/s
+	 pASgYiJyoViJ/wMOiI/A4BkxBoT6Mdei20f3LNV90eJ5XOzu2zcC9HCf86VtNe9YjoIfO
+	 iy1B4SCY2CjV9NUnBp00gxesl5ZsNbEbLbT71CjsAjGXvquUinCYRGUNhr586XnrWyWN6
+	 Egrd2TBHtSdaKm/nYoNGDsUNvd8F8ZFSJzYVxSU0BhcJXN5XuOibTvkd2osXOo5bJOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rWuvKivE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bLuj+3R8;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858EB606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858EB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958F8606A32A
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 958F8606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AAmJXDrf
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5ee2ad94713so6168468e0c.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:32:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795973567; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TB3gcNwXaUjqbTSXkP5a3kOTfSzae+c5/3iCyV7OIVf9FNmm4sjePk7te5WEtaX4qQ
-         HReL9k9DG2BMYuFlFBRAl70ON6sLCSgn+VM0Ts28/ydWetoFxOJqCpMFRnI4q2cJErbe
-         Xybbu07RuiW/q2hCtpEP7nfeZonD6lCy08pBVLbYiJV0c9zg/r2jTde54YnhOSkELfQc
-         GOytsv8xVP59vBCZTlXxFBu3H1ClyBTP34MrjZr25QVv4AE+fyrziseQB5cSAbNySp8B
-         iM/Rv6Zhpb3zT6Lfgs4jm0jRW7JxSYOyxbL2f2yfUHtdY9FmWGOPfh1u1tVTzQnegwNm
-         EhiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+V8SQyI+TG06SjyQ5kvuagYGgqH/UYmbaQCeWsKB8Yg=;
-        fh=quAdlIrZkE517pKd9ypYuCIwPgiRKqWTDhmlVXVDoG0=;
-        b=cnRVyvz4KFNGGTupvcc6fjCxrvjNXusmrYivAO5z4vWDZubivTCMjNGWW5/oGlX4kA
-         4F2hpzNLOXXUk3fYE7VEY3JkW6lS6JP3G4IDU99ZCw2eTk7uaux3LwN1rB+R94xphcr6
-         LTLq9FemGQgD7pDk0UeZsXDUXtjipC1qu66v1nHpEINCqjruYQ+CuxOYsLcuEQ/6+XfZ
-         n02lr0GVwokxMYKtjnPIVklilMQ07Wsnqhh79LQq3BtRTWumIjv6WctDfijxHSK0EEAy
-         PgY88uf9tTa3mhHKp4dJWK15CRzxwV9sshc6di+b0oD5+ZFPXHcVM9+FXWlakW5lNM+H
-         gGqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795973567; x=1796578367; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+V8SQyI+TG06SjyQ5kvuagYGgqH/UYmbaQCeWsKB8Yg=;
-        b=AAmJXDrf8Ij2rsiONS08ZcAmk8TLbxF4kGi7dfHN0AjbHMIpiMvVCx8V3NmXwQYv47
-         7ul23/21rOn+ZjrjEANbF0YW0xjdrUDkagiDc7sviF2Y22NqqgfTWMfKn6IA6qPF/zxW
-         XQriMm3b5yfSMCyXQbB3JYNXkApsaFCd4BjpYohKAF3T9KJztzXy4JkLmxf23t0KBYEB
-         JSthlZAFnvWcTv1jnJu9mBQHMuWyQrqbZmEKkQIhNFSy3GIIWLuJwZnxD0y7ekHngnxB
-         nvK97cPC/s6y0gT6s/a4iHE5A+YHQdv5x6eqQ+4RLJgchUzm/T17z7VeemZ1BPB0c7jl
-         Upag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795973567; x=1796578367;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+V8SQyI+TG06SjyQ5kvuagYGgqH/UYmbaQCeWsKB8Yg=;
-        b=brHuHidiD3wi+FziFdyTK87wK/yCf3h+H203BeLtA3GOZul9/lPbpZfJqnERfzZJWP
-         OB9aS4zh6d27l81X2ecY8kVO+tyVaw6z0m/+B7dL4vLb9OrbGwq2NxvPzNLqOPAIqR9E
-         5joU1fExiHrFUhr8glQ/gU2ORcyvKHBlIJs0Guo5yxznWy7D7YgDysQjcP4ZlX0ugNZK
-         WlfIqtbYySpYa6DIRS1OLq/DKHqqsNcD+7R5lTH8X3o2nnr9jGLKEG2y7n0PL5K16wVA
-         GJnohoYxOhjN72t0zDmvvHA6fOzrTDFrts/amkjFYVl/KYQaC5kLXGsmCYiqaFgjc7Q1
-         XUNA==
-X-Forwarded-Encrypted: i=1; AL+hErGH3dK/QdM26/+TeD4SW/jD9rPKMgGRXlG4NZGvWqOfD8Qf4MBAGI1+zxxTQ/GvoWlZ5zO8o9tvCJF4EYk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z92RZDqkTXjErK16ZSWahsV3HGvRoX/9P1i7HkcGXrNH1fHypF0
-	fg+x5gUA+XRFVdHbsiR+W0mRlScPrq3Cj6WK/Hv+nLO4EDC+ssdcewLiHekZECN2EEzAXEgp9Rq
-	Vk5VkTWWuMq4NilUjWlr6O1oMLLyZExU=
-X-Gm-Gg: AZFdTZcc2JkYk23ihAwtljMRArah1+pAAlBRW3eMQyVOquS8hm2cGJeOoRxF0kR7ycP
-	Z2DbvyP3s43VoxjAGJummwozyzbWUkX1gEW2Vv6sPxH7z6FyDWMYy5bp7MBTh6/qyvPOIfyeIY1
-	BaW5yTucx/BJOJq2zmGcAlE5Pp6rrHHtwYSIykmUMWtV/raHFwe9IT27A+t228eO/5i7m8fLWIJ
-	hY+EwK+nP3yK0bIz6SNbBKxMHmJKmQ+gg9ckiCcSQeyB4KOC8S1lGVowfoCT06qbkzG82S6e0JY
-	39DuPy0yKcZDu/ASXMXZgpQPsPqPZ/s8wtQcHnMn90JnxoDt837lAhzkQBgLeNigWJni6zDeLnV
-	rZSAF/igXhP4oV8q1zCYgRUMwFJhguKwHSWFmdR+i+XH5GW6HDLakYZjUMmoNZpHP0QOrkSPaxZ
-	TONxd8iKvoFDTyiLlBqGFjTJMpQ3Jar/IM3nQlrlZt3BYw2X+1sAGAFTLNf9cLREUM6aHrNYN19
-	GUp9wOf
-X-Received: by 2002:a05:6122:17a2:b0:5c9:a7af:8178 with SMTP id
- 71dfb90a1353d-5ee8adf15bcmr18608734e0c.2.1795973567325; Sun, 29 Nov 2026
- 09:32:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rWuvKivE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bLuj+3R8
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 9D4707A02F3
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:32:54 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:32:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1795973574; x=1796059974; bh=fW
+	J/mJW7iTHcKjn+Ud4j4i6Py01cVDZG2lmby9BGpBc=; b=rWuvKivE97NrTPH8Zs
+	gWekbyplUFtrvuf9k3fu0DXiisR+Kig7q9w7TzIeefhleaUeBBsOvkWLqx5+eDjZ
+	ziHkxVhG2MecKs3e85sI30VmXCfbkXLqsmqTYRa6q5B1p0mvoRQiZli5R3YK4u2Z
+	u3+PyNsQ7rrcBvC0w1jMj0vZqbaRyukTgu3NJdZdox4eyEsZ4KEmCAvJ+K2Ly+Ge
+	nPXkBRRbFx1CY5obu/oQtl0+bkiQkKHaxasVfg6sgv3tK1zL0UKWLPxe29KcFvqR
+	wKjEMh44Rfo7yMStr6VvP9g7x6pYSbS61k6fYI2s5E+AyWo/2yDiR4ZZzK4JbVSe
+	6fCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1795973574; x=1796059974; bh=fWJ/mJW7iTHcKjn+Ud4j4i6Py01c
+	VDZG2lmby9BGpBc=; b=bLuj+3R8v2ZIcT6pVuJnEF8BCtyOg34rMU8/AHdZkwSO
+	DAa6wc9o7DSXnQ9vMma62AXCMHxC90z5vHo6eNJf5hiuL74KIIUY4cGHnBuJ7Q65
+	wDPZWSijm7kVK6/z7GZdgQZRrdAVt/4HftaOdi8xzbxnGhOHteFj2YXNwIx+XHqR
+	PqKQmWHGWkPXVcbnyH45+AlmvXrJtgRJzN7VbbJie5kbGMa/ZoDr3ptIsJmIX/u7
+	HkIlOviFfjnGS4zwdbK+481qcTTQQDPe9H//n+BF8oetgBPl21lonulutQwnyfjs
+	Maq4jmCgPsN5dp6MZgKhUXrselbohbzs0/1vDx8sJg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795973574; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:ZQCMC8xGBX/+nk5Az+a1qxBBZsvNqdHUV+/XDbABVGR0DuM
+	nRSdPLJu3xs82yG3c2l7nGMmuvxp/uZxIkiukcdw6kcOE60EW6oLzhzCfLySTbiT
+	O4ZcbonHatvEaDa5F+XBAVNAYfpk6HhFLIDYtgPQO+g17JDMAnex/jyj4Lmm3yqk
+	5SKElrjA/lOmrE3c2cBUeu8cA8+IgcTmRMIux/ypFSjCKwX9MC+F0RcIF2Bbg7/W
+	gIw1nIp57Fu36RiQRTZIdRa0PE1GanScW4HCNSEtNAg+b9Ex4S7iN+0zjCywcM/p
+	WMhvC4tJD5CgzExhXkwiaA9/9hzsbCqoL+511Ng==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:gRrlA/j5LkL+cLa8/jEAUIdxxjJWTAwnZZTz1gsoCO8=:40vJI898iK2tT5Tb3AwAkpkXCYP2GjR/Vulq9ZH92ZE=;
+X-ME-Sender: <xms:xmEMa9aE3Aj7OSKcBE4FNl1ct1wywbiSLCRNMW-WcmyXQq1yEZLnPw>
+    <xme:xmEMa6ZKh8dIvldhsN1SNbi78OwQbtOlHU43yE--6etVEUOq54lvZ950hBp1oqem8
+    XkEhfjo979HZ1KOzaAjTyW7WLonzpqWaWRZuPT-NVeHNQoxjBRchzo>
+X-ME-Received: <xmr:xmEMa6xVdNq_ULWoODC8RjhmyxOUoowvCIAWSKcBh6hP87b2ETYPjK2R1BePO1wpb7_lr4JhJJkmNmitNHw_H7bRA54pxTEXi0Brzg>
+X-ME-Proxy-Cause: dmFkZTFh4Y6w20Ww0My0TLqe938KzJhYslUQNdq+1RdZgOphbJZqniANCIJRyQK/vvakbe
+    onMaAZ88uX90azamLfxzTeGVB3jRr3iWx8g6TOIz0VdaRIhdTGpja2xP/ih5f4j1R9lnU+
+    a2fXkMa1HXjt7d2zy1L5laK6REui/RORCWdLAA7Q85OT5F0phU7TLOy9CNbnP1hIPaN1g4
+    mRrCoJ+XHk8kmTKWyCFZbVxgXB5TUKs6HcDeVkPHBsUkMcW1HfLWLhwnG0ba3FD+s2I8M9
+    h49kkmjhPIs5XICBafaOqccDBXbQE8suO53fBQ3NFShJExBGdgjA2LXHB2nTvWFAtQ5zrl
+    49sEYgZQW2sqOie532/FhrqwD/vhG+0xA/h/qXael5O+OMaQw+KEyFa9pXtapReSKitOnV
+    KUc9Gn9A/wArTE7DV/hX1UsUD2oz7WvWdXTc7zMsL2yroATVNiXacV3ptGpDU0NLGRj9iS
+    wZiRtAs102GRiAek+5MHm9l0He0jqJUx7bXeJW4EfEXKTwsAmPHzsVA44OtC/yinoH4jNT
+    JQa4uiAMAgEz6+az+RMUMEEDuq6augf1sglT2bJ6GCR9gdtmtmWqk8Gmvm6/s6EzvlqLi5
+    norwowG73K9nEkoOne94mooV67+TeOgOmcgHXLRCSs8RCKwP9KfMd6zJ9MPg
+X-ME-Proxy: <xmx:xmEMa-cSg20ieI91qU0_YkRxTJmmwNQJKC6o5Y-979S-smwAZSYvGw>
+    <xmx:xmEMa35YOazPPyEvVJxfWjpFnVckIxl25diQB5812LEB6j3w_xTMbw>
+    <xmx:xmEMa7JnjBQbJK_cWR0-17tbKFWG8r5rPOQ0U78_u2nAL5nYkDCRpA>
+    <xmx:xmEMa3xWWNBrXZHW4lWWoYjGvyUD0VOlBIk8se827rh5n5of2anQTQ>
+    <xmx:xmEMa9Xz6_-aLQcdJZkdFT0PvDazrCh9q7rfCrsbdVMrEzQIDKRgOGsz>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 12:32:53 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Subject: [PATCH v4 0/3] net: atlantic: AQC113: Fix regression on Apple
+ silicon systems
+Date: Sun, 29 Nov 2026 18:32:46 +0100
+Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,27 +120,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129085612.22266-1-jackwallner@gmail.com> <20261129085612.22266-8-jackwallner@gmail.com>
- <awwD4Mnb1qtKSfHx@devuan>
-In-Reply-To: <awwD4Mnb1qtKSfHx@devuan>
-From: Jack Wallner <jackwallner@gmail.com>
-Date: Sun, 29 Nov 2026 09:32:36 -0800
-X-Gm-Features: Aa3M54rs6NnWWd8DfAcfbzEyGARlcCr_aNnA1gjA4XDHyYiKgh4721wl-CPyBvw
-Message-ID: <CAPtfcKisZ3vgF4Dr9ZB7gBZh36B0yArp9BcZ3T35SxaZQ-N6HA@mail.gmail.com>
-Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/53NsU7DMBCA4Vexbs4hnx0nTibeA3VwnAs1spxgm
+ 6ioyrujdgHEVNZ/+P4rFM6BC4ziCpn3UMKaYBRtI8CfXXplDDOMApRUHUnVYeKKrkaXavDo3ok
+ 0um2LjFHhEmLljCWutWCnW2XIeKPJQiNgy7yEy331cmoEnEOpa/68n3e61X9MdkKJc694GKZuM
+ FY/v7mU3MdT4gq3y66+ZZL2AVmhRDkN1s5Sk+/tH1n/kFX/gKxR4mR4mTypdvb+l3wcxxfo7tR
+ alQEAAA==
+X-Change-ID: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3507; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=40vJI898iK2tT5Tb3AwAkpkXCYP2GjR/Vulq9ZH92ZE=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMPva+fmmFmvNj3MOn9zkmRR0LbO5oz3QV+sszwPV
+ utHaFh0lLIwiHExyIopsiRpv+xgWF2jGFP7IAxmDisTyBAGLk4BmMjXdIb/1bteM5UX2CruEfiU
+ +LlZOczg3LTGp6FSre8Lqx+dVrSczPBX0itEsdj8wvETx9xftV/w3vbstZPR9P5fLJJ5emLPnW8
+ yAAA=
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-Hi Alex,
+Hej,
 
-Agreed, that reads better.
+commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
+slot, MAC address") broke data transmission on Apple silicon systems
+with integrated AQC113. The commit uses the queried filter caps from the
+firmware which may result in using L2 filter slots starting from
+`l2_filters_base_index`.
+hw_atl_b0_hw_packet_filter_set() is not aware of this change and enables
+/disables L2 filter slots starting from index 0. When the firmware
+reported `l2_filters_base_index` is high enough (9 on Apple systems) it
+will likely disable the L2 filter for the NIC's own MAC address
+resulting in a complete loss of data transmission.
+Another issue is that the number of available L2 filter slots might
+smaller than AQ_HW_MULTICAST_ADDRESS_MAX (32). This is the case on Apple
+systems with `l2_filter_count` == 29. To avoid -EBADRQC when L2 filters
+run out query the number of filter slots from the hardware.
 
-I made both changes and reran the fortify KUnit suite with GCC 13.3 and
-Clang 18: 26 of 26 pass. They will be in v2.
+The fixes in this series restores Ethernet data transmission on an Apple
+M1 Max Mac Studio and supersedes my previous "fix" in [1].
 
-Thanks for the quick review, and have a lovely day too!
+Link: https://lore.kernel.org/r/20261024-net-atlantic-aq113-apple-regression-v1-1-b8305415a8b1@jannau.net [1]
 
-Jack
+Signed-off-by: Janne Grunau <j@jannau.net>
+---
+Changes in v4:
+- clamp fw supplied l2_filter_count to 1 - HW_ATL2_MAC_MAX - l2_filters_base_index
+- simplified min_t to plain min()
+- fix 0 vs. 1 based indexing error in hw_atl2_hw_packet_filter_set()
+- rewritten commit messages
+- Link to v3: https://lore.kernel.org/r/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc@jannau.net
+
+Changes in v3:
+- fix off-by-one error in hw_atl2_hw_packet_filter_set()
+- ensure hw_atl2_hw_packet_filter_set programs only valid L2 filter slots
+- validate firmware provided l2_filter_count
+- swap order of changes to avoid introducing temporary issues with the
+  main fix
+- rename added hw ops function and switched return value to unsigned int
+- fix typos and rewrite commit messages
+- Link to v2: https://lore.kernel.org/r/20261108-net-atlantic-aq113-apple-l2-filter-slots-v2-0-0b988d031c78@jannau.net
+
+Changes in v2:
+- Leave atl_b0 as is and copy hw_atl_b0_hw_packet_filter_set to hw_atl2
+  to adapt it
+- Enable L2 filters for multicast addresses correctly
+- Query the number of available L2 filter slots from HW to avoid
+  -EBADRQC if it exceeds `l2_filter_count - 1` and use promiscuous mode
+  instead in aq_nic_set_multicast_list()
+- Link to v1: https://lore.kernel.org/r/20261026-net-atlantic-aq113-apple-l2-filter-slots-v1-0-d72e99b69583@jannau.net
+
+---
+Janne Grunau (3):
+      net: atlantic: AQC113: Clamp L2 filter count to [1, 38]
+      net: atlantic: AQC113: Limit multicast filters to available slots
+      net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+
+ drivers/net/ethernet/aquantia/atlantic/aq_hw.h     |  2 +
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c    |  9 +++--
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c  |  7 ++++
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  | 11 ++++-
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
+ .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 47 +++++++++++++++++++++-
+ .../aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c   |  4 +-
+ 7 files changed, 72 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+
+Best regards,
+-- 
+Janne Grunau <j@jannau.net>
+
