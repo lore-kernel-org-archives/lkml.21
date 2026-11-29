@@ -1,92 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.36.163.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982054;
-	b=dcxuELZAiiiBWN66PdWOwyMztt7hslR/NWEAXT+VYeGal0ys8hd5FWwOn6AJQocsXZrQ
-	 df12xKwPilKV2iDfPFUxeL4prfEaOwKOsVrfVGICsuDWY0Y4uHgysJ56BgNkdqOeZGImZ
-	 b6Z/QB2g3IQw6ntQfidF3XtfksqbbJ9TcDeWYPv0OpUYrEvUe7gIbQ8Vg4I0u9MUpJT5C
-	 A5kBZkq/k1vfZYNd2V3K19PohzLGR22mBi6I01qIFGDBQsqHKtYSEJ1qS4wk5ujxZNL4e
-	 vNLVTJ7NEMr5cQKGHZ4In6SWVFB0MffogxOv8aIgl0ifJdNbNIp/F2YC8CT0Tj76cXw==
+	t=1795982100;
+	b=NmwVkhBtIH1LE/eQ/07621M07AObcJFUk8tnzJycJxr9mDNISwSrM2BbS8xu3PEc6CRI
+	 E+fAJZ+4eafrRZV8elBAhPzUfmHZQHWqvGOcNT31jyvdw8tKi61W1bHbsouTkBt9o8Bgc
+	 WjEPP4M0k5miNKl/wG6RC6QdoorSm6D9Dq209JBlADEJD/b29CJMHY4m4Sdcqtxk+sIlQ
+	 LfVOiCbForzpRwRzh8GnXHjT4wbnKZFEnZyStk3VbEeqcmsS/Y1JDUlz1RcdDIjnmr0Ht
+	 3t1R8g89qPdEbHbKY1Y3sh6+7fQeY99ZaiYdpbuDxrW3ykL4m6px9vmZUAWVBpi5FOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-	b=PaCA6dMfHWHzAN9x4gwKEUYNEU55a0yWrS/vUtV8fffDB+whLZDH6wueJP6dspgp59Tm
-	 4IYbEvKxHDKos0I3Bir1Z4imwX5GzNaANTZpEGuVA0u9hxUDfNwZEtYuATTbzZrQXUt19
-	 tiLnPhM/V7kmpzhUVVScEtvYnzofmwrb6jB6PLmMdFZjl+R5M4NF1MXuVIe5nJFAYku1n
-	 auVpnjHDfa8ZOxStc/iPmZJDwL4yXgtGLxKt5j4bW4oHX4XNasl4vn1c7uP0Qu1LqoaQy
-	 3JDmN829+zfEc4uAId0GYU57TYABUh4hN4AealJ/Mgt/DxLEjfmMjNX64/1OZeB9VwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982100;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-SEG-SpamProfiler-Analysis:
+	 X-SEG-SpamProfiler-Score;
+	bh=XyxU8rnsRTziLXeqmndNaFLkvFp9fECpX3JgjxUrIWM=;
+	b=SUoR0YGn0fNzHQbXtAg275rgd2DLL9JwkkBBbLXUksLFJiE6Q6eFKlzHgaq+5zfqPJmS
+	 bBluU2u0ZDvLoJq070fnTyWqTLlTD54UrqU7Eui9fpFwLnhhUuxxmvZeAUD3LJzMn4CYn
+	 GkyTO+lgxybus8e/7osGgyfIgosiAejmUUlv6aU2Y+P7PsNQYSpbuIT8Q/yvhK4YPycNH
+	 Hmf2m17g6vokZwxEY9FFbvL/juxeZYWxAfMdXOh/zgdQpqm29+L4JelM88VFnVdfXH7NO
+	 J0aGOhqnJd/mbHP5e7O7rUQRTmTQFKhCyePcb/h91Cj8awHSW9vHHEGwsGBkbBfprug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUlQubUW;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alliedtelesis.co.nz;
+	spf=pass smtp.mailfrom=alliedtelesis.co.nz;
+	dkim=pass header.d=alliedtelesis.co.nz header.i=@alliedtelesis.co.nz header.a=rsa-sha256 header.s=mail181024 header.b=o8dEP0kp;
+	arc=none smtp.remote-ip=202.36.163.20
+Received: from gate2.alliedtelesis.co.nz (gate2.alliedtelesis.co.nz [202.36.163.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEAD5606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:54:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEAD5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08522606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08522606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=alliedtelesis.co.nz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alliedtelesis.co.nz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUlQubUW
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5759316f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:54:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795982052; x=1796586852; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=lUlQubUWjXmxVavVOeeUhC65VEQyCDNb0sGgmOaXjrVY6M2ZeKxth28sRTzIU5fPbm
-         FYEW0x0mitMLRNjxW9PG3lkNVnHycBXVT1sSMqm5lHocaYCapA6Hi8bhSQRGNA7i0Xrh
-         I+dURsScQIpAtlIrcs2opmZABRuFVIsOfdkiEke88DTV4tjdRNzp5S65KisIjHC2H9rI
-         lR8DyJd8CjGyBALJSCH4bG75K6Lv1Xw7i06dCYtcQHczE/GrUZ1KE3SN34kB0r/Y7hvx
-         ZXphIH2qciBc1RVYImCLwVntdUoTnbRKLriF5pcG8/RH7PEyTlnavf2PNOgigrPo2nng
-         e2+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795982052; x=1796586852;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ntm5TDBxpW5OJX+NWfbmlz7vOs769k0j+areQHO6ODE=;
-        b=N9GWjnokCnH80BnKO6NobAlErKk2wGMG4fEdRqZiwHuxLgaCY+CS32Y9Iz0NUBnXDl
-         3NFS3NoiYGsfpqoQJ46YnQzLlTv+DReWyCQOpnd8EYrWG0BGby9IH2jl02+rFxbPPUTC
-         y5FhpW83gK18ousc7LlTIHSmg2F6GCfj+uDJ6O6HTyFVWHMMrN4Mm907zrdsgmYAjXpp
-         Pqk7ReLFWtioEtlXFIlc8fJSSkcHPXikZQMNzpsN7mXPKupw7hMsZWRUP7j1rxNWJbIx
-         zxTp00cjFA+kfOdzy0FuLHb/ooG3upT850mVqyz9v/x78/grUz4E74i90TMuilVHZs7i
-         083Q==
-X-Forwarded-Encrypted: i=1; AL+hErGHuBxMt1mj2/C3RKHiqZhcpKu00IFGyhnDkNJcrMsJVho94lZOFOLtH/lSsUMba74hhO7wLAmxkEOQ9lc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8FYnuKpg/tph6igJ4P0WeC+0qL+V/AxmE0W6C1lTP78cCOGNXC
-	RdIXHacfMDLyQ2Dqttl+8JBG3mkKW5V7BlKO71nNdPoMLDwWYz11+2OR
-X-Gm-Gg: AZFdTZdFtgLgeS7Zsp8JX1ikBZzzVEkFFtR8VWwGuBNq/OlumirhCCnb5hq52FFwjJR
-	N1uAlCchzgxb2b3iUfrUfUSv78pFxLKzspfByzt7bV/LtREJTdJwjI1U9TAbOCaypv9opji0SOn
-	DJxvfI6j5RD80s0a0pFw4eWgQtvb3dcYMoZ2c8p6qmQtPZA/Jv/c6v5C140fQdUs56nXr77BHR/
-	pEeM6qhzmnyoUmASD/3WeNMrK8asUIEU4sNc3LMwKbHW1UZFNPgwmFYFtfuyhDISYSswRLjIbxJ
-	BBD4yTrc0ySkMVRqxL7ihdOWqIWGo36ouodLgcxYIg/8V14Jb9XJKEsC1YDYqm0h6dFZDQMVBvc
-	zBkf9iY1gt3jfQ9DbUHPFCbYTPtFmPhxilKVblxSOEUGEE/BpaPKml1njeRTxeHfn6wCDIv/Bx/
-	3C7VkwDLES+Yg40+fv/IoDNJpz6CYuyjDuNs/ZfL5JKAffigrK6cJ4LjVtAlJEvD+0NvjgN6zkQ
-	qgNm9Rt9QJAXJwbVMkiCCslb+8wn3F3UIzXDjPI3DeunvpnvI3VYWHhJD4P3WjvISeWIsaKCGhq
-	W0k+NcjZuf2WdbOi2Q==
-X-Received: by 2002:a05:6000:27c1:b0:4a5:26ff:13d0 with SMTP id ffacd0b85a97d-4abb0f3b5bdmr39565999f8f.14.1795982051785;
-        Sun, 29 Nov 2026 11:54:11 -0800 (PST)
-Received: from x1 ([2a01:e0a:12fb:32a0:b607:e72c:7e12:89d8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2050f1sm58778026f8f.38.2026.11.29.11.54.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:54:11 -0800 (PST)
-From: Pierre MORVAN <ryarnyah@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Pierre MORVAN <ryarnyah@gmail.com>
-Subject: [PATCH v2] gspca: sonixj: Add illuminator control to the webcam 06f8:3008
-Date: Sun, 29 Nov 2026 20:53:15 +0100
-Message-ID: <20261129195340.15142-1-ryarnyah@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=alliedtelesis.co.nz header.i=@alliedtelesis.co.nz header.a=rsa-sha256 header.s=mail181024 header.b=o8dEP0kp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alliedtelesis.co.nz;
+	s=mail181024; t=1795982091;
+	bh=XyxU8rnsRTziLXeqmndNaFLkvFp9fECpX3JgjxUrIWM=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
+	b=o8dEP0kpD/DQ1FxNSJA+mvnVZWWHYm8sVGQXVPhsBJBgO1c9+jwFllIymrg03pxX2
+	 8M/qrKM91pNHScKWdfVdDdSOWU3aQPyRWsO/1ez3q2us/0D7CVdAFnI2GgTG36Rsdb
+	 qlBjHxma4h0ljQfzLruGFOiZCA+aVthNnDYXk5zoQ5jeZZuYbMHiOUARLsWP3lEaoI
+	 pTir583xCTPP+sXp4bH9ijG4KAOFn4CurP+srf2rYqRPzGe2k5228XgaPC1RnwRjY4
+	 H9FFkh6AiyVEG0IHt8psShjgGCtrziGroTUNicEtl/u8Q1fRaxoegFFCc97vu79f0Y
+	 RidKdtMQbnKmw==
+Received: from svr-chch-seg1.atlnz.lc (mmarshal3.atlnz.lc [10.32.18.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(Client did not present a certificate)
+	by gate2.alliedtelesis.co.nz (Postfix) with ESMTPS id 21B062C01B0;
+	Mon, 30 Nov 2026 08:54:51 +1300 (NZDT)
+Received: from svr-chch-ex2.atlnz.lc (Not Verified[2001:df5:b000:bc8::76]) by svr-chch-seg1.atlnz.lc with Trustwave SEG (v8,2,6,11305)
+	id <B6b0c830b0000>; Mon, 30 Nov 2026 08:54:51 +1300
+Received: from svr-chch-ex2.atlnz.lc (2001:df5:b000:bc8::76) by
+ svr-chch-ex2.atlnz.lc (2001:df5:b000:bc8::76) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 08:54:50 +1300
+Received: from svr-chch-ex2.atlnz.lc ([fe80::a9eb:c9b7:8b52:9567]) by
+ svr-chch-ex2.atlnz.lc ([fe80::a9eb:c9b7:8b52:9567%15]) with mapi id
+ 15.02.2562.057; Mon, 30 Nov 2026 08:54:50 +1300
+From: Chris Packham <Chris.Packham@alliedtelesis.co.nz>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, Mark Brown
+	<broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>, Feng Chen
+	<feng.chen@amlogic.com>, Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu
+	<han.xu@nxp.com>, Conor Dooley <conor.dooley@microchip.com>, "Valentina
+ Fernandez" <valentina.fernandezalanis@microchip.com>, Daire McNamara
+	<daire.mcnamara@microchip.com>, Haibo Chen <haibo.chen@nxp.com>, Jyan Chou
+	<jyanchou@realtek.com>, Yu-Chun Lin <eleanor.lin@realtek.com>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Pratyush Yadav <pratyush@kernel.org>,
+	"Michael Walle" <mwalle@kernel.org>, Takahiro Kuwano
+	<takahiro.kuwano@infineon.com>, Richard Weinberger <richard@nod.at>, Vignesh
+ Raghavendra <vigneshr@ti.com>, Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
+	"Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, Nicolas Ferre
+	<nicolas.ferre@microchip.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Yogesh Gaur
+	<yogeshgaur.83@gmail.com>, =?utf-8?B?Sm9uYXRoYW4gTmV1c2Now6RmZXI=?=
+	<j.neuschaefer@gmx.net>, Michal Simek <michal.simek@amd.com>
+CC: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Alvin Zhou
+	<alvinzhou@mxic.com.tw>, Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	"linux-spi@vger.kernel.org" <linux-spi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
+	"linux-stm32@st-md-mailman.stormreply.com"
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mtd@lists.infradead.org"
+	<linux-mtd@lists.infradead.org>, "linux-trace-kernel@vger.kernel.org"
+	<linux-trace-kernel@vger.kernel.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "openbmc@lists.ozlabs.org"
+	<openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 23/35] spi: realtek-rtl-snand: Drop redundant check
+Thread-Topic: [PATCH RFC v2 23/35] spi: realtek-rtl-snand: Drop redundant
+ check
+Thread-Index: AQHdfntO5zWrX1uk50u48O4I3Qyo+bdEoBcA
+Date: Sun, 29 Nov 2026 19:54:50 +0000
+Message-ID: <63409a27-5ee9-4fe4-8ce1-8c46cc62e23b@alliedtelesis.co.nz>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-23-5c93f5e5d630@bootlin.com>
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-23-5c93f5e5d630@bootlin.com>
+Accept-Language: en-NZ, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <ED466D67A0E5DF43B5D0EB3793C5CA8E@alliedtelesis.co.nz>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,36 +122,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-SEG-SpamProfiler-Analysis: v=2.4 cv=Hs/VGFTS c=1 sm=1 tr=0 ts=6b0c830b a=Xf/6aR1Nyvzi7BryhOrcLQ==:117 a=xqWC_Br6kY4A:10 a=drD7vYo3kbIA:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=P-IC7800AAAA:8 a=TN3tQTKVxuuONqAUpoAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=d3PnA9EDa4IxuAV0gXij:22
+X-SEG-SpamProfiler-Score: 0
 
-Add hercules deluxe optical glass illuminator support.
-
-Signed-off-by: Pierre MORVAN <ryarnyah@gmail.com>
----
- drivers/media/usb/gspca/sonixj.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/usb/gspca/sonixj.c b/drivers/media/usb/gspca/sonixj.c
-index 2e1bd2df8304..83dd99114ab8 100644
---- a/drivers/media/usb/gspca/sonixj.c
-+++ b/drivers/media/usb/gspca/sonixj.c
-@@ -2057,6 +2057,7 @@ static void setillum(struct gspca_dev *gspca_dev)
- 		reg_w1(gspca_dev, 0x02,				/* gpio */
- 			sd->illum->val ? 0x64 : 0x60);
- 		break;
-+	case SENSOR_OV7660:
- 	case SENSOR_MT9V111:
- 		reg_w1(gspca_dev, 0x02,
- 			sd->illum->val ? 0x77 : 0x74);
-@@ -2903,7 +2904,7 @@ static const struct usb_device_id device_table[] = {
- 	{USB_DEVICE(0x0471, 0x0328), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x0471, 0x0330), BS(SN9C105, MI0360)},
- 	{USB_DEVICE(0x06f8, 0x3004), BS(SN9C105, OV7660)},
--	{USB_DEVICE(0x06f8, 0x3008), BS(SN9C105, OV7660)},
-+	{USB_DEVICE(0x06f8, 0x3008), BSF(SN9C105, OV7660, F_ILLUM)},
- /*	{USB_DEVICE(0x0c45, 0x603a), BS(SN9C102P, OV7648)}, */
- 	{USB_DEVICE(0x0c45, 0x6040), BS(SN9C102P, HV7131R)},
- /*	{USB_DEVICE(0x0c45, 0x607a), BS(SN9C102P, OV7648)}, */
--- 
-2.53.0
-
+SGkgTWlxdWVsLA0KDQpPbiAyOC8xMS8yMDI2IDAzOjIyLCBNaXF1ZWwgUmF5bmFsIHdyb3RlOg0K
+PiBUaGUgY29yZSBhbHJlYWR5IHNhbml0aXplcyB0aGUgc3BpLW1lbSBvcGVyYXRpb25zLCB0aGlz
+IGNoZWNrIGlzDQo+IHJlZHVuZGFudCBzbyBsZXQncyBkcm9wIGl0Lg0KPg0KPiBTaWduZWQtb2Zm
+LWJ5OiBNaXF1ZWwgUmF5bmFsIDxtaXF1ZWwucmF5bmFsQGJvb3RsaW4uY29tPg0KUmV2aWV3ZWQt
+Ynk6IENocmlzIFBhY2toYW0gPGNocmlzLnBhY2toYW1AYWxsaWVkdGVsZXNpcy5jby5uej4NCj4g
+LS0tDQo+ICAgZHJpdmVycy9zcGkvc3BpLXJlYWx0ZWstcnRsLXNuYW5kLmMgfCAyICstDQo+ICAg
+MSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pDQo+DQo+IGRpZmYg
+LS1naXQgYS9kcml2ZXJzL3NwaS9zcGktcmVhbHRlay1ydGwtc25hbmQuYyBiL2RyaXZlcnMvc3Bp
+L3NwaS1yZWFsdGVrLXJ0bC1zbmFuZC5jDQo+IGluZGV4IDYxZmU1NGQ4MTY3YS4uZTIzOTQ4NDI4
+MDBiIDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL3NwaS9zcGktcmVhbHRlay1ydGwtc25hbmQuYw0K
+PiArKysgYi9kcml2ZXJzL3NwaS9zcGktcmVhbHRlay1ydGwtc25hbmQuYw0KPiBAQCAtNTQsNyAr
+NTQsNyBAQCBzdGF0aWMgYm9vbCBydGxfc25hbmRfc3VwcG9ydHNfb3Aoc3RydWN0IHNwaV9tZW0g
+Km1lbSwNCj4gICB7DQo+ICAgCWlmICghc3BpX21lbV9kZWZhdWx0X3N1cHBvcnRzX29wKG1lbSwg
+b3ApKQ0KPiAgIAkJcmV0dXJuIGZhbHNlOw0KPiAtCWlmIChvcC0+Y21kLm5ieXRlcyAhPSAxIHx8
+IG9wLT5jbWQuYnVzd2lkdGggIT0gMSkNCj4gKwlpZiAob3AtPmNtZC5idXN3aWR0aCAhPSAxKQ0K
+PiAgIAkJcmV0dXJuIGZhbHNlOw0KPiAgIAlyZXR1cm4gdHJ1ZTsNCj4gICB9DQo+
