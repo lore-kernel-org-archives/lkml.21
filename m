@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795955574;
-	b=o4pIdUPrXRvDHPyV6Yx3Pp/oIZHc0Lue9/Kj/DkyPoIn9FUQVzPyQbn8roMYBE4O7+i+
-	 zuQc2iBhYTVH77GbBjMQhLf9EbwUSAmO6m6bAJlB1XWEkgzThzOzoDn+TM/3jZvVnm3j2
-	 9oTKDnE7nsLLvyynhN9cBFC9C7SceA0uKN/5vbaHOY/6+kntx1h1hPkEGNDDmFugbeUXD
-	 SprfKznIyHnNv4+kywnz01Qm/IWBIk3GfDJxDoWQCN3A8313b6mnfmpjlzzL5O549JSob
-	 J8FciFUeEhglXDocF4tJTNZOXVkgtIhQHlgRKjX//edtZaJXUkvdh+VUQKqiB5HnA8w==
+	t=1795955575;
+	b=B1yWdap16CZi4+g6w8mpwWrZeZgNE+DwvYkK3GnPgP5jYeUz6dprDUoT9Bo0kCW3JlpT
+	 k0tJPo9AjGweeIlRCJ/6RXhYuZEzOUqTC9pm2ntiASQUXgJXGPTCfSZX+QgovIJmKQOnd
+	 vVHrQ6yqMNYNCiWpNaW4NpliRliMzXHO8Yyz3kdMYaT5l6g4F6DeXq30WQqVQSqKTcsqz
+	 aB3SRU8tJhgw8hH+HsjhaQM0Y3yunbpPK85IJmfIIOlpBbu/tBQIgblZq0Mr7K9RxhNdT
+	 Usdseovos2QX7bcM9jX8ynDxbEMAWOlHn+mJo/hhpnfimRYJOZDw4VFmcmE3fpkG0VA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955575;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=107069gqMKSgbM6B9Fsqe/jWgsBDx0b5IFQyEGcWY88=;
-	b=QKgiebXe4Tw3tLe1rejgtHmZwN6GTAD7tJEPr4zBrcP85jmnXsI4NkptSur5mk/ayxK0
-	 cM3yIUd6SSXsX0qqxRhths8jSB+qS9G0dwc3mtRufzhO/UAY3PkVJvpvO+yxL8SFzeV27
-	 hy3bKZHc7+kWwFV6QPIPJpR2d+QU71CZXTprmALZJJtTj7PidD5rfkYMsXXLWGKkJ9700
-	 6U5VimkVMFA+gRY82fOD9z+4yy02mT7vYr2F25EBu3Dd1W/F30LI23GDGdGIHrFbm72SP
-	 ds4pmYPZcTPHL7SX6smpCTa9f1+8cRMZtdMzUYKnn+kroL+JpiXeEtHFlMXbVeFs2QQ==
+	bh=QDlZe6sReqX44RhjzhchOMqOTUfGCzGNa8lUuW5SiVA=;
+	b=TtjFM5uEv3JGwmJyn/wwqOk+9ZgaiAqqh9M9/cC+ksVpaqzy/zSLvW2GX5exQ96TdhD7
+	 djcc048BNO+wXUhlfY9fj0/m+u81SnIOX8iw3srPRT9gqv6lUrwGGP7a+gmEp3E1JVzuP
+	 zzYChfzWsVhU35Msr2SDHjbKnDtTFSrzt6DU/Xa+PvnNoJfJIwpopFEy6zvTHYtvECah3
+	 bkYFB/CfkkgNlKaDHh0EkUT9ege4HwIjUJcNlSNbSCxHZHi3Hv9F2X2iQF7BnzK/vms2Y
+	 cNeneqzsk4GfvA8pYs+j1wC98BMC7Ijw8QY8ZjAOCGfqA87t7KotzcO33APvqfgW6Uw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWp4qIk1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqzGZxrP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9421606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A49606A32C;
 	Sun, 29 Nov 2026 12:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWp4qIk1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqzGZxrP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1795955574;
-	b=T9+QSfCHST+kNXfOu4V5U8nndYcWmnICUinJNROdC36F8qQICiyKYEsXnvo2lgEl1iVR
-	 +TgHO4xiAzVqHoRv1MoAbO0S4OsR/HoMEiCWt2DZWP74Jdq8BJaBhT+2bGXRvuz5wGy3p
-	 md5kAfq+a1oHsl636wRXQhReVSMn/2KFalR178DAAaNs90jOU1oPG5cx47BecP/prZqvv
-	 cUGXkPNSWo3l0TlgHTERN2gt9TcXQNJSzYBQkk2MqmUWiOorSGhuczPDIiuqIX7a2Cqx/
-	 hbcJIZdBBoDR9gnxdNi/K+tiN0xXpmH4NP/zw/Qg+sQz/lLp1PSPpeL3DZp+GwmAq3A==
+	b=ERcEHmeJVb4dwB811lHp6nnkHkjmv/RENBDX7So2XwUfRX7YNIFwBuKukyxfdMERMzzT
+	 x7E6vN1VdktH595JtpqAUyI8KONhY3d7UQdYLGZ6atB334kxzLx5leCDbl4zQ16AlH+RN
+	 kSOzqEttzQd61xH7ungSiRN4VLjgJFYtlDnRWDHc2NUgRJIl5IUOzNaKnb4e7ubCkWRao
+	 fGEpfivX/gRNABe/jDtdn6rUp+FI3xhgWfP2khfI+L7xcJCdpi9o9E5vJomASk3x1TW2g
+	 /83WjEP9btnYuNPbsDrX8oPbnPlIkxxNXyOmAU5Kd92OcRWWKQHn8/Ywe/3v46WGupQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1795955574;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=107069gqMKSgbM6B9Fsqe/jWgsBDx0b5IFQyEGcWY88=;
-	b=fxdyRqhspq4pf/SC0j5/nQ01Hj/5xpHMsJzYgJMnLQ1Hk+k/vzB6qlt0ajjI8ePnMXQf
-	 a3iWgFes/AFxOpRy1dX4/W8reMdNDvKcxIwbLqKWr9HUYSbH5sojnA5KPT4pwlHr1O1D4
-	 KkyUZy8g8DMWuV5hxRjTI9wlydL/eyhARX1WEhaFuSCtLcapuEZIcwbYzhdqMJu/xrueA
-	 frQo1xdIfwJHZaZdGoudQ/Z+G5SC7c4Pm//Q+pmUlomZNu32m3Yur32ED4T5RB8hUNmTa
-	 a3yShpOUcf6VrhseKQLeA9/tNfxRKaLDPYlwQHcyLYK1vZXafFyfD1BtFbsSB8b/QEw==
+	bh=QDlZe6sReqX44RhjzhchOMqOTUfGCzGNa8lUuW5SiVA=;
+	b=MGiY54iSka5DwRmAR6xycJnbx+LcAO/8Fid4GPxcP182qmYwE7mOulZ3+HxQrwI1wOIm
+	 TAhQzUHpdIfuwbZTTVh8kY69YpaPcug0vIWFIKJvJtZsdXQ7I03cLPwD8rWUHqkBty0tU
+	 1adsLdvsE3qEz0Xkuw21LAofMOrSym2vHmJBuIyuHeV5u8UTUL/p+72R3O216UhO74mjE
+	 nj3MfNWS+1MEeNX3BtZbTcqiCwiZWqAzXrMdpLfZoXkrh7SFi/kghBIPM7NJ3yKkXZAi/
+	 S6yw3vM+AqeYhyaE6AE5b7FV08C7Z1rYxc4jj1Q06qfUQWglHeumxm0qFY4oO6VgU2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0F21E1F00897;
-	Sun, 29 Nov 2026 12:32:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ECC181F00899;
+	Sun, 29 Nov 2026 12:32:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795955574;
-	bh=107069gqMKSgbM6B9Fsqe/jWgsBDx0b5IFQyEGcWY88=;
+	bh=QDlZe6sReqX44RhjzhchOMqOTUfGCzGNa8lUuW5SiVA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JWp4qIk1KqbLIKOzUxbJVz1nztmtQ+OEW0pD0WKS2AAwEJOVwGqar0J3pNFM6eNMt
-	 edf2L9UgAFQ0Cx4BHwqofsr2fywVgoh0nYrnYdCiAu5taP7q85Zp1JMph8byTwhk6w
-	 Lp7W7XVkNPz0wUGNSABfpGQ4KEmmpY4WRQmPW9ueeAP+xTRghwVTELci8hVZn0/yVK
-	 TWfmgrIhgIpy+QuKyxe3pOsBl6W+z/WtqSMXgH4cScX3Ff0pnpI5td1S9gH25PynAs
-	 JqcNOWWnv32/E74b9F5+adVSmeBLKSo32C7HjW8n2H9tCEsJIIpW5aErcsLmdw91Xr
-	 lY1QlWwP6iA0g==
+	b=HqzGZxrPoAdMc9gHMTEfo4Mve00Wzzir40E+uykd9RW29JS4lyBp9+8cJAV3S3uDS
+	 UbKk6jukqGLKCe4BNwuqwt4wLHRfNmO4J5Xb4ZDsKVchLL2mUSRHsB1Hj3Se9vY3sj
+	 9VAbBV/FhZVrngzntenx5xRbEFboE0eZZsScVlVuqf9tesd3YrfXeBIHy9oorkhl5G
+	 n/3DkixaASv/oZ2EBGqxktSCswH8uJQ9nZ6jqjiD812PpTQsvXF+JPSAVs9//5w3cC
+	 rOSeqdhYR/TO1ldsACsFflcTBeLIpZD6JieJmprQ4tRLqipMlxwkOgvWKRIoaHWlWM
+	 KCSl4Cvuqdrzw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5CC494E4B9;
-	Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C1DC04E4A9;
+	Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:26 +0800
-Subject: [PATCH v4 14/16] riscv: dts: spacemit: k3-pico-itx: enable the
- DisplayPort output
+Date: Sun, 29 Nov 2026 20:32:22 +0800
+Subject: [PATCH v4 10/16] drm/spacemit: add Saturn DPU DRM device driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,7 +84,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-14-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-10-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -112,11 +111,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=2172;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=10390;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=pgsMxWqCbTWfHSTUaQy95LeYWORQU+tAnM5iy8Ksy20=;
- b=ZNna+HoS4/1zlJG595PmNWNeRU8wD9VQvVyjFxnS0WSSjNvZXc0PwS54uY87V8yUL42zKqveo
- RuWWbUwnSR9Cdx+JnfLuFz6OMKOk8rUYJUn/siyLi3h8Sq2EwPXh4S2
+ bh=dGggTa5yfStidY4+X+uwIzQCPAB68/rRfk0DinNg95w=;
+ b=rR2U6Jgbl6Xjte5Axjk1OM3ZXtMZ+8DoTaKYz8jEW+JMah/174TA4W2wCYQgk0B66QjLM2q/C
+ 7RlT38BP2o9Ao2DsCD2FuTQghHHcH8jI8MBlLPGjfvr/MiTFO4fk7Cb
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -126,79 +125,321 @@ Reply-To: codykang.hk@gmail.com
 
 From: Cody Kang <codykang@vsit.ai>
 
-Pico-ITX brings the second DPU's output to a USB Type-C receptacle,
-as DisplayPort alternate mode. The mux and the PD controller in
-front of the receptacle are run by the on-board EC and the SoC only
-gets the HPD line back, so there is no connector node to link the
-output to. Enable that DPU and the DisplayPort controller it feeds.
+Add the DRM device for the SpacemiT K3 Saturn display processing unit
+and hook the driver up to the build. The SoC has two DPU instances;
+each drives one CRTC that scans out a single primary plane in linear
+RGB at up to 3840x2160@60 and feeds a downstream DP/eDP controller
+over an OF-graph endpoint. Buffers use drm_gem_shmem_helper. The
+display MMU reads each table entry as one 4 KiB page, hence the
+dependency on PAGE_SIZE_4KB. The AFBC/compressed decode path is not
+exposed and writeback is not implemented.
+
+The write-combining mapping of the scanout buffers is from Sarah Emery
+<sarah.emery@canonical.com>.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- sort the DisplayPort overrides into the file; name the pin group
-  child after its group
+- depend on PAGE_SIZE_4KB
 v3:
-- commit message: the output is the Type-C receptacle's DP alternate
-  mode, not a DisplayPort connector (Icenowy Zheng)
+- map scanout buffers write-combining (Sarah Emery); build the sg table
+  when a dumb buffer is created, so the zeroes it was cleared with are
+  written back before anything is drawn
+- bound framebuffers by what the RDMA registers can address instead of
+  by the largest mode (Icenowy Zheng)
+- stop the component match loop on the first error; depend on PM
+- add a GEM object wrapper carrying the display MMU table (Thomas
+  Zimmermann)
 v2:
-- no change
+- check for an ERR_PTR component match before
+  component_master_add_with_match() (Sashiko)
+- add a comment explaining why commit_tail waits for flip_done before
+  commit_hw_done (Sashiko)
 ---
- arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 11 +++++++++++
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 11 +++++++++++
- 2 files changed, 22 insertions(+)
+ drivers/gpu/drm/Kconfig                 |   1 +
+ drivers/gpu/drm/Makefile                |   1 +
+ drivers/gpu/drm/spacemit/Kconfig        |  19 +++
+ drivers/gpu/drm/spacemit/Makefile       |  12 ++
+ drivers/gpu/drm/spacemit/spacemit_drm.c | 203 ++++++++++++++++++++++++++++++++
+ 5 files changed, 236 insertions(+)
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-index dda420900aa2c..b32bd23c86ddb 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-+++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-@@ -6,6 +6,7 @@
- #include <dt-bindings/gpio/gpio.h>
- 
- #include "k3.dtsi"
-+#include "k3-display.dtsi"
- #include "k3-pinctrl.dtsi"
- 
- / {
-@@ -239,6 +240,16 @@ &combophy {
- 	status = "okay";
- };
- 
-+&dp1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&dp1_1_cfg>;
-+	status = "okay";
+diff --git a/drivers/gpu/drm/Kconfig b/drivers/gpu/drm/Kconfig
+index 61111d50b1c65..76abdfb25dc44 100644
+--- a/drivers/gpu/drm/Kconfig
++++ b/drivers/gpu/drm/Kconfig
+@@ -345,6 +345,7 @@ source "drivers/gpu/drm/renesas/Kconfig"
+ source "drivers/gpu/drm/rockchip/Kconfig"
+ source "drivers/gpu/drm/sitronix/Kconfig"
+ source "drivers/gpu/drm/solomon/Kconfig"
++source "drivers/gpu/drm/spacemit/Kconfig"
+ source "drivers/gpu/drm/sprd/Kconfig"
+ source "drivers/gpu/drm/sti/Kconfig"
+ source "drivers/gpu/drm/stm/Kconfig"
+diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
+index 2c6bc093a923a..d0ef32d224382 100644
+--- a/drivers/gpu/drm/Makefile
++++ b/drivers/gpu/drm/Makefile
+@@ -204,6 +204,7 @@ obj-$(CONFIG_DRM_MSM) += msm/
+ obj-$(CONFIG_DRM_TEGRA) += tegra/
+ obj-$(CONFIG_DRM_STM) += stm/
+ obj-$(CONFIG_DRM_STI) += sti/
++obj-$(CONFIG_DRM_SPACEMIT) += spacemit/
+ obj-y 			+= imx/
+ obj-$(CONFIG_DRM_INGENIC) += ingenic/
+ obj-$(CONFIG_DRM_LOGICVC) += logicvc/
+diff --git a/drivers/gpu/drm/spacemit/Kconfig b/drivers/gpu/drm/spacemit/Kconfig
+new file mode 100644
+index 0000000000000..74a9d8c0e04f2
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/Kconfig
+@@ -0,0 +1,19 @@
++# SPDX-License-Identifier: GPL-2.0
++
++config DRM_SPACEMIT
++	tristate "DRM support for SpacemiT display controllers"
++	depends on DRM && OF && MMU
++	depends on PM
++	depends on PAGE_SIZE_4KB
++	depends on ARCH_SPACEMIT || COMPILE_TEST
++	select DRM_CLIENT_SELECTION
++	select DRM_KMS_HELPER
++	select DRM_GEM_SHMEM_HELPER
++	select REGMAP_MMIO
++	help
++	  Choose this option if you have a SpacemiT SoC with the Saturn
++	  display processing unit, such as the K3. The DPU scans out
++	  framebuffers through its private display MMU and feeds a
++	  DisplayPort or embedded DisplayPort controller.
++
++	  If M is selected the module will be called spacemit-drm.
+diff --git a/drivers/gpu/drm/spacemit/Makefile b/drivers/gpu/drm/spacemit/Makefile
+new file mode 100644
+index 0000000000000..b3b148000cf7b
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/Makefile
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: GPL-2.0
++
++spacemit-drm-y := spacemit_drm.o \
++		  spacemit_crtc.o \
++		  spacemit_cmdlist.o \
++		  spacemit_planes.o \
++		  spacemit_dmmu.o \
++		  dpu/dpu_saturn.o \
++		  dpu/dpu_saturn_hee.o \
++		  dpu/saturn_fbcmem.o
++
++obj-$(CONFIG_DRM_SPACEMIT) += spacemit-drm.o
+diff --git a/drivers/gpu/drm/spacemit/spacemit_drm.c b/drivers/gpu/drm/spacemit/spacemit_drm.c
+new file mode 100644
+index 0000000000000..45543e44cadf5
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_drm.c
+@@ -0,0 +1,203 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#include <linux/component.h>
++#include <linux/of_graph.h>
++#include <linux/slab.h>
++
++#include <drm/drm_atomic_helper.h>
++#include <drm/drm_dumb_buffers.h>
++#include <drm/drm_fbdev_shmem.h>
++#include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_gem_shmem_helper.h>
++#include <drm/drm_of.h>
++
++#include "spacemit_crtc.h"
++#include "spacemit_dmmu.h"
++#include "spacemit_drm.h"
++
++#define DRIVER_NAME	"spacemit"
++#define DRIVER_DESC	"SpacemiT SoC DRM driver"
++#define DRIVER_MAJOR	1
++#define DRIVER_MINOR	0
++
++static void spacemit_drm_atomic_commit_tail(struct drm_atomic_commit *old_state)
++{
++	struct drm_device *dev = old_state->dev;
++
++	/*
++	 * Enables before planes, and planes on active CRTCs only: the DPU is
++	 * powered from atomic_enable to atomic_disable.
++	 */
++	drm_atomic_helper_commit_modeset_disables(dev, old_state);
++
++	drm_atomic_helper_commit_modeset_enables(dev, old_state);
++
++	drm_atomic_helper_commit_planes(dev, old_state,
++					DRM_PLANE_COMMIT_ACTIVE_ONLY);
++
++	/*
++	 * Flip first, hw_done second: each channel has two command lists
++	 * written alternately, and the engine may re-read the previous one
++	 * until the next CFG_RDY has been consumed. Holding the next commit
++	 * back until this one's vblank keeps it from rewriting a list still
++	 * in use.
++	 */
++	drm_atomic_helper_wait_for_flip_done(dev, old_state);
++
++	drm_atomic_helper_commit_hw_done(old_state);
++
++	drm_atomic_helper_cleanup_planes(dev, old_state);
++}
++
++static const struct drm_mode_config_helper_funcs spacemit_drm_mode_config_helper = {
++	.atomic_commit_tail = spacemit_drm_atomic_commit_tail,
 +};
 +
-+&dpu1_crtc0 {
-+	status = "okay";
++static const struct drm_mode_config_funcs spacemit_drm_mode_config_funcs = {
++	.fb_create = drm_gem_fb_create,
++	.atomic_check = drm_atomic_helper_check,
++	.atomic_commit = drm_atomic_helper_commit,
 +};
 +
- &eth0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&gmac0_rgmii_0_cfg>, <&gmac0_phy_0_cfg>;
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index cb4f4f4e33aff..7a3b357dd9537 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -11,6 +11,17 @@
- #define K3_GPIO(x)	(x / 32) (x % 32)
- 
- &pinctrl {
-+	/omit-if-no-ref/
-+	dp1_1_cfg: dp1-1-cfg {
-+		dp1-1-pins {
-+			pinmux = <K3_PADCONF(24, 6)>;	/* dp1 hpd */
++int spacemit_drm_mode_config_init(struct drm_device *drm)
++{
++	int ret;
 +
-+			bias-disable;
-+			drive-strength = <25>;
-+			power-source = <3300>;
-+		};
-+	};
++	ret = drmm_mode_config_init(drm);
++	if (ret)
++		return ret;
 +
- 	gmac0_rgmii_0_cfg: gmac0-rgmii-0-cfg {
- 		gmac0-rgmii-0-pins {
- 			pinmux = <K3_PADCONF(0, 1)>,	/* gmac0_rxdv */
++	drm->mode_config.min_width = 1;
++	drm->mode_config.min_height = 1;
++	/*
++	 * Framebuffer bounds come from the RDMA register widths: a 16-bit
++	 * byte stride (16383 pixels at 32 bpp) and 16-bit image dimensions.
++	 * The 3840x2160 output limit is enforced per CRTC in mode_valid.
++	 */
++	drm->mode_config.max_width = SPACEMIT_DPU_MAX_FB_WIDTH;
++	drm->mode_config.max_height = SPACEMIT_DPU_MAX_FB_HEIGHT;
++
++	drm->mode_config.funcs = &spacemit_drm_mode_config_funcs;
++	drm->mode_config.helper_private = &spacemit_drm_mode_config_helper;
++
++	return 0;
++}
++
++static void spacemit_gem_free(struct drm_gem_object *obj)
++{
++	spacemit_dmmu_release(obj);
++	drm_gem_shmem_free(to_drm_gem_shmem_obj(obj));
++}
++
++/* drm_gem_shmem_funcs with a free that also drops the DMMU table. */
++static const struct drm_gem_object_funcs spacemit_gem_funcs = {
++	.free = spacemit_gem_free,
++	.print_info = drm_gem_shmem_object_print_info,
++	.pin = drm_gem_shmem_object_pin,
++	.unpin = drm_gem_shmem_object_unpin,
++	.get_sg_table = drm_gem_shmem_object_get_sg_table,
++	.vmap = drm_gem_shmem_object_vmap,
++	.vunmap = drm_gem_shmem_object_vunmap,
++	.mmap = drm_gem_shmem_object_mmap,
++	.vm_ops = &drm_gem_shmem_vm_ops,
++};
++
++static struct drm_gem_object *spacemit_gem_create_object(struct drm_device *drm,
++							 size_t size)
++{
++	struct spacemit_gem_object *sgem;
++
++	sgem = kzalloc_obj(*sgem);
++	if (!sgem)
++		return ERR_PTR(-ENOMEM);
++
++	mutex_init(&sgem->tbl_lock);
++	sgem->base.map_wc = true;
++	sgem->base.base.funcs = &spacemit_gem_funcs;
++
++	return &sgem->base.base;
++}
++
++/*
++ * A new buffer's pages are cleared through the cached linear map, while
++ * everything drawn afterwards goes through a write-combining mapping. Build
++ * the sg table now: mapping it writes the cached zeroes back before anything
++ * is drawn. Left to the first scanout, they would land on top of the picture.
++ */
++static int spacemit_gem_dumb_create(struct drm_file *file,
++				    struct drm_device *drm,
++				    struct drm_mode_create_dumb *args)
++{
++	struct drm_gem_shmem_object *shmem;
++	struct sg_table *sgt;
++	int ret;
++
++	ret = drm_mode_size_dumb(drm, args, 0, 0);
++	if (ret)
++		return ret;
++
++	shmem = drm_gem_shmem_create(drm, args->size);
++	if (IS_ERR(shmem))
++		return PTR_ERR(shmem);
++
++	sgt = drm_gem_shmem_get_pages_sgt(shmem);
++	if (IS_ERR(sgt))
++		ret = PTR_ERR(sgt);
++	else
++		ret = drm_gem_handle_create(file, &shmem->base, &args->handle);
++
++	/* On success the handle holds the reference. */
++	drm_gem_object_put(&shmem->base);
++
++	return ret;
++}
++
++DEFINE_DRM_GEM_FOPS(spacemit_drm_fops);
++
++const struct drm_driver spacemit_drm_drv = {
++	.driver_features = DRIVER_GEM | DRIVER_MODESET | DRIVER_ATOMIC,
++	.fops = &spacemit_drm_fops,
++
++	.gem_prime_import_sg_table = drm_gem_shmem_prime_import_sg_table,
++	.dumb_create = spacemit_gem_dumb_create,
++	.gem_create_object = spacemit_gem_create_object,
++	DRM_FBDEV_SHMEM_DRIVER_OPS,
++
++	.name		= DRIVER_NAME,
++	.desc		= DRIVER_DESC,
++	.major		= DRIVER_MAJOR,
++	.minor		= DRIVER_MINOR,
++};
++
++int spacemit_drm_of_component_probe(struct device *dev)
++{
++	struct component_match *match = NULL;
++	struct device_node *remote, *ep;
++
++	/* The DPU is the drm root: its OF graph names the DP/eDP components. */
++	for_each_endpoint_of_node(dev->of_node, ep) {
++		remote = of_graph_get_remote_port_parent(ep);
++		if (!remote)
++			continue;
++		if (of_device_is_available(remote))
++			drm_of_component_match_add(dev, &match,
++						   component_compare_of,
++						   remote);
++		of_node_put(remote);
++		if (IS_ERR(match)) {
++			of_node_put(ep);
++			return PTR_ERR(match);
++		}
++	}
++
++	if (!match)
++		return dev_err_probe(dev, -ENODEV,
++				     "no downstream component available\n");
++
++	return component_master_add_with_match(dev, &spacemit_drm_master_ops,
++					       match);
++}
 
 -- 
 2.43.0
