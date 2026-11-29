@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.144.164.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990376;
-	b=NicoRSaGnylOpxiE+/L3BTTSDI5/cHNgkkjDkzq7tjz1AqCy575UUN/XfKvCYI6CFXev
-	 cK9aiOggZyz10wXNj4+vSdo5CHk/sKALSPlATOnLOfYsxfDa2GrLMRgs5II1BBGhyFh1+
-	 SdJ/sY6uJzMszb7TjIjrRPvhEvwpJT6lxX8SOWkxKMNGcd23dJ7QW2KYCOsNrm0eKCSiW
-	 O0l8JWE+mWJfS44GESv4f99INxZG6QM5ePLLQG1P/i1KNzOGC9Xn8I7tSA9xsA4brlpOd
-	 U73d42wexrP+b4dGwNfwqzPDzzBGpC6//7IVjDJNAAoxkxCyKCQUlJHiqKzOm5eGN+Q==
+	t=1795990407;
+	b=Fob5Zcqwq6zchm5eieIs0jkIkjwnXx5SOPweaDV8Y2M8fdQqjTxmEAwaAog4guPOexDj
+	 oocB/MaY3tFTMMPv+o6itiYJMdB2ZcPTnTWT9RnW8Jg7GwceJLF7tZAd4LUPV0kapgBjF
+	 3U7Wr8IAiacEcgUWJqh48LPS2ZVVJlJvoR24uGDWha+tF6EDJ+PyNdnSCU6hgxpjmQoKb
+	 kVxHiMYCAFGa35iZGawoYgW0S4+TufWb6aABQdd4DeL781vu43i05HahDnuGvwMnt67Y6
+	 GZxYzMiv9ltQEc8MY6a579WUlhUcXdaI/hmoInbpIaSOj+LovczeZ5o7sCBemlhGE9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990376;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2py5Grriz8RKgUnBY+fkVBBh4YEi9cu14eJThwGtTDo=;
-	b=rtzTMPduGmJm5kbceDD5UUaL6nCVvK/IocgS00+3RYJ6RPpnl6En91jwEa/WycUUYf9X
-	 RepEfrbDhfg0iud9456skfxBSyppLdDnfuehnvMlsz9qbqlOkFoMsnUSg3LmL9sIu7ZMk
-	 q6bdA0d8GPe21KbMn/TbMsyqwUsFMx77Rg0HO/wJMLgSDfR6q0pYltwnw8wmabMFn8MDX
-	 7FBAJG2IzUebpEUU25kvW4qmyNuDBZNJh0zU/YoaSWr9lHEGjSc8LogKQMUevmgQxn/Vz
-	 8jEzMlOgNStUnlduLeyGKlJVHkusFqpL7p9Iik83ApVE8J1y1eP54hHK4/S/2Eetymw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990407;
+	h=DMARC-Filter:Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+tM39PLfWiPqbg0KUb63uPCJqU62iQs7JGEsJxRt2U8=;
+	b=Ayxhvq7V2hq3YsLuWIIA9/d9ytLU3N+d6NAZY40Hm9lknaHtV6LYeoaJs6WWk3xGULzI
+	 vlp8OSVDs9lDk1zzcujmUT1Vx1URdhTPyAumwxTjNilYfkv/xLqvdydEqw5YjVcT7icZw
+	 rnVhthnghNRjqyV/STnYfN+YLA8nGlbjUNKF9AvMKjlJugjJ9hmrHcts4kzvJoSKwmV8A
+	 aW0wUljbJUGCef7URf4RqopcLotx4k/CIwRV3MJP/v6Xh8GpVGTD4Z9oYWbswZwwbtIP3
+	 EVJ68D7GEMsJR4MYxXEnkTPnSlGFKjRLMxcVk670beUKwPqXb+5nXHJUMEV3/rGOrig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2cFrYkS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=somainline.org;
+	spf=pass smtp.mailfrom=somainline.org;
+	arc=none smtp.remote-ip=5.144.164.164
+Received: from relay03.th.seeweb.it (relay03.th.seeweb.it [5.144.164.164])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70705606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:12:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2cFrYkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3331F0092A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:12:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795990376;
-	bh=2py5Grriz8RKgUnBY+fkVBBh4YEi9cu14eJThwGtTDo=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=c2cFrYkSiAoXcZlgbxq5auMA/Ebg3Sgt82aE+LqV8WzVF8ABn9QyU196U2Iz8hBLT
-	 J/G4BNJoKq9ahoNc8bQvQUctnr9bWb547h3mb873e/ixTi8js1wzWzP/yFaGPDNd8c
-	 FT5NTb+DPAOCTt77gl0Z5p1LUVKkeZn0OnntGT9bVXBWYdml4GUAUuMrz9MeS54HeG
-	 lqO7RrwOyFhoxYLr/0NfD23PARff5qpdAVP/DTr8Q2lBH1rjdOf3M9XigTqSG3IyoO
-	 6Qgd6P1CCZD5gr5YgvAZOmz2es7+v6gY710IsDdt5ggy4Tp5gSUkEFHsQdXxgWbJb4
-	 9mH4BZm6rr2xg==
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b596afb4c5so11431304a12.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:12:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFNU7OlCiF0s45hWEW3DajEuaTuY0N09K0x28sgqzcul7TlXq8K67WgWolA1cl0NEdHwAOFUcvUyc2xi2Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8YL+dOvAOl2BYxEoyjm1caZgnNf7pkhMuJJ5eOaMJ0JHhYg6S0
-	X6abUTz8tGkCcTlXPg1N3vcLPRhYS3/axFr6PuOaRBFG8CaybmRkRnzgi/a3oKcWlyWXIRtWSck
-	neyQKzCFH3X2h8kzqxIGbCyF+XyjP0Ugd1tHRRcRJ/w==
-X-Received: by 2002:a17:906:1103:b0:c41:1e13:4ba9 with SMTP id
- a640c23a62f3a-c513a52dc83mr1835465466b.6.1795990374614; Sun, 29 Nov 2026
- 14:12:54 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FEF5606A32A
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:13:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FEF5606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=somainline.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=somainline.org
+Received: from ehlo.thunderbird.net (94-211-6-86.cable.dynamic.v4.ziggo.nl [94.211.6.86])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by m-r1.th.seeweb.it (Postfix) with ESMTPSA id 6D6781F89B;
+	Sun, 29 Nov 2026 23:13:17 +0100 (CET)
+Date: Sun, 29 Nov 2026 23:13:18 +0100
+From: Marijn Suijten <marijn.suijten@somainline.org>
+To: alex.andries.aa@gmail.com,
+ =?UTF-8?Q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org,
+ =?UTF-8?Q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Subject: Re: [PATCH] drm/msm/dpu: use single DSC encoder when slice_count is 1
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
+References: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
+Message-ID: <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,71 +62,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
- <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
- <awfLp4H_pyefSM5v@fedora> <CAKEwX=O2d4KKzvmReuv3x4TPX+NGSN4WUmuWY-OtANse+=sNVg@mail.gmail.com>
- <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
-In-Reply-To: <CAMgjq7AAQT25Xmdua_+HjgwsAOJifaZj4PmhMBeeRmqPF+ODtw@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Sun, 29 Nov 2026 14:12:42 -0800
-X-Gmail-Original-Message-ID: <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
-X-Gm-Features: Aa3M54p4CoYpzCWzttfelWIfC5jkfsYxWoUPiYA9WWfDHsSgcaMxhkmLqxVAbnQ
-Message-ID: <CACePvbUZ=FqqMaomj7LK-7SMtPQDTw7hVJg_prtcBi3X+QfK8A@mail.gmail.com>
-Subject: Re: Virtual Swap Sync
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Nhat Pham <nphamcs@gmail.com>, Luka Bai <lukafocus@icloud.com>, 
-	Baoquan He <baoquan.he@linux.dev>, "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Barry Song <baohua@kernel.org>, YoungJun Park <youngjun.park@lge.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
-	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
-	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
-	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
-	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
-	Yosry Ahmed <yosry@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 9:25=E2=80=AFAM Kairui Song <ryncsn@gmail.com> wrot=
-e:
+On 19 November 2026 01:47:58 CET, "Alexandru Andrie=C8=99 via B4 Relay" <de=
+vnull+alex=2Eandries=2Eaa=2Egmail=2Ecom@kernel=2Eorg> wrote:
+>From: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
 >
-> On Fri, Nov 27, 2026 at 1:30=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wro=
-te:
-> > Hmm maybe I missed that notifications? Apologies if that's the case -
-> > I do remember letting you in but I wasn't sure at which time. But you
-> > were eventually in right? I remember you commenting on some
-> > overcommiting stuff.
-
-He was admitted to the meeting late, and the same thing happened with
-his rejoining attempt from the waiting room.
-
-> TBH It's unfortunate that Baoquan missed about half of the meeting :(
-> , a lot of shared context was lost there. We can have another sync to
-> get everyone back on the same page.
-
-I took the liberty of sending an invite for this coming Thursday
-Pacific time. Let's put some discussion there. I would also like to
-discuss some other swap-related topics there as well. Sorry for the
-repeated event spam. I will set an end date properly next time.
-
-> On the tiering topic, we've recently seen an increasing growing demand
-> for swap tiering, due to LLM sandboxes. This is fairly new to me too,
-> I mean the underlying tech stack itself is nothing new, but the
-> requirements are quite different, and tiering fits really well there.
+>dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
+>catalog->dsc_count >=3D 2, even when the panel only uses a single DSC
+>slice (dsc->slice_count =3D=3D 1)=2E
 >
-> I do hope we can collaborate better on this.
+>A single slice cannot be split across two DSC encoders: merge mode
+>halves the per-encoder input width below slice_width and, on DPU 7=2E0+,
+>computes num_active_slice_per_enc =3D dsc->slice_count / 2 =3D 0 in
+>dpu_hw_dsc_config_1_2(), dividing by zero in
+>_dsc_calc_output_buf_max_addr()=2E
+>
+>Require dsc->slice_count >=3D 2 before selecting 2 DSC encoders on a
+>single interface so single-slice panels use 1 DSC encoder=2E
+>
+>Fixes: b6090ffb30f3 ("drm/msm/dpu: Fall back to a single DSC encoder (1:1=
+:1) on small SoCs")
 
-Yes, the VM usage and the LLM sandboxes are something I am very
-interested in supporting as well. Let's see some proposals.
+Your AI hallucinated the wrong fixes tag=2E
 
-Chris
+Before that commit, everything was assumed to be 2 and my patch makes a sp=
+ecific attempt to not change any of the original fauly behaviour except whe=
+n there is truly no more than 1 DSC encoder in the topology (not even when =
+it's already reserved in RM, that's the next step)=2E
+
+>Cc: stable@vger=2Ekernel=2Eorg
+>Signed-off-by: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+>---
+>Testing:
+>- Tested on a Xiaomi MIX 4 (SM8350, DPU 7=2E0) with a 1080x2400@120Hz
+>  single-DSI single-slice DSC panel; dual-DSI topologies were not
+>  hardware-tested=2E
+>
+>AI disclosure:
+>- Debugged and drafted with assistance from Gemini 4 Carbon
+>  (Antigravity), and reviewed and tested on hardware by the submitter=2E
+>---
+> drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec | 5 +++--
+> 1 file changed, 3 insertions(+), 2 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec b/drivers/gpu/=
+drm/msm/disp/dpu1/dpu_encoder=2Ec
+>index 0a6be69a3e83=2E=2Effccee6b41f1 100644
+>--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
+>+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
+>@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder=
+ *drm_enc,
+> 		/*
+> 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
+> 		 * when Display Stream Compression (DSC) is enabled,
+>-		 * and when enough DSC blocks are available=2E
+>+		 * and when enough DSC blocks and slices are available=2E
+> 		 * This is power-optimal and can drive up to (including) 4k
+> 		 * screens=2E
+> 		 */
+> 		WARN(topology->num_intf > 2,
+> 		     "DSC topology cannot support more than 2 interfaces\n");
+>-		if (topology->num_intf >=3D 2 || dpu_kms->catalog->dsc_count >=3D 2)
+>+		if (topology->num_intf >=3D 2 ||
+>+		    (dpu_kms->catalog->dsc_count >=3D 2 && dsc->slice_count >=3D 2))
+> 			topology->num_dsc =3D 2;
+> 		else
+> 			topology->num_dsc =3D 1;
+>
+>---
+>base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+>change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
+>
+>Best regards,
+>-- =20
+>Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
+>
+>
+
