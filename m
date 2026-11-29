@@ -1,93 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940074;
-	b=pFEQnnRzG/aO9O0nxCD+ibidQSB7B9uHJahirfPa98eUJKvjiTkAesKbBUoHoHUsJqZo
-	 BvDGxf4UxbEFmwkkjDpgDY4hZ2tlVc9cOgWOKE2btH/W/JcgYT7h0hmdG65QqrdBeC0a2
-	 VLg2+0bF6NmQAULaj7OPH53fC7usvx8DGWj8Fk3co+sNE1Ewx2+g93SDOEY1Gcn3aXVjx
-	 enMiIGAKB93d3WRvDAx3BOZBxKYhhn/aj57RjSZvB6WX0C6SLKmNuPO6kAmtajyyU3Y04
-	 I0cIOos089oCHTr1X+ieg2V5aNUqB50YuRY+QnLyKKOLtMMZbBmTOQDYw6IUTsTGpIQ==
+	t=1795940191;
+	b=kmmSIq+dnm3YQw4d81DiGRO4yv95S/s0RyeecA41ctRK8IhETMDrOyuGz8jpKy8/GNgz
+	 Mnyz2CyzCtgALk/6zqak0eyPSF8+89JrNZxX8baDHXnTZIm3lehcrqYfiHI0JvmAznt37
+	 WqH+R12j+Ytl0k8Yye4H0xTJRCGgie7kN8D+sp6R3ZMG3am3thk93QpBtQNLN1WKQKL2F
+	 6qXG7Uvw/Z2ungdMBreQJTh4Mqhxn9OHI6Ne4kLLCEmFO5VsaHe0V5tGt1+PRWEaN8fO/
+	 1p4iKUgfCxkOPWpzCwWXPOGhffa2djbM67AyDIZOy2ZpWGdxPJ5NDC2ZUT6bCkFxJ4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/QvUUHq5MHgPDerkjfLFLDmIMtMc1CwI71GA0Np0Gx8=;
-	b=fA4Gu/YLbYD17UfJIvo4r5t1i8iI+4P8/aLCdP+djN1da7c3WQ8GnIqGlQT4EaZUexjr
-	 mSS5WqIapxMYGYEINoJ12lLNO3AD4kVQO2lYlgyWwOeTS08b/7p0dIBRIyNYlKTi34cUa
-	 24dw1oF5pLrHaS7ePHUZ+NarFndQQUM4dSeZ8tJsHaaXoyWUvzbmKkPTQV0p5X11b2CkK
-	 gAOVY5BOREvjKu6scI2scAWH9n64QoQ5WcrnTsJhtGdn+pRs/3wiPzOmdNQdoh0OZ5InT
-	 jodlN1XX+RGLF7f3RniUx3zLPKCUt/kQt0XS8xBITGzJC5HOUAXcw3OWGJqSDDMedcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940191;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NcHQ0uQSP4WcuxxgnAAG6KB6s3/c5VB/8CtTd5+Ujgg=;
+	b=OmSR1NKIM2BhJMym4c1gpknI8Wz9VmHOqhnFIK5GDNqB27E+vp6tQmt+brGteZCv1ytM
+	 4nutqRSaX8auXyxnbEoTtN0Ed7Yw6kpS+gxG/u60lRonytR5N7jG8u/VHo2NSQEI1+Vfh
+	 92LhuEja11YLTfIg7Sa5TXB41EppRx27xivJutxG7BuGBmV4kOnQH75eOCqtYCIjIlHfv
+	 vC4gQ2Ucu2shvI+xxnOCXVhbRkbPgOaHWGDaxMUjNAM1ExITyl88TLKg29zW3lEkMC8KN
+	 fp6H50FmttOx/Z9vXu20w40Jm/jIcV0qdWyndna8zO+z3Fwla8dHl/PJVcp31I2dj+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOBXOLOF;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mj7LHmNm;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AE7606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76AE7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBF5606A323;
+	Sun, 29 Nov 2026 08:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBF5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IOBXOLOF
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b59dfe466bso1920148c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:14:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795940073; x=1796544873; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/QvUUHq5MHgPDerkjfLFLDmIMtMc1CwI71GA0Np0Gx8=;
-        b=IOBXOLOFBCb5FhZ09B8l4nKyU7D362ho+nCHGMmuP8bcqD73vHFtCcPKegU/76XBmo
-         qt83vjVp2OJiTZS+bValIbUuSWN9wwKJfaPAAKeniALDlFoDZHuIP7y0eS25Qk7YUSjg
-         cPWi8D87XbOcP2YmItxVnDNoM5uEB309bOPl9h/dM4J7o0T0tu5BMjrHEvrofFdAbvFL
-         ZJZn1zW4xE1726dl5mWfYrSIOMBso6O9ZJNDbVQQFT0HJBDuF7y0Oq+nKSsFGS27xSrC
-         emNrezrnMYgosWvR06prBx1hfaoxrknrVgmL4EtZDTkDmeViFTYx0AY19XtSboahnIol
-         Vk/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795940073; x=1796544873;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/QvUUHq5MHgPDerkjfLFLDmIMtMc1CwI71GA0Np0Gx8=;
-        b=Zj2WrLGabh27prVCN6OZ0K8CSFhCSJkobM9730IruRPIWUjiYiwcC9YNuZYVUsQMTn
-         ZsB/mrkgFUErNMj0r9BjnihQWI2euEZKHQYdeA00kfIstKXCaur/Lf0llHoW3vsjQXPK
-         02uyNg3vFmXuCxX4YylMGOU8uicnRPr0b1LA8ybOsgcagGm/5DNjBLw6apxxrH0PTcSb
-         8ImaNFtTIqIB979ApimtFIpi33SSyT+9gJm+/48aeUM2q51IMcTsx49FdrSGznGZpd0M
-         b8atqtI3NKtDeyDQ0VmaFcGGleHNMOstfjRRVbwibzdoKAUozfkCygweJH7HHGvsQ406
-         I7Zg==
-X-Forwarded-Encrypted: i=1; AL+hErHnn3k0//+d2+aUX5c6S+zX8kvAynM1WYI06K5cZDHC0q5Z6FqjV4cNWwJdqpbAyZ91COZzPRx/OWZHPH8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/4keJqkEh017AXiAuEZfG6SYgSX/J3/cbIlvQQ5A9Ko0sbkq+m
-	2me4VZwxBs7hnwEFSjaIyqtReFmMN15Erb+VaGL+KBu+P9Z4ruBW5dEW
-X-Gm-Gg: AZFdTZf0nYd1d/gYYnLJGacKf/wU6H0xwcE9mHpHbBPE8bbZ+7E7FIJM+vinpnavwqF
-	4dVxx66NYmkozpiUyslbU0g2NHnhRbjfS4U5CxDHEdXAnnCLA0tqF2ZRYCUDYTPSQCcfURgNqLs
-	k7bQW7qvtKwjPb/cahw5qGoDFNgLU6Y9wO7S7iSEJgiuPMmpRpsD+mbgro7sw6leP7DOOb3S9f6
-	cjNVgY46OLteLEleLa36YabX9Yy9a8tyrVpQEQfaPxL+ej5Tg1nfCK9AVL+Is+kZXbcUb/76RGG
-	5Z+qOtSUKFX94PLIWWV6NqMHEn0vFdrueB2opIO1ROVTFVh4NmnyxDIELVfXgx80Lgx87LgzbAW
-	8gGIvy/ti1RZb+Wo6YmaQzrHWBtBkbnPUmSXr35OpAnTbgTpHvft6RqAqYOOpuDhH67h4wUcRf6
-	jtmpOnv2P3Vkeq3fqPfleRwZ9T2Q14gBJyJ+hLEzzugoNEL0lmBi7oUj21eRGVZl1Lh0uM3TcUI
-	VfmRlS1+wi6Fs73lQBQFMQ1DFOiffX4NTWl6uNyN88slVFr2aq3GmnOF0Fj1z7e5adb1pcdq1Om
-	LTVUn31x/SSf/MUdcO/pxoavoMBf9w3eNZL8VwjyNhzfRNk=
-X-Received: by 2002:a05:7022:906:b0:1a4:c892:b14f with SMTP id a92af1059eb24-1b556904c50mr38228179c88.29.1795940073377;
-        Sun, 29 Nov 2026 00:14:33 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b59d8c0cafsm15513968c88.7.2026.11.29.00.14.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 00:14:33 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] thermal/drivers/airoha: put the chip-scu node on syscon lookup failure
-Date: Sun, 29 Nov 2026 15:14:27 +0700
-Message-Id: <20261129081427.3141090-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mj7LHmNm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795940191; x=1827476191;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=I7/aWABCnH7qZjsXvUYr/Izp6cPbcZf744nj5u97nAg=;
+  b=Mj7LHmNmRFyjZHOYYf/1r07YIXn8Wxa/6XmYW8aGXqzVP/h0FWkn8Jec
+   ad4QmHPj1p/5syGxiNIlkZIIvxODNdC/ZUD+iV7AyUfyMZuj9d0R54g9d
+   FHAhSa6y8sPeRaoPo+ija5Qe5LiSDDGSo0NNNBJrup5qc6R/z801edf5h
+   8VTO4sP19xCGjt7UuTzRVHbM9IocEjI1W5IvvwDx+T8wFEWQcqGJTMipr
+   jV4FCxhfc2GiLya6mvG4zbxywD9HqJUSPt+ETnuQTAAJJ4FzZDZnaVJrH
+   7b28Qv48rn9dmXkc51TRF2kCckLNESP19dEMJEuIPaBz+21O2FC4MK8/R
+   Q==;
+X-CSE-ConnectionGUID: iDIUKRq0QAOwDEvoMDyzqQ==
+X-CSE-MsgGUID: 3RHOVPiUSum2dVeNgOhECA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4628821"
+X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
+   d="scan'208";a="4628821"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 00:16:30 -0800
+X-CSE-ConnectionGUID: H6gM88ypSo+fgMDx5O+OuA==
+X-CSE-MsgGUID: ENnaaZlqRe2WzWm/4mT4AQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
+   d="scan'208";a="14443066"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 29 Nov 2026 00:16:26 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXa59-00000001Ye5-0ceo;
+	Sun, 29 Nov 2026 08:16:23 +0000
+Date: Sun, 29 Nov 2026 16:16:03 +0800
+From: kernel test robot <lkp@intel.com>
+To: Vladimir Bely <vlwwwwww@gmail.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last
+ VMA user
+Message-ID: <20261129161110.lCqUxpjD-lkp@intel.com>
+References: <20261129011759.1025516-1-vlwwwwww@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,36 +90,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129011759.1025516-1-vlwwwwww@gmail.com>
 
-en7581_thermal_probe() takes a reference on the "airoha,chip-scu" node.
-The other exits drop it with of_node_put(), but the
-syscon_node_to_regmap() failure path returns without dropping it.
+Hi Vladimir,
 
-Drop the reference on that path as well.
+kernel test robot noticed the following build errors:
 
-Fixes: 42de37f40e1b ("thermal/drivers: Add support for Airoha EN7581 thermal sensor")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/thermal/airoha_thermal.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+[auto build test ERROR on drm-misc/drm-misc-next]
+[also build test ERROR on linus/master v7.4-rc4 next-20261127]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-diff --git a/drivers/thermal/airoha_thermal.c b/drivers/thermal/airoha_thermal.c
-index e328b6a0cf53..f41a29d560a4 100644
---- a/drivers/thermal/airoha_thermal.c
-+++ b/drivers/thermal/airoha_thermal.c
-@@ -572,8 +572,10 @@ static int en7581_thermal_probe(struct platform_device *pdev,
- 		return -EINVAL;
- 
- 	priv->chip_scu = syscon_node_to_regmap(chip_scu_np);
--	if (IS_ERR(priv->chip_scu))
-+	if (IS_ERR(priv->chip_scu)) {
-+		of_node_put(chip_scu_np);
- 		return PTR_ERR(priv->chip_scu);
-+	}
- 
- 	for (i = 0; i < AIROHA_THERMAL_FIELD_MAX; i++) {
- 		struct regmap_field *field;
+url:    https://github.com/intel-lab-lkp/linux/commits/Vladimir-Bely/drm-msm-gem-defer-shared-GPU-VM-teardown-until-last-VMA-user/20261129-041758
+base:   https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+patch link:    https://lore.kernel.org/r/20261129011759.1025516-1-vlwwwwww%40gmail.com
+patch subject: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last VMA user
+config: arc-randconfig-1001-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129161110.lCqUxpjD-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 13.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129161110.lCqUxpjD-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129161110.lCqUxpjD-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from include/linux/preempt.h:11,
+                    from include/linux/sched.h:15,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/dma-mapping.h:5,
+                    from include/linux/dma-map-ops.h:9,
+                    from drivers/gpu/drm/msm/msm_gem.c:7:
+   drivers/gpu/drm/msm/msm_gem.c: In function 'has_vma':
+>> include/linux/cleanup.h:298:9: error: unknown type name 'class_gem_lock_t'; did you mean 'class_read_lock_t'?
+     298 |         class_##_name##_t var __cleanup(class_##_name##_destructor) =   \
+         |         ^~~~~~
+   include/linux/cleanup.h:416:9: note: in expansion of macro 'CLASS'
+     416 |         CLASS(_name, __UNIQUE_ID(guard))
+         |         ^~~~~
+   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
+      59 |         guard(gem_lock)(obj);
+         |         ^~~~~
+>> drivers/gpu/drm/msm/msm_gem.c:59:9: error: cleanup argument not a function
+>> include/linux/cleanup.h:299:17: error: implicit declaration of function 'class_gem_lock_constructor'; did you mean 'class_read_lock_constructor'? [-Werror=implicit-function-declaration]
+     299 |                 class_##_name##_constructor
+         |                 ^~~~~~
+   include/linux/cleanup.h:416:9: note: in expansion of macro 'CLASS'
+     416 |         CLASS(_name, __UNIQUE_ID(guard))
+         |         ^~~~~
+   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
+      59 |         guard(gem_lock)(obj);
+         |         ^~~~~
+   include/linux/compiler.h:165:17: warning: unused variable '__UNIQUE_ID_guard_549' [-Wunused-variable]
+     165 |         __PASTE(__UNIQUE_ID_,                                   \
+         |                 ^~~~~~~~~~~~
+   include/linux/cleanup.h:298:27: note: in definition of macro 'CLASS'
+     298 |         class_##_name##_t var __cleanup(class_##_name##_destructor) =   \
+         |                           ^~~
+   include/linux/compiler_types.h:16:23: note: in expansion of macro '___PASTE'
+      16 | #define __PASTE(a, b) ___PASTE(a, b)
+         |                       ^~~~~~~~
+   include/linux/compiler.h:165:9: note: in expansion of macro '__PASTE'
+     165 |         __PASTE(__UNIQUE_ID_,                                   \
+         |         ^~~~~~~
+   include/linux/cleanup.h:416:22: note: in expansion of macro '__UNIQUE_ID'
+     416 |         CLASS(_name, __UNIQUE_ID(guard))
+         |                      ^~~~~~~~~~~
+   drivers/gpu/drm/msm/msm_gem.c:59:9: note: in expansion of macro 'guard'
+      59 |         guard(gem_lock)(obj);
+         |         ^~~~~
+   cc1: some warnings being treated as errors
+
+
+vim +59 drivers/gpu/drm/msm/msm_gem.c
+
+    51	
+    52	static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
+    53				    bool close, const char *reason);
+    54	
+    55	static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
+    56	{
+    57		struct drm_gpuvm_bo *vm_bo;
+    58	
+  > 59		guard(gem_lock)(obj);
+    60	
+    61		drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
+    62			if (vm_bo->vm == vm)
+    63				return true;
+    64		}
+    65	
+    66		return false;
+    67	}
+    68	
+
 -- 
-2.25.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
