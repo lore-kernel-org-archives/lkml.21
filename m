@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795964955;
-	b=chtPpnQFYV0bUksvAOH3VCsXidEUrliPjMyJNEoQZ5Rk2rQmbP49/KmT+//Yo1G8VADD
-	 0LCMnTQ6Z/JKdWqEElzqw1+GSs09LiDoQX3bBUc6JrI/DfplVzGA6i38gYef7KeovwG9D
-	 viIBJhivd3Brea8s+MbFHDiu+PPPB7Od61oae403PZ445F3KjLpFmljbYuXUL++ycfNeU
-	 R5kAAdh89xLLufU4ri5Z2z+aRnOrcP5sw8ic2FB8znS7o1rIZxfHHLOmy6rVwTkpCul4o
-	 2iQawFPIA2CPjfle81wj8zv1H85O+DHyd7Tc/8Aje3gZv9gfdTSdkkNRseqVRkVyhZg==
+	t=1795964960;
+	b=tIyOjAyb5UzCzpqbtrL1IGq4guH35cp06OEL299I2qvr4BJsYDyHz+lqE0zXijJI9GAG
+	 ZSZsqQQGTk0ZGgUQL0wKfMNLAi+Kfe/KBwdx16yY2UDx6ekOiPnWOa+r7VxdgQ7PeS+4y
+	 wfmtgFxeNPozZ+6DTKwb2aN4xVQQYC0zVdlUOnuOtJTasgRAAnLKBY3iNCCIzOvPiTdcL
+	 vqrP5YXY2RbZl6EGe8dyfzQm3Kh1b3Xi5+xsS685HEGJK7fsIstKnP0gblvQEGmnzbkUU
+	 NJVG0NfJZMKnbepuN38WCp3N1eKi4tOsrOC+fymCrhIIBksJigWsrxlp7eo3e5SdpVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964960;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-type:
 	 Content-Transfer-Encoding;
-	bh=nnDt2se0Jl2qnqhzQxiWSsSV0HaaiaOaLNBM77iWrN0=;
-	b=13TvQ0L9YHlTeC33kkQVo6M2xRWuyl29EZZbDrAlkIp9khwzH259pkQpkhmgKi5hy45S
-	 dd2lgIBz64ILBCthLvhGs45DCMgAGHhq0/ugLZ0tYaS9+/nN66uUltb7xk+PARcIR0fZg
-	 iad3QogqSveOY7VEX3hKV1UrTl+qG4eXPSPhnRrAAqZnqkA8W2uuqLkON8xWlrZCTHsH8
-	 c5T0Y+9aRE7zhIcsuqYGGyR5nIvW6NFQrO6YGadggEqOjP42YywoCQTn5LKp6M9WgCIgU
-	 QifWanWKxhd+LnFLUizWlE8PRsmIv9FOjkmK41wsXLyPZXjB7cSs57XzWSFgo5kFAKQ==
+	bh=jt2g1IRCYbN9WF0yB6bO/95kQAmc8spUQdmXJMkz9Po=;
+	b=B0ad/aNWoM1Z9n9EUNps2mMmcHrkHnmYFDLpkZaksYkEnLU8VSm48jJYWJIq3X2DnanZ
+	 HfCP+lRSK2XyfLtDdEM8PSAjiZd+IEWWjoi8+aQ2yeTe3wIklxrmAFCvsRL3j9DNHtWOl
+	 k9dYNjEsF79nBl6Gt1Ynclf4MpyiNMwGSHCBxHMhcpj8Ald7osxR1B430vUXOTkSKwzos
+	 mIpCWyFT5R0a7sFLC+Ec7/RlHXtoZ2H57i5Ynu6KZu0s77N5gmtQXznq2nAjzM6wMjKdX
+	 zsIXgOsXt/wA1VHuQJqW+ynswu5rSYZ8foud2Agtg50NYr3hE0T/2vN5Br3b2YxV83Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v7LIANrM;
-	arc=none smtp.remote-ip=91.218.175.157
-Received: from mta0.migadu.com (out-157.mta0.migadu.com [91.218.175.157])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wezzeS8V;
+	arc=none smtp.remote-ip=91.218.175.162
+Received: from mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07100606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07100606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401D4606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401D4606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v7LIANrM
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wezzeS8V
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NISRTUlu2kKzai+tNdG/3O6XZyQNoJZbXKPm7WZXqO8=;
+DKIM-Signature: a=rsa-sha256; bh=uPHEv/bvQoH8xTttFsPBozXF5cOb1XkD0bdBsL4Bbws=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795964952; v=1; x=1796569752;
- b=v7LIANrMEaW+JQpNqQTZpnSdmusD2Ej2vFYXxVX4bvoxMbU+0uc/50yYFswf7R5MjvfjSEus
- 7uo6286158iludH5ijYUEGUTwM021OMG8hl09FPPgaBqQv9yjf6AtUzysvYNGdomb8fad5ZbGqR
- 2MuSJhiHcBBMJ2qusXfrUJOg=
+ t=1795964958; v=1; x=1796569758;
+ b=wezzeS8V1Jst8yrlbK6oe9VuQ032htuaWTX3DuKfUyT5kx86CdnYEdtB1wHvI9q+QknJQm2q
+ kuMXkbGjAfXrytuqbRh2hWYZmdTLawQ+8Z4fBql7btKoEgk2rmREcdbUFPgGM8ai3xQKji9tH18
+ 9WuYggze3A0pY9TGCmMAnw0c=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 7133fb63a2177a89;
-	Sun, 29 Nov 2026 15:09:12 +0000
-X-Mizu-Trace-ID: 7133fb63a2177a89
+Received: by mta12.migadu.com with ESMTPS id c40cc21ec17dad95;
+	Sun, 29 Nov 2026 15:09:17 +0000
+X-Mizu-Trace-ID: c40cc21ec17dad95
 X-Migadu-Flow: FLOW_OUT
 From: Baoquan He <baoquan.he@linux.dev>
 To: linux-mm@kvack.org
@@ -67,9 +67,9 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	baoquan.he@linux.dev,
 	Baoquan He <hebaoquan@kylinos.cn>
-Subject: [PATCH v7 11/14] mm, swap: add xswap grow trigger on cluster allocation
-Date: Sun, 29 Nov 2026 23:07:52 +0800
-Message-ID: <20261129150755.191662-12-baoquan.he@linux.dev>
+Subject: [PATCH v7 12/14] mm, swap: add debugfs counters for xswap
+Date: Sun, 29 Nov 2026 23:07:53 +0800
+Message-ID: <20261129150755.191662-13-baoquan.he@linux.dev>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261129150755.191662-1-baoquan.he@linux.dev>
 References: <20261129150755.191662-1-baoquan.he@linux.dev>
@@ -87,231 +87,168 @@ Content-Transfer-Encoding: 8bit
 
 From: Baoquan He <hebaoquan@kylinos.cn>
 
-Grow the mapped xswap range before it runs out. When usage reaches 85%
-of the mapped range, map more clusters from cluster_alloc_swap_entry().
+The mapped range and the grow count are not visible from userspace.
+This makes it hard to check if the grow thresholds work: we cannot see
+how large the mapped range is, how much it grows, or how much free tail
+it keeps.
 
-Grow to about 65% usage. This leaves free space in the mapped range
-before the next grow at 85%, so one grow is not immediately followed by
-another.
+Put this information in debugfs. It is a debugging aid, not a stable
+interface, so it does not belong in sysfs or the ABI:
 
-A burst of concurrent allocators can take every mapped cluster off the
-free list while usage is still below the threshold. When the allocator
-cannot find a cluster, it forces one grow chunk and retries, instead of
-failing while unmapped clusters remain.
-
-Mapping pages can sleep. Grow before the allocation that needs them,
-not after it fails.
+  # cat /sys/kernel/debug/xswap/xswap.stats
+  type 0
+  clusters_max 2038783
+  clusters_mapped 255
+  usage_pages 91456
+  tail_free 16
+  grows 3
 
 Signed-off-by: Baoquan He <hebaoquan@kylinos.cn>
 ---
- include/linux/swap.h |   1 +
- mm/swapfile.c        | 135 ++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 129 insertions(+), 7 deletions(-)
+ include/linux/swap.h |  1 +
+ mm/swapfile.c        | 69 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 70 insertions(+)
 
 diff --git a/include/linux/swap.h b/include/linux/swap.h
-index ba1bf7e09893..55649ad5b145 100644
+index 55649ad5b145..7979b56e5224 100644
 --- a/include/linux/swap.h
 +++ b/include/linux/swap.h
 @@ -246,6 +246,7 @@ struct swap_info_struct {
  	unsigned long		nr_clusters_max;/* total clusters in the xswap address space */
  	unsigned long		nr_clusters_mapped; /* currently mapped cluster count */
  	struct mutex		xswap_lock;	/* serialize map/unmap operations */
-+	atomic_long_t		xswap_grows;	/* grow operations so far */
++	struct dentry		*xswap_debugfs;	/* mapped range and counters */
+ 	atomic_long_t		xswap_grows;	/* grow operations so far */
  #endif
  	struct list_head free_clusters; /* free clusters list */
- 	struct list_head full_clusters; /* full clusters list */
 diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 074c5114d129..9dc6bdc1a6de 100644
+index 9dc6bdc1a6de..8b2082bdac08 100644
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -68,6 +68,21 @@
- #define XSWAP_GROW_CLUSTERS \
- 	max_t(unsigned long, PAGE_SIZE / sizeof(struct swap_cluster_info), 16)
+@@ -43,12 +43,14 @@
+ #include <linux/suspend.h>
+ #include <linux/zswap.h>
+ #include <linux/plist.h>
++#include <linux/debugfs.h>
  
-+/*
-+ * Grow thresholds, as a percentage of the mapped range in use.  The target
-+ * sits below the next grow trigger, so a grow that follows a rise in usage
-+ * does not immediately trigger another one.
-+ */
-+#define XSWAP_GROW_UNTIL	65
-+#define XSWAP_GROW_WHEN		85
-+#define XSWAP_GROW_CHUNKS	4
+ #include <asm/tlbflush.h>
+ #include <linux/leafops.h>
+ #include "swap_table.h"
+ #include "internal.h"
+ #include "swap.h"
 +
-+static bool xswap_should_grow(struct swap_info_struct *si);
-+static unsigned long xswap_grow(struct swap_info_struct *si, bool force);
-+static int xswap_map_clusters(struct swap_info_struct *si,
-+			      unsigned long start_idx, unsigned long nr,
-+			      bool link_free);
-+
- static int xswap_create(int prio);
- static int xswap_create_by_name(const char *name, int swap_flags);
- static int xswap_destroy(void);
-@@ -1325,6 +1340,13 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 	if (order && !(si->flags & SWP_BLKDEV))
- 		return 0;
+ #define DEF_SWAP_PRIO  -1
  
-+#ifdef CONFIG_XSWAP
-+	/* Grow before allocating: mapping pages can sleep. */
-+	if ((si->flags & SWP_XSWAP) && (si->flags & SWP_WRITEOK) &&
-+	    xswap_should_grow(si))
-+		xswap_grow(si, false);
-+#endif
-+
- 	if (!(si->flags & SWP_SOLIDSTATE)) {
- 		/* Serialize HDD SWAP allocation for each device. */
- 		spin_lock(&si->global_cluster_lock);
-@@ -1397,6 +1419,20 @@ static unsigned long cluster_alloc_swap_entry(struct swap_info_struct *si,
- 		if (found)
- 			goto done;
- 	}
-+
-+#ifdef CONFIG_XSWAP
-+	/*
-+	 * A burst of allocators can hold every mapped cluster while usage is
-+	 * still below the growth threshold, so grow before retrying.
-+	 */
-+	if (!found && (si->flags & SWP_XSWAP)) {
-+		if (READ_ONCE(si->nr_clusters_mapped) <
-+		    READ_ONCE(si->nr_clusters_max))
-+			xswap_grow(si, true);
-+		found = alloc_swap_scan_list(si, &si->free_clusters,
-+					     folio, false);
-+	}
-+#endif
- done:
- 	if (!(si->flags & SWP_SOLIDSTATE))
- 		spin_unlock(&si->global_cluster_lock);
-@@ -3986,8 +4022,39 @@ static unsigned long read_swap_header(struct swap_info_struct *si,
- }
+ /*
+@@ -79,6 +81,7 @@
  
- #ifdef CONFIG_XSWAP
-+/*
-+ * Link the new clusters and publish the larger range in one si->lock
-+ * section: linking first makes a cluster visible to an allocator only
-+ * after it is on the free list.  @link_free is false for the first
-+ * chunk, whose free list is not initialized yet.
-+ */
-+static void xswap_publish_clusters(struct swap_info_struct *si,
-+				   unsigned long start_idx, unsigned long nr,
-+				   bool link_free)
-+{
-+	unsigned long i;
-+
-+	spin_lock(&si->lock);
-+	if (link_free) {
-+		for (i = start_idx; i < start_idx + nr; i++) {
-+			struct swap_cluster_info *ci = &si->cluster_info[i];
-+
-+			/* A concurrent grower cannot take these: xswap_lock. */
-+			if (ci->flags != CLUSTER_FLAG_NONE)
-+				continue;
-+			list_add_tail(&ci->list, &si->free_clusters);
-+			WRITE_ONCE(ci->flags, CLUSTER_FLAG_FREE);
-+			ci->order = 0;
-+		}
-+	}
-+	/* Pairs with the smp_load_acquire() in the readers of the range. */
-+	smp_store_release(&si->nr_clusters_mapped, start_idx + nr);
-+	spin_unlock(&si->lock);
-+}
-+
+ static bool xswap_should_grow(struct swap_info_struct *si);
+ static unsigned long xswap_grow(struct swap_info_struct *si, bool force);
++static void xswap_debugfs_del(struct swap_info_struct *si);
  static int xswap_map_clusters(struct swap_info_struct *si,
--			      unsigned long start_idx, unsigned long nr)
-+			      unsigned long start_idx, unsigned long nr,
-+			      bool link_free)
- {
- 	/* vm_area_grow_pages() takes an offset into the area, not an address. */
- 	unsigned long vm_end = PAGE_ALIGN((size_t)(start_idx + nr) *
-@@ -4023,14 +4090,65 @@ static int xswap_map_clusters(struct swap_info_struct *si,
- 	for (i = start_idx; i < start_idx + nr; i++)
- 		spin_lock_init(&si->cluster_info[i].lock);
- 
--	/*
--	 * Publish the new mappings and cluster lock initialization before
--	 * the count; walkers without xswap_lock use smp_load_acquire().
--	 */
--	smp_store_release(&si->nr_clusters_mapped, start_idx + nr);
-+	/* The mappings and the locks are in place; make them visible. */
-+	xswap_publish_clusters(si, start_idx, nr, link_free);
+ 			      unsigned long start_idx, unsigned long nr,
+ 			      bool link_free);
+@@ -3463,6 +3466,7 @@ static void free_swap_cluster_info(struct swap_info_struct *si)
+ 			}
+ 			spin_unlock(&ci->lock);
+ 		}
++		xswap_debugfs_del(si);
+ 		vfree(si->cluster_info);
+ 		si->cluster_vm = NULL;
+ 		si->cluster_info = NULL;
+@@ -4095,6 +4099,7 @@ static int xswap_map_clusters(struct swap_info_struct *si,
  	mutex_unlock(&si->xswap_lock);
  	return 0;
  }
-+static bool xswap_should_grow(struct swap_info_struct *si)
++
+ static bool xswap_should_grow(struct swap_info_struct *si)
+ {
+ 	unsigned long mapped = READ_ONCE(si->nr_clusters_mapped);
+@@ -4149,6 +4154,68 @@ static unsigned long xswap_grow(struct swap_info_struct *si, bool force)
+ 	return nr_new;
+ }
+ 
++static ssize_t xswap_debugfs_read(struct file *file, char __user *buf,
++				  size_t count, loff_t *ppos)
 +{
-+	unsigned long mapped = READ_ONCE(si->nr_clusters_mapped);
-+
-+	if (mapped >= READ_ONCE(si->nr_clusters_max))
-+		return false;
-+
-+	return swap_usage_in_pages(si) * 100 >=
-+	       mapped * SWAPFILE_CLUSTER * XSWAP_GROW_WHEN;
-+}
-+
-+/*
-+ * Map more of the cluster_info array, up to GROW_UNTIL in use.  The caller
-+ * holds percpu_swap_cluster.lock, which this drops while it sleeps.
-+ */
-+static unsigned long xswap_grow(struct swap_info_struct *si, bool force)
-+{
-+	unsigned long mapped = READ_ONCE(si->nr_clusters_mapped);
-+	unsigned long nr_new, want;
-+	int ret;
-+
-+	lockdep_assert_held(&this_cpu_ptr(&percpu_swap_cluster)->lock);
-+
-+	want = DIV_ROUND_UP(swap_usage_in_pages(si) * 100,
-+			    XSWAP_GROW_UNTIL * SWAPFILE_CLUSTER);
-+	if (want <= mapped) {
-+		if (!force)
-+			return 0;
-+		nr_new = XSWAP_GROW_CLUSTERS;
-+	} else {
-+		nr_new = rounddown(want - mapped, XSWAP_GROW_CLUSTERS);
-+	}
-+	if (!nr_new)
-+		nr_new = XSWAP_GROW_CLUSTERS;
-+	if (nr_new > XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS)
-+		nr_new = XSWAP_GROW_CHUNKS * XSWAP_GROW_CLUSTERS;
-+	nr_new = min(nr_new, READ_ONCE(si->nr_clusters_max) - mapped);
-+	if (!nr_new)
-+		return 0;
++	struct swap_info_struct *si = file->private_data;
++	struct swap_cluster_info *ci;
++	unsigned long mapped, tail = 0;
++	char tmp[192];
++	int len;
 +
 +	/*
-+	 * Mapping pages can sleep.  The lock only guards the per-cpu
-+	 * cluster cache, which this path does not touch.
++	 * Count the free clusters at the end of the mapped range.  The
++	 * xswap_lock keeps the range from moving under the scan.
 +	 */
-+	local_unlock(&percpu_swap_cluster.lock);
-+	ret = xswap_map_clusters(si, mapped, nr_new, true);
-+	local_lock(&percpu_swap_cluster.lock);
-+	if (ret)
-+		return 0;
++	mutex_lock(&si->xswap_lock);
++	mapped = READ_ONCE(si->nr_clusters_mapped);
++	if (si->cluster_info) {
++		while (mapped - tail > 1) {
++			ci = &si->cluster_info[mapped - tail - 1];
++			if (READ_ONCE(ci->count) ||
++			    READ_ONCE(ci->flags) != CLUSTER_FLAG_FREE)
++				break;
++			tail++;
++		}
++	}
++	len = scnprintf(tmp, sizeof(tmp),
++			"type %d\nclusters_max %lu\nclusters_mapped %lu\nusage_pages %lu\ntail_free %lu\ngrows %lu\n",
++			si->type, READ_ONCE(si->nr_clusters_max), mapped,
++			swap_usage_in_pages(si), tail,
++			atomic_long_read(&si->xswap_grows));
++	mutex_unlock(&si->xswap_lock);
 +
-+	atomic_long_inc(&si->xswap_grows);
-+	return nr_new;
++	return simple_read_from_buffer(buf, count, ppos, tmp, len);
 +}
 +
++static const struct file_operations xswap_debugfs_fops = {
++	.read	= xswap_debugfs_read,
++	.open	= simple_open,
++	.llseek	= default_llseek,
++};
++
++static struct dentry *xswap_debugfs_root;
++
++static void xswap_debugfs_add(struct swap_info_struct *si)
++{
++	if (!xswap_debugfs_root)
++		xswap_debugfs_root = debugfs_create_dir("xswap", NULL);
++	if (IS_ERR_OR_NULL(xswap_debugfs_root))
++		return;
++
++	/* One device, so one file: /sys/kernel/debug/xswap/xswap.stats. */
++	si->xswap_debugfs = debugfs_create_file("xswap.stats", 0444,
++						xswap_debugfs_root, si,
++						&xswap_debugfs_fops);
++	if (IS_ERR(si->xswap_debugfs))
++		si->xswap_debugfs = NULL;
++}
++
++static void xswap_debugfs_del(struct swap_info_struct *si)
++{
++	debugfs_remove(si->xswap_debugfs);
++	si->xswap_debugfs = NULL;
++}
  #endif /* CONFIG_XSWAP */
  
  static int setup_swap_clusters_info(struct swap_info_struct *si,
-@@ -4060,7 +4178,8 @@ static int setup_swap_clusters_info(struct swap_info_struct *si,
- 		mutex_init(&si->xswap_lock);
- 
- 		err = xswap_map_clusters(si, 0, min_t(unsigned long,
--					XSWAP_GROW_CLUSTERS, nr_clusters));
-+					XSWAP_GROW_CLUSTERS, nr_clusters),
-+					false);
- 		if (err)
- 			goto err_free_vm;
- 
-@@ -4252,6 +4371,8 @@ static int xswap_create(int prio)
+@@ -4371,6 +4438,7 @@ static int xswap_create(int prio)
  	 */
  	si->ops = &swap_bdev_ops;
  
-+	atomic_long_set(&si->xswap_grows, 0);
-+
++	si->xswap_debugfs = NULL;
+ 	atomic_long_set(&si->xswap_grows, 0);
+ 
  	error = setup_swap_clusters_info(si, NULL, maxpages);
- 	if (error)
+@@ -4382,6 +4450,7 @@ static int xswap_create(int prio)
  		goto bad_swap;
+ 
+ 	mutex_lock(&swapon_mutex);
++	xswap_debugfs_add(si);
+ 	si->prio = prio;
+ 	si->list.prio = -si->prio;
+ 	si->avail_list.prio = -si->prio;
 -- 
 2.54.0
 
