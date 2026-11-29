@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994150;
-	b=IS84RoBOIQqFlVwpTFP5PrAR82PhFjpQuFrPtFJbG2yZqXe9i1pWUddBmxmtrhezgMn4
-	 7v9yK+FlFlv6FKN5zGyvDKuG6FbjgpgCHQro7wKoJKOfMWeArewvmOBi1qwG8pLPU4L/t
-	 /AbMa6cJQNDP/SxhEjurrL3ZHIcjHTSgQ495KEef1Q2BP8xI/V1ugeF31oYI9OQ5UDBjz
-	 3UKWRjrbDuecJC0lRvWkH/RZ2NXkXJCFq6pNjbDNKtmU1aEoav1dyyOwZGHxtL0mzha5S
-	 nX8v68CELfyV/m69xV4PwhN70JDNGM2gqYsswzdlTu6Bm9+snTmse4F7HKO4300wgdw==
+	t=1795994215;
+	b=4d3gsfBFd58/a45jrfLqvtmcrMN47ANsDWVRF0uqaHwRm6qJxv4OVbxOv4f8oIG0KC7q
+	 YRCF6eZj3N7JegSLj8SDGi35t/dV9UMcDnaqaFIuDGBM3UxVVJsdp3WgaHRdq6zge44ee
+	 +LDiwoiEroIOIGO4UgnS6nW2MLXQbVuDV7R3Q9NNGPmeFEg7Ldns9cYyNiFw0X2vXOUk3
+	 ydNVSF291BmW14cscte27tYpN4u4PUCv10g0PB/Fp4SfYAtWxLFGflxzfCVaPBuS5rz85
+	 F1Lp7IE3EMiy18stH2eF5B1lu0jTBwWnnqrLJogKWlGbB/Ra8SJ9jnoSzkSnTe0zX2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994150;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y8/XTgh+lR0kn/RLWPQ5l2CA+poR8+Q7dSrj6BS8u+A=;
-	b=T7dLRw8CvV0rRK8s/rcYOBBuhyJxfXOXojJ4oc2tGKZvH5gpZ2n5Y5GEbizUtZQfd/ur
-	 6sRHmOtZiSpMlL3x1ZjHbKqbYt7tsIz6XfHPSHtSs+jE2YuLYsJQavCjKktqoSnnMy0Vx
-	 +v5QEgGwmGd9v6+XKCQ3TSbGwkVBfrTxT7d+yXWTUC6yqtZIzCbDJFCV6YssRSwKt39Al
-	 sFYyBGXxbmassc5GV6eSBiBUbMukD2A9ntDJQpbQ69QdvcInEXSPtCvXGBBQ7UdhXcbKN
-	 dpu0BX8cEYW/yjLyOnubkcHwXDsuG98JtpoZNjKApzOXFkv+X/BlwOsuV08jEMscsbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994215;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=wM8XNm39fFhFZeYkNhRWVOCLuZfX6v2o4mMUHyDVKfA=;
+	b=Y9Al90/JWBKOpVlFhxky/0HCGfaveWDNkZVGDX9jPfBoasO7xqDWkZxcVc1oAr9sdD4a
+	 RpwlGV3V8K6tSTlGn4+LYQ+vE9EnYll3nOlUm1r+kifwZBUiplBiF35hhJVLz1iZCPH+G
+	 Qv0y8ChnLFmAR2xa7CCA6NW5Kk/lnymfio0qyiD/IXai6dDR8Jzth1JlxYxNYN/gKwSCT
+	 6QfRYAD6Ff7LkOubT6rWt87ItoWOMDLAiLCCzhOd+AW2keRZwXeApFOD4rTwIX8gQaPC/
+	 iPgvoi0A1qp9JeNAURndRBN4WooNEXanGInt1BpSEPlSVlg8DqM5kPlH7fsr0JTAEew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UagluI6q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jarjX2Ya;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5CA606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:15:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9764B606A31C;
+	Sun, 29 Nov 2026 23:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UagluI6q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0623E1F00897
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:15:50 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jarjX2Ya
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35F11F000C1;
+	Sun, 29 Nov 2026 23:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795994150;
-	bh=Y8/XTgh+lR0kn/RLWPQ5l2CA+poR8+Q7dSrj6BS8u+A=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UagluI6qzId3wL3E1As8a7nh1IcjV8Bo75I77BsVbs0EcS7D7AP415cJ0U4rXkgZw
-	 FWkxTdZ1FYAJltS1rLmIvAQu0t5bh+odU/KzetqNwT+LrgArdghjusb1qArc2jnaMM
-	 9FcxOKVo8trc/nkLCmKvyCI/LRH2PidCQWKPbVoG9rZl3mfqXKmq8IqQ5ypEvrMZ7g
-	 1Q0BYcy/PI7cmY4Buzm0OsAosDHxKx3YKiVUrpCMLOyTDcqGNyWAoZEPaT18np+Q5M
-	 2BO2Lae1Gdd5Px5WnKIjUjTGi2uWYrM976gvLboZmcE/jul5VJAVOPT3JcaaKb/hFC
-	 Q9h6Vvm+KTX6A==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5bccecba199so9532779e87.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:15:49 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH39lLOY50fF6AncLVkro4UXO8Hz5PaqrLVstRpcjjeeGYZ03DEZLL3QycecGvWm5r+rdzn2socWlBKWgo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/orm0RRoZC6mXANgesVefiDXWNza1WhmyZ7GsoHPcV6IYlj337
-	l+VbcyGdVW0tOUDCR5rAmGSJUJqni8SO1ggACEbNnq7ZzVnneS62Ew3p3SgJp7WusjBfTzijV7r
-	My+jb40AfMERU0Bzrd1me6vS0kz5LWa8=
-X-Received: by 2002:a05:6512:1599:b0:5c3:3b1a:1c9 with SMTP id
- 2adb3069b0e04-5c33b1a0266mr3336361e87.50.1795994148771; Sun, 29 Nov 2026
- 15:15:48 -0800 (PST)
+	s=k20260515; t=1795994215;
+	bh=wM8XNm39fFhFZeYkNhRWVOCLuZfX6v2o4mMUHyDVKfA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jarjX2Ya+KjTr3WOj2/x0VZ6roEvtEiXgFeuR75MSQ7PzUiofWYWx4nW+Exv3BZZt
+	 l9EHewzPRHnQYvgh9Lhens/ffRwHsUURtsCKPmCdWUXfi3gZ6xU+sO89nvg9aQBGbo
+	 OzVuCcc1Nb4XPOF58oyZXpaIGGC+5pu06++GgOUzsIBsqFFAdJGuCIzf7sQcXplHz1
+	 qaU+5rG2EDOPypo8J/yoZCxdw7qN3A1QZFM6Ub+88Hq3iLjHUExzRna1UMsVDTAxDl
+	 XGcRcLN1K2JxQScud9PZ0bdILAnvXZ/3if6QdPJPu/ZFB+Lf/KWujYillbe8/l3U5h
+	 peq6EhAKVjBog==
+Date: Sun, 29 Nov 2026 15:16:51 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Athira Rajeev <atrajeev@linux.ibm.com>, Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+Message-ID: <awyyY4BlXb8lOrWX@google.com>
+References: <20261125192312.34134-1-acme@kernel.org>
+ <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
+ <awxey0an0NZxalnu@phoenix2>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,172 +66,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117200423.19561-1-michael.zaidman@gmail.com> <20261117200423.19561-4-michael.zaidman@gmail.com>
-In-Reply-To: <20261117200423.19561-4-michael.zaidman@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 00:15:36 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rziRjS6U0BwPczBGgvFPpF8huzNxrtGmfYB6vrk6Lbc_8YUKYY1IO1KN8
-Message-ID: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-To: Michael Zaidman <michael.zaidman@gmail.com>
-Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Jiri Slaby <jirislaby@kernel.org>, 
-	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>, 
-	Germain Hebert <germain.hebert@ca.abb.com>, Christina Quast <contact@christina-quast.de>, 
-	Rio Liu <rio@r26.me>, Bruno Giacomazzi <brunoceg1@gmail.com>, linux-input@vger.kernel.org, 
-	linux-serial@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <awxey0an0NZxalnu@phoenix2>
 
-On Tue, Nov 17, 2026 at 9:05=E2=80=AFPM Michael Zaidman
-<michael.zaidman@gmail.com> wrote:
+On Sun, Nov 29, 2026 at 02:20:11PM -0300, Arnaldo Carvalho de Melo wrote:
+> On Sun, Nov 29, 2026 at 04:32:33PM +0530, Athira Rajeev wrote:
+> > > On 26 Nov 2026, at 12:52 AM, Arnaldo Carvalho de Melo <acme@kernel.org> wrote:
+> > > On aarch64 (Raspberry Pi 4, Cortex-A72, clang 19), the full suite as
+> > > root, run sequentially, measured 101119 of 232961 lines (43.41%), 75800
+> > > of 171070 in tools/perf/ (44.31%), 142 passed, 133 subtests, 47 skipped,
+> > > two timed out and one failed (130, the stat test; 17 now selects an
+> > > absent CPU instead of an online one).  The parallel test mode starts
+> > > every test at once and times out on the four cores, hence --sequential
+> > > and --timeout (18).
+> 
+> > Hi Arnaldo,
+> 
+> Hi Athira,
+>  
+> > Thanks for adding coverage support to perf. I tried this on powerpc and it
+> > helps to see where the coverage gaps are.
+> 
+> Excellent!
+> 
+> > Steps and adding just snippet:
+>  
+> > $ make -C tools/perf coverage-prep
+> > $ make -C tools/perf coverage
+> > $ make -C tools/perf coverage-table COVERAGE_ARGS="--all"
+>  
+> > Output of 'make -C tools/perf coverage':
+>  
+> > warning: some tests failed, coverage is still collected
+> > ==> Merging 1930 profile files (3.7G)
+> > ==> Generating report
+> > warning: 2 functions have mismatched data
+>  
+> > Total: 93762 of 212725 lines covered (44.08%)
+> > perf: 72088 of 152293 lines covered (47.34%)
+>  
+> > Baseline saved: /root/perf-tools-next/tools/perf/cov/baseline.txt
+>  
+> > tools/perf (no tests/ or bench/), 100+ executable lines:
+> > the 20 biggest uncovered gaps, start here when adding coverage tests.
+> > --all for every file: make -C tools/perf coverage-table COVERAGE_ARGS="—all”
+> > 
+> > ┌──────────────────────────────────────────┬───────────────┬───────────────────────────┬───────────────┬───────────────────────────┐
+> > │ File                                     │         Lines │         Coverage          │         Funcs │         Coverage          │
+> > ├──────────────────────────────────────────┼───────────────┼───────────────────────────┼───────────────┼───────────────────────────┤
+> > │ util/intel-pt.c                          │        0/3244 │ ░░░░░░░░░░░░░░░░░░   0.0% │         0/143 │ ░░░░░░░░░░░░░░░░░░   0.0% │
+> > │ util/intel-pt-decoder/intel-pt-decoder.c │        0/3208 │ ░░░░░░░░░░░░░░░░░░   0.0% │         0/119 │ ░░░░░░░░░░░░░░░░░░   0.0% │
+> > │ builtin-script.c                         │      988/3221 │ █████░░░░░░░░░░░░░  30.7% │        40/124 │ █████░░░░░░░░░░░░░  32.3% │
+> > │ builtin-sched.c                          │     1539/3737 │ ███████░░░░░░░░░░░  41.2% │        61/141 │ ███████░░░░░░░░░░░  43.3% │
+> > │ util/auxtrace.c                          │       90/2035 │ ░░░░░░░░░░░░░░░░░░   4.4% │        14/128 │ █░░░░░░░░░░░░░░░░░  10.9% │
+> > │ util/annotate.c                          │      592/2348 │ ████░░░░░░░░░░░░░░  25.2% │        49/125 │ ███████░░░░░░░░░░░  39.2% │
+> > │ builtin-trace.c                          │     1942/3659 │ █████████░░░░░░░░░  53.1% │       135/198 │ ████████████░░░░░░  68.2% │
+> > │ util/sort.c                              │      749/2427 │ █████░░░░░░░░░░░░░  30.9% │        70/246 │ █████░░░░░░░░░░░░░  28.5% │
+> > │ util/session.c                           │     1038/2690 │ ██████░░░░░░░░░░░░  38.6% │        60/125 │ ████████░░░░░░░░░░  48.0% │
+> > │ util/header.c                            │     2467/3941 │ ███████████░░░░░░░  62.6% │       150/180 │ ██████████████░░░░  83.3% │
+>  
+> > For coverage “all”
+>  
+> > make -C tools/perf coverage-table COVERAGE_ARGS="--all"
+> > make: Entering directory '/root/perf-tools-next/tools/perf'
+> > every tools/perf file, tests and benches included, most covered first.
+> > 
+> > ┌───────────────────────────────────────────────┬───────────────┬───────────────────────────┬───────────────┬───────────────────────────┐
+> > │ File                                          │         Lines │         Coverage          │         Funcs │         Coverage          │
+> > ├───────────────────────────────────────────────┼───────────────┼───────────────────────────┼───────────────┼───────────────────────────┤
+> > │ builtin-version.c                             │         12/12 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> > │ tests/bitmap.c                                │         33/33 │ ██████████████████ 100.0% │           3/3 │ ██████████████████ 100.0% │
+> > │ tests/event_update.c                          │         63/63 │ ██████████████████ 100.0% │           5/5 │ ██████████████████ 100.0% │
+> > │ tests/kmod-path.c                             │       112/112 │ ██████████████████ 100.0% │           3/3 │ ██████████████████ 100.0% │
+> > │ tests/mem.c                                   │         34/34 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> > │ tests/pe-file-parsing.c                       │           4/4 │ ██████████████████ 100.0% │           1/1 │ ██████████████████ 100.0% │
+> > │ tests/pfm.c                                   │           6/6 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> > │ tests/sdt.c                                   │           4/4 │ ██████████████████ 100.0% │           1/1 │ ██████████████████ 100.0% │
+> > │ tests/subcmd-help.c                           │         79/79 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> > │ tests/thread-map.c                            │         86/86 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> > │ tests/thread-maps-share.c                     │         47/47 │ ██████████████████ 100.0% │           1/1 │ ██████████████████ 100.0% │
+> > │ tests/util.c                                  │         49/49 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> > │ tests/workloads/datasym.c                     │         19/19 │ ██████████████████ 100.0% │           2/2 │ ██████████████████ 100.0% │
+> > │ tests/workloads/inlineloop.c                  │         26/26 │ ██████████████████ 100.0% │           5/5 │ ██████████████████ 100.0% │
+> > │ trace/beauty/fs_at_flags.c                    │         22/22 │ ██████████████████ 100.0% │           4/4 │ ██████████████████ 100.0% │
+> > 
+> > 
+> > Notes:
+> > - The default table is ordered by uncovered lines, so on powerpc the
+> > x86/arm-only files (intel-pt*, arm-spe, kvm) rank first at 0%. They
+> > can't be exercised on this arch, so the useful targets here are
+> 
+> I think we can have in the codebase simple perf.data files with Intel
+> pt, coresight records, sometimes we find problems that are relevant to
+> the most plausible use case for those encodings when doing cross
+> analysis.
+> 
+> > builtin-script.c, builtin-sched.c, util/annotate.c and util/sort.c.
+> > - --all sorts the other way (most covered first) and includes tests/
+> > and bench/.
+> > 
+> > Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 
-> Add gpiochip support for the FT260 multifunctional pins, including
-> GPIO2/GPIOA/GPIOG function selection via sysfs, and enable the
-> available GPIOs according to the active UART mode.
-(...)
-> +/* Multi-function pin functions */
-> +enum {
-> +       FT260_MFPIN_GPIO                =3D 0x00,
-> +       FT260_MFPIN_SUSPOUT             =3D 0x01,
-> +       FT260_MFPIN_PWREN               =3D 0x02,
-> +       FT260_MFPIN_TX_ACTIVE           =3D 0x03,
-> +       FT260_MFPIN_TX_LED              =3D 0x04,
-> +       FT260_MFPIN_RX_LED              =3D 0x05,
-> +       FT260_MFPIN_BCD_DET             =3D 0x06,
-> +};
+Thanks for testing this.
 
-This is clearly pin multiplexing, by the textbook.
+> 
+> there's another series posted that add more perf test tests, new ones
+> and additions to existing ones eggs will most likely bump the code
+> that's tested/covered in ppc64.
 
-> +/* GPIO groups */
-> +#define FT260_GPIO_WAKEUP              FT260_GPIO_3
-> +#define FT260_GPIO_I2C_DEFAULT         (FT260_GPIO_0 | FT260_GPIO_1)
-> +#define FT260_GPIO_UART_RX_TX          (FT260_GPIO_C | FT260_GPIO_D)
-> +#define FT260_GPIO_UART_DCD_RI         (FT260_GPIO_4 | FT260_GPIO_5)
-> +#define FT260_GPIO_UART_RTS_CTS                (FT260_GPIO_B | FT260_GPI=
-O_E)
-> +#define FT260_GPIO_UART_DTR_DSR                (FT260_GPIO_F | FT260_GPI=
-O_H)
-> +#define FT260_GPIO_UART_MODE_0_SET     (FT260_GPIO_UART_RX_TX | \
-> +                                        FT260_GPIO_UART_DCD_RI | \
-> +                                        FT260_GPIO_UART_RTS_CTS | \
-> +                                        FT260_GPIO_UART_DTR_DSR)
-> +#define FT260_GPIO_UART_MODE_1_SET     FT260_GPIO_UART_DTR_DSR
-> +#define FT260_GPIO_UART_MODE_2_SET     FT260_GPIO_UART_RTS_CTS
-> +#define FT260_GPIO_UART_MODE_3_SET     (FT260_GPIO_UART_RTS_CTS | \
-> +                                        FT260_GPIO_UART_DTR_DSR)
-> +#define FT260_GPIO_UART_MODE_4_SET     FT260_GPIO_UART_MODE_3_SET
-> +#define FT260_GPIO_UART_DEFAULT                FT260_GPIO_UART_MODE_0_SE=
-T
-> +#define FT260_GPIO_UART_MODE_1_CLR     (FT260_GPIO_UART_RX_TX | \
-> +                                        FT260_GPIO_UART_RTS_CTS)
-> +#define FT260_GPIO_UART_MODE_2_CLR     (FT260_GPIO_UART_RX_TX | \
-> +                                        FT260_GPIO_UART_DTR_DSR)
-> +#define FT260_GPIO_UART_MODE_3_CLR     FT260_GPIO_UART_RX_TX
-> +#define FT260_GPIO_UART_MODES          5
+Arnaldo, how do you want to process the series?  I'm not sure if they
+are independent or not.
 
-Pretty elaborate as well.
+Thanks,
+Namhyung
 
-> -#define FT260_BYTE_ATTR_STORE(name, reptype, req)                       =
-      \
-> +#define FT260_BYTE_ATTR_STORE(name, reptype, req, func)                 =
-              \
->                 FT260_ATTR_STORE(name, reptype, FT260_SYSTEM_SETTINGS, re=
-q,    \
-> -                                u8, u8, kstrtou8)
-> +                                u8, u8, kstrtou8, func)
->
-> -#define FT260_WORD_ATTR_STORE(name, reptype, req)                       =
-      \
-> +#define FT260_WORD_ATTR_STORE(name, reptype, req, func)                 =
-              \
->                 FT260_ATTR_STORE(name, reptype, FT260_SYSTEM_SETTINGS, re=
-q,    \
-> -                                __le16, u16, kstrtou16)
-> +                                __le16, u16, kstrtou16, func)
->
->  FT260_SSTAT_ATTR_SHOW(chip_mode);
->  static DEVICE_ATTR_RO(chip_mode);
-> @@ -1067,27 +1533,46 @@ static DEVICE_ATTR_RO(suspend_status);
->  FT260_SSTAT_ATTR_SHOW(hid_over_i2c_en);
->  static DEVICE_ATTR_RO(hid_over_i2c_en);
->
-> +FT260_SSTAT_ATTR_SHOW(gpio2_func);
-> +FT260_BYTE_ATTR_STORE(gpio2_func, ft260_set_gpio2_func_report,
-> +                     FT260_SELECT_GPIO2_FUNC, ft260_gpio_en_update);
-> +static DEVICE_ATTR_RW(gpio2_func);
-> +
-> +FT260_SSTAT_ATTR_SHOW(gpioa_func);
-> +FT260_BYTE_ATTR_STORE(gpioa_func, ft260_set_gpioa_func_report,
-> +                     FT260_SELECT_GPIOA_FUNC, ft260_gpio_en_update);
-> +static DEVICE_ATTR_RW(gpioa_func);
-> +
-> +FT260_SSTAT_ATTR_SHOW(gpiog_func);
-> +FT260_BYTE_ATTR_STORE(gpiog_func, ft260_set_gpiog_func_report,
-> +                     FT260_SELECT_GPIOG_FUNC, ft260_gpio_en_update);
-> +static DEVICE_ATTR_RW(gpiog_func);
-> +
->  FT260_SSTAT_ATTR_SHOW(power_saving_en);
->  static DEVICE_ATTR_RO(power_saving_en);
->
->  FT260_SSTAT_ATTR_SHOW(i2c_enable);
->  FT260_BYTE_ATTR_STORE(i2c_enable, ft260_set_i2c_mode_report,
-> -                     FT260_SET_I2C_MODE);
-> +                     FT260_SET_I2C_MODE, ft260_gpio_en_update);
->  static DEVICE_ATTR_RW(i2c_enable);
->
->  FT260_SSTAT_ATTR_SHOW(uart_mode);
->  FT260_BYTE_ATTR_STORE(uart_mode, ft260_set_uart_mode_report,
-> -                     FT260_SET_UART_MODE);
-> +                     FT260_SET_UART_MODE, ft260_gpio_en_update);
->  static DEVICE_ATTR_RW(uart_mode);
->
-> +FT260_BYTE_ATTR_STORE(uart_dcd_ri, ft260_set_uart_dcd_ri_report,
-> +                     FT260_ENABLE_UART_DCD_RI, ft260_gpio_en_update);
-> +static DEVICE_ATTR_WO(uart_dcd_ri);
-> +
->  FT260_SSTAT_ATTR_SHOW(clock_ctl);
->  FT260_BYTE_ATTR_STORE(clock_ctl, ft260_set_system_clock_report,
-> -                     FT260_SET_CLOCK);
-> +                     FT260_SET_CLOCK, ft260_attr_dummy_func);
->  static DEVICE_ATTR_RW(clock_ctl);
->
->  FT260_I2CST_ATTR_SHOW(clock);
->  FT260_WORD_ATTR_STORE(clock, ft260_set_i2c_speed_report,
-> -                     FT260_SET_I2C_CLOCK_SPEED);
-> +                     FT260_SET_I2C_CLOCK_SPEED, ft260_attr_dummy_func);
->  static DEVICE_ATTR_RW(clock);
-
-Is this a custom sysfs to expose and set pin multiplexing?
-
-I think this hacking needs to stop.
-
-This driver needs to be using proper pin control.
-
-If I was doing this I would spawn a new platform device,
-figure out some transport mechanism and create a new
-combined pin control and GPIO driver in drivers/pinctrl/* for this.
-
-Since (IIUC) this cannot be re-muxed from a device tree
-or similar since it's just some USB dongle, there are two
-ways to go about that:
-
-1. Do what I did in
-  commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
-  "HID: mcp2221: Add module parameter to enfoce GPIO mode"
-  and control the mode with a module parameters instead
-  of custom sysfs files.
-
-2. Bite the bullet and implement some standardized
-  sysfs ABI for pin control for selected groups and functions
-  of a pin controller from userspace. No custom stuff.
-  This to be done after moving the driver over to
-  drivers/pinctrl.
-
-Keeping doing custom sysfs is not going to work.
-
-Yours,
-Linus Walleij
