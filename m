@@ -1,107 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991875;
-	b=ucwQRQWebASxhC/alq0KldKJhuvW1ZCnhUljWv13tARn6DfIDisQE3Z+DWAMfJ0Nvjx4
-	 aFLnO5nf7aH8NjISUjYm688bO42KENB//7VsKEKg4zJ9YkJpYI7tAIneWYeDGEVBhcpJ/
-	 1p6HQBm8EFnns+djBuaJy2WfrMJdDXorvAIXNPzeawCvyvLpvBEd3x5VBIxBsxIZ5cD+w
-	 zdJI6rkWKXr5vQ5jIbq9KXDt/t/oDu+O/5hWSKDabVpE4CbbtHHeTZGsgj/SoHJnSV8W+
-	 sJqrMVmruGJSeeM+ldBwQw6cGFzrBR8GnKPPKulXFPhEbcMKVwymi560/NX8byjowTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991875;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4v9rI9wcXFNP6jxBgxGgS3tMTkoUrmcwQpvdz6X6pjM=;
-	b=brl7mqwAE4t7TCH77NB1FNAVRmyz/tsIYYTPlp0af6w4oRKsbTiit2h0+1Ero8Dc3d0v
-	 gGBJUndQZighGWnVekj1/GgLl5Q+834idkDPi3J2z4yv8VCO0bbkTOYoodsfe6UiB77qn
-	 KLXXr9345wBlZXve/MpgM+j2eXJxxd85yTSZjNNsLpPAH3EnF0MfFOalnWbU7r382awlC
-	 WLnK1ZALbUPcJG4W4PAcZS25PEf9V7q2EFuyzFZubheM1mS2S4ag2jl4bjh0DInC2XfmX
-	 Zu3Zo4nY1dCrysrcy+C1LJxehHHvgVGjIc8oDeKFBhA+7Cs4LbMSgT28YY1GC/ons0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aZyt0Iln;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013008.outbound.protection.outlook.com [40.93.196.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795991891;
+	b=0vqACAYU7YxSMQL2xYZOz3G/tunsv4kdj2LzZ5Ss9Svrz5y8/R1Qc0hYitMiSVilAbBp
+	 ZcvYQVk7MQqMahRR3jFE9DQ7bPASRXoeOJc9RcOyr3XzeEVH+B8/AdMS2Aq+ICjlu+8G5
+	 h1Qtlzj1gMuICxj/rg63MX7uSD1taPV+1wJqoEX2zEesk40smINtPNDEKKMOlfh3PSRFk
+	 mLbMEBDlf2uKTET2Ftm/eKvsuHoqWx66DrWBGlxkmhDIr22YZWwLWTafq1mpkGedYKI8W
+	 LvcG5Mb5gnaT58J51fHOKt0O8aYNsNTKP8EiKty+x3ew9SpdJTGuJkUPXS1rUuGGumw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991891;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=O6ekAe5pzzoov/qHJirA5eBLJQErZMFkhUPu/4TT9Vs=;
+	b=WNdfzj9t4D9Tqk4P0U5zA/QVyxoF0dH92671OXHhRwzYAwpNQttHNdwm2bV0HoYprV4z
+	 SKAcS5XKs90Pl9wU41sh7BxfDFuoH1hiUrWHAKY9LDCR7uInCxQRgFzj4J03MlUNIhMDC
+	 cz5vvVqAxK93Ze9Ip0dipbplkg8ht82MLzFREOOC893T0uoZNfJPTDOwGF3e3M/e3027Y
+	 qA3tFqE4dFzcNKbfN/j7UNwHAWYl6l+skqWXwVndewzGUlW1ucpnZW0Y85HGc+E2U4mFL
+	 7ItusvK5NWOPQFw8zlvmh8k/prY3W9sZzUmgDzYnuqAJJfegq0hKaLqtS8+WP0ogMoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=g7qqCxo7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rGYCZ+NL;
+	arc=none smtp.remote-ip=103.168.172.153
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50105606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:37:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50105606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D67D8606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D67D8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aZyt0Iln
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=km8ohst788etPwMLzt+lvi7yUuA6DqLoH6UTRp5mDCPNgToOCODwTzh6D4Op8nVVNQNL99FqjneEbU0exl/yhdP70NuO8XtPHZW/zALxcyQWNyx8GvG5JDm1iQf/hwHNfwN7qCNGtmfKSSg/bxdTIsMKes+/CCglOR6XFlxcQp5hlqCNG1OYWIJGfFR2lAzF7XcQ2sj+GZl/5fpKE9JrXe9ouzz0p1mAkruE/tREhY3M0gW5GQpDrsOBMoinpdekfaFCqnSThRwfYhFJLqHnfTYcDKgBVFrNWm3Uw8zy9G1PmOGcT6NfRxvoAgHX179czNNXA2gQocMgFl8rd+ZKGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4v9rI9wcXFNP6jxBgxGgS3tMTkoUrmcwQpvdz6X6pjM=;
- b=jJNxKxuhFtn5W1AMSNv4iEFJgmk6u4JtI0wDeT7Jdu62906SfUuqxSwI1NcoC44rj86BIWUN8Dj2RyC0tjKzdQ3+ecg+tGJs/h4RJtIG7zZJTIUiSB11Il+LkaTSVCSSGzLbNi66ACfH8OCw1IY+L0oZ4/LuqFIx+GwlbKrFBGuApTqjIzobZ0zcHzgeidQqv2tEbuaAvbJaC8lFedSOebf+4ZXL0Lollbt6cteBCtl39pyPua1aF1F5e2TuR2DBP6VfqG08UDkZP/OA3GK73xEn1Fa2dJ1ztNTSgnPG1VzrWwLvnI6Pc/XyasMQtaFt5MPRhP6yOuRcYVYDZUdXIA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4v9rI9wcXFNP6jxBgxGgS3tMTkoUrmcwQpvdz6X6pjM=;
- b=aZyt0IlnHmX+n3gM2ufPIsDgcAznBAXbCEa8reAFpLPdOcsNtS0sKZE20e9NCUa9PAJaA9lfdc6e9496Z+u6O2iJi9cCMfy1+ZsKAJM9ICw5H3TJwlt60UA1ApDSuNlSWfMQWU2Zo7t2T9WWQFImlRk2ippPOrCcdq4Vx2RVgWk=
-Received: from CY5PR15CA0167.namprd15.prod.outlook.com (2603:10b6:930:81::13)
- by CH3PR12MB9430.namprd12.prod.outlook.com (2603:10b6:610:1cd::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 22:37:49 +0000
-Received: from CY7PEPF000000F7.namprd05.prod.outlook.com
- (2603:10b6:930:81:cafe::91) by CY5PR15CA0167.outlook.office365.com
- (2603:10b6:930:81::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:37:49 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000F7.mail.protection.outlook.com (10.167.247.155) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:37:49 +0000
-Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:37:44 -0600
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
-	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, the arch/x86 maintainers <x86@kernel.org>,
-	<linux-kernel@vger.kernel.org>
-CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
-	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
-	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 26/27] x86/syscall: Toggle shadow stack busy on entry and exit from syscall
-Date: Sun, 29 Nov 2026 22:29:51 +0000
-Message-ID: <20261129222953.9124-27-kprateek.nayak@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
-References: <20261129222953.9124-1-kprateek.nayak@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=g7qqCxo7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rGYCZ+NL
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id E8ED91400234
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:38:09 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 17:38:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1795991889; x=
+	1796078289; bh=O6ekAe5pzzoov/qHJirA5eBLJQErZMFkhUPu/4TT9Vs=; b=g
+	7qqCxo78s6F6HHco7fSgp1w+aa6AUJAXKVQLlsLsw9HhupUYwq7Wze2wP8FtX3ZZ
+	CP0VQ9POh0A6Puu/UPnt/o0m3BST3VCb5J1LZN7jg5Lf3d69rRGIVCQUy7+9/1Gd
+	XpZFrgnD3qm53yzI4Suseaim+KV4vTT4Qs7iT6skLm8+jUUFoinaP+72CefUS1Qa
+	ashvV44/SjPCZTEPv0yqWJv8e/DFVX8mRXmxgFYstkDsFhLDPLOMDjb1UwEVnwie
+	HRURvENO8kywaBqAtQ2gmt7EMEYlzilSd3ehkE3prsYD2rnj/d40hbgwHqn4c56K
+	YdtQVHSSHzIxGuBCn6dDA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795991889; x=1796078289; bh=O
+	6ekAe5pzzoov/qHJirA5eBLJQErZMFkhUPu/4TT9Vs=; b=rGYCZ+NL1K1ejPm/H
+	UWuKZ7AclU84sOn4AptdAOcQ/Ka7hjywfJktA4YVdqSxdwCF99GQa4HYCklzhhRN
+	KKZVyR/lAwvLKkwANlLmB2yNgQLEa4IZJphoLRhy/RpFboYxrTh4VsBYPhYF19rl
+	nwqS/21P8k7GWZdhoRjaEvhePaXzVVzDGX3yTQDiF8MtY/ZNpwjhZ55Xw0mma4JJ
+	oKJVgyKcKijd1Koup6eTSixmvxTSD0t081KHo0DjUTVzHXS9Ric/7kWtGs+b99lo
+	6gEicyKxUnQjykZnfpr2Q8bHERa5UbH0m5ULqB0BY2atfAvlCWnf0MAY2PQDJr+O
+	SsP5Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795991889; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:AYIlU6pYL2wNw1ZBd/LCerpy6hlXqbus6NiLSxnzdEYjQwd
+	yXNuBhMFNVWczdndjp/GLH3PEwrT9CwwQU4arsTLW9uYK+P/vkujJ3DajojE9Ufx
+	sz26rJ6+4kDtVOmdLlFBQFrRcgYI0+kugr+kJ3Ac3ll/SQJ81B8DEKA1Mu/fITuY
+	yX1DRe/zI9HLEn0ZVbtghsAqB8cljlr89l3FpMm0CpoSXk8K52XuCyKA5ltbHWWs
+	i2I+mZ8qpNwcP+YJXe5XyGiUE/a/WcY7u2VJebkLwnbDjIX78pUJ1RPBZp42t01L
+	FT/tc2P1hcXNi4VSxJ3Py9EqfgVTxBukoevC//Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:yXVe1iLEusI0DyjDafzA4poMrRDX0SdsjTgC8sa+A7o=:7UMLbNVnv+S2rTTBZ3zhk7l+svldjq+o8oiaunxCz64=;
+X-ME-Sender: <xms:UakMa35H0HjoTdp3ed4p_6-ixRqKvzIN1pTuiN2nLEi--AaHt3fUsg>
+    <xme:UakMayHske0MGQ-4F0Cgxq0l0do6fL_wFLQlns1DSounStU9k9qkCZssqD80QxtxK
+    YdECcUtyZfYWZLs3IA-qa40sqpAfZB1kqK8b771abgvqsdxG_LSVab4>
+X-ME-Received: <xmr:UakMax24Ha117DLUvFTs932suRwMgcdcC8uaJkFhh-pbqsuo8rWVaqWR2auRvSAoxY2n0glEK3LHkkIDAVNbapFsYfIPbPr1MkkB>
+X-ME-Proxy-Cause: dmFkZTFc4EMyWfAlrD+s3EV+mvuaybg3Y0iyb1OnICOnw2+b9wIyus9HWunjUZy3zoshnv
+    geUJCwEof5ag+81hS05rHMQW9AfktvIhdAm2FIlJA7X6FjexBiSichK8oZnSpaGNOhVq6e
+    +vNCJhwlaTyr/uCj4jMGZfJFThbu54QRK5kkWmXhaS+PD2TlT55y9fsyPPlEE+Ck7+hnmu
+    w7fgu6Sd5kfvpi0ZXGm53234OQCPxVmW0GFu1qHz+Zjj5nzXpTwj/nEdXJIFhaKHkvlzaq
+    abedVVHQxN9u/QQxIlPeA/Q0YK4Vd/Aq26cVZtIYmrcaKFQxu0SOn/Si1hL4qIXSQqKdDd
+    T8ocOVCSf44BIrfsTONbLl5tUm85Kw861CbhaGYkMnp2c77sZY8ikFdbgeIOxjAbCvNYfT
+    vTPuy4vGrRCVurGI3tl+WW6b0NmONFY7Kkn2xuSguDuCcKyiVpLfbqc3x+f8m8AdMc1FeG
+    iC4KkEtehksfI3woJCaS8FYkFKkwn793jyvE7lKHobajJ9DzOLyVDou2aG2u16I3JADyWI
+    QRdnq2R8VEKPOm7nrix+mQzbT9fx0ISKMGXfkDCj4m44mXQ4J0frNxMF+DuYJet870f64X
+    bF9CTYoUe/3Ayz3WEvtGldScOwXwmaFNzh0S6zEMRxs2sRjCfDmCRAAabWHw
+X-ME-Proxy: <xmx:UakMa3qx6-fl9NTwmyVrfSCBZbrHcmkA_5lk0Wnqe-V13aVwX_OAaw>
+    <xmx:UakMa2PAwcuuz3ED3L3uDUcNpC_2tBZ-IPqiKio3OKaMisYLsHpArQ>
+    <xmx:UakMaxVcfErwRn4Rjxk6tF3jplUDIe_zt0RiqwQAE_tUi_NT6omucg>
+    <xmx:UakMaxukxc1WUIQCrqHzuswMvHz9gMtdr9KAme1ZetP8lxIPZF10BQ>
+    <xmx:UakMazhzw9dTEzOSlNgj00p8NVI1VPbb0UHWrWyY-jeSIrBleLeL_Py->
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 17:38:07 -0500 (EST)
+From: Chris Bannister <kernel@cbannister.uk>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	netdev@vger.kernel.org
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/3] rtnetlink: look the device up under RTNL in full rtnl_getlink() requests
+Date: Sun, 29 Nov 2026 22:36:26 +0000
+Message-ID: <20261129223628.2167924-2-kernel@cbannister.uk>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261129223628.2167924-1-kernel@cbannister.uk>
+References: <20261129223628.2167924-1-kernel@cbannister.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,148 +136,182 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F7:EE_|CH3PR12MB9430:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7715ee56-2971-402a-d507-08df4e6965aa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|376014|82310400026|10067099003|56012099006|261102123227099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	yIZHrYwf9xLrY6AFtAAtyAoDFvgceXcNCf+S3gEaax7STX53Jrg1SHpQm+oacoEBtdAVoT+OxSb5/+CtVa5mP8AshAM9kbYsNARcWvwaZDRZLqWAzwcoV9GR8G5yjLLEYMs4iQ7K+2bL34X4Hwsg3oIR9jrMB0Sz5PCxa6c6BBB77w1J5Zwfpsa+CUSVBGiXfbMIwzEKLJXODJkgD1dDEYNQpgmaOuYQEp80xcqFx7UA2Md5iZzgDgj71WOJuET1b1sfq2FpKuu3wSDtkU5IQcuIvfOMo3rWQjhgdmw7T4ALsWST0ZdYWJwf0vB3+TqzxhhiO9Y8lBcrTdgRbFSO629vDHqN3uR3Bqubf78cMP1jsZQnaYafr9kUQkDuoM9Y0zP0ZGLvE9kt82RKnrGbqu1BKSOG5jzRGb26v1/ftj46em631TbCBeqEkwdi+n4dYX+anLlXbN86xdhcOO7m2RRSAnVCR6dHdf5md+d6zbCH0zlrXgSySd/+aBDJpszM3FehK/X3OD3WPIr/9vnosRjcuFIwJJSwl3mb5PVzYBVOu90QGDdMAvW+9rVhVS68xw9PD5jvF/94FffmlXK9fZor1a/FMtjlTO7P9Gl4/eYNi07UjjtSLL4S9FATP8EsQfB7vtbWuZ0pR0Pvr0OIJmyKTu622s3TsCkpSoveSMjS63INoZC/4byK/8HMn9HdQYbPAeIp/S4LynXQbHI5aQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(10067099003)(56012099006)(261102123227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	WCRyJCjVxKQq/3ozv2x9M2ne6ZmjbAOoB08kbeDdpmQ/oXJGR7q9BrrFKe6+6VDMtQ966MyIV7MKyMMUn0P3iOgF1218nfUNMejYMe1MfnjEVYyAeASS1MnMl0un21hOcFzEN4Q8m2i0ImaftuqpyOp+EkFtZLPxh2KIFFk8awMhcPlhcthXGXX5341hbKQ8DaAqNAM01o3TxBEvRdA23SLo5B/7nh2H1tWfTRPhISoJhyeKT+whQMI64peDFhYbCI130PTSPqUF0o64jgvGf60MyDzNaQ9NqfJ9g+Ky/DhB0g18u66mJphj40UIOrtCmZI5fiEgzqIerMWn9wYZQ2CylIGOFq7Jq3FyI/9sT4TmAoJC8I+xaiatH7pOgRt3sfeyTQk7LRjlc03eR/Hl4lswRzJsdF3N4dzDeJnZJrVuWba1SOrw+p+J2v3PZ2bx
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:37:49.3242
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7715ee56-2971-402a-d507-08df4e6965aa
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F7.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9430
 
-On IDT systems, a syscall to Ring-0 will set SSP to 0. Intel SDM for
-"SYSENTER - Fast System Call" reads:
+Until commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), rtnetlink_rcv_msg()
+held RTNL around the whole of rtnl_getlink(), so the device lookup
+in the target netns and rtnl_fill_ifinfo() shared one RTNL critical
+section. Unregistering a device, renaming it and moving it to another
+netns all require RTNL, so a successful reply always described the
+device that the requested ifindex or name resolved to in the target
+netns at the time the reply was built.
 
-  When shadow stacks are enabled at privilege level where SYSENTER
-  instruction is invoked, the SSP is saved to the IA32_PL3_SSP MSR.
-  If shadow stacks are enabled at privilege level 0, the SSP is
-  loaded with 0.
+That commit made the handler run without RTNL and moved the
+lookup, for every request, into an RCU section that ends before
+rtnl_lock(). A request without RTEXT_FILTER_NAME_ONLY now sleeps on
+RTNL holding only a reference to the device. That commit checked
+nothing once it owned the lock. Commit f3c496105472 ("rtnetlink:
+use dev_isalive() in rtnl_getlink()") then added dev_isalive()
+there, since renamed netif_is_alive(), which tests reg_state alone.
+__dev_change_net_namespace() leaves reg_state at NETREG_REGISTERED,
+so when the device was moved to another netns in the meantime, the
+reply is built for a device that is no longer in the target netns. It
+carries the ifindex and name the device has in its new netns, along
+with its addresses, statistics and remaining attributes, and the link
+netnsids are computed against the requester's netns. In the same way,
+a request by name can be answered with a device that was renamed while
+the request waited and no longer has that name. The rename case was
+found by reading the code and has not been reproduced.
 
-Before IRQs are enable, execute a setssbsy to load the SSP0 shadow stack
-and clear the busy status before SYSRET to allow IST Gate 0 events from
-userspace to mark it busy.
+Do the lookup under RTNL again whenever the reply is built under RTNL,
+which restores the previous guarantee for every reply built under RTNL
+without enumerating what may have changed across the lock. The RCU
+lookup and the device reference remain for RTEXT_FILTER_NAME_ONLY
+requests, which are the ones that avoid RTNL, and the reference is
+dropped as soon as the reply is filled.
 
-Kernel events at level 0 will not inspect the busy bit.
+This makes the netif_is_alive() check unnecessary: a device found in
+the netns tables under RTNL is registered, since
+unregister_netdevice_many_notify() unlists a device before it marks
+it NETREG_UNREGISTERING, without releasing RTNL in between.
 
-Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+A RTEXT_FILTER_NAME_ONLY reply that is built without RTNL still comes
+from a device that can be moved or renamed after the lookup, and this
+patch does not change that. It does change a name-only request that
+falls back to RTNL after -EMSGSIZE: the retry looks the device up again
+like any other locked request, so it describes the device that the
+ifindex or name resolves to at that point, or returns -ENODEV.
+
+The netns case was discovered by an AI code review agent reading the
+series that contains e896e5c0734b, and was then reproduced on
+unmodified kernel.org builds in a VM, with no kernel change and no
+error injection. The reproducer sends RTM_GETLINK by name in one
+netns while a dummy device moves between that netns and another, and
+counts successful replies that carry the ifindex the device has in the
+other netns. It counted 6 such replies in 5,000 iterations on
+the regressing commit and none in 5,000 on its parent. The
+reproducer is at [1].
+
+Testing: on v7.4-rc4 the reproducer counted 47 such replies in 20,000
+iterations, and none in 20,000 with this series applied, with the same
+config, host and binary. A build of the series with lockdep,
+PROVE_RCU, KASAN and DEBUG_ATOMIC_SLEEP ran the same reproducers with
+no lockdep, KASAN, RCU or might-sleep report and stayed untainted. The
+selftest added in 3/3 failed in each of 20 runs on the regressing
+commit and on v7.4-rc4, and passed in each of 20 runs with this series
+applied. No other kernel selftests were run.
+
+AI assistance: the investigation, the reproducers, the fix, the
+selftest and these commit messages were produced by AI tools directed
+by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
+5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
+Claude Fable 5.2 found this bug in its review of the series and
+designed the fix, and gpt-6.2-astra reviewed it.
+
+I read rtnl_getlink() and __dev_change_net_namespace(), reproduced the
+regression on a bare-metal machine with a separate C reproducer, and
+reviewed this patch.
+
+Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [1]
+Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
+Cc: stable@vger.kernel.org
+Closes: https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/
+Signed-off-by: Chris Bannister <kernel@cbannister.uk>
 ---
- arch/x86/entry/calling.h         | 14 ++++++++++++++
- arch/x86/entry/entry_64.S        |  6 ++++++
- arch/x86/entry/entry_64_compat.S | 10 ++++++++++
- 3 files changed, 30 insertions(+)
+ net/core/rtnetlink.c | 41 +++++++++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-diff --git a/arch/x86/entry/calling.h b/arch/x86/entry/calling.h
-index 402c08bac5b5..2d471ec9d8e8 100644
---- a/arch/x86/entry/calling.h
-+++ b/arch/x86/entry/calling.h
-@@ -453,6 +453,16 @@ For 32-bit we have the following conventions - kernel is built with
- 	addq	$16, %rsp
- .endm
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index e141340172ce..985cb3b51bc5 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4316,9 +4316,9 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	struct net *net = sock_net(skb->sk);
+ 	struct nlattr *tb[IFLA_MAX + 1];
+ 	netdevice_tracker dev_tracker;
+-	struct net_device *dev = NULL;
+ 	struct net *tgt_net = net;
+ 	u32 ext_filter_mask = 0;
++	struct net_device *dev;
+ 	struct ifinfomsg *ifm;
+ 	struct sk_buff *nskb;
+ 	int netnsid = -1;
+@@ -4344,29 +4344,25 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		ext_filter_mask = nla_get_u32(tb[IFLA_EXT_MASK]);
  
-+.macro SET_SHSTK_BUSY
-+	ALTERNATIVE "", "setssbsy", X86_FEATURE_KERN_SHSTK
-+.endm
-+
-+.macro CLEAR_SHSTK_BUSY scratch_reg
-+	ALTERNATIVE "",								\
-+		    __stringify(rdsspq \scratch_reg; clrssbsy (\scratch_reg)),	\
-+		    X86_FEATURE_KERN_SHSTK
-+.endm
-+
- #else /* !CONFIG_X86_KERN_SHADOW_STACK */
+ 	ifm = nlmsg_data(nlh);
+-	rcu_read_lock();
+-	if (ifm->ifi_index > 0) {
+-		dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
+-	} else if (tb[IFLA_IFNAME] || tb[IFLA_ALT_IFNAME]) {
+-		dev = rtnl_dev_get_rcu(tgt_net, tb);
+-	} else {
+-		rcu_read_unlock();
++	if (ifm->ifi_index <= 0 && !tb[IFLA_IFNAME] && !tb[IFLA_ALT_IFNAME]) {
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+-	netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
+-	rcu_read_unlock();
+-
+-	err = -ENODEV;
+-	if (dev == NULL)
+-		goto out;
  
- .macro PUSH_KERN_SHSTK_FRAME
-@@ -463,6 +473,10 @@ For 32-bit we have the following conventions - kernel is built with
- .endm
- .macro POP_USER_SHSTK_FRAME
- .endm
-+.macro SET_SHSTK_BUSY
-+.endm
-+.macro CLEAR_SHSTK_BUSY scratch_reg
-+.endm
+ 	need_rtnl = !(ext_filter_mask & RTEXT_FILTER_NAME_ONLY);
  
- #endif /* CONFIG_X86_KERN_SHADOW_STACK */
+ retry:
+ 	if (need_rtnl) {
++		/* Look the device up under the lock the reply is built under:
++		 * RTNL keeps it registered in tgt_net, with the requested
++		 * ifindex or name, until the reply is complete.
++		 */
+ 		rtnl_lock();
+-		if (!netif_is_alive(dev)) {
++		if (ifm->ifi_index > 0)
++			dev = __dev_get_by_index(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get(tgt_net, tb);
++		if (!dev) {
+ 			err = -ENODEV;
+ 			nskb = NULL;
+ 			goto unlock;
+@@ -4378,6 +4374,18 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		 * already report carrier on, even if it doesn't work yet.
+ 		 */
+ 		linkwatch_sync_dev(dev);
++	} else {
++		rcu_read_lock();
++		if (ifm->ifi_index > 0)
++			dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get_rcu(tgt_net, tb);
++		netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
++		rcu_read_unlock();
++		if (!dev) {
++			err = -ENODEV;
++			goto out;
++		}
+ 	}
  
-diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index 6ce8c523b2d6..53ea96470f15 100644
---- a/arch/x86/entry/entry_64.S
-+++ b/arch/x86/entry/entry_64.S
-@@ -109,6 +109,9 @@ SYM_INNER_LABEL(entry_SYSCALL_64_after_hwframe, SYM_L_GLOBAL)
+ 	err = -ENOBUFS;
+@@ -4387,6 +4395,8 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 				       RTM_NEWLINK, NETLINK_CB(skb).portid,
+ 				       nlh->nlmsg_seq, 0, 0, ext_filter_mask,
+ 				       0, NULL, 0, netnsid, GFP_KERNEL);
++	if (!need_rtnl)
++		netdev_put(dev, &dev_tracker);
  
- 	PUSH_AND_CLEAR_REGS rax=$-ENOSYS
+ unlock:
+ 	if (need_rtnl)
+@@ -4407,7 +4417,6 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
+ 	}
+ out:
+-	netdev_put(dev, &dev_tracker);
+ 	if (netnsid >= 0)
+ 		put_net(tgt_net);
  
-+	/* SYSCALL zeroed SSP; claim the task's supervisor token before any CALL. */
-+	SET_SHSTK_BUSY
-+
- 	/* IRQs are off. */
- 	movq	%rsp, %rdi
- 	/* Sign extend the lower 32bit as syscall numbers are treated as int */
-@@ -156,6 +159,9 @@ syscall_return_via_sysret:
- 	 */
- 	STACKLEAK_ERASE_NOCLOBBER
- 
-+	/* SYSRET does not free the token; SSP is back on it here. */
-+	CLEAR_SHSTK_BUSY scratch_reg=%rdi
-+
- 	SWITCH_TO_USER_CR3_STACK scratch_reg=%rdi
- 
- 	popq	%rdi
-diff --git a/arch/x86/entry/entry_64_compat.S b/arch/x86/entry/entry_64_compat.S
-index a45e1125fc6c..59998d70c800 100644
---- a/arch/x86/entry/entry_64_compat.S
-+++ b/arch/x86/entry/entry_64_compat.S
-@@ -87,6 +87,9 @@ SYM_INNER_LABEL(entry_SYSENTER_compat_after_hwframe, SYM_L_GLOBAL)
- 	PUSH_AND_CLEAR_REGS rax=$-ENOSYS
- 	UNWIND_HINT_REGS
- 
-+	/* SYSENTER zeroed SSP; claim the task's supervisor token before any CALL. */
-+	SET_SHSTK_BUSY
-+
- 	cld
- 
- 	/*
-@@ -210,6 +213,9 @@ SYM_INNER_LABEL(entry_SYSCALL_compat_after_hwframe, SYM_L_GLOBAL)
- 	PUSH_AND_CLEAR_REGS rcx=%rbp rax=$-ENOSYS
- 	UNWIND_HINT_REGS
- 
-+	/* SYSCALL zeroed SSP; claim the task's supervisor token before any CALL. */
-+	SET_SHSTK_BUSY
-+
- 	IBRS_ENTER
- 	UNTRAIN_RET
- 	CLEAR_BRANCH_HISTORY
-@@ -271,6 +277,10 @@ SYM_INNER_LABEL(entry_SYSRETL_compat_unsafe_stack, SYM_L_GLOBAL)
- 	 *
- 	 * %r8/%r9 are zeroed before the sysret, thus safe to clobber.
- 	 */
-+
-+	/* SYSRET does not free the token; SSP is back on it here. */
-+	CLEAR_SHSTK_BUSY scratch_reg=%r8
-+
- 	SWITCH_TO_USER_CR3_NOSTACK scratch_reg=%r8 scratch_reg2=%r9
- 
- 	xorl	%r8d, %r8d
 -- 
-2.43.0
+2.56.0
 
