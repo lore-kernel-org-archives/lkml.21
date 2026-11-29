@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.82
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795984296;
-	b=t5jNzgx8eGqFpfOgnaDvtCNr5CFV09cAS8WwuHPl7JGJtRD5M8EbN4gela43Y+EA3MjL
-	 7REB5DfM3LusXNCwRq8YHjMMocUv27ld5pOz7gSTl9WadNEe7vtH/kDt8PCni1l+bEsWa
-	 gPww50Zz9I5/Ae0nxZnUReAipHI+NIRwrktbIh0OXgKmjzKXhs9c8jGWjarX3/V0a75z2
-	 v4Rmhzr9OUDeMw1KkaxIwthwJXLMeie5KbIjm74Wixe/YV746TEyb05tvdfJ23HEOlPpZ
-	 z7e2IRYoHO38wFdBRM5sW+yNTjdqsjKn10+AwKw7rJ1y07qhdNAbyszB3tZY++0wKeg==
+	t=1795984321;
+	b=wiOY/r5Zcf16dHuCGZe+hqb+6VUASWdL+TJG0UT+p3phn6Vx3nT2XkScMh7STnqPk8fS
+	 NnHkuQ/oglv37ATnJ8jgDpgYVApNkF7iIUvk7GHqUm09X68rm15RQp8VBLCnBMcNYXTeo
+	 asWzAR5ve0iRV0QAkm7KBuRIZCwqhV1ytHBqLaoQB33LV/GMKq9rjGdXHkxrzjfDgQ0Rt
+	 758huUjyURoIpXU9IdjwgQRDxUiBM5IazGSaCqxU3Z1soXPOGmK/OBvjuLGSHJS5dTUm+
+	 aRL6yh1/iWV/cao7luLT2yDHsuQhMmFGh5xuVmwY8PcZIx3IBYa3tZjFvkCoHgeYJmw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984321;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
 	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
@@ -23,65 +23,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LToB2a60+RI4GrNKL5b8A2apS+5oPA/nX3aSBU50yrY=;
-	b=QxNKyYm0yw8PzVh5XKTdTTMN528k4u8ma9oKpStmnJEjcp0wTsqUqbsbgeGeTCIVMD8d
-	 bloqnlVhY1H9/AB6RQgiLHRXogb7P+JV1UtBKCwvyGVK1oOMNNmULfU81DAqdmChwxryV
-	 Gr2PkA5wWObo1I8BSLxdrv64XIdJAigF+ADYV/nhFFrxZv1NYwAGqlugfxvlj8BfeZEHJ
-	 4/alW01sAFmNk8lhcpIo4Vr+4FpM7jSqtdQW8rg4viCT+nExfNKq656xYf4hY9P2bu4lS
-	 erViDlDP+I3fdTdKe+x8GyA3MIK/v4UE2vhtafJVZs7LG5Ke9vwYWJAxWS2HRjD1eRg==
+	bh=jUszPTO+HC+h1tPahql+OlQ/m2FClCdKt4/RW/wu/II=;
+	b=ED/IBA+lFDVvkYb02IYxxyHEUi15DW3bqixh3ktKGtCdD7ZE3omzogfMVzoM6bV308zz
+	 9nDOyDZnV4uAqCutxJFIeMScDpt0SB4YNJozCqA9DEBPe4u0z5KZj8upsEYiXQDxzmdB2
+	 9UgL20eKWmfTPYmulv15TJGRZstnmF9MtnCnD++TOeeeixUzS146TOp73WE+J2Ec2YOkv
+	 B1IdutXp4i7GQ5Z4kPbgz7u3vHW5oMDEePl+gWGDQH/u7irNE4zAF06zzu545I+Z/dF1R
+	 NV8rhmrBgYhnWcWb37M3OxOHSw/pPu4YRRstVK3EfHOFlQeZpchwcbkzreVVP1APvww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="fA/IRdZg";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.53
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazolkn19012053.outbound.protection.outlook.com [52.103.66.53])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=jJVqA1Zv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.43.82
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazolkn19013082.outbound.protection.outlook.com [52.103.43.82])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC59606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AC59606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139A6606A31C;
+	Sun, 29 Nov 2026 20:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139A6606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=fA/IRdZg
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=jJVqA1Zv
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mKsVu+E2AbimmYUV2dQFgJgtC7apanY0a4Ep70Y0J2r83usaDZbAwwELmOhxz5O+/LTUtpGmgtN6QXtHFfU9fyxpZ4xU+w7Y+0D6fdLWgr/aBOJ0/nZZFm9tC7hAIVbUuMXxY3O0i3O7EDMf/dV565eRKrGS/kXTiNBU8QXsbWl7TaUW9mkb2vTF82xMHa2IwNWoNE8Z2azlI7dwIwoFCJzMOmco3j8o1qewX1yrjTqs1xLC4PqcFZQFCQ0qjPdh0sVeGtmyWeGh9+RNICq2paur3rV6YGI0VmeZvxt72Y/iyumPNqYwUoezzV/ddRwhsdaz0oqTWdxTTLtGPVwZug==
+ b=aE/dJjcEsJ8eXmzuTq6jA4du7ir73RlqoFe9AcG6ovz6VWEMKt7at8gmn7fis9jNAQrF3TLuV9WnGYHTts/Vo4OLvyDeTbCJaglV0bKv66VvUxikB38feK5q3BAy/d/qTErHUqJ9l9LnaNmBYcjXNlsBkp1cap2spXycSFOOktj6RbBkiWBL4ca9jHO20EAQ+NjRqXBCvA3hvGhnJXkMvCxElUqHK0bEbKeBvaAAiWXGEZYGUYxbdZWwF04RwRP8C4ZlMgQKUIomHx9hEBdH2WKFvxKvKf6nJs7uBmDALNH5H3OleOMVb/WeJDxLpQhcJEIYrkEawPGFrRhM01mqVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LToB2a60+RI4GrNKL5b8A2apS+5oPA/nX3aSBU50yrY=;
- b=yZqhf2N/p2ZVAQG21jCoklyCY9cKNmY4H10+JE8CYIbMJxAPt+9RZ6MBABEbZ3F0QZatIhXSJivy67CAdtCVizQy3QGHIRPpE9FvbALnUmjYj9y6En7bkfa7oLSZw/KbNZTKG75nnpnBkBZq/cAG5rVCUgTHGY4BdnrENDGwao+vbCELLUF3AqsqSv7+E3keULiufcaeFT5LfXfgy2cBUoXqeqo1+d9C7mTliJicJX51PddTJYwD8SSqKLpjYSxyh/CbaP5s9pVV6/w0C2IApHxqLlQSK6uOeVBle11DqB2xmKy+IqbfPA6muNk/MYCe0RMOzBevYPG7YxbqhqEP6Q==
+ bh=jUszPTO+HC+h1tPahql+OlQ/m2FClCdKt4/RW/wu/II=;
+ b=YuuRIkMvTR4A9ohFK25XKI2hWePgWmm1G0/1CwFsLwDzomOx1JqWltBRdTdEuiUSlqypWcW/ZlQ0gt865PEW4mWhtLXrDvglGLOgusqUEiXPXz9r+zWep5ycKjY2Qn1s1A4CEQQyQgjLb/FIWGPlaWaT7qKT/jaeFKr5VolIr1WgkcTafnqxJCuAca7BSiFfttlKJ22buLpTREibFei6R9nYE7XguBTk68gT7cHq0CkxjH3AujBIu5n+GeD3W+lN2ib3+TPzuLz8Ho2mziUIFTLtLflJl6SBhp+ZbhdtWtiOUYtzZH4g/WTRIsBieKN9YGMXWVHu5nxwjWAvNTVT8A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LToB2a60+RI4GrNKL5b8A2apS+5oPA/nX3aSBU50yrY=;
- b=fA/IRdZg3tlFvfwrxnxHVBBYBRWvxyF1FpxFrRuMbHIA80VUv4oW61CLE2AYdbWg29QzH73MmtlJLsgEzQ/CO4PP/RVhL9HtxbnUb3oDDXQOT1GnWAabjE+5C80KjP4CHIBwS24y7Emkheq47+LG33sJFMf1aRTzF1hOtIU4Yu8hXEVYXOv3YN7sotedk9JbE5OoZpgnY2/QGKgU16+CqN2/yuOPf2KAsYDR6hUPOPwwBKtnwdXtefkl6sTyzsKMsyMlDHHhk2HY1ijBuy1/oUVhP/PSZam+BKDTDfanedplZGbq5p5WkGlD4f2EjLQosNMsOehGJJbwFAJyznw3Jw==
+ bh=jUszPTO+HC+h1tPahql+OlQ/m2FClCdKt4/RW/wu/II=;
+ b=jJVqA1ZvtFX96KstNd4gIjAewBjXy/lx+jhLwayfz5Hw9xy9nqjcygxvUKXgUuowDpjudkpl5N6r+cdkb/zSHxhq2n7pd6gjxZ/v7z4yGEENEyMuGK8ioirQEAzz2kDy+Ypcc2fnOntjFowvPlp22A5CUoA6Y7SjKOY0ttxxXiMj3ihYoTqhQExk6k+uY0P2CqKLUbK6Vl8+uSLpL4N2a5Irvj7mSRTZFIolaSLSbNYWJ3uUoNFTUnb2ROyXtQhINAiCtKExuDQqIAFexdAo1HkZDZMqv4Z6n8aojMR0Z5DbkSgG0AsMtZlK5UTqUff/aBYMn6UejN5v8LrtBJ+0aw==
 Received: from PSAPR03MB5640.apcprd03.prod.outlook.com (2603:1096:301:61::12)
- by TYUPR03MB7086.apcprd03.prod.outlook.com with HTTP via P2P; Sun, 29 Nov
- 2026 20:31:33 +0000
+ by TY0PR03MB8176.apcprd03.prod.outlook.com with HTTP via P2P; Sun, 29 Nov
+ 2026 20:31:58 +0000
 Received: from PSAPR03MB5640.apcprd03.prod.outlook.com
  ([fe80::a7a8:9b1:b466:b1ea]) by PSAPR03MB5640.apcprd03.prod.outlook.com
  ([fe80::a7a8:9b1:b466:b1ea%4]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 20:31:33 +0000
+ 20:31:58 +0000
 From: Shirong Qu <qc_n3ep@outlook.com>
-To: Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>
-Cc: loongarch@lists.linux.dev,
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"Maciej W . Rozycki" <macro@orcam.me.uk>
+Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] LoongArch: Mask FCSR Cause bits against Enable bits in do_fpe()
-Date: Mon, 30 Nov 2026 04:31:09 +0800
+Subject: [PATCH] MIPS: Mask FCSR Cause bits in native do_fpe() path
+Date: Mon, 30 Nov 2026 04:31:41 +0800
 Message-ID:
- <PSAPR03MB5640B343B6FB08C5B15BE2E2D94F2@PSAPR03MB5640.apcprd03.prod.outlook.com>
+ <PSAPR03MB564099854E507E6479AE8F08D94F2@PSAPR03MB5640.apcprd03.prod.outlook.com>
 X-Mailer: git-send-email 2.56.1
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: TY4PR01CA0015.jpnprd01.prod.outlook.com
- (2603:1096:405:2bf::10) To PSAPR03MB5640.apcprd03.prod.outlook.com
+X-ClientProxiedBy: TYCP286CA0050.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b5::8) To PSAPR03MB5640.apcprd03.prod.outlook.com
  (2603:1096:301:61::12)
-X-Microsoft-Original-Message-ID: <20261129203109.630102-1-qc_n3ep@outlook.com>
+X-Microsoft-Original-Message-ID: <20261129203141.630571-1-qc_n3ep@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,139 +92,115 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: PSAPR03MB5640:EE_|TYUPR03MB7086:EE_
+X-MS-TrafficTypeDiagnostic: PSAPR03MB5640:EE_|TY0PR03MB8176:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: d7571200-ff58-449b-91fb-00226a76271b
-request-id: 7c6b63e1-c1fd-47d7-b2ec-08df4e57c1d6
+client-request-id: 0ae61b2c-4bfe-40b4-a014-82874c7ff4e4
+request-id: c5b1cc6a-1e52-4720-51b2-08df4e57d0b1
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|4140399003|39105399006|260925184616899003|19101099003|19110799012|20031999006|8060799015|25010399006|5062599005|41001999006|15080799012|23021999003|5072599009|12091999003|40105399003|440099028|3412199025;
+	BCL:0;ARA:14566002|25010399006|4140399003|39105399006|19101099003|260925184616899003|8060799015|19110799012|22121099003|5072599009|41001999006|5062599005|15080799012|23021999003|40105399003|10025399003|3412199025|440099028;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?o9dQknX44PeFdIeADNZu9G+iu1TSFqwMaE0gcJ7pUGjRhLgOLJ/WQX3yimzO?=
- =?us-ascii?Q?tNMibFtX2J3G0s2ykGPVuVsK9rRV+01r9PX+xvAEHvjaGqGhAmsJ87Grph+V?=
- =?us-ascii?Q?zrYMGr8pmBHXszOglBcC0069Ab6A9hW0lR87TMkNSC/EdL906ej4aBTn1aeG?=
- =?us-ascii?Q?wZbUdKTpLcrmSPrFVDQDQdA+zPX8mCZ5+orLFY72akORDjtTlJlyq51HHKMQ?=
- =?us-ascii?Q?GXQleUkBA4OVOS8AhCCCqGC3DS+/5nOcN5mP5z+Rq3YvUOK+OCctLDmaT2Rd?=
- =?us-ascii?Q?LPhUJIBV3kok3KkRTAtDGPfocojEZVLZF4MAVZvgyS+eMjFAbHynIwwGNRsK?=
- =?us-ascii?Q?wIBwobHg63J0CHkf7beDRMbDYRxpyNWfenUpUZ1u3ANBgumZvoI2Zrp1TdXd?=
- =?us-ascii?Q?1eyyd+W7Ofvf1Ws48Pf2VPA2hL02z3JKTLkSk7c3XsWjpxSfmzdf5TrQ64MT?=
- =?us-ascii?Q?IDKAq1BCS0GgdYjHnVq1HNAZymWn0Vj86ADBi7sypPXjqVoxZB8AMgILjB6K?=
- =?us-ascii?Q?Qf6t5WQtej6SJvBW9yuhMtPpWWYyaDjYN79aczHHR1q6GyNGaTXguo2s4yLD?=
- =?us-ascii?Q?EHNimqEahqMIC6VBvjZHlrZ1hwY9Izi+xXvuLCH029hQy2pY5ijeIz4c4aN0?=
- =?us-ascii?Q?WTqp1uQpOrp98PNBy7AOobjZQ/bLfNMXMavONGx2cQgm75lUtYToBn+OZt8X?=
- =?us-ascii?Q?YObZW3l7SfYpniN+Y5rw4JjpIbl1p8XvUiCXgwRVsYyt25Xwb3Chs1y61/Ox?=
- =?us-ascii?Q?g4cLXlDuRKjSbL//bSSi4187+8uhFCDd0u3lvIBQSndrkJYelwkw0Lq0qGoF?=
- =?us-ascii?Q?f3Dglh1DnO0uT0u+/fax3TkC/ImLJdD2W977QAnyz4GhH+8TUe1uzVisPZ0h?=
- =?us-ascii?Q?/mUDo08KRk+CvkodToVzsCCzIZdAaFwV+nGF9P3qJjOcRSEO/W1pxnVBvJGk?=
- =?us-ascii?Q?4mOXGh0PJf1KPghbwmqDL+b5UhNNeuM5f6wQfaugSmKxwGY6f5hv4gmXyJQ/?=
- =?us-ascii?Q?8CwUSe+tPtnno0j6TISyqlrQAlb7TIIAiRYodBAeH6JXUk00sIsFMHFCU0BU?=
- =?us-ascii?Q?+6wOhcui?=
+	=?us-ascii?Q?50QIkhAqnRuyFMb34H2zBIjmih4G8fhCIVuzMyLKdMR2pFCpC/6+9fsk9Z41?=
+ =?us-ascii?Q?9R3Wa0A0a/JywrNb+Nco3XzMN5716KaIs3brmgyTPlhJipwXyhbpeHPB1noW?=
+ =?us-ascii?Q?AaK1GuZ64RIoImy9gOPSm21j7uGvjj15mfIZgPFlYI2wqQxasNtbocsROdZY?=
+ =?us-ascii?Q?405pP5XD1YStyFV7y3aaRkAg1IO5g6Na46pU+457KDt8u3N7cHyLfLYlTy/H?=
+ =?us-ascii?Q?BWOT8HAtZQoJgTZ0pcb08tiq5mGoHLDU9uOw1NmPqpDk6ca0+Wq1lYb2KYAl?=
+ =?us-ascii?Q?INQYZfMMIf+I3zLUappdKI8ORqZsljx9FBDE93ujH4/oWnXKDG9nMWNBNLas?=
+ =?us-ascii?Q?mtjzfm0pj4qfax3whHptrH50xN1CRyr0qrfkDHKYzUg7cJn5gZHpBzz45kaD?=
+ =?us-ascii?Q?aT19LHFgf79SKn3OUiiFgdSlzV75wU4OASX+KGfMgdgb67KaIY9LerBlHn11?=
+ =?us-ascii?Q?ACDtxgNUmqthL++WplSG4+bnpa1TPmAmKW8NGiM+Ua+Rx+9CqJVzOD61rHNc?=
+ =?us-ascii?Q?AGwVKSJsNKxT7SN0s1bEqyn6CzefL2VELgSO+E4xyH0CMfrtE+2Im2YWfu3t?=
+ =?us-ascii?Q?uhSYVV2uGSTgRxpP4q1qSDyf58vl3ctjcoonqoPfkQ2gMhJcnXwbT8HBtYKe?=
+ =?us-ascii?Q?hGvUYaxtUUq1ysY+dQ0QCa/LpCvP+ovMD0Z4mRqru1cih9/AE9sSFQXmIR7N?=
+ =?us-ascii?Q?SIIXmxzbvnwk9ocnufYNJ9cRXgWy2kH0that+zUljqcgb12lOp4fqqosyaw2?=
+ =?us-ascii?Q?oIq+vWR95l8H9Mcd9BrhHvTN8x8wjwA7GsC6bPQjvOEXaJWKK0Jk5JsWn4uT?=
+ =?us-ascii?Q?FN5CQWOtV1ieIBGOHn5M0lxVg7P3NhLcpsX4ssFbI+n6R2cq+mko4Bc9rgAL?=
+ =?us-ascii?Q?ZSzEM+Q5YS2iFiq++G/ZzQThwio7HS+PM+7w3tYPLmHKd4lEIBMYWH585w5L?=
+ =?us-ascii?Q?BFYMAOVKJViwpe0zgMqh0pFmvsl0VkmdImN7RHlV27Pw9epPiSJARJV4DWmy?=
+ =?us-ascii?Q?jASkf2iG1TeI58UVShNYKsZOrVlFv70tee4QcDlJO9FieOFc42FShWkeDhWg?=
+ =?us-ascii?Q?QqKNVlKl?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?J3FNuEOKEtQetD4lI+ojkUU2RiOQ7QL5AWwrid2aFW6oFw9yu4ayREs3auWj?=
- =?us-ascii?Q?fs+3E3e0+Z4FDX4FtXcjSMHxSGbSK6nNU9jidyBS72/hGMUUhD3/HmiKULYG?=
- =?us-ascii?Q?WodUsRK18XcQBNkFWLFu6dm+s+AsPv7u1Mf+qv4+pvMgfGcBK7oGMg0+EvMd?=
- =?us-ascii?Q?bjJbYf4XIrqugFE0Dd5DX6vnUkh55lxnw+uZkn2WjyTnpYvRf34X99t1cLQG?=
- =?us-ascii?Q?WCzVmfWnGGdq2T548987JKhvcZ3q7afOsCEc+Q/tXgiN0IQHPqXg+0WicoZq?=
- =?us-ascii?Q?XiiNcZF/a1JAHQkm/IUV8aGYQoPJ2ryPGLV5uSOQALvkRM1pXOznJxhSXknx?=
- =?us-ascii?Q?Tt45DnPARoYdQ5JS89tSOEzv0QUENwPgjmz/HBNiJd2Dxq2MTbu6YDzAcOvW?=
- =?us-ascii?Q?x4E6omlXd56FpjBuMFarwMufGuEmvoXIDguC/0pXokMGUuk97lSdgAAc1Cpk?=
- =?us-ascii?Q?oUpVIP+mKUo5aS/q5DkBCwvkaODVL6c2d/G7+GgY9rlBlmysCpqFv2Zi5dUv?=
- =?us-ascii?Q?4lxVNh9Z2OaWLcnOWchU3t2uBnIinn0NrSXrNzLQJDOf1ts5SONr18CL/alR?=
- =?us-ascii?Q?ptkh5eznm+2157M5fgdmtD5rR0yMjegMNCyClsNv4zCSU0lyLFzMt4+9VkPz?=
- =?us-ascii?Q?wY5sOb1HBEVjTehgEfjMckFVNkorRUQxVEu4wTogJm7TSEZ6qCPU2f/Pg3UO?=
- =?us-ascii?Q?7P1SKGCl6sgaW5dM2t13d74IXSpftrQoUh7shA2Zch1F1lrTUGbfkl+RBBNG?=
- =?us-ascii?Q?EIUr2X1I1CTDjHJBHkaaYqCsh1P5hU61tYZBLH81n15JNtQ7I2I2d8qIknT1?=
- =?us-ascii?Q?oCahRSzVhWRL2nau4b6zI6qAH1guRwOOpyvmHg4+97Xy6kKSZGVuhLOwakTt?=
- =?us-ascii?Q?5wqtjDxEj9ocq1Ge4met1a/2k3DZATcOQpDUEHiCZ48l6kiwIGwkV7HqEGN9?=
- =?us-ascii?Q?ADKwYZ31h/S783Kv4Ax3m/fLqQIuVxyCEhTVeKZ5tLYamkpvzqY4GkpqYaZc?=
- =?us-ascii?Q?Ec9XIjyoZm8A2Mu5D5vN4pbz35VMZximSS+iWfsMQtyjNDrv3SvcfKyRe4Xf?=
- =?us-ascii?Q?btwbQFqwwZWplDk331MRV+liPtYE7WPiA0Z3lzqHVYAwTAkkzSspqk6YT/yx?=
- =?us-ascii?Q?ciboW4qpijVxGqbGm2YLO4k2AmBi9MXw7h1dHfAVrtli1XL6PxAkBHmtDPO3?=
- =?us-ascii?Q?XWCqAO2OXX+XOp0o2Jb4GDt8clFavL3weke0L1E8Qd5z4aEFI8MF5mkWGJtK?=
- =?us-ascii?Q?cCGW1ChEOX/pe/vA+UGbNHCN381C6+oz2G+oiV3oexj4vM5ZcI7guvodeWvF?=
- =?us-ascii?Q?NdFXkBxZFE7magHjX+2zJ7NWOWfAoQ3jbPCf7zruned5DuEagV+Ow/yzOW4V?=
- =?us-ascii?Q?O+EKeI7HwHPPmSwPBPpSo5Yk/GGW?=
+	=?us-ascii?Q?EP2xNxOJ0HUvQx3c+fvZ0y/+6I2SMk4pArFBNxYEn6KTTC3ifIEDOOCpN9H+?=
+ =?us-ascii?Q?ql7CnuOIK9Sqg9z1ZP3oJHExLh5Gu9i16/s661TSBq8qi6+IuOVebcfIsrYM?=
+ =?us-ascii?Q?csK0Q154Li4yRCLGrzKiXgRJ9Mj/fk9ZeUNF3VCQqI5ADLBHT7a628HL45LU?=
+ =?us-ascii?Q?aS+VIm0tCNJlpd759snh/UkIEv7LybJv0GKRQBc69zkwWWatp0JX0DtmEN+e?=
+ =?us-ascii?Q?tYJB9cDksbAIFCyqbmRMHXq7smv9b6iGkaULP9nEFtTzqEJ+OWEJY5UX1rvW?=
+ =?us-ascii?Q?MxhsnOiSCFf7f8A7lzlCjl1WkF0aPAvLV3EIzAFvYzrXMmJbaxn2WJZ1Tk7j?=
+ =?us-ascii?Q?PYQH5hdvNDSiwc0znNat/gVlfOgdwNA3IYw9FKtvpzPH9fWJejBoqhoQnpTW?=
+ =?us-ascii?Q?ZbK586eFsQM+dyFeNA0PtG1R05+/HTilOVRTgK5w2fQAylRklq78XfqwmnT+?=
+ =?us-ascii?Q?f7XOPM/Bbug4qWr+h7sYgEZojeAi5camx6IjVGZoPSxqTFc/3vh3fEl/qML9?=
+ =?us-ascii?Q?8grPCfy7XtzKJEe+WVBn+pLePEVwdVrNWyflaqhzH9oYf84nIwwJ+B/03cmC?=
+ =?us-ascii?Q?CqvEm7uwY6QWxcBv8wXDR+C/H77nNzAZdp0330nQFsQdTwCWpcYADzaauqRx?=
+ =?us-ascii?Q?nAwjKXZ1Sx0cur/SvaO7JK4FjFWyAxEowVJ9kBRBmtUc6Qp6W3gUpn5qlGeg?=
+ =?us-ascii?Q?rdicxy3jm1EfOXsv2EB6JVtD8Zn+8LlwUiTrvDoLdiEcXm0vCwvMDmRyvOmp?=
+ =?us-ascii?Q?TWPjdOFkKWkHYOv32pp6+DJLlrwotcQOQhDQBJ8iLL3tpbfRG3E7APUazT52?=
+ =?us-ascii?Q?iFmFQOtz8DqeLciH2PtNND6dvx5YXf581HF4LGC4w4Eri2LUn7YH3Nm65qo/?=
+ =?us-ascii?Q?o0VHB3RNED14DRCRxG6DX+dym/qWNrODJi6qtOUD0O38chcNV9nfjU4s/FAE?=
+ =?us-ascii?Q?/gtpQXvzX7/Sqn6lZWhY44rrFO6HE9hj0EpQYkmmKxiE/l+oW6QSIiFz52gR?=
+ =?us-ascii?Q?QUYNGf8iPIWzJFWhYzchPp6iyE8++lDyDbZ0Cra8fnXHuXwG/9DAnMoDwpkW?=
+ =?us-ascii?Q?AlfJo1lTH0wBvGlpH2pry31YtzjgC8Gqm1xKSBaG49R6UKIz65gewLs6EokF?=
+ =?us-ascii?Q?FaAdfoPbCqPYs6OdQn10Z7slTxjuVi4mdF+9LrD7JEwrrtAfahXEogz6SbVx?=
+ =?us-ascii?Q?MaSmJbZh8ZP4SHV948HfDEMmS3KeW2dMnBdU7rf7zjzYqGFy9fextTo7se8w?=
+ =?us-ascii?Q?wJ0+NrzJkv8AEB7EWPKnnaM8zGpNC6Hl8RItjQifRNd3dGsoZSCoGbZUEkPn?=
+ =?us-ascii?Q?koOxdmTNjwBbaGdNuajZnHQEyxnTzDcWa/WuHV37XdLlcFlmJVDdYJV+OmUZ?=
+ =?us-ascii?Q?fggdJEfTKIqEH5sDypLkt/MjQlPL?=
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7c6b63e1-c1fd-47d7-b2ec-08df4e57c1d6
+X-MS-Exchange-CrossTenant-Network-Message-Id: c5b1cc6a-1e52-4720-51b2-08df4e57d0b1
 X-MS-Exchange-CrossTenant-AuthSource: PSAPR03MB5640.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 20:31:33.3076
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 20:31:58.1921
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYUPR03MB7086
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR03MB8176
 
-force_fcsr_sig() expects its fcsr argument to contain only Cause bits
-that are enabled in FCSR0, as documented in the comment right above it.
-However, do_fpe() clears FCSR0 using mask_fcsr_x(fcsr) and then passes
-the raw unmasked fcsr to process_fpemu_return() and force_fcsr_sig().
+Commit 5a1aca4469fd ("MIPS: Fix FCSR Cause bit handling for correct
+SIGFPE issue") factored force_fcr31_sig() out of process_fpemu_return()
+and moved the Cause-against-Enable masking to its callers via
+mask_fcr31_x(), but missed the native FPE else branch in do_fpe().
 
-Per the LoongArch Reference Manual (Volume 1, Section 3.1.3.3,
-"Floating-point Control and Status Register", and Section 3.1.4,
-"Floating-Point Exceptions"), FPU instructions update the Cause field in
-FCSR0 for all exceptions raised by the last operation regardless of the
-Enables field, and trigger an FPE trap when any Cause bit and its
-corresponding Enable bit are both 1.
+On MIPS, hardware FPU instructions update the FCSR Cause bits for all
+exceptions raised by the instruction regardless of the Enable bits, and
+trap when any enabled Cause bit is set. Because force_fcr31_sig() checks
+Cause bits in fixed priority order, passing the raw fcr31 can report a
+masked exception instead of the enabled one that triggered the trap (for
+example, enabling only FPU_CSR_INE_E and executing DBL_MAX * 2.0 sets
+both Cause.O and Cause.I, reporting FPE_FLTOVF instead of FPE_FLTRES).
 
-Because force_fcsr_sig() checks Cause bits in fixed priority order, an
-unmasked higher-priority Cause bit can shadow the enabled exception that
-actually triggered the trap. For example, enabling only Inexact
-(FPU_CSR_INE_E) and executing DBL_MAX * 2.0 sets both Cause.O and
-Cause.I, causing force_fcsr_sig() to report FPE_FLTOVF instead of
-FPE_FLTRES.
-
-Save mask_fcsr_x(fcsr) in a local variable and pass it to
-process_fpemu_return() so SIGFPE si_code is selected only from enabled
-Cause bits.
+Mask fcr31 with mask_fcr31_x() in the native branch of do_fpe() before
+passing it to process_fpemu_return().
 
 Cc: stable@vger.kernel.org
-Fixes: 0603839b18f4 ("LoongArch: Add exception/interrupt handling")
+Fixes: 5a1aca4469fd ("MIPS: Fix FCSR Cause bit handling for correct SIGFPE issue")
 Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
 ---
-Tested on QEMU loongarch64 (virt) with a standalone user-space test that
-enables only FPU_CSR_INE_E and evaluates DBL_MAX * 2.0: si_code changes
-from FPE_FLTOVF (4) before this patch to FPE_FLTRES (6) after this patch.
+Tested on QEMU mips64el (malta, -cpu I6400) with a standalone user-space
+test that enables only FPU_CSR_INE_E and evaluates DBL_MAX * 2.0: si_code
+changes from FPE_FLTOVF (4) before this patch to FPE_FLTRES (6) after
+this patch.
 
-AI assistance (Gemini) was used to help investigate the issue, draft the
-patch and changelog, and build the QEMU test harness; the author reviewed
-all changes and verified the test results.
+AI assistance (Gemini) was used to help locate the missed call site from
+commit 5a1aca4469fd, draft the patch and changelog, and build the QEMU
+test harness; the author reviewed all changes and verified the test
+results.
 
- arch/loongarch/kernel/traps.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/mips/kernel/traps.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/loongarch/kernel/traps.c b/arch/loongarch/kernel/traps.c
-index 20ce2c8d77a1..160d9c19d540 100644
---- a/arch/loongarch/kernel/traps.c
-+++ b/arch/loongarch/kernel/traps.c
-@@ -516,6 +516,7 @@ static int process_fpemu_return(int sig, void __user *fault_addr, unsigned long
- asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
- {
- 	int sig;
-+	unsigned long cause;
- 	void __user *fault_addr;
- 	irqentry_state_t state = irqentry_enter(regs);
- 
-@@ -524,7 +525,8 @@ asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
- 		goto out;
- 
- 	/* Clear FCSR.Cause before enabling interrupts */
--	write_fcsr(LOONGARCH_FCSR0, fcsr & ~mask_fcsr_x(fcsr));
-+	cause = mask_fcsr_x(fcsr);
-+	write_fcsr(LOONGARCH_FCSR0, fcsr & ~cause);
- 	local_irq_enable();
- 
- 	die_if_kernel("FP exception in kernel code", regs);
-@@ -533,7 +535,7 @@ asmlinkage void noinstr do_fpe(struct pt_regs *regs, unsigned long fcsr)
- 	fault_addr = (void __user *) regs->csr_era;
- 
- 	/* Send a signal if required.  */
--	process_fpemu_return(sig, fault_addr, fcsr);
-+	process_fpemu_return(sig, fault_addr, cause);
- 
- out:
- 	local_irq_disable();
+diff --git a/arch/mips/kernel/traps.c b/arch/mips/kernel/traps.c
+index 8ec1e185b35c..bf9e4f4b5aa6 100644
+--- a/arch/mips/kernel/traps.c
++++ b/arch/mips/kernel/traps.c
+@@ -916,6 +916,7 @@ asmlinkage void do_fpe(struct pt_regs *regs, unsigned long fcr31)
+ 		/* Restore the hardware register state */
+ 		own_fpu(1);	/* Using the FPU again.	 */
+ 	} else {
++		fcr31 = mask_fcr31_x(fcr31);
+ 		sig = SIGFPE;
+ 		fault_addr = (void __user *) regs->cp0_epc;
+ 	}
 
 base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
 -- 
