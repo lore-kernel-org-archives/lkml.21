@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795940735;
-	b=zpVgIcjrgk4WVK1darqZc2ofdNfay83iOUzNSrUliSdhk0fPFtP/UdTmuTsXPnx362MB
-	 t+IEkxg2o7KJQFd3j+yO6KNDbqfghKhRMihjDDf2qERsFBpo1asNhmTYxHMzy0f9HdxUW
-	 Uj74tzMHLDoGrd5ay2vVFZ8MF/LDBHyoNZIrZvGmp3xAM7ThspX2kQR/bhyI2dDbHvu9r
-	 Lv26f2kmKQ4zYrkabnB7PKPzuIvYC4DwFi4NE9qeLcaVeZarq1jWnycMFUL7MJteGFBRm
-	 oOqYP002S2mw3HfrHrSh2HfUH2PdwU0xn7DrvLldxDsbGQD/sn7rYNKmVdqCn3Ljn7Q==
+	t=1795940984;
+	b=rrZj66/NSxAD+aLplcdlmRUYHPpE4elPzhkbVAvjb8oazyorNQtsJDf89d0cYLaRy78d
+	 6f5b6X5sj3rUzm9SSr7Ii5Vxbvoel4qwLx5KYUnD6seRl+E9aES5QGCiWbwUiCPt2o61b
+	 G9wioKhAqAjX6Whp4yLTjLI6WB9OVHjE486BHIhw7cuwjcJ4oaNLWPhM6K2LXWu71mv98
+	 YtzLl/pWSKlFDfcOAhEp9EOBY8DaSlCwfhGqu3YqaYO15U6aqCTKfU89+RO9FNtHlWrPL
+	 oVzGN9DLceF/Lz+zfQZjvs7u+SpSPc3LkaEH0JRnYLlptikpPof60StNvoCznO2BEPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940735;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QV7cMEkq6BomaM3GLA97CLwixLV95H1VJxZsT6+pK4Q=;
-	b=aDWCYLDmMch816j71MCW/OJeiegUiyCfd7MGl3V/gFY2YQDtNPxqVFyxCunYdHRVxQJC
-	 NtWzhreTwE3S+13gsFA+mwmcIgewPp80mxfysjkMhs8ZhrGR6t7Q0tN3LSLiHhX6p+muD
-	 bWLIBsUg0HaWVmpAGvekn2LKnHBW+5JcNNUjhEmmxdwIZm1tlEqpKeH3weWA1v3sLvAFw
-	 vS4eSPaNjNaTVa2U1ydFmeqqWIF7dipmAyFINSZNDZyTDvOO3bHqqE7lt/Zb5ARZf7pOc
-	 uzVuagcrBnJnE3O8T1BZwjDeAUlxYz1Q9zCWXSGA3g3Ru0Xw167MvNXb7B4R1Vs8kvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aM63tNlbIAvjgzpHEPrUZ+XpUSHdmCS6v16bV4tCuEo=;
+	b=KlhhaPzL/xC9gNjXMf7MsIPrFAMD2Vjf6/0TN2lQ2he7NyEGRSHsvh5761WoGe1xxffd
+	 KQ0e/jIiINupAhvmFXO1SyxZoE+MgOF22Yt4KTiuKB/6zk/Y2evEGrSqQViGEtWdfhf3C
+	 wKnUtnUl0/54Hd0ek3ZhK4Hztg0jvXs4Ij6WxKlIJUZwUzUpMwZqiKMCOifSCVsOmdz7y
+	 ALThKjDSTQM2aNVFjbc6kl8/dOVhGTPBpBjQlEuYj6ZnAfuwPvZNFfsP0MtTcGFNlwyIg
+	 30liCyRzuZCLd+kht1bF4r8C7pXUSXoM5GQPPUW+mECaR7ZxYrowbUK84ICVDyOZ/5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XltTmMkQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.9
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013009.outbound.protection.outlook.com [40.107.201.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=L5qOuyW8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6DD606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D6DD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27517606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27517606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XltTmMkQ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=feuWI0yFwyDRHssfCLlh6LMCXVf17si36pQADAMvE62PsD3h53umTbjGEjHWZyCABKM/ndmmTWOlKSgu1GmrGfCMeMBXhJN7N8O02akKIowPMtaOezU+wPUEu0erIGWABW6XzcdxKmE9Uaw1kz7xzEfhnmotduHCgGPiKgSno0hRXli/dg0wPEO/y/XsysH0+D3W+5BUbqhb4kqPV1+zS+ZT2uRdx0hrrSpwhCuyqksp+n2s5I9hmT0jNVAgn4dyAZ88Ne4xSzL6iwVXdPqgLqa3ZHxxjjUXLB8sKkHfq4Gbr9AJmy4/+lQgoOHVji6ScptFsrt4NT7SLQhPuXFQfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QV7cMEkq6BomaM3GLA97CLwixLV95H1VJxZsT6+pK4Q=;
- b=IWVAGrMJe21YHFd6eQD4GJ1N6xmhvj+BsUlmCQVv8FCy/49mLW48awWJTUtogAe4HSbmWCe3WH9o03GxEkoPMVoYZFUtqnvESmL1L5Hp6FaYIh+DFUZqiD9ezCQ4peF0ggeyjM+xPxQLyFHNRSVQN+j4BAhJKjwVyxVhuCQawFJS9FZG5C65dpcslnpl3IoxGZIv1HjXz0Hc7JTnyvfjCSJ2jFiRv6m4X+WHBDmOizTx0nORCji6zmA4KP7boZBloxbiICIg+3qagHGwTIogriFTLiH3rSNtBbZ8LmnI3VAJTJc086lkWYG1aCDtlHK19xQoVgVJyS5eRP9w1w9y0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QV7cMEkq6BomaM3GLA97CLwixLV95H1VJxZsT6+pK4Q=;
- b=XltTmMkQyUmo4Px8dKLb4QKbW4BsO4Hx9uMCwt1/50SG4iYmnZ3iVPbMgeeFs8/2+ni8l1wnHpR5nPKqga0rPrFiQLEEgZPthX82M240Sos6uGYBtpIcQ9SNCe8ztrzr+dK74LO6CdoObCOAeE1waaIPUTtgoW5x2P6QVURwv15MZCs9TnFhu90YrrcyVd9K4Ql0Fw1jAr5fZXE9zgMs0ozozuKd7EaI5+Nz5tZVmiHbZz9rqeLZhshFX3xcKRd7s/22x6Up9AbTTxwvfnWcWLrCy0cGwL+NM5FjbOoM1aKvuMhXV9oSwpFzeYZmN9xWYVO6zKqcFlMEl+ul53b6Rw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CH3PR12MB8547.namprd12.prod.outlook.com (2603:10b6:610:164::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 08:25:30 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 08:25:24 +0000
-Date: Sun, 29 Nov 2026 09:25:15 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Tejun Heo <tj@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	John Stultz <jstultz@google.com>, David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>, Tao Cui <cuitao@kylinos.cn>,
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] sched_ext: Make SCX_OPS_ENQ_BLOCKED a hierarchy-wide
- setting
-Message-ID: <awvha-MRPiK13P9j@gpd4>
-References: <20261126111649.208476-1-arighi@nvidia.com>
- <20261126111649.208476-3-arighi@nvidia.com>
- <0e09857f3adcb5a83711458cd7d1b6f9@kernel.org>
- <awsDxUgf18EsXz9J@gpd4>
- <47778dd04d0aeaabaa610e4ca6158b83@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <47778dd04d0aeaabaa610e4ca6158b83@kernel.org>
-X-ClientProxiedBy: MI3PEPF00008BFF.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::46a) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=L5qOuyW8
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso5904950f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:29:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795940982; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Hi6xxkLPDaRK2aS4RcITTVAdl05SfGKVXeZN9aOIv3jMHw+DFRF8iLnwSjz3S7RlVa
+         UUzNmSB4zLu/cA38w6T23WT4MyFV0jEIMa26FRL3fHij0DPovEhdTu5pFmkixvP2too4
+         GFygrptqzAsM4YxJ3Y6vQ7bCoEcMaNXC8AYFwuKbdCQ8r6laRUyL6xer4eKOYLz77MsP
+         mzkRJ0+ZQrNEdD2Jz/2PJprNxYTpktxP7Ea8jB+eOM9dmXRprNMxn4EnI2QqTMNgeJgb
+         wPUgJbKkjWRWMhj2b7gY9f6eUSJFjN6msKczLZidxy+I/Uuu8hX0aKpn/AqnhQoy15Pj
+         Rf1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=aM63tNlbIAvjgzpHEPrUZ+XpUSHdmCS6v16bV4tCuEo=;
+        fh=/p5DNk8SFDhUDCjxL5kYDtgbw/jz7D0GMoTSDp9/XDE=;
+        b=ZV+F559dfw6XnLhPcXkXzlyz3x8EHiZc1l7Yn2CRLSFDl7P4OaRmDr+a0n7xqXprP3
+         KiYB3hoDSL99MU/9N+RCQxpcbytmeWeS2D0bgerLnelQk1BXmF7pxWLuNPGhhLxbhjVC
+         7J28YiENprfWZfANW5GQXlYZZgoyNQyHMZsEoSVy4JlOLwal0Asn8qvwl8BgmVHYUoSJ
+         cM+DznARLiiRG29PLaeJT/5eGO3B4ixxvIY/OrXss70pHkKSTK8hCujJKTu/R30XQ+fy
+         IJm6W066/6HxE9y7rXaIdXU5UDs0Tax6TYbzBKhhnI11h/cUWO6rwfrWoWfmaaxuDJqd
+         AuRA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1795940982; x=1796545782; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aM63tNlbIAvjgzpHEPrUZ+XpUSHdmCS6v16bV4tCuEo=;
+        b=L5qOuyW8NS68UJTKgUN7vk5R9sqG+92/Tqh1LFy15EWhcmzfxPiqKEcxoMxZUurbS9
+         c6icER2FYTJYc+SpiaQyUeZ4USc074KqFRVzN3/+VYFx68lVWq/YkajijXglCAxkLCn3
+         o4xJzN6FmD4Ycx9ty6WmwFdfCpGQ98o5ULK2zjMNgLk3aBc4M4wpjKXmWe4PEmuus9y7
+         7CoNzrtMasiy1I4IIidrj5XY17EL0a3UhvT6uANmrpbH4b4wdIrh3KeLcicemuOBNEOI
+         /OvaGZ7GYPZiyu9NxyK57OXFIivhcw+jA0GMOGEhJv5ik/Iqn+zqaGPQZBOseH1cVDVX
+         88+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795940982; x=1796545782;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aM63tNlbIAvjgzpHEPrUZ+XpUSHdmCS6v16bV4tCuEo=;
+        b=DWzB2T7lFG4Fia2iewYm6IfGWnFgE02Zl3nM1HXzyF8g8asBytMNFjXwRhTJMu9lfv
+         PhmTYmzD9C6vqKr5D5X5baQxmf3xK7HU9pGh4LVoOqmPEWAgLrdQsgABf26+17Q7bhLJ
+         xbc3vs1RKxVX+eMtZxt2J6LhRa85Hj5DFmt7igf6g0+XoP2QK3DnbmS1iQvKAmsajuq9
+         +lcCJVV/mBcPnMCLjf6T0TYGAT4FQ39/P3G8w2P/8R14aLgwFiBWjIm/HBF7Ve39cb76
+         gQ0KmOyQrms43WHKXtrSaX/BVBce0Tsy49yt9ls9bU65UysTe21CHCi7EAy/mqgKGCxI
+         aGOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFax+CC/OdvgqUgAZJlU4y+nwt2HsmyL78y1jqkr9zb06OW6Q4k+nbMgoIle/GmwU8tTNEraX0WXW/CgUc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0ZaOMSbhZP5ijQY7D+azzufyFUZEoO4MA34303RRBzjhNjSXS
+	nvk/HdXZT0JV3WiQ4sbb5QRiUhO+cB9UoR7OR/Cy4daM5PzrnMZC6bHaL5eDzD0GWnpX1hO8dmD
+	fOErJwCidhYo3fLMAfo4CX910gw1oh1SepOM6Q5tfwQ==
+X-Gm-Gg: AZFdTZdtzEY5IpNqi+VLsOmIiVaTnAkjSxrrFRMWOjrscBXVbgRqqiY1eS0LlcYaaBI
+	XjZCj8pLZrlDKxoEsyyvOygztVD59QF3qmt1/S4sWWw+6I2ppatdQ0fruUWlzZcr3qLQIWiGV3g
+	dPqEVYRrbRkQ4tHWS88AqgXXf+pS55FqXAQhexD5ZbApdGgIwq2W0EpXkRtuUssbA8khDkpdeLQ
+	oDZ0aUz0twJvaZijunV2kAPrqOL3qoTIe2DAij5+lroAptFSzJSN64gbK2zz24wCkw5Ad9+UiyF
+	JCc5izR3QKk7n6WUREgGekeF9M0D6G4xuG6BgpZHiEGZ7Mb3PijDO3J8hEeEWcz/4Xt0qNyJ0cl
+	RY9e7QDr7EHujcLwIn7csU3QEiryHbN8bQfqgIRQasvT/zYoJnfihyEAggm19VvagGHNAGibk/F
+	RoGiYnnWG+H5XxtwHPZHSQy2dW8L/c9VFKDird0ZCJdPhQSdKvAEun
+X-Received: by 2002:a5d:5888:0:b0:48b:1a0:5630 with SMTP id
+ ffacd0b85a97d-4abb627ee7fmr53301090f8f.41.1795940982244; Sun, 29 Nov 2026
+ 00:29:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,90 +105,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CH3PR12MB8547:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3fd8d408-7db9-4d63-d6d9-08df4df250e4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261022115727099003|261021121427099003|261102123227099003|22082099003|18002099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	EWu18j3ZGg4Ey4HKrHWxXuc4RrR0DoHKXkheKM+rv7Cja397wNglXulqmQ+LqJINbKotP6cHiVqgvbfKyPT5/kuTT170xIA/q3F3+Zd1FIPMOCIN3wBRjrA76tWnzjA1uS0r/+GmLmb4vefbJSmcwk8xEMLJ4Wtday/d2Dzpj2W6GKNfv/MvGqz3gEBDGXvKVqmUEJ/q3OfH3zkJ4+SnDaYhYy47jrqDWMKbvIS5QwwnIkYHy0w59y9slhFIyzXEqoDARBte6GyBtqiHK7nPzRBhcq4USFQ7/zN7ltfEJ1ost8qToObH5ZgftUU7eXZKKiDTlTL+lDrnw5n4PsqiBBGiuXO3P8ZuCCELPGENOUXB5mnHHpTGHlwXBB8b9kThooRePov+reeUglIsa9Oyw80OqfQv2YcSGik3MZ6FI6wNZh/wJvOZrAVBJRO1ZU3PvufXYhdVlW8VqIIlhQht6hbRNk4Kc8ZT+dyrgLNfzpS4+ACVjrbTSKv5TBwmYgxYC9dKBwMFJuonstQTUyaB5+irTSIji5LC5obnIHsOM3fngYVSUJSiALi3qC096Urj4JeiySDgUve/lWPPhlZxNtj5etSVDdWLv6/Ba7U5t6DcALV7Dv7aOyOyVQMadDulqNxM0S7pG0UdK45qmzvcWfb9WXal6rWiCH9MX932Q7c=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022115727099003)(261021121427099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tRVU4jt+9g3YNljM0zJxA3coiogDWcz8v4jczDWFlHhkeTn0VD1uRqhg1YuJ?=
- =?us-ascii?Q?KbQQfFRTPaouV4fiTkWCpewUEW4UsXuj7q41ziIVkI++lzSCE27imEqc2Fy2?=
- =?us-ascii?Q?tWeT5nxJ2Hy8kvr9mJzz7YFWpob3IHkNNKupyqwO3HUhTh8X0Op6ZlFeXcgP?=
- =?us-ascii?Q?YqFwu4Q1pHHiyfne87pTchPa7Wk++yrHNAs9RwsF9R67UXGEtGZDw++OrCO7?=
- =?us-ascii?Q?bQEgvECsN7Rrb80GNsZkuKvsox+Ilimq9OC0I1P0qzuJBQVOBENqAe457O/D?=
- =?us-ascii?Q?f4ryV8LqXILpWsFzevb+McwllPT3S+Jb274RXeLuluxuwmGGH8y3+VPKWsBy?=
- =?us-ascii?Q?NnEcQX3vc/97ohgS+R6S/aUH+YYojwrad1AAgpkwZPg6mv6Gxn/G097kZzgn?=
- =?us-ascii?Q?VmBbcexWb3ZMVZlppWaQJp4UVwsbNKgDR+LlrA+lbUUvq7+y2c8vyWlMGqxL?=
- =?us-ascii?Q?Kgvy2GQ2FvxeogTSmPdmRxedf8+xk0dBjf/sDuePVT2ElIy+4HngesxkzjtZ?=
- =?us-ascii?Q?nMpVu0DKR+flmL59rTFJLb4X62DuW4CDGz9l16SLthePgQMWe5NHpS6A7p/u?=
- =?us-ascii?Q?9adbVvqJ+C5bxbyRNzCk7idrlEwb9NGwwQzE1xDAN8SA0R5lhNYFEQM04xu/?=
- =?us-ascii?Q?i94FpFeeUJlT9JfhuxwPuwgXVrUtn6SngwRwad6BN6Awl6b1mz7DxdQBLLuj?=
- =?us-ascii?Q?2w8Bte808B86h29nutGVDUHbDHYBEQ94KfdvFZWs6tWlgAurgWT/CeBEf2N6?=
- =?us-ascii?Q?ZIpHTSIJQl1kchORfckCnUSftzxPqNOZ9sqgoHLjz5AZe7KTJhEfM2Wm2R2n?=
- =?us-ascii?Q?YZtGhLXTn8MtpjnuxXEx+dIbBRv+eWAwV0OOjGsOgP3S8k/6ul2xaNaJ7h5X?=
- =?us-ascii?Q?v1G7PzQQT94btLvgBWOJmG0uHyBjNOPmuxMuPg1T+X4eUysZBMkHYtJoQj2T?=
- =?us-ascii?Q?HIBwoBBGlUlbPVQJnCD2yPa1WLRL6HX4i8BJuM2k6VBU6iSoQba9TklKRz/K?=
- =?us-ascii?Q?LzYSsuA8LJ0DjVwe1AIKShFprFneBkjWbb68lPKJc0ehb0XAHINDhaafpqK2?=
- =?us-ascii?Q?DrWJlDCbhSipYeM32WG159PX3tBBWtC3VUgcd+bjeZ7I1vVC6pZ3sVpS7TPm?=
- =?us-ascii?Q?12ADZgOVyhSp1s0Wz/rr2DRByEHA1pn9fLrN5EgNVdypE8X+8SeMxy7PdTuj?=
- =?us-ascii?Q?dO/2gO26CikwAV/wNiJ0by6pvG7hve/IAn83462IvwFClyuy6+Kx7aVmpbiE?=
- =?us-ascii?Q?1sajICfOYZE5A9NWyUfkg/t7s1S4Lvdc3YechgXORQI4AmkWT6eD1HbR7LLq?=
- =?us-ascii?Q?Y90c+v6hhwstesrb2FX/59fn13UgxDygFFH3NS7PCoMy0jLYj2PXSBg2uF3n?=
- =?us-ascii?Q?4ubh2e11osS0WQbbhzsQLlcpjCCX/SqHqPI2xdlxv4195gyMM7PocHwNINsv?=
- =?us-ascii?Q?6O+mnaocasZoo63ALom6QOp5uwrVkBxZ3wERk4LN88Pqy1jxUV9oPFwvOQry?=
- =?us-ascii?Q?SsOkWIKkU2W0pm8DEfFiZif7s6f4yu2hCnxbb39/TzF9HgV1jU6sxJonpluR?=
- =?us-ascii?Q?/ygQ+s72Rng+haMssN7PWe557EYMeH7QMIX2r9RgA+hrzpNiNm92KQ47mptf?=
- =?us-ascii?Q?HllZ5uMlfWPl6EnQaj14km5xv6TSe6CVtRpUp2gEcoXZ2GoVsWtKfKnKupI7?=
- =?us-ascii?Q?L31ueM5gdL1c+cV3oydLv5t1KN25MmtlETFpM/tCl3NDafWAhXkx2p3TZ3Fu?=
- =?us-ascii?Q?LStKlERQRg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3fd8d408-7db9-4d63-d6d9-08df4df250e4
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 08:25:24.5926
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hvSYFjeFunns3vPKF+P2zAlmAlf0QT3AUhnxAP/EAtwjkNJPKgT6vQKw5AsT8R5DQg5iklX3pCdTGmnW6DDGUQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8547
+References: <20261029120307.721902-1-xiangwencheng@lanxincomputing.com>
+In-Reply-To: <20261029120307.721902-1-xiangwencheng@lanxincomputing.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Sun, 29 Nov 2026 13:59:29 +0530
+X-Gm-Features: Aa3M54obdVvnXCUC1ZBnuqoAX-F8mXCWkeCzfqWmQVAX0aiRd7ljN79yKFjlaSY
+Message-ID: <CAAhSdy0zFwLZPxKM8M8PObkSMa8CJJco1Qa8oHT2wRt_k9TSuw@mail.gmail.com>
+Subject: Re: [PATCH v3] riscv: KVM: Add hart-to-vCPU mapping for faster MSI injection
+To: BillXiang <xiangwencheng@lanxincomputing.com>
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, kvm@vger.kernel.org, 
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, nutty.liu@hotmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Tejun,
+On Thu, Oct 29, 2026 at 5:33=E2=80=AFPM BillXiang
+<xiangwencheng@lanxincomputing.com> wrote:
+>
+> Replace linear searches over all vCPUs in MSI injection paths with a
+> hart_index -> vCPU xarray lookup table. This avoids O(n) scans on
+> every injected interrupt and improves performance when the number of
+> vCPUs is large.
+>
+> Both kvm_riscv_aia_inject_msi_by_id() and kvm_riscv_aia_inject_msi()
+> now use the table instead of iterating over the vCPU list.
+>
+> Signed-off-by: BillXiang <xiangwencheng@lanxincomputing.com>
+> ---
+> Changes in v3:
+> - Fix format.
+>
+> Changes in v2:
+> - Use xarray instead of normal array to handle incontiguous hart_index.
+> - Link to v1:
+>   https://lore.kernel.org/kvm-riscv/20260730093614.983508-1-xiangwencheng=
+@lanxincomputing.com/
+> ---
+>  arch/riscv/include/asm/kvm_aia.h |  3 ++
+>  arch/riscv/kvm/aia_device.c      | 48 +++++++++++++++++---------------
+>  2 files changed, 29 insertions(+), 22 deletions(-)
+>
+> diff --git a/arch/riscv/include/asm/kvm_aia.h b/arch/riscv/include/asm/kv=
+m_aia.h
+> index ab03f853e507..3b075f18e1d6 100644
+> --- a/arch/riscv/include/asm/kvm_aia.h
+> +++ b/arch/riscv/include/asm/kvm_aia.h
+> @@ -12,6 +12,7 @@
+>
+>  #include <linux/jump_label.h>
+>  #include <linux/kvm_types.h>
+> +#include <linux/xarray.h>
+>  #include <asm/csr.h>
+>
+>  struct kvm_aia {
+> @@ -47,6 +48,8 @@ struct kvm_aia {
+>
+>         /* Internal state of APLIC */
+>         void            *aplic_state;
+> +
+> +       struct xarray hart_to_vcpu;
 
-On Sat, Nov 28, 2026 at 09:46:25PM -1000, Tejun Heo wrote:
-> Hello, Andrea.
-> 
-> On Sat, Nov 28, 2026 at 05:39:33PM +0100, Andrea Righi wrote:
-> > Right, a sub-sched setting SCX_OPS_ENQ_BLOCKED under a root that doesn't
-> > is safe, it would just never see SCX_ENQ_BLOCKED. My concern is that
-> > it'd be silent: a sub-sched that opts in and implements donor handling
-> > would load fine and that code would never run, with no indication why.
-> >
-> > Maybe we can accept it and pr_warn() that the flag is ignored?
-> 
-> I don't think we need the warning. On a sub-sched, the flag indicates that
-> the sched supports blocked donors. Whether the feature is enabled is
-> determined by the root, and I don't think that's all that confusing. The
-> state can be exposed through sysfs too.
-> 
-> Imagine how it'd work otherwise. A sched which supports proxy execution
-> would have to query the root and then modify its struct_ops before loading,
-> and I'm not sure what that buys when this is a simple global state.
+Using hart_index_to_vcpu as xarray name would have been better.
+I will update at the time of merging and also add single line comments
+at appropriate places.
 
-Fair enough. Also, the root's flags are already visible from user space
-through its struct_ops map (e.g., bpftool struct_ops dump), so a
-sub-sched's user-space loader can check whether the root admits blocked
-donors and, if it cares, report it, error, or whatever.
+>  };
+>
+>  struct kvm_vcpu_aia_csr {
+> diff --git a/arch/riscv/kvm/aia_device.c b/arch/riscv/kvm/aia_device.c
+> index efc7c0bcfba9..b76ce0b4669a 100644
+> --- a/arch/riscv/kvm/aia_device.c
+> +++ b/arch/riscv/kvm/aia_device.c
+> @@ -259,6 +259,8 @@ static int aia_init(struct kvm *kvm)
+>         if (ret)
+>                 return ret;
+>
+> +       xa_init(&aia->hart_to_vcpu);
+> +
+>         /* Iterate over each VCPU */
+>         kvm_for_each_vcpu(idx, vcpu, kvm) {
+>                 vaia =3D &vcpu->arch.aia_context;
+> @@ -281,6 +283,11 @@ static int aia_init(struct kvm *kvm)
+>                 vaia->hart_index =3D aia_imsic_hart_index(aia,
+>                                                         vaia->imsic_addr)=
+;
+>
+> +               ret =3D xa_insert(&aia->hart_to_vcpu, vaia->hart_index,
+> +                               vcpu, GFP_KERNEL);
+> +               if (ret)
+> +                       goto fail_cleanup_imsics;
+> +
+>                 /* Initialize IMSIC for this VCPU */
+>                 ret =3D kvm_riscv_vcpu_aia_imsic_init(vcpu);
+>                 if (ret)
+> @@ -299,6 +306,7 @@ static int aia_init(struct kvm *kvm)
+>                         continue;
+>                 kvm_riscv_vcpu_aia_imsic_cleanup(vcpu);
+>         }
+> +       xa_destroy(&aia->hart_to_vcpu);
+>         kvm_riscv_aia_aplic_cleanup(kvm);
+>         return ret;
+>  }
+> @@ -557,30 +565,25 @@ void kvm_riscv_vcpu_aia_deinit(struct kvm_vcpu *vcp=
+u)
+>  int kvm_riscv_aia_inject_msi_by_id(struct kvm *kvm, u32 hart_index,
+>                                    u32 guest_index, u32 iid)
+>  {
+> -       unsigned long idx;
+>         struct kvm_vcpu *vcpu;
+> +       struct kvm_aia *aia =3D &kvm->arch.aia;
+>
+>         /* Proceed only if AIA was initialized successfully */
+>         if (!kvm_riscv_aia_initialized(kvm))
+>                 return -EBUSY;
+>
+> -       /* Inject MSI to matching VCPU */
+> -       kvm_for_each_vcpu(idx, vcpu, kvm) {
+> -               if (vcpu->arch.aia_context.hart_index =3D=3D hart_index)
+> -                       return kvm_riscv_vcpu_aia_imsic_inject(vcpu,
+> -                                                              guest_inde=
+x,
+> -                                                              0, iid);
+> -       }
+> +       vcpu =3D xa_load(&aia->hart_to_vcpu, hart_index);
+> +       if (!vcpu)
+> +               return 0;
+>
+> -       return 0;
+> +       return kvm_riscv_vcpu_aia_imsic_inject(vcpu, guest_index, 0, iid)=
+;
+>  }
+>
+>  int kvm_riscv_aia_inject_msi(struct kvm *kvm, struct kvm_msi *msi)
+>  {
+>         gpa_t tppn, ippn;
+> -       unsigned long idx;
+>         struct kvm_vcpu *vcpu;
+> -       u32 g, toff, iid =3D msi->data;
+> +       u32 g, toff, iid =3D msi->data, hart_index;
+>         struct kvm_aia *aia =3D &kvm->arch.aia;
+>         gpa_t target =3D (((gpa_t)msi->address_hi) << 32) | msi->address_=
+lo;
+>
+> @@ -595,18 +598,16 @@ int kvm_riscv_aia_inject_msi(struct kvm *kvm, struc=
+t kvm_msi *msi)
+>         g =3D tppn & (BIT(aia->nr_guest_bits) - 1);
+>         tppn &=3D ~((gpa_t)(BIT(aia->nr_guest_bits) - 1));
+>
+> -       /* Inject MSI to matching VCPU */
+> -       kvm_for_each_vcpu(idx, vcpu, kvm) {
+> -               ippn =3D vcpu->arch.aia_context.imsic_addr >>
+> -                                       IMSIC_MMIO_PAGE_SHIFT;
+> -               if (ippn =3D=3D tppn) {
+> -                       toff =3D target & (IMSIC_MMIO_PAGE_SZ - 1);
+> -                       return kvm_riscv_vcpu_aia_imsic_inject(vcpu, g,
+> -                                                              toff, iid)=
+;
+> -               }
+> -       }
+> +       hart_index =3D aia_imsic_hart_index(aia, target);
+> +       vcpu =3D xa_load(&aia->hart_to_vcpu, hart_index);
+> +       if (!vcpu)
+> +               return 0;
+>
+> -       return 0;
+> +       ippn =3D vcpu->arch.aia_context.imsic_addr >> IMSIC_MMIO_PAGE_SHI=
+FT;
+> +       if (ippn !=3D tppn)
+> +               return 0;
+> +       toff =3D target & (IMSIC_MMIO_PAGE_SZ - 1);
+> +       return kvm_riscv_vcpu_aia_imsic_inject(vcpu, g, toff, iid);
+>  }
+>
+>  int kvm_riscv_aia_inject_irq(struct kvm *kvm, unsigned int irq, bool lev=
+el)
+> @@ -647,10 +648,13 @@ void kvm_riscv_aia_init_vm(struct kvm *kvm)
+>
+>  void kvm_riscv_aia_destroy_vm(struct kvm *kvm)
+>  {
+> +       struct kvm_aia *aia =3D &kvm->arch.aia;
+>         /* Proceed only if AIA was initialized successfully */
+>         if (!kvm_riscv_aia_initialized(kvm))
+>                 return;
+>
+> +       xa_destroy(&aia->hart_to_vcpu);
+> +
+>         /* Cleanup APLIC context */
+>         kvm_riscv_aia_aplic_cleanup(kvm);
+>  }
+> --
+> 2.53.0
 
-Therefore, we don't need pr_warn() and we also don't need to expose
-anything new in sysfs.
+Otherwise, LGTM.
+
+Reviewed-by: Anup Patel <anup@brainfault.org>
+
+Queued this patch for Linux-7.5
 
 Thanks,
--Andrea
+Anup
