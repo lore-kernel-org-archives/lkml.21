@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795954494;
-	b=pM19+aOOijKo/a/FMrG6+E42f5a+U2nxaVOM69dLd95fQ+BTbfs+px9OtT0Bvwbx0T4x
-	 QbIOhqbRk4LzY9VkXxFz8awuOOg8tpWpH74kMr04tbN0R9IW7oS0DftORlrBs5TFNKZYp
-	 rf2csWLx++5Maid7BR4GCUNf1H6Ct6S7B80/nkV28mfZAdGwgw6TAsX/NcMK03EXYgaO2
-	 n5I6f7i52KrawEt2EqpprC+VtA8DPr+N92YYB/gXDxWe/1Izm5hg/oPS6b719UbTohpNl
-	 FTdoYx+yUwQnaPgiLoW20eX/2oxSmHhaHLjYjn4pQUQxKX3aErNPdsfKUB/FpgNTQng==
+	t=1795954515;
+	b=VcKRtX15J24A9LbjuE1cF4EDZNc/vTYtYYdUdseXQMapFtdjc91r6UcRkWT78EJnzYsf
+	 qnKuT86neXdvrUby80+6IgUg7hwbtywqREUr+4wsfzdaFNR6UUatjtmjNR4A4SjYjVMN3
+	 YUao1szsdGeHmTQkPfrpdnIp7MJKvClFEllFVqBx+9Se+q5A1sDcldQcgJK8LHhbRdgc6
+	 +a2gZ2pGmxf7yZtIN9FfeycUx+w0QgGIgdT+w9wkZwTPcMUZX+/Jg3/Iz36APD9jLefNE
+	 sqIk0OwWvY/qDq2VnEs70KKyVB4LC5D8wmbUOwYrIBrbB4XfARTA2U/TWR6pO4owdww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954494;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xRQJuMEnLGJPV5lzEjKKtubrJDXLkJPGN9K14GfYrJY=;
-	b=kG5N36zzRcXQ+LHwu7uq5xVdTnnREiyy7YZDT0lr18tlWZo2sKrz0pNWpfs6ljm7iOBO
-	 5DWY+8iXSC14MJr7S9+MDhP3UZksyudyfWghEObOXP3XFX+iobJnQuZuknLBFgxrnT2EL
-	 JNp6MU8cl+joWhg4EwGcujfpn8btVw+/hQc8ZEi00vXUmjhecy7uYiuKhMd6R47PhxQtj
-	 ATIrLNLNp15jaDpmbHp7Eq1laljjIrQPl8fZsMzMrh8pz+yzmpz0zezbhwE0UD4+61rW2
-	 OBIZbzhqrHTrW2ddYe/cprnmBRMj6VMhNXVtXtpnbmlfSqcbDyOb+j+cGM0599MYtqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
+	b=ryw3mQGZywQ+py0wkuNespKpmZFTYxag4pvuukFrdmVKQVFS+PVeojnbpsYeDJFyqFFW
+	 5CN51+KI7q0jj5DpN+lnHV3Hpcf7JKJQChaY/f+7FcqkYwwucBT0PChab5BuTqaEnpi31
+	 nhLD99oqUh7tZq1uwKwTPQgWivWnMoTq5K6HtSUTF0MOZ0VP5G3FvuKXAen6WZw6zVE7s
+	 nq4kPEQtxNngCP8IJa+6Fu7/02nWUlNe8M08gBWd/ymigG5D/wGVTgpBHUO2rKtJhqAkv
+	 pJEkB0bqOiesDVggJE4kBHnd/BrKAS1V0rjKLZDWEmnnXPEX0kMN2FNjx1hE2yHdfSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="G/2mCFLX";
-	arc=none smtp.remote-ip=95.215.58.139
-Received: from mta1.migadu.com (out-139.mta1.migadu.com [95.215.58.139])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0by8/4Ci";
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C1B606A33D
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C1B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C7D606A339
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C7D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=G/2mCFLX
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cWDMd6kfLriCgWW+goRBQAPDwlD+7vO0Qxt5ngv88LA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795954490; v=1; x=1796559290;
- b=G/2mCFLX/mTAmkqaldLBcPncHFTrb1PFlJt98Q4YmNjOxAuNEnwHeu6JUaPYeIw4/aTJBKsK
- ZzMF3PDvdAM8WptofkuSeiHy5nMh1CmZB27JPOUMssLzl/OH5Q4ochOfI3EykMalERmgVONsWuV
- I7ob2rICMHWSeqkT7ctwA5xs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b8dec17414778ea0;
-	Sun, 29 Nov 2026 12:14:50 +0000
-X-Mizu-Trace-ID: b8dec17414778ea0
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 29 Nov 2026 20:16:22 +0800
-From: Chen Yu <chen.yu@linux.dev>
-To: Reinette Chatre <reinette.chatre@intel.com>
-Cc: Chen Yu <yu.c.chen@intel.com>, tony.luck@intel.com, tglx@kernel.org,
-	bp@alien8.de, mingo@redhat.com, dave.hansen@linux.intel.com,
-	hpa@zytor.com, fenghuay@nvidia.com, babu.moger@amd.com,
-	hongyu.ning@intel.com, x86@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 12/12] x86/resctrl: Add MMIO-based LLC occupancy
- monitoring support
-Message-ID: <awwXlnV3j_TGuTlO@three-body>
-References: <cover.1793864720.git.yu.c.chen@intel.com>
- <7bed6c8ff93d549d82c546010933d8e6c02aa44b.1793864720.git.yu.c.chen@intel.com>
- <c3662607-96c8-456f-8ea4-9e13b2851f4e@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0by8/4Ci
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-387006852f6so27694eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:15:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795954513; x=1796559313; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
+        b=0by8/4CiDvSa5oVzq1+vw/g6QkQcrKVNc1vFYJojHgk1+Mm+e1rzzMn8HKsklVbwVz
+         +vYXbJsZk7YxULJfffmx9tYQJayX0jAJ4QGGaNgJojggpCIybFVNspQWhd62Ca5stjVN
+         oCpcunUqnxAnD0MuMIlFyKiaFGNHHFnSZuGI4gIHyh0vSIAB2kSqa90LTRzPx24awLmw
+         kYTQqXGYHPXDhqmAZzL0Sg5EAS5npkh0ma24DC6pgVdC75FEr4eFWM6yX7vrVC8u0yY6
+         e/cBTwq+RH6T94gX0UWqD6JyL7nMjkjEDGxJ3ifqoBxugT+SKpBMmsF6fjpLLpZYkYF/
+         5FDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795954513; x=1796559313;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
+        b=0+Wrj3GGjHPwd54xCFWDHVrerPPpqCF30mBWABX1mI/of+d3PcauFyyBWAVM54Z/oI
+         9Rc7SPiwbzaXk2DJwD8tb9/3Qd7Vvr006rZmG3C29EIjiAyyGEQEetYnHwNhQLjwaoZO
+         H3wb0AMIlx6hHD3LKZ7aSUxzt5AAy2aKa984EZ57NI3pdKnDuZCe6CwRSLZLQbn3ulMZ
+         fr0Kh+l2TgKbSU6RieVVBDHteLscGiTpy9xvCWuRTOD/dRUxRr6rE0gMnJCisGg/Zg0p
+         Pi9tbRx4Oweb6rFMqIdcorUyxVYY30B4qfuq+RRTTKH7uKLHqsaca3ORGsRMgpYrYP82
+         MjSQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPDN6WgMTru16mKO9e/fzOVsx2A5kHJvVxhvzzQkT/M3I2VY3mz99NVLhYZC5XUuPZ6ESwU8BZNfj++2Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9K8vnitzSibQZKVzTtKnj0LuK7W601Enq31dYvMP9rIqI7veqW
+	a4OZj4G+lsHjQzyiall5Vn5iFnJ+jwCoK0fD7pU6+nZDcHicS/bYuQWB
+X-Gm-Gg: AZFdTZf1Hhc1QwryjD+ZpH/vZ5M4Mcgx0jbE+q/c6mIlTYUmdzsJzctcx/h1gqlIYhg
+	YJCFEzyc2/YyK5JuTVyMBRZufGWp1jmUrGdBmPE1QInSukg38ar15R13YH0Taq8N2FMkl8jm8eB
+	CKG5T/uALazTgcKyZP6qrHZwpmG1CmeyRoCZ9EOeA5lWnhjG132+fonza9ZfjVSDqzZ9mvyIwFd
+	vp4b8sHrjdtd9QKzMgdlctS5expB1qz9Y5YFenPOC10M2RhogjaZvEiDx/VOpLbnzQLFMdrF/Gh
+	c+0ro9sr9epg5QuDQi2W4QRXREpHPdOJjxVmLdqeILEz+yWpmfwgDG2+yD22SiSBgHLTE1ZryQW
+	bA4k3jgJBcwAbl6uhSygDLAE3mdr82Xpv6JujcGuSMdZr5GHy088SvEaxISlWsyyM202r5QYEzx
+	sTMSICJ6YgsugM96QSzjm2K3yXwqujD6CR6GryhVkhtVTcnluxCOzEOwAtA8gMOyC2W92EHu5H7
+	hqrFNMrJer5YGbpDJqPQieyqAh5+igNbpGxKWMiIm6v32Sgjv91CRhFCuRkhS4WlBd9lAox532a
+	SBcAiMuoTnOB7EiJmo4+JAqws2FR8gIBh4VuyUA=
+X-Received: by 2002:a05:7301:fd07:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38570844f7cmr29297150eec.11.1795954512922;
+        Sun, 29 Nov 2026 04:15:12 -0800 (PST)
+Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm89992448eec.23.2026.11.29.04.15.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 04:15:12 -0800 (PST)
+From: Adhyansh Verma <adhyanshverma2010@gmail.com>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Carlos Llamas <cmllamas@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rust_binder: return ENOMEM on shrinker allocation failure
+Date: Sun, 29 Nov 2026 17:45:05 +0530
+Message-ID: <20261129121505.25526-1-adhyanshverma2010@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128153529.144983-1-adhyanshverma2010@gmail.com>
+References: <20261128153529.144983-1-adhyanshverma2010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,118 +103,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c3662607-96c8-456f-8ea4-9e13b2851f4e@intel.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Reinette,
+On Sun, Nov 29, 2026 at 11:16:32AM +0000, Alice Ryhl wrote:
+> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
 
-On Wed, Nov 25, 2026 at 11:13:11AM -0800, Reinette Chatre wrote:
-> 
-> Hi Chenyu,
-> 
-> On 11/5/26 2:10 AM, Chen Yu wrote:
-> > Add erdt_mon_read() to read LLC occupancy via MMIO and use it when the platform
-> > supports ERDT. Fall back to the MSR-based path if ERDT is unavailable on this
-> > platform. Mark the LLC occupancy event as readable from any CPU when it is read
-> > via MMIO.
-> 
-> This is just a list of actions without any context or problem. Please
-> see "Changelog" section of Documentation/process/maintainer-tip.rst
->
+Thanks for the review, Alice! Much appreciated.
 
-OK, let me describe it at a high level, along with the motivation and background.
- 
-> > 
-> > When LLC occupancy is read via MMIO, limit the number of RMIDs to what every
-> > ERDT domain supports. resctrl uses a single number of RMIDs for all monitoring
-> > events, so this limit applies to the MSR-based MBM events as well. When LLC
-> > occupancy is not read via MMIO, e.g. with rdt=!cmt or without CMRC, no event
-> > is read via ERDT and the number of RMIDs is determined by CPUID alone.
-> > 
-> > Keep the per domain limbo handler even though the occupancy counters can now be
-> > read from any CPU via MMIO. A single global handler would still have to check
-> > the limbo RMIDs of every L3 domain, so it would do the same amount of work. The
-> > only saving would be running one limbo worker instead of one per L3 domain,
-> > which does not justify maintaining two limbo handler models.
-> > 
-> > Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-> > Signed-off-by: Chen Yu <yu.c.chen@intel.com>
-> > Tested-by: Hongyu Ning <hongyu.ning@linux.intel.com>
-> > ---
-> 
-> ...
-> 
-> > +
-> > +static int erdt_read_l3_occupancy(const struct erdt_domain_info *d, u32 rmid, u64 *val)
-> > +{
-> > +	struct acpi_erdt_cmrc *cmrc;
-> > +	u64 l3_cmt_count;
-> > +	u32 offset;
-> > +
-> > +	cmrc = d->cmrc;
-> > +	if (!cmrc)
-> > +		return -EIO;
-> > +
-> > +	offset = cmrc_index_function_1(cmrc, rmid);
-> > +	if (offset + sizeof(u64) > (u64)cmrc->cmt_reg_size * SZ_4K)
-> > +		return -EINVAL;
-> 
-> This looks like an out-of-bounds issue for which -EIO is more appropriate
-> since it is translated to user space as "Error" instead of the
-> "Unavailable" that -EINVAL produces?
->
-
-OK, do you mean the ACPI table parsing error should generally return -EIO?
-Let me check all the code in erdt.c and adjust it accordingly.
- 
-> > +
-> > +	l3_cmt_count = readq(d->base[ERDT_MMIO_CMRC_BASE] + offset);
-> > +	if ((cmrc->flags & CMRC_FLAG_UNAVAILABLE_BIT) &&
-> > +	    (l3_cmt_count & CMRC_UNAVAILABLE_COUNTER))
-> > +		return -EINVAL;
-> > +
-> > +	*val = l3_cmt_count * cmrc->up_scale;
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +int erdt_mon_read(struct rdt_domain_hdr *hdr, enum resctrl_event_id evtid, u32 rmid, u64 *val)
-> > +{
-> > +	struct rdt_hw_l3_mon_domain *hw_dom;
-> > +	const struct erdt_domain_info *d;
-> > +
-> > +	hw_dom = resctrl_to_arch_mon_dom(container_of(hdr, struct rdt_l3_mon_domain, hdr));
-> > +	d = hw_dom->d_info;
-> > +	if (WARN_ON_ONCE(!d))
-> > +		return -EIO;
-> > +
-> > +	if (evtid == QOS_L3_OCCUP_EVENT_ID)
-> > +		return erdt_read_l3_occupancy(d, rmid, val);
-> > +
-> > +	return -EIO;
-> > +}
-> > +
-> >  static void __iomem *erdt_ioremap(resource_size_t base, u32 num_pages, const char *desc)
-> >  {
-> >  	void __iomem *addr;
-> > diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
-> > index 87494316becb..4d5aff6ec1b5 100644
-> > --- a/arch/x86/kernel/cpu/resctrl/internal.h
-> > +++ b/arch/x86/kernel/cpu/resctrl/internal.h
-> > @@ -155,7 +155,8 @@ struct msr_param {
-> >   *			which has been corrected for features like CDP.
-> >   * @msr_base:		Base MSR address for CBMs
-> >   * @msr_update:		Function pointer to update QOS MSRs
-> > - * @mon_scale:		cqm counter * mon_scale = occupancy in bytes
-> > + * @mon_scale:		cqm counter * mon_scale = occupancy in bytes.
-> > + *			Not used when LLC occupancy is read via ERDT.
-> 
-> To be accurate this should be "Not used for LLC occupancy read via ERDT." since
-> mon_scale is still in use for MBM when LLC occupany is read via ERDT.
->
-
-OK, will change it in next version.
-
-thanks,
-Chenyu 
+Best regards,
+Adhyansh
