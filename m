@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958499;
-	b=3AjFSYSqXHFAe0EibQpFAPTfp52ooNWIs6Je02pMGLqcKeQDM3E7sA5IrxnKLTaETwX9
-	 u4Qz3tsFVHp2Gb2vjus+YRMPZgbwD1VTuN0FzvmOlPYXtjhWHPBz702SD8WnO3JgCW1c2
-	 rVqFkg/ITHjwGflKdlKfn8ApKoBBRWTfzabo8niDbkWrRX+gaJddtytCB1QZch5GUBv3s
-	 ixY9GDQ3U8cgrYo2rzRmvZz6x4pyQsYu5kEMe8W4p+hPPQbPnoknPYUSCVCBA897rDhh9
-	 hTppbWJcfJb+fKWQybaXlV9qAi4SCsekz8Ml2jDNT6glAJmlwXSFGUWvlI/KfhQhvwQ==
+	t=1795958553;
+	b=ov649JKqEQmj8V5Y4vMstH7aWA7jn9HhY9UWj3Ow3pbVGRN+Q1see8klVrixDC10LfPo
+	 m56WVxMaCjifO/T6RGAJd891B+g58AZ6VJHQs228U59zoVtWGLhidMCDUVAnY2Q9tk68Z
+	 nQ4VQ8/qAchgod4zuLNGr5yibE3ew6oT635XFUSb4GN2I1FQdbeI4WuSzNoF8+WrGOuP5
+	 Yy27hYOQnRXlf3qDz5dw4xKoDDZgl5ifAPGTxVryxOAho98Q4ERnp/2nsqkppiYBK8dZt
+	 6LB5QlcvZpA0UIrH9EUP02tZRZlr7jMnoEwt2kZwzqxKmJA7hIuxjNc/SWu+OWV0Ykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=l2pdzxlYFK52lnZbi1luqb7V+baNNWN9bahHf7ew6Uo=;
-	b=A8uqvPFSXyAOzPaB+epA+OaJIQipGr9WdNbURroFN2ExfbfF6v1eS1IVbQCUY65gg/xZ
-	 +JgnCn+Wp55wjt3RkwV3AZIc2w3XvjwYdOPgR1OQq7SCMC1bOj8MlxcY4RFCJhrKOeMjQ
-	 4FJt7esU+oLigaHE7Ua+ga3M1jHP4phc0fs6ngwhQvLiCxNlRVqtkFPXChXarhAK9OH+L
-	 8Q9eCn4WsNk3+HIRyqFIpBShD7KUMPuVWG3Yq5yZwi6x9szPyoyW0pmnrg1sQL8WQb8/x
-	 t4bmwr+iTVfYlE8x19hPx2wWSAwKkegsqvthYbg7jnFbBRsY3wrIVAxFh7110Y2rlVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795958553;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=aflc3LrO7W7yTHROG1DP1yaC76mOWaWWcPl4lRLSKgY=;
+	b=cYb6T2FjzqAGGH0Ar/4VK6Hyx1Xn/0+ja5OBckZIhPaLA5t1sk4Y4iE8kqODyvr36bLn
+	 oWbU3kiw0TMHl0m/O1rfoQ3GP5YE72P8mYthMmrK3CPzpOC9b2sjH1/0O7UygqUIz0i0J
+	 nlg9fAqbL/nQtveB5zFsmzOHt6u0fNAKDxQ0nmYr0IXFHkszR81y9rGi5H0v2xxpZENUl
+	 QGyyqhakL7fH6Bw1Vs28Z2exyyBVgW+a2m9kDRbn5s7BW55EUlkACR/ejjo0DOxKToYLx
+	 0Mb8CV3P17fMNyoQFo3GC+OHPbxmTS5f6plZ9JXx/JvqPCvJtkz0lnb7pygMzXsPU4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MSuAs+nj;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu09gnXN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE61E606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE61E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4BF606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:22:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MSuAs+nj
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso49136885e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1795958497; x=1796563297; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l2pdzxlYFK52lnZbi1luqb7V+baNNWN9bahHf7ew6Uo=;
-        b=MSuAs+njJhJoD2mcoq1Cv/HIK6CKDjmm08foo4XJ9hq0lDUS1wKGjXFOCcAZseLT4O
-         Iygew20gIDkDBpjdO5bpLVz+YxfHg/GnFbc23queFR91ZrrpDCz4NbokDkat/i0jkDBu
-         /DWOSB7GQj1b2CwF9drMHCcWhAKub6IprjhxLaVReSanHRZyM+oW7bggD0c1uyjzTjPM
-         /7/rVwt/ycu2J37qqdGPZvXhoWmQewQIrRL3T869CTszqMQ5vFrywVenNkHvzGYBXXmM
-         uoBtl3ERZISeLxPVjy2qSBW3kbtyPWsjC+5XjLgkNbc1/NvT74WdLBiSHDpVOcav+lMe
-         NUYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795958497; x=1796563297;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l2pdzxlYFK52lnZbi1luqb7V+baNNWN9bahHf7ew6Uo=;
-        b=kebQAMkmX0TxA1C+rT2t4D7cGh8JF71Nn0MUDpWTbJzsXOnzMvwBWGi9wBhvRVccFs
-         FC/DO0S3OKxRpcuCKyPMp2+w/2U2PISPE9CLNM8fwC9BHsZMdmm5tzeZk7+0VZ17UWXi
-         AXzNfq6fzpdB1m9r3AtEbCryfsMKX8TcCv7T8pA8BhPHx8l8geHOi1kur5z/wMu4CYWc
-         H6JJMTTpYZuqJHuR2UIekjKziju8ujU2LUwyhLPJY9HsBdLneRzOWgG0E0hLXfRvyoQU
-         8b1TF7du4dnzmKWJR3cPrh6dYMOrkrgY3ovdH/PX1bSUYPR0LSeuGPjyFhcuLb63DQgL
-         GFcA==
-X-Forwarded-Encrypted: i=1; AL+hErFDQW8R4AoWHN9XKVfFLIWx8Bmmw6999DiKfu+03bNsUmIJL1W+xIqeIc3WtAJ9+Vs/lEJfyToRa9Z7l8E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ReguwKuUiMFPh61u4zl3BwlaDvxGQ5mXjwKvITWHdTKIDyfE3
-	EZPPs9J2uH6nAp978wvxm5ssgTtNXh4zs5ntfwHlr+mDfY9U5dMn7NJoU2tbXIoNElb/AVxgK8S
-	9wzjg042Z6Oe5IUy4sA==
-X-Received: from wrpq17.prod.google.com ([2002:adf:f791:0:b0:4a4:35d8:cd7b])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a55:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bb88827db0mr651650295e9.30.1795958497100;
- Sun, 29 Nov 2026 05:21:37 -0800 (PST)
-Date: Sun, 29 Nov 2026 13:21:36 +0000
-In-Reply-To: <20261126-perf-binder-range-allocator-v1-1-7d924585d735@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu09gnXN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4C91F00896;
+	Sun, 29 Nov 2026 13:22:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795958553;
+	bh=aflc3LrO7W7yTHROG1DP1yaC76mOWaWWcPl4lRLSKgY=;
+	h=Date:From:To:Cc:Subject;
+	b=Xu09gnXNEWersOtzfAGZMIAY5sIUG2KG3NZeBD54duTCTi/3/5AYNvfXhylrD9SkN
+	 9U3L0lXWadMEP/dN3xwtgYUORaLX3omr5TlErOjQHTWz5+jXL8RkY/tQCPXXFSM4cK
+	 3CHeNT4B+vJ2hZUKGtZErUKNOarwa1soLTzqdwhzqmyqDOvCsSMU3Yy4axHe5X/vVs
+	 ugMQLla4LmAqlAGLy1Kv6rYZG6c1gTfsnj9WHpQgZmyACLSJSeuG/EOX4IG8Zt1ljV
+	 yxWZP6PGGdbFMxM3GfJIw5gNCluGI/LIaUWXkaW6TlfYuBcmNS4GkvR+4Ac5J1wGdg
+	 BnVtQLKYt7NQg==
+Date: Sun, 29 Nov 2026 14:22:29 +0100
+From: Ingo Molnar <mingo@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Namhyung Kim <namhyung@kernel.org>
+Subject: [GIT PULL] perf events fixes
+Message-ID: <awwnFWhIeR_2-Pdt@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,47 +58,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126-perf-binder-range-allocator-v1-1-7d924585d735@gmail.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261129132136.1489927-1-aliceryhl@google.com>
-Subject: Re: [PATCH] rust_binder: Reuse the free-index node in the range allocator
-From: Alice Ryhl <aliceryhl@google.com>
-To: Peder Bergan <peder.bergan@gmail.com>
-Cc: Alice Ryhl <aliceryhl@google.com>, Carlos Llamas <cmllamas@google.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?=" <arve@android.com>, Todd Kjos <tkjos@android.com>, 
-	Christian Brauner <brauner@kernel.org>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Thu, Nov 26, 2026 at 07:06:03PM +0100, Peder Bergan wrote:
-> Convert the detached node into an RBTreeNodeReservation and store it
-> with the buffer. The release path can initialize the key after
-> coalescing the range. This reduces preparation from three fresh node
-> allocations to two and avoids one free under the process spinlock
-> per successful tree reservation, for both exact fits and splits.
+Linus,
 
-Nice optimization, thanks!
+Please pull the latest perf/urgent Git tree from:
 
-> +        // Keep the removed index node so releasing this buffer can restore a free range
-> +        // without allocating under the lock.
-> +        let free_node_res = self
-> +            .free_tree
-> +            .remove_node(&(found_size, found_off))
-> +            .ok_or(EINVAL)?
-> +            .into_reservation();
-> +        desc.state = Some((DescriptorState::new(is_oneway, debug_id, pid), free_node_res));
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git perf-urgent-2026-11-29
 
-Please run `rustfmt` on drivers/android/binder/range_alloc/tree.rs.
+for you to fetch changes up to 67b34211a9eb103aba474bc179fab3dd2912f07e:
 
-Also, optionally, you could use `self.free_tree.cursor_lower_bound_mut()`
-and `cursor.remove_current().1.into_reservation()` to avoid the second
-`free_tree` lookup and the unreachable `EINVAL` path, though I'm fine
-with either approach.
+Performance events fixes:
 
-With the `rustfmt` diff fixed, feel free to add:
+ - Cancel hrtimer on perf_pmu_unregister() (Peter Zijlstra)
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+ - Fix perf_pmu_register() sysfs race (Peter Zijlstra)
 
-Alice
+ - Fix UAF from remove_on_exec with perf_event_open() (Phat Dinh)
+
+ - Fix perf_sample_data reuse across software events (Usama Arif)
+
+ - Don't let BPF programs read an uninitialized sample addres
+   (Usama Arif)
+
+ - Prevent duplicate sigtrap task work enqueue (Tengda Wu)
+
+ - Fix sigtrap for software events (Peter Zijlstra)
+
+ - Fix sigtrap vs fast-switch (Peter Zijlstra)
+
+ - Don't allow extended register sampling for Intel BTS events
+   (Jiwoo Kim)
+
+ - Use the elapsed period for frequency-mode period adjustment
+   (Jay Hilton)
+
+ Thanks,
+
+	Ingo
+
+------------------>
+Jay Hilton (1):
+      perf/core: Use the elapsed period for frequency-mode period adjustment
+
+Jiwoo Kim (1):
+      perf/x86/intel: Don't allow extended register sampling for BTS events
+
+Peter Zijlstra (4):
+      perf/core: Cancel hrtimer on perf_pmu_unregister()
+      perf/core: Fix perf_pmu_register() sysfs race
+      perf: Fix sigtrap for software events
+      perf: Fix sigtrap vs fast-switch
+
+Phat Dinh (1):
+      perf/core: Fix UAF from remove_on_exec with perf_event_open()
+
+Tengda Wu (1):
+      perf: Prevent duplicate sigtrap task work enqueue
+
+Usama Arif (2):
+      perf/core: Fix perf_sample_data reuse across software events
+      perf/core: Don't let BPF programs read an uninitialized sample address
+
+
+ arch/x86/events/intel/core.c |  10 ++++
+ include/linux/perf_event.h   |   1 +
+ kernel/events/core.c         | 109 +++++++++++++++++++++++++++++--------------
+ 3 files changed, 85 insertions(+), 35 deletions(-)
