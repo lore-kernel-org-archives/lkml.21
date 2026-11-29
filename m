@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956404;
-	b=SzDGuvwlPAP2soJ0kxKY7+C2w+QyEirZ2jdQulJN85itlh4LfP244XJVHX4pAuxsOqfh
-	 9Yhr3r6FuvnGn+1KRLuTQACpXzg1gZYiSvMsRHr32encRSSqF5E7yviGkqgonPQEKKCG5
-	 OGm+yzO1OxUPduA3CN8+PEe2A9MSJBwaEfHMIhNB7PWXhU2fdA/eHH7wD5KP+RK0FuzAI
-	 Rrue0zeUkUshRoKJ2bOmF1VSq38rqLRRwS2Nkfz5QUWIUqEeSh0vEMckQjaTn+BYENyPx
-	 WoeIaMhLb+zfZ4uqHEh+9TN8bgCaF0GywaBFiAGAiA3a4vbEIFXEaGe/YPPuN7Gcg9Q==
+	t=1795956405;
+	b=FtGJbcSAbUaFBTIy9E+kbjkwtOD/bVvLk1JAVrvp23/WrQ3jsxyUvYXdH24a/nW145ZG
+	 dXC3iLNh5P9duPMPeeqk3suiHyor0Rk0pJuRL4mra3LTLnwgRxJchdDyUUPNbhhrnOEsl
+	 yuhIEBNrwsMdroIKvQCKIojl2YhDpdQtUY6K+UKzzc1I7fCvTquf7V4JSNx8VXBaOx8wG
+	 aewo/I3Z2YUag54e6fpikA7+T4HmIlMBWObWlrN5di3fqEsW+Csbt5CuBAHM7cMLjtVjf
+	 rsclf0Wcq0KapD4t+1QgSAFrxA8ZhLjHNFcWXiMwBoxOW/dqpu1gyT4s9Cn+kTusUXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956405;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Tvb22Ax96VFUXAzw54SMQcPRYBdKDv14O7FsY5nR544=;
-	b=o8TdoRjfq54ptgt0fkN88rqo9FfMw3gyaH5T56xJ9NmCL/sAYjIP0OywTZfp8iWSmDLf
-	 j2R4l9XdypxZa1hGSvJACTQ6s3kx23swSqLacBHz3sM3g7DhUqkxkJ3l/WYbw883LNWxD
-	 klScEKDWZ25mF5a5CMliRnSHU3ck+RI5N4p8RaXLysYOzqXq6pPOQcH+7u76LUInlbZ2s
-	 bRnM2UjVBIRg9/brTIOBByY4vG6onpz8XgvNqxX8IFodXnge1UWXjTx6x4AxcGPpB6rsS
-	 U69uRFRfKBPnorZHCAG2O5/nHIQo/d7agVpkYJMDkMajx1i8uG2zNEpW6cHn3kI7tOw==
+	bh=5XKcMLSKHW3MvKLXk92lB1GLST91t1T1hOjuUM7UCOI=;
+	b=3OC4UKijbk5XvsfnxfjalNQC3tvF0sS+ODd3x+30Aht/iWcmuHb8foUGEQ9kealZ7z12
+	 EjHE18yWFq4o0vRoZ/X0Xh3gLWdXD5gvhliFXKEnY1yx1/gJcGmXGe860xpo5/+xxld5m
+	 2pubtrHBKlHwdh+M/Jgb1Xdfxo2mfmnttfs5epFTj9DRAJ60T8eUnXkIg/7TQfRES3Ug2
+	 RHp+m51I8hUsOSueHIDytzHLvm2VXzXqECTg9pra+6QsUbO2IavLphIiaMRdP7XheXRlD
+	 Z+v3krmhKOcu2IPJnPKaAZM08Cb1rPZiy0W92TTab21gbYvyZ9mx5EMJ17l5z+uvFoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFUxcQzd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvkDR5KE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A5A606A31C;
-	Sun, 29 Nov 2026 12:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B47F0606A332;
+	Sun, 29 Nov 2026 12:46:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WFUxcQzd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F9C41F000C1;
-	Sun, 29 Nov 2026 12:46:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvkDR5KE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C411F000C1;
+	Sun, 29 Nov 2026 12:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956404;
-	bh=Tvb22Ax96VFUXAzw54SMQcPRYBdKDv14O7FsY5nR544=;
+	s=k20260515; t=1795956405;
+	bh=5XKcMLSKHW3MvKLXk92lB1GLST91t1T1hOjuUM7UCOI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WFUxcQzdR6BuOqBbPfKtENAyKKzVXC13IUcUocRCUc9Ygoa5V6S3w9bfPFHwPCY2e
-	 MWmk5+H4nCTGpmE+WXGj5pMf72nS6/pmNIikbO66elnVnAfh820mfuhBr6vRgZNt+i
-	 0kRS+5fmbt0FZcrZI5oYlolRwXMdPz04mIJIJfwxSLP4lM/yONX62MPrw+ZO10uRc2
-	 28kWPnqgWu7W5YtQapOWmuJaHk6W8L0A/YUuxaHbE328KRSERGe84/tUO1t9txo8dL
-	 3SOV/1vECfJLOwZbY8y9R9VY6gcKC3BmaACLUxMLCBkq8W2y/rmx+yMzZyrgA3/7D7
-	 CUMURnDS3nqyg==
-Subject: Re: [PATCH net-next v10 02/10] bnge: add NTUPLE/ARFS VNIC
+	b=WvkDR5KECUOl0m5l0pF5ukEh1FLaTyVO6bEgfNhoPFoNyUGrvebr+8BCNDNpiwBiM
+	 V0VP8doRFtoiKvbO91csuvVusmTCoGU/fe1VIbVW7DklvDoWxG2mxz74XJg8UouWuO
+	 +uqc3+1IUxGhpTAj404o5GHA5v6L2DqcxpiEvvf4/60Q3+1sJLQyNV5XHuTAMPlCen
+	 gRiPXDp1AgLWnD98XpGAfJxQ6mm+7lj7uC0hJUOIO/ejWIOykmjLwVFE80o3V90Q+x
+	 2E9lPnGnbqOXwfDfG8H2RrqgWeg71QD9tmUi6A52o8D4NuYxH3y1/QNkML0mPhbfOh
+	 t5aSoa7bIPQ3A==
+Subject: Re: [PATCH net-next v10 05/10] bnge: add ethtool support to manage
+ RSS contexts
 From: netdev-bot+sashiko@kernel.org
 To: vikas.gupta@broadcom.com
 Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
@@ -49,10 +50,10 @@ Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
  bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
  vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
  dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
-Date: Sun, 29 Nov 2026 12:46:42 +0000
-Message-ID: <179595640268.3146.9271118388454673823@kernel.org>
-In-Reply-To: <20261125115434.2080590-3-vikas.gupta@broadcom.com>
-References: <20261125115434.2080590-3-vikas.gupta@broadcom.com>
+Date: Sun, 29 Nov 2026 12:46:44 +0000
+Message-ID: <179595640417.3146.10253284095250218376@kernel.org>
+In-Reply-To: <20261125115434.2080590-6-vikas.gupta@broadcom.com>
+References: <20261125115434.2080590-6-vikas.gupta@broadcom.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -77,142 +78,124 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] This patch makes the second (NTUPLE/aRFS) VNIC, and twice the
-  RSS contexts, a hard probe requirement.
+- [Medium] bnge_refill_dflt_rss_ctxs()
+  (drivers/net/ethernet/broadcom/bnge/bnge_vnic.c) calls…
 
 --
 
-bnge: add NTUPLE/ARFS VNIC
+bnge: add ethtool support to manage RSS contexts
 
-This patch adds a second VNIC for NTUPLE/aRFS, which bnge_init_chip()
-allocates and configures on every open. bnge_rings_ok() now requires at
-least BNGE_BASE_VNICS (2) VNICs and twice the RSS contexts. That check
-now runs before the driver ring counts are updated. The patch also adds
-ndo_fix_features/ndo_set_features handling for NETIF_F_NTUPLE.
+This adds ethtool create/modify/remove callbacks for RSS contexts in the
+bnge driver. Each context gets its own VNIC with its own indirection table
+and hash key. When the RX ring count changes, user contexts whose tables
+no longer fit are deleted, and contexts using the default table are
+resized and refilled.
 
 > diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> index 01205b161d822..5207091a72901 100644
+> index c1064e53cfbf8..18f01b41b8cc1 100644
 > --- a/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
 > +++ b/drivers/net/ethernet/broadcom/bnge/bnge_resc.c
-> @@ -206,12 +206,16 @@ int bnge_cal_nr_rss_ctxs(u16 rx_rings)
->  static u16 bnge_get_total_rss_ctxs(struct bnge_dev *bd,
->  				   struct bnge_hw_rings *hwr)
->  {
-> -	return bnge_cal_nr_rss_ctxs(hwr->grp);
-> +	u16 rss_ctx = bnge_cal_nr_rss_ctxs(hwr->grp);
-> +
-> +	rss_ctx *= hwr->vnic;
-> +
-> +	return rss_ctx;
->  }
->  
->  static u16 bnge_get_total_vnics(struct bnge_dev *bd)
->  {
-> -	return 1;
-> +	return BNGE_BASE_VNICS;
->  }
 
 [ ... ]
 
-> @@ -237,8 +241,12 @@ static void bnge_copy_reserved_rings(struct bnge_dev *bd,
+> @@ -403,7 +422,8 @@ int bnge_reserve_rings(struct bnge_dev *bd)
+>  	if (old_rx_rings != bd->hw_resc.resv_rx_rings || rx_changed) {
+>  		if (!bd->netdev || indir_lost ||
+>  		    !netif_is_rxfh_configured(bd->netdev))
+> -			bnge_set_dflt_rss_indir_tbl(bd);
+> +			bnge_set_dflt_rss_indir_tbl(bd, NULL);
+> +		bnge_refill_dflt_rss_ctxs(bd);
+>  	}
 >  
->  static bool bnge_rings_ok(struct bnge_hw_rings *hwr)
->  {
-> -	return hwr->tx && hwr->rx && hwr->nq && hwr->grp && hwr->vnic &&
-> -	       hwr->stat && hwr->cmpl;
-> +	/* The default and the NTUPLE VNICs each need a full set of RSS
-> +	 * contexts for the final number of ring groups.
-> +	 */
-> +	return hwr->tx && hwr->rx && hwr->nq && hwr->grp &&
-> +	       hwr->vnic >= BNGE_BASE_VNICS && hwr->stat && hwr->cmpl &&
-> +	       hwr->rss_ctx >= bnge_cal_nr_rss_ctxs(hwr->grp) * BNGE_BASE_VNICS;
->  }
+>  	/* Notify only now, so the notification reports the new ring count
 
 [ ... ]
 
-> @@ -347,6 +358,16 @@ int bnge_reserve_rings(struct bnge_dev *bd)
->  		hwr.rx = rx_rings << 1;
->  	tx_cp = hwr.tx;
->  	hwr.nq = sh ? max_t(u16, tx_cp, rx_rings) : tx_cp + rx_rings;
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> index a44971a7c74d3..7d587290c33ab 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_vnic.c
+
+[ ... ]
+
+> +void bnge_refill_dflt_rss_ctxs(struct bnge_dev *bd)
+> +{
+> +	struct ethtool_rxfh_context *ctx;
+> +	unsigned long context;
+> +	bool resize = false;
+> +	u32 tbl_size;
 > +
-> +	/* One ring group per rx ring, so rss_ctx is checked against the final
-> +	 * rx ring count. Fail before the driver ring counts (tx, rx and nq) are
-> +	 * changed, so that a failed call does not leave reduced counts behind
-> +	 * for the next call to find unchanged.
+> +	if (!bd->netdev)
+> +		return;
+> +
+> +	tbl_size = bnge_get_rxfh_indir_size(bd);
+> +	mutex_lock(&bd->netdev->ethtool->rss_lock);
+> +	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+> +		if (ctx->indir_size != tbl_size) {
+> +			resize = true;
+> +			break;
+> +		}
+> +	}
+> +	mutex_unlock(&bd->netdev->ethtool->rss_lock);
+> +
+> +	/* bnge_check_rss_ctxs_lost() already dropped every context with a
+> +	 * user table when the table size changed, even if the table could
+> +	 * have been folded. Only the default contexts are resized here.
 > +	 */
-> +	hwr.grp = rx_rings;
-> +	if (!bnge_rings_ok(&hwr))
-> +		return -ENOMEM;
+> +	if (resize) {
+> +		if (ethtool_rxfh_ctxs_can_resize(bd->netdev, tbl_size)) {
+> +			dev_warn(bd->dev,
+> +				 "RSS contexts cannot be resized to %u entries\n",
+> +				 tbl_size);
+> +			return;
+> +		}
+> +		ethtool_rxfh_ctxs_resize(bd->netdev, tbl_size);
+> +	}
+> +
+> +	mutex_lock(&bd->netdev->ethtool->rss_lock);
+> +	xa_for_each(&bd->netdev->ethtool->rss_ctx, context, ctx) {
+> +		if (!ctx->indir_user_size)
+> +			bnge_set_dflt_rss_indir_tbl(bd, ctx);
+> +	}
+> +	mutex_unlock(&bd->netdev->ethtool->rss_lock);
+>  }
 
 [Severity: Medium]
-Could this cause probe to fail on setups that probed fine before this
-patch?
 
-Earlier in bnge_reserve_rings(), rx_rings is clamped to the granted rx
-rings and ring groups. It is not clamped to the granted RSS contexts:
+Can netlink RSS listeners be left with a stale view of these contexts
+after the ring count changes?
 
-	rx_rings = min_t(u16, rx_rings, hwr.grp);
+ethtool_rxfh_ctxs_resize() sends ETHTOOL_MSG_RSS_NTF for every context
+as soon as it updates ctx->indir_size:
 
-The demand from bnge_cal_nr_rss_ctxs() grows with the rx ring count. It
-is 1 context for up to 64 rings, 2 for up to 128, 4 for up to 256, and
-capped at 8 beyond that. With two VNICs the request can now reach 16
-instead of 8.
+net/ethtool/common.c:ethtool_rxfh_ctxs_resize() {
+    ...
+	xa_for_each(&dev->ethtool->rss_ctx, context, ctx) {
+		ethtool_rxfh_resize(ethtool_rxfh_context_indir(ctx),
+				    ctx->indir_size, new_indir_size);
+		ctx->indir_size = new_indir_size;
+	}
+	mutex_unlock(&dev->ethtool->rss_lock);
 
-bnge_net_init_dflt_rings() takes the default rx ring count from
-netif_get_num_default_rss_queues(). bnge_hwrm_func_qcaps() reads
-hw_resc->max_rsscos_ctxs and hw_resc->max_vnics, but neither
-_bnge_get_max_rings() nor bnge_get_dflt_rings() uses them to size the
-rings.
+	xa_for_each(&dev->ethtool->rss_ctx, context, ctx)
+		ethtool_rss_notify(dev, ETHTOOL_MSG_RSS_NTF, context);
+}
 
-Firmware might grant fewer RSS contexts than requested. One example is a
-many-core host where firmware covers one VNIC's contexts but not two.
-Firmware might also limit the function to one VNIC. In both cases this
-path runs:
+The message is built right away from the context's current table. A
+shrink does not touch the data, so the notification still carries the old
+i % old_rx_rings spread. That spread can name RX rings that no longer
+exist.
 
-bnge_net_init_dflt_config()
-  bnge_net_init_dflt_rings()
-    bnge_reserve_rings()
-      bnge_rings_ok() returns false
-      return -ENOMEM
+The loop that follows then rewrites the default-table contexts with
+i % bd->rx_nr_rings. No notification is sent for that final state.
 
-Both reservation attempts in bnge_net_init_dflt_rings() fail this way,
-and the probe in bnge_core.c jumps to err_fw_reg. In the RSS context
-case, a smaller rx ring count that fits the grant would have worked.
+The ring count can also change without crossing a table size boundary
+(for example 8 -> 4 rings). In that case resize stays false, and these
+contexts are rewritten with no notification at all.
 
-The commit message says:
-
-    Firmware grants these to every supported function. If it grants fewer,
-    bnge_reserve_rings() fails with -ENOMEM and the device does not probe,
-    so there is no fallback to a single VNIC.
-
-What guarantees this? Nothing in the driver checks it, and
-NETIF_F_NTUPLE is not advertised yet at this point in the series.
-
-For comparison, bnxt_rfs_capable() checks the needed VNICs and RSS
-contexts against bnxt_get_max_func_vnics(), bnxt_get_max_func_rss_ctxs()
-and the reserved values. On a shortfall it disables NTUPLE rather than
-failing. bnxt also gates the NTUPLE VNIC on BNXT_SUPPORTS_NTUPLE_VNIC.
-
-Here, the patch removes BNGE_FW_CAP_CFA_RFS_RING_TBL_IDX_V3 from bnge.h,
-and bnge_init_chip() calls bnge_alloc_rfs_vnic() with no capability
-check.
-
-Would it work to reduce rx_rings to fit the granted rss_ctx, or to fall
-back to a single VNIC with NTUPLE off, instead of failing the probe?
-
-This doesn't change by the end of the series. bnge_rings_ok() still
-requires BNGE_BASE_VNICS VNICs and twice the RSS contexts, and
-bnge_set_dflt_rfs() turns NTUPLE on unconditionally. A later patch adds
-bnge_rss_ctx_capable(), which treats max_vnics/max_rss_ctxs as a real
-limit for additional RSS contexts. Nothing applies that limit to the two
-base VNICs.
-
-> +
->  	bd->tx_nr_rings = hwr.tx;
->  	if (!bd->num_tc)
->  		bd->tx_nr_rings_per_tc = bd->tx_nr_rings;
-
-[ ... ]
+bnge_reserve_rings() sends ethtool_rxfh_indir_lost() for context 0 only
+after the table has been reset. Should the notifications for these
+contexts also report the refilled tables?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125115434.2080590-1-vikas.gupta%40broadcom.com
