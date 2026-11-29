@@ -1,71 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961438;
-	b=vQpRqAsmhOJqqNj89bX/2RCkRBTDKVjBICF/SV2CNJUJuYbdtCu61mZwBgJhyX+jMkrg
-	 RS6lmnecw+sPxcko/MvftwkwVWL0x+IuFLXoMguXY47HOKXDacVf2MX9rTb7ZzWqxXvAe
-	 c3WLVS19MFAH1ivfXFXGkLc5duIqhhmXHBFXv+xr0YO8PhHYKeBU8riYyFWHcqM4i70bS
-	 /BfADOCOkCe9OrULnsN57hdTjIy40HIz+qGia938WWo6RgcWoxUgX7ckHc32N+OFvumiw
-	 Zld++V3UGHg9aI2BR68XeOdqOlY12ZP3ortmUx7OGew6fO9mn3znXAYc8kGtZo55DCQ==
+	t=1795961464;
+	b=qcsSWJatMkAUYye0l50FmGd54IwKYRIDGMm2e8pVr9ntUsQ4k6LIBm6L0EMbvaLTR0Jb
+	 ycO0w5SlvAjyT1O4/lQ05UdLHEE12zyqzFlYHz+vT0mqO5egn3uxb+i5I2+l3yqDVNFIM
+	 wLowipMV7nUUY7fqMCHwFEWyNlZ/UM6oCJZdnQwHn5+NjGw3i3JBd5zIgXqrDRbjuXVHZ
+	 zuIRHT8sktHjWrOR9ntBVZ4FgUQRsTvVmVqD26T3wx9A6Bjw75hvvTCeQ0Jm1BwOm1OPX
+	 hxbVRc6UteR2agW7OLXSVFTKy9gl36wdzn0L4DuXDch4xipcMy7xIfn6cl7jtVD2FUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961438;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=nvDW9EeapUdBa4myeIan27hx3K/InD2E8lFP1NILGyU=;
-	b=ddYbsES1u79A/vUUIWg9ndhpsdZVfsadVlfLJdpLDcZgEd9NcVapx7WO29FedsW8W43n
-	 EXo3S1tSOeiY2WPxbUVeo1XiGLVGwpYms8kyMKgFHUU1IUS7TshbI5W4nKqeaxFTbBWGC
-	 ilv8eSJVcsg8i/zbvXeusw2CSvSLUilM5fW5KtPPmqNC8XWaa4LjhLv/QluyJdCMj+uZW
-	 dcAeoZ35Fy/pFsy64yV8fTrhbLZxUR3S7DKH83P2ouTzh8olkIDTCsspUcBQEkNV5pV+b
-	 JYkHUG1v4YpXvGsBawe1mTVN2Ox2ZjNgRjS8HPTIUdpBxPKfYRjJPlM0Pbe02P3pJCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=cNS9UWC/UcgpgHN7NJvqaXmMZfy/I7jXaN2Qkz9midk=;
+	b=Y+qSW2uMGbNmdP0bYlZAcyzpDzKmv/c5soeLczG11hHWpE8n00fxbnngFtvkCSKvFVyU
+	 1foprK/qshEHBV+ybwpswfM6HxfomESedwD7CLVm2dxTLqvQbBhvclW3QkEdeGm2Ag4LF
+	 QoVe0gONerJDzCcd3g3IXOZDwt+3rPUUrnKNSycAGSXR7V9Wve3eyCPulbWuvNIaZrmmu
+	 zi8ZC3RSfX5YWmu1lwS29/BYJpQ1mkGEmFIVF+Py/sphI1ITliLJVDbBwhYCEm5HDwzjh
+	 OGOJngsnqUQd6x/yBLzG26NSdb1a+nijsKy8jIOlYyYQfLk0b8IMDKWJ2v+XziBdEsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xPYsKDmL;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R35sd8bx;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D0F606A31C;
-	Sun, 29 Nov 2026 14:10:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D0F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C357B606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C357B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=xPYsKDmL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795961433; bh=nvDW9EeapUdBa4myeIan27hx3K/InD2E8lFP1NILGyU=;
-	h=From:Date:Subject:To:Cc;
-	b=xPYsKDmL/EIH6pBO2Tce8nBIHAvN1taYBFP9nNSNBVIx2EO6h9a9UQiicuuzzCJ5P
-	 q7NDqiaiFpT++lDZ/JmsqICjbQIvmX73SewPhzXYFIbcF8biTFlMnCol20M5QOl2I4
-	 KfoNe5c2dkAduw2tH8SFM2A2Lb6xs/qrjAzKlt98=
-Received: from [127.0.1.1] ([5.195.0.150])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795961371tqenh17ed
-Message-ID: <tencent_768BC420EF74999D8200877ECD2A1BEB0B09@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLMQ3RLqRSndX5k48VJAWP9q6fe2Lkvaz8O/mMq2sOXv2eKnK7xF
-	 gnuucwpaaC9+YbI1ssXVpfIC0PBOroOFaHiYlIiTXa3kObmZ1OBdbfE8PGs0c7hR4+qT04UCU0dj
-	 euOmq8mU6f10/NwB2UYCfSkfZNlyUdZh8UlMoZXQjwV5rA9lSwgQYCpmLnXwt0MNHSg/P8qjmHrp
-	 ln1yhCE0tm5l9r+3QBym0Iq8y0V/qDz+jEV0EzXymA4OHWv1wb0//+wcWuZUsJ3wOoYUjn3Ldqjp
-	 aas8olse24QcLfTOFN7c25j7a/lkKKkzJz/j9/nGBYRbHaiBqqrF5pa3t3RX3svj2Bk1nNbhjzwK
-	 M5I1zLSxeaXgu6GY6MRdXDPz8vV26yc5FDsf9RHoFfEtGsJYkAMyPkVnGJMh8quDlNoKlVcEztbo
-	 CWN/EWNu7Vi9rkCyCkA1fzBJu5PHi8Bo5Zg6/RMoM6dFkDE4sHF2RLbvnSP69h2NpHF6cPspQDEb
-	 Jcu2kqczosDYlOnqTrxtZyliB7k8NZ4MCnYPkkA/S++CA8AGqzYIRe9FOKH9nR0cOScYKzafHEDb
-	 foM7DNZWgqVbFAsn8gr7uvm0NLQonyN52awYDMHsfhIFYMo8LgqwsMvuI7Wghz/R+37MTx2MwIfp
-	 ipZ2mK6ZzWfE57EScMXKsMIEDsu9LyPVTFvs2weJtNUG4rMpyz9SiopEW0mnjF/NKSuBmzz7ODZb
-	 oJHan0wakvGHSSuinBF8rMnYAZlKGIL9/aWkGf5UKe6NBcwuB6tBp0wSAXh5pIC7pOlLwVzAMdbE
-	 Q7VGalEbhGxW+xir4G3GZ2q0y8G9YsHpSlOT53INZOBDRCzXdjbovq4F7NGhj7XmgP4I+ADxJ5Y4
-	 OnS4FVLyfBfa2HZeyvt9LRC8T2jGQJtZwJ1J/C05tDgP7N8yYP60wi0q7BzRsME+9S0mTNi9QOm7
-	 7pYUFQDXZwPhIFK6jBIa8ybwn93F+p3BKnjHA6wDpVElu4OSNvdW2qAzDpkTKPPIusl4Q6LaD1K7
-	 cWYfA65hsDJIeuaE5t/ctx6HgVsZLHqBFtaRZdXl3IyO/QJiblFBAtWE6q874xqDEYVGNqMQ==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:48:47 +0400
-Subject: [PATCH] soundwire: fail slave probe if IRQ cleanup cannot be
- registered
-To: Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R35sd8bx
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso6003135f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:11:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795961462; x=1796566262; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=cNS9UWC/UcgpgHN7NJvqaXmMZfy/I7jXaN2Qkz9midk=;
+        b=R35sd8bxsi9Vhh0PWoIlzDZLuiuxswluGYMAzENpnUFK+EvXqzn25s1uJOQ8ezeLs8
+         N0yDvEidwNq1hdomiW6WXlpWTLF+nCVCDIWHGpBoeoJg1iACUS/Mvgj8ol9yn3C2Pc1+
+         +hxiczlNEs/DH47Q18sjfsd42aX3XFsBH0Ph6ihMuZm2PZXEOlmgkirIPLDTbvZr5VKv
+         gDbfpd8iaHuJWnQVEh6jlB4NJImTnZ9TWl6q5cJ1RZdc7AVwjfEe1ZBJGBZJnLIpIHq9
+         W/aCfPLpRoJjO8vpcck546nFt0gUvFKgThSm9aUxfW2eN5DTuRTGb3R4OMXRzSbjz50p
+         kW1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795961462; x=1796566262;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cNS9UWC/UcgpgHN7NJvqaXmMZfy/I7jXaN2Qkz9midk=;
+        b=sYVIBehCNmO/tAmWoGyxXrMcLq2YlL96Im7DtVzep1lNmOg8adUCYkXy5HKACNmxBC
+         rR22ExvwsdVq8U3HOGXeqvZ6+vF1S9BZFwQBA/aTbP2tHhmoq3Yd2uRf0l0B/kEumwb5
+         Gx9mPJgdHetPkVGyIAWQMqtpo83EiCI6v6P0aejX/pDpoIgrRWfWCtZdDLuB6rcagbRa
+         eaOMzx6PEh92RRDc3SRLYqMifr9fG35glgwQYgzXI+wGQd0mVrlVQ3xrNjiM8ZtZiSQ5
+         fDwLsqNGDWO103gnFdE4B8jgUtdqkSaPOv0EAS3fiq4wGeKl94PShpNMZBrsqwLBlvvj
+         7Cbg==
+X-Forwarded-Encrypted: i=1; AL+hErHzpRtxDahvdl97jUYysV7HujCkgHpn04ZHiCd6fYrvIrMr6JL779UGB+O7Au2drjG4eNMbLh2yzAdVa5E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+eaYGRjMGWMzeaLyIN18bjqvJM3xKvvP32mIlOoRs0DMdJLOA5
+	8PGWhc4uWiPWHdEWK6Hon0EVdzB6pC+CdsqmnldAXrKyyHlV6yyh71PG
+X-Gm-Gg: AZFdTZcqM4YixKN/GZxAwiNoX/Jru9pPjJ0uVyw0HL9kgSw5/zzoKV72F5NFsrSFuRN
+	DQ8XkEIiN/S0ZGWT9nTa7EINbNLr5oLfB61Lwb3kT5tOv93Qfc7hv/+QVkskRUzUclU7D5nthFs
+	yQUtQzxpMGu6rIv9Vxra7bXiqpY3xVk3ncTxo4Mrm5D/Z1/Lvz8qIcUmo402csHj81LcloGNs1o
+	NOI5akXGIkpnGPS0xR+JMin3dPMzyNQIU5DwDUyscS7jIpzOnHoxnEy/cbdnZOI8YiJEA36tOwr
+	84p6wAKoZ2CR3l1K/pMF52AKiDhtGySUxS0q2IjDtCnT6Lfa3KyECMTNsopHmSbNdmXNXCRkm4L
+	GRU3vvEhcy1cRbQ+iC3Yx2iDTd2y7hglA57nd04DmoPh7fCbfjCThxQy9rRvAbOIdYTW3w4DG9T
+	G1CahZE0+7UWzHw2S1fL27dNDb/qGv4aJ1IKB5szAXULpd8x8dZsFomt5p+FDgQuGhPb4352c3i
+	dqpzL2Xi9EHNDOLVleoddLzb447PqA/RuSuDfhibp+kWwb+67PtSDPl4gEFiVDSHSG5HHdSG3zA
+	GW+9lOXK95w2yBorGro09j/qdLLyeOBuFgr31tdSNKBI7tDm03E49XvV/oJRpUM+
+X-Received: by 2002:a05:6000:250a:b0:49e:1601:2fa1 with SMTP id ffacd0b85a97d-4abb514618bmr70181128f8f.33.1795961461884;
+        Sun, 29 Nov 2026 06:11:01 -0800 (PST)
+Received: from [192.168.68.162] ([87.237.44.52])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c3csm56334815f8f.36.2026.11.29.06.11.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 06:11:01 -0800 (PST)
+Message-ID: <c54762a0-ad7a-47ca-b260-29f44c4e1a33@gmail.com>
+Date: Sun, 29 Nov 2026 17:10:59 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,102 +90,244 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <f4a429d190a1edecd7e4.1.20261129140931358339@1298662399.qq.com>
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org, dennis@kernel.org, tj@kernel.org,
+ cl@gentwo.org, linux-kernel@vger.kernel.org
+From: Egor Shalashnov <shalasheg@gmail.com>
+Subject: [PATCH v2] percpu_ref: replace the global switch lock with hashed
+ locks
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-sdw_irq_create_mapping() publishes the new virtual IRQ in slave->irq
-before registering its devres cleanup action. If action registration
-fails, the reset helper disposes the mapping but the cached IRQ remains
-nonzero, so the peripheral driver probe receives an invalid IRQ number.
+Currently, percpu_ref uses the global percpu_ref_switch_lock to
+protect the mode switching operation. When multiple percpu_ref
+perform mode switching at the same time, the lock may become a
+performance bottleneck.
 
-Keep the mapping local until cleanup registration succeeds, clear the
-cached IRQ when the mapping is disposed, and return registration failures
-to the bus probe path before invoking the peripheral driver.
+This patch introduces a hashed array of 64 cacheline-separated
+spinlocks to fix this issue without introducing a separate
+spinlock for each percpu_ref.
 
-Fixes: a5fef9baa87f ("soundwire: bus: Move irq mapping cleanup into devres")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Signed-off-by: Egor Shalashnov <shalasheg@gmail.com>
 ---
- drivers/soundwire/bus_type.c |  4 +++-
- drivers/soundwire/irq.c      | 22 ++++++++++++++++++----
- drivers/soundwire/irq.h      |  5 +++--
- 3 files changed, 24 insertions(+), 7 deletions(-)
+Changes since v1:
+- Replace the per-reference lock with a hashed array of 64
+  cacheline-separated spinlocks, following Andrew Morton's
+  suggestion.
+- Initialize the lock array with spin_lock_init() from a pure
+  initcall.
 
-diff --git a/drivers/soundwire/bus_type.c b/drivers/soundwire/bus_type.c
-index fea15107cd9b9..f832065745981 100644
---- a/drivers/soundwire/bus_type.c
-+++ b/drivers/soundwire/bus_type.c
-@@ -116,7 +116,9 @@ static int sdw_bus_probe(struct device *dev)
- 		return ret;
+v1: 
+https://lore.kernel.org/linux-mm/6c943754-05b5-4017-9145-0d145766909a@gmail.com/
  
- 	/* Create IRQ mapping now so the driver can get it in probe() */
--	sdw_irq_create_mapping(slave);
-+	ret = sdw_irq_create_mapping(slave);
-+	if (ret)
-+		return ret;
+ lib/percpu-refcount.c | 69 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 54 insertions(+), 15 deletions(-)
+
+diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
+index f8d90689af9f..2c89bcb56e88 100644
+--- a/lib/percpu-refcount.c
++++ b/lib/percpu-refcount.c
+@@ -1,12 +1,15 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #define pr_fmt(fmt) "%s: " fmt, __func__
  
- 	ret = drv->probe(slave, id);
- 	if (ret)
-diff --git a/drivers/soundwire/irq.c b/drivers/soundwire/irq.c
-index f18be37efef8e..9618c10ddacca 100644
---- a/drivers/soundwire/irq.c
-+++ b/drivers/soundwire/irq.c
-@@ -51,13 +51,27 @@ static void sdw_irq_dispose_mapping(void *data)
- 	struct sdw_slave *slave = data;
++#include <linux/cache.h>
++#include <linux/init.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+ #include <linux/wait.h>
+ #include <linux/slab.h>
+ #include <linux/mm.h>
+ #include <linux/percpu-refcount.h>
++#include <linux/spinlock.h>
  
- 	irq_dispose_mapping(slave->irq);
-+	slave->irq = 0;
- }
+ /*
+  * Initially, a percpu refcount is just a set of percpu counters. Initially, we
+@@ -36,7 +39,26 @@
  
--void sdw_irq_create_mapping(struct sdw_slave *slave)
-+int sdw_irq_create_mapping(struct sdw_slave *slave)
+ #define PERCPU_COUNT_BIAS	(1LU << (BITS_PER_LONG - 1))
+ 
+-static DEFINE_SPINLOCK(percpu_ref_switch_lock);
++#define NR_LOCKS	64
++
++/*
++ * Ensure each lock is in a separate cacheline.
++ */
++static union {
++	/* Serializes mode switching and teardown within this hash bucket. */
++	spinlock_t lock;
++	char pad[L1_CACHE_BYTES];
++} percpu_switch_lock[NR_LOCKS] __cacheline_aligned_in_smp;
++
++static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
++{
++	unsigned long addr = (unsigned long)ref;
++
++	addr >>= L1_CACHE_SHIFT;
++	addr ^= (addr >> 8) ^ (addr >> 16);
++	return &percpu_switch_lock[addr & (NR_LOCKS - 1)].lock;
++}
++
+ static DECLARE_WAIT_QUEUE_HEAD(percpu_ref_switch_waitq);
+ 
+ static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
+@@ -129,6 +151,7 @@ static void __percpu_ref_exit(struct percpu_ref *ref)
+  */
+ void percpu_ref_exit(struct percpu_ref *ref)
  {
--	slave->irq = irq_create_mapping(slave->bus->domain, slave->index);
--	if (!slave->irq)
-+	unsigned int irq;
-+	int ret;
-+
-+	irq = irq_create_mapping(slave->bus->domain, slave->index);
-+	if (!irq) {
- 		dev_warn(&slave->dev, "Failed to map IRQ\n");
-+		return 0;
-+	}
-+
-+	ret = devm_add_action(&slave->dev, sdw_irq_dispose_mapping, slave);
-+	if (ret) {
-+		irq_dispose_mapping(irq);
-+		return ret;
-+	}
-+
-+	slave->irq = irq;
++	spinlock_t *lock = lock_addr(ref);
+ 	struct percpu_ref_data *data = ref->data;
+ 	unsigned long flags;
  
--	devm_add_action_or_reset(&slave->dev, sdw_irq_dispose_mapping, slave);
+@@ -137,11 +160,11 @@ void percpu_ref_exit(struct percpu_ref *ref)
+ 	if (!data)
+ 		return;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 	ref->percpu_count_ptr |= atomic_long_read(&ref->data->count) <<
+ 		__PERCPU_REF_FLAG_BITS;
+ 	ref->data = NULL;
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ 
+ 	kfree(data);
+ }
+@@ -265,9 +288,10 @@ static void __percpu_ref_switch_to_percpu(struct percpu_ref *ref)
+ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ 				     percpu_ref_func_t *confirm_switch)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	struct percpu_ref_data *data = ref->data;
+ 
+-	lockdep_assert_held(&percpu_ref_switch_lock);
++	lockdep_assert_held(lock);
+ 
+ 	/*
+ 	 * If the previous ATOMIC switching hasn't finished yet, wait for
+@@ -275,7 +299,7 @@ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ 	 * isn't in progress, this function can be called from any context.
+ 	 */
+ 	wait_event_lock_irq(percpu_ref_switch_waitq, !data->confirm_switch,
+-			    percpu_ref_switch_lock);
++			    *lock);
+ 
+ 	if (data->force_atomic || percpu_ref_is_dying(ref))
+ 		__percpu_ref_switch_to_atomic(ref, confirm_switch);
+@@ -306,14 +330,15 @@ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ void percpu_ref_switch_to_atomic(struct percpu_ref *ref,
+ 				 percpu_ref_func_t *confirm_switch)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	ref->data->force_atomic = true;
+ 	__percpu_ref_switch_mode(ref, confirm_switch);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic);
+ 
+@@ -352,14 +377,15 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic_sync);
+  */
+ void percpu_ref_switch_to_percpu(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	ref->data->force_atomic = false;
+ 	__percpu_ref_switch_mode(ref, NULL);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_percpu);
+ 
+@@ -383,9 +409,10 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_percpu);
+ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
+ 				 percpu_ref_func_t *confirm_kill)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	WARN_ONCE(percpu_ref_is_dying(ref),
+ 		  "%s called more than once on %ps!", __func__,
+@@ -395,7 +422,7 @@ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
+ 	__percpu_ref_switch_mode(ref, confirm_kill);
+ 	percpu_ref_put(ref);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
+ 
+@@ -409,6 +436,7 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
+  */
+ bool percpu_ref_is_zero(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long __percpu *percpu_count;
+ 	unsigned long count, flags;
+ 
+@@ -416,12 +444,12 @@ bool percpu_ref_is_zero(struct percpu_ref *ref)
+ 		return false;
+ 
+ 	/* protect us from being destroyed */
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 	if (ref->data)
+ 		count = atomic_long_read(&ref->data->count);
+ 	else
+ 		count = ref->percpu_count_ptr >> __PERCPU_REF_FLAG_BITS;
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ 
+ 	return count == 0;
+ }
+@@ -462,10 +490,11 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
+  */
+ void percpu_ref_resurrect(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long __percpu *percpu_count;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	WARN_ON_ONCE(!percpu_ref_is_dying(ref));
+ 	WARN_ON_ONCE(__ref_is_percpu(ref, &percpu_count));
+@@ -474,6 +503,16 @@ void percpu_ref_resurrect(struct percpu_ref *ref)
+ 	percpu_ref_get(ref);
+ 	__percpu_ref_switch_mode(ref, NULL);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
++
++static int __init init_percpu_ref_lock(void)
++{
++	int i;
++
++	for (i = 0; i < NR_LOCKS; ++i)
++		spin_lock_init(&percpu_switch_lock[i].lock);
 +	return 0;
- }
-diff --git a/drivers/soundwire/irq.h b/drivers/soundwire/irq.h
-index 86e2318409dab..224c5aad22817 100644
---- a/drivers/soundwire/irq.h
-+++ b/drivers/soundwire/irq.h
-@@ -15,7 +15,7 @@
- int sdw_irq_create(struct sdw_bus *bus,
- 		   struct fwnode_handle *fwnode);
- void sdw_irq_delete(struct sdw_bus *bus);
--void sdw_irq_create_mapping(struct sdw_slave *slave);
-+int sdw_irq_create_mapping(struct sdw_slave *slave);
- 
- #else /* CONFIG_IRQ_DOMAIN */
- 
-@@ -29,8 +29,9 @@ static inline void sdw_irq_delete(struct sdw_bus *bus)
- {
- }
- 
--static inline void sdw_irq_create_mapping(struct sdw_slave *slave)
-+static inline int sdw_irq_create_mapping(struct sdw_slave *slave)
- {
-+	return 0;
- }
- 
- #endif /* CONFIG_IRQ_DOMAIN */
++}
++pure_initcall(init_percpu_ref_lock);
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.34.1
-
+2.54.0
