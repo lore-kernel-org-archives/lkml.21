@@ -1,90 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976835;
-	b=ExFRFAPEp5Av/fjfertVw+NQWcrt691vTFw4cw9oQjy1kSNsuxMMQqqSnk+g5ehj0WuY
-	 ZDbmZ4SM3DobopmLmcwJIKGmqhJDgIM5ihulJcyNKPgYdbOklduhWxcgDG7D0uF+t2A03
-	 ciYg5tm8G+b9zui0pOsf0lzTg2S5a8Z4HC0OH2j59oM/i69jtfzh4yoUpE4M+BkKznJva
-	 s0rRvmcYKWgxBJdDFNZHUa5gvVwz8FmKZWjI21kGoxgrCUp6Q7/iuhUNhWXAi4JqOI8XR
-	 QtC69fgGW7Nt82axHMId7HB2Qnye5ON9sEFZmhC1H4mVyetzxVt9Z4y0itDGDgVIwWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976835;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=s2DPRmtXz7Z6doNg+oU8iXohKznu+QZr9saXZem8E+g=;
-	b=rUw8uSkumlzTniKR45/Bltf94gwq6QAhCYe108z1aC1GAOv4GYBFCWJlSa91WPb7l3rO
-	 DUAfhNiIdSOVe9Q9Kuvaln6L+niQepAq7pAN5QHM4zkCIM8oIyLM9O1SHbtmjXxCkstq8
-	 iY/CJDEEKm7JkSRVyq73hO3oWuhnD87JOxDnxt89hz/4lWHALW5JKgTbnlW4CwCQaPIjH
-	 H1EE8bLr/PeDUkpX1qkgKam+HduKi1luyT154w+ydCQ3xW0fYcaEDzaR/PeMdJhdd7+Fx
-	 Z84MduF0evRZC/tiPqPJzTjtmDYxZBefIcVb6R3mlFr2pOQuGlz4ibfrfRHb7nZq+tQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=bznaxNDK;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795976844;
+	b=ETNOVCblH9eigdPkdk63eoJ2W9U4APHuDgYyXN7FHihX0g+mDmuX0d+neOnE2bCyc+Lm
+	 7964UJB4HEE8eAvCPg/YGZGj4cLf246Fo6CQGx1NnBW70zrhsztHCZIjTUSTfzKR7u8fd
+	 JvP0aQHSCOZ6Yh/Ja47GxeIv47Khdzldfp6xxlEk4Cf3IwFuWHWOMrR7fwE2Bfu+epeUB
+	 Y1LjqdonJdI508AS6/+x/cFJsOEotEhzQTNTLqPkVUb0cnbvbtz3Etfk/QwN/hLLhHzUh
+	 AygLSdzqBdaIdVuXQ5ZX3AkuoeKe73zm0xpzcBpSxOLJor2RM4tMyXICuZJV5wh7ljQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976844;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SAiCl7tJPVN5JJTidqc02y4J3duwohczAy+gjwL6z4A=;
+	b=w2mpVcDmrlUhZ8F1lGY3CTXVrFUDHAhwkt1xKkHFLuS5tPenvrTk2xJsBClNVxZDHv2Q
+	 IeRTPHWhVNsQe9ViJrMA4pz87nazVXhxqlMAxo4ykpWxf0pPT+1d3M4jYAAyCtwMPVm5T
+	 iMUU4FnmT3d3a7R9TF8/+JS9a4IzgSAL1ExTsFvtgZWvAxrdUHO8QXKe/vdAZL6mCLrZ0
+	 00rVqxH9I4OlssR3JETXVN8pqOlKYYSaFySnDzvFL1X2TOZL7v6s832/WfFVRvVBph7l0
+	 3vPlXMFrMBjeOdVmDZPw50rdlHt91FX2yRdYGIjFNpbZbQGw3EMUDV3XMG/MnxTzEAQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4jIfGTw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8048606A31C;
-	Sun, 29 Nov 2026 18:27:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8048606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8FB606A31C;
+	Sun, 29 Nov 2026 18:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=bznaxNDK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795976834; x=1827512834;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=s2DPRmtXz7Z6doNg+oU8iXohKznu+QZr9saXZem8E+g=;
-  b=bznaxNDK3osbozMQosUq2cyjqXbfP5OnUZFcXDBlSJ+omqydIzCczYln
-   EvZI/s0aNqSemaU9wkK4Gv07sSsNV4ggtaVHuxrjAP//K96oA1G68WAX/
-   x9K/08TgHF/CvTY/l80zuGP8UnDY5ID4qp2NWyim8Cy7Q74UMpdAg0395
-   CuhSvGXcRhWdoqLUnHfHpyZbXidZ3IrCPAUkZkssZJYsiA0vCQ5rbKYZv
-   eB0BbBMlrnA7HWTKJhPSfipfc3zJC6rCWCBIeDwCaLmr+lhOD2JG46kRY
-   l7wGixpNsv8AwV8k02z02CZLeGEN3LShchw7GGaN0WGmUmu8Rkq2LekJA
-   w==;
-X-CSE-ConnectionGUID: a+uOwK20RYufJ7Qty/s6Bw==
-X-CSE-MsgGUID: +BKjhJKISGGxN3NXRxWSWw==
-X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="34939926"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:27:14 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.178:29322]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
- id b19bdbd8-5dc0-43c2-aac1-9d8ce6f38c08; Sun, 29 Nov 2026 18:27:14 +0000 (UTC)
-X-Farcaster-Flow-ID: b19bdbd8-5dc0-43c2-aac1-9d8ce6f38c08
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:27:13 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:27:10 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 09/23] nitro_enclaves: Online and offline pool CPUs with no pool lock held
-Date: Sun, 29 Nov 2026 18:21:38 +0000
-Message-ID: <f9fafd0af3caa71170b19cb857448359d9148f30.1795965038.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1794820000.git.graf@amazon.com>
-References: <cover.1794820000.git.graf@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4jIfGTw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795976842;
+	b=TQ2v+gnIAFOGVwJd2yVe0SvhvzMUdEb4r9Uq6/83CYrEbwwupPazffzC2AdyQvvwZdLU
+	 AZV5iv6e7YTPglctlmPhFUOpnkq0a182dOpSfHEPtvVkXD5W0oPn6SKXDrZt59r5JnlL6
+	 w8kzVc/yZ8Iv3Ov1+9JkDF1HTI8Px89XcBObr1X/zKtXwhrmF2GeggySdSscmwDtTfVd+
+	 6Oslcf9Ta7XuSdJn/BRBQgQviWMNu+eKS5kp0Vm/NHinmyEAUI5nVU44pFiyrDXGHZ9V+
+	 aLaU83lNbPma4v3E3vdIVdyaTpXzn4vG9SPFMy766JFNyhZEAZrugFtHRmT7TTFodyg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795976842;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SAiCl7tJPVN5JJTidqc02y4J3duwohczAy+gjwL6z4A=;
+	b=k22eL0EnBl9OT+jfxWqv4oG1Hj9feU01/9VV7GyPQH6kp/4qFZBy9821k3qE6B6N8O/8
+	 NVCpV/c7R+/Jbcj3yyfZwqflwSPTklHmPipCQk4/yRT0l9fqJ6OkT1btUQ4Sstq3R2koF
+	 mZ/MzPDCrBW5oO4ZMtrqu3Zv2WKETGWe5BrUvgb6wPjSyfVofGQ//pWVTM0LHdloapbt3
+	 vMTH6z0VZawBWPh2qnPR/LfJRI8m04bHutBOrCRKUdSNCkmQbEsJNY8R8Dcd1pnW9rwOk
+	 rWpMHcNMh1hbOtGJtG6LW62UtDE5z3/PKXqLeKD7ZJLvXXkG9PY4EMDRCZUJM0fikOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7B0511F00899;
+	Sun, 29 Nov 2026 18:27:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795976842;
+	bh=SAiCl7tJPVN5JJTidqc02y4J3duwohczAy+gjwL6z4A=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L4jIfGTwpMFUObygXRCeh0RS4VtUgAfZE5h6gzfQcsuJ8BJVJNUN/Ydmqx45l71ie
+	 XkmS1pKf9LUrKXjudL0hOYbuFjGsEojJ34GIlREtPEb+Ip8TTk1VhAZyIeQqW8kzzh
+	 3phubNlLeyhK620jnrs96+0LE4latCIAuX2ongIvlVt8f0GT9mXCI5U3/QLH/kUSOx
+	 j7FO0+I2BNrYyHEK6Y3wnQOlZFovxn06DjuNKgnxFefbR+DNXk67r1CmzhW1382C69
+	 qaJUf2Nlw9SvfZbqgkazt9e7Kw9LMUcSGZ+MeKByg6YcYdQ5xyMJCfxI7BXBLBGYyX
+	 zq9dDp1Jfih9g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CB89D4E554;
+	Sun, 29 Nov 2026 18:27:14 +0000 (UTC)
+From: Markus Rankl via B4 Relay <devnull+markus.rankl.mesutronic.de@kernel.org>
+Date: Sun, 29 Nov 2026 19:26:49 +0100
+Subject: [PATCH] module/decompress: fix kunmap_local() address in gzip path
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,273 +82,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-module-decompress-fix-v1-1-c05da174f5fe@mesutronic.de>
+X-B4-Tracking: v=1; b=H4sIAGhuDGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3dz8lNKcVN2U1OT83IKi1OJi3bTMCl2TVCNDUwsjyyRjw1QloF6
+ gDFAYbG50bG0tAGdPr+BnAAAA
+X-Change-ID: 20261129-module-decompress-fix-4e215829b31e
+To: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>
+Cc: "Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>, 
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Markus Rankl <markus.rankl@mesutronic.de>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795976834; l=2565;
+ i=markus.rankl@mesutronic.de; s=20261129; h=from:subject:message-id;
+ bh=fPBray6HW+YQ82tFVGAH1q1nkvy7JJAiJgDc6/1+8wg=;
+ b=PaXEcz9m0mxCnEvl/lQtp+CVAz5mMcBcWfczxLDb7ELzVOmf8sQhMflJSRu4U7dfcHzKGj6T8
+ zCCJLqk2/tdBdFtqrNEUMxoiOLBnY9YQojNQeMq3PCrCXNYJTXZysEQ
+X-Developer-Key: i=markus.rankl@mesutronic.de; a=ed25519;
+ pk=Ao4GDNbVJL4M31lfTKVK7L7wpGzHciEyvreSAMHbkKw=
+X-Endpoint-Received: by B4 Relay for markus.rankl@mesutronic.de/20261129
+ with auth_id=1687
+X-Original-From: Markus Rankl <markus.rankl@mesutronic.de>
+Reply-To: markus.rankl@mesutronic.de
+Content-Transfer-Encoding: 7bit
 
-remove_cpu() and add_cpu() take device_hotplug_lock, and the driver
-calls both with the CPU pool mutex held. ACPI hotplug holds
-device_hotplug_lock around a device's probe and remove callbacks, and
-enclave creation takes the pool mutex with the enclave list mutex held.
-In preparation to make remove wait for the driver's file operations,
-rework pool setup and teardown so that no CPU changes state under the
-pool mutex: a remove that waits on a lock an ioctl holds, while the
-ioctl waits for the pool mutex and a pool change waits for
-device_hotplug_lock, would deadlock.
+From: Markus Rankl <markus.rankl@mesutronic.de>
 
-Build a new pool in local memory, offline its CPUs with no locks held,
-and publish the finished pool as the last step. Tear a pool down by
-taking it out of the driver's view first, and online its CPUs once no
-reader can see them. The pool mutex then only guards the switch of the
-pool fields, so a reader sees the whole pool or none of it. Two pool
-changes cannot interleave: the kernel holds the parameter lock across
-the ne_cpus setter.
+zlib_inflate() advances s.next_out past the bytes it has written, and
+module_gzip_decompress() then passes that pointer to kunmap_local().
+kunmap_local() rounds the address down to its page, so this works while
+the page is only partly filled. All pages of a module except the last
+one are filled completely, though, and s.next_out then points to the
+start of the following page.
 
-Signed-off-by: Alexander Graf <graf@amazon.com>
+For a highmem page that address is the neighbouring kmap_local fixmap
+slot. kunmap_local_indexed() warns about the mismatch, clears the wrong
+PTE and leaves the page mapped, and a later kmap_local_page() on that
+slot hits the BUG_ON() in __kmap_local_pfn_prot(). Lowmem pages are not
+affected because kunmap_local() does nothing for them.
+
+Seen on a 32-bit ARM board (AM437x, 1 GiB RAM, CONFIG_HIGHMEM) loading
+gzip-compressed modules with CONFIG_MODULE_DECOMPRESS:
+
+  WARNING: CPU: 0 PID: 224 at mm/highmem.c:623 kunmap_local_indexed+0x17c/0x184
+  Call trace:
+   kunmap_local_indexed from module_decompress+0x1ac/0x2d0
+   module_decompress from init_module_from_file+0xc8/0xe4
+   init_module_from_file from sys_finit_module+0x13c/0x304
+   sys_finit_module from ret_fast_syscall+0x0/0x54
+  ...
+  kernel BUG at mm/highmem.c:565!
+  PC is at __kmap_local_pfn_prot+0x164/0x168
+
+Unmap the address returned by kmap_local_page(), as the xz and zstd
+paths do.
+
+Fixes: 554694ba120b ("module: Replace kmap() with kmap_local_page()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Markus Rankl <markus.rankl@mesutronic.de>
 ---
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 148 ++++++++++++++--------
- 1 file changed, 98 insertions(+), 50 deletions(-)
+ kernel/module/decompress.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 45ed6c3d89fdb..049ea089d0cb4 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -163,6 +163,75 @@ static bool ne_check_enclaves_created(void)
- 	return ret;
- }
+diff --git a/kernel/module/decompress.c b/kernel/module/decompress.c
+index cce098671be97513e67c64bc38f0f72c6e790e11..67894a78ccf60c0ae53ea05c883f0ceede413c6d 100644
+--- a/kernel/module/decompress.c
++++ b/kernel/module/decompress.c
+@@ -113,16 +113,18 @@ static ssize_t module_gzip_decompress(struct load_info *info,
  
-+/**
-+ * ne_free_core_slots() - Free an array of cpumasks that holds the threads of
-+ *			  full CPU cores.
-+ * @threads_per_core:	The array with one cpumask per full CPU core.
-+ * @nr_cores:		The size of the array.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_free_core_slots(cpumask_var_t *threads_per_core, unsigned int nr_cores)
-+{
-+	unsigned int i = 0;
-+
-+	if (!threads_per_core)
-+		return;
-+
-+	for (i = 0; i < nr_cores; i++)
-+		free_cpumask_var(threads_per_core[i]);
-+
-+	kfree(threads_per_core);
-+}
-+
-+/**
-+ * ne_online_core_slots() - Online the CPUs of an array of full CPU cores.
-+ * @threads_per_core:	The array with one cpumask per full CPU core.
-+ * @nr_cores:		The size of the array.
-+ *
-+ * Context: Process context. No driver lock may be held: add_cpu() takes
-+ *	    device_hotplug_lock.
-+ */
-+static void ne_online_core_slots(cpumask_var_t *threads_per_core, unsigned int nr_cores)
-+{
-+	unsigned int cpu = 0;
-+	unsigned int i = 0;
-+	int rc = -EINVAL;
-+
-+	for (i = 0; i < nr_cores; i++)
-+		for_each_cpu(cpu, threads_per_core[i]) {
-+			rc = add_cpu(cpu);
-+			if (rc != 0)
-+				pr_err("%s: CPU %d is not onlined [rc=%d]\n",
-+				       ne_misc_dev.name, cpu, rc);
-+		}
-+}
-+
-+/**
-+ * ne_detach_cpu_pool() - Take the CPU pool out of the driver's view.
-+ * @threads_per_core:	Returns the array with one cpumask per core of the pool.
-+ * @nr_cores:		Returns the size of the array.
-+ *
-+ * The caller owns the returned array: it onlines the CPUs and frees the array
-+ * once no reader can see the pool anymore.
-+ *
-+ * Context: Process context.
-+ */
-+static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *nr_cores)
-+{
-+	mutex_lock(&ne_cpu_pool.mutex);
-+
-+	*threads_per_core = ne_cpu_pool.avail_threads_per_core;
-+	*nr_cores = ne_cpu_pool.nr_parent_vm_cores;
-+
-+	ne_cpu_pool.avail_threads_per_core = NULL;
-+	ne_cpu_pool.nr_parent_vm_cores = 0;
-+	ne_cpu_pool.nr_threads_per_core = 0;
-+	ne_cpu_pool.numa_node = -1;
-+
-+	mutex_unlock(&ne_cpu_pool.mutex);
-+}
-+
- /**
-  * ne_setup_cpu_pool() - Set the NE CPU pool after handling sanity checks such
-  *			 as not sharing CPU cores with the primary / parent VM
-@@ -171,7 +240,9 @@ static bool ne_check_enclaves_created(void)
-  *			 pool after the checks passed.
-  * @ne_cpu_list:	The CPU list used for setting NE CPU pool.
-  *
-- * Context: Process context.
-+ * Context: Process context. No driver lock may be held: remove_cpu() and
-+ *	    add_cpu() take device_hotplug_lock. The pool mutex only guards the
-+ *	    publish of the finished pool.
-  * Return:
-  * * 0 on success.
-  * * Negative return value on failure.
-@@ -183,14 +254,15 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	cpumask_var_t cpu_pool;
- 	unsigned int cpu_sibling = 0;
- 	unsigned int i = 0;
-+	unsigned int nr_parent_vm_cores = 0;
-+	unsigned int nr_threads_per_core = 0;
- 	int numa_node = -1;
- 	int rc = -EINVAL;
-+	cpumask_var_t *threads_per_core = NULL;
+ 	do {
+ 		struct page *page = module_get_next_page(info);
++		void *dst;
  
- 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
- 		return -ENOMEM;
- 
--	mutex_lock(&ne_cpu_pool.mutex);
--
- 	rc = cpulist_parse(ne_cpu_list, cpu_pool);
- 	if (rc < 0) {
- 		pr_err("%s: Error in cpulist parse [rc=%d]\n", ne_misc_dev.name, rc);
-@@ -290,20 +362,19 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	/* Calculate the number of threads from a full CPU core. */
- 	cpu = cpumask_any(cpu_pool);
- 	for_each_cpu(cpu_sibling, topology_sibling_cpumask(cpu))
--		ne_cpu_pool.nr_threads_per_core++;
-+		nr_threads_per_core++;
- 
--	ne_cpu_pool.nr_parent_vm_cores = nr_cpu_ids / ne_cpu_pool.nr_threads_per_core;
-+	nr_parent_vm_cores = nr_cpu_ids / nr_threads_per_core;
- 
--	ne_cpu_pool.avail_threads_per_core = kzalloc_objs(*ne_cpu_pool.avail_threads_per_core,
--							  ne_cpu_pool.nr_parent_vm_cores);
--	if (!ne_cpu_pool.avail_threads_per_core) {
-+	threads_per_core = kzalloc_objs(*threads_per_core, nr_parent_vm_cores);
-+	if (!threads_per_core) {
- 		rc = -ENOMEM;
- 
- 		goto free_pool_cpumask;
- 	}
- 
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
--		if (!zalloc_cpumask_var(&ne_cpu_pool.avail_threads_per_core[i], GFP_KERNEL)) {
-+	for (i = 0; i < nr_parent_vm_cores; i++)
-+		if (!zalloc_cpumask_var(&threads_per_core[i], GFP_KERNEL)) {
- 			rc = -ENOMEM;
- 
- 			goto free_cores_cpumask;
-@@ -315,16 +386,16 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 	 */
- 	for_each_cpu(cpu, cpu_pool) {
- 		core_id = topology_core_id(cpu);
--		if (core_id < 0 || core_id >= ne_cpu_pool.nr_parent_vm_cores) {
-+		if (core_id < 0 || core_id >= nr_parent_vm_cores) {
- 			pr_err("%s: Invalid core id  %d for CPU %d\n",
- 			       ne_misc_dev.name, core_id, cpu);
- 
- 			rc = -EINVAL;
- 
--			goto clear_cpumask;
-+			goto free_cores_cpumask;
+ 		if (IS_ERR(page)) {
+ 			retval = PTR_ERR(page);
+ 			goto out_inflate_end;
  		}
  
--		cpumask_set_cpu(cpu, ne_cpu_pool.avail_threads_per_core[core_id]);
-+		cpumask_set_cpu(cpu, threads_per_core[core_id]);
- 	}
+-		s.next_out = kmap_local_page(page);
++		dst = kmap_local_page(page);
++		s.next_out = dst;
+ 		s.avail_out = PAGE_SIZE;
+ 		rc = zlib_inflate(&s, 0);
+-		kunmap_local(s.next_out);
++		kunmap_local(dst);
  
- 	/*
-@@ -349,6 +420,11 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- 
- 	free_cpumask_var(cpu_pool);
- 
-+	mutex_lock(&ne_cpu_pool.mutex);
-+
-+	ne_cpu_pool.avail_threads_per_core = threads_per_core;
-+	ne_cpu_pool.nr_parent_vm_cores = nr_parent_vm_cores;
-+	ne_cpu_pool.nr_threads_per_core = nr_threads_per_core;
- 	ne_cpu_pool.numa_node = numa_node;
- 
- 	mutex_unlock(&ne_cpu_pool.mutex);
-@@ -358,19 +434,10 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
- online_cpus:
- 	for_each_cpu(cpu, cpu_pool)
- 		add_cpu(cpu);
--clear_cpumask:
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
--		cpumask_clear(ne_cpu_pool.avail_threads_per_core[i]);
- free_cores_cpumask:
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
--		free_cpumask_var(ne_cpu_pool.avail_threads_per_core[i]);
--	kfree(ne_cpu_pool.avail_threads_per_core);
-+	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
- free_pool_cpumask:
- 	free_cpumask_var(cpu_pool);
--	ne_cpu_pool.nr_parent_vm_cores = 0;
--	ne_cpu_pool.nr_threads_per_core = 0;
--	ne_cpu_pool.numa_node = -1;
--	mutex_unlock(&ne_cpu_pool.mutex);
- 
- 	return rc;
- }
-@@ -380,41 +447,22 @@ static int ne_setup_cpu_pool(const char *ne_cpu_list)
-  *			    CPU pool.
-  * @void:	No parameters provided.
-  *
-- * Context: Process context.
-+ * Context: Process context. No driver lock may be held: add_cpu() takes
-+ *	    device_hotplug_lock.
-  */
- static void ne_teardown_cpu_pool(void)
- {
--	unsigned int cpu = 0;
--	unsigned int i = 0;
--	int rc = -EINVAL;
-+	cpumask_var_t *threads_per_core = NULL;
-+	unsigned int nr_cores = 0;
- 
--	mutex_lock(&ne_cpu_pool.mutex);
--
--	if (!ne_cpu_pool.nr_parent_vm_cores) {
--		mutex_unlock(&ne_cpu_pool.mutex);
-+	ne_detach_cpu_pool(&threads_per_core, &nr_cores);
- 
-+	if (!threads_per_core)
- 		return;
--	}
- 
--	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++) {
--		for_each_cpu(cpu, ne_cpu_pool.avail_threads_per_core[i]) {
--			rc = add_cpu(cpu);
--			if (rc != 0)
--				pr_err("%s: CPU %d is not onlined [rc=%d]\n",
--				       ne_misc_dev.name, cpu, rc);
--		}
--
--		cpumask_clear(ne_cpu_pool.avail_threads_per_core[i]);
-+	ne_online_core_slots(threads_per_core, nr_cores);
- 
--		free_cpumask_var(ne_cpu_pool.avail_threads_per_core[i]);
--	}
--
--	kfree(ne_cpu_pool.avail_threads_per_core);
--	ne_cpu_pool.nr_parent_vm_cores = 0;
--	ne_cpu_pool.nr_threads_per_core = 0;
--	ne_cpu_pool.numa_node = -1;
--
--	mutex_unlock(&ne_cpu_pool.mutex);
-+	ne_free_core_slots(threads_per_core, nr_cores);
- }
- 
- /**
+ 		new_size += PAGE_SIZE - s.avail_out;
+ 	} while (rc == Z_OK);
+
+---
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+change-id: 20261129-module-decompress-fix-4e215829b31e
+
+Best regards,
 -- 
-2.47.1
+Markus Rankl <markus.rankl@mesutronic.de>
+
 
