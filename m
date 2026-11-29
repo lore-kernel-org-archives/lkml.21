@@ -1,49 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963797;
-	b=Tlt4zyuWzcfV0Su3ba0hDcceFw6GLlXj76JbFgIjBk6ca2OtpI4yAOFWhRHr5Sr5WpZG
-	 e0qxfyVmWwgZgaJJU6R0Gp+CwVBeidSUNEWLDOuZYn69wkKMqRKOu55C8NXYIphs+ZYmZ
-	 er4bM64WnPRiGl7VNsmgOP/9zy/4T5Y6HDUwqLRTpma3AxU5FQpXm84QIw9o6gSrBd+pA
-	 +ezr+xpJGwx8HNBvhpOh5snMtEixxCneyD2D4GRxE23wLSW5U9rNDb9nbbD0yqeoKqIww
-	 UUCJjV2sbkPWwrzrx5fAR3a8/8WER2gOyZGoLWoYqntMSnUNHmwMsZSgc2hXY3KDzcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963797;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2kDFux3Xuk3dyJwm5cpxcRgnMfePWCKa7264GsnK2M0=;
-	b=sR+ZUY7p5jHlGdDUaDTAF6S9BMqdYWgiO9loAl/sxTcEopnPn0EixinTbmB2yUZnpexa
-	 u1BM3B4p79zETsnNPdKGN6v0gnAguy6TACRopLzgFmQg1B+Ytp3tDAHMfyaCYE2oo64kl
-	 12qWKfYBzbNGA+hTlqSt5HyGzW5liWUBmQLaHdBI4j6Vn7MqBD0nSh6TgYP7QmsGQ+2du
-	 KdUvArIL9zVq4ijoh0K0nfbvyi8fTU1YAV24NWsByCMY1WgTbHqINmY9WrIrHRqpIvMg2
-	 O4BVUQO1rI6yR037w5WRVlIURRstNIXWHPI8c1pPP6QJbWT84Bmk9Ah7dE0WyptwXjg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sZJS2YnJ;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795963872;
+	b=HNBpklIt/kd8tR5Ic/ghzFMN9GUZOaM+RCsGyfj1xlwgqb55yXXQ52hHL+0bdiLGgujb
+	 oJdusC2RcIE15mCi/ESh7Qqp7EDPjnQn08C7p1eWhvzc8mQ+BTABnIFe/Edor/+wGHIl5
+	 N4Ae6EqFOBqgantHGlfSdn36vcFFLeDewk2jsquvnezPqroHHy61eNKj9/RxhXPud5wZz
+	 7xEPYoGha2D/tAfj0CfmK8XeKYYmniB7KafEQ2I+BQWOKRJLIgRbgVhs+oVsjqOyQcQ/x
+	 qehKi2ut+939V8iZjV7N0K9QIcKRzvS1DYjP/pUaLdXa9WrMpvUBeT8t1lsC7uVW/9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963872;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
+	b=VE+i9caQNsGThgi4h/IKI/IJRJ7LUxVEiF0LOcrvf0k6rhaisCp+Meoxah2ywFT3FD2r
+	 WIBicBx6U1lxs9+AcvspAfitAgEJE7ufVqEluGJZEoecBOR+uywhqf93JUTtgHtlEp1Af
+	 7D0unFTBdQVklVXzkBiOXcNEb/tsiZ9d8xWrqhBXK8iZ0iNOB7BrEa1EfUL+0kUxZRX41
+	 JvAjOVB901Eg8/L7FQiha0jwe12lC+q3FHHOsdjD/k18uaGFdVuY3X3DDUjp3nzS+qOrS
+	 WMx045XzLPhzEn6N7CK1pSUIfCew/gCrK6t7fgAqLlt0/6y1yXfHfmNiH+m3DO7ncYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goldelico.com;
+	spf=pass smtp.mailfrom=goldelico.com;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=D1j7ZYdA;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GKVVJ8AP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751E5606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:49:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751E5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E971606A31C;
+	Sun, 29 Nov 2026 14:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E971606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sZJS2YnJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1795963792; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=2kDFux3Xuk3dyJwm5cpxcRgnMfePWCKa7264GsnK2M0=;
-	b=sZJS2YnJi0VXgI52mvV3xpmNU4ANjjm90FRlSXqr2v1RKUaW1Cl/3J+A1CMtKTyDZQXY4zaj9wqbGWf+31mZH6igei0dICQMoVSxjoSDXEU43uhoIkGfvZLy9ZlwWh9LKiMn0JtgVMxH1HjTVa0Zs0b1iZ9Tfh7jYO+FsxlS/3c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XFcurWL_1795963790;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFcurWL_1795963790 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sun, 29 Nov 2026 22:49:51 +0800
-Message-ID: <870043d1-3763-4c57-affb-d6f32cd3f7fc@linux.alibaba.com>
-Date: Sun, 29 Nov 2026 22:49:50 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=D1j7ZYdA;
+	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GKVVJ8AP
+ARC-Seal: i=1; a=rsa-sha256; t=1795963861; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=i1hOd2uD6MC+bwi0J/agsJwOZ+v5uAQBUkpscjdXNDX8M7dn4/H8Nc5wxDdly0CvkI
+    JMtjUYT50zWt2LdrJKX4XkYAuRvfehutOsLQ4Rf0yD/rxDLifPqfFu16c76BQmnNcF12
+    mK3fsr+uBzz9i/8LDgRjWXva4Z2+lk5mdKBcMRSGq3bXoplLwCE896CIeSA0vX2RWhAX
+    izpEGNnvcSXFMMTgaEZ3GbZWuriomB6kZEZqbVE/0RKLydwb5Yicfe9o98OVwSpsHpiM
+    wLkpW8IK774O4FMq1vyWjYy6wG468R7V/yqGwhdiYmHHkeD20YryGr5at498tvsM6u9O
+    racg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795963861;
+    s=strato-dkim-0002; d=strato.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
+    b=DWcZgqluDvytVV8WHTneUbKI8C7xIrGUOWyUX6NIx7TXC/AjIYWxwL8GMV9+0ON7LH
+    Sik4zd0ox8fy/MjfDf0opdyOx+rS/7Wgy3fsFJSE9omxAXXoJx0hNLWk6GY9fS79da9K
+    UsUjcp2oI/pKzKvcomQiEThbCyXpaF5i6Kfvgn55eVlWbhYJR7gb74hFFHIumVpBMeMc
+    CI1CJtOeAfz5xjix1G2/cVONms+MPUrGdEtz+Szc6D69U3aW6SLFm1xU3aXedKaN8ip7
+    EcER1GnpStjKXeoyTqq/+sXohvuxm0Wm+vXr/mhynvidGRl92eGDpugmQC+NhyJRlNUD
+    s22A==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795963861;
+    s=strato-dkim-0002; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
+    b=D1j7ZYdAQDtIeiqwfsCt39scW8TpZFs2Tn6g3uBkqVb0I/JNJqc9dpVYrlbAGTq/Dw
+    tlq0ZaJbhl2sFyqsDLSiKfHkTxNpw+EQ2PRCgXQHtXd4HnRJfqzrC10Z6LlU3n2rRVmw
+    JravGBwAteUZeCZ3aJ5T6MhQeknaqdtYUCwwI+M553PTNY4VxPAggwhV+L2i3qc/cSHL
+    VBRi2VjkpyL0y59bgsEMuktvzr5x4jqBetrsSh/4UHQoeuFIK8CebLIbOZ5j5M6hi+MZ
+    fk4ToHzDncd4jUH1ltnMTmH8JsR2EAn70sjJYc1GAli5gRPsLjNKU5KmcT/gN8ZfMyDY
+    QVrw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795963861;
+    s=strato-dkim-0003; d=goldelico.com;
+    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
+    From:Subject:Sender;
+    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
+    b=GKVVJ8APjn6hgPOeM5cAjestnj/5XGPlFhIKd5JMfQq+NPSSyDeDz7KOsnL4KuDVoE
+    tYHB5q0VjWVqajODs6Cg==
+X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrV2JoLz8iN6vgqZfTPG5usmXr0SXvybw932dqN"
+Received: from smtpclient.apple
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Qb56a22ATEp0OkC
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
+	(Client did not present a certificate);
+    Sun, 29 Nov 2026 15:51:00 +0100 (CET)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,179 +93,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v12.1 0/3] migrate ocfs2 DIO from buffer_head to iomap
-To: Heming Zhao <heming.zhao@suse.com>
-Cc: mark@fasheh.com, jlbec@evilplan.org, hch@lst.de,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261127033313.9169-1-heming.zhao@suse.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261127033313.9169-1-heming.zhao@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
+Subject: Re: [PATCH] dmaengine: jz4780: handle clock enable failures
+From: "H. Nikolaus Schaller" <hns@goldelico.com>
+In-Reply-To: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
+Date: Sun, 29 Nov 2026 15:50:30 +0100
+Cc: Paul Cercueil <paul@crapouillou.net>,
+ Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>,
+ linux-mips@vger.kernel.org,
+ dmaengine@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <F3AF96DB-1CA8-4998-8308-98F681DA237E@goldelico.com>
+References: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
+To: Jiawen Liu <1298662399@qq.com>
+X-Mailer: Apple Mail (2.3826.700.81.1.11)
 
 Hi,
 
-I have a new local version based on this series, which splits write
-conversion into several patches, as well as some more fixes.
+> Am 29.11.2026 um 13:53 schrieb Jiawen Liu <1298662399@qq.com>:
+>=20
+> jz4780_dma_probe() ignores the result of clk_prepare_enable() and
+> continues to configure controller registers, request resources, and
+> register the DMA controller. A parent-clock failure can therefore =
+publish
+> a controller without a successful clock activation. Later probe =
+cleanup
+> can also attempt to disable a clock that was never enabled.
+>=20
+> Propagate the activation error before touching the controller.
+>=20
+> Fixes: d894fc6046fe ("dmaengine: jz4780: add driver for the Ingenic =
+JZ4780 DMA controller")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
+> ---
+> drivers/dma/dma-jz4780.c | 4 +++-
+> 1 file changed, 3 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
+> index e610aba094188..c1438bf3336b0 100644
+> --- a/drivers/dma/dma-jz4780.c
+> +++ b/drivers/dma/dma-jz4780.c
+> @@ -902,7 +902,9 @@ static int jz4780_dma_probe(struct platform_device =
+*pdev)
+> return ret;
+> }
+>=20
+> - clk_prepare_enable(jzdma->clk);
+> + ret =3D clk_prepare_enable(jzdma->clk);
+> + if (ret)
+> + return dev_err_probe(dev, ret, "failed to enable clock\n");
+>=20
+> /* Property is optional, if it doesn't exist the value will remain 0. =
+*/
+> of_property_read_u32_index(dev->of_node, "ingenic,reserved-channels",
+> --=20
+> 2.34.1
+>=20
+>=20
 
-Will send out once the tests are done.
+there seems to be a patch for a related problem from 2025:
 
-Thanks,
-Joseph
+https://linuxtesting.org/pipermail/lvc-project/2025-January/003978.html
 
+It was acked by Paul but I could not find it upstream.
 
-On 11/27/26 11:33 AM, Heming Zhao wrote:
-> This patch set migrates ocfs2 Direct I/O (DIO) from buffer_head mode
-> to iomap mode. It is based on commit aebb72744764 (v7.4-rc3), and
-> also incorporates Joseph's code and ideas.
-> 
-> v12.1 changelog:
-> patch 1/3: no change
-> 
-> patch 2/3:
->  - patch [2/3]: add "Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>".
->    Joseph already gave his reviewed-by on v10.
-> 
-> patch 3/3:
-> 
-> sashiko: [High] ocfs2: missing fsync tid and i_blocks update in ocfs2_dio_end_io_write()
-> fix: updating oi->i_sync_tid, oi->i_datasync_tid in ocfs2_write_end_nolock()
->      and ocfs2_dio_end_io_write()
-> 
-> sashiko: [High] ocfs2: ocfs2_dio_cleanup_range() fails on zeroed folios past i_size
-> fix: rewrite the clean dirty pages api ocfs2_dio_cleanup_range(). Add a new
->      function ocfs2_write_range_buffers() which directly syncs dirty buffer
->      head. the previous code in v12 used filemap_write_and_wait_range() which
->      only clears folio dirty flag but leaves BH_Dirty set on the buffer_heads.
->  
-> sashiko: [High] ocfs2: missing IOMAP_F_DIRTY in ocfs2_iomap_begin() for
->          uncommitted metadata
-> fix: set IOMAP_F_DIRTY when oi->i_datasync_tid changes in ocfs2_iomap_begin.
->      without this change, the uncommitted metadata changes will be skipped 
->      in the iomap path.
-> 
-> sashiko: [Medium] ocfs2: overestimated metadata reservation in 
->         ocfs2_write_begin_nolock() for DIO
-> fix: refactory ocfs2_lock_allocators(), change parameter extents_to_split to
->      max_recs_needed. this change fits for the new iomap direct write path
-> 
-> sashiko: [Medium] ocfs2: per-cluster multi-MB allocation thrashing on ENOSPC in
->          ocfs2_dio_wr_map_blocks()
-> fix: remove retry logic in ocfs2_dio_wr_map_blocks() when ocfs2_write_begin_nolock()
->      returns -ENOSPC. This retry logic is ineffective when the disk space is
->      exhausted, as it only works if another process releases space while -ENOSPC
->      occurs.
-> 
-> sashiko: [Medium] ocfs2: stale inode state after lock drop in ocfs2_dio_upgrade_rw_lock()
-> fix: remove ocfs2_dio_upgrade_rw_lock() and its calling logic. After this removal,
->      the rw_lock behavior is the same as before this patch set.
-> 
-> 
-> 
-> --------------
-> # test report
-> 
-> This patch set has been tested on 7.4-rc3 kernel
-> 
-> ## ltp
-> 
-> runltp -f dio -d /mnt/ocfs2/
-> 
-> results: passed
-> 
-> 
-> ## xfstests
-> 
-> ./check -g quick -T -b -s ocfs2 -e generic/081 \
-> -e generic/266 -e generic/272 -e generic/281 \
-> -e generic/338 -e generic/347 -e generic/361 \
-> -e generic/628 -e generic/629 -e generic/648 -e generic/650 
-> 
-> OCFS2_MKFS_LOCAL_OPT="-b 2K -C 8K --fs-features=local --fs-feature-level=max-features"
-> Failures: generic/003 generic/056 generic/075 generic/091 generic/094
-> generic/112 generic/177 generic/211 generic/225 generic/263 generic/321
-> generic/322 generic/329 generic/331 generic/370 generic/376 generic/424
-> generic/448 generic/467 generic/477 generic/481 generic/498 generic/510
-> generic/512 generic/513 generic/534 generic/537 generic/552 generic/557
-> generic/563 generic/564 generic/578 generic/588 generic/607 generic/620
-> generic/630 generic/755 generic/759 generic/760 generic/771 generic/777
-> generic/779 generic/784 ocfs2/001
-> Failed 44 of 632 tests
-> 
-> ## fio
-> 
-> no test
-> 
-> -------------
-> patchset history
-> 
-> v1 patch set:
-> https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
-> v2 patch set:
-> https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
-> v3 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
-> v3 sashiko review:
-> https://sashiko.dev/#/patchset/20261018143319.22329-1-heming.zhao%40suse.com
-> v4 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
-> v4 sashiko review:
-> https://sashiko.dev/#/patchset/20261103135605.22943-1-heming.zhao%40suse.com
-> v5 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
-> v5 sashiko review:
-> https://sashiko.dev/#/patchset/20261105071930.16399-1-heming.zhao%40suse.com
-> v6 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
-> v6 sashiko review:
-> https://sashiko.dev/#/patchset/20261115154013.9379-1-heming.zhao%40suse.com
-> v7 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
-> v7 sashiko review:
-> - https://sashiko.dev/#/patchset/20261117150053.18417-1-heming.zhao%40suse.com
-> - https://sashiko.dev/#/patchset/20261118002050.9019-1-heming.zhao%40suse.com
-> v8 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
-> v8 sashiko review:
-> https://sashiko.dev/#/patchset/20261119064029.11910-1-heming.zhao%40suse.com
-> v9 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
-> v9 sashiko review:
-> https://sashiko.dev/#/patchset/20261120060014.12087-1-heming.zhao%40suse.com
-> v10 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
-> v10 sashiko review:
-> https://sashiko.dev/#/patchset/20261124045501.10281-1-heming.zhao%40suse.com
-> v11 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
-> v11 sashiko review:
-> https://sashiko.dev/#/patchset/20261124152623.7838-1-heming.zhao%40suse.com
-> v12 patch set:
-> https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
-> v12 sashiko review:
-> https://sashiko.dev/#/patchset/20261125154626.22335-1-heming.zhao%40suse.com 
-> 
-> -------------------
-> Heming Zhao (3):
->   ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
->   ocfs2: switch DIO read path from buffer_head to iomap
->   ocfs2: switch dio write path from buffer_head to iomap
-> 
->  fs/ocfs2/Kconfig        |    2 +-
->  fs/ocfs2/aops.c         | 1950 +++++++++++++++++++++++++++++++--------
->  fs/ocfs2/aops.h         |   43 +-
->  fs/ocfs2/extent_map.c   |   34 +-
->  fs/ocfs2/extent_map.h   |    3 +
->  fs/ocfs2/file.c         |  294 +++++-
->  fs/ocfs2/inode.h        |    9 +
->  fs/ocfs2/mmap.c         |    2 +-
->  fs/ocfs2/ocfs2.h        |   25 +-
->  fs/ocfs2/refcounttree.c |    2 +
->  fs/ocfs2/suballoc.c     |   50 +-
->  fs/ocfs2/suballoc.h     |    5 +
->  fs/ocfs2/super.c        |    3 +
->  13 files changed, 1976 insertions(+), 446 deletions(-)
-> 
-
+BR,
+Nikolaus=
