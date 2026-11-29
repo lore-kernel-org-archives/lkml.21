@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975207;
-	b=IvPha4ozBPOIlivCtDRxqiz5E746/tWqyKztNw5r+VKL5/S/46nd2yxdj+3z8kkEJVyf
-	 uDny21F9lqP/fJKChG7PEZTG48v3bIkwOVRu+emlwWJbIoZjW+XM0qWln4RHCdlmYgAa1
-	 uBuBTbV3nf+lrg3qvvtIIrN3/uaT5OcohiSYxjmmJmHiTHX+K/7ab2qg+b8rfvlf7kvh/
-	 TKeNZecNF0Wc1xLHS/ojnhIU98rMBJaTVDKZ/ZZ+oA3cV1hdfKSyVwqI/PxLoi6Acl+y9
-	 7LoGqAgxIXCtZZ2vzEu5pFyRjkhG+9E45Xqs1pvI21m2BU0x04Fok/MfazTwABxfBVg==
+	t=1795975209;
+	b=fkd5NZzzvbZPY4zvHTqK/vWp6QaNf3ETsAJkCtV37QPwXt/lSMsDuRrKF0DQfvE4SxjI
+	 w3LBFr629vKYrMz+kQnpH1q16QJ3Ey14iTr2/KjYOXUsotATG7j5O4hUx3cS3PGdOWL4T
+	 Hd59l7jZvhUwmk07uET+8g5LaVCNdQARs5vyalO8GXxWPxuSArUGK8iSXXbJMgmcjQNDY
+	 Tp090tQpB+vBx+ayU2H8FzQzBEoaSIlHF9Vhm9VeRGvY8+8Ek2unqrQoRcjlotaa3aJG3
+	 VA9uhkJK5fMrsLPXPk1jTb9nI7SBf/qOUO8VWdaGp9TXBV1XcCzTQ9mi0Wk5nb+xJrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ouTcai3VqrqMAOLYXdVCOOW+xvy/gonu+WUAtTv3lbw=;
-	b=OGWkWU4KTHF6JDdxpUZDuL1E8cGY1+3Zxin40hnJZxO4LIEGz+/HJ1YAzhfToOsY4hST
-	 UmKiVWjmt1mMzYdYvN8Mrx8eBp38O9t4PuHP3VfDQ2mtjV4bT+Vk6nUN2d7venS/wu9Ye
-	 tBsNpieGU/DUvAFCEs2BzRxclgIsrZ+eybgaa+xHCBIgj2xVpVhfQvvmuE+26YjdCNzOO
-	 2D/xWoVs0wv0JpH14Wg8S3///nXsOShxqqTuj2PJp/h/aSLGepYcc0NoCNI6JmpOW9dUz
-	 JerUQGbKGWNaxKJ6GoGljdNHhZtbRDAnNMx3G+laE0np3KexUliN9LjSrrT3h1MGiqw==
+	bh=7PHM64Lpl6dIuTc9JHJ3riPuvzfd+EKv/ZPV2CFFRjE=;
+	b=oiCcJDz+LFTdtFc0ilwbQ1kUZcmbAGhrZaylmt9oDdRUchpKIT7pFlK2Xyvhc6KAWz+0
+	 3M7bLtGzgjSxB2FK0pFKdCeYFCXEDrBJSAqHBbn74OChcxVqyCzTUionF7hxtTzjSWD4v
+	 5LDG7XHuPflouRoCF6JHipPjjEd6RWo/ShP3jDU2Pn9br/SKzr9OUgGM9wtvkiPmCDzs+
+	 iSOyRtPFB3BqDR3NYLpo9CSHRfmkp5SQGy0hGrFWGd3JyyVWCQrxZIGCn4pK9V3mYgFci
+	 1QEoWF6TdrxtGbQ617n/o9kfIqksWDAfTZRo7EtT2+ptqhn6uAnGwY9QvS1kMdK/EWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogR8PptO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y07DVo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69709606A697;
-	Sun, 29 Nov 2026 18:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4CB606A684;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogR8PptO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058761F00897;
-	Sun, 29 Nov 2026 18:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y07DVo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87AD51F0092B;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975207;
-	bh=ouTcai3VqrqMAOLYXdVCOOW+xvy/gonu+WUAtTv3lbw=;
+	s=k20260515; t=1795975208;
+	bh=7PHM64Lpl6dIuTc9JHJ3riPuvzfd+EKv/ZPV2CFFRjE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ogR8PptOG3iEGr07OVcwxcEV7Gozw30LsZBE9S8bIx+wjD8np8YT3NlSOLMkvCzup
-	 OgTN1q0i0klRBlZaUPHuwkTUMaOtLkEHSKSiHobWZ1WJXBjUA7IKEgOMq1R4KJUmWp
-	 FPCIb2QDaSLVeFS1o/9xq0/sO37aP8sZzK8V82CkcQ1jHaBCgoMnqe9Pum3Ph9saqN
-	 0Z0XASMgq+Xduh7twgghEKEWaLcFeo0HAvUdXN5b2Dr479JpdSiJwUwsjfoM7xC9Cb
-	 yNSo2svT0T9zOT5/Oz53p2ZQSPKF8gXTCUFWaIcwdb+KESRx9pxsgX+d5GXBJaMnLs
-	 B3dw3Qw9fj0mQ==
+	b=L0Y07DVoxHFtQVd7vlgWS57Ju8nYxUL4EbLXayQvrKLG7lqkQiDXzy0qX3iUMCUU0
+	 L/+D/zJLAXgYfDnikpGrqLJmFNDbp0Jw2Hy20gMDELlHBtAskRX/+afTT6R+zucm96
+	 GjTnXXiRhzeURWBFiG1vqt6Eg6yLbQVMXqq/45aAMOOqErB2cqZWC/LU3v+k3h89a1
+	 YoiF7O/G4soLM/zRCEpJTrBNr6Z1k1BPzwNeoUdSqeqmJeybZvBrbeKYTJO8TGCUT4
+	 3A3Jpt00Z6mSB4HfC+Z6dPm63i+cyvoTIk42NI0D/S7xjAqOD2L+vGJIi3cgiIXIXl
+	 Q//C6ejtYBnMw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8C4392E9E2;
-	Sun, 29 Nov 2026 18:00:06 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 716FB392E9E2;
+	Sun, 29 Nov 2026 18:00:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/1] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in
- __ip6_append_data()
+Subject: Re: [PATCH net v2] net: marvell: prestera: Fix skb leak on error in
+ prestera_rxtx_xmit()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179597520549.2381430.12593892152242382023.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 18:00:05 +0000
-References: <179534083350.2499182.16169984227830330896@gmail.com>
-In-Reply-To: <179534083350.2499182.16169984227830330896@gmail.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-Cc: dsahern@kernel.org, idosch@nvidia.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dhowells@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+ <179597520699.2381430.12406197956467251967.git-patchwork-notify@kernel.org>
+Date: Sun, 29 Nov 2026 18:00:06 +0000
+References: <20261122045305.17511-1-irogers@google.com>
+In-Reply-To: <20261122045305.17511-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: enachman@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ elkin@google.com
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 22 Nov 2026 19:24:06 +0900 you wrote:
-> sendfile() of a UDPv6 datagram that needs fragmentation over an xfrm
-> tunnel hits a WARN_ON_ONCE() in __ip6_append_data() and fails with EIO.
-> The patch removes the MSG_SPLICE_PAGES branch that causes it, as
-> proposed in the report; Ido asked for it to be sent as a patch.
+On Sat, 21 Nov 2026 20:53:05 -0800 you wrote:
+> prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
+> driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
+> When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
+> returns NET_XMIT_DROP (0x01) without freeing skb.
 > 
-> Report: https://lore.kernel.org/netdev/179497871649.630760.14878797494884573363@gmail.com/
+> Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
+> dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
+> driver has already consumed or freed the skb, leaking the packet buffer.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,1/1] ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __ip6_append_data()
-    https://git.kernel.org/netdev/net/c/fad0d57b12f6
+  - [net,v2] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
+    https://git.kernel.org/netdev/net/c/ab65bae7b4d7
 
 You are awesome, thank you!
 -- 
