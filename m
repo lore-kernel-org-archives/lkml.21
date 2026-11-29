@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795932452;
-	b=p8LH/Yo6tc2kbwtomcIsd5IV7nSGSYdMkp8ciMSzmu40XVtnB0jkr+OQLkQWU6yW/Z4v
-	 fsvOtmcr3+OPdVNQMIG3oBM8equ1Zh0+Da2lxSAjHRTKaI1TFqLLOrcrcWJTO0UlMkJoH
-	 SZfL7MwY2GwGeirlicuwVc+aHHR0Dl2HYeilp7WMk2P+O6N5ak3VoNuDD40EOudJEEeXm
-	 GR9Q2KF8AWPmPTMZzjObmRX4Mcx4TokVgwpgRsK1RJQ2Q+GmmDeTlxUhFmschzwLyH/+Z
-	 IkZv9ZNBiHvErzqQ9+XBzJ4g7dgfr40gc7ZTm/X6ov+Ze7HqUyoicHbWZsLkiGybPnA==
+	t=1795932923;
+	b=iIlAjmusid4KeZDRNTqr0xYr9Iw6OE0hqwEPNoFD80fZurhcWukSAjfDpyh5tedjOpkg
+	 4D3WUFpDrt4yuTFiCtcWFyLZ8k3AkJmYwIWO0LifmSjipMxaBSNXOXsj/gfmiJ5gxzgs1
+	 OlhoENdIpsZfb1Cnp0ebhhMyxf7cyRbvuHay6yX1uq9Qm3ZCXoXEvfRGc8jfq2vFRYLTh
+	 /OLpmkymu6ktF7jJ7FnR4h75sn+hvi7/Bm7gkVQS0w5hivr9BN2LZnyZBjskC0keWrKuo
+	 oPn1xuhQH8FcX4EZqB04eu2eknraeYkYthe5A2Yop0aTtiOSYqPXbHRBlLu+KS1EDVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795932452;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=NYjN4HjYaXo8A9zWrc2zThjEcWuaKbIYxjB+d3OqHhA=;
-	b=uNXMJvNNU93/+V6ZcvzXXq1L8NL4NVFdNFU00+jn4Z0546L1x/X4lo8zWZVa+JMUzIOm
-	 xO+doQVZ1UW93zPOmtALBIo0u3VqV+dZVtvS9G0JVjh9osakluBU3w7A9E+5Y/0+V4zWK
-	 xVdCSQs5Rt/VnemJ8Ogaxy3NhLEu+A8UHKbJ0WHhDZ+3u2HG3P972yLIwKDZ+PBK9kLjE
-	 tYSjIHUS5pAOyfhX+NZfH5xBTtDLUloFbwiRYgNViDMl1Gjc1sVK4ZlytO+Z+isS5N3xM
-	 JPVLJVNBgfs2rieq3mqsEWlwrYw4veB6If25wyUFlsWVxNhOBRcKYtoXnc/GYuWnnSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
+	b=eEarhM3IUX1jieuBtITjuJuJyZChFogOJm+Ee9gXvQR0gA6uP08poGblix8XEfKi0F56
+	 //Q57E07qzMKE9n17RuR0Wgupby1vph2vk818D4/Ix8TCdq98V/0HQkY3lywjfy0znCL8
+	 3cBAbRbzjyhi7eL9550TQBP2XFwqKlbFUNN+Z7VSyZKPKoojhi9r1JEo2ahJIeZyUwZjr
+	 RB6vHnxlzPmltsh4dwquVSS7ZGgxVmj6gnYGytrx+q4NRMHb+v0leJfhsE0LJlR34aKbF
+	 nhrVB/NQamWo2kWWrQrFwSH4MPCYSN4yTrzq2sYAvrhbVQ02IRrnzvjZlcaL4ww30GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FG/VOK5Y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Jx/YRcta";
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E23606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:07:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24459606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24459606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG/VOK5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C555F1F000C1
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:07:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795932451;
-	bh=NYjN4HjYaXo8A9zWrc2zThjEcWuaKbIYxjB+d3OqHhA=;
-	h=From:Date:Subject:To:Cc;
-	b=FG/VOK5Y39oYNB6Up9wlMnscK6cn8pWxZCi/m6O5d6howMXRNp3BpCyYCd4TblngU
-	 OASrFcmmihyU0Q79dZcL47glfv77XBplh+S9um0Ebkh06xv91nBkDthBZPCZuOwb/h
-	 uDFEdZ5wwLrjxF99SwUBW8xsI2Lx+NVMZp1YCamyJo1W9XH3jFk+apfRX20qWj0kuJ
-	 ai2yEkfrvR2Yi6KDFvJRb13rftKlQnCJDJp5ieIAQ8q25u1jZNvPwBEqmrOaNcQsXO
-	 KqHXC8ggK2QVZPn7E0qiBZddj9R8AgucKdq/MGG21JhU3L0g6CcLCXHIkDVQi4T+W2
-	 gSzN1jeYyuxEA==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1663228566b.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:07:31 -0800 (PST)
-X-Gm-Message-State: APuU4Z94QcUBw+QIiKT8iWrrV1xj3ZynbPH5hXxfV6DoXeT3e7EH8zSQ
-	X4903FCRkZIz1aH85gsDwKH1leUs8BmRnz8higNsqMaHsLBNQBiliJ/Vo+pdI8y8mc29xsp4Ulc
-	aPcxYuXrJD5ki8RSfZ51Oda328SJ36+Y=
-X-Received: by 2002:a17:907:1396:b0:c48:a838:c16d with SMTP id
- a640c23a62f3a-c513ab4925bmr1622567866b.30.1795932450461; Sat, 28 Nov 2026
- 22:07:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jx/YRcta
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so4129985a12.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:15:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795932921; x=1796537721; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
+        b=Jx/YRctarI3xUvi0Z/epZcw8gshRgGQfCoVeVpf9B0dL8Rj9IybgJDPFvPYi/TyACu
+         A0szf9VRKiuT5ywXPF8Izegjw73zlVG1JcMSRCGmvsxGANc37ILrexv/c05sx934Lg3c
+         ykHeoWFtSB2+ehlkLRa6PYWyAEsFuT/hMusz/j8ubiFmW15a1GqZBWbRZu1hG8YoPDBQ
+         jM8WYrtzWrx99dQYpLg980IPQFGuIKGAWgWizp8VZNDOeKWr+OfnBse5txfl31VZNLYK
+         anHmiY61miezswskug93K/D5e5rRmFUc8h9PzHi2pQAu5NuDNY6dFpxbLX4kWvikMVop
+         R5lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795932921; x=1796537721;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
+        b=BJq3s9hAAW8KOxXN1FO4/EnGFlxpo3VVsgd3bvUxyrVei99LJg5tgiX8F1eSN87HMD
+         K12/O8UOpEZw/aWS+p74ErwXVfDqbWo/ImeGbvDR66XqRIJpz9ll7C3wJ90M7IqtIc+s
+         gxefxKvOhv2UZLFOke6oPibyfP1SSqWZ8kIViux0D31+dve7YOiJ63AR+oofIxewpxcM
+         HF9YqrwkA5Lz3OWGaTnhyz0c+ti7ONlDUIJkbBv1GMbQuBpkMAzngS22bHFacLB36FgI
+         mPOwJoDrXMBqNAh2dXvjFGeOwACPGR7tuCyDJzQRF5m0Lr3o5oZgDerJ+SINxGiLxnIj
+         EjUQ==
+X-Forwarded-Encrypted: i=1; AL+hErHq+C41F1WEDrVfUN0uEZIQAONyMFDdYCBA3CqIqrXs/YgXjnh3+cCq8Iz0SwSUMip7JZ85wCg0MIOnQxU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SUV0bgvJNgSidZBe575YsNpOT1rORHf4QujrXK1Y9yqD501CU
+	IfPHEzn6rGCrJfFA3q+Vp8u2opKKzrcnP85lwj7dH3PEBLGKluon3Vzg
+X-Gm-Gg: AZFdTZduPihj6LQdvvX+/xM3BklqnMFNdWvc/kjOtUhVI9iBG6Z/ffDUran6ikT8Skk
+	6lp901nLvxF+82PmGC5eTyk/pKjEVYlML5RdboBmKozllELqpJ1Y2hvScLal/hAanUsPIkVcWrE
+	2iD/HocptHYAiYndSwS06tiRMPc56EQ4/nPVvJKhgEBLj9efwGhHfhLy1tZhKh0lRIRp2Liqy3G
+	tlzZJwHy3n6hYAhjV5SQn+F3nMmhkLj6FRmaYPe8/PhF4CsJ9Ksn5dTTLkNprfRHZp0AoCIsFOu
+	e3Q2AyX8fi3wsi74tMiwUplP/ZL0PwNNjqekt2n1DwWEWAXhjNatkw41zQzVsbAR+ZDHeBzGvnl
+	c5MyZ4VCeCneYCoYqUGICwlBUxQqIkP/No+L7ZwGAVn4ukC+vodl+A1+/ENkZNJYuucU2XryTFZ
+	JNNlkc4+7QlRQMQ5YQ1wk2P0UC5bejL+l0HXXGM2UKwx0QDjkvGwOKTrB8wijj+LFvU8tOckon2
+	Cnb+ORlsW2MrPxVOnBvUpiqE37Py50ED7Y5ayKIMvg0n2y1pTRjmuKjIYOJdAFCMU3sZeXkMuif
+	qCPuKAkC7Tu126kfpt8tAFRLW70zsLaJNwWer+6fg0A6kXFRnSyRybDTQiGn8hltd2/qWJoDmnj
+	cioeSDiQA72FtJTg1twv8sQ==
+X-Received: by 2002:a05:6402:210d:b0:6ac:c1fc:8a98 with SMTP id 4fb4d7f45d1cf-6ba37ec77e3mr23335254a12.42.1795932921234;
+        Sat, 28 Nov 2026 22:15:21 -0800 (PST)
+Received: from nixos-macbook (20-144-89-188.ftth.glasoperator.nl. [188.89.144.20])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fa8basm13323361a12.20.2026.11.28.22.15.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 22:15:20 -0800 (PST)
+Date: Sun, 29 Nov 2026 07:15:16 +0100
+From: Jacob Procee <sn125164@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
+ Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa
+ <neal@gompa.dev>, Martin =?UTF-8?B?UG92acWhZXI=?= <povik+lin@cutebit.org>,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, Frank Li
+ <Frank.Li@nxp.com>
+Subject: Re: [PATCH v2] dmaengine: apple-admac: Fix position one period
+ ahead at period boundary
+Message-ID: <20261129071516.0a3c7bc2@nixos-macbook>
+In-Reply-To: <20261030073909.21966-1-sn125164@gmail.com>
+References: <20261030073909.21966-1-sn125164@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,84 +104,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 29 Nov 2026 15:07:18 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oL6vxPkroD9HKORobflJYxeC-OwJPo8PUhQKEBM78kREmw9JubxUJeEEo
-Message-ID: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
-Subject: [GIT PULL] ntfs fixes for 7.4-rc5
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	"open list:NTFS FILESYSTEM" <ntfs@lists.linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
+Hi Vinod,
 
-This is ntfs fixes pull request for v7.4-rc5. I add the description of
-this pull request below. Please pull the following ntfs fixes.
+On Fri, 30 Oct 2026 08:39:09 +0100
+Jacob Procee <sn125164@gmail.com> wrote:
+> Speaker playback on a MacBook Pro 14" (M1 Pro, J314s) underruns at
+> irregular intervals, audible as a tick: 8 times in 3.7 hours of
+> playback. Where an underrun was caught (4 of 8), the ALSA hw_ptr had
+> jumped by one buffer size while about 70 ms of audio was still queued,
+> and a kernel trace showed the DMA position stepping back by exactly
+> one period at each of the 6 underruns it covered.
 
-Thanks!
+v2 carries Frank's Reviewed-by and Martin's Acked-by from v1. Can this
+patch go through fixes in 7.4 and is anything else needed from me?
 
-The following changes since commit 23c62304dde29abe92013d85910d03a77dada35d:
-
-  Merge tag 'for-linus-7.4a-rc3-tag' of
-git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip (2026-11-14
-10:59:13 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
-tags/ntfs-for-7.4-rc5
-
-for you to fetch changes up to ea04295b4f1f4c40b955e85f432ddde72f659ee3:
-
-  ntfs: convert a named $DATA stream safely when making room in a
-record (2026-11-21 21:05:20 +0900)
-
-----------------------------------------------------------------
-- Convert the correct named $DATA stream when making room in a full
-  MFT record. Check for an exact name match, skip cached sibling
-  streams, and avoid waiting on folio locks under the MFT record
-  lock to prevent resize deadlocks.
-
-- Wait uninterruptibly for metadata reads to prevent fatal signals
-  from leaving metadata updates incomplete or causing spurious
-  mount failures and read-only remounts.
-
-- Flush sibling attribute mappings during stream fsync to make data
-  moved out of an MFT record during resize durable. Skip self-parent
-  FILE_NAME entries to avoid recursively locking the root directory's
-  MFT record.
-
-- Limit mount-time $MFTMirr comparisons to system records 0 through
-  15. This avoids false corruption reports and read-only mounts when
-  Windows 10 leaves later mirror records stale on volumes with large
-  clusters.
-
-----------------------------------------------------------------
-Baolin Liu (1):
-      ntfs: limit MFT mirror comparisons to system records
-
-Namjae Jeon (1):
-      ntfs: flush sibling attribute mappings during stream fsync
-
-Wahid Khan (1):
-      ntfs: convert a named $DATA stream safely when making room in a record
-
-Yue Yang (1):
-      ntfs: don't let a fatal signal interrupt metadata reads
-
- fs/ntfs/aops.c     |  60 +++++++++++++++++++++++++++++
- fs/ntfs/attrib.c   | 111 ++++++++++++++++++++++++++++++++++++++++++++++++-----
- fs/ntfs/bdev-io.c  |   2 +-
- fs/ntfs/bitmap.c   |   7 ++--
- fs/ntfs/dir.c      |   4 +-
- fs/ntfs/file.c     |  11 ++----
- fs/ntfs/inode.c    |  40 +++++++++++++++++--
- fs/ntfs/inode.h    |   2 +
- fs/ntfs/lcnalloc.c |   2 +-
- fs/ntfs/logfile.c  |   4 +-
- fs/ntfs/mft.c      |  20 +++++-----
- fs/ntfs/ntfs.h     |   4 ++
- fs/ntfs/super.c    |  23 +++++++----
- 13 files changed, 242 insertions(+), 48 deletions(-)
+Cheers,
+Jacob
