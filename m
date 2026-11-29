@@ -1,93 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972584;
-	b=OxBOwqXl8tBh7PKbN7WlTlNa39g4vH6zNzw5eNaWaiDhxfLf9D0Kv4glsJjo9XTpzL/w
-	 CDz7MrnjmOoPlGqFTVd8lO5SZJcssBPaIIo8Extiw3plH31b37OjvxQdiuF+cuLTsU1kN
-	 kqHqlyrEAKs+XxsOc7WWrrG133objOfavAdc88J98ZRI1PA4pFKYdRZanK7ce111lBr1m
-	 j668kZev0TLfx6HvV04I/aoWaZfRJnWNB0AFfd0h0ahQiZ+ph8vyS5D3oUi4fJMaXWuj9
-	 YoB/fPB2eSrpuBh20ydi0lCJulpg5SbzTf2b6iJSlmDA56EUe4RIA0tVRlRrrxsdUQw==
+	t=1795972589;
+	b=SrIHay2LElNn3yJ8NHZepplf2SBn35FDmtDIExzwQJB7ATkhGIFJ76+e0PjqUMa9oaT0
+	 B+OomoAjKmObNGrO/DSYPiVkmIIdKBx04dQUn/cEXriSyGeQmVumTMhpSftAvfzG3JbJx
+	 eBXCp9/kxXqld/pq5Nm26G5ZKMk1VvzPz62YZxtkKvq2VS5NcdRP2BiLum3md8uk4HXoa
+	 ThP1zgKLN1VMjxp1A0oaOXXKHT8Jjog3yXlA8awm4jzxDWHGgPsPGaBIQLDgz/LSKsOys
+	 zfMT58JF8nJOLRmrNS4x9BIqRZvJO97tsq4JV3FOsZivXcB7Xv5W0T3nxboH0ea0ITQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cblGXJCVCpbkBfV3ZEd6KceoP2aJzZZEX+rIdDk10+E=;
-	b=3s4HsW6rtOFClRs20C/GcYcOBQI4UqEIXSkMc9ZQCxGijjnbkVlqDVctsU273E/n5FsN
-	 KwyLyX6acOZTar4VGqLLb7zs/PU7vYVm3LbkGFb0BM1FM6HZK8JGvV+VjD/gyzxma6lHx
-	 o400VXV+xRUhDU1tptWuwCbEtoETbO5X59pTJ57euVpZtYCI+cespSU1EGBcAtU2EdWY1
-	 80rP5e6VBQZ/Klrxg6PxJ+2yGUW6jtV8gWHldU82yq2ewB0G72Gs6Y7KHQGoWRQX1l1bV
-	 jjffmgcpQTsMy0tm8GSFnb5HwJWHFIOX36IqhLYsx3kRNoued+jjKcMorzXtpO/DWoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972589;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=afawuhb5iC6E3aec1Xe6RASZ1RJcYkWgtKKGdXe1p+8=;
+	b=zJDv/u0D5quKuRncyuN+aapRTsTfcV8CkVd6UefiTrvVt6IUC2+CLn4XWzI6Uvahtt82
+	 kAZLEsrq65hWnSf97q0c3N1pLkLh871AN0e+ke04PAI1SbPkPb+cUczF3YMO0eX8qpEFl
+	 PHjitAXE+4fZEPiHsa0b3ubYq0hivzT4chCp/0QK49/kLwnyi8Oxl4NIOlLuwDbmYnUR/
+	 1YFRoLcQGIrtHzAHT2U2dL1VSNEgdRW4LHuZHP5KL0B7P+7Pi1yGjkQAIIdj80++YmS3C
+	 u9paUnoXCp5WkCeyrgDgtmSKQAk7i9ga6VIQFToMaPA1GZ3LklMxjP21Ds6wnWNfL8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4ULb+oF;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=m1XuqUWe;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4F6606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:16:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4F6606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9FC606A325;
+	Sun, 29 Nov 2026 17:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D9FC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G4ULb+oF
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3863db981d4so13658564eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:16:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795972583; x=1796577383; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cblGXJCVCpbkBfV3ZEd6KceoP2aJzZZEX+rIdDk10+E=;
-        b=G4ULb+oFbNW5aCK719vVr/eTegmyP6YM/6n4CQ+mEVeA/2BZcd0BqESdECxA9CMAGQ
-         gp12Qb619CvEzotwk5dBHRsDEyqFOePgQHTUrJYtF250snua1SFSL/gk6mO6pQmoRGUY
-         SC3zsql36QeZASlQurmTYJqCEC3pv6tshMXb6Z7LQ15/eCXIoi98OUyLrO4rtmaQFYMg
-         rP/Ez2nCxug+OTIoiMuPFC5dd9ol11yJhtWREjtBJj7hQX+4WRHVTJKWzuo/6N9Wl8Oq
-         ka7pUkjGLsMycbcLrRO0DErxS7L9/SDiaRfUOw8HJ5lvU50ZpiE4OHdzXk8gpmXKjH4j
-         Ze9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795972583; x=1796577383;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cblGXJCVCpbkBfV3ZEd6KceoP2aJzZZEX+rIdDk10+E=;
-        b=FY6Mh0P9MUfGjPNWpcJdepZyyYD0JsTtwaL/PY6kJZwelRYPOaQuMnTs7DpzsZ6ctE
-         zlH9JpouVEv4tCprEpItE/tcxGUeiupHmlkQLl0eAer1dunN9gM7GOBV0c0lMl39OcB5
-         M/jK3nj5lHUpBIBn4G6PEqYrVTyFTuPvUsIbRNjqp9uty22bt01DjIxVRA6Spe6VUHWs
-         p/47xVmyQeP+YbSIxojzHE2/v3x/UC5oFFSGP18hIqMSWAi4Mpxw3e6D/NSfDkfJLr7C
-         5teBjjLL/+E9i1mYnO6Bqcv02/GCWSHfYMGAp8rG4xXzdYvnd0k/45JPTLs3yafBGh+D
-         2EXw==
-X-Forwarded-Encrypted: i=1; AL+hErEVHbgyvKL96wbwtCwHSoonQfa2VQCuYc/XWgfmPl2XevBk77usUCteBO6iE/cLmnU8KxpAlQ5/LsJRuT8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XxBPDFYvvlwE7VwdsVx1n3ZhUFPmRctsHqImG9bVNAxHePzOf
-	T9f4a6AcqBC2YDAL1KhnlytVSVSU6dbHf+1gwzCCRo1t6tn2Wal8J+mT6DBDqg==
-X-Gm-Gg: AZFdTZcWcKo+/DtICA0QICKC3xrIidR+N9Nurc9Lg35Xm688oFwaLA/yYmndIOwPj5K
-	lvy+2SZEuoUTz1CQfuuU5tcZs32BSKqWMcVqj8/6NWQGl5Id6muJEilfcCBjczaz77a2Xv2FKBB
-	de3SWa9oanWSdDiEIx1d/j4MSi7eeIS0pOR+306gzn3/UO5O1KlaA9ukf47kMrLXgPT0p4kxCH4
-	BQ1xTYuaZFEXfK0700J0p+kn8svvBEN7TE33Yxs68m5BO9IrsblDL7c2Y9KGkyoBaL3gG/t5tsh
-	jGfY/uiOo/+Z2V4tpXFYtI+M62Ul86QrJhVRLuf6KbcNmwZxX+HefUiaRvNEz/kLzqw+p/o09/9
-	Jav5smclJawFqhyCSiqwkdZHck/WCtz3R1S6jKm4JNrdrQC3Ips2U765cRdAF5NrJ08PBLCp0a+
-	x0VZfqNX6Y7zAbj4S3KZCrr9URfEm17o6MXBe65PBMLVQ1ZZSL8Lhj709D/Qyreg+H/xPABQZEx
-	Ew8Qzx2XJFG4DKxGVdA/X0pkNZZG6iqOD+N4d/k0P9zu2REGrc0jIyAZzYfnmGQt/AN9InG9ho5
-	iNhMOWCJkiVAtxeEts5Lfj/oytNVwtCFr35XmIAxNoNW3IL86ottk3U21MDa/rOl0Iaj
-X-Received: by 2002:a05:7300:430a:b0:379:7bb6:9c4b with SMTP id 5a478bee46e88-385717083eamr37465295eec.39.1795972583053;
-        Sun, 29 Nov 2026 09:16:23 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm16866080eec.12.2026.11.29.09.16.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:16:22 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: =?UTF-8?q?Am=C3=A9lie=20Delaunay?= <amelie.delaunay@foss.st.com>,
-	Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dmaengine: stm32-dma: drop the runtime PM reference when suspend is refused
-Date: Mon, 30 Nov 2026 00:16:16 +0700
-Message-Id: <20261129171616.487312-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=m1XuqUWe
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=afawuhb5iC6E3aec1Xe6RASZ1RJcYkWgtKKGdXe1p+8=; b=m1XuqUWeuNf2oVqk9AwNxdbNHn
+	pPdFlYKoglI31yhIh5EtX7SFTu9XrUwqwQBoUcClImyfplxmT47ZmErebv2W/zp0qNbdDGi6dWfdA
+	mOw6sMjvFwjpFjvMtEUKB1rRW71/Ba9cwWxt1MkS24lvENuDWWIVt2xttFVRatEAaNt13hWamS3HE
+	W9ZwwgFThQ22f+Iu8s+/E1WQ7AGEgCPwiZAQsSg68bV7Gu04+CwCWV55VBV1yQ0xdVrD9IC8biDEa
+	PSpcZ47Po73nx8HUhs7Vf3mYqXBhZQCT4wOHdC1DsiYFUW3c9UgT8QaIEeUkBjELIQ3sP8xUVl5kf
+	tuIEkoAQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, aiyengar1990@gmail.com
+Cc: Pranjal Shrivastava <praan@google.com>,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Shawn Lin <shawn.lin@rock-chips.com>, Simon Xue <xxm@rock-chips.com>,
+ Finley Xiao <finley.xiao@rock-chips.com>,
+ Arun Iyengar <aiyengar1990@gmail.com>
+Subject: Re: [PATCH v4 2/3] iommu/arm-smmu-v3: Enable an optional clock
+Date: Sun, 29 Nov 2026 18:16:24 +0100
+Message-ID: <pgU2399uR3Civ5ZQ_X0oqA@sntech.de>
+In-Reply-To: <20261126-smmu-v3-pcie-pd-v4-2-c340c2dbd1d2@gmail.com>
+References:
+ <20261126-smmu-v3-pcie-pd-v4-0-c340c2dbd1d2@gmail.com>
+ <20261126-smmu-v3-pcie-pd-v4-2-c340c2dbd1d2@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,32 +71,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-stm32_dma_pm_suspend() returns -EBUSY when a channel is still enabled,
-without dropping the runtime PM reference it took, so the controller
-stays runtime resumed.
+Am Donnerstag, 26. November 2026, 10:54:14 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Arun Iyengar via B4 Relay:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> On the RK3588 the PCIe SMMU's clock is gated as unused when no PCIe
+> controller holds it, and the CR0 write at shutdown then hangs. Enable
+> the clock from the firmware node, if any, while the driver is bound.
+>=20
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Call pm_runtime_put_sync() before returning -EBUSY.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-Fixes: 05f8740a0e6f ("dmaengine: stm32-dma: add suspend/resume power management support")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/dma/stm32/stm32-dma.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/dma/stm32/stm32-dma.c b/drivers/dma/stm32/stm32-dma.c
-index ba8121d37f51..5e1bf8cdedb3 100644
---- a/drivers/dma/stm32/stm32-dma.c
-+++ b/drivers/dma/stm32/stm32-dma.c
-@@ -1738,6 +1738,7 @@ static int stm32_dma_pm_suspend(struct device *dev)
- 		scr = stm32_dma_read(dmadev, STM32_DMA_SCR(id));
- 		if (scr & STM32_DMA_SCR_EN) {
- 			dev_warn(dev, "Suspend is prevented by Chan %i\n", id);
-+			pm_runtime_put_sync(dev);
- 			return -EBUSY;
- 		}
- 	}
--- 
-2.25.1
 
