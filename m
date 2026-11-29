@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795920836;
-	b=RI5HDSy1zo7hkgTdJuVVB3pbuiZrQlCW30iERqgAIMiUPQ7YrHIotHbbMcVTEVEK4HB+
-	 XW+BplljZhSN0/diZ99Ci67mA0ixnk48cm+Zi3UGQSbCCWdtu+XKgCsJ/pPpVXxbEVBfp
-	 VsKp6YPbujwFVykn+NjCZcd5LcnqxUbBvNy1sereyIjK55T45Ve0OJEcgJQe6BBJVEGYH
-	 Nkw26pcPMnaKGK3YLEVtUeTDLI7s8ENzEnfvScegDD8sO/9qCMIZ56OvdOA/khrZwKibx
-	 D81GAQnkAn51ZDj5E4mnrAHjmzyYYsDfSb3SJ2ZO287baimFsHD0uYjHAlDsK14vWPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920836;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=acgYMCLFlA5MnkMq3TsY9DFuIvD93qPE7V5qMZmTc6s=;
-	b=zEVfbgJr5RL/jly4AntPBibDIujjvipy/5/PEizj4rrB3lCq1F05zmdRua20AH5whKll
-	 UAm4NGFbL40g4EsIyieXcGoEQycXqgXwI7W9Zd7sIFTG0+I/RL/VfkjDGeNVT/C1nKM5t
-	 SfYwx+VXk2NGlfkd75IH0fDI0mK2H7OsXFwRJBUUr03kq67Hg8sId7h9rpHDTKRvBiYV9
-	 IsYTJtQS6rotN9QcHJQ8ZAOxIU3dHp/S7HR4hs8Bp6Su+Bsr16fcOThBwLJ7BNh+7mjp1
-	 PJChs4opJoiGXLN8+oWgWgEwBFXLCvoslNLt1UcRBrBvksGtNkaOVXWFpJ7hISS+aWA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfVI20fD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795920956;
+	b=OsmBZ0irs5DDAk9bkJg+/bjuFCoks0oT4W2cs1GDELpzaHbNZqG/ue3cP4VYcGvTxECh
+	 lwmZ0Ucy4lc5FykT+llvjW7qy25/FuIjWB0WlDycBJqv8LZNlpFRVeilmtfOwBuTLeaJC
+	 CXB84D2a8eqDVwuarR6pdAtOI5XCewiIY/f+9MEJAzCJB2nOODkGsHhL6cvvSTbF1Qttf
+	 ArFdNhcmEj6kvi8N0RjZfBtCT9G5ckdvnicHde/mKWIrdgCkdkkfR1RzHoYAiDY0yKzx2
+	 3ZC0hKiyXs6sx4StyHjiNPo6It8Igclz2UOQV/zZBhdLdyRuiK3cwbFZpptpjb+uBIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920956;
+	h=DMARC-Filter:DKIM-Signature:Mime-Version:Reply-To:To:Date:
+	 X-Lms-Return-Path:In-Reply-To:X-Original-From:References:User-Agent:
+	 Received:From:Subject:Message-Id:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oKQ7JqwsSzDPKiTmcmDhmfKM0Bh27htu2ZZ2lMEYy44=;
+	b=qkPpIB2R9eO+LnGfJ37DCB/CqDcVfnrUft80A/6Jqs4M4AsL3YeGFZuLOlHhH3X/IVWK
+	 ySgaQCU6Z0KutOvsUALKqwCwgJTunA4p52+b46zHNoqHxH0pC0+/adkHek/NAxR5A23KW
+	 JajeMW7zSSF31leqw3dPeS8gTFixhiqzuFV6fvkRMbOQT0WjL/QozBMXUdboH70EU+D04
+	 XHiZ4SM0UJsZrsnEVseH2zCY9+E1/+XN4g/meS3xJ5mtJ0jbkDbS0uvb3LNhC6vXTUyDG
+	 v+aoRrqWG2b3q51jqALoCk7XkxqIlFyoBU+15K8cN3XVRg5BzCFsUj7JUzV+9wh9eOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=NOqvGHu9;
+	arc=none smtp.remote-ip=209.127.231.45
+Received: from va-2-45.ptr.blmpb.com (va-2-45.ptr.blmpb.com [209.127.231.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69E4606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:53:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A69E4606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0E2606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D0E2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WfVI20fD
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c1a3374400so7527248e87.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:53:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795920834; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZUCta09E9gld6DP62LwZ6wA3z6mltyTQOpRSuA7IfM43Ww4/Rs+JANVxOqFrQ2X5nc
-         Pynqc7XmfflpbNlef/oabCTo9BxBcEbXGBYONHxA2bz3AHbhJU2bQhnTwH6oUSt9p347
-         gt/SIX9PHQzGU1Y4Jo29EN3VXdo8QCSpHTb/bPOdPOLUJa8xxjE2PE/PK9rFctd2C+4X
-         bQ2qLJreOmDvkUBkHhB5OAhFOurdUfGQ61wkpU5vOfCtB2Ews/npPzz77BruUb2r35B2
-         jZBVPG6c8UgHMa8FETTQNoR7UE9N85F23cmROisw25FTYZiw7Rys+I1L14d0UcfnJVkB
-         2Dcw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=acgYMCLFlA5MnkMq3TsY9DFuIvD93qPE7V5qMZmTc6s=;
-        fh=qmg0CP5srnin6E9rAFNRH/Dof/HdhTxrfpMv2kuAJYw=;
-        b=Bd3wXq7EJmFJngqGzevcXw8cpcVnicrnx+i1rkyh1FcRfzzaBjXZewl5yyBZ86o8mc
-         LCDgDay970qPnV33pHoyRm36k1J8MGkA3VH7TW2eatBZbSREBdFSP5nc1BawWj81RDXi
-         foM+NgOys+tPia/WQPWB5o2WG0cLNigafUrsL3GMButgutxKj0wyqqbVQ9PToqao1dX+
-         UlTjOgIB55+hPJ4iuLqnC7rube5lDDVRz2lFicaPp0lcWSidtzaQ0L7yQxqfNj8H/iek
-         mJyiqUJKS1SyDrPuhJep8YI0+QbO6LVGkIev4Z8j+acZ4AZ953cMsFLogypdOzn1YkbQ
-         UTKg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795920834; x=1796525634; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=acgYMCLFlA5MnkMq3TsY9DFuIvD93qPE7V5qMZmTc6s=;
-        b=WfVI20fDtSHzt8uKyoUBOIameyCJRBqyoSiwzLi7Ouvu5Lsk1oZIxuy7rSqSo9rc2t
-         sf/4Mi4lPjcdBHZr5iFsYRw/BOEnY7gJhtYwGNL76TKM9rpOR2+cCe+oMkZ4bpOWJkuR
-         UoQGLEaF90bVxPsDdDQ+lyen713N+VvRbYyhec+ZHbThtpZbKbNXqvS7EdsVqp7XCr0Z
-         /0AsTzG6pwUzSmufmxqdBS3hMoNzoDxDvGvZ/PYo7YSRyWuWcYKFJAl+JMm9M2+lR+2Q
-         as6M9J4Em21u0cO7Eh61FU9UJ6bzI0rkTFOIr5LgGlAROJ/GI5OVLGpt3ljr9zcuav3N
-         f+jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795920834; x=1796525634;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=acgYMCLFlA5MnkMq3TsY9DFuIvD93qPE7V5qMZmTc6s=;
-        b=HxRJWTFY/wuUCxPFScT88j5lfr0Iw+7DxWufTzmUWuvuO8nxwQze5fTK/AdJgN2jqy
-         aKfbYLG29OcjLneBsSx8QYtbKb7880hbDX+LsDKNjj92w4m/vTu71WiWnB3jpBFgIn4a
-         3g3+LoVamTSUQUpPih6I9bclZzJGQIbhmsNsG56xzi9f1q06Qs5+p9zHOHHEHFfdWaLb
-         tWwzjW5J8pBO2fHTrFMoI+11/OP4AvhRBCt9Rc0b4z4CSPTL5xPs0Y5NcM2cGVQgor5Q
-         5wBNddDlaLnOJqZnIJzW7kF1OJBUfLJcWgi3UwnuqAULtwaTA4CyR8zxcnaoFwok9r0g
-         tgxw==
-X-Forwarded-Encrypted: i=1; AL+hErFS8b8ItPT7/Vcct9nYiPPUiUzk1hvIgtleTpGlly4/tyzi5bFePTRhF11MxNi0nd+aVznsE/ZSXR1pw3M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/9Ibib6VoJWNee11VDBGQ1kzR+G6qadZJ05Cafp1qsK3wJg7KO
-	0s7vlJm1Y/TuL6zkUYwyn2i0p9KHZ74OfXp+ma9cF7xuz9zTdSnrxPNjPwZZjp8E+lj6huk3fwu
-	td/ZcZ1z7ki5o4JnjEVWYpQiB4s89p+E=
-X-Gm-Gg: AZFdTZeVt9h8AyxPlx5wUK3KrdYXW01Zd6ghjgxcodiRBhOnNf+MW/PITlZzXWp7FK0
-	3ja9nwwjqEWpKgWUX8IU/AYp3i7virUT6iWT2caFWqNZ84kfr8xygYgEhARtF0b8SutUjjbkxXJ
-	xPpsoA4jFjzDykH/sqN31TP00CMQ6cR3v02YOZDoExAB9y/BYuboEgFlZsUYjHaUEhAd50HAC0B
-	9PzD8iRZo8Eh1W8PoPyRxbLGU0WF5zkUwpr2tEwiJLX1Tq03ZqUEeLHOdEZ1RLZKy44T+WOu28m
-	TQ8Ag4+tF7OyFdRin88xgs6hk71WW9ob9XKuPPcImHIZpKJzf6OrAr4FJUvj/FzYN1XgPpk8bDP
-	c5eDWHgGfRl2yfcl2j8pw2ZYxGfQsPVqvCrhyEYVAFD8K5d+xYaRI2sFZTY83dGnOy0sfa/HoJE
-	HX4FPWuM7uz1l5XMxu8L9GMR6c+acFZYxOdiCttcQjgEEUUc0z7d4=
-X-Received: by 2002:a05:6512:1585:b0:5c1:5cce:7f1d with SMTP id
- 2adb3069b0e04-5c1bc6803c9mr7835962e87.9.1795920833505; Sat, 28 Nov 2026
- 18:53:53 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=NOqvGHu9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795920947;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=oKQ7JqwsSzDPKiTmcmDhmfKM0Bh27htu2ZZ2lMEYy44=;
+ b=NOqvGHu9y4py693b9cif9NZ/z67kI35+Ymdt6lWQH///bImiD56y3nDnf7EXEqS4EW38OL
+ 1BajBBPiHEAdzA4MTcXllbbhda0tsyL0cWieITonHIxn4jTcx93IBfLgzpWp7L6sDW0lJK
+ /MMjEJghsAQQilRUDyKSgTHNJ3X97V/cSP3PdB1pu6kPFBo22ELM4tPr5WJfBiO7DvZxRv
+ aghDAOtA0Vf4BLKtV3wHp8zHRQWSK1P5y4LzFFGRyTwgfIRLJYvk6vorlZI7RUruZ40dq8
+ dmXaQXb/atSDX6MLgjzE1UoozUnu4LE9nGvXqOFzp7kaAtC0vGFvkaMdg/gEqg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,465 +52,177 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261126145711.70868-1-tianx@yunsilicon.com> <20261126145711.70868-2-tianx@yunsilicon.com>
-In-Reply-To: <20261126145711.70868-2-tianx@yunsilicon.com>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sun, 29 Nov 2026 10:53:14 +0800
-X-Gm-Features: Aa3M54pbb8qJa3LS5v3PQl0AjvR1uXkGjBwoyI7D_9mfVgfuQqJ-GTcTCBXfb8s
-Message-ID: <CAL+tcoB7jTCqpstJ7z+NkYQkDh+0_+B2eSd7cFD_ThiWttnzyg@mail.gmail.com>
-Subject: Re: [PATCH v2 01/11] net/xsc: add Yunsilicon XSC ethernet PCI driver
-To: Xin Tian <tianx@yunsilicon.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
-	Junxian Huang <huangjunxian6@hisilicon.com>, weihg@yunsilicon.com, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Reply-To: yukuai@fygo.io
+To: "Herman Semenoff" <germanaizek0@gmail.com>, "Song Liu" <song@kernel.org>, 
+	"Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Date: Sun, 29 Nov 2026 10:55:42 +0800
+X-Lms-Return-Path: <lba+26b0b9433+497367+vger.kernel.org+yukuai@fygo.io>
+In-Reply-To: <CAMnMt5bHeL-yk4hHmUYDC0yq6V5mxj8smkCPyGqjV-YnUBQ-xA@mail.gmail.com>
+X-Original-From: yu kuai <yukuai@fygo.io>
+References: <CAMnMt5bHeL-yk4hHmUYDC0yq6V5mxj8smkCPyGqjV-YnUBQ-xA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 02:55:46 +0000
+From: "yu kuai" <yukuai@fygo.io>
+Subject: Re: [PATCH v2] md/raid0: optimize stripe mapping with bitwise shifts for power-of-2 devices
+Message-Id: <b7ddf341-a25b-487e-9d20-1092b6ea8d7a@fygo.io>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 10:57=E2=80=AFPM Xin Tian <tianx@yunsilicon.com> wr=
-ote:
->
-> skeleton
+Hi,
 
-nit: make it a complete sentence instead of a simple word
-
+=E5=9C=A8 2026/11/22 1:25, Herman Semenoff =E5=86=99=E9=81=93:
+>  From 450ebc4be1d31f25855c6771e67d27718ab6540f Mon Sep 17 00:00:00 2001
+> From: Herman Semenoff <GermanAizek@yandex.ru>
+> Date: Sun, 8 Nov 2026 22:43:29 +0300
+> Subject: [PATCH v2] md/raid0: optimize stripe mapping with bitwise
+> shifts for power-of-2 devices
 >
-> Add the Yunsilicon vendor Kbuild glue and the PCI layer of the XSC
-> ethernet driver. For now the PCI core only enables the device, maps
-> BAR0 and records DMA capabilities; the doorbell, command queue and
-> netdev layer are added by subsequent patches.
+> In drivers/md/raid0.c, map_sector() performs two 64-bit integer divisions
+> (sector_div) on every submitted bio:
+>    1. sector_div(chunk, zone->nb_dev << chunksect_bits) to compute the ch=
+unk
+>       offset within the member device.
+>    2. sector_div(sector, zone->nb_dev) to select the target member disk.
 >
-> Signed-off-by: Xin Tian <tianx@yunsilicon.com>
+> For ultra-low latency solid-state storage devices, such as Intel Optane
+> (3D XPoint NVMe SSDs) capable of sub-10us latencies and multi-million IOP=
+S,
+> these un-pipelined 64-bit division instructions create unnecessary CPU
+> pipeline stalls and latency overhead in the I/O submission hot path.
+>
+> When the number of member devices in a strip zone is a power of two
+> (e.g., 2, 4, 8, 16 disks, which is the predominant configuration for
+> NVMe arrays), both divisions can be replaced with bitwise shifts and
+> masks:
+>    - chunk >>=3D (zone->nb_dev_shift + chunksect_bits)
+>    - disk_idx =3D sector & (zone->nb_dev - 1)
+>    - *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk
+>
+> Store nb_dev_shift (ilog2(zone->nb_dev)) in struct strip_zone during zone
+> initialization when is_power_of_2(zone->nb_dev) is true, or -1 otherwise.
+> If nb_dev_shift is non-negative and chunk_sects is a power of two, fast
+> bitwise math is used with zero divisions. Arrays with non-power-of-2 disk
+> counts fall back to the existing sector_div() path without any behavior
+> or compatibility change.
+>
+> In addition, annotate the bio split check in raid0_make_request() with
+> unlikely(), as standard MD devices already enforce chunk_sectors limits
+> via bio_split_to_limits() in md_submit_bio().
+>
+> Tested on an 8-disk Intel Optane Memory M10 (MEMPEK1J016GAD) RAID0 array:
+>    - Random 4K read QD1 latency:  avg lat 22.06 us -> 21.10 us (-4.4%)
+>    - Random 4K read QD1 IOPS:     42.6k IOPS       -> 44.6k IOPS (+4.7%)
+>    - Random 4K read QD32x8 IOPS:  1.11M IOPS       -> 1.72M IOPS (+54.5%)
+>    - Non-power-of-2 disk arrays:  unaffected, identical fallback path
+>
+> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+> Signed-off-by: Herman Semenoff <GermanAizek@aizekgroup.ru>
 > ---
->  MAINTAINERS                                   |   7 +
->  drivers/net/ethernet/Kconfig                  |   1 +
->  drivers/net/ethernet/Makefile                 |   1 +
->  drivers/net/ethernet/yunsilicon/Kconfig       |  26 +++
->  drivers/net/ethernet/yunsilicon/Makefile      |   8 +
->  .../ethernet/yunsilicon/xsc/common/xsc_core.h |  35 ++++
->  .../ethernet/yunsilicon/xsc/common/xsc_reg.h  |  23 +++
->  .../net/ethernet/yunsilicon/xsc/pci/Kconfig   |  16 ++
->  .../net/ethernet/yunsilicon/xsc/pci/Makefile  |   9 +
->  .../net/ethernet/yunsilicon/xsc/pci/main.c    | 170 ++++++++++++++++++
->  10 files changed, 296 insertions(+)
->  create mode 100644 drivers/net/ethernet/yunsilicon/Kconfig
->  create mode 100644 drivers/net/ethernet/yunsilicon/Makefile
->  create mode 100644 drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
->  create mode 100644 drivers/net/ethernet/yunsilicon/xsc/common/xsc_reg.h
->  create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig
->  create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
->  create mode 100644 drivers/net/ethernet/yunsilicon/xsc/pci/main.c
+>   drivers/md/raid0.c | 26 +++++++++++++++++++-------
+>   drivers/md/raid0.h |  1 +
+>   2 files changed, 20 insertions(+), 7 deletions(-)
+
+This patch is still unacceptable, the format problem is still the same as v=
+1.
+
 >
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index c24144478..bc9e7d267 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -30069,6 +30069,13 @@ S:     Maintained
->  F:     Documentation/input/devices/yealink.rst
->  F:     drivers/input/misc/yealink.*
+> diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
+> index 35e103f0c2c3..aeb305077a5e 100644
+> --- a/drivers/md/raid0.c
+> +++ b/drivers/md/raid0.c
+> @@ -207,6 +207,8 @@ static int create_strip_zones(struct mddev *mddev,
+> struct r0conf **private_conf)
+>    }
+>    zone->nb_dev =3D cnt;
+>    zone->zone_end =3D smallest->sectors * cnt;
+> + zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
+> +     ilog2(zone->nb_dev) : -1;
 >
-> +YUNSILICON XSC DRIVERS
-> +M:     Honggang Wei <weihg@yunsilicon.com>
-> +M:     Xin Tian <tianx@yunsilicon.com>
-> +L:     netdev@vger.kernel.org
-> +S:     Maintained
-> +F:     drivers/net/ethernet/yunsilicon/xsc
-> +
->  ZD1211RW WIRELESS DRIVER
->  L:     linux-wireless@vger.kernel.org
->  S:     Orphan
-> diff --git a/drivers/net/ethernet/Kconfig b/drivers/net/ethernet/Kconfig
-> index 8581ccba1..88cdf87b0 100644
-> --- a/drivers/net/ethernet/Kconfig
-> +++ b/drivers/net/ethernet/Kconfig
-> @@ -189,6 +189,7 @@ source "drivers/net/ethernet/wangxun/Kconfig"
->  source "drivers/net/ethernet/wiznet/Kconfig"
->  source "drivers/net/ethernet/xilinx/Kconfig"
->  source "drivers/net/ethernet/xircom/Kconfig"
-> +source "drivers/net/ethernet/yunsilicon/Kconfig"
->  source "drivers/net/ethernet/zte/Kconfig"
+>    curr_zone_end =3D zone->zone_end;
 >
->  endif # ETHERNET
-> diff --git a/drivers/net/ethernet/Makefile b/drivers/net/ethernet/Makefil=
-e
-> index 2b1153d35..5b571d761 100644
-> --- a/drivers/net/ethernet/Makefile
-> +++ b/drivers/net/ethernet/Makefile
-> @@ -101,6 +101,7 @@ obj-$(CONFIG_NET_VENDOR_VIA) +=3D via/
->  obj-$(CONFIG_NET_VENDOR_WANGXUN) +=3D wangxun/
->  obj-$(CONFIG_NET_VENDOR_WIZNET) +=3D wiznet/
->  obj-$(CONFIG_NET_VENDOR_XILINX) +=3D xilinx/
-> +obj-$(CONFIG_NET_VENDOR_YUNSILICON) +=3D yunsilicon/
->  obj-$(CONFIG_NET_VENDOR_XIRCOM) +=3D xircom/
->  obj-$(CONFIG_NET_VENDOR_SYNOPSYS) +=3D synopsys/
->  obj-$(CONFIG_NET_VENDOR_PENSANDO) +=3D pensando/
-> diff --git a/drivers/net/ethernet/yunsilicon/Kconfig b/drivers/net/ethern=
-et/yunsilicon/Kconfig
-> new file mode 100644
-> index 000000000..ffdfdf4bf
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/Kconfig
-> @@ -0,0 +1,26 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> +# All rights reserved.
-> +#
-> +# Yunsilicon driver configuration
-> +#
-> +
-> +config NET_VENDOR_YUNSILICON
-> +       bool "Yunsilicon devices"
-> +       default y
-> +       depends on PCI
-> +       depends on 64BIT || COMPILE_TEST
-> +       help
-> +         If you have a network (Ethernet) device belonging to this class=
-,
-> +         say Y.
-> +
-> +         Note that the answer to this question doesn't directly affect t=
-he
-> +         kernel: saying N will just cause the configurator to skip all
-> +         the questions about Yunsilicon cards. If you say Y, you will be=
- asked
-> +         for your specific card in the following questions.
-> +
-> +if NET_VENDOR_YUNSILICON
-> +
-> +source "drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig"
-> +
-> +endif # NET_VENDOR_YUNSILICON
-> diff --git a/drivers/net/ethernet/yunsilicon/Makefile b/drivers/net/ether=
-net/yunsilicon/Makefile
-> new file mode 100644
-> index 000000000..b2924ccaf
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/Makefile
-> @@ -0,0 +1,8 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> +# All rights reserved.
-> +#
-> +# Makefile for the Yunsilicon device drivers.
-> +#
-> +
-> +obj-$(CONFIG_YUNSILICON_XSC_PCI) +=3D xsc/pci/
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h b/driv=
-ers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> new file mode 100644
-> index 000000000..2d0eda8a2
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_core.h
-> @@ -0,0 +1,35 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> + * All rights reserved.
-> + */
-> +
-> +#ifndef __XSC_CORE_H
-> +#define __XSC_CORE_H
-> +
-> +#include <linux/pci.h>
-> +#include <linux/bitfield.h>
-> +
-> +#define XSC_PCI_VENDOR_ID              0x1f67
-> +
-> +#define XSC_MC_PF_DEV_ID               0x1011
-> +
-> +#define XSC_MF_HOST_PF_DEV_ID          0x1051
-> +#define XSC_MF_SOC_PF_DEV_ID           0x1053
-> +
-> +#define XSC_MS_PF_DEV_ID               0x1111
-> +
-> +#define XSC_MV_HOST_PF_DEV_ID          0x1151
-> +#define XSC_MV_SOC_PF_DEV_ID           0x1153
-> +
-> +#define XSC_PAGE_SHIFT_4K              12
-> +#define XSC_PAGE_SIZE_4K               (_AC(1, UL) << XSC_PAGE_SHIFT_4K)
-> +
-> +struct xsc_core_device {
-> +       struct pci_dev          *pdev;
-> +       struct device           *device;
-> +
-> +       void __iomem            *bar;
-> +       int                     bar_num;
-> +};
-> +
-> +#endif
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/common/xsc_reg.h b/drive=
-rs/net/ethernet/yunsilicon/xsc/common/xsc_reg.h
-> new file mode 100644
-> index 000000000..26773383f
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/common/xsc_reg.h
-> @@ -0,0 +1,23 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> + * All rights reserved.
-> + */
-> +
-> +#ifndef __XSC_REG_H
-> +#define __XSC_REG_H
-> +#define CMDQM_HOST_REQ_BUF_BASE_H_ADDR_MEM_ADDR 0x0
-> +#define CMDQM_HOST_REQ_BUF_BASE_L_ADDR_MEM_ADDR 0x4
-> +#define CMDQM_HOST_REQ_PID_MEM_ADDR 0x8
-> +#define CMDQM_HOST_RSP_BUF_BASE_H_ADDR_MEM_ADDR 0x10
-> +#define CMDQM_HOST_RSP_BUF_BASE_L_ADDR_MEM_ADDR 0x14
-> +#define CMDQM_HOST_RSP_PID_MEM_ADDR 0x18
-> +#define CMDQM_HOST_RSP_CID_MEM_ADDR 0x1c
-> +#define CMDQM_HOST_VF_ERR_STS_MEM_ADDR 0x20
-> +
-> +#define DB_CQ_FUNC_MEM_ADDR 0x8c4
-> +#define DB_EQ_FUNC_MEM_ADDR 0x8c8
-> +#define DB_CQ_CID_DIRECT_MEM_ADDR 0x8cc
-> +#define TX_DB_FUNC_MEM_ADDR 0x8d0
-> +#define RX_DB_FUNC_MEM_ADDR 0x8d4
-> +
-> +#endif
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig b/drivers/ne=
-t/ethernet/yunsilicon/xsc/pci/Kconfig
-> new file mode 100644
-> index 000000000..a27a37b3a
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/Kconfig
-> @@ -0,0 +1,16 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> +# All rights reserved.
-> +# Yunsilicon PCI configuration
-> +#
-> +
-> +config YUNSILICON_XSC_PCI
-> +       tristate "Yunsilicon XSC PCI driver"
-> +       depends on PCI
-> +       depends on NET
-> +       help
-> +         This driver provides the PCI core for Yunsilicon XSC
-> +         ethernet devices.
-> +
-> +         To compile this driver as a module, choose M here. The module
-> +         will be called xsc_pci.
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile b/drivers/n=
-et/ethernet/yunsilicon/xsc/pci/Makefile
-> new file mode 100644
-> index 000000000..c163aa950
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/Makefile
-> @@ -0,0 +1,9 @@
-> +# SPDX-License-Identifier: GPL-2.0
-> +# Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> +# All rights reserved.
-> +
-> +ccflags-y +=3D -I$(srctree)/drivers/net/ethernet/yunsilicon/xsc
-> +
-> +obj-$(CONFIG_YUNSILICON_XSC_PCI) +=3D xsc_pci.o
-> +
-> +xsc_pci-y :=3D main.o
-> diff --git a/drivers/net/ethernet/yunsilicon/xsc/pci/main.c b/drivers/net=
-/ethernet/yunsilicon/xsc/pci/main.c
-> new file mode 100644
-> index 000000000..c926507a7
-> --- /dev/null
-> +++ b/drivers/net/ethernet/yunsilicon/xsc/pci/main.c
-> @@ -0,0 +1,170 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/* Copyright (C) 2021-2026, Shanghai Yunsilicon Technology Co., Ltd.
-> + * All rights reserved.
-> + */
-> +
-> +#include <linux/slab.h>
-> +
-> +#include "common/xsc_core.h"
-> +
-> +static const struct pci_device_id xsc_pci_id_table[] =3D {
-> +       { PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MC_PF_DEV_ID) },
-> +       { PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MF_HOST_PF_DEV_ID) },
-> +       { PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MF_SOC_PF_DEV_ID) },
-> +       { PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MS_PF_DEV_ID) },
-> +       { PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MV_HOST_PF_DEV_ID) },
-> +       { PCI_DEVICE(XSC_PCI_VENDOR_ID, XSC_MV_SOC_PF_DEV_ID) },
-> +       { 0 }
-> +};
-> +
-> +static int xsc_set_dma_caps(struct pci_dev *pdev)
-> +{
-> +       int err;
-> +
-> +       err =3D dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
-> +       if (!err)
-> +               dma_set_max_seg_size(&pdev->dev, SZ_2G);
-> +
-> +       return err;
-> +}
-> +
-> +static int xsc_pci_init(struct xsc_core_device *xdev,
-> +                       const struct pci_device_id *id)
+> @@ -246,6 +248,8 @@ static int create_strip_zones(struct mddev *mddev,
+> struct r0conf **private_conf)
+>    }
+>
+>    zone->nb_dev =3D c;
+> + zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
+> +     ilog2(zone->nb_dev) : -1;
+>    sectors =3D (smallest->sectors - zone->dev_start) * c;
+>    pr_debug("md/raid0:%s: zone->nb_dev: %d, sectors: %llu\n",
+>    mdname(mddev),
+> @@ -330,6 +334,7 @@ static struct md_rdev *map_sector(struct mddev
+> *mddev, struct strip_zone *zone,
+>    struct r0conf *conf =3D mddev->private;
+>    int raid_disks =3D conf->strip_zone[0].nb_dev;
+>    unsigned int chunk_sects =3D mddev->chunk_sectors;
+> + unsigned int disk_idx;
+>
+>    if (is_power_of_2(chunk_sects)) {
+>    int chunksect_bits =3D ffz(~chunk_sects);
+> @@ -338,21 +343,28 @@ static struct md_rdev *map_sector(struct mddev
+> *mddev, struct strip_zone *zone,
+>    sector >>=3D chunksect_bits;
+>    /* chunk in zone */
+>    chunk =3D *sector_offset;
+> - /* quotient is the chunk in real device*/
+> - sector_div(chunk, zone->nb_dev << chunksect_bits);
+> - } else{
+> + if (zone->nb_dev_shift >=3D 0) {
+> + chunk >>=3D (zone->nb_dev_shift + chunksect_bits);
+> + disk_idx =3D sector & (zone->nb_dev - 1);
+> + } else {
+> + /* quotient is the chunk in real device*/
+> + sector_div(chunk, zone->nb_dev << chunksect_bits);
+> + disk_idx =3D sector_div(sector, zone->nb_dev);
+> + }
+> + *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk;
+> + } else {
+>    sect_in_chunk =3D sector_div(sector, chunk_sects);
+>    chunk =3D *sector_offset;
+>    sector_div(chunk, chunk_sects * zone->nb_dev);
+> + disk_idx =3D sector_div(sector, zone->nb_dev);
+> + *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
+>    }
+>    /*
+>    *  position the bio over the real device
+>    *  real sector =3D chunk in device + starting of zone
+>    * + the position in the chunk
+>    */
+> - *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
+> - return conf->devlist[(zone - conf->strip_zone)*raid_disks
+> -     + sector_div(sector, zone->nb_dev)];
+> + return conf->devlist[(zone - conf->strip_zone) * raid_disks + disk_idx]=
+;
+>   }
+>
+>   static sector_t raid0_size(struct mddev *mddev, sector_t sectors, int
+> raid_disks)
+> @@ -616,7 +628,7 @@ static bool raid0_make_request(struct mddev
+> *mddev, struct bio *bio)
+>    ? (sector & (chunk_sects-1))
+>    : sector_div(sector, chunk_sects));
+>
+> - if (sectors < bio_sectors(bio)) {
+> + if (unlikely(sectors < bio_sectors(bio))) {
+>    bio =3D bio_submit_split_bioset(bio, sectors,
+>         &mddev->bio_set);
+>    if (!bio)
+> diff --git a/drivers/md/raid0.h b/drivers/md/raid0.h
+> index 8cc761ca7423..70b73511fb14 100644
+> --- a/drivers/md/raid0.h
+> +++ b/drivers/md/raid0.h
+> @@ -7,6 +7,7 @@ struct strip_zone {
+>    sector_t dev_start; /* Zone offset in real dev (in sectors) */
+>    int nb_dev; /* # of devices attached to the zone */
+>    int disk_shift; /* start disk for the original layout */
+> + int nb_dev_shift; /* log2(nb_dev) if power of 2, else -1 */
+>   };
+>
+>   /* Linux 3.14 (20d0189b101) made an unintended change to
 
-Dead @id parameter.
-
-To check for unneeded parameters like this, you can use
--Wunused-parameter under W=3D2 to flag them.
-
-> +{
-> +       struct pci_dev *pdev =3D xdev->pdev;
-> +       void __iomem *bar_base;
-> +       int bar_num =3D 0;
-> +       int err;
-> +
-> +       err =3D pci_enable_device(pdev);
-> +       if (err) {
-> +               pci_err(pdev, "failed to enable PCI device: err=3D%d\n", =
-err);
-> +               goto err_out;
-> +       }
-> +
-> +       err =3D pci_request_region(pdev, bar_num, KBUILD_MODNAME);
-> +       if (err) {
-> +               pci_err(pdev, "failed to request %s pci_region=3D%d: err=
-=3D%d\n",
-> +                       KBUILD_MODNAME, bar_num, err);
-> +               goto err_disable;
-> +       }
-> +
-> +       pci_set_master(pdev);
-> +
-> +       err =3D xsc_set_dma_caps(pdev);
-> +       if (err) {
-> +               pci_err(pdev, "failed to set DMA capabilities mask: err=
-=3D%d\n",
-> +                       err);
-> +               goto err_clr_master;
-> +       }
-> +
-> +       bar_base =3D pci_ioremap_bar(pdev, bar_num);
-> +       if (!bar_base) {
-> +               pci_err(pdev, "failed to ioremap %s bar%d\n", KBUILD_MODN=
-AME,
-> +                       bar_num);
-> +               err =3D -ENOMEM;
-> +               goto err_clr_master;
-> +       }
-> +
-> +       err =3D pci_save_state(pdev);
-> +       if (err) {
-> +               pci_err(pdev, "pci_save_state failed: err=3D%d\n", err);
-> +               goto err_io_unmap;
-> +       }
-> +
-> +       xdev->bar_num =3D bar_num;
-> +       xdev->bar =3D bar_base;
-> +
-> +       return 0;
-> +
-> +err_io_unmap:
-> +       pci_iounmap(pdev, bar_base);
-> +err_clr_master:
-> +       pci_clear_master(pdev);
-
-IIUC, pci_clear_master is redundant since pci_disable_device gets
-called soon. A similar patch can be seen in the commit 2f48b1d854e8
-("pds_core: remove redundant pci_clear_master()").
-
-> +       pci_release_region(pdev, bar_num);
-> +err_disable:
-> +       pci_disable_device(pdev);
-> +err_out:
-> +       return err;
-> +}
-> +
-> +static void xsc_pci_fini(struct xsc_core_device *xdev)
-> +{
-> +       struct pci_dev *pdev =3D xdev->pdev;
-> +
-> +       pci_iounmap(pdev, xdev->bar);
-> +       pci_clear_master(pdev);
-
-Same here
-
-> +       pci_release_region(pdev, xdev->bar_num);
-> +       pci_disable_device(pdev);
-> +}
-> +
-> +static int xsc_pci_probe(struct pci_dev *pci_dev,
-> +                        const struct pci_device_id *id)
-> +{
-> +       struct xsc_core_device *xdev;
-> +       int err;
-> +
-> +       xdev =3D kzalloc_obj(*xdev, GFP_KERNEL);
-> +       if (!xdev)
-> +               return -ENOMEM;
-> +
-> +       xdev->pdev =3D pci_dev;
-> +       xdev->device =3D &pci_dev->dev;
-> +
-> +       pci_set_drvdata(pci_dev, xdev);
-> +       err =3D xsc_pci_init(xdev, id);
-> +       if (err) {
-> +               pci_err(pci_dev, "xsc_pci_init failed %d\n", err);
-
-Error logs in xsc_pci_init are enough for users/admins to pinpoint
-the issue. How about removing it?
-
+--=20
 Thanks,
-Jason
-
-
-> +               goto err_unset_pci_drvdata;
-> +       }
-> +
-> +       return 0;
-> +
-> +err_unset_pci_drvdata:
-> +       pci_set_drvdata(pci_dev, NULL);
-> +       kfree(xdev);
-> +
-> +       return err;
-> +}
-> +
-> +static void xsc_pci_remove(struct pci_dev *pci_dev)
-> +{
-> +       struct xsc_core_device *xdev =3D pci_get_drvdata(pci_dev);
-> +
-> +       xsc_pci_fini(xdev);
-> +       pci_set_drvdata(pci_dev, NULL);
-> +       kfree(xdev);
-> +}
-> +
-> +static struct pci_driver xsc_pci_driver =3D {
-> +       .name           =3D "xsc-pci",
-> +       .id_table       =3D xsc_pci_id_table,
-> +       .probe          =3D xsc_pci_probe,
-> +       .remove         =3D xsc_pci_remove,
-> +};
-> +
-> +static int __init xsc_init(void)
-> +{
-> +       int err;
-> +
-> +       err =3D pci_register_driver(&xsc_pci_driver);
-> +       if (err) {
-> +               pr_err("failed to register pci driver\n");
-> +               return err;
-> +       }
-> +
-> +       return 0;
-> +}
-> +
-> +static void __exit xsc_fini(void)
-> +{
-> +       pci_unregister_driver(&xsc_pci_driver);
-> +}
-> +
-> +module_init(xsc_init);
-> +module_exit(xsc_fini);
-> +
-> +MODULE_DEVICE_TABLE(pci, xsc_pci_id_table);
-> +
-> +MODULE_LICENSE("GPL");
-> +MODULE_DESCRIPTION("Yunsilicon XSC PCI driver");
-> --
-> 2.43.0
+Kuai
