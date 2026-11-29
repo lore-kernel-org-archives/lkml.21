@@ -1,53 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978779;
-	b=LHbHc0yo40FCzyH511LvwIDXF03NmbcQbGgxSLUmkk9hEgdB0OuCBtojMdSN8VDmXXGd
-	 B06ZuwQTN9tiEG7Klw0UoBo8P71tDf6jDlhs5k2Uu/UFthdti+f/I7XWIg+YnJdnXF+gF
-	 e4IqlN4IB/PcQzQV+rizYARLeHvbDuukEPDLwjOkcptBdTkR468G5xX7YxzeW7ToD3IVy
-	 ejVu8+aDVw4zKVTikBoMxHwtcysRKNjfJMGdSZ+7mqJZNH908WbelHsFR1gSNRGVRRUa5
-	 qyEjgNcltjiNikWbV+BFAj04kO7KYpT4h1x/j5A+9eIp/oNwap6QlDl+XLK7ubLTFag==
+	t=1795979311;
+	b=qwQ3QuXC8ujHH234H2FOMdcXAm3pVTgrlXmJD0zEkHCCY8AMsNVIF2xItSi620C1X8cA
+	 3UASKOv9eqgKHPyCKQtuXSDoHecI9sGh63wzCAhLibJ0Uguxn9H/E1Ft0aDWByWGR3KmZ
+	 kFinRsGZSkO/DnJRh+FDqoJii+E8aLO/fmsXtya0eTk+fnri0FZHP/jnqpVTB4Z4LX50P
+	 CKXxDmIz3/xgmYilCLMUXfY57iroy1msF3PrdYPRyvBukE0eV5riI8ZWpkpNa2iodg0s5
+	 w1Kz6CoF6vNIPBz1kfDpAoMZGhsdkfBvfgxYlIST+wltBgAK3iyuq2iZ5mlNrrN42yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978779;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N/Uza2r6JetB70KFMP624n5XLxUe37ib287EJkfrB6E=;
-	b=FzG2E/Hi0O0NztoRcYJVSTo0cV5CXwkzAMfSFTiPcknaKtqE/UwMR9F4EqM0L6FctEmi
-	 bAUT0kwtC4SYnqcJb4HplQZownwPRb4mSL0ym0YpRstY3mztwiX2les9FZ8cPkAI8dVVE
-	 V5FZn+qwIo56NmkR5HuGM5vcWn7+zEZws9BZP+vZwUUwl3ngH4hShu+b02SecDvSTVocY
-	 jyeqY3YuTvrlOXLE030NwzUBnL2HEQMtITm0vSSst4O7vlJNN/Y933dgD9HzZs/jNSehP
-	 L6QUI68mImRlZEpw1sIxmOwKGUBT/XsBWgNgYJEw+hySTvsvphFfDYLP/ikF72embDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
+	b=Gr0OO5+u34PKA2f4yj49+ti74XrENd6UTVZ5llpU4W50f27VhsojJfExcMnQCfYA/QEH
+	 ETMW88JgfKPIL0G9HX9UCexwuGLPlSBsdrZn74W0cUeKqZXdlQsnorBa7iN9J8PKS6lnN
+	 hrWgfzBZPvBPWUimP/quUt3LNK/4kpjEDKOskaI8BkYpXlPEioBDrBQwmpuAKWtBuZ9Yk
+	 BKNFyffQIYH0NeIO0h9SlBWzwpkG0714MKuqDHO8/mU6PLzz6BINjBk9qbIucnE+HYLmo
+	 IuByntjf0dThjBcxhGbiX4yuJz/Rg3TcWjMgSc3pYre1V/7N7BOpwNu/gt/by4RLZ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FAZhnCn/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FE2606A31C;
-	Sun, 29 Nov 2026 18:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724C0606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:08:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 724C0606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FAZhnCn/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 088771F000C1;
-	Sun, 29 Nov 2026 18:59:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1795978779;
-	bh=N/Uza2r6JetB70KFMP624n5XLxUe37ib287EJkfrB6E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FAZhnCn//wZ5khxLFyl5rZmAZy4QmGIanyI8AcU55mNoy0AqpVpbjQQb/wo7dwo28
-	 AOi71FodeJ2BsiIcnwOwCH0PQlq2JInE23ttbnZcu197rGfyN9TXBsTsYA93FTlfXE
-	 f63RbKxCZKb3CzFW+YwKJE6B9DNOHfuguxP2DkEI=
-Date: Sun, 29 Nov 2026 19:59:27 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Emerson Busson <emersonbusson@gmail.com>,
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] uio_hv_generic: Close the channel on remove if it is
- still open
-Message-ID: <2026112954-oops-pretext-8feb@gregkh>
-References: <20261129184024.1092604-2-oss.patchbox@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so7015607f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:08:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795979310; x=1796584110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
+        b=MSokISlR3g2A2UZUFd0w+vghXqNMmzsOhwC36521wruHNXZ0P2TBoUuGrZv6X1Qqx0
+         OBhiWfQu8X+0nru15hPKsQ42KLosUUtgqfEA4Jx8rZJdBQzXbwnea9gFpTpe3RRRhBYr
+         pDgz8XJ4JZz4zwP48MWRUROWbIz2i/0+SWM+W1IJpqKyyXO77u9uCRz96C7hj60sxl5q
+         OS8ysRgVyAhfwu4nXzqUcltxPTlC0hvLUFlPEmtbUEsB0u9IxhZVG3YHiw8b2qdket+X
+         4rKwzOsX8ODH7KGmxFOvBPaFTUXvVaeHHdx/p8+YeeWd1NhNb189uVJT7GcCqmMbXqI3
+         Bo+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795979310; x=1796584110;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
+        b=pWnNCuNwFKhIaFrWGJYjeEgl97Z+7uygCaiN+qeIQV4d7SO/ZbBk/Rd/VuCsr3UTSC
+         a/DakVReZzuh9/+he3uALEUecs98NHeIJ8Z2bGZH93/8oJvy2LCAfIXWNAUWe5YafqHL
+         Pp3r4MSAiAfTnY+YwAfVSk6Q+JCOrzjTuLY+qp+4IQnSBEkMbSw8NyGXrfRSIPJzJUob
+         Huoa0X6a3MD1gbq6W1LSaxWn5H0lODHl8Kyxoi0/rha2JL0YhhSrySlSHMv5XY8ILdh2
+         9N8F5R7QW1S6FHGyMSpiKo/pmpHnKDNilI1szXuCF/DLHH14OVSHYU8J52/LfQt/Y0gY
+         c3Lg==
+X-Forwarded-Encrypted: i=1; AL+hErGpmdL8L9W3pSU0bQlo2ugS0hvr5pFOBDZsUE2cI7N0lP0HoDJS4U1tZab27twYE2ZxG6mWySJ1ZihGf0Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KGhS7B08+5qis+FhvJNDYkBE7Hvz4ay/lLEs/559UzXD8eggj
+	e6k91rR39h9susou5URXkGZuf5rjiaXp14wF7dPdmkEpEcaQYa3Dfs4+
+X-Gm-Gg: AZFdTZdo2W8qJfA/a3iIVvxsvELHD462Hz+C8hMQ5HB7Y4KrgMXfQtQ5n5oH5S0Cv3P
+	wwTh43znrtmTHv+lkC6UysWpg62sJnBIUzJ700sid8Idu2UUrevpYziES0f6yj37X9tEueO8ACr
+	pf+c1qpwute8QFB0jX7frHka06pnFHSliz2sMY7j6ZfDDBaBTjrzh8qjkklMem1bODNtuTNRj6Y
+	ZQ2/rDnIz8kMBni5CYmu3rZ6rImS/RQ93QLfh+M1Z/canTfzMCgOJdKmzDQ4I9XfUHwrdlLFn0i
+	hZW4s3CTR+5cxaMY9bNsqZUoZzHFI0m5l62k2S1lLMKvKqMTLdKfFf7qUUp8LTsHObWqclCO1rk
+	1LLKJeKSp+23fnX3WrPuy/ZJnjERRMRM4hhZsMuHxj763+zwe6HIt9PEN5EqlcpBDwin9RMHlOr
+	o0buNbbge+qq2vXKYXVuzh6qEHpATxApYu0dXso492RinSbF5aTg+aFbFmxAxWvVUjw7rxlFD0k
+	eTLcIEawPlHJnPBBUH2aLdBcEaCK9YL/jNnYXDpkrZ5Ea9VUqhWfwNwBCRsU0mE2pUXEAjnX2VB
+	xxMxTzOok+CJsZ5tnB1PE548bTwdBgOU+AnLgPzbYFXr/Y8kDH/YxAEP
+X-Received: by 2002:a5d:5f86:0:b0:4a5:ba8b:e00e with SMTP id ffacd0b85a97d-4abb4f5a324mr58767335f8f.45.1795979309593;
+        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
+Received: from localhost.localdomain ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57239667f8f.47.2026.11.29.11.08.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: yzddMr6 <yzddmr6@gmail.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Melody Olvera <melody.olvera@oss.qualcomm.com>,
+	Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: Reserve ISLAND1 ways on SM8750
+Date: Sun, 29 Nov 2026 21:08:17 +0200
+Message-ID: <20261129190817.594-1-tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
+References: <20261111-sm8750-llcc-island1-v1-1-64055702ca3f@gmail.com> <79ac053a-3235-4da0-87da-ebd8da01e4a4@oss.qualcomm.com> <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,134 +103,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129184024.1092604-2-oss.patchbox@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 06:38:53PM +0000, Yuho Choi wrote:
-> hv_uio_release() closes the VMBus channel when the last file is closed,
-> and hv_uio_remove() then frees the ring buffer. But once
-> uio_unregister_device() has run, the uio core no longer calls
-> ->release() for files that are still open. If the device is unbound
-> while a process has /dev/uioX open, the channel is never closed:
-> 
->  - the host keeps the channel open and the ring GPADL established;
->  - hv_uio_channel_cb() stays installed, and dereferences a NULL drvdata
->    the next time the host signals the channel;
->  - after the driver is bound again, opening the device fails, since
->    vmbus_connect_ring() finds the channel still open.
-> 
-> hv_uio_remove() also frees the ring in that case. In most VMs the pages
-> happen to be leaked instead, because ringbuffer_gpadlhandle.decrypted is
-> still set. A channel with a confidential ring buffer never sets it, so
-> there the pages go back to the allocator while the GPADL still covers
-> them. The same happens when vmbus_disconnect_ring() fails in
-> hv_uio_release().
-> 
-> Close the channel in hv_uio_remove() if it is still open, and hold a
-> reference to the uio device until then, as hv_uio_channel_cb() uses it.
-> A process may still have the ring mapped, and uio maps it with
-> remap_pfn_range(), which takes no page references, so keep the ring
-> memory in that case. Keep it too when closing the channel failed in
-> hv_uio_release(), as vmbus_close() does, and warn when the ring is
-> leaked.
-> 
-> Fixes: cdfa835c6e5e ("uio_hv_generic: defer opening vmbus until first use")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> Tested on 946d9ed1aa02 in a KVM guest with QEMU 11.2's VMBus emulation
-> (-device vmbus-bridge -device hv-balloon, Hyper-V enlightenments), with
-> KASAN. The hv-balloon device is bound to uio_hv_generic through new_id;
-> a test program opens /dev/uio0, maps the ring and negotiates the
-> protocol version and capabilities with the host. The device is then
-> unbound while the file is still open.
-> 
-> Without this patch, QEMU sees no CLOSECHANNEL and no GPADL teardown;
-> binding the device again and opening it fails with -EINVAL; and when
-> QEMU then sends a DM_BALLOON_REQUEST, the guest crashes:
-> 
->   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN PTI
->   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
->   RIP: 0010:uio_event_notify+0x1a/0x80
->   Call Trace:
->    <IRQ>
->    vmbus_chan_sched+0x38e/0x4d0
->    __vmbus_isr+0x58/0x260
->    __sysvec_hyperv_callback+0x3e/0x70
->    sysvec_hyperv_callback+0x6b/0x80
->    </IRQ>
-> 
-> With this patch, the channel is closed and its GPADL torn down at
-> unbind, the new warning is printed, the device can be opened again after
-> it is bound again, and there is no crash. Unbinding after the file is
-> closed works as before. The confidential ring buffer case and a failing
-> vmbus_disconnect_ring() were not tested.
-> 
->  drivers/uio/uio_hv_generic.c | 28 ++++++++++++++++++++++++++--
->  1 file changed, 26 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/uio/uio_hv_generic.c b/drivers/uio/uio_hv_generic.c
-> index dff92dcbb10d..bf6a78bcf369 100644
-> --- a/drivers/uio/uio_hv_generic.c
-> +++ b/drivers/uio/uio_hv_generic.c
-> @@ -55,6 +55,7 @@ struct hv_uio_private_data {
->  	struct uio_info info;
->  	struct hv_device *device;
->  	atomic_t refcnt;
-> +	bool keep_ring;		/* the channel may not have been closed */
->  
->  	void	*recv_buf;
->  	struct vmbus_gpadl recv_gpadl;
-> @@ -240,8 +241,11 @@ hv_uio_release(struct uio_info *info, struct inode *inode)
->  	struct hv_device *dev = pdata->device;
->  	int ret = 0;
->  
-> -	if (atomic_dec_and_test(&pdata->refcnt))
-> +	if (atomic_dec_and_test(&pdata->refcnt)) {
->  		ret = vmbus_disconnect_ring(dev->channel);
-> +		if (ret)
-> +			pdata->keep_ring = true;
-> +	}
->  
->  	return ret;
->  }
-> @@ -385,15 +389,35 @@ static void
->  hv_uio_remove(struct hv_device *dev)
->  {
->  	struct hv_uio_private_data *pdata = hv_get_drvdata(dev);
-> +	struct device *uio_dev;
->  
->  	if (!pdata)
->  		return;
->  
->  	hv_remove_ring_sysfs(dev->channel);
-> +
-> +	/* hv_uio_channel_cb() may use it until the channel is closed */
-> +	uio_dev = get_device(&pdata->info.uio_dev->dev);
->  	uio_unregister_device(&pdata->info);
-> +
-> +	/*
-> +	 * The uio core does not call hv_uio_release() for files that are
-> +	 * still open after the device is unregistered, so close the channel
-> +	 * here. A process may still have the ring mapped, so keep it.
-> +	 */
-> +	if (atomic_read(&pdata->refcnt)) {
-> +		vmbus_disconnect_ring(dev->channel);
-> +		pdata->keep_ring = true;
+On Tue, Nov 17, 2026 at 12:47:50AM +0800, yzddMr6 wrote:
+> With the five macros suspended, only the LPI pin controller could still
+> hold them, so I would expect a count of at most 1; 6 looks like all six
+> were active when you read it.
 
-What's to keep the refcnt from changing right after you read it?
+You are right, the 6 was an artifact of how I read it. clk_summary takes
+a runtime PM reference on every clock provider before it walks the tree,
+and the TX macro is one (it provides "mclk"), so reading clk_summary
+resumes it and its pm_clk prepares both votes. Right after a clk_summary
+read the TX macro is active; without it all five macros are runtime
+suspended.
 
-LLMs love to add boolean flags, are you sure you can't do it without it
-and just properly use the reference count logic instead?
+> Since you offered to run variants: could you read the three prepare
+> counts right before suspend on the kernel that resets?
 
-> +	}
-> +	put_device(uio_dev);
+On v7.3-rc5 without the MC0 sleep-set vote, read from
+clk/<name>/clk_prepare_count right before rtcwake, MACRO, DCODEC and LPR
+were 0, 0 and 0 in all ten runs where I read them, and in the eight of
+those where I also read runtime_status all five macros were suspended.
+Every one of those runs ended in a reset.
+So the resets here happen with the LPASS votes released.
 
-This feels wrong, how is this code working at all today without this
-reference count decrement?
+Five runs or more per case, one s2idle cycle each, 10 s RTC alarm,
+gadget soft-disconnected and input current limit 0 (cable present in
+some runs; the resets came both with and without it):
 
-And why does pdata have a reference count independent of uio_dev?
+  MC0 voted in the sleep set                      5 of 5 resumed
+  no MC0 vote                                     5 of 5 reset
+  no MC0 vote, Konrad's table fix [1] applied     5 of 5 reset
 
-thanks,
+In the seven new runs where I have the time, the reset came 60 to 72 s
+after s2idle entry; earlier runs spread from 11 to 111 s, once before
+the alarm fired.
 
-greg k-h
+One boot was different. On the kernel without the MC0 vote the ADSP
+audio services did not come up (APM commands timed out, the LPI pin
+controller and all macros stayed in deferred probe), and that boot went
+through eight s2idle cycles without a reset, one of them 4.7 hours.
+That is a single boot, so it may be chance. Keeping only the LPI pin
+controller module out, so that no macro binds while the ADSP and APM
+work normally, still reset 3 of 3. So if that boot was not chance, what
+matters is the state of the ADSP, not the APPS-side LPASS drivers.
+
+With the LPI pin controller module kept out, stopping the ADSP
+remoteproc right before rtcwake resumed 4 of 4 (three boots), and
+stopping it and starting it again 30 s before sleep reset 3 of 3.
+Keeping the ADSP awake through suspend with an open playback stream also
+resumed 3 of 3. Unloading the pmic_glink clients (battmgr, UCSI,
+altmode) with the ADSP running still reset 3 of 3, and so did disabling
+island mode in the sensors registry.
+
+I would not read "the ADSP does it" into the resumed runs, though. In
+ddr_stats the DDR goes to 200 MHz during s2idle with the MC0 vote and
+both DSPs running, but stays at 547 MHz for the whole suspend when a
+DSP remoteproc was stopped before it (ADSP or CDSP, also with the MC0
+vote present) and in the playback runs. So in the runs that resumed
+without the MC0 vote and where I logged ddr_stats, the DDR was not
+taken down at all; the resets come where the ADSP is running and idle.
+What holds it there after a DSP stop I do not know: in the AOP vote
+table I found no vote that tells those runs from the control runs that
+go to 200 MHz.
+
+In an earlier test a sleep-set vote on llcc_mc -> ebi from a test module
+avoided the reset; one on chm_apps -> qns_llcc (SH0/SH1) does not.
+
+> If the Pad 3 behaves like the Pad 2 Pro, the ISLAND1 slice is not in use
+> during its s2idle, and this patch could not make a difference there.
+
+In the five resumed runs adsp_island stayed at the same count before
+and after each cycle, so it does look like the Pad 2 Pro here.
+
+[1] https://lore.kernel.org/r/20261113-topic-8750_llcc-v1-1-6536cb46d7fe@oss.qualcomm.com
+
+Thanks,
+Vladyslav
