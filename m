@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.37
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991548;
-	b=p3tIyuJA2f2jF4auWJogjlJrb4LmfxdzzmU2VHfLMYX7jqZru7jOdcOgN51IFQkH3Xvk
-	 8wamWJLAIMs6I4pJ14wxR3zuG2o8AXMGVX1r4tn+4nTx7adumoZQNcWxVe32Km2lGy2R/
-	 Iqi2i+PPD4Mbtr5Fs/Ebip3qKxhqj/jCDCYPXRAT/2eCoGD4nVAl4k4hlR1lMcm05LiYg
-	 SqeBzyp0s8Ni6nne1NZCwz1U/mjwI25556EJdbktDLwqd4xaYp13WOIvNWuVKCenD4FST
-	 cmKglep/bxbJ6Og2EfkKXoLV871wBxnqjR3jxdrU62RPVYxbIE1JFmsRBHSWKfcY3iw==
+	t=1795991561;
+	b=dwCslv8fO4xmTxEeFLCnGkBWZvBzvCCJf6OcP3fDtW9/2rPwMZiqbw0JK66Ghy6Jz4Ok
+	 3iC75nGx5QuzhXeJV0C2gQiIPzrbAN0qepjKXqqsPq5zJUnMAJb1UCmLtW8VB6frqnlNU
+	 ONjmr5yRDNUbC2ABrlVtOjQ7d2Cmnam366k0ZGeY1akl88849oSPnVVZ48za5EwxnzFFy
+	 TC2D3DVDSdv4Bnze/3r6TRUHc7XfVa2lq8NIozu5qkh3i/i7qKHlAIJqhIyd0DaDcEXdf
+	 HgP9DJL3hYeeeYyrMVt2xPO9anrNiQnswo7phEp4w9ZH74xNJZbpXQCV408rsfQrB3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991561;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iyTgTV1EjMmYIQspIdvdkoKETqfyEgNnFbVCrj9zGCE=;
-	b=q31YCWHqGS0kTjH2QqbJq3DFVoVyw+EevG55qpamcyYghbXq1HJ7LTK3BQcqr7ZP/je5
-	 5ACNGhbdasYgEKpHygjbHM/Kylw7k+x4lwlKTOxmP3KMfRddMgggUbFcBCx8gPxQ8KxDE
-	 4gr+BZydSh4xNegGWFqEhmpXyQmYB1jesLUXQi0lLYnKdVO3200E/vTayiWpIK+Rtejyp
-	 WeYK/k/2Z2iTyDDfgx0nYnhlsJZX7tF+AdaM1H7ZtZpy6g7YcnnGgRVQI9aqpN1xRu//j
-	 MJj4yyzFHs5YVrmSJLf3BV7Kqd3bN0i/4cygyILddxeKcs4wEzTyR+XVFdPCGP87eZA==
+	bh=86niB7K0CGDOhSOdWBFWbjCWrNlA7cwQDQ2jICnbhy0=;
+	b=y3bJFBnpFEr9ZCMn6KgeiBjK7KXnc6vtUdYfnPIccb46wA6McNdXp/IiBr7VTnL7X78L
+	 Bet5dY4Ew+/CUS3Rw2Sa7aaJSxeeyUaDaADP+qSXGNQvHm/2ILZ6UPBsFD2MmqgCtrh2+
+	 N8JPz3PyueLs0ODeTkbF0sOrbbUL8eZSy2gUxxAG8K2vkjVlvYdccDG73uVEZj+8SE9gN
+	 wQpn8cz+2KL1k111+3ohmxXDzaVQjexUcFq3kXNlmCvrlI289GplxDHxrLA/+Zs45QeVp
+	 rijAyWS/oUDJW7c8Iuj3MowUWMU98S8YBZOJubXUYTr+6qpghAS6UdpArid54To2BVA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3JYNRo3S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.37
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013037.outbound.protection.outlook.com [40.93.201.37])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fBNUOrwX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.52
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012052.outbound.protection.outlook.com [40.107.209.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F12606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:32:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F12606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00264606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:32:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00264606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3JYNRo3S
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fBNUOrwX
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PfVqunf0vJv36Y/tow9ym5aFN2JuME5fU4gT/fmXwaudpFH7RzrtZYbiR5uNoeA+T/LsFF+wLfC5IyMIGkcWwQr9r50bY//2XBhJbkO5LfvzXZXMhnjpLDcS1OZT+LqklT0UpC57GnHLaa/10amZmjxiqQ2v1BDgCfkrVytbY1gb8GIOqhPo9RE14GrSSofIghNkRarJX06Y1GCiSp/MdbZGmfIRLp4oMR+FXCUsvlMUzTII7BPWmbJUe1WdhS2XO/2y1WJYDWHD3DwasV96RFq4Zxwg3nb2hHNdkjvQyCM5tOgJrv4Y8L9h2dqLxIX1ppqvSjP2nnkUz2amLffGBA==
+ b=mkTmka5ha7PgMqlHtuCroK7fe2gWM0cIAyj04L74MeADcR7lZJnmPN+CYyrhkFe8cDWM/scvnx+4JX9gzRKqhnOwqRuQDSl51WABeLUpUyS3T6JMoxCZ+hHINMz4OUcgeXskNx0Fqp51BBEhWli9W/M004qR/xjAFIEZLvQ0t06NzEwF4bRwFo68WGBwrZNAxwrqYISuhkM9Dw+WjlVkq69pbmftK3LsVn+jVrqz/35dXUwJzIuu1RNthfQB65z+f7yI//bCk3Gf9Ja33/kf29mcMuVa199YNrJ48p0TuQ43tRj44ylNkCNyszADob8HZcJJIY6Xv2j3gQvVr7VXZQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iyTgTV1EjMmYIQspIdvdkoKETqfyEgNnFbVCrj9zGCE=;
- b=dFKrJbfNNxBBrGyB0d3lmP+Mdc6wpx8AHT2aoBMuNkGBK9jdalvqR0/ISXDUZG0vD5rf6SO9HMVm9/x1Y+j5IEItH7/+8Vy44wRhgANkvn/zjo7cugTeovrKijGpc1mZumWdaOEBhDyeRelCJwxc5PH/aW2F2sE6RviU/PUJYEE6qh2urpDsbaw8QS8Sh9g1wqtxI4cBkbW331SFEltFu/N0D07Un3qsNbwS0m5jfDiZMTgymyKFor2r0li/kgPuTkKW0mQF/o9Lz+fXftFdS+CoBR2NwooxjRg7oeMw0esflTJt73HsRhs79jt2Gitjla12IS7s7U0KAuaOYT23jw==
+ bh=86niB7K0CGDOhSOdWBFWbjCWrNlA7cwQDQ2jICnbhy0=;
+ b=sOhMgWiWnUN4vlOMAsCf/tGUG3v2m4M13xfUBMG4vTB12JCKsc7cBJ6FuoWxfr7jPNXSgZrrjES7YhtvYpUY035tDO5XQC+1Mr4JFTGbGExtd9LwslMa91F5S6E3llAoEL4t+c/niWP9neiHegBocZu2qBVghPbx8LEQf1AR21NM0E3Y25l3Xzle0Ro7EYToe1d5b/EjpmipoSLwOyJoo5lPGB3zk+WWSknifo8gFTU5eqNYhxrEu76kMiUgLSk9IJ7gmD3qMMl4c6zBxQ4jZcUaKd0gMbd0rwfGTUog8o6daEPo8pgav13hTZyfLAAd4+vGiPmsSJWrwdVzgi0wcQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iyTgTV1EjMmYIQspIdvdkoKETqfyEgNnFbVCrj9zGCE=;
- b=3JYNRo3SjqBAHFyLPO/CNIIqXjixKhhfJzKvRRl34A8MMul9MfCqYRagLuufXyuh/RpS6+pFrW0xnKdO8obYvWofO1YMfKuqob7g6OwSmIxT9FcLo6Mo5bvH5kBFTcKYfvoCRgyLCZUgjP9vaO9Xq98BirtzMjpt2Vtv57XSEuA=
-Received: from PH8P223CA0009.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::6)
- by SA3PR12MB9089.namprd12.prod.outlook.com (2603:10b6:806:39f::7) with
+ bh=86niB7K0CGDOhSOdWBFWbjCWrNlA7cwQDQ2jICnbhy0=;
+ b=fBNUOrwXyos420vRC5dR2ptISO+CsQpwTdRrqI8YtIE5V9/pqTP5ohmCauXbK0oNWrZAV1HSmXR8PAs7lG6hE/DtZ3jI+LwTzY3J2n+5EYC5nTt2E6kx6L6LPmq+0/SWBT+FKbPkdZoYnq/Cg4kd6al5VShSUqUuA80+/N0UT0E=
+Received: from DS7PR03CA0356.namprd03.prod.outlook.com (2603:10b6:8:55::22) by
+ LV0PR12MB764842.namprd12.prod.outlook.com (2603:10b6:408:3b6::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Sun, 29 Nov
- 2026 22:32:20 +0000
-Received: from CY7PEPF000000EA.namprd04.prod.outlook.com
- (2603:10b6:510:2db:cafe::9a) by PH8P223CA0009.outlook.office365.com
- (2603:10b6:510:2db::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
+ 2026 22:32:35 +0000
+Received: from CH7PEPF00000019.namprd21.prod.outlook.com
+ (2603:10b6:8:55:cafe::83) by DS7PR03CA0356.outlook.office365.com
+ (2603:10b6:8:55::22) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:32:20 +0000
+ 29 Nov 2026 22:32:35 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000EA.mail.protection.outlook.com (10.167.247.166) with Microsoft
+ CH7PEPF00000019.mail.protection.outlook.com (10.167.244.168) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:32:18 +0000
+ 15.21.639.0 via Frontend Transport; Sun, 29 Nov 2026 22:32:34 +0000
 Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:32:12 -0600
+ 2026 16:32:29 -0600
 From: K Prateek Nayak <kprateek.nayak@amd.com>
 To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
 	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
@@ -96,9 +96,9 @@ CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
 	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
 	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 07/27] x86/entry: Handle int3 text patching with kernel shadow stack
-Date: Sun, 29 Nov 2026 22:29:32 +0000
-Message-ID: <20261129222953.9124-8-kprateek.nayak@amd.com>
+Subject: [RFC PATCH 08/27] x86/retpoline: Handle retpolies and thunks with kernel shadow stack
+Date: Sun, 29 Nov 2026 22:29:33 +0000
+Message-ID: <20261129222953.9124-9-kprateek.nayak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
 References: <20261129222953.9124-1-kprateek.nayak@amd.com>
@@ -117,560 +117,313 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000EA:EE_|SA3PR12MB9089:EE_
-X-MS-Office365-Filtering-Correlation-Id: 79f56f57-bb66-445d-1da8-08df4e68a0ac
+X-MS-TrafficTypeDiagnostic: CH7PEPF00000019:EE_|LV0PR12MB764842:EE_
+X-MS-Office365-Filtering-Correlation-Id: 29f66a44-ffd1-419f-db46-08df4e68aa10
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|7416014|23010399003|82310400026|56012099006|10067099003|261026140227099003|261021135927099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|7416014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	RCJ7+kdmuoeWxCxnRiA1UECdfG2X23+4QOnnFXdAKz0zfrSupijECjYz8/3xOwL+TueFfAVLnbMNLjQG65pbAkIibaN+OHb31XYjdgi4+DE5Wb54B50rDUIQpU/4A3ZHFhxUk/q/IQngWLkt/Ogj/nQDQwAaiWhOkH2sU9F5FoI/5JM+6igiJkb4/ncRwE5JmhEn3PJG/wI+grilpwPLWmgDN8B8DgMGx+AG64ylj1YRPYmI2/tcCyPrrsM4D8kf/FXm7c9Ke8tU5Ii5g1BtSIpC+TMSTOMDo0Iq1orOBI/b0DY2IMuKiSGYfKfN2tQROnbOxtnRajNhY9Hz3JjDZ+misV1fsGJ2ubdJQcLefGK/abpSK/XWyglN/YWtKqgkpJm+cxlAxFQyKkyI2Gxsekxa1Dt/EYEGh2dN5Iqt0dJbBdNYVLtCOa9JUHTfkAHQsbXPuLqL4Gxl//KIqeWAHeSdbvS+wTtwPqVIKjDnbIZ3nTV+UEQQoYtkm103eWJ63bqJoHtBoUREWVB162VBgUz19uS2kPWIxdAOooW4gJan7yVpTWuCL4j8et4Ya+jjl/BQ0slY+476Nrz+dfDJRq1fv0MdfJ9gQpagBy8vgmq3424DDkygQ+ulqmxyAlSbZ62E6Ro5x6fhuLTWAw3QByY0ePSCLv6WCL6mAshQ/0abd9RZfntW5c9Q7Dbotl/pDr6mV2wjC1XZ2JG1zTjc9g==
+	VA3yoUAdD6aGAY6zr4QFhhwDp/AWBqjNkOUDW9KZ2kExRHDd9eP30r4RQqAOJbonCKaRQePKkT4TiybIJQP3l2XVjPxGEo7ChPnUGlPsqHxt6GxQqSgdO7HSG8F0OLYe6ESuP+WXgWAyINSOBDangfk/gVTd7ccdmbY2JbbOLC9URxacEh1RtA1qUmJ0HsmfEx2xZ0UxpJ+AtJLD2TatK5YdlY0N6LJ8fcbQjwWJppWoGvcXQFIFpwbkbPB9gcMlC9CV/Ic39uVI86OVKSrIG9vhnhn2mRA2UU3TgVLCXe7aNjUCU8VCVbZ64n0kBRcWVJGIfxTJxaTZVkFCqvXvCu890HLGq8NM1c++uV5QXqZXVY1vxgHoUfGv9YXwY8O3NzzwGyqI+BgmZPTHKBqLevlz92epzORGbca2rxxWvXA3gANpRS05UeBarjtUbOKoBGNBFyKSyz2D4PYahwT4BZiDagIJ5nbxrakgRLMqh3vRfz3DZgM00MrOgBluCNhMvZiaKf/rwISJTuvDHnfzwd5+aFC+d4Gkmm4y+NQnxTS73fQNjwwihMRdEIuvJDsdkaw2VejnzTfMiCBSSwuSVBx8G/qkjrVQFGROFkbLwmBgQ+LLZI386bxlGQk/eblbVf6+JJ7OrwN9hiPqSmIBZY2+rE/x2Yvnm7pPdCe54oss+vEJ+NIpBZenQI6Nx47/6oDtKJzJpJiwWO/4KJic3Q==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(7416014)(23010399003)(82310400026)(56012099006)(10067099003)(261026140227099003)(261021135927099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(7416014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	jzxW2tyilFcpJDvNajYZLyXL9E3+g4yyGohcfGAke076aV2ZwmDWnsXRPwaOGVLbnMo/n+hJmTNJINwWrQF+qn2nzhkxlFirvfHqBMPyZG6sXVrS4oim5eIxhYv1IT/vPGETzEsM5TDrkcCPyWFbX2pJR1AXAqlyQHBkkttfoIKAnFwtlx6nJ3EnxIxFFjCKnA+ldTKU1CWwgnBtl/kgh2wuGDe4nuQKDrfjLPR/lcmnPBke2WK/+ndKtyXb3Q3I3O06H3OUa/ovmh4kE76tYOhdjiDd/rL21IcQQKEMEtAeDbD5np5oJ+rEoi12x8IU9c+VcikmyVqfaNfZlU8zFQZ/Td61vgfLuFCaQB3dyWPeQg2ty+LUsLm4R9Xv/RoHRKebjD0AwyQYlpjebj/c71sRF3Kb8suHz2qZ95ukYnqidpAHlnWCB9ClDfec0IWN
+	CCsqMpXJ8owBO1XRSurMFX6I9+Jq7rdOi1M2oHfT2/Do41oPO8Lp6Fj/LCo8l3r1SgSMxdDPPxyHm/yo+QscrsevuBlkpJx6yMejZDN53wSdJZoajnXDQf/oU3+8o9VXgPhJFT8UyYMgyPQ6v+Dl8wf886AUpI4hd1uXOS4qw3hpxtK/dYlLIPmLYhE8I7XolYvTVTTy/xFSwz7oDafecEdZfJulJOLlHa0c5zXkR1BukTQW+2WEfJfbBTqu8QgSdVMFJeToBxgWHA3UnHwAVaI3m/zPMTEqZs5j4V6aTMJVzK/ywU5VsWnn30ARIU11AhTYtg4/cNfdEFlCovNe6i7yB5ITgOzh44YGV66kZBmhSYh9gFzLzUMgoZvr/AgdIKCQ776WTiIzppt+3LSwSTeynin5JVin5BeegF9DtwTmuyzhKgrMv0FGiKzzxD/3
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:32:18.8216
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:32:34.6134
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 79f56f57-bb66-445d-1da8-08df4e68a0ac
+X-MS-Exchange-CrossTenant-Network-Message-Id: 29f66a44-ffd1-419f-db46-08df4e68aa10
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000EA.namprd04.prod.outlook.com
+	CH7PEPF00000019.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9089
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB764842
 
-Kernel running with shadow stacks enabled explode early into the boot
-during text-poke like:
+Retpolines need to correct the return address on the shadow stack to
+match that of the indirect call target such that the return doesn't lead
+to a #CP. Direct jump to an out of line trampoline that handles shadow
+stack and does the final RET which allows keeping the retpoline thunk
+size below 32-bytes.
 
-  RIP: 0010:asm_fred_entrypoint_kernel+0x5f/0x70    <- ERETS, #CP
-  RIP: 0010:native_send_call_func_ipi+0x11/0xf0     <- after emulated NOP5
-    smp_call_function_many_cond+0x2c0/0x5f0
-    smp_text_poke_batch_finish+0x12f/0x590
-    static_key_enable+0x1f/0x30
-    _cpu_up+0x11a/0x260
+SRSO adds a CALL, LEA, RET pattern which needs to pop an intermediate
+shadow stack slot since the correct return address exists right below.
 
-With kernel shadow stacks, a same-level FRED event pushes {CS, LIP, SSP}
-onto the shadow stack. ERETS raises #CP unless LIP and CS match the RIP
-and CS on the regular stack. The extable code already updates the frame
-through regs_set_return_ip() but this has not been extended to generic
-int3 based text patching.
+The handle_interrupted_saferet() handling with shadow stack is hard and
+there are no processors that need Safe-RET sequence to mitigate SRSO and
+support FRED (touch wood!).
 
-Emulating JMP and RET are simple enough - jmp sets the ret->ip like
-extables and ret too does this with an addition of an emulated stack pop
-to direct to the return IP which has to adjust the SSP accordingly by
-moving it one slot lower.
+Make any CPUs that toggle Safe-RET with X86_FEATURE_KERN_SHSTK call an
+alternalte Safe-RET thunk that handle_interrupted_saferet() is unaware
+of. If FRED enabled systems ever need Safe-RET (hopefully never),
+handle_interrupted_saferet() has to spot if the control is past
+incsspq or not (perhaps using another global symbol):
 
-Emulating a CALL is slightly more complicated - CALL pushes the return
-address onto the stack and jumps to the function as if it was called
-from LIP.
+o If control is past incsspq, emulate a POP + RET like normal.
 
-FRED stacks add a redzone on the stack that can be used for the call
-emulation but there is no gap in shadow stack for the same.
+o If incsspq has not yet executed, use the FRED shadow stack frame's SSP
+  to redirect the SSP at return to one slot above (similar to how
+  int3_emulate_ret() does) in addition to handling the rest of the LEA +
+  RET sequence.
 
-There are two ways to solve this:
+Call depth thunk only needs to pop 16 entries when the RSB is stuffed
+which is also copied for the RSB_FILL_LOOP.
 
-o Inspired by IDT handling, add a dummy shadow stack slot on shadow
-  stack for X86_TRAP_BP. This slot can then be used for CALL emulation
-  to push a ret frame below the FRED shadow stack frame and then steer
-  the FRED shadow stack frame to return to the caller.
-
-  In practice it looks like:
-
-  .macro PUSH_KERN_SHSTK_FRAME
-    xor %eax, %eax
-    pushq %rax
-
-    rdsspq %rax
-    cmpb  $X86_TRAP_BP, PTREGS_fred_vector(%rdi)
-    jne .Lpush_shstk_done\@
-
-    ANNOTATE_INTRA_FUNCTION_CALL
-    call 1f
-    int3
-  1:
-    /* Indicate one extra slot is available on frame */
-    add $8, %rsp
-    incq (%rsp)
-  .Lpush_shstk_done\@:
-    push %rax
-  .endm
-
-  .macro POP_KERN_SHSTK_FRAME
-    pop %rax
-    pop	%rax
-    /* Spare slots are recalimed here. */
-    incsspq %rax
-  .endm
-
-  The CALL emulation moves the FRED frame up by one slot to occupy the
-  spare slot, sets 8(%rsp) to 0 to indicate that spare slot has
-  been consumed
-
-  This has one key disadvantage that the INTRA_FUNCTION_CALL for every
-  #BP will unbalance the RSB and CPU will mis-speculate every return
-  after the handler has finished. Not ideal.
-
-o (Implemented here) Use the same spare frame flags at 8(%rsp) to insert
-  a tail call at POP_KERN_SHSTK_FRAME during FRED_EXIT. This adds a
-  matching RSB to call entry much like the orig_rax path in the
-  ftrace_regs_call.
-
-  The call emulation would have adjusted the SS frame to insert the ret
-  frame, CS, and LIP. POP_KERN_SHSTK_FRAME adds the missing SSP to slot
-  by pointing it to SPP + 32 after the INTRA_FUNCTION_CALL.
-
-The emulation functions are marked noisntr since subsequent patches
-enable Ftrace caller hooks which can recurse if the patching function
-can be probed.
+  Retpolines cannot clobber registers and need to handle it on stack :-(
+  Saferet sequences are longer :-(
+  Survives a spectre_v2=retpolines,generic :-)
 
 Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
 ---
- arch/x86/entry/entry_64_fred.S       |  92 ++++++++++++++---
- arch/x86/include/asm/insn-eval.h     |  22 ++++-
- arch/x86/include/asm/text-patching.h |   7 +-
- arch/x86/kernel/alternative.c        |   4 +-
- arch/x86/kernel/asm-offsets.c        |   3 +
- arch/x86/kernel/cet.c                | 142 +++++++++++++++++++++++++--
- arch/x86/kernel/traps.c              |   4 +-
- 7 files changed, 247 insertions(+), 27 deletions(-)
+ arch/x86/Kconfig                     | 12 ----
+ arch/x86/include/asm/alternative.h   |  3 +-
+ arch/x86/include/asm/nospec-branch.h | 27 +++++++-
+ arch/x86/lib/retpoline.S             | 92 +++++++++++++++++++++++++++-
+ 4 files changed, 116 insertions(+), 18 deletions(-)
 
-diff --git a/arch/x86/entry/entry_64_fred.S b/arch/x86/entry/entry_64_fred.S
-index 9ff32e2a9103..284976114c70 100644
---- a/arch/x86/entry/entry_64_fred.S
-+++ b/arch/x86/entry/entry_64_fred.S
-@@ -3,6 +3,7 @@
-  * The actual FRED entry points.
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index a5bad1fd3010..559b9bc95c38 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -1907,18 +1907,6 @@ config X86_KERN_SHADOW_STACK
+ 	depends on VMAP_STACK
+ 	depends on AS_WRUSS
+ 	select X86_CET
+-	# The retpoline sequence is "call; mov %reg,(%rsp); ret": the
+-	# CALL pushes a shadow stack entry and the RET then uses a
+-	# rewritten return address. Mismatch every time.
+-	depends on !MITIGATION_RETPOLINE
+-	# The indirect call thunks are retpoline-based (see above) and
+-	# call_depth_return_thunk() refills the RSB with 16 CALLs, then
+-	# does "add $128,%rsp; ret", leaving 16 stale shadow stack entries.
+-	depends on !MITIGATION_CALL_DEPTH_TRACKING
+-	# Safe-RET is "call srso_safe_ret" followed by
+-	# "lea 8(%rsp),%rsp; ret": the RET consumes the caller's return
+-	# address while the shadow stack top holds the CALL's.
+-	depends on !MITIGATION_SRSO
+ 	# Replaces return addresses on the stack with return_to_handler,
+ 	# and return_to_handler itself returns with a retpoline-style
+ 	# "call; mov %rdi,(%rsp); ret".
+diff --git a/arch/x86/include/asm/alternative.h b/arch/x86/include/asm/alternative.h
+index 08af86ef090a..83ee5527ed4a 100644
+--- a/arch/x86/include/asm/alternative.h
++++ b/arch/x86/include/asm/alternative.h
+@@ -329,7 +329,8 @@ void nop_func(void);
+ .endm
+ 
+ .macro ALTERNATIVE_3 oldinstr, newinstr1, ft_flags1, newinstr2, ft_flags2, newinstr3, ft_flags3
+-	__ALTERNATIVE(ALTERNATIVE_2(\oldinstr, \newinstr1, \ft_flags1, \newinstr2, \ft_flags2),
++	__ALTERNATIVE(__ALTERNATIVE(__ALTERNATIVE(\oldinstr, \newinstr1, \ft_flags1),
++		      \newinstr2, \ft_flags2),
+ 		      \newinstr3, \ft_flags3)
+ .endm
+ 
+diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
+index 1abeb9af000b..0872dceb3819 100644
+--- a/arch/x86/include/asm/nospec-branch.h
++++ b/arch/x86/include/asm/nospec-branch.h
+@@ -121,6 +121,7 @@
   */
  
-+#include <linux/annotate.h>
- #include <linux/export.h>
- #include <linux/kvm_types.h>
+ #define RETPOLINE_THUNK_SIZE	32
++
+ #define RSB_CLEAR_LOOPS		32	/* To forcibly overwrite all entries */
  
-@@ -16,6 +17,79 @@
- 	.code64
- 	.section .noinstr.text, "ax"
+ /*
+@@ -132,6 +133,24 @@
+ 	int3;					\
+ 772:
  
 +#ifdef CONFIG_X86_KERN_SHADOW_STACK
 +
-+/*
-+ * A INT3 breakpoint can emulate a CALL which requires pushing the
-+ * return frame below this FRED event. Allow the handlers to communicate
-+ * if it emulated a CALL by setting a flag on the stack.
-+ *
-+ * FRED event pushes { SSP, LIP, CS } onto the shadow stack and SSP
-+ * points to record three slots for top here and it should stay that
-+ * way.
-+ *
-+ * CALL emulation will consume the SSP, push a return frame below, and
-+ * set a flag on stack. If the flag is set, FRED_EXIT will add an
-+ * shadow stack frame on top by doing an INTRA_FUNCTION_CALL and
-+ * populate the top with a pointer to three slots below, thus recreating
-+ * the correct FRED frame.
-+ */
-+.macro PUSH_KERN_SHSTK_FRAME
-+	xor	%eax, %eax
-+	rdsspq  %rax /* NOP if SHSTK is off. */
-+	pushq	%rax
-+	/*
-+	 * Frame metadata:
-+	 *
-+	 *   [15:8] Context (FRED_EVENT)
-+	 *   [ 7:0] fred_exit_work_flags
-+	 *
-+	 * Context data is used by CET helpers to interpret
-+	 * SSP frame. fred_exit_work_flags is used to fixup
-+	 * shadow stack for CALL emulation.
-+	 */
-+	pushq	$0x100
-+.endm
-+
-+/* Clobbers RAX, RCX; Both will be restored later. */
-+.macro POP_KERN_SHSTK_FRAME
-+	popq	%rax /* fred_exit_work_flags */
-+
-+	/* Only one action is supported currently. */
-+	test	%al, %al
-+	jz	.Lpop_shstk_done\@
-+
-+	/*
-+	 * CALL Emulation has overwritten the shadow-stack frame and
-+	 * SSP is lost. Point it back to 3 slots down where the real
-+	 * return has to go.
-+	 *
-+	 * Doing a CALL here will add a RSB which the next RET will
-+	 * mispredict on but all RETs after that are balanced.
-+	 */
-+	ANNOTATE_INTRA_FUNCTION_CALL
-+	call	1f
-+	int3
-+1:
-+	/* Synthesize the corrct SSP to fix the FRED Frame. */
-+	addq	$8, %rsp
-+	rdsspq	%rax
-+	leaq	24(%rax), %rcx
-+	wrssq	%rcx, (%rax)
-+
-+.Lpop_shstk_done\@:
-+	popq	%rax
-+.endm
++/* INCSSP #UDs when the supervisor shadow stack is not enabled. */
++#define __FIXUP_SHSTK_SLOTS(reg, nr)		\
++	xor	reg, reg;			\
++	rdsspq	reg;				\
++	test	reg, reg;			\
++	jz	773f;				\
++	mov	$nr, reg;			\
++	incsspq	reg;				\
++773:
 +
 +#else /* !CONFIG_X86_KERN_SHADOW_STACK */
 +
-+.macro PUSH_KERN_SHSTK_FRAME
-+.endm
-+.macro POP_KERN_SHSTK_FRAME
-+.endm
++#define __FIXUP_SHSTK_SLOTS(reg, nr)
 +
 +#endif /* CONFIG_X86_KERN_SHADOW_STACK */
 +
- .macro FRED_ENTER ssp=0
- 	UNWIND_HINT_END_OF_STACK
- 	ANNOTATE_NOENDBR
-@@ -23,20 +97,16 @@
- 	ENCODE_FRAME_POINTER
- 	movq	%rsp, %rdi	/* %rdi -> pt_regs */
- 
--#ifdef CONFIG_X86_KERN_SHADOW_STACK
--       .if \ssp
--       rdsspq  %rax /* NOP if SHSTK is off.  Pre-zeroed. */
--       push    %rax
--       .endif
--#endif
-+.if \ssp
-+	PUSH_KERN_SHSTK_FRAME
-+.endif
- .endm
- 
- .macro FRED_EXIT ssp=0
--#ifdef CONFIG_X86_KERN_SHADOW_STACK
--       .if \ssp
--       pop     %rax /* Any dead register */
--       .endif
--#endif
-+.if \ssp
-+	POP_KERN_SHSTK_FRAME
-+.endif
-+
- 	UNWIND_HINT_REGS
- 	POP_REGS
- .endm
-diff --git a/arch/x86/include/asm/insn-eval.h b/arch/x86/include/asm/insn-eval.h
-index 2f4c4d3d3f9b..75d40a399ace 100644
---- a/arch/x86/include/asm/insn-eval.h
-+++ b/arch/x86/include/asm/insn-eval.h
-@@ -83,8 +83,13 @@ static inline void insn_assign_reg(unsigned long *reg, u64 val, int bytes)
- }
- 
- #ifdef CONFIG_X86_CET
-+
- void regs_set_return_ip(struct pt_regs *regs, unsigned long ip);
--#else
-+void regs_emulate_call(struct pt_regs *regs, unsigned long ret, unsigned long func);
-+void regs_emulate_ret(struct pt_regs *regs, unsigned long ret_ip);
-+
-+#else /* !CONFIG_X86_CET */
-+
- static inline void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
- {
- 	/* This is only for changing kernel return addresses: */
-@@ -92,6 +97,19 @@ static inline void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
- 
- 	regs->ip = ip;
- }
--#endif
-+
-+static inline void regs_emulate_call(struct pt_regs *regs,
-+				     unsigned long ret,
-+				     unsigned long func)
-+{
-+	regs_set_return_ip(regs, func);
-+}
-+
-+static inline void regs_emulate_ret(struct pt_regs *regs, unsigned long ret_ip)
-+{
-+	regs_set_return_ip(regs, ret_ip);
-+}
-+
-+#endif /* CONFIG_X86_CET */
- 
- #endif /* _ASM_X86_INSN_EVAL_H */
-diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
-index ea09381070e8..2c0c736fb62a 100644
---- a/arch/x86/include/asm/text-patching.h
-+++ b/arch/x86/include/asm/text-patching.h
-@@ -5,6 +5,7 @@
- #include <linux/types.h>
- #include <linux/stddef.h>
- #include <asm/ptrace.h>
-+#include <asm/insn-eval.h>
+ /*
+  * Stuff the entire RSB.
+  *
+@@ -149,6 +168,7 @@
+ 	dec	reg;					\
+ 	jnz	771b;					\
+ 	/* barrier for jnz misprediction */		\
++	__FIXUP_SHSTK_SLOTS(reg, nr);			\
+ 	lfence;						\
+ 	CREDIT_CALL_DEPTH				\
+ 	CALL_THUNKS_DEBUG_INC_CTXSW
+@@ -173,10 +193,11 @@
+  * On PBRSB-vulnerable CPUs, it is not safe for a RET to be executed
+  * before this point.
+  */
+-#define __FILL_ONE_RETURN				\
++#define __FILL_ONE_RETURN(reg)				\
+ 	__FILL_RETURN_SLOT				\
+ 	add	$(BITS_PER_LONG/8), %_ASM_SP;		\
+-	lfence;
++	lfence;						\
++	__FIXUP_SHSTK_SLOTS(reg, 1);
  
  /*
-  * Currently, the max observed size in the kernel code is
-@@ -135,7 +136,7 @@ extern __ro_after_init unsigned long text_poke_mm_addr;
- static __always_inline
- void int3_emulate_jmp(struct pt_regs *regs, unsigned long ip)
- {
--	regs->ip = ip;
-+	regs_set_return_ip(regs, ip);
- }
+  * Helper for detecting if an interrupt occurred at an unsafe location within
+@@ -289,7 +310,7 @@
+ .macro FILL_RETURN_BUFFER reg:req nr:req ftr:req ftr2=ALT_NOT(X86_FEATURE_ALWAYS)
+ 	ALTERNATIVE_2 "jmp .Lskip_rsb_\@", \
+ 		__stringify(__FILL_RETURN_BUFFER(\reg,\nr)), \ftr, \
+-		__stringify(nop;nop;__FILL_ONE_RETURN), \ftr2
++		__stringify(nop;nop;__FILL_ONE_RETURN(\reg)), \ftr2
  
- static __always_inline
-@@ -167,14 +168,14 @@ static __always_inline
- void int3_emulate_call(struct pt_regs *regs, unsigned long ip, unsigned long func)
- {
- 	int3_emulate_push(regs, ip);
--	int3_emulate_jmp(regs, func);
-+	regs_emulate_call(regs, ip, func);
- }
+ .Lskip_rsb_\@:
+ .endm
+diff --git a/arch/x86/lib/retpoline.S b/arch/x86/lib/retpoline.S
+index f9ca1d8eabca..d4a8c2b434a1 100644
+--- a/arch/x86/lib/retpoline.S
++++ b/arch/x86/lib/retpoline.S
+@@ -29,6 +29,37 @@
+ 	RET
+ .endm
  
- static __always_inline
- void int3_emulate_ret(struct pt_regs *regs)
- {
- 	unsigned long ip = int3_emulate_pop(regs);
--	int3_emulate_jmp(regs, ip);
-+	regs_emulate_ret(regs, ip);
- }
- 
- static __always_inline
-diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
-index 582c6d8307d1..20880945a1fa 100644
---- a/arch/x86/kernel/alternative.c
-+++ b/arch/x86/kernel/alternative.c
-@@ -1981,7 +1981,7 @@ static bool decode_fineibt_preamble(struct pt_regs *regs, unsigned long *target,
- 	 * Since regs->ip points to the middle of an instruction; it cannot
- 	 * continue with the normal fixup.
- 	 */
--	regs->ip = *target;
-+	regs_set_return_ip(regs, *target);
- 
- 	return true;
- 
-@@ -2085,7 +2085,7 @@ static bool decode_fineibt_paranoid(struct pt_regs *regs, unsigned long *target,
- 		*target = regs->r11 + fineibt_prefix_size;
- 		*type = regs->ax;
- 
--		regs->ip = *target;
-+		regs_set_return_ip(regs, *target);
- 		return true;
- 	}
- 
-diff --git a/arch/x86/kernel/asm-offsets.c b/arch/x86/kernel/asm-offsets.c
-index acbd0c1fb2ad..fc1cbee2f9e9 100644
---- a/arch/x86/kernel/asm-offsets.c
-+++ b/arch/x86/kernel/asm-offsets.c
-@@ -112,6 +112,9 @@ static void __used common(void)
- 	BLANK();
- 	DEFINE(PTREGS_SIZE, sizeof(struct pt_regs));
- 	OFFSET(C_PTREGS_SIZE, pt_regs, orig_ax);
 +#ifdef CONFIG_X86_KERN_SHADOW_STACK
-+	DEFINE(PTREGS_fred_vector, offsetof(struct pt_regs, fred_ss) + 4);
++
++SYM_CODE_START(__x86_shstk_poline_ret)
++	UNWIND_HINT_FUNC
++	ANNOTATE_NOENDBR
++	push	%rax
++	xorl	%eax, %eax
++	rdsspq	%rax
++	testq	%rax, %rax
++	jz	1f
++	push	%rcx
++	movq	16(%rsp), %rcx
++	wrssq	%rcx, (%rax)
++	pop	%rcx
++1:	pop	%rax
++	RET
++SYM_CODE_END(__x86_shstk_poline_ret)
++
++.macro RETPOLINE_SHSTK reg
++	POLINE \reg
++	jmp __x86_shstk_poline_ret
++.endm
++
++#else /* CONFIG_X86_KERN_SHADOW_STACK */
++
++.macro RETPOLINE_SHSTK reg
++	RETPOLINE \reg
++.endm
++
 +#endif
- 
- 	/* TLB state for the entry code */
- 	OFFSET(TLB_STATE_user_pcid_flush_mask, tlb_state, user_pcid_flush_mask);
-diff --git a/arch/x86/kernel/cet.c b/arch/x86/kernel/cet.c
-index 97375a8335c8..bab8ff1c64c5 100644
---- a/arch/x86/kernel/cet.c
-+++ b/arch/x86/kernel/cet.c
-@@ -114,6 +114,14 @@ static void ibt_clear_fred_wfe(struct pt_regs *regs)
- 	regs->fred_cs.wfe = 0;
- }
- 
-+enum fred_exit_work {
-+	FRED_EXIT_EMULATE_CALL = 1
-+};
 +
-+enum frame_context {
-+	FRED_ENTRY = 1
-+};
+ .macro THUNK reg
+ 
+ 	.align RETPOLINE_THUNK_SIZE
+@@ -36,9 +67,11 @@ SYM_INNER_LABEL(__x86_indirect_thunk_\reg, SYM_L_GLOBAL)
+ 	UNWIND_HINT_UNDEFINED
+ 	ANNOTATE_NOENDBR
+ 
+-	ALTERNATIVE_2 __stringify(RETPOLINE \reg), \
++	ALTERNATIVE_3 __stringify(RETPOLINE \reg), \
+ 		      __stringify(lfence; ANNOTATE_RETPOLINE_SAFE; jmp *%\reg; int3), X86_FEATURE_RETPOLINE_LFENCE, \
++		      __stringify(RETPOLINE_SHSTK \reg), X86_FEATURE_KERN_SHSTK, \
+ 		      __stringify(ANNOTATE_RETPOLINE_SAFE; jmp *%\reg), ALT_NOT(X86_FEATURE_RETPOLINE)
 +
- /*
-  * FRED hardware pushes this frame on to the shadow stack for
-  * kernel=>kernel entry. First (lowest address) in this struct
-@@ -129,11 +137,23 @@ struct fred_shstk_entry_frame {
-  * The kernel=>kernel entry code pushes SSP on to the entry stack.
-  * This only occurs for kernel=>kernel entry. Not userspace.
-  *
-- * SSP is pushed on to the frame below pt_regs. At the point it is
-- * pushed, it points to a special FRED entry frame.
-+ * Number of spare frames available on shadow stack is pushed onto
-+ * the frame below pt_regs followed by the SSP before the spare
-+ * frames were populated (if any). At the point it is pushed, it
-+ * points to a special FRED entry frame.
-  */
--struct fred_kernel_frame {
--	struct fred_shstk_entry_frame *ssef;
-+struct kernel_event_frame {
-+	union {
-+		struct {
-+			u8 fred_exit_work_flags;
-+			u8 context;
-+		};
-+		u64 metadata;
-+	};
-+	union {
-+		struct fred_shstk_entry_frame *ssef;
-+		u64 *ssp;
-+	};
- 	struct pt_regs regs;
- };
+ SYM_PIC_ALIAS(__x86_indirect_thunk_\reg)
  
-@@ -158,7 +178,7 @@ static void do_kernel_shstk_cp(struct pt_regs *regs, unsigned long error_code)
- 	unsigned long ssp, ip, shstk_ip, sp_off = 0;
- 	u8 insn[sizeof(erets)] = { };
+ .endm
+@@ -228,10 +261,50 @@ SYM_CODE_START_NOALIGN(srso_alias_safe_ret)
+ 	int3
+ SYM_FUNC_END(srso_alias_safe_ret)
  
--	ssef = container_of(regs, struct fred_kernel_frame, regs)->ssef;
-+	ssef = container_of(regs, struct kernel_event_frame, regs)->ssef;
- 	ssp = cp_peek((unsigned long)&ssef->ssef_ssp);
- 
- 	switch (error_code & CP_EC) {
-@@ -249,7 +269,7 @@ DEFINE_IDTENTRY_ERRORCODE(exc_control_protection)
-  *
-  * Update the FRED entry frame in addition to regs->ip.
-  */
--void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
-+noinstr void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
- {
- 	struct fred_shstk_entry_frame *ssef;
- 
-@@ -261,9 +281,117 @@ void regs_set_return_ip(struct pt_regs *regs, unsigned long ip)
- 	/* Only kernel-mode events save the 'ssef' pointer. */
- 	WARN_ON_ONCE(user_mode(regs));
- 
--	ssef = container_of(regs, struct fred_kernel_frame, regs)->ssef;
-+	ssef = container_of(regs, struct kernel_event_frame, regs)->ssef;
-+	if (!ssef)
-+		return;
-+
-+	wrss(ip, &ssef->ssef_lip);
-+}
-+
 +/*
-+ * Make the event return to @func as if it executed a CALL that returns to
-+ * @ret. The caller has already pushed @ret on the regular stack.
-+ * If int3 does not emulate a CALL, the dummy shadow stack frame is popped
-+ * at FRED_EXIT \ssp=1 before ERETS.
++ * Safe-RET sequence system with X86_FEATURE_KERN_SHSTK.
++ *
++ * This does not need to adhere to constraints of
++ * handle_interrupted_saferet() since none of the FRED enabled systems
++ * need Safe-RET mitigation. It only exists as a precaution for systems
++ * that enable kernel shadow stack and somehow lands here.
++ *
++ * If this ever needs a handle_interrupted_saferet() like handling,
++ * check if incsspq has been handled or not, and if it hasn't been
++ * handled, use the FRED event frame to pop the shadow stack by
++ * redirecting the SSP on top of the frame and continue as usual.
 + */
-+noinstr void regs_emulate_call(struct pt_regs *regs, unsigned long ret, unsigned long func)
-+{
-+	struct fred_shstk_entry_frame *ssef;
-+	struct kernel_event_frame *frame;
-+	int frame_size;
-+	u64 *raw_frame;
++SYM_CODE_START_NOALIGN(srso_alias_safe_ret_shstk)
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++	movq	%rcx, (%_ASM_SP)
++	movq	$0, %rcx
++	rdsspq	%rcx
++	jrcxz	1f
++	movl	$1, %ecx
++	incsspq	%rcx
++1:
++	movq	(%_ASM_SP), %rcx
++#endif
++	lea	8(%_ASM_SP), %_ASM_SP
++	UNWIND_HINT_FUNC
++	ANNOTATE_UNRET_SAFE
++	ret
++	/* End of Safe-RET sequence */
++	int3
++SYM_FUNC_END(srso_alias_safe_ret_shstk)
 +
-+	regs->ip = func;
-+
-+	if (!cpu_feature_enabled(X86_FEATURE_KERN_SHSTK))
-+		return;
-+
-+	WARN_ON_ONCE(user_mode(regs));
-+
-+	frame = container_of(regs, struct kernel_event_frame, regs);
-+
-+	ssef = frame->ssef;
-+	if (!ssef)
-+		return;
-+
-+	/* Someone else emulated a CALL for same frame? */
-+	if (WARN_ON_ONCE(frame->fred_exit_work_flags))
-+		return;
-+
-+	/*
-+	 * Return frame must be right below the FRED frame
-+	 * else FRED_EXIT will not be able to recreate the
-+	 * SSP correctly. Leave breadcrumbs if we #CP.
-+	 */
-+	raw_frame = (u64 *)ssef;
-+	frame_size = sizeof(*ssef) / sizeof(u64);
-+	WARN_ON_ONCE((u64 *)ssef->ssef_ssp != raw_frame + frame_size);
-+
-+	frame->fred_exit_work_flags |= FRED_EXIT_EMULATE_CALL;
-+	wrss(func, &ssef->ssef_lip);
+ SYM_CODE_START_NOALIGN(srso_alias_return_thunk)
+ 	UNWIND_HINT_FUNC
+ 	ANNOTATE_NOENDBR
+-	call srso_alias_safe_ret
 +
 +	/*
-+	 * Consume the SSP and move the rest of the FRED frame aka
-+	 * { LIP, CS } up by one slot. This is how the shadow stack
-+	 * looks at the end:
-+	 *
-+	 *   +-----+			+-----+ <--- Top of Shadow Stack
-+	 *   | SSP |			| LIP |
-+	 *   | LIP |		->	| CS  |
-+	 *   | CS  |			+-----+
-+	 *   +-----+ <- SSP points	| RET |
-+	 *   | ... |    here		+-----+
-+	 *   +-----+			| ... |
-+	 *
-+	 * Since SSP should always point 3 slots below, a new frame is
-+	 * synthesized at FRED exit to reconstruct the SSP making the
-+	 * FRED frame whole again before ERETS.
-+	 *
-+	 * XXX: One wrss() call can be reduced by doing "ssef_lip"
-+	 * overwrite during the movement but keep it simple for now.
++	 * Switch to kernel shadow stack handling before
++	 * it is toggled on.
 +	 */
-+	for (int i = 0; i < frame_size - 1; ++i)
-+		wrss(raw_frame[i + 1], &raw_frame[i]);
++	ALTERNATIVE "call srso_alias_safe_ret_shstk", \
++		    "call srso_alias_safe_ret", \
++		    ALT_NOT(X86_FEATURE_KERN_SHSTK)
 +
-+	/*
-+	 * Populate the ret frame and consme the FRED frame
-+	 * pointer so no other emulation is possible.
-+	 */
-+	wrss(ret, &raw_frame[frame_size - 1]);
-+	frame->ssef = NULL;
-+}
-+
-+/*
-+ * Make the event return to @ip as if it executed a RET. The caller
-+ * has already popped @ip off the regular stack.
-+ */
-+noinstr void regs_emulate_ret(struct pt_regs *regs, unsigned long ip)
-+{
-+	struct fred_shstk_entry_frame *ssef;
-+
-+	regs->ip = ip;
-+
-+	if (!cpu_feature_enabled(X86_FEATURE_KERN_SHSTK))
-+		return;
-+
-+	WARN_ON_ONCE(user_mode(regs));
-+
-+	ssef = container_of(regs, struct kernel_event_frame, regs)->ssef;
- 	if (!ssef)
- 		return;
+ 	ud2
+ SYM_CODE_END(srso_alias_return_thunk)
+ 	.popsection
+@@ -394,6 +467,20 @@ __EXPORT_THUNK(entry_untrain_ret)
  
-+	/*
-+	 * Return target should point to the old SP on top of the shadow
-+	 * stack that was popped from the regular stack.
-+	 */
-+	if (*((u64 *)ssef->ssef_ssp) != ip)
-+		return;
-+
-+	/* Point the SP on the frame to the new SP one frame below. */
-+	wrss(ssef->ssef_ssp + sizeof(unsigned long), &ssef->ssef_ssp);
-+	/*
-+	 * Set return ip on frame to the new return target such that
-+	 * return from FRED frame jumps to the target.
-+	 */
- 	wrss(ip, &ssef->ssef_lip);
- }
-diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-index 30aa8369957e..01b16dcd0d8c 100644
---- a/arch/x86/kernel/traps.c
-+++ b/arch/x86/kernel/traps.c
-@@ -466,9 +466,9 @@ noinstr bool handle_bug(struct pt_regs *regs)
- 	 */
- 	if (handled) {
- 		if (regs->ip == addr)
--			regs->ip += ud_len;
-+			regs_set_return_ip(regs, addr + ud_len);
- 	} else {
--		regs->ip = addr;
-+		regs_set_return_ip(regs, addr);
- 	}
+ #ifdef CONFIG_MITIGATION_CALL_DEPTH_TRACKING
  
- 	if (regs->flags & X86_EFLAGS_IF)
++.macro FIXUP_CALL_DEPTH_SHSTK
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++	push	%rax
++	xor	%eax, %eax
++	rdsspq	%rax
++	test	%rax, %rax
++	jz	.Lshstk_skip\@
++	movl	$16, %eax
++	incsspq	%rax
++.Lshstk_skip\@:
++	pop 	%rax
++#endif
++.endm
++
+ 	.align 64
+ SYM_FUNC_START(call_depth_return_thunk)
+ 	ANNOTATE_NOENDBR
+@@ -417,6 +504,7 @@ SYM_FUNC_START(call_depth_return_thunk)
+ 	.endr
+ 	add	$(8*16), %rsp
+ 
++	FIXUP_CALL_DEPTH_SHSTK
+ 	CREDIT_CALL_DEPTH
+ 
+ 	ANNOTATE_UNRET_SAFE
 -- 
 2.43.0
 
