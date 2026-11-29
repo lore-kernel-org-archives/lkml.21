@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940506;
-	b=z9fJ72vVlQivYGzeOW8JN9EtmOWj1UcLA7WzaA8ewjo9ZXDB8Pfleyltcq5k8xUhmCsC
-	 WdNzWaVu3L81K4AMk68uiHV/QKZxwzBkmy/X4bb4L8qauDZO7AsatQpfWauOWIjmILicv
-	 +rxpUFiW5gEK0o/IvHW2ER29n8WMMYRt2L0/T8OFg0Aeqrs9Z1v5vvgGOjDvXOlVGXdX2
-	 AXNUFYahYMJhutsFHkX6h/eI/8427hIyHszhdKwNsrYpfzHSVD8Udp+zK4jiR4err20mB
-	 wIXRhVMUftvunqz1NTsQ1YJG19iMcyUCKTzEbfEUFupOu67+hVHRlWYQX3KwS60LnIg==
+	t=1795940594;
+	b=iwiOmtuCiD/F3s/lbG03xpcRU2u+1A2XIBJLX/pdAQ0x6dOLw6DlXjN7CElsSYDQ3x81
+	 pxklK8FZxVOD/Cbkwk2ZvWx5eadzgQ7IvDch/NdkG7NSlfAh+Ph/TeYKg7Zlo7WhbDPIP
+	 Y6U/fuchjllJ4/KdXkzSeRv2gLu9ga+AEwxagvEVsAfnXUj1tQsGOrbSTBcJmbjpHLM3U
+	 WN8+ITHlUqW/OpxP0ry/fJHLoKCPKXn2cqz0XuumrIyDT3w7lYiIWFZ7Q+CuJCTjy6Jwo
+	 t4YKHJkx94jFqMYHtSLicaZno/PT8u7g3dUZXWxq87VNIoWmhmH7n4P1RQAJBPeqpRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940594;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=V8EbwZyTls8Oi9/yykS5nOHHNk3Sp2h3czeoVYCOr+k=;
-	b=aHRqzQOEWTx8CLoiFpLJt21RddZtRdXnzD97JlZbyWN077n1YEZw8/GWHbn1AEeFFtIP
-	 GAY/4a5XX0abX0pd2WB/CrBOl0ZLKTeSvHEhrdPbP5AFuvmWki83N3I32Vduzy8/YjZtC
-	 3AMe3V+8MXiEMg0sWWujFYswrI0lZbmazKTfjHZu4lZQeZKHr4u2k+gVjO6xOO/atbDuQ
-	 YYAmxIznUYSTpnVRuK1WBhnL6jrHXTP2IGzKh2oz0xV6ZRGWjRwQsDOOggoR2qkHMI03Z
-	 bFS8CUNd40zaAE1+/Y2dHBxhkSDk4BzsoUbgTzfbtUapnq143oM53O5vF2qwy4lZkNg==
+	bh=VAxXv+8Prko5eoV+TQWlSzG1k66pXd2uB92r0HzXaDE=;
+	b=RFlrI/pkKUKipe5PN0WQDBXym55zR4O0XCJ/FbNoceDx1wpD1efUbo9xVwXv+3vQ2LEm
+	 KyhUAEfmCxmCLfqpERObJbN1ODqP4S9GRsA8xwTHARANQiHdRGKkS8b505KoVlQv93ZpB
+	 SeddQ6soqP9HE8bGySGIlYANq/3ElLnK4B1Mp9KNMQ+MufBq1JgTLa9e9XK/KxeLzuq2M
+	 mY24V7ctTgsukOsO1q1VyGom6bngkL6Q6oL3b0VKQcQLBmFW/w673UIWihn8kz6hkyGzx
+	 LHsnyRr+hUg60IZwvQzDf2u0rVID8EwwrxY+IJiq9YdIxUBGRXNAiP8smYfmODriFtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvc5i809;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzTCS5TG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B110606A31C;
-	Sun, 29 Nov 2026 08:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10212606A327;
+	Sun, 29 Nov 2026 08:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvc5i809
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54211F00896;
-	Sun, 29 Nov 2026 08:21:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzTCS5TG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1DF1F00896;
+	Sun, 29 Nov 2026 08:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795940506;
-	bh=V8EbwZyTls8Oi9/yykS5nOHHNk3Sp2h3czeoVYCOr+k=;
+	s=k20260515; t=1795940593;
+	bh=VAxXv+8Prko5eoV+TQWlSzG1k66pXd2uB92r0HzXaDE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nvc5i809L/0duZSJdcLu61GpB8mwq+OGlMCtV6MJoWF50brNLsDSgdZoPfxwXGkSI
-	 e3OBCpKwPUjH0+2HDrm5dSMaCB3360tCv3VMWdlr+Nks1IG4Eo4OgcKE/zsqOiR1E9
-	 Ta6MRj5cvrMxEulv7a+ZxPyXm2wmNphECbkDBJEIfkBcz7caprL3F4MZAEp7xiV0yP
-	 tyC/C9V7wVu17xnGbk1jzxNqFF6oj5BXcJe6DIawN+KTK5o00YblAJYw50w6KT0Uc9
-	 Ezl1mQQ7Bv6yQcCmcy8MOxowpF79T5/546s61QBJ+SJ7wqEsn2H57MCNPDxh/tcG0C
-	 gCix4qM0seccw==
-Message-ID: <ff2d08c5-a39a-436f-b079-85e1f918f84e@kernel.org>
-Date: Sun, 29 Nov 2026 09:21:39 +0100
+	b=ZzTCS5TGvuxAuCQ7fHF07g6vp8kHgJfqd7/uzxbnJUpeXhEolgEcrzrFkGSEhT4/0
+	 b3dt8cUuVutpMyMMmEetoB16tqJ1UniqANRIoxt+oKIoFLJGsWDh+snprlbbRvuvy+
+	 2opLR2jc0g+8lhTwGxzMoNXnvbF8gc/fOl7ylxka8+5K6xK84CIcTWnvQFpjGOIbzR
+	 RETlpl3y88G736RzhpT6kUpeg+oH21BDIB0vP+DH8DGMgsQqKRlgNhYWM+jCb7HFst
+	 BQ7o3qrSet5QMLawaywfTYK5VeEIjj4qcc+TtuREWwX8nZ7zzv9JB+y1NuaOXIxQBm
+	 E481lwfD8u8qA==
+Message-ID: <e288a359-8d00-49bd-99ac-eacea104f856@kernel.org>
+Date: Sun, 29 Nov 2026 09:23:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,22 +52,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/3] dt-bindings: edac: Add Xilinx XilSEM
-To: "Veggalam, Rama Devi" <rama.devi.veggalam@amd.com>
-Cc: "bp@alien8.de" <bp@alien8.de>, "tony.luck@intel.com"
- <tony.luck@intel.com>, "Simek, Michal" <michal.simek@amd.com>,
- "robh@kernel.org" <robh@kernel.org>, "krzk+dt@kernel.org"
- <krzk+dt@kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "james.morse@arm.com" <james.morse@arm.com>,
- "mchehab@kernel.org" <mchehab@kernel.org>, "rric@kernel.org"
- <rric@kernel.org>, "git (AMD-Xilinx)" <git@amd.com>
-References: <1795313124-2138932-1-git-send-email-rama.devi.veggalam@amd.com>
- <1795313124-2138932-2-git-send-email-rama.devi.veggalam@amd.com>
- <20261122-devout-ant-of-tact-31896b@quoll>
- <SJ2PR12MB81365438AEB5464EF8D2B9E4CE412@SJ2PR12MB8136.namprd12.prod.outlook.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: display: panel: Add Novatek NT37802
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Jayant Shekhar <jshekhar@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261109-jshekhar-nt37802-v2-0-a8e9efdcabd7@oss.qualcomm.com>
+ <20261109-jshekhar-nt37802-v2-1-a8e9efdcabd7@oss.qualcomm.com>
+ <9b05fd08-7bfc-462b-81b8-a560350f4235@kernel.org>
+ <c19f662d-8d04-47c9-a458-838e46521f2d@oss.qualcomm.com>
+ <6f256993-24e5-457e-bcba-7bad2defc9ee@kernel.org>
+ <1e6971ec-41a1-4195-a46c-d267e1ced071@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -113,24 +115,67 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <SJ2PR12MB81365438AEB5464EF8D2B9E4CE412@SJ2PR12MB8136.namprd12.prod.outlook.com>
+In-Reply-To: <1e6971ec-41a1-4195-a46c-d267e1ced071@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 27/11/2026 08:01, Veggalam, Rama Devi wrote:
->> Odd, you need to explain the reasons for deviating from the rules.
-> [Rama]: The node describes the XilSEM region in the PLM
-> run-time configuration area, which has the same register layout on
-> Versal and Versal NET. The only difference, the firmware event IDs, is
-> selected by the driver at run time, not from the devicetree.
-> So, I used one compatible. If you prefer SoC-specific compatibles, I can use
-> xlnx,versal-xilsem and xlnx,versal-net-xilsem. Please suggest.
-> I will add these in the next version.
+On 27/11/2026 05:58, Jayant Shekhar wrote:
+> 
+> On 13-11-2026 13:19, Krzysztof Kozlowski wrote:
+>> On 12/11/2026 10:37, Jayant Shekhar wrote:
+>>> On 09-11-2026 18:48, Krzysztof Kozlowski wrote:
+>>>> On 09/11/2026 07:27, Jayant Shekhar wrote:
+>>>>> Document the Novatek NT37802 AMOLED DSI command-mode panel.
+>>>>>
+>>>>> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>>>>> ---
+>>>>>    .../bindings/display/panel/novatek,nt37801.yaml    | 49 ++++++++++++++++++++--
+>>>>>    1 file changed, 45 insertions(+), 4 deletions(-)
+>>>>>
+>>>>> diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+>>>>> index 1b38c1d0af68..be318cc84d52 100644
+>>>>> --- a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+>>>>> +++ b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
+>>>>> @@ -4,26 +4,30 @@
+>>>>>    $id: http://devicetree.org/schemas/display/panel/novatek,nt37801.yaml#
+>>>>>    $schema: http://devicetree.org/meta-schemas/core.yaml#
+>>>>>    
+>>>>> -title: Novatek NT37801 AMOLED DSI Panel
+>>>>> +title: Novatek NT37801 and NT37802 AMOLED DSI Panels
+>>>>>    
+>>>>>    maintainers:
+>>>>>      - Krzysztof Kozlowski <krzk@kernel.org>
+>>>>>    
+>>>>>    description:
+>>>>> -  Naming is inconclusive and different sources claim this is either Novatek
+>>>>> -  NT37801 or NT37810 AMOLED DSI Panel.
+>>>>> +  Naming is inconclusive and different sources claim the NT37801 panel is
+>>>>> +  either Novatek NT37801 or NT37810. The NT37802 panel uses the same common
+>>>>> +  DSI interface and regulator supplies, and additionally requires EXVDD.
+>>>> What is EXVDD supply? The example DTS suggests it is something fake.
+>>>
+>>> Its not fake, it would be something like below:
+>> OK, how is the pin named on NT37802 side?
 >>
+>>>       display_panel_vdd: regulator-display-panel-vdd {
+>>>           compatible = "regulator-fixed";
+>>>           regulator-name = "display-panel-vdd";
+>>>           regulator-min-microvolt = <1100000>;
+>>>           regulator-max-microvolt = <1100000>;
+>>>           startup-delay-us = <233>;
+>>>           gpio = <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
+>>>           enable-active-high;
+>>>           regulator-boot-on;
+>>>           pinctrl-0 = <&sde_disp0_vdd_active>;
+>>>           pinctrl-names = "default";
+>> Looks like something for backlight honestly.
+> 
+> 
+>   This is a panel power connection, not a backlight supply.
+> 
+>   Its purpose is to let the panel use a system-provided DVDD rail.
 
-The rule is SoC specific compatibles, see writing bindings. If you want
-to deviate from the rule, you need proper reason. Lack of difference in
-interface is not really a reason or at least feels heavily incomplete one.
+VDD is already in the binding, so that's why this looks suspicious.
 
 Best regards,
 Krzysztof
