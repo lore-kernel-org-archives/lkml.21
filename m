@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977630;
-	b=f4nRW0lvUnby5NAmg65oOA3p0m96W9xIvwbZ44Iw8dkCwJee4FFu/t+Puvmp/JiNQ7Oy
-	 QMqnTyamis97vI007Z92UfIzUBPDC8YoxoDATVkF/jDZAd3fQSY+KpXMAQUgBPvXxndl7
-	 pwHfBiD+wA8bHOaShYcaOfF9F+/ugqtCjv/3edrTFlo8skMxgcrUAVicTCosjYy19PO4i
-	 GNoeRhVF3uXG20KMbQvPQEfDetoWczT+2z9CU/hrl4osP+3VKJXJSofWAZO35/pvdsrRs
-	 ScgqYI9DWbWluOJR+lyS429OkcfAo1kxbQ2taaYw+Qv3L/zpUO/n4ls/5pJLNC4jwgQ==
+	t=1795977659;
+	b=QCTZzHAvpz/6S8177F4wrXNF+OVZypxO4fHGWXNAmUHiIUe+XQzT2/WV0I3I8MtAN7Bm
+	 nmEKvekGsHRDySatui600cwCvwtR3Lm1uiJRdJ5/vdppSBDbtXYU48S3pVjhAuYgV90on
+	 vhTuzl+YFzQbARre2fxErNO2ZyY/6hPJCiJ4kmCyilPy94LoLKDcY07+ihFeeRxPSjt60
+	 lhe3mfcetoSeuyzpgU8tCDGEs2VfiF1g7VdIc8f8loTwnHCY9tdZ8nkZnjUAeJaFsh4sV
+	 5lVvIGq6Zr5yBb8vC8hSUuj2AMead3aX3s4Bn/u6WQloqTh9T40MEM3NwMJI5yl8moQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wkuWXirO9MB+z1wt98gZA2b7Kaxnt/YYa+5i29Q1yGY=;
-	b=MFmpKvuFWHqtzVMaagiuWkMELL+HaLXYgqDe8LFfwBCNI9bTm9gju0mN+x6C0+4b+F+a
-	 L9y6wFa0sDwtTe609Xc7pSGpMkAaHfQALw+sm9MBKTm6w2nNPK3zXv9tQOq5HIIuHuXnW
-	 dmgR8+DgPLSgHfJ5wSFUlTmJamN0G52pERUiFpaFc9GHoYx/K/UBxZhJHBMDevido2uIt
-	 BzSeV/bSPs1oQzg8ddvYkiQvXcokxOL/sAMxZyShOLzUfQkjWoIUmCRETPztrZKgIGZ56
-	 eulSuXBApCqyxHNVNXAcGC4pq8lELbl6jFIElSNnJhGG0XuR2B0oAYSvcwH0d5AcLRQ==
+	bh=2mYu/D2Q8uAv/MyzaVa2x3VUiTxuFK5+ZR8Jt7QO8Yw=;
+	b=WG03p9OcYGCeQw8W0mZHvy/idHw1bA9nbSAVXc9Ye8SFzq6VCqVk1IqG7UrVFJIiQrcg
+	 A6g4Nb6aASXV6UWC8JhZcKVFvD5AbJPaUPZKA8BqqZ3OFs9THBQiTwcoFD5hDxJkM6R3k
+	 yZD2F5qpZmpKjNTITQK7dSehAn6kB/DCbk+gwtHOx7RUT/bqEGRi/7CRpOoVXQwHCMUNL
+	 lmRAsH9HqsvuSmLmB94VNctjpl3HuEZ2CNgRgvQc6F3DoZYRRz+IhDpQ72p2HBfp61jJR
+	 qHmHOmX9NxNNaXcmaOYGquW7VOn1KiZLhqheDpiDZQVK28Ojm+Sr3XsjQR9ycIXUJrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAe3aIWI;
-	arc=none smtp.remote-ip=209.85.161.50
-Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
+	dmarc=none header.from=layalina.io;
+	spf=pass smtp.mailfrom=layalina.io;
+	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BjEnbndy;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781DD606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:40:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 781DD606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABE5606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BABE5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TAe3aIWI
-Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71ae5389c00so6113488eaf.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:40:29 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BjEnbndy
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so39260845e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:40:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795977628; x=1796582428; darn=vger.kernel.org;
+        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795977657; x=1796582457; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wkuWXirO9MB+z1wt98gZA2b7Kaxnt/YYa+5i29Q1yGY=;
-        b=TAe3aIWIuVlpKqlUU6v30cK2e4oNOCAcpGFbnsfaKiGJjL/+4mbt3SC3zs0/Ww+irh
-         Y/y/m1A0wA0g9S9vcyVATeoDzuk+BeR8lYzrOwhO9sJpx/SQGty9FBPROI0YAW4fYaf+
-         Z5Tfd/2oV9xfI8WV6XTLDd3leb6agpXxf3/YdtSu6hw9kSHllnTozjj0oA9kpvrT+XZB
-         dtMW0yv4gKvW72+mgK0SwF4Ht5g9rXrcvg9Y7nHVUA/ek+Yp1E2FPaa9Ab+lC0iSJDtY
-         kHRzlvsdp9OWQxfQQ9qyCAwifzY+QOgC6YJ/VqHXxaDjGu449HRmgLsvjZsginSVv58c
-         8FkA==
+        bh=2mYu/D2Q8uAv/MyzaVa2x3VUiTxuFK5+ZR8Jt7QO8Yw=;
+        b=BjEnbndyMhHRu4908rL3d8sXLDOOWAuTzkerv/LWbGN/kFx7P/MthGih8PK07tBE8G
+         UdwXxyEzzx+F567SEdGpsgVMbvyQqmE/dJGb2rsMR7VOtlhU5pd8YjgaORxWNiFXugdS
+         oJOEMQwV2sReLYyJWG6zqQXKdcBs5MmAqgnSxenSUExzSCzodZ8/uxleO3PBiEAsD+nB
+         yLKDJR0/4lyHL1oNVZ/vW7Wnh8f4le9vYzwfrBnMwI9BHPXok2+QxSJc6lJgbZN/dhis
+         3SI5nxOTGZJKS7Shc2n57r4/6joBAU4seEsGrUNN5K70C9LmrDiF/0b8uYnX09bEI6am
+         Zeqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795977628; x=1796582428;
+        d=1e100.net; s=20260707; t=1795977657; x=1796582457;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wkuWXirO9MB+z1wt98gZA2b7Kaxnt/YYa+5i29Q1yGY=;
-        b=FBDTqCuNfGLl7l530p6+OGtvQjZKMbkMrD/coLnge+3KRWoa7UawfbV0lm26Q3R0tR
-         wcIdtXxrlCC0i+xMDoW3BCSw7YnQrEIeyrTUsVwpWfJV0I0XReug1WKnj6n+GTx5go//
-         Uq9IxVqjry24pwwpt1fUNEkRtukIgD+9VzCTsIYG2WEikghW1VUcpE1XxSYppfVt4Cdd
-         9apr/sbPFtkyuN50RaFD9DCGpUaSb2lrdZZRAlqbdOeNG3EWzXeqmUYYhOdB9xh7GcwO
-         BNAnx+MAKeJ8NRETzrxfRcwuunLVQXtUA/LKLYM38VYeDrYWv3FCOvjPYQ7Fg9RilrBI
-         bu8A==
-X-Forwarded-Encrypted: i=1; AL+hErFj3JDAXiXap2sO+zhh9Lazla7wMPTBN99c4GGjVJ7t85hYenRDnYXFCqzvxKO6Nz8LQEF91dQi177UmhE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1b4IAQlNUCfcAIbA1ZrnYdUzVEeWSSTI+alS7jo3StQg1TZol
-	VCJcAIN+HrXUjUsy00WKHXVzuCznLsBoQWqoLbNYt5kd1WyyJH+Yu9kW
-X-Gm-Gg: AZFdTZdjsT4u7XoPor3nCv6PS1YML/6I8wg36KPzn4vnv4peOxukdwyxUa0RSUUc31a
-	0kytJzFyuOceVl21fKpsm/mqUM4t6GhOzqhdId/vhbHxlnTB5OX6YB8b7VHSATxjOlKOuhgJPc3
-	vTYB9AlOW/Hd5cSy4sGinIN9BqeeAnmUvkr6IPwdXDQXTWFuVl6WjxBloT95KrefMVVBlM2+CVE
-	Zp+ZwsizUBZFc7Tb99LmV+3dHvZwdsp8MMGlFwMcisx3yLhFjmIZLrL1AyunZqY+NJzEd9NpWHT
-	KwfGlqy4Wzldh8wqBwOwFIwF2eQ5OvwbY1VBIMCoT0UbBg/cGIhYQy/ANukNMhmcoV6M9iE9QAj
-	yp3lYTFRKhQ1Oxdr1AxyU9AGZCPltwEsv1Akmv+o2xvQ+iekV17SfYrFzsOARyDFll/oWQ8mYzb
-	Z+tN8x1ZGcS0SyqFOq+kEBaqzKJ4At+a0DugEBwIHlx9XN2wPmgvDmdZjzpJ7XtASoFYnETf4uz
-	+7s8mIbwHXbQRu3zJZL3aufLwKApLYXOxPyNxbBhk7mfqFFaJq2u2j/Th/ebJbNO+yPcX/ADO4G
-	JMkhOLLG+TbGlatwknfQ3X6PvXaZ8q3QosLKq3MvLMu5pSC/6o+I7PtafH06m8KxipWJ1CHi6x2
-	w3y5srt0SDZ9RGUpqksA2jWlR1HlToEMLkJyLLriTC6o0cHD+Iqp0vxKDPzkiEv0F3RJP4ivQQ6
-	Z9uSv1/Y1kpRxXCQ==
-X-Received: by 2002:a05:6820:1342:b0:71b:3fec:3915 with SMTP id 006d021491bc7-71b3fec4aa6mr24409096eaf.64.1795977628264;
-        Sun, 29 Nov 2026 10:40:28 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b37c52ae6sm20770887eaf.0.2026.11.29.10.40.26
+        bh=2mYu/D2Q8uAv/MyzaVa2x3VUiTxuFK5+ZR8Jt7QO8Yw=;
+        b=yerdH1dC+Dd+PbG/MGCkVI5xe3e8hdYCWgnIamp/9n+V2j/NC7o1ZmL+LAszn0BngP
+         JWnSueCjt8mhXFUxBnuDFu+WxJnhE64Se3/qmjZkvKXgSbuuvuW5v/c7Da29cXIDCM5s
+         hRWNjrvRThLyqw1F81c0emZokRn/yg4r4dw9s5G6tfZvnf2NdBwwWYQmTVrwHhK92TZp
+         S5BfsM4sZcxDnm/kb0yV7Vl/5Dnr2ONucJj/DJEngXju8ncqkIFPxA/dsolxcCA7DwpV
+         Zoy6WvMfn9R7MaBhPQ97mIgz4Oo0K9Qf2N1n6YoZ3TkJI1OynqpabQkcu3C+r/bR5N4a
+         p+kA==
+X-Forwarded-Encrypted: i=1; AL+hErE4DdKqpGCENZ8OAUpF/J+CSn2IqmoGXB3e45+63TXv6n+WJw9VO0arPNA5TvE1OIjTxDTrqW7x0m/DWUc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2xBxsCcUrVzCI1n3+SZKkEu/0QpUdEPezIxMjgTyeIFRoXsPl
+	NA9tanDujb+ZzPtVJt5RZQjI8xXlr12gKMjdDiBMdFsSF/blw6opk6eQG+Lk4D0ZZ+w=
+X-Gm-Gg: AZFdTZdDIl82z63SjADwwuQgL6WWTBTpD0vpcd66M2fPoJFIiqGqSMSBWmRS7v1E3JO
+	8Xd9AyLYGtIuDTivElV0SGRx6d6DUHyviZHBGplCtqUm1M4eLLQETw5ABv/t/hYXXoyCqZmXZ3k
+	f4R0qd7liY04e4vELHy2LjFCbz0u4pCcSWtNY7Grpfjfl+3pn4Zb0plDl9rW6nQ/H9AZBq47vQu
+	KDjed9hYkidaOPYW1xSSntcmt7UtLI85Ftlint79ku3TQGEG1z9V102qGDmiExfWrjYmVoM3uJc
+	84OUSE5lnTdI0UeOSyqk5mb4uzB5aw/kieQfZN/gYRlTMc4Z4MbXEUcH0Pj1AuPqjjGMV401wHR
+	StGSmzMbh6Laf6ZBaAfwnrNokg6J16IExZgVX4XHrYSJGu/E3QjEBSb0xWDtLBT/AqLoz1JE0aZ
+	LPkaAHTyTFYl5EHJTgaFpKuwScuaM/zyBINSq6BEU77TFe2XvRx0f3LDZ4P03Dd1DbbMQlwpOa0
+	Iao+zv62WFJ0A76lETsIE2019HCXPnb0oxC4+iLHVkN5cZK9GRRRdRE6CvsGM5aqztk7xFPAA18
+	G+8iYi33RT8pA3RJmmRULAm946ZAKSmdGFXErU/LmjmsyD7a69Fwh//d7WM1S00LbFcRORBVCq9
+	qZIhCG7h1
+X-Received: by 2002:a05:600c:5249:b0:4bb:665c:a078 with SMTP id 5b1f17b1804b1-4bb8893a89bmr630397065e9.28.1795977656587;
+        Sun, 29 Nov 2026 10:40:56 -0800 (PST)
+Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm490361645e9.1.2026.11.29.10.40.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:40:26 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Michael Kelley <mhklinux@outlook.com>,
-	Emerson Busson <emersonbusson@gmail.com>,
-	linux-hyperv@vger.kernel.org,
+        Sun, 29 Nov 2026 10:40:55 -0800 (PST)
+From: Qais Yousef <qyousef@layalina.io>
+To: Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Stultz <jstultz@google.com>,
 	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] uio_hv_generic: Close the channel on remove if it is still open
-Date: Sun, 29 Nov 2026 18:38:53 +0000
-Message-ID: <20261129184024.1092604-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Qais Yousef <qyousef@layalina.io>
+Subject: [PATCH v9 0/3] Fix uclamp race against non atomic static key enable
+Date: Sun, 29 Nov 2026 18:40:49 +0000
+Message-ID: <20261129184052.15594-1-qyousef@layalina.io>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,131 +104,110 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hv_uio_release() closes the VMBus channel when the last file is closed,
-and hv_uio_remove() then frees the ring buffer. But once
-uio_unregister_device() has run, the uio core no longer calls
-->release() for files that are still open. If the device is unbound
-while a process has /dev/uioX open, the channel is never closed:
+More sashiko races addressed..
 
- - the host keeps the channel open and the ring GPADL established;
- - hv_uio_channel_cb() stays installed, and dereferences a NULL drvdata
-   the next time the host signals the channel;
- - after the driver is bound again, opening the device fails, since
-   vmbus_connect_ring() finds the channel still open.
+Changes since v8:
+	- Hopefully fix the last race reported by sashiko in
+	  uclamp_update_active() for delayed and throttled tasks.
 
-hv_uio_remove() also frees the ring in that case. In most VMs the pages
-happen to be leaked instead, because ringbuffer_gpadlhandle.decrypted is
-still set. A channel with a confidential ring buffer never sets it, so
-there the pages go back to the allocator while the GPADL still covers
-them. The same happens when vmbus_disconnect_ring() fails in
-hv_uio_release().
+Changes since v7:
+	- Reorder the series so the fair bandwidth control fix is before
+	  the static key fix.
+	- Address Sashiko's comments about potentially missing cpufreq
+	  updates and not handling delayed tasks properly.
+	- Handle Christian's point about the WARN_ON_ONCE() if
+	  uclamp_update_active() is called when a sleeping task has
+	  imbalanced .active set due to static key race condition.
+	- Re-introduced the Fixes tag.
 
-Close the channel in hv_uio_remove() if it is still open, and hold a
-reference to the uio device until then, as hv_uio_channel_cb() uses it.
-A process may still have the ring mapped, and uio maps it with
-remap_pfn_range(), which takes no page references, so keep the ring
-memory in that case. Keep it too when closing the channel failed in
-hv_uio_release(), as vmbus_close() does, and warn when the ring is
-leaked.
+Changes since v6:
+	- Use uclamp_rq_set() in init_uclamp_rq() to preserve
+	  WRITE_ONCE() annotation
 
-Fixes: cdfa835c6e5e ("uio_hv_generic: defer opening vmbus until first use")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-Tested on 946d9ed1aa02 in a KVM guest with QEMU 11.2's VMBus emulation
-(-device vmbus-bridge -device hv-balloon, Hyper-V enlightenments), with
-KASAN. The hv-balloon device is bound to uio_hv_generic through new_id;
-a test program opens /dev/uio0, maps the ring and negotiates the
-protocol version and capabilities with the host. The device is then
-unbound while the file is still open.
+Changes since v5:
+	- Drop patch 3 to partial revert subtracting rq->nr_running for
+	  RT throttling.
+	- Drop fixes tag from patch 1 as the series now is partially
+	  fixed and not suitable for LTS.
 
-Without this patch, QEMU sees no CLOSECHANNEL and no GPADL teardown;
-binding the device again and opening it fails with -EINVAL; and when
-QEMU then sends a DM_BALLOON_REQUEST, the guest crashes:
+Changes since v4:
+	- Fix problems in fair/RT throttling logic that were exposed by
+	  the original fix.
 
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN PTI
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:uio_event_notify+0x1a/0x80
-  Call Trace:
-   <IRQ>
-   vmbus_chan_sched+0x38e/0x4d0
-   __vmbus_isr+0x58/0x260
-   __sysvec_hyperv_callback+0x3e/0x70
-   sysvec_hyperv_callback+0x6b/0x80
-   </IRQ>
+Changes since v3:
+	- Fix Sashiko report about force_idle paths where
+	  rq->nr_running is not 0 highlighted by Christian
+	- Update patch 1 commit message to reflect jump_label call
+	  sites on the same CPU might not be updated atomically too
 
-With this patch, the channel is closed and its GPADL torn down at
-unbind, the new warning is printed, the device can be opened again after
-it is bound again, and there is no crash. Unbinding after the file is
-closed works as before. The confidential ring buffer case and a failing
-vmbus_disconnect_ring() were not tested.
+Changes since v2:
+	- Use uclamp_rq_is_idle() instead of scanning buckets to detect
+	  imbalance
+	- Do some cleanup on accessing the flag as an additional patch
 
- drivers/uio/uio_hv_generic.c | 28 ++++++++++++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
+Changes since v1:
+	- Fix kernel test robot report due to missing static inline in dummy
+	  definition of init_uclamp_rq()
 
-diff --git a/drivers/uio/uio_hv_generic.c b/drivers/uio/uio_hv_generic.c
-index dff92dcbb10d..bf6a78bcf369 100644
---- a/drivers/uio/uio_hv_generic.c
-+++ b/drivers/uio/uio_hv_generic.c
-@@ -55,6 +55,7 @@ struct hv_uio_private_data {
- 	struct uio_info info;
- 	struct hv_device *device;
- 	atomic_t refcnt;
-+	bool keep_ring;		/* the channel may not have been closed */
- 
- 	void	*recv_buf;
- 	struct vmbus_gpadl recv_gpadl;
-@@ -240,8 +241,11 @@ hv_uio_release(struct uio_info *info, struct inode *inode)
- 	struct hv_device *dev = pdata->device;
- 	int ret = 0;
- 
--	if (atomic_dec_and_test(&pdata->refcnt))
-+	if (atomic_dec_and_test(&pdata->refcnt)) {
- 		ret = vmbus_disconnect_ring(dev->channel);
-+		if (ret)
-+			pdata->keep_ring = true;
-+	}
- 
- 	return ret;
- }
-@@ -385,15 +389,35 @@ static void
- hv_uio_remove(struct hv_device *dev)
- {
- 	struct hv_uio_private_data *pdata = hv_get_drvdata(dev);
-+	struct device *uio_dev;
- 
- 	if (!pdata)
- 		return;
- 
- 	hv_remove_ring_sysfs(dev->channel);
-+
-+	/* hv_uio_channel_cb() may use it until the channel is closed */
-+	uio_dev = get_device(&pdata->info.uio_dev->dev);
- 	uio_unregister_device(&pdata->info);
-+
-+	/*
-+	 * The uio core does not call hv_uio_release() for files that are
-+	 * still open after the device is unregistered, so close the channel
-+	 * here. A process may still have the ring mapped, so keep it.
-+	 */
-+	if (atomic_read(&pdata->refcnt)) {
-+		vmbus_disconnect_ring(dev->channel);
-+		pdata->keep_ring = true;
-+	}
-+	put_device(uio_dev);
-+
- 	hv_uio_cleanup(dev, pdata);
- 
--	vmbus_free_ring(dev->channel);
-+	if (pdata->keep_ring)
-+		dev_warn(&dev->device,
-+			 "ring buffer may still be in use, leaking it\n");
-+	else
-+		vmbus_free_ring(dev->channel);
- }
- 
- static const struct hv_vmbus_device_id hv_uio_id_table[] = {
+Tested with the patch below to force imbalance via sched_feat. I could see the
+warning appearing and frequencies spiking during imbalance. Correct behavior is
+restored when sched_feat is disabled where the idle entry reset fixes things
+up.
 
-base-commit: 946d9ed1aa021d572467a1cdcdc2991f89b788a1
+I had a mix of uclamp_max mainly used in the system via schedqosd.
+
+	diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+	index a2035d66270b9..14f9f1e419e02 100644
+	--- a/kernel/sched/core.c
+	+++ b/kernel/sched/core.c
+	@@ -1889,6 +1889,11 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
+		for_each_clamp_id(clamp_id)
+			uclamp_rq_inc_id(rq, p, clamp_id);
+
+	+       if (sched_feat(UCLAMP_IMBALANCED)) {
+	+               for_each_clamp_id(clamp_id)
+	+                       uclamp_rq_inc_id(rq, p, clamp_id);
+	+       }
+	+
+		/* Reset clamp idle holding when there is one RUNNABLE task */
+		if (uclamp_rq_is_idle(rq))
+			uclamp_rq_clear_idle(rq);
+	diff --git a/kernel/sched/features.h b/kernel/sched/features.h
+	index 8f0dee8fc4755..b59e532500fd9 100644
+	--- a/kernel/sched/features.h
+	+++ b/kernel/sched/features.h
+	@@ -142,3 +142,5 @@ SCHED_FEAT(LATENCY_WARN, false)
+	  */
+	 SCHED_FEAT(NI_RANDOM, true)
+	 SCHED_FEAT(NI_RATE, true)
+	+
+	+SCHED_FEAT(UCLAMP_IMBALANCED, false)
+	diff --git a/kernel/sched/idle.c b/kernel/sched/idle.c
+	index 84301fc49e699..dbc3f5e1a7e01 100644
+	--- a/kernel/sched/idle.c
+	+++ b/kernel/sched/idle.c
+	@@ -519,7 +519,7 @@ static void set_next_task_idle(struct rq *rq, struct task_struct *next, enum snt
+		 * are still queued.
+		 */
+		if (uclamp_is_used() &&
+	-           !rq->nr_running && unlikely(!uclamp_rq_is_idle(rq)))
+	+           !rq->nr_running && unlikely(WARN_ON(!uclamp_rq_is_idle(rq))))
+			init_uclamp_rq(rq);
+	 }
+
+Qais Yousef (3):
+  sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
+  sched/uclamp: Move uclamp_rq_{inc, dec}() from core.c
+  sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+
+ kernel/sched/core.c    | 68 ++++++++++++++++++++----------------------
+ kernel/sched/ext/ext.c |  6 ++--
+ kernel/sched/fair.c    | 16 +++++-----
+ kernel/sched/idle.c    | 19 ++++++++++++
+ kernel/sched/rt.c      | 10 ++++---
+ kernel/sched/sched.h   | 22 +++++++++++---
+ 6 files changed, 86 insertions(+), 55 deletions(-)
+
 -- 
-2.56.1
+2.53.0
 
