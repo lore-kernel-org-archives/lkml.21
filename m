@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988047;
-	b=LKYMVz2nHANsstOybFGPdn8cP63C3RMjS7D8d7qYNZfHMRVRsDUI1uFqhj22G/cD7C7J
-	 OjIPIdeHbEr6Wyl1EeWrG0ZZhfgUps3cHrSql4tluZzVogghhO4Ehf0GmiNHeV5BHeeVm
-	 FL7X+tYbF/LAEAujPWe5xaRXLfR91QllZHHDMh3EA8vbcMtlNL5kgKAtO8c5jx98dhE4O
-	 oO3lBLJh/AvZBI0qya1edIHr5yUbrfesNwkz/wJaR7rQ+ILfC6HM2HaaBFGy3pucaEq+G
-	 /cAi1c/FPcwCiCigqQ25r2Jl49wkjq71OLQV1m8QqD99X3eJHiZ9dEiJLz7RwnLvPkA==
+	t=1795988057;
+	b=y1XwZioG0IBUIPJXHOZDJW7a62BvT590bxd0nvCAef2a2Ms0r8+u6OUkSXmhr93ajF8K
+	 LqD3knA0ySS/WvDDmSx/MJ8Rd16D36CVvo45TgJkOlcMfz3bp5p12FmxC9xdx1IkFEGbj
+	 VkpYWu+dTlpeK8/uxkkWT+1djO7FQhSjsHP0wKhbqlrnYZQo6vvQr1ka2NZKgB2JyQuno
+	 FOowfailb7++DcQq4jQqT2vq7IKopnGT3WhrDYIpcqXv6MTktHebb1C3lL5G0Yf9YssR+
+	 jYop3sTXIb64EtfEw+1/+bu0tKfoPgKU/qjNUacPGli5TKKk2rpy8BRE5to+Tr8K60g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988057;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=hTDiL9KE2Pty9xgTcsPE2QaWbmlc5RCehz3wp54fN4w=;
-	b=vHKkpwRiSJU+EeLwBvunxxWvylX2JFzZEPbeXkHmmycW5kRtBa9n/DUXeUBTaXCJXtcX
-	 jgwFNgS85atQLkmu30XCGXY5rUCx3k1kZiHyhh3LcfJEpbHjEUyShZOY/XLnpyp9J6L8u
-	 nzm89VrqFH/hBfKfytc/o7mAD6lIJjGoXT8q3YKwF5O2EULCp+Gmm4b1u+B589cRmX8FQ
-	 MpRcgwV0thYq5x2a0zpRmZXHS0Zolqu08U9qvnX/ptIYiWTUAoDwt8ZJMYuH8gYo3kgJG
-	 5lomPiXTuaEdG7KDcM8LMfaSomoxw58iZ+9gJTHDyb7OSmov2MNfrQjyrucAmLeZxQA==
+	bh=YlcCPgCkOSVDYgxmDrPsEurjzPzuSiC4XasFv2lUeYo=;
+	b=z7vDZQlfS0gwE/+2bA6EFzRNJ2Aq46OsxU90kcDnoAUsV729AFfB5pye+vilVkMMeQOt
+	 HGkvb5R5MxO2CeGzgq8xidYNTrGF5CfEj1d5aIpnrZQP0mpEjJWXVvUlldCmguKorRlVs
+	 l9MNGNzDK7hznEEnWAcmOP9vEPp3g7DAN0B+6SdS/VPIhoFB2sR4LUdUArih3U/C6RKkf
+	 ccMfD7MOoJ8Npk4UQU/M+gRqCCOCpyziwCxKPQOpGPsddkin928ycEwJqYdWrrflm2Y9N
+	 gtxlm5H6J57LbdUonvSFeS5ZnOqYDA95blzhLfsbsY6hIt7GLexDTJZpdg/5CHs1MWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ownmail.net;
 	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=KG672141;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=knIatpUS;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=TRIdCTAT;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IYTQVemk;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F21E606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F21E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4E3606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4E3606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=KG672141;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=knIatpUS
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.stl.internal (Postfix) with ESMTP id 9D28D1D00538
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:34:06 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Sun, 29 Nov 2026 16:34:06 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=TRIdCTAT;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=IYTQVemk
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id CC0347A04F9
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:34:16 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 16:34:16 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
 	cc:cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1795988046;
-	 x=1796074446; bh=hTDiL9KE2Pty9xgTcsPE2QaWbmlc5RCehz3wp54fN4w=; b=
-	KG672141si0aiLWEF2RsUJbFTIyRHqfRaGlPBJoZ0qDxvHZyWu86dMiXW8DtI+Cn
-	LOwlIi0p7RfKr6FHHAh7VG2+qmHKXC+MFnSGAyfpehb5oSpCPUl1fpO4v0RH2/9P
-	BMflUHb+gvBq7zmTAYjWwS29kcRZim6FHJJRpGhTqEOY3r7aWoc8ieFH/FPhjUBw
-	5xUBA0JoxuuwbI6ravgZJbISqw8O3oKDy2jzM665P1qnECVW56KNK7Sd8V/ns0JK
-	4ed9V7RmE8yQcATBmKB44nx1fJhrrENLYw6pgoBbYCU/TCdbqLUCDmNnuHtsJ9Y/
-	PxCUt5vMMbw//VAkpTxLtg==
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1795988056;
+	 x=1796074456; bh=YlcCPgCkOSVDYgxmDrPsEurjzPzuSiC4XasFv2lUeYo=; b=
+	TRIdCTATGVWch+x/bhsyy9ZP0do4s2AXmwarQ5bNM0K8xVngUEbasgbIK4jbLxJx
+	8wizxadzDejFtQH7c6+wUI1DZsyqKEVOwrfpTqs7TNiKMFLnV+MK6tSOZmOBxWBb
+	kT+q8fz+ZDmi1CWEP44+BURck34l+1t+KUCrVBjVCMgandY1w3LOlDYzUBruv8WK
+	uCbwVMT5egIQPXuR/vojazschQUOIHqCUo4JJ4wPyaEYPV+Y3+aIlmAVo6X0R+cj
+	gW1cikyYJAg/yzXmCgQuaMJN6Xh8v96H4hB8ePgWlOirLsaOFJib2YU+5stem3jQ
+	4Q2X+pJUfJOM46nSVbxGew==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795988046; x=1796074446; bh=h
-	TDiL9KE2Pty9xgTcsPE2QaWbmlc5RCehz3wp54fN4w=; b=knIatpUSdCOcP1hEP
-	zSA6kkXLT+USnTJfulQqBE3H0IwJnuHkoW7ccYwfMxcyY9F3fh5+NqVoSjW84v6v
-	SDhrmKgLoq0KvVtJgKY08+WVcTqQFwzuYtu3fQR1oIBroA6a/wQLHG7AoBHNHGX4
-	LKxpUivjnxFC3mkF5oHrP95VnKiYzRwJBjhublKxV9TKpu7l7p7DbTHIGdAkPcF3
-	NrZCFLqzL8MmClE23ybsGUNjV+T9yV73wMX0bsnpy6N3qEHaZg0XfceZvvnA505I
-	2d10VaiKlkp6EA4QBrX6MoNLENB9wXTfusvs7oeTXFZfLMSOBSsBaa2iQybeufzQ
-	4yUIQ==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795988056; x=1796074456; bh=Y
+	lcCPgCkOSVDYgxmDrPsEurjzPzuSiC4XasFv2lUeYo=; b=IYTQVemkuKZvlReJ7
+	rmzo9ts+fCovST6Mcg4cCU/VnZ3TDHga/EPI6YKD4Meg0KVKgCx954EOdfvelYg7
+	bREatZiRbxb1/McTuPco83m5K4wxShFJrGhJUX60TNIoXnELBYf7yUoCfdVa5xJ6
+	gbwDltAZ95amLKhXWtYteKYWMFNYbxAeGCymuuvczcki0Ehqf50BSIczdTH/lEpf
+	h8VurICsVPGLNklyQ6kA0DupuPeZ/UL7PKxGcoBBwiRaG4v9AuuHiBUk/q5wqepi
+	XxNXfvRmENdI3fT4Nr5to4VBi7PSLn7fcQZ0/4ZBhacoJs2+HdJqZ2EKCglj4vyt
+	smXSg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795988046; d=ownmail.net;
+DKIM2-Signature: i=1; m=1; t=1795988056; d=ownmail.net;
 	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:NTzkCmu7Uf7rZo2H55/dlPGQK8gV2d9hPg9Rr1Yj/NXjIno
-	4Z1kyfNIEzQ+bk61UNrEX6cREgPWpamzKKrF/vwfpJedcHtN6CeHBQarDgU79/OC
-	A1cs6ZJhTDd48aqUVGwK5yOYMndQkojC202vQNfgb5GDtMj/h9ahQuMZuPzhh+um
-	Vk3cVyLitsctYbrfjZdEWalo3szK33Qr3Gy3QIlaSMSn5VrW7dbpnNBrg/UKYcg7
-	91s0L5XD2WKoBuHDuBUmV03J78ve1IgvL8LW/ijT+SQYeziP5m4pBPLUyIdK2gLX
-	LhIPop+9q2qkaqcW8CWsofiBAMxwyQJCwap7ifA==;
+	s=fm3:rsa-sha256:gMtNuZXYkP3xJEmD5fd1pDnHeNj053Ds5JvEZNzJ7fbJ7mj
+	5x+UuZOX0zuIgXmEnHDZOoCrvAwNxCyK9DOOh73uhK/0RBjXQXkFdf3nTYQmerYZ
+	9bEIvAnEYnYwFKaMv2tObvo7moIurtW26GVGhYCFaqu6xDnLfGM6Qi6Qhubn1wB2
+	hKEy9T5Ufduy1XufqyX+Jqz1xgIunWGbLjAkEKYC8B+UPxy1iDeBg82xI6hXTafC
+	ogChBD+RpIqk+TJ/jD7d7NGmYALRdZ7s91KhJicTQAdEBWHbMCXvfuiQ/RXHFaev
+	/yyahWKXBFlw/WUkziNl1HbQY+3qK5xIiIPob3w==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,reply-to,subject,
 	to;
-Message-Instance: m=1; h=sha256:ctE+Hb6dvOIvQ8rv22Ech5S/nUzieRyCwn3SsgdzqFo=:U+0ALr++iVF7i4yumdEtfAShHfCBQspxNYa+qw3X/OU=;
-X-ME-Sender: <xms:TZoMa0TL3PHRhECgE3Nci8svFzD_hmIFutx87XiyjBBNmLAKrfL7fg>
-    <xme:TZoMa4sBNcmMILRNrg8iGdKKiM_El3ho3Sw-DfA6UpQGDmCi7JvVVeMK_X9F-buUz
-    tjxbA5JxS7NRETc2CNAXMYEdw2aOGSWDR0EYG9-BvNaalJv5gNA>
-X-ME-Received: <xmr:TZoMa27cB_O6sSIww-qa1m91_rQNB0nTSJjc84djzT2IA92bH9g3vXYA14Jh9-XmfhXbdJEMwt2zKqZQnbSdaCpK6PFbOVI>
+Message-Instance: m=1; h=sha256:jzo0Fc54zaBhYOlKKtnN8IBAy1xel0wIr1V7by6EaSQ=:/So+TD8GEFpoDZq0kD5i7u1s9U6sGzv/KDBT2jugs2w=;
+X-ME-Sender: <xms:WJoMa0PGAPwSXwwf28cH5SlkiQk3CS08ihqan1k3D0z9CzwFP6hJeA>
+    <xme:WJoMax76G_PzjqmMDbVpnY65JD2t9g7_d1yISEuO2MyN3qy1eC6S2xBXb06Xrd3_L
+    D2f7bebVqyaNUcn80RwHKEer4rftgLYVn7RksJk-uwFWD9cNw>
+X-ME-Received: <xmr:WJoMawXFN--qhexvi4llJFO781sbgOuh-NIcEucTYYgmPGlKMsGVd_rT-ZzFhI0e8836W2zV0DlLJY4ICRCNavZKnVjWAsM>
 X-ME-Proxy-Cause: dmFkZTGfp+6UBLGiiDzhhvWZmQgOIh1cOq5mJlXMIt9t8f7mgPkw9O54UqDYx8m+G8xM/o
     Glp6CyspmZznXyFFGTCiv0+krGDh55+K3LA9NTcd2lLQv7PKNzaQhv27TLlWxE8jja9yt/
     eWlUFkLA5Mr6taIlfz0dk/M2LK2EBEcXYVypLDPkiTTWLeGvj4LSG0FLNy+RdJxiQyRXZn
     Wtdviy/lwLA5MUDNqsONoZ0BA3L1qr3jXexL1MpEbyY/vX4FIEohn710ZVd5tExKi7b4rL
-    GDdjuLOQekOyngfsMy6xhvW4PC8qoH2NEz/5pIsvLOSQuF+h6FUmbTSUtapjYLQKLuF1HO
-    K2B5RoeZCzNMB4Q65oZ9vBthPCwEhGRm4a1y330YYrERoyNxWxICd8/6i0AYAQ/Y/L33Cv
-    jhEOKeVT9mAI57h5w94rp4Zya5sNtCRdJl4PNxdEyF0gncB0lTTDYEaeI2u3ZzVZHPVH61
-    Bt5zJckv6p/B1kKi4GKQUL6R/FFpi99KfLtXaA7gMNqJOY1QlBd0u1A7Xd4qpCV7dT7AdI
-    BethoJukmlN634KWQ8KcgBvihX47G7DB0tn8ZiJbhNRzbqRn8B0YRJeDetrEVoFoe2eNiq
-    zhd6CXNsqnzUYf+M4xG12040I7GEb7pvgFBSso0suvX/hKV0idzwh52ejXNw
-X-ME-Proxy: <xmx:TZoMa_LmgUi9bK7oH3Q3fwnOe_roV0qqTikL4rfxFyaBjYTakZ9jHQ>
-    <xmx:TZoMa4S1Q3LihjpPdImpjV7_N7cxgz20Y73btSBzp2ZPaqNh-Cmn9A>
-    <xmx:TZoMa6q4asZ91N4pZ4z4gG6mATdWJyZyMe75tOK_2N8ptG5zmtxr-g>
-    <xmx:TZoMa-akXTk0fQiNvzHx2LmQTv8jwHCNt_qZXuugYmH7dJo3yaHVtA>
-    <xmx:TpoMa8wovKHuGOaykYwYujZJiVHRG1S838zSvOq25r5MTsarGzZJYDYz>
+    GDdjuLOQekOyngfsMy6xhvW4PC8qoH2NEz/5pIsvLOSQuF+h6FUmbTSUtapjYLQKLuF1n5
+    /33b5cAD/THrXws96Td4Gl3MrSvwkjmEqGyj0MmhhxZLtQe6+22rXphwhyywg1LEpcIEaM
+    yqCxZz8yK7mp15xDAcQHIHhzzOJyZPJ6sMonNvndLaspoWCsv8Wxflk9t9X5wQ+kkrB3kx
+    sICpjy/J3vDtgnMlxrgdyeWqI6zpxyne+0ZRw99h0j8sjiDgOnPt13WmMXxfNHdpHVms8D
+    owqmjTfr+IgiXrbAY7laeaq7MuX5ZtdHnt/JDDup7PlA3b7wZHQjlKt0aHtQza1VA04bmy
+    iWKkm1phhzyAYRApzZywxUTS6vl7XYeSKwTbt9ZftmPUw32jpn5aYR6B3wAA
+X-ME-Proxy: <xmx:WJoMaz2ZExFd2Yh6-iUoOVso5IewIUUHSvJljmd8siJXlFuNtoezbQ>
+    <xmx:WJoMa3MBoCVT2dqxZ1jF4JVhb82RqKQ18F9PiA3rI8XmN6vrcFsDQQ>
+    <xmx:WJoMa23HQ1MQCNetcXFN-gSTg51e5BazHrjqMmnIPeQPl4Y55J0rdA>
+    <xmx:WJoMa-0f0OrLbiBB7wEcf5rMjtou5h3cGYubVLsqsaYIRUkd8Y8y2Q>
+    <xmx:WJoMa_YcAaDQTU62pVrhz2fBAlKBinqK39o2fxmKUYuBJHUzU3XKcqbd>
 Feedback-ID: i9d664b8f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 16:34:00 -0500 (EST)
+ 29 Nov 2026 16:34:11 -0500 (EST)
 From: NeilBrown <neilb@ownmail.net>
 To: Alexander Viro <viro@zeniv.linux.org.uk>,
 	Christian Brauner <brauner@kernel.org>
@@ -125,9 +125,9 @@ Cc: David Howells <dhowells@redhat.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-um@lists.infradead.org,
 	linux-afs@lists.infradead.org
-Subject: [PATCH v4 5/8] afs: use d_alloc_trylock in afs_sillyrename()
-Date: Mon, 30 Nov 2026 08:21:41 +1100
-Message-ID: <20261129213259.2837044-6-neilb@ownmail.net>
+Subject: [PATCH v4 6/8] afs: use d_duplicate()
+Date: Mon, 30 Nov 2026 08:21:42 +1100
+Message-ID: <20261129213259.2837044-7-neilb@ownmail.net>
 X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
 In-Reply-To: <20261129213259.2837044-1-neilb@ownmail.net>
 References: <20261129213259.2837044-1-neilb@ownmail.net>
@@ -145,130 +145,50 @@ Content-Transfer-Encoding: 8bit
 
 From: NeilBrown <neil@brown.name>
 
-Rather than performing a normal lookup (which will be awkward with future
-locking changes) use d_alloc_trylock() to find a dentry for an
-unused name, and use an open-coded lookup_slow() to see if it is free on
-the server.
+To prepare for d_alloc_parallel() being permitted without a directory
+lock, use d_duplicate() when duplicating a dentry in order to perform a
+silly-rename.  This creates on in-lookup dentry which will contine to block
+concurrent lookups after the original dentry is silly-renamed, and until
+the final rename happens.
+
+As the resulting dentry is in-lookup, we need to call d_lookup_done()
+before d_put().
 
 Signed-off-by: NeilBrown <neil@brown.name>
 ---
- fs/afs/dir.c       |  6 ++---
- fs/afs/dir_silly.c | 56 ++++++++++++++++++++++++++++++++--------------
- fs/afs/internal.h  |  2 ++
- 3 files changed, 43 insertions(+), 21 deletions(-)
+ fs/afs/dir.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/fs/afs/dir.c b/fs/afs/dir.c
-index a98cf2059394..aa0d83f7ecf1 100644
+index aa0d83f7ecf1..b40e02143224 100644
 --- a/fs/afs/dir.c
 +++ b/fs/afs/dir.c
-@@ -19,8 +19,6 @@
- #include "afs_fs.h"
- #include "xdr_fs.h"
- 
--static struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,
--				 unsigned int flags);
- static int afs_dir_open(struct inode *inode, struct file *file);
- static int afs_readdir(struct file *file, struct dir_context *ctx);
- static int afs_d_revalidate(struct inode *dir, const struct qstr *name,
-@@ -969,8 +967,8 @@ static struct dentry *afs_lookup_atsys(struct inode *dir, struct dentry *dentry)
- /*
-  * look up an entry in a directory
-  */
--static struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,
--				 unsigned int flags)
-+struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,
-+			  unsigned int flags)
- {
- 	struct afs_vnode *dvnode = AFS_FS_I(dir);
- 	struct afs_fid fid = {};
-diff --git a/fs/afs/dir_silly.c b/fs/afs/dir_silly.c
-index 982bb6ec15f0..e07c882c4fc7 100644
---- a/fs/afs/dir_silly.c
-+++ b/fs/afs/dir_silly.c
-@@ -112,7 +112,8 @@ int afs_sillyrename(struct afs_vnode *dvnode, struct afs_vnode *vnode,
- 		    struct dentry *dentry, struct key *key)
- {
- 	static unsigned int sillycounter;
--	struct dentry *sdentry = NULL;
-+	struct dentry *sdentry = NULL, *old;
-+	struct inode *dir = dentry->d_parent->d_inode;
- 	unsigned char silly[16];
- 	int ret = -EBUSY;
- 
-@@ -122,23 +123,44 @@ int afs_sillyrename(struct afs_vnode *dvnode, struct afs_vnode *vnode,
- 	if (dentry->d_flags & DCACHE_NFSFS_RENAMED)
- 		return -EBUSY;
- 
--	sdentry = NULL;
--	do {
--		dput(sdentry);
--		sillycounter++;
--
--		/* Create a silly name.  Note that the ".__afs" prefix is
--		 * understood by the salvager and must not be changed.
--		 */
--		scnprintf(silly, sizeof(silly), ".__afs%04X", sillycounter);
--		sdentry = lookup_noperm(&QSTR(silly), dentry->d_parent);
-+newname:
-+	sillycounter++;
- 
--		/* N.B. Better to return EBUSY here ... it could be dangerous
--		 * to delete the file while it's in use.
--		 */
--		if (IS_ERR(sdentry))
--			goto out;
--	} while (!d_is_negative(sdentry));
-+	/*
-+	 * Create a silly name.  Note that the ".__afs" prefix is
-+	 * understood by the salvager and must not be changed.
-+	 */
-+	scnprintf(silly, sizeof(silly), ".__afs%04X", sillycounter);
-+	sdentry = d_alloc_trylock(dentry->d_parent, &QSTR(silly));
-+	if (sdentry == ERR_PTR(-EWOULDBLOCK))
-+		/* try another name */
-+		goto newname;
-+	/* N.B. Better to return EBUSY here ... it could be dangerous
-+	 * to delete the file while it's in use.
-+	 */
-+	if (IS_ERR(sdentry))
-+		goto out;
-+	if (!d_in_lookup(sdentry)) {
-+		if (d_really_is_negative(sdentry)) {
-+			/* try to get an in-lookup dentry */
-+			d_drop(sdentry);
-+			sillycounter--;
-+		}
-+		dput(sdentry);
-+		goto newname;
+@@ -2069,7 +2069,10 @@ static void afs_rename_put(struct afs_operation *op)
+ 	store_release_wake_up(&op->dentry->d_flags,
+ 			      op->dentry->d_flags &~ DCACHE_BLOCKED);
+ 	spin_unlock(&op->dentry->d_lock);
+-	dput(op->rename.tmp);
++	if (op->rename.tmp) {
++		d_lookup_done(op->rename.tmp);
++		dput(op->rename.tmp);
 +	}
-+	/* This name isn't known locally - check on server */
-+	old = afs_lookup(dir, sdentry, 0);
-+	d_lookup_done(sdentry);
-+	if (IS_ERR(old)) {
-+		dput(sdentry);
-+		goto out;
-+	}
-+	if (old || d_is_positive(sdentry)) {
-+		dput(old);
-+		dput(sdentry);
-+		goto newname;
-+	}
+ }
  
- 	ihold(&vnode->netfs.inode);
+ static const struct afs_operation_ops afs_rename_operation = {
+@@ -2199,10 +2202,10 @@ static int afs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 			if (d_count(new_dentry) > 2) {
+ 				spin_unlock(&new_dentry->d_lock);
+ 				/* copy the target dentry's name */
+-				op->rename.tmp = d_alloc(new_dentry->d_parent,
+-							 &new_dentry->d_name);
+-				if (!op->rename.tmp) {
++				op->rename.tmp = d_duplicate(new_dentry);
++				if (IS_ERR(op->rename.tmp)) {
+ 					afs_op_nomem(op);
++					op->rename.tmp = NULL;
+ 					goto error;
+ 				}
  
-diff --git a/fs/afs/internal.h b/fs/afs/internal.h
-index 6690df4f092a..7b666ab9a026 100644
---- a/fs/afs/internal.h
-+++ b/fs/afs/internal.h
-@@ -1111,6 +1111,8 @@ ssize_t afs_read_dir(struct afs_vnode *dvnode, struct file *file)
- 	__acquires(&dvnode->validate_lock);
- extern void afs_d_release(struct dentry *);
- extern void afs_check_for_remote_deletion(struct afs_operation *);
-+extern struct dentry *afs_lookup(struct inode *dir, struct dentry *dentry,
-+				 unsigned int flags);
- 
- /*
-  * dir_edit.c
 -- 
 2.50.0.107.gf914562f5916.dirty
 
