@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795955569;
-	b=NHV+Fs3Nn9DGXT8QcJc3RSXji21228kd0euQMjJAC2ic3/9033v82Efjqsl0bnAfdRhg
-	 QTAS0zizQbkRvww+ualGdM1K1sP0LqA40hcwtpL4wDIv4ai7zkXtBPswht2fJFQyNgu5F
-	 0xcL8DN9X2HPSWY+HwnyIPNC4TETlR27BAknjf7kszIDqsQwXcBBmkL/OewnB8m/LPmLL
-	 ULLAP6MoYqaCYv+uEdGk7WQ59fd8vNDGXXYIhljJILJakkWqUf0zs58/MYXlYbsppDOGr
-	 g8QGW/dLScMoITx4/76q7bV5KX4PYhxWO1Fwi1YMRkEdcwVwAHc3CgvoXNF1czC1HUg==
+	t=1795955570;
+	b=AiKppGnmRCrU4t4kun8ewxTKYKfsnMvSkERazqhvjIoxQkg2FCoAGQ55+4Pca58lteYY
+	 A5uXqYtQaCeQCS/ocNEDOHq4VHMj1GIngOGELy9JA4K0iSgg7gxkdMqn2PIASajWAH4jf
+	 Rx90xy13GxC5m/4KdzFegm/TKeDaVdzbrvdxEq4D6v0m2RprY8i+YtokvRxr3yUzImt8Y
+	 rgOLEO+5HofNnIbFMx+IG6Rsof12vvgdvI9TZYp4KfA/iKHz8/1n1J0U9RCZ/MlGIM2oS
+	 2bTBTwpnpCw7w4rUAWNVZCstOO7h1oa3VyztnMYCEXI+x4Fd6z5Eg68ftheFP8pBpYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955570;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=pzClFgxyu4iM46TgOLZ770CuN9yVt2DbBDHtIizFfxw=;
-	b=MqcNcNpjztvvhMpQxZgEsw7M8RTD7O/YjU78vRhft1hRxT9joMCXFrJif+LO0YetFbLT
-	 owgGKL3/LVSXL2sjKV66gJChT2hCGRhx2Nugt3VPdfPnUfrBIhQh8gdDEicniMIHt/Js4
-	 56A+Xzgd+lmnhheKfanNReiRT2yafNNGJmnvXr/1bfdIxUo9rmAYeHTJVvup1dpruLw0T
-	 IfvOTZA+fOMqjRSwfGmeLHNPeiR+POIpdkMYKXMRy58gJhE1IhEBYJfDWm0Qk503OWl8J
-	 byYZls8ZtlbcZ8KokrIO05XSNrEComLA2xQgbx9pOg+aGgfBk1VjWIEGuKVKwFvg5Gw==
+	bh=I9LKfGqNFL2iMWwt6I7Bw0lzLCVTJqixSe38VJtalOg=;
+	b=qCuoPKjpciTI8fh/MyxWJC9vpIZRGHemOXo3Xl21Ud+1Yko640EJi+Vk48dkW20mXG4g
+	 26NBRgSu02newk+nU2rUz91K7MfI3VP7WRxOVkoBjN3MC7K0CDvEXKjUYaM8GRoWoRuCQ
+	 nQklTgkqzDgQp+zkGyqNjAuPU1SzoUm5zV1nFzJXk/Om6kxEgJ3OT1WFA9FvuimM5vPp0
+	 m6rtcZuyPr5dpcw1PdWFSeUal4ofRIazOd1q8qgHjVDC9DVpA3JSTS0e0LnH/nLc+Uo/U
+	 r7AoUY+Vb4LYa0GMLKP99/hbXrh9PFa0pd9SVLENkih8kRP6lZPHDPJGAneuK+ynzIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB46Mqpj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRg10XE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D27D606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0032606A336;
 	Sun, 29 Nov 2026 12:32:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LB46Mqpj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csRg10XE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955568;
-	b=NHjLhiAIpJmD6DoPizYRKzqVNp0HjdR0pYPqmtRPKF3Kzdmty4TnF3DZ0yGVSa/L0bE3
-	 QxwmPQMUhkTu5ueqGhzPGfm9RhtUUwZBEc0nVTWDQOQ/vmukS07tvjBa8ubhJ0i9V+uF6
-	 8ueA0OTX4Z9aPfuCvZBohiTAQzxokZW2X+aTHiC5TiZddGjFFmrz5wvp1wyD4Fq4nkv0C
-	 lKu0mnFH5aCNX0qqiDosaf0mP5a1cPByropuifg6MjvcC4oQy3NV2KZ+UWtwX1Px2Dujg
-	 YgUfGrAaM/k5NttCNJvQ2x/Nx3rCVZLzmJ6XwGJP4Guibc+ek7ddqCE9hw3uv+WGbcA==
+	t=1795955569;
+	b=MgYTWIaTFi0sAB74+RRuN/SwoyYBpgk/tjnWuolbIZ/xQxtsbg43asj3RuvS9ePQbzXR
+	 +seeCXRD3mx0FfqO5h+7qSTaQoXom2aFjE2PGs2CMDj9C2v57bsSS+5VtsduMbIx1vw2G
+	 w+AB/9OezI+hwIkj8ddUUr9PcOwxFNgettsstENsTncbsVsGiHMpRmuaM8vK50VuUzb0R
+	 rE0TaMgUQsC1FLLUcTXu9t8AGnR/9UzBm7WFlRrvZum3sig+69pOgh/PJjFwg0wlGuyZ4
+	 kO0Nrr/7DqllMmk32UGL2m4Y/eBIzTTFPXT3kASnyqEacdMaRT8l4zVayc+bCxogbsw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955568;
+	c=relaxed/relaxed; t=1795955569;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=pzClFgxyu4iM46TgOLZ770CuN9yVt2DbBDHtIizFfxw=;
-	b=AN0opL8GRa/Fg3UZuJmVC5JBSIplhwtkgF9YTIKaPyMSq2kC8yRhBIItGM7L+J9TtBfk
-	 PUHWxMLiW2iI3ChLg+VAizsDir379pMpAgjPJsOpqfgxNLCPqbrvauYtLzBF7XPYbQrJs
-	 xgxP0ji+eoIIgNU9k6gtP2fddosVcKxO3ukfVSWGC7uaCCSarOiIHKzTKC+TU8X6p+1Ha
-	 eio9BvgrWdF4txN4RHX8EGSmxO2SjDEuWaSSJZ+xbA/hKkQWBtZOgiz9t2BsC67wmUF95
-	 edWB66sNt/wKscYahBy2rWJnMCoU4RhUMPCcgbuO7hz8tk0Kah2GxiqySSfiedPvQAQ==
+	bh=I9LKfGqNFL2iMWwt6I7Bw0lzLCVTJqixSe38VJtalOg=;
+	b=z774xYdOSfZN9gQc35es/4AteWyCdAtSLh/UE0rDMFvISblH++RHsMe386TH3ChdynnF
+	 70KzfAOvCfqhynxgzzFB3dpR53VmOFsjFqddPLiQ7oEAfdxWYLwOqn1PYS58nO9ILKtJQ
+	 A5fZbx+GiBDlqnU7VLVgzoRI6f4XhqcY4DAvNAZWCb8suKKAUDT/GQTpcKe/IfLUSYbvu
+	 /CngJ0KHc/j2O7i+d5TOBwxeL6g6xrZ5N22gmeQiF0OkoId7JU5vUVms8X0KdDiBXgrcy
+	 /RJe2cqkXVPeZ/7+7/pwtNkEtNdENFI7RtclcP3kP4IUdKSIqSiDJ/w+dHfBG0fkR9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79BCE1F00896;
-	Sun, 29 Nov 2026 12:32:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3E36E1F000C1;
+	Sun, 29 Nov 2026 12:32:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955568;
-	bh=pzClFgxyu4iM46TgOLZ770CuN9yVt2DbBDHtIizFfxw=;
+	s=k20260515; t=1795955569;
+	bh=I9LKfGqNFL2iMWwt6I7Bw0lzLCVTJqixSe38VJtalOg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LB46Mqpjm2CGryQ3kuEiz8y/Odmf3jt3YtiX2MyvvcMhV4XSDCCEF0xCqZ8wZgqKL
-	 UotlgAn3xFnN3McbOS4lrQZOqmAb4Iq1mxwFtY5srE2uazoHElaGAPLrDlv0wZN88C
-	 S5TkAxf03yEG8OcQlz67J7AsZBMAuzL2o6eUgQk4eINvdFRa8L8ARcZn6H7LDu0eyq
-	 H0uSlusiUC6ihgADogslBXHy2uBPuT80kzAJg5RyVxFzici3SKcE46zPEVEyDSRhmT
-	 USXPeWFvUWJCkKDQIhPIeGVo9tW9U0bVrifbY4BQe2r110OnkHwN3UKoVEAHaGjJRi
-	 NreQzt9osXd/Q==
+	b=csRg10XEZgpvYirAXjpkiGbNI9M5VBIG59DKJvh2rR9E+rYkzclMtFYTrFNO+jnDf
+	 8SEIGp5NGysV05x9Fe7t63dgUU7QuYkjIFJZtKNghQab0yRunDXimQgXHxOif/qROG
+	 0cVAYGUUsOI2PJeSPe9BFHO4N2cevZaSeBeUhR+cpnI/6wlogJTaIXpNrEv+JneXp/
+	 yR1qCT4aYe3Ax6CFZGa9yhr6zj4mvEiSgrQOiHLuIW88qwewNw+5dw5opl4FZ8tfVi
+	 /jHJBLnuFydmKHpvH6W9zd86qn350KFO9qbr90zjgoVKT/ENZ4ib7pC97Zzrs/S+WL
+	 FNl8eMeihYAHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D9134E495;
+	by lkml.kernel.org (Postfix) with ESMTP id 537DA4E49D;
 	Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:17 +0800
-Subject: [PATCH v4 05/16] phy: spacemit: add Innosilicon DP TX PHY driver
+Date: Sun, 29 Nov 2026 20:32:19 +0800
+Subject: [PATCH v4 07/16] drm/spacemit: add Saturn DPU core types, cmdlist
+ and display MMU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-5-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-7-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -111,11 +112,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=40550;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=33369;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=eycwrsE5RL3EUUlNaGDK+QCzoxzlVnbrdl3fNUvKmbY=;
- b=yveiOQYNk51M8VZoqPlELQNNbHLYMI14l3P2jDhtpqaZM35PSIf7LYoWIoEOFj9cWFo6Ta54a
- OptgyV6qb7yBWaB8/kquskElS0n6K5p1fYc1g4ON/Yyszhmr1xoag4t
+ bh=ll8uiAkTZ9vRgu2tMvN8OQDmIVhSYzNBpos33IPUkvM=;
+ b=4wF/z0rjVpCrWAFXbHoLsCzrUavecZ/yPtRWpb/Ot5oR62e9/S2dKq3wLGqRbwo5xscF0OePP
+ OWl4yO9ti/BAB4vvG18yAD3YVKvNYvwXJz2TzgVBML05ss8RoyZoxBX
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -125,1199 +126,1022 @@ Reply-To: codykang.hk@gmail.com
 
 From: Cody Kang <codykang@vsit.ai>
 
-The PHY's registers are interleaved into its parent DP controller's MMIO
-window rather than a window of its own, so it probes as a child of the
-controller, carries no reg or reset, and reaches its registers through
-the controller's regmap. It takes the 24 MHz reference of both PLLs
-from a clock.
+Register programming of the Saturn DPU is batched: the driver builds
+per-module register lists in memory and the hardware command-list
+engine replays them once the driver raises config-ready (CFG_RDY),
+while scanout buffers are mapped through the DPU's private address
+translation unit (DMMU) rather than scanned out by physical address.
 
-It registers its pixel PLL as a clock provider. That lets the DP
-controller ask for a mode's pixel rate through clk_set_rate(), and it
-lets the APMU pixel-clock mux parent to the PHY through the clock
-framework.
+Add the shared driver types, the MMIO field accessors, the
+command-list builder and the DMMU table code. A field is written by
+a 32-bit read-modify-write of its word; the register file does not
+take 8- or 16-bit stores.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- take the reference clock from the device tree instead of assuming 24
-  MHz
-- add init, exit, reset and calibrate callbacks: the analog set-up the
-  controller driver used to write is done here
-- drop the pixel PLL table; the solver returns the same settings for
-  every row
-- wait for the link PLL to lock before starting the pixel PLL
-- no sysfs unbind: the controller holds the PHY for its whole life
+- write register fields with 32-bit accesses only: narrower stores do
+  not reach the registers
+- make the register accessors inline functions; type the DMMU table
+  entries as little-endian
+- commit message: the registers are not write-only
 v3:
-- park the pixel PLL when the lane enable write fails
-- share one pixel PLL lookup between determine_rate and set_rate
-- describe the lane trim fields with GENMASK() and FIELD_PREP()
-- drop redundant checks and initialisers
-- commit message: reword why the PHY is a clock provider
+- drop the tracepoints and dpu_trace.h (Thomas Zimmermann)
+- drop the hardware callback table; the Saturn register code is called
+  directly (Thomas Zimmermann)
+- one command list per channel, allocated once; the grouping, sorting
+  and chaining of lists is gone (Thomas Zimmermann)
+- build the display MMU table once per GEM object (Thomas Zimmermann)
+- use drm_WARN_ON_ONCE() in the DMMU table fill (Thomas Zimmermann)
+- keep the clock handles and the power state in the device data
+- commit message: the engine replays the lists on config-ready, not at
+  frame boundaries
 v2:
-- drop the mod_devicetable.h include (Uwe Kleine-Koenig)
-- unwind the lanes and pixel PLL on the power_on lock-timeout paths
-  (Sashiko)
-- document why power_off keeps the MPLL up: it feeds the 16 MHz AUX
-  reference, and AUX must survive link drops (Sashiko)
-- register the PHY and clock providers last in probe (Sashiko)
+- hold the DPU reset lines as one reset_control_bulk_data
+  pipe_resets[5] array in spacemit_drm_private and drop the pointers
+  duplicated into struct spacemit_crtc (Philipp Zabel)
+- drop the INT_VSYNC_UPDATE enum member; it never had an irq_list[]
+  mapping and the register model has no such status bit (Sashiko)
+- drop the unreachable multi-planar arms in spacemit_dmmu_map(); every
+  advertised format is single-planar (Sashiko)
+- drop the unused cmdlist parameter from the crtc_cmdlist op (Sashiko)
 ---
- drivers/phy/spacemit/Kconfig          |   13 +
- drivers/phy/spacemit/Makefile         |    1 +
- drivers/phy/spacemit/phy-k3-inno-dp.c | 1115 +++++++++++++++++++++++++++++++++
- 3 files changed, 1129 insertions(+)
+ drivers/gpu/drm/spacemit/dpu/dpu_saturn.h          |  34 ++++
+ drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h |  42 +++++
+ drivers/gpu/drm/spacemit/spacemit_cmdlist.c        | 188 +++++++++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_cmdlist.h        | 133 +++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_crtc.h           | 125 ++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_dmmu.c           | 127 ++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_dmmu.h           |  79 +++++++++
+ drivers/gpu/drm/spacemit/spacemit_dpu_reg.h        |  99 +++++++++++
+ drivers/gpu/drm/spacemit/spacemit_drm.h            |  83 +++++++++
+ 9 files changed, 910 insertions(+)
 
-diff --git a/drivers/phy/spacemit/Kconfig b/drivers/phy/spacemit/Kconfig
-index b5f36621b2075..6b6071c965d9e 100644
---- a/drivers/phy/spacemit/Kconfig
-+++ b/drivers/phy/spacemit/Kconfig
-@@ -42,3 +42,16 @@ config PHY_SPACEMIT_K3_COMBO_PHY
- 	  driver takes care of enabling and clock setup and will be used
- 	  by K3 dwc3 driver.
- 	  If unsure, say N.
-+
-+config PHY_SPACEMIT_K3_INNO_DP
-+	tristate "SpacemiT K3 Innosilicon DisplayPort PHY driver"
-+	depends on (ARCH_SPACEMIT || COMPILE_TEST) && OF
-+	depends on COMMON_CLK
-+	select GENERIC_PHY
-+	select REGMAP
-+	help
-+	  Enable support for the Innosilicon DisplayPort transmit PHY
-+	  integrated in the SpacemiT K3 SoC. The PHY shares its MMIO window
-+	  with its parent DP/eDP controller (drivers/gpu/drm/spacemit/) and
-+	  exposes lane / rate / vswing / pre-emphasis control through the
-+	  generic PHY framework.
-diff --git a/drivers/phy/spacemit/Makefile b/drivers/phy/spacemit/Makefile
-index f679c1851b4f0..cdd88d9cc18bc 100644
---- a/drivers/phy/spacemit/Makefile
-+++ b/drivers/phy/spacemit/Makefile
-@@ -3,3 +3,4 @@ obj-$(CONFIG_PHY_SPACEMIT_K1_PCIE)		+= phy-k1-pcie.o
- obj-$(CONFIG_PHY_SPACEMIT_K1_USB2)		+= phy-k1-usb2.o
- obj-$(CONFIG_PHY_SPACEMIT_K3_COMBO_PHY)		+= phy-k3-combo.o
- obj-$(CONFIG_PHY_SPACEMIT_K3_COMMON_OPS)	+= phy-k3-common.o
-+obj-$(CONFIG_PHY_SPACEMIT_K3_INNO_DP)		+= phy-k3-inno-dp.o
-diff --git a/drivers/phy/spacemit/phy-k3-inno-dp.c b/drivers/phy/spacemit/phy-k3-inno-dp.c
+diff --git a/drivers/gpu/drm/spacemit/dpu/dpu_saturn.h b/drivers/gpu/drm/spacemit/dpu/dpu_saturn.h
 new file mode 100644
-index 0000000000000..75ec9e16d2757
+index 0000000000000..4c62fb97db9ee
 --- /dev/null
-+++ b/drivers/phy/spacemit/phy-k3-inno-dp.c
-@@ -0,0 +1,1115 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/drivers/gpu/drm/spacemit/dpu/dpu_saturn.h
+@@ -0,0 +1,34 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * SpacemiT K3 Innosilicon DisplayPort PHY driver.
-+ *
 + * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
 + */
 +
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/clk-provider.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/iopoll.h>
-+#include <linux/math.h>
-+#include <linux/math64.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/phy/phy.h>
-+#include <linux/phy/phy-dp.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/units.h>
++#ifndef _DPU_SATURN_H_
++#define _DPU_SATURN_H_
 +
-+/* Offsets are into the parent controller's MMIO window */
-+#define DPTX_PHY_CTRL			0x0100
-+#define DPTX_PHY_CTRL_XMIT_EN		GENMASK(20, 17)
-+#define DPTX_PHY_CTRL_NUM_LANES		GENMASK(6, 5)
-+#define DPTX_PHY_CTRL_RATE		GENMASK(1, 0)
++#include "../spacemit_crtc.h"
 +
-+/* One 6-bit slot per lane; only the low 4 bits of each slot are used. */
-+#define DPTX_PHY_LANE_TRIM		0x0104
-+#define DPTX_PHY_LANE_BITS_PER		6
-+#define DPTX_PHY_LANE_PREEMP		GENMASK(1, 0)	/* within a lane slot */
-+#define DPTX_PHY_LANE_VSWING		GENMASK(3, 2)
-+
-+/* MPLL is the link PLL (lane rate) */
-+#define DPTX_ANA_MPLL			0x0180
-+#define DPTX_ANA_MPLL_FBDIV_LBIT	GENMASK(31, 24)
-+#define DPTX_ANA_MPLL_FBDIV_HBIT	GENMASK(19, 16)
-+#define DPTX_ANA_MPLL_PREDIV		GENMASK(13, 8)
-+#define DPTX_ANA_MPLL_LOCKED		BIT(7)
-+#define DPTX_ANA_MPLL_DACPD		BIT(5)
-+#define DPTX_ANA_MPLL_DSMPD		BIT(4)
-+#define DPTX_ANA_MPLL_PD		BIT(0)
-+
-+#define DPTX_ANA_MPLL_FRAC		0x0184
-+#define DPTX_ANA_MPLL_FRAC_LBIT		GENMASK(23, 16)
-+#define DPTX_ANA_MPLL_FRAC_MBIT		GENMASK(15, 8)
-+#define DPTX_ANA_MPLL_FRAC_HBIT		GENMASK(7, 0)
-+
-+#define DPTX_ANA_MPLL_DIV		0x0188
-+#define DPTX_ANA_MPLL_VCOCLK_DIV8_EN	BIT(16)
-+#define DPTX_ANA_MPLL_POSTDIVEN		BIT(11)
-+#define DPTX_ANA_MPLL_POSTDIV		GENMASK(10, 8)
-+
-+/* PREPLL is the pixel PLL exposed as a clock. */
-+#define DPTX_ANA_PREPLL			0x0190
-+#define DPTX_ANA_PREPLL_FBDIV2_LBIT	GENMASK(31, 24)
-+#define DPTX_ANA_PREPLL_FBDIV2_HBIT	GENMASK(19, 16)
-+#define DPTX_ANA_PREPLL_PREDIV		GENMASK(13, 8)
-+#define DPTX_ANA_PREPLL_LOCKED		BIT(7)
-+#define DPTX_ANA_PREPLL_DACPD		BIT(5)
-+#define DPTX_ANA_PREPLL_DSMPD		BIT(4)
-+#define DPTX_ANA_PREPLL_PCLK_NORMAL	BIT(1)
-+#define DPTX_ANA_PREPLL_PD		BIT(0)
-+
-+#define DPTX_ANA_PREPLL_DIV		0x0194
-+#define DPTX_ANA_PREPLL_PRECLK_DIVM	GENMASK(17, 16)
-+#define DPTX_ANA_PREPLL_PRECLK_DIVAUX	GENMASK(12, 8)
-+
-+#define DPTX_ANA_PREPLL_CTRL		0x0198
-+#define DPTX_ANA_PREPLL_PCLKDIV5_EN	BIT(31)
-+#define DPTX_ANA_PREPLL_PCLK_DIVAUX	GENMASK(28, 24)
-+#define DPTX_ANA_PREPLL_LOCK_BYPEN	BIT(17)
-+#define DPTX_ANA_PREPLL_HDMI_EN		BIT(9)
-+#define DPTX_ANA_PREPLL_DP_EN		BIT(8)
-+
-+#define DPTX_ANA_PREPLL_FRAC		0x019c
-+#define DPTX_ANA_PREPLL_FRAC2_LBIT	GENMASK(23, 16)
-+#define DPTX_ANA_PREPLL_FRAC2_MBIT	GENMASK(15, 8)
-+#define DPTX_ANA_PREPLL_FRAC2_HBIT	GENMASK(7, 0)
-+
-+#define DPTX_ANA_TX_CTRL		0x01a0
-+#define DPTX_ANA_MPLL_CLKDIV_16M	GENMASK(13, 8)
-+
-+#define DPTX_ANA_TX_ENABLE		0x01a4
-+#define DPTX_ANA_TX_ISEL_DRV_D3		GENMASK(31, 28)
-+#define DPTX_ANA_TX_ISEL_DRV_D2		GENMASK(27, 24)
-+#define DPTX_ANA_TX_EN_LDO_D3		BIT(11)
-+#define DPTX_ANA_TX_EN_LDO_D2		BIT(10)
-+#define DPTX_ANA_TX_EN_LDO_D1		BIT(9)
-+#define DPTX_ANA_TX_EN_LDO_D0		BIT(8)
-+#define DPTX_ANA_TX_EN_DRV_D3		BIT(3)
-+#define DPTX_ANA_TX_EN_DRV_D2		BIT(2)
-+#define DPTX_ANA_TX_EN_DRV_D1		BIT(1)
-+#define DPTX_ANA_TX_EN_DRV_D0		BIT(0)
-+
-+#define DPTX_ANA_TX_CTRL1		0x01a8
-+#define DPTX_ANA_TX_MAINSEL_D2		GENMASK(28, 24)
-+#define DPTX_ANA_TX_MAINSEL_D3		GENMASK(20, 16)
-+#define DPTX_ANA_TX_ISEL_DRV_D1		GENMASK(7, 4)
-+#define DPTX_ANA_TX_ISEL_DRV_D0		GENMASK(3, 0)
-+
-+#define DPTX_ANA_TX_CTRL2		0x01ac
-+#define DPTX_ANA_TX_POSTSEL_D1		GENMASK(31, 28)
-+#define DPTX_ANA_TX_POSTSEL_D0		GENMASK(27, 24)
-+#define DPTX_ANA_TX_POSTSEL_D3		GENMASK(23, 20)
-+#define DPTX_ANA_TX_POSTSEL_D2		GENMASK(19, 16)
-+#define DPTX_ANA_TX_MAINSEL_D0		GENMASK(12, 8)
-+#define DPTX_ANA_TX_MAINSEL_D1		GENMASK(4, 0)
-+
-+#define DPTX_ANA_TX_CTRL3		0x01b0
-+#define DPTX_ANA_TX_EN_P2S_D3		BIT(31)
-+#define DPTX_ANA_TX_EN_P2S_D2		BIT(30)
-+#define DPTX_ANA_TX_EN_P2S_D1		BIT(29)
-+#define DPTX_ANA_TX_EN_P2S_D0		BIT(28)
-+#define DPTX_ANA_TX_MODE_D3		BIT(27)
-+#define DPTX_ANA_TX_MODE_D2		BIT(26)
-+#define DPTX_ANA_TX_MODE_D1		BIT(25)
-+#define DPTX_ANA_TX_MODE_D0		BIT(24)
-+#define DPTX_ANA_TX_PRESEL_D1		GENMASK(14, 12)
-+#define DPTX_ANA_TX_PRESEL_D0		GENMASK(10, 8)
-+#define DPTX_ANA_TX_PRESEL_D3		GENMASK(6, 4)
-+#define DPTX_ANA_TX_PRESEL_D2		GENMASK(2, 0)
-+
-+#define DPTX_ANA_TX_CTRL6		0x01bc
-+#define DPTX_ANA_BG_EN			BIT(2)
-+
-+#define DPTX_ANA_TX_CTRL7		0x01c0
-+#define DPTX_ANA_BG_EN_RCAL		BIT(27)
-+#define DPTX_ANA_BG_RCAL_SEL		GENMASK(26, 25)
-+#define DPTX_ANA_RTCAL_FREQDIV_LBIT	GENMASK(23, 16)
-+#define DPTX_ANA_RTCAL_BYPASS		BIT(15)
-+#define DPTX_ANA_RTCAL_FREQDIV_HBIT	GENMASK(14, 8)
-+
-+#define DPTX_ANA_TX_CTRL8		0x01c4
-+#define DPTX_ANA_TX_RTM_D3		GENMASK(29, 24)
-+#define DPTX_ANA_TX_RTM_D2		GENMASK(21, 16)
-+#define DPTX_ANA_TX_RTM_D1		GENMASK(13, 8)
-+#define DPTX_ANA_TX_RTM_D0		GENMASK(5, 0)
-+
-+#define DPTX_ANA_TX_AUX_CTRL		0x01d0
-+#define DPTX_ANA_TX_AUX_RX_VSEL		GENMASK(13, 12)
-+
-+#define DPTX_ANA_LANE_EMPH		0x01dc
-+#define DPTX_ANA_TX_POSTSEL_PRE_D3	GENMASK(23, 20)
-+#define DPTX_ANA_TX_POSTSEL_PRE_D2	GENMASK(19, 16)
-+#define DPTX_ANA_TX_POSTSEL_PRE_D1	GENMASK(15, 12)
-+#define DPTX_ANA_TX_POSTSEL_PRE_D0	GENMASK(11, 8)
-+#define DPTX_ANA_TX_MODE_DE_D3		BIT(7)
-+#define DPTX_ANA_TX_MODE_DE_D2		BIT(6)
-+#define DPTX_ANA_TX_MODE_DE_D1		BIT(5)
-+#define DPTX_ANA_TX_MODE_DE_D0		BIT(4)
-+#define DPTX_ANA_TX_MODE_PRE_D3		BIT(3)
-+#define DPTX_ANA_TX_MODE_PRE_D2		BIT(2)
-+#define DPTX_ANA_TX_MODE_PRE_D1		BIT(1)
-+#define DPTX_ANA_TX_MODE_PRE_D0		BIT(0)
-+
-+/* PRECLK_DIVM register value -> divide factor */
-+static const u8 k3_inno_dp_divm_factors[] = { 1, 2, 3, 5 };
-+
-+/* The MPLL settings are only valid for this reference rate */
-+#define DPTX_REF_CLK_HZ			(24 * HZ_PER_MHZ)
-+
-+#define DPTX_VCO_MIN_KHZ		1000000
-+#define DPTX_VCO_MAX_KHZ		3000000
-+/* fbdiv is 12 bits (FBDIV2_HBIT:FBDIV2_LBIT), frac is 24. */
-+#define DPTX_PLL_FBDIV_MAX		(BIT(12) - 1)
-+#define DPTX_PLL_FRAC_MOD		BIT(24)
-+#define DPTX_PLL_ERR_TOLERANCE		10
-+
-+struct k3_inno_dp_phy {
-+	struct device	*dev;
-+	struct regmap	*regmap;
-+	struct phy	*phy;
-+	u8		lanes;		/* tracks last set_lanes */
-+
-+	struct clk_hw	pxclk_hw;	/* the PREPLL's pixel clock */
-+	unsigned long	pxclk_rate;	/* last programmed PREPLL rate */
-+	u32		ref_clk_khz;	/* PLL reference */
++struct dpu_format_id {
++	u32 format;		/* DRM fourcc */
++	u8 id;
 +};
 +
-+static int k3_inno_dp_phy_wait_mpll_lock(struct k3_inno_dp_phy *p)
-+{
-+	u32 val;
++#define SPACEMIT_DPU_INVALID_FORMAT_ID	0xff
 +
-+	return regmap_read_poll_timeout(p->regmap, DPTX_ANA_MPLL, val,
-+					val & DPTX_ANA_MPLL_LOCKED,
-+					2000, 10 * 1000);
-+}
-+
-+static int k3_inno_dp_phy_power_on(struct phy *phy)
-+{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
-+	u32 lane_en;
-+	u32 val;
-+	int ret;
-+
-+	/* One transmit enable bit per lane; all four until a count is set. */
-+	lane_en = GENMASK((p->lanes ?: 4) - 1, 0);
-+
-+	ret = regmap_write_bits(p->regmap, DPTX_ANA_MPLL, DPTX_ANA_MPLL_PD, 0);
-+	if (ret)
-+		return ret;
-+
-+	/* The pixel PLL may only be started once the MPLL has locked. */
-+	ret = k3_inno_dp_phy_wait_mpll_lock(p);
-+	if (ret) {
-+		dev_err(p->dev,
-+			"DP PHY core PLL not locked, pixel PLL not started\n");
-+		goto err_power_down;
-+	}
-+
-+	ret = regmap_write_bits(p->regmap, DPTX_ANA_PREPLL,
-+				DPTX_ANA_PREPLL_PD, 0);
-+	if (ret)
-+		return ret;
-+	usleep_range(2000, 4000);
-+
-+	ret = regmap_write_bits(p->regmap, DPTX_PHY_CTRL,
-+				DPTX_PHY_CTRL_XMIT_EN,
-+				FIELD_PREP(DPTX_PHY_CTRL_XMIT_EN, lane_en));
-+	if (ret)
-+		goto err_power_down;
-+	usleep_range(2000, 4000);
-+
-+	ret = k3_inno_dp_phy_wait_mpll_lock(p);
-+	if (ret) {
-+		dev_err(p->dev, "DP PHY core PLL lock timed out\n");
-+		goto err_power_down;
-+	}
-+
-+	ret = regmap_read_poll_timeout(p->regmap, DPTX_ANA_PREPLL, val,
-+				       val & DPTX_ANA_PREPLL_LOCKED,
-+				       2000, 10 * 1000);
-+	if (ret) {
-+		dev_err(p->dev, "DP PHY pixel PLL lock timed out\n");
-+		goto err_power_down;
-+	}
-+
-+	return 0;
-+
-+	/*
-+	 * The PHY core does not call power_off after a failed power_on, so
-+	 * park what power_off parks. Not the MPLL: see power_off.
-+	 */
-+err_power_down:
-+	regmap_write_bits(p->regmap, DPTX_PHY_CTRL, DPTX_PHY_CTRL_XMIT_EN, 0);
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PD,
-+			  DPTX_ANA_PREPLL_PD);
-+	return ret;
-+}
-+
++int spacemit_dpu_enable_clocks(struct spacemit_drm_private *priv);
++void spacemit_dpu_init(struct spacemit_crtc *a_crtc,
++		       const struct drm_display_mode *mode);
++void spacemit_dpu_uninit(struct spacemit_crtc *a_crtc);
++void spacemit_dpu_run(struct drm_crtc *crtc, struct drm_atomic_commit *state);
++bool spacemit_dpu_online_isr(struct spacemit_crtc *a_crtc);
++u8 spacemit_plane_hw_get_format_id(const struct spacemit_hw_device *hwdev,
++				   u32 format);
++u32 saturn_conf_dpuctrl_rdma(struct drm_atomic_commit *state,
++			     const struct drm_crtc_state *crtc_state);
++extern const struct spacemit_hw_device spacemit_k3_saturn_dpu;
++void saturn_enable_irq_mask(struct spacemit_crtc *a_crtc, bool enable,
++			    u32 offset, u32 mask);
++void spacemit_cfg_rdy_timer_handler(struct timer_list *t);
++void spacemit_dpu_complete_event(struct spacemit_crtc *a_crtc);
++#endif
+diff --git a/drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h b/drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h
+new file mode 100644
+index 0000000000000..66cc84dcf71b0
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/dpu/saturn_regs/ops_hee.h
+@@ -0,0 +1,42 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * Asymmetric with power_on on purpose: the MPLL stays up because it also
-+ * feeds the 16 MHz AUX reference (DPTX_ANA_MPLL_CLKDIV_16M), and AUX must
-+ * keep working while the link is down (EDID, DPCD, panel detection).
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
 + */
-+static int k3_inno_dp_phy_power_off(struct phy *phy)
++
++#ifndef _SATURN_OPS_HEE_H_
++#define _SATURN_OPS_HEE_H_
++
++#include "../../spacemit_crtc.h"
++
++void saturn_hee_enable_irq(struct spacemit_crtc *a_crtc,
++			   enum spacemit_dpu_irq irq_id, bool enable);
++void saturn_hee_cfg_ready(struct spacemit_crtc *a_crtc,
++			  struct spacemit_hw_device *hwdev);
++void saturn_hee_sw_start(struct spacemit_hw_device *hwdev);
++void saturn_hee_dpu_init(struct spacemit_crtc *a_crtc,
++			 const struct drm_display_mode *mode);
++void saturn_hee_plane_update_hw_channel(struct drm_plane *plane,
++					struct drm_plane_state *state);
++void saturn_hee_plane_disable_hw_channel(struct drm_plane *plane,
++					 struct drm_crtc *crtc);
++void saturn_hee_irq_enable(struct spacemit_crtc *a_crtc, bool enable);
++void saturn_hee_conf_dpuctrl(struct drm_crtc *crtc,
++			     struct drm_atomic_commit *state);
++u32 saturn_hee_get_cfg_rdy(struct spacemit_hw_device *hwdev);
++u32 saturn_hee_get_int_sts(struct spacemit_hw_device *hwdev);
++u32 saturn_hee_get_irq_bit(enum spacemit_dpu_irq irq_id);
++void saturn_hee_clr_int_sts(struct spacemit_crtc *a_crtc, u32 data);
++void saturn_hee_enable_cmdlist(struct spacemit_hw_device *hwdev, int id,
++			       bool enable);
++void saturn_hee_cfg_cmdlist(struct spacemit_hw_device *hwdev, int id, u32 chy,
++			    u32 addrl, u32 addrh);
++void saturn_hee_rdma_dmmu(struct spacemit_hw_device *hwdev, u8 tbu_id,
++			  struct tbu_instance *tbu, struct drm_framebuffer *fb,
++			  struct cmdlist_regs *cl_rdma,
++			  struct drm_plane *plane);
++bool saturn_hee_cmdlist_fill_data_row(struct cmdlist *cl, u32 strobe,
++				      u32 offset, u32 value[]);
++void saturn_hee_cmdlist_fill_conf_row(struct cmdlist *cl, u32 ch_y);
++void saturn_hee_crtc_cmdlist(struct spacemit_hw_device *hwdev, dma_addr_t pa);
++#endif
+diff --git a/drivers/gpu/drm/spacemit/spacemit_cmdlist.c b/drivers/gpu/drm/spacemit/spacemit_cmdlist.c
+new file mode 100644
+index 0000000000000..6410d120e6c05
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_cmdlist.c
+@@ -0,0 +1,188 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#include <linux/dma-mapping.h>
++#include <linux/string.h>
++
++#include <drm/drm_managed.h>
++#include <drm/drm_print.h>
++
++#include "dpu/saturn_regs/ops_hee.h"
++#include "spacemit_cmdlist.h"
++#include "spacemit_crtc.h"
++#include "spacemit_drm.h"
++
++struct cmdlist *spacemit_plane_to_cl(struct drm_plane *plane)
 +{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
++	struct spacemit_plane *p = to_spacemit_plane(plane);
 +
-+	regmap_write_bits(p->regmap, DPTX_PHY_CTRL, DPTX_PHY_CTRL_XMIT_EN, 0);
-+	usleep_range(2000, 4000);
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PD,
-+			  DPTX_ANA_PREPLL_PD);
-+	usleep_range(2000, 4000);
-+
-+	return 0;
++	return &p->cl[p->cl_cur];
 +}
 +
-+/* Bandgap and lane supplies back on after exit. */
-+static int k3_inno_dp_phy_init(struct phy *phy)
++struct cmdlist *spacemit_crtc_to_cl(struct drm_crtc *crtc)
 +{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
-+	struct regmap *rm = p->regmap;
-+	int ret;
++	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
 +
-+	ret = regmap_set_bits(rm, DPTX_ANA_TX_CTRL6, DPTX_ANA_BG_EN);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_set_bits(rm, DPTX_ANA_TX_ENABLE,
-+			      DPTX_ANA_TX_EN_LDO_D3 | DPTX_ANA_TX_EN_LDO_D2 |
-+			      DPTX_ANA_TX_EN_LDO_D1 | DPTX_ANA_TX_EN_LDO_D0 |
-+			      DPTX_ANA_TX_EN_DRV_D3 | DPTX_ANA_TX_EN_DRV_D2 |
-+			      DPTX_ANA_TX_EN_DRV_D1 | DPTX_ANA_TX_EN_DRV_D0);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_set_bits(rm, DPTX_ANA_TX_CTRL3,
-+			       DPTX_ANA_TX_EN_P2S_D3 | DPTX_ANA_TX_EN_P2S_D2 |
-+			       DPTX_ANA_TX_EN_P2S_D1 | DPTX_ANA_TX_EN_P2S_D0);
++	return &a_crtc->cl[a_crtc->cl_cur];
 +}
 +
-+static int k3_inno_dp_phy_exit(struct phy *phy)
++static void spacemit_cmdlist_ring_release(struct drm_device *drm, void *res)
 +{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
-+	struct regmap *rm = p->regmap;
++	struct cmdlist *cl = res;
++	int i;
 +
-+	regmap_write_bits(rm, DPTX_PHY_CTRL, DPTX_PHY_CTRL_XMIT_EN, 0);
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_LDO_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_LDO_D0, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_LDO_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_LDO_D1, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_LDO_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_LDO_D2, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_LDO_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_LDO_D3, 0));
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_DRV_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_DRV_D0, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_DRV_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_DRV_D1, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_DRV_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_DRV_D2, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_EN_DRV_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_DRV_D3, 0));
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_EN_P2S_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_P2S_D0, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_EN_P2S_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_P2S_D1, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_EN_P2S_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_P2S_D2, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_EN_P2S_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_EN_P2S_D3, 0));
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL6, DPTX_ANA_BG_EN,
-+			  FIELD_PREP(DPTX_ANA_BG_EN, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_BG_EN_RCAL,
-+			  FIELD_PREP(DPTX_ANA_BG_EN_RCAL, 0));
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_PD,
-+			  DPTX_ANA_MPLL_PD);
-+	regmap_write_bits(rm, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PD,
-+			  DPTX_ANA_PREPLL_PD);
-+
-+	return 0;
-+}
-+
-+/* Lanes off and both PLLs down, for the controller to reset the block. */
-+static int k3_inno_dp_phy_reset(struct phy *phy)
-+{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
-+	struct regmap *rm = p->regmap;
-+
-+	regmap_write_bits(rm, DPTX_PHY_CTRL, DPTX_PHY_CTRL_XMIT_EN, 0);
-+	usleep_range(2000, 4000);
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_PD,
-+			  DPTX_ANA_MPLL_PD);
-+	regmap_write_bits(rm, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PD,
-+			  DPTX_ANA_PREPLL_PD);
-+	usleep_range(2000, 4000);
-+
-+	return 0;
-+}
-+
-+static int k3_inno_dp_phy_set_lanes(struct k3_inno_dp_phy *p, u8 lanes)
-+{
-+	u32 val;
-+	int ret;
-+
-+	switch (lanes) {
-+	case 1:
-+		val = 0;
-+		break;
-+	case 2:
-+		val = 1;
-+		break;
-+	case 4:
-+		val = 2;
-+		break;
-+	default:
-+		return -EINVAL;
++	for (i = 0; i < CMDLIST_RING; i++) {
++		if (cl[i].va)
++			dma_free_coherent(drm->dev, cl[i].size, cl[i].va,
++					  cl[i].pa);
 +	}
-+
-+	ret = regmap_write_bits(p->regmap, DPTX_PHY_CTRL,
-+				DPTX_PHY_CTRL_NUM_LANES,
-+				FIELD_PREP(DPTX_PHY_CTRL_NUM_LANES, val));
-+	if (ret)
-+		return ret;
-+
-+	p->lanes = lanes;
-+	return 0;
 +}
 +
-+struct k3_inno_dp_mpll_cfg {
-+	unsigned int link_rate;		/* Mbps per lane */
-+	u8 prediv;
-+	u16 fbdiv;
-+	u32 frac;
-+	u8 postdiv;
-+	u8 postdiv_en;
-+	u8 frac_pd;
-+	u8 vcoclk_div8_en;
-+	u8 clk_16mdiv;
-+};
-+
-+static const struct k3_inno_dp_mpll_cfg k3_inno_dp_mpll_cfgs[] = {
-+	{
-+		.link_rate	= 1620,
-+		.prediv		= 0x02,
-+		.fbdiv		= 0x87,
-+		.frac		= 0,
-+		.postdiv	= 0,
-+		.postdiv_en	= 1,
-+		.frac_pd	= 0x3,
-+		.vcoclk_div8_en	= 1,
-+		.clk_16mdiv	= 12,
-+	}, {
-+		.link_rate	= 2700,
-+		.prediv		= 0x02,
-+		.fbdiv		= 0xe1,
-+		.frac		= 0,
-+		.postdiv	= 0,
-+		.postdiv_en	= 1,
-+		.frac_pd	= 0x3,
-+		.vcoclk_div8_en	= 1,
-+		.clk_16mdiv	= 21,
-+	}, {
-+		.link_rate	= 5400,
-+		.prediv		= 0x02,
-+		.fbdiv		= 0xe1,
-+		.frac		= 0,
-+		.postdiv	= 0,
-+		.postdiv_en	= 0,
-+		.frac_pd	= 0x3,
-+		.vcoclk_div8_en	= 0,
-+		.clk_16mdiv	= 42,
-+	},
-+};
-+
-+static void k3_inno_dp_phy_program_mpll(struct k3_inno_dp_phy *p,
-+					const struct k3_inno_dp_mpll_cfg *cfg)
++/* Allocate a channel's lists once, for the life of the DRM device. */
++int spacemit_cmdlist_ring_init(struct drm_device *drm, struct cmdlist cl[CMDLIST_RING],
++			       enum cmdlist_type type, struct drm_plane *plane,
++		      struct drm_crtc *crtc)
 +{
-+	struct regmap *rm = p->regmap;
++	int i;
 +
-+	/*
-+	 * Shared with an unwired HDMI path: select DP first, otherwise the
-+	 * PLLs still lock but nothing reaches the lanes and AUX times out.
-+	 */
-+	regmap_write_bits(rm, DPTX_ANA_PREPLL_CTRL, DPTX_ANA_PREPLL_DP_EN,
-+			  DPTX_ANA_PREPLL_DP_EN);
-+	regmap_write_bits(rm, DPTX_ANA_PREPLL_CTRL, DPTX_ANA_PREPLL_HDMI_EN, 0);
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_PD,
-+			  FIELD_PREP(DPTX_ANA_MPLL_PD, 1));
-+	usleep_range(2000, 4000);
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_PREDIV,
-+			  FIELD_PREP(DPTX_ANA_MPLL_PREDIV, cfg->prediv));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_FBDIV_LBIT,
-+			  FIELD_PREP(DPTX_ANA_MPLL_FBDIV_LBIT, cfg->fbdiv & 0xff));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_FBDIV_HBIT,
-+			  FIELD_PREP(DPTX_ANA_MPLL_FBDIV_HBIT, (cfg->fbdiv >> 8) & 0xf));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_DACPD,
-+			  FIELD_PREP(DPTX_ANA_MPLL_DACPD, (cfg->frac_pd >> 1) & 0x1));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_DSMPD,
-+			  FIELD_PREP(DPTX_ANA_MPLL_DSMPD, cfg->frac_pd & 0x1));
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL_FRAC, DPTX_ANA_MPLL_FRAC_LBIT,
-+			  FIELD_PREP(DPTX_ANA_MPLL_FRAC_LBIT, cfg->frac & 0xff));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL_FRAC, DPTX_ANA_MPLL_FRAC_MBIT,
-+			  FIELD_PREP(DPTX_ANA_MPLL_FRAC_MBIT, (cfg->frac >> 8) & 0xff));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL_FRAC, DPTX_ANA_MPLL_FRAC_HBIT,
-+			  FIELD_PREP(DPTX_ANA_MPLL_FRAC_HBIT, (cfg->frac >> 16) & 0xff));
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL_DIV, DPTX_ANA_MPLL_POSTDIV,
-+			  FIELD_PREP(DPTX_ANA_MPLL_POSTDIV, cfg->postdiv));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL_DIV, DPTX_ANA_MPLL_POSTDIVEN,
-+			  FIELD_PREP(DPTX_ANA_MPLL_POSTDIVEN, cfg->postdiv_en));
-+	regmap_write_bits(rm, DPTX_ANA_MPLL_DIV, DPTX_ANA_MPLL_VCOCLK_DIV8_EN,
-+			  FIELD_PREP(DPTX_ANA_MPLL_VCOCLK_DIV8_EN, cfg->vcoclk_div8_en));
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL, DPTX_ANA_MPLL_CLKDIV_16M,
-+			  FIELD_PREP(DPTX_ANA_MPLL_CLKDIV_16M, cfg->clk_16mdiv));
-+
-+	regmap_write_bits(rm, DPTX_ANA_PREPLL_CTRL, DPTX_ANA_PREPLL_LOCK_BYPEN,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_LOCK_BYPEN, 1));
-+
-+	regmap_write_bits(rm, DPTX_ANA_MPLL, DPTX_ANA_MPLL_PD,
-+			  FIELD_PREP(DPTX_ANA_MPLL_PD, 0));
-+	usleep_range(2000, 4000);
-+}
-+
-+static int k3_inno_dp_phy_set_rate(struct k3_inno_dp_phy *p,
-+				   unsigned int link_rate)
-+{
-+	u32 sel;
-+
-+	/* The table is indexed by the rate select value. */
-+	for (sel = 0; sel < ARRAY_SIZE(k3_inno_dp_mpll_cfgs); sel++) {
-+		if (k3_inno_dp_mpll_cfgs[sel].link_rate == link_rate)
-+			break;
-+	}
-+	if (sel == ARRAY_SIZE(k3_inno_dp_mpll_cfgs))
-+		return -EINVAL;
-+
-+	k3_inno_dp_phy_program_mpll(p, &k3_inno_dp_mpll_cfgs[sel]);
-+
-+	return regmap_write_bits(p->regmap, DPTX_PHY_CTRL,
-+				 DPTX_PHY_CTRL_RATE,
-+				 FIELD_PREP(DPTX_PHY_CTRL_RATE, sel));
-+}
-+
-+static int k3_inno_dp_phy_set_voltages(struct k3_inno_dp_phy *p,
-+				       struct phy_configure_opts_dp *opts)
-+{
-+	u8 lane;
-+	int ret;
-+
-+	for (lane = 0; lane < opts->lanes; lane++) {
-+		unsigned int shift = lane * DPTX_PHY_LANE_BITS_PER;
-+		u32 mask = (DPTX_PHY_LANE_VSWING | DPTX_PHY_LANE_PREEMP) << shift;
-+		u32 val = (FIELD_PREP(DPTX_PHY_LANE_VSWING, opts->voltage[lane]) |
-+			   FIELD_PREP(DPTX_PHY_LANE_PREEMP, opts->pre[lane])) << shift;
-+
-+		ret = regmap_write_bits(p->regmap, DPTX_PHY_LANE_TRIM, mask,
-+					val);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int k3_inno_dp_phy_configure(struct phy *phy,
-+				    union phy_configure_opts *opts)
-+{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
-+	int ret;
-+
-+	if (opts->dp.set_lanes) {
-+		ret = k3_inno_dp_phy_set_lanes(p, opts->dp.lanes);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (opts->dp.set_rate) {
-+		ret = k3_inno_dp_phy_set_rate(p, opts->dp.link_rate);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (opts->dp.set_voltages) {
-+		ret = k3_inno_dp_phy_set_voltages(p, &opts->dp);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Static transmitter settings, applied after power_on. */
-+static int k3_inno_dp_phy_calibrate(struct phy *phy)
-+{
-+	struct k3_inno_dp_phy *p = phy_get_drvdata(phy);
-+	struct regmap *rm = p->regmap;
-+	u32 m_isel = 0x5, m_mainsel = 0x19;
-+	u32 m_pre = 0x0, m_post = 0x2;
-+	u32 tx_mode = 0x1, tx_pre = 0x0;
-+	u32 clk_div = p->ref_clk_khz / 100;
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D0, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D1, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D2, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D3, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_RTCAL_FREQDIV_HBIT,
-+			  FIELD_PREP(DPTX_ANA_RTCAL_FREQDIV_HBIT, (clk_div >> 8) & 0x7f));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_RTCAL_BYPASS,
-+			  FIELD_PREP(DPTX_ANA_RTCAL_BYPASS, 1));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_RTCAL_FREQDIV_LBIT,
-+			  FIELD_PREP(DPTX_ANA_RTCAL_FREQDIV_LBIT, clk_div & 0xff));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_BG_RCAL_SEL,
-+			  FIELD_PREP(DPTX_ANA_BG_RCAL_SEL, 0));
-+
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL8, DPTX_ANA_TX_RTM_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_RTM_D3, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL8, DPTX_ANA_TX_RTM_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_RTM_D2, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL8, DPTX_ANA_TX_RTM_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_RTM_D1, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL8, DPTX_ANA_TX_RTM_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_RTM_D0, 0));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_RTCAL_BYPASS,
-+			  FIELD_PREP(DPTX_ANA_RTCAL_BYPASS, 1));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL7, DPTX_ANA_RTCAL_BYPASS,
-+			  FIELD_PREP(DPTX_ANA_RTCAL_BYPASS, 0));
-+	msleep(100);
-+
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_PRE_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_PRE_D3, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_PRE_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_PRE_D2, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_PRE_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_PRE_D1, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_PRE_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_PRE_D0, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_DE_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_DE_D3, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_DE_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_DE_D2, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_DE_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_DE_D1, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_MODE_DE_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_DE_D0, 1));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_POSTSEL_PRE_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_PRE_D3, tx_pre));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_POSTSEL_PRE_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_PRE_D2, tx_pre));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_POSTSEL_PRE_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_PRE_D1, tx_pre));
-+	regmap_write_bits(rm, DPTX_ANA_LANE_EMPH, DPTX_ANA_TX_POSTSEL_PRE_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_PRE_D0, tx_pre));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_ISEL_DRV_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_ISEL_DRV_D3, m_isel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_ENABLE, DPTX_ANA_TX_ISEL_DRV_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_ISEL_DRV_D2, m_isel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL1, DPTX_ANA_TX_MAINSEL_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_MAINSEL_D2, m_mainsel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL1, DPTX_ANA_TX_MAINSEL_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_MAINSEL_D3, m_mainsel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL1, DPTX_ANA_TX_ISEL_DRV_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_ISEL_DRV_D1, m_isel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL1, DPTX_ANA_TX_ISEL_DRV_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_ISEL_DRV_D0, m_isel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL2, DPTX_ANA_TX_POSTSEL_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_D1, m_post));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL2, DPTX_ANA_TX_POSTSEL_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_D0, m_post));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL2, DPTX_ANA_TX_POSTSEL_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_D3, m_post));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL2, DPTX_ANA_TX_POSTSEL_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_POSTSEL_D2, m_post));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL2, DPTX_ANA_TX_MAINSEL_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_MAINSEL_D0, m_mainsel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL2, DPTX_ANA_TX_MAINSEL_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_MAINSEL_D1, m_mainsel));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_PRESEL_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_PRESEL_D1, m_pre));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_PRESEL_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_PRESEL_D0, m_pre));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_PRESEL_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_PRESEL_D3, m_pre));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_PRESEL_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_PRESEL_D2, m_pre));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D3,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D3, tx_mode));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D2,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D2, tx_mode));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D1,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D1, tx_mode));
-+	regmap_write_bits(rm, DPTX_ANA_TX_CTRL3, DPTX_ANA_TX_MODE_D0,
-+			  FIELD_PREP(DPTX_ANA_TX_MODE_D0, tx_mode));
-+	regmap_write_bits(rm, DPTX_ANA_TX_AUX_CTRL, DPTX_ANA_TX_AUX_RX_VSEL,
-+			  FIELD_PREP(DPTX_ANA_TX_AUX_RX_VSEL, 0x0));
-+
-+	return 0;
-+}
-+
-+static int k3_inno_dp_better_cfg(bool new_valid, bool new_is_int, u8 new_pre, u32 new_vco,
-+				 bool best_valid, bool best_is_int, u8 best_pre, u32 best_vco)
-+{
-+	if (!new_valid)
-+		return 0;
-+	if (!best_valid)
-+		return 1;
-+
-+	if (new_is_int && !best_is_int)
-+		return 1;
-+	if (!new_is_int && best_is_int)
-+		return 0;
-+
-+	if (new_pre < best_pre)
-+		return 1;
-+	if (new_pre > best_pre)
-+		return 0;
-+
-+	if (new_vco > best_vco)
-+		return 1;
-+
-+	return 0;
-+}
-+
-+struct k3_inno_dp_prepll_cfg {
-+	u32 vco_freq_khz;
-+	u8 prediv;
-+	u16 fbdiv;
-+	u32 frac_pd;
-+	u32 frac;
-+	u8 div5_en;
-+	u8 divm;
-+	u8 divaux;
-+	u8 divp;
-+	u32 actual_pclk_khz;
-+	bool valid;
-+};
-+
-+static u32 k3_inno_dp_pll_rate_khz(u8 pre, u16 fb, u32 frac,
-+				   u32 ref_clk_khz, u32 total_div)
-+{
-+	u64 vco_hz;
-+	u64 ref_hz = (u64)ref_clk_khz * 1000;
-+	u64 int_part;
-+	u64 frac_part;
-+
-+	/* Integer part: (Ref * FB) / Pre */
-+	int_part = ref_hz * fb;
-+	int_part += (pre / 2);
-+	do_div(int_part, pre);
-+
-+	/* Fractional part: (Ref * Frac) / (Pre * 2^24) */
-+	frac_part = ref_hz * frac;
-+
-+	frac_part += (pre / 2);
-+	do_div(frac_part, pre);
-+
-+	frac_part += (DPTX_PLL_FRAC_MOD / 2);
-+	do_div(frac_part, DPTX_PLL_FRAC_MOD);
-+
-+	vco_hz = int_part + frac_part;
-+
-+	/* Final Rate = VCO / total_div */
-+	vco_hz += (total_div / 2);
-+	do_div(vco_hz, total_div);
-+
-+	vco_hz += 500;
-+	do_div(vco_hz, 1000);
-+
-+	return (u32)vco_hz;
-+}
-+
-+static int k3_inno_dp_solve_frac(u32 target_vco_khz, u32 ref_clk_khz,
-+				 u8 *best_pre, u16 *best_fb, u32 *best_frac)
-+{
-+	u64 min_err = ~0ULL;
-+	int found = 0;
-+	bool best_is_int = false;
-+	int pre;
-+
-+	for (pre = 1; pre <= FIELD_MAX(DPTX_ANA_PREPLL_PREDIV); pre++) {
-+		u64 ref_clk_hz = (u64)ref_clk_khz * 1000;
-+		u64 target_vco_hz = (u64)target_vco_khz * 1000;
-+
-+		/*
-+		 * Calculate required multiplier: Mult = (TargetVCO * Pre) / Ref
-+		 */
-+		u64 num = target_vco_hz * pre;
-+		u64 den = ref_clk_hz;
-+		u64 remainder;
-+		u64 fb_val;
-+		u64 frac_val;
-+		u64 vco_int, vco_frac;
-+		u64 actual_vco;
-+		u64 diff;
-+		bool current_is_int;
-+
-+		fb_val = num;
-+		remainder = do_div(fb_val, (u32)den);
-+
-+		if (fb_val > DPTX_PLL_FBDIV_MAX)
-+			continue;
-+
-+		/* Frac = (Remainder * 2^24 + Ref/2) / Ref */
-+		frac_val = remainder * DPTX_PLL_FRAC_MOD;
-+		frac_val += (den / 2);
-+		do_div(frac_val, (u32)den);
-+
-+		if (frac_val >= DPTX_PLL_FRAC_MOD)
-+			frac_val = DPTX_PLL_FRAC_MOD - 1;
-+
-+		/* VCO = (Ref * FB / Pre) + (Ref * Frac / (Pre * 2^24)) */
-+		vco_int = ref_clk_hz * fb_val;
-+		do_div(vco_int, pre);
-+		vco_frac = ref_clk_hz * frac_val;
-+		do_div(vco_frac, pre);
-+		do_div(vco_frac, DPTX_PLL_FRAC_MOD);
-+
-+		actual_vco = vco_int + vco_frac;
-+
-+		diff = abs_diff(actual_vco, target_vco_hz);
-+		current_is_int = (frac_val == 0);
-+
-+		if (diff < min_err) {
-+			min_err = diff;
-+			*best_pre = pre;
-+			*best_fb = (u16)fb_val;
-+			*best_frac = (u32)frac_val;
-+			best_is_int = current_is_int;
-+			found = 1;
-+		} else if (diff == min_err) {
-+			if (current_is_int && !best_is_int) {
-+				*best_pre = pre;
-+				*best_fb = (u16)fb_val;
-+				*best_frac = (u32)frac_val;
-+				best_is_int = true;
-+				found = 1;
-+			}
++	for (i = 0; i < CMDLIST_RING; i++) {
++		cl[i].type = type;
++		cl[i].plane = plane;
++		cl[i].crtc = crtc;
++		cl[i].size = PER_CMDLIST_SIZE;
++		cl[i].va = dma_alloc_coherent(drm->dev, cl[i].size, &cl[i].pa,
++					      GFP_KERNEL);
++		if (!cl[i].va) {
++			spacemit_cmdlist_ring_release(drm, cl);
++			return -ENOMEM;
 +		}
 +	}
 +
-+	return found ? 0 : -EINVAL;
++	return drmm_add_action_or_reset(drm, spacemit_cmdlist_ring_release, cl);
 +}
 +
-+/* divaux must be 1 for the DivM path and > 1 for the DivAux path. */
-+static void k3_inno_dp_try_prepll(u32 target_pclk_khz, u32 ref_clk_khz,
-+				  u32 div_total, u8 div5_en, u8 divaux,
-+				  u8 divm, u8 divp,
-+				  struct k3_inno_dp_prepll_cfg *best)
++/* Switch to the other list and empty it for this commit. */
++void spacemit_cmdlist_ring_next(struct cmdlist cl[CMDLIST_RING], u8 *cur)
 +{
-+	struct k3_inno_dp_prepll_cfg curr = {0};
-+	u32 target_vco = target_pclk_khz * div_total;
-+	u32 actual_pclk;
-+	u32 frac;
-+	u16 fb;
-+	u8 pre;
++	struct cmdlist *next;
 +
-+	if (target_vco < DPTX_VCO_MIN_KHZ || target_vco > DPTX_VCO_MAX_KHZ)
-+		return;
-+
-+	if (k3_inno_dp_solve_frac(target_vco, ref_clk_khz, &pre, &fb, &frac))
-+		return;
-+
-+	actual_pclk = k3_inno_dp_pll_rate_khz(pre, fb, frac, ref_clk_khz,
-+					      div_total);
-+	if (abs_diff(actual_pclk, target_pclk_khz) > DPTX_PLL_ERR_TOLERANCE)
-+		return;
-+
-+	curr.valid = true;
-+	curr.vco_freq_khz = target_vco;
-+	curr.actual_pclk_khz = actual_pclk;
-+	curr.prediv = pre;
-+	curr.fbdiv = fb;
-+	curr.frac = frac;
-+	curr.frac_pd = (frac == 0) ? 3 : 0;
-+	curr.div5_en = div5_en;
-+	curr.divaux = divaux;
-+	curr.divm = divm;
-+	curr.divp = divp;
-+
-+	if (k3_inno_dp_better_cfg(curr.valid, curr.frac == 0, curr.prediv,
-+				  curr.vco_freq_khz, best->valid,
-+				    best->frac == 0, best->prediv,
-+				    best->vco_freq_khz))
-+		*best = curr;
++	*cur ^= 1;
++	next = &cl[*cur];
++	next->nod_len = 0;
++	next->mode_mask = 0;
++	memset(next->va, 0, CMDLIST_HEADER_SIZE);
 +}
 +
-+static int k3_inno_dp_solve_prepll(u32 target_pclk_khz, u32 ref_clk_khz,
-+				   struct k3_inno_dp_prepll_cfg *cfg)
++/* Allocated once at init: the commit tail has no way to fail. */
++struct cmdlist_regs *spacemit_cmdlist_regs_alloc(struct drm_device *drm,
++						 u16 nwords)
 +{
-+	struct k3_inno_dp_prepll_cfg best = {0};
-+	int pclk_div;
++	struct cmdlist_regs *regs;
++
++	regs = drmm_kzalloc(drm, sizeof(*regs), GFP_KERNEL);
++	if (!regs)
++		return NULL;
++
++	regs->size = nwords;
++	regs->module = drmm_kcalloc(drm, nwords, sizeof(*regs->module),
++				    GFP_KERNEL);
++	regs->flags = drmm_kcalloc(drm, nwords, sizeof(*regs->flags),
++				   GFP_KERNEL);
++	if (!regs->module || !regs->flags)
++		return NULL;
++
++	return regs;
++}
++
++/* Append the words written to @cl_regs to @cl and empty the image. */
++void spacemit_cmdlist_regs_packing(struct cmdlist *cl, enum cmdlist_mode_type mod,
++				   struct cmdlist_regs *cl_regs)
++{
++	struct drm_device *drm;
++	u32 *reg_base;
 +	int i;
++	u32 index;
 +
-+	/* Strategy 1: Div5 path (VCO = PCLK * 5) */
-+	k3_inno_dp_try_prepll(target_pclk_khz, ref_clk_khz, 5, 1, 0, 0, 0,
-+			      &best);
++	drm = cl->type == CMDLIST_PLANE ? cl->plane->dev : cl->crtc->dev;
 +
-+	for (pclk_div = 1; pclk_div <= FIELD_MAX(DPTX_ANA_PREPLL_PCLK_DIVAUX);
-+	     pclk_div++) {
-+		/* Strategy 2: DivM path */
-+		for (i = 0; i < ARRAY_SIZE(k3_inno_dp_divm_factors); i++)
-+			k3_inno_dp_try_prepll(target_pclk_khz, ref_clk_khz,
-+					      2 * k3_inno_dp_divm_factors[i] * pclk_div, 0, 1,
-+					      i, pclk_div, &best);
++	reg_base = cl_regs->module;
 +
-+		/* Strategy 3: DivAux path */
-+		for (i = 2; i <= FIELD_MAX(DPTX_ANA_PREPLL_PRECLK_DIVAUX); i++)
-+			k3_inno_dp_try_prepll(target_pclk_khz, ref_clk_khz,
-+					      2 * i * pclk_div,
-+					      0, i, 0, pclk_div, &best);
++	cl->mode_mask |= mod;
++
++	for (i = 0; i < cl_regs->size;) {
++		u32 value[CMDLIST_ROW_REGS] = {0x0};
++		u32 offset, strobe = 0;
++
++		if (cl_regs->flags[i]) {
++			offset = cl_regs->base + i * sizeof(u32);
++			for (u8 j = 0; j < CMDLIST_ROW_REGS; j++) {
++				index = i + j;
++				if (likely(index < cl_regs->size)) {
++					if (cl_regs->flags[index]) {
++						value[j] = reg_base[index];
++						strobe |= CMDLIST_REG_STROBE(j);
++					}
++				} else {
++					break;
++				}
++			}
++			if (!saturn_hee_cmdlist_fill_data_row(cl, strobe, offset,
++							      value)) {
++				drm_WARN_ONCE(drm, 1,
++					      "cmdlist buffer full (rows %u)\n",
++					      cl->nod_len);
++				goto out;
++			}
++			/*
++			 * the row covers the whole window; a shorter stride
++			 * would revisit covered words as duplicate rows
++			 */
++			i += CMDLIST_ROW_REGS;
++			cl->nod_len++;
++		} else {
++			i++;
++		}
 +	}
 +
-+	if (!best.valid)
-+		return -EINVAL;
-+
-+	*cfg = best;
-+	return 0;
-+}
-+
-+static void k3_inno_dp_program_prepll(struct k3_inno_dp_phy *p,
-+				      const struct k3_inno_dp_prepll_cfg *cfg)
-+{
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PD,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PD, 1));
-+	usleep_range(2000, 4000);
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PREDIV,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PREDIV, cfg->prediv));
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL,
-+			  DPTX_ANA_PREPLL_FBDIV2_LBIT,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_FBDIV2_LBIT, cfg->fbdiv & 0xff));
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL,
-+			  DPTX_ANA_PREPLL_FBDIV2_HBIT,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_FBDIV2_HBIT, (cfg->fbdiv >> 8) & 0xf));
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_DACPD,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_DACPD, (cfg->frac_pd >> 1) & 0x1));
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_DSMPD,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_DSMPD, cfg->frac_pd & 0x1));
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_FRAC,
-+			  DPTX_ANA_PREPLL_FRAC2_LBIT,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_FRAC2_LBIT, cfg->frac & 0xff));
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_FRAC,
-+			  DPTX_ANA_PREPLL_FRAC2_MBIT,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_FRAC2_MBIT, (cfg->frac >> 8) & 0xff));
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_FRAC,
-+			  DPTX_ANA_PREPLL_FRAC2_HBIT,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_FRAC2_HBIT, (cfg->frac >> 16) & 0xff));
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_DIV,
-+			  DPTX_ANA_PREPLL_PRECLK_DIVM,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PRECLK_DIVM, cfg->divm));
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_DIV,
-+			  DPTX_ANA_PREPLL_PRECLK_DIVAUX,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PRECLK_DIVAUX, cfg->divaux));
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_CTRL,
-+			  DPTX_ANA_PREPLL_PCLKDIV5_EN,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PCLKDIV5_EN, cfg->div5_en));
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL_CTRL,
-+			  DPTX_ANA_PREPLL_PCLK_DIVAUX,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PCLK_DIVAUX, cfg->divp));
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL,
-+			  DPTX_ANA_PREPLL_PCLK_NORMAL,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PCLK_NORMAL, 1));
-+	usleep_range(2000, 4000);
-+
-+	/*
-+	 * The pixel PLL may only be started once the MPLL has locked. Leave
-+	 * it parked otherwise: power_on starts it after the MPLL.
-+	 */
-+	if (k3_inno_dp_phy_wait_mpll_lock(p))
-+		return;
-+
-+	regmap_write_bits(p->regmap, DPTX_ANA_PREPLL, DPTX_ANA_PREPLL_PD,
-+			  FIELD_PREP(DPTX_ANA_PREPLL_PD, 0));
-+	usleep_range(2000, 4000);
-+}
-+
-+#define to_k3_inno_dp_phy_clk(_hw) \
-+	container_of(_hw, struct k3_inno_dp_phy, pxclk_hw)
-+
-+static unsigned long k3_inno_dp_pxclk_recalc_rate(struct clk_hw *hw,
-+						  unsigned long parent_rate)
-+{
-+	struct k3_inno_dp_phy *p = to_k3_inno_dp_phy_clk(hw);
-+
-+	return p->pxclk_rate;
-+}
-+
-+static int k3_inno_dp_pxclk_determine_rate(struct clk_hw *hw,
-+					   struct clk_rate_request *req)
-+{
-+	struct k3_inno_dp_phy *p = to_k3_inno_dp_phy_clk(hw);
-+	struct k3_inno_dp_prepll_cfg cfg;
-+	int ret;
-+
-+	ret = k3_inno_dp_solve_prepll(div_u64(req->rate, 1000),
-+				      p->ref_clk_khz, &cfg);
-+	if (ret)
-+		return ret;
-+
-+	req->rate = (unsigned long)cfg.actual_pclk_khz * 1000;
-+
-+	return 0;
-+}
-+
-+static int k3_inno_dp_pxclk_set_rate(struct clk_hw *hw, unsigned long rate,
-+				     unsigned long parent_rate)
-+{
-+	struct k3_inno_dp_phy *p = to_k3_inno_dp_phy_clk(hw);
-+	struct k3_inno_dp_prepll_cfg cfg;
-+	int ret;
-+
-+	ret = k3_inno_dp_solve_prepll(div_u64(rate, 1000), p->ref_clk_khz,
-+				      &cfg);
-+	if (ret) {
-+		dev_err(p->dev, "no PLL setting for %lu Hz\n", rate);
-+		return ret;
-+	}
-+
-+	k3_inno_dp_program_prepll(p, &cfg);
-+	p->pxclk_rate = (unsigned long)cfg.actual_pclk_khz * 1000;
-+
-+	return 0;
++	drm_dbg(drm, "row_num = %d\n", cl->nod_len);
++out:
++	memset(cl_regs->flags, 0, cl_regs->size);
 +}
 +
 +/*
-+ * No prepare/enable ops: power_on starts the pixel PLL and power_off parks
-+ * it.
++ * Terminate the plane's list and point its read channel at it; the engine
++ * replays it at the next CFG_RDY.
 + */
-+static const struct clk_ops k3_inno_dp_pxclk_ops = {
-+	.recalc_rate	= k3_inno_dp_pxclk_recalc_rate,
-+	.determine_rate	= k3_inno_dp_pxclk_determine_rate,
-+	.set_rate	= k3_inno_dp_pxclk_set_rate,
-+};
-+
-+/* The PLLs run from the PHY's only clock input */
-+static const struct clk_parent_data k3_inno_dp_pxclk_parent = {
-+	.index = 0,
-+};
-+
-+static const struct phy_ops k3_inno_dp_phy_ops = {
-+	.init		= k3_inno_dp_phy_init,
-+	.exit		= k3_inno_dp_phy_exit,
-+	.power_on	= k3_inno_dp_phy_power_on,
-+	.power_off	= k3_inno_dp_phy_power_off,
-+	.configure	= k3_inno_dp_phy_configure,
-+	.reset		= k3_inno_dp_phy_reset,
-+	.calibrate	= k3_inno_dp_phy_calibrate,
-+	.owner		= THIS_MODULE,
-+};
-+
-+static int k3_inno_dp_phy_probe(struct platform_device *pdev)
++void spacemit_cmdlist_submit_plane(struct drm_plane *plane,
++				   struct drm_plane_state *state)
 +{
-+	struct device *dev = &pdev->dev;
-+	struct k3_inno_dp_phy *p;
-+	struct phy_provider *provider;
-+	struct clk_init_data init = {};
-+	unsigned long ref_rate;
-+	struct clk *ref;
-+	int ret;
++	struct spacemit_plane *p = to_spacemit_plane(plane);
++	struct spacemit_drm_private *priv = spacemit_drm_priv(plane->dev);
++	struct spacemit_hw_device *hwdev = priv->hwdev;
++	struct cmdlist *cl = spacemit_plane_to_cl(plane);
++	u32 addrl, addrh;
 +
-+	p = devm_kzalloc_obj(dev, *p);
-+	if (!p)
++	saturn_hee_cmdlist_fill_conf_row(cl, state->dst.y1);
++
++	addrl = (lower_32_bits(cl->pa) & CMDLIST_ADDRL_ALIGN_MASK) >>
++		CMDLIST_ADDRL_ALIGN_BITS;
++	addrh = upper_32_bits(cl->pa);
++
++	saturn_hee_enable_cmdlist(hwdev, p->rdma_id, false);
++	saturn_hee_cfg_cmdlist(hwdev, p->rdma_id, state->dst.y1, addrl, addrh);
++	saturn_hee_enable_cmdlist(hwdev, p->rdma_id, true);
++}
++
++/* Terminate the CRTC's compose list and point the composer channel at it. */
++void spacemit_cmdlist_submit_crtc(struct spacemit_crtc *a_crtc)
++{
++	struct drm_crtc *crtc = &a_crtc->crtc;
++	struct spacemit_drm_private *priv = spacemit_drm_priv(crtc->dev);
++	struct cmdlist *cl = spacemit_crtc_to_cl(crtc);
++
++	saturn_hee_cmdlist_fill_conf_row(cl, 0);
++	saturn_hee_crtc_cmdlist(priv->hwdev, cl->pa);
++}
+diff --git a/drivers/gpu/drm/spacemit/spacemit_cmdlist.h b/drivers/gpu/drm/spacemit/spacemit_cmdlist.h
+new file mode 100644
+index 0000000000000..5b9cbe086fb39
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_cmdlist.h
+@@ -0,0 +1,133 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_CMDLIST_H_
++#define _SPACEMIT_CMDLIST_H_
++
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/io.h>
++#include <linux/types.h>
++
++#include <drm/drm_crtc.h>
++#include <drm/drm_plane.h>
++
++struct spacemit_crtc;
++
++#define PER_CMDLIST_SIZE             4096
++/* The engine's node header; rows follow it. Layout in dpu_saturn_hee.c. */
++#define CMDLIST_HEADER_SIZE          16
++#define CMDLIST_ROW_REGS	(3)
++
++/**
++ * enum cmdlist_type - what surface owns a cmdlist instance
++ * @CMDLIST_PLANE: Per-plane RDMA register batches.
++ * @CMDLIST_CRTC: Compose-side batches submitted on every flush.
++ */
++enum cmdlist_type {
++	CMDLIST_PLANE = 1,
++	CMDLIST_CRTC,
++};
++
++/**
++ * struct cmdlist - A DMA-backed batch of register writes replayed at CFG_RDY
++ * @nod_len: Number of register-write rows currently filled.
++ * @size: Capacity of the DMA buffer in bytes.
++ * @mode_mask: &enum cmdlist_mode_type bits of the blocks packed into the
++ *	       list; selects the wait events and CFG_RDY bits when it is closed.
++ * @va: Kernel virtual address of the DMA buffer.
++ * @pa: DMA address programmed into the cmdlist base register.
++ * @type: Originating surface; see &enum cmdlist_type.
++ * @plane: Owning plane for a %CMDLIST_PLANE list.
++ * @crtc: Owning CRTC for a %CMDLIST_CRTC list.
++ */
++struct cmdlist {
++	u16 nod_len;
++	u32 size;
++	u32 mode_mask;
++	void *va;
++	dma_addr_t pa;
++	u8 type;
++	struct drm_plane *plane;
++	struct drm_crtc *crtc;
++};
++
++/*
++ * Two lists per channel, used alternately: the engine may still re-read the
++ * list of the previous commit until the next CFG_RDY has been consumed, and
++ * every commit waits for that before it completes.
++ */
++#define CMDLIST_RING	2
++
++enum cmdlist_mode_type {
++	CMDLIST_MOD_RDMA = BIT(0),
++	CMDLIST_MOD_COMP = BIT(3),
++	CMDLIST_MOD_DMMU = BIT(6),
++};
++
++#define CMDLIST_REG_STROBE(index)	(0xf << ((index) * 4))
++
++#define CMDLIST_ADDRL_ALIGN_BITS               (4) /* From cmdlist_reg_0[] in CMDLIST_REG */
++#define CMDLIST_ADDRL_ALIGN_MASK \
++	((u32)(~(BIT(CMDLIST_ADDRL_ALIGN_BITS) - 1)))
++
++/**
++ * struct cmdlist_regs - Scratch image of one register block
++ * @base: Offset of the block the image currently describes.
++ * @size: Number of words in the block.
++ * @module: The words.
++ * @flags: Nonzero for each word written since the image was last packed.
++ */
++struct cmdlist_regs {
++	u32 base;
++	u16 size;
++	u32 *module;
++	u8 *flags;
++};
++
++/*
++ * First touch seeds the word from a live MMIO read: only register blocks that
++ * read back what was written may be routed through cmdlist.
++ */
++static inline void cmdlist_write_reg(void __iomem *regs, u32 module_base,
++				     unsigned int word, u32 mask, u32 data,
++				     struct cmdlist_regs *cl_regs)
++{
++	u32 *words = cl_regs->module;
++
++	if (cl_regs->flags[word] == 0) {
++		words[word] = readl(regs + module_base + 4 * word);
++		cl_regs->base = module_base;
++		cl_regs->flags[word] = 1;
++	}
++	words[word] &= ~mask;
++	words[word] |= field_prep(mask, data);
++}
++
++/* Raw whole-word variant; no seeding needed. */
++static inline void cmdlist_write_word(u32 module_base, unsigned int word,
++				      u32 data, struct cmdlist_regs *cl_regs)
++{
++	cl_regs->base = module_base;
++	cl_regs->flags[word] = 1;
++	cl_regs->module[word] = data;
++}
++
++struct cmdlist_regs *spacemit_cmdlist_regs_alloc(struct drm_device *drm,
++						 u16 nwords);
++void spacemit_cmdlist_regs_packing(struct cmdlist *cl, enum cmdlist_mode_type mod,
++				   struct cmdlist_regs *cl_regs);
++int spacemit_cmdlist_ring_init(struct drm_device *drm, struct cmdlist cl[CMDLIST_RING],
++			       enum cmdlist_type type, struct drm_plane *plane,
++		      struct drm_crtc *crtc);
++void spacemit_cmdlist_ring_next(struct cmdlist cl[CMDLIST_RING], u8 *cur);
++void spacemit_cmdlist_submit_plane(struct drm_plane *plane,
++				   struct drm_plane_state *state);
++void spacemit_cmdlist_submit_crtc(struct spacemit_crtc *a_crtc);
++struct cmdlist *spacemit_plane_to_cl(struct drm_plane *plane);
++struct cmdlist *spacemit_crtc_to_cl(struct drm_crtc *crtc);
++
++#endif /* _SPACEMIT_CMDLIST_H_ */
+diff --git a/drivers/gpu/drm/spacemit/spacemit_crtc.h b/drivers/gpu/drm/spacemit/spacemit_crtc.h
+new file mode 100644
+index 0000000000000..39860b5f4c2dd
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_crtc.h
+@@ -0,0 +1,125 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_CRTC_H_
++#define _SPACEMIT_CRTC_H_
++
++#include <linux/container_of.h>
++#include <linux/timer.h>
++#include <linux/types.h>
++
++#include <drm/drm_crtc.h>
++#include <drm/drm_plane.h>
++
++#include "spacemit_cmdlist.h"
++#include "spacemit_drm.h"
++
++struct regmap;
++
++/* RDMA stride is a 16-bit byte count; img_width/height are 16-bit fields. */
++#define SPACEMIT_DPU_MAX_FB_WIDTH	(U16_MAX / 4)
++#define SPACEMIT_DPU_MAX_FB_HEIGHT	U16_MAX
++#define SPACEMIT_DPU_MAX_PITCH		U16_MAX
++/* K3 user manual ch.12: each DPU output is at most 3840x2160. */
++#define SPACEMIT_DPU_MAX_HDISPLAY	3840
++#define SPACEMIT_DPU_MAX_VDISPLAY	2160
++
++#define DPU_MCLK_DEFAULT	307200000
++#define DPU_AXICLK_DEFAULT	409000000
++
++enum spacemit_dpu_irq {
++	INT_UNDERRUN,
++	INT_CFG_RDY,
++	INT_VSYNC,
++	INT_REST,
++};
++
++/**
++ * struct spacemit_crtc - Per-instance state for a Saturn DPU CRTC
++ * @crtc: Embedded DRM CRTC; reachable via to_spacemit_crtc().
++ * @cfg_rdy_timer: Watchdog for a CFG_RDY that never arrives.
++ * @event: The commit's event, held until the engine has taken its lists;
++ *	   under &drm_device.event_lock.
++ * @cl_cmp: Scratch image of the composer registers.
++ * @cl_pp: Scratch image of the post-pipe registers.
++ * @cl: The composer channel's command lists, written alternately.
++ * @cl_cur: Index of the list being built for the current commit.
++ * @ur_reported: True once an underrun has been logged since the last CFG_RDY.
++ * @ur_mask_armed: True while saturn_hee_clr_int_sts() may still mask the
++ *		   underrun IRQ.
++ */
++struct spacemit_crtc {
++	struct drm_crtc crtc;
++	struct timer_list cfg_rdy_timer;
++
++	struct drm_pending_vblank_event *event;
++
++	struct cmdlist_regs *cl_cmp;
++	struct cmdlist_regs *cl_pp;
++	struct cmdlist cl[CMDLIST_RING];
++	u8 cl_cur;
++
++	bool ur_reported;
++	bool ur_mask_armed;
++};
++
++static inline struct spacemit_crtc *to_spacemit_crtc(struct drm_crtc *crtc)
++{
++	return container_of_const(crtc, struct spacemit_crtc, crtc);
++}
++
++/**
++ * struct spacemit_plane - Subclassed drm_plane for the Saturn DPU
++ * @plane: Base DRM plane.
++ * @rdma_id: The RDMA read channel this plane scans out through, fixed at init.
++ * @cl: The channel's command lists, written alternately.
++ * @cl_cur: Index of the list being built for the current commit.
++ * @cl_rdma: Scratch image of the read channel's registers.
++ * @cl_tbu: Scratch image of the channel's TBU registers.
++ */
++struct spacemit_plane {
++	struct drm_plane plane;
++	u8 rdma_id;
++	struct cmdlist_regs *cl_rdma;
++	struct cmdlist_regs *cl_tbu;
++	struct cmdlist cl[CMDLIST_RING];
++	u8 cl_cur;
++};
++
++/**
++ * struct spacemit_plane_state - Subclassed drm_plane_state for the Saturn DPU
++ * @state: Embedded drm_plane_state; reachable via to_spacemit_plane_state().
++ * @format: DPU-internal pixel-format token translated from the fourcc.
++ * @fbcmem_size: Line-buffer units (FBCMEM_UNIT bytes) this plane needs.
++ */
++struct spacemit_plane_state {
++	struct drm_plane_state state;
++	u8 format;
++	u32 fbcmem_size;
++};
++
++static inline struct spacemit_plane *to_spacemit_plane(struct drm_plane *plane)
++{
++	return container_of_const(plane, struct spacemit_plane, plane);
++}
++
++#define to_spacemit_plane_state(s) \
++	container_of_const(s, struct spacemit_plane_state, state)
++
++struct drm_plane *spacemit_plane_init(struct drm_device *drm);
++
++/*
++ * Per-revision Saturn DPU description. One static instance per DT compatible,
++ * copied at probe.
++ */
++struct spacemit_hw_device {
++	void __iomem *base;
++	struct regmap *regmap;
++	u8 n_formats;
++	const struct dpu_format_id *formats;
++	const u32 *fbcmem_sizes;
++};
++#endif
+diff --git a/drivers/gpu/drm/spacemit/spacemit_dmmu.c b/drivers/gpu/drm/spacemit/spacemit_dmmu.c
+new file mode 100644
+index 0000000000000..fffdd54367762
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_dmmu.c
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2023-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#include <linux/build_bug.h>
++#include <linux/cleanup.h>
++#include <linux/dma-mapping.h>
++#include <linux/gfp.h>
++#include <linux/types.h>
++
++#include <asm/byteorder.h>
++
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem_shmem_helper.h>
++
++#include "dpu/saturn_regs/ops_hee.h"
++#include "spacemit_cmdlist.h"
++#include "spacemit_crtc.h"
++#include "spacemit_dmmu.h"
++#include "spacemit_drm.h"
++
++/* One table entry per CPU page: that must be the page size of the DMMU too. */
++static_assert(PAGE_SHIFT == SPACEMIT_DMMU_PAGE_SHIFT);
++
++static inline void spacemit_dmmu_fill_pgtable(struct drm_device *drm,
++					      struct dpu_mmu_tbl *tbl,
++					      struct sg_table *sgt)
++{
++	struct sg_dma_page_iter dma_iter;
++	u32 max_entries = tbl->size / 4;
++	__le32 *ttbr = tbl->va;
++	u32 i = 0, n = 0;
++	__le32 temp;
++
++	for_each_sgtable_dma_page(sgt, &dma_iter, 0) {
++		dma_addr_t addr = sg_page_iter_dma_address(&dma_iter);
++
++		/*
++		 * The table was sized from this object, so running past it is
++		 * a driver bug.
++		 */
++		if (drm_WARN_ON_ONCE(drm, n + HW_ALIGN_TTB_NUM >= max_entries))
++			break;
++		ttbr[n++] = cpu_to_le32(SPACEMIT_DMMU_PFN_MASK &
++					(addr >> PAGE_SHIFT));
++	}
++
++	if (drm_WARN_ON_ONCE(drm, !n))
++		return;
++
++	/*
++	 * The silicon over-fetches past the last entry; pad it to avoid a DDR
++	 * fault.
++	 */
++	temp = ttbr[n - 1];
++	for (i = 0; i < HW_ALIGN_TTB_NUM; i++)
++		ttbr[n++] = temp;
++}
++
++/*
++ * Build the translation table for @obj once. The table describes the buffer,
++ * not a plane state, so it lives with the object and is reused by every
++ * commit that scans the buffer out.
++ */
++int spacemit_dmmu_prepare(struct drm_gem_object *obj)
++{
++	struct spacemit_gem_object *sgem = to_spacemit_gem(obj);
++	struct drm_gem_shmem_object *shmem = &sgem->base;
++	struct device *dev = obj->dev->dev;
++	struct dpu_mmu_tbl tbl;
++	struct sg_table *sgt;
++
++	guard(mutex)(&sgem->tbl_lock);
++
++	if (sgem->mmu_tbl.va)
++		return 0;
++
++	/* An imported dma-buf has its sg table mapped for this device. */
++	if (drm_gem_is_imported(obj)) {
++		sgt = shmem->sgt;
++		if (!sgt)
++			return -EINVAL;
++	} else {
++		sgt = drm_gem_shmem_get_pages_sgt(shmem);
++		if (IS_ERR(sgt))
++			return PTR_ERR(sgt);
++	}
++
++	tbl.size = ((PAGE_ALIGN(obj->size) >> PAGE_SHIFT) + HW_ALIGN_TTB_NUM) * 4;
++	tbl.va = dma_alloc_coherent(dev, tbl.size, &tbl.pa, GFP_KERNEL);
++	if (!tbl.va)
 +		return -ENOMEM;
 +
-+	p->dev = dev;
-+
-+	p->regmap = dev_get_regmap(dev->parent, "dp");
-+	if (!p->regmap)
-+		return dev_err_probe(dev, -ENODEV,
-+				     "parent DP regmap not available\n");
-+
-+	p->phy = devm_phy_create(dev, dev->of_node, &k3_inno_dp_phy_ops);
-+	if (IS_ERR(p->phy))
-+		return dev_err_probe(dev, PTR_ERR(p->phy),
-+				     "failed to create DP PHY\n");
-+
-+	phy_set_drvdata(p->phy, p);
-+
-+	/* On while bound: the MPLL stays up for AUX with the link down. */
-+	ref = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(ref))
-+		return dev_err_probe(dev, PTR_ERR(ref),
-+				     "failed to get reference clock\n");
-+
-+	ref_rate = clk_get_rate(ref);
-+	if (ref_rate != DPTX_REF_CLK_HZ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "unsupported reference clock rate %lu Hz\n",
-+				     ref_rate);
-+
-+	p->ref_clk_khz = ref_rate / HZ_PER_KHZ;
-+
-+	of_property_read_string(dev->of_node, "clock-output-names", &init.name);
-+	if (!init.name)
-+		init.name = dev_name(dev);
-+	init.ops = &k3_inno_dp_pxclk_ops;
-+	init.parent_data = &k3_inno_dp_pxclk_parent;
-+	init.num_parents = 1;
-+	p->pxclk_hw.init = &init;
-+
-+	ret = devm_clk_hw_register(dev, &p->pxclk_hw);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to register pixel clock\n");
-+
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
-+					  &p->pxclk_hw);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to add pixel clock provider\n");
-+
-+	/* Providers last: nothing may resolve a half-initialized PHY. */
-+	provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-+	if (IS_ERR(provider))
-+		return dev_err_probe(dev, PTR_ERR(provider),
-+				     "failed to register PHY provider\n");
++	spacemit_dmmu_fill_pgtable(obj->dev, &tbl, sgt);
++	sgem->mmu_tbl = tbl;
 +
 +	return 0;
 +}
 +
-+static const struct of_device_id k3_inno_dp_phy_of_match[] = {
-+	{ .compatible = "spacemit,k3-inno-dp-phy" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, k3_inno_dp_phy_of_match);
++void spacemit_dmmu_release(struct drm_gem_object *obj)
++{
++	struct spacemit_gem_object *sgem = to_spacemit_gem(obj);
 +
-+static struct platform_driver k3_inno_dp_phy_driver = {
-+	.probe = k3_inno_dp_phy_probe,
-+	.driver = {
-+		.name		= "spacemit-k3-inno-dp-phy",
-+		.of_match_table	= k3_inno_dp_phy_of_match,
-+		/* An unbind would leave the parent controller a dead PHY */
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+module_platform_driver(k3_inno_dp_phy_driver);
++	if (sgem->mmu_tbl.va)
++		dma_free_coherent(obj->dev->dev, sgem->mmu_tbl.size,
++				  sgem->mmu_tbl.va, sgem->mmu_tbl.pa);
++	mutex_destroy(&sgem->tbl_lock);
++}
 +
-+MODULE_DESCRIPTION("SpacemiT K3 Innosilicon DisplayPort PHY driver");
-+MODULE_AUTHOR("Cody Kang <codykang.hk@gmail.com>");
-+MODULE_LICENSE("GPL");
++/* Point the plane's TBU at the framebuffer's table; built in prepare_fb. */
++void spacemit_dmmu_map(struct drm_framebuffer *fb, u8 tbu_id,
++		       struct cmdlist_regs *cl_rdma, struct drm_plane *plane)
++{
++	struct spacemit_drm_private *priv = spacemit_drm_priv(fb->dev);
++	struct spacemit_hw_device *hwdev = priv->hwdev;
++	struct spacemit_gem_object *sgem = to_spacemit_gem(fb->obj[0]);
++	struct tbu_instance tbu = { };
++
++	/* Every advertised format is single-planar */
++	tbu.ttb_pa = sgem->mmu_tbl.pa;
++	tbu.tbu_va = TBU_BASE_VA(tbu_id);
++	tbu.ttb_size = roundup(fb->obj[0]->size, PAGE_SIZE) >> PAGE_SHIFT;
++
++	saturn_hee_rdma_dmmu(hwdev, tbu_id, &tbu, fb, cl_rdma, plane);
++}
+diff --git a/drivers/gpu/drm/spacemit/spacemit_dmmu.h b/drivers/gpu/drm/spacemit/spacemit_dmmu.h
+new file mode 100644
+index 0000000000000..fc915c11a0a88
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_dmmu.h
+@@ -0,0 +1,79 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_DMMU_H_
++#define _SPACEMIT_DMMU_H_
++
++#include <linux/bits.h>
++#include <linux/mutex.h>
++#include <linux/types.h>
++
++#include <drm/drm_file.h>
++#include <drm/drm_gem_shmem_helper.h>
++
++#include "spacemit_cmdlist.h"
++
++#define DPU_QOS_URGENT	4
++/* The TLB over-fetches past the table's end, further the larger src_x is. */
++#define SPACEMIT_DMMU_MAX_SRC_X	4096
++/* Entries of padding that cover the over-fetch at SPACEMIT_DMMU_MAX_SRC_X. */
++#define HW_ALIGN_TTB_NUM	60
++
++/* The DMMU maps 4 KiB pages. */
++#define SPACEMIT_DMMU_PAGE_SHIFT	12
++/* tbu_size is a 16-bit page count. */
++#define SPACEMIT_DMMU_MAX_PAGES	U16_MAX
++/* A table entry holds a 26-bit page frame number. */
++#define SPACEMIT_DMMU_PFN_MASK	GENMASK(25, 0)
++
++#define BASE_VA         0x10000000ULL
++#define VA_STEP_PER_TBU 0x40000000ULL
++
++#define TBU_BASE_VA(tbu_id) ((u64)BASE_VA + (u64)VA_STEP_PER_TBU * (tbu_id))
++
++struct tbu_instance {
++	u64 ttb_pa;
++	u64 tbu_va;
++	u32 ttb_size;
++};
++
++/**
++ * struct dpu_mmu_tbl - DMMU translation table for one buffer object
++ * @size: Bytes of table, including the over-fetch padding.
++ * @va: CPU address of the table.
++ * @pa: DMA address programmed into the TBU.
++ */
++struct dpu_mmu_tbl {
++	u32 size;
++	void *va;
++	dma_addr_t pa;
++};
++
++/**
++ * struct spacemit_gem_object - shmem object plus its DMMU table
++ * @base: The shmem object.
++ * @mmu_tbl: Built on the first scanout of this buffer, freed with it.
++ * @tbl_lock: Serialises the lazy build between commits.
++ */
++struct spacemit_gem_object {
++	struct drm_gem_shmem_object base;
++	struct dpu_mmu_tbl mmu_tbl;
++	struct mutex tbl_lock;	/* serialises the build of @mmu_tbl */
++};
++
++static inline struct spacemit_gem_object *
++to_spacemit_gem(struct drm_gem_object *obj)
++{
++	return container_of_const(to_drm_gem_shmem_obj(obj),
++				  struct spacemit_gem_object, base);
++}
++
++int spacemit_dmmu_prepare(struct drm_gem_object *obj);
++void spacemit_dmmu_release(struct drm_gem_object *obj);
++void spacemit_dmmu_map(struct drm_framebuffer *fb, u8 tbu_id,
++		       struct cmdlist_regs *cl_rdma, struct drm_plane *plane);
++
++#endif /* _SPACEMIT_DMMU_H_ */
+diff --git a/drivers/gpu/drm/spacemit/spacemit_dpu_reg.h b/drivers/gpu/drm/spacemit/spacemit_dpu_reg.h
+new file mode 100644
+index 0000000000000..41a13a6c83001
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_dpu_reg.h
+@@ -0,0 +1,99 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ * Saturn DPU register accessors.
++ */
++
++#ifndef _SPACEMIT_DPU_REG_H_
++#define _SPACEMIT_DPU_REG_H_
++
++#include <linux/bitfield.h>
++#include <linux/io.h>
++
++#include "dpu/saturn_regs/saturn_fields.h"
++#include "spacemit_cmdlist.h"
++#include "spacemit_crtc.h"
++
++#define dpu_field_word(module_name, field)	(module_name##__##field##_WORD)
++#define dpu_field_mask(module_name, field)	(module_name##__##field##_MASK)
++
++/* MMIO field read: returns the field value shifted down to bit 0. */
++#define dpu_read_reg(hwdev, module_name, module_base, field)		\
++	FIELD_GET(dpu_field_mask(module_name, field),			\
++		  readl((hwdev)->base + (module_base) +			\
++			4 * dpu_field_word(module_name, field)))
++
++/* MMIO raw 32-bit register read/write by word index within the block. */
++static inline u32 dpu_read_word(const struct spacemit_hw_device *hwdev,
++				u32 module_base, unsigned int word)
++{
++	return readl(hwdev->base + module_base + 4 * word);
++}
++
++static inline void dpu_write_reg_word(const struct spacemit_hw_device *hwdev,
++				      u32 module_base, unsigned int word,
++				      u32 data)
++{
++	writel(data, hwdev->base + module_base + 4 * word);
++}
++
++/*
++ * Always a 32-bit access: an 8- or 16-bit store does not reach the register
++ * file.
++ */
++static inline void __dpu_mmio_field_write(void __iomem *addr, u32 mask,
++					  u32 data)
++{
++	if (mask == 0xffffffffU)
++		writel(data, addr);
++	else
++		writel((readl(addr) & ~mask) | field_prep(mask, data), addr);
++}
++
++#define dpu_write_reg(hwdev, module_name, module_base, field, data)	\
++	__dpu_mmio_field_write((hwdev)->base + (module_base) +		\
++			       4 * dpu_field_word(module_name, field),	\
++			       dpu_field_mask(module_name, field), data)
++
++/* Field write into a register array element; the index is a runtime value. */
++#define dpu_write_reg_arr(hwdev, module_name, module_base, arr, i, field, data) \
++	__dpu_mmio_field_write((hwdev)->base + (module_base) +		\
++			       4 * module_name##__##arr##__##field##_WORD(i), \
++			       module_name##__##arr##__##field##_MASK, data)
++
++/*
++ * Unified CPU/cmdlist field write; a NULL cl_regs selects the direct MMIO path.
++ */
++static inline void __dpu_field_write(const struct spacemit_hw_device *hwdev,
++				     u32 module_base, unsigned int word,
++				     u32 mask, u32 data,
++				     struct cmdlist_regs *cl_regs)
++{
++	if (cl_regs)
++		cmdlist_write_reg(hwdev->base, module_base, word, mask, data,
++				  cl_regs);
++	else
++		__dpu_mmio_field_write(hwdev->base + module_base + 4 * word,
++				       mask, data);
++}
++
++#define _dpu_write_reg(hwdev, module_name, module_base, field, data, cl_regs, ...) \
++	__dpu_field_write(hwdev, module_base,				\
++			  dpu_field_word(module_name, field),		\
++			  dpu_field_mask(module_name, field), data, cl_regs)
++
++#define dpu_write(...) _dpu_write_reg(__VA_ARGS__, NULL)
++
++/* Unified CPU/cmdlist raw-word write. */
++static inline void dpu_write_word(const struct spacemit_hw_device *hwdev,
++				  u32 module_base, unsigned int word, u32 data,
++				  struct cmdlist_regs *cl_regs)
++{
++	if (cl_regs)
++		cmdlist_write_word(module_base, word, data, cl_regs);
++	else
++		dpu_write_reg_word(hwdev, module_base, word, data);
++}
++
++#endif
+diff --git a/drivers/gpu/drm/spacemit/spacemit_drm.h b/drivers/gpu/drm/spacemit/spacemit_drm.h
+new file mode 100644
+index 0000000000000..baf67a42b4e52
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_drm.h
+@@ -0,0 +1,83 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ *
++ */
++
++#ifndef _SPACEMIT_DRM_H_
++#define _SPACEMIT_DRM_H_
++
++#include <linux/clk.h>
++#include <linux/container_of.h>
++#include <linux/dma-mapping.h>
++#include <linux/reset.h>
++
++#include <drm/drm_atomic.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
++#include <drm/drm_vblank.h>
++
++#include "spacemit_dmmu.h"
++
++/* The DPU's clock inputs, in enable order. */
++enum dpu_clk_id {
++	DPU_PXCLK,
++	DPU_MCLK,
++	DPU_ESCCLK,
++	DPU_ACLK,
++	DPU_DSCCLK,
++	DPU_NUM_CLKS
++};
++
++/**
++ * struct spacemit_drm_private - Top-level driver state for the SpacemiT DRM
++ * card
++ * @ddev: DRM device; lives from the component master bind to its unbind.
++ * @dev: The DPU platform device; the DPU is the drm subsystem root.
++ * @a_crtc: Per-DPU CRTC state; lives as long as @ddev.
++ * @hwdev: Per-revision Saturn DPU description.
++ * @clks: The DPU's clocks, acquired once at probe.
++ * @clocks_on: True from runtime resume to runtime suspend; MMIO on a gated
++ *	       DPU stalls the bus. A commit sees it false only after a failed
++ *	       power-up. The interrupt handler and the vblank hooks can run
++ *	       without a runtime PM reference and read it with READ_ONCE().
++ * @pipe_resets: The DPU reset lines, in assert order; bulk-deassert
++ *		 releases them in reverse.
++ * @irq_online: Online-compose IRQ; requested disabled, enabled at bind.
++ */
++struct spacemit_drm_private {
++	struct drm_device *ddev;
++	struct device *dev;
++	struct spacemit_crtc *a_crtc;
++	struct spacemit_hw_device *hwdev;
++
++	struct clk_bulk_data clks[DPU_NUM_CLKS];
++	bool clocks_on;
++	struct reset_control_bulk_data pipe_resets[5];
++	int irq_online;
++};
++
++/**
++ * struct spacemit_drm_device - The DRM device of one DPU
++ * @base: DRM device; a new one for each component master bind.
++ * @priv: The DPU's driver state, which outlives the bind.
++ */
++struct spacemit_drm_device {
++	struct drm_device base;
++	struct spacemit_drm_private *priv;
++};
++
++static inline struct spacemit_drm_private *
++spacemit_drm_priv(struct drm_device *drm)
++{
++	return container_of_const(drm, struct spacemit_drm_device, base)->priv;
++}
++
++extern const struct drm_driver spacemit_drm_drv;
++extern const struct component_master_ops spacemit_drm_master_ops;
++
++int spacemit_drm_mode_config_init(struct drm_device *drm);
++int spacemit_drm_of_component_probe(struct device *dev);
++
++#endif /* _SPACEMIT_DRM_H_ */
 
 -- 
 2.43.0
