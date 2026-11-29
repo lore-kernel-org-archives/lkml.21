@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959722;
-	b=Qskb2LU7ZJcjQ2AmBTenXIu+avh7Bv1++XTp2zlOOaWY57em45/hdaDVTq7fVqPb5qsQ
-	 zZH+Uz9rTGwK18q99QvsUC5lFoOa4Hq1g7ChWoB70oknitv8W3lW/Cb2ATryZk/k4/1vf
-	 Kr/HM7zLJsayIc2G1QzPKbxm4sNYi1yTuq6z0RjU3Ioxp93HAZ7cQecv4XTVeN+j5c5hE
-	 iKfUwNWf6Y4PYMa47m6lQCF22iFQdtOW+5yJnuHWe2wZOGrD78O3qSKUZOmYbBb+S7V8F
-	 59Iu58qiDqjyX90WDwKXxUjVK8W2El6wYpQL/pq3mrTghvjZ4BUOT75LBt94iHkQwHg==
+	t=1795959744;
+	b=tPGum1UNe3PAcAVxVpIdQCIeT78qLLXZHrfIN7Hsda3kOEluB7QLL6W8W8DCRkcRJ20t
+	 9ZhyKp8Wax9TLaCzyhLMiw+d/2CIF9ejl3VidBJeVP3HoKfrI2cw+DAXIj5xa05ijyuaY
+	 7iHPx6xoCO3D98o1/BCPmxZdI2Jk/mNYlqSLX8bqZxLc7jJwukejBzwEznnAbI+Yp4fz1
+	 +Zc1Pjhag56M+KV/vOjSPm30Wp2sNUcLfdIUsLml+JElzgVi002pb5wGJBTJXF33wg2L7
+	 DexlADvHlQcxYPYBDq/fNC+ZXuK6ivZh41h4mfb3uBpsXzqnbZVemnQurn7TZbnngTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959722;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jS7ajiZIen88r5WAM8avhqlyCaDgv6SOMXwH0v1KjJ8=;
-	b=Ib+QWvp7onnv8Km9OJ8xxZA2kKRT6J9R+fjnb+o6AHCD9YzlH0/SufYaOJiveSeMV413
-	 b/YYmH0MolOQIiBcNdZyDoDvTUX+ide5+iumiAsPuSuv8QKtpGtLD3dHl+7EemeKSPBkg
-	 fwfIOQBDYUKzn4lLFYz58rcdxDE8b7hLEl844tnxojTen7GXLLTzjMEn7q/l1sWFWJj56
-	 X6i4stf4Dm4uaYIHQ4Sr8uGn7uF5cv0sdbUTzTY8dJc6LM/4+GarZKjJLR1+2P1Dl2I/X
-	 m7o2Rh8FX2jwKT6XNKpho0aNXqIzkpigTRAWzUNA15vSY7be1lbHzrFpK6F0DfDLV7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959744;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=AATlpRjuuUi0ETpL1iAvcFvbviLlIZF+JiakuhEe8Y0=;
+	b=JqelwP2PRfm46F6DKEyjdgxsIjcH3ELK/Kg5lKznWqm24GOpQ1aY/FmkOCjRUPv5/Muy
+	 46+HqZrmIrEdsu/s24g3CorvCLDilvBj5oRsLF6uD6bpqXArSH8d7HhGNDODKys2JzdC6
+	 a0WoHGXOZGTu4hZAefXi6kQkJoCrYbSfatyTLlV2J/SkAwcd+d6Yotb2lGvfy2/LqLsAF
+	 4zemMFOJg3BqKNjr/hOIPVStWPkFLLNoPT5FfabJNM3AL5rBL4Jh+ZYrAR1UWOt4NorRL
+	 UNnY5QQtJEzUEaBJVqrfpQ3C6wllI2y5gzz7VaYqDcrKeWuV93PVtNOA9u7hmPpu9Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9UVciKl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=C9erBynP;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557B1606A31C;
-	Sun, 29 Nov 2026 13:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF552606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF552606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9UVciKl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F12C1F000C1;
-	Sun, 29 Nov 2026 13:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795959721;
-	bh=jS7ajiZIen88r5WAM8avhqlyCaDgv6SOMXwH0v1KjJ8=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=Q9UVciKlTlwgHhvigRi+EpvO3n2PMmo6GkbhuN6yLqywyDA2Pn63Iso6GOmKv+5Za
-	 dafuP8roWyJ7UpSmVwtSd5tAq6eLu0A+KR7fmjpPoYfrSUAspT7PE4VrCjHQ5fw5qK
-	 aXkTVwpa7bidHuAivi7yad9hF9kmto+OcEGLIPCttz9MaP1/Wj9cV0R9h8Sw8SPxFo
-	 LI3mEBzzIEmuM8FydP8cHbJ7Kuw963x18kej2QuY3zUDbKpn79a2kCLvXsXBhK/Hml
-	 hPe624aVNbjmVSMWoQ3CzLnj+CEusbn62IdegonkgxPpI0RIuDXWcBSAng1M11IEtC
-	 o9Dl3IbL3S/+g==
-Message-ID: <66f5625e-239c-4378-86ac-3250a686119f@kernel.org>
-Date: Sun, 29 Nov 2026 13:41:56 +0000
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=C9erBynP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1795959644;
+	bh=AATlpRjuuUi0ETpL1iAvcFvbviLlIZF+JiakuhEe8Y0=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=C9erBynPcmVpch02SJTxXmy1IlcOuGoxuhaC5gyOR3lFyLCWzw7VtyYul32PhEzml
+	 FseMsmwQ5itI/aR5fjcv99gUkfgarGbYkO8bsORpWXhbXv0rsLTZ0FV4j9Gl5ITyiH
+	 yZlxfIlK+eMfWusrqQnV+AfuKq4HcQgtLikKLrH4=
+X-QQ-mid: esmtpgz13t1795959636t2dab1ac3
+X-QQ-Originating-IP: 6szGsY5Q9GZlubcf4z3N7EZnyNDHrwrCv1zUjXRc8BU=
+Received: from = ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Sun, 29 Nov 2026 21:40:34 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 9297754955585051613
+EX-QQ-RecipientCnt: 20
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,87 +58,129 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-From: Bryan O'Donoghue <bod@kernel.org>
-To: Jason Gunthorpe <jgg@nvidia.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Leon Romanovsky <leon@kernel.org>, Sibi Sankar
- <sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
- prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
- <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
- <20261127115849.2780625-2-m.szyprowski@samsung.com>
- <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
- <20261127142912.GK114472@nvidia.com>
- <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Sun, 29 Nov 2026 13:40:33 +0000
+Message-Id: <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
+Cc: "Alessio Belle" <alessio.belle@imgtec.com>, "Luigi Santivetti"
+ <luigi.santivetti@imgtec.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Yixun Lan"
+ <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+ <spacemit@lists.linux.dev>
+Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
+ runtime suspend
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Gyeyoung Baek" <gye976@gmail.com>, "Baihui Liang"
+ <liangbaihui@linux.spacemit.com>
+X-Mailer: aerc 0.21.0-reader-ipc4
+References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com> <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
+In-Reply-To: <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MLceTDIDNsx6PsDbQqW18W94/KbN3Vl0Q1PPr/J3InNvGmwR3WAAFkBs
+	5PR1Vv6Em5OagraLaCEGgsQz00SJU6rSp0iHC1z50Hb4FynctaI+oHHMB/bCjGmIGD8x4MA
+	m2ToW/fZwTmDbSkb64tIL2F+DFyqCC2I3mJBUBR2nNBz+sECIIS9g0xmYudATSiRNkT10hH
+	XKyAWAELDrCwB06GvXaVMjZJR6l++/da00h6RMr7G4uGSpbXuO5gM5EltW5zzkts05Yxbpc
+	6GltV40Jm0r7u3QEv8cLLy0+kA6CU30ahGLKCl//MAR3DGZhMtJlAs31r/l5RFsuFzVxEIp
+	2BmEgrkGDVLDg3/wZ8RC/NFlCHyNWGcPt2askgeidJnF3h0vmIpBK1NmO5ahjas0W/iBVM0
+	Ry86L8F6WYBswezIZ3vxibRy2rNqHBPclK1z6B8HN+TpjzBZtsbB6Z93fG6IxaziyuOTGHZ
+	YhD0/jrg1bKRxU41s7i1mL0puwGU+AweZ2sWsOMZ4gDXzuWUZDq4NzlPZ1Z29t4oZX+Q+lz
+	Eq5k/7MRMyirGucB/T3s6JkoVwmeJhq4sAVoRXR/XIF/qKUHRKITOjHbyYyWAt8jk5VT2e4
+	1usSdoXIttJ1LVO+kHxlccagXXV5Zg/fG9zhlFtwzuMiszjFlJ8mtEu/hRCrBKJxgp8ikUR
+	6NUX6s1N5Mdq33Ok2a0uM0OiBI/a84cWrEqclAOLr7Q911MGxiegG4By3E/VWn3XTNoIUkQ
+	TAwVtCV08IH/eyAUtyyNEv8zFGt0J5BXDj6JXHBsIWZZ5GXruoIGHqMGdlQRrLjTi+5tJP6
+	eXE0Q48o80kAvDjrjZigCTTx6nj/WrVlGCzpGhKfDHa0fHOBnMeea9P+FYyztejH4EgZFdZ
+	K2L4/vRxR0TYYQ7XICo6UVnAH9B+JDeaUyYoT151TOtGE8+V85NlHz1iCmJnD7pzsy6Ytvr
+	B0FkEAvReUtbi9Bm/J3tsm1ZYIQscaHKlIjpLupCCM9aSZDzw30Xwfj5sjU8d0DWMYp/49s
+	yW5FuLaneEb3DdlPcRC5fgNyh5WFTnxKB7ZlS2yY6ujVYGOVmV0CmG6Pcg3wZUcgba8pAoq
+	z9gS8wY+35kXJQgA5f9U5Gzyd1oyxLo+U1+Df4rdLX4/pNJbfPmjBy0odk1zeBBnyFaRZAS
+	J/Et
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-On 27/11/2026 17:21, Bryan O'Donoghue wrote:
-> 
-> Already has RB from Krzysztof so I'm happy to re-up that.
-> 
-> https://lore.kernel.org/r/20260614145113.84243-1-daniel@quora.org
+--cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-This won't work any more @reg is a required property => real physical 
-address is required, describing iova like this /reserved-memory is verboten.
+Hi Gyeyoung and Baihui,
 
----
-bod
+On Sun Nov 29, 2026 at 6:27 AM GMT, Gyeyoung Baek wrote:
+> Hi Baihui,
+>
+> On Fri, Nov 27, 2026 at 12:41 PM Baihui Liang
+> <liangbaihui@linux.spacemit.com> wrote:
+>>
+>> pvr_power_device_idle() rejects runtime suspend while the firmware
+>> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
+>> idle notification after rejection, so no further pm_runtime_put()
+>> arrives on an idle GPU and the device stays powered indefinitely.
+>>
+>> Move the idle check into pvr_power_device_suspend() and return -EBUSY
+>> after pm_runtime_mark_last_busy() so the PM core reschedules the
+>> autosuspend timer and retries until the firmware is idle.
+>>
+>> Factor the power-off sequence into a helper and call it from the
+>> removal path with runtime PM disabled, bypassing the idle check.
+>> Power off before destroying the job and free-list ID arrays, since
+>> the IRQ handler can still process firmware commands during shutdown
+>> and look up free-list IDs.
+>>
+>
+> This looks like the right fix to me. However, testing it on J722S
+> exposed a separate, pre-existing issue:
+> - The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
+>   until it has processed a command.
+> - Without this patch the GPU just stays active after probe; with it,
+>   runtime suspend is retried indefinitely.
+>
+> I've sent a fix for that separately [1]. I think that one should be
+> applied before this patch. With both, it works fine on J722S.
+
+Thanks for testing on J722S. I don't think this patch depends on [1],
+though. The post-boot idle report is a separate, pre-existing issue.
+So I'd leave the order to the maintainers, and Baihui doesn't need
+to mention the dependency.
+
+>
+> Two minor things:
+> - The Fixes tag seems to be missing (as sashiko suggested)
+
+Agreed.
+
+> - The reproduction steps from v1 (repeated vulkaninfo on K3) are no
+>   longer in the commit message. It would be good to add them back, so
+>   it's clear when the issue occurs.
+
+Yes, below the --- line.
+
+With these addressed:
+
+Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+
+> [1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-=
+1-f56572cc8f4c@gmail.com/
+
+--=20
+Troy Mitchell
+
+--cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCawwrUSEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+DOQEAlu4B7Imqs7Iy
+jPCjabDoHPwD+wUb1tOXO341Y5FkufwBANZmmLcfgeI7dwmBpBon9BaB3EFbtgfk
+79CTleJ6KpEH
+=KUNn
+-----END PGP SIGNATURE-----
+
+--cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf--
