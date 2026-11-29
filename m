@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795928183;
-	b=YkboM5gGgnOpeNm5Tk1meUEXbjtfX4SjduqA0E2doFrRKUskFmxdgzsucB0U7lIXQOZr
-	 Vw8jN3OUm/FNq/Bion5j3WnYebPGIuPrZHw9M2yKrBTDvDSZRse8Fgbglu/v3UfDuENRt
-	 EyFzqtmv8LsnV5kbXwm56iVAzvVUaDDG2cSBOBO8LL52yxtQ1RsO868nyfhSDJTl9C50D
-	 Me5s1XW1Px9TT8sA1Wnm4Pb523fNb/Ai7rJ2DUNiZDUZMVLxLjK8rDCm0plyv8HxnFpBc
-	 JHlVkyNDcAI0l4kaZt2O+D5KRGO0nVDwe5k3d17d7lTTidMCDKw1WxS9jbwlPu25GDQ==
+	t=1795928191;
+	b=5RYrzcmMbuuqoRgc5UoEdjUP7WNXP7JOXE0lV37hcRpb/aeNOVtVOBBvWHrML0zJYOmz
+	 0TZ3b/mHR0VC23GH9G6ncqitBVDF8UZuipJ6JeS9yr/wHpqAI+P4tYM2pjg7phegKec0y
+	 /Fh18JRWF/VT8Pfl3VAWv3b9Vg2P5+3wCb2pt9gl0ouGs1OEhXCS3sc4UQM+QD2HgsCaZ
+	 rgTYorzDTXzAX/FhB4nk+Ms4s6tA4UhJbElxRWD/XS3Yimfh1U6YkRAFbVPZWZQ0LL2H2
+	 vhQxO7zaz5AAGjERN+ydpIYnKTbXHcpuwIBfRBk+SzbW1vig56p33GjLTHOgmKI+XKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795928183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795928191;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=;
-	b=bo33gKvXkFU5WRycJ4LqzvcoiIdmOeLACjygE+3RNRPfc7JWEz4qLdJjpZ4gDpulUOqS
-	 anIik6tljmFMnW1cbnWvCjize1jssRnbJHwLb2U9eeY9u+dop/eHidiUSB2Sb9kOczbr8
-	 z8j+eCwIo7ZdZj8fLHOfUqBF7Os5Kjv6+QLZwMl3sv0KBgSElO92LQdmmowaHNl6d8dXd
-	 d1aFoJ2ac2sgl5afSJRSCtS+x1+DkWzRPoYoHATop+PHxnz0h7hQ0yrwQfIBzuGd/lyYB
-	 jw/wi360GjIQuzBmJ1sqxBU7U1llCFOm2mYkUWIB675Ww0q8u25wzPksUu/cUIDXYgA==
+	bh=//TUNX9xRKronzppyS8N/de4nuznB6IKNMyDevcB6O8=;
+	b=kGfQupgb6d1gToL58lCMG74r+SG18h3kD5puf+YRVZ5IJuh0sQPScR7LEbdQAdqU84t+
+	 KvyJByNx9aEyFoxOFH8p4hMwz2+Dvn1pb8RlRsrg2m8Qt6bJ0v014URPOtzNcSFcXfz4I
+	 wOd61JsJ9TQSUXegsxhWpk18Y5+4eGa/XIJuBo74dIejaeeUDhcIFTajDht+oO/T9yb9+
+	 gkQQfvNFRikM2FQtakB6FeVE1ksdsxfl2qeP6BWC6w3fM35uqcB1ojjKIAiNnseQpl9ZD
+	 zNQEv2MY3+Xo8+Mj1DVnpzYeqeGIRuA9KOODmLOnwa9in+gQWyb2G86uJL2B6JEO3iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=NcXwrqmD;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=4dpPFp71;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3CD2606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:56:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3CD2606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B189606A32F
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B189606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=iMnVrp0T;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=t9dvOMNd
-DKIM-Signature: a=rsa-sha256; b=iMnVrp0T20YaLh3QhtSnt2SAR/zDt7WmhPvTGMvmUbiRudaAO6yYQL5S9UAcX342eMGyQy7+X7nQaCQAUSyzvjL32VZgxLHltgnA3jqPqZ/Srrawn2Q0mzxrcfljH6/g46RXUUz5Ng1eG43T8hxt7Js3s+EaeMIRCX56Oe20IdvBxVwWcOG4AJl2Et/UfDNMZylRSBgA8me+OiHd3GbVCRq0B+5wBj8fu0H+jRuwQzkCJ4rnRZ2FGxbIRYUv6QXGm0UXonLcnGL5RVJO5mdDwyESfyKUBMiDGbk0ALOiVQVuch1ZSO+QmaVxBhdIRJwTN0tOV1LT3nP7BnPLOgbp8Q==; s=purelymail3; d=atomlin.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=t9dvOMNdSrcb0+W75fTKMtvzNRCJbl5/1wWptvGbEJyBtiC0Alnes6n8Xh72b1Z3UhwHZ65fnDoJUJl1VCGua6+cMDHk2Hx8G+37b+lQxwEYZyeCpZWhBdW9QQA6e7Ss9v/9NFWS8BafC3e14cvunU6BtdJxKu4Ou+zD1yEZ6R43E4X7GbNX0bZRxF4LS7ast6P7LRwWsk0HpaLQWsqNp8jvhXaNIsbx4U9cQWEXebd7PAhFEMaiC+StMYVYy1LOvb0d+VSSNRY8ymcCln4545WeccO4Na89Efg789OwTTCJP5HHjEFKSkSvL+qJFKzDkMfv/VB/XkhHOWzOkqR6MQ==; s=purelymail3; d=purelymail.com; v=1; bh=W84AKdVJf1e00TxPnWPxmXQtPErxsZgtzSzSqAOOdJU=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=NcXwrqmD;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=4dpPFp71
+DKIM-Signature: a=rsa-sha256; b=NcXwrqmDfKNz4Oa4uTGt2jez+iUP7SnR9iXO+MCst7vmtVFrB6AGPRndWiE/d0YlD8cdNk1KkyfTgrWpGEt9oEP3z7zoFLk8m2FHcB23qtPuojk4bq5cpYrthzF4CzeD/yUDAeT5rX0QTqzGtE/f9Sc/Zl7oFdoDfx3AyBauVXDE0iQx4YsHfg2U/JT0iD04ezku1GNmRxdEH36fHiL10hv1xEv8X3v2SqjP9gFmOc7ddcnUl4OM5b9J/TQjFYXOc07/wZnQg/aZw1ZQH6fKsa6t+PSNZg13wTSb82/2V731PCjvKbC4hLmdi8tVbp2jLJZXqFTFCdU8fv2w2WxSNw==; s=purelymail3; d=atomlin.com; v=1; bh=//TUNX9xRKronzppyS8N/de4nuznB6IKNMyDevcB6O8=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=4dpPFp71jyAox5oPW1dgu4bgFYW84yBi78a+l1A2kKLxLrTxQi/tiMY5dzAgWfMZqgu77UYGBSXaT7bhDjqEqkgoMyGYBUv/Vlguse2zzpnkM6qPGBqWUBz8lCDeNnT6XUtFWMHLg/MR/MuqWJn35OgU9hP4CrxVwC5rdoWsDGtVNfmVsN7CmL+C1u4yuLg7nq9IsWjW6+fmCcXp43Ngh0yoc0+jyXDjvnlDVVya2MKtZqYi3kXcwlcVekkshoZBIFsZ+U3RGxYnllmBLGC484drnsi2JkbxH9RvmUACBc/UAk4MWtVceIk4kirhFYQ7oag9hxF+1IXjg0fnHrMSvg==; s=purelymail3; d=purelymail.com; v=1; bh=//TUNX9xRKronzppyS8N/de4nuznB6IKNMyDevcB6O8=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-kernel@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -527146303;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1215022363;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 04:54:41 +0000 (UTC)
+          Sun, 29 Nov 2026 04:54:38 +0000 (UTC)
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: axboe@kernel.dk,
 	tglx@kernel.org,
@@ -82,9 +82,9 @@ Cc: atomlin@atomlin.com,
 	linux-fsdevel@vger.kernel.org,
 	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 04/10] sched/isolation: Prevent out-of-bounds read in isolcpus= boot parameter parser
-Date: Sat, 28 Nov 2026 23:54:28 -0500
-Message-ID: <20261129045436.255364-5-atomlin@atomlin.com>
+Subject: [PATCH v17 02/10] lib/group_cpus: remove dead !SMP code
+Date: Sat, 28 Nov 2026 23:54:26 -0500
+Message-ID: <20261129045436.255364-3-atomlin@atomlin.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
@@ -101,55 +101,70 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-The "isolcpus=3D" boot parameter parser in housekeeping_isolcpus_setup()
-contains an out-of-bounds memory read bug when handling unterminated
-flags.
+From: Daniel Wagner <wagi@kernel.org>
 
-When parsing the boot parameter string, the logic expects flags to be
-comma-separated. If a user passes an unrecognised or legitimate flag
-at the very end of the string without a trailing comma (e.g.,
-"isolcpus=3Dunknown"), the strict strncmp() checks will fail.
+The core scheduler recently transitioned to compiling SMP data
+structures unconditionally to reduce code complexity - see commit
+cac5cefbade9 ("sched/smp: Make SMP unconditional").
 
-The execution then falls through to a fallback for loop designed to
-skip the unknown sub-parameter. This inner loop consumes characters until
-it encounters either a comma or the NULL terminator ('\0'). When the loop
-terminates due to hitting the end of the string, the str pointer rests
-exactly on the NULL terminator.
+In alignment with this philosophy of reducing dual-path maintenance,
+this patch removes the #ifdef CONFIG_SMP guards and the dedicated !SMP
+fallback logic here.
 
-However, immediately following this inner loop, the code unconditionally
-executes str++. This advances the pointer past the end of the string
-and into uninitialised memory. The outer while (isalpha(*str)) loop
-subsequently evaluates this out-of-bounds memory. If the adjacent byte
-happens to be alphabetical, the parser will continue reading garbage
-data, potentially leading to undefined behavior or boot anomalies.
+While the !SMP path provided a slightly simpler execution flow for
+uniprocessor kernels (avoiding SMP-specific overhead), maintaining these
+separate code paths adds unnecessary complexity and testing burden.
+Removing these guards simplifies the codebase by standardizing entirely
+on the SMP logic, which safely resolves to single-CPU operations on UP
+configurations.
 
-Fix this by adding a bounds check immediately before the pointer
-increment. This ensures the parsing loop cleanly terminates when
-reaching the end of the boot parameter string.
-
-Fixes: 3662daf023500 ("sched/isolation: Allow "isolcpus=3D" to skip unknown=
- sub-parameters")
-Cc: stable@vger.kernel.org
-Reviewed-by: Valentin Schneider <vschneid@redhat.com>
+Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Reviewed-by: Martin K. Petersen <martin.petersen@oracle.com>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
 Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 ---
- kernel/sched/isolation.c | 2 ++
- 1 file changed, 2 insertions(+)
+ lib/group_cpus.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
-diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
-index c0c8b8862cbd..9198f6dbdadb 100644
---- a/kernel/sched/isolation.c
-+++ b/kernel/sched/isolation.c
-@@ -380,6 +380,8 @@ static int __init housekeeping_isolcpus_setup(char *str=
-)
- =09=09}
+diff --git a/lib/group_cpus.c b/lib/group_cpus.c
+index e6e18d7a49bb..b8d54398f88a 100644
+--- a/lib/group_cpus.c
++++ b/lib/group_cpus.c
+@@ -9,8 +9,6 @@
+ #include <linux/sort.h>
+ #include <linux/group_cpus.h>
 =20
- =09=09pr_info("isolcpus: Skipped unknown flag %.*s\n", len, par);
-+=09=09if (!*str)
-+=09=09=09break;
- =09=09str++;
- =09}
-=20
+-#ifdef CONFIG_SMP
+-
+ static void grp_spread_init_one(struct cpumask *irqmsk, struct cpumask *nm=
+sk,
+ =09=09=09=09unsigned int cpus_per_grp)
+ {
+@@ -564,22 +562,4 @@ struct cpumask *group_cpus_evenly(unsigned int numgrps=
+, unsigned int *nummasks)
+ =09*nummasks =3D min(nr_present + nr_others, numgrps);
+ =09return masks;
+ }
+-#else /* CONFIG_SMP */
+-struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
+asks)
+-{
+-=09struct cpumask *masks;
+-
+-=09if (numgrps =3D=3D 0)
+-=09=09return NULL;
+-
+-=09masks =3D kzalloc_objs(*masks, numgrps);
+-=09if (!masks)
+-=09=09return NULL;
+-
+-=09/* assign all CPUs(cpu 0) to the 1st group only */
+-=09cpumask_copy(&masks[0], cpu_possible_mask);
+-=09*nummasks =3D 1;
+-=09return masks;
+-}
+-#endif /* CONFIG_SMP */
+ EXPORT_SYMBOL_GPL(group_cpus_evenly);
 --=20
 2.55.0
 
