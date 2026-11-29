@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795964878;
-	b=Utfx/kjvMw9CijxFbaPMQeJWJxqGHODNn4Ar23wsgddg8EZnM7iZQfpqpLbHpjumrZp1
-	 Csc2ue0inBHMRTHEN2sSyBktgj+eBGovSUb3E0SlEcOfygYqYFkI0KuYRJQ2jdFlqEztN
-	 b+Bdc/nSghPxInFhTxxzxKKGI66Frz315TntP0zRP1KKvLMEmp9AEmg33zo1TuwtYxl3j
-	 Ql8d1+V/u14KdSe6U3HeBr52gPN+2PlkUV1OvQBw5sif2KyXKKVM4oeRwRuE29Ac6MEis
-	 TXyv0mvp8duSuozrXGPwav5Z3EnmJg8r/hTPOqRHZ63ZoDClNT3VPAtsSBUz5OEqaTw==
+	t=1795964888;
+	b=hG7XNziHnEZU0a9NAVj6Yk5oOfyTdQiwvn6G3YRlVxC6Z8YS7k+V22Lc29k2578Htxv3
+	 7/lphLk0G3ggSAr3Nv8cGI4N9TGJJsGFzI8DnxsgfaF+e6JbpK9qSOpizwBdvkchO35nt
+	 pF+b2tpFbAC5JGlyAKgxg2PNnz0wIoDPYzJNBIn5bYFLqljIKg7eSAkB/lVh3i2QuqIaz
+	 lwQzBzfLvVVEkf53CUFrTwDnGWYPSNtkVHTaGfoz2ohvitXlFx4LJ1yYEtGZZAT44ovYg
+	 83HDjKvACikb9BdRmq+zsfFOA62yXXr2yGHKHg1T65TalYP7owT3T6a7/ZjIPke4s0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964878;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
-	b=LL3RQCJJc2cWXh1Vdac3ZjbkSyR2k/rsD6QOO0WTJ3Exfv4ZVATyo0v4aB7f8MkdQHSz
-	 +fwsikJtJPHWtDwhNRJmhRACcdcd/QG7+JY5Oz1j4VCz9xm7s3EwRFuUOq4S4kwTMkGou
-	 Di3hqIqDF+7bi+otBQUCehioEcgys54iCqouMbV8GC7xPTfcs3qw+y3H9oWrUS8naeRrx
-	 XAFSrbt6/x02mAltcwgUu1nCl1+dXmipqDz+nrrkk+OJO4WuRbZ38AK5BpQtSi0yPoMkV
-	 vJzIRXPEd6OU0PNxiRGltc5eUiHBmzl2Lrj6q0Sh2Jlk9LYplA4+PvMcpSmOxXkumMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964888;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-type:Content-Transfer-Encoding;
+	bh=qS3X2+AGGpPK/Rn1hLtJ1dSbLtg+zrqfUJ/V/RNIY0w=;
+	b=23iOFOqZy/SR+tpj9rc4zm7rKHbx/gEOufNTpxsePxlxAoTCfjd1lJGQ4zQURAMmxJnF
+	 orlrbzk+7uue0PRiiseSbZcpbIyD82OU4UbNf+Nlo5KJc9BkIgx08BscmhWf3/wukhXCg
+	 nVwEOsmsiwfeYL1xTFhAWZUij0uEk6uhTRzxeJxL49yjRR8RpYtQGswKg2c8M+xGxcGkF
+	 SJ4OX9ALGcViXr2stRAmxYMft9/Y1lt90GXMGE+N3koTAg3VMjgy0efRhaKEE6j8uWk/7
+	 AtBNvqIfzLXzGzq+gZCiRE8PG0GTFeb8rGGO3wDjkiakIDstJsb0GDr5jJX/Hxlc8Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PRchsIzl;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DUE7QKxW;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E09C3606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E09C3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562C3606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 562C3606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PRchsIzl
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so98177815e9.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:07:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1795964876; x=1796569676; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
-        b=PRchsIzlPuIttD83y6eREmsiXcm2mUVZQf0CHYmtOI8iWgt4uK7YxsCnjnkgqMfX25
-         OnIZbmLsuXh8dgOaurTuSdB2QtoxgpK12kU2O+wmMzmBYOisClxQIQZiOgMPiMfvWlNW
-         4hGGeOz6x62PohyXznyhSh1l8wGqwOMdtgXII=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795964876; x=1796569676;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gHYaIHWCcr3aHjV3ObKLJNiC8HeUBK4L+dNhQpZt30M=;
-        b=zKHeyEyDjynPPK5Rr7qcNV0fnE7kmlKD1DRDXP4C3zrC9G/JhVOksk6mnpNl+Jzx38
-         AfQmjfryyHfTbJ9WzQgnoSCc7HCpsBmiVXI79WO+ddxttQVAUtKKLGwlb0bLLREKZi72
-         e1ZfWxDhDP93gHEd0zOderUzuEjZFOFkmxiFeVzI4cHj+/mY2enmS5aM+DlgWAfWkSFL
-         Y5XPAz/85acfjmI0j3bO9Qg+ynT7kRwoc6xVtb41nBrmRF9d6y13dSdB9gCnRlNJQsSM
-         dhs5LdBMivq6I1vdfdMWtHBQwe0LCCouv0ifNFiB3ErPfKMfMjYWquzYtdcuGg+ReCbq
-         svFg==
-X-Forwarded-Encrypted: i=1; AL+hErHnjL+vcRuvR/CoRYY0s5JQfrilTZygTG3Mhjff1ES1qvMwDGuAOKRDK7iIZ5K6R/FrK7BXCFSXJrUPRjg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99Mp+cks8a+Kdn/apzMKTucf1grghm35S9WwY84ddnJwpatdrA
-	LtbiMo5HpHbg6geQ+YvZVFqEFugD7/MCh5H1f+a8KFzYMpXAtcwIrrfgSvZzTpurVCs=
-X-Gm-Gg: AZFdTZc6mQFGqTGaqyifP/Uyu8kUgaEpK49wQBM5+UyKtb6YpDC/l7Mz0AAtmhpYHkp
-	AD1maKB8o0U9ziEET7MCo48DO/pMuoAoOXxnavAl4NFoGiyQVY4aRJtMn2sB5h5AkNtojoPhzZn
-	fAj0kQvdzPtleyzazo8Dlh2lxy7SiPG8qLyEQ0bA7bYbXkS/DQEHLELYO1PHkgi4W3bsJA/iEfL
-	gLCiwfEQR8NDQm/IW0UCgJPp9LxoUsU9gNTVtdmS0lnUYwC4BSKghnJ+1mr4ZPiTClA3/Lvzs93
-	RMe4ZxX0geH6ubVj9Ut1kx2tpvcRS9T85qG7nibJ8ZNzdNvljtPn4QB+CksSSMaG/cZrg9uOC6m
-	YRUWqTC7WcBnTcFXZuNoY4eeSRi90IDiAXn/l4me0a6infwPcqAFR3TsR5Ny7OmZOsWlTLdFiyD
-	i189wOYaZDK3z2/sYVdu+bctVYAfk1ZXPFbvnM80ukv0jgosVe8QrRLpZy5xWyB3N4vXz9DXkcL
-	LFZDP4nn/JjijU4jSAUP8UwZcNwkLvaw7p12uXw9E7Dsqbarf6JZUxIUhzD48YhUJZZI/SBAqsA
-	cGFmwJzZlpyh6S2TFhFlJPSA6wpEYsIb/qNTYuzUNT077C/LTMFeKH1LjWwhhXdfCWU0AGMl34G
-	X5QFGfm2SauMhox0zbB/kR9SoWhnayDqzHZ5Rh39HBq9/vQnrlBJS50JDbhDbW22U9PmvpUMqie
-	dnvmdq3yO82YU7DL9MxErHjWicwQ==
-X-Received: by 2002:a05:600c:4e02:b0:4a4:4d57:8462 with SMTP id 5b1f17b1804b1-4bb88812b1cmr604494975e9.24.1795964876150;
-        Sun, 29 Nov 2026 07:07:56 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8849247asm878325255e9.7.2026.11.29.07.07.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 07:07:54 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Frank Li <Frank.Li@nxp.com>
-Cc: linux-amarula@amarulasolutions.com,
-	michael@amarulasolutions.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: imx8mp-icore-mx8mp: add boot phase properties
-Date: Sun, 29 Nov 2026 16:07:36 +0100
-Message-ID: <20261129150750.2542578-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DUE7QKxW
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nZojjAFIWYDN32Q+xmyX9gW/inh0JXTp/INs7I7WRK8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795964884; v=1; x=1796569684;
+ b=DUE7QKxWydEvsun33FLwaou4UkveGjarm9sOaNmkRC5y50s0Qin1EXn3XcLaz3IVoiiDCYs+
+ A6O86KTkK6O0/vvp5Wq6imbI//3hbMkheX8IX6boJELMwGQqXHuaD1VnuUcGF+iK6ebV73rtGml
+ UyGq6wQXTHvE+jTDrShHprNc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id b0bf5cc52a2d0d40;
+	Sun, 29 Nov 2026 15:08:03 +0000
+X-Mizu-Trace-ID: b0bf5cc52a2d0d40
+X-Migadu-Flow: FLOW_OUT
+From: Baoquan He <baoquan.he@linux.dev>
+To: linux-mm@kvack.org
+Cc: akpm@linux-foundation.org,
+	david@kernel.org,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	urezki@gmail.com,
+	hannes@cmpxchg.org,
+	corbet@lwn.net,
+	nphamcs@gmail.com,
+	baohua@kernel.org,
+	youngjun.park@lge.com,
+	shikemeng@huaweicloud.com,
+	yosry@kernel.org,
+	chengming.zhou@linux.dev,
+	kunwu.chan@gmail.com,
+	klarasmodin@gmail.com,
+	linux-kernel@vger.kernel.org,
+	baoquan.he@linux.dev,
+	Baoquan He <hebaoquan@kylinos.cn>
+Subject: [PATCH v7 00/14] mm, swap: extendable swap devices (xswap phase I)
+Date: Sun, 29 Nov 2026 23:07:41 +0800
+Message-ID: <20261129150755.191662-1-baoquan.he@linux.dev>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,167 +79,331 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-type: text/plain
 Content-Transfer-Encoding: 8bit
 
-Add boot phase properties to the resources needed during the boot
-process.
+From: Baoquan He <hebaoquan@kylinos.cn>
 
-The i.Core MX8M Plus SoM and the C.TOUCH 2.0 carrier board need UART,
-watchdog, PMIC, GPIO and boot device access.
+A normal swap device has a fixed size, set when it is enabled. This does
+not fit zswap well. With zswap the swapped data stays in RAM in
+compressed form, so how much swap a machine can really use depends on
+how well the workload compresses, not on a number we pick before we know
+the workload. Size the device for the worst case and most of it is never
+used; size it for the average case and the machine runs out of swap
+while zswap still has free room.
 
-Tested on i.Core MX8M Plus FE C.TOUCH 2.0 with U-Boot v2027.01-rc3.
+xswap is a swap device with no backing file. In this phase its swap
+entries hold pages in zswap, and its cluster_info array lives in a
+VM_SPARSE area that is mapped a chunk at a time, so the device covers a
+large swap address space and costs only the chunks it has actually
+used. The device grows as the workload needs it.
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
----
-Based on imx/dt64, which includes the board device tree files.
+This series is the device itself: the sparse cluster array, growth, and
+the interfaces that create and destroy one. It is phase I of five; the
+physical backend, the swap accounting, the swap-table backend records,
+and the runtime shrink build on it.
 
- .../dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi     | 11 +++++++++++
- arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi | 10 ++++++++++
- 2 files changed, 21 insertions(+)
+Runtime shrink is left for a later series. The plan is to run it only
+when the device has nothing live: no entry and no backend record points
+into the tail, so no swap reader has to be tracked. It would lower
+nr_clusters_mapped under si->lock and unmap the pages behind it; cluster
+0 stays mapped because it holds the bad-header slot. The details are
+still being worked out. Note that without shrink nothing breaks: the
+device keeps the peak range, and only the cluster metadata for that range
+stays allocated.
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
-index 5338aeb6ec92..5e96159cbd16 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp-ctouch2.dtsi
-@@ -40,6 +40,7 @@ reg_usdhc2_vmmc: regulator-usdhc2 {
- 		regulator-max-microvolt = <3300000>;
- 		gpio = <&gpio2 19 GPIO_ACTIVE_HIGH>;
- 		enable-active-high;
-+		bootph-pre-ram;
- 	};
- };
- 
-@@ -49,6 +50,10 @@ &flexcan2 {
- 	status = "okay";
- };
- 
-+&gpio2 {
-+	bootph-pre-ram;
-+};
-+
- &i2c2 {
- 	clock-frequency = <100000>;
- 	pinctrl-names = "default";
-@@ -71,6 +76,7 @@ &pwm2 {
- &uart2 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_uart2>;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -109,6 +115,7 @@ &usdhc2 {
- 	cd-gpios = <&gpio2 12 GPIO_ACTIVE_LOW>;
- 	bus-width = <4>;
- 	vmmc-supply = <&reg_usdhc2_vmmc>;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -137,6 +144,7 @@ pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_SD2_RESET_B__GPIO2_IO19	0x40
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_uart2: uart2grp {
-@@ -144,6 +152,7 @@ pinctrl_uart2: uart2grp {
- 			MX8MP_IOMUXC_UART2_RXD__UART2_DCE_RX	0x40
- 			MX8MP_IOMUXC_UART2_TXD__UART2_DCE_TX	0x40
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc2: usdhc2grp {
-@@ -156,11 +165,13 @@ MX8MP_IOMUXC_SD2_DATA2__USDHC2_DATA2	0x1d0
- 			MX8MP_IOMUXC_SD2_DATA3__USDHC2_DATA3	0x1d0
- 			MX8MP_IOMUXC_GPIO1_IO04__USDHC2_VSELECT	0xc0
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_SD2_CD_B__GPIO2_IO12	0x1c4
- 		>;
-+		bootph-pre-ram;
- 	};
- };
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
-index 33066247cd2c..6cc02780a0c3 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-icore-mx8mp.dtsi
-@@ -29,6 +29,7 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_i2c1>;
-+	bootph-pre-ram;
- 	status = "okay";
- 
- 	pca9450: pmic@25 {
-@@ -38,8 +39,11 @@ pca9450: pmic@25 {
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&pinctrl_pmic>;
- 		reg = <0x25>;
-+		bootph-pre-ram;
- 
- 		regulators {
-+			bootph-pre-ram;
-+
- 			buck1: BUCK1 {
- 				regulator-always-on;
- 				regulator-boot-on;
-@@ -119,6 +123,7 @@ &usdhc3 {
- 	pinctrl-0 = <&pinctrl_usdhc3>;
- 	pinctrl-1 = <&pinctrl_usdhc3_100mhz>;
- 	pinctrl-2 = <&pinctrl_usdhc3_200mhz>;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -126,6 +131,7 @@ &wdog1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&pinctrl_wdog>;
- 	fsl,ext-reset-output;
-+	bootph-pre-ram;
- 	status = "okay";
- };
- 
-@@ -135,12 +141,14 @@ pinctrl_i2c1: i2c1grp {
- 			MX8MP_IOMUXC_I2C1_SCL__I2C1_SCL		0x400001c3
- 			MX8MP_IOMUXC_I2C1_SDA__I2C1_SDA		0x400001c3
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_pmic: pmicgrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_NAND_CE0_B__GPIO3_IO01	0x1c0
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc3: usdhc3grp {
-@@ -157,6 +165,7 @@ MX8MP_IOMUXC_NAND_CE3_B__USDHC3_DATA6	0x1d0
- 			MX8MP_IOMUXC_NAND_CLE__USDHC3_DATA7	0x1d0
- 			MX8MP_IOMUXC_NAND_CE1_B__USDHC3_STROBE	0x190
- 		>;
-+		bootph-pre-ram;
- 	};
- 
- 	pinctrl_usdhc3_100mhz: usdhc3-100mhzgrp {
-@@ -195,5 +204,6 @@ pinctrl_wdog: wdoggrp {
- 		fsl,pins = <
- 			MX8MP_IOMUXC_GPIO1_IO02__WDOG1_WDOG_B	0xc6
- 		>;
-+		bootph-pre-ram;
- 	};
- };
----
-base-commit: 8cfe8506008e75f27c7299715bf3ab75732ee18c
-branch: engicam-imx8mp-icore-bootph
+Design notes
+------------
 
+In this phase the device is only a swap address space. si->max is set
+when the device is created and does not move for its lifetime; what
+moves is how much of it is mapped. swap_info_struct carries
+nr_clusters_max (the swap address space) and nr_clusters_mapped (how
+many clusters are mapped, always from cluster 0). get_swap_device()
+rejects an entry past the mapped range, and the walkers that scan a
+device stop there.
+
+Growth starts when 85% of the mapped range is in use and maps until
+65%. The call comes from the cluster allocation path: growing maps pages
+into the VM_SPARSE area, and mapping can sleep, so it happens before the
+allocation that would otherwise fail. One grow maps at most four chunks,
+and one chunk is PAGE_SIZE / sizeof(struct swap_cluster_info) clusters:
+85 with the current struct size. Mapping a chunk and putting its
+clusters on the free list happen in one si->lock section, and the larger
+nr_clusters_mapped is published after the clusters are linked. An
+allocator takes a cluster from the free list under si->lock, so it can
+never see a cluster that the published range does not cover, and a
+reader can never see an entry in one.
+
+A burst of allocators can hold every mapped cluster off the free lists
+while usage is still below the threshold. When an allocation finds no
+usable cluster, it maps one more chunk and retries once.
+
+Creation and teardown
+---------------------
+
+The device has no path. swapon(2) opens the given name as a path first,
+and only when that open fails with -ENOENT is the name taken as a
+request name; the exact string "xswap" asks for the file-less device. A
+real file or directory called "xswap" keeps precedence, a path that
+fails for another reason is returned unchanged, and "./xswap" or an
+absolute path is a file as usual. This is the same rule swapoff(2) uses,
+and the path is copied from userspace once.
+
+There is one xswap device per system; a second create returns -EBUSY.
+/proc/swaps shows it as "xswap", so swapoff xswap and swapoff -a both
+tear it down. Its counters are in /sys/kernel/debug/xswap/xswap.stats:
+
+  type 0
+  clusters_max 5120
+  clusters_mapped 85
+  usage_pages 0
+  tail_free 84
+  grows 0
+
+With xswap.max=10G the device has 5120 clusters (with a 2 MB swap
+cluster); an idle device maps one chunk of 85 clusters and the tail scan
+leaves 84 of them free.
+
+Hibernation device discovery skips xswap devices: there is no block
+device to resume from.
+
+Configuration
+-------------
+
+CONFIG_XSWAP depends on SWAP, 64BIT and ZSWAP. CONFIG_XSWAP_DEFAULT_MAX
+sets the default size of a new device; it takes a percentage of RAM, a
+size, or "max", and defaults to "200%":
+
+  CONFIG_XSWAP_DEFAULT_MAX="200%"
+
+xswap.max= on the kernel command line overrides it:
+
+  xswap.max=8G          8 GiB
+  xswap.max=300%        three times RAM
+  xswap.max=max         the largest size the device can address
+
+The address space cannot move once the device exists, so the size is
+settled at creation. That is why this is a boot parameter and not a
+runtime knob. The default priority is the highest, SWAP_FLAG_PRIO_MASK,
+so xswap is tried ahead of an ordinary swap device; a lower priority can
+be passed in the swapon(2) flags.
+
+The device needs zswap: without it swapout takes a swap entry and frees
+no memory, so creating one fails with -EOPNOTSUPP.
+
+A cgroup that cannot zswap (its zswap limit is zero) is not given an
+xswap slot; the allocator skips the xswap devices for that folio.
+
+Limitations
+-----------
+
+This phase has no physical backend. If zswap refuses a page the folio
+stays in memory, so an xswap-only system can run out of memory once the
+zswap pool is full. Keep a real swap device on such systems; phase II
+adds the physical backend.
+
+An incompressible page is refused for an xswap entry even when the pool
+has room. An xswap entry is not put on the zswap writeback LRU in this
+phase, so a page stored uncompressed could never be reclaimed. Phase II
+gives xswap a writeback target and the page can then be stored and
+written back.
+
+xswap does not allocate large folios in this phase. The allocation walk
+stops at the first device for a large folio, and a new xswap device
+defaults to the highest priority, so the folio is offered to xswap,
+rejected there, and split into base pages; a lower-priority block device
+never gets it whole. Creating the xswap device below a block device in
+priority avoids the split, at the cost of offering every page to the
+block device first. The data is still swapped, in base pages.
+
+The device does not return its unused tail while it is enabled; destroying
+it returns the whole range.
+
+When every mapped cluster is held elsewhere, the allocator maps one
+more chunk and retries once. If that still finds nothing, the folio
+stays in memory; it is not a correctness failure, but under pressure it
+can look like a false OOM.
+
+Overcommit
+----------
+
+An xswap device advertises its whole swap address space as swap
+capacity: si->pages is what /proc/swaps and SwapTotal report, and what
+nr_swap_pages uses to decide that anonymous memory can be reclaimed.
+The backing is the zswap pool in this phase, and real swap devices in
+the later phases; the swap address space is not backing store in either
+case, yet it raises the commit limit that __vm_enough_memory() enforces.
+
+Which semantics this should follow is not settled here. Counting the
+swap address space lets a workload commit memory it can never back; not
+counting it changes what SwapTotal means. swap_info_remove() skips its
+commit-limit probe for xswap, so destroying a device does not fail on
+headroom the device added and a workload may have committed into, and
+real swap devices keep the probe. The limit can then fall below
+Committed_AS; new allocations fail until Committed_AS drops. This is
+left to a follow-up, together with the rest of the swap accounting.
+
+Testing
+-------
+
+QEMU KVM guest, 8G RAM, booted with xswap.max=10G.
+
+The shell's swapon(8) opens the path and reads the swap header itself, so
+the util-linux swapon(8) cannot pass the request name through unless it
+knows about "xswap"; a matching util-linux change that lets "swapon
+xswap" do it will be posted separately. swapoff(8) passes the name to
+swapoff(2), so "swapoff xswap" works as is. Without that change, create
+the device with a small helper that calls swapon(2) directly:
+
+  #define _GNU_SOURCE
+  #include <errno.h>
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <string.h>
+  #include <sys/syscall.h>
+  #include <unistd.h>
+
+  #define SWAP_FLAG_PREFER	0x8000
+  #define SWAP_FLAG_PRIO_MASK	0x7fff
+
+  int main(int argc, char **argv)
+  {
+	int flags = 0;
+
+	/* The request name is never a path; stay out of any cwd file. */
+	if (chdir("/"))
+		return 1;
+
+	if (argc > 1)
+		flags = SWAP_FLAG_PREFER |
+			(atoi(argv[1]) & SWAP_FLAG_PRIO_MASK);
+
+	if (syscall(SYS_swapon, "xswap", flags)) {
+		fprintf(stderr, "swapon(xswap): %s\n", strerror(errno));
+		return 1;
+	}
+	return 0;
+  }
+
+  # echo 1 > /sys/module/zswap/parameters/enabled
+  # ./xswap_on 100
+  # awk 'NR == 1 || /xswap/' /proc/swaps
+  Filename                Type        Size        Used        Priority
+  xswap                   xswap       10485756    0           100
+
+The functional test reports 30 checks passed and 0 failed; the overcommit
+case was run separately with vm.overcommit_memory=2:
+
+  - create and read the size; SwapTotal stays fixed and SwapFree stays
+    in [0, SwapTotal]
+  - grow past RAM; stop at the device size (the cgroup runs out of room
+    and the OOM killer takes the workload)
+  - an incompressible page is refused and stays resident
+  - a cgroup that cannot zswap gets no xswap slot
+  - swapoff xswap, swapoff -a, and a recreate at the same size
+  - 2000 create/destroy cycles
+  - overcommit: with vm.overcommit_memory=2, 8.15G of RAM and
+    overcommit_ratio 50 (CommitLimit 14.56G, Committed_AS 4.65G), a
+    10.49G device and its swapoff both succeed
+
+The whole matrix ran on the 14 patches alone, on top of 23cd68262288;
+no later phase was present. In addition:
+
+  - swapoff name semantics, 11 cases: a real file keeps precedence, a
+    dangling symlink reaches the device, a directory is EISDIR, only
+    the exact name is accepted, a stale name reports ENOENT, -a tears it
+    down, and destroying with 653,556 kB of live pages keeps the
+    workload alive
+  - 2000 create/destroy cycles: no per-cluster state is leaked (largest
+    slab growth 215 objects; vmap_area's +1565 is the known lazy
+    vmap_area freeing)
+  - dmesg is clean; the only unusual line is the memcg OOM kill that the
+    cgroup gate test asks for
+
+Performance
+-----------
+
+The phase I configuration has no physical backend: the swap address space
+only names pages that zswap holds, so the capacity is the zswap pool.
+
+The measurement that matches this phase gives the base kernel a zram
+swap device and xswap its sparse array, with both keeping every page in
+zswap: memory.zswap.writeback=0 on the test cgroup, so nothing is
+written back to the device, and THP off. The xswap arm has no other swap
+device, so the physical backend added by later phases is not used. On an
+x86-64 server (2 nodes, 72 CPUs, 252 GiB), usemem touches 64G in a 48G
+cgroup, one thread, interleaved NUMA:
+
+  kernel  rounds  median wall  swapout pages   pswpout
+  base    6       151.8 s      6,833,914       0
+  xswap   5       145.2 s      6,833,856       0
+
+The medians differ by 4.3%, which is below the run-to-run spread (base
+131-166 s, xswap 138-161 s): the sparse slot array does not cost more
+than the zram slot namespace. This usemem run was taken on the previous
+mm-new snapshot (3d27e49eb905); the series in this posting is on
+23cd68262288. The pageout and kernel-build runs reported in v6 exercise
+the physical backend added by later phases and are not repeated here.
+
+Changes since v6
+================
+
+- Rebased onto 23cd68262288 (mm-new, 7.4.0-rc4).
+
+- Patch 1: the struct page array behind a VM_SPARSE area now grows with
+  the mapped range, to a power-of-two capacity, instead of being sized
+  for the whole address space on the first grow; if the allocation
+  fails, the old array is kept. vread_iter() also stops walking the area
+  when nr_pages is zero. (Sashiko)
+
+- Patch 2: rebased over the current zswap store path; the entry is
+  initialized on every store and is put on the writeback LRU only when
+  it can be written back.
+
+- Patch 11: when the allocator cannot find a mapped cluster below the
+  growth threshold, it maps one more chunk and retries once.
+
+- Patch 13: a folio that cannot zswap no longer installs the device it
+  picked in the per-CPU cluster cache, and an xswap-only system fails
+  before walking the allocator.
+
+- The other patches are unchanged.
+
+- The functional matrix, swapoff-name and leak tests were rerun on the
+  14 patches alone.
+
+Baoquan He (13):
+  mm/vmalloc: support vmalloc-backed VM_SPARSE areas
+  mm, swap: refactor free_swap_cluster_info to take swap_info_struct
+  mm, swap: use a VM_SPARSE cluster array for xswap devices
+  mm, swap: widen swap_info_struct max/pages to unsigned long
+  mm, swap: create the xswap device from swapon(2)
+  mm, swap: refactor swapoff and add xswap_destroy
+  mm, swap: require zswap for xswap devices
+  mm, swap: let the command line set the xswap device size
+  mm, swap: add CONFIG_XSWAP_DEFAULT_MAX
+  mm, swap: add xswap grow trigger on cluster allocation
+  mm, swap: add debugfs counters for xswap
+  mm, swap: do not give an xswap slot to a cgroup that cannot zswap
+  mm, swap: skip the overcommit probe when removing xswap
+
+Chris Li (1):
+  mm: xswap support for zswap
+
+ .../admin-guide/kernel-parameters.txt         |    9 +
+ include/linux/swap.h                          |   15 +-
+ include/linux/vmalloc.h                       |    2 +
+ mm/Kconfig                                    |   20 +
+ mm/page_io.c                                  |   13 +
+ mm/swap_state.c                               |   24 +-
+ mm/swapfile.c                                 | 1078 +++++++++++++++--
+ mm/vmalloc.c                                  |  171 ++-
+ mm/zswap.c                                    |   34 +-
+ 9 files changed, 1235 insertions(+), 131 deletions(-)
+
+
+base-commit: 23cd682622886800b912219e307cf46a99f69c10
 -- 
-2.43.0
+2.54.0
 
