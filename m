@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991493;
-	b=O73XiCCVlxZ8yBDtHO217kp8w4PBTH8Hj7G9NHHi/rZH4hhAv4u8SkCtP2m7Y/hkli6w
-	 99UrxkPEMNiLSkF0vvZYSvepqUmAq6Yh1qWIuR3TfgRByaRmiSeIey7dn99tcySJ1+6/w
-	 0aL+x79EhKtT1oDUUCtg2eXqb5NTwuEYOjN7RnZ+gQ2k5j7eaWvBLQfYazYxwSdJkug2S
-	 GeWuTZPHIuz78mkK8P/q79GjFC6Z0SyVWPWgA6TVr5lCRvXXt9FvYZSvlqhGyyzLs6N2B
-	 3xNhTt8RJoh1asZCawC+zXXdc4s1vjIQN9gtqS25c9vJI1uPl/BS1iaH/m8DCEAU22Q==
+	t=1795991506;
+	b=am403FuXE7ZH79np+1hhcTPgqENGWkOho8ugHbx68Gdx5AMcLFFCOqXgzOU20zGlMiBa
+	 cFakM7Sj75XJQKrZw/2HA5aNyTmZstkBIIwBocbY4Bj32OcX/GGNwe1LcwkUVGoZHwmI7
+	 y/5pl+R0ok4sx22SpqG0zijtJvpFxJPwUTEMw3Jhj34TICXeKXJdJe98DOwLdgfQi7ugX
+	 a2Sni6LMAUGLVvbHJAE8wjZ20ggHS57rY3AIbSGpdVnxmGMf0tDjsYk5m1hyh1RDGXJkB
+	 oDpdy4Itmwp0uaEa2Uf2ed8Ddj4poYhBWKcdzUrMx7LgoWft8rKFvQmStVvtR8Vr+iA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991506;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nKUf34zrLSvailfm2KdhSfidbNB/aEiCfLVlmHdHGT0=;
-	b=ZzQMybxR7mDVtPHPyzWIGy19GurSYf4CUB46jlzAWgXOdW4tuN7zwg0rPPGmzVRhATa0
-	 nB8x0MGsCzjPT0f0Oa64dCIte2ak6y+hBXGsslYOMTQzLSGXpYD43i9NOOfWivYh80J5A
-	 kz2mZxhiXOgjoCiVPAAMmHuvHS5J8TXpOfQrHBZN6C3ag2Rm+bOgu7z9ELxEbRYUxa+pd
-	 03iWKOTsG+aDi03zEXNkT71MmL+8JpTu/e4z7MQsNJOJCTlO7xCjar4Q3VmRc8qQcB8ou
-	 dUQRiftisO72l3mKNaR6lFxgF3vXk6EDcQDzwB+6+FRvlfRyXyEbHbaRwcPE3nTchjQ==
+	bh=1meOhLk7NEk5kZJ6LUcCO0MCSh1pwLP29odPV1/VTdE=;
+	b=nhZuR7DUkHhXV/S+ZRotrK8CaKeY23GNTwTR7/puxMIEQu5OvvHIz2B09IwiVgAKh1hd
+	 XxXLkNYHxSK7gn6XsAAvzbaO3KSmLITg4UUL3ufBzvRRp2rGVcmB8hmyfZNVqoy4KW5F4
+	 U7/GatwqkCSaWq3j4xlO0VkCmNCVY6s2nbkFGWkYffmjcqR8FW73cDk6QVatUZZx0hJtn
+	 gpDOEhjeHqowsfoEFA5KqQ6JitMf9xvbU41Vtv6BJZpCypp3zgpEjs22cl8KGuvHj3xyN
+	 4XNh4IzRzH3lC29tJqLrodHC9ePxSThBI6aDYtE7WvZtEzQSVaqVjjFrfqGFCn9KGoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="mZZbX0B/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011065.outbound.protection.outlook.com [52.101.62.65])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lAAx5tem;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.11
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013011.outbound.protection.outlook.com [40.107.201.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC660606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:31:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC660606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466C5606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 466C5606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mZZbX0B/
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lAAx5tem
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sZ8FXRr0EmVWXi7CsrbNm/xmObcZJp9t54cNBTeu327IFTwc0A8B0kk+Woe+S9K4/zqMEr5bB+Bt4dcgDXai4UwBanADvV9MaRQufhKk+ALQt0gtzC/2dBwomQtfWnqLtoyl/zA/Z1U1Ab1aOw1jOKKWN7DM2l7fiKIV5uhboUEFfYwW3c2RgHp9VWcZBbdFQ4YIW2c4z/0NTRiNEqqvNeCmMku2dfdY3w87MIaiO5syAFS6DAK/MzW0iPjMxh0VszyLD/CYTyWlx/hdtCWEJHNVocC5ORhm+s6Ff3RwgEKBR/TgIOUbMPhbEeykJczyghcDCuZjBl/rDzqVkeueSw==
+ b=CBKU9/JsqVoqITjOkcVc8JMHXr1fRqJDJlJhgoLpdzwk5Op12l11998bRkXn8Pp/gJkwX5LxX4Jbp/x4bDxVXVTerRD6migTS+OAOEw1r91GaTuqK1v53KPUUFRQ0d0kadkZ0RtpFuk1ik0XR3XzbIyz3SYkTe+RZfYwIxCvU7OFAOVmMolpbdc3ZpzWpOh/k8iNtGmIamOaLszH6bFN2SouUPdyzyYEu/MlF9b03BGUoWc1Ve4DRUiX9YsF+IJfGDL+zOuWj4zeg09l96ptIoBR9M6fhsBYZEJ9jyfD3NBanqqFb5z+XeVgzsNRDyva7N735E7IGf5w2zzjB7fFhw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nKUf34zrLSvailfm2KdhSfidbNB/aEiCfLVlmHdHGT0=;
- b=cKjvekIX/mpbr7MYbj0NNSCQU27dyN4dOi4c3j0VGOnjC2zS2sdQlOk5yYdiX+tsuspO+wQksOZsfdrFPVHxZq943/S55hSoVW1cDBjouEXT9pNHfQx9lQFzWwUV3NSzeu90jGhPx2/faaDorzw9eqae4u+tlcHuABpGcv13GHUlVlLgfPlVn/yuqHrd6fPCuLdFsm/CCTzN6acSYmUESkkNnbOx46T4Hoja1sW8mI/2e0z5UuWQnGMAkPbtiQz9/PugIQb76z3bE6VCWkMrGltT06VOlYCtjw3oY9rp8nXUqRsrKO1dRYMt++oGAPP5aJVlHUZGed7EJS5FZMjN8g==
+ bh=1meOhLk7NEk5kZJ6LUcCO0MCSh1pwLP29odPV1/VTdE=;
+ b=ypmXv//bCCAF6tXILiJkYBIWotzVQI1gMaymYDBXOeddPcEz4ZZKXmMGisPQgWnkb0sYF/aWZ4uyfgjrXJeHVz2huLwYLo+kfj6QOyA3ankGekXSORL0SN8TCVg+QgoRgG3G54WHZwz2JcufRr9PjGIC6fzNt5u28K4bCkj2CL36vpA5ClDkxoRP70kSnsRlcFsXjUa7Yb8wrJJJyVl47yA6YOq3B2TPvdC79YDtrBExxnKhzzKwZgQjda1dRKQxkhtKSMPcYeMB+uKqjGui7SE6Iry3Bwph5/is7veRSRL4q60wx7943evHKE+tIL5ImIimamV+awhDYa9AbMOWiw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nKUf34zrLSvailfm2KdhSfidbNB/aEiCfLVlmHdHGT0=;
- b=mZZbX0B/tZf2K+IsBm8BOUEIcvsRhhXWaigsBPF+48wbkoDIkSzMhts9xMuaRml+15YqPBSirBtBY3V3MfsnvkLcIDvElXg+oLNDCxFRWSWO+iOxii5q0KMGH0aDuYLoqUF15YzFtbsLpTxLTgw3Hf3DhZUgcpQ1xjseIUQYWB8=
-Received: from CH0PR03CA0252.namprd03.prod.outlook.com (2603:10b6:610:e5::17)
- by CY5PR12MB6203.namprd12.prod.outlook.com (2603:10b6:930:24::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
- 2026 22:30:32 +0000
-Received: from CH7PEPF0000001A.namprd21.prod.outlook.com
- (2603:10b6:610:e5:cafe::a) by CH0PR03CA0252.outlook.office365.com
- (2603:10b6:610:e5::17) with Microsoft SMTP Server (version=TLS1_3,
+ bh=1meOhLk7NEk5kZJ6LUcCO0MCSh1pwLP29odPV1/VTdE=;
+ b=lAAx5temvWB2C37DNW17xCq7V/Y419Jht0UNoIhHGM9HOLCd+SxNQn0Jib/MrxVR4fF3WjEN4FagsSRgO29lJeQ0OYLk0Ho/pPZfN7J+Wb38kIqco20v0GBKeRt29TtOjLg1B3coSRAeecXeaIADI7TS7+eYhchsHdnOIFKz6wI=
+Received: from DS1P221CA0019.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:242::18) by
+ SJ0PR12MB7007.namprd12.prod.outlook.com (2603:10b6:a03:486::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Sun, 29 Nov 2026 22:31:41 +0000
+Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
+ (2603:10b6:8:242:cafe::ae) by DS1P221CA0019.outlook.office365.com
+ (2603:10b6:8:242::18) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:30:31 +0000
+ 29 Nov 2026 22:31:41 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +79,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CH7PEPF0000001A.mail.protection.outlook.com (10.167.244.169) with Microsoft
+ CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Sun, 29 Nov 2026 22:30:30 +0000
+ 15.21.688.0 via Frontend Transport; Sun, 29 Nov 2026 22:31:41 +0000
 Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:30:26 -0600
+ 2026 16:31:36 -0600
 From: K Prateek Nayak <kprateek.nayak@amd.com>
 To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
 	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
@@ -96,9 +95,9 @@ CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
 	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
 	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 01/27] x86/entry: Parameterize kernel shadow stack handling at FRED entry
-Date: Sun, 29 Nov 2026 22:29:26 +0000
-Message-ID: <20261129222953.9124-2-kprateek.nayak@amd.com>
+Subject: [RFC PATCH 05/27] x86/sync_core: Don't use IRET-to-self with kernel shadow stacks
+Date: Sun, 29 Nov 2026 22:29:30 +0000
+Message-ID: <20261129222953.9124-6-kprateek.nayak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
 References: <20261129222953.9124-1-kprateek.nayak@amd.com>
@@ -117,110 +116,81 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF0000001A:EE_|CY5PR12MB6203:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8cc81271-857a-40d9-273e-08df4e686060
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|SJ0PR12MB7007:EE_
+X-MS-Office365-Filtering-Correlation-Id: e0e533a9-f45a-4f6c-1c55-08df4e688a30
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261026121527099003|261102123227099003|261021123027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|13003099007;
+	BCL:0;ARA:13230040|1800799024|36860700016|7416014|376014|23010399003|82310400026|10067099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021135927099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	fPxA/7URvQuwIRxKXgTQ9Dvn7Y+1U1Tl4zj4B3xzxP2hZxDvJL3ZPEGu3JjN5lDQ5dE0O2HPkR5uL3OpeRK1G3sDINdVBZWDsWCudqrAaeamwi+riu8klpjgwdayFnFSYcNrkFwl7rzr0lU/6odpCwzLqlrblbO5r2LpjcPgcZgk/s5Ld7EgfOZ3qvBILZupzDDsPIvPOSdvxF72zL3W8KGAV+0Cz7fnri8/2eHGM6hDCVEUJK1sG6R3Vs8HeXsG46ebG6lhcv9SSfB1ZYnYPt2imm7+v9UYdmGebkEnMt14F+Jid5C+Uqmbfqk5gKvBaJgUfUDpSG3fp7aL5SGan5rFza9GwlZgoLVEeJsSkcRSobL0Jz0Mard6kAi111OOLx0zncXAegBn58RBK+U1L2Y/swLAoPM8ZS0y8ROhWI/Rwh0GcdKxxLJECIKhRDYVsS4lCovD2ImBnM6AC1hzlWRGUVGkwLO8nz+5ariZOCWHNWjQY321ojxjLLYyMcbyOmMci5Bxx0JAJlnuTvS9ci8BzD8igEBc+UXotFdPtXO8h/nJP7jI/w1UJ98m24yImDcn5tB0pfgXe0vevTxM9aMQOUkS96VQdA7c70ysbI7YugQVIbSquEA3d2h8fin/CgbgYjf+5W4YfeI1YuD2lw==
+	IB0DkfXvllZKK11wtReB0h2jWtk/jPQCSpnkbjErGd5wIeQoGyTOB5dqVKUiOdIoRFXP4p+Nfne9gq0WUx1RZAJRxQ3CAkcqWtVSn4fBuCVpIqb1M7Av5T7Cp9Ly4sG7RAY1Pf38Iv8lQ2eDzFAoB9lF9ZjYOV9R/uE/mamEpHK9b5XmdGiuy5YsFW7xX5itbyxyGU3BQnW1B89n5LYLDuPaifaKewBUHddBjoiBQjQekWHL0UhycO+qN1zAs0Up5XOvh+YtbdbZk78EJOxU2KVWWpC5SWV0UlDLnX5Y3PgQa2E3ruRx2Vo9grCziU+3cO5umlG6z7BfvOcjzTRliwbw8HpTz3QrV7EwKMBd3fWipgDf4gXRT/pj0WfxTwmZFuUKAvP4CTgbgjVnS5crHBUe/Ix65fZsTou2E3rNZBdOkgAqcSbKmJZ9xM5EIEmPz9EbNKgEhDQwl802pq9UuZTTZ5EIHqrcDXoGdBi1DGrHJRzYUFsahY16CahItdX7AV23GOxjz20U5jEuedzKgqJg7wWGgue6GHULOH6gbvMpr0x+41hjMX5u8SONwlMQzqvZohuEJ0Hq42OPfXAdUSR5yCg8x+EgzCXWr5oPP0kkts/HhOnfFnfEc5TEFuv7wTlfagcE3J9GqI9s0yzw+d+vVsdULMd4K/a3Ph+PcIvt3y2F5AdbVeim1E7Cl/Fsc8M0ms4rWOBKCnUCG9wjCg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021135927099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	QHFIXwzPixZpLO/DUkQLXNgUQqAhRlttK/d0WCQ5Tf4Ln0qwC2YbDxXiRBrB32g4ry62GzU8BSDRR7qTw1kcxnsbBEcFrXCKZQUQlJmQ7bY00cnzm+lRgXzgQ0WHKwR4eQEm1AswDM2QWnkcuRJo8ZEUuZMgStKM81c8ZjcvEcfmmuTcCqEDX32Zz0v/mP8U2EIvFhcDCtvoEDnLzp0mcmI6IEygpbTWdUOQr74A3Zaj2Pp8wDXaZprFAnagqZuIMc3al14Wl5AY9/Kh2EBkkZWxCVa4D599yzZ8Isz9zy65wBxBwZ9gdudaVMoCE28PopmkVG42zWLE45H2trUqJeJQ3pUleaMPIXWnTOHcmUxlUQStZuanG+GACGmWv/v1V08GJDpORAb9sH3iqvxbTuf+MRa0phhKC6scgRWX4WSSFbPH8Z+ZHBo112bq9h2d
+	GhaKY7EiSi1KXM9Y3X5aRhXIuPlDk4t8onBJqaNavtNTN5ZBCXsmx1NKGuqTqMPhsn18+GsIEC9FA+VA9GgVC75jllF5IbUbKeWkH5mPW3pTo7ncV2O/g7xqKCBJAc1mfVFtO2ySUiwdnHkd09VRk75eRvyesBMQbYFemr55pdGzmlZXiIaZeUH0SUyf5YVrysQVDhW24Sqdf1AipCLpSbafLKJMuJcVyAWBDYNx0hzqKyJSgopVryiYHAA6VL0CUL+DFZr1TffRkldCfec2/kW5TwDVA42Qa/S6hu648bFCI25NOtjVqdM3Wiu/Xf0oYDuHyWuPFpfqKCnJSAz3KqhREvw+Et8RcuEuJmwHpiqoIgvLeWcM1JoqKYFtjD6/aJSdQMAA5ZU5Vu0JexxAQskV5r6HL3Q+Kc23dDB9Ynz9l2H+1My8zh9y239NimlP
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:30:30.9830
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:31:41.1561
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8cc81271-857a-40d9-273e-08df4e686060
+X-MS-Exchange-CrossTenant-Network-Message-Id: e0e533a9-f45a-4f6c-1c55-08df4e688a30
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH7PEPF0000001A.namprd21.prod.outlook.com
+	CH7PEPF0000001C.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6203
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7007
 
-From: Andrew Cooper <andrew.cooper3@citrix.com>
+On CPUs without SERIALIZE (Zen6), sync_core() serializes with
+IRET-to-self. With kernel shadow stacks enabled, IRET at CPL0 also pops
+a {SSP, LIP, CS} frame from the shadow stack and checks it against the
+RIP and CS it returns to.
 
-Picked from feedback on Dave's RFC.
+IRET-to-self only builds the frame on the regular stack, so the IRET
+raises:
 
-Link: https://lore.kernel.org/lkml/47f352d9-1ad8-44c9-bcf2-af1dbf14b626@citrix.com/
-(Not-yet-)Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
+  Unexpected kernel mode #CP, error_code: far/iret
+  WARNING: arch/x86/kernel/cet.c:42 at exc_control_protection+0xe2/0x3b0
+  RIP: 0010:do_sync_core+0x24/0x30
+   smp_call_function_many_cond+0x3e7/0x5f0
+   smp_text_poke_batch_finish+0x12f/0x590
+   arch_jump_label_transform_apply+0x1a/0x30
+   static_key_disable_cpuslocked+0x90/0xa0
+
+LFENCE is not enough for cross-modifying code and making IRET-to-self
+shadow stack compatible would need three CALLs plus three WRSSs to fake
+the frame.
+
+Use write-to-cr2 as the serializing operation for systems that have
+X86_FEATURE_KERN_SHSTK but don't support SERIALIZE instruction.
+
 Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
 ---
- arch/x86/entry/entry_64_fred.S | 42 +++++++++++++---------------------
- 1 file changed, 16 insertions(+), 26 deletions(-)
+ arch/x86/include/asm/sync_core.h | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/arch/x86/entry/entry_64_fred.S b/arch/x86/entry/entry_64_fred.S
-index 1a2b39d9f7d3..9ff32e2a9103 100644
---- a/arch/x86/entry/entry_64_fred.S
-+++ b/arch/x86/entry/entry_64_fred.S
-@@ -16,35 +16,27 @@
- 	.code64
- 	.section .noinstr.text, "ax"
+diff --git a/arch/x86/include/asm/sync_core.h b/arch/x86/include/asm/sync_core.h
+index df22113db9cd..b056444407b5 100644
+--- a/arch/x86/include/asm/sync_core.h
++++ b/arch/x86/include/asm/sync_core.h
+@@ -66,6 +66,17 @@ static __always_inline void sync_core(void)
+ 		return;
+ 	}
  
--/*
-- * Kernel-mode events: save the SSP of the shadow stack frame FRED
-- * pushed (old SSP, LIP, CS) just below pt_regs. See struct
-- * fred_kernel_frame.
-- */
--.macro PUSH_KERNEL_EVENT_SSP
--#ifdef CONFIG_X86_USER_SHADOW_STACK
--	xorl	%eax, %eax
--	rdsspq	%rax		/* nop if shadow stacks are off  */
--	pushq	%rax
--	UNWIND_HINT_REGS offset=8
--#endif
--.endm
--
--.macro POP_KERNEL_EVENT_SSP
--#ifdef CONFIG_X86_USER_SHADOW_STACK
--	addq	$8, %rsp
--#endif
--.endm
--
--.macro FRED_ENTER
-+.macro FRED_ENTER ssp=0
- 	UNWIND_HINT_END_OF_STACK
- 	ANNOTATE_NOENDBR
- 	PUSH_AND_CLEAR_REGS
- 	ENCODE_FRAME_POINTER
- 	movq	%rsp, %rdi	/* %rdi -> pt_regs */
++	/*
++	 * IRET-to-self fabricates a frame on the regular stack only. With
++	 * supervisor shadow stacks enabled, IRET (and ERETS) also pop and
++	 * verify a {SSP, LIP, CS} frame from the shadow stack, which isn't
++	 * there -> #CP(FAR-RET/IRET). Use MOV-to-CR2 to serialize.
++	 */
++	if (cpu_feature_enabled(X86_FEATURE_KERN_SHSTK)) {
++		native_write_cr2(native_read_cr2());
++		return;
++	}
 +
-+#ifdef CONFIG_X86_KERN_SHADOW_STACK
-+       .if \ssp
-+       rdsspq  %rax /* NOP if SHSTK is off.  Pre-zeroed. */
-+       push    %rax
-+       .endif
-+#endif
- .endm
- 
--.macro FRED_EXIT
-+.macro FRED_EXIT ssp=0
-+#ifdef CONFIG_X86_KERN_SHADOW_STACK
-+       .if \ssp
-+       pop     %rax /* Any dead register */
-+       .endif
-+#endif
- 	UNWIND_HINT_REGS
- 	POP_REGS
- .endm
-@@ -73,11 +65,9 @@ SYM_CODE_END(asm_fred_entrypoint_user)
-  */
- 	.org asm_fred_entrypoint_user + 256, 0xcc
- SYM_CODE_START_NOALIGN(asm_fred_entrypoint_kernel)
--	FRED_ENTER
--	PUSH_KERNEL_EVENT_SSP
-+	FRED_ENTER ssp=1
- 	call	fred_entry_from_kernel
--	POP_KERNEL_EVENT_SSP
--	FRED_EXIT
-+	FRED_EXIT ssp=1
- 	ERETS
- SYM_CODE_END(asm_fred_entrypoint_kernel)
- 
+ 	/*
+ 	 * For all other processors, there are quite a few ways to do this.
+ 	 * IRET-to-self is nice because it works on every CPU, at any CPL
 -- 
 2.43.0
 
