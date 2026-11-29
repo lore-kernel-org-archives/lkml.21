@@ -1,112 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996076;
-	b=ftHpWXGU3vKynN2LTJnDApXZE4LxunQGWP6eWibZGDoLpVy4xyD6uFEEWh4plLXOaOFX
-	 y2Jng5a0o0J+lKRimelZCikrx0FI9AzS0/zhcH4MMZZFAPkq6Mr1YbSKYPq2UQgU2xmOQ
-	 vie8muQoTP19iVbKzU9oZ4FCUFiMb3c9TQr6MO/FhwHD6wqXSXswlO/gwFmStDGo47crf
-	 eUEdmWYoY1T2InOgYTEa9qAnhHyfwmP/0rK0LYJXkOPxXIFukCvC/vmvN/iovFNikzoy6
-	 QzX6rCIL2xC1DbKsN5exfGB3JuBIwAhiY2aQAR78pNtO/M04PPAtEfa2Jn9xxeZ9u9A==
+	t=1795996111;
+	b=dmKz/WVJa0uDu5+9zz9HCqx6SyaJNnbOaSA424eSbdhV+zy+QTGNvG1IVYHFIGJtuj5r
+	 IGEJbWmQeG2XGCoIkW3rjG9DG3E3Jv2bulrxeopVd3kKUCdSZO7raF2C2vwJVck/u/WgQ
+	 E1g+XE4Dn+h5C5FA/4qj1+xssMic2mWu4TXFTxTNS9a+aQ62ucWKYaZb3I1CLb7tRCCk5
+	 Z4SZ1FCCjLJOeIr8Zew3Qd0HkRvcXhgO+tqfLi5/WBQjc+9Qq1gPnOIIy1FhndpX7VA4U
+	 ywzXHs0cacY49xb1AWb+5I1aFgxEEpiTqqaHICwarhk5Hj/m2oFNc8cx5Dm8yspn9jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996076;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1bViZ/Hn4AsBFFbQAXzQdUegsu1XB3fxMgzilIQd7Q8=;
-	b=RFWnBEResmnlraHE/WMLBy4kUrScQ56/DaEWINVWyotEbPeLVQRLz1QUyUE6dsci3RRh
-	 9Ifug+eMq3hJ4EsSX4g/xD5IXPCGu8UpvOcdV7iOnGlWr9CsKgH1/Uduj+yftpP8sh8ZQ
-	 NE8nOMEvhMw8k5wbA4e/3l1bPdOYld1Eu0+nTcSsBf0la2elnRtNFTBrZLoz43dp8MdAN
-	 wHxudsWwDDgDl4nBIjoq1ClBtzcYSPk4R+DyqVNNn+uYdUhYEq/rwRjiZurthNkS3gwiy
-	 r0hi8oef5odqmEHeQAdkCdCBiVd+hnkJ9vYuI/r3Kq55EEilioPrl/a+NMmdV6h9DuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996111;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FVoZxNA6VpobTPycmpzsQjeNMPacQa0eutgkhGThbRU=;
+	b=FVHD64dyugRDocZWXzd4XqBXIcwanx7uLjN3K0Hb9sB1ovIT4k8vBdsOiAEcmfNdnAFy
+	 YyUa63CcoqOjrV7bw9RL+GS/VzFol0oj2SAMcCQ/0tILS4G0jUlpkGoEhwd+dcAgBvvTT
+	 CMkH3OFRr2y/xZItw4FzhN9scbbCx5gZI+/gsm9PWuDfT/EwZKkGSqBnUoUPKCXMK4zLU
+	 x6vCJ0yV+8G1VzLz4Zj45DzCwJZtrU4ss3JJaCvkqfartveTvPueoxzy0AODGfnBxy9U2
+	 +SIO/GFFuNXG+Le+1tumugEi4rQ0HErIg/JimDCMP+kNYevkGOy0KtdiDr427MHlnKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QuIfPs2R;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fTwsqbvN;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGRtItCY;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688EE606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 688EE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CF7606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:48:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81CF7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QuIfPs2R;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fTwsqbvN
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATKLdRQ708298
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:47:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1bViZ/Hn4AsBFFbQAXzQdUegsu1XB3fxMgzilIQd7Q8=; b=QuIfPs2RiarRZkUv
-	wa3POAuRWOamv04TWlmShMR8hpYQQOJijFWL6c0g6SzVlUepBQirsCdfirSkjphI
-	TiD4+tzwbZUQBONNfAvYC+970x5cjMyAB4yllBrcBLio5L5O9RQSc1DiugeYbJiO
-	04AonyZ5/HFaki/t7KNler27nKBglPazupBUzHBC6dvM/YWdmgnuBqhgHhekRHxx
-	nOJOEZQExpJTMZe+qLD+o7VTBM2zC3bGVdMsCG71gGj1nwZWsZTRM92CbOoOFXDQ
-	cEEdRTk+Yi2d4B06erYE6KNNETolJziyRngJeLYzJzzxuV+hgdsGkEZk/ppqFss0
-	toW23g==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7q1u3yf5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:47:54 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0f5721453so28182015ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:47:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pGRtItCY
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4139b7abcso8295380a91.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:48:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1795996073; x=1796600873; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1795996111; x=1796600911; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1bViZ/Hn4AsBFFbQAXzQdUegsu1XB3fxMgzilIQd7Q8=;
-        b=fTwsqbvNWzHrX7ryfAAgqExiZ/aIthp1vHeAUzrsLeZLZ7zd55UhdE8mBZEo9FnAB5
-         vhGp1wbjHA0tFGaZDuhOt+UoUDieDZmZwsFnSUoTg5L/eerhUB6C2L39sVFw+wfVaCGH
-         y0I9T5JZL/qKlgeMWHRHmkat8WjuCeomF9dsO1QoGqY/DuxpffpGSO7Yp9zSKV3+U/me
-         eGaWfRxCdKn6WOVL7kFrs5+PpWpZ2cMKATqFd9baZnqFZ44uqSkZZ0zWdTnWmWVFCvJ/
-         A/fhrj7tMYb11bt65PkDUkZ+096x39ANLuzUKWdRUXswUEnSGJL+38VPnhdt/j9D55/0
-         cm6Q==
+        bh=FVoZxNA6VpobTPycmpzsQjeNMPacQa0eutgkhGThbRU=;
+        b=pGRtItCYyftkYvV2SVfa94cM2+z7LVP1gS51WxicPC5DGxOsb6lBAl9Go1A0SRCWgi
+         JEdCKaqWLRYFnRnhDnf/7X5wuOtlXm7DeF2EKV1Kys2oQimy89gdJgjnCqL4IOWoCuqr
+         H7AJYFR+WuoVWWG3sR11diyn0I8Ot8k1jvIWYGOuyL7ZSP89pQOkYZ17nB0rCUFot+PB
+         ES/94c30LHr8nA2PHCxFJr6y7k0UaqpqqNTLg+k1mvnJ9AaxUJ2iMaPbV98PXnb8+Xnw
+         TYXWVblIdha6C3ETvzSCarPa4AmP9Jga+0XfUIwabweJzK47fLWrtQ7w6xsqm2AFvkva
+         qRcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795996073; x=1796600873;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1795996111; x=1796600911;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1bViZ/Hn4AsBFFbQAXzQdUegsu1XB3fxMgzilIQd7Q8=;
-        b=SDiLTOsgZXC/+iwtGm/7ZZ8ImoPfRSLcxqohDsZ1uYCfDSLDLNihSxcEwLrdYkxkno
-         y8sBaiQkQY6VcoEliZzVdAejV7JZXUl+uiSd6zzqIRGeuDKuzDlIR9WSjEtIKq96uASJ
-         aBrejXvIiPSeTZFd1EyhYhmL8/I/lrJSvgmtS/yLFEH2szHetDImL+Q2ikkm5ixtSmh4
-         ZWUI7V0WUEbYm0p8KkJ95gSFL+LM3gB0WheHG8QLzPMTnab9hxdxApGT8Rqg0RGZxTW/
-         SXE8c3YXSdsY39/hXQ4Y/mSVYhcex1P/caNVrJIXmj2O8my/38r9vwPh+fQGXZ3Lkzw+
-         paRw==
-X-Forwarded-Encrypted: i=1; AL+hErFtIOtbf5QAxt90h8KcStG6BgsJLY+NRXFVKtpxUiqn6a59FYBihgsBLjJuol8VxrZvlZHQNae8jyWbnaI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Qbb8qmVPDhiLq+ezb+zyibig3/kiAbSqsojyG+eyn/m8IJ1Hv
-	rB2XAhyz2JlvdfLZLL/DKB1jSsCQ11Dz+hTKoFNxvJwUvz5Ir1ey3Eo4F+i0i5d3VT0NI17eAio
-	fN93BVPXJNy7M5MquIX8++Stjm1a5CyaKQk8lLksARRXlv58Zat2por6VAzBwhgN0Iw==
-X-Gm-Gg: AZFdTZenOKpqVBBBf2dsqi6Ur+qkEMYo20qOIpuYmYAskhRQcTD5bOKJd2D21qIqQ/b
-	Z85FiC2nvvaSA1Le6NuD2gbBGg4aSRcrX6JSwBGNme09iq0WzotL1CCTnfbOspOlSImWIZTtx7D
-	AvgIcref1opWEwJdN/5HbAfW4RdEZWPA9LEtwRypr+pbxy8HvMfAGLoLBNMdkYQ20dontyjeoMT
-	bbe31boMd924Xc4CmitB6rGaiJ4BZEiZgQWNJ2pWwDipi8x9T0+pTpumCTLEgpSGlumJti3jDLI
-	lqpoq6lzCy3AfcHXhoHnleCtZ82NOG4YVEd//30nQih8wkug0lJZWknN/7CHGw0CyftMMAnNsAy
-	0u1pTAKU9BGC5/qhfw73BYUA0TlTKUJ/t8RQSz57cE87joPpDfEv9y2byzg0NKCF+fOkpeeFiHR
-	L7Ra1p
-X-Received: by 2002:a17:903:2450:b0:2ef:f312:b848 with SMTP id d9443c01a7336-2f03f16ca8emr334758615ad.48.1795996073182;
-        Sun, 29 Nov 2026 15:47:53 -0800 (PST)
-X-Received: by 2002:a17:903:2450:b0:2ef:f312:b848 with SMTP id d9443c01a7336-2f03f16ca8emr334758515ad.48.1795996072740;
-        Sun, 29 Nov 2026 15:47:52 -0800 (PST)
-Received: from [192.168.1.86] ([65.181.12.31])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f102fc4sm155233675ad.43.2026.11.29.15.47.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 15:47:52 -0800 (PST)
-Message-ID: <a6ed6fbe-8248-4e91-a321-2ef629aa11db@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 10:47:44 +1100
+        bh=FVoZxNA6VpobTPycmpzsQjeNMPacQa0eutgkhGThbRU=;
+        b=TL3N1X/zgw0h/pISE1Ysj8RNkpiRb52IyUX2CqL9r+WiBZHAOovUWsd6zJXd7PwL68
+         w4Muj/G8zQRW4swOpUlGZI7GELd6bGosJb1ziCf8r+EBfZP5t0u1MtjgjXJyS0fE9VGS
+         aCvTEJPn9lSfprAQk5gqsHcZ/Z3uEyuf2Hlq3Rb/iMLti0A5RsYQDWmxW4O41ZwfbjTi
+         Cf9gy9JvcA7rEy9iyuUHMQl+E4J1WkTEVIC5Gtj0/dRjTlHYM5z9/9YybIaZG+zXmNIC
+         DVqi6kvu7izfg0UIu3OtY9THY8qeyFj92gDOPe9llSHg/czZv+thFeR+DxasqihFU/Iu
+         ekrw==
+X-Forwarded-Encrypted: i=1; AL+hErGeaRjGwva3HW2mosTFUljeGlYChc/ci14/bAxhFJAFI1YDXcWF2b9DVMgbNbWME8nBG0ydq+7zTsZAy2c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8g6e+I/FARDVQDjGlxFLHTcDWo3efPwEfwqRf/yHJhvQAC7L0Y
+	zH4QckAYFlHxaIYTViVWcEfuSP8bIp05ObK6PYc+vyp4mb7nvecvN9N9AC+U4iy4444y1GoVymo
+	08jLTXQ==
+X-Received: from pjbem21.prod.google.com ([2002:a17:90b:155:b0:3b1:cd53:86de])
+ (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4a48:b0:3b3:c675:d923
+ with SMTP id 98e67ed59e1d1-3b41c908109mr29021434a91.28.1795996110632; Sun, 29
+ Nov 2026 15:48:30 -0800 (PST)
+Date: Sun, 29 Nov 2026 23:48:30 +0000
+In-Reply-To: <20261124062625.264148-1-jiayuan.chen@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,108 +77,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/5] RISC-V: Move common MPXY helper routines to
- arch/riscv
-To: Anup Patel <anup.patel@oss.qualcomm.com>,
-        Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-        Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Sunil V L <sunilvl@oss.qualcomm.com>,
-        Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>,
-        Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>,
-        linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-        linux-clk@vger.kernel.org
-References: <20261116040049.1795610-1-anup.patel@oss.qualcomm.com>
- <20261116040049.1795610-2-anup.patel@oss.qualcomm.com>
-Content-Language: en-US
-From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-In-Reply-To: <20261116040049.1795610-2-anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA5NCBTYWx0ZWRfX1W8HWQRA1Moc
- WhxEDZmJM6GyFX1rwlwyuPuDYsBw/2JIp/SIez5/IR0xCg3QW3WhrJKysQXDnTs8NY07XXgaHUh
- VEObDn7/wuAbOSIV17p8x7Dt9nbtqbh8L8awPrt8HXELY+wDGASnLvClNGQni2uuSFxNX6xtRED
- 6B3CbGxcVmHmRf3t4KjxOFOtG2VVT0+puIXfmKvGYEzjxaeDi/Qm7gS0uGPDnEp8JBmKn8hDatJ
- Fja5Arhqks/7/CBMeNlu6jR0XcV6vqX62eIo4P8qit5XPMqGZnDvnomhc3ENMb90VRd9US9NGI3
- 01mE7xjSC9xGC4smonjq3Cb8ceOgmxujc/ktcCaftoiVHrHRSLHCER+CR+flAJBHMgUR6mvEtuB
- YnqD/Uzf2WhSMLpmVwPaQgUozzB3nJcbFUjl/DP10ql22aEEhE8j+O7KcdENlnduPUTohMidjMn
- HV+cEsIO3nJc+m5oMiw==
-X-Authority-Analysis: v=2.4 cv=Dv3Da2/+ c=1 sm=1 tr=0 ts=6b0cb9aa cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Vx9KrvaR4AhdpYmLtaB/Kw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=mc6QGLX8JdStxm3ip0gA:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA5NCBTYWx0ZWRfXz8bbMQtMV6eF
- UzIAczhtvJcCtUbxB5EABBhADtUcGTTo+gVJx4UCp1kCOiUPUNws8eL+aLpXXbpjqEKW46brXYC
- EQXiVSQpN/TQCLDdQ/q/+j6ICZv27SQ=
-X-Proofpoint-GUID: QjUmZKJi-1U_2qOdhb4dUItQla3Q4-Qt
-X-Proofpoint-ORIG-GUID: QjUmZKJi-1U_2qOdhb4dUItQla3Q4-Qt
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 malwarescore=0 adultscore=0 bulkscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290094
+Mime-Version: 1.0
+References: <20261124062625.264148-1-jiayuan.chen@linux.dev>
+Message-ID: <awy5xVKOqlxeucEY@google.com>
+Subject: Re: [PATCH net] tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
+From: Kuniyuki Iwashima <kuniyu@google.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+Cc: netdev@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Neal Cardwell <ncardwell@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Florian Westphal <fw@strlen.de>, Daniel Borkmann <daniel@iogearbox.net>, linux-kernel@vger.kernel.org, 
+	bpf@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Hi Anup,
+On Tue, 24 Nov 2026 14:26:24 +0800, Jiayuan Chen wrote:
+> Issue found by sashiko [1].
+> 
+> tcp_v4_syn_recv_sock() creates the child with tcp_create_openreq_child(),
+> which inherits icsk->icsk_ca_ops from the listener without taking a
+> reference. The reference is only taken later in tcp_ca_openreq_child().
+> If inet_csk_route_child_sock() fails in between, we go to put_and_exit
+> and tcp_done() ends up in tcp_cleanup_congestion_control(), which puts
+> the reference unconditionally. The one dropped belongs to the listener.
+> 
+> Seen with a listener using bbr (built as a module) and TCP_DEFER_ACCEPT:
+> make the route to the client prohibited once the handshake is done, then
+> let the client send data.
+> 
+>   WARNING: kernel/module/main.c:969 at module_put.part.0+0x97/0x160, CPU#1: swapper/1/0
+>   Modules linked in: tcp_bbr(OE)
+>   RIP: 0010:module_put.part.0+0x97/0x160
+>   Call Trace:
+>    <IRQ>
+>    module_put+0x13/0x30
+>    tcp_cleanup_congestion_control+0xae/0xe0
+>    tcp_v4_destroy_sock+0x103/0x360
+>    inet_csk_destroy_sock+0xb7/0x1e0
+>    tcp_done+0x146/0x1e0
+>    tcp_v4_syn_recv_sock+0x73a/0x9f0
+>    tcp_check_req+0x351/0x1130
+>    tcp_v4_rcv+0xe82/0x22e0
+>    ip_protocol_deliver_rcu+0x5f/0x340
+>    ip_local_deliver_finish+0x19f/0x3a0
+>    ip_local_deliver+0xc9/0xf0
+>    ip_rcv+0x1b1/0x1c0
+>    __netif_receive_skb_one_core+0xc4/0xe0
+>    __netif_receive_skb+0x23/0xb0
+>    process_backlog+0x27a/0x950
+>    __napi_poll.constprop.0+0x61/0x2c0
+>    net_rx_action+0x372/0x800
+>    handle_softirqs+0x109/0x570
+>    </IRQ>
+> 
+> Options considered:
+>  1. Take the reference in tcp_create_openreq_child(), see the diff below
+>     the "---". It adds a get/put pair on the passive open path.
+>  2. Point the child at tcp_reno (built in, no owner) on this error path,
+>     so the put becomes a no-op. It works but looks odd.
+> 
+> Instead, clear icsk_ca_ops on this error path and make
+> tcp_cleanup_congestion_control() skip a socket without a CA.
+> 
+> [1] https://sashiko.dev/#/message/20260606095014.2531B1F00893%40smtp.kernel.org
+> 
+> Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
+> Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-On 11/16/2026 3:00 PM, Anup Patel wrote:
-> +int sbi_mpxy_send_message_with_resp(u32 channel_id, u32 msg_id,
-> +				    void *tx, unsigned long tx_len,
-> +				    void *rx, unsigned long max_rx_len,
-> +				    unsigned long *rx_len)
-> +{
-> +	struct mpxy_local *mpxy = this_cpu_ptr(&mpxy_local);
-> +	unsigned long rx_bytes;
-> +	struct sbiret sret;
-> +
-> +	if (!mpxy->shmem_active)
-> +		return -ENODEV;
-> +	if (!tx && tx_len)
-> +		return -EINVAL;
-> +
-> +	get_cpu();
-> +
-> +	/* Message protocols allowed to have no data in messages */
-> +	if (tx_len)
-> +		memcpy(mpxy->shmem, tx, tx_len);
-
-Before this patch, both send helpers were private to the mailbox driver.
-Their caller, mpxy_mbox_send_rpmi_data(), checks request_len against
-mchan->max_xfer_len. That limit is the smaller of the MPXY shared-memory
-size and the channel's maximum message length.
-
-Now that callers can use these helpers directly, should not both helpers
-check tx_len against mpxy_shmem_size before the memcpy()?
-
-
-Regards,
-Amir
-
-> +
-> +	sret = sbi_ecall(SBI_EXT_MPXY, SBI_EXT_MPXY_SEND_MSG_WITH_RESP,
-> +			 channel_id, msg_id, tx_len, 0, 0, 0);
-> +	if (rx && !sret.error) {
-> +		rx_bytes = sret.value;
-> +		if (rx_bytes > max_rx_len) {
-> +			put_cpu();
-> +			return -ENOSPC;
-> +		}
-> +
-> +		memcpy(rx, mpxy->shmem, rx_bytes);
-> +		if (rx_len)
-> +			*rx_len = rx_bytes;
-> +	}
-> +
-> +	put_cpu();
-> +	return sbi_err_map_linux_errno(sret.error);
-> +}
-> +EXPORT_SYMBOL_GPL(sbi_mpxy_send_message_with_resp);
-
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
