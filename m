@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.189.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959629;
-	b=ZT8Bacp58e7AK7cL1Hc7mPYnYR/gj53b4r5uuUjm+FhgQmzkk5ArV4at+ePW30YS7VWm
-	 PLjd7Jgq8E5Tc+5HrnelnXsBtrcAcBl5DTw44pGdwc1FRApbhiQY8ZqN6lCFJsH8Hk7eZ
-	 XxOTN5xtGiJGSRGs0FBPU0OTtBKhVn2zz9219NPVeLDgE6/jYHdeIf23EKMQG6RVpLos2
-	 tUL1zhpRNYoMCWonrkEZ3tfuS5CKpKWNEGPgcZQfqXVELghHI/ktO29aluT4YgNhAg9YY
-	 IaJpwVsvQIrh7zVIfi80Gxj+DDJWEBUnaNKkLDpTr3Uw9vhd1PTXh/OeFHn2T5QFK6A==
+	t=1795959722;
+	b=Qskb2LU7ZJcjQ2AmBTenXIu+avh7Bv1++XTp2zlOOaWY57em45/hdaDVTq7fVqPb5qsQ
+	 zZH+Uz9rTGwK18q99QvsUC5lFoOa4Hq1g7ChWoB70oknitv8W3lW/Cb2ATryZk/k4/1vf
+	 Kr/HM7zLJsayIc2G1QzPKbxm4sNYi1yTuq6z0RjU3Ioxp93HAZ7cQecv4XTVeN+j5c5hE
+	 iKfUwNWf6Y4PYMa47m6lQCF22iFQdtOW+5yJnuHWe2wZOGrD78O3qSKUZOmYbBb+S7V8F
+	 59Iu58qiDqjyX90WDwKXxUjVK8W2El6wYpQL/pq3mrTghvjZ4BUOT75LBt94iHkQwHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959629;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=t6y99RRr+l05W9SHkjBtu7zbaCmsUfGITeOJjEy013c=;
-	b=Baf+2G/Yhg9CLPAn3AuneUhUIeXeKcUuyU6IutgAb1gmtgFkzYS04Q+eo2iML6Zo0p10
-	 BLi6Sn3A4lkQ8p1cBXF4o5koXkNB8xFjeGTI87BELFRRNu9ORoA453+Wh6RhXO5rCQBtU
-	 CG3WQWKIJDax3bXA27Iz3fowLZfDoOi5DiLAAhehKXZBcXSJ55iWpa0o+I/MB2qRVB9E9
-	 IxczxD9LwKXvZ86xI0SmFOUMOVfs8SUcFhO47++zxG5V7p699rjb1XnbvNyAR+IYuLL1a
-	 LNEQ1X9EYUPaQJJaCsXC2Gz1iZWlj/V2q+6hjZmtLn2CRaUpvhvoYXc5BTT7EYxppYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959722;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jS7ajiZIen88r5WAM8avhqlyCaDgv6SOMXwH0v1KjJ8=;
+	b=Ib+QWvp7onnv8Km9OJ8xxZA2kKRT6J9R+fjnb+o6AHCD9YzlH0/SufYaOJiveSeMV413
+	 b/YYmH0MolOQIiBcNdZyDoDvTUX+ide5+iumiAsPuSuv8QKtpGtLD3dHl+7EemeKSPBkg
+	 fwfIOQBDYUKzn4lLFYz58rcdxDE8b7hLEl844tnxojTen7GXLLTzjMEn7q/l1sWFWJj56
+	 X6i4stf4Dm4uaYIHQ4Sr8uGn7uF5cv0sdbUTzTY8dJc6LM/4+GarZKjJLR1+2P1Dl2I/X
+	 m7o2Rh8FX2jwKT6XNKpho0aNXqIzkpigTRAWzUNA15vSY7be1lbHzrFpK6F0DfDLV7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=iodev.co.uk;
-	spf=pass smtp.mailfrom=iodev.co.uk;
-	arc=none smtp.remote-ip=46.30.189.100
-Received: from iodev.co.uk (iodev.co.uk [46.30.189.100])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE5C1606A6A1;
-	Sun, 29 Nov 2026 13:40:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE5C1606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=iodev.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iodev.co.uk
-Received: from localhost (unknown [79.116.217.174])
-	by iodev.co.uk (Postfix) with ESMTPSA id 0F5305F0B96;
-	Sun, 29 Nov 2026 14:31:31 +0100 (CET)
-From: Ismael Luceno <ismael@iodev.co.uk>
-To: linux-btrfs@vger.kernel.org,
-	David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Ismael Luceno <ismael@iodev.co.uk>,
-	linux-kernel@vger.kernel.org,
-	Qu Wenruo <wqu@suse.com>,
-	Anand Jain <asj@kernel.org>,
-	Filipe Manana <fdmanana@suse.com>
-Subject: [PATCH 1/6] btrfs: add prealloc helper for sharing one allocation
-Date: Sun, 29 Nov 2026 14:31:14 +0100
-Message-ID: <20261129133125.3293-2-ismael@iodev.co.uk>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261129133125.3293-1-ismael@iodev.co.uk>
-References: <20261129133125.3293-1-ismael@iodev.co.uk>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9UVciKl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557B1606A31C;
+	Sun, 29 Nov 2026 13:42:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9UVciKl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F12C1F000C1;
+	Sun, 29 Nov 2026 13:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795959721;
+	bh=jS7ajiZIen88r5WAM8avhqlyCaDgv6SOMXwH0v1KjJ8=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=Q9UVciKlTlwgHhvigRi+EpvO3n2PMmo6GkbhuN6yLqywyDA2Pn63Iso6GOmKv+5Za
+	 dafuP8roWyJ7UpSmVwtSd5tAq6eLu0A+KR7fmjpPoYfrSUAspT7PE4VrCjHQ5fw5qK
+	 aXkTVwpa7bidHuAivi7yad9hF9kmto+OcEGLIPCttz9MaP1/Wj9cV0R9h8Sw8SPxFo
+	 LI3mEBzzIEmuM8FydP8cHbJ7Kuw963x18kej2QuY3zUDbKpn79a2kCLvXsXBhK/Hml
+	 hPe624aVNbjmVSMWoQ3CzLnj+CEusbn62IdegonkgxPpI0RIuDXWcBSAng1M11IEtC
+	 o9Dl3IbL3S/+g==
+Message-ID: <66f5625e-239c-4378-86ac-3250a686119f@kernel.org>
+Date: Sun, 29 Nov 2026 13:41:56 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,230 +51,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+From: Bryan O'Donoghue <bod@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>, Sibi Sankar
+ <sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
+ prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
+ <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
+ <20261127115849.2780625-2-m.szyprowski@samsung.com>
+ <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+ <20261127142912.GK114472@nvidia.com>
+ <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Data relocation is going to copy only the referenced bytes of an extent
-and lay them out back to back. The copied pieces then have to share one
-disk allocation, while btrfs_prealloc_file_range() only handles a single
-range with its own allocation.
+On 27/11/2026 17:21, Bryan O'Donoghue wrote:
+> 
+> Already has RB from Krzysztof so I'm happy to re-up that.
+> 
+> https://lore.kernel.org/r/20260614145113.84243-1-daniel@quora.org
 
-Add btrfs_prealloc_file_range_shared(), which takes an array of pieces,
-each a file range and its offset inside a single allocation of total_len
-bytes. It reserves that allocation once, inserts one preallocated file
-extent item per piece, updates the extent maps and i_size like the
-existing helper, and frees the reservation again if nothing was inserted.
+This won't work any more @reg is a required property => real physical 
+address is required, describing iova like this /reserved-memory is verboten.
 
-The qgroup reservation for every piece is released up front, because
-only the first inserted item charges the extent with it. Releasing it
-per piece would leak the reservation of every later piece.
-
-Signed-off-by: Ismael Luceno <ismael@iodev.co.uk>
 ---
- fs/btrfs/btrfs_inode.h |  14 ++++
- fs/btrfs/inode.c       | 165 +++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 179 insertions(+)
-
-diff --git a/fs/btrfs/btrfs_inode.h b/fs/btrfs/btrfs_inode.h
-index fbcf8ca05fb74..1c5a007eae8c4 100644
---- a/fs/btrfs/btrfs_inode.h
-+++ b/fs/btrfs/btrfs_inode.h
-@@ -593,6 +593,20 @@ int btrfs_cont_expand(struct btrfs_inode *inode, loff_t oldsize, loff_t size);
- void btrfs_add_delayed_iput(struct btrfs_inode *inode);
- void btrfs_run_delayed_iputs(struct btrfs_fs_info *fs_info);
- int btrfs_wait_on_delayed_iputs(struct btrfs_fs_info *fs_info);
-+/*
-+ * One piece of a shared preallocation: the file range starting at
-+ * @file_start, @len bytes long, is backed by the allocation at @data_offset.
-+ */
-+struct btrfs_prealloc_piece {
-+	u64 file_start;
-+	u64 data_offset;
-+	u64 len;
-+};
-+
-+int btrfs_prealloc_file_range_shared(struct inode *inode,
-+				     const struct btrfs_prealloc_piece *pieces,
-+				     unsigned int nr_pieces, u64 total_len,
-+				     u64 *alloc_hint);
- int btrfs_prealloc_file_range(struct inode *inode, int mode,
- 			      u64 start, u64 num_bytes, u64 min_size,
- 			      loff_t actual_len, u64 *alloc_hint,
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 4b29b82eb1804..7592588fec64c 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -9165,6 +9165,171 @@ static struct btrfs_trans_handle *insert_prealloc_file_extent(
- 	return ERR_PTR(ret);
- }
- 
-+/*
-+ * Preallocate one extent of @total_len bytes and back several file ranges
-+ * with it. Piece k covers [file_start, file_start + len) of the file and is
-+ * stored at data_offset inside the allocation. The allocation is a single
-+ * extent item, and every piece adds a reference to it.
-+ *
-+ * The caller must have reserved the data space. The allocation must be one
-+ * contiguous extent, so this fails if the allocator can't provide one.
-+ */
-+int btrfs_prealloc_file_range_shared(struct inode *inode,
-+				     const struct btrfs_prealloc_piece *pieces,
-+				     unsigned int nr_pieces, u64 total_len,
-+				     u64 *alloc_hint)
-+{
-+	struct btrfs_fs_info *fs_info = inode_to_fs_info(inode);
-+	struct btrfs_root *root = BTRFS_I(inode)->root;
-+	struct btrfs_replace_extent_info extent_info = { 0 };
-+	struct btrfs_trans_handle *trans;
-+	struct btrfs_path *path;
-+	struct btrfs_key ins;
-+	u64 qgroup_pending = 0;
-+	unsigned int i;
-+	int ret;
-+
-+	if (!nr_pieces)
-+		return 0;
-+
-+	ret = btrfs_reserve_extent(root, total_len, total_len, total_len, 0,
-+				   *alloc_hint, &ins, true, false);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Release the qgroup reservation of every piece up front. Only the
-+	 * first insert consumes it, and it charges the whole allocation at once,
-+	 * so the pieces after it must not release anything of their own.
-+	 */
-+	for (i = 0; i < nr_pieces; i++) {
-+		u64 released = 0;
-+
-+		ret = btrfs_qgroup_release_data(BTRFS_I(inode),
-+						pieces[i].file_start,
-+						pieces[i].len, &released);
-+		if (ret)
-+			goto out_fail;
-+		qgroup_pending += released;
-+	}
-+
-+	extent_info.is_new_extent = true;
-+	extent_info.disk_offset = ins.objectid;
-+	extent_info.disk_len = total_len;
-+
-+	for (i = 0; i < nr_pieces; i++) {
-+		const struct btrfs_prealloc_piece *p = &pieces[i];
-+		struct btrfs_file_extent_item stack_fi;
-+
-+		memset(&stack_fi, 0, sizeof(stack_fi));
-+		btrfs_set_stack_file_extent_type(&stack_fi,
-+						 BTRFS_FILE_EXTENT_PREALLOC);
-+		btrfs_set_stack_file_extent_disk_bytenr(&stack_fi, ins.objectid);
-+		btrfs_set_stack_file_extent_disk_num_bytes(&stack_fi, total_len);
-+		btrfs_set_stack_file_extent_offset(&stack_fi, p->data_offset);
-+		btrfs_set_stack_file_extent_num_bytes(&stack_fi, p->len);
-+		btrfs_set_stack_file_extent_ram_bytes(&stack_fi, p->len);
-+		btrfs_set_stack_file_extent_compression(&stack_fi,
-+							BTRFS_COMPRESS_NONE);
-+
-+		extent_info.data_offset = p->data_offset;
-+		extent_info.data_len = p->len;
-+		extent_info.file_offset = p->file_start;
-+		extent_info.extent_buf = (char *)&stack_fi;
-+		extent_info.qgroup_reserved = qgroup_pending;
-+
-+		path = btrfs_alloc_path();
-+		if (!path) {
-+			ret = -ENOMEM;
-+			goto out_fail;
-+		}
-+		ret = btrfs_replace_file_extents(BTRFS_I(inode), path,
-+						 p->file_start,
-+						 p->file_start + p->len - 1,
-+						 &extent_info, true, &trans);
-+		btrfs_free_path(path);
-+		/* The first piece turned the reservation into an extent item. */
-+		if (i == 0)
-+			btrfs_dec_block_group_reservations(fs_info, ins.objectid);
-+		if (ret)
-+			goto out_fail;
-+		/* The first insert charged the qgroup reservation. */
-+		qgroup_pending = 0;
-+
-+		{
-+			struct extent_map *em = btrfs_alloc_extent_map();
-+
-+			if (!em) {
-+				btrfs_end_transaction(trans);
-+				ret = -ENOMEM;
-+				goto out_fail;
-+			}
-+			em->start = p->file_start;
-+			em->len = p->len;
-+			em->disk_bytenr = ins.objectid;
-+			em->offset = p->data_offset;
-+			em->disk_num_bytes = total_len;
-+			em->ram_bytes = p->len;
-+			em->flags |= EXTENT_FLAG_PREALLOC;
-+			em->generation = trans->transid;
-+
-+			ret = btrfs_replace_extent_map_range(BTRFS_I(inode), em,
-+							     true);
-+			btrfs_free_extent_map(em);
-+		}
-+		if (ret) {
-+			btrfs_abort_transaction(trans, ret);
-+			btrfs_end_transaction(trans);
-+			return ret;
-+		}
-+
-+		inode_inc_iversion(inode);
-+		inode_set_ctime_current(inode);
-+		BTRFS_I(inode)->flags |= BTRFS_INODE_PREALLOC;
-+		/* Like btrfs_prealloc_file_range(), grow i_size to cover the piece. */
-+		if (p->file_start + p->len > inode->i_size) {
-+			u64 new_size = p->file_start + p->len;
-+			u64 range_start = round_down(inode->i_size,
-+						     fs_info->sectorsize);
-+			u64 range_end = round_up(new_size, fs_info->sectorsize);
-+
-+			ret = btrfs_inode_set_file_extent_range(BTRFS_I(inode),
-+					range_start, range_end - range_start);
-+			if (ret) {
-+				btrfs_abort_transaction(trans, ret);
-+				btrfs_end_transaction(trans);
-+				return ret;
-+			}
-+			i_size_write(inode, new_size);
-+			btrfs_inode_safe_disk_i_size_write(BTRFS_I(inode), 0);
-+		}
-+		ret = btrfs_update_inode(trans, BTRFS_I(inode));
-+		if (ret) {
-+			btrfs_abort_transaction(trans, ret);
-+			btrfs_end_transaction(trans);
-+			return ret;
-+		}
-+		btrfs_end_transaction(trans);
-+	}
-+
-+	*alloc_hint = ins.objectid + total_len;
-+	return 0;
-+
-+out_fail:
-+	/*
-+	 * Nothing was inserted yet, so the reservation can go back. Once an
-+	 * extent item exists the allocation has references and can't be freed
-+	 * here; the error then propagates and the balance fails.
-+	 */
-+	if (qgroup_pending)
-+		btrfs_qgroup_free_refroot(fs_info, btrfs_root_id(root),
-+					  qgroup_pending, BTRFS_QGROUP_RSV_DATA);
-+	if (extent_info.insertions == 0)
-+		btrfs_free_reserved_extent(fs_info, ins.objectid, total_len,
-+					   false);
-+	return ret;
-+}
-+
- int btrfs_prealloc_file_range(struct inode *inode, int mode,
- 			      u64 start, u64 num_bytes, u64 min_size,
- 			      loff_t actual_len, u64 *alloc_hint,
--- 
-2.56.0
-
+bod
