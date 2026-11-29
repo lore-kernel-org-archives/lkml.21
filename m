@@ -1,90 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795963872;
-	b=HNBpklIt/kd8tR5Ic/ghzFMN9GUZOaM+RCsGyfj1xlwgqb55yXXQ52hHL+0bdiLGgujb
-	 oJdusC2RcIE15mCi/ESh7Qqp7EDPjnQn08C7p1eWhvzc8mQ+BTABnIFe/Edor/+wGHIl5
-	 N4Ae6EqFOBqgantHGlfSdn36vcFFLeDewk2jsquvnezPqroHHy61eNKj9/RxhXPud5wZz
-	 7xEPYoGha2D/tAfj0CfmK8XeKYYmniB7KafEQ2I+BQWOKRJLIgRbgVhs+oVsjqOyQcQ/x
-	 qehKi2ut+939V8iZjV7N0K9QIcKRzvS1DYjP/pUaLdXa9WrMpvUBeT8t1lsC7uVW/9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963872;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-	b=VE+i9caQNsGThgi4h/IKI/IJRJ7LUxVEiF0LOcrvf0k6rhaisCp+Meoxah2ywFT3FD2r
-	 WIBicBx6U1lxs9+AcvspAfitAgEJE7ufVqEluGJZEoecBOR+uywhqf93JUTtgHtlEp1Af
-	 7D0unFTBdQVklVXzkBiOXcNEb/tsiZ9d8xWrqhBXK8iZ0iNOB7BrEa1EfUL+0kUxZRX41
-	 JvAjOVB901Eg8/L7FQiha0jwe12lC+q3FHHOsdjD/k18uaGFdVuY3X3DDUjp3nzS+qOrS
-	 WMx045XzLPhzEn6N7CK1pSUIfCew/gCrK6t7fgAqLlt0/6y1yXfHfmNiH+m3DO7ncYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goldelico.com;
-	spf=pass smtp.mailfrom=goldelico.com;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=D1j7ZYdA;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GKVVJ8AP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.52
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795964147;
+	b=Rprs4GYfkD395qLlNPePliD1NyVlxXZuZH7b5cEBw+PzUxqyTz93aJy5FzP22A53MjBH
+	 BBU7TUKUKVxdAZLXAk9OK389NmvwLoy5XKHnWsVUXk9WV0VPtqIwvn3OStm2Y22JE95dj
+	 AmGeA4Q/1pPTHV/QHQ0vVoWauOTNl6UNsqTaXc3o1LQmW8d/l64yMJqA1vAIbyj+EqOZy
+	 wVIQu+DMVbB2FFUFeE42ynk2rm/enuC9gBqIPIwSENP3u3KsrdBR+L9VgdArin5GTXkic
+	 Uqiw4zU3Dgm4atUk0+H+nW8TjbJsQXWh1RQQP6ZmRzEd8L8YWBkpe9kiPtI7NL/uN5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964147;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Content-Language:From:Subject:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=RgnS3OD56Y3C6iTEwLXy2KwtUe8oHaOvSp3Bw/OTv1E=;
+	b=jYn6fdeup2Zrhnl6z9ypaH5+U/PkIknCd0Lb+Tbz0/F/z6W7kB/JAWGNMvygmtTGTMoU
+	 EwOE6mz0RaLLjjWCbv7NxA5XRxvfy1BLDK7Vk6LcdoOq3Kw75zPivETUlxf/v5eFI42s9
+	 dPmO3jiZPvYQUPkodH2qF3ctq6Hy4Momi/8nBouEQYWS2Q+9KtX4hf2ieP0FaRNyVbPF3
+	 ZYBcP6H66WMzJfhuW2tBMB0gPPJQdcWrv28tZuIUJK3O3nmhd5JEFzjsfg0PpRDfAnj6k
+	 hnUTy0bvuveTsgY66xdFqhaw3jiyIeOe615ifpnn7uJ5VWZVzSU4psMl35YWt4mDHwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=VRANWkKo;
+	arc=none smtp.remote-ip=212.227.17.12
+Received: from mout.web.de (mout.web.de [212.227.17.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E971606A31C;
-	Sun, 29 Nov 2026 14:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E971606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=goldelico.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goldelico.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D23606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D23606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goldelico.com header.i=@goldelico.com header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=D1j7ZYdA;
-	dkim=pass header.d=goldelico.com header.i=@goldelico.com header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GKVVJ8AP
-ARC-Seal: i=1; a=rsa-sha256; t=1795963861; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=i1hOd2uD6MC+bwi0J/agsJwOZ+v5uAQBUkpscjdXNDX8M7dn4/H8Nc5wxDdly0CvkI
-    JMtjUYT50zWt2LdrJKX4XkYAuRvfehutOsLQ4Rf0yD/rxDLifPqfFu16c76BQmnNcF12
-    mK3fsr+uBzz9i/8LDgRjWXva4Z2+lk5mdKBcMRSGq3bXoplLwCE896CIeSA0vX2RWhAX
-    izpEGNnvcSXFMMTgaEZ3GbZWuriomB6kZEZqbVE/0RKLydwb5Yicfe9o98OVwSpsHpiM
-    wLkpW8IK774O4FMq1vyWjYy6wG468R7V/yqGwhdiYmHHkeD20YryGr5at498tvsM6u9O
-    racg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795963861;
-    s=strato-dkim-0002; d=strato.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-    b=DWcZgqluDvytVV8WHTneUbKI8C7xIrGUOWyUX6NIx7TXC/AjIYWxwL8GMV9+0ON7LH
-    Sik4zd0ox8fy/MjfDf0opdyOx+rS/7Wgy3fsFJSE9omxAXXoJx0hNLWk6GY9fS79da9K
-    UsUjcp2oI/pKzKvcomQiEThbCyXpaF5i6Kfvgn55eVlWbhYJR7gb74hFFHIumVpBMeMc
-    CI1CJtOeAfz5xjix1G2/cVONms+MPUrGdEtz+Szc6D69U3aW6SLFm1xU3aXedKaN8ip7
-    EcER1GnpStjKXeoyTqq/+sXohvuxm0Wm+vXr/mhynvidGRl92eGDpugmQC+NhyJRlNUD
-    s22A==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795963861;
-    s=strato-dkim-0002; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-    b=D1j7ZYdAQDtIeiqwfsCt39scW8TpZFs2Tn6g3uBkqVb0I/JNJqc9dpVYrlbAGTq/Dw
-    tlq0ZaJbhl2sFyqsDLSiKfHkTxNpw+EQ2PRCgXQHtXd4HnRJfqzrC10Z6LlU3n2rRVmw
-    JravGBwAteUZeCZ3aJ5T6MhQeknaqdtYUCwwI+M553PTNY4VxPAggwhV+L2i3qc/cSHL
-    VBRi2VjkpyL0y59bgsEMuktvzr5x4jqBetrsSh/4UHQoeuFIK8CebLIbOZ5j5M6hi+MZ
-    fk4ToHzDncd4jUH1ltnMTmH8JsR2EAn70sjJYc1GAli5gRPsLjNKU5KmcT/gN8ZfMyDY
-    QVrw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795963861;
-    s=strato-dkim-0003; d=goldelico.com;
-    h=To:References:Message-Id:Cc:Date:In-Reply-To:From:Subject:Cc:Date:
-    From:Subject:Sender;
-    bh=0xKTF1d4I2wuYKq+7Jak2CJD/M880B/nwD2V+eyrwDQ=;
-    b=GKVVJ8APjn6hgPOeM5cAjestnj/5XGPlFhIKd5JMfQq+NPSSyDeDz7KOsnL4KuDVoE
-    tYHB5q0VjWVqajODs6Cg==
-X-RZG-AUTH: ":JGIXVUS7cutRB/49FwqZ7WcJeFKiMhflhwDubTJ9qVpwcQVkPW4I1HrV2JoLz8iN6vgqZfTPG5usmXr0SXvybw932dqN"
-Received: from smtpclient.apple
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Qb56a22ATEp0OkC
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve X9_62_prime256v1 with 256 ECDH bits, eq. 3072 bits RSA))
-	(Client did not present a certificate);
-    Sun, 29 Nov 2026 15:51:00 +0100 (CET)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=VRANWkKo
+DKIM2-Signature:  i=1; m=1; t=1795964138;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:qmXZST3EgujhPlqFK0gSifql36Tq
+   cGKXVpWHHr0GD4/eMvFi95V0fl4C2ID+zMxpHqdS3O3nSTDuLLzKUTO1kMc/KYiPG5yLW4D0cmJ
+   EUOJgpkTh3z+Vjk2kyxCCK0kTeoZkGR42dcIw7Ite8kCU5TBzChN7oMMBYitL0GOAIRdIFeC+WA
+   XS12zoSuBugJOyTZKZTyxmmOkiwxLZpR8/l4sJAYqzxFV/aer0LiAC1hKhfbbruVEtdKaOJt+yJ
+   A6KZ6Z7SeRT2Gy7duIemKeJwz/6Jlw0xjyIrX6YtC+9wGiAQqfrOV5OxZZQMlF35pAU/nsnX2zu
+   5xuLXJnlXa0lDA==;
+Message-Instance:  m=1;
+ h=sha256:
+   0p7dbszfOX6KE70q5nTbFttjuJqDD1C5v6fOcBPKYvw=:
+   RgnS3OD56Y3C6iTEwLXy2KwtUe8oHaOvSp3Bw/OTv1E=,
+  sha512:
+   qbjzPoGZAl8mIMnYwXZNPbGm7+6J3gj3k8XyTNrRdSgm7c1J2xMaB08zSYP+YZpX7sT6p/yhU2hfDNWQRFoFog==:
+   SqM4mrj4xpxvEapXKTbyTWuej2tc2pF3kw/pfJO/RP1lbQir3vLDxgYV03GUhfFelwuEP0ffHAtLslp3toaGbA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1795964123; x=1796568923; i=markus.elfring@web.de;
+	bh=RgnS3OD56Y3C6iTEwLXy2KwtUe8oHaOvSp3Bw/OTv1E=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:From:Subject:
+	 Cc:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=VRANWkKovK0oezpuuDvqilIGqaaBdSW36dvuAp2qMf3t2oEMsSJ5dKJmVTBmJ7/X
+	 QMb7K7HfoWa2lwcvyYrvOsPkCfaqzdrlfkXPqquMzk2Jl9EwW8t6bTnWnC1N+Qkun
+	 UpkjPqteofiGNC/bQG1EqurHqOajCdtUxm0B+Zt69Hi/56o0BEHrr9jY5QAKcCpdL
+	 VnAjS9N6/zyibHvaalJmVCHrCasIW5RGftguUhHIXYWyGE5zSv99+45H5e5zAInXe
+	 f+zH7DCe+mQI+t6lHYrCrm0Ip4OoMsA6PiKc8Z6CvL6rYVBXJ8uRneYEpLvnVdZwi
+	 1S6rVIVakMm/BeV3Pg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MsaRt-1yNIrA0rzn-00yJMK; Sun, 29
+ Nov 2026 15:55:23 +0100
+Message-ID: <4b8267a1-a434-48cf-a517-ad3ebbf18a6c@web.de>
+Date: Sun, 29 Nov 2026 15:55:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,71 +78,142 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3826.700.81.1.11\))
-Subject: Re: [PATCH] dmaengine: jz4780: handle clock enable failures
-From: "H. Nikolaus Schaller" <hns@goldelico.com>
-In-Reply-To: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
-Date: Sun, 29 Nov 2026 15:50:30 +0100
-Cc: Paul Cercueil <paul@crapouillou.net>,
- Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>,
- linux-mips@vger.kernel.org,
- dmaengine@vger.kernel.org,
- linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+To: cocci@inria.fr, tools@kernel.org
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+Subject: [RFC] Adjusting position information for SmPL?
+Cc: LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-Message-Id: <F3AF96DB-1CA8-4998-8308-98F681DA237E@goldelico.com>
-References: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
-To: Jiawen Liu <1298662399@qq.com>
-X-Mailer: Apple Mail (2.3826.700.81.1.11)
+X-Provags-ID: V03:K1:o0SAPnR+snutHS2apcyG4UKWkopali4kYOn2BizSTG7MJIoLYfP
+ DcJPIhlWsTvY7+WAADuAisspmRqZHtEbMdg5aP2XYkDhrTVx3ddgZmJrTQ31XiEcarethZ9
+ o8w+3OUQuK5RRNbtiHyGRncEmfDICAiYnK9irg8Pw2znDCwHkiMDbSAqjv4OMz5fV2b/zX4
+ D3++7fovjFB/seo4c7lvQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:EcKMJ3Jk6R0=;0rSx/qmKLVcrsC3Eg527knEvUIn
+ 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
+ 8+JOps/aehiBHPL
 
-Hi,
+Hello,
 
-> Am 29.11.2026 um 13:53 schrieb Jiawen Liu <1298662399@qq.com>:
->=20
-> jz4780_dma_probe() ignores the result of clk_prepare_enable() and
-> continues to configure controller registers, request resources, and
-> register the DMA controller. A parent-clock failure can therefore =
-publish
-> a controller without a successful clock activation. Later probe =
-cleanup
-> can also attempt to disable a clock that was never enabled.
->=20
-> Propagate the activation error before touching the controller.
->=20
-> Fixes: d894fc6046fe ("dmaengine: jz4780: add driver for the Ingenic =
-JZ4780 DMA controller")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
-> ---
-> drivers/dma/dma-jz4780.c | 4 +++-
-> 1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
-> index e610aba094188..c1438bf3336b0 100644
-> --- a/drivers/dma/dma-jz4780.c
-> +++ b/drivers/dma/dma-jz4780.c
-> @@ -902,7 +902,9 @@ static int jz4780_dma_probe(struct platform_device =
-*pdev)
-> return ret;
-> }
->=20
-> - clk_prepare_enable(jzdma->clk);
-> + ret =3D clk_prepare_enable(jzdma->clk);
-> + if (ret)
-> + return dev_err_probe(dev, ret, "failed to enable clock\n");
->=20
-> /* Property is optional, if it doesn't exist the value will remain 0. =
-*/
-> of_property_read_u32_index(dev->of_node, "ingenic,reserved-channels",
-> --=20
-> 2.34.1
->=20
->=20
+The data structure =E2=80=9Cposition=E2=80=9D of the Coccinelle software c=
+ontains always
+the member =E2=80=9Cfile=E2=80=9D so far.
+https://gitlab.inria.fr/coccinelle/coccinelle/-/blob/48e5b573a3cf6496c85bd=
+b5c0c26820ff2f9cd06/docs/Coccilib.3cocci#L36-102
+https://gitlab.inria.fr/coccinelle/coccinelle/-/blob/48e5b573a3cf6496c85bd=
+b5c0c26820ff2f9cd06/python/python_documentation.md#user-content-coccimake_=
+positionfl-fn-startl-startc-endl-endc
 
-there seems to be a patch for a related problem from 2025:
+I got the impression that such position metavariables tend to refer to pla=
+ces
+in the same source file for several use cases.
+Thus I imagine that it can be helpful to avoid the copying of repeated fil=
+e data.
+How do you think about to refine the corresponding data model accordingly?
 
-https://linuxtesting.org/pipermail/lvc-project/2025-January/003978.html
-
-It was acked by Paul but I could not find it upstream.
-
-BR,
-Nikolaus=
+Regards,
+Markus
