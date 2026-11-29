@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795953592;
-	b=BeuBXfLRFnZ/QKaGDFt4rtH2NZ0tGAZAcmolay/Ktb3n6Leo7WRjRaEHAq20cSLQLAZN
-	 OEm6a5NOK/iKw6zPIoK0Nobp4bqFItpb413h1NHUjNGIlqQMp9i1cJb/fuTU7qYPRyHCS
-	 jjTCJ3B+ukeM81ikbSH4p0P2678XSnfLivbiiEm0DlZJTlvmO1JP+VuEHWRGIqeCReKat
-	 gtrZjr2PAnmThFszbFFhwEOtWsPw+nLI7Ig7bmisSWaKe4fjf+sTO4Q9uHm+yleNtHuya
-	 1ZvOYqP96hMGw1EUJKf2bCNfAYyz+RDtP4Orf3tnf3MNwPf0FE2mC/JRbhxnR6dyDHA==
+	t=1795953683;
+	b=3qyDLoLEIZce1HUKshhmu0hvXPtfDLr0cG5EAiQaaaWCQVDELFVPvEwcbmCr21Fi1WkC
+	 eR7RbSlwxY6/fn/pe1VFwXQk2SjkHT9T71hE31x9cczbjfwXMEp4Do2UuKxhiuanV4Tx+
+	 uO2jmKPXxYFtY9MO8K1QMH7hnT8XkoMZ2Bqph4FSHQw2Cz3kRwUJBMomAvPxHvg9+tHgv
+	 mn9hjQiwDN3SQ2UyNCv84MiYzQtKaEGSBs4E+y3cU+OO2EZF2OpPSzvXbyddsb63yUVTl
+	 9ng1BcZ7YsF4aAGC1pp/tNM3mmPzr+JyuS6ByWt5XNgfyzF9MZ+vcldawFLv0pKkjxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-	b=fd7LqDJbJGRyPru124XFKkc6YXa+W581/VYvOKQANIZEM8WaBYXRrNRPdMFsEly91imc
-	 Tab4yCEAyajRqCVWYym3CZw09VLfxg1HKycN7HKyYJe6npHtgDjCG+x+rZy23JMop+BIO
-	 qrF6Tly8zz3aAXrlwVdJScxvflRFHQ4o4wtwFZ5u8XOe+fpXiDp5t1m+UkbAtpiAiEWA3
-	 vV4gUh/pj4q49EXCz54iHc1xGcPOXZQFlHenL2Qm8enWAewTERr6ULmylfDeZ7AUAxzrJ
-	 9TaEKBMF6Aw/cCx5ZEYBvSYHpBQKz8B2RaY6re82jnA6tSL58lun8BXWOW8e6cdtS1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953683;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HmMbfuR8qZWXedkWYy1Xowkem0CWmaZ0iAND1W1coJ4=;
+	b=iqjvt0sy8BkrHG2GP7uiqwoQ6c3qdQsI16FUj1V6oJQ7Oz0BT2+yLsFQT6dtq/JmjXDk
+	 N6cEXJ/ULToMrL2ORKCMbd0YyTovNtR0TWymj7xUbUwPu6lZ6OZEX99xlAoUU+d3hjfbg
+	 b1PpRhUncTeiDdhv0xqNC5ONt2JjaE+OpCIhw1v1WcEOM3FkHMwvEF1+aZE8N9nzNoebq
+	 2UEDxturgnUaAcBK8zsQF1lLCLhvtJGYj6DNspkr4cq7GVe0kTiFGLaF6OnVENf7UMTE1
+	 5cmPxKGgmZKkfOhQn5pJpafm4GGlSSi5CmQACx77BHdWJK3fAUzj+4BPGAC9/GVJSww==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i61B73Em;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv5rtR8y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94D7606A331;
+	Sun, 29 Nov 2026 12:01:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv5rtR8y
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795953682;
+	b=eAeapwHHxNdJSdlaes+G539wS6Far4VB7YoqIJwZcIk2Ym8NZqxjShnU2yNgxitc3Izt
+	 bh2pS4sFPFNN8Fvq8fwGP4wPYD+Y9sTbxTqNn0292T2X1LQELGvVIzv6kiNf3AoNNTSum
+	 zdJGF50DdDIRXriXI7PUPJTq5WakT6BeMpXeUl44mO2tXKzQeb+ZSDms+4r9aPKCfKB13
+	 Kv1itKu1+tIH+x9EVdtrhcPQRC9bdl2JhcR9XSPoss3fTYdYX63Vk9lEGLxo59CmEyVV2
+	 xVwPUWNf7nTtgKtj5TnqV81BrO0HhPqfMpT/U5oRZQBfdzDMUVwKJ3aYnK9pCrxv22g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795953682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=HmMbfuR8qZWXedkWYy1Xowkem0CWmaZ0iAND1W1coJ4=;
+	b=pd5aNn/JnMYGZwavQj+OK/wggI+j1e23WdI+sQf+NHfYn9aP67UHBuHWZQwwLUrxh1P5
+	 B/aelO3vhd/BAdJVkDjMhJ8hD31g3r5WTKOFCeg7tOmTZKYaxnVRRbbxjG2015p8C+h6B
+	 urj4/h+VDSAER0sxDyk8ln7IUA4u27SGOgXkZTeyqT3+kiz0xKg6Nrq/3nx9L3lr4YV/A
+	 7O8Smca/fB9heWEABcrJK/qqIzJT2dt0q6n2qlox5pf1vQBOOyVpzgYe3q1LTvSE7NSyG
+	 B17ZAn9bp6aJCabzwuwEgM1xaRnxRr5SOGxw/QZvvwCUWUx4B9B1u0MJuXdcbq0BK9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62755606A33B
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62755606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i61B73Em
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso6481010e87.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:59:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795953590; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p52xxFHU3kSq8aU7/Qo9/eGoF8XjC589W3VcFaofmbj5Ly1sJM12ph0z4iJsXkR5Ek
-         7vmUi9gXrLGUFSrtwRB63LRMCdfLrq685m3nIxCkCRIYT7tQ4i040Br4eeyIF7gxZ1Cn
-         tFpy+WkmnWfFfozB569B9MuB3DT7BU65ff8v6+GpmH/YhvEAF3WEPcUqHWKJbBy/U38m
-         d3bz4WTnk0NyNB5CGbDfaenTClixFGb2wH8Ruu9dmxCS1FMIPnx3yNw86F1XDmL5Uoc3
-         gvyHmT5fW6mbGF48hvb7yde8+MkLhNWzgRR3j9X5g1X4dH06j96ID6XDYpCGk9Le5AXl
-         mqdw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-        fh=wwzfpLb07DMLzDoXxAP873nS7s+ehfEiHRj2G2XYM28=;
-        b=I/IYGUMRRQ6C3WXNfOpGEOSQChCPNjltVVLxoIfsXq2G8GhrL6doWM2XNfGcMsJDyF
-         G0WYiiLhqNk+Lt14EquRdCXRgLlTjti5DavQqcbBUEJ8tRDJ86Awcr4IKyxeTMklv2EA
-         egUBhSFpLBQUBASuK72bttMSuVDfya1e8m5x6/z2nEzG6+uRWraGeOaKBewpxPPXkfsp
-         KEhOVJdtqTDX+6EnU18SSfUvNI5lShryuLq/AWOttz/V2Wfd89Nhqof/dD3tNTbBepZT
-         i41GDx9+mzNp6PNN5tUUAPcpHjqsXZ/TW8ZfofFQjTZrFaqm6f5nXbXIO+417rB3xfrp
-         1tdQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795953590; x=1796558390; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-        b=i61B73EmDWizOJCAOhjV7lqx9LUQP/wADV6ozCaad2Sw0TJ+yJCRWnY9W/ywmn2m50
-         py04A1M186B3/nf1XZS0pFHaN1Sso5tT27RNaL1wMyLCd4J+rfykH+nd10x+BxfNbjGt
-         JpFE7Yi66nLF5jrM5NdtAoxSpGYEYXmP5zGqgbXGNGQAijUcIaWEzhfZmQLVmMAtoLz6
-         ByM67awiuWc84hFQo/xXW0+1iayK09dSilG1rX1IsfAm58bO9i1LQm/s7d8DCJjZ2bKS
-         xUycaMvOSfOeT7TdvaJILX/U7ASsTv+hFRV1qLH5o0jeNwy+XGaNAhMfbehzK+0rT1dG
-         pNfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795953590; x=1796558390;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
-        b=LZwQRUeLMya3MwfiNgksRLF4rLOROpApeEPFWWnUbvVwE5vLPOPjVc27i0zBWg/jIY
-         nIZfqQOc0uTkS+bF+P/EbXXhJOfqgsVQeFNKSDitePAcB3SvdQhrTjDQQVXH2/ifHDAb
-         JfWzlIkiSSPCOZZqefPXAbBczyLKlFsP5497v6Julz4+5OFCWuPjHyADKGFZn2p20JiW
-         zKPwJ5NFasej2hVl2tRGCjZ2nTVafK0i0pAy4srhGzP6oFC/XVdXnGNSBkxCQdovSOI4
-         /C+htzFtfh66ql6f2nfS4hVzsEhf2vPB1Gqw3pSm3ifB/nFIVozebTb6fAp7sb6/BLqN
-         sLDw==
-X-Forwarded-Encrypted: i=1; AL+hErHulO1aTfr9JBW+I784x91rOLHQBKuk/xeDCrdJqs7xjLxExkTJPpFE/K2pqFBgFcezdkJj2zDDMqzc9qo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z82DbRGQGKi1ZJyrS2XAOjCuMMKUAXVmxuI+XU8SxgxsIDYUr6a
-	Pajwt394YFWy77voaD1wYLWl3Nr8z2asnA/zfWjzy6SzlKxe16MCJBVCl/m3mb+foV6fyMB7aSC
-	LtQAVll83sUimDfQ0gJvRhxmheVeswvE=
-X-Gm-Gg: AZFdTZd/jzxKDm68NMHBTwW68vaJSInEFCcmUXX58OlFajsJvAXKH7TDHkzeiBMWXld
-	B7qbFKoZcDsdMWY65ndZN3HgpM4rw0tllfzaO0wLKPmlR0rtzMt+yx8QovZOvb0IJHqFseJ1fmb
-	1hkFhlgScwuzUEuKIRyDe4VpslaXI+pE/zj+yHBNVMvocgpcjyNknNN0BILKebWFwSlNRGavtPh
-	mAgfrZjwyuhFza1fhgYt4ZARzpF/XBGxAEV/ZvtA2fiY+d+c1cMKCjPZQkPLBOCl5JrBq+6Y213
-	WP48nBkSaDy8td4lnQCc5B6tYP5zoo5tJfqlDOTclsUijStl72YJqzwduhtiUeWVBfHk2OmfXoZ
-	cZQi4qQpKS4z6qDGYGze/fQ8jhLUEM7oO7Sk=
-X-Received: by 2002:a05:6512:400c:b0:5c3:3a8b:9e8 with SMTP id
- 2adb3069b0e04-5c33a8b0b9dmr2673718e87.63.1795953590261; Sun, 29 Nov 2026
- 03:59:50 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id B5F541F00897;
+	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795953682;
+	bh=HmMbfuR8qZWXedkWYy1Xowkem0CWmaZ0iAND1W1coJ4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Dv5rtR8y+7JWzjMbR8WtBhcYea5zjGEy8SYPT+jXzBBybXNhjMzAph9648cfq4FOQ
+	 J0J4CvNwnPTaFwzIzGe0DrqXVvW6jAsctSMWnUt80D64LgWIUldZm/s2DEHL8C3b79
+	 sqwyicVLTOq7SRfoAxN2ndOiXFW2zKd1cXZj9TzLgpjfHywAm3obB0vrz0Uz5ajfPF
+	 CiaHhKm0fVAde3nocbbTVV8FDnHGfVPrsfsCohsjmoq6jN/2pkBxlKo9MJkbtSE0JV
+	 YT+/XBfQsJoSS2hV4RNWhDwJpJ3na3EKO6eYA28XYtBHgoPX79PnSfbiPrJ6d2Jnia
+	 krVJfrjeNXByQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F70C4E450;
+	Sun, 29 Nov 2026 12:01:19 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 15:00:50 +0300
+Subject: [PATCH v6 1/6] dt-bindings: pinctrl: Add Cortina Systems CS7542
+ pin mux
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,43 +83,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-regmap-kunit-val-bits-v2-0-81db3b79cd3f@gmail.com>
- <20261125-regmap-kunit-val-bits-v2-2-81db3b79cd3f@gmail.com>
- <awbk6Ah554O_Nxg5@ashevche-desk.local> <awbncgC-qNTtr_ID@ashevche-desk.local>
-In-Reply-To: <awbncgC-qNTtr_ID@ashevche-desk.local>
-From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Date: Sun, 29 Nov 2026 11:59:38 +0000
-X-Gm-Features: Aa3M54pJNmGL7GNHYqoU5uZCBv49Zyhh3_DEdTI7G-WK454LKrd__T2-LMUzvRY
-Message-ID: <CAJsKa+5dvApyOapLg0BU2mBiyoOpNUcK1kSJift4ofiu0j+Mew@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] regmap: mask values to val_bits on write
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Mark Brown <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
-	Neo Chang <YLCHANG2@nuvoton.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-cs7542-syscon-v6-1-553dc4c01460@gmail.com>
+References: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+In-Reply-To: <20261129-cs7542-syscon-v6-0-553dc4c01460@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-gpio@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795953678; l=2245;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=olOwi3ogD3VBFxnp/upjChNi7umBmGpeu3uliBmjPVw=;
+ b=oHDMQmhXd9thOkdAYXqexPSsd6IfUPQDx9mfhIhozrVWG7PJdSSz/a8B8bbqARZ2TSL5tSLcc
+ uO95wctkS67CEyw2EYneQHGM7sfxewuKcxQi4YbKZi42sn+OVripiQU
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, 25 Nov 2026 at 13:49, Andy Shevchenko
-<andriy.shevchenko@intel.com> wrote:
-> > no? In other words, do we have cases IRL when val_bits > 32?
->
-> But this question stays for this check
->
->             config->val_bits < BITS_PER_TYPE(map->format.val_mask)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-No, I could not find any. Values are passed as unsigned int, the core
-formatters and regmap-mmio only support up to 32 bits, and regmap-sdw-mbq
-rejects anything wider. GENMASK(31, 0) is also fine, so the check is not
-needed and only val_bits == 0 has to be handled:
+Describe the GPIO and UART mux functions of the pin controller inside
+the CS7542 global register block. The parent binding provides the
+complete example.
 
-if (config->val_bits)
-    map->format.val_mask = GENMASK(config->val_bits - 1, 0);
-else
-    map->format.val_mask = UINT_MAX;
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+ .../bindings/pinctrl/cortina,cs7542-pinctrl.yaml   | 61 ++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
 
-I will change it in v3.
+diff --git a/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml
+new file mode 100644
+index 000000000..90bf0ce6b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/pinctrl/cortina,cs7542-pinctrl.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/pinctrl/cortina,cs7542-pinctrl.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 pin multiplexer
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++description:
++  The pin multiplexer is a child of the CS7542 global control syscon.
++  Five 32-bit registers select GPIO mode when a pin's bit is set, or the
++  peripheral signal when it is clear. Pin numbers match the five GPIO
++  banks, from gpio0 to gpio159. Initially only GPIO mode and the UART
++  signals on gpio72 through gpio77 are supported. Other peripheral
++  routes and electrical configuration are not described here.
++
++allOf:
++  - $ref: pinctrl.yaml#
++
++properties:
++  compatible:
++    const: cortina,cs7542-pinctrl
++
++patternProperties:
++  '-pins$':
++    type: object
++    $ref: pinmux-node.yaml#
++    additionalProperties: false
++
++    properties:
++      function:
++        enum: [gpio, uart]
++
++      pins:
++        items:
++          pattern: '^gpio([0-9]|[1-9][0-9]|1[0-5][0-9])$'
++        minItems: 1
++        maxItems: 160
++
++    required:
++      - function
++      - pins
++
++    allOf:
++      - if:
++          properties:
++            function:
++              const: uart
++        then:
++          properties:
++            pins:
++              items:
++                enum: [gpio72, gpio73, gpio74, gpio75, gpio76, gpio77]
++
++required:
++  - compatible
++
++additionalProperties: false
 
-Best regards,
-Raffaele
+-- 
+2.53.0
+
+
