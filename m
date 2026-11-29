@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912619;
-	b=4HNPX7ylF6wsjjovmc/DDxYAjQSxt4ZoAZRHtgKtD3jsjq5UB9/6ymvzRbuxeMlWSS+w
-	 M8SmIAQZP9W03lhW0HuuosroNyHlI+EH/t+bfrNUdfgm/WPRhrtFQ7ygDj8gv4lBBwcXa
-	 ZHddcAuBiyKkcprdoVLtUB/SsOW87YJXmR7CjmHnDieP8BqbtTzCyBi1oZt6Oyj2N3AhC
-	 mQXaEE0ZzMuAMw8qg4V3HQn67YnmMC1HWswvd7b78HpXhx0pEPHe0Rdn8P+DB2UXUfJm/
-	 fHzuCdJFg1HqGsUnNcvoeIvryngQuS79JjGhGkuQ4/kbnHDEa7mwcG42IYp5o4Pl/MQ==
+	t=1795912631;
+	b=0poATm9/H41LiZ0MYcyvyPa6XBsaWMxHKIy1Mazy0yvIMUfV1JGAVrmcIETs5evkxlDJ
+	 xQy1zxXRbXNK3Q26l6He/8IsAo2y6NeSDVEIzabnIgb/l1xj1GaIt89AjDtl2Cb0Igsqu
+	 vGuGlZ/3kNypMzeg14SZRHjLkvApH9oyfKG6Vk9uLUu+UA8oAC7qwlasuZ40U5E391fIv
+	 sJWbWZypmqsbwSUOFNvE3MUkfH1dc0SpZHawwSjDAa6uxrCoVFEujm+VUSQSVR3g/tAJw
+	 YfeSd/h/tfuF9dT1WnjJJky6Fxj9l7Z0b+7foivfRD+BGCs4nierrNHhJoSlKFXHpWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912631;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=60PeEo3Ku7wrtrcER6hrV7vyRX6YB0onIo+r0+UobSk=;
-	b=cr1b77d5yl+jOW1VFoaJz0HrhwjaDN2PLwMZOjWSQkxSIBcU823twNhsx9r+jiBaBrfi
-	 P6kuYwoqBY2OmGo6YSRm3B46Cb9yDfgc4WBFhaK8NoAbnlzCZH3g7sL4WW4RHYLRoDr26
-	 UFxFX1kxBR5imDWaoB36s2Jt9RHxgcHU78KwyqA/2qRz6flz/4PjGMD6/eVI3P9gF3aNW
-	 PAMaKcGCxmdBd4uVmuFpTdlM7CZh/NIvdfwd3Rdpz1q24CltXicrECPuJ+ws0NEnseYDB
-	 2Gxx0Gu7pCYblzOtiecs0w9UJLX95+nTZBgd3CHc79VD8YToAoxpo2xuemUDwX9av1g==
+	bh=qyoooVyAnBdbbdRk5fMNG62R8PvyoGw/4auZjNg0YGw=;
+	b=UMtvVKJsSOI107ActBPlc3/I3uIZ94rltgxmu8w++kynJ+U+EmiogcTenc+seMzrryel
+	 sWZjJbiroZCDwokJ3gSZakM8W7zyuiXNNq72WOmCsSHdb6Bl7syDpF2kfX2vlilWNhXlc
+	 TfWaMPh1QUq0NZ6gq4P6CIhIVFKXU+/6Y3fwKBQExeDrJeTPJz0AUw485Hx10PDsJ6w7Y
+	 kpO2XUPKtdLBDx4qBi8tkLD30kQnFpqtD8BTurqXcqxo959NLI0Z0Tly7TDV01xtxjoUH
+	 1dSQLz4qZc8uALeu8IiMK7QSdizbEl03vwbk+dBtQBdbhqsyFby1WBlGKxFc8CYDBQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHjn8nrL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhA+iUmI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA59606A330;
-	Sun, 29 Nov 2026 00:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 676E6606A326;
+	Sun, 29 Nov 2026 00:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WHjn8nrL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D86D21F00923;
-	Sun, 29 Nov 2026 00:36:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RhA+iUmI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0139E1F00896;
+	Sun, 29 Nov 2026 00:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795912619;
-	bh=60PeEo3Ku7wrtrcER6hrV7vyRX6YB0onIo+r0+UobSk=;
+	s=k20260515; t=1795912630;
+	bh=qyoooVyAnBdbbdRk5fMNG62R8PvyoGw/4auZjNg0YGw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WHjn8nrLEusSQP5SnEt/8wjbYmMybbL0dQBZReXujoj2Cir1fRRkSTWpfgDgk3mu1
-	 pG+sAl/ntl+vkaHBLfqnTdkssD77c0479RpbP+yme4HflVw6xxXWI32qkOVHeRjPAL
-	 LcplWP+cUlD6qzgyZNtPOput087IpFspuvbPX+kwe2iffuhaQLcR3Az5FOn1lwXDzX
-	 Wki+jxDl+C3pMtw2eZIeGh+Pe9NyM3ZBvc//YWGJTZuaX+6ub7Rly8w85Els5YnbE7
-	 1v4j1/qZLMk/MvJCEzPyuM7pv/Z1257zUPPAk57ewPcx90HC+RLqAwghmSvA5omsY0
-	 dhmxrmWEghjkg==
-Subject: Re: [PATCH net-next v12 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
+	b=RhA+iUmIul1xFJomtpKy+F6eH5GAAlajgcVQN4bQkmG09XaRObpdf1sNDF66kRuXi
+	 6O2eFZPsS+OYkwehTUZY/Oa6E8X0YI9XGNvVMELdWVzaM3NB3/XA/xWase+0WAKab7
+	 /zPMMxN92zbz18Bc8jbTAkeCVmocvm9UC7AsNqzE93qONbj7M0uBODFo39pryLjuka
+	 qrijV/MTQQgA1SnwYKIYC17O29lXSXGxYbNaUsUzSXDHrT7Zs1y4FucYU3Zpt+WOlw
+	 lkaEuvpPuIarpm1XBGqvLFwjFXQbpncwvf8lM+3N4IZe8cq/s9h/MHyKBhFB/ZhhJy
+	 eltl/R+vNxBLA==
+Subject: Re: [PATCH net v5 5/6] igb: resume the device before changing XDP or
+ XSK settings
 From: netdev-bot+sashiko@kernel.org
-To: Selvamani.Rajagopal@onsemi.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, parthiban.veerasooran@microchip.com,
- richardcochran@gmail.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, edumazet@kernel.org,
- piergiorgio.beruto@gmail.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-doc@vger.kernel.org, jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Sun, 29 Nov 2026 00:36:57 +0000
-Message-ID: <179591261747.3135.11963853475550921158@kernel.org>
-In-Reply-To: <20261124-s2500-mac-phy-support-v12-15-3575855d99f9@onsemi.com>
-References: <20261124-s2500-mac-phy-support-v12-15-3575855d99f9@onsemi.com>
-X-sashiko-severity: Medium
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, kurt@linutronix.de, joe@dama.to,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 29 Nov 2026 00:37:09 +0000
+Message-ID: <179591262958.3135.1982212772873974426@kernel.org>
+In-Reply-To: <20261124235723.1135808-6-antonio@mandelbit.com>
+References: <20261124235723.1135808-6-antonio@mandelbit.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -70,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -81,203 +77,153 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] s2500_update_stats() decides whether its 100 ms cache is stale
-  with `!time_is_after_jiffies(priv->stats_last_update +…
-- [Medium] s2500_set_mac_filter() first writes
-  `S2500_REG_MAC_ADDRFILTH(0) = 0`, which disables the unicast filter…
-- [Low] The commit message says `imply NET_SELFTESTS` was added in
-  drivers/net/ethernet/onsemi/s2500/Kconfig "so that users would be able…
-- [Low] In s2500_update_stats(), priv->stats_last_update is read with a
-  plain load before spin_lock_bh(&priv->stats_lock) is taken, at the…
+- [High] In drivers/net/ethernet/intel/igb/igb_main.c, igb_xdp() calls
+  pm_runtime_get_sync() at line 2950 and throws away the return value.
+- [Medium] igb_xdp() in drivers/net/ethernet/intel/igb/igb_main.c now
+  calls pm_runtime_get_sync() (line 2950) while its callers hold RTNL.
 
 --
 
-net: ethernet: onsemi: s2500: Add driver support for S2500
+igb: resume the device before changing XDP or XSK settings
 
-This commit adds a new SPI driver for the onsemi S2500 10BASE-T1S MAC-PHY,
-built on the OPEN Alliance TC6 framework. It provides a PTP clock, ethtool
-MAC/PHY/RMON statistics with a 100 ms cache, register dumps, three
-multicast filter slots, and self-test support.
+This commit wraps igb_xdp() in pm_runtime_get_sync()/pm_runtime_put(), so
+XDP program and XSK pool changes run against a resumed device. The goal is
+to stop igb_xdp_setup() and igb_xsk_pool_setup() from seeing rings that
+don't exist yet, or NAPIs that aren't enabled yet, while __igb_resume()
+rebuilds them without RTNL.
 
-> diff --git a/drivers/net/ethernet/onsemi/s2500/Kconfig b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> new file mode 100644
-> index 0000000000000..4bd28dc560e64
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> @@ -0,0 +1,20 @@
-
-[ ... ]
-
-> +config S2500_MACPHY
-> +	tristate "S2500 support"
-> +	depends on SPI
-> +	depends on PTP_1588_CLOCK_OPTIONAL
-> +	imply NET_SELFTESTS
-
-[Severity: Low]
-The commit message says:
-
-  Support self-test. Also Add imply NET_SELFTESTS in Kconfig
-  so that users would be able to disable self-test and still
-  compile.
-
-Is that accurate? In net/Kconfig, NET_SELFTESTS has no prompt:
-
-config NET_SELFTESTS
-	def_tristate PHYLIB
-	depends on PHYLIB && INET
-
-S2500_MACPHY selects OA_TC6, and OA_TC6 selects PHYLIB. So whenever INET
-is enabled, NET_SELFTESTS follows PHYLIB whether or not this imply is
-there. A user can't switch it off.
-
-The driver does build with NET_SELFTESTS=n, because include/net/selftests.h
-provides stubs and s2500_get_sset_count() checks IS_ENABLED(). That
-configuration only happens with INET=n, though.
-
-Could the imply line be dropped, or the commit message reworded?
-
-> +	select BITREVERSE
-> +	select NCN26000_PHY
-> +	select OA_TC6
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c b/drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c
-> new file mode 100644
-> index 0000000000000..77d7d172efe0d
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_ethtool.c
-> @@ -0,0 +1,389 @@
-
-[ ... ]
-
-> +void s2500_update_stats(struct s2500_info *priv, u64 *buf)
-> +{
-> +	u32 regs[S2500_NUM_STAT_REGS];
-> +	bool have_regs = false;
-> +	u32 addr;
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 25941a6e25b9f..83c88169840ab 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -2942,16 +2942,28 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+>  static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
+>  {
+>  	struct igb_adapter *adapter = netdev_priv(dev);
+> +	int err;
 > +
-> +	if (!time_is_after_jiffies(priv->stats_last_update +
-> +				   S2500_STATS_CACHE_PERIOD)) {
+> +	/* The rings only exist while the device is resumed, and resuming
+> +	 * rebuilds them without RTNL
+> +	 */
+> +	pm_runtime_get_sync(&adapter->pdev->dev);
+
+[Severity: High]
+What happens here if the runtime resume fails? The return value of
+pm_runtime_get_sync() is thrown away. Nothing checks netif_device_present()
+before igb_xdp_setup() or igb_xsk_pool_setup() runs.
+
+Say __igb_open() fails during the resume, for example with -ENOMEM from
+igb_setup_all_rx_resources() or a failure in igb_request_irq(). By then
+__igb_resume() has already run igb_init_interrupt_scheme(), so the
+q_vectors exist and num_rx_queues > 0. But every error label in
+__igb_open() comes before this:
+
+drivers/net/ethernet/intel/igb/igb_main.c:__igb_open() {
+    ...
+	clear_bit(__IGB_DOWN, &adapter->state);
+
+	for (i = 0; i < adapter->num_q_vectors; i++) {
+		napi = &adapter->q_vector[i]->napi;
+		napi_enable(napi);
+    ...
+}
+
+So the NAPIs still have SCHED/NPSVC set from netif_napi_add(), and the
+descriptor memory has been freed. __igb_resume() also returns without
+calling netif_device_attach().
+
+Closing a zero-copy AF_XDP socket would then go through:
+
+xp_release_deferred()
+  rtnl_lock()
+  xp_clear_dev()
+    igb_xdp()
+      pm_runtime_get_sync()          <- resume fails, ignored
+      igb_xsk_pool_setup(pool == NULL)
+        igb_xsk_pool_disable()
+          igb_txrx_ring_disable()
+            napi_disable()
+
+The check in igb_xsk_pool_disable() still passes:
+
+	if_running = netif_running(adapter->netdev) &&
+		     igb_xdp_is_enabled(adapter) &&
+		     qid < adapter->num_rx_queues;
+
+Wouldn't napi_disable() spin forever with RTNL held, since that NAPI was
+never enabled? Before that, igb_txrx_ring_disable() writes TXDCTL/RXDCTL
+on a MAC that was reset and handed back to firmware. If napi_disable() did
+return, igb_txrx_ring_enable() would refill rings whose descriptor memory
+was freed.
+
+For XDP_SETUP_PROG add/remove with the interface up, igb_close() does
+nothing on the non-present device. igb_open() then runs a full open on the
+device that failed to resume.
+
+The commit message says the device is resumed "as ethtool does". However,
+both __dev_ethtool() and ethnl_ops_begin() check the device after
+resuming:
+
+net/ethtool/netlink.c:ethnl_ops_begin() {
+    ...
+	if (dev->dev.parent)
+		pm_runtime_get_sync(dev->dev.parent);
+
+	if (!netif_device_present(dev) ||
+	    dev->reg_state >= NETREG_UNREGISTERING) {
+		ret = -ENODEV;
+    ...
+}
+
+Should igb_xdp() check the same way? Returning an error on the pool
+teardown path may not be enough on its own. xp_disable_drv_zc() WARNs in
+that case, and the pool's DMA unmap would be skipped. The disable path may
+still need to do its software cleanup when the hardware isn't resumed.
+
+In this tree a failed resume doesn't set power.runtime_error, so each later
+pm_runtime_get_sync() retries the resume callback. The direct trigger is a
+failed resume inside igb_xdp()'s own pm_runtime_get_sync(). The last patch
+in the series ("igb: only allow runtime PM if the device can wake up")
+doesn't change igb_xdp().
 
 [Severity: Medium]
-What happens if nothing calls s2500_update_stats() for more than LONG_MAX
-jiffies?
+Can this deadlock with a runtime suspend that is already in progress?
+Every caller that reaches ndo_bpf here holds RTNL:
 
-stats_last_update is only refreshed after a successful register read.
-While the interface is down, s2500_stop() has cancelled s2500_stats_work,
-and only s2500_open() schedules it again. In that state ethtool stats
-queries are the only callers.
+  dev_xdp_attach()
+  xsk_bind() -> xp_assign_dev()
+  xp_release_deferred() -> xp_clear_dev()
 
-On a 32-bit kernel with HZ=1000, about 24.8 days without a query is
-enough for the signed difference in time_is_after_jiffies() to flip.
-The stale timestamp then looks like it is in the future, and every later
-call skips the hardware read. That includes the 3 s stats work once the
-interface is back up. A skipped read never updates stats_last_update, so
-this lasts for another 2^31 jiffies.
+The igb runtime suspend callback takes RTNL after the PM core has set the
+status to RPM_SUSPENDING:
 
-During that time rx_otherhost_dropped and the eth-mac, eth-phy and RMON
-counters stay frozen. The 32-bit clear-on-read hardware counters can also
-wrap in that window, so counts are lost.
+igb_runtime_suspend()
+  __igb_shutdown()
+    cancel_work_sync(&adapter->rtnl_resume_task);
+    rtnl_lock();
 
-Would a 64-bit timestamp checked with time_after64() avoid this? Resetting
-stats_last_update in s2500_open() is another option.
+While the status is RPM_SUSPENDING, rpm_resume() for a synchronous caller
+on a non-irq_safe device waits uninterruptibly on power.wait_queue. The
+pm_wq worker waits for RTNL, and the igb_xdp() caller holds RTNL while it
+waits for the suspend to finish. Lockdep won't report this.
 
-> +		addr = FIELD_PREP(S2500_REG_MMS_MASK, OA_TC6_MAC_MMS1) |
-> +				  S2500_REG_MAC_STOCTETSTXL;
-> +		have_regs = !oa_tc6_read_registers(priv->tc6, addr, regs,
-> +						   S2500_NUM_STAT_REGS);
-> +	}
-> +
-> +	if (!have_regs && !buf)
-> +		return;
-> +
-> +	spin_lock_bh(&priv->stats_lock);
-> +	if (have_regs) {
-> +		priv->stats_last_update = jiffies;
+The commit message mentions this ("closing an AF_XDP socket or changing
+the XDP program is now one of them"). The same cycle already exists for
+ethtool ops and for igb_open()/igb_close().
 
-[Severity: Low]
-stats_last_update is written here under stats_lock, and struct
-s2500_info says the lock protects it:
+Before this patch, igb made no runtime PM calls on two paths:
+AF_XDP zero-copy bind and teardown, and XDP program changes when the
+interface is down or the program is only swapped. Both paths can now reach
+this hang. The last patch in the series only limits when a suspend gets
+scheduled. It doesn't remove the rtnl_lock() from the suspend callback.
 
-	/* Protects stats_data and stats_last_update. */
-	spinlock_t stats_lock;
+Is there a way to avoid the synchronous resume under RTNL on these paths?
 
-The freshness check above reads it without the lock, though. Can
-s2500_stats_work and an ethtool stats callback (s2500_get_eth_mac_stats(),
-s2500_get_eth_phy_stats() or s2500_rmon_stats()) both see a stale
-timestamp? If so, both would issue the clear-on-read register burst.
-
-The totals still come out right. However, the caller whose read returns
-an almost empty delta may copy stats_data before the other caller has
-added the delta it already took from the hardware. That caller would
-get a snapshot that is briefly too low. KCSAN would also report this
-race.
-
-Could the check move under the lock? Another way would be to serialize
-the read and the accumulate with a mutex.
-
-> +		s2500_accumulate_stats(priv, regs);
-> +	}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_main.c b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> new file mode 100644
-> index 0000000000000..55dbf3ba032d9
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> @@ -0,0 +1,496 @@
-
-[ ... ]
-
-> +static int s2500_set_mac_filter(struct net_device *ndev, const u8 *mac)
-> +{
-> +	struct s2500_info *priv = netdev_priv(ndev);
-> +	int ret;
-> +
-> +	/* Disable slot 0 before programming its address. */
-> +	ret = oa_tc6_write_register_mms(priv->tc6, OA_TC6_MAC_MMS1,
-> +					S2500_REG_MAC_ADDRFILTH(0), 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return s2500_write_filter(priv, 0, mac);
-> +}
-
-[Severity: Medium]
-What state is slot 0 left in if one of the four control writes in
-s2500_write_filter() fails?
-
-At that point the slot has already been disabled here. s2500_write_filter()
-returns early, before the final ADDRFILTH write that sets
-S2500_MAC_ADDRFILT_ENABLE. oa_tc6_perform_ctrl() can return SPI transfer
-errors, or -EPROTO from the echo check.
-
-s2500_set_mac_address() then bails out before committing the new address:
-
-	ret = s2500_set_mac_filter(ndev, addr->sa_data);
-	if (ret)
-		return ret;
-
-	eth_commit_mac_addr_change(ndev, p);
-
-So dev_addr keeps the old address, but the hardware has no enabled unicast
-filter. S2500_MAC_CTRL_ADRF is only cleared for IFF_PROMISC, so it stays
-set. Would the MAC then drop every unicast frame sent to the host?
-
-Nothing appears to restore slot 0 later:
-
-- s2500_init() only runs at probe.
-- s2500_open() only sets TXEN/RXEN.
-- s2500_set_multicast_mode() and s2500_clear_mcast_filters() only touch
-  slots 1..S2500_N_MCAST_FILTERS.
-
-Should the previous filter be restored on failure? Alternatively, the
-writes could be ordered so that a failure can't leave slot 0 disabled.
+> 
+>  	switch (xdp->command) {
+>  	case XDP_SETUP_PROG:
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124-s2500-mac-phy-support-v12-0-3575855d99f9%40onsemi.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124235723.1135808-1-antonio%40mandelbit.com
