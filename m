@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979656;
-	b=0CgL8UhZCsvUz+Fh0h6xnHGnzRaMjAe9EAJgRi/AipJ5/wxvjS5Y833j6ubVnyF3kZ1k
-	 dBRz6Nf4Mg1/eKPOsoc8IiR2t2tRQ4gx55ymrNM9Tll4HJIZ3fiLdH7VJwbnsPDRjkpYQ
-	 e7qzeL7RCevAK/kk5xF4CTXuc7/M8myo5qnbjfWUh1j+Wt1O5hHAfqoxA4QBVPNoFxv0e
-	 IPL+t3IIlAUzw4FZ15aB7hN4PGUk7poomyid8GRm4myKFnL+t7OXFVfcLsA+Jzp2Cmou0
-	 WDVG/M5VL0/FrFRk/1qNfq3Q3ERR6RN4DnV0aXS9JbhTuEN3JO48Vk45kPMX52OC6rg==
+	t=1795979804;
+	b=M4vO0KS6Vky4LHHfgO6JQLkAOrv4gi2PLdBG5RGqX5h8nWfnCdWAd7fLm6l2wV7UI3Gc
+	 5U6iHNAWN9qQEpraD9gIz4+ikkriJZov2ZBW9ZDZaVylFEjcFnE8fPNa9tOboAk/UhokQ
+	 xtNF+t+mFfYOo9AfdazT5VdaMm0h6ko6SPwcarSvA+LnRXxofBVnZxb4voZPWGnJZ2USB
+	 UQ4P0qWDqan2ycVi2uUj4VoT8mIpUDLvcyappgj1g2+ZzuN3za7eRq8MOT+EbXByXRffu
+	 qH4QFtpJGBxwR12VJLX6+0a1gcW46VHxs55NyBLwgD5vUmxepgOylAnmbjrOMYc4vEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979656;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979804;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
-	b=ESy0HqAbvGeI/RTHskvgKg1xfHU5UXlC9+DnUfrl9brWOEdxgC7cFFSj0ni/wueoKMTg
-	 bCQNJQdIEP8rLlRjFDk/M0rHd/VUM2ah40ua59NwYjuoxTIHarFPpRgrYdziTvLwKuXzh
-	 My1aXQTVsKgolqwUhjsM9dKPv3dpxuZqS3fay1szVHJh6BSbYJQr1iLFmzsKcVySCr28p
-	 Ig9dHqjuv+EpS8rn0fZaA1QJcL/wiaW6xepaZRrFfc24yE/zwdYe8vPLA6+aLbycAfbO1
-	 ts1ZYFYVttkxGvjnSi/4+bqoWl3LAWKCQrsA+RiXaUPXLNXjHtz0T9ZVr4Rku8zctpA==
+	bh=Pwt36hLxhMeiR8O47nakJaHVZ7lZ/VWDytDRJ3XsPzQ=;
+	b=HapYcRZDz28l2BfZZeA0ikgZLSMUWpsbSHlnJFdKS5dL9s6ZDPcuCBHa1fK8xH0ojrfv
+	 DPIZnCbsYrZEqVCXdbEZyirmcpnCBtQDZeS0opdnYhLIZgFSzSQPTzIHyXJLa+gww/uTm
+	 tFs9orxkZMwLoXZvzIowAnseW+ok5jJt5Qo41Cx4CCQsZ/SH3qVNeF+NCt7G0rs+T4tpf
+	 HO4B2/9IxngsXX3IuNrYBgDBG0SCUBn0F781LEVU5SUQAUxMs22pRGpYQWshnreGBYy8T
+	 KibROfMnJDcdNbhnC0zaGSNmHIACwDhflaXWkPLQ2suZz0DRBdVh8Bhf/YhnR5d6zpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fnYV5M+a;
+	arc=none smtp.remote-ip=95.215.58.51
+Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B8BB606A31C;
-	Sun, 29 Nov 2026 19:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDA0606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BDA0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZ+JQmoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D021F00896;
-	Sun, 29 Nov 2026 19:14:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979656;
-	bh=7wlKEYYNOIZcGKxu9lEIvy9WuRfgybqfUjZIMj3kPI8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ZZ+JQmoaNmJtQ4nJh9xoXSSv7JoBa2X9jsYO7MGmb9HnzPDvqlN4QjfvrX2srT8M4
-	 rR3Ok0rmsy8yw8yTmskeLVTPXgN82BY8/oOPcSsPx8QsgCikSD8WctGlG3AiG5eSRP
-	 6UbE4POZsGJh2iC0WfRDt2miGUDFU6snD7i5I+GxLly6jQlmuuRU+QjjhdRVHOqeMG
-	 a7klrFC9dCoNe7sPjbCJfFd37bsTQ6E9tfcgfu2PRZsRt5Mda0ogFlSGUMm0Hp3CYu
-	 9euVK+DwFIOo0lsD1VgnPpYlj2b4LRdvhzZY8TBT1pGGCbl+WNJYbP3gPOuZwrcRJh
-	 VtOOH1M9O7vnQ==
-Date: Sun, 29 Nov 2026 19:14:07 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Amit
- Kucheria <amitk@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
- <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
- <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
- <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v2 3/7] iio: adc: qcom-spmi-adc5-gen3: Add support for
- QCOM PMIC5 Gen4 ADC
-Message-ID: <20261129191407.0597e44e@jic23-hlaptop>
-In-Reply-To: <df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
-References: <20261120-pmic5_gen4_adc-v2-0-94d0e1fd6847@oss.qualcomm.com>
-	<20261120-pmic5_gen4_adc-v2-3-94d0e1fd6847@oss.qualcomm.com>
-	<awAdgHggEZtBnyYK@ashevche-desk.local>
-	<df8d0062-4ced-4fbb-a945-c130ca3fee7a@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fnYV5M+a
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7l0Pd9OccAUSbfhRkPAV0S0BH4rCLeodKNXPH9wSoIE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795979801; v=1; x=1796584601;
+ b=fnYV5M+aMG7WlvulnpSL0WckGbngqdyLToynFJYGAk85J2gkdz50hLo4okX8C4zcPogXItXQ
+ 8WfEK201ozmPr38S8CA7kp5Ls4ajEM01iQWkOHyTT/aKNKaRinYXMwjyV9EpNBOrB6L+g1ipRwM
+ LSNeLRaOAbQLi3qI7TofM4+o=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b2e1164fdd96b6c4;
+	Sun, 29 Nov 2026 19:16:41 +0000
+X-Mizu-Trace-ID: b2e1164fdd96b6c4
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev>
+Date: Sun, 29 Nov 2026 11:16:37 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,76 +58,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-
-On Sun, 29 Nov 2026 19:42:14 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
-
-> Hi Andy,
-> 
-> On 11/20/2026 3:44 PM, Andy Shevchenko wrote:
-> > On Fri, Nov 20, 2026 at 02:49:43PM +0530, Jishnu Prakash wrote:  
-> >> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
-> >> for improved performance, mostly at the hardware level.
-> >>
-> >> One significant software change is that ratiometric conversion resolution
-> >> has been increased from 14 bits to 16 bits, so the maximum value of
-> >> these measurements needs to be updated for Gen4. Add a new scaling
-> >> function for thermistor channels which use this type of conversion.
-> >>
-> >> It is possible that the master PMIC has ADC of one generation and it needs
-> >> to communicate with another PMIC with ADC of a different generation. For
-> >> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
-> >> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
-> >> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
-> >> ensure that their conversions are handled correctly.
-> >>
-> >> In the latest PMIC arbiter version (v8), there can be up to 4 buses
-> >> under the PMIC arbiter and 32 PMICs under each bus. In order to
-> >> support communication between ADC on the master PMIC and ADCs on any
-> >> of the other PMICs, a field of width 2 bits is added for bus index
-> >> and the bits for SID are extended from 4 to 5 bits, in the SID
-> >> register. Add support for this.  
-> > 
-> > ...
-> >   
-> >> -	/* Write SID */
-> >> -	buf[0] = FIELD_PREP(ADC5_GEN3_SID_MASK, prop->sid);
-> >> +	/* Write SID and bus_id*/  
-> > 
-> > Missed space.
-> >   
-> >> +	buf[0] = FIELD_PREP(ADC5_GEN4_BUS_INDEX_MASK, prop->bus_index) |
-> >> +		 FIELD_PREP(ADC5_GEN4_SID_MASK, prop->sid);  
-> > 
-> > ...
-> >   
-> >> -static const struct adc5_data adc5_gen3_data_pmic = {
-> >> -	.full_scale_code_volt = 0x70e4,
-> >> -	.adc_chans = adc5_gen3_chans_pmic,
-> >> -	.info = &adc5_gen3_info,
-> >> -	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
-> >> -			   { 85, 340, 1360 },
-> >> -	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
-> >> -			   { 15, 100, 200, 300,
-> >> -			     400, 500, 600, 700,
-> >> -			     1000, 2000, 4000, 8000,
-> >> -			     16000, 32000, 64000, 128000 },
-> >> -};  
-> > 
-> > Seems like this is existing piece and you moved it up. Please, split that part
-> > to a separate prerequisite patch.  
-> 
-> I think I moved it upwards because it was referenced in adc5_gen3_get_fw_channel_data(),
-> which came before this point, but that was not really needed, as I could use a
-> forward declaration instead. I'll move it back here and keep a forward declaration
-> for it in the next patch version.
-
-Moving it is better, but simple code moves can be separate patches so that
-reviewers can immediately see that you are just moving code. Otherwise
-they are looking closely to spot what changed!
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
+ pages
+To: Andrew Stellman <bugs@stellman-greene.com>,
+ Zhu Yanjun <zyjzyj2000@gmail.com>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261128140840.59003-1-bugs@stellman-greene.com>
+ <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
+ <20261129001904.79077-1-bugs@stellman-greene.com>
+ <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
+ <20261129135306.80838-1-bugs@stellman-greene.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261129135306.80838-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
 
-> 
+在 2026/11/29 5:53, Andrew Stellman 写道:
+> On Sat, Nov 28, 2026 at 04:36:17PM -0800, Zhu Yanjun wrote:
+>> Do you make tests in your local host? Or just use AI to make static
+>> analysis?
+> My last reply was from reading the source. After your question I ran
+> a check in an arm64 QEMU guest on mainline 4f069ab1ec24 plus a
+> test-only patch (logging and a root-only hook), with 64 KiB pages,
+> KASAN and rxe:
+>
+> - Five user MRs registered with ibv_reg_mr, including buffers that
+>    were 4 KiB aligned but not 64 KiB aligned. A pr_info at the top
+>    of rxe_mr_fill_pages_from_sgt() logged mr_page_size=65536 and
+>    PAGE_SIZE=65536 for all five, and the WARN_ON didn't fire.
+>
+> - A root-only test hook called rxe_mr_init_fast() and then
+>    rxe_map_mr_sg() directly, with the MR page size set to 4 KiB.
+>    rxe_mr_fill_pages_from_sgt() wasn't called.
+>
+> The v1 patch was tested on mainline 7cd8495c0f16 in an arm64 QEMU
+> guest with 64 KiB pages and KASAN, using a root-only test hook that
+> calls rxe_mr_copy() directly. A read and a write across a 4 KiB
+> MR-page boundary failed without the patch, passed with it, and failed
+> again with it reverted. The flush path was built but not run.
+Below is the implementation of mr_page_size:
+
+static inline unsigned int mr_page_size(struct rxe_mr *mr)
+{
+     return mr ? mr->ibmr.page_size : PAGE_SIZE;
+}
+
+
+In the function below, mr->ibmr.page_size is initialized:
+
+
+void rxe_mr_init(int access, struct rxe_mr *mr)
+{
+     u32 key = mr->elem.index << 8 | rxe_get_next_key(-1);
+
+     /* set ibmr->l/rkey and also copy into private l/rkey
+      * - for user MRs these will always be the same
+      * - for cases where caller 'owns' the key portion
+      * - they may be different until REG_MR WQE is executed.
+      */
+     mr->lkey = mr->ibmr.lkey = key;
+     mr->rkey = mr->ibmr.rkey = key;
+
+     mr->access = access;
+     mr->ibmr.page_size = PAGE_SIZE;
+     mr->page_mask = PAGE_MASK;
+     mr->page_shift = PAGE_SHIFT;
+     mr->state = RXE_MR_STATE_INVALID;
+}
+
+Can you find anywhere else where mr->ibmr.page_size is assigned a 
+different value?
+
+Thanks a lot.
+
+Yanjun Zhu
+
+>
+> I can send the test-only probe patch and the user program (user-mr.c)
+> if they'd help.
+
+-- 
+Best Regards,
+Yanjun.Zhu
 
