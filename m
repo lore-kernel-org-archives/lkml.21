@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795933640;
-	b=g7/6EAaV4WCj1vEjOfTjVFOkYkrQnZhjcBvaKUmYC2NXbT3U/edrO8Uj9RZGxc/+tgf6
-	 2kBmgJbudrdk+/pVXDICKA9Tgu5+dhsRmwkhQjOZoL5FDacLf8xw5GazoZQzuvCvp/ZPT
-	 HunqiZYwhJWRldpwe8c1Rmt3G5wDc/qddCqtlU41LuBG5/McU7YkEF445LIt9FMiPoh2d
-	 DTHxCbyD6m6cG/TsK5OSjudSf16/B0PiNNNjLSKlShzAk/SvUV7a2fuqiIdQiCmTdddHb
-	 Yw5mxTDMekhSCQ7vIDOWNXp5VPx96DcfRdxGljoQwxyFFNx8dl+dknhlpXZ0W6GDjqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795933640;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795933661;
+	b=UCj42WNGCXNFzSvTtu5s2hcfNpqBbbTOkFvxU5UFCAsjVieiFLir4ys5QXUjhfvdrTsA
+	 UVO0KqiNw70iDXLxD/m2VBSJnpJxNm/MFEoaJEKOXT7lJEnS4MziWVkZCFqkywHCDcG98
+	 rC7+QjJbpJgX2BDpTzQ8ExeEXrAi3ZPY5bf3DhA2/57HUGPxuZqYOlvUBDv0F/+j9RrGc
+	 urGkvTa0ignoe82Mdg9ATbugPIB7atTU0geTbocUGT6YFWCvqaPE7QyrilS/WQ4HiBF+Z
+	 /salSBJAGKHfP55tyNnRN84NXVHTwXDCDatuVGjHL49EVWZUXzFNVLDd1L4CJ8NLhHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795933661;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=y5VboW3BBuR2IJRBGJ/opHVgtNfNVG+05OQWXskwBM0=;
-	b=LTc3PdwcaaRq+hSs4ssxxAkNebFD+yp2SyIas3WWdN32gChVYUTI2cYCIbUqM8lpI/ch
-	 +HfXvIjY8hPa13FjqdAZFs2nvg4xRmHtzjnoFcji+PnO5P10mc90Omp2rngHd/hMJHSHM
-	 GUgKtxO+q15TIQVKKkBwKrcJf6AxNTfk5s8bZMn8ZRYYXL5is7gAFMinSSCwE5zvqwzOo
-	 0VncEIYnsSbhjoj0texhf7T9Huf8k1moVP5mW5bTpiZRNMS7slzysyVsQSLozXj7tH4dH
-	 QSb589UJ7owDKG9RAwnwC3YJFFyC42ZpA6px60/0kTmSqmfq8kvAxNdWWEbN1u3pM+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
+	b=EyNGAGl10uAdwqigLd9rj3WeJ03U0KUiiF6s2WWL2rIjHxf5LokuPaPS0cWDKd2o8jJ5
+	 h0Z7tWfwww3dCY31fIUPqUOdZ4hkYLGx9vXjlJCT6u03O7btB9+RknyD3dnflUY2sRdwq
+	 vWtLJkuB75LmBD+BA2w7o+p9e0nDqrU0Ip++jsNX5yIHM2QtU2ecQv40VUvp/+bbOzqLZ
+	 FMP2hHxNKbbBWE8aD+YAV07FFL9dAmRt7bDpnrZIjzn40Jt0ENV7NICYzwbuSGs+UVEY5
+	 k6A3ueYDBp36S7yeSeiEzshzzfrArWhdFMdIDrmGdw6glMJeHtRol7FcRXucxzdCJfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Cm/+1UWk";
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pgoM3jca;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079A1606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:27:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 079A1606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8BC606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F8BC606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cm/+1UWk
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2af4c8d00so11695899c88.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:27:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pgoM3jca
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b4e246acc2so66683507b3.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:27:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795933660; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TvOxaiA4xRs25ZTMNKB7Dt616YRhDGO/ZpRzcXySXszKpVVs62rirauOGw3yRLR7Z0
+         Id7fUEjZ2NGjbD5Os1DyVjYad2av+MqU0Pkr6S3EGp/hZznZZfFjE/73NIkSO4GoSZ1H
+         MqkPbwW8zWGse/RSr85NNcpM0+JMQIPyKQsftqBL6DVdv5/OxY8mXufcmVSTj/n251vt
+         XVSyynbOdI7chyDfeWixVb64wFb58KsAkq76paofDtnVrwmmPAtKLPo+TzU8byFDXIgk
+         jemNWTHMQY6VAAWDMWeshZ7r31rh31FjXPdpCKkzkGeRXs3XZgRUAVWjmAzd8BDvsIaE
+         Q85A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
+        fh=GvvzZ2hERcR2FOJyL8REKkz98wER5P3DyCRM4yZQUrc=;
+        b=q3PZQ8tuVLj/NmDr1XeH25ZuMya4GFouSaW3uidrdY1J5iuZ3THY60hzbtHp8425hT
+         fLLADXcGU8MtRACVoNBRJrp37fViKO7SwRHTWMPK2ipmr9IkZhr0aeNfk8AQjB6BM7im
+         f0o+0DFKiSFpmuJPumthlAVZpR6i1S3cNVHC46Sp5vJ1rtn+sCRBIetqx8zS5acHTQSJ
+         Wl+2/QPiuygp3iMoS2pEz5PU3gJXManevLyDa1jI/IviU626F/gNkasXZU6mSmxh4Ck6
+         ZNUTpvOaUxsfIcNqMqr4kpeu0VFBBGQSG8FIpowvyz5GAbLJyNTI53GVj/z77NfYWarF
+         GVSg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795933639; x=1796538439; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1795933660; x=1796538460; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=y5VboW3BBuR2IJRBGJ/opHVgtNfNVG+05OQWXskwBM0=;
-        b=Cm/+1UWkcwLgNXQUhwhTK9HXu9JH+Cc8TI6n/B/NDcoEiHHlieeT8qB+rr71H43UjY
-         0stQzBBLpL9eWACg0AE45J4MJkicWoP/tGcYALWOR5WAd+tn4eYdXp4NzycKe/3qya3I
-         1tnlC1suYdXORWb4K8ejnuRSx6JpScEzXFrfOriih8/c6yrYeIkx6qO/zcLS+Ra1yfZ9
-         G8zuJLL7IY73c2VFWiW+/9K5EHiVAgXgK4hp6EhAxuVFfEI/Jrejn8Q3s9PdA5fVdzxi
-         oiwRDbXEoqLKOpGzs8RbaGQG/hj9/5U17ewwgiF22PFSfBvqSsy1oFl8Ddl4Cv8rX1dn
-         auew==
+        bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
+        b=pgoM3jcaYAZeik5kvCYVodJeX8sAl5FVhwQBLRo86KFSXio4s94Hr3XNu+qmD+vvDa
+         WHd9lUt3oDwytBPYsHBa/yj+e8jEHFFlcYi20XIjZpklnoQr7CtoHEjA3ha56uvJsfLx
+         V+2JD1hLwUtZO7HNeZvk0vVJW1MCrHSX6gNHSApNOmyZ5qt5jpOf11GW42b8TTkPSM3d
+         hbiqBB+P5VWMv9ro5aM7Ywb5zrj0PXfyDCfv+XuiNRMYsr5FWDQPingHaeh0BgGXEPhs
+         ce3eqd02RZbOv6qzu5RGpBigjaOUUDn6q9OHBRhXazlPmjJVsHmXaJFRJ0hdWGyX7oHJ
+         t0ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795933639; x=1796538439;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1795933660; x=1796538460;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y5VboW3BBuR2IJRBGJ/opHVgtNfNVG+05OQWXskwBM0=;
-        b=PlAdMtl8xxgDT4uIPyoYej9x0qUgzWl3+66oDWe2FmClofpGiBiOwklWw6ICoCKoVu
-         rjM+qs8J/0Bm1WAcoZS3KpUIOI2bB/loJ9W+mzOV8QwaG9I5HRgRD3x1M4htOg20cJQ1
-         4kVRC97eAB1tLfRD4tPaItUL9LDLQ7LRRLg+pHKmlyozNHy8TOKBaq56oW5qnUpKfErC
-         G9fCnecme+PbiFDKOLEwLJXs7jFrcgs7mH7j1l7i04EzGyRFB6/ZeE6ilTsrnwUGRFYI
-         R6LhpWX+ed2JdjsYo3wgt30eV5upEiFuw9rKailA+8Ax3Hl+Yg3ZUXk6plzRQ7tY5Luv
-         pTIg==
-X-Forwarded-Encrypted: i=1; AL+hErHIrORFzE6sQK0rFejUYNWMImeVsYEfE38OG6ki8sjhhEY97xXH8eItKDhRvIliaDk3oNGa7uiQ75XfKR0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FceiheNPRuG+TUm41sxvce0DSHKn7H5GVA1prV567Fk3o1wGg
-	nBatO0Y8ZzhyFn3NI47so7MhV+ijduqjQJoP7KFwEgyAT93xLTOrbKw/
-X-Gm-Gg: AZFdTZd8VPR4WRPMv0aiY6aH/7T/y0Jhn70a3vVtmUJ5ZvSQHM0ItSf1iol0GEq4p5A
-	IeSmLZ9lK0tP9ejLjqI1tn+/+B50/xP442IiZgs52yE2MvSS7MxfjSQiELPPGQdwgd9k9wsHzxq
-	9fiL8ZKj/qg8tX2puYtjNECyRZqz71qVZJLC8tM3ylQRq4/ixPlfx2xHhBMzaiCw/fWDugUTYNb
-	Ov5Yqpdyq8TGYHFk96F4/ZsIU3/+W9MXpNBncqx4oZXgYQrlhC9RxVYBaypfQRot29Z2HSlfAlO
-	gJV0NKxEbhbHLEIr6RB0riA93G8JZuZvo51fazX1lPJw3EOqX3VaDpiuwmQ3ri48JPJY7r+0vnT
-	fYv+SNdH0H/X+KiZaM3LlDdVR34rPp+PGFCvRbIpmtUP/scYO+YGYixvgibvPwcnZdmz5XT6Hw8
-	PjK/z2zf2ubPrxXjSTjXIL62GuKwq5b3UTUDgqQDYNR8iQ+chqHU8BT6iNSc1oT4ZugLadE3H3F
-	SclhFjRrdApOiWE5BO9vlI3dvg0RV+/9/ApCuFZHV8w4HE7CuGmmsIw4O7mhVsVA7s9xqHZPF7o
-	0Ia6sH/CnzmzwUPD13JIoNMdjBDbeKcRWDubtTx19EZfDn/2nhTzzC/BdXTrW07UHvhX5Cs=
-X-Received: by 2002:a05:7022:1711:b0:1b3:aee5:20c5 with SMTP id a92af1059eb24-1b5568ac791mr25545806c88.22.1795933638933;
-        Sat, 28 Nov 2026 22:27:18 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:bb1c:13e6:7cc0:289a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm66948281c88.2.2026.11.28.22.27.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 22:27:17 -0800 (PST)
-Date: Sat, 28 Nov 2026 22:27:14 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jeff LaBundy <jeff@labundy.com>, 
-	Jens Reidel <adrian@mainlining.org>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 10/10] Input: goodix_berlin_spi - validate ic_data and
- SPI max transfer size
-Message-ID: <awvFK8MEL5shuSjR@google.com>
-References: <20261127201050.3532488-1-lee@kernel.org>
- <20261127201050.3532488-11-lee@kernel.org>
+        bh=taXm3LHXKThAybADpv1PBSnYXjhGidfGDDlYb/eLqG8=;
+        b=JbsOTrUww2lIj2l4gXvuHg/YwqeBmgWZg0lkMH1gD+Z8yzPzo+bxsqFQh9x5l+RMta
+         WnC4v1rMT78J/hx/xy24H40S+S7LsiWXfg1d1Ss4QYhDFN9l0TRUTHIg4QFQ7Ec5X5xr
+         u/SnsE/qK1BYrC/yl7xzBeA4tHDg4jQTtlhrgdbzpHWnnDXqbcLwDrCEDNSS6C+xqrCa
+         HsNAPBZ/y9/1usDbKdjgwk6LOVvf3iUG+jvOy2+wxIBC8m35Ag123HspjogcH1Gj+4rg
+         um+42Uy9ZTP0F+H+YBbR0IQG4cxb4Wrw1Gjh/nEp3fbwqrvWq+2bQSgq3OW3SF1BK7PX
+         QzSw==
+X-Forwarded-Encrypted: i=1; AL+hErE3Q4ra3NIJvl+tAtSm12Ic4Flq+tinuLeOQ+bnbtT1MiFaGa157zWNnGSyKWoFCHj7ioRDvFmLxuRDeus=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EqORbjx0Uiuyg6L5Yxu5pyf9S8bxENLuAIbsNomkwSTNf8ICv
+	twRNlsTyO0jnW4it4RDt6OKuuVnyPO/fC57+cuAjaKtrVQr3+Pgahho9bQC550UsLZdZnJx2KSW
+	LAFCj3wD0b80R1MvMVW9+hrinR1vOz4M=
+X-Gm-Gg: AZFdTZeXl/NN3DHWd7wuYQh3upu54N4jLg/8Gd82CRbZpyipLD9vg6/LMz1edOjUIoe
+	0p+EG2QCeEOFp1LcjBG63dsYnwYPHj+WOhgIRcRNS34VN/ym9F6LGcQ+x+H6p6kXqtU4yl/7/Tu
+	auX02Je/ZRCtCdupoiTYjsOBe0mNrNZ1z+WEzSEa3lPWCozbTbM91C0lEXRvrUsag8GQm0KgPRU
+	I8cwFa0/wDDHVg5Xs56Hu1/JbVFYSvKiF0yijY/GSFH/sFF7tenH90T/5OXdjQwvpIp3qLnzjr1
+	8wUlFeSV8WZ5sbv0XtloFvvkikG9l2VZIksptjnhU8vTI8hwyihZixg6eKrHmuNhJ+lodTytdTI
+	fkAkTeyHTWVuWoaUIcLVwVgHI/3KUDLUpER1+RqQ=
+X-Received: by 2002:a05:690c:4a05:b0:8b4:f721:fd62 with SMTP id
+ 00721157ae682-8b5204e1c88mr115387017b3.48.1795933660072; Sat, 28 Nov 2026
+ 22:27:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,67 +104,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127201050.3532488-11-lee@kernel.org>
+References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
+In-Reply-To: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sun, 29 Nov 2026 15:27:28 +0900
+X-Gm-Features: Aa3M54qeOX5tuclyubOk4Uakof7n-2ChFNHqE7JpAi5PWMMuEi9B0U-s06-96NY
+Message-ID: <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
+Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
+ runtime suspend
+To: Baihui Liang <liangbaihui@linux.spacemit.com>
+Cc: Alessio Belle <alessio.belle@imgtec.com>, 
+	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Yixun Lan <dlan@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, imagination@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Lee,
+Hi Baihui,
 
-On Fri, Nov 27, 2026 at 08:10:04PM +0000, Lee Jones wrote:
-> goodix_berlin_spi_probe() dereferences ic_data without checking
-> spi_get_device_match_data() for NULL, and subtracts the SPI read and
-> write prefix lengths from spi_max_transfer_size() without checking that
-> max_size exceeds both prefix lengths.  A controller reporting a small
-> maximum transfer size causes an unsigned size_t underflow (or zero
-> max_raw_read/write), bypassing regmap transfer chunking.
-> 
-> Return -EINVAL if ic_data is NULL or if max_size is not strictly greater
-> than both the read and write prefix lengths.
-> 
-> Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
-> Fixes: 4d395cb071a3 ("Input: goodix_berlin - add support for Berlin-A series")
-> Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/input/touchscreen/goodix_berlin_spi.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/input/touchscreen/goodix_berlin_spi.c b/drivers/input/touchscreen/goodix_berlin_spi.c
-> index 01f850f484c2..377c81a3e3c5 100644
-> --- a/drivers/input/touchscreen/goodix_berlin_spi.c
-> +++ b/drivers/input/touchscreen/goodix_berlin_spi.c
-> @@ -133,6 +133,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
->  	size_t max_size;
->  	int error = 0;
->  
-> +	if (!ic_data)
-> +		return -EINVAL;
-> +
+On Fri, Nov 27, 2026 at 12:41=E2=80=AFPM Baihui Liang
+<liangbaihui@linux.spacemit.com> wrote:
+>
+> pvr_power_device_idle() rejects runtime suspend while the firmware
+> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
+> idle notification after rejection, so no further pm_runtime_put()
+> arrives on an idle GPU and the device stays powered indefinitely.
+>
+> Move the idle check into pvr_power_device_suspend() and return -EBUSY
+> after pm_runtime_mark_last_busy() so the PM core reschedules the
+> autosuspend timer and retries until the firmware is idle.
+>
+> Factor the power-off sequence into a helper and call it from the
+> removal path with runtime PM disabled, bypassing the idle check.
+> Power off before destroying the job and free-list ID arrays, since
+> the IRQ handler can still process firmware commands during shutdown
+> and look up free-list IDs.
+>
 
-I think it is still open question if we want to stop this at driver core
-or bus levels or litter each and every driver. I'll sit on this for now:
-the operation is privileged so it is just users shooting themselves in
-their foot.
+This looks like the right fix to me. However, testing it on J722S
+exposed a separate, pre-existing issue:
+- The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
+  until it has processed a command.
+- Without this patch the GPU just stays active after probe; with it,
+  runtime suspend is retried indefinitely.
 
->  	spi->mode = SPI_MODE_0;
->  	spi->bits_per_word = 8;
->  	error = spi_setup(spi);
-> @@ -140,6 +143,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
->  		return error;
->  
->  	max_size = spi_max_transfer_size(spi);
-> +	if (max_size <= max_t(size_t, ic_data->read_prefix_len,
-> +			      GOODIX_BERLIN_SPI_WRITE_PREFIX_LEN))
-> +		return -EINVAL;
+I've sent a fix for that separately [1]. I think that one should be
+applied before this patch. With both, it works fine on J722S.
 
-Could you please split this out so I can commit this separately.
+Two minor things:
+- The Fixes tag seems to be missing (as sashiko suggested)
+- The reproduction steps from v1 (repeated vulkaninfo on K3) are no
+  longer in the commit message. It would be good to add them back, so
+  it's clear when the issue occurs.
 
->  
->  	regmap_config = goodix_berlin_spi_regmap_conf;
->  	regmap_config.max_raw_read = max_size - ic_data->read_prefix_len;
+With these addressed:
 
-Thanks.
+Tested-by: Gyeyoung Baek <gye976@gmail.com> # J722S
+Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
 
--- 
-Dmitry
+[1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-1-=
+f56572cc8f4c@gmail.com/
+
+--=20
+Thanks,
+Gyeyoung
