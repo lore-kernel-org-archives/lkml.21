@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960937;
-	b=mYJDiC+WdicwXqYFsm6HxPrP1ki86e2ImHKgDNQ4EnEzcALszLm6rv7gvWIrNvjL8Luz
-	 q8pPcpXzuELuj1GmJ29ijw8m05aoKyVs23b4JThtBZSNKTV1Mytiq+IA25PAZX8h/4l83
-	 6avlwutmAbga5YmpI0IGdE6EvCz+oB6jcDGARlpBoQow1G/xUyyH5Zhz3+87KqakhsDVc
-	 D85mm0R+jR3v8iivM+Qeen2vrLngC0n2zxF0Br0Bd6QzFMOuSk/Jw6oWsbNu4to+MfRa6
-	 HYsGoGl3S6ZjYA7AvdawAi4fQBmsmCitMjueUUpn4GwGa56f7cHbmSuw2AiOcDP7ZEQ==
+	t=1795960938;
+	b=e0BQmj0bYZ0YaTA5nmQ5EljeZPyE9iqCGViDocS+HipqQyWZHRUPnWKFNcE3w0pbxjdZ
+	 ycx/gP3eXxrGOyI8aLDh5Yml11Z26/O8AmeH+4sRGrgXEnao2YSug+ozq4fythHmMeJql
+	 MZOEoSeoAJHrcL8qp87vWDPOajp4xB1DpNyBr+TO/NAIi5ufiKx9AfGCayG+e7xPn3cmf
+	 hpwxY9AfUX22tGKdpr+OdfNdmsSQQ+MgpDmQyJlUTrKxl2VFx18U49KD/+wD2CmTWROir
+	 XUn0u6Oyg+HAB1i55CbrSHaT4zvCB+DkkII89I1x7HvzKrjQAx47s08VMTkcAYpLg2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EZNhgxwffYYcjAbHMjoWxWrQXq5cF6pcLzXRo9RSGdA=;
-	b=cmbgPfNyOypzKZ0EreDGXwIJntyRInukmnFXH5TGAQ3iyCg4J7oL7ZxUtrinoJ6pV8zt
-	 54A364JbwaUM6w/UiZyE7xnfo+jG42y7ve6Nskl4JMcUC3dD2MyCnEBKjSMYGe039JrlU
-	 Izttl5vS50NlabUrxeZBLMT94qtt3nuqAvqJT73pCLHEkShbB7HLpzmOfKaUxWIa6yLcc
-	 xYr49wSF+1UcKZrZMYKV1l6YrrLE0ya9WcOSkgKimW8M/ROWBHvDrPmRmLAapb8XQE+Xu
-	 eLkJTLhGAwhfFhb0k2VTkokBDWQy0AFeYZx3u/YIeOlLFjYNldJehutXgYkfSPPLYDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960938;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=6f+hBu5Y/C4QDUtXMkInQ3M1CmOtNBCA6CCxpae/xjk=;
+	b=5eFjgMs6DsacCIb6RBEMfdRxUNwkRBKw02BOZsOTbUXxoAkd8RyF/P2RREopQGL74gop
+	 xxF688yD55LzcJ1xNzppjt39ixQ6YxLTgUneqvmCgE7xI4ekSqNkwTY+Hq0bZ39nmC0n/
+	 HNPa+vCDaXdyHVWHa79GzQ+UrTHrP32veRwlpjEbj1Acuqq4Ovaa3KTVh00aT1XyzQZWH
+	 ojfkW0ns2balOeunZRyqb7OaTIrGiRdfCWB1K6PrxCHTY7k96F5smUI6epIf3i2LFWMql
+	 LIGRrLr4Ykmk07wc3BkrwkxmGYmdEbwgREp5kZLcO9GKcsrpw4oQZ36cOgK4eC5TVMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=de+piYhC;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGITSu9c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 387A5606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 387A5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560F4606A336
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=de+piYhC
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so4623136b3a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:02:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795960935; x=1796565735; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EZNhgxwffYYcjAbHMjoWxWrQXq5cF6pcLzXRo9RSGdA=;
-        b=de+piYhC2ln7x2DXEawhhfKw4tUEraD+esKJ+eeOzH/nZ5PAuOjZGdJKk6Y/DJ4fTo
-         6kTIR+u0OKN6Fqak6J2MwE99gtKt/bUGvt3/tXvvZNnB0flPknJd4W2laFnjS8WKsNjH
-         718M6aG4Hlk1++Ky1nJLU39oKUW4LgXBvYARtN+jzXr00KOjc7S7KlA1TmC5Xbmr5ANJ
-         ygljfNsOouudyhq6SEhuCpG9fTt9d5zodkfqBBZXxHHfEArBnWO7rZHJwhELXdc/BEFD
-         HC50fn63CJ/SxtOUbNl+JJrx4OFm/vftcGS7KtPPIjmeYDKNWBTeHeqOLNDe5E9DXL3g
-         c5MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795960936; x=1796565736;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EZNhgxwffYYcjAbHMjoWxWrQXq5cF6pcLzXRo9RSGdA=;
-        b=mcScrnkwY/z9DY1kIFJyiJLQyBmrWX11mq3bIc6Q0xrLoT/ymLQJNmcAdyasvie5Kv
-         SATwlrUhDGvk9MSHMQfEaMb3kQAYWQ8SD6incbiXHGt6ExiM1hg4woeVRaGkXOT1S+JG
-         6qvhGjMcwLQ+Nfv/evO2Kx6oPKpTxnVxhwTfUH+XlTzgbBc9U9d8xCz9Aw80+LdEoVLj
-         ic1moSyHYi9uz60UsVYM21J4Slj/SGPEkO5QzrHZHPPFfjbX3Gpyw5HsuVkf4P7gARWY
-         luSe9rkLZUpT+vanWV8kOnSshjbWtAX03lxJO2TMKFE8p7FAOcapi+dZXp5AutUu7b7u
-         AVag==
-X-Forwarded-Encrypted: i=1; AL+hErFkQ5Sl3z1CtDvLicS9OKkyCofQQmVH9qK3w+T5JZQJWcaQJ01yYOvoaqsV9Dwmfq75RCxtzChT+6L570M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+xIAyjctymm0MIK6bjSly4YicOwBDelSIT4ToaZ1UTVI2R7/hd
-	YUFM7fGCEtyg3ckUWjJG8hLdx2XKaXVc4uzt8dY+sYTasfkRzAwb54zv
-X-Gm-Gg: AZFdTZdI/0CZyaRPYN3YzaFA7ueR92qiGmW7vO716JevS4MOCFX4y+YkdjGQBw+8yc8
-	daZNwqpzJo+B+OFZB8INIcj6LYg13cHp/bK7v3z/7KVbRVzphiw/xWU8f0f3kVkEDCwkBYjQfsp
-	NPidrFyMQNl5qvpC3aaHDL1Ei2/vUNFAQvDZLbEgd1Me0T+dRYkrfDEGGbrFa7TdUfX8Z9oqvMb
-	VFEou1QyxLJtbop5fHie+vIEgdzE/TeWy2+BJNXqc00cuLyBxdJ6TYwm2GvkpCXSfQr9jUdGJfl
-	DT+jmlY+Q4NDcG0ED0qzn7FRPY6GIMymX4swc9AuxEDVgYP6QkJy84I7qDKzgFis7vrOZ/JGVPC
-	FIUnlP61ExYKvZgMW75qX27NGZkiiMaSEAfRECbs3epT/4025eQWdGfakx+Pt8OIJOvpdlkraE7
-	zWjZyhNiQxUVxtqVEpddNP9aZIErO0QkKeLN8gonCuh1XDIQFOR8w6yPYS4heuc1KnjIcY+6NUW
-	Skv286j5dtnofQ3qj20Meh9EeN2o+N761Qx9chfCUUn02XcF4Av0MiLkWe1fQtH8mbB/zHxBa6u
-	eV9JrvmOkIsxmdZ6kAX3NV9LVLXpfYJ6v7hZr4TQN2/ArEQZGz9PlcqiyVczZPgQGp0hkuZQ8wb
-	Ln+Snf96sUqmy53TbpfL94sY92hLrsqmpb1Zwb0wNGuExE7W5a4uLJImb1g==
-X-Received: by 2002:a05:6a00:94fb:b0:891:3049:8ef8 with SMTP id d2e1a72fcca58-8c87d5169c8mr27024703b3a.47.1795960935439;
-        Sun, 29 Nov 2026 06:02:15 -0800 (PST)
-Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e456a7sm15946274b3a.29.2026.11.29.06.02.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:02:15 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: midi2: do not repeat a MIDI 1.0 message at a request boundary
-Date: Sun, 29 Nov 2026 23:02:09 +0900
-Message-Id: <20261129140209.547953-1-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BGITSu9c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD4D1F00897;
+	Sun, 29 Nov 2026 14:02:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795960937;
+	bh=6f+hBu5Y/C4QDUtXMkInQ3M1CmOtNBCA6CCxpae/xjk=;
+	h=Date:From:To:Cc:Subject;
+	b=BGITSu9cwkqUhEESE8owdcfdYm/HyRqTtl39igjRktGbuW1bgQkWkaDGes7KGYDF2
+	 EhYfjAjhZ0BVUxg8S688m5xGfH6xietBr9T3pIcCRMJnsKbCbqv9dHDeuaAXRQeUN1
+	 vFv0fGoGJiY9Y860lSCRgJUuSGJX8z4L2QPh+QRx2JWYuPm16aLP/xsxJDWmLWoftN
+	 Sb+w/e92b5i6eqFfdXgUx1mfHJ/nfbZ92tSgTNFBY73dEVxqM743J0TIzEX3synqUZ
+	 USWSslv6A5eh1LpXjLHIeuSoeiH83XeLO0X1wV8yZu46ypAp0RjO7en1w4KqSbTQCZ
+	 GF7lFTy6sdqIg==
+Date: Sun, 29 Nov 2026 15:02:11 +0100
+From: Ingo Molnar <mingo@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Mel Gorman <mgorman@suse.de>,
+	Tejun Heo <tj@kernel.org>, Valentin Schneider <vschneid@redhat.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Subject: [GIT PULL] scheduler fixes
+Message-ID: <awwwY8hActOg4A7U@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,83 +61,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-In MIDI 1.0 mode (altset 0) process_midi1_transmit() converts UMP data
-from user space into USB-MIDI 1.0 packets through a per-cable byte
-buffer (midi2->midi1_port[cable].buf/pending). process_midi1_byte()
-returns true when the packet it just wrote filled the USB request
-(req_buf_size - length <= 4) and the request was queued:
+Linus,
 
-	memcpy(req->buf + req->length, p, sizeof(p));
-	req->length += sizeof(p);
-	...
-	if (midi2->info.req_buf_size - req->length <= 4) {
-		queue_request_ep_raw(req);
-		*req_p = NULL;
-		return true;
-	}
+Please pull the latest sched/urgent Git tree from:
 
-and process_midi1_pending_buf() then keeps byte c at the head of the
-buffer:
+   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git sched-urgent-2026-11-29
 
-	if (process_midi1_byte(midi2, cable, port->buf[c], req_p)) {
-		port->pending -= c;
-		if (port->pending)
-			memmove(port->buf, port->buf + c, port->pending);
-		return true;
-	}
+for you to fetch changes up to edf8ee40167473828c1ae20ab9c6442f2e66dded:
 
-Byte c has already been turned into a packet, but it is kept at the
-head of the buffer and the running-status state is not advanced, so on
-the next pass it is converted again with the same state: the last MIDI
-1.0 message of every full request (127 packets = 508 bytes) is sent
-twice.
+Scheduler fixes:
 
-Reproduced by having the gadget write 1000 distinct MIDI 1.0 note-on
-UMPs to /dev/snd/umpC<card>D0 while the host reads the MIDI 1.0 IN
-endpoint:
+ - Clear stale rq->dl_server when core-sched replaces a pick
+   (Fernand Sieber)
 
-host /dev/bus/usb/001/002, gadget /dev/snd/umpC3D0, MIDI 1.0 IN ep 0x81, sending 1000 note-ons
-DUPLICATE note-on #126 (note 126 vel 1) = packet 127, byte offset 508 of the stream
-DUPLICATE note-on #252 (note 124 vel 2) = packet 254, byte offset 1016 of the stream
-DUPLICATE note-on #382 (note 126 vel 3) = packet 385, byte offset 1540 of the stream
-DUPLICATE note-on #508 (note 124 vel 4) = packet 512, byte offset 2048 of the stream
-DUPLICATE note-on #638 (note 126 vel 5) = packet 643, byte offset 2572 of the stream
-DUPLICATE note-on #764 (note 124 vel 6) = packet 770, byte offset 3080 of the stream
-DUPLICATE note-on #894 (note 126 vel 7) = packet 901, byte offset 3604 of the stream
-RESULT sent=1000 received_packets=1007 note_on=1007 in_order=1000 duplicates=7 other=0 transfers=11
+ - Don't charge core-sched forced idle to the DL servers
+   (Fernand Sieber)
 
-Advance the state and drop byte c too when the request is full.
+ - Add a core-sched forced-idle DL server self-test
+   (Fernand Sieber)
 
-Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) support")
-Cc: stable@vger.kernel.org
-Assisted-by: ZCode:GLM-5.4
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
----
- drivers/usb/gadget/function/f_midi2.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ - Clear a stale rq->core_pick after dequeue (Ibrahim Elshahed)
 
-diff --git a/drivers/usb/gadget/function/f_midi2.c b/drivers/usb/gadget/function/f_midi2.c
---- a/drivers/usb/gadget/function/f_midi2.c
-+++ b/drivers/usb/gadget/function/f_midi2.c
-@@ -925,6 +925,7 @@ static bool process_midi1_byte(struct f_
- 		}
- 
- 		if (midi2->info.req_buf_size - req->length <= 4) {
-+			port->state = next_state;
- 			queue_request_ep_raw(req);
- 			*req_p = NULL;
- 			return true;
-@@ -952,9 +953,9 @@ static bool process_midi1_pending_buf(st
- 		for (c = 0; c < port->pending; c++) {
- 			if (process_midi1_byte(midi2, cable, port->buf[c],
- 					       req_p)) {
--				port->pending -= c;
-+				port->pending -= c + 1;
- 				if (port->pending)
--					memmove(port->buf, port->buf + c,
-+					memmove(port->buf, port->buf + c + 1,
- 						port->pending);
- 				return true;
- 			}
+ - Don't take the idle fast path while the core is forced idle
+   (Ibrahim Elshahed)
+
+ - Fix a TOCTOU bug in sched_non_preferred_cpu_push_stop()
+   (Fushuai Wang)
+
+ - Don't claim sched_domain_shared twice on the same domain
+   (Breno Leitao)
+
+ - Fix h_nr_runnable leak in dequeue_hierarchy() (Lad Prabhakar)
+
+ - Rank DL server picks as deadline in the core-wide pick
+   (Fernand Sieber)
+
+ Thanks,
+
+	Ingo
+
+------------------>
+Breno Leitao (1):
+      sched/topology: Don't claim sched_domain_shared twice on the same domain
+
+Fernand Sieber (4):
+      sched/deadline: Clear stale rq->dl_server when core-sched replaces a pick
+      sched/deadline: Don't charge core-sched forced idle to the DL servers
+      selftests/sched: Add a core-sched forced-idle DL server test
+      sched/core: Rank DL server picks as deadline in the core-wide pick
+
+Fushuai Wang (1):
+      sched/core: Fix a TOCTOU bug in sched_non_preferred_cpu_push_stop()
+
+Ibrahim Elshahed (2):
+      sched/core: Clear a stale rq->core_pick after dequeue
+      sched/core: Don't take the idle fast path while the core is forced idle
+
+Lad Prabhakar (1):
+      sched/fair: Fix h_nr_runnable leak in dequeue_hierarchy()
+
+
+ kernel/sched/core.c                               |  94 +++--
+ kernel/sched/fair.c                               |   2 +-
+ kernel/sched/idle.c                               |   7 +
+ kernel/sched/sched.h                              |  15 +
+ kernel/sched/topology.c                           |   8 +-
+ tools/testing/selftests/sched/.gitignore          |   1 +
+ tools/testing/selftests/sched/Makefile            |   4 +-
+ tools/testing/selftests/sched/config              |   4 +-
+ tools/testing/selftests/sched/cs_dl_server_test.c | 402 ++++++++++++++++++++++
+ 9 files changed, 512 insertions(+), 25 deletions(-)
+ create mode 100644 tools/testing/selftests/sched/cs_dl_server_test.c
