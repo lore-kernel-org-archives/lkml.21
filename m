@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981677;
-	b=0M1FvSfFw8+Z0gtOc92+GaUoSPRe5dNa5IXER3HN1RjG1ogymfgIhFRT3sL956Ty5Vvu
-	 7t1a5VTnhropPv9RIZQTI7W5Dc+0XabExrgo3OWKVU2+GAXgADyTe12N1ZRKfk8WTDfyN
-	 +qRVO3OK96TWHrhEC9pgJZcaLp1DzZDr7AnilBUHSDBTaSfdVH3gLGuoWbk4JkvszVy9n
-	 uPowqwIuNHnw6gSGBbuz7DZli6KAw1v9QEjGQ7rrZy9wQAFTNgaZJWRMVlgFLUJowFZKV
-	 25INCxXdmjLyavCCFg7s2N3p4ZYyvxR8xIGPiTOJgtCR//6EPwjq9Jku70ckG3F1Apg==
+	t=1795981737;
+	b=0BA4ZAdy3wxt7dwd+fEhJDc5lb2Fl+u7teqon6ZR3FFZ8zGdXEYp5C1kUrhONM2uwK5y
+	 jildFywxdco0COuxVUIYnELMGaPI6LoXDS5dUMBuR5oTWF8eXW2KnFoPP1S8HZq4TOa3P
+	 WcH5SZS1lJbt78zKW7DrlGS6MtCtmIKaGTsLTpNrdLoVKbR3nMxSFu2cTn5oKj2244Smb
+	 yTXG3Yiaaqe8a/Kr2Rj1BYctbBFyax2j7qkCJ5oI6g6wL2tq+03L1AFpVawWyCjgqJUSa
+	 zxWMe3WIrdLtrw+uUqP4mD48907lQ/04hB5kIHY9/8MyR181YE/jHgvUNflUV3e/oTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981677;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
-	bh=iIEXuCrnj5tRRpbGvSle5ddS/eM2pTReZsoZFy0rU5Y=;
-	b=a56D6ZLgasIHnhutuZGMwJg+dLz5sfmicPLSt/MOr8yDvZUwzDMt9Eqh38Iboc10LdaG
-	 v92OrB4/oFQOp+YfEz7DRwi+XPuKOxg1UgWv8AGAFUHdOW/t1zxGyPPoNCMJAYjfc6s+l
-	 I/8ESKSMJEMhPydOOyWiCToXJtF/nxhEh0Lm3GGgl2+IQZspOrpnpat+prQExl8OUWRh1
-	 VpJ1wZZC7qFbQuiaJVPV2TkDMoG3IC4i+yvbhqNj+5aDIO5twetHYPg8TJIoj9j0PdFRd
-	 9LMwvMj5nXqU2bIdMuO7rcse6IJFTZWMMo7P1yY0cPJQHnaoSWWpH3SBfgay+Wy7RIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981737;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=R3Ve4QyxY+phXEH5iBcIBo/0RFaduPiV1250yCJyQis=;
+	b=RjgkD1aS8eu4atQDioODzsG/TqbwXoVPSFbQCkFcqehOmR2SlGyxvAFkl6AJhEj0dDMi
+	 hPUleXcHAmCrdhn01VRwTq3j8arMD4rbBX2UYR8xgN4zrlWPo+6cqnLBgmV4NmAYs44Ru
+	 2OZ/w3duohhZAA8wkf3E2r6+wn4+CAf9IJT5sgRUuzJmyZzKtQHdaNmJuddwpT7MukvMw
+	 Q2Yt6a73I4WK3Ew7JPWZu0w78qHxaN0a0rfloJ/J9XOKKsR3h+OKhYA6qEbkgEv3a9fDE
+	 yNwVUBEiGWnMGcLDsLCa4ka7xgRyjVuoaRGQLEqjdvbLHMmXthCrRxDNWbh6k9ecHwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fyaw8MuN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10455606A31C;
-	Sun, 29 Nov 2026 19:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10455606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 1CAB740E01DD;
-	Sun, 29 Nov 2026 19:47:54 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 0T9CbqTzal61; Sun, 29 Nov 2026 19:47:50 +0000 (UTC)
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 0CD7340E00C2;
-	Sun, 29 Nov 2026 19:47:45 +0000 (UTC)
-Date: Sun, 29 Nov 2026 11:47:36 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-edac <linux-edac@vger.kernel.org>,
-	lkml <linux-kernel@vger.kernel.org>
-Subject: [GIT PULL] EDAC urgent for v7.4-rc5
-Message-ID: <20261129194736.GAawyBWJc0eugiHAJd@fat_crate.local>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F82606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:48:56 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fyaw8MuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6DEB1F00898;
+	Sun, 29 Nov 2026 19:48:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795981736;
+	bh=R3Ve4QyxY+phXEH5iBcIBo/0RFaduPiV1250yCJyQis=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Fyaw8MuNOq4gvgXe+8aYFs24BrZhsdNqEwPVeK0kW8OTOOECq7KUz55AFQmFBBIb8
+	 OCRz8cUxHlk+kGNMD/G4ujxkYDPI4ZV9TM+9i564A0yGRaxIjycv2B4w06A4zb/kyW
+	 7YlXaqMNF4FEsU6bkqI8NLmoRXRuRD8wLG7ZDwpsI0RMmwUAV9jIbnFIwxSyPx6uFF
+	 MPlL+BiA3CZFco84XKS7Mx9/u12UArmFDHV3twtlHEB1SWyCp8cFRccl5HSgykugBB
+	 aEQ/h5/yhRdPcgL8ADcoNojS6WvKEe8uoCUZWXRTy9ijCwWUf7dsl4Uo2rZk2f45Hi
+	 hWI9awYbqj+kw==
+Date: Sun, 29 Nov 2026 21:48:50 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	David Hildenbrand <david@kernel.org>
+Subject: Re: [PATCH 1/2] kho: count bootmem in zoneinfo's cma after a KHO
+ kexec
+Message-ID: <awyBomQWXCtCdY5O@kernel.org>
+References: <cover.1795928397.git.chris@chrisdown.name>
+ <435620830fafd0b7458b583485967cdbbb848d3f.1795928397.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +61,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <435620830fafd0b7458b583485967cdbbb848d3f.1795928397.git.chris@chrisdown.name>
 
-Hi Linus,
+Hi Chris,
 
-please pull three fixes to the EDAC versalnet driver for v7.4-rc5.
+Overall LGTM, just a few nits below.
 
-Thx.
+On Sat, Nov 28, 2026 at 09:01:48PM -0800, Chris Down wrote:
+> On a cold boot, kho_init() releases bootmem to the buddy allocator with
+> init_cma_reserved_pageblock(), which adds each pageblock to
+> zone->cma_pages.
+> 
+> A KHO boot takes a different path, because bootmem isn't reserved in
+> memblock:
+> 
+> 1. kho_bootmem_migratetype() makes its pageblocks MIGRATE_CMA during
+>    memmap init.
+> 2. memblock_free_all() releases the free pages.
+> 3. kho_init() returns before it gets to the bootmem loop.
 
----
+I'd say it bypasses bootmem initialization.
+ 
+> Nothing adds bootmem to zone->cma_pages, so the cma line in
+> /proc/zoneinfo goes to 0 after a KHO kexec, even though the memory is
+> still MIGRATE_CMA and its free pages are still counted in CmaFree. For
+> example, with 4 GiB over two nodes and kho_bootmem=32M,512M,256M, in
+> pages:
+> 
+>                      cold boot   after KHO kexec
+>     Node 0, DMA32        65536                 0
+>     Node 1, DMA32         8192                 0
+>     Node 1, Normal      196608                 0
 
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+It would be great to see "before" and "after" tables.
+ 
+> zone->cma_pages is also what the auto-movable memory onlining policy
+> treats as movable memory, so after a KHO kexec it counts bootmem as
+> kernel memory instead.
+> 
+> Let's count the MIGRATE_CMA pageblocks in bootmem from kho_init() on a
+> KHO boot.
+> 
+> You might wonder why we don't count pageblocks as they are made
+> MIGRATE_CMA in pageblock_migratetype_init_range() and
+> __init_deferred_page(). The reason is that, with deferred struct page
+> init, __init_deferred_page() makes bootmem MIGRATE_CMA on a cold boot
+> too, where init_cma_reserved_pageblock() then counts it again.
+> deferred_free_pages() also runs in several padata threads at once, which
+> would race on the counter.
+> 
+> Fixes: c609c144b0e8 ("kexec: add KHO parsing support")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  kernel/liveupdate/kexec_handover.c | 33 ++++++++++++++++++++++++++++++
+>  1 file changed, 33 insertions(+)
+> 
+> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+> index 38e65d210cb9..7cc87338df24 100644
+> --- a/kernel/liveupdate/kexec_handover.c
+> +++ b/kernel/liveupdate/kexec_handover.c
+> @@ -1860,12 +1860,45 @@ static int __init kho_kexec_metadata_init(const void *fdt)
+>  	return err;
+>  }
+>  
+> +static int __init kho_cma_area_intersects(struct cma *cma, void *data)
+> +{
+> +	phys_addr_t start = *(phys_addr_t *)data;
+> +
+> +	return cma_intersects(cma, start,
+> +			      start + pageblock_nr_pages * PAGE_SIZE - 1);
+> +}
+> +
+> +static void __init kho_account_incoming_bootmem(void)
+> +{
+> +	for (int i = 0; i < kho_bootmem_cnt; i++) {
+> +		unsigned long base_pfn = PHYS_PFN(kho_bootmem[i].addr);
+> +		unsigned long count = kho_bootmem[i].size >> PAGE_SHIFT;
+> +		unsigned long pfn;
+> +
+> +		for (pfn = base_pfn; pfn < base_pfn + count;
+> +		     pfn += pageblock_nr_pages) {
+> +			struct page *page = pfn_to_page(pfn);
+> +			phys_addr_t start = PFN_PHYS(pfn);
+> +
+> +			if (!is_migrate_cma_page(page))
+> +				continue;
+> +			if (cma_for_each_area(kho_cma_area_intersects, &start))
+> +				continue;
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+A curious reader may also wonder why we need this check ;-)
+A short comment would be nice.
 
-are available in the Git repository at:
-
-  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/ras/ras.git tags/edac_urgent_for_v7.4_rc5
-
-for you to fetch changes up to a95cfe28d0d96b68826498aab90e494b9f6bd22c:
-
-  EDAC/versalnet: Fix use-after-free in remove_one_mc() (2026-11-23 19:09:57 -0800)
-
-----------------------------------------------------------------
-- Fix error handling paths and channel name truncation in versalnet_edac
-
-----------------------------------------------------------------
-Prasanna Kumar T S M (1):
-      EDAC/versalnet: Fix device_register() error handling in init_one_mc()
-
-Shubhrajyoti Datta (2):
-      EDAC/versalnet: Use designated initializer for rpmsg_channel_info
-      EDAC/versalnet: Fix use-after-free in remove_one_mc()
-
- drivers/edac/versalnet_edac.c | 55 +++++++++++++++++++++++--------------------
- 1 file changed, 30 insertions(+), 25 deletions(-)
-
+> +
+> +			page_zone(page)->cma_pages += pageblock_nr_pages;
+> +		}
+> +	}
+> +}
+> +
+>  static __init int kho_init(void)
+>  {
+>  	struct kho_radix_tree *tree = &kho_out.radix_tree;
+>  	const void *fdt = kho_get_fdt();
+>  	int err = 0;
+>  
+> +	if (is_kho_boot())
+> +		kho_account_incoming_bootmem();
+> +
+>  	if (!kho_enable)
+>  		return 0;
+>  
+> -- 
+> 2.56.1
+> 
 
 -- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Sincerely yours,
+Mike.
