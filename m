@@ -1,98 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980340;
-	b=YAKOdMgSTkRnX5LaChEgfvqiD3HuDFqJ+93HVqDe1MUkZp4C741ZXwlsSRCEhahIL/QS
-	 tYpHQ0ZSHFALS2pk0/j9RmRxoFIuenA2Wg2+7BrhPLwgy0t/opE4AAhzc8Kr+8gV2CPOD
-	 cRpbc03Oea6KJ2xMIBTLP7YsPBcVvx7kMNbDzWIZECz9htj4b9E6AbMCeth52uip++1eN
-	 FxhSDm1vy34M5RFYq1tW9PvkTMuGCFkQlxp/sB/WiGKKFrUUJV9CQop46S5dm8bzZZ1OR
-	 PM72wJBm/9kei0mzwn+fQhi5oIyFv+rl6Hq44zQ7544z+FpS1B2gUcrVz91p2Gpsv7A==
+	t=1795980509;
+	b=F9ODBofxxA4RJNNhJytVq2UqrrCRD4t+ND2JhMjXqznJ1y4CGPYOodldor/8mp2zjleA
+	 j9iQEGLe3vVtemueJiruGhj5rNC4F1nP3IFYYN14KGR5UyQKY3IAsFcbvn4fKjaUPI8tY
+	 eG1VukUfxXYCc2c632+w6mLm6rd7kCG2aK0ngKemnIAvMzMgPues+j8NoUFhKfbDKFW5/
+	 aSQQancxfFL8JhJkjbjqi6SgxhcNTINJufhLkUizwSWHwMHxAbIqH8Ls7WN0kcfiQC3N7
+	 KpQDql98c46KaHVZpsOmE98zg32zo20xPshCve53qNdLsSHq4Ask0PGdiHRfEBCS0yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980509;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=weQ1MP23WLGxJ8R1KxsYs9AL1X14UDP6yGvqqKzZ7hc=;
-	b=lYvb1r+WrbabDVgQUEkunfDs/ail3YP6YtbhOt/Dw5agUpf/9ALJT+sJL+hj/AuoDwM+
-	 ITRhWFlSJ/2yBb0hr48Vi59iOKWrcCbxLAGk3eGH2IhkPgzSsncGbRL1BNLtDT+b/fKZb
-	 8Q5itCATh/c8p7mvOjNEPrja0w6bM140WeCB3kUXi6BuIV9rktJmUr+SMeAtdxEVbjMnz
-	 yIxVp2kqMdvCHhF/m99RlYyc7e86Hoevhs7tADwrWE+VN6GZjz+tL/588KOoOkF+BGBzY
-	 tZ5gYnQXOVe3VTXsxQ/x+0s9JaAi7wybvQFMVTBgkqc1J3YUA39j5JbGKh5BumUMIaw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=2B2WZsTlKYVs1fKMEGT/AHDuxdpoaHfj1b+mtMSiRf0=;
+	b=AzdI9vPrARE0cz/gYWnoQTDJV3CZe+zuO5417quH7TM6TsJg7uV75KR+x49XdpG6TSF5
+	 MJgaaTYARYjGV1my/bASo8y0x7tYmvhiW0JCYj93BP3Ka8OgDpCcTkxvy0H2FDAEraMYy
+	 3QlgCODoNVNDsVxz042huQYQwkOr/BZlx+TAyIS0ttqFYiqSwFo6i669e+ZU5EaOkIXfo
+	 p1YcM66hgHjAck0AjN12h2YrtLctPPVTYc4CNDyIKw1glNMj5qG1tXfYXBHkZW+9DDwbD
+	 aCVMMpOVhe7CxzF0QYmFhOAdpzrz5xrLgEIDQrXYSN/SmafEx69ZunMd/EO4NFqbOdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="sSz/NlxA";
-	arc=none smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jM2YKSLH;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67ACD606A695
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67ACD606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87451606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:28:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87451606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sSz/NlxA
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67da564d9f2so12400397d50.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:25:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jM2YKSLH
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae85add512so82861551fa.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:28:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795980339; x=1796585139; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=weQ1MP23WLGxJ8R1KxsYs9AL1X14UDP6yGvqqKzZ7hc=;
-        b=sSz/NlxABC1mTGYGypHh+2xq/yypXwwO7P0iKICQt/eoVfb8+LO2Yc+JJVsWUeZxx4
-         e4VP0s5ydzsbhJ8al5MzWW5mv4ms3O+pus+/vVHS7hQ9EIw2LrrzlbSc2vvdfvn499Wo
-         B3pcUCZjVb2cBm+ShJjUDkh5lcadyAZjNKUjM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980339; x=1796585139;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795980508; x=1796585308; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=weQ1MP23WLGxJ8R1KxsYs9AL1X14UDP6yGvqqKzZ7hc=;
-        b=VobH9FIAzF6jjYtK2NwRthi0YhY5OyJrZIX6iXLadFQL9dYRkEU1N0WjjgxdFB4UJc
-         M80u8054R06/6nZ2eszS4ja24NL2IGx/gR2Kx9ca5MuzWJKxDTLqZk87l8KzqDe83Rvq
-         GWQr3AwSomCxGKgcW9PCQPG7VQcQoi198XJGST0Z/XGrbdpPjPoTEtzJFNtTgUWRmSwn
-         k3VUHtyv/Igyfsx3VteudRD01c0bzTva9riHFGTajQmPibiPAFPgUS4h/dZX+hXDXevq
-         zjh4UPRf5ydtmh/Okc4pkyk5L7Z94/6fYbQ/K0YJQ1ZjSZbUcanHSEK41I5cUb23K8J5
-         pWaQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2PrmbXJylalsWrSzU7AEk7F4Nmgq03u3HOMjz64WfRD3oQyvYFwXbGivhZNiCsyRZaVzcUvu2JjXhd8A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8BZwfNV1y0sjINzvBzaFtlHchwXgn/VHgsa45ajuAUyNNRnpvr
-	MxaTgnyfNtcD3PASVRHcTZBmxap1eXG1l0Q5FmAhaHmwCyLisjgLFh2vIhP9MJa42Kw=
-X-Gm-Gg: AZFdTZdYqpc5izWxjx5nHtb6901uVcoxe7U+obBezB7ZAza56lc4Ua9DF3V0qu27IJH
-	No9QOFAvCvwVBKZrZy0J2HWd3ZbmDsenJjVPPibyZh3DxREZIr1nPCnIaLmBpyHfbHrH4zU2fpq
-	+Ku3xMKBh2Q4zRDfvt86qWhc/OpdFKZmMwaRsAiIQ9aPiNUa3kQm9ea5enV/VA0nN3QLfuDDWKW
-	BpakaUyoOzg+I6uS60nzglxCZffZfvaaxF9whHtYMpBmamGveIs36iYpOF+BniT10hgi1vwZua6
-	vytP8EmvvUEbDk1Tq+2oxSxoF9ZMRuMlEeYwRSxjbpOXZG4ukbwOTa2nqOHDiAuy+EZgxhpbQNh
-	cYFcrTOQi3J3TOt3dvG6UYt/ikkLs/K7RFhwzD+vQQMFPo7MOgPHKbZHf/Nkdh51JrfaNATbFhU
-	LHwOuSQDtmycROBRoZzvgv+FOSvyq1J4m4JBROmSatA8wQgkyZz4mJIomppP28oW+cIYlf/0m9N
-	MxNJyaX8OEFRKirmxLDsdcdYNP3wIe6+e550yxRdCNHeXZAUQYjryRncWwOCgqQuE/MHfjnIsci
-	eorg4u+eCk+yc14DG1SrSJZXgWge9POLMlPiuLaIuKVfvwr4NTMIT0sRQTSPLR+C6BJvQ1kzs8F
-	dFgUKQK1bcQHRVtvBvtDjsanhUyt+v9Bm4iKoOntR5MNiMy2P3u/sXYD9YYomHB5CCVDzrGHa7/
-	+wYWyxXi0zsq8kzsG42DthhdIn7ci+EeC/InJZQzM+xpj1bHHgUh9oHeD/on3mj1IPAstKxuGvX
-	FOLxi8IoeBLVolCinseRk8=
-X-Received: by 2002:a05:690e:1381:b0:67c:ace:30ec with SMTP id 956f58d0204a3-67df43d0726mr12171674d50.29.1795980339573;
-        Sun, 29 Nov 2026 11:25:39 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33d64a0sm14723789d50.22.2026.11.29.11.25.38
+        bh=2B2WZsTlKYVs1fKMEGT/AHDuxdpoaHfj1b+mtMSiRf0=;
+        b=jM2YKSLHHlI1mO7aOBqI1PpuKDM4r/Dg8D6vqsQ4Bv+uVmtyEv9XzCyajeIh5p6tvh
+         cH++mpRAI3ohpGG+BB7fRE4kOGfRWbpNgHj7P85O172t3QT1RBtTCdoKkR2FU/zEObty
+         re0LUKKpNPHg9RVDD54V3O7VJ8ZXKlUxDYTtUtt8ndr9E6vRWFOTRk8E4wCEUA0hk+qA
+         W9b3Ok/vwKNahMhbFa7qj4gKNbhQ+iSL4NMNMUqvzmIgGGBMxAmPS5phjdBdX2zHqROH
+         t1pYNYerAOjC+fA3iCeq1zixoAhusGNo95sGNo+2jofIuOwOoVFFBwnEAJJ8mMQ5vwKA
+         0pcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980508; x=1796585308;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2B2WZsTlKYVs1fKMEGT/AHDuxdpoaHfj1b+mtMSiRf0=;
+        b=MYoSayst1Ywai8qP24S9DSGJnU9YYajXkNnEb7jRzWKVt87Wfh16UOSE5eIgkBcjrh
+         k02HRxmUf5BMTnL9iHpo8IVPl5VHCDTUUzaabF3OuoCOKGKbPCQzDCnQkn6cfttDp8nw
+         pRIlnnXjUb9djBhZvBVb32+ivFJMaFcVr6nZYn1nw5XPR92rnAa4FMHGqKk/sMQxKREZ
+         dt0uKhhhWSGKsGKsWs0SM74/SX6WhYih/+ft2wmbqFdMvEd1bI0mfVDNiP38gEUQKC14
+         OLpwf4kNgKyxIv9CTdOBkeTkPNHz7xbMpyFGQFbD1sAWpCEma1c1vOL7TZSh3WUeFCwt
+         jQew==
+X-Gm-Message-State: APuU4Z8TK2msAa7y4TByUg4NKi0Qnn+fLQzCGeQV2eikxYaMEYfUTrgV
+	84e49LsiNsXXu1AoBX1JKvk3FHPJAhnF5ojlt+D+qp9DhTOgpOW0mEol
+X-Gm-Gg: AZFdTZddtyOcFXEKlYMECvPHTIq6BzJGCKSBHehn8nC70YVWlqT7dgozANg/AaQE9rw
+	00MXm0zcp6hJGO3/2nxOfbbP/lQyEEEeTjGOuVMrr9M5uq7LrK3qI4u94AzsZGuDVxjKNJvduFl
+	MeCamxCj/mBWsz7tMdmYiIAjHWwWRDoKEawj36jjTEozWuLhXbxJWrd6kut4uriPRhwx3Iuw6jK
+	nMBYOKh9VELDf4CaGSv30TuVaizqu+j1OpjAST0taUcWm0WCM1lgoBqf6eWTvPWwk9amw/T428E
+	+QKm3ppvjNGqbMuJTxBRfW74Bc0P9BJeeY4BZLPr61ezzvzmeJxoyBUNZVlVx9yIlcw6XtrWLPu
+	F2vrYiOIpQ1Hk9pGoszqyZmBy6k8+8OlGUmjSa8mSVLGq6QVJ/mknJW+rECDsxMZXtMQ8d1iLfc
+	wkzsXDI1G4/2gOOojlESB+MdTwzHQeH3nf9CI//6gMja/XF3gHThwJx0TpXbNMn3CHEFYtpEq9Y
+	YRJSpQkIXme6/ZUatSBs4MC60PLa9qhBK8Bky/IH4HOhLE6xQ2VSebFohA7Ju511JyqtEyhiIBo
+	3ik5ps1GIZcImvqXcErOzF+EY1P4FA==
+X-Received: by 2002:a05:6512:61aa:b0:5c1:4dbb:9fbe with SMTP id 2adb3069b0e04-5c1bc806a4emr8600482e87.47.1795980507633;
+        Sun, 29 Nov 2026 11:28:27 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.150])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.28.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:25:38 -0800 (PST)
-Date: Sun, 29 Nov 2026 11:25:37 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: "Martin K. Petersen" <mkp@kernel.org>,
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-	Christoph Hellwig <hch@lst.de>, linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 5/5] scsi: sd: Fix unsplit discards when the
-	granularity exceeds the limit
-In-Reply-To: <73aefcc3-319d-42a0-afae-7b88ac6594dc@acm.org>
-References: <cover.1795842371.git.chris@chrisdown.name>
-	<6e833f169d0c31a3a7da7581c68d4aee5d348ca1.1795842371.git.chris@chrisdown.name>
-	<73aefcc3-319d-42a0-afae-7b88ac6594dc@acm.org>
-Message-ID: <awx8MRiwQ_qh8ANm@chrisdown.name>
+        Sun, 29 Nov 2026 11:28:27 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: [PATCH] serial: 8250_omap: Abort probe on runtime resume failure
+Date: Sun, 29 Nov 2026 19:25:33 +0000
+Message-ID: <179598033550.2.3869535799399729825.pattern-ext-056.4@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,42 +94,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi Bart,
+On AM335x, a TI sysc module clock timeout can leave the UART's
+parent suspended and cause pm_runtime_get_sync() to fail during
+probe. The driver ignores the error and reads UART_OMAP_MVER while
+the UART is still suspended, which can lead to incorrect
+revision-dependent setup.
 
-Bart Van Assche writes:
->    Since this is a block-layer invariant (already worked around in mmc
->    and drbd as well), shouldn't blk_validate_limits() and/or
->    __bio_split_discard() handle it centrally?
+Return negative resume errors through the existing unwind, which
+balances the usage reference acquired by pm_runtime_get_sync().
+Disable runtime PM before flushing QoS work so PM callbacks cannot
+queue more work after the flush. Undo wakeup setup on probe failure.
 
-Yeah, I think that's the right place for it. sd isn't told when the
-user limit changes, so it can only ever cover the case where the
-device's own granularity is above its limit. I'll drop this patch from
-v3 and look at fixing it in the block layer separately. With the check
-in sd_setup_write_same10_cmnd() from your review of patch 4, a discard
-that reaches sd unsplit in the meantime is failed instead of being sent
-with a truncated count.
+Source review, x86-64 driver
+object builds with CONFIG_PM enabled and disabled, checkpatch, and
+ git diff --check passed. No runtime or hardware reproduction was
+performed.
 
->2. In provisioning_mode_store(), if the user explicitly writes
->    "writesame_10" or "writesame_zero" and this check overrides
->    sdkp->provisioning_mode to SD_LBP_DISABLE, the sysfs store still
->    returns success (`count`) instead of -EINVAL (inconsistent with
->    patch 3).
+Fixes: 61929cf0169d ("tty: serial: Add 8250-core based omap driver")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+ drivers/tty/serial/8250/8250_omap.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-That goes away with the patch.
-
->3. Pre-existing, but right above this hunk,
->    `sdkp->unmap_granularity * logical_block_size` is computed in 32-bit
->    unsigned int from a raw u32 VPD field. A large unmap_granularity
->    (e.g. >= 0x800000 for 512-byte blocks) overflows and wraps
->    lim->discard_granularity to a small value, defeating this check.
-
-Good catch. That one isn't specific to WRITE SAME(10), so I'll look at
-it separately as well.
-
-Thanks!
-
-Chris
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index ed0b8f1253327..53f9cc29c21ee 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -1537,7 +1537,9 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	if (!of_get_available_child_count(pdev->dev.of_node))
+ 		pm_runtime_set_autosuspend_delay(&pdev->dev, -1);
+ 
+-	pm_runtime_get_sync(&pdev->dev);
++	ret = pm_runtime_get_sync(&pdev->dev);
++	if (ret < 0)
++		goto err;
+ 
+ 	omap_serial_fill_features_erratas(&up, priv);
+ 	up.port.handle_irq = omap8250_no_handle_irq;
+@@ -1610,9 +1612,10 @@ static int omap8250_probe(struct platform_device *pdev)
+ 	dev_pm_clear_wake_irq(&pdev->dev);
+ 	pm_runtime_dont_use_autosuspend(&pdev->dev);
+ 	pm_runtime_put_sync(&pdev->dev);
+-	flush_work(&priv->qos_work);
+ 	pm_runtime_disable(&pdev->dev);
++	flush_work(&priv->qos_work);
+ 	cpu_latency_qos_remove_request(&priv->pm_qos_request);
++	device_init_wakeup(&pdev->dev, false);
+ 	return ret;
+ }
+ 
+-- 
+2.34.1
