@@ -1,84 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795920461;
-	b=UnxDBsabcDVexg4vCLpaJTwn4TgBIM9j87625lwmdEQEgEWznfuYRTLCogb8tej6QZGI
-	 cDRLxZ/YRTVXvewjGQ6SEO9j+pWXhcIFR2dkUMmThPJuY2P9cmYI5/5FffT3eAat0MU1B
-	 XIQ+F1KeHJEMBGZNgEhK4XRgr3ynoMeJSbn/I1B5y0LTEdjD/Xy4krax6yoybxuVkdZ/T
-	 3wFY7edqhFgtEMbaBaFUuSk0LRXDdm/5UUnDWrMHh8Ws9wjadAKP/cQGgaqS4KJbT88RY
-	 L8xrw6iB9H3YK5M5Z6omX+2Jj3V8/N9vTNTuBPqu28NJPDWU2u1XCkFZZX5KkOg5M+A==
+	t=1795920510;
+	b=0eOJFLoHLh0PF66pYrD/4tGp7iBBVVzwn7AKXAYyvVqkGpG+n6Z92LJQszDQuqWCeteE
+	 yuDwR0U64c5ownJufwuFgq8AvpK72qNLb/WXRf8ACC8lF6YxuAcsTav8Nt/kcTYdMaOdL
+	 JP71/oTEsysFh/DSROO5OnztvrnlM8n84kiPGIPrtdY/8zfbdoCMr7xhkS1hKZO+BlLUz
+	 cPx4qubGKcTIIJbOhQUGS7quPVomCSEnmJAOh4L1rbN14rT5r2zLE08RfH5JEtzhsICPn
+	 B8Uz4NgpLOzxV6yZvO4S+z20mKVJXLVN8Or07fH0/vLDMmFO3dG4TkdJl8hegduIDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:Subject:From:To:Cc:X-Mailer:
-	 References:In-Reply-To;
-	bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
-	b=1qATX1kovV/Mhgn6eXQq6dD6pwejZwF/WhPgTkkiG8lqm4M1lLdoRA6AFOzaLkPQZ9uM
-	 EJbO2rfpiTwVYNFwtNBCuvBPJ7mFbxlDrvnFSJVmFALVBZ9Ccot+lv1kOhApgGPTMpDvv
-	 jTgLelSLGNUz2RIof67uKS+uocGDNG8oR+kEhNIzzlV16NopG48yS8SVVvWHAZ43Q8pXD
-	 74ECZX+qXhDWVeb5ZyMlRvj0+IFXBQJaynynqNDwCdKXMrP8JP9Yp2BAv1XjOWcI3nTam
-	 nEJ+Hl5yNr++VKGmxGTLTdu1APMvYfsdFPinypivj1bDq1gL79VMF1ghplTSwm9nTiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920510;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Skv7skSHBXqxE/UtQuv4tmDyuGvrfVsSwwaWzvrFB1g=;
+	b=uQJgGqLA9k21H3pahop3GkAtKqC363J+xvA2/XD2QTd24ux25m26dWXNc7nFOECv5mqW
+	 Ajr4Ub/8q949hM7pDX7wsut/VmIZggVuN3jkWSJ2618ggTKNG+PwP5H223y6xoflr5xRC
+	 8Jj+t7liso78eCuk+6rgV26e4yLkOym3zALQuSr1lSSKcgjjlE8aHqHK83ssZ0Z1pSwKm
+	 mjgKZDr8ONNoPAvmueW7Q5KK5QhavoF7jKovp23aWq1yYul6HNCvFF1vwrPjUUTV8K3eI
+	 VWBzMDz2hIxs1aETUAUA+udyhW0sh9D0btM/WtVGWVKJ1cp11LHbDPmfwV+Qi4v91oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="td3/sl7A";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E89606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:47:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E89606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nTVLjtfU;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 00201606A31C;
+	Sun, 29 Nov 2026 02:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00201606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=td3/sl7A
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so8445233f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:47:40 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nTVLjtfU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795920459; x=1796525259; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
-        b=td3/sl7A+WXuvoEEo3h2Z9rc6FUdbuWy0Ivlw2vEzRaO7nupoRNHidLn23X0Jx/IyX
-         dAyrka2FGwvYNYJQLyzdeL9/vUr6f98tPF8fsCcwR7iuJoFfJHldLROzB94/CDglD1Wa
-         MSx6XCK2UHna/xJVwHUG/YbJY9qKXJXiIX+qBzc+gPkrSBxvt/cjPpijFYK1sFXB7KqP
-         5GKNjtsIi2XpeqXNWZyukNIscIVYzxQHgDZ8k/Gag/BFS4bk9HX3glHC0fu+MC9JZ171
-         jm9crWQfiRn+ults2Jo8ZWSUhdaQ/91LFzm9iEIEZnhmaPz9eRUmzoX3OgiIxDQao6Tj
-         Bocw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795920459; x=1796525259;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Msa9y+Lnurq8s3XHO9Afqc1ZAea1R/WIFQ63LMjBK/g=;
-        b=BD1N53NCIDX9dR62Dg+bE+615VkwPERO19ZeiuSMskxkcFrXohEhpgCx4sSlAaytdN
-         Qkp7XvTm6MiRQJVtRAWlKhgCfIjUFi6IRSvpe47449r3zK9cxZfAs+GCGe9N3ptqeOhZ
-         gowK9hTPz2eLkFs0/Ovj0IUUBVx9YvIx94F2b3nzMYM2x6CdeI1HZ48V0755CDDChauZ
-         N8GrKonTVG3q3kFLd294W/ICya6ZpHpzH2MjuQtxgbc/HutW1fQMKDAw5qh+tPKogZPg
-         PX5eVBTTZK8xy3yOaV9K+WHVfMNAvVfUSrBaDTQFxDXjTOHY8Frgokg3h5pPR5Y7Bc1x
-         NC2g==
-X-Forwarded-Encrypted: i=1; AL+hErFDrfHXXmeeXI+fUy7K8MyH5ffvijAPkcdBh4QTjJhuGN9+gK96ETUuLEiBHlTdFPn1bzXNOUH2vefoc5Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GdDPuA1FLO9zyA6WIVzI3msnSnIyKwxNfDMhkKPur0apyr938
-	RNqcvmhaCzPHZQEfjX82Zqe9QyUHZUCLBnYg0fShmdV8Qze5XAF9wLIv
-X-Gm-Gg: AZFdTZcGObWUFZk2WreMxYQ3hbDnJCCFSs5XvQPfGFRUEx42uDTypuB2FRxODZYsrt7
-	REVfjE2FewZwalfGCNUynQ6NghcIGM/3j8mAuRx/enVsvDpnRj05QbcBbxGhcaaDzSLoEuvUo8S
-	ZgsLrdQdAS4OQv5HNBwsYHIDJbg6fmPtZdGPht4sxZ9FA7htO3zLMekwXuQs+9PoPRN+a8N1Ces
-	ykotQHfLg+mIqken/kIdXGjQUenUAHUjugfutJ10LmAe1V8hYE3gf0vAQGUgKJXVtqB3M7SSdPh
-	yPRUKyheDkw+L0RCVtudN65ufQzBjQW2RHA1o5yz0Ob1WIoNBK/oN9/0DA0ydKszlxyVB+e6yCj
-	Gh6tEHyc5V/v182I0F+VsQD+2GSMdYHGfADwj76aTpfFMbRtuiB+1AapK1yQfByO63lKV2SbXZj
-	nIfgPg1S74ceER/RqzE8yOv92Dkv2nXSULyYgp/76WqviNEo8dTyKkN2fL7V/t/dZcv51O/rpDf
-	7ZAqhVD8mL5zoXmS8jocd1M2nJEfPErhc5YrKlq1v1bM7L0muyH/Ad5EHdMuDAARQy/k1wLlaCy
-	+4/BgZaqzahy0vIfw665BjLt7uiYMdZRf/35bHp2lNtTA9SqSc20FhdJgcX//mHJ1sZ4q7ULa2e
-	1UOM=
-X-Received: by 2002:a05:6000:188b:b0:4af:e519:cce8 with SMTP id ffacd0b85a97d-4afe519cf4fmr48254184f8f.34.1795920459360;
-        Sat, 28 Nov 2026 18:47:39 -0800 (PST)
-Received: from localhost (93-38-122-106.ip70.fastwebnet.it. [93.38.122.106])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm64385658f8f.14.2026.11.28.18.47.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 28 Nov 2026 18:47:38 -0800 (PST)
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=nTVLjtfUMyAEudh4SZnfzGgDip6FXbk1UryZ47XWJ+G+2vCfVk3p+nHCLShAFKNDU0WPmIVe/VwTq
+	 XDf672vxihctl0/B6UwHJy/cEiKG86zac0x9U33CZvG0HRNBlCfbvyh6KgTboSSSQFUPQZ24kIuzll
+	 oaTAEywjtCETINHg=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b0b9270f55-7047e;
+	Sun, 29 Nov 2026 10:48:19 +0800 (CST)
+X-RM-TRANSID:2ee76b0b9270f55-7047e
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b0b925a6a4-c4830;
+	Sun, 29 Nov 2026 10:48:19 +0800 (CST)
+X-RM-TRANSID:2ee66b0b925a6a4-c4830
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Stanislav Fomichev <sdf.kernel@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Martin Karsten <mkarsten@uwaterloo.ca>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: update RX queue kobjects during device unregistration
+Date: Sat, 28 Nov 2026 18:47:54 -0800
+Message-ID: <20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,61 +80,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 03:47:30 +0100
-Message-Id: <DN7CO169EDVY.1EYSF07L5VNGK@gmail.com>
-Subject: Re: [PATCH v3 0/5] Add f*_xflags_{rw,ro}_mask flags to the fileattr
- API
-From: "koraynilay" <koray.fra@gmail.com>
-To: "koraynilay" <koray.fra@gmail.com>, "Namjae Jeon"
- <linkinjeon@kernel.org>, "Hyunchul Lee" <hyc.lee@gmail.com>, "Jonathan
- Corbet" <corbet@lwn.net>, "Eric Biggers" <ebiggers@kernel.org>, "Theodore Y
- . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim" <jaegeuk@kernel.org>, "Alexander
- Viro" <viro@zeniv.linux.org.uk>, "Christian Brauner" <brauner@kernel.org>
-Cc: "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
- <rdunlap@infradead.org>, "Chuck Lever" <cel@kernel.org>, "Jeff Layton"
- <jlayton@kernel.org>, "Jan Kara" <jack@suse.cz>, "Alexander Aring"
- <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, "Andrey
- Albershteyn" <aalbersh@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
-In-Reply-To: <20261129024233.2361718-1-koray.fra@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
+calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
+(such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
+only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
+while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
+then leaks the extra RX queue kobjects and their netdev references,
+hanging unregister with "waiting for eth0 to become free. Usage count
+= 2".
 
-...
-> [4]: https://koraynilay.neocities.org/linuxdocs/fileattr
+Update RX queue kobjects under NETREG_UNREGISTERING too, matching
+netif_set_real_num_tx_queues() from
+commit 5c56580b74e5 ("net: Adjust TX queue kobjects if number of queues
+changes during unregister").
 
-And of course I had to forget something.
+Found and verified by unbinding virtio_net with XDP attached in an
+x86_64 KVM guest (KASAN + NET_DEV_REFCNT_TRACKER).
 
-https://koraynilay.neocities.org/vfs-masks/fileattr
-				 ^^^^^^^^^ correct link for [4].
+Fixes: bd0b2e7fe611 ("net: xdp: make the stack take care of the tear down")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+The root cause was analyzed with the help of an AI coding assistant.
 
-> [5]: https://koraynilay.neocities.org/vfs-masks/overlayfs-fileattr-bugs
-...
+Tested on x86_64 KVM (net e1055cbfd6eb, KASAN + NET_DEV_REFCNT_TRACKER):
+- before: unbinding virtio_net with XDP hangs ("Usage count = 2");
+- after: unbind with/without XDP and with AF_XDP socket on XDP queue
+  all succeed cleanly; W=1 net/core/dev.o clean;
+- not tested: other drivers, CONFIG_SYSFS=n, non-x86_64.
 
---2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44
-Content-Type: application/pgp-signature; name="signature.asc"
+ net/core/dev.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/net/core/dev.c b/net/core/dev.c
+index cd0796a1dbf..09047ae78da 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3341,7 +3341,8 @@ int netif_set_real_num_rx_queues(struct net_device *dev, unsigned int rxq)
+ 	if (rxq < 1 || rxq > dev->num_rx_queues)
+ 		return -EINVAL;
+ 
+-	if (dev->reg_state == NETREG_REGISTERED) {
++	if (dev->reg_state == NETREG_REGISTERED ||
++	    dev->reg_state == NETREG_UNREGISTERING) {
+ 		netdev_assert_locked_ops_compat(dev);
+ 
+ 		rc = net_rx_queue_update_kobjects(dev, dev->real_num_rx_queues,
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawuSQgAKCRDmj22qf5IG
-XGkRAPsEQIKTw9jQMSOJEVyq+lWPDBymiyIaGRxCy4XCrSCNhAEA6qucYhcj65pp
-AV+gigiVTqiLvrc72bQitX3xl08o9AQ=
-=/3QR
------END PGP SIGNATURE-----
+base-commit: e1055cbfd6eb578417f3ce983cf44462e8465267
+-- 
+2.43.0
 
---2648e8354ef50a834f504b04ca2401bdf82b4ab542bb085c44555fe89b44--
+
+
