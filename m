@@ -1,64 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996543;
-	b=UiH+gCDrTrwfIAGGuyw20GXQNcYgqEuhKlxV5NTM8mRwKzMUAqGQWtoMgvpHwzIrU24S
-	 68wLKqaaCTctjH33D4SZfkZhj8z3YLJtb104ir7xUuljSrtOY9wX0TH4ApJL7Umqp4d67
-	 kv0pPIENk+xCBf8L2Wr7/DdewYgkTJNXOggnKPHkg9oKoQQNQmU0ASDE1ZxpobmF+Y2ZX
-	 UtruRheGwkAfIDN7k0mXPT/9cJDwc7yfKzLNeXGjL8nf2J8c9jJtYBBYaKP1/EpZiHdZl
-	 S/pk+K1Bo0nSno30E2//Ti8bCAsrKa8kJlRiezsYb71xvog3E+tbVQHBPDwU4mCRqFQ==
+	t=1795996591;
+	b=Dg4WYUeiDRmhyYDFG0N1UnRhI65O7G6Q7asbSsNp88gLtq4Y2E3cdrr2DJjG85v0VpQ0
+	 srS+KQOF4qdD9ZCWsmM7Dt5wGEJtl38k+R5KNdqSBDV0FZ676ojTMifRlo8WxWNK1MOe1
+	 xbCAxXo3g+fY95uQ+Ayl/bCHb30LO9aQEic4HMdT0QYuwawcxQKd7kLfOMdFDw2tq5zKY
+	 Bo8PxvxuKOmHd3GJOXj8gupL73FyU2zsw7xaiOV7izJEaCti90YI/IUBObf+xJLK7oIWp
+	 tRFdLAcpDjfLKVSM1Buyv2Rom7jKHMwnw7ZAkYwY8Z3sDfxjToGOroZIQX2g/CC4onw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996543;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996591;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XNoYsLtDBa38S0ZDfA3Fh1LxrwGynH7JJsZPOWeEYQU=;
-	b=kLc0vNOeVV8y7Bc0OZ3vtKiiw3LTZN1wWLjR+3svLoDsoSRT+q2AiHXYFOnBiWc3pVjE
-	 KjZbT+B+bB+cfc+m5445CfkMJTTI8mthhKvgwKBk/bH/YbOrH1K2hm7opcA8UaQv+bk9m
-	 1VqNGie2wqbBHDeh0lkzdPkALt+qLz1JaOxia+LZm6ycWeHDS3ZmgSaNE8BZeIwQCprJ8
-	 eTU9P8K4qsA27Kladu20+LJ036JdU4pmVdxIX4ROcJvvh9l7yqZm1zqXTvLvW2l2r56qe
-	 SCwxfCXvYUI4/i478ki4R33Qhg/RUzyTRu3NT1Iai5IQq+ieWvAczF3UgYFa0xzKqzw==
+	bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
+	b=Z2QaiH2L+u1vFXlFWPjXGQ4zQZMJeE99Z8aYlHdbmFhLkIHUWLGPPhLf/NzFlrYQ1cjK
+	 DPtiU78swk/2WyW2lBNksJk66B+FMKxcQKPPtUAoRiBjiSQ+Z+J9+gYhEvl7GQ6kQ90Yu
+	 cKJNggYCmsTBUvRNSlBajlAAA0uI6dgr6FMoT1ZxN13h6PcPTzOUVWzmzclb1YIJiwzNB
+	 SeH7SWcmiEM4b7VBj/bO6I6zk9vJdoy+3VMmlYdYIHIImYE/FG9d4TBvUVRz49nsa0nGH
+	 KB50UZ2zGiG1EknPvCsn40fqYHiv0PnIrvGRhUbo6Snie7PWCoX0A+w3R2mOtQ6nEKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="Bj/1wzRd";
-	arc=none smtp.remote-ip=109.224.244.108
-Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WTtcm97o;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DAE606A683
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:55:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DAE606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B009606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:56:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B009606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Bj/1wzRd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1795996541; x=1796255741;
-	bh=XNoYsLtDBa38S0ZDfA3Fh1LxrwGynH7JJsZPOWeEYQU=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=Bj/1wzRd5GiWICy1DbysoLkr3pTmJuINQU2G9t8okq+L4H27nuQprcSnWHyX28ho/
-	 a91gpvVce5Z+FC6T0RRYyeUXX696lZ65OH2u2S1z8thnbtk2iEDFLfIQcJ9U11F1ZP
-	 b2GyPTHXOkN52bsxGFlsjk9Sxo7lFQEUDupbMwrnu0uxy9v6U99QP2TgiSXZrkABrc
-	 If9KUGIdU3yAqcJuZeJx/i6+botHfe7aE5rxoe51DjxeoiDtTq8PxJPaH+C1gk65d0
-	 dJG5taoVoeX4uL9XuHuhSsUHKpMbZ1ZD0z/TRTVevt4QEJABwPn6x86RBQStRycr6c
-	 1ex4N0tly1JmA==
-X-Pm-Submission-Id: 4jd3tz0qBKz2ScP5
-From: Miroslav Cimerman <mc@raidlab.org>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>,
-	Naohiro Aota <naohiro.aota@wdc.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Qu Wenruo <wqu@suse.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WTtcm97o
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c50ac25cdd4so1222769266b.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:56:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795996589; x=1796601389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
+        b=WTtcm97otgyjhuOPOY6n4jONAC3R2Gp4RvRVtcX3bQK8XlBgifeAY4gCyObz2zWkz8
+         XQxQQuuGSeUTEVzaTs7d3gBSI7MQGsbLtHETcfBGUmQjxuXUbgfRN3WusyZjvnDc3KSf
+         huSzFuOMdqGgpszYZxpt6x5U9BOsisW6ncnpyBDJzXXI2LsNyT3Fx2o8G4KeORsT6HIL
+         Wn3Fw8zpdMNRlAsO85xdEEYQg5SX44RrLAf7jDARYFz8XFvqHQQXFWGxsn+AOIJM4LO3
+         6pYowa3cBrrL4Ebo3dSchROZWJSq3uVvz55bQ9oSL9NxZMz33+PdURi+vPN62BYYhb4B
+         l91Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795996589; x=1796601389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QBIE175A/RDFGP0Yr3VVsfhZOS1Fs9ztV7cW3J1TM+o=;
+        b=Quq8BiqSnNsj78p4cd75NDqCbSUjTbvuyfuPYgeEC6ehtVgSeykMRlj4P6qQTAQ3xu
+         XKLwJKZ5tUlauhaQ/BlfkOPpblMk3n4kAZTXig9PWsXsKE9aSXElg8rwa7CH2KSPcikG
+         di5Vl3DMa6GSmGoVkXkIckxOTvDXVKBDR2vUeRnbmUFeV01GIUm1hnPmxE7p7qTYOm6c
+         u815gO37X5VvJdEAfKupGGKqeITskb87epHFfN28yM3rkOBauQ8AKi4rQYkOcLw92vYO
+         op7zMrFhDRDm0u/v9ui5Li/Qu/EKUei9gcMK2vfluyNInkAsPXqggmH9o31A4k/HH0x/
+         AIXw==
+X-Forwarded-Encrypted: i=1; AL+hErGL3r9KSXoXyjQu7l9WH61Q/0pmKkm1XB2YmVbSAQNW+lyMd8SK8N6tSvIgD9uHCGXVLJi5IMRIMcVDonM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+55qjhGArRAqy52TtJBhSZXJBgbwBabSwm6g3TTndzG+uY+QQH
+	ght7pkw18yf+h4eSIPqKE+79Jo07CFZx1xTI4xfJ+DKA2t+Ujzqov66t2tyKqrrAsbPcx1qLMuZ
+	YT98Cja8j
+X-Gm-Gg: AZFdTZdGiW8LI6hOyKVu5zKPyKNamkzaApmbe6rLHZUp3CDnKcjZmeviLOIlY50Py0g
+	KERdMkp+I3yTgVhdbYE2roSam240VpwYyPUuxbyZKXgbCztTpu1YWNha9smvkopny24GsNWrinc
+	cSACS1LF5IeCLz9eGmBXcxDyJlukIXZgwozFK2olK8b+BUEiIQSzfQxn0+TfKaZJFzabsVArk8r
+	9N17I52UonTTJDVt0qEm0y1iCKrK0QuFtrEW+lSlArnziRCBsdXhBw4FUjI+oe2/zmAkxxjXEWt
+	bO006gUFQmrHfdub1pyrPYbCuLIvWzDVPsixaG0oUO7f+VLGyrES/4q0I+NVCnWx27pIvjCxtbv
+	yn9RDadfSPJZt0K7BxrsAZxwUwFKVlayHvVDaY2wovidIliDoD/dqZ2lewIDgr/IBR4B4cQG6fE
+	IXGXfrDCjlGZonoXz5O7mCsdKSi8FjrWWrQCXS0NKbTDJ+QFV3+ZXzbWazmO/r6+AG1lpHd82IL
+	UURW0SBdIc5eYJebOASN5jZWhq6ZJ2N966S6IsJeeZsDW5LF9Z00IsU82Wpypljdn/KGA6jBNbR
+	f4jX1eWwcQHBeL6Dn5v3konRyyEvXcpLCQLpuiFIUbsMku1oT7Nz7MqVbcgY2MC8+h5H43O53Fn
+	jMLGuHIU5GgRIAfTGn7Tn9RPXzQRYRkZWe52sHidAZHb+VtIleygAQjbIm4G7l36caFEjAUKfkr
+	3OBRIQcM+nbrxicbzgTzyYnjSQJR5nzT65WKUlIuU5//WlvIh9fvNiQbq8INzyhPup6IfC/EUBj
+	Oi2TkHP2PyyQMGBHntiqcH5DCSjFTTu+sBfGGzZ9ZgF+TSDJ/kVKWkqD6zCCN4Us5ee+zfsYqMs
+	etRDYnBY32hr
+X-Received: by 2002:a17:906:d553:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c513a3ab1b7mr2392607466b.3.1795996588949;
+        Sun, 29 Nov 2026 15:56:28 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513a8678cdsm1076983966b.0.2026.11.29.15.56.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 15:56:27 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+	George Moussalem <george.moussalem@outlook.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/3] btrfs: zoned: wait for zone finish works at unmount
-Date: Sun, 29 Nov 2026 23:52:25 +0000
-Message-ID: <20261129235226.459661-3-mc@raidlab.org>
+Subject: [PATCH RFT] clk: qcom: gcc-ipq5018: assert SYS, RX and TX with the UNIPHY soft reset
+Date: Mon, 30 Nov 2026 00:56:26 +0100
+Message-ID: <20261129235626.184587-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129235226.459661-1-mc@raidlab.org>
-References: <20261129235226.459661-1-mc@raidlab.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,124 +109,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btrfs_schedule_zone_finish_bg() finishes the zones of a full metadata
-block group from zone_finish_work. The work holds a reference to the
-block group, and nothing waits for it at unmount. When unmount starts
-shortly after a metadata block group became full, the work can still be
-queued or running when close_ctree() frees the block groups:
+From: George Moussalem <george.moussalem@outlook.com>
 
-  close_ctree()                     zone_finish_work
-                                    waits for the last extent buffer
-  btrfs_free_block_groups()
-    empties zone_active_bgs
-    ASSERT(refs == 1) fails
-                                    do_zone_finish()
-                                      drops the active_bg_list
-                                      reference a second time
+GCC_UNIPHY_SOFT_RESET is mapped to bit 0 of 0x56104, which is the bit
+of GCC_UNIPHY_AHB_ARES. A consumer that asserts the soft reset of the
+UNIPHY therefore resets its AHB interface and leaves the SYS, RX and TX
+resets alone.
 
-Without CONFIG_BTRFS_ASSERT, the work then drops its own reference on a
-freed block group.
+The soft reset is the combination of SYS (bit 1), RX (bit 4) and TX
+(bit 5), the same bits that GCC_UNIPHY1_SOFT_RESET uses on IPQ8074 and
+IPQ6018 for the UNIPHY at this register offset. Set that bitmask.
 
-Wait for the zone finish works of all block groups once no metadata
-write is left, in close_ctree() and in the error path of open_ctree().
-
-Fixes: 56fbb0a4e8b3 ("btrfs: zoned: properly finish block group on metadata write")
-CC: stable@vger.kernel.org # 5.19+
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Fixes: e3fdbef1bab8 ("clk: qcom: Add Global Clock controller (GCC) driver for IPQ5018")
+Signed-off-by: George Moussalem <george.moussalem@outlook.com>
+[julius: reworded the commit message, used GENMASK() as gcc-ipq8074 does]
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-Found while preparing v2 of 3/3. Tested with a test-only delay of 3 s in
-the work and an unmount right after the writes. Without this patch, 4
-of 4 runs on the metadata path hit ASSERT(refs == 1) in
-btrfs_free_block_groups() and then
-ASSERT(!list_empty(&block_group->active_bg_list)) in do_zone_finish().
-With it, unmount waited for the works in 6 of 6 runs, metadata and data.
 
-The flush runs after btrfs_zoned_release_dirty_metadata(), so no later
-metadata write can queue a work. It runs before
-invalidate_and_check_btree_folios(), since a queued metadata work holds
-an extent buffer.
+Notes:
+    RFT: a run on an IPQ5018 board whose UNIPHY consumer asserts
+    GCC_UNIPHY_SOFT_RESET is welcome. OpenWrt's qualcommax target carries
+    this change as a local patch (from George), and its IPQ5018 UNIPHY PCS
+    node references this reset; I came across it while moving that target
+    to 7.4.
+    
+    qcom_reset_set_assert() uses .bitmask when it is set and BIT(.bit)
+    otherwise, so the entry as it is today toggles bit 0 only, the same bit
+    as GCC_UNIPHY_AHB_ARES two lines above.
+    
+    I used Claude (Anthropic) to help write these patches.
 
- fs/btrfs/disk-io.c |  7 +++++++
- fs/btrfs/zoned.c   | 19 +++++++++++++++++++
- fs/btrfs/zoned.h   |  3 +++
- 3 files changed, 29 insertions(+)
+ drivers/clk/qcom/gcc-ipq5018.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index fde9f4c4ea11..8f4f97e492cb 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -3867,6 +3867,7 @@ int __cold open_ctree(struct super_block *sb, struct btrfs_fs_devices *fs_device
- 	 * kthreads
- 	 */
- 	filemap_write_and_wait(fs_info->btree_inode->i_mapping);
-+	btrfs_zoned_flush_finish_works(fs_info);
- 
- fail_sysfs:
- 	btrfs_sysfs_remove_mounted(fs_info);
-@@ -4635,6 +4636,12 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
- 	 */
- 	btrfs_zoned_release_dirty_metadata(fs_info);
- 
-+	/*
-+	 * No metadata write is left that could queue a zone finish work. Wait
-+	 * for the queued ones, they still hold extent buffers and block groups.
-+	 */
-+	btrfs_zoned_flush_finish_works(fs_info);
-+
- 	/*
- 	 * We must make sure there is not any read request to
- 	 * submit after we stop all workers.
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 0277b2a48a73..a4a5231daf9c 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2892,6 +2892,25 @@ void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
- 	queue_work(system_dfl_wq, &bg->zone_finish_work);
- }
- 
-+/*
-+ * Wait for the zone finish works of all block groups. Unmount calls this before
-+ * it stops the workers and frees the block groups.
-+ */
-+void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info)
-+{
-+	struct btrfs_block_group *bg;
-+
-+	if (!btrfs_is_zoned(fs_info))
-+		return;
-+
-+	for (bg = btrfs_lookup_first_block_group(fs_info, 0); bg;
-+	     bg = btrfs_next_block_group(bg)) {
-+		/* The work is initialized when it is queued the first time. */
-+		if (bg->zone_finish_work.func)
-+			flush_work(&bg->zone_finish_work);
-+	}
-+}
-+
- void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg)
- {
- 	struct btrfs_fs_info *fs_info = bg->fs_info;
-diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
-index 2225090839f3..e0934a93b06b 100644
---- a/fs/btrfs/zoned.h
-+++ b/fs/btrfs/zoned.h
-@@ -92,6 +92,7 @@ int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
- 			     u64 length);
- void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
- 				   struct extent_buffer *eb);
-+void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info);
- void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg);
- void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info);
- void btrfs_free_zone_cache(struct btrfs_fs_info *fs_info);
-@@ -260,6 +261,8 @@ static inline int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info,
- static inline void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
- 						 struct extent_buffer *eb) { }
- 
-+static inline void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info) { }
-+
- static inline void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg) { }
- 
- static inline void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info) { }
+diff --git a/drivers/clk/qcom/gcc-ipq5018.c b/drivers/clk/qcom/gcc-ipq5018.c
+index 37ccdc44a8..d081c4d8b4 100644
+--- a/drivers/clk/qcom/gcc-ipq5018.c
++++ b/drivers/clk/qcom/gcc-ipq5018.c
+@@ -3653,7 +3653,7 @@ static const struct qcom_reset_map gcc_ipq5018_resets[] = {
+ 	[GCC_UNIPHY_SYS_ARES] = { 0x56104, 1 },
+ 	[GCC_UNIPHY_RX_ARES] = { 0x56104, 4 },
+ 	[GCC_UNIPHY_TX_ARES] = { 0x56104, 5 },
+-	[GCC_UNIPHY_SOFT_RESET] = {0x56104, 0 },
++	[GCC_UNIPHY_SOFT_RESET] = { .reg = 0x56104, .bitmask = GENMASK(5, 4) | BIT(1) },
+ 	[GCC_USB0_BCR] = { 0x3e070, 0 },
+ 	[GCC_USB0_PHY_BCR] = { 0x3e034, 0 },
+ 	[GCC_WCSS_BCR] = { 0x18000, 0 },
+
+base-commit: ef922b721a5e99348fc1f5801fdeb427ee14ee9f
 -- 
 2.53.0
 
