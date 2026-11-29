@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795955577;
-	b=mo/tujW/ORrGgvm9PFKeiOykNuhDU27O5zQdwYEMGaLupeQIiqXGqE8/rPgG5tblzsA/
-	 12sIGkHfSqLoF5h0/TC8zgwnBHeh2e6uDWpdG5bHt+ypnCdDbjSVD6FbO+7H9Ke3fygZN
-	 KMUIgw+iUKRQb3++OqhVvkxTweo4yUVFCPnWWzhvvhkLhaoFVo7eusVq7ywwiGhzY7PVY
-	 yGOvKoh3w5ktqAzsDfVwoMgPXkLKgvPcPwsY10vd2ErsOZE/GEmhoF5fjS3EZpt1ueHYt
-	 fWxw4CEMKvrQ6CdGDMl5CmuzYlk+/n42CMoZ74RpCfFrAc3pEVhVjbLU3qcTuEc7qOQ==
+	t=1795955578;
+	b=1av6AMezKnnuW8IIHhA72Bdfpz+CMllkJ0JYBEosp3iPEi2JYLMIMY40g3PbM0OoEWik
+	 mDRaDTuAxQbNCWps1rsfAUZnUqocwlqgkzvToUWGHw6KtXLUEu7yzz7bOPTXGsqRrSKI0
+	 fjEEL/B5RYLrsMYPyv5xVzq6cwz23XqbKPFoApV9KHH4L8hV8KYruxLxTaKBUrtNW/7MK
+	 Qnca34pqbEEq3DDUh1yoTJtrsTunNkT/x1es5Z10LO/GhnJZJK9BZZbXDyMPoo+uRYUtK
+	 YBeTcQg9H8iXDojg42HTV+AnBZwAsVGu37tL+lCsFQzDxT1+G50NlK3fDXMRROTvKxg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955578;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=/pB1cA/a4fwj6ncEkPzBPPPFNvhA49MTPNhihJh4Mns=;
-	b=VlVvUQoYB/jwIhCzVXj+WpLwkmQQ9uEahOcOl2u+TbwUAvcQt92FLbkTRfT1/YW1Z5Th
-	 WANNdS0kfrGd9+n97Vw7uOgagM4LQFEf6PkXYgboGtYhIUwkS814DRzzRUpxXPqi8P1d8
-	 kYToGeSlovOZWhDq/H6I/iT1ffuk3FEiycWJq1sO1YJSWmAVd17Tx0eKEcMExw7VXmJu0
-	 1l+x5DwGnRCKJoNjEaf5Z/xbkdMjJUqXahVSIeync6MFFe32e0oQku/nqhpwFYCc5gVzD
-	 pGOHGcXZOy70V5gN7I4NC5gaxwrsgXcxTf7af+E5fLKOIzEL4oF1Q1+ibiExCBg6bkQ==
+	bh=SayhieKg5U+9isJnZ0iIx43LA8N9lfy+ykPDrwBPxmM=;
+	b=VR4zl31ReFb60BESMWqOv8sBANCjnwLjKe8dNKW9eBgI4cS6tlrzjVoTruNf+qq6AU2T
+	 CPsoEbnU2aCmX+f2UbjVghQHdu3Ak3yIe6y5QqMACI+DQwI+DgfoI5KD+BbOh+zzlec2Y
+	 zNhKfZ4Qe0m6PeXIIKmRTcogAO3SVmvT0N6MIqtCh+CykWpVLTvfj5UT6/42yN1Fmp1KC
+	 BnIsOjFP4azCdQqNDinMXzHFvSh+5nF3ra4eXqj7NPtrN8m5PvPVe4yo14b3rjR8/t90l
+	 5Br6NynF2+Wrr037kN/9XhCTcy+239i91f9fT5qqsxGQ5YOoDy60XdAeJ/Vps0NaBDA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jLZ/ucCM";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KebE2yX4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B05BF606A687;
-	Sun, 29 Nov 2026 12:32:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDD0606A682;
+	Sun, 29 Nov 2026 12:32:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLZ/ucCM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KebE2yX4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955577;
-	b=kbqc6RO1Du7zIxxUA67wLCuZQKt5TA6L2z2BbrSggSNBA7Rh3JzoSXaZH72F7Z+Rrj34
-	 YIQCLpTtO8xyI2RrjYWoXfl/8h0zQtYXapr2ACZJrtTUnFP5v1sYYnufMtL4gVIA60FEB
-	 HoJzDAvhSMFnukXTTD2lbbACaW58mlHxWl4NSByWzrhl7nWRL4bdBXm3Fb13u6VR3QsNQ
-	 OYpRSI+kQvKkA96zhM8/GbJ2zm5fPO+loQGAsIakLL1pUbpfRYduKcji0moRRSrEYvNsk
-	 WEGpmZcWnnjhUbrigcH2d7j3NdqGJoP61Ifo8A7UwItZpWyoCtQo81VavpbRDlp1nyg==
+	t=1795955578;
+	b=P3Zu5+VlAm/ShB4MggwviGn1JqhBPsUe+rguQHMUb6jAZDGm4nah+ZNq6PvCUMjYhsij
+	 cPGu45jAPRvEmbluoAU5g+PYzv13WKXKvucC435d+cdQgOXmYDViTygnh7TdD0TyX4l5A
+	 wuKzlEM9jobZ85i+Nv1miyyW2HjMOJp1K+uQveUI9gUuyiIOxYwwAY1IoVMcB85XJR1vy
+	 ueRSMYae7R+ckkzMkakDhkVhEo4hLPieV/XogTjqbHL0R6nGuQwROSVyIwt1WfR5dzF0z
+	 rtamdzieYjlKs/xBae6886Ait7cESZeooYlqvcePnmMo+qXJJeKzHDyaVr9eqSGB/CQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955577;
+	c=relaxed/relaxed; t=1795955578;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=/pB1cA/a4fwj6ncEkPzBPPPFNvhA49MTPNhihJh4Mns=;
-	b=iwkS90MFBxte72dHh9YEoyLq4s6/DTj5TbiVyfRQlbEHbO9ZzZYr2UunvAULcVPljqGA
-	 AuIJy70qRmfM0J7AW69UcsifZC4e+NIa9Qi1yn+ctn62nBJQ13kL4k19XkfeG3s760aiW
-	 OArZ9+Q6dIj7JsflNaUTRmB1hMzSvDuFZxSmvN4GV3R6fZ+WwGrVUAsM82rDluJAEx0LA
-	 qW0XQy70H9pQukR3dxQ+woRZKyVX7jD9pStW7wRhjhxCrAdcdP2BiV4u9+e7Zt7SEDfYM
-	 /6TRt597PPXMSiOwVd2NKlzNCWyTQfxWWPPRCepVtjESjxiP88qLTQo5BXfdw4wD7VQ==
+	bh=SayhieKg5U+9isJnZ0iIx43LA8N9lfy+ykPDrwBPxmM=;
+	b=Uyg7n+KF+fTX6Hjb/jE02KNMhydH597qBLMIz7R1vKD63xjuOLjGytHSgYYIiMzwWtuY
+	 Q6YELGLw9DXsWkxOqLn73spfuX9cse7Y/t+o2vlTE74FNWjNprNt/n9gDIGuG/EQ2pK5F
+	 AieCH6OIby9O1aQyDANAw+IgiBXEo/vUbpDsuriAnTvO4rKEIJriR6FldFxAHY60oVDg4
+	 rtbmO+HnAmXA8YWErDi54n0xJrKRxMyJOIhwiRZwKxvl5GOSZY24T/ush/uA9WMj5gJQJ
+	 p+OFyTW/uBMDbxH+QfLop1e2lgUmNUF6crE9Y8ygsZSbIr/8b5I9usYucHlCSDXHM0w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EA6B41F00898;
-	Sun, 29 Nov 2026 12:32:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 441741F0093A;
+	Sun, 29 Nov 2026 12:32:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955577;
-	bh=/pB1cA/a4fwj6ncEkPzBPPPFNvhA49MTPNhihJh4Mns=;
+	s=k20260515; t=1795955578;
+	bh=SayhieKg5U+9isJnZ0iIx43LA8N9lfy+ykPDrwBPxmM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jLZ/ucCMdg575+heSmNLhSjNdA1w+N/T3JN9/jesBp5t1SaSM+GmbWD6G/AATny61
-	 sGIATYkgzJ0YlD4dmWuhAutlU4IHX3R9fXl++Oi5ltVHV5hBXwS9jWYs1xVuo9wOiY
-	 6ywLEf5+BwUs9C9ZLgyjCPW4V06n/5FF0s0UMlL2/Ydl2LjiQc6+T+W0KDsZVCsNmq
-	 tOh2j1V2DnrQT5OFWybd+GIBICOY+InM9oedzSEeFM+3ZEgMSSltZrvsAfDIWblTNV
-	 awU23XzuThQQguotSi9aRvpKf4dichbnf9jLFr2bk7LdCGwrW4FoWqfU2pjbXIBm2V
-	 5uqQE93fav0pw==
+	b=KebE2yX4u9IMQW2OKXig6V3Me3ZP/3Os3Hric0abAQ5OfwKdEb+zb0Cf1LnzqDGfF
+	 Bz4+bux78PtwOLcHEXfLVqK5Gj01bsPVOMnBVGsa/sXVXk/Epdle1HEk0xOZ9FeiI+
+	 SEeYgZGx/S8D44yH4bbVgb4dK4tcAU/oLBzJGXRuunyOdbUWluOSBOR9Spq9PZfMfI
+	 SLIoyLoaJe1Pszls40ZOH8NNTUKQErK1vdyTWBymkYSuOsEiD95R5A9/JVMUdEAKvl
+	 vkH//jg9UdLrbYJCKXtIGHbCiHYg7J7iN0gTw5OcuoQAom5dAWqblbYuH9/QywB23b
+	 Mk2IFURXbMYpg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9E61A4E4A5;
+	by lkml.kernel.org (Postfix) with ESMTP id E527B4E4AD;
 	Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:21 +0800
-Subject: [PATCH v4 09/16] drm/spacemit: add Saturn DPU KMS pipeline
+Date: Sun, 29 Nov 2026 20:32:23 +0800
+Subject: [PATCH v4 11/16] drm/spacemit: add Innosilicon DP/eDP controller
+ bridge driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-9-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-11-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -111,11 +112,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=32964;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=87847;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=9DgFbGELxMQQZ01YUycT7PRRtZIbK1UfbWWJX63JnX8=;
- b=EYi99Q8q06GcPDIRFsCPdbmFV9EXqSBzYWhXf5JTTVBeJhGF//p8oiDgIu9F1u5EN5Sc9L1at
- W3M0H0xIguFADTFUKf6zDZUtYfs+uMJJqLvQXFsu1TQIVdSU/TWeeMw
+ bh=yKcQ9SwHWgFU8vbuFtihOrD43vth0+3JH/JiDQOE5l8=;
+ b=GC7a93Y2EOyiIPRAEPsUONOG1HEYm/9qlFWcG40D3/531Up66v+3VbMSOwOhKa4+hm0YEPBTi
+ Z6aPzkRWKOyALIvr8PGU9AFucA8EG5TI0T1wsqfEQsPo+KBr5CDSqyn
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -125,1039 +126,2568 @@ Reply-To: codykang.hk@gmail.com
 
 From: Cody Kang <codykang@vsit.ai>
 
-Add the atomic KMS implementation on top of the hardware backend: one
-CRTC and one primary plane per DPU instance. The plane's atomic_check
-sizes its share of the RDMA line buffer and prepare_fb builds the
-framebuffer's DMMU table; atomic commit fills the per-channel command
-lists and arms the CFG_RDY handshake, and the commit's event is
-delivered at the vblank after the engine has taken the lists. The DPU
-is powered through runtime PM.
+Add the DP/eDP controller that sits downstream of the Saturn DPU. Two
+identical instances share one compatible; the eDP-vs-DP role is board
+wiring, so it is taken from the devicetree: an eDP panel always sits
+under an aux-bus child node, an external DP connector never does.
+
+On DisplayPort the bridge behind the output port is attached when the
+devicetree has one (a dp-connector node).
+
+The link rate is set through the generic PHY framework and the pixel
+rate through the clock the PHY registers. The PHY's own registers are
+left to the PHY driver.
+
+The external DP connector is polled for hot-plug: the controller's HPD
+interrupt does not fire on the K3 boards, while the HPD level can be
+read at any time. A sink that is swapped within one poll interval of
+10 s is not noticed.
+
+The driver is built into spacemit-drm. Otherwise the bridge module can
+be unloaded while the DRM device is open, and the DRM device then calls
+bridge ops that are gone, which triggers an oops.
+
+The PHY is a child device that has to bind while the controller
+probes, and a PHY driver that registers later does not retry a
+deferred controller, so the module asks for the PHY module first
+(MODULE_SOFTDEP).
+
+The check that fails AUX transfers fast while HPD is low is from
+Sarah Emery <sarah.emery@canonical.com>.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- create the initial state with drm_mode_config_create_initial_state()
-  at bind (Maxime Ripard)
-- let the primary plane keep its framebuffer on a disabled CRTC
-- reject modes whose porches or sync widths do not fit the timing
-  generator fields, vscan above 1, and interlaced or doublescan modes
-- ack a latched VSYNC before vblank is enabled; keep the commit's event
-  for atomic_flush when a modeset turns the CRTC off and on; stop
-  connector polling before a failed bind unbinds its components; shut
-  the CFG_RDY watchdog down in unbind
-- allocate the DRM device with devm_drm_dev_alloc() and stop using
-  dev_private (Guodong Xu)
-- fail enable_vblank while the DPU is off
-- remove firmware framebuffers before the probe-time reset, and run the
-  clocks for that reset
+- keep the DP block powered across unbind, so that a bind without a
+  re-probe finds a working AUX channel; power it down when the device
+  goes away
+- never install assumed sink limits: after a failed capability read the
+  limits stay empty and the next enable reads again
+- set the sink to D0 before link training (James Morris)
+- build the driver into spacemit-drm; as a module of its own it could
+  be unloaded while the DRM device was still open (Guodong Xu)
+- take the pre-emphasis request as the shifted level it is, and keep
+  swing plus pre-emphasis within 3; park the link when the bring-up
+  fails in bind; keep the pixel PLL running when no link configuration
+  is tried
+- leave the PHY's analog registers to the PHY driver
+- take the AUX reply code from the upper nibble of the status byte;
+  leave AUX and EDID retries to the DP helpers
+- read the eDP 1.4 link rate table; compute the transfer unit and the
+  HBLANK interval in kHz
+- attach the bridge behind the DisplayPort output; use
+  of_drm_get_bridge_by_endpoint()
+- declare no detect and HPD ops on eDP and leave its HPD interrupt off;
+  do not report a branch device without a sink as connected
+- stop the capability read and link training when AUX times out; bound
+  the retries of a failed eDP enable; stop the retry work at shutdown
+- drop the HPD interrupt handlers: the interrupt never fires on the
+  boards and the connector is polled
+- select the PHY driver instead of implying it: a built-in controller
+  with a modular or missing PHY driver stays deferred
+- commit message: say why external DP hot-plug is polled
 v3:
-- use atomic_create_state; .reset is gone from the CRTC and plane funcs
-  in v7.4-rc1
-- drop the ops table between the KMS code and the DPU backend (Thomas
-  Zimmermann)
-- drop the tracepoints; use drm_dbg() and drm_WARN_ON() (Thomas
-  Zimmermann)
-- wrap only the hardware access in drm_dev_enter() (Thomas Zimmermann)
-- enable vblank after programming the mode, and initialise vblank after
-  drm_mode_config_reset() (Thomas Zimmermann)
-- program the plane from the clipped rectangles; drop the 1:1 and
-  zero-size source checks (Thomas Zimmermann)
-- submit the plane's command list from its atomic_update, and turn its
-  channel off when the plane is disabled (Thomas Zimmermann)
-- size the line buffer in the plane's atomic_check; no allocation in
-  atomic_check (Thomas Zimmermann)
-- add prepare_fb: build the display MMU table there and wait for the
-  buffer's fences (Thomas Zimmermann)
-- stop the boot loader's pipeline at probe instead of at the first
-  modeset, and request the interrupt after it (Thomas Zimmermann)
-- power the DPU through runtime PM instead of from atomic_disable
-  (Thomas Zimmermann)
-- release the drm_device when the aggregate unbinds, and stop output
-  polling before its components unbind; take the mode and the plane
-  state from the commit
-- reject a framebuffer with an offset, a src_x beyond the DMMU table
-  padding, or a buffer larger than one TBU can map
-- reject modes above 3840x2160 in the CRTC's mode_valid (Icenowy Zheng)
-- do not advertise a gamma table (Guodong Xu)
+- fail AUX transfers fast when HPD is low (Sarah Emery)
+- narrow the link after a failed training and read the EDID with
+  drm_edid_read_ddc(); clear a stale AUX reply before a transfer and
+  hold the AUX mutex across the AUX resets; drop the mode_config.mutex
+  wrap, the external pixel clock path and the unused stream formats
+- join the DRM device only once the eDP panel has probed
+- let the panel supply the modes on eDP (Guodong Xu)
+- use drm_dbg() (Thomas Zimmermann)
+- commit message: the controller does set the PLL power-down bits
 v2:
-- put all five DPU reset lines behind one reset_control_bulk_* pair
-  (Philipp Zabel, Guodong Xu)
-- keep the online IRQ alive across drm_dev_unregister() and
-  drm_atomic_helper_shutdown() in unbind (Sashiko)
-- free the per-state DMA buffers in the plane .reset path instead of
-  bypassing the custom state destructor (Sashiko)
-- release the duplicated state's references on the rdmas allocation
-  failure path in crtc duplicate_state (Sashiko)
-- set clocks_on only after dpu_pm_resume() has enabled the clocks
-  (Sashiko)
+- use devm_reset_control_get_exclusive_deasserted(), dropping the manual
+  deassert/assert paths and the reset field (Philipp Zabel)
+- hand the pxclk disable to a devm action registered after the PHY
+  child is populated (Yao Zi)
+- drop the dead NULL-clk guards (Yao Zi)
+- drop the error message duplicated by devm_request_threaded_irq()
+  (Yao Zi)
+- ack the W1C DP_GENERAL_INTERRUPT bits with plain writes (Sashiko)
+- return IRQ_HANDLED when the ISR consumed an HPD latch instead of
+  IRQ_NONE (Sashiko)
+- read EDID blocks through the aux I2C adapter (Sashiko)
+- drop DRM_BRIDGE_OP_MODES from the DP branch (Sashiko)
+- respond to Rob Herring's suggestion, port@1 required, compute
+  possible_crtcs from the input endpoint only
 ---
- drivers/gpu/drm/spacemit/spacemit_crtc.c   | 647 +++++++++++++++++++++++++++++
- drivers/gpu/drm/spacemit/spacemit_planes.c | 303 ++++++++++++++
- 2 files changed, 950 insertions(+)
+ drivers/gpu/drm/spacemit/Kconfig            |   17 +
+ drivers/gpu/drm/spacemit/Makefile           |    2 +
+ drivers/gpu/drm/spacemit/spacemit_crtc.c    |   22 +-
+ drivers/gpu/drm/spacemit/spacemit_drm.h     |    1 +
+ drivers/gpu/drm/spacemit/spacemit_inno_dp.c | 2046 +++++++++++++++++++++++++++
+ drivers/gpu/drm/spacemit/spacemit_inno_dp.h |  328 +++++
+ 6 files changed, 2415 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/spacemit/Kconfig b/drivers/gpu/drm/spacemit/Kconfig
+index 74a9d8c0e04f2..80a11e62e6687 100644
+--- a/drivers/gpu/drm/spacemit/Kconfig
++++ b/drivers/gpu/drm/spacemit/Kconfig
+@@ -17,3 +17,20 @@ config DRM_SPACEMIT
+ 	  DisplayPort or embedded DisplayPort controller.
+ 
+ 	  If M is selected the module will be called spacemit-drm.
++
++config SPACEMIT_INNO_DP
++	bool "SpacemiT Innosilicon DP/eDP controller support"
++	depends on DRM_SPACEMIT
++	depends on COMMON_CLK
++	select PHY_SPACEMIT_K3_INNO_DP
++	select GENERIC_PHY
++	select DRM_BRIDGE_CONNECTOR
++	select DRM_DISPLAY_HELPER
++	select DRM_DISPLAY_DP_HELPER
++	select DRM_DISPLAY_DP_AUX_BUS
++	help
++	  Choose this option to enable the Innosilicon DisplayPort /
++	  embedded DisplayPort transmitter integrated in SpacemiT SoCs.
++	  The controller sits downstream of the Saturn DPU and drives an
++	  eDP panel (discovered over the DP AUX bus) or an external
++	  DisplayPort connector.
+diff --git a/drivers/gpu/drm/spacemit/Makefile b/drivers/gpu/drm/spacemit/Makefile
+index b3b148000cf7b..19b13da2fc323 100644
+--- a/drivers/gpu/drm/spacemit/Makefile
++++ b/drivers/gpu/drm/spacemit/Makefile
+@@ -9,4 +9,6 @@ spacemit-drm-y := spacemit_drm.o \
+ 		  dpu/dpu_saturn_hee.o \
+ 		  dpu/saturn_fbcmem.o
+ 
++spacemit-drm-$(CONFIG_SPACEMIT_INNO_DP) += spacemit_inno_dp.o
++
+ obj-$(CONFIG_DRM_SPACEMIT) += spacemit-drm.o
 diff --git a/drivers/gpu/drm/spacemit/spacemit_crtc.c b/drivers/gpu/drm/spacemit/spacemit_crtc.c
-new file mode 100644
-index 0000000000000..62b33f959f467
---- /dev/null
+index 62b33f959f467..3a5c396740da0 100644
+--- a/drivers/gpu/drm/spacemit/spacemit_crtc.c
 +++ b/drivers/gpu/drm/spacemit/spacemit_crtc.c
-@@ -0,0 +1,647 @@
+@@ -641,7 +641,27 @@ static struct platform_driver spacemit_dpu_driver = {
+ 		.suppress_bind_attrs = true,
+ 	},
+ };
+-module_platform_driver(spacemit_dpu_driver);
++
++static struct platform_driver * const spacemit_drm_drivers[] = {
++#ifdef CONFIG_SPACEMIT_INNO_DP
++	&spacemit_dp_driver,
++#endif
++	&spacemit_dpu_driver,
++};
++
++static int __init spacemit_drm_init(void)
++{
++	return platform_register_drivers(spacemit_drm_drivers,
++					 ARRAY_SIZE(spacemit_drm_drivers));
++}
++module_init(spacemit_drm_init);
++
++static void __exit spacemit_drm_exit(void)
++{
++	platform_unregister_drivers(spacemit_drm_drivers,
++				    ARRAY_SIZE(spacemit_drm_drivers));
++}
++module_exit(spacemit_drm_exit);
+ 
+ MODULE_DESCRIPTION("SpacemiT DRM KMS master driver");
+ MODULE_LICENSE("GPL");
+diff --git a/drivers/gpu/drm/spacemit/spacemit_drm.h b/drivers/gpu/drm/spacemit/spacemit_drm.h
+index baf67a42b4e52..caf3a5e036431 100644
+--- a/drivers/gpu/drm/spacemit/spacemit_drm.h
++++ b/drivers/gpu/drm/spacemit/spacemit_drm.h
+@@ -76,6 +76,7 @@ spacemit_drm_priv(struct drm_device *drm)
+ 
+ extern const struct drm_driver spacemit_drm_drv;
+ extern const struct component_master_ops spacemit_drm_master_ops;
++extern struct platform_driver spacemit_dp_driver;
+ 
+ int spacemit_drm_mode_config_init(struct drm_device *drm);
+ int spacemit_drm_of_component_probe(struct device *dev);
+diff --git a/drivers/gpu/drm/spacemit/spacemit_inno_dp.c b/drivers/gpu/drm/spacemit/spacemit_inno_dp.c
+new file mode 100644
+index 0000000000000..c4d4e2aec5fdd
+--- /dev/null
++++ b/drivers/gpu/drm/spacemit/spacemit_inno_dp.c
+@@ -0,0 +1,2046 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
 + * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
 + *
 + */
 +
-+#include <linux/aperture.h>
 +#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/cleanup.h>
 +#include <linux/clk.h>
 +#include <linux/component.h>
 +#include <linux/delay.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
++#include <linux/iopoll.h>
++#include <linux/math64.h>
++#include <linux/media-bus-format.h>
 +#include <linux/module.h>
++#include <linux/mutex.h>
 +#include <linux/of.h>
 +#include <linux/of_graph.h>
++#include <linux/of_platform.h>
++#include <linux/phy/phy-dp.h>
++#include <linux/phy/phy.h>
 +#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/property.h>
 +#include <linux/regmap.h>
 +#include <linux/reset.h>
-+#include <linux/timer.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/workqueue.h>
 +
-+#include <drm/clients/drm_client_setup.h>
-+#include <drm/drm_atomic_helper.h>
++#include <drm/display/drm_dp.h>
++#include <drm/display/drm_dp_aux_bus.h>
++#include <drm/display/drm_dp_helper.h>
++#include <drm/drm_atomic.h>
++#include <drm/drm_atomic_state_helper.h>
++#include <drm/drm_bridge.h>
++#include <drm/drm_bridge_connector.h>
++#include <drm/drm_connector.h>
++#include <drm/drm_device.h>
 +#include <drm/drm_drv.h>
-+#include <drm/drm_managed.h>
++#include <drm/drm_edid.h>
++#include <drm/drm_encoder.h>
++#include <drm/drm_of.h>
 +#include <drm/drm_print.h>
 +#include <drm/drm_probe_helper.h>
-+#include <drm/drm_vblank.h>
 +
-+#include "dpu/dpu_saturn.h"
-+#include "dpu/saturn_regs/ops_hee.h"
-+#include "dpu/saturn_regs/saturn_fields.h"
-+#include "spacemit_cmdlist.h"
-+#include "spacemit_crtc.h"
-+#include "spacemit_dpu_reg.h"
 +#include "spacemit_drm.h"
++#include "spacemit_inno_dp.h"
 +
-+static void spacemit_crtc_atomic_enable(struct drm_crtc *crtc,
-+					struct drm_atomic_commit *state)
++#define SPACEMIT_DP_SWING_MAX  2
++#define SPACEMIT_DP_PREEMP_MAX 2
++/* DP: voltage swing level plus pre-emphasis level. */
++#define SPACEMIT_DP_LEVEL_SUM_MAX 3
++#define SPACEMIT_DP_AUX_POLL_US     100
++#define SPACEMIT_DP_AUX_TIMEOUT_US  (200 * USEC_PER_MSEC)
++
++/* Adjust requests followed in one training phase before it is given up. */
++#define SPACEMIT_DP_TRAIN_MAX_TRIES 8
++
++#define SPACEMIT_DP_SINK_READY_DELAY_MS 120
++#define SPACEMIT_DP_SINK_READY_RETRIES 3
++
++/* Retries asked for after a failed enable of an eDP panel. */
++#define SPACEMIT_DP_EDP_RETRIES 3
++
++/*
++ * With DP routed through a Type-C PD controller the HPD pin is virtual and can
++ * re-assert hundreds of milliseconds after a transmitter power-cycle. Asserted
++ * HPD returns immediately; the full wait is paid only when no sink shows up.
++ */
++#define SPACEMIT_DP_HPD_POLL_US     1000
++#define SPACEMIT_DP_HPD_DEBOUNCE_US (1000 * USEC_PER_MSEC)
++
++enum spacemit_dp_link_rate {
++	SPACEMIT_DP_LINK_RATE_1_62 = 1620000, /* 1.62 Gbps */
++	SPACEMIT_DP_LINK_RATE_2_70 = 2700000, /* 2.70 Gbps */
++	SPACEMIT_DP_LINK_RATE_5_40 = 5400000, /* 5.40 Gbps */
++};
++
++/* The K3 source tops out at HBR2: the PHY's MPLL has no 8.1 Gbps config. */
++#define SPACEMIT_DP_SOURCE_MAX_RATE	SPACEMIT_DP_LINK_RATE_5_40
++
++enum spacemit_dp_lane_count {
++	SPACEMIT_DP_LANE_1 = 1,
++	SPACEMIT_DP_LANE_2 = 2,
++	SPACEMIT_DP_LANE_4 = 4,
++};
++
++/* DP_VIDEO_MAPPING encoding of the one stream format produced: RGB, 8 bpc. */
++#define SPACEMIT_DP_VIDEO_RGB_8BIT	1
++#define SPACEMIT_DP_BPP			24
++
++static const struct spacemit_dp_link_config {
++	enum spacemit_dp_link_rate rate;
++	enum spacemit_dp_lane_count lanes;
++} spacemit_dp_link_priority_table[] = {
++	{SPACEMIT_DP_LINK_RATE_1_62, SPACEMIT_DP_LANE_1}, /* 1.62 Gbps */
++	{SPACEMIT_DP_LINK_RATE_2_70, SPACEMIT_DP_LANE_1}, /* 2.70 Gbps */
++	{SPACEMIT_DP_LINK_RATE_1_62, SPACEMIT_DP_LANE_2}, /* 3.24 Gbps */
++
++	{SPACEMIT_DP_LINK_RATE_2_70, SPACEMIT_DP_LANE_2}, /* 5.40 Gbps */
++	{SPACEMIT_DP_LINK_RATE_1_62, SPACEMIT_DP_LANE_4}, /* 6.48 Gbps */
++
++	{SPACEMIT_DP_LINK_RATE_2_70, SPACEMIT_DP_LANE_4}, /* 10.8 Gbps */
++	{SPACEMIT_DP_LINK_RATE_5_40, SPACEMIT_DP_LANE_2}, /* 10.8 Gbps */
++
++	{SPACEMIT_DP_LINK_RATE_5_40, SPACEMIT_DP_LANE_4}, /* 21.6 Gbps */
++};
++
++/**
++ * struct spacemit_dp_dev - Per-instance state for an Innosilicon DP/eDP
++ * controller
++ * @dev: Underlying platform device.
++ * @drm: Parent DRM device, set at component bind.
++ * @encoder: Passive encoder anchoring possible_crtcs; atomic goes through
++ * @bridge.
++ * @bridge: DRM bridge implementing this controller, attached NO_CONNECTOR.
++ * @connector: Connector built on top of @bridge by drm_bridge_connector_init().
++ * @connector_status: Last status .detect() reported.
++ * @regs: Regmap over the DP controller register block.
++ * @aux: DPCD AUX channel, registered at bind.
++ * @dpcd: Raw DPCD capability bytes.
++ * @lane_count: Lane count chosen by link training (1, 2 or 4).
++ * @link_rate: Link rate chosen by link training, in kbit/s.
++ * @link: Link limits: the sink's capabilities, clamped to the PHY and
++ *	narrowed after a failed training until the sink is replugged.
++ * @link.revision: DPCD revision byte.
++ * @link.enhanced_framing: Whether the sink advertises enhanced framing.
++ * @link.max_rate: Maximum usable link rate, in kbit/s.
++ * @link.max_num_lanes: Maximum usable lane count.
++ * @link.use_rate_select: The sink takes its rate from DP_LINK_RATE_SET, as an
++ *	index into @link.sink_rates.
++ * @link.sink_rates: The sink's eDP 1.4 link rate table, in kbit/s.
++ * @pxclk: Pixel clock mux, parented onto @pll_clk at probe.
++ * @pll_clk: The PHY's pixel PLL; clk_set_rate() programs it.
++ * @phy: DP PHY handle.
++ * @phy_powered: Controller-side mirror of the PHY framework's power refcount.
++ * @edp_mode: True when this instance drives an embedded panel.
++ * @component_added: True once the component is registered; for eDP that is
++ *	when the panel has probed.
++ * @mode_lock: Serialises detect, EDID read, enable and disable.
++ * @modeset_retry_work: Deferred "link is bad" notification, see its handler.
++ * @edp_retries: Retries asked for since the eDP panel last trained.
++ */
++struct spacemit_dp_dev {
++	struct device *dev;
++
++	struct drm_device *drm;
++	struct drm_encoder encoder;
++	struct drm_bridge bridge;
++	struct drm_connector *connector;
++
++	enum drm_connector_status connector_status;
++
++	struct regmap *regs;
++	struct drm_dp_aux aux;
++
++	u8 dpcd[DP_RECEIVER_CAP_SIZE];
++	int lane_count;
++	u32 link_rate;
++
++	struct {
++		u8 revision;
++		u8 enhanced_framing;
++		u32 max_rate;
++		u32 max_num_lanes;
++		bool use_rate_select;
++		u32 sink_rates[DP_MAX_SUPPORTED_RATES];
++	} link;
++
++	struct clk *pxclk;
++	struct clk *pll_clk;
++	struct phy *phy;
++	bool phy_powered;
++
++	bool edp_mode;
++	bool component_added;
++	struct mutex mode_lock;	/* detect, EDID read, enable, disable */
++
++	struct work_struct modeset_retry_work;
++	unsigned int edp_retries;
++};
++
++/*
++ * drm_connector_set_link_status_property() takes connection_mutex, which the
++ * commit already holds: calling it from .atomic_enable deadlocks against
++ * itself, hence the work item.
++ */
++static void spacemit_dp_modeset_retry_work(struct work_struct *work)
 +{
-+	struct drm_crtc_state *crtc_state =
-+			drm_atomic_get_new_crtc_state(state, crtc);
-+	const struct drm_display_mode *mode = &crtc_state->adjusted_mode;
-+	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(crtc->dev);
-+	int idx;
-+	int ret;
++	struct spacemit_dp_dev *dp = container_of_const(work,
++							struct spacemit_dp_dev,
++							modeset_retry_work);
++	struct drm_connector *connector = dp->connector;
 +
-+	/*
-+	 * Not pm_runtime_resume_and_get(): atomic_disable runs and drops this
-+	 * reference even when the power-up failed.
-+	 */
-+	ret = pm_runtime_get_sync(priv->dev);
-+	if (ret < 0) {
-+		drm_dbg(crtc->dev, "DPU power-up failed: %d\n", ret);
++	if (!connector)
 +		return;
-+	}
 +
-+	if (drm_dev_enter(crtc->dev, &idx)) {
-+		spacemit_dpu_init(a_crtc, mode);
-+		drm_dev_exit(idx);
-+	}
-+
-+	drm_crtc_vblank_on(&a_crtc->crtc);
++	drm_connector_set_link_status_property(connector,
++					       DRM_MODE_LINK_STATUS_BAD);
++	drm_kms_helper_connector_hotplug_event(connector);
 +}
 +
-+static void spacemit_crtc_atomic_disable(struct drm_crtc *crtc,
-+					 struct drm_atomic_commit *state)
++/**
++ * struct spacemit_dp_bridge_state - Per-state planned link configuration.
++ * @base: Parent &struct drm_bridge_state.
++ * @link_cfg_idx: Index into spacemit_dp_link_priority_table[] picked by
++ *	->atomic_check(); -1 means ->atomic_enable() walks the table from the start.
++ */
++struct spacemit_dp_bridge_state {
++	struct drm_bridge_state base;
++	int link_cfg_idx;
++};
++
++static inline struct spacemit_dp_bridge_state *
++to_spacemit_dp_bridge_state(struct drm_bridge_state *state)
 +{
-+	struct drm_crtc_state *crtc_state =
-+			drm_atomic_get_new_crtc_state(state, crtc);
-+	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
-+	struct drm_device *drm = a_crtc->crtc.dev;
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(drm);
-+	int idx;
-+
-+	if (drm_dev_enter(drm, &idx)) {
-+		spacemit_dpu_uninit(a_crtc);
-+		drm_dev_exit(idx);
-+	}
-+
-+	drm_crtc_vblank_off(&a_crtc->crtc);
-+
-+	/* A commit may still be waiting for CFG_RDY: stop its watchdog. */
-+	timer_delete_sync(&a_crtc->cfg_rdy_timer);
-+
-+	pm_runtime_put_sync(priv->dev);
-+
-+	/*
-+	 * No further vblank will come; complete the disable event here. On
-+	 * a modeset the CRTC comes back on and atomic_flush owns the event.
-+	 */
-+	spacemit_dpu_complete_event(a_crtc);
-+	spin_lock_irq(&drm->event_lock);
-+	if (crtc_state->event && !crtc_state->active) {
-+		drm_crtc_send_vblank_event(crtc, crtc_state->event);
-+		crtc_state->event = NULL;
-+	}
-+	spin_unlock_irq(&drm->event_lock);
++	return container_of_const(state, struct spacemit_dp_bridge_state, base);
 +}
 +
-+/* Planes write composer rows into the CRTC list, so open it before them. */
-+static void spacemit_crtc_atomic_begin(struct drm_crtc *crtc,
-+				       struct drm_atomic_commit *state)
++static const struct regmap_config spacemit_dp_regmap_config = {
++	.name		= "dp",
++	.reg_bits	= 32,
++	.val_bits	= 32,
++	.reg_stride	= 4,
++	.max_register	= 0x3ffc,	/* 0x4000-byte register window */
++};
++
++static int spacemit_dp_aux_get_cmd(struct drm_dp_aux_msg *msg)
 +{
-+	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
-+
-+	spacemit_cmdlist_ring_next(a_crtc->cl, &a_crtc->cl_cur);
-+}
-+
-+static void spacemit_crtc_atomic_flush(struct drm_crtc *crtc,
-+				       struct drm_atomic_commit *state)
-+{
-+	struct drm_crtc_state *crtc_state =
-+			drm_atomic_get_new_crtc_state(state, crtc);
-+	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(crtc->dev);
-+	int idx;
-+
-+	/*
-+	 * The event releases the next commit, which rewrites the other
-+	 * command list and points the engine at it. Hold the event until
-+	 * CFG_RDY says the engine has taken this commit's lists; the
-+	 * interrupt then arms it for the following vblank.
-+	 */
-+	spin_lock_irq(&crtc->dev->event_lock);
-+	if (crtc_state->event) {
-+		if (drm_crtc_vblank_get(crtc) == 0)
-+			a_crtc->event = crtc_state->event;
-+		else
-+			drm_crtc_send_vblank_event(crtc, crtc_state->event);
-+		crtc_state->event = NULL;
-+	}
-+	spin_unlock_irq(&crtc->dev->event_lock);
-+
-+	/* clocks_on is false here only after a failed power-up. */
-+	if (priv->clocks_on && drm_dev_enter(crtc->dev, &idx)) {
-+		spacemit_dpu_run(crtc, state);
-+		drm_dev_exit(idx);
-+	} else {
-+		spacemit_dpu_complete_event(a_crtc);
++	switch (msg->request & ~DP_AUX_I2C_MOT) {
++	case DP_AUX_NATIVE_WRITE:
++	case DP_AUX_I2C_WRITE:
++	case DP_AUX_I2C_WRITE_STATUS_UPDATE:
++	case DP_AUX_NATIVE_READ:
++	case DP_AUX_I2C_READ:
++		return msg->request;
++	default:
++		return -EINVAL;
 +	}
 +}
 +
-+static int spacemit_crtc_enable_vblank(struct drm_crtc *crtc)
++static void spacemit_dp_aux_hw_reset(struct spacemit_dp_dev *dp)
 +{
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(crtc->dev);
-+	struct spacemit_crtc *a_crtc = to_spacemit_crtc(crtc);
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_AUX_RESET,
++			  FIELD_PREP(DP_AUX_RESET, 0x1));
++	usleep_range(2000, 2500);
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_AUX_RESET,
++			  FIELD_PREP(DP_AUX_RESET, 0x0));
++	usleep_range(2000, 2500);
++	regmap_write(dp->regs, DP_GENERAL_INTERRUPT,
++		     DP_AUX_REPLY_EVENT_INT_STA);
++}
 +
-+	/* Not powered: the mask cannot be opened and no VSYNC will come. */
-+	if (!READ_ONCE(priv->clocks_on))
++static bool spacemit_dp_dpcd_caps_valid(const u8 *dpcd, bool rate_table)
++{
++	u8 max_bw = dpcd[DP_MAX_LINK_RATE];
++	u8 max_lanes = dpcd[DP_MAX_LANE_COUNT] & DP_MAX_LANE_COUNT_MASK;
++
++	if (!dpcd[DP_DPCD_REV])
++		return false;
++
++	switch (max_bw) {
++	case 0:
++		if (!rate_table)
++			return false;
++		break;
++	case DP_LINK_BW_1_62:
++	case DP_LINK_BW_2_7:
++	case DP_LINK_BW_5_4:
++	case DP_LINK_BW_8_1:
++		break;
++	default:
++		return false;
++	}
++
++	return max_lanes == 1 || max_lanes == 2 || max_lanes == 4;
++}
++
++static ssize_t spacemit_dp_aux_transfer(struct drm_dp_aux *aux,
++					struct drm_dp_aux_msg *msg)
++{
++	int ret, i;
++
++	struct spacemit_dp_dev *dp = container_of_const(aux,
++							struct spacemit_dp_dev,
++							aux);
++	u32 cmd, len, val, status;
++	u32 data[4] = {0};
++	u8 *buf = msg->buffer;
++	bool is_read = (msg->request & DP_AUX_I2C_READ) ||
++		((msg->request & DP_AUX_NATIVE_READ) == DP_AUX_NATIVE_READ);
++
++	/* Nothing attached: skip the 200 ms timeout + retries, fail at once. */
++	if (!dp->edp_mode &&
++	    !regmap_test_bits(dp->regs, DP_HPD_INTERRUPT_STATUS, DP_HPD_IN_STATUS))
++		return -ENXIO;
++
++	if (msg->size > DP_AUX_MAX_PAYLOAD_BYTES)
 +		return -EINVAL;
 +
++	ret = spacemit_dp_aux_get_cmd(msg);
++	if (ret < 0)
++		return ret;
++	cmd = ret;
++
++	if (!is_read) {
++		/* Pack bytes into 32-bit words (Little Endian packing) */
++		for (i = 0; i < msg->size; i++)
++			data[i / 4] |= (u32)buf[i] << ((i % 4) * 8);
++
++		/* Write data to registers: DATA1(LSB)..DATA4(MSB) */
++		regmap_write_bits(dp->regs, DP_AUX_DATA1_REG, DP_AUX_DATA1,
++				  FIELD_PREP(DP_AUX_DATA1, data[0]));
++		regmap_write_bits(dp->regs, DP_AUX_DATA2_REG, DP_AUX_DATA2,
++				  FIELD_PREP(DP_AUX_DATA2, data[1]));
++		regmap_write_bits(dp->regs, DP_AUX_DATA3_REG, DP_AUX_DATA3,
++				  FIELD_PREP(DP_AUX_DATA3, data[2]));
++		regmap_write_bits(dp->regs, DP_AUX_DATA4_REG, DP_AUX_DATA4,
++				  FIELD_PREP(DP_AUX_DATA4, data[3]));
++	}
++
++	/* HW expects Length - 1 */
++	len = msg->size > 0 ? msg->size - 1 : 0;
++
++	regmap_write_bits(dp->regs, DP_AUX_CMD_REG, DP_AUX_LENGTH,
++			  FIELD_PREP(DP_AUX_LENGTH, len));
++	regmap_write_bits(dp->regs, DP_AUX_CMD_REG, DP_AUX_ADDR,
++			  FIELD_PREP(DP_AUX_ADDR, msg->address));
++	regmap_write_bits(dp->regs, DP_AUX_CMD_REG, DP_AUX_CMD_TYPE,
++			  FIELD_PREP(DP_AUX_CMD_TYPE, cmd));
++
 +	/*
-+	 * A VSYNC that latched while masked would interrupt as the mask
-+	 * opens and count a vblank that is already over.
++	 * A transfer that timed out may complete late and latch the reply
++	 * event; start from a clean status so the poll below cannot see it.
 +	 */
-+	saturn_hee_clr_int_sts(a_crtc, saturn_hee_get_irq_bit(INT_VSYNC));
-+	saturn_hee_enable_irq(a_crtc, INT_VSYNC, true);
++	regmap_write(dp->regs, DP_GENERAL_INTERRUPT,
++		     DP_AUX_REPLY_EVENT_INT_STA);
++
++	regmap_write_bits(dp->regs, DP_AUX_START_REG, DP_AUX_START,
++			  FIELD_PREP(DP_AUX_START, 0));
++	regmap_write_bits(dp->regs, DP_AUX_START_REG, DP_AUX_START,
++			  FIELD_PREP(DP_AUX_START, 1));
++
++	ret = regmap_read_poll_timeout(dp->regs, DP_GENERAL_INTERRUPT, val,
++				       val & DP_AUX_REPLY_EVENT_INT_STA,
++				       SPACEMIT_DP_AUX_POLL_US,
++				       SPACEMIT_DP_AUX_TIMEOUT_US);
++	if (ret) {
++		spacemit_dp_aux_hw_reset(dp);
++		dev_dbg_ratelimited(dp->dev,
++				    "AUX transfer timeout, req: 0x%x, cmd: 0x%x, addr: 0x%x, size %zu\n",
++				    msg->request, cmd, msg->address, msg->size);
++		return ret;
++	}
++
++	regmap_read(dp->regs, DP_AUX_STS_REG, &status);
++
++	/* Write 1 to clear. */
++	regmap_write(dp->regs, DP_GENERAL_INTERRUPT,
++		     DP_AUX_REPLY_EVENT_INT_STA);
++
++	/*
++	 * The status is the first byte of the reply: the reply command is in
++	 * bits 7:4, not in the low bits the DP_AUX_*_REPLY_* values use.
++	 */
++	msg->reply = FIELD_GET(DP_AUX_STATUS, status) >> 4;
++	if (msg->reply != (DP_AUX_NATIVE_REPLY_ACK | DP_AUX_I2C_REPLY_ACK))
++		return 0;
++
++	if (is_read && msg->size > 0) {
++		regmap_read(dp->regs, DP_AUX_DATA1_REG, &data[0]);
++		data[0] = FIELD_GET(DP_AUX_DATA1, data[0]);
++		regmap_read(dp->regs, DP_AUX_DATA2_REG, &data[1]);
++		data[1] = FIELD_GET(DP_AUX_DATA2, data[1]);
++		regmap_read(dp->regs, DP_AUX_DATA3_REG, &data[2]);
++		data[2] = FIELD_GET(DP_AUX_DATA3, data[2]);
++		regmap_read(dp->regs, DP_AUX_DATA4_REG, &data[3]);
++		data[3] = FIELD_GET(DP_AUX_DATA4, data[3]);
++
++		/* Unpack 32-bit words back to bytes */
++		for (i = 0; i < msg->size; i++)
++			buf[i] = (data[i / 4] >> ((i % 4) * 8)) & 0xff;
++	}
++
++	return msg->size;
++}
++
++static int spacemit_dp_update_edp_config(struct spacemit_dp_dev *dp)
++{
++	u8 value;
++	int ret;
++
++	ret = drm_dp_dpcd_read_byte(&dp->aux, DP_EDP_CONFIGURATION_SET, &value);
++	if (ret < 0) {
++		drm_dbg(dp->drm,
++			"failed to read DP_EDP_CONFIGURATION_SET: %d\n", ret);
++		return ret;
++	}
++
++	value |= DP_ALTERNATE_SCRAMBLER_RESET_ENABLE;
++
++	ret = drm_dp_dpcd_write_byte(&dp->aux, DP_EDP_CONFIGURATION_SET, value);
++	if (ret < 0) {
++		drm_dbg(dp->drm,
++			"failed to write DP_EDP_CONFIGURATION_SET: %d\n", ret);
++		return ret;
++	}
 +
 +	return 0;
 +}
 +
-+static void spacemit_crtc_disable_vblank(struct drm_crtc *crtc)
++/*
++ * An eDP 1.4 sink may report no DP_MAX_LINK_RATE and list its link rates in
++ * DP_SUPPORTED_LINK_RATES only. Returns the highest listed rate the PHY can
++ * produce, in kbit/s, or 0 if this sink has no such table.
++ */
++static u32 spacemit_dp_read_edp_rate_table(struct spacemit_dp_dev *dp)
 +{
-+	saturn_hee_enable_irq(to_spacemit_crtc(crtc), INT_VSYNC, false);
++	__le16 rates[DP_MAX_SUPPORTED_RATES];
++	u32 max_rate = 0;
++	u8 edp_rev;
++	int i;
++
++	if (!dp->edp_mode || dp->dpcd[DP_MAX_LINK_RATE])
++		return 0;
++
++	if (drm_dp_dpcd_read_byte(&dp->aux, DP_EDP_DPCD_REV, &edp_rev) < 0 ||
++	    edp_rev < DP_EDP_14)
++		return 0;
++
++	if (drm_dp_dpcd_read_data(&dp->aux, DP_SUPPORTED_LINK_RATES, rates,
++				  sizeof(rates)) < 0)
++		return 0;
++
++	memset(dp->link.sink_rates, 0, sizeof(dp->link.sink_rates));
++
++	for (i = 0; i < ARRAY_SIZE(rates) && rates[i]; i++) {
++		/* The table is in units of 200 kHz. */
++		u32 rate = le16_to_cpu(rates[i]) * 200;
++
++		dp->link.sink_rates[i] = rate;
++
++		switch (rate) {
++		case SPACEMIT_DP_LINK_RATE_1_62:
++		case SPACEMIT_DP_LINK_RATE_2_70:
++		case SPACEMIT_DP_LINK_RATE_5_40:
++			max_rate = max(max_rate, rate);
++			break;
++		}
++	}
++
++	return max_rate;
++}
++
++/*
++ * Read the sink's DPCD link-layer capabilities. EDID is handled separately.
++ * A failed read is reported here and leaves the limits unset, which keeps the
++ * link down until atomic_enable() or a replug reads them.
++ */
++static void spacemit_dp_hw_read_sink_caps(struct spacemit_dp_dev *dp)
++{
++	u32 table_rate = 0;
++	ssize_t ret;
++	int retry;
++
++	dp->link.use_rate_select = false;
++
++	for (retry = 0; retry < SPACEMIT_DP_SINK_READY_RETRIES; retry++) {
++		if (retry) {
++			scoped_guard(mutex, &dp->aux.hw_mutex)
++				spacemit_dp_aux_hw_reset(dp);
++			msleep(SPACEMIT_DP_SINK_READY_DELAY_MS);
++		}
++
++		ret = drm_dp_read_dpcd_caps(&dp->aux, dp->dpcd);
++		if (ret == -EBUSY) {
++			/*
++			 * The panel is powered down and its AUX channel is
++			 * closed. Leave the limits unset, so that
++			 * atomic_enable() reads them once the panel is on.
++			 */
++			dp->link.max_rate = 0;
++			dp->link.max_num_lanes = 0;
++			return;
++		}
++		/*
++		 * No answer, and the helpers have retried already: another
++		 * round would only block the caller for as long again.
++		 */
++		if (ret == -ETIMEDOUT)
++			break;
++		if (ret < 0)
++			continue;
++
++		table_rate = spacemit_dp_read_edp_rate_table(dp);
++
++		if (!spacemit_dp_dpcd_caps_valid(dp->dpcd, table_rate)) {
++			drm_dbg(dp->drm,
++				"DPCD caps not ready: rev=0x%02x bw=0x%02x lanes=0x%02x\n",
++				dp->dpcd[DP_DPCD_REV], dp->dpcd[DP_MAX_LINK_RATE],
++				dp->dpcd[DP_MAX_LANE_COUNT]);
++			ret = -EAGAIN;
++			continue;
++		}
++
++		break;
++	}
++
++	if (ret < 0) {
++		drm_warn_ratelimited(dp->drm, "failed to read DPCD: %zd\n",
++				     ret);
++		memset(dp->dpcd, 0, sizeof(dp->dpcd));
++		dp->link.max_rate = 0;
++		dp->link.max_num_lanes = 0;
++		return;
++	}
++
++	dp->link.revision = dp->dpcd[DP_DPCD_REV];
++
++	/* drm_dp_max_link_rate() is in 10 kbit/s; the source stops at HBR2. */
++	dp->link.max_rate = min_t(u32, drm_dp_max_link_rate(dp->dpcd) * 10,
++				  SPACEMIT_DP_SOURCE_MAX_RATE);
++	if (table_rate) {
++		dp->link.max_rate = table_rate;
++		dp->link.use_rate_select = true;
++	}
++	dp->link.max_num_lanes = drm_dp_max_lane_count(dp->dpcd);
++	dp->link.enhanced_framing = drm_dp_enhanced_frame_cap(dp->dpcd);
++
++	drm_dbg(dp->drm,
++		"DPCD: Rev %x.%x, MaxRate %d kbit/s, MaxLanes %d, EnhFrame %d\n",
++		dp->link.revision >> 4, dp->link.revision & 0xf,
++		dp->link.max_rate, dp->link.max_num_lanes,
++		dp->link.enhanced_framing);
++}
++
++static int spacemit_dp_phy_set_lanes(struct spacemit_dp_dev *dp,
++				     enum spacemit_dp_lane_count lanes)
++{
++	union phy_configure_opts opts = {
++		.dp = {
++			.lanes = lanes,
++			.set_lanes = true,
++		},
++	};
++	int ret;
++
++	ret = phy_configure(dp->phy, &opts);
++	if (ret)
++		return ret;
++
++	dp->lane_count = lanes;
++	return 0;
++}
++
++static int spacemit_dp_phy_set_rate(struct spacemit_dp_dev *dp,
++				    enum spacemit_dp_link_rate rate)
++{
++	union phy_configure_opts opts = {
++		.dp = {
++			/*
++			 * enum value is in kbit/s; PHY framework wants Mbit/s.
++			 */
++			.link_rate = rate / 1000,
++			.set_rate = true,
++		},
++	};
++	int ret;
++
++	ret = phy_configure(dp->phy, &opts);
++	if (ret)
++		return ret;
++
++	dp->link_rate = rate;
++	return 0;
++}
++
++/*
++ * The link PLL rides phy_configure(); the pixel PLL is a clock the PHY
++ * registered. Link first: that is the order the analog blocks come up in.
++ */
++static int spacemit_dp_set_plls(struct spacemit_dp_dev *dp,
++				enum spacemit_dp_link_rate rate, u32 pclk_khz)
++{
++	int ret;
++
++	ret = spacemit_dp_phy_set_rate(dp, rate);
++	if (ret)
++		return ret;
++
++	return clk_set_rate(dp->pll_clk, (unsigned long)pclk_khz * 1000);
++}
++
++/*
++ * phy_power_on/off() are refcounted, but this driver's bring-up is idempotent
++ * rather than pair-balanced. Mirror the state so the refcount cannot go
++ * negative.
++ */
++static int spacemit_dp_phy_on(struct spacemit_dp_dev *dp)
++{
++	int ret;
++
++	if (dp->phy_powered)
++		return 0;
++
++	ret = phy_power_on(dp->phy);
++	if (ret)
++		return ret;
++
++	dp->phy_powered = true;
++	return 0;
++}
++
++static void spacemit_dp_phy_off(struct spacemit_dp_dev *dp)
++{
++	if (!dp->phy_powered)
++		return;
++
++	phy_power_off(dp->phy);
++	dp->phy_powered = false;
++}
++
++/* Pulse the AUX reset so the next bring-up starts from a clean state. */
++static void spacemit_dp_link_disable(struct spacemit_dp_dev *dp)
++{
++	regmap_write_bits(dp->regs, DP_VIDEO_VSAMPLE_REG,
++			  DP_VIDEO_STREAM_ENABLE,
++			  FIELD_PREP(DP_VIDEO_STREAM_ENABLE, 0));
++	spacemit_dp_phy_off(dp);
++
++	/* Not under a transfer: a userspace AUX client may be in one. */
++	guard(mutex)(&dp->aux.hw_mutex);
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_AUX_RESET,
++			  FIELD_PREP(DP_AUX_RESET, 0x1));
++	usleep_range(5000, 8000);
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_AUX_RESET,
++			  FIELD_PREP(DP_AUX_RESET, 0x0));
++	usleep_range(2000, 4000);
++}
++
++static enum drm_connector_status
++spacemit_dp_hw_detect_hpd(struct spacemit_dp_dev *dp)
++{
++	u32 hpd_status;
++	enum drm_connector_status connector_status =
++			connector_status_disconnected;
++
++	regmap_read(dp->regs, DP_HPD_INTERRUPT_STATUS, &hpd_status);
++	hpd_status = FIELD_GET(DP_HPD_IN_STATUS, hpd_status);
++	if (hpd_status)
++		connector_status = connector_status_connected;
++	else
++		connector_status = connector_status_disconnected;
++
++	return connector_status;
++}
++
++static int spacemit_dp_set_training_pattern(struct spacemit_dp_dev *dp,
++					    u8 pattern)
++{
++	u32 tps_sel;
++	u8 dpcd_pattern = pattern;
++	int ret;
++
++	if (pattern != DP_TRAINING_PATTERN_DISABLE)
++		dpcd_pattern |= DP_LINK_SCRAMBLING_DISABLE;
++
++	switch (pattern) {
++	case DP_TRAINING_PATTERN_DISABLE:
++		tps_sel = 0;
++		regmap_write_bits(dp->regs, DP_CORE_CONTROL,
++				  DP_SCRAMBLER_DISABLE,
++				  FIELD_PREP(DP_SCRAMBLER_DISABLE, 0));
++		break;
++	case DP_TRAINING_PATTERN_1:
++		tps_sel = 1;
++		regmap_write_bits(dp->regs, DP_CORE_CONTROL,
++				  DP_SCRAMBLER_DISABLE,
++				  FIELD_PREP(DP_SCRAMBLER_DISABLE, 1));
++		break;
++	case DP_TRAINING_PATTERN_2:
++		tps_sel = 2;
++		regmap_write_bits(dp->regs, DP_CORE_CONTROL,
++				  DP_SCRAMBLER_DISABLE,
++				  FIELD_PREP(DP_SCRAMBLER_DISABLE, 1));
++		break;
++	case DP_TRAINING_PATTERN_3:
++		tps_sel = 3;
++		regmap_write_bits(dp->regs, DP_CORE_CONTROL,
++				  DP_SCRAMBLER_DISABLE,
++				  FIELD_PREP(DP_SCRAMBLER_DISABLE, 1));
++		break;
++	default:
++		drm_err(dp->drm, "Unsupported training pattern: 0x%x\n",
++			pattern);
++		return -EINVAL;
++	}
++
++	regmap_write_bits(dp->regs, DP_PHYIF_CTRL_ADDR, DP_TPS_SEL,
++			  FIELD_PREP(DP_TPS_SEL, tps_sel));
++
++	ret = drm_dp_dpcd_write_byte(&dp->aux, DP_TRAINING_PATTERN_SET,
++				     dpcd_pattern);
++	if (ret < 0) {
++		drm_dbg(dp->drm, "failed to set DPCD training pattern: %d\n",
++			ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++/*
++ * The adjust request has to reach the source PHY, not just the sink's DPCD:
++ * a transmitter left at its reset default trains any level > 0 with a bad eye.
++ */
++static int spacemit_dp_link_apply_adjust(struct spacemit_dp_dev *dp,
++					 const u8 *link_status,
++				    enum spacemit_dp_lane_count lanes,
++				    u8 *training_set)
++{
++	union phy_configure_opts opts = {
++		.dp = {
++			.lanes = lanes,
++			.set_voltages = true,
++		},
++	};
++	int i, ret;
++
++	for (i = 0; i < lanes; i++) {
++		u8 v = drm_dp_get_adjust_request_voltage(link_status, i);
++		u8 p = drm_dp_get_adjust_request_pre_emphasis(link_status, i) >>
++		       DP_TRAIN_PRE_EMPHASIS_SHIFT;
++		u8 v_bits, p_max;
++
++		if (v >= SPACEMIT_DP_SWING_MAX)
++			v = SPACEMIT_DP_SWING_MAX;
++		/* The higher the swing, the less pre-emphasis is left. */
++		p_max = min(SPACEMIT_DP_PREEMP_MAX,
++			    SPACEMIT_DP_LEVEL_SUM_MAX - v);
++		if (p >= p_max)
++			p = p_max;
++
++		opts.dp.voltage[i] = v;
++		opts.dp.pre[i] = p;
++
++		v_bits = v;
++		if (v == SPACEMIT_DP_SWING_MAX)
++			v_bits |= DP_TRAIN_MAX_SWING_REACHED;
++		if (p == p_max)
++			v_bits |= DP_TRAIN_MAX_PRE_EMPHASIS_REACHED;
++
++		training_set[i] = v_bits | (p << DP_TRAIN_PRE_EMPHASIS_SHIFT);
++	}
++
++	ret = phy_configure(dp->phy, &opts);
++	if (ret)
++		return ret;
++
++	return drm_dp_dpcd_write_data(&dp->aux, DP_TRAINING_LANE0_SET,
++				      training_set, lanes);
++}
++
++static int spacemit_dp_link_train_clock_recovery(struct spacemit_dp_dev *dp,
++						 enum spacemit_dp_lane_count lanes)
++{
++	u8 link_status[DP_LINK_STATUS_SIZE] = {0};
++	u8 training_set[4] = {0};
++	int retries = 0;
++	int ret;
++
++	/* Level 0 on both ends: the PHY keeps what the last training left. */
++	ret = spacemit_dp_link_apply_adjust(dp, link_status, lanes,
++					    training_set);
++	if (ret < 0)
++		return ret;
++
++	ret = spacemit_dp_set_training_pattern(dp, DP_TRAINING_PATTERN_1);
++	if (ret < 0)
++		goto err_end_training;
++
++	while (retries < SPACEMIT_DP_TRAIN_MAX_TRIES) {
++		drm_dp_link_train_clock_recovery_delay(&dp->aux, dp->dpcd);
++
++		ret = drm_dp_dpcd_read_link_status(&dp->aux, link_status);
++		if (ret < 0)
++			goto err_end_training;
++
++		if (drm_dp_clock_recovery_ok(link_status, lanes))
++			return 0;
++
++		ret = spacemit_dp_link_apply_adjust(dp, link_status, lanes,
++						    training_set);
++		if (ret)
++			goto err_end_training;
++
++		retries++;
++	}
++
++	drm_dbg(dp->drm, "link training: clock recovery failed\n");
++	ret = -EIO;
++
++err_end_training:
++	spacemit_dp_set_training_pattern(dp, DP_TRAINING_PATTERN_DISABLE);
++	return ret;
++}
++
++static int spacemit_dp_link_train_channel_eq(struct spacemit_dp_dev *dp,
++					     enum spacemit_dp_lane_count lanes)
++{
++	u8 link_status[DP_LINK_STATUS_SIZE];
++	u8 training_set[4] = {0};
++	u8 training_pattern = DP_TRAINING_PATTERN_2;
++	int retries = 0;
++	int ret;
++
++	if (drm_dp_tps3_supported(dp->dpcd)) {
++		training_pattern = DP_TRAINING_PATTERN_3;
++		drm_dbg(dp->drm, "link training: using TPS3\n");
++	} else {
++		drm_dbg(dp->drm, "link training: using TPS2\n");
++	}
++
++	ret = spacemit_dp_set_training_pattern(dp, training_pattern);
++	if (ret < 0)
++		goto err_end_training;
++
++	while (retries < SPACEMIT_DP_TRAIN_MAX_TRIES) {
++		drm_dp_link_train_channel_eq_delay(&dp->aux, dp->dpcd);
++
++		ret = drm_dp_dpcd_read_link_status(&dp->aux, link_status);
++		if (ret < 0)
++			goto err_end_training;
++
++		if (drm_dp_channel_eq_ok(link_status, lanes))
++			return spacemit_dp_set_training_pattern(dp,
++					DP_TRAINING_PATTERN_DISABLE);
++
++		ret = spacemit_dp_link_apply_adjust(dp, link_status, lanes,
++						    training_set);
++		if (ret)
++			goto err_end_training;
++
++		retries++;
++	}
++
++	drm_dbg(dp->drm, "link training: channel EQ failed\n");
++	ret = -EIO;
++
++err_end_training:
++	spacemit_dp_set_training_pattern(dp, DP_TRAINING_PATTERN_DISABLE);
++	return ret;
++}
++
++static int spacemit_dp_link_train(struct spacemit_dp_dev *dp, enum spacemit_dp_link_rate rate,
++				  enum spacemit_dp_lane_count lanes)
++{
++	int ret;
++	u8 link_config[1];
++	u8 bw_code = drm_dp_link_rate_to_bw_code(rate / 10);
++	int rate_idx = 0;
++
++	if (dp->link.use_rate_select) {
++		while (rate_idx < ARRAY_SIZE(dp->link.sink_rates) &&
++		       dp->link.sink_rates[rate_idx] != rate)
++			rate_idx++;
++		if (rate_idx == ARRAY_SIZE(dp->link.sink_rates))
++			return -EINVAL;
++	}
++
++	/* A sink left in D3 need not answer the training writes. */
++	if (drm_dp_link_power_up(&dp->aux, dp->link.revision) < 0)
++		drm_dbg(dp->drm, "failed to set the sink to D0\n");
++
++	/*
++	 * A sink may act on the DP_LINK_BW_SET write, so set the lane count
++	 * first.
++	 */
++	link_config[0] = lanes;
++	if (dp->link.enhanced_framing)
++		link_config[0] |= DP_LANE_COUNT_ENHANCED_FRAME_EN;
++	regmap_write_bits(dp->regs, DP_CORE_CONTROL, DP_ENHANCE_FRAMING_EN,
++			  FIELD_PREP(DP_ENHANCE_FRAMING_EN,
++				     dp->link.enhanced_framing));
++
++	ret = drm_dp_dpcd_write_byte(&dp->aux, DP_LANE_COUNT_SET,
++				     link_config[0]);
++	if (ret < 0) {
++		drm_dbg(dp->drm, "failed to set DPCD lane count\n");
++		return ret;
++	}
++
++	/*
++	 * An eDP 1.4 sink ignores DP_LINK_RATE_SET once DP_LINK_BW_SET is set,
++	 * so write only one of them.
++	 */
++	if (dp->link.use_rate_select)
++		ret = drm_dp_dpcd_write_byte(&dp->aux, DP_LINK_RATE_SET,
++					     rate_idx);
++	else
++		ret = drm_dp_dpcd_write_byte(&dp->aux, DP_LINK_BW_SET, bw_code);
++	if (ret < 0) {
++		drm_dbg(dp->drm, "failed to set DPCD link rate\n");
++		return ret;
++	}
++
++	ret = spacemit_dp_link_train_clock_recovery(dp, lanes);
++	if (ret)
++		return ret;
++
++	return spacemit_dp_link_train_channel_eq(dp, lanes);
++}
++
++static void spacemit_dp_hw_set_msa_and_enable_video(struct spacemit_dp_dev *dp,
++						    const struct drm_display_mode *mode,
++						    enum spacemit_dp_link_rate rate,
++						    enum spacemit_dp_lane_count lanes)
++{
++	u64 hb_num;
++	u32 link_rate;
++	u32 tu, tu_frac, tu_int, rd_thres;
++	u32 hsync_len, hstart, vstart;
++
++	/*
++	 * HBlank interval = (htotal - hactive) * (LinkSymbolClock / 4) /
++	 * PixelClock. rate is in kbit/s, so link_rate = rate / 10 is the link
++	 * symbol clock in kHz (1.62G -> 162000), the unit of mode->clock.
++	 */
++	link_rate = rate / 10;
++
++	/* Multiply before dividing: hb_num = hblank * (link_rate / 4) / clock */
++	hb_num = (u64)(mode->htotal - mode->hdisplay) * link_rate;
++	do_div(hb_num, 4 * mode->clock);
++
++	/* Transfer unit: tu = clock * bpp * 640 / (8 * lanes * link_rate) */
++	tu = div_u64((u64)mode->clock * SPACEMIT_DP_BPP * 640,
++		     8 * lanes * link_rate);
++	tu_frac = tu % 10;
++	tu_int  = tu / 10;
++
++	/* FIFO read threshold. */
++	if (tu_int < 6)
++		rd_thres = 32;
++	else if ((mode->htotal - mode->hdisplay) < 80)
++		rd_thres = 12;
++	else
++		rd_thres = 16;
++
++	drm_dbg(dp->drm,
++		"MSA: %dx%d, Rate:%d kbit/s, Lanes:%d, BPP:%d, TU:%d.%d\n",
++		mode->hdisplay, mode->vdisplay, rate, lanes, SPACEMIT_DP_BPP,
++		tu_int, tu_frac);
++
++	regmap_write_bits(dp->regs, DP_VIDEO_VSAMPLE_REG, DP_VIDEO_MAPPING,
++			  FIELD_PREP(DP_VIDEO_MAPPING, SPACEMIT_DP_VIDEO_RGB_8BIT));
++
++	/*
++	 * This is the polarity of the raster the Saturn TMG hands over, which
++	 * is active high for every mode (see saturn_init_tmg()). It must not
++	 * follow the mode flags.
++	 */
++	regmap_write_bits(dp->regs, DP_VINPUT_POLARITY, DP_HSYNC_IN_POLARITY,
++			  FIELD_PREP(DP_HSYNC_IN_POLARITY, 1));
++	regmap_write_bits(dp->regs, DP_VINPUT_POLARITY, DP_VSYNC_IN_POLARITY,
++			  FIELD_PREP(DP_VSYNC_IN_POLARITY, 1));
++
++	/* Basic timing */
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG1, DP_HACTIVE,
++			  FIELD_PREP(DP_HACTIVE, mode->hdisplay));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG2, DP_VACTIVE,
++			  FIELD_PREP(DP_VACTIVE, mode->vdisplay));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG1, DP_HBLANK,
++			  FIELD_PREP(DP_HBLANK, mode->htotal - mode->hdisplay));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG2, DP_VBLANK,
++			  FIELD_PREP(DP_VBLANK, mode->vtotal - mode->vdisplay));
++
++	/* MSA start values count from the leading edge of sync. */
++	hstart = mode->htotal - mode->hsync_start;
++	vstart = mode->vtotal - mode->vsync_start;
++
++	regmap_write_bits(dp->regs, DP_VIDEO_MSA1, DP_HSTART,
++			  FIELD_PREP(DP_HSTART, hstart));
++	regmap_write_bits(dp->regs, DP_VIDEO_MSA1, DP_VSTART,
++			  FIELD_PREP(DP_VSTART, vstart));
++
++	hsync_len = mode->hsync_end - mode->hsync_start;
++
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG3, DP_H_SYNC_WIDTH,
++			  FIELD_PREP(DP_H_SYNC_WIDTH, hsync_len));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG4, DP_V_SYNC_WIDTH,
++			  FIELD_PREP(DP_V_SYNC_WIDTH, mode->vsync_end - mode->vsync_start));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG3, DP_H_FRONT_PORCH,
++			  FIELD_PREP(DP_H_FRONT_PORCH, mode->hsync_start - mode->hdisplay));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG4, DP_V_FRONT_PORCH,
++			  FIELD_PREP(DP_V_FRONT_PORCH, mode->vsync_start - mode->vdisplay));
++
++	/* MSA and MISC */
++	regmap_write_bits(dp->regs, DP_VIDEO_MSA2, DP_MISC0,
++			  FIELD_PREP(DP_MISC0, DP_MSA_MISC_8_BPC));
++	regmap_write_bits(dp->regs, DP_VIDEO_MSA3, DP_MISC1,
++			  FIELD_PREP(DP_MISC1, 0));
++	regmap_write_bits(dp->regs, DP_VIDEO_MSA3, DP_NVID,
++			  FIELD_PREP(DP_NVID, 0));
++
++	/* Link layer parameters */
++	regmap_write_bits(dp->regs, DP_VIDEO_HBLANK_INTERVAL,
++			  DP_HBLANK_INTERVAL,
++			  FIELD_PREP(DP_HBLANK_INTERVAL, (u32)hb_num));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG5, DP_AVERAGE_BYTES_PER_TU,
++			  FIELD_PREP(DP_AVERAGE_BYTES_PER_TU, tu_int));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG5,
++			  DP_AVERAGE_BYTES_PER_TU_FRAC,
++			  FIELD_PREP(DP_AVERAGE_BYTES_PER_TU_FRAC, tu_frac));
++	regmap_write_bits(dp->regs, DP_VIDEO_CONFIG5, DP_INIT_THRESHOLD,
++			  FIELD_PREP(DP_INIT_THRESHOLD, rd_thres));
++
++	regmap_write_bits(dp->regs, DP_PHYIF_CTRL_ADDR, DP_PHY_SSC_DIS,
++			  FIELD_PREP(DP_PHY_SSC_DIS, 1));
++	regmap_write_bits(dp->regs, DP_CLK_INV_MUX, DP_REG_VID_CLK_SEL,
++			  FIELD_PREP(DP_REG_VID_CLK_SEL, 0));
++	regmap_write_bits(dp->regs, DP_VIDEO_COLORBAR_CFG, DP_VID_BIST_EN,
++			  FIELD_PREP(DP_VID_BIST_EN, 0));
++
++	drm_dbg(dp->drm, "enabling video stream\n");
++	regmap_write_bits(dp->regs, DP_VIDEO_VSAMPLE_REG,
++			  DP_VIDEO_STREAM_ENABLE,
++			  FIELD_PREP(DP_VIDEO_STREAM_ENABLE, 1));
++}
++
++static void spacemit_dp_hw_disable(struct spacemit_dp_dev *dp)
++{
++	dev_dbg(dp->dev, "disabling video and PHY\n");
++
++	regmap_write_bits(dp->regs, DP_VIDEO_VSAMPLE_REG,
++			  DP_VIDEO_STREAM_ENABLE,
++			  FIELD_PREP(DP_VIDEO_STREAM_ENABLE, 0));
++
++	spacemit_dp_phy_off(dp);
++	phy_exit(dp->phy);
++}
++
++/* Calculate required bandwidth in kbit/s (Pixel Clock * Bits Per Pixel) */
++static u32 spacemit_dp_calc_required_bw(const struct drm_display_mode *mode,
++					int bpp)
++{
++	return mode->clock * bpp;
++}
++
++/*
++ * Calculate available link capacity in kbit/s (taking 8b/10b overhead into
++ * account)
++ */
++static u32 spacemit_dp_calc_link_capacity(enum spacemit_dp_link_rate rate,
++					  enum spacemit_dp_lane_count lanes)
++{
++	u32 rate_khz = rate;
++	u32 lane_count = lanes;
++
++	/* Capacity = Rate(kbit/s) * Lanes * 0.8 */
++	return (rate_khz * lane_count * 8) / 10;
++}
++
++/*
++ * Every configuration able to carry @req_bw failed to train. Limit the link
++ * to the best configuration below it, so that mode_valid() prunes the mode
++ * and userspace falls back to a smaller one.
++ */
++static bool spacemit_dp_link_narrow(struct spacemit_dp_dev *dp, u32 req_bw)
++{
++	const struct spacemit_dp_link_config *best = NULL;
++	u32 best_capacity = 0;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(spacemit_dp_link_priority_table); i++) {
++		const struct spacemit_dp_link_config *cfg =
++				&spacemit_dp_link_priority_table[i];
++		u32 capacity;
++
++		if (cfg->rate > dp->link.max_rate ||
++		    cfg->lanes > dp->link.max_num_lanes)
++			continue;
++
++		capacity = spacemit_dp_calc_link_capacity(cfg->rate, cfg->lanes);
++		if (capacity >= req_bw || capacity <= best_capacity)
++			continue;
++
++		best = cfg;
++		best_capacity = capacity;
++	}
++
++	if (!best)
++		return false;
++
++	dp->link.max_rate = best->rate;
++	dp->link.max_num_lanes = best->lanes;
++	return true;
++}
++
++static enum drm_connector_status
++spacemit_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *connector)
++{
++	struct spacemit_dp_dev *dp = container_of_const(bridge,
++							struct spacemit_dp_dev,
++							bridge);
++	enum drm_connector_status status;
++
++	guard(mutex)(&dp->mode_lock);
++	status = spacemit_dp_hw_detect_hpd(dp);
++
++	/*
++	 * The bind-time cap read only covers a sink that was already there.
++	 * Without a re-read here, link.max_rate stays 0 and every link config
++	 * is filtered out.
++	 */
++	if (status == connector_status_connected &&
++	    dp->connector_status != connector_status_connected)
++		spacemit_dp_hw_read_sink_caps(dp);
++
++	/* A branch device holds HPD up with no sink behind it. */
++	if (status == connector_status_connected &&
++	    drm_dp_is_branch(dp->dpcd) && !drm_dp_read_sink_count(&dp->aux))
++		status = connector_status_disconnected;
++
++	dp->connector_status = status;
++
++	return status;
++}
++
++static const struct drm_edid *
++spacemit_dp_bridge_edid_read(struct drm_bridge *bridge, struct drm_connector *connector)
++{
++	struct spacemit_dp_dev *dp = container_of_const(bridge,
++							struct spacemit_dp_dev,
++							bridge);
++	const struct drm_edid *edid;
++
++	scoped_guard(mutex, &dp->mode_lock)
++		edid = drm_edid_read_ddc(connector, &dp->aux.ddc);
++
++	if (!edid)
++		drm_err_ratelimited(dp->drm, "failed to read EDID\n");
++
++	return edid;
 +}
 +
 +static enum drm_mode_status
-+spacemit_crtc_mode_valid(struct drm_crtc *crtc,
++spacemit_dp_bridge_mode_valid(struct drm_bridge *bridge,
++			      const struct drm_display_info *info,
 +			 const struct drm_display_mode *mode)
 +{
-+	unsigned int hfp = mode->hsync_start - mode->hdisplay;
-+	unsigned int hsync = mode->hsync_end - mode->hsync_start;
-+	unsigned int hbp = mode->htotal - mode->hsync_end;
-+	unsigned int vfp = mode->vsync_start - mode->vdisplay;
-+	unsigned int vsync = mode->vsync_end - mode->vsync_start;
-+	unsigned int vbp = mode->vtotal - mode->vsync_end;
++	struct spacemit_dp_dev *dp = container_of_const(bridge,
++							struct spacemit_dp_dev,
++							bridge);
++	unsigned int max_link_rate, max_lanes;
++	u64 max_bw, req_bw;
 +
-+	if (mode->hdisplay > SPACEMIT_DPU_MAX_HDISPLAY)
-+		return MODE_BAD_HVALUE;
-+	if (mode->vdisplay > SPACEMIT_DPU_MAX_VDISPLAY)
-+		return MODE_BAD_VVALUE;
++	/*
++	 * Prefer the link limits the driver maintains: they start as the
++	 * sink's capabilities clamped to the PHY and are narrowed after a
++	 * failed training. drm_dp_max_link_rate() is in 10 kbit/s.
++	 */
++	if (dp->link.max_rate && dp->link.max_num_lanes) {
++		max_link_rate = dp->link.max_rate / 10;
++		max_lanes = dp->link.max_num_lanes;
++	} else {
++		max_link_rate = min_t(unsigned int,
++				      drm_dp_max_link_rate(dp->dpcd),
++				      SPACEMIT_DP_SOURCE_MAX_RATE / 10);
++		max_lanes = drm_dp_max_lane_count(dp->dpcd);
++	}
++	if (!max_link_rate || !max_lanes) {
++		/* Sink not enumerated yet: accept and re-check at modeset. */
++		return MODE_OK;
++	}
 +
-+	/* Progressive scan only; the timing generator cannot repeat lines. */
-+	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
-+		return MODE_NO_INTERLACE;
-+	if (mode->flags & DRM_MODE_FLAG_DBLSCAN)
-+		return MODE_NO_DBLESCAN;
-+	if (mode->vscan > 1)
-+		return MODE_NO_VSCAN;
++	/*
++	 * max_link_rate is per lane in 10 kbit/s. The x10 to reach kbit/s and
++	 * the 8b/10b coding overhead cancel down to a plain "* 8".
++	 */
++	max_bw = (u64)max_link_rate * max_lanes * 8;
 +
-+	/* Porches and sync widths must fit their timing generator fields. */
-+	if (hfp > FIELD_MAX(dpu_field_mask(TMG_REG, hfp)) ||
-+	    hbp > FIELD_MAX(dpu_field_mask(TMG_REG, hbp)))
-+		return MODE_HBLANK_WIDE;
-+	if (hsync > FIELD_MAX(dpu_field_mask(TMG_REG, hsync_width)))
-+		return MODE_HSYNC_WIDE;
-+	if (vfp > FIELD_MAX(dpu_field_mask(TMG_REG, vfp)) ||
-+	    vbp > FIELD_MAX(dpu_field_mask(TMG_REG, vbp)))
-+		return MODE_VBLANK_WIDE;
-+	if (vsync > FIELD_MAX(dpu_field_mask(TMG_REG, vsync_width)))
-+		return MODE_VSYNC_WIDE;
++	/* Required bandwidth: pixel clock (kHz) * bits per pixel. */
++	req_bw = (u64)mode->clock * SPACEMIT_DP_BPP;
++
++	if (req_bw > max_bw) {
++		drm_dbg(bridge->dev,
++			"rejecting %dx%d@%d: %llu > %llu kbit/s (%u kbit/s x%u lanes)\n",
++			mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode),
++			req_bw, max_bw, max_link_rate * 10, max_lanes);
++		return MODE_CLOCK_HIGH;
++	}
++
++	/* The pixel clock is made by the PHY PLL, which cannot hit every rate. */
++	if (clk_round_rate(dp->pll_clk, mode->clock * 1000UL) <= 0)
++		return MODE_NOCLOCK;
 +
 +	return MODE_OK;
 +}
 +
-+static const struct drm_crtc_helper_funcs spacemit_crtc_helper_funcs = {
-+	.mode_valid = spacemit_crtc_mode_valid,
-+	.atomic_begin = spacemit_crtc_atomic_begin,
-+	.atomic_flush = spacemit_crtc_atomic_flush,
-+	.atomic_enable = spacemit_crtc_atomic_enable,
-+	.atomic_disable = spacemit_crtc_atomic_disable,
++static const struct drm_encoder_funcs spacemit_dp_encoder_funcs = {
++	.destroy = drm_encoder_cleanup,
 +};
 +
-+static const struct drm_crtc_funcs spacemit_crtc_funcs = {
-+	.set_config = drm_atomic_helper_set_config,
-+	.page_flip = drm_atomic_helper_page_flip,
-+	.atomic_create_state = drm_atomic_helper_crtc_create_state,
-+	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
-+	.enable_vblank = spacemit_crtc_enable_vblank,
-+	.disable_vblank = spacemit_crtc_disable_vblank,
-+};
-+
-+static void spacemit_crtc_put_port(struct drm_device *drm, void *port)
++static void spacemit_dp_bridge_atomic_enable(struct drm_bridge *bridge,
++					     struct drm_atomic_commit *state)
 +{
-+	of_node_put(port);
-+}
++	struct spacemit_dp_dev *dp = container_of_const(bridge,
++							struct spacemit_dp_dev,
++							bridge);
++	struct drm_bridge_state *new_bridge_state =
++		drm_atomic_get_new_bridge_state(state, bridge);
++	struct spacemit_dp_bridge_state *st =
++			to_spacemit_dp_bridge_state(new_bridge_state);
++	struct drm_connector *connector =
++		drm_atomic_get_new_connector_for_encoder(state, bridge->encoder);
++	struct drm_connector_state *conn_state =
++		drm_atomic_get_new_connector_state(state, connector);
++	struct drm_crtc_state *crtc_state =
++		drm_atomic_get_new_crtc_state(state, conn_state->crtc);
++	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
++	const struct spacemit_dp_link_config *cfg;
++	bool sink_lost = false;
++	bool trained;
++	u32 req_bw;
++	u32 hpd;
++	int start;
++	int ret;
++	int i;
 +
-+static struct spacemit_crtc *spacemit_crtc_create(struct drm_device *drm,
-+						  struct drm_plane *primary,
-+						  struct device_node *port)
-+{
-+	struct spacemit_crtc *a_crtc;
-+	int err;
++	guard(mutex)(&dp->mode_lock);
 +
-+	a_crtc = drmm_crtc_alloc_with_planes(drm, struct spacemit_crtc, crtc,
-+					     primary, NULL,
-+					     &spacemit_crtc_funcs, NULL);
-+	if (IS_ERR(a_crtc)) {
-+		drm_err(drm, "failed to init crtc\n");
-+		return a_crtc;
++	/* Enable-time retry for the caps .detect() could not read. */
++	if (!dp->link.max_rate || !dp->link.max_num_lanes)
++		spacemit_dp_hw_read_sink_caps(dp);
++
++	req_bw = spacemit_dp_calc_required_bw(adjusted_mode, SPACEMIT_DP_BPP);
++
++	/*
++	 * Start where atomic_check() left off, but keep the upgrade walk as
++	 * fallback.
++	 */
++	start = st->link_cfg_idx >= 0 ? st->link_cfg_idx : 0;
++
++	for (trained = false, i = start;
++	     i < ARRAY_SIZE(spacemit_dp_link_priority_table); i++) {
++		u32 capacity;
++
++		cfg = &spacemit_dp_link_priority_table[i];
++
++		/* Source and sink limits */
++		if (cfg->rate > dp->link.max_rate || cfg->lanes > dp->link.max_num_lanes)
++			continue;
++
++		/* Bandwidth requirement */
++		capacity = spacemit_dp_calc_link_capacity(cfg->rate,
++							  cfg->lanes);
++		if (capacity < req_bw)
++			continue;
++
++		drm_dbg(dp->drm, "trying link config: rate %d lanes %d (capacity %d, required %d)\n",
++			cfg->rate, cfg->lanes, capacity, req_bw);
++
++		spacemit_dp_link_disable(dp);
++
++		/* Apply Hardware Settings */
++		if (spacemit_dp_set_plls(dp, cfg->rate, adjusted_mode->clock))
++			continue;
++
++		if (spacemit_dp_phy_set_lanes(dp, cfg->lanes))
++			continue;
++
++		if (spacemit_dp_phy_on(dp))
++			continue;
++
++		/*
++		 * Debounce: the transmitter was power-cycled just now and a
++		 * sink may legitimately drop HPD across a link-down. eDP is
++		 * hardwired and noisy.
++		 */
++		if (!dp->edp_mode &&
++		    regmap_read_poll_timeout(dp->regs, DP_HPD_INTERRUPT_STATUS, hpd,
++					     hpd & DP_HPD_IN_STATUS,
++					     SPACEMIT_DP_HPD_POLL_US,
++					     SPACEMIT_DP_HPD_DEBOUNCE_US)) {
++			drm_dbg(dp->drm,
++				"sink is not asserting HPD; not training\n");
++			sink_lost = true;
++			break;
++		}
++
++		ret = 0;
++		if (dp->edp_mode) {
++			regmap_write_bits(dp->regs, DP_CORE_CONTROL,
++					  DP_ENABLE_EDP,
++					  FIELD_PREP(DP_ENABLE_EDP, 0x1));
++			regmap_write_bits(dp->regs, DP_VIDEO_VSAMPLE_REG,
++					  DP_STREAM_ENC_EN,
++					  FIELD_PREP(DP_STREAM_ENC_EN, 0x1));
++
++			/* Do not train a link the panel was not set up for. */
++			ret = spacemit_dp_update_edp_config(dp);
++		}
++
++		/* Execute Link Training */
++		if (!ret)
++			ret = spacemit_dp_link_train(dp, cfg->rate, cfg->lanes);
++		if (!ret) {
++			drm_dbg(dp->drm,
++				"link training succeeded: rate %d lanes %d\n",
++				cfg->rate, cfg->lanes);
++			trained = true;
++			break;
++		}
++
++		/*
++		 * -ETIMEDOUT is the AUX channel only: nobody answered, and no
++		 * other configuration will change that.
++		 */
++		if (ret == -ETIMEDOUT) {
++			drm_dbg(dp->drm,
++				"sink is not answering on AUX; not training\n");
++			sink_lost = true;
++			break;
++		}
++
++		drm_dbg(dp->drm,
++			"link training failed: rate %d lanes %d, trying next config\n",
++			cfg->rate, cfg->lanes);
 +	}
 +
 +	/*
-+	 * drm_of_find_possible_crtcs() walks crtc->port for the life of the
-+	 * drm_device.
++	 * The DPU's pixel clock comes from the PHY PLL, so scanning out into an
++	 * untrained link never reaches CFG_RDY and wedges the CRTC on
++	 * flip_done.
 +	 */
-+	a_crtc->crtc.port = of_node_get(port);
-+	err = drmm_add_action_or_reset(drm, spacemit_crtc_put_port, port);
-+	if (err)
-+		return ERR_PTR(err);
++	if (!trained) {
++		/*
++		 * No configuration got as far as powering the PHY: all were
++		 * filtered out, or the PLLs did not come up. The CRTC is on
++		 * all the same; run the pixel PLL without a link so that its
++		 * commits still complete.
++		 */
++		if (!dp->phy_powered) {
++			cfg = &spacemit_dp_link_priority_table[0];
++			if (!spacemit_dp_set_plls(dp, cfg->rate,
++						  adjusted_mode->clock) &&
++			    !spacemit_dp_phy_set_lanes(dp, cfg->lanes))
++				spacemit_dp_phy_on(dp);
++		}
 +
-+	drm_crtc_helper_add(&a_crtc->crtc, &spacemit_crtc_helper_funcs);
++		/* A sink that went away is not a link that failed. */
++		if (!sink_lost)
++			drm_err_ratelimited(dp->drm,
++					    "no usable link config; leaving video disabled (%u kbit/s x%u lanes)\n",
++					    dp->link.max_rate,
++					    dp->link.max_num_lanes);
 +
-+	err = spacemit_cmdlist_ring_init(drm, a_crtc->cl, CMDLIST_CRTC, NULL,
-+					 &a_crtc->crtc);
-+	if (err)
-+		return ERR_PTR(err);
++		/*
++		 * A panel has no smaller mode to fall back to and a sink that
++		 * went away was not trained at all: retry those as they are,
++		 * with the capabilities read again. Otherwise retrying the
++		 * same mode would fail the same way, so narrow the link, and
++		 * give up once nothing is left to narrow.
++		 */
++		if (dp->edp_mode || sink_lost) {
++			dp->link.max_rate = 0;
++			dp->link.max_num_lanes = 0;
++		} else if (!spacemit_dp_link_narrow(dp, req_bw)) {
++			dp->link.max_rate = 0;
++			dp->link.max_num_lanes = 0;
++			return;
++		}
 +
-+	a_crtc->cl_cmp = spacemit_cmdlist_regs_alloc(drm, CMPS_X_REG__NWORDS);
-+	a_crtc->cl_pp = spacemit_cmdlist_regs_alloc(drm, POSTPIPE_REG__NWORDS);
-+	if (!a_crtc->cl_cmp || !a_crtc->cl_pp)
++		/*
++		 * Not for ever on a panel: the in-kernel fbdev client answers
++		 * the event with a modeset by itself.
++		 */
++		if (dp->edp_mode) {
++			if (dp->edp_retries == SPACEMIT_DP_EDP_RETRIES)
++				return;
++			dp->edp_retries++;
++		}
++
++		/*
++		 * Deferred: we are inside the commit and hold the modeset
++		 * locks.
++		 */
++		schedule_work(&dp->modeset_retry_work);
++		return;
++	}
++
++	dp->edp_retries = 0;
++
++	spacemit_dp_hw_set_msa_and_enable_video(dp, adjusted_mode,
++						dp->link_rate, dp->lane_count);
++}
++
++static void spacemit_dp_bridge_atomic_disable(struct drm_bridge *bridge,
++					      struct drm_atomic_commit *state)
++{
++	struct spacemit_dp_dev *dp = container_of_const(bridge,
++							struct spacemit_dp_dev,
++							bridge);
++
++	guard(mutex)(&dp->mode_lock);
++
++	spacemit_dp_link_disable(dp);
++}
++
++static int spacemit_dp_bridge_atomic_check(struct drm_bridge *bridge,
++					   struct drm_bridge_state *bridge_state,
++				      struct drm_crtc_state *crtc_state,
++				      struct drm_connector_state *conn_state)
++{
++	struct spacemit_dp_dev *dp = container_of_const(bridge,
++							struct spacemit_dp_dev,
++							bridge);
++	struct spacemit_dp_bridge_state *st =
++			to_spacemit_dp_bridge_state(bridge_state);
++	const struct drm_display_mode *mode = &crtc_state->adjusted_mode;
++	u32 req_bw;
++	int i;
++
++	req_bw = spacemit_dp_calc_required_bw(mode, SPACEMIT_DP_BPP);
++
++	/* No caps yet: leave idx unset and let ->atomic_enable() retry. */
++	if (!dp->link.max_rate || !dp->link.max_num_lanes) {
++		st->link_cfg_idx = -1;
++		return 0;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(spacemit_dp_link_priority_table); i++) {
++		const struct spacemit_dp_link_config *cfg =
++				&spacemit_dp_link_priority_table[i];
++
++		if (cfg->rate > dp->link.max_rate ||
++		    cfg->lanes > dp->link.max_num_lanes)
++			continue;
++		if (spacemit_dp_calc_link_capacity(cfg->rate, cfg->lanes) < req_bw)
++			continue;
++
++		st->link_cfg_idx = i;
++		return 0;
++	}
++
++	drm_dbg(bridge->dev,
++		"no DP link cfg fits %dx%d@%d (need %u kbit/s; sink %u kbit/s x %u lanes)\n",
++		mode->hdisplay, mode->vdisplay, drm_mode_vrefresh(mode),
++		req_bw, dp->link.max_rate, dp->link.max_num_lanes);
++	return -EINVAL;
++}
++
++static struct drm_bridge_state *
++spacemit_dp_bridge_atomic_duplicate_state(struct drm_bridge *bridge)
++{
++	struct spacemit_dp_bridge_state *cur =
++		to_spacemit_dp_bridge_state(drm_priv_to_bridge_state(bridge->base.state));
++	struct spacemit_dp_bridge_state *new;
++
++	new = kzalloc_obj(*new);
++	if (!new)
++		return NULL;
++
++	__drm_atomic_helper_bridge_duplicate_state(bridge, &new->base);
++	new->link_cfg_idx = cur->link_cfg_idx;
++	return &new->base;
++}
++
++static void
++spacemit_dp_bridge_atomic_destroy_state(struct drm_bridge *bridge,
++					struct drm_bridge_state *state)
++{
++	kfree(to_spacemit_dp_bridge_state(state));
++}
++
++static u32 *spacemit_dp_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
++							  struct drm_bridge_state *bridge_state,
++				struct drm_crtc_state *crtc_state,
++				struct drm_connector_state *conn_state,
++				unsigned int *num_output_fmts)
++{
++	u32 *output_fmts;
++
++	output_fmts = kmalloc_obj(*output_fmts);
++	if (!output_fmts) {
++		*num_output_fmts = 0;
++		return NULL;
++	}
++
++	output_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
++	*num_output_fmts = 1;
++	return output_fmts;
++}
++
++static struct drm_bridge_state *
++spacemit_dp_bridge_atomic_create_state(struct drm_bridge *bridge)
++{
++	struct spacemit_dp_bridge_state *new;
++
++	new = kzalloc_obj(*new);
++	if (!new)
 +		return ERR_PTR(-ENOMEM);
 +
-+	return a_crtc;
++	__drm_atomic_helper_bridge_state_init(&new->base, bridge);
++	new->link_cfg_idx = -1;
++	return &new->base;
 +}
 +
-+/* The one plane and the one CRTC of a DPU instance. */
-+static struct spacemit_crtc *spacemit_drm_pipeline_init(struct drm_device *drm)
++static int spacemit_dp_bridge_attach(struct drm_bridge *bridge,
++				     struct drm_encoder *encoder,
++				enum drm_bridge_attach_flags flags)
 +{
-+	struct spacemit_crtc *a_crtc;
-+	struct device_node *port;
-+	struct drm_plane *plane;
++	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
++		return -EINVAL;
 +
-+	plane = spacemit_plane_init(drm);
-+	if (IS_ERR(plane))
-+		return ERR_CAST(plane);
++	if (!bridge->next_bridge)
++		return 0;
 +
-+	port = of_graph_get_port_by_id(drm->dev->of_node, 0);
-+	if (!port)
-+		return ERR_PTR(dev_err_probe(drm->dev, -EINVAL,
-+					     "no output port\n"));
-+
-+	a_crtc = spacemit_crtc_create(drm, plane, port);
-+	of_node_put(port);
-+	if (IS_ERR(a_crtc))
-+		return a_crtc;
-+
-+	timer_setup(&a_crtc->cfg_rdy_timer, spacemit_cfg_rdy_timer_handler, 0);
-+
-+	return a_crtc;
++	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
 +}
 +
-+static irqreturn_t spacemit_dpu_isr(int irq, void *data)
-+{
-+	struct spacemit_drm_private *priv = data;
-+	struct spacemit_crtc *a_crtc = priv->a_crtc;
++static const struct drm_bridge_funcs spacemit_dp_bridge_funcs = {
++	.attach				= spacemit_dp_bridge_attach,
++	.atomic_enable			= spacemit_dp_bridge_atomic_enable,
++	.atomic_disable			= spacemit_dp_bridge_atomic_disable,
++	.atomic_check			= spacemit_dp_bridge_atomic_check,
++	.atomic_duplicate_state		= spacemit_dp_bridge_atomic_duplicate_state,
++	.atomic_destroy_state		= spacemit_dp_bridge_atomic_destroy_state,
++	.atomic_create_state		= spacemit_dp_bridge_atomic_create_state,
++	.atomic_get_output_bus_fmts	= spacemit_dp_bridge_atomic_get_output_bus_fmts,
++	.mode_valid			= spacemit_dp_bridge_mode_valid,
++	.detect				= spacemit_dp_bridge_detect,
++	.edid_read			= spacemit_dp_bridge_edid_read,
++};
 +
-+	if (!a_crtc)
-+		return IRQ_NONE;
-+
-+	/* Reading a clock-gated DPU's status registers stalls the bus. */
-+	if (unlikely(!READ_ONCE(priv->clocks_on)))
-+		return IRQ_NONE;
-+
-+	/*
-+	 * Not under drm_dev_enter(): an unplugged device raises interrupts
-+	 * until its CRTC is off, and they still have to be acked.
-+	 */
-+	return spacemit_dpu_online_isr(a_crtc) ? IRQ_HANDLED : IRQ_NONE;
-+}
-+
-+static int spacemit_dpu_hw_resources_init(struct spacemit_drm_private *priv,
-+					  struct platform_device *pdev)
++static int spacemit_dp_resource_init(struct spacemit_dp_dev *dp,
++				     struct platform_device *pdev)
 +{
 +	struct device *dev = &pdev->dev;
-+	int n_rstc;
++	void __iomem *base;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return dev_err_probe(dev, PTR_ERR(base),
++				     "failed to map registers\n");
++	dp->regs = devm_regmap_init_mmio(dev, base, &spacemit_dp_regmap_config);
++	if (IS_ERR(dp->regs))
++		return dev_err_probe(dev, PTR_ERR(dp->regs),
++				     "failed to init DP regmap\n");
++
++	return 0;
++}
++
++static int spacemit_dp_dev_init(struct spacemit_dp_dev *dp)
++{
 +	int ret;
 +
-+	priv->clks[DPU_PXCLK].id = "pxclk";
-+	priv->clks[DPU_MCLK].id = "mclk";
-+	priv->clks[DPU_ESCCLK].id = "escclk";
-+	priv->clks[DPU_ACLK].id = "aclk";
-+	priv->clks[DPU_DSCCLK].id = "dscclk";
-+	ret = devm_clk_bulk_get(dev, ARRAY_SIZE(priv->clks), priv->clks);
++	/* The PHY parks its lanes and PLLs for the reset below. */
++	ret = phy_reset(dp->phy);
 +	if (ret)
 +		return ret;
 +
-+	priv->pipe_resets[0].id = "lcd";
-+	priv->pipe_resets[1].id = "esc";
-+	priv->pipe_resets[2].id = "mclk";
-+	priv->pipe_resets[3].id = "aclk";
-+	priv->pipe_resets[4].id = "dsc";
-+	n_rstc = ARRAY_SIZE(priv->pipe_resets);
-+	ret = devm_reset_control_bulk_get_exclusive(dev, n_rstc,
-+						    priv->pipe_resets);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get resets\n");
++	/* Reset Controller and PHY */
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_CONTROLLER_RESET,
++			  FIELD_PREP(DP_CONTROLLER_RESET, 0x1));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_PHY_RESET,
++			  FIELD_PREP(DP_PHY_RESET, 0x1));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_HDCP_RESET,
++			  FIELD_PREP(DP_HDCP_RESET, 0x1));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_AUX_RESET,
++			  FIELD_PREP(DP_AUX_RESET, 0x1));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_VIDEO_RESET,
++			  FIELD_PREP(DP_VIDEO_RESET, 0x1));
++	usleep_range(5000, 8000);
 +
-+	ret = aperture_remove_all_conflicting_devices(spacemit_drm_drv.name);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "failed to remove existing framebuffers\n");
++	/* Release the resets */
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_CONTROLLER_RESET,
++			  FIELD_PREP(DP_CONTROLLER_RESET, 0x0));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_PHY_RESET,
++			  FIELD_PREP(DP_PHY_RESET, 0x0));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_HDCP_RESET,
++			  FIELD_PREP(DP_HDCP_RESET, 0x0));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_AUX_RESET,
++			  FIELD_PREP(DP_AUX_RESET, 0x0));
++	regmap_write_bits(dp->regs, DP_SOFT_RESET, DP_VIDEO_RESET,
++			  FIELD_PREP(DP_VIDEO_RESET, 0x0));
++	usleep_range(2000, 4000);
 +
-+	/*
-+	 * The boot loader may leave its boot-logo pipeline running. Stop it
-+	 * here and hold the resets until the first enable brings the block
-+	 * up. The clocks may have been gated as unused by now, and the resets
-+	 * only reach a clocked block.
-+	 */
-+	ret = clk_bulk_prepare_enable(ARRAY_SIZE(priv->clks), priv->clks);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to enable clocks\n");
-+	ret = reset_control_bulk_assert(n_rstc, priv->pipe_resets);
-+	usleep_range(10000, 20000);
-+	clk_bulk_disable_unprepare(ARRAY_SIZE(priv->clks), priv->clks);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to assert resets\n");
++	regmap_write(dp->regs, DP_GENERAL_INTERRUPT,
++		     DP_AUX_REPLY_EVENT_INT_STA);
 +
-+	priv->irq_online = platform_get_irq_byname(pdev, "online");
-+	if (priv->irq_online < 0)
-+		return priv->irq_online;
++	regmap_write_bits(dp->regs, DP_CORE_CONTROL,
++			  DP_DEFAULT_FAST_LINK_TRAIN_EN,
++			  FIELD_PREP(DP_DEFAULT_FAST_LINK_TRAIN_EN, 0x0));
++	regmap_write_bits(dp->regs, DP_CORE_CONTROL, DP_SCRAMBLER_DISABLE,
++			  FIELD_PREP(DP_SCRAMBLER_DISABLE, 0x0));
++	regmap_write_bits(dp->regs, DP_CORE_CONTROL, DP_SCALE_DOWN_MODE,
++			  FIELD_PREP(DP_SCALE_DOWN_MODE, 0x0));
++	regmap_write_bits(dp->regs, DP_PHYIF_CTRL_ADDR, DP_XMIT_ENABLE,
++			  FIELD_PREP(DP_XMIT_ENABLE, 0));
 +
-+	/* Keep the line disabled until bind: the handler needs bind state. */
-+	return devm_request_irq(dev, priv->irq_online, spacemit_dpu_isr,
-+				IRQF_NO_AUTOEN, "DPU_ONLINE", priv);
++	regmap_write_bits(dp->regs, DP_VIDEO_VSAMPLE_REG,
++			  DP_VIDEO_STREAM_ENABLE,
++			  FIELD_PREP(DP_VIDEO_STREAM_ENABLE, 0));
++
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_AUX_REPLY_EVENT_INT_STA_MSK,
++			  FIELD_PREP(DP_AUX_REPLY_EVENT_INT_STA_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_HDCP_INT_STA_MSK,
++			  FIELD_PREP(DP_HDCP_INT_STA_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_ILLEGAL_AUX_CMD_INT_STA_MSK,
++			  FIELD_PREP(DP_ILLEGAL_AUX_CMD_INT_STA_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_TYPE_C_EVENT_MSK,
++			  FIELD_PREP(DP_TYPE_C_EVENT_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK, DP_DSC_EVENT_MSK,
++			  FIELD_PREP(DP_DSC_EVENT_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_SDP_INT_STA_S3_MSK,
++			  FIELD_PREP(DP_SDP_INT_STA_S3_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_SDP_INT_STA_S2_MSK,
++			  FIELD_PREP(DP_SDP_INT_STA_S2_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_SDP_INT_STA_S1_MSK,
++			  FIELD_PREP(DP_SDP_INT_STA_S1_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_SDP_INT_STA_S0_MSK,
++			  FIELD_PREP(DP_SDP_INT_STA_S0_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S3_MSK,
++			  FIELD_PREP(DP_VIDEO_FIFO_OVERFLOW_INT_STA_S3_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S2_MSK,
++			  FIELD_PREP(DP_VIDEO_FIFO_OVERFLOW_INT_STA_S2_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S1_MSK,
++			  FIELD_PREP(DP_VIDEO_FIFO_OVERFLOW_INT_STA_S1_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S0_MSK,
++			  FIELD_PREP(DP_VIDEO_FIFO_OVERFLOW_INT_STA_S0_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_HPD_INTERRUPT_ENABLE,
++			  DP_SINK_IRQ_EVENT_MSK,
++			  FIELD_PREP(DP_SINK_IRQ_EVENT_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_GENERAL_INTERRUPT_MASK,
++			  DP_HPD_INT_STA_MSK,
++			  FIELD_PREP(DP_HPD_INT_STA_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_HPD_INTERRUPT_ENABLE,
++			  DP_HOT_PLUG_EVENT_MSK,
++			  FIELD_PREP(DP_HOT_PLUG_EVENT_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_HPD_INTERRUPT_ENABLE,
++			  DP_HOT_UNPLUG_EVENT_MSK,
++			  FIELD_PREP(DP_HOT_UNPLUG_EVENT_MSK, 0x0));
++	regmap_write_bits(dp->regs, DP_HPD_INTERRUPT_ENABLE,
++			  DP_SINK_UNPLUG_ERROR_EVENT_MSK,
++			  FIELD_PREP(DP_SINK_UNPLUG_ERROR_EVENT_MSK, 0x0));
++	usleep_range(2000, 4000);
++
++	regmap_write_bits(dp->regs, DP_PHYIF_CTRL_ADDR, DP_PHY_BUSY_BYP,
++			  FIELD_PREP(DP_PHY_BUSY_BYP, 0x1));
++
++	/* Enable enhanced framing */
++	regmap_write_bits(dp->regs, DP_CORE_CONTROL, DP_ENHANCE_FRAMING_EN,
++			  FIELD_PREP(DP_ENHANCE_FRAMING_EN, 0x1));
++
++	ret = spacemit_dp_set_plls(dp, SPACEMIT_DP_LINK_RATE_2_70, 148500);
++	if (ret)
++		return ret;
++
++	ret = spacemit_dp_phy_set_lanes(dp, SPACEMIT_DP_LANE_2);
++	if (ret)
++		return ret;
++
++	ret = spacemit_dp_phy_on(dp);
++	if (ret)
++		return ret;
++
++	return phy_calibrate(dp->phy);
 +}
 +
-+static const struct regmap_config spacemit_dpu_regmap_config = {
-+	.name		= "dpu",
-+	.reg_bits	= 32,
-+	.val_bits	= 32,
-+	.reg_stride	= 4,
-+	.max_register	= 0x53ffc,	/* 0x54000-byte DPU register window */
-+};
-+
-+static int spacemit_drm_master_bind(struct device *dev)
++static int spacemit_dp_bind(struct device *dev, struct device *master,
++			    void *data)
 +{
-+	struct spacemit_drm_private *priv = dev_get_drvdata(dev);
-+	struct spacemit_drm_device *sdrm;
-+	struct spacemit_crtc *a_crtc;
-+	struct drm_device *drm;
++	struct spacemit_dp_dev *dp = dev_get_drvdata(dev);
++	struct drm_device *drm = data;
++	struct device_node *ep;
 +	int ret;
 +
-+	/*
-+	 * devres taken in bind is scoped to the bind: the component core
-+	 * releases it when the aggregate unbinds, which puts the drm_device.
-+	 */
-+	sdrm = devm_drm_dev_alloc(dev, &spacemit_drm_drv,
-+				  struct spacemit_drm_device, base);
-+	if (IS_ERR(sdrm))
-+		return PTR_ERR(sdrm);
-+	sdrm->priv = priv;
-+	drm = &sdrm->base;
-+	priv->ddev = drm;
++	dp->drm = drm;
++	dp->aux.drm_dev = drm;
++	ret = drm_dp_aux_register(&dp->aux);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to register DP AUX\n");
++		goto err_drm;
++	}
 +
-+	ret = spacemit_drm_mode_config_init(drm);
++	ret = drm_encoder_init(drm, &dp->encoder, &spacemit_dp_encoder_funcs,
++			       DRM_MODE_ENCODER_NONE, NULL);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to init encoder\n");
++		goto err_aux;
++	}
++
++	ep = of_graph_get_endpoint_by_regs(dev->of_node, 0, -1);
++	if (ep) {
++		struct device_node *remote = of_graph_get_remote_port(ep);
++
++		dp->encoder.possible_crtcs = drm_of_crtc_port_mask(drm, remote);
++		of_node_put(remote);
++		of_node_put(ep);
++	}
++
++	ret = drm_bridge_attach(&dp->encoder, &dp->bridge, NULL,
++				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to attach bridge\n");
++		goto err_encoder;
++	}
++
++	dp->connector = drm_bridge_connector_init(drm, &dp->encoder);
++	if (IS_ERR(dp->connector)) {
++		ret = PTR_ERR(dp->connector);
++		dev_err_probe(dev, ret, "failed to init bridge connector\n");
++		goto err_encoder;
++	}
++
++	ret = spacemit_dp_dev_init(dp);
++
++	/*
++	 * Also after a failed bring-up, which may have left the PHY on. Not
++	 * spacemit_dp_hw_disable(): see spacemit_dp_unbind().
++	 */
++	spacemit_dp_link_disable(dp);
 +	if (ret)
-+		goto err_dc;
++		goto err_encoder;
 +
-+	a_crtc = spacemit_drm_pipeline_init(drm);
-+	if (IS_ERR(a_crtc)) {
-+		ret = PTR_ERR(a_crtc);
-+		goto err_dc;
-+	}
-+	priv->a_crtc = a_crtc;
++	dp->connector_status = spacemit_dp_hw_detect_hpd(dp);
 +
-+	/*
-+	 * component_bind_all() unbinds what it bound before returning an error.
-+	 */
-+	ret = component_bind_all(dev, drm);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to bind all components\n");
-+		goto err_dc;
-+	}
-+
-+	ret = drm_mode_config_create_initial_state(drm);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to create the initial state\n");
-+		goto err_unbind_all;
-+	}
-+
-+	ret = drm_vblank_init(drm, drm->mode_config.num_crtc);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to initialize vblank\n");
-+		goto err_unbind_all;
-+	}
-+
-+	drmm_kms_helper_poll_init(drm);
-+
-+	enable_irq(priv->irq_online);
-+
-+	ret = drm_dev_register(drm, 0);
-+	if (ret < 0)
-+		goto err_disable_irq;
-+	drm_client_setup(drm, NULL);
++	if (dp->connector_status == connector_status_connected)
++		spacemit_dp_hw_read_sink_caps(dp);
 +
 +	return 0;
 +
-+err_disable_irq:
-+	/* The poll worker must not find the connectors half torn down. */
-+	drm_kms_helper_poll_fini(drm);
-+	disable_irq(priv->irq_online);
-+
-+err_unbind_all:
-+	component_unbind_all(dev, drm);
-+err_dc:
-+	/*
-+	 * .shutdown tests priv->ddev; never leave it on a half-initialised
-+	 * device.
-+	 */
-+	priv->ddev = NULL;
-+	priv->a_crtc = NULL;
++err_encoder:
++	drm_encoder_cleanup(&dp->encoder);
++err_aux:
++	drm_dp_aux_unregister(&dp->aux);
++err_drm:
++	/* The master releases the drm_device; the AUX channel outlives it. */
++	dp->drm = NULL;
++	dp->connector = NULL;
++	dp->aux.drm_dev = NULL;
 +	return ret;
 +}
 +
-+static void spacemit_drm_master_unbind(struct device *dev)
++static void spacemit_dp_unbind(struct device *dev, struct device *master,
++			       void *data)
 +{
-+	struct spacemit_drm_private *priv = dev_get_drvdata(dev);
-+	struct drm_device *drm = priv->ddev;
++	struct spacemit_dp_dev *dp = dev_get_drvdata(dev);
++
++	/* The connector this work touches dies with the DRM device. */
++	cancel_work_sync(&dp->modeset_retry_work);
++
++	drm_dp_aux_unregister(&dp->aux);
 +
 +	/*
-+	 * A process may keep the card open past this point. Unplug, so that
-+	 * its ioctls fail and the drm_dev_enter() sections keep off the
-+	 * registers. The commits that follow still turn the outputs off: the
-+	 * CRTC drops its runtime PM reference, and the suspend resets the DPU.
-+	 * The interrupt stays alive until then, for a commit that was already
-+	 * waiting on it.
++	 * Leave the block as bind found it. The aggregate can bind again
++	 * without this device being re-probed, and spacemit_dp_hw_disable()
++	 * ends in the phy_exit() that balances the phy_init() of probe.
 +	 */
-+	drm_dev_unplug(drm);
-+	/* An open file keeps the drm_device, and its poll worker, alive. */
-+	drm_kms_helper_poll_fini(drm);
-+	drm_atomic_helper_shutdown(drm);
++	spacemit_dp_link_disable(dp);
 +
-+	disable_irq(priv->irq_online);
-+	/*
-+	 * A shutdown commit that failed has not stopped the watchdog of a
-+	 * commit still waiting for CFG_RDY, and the CRTC is freed once unbind
-+	 * returns.
-+	 */
-+	timer_shutdown_sync(&priv->a_crtc->cfg_rdy_timer);
++	drm_encoder_cleanup(&dp->encoder);
 +
-+	component_unbind_all(dev, drm);
-+
-+	/* .shutdown and a later re-bind must not touch the stale instance. */
-+	priv->ddev = NULL;
-+	priv->a_crtc = NULL;
++	dp->drm = NULL;
++	dp->connector = NULL;
++	dp->aux.drm_dev = NULL;
 +}
 +
-+const struct component_master_ops spacemit_drm_master_ops = {
-+	.bind = spacemit_drm_master_bind,
-+	.unbind = spacemit_drm_master_unbind,
++static const struct component_ops spacemit_dp_ops = {
++	.bind = spacemit_dp_bind,
++	.unbind = spacemit_dp_unbind,
 +};
 +
-+static int spacemit_dpu_probe(struct platform_device *pdev)
++/*
++ * AUX-bus done-probing callback. The controller joins the DRM device only
++ * now, so the bind always finds the panel bridge at the end of the chain.
++ */
++static int spacemit_dp_edp_link_panel(struct drm_dp_aux *aux)
++{
++	struct spacemit_dp_dev *dp = container_of_const(aux,
++							struct spacemit_dp_dev,
++							aux);
++	struct drm_bridge *next;
++	int ret;
++
++	/* A panel that probes again cannot join a registered controller. */
++	if (dp->component_added)
++		return -EBUSY;
++
++	next = of_drm_get_bridge_by_endpoint(dp->dev->of_node, 1, 0);
++	if (IS_ERR(next))
++		return PTR_ERR(next);
++
++	/* Held until the bridge is freed; the core drops it then. */
++	dp->bridge.next_bridge = next;
++
++	ret = component_add(dp->dev, &spacemit_dp_ops);
++	if (ret) {
++		dp->bridge.next_bridge = NULL;
++		drm_bridge_put(next);
++		return ret;
++	}
++	dp->component_added = true;
++
++	return 0;
++}
++
++/* Leave the DRM device, or power down a controller that never joined one. */
++static void spacemit_dp_unregister(struct spacemit_dp_dev *dp)
++{
++	if (dp->component_added)
++		component_del(dp->dev, &spacemit_dp_ops);
++
++	/* The device is going away; its next probe resets the block. */
++	spacemit_dp_hw_disable(dp);
++}
++
++/*
++ * Registered after devm_of_platform_populate(), so devres runs it before
++ * the PHY child (and the PLL clock it provides) is torn down: unregistering
++ * a clock that still has an enabled child warns, a disabled child is
++ * orphaned silently.
++ */
++static void spacemit_dp_pxclk_disable(void *data)
++{
++	clk_disable_unprepare(data);
++}
++
++static int spacemit_dp_probe(struct platform_device *pdev)
 +{
 +	struct device *dev = &pdev->dev;
-+	const struct spacemit_hw_device *hwdev_template;
-+	struct spacemit_drm_private *priv;
++	struct device_node *aux_bus_np;
++	struct spacemit_dp_dev *dp;
++	struct reset_control *rstc;
++	struct drm_bridge *next;
 +	int ret;
 +
-+	/* A display MMU entry holds a 26-bit page frame number. */
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(38));
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to set DMA mask\n");
++	dp = devm_drm_bridge_alloc(dev, struct spacemit_dp_dev, bridge,
++				   &spacemit_dp_bridge_funcs);
++	if (IS_ERR(dp))
++		return PTR_ERR(dp);
 +
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+	priv->dev = dev;
-+	dev_set_drvdata(dev, priv);
++	dp->dev = dev;
++	INIT_WORK(&dp->modeset_retry_work, spacemit_dp_modeset_retry_work);
 +
-+	/* The match data is shared const; the MMIO mapping is per-instance. */
-+	hwdev_template = device_get_match_data(dev);
-+	if (!hwdev_template)
-+		return -ENODEV;
-+	priv->hwdev = devm_kmemdup(dev, hwdev_template,
-+				   sizeof(*hwdev_template), GFP_KERNEL);
-+	if (!priv->hwdev)
-+		return -ENOMEM;
++	/* eDP instances have an aux-bus child node; DP instances do not. */
++	aux_bus_np = of_get_child_by_name(dev->of_node, "aux-bus");
++	dp->edp_mode = !!aux_bus_np;
++	of_node_put(aux_bus_np);
 +
-+	priv->hwdev->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->hwdev->base))
-+		return PTR_ERR(priv->hwdev->base);
-+
-+	priv->hwdev->regmap = devm_regmap_init_mmio(dev, priv->hwdev->base,
-+						    &spacemit_dpu_regmap_config);
-+	if (IS_ERR(priv->hwdev->regmap))
-+		return dev_err_probe(dev, PTR_ERR(priv->hwdev->regmap),
-+				     "failed to init DPU regmap\n");
-+
-+	ret = spacemit_dpu_hw_resources_init(priv, pdev);
++	dp->bridge.of_node = dev->of_node;
++	dp->connector_status = connector_status_disconnected;
++	ret = devm_mutex_init(dev, &dp->mode_lock);
 +	if (ret)
 +		return ret;
 +
-+	/* Held in reset with the clocks off: the suspended state. */
-+	ret = devm_pm_runtime_enable(dev);
++	/*
++	 * A DisplayPort output may end in a connector node. Look it up before
++	 * the PHY child device exists: probe must not defer after that.
++	 */
++	if (!dp->edp_mode) {
++		next = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
++		if (PTR_ERR(next) == -ENODEV)
++			next = NULL;
++		if (IS_ERR(next))
++			return dev_err_probe(dev, PTR_ERR(next),
++					     "failed to get the next bridge\n");
++
++		/* The core drops the reference when this bridge is freed. */
++		dp->bridge.next_bridge = next;
++	}
++
++	rstc = devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
++	if (IS_ERR(rstc))
++		return dev_err_probe(dev, PTR_ERR(rstc),
++				     "failed to get reset\n");
++
++	dp->pxclk = devm_clk_get(dev, "pxclk");
++	if (IS_ERR(dp->pxclk))
++		return dev_err_probe(dev, PTR_ERR(dp->pxclk),
++				     "failed to get pxclk\n");
++
++	if (dp->edp_mode) {
++		/*
++		 * No detect or HPD op: the panel is fixed, and DP_HPD_IN_STATUS
++		 * does not read meaningfully here. The bridge connector reports
++		 * an eDP output as connected by itself.
++		 */
++		dp->bridge.type = DRM_MODE_CONNECTOR_eDP;
++	} else {
++		dp->bridge.type = DRM_MODE_CONNECTOR_DisplayPort;
++		dp->bridge.ops = DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID;
++	}
++
++	/*
++	 * The PHY child shares this device's regmap, so the regmap must exist
++	 * before devm_of_platform_populate() lets the PHY probe and
++	 * devm_phy_get() succeed.
++	 */
++	ret = spacemit_dp_resource_init(dp, pdev);
 +	if (ret)
 +		return ret;
 +
-+	return spacemit_drm_of_component_probe(dev);
-+}
-+
-+static void spacemit_dpu_remove(struct platform_device *pdev)
-+{
-+	component_master_del(&pdev->dev, &spacemit_drm_master_ops);
-+}
-+
-+static void spacemit_dpu_shutdown(struct platform_device *pdev)
-+{
-+	struct spacemit_drm_private *priv = dev_get_drvdata(&pdev->dev);
-+	struct drm_device *drm = priv->ddev;
-+
-+	/* Not bound: nothing was ever enabled. */
-+	if (!drm)
-+		return;
-+
-+	drm_atomic_helper_shutdown(drm);
-+}
-+
-+static int spacemit_dpu_runtime_suspend(struct device *dev)
-+{
-+	struct spacemit_drm_private *priv = dev_get_drvdata(dev);
-+	int ret;
-+
-+	/*
-+	 * Close the ISR's MMIO gate, then let a handler that is already past
-+	 * it finish before the clocks stop.
-+	 */
-+	WRITE_ONCE(priv->clocks_on, false);
-+	synchronize_irq(priv->irq_online);
-+
-+	/*
-+	 * Assert before gating: a reset asserted into an already-gated block
-+	 * has no clock edges to propagate on and leaves the register file
-+	 * untouched.
-+	 */
-+	ret = reset_control_bulk_assert(ARRAY_SIZE(priv->pipe_resets),
-+					priv->pipe_resets);
++	ret = devm_of_platform_populate(dev);
 +	if (ret)
-+		dev_warn(dev, "failed to assert resets: %d\n", ret);
-+	usleep_range(10000, 20000);
++		return dev_err_probe(dev, ret,
++				     "failed to populate child devices\n");
 +
-+	clk_bulk_disable_unprepare(ARRAY_SIZE(priv->clks), priv->clks);
++	ret = clk_prepare_enable(dp->pxclk);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable pxclk\n");
++
++	ret = devm_add_action_or_reset(dev, spacemit_dp_pxclk_disable,
++				       dp->pxclk);
++	if (ret)
++		return ret;
++
++	dp->phy = devm_phy_get(dev, "dp");
++	if (IS_ERR(dp->phy))
++		return dev_err_probe(dev, PTR_ERR(dp->phy),
++				     "failed to get DP PHY\n");
++
++	/*
++	 * The PHY exposes its PLL as the APMU pixel-clock mux's external
++	 * parent.
++	 */
++	dp->pll_clk = devm_clk_get(dev, "pll");
++	if (IS_ERR(dp->pll_clk))
++		return dev_err_probe(dev, PTR_ERR(dp->pll_clk),
++				     "failed to get PHY pixel clock\n");
++
++	ret = clk_set_parent(dp->pxclk, dp->pll_clk);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to route the pixel mux to the PHY PLL\n");
++
++	/*
++	 * Panel discovery needs the AUX channel here; registration waits for
++	 * bind.
++	 */
++	dp->aux.name = "spacemit-dp-aux";
++	dp->aux.dev = dev;
++	dp->aux.transfer = spacemit_dp_aux_transfer;
++	dp->aux.no_zero_sized = true;
++	drm_dp_aux_init(&dp->aux);
++	dp->bridge.ddc = &dp->aux.ddc;
++
++	/*
++	 * drm_bridge_attach() expects the bridge to already be on the global
++	 * list.
++	 */
++	ret = devm_drm_bridge_add(dev, &dp->bridge);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register DP bridge\n");
++
++	platform_set_drvdata(pdev, dp);
++
++	/* Balanced by the phy_exit() in spacemit_dp_hw_disable(). */
++	ret = phy_init(dp->phy);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to init DP PHY\n");
++
++	if (!dp->edp_mode) {
++		ret = component_add(dev, &spacemit_dp_ops);
++		if (ret) {
++			spacemit_dp_hw_disable(dp);
++			return dev_err_probe(dev, ret,
++					     "failed to add component\n");
++		}
++		dp->component_added = true;
++
++		return 0;
++	}
++
++	/*
++	 * eDP hands panel power, enable-GPIO and backlight to panel-edp over
++	 * the AUX bus, and panel-edp reads the EDID over AUX while it probes:
++	 * bring the controller up first. The component is added once the panel
++	 * is there, from spacemit_dp_edp_link_panel(); that may be before this
++	 * call returns.
++	 */
++	ret = spacemit_dp_dev_init(dp);
++	if (ret) {
++		spacemit_dp_hw_disable(dp);
++		return dev_err_probe(dev, ret,
++				     "eDP: failed to bring up the controller\n");
++	}
++	spacemit_dp_link_disable(dp);
++
++	ret = devm_of_dp_aux_populate_bus(&dp->aux, spacemit_dp_edp_link_panel);
++	if (ret) {
++		spacemit_dp_unregister(dp);
++		return dev_err_probe(dev, ret,
++				     "eDP: failed to populate aux-bus panel\n");
++	}
 +
 +	return 0;
 +}
 +
-+static int spacemit_dpu_runtime_resume(struct device *dev)
++static void spacemit_dp_remove(struct platform_device *pdev)
 +{
-+	struct spacemit_drm_private *priv = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = reset_control_bulk_deassert(ARRAY_SIZE(priv->pipe_resets),
-+					  priv->pipe_resets);
-+	if (ret) {
-+		dev_err(dev, "failed to deassert resets: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = spacemit_dpu_enable_clocks(priv);
-+	if (ret) {
-+		reset_control_bulk_assert(ARRAY_SIZE(priv->pipe_resets),
-+					  priv->pipe_resets);
-+		return ret;
-+	}
-+
-+	/* The DPU must settle after reset deassert or CFG_RDY races the flush. */
-+	usleep_range(10000, 20000);
-+	WRITE_ONCE(priv->clocks_on, true);
-+
-+	return 0;
++	spacemit_dp_unregister(platform_get_drvdata(pdev));
 +}
 +
-+static const struct dev_pm_ops spacemit_dpu_pm_ops = {
-+	RUNTIME_PM_OPS(spacemit_dpu_runtime_suspend, spacemit_dpu_runtime_resume,
-+		       NULL)
-+};
++static void spacemit_dp_shutdown(struct platform_device *pdev)
++{
++	struct spacemit_dp_dev *dp = platform_get_drvdata(pdev);
 +
-+static const struct of_device_id spacemit_dpu_match_table[] = {
-+	{
-+		.compatible = "spacemit,k3-saturn-dpu",
-+		.data = &spacemit_k3_saturn_dpu,
-+	},
-+	{},
-+};
-+MODULE_DEVICE_TABLE(of, spacemit_dpu_match_table);
++	/* Not under mode_lock: the modeset that the work starts takes it. */
++	disable_work_sync(&dp->modeset_retry_work);
 +
-+static struct platform_driver spacemit_dpu_driver = {
-+	.probe = spacemit_dpu_probe,
-+	.remove = spacemit_dpu_remove,
-+	.shutdown = spacemit_dpu_shutdown,
++	/* The DRM device may still be there and enabling the output. */
++	guard(mutex)(&dp->mode_lock);
++	spacemit_dp_hw_disable(dp);
++}
++
++static const struct of_device_id spacemit_dp_match[] = {
++	{ .compatible = "spacemit,k3-inno-dp" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, spacemit_dp_match);
++
++struct platform_driver spacemit_dp_driver = {
++	.probe = spacemit_dp_probe,
++	.remove = spacemit_dp_remove,
++	.shutdown = spacemit_dp_shutdown,
 +	.driver = {
-+		.name = "spacemit-dpu-drv",
-+		.of_match_table = spacemit_dpu_match_table,
-+		.pm = pm_ptr(&spacemit_dpu_pm_ops),
-+		.suppress_bind_attrs = true,
++		.name = "spacemit-inno-dp-drv",
++		.of_match_table = spacemit_dp_match,
 +	},
 +};
-+module_platform_driver(spacemit_dpu_driver);
 +
-+MODULE_DESCRIPTION("SpacemiT DRM KMS master driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/spacemit/spacemit_planes.c b/drivers/gpu/drm/spacemit/spacemit_planes.c
++MODULE_SOFTDEP("pre: phy-k3-inno-dp");
+diff --git a/drivers/gpu/drm/spacemit/spacemit_inno_dp.h b/drivers/gpu/drm/spacemit/spacemit_inno_dp.h
 new file mode 100644
-index 0000000000000..6a528e539abca
+index 0000000000000..fa61783102ce0
 --- /dev/null
-+++ b/drivers/gpu/drm/spacemit/spacemit_planes.c
-@@ -0,0 +1,303 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/drivers/gpu/drm/spacemit/spacemit_inno_dp.h
+@@ -0,0 +1,328 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
 + * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
 + *
 + */
 +
++#ifndef __SPACEMIT_INNO_DP_H__
++#define __SPACEMIT_INNO_DP_H__
++
 +#include <linux/bits.h>
-+#include <linux/slab.h>
 +
-+#include <drm/drm_atomic.h>
-+#include <drm/drm_atomic_helper.h>
-+#include <drm/drm_blend.h>
-+#include <drm/drm_drv.h>
-+#include <drm/drm_framebuffer.h>
-+#include <drm/drm_gem.h>
-+#include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_plane.h>
-+#include <drm/drm_print.h>
++#define DP_CORE_CONTROL                      0x0018
++#define  DP_SCRAMBLER_DISABLE               BIT(31)
++#define  DP_ENHANCE_FRAMING_EN              BIT(30)
++#define  DP_DEFAULT_FAST_LINK_TRAIN_EN      BIT(29)
++#define  DP_SCALE_DOWN_MODE                 BIT(28)
++#define  DP_FORCE_HPD                       BIT(27)
++#define  DP_ENABLE_EDP                      BIT(4)
 +
-+#include "dpu/dpu_saturn.h"
-+#include "dpu/saturn_fbcmem.h"
-+#include "dpu/saturn_regs/ops_hee.h"
-+#include "dpu/saturn_regs/saturn_fields.h"
-+#include "spacemit_cmdlist.h"
-+#include "spacemit_dmmu.h"
-+#include "spacemit_drm.h"
++#define DP_SOFT_RESET                        0x001c
++#define  DP_CONTROLLER_RESET                BIT(31)
++#define  DP_PHY_RESET                       BIT(30)
++#define  DP_HDCP_RESET                      BIT(29)
++#define  DP_AUDIO_RESET                     BIT(28)
++#define  DP_AUX_RESET                       BIT(27)
++#define  DP_VIDEO_RESET                     GENMASK(3, 0)
 +
-+/* The AFBC decoder exists but no modifier has been validated on hardware. */
-+static const u64 supported_format_modifiers[] = {
-+	DRM_FORMAT_MOD_LINEAR,
-+	DRM_FORMAT_MOD_INVALID
-+};
++#define DP_CLK_INV_MUX                       0x0028
++#define  DP_REG_VID_CLK_SEL                 BIT(0)
 +
-+static int spacemit_plane_atomic_check(struct drm_plane *plane,
-+				       struct drm_atomic_commit *atomic_state)
-+{
-+	struct drm_plane_state *state =
-+			drm_atomic_get_new_plane_state(atomic_state, plane);
-+	struct drm_framebuffer *fb = state->fb;
-+	struct spacemit_plane_state *cur_state = to_spacemit_plane_state(state);
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(plane->dev);
-+	struct drm_crtc_state *crtc_state = NULL;
-+	int ret;
++/* Interrupt status latches; write 1 to clear. */
++#define DP_GENERAL_INTERRUPT                 0x0080
++#define  DP_AUX_REPLY_EVENT_INT_STA         BIT(16)
 +
-+	if (state->crtc)
-+		crtc_state = drm_atomic_get_new_crtc_state(atomic_state,
-+							   state->crtc);
++#define DP_GENERAL_INTERRUPT_MASK            0x0084
++#define  DP_HPD_INT_STA_MSK                 BIT(17)
++#define  DP_AUX_REPLY_EVENT_INT_STA_MSK     BIT(16)
++#define  DP_HDCP_INT_STA_MSK                BIT(15)
++#define  DP_ILLEGAL_AUX_CMD_INT_STA_MSK     BIT(14)
++#define  DP_TYPE_C_EVENT_MSK                BIT(13)
++#define  DP_DSC_EVENT_MSK                   BIT(12)
++#define  DP_SDP_INT_STA_S3_MSK              BIT(11)
++#define  DP_SDP_INT_STA_S2_MSK              BIT(10)
++#define  DP_SDP_INT_STA_S1_MSK              BIT(9)
++#define  DP_SDP_INT_STA_S0_MSK              BIT(8)
++#define  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S3_MSK BIT(7)
++#define  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S2_MSK BIT(6)
++#define  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S1_MSK BIT(5)
++#define  DP_VIDEO_FIFO_OVERFLOW_INT_STA_S0_MSK BIT(4)
 +
-+	ret = drm_atomic_helper_check_plane_state(state, crtc_state,
-+						  DRM_PLANE_NO_SCALING,
-+						  DRM_PLANE_NO_SCALING,
-+						  true, true);
-+	if (ret)
-+		return ret;
++#define DP_HPD_INTERRUPT_STATUS              0x0088
++#define  DP_HOT_PLUG_EVENT                  BIT(29)
++#define  DP_HOT_UNPLUG_EVENT                BIT(28)
++#define  DP_HPD_IN_STATUS                   BIT(26)
 +
-+	if (!state->visible)
-+		return 0;
++#define DP_HPD_INTERRUPT_ENABLE              0x008c
++#define  DP_SINK_IRQ_EVENT_MSK              BIT(31)
++#define  DP_HOT_PLUG_EVENT_MSK              BIT(29)
++#define  DP_HOT_UNPLUG_EVENT_MSK            BIT(28)
++#define  DP_SINK_UNPLUG_ERROR_EVENT_MSK     BIT(27)
 +
-+	/* The width limit bounds the default pitch; userspace may pass a larger one. */
-+	if (fb->pitches[0] > SPACEMIT_DPU_MAX_PITCH) {
-+		drm_dbg(plane->dev, "pitch %u exceeds the stride field\n",
-+			fb->pitches[0]);
-+		return -EINVAL;
-+	}
++#define DP_PHYIF_CTRL_ADDR                   0x0100
++#define  DP_PHY_BUSY_BYP                    BIT(31)
++#define  DP_TPS_SEL                         GENMASK(28, 25)
++#define  DP_XMIT_ENABLE                     GENMASK(20, 17)
++#define  DP_PHY_POWERDOWN                   GENMASK(16, 13)
++#define  DP_PHY_SSC_DIS                     BIT(8)
++#define  DP_PHY_NUM_LANES                   GENMASK(6, 5)
++#define  DP_PHY_RATE                        GENMASK(1, 0)
 +
-+	/* Scanout starts at the first byte of the buffer object. */
-+	if (fb->offsets[0]) {
-+		drm_dbg(plane->dev, "framebuffer offset %u is not supported\n",
-+			fb->offsets[0]);
-+		return -EINVAL;
-+	}
++#define DP_PHYIF_TX_EQ_ADDR                  0x0104
++#define  DP_PHY_LANE3_TX_VSWING             GENMASK(21, 20)
++#define  DP_PHY_LANE3_TX_PREEMP             GENMASK(19, 18)
++#define  DP_PHY_LANE2_TX_VSWING             GENMASK(15, 14)
++#define  DP_PHY_LANE2_TX_PREEMP             GENMASK(13, 12)
++#define  DP_PHY_LANE1_TX_VSWING             GENMASK(9, 8)
++#define  DP_PHY_LANE1_TX_PREEMP             GENMASK(7, 6)
++#define  DP_PHY_LANE0_TX_VSWING             GENMASK(3, 2)
++#define  DP_PHY_LANE0_TX_PREEMP             GENMASK(1, 0)
 +
-+	if (state->src.x1 >> 16 > SPACEMIT_DMMU_MAX_SRC_X) {
-+		drm_dbg(plane->dev, "src_x %d exceeds the DMMU table padding\n",
-+			state->src.x1 >> 16);
-+		return -EINVAL;
-+	}
++#define DP_MPLL_CTRL0                        0x0180
++#define  DP_ANA_MPLL_FBDIV_LBIT             GENMASK(31, 24)
++#define  DP_ANA_MPLL_SEL_EXTWAVE            BIT(22)
++#define  DP_ANA_MPLL_DISABLE_SSCG           BIT(21)
++#define  DP_ANA_MPLL_DOWNSPREAD             BIT(20)
++#define  DP_ANA_MPLL_FBDIV_HBIT             GENMASK(19, 16)
++#define  DP_ANA_MPLL_OBSEN                  BIT(15)
++#define  DP_ANA_MPLL_OBSSEL                 BIT(14)
++#define  DP_ANA_MPLL_PREDIV                 GENMASK(13, 8)
++#define  DP_AD_LOCK_COREPLL                 BIT(7)
++#define  DP_ANA_MPLL_DACPD                  BIT(5)
++#define  DP_ANA_MPLL_DSMPD                  BIT(4)
++#define  DP_ANA_MPLL_PD                     BIT(0)
 +
-+	if (fb->obj[0]->size >> PAGE_SHIFT > SPACEMIT_DMMU_MAX_PAGES) {
-+		drm_dbg(plane->dev, "buffer of %zu bytes exceeds one TBU\n",
-+			fb->obj[0]->size);
-+		return -EINVAL;
-+	}
++#define DP_MPLL_CTRL1                        0x0184
++#define  DP_ANA_MPLL_FRAC_LBIT              GENMASK(23, 16)
++#define  DP_ANA_MPLL_FRAC_MBIT              GENMASK(15, 8)
++#define  DP_ANA_MPLL_FRAC_HBIT              GENMASK(7, 0)
 +
-+	if (saturn_cal_layer_fbcmem_size(plane, state)) {
-+		drm_dbg(plane->dev, "invalid fbcmem size\n");
-+		return -EINVAL;
-+	}
++#define DP_MPLL_CTRL2                        0x0188
++#define  DP_ANA_MPLL_VCOCLK_DIV8_EN         BIT(16)
++#define  DP_ANA_MPLL_POSTDIVEN              BIT(11)
++#define  DP_ANA_MPLL_POSTDIV                GENMASK(10, 8)
 +
-+	cur_state->format = spacemit_plane_hw_get_format_id(priv->hwdev,
-+							    fb->format->format);
++#define DP_PREPLL_CTRL0                      0x0190
++#define  DP_ANA_PREPLL_FBDIV2_LBIT          GENMASK(31, 24)
++#define  DP_ANA_PREPLL_FBDIV2_HBIT          GENMASK(19, 16)
++#define  DP_ANA_PREPLL_PREDIV               GENMASK(13, 8)
++#define  DP_AD_LOCK_PIXELPLL                BIT(7)
++#define  DP_ANA_PREPLL_DACPD                BIT(5)
++#define  DP_ANA_PREPLL_DSMPD                BIT(4)
++#define  DP_REG_PCLK_OUTPUT_NORMAL          BIT(1)
++#define  DP_ANA_PREPLL_PD                   BIT(0)
 +
-+	return 0;
-+}
++#define DP_PREPLL_CTRL1                      0x0194
++#define  DP_ANA_PREPLL_PRECLK_DIVM          GENMASK(17, 16)
++#define  DP_ANA_PREPLL_PRECLK_DIVAUX        GENMASK(12, 8)
 +
-+static void spacemit_plane_program(struct drm_plane *plane,
-+				   struct drm_plane_state *state)
-+{
-+	struct spacemit_plane *p = to_spacemit_plane(plane);
-+	u32 rdma_id = p->rdma_id;
++#define DP_PREPLL_CTRL2                      0x0198
++#define  DP_ANA_PREPLL_PCLKDIV5_EN          BIT(31)
++#define  DP_ANA_PREPLL_PCLK_DIVAUX          GENMASK(28, 24)
++#define  DP_ANA_PREPLL_LOCK_BYPEN           BIT(17)
++#define  DP_ANA_PREPLL_LOWFRE_EN            BIT(16)
++#define  DP_ANA_PREPLL_TESTEN               BIT(15)
++#define  DP_ANA_PREPLL_TESTSEL              GENMASK(14, 12)
++#define  DP_ANA_PREPLL_HDMI_EN              BIT(9)
++#define  DP_ANA_PREPLL_DP_EN                BIT(8)
 +
-+	spacemit_cmdlist_ring_next(p->cl, &p->cl_cur);
++#define DP_PREPLL_SSC_CTRL                   0x019c
++#define  DP_ANA_PREPLL_FRAC2_LBIT           GENMASK(23, 16)
++#define  DP_ANA_PREPLL_FRAC2_MBIT           GENMASK(15, 8)
++#define  DP_ANA_PREPLL_FRAC2_HBIT           GENMASK(7, 0)
 +
-+	saturn_hee_plane_update_hw_channel(plane, state);
-+	spacemit_dmmu_map(state->fb, rdma_id * 2, p->cl_rdma, plane);
-+	spacemit_cmdlist_regs_packing(spacemit_plane_to_cl(plane), CMDLIST_MOD_RDMA,
-+				      p->cl_rdma);
++#define DP_ANA_TX_CTRL0                      0x01a0
++#define  DP_ANA_MPLL_CLKDIV_16M             GENMASK(13, 8)
 +
-+	spacemit_cmdlist_submit_plane(plane, state);
-+}
++#define DP_ANA_TX_ENABLE                     0x01a4
++#define  DP_ANA_TX_ISEL_DRV_D3              GENMASK(31, 28)
++#define  DP_ANA_TX_ISEL_DRV_D2              GENMASK(27, 24)
++#define  DP_AD_TX_ESDSENSE_D3               GENMASK(23, 22)
++#define  DP_AD_TX_ESDSENSE_D2               GENMASK(21, 20)
++#define  DP_AD_TX_ESDSENSE_D1               GENMASK(19, 18)
++#define  DP_AD_TX_ESDSENSE_D0               GENMASK(17, 16)
++#define  DP_ANA_TX_EN_LDO_D3                BIT(11)
++#define  DP_ANA_TX_EN_LDO_D2                BIT(10)
++#define  DP_ANA_TX_EN_LDO_D1                BIT(9)
++#define  DP_ANA_TX_EN_LDO_D0                BIT(8)
++#define  DP_ANA_TX_EN_BYP_D3                BIT(7)
++#define  DP_ANA_TX_EN_BYP_D2                BIT(6)
++#define  DP_ANA_TX_EN_BYP_D1                BIT(5)
++#define  DP_ANA_TX_EN_BYP_D0                BIT(4)
++#define  DP_ANA_TX_EN_DRV_D3                BIT(3)
++#define  DP_ANA_TX_EN_DRV_D2                BIT(2)
++#define  DP_ANA_TX_EN_DRV_D1                BIT(1)
++#define  DP_ANA_TX_EN_DRV_D0                BIT(0)
 +
-+/* Take the layer out of the composition and stop its read channel. */
-+static void spacemit_plane_off(struct drm_plane *plane, struct drm_crtc *crtc)
-+{
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(plane->dev);
-+	struct spacemit_plane *p = to_spacemit_plane(plane);
++#define DP_ANA_TX_CTRL1                      0x01a8
++#define  DP_ANA_TX_PHASE_D2                 GENMASK(31, 30)
++#define  DP_ANA_TX_MAINSEL_D2               GENMASK(28, 24)
++#define  DP_ANA_TX_PHASE_D3                 GENMASK(23, 22)
++#define  DP_ANA_TX_MAINSEL_D3               GENMASK(20, 16)
++#define  DP_ANA_TX_ISEL_LDO_D3              BIT(11)
++#define  DP_ANA_TX_ISEL_LDO_D2              BIT(10)
++#define  DP_ANA_TX_ISEL_LDO_D1              BIT(9)
++#define  DP_ANA_TX_ISEL_LDO_D0              BIT(8)
++#define  DP_ANA_TX_ISEL_DRV_D1              GENMASK(7, 4)
++#define  DP_ANA_TX_ISEL_DRV_D0              GENMASK(3, 0)
 +
-+	saturn_hee_plane_disable_hw_channel(plane, crtc);
-+	saturn_hee_enable_cmdlist(priv->hwdev, p->rdma_id, false);
-+}
++#define DP_ANA_TX_CTRL2                      0x01ac
++#define  DP_ANA_TX_POSTSEL_D1               GENMASK(31, 28)
++#define  DP_ANA_TX_POSTSEL_D0               GENMASK(27, 24)
++#define  DP_ANA_TX_POSTSEL_D3               GENMASK(23, 20)
++#define  DP_ANA_TX_POSTSEL_D2               GENMASK(19, 16)
++#define  DP_ANA_TX_PHASE_D0                 GENMASK(15, 14)
++#define  DP_DA_TX_MAINSEL_D0_4_0            GENMASK(12, 8)
++#define  DP_ANA_TX_PHASE_D1                 GENMASK(7, 6)
++#define  DP_ANA_TX_MAINSEL_D1               GENMASK(4, 0)
 +
-+static void spacemit_plane_atomic_update(struct drm_plane *plane,
-+					 struct drm_atomic_commit *state)
-+{
-+	struct drm_plane_state *new_state =
-+			drm_atomic_get_new_plane_state(state, plane);
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(plane->dev);
-+	int idx;
++#define DP_ANA_TX_CTRL3                      0x01b0
++#define  DP_ANA_TX_EN_P2S_D3                BIT(31)
++#define  DP_ANA_TX_EN_P2S_D2                BIT(30)
++#define  DP_ANA_TX_EN_P2S_D1                BIT(29)
++#define  DP_ANA_TX_EN_P2S_D0                BIT(28)
++#define  DP_ANA_TX_MODE_D3                  BIT(27)
++#define  DP_ANA_TX_MODE_D2                  BIT(26)
++#define  DP_ANA_TX_MODE_D1                  BIT(25)
++#define  DP_ANA_TX_MODE_D0                  BIT(24)
++#define  DP_ANA_TX_PRESEL_D1                GENMASK(14, 12)
++#define  DP_ANA_TX_PRESEL_D0                GENMASK(10, 8)
++#define  DP_ANA_TX_PRESEL_D3                GENMASK(6, 4)
++#define  DP_ANA_TX_PRESEL_D2                GENMASK(2, 0)
 +
-+	if (priv->clocks_on && drm_dev_enter(plane->dev, &idx)) {
-+		/* A plane moved off the screen has no rectangle to program. */
-+		if (new_state->visible)
-+			spacemit_plane_program(plane, new_state);
-+		else
-+			spacemit_plane_off(plane, new_state->crtc);
-+		drm_dev_exit(idx);
-+	}
-+}
++#define DP_ANA_TX_CTRL6                      0x01bc
++#define  DP_ANA_BG_VREF5                    GENMASK(15, 14)
++#define  DP_ANA_BG_VREF4                    GENMASK(13, 12)
++#define  DP_ANA_BG_VREF3                    GENMASK(11, 10)
++#define  DP_ANA_BG_VREF2                    GENMASK(9, 8)
++#define  DP_ANA_BG_VREF                     GENMASK(7, 6)
++#define  DP_ANA_BG_VREF1                    GENMASK(5, 4)
++#define  DP_ANA_BG_EN_CHOP                  BIT(3)
++#define  DP_ANA_BG_EN                       BIT(2)
++#define  DP_ANA_BG_ISEL                     BIT(1)
++#define  DP_ANA_BG_VSEL                     BIT(0)
 +
-+static void spacemit_plane_atomic_disable(struct drm_plane *plane,
-+					  struct drm_atomic_commit *state)
-+{
-+	struct drm_plane_state *old_state =
-+			drm_atomic_get_old_plane_state(state, plane);
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(plane->dev);
-+	int idx;
++#define DP_ANA_TX_CTRL7                      0x01c0
++#define  DP_ANA_BG_EN_RCAL                  BIT(27)
++#define  DP_ANA_BG_RCAL_SEL                 GENMASK(26, 25)
++#define  DP_AD_BG_RCAL_OUT                  BIT(24)
++#define  DP_ANA_RTCAL_FREQDIV_LBIT          GENMASK(23, 16)
++#define  DP_ANA_RTCAL_BYPASS                BIT(15)
++#define  DP_ANA_RTCAL_FREQDIV_HBIT          GENMASK(14, 8)
++#define  DP_ANA_BG_RCAL_VAL                 GENMASK(5, 0)
 +
-+	if (priv->clocks_on && drm_dev_enter(plane->dev, &idx)) {
-+		spacemit_plane_off(plane, old_state->crtc);
-+		drm_dev_exit(idx);
-+	}
-+}
++#define DP_ANA_TX_CTRL8                      0x01c4
++#define  DP_ANA_TX_RTM_D3                   GENMASK(29, 24)
++#define  DP_ANA_TX_RTM_D2                   GENMASK(21, 16)
++#define  DP_ANA_TX_RTM_D1                   GENMASK(13, 8)
++#define  DP_ANA_TX_RTM_D0                   GENMASK(5, 0)
 +
-+static struct drm_plane_state *
-+spacemit_plane_atomic_create_state(struct drm_plane *plane)
-+{
-+	struct spacemit_plane_state *s;
++#define DP_ANA_TX_AUX_CTRL                   0x01d0
++#define  DP_ANA_TX_AUX_RX_VSEL              GENMASK(13, 12)
 +
-+	s = kzalloc_obj(*s);
-+	if (!s)
-+		return ERR_PTR(-ENOMEM);
++#define DP_ANA_LANE_EMPH                     0x01dc
++#define  DP_ANA_TX_POSTSEL_PRE_D3           GENMASK(23, 20)
++#define  DP_ANA_TX_POSTSEL_PRE_D2           GENMASK(19, 16)
++#define  DP_ANA_TX_POSTSEL_PRE_D1           GENMASK(15, 12)
++#define  DP_ANA_TX_POSTSEL_PRE_D0           GENMASK(11, 8)
++#define  DP_ANA_TX_MODE_DE_D3               BIT(7)
++#define  DP_ANA_TX_MODE_DE_D2               BIT(6)
++#define  DP_ANA_TX_MODE_DE_D1               BIT(5)
++#define  DP_ANA_TX_MODE_DE_D0               BIT(4)
++#define  DP_ANA_TX_MODE_PRE_D3              BIT(3)
++#define  DP_ANA_TX_MODE_PRE_D2              BIT(2)
++#define  DP_ANA_TX_MODE_PRE_D1              BIT(1)
++#define  DP_ANA_TX_MODE_PRE_D0              BIT(0)
 +
-+	__drm_atomic_helper_plane_state_init(&s->state, plane);
++#define DP_VIDEO_VSAMPLE_REG                 0x0200
++#define  DP_VIDEO_STREAM_ENABLE             BIT(28)
++#define  DP_VIDEO_MAPPING                   GENMASK(26, 22)
++#define  DP_STREAM_ENC_EN                   BIT(18)
 +
-+	return &s->state;
-+}
++#define DP_VINPUT_POLARITY                   0x020c
++#define  DP_HSYNC_IN_POLARITY               BIT(29)
++#define  DP_VSYNC_IN_POLARITY               BIT(28)
 +
-+static struct drm_plane_state *
-+spacemit_plane_atomic_duplicate_state(struct drm_plane *plane)
-+{
-+	struct spacemit_plane_state *s;
-+	struct spacemit_plane_state *old_state =
-+			to_spacemit_plane_state(plane->state);
++#define DP_VIDEO_CONFIG2                     0x0210
++#define  DP_VACTIVE                         GENMASK(31, 16)
++#define  DP_VBLANK                          GENMASK(15, 0)
 +
-+	s = kzalloc_obj(*s);
-+	if (!s)
-+		return NULL;
++#define DP_VIDEO_CONFIG1                     0x0214
++#define  DP_HBLANK                          GENMASK(29, 16)
++#define  DP_HACTIVE                         GENMASK(15, 0)
 +
-+	__drm_atomic_helper_plane_duplicate_state(plane, &s->state);
++#define DP_VIDEO_CONFIG5                     0x0218
++#define  DP_AVERAGE_BYTES_PER_TU            GENMASK(31, 25)
++#define  DP_AVERAGE_BYTES_PER_TU_FRAC       GENMASK(24, 21)
++#define  DP_INIT_THRESHOLD                  GENMASK(18, 10)
 +
-+	s->format = old_state->format;
-+	s->fbcmem_size = old_state->fbcmem_size;
++#define DP_VIDEO_CONFIG3                     0x021c
++#define  DP_H_FRONT_PORCH                   GENMASK(31, 16)
++#define  DP_H_SYNC_WIDTH                    GENMASK(15, 0)
 +
-+	return &s->state;
-+}
++#define DP_VIDEO_CONFIG4                     0x0220
++#define  DP_V_FRONT_PORCH                   GENMASK(31, 16)
++#define  DP_V_SYNC_WIDTH                    GENMASK(15, 0)
 +
-+static void spacemit_plane_atomic_destroy_state(struct drm_plane *plane,
-+						struct drm_plane_state *state)
-+{
-+	__drm_atomic_helper_plane_destroy_state(state);
++#define DP_VIDEO_MSA1                        0x0224
++#define  DP_HSTART                          GENMASK(31, 16)
++#define  DP_VSTART                          GENMASK(15, 0)
 +
-+	kfree(to_spacemit_plane_state(state));
-+}
++#define DP_VIDEO_MSA2                        0x0228
++#define  DP_MISC0                           GENMASK(7, 0)
 +
-+static int spacemit_plane_create_properties(struct spacemit_plane *p)
-+{
-+	unsigned int support_modes = BIT(DRM_MODE_BLEND_PIXEL_NONE) |
-+		BIT(DRM_MODE_BLEND_PREMULTI) |
-+		BIT(DRM_MODE_BLEND_COVERAGE);
-+	int ret;
++#define DP_VIDEO_MSA3                        0x022c
++#define  DP_NVID                            GENMASK(31, 8)
++#define  DP_MISC1                           GENMASK(7, 0)
 +
-+	ret = drm_plane_create_alpha_property(&p->plane);
-+	if (ret)
-+		return ret;
++#define DP_VIDEO_HBLANK_INTERVAL             0x0230
++#define  DP_HBLANK_INTERVAL                 GENMASK(31, 16)
 +
-+	return drm_plane_create_blend_mode_property(&p->plane, support_modes);
-+}
++#define DP_VIDEO_COLORBAR_CFG                0x0238
++#define  DP_VID_BIST_EN                     BIT(0)
 +
-+/* Collect the buffer's fences and build its DMMU table once. */
-+static int spacemit_plane_prepare_fb(struct drm_plane *plane,
-+				     struct drm_plane_state *state)
-+{
-+	int ret;
++#define DP_AUDIO_CONFIG1                     0x0300
++#define  DP_AUDIO_INF_SELECT                BIT(31)
++#define  DP_AUDIO_MUTE                      BIT(30)
++#define  DP_HBR_MODE_ENABLE                 BIT(29)
++#define  DP_AUDIO_DATA_IN_EN                GENMASK(28, 25)
++#define  DP_I2S_AUDIO_MODE                  GENMASK(24, 23)
++#define  DP_AUD_ADJUST_SEL                  BIT(22)
++#define  DP_AUDIO_DATA_WIDTH                GENMASK(21, 17)
++#define  DP_AUDIO_NUM_CHANNELS              GENMASK(16, 14)
++#define  DP_AUDIO_PACKET_ID                 GENMASK(13, 6)
++#define  DP_AUDIO_TIMESTAMP_VERSION_NUM     GENMASK(5, 0)
 +
-+	if (!state->fb)
-+		return 0;
++#define DP_AUX_STS_REG                       0x0400
++#define  DP_AUX_STATUS                      GENMASK(31, 24)
++#define  DP_AUX_REPLY_ERR_CODE              GENMASK(6, 4)
 +
-+	ret = drm_gem_plane_helper_prepare_fb(plane, state);
-+	if (ret)
-+		return ret;
++#define DP_AUX_CMD_REG                       0x0404
++#define  DP_AUX_LENGTH                      GENMASK(27, 24)
++#define  DP_AUX_ADDR                        GENMASK(23, 4)
++#define  DP_AUX_CMD_TYPE                    GENMASK(3, 0)
 +
-+	return spacemit_dmmu_prepare(state->fb->obj[0]);
-+}
++#define DP_AUX_START_REG                     0x0408
++#define  DP_AUX_START                       BIT(31)
 +
-+static const struct drm_plane_helper_funcs spacemit_plane_helper_funcs = {
-+	.prepare_fb = spacemit_plane_prepare_fb,
-+	.atomic_check = spacemit_plane_atomic_check,
-+	.atomic_update = spacemit_plane_atomic_update,
-+	.atomic_disable = spacemit_plane_atomic_disable,
-+};
++#define DP_AUX_DATA4_REG                     0x040c
++#define  DP_AUX_DATA4                       GENMASK(31, 0)
 +
-+static void spacemit_plane_atomic_print_state(struct drm_printer *p,
-+					      const struct drm_plane_state *state)
-+{
-+	const struct spacemit_plane_state *s = to_spacemit_plane_state(state);
++#define DP_AUX_DATA3_REG                     0x0410
++#define  DP_AUX_DATA3                       GENMASK(31, 0)
 +
-+	drm_printf(p, "\tformat-id=%u\n", s->format);
-+	drm_printf(p, "\tfbcmem-size=%u\n", s->fbcmem_size);
-+}
++#define DP_AUX_DATA2_REG                     0x0414
++#define  DP_AUX_DATA2                       GENMASK(31, 0)
 +
-+static const struct drm_plane_funcs spacemit_plane_funcs = {
-+	.update_plane = drm_atomic_helper_update_plane,
-+	.disable_plane	= drm_atomic_helper_disable_plane,
-+	.atomic_create_state = spacemit_plane_atomic_create_state,
-+	.atomic_duplicate_state = spacemit_plane_atomic_duplicate_state,
-+	.atomic_destroy_state = spacemit_plane_atomic_destroy_state,
-+	.atomic_print_state = spacemit_plane_atomic_print_state,
-+};
++#define DP_AUX_DATA1_REG                     0x0418
++#define  DP_AUX_DATA1                       GENMASK(31, 0)
 +
-+struct drm_plane *spacemit_plane_init(struct drm_device *drm)
-+{
-+	struct spacemit_plane *p;
-+	int err, j;
-+	u32 *formats;
-+	struct spacemit_drm_private *priv = spacemit_drm_priv(drm);
-+	struct spacemit_hw_device *hwdev = priv->hwdev;
-+	u8 n_formats = hwdev->n_formats;
-+	u32 plane_crtc_mask;
++#define DP_SDP_HORIZONTAL_CTRL               0x0420
++#define  DP_AUD_STREAM_HORIZONTAL_EN        BIT(13)
++#define  DP_AUD_TIMESTAMP_HORIZONTAL_EN     BIT(12)
 +
-+	formats = kzalloc_objs(*formats, n_formats);
-+	if (!formats)
-+		return ERR_PTR(-ENOMEM);
++#define DP_SDP_VERTICAL_CTRL                 0x0424
++#define  DP_AUD_STREAM_VERTICAL_EN          BIT(13)
++#define  DP_AUD_TIMESTAMP_VERTICAL_EN       BIT(12)
 +
-+	/*
-+	 * The CRTC is created right after this, so its index is the current
-+	 * count.
-+	 */
-+	plane_crtc_mask = BIT(drm->mode_config.num_crtc);
-+
-+	for (j = 0; j < n_formats; j++)
-+		formats[j] = hwdev->formats[j].format;
-+
-+	p = drmm_universal_plane_alloc(drm, struct spacemit_plane, plane,
-+				       plane_crtc_mask, &spacemit_plane_funcs,
-+				       formats, n_formats,
-+				       supported_format_modifiers,
-+				       DRM_PLANE_TYPE_PRIMARY, NULL);
-+	kfree(formats);
-+	if (IS_ERR(p)) {
-+		drm_err(drm, "failed to init primary plane\n");
-+		return ERR_CAST(p);
-+	}
-+
-+	/* The single primary plane owns the first read channel. */
-+	p->rdma_id = 0;
-+
-+	drm_plane_helper_add(&p->plane, &spacemit_plane_helper_funcs);
-+
-+	err = spacemit_cmdlist_ring_init(drm, p->cl, CMDLIST_PLANE, &p->plane, NULL);
-+	if (err)
-+		return ERR_PTR(err);
-+
-+	err = spacemit_plane_create_properties(p);
-+	if (err)
-+		return ERR_PTR(err);
-+
-+	p->cl_rdma = spacemit_cmdlist_regs_alloc(drm, RDMA_PATH_X_REG__NWORDS);
-+	p->cl_tbu = spacemit_cmdlist_regs_alloc(drm, MMU_TBU_REG__NWORDS);
-+	if (!p->cl_rdma || !p->cl_tbu)
-+		return ERR_PTR(-ENOMEM);
-+
-+	return &p->plane;
-+}
++#endif /* __SPACEMIT_INNO_DP_H__ */
 
 -- 
 2.43.0
