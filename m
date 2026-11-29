@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795966103;
-	b=GHaPhehxLN5XiVY7MQDr50YgargmOwc3grtErGAbWaUXF4TK60mWAM59t8M6J14gJWWp
-	 bHpSISjXBf3bhyvtR1h9gR9p/OR657VG2YclVllN49WeUJLmOV+rolj28PZCh0qihBVvY
-	 S8zWOzK8nojc96vC2oenZzHtbtjlNqMPDACng4lQVGH7ECS4UsqgoTG4oGeMsi3L+Xx5R
-	 aBhqQHSBnnOowTHpn4dhWvX8WjM5PtXh9kI9wSGQfaE3tv7RFHWV5+hlBeg6CpMbamLSX
-	 XvVmgtggY3oDxxt1kO12H9GZ4SOQ+M/dMRcGJXPpmdGS2wFYyT/P2BkuLJfpROOWs8g==
+	t=1795966449;
+	b=nRNMNdq3ot7dMVm7/96XGLH2wjs91MPfbQSiYLzJO175ZrE9IWkdZGBmVVH7V6qAUYry
+	 2EAe38a/uSHGkLfvPMukxyle4DPpEnSNWm3EpUb8e9bspeL8xhNIaaZzWs1esgMvUsAQk
+	 I9SwrbEL8S0nP1HQKfqvwTwYkHLlo7+/yyDsPWaBuFKs7XxGwVdAWcibg4z5JokZkkSTt
+	 bJbdKiCFD0iJizsf68Ut0cgjpy8q46zfV7B7f9FlmsVT/ZonYkfSt3Z2YyShlhnaFLvYI
+	 84WnjV8p6dfWqqFjelz8LmmLk8ewTu6SV9HQX9cn2A43SJaSoBKeGe2FxCs52N7awKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795966103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966449;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+QpG113PbeGjvt1heoyxHNa+OtcN1VYMsdQNdResjdM=;
-	b=OaXU1GkjHV4rMhQ/p+xm8JwLfw8pW4CHkpRTt/LbF4V0Ll0rc+ym+Kbs39jqqsMYHX6g
-	 Zy435Nf7O3R0DPL+zqgckBQSJqwr59FxriFwRo5+MuikLBjgj+UdmtXgrE/TajHA+mCXV
-	 /iV6jI3eFrkjQoZkpsLk2Q7J0QbZnhUdKPTRduMOANxbgGqwXHH8eSEu57OoVTbLVfHeC
-	 64ZOQWSPDdktRFrDFMiJZEKsESqVgHGTQ4Zp8mbuapHBvDohFkS9WlcA1oSI5xO8ayn1E
-	 LS6bYKgMM7RIxeJLeNFuVPo3Vjw/MvIwV4i4+ZY8w0FphBDLZ+axbldc5MGpFhAizLg==
+	bh=G+hlVErRpi5AFkBWdwkoe5yJsIpA9TlvKBjPDeriWUI=;
+	b=nyrrg8lqLkNPkgEUSoyivLaSoQcK+c0PDy1pkrkJ2be1e4yS5VEdPJogTZOSdP0PeCg8
+	 Idr3BOEcAqf2N0kZqBhYkFOBy5sA+RQhdgM9W4R5TBgUx7cR8fORUdSodU+tTgmaj6cHw
+	 9HpDzTcG+Sx/NFmpy5bBfGUevSygtIU/lE236LrBtVdiRNT+OJxfd5A9v8mbolBgJGd9A
+	 ZXghxPNN/CjbN3oafT3yyGIcFYjlKhlZp1ioeRH4KEg8mdYwPrBVMjx++OxsW8GTN+nrw
+	 ZqnOtT6pBa8256zQ85oGZftj+iY5adwpLDVnJ2ZcLCPaGFzJSDFaZm5Gxx3jg3djETw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpER6tEK;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=disroot.org;
+	spf=pass smtp.mailfrom=disroot.org;
+	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=fCgXq0JR;
+	arc=none smtp.remote-ip=178.21.23.139
+Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDFB6606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDFB6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3076F606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3076F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WpER6tEK
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4345626b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:28:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795966102; x=1796570902; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+QpG113PbeGjvt1heoyxHNa+OtcN1VYMsdQNdResjdM=;
-        b=WpER6tEKuhjBjuPl95Wp1wd6J2cktDGwDw9AEkEPMsCP1yV6pd2lVYmm4eID+JRIFc
-         RAY0rnxDdH4/ycTfFlh6MrDBYiYxntpkLs69soqktgCbQrcOmsMJu3Svg08iLpfq020Q
-         Qu/m5He5lj4Krf8fq3OaNkXmOD5uCWbLUxXR9RdSGv0Bcu7meRxgZ7No78AlUYDwJA23
-         G/6o3YkKM8AGLlsV3Bwb6GMG4eRVkwRgspNAChzxShJdycJXyaPhGIqzzr+odlPrUZ4l
-         n75uzJ8Eg1A9NZqTfubuebAl14HBJdkUrJQkJf1oSkGAthx2uEP41RLX6pfVojnNuoMW
-         nKnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795966102; x=1796570902;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+QpG113PbeGjvt1heoyxHNa+OtcN1VYMsdQNdResjdM=;
-        b=jXZ+qeQZizpwEtNmxIpfrtbnt9jEd814gEzOKpUwg9xsEcRyksaTF4/0i2yIugjDli
-         XIQou3lwGAjvL9IG4323g0JmhG2brSttNPx+pY0VAsi4G7lX+5Ba+5+EPIpghMGSB/7l
-         0/yKSVbZnS8jwC//lH4jYGwLmFJRh4F6X3wMhakLn4X98/dMEgevI/H95ODXKZzxk48f
-         +lfFiK75GcZJO3V8PYNuMglDsNdqi2DQzqMpVLO4yEM5vIKfFHhy+R5tJSHyYn0Gq4f5
-         SzZweQtdCAxGqMfdHmfAfjBea5TK90OX8K1pwcwiDYUIMZT3R3vAnNN/VpvH4QoJOXcv
-         OSyw==
-X-Forwarded-Encrypted: i=1; AL+hErH8uJvVGlybU3syfSJR4/fN/XrrVctteRJSn6koP6RzWKOOG4ETW+VLT3wdgA6XMgVLSDpQitA4MfqRdG4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QzikFl+n8WKUmQamoUmaNvlNTULvgz4uDMv5ZcWWzmJGULNBf
-	cTC2BRisjfZib2FSBdqzokgGOo6bg/N/OEWsGDhtmRFOWr6G1pZG8EjR
-X-Gm-Gg: AZFdTZeIexGkG39H7YNLXubazXS1H9AeyOnfp7ljeEMleTIUtN2/UAVsPKAJhj/wU4D
-	3Ls6kf4ICwv9iRZILEM7eopzQJrOS7botT4iaLe8XoMfjRubKLOUXQOAAcJZeTK409FdNS1kYOY
-	8IDPPVs1iD4R+JvU8eyj5jiEgU9IhPOY/v6TIwgu14zLuLbP+gj8ygNP8ThB5DBfnVS0iZA7RlF
-	zlE8tUqgo1eRyMl6X55w22K6kwSHL4IS8oMFay+W8soqjFJwKFzchzJlX6owOGT+Xa7NVFBuzFJ
-	bj8mIDXUN1qomRs6ED1vTi7IPCs89EhhA8Na+xXXcmRm3dngDzEowTG77xG0eoaVSL1T7S+U8Ku
-	Nwqc9WMq10JrzUSgwyYgH5KfUvaKj+Q8FEf9udSYPSZZuBWcOvDp4TIwVj9KKiNumeDhgnYDMCd
-	zOYxy16H9dLd/jAxr4L2o/GN//HmOLuxNw9uVj2N60ZDNs6t8F9nZ2FIZHu2GuhUDnzpUqbufhM
-	e6QrCgbMMvxIOW4HAygG34mAmTyYKlOsS7/hwLiYuTBYmUogw8WJEOaBreU7Zw/W1y+QjHJ5NCC
-	Z+gpeYx6kQsE/pb+D5WCbbdL5NpTqYnR2YVsz1eBALzhtITckw==
-X-Received: by 2002:a05:6a00:ab87:b0:8b9:227b:bfc with SMTP id d2e1a72fcca58-8c7db1eec91mr23132672b3a.1.1795966102132;
-        Sun, 29 Nov 2026 07:28:22 -0800 (PST)
-Received: from localhost.localdomain ([210.3.201.132])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d3ba36fb92sm3261056b3a.46.2026.11.29.07.28.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 07:28:21 -0800 (PST)
-From: Ruoyu Wang <ruoyuw560@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ruoyu Wang <ruoyuw560@gmail.com>
-Subject: [PATCH v2] dmaengine: mmp_pdma: Check virtual channel before scheduling tasklet
-Date: Sun, 29 Nov 2026 23:28:17 +0800
-Message-Id: <20261129152817.27494-1-ruoyuw560@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=fCgXq0JR
+Received: from mail01.layka.lan (localhost [127.0.0.1])
+	by disroot.org (Postfix) with ESMTP id C570E80730;
+	Sun, 29 Nov 2026 16:34:05 +0100 (CET)
+X-Virus-Scanned: SPAM Filter at disroot.org
+Received: from layka.disroot.org ([127.0.0.1])
+ by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KBDTD0b26yEL; Sun, 29 Nov 2026 16:34:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
+	t=1795966445; bh=SejWURRB0o5dzDOs/0xTZNsTTugs754DvaTRPJG0Ads=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fCgXq0JR3+tjnBRQ67pj2rV9uO/0RX7qQjwEpxWAcRtpYT45rO9Vm7E6MFB/YEN5v
+	 8DzRArMpCf/fLVKcGaOOo4yT3X0D90FcW8Q7Z3xhE/gFxN7hQcflmKxK70aIkRZ8C7
+	 i6dpMMp9/sCDkdL2cULSZZg0pdiO+hI+Udu8Nf38xbtsfRHEYefWXNrGeWqeKNSmlb
+	 XIdJ9mrZC99EF0O1Hc8P+hFkh1LmManbrvmbHYHUrWyflKbyHOdYBfjOOrxVSH4Hwx
+	 7RrCp4lU/R4l5JaUvNdslnfHeyYBQcCZI+ev0vI0A6KBtDQHH3y/X6Om/kZEmnHmD2
+	 YqB3veAWsAtuQ==
+Message-ID: <8d7f4311-4664-4410-9010-4ebd9baa7365@disroot.org>
+Date: Sun, 29 Nov 2026 15:33:52 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,90 +61,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH sched_ext/for-7.4-fixes] sched_ext: Fix kernel OOB memory
+ read in scx_bpf_x_bstr kfuncs
+To: Andrea Righi <arighi@nvidia.com>
+Cc: sched-ext@lists.linux.dev, tj@kernel.org, void@manifault.com,
+ changwoo@igalia.com, linux-kernel@vger.kernel.org
+References: <20261129093555.3890002-1-maghasi@disroot.org>
+ <awwymLdpQ105Xw5O@gpd4>
+Content-Language: en-US
+From: Masoud Aghasi <maghasi@disroot.org>
+In-Reply-To: <awwymLdpQ105Xw5O@gpd4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-mmp_pdma_chan_handler() clears a physical-channel interrupt and then
-unconditionally schedules phy->vchan->tasklet. The physical channel can
-be detached from its virtual channel when the channel is terminated or
-when no pending work remains, so a late or shared interrupt can reach the
-handler with phy->vchan already NULL. If the physical channel has been
-reassigned in the meantime, the interrupt can also schedule the tasklet
-of the new virtual channel.
+On 29/11/2026 14:11, Andrea Righi wrote:
+> Hi Masoud,
+> 
+> On Sun, Nov 29, 2026 at 09:35:55AM +0000, Masoud Aghasi wrote:
+>> For scx_bpf_exit_bstr(), scx_bpf_error_bstr(), scx_bpf_dump_bstr()
+>> and scx_bpf_sub_kill_bstr() kfuncs, fmt parameter is defined as a
+>> dynamic string pointer which could be of any length. This causes a
+>> kernel out-of-bound memory read inside the bpf_bprintf_prepare()
+>> for loop, when passing strings with lengths higher than INT_MAX.
+> 
+> Actually I think the OOB doesn't require a string longer than INT_MAX,
+> the verifier only checks one byte of fmt, so an unterminated buffer can
+> also overrun in the initial strnchr(), before reaching the loop. We
+> should probably clarify this in the description.
+> 
+> And, as reported by Sashiko, ___fmt needs to be const, otherwise the
+> existing wrappers fail verification. Please also fix the kernel-doc
+> parameter names.
+> 
+> Thanks,
+> -Andrea
+> 
 
-Handle the interrupt and read phy->vchan under phy_lock, which protects
-the attach/detach stores, and skip tasklet scheduling when there is no
-virtual channel. Call clear_chan_irq() in mmp_pdma_free_phy() before
-detaching, so that a pending interrupt is not handled for the next
-virtual channel.
-
-This issue was found by a static analysis checker and confirmed by
-manual source review.
-
-Fixes: c8acd6aa6bed ("dmaengine: mmp-pdma support")
-Signed-off-by: Ruoyu Wang <ruoyuw560@gmail.com>
----
-Changes in v2:
-- Take phy_lock in the interrupt handler and call clear_chan_irq() before
-  detaching the physical channel, to address the phy->vchan race pointed
-  out by Frank Li.
-
-v1: https://lore.kernel.org/r/20260707150356.2257833-1-ruoyuw560@gmail.com/
-
- drivers/dma/mmp_pdma.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/dma/mmp_pdma.c b/drivers/dma/mmp_pdma.c
-index 6045d6d1c..38c187299 100644
---- a/drivers/dma/mmp_pdma.c
-+++ b/drivers/dma/mmp_pdma.c
-@@ -134,6 +134,7 @@ struct mmp_pdma_phy {
- 	int idx;
- 	void __iomem *base;
- 	struct mmp_pdma_chan *vchan;
-+	struct mmp_pdma_device *pdev;
- };
- 
- /**
-@@ -369,12 +370,17 @@ static int clear_chan_irq(struct mmp_pdma_phy *phy)
- static irqreturn_t mmp_pdma_chan_handler(int irq, void *dev_id)
- {
- 	struct mmp_pdma_phy *phy = dev_id;
-+	irqreturn_t ret = IRQ_NONE;
- 
--	if (clear_chan_irq(phy) != 0)
--		return IRQ_NONE;
-+	spin_lock(&phy->pdev->phy_lock);
-+	if (clear_chan_irq(phy) == 0) {
-+		if (phy->vchan)
-+			tasklet_schedule(&phy->vchan->tasklet);
-+		ret = IRQ_HANDLED;
-+	}
-+	spin_unlock(&phy->pdev->phy_lock);
- 
--	tasklet_schedule(&phy->vchan->tasklet);
--	return IRQ_HANDLED;
-+	return ret;
- }
- 
- static irqreturn_t mmp_pdma_int_handler(int irq, void *dev_id)
-@@ -452,6 +458,7 @@ static void mmp_pdma_free_phy(struct mmp_pdma_chan *pchan)
- 	writel(0, pchan->phy->base + reg);
- 
- 	spin_lock_irqsave(&pdev->phy_lock, flags);
-+	clear_chan_irq(pchan->phy);
- 	pchan->phy->vchan = NULL;
- 	pchan->phy = NULL;
- 	spin_unlock_irqrestore(&pdev->phy_lock, flags);
-@@ -1155,6 +1162,7 @@ static int mmp_pdma_chan_init(struct mmp_pdma_device *pdev, int idx, int irq)
- 
- 	phy->idx = idx;
- 	phy->base = pdev->base;
-+	phy->pdev = pdev;
- 
- 	if (irq) {
- 		ret = devm_request_irq(pdev->dev, irq, mmp_pdma_chan_handler,
-
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
--- 
-2.43.0
-
+Hi Andrea, thanks for the review.
+Yes, you are right about the OOB read of strings shorter than INT_MAX,
+without __str suffix.
+I will add these changes to the V2.
