@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994699;
-	b=RfFQW/FSQGLxqXbTXwIcbkrVCnalvmuSATT+h+ZCUaPtIs7tvVOG0K/d150OFaUpz/q3
-	 2Mj4AHkQUlUnxTAHVV5R5GDK++M2RhKgfXJYHxD9NkQsIfAMhmx9EPl8rXEpiQZdKB3w1
-	 yYgd312Mubp18SnT68lCpYWdBbPZW+o6KVdpY6wW9WVeivHHsogD2KmnrqTml/lG+MPvX
-	 coRo8lcYAQTrTqhr1Psp/LJsiSNPMNPn4alBerOaYvYKkkUyca80qFDprCDlU0hP12L5W
-	 kzUuXcM4jBCQ/44k8ZVZ+EYsQNB52pT2cDFAmYS7XWTcof545iL5B44LWjctaW9Qfog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994699;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+XDNIVkymzTaC6psS1At8EihwqrEro+ArJRdMW6t42Y=;
-	b=HyXaDGIGwbLgkl6S7tW5ZfzQIC+djzelvy9QDHyftXcAZqkGpeavg2YbLQRB9Zf9MHaz
-	 sAbYh9UytHdU9gXLpsgKHUpZ8t4pwJZ5X9j28l9Op5FvZFTf+Ervulk0yHL2cUwAHtQo4
-	 tQw8bGzrcZz2pOgoQ0Km1+9XeMx803vS2QPeeL2ul9DJqudqNV3/i4yZw6CJ4y1nwyWVv
-	 d5m4PgqVchzRfpj+MIUg/Fr0EWb3uL2+7AQiK3EbEhfVo5C0PfznOrivG7e+mXcXdI85K
-	 wr/Ih7LybjgGnieEbR2+bVJuN1Sbr3Xgebc4PFEJuU85PzikQ6uj+AwJUKa8ZixKA1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MnVdsmBR;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795994727;
+	b=g6e3dLQ99oa2KiLKp2jIxLxEGgn5SPAE+PQ6xZqX/vkwZlGRWapq4sBg0ommr25ux/Jl
+	 s2YE7BYoGdLesbnp+MPrUaaYMARYsuEOrfAAyMb83QS7YH8lImiVpXOE138LsL0dGRQ5G
+	 F7J75PjI/pW6za86WHPc450YuavJxAutHcBFjJGSzU4mBaJMhMmmocctHTeROAJdM6EDj
+	 swCZ3Pitg4fmf0j2eFEHi/lXicCY/UwL0F+mHtekxQRCTKauq4x6hzJEeygiwmHwWSZvS
+	 5LI5psi4icy6k6jTI4q+7WW0pfFBmYf9AT0p96pxIV608ZmVdwqnRMOCrq8Erb787KQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
+	b=GCW3u6o0F8rKLwDKqFyuHcGzUOMMzebFjcU/Md1z2PzLXx4Hqn7gXDFSv9hVkIL9lb5A
+	 U4yAz/t6mDzzEqkB/qIDuJBnybcBcjlO+hmmV/wEK2VAzuh/Pn6Pxw2l9xqiLSUTdf3TU
+	 YpkRBJWrPmICVgy/ykvbz3aZO9yaYpNOjMMUXAJu9yAvRB1fY1YdjastiXKrArTMFYGGq
+	 JtXAICMutg07I075ITtl5uWPNZTf3nqu43GSmmxUoE+lrXJB2vSsqFJJsY8QHENT9ia8Y
+	 RT0j5d7i2OPh46XIpw9WZRwsgRYF8CYKc6ZVCfVN6P2LbvDi8gF7FphOj+F+oQ0n0Cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BPntBggI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91328606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:24:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91328606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED78F606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:25:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED78F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MnVdsmBR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795994698; x=1827530698;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=frHXeP3ieGjsJCQS8/csctM2oAAItYaVki4+pHhRu6w=;
-  b=MnVdsmBRsPDaKLDeKousDo7MnfhYjWrahYhhHynvxlyskqIkUpvZwgfO
-   wFUasjJ+JUgV7oHqD/HpcERopAMxGFWwBvAeHbnVNwEFRow7VsbCqL058
-   hB0ElgeaK7LZeYjDRzJw1kWaNvxWW6/7EO/c5v+GfV66g9AV7hsdkxJU8
-   2l8B5scTEZSuYgrQoROD2Ebzj0EJHVheQQzpJazZyFnr6kJxkzaxOBFGP
-   hNlNuJs7Yon4orEoDdeyxoR04I0/aDmXBsQXlv1C2/KRmeXiIjqdwIcl6
-   gk0eZRVp56yTx//4b15FArmdx8UF0ywn65PIrUPGTjcaxOWYvgxu2RiGX
-   A==;
-X-CSE-ConnectionGUID: 97a9PsyQR1O3quDJeskhgg==
-X-CSE-MsgGUID: WI7baZxUSa+qy6wsOOHhgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4880679"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4880679"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 15:24:57 -0800
-X-CSE-ConnectionGUID: OnUlsOpBTKGMmkUDmZszlw==
-X-CSE-MsgGUID: +H2dUA9+TYaVX9S/mserGg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13105911"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 29 Nov 2026 15:24:54 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXoGJ-00000001ZgL-0rD5;
-	Sun, 29 Nov 2026 23:24:51 +0000
-Date: Mon, 30 Nov 2026 07:24:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Qais Yousef <qyousef@layalina.io>, Ingo Molnar <mingo@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Christian Loehle <christian.loehle@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
-	Qais Yousef <qyousef@layalina.io>, Wei Wang <wvw@google.com>
-Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
- imbalanced uclamp_rq
-Message-ID: <20261130072230.6mbHPGsN-lkp@intel.com>
-References: <20261129184052.15594-4-qyousef@layalina.io>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BPntBggI
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso11413183e87.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:25:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795994725; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YhTTskZbUmg428iJeXztGIpI33Stqskc1lxCK8S5Lk/oGa3MF8SErqdQnsMD2eRvFf
+         pjUGIMYsHy3uWg3l+5su5Pjr5JxclxKpCldaaRhVhrLduQDr3vzE8VikR4TEq4qrfCTC
+         1IXxXfCm0cw+puH2dZGjPKEk268lCbJl2vjuaioDC/PIJvPkMgEgbjibHJcX7Rvt5vn5
+         c0jZXcn5Xpb2YHyIonEIVXsUNpVmK0+RUE0+qh0LZ4r+gF+L5HADLJr1i6StbSRiI5Mv
+         RtNppsF/JVRdyr8Gd6z5st4FK2YA5v8LmRKrHERArj7i9k5rfI26V70CIc94RhvFKjnU
+         RyuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
+        fh=Pp19YwhLU/T4YGfCFVbfB8MSw/nnGgiJcs1lKU0ekNU=;
+        b=cbyS7nVWQ5y0wFBEGDr1NWxVBbm9YhrG3bqT3CoK5Dn4BwScO1zENV0FIwOgoq50OH
+         27p4ne9yI5qdP2tlH7FPw4b5keiHhy0NNkwCVH3zQOOX0or9Eysj00qPdfs/qQ4vKhHm
+         YMWt4++/CyEX/8GObp5UuBMgBipPoUweU0bTghxTiESlVHgCC2B/CX1rG/dc5NuFVPsv
+         eFIsTTsanPQJhhqz3kzicnuUj1qI6Ko2VoXXZy5uPnsJ/nXD59r2v3w2CgmBKLHKoCvp
+         I+eZxj851E/WB3tAB1GA96piT5yP8H6OFBPVG4XzAZXEUCnT/XhrNEKC27HHjdmH8AYZ
+         Gw0g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795994725; x=1796599525; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
+        b=BPntBggIhbG1BlUgGJO6+M8VU2IzUdvvcvRNaJ96+t0xTD1XcNBPJWnq9Jx80vN8Qb
+         y47xjS0ecGfneLR5KoGQ119llvau/44f41jWURQATtNd3oxnqdI2pYi+A+pX5tZnMqc5
+         jjRN8pvnyaw5h/X9tklvb8AxjK9DwjxQUo07V6NvaTntxI/uFRHuoueivecbHL82Vt4L
+         CPLpiuLIU65OTVOgKUjwXpf1UgiJRKTIdtS4NMLqyCy4hxyjz/eu/65g9RVIwEFrRnQq
+         ELhXRajPm2kF0bezmltBHqHTfs0B4Vy5S38aVTVynV+3OG31bBAkYn6Qax1QrtEDAr7C
+         /pyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795994725; x=1796599525;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
+        b=WgwaSUlUfrDKIlOLe0dsbVfh8O7bHlI1Nd7Phc+eve1Y9EId+ldaaGD/JdsK1q6M5B
+         T17GoXpR0FBpABPBgYD0wE0/kzlhxYIGRlogWaiQ1jkEuDTE7w/OekXlw9UmGPWNcZ9L
+         G4kDkvk0aZFlSM2hHHDRAoK+tIudxzODuJiqdxth2VcGncnXFbq2psJlhsEl7iKT3nL0
+         QGEWZargtiaeq6P55F8/4WDLMFtucqo9iWJy3IXaP6+KoO5nESKmJAQJgaXjfRDADBC8
+         eNoComUeBlRbTV4ener3xmihUGOYjO3/QzDA7uhAsGMIansec6atknFro7O6PoGTfuPQ
+         M3uw==
+X-Forwarded-Encrypted: i=1; AL+hErEwYED7ZAvdIc5IuJhNJsNEbMgV3ao1I2DH4RFqzxG+XPXMVSfrSchu4nykn0PYYec1OUZxZalf3nj10I8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Ppw5HBppVbdVuXgOKzE2ZRhpKzuVCNkOYtyI0dFOnR6u4IyNn
+	SMDHJf0tWiLIhp/f1ZtqA65ASnrCGEWmrr8r1uNw0mDq17sASlzGTrZTvaMGoI0RaOS3xA/SYbH
+	WsIEFvnS5r8D2tnL8EE+7p1EAeydETJs=
+X-Gm-Gg: AZFdTZcZbPabAzQXHLNgbcUninxbemNpIV9KF1c8whWmAvXlAb+3BOqerzbMhGyzAob
+	ZOUymrwT6jeNPevUkk5F6EdE8bdiJ06t59mSgpgAE6oL3YUqYzOQy4migGUW3otpbEfalDonCoh
+	4rp2hlboeZSKyLc5aV3vnXYbTZaYPHsNJ8m/bBx5Dy3bgwWvMFt9TZqazWGqLBBnKJ58X+nmM6d
+	0oW3shviw4StYeY7oZf1WyfbQD92T67rwhwR2vwxeKOTL/ldtVrogkrTCdnr77q7NFtK9OIuxBE
+	SuKWCNLxajqZmJDbW6GMH+eEapAP4s9hma5tae45Jz3SZFGDFRcyb3lMfaanuLIlFE6f0lQoIPY
+	jFQsl8bzkCwXLzKMyJHZMnp9Ek1z/phuqt3EP
+X-Received: by 2002:a05:6512:3993:b0:5c3:36da:61a2 with SMTP id
+ 2adb3069b0e04-5c336dbd284mr2438864e87.30.1795994724856; Sun, 29 Nov 2026
+ 15:25:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,55 +103,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129184052.15594-4-qyousef@layalina.io>
+References: <20261129184024.1092604-2-oss.patchbox@gmail.com> <2026112954-oops-pretext-8feb@gregkh>
+In-Reply-To: <2026112954-oops-pretext-8feb@gregkh>
+From: Yuho Choi <oss.patchbox@gmail.com>
+Date: Sun, 29 Nov 2026 18:25:13 -0500
+X-Gm-Features: Aa3M54pp_jJtiqIyyB2vWQbLvfDGWeldayesMSjTDW5OIJfg0Yd-es1UmcQLSOc
+Message-ID: <CAGG=RgB-GKZFLsUSvDNO4ycRxfKhRPMT+10ecumpF3ZDHfR=yA@mail.gmail.com>
+Subject: Re: [PATCH] uio_hv_generic: Close the channel on remove if it is
+ still open
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+	Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>, 
+	Emerson Busson <emersonbusson@gmail.com>, linux-hyperv@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Qais,
+Thank you for the review. I should have said this in the patch:
+I used an LLM to help write the patch and changelog. The test below the
+"---" was run as described.
 
-kernel test robot noticed the following build warnings:
+On Sun, 29 Nov 2026 at 13:59, Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> > +     if (atomic_read(&pdata->refcnt)) {
+> > +             vmbus_disconnect_ring(dev->channel);
+> > +             pdata->keep_ring = true;
+>
+> What's to keep the refcnt from changing right after you read it?
 
-[auto build test WARNING on tip/sched/core]
-[also build test WARNING on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
-[cannot apply to tip/auto-latest]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+It cannot change there. uio_unregister_device() clears idev->info under
+info_lock, and the uio core only calls ->open() and ->release() under
+that lock while info is set, so neither can run after it returns. I
+will add a comment.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
-base:   tip/sched/core
-patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
-patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
-config: nios2-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130072230.6mbHPGsN-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130072230.6mbHPGsN-lkp@intel.com/reproduce)
+> LLMs love to add boolean flags, are you sure you can't do it without it
+> and just properly use the reference count logic instead?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130072230.6mbHPGsN-lkp@intel.com/
+You are right, it is not needed. The refcnt check in hv_uio_remove() is
+enough, and I will drop the hv_uio_release() part, which I could not
+trigger.
 
-All warnings (new ones prefixed by >>):
+> > +     }
+> > +     put_device(uio_dev);
+>
+> This feels wrong, how is this code working at all today without this
+> reference count decrement?
 
->> kernel/sched/fair.c:7948:6: warning: no previous prototype for 'task_is_throttled' [-Wmissing-prototypes]
-    7948 | bool task_is_throttled(struct task_struct *p) { return false; }
-         |      ^~~~~~~~~~~~~~~~~
+It pairs with the get_device() added above uio_unregister_device().
+hv_uio_channel_cb() uses info->uio_dev, and if the file is closed right
+after unregistering, uio_release() may free the uio device while the
+callback can still run. The reference keeps it until
+vmbus_disconnect_ring() returns.
 
+> And why does pdata have a reference count independent of uio_dev?
 
-vim +/task_is_throttled +7948 kernel/sched/fair.c
+It counts open files, so the channel is opened on the first open and
+closed on the last close (cdfa835c6e5e). The uio device's count also
+includes the registration, and the driver is not told when it drops.
 
-  7942	
-  7943	static bool account_cfs_rq_runtime(struct cfs_rq *cfs_rq, u64 delta_exec) { return false; }
-  7944	static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
-  7945	static inline void sync_throttle(struct task_group *tg, int cpu) {}
-  7946	static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
-  7947	static void task_throttle_setup_work(struct task_struct *p) {}
-> 7948	bool task_is_throttled(struct task_struct *p) { return false; }
-  7949	static void dequeue_throttled_task(struct task_struct *p, int flags) {}
-  7950	static bool enqueue_throttled_task(struct task_struct *p) { return false; }
-  7951	static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
-  7952	
+I will send a v2 without the flag, incorporating your comments.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks
