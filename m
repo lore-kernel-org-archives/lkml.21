@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990552;
-	b=S6ymBTkSjl4U/PqDnT8YUhMMVoDpQpQHiIwnfaOiMWlnaLxZTluxWKpmrKOAwkgJ0ZvT
-	 w9366Xg96hAj51qfc9CJST5EMtSl2R7yfrOSFjy2TiUqaRJnJCvdhUVexfXNtRq67/eM+
-	 0BpU9nmYtCxTySUCUGzAgDFmT9pEEGdqFczndwlM3H+RFngyVHYv2Q29hbFGvVNaUfW2e
-	 KkcLMYcM+8A7gvPTzIRSGA6i6ZmLq+vvbPS5rd7w5pJrgWQzz+YdiaLXPdUTwJu/h8dDo
-	 bQHs0oUD8C/x30GDcsQI5VLeyWHRSCFVy+kuBiing85Ex8aKxTdA2vmZP6QSC06geVQ==
+	t=1795990578;
+	b=kk+4PM5qSwE6fjMhty+ts+R7JLK0Y52iF3dxUp8TM4VAK8h5mHXJGGabqUdPFRBLXkKJ
+	 ooYRQjWMQGHdDSyuCex9n9elGP3HWr1nGxNjLOUJ+iuDmVfcgES8EYaOEyHo+DHkz5/W+
+	 /ySBQs9FKjJzRfMBzvDsVH96hCoTGpJdQqVpJLPv6P6v88ilNE+Yls2xX+hsXuXHM+5E7
+	 8GXmk5RiIpRP77EYyHo7KaveRVOPHUOLBB4xfZwtlG6sJZLcei1ul9mfWz9Gmox7T+Zvh
+	 8PgEwFGH3mzOt4ncmWF09xRAz49LXcsSZKEwtVyBcYdffg6iGJhEspZXhcmh2H+nKbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990552;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=nTlxRVu7b4Td1WC/fbzPL7mYbIhA/pCUjr0zIc8euRw=;
-	b=hQT5vvfYNCOA4jiJZOCwJ4lc2T1wEJ/1HBBxBbGUsvgN7Pn8fnfleyIss8hJU1iuTEeK
-	 LzIaaB7uzioCbjP8IZ4DvqrLwnAjFeJS2X+K6MWsNBwwo1ugARWU96be1XQoOH8v/JoS3
-	 KjXBx1EEtFEjjZm1DqRVdIYAwM1vp/z6cBiytgtmHIqnU5OhxTW9XMbaXeLuUxEjc3pPy
-	 Z77Am24iPUowdhyhq67MIIRPFDtDm2apMJohYd2IiRbY8Kn1qCDn+A+To/06iJ0cQMWD0
-	 tj/jgBxw/M4b+HpltbDsihNAFp3iIR2SKwsOZUekauKThJdmP+00Ez+XGXhjNYviEvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990578;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CXFYMiVyzGuXpIT77cB69lhRYNiII6P/flTz5D46eSA=;
+	b=I/yq3YkCvj6t+q0IY+zBsz1nbTVXcjIXVqlMEOU+wsQF51y4PH1/uDvPboWBi9dpiMBj
+	 AiUxEPtYKH3Il60zx8SKYjhy5Xd4ZaihXfmqb2bAo6zcUDp3K7aoq3muMhdbCfRU9Gr6L
+	 GCx9f+ytEtFXo6qegVC8gZX84fgAhtwSkEtwKuOeO+agh9CSsD7fQCY7a5Wdi0R62uRaZ
+	 GeP+YEtDRXg9VAUb/HlFet92S81Qbfrc+J0Y/jpHSkUZNf4RUXrmPGfYu8p6CjeoM0vFF
+	 Da5U2MSj8t9swvH3/AwLn1T3ojz9671m1sXY6VnitT7onEP2TMSg3H95qXsUaRajhOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QTSPIln/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=igepWzXM;
+	arc=none smtp.remote-ip=95.215.58.171
+Received: from mta1.migadu.com (out-171.mta1.migadu.com [95.215.58.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041AB606A329;
-	Sun, 29 Nov 2026 22:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB8C606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB8C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTSPIln/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B8391F000C1;
-	Sun, 29 Nov 2026 22:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795990551;
-	bh=nTlxRVu7b4Td1WC/fbzPL7mYbIhA/pCUjr0zIc8euRw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QTSPIln/XdhUJ+ZZR5faQqOK79Fz72R8+sIMR1/KNhM0TIS1MSQkqVHg7BMUjEmft
-	 4DmrFwseN7i7hrZ2ttBM7ilH3coR6wMfcS+T8nr624criLTfc4dUIyUa6lUsRCJwFI
-	 iL71gcLLue07JtVyf0m6bsPicvaG5DdMSOnuzvkRXmCQlkU48+FupBozvQ/AKSt7TN
-	 xBX5q7uMpZkASeq1+/dVUTFFAc13gT2F5UDiGPmF5pRlcWfxd5uC6tEQlqGMzidwOa
-	 gRM+M0WP2WKU2Dm1rdGCtOkqqi707WTMZno6FiH6FyeUc8klkpwvqY7myBQoc0o16a
-	 BEaj3lxH9jbIw==
-Date: Sun, 29 Nov 2026 23:15:48 +0100
-From: Frederic Weisbecker <frederic@kernel.org>
-To: Aaron Tomlin <atomlin@atomlin.com>
-Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com,
-	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
-	bigeasy@linutronix.de, gmaglione@redhat.com, vgoyal@redhat.com,
-	stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de,
-	eperezma@redhat.com, tom.leiming@gmail.com,
-	ionut.nechita@windriver.com, corbet@lwn.net,
-	vincent.guittot@linaro.org, mingo@redhat.com, peterz@infradead.org,
-	radu@rendec.net, akpm@linux-foundation.org, steve@abita.co,
-	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com,
-	nick.lange@gmail.com, marco.crivellari@suse.com,
-	rishil1999@outlook.com, linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
-Message-ID: <awykFNkhWy57QU3Y@pavilion.home>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=igepWzXM
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ET/4KZmkVfknD+8WJDv5BeIO2PRF2UxUQkGnjNb2gh8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795990574; v=1; x=1796595374;
+ b=igepWzXM06QIl34zkvDXqKXddEVgBfSneCquPmv23KL/BBtWUMnDAwYOMzjwIZHtDmBaPzmg
+ R/3akDlS1m7elEgfajGecuB1RvhdD/XgccgVC+aF42rrB9hbiaMYeHnubRtlVeSICQr+Zj8ZZBM
+ wsQ75nL0MM5xjDRTuJYWHVtk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa90fe5ee60f39ef;
+	Sun, 29 Nov 2026 22:16:14 +0000
+X-Mizu-Trace-ID: aa90fe5ee60f39ef
+X-Migadu-Flow: FLOW_OUT
+Date: Sun, 29 Nov 2026 22:16:13 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: oleg@redhat.com
+CC: akpm@linux-foundation.org, brauner@kernel.org, ebiederm@xmission.com,
+ linux-kernel@vger.kernel.org, thnkslprpt@gmail.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_2/2=5D_signal=3A_explain_the_still=5Fp?=
+ =?US-ASCII?Q?ending_check_in_dequeue=5Fsynchronous=5Fsignal=28=29?=
+In-Reply-To: <aww4EJVsvlUvzot7@redhat.com>
+Message-ID: <053C6FCD-C496-4EAE-BED3-E4E4FD7FD91B@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,87 +64,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
 
-Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a écrit :
-> Hi Thomas, Jens, Sebastian, Frederic,
-> 
-> This is version 17 of the series enabling multiqueue devices and managed
-> interrupts to adhere to CPU isolation constraints. The series has been
-> rebased on v7.4-rc1-3893-g946d9ed1aa02.
-> 
-> Background and Problem
-> ======================
-> 
-> Modern multiqueue storage controllers (e.g. NVMe devices) typically
-> allocate one hardware queue and interrupt vector per possible CPU. When
-> CPU isolation is requested via "isolcpus=managed_irq", vector spreading in
-> irq_create_affinity_masks() still distributes vectors across all possible
-> CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterwards.
-> However, that filtering only works when a vector's affinity mask contains
-> both housekeeping and isolated CPUs. When per-CPU queues are allocated,
-> isolated CPUs receive dedicated vectors whose masks contain no housekeeping
-> CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, leaving
-> completion interrupts for I/O submitted on isolated CPUs targeted directly
-> at those isolated cores.
-> 
-> Proposed solution and architecture
-> ==================================
-> 
-> Rather than introducing a separate "isolcpus=" sub-parameter as explored in
-> earlier iterations, this series fixes "isolcpus=managed_irq"
-> (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library,
-> generic IRQ affinity allocator, block layer, and virtio-fs:
-> 
->         1.  Bounded topological CPU grouping
-> 
->             lib/group_cpus introduces group_mask_cpus_evenly(), a bounded
->             counterpart to group_cpus_evenly() that confines NUMA and CPU
->             locality grouping strictly to a caller-supplied cpumask while
->             preserving two-stage (present-first, non-present second)
->             spreading for CPU hotplug safety.
-> 
->         2.  Managed and reserved IRQ affinity confinement
-> 
->             The genirq/affinity subsystem queries
->             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and passes
->             it to group_mask_cpus_evenly(), restricting managed interrupt
->             vector calculation and distribution exclusively to housekeeping
->             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or device
->             configuration queues) are also confined to housekeeping CPUs by
->             default via irq_set_reserved_mask(), while remaining unmanaged
->             so user space can adjust their affinity after probe.
-> 
->         3.  Block layer and virtio-fs queue mapping
-> 
->             Both blk-mq and virtio-fs bound their queue counts to the
->             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeeping
->             CPUs to hardware/request queues first. Any remaining possible
->             CPUs (including isolated CPUs) are then distributed evenly
->             across the active housekeeping-backed queues, allowing tasks on
->             isolated CPUs to submit I/O while completion interrupts fire
->             exclusively on housekeeping cores.
-> 
->         4.  CPU hotplug protection
-> 
->             To prevent I/O stalls, the block layer rejects hotplug requests
->             that attempt to offline the last online housekeeping CPU
->             serving a hardware context (hctx) while any isolated CPU mapped
->             to that hctx remains online (with system suspend and
->             hibernation exempted via cpuhp_tasks_frozen).
-> 
-> Please let me know your thoughts.
+On 29 November 2026 14:34:56 GMT, Oleg Nesterov <oleg@redhat.com> wrote:
+>The "still_pending" logic in dequeue_synchronous_signal() is actually
+>correct, but looks either unnecessary or incomplete: it is not clear how
+>we can find another siginfo with the same .si_signo < SIGRTMIN; and if
+>this is possible it is not clear why that siginfo can't be queued before
+>"sync".
+>
+>Add a comment to explain both subtleties.
 
-I don't get all the details but I like the idea. Also I like that
-this is enhancing managed_irq instead of introducing yet another flag.
+Good.
 
-Acked-by: Frederic Weisbecker <frederic@kernel.org>
+>
+>Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+>---
+> kernel/signal.c | 5 +++++
+> 1 file changed, 5 insertions(+)
+>
+>diff --git a/kernel/signal.c b/kernel/signal.c
+>index 482db380a498..e744bd146e80 100644
+>--- a/kernel/signal.c
+>+++ b/kernel/signal.c
+>@@ -695,6 +695,11 @@ static int dequeue_synchronous_signal(kernel_siginfo_t *info)
+> next:
+> 	/*
+> 	 * Check if there is another siginfo for the same signal.
+>+	 *
+>+	 * sync->info.si_signo < SIGRTMIN, but posixtimer_queue_sigqueue()
+>+	 * bypasses legacy_queue() and adds non-SI_FROMKERNEL SI_TIMER to
+>+	 * the tail. It can't appear before SI_FROMKERNEL "sync" which had
+>+	 * to pass legacy_queue() in __send_signal_locked().
+> 	 */
 
-Thanks!
+I like this.
 
--- 
-Frederic Weisbecker
-SUSE Labs
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+
+Thanks.
+
+> 	list_for_each_entry_continue(q, &pending->list, list) {
+> 		if (q->info.si_signo == sync->info.si_signo)
+>
+
+--- Thanks!
