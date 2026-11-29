@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795957106;
-	b=r+gcnLVL4qLhayz4EB9jitxGjYhtKj2viLDKc7N8YFwSQXtGkQVZU/BrSPhSgUmcjtA2
-	 6MlrEdmqVtfbOi7TafTbdC4oDyu+ljfbePq94/v58rpT+O1cW5z7+2q4Vew1fv969ZzTU
-	 tGhr8qNAxlS7rDLltTmZmt+8EhBLyvyRHR4noISf1x0cqd4sidbPm+wtcT2J5slfFR3dV
-	 nmX1qkX6BrVHCKYoxX3FMWLSooaeMq38hBl4IjkeAt4EppzwyEAtyKYBgtJR2w8xnROPw
-	 TqaZ5+rBPw41sjskMqB8RsiKioU5rmKOmqYOPD8YpJN6CGugCh7FqhjxKAJIQcoa8mQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795957106;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fyQ0iZ+WRLc/Nma7esn93yusrN9b+gc73TBZvdbewOU=;
-	b=a6wnUnTJFNIpWPJxyf7tiK1JwV6b6PIGYfUuodpgpO1wxTGjHdvhq0fZWJN2WVzhlTs7
-	 ZGTDn5NoGA8RuiB+Wiokp+GlpSk8AocADKDFn0Sk7ewfG/3N4bz/m/cgrjGO2uQVftcGV
-	 w/Q/ikXD9BwvH7g1+bVA+X+H9Wuo9aFbl6iTbitqyQQwkAPXvnrWaU7w0EBMo2pgAMjbj
-	 QxVNHq3D2MqnXgeL8ZyTVAfJEEu7QHRNIeVqkEfNyB01edSDwT3KOZy9NC7a2EzZR384J
-	 x8GXr6dZwy33iWVhBkoUAWg09ZgBOUDfusgLZ3CtcuTDZXmtaQAY0+FIr7WKyKFtupg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqq3ol2o;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795957117;
+	b=3+IxNckwJHQTzLK4x325HNC2Du4zkBqofScazMdZClW0I14pigxs+dbq20ftrEDP/T4N
+	 v1dTzuaf8hLzYa3h/WH071C5h1RPdGMh5lDQ8cGFOHPUo64p476DxNqpD2oZc2WWBrcTv
+	 u+S/raTGi6xXfdGEUlasshS7b1N/5UAIDIAoGcRXJ8JAtJ8bNQwLXRlSRtmn0VXeCPbnm
+	 QCfVlkl5OvNDeoBCyLyRPAPcyXYhYmL7tIQBxWtBJVzjOJlSxcCpUpMK7qPrRPZFjJhRJ
+	 GEgDFVsSyplLutmUGY/RBTxvOblmFdOWOMhBP+TF5108XyycmpMGwjZhGVbgDhpSfTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957117;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dfBtehD0NFbB2OhBDsC6UDURQcHi3Fj2Zhw34DhkOR4=;
+	b=rHB00l9+oeJuMd/1CbCuiwBU98Y/7uYr1HzZbxNBmE7Xb8MPtjtFG5CquNhkw2k6lAVd
+	 yBE7sGcBd8X5fBgfOn3PsHUnMSdulxe4P6N1TQ8it0RI6PHMUExNnePwUsHUMdc79a9eQ
+	 HwnEQClgh+yt6rAalonL8Dj35nmraiGWZvgKVtOZNKwkzB0sYR/mqJaP6Gl9WvzNMheT5
+	 ar5UNSS42BoRe9eHLUpAabgyf6DBDU8MT94AnorsB7Ju3/SigwnAzCNReQy4SYpO5z7hZ
+	 6HVyyn6QVdU9MWOj6fbKbK61y2wgyNFSzq0q9U2BlP7TNW+uhNMdS4tYsr9f/UqNhyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk6kV36S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBDA606A31C;
+	Sun, 29 Nov 2026 12:58:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lk6kV36S
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795957117;
+	b=M8/X/3RD4+Fe512lgB808I4vGetIvm1JU/q02VEB0F5rtMsucubgvIqeMi7xJ4R4ajwo
+	 3V+Se2fDdKwtMlHOnFWNo20tqt2RZAHFVQEe1jEiGq3NkTVKNEdRlMGyGfb9ec/Eq+4zI
+	 S02nB0TTpUwtrV637Ot15ydIEXgv9USxSqcvq8F0kS6hSqeGLUAowq0wx6mi42qy1Wlli
+	 UlGjwNB/68739ouyVmd8jQTvwyF/M4TXTzKrCeg/dep9leTPjCS07asrCaqQWBDBCZgyo
+	 NWytxy0JlV4JNmxsTdb0wcw3msvaqOXQmKYCVIA6CT+jy7L5DjvJBwSxFATiyM6QB6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795957117;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dfBtehD0NFbB2OhBDsC6UDURQcHi3Fj2Zhw34DhkOR4=;
+	b=mXjMMtzxUTt9wWOd9y6wqMKuA1zXiXJUWbFJ6RDBkTppQADDUyMj/vXoosjHskOjtoV2
+	 oZuDuZBOSUFRFK0rFg4tY8zf8yGnJNIKSzGSDSjVu7vFQrfsy+PB7ExN1mF+nBu0SW7zh
+	 nK6mWMyxYDi8YbjW+71zzARX+582lF7fNkVBaQa/d6I0JEcIy0TxMNT8OAQ52oSz9LBsd
+	 OTGwC2N3hWYgcxALX5MuGQpmo/MD4Z4u+nw9Qa7qcc+3a/Pet3YNEAexu3HtbU668OLAB
+	 WTnU1J8yhfHD87kaOXfx2ggQraQvCobN7XCd1gyyRyKjubXHCWA5isEqPSfmv9iZFpQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E376606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:58:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E376606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqq3ol2o
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so6712701f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:58:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795957104; x=1796561904; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fyQ0iZ+WRLc/Nma7esn93yusrN9b+gc73TBZvdbewOU=;
-        b=Zqq3ol2o1ucb3SogM2z8gO7D2eUkuvLASL2/Zh0q3GolmhuZFLbIcoQbP22CaBwkBO
-         o+lVDwBiM9pJ8qB6Rhc/N1C0F1DTNBXIKDqy+99hBHasD5nweGblol6+B0gqQx/oSW9j
-         34npn6/qJRnH+I6AJRj7+REjjibbRUyIG6vD3ftpUH9x3vDOaGkUh2yY2wsiMaXizu0a
-         ZyX02YPet4p7Tf6w0FOE39kYe5iiayNWh2jACBCXVVrZHdq7mm0psClMNebBXObSbsz+
-         4Bd3ia1nIryQcAza8oArwM/bqTcAe4Tv9tzpJjchHs3kFGiKjy2yTYXtvUAQIyjmwRwK
-         60Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795957104; x=1796561904;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fyQ0iZ+WRLc/Nma7esn93yusrN9b+gc73TBZvdbewOU=;
-        b=ujnjLYNSbNDLbYo/rgU9mrsNdNxVp530sWuAlggn8RktS6yh8thn5upbeRuebOYvHi
-         VKyWEl7Q/R7GQE3uHHjxAEbcF/H4pJ4skc7LW1UZnPhQbiiZ05ybqCa+k2dF8icngybs
-         gBR8Ca5jXhsS5TZqHtDKXdFSjU1mcTeY1ckK8quIoa+z6K/KbXTpxNlD1szVm+jvRL0f
-         aI6HmOIqd8OVsQkDqGyU4GlSPTXFdKR7rCUZ5DYMrt76M5y6spsoyHWdoH8FmZftFjFJ
-         KiMJcbIvjb7NJ725lWRt8wqSDBhLOaBBx1zrYJ86NxoU4wPHGG1JTDKWgFf0bwX6eElB
-         LZAw==
-X-Forwarded-Encrypted: i=1; AL+hErF+r9oUEjhWn0JrIQ/PzMXhaC8BCfNUDoGEXcQkrOXQ1wwI9RaZgM7jnp6u8cv9HSQNJ937WmkAEzg3Dsg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8vpIcS3fIwz5quAwusT6n4ti6/0dBpXgYNIKC/qJ9f1aUJAFZo
-	4zxmcF85AvXIrHTLzJEVIUJeSynp83WglAgc2reyTI8kk2ZyE508v4/Q
-X-Gm-Gg: AZFdTZfpMIAnyhU8NgAvG9iJqjmD8h2yag6hvLC9kJGDgjWp436yy2agXLFe62DHnjz
-	1H/a+iGVyJ+HOW7QwNEOTDRnJZzlu3hDfVDAaoinq68K5KVrsn02pkw5LKItYLBbxGkiP5OynxG
-	/OOsvgF4VS7emigZVkkZRQU3aazjdbUjWCyAaZfqte0oQS1qGA3+IJ+Ocq+TnqngWH2naWZxMFd
-	KLE5BFGhF2mBFixXXZTe5xNqH08vmmpyHg6D8y2nm/9CmsXYnz+Fp/D9t+TFe7ebS303YGWZsJb
-	teh05ndcM89FkP5H/zXz8vyQLxeE+ruZe9PCdOXFWZrI55+/AWzaDatYhgbba5YFunVqy6HZzQu
-	Y7FlegJ4xVLkoQF9ROd0z62kuDKhnqQgdY8MoS2G9Wf+RGByRzXecGyYB6JV1fBjROow8tUF4w6
-	F6daEC0GN+IaXbjsqJPJW9VAwCv2uApjLadIlkRKuBVWPpB1bDmlCWOfTqAP8orPNQLEPiO+9UR
-	ED3Tlo/KB46ciIJQ2rrU5kn4I6gJkfhNess2nZCI4nLeACDKY9myVJ8GNuWhMGSeTVPs0G+Rsmz
-	Pt5cZ1vC85rC2/ppS0KS8XnD2CY9iCMIMBectdHBAe2dNbtUcmdMgImUIYlF6IR5MeFP+Qnxndw
-	=
-X-Received: by 2002:a05:600c:1d09:b0:4bb:6b59:aac3 with SMTP id 5b1f17b1804b1-4bb88816050mr636478475e9.29.1795957103410;
-        Sun, 29 Nov 2026 04:58:23 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm951011005e9.3.2026.11.29.04.58.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:58:22 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Kavan Smith <kavansmith82@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO rate in determine_rate
-Date: Sun, 29 Nov 2026 15:58:21 +0300
-Message-ID: <20261129125821.568347-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id C613F1F00898;
+	Sun, 29 Nov 2026 12:58:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795957116;
+	bh=dfBtehD0NFbB2OhBDsC6UDURQcHi3Fj2Zhw34DhkOR4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Lk6kV36SqlMTLS15kfHb6Qj66Urmn08Iv8puG3pNT4ulcDF8XtaeJyu22C35qykKa
+	 8XpUILDyy8TpDsNg+7rxN45C89zBgkWmFFpIjW9cvcICSANRG6kSuxCxv3+8IArajF
+	 ExxW4O3kavO6aabFoIYjjxoFixVyDkf2+hnFK2bdmoqKk7AeJzfk0s4biVI4CNYvLq
+	 s5OVsadu2haiLLWfh5gSq8j8k0XgkmHYHUU+2cYddYjQnpi9ttqFSIL4CDEX4dg0ga
+	 TrRBH90uhcPN//5h5mxHcJjtHm+Lhmu9jUR6hdX5DAYsFKMQDd3ADeFeAdZl/fknRz
+	 MX9ey1h5DzLDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 282F84E4A9;
+	Sun, 29 Nov 2026 12:58:35 +0000 (UTC)
+From: Haruka Amakawa via B4 Relay <devnull+macchacat.pm.me@kernel.org>
+Date: Sun, 29 Nov 2026 21:56:21 +0900
+Subject: [PATCH RFC v3] configfs: don't lock the root inode in
+ configfs_depend_item_unlocked()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,504 +83,427 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBREr0K6toZ+sKArExMP4Na4gPYXqtKSF
+ hsN4e4WjHuWM5l5MyPx6DR6ckhG4jBor62JItskRLSVaZBqGTWBFDhjsKfCGqUb5anEHo2kztq
+ BPq140B0v61JyxUEqEvu9Q6XfC/tKLucTuf1M/6rvKIaZOsda7QfrPsuDwJbwirHAKKN7kHnNi
+ xKzAo59t+1w2QiwmgKRUmIBLFWVyFX2p0zT9AW7zintGwEAAA==
+X-Change-ID: 20261129-configfs-depend-root-lock-568b8d6f62df
+To: Breno Leitao <leitao@debian.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, Slawomir Stepien <sst@poczta.fm>, 
+ William Chuang <founder@logarcheon.com>, Roy <rongh7426@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linux-usb@vger.kernel.org, 
+ target-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com, 
+ Haruka Amakawa <macchacat@pm.me>, Nathan Chancellor <nathan@kernel.org>, 
+ Nick Desaulniers <ndesaulniers@google.com>, 
+ Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+ llvm@lists.linux.dev
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795956981; l=16960;
+ i=macchacat@pm.me; s=arch214; h=from:subject:message-id;
+ bh=UNBD/B60KrZu/NrEbHrnyfzblELTlXLS4y3d/Sr6Bpc=;
+ b=iAH9sEsOhowMsJk1W6V4rdXyXqeab1Q6qK/00sV3CylauGuqpovEOzStXVmnPBp9gqax7wVLW
+ sdonZSb6+XmCS4Vs8pDyM1lDHJyuClZCWyj4uB4xLpQia6vD8j9iLlH
+X-Developer-Key: i=macchacat@pm.me; a=ed25519;
+ pk=r6NpNWPLq1yPUwtaO/MpNl2rZY3S0JrA2xPu9HXWuac=
+X-Endpoint-Received: by B4 Relay for macchacat@pm.me/arch214 with
+ auth_id=1683
+X-Original-From: Haruka Amakawa <macchacat@pm.me>
+Reply-To: macchacat@pm.me
+Content-Transfer-Encoding: 7bit
 
-Commit 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the
-PLL-achievable value") relies on clk_round_rate(byte_clk) returning the
-rate the DSI PHY PLL actually achieves so later link_clk_set_rate() calls
-from msm_dsi_host_xfer_prepare() become no-ops in the clock framework and
-do not re-lock the live PLL during video scanout.
+From: Haruka Amakawa <macchacat@pm.me>
 
-However, dsi_pll_28nm_clk_determine_rate() only clamps req->rate to
-[min_pll_rate, max_pll_rate] without quantizing it to the PLL's SDM
-fractional-N grid, while dsi_pll_28nm_clk_set_rate() truncates the
-multiplier via a 1/1000 intermediate step.  For example, on MSM8916 with
-the Samsung AMS452EF01 panel (requested byte clock 57741000 Hz, VCO
-461928000 Hz), clk_round_rate() still returns 57741000 Hz whereas
-recalc_rate() reads back 57739160 Hz (VCO 461913281 Hz).  Every runtime
-DCS command (such as backlight updates) therefore still sees a rate
-mismatch and re-programs the live 28nm PLL, producing visible scanout
-corruption.
+configfs_depend_item_unlocked() is meant to be called from configfs
+callbacks. Directory operation callbacks such as ->make_group() run
+with a directory inode locked by the VFS. When the target item lives in
+another subsystem, configfs_depend_item_unlocked() additionally locks
+the configfs root inode, so that the target subsystem cannot be
+unregistered while it is looked up and the dependency is taken.
 
-Compute the 16-bit fractional-N divider and resulting VCO rate in a
-shared helper dsi_pll_28nm_calc_vco_rate() used by both determine_rate()
-and set_rate(), matching the exact mult_frac() formula in recalc_rate().
-Quantize downward (largest frac whose truncated mult_frac() does not
-exceed the requested remainder) so the PLL never returns a rate above the
-request on the byte-clock path, which would otherwise cause
-clk_byte2_determine_rate() to jump from 1:1 bypass to a 1.5x divider.
+From such a callback, that nests the root inode lock inside a directory
+inode lock. A rename() whose two parent directories are the configfs
+root and a directory below it nests them the other way round:
+lock_rename() locks both parents before the last components are looked
+up and before vfs_rename() gets to fail, and lock_two_directories()
+locks the ancestor first. f_tcm runs into this on mkdir of
+target/usb_gadget/<wwn>/tpgt_N: configfs_mkdir() calls the
+->make_group() callback, target_fabric_make_tpg(), with the VFS still
+holding the <wwn> directory lock, and its usbg_make_tpg() depends on the
+tcm function instance under usb_gadget/:
 
-Also propagate the integer-division remainder (rate * div + div - 1)
-through the 28nm byte-clock dividers (analog_postdiv, indirect_path_div2,
-and dsiNpllbyte) so clk_round_rate(byte_clk, ...) is idempotent under
-downward truncation instead of stepping down by one SDM increment on each
-call, and enable CLK_DIVIDER_ROUND_CLOSEST on dsiNpll (POSTDIV3) so an
-SDM step sitting a few Hz above M * pixel_clk_rate (within the remainder
-budget) still selects divider M within clk_pixel_determine_rate()'s
-100 kHz window rather than stepping up to M + 1.
+  mkdir(.../naa.X/tpgt_1)                rename(".../config/a",
+                                                ".../naa.X/a")
+  inode_lock(naa.X)        [VFS]
+                                         lock_two_directories()
+                                           inode_lock(root)
+                                           inode_lock(naa.X)
+  usbg_make_tpg()
+    configfs_depend_item_unlocked()
+      inode_lock(root)
 
-Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, AMS452EF01): byte clock
-settles at 57740991 Hz (VCO 461927929 Hz) with zero drift across
-repeated backlight updates and no scanout corruption.
+Sashiko pointed this inversion out in review, and William Chuang
+reproduced the hang: one process looping over mkdir/rmdir of tpgt_1 and
+another looping over rename() attempts like the one above (the source
+does not even exist) both hang within about a second. Giving the root
+inode its own lockdep class makes lockdep stop reporting the cycle, but
+the deadlock is still there. With that class split applied, the same
+two loops stop after the first mkdir of tpgt_1, lockdep reports
+nothing, and only the hung task detector notices:
 
-Fixes: 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the PLL-achievable value")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+  INFO: task rename_vs_mkdir:92 blocked for more than 30 seconds.
+   down_write+0x1ae/0x1e0
+   configfs_depend_item_unlocked+0xd8/0x5c0
+   usbg_make_tpg+0x1f5/0x650
+   target_fabric_make_tpg+0xa6/0x7f0
+   configfs_mkdir+0x4ea/0xfe0
+   vfs_mkdir+0x2b7/0x920
+  INFO: task rename_vs_mkdir:93 blocked for more than 30 seconds.
+   down_write_nested+0x1bd/0x1f0
+   lock_two_directories+0x186/0x330
+   __start_renaming+0xff/0x4e0
+   filename_renameat2+0x5bf/0x920
+
+The root inode lock is not needed for what it protects here.
+Subsystem directories are added to and removed from the root's
+s_children under configfs_dirent_lock. A subsystem's dirent carries
+CONFIGFS_USET_CREATING until configfs_register_subsystem() has attached
+it, and configfs_unregister_subsystem() marks the subsystem's fragment
+dead before it takes the root inode lock, and later gives the dirent
+CONFIGFS_USET_DROPPING in configfs_detach_prep() under
+configfs_dirent_lock. So look the target subsystem up, check that it is
+neither being registered nor being unregistered, and take the
+dependency, all in one configfs_dirent_lock section, and don't take the
+root inode lock at all.
+
+The one s_type update of a subsystem dirent that was only covered by
+the root inode lock, setting CONFIGFS_USET_DIR in
+configfs_attach_group(), happens after the dirent is already on the
+root's s_children, so move it under configfs_dirent_lock too. frag_dead
+is now read without frag_sem here, so write it with WRITE_ONCE() in
+configfs_unregister_subsystem().
+
+A depend that used to wait for a concurrent register of the target
+subsystem now fails with -ENOENT while the subsystem is not on the
+root's s_children yet or still marked CONFIGFS_USET_CREATING; once
+configfs_dir_set_ready() has cleared that, it goes on to the usual scan
+for the target. One that races with unregister fails with -ENOENT once
+it observes the fragment marked dead or the dirent marked
+CONFIGFS_USET_DROPPING. As before, unregister marks the fragment dead
+before it takes the root inode lock.
+configfs_unregister_subsystem() still does not look at
+s_dependent_count; that is unchanged.
+
+The same-subsystem case and configfs_depend_item() are unchanged.
+
+Claude Opus 5.5 (Claude Code) was used to analyse the problem and to
+write the code, this changelog and the test programs. The result was
+reviewed by me and cross-checked with GPT-6.2-Sol and Gemini 4 Carbon.
+
+Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
+Reported-by: William Chuang <founder@logarcheon.com>
+Closes: https://lore.kernel.org/all/20261117150358.8149-1-founder@logarcheon.com/
+Reported-by: syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8c0a48f6c8357c9da819
+Signed-off-by: Haruka Amakawa <macchacat@pm.me>
+---
+RFC because it changes how a cross-subsystem depend synchronizes with
+subsystem (un)registration, and because of the lockdep-class commit
+below.
+
+Breno: "configfs: give the root inode its own lockdep class"
+(https://patch.msgid.link/20261022134443.1122318-2-sst@poczta.fm) is
+queued in configfs-next. Its changelog says that no holder of the root
+inode lock waits for a directory inode lock held by a depend caller;
+for the rename path above, though, lock_two_directories() can hold the
+root inode lock while waiting for the descendant's inode lock, and with
+the class split applied lockdep no longer reports that hang. With this
+patch the root inode lock is no longer taken under a directory inode
+lock on this path, so the class split is not needed for it either. If
+this approach looks right, would you consider dropping the queued class
+split? I tested this patch both on configfs-next and on configfs-next
+with that commit reverted, with the same pass/fail results.
+
+Testing (QEMU/KVM via virtme-ng, x86_64, PROVE_LOCKING + KASAN + hung
+task detector at 30s). "Without the patch" is mainline 946d9ed1aa02 and
+next-20261127; "with" is configfs-next 2e0fad9d2eae plus this patch:
+- 60s loop of mkdir/rmdir of target/usb_gadget/naa.X/tpgt_1 against a
+  loop of rename("/sys/kernel/config/nonexistent",
+  ".../naa.X/nonexistent"): without the patch both loops stop (on
+  mainline after 5 successful mkdirs, within the first second; on
+  next-20261127 after the first one) and the hung task detector fires
+  twice; with the patch, 5616 successful mkdirs and 17070 rename()
+  calls (5328 and 21653 with the class split reverted), no lockdep,
+  hung task or KASAN reports. rmdir of functions/tcm.usb0 still fails
+  with -EBUSY while tpgt_1 exists, and succeeds after it is removed.
+- syzbot C reproducers for 8c0a48f6c8357c9da819 (uvc_func_allow_link)
+  and 300213c2b5b55c0244f4 (uvcg_extension_bm_controls_store): lockdep
+  report on mainline, none with the patch (also with the class commit
+  reverted). I did not add tags for the latter, since usb-next already
+  breaks that cycle on the UVC side with commit a3f3e1390f47 ("usb:
+  gadget: uvc: remove su_mutex from configfs _show/_store callbacks",
+  https://patch.msgid.link/20261119161742.758715-1-timo.joannin@gmail.com).
+- tools/testing/selftests/filesystems/configfs: 25/25.
+- Not tested: a depend racing with configfs_register_subsystem() or
+  configfs_unregister_subsystem() of the target subsystem.
+
+Not in this patch, but found while looking at this:
+- configfs_depend_item() takes the root inode lock the same way, and at
+  least vhost-scsi can call it with a mutex held that its ->make_group()
+  takes under a directory inode lock: vhost_scsi_set_endpoint() holds
+  vhost_scsi_mutex across target_depend_item(), and
+  vhost_scsi_make_tpg() takes vhost_scsi_mutex on mkdir of
+  target/vhost/<wwn>/tpgt_N with the <wwn> directory locked. Together
+  with an analogous rename() whose destination parent is
+  target/vhost/<wwn>, that looks like a three-task cycle. I have only
+  checked this by reading the code, not reproduced it. If this approach
+  is acceptable I can send the same change for configfs_depend_item() as
+  a follow-up.
+- configfs_depend_item_unlocked() still walks target->ci_group up to the
+  root without any lock, as before; and the comment in f_tcm's
+  usbg_make_tpg() about the root inode lock becomes stale with this
+  patch.
 ---
 Changes in v3:
-- Enable CLK_DIVIDER_ROUND_CLOSEST on dsiNpll (POSTDIV3) so when the
-  byte-path remainder budget lets the VCO lock a few Hz above
-  M * pixel_clk_rate (e.g. 4-lane RGB888 at 32018 kHz), POSTDIV3 picks
-  the closest divider M (within clk_pixel_determine_rate()'s symmetric
-  +/-100 kHz window) instead of stepping up to M + 1 and failing with
-  -EINVAL.
+- Annotate the two new helpers with __must_hold(&configfs_dirent_lock)
+  instead of a comment, as Greg asked; no other code changes. Checked
+  with CONFIG_WARN_CONTEXT_ANALYSIS and CONTEXT_ANALYSIS=y for
+  fs/configfs (clang 23): no warnings, and dropping the spin_lock() in
+  front of them makes it report the calls.
+- Link to v2: https://patch.msgid.link/20261129-configfs-depend-root-lock-v2-1-8e7210fac4f3@pm.me
 
 Changes in v2:
-- Quantize frac downward in dsi_pll_28nm_calc_vco_rate() instead of using
-  DIV_ROUND_CLOSEST_ULL(), and drop CLK_DIVIDER_ROUND_CLOSEST /
-  CLK_MUX_ROUND_CLOSEST on the byte-clock path so dsiNpllbyte never
-  exceeds the requested rate.
-- Replace the generic fixed-factor/divider ops on the 28nm byte-clock path
-  (analog_postdiv, indirect_path_div2, dsiNpllbyte) with floor-exact
-  determine_rate() callbacks that pass (rate * div + div - 1) upstream so
-  clk_round_rate() remains idempotent without downward drift.
+- Use my real name for the author and Signed-off-by, as Greg asked
+  (no code changes).
+- Link to v1: https://patch.msgid.link/20261129-configfs-depend-root-lock-v1-1-92d4b678e372@pm.me
 
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c | 307 +++++++++++++++++----
- 1 file changed, 258 insertions(+), 49 deletions(-)
+To: Breno Leitao <leitao@debian.org>
+To: Andreas Hindborg <a.hindborg@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>
+To: Nick Desaulniers <ndesaulniers@google.com>
+To: Bill Wendling <morbo@google.com>
+To: Justin Stitt <justinstitt@google.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: llvm@lists.linux.dev
+---
+ fs/configfs/dir.c | 125 ++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 75 insertions(+), 50 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-index d00e415b9..abc30c763 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-@@ -6,6 +6,8 @@
- #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
-+#include <linux/limits.h>
-+#include <linux/math64.h>
+diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
+index c4f570686bd2..09bd2a6c7750 100644
+--- a/fs/configfs/dir.c
++++ b/fs/configfs/dir.c
+@@ -907,7 +907,9 @@ static int configfs_attach_group(struct config_item *item,
+ 	ret = configfs_attach_item(item, dentry, frag);
+ 	if (!ret) {
+ 		sd = dentry->d_fsdata;
++		spin_lock(&configfs_dirent_lock);
+ 		sd->s_type |= CONFIGFS_USET_DIR;
++		spin_unlock(&configfs_dirent_lock);
  
- #include "dsi_phy.h"
- #include "dsi.xml.h"
-@@ -67,8 +69,21 @@ struct pll_28nm_cached_state {
- 	u8 byte_mux;
- };
- 
-+struct dsi_pll_28nm_fixed_div {
-+	struct clk_hw hw;
-+	u32 div;
-+};
-+
-+struct dsi_pll_28nm_postdiv1 {
-+	struct clk_hw hw;
-+	void __iomem *reg;
-+};
-+
- struct dsi_pll_28nm {
- 	struct clk_hw clk_hw;
-+	struct dsi_pll_28nm_postdiv1 postdiv1;
-+	struct dsi_pll_28nm_fixed_div indirect_div2;
-+	struct dsi_pll_28nm_fixed_div pllbyte;
- 
- 	struct msm_dsi_phy *phy;
- 
-@@ -76,6 +91,8 @@ struct dsi_pll_28nm {
- };
- 
- #define to_pll_28nm(x)	container_of(x, struct dsi_pll_28nm, clk_hw)
-+#define to_pll_28nm_fixed_div(x)	container_of(x, struct dsi_pll_28nm_fixed_div, hw)
-+#define to_pll_28nm_postdiv1(x)		container_of(x, struct dsi_pll_28nm_postdiv1, hw)
- 
- static bool pll_28nm_poll_for_ready(struct dsi_pll_28nm *pll_28nm,
- 				u32 nb_tries, u32 timeout_us)
-@@ -114,31 +131,98 @@ static void pll_28nm_software_reset(struct dsi_pll_28nm *pll_28nm)
- /*
-  * Clock Callbacks
-  */
-+static unsigned long dsi_pll_28nm_calc_vco_rate(struct dsi_pll_28nm *pll_28nm,
-+						unsigned long rate,
-+						u32 *div_fb, u32 *frac_n,
-+						bool *frac_n_mode)
-+{
-+	unsigned long min_rate = pll_28nm->phy->cfg->min_pll_rate;
-+	unsigned long max_rate = pll_28nm->phy->cfg->max_pll_rate;
-+	unsigned long actual;
-+	u32 ref_clk, div, rem, frac;
-+
-+	rate = clamp_t(unsigned long, rate, min_rate, max_rate);
-+
-+	if (rate % VCO_REF_CLK_RATE == 0) {
-+		if (frac_n_mode)
-+			*frac_n_mode = false;
-+		if (div_fb)
-+			*div_fb = rate / VCO_REF_CLK_RATE;
-+		if (frac_n)
-+			*frac_n = 0;
-+		return rate;
-+	}
-+
-+	ref_clk = VCO_REF_CLK_RATE * 2;
-+	div = rate / ref_clk;
-+	rem = rate % ref_clk;
-+	/*
-+	 * Largest frac whose truncated mult_frac() does not exceed rem,
-+	 * keeping calc_vco_rate() idempotent without rounding above rate.
-+	 */
-+	frac = div_u64(((u64)(rem + 1) << 16) - 1, ref_clk);
-+	if (frac >= BIT(16)) {
-+		div++;
-+		frac = 0;
-+	}
-+
-+	actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
-+	if (actual < min_rate) {
-+		frac++;
-+		if (frac >= BIT(16)) {
-+			div++;
-+			frac = 0;
-+		}
-+		actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
-+	}
-+
-+	if (frac == 0) {
-+		if (frac_n_mode)
-+			*frac_n_mode = false;
-+		if (div_fb)
-+			*div_fb = actual / VCO_REF_CLK_RATE;
-+		if (frac_n)
-+			*frac_n = 0;
-+		return actual;
-+	}
-+
-+	if (frac_n_mode)
-+		*frac_n_mode = true;
-+	if (div_fb)
-+		*div_fb = div;
-+	if (frac_n)
-+		*frac_n = frac;
-+	return actual;
-+}
-+
- static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- 		unsigned long parent_rate)
- {
- 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
- 	struct device *dev = &pll_28nm->phy->pdev->dev;
- 	void __iomem *base = pll_28nm->phy->pll_base;
--	unsigned long div_fbx1000, gen_vco_clk;
--	u32 refclk_cfg, frac_n_mode, frac_n_value;
-+	unsigned long gen_vco_clk;
-+	bool frac_n_mode;
-+	u32 refclk_cfg, div_fb, frac_n_value;
- 	u32 sdm_cfg0, sdm_cfg1, sdm_cfg2, sdm_cfg3;
- 	u32 cal_cfg10, cal_cfg11;
--	u32 rem;
- 	int i;
- 
- 	VERB("rate=%lu, parent's=%lu", rate, parent_rate);
- 
-+	gen_vco_clk = dsi_pll_28nm_calc_vco_rate(pll_28nm, rate, &div_fb,
-+						 &frac_n_value, &frac_n_mode);
-+
- 	/* Force postdiv2 to be div-4 */
- 	writel(3, base + REG_DSI_28nm_PHY_PLL_POSTDIV2_CFG);
- 
- 	/* Configure the Loop filter resistance */
- 	for (i = 0; i < LPFR_LUT_SIZE; i++)
--		if (rate <= lpfr_lut[i].vco_rate)
-+		if (gen_vco_clk <= lpfr_lut[i].vco_rate)
- 			break;
- 	if (i == LPFR_LUT_SIZE) {
- 		DRM_DEV_ERROR(dev, "unable to get loop filter resistance. vco=%lu\n",
--				rate);
-+				gen_vco_clk);
- 		return -EINVAL;
- 	}
- 	writel(lpfr_lut[i].resistance, base + REG_DSI_28nm_PHY_PLL_LPFR_CFG);
-@@ -147,42 +231,26 @@ static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- 	writel(0x70, base + REG_DSI_28nm_PHY_PLL_LPFC1_CFG);
- 	writel(0x15, base + REG_DSI_28nm_PHY_PLL_LPFC2_CFG);
- 
--	rem = rate % VCO_REF_CLK_RATE;
--	if (rem) {
--		refclk_cfg = DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR;
--		frac_n_mode = 1;
--		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 500);
--		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 500);
--	} else {
--		refclk_cfg = 0x0;
--		frac_n_mode = 0;
--		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 1000);
--		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 1000);
--	}
-+	refclk_cfg = frac_n_mode ? DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR : 0x0;
- 
- 	DBG("refclk_cfg = %d", refclk_cfg);
--
--	rem = div_fbx1000 % 1000;
--	frac_n_value = (rem << 16) / 1000;
--
--	DBG("div_fb = %lu", div_fbx1000);
--	DBG("frac_n_value = %d", frac_n_value);
--
-+	DBG("div_fb = %u", div_fb);
-+	DBG("frac_n_value = %u", frac_n_value);
- 	DBG("Generated VCO Clock: %lu", gen_vco_clk);
--	rem = 0;
-+
- 	sdm_cfg1 = readl(base + REG_DSI_28nm_PHY_PLL_SDM_CFG1);
- 	sdm_cfg1 &= ~DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET__MASK;
- 	if (frac_n_mode) {
- 		sdm_cfg0 = 0x0;
- 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(0);
- 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(
--				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
-+				(div_fb & 0x3f) - 1);
- 		sdm_cfg3 = frac_n_value >> 8;
- 		sdm_cfg2 = frac_n_value & 0xff;
- 	} else {
- 		sdm_cfg0 = DSI_28nm_PHY_PLL_SDM_CFG0_BYP;
- 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(
--				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
-+				(div_fb & 0x3f) - 1);
- 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(0);
- 		sdm_cfg2 = 0;
- 		sdm_cfg3 = 0;
-@@ -538,9 +606,8 @@ static int dsi_pll_28nm_clk_determine_rate(struct clk_hw *hw,
- {
- 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
- 
--	req->rate = clamp_t(unsigned long, req->rate,
--			    pll_28nm->phy->cfg->min_pll_rate,
--			    pll_28nm->phy->cfg->max_pll_rate);
-+	req->rate = dsi_pll_28nm_calc_vco_rate(pll_28nm, req->rate,
-+					       NULL, NULL, NULL);
- 
- 	return 0;
- }
-@@ -615,6 +682,121 @@ static int dsi_28nm_pll_restore_state(struct msm_dsi_phy *phy)
- 	return 0;
+ 		/*
+ 		 * FYI, we're faking mkdir in populate_groups()
+@@ -1103,17 +1105,19 @@ static int configfs_depend_prep(struct configfs_dirent *sd,
+ 	return ret;
  }
  
-+static unsigned long dsi_pll_28nm_fixed_div_recalc_rate(struct clk_hw *hw,
-+							unsigned long parent_rate)
-+{
-+	struct dsi_pll_28nm_fixed_div *fdiv = to_pll_28nm_fixed_div(hw);
-+
-+	return parent_rate / fdiv->div;
-+}
-+
-+static int dsi_pll_28nm_fixed_div_determine_rate(struct clk_hw *hw,
-+						 struct clk_rate_request *req)
-+{
-+	struct dsi_pll_28nm_fixed_div *fdiv = to_pll_28nm_fixed_div(hw);
-+	struct clk_hw *parent = clk_hw_get_parent(hw);
-+	unsigned long parent_req;
-+
-+	if (!parent)
-+		return -EINVAL;
-+
-+	/* Include remainder so floor(parent / div) stays idempotent */
-+	if (req->rate > (ULONG_MAX - (fdiv->div - 1)) / fdiv->div)
-+		parent_req = ULONG_MAX;
-+	else
-+		parent_req = req->rate * fdiv->div + fdiv->div - 1;
-+
-+	req->best_parent_rate = clk_hw_round_rate(parent, parent_req);
-+	req->rate = req->best_parent_rate / fdiv->div;
-+
-+	return 0;
-+}
-+
-+static int dsi_pll_28nm_fixed_div_set_rate(struct clk_hw *hw,
-+					   unsigned long rate,
-+					   unsigned long parent_rate)
-+{
-+	return 0;
-+}
-+
-+static const struct clk_ops dsi_pll_28nm_fixed_div_ops = {
-+	.recalc_rate = dsi_pll_28nm_fixed_div_recalc_rate,
-+	.determine_rate = dsi_pll_28nm_fixed_div_determine_rate,
-+	.set_rate = dsi_pll_28nm_fixed_div_set_rate,
-+};
-+
-+static unsigned long dsi_pll_28nm_postdiv1_recalc_rate(struct clk_hw *hw,
-+						       unsigned long parent_rate)
-+{
-+	struct dsi_pll_28nm_postdiv1 *pdiv = to_pll_28nm_postdiv1(hw);
-+	u32 div = (readl(pdiv->reg) & 0xf) + 1;
-+
-+	return parent_rate / div;
-+}
-+
-+static int dsi_pll_28nm_postdiv1_determine_rate(struct clk_hw *hw,
-+						struct clk_rate_request *req)
-+{
-+	struct clk_hw *parent = clk_hw_get_parent(hw);
-+	unsigned long best_rate = 0, best_parent = 0;
-+	unsigned long rate = req->rate ?: 1;
-+	u32 d;
-+
-+	if (!parent)
-+		return -EINVAL;
-+
-+	for (d = 1; d <= 16; d++) {
-+		unsigned long parent_req, p_rate, now;
-+
-+		if (rate > (ULONG_MAX - (d - 1)) / d)
-+			parent_req = ULONG_MAX;
-+		else
-+			parent_req = rate * d + d - 1;
-+
-+		p_rate = clk_hw_round_rate(parent, parent_req);
-+		now = p_rate / d;
-+		if (now <= rate && now > best_rate) {
-+			best_rate = now;
-+			best_parent = p_rate;
-+		}
-+	}
-+
-+	if (!best_rate) {
-+		best_parent = clk_hw_round_rate(parent, 0);
-+		best_rate = best_parent / 16;
-+	}
-+
-+	req->best_parent_rate = best_parent;
-+	req->rate = best_rate;
-+
-+	return 0;
-+}
-+
-+static int dsi_pll_28nm_postdiv1_set_rate(struct clk_hw *hw,
-+					  unsigned long rate,
-+					  unsigned long parent_rate)
-+{
-+	struct dsi_pll_28nm_postdiv1 *pdiv = to_pll_28nm_postdiv1(hw);
-+	u32 val, div;
-+
-+	if (!rate)
-+		return -EINVAL;
-+
-+	div = clamp_t(unsigned long, parent_rate / rate, 1, 16);
-+	val = readl(pdiv->reg);
-+	val &= ~0xf;
-+	val |= div - 1;
-+	writel(val, pdiv->reg);
-+
-+	return 0;
-+}
-+
-+static const struct clk_ops dsi_pll_28nm_postdiv1_ops = {
-+	.recalc_rate = dsi_pll_28nm_postdiv1_recalc_rate,
-+	.determine_rate = dsi_pll_28nm_postdiv1_determine_rate,
-+	.set_rate = dsi_pll_28nm_postdiv1_set_rate,
-+};
-+
- static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **provided_clocks)
+-static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
+-				   struct config_item *target)
++static int __configfs_do_depend_item(struct configfs_dirent *subsys_sd,
++				     struct config_item *target)
++	__must_hold(&configfs_dirent_lock)
  {
- 	char clk_name[32];
-@@ -626,8 +808,26 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
- 		.name = clk_name,
- 		.flags = CLK_IGNORE_UNUSED,
- 	};
-+	struct clk_init_data postdiv1_init = {
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&pll_28nm->clk_hw,
-+		},
-+		.num_parents = 1,
-+		.name = clk_name,
-+		.ops = &dsi_pll_28nm_postdiv1_ops,
-+		.flags = CLK_SET_RATE_PARENT,
-+	};
-+	struct clk_init_data div2_init = {
-+		.parent_hws = (const struct clk_hw *[]) {
-+			&pll_28nm->postdiv1.hw,
-+		},
-+		.num_parents = 1,
-+		.name = clk_name,
-+		.ops = &dsi_pll_28nm_fixed_div_ops,
-+		.flags = CLK_SET_RATE_PARENT,
-+	};
- 	struct device *dev = &pll_28nm->phy->pdev->dev;
--	struct clk_hw *hw, *analog_postdiv, *indirect_path_div2, *byte_mux;
-+	struct clk_hw *hw, *byte_mux;
+ 	struct configfs_dirent *p;
  	int ret;
  
- 	DBG("%d", pll_28nm->phy->id);
-@@ -646,25 +846,25 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
- 		return ret;
- 
- 	snprintf(clk_name, sizeof(clk_name), "dsi%danalog_postdiv_clk", pll_28nm->phy->id);
--	analog_postdiv = devm_clk_hw_register_divider_parent_hw(dev, clk_name,
--			&pll_28nm->clk_hw, CLK_SET_RATE_PARENT,
--			pll_28nm->phy->pll_base +
--				REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG,
--			0, 4, 0, NULL);
--	if (IS_ERR(analog_postdiv))
--		return PTR_ERR(analog_postdiv);
-+	pll_28nm->postdiv1.reg = pll_28nm->phy->pll_base +
-+				 REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG;
-+	pll_28nm->postdiv1.hw.init = &postdiv1_init;
-+	ret = devm_clk_hw_register(dev, &pll_28nm->postdiv1.hw);
-+	if (ret)
+-	spin_lock(&configfs_dirent_lock);
++	lockdep_assert_held(&configfs_dirent_lock);
++
+ 	/* Scan the tree, return 0 if found */
+ 	ret = configfs_depend_prep(subsys_sd, target);
+ 	if (ret)
+-		goto out_unlock_dirent_lock;
 +		return ret;
  
- 	snprintf(clk_name, sizeof(clk_name), "dsi%dindirect_path_div2_clk", pll_28nm->phy->id);
--	indirect_path_div2 = devm_clk_hw_register_fixed_factor_parent_hw(dev,
--			clk_name, analog_postdiv, CLK_SET_RATE_PARENT, 1, 2);
--	if (IS_ERR(indirect_path_div2))
--		return PTR_ERR(indirect_path_div2);
-+	pll_28nm->indirect_div2.div = 2;
-+	pll_28nm->indirect_div2.hw.init = &div2_init;
-+	ret = devm_clk_hw_register(dev, &pll_28nm->indirect_div2.hw);
-+	if (ret)
-+		return ret;
+ 	/*
+ 	 * We are sure that the item is not about to be removed by rmdir(), and
+@@ -1122,27 +1126,47 @@ static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
+ 	p = target->ci_dentry->d_fsdata;
+ 	p->s_dependent_count += 1;
  
- 	snprintf(clk_name, sizeof(clk_name), "dsi%dpll", pll_28nm->phy->id);
- 	hw = devm_clk_hw_register_divider_parent_hw(dev, clk_name,
- 			&pll_28nm->clk_hw, 0, pll_28nm->phy->pll_base +
- 				REG_DSI_28nm_PHY_PLL_POSTDIV3_CFG,
--			0, 8, 0, NULL);
-+			0, 8, CLK_DIVIDER_ROUND_CLOSEST, NULL);
- 	if (IS_ERR(hw))
- 		return PTR_ERR(hw);
- 	provided_clocks[DSI_PIXEL_PLL_CLK] = hw;
-@@ -673,18 +873,27 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
- 	byte_mux = devm_clk_hw_register_mux_parent_hws(dev, clk_name,
- 			((const struct clk_hw *[]){
- 				&pll_28nm->clk_hw,
--				indirect_path_div2,
-+				&pll_28nm->indirect_div2.hw,
- 			}), 2, CLK_SET_RATE_PARENT, pll_28nm->phy->pll_base +
- 				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1, 0, NULL);
- 	if (IS_ERR(byte_mux))
- 		return PTR_ERR(byte_mux);
+-out_unlock_dirent_lock:
++	return 0;
++}
++
++static int configfs_do_depend_item(struct configfs_dirent *subsys_sd,
++				   struct config_item *target)
++{
++	int ret;
++
++	spin_lock(&configfs_dirent_lock);
++	ret = __configfs_do_depend_item(subsys_sd, target);
+ 	spin_unlock(&configfs_dirent_lock);
  
- 	snprintf(clk_name, sizeof(clk_name), "dsi%dpllbyte", pll_28nm->phy->id);
--	hw = devm_clk_hw_register_fixed_factor_parent_hw(dev, clk_name,
--			byte_mux, CLK_SET_RATE_PARENT, 1, 4);
--	if (IS_ERR(hw))
--		return PTR_ERR(hw);
--	provided_clocks[DSI_BYTE_PLL_CLK] = hw;
-+	pll_28nm->pllbyte.div = 4;
-+	pll_28nm->pllbyte.hw.init = &(const struct clk_init_data) {
-+		.parent_hws = (const struct clk_hw *[]) {
-+			byte_mux,
-+		},
-+		.num_parents = 1,
-+		.name = clk_name,
-+		.ops = &dsi_pll_28nm_fixed_div_ops,
-+		.flags = CLK_SET_RATE_PARENT,
-+	};
-+	ret = devm_clk_hw_register(dev, &pll_28nm->pllbyte.hw);
-+	if (ret)
-+		return ret;
-+	provided_clocks[DSI_BYTE_PLL_CLK] = &pll_28nm->pllbyte.hw;
- 
- 	return 0;
+ 	return ret;
  }
+ 
+-static inline struct configfs_dirent *
+-configfs_find_subsys_dentry(struct configfs_dirent *root_sd,
+-			    struct config_item *subsys_item)
++static struct configfs_dirent *
++__configfs_find_subsys_dentry(struct configfs_dirent *root_sd,
++			      struct config_item *subsys_item)
++	__must_hold(&configfs_dirent_lock)
+ {
+ 	struct configfs_dirent *p;
+-	struct configfs_dirent *ret = NULL;
+ 
+-	spin_lock(&configfs_dirent_lock);
++	lockdep_assert_held(&configfs_dirent_lock);
++
+ 	list_for_each_entry(p, &root_sd->s_children, s_sibling) {
+ 		if (p->s_type & CONFIGFS_DIR &&
+-		    p->s_element == subsys_item) {
+-			ret = p;
+-			break;
+-		}
++		    p->s_element == subsys_item)
++			return p;
+ 	}
++
++	return NULL;
++}
++
++static struct configfs_dirent *
++configfs_find_subsys_dentry(struct configfs_dirent *root_sd,
++			    struct config_item *subsys_item)
++{
++	struct configfs_dirent *ret;
++
++	spin_lock(&configfs_dirent_lock);
++	ret = __configfs_find_subsys_dentry(root_sd, subsys_item);
+ 	spin_unlock(&configfs_dirent_lock);
+ 
+ 	return ret;
+@@ -1224,19 +1248,26 @@ EXPORT_SYMBOL(configfs_undepend_item);
+ 
+ /*
+  * caller_subsys is a caller's subsystem not target's. This is used to
+- * determine if we should lock root and check subsys or not. When we are
+- * in the same subsystem as our target there is no need to do locking as
+- * we know that subsys is valid and is not unregistered during this function
+- * as we are called from callback of one of his children and VFS holds a lock
+- * on some inode. Otherwise we have to lock our root to  ensure that target's
+- * subsystem it is not unregistered during this function.
++ * determine if we have to check that the target's subsystem is still
++ * registered. When we are in the same subsystem as our target there is no
++ * need to, as we know that subsys is valid and is not unregistered during
++ * this function as we are called from callback of one of his children and
++ * VFS holds a lock on some inode.
++ *
++ * Otherwise the target's subsystem is looked up and the dependency is taken
++ * in one configfs_dirent_lock section, so the subsystem cannot be unlinked
++ * from the root in between. This must not take the root inode lock: the
++ * caller may be a directory operation callback such as ->make_group(), which
++ * runs with a directory inode locked by VFS, and a rename() between the root
++ * and a directory below it locks the root inode first (see
++ * lock_two_directories()), so that would be an ABBA deadlock.
+  */
+ int configfs_depend_item_unlocked(struct configfs_subsystem *caller_subsys,
+ 				  struct config_item *target)
+ {
+ 	struct configfs_subsystem *target_subsys;
++	struct configfs_dirent *subsys_sd, *root_sd;
+ 	struct config_group *root, *parent;
+-	struct configfs_dirent *subsys_sd;
+ 	int ret = -ENOENT;
+ 
+ 	/* Disallow this function for configfs root */
+@@ -1260,43 +1291,36 @@ int configfs_depend_item_unlocked(struct configfs_subsystem *caller_subsys,
+ 		root = parent;
+ 	} else {
+ 		target_subsys = parent->cg_subsys;
+-		/* Find a cofnigfs root as we may need it for locking */
++		/* Find the configfs root to look the subsystem up from */
+ 		for (root = parent; !configfs_is_root(&root->cg_item);
+ 		     root = root->cg_item.ci_group)
+ 			;
+ 	}
+ 
+-	if (target_subsys != caller_subsys) {
+-		/*
+-		 * We are in other configfs subsystem, so we have to do
+-		 * additional locking to prevent other subsystem from being
+-		 * unregistered
+-		 */
+-		inode_lock(d_inode(root->cg_item.ci_dentry));
+-
+-		/*
+-		 * As we are trying to depend item from other subsystem
+-		 * we have to check if this subsystem is still registered
+-		 */
+-		subsys_sd = configfs_find_subsys_dentry(
+-				root->cg_item.ci_dentry->d_fsdata,
+-				&target_subsys->su_group.cg_item);
+-		if (!subsys_sd)
+-			goto out_root_unlock;
+-	} else {
++	if (target_subsys == caller_subsys) {
+ 		subsys_sd = target_subsys->su_group.cg_item.ci_dentry->d_fsdata;
++		return configfs_do_depend_item(subsys_sd, target);
+ 	}
+ 
+-	/* Now we can execute core of depend item */
+-	ret = configfs_do_depend_item(subsys_sd, target);
++	/*
++	 * The target is in another subsystem: check that it is still
++	 * registered, and not being registered or unregistered, and take the
++	 * dependency without dropping configfs_dirent_lock in between.
++	 * configfs_unregister_subsystem() marks the subsystem's fragment dead
++	 * before it takes the root inode lock, and the dirent
++	 * CONFIGFS_USET_DROPPING later.
++	 */
++	root_sd = root->cg_item.ci_dentry->d_fsdata;
+ 
+-	if (target_subsys != caller_subsys)
+-out_root_unlock:
+-		/*
+-		 * We were called from subsystem other than our target so we
+-		 * took some locks so now it's time to release them
+-		 */
+-		inode_unlock(d_inode(root->cg_item.ci_dentry));
++	spin_lock(&configfs_dirent_lock);
++	subsys_sd = __configfs_find_subsys_dentry(root_sd,
++						  &target_subsys->su_group.cg_item);
++	if (subsys_sd &&
++	    !(subsys_sd->s_type & (CONFIGFS_USET_CREATING |
++				   CONFIGFS_USET_DROPPING)) &&
++	    !READ_ONCE(subsys_sd->s_frag->frag_dead))
++		ret = __configfs_do_depend_item(subsys_sd, target);
++	spin_unlock(&configfs_dirent_lock);
+ 
+ 	return ret;
+ }
+@@ -1963,7 +1987,8 @@ void configfs_unregister_subsystem(struct configfs_subsystem *subsys)
+ 	}
+ 
+ 	down_write(&frag->frag_sem);
+-	frag->frag_dead = true;
++	/* Read locklessly by configfs_depend_item_unlocked() */
++	WRITE_ONCE(frag->frag_dead, true);
+ 	up_write(&frag->frag_sem);
+ 
+ 	inode_lock_nested(d_inode(root),
 
-base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
--- 
-2.43.0
+---
+base-commit: 2e0fad9d2eaec7d4ce24ecb087d7f58ed9ad57e2
+change-id: 20261129-configfs-depend-root-lock-568b8d6f62df
+
+Best regards,
+--  
+Haruka Amakawa <macchacat@pm.me>
+
 
