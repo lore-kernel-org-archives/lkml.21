@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795930122;
-	b=zrYSNu7H7OTboegXttxtGTu2GrzuBEuVVcI4rUW9ycMG8ycwrUuh+riJMJozYzXlnzkk
-	 gOrI4V8RXlfIUkxwgRuXtuxCseAQ+Q9lmF6hdTluaflW1tlKf3AUDbH0W2rx0GqJ24PS8
-	 hVKfWTO3hEqeFeQpCBXkMDbFOD+mslDDkE2SO54K//TEjPQIY7kMdd2qahqBaWq1jyli/
-	 aGjhVaLUsaMPy3414CxJLwYTuHSkW0z4NYWuu9jipM3bwFCYWeVckZceLcTpiItP1NO/C
-	 FQfWGMeiU57yabeSgGqXHig6NWmdNxKg+e8DdeW+wmMj9qvzjAJi4oRzGq6WFcXhe7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795930122;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795930221;
+	b=EZX+gmhbKh3Me8qxUgnMEWJferU9VrihRFENQYzPKLf5Ss7CLxWINnObNRIQ+uho4d56
+	 w8gcy7GN3+rZYjN7xHdS8j2C7AdXhp6Yz+//2IjcU9LwBHiAQJ2uy6wWpFAF1WOHlf58M
+	 8nBZIT3elLxiwjQZ2zILzhpW96d9qNP2r7P16f6bdQa9Wr11UdE6q078U+2OGIhsq2HQu
+	 cysfiIw+fP6DNNrLYNtrgZmHdZk1apOiOQ3/aCt8ks2j9d6Dazfvr2CRgi2c5DnuAcIbN
+	 dF5Prp4dwn+xeQYyaEc8VDhafgzga4tiu5R81FjtnpuOwjEv2mSZDHTFH6Z5jD7l0GQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795930221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
-	b=yxtTBLfi/q2RWJ7KX+6R2tHlKjt/vLJix5pQGGMjsDttMoA5DMmXLOQM56HL7cuB03Fh
-	 XTfif8tE2LbMMfvYMLo7nLXP4Hu9Nh37UuNvB9iHp1+LF7wyvbjPhWevYvg2IEPzgzDXP
-	 YYjPgXWhRsiLOrno4Q1ELa1AJeyzkOjOwJ8+vN9it7D3xsBCRg5BOCL8Yoz+gsyDnQBki
-	 XScEo17uBB9NLvujfbBS+DpxrU36ty9w0j6CCVrqiHyQLtsr58w/x7KWdQXbArX6Sx0n7
-	 1bGL8f6LWCjhvUaiqllruk2viGMsB6JAlt9doeg/yiKpngf91P9vMfM+SCtr3+BtidQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
+	b=Z5UbrV6U879v1x6r3ptSZAS8srEepfhK8zDUH67FAt/WuaFJldzI4nTNAPJPA2zE+wZX
+	 Ubzsr5ylU9EEhTPY5OEaAF/IifbLluxOivsG+nXpwIsgwwka9j+KUq8ILAaEkzxy5grDE
+	 HAOm7mGTZ3u6Fv3xVbltQM3tuVLRC40uWxB1w71km7VoHDdoyPmfxIxQ5uqHrQA5rPb1j
+	 oaJqZe/b1YBv66okCgB+Sh2PTywp2m55NGaVxDNa3oVDCuLiRhVzKp4RZuHzWGbkxFyzj
+	 Vxkd0kOYktLUsm3ESASn8mrtMeNdoNqhemBxpiXwdOg4b+e1184dvFJz2GN6eHaAF2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P0fcB/pH";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H4M9G3iG;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555BC606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:28:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555BC606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF90606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EF90606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P0fcB/pH
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4395d31228so1605900666b.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:28:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795930121; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fwYug8rqZl25r1qAo2nKnOpDCjKlMtLBJtKGK9gYT50a7fKzoMcNMqoRlRtEk8/eGp
-         wroC1FG9JLB9aGYYXTnV+vTS6kcy0jkqgbyPYDP7YkIts0JzVwXwUyqTV7voNRB02IZ3
-         q5HlPbYcXwqgE8vG9INqFYlfoy0yoAaOK+Oa7pxr4olFxw60pbp/hBpvnt+zDeIuy9ep
-         kMT7PMRfASn5hE9rJqDKqAcn4Mcj2v1vJg56rdmwbKvLH/2LuUeaEfWrG+cC51/ybeoZ
-         teMRyZsSGcJfskSfVLa3OsYrVzfC9bxzGIU/bdbENB0tPZwq3m/gmzMvEmR2hAfZoPIP
-         Divg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
-        fh=9ND/UHARAUgZc5gmIeZmDXJURWn1ya4m1gduVC+doyI=;
-        b=n7A04vEmTTJFkT5Kv7gcsIEcq4+dnKbL4t3hpH7dHfs03O8yjJ3vILSAHnG+p0tTxC
-         Lffrj9H7KqsGRq1iQSboFo2md1PzsyJSc0GyMq1ldGsZxI4YHa9uEztnx+dxSbYnK/9l
-         Vv/4PmZm4AzXrcdEWXrgfvkbazdyjuy5mDU9SV6x4t1LndOMKWqUIJRoZFg7EWteaV4t
-         pornM9e1CnobHxBR57ai3fg7VMB2jsxusvhigvNF4ZM3vPKu81mnR0JPyoZP4c+ToswW
-         CpK6ksuwQJRcsiJVupIYZ6d3EK7/d/sF3qeL3NDOLlTQCn5z1i73jBauYl5BszNbP9U2
-         Rs2g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H4M9G3iG
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f14313e64eso622945ad.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:30:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795930121; x=1796534921; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
-        b=P0fcB/pHOQDG9q5I5FnoNNYSiOgAyTjq2Z/tt0mJTLpPz4+vZyAgO1hiz2crjLQLDA
-         O8Pjha5ZTPruSTo36xiPtZsHx2kkOGD47/+zj9vgaxsuf7N66ohpzQlrJOZV8IsJf6U3
-         jDllA/yZfuY2go5MjIi8RdroEAf+77zcNq0ONk7Sxy2BlQ+bf5f2p/1QK5YWrA3sz/nU
-         gWUA2FGHuZZtxkKOhirDVT8OUAPt8QKaCt+1JXQbkvJLLFyx9sxMnVmixH5oTm4Q6Zxt
-         wYN5dJL14RfYwQqvaTu5ieCUbXZpq0LacCQVeW7WUkT37glg3jvmKpJITIwgF7W9YnyG
-         TfOw==
+        d=gmail.com; s=20260707; t=1795930220; x=1796535020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
+        b=H4M9G3iGbxX4ihJahyBfK8KNdKXr+hqz8yVW/JwNycIc63OAQ8ECqVq5+Cj3qq2vcC
+         JWeF3cJtAjUih+Olj2fiY+sTEh12YyRkW76cwoSEqaSzI6XKCwvJNQhTcrMaUCn1kNzL
+         2BDA1lOsRuM6I3IVho3YzUyfD6HX1hjCzPRqU7MW5stTXDfFRdBBssUCIoB4spWugyXP
+         UjJ/PvT9FqR+zT3tJ53YSEEUtRTnHMTmxfADE54ID3Kjq7Ouqk7dpYiBJmylbGPvc5OI
+         xt99dHnp5YvhHzqfegeVCxLB9Fjyksjl68Z+mW35wWJMQOn0tLuNXWNrhMVBJjqt1XCf
+         13Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795930121; x=1796534921;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+0a1yub2+kpPE1mTFG2ek24pVTuYsnp3z0H+5C2u6tI=;
-        b=DMB45s+YQkjbyACdscLfzEaSj8DXvXjuDIf9Xd4DbXgBsmqTHljaIDpMDWwryhkY6a
-         M3hAovC3KcHeeknT+lrm9OZvVbFIAs6RUYemhbbScW4WcRTrnsvnVNYLouCCQVulsxt3
-         DlIUB3zrhfI99rt+tVWT5uH1xk3Ypbb0w9hl35KHoVhjH7DlMt1UnVF0DgHVvJDWyYtx
-         1sAw3Pk8s0LxKoJFkmVEqTpoy4dEu2Oy713kCpH7Jv9/8EolkelBCwJ/Ue/vENI+ZLGf
-         Dci2B4jqAMwKLBH/LpZvtUhDMq6pW1wvTT388lBGUhXs5LhBtKtt8ReGpXKhk8mbrEE7
-         fBzw==
-X-Forwarded-Encrypted: i=1; AL+hErFoSOjOGLHcXxUvEE01paD1ee+Uie2yPgnDJ2u3lkg1qGEB0/Ll+6hBxnoxXXKWGV0oVT5hiIZmf2/IN2E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aXz6Qq5sl/S+iA7ISea0kKYXEdd9Rnj7J9gXpVeef8SsiqsEx
-	WF/ihasBPtjPEhKzAQbmkQ4CnsJzh7XmyAL9tS4Su3zxGy4EjqtiidpaQoFQ+73lElY/q7kahc3
-	XrJ9QiOfPCM2NzPIdg/mU6uNJAL2zPVM=
-X-Gm-Gg: AZFdTZdAIiVSX4Ug1dV20e3XDggRccK1kL/N3RkF+/bU1YhbNcY/pFwDJaeLmaYDTvT
-	pNNnCosvRm9jpcoHy+VYJ2vdPGtsXfE9y/d1AQmejZLC/MLZb2qcs6OtIr0qnsPSStx9aXcvq3/
-	fRnHB3cKz+tKb4muFD9xUO5ytBupnGP7U1PmTkV22aReMgLzkacLAnWjv18TC7qVsQ/t5+vX0S3
-	WBvc43Ac6N392QxROc1K4cmqlIAecSM0lQQeu9xggYKpeW/KBV7imQTpXi5vQBV/Nx/UYNSJ73K
-	VR9O4Ms9LeXrIX27uiVc7yEVMEV1pWoMh/Q3x68PeG1NAsnpt6Ea/0dir+xclzM+s0gmVL2Pz31
-	JJrf8oUEsnxG6hx4SP4qRmi3wObFG2tDaKnvtHN4SG6ZJN9HSn/VfGZLqCq89SQRBmmmiE+f0OL
-	fESY2uYeELArfjP4iqao9MY5K4Czkc/qYTggGgs8Fjf2LfnA==
-X-Received: by 2002:a17:906:d54d:b0:c51:cbde:cbd7 with SMTP id
- a640c23a62f3a-c51cbded0bbmr812746666b.17.1795930120492; Sat, 28 Nov 2026
- 21:28:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795930220; x=1796535020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IWCQefgF3C0dqW0GrC5nlMJQqORgP8aj0vRQq4BIZyo=;
+        b=LR8JBbynZIEa8+04mHGHwU2BRIQ8A135Y2cUX99ABmy0sTFOdCNbdtEtE58NaEf3wD
+         n/YRyVb39HCOUtSBBLkq3df+CKpJBLFQGuRqmFHinkpwPc5yfAkkJByObCFZjvFm5+nN
+         j5mTuM17uG3DExtFOKhIsWmu7FkodAxfkf7vCJPBkX5/HB6BLvEmgBLCHoZX+SJILFSg
+         /eaB3ELQZR2jOb1n4y3aj4Qtn2KkAnFluY/mMslWkQ3Am5s9UHlWJIBIzI4XjhYxCDNr
+         jLRl6CFIDuKfCaJWoWzsEZD5vkd/BWO2MlS3klZ7G3ymU5mNdg1jVN6TczxKym24S/oe
+         VKfg==
+X-Forwarded-Encrypted: i=1; AL+hErH5dg+TbStTYqk2pEkVIcmjIMZ1IstmI1ET8l6oyVYdEsxdRGqW7cHuGBo8cQbYttH0KrXVVLaUqqtDTps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Og56mp2GaUzBY2k+bWR9ahvnIULj/wwj55i4uNnZDUyRqWviR
+	ymXu7M7zSthne0lDfoGzOK/NFQHCiec3CsakdX9pjd6PP4t4G3qEBEYQ
+X-Gm-Gg: AZFdTZfkaH9BpfqeIC9Mw836S4/4p+wIXjbjf2/fQWn5Wyh+dH9qqzLN7xbUxX58xG4
+	F4lONeyi5WbHg8GC098Fte6ERwVtQfldE/4FVbFFdn450yTAQaSYwMsUERVDkXftKX7v7+fm47o
+	cGehwxIdR0Ptstu7imp+ItMewrdAWxmKW7kzbSY/HNSX49cSwS+TNm7Y/sJh6PRq0k5cwATVJLq
+	734x9zhfPOt9ao8gN+F03+Kmt2yg9I3UbIqYwJlDbfMY4ySR9+fQnXAVj9K9r235tQf0bUY3d6J
+	3cAFyuWWFIlnArnHDsYiq6CjXBPkT5dLEVAtPQAConBNdq7eNg4D+gYlF4hgUlZLFs7bL+QuZX4
+	j/JVB+aGbfw413VT6fSb8Fowam7Pe27wAjz0KdTmVYhOr/3CihoZITjUO46/ZhEU58dRKL05Hxn
+	QGZ7B2rtVH0/H/YUVKef5YOfBTsUIn6Jo4hyRXmIMgFBC1HPDm0xLCvjiOqGrNC4KfW/wziqkfc
+	ue8ONzhABbrnlIgsBlgpFgBAR1S5xSxg5RQ4lLDYAxiztu576bH7xREOhuELUZnF2aYCbyb93eG
+	uPabVIx+wdJy8bDIPTEbXHsb6Lks1XhmUWB+JcQKbE174Z4=
+X-Received: by 2002:a17:902:ea0c:b0:2f0:3123:899c with SMTP id d9443c01a7336-2f03f0c1f37mr287938635ad.5.1795930220102;
+        Sat, 28 Nov 2026 21:30:20 -0800 (PST)
+Received: from AERO17.orionisli.com ([64.118.142.212])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1a8asm143959965ad.24.2026.11.28.21.30.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:30:19 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Lyude Paul <lyude@redhat.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	nouveau@lists.freedesktop.org
+Subject: [PATCH] drm/nouveau/intr: do not unmask hardware interrupts while unarmed
+Date: Sun, 29 Nov 2026 13:30:08 +0800
+Message-ID: <20261129053008.70733-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,170 +101,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-sm7250-v15-0-492014ec0a52@gmail.com>
-In-Reply-To: <20261126-sm7250-v15-0-492014ec0a52@gmail.com>
-From: Sreeshankar K <sreeshankar0910@gmail.com>
-Date: Sun, 29 Nov 2026 10:58:28 +0530
-X-Gm-Features: Aa3M54pF6q18yQUobQnwaUX3n4srkMhXTg5xU4Ly8dj3Ez0n20mPez2oCohWU9M
-Message-ID: <CAA-+ukL0g9_ODtW3Ww-nmMAkziCZktxj6W1FCib14Jc1QOPteg@mail.gmail.com>
-Subject: Re: [PATCH RESEND v15 0/8] Add initial support for Qualcomm SM7250 SoC
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>, Amit Kucheria <amitk@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Robert Marko <robimarko@gmail.com>, Guru Das Srinagesh <linux@gurudas.dev>, 
-	Viresh Kumar <viresh.kumar@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 26 Nov 2026 at 10:28, Sreeshankar K <sreeshankar0910@gmail.com> wrote:
->
-> This patchset introduces foundational upstream support for the Qualcomm SM7250
-> SoC (internally codenamed Lito).
->
-> SM7250 is an ARMv8.2-A platform manufactured on a 7nm process, featuring an
-> octa-core Kryo 475 CPU configuration (1x Prime Cortex-A76, 1x Gold Cortex-A76,
-> and 6x Silver Cortex-A55) and Adreno 620 GPU.
->
-> This patchset is organized as follows:
-> > Document relevant device tree bindings (SoC ID, Kryo 475 CPUs, SCM, PDC,
-> RPMh clocks/power domains, GCC and cpufreq hardware).
-> > Add driver support for SM7250 in socinfo, rpmh-clk, rpmhpd, and GCC.
-> > Add the base SoC DTSI (sm7250.dtsi) defining the cpus, PSCI,
-> interrupt controllers, clock providers, power domains, and reserved memory.
->
-> >-----------------------------------------------------------------------------<
-> Merged patches:
-> dt-bindings: arm: qcom,ids: Add SoC ID for SM7250
-> soc: qcom: socinfo: Add SM7250 SoC ID
-> dt-bindings: clock: qcom,rpmhcc: Document RPMHCC compatible
-> clk: qcom: rpmh: Add SM7250 rpmh clocks
-> dt-bindings: power: qcom,rpmhpd: Document RPMh power domain for SM7250
-> pmdomain: qcom: rpmhpd: Add RPMh power domains
-> dt-bindings: arm: cpus: Document Kryo 475 CPUs
-> dt-bindings: interrupt-controller: qcom,pdc: Document SM7250 PDC
->
-> Pending patches:
-> dt-bindings: clock: Add SM7250 global clock controller
-> clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-> dt-bindings: thermal: lmh: Document SM7250 LMh
-> thermal/qcom/lmh: Add support for Qualcomm SM7250
-> dt-bindings: firmware: qcom,scm: Document SM7250 SCM
-> dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
-> arm64: dts: qcom: Add SM7250 devicetree file
-> >------------------------------------------------------------------------------<
->
-> Changelog [v15]:
-> [PATCH v15 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-> > Update the patch to fix apply conflicts with Linux 7.4-rc3
->
-> Link [v14]: https://lore.kernel.org/linux-arm-msm/20261106-sm7250-v14-0-7d167e993f9c@gmail.com/t/#t
-> Changelog [v14]:
-> Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v13-0-355b65c6f764%40gmail.com
->
-> Link [v13]: https://lore.kernel.org/linux-arm-msm/20261104-master-v13-0-355b65c6f764@gmail.com/t/#t
-> Changelog [v13]:
-> Fixed various issue found from Sashiko's review, Link: https://sashiko.dev/#/patchset/20261104-master-v12-0-57fbe9eef978%40gmail.com
-> [PATCH v13 3/8] thermal/qcom/lmh: Switch to match data for SoC CPU-to-node mappings
-> > Switch to match data mapping instead of hardcoded 4-4 cpu configuration.
-> [PATCH v13 5/8] thermal/qcom/lmh: Add support for Qualcomm SM7250
-> > Add 6-2 cpu configuration LMh support for SM7250 SoC.
-> [PATCH v13 8/8] arm64: dts: qcom: Add SM7250 devicetree file
-> > Place the nodes in acesending order.
->
-> Link [v12]: https://lore.kernel.org/linux-arm-msm/20261104-master-v12-0-57fbe9eef978@gmail.com/T/#t
-> Changelog [v12]:
-> [PATCH v12 1/6] dt-bindings: clock: Add SM7250 global clock controller
-> > Move dt-binding definition to qcom,gcc-sm8250.yaml. The device tree
-> schema of SM7250 matches with SM8250 for clock-controller node.
-> [PATCH v12 5/6] dt-bindings: thermal: lmh: Document SM7250 LMh
-> > Add LMh compatible.
-> [PATCH v12 6/6] arm64: dts: qcom: Add SM7250 devicetree file
-> > Remove cluster wise sorting of cpus.
-> > Add LMh node.
->
-> Link [RESEND v11]: https://lore.kernel.org/linux-arm-msm/20261029-master-v11-0-2c29e382162c@gmail.com/T/#t
-> Link [v11]: https://lore.kernel.org/linux-arm-msm/20261016042432.824-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v11]:
-> [PATCH v11 2/5] clk: qcom: Add Global Clock Controller (GCC) driver
-> > Drop hw_ctl clock branches
-> > Populate default values for GDSCs
->
-> Link [v10]: https://lore.kernel.org/linux-arm-msm/20261015051926.13752-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v10]:
-> [PATCH v10 2/6] clk: qcom: Add Global Clock Controller (GCC) driver
-> > Update .halt_check and .ops are per the review.
->
-> Link [v9]: https://lore.kernel.org/linux-arm-msm/20260901092447.3028-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v9]:
-> [PATCH v9 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> > Make all clk_init_data instances const across the driver.
->
-> Link [v8]: https://lore.kernel.org/linux-arm-msm/20260901070717.20513-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v8]:
-> Same as v7. Resending the full patchset as v8 due to a transmission interruption during v7.
->
-> Link [v7]: https://lore.kernel.org/linux-arm-msm/20260901064357.20055-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v7]:
-> [PATCH v7 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> > Fixed missing (struct device *dev) in gcc_sm7250_clk_regs_configure
->
-> Link [v6]: https://lore.kernel.org/linux-arm-msm/20260824150156.1310-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v6]:
-> [PATCH v6 04/13]: clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> > Make all clk_init_data instances const across the driver.
->
-> Link [v5]: https://lore.kernel.org/linux-arm-msm/20260824130437.2771-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v5]:
-> [PATCH v5 13/13]: arm64: dts: qcom: Add SM7250 devicetree file
-> > Reformat multi-entry phandle lists (domain-idle-states) to '<&a>, <&b>'.
-> > Reformat multi-entry tuples and string lists (qcom,pdc-ranges, qcom,tcs-config, reg-names)
->   to one item per line.
-> > Enable QUPv3 wrapper globally by dropping 'status = "disabled"'.
-> > Move compatible property to first.
-> > Remove clock-frequency property for timer.
->
-> Link [v4]: https://lore.kernel.org/linux-arm-msm/20260821154030.2514-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v4]:
-> [PATCH v4 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> > Update .fw_name with .index
-> [PATCH v4 13/13] arm64: dts: qcom: Add SM7250 devicetree file
-> > Added missing capacity-dmips-mhz and dynamic-power-coefficient for cpu@300
-> > Added power-domains for cpus and apps_rsc
->
-> Link [v3]: https://lore.kernel.org/linux-arm-msm/20260821081125.4522-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v3]:
-> [PATCH v3 04/13] clk: qcom: Add Global Clock Controller (GCC) driver for SM7250
-> > Updated the way of registering critical clocks.
-> > Made some more clock critical.
->         GCC_VIDEO_XO_CLK
->         GCC_CAMERA_XO_CLK
->         GCC_DISP_XO_CLK
->         GCC_NPU_CFG_AHB_CLK
->         GCC_CPUSS_AHB_CLK
->         GCC_NPU_BWMON_CFG_AHB_CLK
->   These clocks are flagged as critical in gcc-lito.c
->
-> Link [v2]: https://lore.kernel.org/linux-arm-msm/20260819152545.3934-1-sreeshankar0910@gmail.com/T/#t
-> Changelog [v2]:
-> [PATCH v2 12/13] dt-bindings: cpufreq: qcom-hw: Document SM7250 cpufreq hardware
-> [PATCH v2 13/13] arm64: dts: qcom: Add SM7250 devicetree file
-> > Added SM7250 cpufreq hardware
->
-> Link [v1]: https://lore.kernel.org/linux-arm-msm/20260818080754.4362-1-sreeshankar0910@gmail.com/T/#t
->
-> Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
-> ---
-Hello everyone, kindly review this patchset. I didn't get any
-review for v15 after 2weeks of waiting. This is the RESEND patch of v15.
+During device initialization in nvkm_device_init(), nvkm_intr_rearm()
+iterates through all legacy subdevices and calls nvkm_intr_subdev_add(),
+which in turn calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
 
-Regards,
-Sreeshankar K
+nvkm_intr_allow_locked() directly writes to the hardware interrupt
+enable registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask the
+subdevice's interrupt, and nvkm_inth_allow() then restores local CPU
+interrupts via spin_unlock_irqrestore().
+
+However, at this point, device->intr.armed is still false because arming
+is performed only at the end of nvkm_intr_rearm(). On platforms where
+the GPU interrupt is level-triggered and directly wired to an interrupt
+controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
+assertion immediately triggers the top-level interrupt handler
+nvkm_intr().
+
+In nvkm_intr(), because device->intr.armed is false, the handler bails
+out early and returns IRQ_NONE without reading, acknowledging, or
+masking the interrupt source:
+
+  spin_lock(&device->intr.lock);
+  if (!device->intr.armed)
+      goto done_unlock;
+
+Because the interrupt line remains continuously asserted, this causes an
+immediate, tight interrupt storm (100,000 unhandled interrupts), leading
+the kernel to disable the IRQ line with "nobody cared":
+
+  irq 142: nobody cared (try booting with the "irqpoll" option)
+  CPU: 0 UID: 0 PID: 361 Comm: (udev-worker)
+  Hardware name: NVIDIA Jetson TX2 Developer Kit (DT)
+  Call trace:
+   ...
+   handle_fasteoi_irq+0xe0/0x180
+   gic_handle_irq+0x3c/0xc0
+   _raw_spin_unlock_irqrestore+0x18/0x40 (P)
+   nvkm_intr_subdev_add_dev+0x6c/0x88 [nouveau]
+   nvkm_intr_rearm+0x138/0x1f8 [nouveau]
+   nvkm_device_init+0x118/0x290 [nouveau]
+  handlers:
+  [<...>] nvkm_intr [nouveau]
+  Disabling IRQ #142
+
+Fix this issue by:
+1. Only writing to the hardware allow/block registers in
+   nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
+   device->intr.armed is true. While unarmed, only the software interest
+   mask (intr->mask) is updated, and nvkm_intr_rearm() will program the
+   accumulated mask under spin_lock_irq() when arming the device.
+   
+2. If an unexpected interrupt arrives while unarmed, explicitly calling
+   nvkm_intr_unarm_locked() in nvkm_intr() to silence top-level
+   interrupt generation immediately.
+3. Marking ret = IRQ_HANDLED when unhandled interrupts are blocked by the
+   IRQ storm mitigation logic in nvkm_intr().
+
+Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+---
+ drivers/gpu/drm/nouveau/nvkm/core/intr.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+index f31aca949..0397a630a 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+@@ -91,7 +91,7 @@ static void
+ nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] |= mask;
+-	if (intr->func->allow) {
++	if (intr->subdev->device->intr.armed && intr->func->allow) {
+ 		if (intr->func->reset)
+ 			intr->func->reset(intr, leaf, mask);
+ 		intr->func->allow(intr, leaf, mask);
+@@ -120,7 +120,7 @@ static void
+ nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] &= ~mask;
+-	if (intr->func->block)
++	if (intr->subdev->device->intr.armed && intr->func->block)
+ 		intr->func->block(intr, leaf, mask);
+ }
+ 
+@@ -172,8 +172,10 @@ nvkm_intr(int irq, void *arg)
+ 
+ 	/* Disable all top-level interrupt sources, and re-arm MSI interrupts. */
+ 	spin_lock(&device->intr.lock);
+-	if (!device->intr.armed)
++	if (!device->intr.armed) {
++		nvkm_intr_unarm_locked(device);
+ 		goto done_unlock;
++	}
+ 
+ 	nvkm_intr_unarm_locked(device);
+ 	nvkm_pci_msi_rearm(device);
+@@ -215,6 +217,7 @@ nvkm_intr(int irq, void *arg)
+ 					nvkm_debug(intr->subdev, "intr%d: %08x\n",
+ 						   leaf, intr->stat[leaf]);
+ 					nvkm_intr_block_locked(intr, leaf, intr->stat[leaf]);
++					ret = IRQ_HANDLED;
+ 				}
+ 			}
+ 		}
+-- 
+2.56.1
+
