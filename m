@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977187;
-	b=vBG4QbbkOrDqG6AWXlBKzm0Sl/zaFAn0XtX1EcmtwYDb1m2gvnN6XWmYcgwR3m6fmQW3
-	 JWwR8NPnQOf+JinNRpFkd1bpabd93GgKbUne1w+ykAOfC9nGuR9kBV0IsSKtXcCvJIODS
-	 CrOH+2JkRPrvm+zeXZejNZ9J30PYVGRLnbATpkhShn6PvBvz990JYBqj9fRkjkjSv/esD
-	 ZnxFCJ7BqFGfEzuZ2ZqJyY+KSCGtxQzCNjOBYSYghw2smfxXT5dp2BGFlNS9st8SwynS1
-	 WXK/HzEJ6qkvRsMsrMCWn7hQTS/1I9JLShKu4bdDEgw9aTUnYJOHHUp2n5VzgJX9h3A==
+	t=1795977202;
+	b=B2L6lqDEYGOfolQfcdhu2cgcFYPMMc5icR7CYgwtI4oiBmMN5z2+fCOAJSxxLxZyxZah
+	 To12cb43P8AEOb43I0RJsC1/D4bX15S6Myet1ET7gb0DHj0rZO7TcGzfzhTwBbHXxFeS1
+	 Js1mNOIxuQzHUgazOsPszgf8YkmUsfvSxA7OU+XH5A5SCn7NpHSRh2qzIA/djVWx4Z/iZ
+	 f2Jh5eKImsJCuuAcGv5ps6mBUqqg9okev66oTKyZJcFZjgxMW5GUdShhzdbLLmCiwt2Mf
+	 LflZWU7IyrR69UpJ4Eff+ogYFBRhkXiS8w9UFoFlaTBQrKB0SsoysDd3eQ7vqWDpeeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977187;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=UVjGlFjUY6ZQIbzE4AWGQ0rW1+s+FAnF3V5bb/c2kz8=;
-	b=cXVfpHeDbzgNEqWk3X34JYbDLFKf8ShsPJ4aBC32d94VGA0NG/rL2LjNGs9RyfJnwFWU
-	 iPaIR69b2bA1Lz/z8uW0//ZBAZ5cIHW1/bfQQc9g14HBAhCfHYpKtusXZ3JQQLhgmYSY0
-	 a9LDr7K2Shqv8sPhdGl0FHY+6PJQvqSMFO1eollZMno7+Y+/MRxKze9jKDFxjpLjLrpgj
-	 DZ63QfsiFEw3TTC3/CutJ6PX53GIMt0Cpu9TUftq3GCYVj8rEwtO7Ts35VfLhQjb/OGn5
-	 yfmOKml9YjrvEi9nozOCI1+KC6Ro51vW/a2eWEUwZTj9ORzFtTt7sBDquZQT4xAIzow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977202;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=a5t20UfVOIgMgAH8ZeWf5IVTnjdRsIDHZ2irY81aIGE=;
+	b=k+qJ0+cklA9Mvgty0OBHmqXMB6dLBN32P5CBcYsAFpH4uxrjyxzQJnPH8tGe5cefSWRR
+	 yh2nXaQdb4YkvAkwAM5iDVkImsE260iWs5Wa2oqmhqt0CrxDp3m6F9BFBb78vw1cyxg+m
+	 MGf3R9oS7QlnB6PTKWEPFg72l214vv0ah1JnIlmFdzFYUUgxUPoyzon68Of4N11SETlbG
+	 TRCfURtX83AXOlJZpQcGAF8K2eW9ybvAlN2bOdQMKoMdTjWt0lzEF2qfdU8nkuwRMM3OU
+	 cBcDd5HlVljofFZpKgzxR1z3Eo6KQgG8VJBqXkPm65j0qLKRAoNNE6cHdU/3sL0Cxmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZZGycnAl;
-	arc=none smtp.remote-ip=52.42.203.116
-Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=BOegisBz;
+	arc=none smtp.remote-ip=109.224.244.118
+Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9E0606A32C;
-	Sun, 29 Nov 2026 18:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F9E0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6F1606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6F1606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZZGycnAl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977187; x=1827513187;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UVjGlFjUY6ZQIbzE4AWGQ0rW1+s+FAnF3V5bb/c2kz8=;
-  b=ZZGycnAlENfeTAB/lkEEEIXGni92HvkbwPIbW8KPO4J0yCAfX9FooFoq
-   tWYpyINlNR8cHRp7ZpEpBzalW8BroeO8RcjR9vvtoTLVYka4xa3ARS5W/
-   fPBPydZtsJtEa9CP5yQB89T0nPFqMR1/iN8AJrIWRJfnlOw8sbw/56N3r
-   qaMmhQNfOUrzyB90BXiIcZbZkvY4Zl9I81tL0OvLtBp6XjpmusMRf2qPr
-   hJu2qVNx3wU2isfaB5/oYQcrWDHIxUHyP1DHk3WpmikVbJ0+QjnIYre/H
-   QweUMKTmmgdyoBpDS8F1FQC2pLsJVVFkQjwzWbEFBqgXP8VeDVFytudYH
-   Q==;
-X-CSE-ConnectionGUID: ylu3/mAAR6+7vBrdw2obMQ==
-X-CSE-MsgGUID: O3675knIQlGWqsp8dgMDEg==
-X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35441298"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:33:04 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.111:28600]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
- id fff8b27d-3970-43d0-891d-ef7de2fbc42b; Sun, 29 Nov 2026 18:33:04 +0000 (UTC)
-X-Farcaster-Flow-ID: fff8b27d-3970-43d0-891d-ef7de2fbc42b
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:33:03 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:33:00 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 19/23] nitro_enclaves: Build the boot-time CPU pool once the CPUs are online
-Date: Sun, 29 Nov 2026 18:21:48 +0000
-Message-ID: <d770219a7418f734c5e5d091b8a33cedc3e14f19.1795965039.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1794820000.git.graf@amazon.com>
-References: <cover.1794820000.git.graf@amazon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=BOegisBz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1795977199; x=1796236399;
+	bh=a5t20UfVOIgMgAH8ZeWf5IVTnjdRsIDHZ2irY81aIGE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=BOegisBzHcjUDs4jEbHqyIP5o+FOHe7BZPsYWfy/MIleWHaX0BoeWXk5vpSi/me4K
+	 WI5T9sUTpmm7X1srlfp4fFLsmjS5QG2zG3zKx/WVE3Khnr4UBbLiIlr1hx7pqLsKYE
+	 NdRiEG10UZURZFGMbvvSU8Bm6mbjXgy5huANaDgj3ZkWBuHGzrvn4kpIXCcSsnNmHE
+	 7FDX5tNyLQg/gFh9CSsEVZh2JSK07qJ4uwgQ0VhOk2L1FjR39ghZ04D4AnyxBt2rHd
+	 cSPjYsbfO5u4eQZPcuxnaY4F88HjGY/Dio4ddwBNxVTrk2NsI6x9qx5a9zDhhuBIx0
+	 9X3vD7Iq0EUsQ==
+Date: Sun, 29 Nov 2026 18:33:14 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 1/3] io_uring/rw: don't reissue requests that were issued blocking
+Message-ID: <20261129183214.3303492-2-arsenova@a7snv.com>
+In-Reply-To: <20261129183214.3303492-1-arsenova@a7snv.com>
+References: <20261129183214.3303492-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: fdf4dae7fbabb899efae62bee4c5b28a66c5f483
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,160 +64,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-An admin who passes nitro_enclaves.ne_cpus= to a kernel with the driver
-built in gets no CPU pool, and this not very informative error message:
+io_rw_should_reissue() decides whether a read or write that completed
+with -EAGAIN or -EOPNOTSUPP is retried from io-wq. It uses
+io_wq_current_is_worker() to tell whether the request has already been
+issued from blocking context. That only works when ->ki_complete() runs
+in the io-wq worker that issued the request. When the completion runs
+anywhere else, for example in the block layer completion path, in the
+iomap s_dio_done_wq worker, or in a FUSE server thread answering an
+async direct I/O request, the check is false and the request is
+reissued even though the previous attempt was already a blocking one.
+If the lower layer keeps returning the same error, the request is
+reissued forever and its CQE is never posted.
 
-  Booting kernel: `2-5' invalid for parameter `nitro_enclaves.ne_cpus'
+Before v6.14 such completions were not reissued:
+io_rw_should_reissue() returned false outside the submitting thread
+group and outside task context, and a reissue flagged from an async
+completion was not acted upon. The two commits in the Fixes tags made
+these completions reissue from io-wq, which is what the nvme multipath
+retry from a kworker needs.
 
-The parameter setter runs from parse_args() in start_kernel(), before
-the page allocator and the secondary CPUs are up. Building a pool needs
-both.
+The kiocb already records how the request was issued: __io_read() and
+io_write() set IOCB_NOWAIT for a nonblocking attempt and clear it for a
+blocking one. Use that instead. A request that was issued nonblocking
+can still be reissued once from io-wq, so the nvme multipath case keeps
+working, and so does the LVM snapshot case, where REQ_NOWAIT bios fail
+with -EOPNOTSUPP while the snapshot is being created. That retry was
+restored by
+commit 927069c4ac2c ("Revert "io_uring/rw: drop -EOPNOTSUPP check in __io_c=
+omplete_rw_common()"").
+IOPOLL requests keep their current behaviour.
 
-Keep a value that arrives while system_state is SYSTEM_BOOTING in
-ne_cpus, note its parameter in ne_cpus_kp, and build the pool from it in
-ne_init(), which runs once both are up. The pool building moves into
-ne_replace_cpu_pool() for that. That way a valid list on the command
-line gets its pool, and an invalid one reports why. A list that ne_init()
-rejects is cleared out of ne_cpus, so the parameter does not keep naming
-a pool that was never built.
+This can be reproduced with NVMe fault injection. NVME_SC_INVALID_OPCODE
+with DNR set is mapped to BLK_STS_NOTSUPP:
 
-Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
-Signed-off-by: Alexander Graf <graf@amazon.com>
+  cd /sys/kernel/debug/nvme0n1/fault_inject
+  echo 0x02 > opcode; echo 0x01 > status; echo 1 > dont_retry
+  echo 20 > times; echo 100 > probability
+  fio --name=3Dr --ioengine=3Dio_uring --direct=3D1 --rw=3Dread --bs=3D4k \
+      --size=3D4k --filename=3D/dev/nvme0n1
+
+Without this patch the single 4 KiB read uses up all 20 injected
+failures, then completes successfully, and fio reports no error; the
+loop is only bounded by the injection count. With this patch the read
+fails with -EOPNOTSUPP after two attempts, one nonblocking and one
+blocking. The same holds for an ext4 file on that device. Both kernels
+were tested in QEMU. The patched kernel was also tested on a KIOXIA BG5,
+with the same result. A FUSE server with FUSE_ASYNC_DIO and
+FOPEN_DIRECT_IO that answers READ with -EAGAIN or -EOPNOTSUPP shows the
+same loop for IORING_OP_READ.
+
+Fixes: d803d123948f ("io_uring/rw: handle -EAGAIN retry at IO completion ti=
+me")
+Fixes: b08e02045002 ("io_uring/rw: don't gate retry on completion context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yun Wang <arsenova@a7snv.com>
 ---
-v1 -> v2:
+ io_uring/rw.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-  - Clear ne_cpus when ne_init() rejects the boot-time list (Sashiko)
+diff --git a/io_uring/rw.c b/io_uring/rw.c
+index 3a8559ff4dc6..7917d1536c47 100644
+--- a/io_uring/rw.c
++++ b/io_uring/rw.c
+@@ -490,8 +490,10 @@ static bool io_rw_should_reissue(struct io_kiocb *req)
+=20
+ =09if (!S_ISBLK(mode) && !S_ISREG(mode))
+ =09=09return false;
+-=09if ((req->flags & REQ_F_NOWAIT) || (io_wq_current_is_worker() &&
+-=09    !(req->flags & REQ_F_IOPOLL)))
++=09if ((req->flags & REQ_F_NOWAIT) ||
++=09    (!(req->flags & REQ_F_IOPOLL) &&
++=09     (io_wq_current_is_worker() ||
++=09      !(rw->kiocb.ki_flags & IOCB_NOWAIT))))
+ =09=09return false;
+ =09/*
+ =09 * If ref is dying, we might be running poll reap from the exit work.
+--=20
+2.56.1
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 67 +++++++++++++++++++++--
- 1 file changed, 62 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 232bdc651f833..ed7af30f69afa 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -14,6 +14,7 @@
- #include <linux/device.h>
- #include <linux/file.h>
- #include <linux/hugetlb.h>
-+#include <linux/kernel.h>
- #include <linux/limits.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
-@@ -104,6 +105,13 @@ module_param_cb(ne_cpus, &ne_cpu_pool_ops, &ne_cpus_arg, 0644);
- /* https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html#cpu-lists */
- MODULE_PARM_DESC(ne_cpus, "<cpu-list> - CPU pool used for Nitro Enclaves");
- 
-+/*
-+ * The parameter a value from the kernel command line is kept in until ne_init()
-+ * builds its pool. Nothing else writes ne_cpus, so it is set whenever ne_cpus
-+ * holds a value, and no sysfs write can reach the setter before ne_init() runs.
-+ */
-+static const struct kernel_param *ne_cpus_kp;
-+
- /**
-  * struct ne_cpu_pool - CPU pool used for Nitro Enclaves.
-  * @avail_threads_per_core:	Available full CPU cores to be dedicated to
-@@ -450,7 +458,7 @@ static void ne_snapshot_cpu_pool(struct cpumask *cpu_pool)
- }
- 
- /**
-- * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel parameter.
-+ * ne_replace_cpu_pool() - Replace the NE CPU pool with the one a CPU list names.
-  * @val:	NE CPU pool string value.
-  * @kp :	NE kernel parameter associated with the NE CPU pool.
-  *
-@@ -459,7 +467,7 @@ static void ne_snapshot_cpu_pool(struct cpumask *cpu_pool)
-  * * 0 on success.
-  * * Negative return value on failure.
-  */
--static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
-+static int ne_replace_cpu_pool(const char *val, const struct kernel_param *kp)
- {
- 	char error_val[] = "";
- 	cpumask_var_t cpu_pool;
-@@ -469,9 +477,6 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	unsigned int nr_cores = 0;
- 	int rc = -EINVAL;
- 
--	if (!capable(CAP_SYS_ADMIN))
--		return -EPERM;
--
- 	if (!zalloc_cpumask_var(&cpu_pool, GFP_KERNEL))
- 		return -ENOMEM;
- 
-@@ -593,6 +598,39 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	return rc;
- }
- 
-+/**
-+ * ne_set_kernel_param() - Set the NE CPU pool value via the NE kernel parameter.
-+ * @val:	NE CPU pool string value.
-+ * @kp :	NE kernel parameter associated with the NE CPU pool.
-+ *
-+ * Context: Process context.
-+ * Return:
-+ * * 0 on success.
-+ * * Negative return value on failure.
-+ */
-+static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	/*
-+	 * A value on the kernel command line reaches this from the parse_args()
-+	 * call in start_kernel(), which runs before mm_core_init() has brought
-+	 * up the allocator a cpumask comes from and long before smp_init() has
-+	 * brought online the CPUs a pool is built out of. Keep the value and
-+	 * leave the pool to ne_init(), which runs from do_basic_setup() with
-+	 * both of those behind it. A value from modprobe or from sysfs arrives
-+	 * with the system already up and is applied here.
-+	 */
-+	if (system_state == SYSTEM_BOOTING) {
-+		ne_cpus_kp = kp;
-+
-+		return param_set_copystring(val, kp);
-+	}
-+
-+	return ne_replace_cpu_pool(val, kp);
-+}
-+
- /**
-  * ne_free_kernel_param() - Tear down the NE CPU pool when the module goes away.
-  * @arg:	The NE kernel parameter argument, unused.
-@@ -2005,8 +2043,27 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 
- static int __init ne_init(void)
- {
-+	static char cpu_list[NE_CPUS_SIZE] __initdata;
- 	int rc;
- 
-+	/*
-+	 * Build the pool of a CPU list that came from the kernel command line,
-+	 * which the setter only kept. The value is taken out of the parameter
-+	 * string first, because building the pool writes that string. A list
-+	 * the build rejects is taken out of the parameter too, so ne_cpus does
-+	 * not name a pool that was never built.
-+	 */
-+	if (ne_cpus_kp && ne_cpus[0]) {
-+		memcpy(cpu_list, ne_cpus, sizeof(cpu_list));
-+
-+		if (ne_replace_cpu_pool(cpu_list, ne_cpus_kp) < 0) {
-+			param_set_copystring("", ne_cpus_kp);
-+
-+			pr_err("%s: No CPU pool from nitro_enclaves.ne_cpus=%s\n",
-+			       ne_misc_dev.name, cpu_list);
-+		}
-+	}
-+
- 	rc = pci_register_driver(&ne_pci_driver);
- 	if (rc < 0)
- 		ne_teardown_cpu_pool();
--- 
-2.47.1
 
