@@ -1,101 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795954944;
-	b=adTlnnmC1UCe99Z1xVjyjdPnw30ugAz5ldncMPHlngOsS6GN8NfFvP1Z+ElezAwHZbdL
-	 yk0dgvjVbQNP66ssDkDyRTjBQ5YsRiu4+UlLpGBz8N5Cczw6e6y6B5Cc99rmm+dFGzsp9
-	 Ylnpiaz2YUwy+gofdY5qmRHmyNmhYK5Q7soiI0crOkARIzdbJd9DmSWY7JGtFnk1+6jNC
-	 LRwZ/76S5wPeHxmXWKfNw7/zP0Rp3y+iXjF9g4I9gjB0pqKB5Ch79RXRbvpbkLQmqDjWd
-	 DkZirtPTcDPc3r+5JCbrkRVvYny+CSTIQr4WrISdzHgVMa8I6PBF8VaGl2RWuL2X6cA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
-	b=BzrniPCOoQOBP/QO3ZeC7tDUwoffqdDajmHfhin0jmBq21cHAwnAyBjal0DpgOWpvoYM
-	 D02c6XYRKTDfQaG7uMvlmFB4PdUASVk3Xa7HSSW8wVcXCg6+bLcAlk1DvdqsgJ6De5LBX
-	 XowjVxabLEIQxOYB8M9PMpdNNUA5Fq8NOppQBhE/mVdSDX2Z73OnDN/EcEZf/BeX9lGOI
-	 f7RkEvuuTVfxE+BqMt6iCSOHlyfjPQK3NhYuJ/rYiDfK+oyGO5SPRyY36NKbNcqhIb8cu
-	 VEkc3C3nrOWGYeWO3tLcS4okpdIcYPEg17hfCnUkXGqUiYIHUc4wkbfLw5DNV4EeYuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=dHL8Nk+Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795955031;
+	b=WtDKq6aVqUrvErdwhjyEex1dwc1shoyGrjPHEHb1maDAluP4g4CkNUEy647EISLOlcMJ
+	 Wmuj4z7AZ8/xu3bO6R7qOFIQ+EIpO9jdKcerbXbOHKzJQ0oJtdlhC8giSzgnWGgWnilhz
+	 u7j1ZDwmZ7+aYqoC9MRXWHR4lE+8VItbQWy5Ie3NAqYm/VyPRjIS8J3sZ8hN1u2GMlgsK
+	 hbC3KW7azJaTAnrHOfBmZcqHKLWyvG58GDL21FpCYHRNRK/mA9GDrcXpCclR/tmD4Bt98
+	 u9yNld0aPieKR9C9haR7nRRBpEZ5Wqo0nT341b9cau2aqH0qogdrTw7lhr7xIvUKJNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955031;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=L+Ihd8/tdq4avvOeMIHnCzt/3W1zNc0qMG57SeYwdgU=;
+	b=O8upbbxHPv5KCwdIzr8DV6Gw3LjbQGghQoQtn9ufbXLZ3tmUVDFcG6iMzOEMvrxVjhZn
+	 Ej2LMZWRhOHRmc67C69kWPuVcUBHjM3vZOFtq/Hq1jFMCx0xG4E+eUFcnVMfqjeebuafS
+	 i2bmIR9Bxi+YAe0q+efOsncFMtl0Jk8zRUsFw8tv0d9wXJODLS4GbUldQ6kVvYmgmjJJH
+	 awxli2+shgygwuaZ8+kmgvcEqKg2PTMcycHcv4D1Wk/cflhMVEL37kQbjRpr1ESFSNR3b
+	 hOP8iRLl1PCgB2nosfkz5/MTRu3rSbCUX8STzcCNp3hEA4DcLeZ/1M6UsROC5quZ1Uw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQQpddxT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C541606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C541606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EBF3A606A31C;
+	Sun, 29 Nov 2026 12:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=dHL8Nk+Q
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-49412eb1474so6287277f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:22:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795954943; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BpniYHiiIouhKyBtNX/erXhGJLO9wxNxM1n5VBH0UsqlhpNNmMfkGhvkSFE+p/5Rpm
-         uZLerASp4ZHAOcJL0vifquPy5eDv82j2pUsPvBvIblqwMUyB1F33gePIzLXVLMVAz+0L
-         69Et+uvEp/ba34H8XZqExICwU2wdxX8KwdhMtULbFH5EOE+X7klUD/qDOBdbwBsTUfPp
-         W/cVFu0DXpNEPa+QIQoiBE0zqh8J9GdTNZZjisILcyii883BxCg84pgvOxeGik7URXeR
-         mIuTo6WfUgNbDtU4EMpw3ZDBbeJ+jP1ZvG/LvWqWIVM4w16ZBDiI3Ku5m21lnUHuNoCW
-         dfVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
-        fh=HxxQXdCsltOzR18Wa3Po7pMTWwmB6AbclPpSRMUUnbc=;
-        b=H5YB26R3rkquDToW2hTPBjBRsIt4Kbjjfqdiqt1i795VHUK0aQRce2DClvT/GbK/4z
-         zyKvW6l5oL3sfZioY+0hdTYGIlfyhttfPP63HpVqB8g5DmhOo2SWzohnr2vakdF8Jl4C
-         bhDpV7/osjSqJJYIDeTFHH7Ix7xrBKWFxqXEJ4Aje5sW2nRlPDe71hMV6Rug/shngzrV
-         6VZL0M+Yxx6RAmq+SV4gMNIdqxXa66BzMCOfja8Ai9WH4xPHZr8YciDKzB5CQQgfxFps
-         LfilVedobVbpuabgErioQ5vB4agcynSQmK3zbguvlZv9wtrrHf2JPdrJBEMer3NKnRXb
-         O/3g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1795954943; x=1796559743; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
-        b=dHL8Nk+Q02+ue3BLzqMToyhjhgmXs1dms93fh3BWLv6Oq6RDNzSQ8L/DcIiT+DLtWk
-         MizwGVOATu8VXM2ZfasOpibVGaE1GpD07YZFlaFCRmNv7gRRR2t5kb9U2/+iOI8CX120
-         cGC28VEZQXsVCN4bi8mmPuxEmu9MsondZ03Du0xMX3uzLq24Su0jqFDoOk8c5YjbtJIv
-         zkrcuB2n4TA963NQn80H75j7s2flLzVW8jJ6EbSMmeaHgUqiWORNtnBPBJZ1Umcu0NCj
-         1I8EbYggMX7JFKdJZ0sxptVWmHNsYEXi6Ro8/9S3Zws9ZCY4JX7H2y45Hp8DeL9icUO+
-         xU4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795954943; x=1796559743;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9aOmpPk1LGyM/QSoQKrHwKkczY1AjEs9cIYEj2YkwLI=;
-        b=ED922jh47SEyScbYD86hVocHuC05q2UicEXm1N9z8oNaK0NzdhBr8+c/xG9XNUzrar
-         G563cJI6l5ZlajX51EyAXHFgPEvIKuVK5sd38DBIABIIfe5TdG13kcqPhqlbipgz3bRU
-         nbj4erfpshNh8G7TfZFm9sWK9lyzxxPxDy84b5irzSQWyUJoKFuOOriAbR/F2UHyWnFO
-         uiEWBDfcb+50CPhtUQYItqUd3Gp+wn41EW1pYJEKbYXF21Qmi8hVT2APq1SxleGJayS8
-         TSN9uwEvQuHy4q5msZIgzaPw5oc9kyoLbs0K/ANoFche7Qp/VAIC6vHPnYvxuiDy3hAC
-         NkHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGljOU/CVvLHuFPlRBlTPGUb0Cdl5wrSe6qvIV6/oefdkdZKvrTaolgrBC3K5aMiR91xVaaokHRYrWbEt4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9eFBaxy7AEN9OpFv48xJ0TRkCa/87QvtCGTADhmd1ciRNCjvyQ
-	sxyk/UoL/TI13XgzYek109MNH8ScHGFzHxgi5BK/qCKvfMetH2VHzRz0qjKz0TVU5WoYs7kOf2e
-	Ure7fp1bzSnyWQiHBSyI+0vg6tONJzXukUozmIAihSA==
-X-Gm-Gg: AZFdTZfv6DaDZfAHuHf9ysWZgefVgKFP39fJuE3qbVM5hzL6XFrifwLzowEdra3hqFr
-	IUf2t0/U4Ad0acP7L2+GYH8uM7odUDn/aVP4AErwoR6AHfvSQ3psQ3IfEpIZtp4/EvOp/EcLVCD
-	2TzkmuuT9lcnttfwWm1UfeBg9QIBjt6SlFD0Fhjyh9QAhwgj9vmYlnR/Hi4ERHNU9fWAgwufqxv
-	yeMrDrO80ik0yC9VDUqDzkOx18asDL3lcE4rShvqAFiUAyKRcYq3Y5Y1W1MfoNq7QiVYLD6cn/s
-	wJfPMVXH8wRMWZRu0zA6X+HFre06JXmw/L7WrQE0IQZxhJTyecg262Gs/tCB+C7/X+h9XN1vBSd
-	XM7hIaMyh9sQFxhicHgl/5elOPymScss1VBuaRpqgajZNTgpmTOqiRCmmxXA0M52WizzdHclzaU
-	aySSB2RsxOX6kusOIAf5t2hInAQF7K6pLoNfpkAx0Vi127wVajJ61X
-X-Received: by 2002:a05:6000:2585:b0:4a6:d298:8329 with SMTP id
- ffacd0b85a97d-4abb6b1b034mr58398162f8f.43.1795954942603; Sun, 29 Nov 2026
- 04:22:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQQpddxT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D22341F00898;
+	Sun, 29 Nov 2026 12:23:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795955030;
+	bh=L+Ihd8/tdq4avvOeMIHnCzt/3W1zNc0qMG57SeYwdgU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TQQpddxTmahKMQzn8Y1Wh82llWun717x1l+EF1u93ggnS56Zzb/7/P487KLybX3Xi
+	 HQTzqHxLCZs+/orw4/+p8P/Yq9lzoVkuuuyeVVa74vNMSwM5sBx2zbke91A43r0177
+	 RkxhL/iwp3w95xa0GYjnBEIc3xTWLk8RAe9ZO8LKaVGQRk6sQHBnY4Ng4jPhof43qs
+	 OmpjMdxb7qXYCJUDdSPE0tkqHMsd8YqmeXHe6hP4zV0leSMSrZVI+XyTTqGRdDl/Us
+	 yVSh7GzmPzTMww/j2hnBCl65mT5SncFKIAucHzhnVtbB4nTgm+McY3CeCv7+9447JT
+	 f1y7C2yQcWVNw==
+Date: Sun, 29 Nov 2026 14:23:46 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Matthew Garrett <mjg59@srcf.ucam.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <awwZUkqkzxLZ-LZy@kernel.org>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,321 +86,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115081149.901590-1-anup.patel@oss.qualcomm.com>
-In-Reply-To: <20261115081149.901590-1-anup.patel@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Sun, 29 Nov 2026 17:52:11 +0530
-X-Gm-Features: Aa3M54q1n-BE2_tUuhlQ84odJpPAq0owjczQODwB2wRqnUnGnLwxWfTx3qVcjmc
-Message-ID: <CAAhSdy0e3FUa8S78szX1U2eCO-=VedhVBuSiCrDR6VoWaQiorw@mail.gmail.com>
-Subject: Re: [PATCH v2] RISC-V: KVM: Convert IMSIC vsfile_lock to a raw spinlock
-To: Anup Patel <anup.patel@oss.qualcomm.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>, 
-	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 
-On Sun, Nov 15, 2026 at 1:41=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm=
-.com> wrote:
->
-> The kvm_riscv_vcpu_aia_imsic_put() runs from the scheduler preemption
-> notifier with the raw runqueue lock held, so it must not take vsfile_lock=
-,
-> an rwlock_t, which sleeps on PREEMPT_RT. All vsfile_lock critical section=
-s
-> are short, so a raw spinlock is fine.
->
-> In addition, converting vsfile_lock to raw spinlock allows us to drop
-> the vsfile_hgei_lock and the raw_spin_unlock() will internally call
-> mmiowb_spin_unlock() which in-turn drains the write-buffer at the time
-> of releasing vsfile_lock.
->
-> Co-developed-by: Andrew Jones <andrew.jones@linux.dev>
-> Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
-> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
-
-Queued this patch for Linux-7.5
-
-Thanks,
-Anup
-
-
-> ---
-> Changes since v1:
->  - Use writel() instead of writel_relaxed() because mmiowb_spin_unlock()
->    will be only called by raw_spin_unlock() when writel() is called from
->    critical section.
->  - Use swfile_extirq_lock in imsic_swfile_read() to serialize clearing
->    IRQ_VS_EXT.
-> ---
->  arch/riscv/kvm/aia_imsic.c | 82 +++++++++++++++++++++-----------------
->  1 file changed, 45 insertions(+), 37 deletions(-)
->
-> diff --git a/arch/riscv/kvm/aia_imsic.c b/arch/riscv/kvm/aia_imsic.c
-> index 302938972aa0..c5966019cd1f 100644
-> --- a/arch/riscv/kvm/aia_imsic.c
-> +++ b/arch/riscv/kvm/aia_imsic.c
-> @@ -47,9 +47,7 @@ struct imsic {
->          */
->
->         /* IMSIC VS-file */
-> -       rwlock_t vsfile_lock;
-> -       /* Writers hold both locks; scheduler-out only takes vsfile_hgei_=
-lock. */
-> -       raw_spinlock_t vsfile_hgei_lock;
-> +       raw_spinlock_t vsfile_lock;
->         int vsfile_cpu;
->         int vsfile_hgei;
->         void __iomem *vsfile_va;
-> @@ -490,17 +488,6 @@ static void imsic_vsfile_local_update(int vsfile_hge=
-i, u32 nr_eix,
->         csr_write(CSR_VSISELECT, old_vsiselect);
->  }
->
-> -static void imsic_vsfile_set_hgei(struct imsic *imsic, int cpu, int hgei=
-)
-> -{
-> -       unsigned long flags;
-> -
-> -       /* Serialize the CPU/HGEI pair with scheduler-out's wakeup setup.=
- */
-> -       raw_spin_lock_irqsave(&imsic->vsfile_hgei_lock, flags);
-> -       imsic->vsfile_cpu =3D cpu;
-> -       imsic->vsfile_hgei =3D hgei;
-> -       raw_spin_unlock_irqrestore(&imsic->vsfile_hgei_lock, flags);
-> -}
-> -
->  static void imsic_vsfile_cleanup(struct imsic *imsic)
->  {
->         int old_vsfile_hgei, old_vsfile_cpu;
-> @@ -512,13 +499,14 @@ static void imsic_vsfile_cleanup(struct imsic *imsi=
-c)
->          * VCPU is being destroyed.
->          */
->
-> -       write_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->         old_vsfile_hgei =3D imsic->vsfile_hgei;
->         old_vsfile_cpu =3D imsic->vsfile_cpu;
-> -       imsic_vsfile_set_hgei(imsic, -1, -1);
-> +       imsic->vsfile_cpu =3D -1;
-> +       imsic->vsfile_hgei =3D -1;
->         imsic->vsfile_va =3D NULL;
->         imsic->vsfile_pa =3D 0;
-> -       write_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
->
->         memset(imsic->swfile, 0, sizeof(*imsic->swfile));
->
-> @@ -553,6 +541,7 @@ static void imsic_swfile_read(struct kvm_vcpu *vcpu, =
-bool clear,
->                               struct imsic_mrif *mrif)
->  {
->         struct imsic *imsic =3D vcpu->arch.aia_context.imsic_state;
-> +       unsigned long flags;
->
->         /*
->          * We don't use imsic_mrif_atomic_xyz() functions to read and
-> @@ -561,11 +550,15 @@ static void imsic_swfile_read(struct kvm_vcpu *vcpu=
-, bool clear,
->          * a temporary MRIF on stack.
->          */
->
-> +       raw_spin_lock_irqsave(&imsic->swfile_extirq_lock, flags);
-> +
->         memcpy(mrif, imsic->swfile, sizeof(*mrif));
->         if (clear) {
->                 memset(imsic->swfile, 0, sizeof(*imsic->swfile));
->                 kvm_riscv_vcpu_unset_interrupt(vcpu, IRQ_VS_EXT);
->         }
-> +
-> +       raw_spin_unlock_irqrestore(&imsic->swfile_extirq_lock, flags);
->  }
->
->  static void imsic_swfile_update(struct kvm_vcpu *vcpu,
-> @@ -606,7 +599,7 @@ bool kvm_riscv_vcpu_aia_imsic_has_interrupt(struct kv=
-m_vcpu *vcpu)
->          * only check for interrupt when IMSIC VS-file is being used.
->          */
->
-> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->         if (imsic->vsfile_cpu > -1) {
->                 /*
->                  * This function is typically called from kvm_vcpu_block(=
-) via
-> @@ -621,7 +614,7 @@ bool kvm_riscv_vcpu_aia_imsic_has_interrupt(struct kv=
-m_vcpu *vcpu)
->                 else
->                         ret =3D !!(csr_read(CSR_HGEIP) & BIT(imsic->vsfil=
-e_hgei));
->         }
-> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
->
->         return ret;
->  }
-> @@ -646,10 +639,10 @@ void kvm_riscv_vcpu_aia_imsic_put(struct kvm_vcpu *=
-vcpu)
->         if (!kvm_vcpu_is_blocking(vcpu))
->                 return;
->
-> -       raw_spin_lock_irqsave(&imsic->vsfile_hgei_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->         if (imsic->vsfile_cpu > -1)
->                 csr_set(CSR_HGEIE, BIT(imsic->vsfile_hgei));
-> -       raw_spin_unlock_irqrestore(&imsic->vsfile_hgei_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
->  }
->
->  void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vcpu *vcpu)
-> @@ -663,13 +656,14 @@ void kvm_riscv_vcpu_aia_imsic_release(struct kvm_vc=
-pu *vcpu)
->                 return;
->
->         /* Read and clear IMSIC VS-file details */
-> -       write_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->         old_vsfile_hgei =3D imsic->vsfile_hgei;
->         old_vsfile_cpu =3D imsic->vsfile_cpu;
-> -       imsic_vsfile_set_hgei(imsic, -1, -1);
-> +       imsic->vsfile_cpu =3D -1;
-> +       imsic->vsfile_hgei =3D -1;
->         imsic->vsfile_va =3D NULL;
->         imsic->vsfile_pa =3D 0;
-> -       write_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
->
->         /* Do nothing, if no IMSIC VS-file to release */
->         if (old_vsfile_cpu < 0)
-> @@ -726,10 +720,10 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu=
- *vcpu)
->                 return 1;
->
->         /* Read old IMSIC VS-file details */
-> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->         old_vsfile_hgei =3D imsic->vsfile_hgei;
->         old_vsfile_cpu =3D imsic->vsfile_cpu;
-> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
->
->         /* Do nothing if we are continuing on same CPU */
->         if (old_vsfile_cpu =3D=3D vcpu->cpu)
-> @@ -779,11 +773,12 @@ int kvm_riscv_vcpu_aia_imsic_update(struct kvm_vcpu=
- *vcpu)
->         /* TODO: Update the IOMMU mapping ??? */
->
->         /* Update new IMSIC VS-file details in IMSIC context */
-> -       write_lock_irqsave(&imsic->vsfile_lock, flags);
-> -       imsic_vsfile_set_hgei(imsic, vcpu->cpu, new_vsfile_hgei);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       imsic->vsfile_cpu =3D vcpu->cpu;
-> +       imsic->vsfile_hgei =3D new_vsfile_hgei;
->         imsic->vsfile_va =3D new_vsfile_va;
->         imsic->vsfile_pa =3D new_vsfile_pa;
-> -       write_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
->
->         /*
->          * At this point, all interrupt producers have been moved
-> @@ -874,6 +869,7 @@ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, unsi=
-gned long type,
->         struct imsic *imsic;
->         struct kvm_vcpu *vcpu;
->         int rc, vsfile_hgei, vsfile_cpu;
-> +       bool swfile_update =3D false;
->
->         if (!kvm_riscv_aia_initialized(kvm))
->                 return -ENODEV;
-> @@ -893,7 +889,7 @@ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, unsi=
-gned long type,
->         }
->         isel =3D KVM_DEV_RISCV_AIA_IMSIC_GET_ISEL(type);
->
-> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->
->         rc =3D 0;
->         vsfile_hgei =3D imsic->vsfile_hgei;
-> @@ -902,13 +898,16 @@ int kvm_riscv_aia_imsic_rw_attr(struct kvm *kvm, un=
-signed long type,
->                 if (write) {
->                         rc =3D imsic_mrif_rmw(imsic->swfile, imsic->nr_ei=
-x,
->                                             isel, NULL, *val, -1UL);
-> -                       imsic_swfile_extirq_update(vcpu);
-> +                       swfile_update =3D true;
->                 } else
->                         rc =3D imsic_mrif_rmw(imsic->swfile, imsic->nr_ei=
-x,
->                                             isel, val, 0, 0);
->         }
->
-> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +
-> +       if (swfile_update)
-> +               imsic_swfile_extirq_update(vcpu);
->
->         if (!rc && vsfile_cpu >=3D 0)
->                 rc =3D imsic_vsfile_rw(vsfile_hgei, vsfile_cpu, imsic->nr=
-_eix,
-> @@ -959,6 +958,7 @@ int kvm_riscv_vcpu_aia_imsic_inject(struct kvm_vcpu *=
-vcpu,
->         unsigned long flags;
->         struct imsic_mrif_eix *eix;
->         struct imsic *imsic =3D vcpu->arch.aia_context.imsic_state;
-> +       bool swfile_update =3D false;
->
->         /* We only emulate one IMSIC MMIO page for each Guest VCPU */
->         if (!imsic || !iid || guest_index ||
-> @@ -970,17 +970,26 @@ int kvm_riscv_vcpu_aia_imsic_inject(struct kvm_vcpu=
- *vcpu,
->         if (imsic->nr_msis <=3D iid)
->                 return -EINVAL;
->
-> -       read_lock_irqsave(&imsic->vsfile_lock, flags);
-> +       raw_spin_lock_irqsave(&imsic->vsfile_lock, flags);
->
->         if (imsic->vsfile_cpu >=3D 0) {
-> +               /*
-> +                * We must use writel() over here because the raw_spin_un=
-lock()
-> +                * below will do mmiowb_spin_unlock() which in-turn drain=
-s the
-> +                * write-buffer ensuring the write is visible to the CPU =
-owning
-> +                * the target IMSIC VS-file.
-> +                */
->                 writel(iid, imsic->vsfile_va + IMSIC_MMIO_SETIPNUM_LE);
->         } else {
->                 eix =3D &imsic->swfile->eix[iid / BITS_PER_TYPE(u64)];
->                 set_bit(iid & (BITS_PER_TYPE(u64) - 1), eix->eip);
-> -               imsic_swfile_extirq_update(vcpu);
-> +               swfile_update =3D true;
->         }
->
-> -       read_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +       raw_spin_unlock_irqrestore(&imsic->vsfile_lock, flags);
-> +
-> +       if (swfile_update)
-> +               imsic_swfile_extirq_update(vcpu);
->
->         return 0;
->  }
-> @@ -1036,8 +1045,7 @@ int kvm_riscv_vcpu_aia_imsic_init(struct kvm_vcpu *=
-vcpu)
->
->         /* Setup IMSIC context  */
->         imsic->nr_msis =3D kvm->arch.aia.nr_ids + 1;
-> -       rwlock_init(&imsic->vsfile_lock);
-> -       raw_spin_lock_init(&imsic->vsfile_hgei_lock);
-> +       raw_spin_lock_init(&imsic->vsfile_lock);
->         imsic->nr_eix =3D BITS_TO_U64(imsic->nr_msis);
->         imsic->nr_hw_eix =3D BITS_TO_U64(kvm_riscv_aia_max_ids);
->         imsic->vsfile_hgei =3D imsic->vsfile_cpu =3D -1;
+On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> key_type_trusted. In addition, extend TPMKey support to derive a
+> transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> hierarchy handles (such as TPM2_RH_OWNER).
+> 
+> This allows provisioning an asymmetric key whose private portion stays
+> sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> memory, while letting privileged setup load the blob into a keyring and
+> grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> can have its X.509 certificate enrolled into MokList while its private
+> key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> network daemons such as iwd can similarly authenticate with TPM-bound
+> client keys.
+> 
+> Earlier iterations ([2], [3]) added a separate subtype under
+> key_type_asymmetric. Instead, factor public-key keyctl dispatch behind
+> CONFIG_KEYCTL_PKEY and wire optional asymmetric callbacks onto
+> key_type_trusted, reusing trusted-key backend selection, authorization
+> options, and TPM2 HMAC bus sessions without enabling software asymmetric
+> private-key operations (CONFIG_ASYMMETRIC_KEY_PKEY). Prerequisite
+> tpm2-sessions and tpm-buf cleanups from [4] are folded in.
+> 
+> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
+> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
+> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
+> 
+> CHANGES
+> =======
+> 
+> v6:
+> - docs: Move asymmetric trusted-key documentation into modular
+>   kernel-doc sections and struct/callback comments in
+>   include/keys/trusted-type.h, include/keys/trusted_tpm.h,
+>   trusted_core.c, and trusted_tpm2.c, including a UEFI Secure Boot MOK
+>   provisioning and signing example, and include them from
+>   Documentation/security/keys/trusted-encrypted.rst.
+> - Describe motivation and add base-commit metadata.
+> 
+> v5:
+> - tpm / trusted: Fold in the tpm2-sessions and fallible tpm_buf_read*()
+>   patches [4] (adding Jonathan McDowell's Reviewed-by to "tpm2-sessions:
+>   Drop TPM2_NAME_SIZE"), resolve handle names with tpm2_read_public(),
+>   and replace the custom tpm2_read_*() / tpm2_skip_bytes() helpers with
+>   tpm_buf_read_u{16,32}() in tpm2_asym_parse_*_public().
+> - trusted: Split "KEYS: trusted: Add asymmetric key support for TPM2"
+>   into a framework patch ("KEYS: trusted: Add asymmetric key
+>   operations", adding optional asym_* callbacks on struct
+>   trusted_key_ops and HAVE_TRUSTED_KEYS_ASYMMETRIC) and the TPM2 backend
+>   patch.
+> - trusted: Move "KEYS: trusted: Validate public_len before reading key
+>   attributes" to patch 01/18 and add the Fixes tag for e5fb5d2c5a03.
+> 
+> v4:
+> - KEYS: Turn CONFIG_KEYCTL_PKEY into a hidden helper symbol selected per
+>   subsystem: add off-by-default CONFIG_ASYMMETRIC_KEY_PKEY for software
+>   asymmetric keys, and switch TURRIS_SIGNING_KEY,
+>   TURRIS_OMNIA_MCU_KEYCTL, and TURRIS_MOX_RWTM_KEYCTL from
+>   CONFIG_ASYMMETRIC_KEY_TYPE to CONFIG_KEYCTL_PKEY (remaining default y).
+> - trusted: Default CONFIG_TRUSTED_KEYS_ASYMMETRIC to y and select
+>   CONFIG_KEYCTL_PKEY.
+> - trusted: Split "KEYS: trusted: Factor out TPM2 blob loading" into
+>   separate patches for public_len bounds checking, the private backend
+>   pointer in trusted_key_payload, and TPM2 blob loading.
+> 
+> v3:
+> - KEYS: Move CONFIG_KEYCTL_PKEY factoring to the beginning of the series
+>   and make it an off-by-default prompt instead of selecting it from
+>   CONFIG_ASYMMETRIC_KEY_TYPE.
+> - trusted: Make CONFIG_TRUSTED_KEYS_ASYMMETRIC depend on
+>   CONFIG_KEYCTL_PKEY instead of selecting it.
+> - trusted: Use unsigned int instead of u16 for data_len and min_len in
+>   tpm2_unseal_cmd().
+> - asn1: The reason for not supporting implicit tags was that it follows
+>   what other functions do in asn1_encoder.c, and is that way coherent.
+> 
+> v2:
+> - lib/asn1_encoder: Remove unreachable !bytes_len branch in
+>   asn1_encode_integer_bytes().
+> - tpm: Bounds-check ECC coordinates, defer state updates until after
+>   validation, and verify subsequent TPM2_RH_NULL primaries against
+>   chip->null_key_name in tpm2_parse_create_primary().
+> - trusted: Reject trailing or truncated TPM2B bytes in tpm2_key_decode() so
+>   tpm2_load_cmd() and tpm2_asym_load() pass the same blob length.
+> - trusted: Avoid 32-bit param_size wraparound in tpm2_asym_rsa_decrypt()
+>   and tpm2_asym_parse_signature().
+> 
+> VERSIONS
+> ========
+> 
+> v5: https://lore.kernel.org/keyrings/20261127055602.2357884-1-jarkko@kernel.org/
+> v4: https://lore.kernel.org/keyrings/20261126205021.2200819-1-jarkko@kernel.org/
+> v3: https://lore.kernel.org/keyrings/20261125180616.1854753-1-jarkko@kernel.org/
+> v2: https://lore.kernel.org/keyrings/20261124194043.1651679-1-jarkko@kernel.org/
+> v1: https://lore.kernel.org/keyrings/20261124120044.1481752-1-jarkko@kernel.org/
+> 
+> Cc: dm-devel@lists.linux.dev
+> Cc: keyrings@vger.kernel.org
+> Cc: linux-crypto@vger.kernel.org
+> Cc: linux-doc@vger.kernel.org
+> Cc: linux-integrity@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-security-module@vger.kernel.org
+> Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
+> Cc: Alasdair Kergon <agk@redhat.com>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Benjamin Marzinski <bmarzins@redhat.com>
+> Cc: David Gstir <david@sigma-star.at>
+> Cc: David Howells <dhowells@redhat.com>
+> Cc: David Laight <david.laight.linux@gmail.com>
+> Cc: "David S. Miller" <davem@davemloft.net>
+> Cc: David Woodhouse <dwmw2@infradead.org>
+> Cc: Eric Biggers <ebiggers@kernel.org>
+> Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> Cc: Ignat Korchagin <ignat@linux.win>
+> Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: James Prestwood <prestwoj@gmail.com>
+> Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Jonathan Corbet <corbet@lwn.net>
+> Cc: Jonathan McDowell <noodles@meta.com>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: Marek Behún <kabel@kernel.org>
+> Cc: Mike Snitzer <snitzer@kernel.org>
+> Cc: Mikulas Patocka <mpatocka@redhat.com>
+> Cc: Mimi Zohar <zohar@linux.ibm.com>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: Peter Huewe <peterhuewe@gmx.de>
+> Cc: Randy Dunlap <rdunlap@infradead.org>
+> Cc: "Serge E. Hallyn" <serge@hallyn.com>
+> Cc: Shuah Khan <skhan@linuxfoundation.org>
+> Cc: Sumit Garg <sumit.garg@kernel.org>
+> 
+> Jarkko Sakkinen (18):
+>   KEYS: trusted: Validate public_len before reading key attributes
+>   KEYS: Factor out KEYCTL_PKEY
+>   tpm2-sessions: Drop TPM2_NAME_SIZE
+>   KEYS: trusted: Open code tpm2_buf_append_auth()
+>   KEYS: trusted: Remove dead branch from tpm2_unseal_cmd
+>   tpm2-sessions: Re-orchestrate tpm2_read_public() use
+>   tpm-buf: Make tpm_buf_read*() fallible
+>   KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+>   lib/asn1_encoder: Add asn1_encode_integer_bytes()
+>   tpm: Export tpm2_create_primary()
+>   tpm: Add persistent hierarchies to tpm2_create_primary()
+>   KEYS: trusted: Extend TPMKey support
+>   KEYS: trusted: Reject zero-length keys in symmetric consumers
+>   KEYS: trusted: Add private backend data to trusted_key_payload
+>   KEYS: trusted: Factor out TPM2 blob loading
+>   KEYS: trusted: Add asymmetric key operations
+>   KEYS: trusted: Add asymmetric key support for TPM2
+>   docs: trusted-encrypted: Document asymmetric trusted keys
+> 
+>  .../security/keys/trusted-encrypted.rst       |   77 +-
+>  crypto/af_alg.c                               |    2 +
+>  crypto/asymmetric_keys/Kconfig                |   11 +
+>  crypto/asymmetric_keys/asymmetric_keys.h      |    2 +
+>  crypto/asymmetric_keys/asymmetric_type.c      |    4 +
+>  drivers/char/tpm/Kconfig                      |    2 +-
+>  drivers/char/tpm/tpm-buf.c                    |   56 +-
+>  drivers/char/tpm/tpm-sysfs.c                  |    2 +-
+>  drivers/char/tpm/tpm2-cmd.c                   |    9 +-
+>  drivers/char/tpm/tpm2-sessions.c              |  523 +++---
+>  drivers/firmware/Kconfig                      |    1 -
+>  drivers/md/dm-crypt.c                         |    2 +-
+>  drivers/platform/cznic/Kconfig                |    3 +-
+>  include/keys/trusted-type.h                   |   67 +-
+>  include/keys/trusted_tpm.h                    |   45 +-
+>  include/linux/asn1_encoder.h                  |    3 +
+>  include/linux/tpm.h                           |   20 +-
+>  include/linux/tpm_buf.h                       |    6 +-
+>  include/linux/tpm_command.h                   |   13 +
+>  lib/asn1_encoder.c                            |   56 +
+>  security/keys/Kconfig                         |    3 +
+>  security/keys/Makefile                        |    2 +-
+>  .../keys/encrypted-keys/masterkey_trusted.c   |    5 +
+>  security/keys/internal.h                      |    2 +-
+>  security/keys/keyctl.c                        |    2 +-
+>  security/keys/trusted-keys/Kconfig            |   15 +
+>  security/keys/trusted-keys/tpm2key.asn1       |   19 +
+>  security/keys/trusted-keys/trusted_core.c     |  141 +-
+>  security/keys/trusted-keys/trusted_tpm1.c     |   24 +
+>  security/keys/trusted-keys/trusted_tpm2.c     | 1467 +++++++++++++++--
+>  30 files changed, 2159 insertions(+), 425 deletions(-)
+> 
+> 
+> base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
+> prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
+> prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
+> prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
+> prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
+> prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
 > --
-> 2.43.0
->
+> 2.47.3
+> 
+> 
+
+Cc: Matthew Garrett <mjg59@srcf.ucam.org>
+
+This has some intersection to lockdown-hibernate mostly doing likely
+useful initial shoehorning in terms of exporting functions and stuff.
+
+Br, Jarkko
