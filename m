@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795918650;
-	b=in8jNOxzXwsF2fSfpiiCoetpw3nB/JYqchCWOTUo4PfJCkhmyuxvB4g9KfGfEmrBs2hK
-	 BGAYYjcWorQPhq6ZrBRWjfQGPl4EY9XUznpTfZBWqk564chJ8zMj7swMT58ZsHy8xAxBs
-	 kwskIYP7XC/WoxxvO5LELQpZv1zCaB5OZ3aUPyh9irWlbVlJ/pbeCaMOqbsD04Pz63m3L
-	 hJPqjS/fTzJA6CMH6zyNhx/AXhBURfUzj9COv3OCR/TFlcW/cNLO7Tu1Aw3KgFK+na+Rh
-	 J2YFMRASP1fxwu1VCeuZGahyRngNW3ROzz8tMqKABZpG0uRAz50TBiN4y8LesbcLFWg==
+	t=1795918675;
+	b=q9j4P3VJJ6r0bRkq098zJE9ZwtSYyeZHncqE8cMHXNa+k5wTnEwInRwHWnyrNArssLvn
+	 Bnf7seX2Mme5YHTWkN98oM4H0sfq1eJknOcLHz54dfLIjZdVVWXxd6WY/mBzxZ73311rf
+	 wYwPBbHp2FYxqksCEx/Ky73UeVIjZjDMsW3aTY0Q/jcUsLbzz8NOXEqEX4FA0w5jFIXky
+	 U3cD1tgBjYlbqA3wyAeUQW8925/iqG2qsVFdjH9kYXfcfEicKSBd6x+tBI5PnxYS2/vmO
+	 Axo5d1o2hxTIid764pXeeph9TWy/zd2GJF77IahXbnIPYkXJJKSx9FfFgOTEzIr/3ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795918650;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795918675;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vb78fIGOsUVANwfuWqe/MJxjL0xrkoFaYMMTYrmpD/M=;
-	b=l/7kkG1NjBqh5fui7GKGnlJFWLU4hj8xUyvQNP6VpF1W1BLko4Q2Tir3i0xAkbGBcFUL
-	 aCeEkJTANNbevFpzZ/M1i4pPI/bTBKSzDJ9rVPOd2XfYgTEPVAY/bbbViijaqG7yKF4vp
-	 EO7HvXYcT5ot5rso5fg4bxSFFThaPqI5wDrkO+gM5OrlzMr2Ub7Q+WlSWXA0IFyvikonj
-	 vUjBAbYW0Ad93jrgc+EtqihSj19ZMcCdnfaGlze7512IBrmIincEVz81caFlGZjjGqKhg
-	 tl581JnWZ4L9/bVT2QNdd/1LmwRIts3laeGzuSuI+z9OpCuIBFoX5IOYpB5xj+R+xVQ==
+	bh=8KXfyfOfrIW3t00o/0YHGqic9xZ1fbfRS0g+gKQlyjc=;
+	b=GOHAWxEAwrS0CyBEIdBuJPCdWdW9lisBTccaYYAhJBSGKcdo/ZRMIuanjIAjjvmgXOEt
+	 5og+nIbsq8+qzGqYlzp0tb0+F9Ed3xPZ1Gwp5F0JPYdh4+5M7vOrXV5E0FgG+oT+ZHr+H
+	 rDx5fnMmhJ0aDqxf8HejeFAsHZFjGBmSvCQvy8+DJiSh4MJ4TEG3tswSVae1kVfpjwoiS
+	 J/WgzJq9jUsqCu6FA9jd1VVgonlmlyzFhJFK8x+aj7S2nwDkQ32vPTBzsSRCtqhO1ZuFE
+	 dl7X7Mggkv84B7AkLz5xIZWq2J63Sm9uq8QLHBamYhY9ALkvw5OR1K7ZlejREO0u/Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qyq3pb4t;
-	arc=none smtp.remote-ip=95.215.58.86
-Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
+	dmarc=none header.from=layalina.io;
+	spf=pass smtp.mailfrom=layalina.io;
+	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lqCuG1oj;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737F5606A324
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737F5606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C29606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C29606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qyq3pb4t
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RDBPuW3F6AMMeAqCBii9pvaWyZqSz9IIrQqguhfkiGc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795918647; v=1; x=1796523447;
- b=qyq3pb4tJS0E3R7vGhs7COldF0n4smbPkOIflVQrV11ciR9BO8oMoKdpYKZ4kZ+ur04iJCV5
- QrCuqlhzPdBYhPAOzChOMmQ6dcOzlfo/AJo5Bavl55rNvcYUnScNcC3WbkD41UZAfiJVFBWeosG
- F5lhdE8314yas1M0SrMUROvU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a90bc613bccfda0b;
-	Sun, 29 Nov 2026 02:17:27 +0000
-X-Mizu-Trace-ID: a90bc613bccfda0b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <82636485-87c2-4753-8060-e8fc01a0a663@linux.dev>
-Date: Sun, 29 Nov 2026 10:17:18 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lqCuG1oj
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso66234235e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:17:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795918673; x=1796523473; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8KXfyfOfrIW3t00o/0YHGqic9xZ1fbfRS0g+gKQlyjc=;
+        b=lqCuG1ojawEWGjgG1BSpV2GSVEs079K2sX3CQedRCs1yY7RhkJERFFht7PSk6pw6Uj
+         hA9eGC+6uh4p/GL+nFyzr2HiHPOA5vBv/zqmAN1gTIURsxE5wszn+pb/pi9hjze4qo5o
+         gCJciK47ULDpHLspsC4l5V6Uq2zgegTgH/vk/JB6JaV3BByNthFFlkk44HHx8xhF9fNp
+         EBDzdyFEkkhcFIEYX+HV9SANiKhnBQoANxcGFlr1bY59VWshYwcJ3zXRIK5AjzOmftFs
+         TR4dvmOuKEZfCcd6j95AQyAtFrpXwDFN/uPgy0ilYbbIzVcPCDxitl26sRfUksRFy1Ud
+         Xw5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795918673; x=1796523473;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8KXfyfOfrIW3t00o/0YHGqic9xZ1fbfRS0g+gKQlyjc=;
+        b=zuBdKkil5S2kAMZkCWMMVpQEEfenqrU/idGyB4btjef2WjkPP76dW+CCM8sAnbcjJ7
+         7tDrQSL7r6C+8xXCQEiUUYPMNORxoaizSqSk2D2mNO1Qi7WE5eGabr9jeHUf+PJ7ZrzY
+         bIgcqPbZP6Jhv2vPFYGYIwywPDZWWeVFlNqeNETy6snBUAssTagN2ZCwYTznYrehfU7O
+         MkRiIEU2pS4xy4SlaLW0FkAwuDpWkg3WL64yMD18OobJuwIWQ7ID1Vg/OArq+giI6KZd
+         sDa5rWSTPRZw21GPlbg4hnDWBOOXG0bsHiWPktAZ0S+O62qhNH7PlXCP3UixoVBEOzGI
+         ndrg==
+X-Forwarded-Encrypted: i=1; AL+hErGqBzU3/F6rbGMEjdeeeJ2qnlhB3HztjAB6syvE+tWPkEFF3KTwr0B6q/nba7dUAk9fQUReQ7EFUzcIo6Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XOmi/M53bkBZSBzb346raJioAlBKSJ8RMSsgZqlaoWfWRlm/H
+	abCU4aNONmRo8cbwpCYXWwqjvjPvh6AisCIcXTbbpMwI3M0Qo6so6gV9XpKpAG20llw=
+X-Gm-Gg: AZFdTZeKX0+K0V1Rx+4VIL9BEJSrjtEEB53qxEPm93rfFCLRg54M0WT/5l/pbpQMefO
+	yPvXvKjw9Nrlh9H7lZrRbGb6H0UsRz4W20R6gOrrjTZWFEJ8fAk6OAo73SYagiOjXw5VKn226A3
+	uyTce01ziIeCcqBDarOXf2rPIBMqqzV06TUJ8mXFdevATsbqiZ8ObwCKiAfZxqUOxbit5nDvZ9G
+	sGr/EjdfBRZaZbMCcpdBjUry11DiUyqAsZTbTRxtVcDZfBFYWIMTSJLidREDGZiJ12RpRAawjpN
+	AmPHV0iKbqoTOUz4bdjqxFZcxaq89GdDyYjJCKRRS21NTLx1pNmK05q+IZVKFFgm0160E3j+GSD
+	JsUhcRWDqSc698slGuyjwgR0A/SxV9f1AU4U4b+unJDM4LDN/C0nFm73dCyvsr6Oo6Tn/lkItWF
+	oWFs04xmjRQXOwTYdVQqhyTa6r6B1pv2nggLEuSiNhbzgX51N7O7lJIF2HQxBosHesc0WzKpK1b
+	90l8ldx1fLvKZzPrDH0CrLJM356DOCDR9cHyTkqfVcgkeNuIM8JKrSASyFqXHgOGNyevpnmn3Y8
+	P0CDUIuq7oPmXyqxNQYLBG2R2CoZirc0mh25i8o8LtSP+lTFe9g4tdqF229dfcqib2jwOew5XCb
+	mEn0J7FYu
+X-Received: by 2002:a05:600c:530f:b0:4bb:68b9:f615 with SMTP id 5b1f17b1804b1-4bb88810b22mr584753115e9.17.1795918672547;
+        Sat, 28 Nov 2026 18:17:52 -0800 (PST)
+Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm750281535e9.9.2026.11.28.18.17.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 18:17:52 -0800 (PST)
+From: Qais Yousef <qyousef@layalina.io>
+To: Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Stultz <jstultz@google.com>,
+	linux-kernel@vger.kernel.org,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Qais Yousef <qyousef@layalina.io>
+Subject: [PATCH v8 0/3] Fix uclamp race against non atomic static key enable
+Date: Sun, 29 Nov 2026 02:17:45 +0000
+Message-ID: <20261129021748.8707-1-qyousef@layalina.io>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,69 +102,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: josef@toxicopanda.com, axboe@kernel.dk, ast@kernel.org,
- cgroups@vger.kernel.org, linux-block@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, andrii@kernel.org,
- eddyz87@gmail.com, daniel@iogearbox.net, linux-kselftest@vger.kernel.org,
- cuitao@kylinos.cn, ameryhung@gmail.com, alexei.starovoitov@gmail.com,
- cui.tao@linux.dev
-Subject: Re: [RFC PATCH v14 0/4] blk-iocost: BPF struct_ops cost model
-To: tj@kernel.org
-References: <20261118131029.797007-1-cui.tao@linux.dev>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <20261118131029.797007-1-cui.tao@linux.dev>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, Tejun,
+Hopefully no more problems to come up this time. Christian, I should
+have addressed the WARN_ON_ONCE() problem too, please help verify it.
+Thanks.
 
-在 2026/11/18 21:10, Tao Cui 写道:
-> This series lets a BPF program take over the cost model of one
-> device. The BPF model provides calc_cost() for charged IOs plus two
-> transfer coefficients for the completion-time sizing, io.cost.model
-> selects between the attached model and the builtin one, and enabling
-> and disabling the controller stays with io.cost.qos.
-> 
-> The builtin model is a linear formula derived from a handful of device
-> parameters, and the right formula is device specific. A BPF model can
-> be adapted to the device and updated without rebuilding the kernel.
-> 
-> The series is based on next-20261117.
-> 
-> Changes since v13:
->  - p1: stop updating attached and attached_link under ioc->lock;
->    rq_qos_mutex already orders all their accessors (review from tj)
->  - p1: name the calc_cost flags enum iocost_calc_flags and rename
->    ioc_model()/model to ioc_bpf_model()/bpf_model so that the
->    builtin model isn't called a NULL model (review from tj)
->  - p1: document why iocost holds its own model reference, the
->    field locking and the merge flag semantics, and reword the
->    commit message to describe guarantees instead of code paths
->    (review from tj)
->  - p1: clear the autop stepping timestamps when a BPF model is
->    attached; without this, the timestamps from before the attach
->    survive until a model=linear switchback and can trigger an
->    immediate profile step on that stale pre-attach evidence
->    (report from sashiko)
->  - p1: align the BPF pricing scope with the builtin model:
->    dataless bios with no flush state and ops other than reads,
->    writes and zone appends cost nothing, completion-time sizing
->    prices reads, writes and zone appends, and a dead owning map no
->    longer reports -EBUSY (report from sashiko)
->  - p3: probe the iocost_ioc_tick tracepoint, unwind the private
->    mount namespace on setup failure, report fopen errors faithfully
->    and fix an inverted posix_memalign() assertion that made the
->    streams test skip its whole IO block (report from sashiko)
->  - p2/p4: document the iocost_ioc_tick fields in the trace header
->    and extend the io.cost.model docs with the dev supply and the
->    -ENODEV attach conditions (report from sashiko)
+I re-introduced the Fixes tag, but not sure we want to go LTS still.
+Whole series must be picked up then.
 
-Just a gentle ping on the v14 series below.
+Changes since v7:
+	- Reorder the series so the fair bandwidth control fix is before
+	  the static key fix.
+	- Address Sashiko's comments about potentially missing cpufreq
+	  updates and not handling delayed tasks properly.
+	- Handle Christian's point about the WARN_ON_ONCE() if
+	  uclamp_update_active() is called when a sleeping task has
+	  imbalanced .active set due to static key race condition.
+	- Re-introduced the Fixes tag.
 
-v14 addressed the comments from your v13 review. Since then, the only additional feedback has been a couple of selftest robustness fixes. The only change to p2 after your v13 ACK was an additional function comment, which I'll drop in the next version.
+Changes since v6:
+	- Use uclamp_rq_set() in init_uclamp_rq() to preserve
+	  WRITE_ONCE() annotation
 
-Do you think the next version is ready to be posted as a regular patch series instead of RFC, or would you prefer keeping it as RFC for another round?
+Changes since v5:
+	- Drop patch 3 to partial revert subtracting rq->nr_running for
+	  RT throttling.
+	- Drop fixes tag from patch 1 as the series now is partially
+	  fixed and not suitable for LTS.
 
-Thanks,
-Tao
+Changes since v4:
+	- Fix problems in fair/RT throttling logic that were exposed by
+	  the original fix.
+
+Changes since v3:
+	- Fix Sashiko report about force_idle paths where
+	  rq->nr_running is not 0 highlighted by Christian
+	- Update patch 1 commit message to reflect jump_label call
+	  sites on the same CPU might not be updated atomically too
+
+Changes since v2:
+	- Use uclamp_rq_is_idle() instead of scanning buckets to detect
+	  imbalance
+	- Do some cleanup on accessing the flag as an additional patch
+
+Changes since v1:
+	- Fix kernel test robot report due to missing static inline in dummy
+	  definition of init_uclamp_rq()
+
+Tested with the patch below to force imbalance via sched_feat. I could see the
+warning appearing and frequencies spiking during imbalance. Correct behavior is
+restored when sched_feat is disabled where the idle entry reset fixes things
+up.
+
+I had a mix of uclamp_max mainly used in the system via schedqosd.
+
+	diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+	index a2035d66270b9..14f9f1e419e02 100644
+	--- a/kernel/sched/core.c
+	+++ b/kernel/sched/core.c
+	@@ -1889,6 +1889,11 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
+		for_each_clamp_id(clamp_id)
+			uclamp_rq_inc_id(rq, p, clamp_id);
+
+	+       if (sched_feat(UCLAMP_IMBALANCED)) {
+	+               for_each_clamp_id(clamp_id)
+	+                       uclamp_rq_inc_id(rq, p, clamp_id);
+	+       }
+	+
+		/* Reset clamp idle holding when there is one RUNNABLE task */
+		if (uclamp_rq_is_idle(rq))
+			uclamp_rq_clear_idle(rq);
+	diff --git a/kernel/sched/features.h b/kernel/sched/features.h
+	index 8f0dee8fc4755..b59e532500fd9 100644
+	--- a/kernel/sched/features.h
+	+++ b/kernel/sched/features.h
+	@@ -142,3 +142,5 @@ SCHED_FEAT(LATENCY_WARN, false)
+	  */
+	 SCHED_FEAT(NI_RANDOM, true)
+	 SCHED_FEAT(NI_RATE, true)
+	+
+	+SCHED_FEAT(UCLAMP_IMBALANCED, false)
+	diff --git a/kernel/sched/idle.c b/kernel/sched/idle.c
+	index 84301fc49e699..dbc3f5e1a7e01 100644
+	--- a/kernel/sched/idle.c
+	+++ b/kernel/sched/idle.c
+	@@ -519,7 +519,7 @@ static void set_next_task_idle(struct rq *rq, struct task_struct *next, enum snt
+		 * are still queued.
+		 */
+		if (uclamp_is_used() &&
+	-           !rq->nr_running && unlikely(!uclamp_rq_is_idle(rq)))
+	+           !rq->nr_running && unlikely(WARN_ON(!uclamp_rq_is_idle(rq))))
+			init_uclamp_rq(rq);
+	 }
+
+Qais Yousef (3):
+  sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
+  sched/uclamp: Move uclamp_rq_{inc, dec}() from core.c
+  sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+
+ kernel/sched/core.c    | 65 +++++++++++++++++++-----------------------
+ kernel/sched/ext/ext.c |  6 ++--
+ kernel/sched/fair.c    | 12 ++++----
+ kernel/sched/idle.c    | 19 ++++++++++++
+ kernel/sched/rt.c      | 10 ++++---
+ kernel/sched/sched.h   | 21 +++++++++++---
+ 6 files changed, 80 insertions(+), 53 deletions(-)
+
+-- 
+2.53.0
+
