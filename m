@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991506;
-	b=am403FuXE7ZH79np+1hhcTPgqENGWkOho8ugHbx68Gdx5AMcLFFCOqXgzOU20zGlMiBa
-	 cFakM7Sj75XJQKrZw/2HA5aNyTmZstkBIIwBocbY4Bj32OcX/GGNwe1LcwkUVGoZHwmI7
-	 y/5pl+R0ok4sx22SpqG0zijtJvpFxJPwUTEMw3Jhj34TICXeKXJdJe98DOwLdgfQi7ugX
-	 a2Sni6LMAUGLVvbHJAE8wjZ20ggHS57rY3AIbSGpdVnxmGMf0tDjsYk5m1hyh1RDGXJkB
-	 oDpdy4Itmwp0uaEa2Uf2ed8Ddj4poYhBWKcdzUrMx7LgoWft8rKFvQmStVvtR8Vr+iA==
+	t=1795991527;
+	b=aTNpiGr1XNNlHRvkMtzePC9o1qZby2Fitds8GBRJvY4ENberD70TwIlGpwFo3Fl5qBic
+	 DCCGZLJe0Ke8zMV/fDOL5OpOgJgKKpyCeRMfiZV4VugM3AbXCVSmP5PugxifzBfixfddf
+	 ghZE7vNaKQDFtn4CFeAPtVTSTBMbNcNuvNnrN4zqO0yTmEcZk14S+ph0t96eyn5R1GXQN
+	 cTFGZ4PF1l64JuOk0ZRtSII+jOVozHvuSOmVszHlanaFWwhLQvNrf7X7Uk4OWQb2X439p
+	 nyNnbdMpWGcHr8ZeUbmMREwrnQlMVhbQ4CqMtH2Qxfjzz/B2z6o7xqXaufG2ncXZvdQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991527;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,52 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1meOhLk7NEk5kZJ6LUcCO0MCSh1pwLP29odPV1/VTdE=;
-	b=nhZuR7DUkHhXV/S+ZRotrK8CaKeY23GNTwTR7/puxMIEQu5OvvHIz2B09IwiVgAKh1hd
-	 XxXLkNYHxSK7gn6XsAAvzbaO3KSmLITg4UUL3ufBzvRRp2rGVcmB8hmyfZNVqoy4KW5F4
-	 U7/GatwqkCSaWq3j4xlO0VkCmNCVY6s2nbkFGWkYffmjcqR8FW73cDk6QVatUZZx0hJtn
-	 gpDOEhjeHqowsfoEFA5KqQ6JitMf9xvbU41Vtv6BJZpCypp3zgpEjs22cl8KGuvHj3xyN
-	 4XNh4IzRzH3lC29tJqLrodHC9ePxSThBI6aDYtE7WvZtEzQSVaqVjjFrfqGFCn9KGoA==
+	bh=v021QjE9nkMiGe/wC7norNrYg4i+MGu2FfpwFJ8aZJk=;
+	b=ApkBQr4ZEZ1jPOsCS8+B3fe71d35ck5PERDwLO1tDqKp5KaqB+g8Qiyt68aZif0OuidU
+	 1hJZ6AhOJPwXBE9Ww5ibc0Pdxw/7TwNLxR8H7v7KF8cHZMeZ30xivuLHZstJxDnEkRMZo
+	 TX0yTCM+tKUns5mzpIc2pckqG2wqek27rtNBZRCDwt8o0b6PE/gPwISf8feGVMYSEbzic
+	 0nJv061FOSSWE8f8mf/KWPqWY2FUiFDxSPxgnSXTbA0llTGohA+7J8xnp7vFIlwybvbLe
+	 fG3OZXsGLms9gPWr3zvvfAyKaGDQ6YRQAsgiubj6oVrU25woEcVxybAUMsGRrVfaxag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lAAx5tem;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.11
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013011.outbound.protection.outlook.com [40.107.201.11])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OdpR4m5H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.25
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012025.outbound.protection.outlook.com [52.101.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466C5606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:31:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 466C5606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24806606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24806606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lAAx5tem
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OdpR4m5H
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CBKU9/JsqVoqITjOkcVc8JMHXr1fRqJDJlJhgoLpdzwk5Op12l11998bRkXn8Pp/gJkwX5LxX4Jbp/x4bDxVXVTerRD6migTS+OAOEw1r91GaTuqK1v53KPUUFRQ0d0kadkZ0RtpFuk1ik0XR3XzbIyz3SYkTe+RZfYwIxCvU7OFAOVmMolpbdc3ZpzWpOh/k8iNtGmIamOaLszH6bFN2SouUPdyzyYEu/MlF9b03BGUoWc1Ve4DRUiX9YsF+IJfGDL+zOuWj4zeg09l96ptIoBR9M6fhsBYZEJ9jyfD3NBanqqFb5z+XeVgzsNRDyva7N735E7IGf5w2zzjB7fFhw==
+ b=TN/AVZRVT/9TccoMIUlXtkiu0Z0d9ojnyP6/Gk54VLRREjlfg5jmpDepPVhE4rmjozf1wfnutLddp0B86VeOKxirD5pbRwqGKPc/WbRlua6meNJccEQGDLg38Yfda1nhM74LLJbqG3nAdDesO0RVQBw9lwZnGjHn2M7cPo/u2behQZYSncKPrm2hGFY+ScDgb6P/xww5lQ3xE+oQOydQnqV9RfCCWOBc9EDewhLNcg7EHPfiX0vJoLF2JBWEBYJM+FZRb+UHiWLMelu4FPa+5+GOhAKg3X58uoPgG3aMG62oVoLzL7Bafx5EvgrtZFsLxc3q5Zoa3RYK0ySHiNMtlg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1meOhLk7NEk5kZJ6LUcCO0MCSh1pwLP29odPV1/VTdE=;
- b=ypmXv//bCCAF6tXILiJkYBIWotzVQI1gMaymYDBXOeddPcEz4ZZKXmMGisPQgWnkb0sYF/aWZ4uyfgjrXJeHVz2huLwYLo+kfj6QOyA3ankGekXSORL0SN8TCVg+QgoRgG3G54WHZwz2JcufRr9PjGIC6fzNt5u28K4bCkj2CL36vpA5ClDkxoRP70kSnsRlcFsXjUa7Yb8wrJJJyVl47yA6YOq3B2TPvdC79YDtrBExxnKhzzKwZgQjda1dRKQxkhtKSMPcYeMB+uKqjGui7SE6Iry3Bwph5/is7veRSRL4q60wx7943evHKE+tIL5ImIimamV+awhDYa9AbMOWiw==
+ bh=v021QjE9nkMiGe/wC7norNrYg4i+MGu2FfpwFJ8aZJk=;
+ b=Nx+bU6+pgiaAkwyOitUslzDlHnVqGHvVvNEb53tvxc7EYp8bkVLS1tbpWeGNbGcO3HGGcBxrrz00yJHCMHiRssglvGJycYYvNg6bAGkqUrYI/QmpxNEdjz/sLVSWibKPyNImpZjcYOdkvm26mkHE5DiHTc6DZQMnJHAdRKLhBMcWYYdKdSugnI8xni8EXdHwq0S52w/cxvyrJK30wqz6f/iUPGLO/CYE8qyFej+h0a6C0v8qmYeRv/8gKE/FY3anxcY1pbhwxHagcudiBIxY0UAqih+ZUMrnBjZc9b4t4NXaWxsCs5qL2MCSy8cis1wrwzE0xiD1ARcSmmCC8rmXuA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1meOhLk7NEk5kZJ6LUcCO0MCSh1pwLP29odPV1/VTdE=;
- b=lAAx5temvWB2C37DNW17xCq7V/Y419Jht0UNoIhHGM9HOLCd+SxNQn0Jib/MrxVR4fF3WjEN4FagsSRgO29lJeQ0OYLk0Ho/pPZfN7J+Wb38kIqco20v0GBKeRt29TtOjLg1B3coSRAeecXeaIADI7TS7+eYhchsHdnOIFKz6wI=
-Received: from DS1P221CA0019.NAMP221.PROD.OUTLOOK.COM (2603:10b6:8:242::18) by
- SJ0PR12MB7007.namprd12.prod.outlook.com (2603:10b6:a03:486::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Sun, 29 Nov 2026 22:31:41 +0000
-Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
- (2603:10b6:8:242:cafe::ae) by DS1P221CA0019.outlook.office365.com
- (2603:10b6:8:242::18) with Microsoft SMTP Server (version=TLS1_3,
+ bh=v021QjE9nkMiGe/wC7norNrYg4i+MGu2FfpwFJ8aZJk=;
+ b=OdpR4m5HwOMN83agAT8khkPoVk6t/YkyMqoS6SugZyh2LcHSHwFf5+ITTH016G+CNe7ALSO4G01yYS7q6KVz/oiVl1SVH2qxfdlh0vjL1FZ3HcJCQ1lGUEBrs1NeRjGRSpFjs7H7n/whIkx+5OgwVBWN9LYf+cFbzH11HKnLl8c=
+Received: from CH2PR11CA0008.namprd11.prod.outlook.com (2603:10b6:610:54::18)
+ by CY8PR12MB7123.namprd12.prod.outlook.com (2603:10b6:930:60::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
+ 2026 22:31:59 +0000
+Received: from CH7PEPF0000001B.namprd21.prod.outlook.com
+ (2603:10b6:610:54:cafe::64) by CH2PR11CA0008.outlook.office365.com
+ (2603:10b6:610:54::18) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:31:41 +0000
+ 29 Nov 2026 22:31:59 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -79,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ CH7PEPF0000001B.mail.protection.outlook.com (10.167.244.170) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Sun, 29 Nov 2026 22:31:41 +0000
+ 15.21.639.0 via Frontend Transport; Sun, 29 Nov 2026 22:31:58 +0000
 Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:31:36 -0600
+ 2026 16:31:54 -0600
 From: K Prateek Nayak <kprateek.nayak@amd.com>
 To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
 	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
@@ -95,9 +96,9 @@ CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
 	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
 	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 05/27] x86/sync_core: Don't use IRET-to-self with kernel shadow stacks
-Date: Sun, 29 Nov 2026 22:29:30 +0000
-Message-ID: <20261129222953.9124-6-kprateek.nayak@amd.com>
+Subject: [RFC PATCH 06/27] x86/process: Initialize and enable kernel shadow stack at boot
+Date: Sun, 29 Nov 2026 22:29:31 +0000
+Message-ID: <20261129222953.9124-7-kprateek.nayak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
 References: <20261129222953.9124-1-kprateek.nayak@amd.com>
@@ -116,81 +117,440 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|SJ0PR12MB7007:EE_
-X-MS-Office365-Filtering-Correlation-Id: e0e533a9-f45a-4f6c-1c55-08df4e688a30
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001B:EE_|CY8PR12MB7123:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5dd1e203-e25e-4740-545a-08df4e6894ab
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|7416014|376014|23010399003|82310400026|10067099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021135927099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
+	BCL:0;ARA:13230040|376014|82310400026|7416014|36860700016|23010399003|1800799024|11063799006|5023799004|6133799003|261009223027099003|18092099006|18002099003|22082099003|3023799007|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261021123027099003|261022105027099003|261022113327099003|261021121427099003|261102123227099003|261022115727099003|261022075727099003;
 X-Microsoft-Antispam-Message-Info:
-	IB0DkfXvllZKK11wtReB0h2jWtk/jPQCSpnkbjErGd5wIeQoGyTOB5dqVKUiOdIoRFXP4p+Nfne9gq0WUx1RZAJRxQ3CAkcqWtVSn4fBuCVpIqb1M7Av5T7Cp9Ly4sG7RAY1Pf38Iv8lQ2eDzFAoB9lF9ZjYOV9R/uE/mamEpHK9b5XmdGiuy5YsFW7xX5itbyxyGU3BQnW1B89n5LYLDuPaifaKewBUHddBjoiBQjQekWHL0UhycO+qN1zAs0Up5XOvh+YtbdbZk78EJOxU2KVWWpC5SWV0UlDLnX5Y3PgQa2E3ruRx2Vo9grCziU+3cO5umlG6z7BfvOcjzTRliwbw8HpTz3QrV7EwKMBd3fWipgDf4gXRT/pj0WfxTwmZFuUKAvP4CTgbgjVnS5crHBUe/Ix65fZsTou2E3rNZBdOkgAqcSbKmJZ9xM5EIEmPz9EbNKgEhDQwl802pq9UuZTTZ5EIHqrcDXoGdBi1DGrHJRzYUFsahY16CahItdX7AV23GOxjz20U5jEuedzKgqJg7wWGgue6GHULOH6gbvMpr0x+41hjMX5u8SONwlMQzqvZohuEJ0Hq42OPfXAdUSR5yCg8x+EgzCXWr5oPP0kkts/HhOnfFnfEc5TEFuv7wTlfagcE3J9GqI9s0yzw+d+vVsdULMd4K/a3Ph+PcIvt3y2F5AdbVeim1E7Cl/Fsc8M0ms4rWOBKCnUCG9wjCg==
+	HaWzHSl1GMwl3lRzCNXJIzBI1jsFgCJEoC4xLaVtuhu3Aegmtx8yIK1LDUlOBcXh2jq9OngTRboFVEfpzYtdE5xoho2LvudXNGB5lZ3AhkwR3mXo5esa30CTHMLHpCH4TgbjG+msj7MWz5Aylm863tK4Y0YWPJWxziqCLHES9BRG50DsY+xByhUtJoXWC9dDKVuETgt33wPBdwZmo/06AF8+1EG1zIvbHMx9RRUqVLl2LIFCnBDxCBOqkyHr1QGdJ58BzS/8Eeh0RLnmotUVEjchQRt8ySicya8/XVH9DfyQ+VM3MjjBwCfwsjKMPnApg4Exrn3IWDd+/xwIRBmEkyfsUhZVSZSdVliuKq5yFfbXFt2BY1kcBdoeQ0JZtTSsbhgCTYyuJeyPTD8Q/RIqjv9knUSzNIvqKY1NQs0bg8TiQGxvvia2F+n3bivcSISCFZkfyrQhGQe2RGcIu00DmEZLIaHKrhKC6+eJZ8AeoKtilkA1SShvcopnn0qTyBz/EEntApF6eWdCTlBk4/qP/s5hhHoCIn2Rg8s60wbnF80uv54Q/s2l7NomTZ2hOTeHv+wH6zJz91tcaiTugnCKZ6jBaJdXuwSy9Z1kLtkfOZ8avUMmHLPjAUwNBCqxjXnu7nkvtS8JLmhx84UWvXUp2korHpNkNtS00DIfqo8adKaQi6vRSXTwfMS5P6kWTNR2qnGO1nnFlLwzK5JmBBj6rA==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(7416014)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021135927099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(18092099006)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261021123027099003)(261022105027099003)(261022113327099003)(261021121427099003)(261102123227099003)(261022115727099003)(261022075727099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	GhaKY7EiSi1KXM9Y3X5aRhXIuPlDk4t8onBJqaNavtNTN5ZBCXsmx1NKGuqTqMPhsn18+GsIEC9FA+VA9GgVC75jllF5IbUbKeWkH5mPW3pTo7ncV2O/g7xqKCBJAc1mfVFtO2ySUiwdnHkd09VRk75eRvyesBMQbYFemr55pdGzmlZXiIaZeUH0SUyf5YVrysQVDhW24Sqdf1AipCLpSbafLKJMuJcVyAWBDYNx0hzqKyJSgopVryiYHAA6VL0CUL+DFZr1TffRkldCfec2/kW5TwDVA42Qa/S6hu648bFCI25NOtjVqdM3Wiu/Xf0oYDuHyWuPFpfqKCnJSAz3KqhREvw+Et8RcuEuJmwHpiqoIgvLeWcM1JoqKYFtjD6/aJSdQMAA5ZU5Vu0JexxAQskV5r6HL3Q+Kc23dDB9Ynz9l2H+1My8zh9y239NimlP
+	IF4WpBR0UKdO1E4KMyPAeI+7rdlkKPwDRHhxBkmaiRvc15vNCLt99Gwo8yBJ3eCbxxmsGR/xTJtzh2SgYRtVmV+d7EEF1beN1e00d08XXrslm6ZcJjnpO25pNDwNIM3OiqMkBc67jFqdJHkDRtLAF+SX+OYgVWh8KwvmpmXWxAfxntLHTOeHHWEFSRqaEQttk+f80D6+04cTfwvSqyHhd05CNPAkRePva89zISY6lFrXOVVLWUcgugeIT4bvnAk/O8VQhnqYfGa5fY9iiMHJbi+j2JuqlucfQ6r1NxGULZrpaHykDrSnm6Amm5Wiq7QeIG0IIuN7W+igaQdm7yCN/e0DXEgZMPh7CG1cv5ukp7+LxquOQNohLPn8JjpjiB28mCgRZYUhH+g/jk8mIq4Ft0GHWXfp/j7AqN+WcC56FZS6gdFLKGNcs1jYsbXrQrN/
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:31:41.1561
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:31:58.7399
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e0e533a9-f45a-4f6c-1c55-08df4e688a30
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5dd1e203-e25e-4740-545a-08df4e6894ab
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH7PEPF0000001C.namprd21.prod.outlook.com
+	CH7PEPF0000001B.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7007
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7123
 
-On CPUs without SERIALIZE (Zen6), sync_core() serializes with
-IRET-to-self. With kernel shadow stacks enabled, IRET at CPL0 also pops
-a {SSP, LIP, CS} frame from the shadow stack and checks it against the
-RIP and CS it returns to.
+Current scheme of dynamically toggling shadow stacks at context-switch
+is heavy handed and unnecessary if all tasks start off with kernel
+shadow stack initialized before the CPU can context-switch.
 
-IRET-to-self only builds the frame on the regular stack, so the IRET
-raises:
+Initialize forked task with a restore token and enable shadow stacks
+early into the boot after the CPU has been identified and feature flags
+are patched.
 
-  Unexpected kernel mode #CP, error_code: far/iret
-  WARNING: arch/x86/kernel/cet.c:42 at exc_control_protection+0xe2/0x3b0
-  RIP: 0010:do_sync_core+0x24/0x30
-   smp_call_function_many_cond+0x3e7/0x5f0
-   smp_text_poke_batch_finish+0x12f/0x590
-   arch_jump_label_transform_apply+0x1a/0x30
-   static_key_disable_cpuslocked+0x90/0xa0
+This gets us the simple pattern for SSP handling at context-switch of:
 
-LFENCE is not enough for cross-modifying code and making IRET-to-self
-shadow stack compatible would need three CALLs plus three WRSSs to fake
-the frame.
+  rstorssp -8(%rax)
+  saveprevssp
 
-Use write-to-cr2 as the serializing operation for systems that have
-X86_FEATURE_KERN_SHSTK but don't support SERIALIZE instruction.
+The init_task has its shadow stack data mapped into the kernel image
+and needs the CPA helper to change it to RO mapping unlike AP which goes
+via copy_process() and has its shadow stack area vmalloced.
+
+The first context switch is only possible after BSP has patched
+alternatives and it is safe to patch out the shadow stack handling in
+the switch path.
 
 Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
 ---
- arch/x86/include/asm/sync_core.h | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/x86/entry/entry_64.S     | 88 ++++-------------------------------
+ arch/x86/include/asm/cpu.h    | 62 ++++++++++++++++++++++++
+ arch/x86/kernel/cpu/common.c  |  2 +
+ arch/x86/kernel/process.c     | 54 ++++++++++++++++-----
+ arch/x86/kernel/smpboot.c     |  2 +
+ arch/x86/kernel/vmlinux.lds.S |  8 ++++
+ arch/x86/mm/pat/set_memory.c  | 17 +++++++
+ 7 files changed, 141 insertions(+), 92 deletions(-)
 
-diff --git a/arch/x86/include/asm/sync_core.h b/arch/x86/include/asm/sync_core.h
-index df22113db9cd..b056444407b5 100644
---- a/arch/x86/include/asm/sync_core.h
-+++ b/arch/x86/include/asm/sync_core.h
-@@ -66,6 +66,17 @@ static __always_inline void sync_core(void)
- 		return;
- 	}
+diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
+index 6d5c09cb9680..c255722cd66d 100644
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -170,83 +170,14 @@ SYM_INNER_LABEL(entry_SYSRETQ_end, SYM_L_GLOBAL)
+ 	int3
+ SYM_CODE_END(entry_SYSCALL_64)
  
-+	/*
-+	 * IRET-to-self fabricates a frame on the regular stack only. With
-+	 * supervisor shadow stacks enabled, IRET (and ERETS) also pop and
-+	 * verify a {SSP, LIP, CS} frame from the shadow stack, which isn't
-+	 * there -> #CP(FAR-RET/IRET). Use MOV-to-CR2 to serialize.
-+	 */
-+	if (cpu_feature_enabled(X86_FEATURE_KERN_SHSTK)) {
-+		native_write_cr2(native_read_cr2());
+-.macro SAVE_KERNEL_SHADOW_STACK
++.macro SWITCH_KERNEL_SHADOW_STACK
+ #ifdef CONFIG_X86_KERN_SHADOW_STACK
+-	/* kshstk_ssp==0 means no kernel shadow stack, skip handling */
+-	cmpq	$0, TASK_thread_kshstk_ssp(%rdi)
+-	je	.Lprev_no_shstk\@
+-	rdsspq	%rax
+-	movq	%rax, TASK_thread_kshstk_ssp(%rdi)
+-.Lprev_no_shstk\@:
+-#endif
+-.endm
+-
+-.macro ENABLE_KERNEL_SHADOW_STACK
+-	movl	$MSR_IA32_S_CET, %ecx
+-	rdmsr
+-	orl	$(CET_SHSTK_EN | CET_WRSS_EN), %eax
+-	wrmsr
+-.endm
+-
+-.macro DISABLE_KERNEL_SHADOW_STACK
+-	movl	$MSR_IA32_S_CET, %ecx
+-	rdmsr
+-	andl	$~(CET_SHSTK_EN | CET_WRSS_EN), %eax
+-	wrmsr
+-.endm
+-
+-/*
+- * Clobbers rax, rcx, rdx, r8, r9. rdi/rsi must survive for the rest
+- * of __switch_to_asm.
+- *
+- * Dumb and slow. Always does WRMSR, regardless of if changes need to
+- * be made.
+- */
+-.macro LOAD_KERNEL_SHADOW_STACK
+-#ifdef CONFIG_X86_KERN_SHADOW_STACK
+-	movq	TASK_thread_kshstk_ssp(%rsi), %r8
+-	testq	%r8, %r8
+-	jz	.Lnext_no_shstk\@
+-
+-	ENABLE_KERNEL_SHADOW_STACK
+-
+-	/*
+-	 * This should be just a:
+-	 *
+-	 * 	rstorssp
+-	 * 	saveprevssp
+-	 *
+-	 * sequence. But, currently, the previous task might not
+-	 * have a valid SSP, like the init_task. This needs fixing.
+-	 * But, for now, just hack a Prev-SSP token in.
+-	 *
+-	 * The right fix is to give all tasks a valid SSP universally
+-	 * and then initialize the token once at task creation time,
+-	 * probably near the spot that ret_from_fork_asm is also
+-	 * written to the shadow stack.
+-	 */
+-	leaq	-8(%r8), %r9
+-	movq	%r8, %rax
+-	/*
+-	 * Set type=0. Indicates a "Restore token" to satisfy RSTORSSP:
+-	 * Set mode=1. Indicates 64-bit mode.
+-	 * */
+-	orq	$SHSTK_TOKEN_MODE64, %rax
+-	wrssq	%rax, (%r9)
+-
+-	rstorssp (%r9)
+-
+-	/*
+-	 * Discard the Previous-SSP token left by RSTORSSP.
+-	 *
+-	 * This will go away once SAVEPREVSSP is being used properly.
+-	 */
+-	movl	$1, %eax
+-	incsspq	%rax
+-	jmp	.Lshstk_done\@
+-
+-.Lnext_no_shstk\@:
+-	DISABLE_KERNEL_SHADOW_STACK
++	ALTERNATIVE "jmp .Lshstk_done\@", "", X86_FEATURE_KERN_SHSTK
++	rdsspq	%rbx
++	movq	%rbx, TASK_thread_kshstk_ssp(%rdi)
++	movq	TASK_thread_kshstk_ssp(%rsi), %rbx
++	rstorssp -8(%rbx)
++	saveprevssp
+ .Lshstk_done\@:
+ #endif
+ .endm
+@@ -273,7 +204,7 @@ SYM_FUNC_START(__switch_to_asm)
+ 	movq	%rsp, TASK_threadsp(%rdi)
+ 	movq	TASK_threadsp(%rsi), %rsp
+ 
+-	SAVE_KERNEL_SHADOW_STACK
++	SWITCH_KERNEL_SHADOW_STACK
+ 
+ #ifdef CONFIG_STACKPROTECTOR
+ 	movq	TASK_stack_canary(%rsi), %rbx
+@@ -289,9 +220,6 @@ SYM_FUNC_START(__switch_to_asm)
+ 	 */
+ 	FILL_RETURN_BUFFER %r12, RSB_CLEAR_LOOPS, X86_FEATURE_RSB_CTXSW
+ 
+-	/* Note that this clobbers tons of stuff: */
+-	LOAD_KERNEL_SHADOW_STACK
+-
+ 	/* restore callee-saved registers */
+ 	popq	%r15
+ 	popq	%r14
+diff --git a/arch/x86/include/asm/cpu.h b/arch/x86/include/asm/cpu.h
+index 01313070b2da..5f2e5b150b61 100644
+--- a/arch/x86/include/asm/cpu.h
++++ b/arch/x86/include/asm/cpu.h
+@@ -9,6 +9,9 @@
+ #include <linux/percpu.h>
+ 
+ #include <asm/ibt.h>
++#include <asm/msr-index.h>
++#include <asm/thread_info.h>
++#include <asm/special_insns.h>
+ #include <asm/cpuid/leaf_types.h>
+ 
+ #ifndef CONFIG_SMP
+@@ -62,6 +65,65 @@ static inline void init_ia32_feat_ctl(struct cpuinfo_x86 *c) {}
+ 
+ extern __noendbr void cet_disable(void);
+ 
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++
++extern int set_init_task_shstk_attr(struct task_struct *tsk);
++extern void prep_kernel_shadow_stack(struct task_struct *tsk,
++				     unsigned long ret_addr,
++				     bool base_configured);
++
++/*
++ * This function should always be inlined. cpu_setup_kernel_shstk()
++ * soes not unwind the full stack and the shadow stack is only capable
++ * of handling a single unbalanced ret to _RET_IP_ of setup.
++ */
++static __always_inline void enable_kernel_shstk(unsigned long shstk_top)
++{
++	asm volatile ("rdmsr\n"
++		      "orl %1, %%eax\n"
++		      "wrmsr\n"
++		      "rstorssp	-8(%2)\n"
++		      "incsspq %3\n"
++		      :
++		      : "c" (MSR_IA32_S_CET),
++			"i" ((u32)(CET_SHSTK_EN | CET_WRSS_EN)),
++			"r" (shstk_top),
++			"r" (1ULL)
++		      : "eax", "edx", "cc", "memory");
++}
++
++/*
++ * Setup the shadow stack for this CPU.
++ *
++ * Note: The shadow stack is setup in a way that it can handle at
++ * most one retun to _RET_IP_. The expectations is that the caller
++ * returns to an noreturn function that sets up the idle task.
++ */
++static __always_inline void cpu_setup_kernel_shstk(bool boot_cpu)
++{
++	struct task_struct *tsk = current;
++	unsigned long shstk_top;
++
++	if (!cpu_feature_enabled(X86_FEATURE_KERN_SHSTK))
 +		return;
-+	}
++
++	prep_kernel_shadow_stack(tsk, _RET_IP_, !boot_cpu);
++	if (boot_cpu)
++		BUG_ON(set_init_task_shstk_attr(tsk));
++
++	/* All taks must have a valid shadow stack. */
++	BUG_ON(!tsk->thread.kshstk_ssp);
++	shstk_top = (unsigned long)tsk->thread.kshstk_ssp;
++
++	wrmsrq(MSR_IA32_FRED_SSP0, shstk_top);
++	enable_kernel_shstk(shstk_top);
++}
++
++#else /* !CONFIG_X86_KERN_SHADOW_STACK */
++
++static inline void cpu_setup_kernel_shstk(bool boot_cpu) { }
++
++#endif /* CONFIG_X86_KERN_SHADOW_STACK */
+ struct cpu_signature;
+ 
+ void intel_collect_cpu_info(struct cpu_signature *sig);
+diff --git a/arch/x86/kernel/cpu/common.c b/arch/x86/kernel/cpu/common.c
+index b8b9364754e7..370a4301c55d 100644
+--- a/arch/x86/kernel/cpu/common.c
++++ b/arch/x86/kernel/cpu/common.c
+@@ -2648,6 +2648,8 @@ void __init arch_cpu_finalize_init(void)
+ 
+ 	alternative_instructions();
+ 
++	cpu_setup_kernel_shstk(true);
++
+ 	if (IS_ENABLED(CONFIG_X86_64)) {
+ 		USER_PTR_MAX = TASK_SIZE_MAX;
+ 
+diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
+index b5dd664c78c9..7b3a9f112451 100644
+--- a/arch/x86/kernel/process.c
++++ b/arch/x86/kernel/process.c
+@@ -167,13 +167,16 @@ __visible void ret_from_fork(struct task_struct *prev, struct pt_regs *regs,
+ 	syscall_exit_to_user_mode(regs);
+ }
+ 
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++
+ /*
+  * The goal here is to build a shadow stack for the new thread. It
+  * just needs to survive the first RET from ret_from_fork_asm().
+  */
+-static void prep_kernel_shadow_stack(struct task_struct *tsk)
++void prep_kernel_shadow_stack(struct task_struct *tsk,
++			      unsigned long ret_addr,
++			      bool base_configured)
+ {
+-#ifdef CONFIG_X86_KERN_SHADOW_STACK
+ 	unsigned long *ss_top_slot;
+ 	u8 *shstk_base_writable;
+ 	u8 *shstk_base_vmap;
+@@ -183,24 +186,49 @@ static void prep_kernel_shadow_stack(struct task_struct *tsk)
+ 		return;
+ 
+ 	/* Start with the shadow stack permission mapping: */
+-	shstk_base_vmap = &task_thread_union(tsk)->stacks.shadow_stack[0];
++	shstk_base_vmap = task_thread_union(tsk)->stacks.shadow_stack;
+ 
+-	/* Walk the page tables and find the direct map alias of the sshstk */
+-	shstk_base_writable = page_address(vmalloc_to_page(shstk_base_vmap));
++	/*
++	 * Walk the page tables and find the direct map alias of the sshstk
++	 * if permissions are already configured. Otherwise, use the
++	 * base vmap as is since it is writable as is the case of init_task.
++	 */
++	shstk_base_writable = (base_configured) ?
++			      page_address(vmalloc_to_page(shstk_base_vmap)) :
++			      shstk_base_vmap;
+ 
+ 	/* Point at the end of the shadow stack: */
+ 	ss_top = shstk_base_writable + TASK_SHADOW_STACK_SIZE;
+ 	/* Back up one ulong from the end to write the first return pointer: */
+ 	ss_top_slot = (unsigned long *)ss_top - 1;
+ 
+-	/* Write the return address for the first RET: */
+-	*ss_top_slot = (unsigned long)ret_from_fork_asm;
++	/*
++	 * Write the return address for the first RET: and point the task's
++	 * kshstk_ssp to the top slot.
++	 */
++	*ss_top_slot = (unsigned long)ret_addr;
++	tsk->thread.kshstk_ssp = task_shstk_top(tsk) - sizeof(unsigned long);
+ 
+-	// Needs helper?
+-	tsk->thread.kshstk_ssp = shstk_base_vmap + TASK_SHADOW_STACK_SIZE - sizeof(unsigned long);
+-#endif
++	/*
++	 * Back up one more frame and write the token for rstorssp when this
++	 * shadow stack switches in. this token will be consumed when this
++	 * shadow stack is toggled busy.
++	 */
++	ss_top_slot -= 1;
++	*ss_top_slot = (unsigned long)tsk->thread.kshstk_ssp | SHSTK_TOKEN_MODE64;
++}
++
++#else /* !CONFIG_X86_KERN_SHADOW_STACK */
++
++static void prep_kernel_shadow_stack(struct task_struct *tsk,
++				     unsigned long ret_addr,
++				     bool base_configured)
++{
+ }
+ 
++#endif /* CONFIG_X86_KERN_SHADOW_STACK */
++
++
+ int copy_thread(struct task_struct *p, const struct kernel_clone_args *args)
+ {
+ 	u64 clone_flags = args->flags;
+@@ -209,6 +237,7 @@ int copy_thread(struct task_struct *p, const struct kernel_clone_args *args)
+ 	struct inactive_task_frame *frame;
+ 	struct fork_frame *fork_frame;
+ 	struct pt_regs *childregs;
++	unsigned long ret_addr;
+ 	unsigned long new_ssp;
+ 	int ret = 0;
+ 
+@@ -216,10 +245,11 @@ int copy_thread(struct task_struct *p, const struct kernel_clone_args *args)
+ 	fork_frame = container_of(childregs, struct fork_frame, regs);
+ 	frame = &fork_frame->frame;
+ 
++	ret_addr = (unsigned long) ret_from_fork_asm;
+ 	frame->bp = encode_frame_pointer(childregs);
+-	frame->ret_addr = (unsigned long) ret_from_fork_asm;
++	frame->ret_addr = ret_addr;
+ 	p->thread.sp = (unsigned long) fork_frame;
+-	prep_kernel_shadow_stack(p);
++	prep_kernel_shadow_stack(p, ret_addr, true);
+ 	p->thread.io_bitmap = NULL;
+ 	clear_tsk_thread_flag(p, TIF_IO_BITMAP);
+ 	p->thread.iopl_warn = 0;
+diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
+index ba01a9e919b7..6ff2730a39c0 100644
+--- a/arch/x86/kernel/smpboot.c
++++ b/arch/x86/kernel/smpboot.c
+@@ -189,6 +189,8 @@ static void ap_starting(void)
+ 	/* Save the processor parameters. */
+ 	identify_secondary_cpu(cpuid);
+ 
++	cpu_setup_kernel_shstk(false);
 +
  	/*
- 	 * For all other processors, there are quite a few ways to do this.
- 	 * IRET-to-self is nice because it works on every CPU, at any CPL
+ 	 * The topology information must be up to date before
+ 	 * notify_cpu_starting().
+diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
+index 2438b89a4620..3aff2d25ba98 100644
+--- a/arch/x86/kernel/vmlinux.lds.S
++++ b/arch/x86/kernel/vmlinux.lds.S
+@@ -185,6 +185,14 @@ SECTIONS
+ 		/* init_task */
+ 		INIT_TASK_DATA(THREAD_SIZE)
+ 
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++		/*
++		 * The rest of init_thread_union: init_task's shadow stack,
++		 * i.e. thread_union.stacks.shadow_stack[].
++		 */
++		. += TASK_SHADOW_STACK_SIZE;
++#endif
++
+ 		/* equivalent to task_pt_regs(&init_task) */
+ 		__top_init_kernel_stack = __end_init_stack - TOP_OF_KERNEL_STACK_PADDING - PTREGS_SIZE;
+ 
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index 4652487b5572..7258514ec414 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -24,6 +24,7 @@
+ #include <linux/memregion.h>
+ #include <linux/cleanup.h>
+ 
++#include <asm/cpu.h>
+ #include <asm/e820/api.h>
+ #include <asm/processor.h>
+ #include <asm/tlbflush.h>
+@@ -2823,6 +2824,22 @@ int __init kernel_unmap_pages_in_pgd(pgd_t *pgd, unsigned long address,
+ 	return retval;
+ }
+ 
++#ifdef CONFIG_X86_KERN_SHADOW_STACK
++
++int set_init_task_shstk_attr(struct task_struct *tsk)
++{
++	int numpages = TASK_SHADOW_STACK_SIZE >> PAGE_SHIFT;
++	unsigned long addr;
++
++	addr = (unsigned long)task_thread_union(tsk)->stacks.shadow_stack;
++	return change_page_attr_set_clr(&addr, numpages,
++					__pgprot(_PAGE_DIRTY),
++					__pgprot(_PAGE_RW),
++					0, 0, NULL);
++}
++
++#endif
++
+ /*
+  * The testcases use internal knowledge of the implementation that shouldn't
+  * be exposed to the rest of the kernel. Include these directly here.
 -- 
 2.43.0
 
