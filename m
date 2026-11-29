@@ -1,93 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929113;
-	b=YnOq3oOUSfy7uLGQVaNi/LS7QFXexz1oW0kEzL4oKhFa0f9IMok8H521bogIfxz8pAEW
-	 KfBFuKRF8W3zZRSnjKWxndM1ZLC3kgB/Il1aa03Snj+Vmzss/jSEeBIpUDu9u6jHiGgOD
-	 ZFASWvh5O5Z+f/3Mo51Cw8n1yMv68x4FrJUE8OvWVl+WxKQ+7SrA6WEXGpCnuNNLBs8UC
-	 q4eJnf113nPRm7VIcVEsN4M8WRDc7EnlBBpCaxgHDdQJve0JscrZ0VdB/TF8fknctwzj9
-	 lFYZY3usq3bF/UxR7FC+nr6ODcSW/P24SFaso1tbG/BqMP+a0Yv4bJt+/XYa5HbVw9w==
+	t=1795929117;
+	b=JtBFwdJBpPSnt4ugjmJ8nZjSq4i/AfNNq+X73dpCDzWl2hqe+CoLWNgNjPyzGTIVxzZB
+	 tNzGw3VJGD5hOV3Eh4uTa40NLo8xLNIAo2mgayWNVCxt9XFUJLLEIA1JEBdKn8ErXbmvv
+	 zkRWNOc3WGRoSm38cbZwJjhYXEj9Ye0QV01kpHEOTApqng34aZ82WEmuQeBjsMsxu5OjG
+	 MH8713I22bXbWpWla1SwXnNNDvhXP9JQ+iTuDpJzpCnKL5Z/wDnEycCEs+Y/5qjBUivGx
+	 oalirlw76CWYE/DZDuQuR6h2OqqmPbDUqZ0o9AF4BS4eVPFgeT4goWbkT/tfajzU4Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929117;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
-	b=3Qa+X2MishORzSSrm5rHOM4dQnmuw5cQ7E57RA4eINGCdsB0PR81FGDCsipyk3slbjGf
-	 Fk1GpAlIlYtEL1XrWEV+gZQrpGZWmnEilrDWS99JqEezk05u8hvmH6RqjaUwfc3Gj8yxu
-	 mghaMaJ4dSeUeHyYV46n7jpMDj1wb9mMjWTdmtJlCyIv6ugE2fZ70sC0j4FSHP8YkR0WW
-	 NS3BE765QJrVzn6kO7khNnqnADI7UQR9JpKj4d01ZW2axXlSQLpZLm3pJ5aQiIRGCrzdf
-	 5eH182TiW2MELNAxtpDAfroodX6CUIbWeTczhzO2qSKLXgv5GM+iThGunHCHLrL8Cxg==
+	bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
+	b=OP1cme1ubQs9iTSvVb12EOXekSd3Hmw2XYKBrkMvqTOoaS7hiLPoDgiM41DvfmAWsoS9
+	 m2HJ7QL6cgwE3PqAzFSJRDgIpIXLibJyYVe6wLQ7RuczR4gOgJ8Sj04ggYhoaW8LsMxEe
+	 v7NgexOE+6xioNA0EGY9GvaEOk/TR6ItvTqh+tIsZOfjV1FxGAuCHuAUgeuLTACNUywh5
+	 9jLQrnxri4KJEwKvbVRuHyLZvPoMlLFNI9idK1D54l7bppqOd7k4UrAHGcGymCGtQ97Ps
+	 3suVmTW7TKGWwIY2RFErjB9niC0I3z9sYNo4cBGDNnt7HfuiIHo5ddZ/7EYcV6cPbrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pquOkONK;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmL8Zkja;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A0D606A324
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:11:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A0D606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE03606A324
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE03606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pquOkONK
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cde84cb8803so2602328a12.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:11:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmL8Zkja
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f048476ab9so65008685ad.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:11:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795929112; x=1796533912; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795929116; x=1796533916; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
-        b=pquOkONKkIyaLTb1sbFgzSXqJMBFQ+RUsVsbwlK8iK5RGYNbaoGjwcl8GQuI0okWWm
-         1GXgOHBF2vjjpZag14jUJdXl8STGu7sboAVpGJ9nvOoOBYSktKl+UDWfRG7iSTr4SFvN
-         44HzhaY5vTnN8BiKyV63YVVHNj733jLNC6pFO5vxN8l/Pv3FDoY+GtsvJsSMPrOI4c/a
-         kIJnZLCmCFIhNTmcjKKPbeJLyF8EgoL0r27GF+F4XkhaZLl/qrorP0MMHn2YYKDNj9tu
-         NVErFkR9XmFbwTpwNDYyvnOohXCKwHyGAr1vFLaWqE/2pEZHFq5IiO7PSvbR8O5VmOfz
-         K4LA==
+        bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
+        b=cmL8ZkjauUAoTsJwU5TIkqM3K1c2XK07NMNsrmueUuyGK234uzI+Mpzxh8irALtMWK
+         n+9WIFFOTvWIQY1gAIcY+mvCOJznnbgRnfmfiSRKrfEZAp7hURC1jAuKLeejCbxNWJTr
+         mJZ9V1agd62mVV+HfqYTBYQiqYPQ2X9Al9/6HIC3ylbsYc7J4gH1sXQU82WbiI+j3g3k
+         jq3x+kvY0SRYgUpDSIs8FXHQtRD15999QqMBm6K52Q7T+EMbFuEiQMIySWcfKxWr6sJ8
+         mQlyvxZHgKAsiB2Y/zqZVNiuC8GQMhk/AiNCqroGrLwOXBuneDOOeO1tBg+bc3hR4GPn
+         AIoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929112; x=1796533912;
+        d=1e100.net; s=20260707; t=1795929116; x=1796533916;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Dd0WluCp+4FubnS0EbppjijqyWe23eBYa/ZEXqQ+/GE=;
-        b=k9m0iqg1rPnmOGM0Rc6KlnQMj3XtFUnwS0FyjwsrkpEQpXxLPN9f4FUMbol+UibBXw
-         50gxBYfj8gTNI5MHRkABy6domTvIUxZwKC2qZbpoeNHV4JhSYoMNyaO3ueBHxQYIajW4
-         w81SQew5j87bTI9sYQkeyRlDVjU5QtQ4yVrVZ+Cc9ogmd58lMUU3G015wZN+OlLpROij
-         js1VPuIp0yQkV/wKu+bQH10Zy2ja48vYBKMlP5b0BBAxLnnk6Y/YiQVyX3yJVgpjemB3
-         UBGXKRHVtzDiOnofLyrjksfaPrdpKxgZNrcOT7OJaeb26GFZdZokLfH2THLESPgD9a6C
-         oAzw==
-X-Forwarded-Encrypted: i=1; AL+hErGJMudRSkTjSOc8vL/YfmVXRDp27DH3XJ56NSgnWy5DaaVOZcE/+O7V03fL+a2bGWhNKj/arNa6B9kGofw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z92SrT98CI3+ZAgGigG0SAJu5tktRgEyOC6LK5yK+w+XPdho51c
-	IjN919Rf38YQKQcMni/Qhrb6nw0SrpPnRU0IomEfLXtekeQBzYzxaiGyzWQOoIMe
-X-Gm-Gg: AZFdTZcoZtZzQ7JkZtGvCWNSFsJV3ECAySy5Z9YsH69jMaclhF+VTL7KlUEmvUaWcYL
-	7R6MCOWC9r7x5T7bdKQLjF3DbLVcfaB37nEFVN0pRn5+dGDfy0WxjwNurMpkPQuXfJiRRw5hto+
-	a0aBPVyU40JuBRr/0FEPX46fI+zP7K9mzlH2A4SBka63GpZTQyb4B4P5d+xsO+z/NsO9u4Z6KoO
-	u6uJJzAt+ODCp/c8UdXLLu6AnTcdZguCZ9PU72SJVr53hWq2sIjLUMCgr3pu3oiGfdfenBCG1n7
-	XJlG6RhGWjMbInJlmQqijJUX7ep7vskzRvaCT+ko6pG6Ot+heYDpobC3cK2H3r9cPVBq3e6uxNw
-	WqYLWQ4a+7a1hxl5O7jkAK3XTwhUjqaxdgc3aiwOFmjKnwBixyQTPlkaUoyl1jCdKqGnQV1BGLn
-	lIvEJSI0aHeYr/h+AbylQQhgUcNWCEvLLZEdYAaOmnENSC45J9Hl96O+ziUHKGELKhsmdnkYl7q
-	k/LE0kMe/+MAEwHgbG2JMKXSzbqalyECCs0NRzqkktFb3VVFKwRV74BRwNeZr8339mk6AoBlpB9
-	8UQkypdfAjx6UedCLJt4ROZeYYifuCs5++qCgHIBXztVQDEppTJHsT0nNSCaILHg8yi7kff+fUT
-	nkbuIPg==
-X-Received: by 2002:a17:90b:5407:b0:3b3:cb22:72d0 with SMTP id 98e67ed59e1d1-3b41c8fe453mr31375337a91.29.1795929112439;
-        Sat, 28 Nov 2026 21:11:52 -0800 (PST)
+        bh=P1BxXwDWfbprygrPSaKsBLlEtILAYBXE3O+0NX9rF4Y=;
+        b=wbw+0sGgJ69yR8V0VSbqdehn0xeNUszUZ8v4Ea7qRQc8Lf/NSi6kFPMJFPCoQfSYxL
+         h+bCfN4ca2HEjxWcSNCj34u09wr+VW4igw+ZLfgdgYOD1csIhLp3a4ZmlGo94WPkbrJ8
+         IaSZpCC3wNBdUVMOTvfGmH0uboQm7S5/0rr/zJ17cua/xY9yPl7iFObTMt4IM24421vQ
+         d0Xht6Rlj8+dIXTzLqa2H21tmjvIhuLJ+tYdfWnOcyIyoGpavrTodmaAQ8ai5CPk+7EB
+         buTN6LSIxfFyBqH05u7xPv0VwfmmutOH4XnEEeVz32k/l62zWPtBr8MNbDSPpoLpx3Ib
+         dV1A==
+X-Forwarded-Encrypted: i=1; AL+hErGWe+4zDvTlY+Wx5rbtRUfQ/QrZNs3hIMDf1OyU78NckqXc+8lofbempAQO/vlqPci7JtDYujTz4qcB4Os=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+JOZbvCUs1jyIi6O7ZXbVsGBH0N7JiJHzbJGHLsoqcesZuPEUO
+	VB8tF2IsYXzPRsH7x5GxvUxh6BGKPnM5//X6Zh5n8s8shwGTBn4eXpiM
+X-Gm-Gg: AZFdTZdP7UBV8tSKPZR7DigK4X9aoXZ/DHxfNFHbMJWKxJVJRwKMAMAT2A4Z5EKvSqU
+	Tiue9g4ZoGCvWbiZOPFvKs0V3KVUo5ZT+T1tzX3h3wmD2MVwS4SVohNF6ejOjHpvDvP0H9wlwij
+	Ivxc3mJ5J5C08dCWAnHTIt9cKzmh7armf5N7MD1d7exIFPb5WjFXce17A/zsDNVu6j+ivUlAvjp
+	gHBXP6n87AmIBy1VCkehZIjktpdAkTWM+NNhLgcpIKom27uRw4jHUBAkZ0qbJUamefLr60o8n9X
+	IDSr5mCEDLOI88Bkz5IY4aiPUB+yQ06u7SoqOv9U76425ujOhOXQYZOMWylaGgB8Niw0d4BRfca
+	KWsm75wc1dc1G8Bktwz7Irm+k7fook1TX7gSJmHM4ilNQZjrTjX5hUlncMvSwJxP6pG3V1GA5YW
+	1DSRNQBA2yJYWv/5/wm+9Xnxy240mdaDXB4tOmLUP0ibFBysX/ii1GCRQ2RzRPba8KPGgQoc8B6
+	WddhwWmASyc07Xsm4vSYPU63g+ZAdNfb/BYEhNOeJ57SvjF7A1yZ2Y3RFXLaXuNioUINploGh7o
+	W/VHCdDeHFU72bq1O6NkJ0jcJ7ebMMJ0lWe7kUgG1z0fXO++j7CBQiuklqNZ0g==
+X-Received: by 2002:a17:902:da83:b0:2ef:e5b9:5841 with SMTP id d9443c01a7336-2f050c1d8cemr299905505ad.35.1795929115954;
+        Sat, 28 Nov 2026 21:11:55 -0800 (PST)
 Received: from [21.0.7.175] ([47.57.232.232])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm48993705a91.12.2026.11.28.21.11.50
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08164dacbsm113944425ad.68.2026.11.28.21.11.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:11:52 -0800 (PST)
+        Sat, 28 Nov 2026 21:11:55 -0800 (PST)
 From: Vaskar Kafle <vaskkaphle@gmail.com>
-To: Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Guenter Roeck <linux@roeck-us.net>,
- fuse-devel@lists.linux.dev, linux-hwmon@vger.kernel.org,
+To: Rui Miguel Silva <rmfrfs@gmail.com>, Johan Hovold <johan@kernel.org>,
+ Alex Elder <elder@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
  linux-kernel@vger.kernel.org
-Subject: [PATCH] docs: fix spelling mistakes
-Date: Sun, 29 Nov 2026 05:11:48 -0000
-Message-ID: <179592910887.2222.8084251064997207106@gmail.com>
+Subject: [PATCH] staging: greybus: light: use sysfs_emit() in show callbacks
+Date: Sun, 29 Nov 2026 05:11:52 -0000
+Message-ID: <179592911275.2222.17091269596651467903@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,47 +99,43 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Fix three spelling mistakes found while reading the documentation:
-two in Documentation/filesystems/fuse/fuse-caches.rst and one in
-Documentation/hwmon/dell-smm-hwmon.rst.
+The sysfs show() callbacks in the greybus lights driver format their
+output into the page buffer with sprintf(). Use sysfs_emit() instead,
+which is the preferred helper for sysfs show() callbacks as it checks
+the buffer bounds.
+
+This aligns the lights driver with the other greybus staging drivers
+(gbphy.c, loopback.c, audio_manager_module.c) that already use
+sysfs_emit(). No functional change intended.
 
 Signed-off-by: Vaskar Kafle <vaskkaphle@gmail.com>
 ---
- Documentation/filesystems/fuse/fuse-caches.rst | 4 ++--
- Documentation/hwmon/dell-smm-hwmon.rst         | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ drivers/staging/greybus/light.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/filesystems/fuse/fuse-caches.rst b/Documentation/f=
-ilesystems/fuse/fuse-caches.rst
-index 0778dd3d..de1a452f 100644
---- a/Documentation/filesystems/fuse/fuse-caches.rst
-+++ b/Documentation/filesystems/fuse/fuse-caches.rst
-@@ -156,8 +156,8 @@ in several occasions:
+diff --git a/drivers/staging/greybus/light.c b/drivers/staging/greybus/light.c
+index cab02b5d..2689f9a7 100644
+--- a/drivers/staging/greybus/light.c
++++ b/drivers/staging/greybus/light.c
+@@ -173,7 +173,7 @@ static ssize_t fade_##__dir##_show(struct device *dev,			\
+ 	struct led_classdev *cdev =3D dev_get_drvdata(dev);		\
+ 	struct gb_channel *channel =3D get_channel_from_cdev(cdev);	\
+ 									\
+-	return sprintf(buf, "%u\n", channel->fade_##__dir);		\
++	return sysfs_emit(buf, "%u\n", channel->fade_##__dir);		\
+ }									\
+ 									\
+ static ssize_t fade_##__dir##_store(struct device *dev,			\
+@@ -220,7 +220,7 @@ static ssize_t color_show(struct device *dev, struct devi=
+ce_attribute *attr,
+ 	struct led_classdev *cdev =3D dev_get_drvdata(dev);
+ 	struct gb_channel *channel =3D get_channel_from_cdev(cdev);
 =20
- - When a new file system object is created (e.g. ``FUSE_CREATE``,
-   ``FUSE_MKDIR``, etc).
--- When a lookup is sucessfully performed.
--- When a dentry is sucessfully revalidated (``->d_revalidate()``).
-+- When a lookup is successfully performed.
-+- When a dentry is successfully revalidated (``->d_revalidate()``).
+-	return sprintf(buf, "0x%08x\n", channel->color);
++	return sysfs_emit(buf, "0x%08x\n", channel->color);
+ }
 =20
- A dentry expiry time can be set to 0, indicating that it is stale. This means
- that a ``FUSE_LOOKUP`` will be sent to user-space then next time it needs to=
- be
-diff --git a/Documentation/hwmon/dell-smm-hwmon.rst b/Documentation/hwmon/del=
-l-smm-hwmon.rst
-index 3e4e2d91..243ecd2d 100644
---- a/Documentation/hwmon/dell-smm-hwmon.rst
-+++ b/Documentation/hwmon/dell-smm-hwmon.rst
-@@ -180,7 +180,7 @@ models/BIOSes.
- For performance reasons the ``/proc/i8k`` doesn't report by default
- the AC status since this SMM call takes a long time to execute and is
- not really needed.  If you want to see the ac status in ``/proc/i8k``
--you must explictitly enable this option by passing the
-+you must explicitly enable this option by passing the
- ``power_status=3D1`` parameter to insmod. If AC status is not
- available -1 is printed instead.
-=20
+ static ssize_t color_store(struct device *dev, struct device_attribute *attr,
 --=20
 2.47.3
 
