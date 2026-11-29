@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795993289;
-	b=M37P2hRHRivTZL3nA8VQ6Krzn37J6RLFCrjlXMHLh2so5pcUarBsoIE91VV28peiHreo
-	 ZKmf6PoKPwovCe3QvnmKZt/mToyoWFsdcI9rd8fwvc1A6KAiublYF8Js2Xw4i8fTEk7Pi
-	 PsiTvO6iItg9CMRcfgpT7CaUXEEnQ5sfjEkbBjJyyFXi2kCGLB9O4qD0qF7c+WveDSkD0
-	 bQlOC7urRJs5DgNo/6bp3lv7vnRPyxji9UpJa4MoGNIcm+YI6bmtU774rGx6sS9i8Ssx8
-	 UlQqM56ytsWZUHBNljcDhwPT/tvOw2XQMNS+OtiDD7YBaoBRE1R+Bbu6IgPPEhPK/NA==
+	t=1795993438;
+	b=w/o4Q5NXcpTCy3qYnRdVBbLGCXtzqJZGug+BhBftbmaTjlGjlTWFV8EWYkVZroEard95
+	 wTaURw9je2qhnoS4GCWEugl6QAJ48hZWIqM/zt2BjvtZKVG8tBwPfm2zcga7Ohw/yZYDD
+	 +jZK8ZHwQGSjwsZfjxAsPIlcUM1tXkzVWXfVTgej6aoHBdJWnQlS1REh9af4cgqFQCKph
+	 8YYjZY6gWpd7lv8GnjitIa8sdE+HxWap3XSBLN4s+cvEPnI66xS7IZTu13ZO8EsT2iSvC
+	 hNf7krZ53stwJM4k9RNef30p9GtTiyvnZKzauy736hD4pGxS0Of8nN9BUXH9cywo25w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795993289;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aUt3a+9OalIdgT7xwOf9bk+f6lRpWuU3mvhFskDyVtA=;
-	b=FVYLeJvYF9VvRW0df6pSIWJeXPBnpCDWuvTm9G9FvuFOmAqEvLpTFgeitQMQPOJXXTrM
-	 Psqx1XzfDoeU0mMwFjZ6VQXg9US/cap5u42nssxA+NlgHDY9UPZ2K16nEW8X1Q4gK9YJc
-	 fNWGYC6YmNjhwhowFBt6zeAH6pXIDMxfcTNfwOSoVudW9VefjBackK1f3h5PTNlhwe0N+
-	 dY5oJNDZps8/861MKNRcD1QscgFBcDl2K3MODcfBWO2T6w+NzYsZERImrE47HF9MjVD5K
-	 Fb2GuPy72aMjRGpqByziaX7fUiBJIzjUE+53X+8l42ld21onSiLdwEpWuUD+Chn4P+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795993438;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=w3HhlcQujnTPT+GE4g/G0oVUEF5CQlHz+LuayQ+nTWc=;
+	b=QOw/xEeTOtnujLqYvIRB4AW9nO085gCwAPPK7IlKL00n+HzvjiZPsXzxSyKl50YTOu4C
+	 qaPlY12XYA8penELPoxgRTUjaB37miHEHFhXXuVAc1QW8iWnymH4XO0gNI98U9sDE9M9i
+	 t6BjIqcmGLpnOjvY5rDAj0hzaQn1SnHAkrF9qyB9Mh39Bsg7seKDl8ya/dRXE+95A/y6E
+	 jfumYgTb9KLNT82b+IWdZlIddta4ewFu77035rOnh0y1wLqrsxhoEv3I2J2vQTqFV2TPp
+	 i19cX5v0fAmrFKQwg7lI6xc3GKbrHgS/CZuQpkVHjoMRxy9PGSiiEJlNVx5oDCYmgoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DILp+H/t";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nEwyTbDW;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B727C606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 927AC606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 927AC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DILp+H/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523351F00929
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:01:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795993289;
-	bh=aUt3a+9OalIdgT7xwOf9bk+f6lRpWuU3mvhFskDyVtA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DILp+H/tKIUtocTVARA7VSCGB9JOpV/FooQpb+c7n81QSovDc5aGXTjlQlcgYa32M
-	 /CLh3dg5I2adkBl5Z6d/YkGwepHK1nuqy+KUeqT6kAE4NtaUZOGP9bATlpK4JCtBTk
-	 nXGxg5QPpzRCER0Okqt12xV4kh2evC3Hp+seHfpOss1RKpmHQSz8aL1ddEmoVjbjYe
-	 Wn6LQfziVamz8bW7qQfPz52KYW7M+wwUtgU3ny698RYcWrYkscdbXlO6rxAvA6l80c
-	 X2bDiOSdbEJGyRayvmIWobAcoBrapJTA56gkR7RqS+YB1XRg2XwUZIa3gVe90c6Azp
-	 qKg7ob4xk4Kmw==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so75020861fa.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:01:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6GLHgMLd+ewCnuapUS2hvfqs9vweZeugvsMEgrPcgYjwKIf7Cdh3UqcnGk3PDkrfcQYLuDG3nXMPgtpo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ejsiohrSY/Uy+NruqBZtAXcu9PYtfiLNqiQAxNiPZtCvTl1Xu
-	ULqGYrMaSod9A6OE7i6uO2aQAvFj12G1ZLwyHkIfjf6DWOcxIAa9aT4liA+eNBMSt8VEc1CIoHu
-	Kkypb6diFtrfGbOkW8khizeMTLea4Mmk=
-X-Received: by 2002:a05:6512:3e1a:b0:5c1:4f34:922b with SMTP id
- 2adb3069b0e04-5c1bc8726b5mr8329650e87.54.1795993288085; Sun, 29 Nov 2026
- 15:01:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nEwyTbDW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795993436; x=1827529436;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Kmm9EwFUzMed7pVH1UpqPBPZCVJDbmAaWlGPVFEOr4I=;
+  b=nEwyTbDWBFKMoeSTy2Zr99qyxRQTnAf7RbIvVUfqVy74lPIIuBLMktrY
+   RzoTwdZhlBAMBCpyIJuM5zfFvIwEcPzSK2f1Z8VEnmPXkan1CAbk75VDa
+   PxrnkdwDyBuAJj+KrI/ewLHc/tTLFv9GmSz6CRA/lFZekmX5534S+6zG7
+   AvnJnO5JGjo1mCN2U1wzmE1NpGeYvXCnD7JfvQJbkp1YQu5esjGgq+2cf
+   jrbXKkEgU9AggyBB4XCI7pi1RE1rCJtHm8PSuKs1wg599KFjP5wEluPpx
+   aQZGhzQcrxGo3G7Mj9gMxsXoyJS9NrpQBVn8/2XEO3C32Dr8kTOr/czZM
+   A==;
+X-CSE-ConnectionGUID: hDh6FkVLRH6yP+tFOQqmkA==
+X-CSE-MsgGUID: 0zuF0XKgSAOm4gc7NV20/A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4717840"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4717840"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 15:03:55 -0800
+X-CSE-ConnectionGUID: ujPK4b9uTtO8dsrNY1iSSA==
+X-CSE-MsgGUID: 4FEqCZK+SXa//WWW+HTqAQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12662104"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa004.jf.intel.com with ESMTP; 29 Nov 2026 15:03:52 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXnvw-00000001Zet-3fPe;
+	Sun, 29 Nov 2026 23:03:48 +0000
+Date: Mon, 30 Nov 2026 07:03:08 +0800
+From: kernel test robot <lkp@intel.com>
+To: Qais Yousef <qyousef@layalina.io>, Ingo Molnar <mingo@kernel.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	Christian Loehle <christian.loehle@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Qais Yousef <qyousef@layalina.io>, Wei Wang <wvw@google.com>
+Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
+ imbalanced uclamp_rq
+Message-ID: <20261130065142.jL2yjqPL-lkp@intel.com>
+References: <20261129184052.15594-4-qyousef@layalina.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,53 +89,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123171557.140944-1-ada.coupriediaz@arm.com> <20261123171557.140944-3-ada.coupriediaz@arm.com>
-In-Reply-To: <20261123171557.140944-3-ada.coupriediaz@arm.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 00:01:15 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmvUg_Qd5AEie9tEWWD3qMBQXpp-BEP=nniwhkh0hfL9g@mail.gmail.com>
-X-Gm-Features: Aa3M54r-XfSK9PWJSu797yniYEUwrLhDSwNrgsNAzOW6cbvDdW4ewfG-Bk8xF3s
-Message-ID: <CAD++jLmvUg_Qd5AEie9tEWWD3qMBQXpp-BEP=nniwhkh0hfL9g@mail.gmail.com>
-Subject: Re: [PATCH v3 2/3] arm64: entry: sdei: save and restore PMR for pseudo-NMI
-To: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Vladimir Murzin <vladimir.murzin@arm.com>, James Morse <james.morse@arm.com>, 
-	Usama Arif <usama.arif@linux.dev>, Marc Zyngier <maz@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
-	Breno Leitao <leitao@debian.org>, Jinjie Ruan <ruanjinjie@huawei.com>, 
-	Doug Anderson <dianders@chromium.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Thomas Huth <thuth@redhat.com>, Dawei Li <dawei.li@linux.dev>, 
-	mrigendrachaubey <mrigendra.chaubey@gmail.com>, kernel-team@meta.com, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129184052.15594-4-qyousef@layalina.io>
 
-On Mon, Nov 23, 2026 at 6:16=E2=80=AFPM Ada Couprie Diaz
-<ada.coupriediaz@arm.com> wrote:
+Hi Qais,
 
-> When using pseudo-NMIs, the PMR affects if IRQs are disabled
-> and is not updated by the CPU on exception entry/exit. It must be saved
-> and restored to/from pt_regs, as the DAIF bits are, so that
-> `regs_irqs_disabled()` can reliably work with pseudo-NMIs.
->
-> We do so in the regular entry path, and set it to a known value
-> reflecting that DAIF is masking all interrupts.
-> Do the same for SDEI, as it can interrupt the kernel at any point
-> and does not mandate firmware to touch PMR, but does mandate masking DAIF=
-.
->
-> This makes `regs_irqs_disabled()` reliable in the SDEI handler with
-> pseudo-NMIs enabled, which is critical as the return path to the kernel
-> depends on if the interrupted task had IRQs disabled or not.
-> This also avoids returning to the interrupted task with a different PMR
-> and a possible DAIF/PMR mismatch, as expected by the rest of the kernel.
->
-> Fixes: 133d05186325 ("arm64: Make PMR part of task context")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
+kernel test robot noticed the following build warnings:
 
-This looks right.
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+[auto build test WARNING on tip/sched/core]
+[also build test WARNING on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
+[cannot apply to tip/auto-latest]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Yours,
-Linus Walleij
+url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
+base:   tip/sched/core
+patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
+patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+config: s390-allnoconfig (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 04597ff5c4eda9d66da39a536aa26a7bab2fb2dd)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130065142.jL2yjqPL-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130065142.jL2yjqPL-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> kernel/sched/fair.c:7948:6: warning: no previous prototype for function 'task_is_throttled' [-Wmissing-prototypes]
+    7948 | bool task_is_throttled(struct task_struct *p) { return false; }
+         |      ^
+   kernel/sched/fair.c:7948:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+    7948 | bool task_is_throttled(struct task_struct *p) { return false; }
+         | ^
+         | static 
+   1 warning generated.
+
+
+vim +/task_is_throttled +7948 kernel/sched/fair.c
+
+  7942	
+  7943	static bool account_cfs_rq_runtime(struct cfs_rq *cfs_rq, u64 delta_exec) { return false; }
+  7944	static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
+  7945	static inline void sync_throttle(struct task_group *tg, int cpu) {}
+  7946	static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
+  7947	static void task_throttle_setup_work(struct task_struct *p) {}
+> 7948	bool task_is_throttled(struct task_struct *p) { return false; }
+  7949	static void dequeue_throttled_task(struct task_struct *p, int flags) {}
+  7950	static bool enqueue_throttled_task(struct task_struct *p) { return false; }
+  7951	static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
+  7952	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
