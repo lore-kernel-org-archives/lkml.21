@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975213;
-	b=nWwHv+4nwMlE5EhRpn8+JONBJfxZlu1uTzv9PzGZdV7kIMFcdrIJ6vciIyxvX1Lx1la5
-	 ZEZJek49PJlHFS93AUUFv/nZRkF5hq2kSUITv8yUyqogIzisFdyL3kW93at7GVu3KHx6U
-	 MdV1qemSpXoqzcsscNU5V7Hze2NV98mYQbfH3JM/0rxX5DuKoHAIe2lndPuyk8QvNJpbh
-	 F+V7hQifRottDHKwvjXyIBzDBg3saSwL3uI1A84nxTbNTmKKbheew0qLRqJByF3/0QQPM
-	 d8Skvp7VLWT9rx4SvXnwFYVer9lGdbuEckmRn6tl2D064yb5dbWNwhl5ifRPabWuN1g==
+	t=1795975225;
+	b=qkKLEeZhHqud6AVmvInrsKhuFREOg/LD0/Ted1PEYHqNMbhd8B6tTqL3wacjSPscRtj6
+	 nlFABt8HKP4BW6qi3YCERmlkp0lIJ5qI7hyPY3v8tm8s1XxoPVmCTmbYUF5huLTx7m5Ym
+	 CdgiwjnqPMuubC9PuDDxrOhlF3lJLJ8yM3UUcTyJZx1DaBLbfkkeVeRe1tIiSVxx75CXT
+	 D6EKR4fIZQTqkbK4hDgqP674C3t6gWxRQhJ6H10+lpcVUed/ZwaSMaYggk5DDt4J3g4Be
+	 hR2NpviyOVLisVJe9toeACdCzGjRt4wHtmzKz6xcECC90SNr43Ah/ACZDd9+Nd/hQhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975213;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=IiZUKSi9rMnTNRQbCUFON/8xtONhquwCMJFGdoODBjk=;
-	b=miyjp9vZpMSJdZYHYS91TtGgH3/RZp6aU7NFmF4RInUoJjBtokRGwNuuaa/QOc+n3QOG
-	 /PSf1w36FubXgW39t+HUneHDXzWdJTvkeR+WlLTrq5pNpj6eTuzNTJH5UE/RQsqKAYap7
-	 8UnGDp4tduk+k82T9s4QUqZneJJb/u6lVIX2gxHojLnt2P1bq6IZTG7rXCSRH8biv60du
-	 876wjuwQLhMq3/WH8CGspVwZo6XFZ1f5uAE1JRpmJpv0EVmD8xYQJEeUjGLjNBgHNQMHG
-	 YXQynl8XRklwkU0vtyNIFIK77TOPI2kL7Vz/Z+pi/8UzTk3pI+4IuLW9supUnFRIn5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975225;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4lHWTlPNqwHwWg8u9q6EyCZg4XYG6W1lZUyhFWx6WZ0=;
+	b=kelyTCnB1oqpt90IdXeMGezZ8lviy+34xxITazp3rEm0vZarUNQkKgjyn2QnV1t09vlo
+	 3P3mKcIBGsOj03I4zBoNbxQLYFSEItbLBPeeOrT+YMkMC5CwohFQUjNDiIkyekduqwWId
+	 mts3ZcErPdS4AgVjNwdnVZ/PepZjkK6h9Fz29roUezuvSUTyA39LwKp+uDN9UNT+ARsLL
+	 VPdtO9I9mVTLF2Sh97YnPDQ0jPsty+EUCrPrCKrA/9WGXqxUZ1JJlNPSRP9GNmtGC691D
+	 IIVakLwRyVG+8G7RxMTJ/oSJjkHYwLRkLLUixOwnYEbaN394CedFbmqBCLTh5wyb6Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7NPzjqd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=2PLHOCom;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C46606A333;
-	Sun, 29 Nov 2026 18:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2037B606A688;
+	Sun, 29 Nov 2026 18:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2037B606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7NPzjqd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9911F000C1;
-	Sun, 29 Nov 2026 18:00:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975212;
-	bh=IiZUKSi9rMnTNRQbCUFON/8xtONhquwCMJFGdoODBjk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=l7NPzjqdOEEnNnwYiNwrzCIJtMCyP4MLhkOTzRvXXDjKX9U1J9u6zsFm1/5bDdTf2
-	 fri112nzKkWIODgt4fqChc4pKpAJFvgc9iO2fbVWZKC9XGcG4CokQ5tHvsMXv3PLq+
-	 45ZJWynb+GjqrBigW0L63DSm8LmiE1++qEZPLbkjJP8NVrOusQapUHkSZ3NFcJXXex
-	 y2WlBKmGotcY2dQXyYvd3QH/HqZcnSM5foy+bZ5tpyRuPlBIVwqiTxLKNNYN05Ekqp
-	 y08sHMpAzSp0JxRAiyx6saQZSfzi0gEz2T3/dXCdTiI/Ig631AZt0y12L420sz2O4V
-	 EULvaGU19t5EA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE98F392E9E2;
-	Sun, 29 Nov 2026 18:00:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=2PLHOCom
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Transfer-Encoding:Content-Type:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=4lHWTlPNqwHwWg8u9q6EyCZg4XYG6W1lZUyhFWx6WZ0=; b=2PLHOCommvcabXCCvSL1Zfchkx
+	hUPbqYuBDK83fV6v83EbDFTKhnjWNVOfDt0Owo3j7/X2H1M/mXCymCeYWiIErJmVNRrdLzJ65H7gy
+	qNVFYwIoN15AzubAH0OTRXarSV8GrbAHWn+Ins2hGwTZYQDLHWnU1HNbPcXNY4ryADJTtyo/C5zpV
+	Q0aZiZmKNTwDJ0Fp2ixO/SEZbCKIO65VQ4F8FSX3v8c0Yhw+nMwX57Q0ssVv40TaL2Ci7YzpEG6h0
+	ptKpTOMRQOcreLTte88Llnj2tpevHiEW8W97GIDdWPYHlQdVyqEX3hsQV8DvhPI3s+llpyEpECO5c
+	Ql7gAFBA==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Dave Jones <s.dave.jones@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/6] ARM: dts: rockchip: Add Luckfox Lyra boards
+Date: Sun, 29 Nov 2026 19:00:06 +0100
+Message-ID: <179597519567.476244.3230022640556244049.b4-ty@b4>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261125214421.1580359-1-jonas@kwiboo.se>
+References: <20261125214421.1580359-1-jonas@kwiboo.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,49 +74,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] ipvlan: update port flags only after
- ipvlan_set_port_mode() succeeds
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179597521124.2381430.12587432311065387750.git-patchwork-notify@kernel.org>
-Date: Sun, 29 Nov 2026 18:00:11 +0000
-References: <20261120032438.18789-1-sunwenbo@cmss.chinamobile.com>
-In-Reply-To: <20261120032438.18789-1-sunwenbo@cmss.chinamobile.com>
-To: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
-Cc: maheshb@google.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- hangbin.liu@linux.dev, liuhangbin@kylinos.cn, kuniyu@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 1342116488@qq.com
 
-Hello:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Fri, 20 Nov 2026 11:24:38 +0800 you wrote:
-> In ipvlan_link_new(), port->flags is updated before calling
-> ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
-> when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
-> calls unregister_netdevice(dev) via unlink_netdev.
+On Wed, 25 Nov 2026 21:44:12 +0000, Jonas Karlman wrote:
+> This series adds initial devicetree for Rockchip RK3506 SoC and initial
+> support for Luckfox Lyra board family [1].
 > 
-> While unregister_netdevice(dev) destroys the port when creating the
-> first ipvlan device on a lower interface, struct ipvl_port is shared
-> across all ipvlan interfaces on the same lower device (tracked via
-> port->count). If another ipvlan interface already exists,
-> unregister_netdevice(dev) only drops the extra reference and leaves the
-> shared port alive with the updated port->flags, unintentionally altering
-> the flags of existing ipvlan interfaces.
+> The Luckfox Lyra board family use different RK3506 SoC variants, i.e. Lyra
+> and Lyra Plus both use RK3506G2 and Lyra Ultra and Lyra Zero W both use the
+> RK3506B variant.
 > 
 > [...]
 
-Here is the summary with links:
-  - [net,v3] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
-    https://git.kernel.org/netdev/net/c/2dc773eeace2
+Applied, thanks!
 
-You are awesome, thank you!
+[1/6] dt-bindings: soc: rockchip: grf: Add RK3506 compatibles
+      commit: f752ed13792eaa2efa42de3d7c4c1643ddffb877
+[2/6] ARM: dts: rockchip: Add support for RK3506
+      commit: cded8e47d77ac1b19a5c8ba1b4f4fc99245505e2
+[3/6] dt-bindings: arm: rockchip: Add Luckfox Lyra boards
+      commit: 9ae65871cca64bdca80d19a09334925ae1ea65f6
+[4/6] ARM: dts: rockchip: Add Luckfox Lyra and Lyra Plus boards
+      commit: 1ab9d2d5f144d221e4ded309c111a92b7a9e2910
+[5/6] ARM: dts: rockchip: Add Luckfox Lyra Ultra board
+      commit: db7c31e8a3341691fede23df4abc66c6aff37396
+[6/6] ARM: dts: rockchip: Add Luckfox Lyra Zero W board
+      commit: ad85370024767a4e79ef77e960b32e4e2bcffb68
+
+Best regards,
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Heiko Stuebner <heiko@sntech.de>
