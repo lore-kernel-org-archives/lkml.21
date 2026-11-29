@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795980822;
-	b=3qteR9SSc0Wf4IZxce7mAGqbePvLp+kr4U//jN5CO0pFrG1AVfawUcgx5aiKqTyEIcsV
-	 3KQk5lfvlyJiMbz0CPOtZ8A9KEHTjT8MoWMqOIZC7SxDrCwvQvbY7qYJXC0XqFJ7Da6JA
-	 9tHgtp+fuzZXNfKkyZyS5OHZ2WQ6EQgbtQOof7KC3edswKPi1ycW96Zp2mmE/Rz3aLQHq
-	 lX7s4MDiy7UoQlNKwkXpZ9SoeKku6PWuBSbbeRsT1odK1Py2iml9AWd/od0kyEqeWTlj5
-	 qqkT4qGDr4EqQ5B5ZuAFZN7xqPD+vmvqb8dV6RlmTY8UesHGOZp9eWaPKRWBkixs1MQ==
+	t=1795980823;
+	b=4P8ByOyZVAwB0AmH6fluTCBT3uh/7IReAkGUg2Kxx+V0zFluwEsC8ZZ39CC+dApqemcN
+	 JSSIQinxVcqzH+ffi/PDmQuCnSqkiyX4rc2vNXMHNh6oE4y2ALUZoLMUrj0ZOFiZQjOmT
+	 DQbZ+PYayIgY1a944p+upQrU9VGYaeldtX6QEizglyWr0BSxR/MvgK3eIcMlVlEv311fS
+	 hc9N1blKjCZN28FSOO+TyPTRneXr59c0WwekjhiPdmhmPyv3nDzsAOrUMUd4D7Rks/piU
+	 7Oipw1Y1J25L3aU6pWA1O5AKQo8sLj792mqgXaMplmmjer20qU0kXUFuzpz/HihWBSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795980822;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 Subject:To:Cc:MIME-Version:Content-Type:Content-Disposition:
-	 User-Agent;
-	bh=w4eycyPZ30q4HqzEWFGnzXIU8Gqwx6feKydkfwcJCwk=;
-	b=zumi4QgN0B2l2k4Idl40Yvxt+PCKHqlDRSuHojH/PtUGqC6c5eEgJosfgDwchIp7gHNS
-	 qAIp6rFVihM4hZwGrJRTxDtWUFw2Hb8jXk3mF5Ni/k1eNwBkEgHZMecQvo/RkEFFrQUgi
-	 h21RclCy9Yr1fZC9zjb7cxIAOcDfgB+P2+Pwa4WnAZMUI7IEutCRO4Zlf7YONHNLLrQSF
-	 bWI0F0kEbOR28qdYOyQhVSpkUBh51BVlk7j3M51Rf1kzdJUEyZWZvtrMO2JDkAAu2/EnZ
-	 zmsWS6Uwuu6SfRzTh8Ry3w/uQyKtDGNLCbQ/lTpqMj3C2ob6U1majATVdQj12H7dl3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980823;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6GF2CkmL4qExdNe/f3P/JghK6nSR5bwiUpIvJOdJy7o=;
+	b=EOiX6kMjnzajr66VpLWDCouZcMA618kwWGeQ/MuGgJhhmfKf1tee9uIkTq68vs37e1Hv
+	 SE+oJiqfVKJ7aghLTywXortg3Hmo2/6QWiHYylOAq2bcMuu0Qoxs5yi7v3Q5b9l9lCkvt
+	 hy5O1WYmAvfi9DFzXyLFTXbuJYWxPIuc9YWw9/cxf3y1Iij3ffWUrDOmBG+aMoSb8Af7F
+	 4RoBgOrCgoilGL6OWt424DKlLKivuliWSBXfOskMBddKuRl7HIfAJQREnZTwZC2u/iZqH
+	 6M1DOBimmDOAnoiiuWT/xdTf1W922fFXqOP2MaiJ/eb/31fufVtfJzm873KUaktF77A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="DIvjPf/S";
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYFdqqCE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC1E606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:33:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CC1E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD222606A32C;
+	Sun, 29 Nov 2026 19:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=DIvjPf/S
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67990a45e02so9812748d50.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:33:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795980821; x=1796585621; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=w4eycyPZ30q4HqzEWFGnzXIU8Gqwx6feKydkfwcJCwk=;
-        b=DIvjPf/SYy5gZ4hUDU80gmbmGwOz/lhqs+w6voB86OKp3vi1CgX/Sv/CWB5YhPS41T
-         oFCQjVbD5fTj0RbFbKOzG7pwL0E3PLztIOZ0DuD/Hqwt2JfCsUIkiD0f2SdkjK2gfQSm
-         hANAc+9IMy1JJu9Spx1cyPq5JINyhh1dM4QZ4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980821; x=1796585621;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=w4eycyPZ30q4HqzEWFGnzXIU8Gqwx6feKydkfwcJCwk=;
-        b=yr7DIf0a1eGcheXDQqKr6PeqhvoG+7wU7VO12ksp9CxD8nPIFUhiIPdSsjMGFqoKxG
-         uU0H3vkvij5jfGuliRPgP0BMxAPqBXtpqq4MP6ehL0fl3FhNZRgYs6iTi37oTG7v+N3c
-         VMGSbNwhTG8FVPiUY7vgCbcUURWoBpO4phVKk/Z0DyNeDlkeS4KE3eFxlUyRJhEjj+jJ
-         Wtg3gR0tC1IVd724RgKz2hyiHTgu9i6w3i6bthj/G1lx8v/70t5X6KWn2xmo9Tiz1MYk
-         teqqkPjtdOyhcDI7ic33keo6roq5os4XGvyd7xaLIoqkxWagIjHXAaabNP98mVmR/Ww+
-         6Z0A==
-X-Gm-Message-State: APuU4Z/+m10nW2YInXx69Avl0iOmPNlV5KiKKm9K0LIAdt6cXtJTTpWS
-	eXKsJZzrMvyfY4hUkAjUH2daAHg5nzxQ+SF2gIA5JvLlxzJVt2M06FQSygxQXra/PJiOU+tcYIH
-	m5k8ImrEM8rIzmq66Ew==
-X-Gm-Gg: AZFdTZfRPiiHwqEO7ircEtDqu92f4yZ7lN6Zm/yuSy+/gjWGnVcgdnJoxRglhB6AQA5
-	A/DOXCCQqJ2H5VvsYFq4uXpjtpZI4aqavq43ftxdDYjSdsTDATfTVeGdy1zZiaJ/o+hNaYUkLcy
-	qOC5CdiZneBVYA9gMQyggjAmFmbTDbHmOw737N0XF6ucPAZtUoBEcldzjDrSjWEH/QP/LuBS0Bv
-	BWweB0qKt0GJfqSnlgbpzPFB8ch6ehaVExkgK6qqguwCYsRI2zSfzjD85A8JyCayBuJ68En2NSO
-	xoOaCrQE4RhYzNH043HOpL7H3PZb+z/95lgWaIyS/pYqU9r89w+vZXr5tOiDq/SfmV9XTyp1d40
-	nIYvzQ4nj6aXAsILBXVsMLQpUFvcW2hZm5wiA4X9QJMpyyjo4BdRB6VnDKTtPMaXBzzTqLvo+hV
-	vS9s9hf6scS3WPk6so7ribedJmYokkP0RYP0lWAXb8kdBXnN5eU6sl33IIhkLPcQsVXVag1ax0Q
-	z6Wn6f9VQfQpv8yvWWeOSV/qLMg3CgCs33Chw43DS/iFyKx9oCEx0U9FxLxxtbpWDN2NzGu/uzv
-	z5Y2YKPqUunD125bVKnDuxqgC9OMEK5JlIrsTWknskYK438iJB2qezVHBctHhLC/lzIwwXRTLX+
-	naJ4KLw05iiI4J58bDv0/8a8CBOLTfiPbdGgAcGKS7/Q1bZrQ5ueaahqeLtMhIuG9csgSDaKMnK
-	Q0X2Yzd1gcznvcDF4qjDWAQnUS98rJlnhMFtPWThY53bKP68vXekeVl3EHeG+CoTysADiB+Gw6d
-	Xo0yXnRED19jgH2EPAMsi26UlhBXYVJXUebZvqEVeTX
-X-Received: by 2002:a05:690e:47a0:20b0:671:70d2:5284 with SMTP id 956f58d0204a3-67df4463f33mr10546082d50.71.1795980821261;
-        Sun, 29 Nov 2026 11:33:41 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33e01e1sm14145006d50.23.2026.11.29.11.33.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:33:40 -0800 (PST)
-Date: Sun, 29 Nov 2026 11:33:39 -0800
-Message-ID: <cover.1795963468.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 0/2] comedi: honour VMA protections in comedi_mmap()
-To: Ian Abbott <abbotti@mev.co.uk>,
-    H Hartley Sweeten <hsweeten@visionengravers.com>
-Cc: linux-kernel@vger.kernel.org,
-    Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYFdqqCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8E01F00896;
+	Sun, 29 Nov 2026 19:33:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795980823;
+	bh=6GF2CkmL4qExdNe/f3P/JghK6nSR5bwiUpIvJOdJy7o=;
+	h=From:Subject:Date:To:Cc;
+	b=fYFdqqCEuKvSDxsPj2nAfz+DGqcV9zxpLQV4LJyVf0+x4+KceMlX3ZNyetscpOywq
+	 B8DOyyq6Q2K89vqYH2QFeyC1tCzsFF88gSaLw8U2Vfwr1A280rzW0iE4W731Cb+gTX
+	 jQ/FauuQ9BpqD7upFs5ibULggQjH5UC8/0mz+e9+sqZELiHeY0RQ2uxSqj3ocuXrDq
+	 zpBk0lUl068w7sGu5BmXgupJlyxeHgxf+Z4YV5fEMk/rvlaAFBP3lJOGUh1M9n0GJ4
+	 noSnSXNnGf63YANienhIDBB4wJfma/qjlUimGmfbI4UIz/lQrSgSRoF0HJhMqzpzuS
+	 k+/9vK0XCVTGw==
+From: Joshua Crofts <crofts@kernel.org>
+Subject: [PATCH v2 0/2] iio: gyro: header cleanups
+Date: Sun, 29 Nov 2026 20:33:35 +0100
+Message-Id: <20261129-gyro-kernel-header-removal-v2-0-f5e25f2b64c4@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,32 +53,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTQ6CMBCG4auQWTumLekArryHYcHPCI1IzdQ0E
+ sLdrRi3Lt8vk2dWCCyOA5yyFYSjC87PKcwhg25s5oHR9anBKENaG4XDIh5vLDNPOHLTs6Dw3cd
+ mwoKLjsuWFFmCBDyEr+6145c69ejC08uy/4r6s/5Y+4+NGhVWVLU5E5V9bs/fu6OXAept2969L
+ 464xQAAAA==
+X-Change-ID: 20261120-gyro-kernel-header-removal-7e7ce8b60656
+To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Michael Hennerich <Michael.Hennerich@analog.com>, 
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Nishant Malpani <nish.malpani25@gmail.com>
+Cc: linux@analog.com, linux-iio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795980820; l=788;
+ i=crofts@kernel.org; s=20261015; h=from:subject:message-id;
+ bh=v8ZjlgZLs9hRmh1OKX7TQsOf6TyJVJ6J9I4CHWc+P4k=;
+ b=XYs9bAKMwiK8YoK/YeGeOV7m3UID7NQiRWRoZxfTrHmhnnVjk2QzcLyr6vNavka8uokdg3LME
+ RW8B7iqevpnB18Rn54EFSaEmsYjEsX+EkzmeMyZ1W+8cvzxT3Lc/2lk
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=RTDOoVwgeL4oFdASj9U+cxJuIjXuXk73zkjnGOJKbEo=
 
-comedi_mmap() maps buffers that weren't allocated for DMA with
-PAGE_SHARED, so the pages are writable no matter how they were mapped.
-That means anyone who can open a comedi device read-only can map its
-buffer with PROT_READ and overwrite the samples in it.
+Remove any kernel.h occurences in gyro/ and update the headers in
+accordance with IWYU (at least loosely).
 
-Patch 1 fixes that by passing vma->vm_page_prot to remap_pfn_range(),
-as the DMA path already does through dma_mmap_coherent().
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+Changes in v2:
+- Address Sashiko review: a few missing and unused includes.
+- Link to v1: https://lore.kernel.org/r/20261125-gyro-kernel-header-removal-v1-0-969b3e668d35@kernel.org
 
-Patch 2 rejects MAP_PRIVATE mappings, which comedi_mmap() can't set up
-properly anyway: a mapping of more than one page already fails with
--EINVAL, and a single page one ends up with a vm_pgoff that
-comedi_vm_access() can't use.
+---
+Joshua Crofts (2):
+      iio: gyro: adis16080: apply iwyu principle
+      iio: gyro: adis16136: apply iwyu principle
 
-Chris Down (2):
-  comedi: Prevent writes to the buffer through read-only mappings
-  comedi: Reject MAP_PRIVATE mappings of the buffer
+ drivers/iio/gyro/adis16080.c | 13 ++++++++-----
+ drivers/iio/gyro/adis16136.c | 12 +++++++++---
+ 2 files changed, 17 insertions(+), 8 deletions(-)
+---
+base-commit: a6d01d696125566b722cde7293fb1735b7866be1
+change-id: 20261120-gyro-kernel-header-removal-7e7ce8b60656
 
- drivers/comedi/comedi_fops.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-
-base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
+Best regards,
 -- 
-2.56.1
+Joshua Crofts
 
