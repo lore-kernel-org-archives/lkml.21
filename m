@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987661;
-	b=yR5kd0biLC4mDlU++nQ0nheM284iDAigdMz5tpJpDg5eo7C5LSUEeEDlHL+nq2z8791i
-	 0rnIy435tPwg05gAhS4E8NxTxJWMvmRXXC8yf6nQwH5W2wICXoDImHBHxQYCpzQsO+gap
-	 QZaRuEMg927XgZe4Qq6yJ+QZmQoK4qH/hP0zmtQUz8CNPPUmRThek0sChwVsJhof7jgHX
-	 1Gpgu8ieHBKfJWGlt2sEhYDC5cjJXG5XwlpTUnbH1tgqXaW/ZMVJIvUthDrXwDu+37kbc
-	 diN9FXK4ejmoJNButoVnvTwwNi7TWC54ey4cdV1IVhahhEigdP3vmXY2t9X5wRsnJPw==
+	t=1795987662;
+	b=McuDolJ3nD3aj2diHnkPb9QiWPTtnOGHM7RnN8YI2kpkMaldVLwXnb5C7LkfqKiyqorR
+	 csml7wDK0ZO9mIlWVqZEKw23+Wor/edoBOZowQ4wodA1XedZQsKNhoeFAEeljvUJiP8VC
+	 t2TdKMYKwJvhEgOKdrpUwoNBb3saHY/J1aeLw/6WNHn5vntCZ7OIxPifWytndgVUo9FXf
+	 sBVkFqKCagAnAD1QWiAFK9g+pR9T+F+mkKUA4DOtNnGlcS4tIP0Pa4a9HzSfJOSklonGi
+	 ECm8C5J3nemtDcxhYrGSAM/fsZeOz9NKJEgNdbAULx8k4TM5aWG0/0saQJAktK6K7tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+lgy90frHUVIhanQ8+PjG5uNZFYhV+/9T7ZVgiG4pkA=;
-	b=H600kkF3irvUtHBNSC+NPlDcuZg1+ThexTXs/0xhoWPabJTcngjUvbQ4lLP7GuslMiB0
-	 csK8bimtqfUgC7Z6YJjTS8HYTeBLPL1Fc8+uOFzbo+ETSrzl68dLYKtWgvWKcQgeAnFkj
-	 0E3+uhrIfCqCCVz2FTuIOi7/yd7Pf5Lt0euqRGjP4FDvTSANJ3ty0zXfZAFxgtYahAiYl
-	 nNLV2ISuSp/zsXHwiaJrXjFWxl0t0Yv6rfkRvEg4z93aUVF5WHbVfMR8deqzgBWSsvqnK
-	 FfWM153VbqT+ht6De19WxbOsy59KbUCf12LkV8OJEbENySolL6U/19WKHpu+vRoUNJw==
+	bh=TeIi09Y+/HFn+YPw4tgVG9g8NYvFZFGltbgTxwwi4Zo=;
+	b=oY48QrrnE/XcOFxlaVTQWhqJF+4+4TX81wMkT3VSCW73PJaP0ryBov/hsk5rAb8tU+JK
+	 HfoXEttgNBMfC4DCcB5Rh93wpInbQbY7OFE+sSvWj4f/beK+gadrUb+0daqt8rlM2krnq
+	 zXLzoaePNgZDmNWI67cmC9Tngkjhl87o6AIx2gWShOhxi0iCHjrTjOke/SgDnq1a2Slnb
+	 xJzhWUU1oyh5q2V/yEGGLBDE+dNhn6d/F834R7pxkwb929SqQQBGTznB1wREqG8PYi505
+	 XDWSizejvpMskHcTGhbjEeZ7ndfqYk4C9NBw7tnf97dgGdrePaphcJeLrWf9BVbc8cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EcjNgV5M;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMfl4o00;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E224E606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:27:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E224E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC108606A33D
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC108606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EcjNgV5M
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso4325339f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:27:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gMfl4o00
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso90384365e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:27:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795987659; x=1796592459; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795987660; x=1796592460; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+lgy90frHUVIhanQ8+PjG5uNZFYhV+/9T7ZVgiG4pkA=;
-        b=EcjNgV5MNbYaAPWyIHfQx0a4VNqnhoRMId105Kw4jLOKacfIpVKXnSwRc1xOqjgeSA
-         FVGK8RgdLfDTl++ADj6mbahMoZ54KZRs5HctHjnUrHJgvxQohGd83DsedSYSRvfsvfw2
-         20poOGaK6GZ52Ohalu164g/suIW+imeDkfuff7R8oeesIsYkAGJMeE5K8VLhmwARMRyw
-         60xP7+UOExZCuDoB/NixQDom3XgbnkROySMVs6YjpM0/lLoFtRTWUlVAcdufXtm4JV3D
-         3/A9G6Hes+6+z90RyZITRtZBJ1ef9WEQV1fwGE4TNGcJNA+CeUqIUbEJgkBUKqJsoKxj
-         uH7Q==
+        bh=TeIi09Y+/HFn+YPw4tgVG9g8NYvFZFGltbgTxwwi4Zo=;
+        b=gMfl4o001l8Xj27ZGpImcLERIkn/DxlwkLWMFxYs+LCA25mjkox6atb8gp5rthnn9E
+         Sp5SB31b7wHlHdavspGgAN5ZQle9zqEThyRi3uaVHqwXqh/DO+raC560VGiWXwcj5D0m
+         AHiahSM2PALauzmeaTYxJrBDlDqC/57nXTduoGG9rIuUCpeHHgpoZNaB9RJV6R2F9xA3
+         y1pHHU7RJO8Z23tMyzPNCiaXObKMSpPo5zAiCtSnbDTBUkMUgOJS8KiEREQIpKwoMscq
+         AMXqxOQLUv2oh6fwIEhPvrvxOboXlMXiE39GhW7n7xl8EPMwHs7wbfIVYNA7XF5o2eE1
+         8I7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987659; x=1796592459;
+        d=1e100.net; s=20260707; t=1795987660; x=1796592460;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+lgy90frHUVIhanQ8+PjG5uNZFYhV+/9T7ZVgiG4pkA=;
-        b=bYlnqAK18BVNKZx/sJ0aRDBIMDzvyvc6uKOuJ5QDUxw9UFl2ClNe/J0oepff1D85pv
-         0OZpOaSD1v3fZ3KC//mqAtXN4Zh3pskuPUwIfBefEHY0cUQ9vSsng/3czZpCe43AoAOg
-         i2WrnbKU7OW9ohkvMG+YdA/vS7G8VUUy2B9thz5GMm/F79RIbSCwcz4ydocDpfBSewmQ
-         ePsTSETlE6+ka9o2GTZ+0Np7AbkmwhIBUJZDYQJnD83gr86ws9JgI7467mRM9vnst+NP
-         YiQRaCg2qaUI5iNxtPAd6IV/qzmkdlB7ChCi41/aJfvWvsYEFQXLPKVjGZeMPBn6/SVn
-         Uduw==
-X-Forwarded-Encrypted: i=1; AL+hErHBQEW1WPY27oQTvX7g/yK1R4tZcBF+132hbHIUow1M9IcUEfstYBi5ftAY+A5A1M7GDV9HsaLNlxeY4KU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8okrzsYK/K2Ty23BYfvu2AybJkHbw6NxDpXdPfCIFs764lsJjN
-	Gj7EOkjLO9xvtr4hWnKYGKUwALPwsa68QRuG7ZlYiH23V+dtyit8G571
-X-Gm-Gg: AZFdTZcEIwNbit0D3+z5wphtgAXQZQtdI5nMYCbKCRO74ztGd08F5iLFu9Fj5ngYDAT
-	NNgj+YEbEmLQkrpda22cpRc8MimV7M86CLKPkQs15WqIqmSjnQo+ClDLRyr9u2Fvz+8C5O94nWX
-	Uh6HKPtj5tFYUwC2dY+Y4ZEtMief1OLLIfxDiCvkNvY4VgmQZ9wYZZHn/5O/I3e4XF/01y+IllB
-	wsJvWlr9AGY1tFEQ8NXJ36WVyw10kMrWIXpMjBsOySEhYpvzRZKVbvP3TkY+8j+QtSJpE8mfxNc
-	ycXlvIR6EjLB4PJiXF9vbDLLhRwapyEDL5coTXKzXRXJEB81PaU6hdTIUoCKMqzc58uYxThJL3B
-	QBD9+O2+ttpthrQPVbBBELe8ClCqRvq0mvztFBGTECTpSvswZnZxAx7iNNUYMUND1y2ffgUtIp6
-	sPQzo5qVUll5lJTkyIZgPmj40u+MXQLNnVYEGW0PHEFIWjhW7EH1ybzz4s/n4GgaZ02kAyKpW4X
-	JbJHW6ZzwiNnq11XKCTAo0lx3KfL0zgZpuMoRfh+GWCNRadnWkgw1EZYnIWRy/3L0g7CjppRKF3
-	pwBbloooJsOCgI/PV61Qh0YUdLz7HG3bAxcNa6CA1XDRoo8qdyjHPfQFknfFBqC9PSNT1V/xgmj
-	6lN9jyI4fUsC0GA==
-X-Received: by 2002:a05:6000:26ca:b0:498:c3fa:5ca9 with SMTP id ffacd0b85a97d-4abaf7402a9mr55347128f8f.20.1795987659161;
-        Sun, 29 Nov 2026 13:27:39 -0800 (PST)
+        bh=TeIi09Y+/HFn+YPw4tgVG9g8NYvFZFGltbgTxwwi4Zo=;
+        b=CzXRHxEuI4ZzQjrJ8En5Zx0rvVYBGUq8mxsAY2vE3VGIB+Wz4nRRRGVZ7pw+Wqg6im
+         Wk/2/cM+fm27ljjElNaD8/BhRrmAwDNIwBImXPjAgUPEBUR+S9L75Xehcy4796Tx+3WR
+         5y5JAAVbNVhYfvLjUeMMOMhvwMUwjnQ+9DaWg6fLGn3Yz8DEgMnDFacF98uTCFDbN1A2
+         CwCRhFV4FRldDvVpOgBkp14lJ3foOuHNH1R7GXROLp9L2m/AkvQ+5OiNEPU4Zlg/fKjk
+         JsSg7VqUJaGvOzH5z5ojn3avtR0dCsn/Y8nxCYHSC/X3Jmn+byu4j1UreUnBfcjwlZcc
+         n0cQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGVO8wqxqG6ZVdiGWlv9RD5YPs5N4+vyxOiulYt/QxixMnXDc5GIKnBGP2qvbSL8EHd+sb3d/BGz7X33s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tmYUyog9NBzslwG0EjFbqN7a858M4/zxn4Kn7l5betAbN+1Rz
+	V2/ghCdOBovQB+6QiRsyEx5Gf07F0NjrYLcN9phPmscXf9mTjELhc6GQ
+X-Gm-Gg: AZFdTZduDh5neWs73XFb2IxEKAZdGkBA/MoxnJdYl9qsz028X2lCTFy3QlwKRaWBLLm
+	vHewSvXkXDpn0hnmrX9a7HWt2no8GIeeMXAzB4SzgPgLqtKYd/oN+2Yh5k1xZtTvB6xttZbIy1j
+	3SsFpLTmeY1E+A7YjALRcoOkkH/mvz4voyJ9MuiGGlwn0n6nEgTCE4XFzSAgaSjse+9ypqRhta8
+	Ibw1i2bpT5U1a6TbE0+51jemd7ZR4wczakSLIXhUWh7K+J+FTP5xMt4vZGjdOB+pfEd97+VM7w/
+	NLmsUILDQRngsf0FKb5aPIAZ6+nc/2X7kMQPcev6dr9r4fXZyGeMW/np1HOt9vEIEioV+OdXuIp
+	8nqbDDNU2fPROjy6CVXaY7xb96/6qp7gNNE4gLgwbmM0i0oc2YlTHGF5HBzl6mhOAcrsFzzDA6U
+	KajQKTo4zS5g1IXMR+AQFROf6UC8uXKsi9IS1byuxMi9ktd5ffrt4wbXD8jl+bjGSfaAnL+D6Bx
+	q0StTEX9ZIBlG8u7GPJsVUh7TrgvJ+riq77HBjl4a/2fshtIFZpUeZnUPcmcviH2FWhf5j+GRDF
+	uEEunNYQVrjYmpk9HR3iGMfiQFiTXLxEEEbMYBnxYCDarP7hOKa52XnEKu5lkDjpbO66brJCr3m
+	fQrvByKZH9qKuIA==
+X-Received: by 2002:a05:600c:1911:b0:4a2:150f:1607 with SMTP id 5b1f17b1804b1-4bb8880a584mr630784215e9.13.1795987660133;
+        Sun, 29 Nov 2026 13:27:40 -0800 (PST)
 Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm61090172f8f.48.2026.11.29.13.27.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm61090172f8f.48.2026.11.29.13.27.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:27:38 -0800 (PST)
+        Sun, 29 Nov 2026 13:27:39 -0800 (PST)
 From: David Carlier <devnexen@gmail.com>
 To: Christian Brauner <brauner@kernel.org>,
 	Shuah Khan <shuah@kernel.org>
@@ -88,9 +88,9 @@ Cc: Oleg Nesterov <oleg@redhat.com>,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	David Carlier <devnexen@gmail.com>
-Subject: [RFC PATCH 1/2] pidfd: add PIDFD_GETFD_NO_SELF to pidfd_getfd()
-Date: Sun, 29 Nov 2026 21:27:31 +0000
-Message-ID: <20261129212732.805592-2-devnexen@gmail.com>
+Subject: [RFC PATCH 2/2] selftests/pidfd: test PIDFD_GETFD_NO_SELF
+Date: Sun, 29 Nov 2026 21:27:32 +0000
+Message-ID: <20261129212732.805592-3-devnexen@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
 References: <20261129212732.805592-1-devnexen@gmail.com>
@@ -105,124 +105,233 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pidfd_getfd() on a task that shares our fd table just duplicates one of
-our own descriptors, behind the back of whatever code owns it. That is
-the only thing stopping the Rust standard library from exposing the
-syscall as a safe function.
+Check that pidfd_getfd() with PIDFD_GETFD_NO_SELF fails with ELOOP for
+the caller's own process, for a sibling thread and for a CLONE_FILES
+child, and that it succeeds for a forked child and for a CLONE_FILES
+child once it has unshared its file descriptor table.
 
-Add PIDFD_GETFD_NO_SELF to refuse such a target with ELOOP. This covers
-the caller, its threads and any CLONE_FILES task that has not unshared.
-
-A task can stop sharing an fd table but never start sharing an existing
-one, so the check cannot be raced.
+The existing flags_set test passed 1 as an invalid flag value. That is
+now PIDFD_GETFD_NO_SELF, so pass the remaining bits instead.
 
 Signed-off-by: David Carlier <devnexen@gmail.com>
 ---
- include/uapi/linux/pidfd.h |  3 +++
- kernel/pid.c               | 29 ++++++++++++++++++++++-------
- 2 files changed, 25 insertions(+), 7 deletions(-)
+ tools/testing/selftests/pidfd/pidfd.h         |   4 +
+ .../selftests/pidfd/pidfd_getfd_test.c        | 177 +++++++++++++++++-
+ 2 files changed, 180 insertions(+), 1 deletion(-)
 
-diff --git a/include/uapi/linux/pidfd.h b/include/uapi/linux/pidfd.h
-index 95ce1819f423..4c3357601cd5 100644
---- a/include/uapi/linux/pidfd.h
-+++ b/include/uapi/linux/pidfd.h
-@@ -21,6 +21,9 @@
- #define PIDFD_SIGNAL_THREAD_GROUP	(1UL << 1)
- #define PIDFD_SIGNAL_PROCESS_GROUP	(1UL << 2)
+diff --git a/tools/testing/selftests/pidfd/pidfd.h b/tools/testing/selftests/pidfd/pidfd.h
+index cf146d327334..001d616218cf 100644
+--- a/tools/testing/selftests/pidfd/pidfd.h
++++ b/tools/testing/selftests/pidfd/pidfd.h
+@@ -196,6 +196,10 @@
+ #define PIDFD_THREAD O_EXCL
+ #endif
  
-+/* Flags for pidfd_getfd(). */
-+#define PIDFD_GETFD_NO_SELF		(1UL << 0) /* Fail if target shares caller's fd table */
++#ifndef PIDFD_GETFD_NO_SELF
++#define PIDFD_GETFD_NO_SELF (1UL << 0) /* Fail if target shares caller's fd table */
++#endif
 +
- /* Flags for pidfd_info. */
- #define PIDFD_INFO_PID			(1UL << 0) /* Always returned, even if not requested */
- #define PIDFD_INFO_CREDS		(1UL << 1) /* Always returned, even if not requested */
-diff --git a/kernel/pid.c b/kernel/pid.c
-index 530aa93d6fdb..e312b4d1b108 100644
---- a/kernel/pid.c
-+++ b/kernel/pid.c
-@@ -874,7 +874,18 @@ static __init int pid_namespace_sysctl_init(void)
+ struct pidfd_info {
+ 	__u64 mask;
+ 	__u64 cgroupid;
+diff --git a/tools/testing/selftests/pidfd/pidfd_getfd_test.c b/tools/testing/selftests/pidfd/pidfd_getfd_test.c
+index ea45b37001b0..2c858a70a50b 100644
+--- a/tools/testing/selftests/pidfd/pidfd_getfd_test.c
++++ b/tools/testing/selftests/pidfd/pidfd_getfd_test.c
+@@ -6,6 +6,7 @@
+ #include <limits.h>
+ #include <linux/types.h>
+ #include <poll.h>
++#include <pthread.h>
+ #include <sched.h>
+ #include <signal.h>
+ #include <stdio.h>
+@@ -237,10 +238,184 @@ TEST_F(child, test_unknown_fd)
+ 
+ TEST(flags_set)
+ {
+-	ASSERT_EQ(-1, sys_pidfd_getfd(0, 0, 1));
++	ASSERT_EQ(-1, sys_pidfd_getfd(0, 0, (int)~PIDFD_GETFD_NO_SELF));
+ 	EXPECT_EQ(errno, EINVAL);
  }
- subsys_initcall(pid_namespace_sysctl_init);
  
--static struct file *__pidfd_fget(struct task_struct *task, int fd)
-+static bool pidfd_shares_files(struct task_struct *task)
++/*
++ * A kernel that does not know PIDFD_GETFD_NO_SELF rejects it with EINVAL
++ * before looking at the pidfd.
++ */
++static bool no_self_supported(void)
 +{
-+	bool same;
-+
-+	task_lock(task);
-+	same = task->files == current->files;
-+	task_unlock(task);
-+	return same;
++	return !(sys_pidfd_getfd(-1, 0, PIDFD_GETFD_NO_SELF) < 0 &&
++		 errno == EINVAL);
 +}
 +
-+static struct file *__pidfd_fget(struct task_struct *task, int fd,
-+				 unsigned int flags)
++TEST_F(child, no_self_other_process)
++{
++	int fd;
++
++	if (!no_self_supported())
++		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
++
++	/* A forked child has its own fd table, so the flag does not apply. */
++	fd = sys_pidfd_getfd(self->pidfd, self->remote_fd, PIDFD_GETFD_NO_SELF);
++	ASSERT_GE(fd, 0);
++
++	close(fd);
++}
++
++TEST(no_self_own_process)
++{
++	int pidfd, memfd, fd;
++
++	if (!no_self_supported())
++		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
++
++	memfd = sys_memfd_create("test", 0);
++	ASSERT_GE(memfd, 0);
++
++	pidfd = sys_pidfd_open(getpid(), 0);
++	ASSERT_GE(pidfd, 0);
++
++	errno = 0;
++	EXPECT_EQ(-1, sys_pidfd_getfd(pidfd, memfd, PIDFD_GETFD_NO_SELF));
++	EXPECT_EQ(ELOOP, errno);
++
++	/* Without the flag the caller can still duplicate its own fd. */
++	fd = sys_pidfd_getfd(pidfd, memfd, 0);
++	EXPECT_GE(fd, 0);
++	if (fd >= 0)
++		close(fd);
++
++	close(pidfd);
++	close(memfd);
++}
++
++struct no_self_thread_args {
++	int tid_fd;
++	int wait_fd;
++};
++
++static void *no_self_thread_fn(void *data)
++{
++	struct no_self_thread_args *args = data;
++	pid_t tid = syscall(__NR_gettid);
++	char c;
++
++	if (write(args->tid_fd, &tid, sizeof(tid)) != sizeof(tid))
++		return NULL;
++
++	/* Stay alive until the main thread is done with our pidfd. */
++	if (read(args->wait_fd, &c, 1) < 0)
++		return NULL;
++
++	return NULL;
++}
++
++TEST(no_self_thread)
++{
++	struct no_self_thread_args args;
++	int tid_pipe[2], wait_pipe[2];
++	int pidfd, fd, err;
++	pthread_t thread;
++	pid_t tid;
++
++	if (!no_self_supported())
++		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
++
++	ASSERT_EQ(0, pipe(tid_pipe));
++	ASSERT_EQ(0, pipe(wait_pipe));
++	args.tid_fd = tid_pipe[1];
++	args.wait_fd = wait_pipe[0];
++
++	ASSERT_EQ(0, pthread_create(&thread, NULL, no_self_thread_fn, &args));
++	ASSERT_EQ(sizeof(tid), read(tid_pipe[0], &tid, sizeof(tid)));
++
++	pidfd = sys_pidfd_open(tid, PIDFD_THREAD);
++	ASSERT_GE(pidfd, 0);
++
++	/* A thread shares the fd table of the caller. */
++	errno = 0;
++	fd = sys_pidfd_getfd(pidfd, wait_pipe[0], PIDFD_GETFD_NO_SELF);
++	err = errno;
++
++	ASSERT_EQ(1, write(wait_pipe[1], "X", 1));
++	ASSERT_EQ(0, pthread_join(thread, NULL));
++
++	EXPECT_EQ(-1, fd);
++	EXPECT_EQ(ELOOP, err);
++
++	close(pidfd);
++}
++
++static int no_self_clone_files_child(int sk)
++{
++	char c;
++
++	if (prctl(PR_SET_PDEATHSIG, SIGKILL))
++		return -1;
++
++	/* The fd table is shared with the parent: do not close anything. */
++	while (recv(sk, &c, 1, 0) == 1) {
++		if (c == 'X')
++			return 0;
++		if (c != 'U' || unshare(CLONE_FILES))
++			return -1;
++		if (send(sk, &c, 1, 0) != 1)
++			return -1;
++	}
++
++	return -1;
++}
++
++TEST(no_self_clone_files)
++{
++	int sk_pair[2], pidfd, memfd, fd;
++	pid_t pid;
++	char c;
++
++	if (!no_self_supported())
++		SKIP(return, "PIDFD_GETFD_NO_SELF not supported");
++
++	ASSERT_EQ(0, socketpair(PF_LOCAL, SOCK_SEQPACKET, 0, sk_pair));
++
++	memfd = sys_memfd_create("test", 0);
++	ASSERT_GE(memfd, 0);
++
++	pid = create_child(&pidfd, CLONE_FILES);
++	ASSERT_GE(pid, 0);
++
++	if (pid == 0) {
++		if (no_self_clone_files_child(sk_pair[1]))
++			_exit(EXIT_FAILURE);
++		_exit(EXIT_SUCCESS);
++	}
++
++	/* A different process, but it shares the fd table of the caller. */
++	errno = 0;
++	EXPECT_EQ(-1, sys_pidfd_getfd(pidfd, memfd, PIDFD_GETFD_NO_SELF));
++	EXPECT_EQ(ELOOP, errno);
++
++	/* Once the child has unshared its fd table it is a valid target. */
++	ASSERT_EQ(1, send(sk_pair[0], "U", 1, 0));
++	ASSERT_EQ(1, recv(sk_pair[0], &c, 1, 0));
++
++	fd = sys_pidfd_getfd(pidfd, memfd, PIDFD_GETFD_NO_SELF);
++	EXPECT_GE(fd, 0);
++	if (fd >= 0)
++		close(fd);
++
++	ASSERT_EQ(1, send(sk_pair[0], "X", 1, 0));
++	EXPECT_EQ(0, wait_for_pid(pid));
++
++	close(pidfd);
++	close(memfd);
++	close(sk_pair[0]);
++	close(sk_pair[1]);
++}
++
+ TEST_F(child, no_strange_EBADF)
  {
- 	struct file *file;
- 	int ret;
-@@ -887,6 +898,8 @@ static struct file *__pidfd_fget(struct task_struct *task, int fd)
- 		file = ERR_PTR(-EPERM);
- 	else if (task->flags & PF_EXITING)
- 		file = ERR_PTR(-ESRCH);
-+	else if ((flags & PIDFD_GETFD_NO_SELF) && pidfd_shares_files(task))
-+		file = ERR_PTR(-ELOOP);
- 	else
- 		file = fget_task(task, fd);
- 
-@@ -914,7 +927,7 @@ static struct file *__pidfd_fget(struct task_struct *task, int fd)
- 	return file;
- }
- 
--static int pidfd_getfd(struct pid *pid, int fd)
-+static int pidfd_getfd(struct pid *pid, int fd, unsigned int flags)
- {
- 	struct task_struct *task;
- 	struct file *file;
-@@ -931,7 +944,7 @@ static int pidfd_getfd(struct pid *pid, int fd)
- 	if (!task)
- 		return -ESRCH;
- 
--	file = __pidfd_fget(task, fd);
-+	file = __pidfd_fget(task, fd, flags);
- 	put_task_struct(task);
- 	if (IS_ERR(file))
- 		return PTR_ERR(file);
-@@ -947,7 +960,7 @@ static int pidfd_getfd(struct pid *pid, int fd)
-  *
-  * @pidfd:	the pidfd file descriptor of the process
-  * @fd:		the file descriptor number to get
-- * @flags:	flags on how to get the fd (reserved)
-+ * @flags:	flags on how to get the fd (PIDFD_GETFD_NO_SELF)
-  *
-  * This syscall gets a copy of a file descriptor from another process
-  * based on the pidfd, and file descriptor number. It requires that
-@@ -956,6 +969,9 @@ static int pidfd_getfd(struct pid *pid, int fd)
-  * The process which is having its file descriptor copied is otherwise
-  * unaffected.
-  *
-+ * If PIDFD_GETFD_NO_SELF is set, the call fails with -ELOOP when the
-+ * process shares its file descriptor table with the caller.
-+ *
-  * Return: On success, a cloexec file descriptor is returned.
-  *         On error, a negative errno number will be returned.
-  */
-@@ -964,8 +980,7 @@ SYSCALL_DEFINE3(pidfd_getfd, int, pidfd, int, fd,
- {
- 	struct pid *pid;
- 
--	/* flags is currently unused - make sure it's unset */
--	if (flags)
-+	if (flags & ~PIDFD_GETFD_NO_SELF)
- 		return -EINVAL;
- 
- 	CLASS(fd, f)(pidfd);
-@@ -976,5 +991,5 @@ SYSCALL_DEFINE3(pidfd_getfd, int, pidfd, int, fd,
- 	if (IS_ERR(pid))
- 		return PTR_ERR(pid);
- 
--	return pidfd_getfd(pid, fd);
-+	return pidfd_getfd(pid, fd, flags);
- }
+ 	struct pollfd fds;
 -- 
 2.55.0
 
