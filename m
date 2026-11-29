@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987399;
-	b=FLJJ+AALHQGm2Psn4n3Xf2qeiNeqIGDAtoCisbZvp7K55Ug5m2PSXYeirsBreDrKsX/9
-	 n2v1RKR+W6T4hs8Pq0jhZBDcbNFPNoXkOy5sapwfA0vkrOOxrFoIgGbf31SrSbNP8dZYd
-	 PrTN8dn4Wn/axlKD2+FeG3fJkZ32gVcqiJcoRJQ4+g493QM8YPr+v17+AWrkDCzVRefLo
-	 hfHMgV6sgZnxcQWJRJduiqI8r6Tj7GmE3R6Dhu7r9VoK4wNWn0PpsxObZTLS/iJEfqkHl
-	 xHRgs6BDlAFSv3eeihJMsPVilEnO1xLpGpN2hoL//+Vbe5PRWLtTgxKz0SssXBhPkfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987399;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=36ckgAOxHhtIN4RdTTBLnmFcQ1nPO9ZJdEKoPg4v404=;
-	b=4R30yi5uDvfrD6OZHVWJsCsmZ2ar7tq/9OssEWS3rgYqNJ6cNCjlw3kFTKEF2/9pD5gw
-	 NtrUNK39w4oFH1ija+X38WC2rL0R2vaN6acz18Wqe3KKr/8vC6fZaR3ianxG4myMcnQv9
-	 exoWjrBDcUZgRiZE1qeGveJppdnURTewR8C3/3u+ttrp2v3Zzj4EgviJu9W5QHPRkKBI9
-	 QPS1A9Ibi520j9AtDej2G8dyWrJvqoc9c+RZYKW9WYGmokMO4ZrH2gJFKFpYXmbzhsRF0
-	 8rFQG/sL8SG71GkPHL3e1VDsMIOHKAkl+sLHGjwF7mbA6MPK0NINAsAY/M6aOf3Ostg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NjkmAn8F;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795987477;
+	b=bRcdvKHMmnQD4p11vrs23lrvNKLuC/GBV3yOdYrz15xXs3fBGT9BLJ8wF7lcW3CvtDnq
+	 gB6r4PZi2CtHtpCVSXZF+4YtxEc8hFWwRcNWjwg6TXubi6dUnK2JyZ6WgvdnZbuapwPSv
+	 uqHKch2lsLfUyG77NgDaX8FvhkJKaa9P4GIoXkKkaukG8PxXi3wPTqLpI/VSz4gDYd9t+
+	 oVS7Ucga6cDebMnvk5GtBjsYfTxmGg+bTD3gbEfJDCILQ66x1H9Cyt9dMyUvkjdGQHAOc
+	 esW/Q6t0aqi9j3x8m/e+GHO5Lz6xvjLMgE+1SGwKncvRUugeyjknSLA1xYwqyOedxaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987477;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
+	b=J/c9aXv5NRwmOs1iT4ZkyF6TdIDfU1iC3WphkMcltM0b0O97H11qsAfldD5Has/863gT
+	 3THlRmBh4jKOPzZe+mKeGgtoPaDgYOmGCmRbBlEXthLYUixeRtzCib/UegN0GCELcM4Fe
+	 jzKf5yu03yQAdz+Rdjiy/HWj+5bXzoviQLA3Hys00aZb9ny6VOEzFHyHlzD1wfX6mzme6
+	 o6UgVqKhBAynBTVKuZ3wSkXZyboCLuCLdqTzsT8yWNX1eJ9YDzDaMlDR3mh1J20BqV+yL
+	 3S/K48piHiw+MdxZ+Id3nb6ZVMqX25bM1sUfbgG6kJxp9BYdxt4edg8iFpcAurtPIMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4A9606A329;
+	Sun, 29 Nov 2026 21:24:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795987477;
+	b=nAf/nnNGhnd8ZVn9Cv7Xj/I0tx7USfseB3cVYovPBYcvdstwRsru0VnPgLAf63neCgvb
+	 V757E+Mz6s4Jf5sGXLYT0OOQNXFHx1QKSh6/2Fjy0RBYUoetg/ejnxb/MWFO6s3Y5smGa
+	 Edcq59TstHz3eAgXvDcJ6y03mSQzP9QEs7TSJaweWD319yK83UxVog+emtRM5U5jNS5TD
+	 5uDikdzy1M4v0v/hRhLv52fKHrHCI+6FPeuJ1PGZ/BYg2eF0KiOMIf0+D4s6crBYhndbU
+	 25McbjzZLTDqNGobG9ZSMQKv18Tfd8dY4X0tGXBtHNiim2Ep44jz4aHfV4ySY6Y2h5Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795987477;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
+	b=XUfgzyI8Epyy8FWyEqRb6l0zdXOITZJlvBazN5JsYOzDIXy4/JVcXYqJN3DM7IF8SOGk
+	 ENKF2gdtZUYfXLY0SFLbVWC+9LahmrYYzs6fNMJsUiTfjUKp8uJAzTZZzQcQjqd8/YoD2
+	 iNNSi0NE3UORbW4/Tkwyr8t76XXvnp2VOfGGBpRmri8Zl/AU3SwG5jNw8khzus3nUCysa
+	 0fjJq+DEQwbj//ACMopFYYjHnL4aYNeRORqKHJvpO9zRzvYVXjHfpcQ9QTNfNOwC+WVz5
+	 xKsCaa6qfo702j3ecQuP7ootYSu5T5RE/lGvZ0g9Li8mnvMLtXPLHBeOKo2uhpjpSjg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B11606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B11606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NjkmAn8F
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso712093466b.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:23:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795987397; x=1796592197; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=36ckgAOxHhtIN4RdTTBLnmFcQ1nPO9ZJdEKoPg4v404=;
-        b=NjkmAn8FrAddeb6+XrX1Fzy9tTuL+YOqe73KrSoXifPE6+33Fp8R4HN1tOauwF4vUe
-         ezA1HzTS2xhKMD/mmNTYAynihWtm+NDkzqG6fWE8izNL7c8hburAlhNe+orazVhVh/pb
-         Xn2WGECWn8z0hTl+Cee0PE89MEtWOi70NiMDyMo8namwjBFIBKMCrNJ8Z/FioNdg/pdu
-         y+9l1oBcdobtQx1O+rnpEJtLKb8mphGy2g0iVSxzQ+fY56yxgRw1TQ7AagtmbKfBRw61
-         O7o+++6PDAESASle09hgIE0033EM+3+Y8KbfkqJ/pVrz9OqKXvamEGlrud1p34hbUNOq
-         lo0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987397; x=1796592197;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=36ckgAOxHhtIN4RdTTBLnmFcQ1nPO9ZJdEKoPg4v404=;
-        b=wuB8ddcWyAepdq8ZPxfoCqjI26ualCoaPuImG0ccq9UjWIbnxNp0hO/+K78Y0e8CeY
-         bEin4ydq6T0gCfxxj6B4Z3wsrkjyCmzY+XP8G/zFSAd59rRSwfFHDr5ZV/4k6e3XPixb
-         QSqTJyXvZlZVQFaUnobkxzuvxNfJxEJbZgfF38SB7dcSUp1ATdVh17F5Ru7csQu3I64C
-         ZMAbbfK+E1CXn7xfTpjiUrLf+LTwYu/Ci14OSxVpTAh9yq1g6o0Ht9fi01v7iPGPhBLU
-         1BItnWnm7nEj2ij2qcXCYtk4LERM6W4Sis71FNdUexM5hDF+GC0uqvZrMjgLFFCDx8tk
-         ashg==
-X-Forwarded-Encrypted: i=1; AL+hErFYok5bCtYc/SEoS1rhhU5yNjXV4W8LZwtZNotkeVK2oisv3pv00gQh6g9JNX0PwypHcJKeRdAQVhoZLLo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EYn5xtNVsnHPUSF+yoxCpKmgbTdvUnb6w5ushj4+biA2scUBi
-	/XXQ86AmU1hrafNdn9m7bP3d4DSLKXPNNBHYXSvOQaZjuhRn92Nv33Q7s4zTyjBmzg==
-X-Gm-Gg: AZFdTZc953MCsIgnSL3a/5IRZiiKYQiiBZllBRV69VWBXZhO4JlL/oaWDTl1DX/xgnz
-	DaCcWN25zd1+RSf98yzpjwOlHljMOkY7d/mZR/sofGw73o8zB6YgNKGzUMKDvzq1jchGq0DgDYx
-	DUOPUFRLioTAsCZ2cpvgOut35IGG4voaqY2yjjqEdfwYETWNuTU/obcBZfbx7NIE/CkSYCki09R
-	ZkUxkUd0n96w3Tv71yRdhERZpJd55m9tcb9BuUJrPEChgFS9P2TrPPgHPSXrA/MdLdFV7GPW7BM
-	EgN3sARWFctAryfjIMvjb5vhFbG8wQlNWqAqXh6ehESkcPUKk+S7wl2bwEYPJcU1NWkQa+DmiwL
-	5KS0xfnyuwUpQpvlnVW+mPvwY7vJZXwUzPqpfB0u6K9Ik2VQ/NPt9ihqZqovJvX+jIhOz5+EKnq
-	srAP1VBljPCfcIZbbvN/iLJ3OY5Pyj8d22UN17Etdhy3ZJI922Vj1zmzpzwixOkqltcRij5wWoF
-	zbfQGzBNbdo/NxClkhmwC6PW23y5q8WnpFutNf6eapvgEl5QC5YdqV+iiv5a/9MbtdE+EKZsVtL
-	hP53+qmKHZDi3sQKSEe/ceRh6UvFyUvjIfrVsUAbz8z2BfEMR5ovnk1+ztMDOaf+kC7KVoYTTaj
-	PdxtgvfJ9Z5r538aajP5CaeC1GHQtOBbZopov0h7XKihvsbOg7UxG3XVdI2ZKK06JFPaJxCdfHz
-	gDhr7cyaYggUF/YlTbwC2BMqyQHEpOoTgvfvZCcpPuLRfaY9nWX/FoPnJzB4XeGjnBev1XeYecr
-	IkQszIJ0qguNwaNWiIVIi11X3VbLHrNy1Q+O7ZKbCUTUdZ6V//cqLqD2qTufVCIevvl3MgQovuB
-	IkDOgMtScufx
-X-Received: by 2002:a17:907:2d0e:b0:c51:e820:661b with SMTP id a640c23a62f3a-c51e8209357mr394582066b.27.1795987397299;
-        Sun, 29 Nov 2026 13:23:17 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b022e84sm1096544366b.84.2026.11.29.13.23.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:23:16 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Yuqiang Sun <izaiahsun@gmail.com>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mtd: virt_concat: join the parts in part-concat-next order
-Date: Sun, 29 Nov 2026 22:23:16 +0100
-Message-ID: <20261129212316.3517322-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id C72CE1F00896;
+	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795987477;
+	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L0Y2zneK/aC9zM3fSoRS1VEwBDcNDB02ug43plIoVgDzef1NSFd9dA1bslvvWQj51
+	 TUCXO//VTYQSiqCORxpREV39qhBEG5aXrz5gaxFW8SW+0uQoFahCp+jcly5p1cmcEc
+	 ibp1iVYAhvWcdQ0eZQZMmBwqzZhiVmdnGfzAHs8jLz2lv6AIjZDQ5ENiIW6g5UbG4N
+	 pHAZ90TPQnvgQSWMDh7zcV82u7SZO49fRPXt0sxsXUMSXUezLqLCs9mDQym6gl+MC6
+	 DdPz8lCFWRKFMNaEa4OJZDeGrjHDXaPqbruturs9oVcsd1VL+BW5pYhLLmF8WMJx+o
+	 cy8nzIShscOLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5730C4E5A6;
+	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
+From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
+Date: Sun, 29 Nov 2026 22:24:27 +0100
+Subject: [PATCH] media: dvb-frontends: mxl5xx: Fix xpt_nco_clock_rate
+ register fields
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,106 +83,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-mxl5xx-fix-ncoclock-v1-1-e1746f39f139@gmx.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3dyKHNOKCt20zArdvOT85Jz85GxdE1PLFFMTixTLNAMjJaDOgqJ
+ UoDzY1OhYCL+4NCkrNbkEZJRSbS0AItFJDHcAAAA=
+X-Change-ID: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Gero Graubner <j-l-p@gmx.de>, stable@vger.kernel.org, 
+ Daniel Scheller <d.scheller@gmx.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795987474; l=2751;
+ i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
+ bh=OZjfCS3rn9bWiGRE3R/zTLxFwva39x2pFZYwCGZGTw0=;
+ b=3kc5AF9pz+t/p8nsQ9paZQ/Csehtv+HFx7d+HyeMSdDDSCHWLlS1jSMKREORcjlpPTJ6zhWZe
+ bsacPC/3RtGAmhRhAOLV179hD/ietloJEKM1XuOLA6fx9Q+k9xhmn4R
+X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
+ pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
+X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
+ auth_id=1685
+X-Original-From: Daniel Scheller <d.scheller@gmx.net>
+Reply-To: d.scheller@gmx.net
+Content-Transfer-Encoding: 7bit
 
-The partition that carries part-concat-next is the first part of the
-concatenated device, and the partitions it lists follow in list order.
-mtd_virt_concat_add() however appends each part to concat->subdev[]
-when its partition is added, so the parts end up in partition table
-order, and mtd_virt_concat_create_join() concatenates them as they
-are. When the partition carrying the property is not the first of its
-chain in the table, the device is assembled in the wrong order. With
+From: Daniel Scheller <d.scheller@gmx.net>
 
-	part1: partition@0 {
-		reg = <0x0 0x10000>;
-	};
-	part0: partition@10000 {
-		reg = <0x10000 0x10000>;
-		part-concat-next = <&part1>;
-	};
+The xpt_nco_clock_rate array contains incorrectly resolved register field
+definitions.
 
-the first 64 KiB of "part1-part0-concat" are part1, so every access to
-the concatenated device lands at the wrong flash offset.
+When the original register field macros were converted into explicit
+values, the XPT_NCO_COUNT_MIN base definition was mistakenly used for all
+eight entries, overlooking the individual XPT_NCO_COUNT_MIN0 through
+XPT_NCO_COUNT_MIN7 definitions in the original register header.
 
-Sort the parts into the order of item->nodes[], which holds them in
-part-concat-next order, once all of them have been added and before the
-device is created.
+As a result, the numeric suffixes were appended to the bit widths, causing
+values ranging from 80 to 87, while all entries reference the same
+incorrect register address and bit offset.
 
-Fixes: 43db6366fc2d ("mtd: Add driver for concatenating devices")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Resolve the original XPT_NCO_COUNT_MIN0 through XPT_NCO_COUNT_MIN7
+definitions correctly to restore the intended register addresses, bit
+offsets and field widths.
+
+This also fixes the UBSAN-reported negative bit shift caused by the invalid
+register field definitions.
+
+Reported-by: Gero Graubner <j-l-p@gmx.de>
+Link: https://lore.kernel.org/linux-media/8b020d3b140ec3ac5036ee85ebf45f9796275d1e.camel@gmx.de/
+Fixes: 3c4e04153f9a ("media: dvb-frontends: MaxLinear MxL5xx DVB-S/S2 tuner-demodulator driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
 ---
+This fixes the UBSAN reported by Gero Graubner as reported via Link:. As
+this very likely happens in earlier kernel versions aswell and the code
+or rather table in question exists in unchanged form since the initial
+merge around 4.15, I think this is a good candidate for a stable backport.
 
-Notes:
-    Found while checking whether OpenWrt's concatenated flash layouts can
-    move to part-concat-next. Reproduced on mtd/next in UML booted with a device tree: a test
-    driver registers a RAM-backed MTD device whose 64 KiB blocks hold 'a',
-    'b', 'c' and so on, and whose partitions p0 to p7 form three chains:
-    p0 -> p1, p3 -> p2 and p6 -> p4, p5. Before the patch /proc/mtd lists
-    "p2-p3-concat" and "p4-p5-p6-concat", whose blocks read "cd" and "efg";
-    with it, "p3-p2-concat" and "p6-p4-p5-concat" read "dc" and "gef". The
-    chain p0 -> p1 reads "ab" in both. mtd_virt_concat.o builds without
-    warnings at W=1 for arm64 and for UML x86_64.
-    
-    Yuqiang Sun's teardown rework [1] and James Hilliard's retained
-    concatenation patch [2] also keep each part in the slot of its node, as
-    part of larger changes. This patch only orders the parts, once all of
-    them are present, so subdev[] stays dense for the put and teardown
-    paths and the fix can be backported on its own.
-    
-    [1] https://lore.kernel.org/all/20261103143953.69642-1-izaiahsun@gmail.com/
-    [2] https://lore.kernel.org/all/20261115-submit-rawnand-retained-handle-lifetime-v1-v5-4-cbc49c5c5e74@gmail.com/
-    
-    I used Claude (Anthropic) to help write these patches.
+@Gero If you like, please try this patch and check if it fixes the issue
+for you.
+---
+ drivers/media/dvb-frontends/mxl5xx.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
- drivers/mtd/mtd_virt_concat.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/drivers/mtd/mtd_virt_concat.c b/drivers/mtd/mtd_virt_concat.c
-index 6abc88251..37cac1ba4 100644
---- a/drivers/mtd/mtd_virt_concat.c
-+++ b/drivers/mtd/mtd_virt_concat.c
-@@ -284,6 +284,30 @@ int mtd_virt_concat_node_create(void)
- 	return ret;
- }
+diff --git a/drivers/media/dvb-frontends/mxl5xx.c b/drivers/media/dvb-frontends/mxl5xx.c
+index 64d83589dfc4..faa2ff63175b 100644
+--- a/drivers/media/dvb-frontends/mxl5xx.c
++++ b/drivers/media/dvb-frontends/mxl5xx.c
+@@ -1432,10 +1432,10 @@ static int config_ts(struct mxl *state, enum MXL_HYDRA_DEMOD_ID_E demod_id,
+ 		{0x907001D4, 4, 1}, {0x907001D4, 5, 1},
+ 		{0x907001D4, 6, 1}, {0x907001D4, 7, 1} };
+ 	static const struct MXL_REG_FIELD_T xpt_nco_clock_rate[MXL_HYDRA_DEMOD_MAX] = {
+-		{0x90700044, 16, 80}, {0x90700044, 16, 81},
+-		{0x90700044, 16, 82}, {0x90700044, 16, 83},
+-		{0x90700044, 16, 84}, {0x90700044, 16, 85},
+-		{0x90700044, 16, 86}, {0x90700044, 16, 87} };
++		{0x90700044, 16, 8}, {0x90700238, 0, 8},
++		{0x90700238, 8, 8}, {0x90700238, 16, 8},
++		{0x90700238, 24, 8}, {0x9070023C, 0, 8},
++		{0x9070023C, 8, 8}, {0x9070023C, 16, 8} };
  
-+/**
-+ * mtd_virt_concat_order - Put the parts of a concatenation in DT order
-+ * @item:        concat item whose parts have all been added
-+ *
-+ * mtd_virt_concat_add() appends each part when its partition is added,
-+ * which follows the order of the partitions in the partition table. Sort
-+ * the parts into the order of @item->nodes[], which is the partition that
-+ * carries "part-concat-next" followed by the partitions it lists.
-+ */
-+static void mtd_virt_concat_order(struct mtd_virt_concat_node *item)
-+{
-+	struct mtd_concat *concat = item->concat;
-+	int i, j;
-+
-+	for (i = 0; i < concat->num_subdev; i++) {
-+		for (j = i; j < concat->num_subdev; j++) {
-+			if (concat->subdev[j]->dev.of_node == item->nodes[i]) {
-+				swap(concat->subdev[i], concat->subdev[j]);
-+				break;
-+			}
-+		}
-+	}
-+}
-+
- /**
-  * mtd_virt_concat_create_join - Create and register the concatenated
-  *                                 MTD device.
-@@ -310,6 +334,8 @@ int mtd_virt_concat_create_join(void)
- 		if (item->count != concat->num_subdev) {
- 			continue;
- 		} else {
-+			mtd_virt_concat_order(item);
-+
- 			/* Calculate the legth of the name of the virtual device */
- 			for (idx = 0, name_sz = 0; idx < concat->num_subdev; idx++)
- 				name_sz += (strlen(concat->subdev[idx]->name) + 1);
+ 	demod_id = state->base->ts_map[demod_id];
+ 
 
-base-commit: b3b86fbd14b98c6a1786308ba0ecd666827dcb0e
--- 
-2.53.0
+---
+base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
+change-id: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
+
+Best regards,
+--  
+Daniel Scheller <d.scheller@gmx.net>
+
 
