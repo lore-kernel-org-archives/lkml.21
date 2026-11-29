@@ -1,88 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984388;
-	b=MIiTnOSVroqJ3t0xWrLNr3bOcuiUlX3NIhZWAOw1wrEhz4XqnSg8ZedGlSnDp9ORyFl5
-	 Yn+SdALCu5CUSlOfsMvEPW6ItOYeRk5rkMilHs3ftnj/WGy+b7evd2fVt1Kffk2ivbTGD
-	 DtItB6TOVUjFzok9UUCu0lyMXUzacQOvX9Z8OwAjBB4XRk64ebokIvZ3w8k8doQFbv5Pm
-	 5GITRcUjj+TLXjbwn2l3o6yrlabiRghWjEJHayTFeREffP68bWJtaT8ReVBiGoO9uVnIL
-	 Mj2PDxoJ7o/oyBEAJOrZ+rjPK5Qzpnf15aTdWF0AGgol31Y8dk/a3gTAKbJ1GO8XV6w==
+	t=1795984466;
+	b=pdRN+Kn+yZSOvs4tVan2irYSah1669T+UfE9CLX1NHZ705/0A7A+M4MA46VltaxfgXGQ
+	 89/MhZyBBaPQAUNppAXZThIqCmPfSLstTpd445LdevGycOcXCN1yoUBUEdQQvPxg43S/x
+	 k2k9HttsR5LA5Hp4oa2oCAc0dztzS3QXf5Am8iG8/dl9jDOUni/NKHt4RzmBirXcuBPrp
+	 mVKFemyEd/CWbWNRoESxGX1Hzs2NfAH6x3P0RdqBZn1q59FhiVVwwf1aS1BqofhKtqwbV
+	 F1mgfqU9pYQyKAhcKOxdClQM2Jteg9yYm+Cq+w/eLyIx5vQIO20x7BhlgSlVZotNV0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4k0uZBXd6h1HrgiDdv3UL7fM8P3iQFAgbzHSgHs7TKg=;
-	b=qqqC3AytaHz2IaGM5pwkXTf223AWFj3nmOlarvHOaTEO2pNiFFOdvOc/9nAZBPJPcG0o
-	 uHDLuh8r1llFCOoY/WkuvVfq60rV+7qpB976eJabF+0fJYLmYltoyq+c0FsC9SJ73AdRl
-	 pkhMFUGYLEYXz4I5R68fHmCG1zSCHHSNEof0GK9udrMdH21orK6mT5yQR+yRcexkukqt2
-	 s6sKnwKd7qL/VU+RJW/TLzgD1puWRXGwfLoHbojdtA2dtIYzvKti17b5L6OfBr67LxGLj
-	 mGAFatzEqZgc8Jf8zUwt4Hi4VLQ1NEuBrkpJXsQPKlwdl7xuwHVGkQJUaYqEJISDQhQ==
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yFspi58N1GPS0rLd4rRw+vooWBlDA/OBdNszlqJ3BjQ=;
+	b=GFQ2HzfHTBtnX1yHgr2lhy/c/ytJ0x0Dlo+AvmIyeHzgAqGNnhzHsan3+h0btXyP3t5d
+	 064yNI7D+ji/prL4obU0gR5aGYv87HjmXQGzFX2LSSrSKOhmO9KOZWJ51yoB8C3FrhKOd
+	 oY4Mr45b7/RqzDwwas315pCTIMysEjxR86124h4fqS5SHmTKs0fY+5P9NSFIALF1lQB0r
+	 nhVI6SwpCFZ1yYdSXrtWunnNWGrsEkW3Em0pA8FXPVEtX8itIfj2A5y5u24/xRIawcpNN
+	 XkTxHJbq/yN7XucsK8ARlxo7RgIMi43dduTVivwWc1oCkvIAQE7JfMzGWocXi2/4aQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e1Zg/tsk";
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=iZzwCZVY;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B546606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B546606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C2A606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C2A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e1Zg/tsk
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso4314267f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:33:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=iZzwCZVY
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-38692f62b22so14299222eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:34:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795984386; x=1796589186; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4k0uZBXd6h1HrgiDdv3UL7fM8P3iQFAgbzHSgHs7TKg=;
-        b=e1Zg/tskqHurzixCYh59DIeikjGq/20gtlyrNkXdQmBiaNCVe3Vcxd+rRCUMEzLB+x
-         b5K/jVon+bLSLMRPe55DthtomOUXukca/XCssct5ELUzGhqDUkq0H5xyQAVKYmmGQNEb
-         IOqpErET+qbZAo1bS7reMGCgSiRfEVA5eucn/SmYHRHUm5EKK7JWzAJwihqelemBeIa2
-         d8pnWgHv2zTlNXZJaTtumuAvf3zUJgFdQwai0c3L2EHp4gCTaQJTD1goKEGSdqDjhFNg
-         9+w8i4bICd+SzgLkNyo+/rTmicYh16GDfsGL0wScWBT+Hvz5jlZjiuhABUsusY1P5CZE
-         UBEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795984386; x=1796589186;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=andrii.net; s=gmail-2025; t=1795984465; x=1796589265; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4k0uZBXd6h1HrgiDdv3UL7fM8P3iQFAgbzHSgHs7TKg=;
-        b=qGXMnuby3ZLWgp5yHYPjnsBk0tprsIVUao4XrwG1FBWsM/wHPTHF67RwAZ7Ux79wDC
-         uFEjSP5J/Q71qT5KdQEYTu3pxdJAkqjiQqCAppLRpOaq8gDvFffA3IabC5+QCHf1uNMp
-         ldeTvVGuL2f7Jtwscx71ghv10cx98s+bWONBhJb/3VxIYQIUXY+O+rBea830u2E2DUEs
-         R1c114pi4Q5kn3M1ZJjIc84A2i92VnId9TIB7NY49Dh8YNJ2wbOD/pDXfJT2gaOQVFId
-         Z2gLz9HSa3AnfJganrRTaEXtUZG9qATEcha2e5yctCwowhDFRtnpmGBOQ79LCQPumhgO
-         v0tw==
-X-Forwarded-Encrypted: i=1; AL+hErEOr9RqBbSs/sSquqrCzk4aWemwhrU6CWrXtnrSyKgb9L4/vShDomfmdn8LqaD49cDNHqNkUBNuJ76AIr4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+L2a0oN/KSHvtV7kq5ze76zTJF+ItsiIloqwwAG3eA4hvCQD9m
-	Fu0uYiKs49u5MHjjonEfYLUENSnNhvp6IXdx/9nHI5sz0BDBYvX29R1c
-X-Gm-Gg: AZFdTZeb2Y+zDfFOLuftoQBcg1ceIEVo6FHYqdEOprxFN8ozd+8ZSZCb0K7xiXwEgA9
-	ZmNBadn+hmWYYmQFVvQxFsmnj+82fYypSqqUscLnxRBQTc4k7voikeXEfm9ZZNNzUetYrm/yyN3
-	w79OZJu3UlvH50uIADyCgsC1hhQnVBEQziXNZZ65kJSlIJMFLhcaY4o97YA6mJDBQz5kPyXKFGS
-	/d9fnTPx929i9vIwFEd4P44J7pdZWhsEwMavLNIRcUW2ttTUD3WLSEBQQkNCHr8rn6TwqQISxc9
-	HtxcLUwIXFVQrmYgDTDvrz4EDO7dAWS/WE6KCl186jOlCC+gKMY7Ida/sZRRmzKlmjYRuQog/sN
-	hQwiYW4t7R64UyIYdJuw6IjHCexOvWL6I/Tidj1GWvNmQiSzN7Hg2GQY6hzV/EyGcAdxnR4V4et
-	91WhEm+SELlQV5BpgPPFTu1sE/vGgL+1MORoYvnnCvP5HWVrn3b/QDr67HsZJUAmWowYknPqvZo
-	t66JR3tUH/IUw1KyvgDENJ9lXyoJATjY2n40PuIPVZa/XCIdufMXxmiw7naf9kNUPKe0PyFzUlO
-	Ghox9LucUcaTxUs30HDoAQ1j
-X-Received: by 2002:a05:6000:2883:b0:4a4:39bb:970d with SMTP id ffacd0b85a97d-4abab02c469mr59645294f8f.2.1795984385748;
-        Sun, 29 Nov 2026 12:33:05 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm62177808f8f.20.2026.11.29.12.33.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:33:04 -0800 (PST)
-Message-ID: <15179680-6b0f-48a4-8100-ba63a0e58927@gmail.com>
-Date: Sun, 29 Nov 2026 21:33:00 +0100
+        bh=yFspi58N1GPS0rLd4rRw+vooWBlDA/OBdNszlqJ3BjQ=;
+        b=iZzwCZVYyDVGJ05tUSNN3J/XnPx29JdL9af0j5K30nBebojw7Fs2xnXGymMqyPjyvX
+         NU7uQmrLQ7vvCVx9jMA2S26DYWTfA2pncyg2Gp7QipD9iPUlfxBF+Ao6IKVbVV1cBP2q
+         buqs0b9CrZ3VdRoRIUMh/k7XS4WeWBc5iPxvOrla7QEQlLnl/qo0P4SkxhBFxGR+6nZy
+         tJEqR8LLmdpcsc9S+V2nEVpnIU887FuciLa35ctNlp2oc7Mn3O6YuXxE2slvs5wR8Yp6
+         WsfQxcmhPMvrm2RSdwoxqC0fylZRLaMJF5pF3GkUmHmVPRGFUrjaYtc+9L04wWBu4562
+         B5EQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795984465; x=1796589265;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yFspi58N1GPS0rLd4rRw+vooWBlDA/OBdNszlqJ3BjQ=;
+        b=Wz2gs0cT+TGHWjasiljaxHL8HSBpek9/4aFmolgsKfAr5nXLGKPgc47UiFXUSP5GWd
+         m7TfEK86Ub5xZt9q3H2q+78wKr420eM/lDq+O+Df9mpRV6uD9ja4Ax38xfpyxCfZjoQ3
+         EPOSbwQ+w9E2tOQ9NTl5WjGFWUJyJUMdf/xEqcATPBR0QP97C8MDGjsg7KfCMVXJ7kIw
+         h23hhfYvJDWPTrGpCgdnbTnHqLODMT+NWR0YamsuAJolVbY0LHjvoG8HYx7gthml+1UO
+         paeAo83xWDnvQpU75WXHQY9aj8dMSJxm9vwqVp8uP7TRiyktGlOuifsqPK6JcJlbjlLu
+         ZXPA==
+X-Forwarded-Encrypted: i=1; AL+hErHKHLxwaZnTayKbREIGJftFBK/C8jeBfuUn/aJ0h0Q/214d+WMimltR1KClYlq+GW8CRqSglIYJOM52uuk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+APU1Q6hJcxiH6DmuniJcS7TEriLpSR66CZXJomv6R1YEVVFEY
+	XOELpZgvR/crZ6p0fD+EyPqoySzosMsJe2zMo/yFHqAMIRWDeAkH1tt7z5ZBJPKBXWuF9bEUP1K
+	5cSLjlYpS2Du2jkcBz/UkHliYyvJBSOCzFmIIflltWJCkK9v7cdrL
+X-Gm-Gg: AZFdTZdPPQE/qg8xcbJlzK44rj4C5m5kZVHlr9JybdwuTHCNjYqC/fDfsjMrxVHJG82
+	CAepzfW6X8FHi4QdIY02N92QGw8ISxTAoEUE8BubuQ87OFp2DhlgAeg6nTLM8qBVsTcYwGLKER1
+	WULYIudheOVOpd3TSbLzmw+q96YIgKgC2Q527OSDxISDF+AAk9yCVwFq230KkGFla//f37xrRC5
+	d7SH1Aa1bt+/PWFaZUw0YBkGBoJJIxUju+dsPqRBrxv370Hb8a0vpMTEs+PWtHT6KWtnwQ41d5G
+	bglf0Q6rSRytDQnzWWbDgYlcfRlhJAvsWg/HSpc6bWqbN8DKVLm/2gZ5Gh0SApJlSyn4Yn5Zft+
+	ZdHMLWAutgXF6MNp4Ri8Zy5BiU0o=
+X-Received: by 2002:a05:7301:fd06:b0:369:f05d:6c5c with SMTP id 5a478bee46e88-3856f549471mr30537328eec.28.1795984464677;
+        Sun, 29 Nov 2026 12:34:24 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-385667decddsm5163204eec.9.2026.11.29.12.34.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 12:34:24 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH ipsec] xfrm/compat: pass on the translated length of a socket policy
+Date: Sun, 29 Nov 2026 13:34:21 -0700
+Message-ID: <e1f89dcb-9236-4232-814e-7504205508b1@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <5249741d-fa84-4d54-bf77-45f48dbbb169@mid.andrii.net>
+References: <5249741d-fa84-4d54-bf77-45f48dbbb169@mid.andrii.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,93 +107,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
- faults
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
-> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
-> that a later write still faults.
-> 
-> A read-only long-term pin can trigger an unshare fault on a huge zero
-> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
-> replacement THP dirty, makes it writable if the VMA allows writes, and
-> drops any UFFD write protection.
-> 
-> Consequently, a later write no longer faults, which, for example,
-> bypasses UFFD write protection.
-> 
-> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
-> caller splits the PMD. The PTE fault path already handles unsharing
-> while keeping the mapping read-only and preserving UFFD write protection
-> and soft-dirty state.
-> 
-> This has low urgency, as it requires a read-only long-term pin of a huge
-> zero PMD. No need to CC stable.
-> 
-> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+The netdev AI review [1] raised two older issues, outside this patch.
+Adding Willem de Bruijn, whom I missed in the Cc.
 
-LGTM:
+Sashiko (netdev AI review) wrote:
+> This is a pre-existing issue and was not introduced by this patch. Does
+> this translation also run for x32 tasks, whose layout already matches the
+> 64-bit one?
+[...]
+> Would compat_need_64bit_alignment_fixup() be the better gate here? On x86
+> it is in_ia32_syscall, and net/ethtool/ioctl.c already uses it.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Yes, confirmed on ipsec master with X86_X32_ABI=y: x32 requests are
+translated as i386 ones, so their SA and socket policy requests are
+refused and a NEWPOLICY loses its template. Gating on
+compat_need_64bit_alignment_fixup() fixes it.
+x32 readers of dumps and notifications also get the i386 layout, through
+af_netlink's compat copy; both fixes will come with the other xfrm
+compat fixes.
 
--- 
-cheers,
-jose a. p-a
+Sashiko (netdev AI review) wrote:
+> This is a pre-existing issue, but should this translation be limited to
+> IP_XFRM_POLICY and IPV6_XFRM_POLICY?
+[...]
+> As a result, a compat task's PF_KEY socket policy shorter than 164 bytes
+> is refused before any key manager sees it:
+[...]
+> The gap came in with 96392ee5a13b. That commit replaced the
+> in_compat_syscall() -EOPNOTSUPP refusal for all optnames with the
+> xfrm-format translator. Could an optname check be added to this fix?
+
+Yes, it should. I have that fix ready as a separate patch, which runs
+the translator only for IP_XFRM_POLICY and IPV6_XFRM_POLICY, and will
+post it with the other xfrm compat fixes rather than fold it in here,
+as it is a different bug.
+
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/5249741d-fa84-4d54-bf77-45f48dbbb169%40mid.andrii.net
+
+Andrii Tereshchenko
