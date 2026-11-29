@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924451;
-	b=JYPdcDnMEPD+izSbbZnfUdY+D2Ay2PNTn+yvjW7+x06UNvUZjKcsGjxCQG9eog9N+xqh
-	 zQAxwQCmZS+atw24wBrgWlxHLjVJ/bfAPjZtOwWEBhFBUgVOXnbIHgJtHxfhsbpsnOX/+
-	 goTK5P0T/LQQgyvjgpaRwfmW4eVN+0+QxBRKmWm8XDAdOc2rmIwP3uWZ1+OnJh9gTBjhb
-	 5xHLLzoeCrQN4AGHJ8J+7iSbU1Z8OviPyD3YRgwAzQvp3rgMyigNHEjl+T1Sx6CzMxesj
-	 JFDJTsZFQ4crsRtnJPuXuT8ixYutTeL91mp5vw2DxLkmRiT8VfxAvVYMNKooACY/wng==
+	t=1795924829;
+	b=R2upZM75l1ntk0LzEPQpzsGRzWjAHX2gYic6PA6123ssj/UoEBRgJGsvheVcda60c+Jw
+	 ShASL5p+2d7We7lZxHk51rMcxerZ5qbzaKx6AqeS2nEgdcpxZOIMebIrJSf9lnprELJ+o
+	 SmX5AoDBUzKZ7WcBkNuqUgJ5CGSuqAK/EjGZXDKU9XqPVtEwzNrmLg1U396KGXBeS4Jar
+	 VfHL5GN8WKAlO4rAFGwMkvqvBYiajl2OubQVdaepQSsrFdXBbYXdhqYWzk0oQ/sy8JLly
+	 gWv1tqOXH+V0IbW43CH06C4jJn3kD3BUER2kuWjmG5m7ZAEe5jJ6elntr/sTB4CnC2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924451;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=UrZoMhhdAitcmTd2wbT+Xsg3NTf5JXqBcDrHLzD/glo=;
-	b=pCgIvU+j3Gxb3O3fb7e+FqVH2/dnTofVWYD4P8Q50SN1wqD1EJ2NUCoB296PaVnBqHD6
-	 WdIo/jit15XwiGZ3WFIwTh9lcWenLAjJj97k9UQtvE6VF++l8dpFJAtCPmXqhJshu80vc
-	 lH50NWSPB1uL/Dza4KWo1sVfBZOJDzsaghYS4y3RCKiEfqo1aDyYo8vochtvDUKd7VRdr
-	 DtRDR1/0A39ncdTI6P5qUoFwTNC29iDQCktHI0DeXj6azWZUvnzcuTTff3xa1c1BqfKSD
-	 TRxNp0rLVOIVFs0fq2C1OxtHnj4gI3QYbbBfkZ+0/9Ap6puIgZj0OqgZw2V2VX8C68w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924829;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4JZqjSgBAFYKQMgzEoIcRwtGfoj05XHN+eKinR94o/I=;
+	b=3RiB+GbX6ia3xNdyzjVaBIouLdSoOQbe41/d1OlMynDXDn1lgLlS9rwLTH2Ay6eufqpd
+	 xSXKdn4AZQjBsF5XzfJvFVVCYORp4/icy4+JcnfbrFikuzmPA6X1jMedq70ierr7HhLWE
+	 cQe1OIxid1/iX66XaLDnGrFlhh/Toil/qP0a1yGAQIqySPkyEl9Co/RWXe77D6t6wSS+0
+	 KKvXS/5Z2fm9TQ4Z0iMyvt4eiOLdIskyBto6Rl392t1uYuSlHK+mRLx94lhrbC6uPfdDE
+	 vGG9GSwF9x+Su0dJOeIpFlfJtM1X2gOEfmYQ/PMJHWPelvWK7tkhXfQRwAiTf/nehhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+wnJBMn;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe0dcMXg;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE13606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DE13606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25781606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25781606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K+wnJBMn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795924449; x=1827460449;
-  h=date:from:to:cc:subject:message-id;
-  bh=B0aaAue82zFzOimH5VYwZRoLfTlXmYIMy7ZypC88PLw=;
-  b=K+wnJBMnbkbeH0Z8ggINDphxO6wXYa4QpQvAFqV+AOBVlMMdw1wPai++
-   wNORGRqQTRzA8wC6Q2T/WX0BWogO/FgDngsuQ6Jh8a2Ul8IHLA/pCX3DB
-   MiN2esqOXRG8G47W8uqieXv2BIwNSdNI2WvuGwe/WKCp6toJgRGOSTXe5
-   l4VHl13S5stVZGGuYor8s2U3q+FtCIcElgsPflqg3boqKLn/8HV8yQXDz
-   sN1g1MWig15cgAcUMv2WXlPdr80WOqcV9+yO07cJS9syXTqXz3Z08+vHH
-   PXCq5ajwWjvyuJQYPl3Zpt7jKQHyRdVDtahml5OZ0BTEw7fGiHb/IHP3n
-   A==;
-X-CSE-ConnectionGUID: 5OqdxcaHTP+UfwKwZwVNyw==
-X-CSE-MsgGUID: NDGvCHO4S3a2UTAWp0VNJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4687279"
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="4687279"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 19:54:09 -0800
-X-CSE-ConnectionGUID: 80hN2hwLS8KofHEMV923ag==
-X-CSE-MsgGUID: FWGUor/4T56VPA857NyhzQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,240,1787036400"; 
-   d="scan'208";a="12650445"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 28 Nov 2026 19:54:07 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXVzI-000000000vq-25OS;
-	Sun, 29 Nov 2026 03:54:04 +0000
-Date: Sun, 29 Nov 2026 04:53:31 +0100
-From: kernel test robot <lkp@intel.com>
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>,
- Linux Memory Management List <linux-mm@kvack.org>,
- Arnd Bergmann <arnd@arndb.de>
-Subject: {standard input}:62623: Error: operands mismatch --
- statement `move.l %d1,' ignored
-Message-ID: <20261129045221.UwiLNasG-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qe0dcMXg
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9495f083657so1009661885a.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:00:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795924828; x=1796529628; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4JZqjSgBAFYKQMgzEoIcRwtGfoj05XHN+eKinR94o/I=;
+        b=Qe0dcMXgjre6FWppDbtDwFKc0CM2bWQcyvDHzUY9qXhcjOkRD055EZ2Elqt51en16w
+         CELmPJkZ24mQezHr02L84HhR8PyBUfVylwQ9ydsO3lxRx0RUxiZOdghwGPa9e4Nv1GM1
+         VBTPmVkTuxh2SSeY/wjIpPj+BwwzekaKbY+EFInVxAoltdDVkpe8XwWi5pztUVW5eG51
+         +LU6WHGa/qxSus5jfxqj9wlVThgsf9+wo3UQfMQ8Veh5QpXNKSIdBIao7fxsP0f189L8
+         A+cZ4C23CczdGla2bG8E/7JKtNoMiCpvrxaLvy7NNshGc2el74pLrHTCLDZxRTAaxYus
+         9hpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795924828; x=1796529628;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4JZqjSgBAFYKQMgzEoIcRwtGfoj05XHN+eKinR94o/I=;
+        b=d99TMTD6x8Ik0zzPPMkRAfUchTJg+i2EfREVJlehmyZIryNumNhc9o9/6l1kf3NjGp
+         /r9ErU4+gnrrJBHt0uZSubKUCgbnSdXKlII66RCZOwLsufGrFNTQbyG6PBRR9k7YXE9M
+         o20VVUcKFbQEUfbINTXu64lu6oVAs8QQh+xfhYbZdnM3LONaGWxvtFK9zKN/GkZlAYEv
+         xuQIGezEtWBlG9tn1imL36+bh4XuJS2k/nPqdOhLL+dIcgmqWfU6uk5kxdR4fIArxiYo
+         4hFvkMqI40KYoBR/092nGBG0QWJjNNdr4TARUpf8ycRL8BIqdcfRW4+uGJCYoQ3b7W8J
+         Um/g==
+X-Forwarded-Encrypted: i=1; AL+hErHVqCBAThb9HSw0oP0P5xDi8CWCbSMpDKlvZxQVq+bVMOt0wFiJP4mEbzQm7uv0OecOEp41Wusa9MI8RYA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9WHhom6izt7BlTaT3Jy1vr4FjyoZA30fOw2hqPrWBHheBDuP0y
+	lehSf5XokL4e3DJ9cvJyGEdaZdW6pvkj3w9iIDElUAc03nObG6uaVdbK9Ro+vuswmZ3E+w==
+X-Gm-Gg: AZFdTZdvReXwpeR7raFWy+Lcre2BUnP7UEll/+mp06ea+LhtVu2f/KiSAxMdO7HMYHT
+	FCCXAxc1UEMp4i5+NLHGurynwWFcCB/eRjXtv6DzFAdHn93au/EFJ/ogvAvKqKU9AVEjKVltGcD
+	EA6V5ePN+256VoKrlnWONf78RqV/OaMCq0yShW9vETQamClge1J+E18CaWCBizSFaE0Vg5qsqe2
+	fGR6c6WBqqTTchTIbDKtXdNDvTan+lGz1tQxXupws+MBYhhvsovfzADQZw3jEzcGS3o1kHYvgEM
+	uMTej9oVM6QNfQhw/umWMZ1wnDtSBPd+N08UrSYfZA4l8YZygK95wbwEasUJB3I5E4rL3qbnK7u
+	YEcrBAfgovXyvcMNkCq9Tubk1syxk4VOGckv7k7+SsnAl5CtF4mzDuyvrKOdEIPvxhB8feqgBs3
+	EoICt4VzGSpQv6OQU2JVmc65mnCoPUw3TAnxW6OTdWzJXVO1BB1IFcXl4BxU9ivL8pmtXIxjq9N
+	JU1UsnnslTi0IHNoJ3h+fYWYGBX9vYMkujK5xoW/UbhLkxqzaFqydUEbuDDPrzBYLcUgKqip/F6
+	CToM5NI76bEocNWs1H44igi4/qbkDb7RNv2svdR2pqw9wqAZ3ggOy9gJ63O+QCtEiergcfRrp+E
+	wrV1BQD+kYNy3FHVRusJKwAtoFQ==
+X-Received: by 2002:a05:620a:2550:b0:949:70ec:7e98 with SMTP id af79cd13be357-949baa13290mr5530703785a.40.1795924827876;
+        Sat, 28 Nov 2026 20:00:27 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb0315f4sm2190843985a.3.2026.11.28.20.00.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 20:00:27 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH 0/3] selftests/mm: skip tests when FOLL_FORCE writes are denied
+Date: Sun, 29 Nov 2026 07:00:22 +0300
+Message-ID: <20261129040025.37113-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,39 +102,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   3dbdc13bd4b313b3d94c0f719378a4641a39db46
-commit: e428b013d9dff30f7a65509e33047ba975cce8ba atomic: specify alignment for atomic_t and atomic64_t
-date:   10 months ago
-config: m68k-randconfig-2001-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129045221.UwiLNasG-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 15.3.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129045221.UwiLNasG-lkp@intel.com/reproduce)
+A write through /proc/self/mem into a mapping that is not writable is
+performed by the kernel as a forced write.  Since commit
+41e8149c8892 ("proc: add config & param to block forcing mem writes")
+such a write is refused unless the writing task is tracing the target
+task, the kernel was built with CONFIG_PROC_MEM_ALWAYS_FORCE, or it was
+booted with proc_mem.force_override=always.  Commit
+599bbba5a36f ("proc: make PROC_MEM_FORCE_PTRACE the Kconfig default") made
+the refusal the default.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: e428b013d9df ("atomic: specify alignment for atomic_t and atomic64_t")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129045221.UwiLNasG-lkp@intel.com/
+Commit a3907a3169d0 ("selftests/mm: specify requirement for
+PROC_MEM_ALWAYS_FORCE=y") set CONFIG_PROC_MEM_ALWAYS_FORCE=y in mm/config.
+That fragment is merged into the kernel configuration only when it is
+requested, so a test binary run against a distribution kernel is not
+covered, and mkdirty and the ksm PROT_NONE test then report failures
+instead of skipping:
 
-All errors (new ones prefixed by >>):
+    not ok 1 write() failed
+    not ok 5 ptrace write failed
 
-   during RTL pass: final
-   drivers/net/ethernet/intel/ixgbe/ixgbe_main.c: In function 'ixgbe_update_stats':
-   drivers/net/ethernet/intel/ixgbe/ixgbe_main.c:7920:1: internal compiler error: in print_operand_address, at config/m68k/m68k.cc:5259
-    7920 | }
-         | ^
-   0x7fccc274bd64 __libc_start_main
-   	???:0
-   Please submit a full bug report, with preprocessed source (by using -freport-bug).
-   Please include the complete backtrace with any bug report.
-   See <https://gcc.gnu.org/bugs/> for instructions.
-   Assembler messages:
-   {standard input}:62622: Warning: end of file not at end of a line; newline inserted
-   {standard input}:62623: Error: Missing operand
->> {standard input}:62623: Error: operands mismatch -- statement `move.l %d1,' ignored
-   {standard input}: Error: open CFI at the end of file; missing .cfi_endproc directive
+The first patch adds a probe to vm_util that reports whether such a write
+is permitted.  The kernel reports a refused forced write as -EIO, because
+the transfer copies zero bytes and mem_rw() maps that to -EIO.  The same
+error also covers any other zero-byte remote access, so the probe treats
+-EIO as a refusal but returns a distinct value for every other outcome:
+the tests skip only on -EIO, and once the probe is allowed a real fault in
+the test below still fails.
+
+This is deliberately not a check of errno on the tests' own write: that
+was raised in the April discussion of the mm/config fix, and checking the
+result of the operation under test cannot tell a policy refusal from a
+failure of the operation itself.  The probe isolates the question, and
+the test then either runs unchanged or is skipped at its entry.
+
+Tested on x86_64 with a kernel built from this base whose .config has
+CONFIG_PROC_MEM_FORCE_PTRACE=y, CONFIG_CHECKPOINT_RESTORE=n,
+CONFIG_USERFAULTFD=n, CONFIG_KSM=y:
+
+  default boot
+    mkdirty              pass:3 skip:3 (2 EIO from the probe, 1 no uffd)
+    ksm_functional_tests pass:8 skip:2 (test_prot_none, 1 no uffd)
+
+  boot with proc_mem.force_override=always
+    mkdirty              pass:5 skip:1 (no uffd)
+    ksm_functional_tests pass:9 skip:1 (no uffd)
+
+When the probe causes a skip, it is reported as "FOLL_FORCE write into
+a ... mapping returned EIO", and no other test changes its result.
+
+
+Nikolai Dokutovich (3):
+  selftests/mm: add a probe for FOLL_FORCE writes through /proc/self/mem
+  selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
+  selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
+
+ .../selftests/mm/ksm_functional_tests.c       |  5 +++
+ tools/testing/selftests/mm/mkdirty.c          | 13 ++++++
+ tools/testing/selftests/mm/vm_util.c          | 42 +++++++++++++++++++
+ tools/testing/selftests/mm/vm_util.h          | 16 +++++++
+ 4 files changed, 76 insertions(+)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
