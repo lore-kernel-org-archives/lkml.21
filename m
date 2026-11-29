@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.34.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795943119;
-	b=O92CX15XoCQxwNIsX1OCUZffx4iOqpfTwMJ/ERX2kAMVw5L+lzpVrTU6dFb2JuVDGVX2
-	 otV9jmkV3CgDc5sO/h63vA5l4HVFF1DKSqX/UW9gTDu7KN/kXhhETlgJk1s51pPA3Xbq8
-	 dttLqZUIqviA2IB1/8pXpRkwTPmkMn/GUUoQM+ck6FdXGpLYCPlip2aRC5cMszAzV+KCA
-	 bzoHv+0gn9hfSNYpisRhkzx21FF+b7nABVhzMrhll104jCuqrDCXUBPq9RBG6b9n+5q1Q
-	 6NN0ZnR0Bb8O7KyZfKrNc8fJXxzWMD9tlZKDLmLSTkLa26g7A4s+vJsHQUNyp1YDZcg==
+	b=Jf4qKdqQaNOh8kCfT0U66JS2jovcfilRmVP0SCXMgJGyt+Ws/QLM9RrywhVJLQQeYYDw
+	 D/ZBkzI+0FjQttECHAEj4G7/KipxJRZsPxrA1U83W1hNB1XyyyEk0j2HWa9DZYLNkUPSU
+	 53/Pt2wSAYiEjE+UZ+O+z9oqpkI7EU/OS3Gt7XVSzSCyS+zaAv+mM3+mlDR//P7CgcYbV
+	 AI1+TJmAbc8sCGFVBzUxhvvWelTUEU3s9LDvukKwlcTxu+7U9ItYLxD9GO7EcyKSc9aNj
+	 inFQt+wNG7yTWoIUAjFyBdeet4f6aBBmDoQ99nKP4bsCTtkQLMhawsgbjJXr7zqFHQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795943119;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Virus-Scanned;
-	bh=q3+8dVe2iqMf9mJWTx618K3iMXOVIF8grko4wAFuMM4=;
-	b=pmucqAAgwStlGUAExSY6Ph0qJysmJEwnugMLK6eYaLC44JDrg6sRdyHkty1dHCm9rKgH
-	 Hc+QjiArQ6PNBvtF1k+5/C/uX5C7D1bSL4mNtJlQhVuVtJcM+P+0G8nd+lelr3IsJEit8
-	 5FjwqrVpdbtY3ZeD6ycAJsyuv2OL7MOdQV+Q/9//0pH8IEvKI3ktxipgwy1++KT3SYNip
-	 VCBAGhwFgY1b/Nk7fuWbmX4u8bXq/cd1nIiE0bbiYjybYQy8aaAtGdhQTTNmqkdH7tRiH
-	 ynk0ufXlj3SomVleJfO0RPg6kJ1gwxt3sq9maZiG/xJ4i2zx82FAhyBnk/wAIM0qWVA==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Virus-Scanned;
+	bh=U9+Op5BxqktN9W0x8w5/52hwFzU0bWa6+jF5VKos480=;
+	b=LyX6/paTRZtbHlqAejQlIs4sfnRxtxfh3uy6Jqn2uD6Zw7q5e6lBhGIKH+zgp8oIIrI+
+	 rnSRlyzLxt3nS5PC9Og6cS5CJBBhmIZAQT3FDIRF2AH8AZjJEfFoETeg7+oDnvyZVSwyB
+	 UXIrYLAforaF4fyUJko0bJF19/tW00n4GTsuEl847MZf7M6wZ1Z3n4EwAbNKwEL0Jz+fE
+	 gZMXFP3LebpKz2fncRrKMd5ISWnIz7KHxJEo6r2X7gaMrKVTm7HhvpbWAsGeJjs8t5l78
+	 lFlzF67vW2YrSqZvJc+OJgnkl/yKck6JbSPI/rmBkDY0UI65DxfYeIFp3Or9UQr0xjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
@@ -24,20 +24,20 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from inva020.nxp.com (inva020.nxp.com [92.121.34.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62DCB606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C9A606A327
 	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62DCB606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62C9A606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Received: from inva020.nxp.com (localhost [127.0.0.1])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 728831A0006;
-	Sun, 29 Nov 2026 10:05:11 +0100 (CET)
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id C57301A0012;
+	Sun, 29 Nov 2026 10:05:16 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 3D3201A0002;
-	Sun, 29 Nov 2026 10:05:11 +0100 (CET)
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 6729B1A0011;
+	Sun, 29 Nov 2026 10:05:16 +0100 (CET)
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id D305918000B5;
-	Sun, 29 Nov 2026 17:05:09 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 3D3D518000B6;
+	Sun, 29 Nov 2026 17:05:15 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: linux-kernel@vger.kernel.org,
 	linux-i3c@lists.infradead.org,
@@ -51,10 +51,12 @@ Cc: vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	aman.kumarpandey@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v23 0/5] Add support for NXP P3H2x4x I3C hub driver
-Date: Sun, 29 Nov 2026 14:35:01 +0530
-Message-Id: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+Subject: [PATCH v23 2/5] mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
+Date: Sun, 29 Nov 2026 14:35:03 +0530
+Message-Id: <20261129090506.101213-3-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,167 +69,403 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Virus-Scanned: ClamAV using ClamSMTP
 
-This series adds the MFD parent, regulator and hub drivers for NXP's
-four-port and eight-port P3H2x4x I3C hubs. With an I3C host, the hub
-driver exposes I3C ports as virtual controllers. SMBus ports appear
-as I2C adapters with either an I2C or an I3C host.
+From: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
 
-The I3C core helpers, DT binding and generic hub support from v20
-(patches 1-3 and 6) are already in mainline. This revision updates
-the generic I3C address-slot fix to address the Sashiko findings
-and review feedback reported against v22. The series is rebased
-onto v7.4-rc4.
+Add core MFD support for the NXP P3H2x4x (P3H2440/P3H2441/P3H2840/P3H2841)
+family of multiport I3C hub devices. These devices connect to a host via
+I3C/I2C/SMBus and expose multiple downstream target ports.
 
-The earlier v20 Sashiko reports concerning the location of p3h2840.h
-in the MFD and regulator patches appear to be false positives.
+All variants share the same register interface. Read the implemented
+target-port count from DEV_CAPAB, so no per-compatible driver data is
+required.
 
+Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
+Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+---
 Changes in v23:
-
-Sashiko fixes and review feedback
-
-- Track parent bus address ownership per downstream I3C device.
-- Reserve downstream addresses during attach before SETDASA or
-  SETAASA and update reservations during reattach.
-- Use I3C_ADDR_SLOT_RSVD to prevent occupied downstream addresses
-  from being allocated or treated as orphaned parent-bus devices.
-- Release only device-owned parent address reservations during detach.
-- Document the parent-owned ENTDAA discovery and address assignment
-  design.
-- Add the missing Fixes tag.
-
-Additional changes
-
-- Rebase onto v7.4-rc4.
-- Keep patches 2-5 unchanged apart from the rebase, as no new
-  issues were reported against them in v22.
+ - Rebase onto v7.4-rc4.
 
 Changes in v22:
-
-Sashiko fixes and review feedback
-
-- Factor the common I2C and I3C MFD probe initialization into a shared
-  helper, leaving transport-specific validation and regmap setup in
-  the respective probe functions.
-- Replace the generic I2C device ID "nxp-i3c-hub" with "p3h2x4x".
-- Use platform_device_set_of_node_from_dev() in the regulator driver
-  to avoid leaking the inherited Device Tree node reference.
-- Initialize TP_NET_CON_CONF to a known disconnected state during
-  probe, preventing stale routing state from connecting unintended
-  target ports.
-- Mark downstream DT-assigned addresses as I3C_ADDR_SLOT_EXT_DESIRED
-  instead of I3C_ADDR_SLOT_I3C_DEV on the parent bus. This prevents
-  DAA reconciliation from treating downstream devices as orphaned
-  parent-bus devices and probing them again.
-- Connect each I3C target port before registering its virtual
-  controller, rather than connecting all ports after registration.
-  Keep the ports connected to prevent downstream device probes
-  and IBI operations from accessing disconnected targets.
-- Advertise supported SMBus emulation operations and reject
-  I2C_M_RECV_LEN, avoiding unsupported variable-length block reads.
-- Add combined write-then-read adapter quirks and reject transfers
-  exceeding the shared controller-agent payload capacity.
-- Reject empty SMBus receive buffers before reading their address
-  or delivering slave callbacks.
-- Clear pending SMBus receive and overflow flags before enabling
-  the slave IBI, without clearing the controller transaction-finish
-  flag.
-- Reject unsupported 10-bit I2C slave address registration.
-
-Additional changes
-
-- Add managed cleanup to disconnect I3C target ports after virtual
-  controller teardown.
-- Keep port routing updates serialized under the hub routing mutex,
-  marking ports permanently connected only after successful writes.
-- Document SETDASA/ENTDAA handling and the shared parent dynamic
-  address space.
+ - Factor common I2C and I3C MFD probe initialization into
+   p3h2x4x_probe(), removing duplicated initialization logic.
+ - Keep transport-specific device validation and regmap initialization in
+   the respective probe functions.
+ - Use dev_set_drvdata() in the shared probe path to publish the common
+   MFD device state.
+ - Rename the I2C device ID from "nxp-i3c-hub" to "p3h2x4x" for
+   device-specific naming.
 
 Changes in v21:
+ - Rebased onto v7.4-rc2; no functional changes
 
-Sashiko fixes
+Changes in v20:
+ - No change
 
-- Keep I3C routing callbacks active during virtual controller
-  registration. Serialize routing updates under the hub mutex and
-  mark ports permanently connected only after successful routing.
-- Filter both DT parsing passes to "i3c" and "smbus" target-port
-  nodes, preventing unrelated child nodes from claiming ports.
-- Process pending SMBus receive buffers independently and clear
-  only the overflow flag after servicing them, preserving new
-  buffer-refill events.
+Changes in v19:
+ - Retain only nxp,p3h2840 in the OF match table because the other
+   variants use it as their fallback compatible
 
-Additional fixes
+Changes in v18:
+ - Rebased onto v7.3-rc1; no intended driver behaviour changes
 
-- Reject duplicate target-port indices in Device Tree.
-- Reserve DT-assigned addresses for all I3C target ports before
-  the first virtual controller starts DAA.
-- Clear only the SMBus controller transaction-finish flag before
-  starting a transfer, preserving pending RX and overflow flags.
-- Initialize optional IBI support without holding the routing
-  mutex, avoiding an error path that could leave it locked.
+Changes in v17:
+ - No change
 
-Previous posting (v22)
-https://lore.kernel.org/linux-i3c/20261119095449.555593-1-lakshay.piplani@nxp.com/
+Changes in v16:
+ - Use a named initializer for struct i2c_device_id
+  ({ .name = "nxp-i3c-hub" })
+ - Keep the shared header in include/linux/mfd/ (struct p3h2x4x is shared by
+   the mfd parent and its regulator/i3c-hub children). The i3c_hub_priv
+   back-pointer is retained for IBI routing, with documented publish/clear
+   ordering
 
-Previous posting (v21)
-https://lore.kernel.org/linux-i3c/20261112124437.3367252-1-lakshay.piplani@nxp.com/
+Changes in v15:
+ - Read the device capability register to determine whether the device has
+   four or eight target ports
+ - Store the detected target-port count in the shared MFD data
+ - Add OF match entries for all P3H2440, P3H2441, P3H2840 and P3H2841
+   variants
+ - Add a shared hub-context pointer for use by the IBI handler without
+   overwriting the MFD parent's driver data
 
-Previously merged upstream patches from v20
+Changes in v14:
+ - Clean up MFD driver comments, formatting, variable names and author
+   information
+ - Define and document the I3C hub DCR value in hexadecimal form
+ - Use direct regmap bit-width values instead of local macros
+ - Add a shared protected_reg_lock for protected register accesses across
+   P3H2X4X child drivers
 
-[1/8] I3C core hub support
-https://git.kernel.org/i3c/c/9d60a0eafae1
+Changes in v13:
+ - Use i3c_device helpers (i3cdev_to_dev()) instead of direct struct access
+   to maintain API abstraction
+ - Avoid including internal I3C headers and use public device headers instead
+ - Ensure proper device matching by relying on manufacturer ID checks in probe
 
-[2/8] I3C controller-only operations
-https://git.kernel.org/i3c/c/8d0008260c32
+Changes in v12:
+ - No change, added Reviewed-By tag
 
-[3/8] NXP P3H2x4x Device Tree binding
-https://git.kernel.org/i3c/c/58c018414635
+Changes in v11:
+ - Use MFD_CELL_NAME() for child device registration
+ - Rename local variables for consistency
+ - Rename driver names to follow subsystem conventions:
+   - Use '-' instead of '_' in driver names
+   - Drop the "_drv" suffix from driver names
 
-[6/8] Generic I3C hub support
-https://git.kernel.org/i3c/c/b0cfe49a2e3b
+Changes in v10:
+ - Drop redundant is_p3h2x4x_in_i3c flag
 
-Aman Kumar Pandey (3):
-  mfd: p3h2x4x: Add driver for NXP P3H2x4x i3c hub and on-die regulator
-  regulator: p3h2x4x: Add driver for on-die regulators in NXP P3H2x4x
-    i3c hub
-  i3c: hub: p3h2x4x: Add support for NXP P3H2x4x I3C hub functionality
+Changes in v9:
+ - Renamed macros to follow consistent uppercase naming conventions
+ - Made REGMAP selects in the P3H2X4X MFD Kconfig conditional,
+   to avoid I3C/I2C dependency issues
 
-Lakshay Piplani (2):
-  i3c: hub: Fix downstream address reservations on parent bus
-  i3c: hub: p3h2x4x: Add SMBus slave mode support
+Changes in v8:
+ - No change
 
- MAINTAINERS                                   |   6 +
- drivers/i3c/Kconfig                           |   1 +
- drivers/i3c/Makefile                          |   1 +
- drivers/i3c/hub.c                             | 185 ++++-
- drivers/i3c/hub/Kconfig                       |  11 +
- drivers/i3c/hub/Makefile                      |   4 +
- drivers/i3c/hub/p3h2840_i3c_hub.h             | 358 +++++++++
- drivers/i3c/hub/p3h2840_i3c_hub_common.c      | 437 +++++++++++
- drivers/i3c/hub/p3h2840_i3c_hub_i3c.c         | 247 +++++++
- drivers/i3c/hub/p3h2840_i3c_hub_smbus.c       | 685 ++++++++++++++++++
- drivers/i3c/master.c                          |  20 +
- drivers/mfd/Kconfig                           |  13 +
- drivers/mfd/Makefile                          |   1 +
- drivers/mfd/p3h2840.c                         | 156 ++++
- drivers/regulator/Kconfig                     |  10 +
- drivers/regulator/Makefile                    |   1 +
- drivers/regulator/p3h2840_i3c_hub_regulator.c | 289 ++++++++
- include/linux/i3c/device.h                    |   2 +
- include/linux/i3c/master.h                    |   2 +
- include/linux/mfd/p3h2840.h                   |  41 ++
- 20 files changed, 2459 insertions(+), 11 deletions(-)
- create mode 100644 drivers/i3c/hub/Kconfig
- create mode 100644 drivers/i3c/hub/Makefile
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub.h
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_common.c
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
- create mode 100644 drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
+Changes in v7:
+ - Use new config I3C_OR_I2C
+
+Changes in v6:
+ - No change
+
+Changes in v5:
+ - Corrected the ordering in the Makefile and Kconfig for MFD_P3H2X4X
+ - Updated dev_err_probe() for regmap_init failure.
+ - Updated module description
+
+Changes in v4:
+ - Split the driver into three separate patches(mfd, regulator and I3C hub)
+ - Added support for NXP P3H2x4x MFD functionality
+---
+---
+ MAINTAINERS                 |   2 +
+ drivers/mfd/Kconfig         |  13 +++
+ drivers/mfd/Makefile        |   1 +
+ drivers/mfd/p3h2840.c       | 156 ++++++++++++++++++++++++++++++++++++
+ include/linux/i3c/device.h  |   2 +
+ include/linux/mfd/p3h2840.h |  41 ++++++++++
+ 6 files changed, 215 insertions(+)
  create mode 100644 drivers/mfd/p3h2840.c
- create mode 100644 drivers/regulator/p3h2840_i3c_hub_regulator.c
  create mode 100644 include/linux/mfd/p3h2840.h
 
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..39a773e392f9 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20330,6 +20330,8 @@ L:	linux-kernel@vger.kernel.org
+ L:	linux-i3c@lists.infradead.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/i3c/nxp,p3h2840.yaml
++F:	drivers/mfd/p3h2840.c
++F:	include/linux/mfd/p3h2840.h
+ 
+ NXP PF5300/PF5301/PF5302 PMIC REGULATOR DEVICE DRIVER
+ M:	Woodrow Douglass <wdouglass@carnegierobotics.com>
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c155f0..680d81a0e572 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -631,6 +631,19 @@ config MFD_MX25_TSADC
+ 	  i.MX25 processors. They consist of a conversion queue for general
+ 	  purpose ADC and a queue for Touchscreens.
+ 
++config MFD_P3H2X4X
++	tristate "NXP P3H2X4X I3C Hub Device"
++	depends on I3C_OR_I2C
++	select MFD_CORE
++	select REGMAP_I3C if I3C
++	select REGMAP_I2C if I2C
++	help
++	  Enable Support for NXP P3H244x/P3H284x I3C HUB device using I3C/I2C
++	  communication interface.
++
++	  This driver provides support for I3C hub and regulator, each subdriver
++	  can be enabled independently depending on the required functionality.
++
+ config MFD_PF1550
+ 	tristate "NXP PF1550 PMIC Support"
+ 	depends on I2C=y && OF
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index f8101d2a9ce9..f3780584e97e 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -122,6 +122,7 @@ obj-$(CONFIG_MFD_MC13XXX)	+= mc13xxx-core.o
+ obj-$(CONFIG_MFD_MC13XXX_SPI)	+= mc13xxx-spi.o
+ obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
+ 
++obj-$(CONFIG_MFD_P3H2X4X)	+= p3h2840.o
+ obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
+ 
+ obj-$(CONFIG_MFD_NCT6694)	+= nct6694.o
+diff --git a/drivers/mfd/p3h2840.c b/drivers/mfd/p3h2840.c
+new file mode 100644
+index 000000000000..54eb078a3906
+--- /dev/null
++++ b/drivers/mfd/p3h2840.c
+@@ -0,0 +1,156 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright 2025-2026 NXP
++ *
++ * Authors:
++ *	Aman Kumar Pandey <aman.kumarpandey@nxp.com>
++ *	Vikash Bansal <vikash.bansal@nxp.com>
++ *	Lakshay Piplani <lakshay.piplani@nxp.com>
++ *
++ * NXP P3H2x4x multi-port I3C hub.
++ */
++#include <linux/i2c.h>
++#include <linux/i3c/device.h>
++#include <linux/mfd/core.h>
++#include <linux/mfd/p3h2840.h>
++#include <linux/regmap.h>
++
++static const struct mfd_cell p3h2x4x_devs[] = {
++	MFD_CELL_NAME("p3h2x4x-regulator"),
++	MFD_CELL_NAME("p3h2x4x-i3c-hub"),
++};
++
++static const struct regmap_config p3h2x4x_regmap_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0xFF,
++};
++
++/* Read port count from the device capability register (4- or 8-port variant). */
++static int p3h2x4x_read_num_target_ports(struct device *dev,
++					 struct p3h2x4x *ddata)
++{
++	unsigned int val;
++	int ret;
++
++	ret = regmap_read(ddata->regmap, P3H2X4X_DEV_CAPAB, &val);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "Failed to read device capability\n");
++
++	ddata->num_target_ports = (val & P3H2X4X_TARGET_PORT_COUNT) ?
++		P3H2X4X_TARGET_PORTS_8 : P3H2X4X_TARGET_PORTS_4;
++
++	return 0;
++}
++
++/*
++ * Shared probe path for both transports. The bus-specific probe functions
++ * validate the device and initialize the regmap, then hand over here.
++ */
++static int p3h2x4x_probe(struct device *dev, struct regmap *regmap,
++			 struct i3c_device *i3cdev)
++{
++	struct p3h2x4x *ddata;
++	int ret;
++
++	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
++	if (!ddata)
++		return -ENOMEM;
++
++	ret = devm_mutex_init(dev, &ddata->protected_reg_lock);
++	if (ret)
++		return ret;
++
++	ddata->regmap = regmap;
++	/* The hub child driver retrieves information from i3cdev. */
++	ddata->i3cdev = i3cdev;
++
++	ret = p3h2x4x_read_num_target_ports(dev, ddata);
++	if (ret)
++		return ret;
++
++	/* Child drivers fetch the shared state from their parent. */
++	dev_set_drvdata(dev, ddata);
++
++	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
++				   p3h2x4x_devs, ARRAY_SIZE(p3h2x4x_devs),
++				   NULL, 0, NULL);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add sub devices\n");
++
++	return 0;
++}
++
++static int p3h2x4x_device_probe_i3c(struct i3c_device *i3cdev)
++{
++	struct device *dev = i3cdev_to_dev(i3cdev);
++	struct i3c_device_info devinfo;
++	struct regmap *regmap;
++
++	i3c_device_get_info(i3cdev, &devinfo);
++	if (I3C_PID_MANUF_ID(devinfo.pid) != I3C_MANUF_ID_NXP)
++		return -ENODEV;
++
++	regmap = devm_regmap_init_i3c(i3cdev, &p3h2x4x_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "Failed to register HUB regmap\n");
++
++	return p3h2x4x_probe(dev, regmap, i3cdev);
++}
++
++static int p3h2x4x_device_probe_i2c(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct regmap *regmap;
++
++	regmap = devm_regmap_init_i2c(client, &p3h2x4x_regmap_config);
++	if (IS_ERR(regmap))
++		return dev_err_probe(dev, PTR_ERR(regmap),
++				     "Failed to register HUB regmap\n");
++
++	return p3h2x4x_probe(dev, regmap, NULL);
++}
++
++static const struct i3c_device_id p3h2x4x_i3c_ids[] = {
++	I3C_CLASS(I3C_DCR_HUB, NULL),
++	{ /* sentinel */ },
++};
++MODULE_DEVICE_TABLE(i3c, p3h2x4x_i3c_ids);
++
++static const struct i2c_device_id p3h2x4x_i2c_id_table[] = {
++	{ .name = "p3h2x4x" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(i2c, p3h2x4x_i2c_id_table);
++
++static const struct of_device_id p3h2x4x_i2c_of_match[] = {
++	{ .compatible = "nxp,p3h2840", },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, p3h2x4x_i2c_of_match);
++
++static struct i3c_driver p3h2x4x_i3c = {
++	.driver = {
++		.name = "p3h2x4x-i3c",
++	},
++	.probe = p3h2x4x_device_probe_i3c,
++	.id_table = p3h2x4x_i3c_ids,
++};
++
++static struct i2c_driver p3h2x4x_i2c = {
++	.driver = {
++		.name = "p3h2x4x-i2c",
++		.of_match_table = p3h2x4x_i2c_of_match,
++	},
++	.probe = p3h2x4x_device_probe_i2c,
++	.id_table = p3h2x4x_i2c_id_table,
++};
++module_i3c_i2c_driver(p3h2x4x_i3c, &p3h2x4x_i2c);
++
++MODULE_AUTHOR("Aman Kumar Pandey <aman.kumarpandey@nxp.com>");
++MODULE_AUTHOR("Vikash Bansal <vikash.bansal@nxp.com>");
++MODULE_AUTHOR("Lakshay Piplani <lakshay.piplani@nxp.com>");
++MODULE_DESCRIPTION("NXP P3H2X4X I3C HUB multi function driver");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+index e30ea2cb13cb..24b8819db6ef 100644
+--- a/include/linux/i3c/device.h
++++ b/include/linux/i3c/device.h
+@@ -86,9 +86,11 @@ struct i3c_xfer {
+ /**
+  * enum i3c_dcr - I3C DCR values
+  * @I3C_DCR_GENERIC_DEVICE: generic I3C device
++ * @I3C_DCR_HUB: I3C hub device
+  */
+ enum i3c_dcr {
+ 	I3C_DCR_GENERIC_DEVICE = 0,
++	I3C_DCR_HUB = 0xC2,
+ };
+ 
+ #define I3C_PID_MANUF_ID(pid)		(((pid) & GENMASK_ULL(47, 33)) >> 33)
+diff --git a/include/linux/mfd/p3h2840.h b/include/linux/mfd/p3h2840.h
+new file mode 100644
+index 000000000000..eb4792de5440
+--- /dev/null
++++ b/include/linux/mfd/p3h2840.h
+@@ -0,0 +1,41 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright 2025-2026 NXP
++ */
++
++#ifndef _LINUX_MFD_P3H2840_H
++#define _LINUX_MFD_P3H2840_H
++
++#include <linux/bits.h>
++#include <linux/mutex.h>
++#include <linux/types.h>
++
++/* Device Information Registers */
++#define P3H2X4X_DEV_CAPAB					0x0a
++#define P3H2X4X_TARGET_PORT_COUNT				BIT(3)
++
++/* Downstream target port counts per variant. */
++#define P3H2X4X_TARGET_PORTS_4					4
++#define P3H2X4X_TARGET_PORTS_8					8
++
++/* Device Configuration Registers */
++#define P3H2X4X_DEV_REG_PROTECTION_CODE				0x10
++#define P3H2X4X_REGISTERS_LOCK_CODE				0x00
++#define P3H2X4X_REGISTERS_UNLOCK_CODE				0x69
++#define P3H2X4X_CP1_REGISTERS_UNLOCK_CODE			0x6a
++
++#define I3C_MANUF_ID_NXP					0x011b
++
++struct p3h2x4x_i3c_hub_dev;
++
++struct p3h2x4x {
++	struct i3c_device *i3cdev;
++	struct regmap *regmap;
++	/* Number of downstream target ports (4 or 8). */
++	u8 num_target_ports;
++	/* Serializes protected register unlock/lock sequences across MFD children. */
++	struct mutex protected_reg_lock;
++	/* Hub context for the IBI handler to reach hub state via the parent i3cdev. */
++	struct p3h2x4x_i3c_hub_dev *i3c_hub_priv;
++};
++#endif /* _LINUX_MFD_P3H2840_H */
 -- 
 2.25.1
 
