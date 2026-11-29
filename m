@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795954515;
-	b=VcKRtX15J24A9LbjuE1cF4EDZNc/vTYtYYdUdseXQMapFtdjc91r6UcRkWT78EJnzYsf
-	 qnKuT86neXdvrUby80+6IgUg7hwbtywqREUr+4wsfzdaFNR6UUatjtmjNR4A4SjYjVMN3
-	 YUao1szsdGeHmTQkPfrpdnIp7MJKvClFEllFVqBx+9Se+q5A1sDcldQcgJK8LHhbRdgc6
-	 +a2gZ2pGmxf7yZtIN9FfeycUx+w0QgGIgdT+w9wkZwTPcMUZX+/Jg3/Iz36APD9jLefNE
-	 sqIk0OwWvY/qDq2VnEs70KKyVB4LC5D8wmbUOwYrIBrbB4XfARTA2U/TWR6pO4owdww==
+	t=1795954557;
+	b=oKpPUgXzhwzv0AKLrhdmNVEQAgXOnJ9J70knARERW6r8eqbDNDL9bCGAT8qRahQYSFl9
+	 bv8K4MV4bZ4/wAASfKBMxYUNd50k8fQlTCkUduUbrNRF4dpBdIBMda9nfIasaGQCHwwxm
+	 Ux2jEHVdeYKxQdDHWdzo+eRdMdCxbTsOfCf0oLrXY5ualuKSVbTbTQKuMHDE8+bFs5LPd
+	 bRorKHjbc0JiQTUS21XaGaaueP1oHrvJr6mbUbDDoCzRqihyUh0mNmiPkdmLnRQoF5bN/
+	 Qg8sciG/QBxnJtnriHh9TORo5Nmh5J/0PVgn2dZySu9D9JVJGgI2DHVyPKGt+c4rz0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
-	b=ryw3mQGZywQ+py0wkuNespKpmZFTYxag4pvuukFrdmVKQVFS+PVeojnbpsYeDJFyqFFW
-	 5CN51+KI7q0jj5DpN+lnHV3Hpcf7JKJQChaY/f+7FcqkYwwucBT0PChab5BuTqaEnpi31
-	 nhLD99oqUh7tZq1uwKwTPQgWivWnMoTq5K6HtSUTF0MOZ0VP5G3FvuKXAen6WZw6zVE7s
-	 nq4kPEQtxNngCP8IJa+6Fu7/02nWUlNe8M08gBWd/ymigG5D/wGVTgpBHUO2rKtJhqAkv
-	 pJEkB0bqOiesDVggJE4kBHnd/BrKAS1V0rjKLZDWEmnnXPEX0kMN2FNjx1hE2yHdfSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954557;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ohCymCnWksnL1X/Y0PXYQHltD7CY+frQwNpoejoMRkk=;
+	b=kD8uc/xEGbbN4b1XchIU+g/f/I0xucOsuvO6nOVsl48x6nV7gGHlQukoSwnIUPj2JFZ5
+	 z7iPdM8g6HdH466RF8Ya6LacT97aWhUDVc4aQIK3d5xisjKx0LABXQVEzf+mY08eVwtdL
+	 r731cEi4yhsB+hwB3j2xcB1RoP3Qe8YkFXh9VDtOQx47eCgY3meDtU1KCkqrbVrZKM8pM
+	 zEawZLzi+5KZYqGcXXtWvtV/sSJeHavWkt8ThPM7fOGc9yXIGSc56/qTey1Xcf9kfAc/j
+	 iudUQiucm12RhAUGK6McFfdtqscfGoTBMiFfQPdcbXdPmu0SW1nzYwYgee9JKXNF8EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0by8/4Ci";
-	arc=none smtp.remote-ip=74.125.229.5
-Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bYrC6nKc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C7D606A339
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:15:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C7D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AE4606A325;
+	Sun, 29 Nov 2026 12:15:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0by8/4Ci
-Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-387006852f6so27694eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:15:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795954513; x=1796559313; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
-        b=0by8/4CiDvSa5oVzq1+vw/g6QkQcrKVNc1vFYJojHgk1+Mm+e1rzzMn8HKsklVbwVz
-         +vYXbJsZk7YxULJfffmx9tYQJayX0jAJ4QGGaNgJojggpCIybFVNspQWhd62Ca5stjVN
-         oCpcunUqnxAnD0MuMIlFyKiaFGNHHFnSZuGI4gIHyh0vSIAB2kSqa90LTRzPx24awLmw
-         kYTQqXGYHPXDhqmAZzL0Sg5EAS5npkh0ma24DC6pgVdC75FEr4eFWM6yX7vrVC8u0yY6
-         e/cBTwq+RH6T94gX0UWqD6JyL7nMjkjEDGxJ3ifqoBxugT+SKpBMmsF6fjpLLpZYkYF/
-         5FDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795954513; x=1796559313;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mnxJ4aeOBh91pWybIkp8IFTf+oG3ELdkXs3mqnLxDCY=;
-        b=0+Wrj3GGjHPwd54xCFWDHVrerPPpqCF30mBWABX1mI/of+d3PcauFyyBWAVM54Z/oI
-         9Rc7SPiwbzaXk2DJwD8tb9/3Qd7Vvr006rZmG3C29EIjiAyyGEQEetYnHwNhQLjwaoZO
-         H3wb0AMIlx6hHD3LKZ7aSUxzt5AAy2aKa984EZ57NI3pdKnDuZCe6CwRSLZLQbn3ulMZ
-         fr0Kh+l2TgKbSU6RieVVBDHteLscGiTpy9xvCWuRTOD/dRUxRr6rE0gMnJCisGg/Zg0p
-         Pi9tbRx4Oweb6rFMqIdcorUyxVYY30B4qfuq+RRTTKH7uKLHqsaca3ORGsRMgpYrYP82
-         MjSQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPDN6WgMTru16mKO9e/fzOVsx2A5kHJvVxhvzzQkT/M3I2VY3mz99NVLhYZC5XUuPZ6ESwU8BZNfj++2Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9K8vnitzSibQZKVzTtKnj0LuK7W601Enq31dYvMP9rIqI7veqW
-	a4OZj4G+lsHjQzyiall5Vn5iFnJ+jwCoK0fD7pU6+nZDcHicS/bYuQWB
-X-Gm-Gg: AZFdTZf1Hhc1QwryjD+ZpH/vZ5M4Mcgx0jbE+q/c6mIlTYUmdzsJzctcx/h1gqlIYhg
-	YJCFEzyc2/YyK5JuTVyMBRZufGWp1jmUrGdBmPE1QInSukg38ar15R13YH0Taq8N2FMkl8jm8eB
-	CKG5T/uALazTgcKyZP6qrHZwpmG1CmeyRoCZ9EOeA5lWnhjG132+fonza9ZfjVSDqzZ9mvyIwFd
-	vp4b8sHrjdtd9QKzMgdlctS5expB1qz9Y5YFenPOC10M2RhogjaZvEiDx/VOpLbnzQLFMdrF/Gh
-	c+0ro9sr9epg5QuDQi2W4QRXREpHPdOJjxVmLdqeILEz+yWpmfwgDG2+yD22SiSBgHLTE1ZryQW
-	bA4k3jgJBcwAbl6uhSygDLAE3mdr82Xpv6JujcGuSMdZr5GHy088SvEaxISlWsyyM202r5QYEzx
-	sTMSICJ6YgsugM96QSzjm2K3yXwqujD6CR6GryhVkhtVTcnluxCOzEOwAtA8gMOyC2W92EHu5H7
-	hqrFNMrJer5YGbpDJqPQieyqAh5+igNbpGxKWMiIm6v32Sgjv91CRhFCuRkhS4WlBd9lAox532a
-	SBcAiMuoTnOB7EiJmo4+JAqws2FR8gIBh4VuyUA=
-X-Received: by 2002:a05:7301:fd07:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38570844f7cmr29297150eec.11.1795954512922;
-        Sun, 29 Nov 2026 04:15:12 -0800 (PST)
-Received: from WannaCry ([2405:201:a418:c1d0:90a2:f39d:9eab:aa4d])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm89992448eec.23.2026.11.29.04.15.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:15:12 -0800 (PST)
-From: Adhyansh Verma <adhyanshverma2010@gmail.com>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Carlos Llamas <cmllamas@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rust_binder: return ENOMEM on shrinker allocation failure
-Date: Sun, 29 Nov 2026 17:45:05 +0530
-Message-ID: <20261129121505.25526-1-adhyanshverma2010@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261128153529.144983-1-adhyanshverma2010@gmail.com>
-References: <20261128153529.144983-1-adhyanshverma2010@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bYrC6nKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28D01F000C1;
+	Sun, 29 Nov 2026 12:15:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1795954557;
+	bh=ohCymCnWksnL1X/Y0PXYQHltD7CY+frQwNpoejoMRkk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bYrC6nKcDJ9u72bHygIqMAKhnOc+3QDUZFQOEKy3IDcunPDWQFMMaTKWOFEaFt2oJ
+	 27O/7Mv8dfPek2PSxgN2fHmh2khG/flRgJiccayFZP54eVeE6r5I/A/vk6UnWQeyQn
+	 iFOJXPgIpQWU1uPC5Zhzg5wvUflym8XYt0bSZYXc=
+Date: Sun, 29 Nov 2026 13:15:53 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: macchacat@pm.me
+Cc: Breno Leitao <leitao@debian.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Slawomir Stepien <sst@poczta.fm>,
+	William Chuang <founder@logarcheon.com>, Roy <rongh7426@gmail.com>,
+	linux-fsdevel@vger.kernel.org, linux-usb@vger.kernel.org,
+	target-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
+Subject: Re: [PATCH RFC] configfs: don't lock the root inode in
+ configfs_depend_item_unlocked()
+Message-ID: <2026112936-mocha-alienate-6cb2@gregkh>
+References: <20261129-configfs-depend-root-lock-v1-1-92d4b678e372@pm.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,12 +59,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-configfs-depend-root-lock-v1-1-92d4b678e372@pm.me>
 
-On Sun, Nov 29, 2026 at 11:16:32AM +0000, Alice Ryhl wrote:
-> Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+On Sun, Nov 29, 2026 at 10:02:18AM +0900, MacchaCat via B4 Relay wrote:
+> From: MacchaCat <macchacat@pm.me>
+> 
+> configfs_depend_item_unlocked() is meant to be called from configfs
+> callbacks. Directory operation callbacks such as ->make_group() run
+> with a directory inode locked by the VFS. When the target item lives in
+> another subsystem, configfs_depend_item_unlocked() additionally locks
+> the configfs root inode, so that the target subsystem cannot be
+> unregistered while it is looked up and the dependency is taken.
+> 
+> >From such a callback, that nests the root inode lock inside a directory
+> inode lock. A rename() whose two parent directories are the configfs
+> root and a directory below it nests them the other way round:
+> lock_rename() locks both parents before the last components are looked
+> up and before vfs_rename() gets to fail, and lock_two_directories()
+> locks the ancestor first. f_tcm runs into this on mkdir of
+> target/usb_gadget/<wwn>/tpgt_N: configfs_mkdir() calls the
+> ->make_group() callback, target_fabric_make_tpg(), with the VFS still
+> holding the <wwn> directory lock, and its usbg_make_tpg() depends on the
+> tcm function instance under usb_gadget/:
+> 
+>   mkdir(.../naa.X/tpgt_1)                rename(".../config/a",
+>                                                 ".../naa.X/a")
+>   inode_lock(naa.X)        [VFS]
+>                                          lock_two_directories()
+>                                            inode_lock(root)
+>                                            inode_lock(naa.X)
+>   usbg_make_tpg()
+>     configfs_depend_item_unlocked()
+>       inode_lock(root)
+> 
+> Sashiko pointed this inversion out in review, and William Chuang
+> reproduced the hang: one process looping over mkdir/rmdir of tpgt_1 and
+> another looping over rename() attempts like the one above (the source
+> does not even exist) both hang within about a second. Giving the root
+> inode its own lockdep class makes lockdep stop reporting the cycle, but
+> the deadlock is still there. With that class split applied, the same
+> two loops stop after the first mkdir of tpgt_1, lockdep reports
+> nothing, and only the hung task detector notices:
+> 
+>   INFO: task rename_vs_mkdir:92 blocked for more than 30 seconds.
+>    down_write+0x1ae/0x1e0
+>    configfs_depend_item_unlocked+0xd8/0x5c0
+>    usbg_make_tpg+0x1f5/0x650
+>    target_fabric_make_tpg+0xa6/0x7f0
+>    configfs_mkdir+0x4ea/0xfe0
+>    vfs_mkdir+0x2b7/0x920
+>   INFO: task rename_vs_mkdir:93 blocked for more than 30 seconds.
+>    down_write_nested+0x1bd/0x1f0
+>    lock_two_directories+0x186/0x330
+>    __start_renaming+0xff/0x4e0
+>    filename_renameat2+0x5bf/0x920
+> 
+> The root inode lock is not needed for what it protects here.
+> Subsystem directories are added to and removed from the root's
+> s_children under configfs_dirent_lock. A subsystem's dirent carries
+> CONFIGFS_USET_CREATING until configfs_register_subsystem() has attached
+> it, and configfs_unregister_subsystem() marks the subsystem's fragment
+> dead before it takes the root inode lock, and later gives the dirent
+> CONFIGFS_USET_DROPPING in configfs_detach_prep() under
+> configfs_dirent_lock. So look the target subsystem up, check that it is
+> neither being registered nor being unregistered, and take the
+> dependency, all in one configfs_dirent_lock section, and don't take the
+> root inode lock at all.
+> 
+> The one s_type update of a subsystem dirent that was only covered by
+> the root inode lock, setting CONFIGFS_USET_DIR in
+> configfs_attach_group(), happens after the dirent is already on the
+> root's s_children, so move it under configfs_dirent_lock too. frag_dead
+> is now read without frag_sem here, so write it with WRITE_ONCE() in
+> configfs_unregister_subsystem().
+> 
+> A depend that used to wait for a concurrent register of the target
+> subsystem now fails with -ENOENT while the subsystem is not on the
+> root's s_children yet or still marked CONFIGFS_USET_CREATING; once
+> configfs_dir_set_ready() has cleared that, it goes on to the usual scan
+> for the target. One that races with unregister fails with -ENOENT once
+> it observes the fragment marked dead or the dirent marked
+> CONFIGFS_USET_DROPPING. As before, unregister marks the fragment dead
+> before it takes the root inode lock.
+> configfs_unregister_subsystem() still does not look at
+> s_dependent_count; that is unchanged.
+> 
+> The same-subsystem case and configfs_depend_item() are unchanged.
+> 
+> Claude Opus 5.5 (Claude Code) was used to analyse the problem and to
+> write the code, this changelog and the test programs. The result was
+> reviewed by me and cross-checked with GPT-6.2-Sol and Gemini 4 Carbon.
+> 
+> Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
+> Reported-by: William Chuang <founder@logarcheon.com>
+> Closes: https://lore.kernel.org/all/20261117150358.8149-1-founder@logarcheon.com/
+> Reported-by: syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=8c0a48f6c8357c9da819
+> Signed-off-by: MacchaCat <macchacat@pm.me>
 
-Thanks for the review, Alice! Much appreciated.
-
-Best regards,
-Adhyansh
+Real name please.
