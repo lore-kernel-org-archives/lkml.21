@@ -1,74 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956770;
-	b=ZJw1yC2T15kKz5Q03XbvRv2Cn8djjOBOfX3cNhEC4TnaePJWoI0QGRjlrbeQXohgDpG4
-	 aCpb1Rp0SMKL+T4oUpC1RGjdnNYd5O1wz8NxkgwLwEIABaCjmC3CMkha8HpThexwOTlls
-	 KIIWfWWxADQkKPd/xHhr1JWE1rL0D/rQ0aET4KZMtg/1qZTFqo01LjFZzrnnCyRP3fOK0
-	 8TEL5n5gSh4EIWvwvNzfUNkaW0Ewe7/ayHibEo+LUx9YKgsvh9l21T9mN2AftJ/qcO6jh
-	 tbOhMzr/YpeT7ruaphKdGrjPnSO0IZU04lon8SVWbQtEvYG9qvwmFoxVWee2QYJVPrQ==
+	t=1795956992;
+	b=qbERyxGLPC24KaeqNukfT3Ax03I8GqF3u1LyoYU0qkcfGpPmafpxgzHw8HojHlqB2OoI
+	 AAfFnP51xCUFPhRhuv+HF7fuUVBfj1tEg1fCNgvfIOIKQWbyh+16bOmGoOl5fqQFmMdO3
+	 6TxL1sTzpmvdn3bJIeTDT76JWHv0z6hewExOJRVLNjfQi0xU6k4bAVon33ZV1itKUaG9U
+	 wHs23olB84y0WoCfESfRAfOghsJvN00EMxAT30AKOOfK1ZHgMnNAxFdPYACufkAGoqg1X
+	 YU2PVRjMEhCfayQpj/7ywhYi9zkZ1Sdk7lu7H8RUIbHohtjjZASBB2dATeP3SHYM6hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956770;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=Ox4aQ7Btap42TAuuLAk53ChRnniVZuF+I/2NXX6vmdk=;
-	b=ip2axgwk9jNx8VSnIldh+8Cogb8JHrfo5o4kgX5b7MS+/RwasRoLuABj+ofP/8ejHnBt
-	 EslnHXI0Op/afcB5PkSc3AGf/UZQrrun2fZX4SfezEH1fLOLQ47r7IQnVNdQNk/1Xm27z
-	 iKRcFu6GBX6emk3aXDhixqbBSQUadTNidlR98HuHZbVcJteD9O3cefuFM0RN2gwiIgvqS
-	 HUeRnRAlz3+3877uPEIe2rvuFqT4KASfylBgyOTCz+uuemo2XvSA1dLvgJ0C9LVCIJdKX
-	 CzLBXeBpcg/NS7ZaU4EJKj/n9MVLjTq9n6vaObGD0aCIeYm5a6WMdoMU5z8dP29sUjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956992;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
+	b=oZFkV7CQj8nrssJGYHFOLV9EzenvskGWsTZcvrS3NlbImvFFUSpHOETsCf9EA9izMMkU
+	 E1U0hXcQkzgOiBkSasunbqQCbiPElIFEZRli1kMfMTltilKUXPUYmmXVi14GsfvAa65s1
+	 +aLZT1sg40H9ttyvfwxhX5R/WogG7/gU1yWbJtbERO1rkeFsDSpubm0WrfKb6y8ZRLDFL
+	 3AYqgQR78JEV4R0e4LS9U+vVOSEdbtuQQ4eOTDfvl3etMzbFWgISry/5u9vYHgrvJtlR/
+	 7Hujgg01MC0Qt9+HiMNpnXTM5cUWzuZvnO5UHrrJhLEtdEmb0uO3ZT5HRZNot3FaA7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGwDfSOf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9694F606A31C;
-	Sun, 29 Nov 2026 12:52:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6A1606A31C;
+	Sun, 29 Nov 2026 12:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGwDfSOf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462241F000C1;
-	Sun, 29 Nov 2026 12:52:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BB01F00898;
+	Sun, 29 Nov 2026 12:56:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956770;
-	bh=Ox4aQ7Btap42TAuuLAk53ChRnniVZuF+I/2NXX6vmdk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AGwDfSOfkbsfPUgkYC4XimpOuEOv36Fi8Q41g6AtUuUF6IGfsXSVnpU4/GR5tac2P
-	 nhEWv7w79UY0ylF8GikaJWxsde7VRW2uAlEMsqyLld/zrNPjClJRYlJbpDPqrOHMKD
-	 LnsG8r0V8LrwostOjn0CHArDsq/+pI5IkcdEpCUtJ86jXGJLiYnNbJx9UJxLJuKD0M
-	 2JA4QOTH8HobC5zHvjGiOiU/QVEkashyTKIuXr1V1DoWE/HIiLX4QJbVrZx+8nl95G
-	 +Y4r5Un7lZ9IEUeBzIx27RDYFyhLq91AIOfFZ25JcC8j6ai8Nw1V566Z8YA/J1oP2x
-	 TOLOvD7vxCyEQ==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id AAEE23499AB9; Sun, 29 Nov 2026 12:52:46 +0000 (GMT)
-Date: Sun, 29 Nov 2026 12:52:46 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Gow <david@davidgow.net>
-Cc: Simon Trimmer <simont@opensource.cirrus.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	Rae Moar <raemoar63@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	David Rhodes <david.rhodes@cirrus.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org, linux-ext4@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] ext4: Give the extents KUnit cases distinct names
-Message-ID: <ce6d2ef2-ee82-4807-85d0-ab1938a41f1a@sirena.org.uk>
-References: <20261105-kunit-param-names-v2-0-765b3d5275d2@kernel.org>
- <20261105-kunit-param-names-v2-3-765b3d5275d2@kernel.org>
- <179577021428.2515039.4493251096187566741.b4-review@b4>
+	s=k20260515; t=1795956991;
+	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=SPjYrS4SApXYEemR3tZKBStHNggnLy5CGqkpDHeOgwzhm4n+DEeAXoAMrS1JSI/S1
+	 9O2innSPx1gh5pifBD3zaWBgVL7qltIvQdUYdcWaQY/Xd+ihlYzIXzf9tNXnnInE1g
+	 pnGJ0iBKgOqZ21GkL6RT7zFpFzTen2/OLY79gk7Ml1E4+jBXcH8+ha9F4Rja54a9Q5
+	 6geG8Wm8ypzXMNL5/lsBbY7h0V7HRIczNbo5fYemQ/iiWjcl95gflHoxmmCgSPhajp
+	 m0gvxxVwXhKH26z85Dwv5lrhwdmNEboFeutDPxE4SeqBnpVsGbWKpO+v21G0QL1OdK
+	 nDQGqBws8TVSQ==
+Message-ID: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+Date: Sun, 29 Nov 2026 13:56:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,50 +51,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="i7ml92cV2VEh003t"
-Content-Disposition: inline
-In-Reply-To: <179577021428.2515039.4493251096187566741.b4-review@b4>
-X-Cookie: A watched clock never boils.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+On 11/2/26 12:21, Yeoreum Yun wrote:
+> From: "David Hildenbrand (Arm)" <david@kernel.org>
+> 
+> The default helpers fallback to pud_offset(), passing a pointer to the
+> stack value.
+> 
+> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> pointer to the stack value like the default handlers would.
+> 
+> With this patch, Drop the arm64 custom variant that did that. As it documents:
+> 
+> 	Note: reusing the original pointer means that it may be
+> 	dereferenced the same (live) page-table entry multiple times.
+> 	This is safe because it is still only loaded once in the
+> 	context of each level and the CPU guarantees same-address
+> 	read-after-read ordering.
+> 
+> Do not document this, as the double read will be removed in the next patch.
+> 
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+>  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+>  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+>  include/asm-generic/pgtable-nopud.h |  7 +++++++
+>  4 files changed, 21 insertions(+), 23 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> index 763c5a411d64e..b391f325670f8 100644
+> --- a/arch/arm64/include/asm/pgtable.h
+> +++ b/arch/arm64/include/asm/pgtable.h
+> @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+>  #define p4d_clear_fixmap()
+>  
+>  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+> -
+> -static inline
+> -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+> -{
+> -	/*
+> -	 * With runtime folding of the pud, pud_offset_lockless() passes
+> -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+> -	 * will offset the pointer assuming that it points into
+> -	 * a page-table page. However, the fast GUP path passes us a
+> -	 * pgd_t allocated on the stack and so we must use the original
+> -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+> -	 * using the generic p4d_offset_lockless() implementation.
+> -	 *
+> -	 * Note: reusing the original pointer means that we may
+> -	 * dereference the same (live) page-table entry multiple times.
+> -	 * This is safe because it is still only loaded once in the
+> -	 * context of each level and the CPU guarantees same-address
+> -	 * read-after-read ordering.
+> -	 */
+> -	return p4d_offset(pgdp, addr);
+> -}
+> -#define p4d_offset_lockless p4d_offset_lockless_folded
+> -
+>  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+>  
+>  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+> diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> index c6a5a43899b50..019c3f074b771 100644
+> --- a/include/asm-generic/pgtable-nop4d.h
+> +++ b/include/asm-generic/pgtable-nop4d.h
+> @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+>  	return (p4d_t *)pgd;
+>  }
+>  
+> +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+> +		unsigned long address)
+> +{
+> +	return (p4d_t *)pgdp;
+> +}
+> +#define p4d_offset_lockless p4d_offset_lockless
+> +
+>  #define p4d_val(x)				(pgd_val((x).pgd))
+>  #define __p4d(x)				((p4d_t) { __pgd(x) })
+>  
+> diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> index 4e5aaf253b6a5..1dd5b165234be 100644
+> --- a/include/asm-generic/pgtable-nopmd.h
+> +++ b/include/asm-generic/pgtable-nopmd.h
+> @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+>  }
+>  #define pmd_offset pmd_offset
+>  
+> +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+> +		unsigned long address)
+> +{
+> +	return (pmd_t *)pudp;
+> +}
+> +#define pmd_offset_lockless pmd_offset_lockless
+> +
+>  #define pmd_val(x)				(pud_val((x).pud))
+>  #define __pmd(x)				((pmd_t) { __pud(x) } )
+>  
+> diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> index 6c9bca78047c4..5a2b0a81ae197 100644
+> --- a/include/asm-generic/pgtable-nopud.h
+> +++ b/include/asm-generic/pgtable-nopud.h
+> @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+>  }
+>  #define pud_offset pud_offset
+>  
+> +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+> +		unsigned long address)
+> +{
+> +	return (pud_t *)p4dp;
+> +}
+> +#define pud_offset_lockless pud_offset_lockless
+> +
+>  #define pud_val(x)				(p4d_val((x).p4d))
+>  #define __pud(x)				((pud_t) { __p4d(x) })
+>  
+> 
+
+This commit seems to fix a real issue as reported by sashiko.
+
+@Levi, can you identify the correct Fixes: tag?
 
 
---i7ml92cV2VEh003t
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+"On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+check into a no-op.
+arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+stack of gup_fast_pud_range() rather than the live page table entry.
+CPU0                                  CPU1
+gup_fast_pud_range()
+  pudp = pud_offset_lockless(p4dp, p4d, addr)
+    /* pudp = (pud_t *)&p4d */
+  pud = pudp_get(pudp)
+  gup_fast_pud_leaf(pud, pudp, ...)
+                                      munmap() / mprotect()
+                                        /* zaps or write-protects
+                                           live PUD entry */
+    folio = try_grab_folio_fast(...)
+    pud_val(orig) != pud_val(pudp_get(pudp))
+      /* reads stack p4d; always false */
+When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+DAX PUD page) races with munmap(), mprotect(), COW fork() or
+__split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+instead of the live entry and fails to detect that the PUD changed before
+try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+or write to an unmapped or write-protected 1GB folio, causing memory or
+data corruption."
 
-On Fri, Nov 27, 2026 at 05:03:34PM +0800, David Gow wrote:
+-- 
+Cheers,
 
-> > The ext4_extents_test suite runs test_split_convert() against three
-> > different parameter arrays by listing it three times with
-> > KUNIT_CASE_PARAM_WITH_INIT(), which names each case after the function.
-> > All three cases are therefore called test_split_convert, so they cannot
-> > be told apart in the results.
-
-> > Use KUNIT_CASE_PARAM_WITH_INIT_UNIQUE() for these entries so that each
-> > case is also named for the param_init() function which registers its
-> > parameter array, for example
-> > test_split_convert-test_convert_initialized_param_init.
-> >=20
-
-> Note: This is probably going to have a conflict with all of the changes to
-> the ext4 tests which have just landed. It still applies cleanly to the
-> kselftest/kunit brach for the moment, though.
-
-I suspect that the best way forward is just to drop this patch from the
-series, then redo it on top of the ext4 changes after the merge window
-(assuming the rest goes in, hopefully it will).  Nothing else here
-directly depends on this.
-
---i7ml92cV2VEh003t
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCawwgGgAKCRAv73Ows9A4
-iaR2AQDi0pcLfsEY7ilO99wUEiPB4u2dfmBnZT4d8N2exdgb4QD/a0CdbcA64ae0
-c4ZK2c0vUWq72dPztbK2JT+2/mNUPQY=
-=RGyL
------END PGP SIGNATURE-----
-
---i7ml92cV2VEh003t--
+David
