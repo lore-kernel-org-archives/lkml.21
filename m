@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921720;
-	b=TJXoAkLO6RT0N9cIRwuCv8qvQEUC6N178U9IpS2N8Dbn+qP73elVace/9V5Rd7i/l4IS
-	 p1crFHT0oMT/pL9NbLBdqZJMXJaExAVVCfIX7auXE/fGYFHgwVsNjrRXS7gHZjXlSImFp
-	 2kgUajETzpdu/IhWccu+GgxSxJlBcWvcCfLI+ToQeQ0qr8fHoqs3eFiUggyuWm6COIe9B
-	 QpWmoSj3NlJdM7kJwigktAH8To6+DFZu2PigNxWEy1BNDOOizM7i8LC+e4Op9GiLisQkB
-	 KnJyLYDT3AQxIPI2YKBIR6Cy+0m0JZRPt/tH5y+v9224Lz3aQ/Dy4UQFKYUvnaKjsmg==
+	t=1795921731;
+	b=lwjmvxgLLIvI4f5FskFJpZHqmlTWPH3Zf+I+TfpKDEbG4ZBp3B5pyM4DhMW07DDM3tXt
+	 I+itrl2llCZ8ok2GdtuwojHhIJg7AAPi4TURDPIDbcUESvl0+HftC3HA6NqQpkA0NJ//4
+	 57e283m8vjK8EcvizJOfivenKPlpAsfv+FMMeoxCalAw9e3GsvSJ0vk00PJnQe19U/H60
+	 fLQvNxxBZVEDAP82CfhxlKvIUv2k/mq1r9AddCISNyxRak0bKPQdVHh5ZM2U2YXhgCwEo
+	 8dKmjenHq0SpunRZeUpX/N/ivyG+BbRuhhbN/ZCkaU5sCbJGjDQvzhDu8DE02jddnmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921720;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/QZ4spRzyrcl979yT7G0sn9sXOYnswum9SgSSEw5we8=;
-	b=K4spv2trywncpalnN7w48Ro+xpof2Ih4vv0eVIE35cK7a5vPZvr4JbOTx2OEyT5gnWWz
-	 r9R8TIQfYNMIsAfKfOEmyrpGQyA0vB+PucWaXMpF8JtwtoFxL7ZUA45+bnMe/nITSVLFc
-	 F63QzwLfBboey+QQlsneAVvg3iSOZLpVAIWPwG8Cz+c4FvqJStEA2pn+YCPCWi9Tdc9su
-	 S65nIaWZY61QIfk5owfD1DMEI7AhNa98jvHLHEf+9hqGvKNFj5wlD1QK+vC8xsd6ihrqN
-	 mrecJho/7u7dMPy3+MLPzWzeTvkq9QBfeLHVZzKg/ocQh4280TjnYl1aNyL/jR0Elzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795921731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hw/EK91ijD7o87y48iYSFVO8wTRQNUHNKV0bY8P+U30=;
+	b=RqiPALdxT9hdmsIW1t9v3QkxlZdhns4V3n+LoJPhlmOHABwEEf9n+byVnck4bDvOQ5+d
+	 10gE5pGLIGKzGwWd8EbnOXxeOdHnIUIdQ8/DhY+9P4psiDvTzPi5fR4uE8EKSOOPeHRo5
+	 H8X6GEzbB7hEfToxE6uH6xUI4gGgPWPoSkou55NwUt81TrN11UTtXG64nWv8GvksGl7C/
+	 ZRwbAbFNTM4SCQ7B9m3mg0w0ICyLBVRpbzcuP2uJ8ArzWJGZHD0YHGts0+fLO80CZOuFs
+	 7P1TYt+4WfGUethJjUCae5wZYD9XKPBTBBRqJGQmx91hCslENZ2mID3Txfcyxapma6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2QEKabo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHcWaz0A;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DEA606A31C;
-	Sun, 29 Nov 2026 03:08:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4D0C606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4D0C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2QEKabo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 535501F00896;
-	Sun, 29 Nov 2026 03:08:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795921719;
-	bh=/QZ4spRzyrcl979yT7G0sn9sXOYnswum9SgSSEw5we8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=o2QEKabofYr/wGLLhIidGY7cGyxJ/nEhmSxtAXfecJwoMYZltTvfR/p92r8mRt3gq
-	 y/jUyZJby3UlsfwugMW3Inp8ZLyJG7U8f+AQWqTQYgTleJbEIHaSgzXDeLLClpKRf6
-	 BMfLnaR9B4UBeyH4WepD0xyPF5SpnKwsfIzmVSW5Guf0GZaoako39oMPbQZLXSJ80+
-	 PbLw285IkMdrpzTjKnewlIj54X1I7cW9faTOSmAwP5jwO+gIlqy7RNyD3tp/qDzcvQ
-	 1C0WiYiOTjbUzI3NY4y1Y737ECWI0TGbGrHXLJ3SFw5L2mQGEfVcTAT/Nw7Aoi7fnt
-	 6siqPWfhJ+hbg==
-Subject: Re: [PATCH v5] net: dsa: mt7530: enable the regulators in probe() and
- unwind on error
-From: netdev-bot+sashiko@kernel.org
-To: laixiangwu@cmss.chinamobile.com
-Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
- olteanv@gmail.com, sean.wang@mediatek.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, netdev-bot+sashiko@kernel.org, kuba@kernel.org
-Date: Sun, 29 Nov 2026 03:08:38 +0000
-Message-ID: <179592171884.3146.4230652985424770811@kernel.org>
-In-Reply-To: <20261125022231.1936-1-laixiangwu@cmss.chinamobile.com>
-References: <20261125022231.1936-1-laixiangwu@cmss.chinamobile.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YHcWaz0A
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-33c10faf6easo1267061eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:08:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795921730; x=1796526530; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hw/EK91ijD7o87y48iYSFVO8wTRQNUHNKV0bY8P+U30=;
+        b=YHcWaz0A9ABpHa7+k8OEJSVc0yexGbVF6xX7ovHvdjr0PiFBBu4s/lCbOFE1JLoE5E
+         TRZT6wjfxPXdC1dPsCkytbiYVZ7HSjC/FsUosnHKLi/jw95KWgPuvSytaW0dF/+OttoE
+         O8h/Smu5no2HIMZfaoR7fnHT9KNH5nv6872LZqIQvSG7HuOZZ4jiNkABRfWhOBADmNBk
+         bONbq7oLnYrvj5ow7wHj0omrpOJJrw+ZETChCqN5o+5iWL2/AZxBqgjScHkdYGughDfJ
+         0Ko/SF/8KHLOCGfjxrW9miBfS/8cky9+i/S7NcdVfxw19iW/IfZohgtGC0EvVnJRu1Uf
+         NQ1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795921730; x=1796526530;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hw/EK91ijD7o87y48iYSFVO8wTRQNUHNKV0bY8P+U30=;
+        b=TzAZs42rPasusjQ54w0Z590MtNqJ0MyMMw1dvQ32ImfgEzDySf8uC6KeP50c4XWC5v
+         mya0GAdnIUVNb5tF7ymeN18GX9vKR9Y/+Y3uHEP2MoCLzg2oiO+wFUIs6aDgYWw4YlZX
+         +Anw80BLn4NJhBh3aUZEMJcDuazLIzKO/T7VWtmcsiUmCcPtkhTMBQpw1oo8S3Rhpo+q
+         qu1ntZkbbJHU+KSBUfUBnD2dahlWYydx3qp7S/cF3U3X/G/C9fratiQeAZGIpd0KIT8g
+         6KJl16H//Uacs2rsBV0803/1bsfvAQu3LF5sHXfQtP1dPsAEdFshtyAnzv/yRICzK2V2
+         2GfA==
+X-Forwarded-Encrypted: i=1; AL+hErGyBIms9O2ifsOaq765GE+Zj4d2U3SjytZFYBciRBcMm/s0AON+p9qXk9ULKrbTG1FFlbbn5bjGG1w45ec=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Kc0xFhgVcnPBuT3q/AUGQwqcWo7/vYCLR9OyO73eSNi3VVJqD
+	7Gm893p0KAP3zYpZql5xt3KnrkXzAvCkDOTvM7mOALHMiMluYEIVzhwQG4UdABkHZ8w=
+X-Gm-Gg: AZFdTZdNhTIG5NPsl+bhTh4I5WLxT3rhEUkKxS7DqiIZjfEgjvlHtExgDECXQKlcE0B
+	jvsWXpe5GOHCXKHxCmycdcQpr31RqoQfoZiU14vm3D23D1X1krHYtUs0qNxLVzygIPpFuOGe7Bb
+	X+JLyG7U/cVOiLl6YV0ZDftehM28fuS2FpQg9h0o6w5cg07sirkzBiENYtP0cUeOyQ6nYEsWNmO
+	77z+XScbMXhS21c86v5WyjSr+gIwRPDaG5OFc7bEgDR/OSa6ZOmDUl7ffddcFdsfocQwiwLkvu+
+	DSh9lWA/hUcjTYX2J+zIYWxs+Q5QPCLDUPixALXBJGxSAVu4mDE5Etr50szITyobhnVCOKtluyP
+	BKq7FO/C+OzQFVu0sctBmrjEJiuOiYv5vKXjTmSOmrASj1l6NlC0Kez7NzkR6Mr5WT60t1E74Xc
+	O+Kzm+6RNKwSSgiq5zhIB0gXj9yd8nJZMQ7/VS88NWAmZ6kss986P3+hqREgPLpxgdnjm8tPCmO
+	/NTrDShDngj1AQ+XqvN/Ko/nYMAmsU6iy/z4aV8IjjCKZiKZZRR6Oxbvy4qAWftPUdKTQRWh5TE
+	4fXn5cJZEsnc947RV3So7zle9qxt1US+7ceKH35gpjHMTQ1hTtDb9pKOuOXiV0VkCLfwvAGBrLQ
+	aeHi5N3mWeMw1r18IETSHl3UiM2/2x0XK0VIVN775buZePFy8iJUrLze22itHNl3axwm+IrY2TW
+	Hi2SsSGCGiyU0zMSncm071q2XYOw0Oocpwzg==
+X-Received: by 2002:a05:7300:16a3:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-3856ef457b6mr41665392eec.2.1795921729901;
+        Sat, 28 Nov 2026 19:08:49 -0800 (PST)
+Received: from esteban.lan ([2001:f71:5160:2b00:ae2a:b9d5:71b7:3bb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567daaf70sm87609004eec.28.2026.11.28.19.08.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 19:08:49 -0800 (PST)
+From: Antoine Pichot <antoine.pichot@gmail.com>
+To: Robert Ijtsma <robertijtsma@gmail.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Jacopo Mondi <jacopo@jmondi.org>,
+	Todor Tomov <todor.too@gmail.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] media: i2c: ov7251: use pm_runtime_put_autosuspend()
+Date: Sun, 29 Nov 2026 12:08:46 +0900
+Message-ID: <20261129030846.4141522-1-antoine.pichot@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261128-ov7251-strobe-ncont-v2-2-9428bbb6347e@gmail.com>
+References: <20261128-ov7251-strobe-ncont-v2-0-9428bbb6347e@gmail.com> <20261128-ov7251-strobe-ncont-v2-2-9428bbb6347e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,176 +104,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Robert,
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 1
+Thank you for the v2. Patch 2 works well on my Surface Book 2, on top
+of my v3 series with the Intel IPU3 camera interface. I compared a
+module built from my v3 with one built from v3 plus your series:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- Power-off: the sensor now powers off 1.25 s after a stream stops
+  (the 1 s delay plus the runtime PM core's 25% timer slack). Before,
+  it powered off at the stop after a 1.2 s stream, and about 1 s after
+  the stop of a 0.2 s one, as the delay counted from power-on. I
+  streamed 35 or 5 frames at 30 fps with v4l2-ctl, then read the
+  sensor's runtime_status in sysfs every 20 ms until it read
+  "suspended", three times for each length.
+- Restarts: a stream started within that 1.25 s gives the same strobe
+  registers and frame brightness as one started after the power-off,
+  at 30 and 60 fps. With the strobe on, I read 0x3005, 0x3b81 and the
+  strobe span registers over I2C 1 s into each stream, and compared
+  the mean brightness of lit and dark frames over 120 frames.
+- Emitter: the strobe output stays enabled (0x3005 = 0x08) while the
+  sensor waits in standby, but the emitter goes dark when the stream
+  stops. I filmed it with a phone through three 3.1 s streams with the
+  strobe on, and no light appeared after any of the stops.
 
-- [Medium] On the MCM boards (mt7623a.dtsi sets mediatek,mcm and resets =
-  <&ethsys MT2701_ETHSYS_MCM_RST>), mt7530_probe() now enables the core…
-- [Low] The commit message lists 'the SGMII PCS creation' among the
-  failures that leave the MT7530 core/io regulators enabled.
+Tested-by: Antoine Pichot <antoine.pichot@gmail.com> # Surface Book 2 (IPU3)
 
-Pre-existing issues:
-- [Medium] mt7530_remove() calls regulator_disable() on core_pwr and
-  io_pwr (mt7530-mdio.c:267-277) before mt7530_remove_common() calls…
-
---
-
-net: dsa: mt7530: enable the regulators in probe() and unwind on error
-
-This moves the MT7530 core and io regulator enables out of mt7530_setup()
-and into mt7530_probe(). It also adds error labels that disable them again
-if regmap init or dsa_register_switch() fails, so a failed or deferred
-probe no longer trips the WARN_ON() in _regulator_put().
-
-Link: https://lore.kernel.org/r/20261124013422.1408-1-laixiangwu@cmss.chinamobile.com
-
-> never runs when the probe fails.  A failure anywhere between the enables
-> and a fully registered switch - the remaining steps of mt7530_setup(),
-> the IRQ chip or MDIO bus registration in mt753x_setup() (both can also
-> return -EPROBE_DEFER), the SGMII PCS creation, or the DSA core itself -
-> therefore leaves both regulators enabled.
-
-[Severity: Low]
-Can the SGMII PCS creation leave these regulators enabled? The core and io
-regulators only exist for ID_MT7530. mt7530_probe() sets create_sgmii only
-for ID_MT7531:
-
-	if (priv->id == ID_MT7531)
-		priv->create_sgmii = mt7531_create_sgmii;
-
-mt753x_setup() only calls it when the pointer is set:
-
-	if (priv->create_sgmii)
-		ret = priv->create_sgmii(priv);
-
-So on MT7530 this step never runs. Should "the SGMII PCS creation" be
-removed from the list?
-
-> diff --git a/drivers/net/dsa/mt7530-mdio.c b/drivers/net/dsa/mt7530-mdio.c
-> index e85ef2aceee56..2de5e26edad61 100644
-> --- a/drivers/net/dsa/mt7530-mdio.c
-> +++ b/drivers/net/dsa/mt7530-mdio.c
-> @@ -209,18 +209,50 @@ mt7530_probe(struct mdio_device *mdiodev)
->  		priv->io_pwr = devm_regulator_get(&mdiodev->dev, "io");
->  		if (IS_ERR(priv->io_pwr))
->  			return PTR_ERR(priv->io_pwr);
-> +
-> +		regulator_set_voltage(priv->core_pwr, 1000000, 1000000);
-> +		ret = regulator_enable(priv->core_pwr);
-
-[Severity: Medium]
-On the MCM boards, is the switch held in reset when the rails come up
-here? mt7530_probe() gets the reset control but does not assert it:
-
-	priv->rstc = devm_reset_control_get(&mdiodev->dev, "mcm");
-
-The first reset pulse still happens in mt7530_setup():
-
-	if (priv->mcm) {
-		reset_control_assert(priv->rstc);
-		usleep_range(5000, 5100);
-		reset_control_deassert(priv->rstc);
-
-Before this patch, the core supply on these boards was first enabled in
-mt7530_setup(), right before that pulse. That supply is mt6323_vpa_reg,
-which has neither regulator-boot-on nor regulator-always-on.
-
-Now the chip runs on its power-on defaults from probe until ops->setup.
-That window includes dsa_register_switch() deferrals and any wait for the
-conduit or other tree members. Each -EPROBE_DEFER retry also power-cycles
-the chip.
-
-The commit message says:
-
-  The pulse at the start of mt7530_setup() re-initializes the chip, so the
-  window behaves like a cold boot whose external reset arrives late; no
-  configuration is lost.
-
-mt7530_setup() clears PCR_MATRIX on every port ("Disable forwarding by
-default on all ports") and forces the PMCR links down. That suggests the
-power-on default is to forward between front-panel ports.
-
-Could the unconfigured switch forward frames between, for example, the
-LAN and WAN ports during this window?
-
-The GPIO reset boards avoid this because devm_gpiod_get_optional() with
-GPIOD_OUT_LOW keeps the reset line asserted. Would calling
-reset_control_assert(priv->rstc) in mt7530_probe() before the regulator
-enables close the window on the MCM boards as well?
-
-> +		if (ret < 0) {
-> +			dev_err(&mdiodev->dev,
-> +				"Failed to enable core power: %d\n", ret);
-> +			return ret;
-> +		}
-
-[ ... ]
-
-> -	return dsa_register_switch(priv->ds);
-> +	ret = dsa_register_switch(priv->ds);
-> +	if (ret)
-> +		goto err_disable_powers;
-> +
-> +	return 0;
-> +
-> +err_disable_powers:
-> +	if (priv->id == ID_MT7530)
-> +		regulator_disable(priv->io_pwr);
-> +
-> +err_disable_core_pwr:
-> +	if (priv->id == ID_MT7530)
-> +		regulator_disable(priv->core_pwr);
-> +
-> +	return ret;
->  }
-
-[Severity: Medium]
-This is a pre-existing issue, not one introduced by this patch. Since the
-patch now relies on mt7530_remove() to balance these enables, is the order
-of operations there correct? mt7530_remove() turns off both regulators
-before the switch is unregistered:
-
-mt7530_remove() {
-	...
-	if (priv->id == ID_MT7530) {
-		ret = regulator_disable(priv->core_pwr);
-		...
-		ret = regulator_disable(priv->io_pwr);
-		...
-	}
-
-	mt7530_remove_common(priv);
-	...
-}
-
-mt7530_remove_common() then calls dsa_unregister_switch(). So the whole
-DSA teardown runs against an unpowered chip:
-
-  - phylink mac_link_down writes PMCR
-  - port_disable writes PCR
-  - the PHYs are stopped over MDIO
-  - stats_work keeps polling the MIB counters
-
-stats_work only stops when mt753x_teardown() cancels it:
-
-	if (priv->bus)
-		cancel_delayed_work_sync(&priv->stats_work);
-
-Would these writes be lost, and would the reads return bus-idle values
-like 0xffff or 0xffffffff? Reset is not reasserted before power is removed
-either.
-
-Should mt7530_remove() call mt7530_remove_common() before it disables the
-regulators?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125022231.1936-1-laixiangwu%40cmss.chinamobile.com
+Kind regards,
+Antoine
