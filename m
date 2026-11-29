@@ -1,75 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962889;
-	b=2aj8WR0WOuhEpgvhnew4q/9DCHFUgk1P9hTiStccXDTJ7FjXVIlZy5Uh2a1JLpENfe+c
-	 3WuompwI4PkXvRJNq1faMeYLjfAi7W3XhaK7mfLmVVvYeWKQDf1UGgybh2U5MyDMk0+eD
-	 aAm2B83FbnGieqig9IXJIj6KScwU2YdY35nahUhJEDMOXrqI7qHTCCCeeH9t8d9YB2/w8
-	 1ef8BWtA5y1rRA6M4BVEsaoKF0Q87KNdAmpO194QrSyF0qc6rYe52lutu3+4yE4lxZhrY
-	 4UE2ugpZ3na33zRkgfMw+vjOSIMLbBHWJ7eez1YlKj0VVFo7ukrTX/YohQMifb72Yig==
+	t=1795962907;
+	b=fA+uCP9MbwUX8zmQ6mhMdk3DpJT6yaypNTnEHj3io7a5ff7uqxVSy3ozVk8tjxh/7PaT
+	 p7xBMC48XsI2NvAPp7Vy4Gf5zhxMZj+b2hQuRlggkLJCssrpgVmvoY0KPIjwPOFswPYYY
+	 TD4URsEy04UWwBHtvd5xywHM7HSipylqLq/LEG8Eql0JOq3eO0IinB+Wh7L36/tYn3V7k
+	 sMKFT0OcHSsG4HbfNqMIkZ5z+B+17K8xlrIY15lftHYlEe4RX4nGvhhcenMPAP76T2Elw
+	 JlVzx6cKfNxNppOSDcO2+h7rd0eKjOzOxo1Wjfyarsui7n241RnaoP+xg8ZChkYdfHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962907;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Scanned-By;
-	bh=sgJIwIeW5ROiNQhbhIh2C9gFg0pKJM3Q5lqW397zsj8=;
-	b=MNMe1qV7/QmyLt9XV37g6sL1wcb/1JR2tqEbZunDTWj71EFZFRbRvZKKkjNbutLCbv71
-	 zapdONsm8e+LMeq++uquEOqXpLUe4AyCxGONQ30LXZ3KOwp5y1JyLB4cCyvtURdV6fMP4
-	 Zf/8eJNFU/QlXtMJngPQdhNyAMONd4SJguK00xsOMlMDVYN6ZrjcLfFp6IClNtOHXz8gD
-	 Pgz4qoAIlVScYDmcQxzIKJcG1/PLGpUmVd6Ga73UfqQYyvvDH+Y8Wm8pzCRzjDLisJ2GP
-	 DVbnMyPhKRwC8dY/NXESJvAgWDPsLkk2FGK5a4AneQvE9zdJjRB/PX2TNx7VJ2K1iGA==
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=4XqKpHDVIW//GOjN+vmnrmaSZRwkXWAG2z52MCk+s08=;
+	b=0fOrdVoE4GGni+l5rf6hVomHRQOlPcYBcTMbcgJAZJYcBdF3dJ7HsRmEef2eD349e8KL
+	 BEiE94TmJxL7rIGNlohxGw9ShEszotGZtpmZEMhLOVdyw7hEmScA0WCJa2ZjA4uaPbSQq
+	 scpWmUBRljbGNzPVFR7veS3LeXjZGWKQ+rZOVA16ILlXNww8GNQa8jGxjS+1KoRiUeBoa
+	 +HMWA7Q7BPYP5jRnpklKoJhAzjp/IUNV8kuFnZ4Ty6ltmRO5l/nz0/RWHir4m11mbdd+E
+	 AdEGjItasCn/af1C4oZCslP1KUzJr/QpjwW8fOMZYIUps40oDheSJpiRY6F+VmRBJPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EHyvDjdY;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aN2M1x1x;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB382606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:34:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB382606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55484606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:35:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55484606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EHyvDjdY
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aN2M1x1x
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1795962886;
+	s=mimecast20190719; t=1795962905;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=sgJIwIeW5ROiNQhbhIh2C9gFg0pKJM3Q5lqW397zsj8=;
-	b=EHyvDjdYh3HD3yfBCZIxq66pgZ2nOfplf5w8hJndAQaPigKqE2ugJeg4/Fu9XWDgfmDkZo
-	1kbL5SGG0iYW3kCXv7WCpNiqS15JcLnVfWkyll8X8Mvjjwx64e5yqD2kH3noETEkPlipZl
-	rdtAeKEnq2aHMYCYu+fyAvS+Bz4J6Bs=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4XqKpHDVIW//GOjN+vmnrmaSZRwkXWAG2z52MCk+s08=;
+	b=aN2M1x1x4J4A/JmGDf2irXa3lfGutCbUnHJI03iCMzO+Nc2jC9vcSQy9F8doqVZNxbyCbR
+	bidOkptA5y1obWw7hv852dMzeWiI7O33GTX8o7ziuBOcPtMhCx6AoYmCu+UYW3cYOYUyoA
+	HEbS0T5ChainCEePdLVXwRUmKsVfilo=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-300-xHSb8sHsPOu28IXexAAGsA-1; Sun,
- 29 Nov 2026 14:34:40 +0000
-X-MC-Unique: xHSb8sHsPOu28IXexAAGsA-1
-X-Mimecast-MFC-AGG-ID: xHSb8sHsPOu28IXexAAGsA_1795962878
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-272-e0PgZ0xcMOiUnF-5Z3WYcA-1; Sun,
+ 29 Nov 2026 14:35:01 +0000
+X-MC-Unique: e0PgZ0xcMOiUnF-5Z3WYcA-1
+X-Mimecast-MFC-AGG-ID: e0PgZ0xcMOiUnF-5Z3WYcA_1795962899
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7DC7B1956048;
-	Sun, 29 Nov 2026 14:34:38 +0000 (UTC)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 915A61800351;
+	Sun, 29 Nov 2026 14:34:59 +0000 (UTC)
 Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 003C0180197D;
-	Sun, 29 Nov 2026 14:34:36 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id E719C1956055;
+	Sun, 29 Nov 2026 14:34:57 +0000 (UTC)
 Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun, 29 Nov 2026 15:34:38 +0100 (CET)
-Date: Sun, 29 Nov 2026 15:34:35 +0100
+	oleg@redhat.com; Sun, 29 Nov 2026 15:34:59 +0100 (CET)
+Date: Sun, 29 Nov 2026 15:34:56 +0100
 From: Oleg Nesterov <oleg@redhat.com>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Avi Weiss <thnkslprpt@gmail.com>,
 	Christian Brauner <brauner@kernel.org>,
 	"Eric W . Biederman" <ebiederm@xmission.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] signal: fix/simplify .si_signo checks in
+Subject: [PATCH 2/2] signal: explain the still_pending check in
  dequeue_synchronous_signal()
-Message-ID: <aww3-2LIfZqiIWMK@redhat.com>
+Message-ID: <aww4EJVsvlUvzot7@redhat.com>
+References: <aww3-2LIfZqiIWMK@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,58 +83,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+In-Reply-To: <aww3-2LIfZqiIWMK@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-- Use SI_FROMKERNEL() instead of the open-coded check.
+The "still_pending" logic in dequeue_synchronous_signal() is actually
+correct, but looks either unnecessary or incomplete: it is not clear how
+we can find another siginfo with the same .si_signo < SIGRTMIN; and if
+this is possible it is not clear why that siginfo can't be queued before
+"sync".
 
-- Pre-calculate the unblocked synchronous signal "mask" to avoid
-  checking .si_signo twice.
-
-- Use siginmask() instead of sigmask() to avoid shift UB if
-  .si_signo >= SIGRTMIN (on 32-bit, or on MIPS where _NSIG is 128).
-
-  This can only happen if a task sends a SI_FROMKERNEL RT signal to
-  itself and we could probably disallow this, but siginmask() makes
-  the code cleaner anyway.
+Add a comment to explain both subtleties.
 
 Signed-off-by: Oleg Nesterov <oleg@redhat.com>
 ---
- kernel/signal.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ kernel/signal.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/kernel/signal.c b/kernel/signal.c
-index dd770e68faee..482db380a498 100644
+index 482db380a498..e744bd146e80 100644
 --- a/kernel/signal.c
 +++ b/kernel/signal.c
-@@ -676,21 +676,17 @@ static int dequeue_synchronous_signal(kernel_siginfo_t *info)
- 	struct task_struct *tsk = current;
- 	struct sigpending *pending = &tsk->pending;
- 	struct sigqueue *q, *sync = NULL;
-+	unsigned long mask;
- 
--	/*
--	 * Might a synchronous signal be in the queue?
--	 */
--	if (!((pending->signal.sig[0] & ~tsk->blocked.sig[0]) & SYNCHRONOUS_MASK))
-+	/* Might a synchronous signal be in the queue? */
-+	mask = (pending->signal.sig[0] & ~tsk->blocked.sig[0]) & SYNCHRONOUS_MASK;
-+	if (!mask)
- 		return 0;
- 
--	/*
--	 * Return the first unblocked synchronous signal in the queue.
--	 */
-+	/* Return the first synchronous signal in the queue. */
- 	list_for_each_entry(q, &pending->list, list) {
--		/* Synchronous signals have a positive si_code */
--		if ((q->info.si_code > SI_USER) &&
--		    (sigmask(q->info.si_signo) & SYNCHRONOUS_MASK) &&
--		    !sigismember(&tsk->blocked, q->info.si_signo)) {
-+		if (SI_FROMKERNEL(&q->info) &&
-+		    siginmask(q->info.si_signo, mask)) {
- 			sync = q;
- 			goto next;
- 		}
+@@ -695,6 +695,11 @@ static int dequeue_synchronous_signal(kernel_siginfo_t *info)
+ next:
+ 	/*
+ 	 * Check if there is another siginfo for the same signal.
++	 *
++	 * sync->info.si_signo < SIGRTMIN, but posixtimer_queue_sigqueue()
++	 * bypasses legacy_queue() and adds non-SI_FROMKERNEL SI_TIMER to
++	 * the tail. It can't appear before SI_FROMKERNEL "sync" which had
++	 * to pass legacy_queue() in __send_signal_locked().
+ 	 */
+ 	list_for_each_entry_continue(q, &pending->list, list) {
+ 		if (q->info.si_signo == sync->info.si_signo)
 -- 
 2.55.0
 
