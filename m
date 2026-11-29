@@ -1,70 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944611;
-	b=BEeoAdpyGUT+lr77gMzn1hjtPIKIXcGiqIX9x4FJLKaRZHraFTFTaTJqa+j1lnvx3VFV
-	 o/wO/gg0vEBxM1TPB5a+m2YdaoZcrOkTDcCzE7Zsb6cUdIeVL6eDzbrLn+dErjPwhhKem
-	 ce+fWZ9RmAHrNIgTQjyQydVEfFkzcuNe3oA3s3O/EJ69sUeX5avvIHdXpZpqPS0J1quNr
-	 aZCspABPxa/HfKd6OkiV0I6MlvS2t4qmHcAzshIi9E9otGmM5zN/ht3IgYz5IlV8QzeNv
-	 W8uoo7UqCtkxGP+93zRBzDBzkmMJ/Dvi4xmBF7ZRPVEK+EujbyBELqPcKfKcVxpjIuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944611;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=nm07Pwu0YLbQiDDu20sodrgQiiFpwIPDO7rBDqhdwRs=;
-	b=iY9hmwxe6F6AwsYVuqMt1WCibSTLxRQTs9fXl/Kp/0HFHOVkcDunmtUjKwFRuvQYDJ2l
-	 fHfN8bSLcVYDc79AH8oRkdbu4h1pQSUYNfMoQTTk9IwLR1hb3N/BhXEEchoOA2ghKTshW
-	 0E8sx2A7h5wXu9PEnpAUNpLvKi6wS74N+eq324N1ZiXVIEmPuCwujohhKSfNXYOCC4g+a
-	 gmbNDA2Mf678u6iXvexW4qVPP1E3FDrsyy+ilRZp3Unpk0rSmc6LOcBZewBH6rLu7DODx
-	 2PDHog14OsuvSBQf3Mn0RUjMou80yDx2glhw+A28ygWlKDta8wsYmLNEJomvQ817Bsg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=mmQO0drd;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KpHIicGm;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795944705;
+	b=ozwV9wJ0FEjR2ur8wxHaPdphpyO2V0ZQbXLPuyHm89qwCjCDdHqfJMLFwIiOPyNQbYq/
+	 7PlnLcAWKJLr61tdetfoK0Sq+WzItJY1bUeuBYvNorpn1syj1O2pA7/ATvxbrnzskH9rP
+	 3OzC6mcD4wjHni0kULXxela2JLACWPJmp8WmJZBz8OS3WUnGmaMqpkYU5DyplQ8qB/fFI
+	 4qF29t2dhhpl4HMO4U06sCFomPveBCpa0HZtGPXktV8DgXfROT+EWLtxgKBWU1SsizW3E
+	 0sKtLfJ4ei/OuZ3xWrLjCsp2NlenTdI40ngIdnm4I7P6G+Iv9W7xCx1Rvjo1PyFeMiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Cxs/sPmJfiiCYHWX7Y2MWAL4KCI6qIgvBm7e7lYqjho=;
+	b=sTjqmpxRF1IZIFywMbIFPZEVOa4M5xUDXhriwKb/0j9AztHPBvhR4B8Sv3RAw7rl1pZv
+	 zq5mznSWMyxruIgb2jlmY7vWZSAMMvMXp6bRLj0lTt/KM0RJLNzgfGuvJGr/9AwBpinH9
+	 iey830pLwlrAizotVEYDlZIRsihsDxXsgkfqbuP1rh7e950D79Q5PHxhgu2vio9qnIyEc
+	 aFP74MTPQfdc5w/AkwWXTsXLwU3a/LQDY0ANbnTz6akDTxkyx6aYPT2IdF4dUbMwS/U3T
+	 jk9xm2Q/E8eowWKPKNllbnqARLHG0rhDyXgC7y9wSksn2ylSMi4QJQ8v/q1WDRXMAHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zkmj4qtK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011022.outbound.protection.outlook.com [40.93.194.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6525B606A329;
-	Sun, 29 Nov 2026 09:30:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6525B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE915606A31C;
+	Sun, 29 Nov 2026 09:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE915606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=mmQO0drd;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KpHIicGm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795944608;
-	bh=OBlCDUKJB834GN9kreaR84lCmGtpmGJg7MLqmZC2N78=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=mmQO0drdqXLyK5QjDRSm7NASumXfwBF74229tae+csT9PwMR0hGmAYaGDtSl1UcFp
-	 72Yu8aloihZaSf7g+xj2ml65X7784eKCy2WebA0Qc+OsLZelc+m6iCLC4wBpf6Iukd
-	 Lur8pvgV7ANCnIbax/iQQcumvZ/0V/LCXaTsvhnFOhXgXci4DBYxX4t//iy/I38fM7
-	 d6uMpQs1fQmeQA0TAnGEZuKWec4G2V+MVar2LQQ53RQFLyPYV6CNI+wfehCtt5C0Dm
-	 KjwvZLgwGfVjYSFhRNwXNkG0oBtauKLh7QSDfzHTfqUJfRCWsY2X2Njgy3TvzrxjPD
-	 ClAzxWa+e40vA==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id D2D2449B65; Sun, 29 Nov 2026 09:30:08 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1795944604;
-	bh=OBlCDUKJB834GN9kreaR84lCmGtpmGJg7MLqmZC2N78=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=KpHIicGmyraRtzglboFgJspDvSIVhaI+KqPZeKbx+oDefXAI3/qKxx6p66BTw4VEj
-	 QFXf5O0lFVWgn3WUvlhksJVlyj+EO3h96PR6P+MhJPsJukXghpYel/J5RneeAxzCEU
-	 7nUV64n1cU7I/ksjiya8aoTl9AU4J6lyorD/B3RJRAHn5L2gn3EdnNi9N1gCDGxYj9
-	 OGl12kWMnEh0aqHuqwhPGwcolXrauTYmqwmJ5q4HzvLczy2bx05TpIAnHQSz6ejGI1
-	 oQ06/EGSXrJMWnCmwDMLC3J5cFCUEuwmI3JJ94v/SRpZH09GRPfqXfIW064PvOvmAk
-	 h7PpHAJmBec/Q==
-Received: from AMDDesktop.lan (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id C8C7E49B58;
-	Sun, 29 Nov 2026 09:30:03 +0000 (UTC)
-From: Birger Koblitz <mail@birger-koblitz.de>
-Date: Sun, 29 Nov 2026 10:29:52 +0100
-Subject: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zkmj4qtK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tz2a9y3PGv7EuRqu3Xqr4aBN7nci3d2m1LUfOY1sIZl9dW09UhtfFnRv73O4hLeKtUkZdETWINrFhVJ91zg+4Gvj7XNHK3TJt/AF+wulM1SiEIP8ayHCUSdBRCjWZJ3PSaOFBsgK/+Jok+LJa9McoG+pZMgElYKP1YZT6BEU98Ye08CvU0UEQJaOPHd59eTX0wkXIN/Se5mLxDewOA7bPUq36PLv6f3InnGli16mjDchQ5UIB//4CeF3UaCCBT+tDKDPc7Afb4yLUUI4P1iBdSrd2blLch1mG8tKl9hf1CvvOVslIxp1Qede6C/syx/25KAMRucH/WilexeoBLOFvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Cxs/sPmJfiiCYHWX7Y2MWAL4KCI6qIgvBm7e7lYqjho=;
+ b=aPOe58OtT43BsOOSp1vF7RCKef5KwtN5410CY09RDghj0udf00WLvD1oaWR0fQMYtkcjWRMMBEx9auBBEttnm2JX68lSsEWW69mp40Qi3MB2uqh1rZiG8kZVnO2KaRnvSCNedormbVH5nrz8XJKwVjkogVO29XliOgOaSF8awwWTWZbAhanXqlzxMaeryT57fnmAOF56f/ziTp5gXUXgm3MboSMVZ7IcDJn52jn56Bcw+EqV1Pt2L1RoqBXhgsQxn+nm3aCAjwXmlFADJ1OiB1G/BHCLunQ9ShmzQxpycebmxO4Pqazx9FE8bwbBrR05OWT/G8N2mn4uMd6YUMiWZQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Cxs/sPmJfiiCYHWX7Y2MWAL4KCI6qIgvBm7e7lYqjho=;
+ b=Zkmj4qtKHWe5X57Z2GuRhGD7/L/FabyaKLzQ0DpneoB3cC8bsN87jDmkBdC6Xy/MFHieufDkeD5JrQ6c0kaQVtJWkP6ZaP0okjZctXhbHs1fCXB9jeIkAGgaYl0y5F+Dit9Ifhwhsq7/0mUPfUcZNFhTPULKy1b8RiKET3pf1kLrqF2BqrFDGEm0lKaIJhwuNofA7r7n4HafYBplB/w1MUaXMPaoGNFeVWFrFq+qUmq5y5sF6R3f4sNScIrPQ3l5OwrFNv8cPqpAHDo7XmvaSuy2HcdcVtWv/ALKiSVCsHx4QMAtYXkql/ZS+S4G9Y/FeN6kkc78K1eQlsZTvFGSYA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5126.namprd12.prod.outlook.com (2603:10b6:208:312::8)
+ by DSVPR12MB999262.namprd12.prod.outlook.com (2603:10b6:8:422::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 09:29:40 +0000
+Received: from BL1PR12MB5126.namprd12.prod.outlook.com
+ ([fe80::c3e7:1bc5:2b91:1cfe]) by BL1PR12MB5126.namprd12.prod.outlook.com
+ ([fe80::c3e7:1bc5:2b91:1cfe%3]) with mapi id 15.21.0662.004; Sun, 29 Nov 2026
+ 09:29:40 +0000
+From: Jan Bernloehr <jbernloehr@nvidia.com>
+To: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@linux.dev>,
+	Will Deacon <will@kernel.org>,
+	Mike Leach <mike.leach@arm.com>,
+	John Garry <john.garry@linux.dev>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Matt Ochs <mochs@nvidia.com>,
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH] perf arm-spe: Honor --time ranges when synthesizing samples
+Date: Sun, 29 Nov 2026 10:29:36 +0100
+Message-ID: <20261129092936.44711-1-jbernloehr@nvidia.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <f1cd9130-76d3-4828-9cd0-aebb43e51de2@linaro.org>
+References: <f1cd9130-76d3-4828-9cd0-aebb43e51de2@linaro.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR0P281CA0120.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a8::10) To BL1PR12MB5126.namprd12.prod.outlook.com
+ (2603:10b6:208:312::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,331 +106,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
-In-Reply-To: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Richard Cochran <richardcochran@gmail.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Birger Koblitz <mail@birger-koblitz.de>
-X-Mailer: b4 0.14.2
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5126:EE_|DSVPR12MB999262:EE_
+X-MS-Office365-Filtering-Correlation-Id: e36b0d26-addc-45a8-2eb6-08df4dfb4abc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|261021121427099003|261022075727099003|261102123227099003|22082099003|18002099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	NNuBg04cwNx3gnwcOiq8tDmTWs9EoVvrfYVwyxqSWHmxKPNoRD3GsWhi/zvRbpq860FYjkNfuqND21h/vP5TWtx0LXuyE308fd2cC2rYqYhn1HOD7GCvHr5/OW7URu9dPvrqHDlDD/yzv60H2M5mvikwDkC3GZSJP292mRKbNfPcqYe0T+Jdjyh3u7+UCesHuWgF+4FNchlNTHbWGA81u0U/osRk/H41JaiKA8a/1KPfGSqF9Onq1DF6Acd3UYNi8IV/caAaCybSJwoj8SUO2fVPbKqKddEhw6QpKlb2c7nK6fSPTnqOpG04Gfr5Z1G+ZYTI8QgieJrntbyq+bPaoseh9ijrkNJEiN0UB/7JhA1T4O91MZrijpQQ2LpgwpugW03dHIgvJzjdeU3tSon8/GRu6Fo/InK6z3C7qmrr6BJpmS3EJNTsp3LRIZIuhvOgNN0woz2ed7u2N4ThLQsi2RHjvd1M6vYrVCYljxddigYttYBxzL7SLddliVs4iRtr10iiQn8SWY4eBLEEE6l8KDWCue1zdvC9RmApsFI2g1Op1afW++v0MmBqJ7FE0ogDvXjhpaN2N1+3EAd/qpWnQnJtsjwh8XsKrogoctshpTRS4haT8nrkBFoZLvGHNtRhSjIRpndF/4rD9uwNwSZeBENLrF5XkpVdaXGI4st2ej4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5126.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261022075727099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?PPDnMtTa6TlclRjlqPBkCd94X5iODKIb/ENmprQxjZX54cqKslXUTPWFUEJ9?=
+ =?us-ascii?Q?n4k13ORa0+GOaF+bdCPCCS4fTb7zngugr2AOmAOMWdTmoZ7KYqzr7WTo71vr?=
+ =?us-ascii?Q?UqF9hD8GGpKO7HvOsersXFMaFKzukdEH2LQbWNwbAi2oMma3MAqagU8+lslx?=
+ =?us-ascii?Q?51r4cLhGC24xaZ0b1/k8ek5/Gv6oBuBdUgfL2xDmrYRzy7ca2tfA/CP6WI+y?=
+ =?us-ascii?Q?kTlGOrbFMWuyQ6Ozjjs3CTDctN7wN8geyr80q398S4eobyvHenZZ0fZEQakc?=
+ =?us-ascii?Q?gF5rrsHtvUZU+PemFzxxJ613h8yZ5ktVC4fTuAlJDRWls4p30CSJVuWGg0Bt?=
+ =?us-ascii?Q?7H86ziw4f8yG3dqOsoElIBMf+YTGTHh7mV8Vhj+2AMok0Qr+uHb7eKJoD1JS?=
+ =?us-ascii?Q?Hy8m30/LkCNgqCEFaROf4QRRqwwj+Jctbr4ILsVdbbSzlkiWFBkOtF3vK9NA?=
+ =?us-ascii?Q?1Vfjttn3siCDJon19MR1pVBXYgNgErW6JSjfXqgjk3MdHFdAOJjYIe16KA7p?=
+ =?us-ascii?Q?o3GY1EWTjv5mCZBoT48Zjd+jDjYbSDUr7N1WPnHRpbDdJY61wBq3LULwQMv/?=
+ =?us-ascii?Q?LyVuFeKpQYy3o79aCDbwK0sD6AEw3j7Li21E9SqtePalcau1G+FjdqKMDDe+?=
+ =?us-ascii?Q?+Igf2t4ODHjuyBgpB/kIYgmmegL0cPuZspFPHgG/G4pWoSHBPGesA/inYcBl?=
+ =?us-ascii?Q?9eD+jDtVIYz/82aIpi6SpvdzZ2JzlWMqqTG3wMvc1+m540FoiTrhksGI+lsh?=
+ =?us-ascii?Q?RM77D7g4+Fz5PedEdkVNPhoqt5IRxSnryn6eaKRJZB93kYuuJViCkIP04N44?=
+ =?us-ascii?Q?5Xj4BzgVgXVw4pjJL+ohtIDKrHlfAH106u/5yh0nGnuOM+XEuCPYboG1OHzl?=
+ =?us-ascii?Q?U6S1oQvC5idPlpMnUVg7gSFVKy341eEAH6nyh+GmJQphYIAfm2m2dQ2SJvpw?=
+ =?us-ascii?Q?LWG5qCMCVO1iD3JBF6liAx/1fIo7dseBkr8pEsMvpkPRj1tuIyRSBcrq6Dnv?=
+ =?us-ascii?Q?z27e1vomoqGFit1YH/uqnskqeJ1SAnwsMSg8Iij9XZ1oTjtGS1UYMRc3oT27?=
+ =?us-ascii?Q?12CjK4urtM5RwOQ5HXa+iPifqL7FLoEjrBmyoBpWZuwQMkq55UVrazWXvbBx?=
+ =?us-ascii?Q?EmcyM7J5HNGzJVOTkOpv4UisoTnyxaGYh4Bu9EmFMExt8HN4zeUXybZG2a90?=
+ =?us-ascii?Q?biW/vGxY+H02XXevQV/lBgB6ryvi+CBEy8ttQxAB+u1ewm22Z/5qbYSok+7V?=
+ =?us-ascii?Q?OZruQaBDngj32kqJzvEGUrmRHtYFkBX8ja3ppLdQJixpPwifFAjYTd9vkL4H?=
+ =?us-ascii?Q?i0eTxXTpUZxeVSucpcBW6dGYwbisfdsusy8lokonhZvgD4O/6Hm5j3xKIbfp?=
+ =?us-ascii?Q?VM7rkg/nZHFnnkxVQ1icaDeFE2XH6VZJoyuOhywvqxviRyFwEWXDsBaJS+kv?=
+ =?us-ascii?Q?3RqUR9L0i1IYYk+KJdAEsIOEXzMu7yLO1yh6HnmrKK/I7bTtPqcbRnZCreBt?=
+ =?us-ascii?Q?GSN9VN7iZ4Xz8Gvlz8TPsPWgrzSMBRRZejVRBmzLugZ38edQKN34sEGssNc3?=
+ =?us-ascii?Q?+Daaap6rCn4n8Bgjq1Y4l9zWiUwwP4PDFd43V7v4P4+9CPZY1YITyJXv62GU?=
+ =?us-ascii?Q?rfZfMbYu+SjGye9PG3mr7DBwHqBZ5KPfGokxUTj0M3X5eB/TcvvYEd/izLG0?=
+ =?us-ascii?Q?O0f7LIcnhB7H6u73trsmBCz6ef5YYoOD7PUC/OiifXD//LvZkrA38N0retKL?=
+ =?us-ascii?Q?11g0ni4dzA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e36b0d26-addc-45a8-2eb6-08df4dfb4abc
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5126.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 09:29:39.8883
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BcpZmwl2J6uOtvT455Mq6CVrEVqc1d0L8NmDWkomCfSB2m1+l7u3DQJVPIOgbW/mT8fANlzPcDFaq+nOK8n7pg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB999262
 
-Adds a module parameter ptp_enable which allows to enable PTP
-support in the module. The default is not to enable PTP as PTP
-is not compatible with segmentation offload on the AX88179A.
+On 27/11/2026 13:07, James Clark wrote:
+> Do you care that timestamps don't always increase? Seems like it would
+> be acceptable to stop after the first timestamp that you see outside of
+> the range, even if there are some edge cases where there may be an
+> earlier one later.
+>
+> Also can you elaborate why they don't always increase? I would have
+> thought that they would always generally increase in SPE data, if not
+> for some allowance for instruction re-ordering or something like that.
+> But that would be tiny and not really relevant for this feature.
 
-Add PTP configuration when the module binds and when the link
-comes up. Add ax88179a_get_ts_info() to show PTP support
-in ethtool.
+Hi James,
 
-Add hooks into the TX and RX path to handle timestamps.
+Thanks for the review. You're right, real timestamps do increase, and
+the commit message is wrong there.
 
-Signed-off-by: Birger Koblitz <mail@birger-koblitz.de>
----
- drivers/net/usb/ax88179a_devices.c | 149 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 141 insertions(+), 8 deletions(-)
+What I actually hit: on some CPUs the first SPE record in the trace
+carries a stale timestamp from before the session started (0, or days
+old). tsc_to_perf_time() wraps it, so the sample lands about 2^61 ns
+in the future. With the early stop, that one record ended the CPU's
+whole queue, which cut a fifth of the in-range samples on one trace.
 
-diff --git a/drivers/net/usb/ax88179a_devices.c b/drivers/net/usb/ax88179a_devices.c
-index 69095110e70435806a99274c50d79e86016ec9a0..994e749ffaa2b5e2d7c1e1ec362bd55b9c882a86 100644
---- a/drivers/net/usb/ax88179a_devices.c
-+++ b/drivers/net/usb/ax88179a_devices.c
-@@ -4,16 +4,21 @@
- #include <linux/phylink.h>
- #include <linux/if_vlan.h>
- #include "ax88179_lib.h"
-+#include "ax88179a_ptp.h"
- 
- static int ax88179a_reset(struct usbnet *dev);
- 
- #define AX88279_EEPROM_LEN			0x4000
- #define AX88179A_EEPROM_LEN			(32 * 20)
- 
-+static bool ptp_enable;
-+module_param(ptp_enable, bool, 0);
-+MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
-+
- enum ax_bulk_in_speeds {
- 	BULK_IN_SPEED_2G5 = 0,
- 	BULK_IN_SPEED_1G_SS = 1,
--	BULK_IN_SPEED_1G_HS   = 2,
-+	BULK_IN_SPEED_1G_HS = 2,
- 	BULK_IN_SPEED_100_FULL_SS = 3,
- 	BULK_IN_SPEED_100_HALF_SS = 4,
- 	BULK_IN_SPEED_100_FULL_HS = 5,
-@@ -137,6 +142,9 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
- 	int ret;
- 
- 	priv = dev->driver_priv;
-+	if (netif_running(dev->net))
-+		ax88179a_ptp_kill_urbs(dev);
-+
- 	ax88179_set_pm_mode(dev, true);
- 
- 	if (netif_running(dev->net)) {
-@@ -182,6 +190,7 @@ static int ax88179a_suspend(struct usb_interface *intf, pm_message_t message)
- 	}
- 
- 	ax88179_set_pm_mode(dev, false);
-+
- 	return 0;
- }
- 
-@@ -213,7 +222,8 @@ static int ax88179a_resume(struct usb_interface *intf)
- 		ax88179_write_cmd(dev, AX88179A_PHY_POWER, 0, 0, 1, &reg8);
- 		msleep(250);
- 	}
--	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-+	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A,
-+			  ax179_data->ptp ? AX_USB_EP4_EN : 0, 0, NULL);
- 
- 	/* Now, that AX_FW_MODE_179A is enabled, the PHY needs a power-cycle.
- 	 * PHY-power is re-enabled in ax88179a_reset()
-@@ -232,6 +242,11 @@ static int ax88179a_resume(struct usb_interface *intf)
- 
- 	ax88179_set_pm_mode(dev, false);
- 
-+	if (netif_running(dev->net) &&
-+	    ax179_data->chip_version == AX_VERSION_AX88279 && ax179_data->ptp) {
-+		ax179_data->ptp->ptp_read_ts(dev);
-+	}
-+
- 	return usbnet_resume(intf);
- }
- 
-@@ -353,6 +368,42 @@ static int ax88179a_set_eee(struct net_device *net, struct ethtool_keee *edata)
- 	return phylink_ethtool_set_eee(ax179_data->phylink, edata);
- }
- 
-+static int ax88179a_get_ts_info(struct net_device *net,
-+				struct kernel_ethtool_ts_info *info)
-+{
-+	struct ax88179_data *ax179_data = netdev2data(net);
-+
-+	if (!ax179_data->ptp)
-+		return ethtool_op_get_ts_info(net, info);
-+
-+	info->so_timestamping = SOF_TIMESTAMPING_TX_SOFTWARE |
-+				SOF_TIMESTAMPING_RX_SOFTWARE |
-+				SOF_TIMESTAMPING_SOFTWARE |
-+				SOF_TIMESTAMPING_TX_HARDWARE |
-+				SOF_TIMESTAMPING_RX_HARDWARE |
-+				SOF_TIMESTAMPING_RAW_HARDWARE;
-+
-+	info->phc_index = ax179_data->ptp->phc_index;
-+
-+	info->tx_types = BIT(HWTSTAMP_TX_OFF) |
-+			 BIT(HWTSTAMP_TX_ON) |
-+			 BIT(HWTSTAMP_TX_ONESTEP_SYNC) |
-+			 BIT(HWTSTAMP_TX_ONESTEP_P2P);
-+
-+	info->rx_filters = BIT(HWTSTAMP_FILTER_NONE) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_EVENT) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_SYNC) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V1_L4_DELAY_REQ) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_EVENT) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_SYNC) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L4_DELAY_REQ) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_EVENT) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_SYNC) |
-+			   BIT(HWTSTAMP_FILTER_PTP_V2_L2_DELAY_REQ);
-+
-+	return 0;
-+}
-+
- static const struct ethtool_ops ax88179a_ethtool_ops = {
- 	.get_drvinfo            = ax88179a_get_drvinfo,
- 	.get_link		= ethtool_op_get_link,
-@@ -370,7 +421,7 @@ static const struct ethtool_ops ax88179a_ethtool_ops = {
- 	.set_link_ksettings	= ax88179a_set_link_ksettings,
- 	.get_pauseparam		= ax88179a_get_pauseparam,
- 	.set_pauseparam		= ax88179a_set_pauseparam,
--	.get_ts_info		= ethtool_op_get_ts_info,
-+	.get_ts_info		= ax88179a_get_ts_info,
- };
- 
- static int ax88179a_vlan_rx_kill_vid(struct net_device *net, __be16 proto, u16 vid)
-@@ -496,7 +547,19 @@ static void ax88179a_mac_config(struct phylink_config *config, unsigned int mode
- static void ax88179a_mac_link_down(struct phylink_config *config,
- 				   unsigned int mode, phy_interface_t interface)
- {
--	/* Nothing to do */
-+	struct usbnet *dev = netdev_priv(to_net_dev(config->dev));
-+	struct ax88179_data *ax179_data = dev->driver_priv;
-+
-+	if (ax179_data->ptp) {
-+		if (ax179_data->chip_version == AX_VERSION_AX88279) {
-+			if (ax179_data->ptp->urb)
-+				usb_kill_urb(ax179_data->ptp->urb);
-+		}
-+		if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A)
-+			cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
-+
-+		ax179_data->ptp->pps_ctrl(dev, false);
-+	}
- }
- 
- static void ax88179a_mac_link_up(struct phylink_config *config,
-@@ -511,6 +574,9 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
- 	u8 bulk_config_speed = 0;
- 	u16 mode;
- 
-+	if (ax179_data->ptp)
-+		ax179_data->ptp->pps_ctrl(dev, true);
-+
- 	/* Stop RX/TX for link configuration */
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1, 0);
-@@ -606,6 +672,11 @@ static void ax88179a_mac_link_up(struct phylink_config *config,
- 
- 	ax88179_write_u8(dev, AX_ACCESS_MAC, AX88179A_MAC_PATH, 1,
- 			 AX_MAC_RX_PATH_READY | AX_MAC_TX_PATH_READY);
-+
-+	if (ax179_data->ptp) {
-+		ax179_data->ptp->ptp_config(dev, speed);
-+		ax179_data->ptp->ptp_read_ts(dev);
-+	}
- }
- 
- static void ax88179a_mac_disable_tx_lpi(struct phylink_config *config)
-@@ -797,6 +868,8 @@ static const struct net_device_ops ax88179a_netdev_ops = {
- 	.ndo_set_features	= ax88179a_set_features,
- 	.ndo_vlan_rx_add_vid	= ax88179a_vlan_rx_add_vid,
- 	.ndo_vlan_rx_kill_vid	= ax88179a_vlan_rx_kill_vid,
-+	.ndo_hwtstamp_get	= ax88179a_hwtstamp_get,
-+	.ndo_hwtstamp_set	= ax88179a_hwtstamp_set,
- };
- 
- static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
-@@ -896,8 +969,11 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 
- 	netif_set_tso_max_size(dev->net, 16384);
- 
--	/* Enable Transmission of Link Speed byte in interrupt URB */
--	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-+	/* Enable Transmission of Link Speed byte in interrupt URB
-+	 * and optionally PTP functionality
-+	 */
-+	ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A,
-+			  ptp_enable ? AX_USB_EP4_EN : 0, 0, NULL);
- 	ax88179_write_cmd(dev, AX_RELOAD_EEPROM_EFUSE, 0, 0, 0, NULL);
- 
- 	/* Read MAC address from DTB or ASIX chip */
-@@ -927,6 +1003,30 @@ static int ax88179a_bind(struct usbnet *dev, struct usb_interface *intf)
- 	 */
- 	pm_runtime_get_noresume(&intf->dev);
- 
-+	if (!ptp_enable)
-+		return 0;
-+
-+	ret = ax88179a_ptp_register(dev);
-+	if (ret < 0) {
-+		netdev_warn(dev->net, "Failed to register PHC device. (%d)\n", ret);
-+		netdev_warn(dev->net, "PTP disabled\n");
-+		/* Disable PTP functionality again and cycle PHY to take effect */
-+		ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
-+		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
-+		msleep(50);
-+		return 0;
-+	}
-+
-+	if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A) {
-+		ax179_data->ptp->ptp_config(dev, SPEED_UNKNOWN);
-+
-+		/* Power cycle PHY to make PTP settings take effect,
-+		 * reset() will power on the PHY again
-+		 */
-+		ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
-+		msleep(50);
-+	}
-+
- 	return 0;
- 
- initphy_err:
-@@ -946,6 +1046,8 @@ static void ax88179a_unbind(struct usbnet *dev, struct usb_interface *intf)
- 
- 	/* Configure RX control register => stop operation */
- 	ax88179_write_u16(dev, AX_ACCESS_MAC, AX_RX_CTL, 2, AX_RX_CTL_STOP);
-+	ax88179a_ptp_kill_urbs(dev);
-+	ax88179a_ptp_unregister(dev);
- 
- 	rtnl_lock();
- 	phylink_disconnect_phy(ax179_data->phylink);
-@@ -1017,8 +1119,10 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 	hdr_off = FIELD_GET(AX179A_RX_DH_DESC_OFFSET, rx_hdr);
- 	pkt_cnt = rx_hdr & AX179A_RX_DH_PKT_CNT_MASK;
- 
--	/* Consistency check header position */
--	if (hdr_off != skb->len - (pkt_cnt * sizeof(rx_hdr)))
-+	/* Consistency check header position, frames with PTP timestamps
-+	 * have longer headers than normal frames, so check for minimum size
-+	 */
-+	if (hdr_off > skb->len - (pkt_cnt * sizeof(rx_hdr)))
- 		goto err;
- 
- 	/* Make sure that the bounds of the metadata array are inside the SKB
-@@ -1075,6 +1179,13 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 			__vlan_hwaccel_put_tag(ax_skb, htons(ETH_P_8021Q), vlan_tag);
- 		}
- 
-+		if (pkt_desc & AX179A_RX_PD_PTP) {
-+			u64 ts_l = get_unaligned_le64(++pkt_desc_ptr);
-+			u64 ts_h = get_unaligned_le64(++pkt_desc_ptr);
-+
-+			ax88179a_process_rx_ts(ax_skb, ts_l, ts_h);
-+		}
-+
- 		usbnet_skb_return(dev, ax_skb);
- 		skb_pull(skb, pkt_len_plus_padd);
- 
-@@ -1090,6 +1201,7 @@ static int ax88179a_rx_fixup(struct usbnet *dev, struct sk_buff *skb)
- 
- static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb, gfp_t flags)
- {
-+	struct ax88179_data *ax179_data = dev->driver_priv;
- 	u64 tx_desc = skb->len & AX179A_TX_DESC_LEN_MASK;
- 	int frame_size = dev->maxpacket;
- 	struct sk_buff *ax_skb;
-@@ -1132,6 +1244,24 @@ static struct sk_buff *ax88179a_tx_fixup(struct usbnet *dev, struct sk_buff *skb
- 	}
- 	if (padding_size != 0)
- 		skb_put_zero(skb, padding_size);
-+
-+	if (skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP && ax179_data->ptp) {
-+		struct sk_buff *ptp_skb;
-+
-+		/* Keep the original SKB owned by the socket in our
-+		 * queue with PTP SKBs, while continuing TX with a
-+		 * clone, so that skb_tstamp_tx() can later return
-+		 * the TX timestamp via the socket's error channel.
-+		 */
-+		skb_shinfo(skb)->tx_flags |= SKBTX_IN_PROGRESS;
-+		ptp_skb = skb_clone(skb, GFP_ATOMIC);
-+		skb_queue_tail(&ax179_data->ptp->tx_skbs, skb);
-+		skb = ptp_skb;
-+		// Get the TX timestamp
-+		if (ax179_data->chip_version == AX_VERSION_AX88179A)
-+			schedule_work(&ax179_data->ptp->req_tx_timestamp);
-+	}
-+
- 	/* Copy TX header */
- 	tx_desc_ptr = skb_push(skb, sizeof(tx_desc));
- 	put_unaligned_le64(tx_desc, tx_desc_ptr);
-@@ -1261,6 +1391,9 @@ static int ax88179a_stop(struct usbnet *dev)
- 	struct ax88179_data *ax179_data = dev->driver_priv;
- 	u16 reg16 = 0;
- 
-+	if (ax179_data->ptp && ax179_data->chip_version == AX_VERSION_AX88179A)
-+		cancel_work_sync(&ax179_data->ptp->req_tx_timestamp);
-+
- 	phylink_stop(ax179_data->phylink);
- 
- 	ax88179_read_cmd(dev, AX_ACCESS_MAC, AX_MEDIUM_STATUS_MODE, 2, 2, &reg16);
+For v2 I'd bring the early stop back, skip records timestamped before
+time_cycles, and fix the commit message. Does that sound OK?
 
--- 
-2.47.3
-
+Thanks,
+Jan
