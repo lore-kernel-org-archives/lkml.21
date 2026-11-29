@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795939535;
-	b=nTzHgBZOEZ4gnc8ZMeEvtxpjZ/TdmnqODNDEvZFoCvMVkxc6FrYptwUgltc/W2sA2SGz
-	 nYrcxWYFUR7Ho/b/SmlWu35a9/P/kLBf63dbp2a5UtpP5gHRC/5b7wIjb0kymOK1bXX5C
-	 PFJo7wm366Grtu04G3aVL4h8TQxekgjbW1JcatUvHeWcsCX6p3Hg2zRZJPjX+p9ByLJXO
-	 iikEn9JykQJ/m7Ic6ht8Npzy2AnQPLin4bUQ2o3TiKbbbrgVnijVCPSx/rAMstXhDVjfN
-	 +Ce6V8/b4Ara1ACpL9qAz0nbBdmbCXsbXE774+42rVEteg84EXMMV3CXOv9wHsfmGFQ==
+	t=1795939743;
+	b=pI89FjkJtQcc4pBta5CisWtOQ+3f72iLgOGjhtdHhSxVCV1G9l700QecnrJOW+WQcqzT
+	 771VAaE4ULZCZ4mfgT1NujMk1oxdINn98cRlda/jvGapnyHqZ02E9R+DVb72gYvKiDf7Z
+	 YGZgtGk/wuf9TvQPBYpmrQIg1ZwTDXSwCcWI9elPQoC4/BgnWBkNXpHhvA8t0dQJvhMoh
+	 rzeZt6fV/X7Wojb2H6UIjysJ+itQ8qsoBfx8k80awLC24szx/7M7hg0fnKdJox2egW2Qh
+	 WdCmNYfPrgLCRfLeeHZaIMk9p/cIPcMPUjKsxM5WPuM5GdFwPbBITjcfWiV1OUeNq2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795939535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795939743;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=pLviY3vRdRyfZhzndXFmm3YOj+ACoy7uuNmXGVZL1YE=;
-	b=OME1Lx8akVGh8LGxary2Eh4wDkFQjPRjt0Njjc2gd5+S5GnvfXwfz0nMiLjRkC1svb0U
-	 AXqfNrx3tcVqqyJDT5wlYGIs6l8BuKXRU5xpn3O+FFjiLZTrmmJxGdU6fSYZiBXiMFh/t
-	 Gg3IY1savy3hEhmBk/ugVeUp7fe0QkXQU5GGWSFn45Z8F4Ydzq0Kwt1XHxKZkOXENyCwI
-	 +iHimiVBTgvctE3f5O1vu+jEqwfesAsyqBn/XZjQwm7jPmKdg9UAKcHcAKsvFxfdz2sSN
-	 QPo6miDUDFoGRlzZUyvSCG7Ak+gKaIN3kPv9UONLVRHQRa8nHLk93ZQxsFEQLNgCxzA==
+	bh=y2FATylagd6tyG7vaBJDZzXKA1GjU1Vu6KWPyO8args=;
+	b=3wj89cHepUox58sWXnzY0430TJ51vPtPIVzMUK3NTuy/zS6Ct+Mw1LKHCrG3XNZBwlQz
+	 fi+JO3fekEpaaD5BSf98kgyHAg+kjwUZ1dz2DljnybVxX2oZST+gTAwEPa0LtNLx0wbkI
+	 LtdnygoJAB8TI9kxIVQq+7hX2aXHDlp4EmB20DzxeX4K04tkzfiyE0cnueykNpO1wdhli
+	 v0KZj31/UtVTyOLKvsSJT/PQMAQ8un9GQeVLbl+oq2ImyyOq7tysSzxYzuYF8vppxtnfZ
+	 h0eLTdHqO7NvQmE2IgDQKO2MZwTrontacBQHZNeF5cAw2UKr9I5nnXP+Hh1XVsKCQug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq6v1mnV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToqsLeXe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6F2606A31C;
-	Sun, 29 Nov 2026 08:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7931606A336;
+	Sun, 29 Nov 2026 08:09:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq6v1mnV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B361F000C1;
-	Sun, 29 Nov 2026 08:05:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToqsLeXe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8E61F00898;
+	Sun, 29 Nov 2026 08:09:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795939535;
-	bh=pLviY3vRdRyfZhzndXFmm3YOj+ACoy7uuNmXGVZL1YE=;
+	s=k20260515; t=1795939743;
+	bh=y2FATylagd6tyG7vaBJDZzXKA1GjU1Vu6KWPyO8args=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cq6v1mnVqDaQ23/tkOJjSQ7+Tg1DJqRt68i0t3bpSDSTakrd6BaGhvEESn6+2bnP4
-	 ZsNuSFP/Q6oIsw4tNUuTvnND9ppa6PoRnGYSWqPO6m8Jky2i7O2wiokYHTnOejDnVr
-	 VSDBreiqQbwRZddQUqllVV5zAbmTKvCu/5sPXBgX1EV5WJAwX3xpDyYgtohJQ6wWr1
-	 nONMOqibDtHgy4OI7thfPL1eW6Vjrsd8x16rXHGe7NhISa40S0sdrFRc95OToOpkPY
-	 KJhDjez1NWWKs//PwzUWdfdeYkk/EuJIROvNDKwJHXLnGbp+DVZaue+I3qSBMpHwAa
-	 N36yQB+/DD/hg==
-Message-ID: <df266692-7078-4313-8d03-6d0863077147@kernel.org>
-Date: Sun, 29 Nov 2026 09:05:24 +0100
+	b=ToqsLeXe3V1nz5Z4meKjFDel9ho0L0uROsZ9YbVH69IN+zb9iBsGB/qCqODpaU8eY
+	 MmqoUAT7eOhNSE7dBKxAVezfMGh11l7r/0hSlB2JL6nkZ/W4ab9FwXE1IxQlFQVkuT
+	 jtKRMf4Czs4ZFwMBzdHczf86PJMMmlI62eXv4YFzroknoODrVubqCKYxxR7pKVic3m
+	 kIiLXC/ZSQK/rdtsxm53TkpgRc9Fo19Kiv6DZ1CKhtrTvW6prdr9+/3paiZVyqAHMW
+	 R72Ga37PxYhjyDDdL6seyQu/ntQF7YzGfP9J8oqAi+3iL8adZ3pxaXWJaWpXtX04hX
+	 cthgBdZ+BZVnA==
+Message-ID: <fb9c7a0d-5ff7-4926-845f-e8b1a3ed1dc2@kernel.org>
+Date: Sun, 29 Nov 2026 09:08:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,27 +52,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs and
- a cover letter
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Sasha Levin <sashal@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Jonathan Corbet <corbet@lwn.net>,
- Linus Torvalds <torvalds@linux-foundation.org>, Willy Tarreau <w@1wt.eu>,
- Leon Romanovsky <leon@kernel.org>, Mark Brown <broonie@kernel.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>,
- Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>,
- Andrew Lunn <andrew@lunn.ch>, Jonathan Cameron <jic23@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
- Security Officers <security@kernel.org>, workflows@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
- <cf3596c6-742e-49c1-a90b-941d300d0b4a@kernel.org>
- <20261127014955.GBawjhw2j2YEUeiG1G@fat_crate.local> <awjopqoCJqwChwnF@laps>
- <awlCy3vDs0fKx1ku@gremlin>
+Subject: Re: [PATCH v6 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+To: wyibo6109@gmail.com
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261128081818.365987-1-wyibo6109@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -118,30 +103,23 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <awlCy3vDs0fKx1ku@gremlin>
+In-Reply-To: <20261128081818.365987-1-wyibo6109@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 27/11/2026 10:18, Lorenzo Stoakes (ARM) wrote:
-> +cc Laurent who is probably interested in this and AI policy stuff in general.
+On 28/11/2026 09:18, wyibo6109@gmail.com wrote:
+> From: Yibo Wang <wyibo6109@gmail.com>
 > 
-> On Thu, Nov 26, 2026 at 09:19:18PM -0500, Sasha Levin wrote:
->> 2. I'd argue that LLMs these days have the capability to write better
->> changelogs and most of our human authors. We just need to be better about
->> laying out our expectations of them.
+> Hi Krzysztof,
 > 
-> Strongly disagree with this, it doesn't match what I see in practice at all.
+> On 17/10/2026 20:01, Krzysztof Kozlowski wrote:
+>> LLM
 > 
-> I'd say that >50% of my review work is of AI-generated patches now, and the
-> commit messages and comments are consistently appalling + seriously painful to
-> deal with.
-> 
-> It feels like something they are fundamentally bad at.
+> Done, the prose now says LLM.
 
-Yep, the commit msgs only look good on the first glimpse, pretend to be
-good, long text, some code snippets, explanations referring to code
-logic, but when you read them and actually try to understand what
-message is saying, then they just suck.
+That was a month ago.
+
+Drop the tag completely now.
 
 Best regards,
 Krzysztof
