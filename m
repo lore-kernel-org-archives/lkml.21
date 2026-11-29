@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991111;
-	b=ccKlulh0sHKWMPAsa5wCwUDlDCMZ7GvnxDgKAVNNGxPtEn6aEszq31c4NNPsNmbqLET5
-	 neZ4k9v+5tNQFFNYf3GSaEEsnsPGAfHhid9fpvhO3W5YDjsFtl+40csV23O4QMkeJAI3M
-	 sEjZDBrZEm8nZz7z0ttZ1WxutRopTwRPXTvKnIhLDnk3x0yPeUoX7PPMroUHEmTTaRj6V
-	 0mfrFn/f1DhF47uy4TBSHvk8oM4hfI0I52sYuH9cP8VE5/7azuvngbOpd9EsA2eSQ08+O
-	 YAeMWcqZaemFthIb/XCQOiQCUg9UBNq0iLdneEQNINf666nWRqycfkLN6dlL4qgVJNw==
+	t=1795991109;
+	b=ygtnOmrbMDXs/aJHTSE1D+RJaTFr+pDSZnZN+376/DdFSgrHKt1aIJMv567bj4GjNd35
+	 CZ6uZfzykZegLPR+LUglCfGwnY8uRRBzlKpxsYTFzUg9F0ZlG9wN8pUk4Ox6dkqbYyuGn
+	 WsK0GgYD4s8VDuOlZxeaS5x2E+f+IC0AT+WObh9I9N8d6PHNCe9kMvaDB/zfwFwZTFEKr
+	 n9/vpl9w0zscL8WP4J7YkArvlVDT2NiOXj5AvHdFPLmQzSOMHXx4dhHN53M4Y6tmhO7YB
+	 j/2+TBjMYg/pajh//4mL2kiw7hmbRtDfM5R6qBdgzxKoG1pAxEy55o15byUqqehwyzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991109;
 	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q7ychZJ4y8+JzBajZa1a46Y9VWvJVU4nKv58AEj50M4=;
-	b=HbjAkquP5Mkm/mHZnXnpAv9JWO/9SDTLdYJ6KoWK2eSkGJBI4rL92pFkVLFfarNpPVai
-	 KaqAmWhk1o8J6wpSAdhONGNM63XczRK48Ati0u1WLUGWalWB/z2psClEK6gYft9JPp414
-	 RB0h1fcuy83sJEmBkvNkrXKMp2uH2aYRnoGdgQo4U7/CE6hGkC6D3WgTWULukoqJdKQCi
-	 4cS611JvrrGldF8k333mwxsrwVhZQbyozCQYDytGiL8B5VLTZSSHKuSkCFbJq3yQL1xYi
-	 F6tXVQiagrhz4u2hAb/9/NpVEmk7F7RDjWibtl5lunLDcITVuokHuGmzoeIK3d+BaAw==
+	bh=Orv3E5aI4Ugbh4eRkUbcFSlFWG6BmDY1JWAPLsOtAhI=;
+	b=LbYeTa3wCPVx8lh+rIkcwbJjrvklbyeH0qnj5I//hJmfkDjqBkoTczP1pYjH6F/BVSgG
+	 8ybn0yCnxbNePwrWfcYItVQQqLCMsR/F6ssIhmzR2NSwS7/3qRYrp20vs7Bsi4aQfhRQZ
+	 JhhS25n2GRteOqfTo4JIU22gT52aPpDW9VdCgKGJf761BcfW7NlNqxDIF3xRn1BfjCm+5
+	 CMBOe6nmNTSuzFbURBNFRTJe8U7nXvfwIj7fa5zcC8yDpLoDNEZ7eoXqla42zLE9QT8XZ
+	 o47y/QoH0i/EVeL6s7j0V0XrITwCmhBxV6z9k+pJFIAAtrjA9fJKMJ6pzaDYcfPyoVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=matt3o12.de;
 	spf=pass smtp.mailfrom=matt3o12.de;
-	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=M9ctF1Pz;
+	dkim=pass header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=Ofw31vYS;
 	arc=none smtp.remote-ip=91.216.248.212
 Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA7C606A6BA;
-	Sun, 29 Nov 2026 22:25:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BA7C606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFB9606A68B;
+	Sun, 29 Nov 2026 22:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEFB9606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matt3o12.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=M9ctF1Pz
+	dkim=pass (2048-bit key) header.d=matt3o12.de header.i=@matt3o12.de header.a=rsa-sha256 header.s=securedbylima-20230709 header.b=Ofw31vYS
 From: Matteo Kloiber <kernel@matt3o12.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=matt3o12.de;
-	s=securedbylima-20230709; t=1795991103;
-	bh=gt+PLLpDWiFy/1+S4MNIBNuEIE/gZ0e7eQS2OWQR+/E=;
+	s=securedbylima-20230709; t=1795991105;
+	bh=YSghYnUyQKu/jIyA6D3GaBh+ZOFpV+YWIvEzQ0Tetys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=M9ctF1PzIR4LgeAfbqsmwNKFz7tQLLgkmzu2LLjvUSYa80gJ0ym6rlkc2vbtcUM0w
-	 EwPBDOCjFGGab9Cdw32z05+PkFKW84ENDT99Tz+JkpO4ZW434UNaSw5JVDDK+b/3hF
-	 t3m67NTr6sLecKmFB+WhVwyC4XjwemFV6KL9RreZnK17KJFEE6yt2WH9+5DatcEC68
-	 rabLUXB13yA2RDg3YalRYVkSZaENJVLErHCR1DcaSIgHzauiIhsxnTYyvDrsG32jwU
-	 DN5dTz5MiqNuAPjhv4NCZARixYKd5EjIv3u4aDdoOtb44qf0ktI55pmFOlWiGLxnSA
-	 9131Ko+N8Tgfg==
+	b=Ofw31vYSnXzBwNSqVY9geYebs6kUVOw4T8Oz0bRAbaglBlo6WZzHth2qh9Mv/lR/H
+	 6ycMMwbb6DZLiFTwANyKInvhNpcog8x2rOqa/VdDYplBQ/Oksj3HQDXDDsmySd+q5F
+	 6x9wnIVdHdt4fLGJN1vu3JdGvXBFvhMT7/UDpgKLimoSJLZK2z2vKvDUy4oAIRUCyb
+	 4g/s0mzQMVAecOezXZ6cAmgzfwRp9AdLt7czgBDL2VplREU/7rmOcRNb/kslBYxEQp
+	 svRlViBAIuJAwHpCzyvwPIndwswQTE94RTUOfSbdo/h/YVu+ojfTlEUhJ0moPcN+BP
+	 6B4WWiqrHzc8g==
 To: Danilo Krummrich <dakr@kernel.org>,
 	Alexandre Courbot <acourbot@nvidia.com>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -64,9 +64,9 @@ Cc: Daniel Almeida <daniel.almeida@collabora.com>,
 	nova-gpu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Matteo Kloiber <kernel@matt3o12.de>
-Subject: [RFC PATCH v2 07/10] rust: scatterlist: require a dma::Handle for SGTable::new()
-Date: Sun, 29 Nov 2026 23:24:26 +0100
-Message-ID: <20261129222429.2380652-8-kernel@matt3o12.de>
+Subject: [RFC PATCH v2 09/10] rust: drm: require a dma::Handle for shmem sg_table()
+Date: Sun, 29 Nov 2026 23:24:28 +0100
+Message-ID: <20261129222429.2380652-10-kernel@matt3o12.de>
 X-Mailer: git-send-email 2.51.2
 In-Reply-To: <20261129222429.2380652-1-kernel@matt3o12.de>
 References: <20261129222429.2380652-1-kernel@matt3o12.de>
@@ -81,130 +81,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-SGTable::new() maps pages for a plain bound device. The mapping depends
-on the device's DMA mask and maximum segment size, so it must not be
-created before they are set.
+shmem::Object::sg_table() DMA-maps the object's pages for the device
+passed in. Take a dma::Handle instead, so the mapping cannot be created
+before DMA is configured. Convert Tyr, the only user.
 
-Take a dma::Handle instead of the device. Convert nova-core and the DMA
-sample, which already hold one.
+Add Handle::new_for_test(), so that the KUnit test can build a handle
+for a faux device, which is never probed and so never gets a
+dma::Setup.
+
+DRM C callbacks that allocate or map DMA memory on the driver's behalf
+do not go through the handle and are not covered by this change.
 
 Signed-off-by: Matteo Kloiber <kernel@matt3o12.de>
 ---
- drivers/gpu/nova-core/firmware/radix3.rs |  7 +++----
- rust/kernel/scatterlist.rs               | 22 +++++++++++-----------
- samples/rust/rust_dma.rs                 |  2 +-
- 3 files changed, 15 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/tyr/vm.rs    |  2 +-
+ rust/kernel/dma.rs           | 12 ++++++++++++
+ rust/kernel/drm/gem/shmem.rs | 23 +++++++++--------------
+ 3 files changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/nova-core/firmware/radix3.rs b/drivers/gpu/nova-core/firmware/radix3.rs
-index a00a583f7351..1dfe6b96ab45 100644
---- a/drivers/gpu/nova-core/firmware/radix3.rs
-+++ b/drivers/gpu/nova-core/firmware/radix3.rs
-@@ -52,19 +52,18 @@ pub(crate) struct Radix3<'a> {
- impl<'a> Radix3<'a> {
-     /// Builds a radix3 page table over `data`, mapped for the device to read. May sleep.
-     pub(crate) fn new(dma: dma::Handle<'a>, data: VVec<u8>) -> impl PinInit<Self, Error> + 'a {
--        let dev = dma.device();
-         let size = data.len();
+diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
+index 8465d065dceb..d3614ca602cc 100644
+--- a/drivers/gpu/drm/tyr/vm.rs
++++ b/drivers/gpu/drm/tyr/vm.rs
+@@ -638,7 +638,7 @@ fn sm_step_map<'op>(
+             return Err(EINVAL);
+         }
  
-         pin_init::pin_init_scope(move || {
-             Ok(try_pin_init!(Self {
--                data <- SGTable::new(dev, data, DataDirection::ToDevice, GFP_KERNEL),
-+                data <- SGTable::new(dma, data, DataDirection::ToDevice, GFP_KERNEL),
-                 level2 <- {
-                     build_lvl(&data)
--                        .map(|l2| SGTable::new(dev, l2, DataDirection::ToDevice, GFP_KERNEL))?
-+                        .map(|l2| SGTable::new(dma, l2, DataDirection::ToDevice, GFP_KERNEL))?
-                 },
-                 level1 <- {
-                     build_lvl(&level2)
--                        .map(|l1| SGTable::new(dev, l1, DataDirection::ToDevice, GFP_KERNEL))?
-+                        .map(|l1| SGTable::new(dma, l1, DataDirection::ToDevice, GFP_KERNEL))?
-                 },
-                 level0: {
-                     // Allocate the level 0 page table as a device-visible DMA object, and map the
-diff --git a/rust/kernel/scatterlist.rs b/rust/kernel/scatterlist.rs
-index 3a5250f85000..9a9deb7ace2e 100644
---- a/rust/kernel/scatterlist.rs
-+++ b/rust/kernel/scatterlist.rs
-@@ -333,12 +333,13 @@ impl<P> Owned<P>
- where
-     for<'a> P: page::AsPageIter<Iter<'a> = VmallocPageIter<'a>> + 'static,
- {
--    fn new(
--        dev: &Device<Bound>,
-+    fn new<'a>(
-+        dma: dma::Handle<'a>,
-         mut pages: P,
-         dir: dma::DataDirection,
-         flags: alloc::Flags,
--    ) -> Result<impl PinInit<Self, Error> + '_> {
-+    ) -> Result<impl PinInit<Self, Error> + 'a> {
-+        let dev = dma.device();
-         let page_iter = pages.page_iter();
-         let size = page_iter.size();
- 
-@@ -406,7 +407,7 @@ impl<P> SGTable<Owned<P>>
-     ///
-     /// # Parameters
-     ///
--    /// * `dev`: The [`Device`] that will be performing the DMA.
-+    /// * `dma`: A handle for the device whose DMA parameters have been configured.
-     /// * `pages`: The entity providing the backing pages. It must implement [`page::AsPageIter`].
-     ///   The ownership of this entity is moved into the new [`SGTable<Owned>`].
-     /// * `dir`: The [`dma::DataDirection`] of the DMA transfer.
-@@ -416,18 +417,17 @@ impl<P> SGTable<Owned<P>>
-     ///
-     /// ```
-     /// use kernel::{
--    ///     device::{Bound, Device},
-     ///     dma, page,
-     ///     prelude::*,
-     ///     scatterlist::{SGTable, Owned},
-     /// };
-     ///
--    /// fn test(dev: &Device<Bound>) -> Result {
-+    /// fn test(dma: dma::Handle<'_>) -> Result {
-     ///     let size = 4 * page::PAGE_SIZE;
-     ///     let pages = VVec::<u8>::with_capacity(size, GFP_KERNEL)?;
-     ///
-     ///     let sgt = KBox::pin_init(SGTable::new(
--    ///         dev,
-+    ///         dma,
-     ///         pages,
-     ///         dma::DataDirection::ToDevice,
-     ///         GFP_KERNEL,
-@@ -436,14 +436,14 @@ impl<P> SGTable<Owned<P>>
-     ///     Ok(())
-     /// }
-     /// ```
--    pub fn new(
--        dev: &Device<Bound>,
-+    pub fn new<'a>(
-+        dma: dma::Handle<'a>,
-         pages: P,
-         dir: dma::DataDirection,
-         flags: alloc::Flags,
--    ) -> impl PinInit<Self, Error> + '_ {
-+    ) -> impl PinInit<Self, Error> + 'a {
-         try_pin_init!(Self {
--            inner <- Owned::new(dev, pages, dir, flags)?
-+            inner <- Owned::new(dma, pages, dir, flags)?
-         })
+-        let sgt = op.obj().sg_table(context.dma.device()).inspect_err(|e| {
++        let sgt = op.obj().sg_table(context.dma).inspect_err(|e| {
+             dev_err!(context.dev, "Failed to get sg_table: {:?}", e);
+         })?;
+         let prot = match &context.op_type {
+diff --git a/rust/kernel/dma.rs b/rust/kernel/dma.rs
+index 456ae9f90602..226d00397f56 100644
+--- a/rust/kernel/dma.rs
++++ b/rust/kernel/dma.rs
+@@ -164,6 +164,18 @@ pub fn device(self) -> &'bound device::Device<Bound> {
+     pub(crate) fn as_raw(self) -> *mut bindings::device {
+         self.dev.as_raw()
      }
++
++    /// Creates a handle for `dev` without calling [`Setup::configure`].
++    ///
++    /// For tests only.
++    #[cfg(CONFIG_KUNIT = "y")]
++    #[allow(dead_code)] // Only used by tests of other, optional abstractions.
++    #[inline]
++    pub(crate) fn new_for_test(dev: &'bound device::Device<Bound>) -> Self {
++        // INVARIANT: No DMA parameters were requested for `dev`, and tests do not change them while
++        // the handle exists.
++        Self { dev }
++    }
  }
-diff --git a/samples/rust/rust_dma.rs b/samples/rust/rust_dma.rs
-index 1233aac8fe23..8fb5b90d7aaa 100644
---- a/samples/rust/rust_dma.rs
-+++ b/samples/rust/rust_dma.rs
-@@ -105,7 +105,7 @@ fn probe<'bound>(
-             let size = 4 * page::PAGE_SIZE;
-             let pages = VVec::with_capacity(size, GFP_KERNEL)?;
  
--            let sgt = SGTable::new(dma.device(), pages, DataDirection::ToDevice, GFP_KERNEL);
-+            let sgt = SGTable::new(dma, pages, DataDirection::ToDevice, GFP_KERNEL);
+ /// Trait to be implemented by DMA capable bus devices.
+diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+index 2a07990ef366..f360e5bce0fc 100644
+--- a/rust/kernel/drm/gem/shmem.rs
++++ b/rust/kernel/drm/gem/shmem.rs
+@@ -11,11 +11,8 @@
  
-             Ok(try_pin_init!(Self::Data {
-                 pdev,
+ use crate::{
+     container_of,
+-    device::{
+-        self,
+-        Bound, //
+-    },
+     devres::*,
++    dma,
+     drm::{
+         driver,
+         gem,
+@@ -253,13 +250,10 @@ pub fn vmap<const SIZE: usize>(&self) -> Result<VMapRef<'_, T, SIZE>> {
+     /// Creates (if necessary) and returns an immutable reference to a scatter-gather table of DMA
+     /// pages for this object.
+     ///
+-    /// This will pin the object in memory. It is expected that `dev` should be a pointer to the
+-    /// same [`device::Device`] which `self` belongs to, otherwise this function will return
+-    /// `Err(EINVAL)`.
+-    pub fn sg_table<'a>(
+-        &'a self,
+-        dev: &'a device::Device<Bound>,
+-    ) -> Result<&'a scatterlist::SGTable> {
++    /// This pins the object in memory. The DMA handle must belong to this object's parent
++    /// device, otherwise this function returns `Err(EINVAL)`.
++    pub fn sg_table<'a>(&'a self, dma: dma::Handle<'a>) -> Result<&'a scatterlist::SGTable> {
++        let dev = dma.device();
+         let parent = self.dev().as_ref();
+         if dev.as_raw() != parent.as_ref().as_raw() {
+             return Err(EINVAL);
+@@ -576,6 +570,7 @@ unsafe impl<T: DriverObject> Sync for SGTableMap<T> {}
+ mod tests {
+     use super::*;
+     use crate::{
++        device,
+         drm::{
+             self,
+             UnregisteredDevice, //
+@@ -702,14 +697,14 @@ fn vmap_io() -> Result {
+     fn fail_sg_table_on_wrong_dev() -> Result {
+         let (_dev, drm) = create_drm_dev()?;
+         let reg = faux::Registration::new(c"EvilKunit", None)?;
+-        let wrong_dev = reg.as_ref();
++        let wrong_dma = dma::Handle::new_for_test(reg.as_ref().as_ref());
+ 
+         let obj = Object::<KunitObject>::new(&drm, PAGE_SIZE, ObjectConfig::default(), ())?;
+ 
+-        assert_eq!(obj.sg_table(wrong_dev.as_ref()).err().unwrap(), EINVAL);
++        assert_eq!(obj.sg_table(wrong_dma).err().unwrap(), EINVAL);
+ 
+         // If sgt_res was not initialized mistakenly with the wrong device, this should still fail.
+-        assert_eq!(obj.sg_table(wrong_dev.as_ref()).err().unwrap(), EINVAL);
++        assert_eq!(obj.sg_table(wrong_dma).err().unwrap(), EINVAL);
+ 
+         // TODO: Someday, we should test that creating an sg_table here still succeeds.
+ 
 -- 
 2.51.2
 
