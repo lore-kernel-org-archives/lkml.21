@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948096;
-	b=I3kPdITpaazcH4qqebeLXOjhLcJ7yyTuY1OLOUrlhd0L4UNJvzgLrsbrESPvWl1u2yaq
-	 XLYC/pUdQFH0c+m8221bMYk4vm4hWwTMc8a+6Ac0fqm4JIr5LHQI2aSR/EWjwqwxOOnWV
-	 zTIWvxphX2X48oGN5jENuN+okp0/Y9pKQp9kitsNoFWkMxPSB00lV1WzUz1MWxs/+CNo4
-	 Ubvd2rwrh/ygPCg/V7XXXOiUcSMPoe5FoGfnUV6R4E0DE3Go2v6b/umZNDGTZ5toZ7DFb
-	 P1F3bgRBZmmxPR3Z8FXRuZoYzASEUXD+ESb28xsZGWrqLuS0RIVovvtpsZ0zpgZu1UQ==
+	t=1795948101;
+	b=0NYONZrNzZNPLKng5l1YQuWQSqVH96gJokn4EZBYjrPsWstGKGV1L4ENbxM9JlaWChCO
+	 OejFOtGk0X/OEtFlwDvqQlcGYpRBwDDGm9jRla7wDStgnZXwULm8YCCYtxpjgXGNIsqBZ
+	 rXGqdcQd1vIOrOyaU6OERBNcA0w1d89yhJAuB7yuvU2JE2rUs2/GNBqe0tkwojl0q7KGT
+	 h+mGS2k1sRqtyhcOK5fFg/6mh87A9gefFfiOBtrQvyiKdLMY1HPwu5KYvymASh7CrSLrw
+	 zN1qhNzXhUSK/9mDmUQDt74Y4TsY+fErd3/A5QCkEYW9O80togApIWd5cYwi8Q9pO/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948101;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0xdCC6ko0JgaPNwY+anM2tha/Zi+heGCqn23eR8lM3w=;
-	b=PjZBtEOWbZmhO17oVipkMSTni5PBw8vlugL+iYErMRiO4n4DuuixYx6sNAUmm+1/Z6gK
-	 15R98IM5xe5AX3MVpjbJD0O3cgs081S2LbksUM39KFALdSJzq+HnKhkMBcCdS/Jt+EICX
-	 Im5Qn4yDuSZE6SRw7dh9TlEV9ZLZQRdYjKySl0dQ9aLdLszLm0SbkEfpHp+pufy6gypp+
-	 g7xOqBy+O8blm+7xpfyJyUWuL+k3VJGrw/MM+kSFM7Vk/478D1OdOzibY8hTxFaWAIkfP
-	 QEV4ZH004khuWYjqzVGGv/N+R1q7XpK6UlPkvvfGVfoT3c5wAdeLiKqesmmqij0tiyA==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Xif1E2tzjlyYaprEc3Nf1Dj7JjFAVYRymgjZ6E3/vZ0=;
+	b=CTrNyyFDvXeCXnVU3tP3xTVnXcsvW7NOl6kHsbEmhuWsbWVgvbAfB2S6VudjN03+hc5y
+	 NO9t0nC9nUsbVVfsptyLuYw1e54gt10INQH/fFpS+XfmyXCQSrZz1KcWCWHevJVSVlpne
+	 So1pTD1arPs7rqD3YjMMfK3pmeqm6pDHG7Vb0UFdHN56RkKKLEWB+KXyjpO16XN2gSfHV
+	 /vD2srQ4FDhW5qLuT8id3GWtoa6rpe4ii/YwCMmNGKlMJOLvyMD9SebLu/xz50yvpSTOo
+	 UPI3zVZwQjvjkA1vijpEJ2BcIwZjuj7EydUfu+enKUrIynmsHeq/zF7kpRodNCtYlIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wdbNgkbu;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sM08Vbhy;
+	arc=none smtp.remote-ip=162.62.57.137
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A70606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A70606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC95D606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:28:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC95D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=wdbNgkbu
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sM08Vbhy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795948089; bh=0xdCC6ko0JgaPNwY+anM2tha/Zi+heGCqn23eR8lM3w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wdbNgkbu+ATeI0uOKNkhQyuYvteCqavc3W5l12Ka6MSQyMYDgvlCnTOR0DY+0MK5p
-	 wHimZ+3xsddJ4KHJXWaMJgGKDrBqGt8TQgjeS91WVoayL1tHM7SX5/BZjEAFejrhGu
-	 2ks+Ly/hAsCCgGbmtnj5xxitfEzJakwCreDNasxY=
+	t=1795948096; bh=Xif1E2tzjlyYaprEc3Nf1Dj7JjFAVYRymgjZ6E3/vZ0=;
+	h=From:To:Cc:Subject:Date;
+	b=sM08VbhyARhfJHb/Drl//VYVfF/le5AwwgO799rBXv4Qup0ufEnIxF+nvUtMwqYCK
+	 jOA/wG+ap/iAE5ippwGNtOKJO5YyK0oK7SaFOafeYUREfZbagMZvhdq9Aq6xnznDp/
+	 MEtjsA3ReoAvRSGUCCzZDhxwF9UkLFhdFOfSHb68=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 70412497; Sun, 29 Nov 2026 18:28:04 +0800
-X-QQ-mid: xmsmtpt1795948084tlpqr2u87
-Message-ID: <tencent_3933771EDDEC0A2D216B7836B4991698D307@qq.com>
-X-QQ-XMAILINFO: M0vdiI0AC4YkgsXF6Ec7CauworIuHjVwjoIq7ngzvJWPl/X2aRJs6e7q8DcNkM
-	 E5V+QZn+cnSgpS9LUzbNmSmAYewvtRxBfwJn3TYT9qoKUWVYhhN64yWt8a904YeM+RWbPbhwNTv8
-	 HycT76+ylPM3IFrz0yrvQhxBFgKVP2u4NuJAW4nhzOeer40n5nP14m0LVdGNvtHXoAnVddb93vh+
-	 QGSs3u/9jOiT2bpE1cFGwMuIoZR+PwaSkHi/GO7mhpb8nJHSx/wI7lbZ7WvPc+ia6L94Eibg0eYX
-	 EZyMTISt7lzN4FbiFdWTIJaPqlZGZBQIJhgt8evbXgDrOgpgw7w7mmL63Z9OJ8+rIvtvZHCr1pfa
-	 IGdrdMyg8igkWVXuFCC21WL1Ns0moWsiwyY4pjhzAU9dEBHC+j2hqszCQccG291wGN+Nc0UtjTkO
-	 YRBHYkzKH0KOjvgmd9bZISP91SynMv4LDuzIZPfE7R1CO1GsJdaYCmoOP9YyEeMEPihoejZOTUBz
-	 5NyZMfcX85srOzD/r/P5r1py6pOMzLveleZk6PpMOGYNw14+9OOv0TqghY0+xuB2nFPM5D/HFS6m
-	 s/fvQe9A4cSeQv13ZtL3OcJkQ8s9cYBj/kOJWF2gjXQM2H0smasHfP/u/mkYYUdqINIkNaBuzCH6
-	 6ed2KmrjFCNNGw9SIjZ8Y+X3FdJjVEGPGQPo65q94EPHi3eNHRK3pEX/id+/pfk6tfVQ1JZ2TXdN
-	 4u0XXr6bysQkTr5Ye4JBN3VmMM4sbogaVU2Ag5xee6Is2N+BWk18KTOJ61H+rl2cX/YMvSMXL72b
-	 TD+VZOfpUR/jX82WCZD4f8PnUtvuyoVIYPLE+Q+0/w4J0LCwf+VQUgM/ByAmCNDq0HkGiyXIhjcZ
-	 JRx5kTITJCDd6IJO37XRO19s+4Ti1MwxXe75Jxh6xrKYt9zen5hJ25Sl+AjOknNPTOawgKr+jQo+
-	 hfYrofqLRPKaoloygunuLnpCY8H42jfD5YRo2s/mFhY/vCsbraMunF34e/QiAuzXFscxMrbLf8R+
-	 hprVHiDN4eEfLxUakuiXfM0d376BM=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 70904CAF; Sun, 29 Nov 2026 18:28:09 +0800
+X-QQ-mid: xmsmtpt1795948089t2jjqacfy
+Message-ID: <tencent_6C2575CF2AB88444E0E9D05E5A2C4FD9DC09@qq.com>
+X-QQ-XMAILINFO: NDD+ZwUaH+mroTYk0AaQ8q69yA0RtUp7aoJZFIYEjYYwdUXcFX/wpcuVZcvg6Y
+	 j7bBgBrhVdHHjFNuqKlP4Ebzs6XNIF0wOoLc/nHsLfC/As9pD31yBHfwX7QUInJzqYobtfiNVlir
+	 uZ8cy/qG1FqbqsrQMi9kc8FnGtI8olIKImM3+SraYGgqw92uIwQOZBYlpOJ5MRgAAH9oJYdJlHp7
+	 CMoSL3/0mqYCyANm4NY6yYdEy4HuFg9IzQ4mbpgGQ1fgSeMmqNxGRuSbaT2GQ1UZi3QZ0K3w8a/x
+	 0+TA6NbXrSbTQefd0vTEScE4VD2zXVSf27snHcSCkY4stSm5Vqr3vsDdE7Uyc+E8phB0PTZZ0pf+
+	 wlM1+X4z7BgTXqmxDmvtsLXTmkW9wh6N+GVaHVD2An4WhbXmyZreiKSiHVuMr7Rmco8YODFYrnMb
+	 uH6I5CUgYmFcqs+ZnnPbc1rnA3hbX8fdUuQpCG7L1DwKG4IHGsu8xz8YGoRmD/TbVvKwD8+N2a6n
+	 baTbc0DzCsIcpdi4GbU84Krbf/nbIigCsJb0APfb2Fqes24RxnyepTuP89y3bKvb5L6cI3PZzwqi
+	 C1PibqCdz6cDEaOIjx3zAuf5FpjajiIhaDnx7QIYmOBegMcat47ZhbWy0WdCC7y9wCm2Hxn1MUda
+	 Y4gy2qxGATqIYS0++G3qG8Rjd5E04M1e8d6RDw2SnYzA1cQQjG3gLu9weJyIsVtOx3PZj4O7Hu9d
+	 IKjD24T89jwFhcfi1/GCtcI2lLLkj/iFgb9VTUGFYHqUmr3oMGo4mKMy1o6+FutEz0DOEOMn4n6K
+	 +nzlh5hTp3fKoe9tiuXUeVTn09chXYZOUTbOoLk48GKDMm5wDBC36ru2VoludBIbo3Nwe92H7+k/
+	 fONXfPzA3CgtK55jb3i9jCXJhL2yxSKjkdH8b1Z3bCH1Hq/Flwk1i5Lly4fLqoj98VHJQyyAjGsr
+	 gk1VZHVrXVAkB6oCxdJyybhCE2fkS1ARrNHi2+kUezpqV6fKahhR4pKioXN57jawOa/Sltat8f6S
+	 s0v6zT1U5VaS9qZb1AD5ExOw6b0LSHehWuv1tKuYC1OYMHJRha0UqpgDuxJaxVvXWHi15WPN48jg
+	 719jcMg5LyKjIZ9mJpfr1qA8pQAw0UQFzZp/hdCMsgtvXJYrY=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: Jingyi Sun <1045704958@qq.com>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+To: Andrew Morton <akpm@linux-foundation.org>,
 	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
 	Pratyush Yadav <pratyush@kernel.org>,
 	Shradha Gupta <shradhagupta@linux.microsoft.com>,
 	Thomas Huth <thuth@redhat.com>,
@@ -76,12 +76,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	kexec@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] kexec: use phys_addr_t in generic crash_free_reserved_phys_range()
-Date: Sun, 29 Nov 2026 18:28:04 +0800
-X-OQ-MSGID: <20261129102804.1007-1-1045704958@qq.com>
+Subject: [PATCH v2] kexec: use phys_addr_t in generic crash_free_reserved_phys_range()
+Date: Sun, 29 Nov 2026 18:28:09 +0800
+X-OQ-MSGID: <20261129102809.1022-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <awv3eVjAiS-5bdk2@kernel.org>
-References: <awv3eVjAiS-5bdk2@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,21 +91,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Mike,
+The generic crash_free_reserved_phys_range() in <linux/kexec.h> takes
+the range as unsigned long, but its only caller, __crash_shrink_memory(),
+passes resource_size_t values from crashk_res / crashk_low_res.
 
-On Sun, Nov 29, 2026 at 11:59:21AM +0200, Mike Rapoport wrote:
-> Which helper that would be?
+arm64, powerpc and s390 provide their own crash_free_reserved_phys_range();
+all other architectures use the generic one. On 32-bit architectures
+with a 64-bit phys_addr_t among them (e.g. ARM with LPAE), a crash kernel
+region above 4GiB is then truncated to its low 32 bits when
+/sys/kernel/kexec_crash_size is shrunk: free_reserved_page() is called
+on unrelated low-memory pages, while the pages that were actually
+released from the reservation stay reserved forever.
 
-An architecture-specific crash_free_reserved_phys_range(). arm64,
-powerpc and s390 define their own; all other architectures, including
-32-bit ARM, use the generic one in <linux/kexec.h>. I'll spell that out.
+This was observed on QEMU (virt, cortex-a15, ARM_LPAE, 6G) with
+"mem=1G@0x40000000 mem=512M@0x140000000 crashkernel=64M@0x150000000":
+after "echo 0 > /sys/kernel/kexec_crash_size" the HighMem zone's
+managed page count stayed unchanged, while the low-memory zone grew by
+16384 pages (64MiB), i.e. the pages at 0x50000000-0x53ffffff were
+"freed" instead of 0x150000000-0x153ffffff.
 
-> How is x86_64 related?
+Use phys_addr_t for the range and the loop variable, and PHYS_PFN() to
+derive the PFN.
 
-It isn't, really. I only used it as a control run where unsigned long
-is 64 bits wide and nothing gets truncated. I'll drop that sentence.
+Fixes: c0bb9e45f3a7 ("kdump: Allow shrinking of kdump region to be overridden")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+---
+Changes in v2:
+- Say which architectures provide their own helper (Mike Rapoport)
+- Drop the unrelated x86_64 remark (Mike Rapoport)
+- No code changes
 
-Thanks for the review, v2 with the updated changelog follows.
+v1: https://lore.kernel.org/all/tencent_0EE98A1C2110785434DE9692533FF737DD07@qq.com/
 
-Jingyi
+ include/linux/kexec.h | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/include/linux/kexec.h b/include/linux/kexec.h
+index bac11e940e74..e21dcc316bf9 100644
+--- a/include/linux/kexec.h
++++ b/include/linux/kexec.h
+@@ -484,12 +484,12 @@ static inline phys_addr_t boot_phys_to_phys(unsigned long boot_phys)
+ #endif
+ 
+ #ifndef crash_free_reserved_phys_range
+-static inline void crash_free_reserved_phys_range(unsigned long begin, unsigned long end)
++static inline void crash_free_reserved_phys_range(phys_addr_t begin, phys_addr_t end)
+ {
+-	unsigned long addr;
++	phys_addr_t addr;
+ 
+ 	for (addr = begin; addr < end; addr += PAGE_SIZE)
+-		free_reserved_page(boot_pfn_to_page(addr >> PAGE_SHIFT));
++		free_reserved_page(boot_pfn_to_page(PHYS_PFN(addr)));
+ }
+ #endif
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
