@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795975015;
-	b=YeuV7pU0/TOKK4QzdVmKgCfE412j7zhW8yORvNretbhMeR66UiNtgndId35Gf59yhpb+
-	 +C44sq0EzsQw2lkz2SXrorKj/w7XWyLdgJnUycNBNBv6NGf/qcPlpUflvj5HmNeUuBWHe
-	 N2f82YoPfq7DksIOy5t13N8/HfI0MKhFG0gyaVDZEOXLfbqNQL2f1/oq8rWvtl9oueobG
-	 p0lWRDzRObuNuOqfK7An1dhgMA+YlLluWUp4p3XJSkwe24mbQCWUiX4zM1jc+xN+p9JhD
-	 Slz3YUySRGhHs27kgeXJzuowV4rfvmjaEvBE3a2AiWMcp/nEMMxaOdjeD4p7QHDsJ6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975015;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=jQ1OLM5N3nT+Q99omKB7+hgTq87KRaPLzfahZ/MnYYU=;
-	b=wEzJq66ZmWDjIo+2Iu8yDeo6ag2Dn+Zx52eJ23xfnUaq8oo9e9wiIEH1MjW41ww7LxSe
-	 5tRWYDSTOPIPiV7j3rv2ujMumD3aTNZ8O5j1Cc+IuerMFSf0j+94H/emrjHXjxhFuxdFo
-	 4pxCOgwjFPzLHumOd0SPk5AwlyZFOx51iWfprag3xkeoWg+AJHTtWSE4nuXeKN7OiRbSb
-	 VjbHDd0vV27AvAkN/KZrefz06BQ4/kUkf7HMbXjKWGEn/1fvWV1/fVDRpTksBTodjybU1
-	 UMG2wi/+bOUDRgjEDP2IMKTKScwBIS0EjpIOKU5f34nkLCTHbzCk1XyXtGuYewJISmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAo6hnf7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795975020;
+	b=AryruzNqaT9W0AT0Cjbv/oZAjHTTutlFwGgMolD8kOcxcOTGiKRcB+/+dJBhc5BOADi2
+	 GE9GJk3rT1rJ+jnARhy0PlqcNZse9fY2M9lApxENYw0GRO7Hc1DMH+u3Vpg7Rrgu7y1yN
+	 SZAGYIdUApxKJR78hn8RY7vHc/AaQEz1ZHVfl8J9Bst8gW46Ktz/mh9veuZwJmHjdF2kF
+	 BhzYMel3nHTDgXcRs0xa+H2g04xJAdHQXoHw5uiiJ6uET95v1ShD1X8PnzTe/k1yQi1Xa
+	 Ph5JYDY4Sp/8ehk0nSCKhuD9JcevEAv2NYyAI7xJTpbbTlXd1+CcfpNpFe2MmqZqPuw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795975020;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=gt7PXi7jhIHeCamIOI+nesyH81iLTkzleQK5aVogdsM=;
+	b=fTlUlEEGW4MK8ZUqvrphIDlm3PuaTV4vVX9K62u73mpmHuc4rAWKB25DpYr/De+9geBk
+	 PIABOHLLGEYJUl5whnyAp2PmH3JU0AT1DJxe2zFRsIoIipZAW9HaruM5RdveuNmoYkLEM
+	 R/7Ec9V1qOx59WJRO+brj9o6sOEOU2t1mkEIeMdLhaPEkn2kQ4T2tNIJiJo/fKmZ5xosR
+	 L+cN8z+758uR5/8kgbjHBH4asZ69YLAb1RQYYKsjd3y8D8CXk8BpdWLeaTh5GHps0Fb2O
+	 GQhL4HlBPdueiYtKg8cNfk1RucEMecQxZwsii1T3Fktu8B+0Uwr2NKCPm6kqMKHj8+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=bCBvNwQ6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB55606A32E;
-	Sun, 29 Nov 2026 17:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702F9606A688;
+	Sun, 29 Nov 2026 17:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 702F9606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAo6hnf7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1431F00933;
-	Sun, 29 Nov 2026 17:56:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975015;
-	bh=jQ1OLM5N3nT+Q99omKB7+hgTq87KRaPLzfahZ/MnYYU=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=PAo6hnf7VcfKbkI30dzS0cVVML6kIl7O2nhSzWopdZPnToG/epXHUR0ldkpXDmrei
-	 cxXOLXo4ctSjLTJldfgnGIBp/CeWf0nKo8b2rnRILz+xlC5HVdm7HXqZF0fBR7PZ/i
-	 NFzPxVV3B3+XM51CuEjAkFV4qRoXPMDW4ZlBqhZOrIy5jxfepAZ8/OqBXORY93YiTN
-	 ckKZcEW0cha1wgAu3RP8EMo6LvZlENXvD6oRAUYUQ2YdAUvZVw+GPKWdthfaIU/KxW
-	 ClAnOHL2QxG/58ZkZ8wW6dbPRtfUBsSRbSmhq9dr2yahiRSP9CGItSjUpDBscSo3Us
-	 KL6hr4pL/ehNA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346A0392E9E1;
-	Sun, 29 Nov 2026 17:56:55 +0000 (UTC)
-Subject: Re: [GIT PULL] ntfs fixes for 7.4-rc5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
-References: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git tags/ntfs-for-7.4-rc5
-X-PR-Tracked-Commit-Id: ea04295b4f1f4c40b955e85f432ddde72f659ee3
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
-Message-Id: <179597501372.2379583.11971938476966639438.pr-tracker-bot@kernel.org>
-Date: Sun, 29 Nov 2026 17:56:53 +0000
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, "open list:NTFS FILESYSTEM" <ntfs@lists.linux.dev>
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=bCBvNwQ6
+ARC-Seal: i=1; a=rsa-sha256; t=1795974886; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=atFRBRFGYoWag3U22Np+PNP/eLCrZG3xByFLEMoLaoFvERbdWxYjfSvyH0h72Vvjk5piescJkojTPHDvENf6wul7TmeqvmZroR17oqNOw8sqQsqVMJz6cK4YcDOHL6c1NSAH8ImEqIyaouYejWSvQn3ZR0ALc76oj3sjSYAAk5w=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1795974886; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=gt7PXi7jhIHeCamIOI+nesyH81iLTkzleQK5aVogdsM=; 
+	b=emcQ2BmTdA1/oX5l5yPTMwjOuQxnNhsS97RUX7BTZ+5c3s51YkFNIewnLeiyndPJsevNyi+ESUv29DsxyolBbregEz0o79Q9fFl43/Beg9KfRZ+Cvre2+ckqNQi+BxwNmnIwJjgVb654MWjG9ypHDYcdTtKbzxaiJu1bgCyeeqE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=bCBvNwQ6331kKxe2Z9joTPcd32vq1Iw/qg27B81j9c8WANNPIRstpZy2cilr06tD4ABeTKPX8mIvpYCb0u2YLfcxWiZGQmcQY2iyc/b6Z08gm00JelmLt2eEYCdz91egjzlLe5yVWB0xfhkquTl6WHbLKHNY1yQudgvG0AbwKAdp2PYNQSUIWOZliOtTpLCz1OJ90Ga1gcAlXkCLhC+923UTa6gnnn+Cu00U4inwhMjRXwTDTctre8MhSd8pXQQGbwLJqZYYNuzJ/bJcnI7TH1Z/rMPNhMM+kU8noWolIuVFOOGLyRdSTbrvCPVWIItYD4IfZCYDTmI096TJshN8Gg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=gt7PXi7jhIHeCamIOI+nesyH81iLTkzleQK5aVogdsM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1795974884231811.5243609397302;
+	Sun, 29 Nov 2026 09:54:44 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Date: Mon, 30 Nov 2026 01:52:31 +0800
+Subject: [PATCH v5 07/13] HID: haptic: Adopt pr_fmt, dev_fmt and hid_*()
+ printk helpers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +59,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-hid-haptic-kmod-v5-7-4903f73d8cac@rong.moe>
+References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
+In-Reply-To: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-The pull request you sent on Sun, 29 Nov 2026 15:07:18 +0900:
+Now that hid-haptic has been converted into a plugin and will support
+all sorts of devices in the following changes, printing messages under
+other HID driver's hood may be confusing.
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git tags/ntfs-for-7.4-rc5
+Add pr_fmt and dev_fmt to help identify the source of printk messages.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/ca20d5a011d35fc25e328fe31ac47f7aae557c5a
+Meanwhile, migrate from the tedious dev_*() printk helpers to tidier
+hid_*() ones.
 
-Thank you!
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+ drivers/hid/hid-haptic.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+index c8c1c7fddaa6..3edda5d6018b 100644
+--- a/drivers/hid/hid-haptic.c
++++ b/drivers/hid/hid-haptic.c
+@@ -5,6 +5,9 @@
+  *  Copyright (c) 2021 Angela Czubak <acz@semihalf.com>
+  */
+ 
++#define pr_fmt(fmt) "hid-haptic: " fmt
++#define dev_fmt pr_fmt
++
+ #include <linux/err.h>
+ #include <linux/input/mt.h>
+ #include <linux/module.h>
+@@ -18,8 +21,7 @@ static void __hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_hap
+ 
+ 	if (usage->hid == HID_HP_AUTOTRIGGER) {
+ 		if (usage->usage_index >= field->report_count) {
+-			dev_err(&hdev->dev,
+-				"HID_HP_AUTOTRIGGER out of range\n");
++			hid_err(hdev, "HID_HP_AUTOTRIGGER out of range\n");
+ 			return;
+ 		}
+ 		haptic->auto_trigger_report = field->report;
+@@ -418,7 +420,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
+ 	}
+ 
+ 	if (haptic->max_waveform_id != haptic->max_duration_id)
+-		dev_warn(&hdev->dev,
++		hid_warn(hdev,
+ 			 "Haptic duration and waveform lists have different max id (%u and %u).\n",
+ 			 haptic->max_duration_id, haptic->max_waveform_id);
+ 
+@@ -449,8 +451,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
+ 			hid_alloc_report_buf(haptic->manual_trigger_report,
+ 					     GFP_KERNEL);
+ 		if (!haptic->effect[r].report_buf) {
+-			dev_err(&hdev->dev,
+-				"Failed to allocate a buffer for an effect.\n");
++			hid_err(hdev, "Failed to allocate a buffer for an effect.\n");
+ 			ret = -ENOMEM;
+ 			goto buffer_free;
+ 		}
+@@ -461,8 +462,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
+ 		hid_alloc_report_buf(haptic->manual_trigger_report,
+ 				     GFP_KERNEL);
+ 	if (!haptic->stop_effect.report_buf) {
+-		dev_err(&hdev->dev,
+-			"Failed to allocate a buffer for stop effect.\n");
++		hid_err(hdev, "Failed to allocate a buffer for stop effect.\n");
+ 		ret = -ENOMEM;
+ 		goto buffer_free;
+ 	}
+@@ -481,7 +481,7 @@ static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *ha
+ 
+ 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
+ 	if (ret) {
+-		dev_err(&hdev->dev, "Failed to create ff device.\n");
++		hid_err(hdev, "Failed to create ff device.\n");
+ 		goto reset_evbit;
+ 	}
+ 
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+2.55.0
+
