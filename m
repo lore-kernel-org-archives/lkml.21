@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795992449;
-	b=pXkYdtfqxscit9QwzcPpql4U1eCkixuKDnTXHdghONcbvwVqRV5VFc6wSRpOrQJzbo1T
-	 1RlbFfldc5Y+gaQkeLo2bRPnxOJwMsaVl+x8PPtdW+z3JeW+KQWC1l/u6LmCOhaTI37qQ
-	 qW5+aOIzrvJxyMN9x424cTYiSAGQn1bnpyA895RNGBYYkVtENLS93ILHCvoOBQ03ze7C5
-	 HNDb4J0n2oPJnUw2zWNOrJDacYuM6bHt9le7SmYju2nGc91DQDu3R+KFLQ45ffyKc4WII
-	 1WZi0/vmjDjrQRStBw96F1P4q7V81vvorubdfWaCeV0CKgpoS6sJqPBCm5OIzJEGPqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795992449;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
-	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
-	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=Ma6Biicj9IJZIvCgcx/0gRnfBIOlxIl/C2156QtwFUQ=;
-	b=pEtbiz7y2ULrcfP2nlwUpF9KCvZZ500lyDERR3s11mEHrxwC4ypCUcyhwDwIr7+eH6GF
-	 hVCPsaZHJROB1SKDyQb/evsGHeKozWQFzg70r/NA7zlYxivK5EKXvwTdlh+wxXS3mulIO
-	 887Pi/pssN+0/h66odeSSTY9qLNYoE6K5zRB/oS9ry10jhamarsTuPvglGLEFomvzJSzq
-	 6eDr+U9P2Zra24orPWB8NXYp3RlJdvu4b9cFf/qgDQC5iJb6ETed56Oco1toCXpg6/ITN
-	 z7Xbmb7nN0dBu9liZ/VGP2CP0WrxNl5eWqY+YZzBiYYac65l/1SGcJIv4QhVOAuKorQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valla.it;
-	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b="i/pUjHra";
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=Le4caakx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.0
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.0])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795992472;
+	b=ZNLUmM5ODac/ujTMN+VTrgQ+3yVitSmvogK+BArRs/Vh8jYV+Xvd8d15Cz5aZBn6LD3u
+	 sVj5F8LLRQ+IJrRJ3b3FCJR2RHiX+49MJFbqzXbrmoGCaCkxLCJmS2+uUU/QTPA20dpjh
+	 P1R24e+9YtWxkvk6nicQkJpHCEGs7a+NUhnfzioF7BulVDcEQWlE3zLhfom5RFx/rbB2+
+	 ZmzQGUY7HWanjseucXMVHp9T3FGgljrdK5MaxMPBkMwpU3ZYNw1bvcCN5jJjFfrIeThr6
+	 cVF33Ny/1Wz24ia+F4J5nvIlc4rj6Q3wXFG7SVcPyhvZ7ZHxaC7hNr8VdBk4pw9Y6gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795992472;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uIS+YKpvFE00yRZNJ5CCizGFTAeCR6otRLmU60AH6jo=;
+	b=ackoDb4vCo+JVZa22CygqD0aYgaL7vzfBu0vsgOY2ZpQ1JfglprkukHWsfwrGUq7htmR
+	 1pPxkqyftZa7ALLBYqe73ydudgHr+lHsu2BgnZ3Cwb/xCTdhBROiNtNki+PD5xPTc2Dxc
+	 a0f1CFKOE7ZbmmBiTHRQMRakn1jPruauNx89xMF/bZfSAsGzsYMaoayXpMViUrabs/ic7
+	 cRPhQSLCeew4xISsYo4yTlAwC70xJUVvMH5ucM9rLRfJ6sRgd6U+TRipek0cFsIIptmO3
+	 SZ6sByzsm7HDCb6hykNI93mEreRvlaaYnn8tXq8J7+MZp3X1XmwXWA198MsJeI+zm7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2H6ATdh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088A0606A327;
-	Sun, 29 Nov 2026 22:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088A0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B55E606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=i/pUjHra;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=Le4caakx
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1795992447;
-	 b=UoU/eVcwlBSNe/uFgqMo9DQnnWRiBDbMG4jxUtc94nueae2at/T2sxpsSPN3z1f8m92ingfvkd
-	  E5Kgj1405SchZQoBszAoYx2kUr420wNlyf5TKyliKqlSDgXEcmKZn9U4OEUU+4T8eGI4V7WP0a
-	  rbir2ulioNoQrTivZOiWpXizQFS2My1jSo6kRzWfJwB88spUosw5ioEQdTMOZzIZB+agv8ASrW
-	  RxMn4mlRMdlXFT4B4OokfqsFpMKKiE0Ii4TUl4O7m3ywcQIpg3VEHaakh1mBVeDZTiSpZ4mRki
-	  vb8qvvz9gBCnlvXuRRLDkIJ68oyPJMDyF1t3/gSN75gPFQ==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com; s=arckey; t=1795992447;
-	bh=cAJ+wolpGGldLTi7IncUqV25BlEdMeaPjJAzJWoao8k=;
-	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
-	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
-	  DKIM-Signature;
-	b=ooraMGKQ+QO8u4Z92MHZe57Tj+6yTTPWKsIYU4qqVpu10CIcKVV/6K/9v3FcillhSvZ7uXw9pJ
-	  6p0jc/OKQ0tlwla9UU6Zv91zUS7g/jsdevdcEYEZsDQmWFPfHB/vi0GblMemECoylM0QwVNtqd
-	  0A22XyyGNJfFIUCwzHk8o2/8hCjlT5IAspdeVKktZhi3BcV7qeeeD7e34wlz/bS1+8yvsZUasA
-	  MZRoX1LLsel6CZWk0/+Cf0iAQRCTbW5Im3GOjN5H1Q3kBBB8zEo4wQ+1mY6ZLm67C+352rsZJC
-	  hBHIxOIBFGqye+qawEjK48az+G7BYFK1EkSPwIHo/ZJNZA==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=Ma6Biicj9IJZIvCgcx/0gRnfBIOlxIl/C2156QtwFUQ=; b=i/pUjHraTlPRSW6xiYjlRCggwc
-	hMhMGQwYiQIjKGI6YRQ3l/0q18Tvl1bE01RVBG+GGDyGnSALEU2ezizOkkCn9mjVlANHUt47v8K4Y
-	wI8FSUokGApu4/s0YKg+K8Mp1DEoEnULZca2/ouiiH59jlZVjKgC9Sr2OZ5cW87vl90M=;
-Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-h034.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <francesco@valla.it>)
-	id 1xXnfz-0000000Gu6C-40nN;
-	Sun, 29 Nov 2026 22:47:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
-	list-subscribe:list-post:list-owner:list-archive;
-	bh=Ma6Biicj9IJZIvCgcx/0gRnfBIOlxIl/C2156QtwFUQ=; b=Le4caakx8kBAemNLvUW0BY64HD
-	Cw86zkZVR9TDs1VRP/KgDuQtfBmYYwx1/1Fvj0K04GJ/q8XQQEdlFPCH4vLPC+GdHSHz1M0YaTiGS
-	IFz+ae3BSuf8VZ7Kzd6dH5ZjyUs4MbgeXIzDBSc+VMcsrO7roLp1z1RDbTag5mpgGZ+E=;
-Received: from [79.28.115.6] (port=60864 helo=[192.168.178.175])
-	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <francesco@valla.it>)
-	id 1xXnfv-0000000045x-04hk;
-	Sun, 29 Nov 2026 22:47:15 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2H6ATdh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACA951F00898
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:47:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795992471;
+	bh=uIS+YKpvFE00yRZNJ5CCizGFTAeCR6otRLmU60AH6jo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=A2H6ATdhPZI9dmy/NKtwbL5g/VnW4wKwwBWLygZcNOT+/35LPuuSHkNVKCr23efmt
+	 twyXJPcSaOUNxlMk/EnI6uOxiakbwOqHqcmMcO7gtJTwBhxZVYL6pK/uG+eoZ4k6lb
+	 kMtcaz5Hln4F4mPmlV6AzxjrbsZ6shgupY/e7wye9155UF9GHt1eK2VJsVOmNpNxLJ
+	 25kWxXYF+l510itVBuP9NwBjw7yCPb5DOKIiNL9OonbseMnc4K7wzxVUkRZ2jT2QaP
+	 Tg7taATND1uwSjlTbYHJDColu4sRsLWpVVneHpf6pkXVRL3bHU6ioc0B+UoktUYa77
+	 1Dn7feeNmKc2A==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c14a204305so6555099e87.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:47:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG2BDEaNH+3J59RVQxNmLD2/IHXmxZlKlBqxu4l61tLHc/G0cIV0w+x3J1wGo2H+vytbafqeMmbTJLA9bw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/NaGnkQ0nbkXIvSrx3wHNJYWFTTiCdq/6+E0yaFrYWj9xnTtr7
+	mx4A/997istdJacawuKQUJpiPJk59GGbh/ErbSFububYCgf/Jg/l2jB4hLPI4pPTZ/neWLt391+
+	nE7YFvUgVoRAmHA4LB4fSeFZs90eyfj8=
+X-Received: by 2002:ac2:4bca:0:b0:5c1:4ede:6fcf with SMTP id
+ 2adb3069b0e04-5c3386aeecemr2443016e87.43.1795992470478; Sun, 29 Nov 2026
+ 14:47:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,105 +59,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] virtio: Release the OF node when unregistering the
- device
-From: Francesco Valla <francesco@valla.it>
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
- Jason Wang <jasowangio@gmail.com>, 
- =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
- Xuan Zhuo <xuanzhuo@linux.alibaba.com>, virtualization@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Francesco Valla <francesco@valla.it>, sashiko-bot <sashiko-bot@kernel.org>
-In-Reply-To: <20261119085343.virtio-of-node-a02bd3cf522b@gmail.com>
-References: <20261119085343.virtio-of-node-a02bd3cf522b@gmail.com>
-Date: Sun, 29 Nov 2026 23:46:54 +0100
-Message-Id: <179599241419.3832046.16888999919458773994.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2041; i=francesco@valla.it;
- h=from:subject:message-id; bh=cAJ+wolpGGldLTi7IncUqV25BlEdMeaPjJAzJWoao8k=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNk8q3M72qwV3/5Jk6pIllr4X8v4msfCH48YfK4wxfLIq
- tXFp2R2lLIwiHExyIopsoSsu3Fvz1zzb2kbGB/BzGFlAhnCwMUpABPZvInhv4/Bl8VuBw8I891T
- Zp+XVHGeT2oqT+6uDxl8t80WONR7aDAyzGGZrH3xYO55D7sTM163SZe1+baecT729vWFggWO/rt
- U+AA=
-X-Developer-Key: i=francesco@valla.it; a=openpgp;
- fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - esm19.siteground.biz
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - valla.it
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-SGantispam-id: 5114acd06fb97da5eaac5246c9dc2750
-X-AntiAbuse: ID - 5114acd06fb97da5eaac5246c9dc2750
-AntiSpam-DLS: false
-AntiSpam-DLSP: 
-AntiSpam-DLSRS: 
-AntiSpam-TS: 1.0
-CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xXnfz-0000000Gu6C-40nN-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-h034.prod.antispam.mailspamprotection.com;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
+References: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com> <030d0d9d-f7b4-44d5-bfe6-57c9eb289cf9@yahoo.com>
+In-Reply-To: <030d0d9d-f7b4-44d5-bfe6-57c9eb289cf9@yahoo.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sun, 29 Nov 2026 23:47:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=HwLGXGZ1ZNTjqA0CNFfCm8KVzwDwNjG96A7xetix_6g@mail.gmail.com>
+X-Gm-Features: Aa3M54ridtS1UJPc2QkKnAvozv_cJh8XitiJ5c5dWZaMNoaasA_m9Vbv1S1dAtQ
+Message-ID: <CAD++jL=HwLGXGZ1ZNTjqA0CNFfCm8KVzwDwNjG96A7xetix_6g@mail.gmail.com>
+Subject: Re: [PATCH net-next v16 05/15] net: dsa: realtek: rtl8365mb: set
+ RGMII mode for family D
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Cc: andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, davem@davemloft.net, 
+	edumazet@google.com, pabeni@redhat.com, linux@armlinux.org.uk, 
+	luizluca@gmail.com, maxime.chevallier@bootlin.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com, 
+	kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com, 
+	contact@c127.dev, o.rempel@pengutronix.de
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> virtio_device_of_init() acquires the OF node reference once during device
-> registration. virtio_dev_remove() currently puts it on each driver unbind,
-> although rebinding the driver does not acquire a new reference. Repeated
-> unbinds can therefore consume references not owned by the virtio device.
-> Conversely, unregistering a device that never bound to a driver leaves
-> the reference held.
-> 
-> Move the put to unregister_virtio_device() so it is paired with device
-> registration. Save the node pointer before device_unregister(), which
-> can free the virtio device, and put it after unregister has completed the
-> driver removal.
-> 
-> Fixes: 694a1116b405 ("virtio: Bind virtio device to device-tree node")
-> Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-> Link: https://lore.kernel.org/all/sashiko-outbox-203883@kernel.org/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+On Sun, Nov 29, 2026 at 4:07=E2=80=AFPM Mieczyslaw Nalewaj <namiltd@yahoo.c=
+om> wrote:
+
+> On family D, RGMII on extension interface 1 needs additional pin drive
+> and slew controls, the EXT1 RGMII TX clock delay field in EXT_TXC_DLY
+> (0x13f9, bits [5:3]) must be cleared, the pin mux in the top-level
+> configuration register must be set up, and SerDes 1, which shares the
+> pins, must be disabled.
 >
-> diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
-> index a8588d7ad109..c8be1a3f479d 100644
-> --- a/drivers/virtio/virtio.c
-> +++ b/drivers/virtio/virtio.c
-> @@ -381,8 +381,6 @@ static void virtio_dev_remove(struct device *_d)
->  
->  	/* Acknowledge the device's existence again. */
->  	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
-> -
-> -	of_node_put(dev->dev.of_node);
->  }
->  
->  /*
-> @@ -604,10 +602,12 @@ EXPORT_SYMBOL_GPL(is_virtio_device);
->  
->  void unregister_virtio_device(struct virtio_device *dev)
->  {
-> +	struct device_node *np = dev->dev.of_node;
->  	int index = dev->index; /* save for after device release */
->  
->  	virtio_debug_device_exit(dev);
->  	device_unregister(&dev->dev);
-> +	of_node_put(np);
->  	ida_free(&virtio_index_ida, index);
->  }
->  EXPORT_SYMBOL_GPL(unregister_virtio_device);
+> Program the EXT1 pin controls explicitly when selecting RGMII instead
+> of relying on values inherited from the family C initialization table.
+> Set the RG1 DN and DP fields to 7 and 5 respectively, as prescribed by
+> the RTL8367D port API, while preserving unrelated register fields.
+>
+> The vendor RGMII setup for EXT1 clears the RGMII field of EXT_TXC_DLY
+> (0x13f9, bits [5:3]) in addition to programming TXDELAY in RGMXF.
+> Do the same so that any non-zero reset or bootloader value in that field
+> cannot add an extra TX delay on top of tx-internal-delay-ps, making
+> tx-internal-delay-ps the only source of TX delay.
+>
+> If the internal MAC4 block occupies extension 1, do not advertise RGMII
+> for port 7 in phylink_get_caps(), so the configuration is refused before
+> any EXT1 register is touched. This mirrors the vendor RTL8367D API, which
+> returns an error for RGMII on port 7 when UTP port 4 uses the RGMII
+> interface. The driver logs an error naming the conflict. RGMII is the
+> only interface of port 7 this driver implements, so port 7 then has no
+> supported interface: phylink_create() fails for it, and if it is a CPU
+> port the switch does not probe.
+>
+> When MAC4 does not own the pins, bind the RGMII/MII pins to MAC7 and
+> disable SerDes 1, which shares them. The TX delay field, the pin mux and
+> the SerDes 1 disable are all programmed before RGMII is selected, so the
+> shared pins are never driven by RGMII and SerDes 1 at the same time.
+>
+> The family D branch is not reachable until the chip table entry is
+> added in the last patch.
+>
+> Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 
-Bug reproduced and fix tested on QEMU (aarch64) with virtio-mmio.
+It's a bit weird that the D branch is unused until later in the
+patch series but I guess there are patch mechanics reasons
+and other than that this looks good to me, so:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-Reviewed-by: Francesco Valla <francesco@valla.it>
-Tested-by: Francesco Valla <francesco@valla.it>
-
-Regards,
-Francesco
-
--- 
-Francesco Valla <francesco@valla.it>
+Yours,
+Linus Walleij
