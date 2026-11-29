@@ -1,83 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795988651;
-	b=zzhLbS1sGRZv32B872jSdrQzbKVPnYNGMEOOsY0rGsvqZgzjT0GLPW6QdymcIALcxHug
-	 oYKMfJYchGzhiuVuaYmUhQMvjDz+F/GbSO7Sfj2H6+OvsKYTIMso8/AeMGNrf39OnPHKr
-	 leGAhNxJhjYC2g5ASdMYHj4v+acDu0PvU6r/U4k2ekM0P+0SuhHXsjt80KwCNxFKdsXxG
-	 IAU5AWW0WVvH/9m0F1263QeM50UW0LBGl01ncv4tcsR4UbGyI2rDOVSrvT9WBvJsfVX+K
-	 5jY59kPF4e/oBMTjXqN8lt8882JUZSYY4C6aPq176NKqIFLgFcE95yIQ7DNhxn90ndg==
+	t=1795988749;
+	b=jZH24A+ewLrSAVd04iVWjMgCnaep9YLQKjMa6k9r0xDsAFyydZmnd9yHOYWPzPfoR82x
+	 UlmgOaDlEbwkLXPa7jIme2UQB02nc5EezmUGsTYodNHPS5Slvi4sNfNx+qRek6bLGFSL8
+	 TL4oEKcR6ZYbM0UCERjJpQr0t11b8MMsJh8zPCMB4oO8VZoFxdFWIMRe5SFFwQDGArB7f
+	 Mz2dLInjFYThmtkRE2xxTsn4xXq/77SAqas/3gC4igHppeX7HnrCLQEoiJFwoE4t1iZcG
+	 5Qho+j71jp6X2wUg0gNTqkmFWjBfeSSreKstL8RW1MMrb7hR585FriMxLBPjpPvUWqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795988651;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Type:Date:Message-Id:To:Cc:Subject:From:X-Mailer:
-	 References:In-Reply-To;
-	bh=r+JwNtCcwg3QxWSddApwl+nmJdDVgYBeiDLoim3EX1w=;
-	b=1Wp/qxHb0Q8Gje5L7VXVgP2X3kJHJwOKKcpNh1ZZi/GHmyUhYcJ9yQSRvOrVfWcAOyO9
-	 FUAJGMm6p7h8RUMUM827niKDb4FJ4XmASBvrJfLd1bWlemivWkXJo9YUsl2JktEbUld8G
-	 wlsBJt2R3uvSR7dujrhgTn01kKCOEhETT+yU468HJYpsxQkZ56BfjlqKbEe7OGIRT4qFs
-	 PsXCP5VTZZNGabtyDGObUAkfWjif5G4SnO+Vc/fkXWF/LRlZQYLjI49W5JnS0DyBDcLE+
-	 SIiAbz3AzvzvoWfdM5FTqYLTPNY9Qpw6aFxkFbgoMDqeqv/6g8dIgHEdhF0phyajWUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988749;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=bHBqpJ5uKtc5CqKW55f919R4F+bR0WHApxOFogEl+34=;
+	b=jAraUXogRIK3GXoyIe57wVSiK2defkIWK8cKiCPCfb4+EESnHY7pEfj8cP1IClDrZj0J
+	 4O9wYDO51n3GrRYSrvqFzvm6W09np+wCl/e00Apz9yo1kzoSqUbDg9QKqdwWRtqdA88oW
+	 oZ3o7ZSeTm7o0Q8SSOToQdlgcCb26iOOdaRIPt//cG1z/4cqaaNtOiMaJok4L8tjAZSBO
+	 fWcPXlP7cIv6u1bUUydsBuSFPrKC2/GVhceFCicTs/LM5JI3aJIyOUApFAxtI3oz4p9jm
+	 adR0yIxry0y39ddox0DKCI5SX2iL+fDkt34HDUv+gFDrISLAIcpV0GFumwhb/DsHRAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eRTpCgaN;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=cbannister.uk;
+	spf=pass smtp.mailfrom=cbannister.uk;
+	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=TjEQrGQr;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=SEFVcAVk;
+	arc=none smtp.remote-ip=103.168.172.146
+Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BE3606A32F
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:44:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25BE3606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2749606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2749606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eRTpCgaN
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso93889485e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:44:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795988648; x=1796593448; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=r+JwNtCcwg3QxWSddApwl+nmJdDVgYBeiDLoim3EX1w=;
-        b=eRTpCgaNdUGLjAdq5EV2x5CBs4nz80aGqM7pOZmQ2zmWVrF04jn4qo2vb5j10Q2MwN
-         bbVCdDzjTnLw13mYzJ1z7r6nW2V1Vh+7MmhGAQVg526+13KH5eZdAzpUCLbENBCbfiyy
-         Kw6+B7Pi3fmI0o7sMh4wfKSJ7xje5SU4tAktny6wlacOD2eAkFvKvd8/g54W5ebGetax
-         62qkpddF85VbmH8Fz0eq/bgZDszWowIEh6eLhU3V5Fx5f+VI/LtngEU22jDb/lwnjCkv
-         /BoVh4EN+0v2LGvh9Bp73kiXFzsRUDbf8LEHo7Y3UOGVkti6ffrbUqTWeW4GV8VW0h37
-         xLhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795988648; x=1796593448;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=r+JwNtCcwg3QxWSddApwl+nmJdDVgYBeiDLoim3EX1w=;
-        b=2dcyT8SqGTuHADNYzzw5RJsw0aurX0e2XCQz4EBkh3d+FiEKrkEbm5q6fAtc8x6GTc
-         kF7y1LwJBGs+01b9C19JhfsAGTdkV3NhpTFKpZPgv3Lr2N29bCxS/UjGP5GKbDSMCFkS
-         GwKOQKP1oJBGomPqwQzOd4WDzDhDCpVvVn20Qakrqpn680zSMNn+FYRG9Ou+h9fwwxTS
-         OcBI8Qg2DDfTIlArCM3oTYi+mTS8Gq4m8uI7S6CsKGveqmiQYWeiekd2eyJnmsZD9v1M
-         03XCYg4fgwva0acLSWgaYCSKAmv36WJsk3yQVBo6fsEGl/JhSTqufoeQkU0rzh3UvztU
-         NKsA==
-X-Forwarded-Encrypted: i=1; AL+hErERymvgjdBZITN7jbeOmvQUGLMnlCMTMbDVYOkpmaUDDZ5OjzgrU3xUPvUudlNK5b0mTdaSSTqMiXHzQeU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9U1XCyavcihfNYYOkiYPtUsFWkWGwAxPfTP6a0Rc/kQaWm7BRt
-	BR9CUp+z03acaA/RjroowLkIycYCizYokS0pyP6iJf/ZooBhvIslLzQN
-X-Gm-Gg: AZFdTZc80av1pKRnmNmFpLkg1M4L8ZuAg9r2x6mTu6CNzgJ3QFWTIoj/8PA0+yY7iAX
-	wuyzt6r/P+CM0w38zBAiGj982gixxnmu7TCcq5ZB/sCIHwUlh/BTr7pNvXFIgSD9DihfAnlntkw
-	ChNTvInVv0vK11zOONrH3lLsQdmYoELyNhssPFocuw+CKEJqos7bp/Fz+xfO8Mst9Cgek021CG6
-	XGG2C9CX7GXolETaQNq5jDsP1EOccEzPZbL63EA85mVFGymRwWvnH1adTHpfpR7DOlp3en+8Yws
-	RLXX/vdkksSTAtKaYMmIH13iW9MSg4o4WUPDf7LAyO9UX9J//KXLNm6RkQO0z8pMdhBUM/Mj3KQ
-	4U095D0XsOeqviGvlyS2WdIZlgGGKHBe02OjMxBagUMXHkcQhDfHRDQoV7k5idqZCM8ICghJWx9
-	lFrRI2812Mi0p2Ja7qSq95zYV4zFf5v+yXyOCQcoOh+wfnyMyKPXHIO6CjCbzzyFkFvxfEuVcWV
-	2KUZ8+OzIrZtCidmVli19zgTDuut3zqc/KDJh4OBrTlCkrtCGe0MWtcUfs0g/qDf2BcEvJ4yvuS
-	/4YYWbJc1YiLesNpsdr0d9mY5Q==
-X-Received: by 2002:a05:600c:46d3:b0:4a3:12fb:1ee7 with SMTP id 5b1f17b1804b1-4bb88812c9dmr651499715e9.25.1795988648007;
-        Sun, 29 Nov 2026 13:44:08 -0800 (PST)
-Received: from localhost ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm944225935e9.12.2026.11.29.13.44.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:44:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=TjEQrGQr;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=SEFVcAVk
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id BBF64EC0A2E
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:45:46 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Sun, 29 Nov 2026 16:45:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm3; t=1795988746; x=
+	1796075146; bh=bHBqpJ5uKtc5CqKW55f919R4F+bR0WHApxOFogEl+34=; b=T
+	jEQrGQr81roZdGkcw0VdbU0sh+km5R8b9QlEM5itj9KTU36O/9lJQ9GV4lm3ocvC
+	nBkPdAntX7ifRWb5u4Z+L43b0030qyIwHwdBPJLR/kKDVUTiRtze49n6DBOWyl1C
+	AO1spNODpq6jM6MHV9TmHsq0bPjy+xoFymWzkAFVrDwGNRPcghSdO8PDN6GLtrKE
+	jvqHuCmEsBZcaTNtv8oWUK01FzXDwM3le7REg0PlwXQ0nZ5XDChg3wncrdPAEFMT
+	o2jmQ5O5vVNS1D5pUwO0maRqs3c1rufrGGyev77RM2nX8W3Tc7czmYtInEBskyAw
+	MhvHZpHcOLMF9eL6nIeSA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1795988746; x=1796075146; bh=bHBqpJ5uKtc5CqKW55f919R4F+bR
+	0WHApxOFogEl+34=; b=SEFVcAVkTrQsAMUetIfh6Zqi7umUALU+yzYrZ7sErD1M
+	xPcXszgVq74/A8drtEPP8zvikSaXEP2FVDdADG/t0ABBQqtpgdN39Cg011f9rPCZ
+	THR6K3z8qLt54NmR9LVH2V2B3+jsN1dIk7YmhW5UhyDZ31P7tmxE05PikIUIpAPq
+	AZjqPpuloP+A/B9OuwZa3cDqBV/L5WSI4nB9ngXfq610YPgctNLz7tFNjEMcVLE4
+	i+sUiQl9/hfKEcJRpsr/mS5w2tE82K11/CXvqR8RzeaApxzHJk5ZQfISKRPW0j8t
+	aGyu2XF6OrYqVnYDuW4yZyRuNHWDeTSrOzcsXvY2pw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=cbannister.uk a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795988746; d=cbannister.uk;
+	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:JpEwBP6Wi6mqGrriLot5A4JOqB5iNGT0LyoSTlrvpgZMmRZ
+	fa7XZKQ68YqQTmMx1GYxAyOCokMuzXxGi5ONrBt9iguymdC5kSwxZqKDq8zVK1Vz
+	NdznAR3h73cTHmr6RdSoae8cTUZThbqoBqPTWViK1pSf8y7Hy/eWOY/GkCa2k+Rw
+	z4yyv8uefZsrLo0cwCkI6s52/wNAjXnlRXrHmWo6haerBup5NbAFlGUTE7VuKn+z
+	T9U3Q7xgaeZ7PlRzt0WRP+FQj47Qqatkun5cJcNb3OM50LG7C5kZDWJ/y5lYycsy
+	7P/7PcsQiDyyiEnXqW9M9HdG2uKpUMEZQT6e0Tw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:dziD+fIEjcuYqH8LDvtzwX5GBBnazrqlkqf4I8PAyAU=:wMo4Ly5VIkpxC2IpgT/DGLV/eLvLy4ObnhDmMAyGwdQ=;
+X-ME-Sender: <xms:Cp0Ma2wLB1zXgAMeg3vv4VT-H-A7xPhupa8Ay0kePVIfK2ykwukRsw>
+    <xme:Cp0Ma4Rc1YvnQjBDorz0mOKunWaxKsqzjFNgX_q241NrgzDWfKCj9AC1yAKOUO9UZ
+    dUialEKMfyb5fInuAPtsWe_1yawBs8-G3EPN0EtY_vvPSZZ5e-7jgbP>
+X-ME-Received: <xmr:Cp0MazJlZ5Asncd0_ad7g2hnstKxBiEh-2gcsE1_zs0hB5owcIcX5rKoviMu-mJIW5HfuDrrQspzc9VRyxZ1lVn7KAyKr-2CHdm2>
+X-ME-Proxy-Cause: dmFkZTG0GK6ooCbIswyYKWBiMGP0I7y7uN8MOW5P8uXoR1SQohZRip2CY2z3Vj2MI3E4q8
+    eFcdEqNPM0fB/BowdcX0ozBhQsAvHshHwucwIA8MQCCfM9wVls9V0Xyq8FNZvwmZf4ZdCC
+    WmeN65c3HnZTjouLouSqlcydzMvBagLU/aik2kyeF5JZXtFcr6qpiVIY9YPX96d8PTBiKd
+    47qujjIYCIZ7TKcbmKe5K0sIsbI6glAvLB6SmUpXCUNd83QQIHmFubvsAkARGk+2tFbXCH
+    hESojjdCzVyJ+EbMRs5AXwPVzk63RmOMAqQYpYUdzNzfuxI+kA5RHwGvKYo+mitxZ7aoEk
+    jlTCoLaSR/UwmoJCIdwE9dp0NqTdjv2Mhe5r83R/j0V7czU5g0AxwFhQFeFP6ND7rD/GgX
+    5YDxhfBbE5Tu3feRnc+Hc3AVpOz2iMAIPDBKHALSUTzg6Xua5ovLFlrE2ljNxAPkBvIK2A
+    9N99kgOH5d2bCle7X+J63zPX6eLc2My7ie666r15APL8oJ+z3fHJ7qJ8xVnNEKbazdiP/4
+    asAWtc7qpkvUthqwLKksf49oDEdo2wBLRnX5KGCTbYjWluo+LD8+y7UBILmi0n+vLsHuOn
+    mTPWFtv6etd2Hss5sc9pIR3McmPc6kajU9yYLbpVLjSdL+sftfYc9j4kKUmw
+X-ME-Proxy: <xmx:Cp0Ma_USe8nFMYxzOKhd6yAkwWaWwqSbfORVdjK_8S-ZEiKxtq7dfA>
+    <xmx:Cp0Ma3TyxdWioFPDdvuJZ0cawGZ8enHXWGaTapGRA3hIVRmuOzqR4Q>
+    <xmx:Cp0Ma3D5hFoExqaTi8aKYZnJD900orfn4jr_JvrE4Wz2ncCfGs-Z_A>
+    <xmx:Cp0Ma2IYRw1eYlgL7q_t5wXzegEu4Poe-gGf_5vyO8YUi58h-8M77w>
+    <xmx:Cp0Ma62M5tVKlcFtqeZpGAIN3GJwm7ghfwowwxaYK75kMaiJrLBEtNx0>
+Feedback-ID: ic4a04a9c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 16:45:45 -0500 (EST)
+From: Chris Bannister <kernel@cbannister.uk>
+To: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	netdev@vger.kernel.org
+Cc: regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>
+Subject: [REGRESSION] rtnetlink: RTM_GETLINK reply can be queued after a newer RTM_NEWLINK since v7.2
+Date: Sun, 29 Nov 2026 21:45:27 +0000
+Message-ID: <20261129214529.4059732-1-kernel@cbannister.uk>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,979 +128,651 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=e01bc58a7f2d6a4d339c7a53f98549d89b59c7d0ff05f945a99f4ae2346f;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 22:44:02 +0100
-Message-Id: <DN80U8EGA94O.3CSQDV5GXEV75@gmail.com>
-To: "Amir Goldstein" <amir73il@gmail.com>, "koraynilay"
- <koray.fra@gmail.com>
-Cc: "Namjae Jeon" <linkinjeon@kernel.org>, "Hyunchul Lee"
- <hyc.lee@gmail.com>, "Jonathan Corbet" <corbet@lwn.net>, "Eric Biggers"
- <ebiggers@kernel.org>, "Theodore Y . Ts'o" <tytso@mit.edu>, "Jaegeuk Kim"
- <jaegeuk@kernel.org>, "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>, "Shuah Khan"
- <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Chuck
- Lever" <cel@kernel.org>, "Jeff Layton" <jlayton@kernel.org>, "Jan Kara"
- <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>, "Darrick J .
- Wong" <djwong@kernel.org>, "Andrey Albershteyn" <aalbersh@kernel.org>,
- "Miklos Szeredi" <miklos@szeredi.hu>, =?utf-8?q?Pali_Roh=C3=A1r?=
- <pali@kernel.org>, "Lauri Gates" <lauri.gates@gmail.com>, "Christoph
- Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- <linux-btrfs@vger.kernel.org>, <linux-xfs@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
- <ntfs@lists.linux.dev>, <linux-nfs@vger.kernel.org>,
- <linux-api@vger.kernel.org>, <linux-doc@vger.kernel.org>,
- <linux-unionfs@vger.kernel.org>
-Subject: Re: [PATCH v3 2/5] vfs: add xflags masks to fileattr API
-From: "koraynilay" <koray.fra@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
- <20261129024233.2361718-3-koray.fra@gmail.com>
- <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
-In-Reply-To: <CAOQ4uxi_c-8Yu=X2xGow-Z0pnT0z5Qg6ioGg+hJtiz+jVakG8Q@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
---e01bc58a7f2d6a4d339c7a53f98549d89b59c7d0ff05f945a99f4ae2346f
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Hi,
 
-On Sun Nov 29, 2026 at 3:23 PM CET, Amir Goldstein wrote:
-> On Sun, Nov 29, 2026 at 3:43=E2=80=AFAM koraynilay <koray.fra@gmail.com> =
-wrote:
->>
->> Add read-write and read-only masks to the fileattr API to let
->> filesystems advertise their support for specific xflags, like
->> statx.stx_attributes_mask, and to let userspace specify only which
->> xflags it wants to change without needing a RMW cycle.
->>
->> The masks have the following semantics:
->> - read-write mask:
->>   * for filesystems: advertise which xflags they support changing
->>   * for userspace:   specify which xflags it wants to modify
->> - read-only mask:
->>   * for filesystems: advertise which xflags they support only reading
->>   * for userspace:   ignored
->>
->> And they should be filled according to the following:
->> - GET:
->>   each filesystem that wants to implement this new API fills the masks
->>   according to its supported read-write and read-only xflags,
->>   then:
->>   * for boolean xflags: it fills fsx_xflags with the current on-disk val=
-ue;
->>   * for value xflags: it sets the xflag bit to 1 in fsx_xflags and the
->>     xflag value in the struct field;
->> - SET:
->>   userspace fills the rw_mask with the bits of the xflags it wants to
->>   change, then:
->>   * for boolean xflags: it provides the xflag value as a bit in fa_xflag=
-s;
->>   * for value xflags: it sets the xflag bit to 1 in fa_xflags and then
->>     provides the value in the struct field; if the xflag bit is set to 0
->>     instead, this informs the kernel to unset/clear that value.
->>
->> To achieve this, add fa_xflags_rw_mask and fa_xflags_ro_mask to struct
->> file_attr, both __u64 to match fa_xflags' size, and bump
->> FILE_ATTR_SIZE_LATEST to FILE_ATTR_SIZE_VER1.
->>
->> Add AT_FILEATTR_MASKS at_flags option that userspace needs to pass
->> (with usize >=3D FILE_ATTR_SIZE_VER1) in order to be able to use masks,
->> otherwise normal RMW semantics are used.
->>
->> Add equivalent masks and a has_masks selector to struct file_kattr, set
->> according to AT_FILEATTR_MASKS, so we can know when a user of this API
->> (userspace or filesystem) supports them.
->>
->> If AT_FILEATTR_MASKS is not specified:
->> - on GET: set fa_xflags_rw_mask and fa_xflags_ro_mask to 0 and strip new
->>   xflags added in or after VER1, so older programs doing RMW don't pass
->>   them back on SET;
->> - on SET: reject the operation with -EINVAL if fa_xflags_rw_mask or
->>   fa_xflags_ro_mask is non-zero; if they're zero, convert the input as
->>   necessary for masks filesystem or do normal RMW for non-masks
->>   filesystems.
->>
->> If AT_FILEATTR_MASKS is specified:
->> - on GET: if the filesystem supports masks, they will be filled,
->>   otherwise they will be zero, either way return the full struct;
->> - on SET: with fa_xflags_rw_mask =3D 0, return early as a no-op after
->>   permission and support checks; if it's non-zero, convert the input as
->>   necessary for non-masks filesystems or pass the input directly to the
->>   filesystem if it supports masks.
->>
->> To make both non-masks and masks programs interact correctly with both
->> non-masks and masks filesystems, add:
->> - xflags_to_flags() / flags_to_xflags(): use fileattr_fill_*() to
->>   convert FS_XFLAG_* xflags to their FS_*_FL flag counterpart and
->>   vice-versa, returning only the converted bitmask;
->> - fileattr_set_mask_to_rmw() / fileattr_set_rmw_to_mask(): convert
->>   between non-masks read-modify-write API and masks API.
->>
->> Furthermore, add the missing FS_XFLAG_PROJID xflag, to allow userspace
->> to set the Project ID using file_[gs]etattr() by leveraging the new
->> masks. In order to prevent FS_IOC_FSSETXATTR from accepting
->> FS_XFLAG_PROJID, add FS_FILE_ATTR_XFLAGS_MASK (superset of
->> FS_XFLAGS_MASK) to support new xflags and use it to validate/clamp both
->> the {fa,fsx}_xflags fields and the masks.
->>
->> Finally, move FILE_ATTR_SIZE_* constants from the user-facing
->> include/uapi/linux/fs.h to the internal include/linux/fileattr.h.
->>
->> Assisted-by: Gemini:3.8-flash Gemini:4-hydrogen antigravity-cli-1.5
->> Signed-off-by: koraynilay <koray.fra@gmail.com>
->> ---
->>  fs/file_attr.c             | 346 +++++++++++++++++++++++++++++++++----
->>  include/linux/fileattr.h   |  12 ++
->>  include/uapi/linux/fcntl.h |   6 +
->>  include/uapi/linux/fs.h    |   7 +-
->>  4 files changed, 332 insertions(+), 39 deletions(-)
->>
->> diff --git a/fs/file_attr.c b/fs/file_attr.c
->> index 40d6518f1d8e..5d3834f4405b 100644
->> --- a/fs/file_attr.c
->> +++ b/fs/file_attr.c
->> @@ -74,6 +74,22 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 f=
-lags)
->>  }
->>  EXPORT_SYMBOL(fileattr_fill_flags);
->>
->> +static u32 flags_to_xflags(u32 flags)
->> +{
->> +       struct file_kattr tmp =3D {};
->> +
->> +       fileattr_fill_flags(&tmp, flags);
->> +       return tmp.fsx_xflags;
->> +}
->> +
->> +static u32 xflags_to_flags(u32 xflags)
->> +{
->> +       struct file_kattr tmp =3D {};
->> +
->> +       fileattr_fill_xflags(&tmp, xflags);
->> +       return tmp.flags;
->> +}
->> +
->>  /**
->>   * vfs_fileattr_get - retrieve miscellaneous file attributes
->>   * @dentry:    the object to retrieve from
->> @@ -95,20 +111,35 @@ int vfs_fileattr_get(struct dentry *dentry, struct =
-file_kattr *fa)
->>         if (error)
->>                 return error;
->>
->> -       return inode->i_op->fileattr_get(dentry, fa);
->> +       error =3D inode->i_op->fileattr_get(dentry, fa);
->> +       if (error)
->> +               return error;
->> +
->> +       if (fa->has_masks) {
->> +               fa->fsx_xflags_rw_mask &=3D FS_FILE_ATTR_XFLAGS_MASK;
->> +               fa->fsx_xflags_ro_mask &=3D FS_FILE_ATTR_XFLAGS_MASK;
->> +       }
->> +       fa->fsx_xflags &=3D FS_FILE_ATTR_XFLAGS_MASK;
->> +
->> +       return 0;
->>  }
->>  EXPORT_SYMBOL(vfs_fileattr_get);
->>
->>  static void fileattr_to_file_attr(const struct file_kattr *fa,
->>                                   struct file_attr *fattr)
->>  {
->> -       __u32 mask =3D FS_XFLAGS_MASK;
->> -
->>         memset(fattr, 0, sizeof(struct file_attr));
->> -       fattr->fa_xflags =3D fa->fsx_xflags & mask;
->> +       /* Pass the masks to userspace if underlying fs uses them. */
->> +       if (fa->has_masks) {
->> +               fattr->fa_xflags_rw_mask =3D fa->fsx_xflags_rw_mask;
->> +               fattr->fa_xflags_ro_mask =3D fa->fsx_xflags_ro_mask;
->> +       }
->> +       fattr->fa_xflags =3D fa->fsx_xflags;
->>         fattr->fa_extsize =3D fa->fsx_extsize;
->>         fattr->fa_nextents =3D fa->fsx_nextents;
->>         fattr->fa_projid =3D fa->fsx_projid;
->> +       if (fa->fsx_projid)
->> +               fattr->fa_xflags |=3D FS_XFLAG_PROJID;
->>         fattr->fa_cowextsize =3D fa->fsx_cowextsize;
->>  }
->>
->> @@ -141,15 +172,47 @@ EXPORT_SYMBOL(copy_fsxattr_to_user);
->>  static int file_attr_to_fileattr(const struct file_attr *fattr,
->>                                  struct file_kattr *fa)
->>  {
->> -       __u64 mask =3D FS_XFLAGS_MASK;
->> +       u64 mask =3D fa->has_masks ? FS_FILE_ATTR_XFLAGS_MASK : FS_XFLAG=
-S_MASK;
->>
->>         if (fattr->fa_xflags & ~mask)
->>                 return -EINVAL;
->>
->> -       fileattr_fill_xflags(fa, fattr->fa_xflags & ~FS_XFLAG_RDONLY_MAS=
-K);
->> -       fa->fsx_extsize =3D fattr->fa_extsize;
->> -       fa->fsx_projid =3D fattr->fa_projid;
->> -       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       if (fa->has_masks) {
->> +               u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
->> +
->> +               if (rw_user_mask & ~FS_FILE_ATTR_XFLAGS_MASK)
->> +                       return -EINVAL;
->> +
->> +               /*
->> +                * Pass xflags clamped to the rw_mask, so the rest of th=
-e code
->> +                * can assume that if a flag is not in fsx_xflags, it is=
-n't
->> +                * being changed.
->> +                */
->> +               fileattr_fill_xflags(fa, fattr->fa_xflags & rw_user_mask=
-);
->> +               fa->fsx_xflags_rw_mask =3D rw_user_mask;
->> +
->> +               /* As per the comment above, no need to check rw_mask. *=
-/
->> +               if (fa->fsx_xflags & (FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZI=
-NHERIT))
->> +                       fa->fsx_extsize =3D fattr->fa_extsize;
->> +               else
->> +                       fa->fsx_extsize =3D 0;
->> +
->> +               if (fa->fsx_xflags & FS_XFLAG_PROJID)
->> +                       fa->fsx_projid =3D fattr->fa_projid;
->> +               else
->> +                       fa->fsx_projid =3D 0;
->> +
->> +               if (fa->fsx_xflags & FS_XFLAG_COWEXTSIZE)
->> +                       fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +               else
->> +                       fa->fsx_cowextsize =3D 0;
->> +       } else {
->> +               fileattr_fill_xflags(fa,
->> +                                    fattr->fa_xflags & ~FS_XFLAG_RDONLY=
-_MASK);
->> +               fa->fsx_extsize =3D fattr->fa_extsize;
->> +               fa->fsx_projid =3D fattr->fa_projid;
->> +               fa->fsx_cowextsize =3D fattr->fa_cowextsize;
->> +       }
->>
->>         return 0;
->>  }
->> @@ -175,6 +238,178 @@ static int copy_fsxattr_from_user(struct file_katt=
-r *fa,
->>         return 0;
->>  }
->>
->> +/*
->> + * Convert RMW input format without masks, coming from userspace, to in=
-put
->> + * format with masks, for filesystems that already support masks.
->> + */
->
-> Sorry I am not fond of this terminology as well
-> It's not like the new API cannot be used RMW style.
-> I suggest to stick with plain boring converter names like
-> fileattr_set_v0_to_v1() similar to FS_XFLAGS_VER[01]_MASK
-> comment below.
+I diagnosed a repeating failure of systemd-networkd 262.1 in a
+personal project's CI to a regression introduced during the 7.2 cycle,
+where a full RTM_GETLINK reply can arrive out of order, causing
+systemd-networkd to log "Lost carrier" and stay there even though
+the kernel's view was that the link had carrier. This was traced to
+rtnl_getlink(). For a full RTM_GETLINK it used to read the link state
+and queue the reply with the RTNL lock held. It now queues the reply
+after releasing the lock, which means a reply can be queued after a
+notification of a later change to the same link.
 
-I really don't like v0_to_v1 or similar, because it's not informative on
-what it's doing IMO.
+It bisects to e896e5c0734b ("rtnetlink: do not acquire RTNL in
+rtnl_getlink() with RTEXT_FILTER_NAME_ONLY") [1], patch 3 of the
+series merged as aa064a614efc: clean at patch 2 (00888feb6014),
+reproduces at patch 3. v7.3.6 carries the change, and it is unfixed in
+mainline as of v7.4-rc4.
 
-> It's not like the new API cannot be used RMW style.
+#regzbot introduced: e896e5c0734b
 
-If the new API is used RMW style, it will still have masks tho, so if
-userspace does a read-modify-write cycle using masks, the semantics of
-the action would change from "I read the old file, I'll change only what
-I want, then I'll persist the changes" to "I read the old file; now I
-want to write all the flags and each needs to have this value".
+The reproducers, kernel configs, run records and the fix patches are in
+a bundle [2], and paths below are relative to it.
 
-In my mind at least.
+The i.MX8QXP FlexCAN report [3] describes a register access that faults
+while rtnl_dump_ifinfo() is filling a link dump. The ordering failure
+here reproduces on a dummy interface: a full rtnl_getlink() reply
+reaches the socket after a newer notification for the same link.
 
->> +static int fileattr_set_rmw_to_mask(struct file_kattr *fa,
->> +                                   const struct file_kattr *old_ma)
->> +{
->> +       u32 changed =3D 0;
->> +       u32 new_rw_mask =3D 0;
->> +       u32 new_xflags =3D 0;
->> +
->> +       if (fa->flags_valid) {
->> +               /*
->> +                * Assume that if the filesystem supports masks it suppo=
-rts its
->> +                * writable FS_*_FL flags via FS_XFLAG_* and fsx_xflags_=
-rw_mask.
->> +                */
->> +               changed =3D fa->flags ^ old_ma->flags;
->> +               if (changed & ~xflags_to_flags(old_ma->fsx_xflags_rw_mas=
-k))
->> +                       return -EOPNOTSUPP;
->> +
->> +               changed =3D flags_to_xflags(changed);
->> +       } else { /* if (fa->fsx_valid) */
->> +               changed =3D fa->fsx_xflags ^ old_ma->fsx_xflags;
->> +               changed &=3D FS_XFLAGS_MASK & ~FS_XFLAG_RDONLY_MASK;
->> +       }
->> +
->> +       new_xflags =3D fa->fsx_xflags;
->> +
->> +       new_rw_mask =3D changed;
->> +
->> +       if (fa->fsx_valid) {
->> +               if (fa->fsx_extsize !=3D old_ma->fsx_extsize)
->> +                       new_rw_mask |=3D new_xflags &
->> +                               (FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERI=
-T);
->> +
->> +               if (fa->fsx_projid !=3D old_ma->fsx_projid) {
->> +                       new_rw_mask |=3D FS_XFLAG_PROJID;
->> +                       if (fa->fsx_projid > 0)
->> +                               new_xflags |=3D FS_XFLAG_PROJID;
->> +               }
->> +
->> +               if ((new_xflags & FS_XFLAG_COWEXTSIZE) &&
->> +                   fa->fsx_cowextsize !=3D old_ma->fsx_cowextsize)
->> +                       new_rw_mask |=3D FS_XFLAG_COWEXTSIZE;
->> +       }
->> +
->> +       /* Make sure we're only setting the wanted bits. */
->> +       new_xflags &=3D new_rw_mask;
->> +
->> +       /* Mask aware filesystems shouldn't use fa->flags, but just to b=
-e sure. */
->> +       fa->flags =3D xflags_to_flags(new_xflags);
->> +
->> +       fa->fsx_xflags =3D new_xflags;
->> +       fa->fsx_xflags_rw_mask =3D new_rw_mask;
->> +       fa->has_masks =3D true;
->> +
->> +       fa->fsx_valid =3D true;
->> +       fa->flags_valid =3D false;
->> +
->> +       return 0;
->> +}
->> +
->> +/*
->> + * Convert input format with masks, coming from userspace, to RMW input=
- format
->> + * without masks, for filesystems that don't support masks yet.
->> + */
->> +static int fileattr_set_mask_to_rmw(struct file_kattr *fa,
->> +                                   const struct file_kattr *old_ma)
->> +{
->> +       u32 rw_user_mask =3D fa->fsx_xflags_rw_mask;
->> +       u32 new_xflags =3D fa->fsx_xflags;
->> +       u32 new_flags =3D 0;
->> +       u32 tmp_xflag =3D 0;
->> +
->> +       /*
->> +        * Project ID was already supported before masks, but FS_XFLAG_P=
-ROJID
->> +        * didn't exist, so allow it explicitly.
->> +        */
->> +       if (rw_user_mask &
->> +           ~((FS_XFLAGS_MASK & ~FS_XFLAG_RDONLY_MASK) | FS_XFLAG_PROJID=
-))
->> +               return -EOPNOTSUPP;
->> +
->> +       /* Do RMW. */
->> +       new_xflags |=3D old_ma->fsx_xflags & ~rw_user_mask;
->> +
->> +       /* RMW filesystems expect to not have any globally read-only fla=
-g. */
->> +       new_xflags &=3D ~FS_XFLAG_RDONLY_MASK;
->> +
->> +       new_flags =3D xflags_to_flags(new_xflags);
->> +       new_flags |=3D old_ma->flags & ~FS_COMMON_FL;
->> +
->> +       tmp_xflag =3D FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZINHERIT;
->> +       /* User didn't turn on any flag for extsize. */
->> +       if (!(fa->fsx_xflags & tmp_xflag)) {
->> +               if ((rw_user_mask & tmp_xflag) && !(new_xflags & tmp_xfl=
-ag)) {
->> +                       /*
->> +                        * If the user wants to clear one of them and ne=
-ither
->> +                        * is set after the RMW above, clear fsx_extsize=
-.
->> +                        */
->> +                       fa->fsx_extsize =3D 0;
->> +               } else {
->> +                       /*
->> +                        * If the user doesn't want to clear either of t=
-hem OR
->> +                        * the other flag is still set after RMW, preser=
-ve the
->> +                        * old value.
->> +                        */
->> +                       fa->fsx_extsize =3D old_ma->fsx_extsize;
->> +               }
->> +       }
->> +
->> +       tmp_xflag =3D FS_XFLAG_PROJID;
->> +       if (!(rw_user_mask & tmp_xflag))
->> +               fa->fsx_projid =3D old_ma->fsx_projid;
->> +       else if (!(fa->fsx_xflags & tmp_xflag))
->> +               fa->fsx_projid =3D 0;
->> +       /* Strip PROJID now that we've used it, old format doesn't have =
-it. */
->> +       new_xflags &=3D ~FS_XFLAG_PROJID;
->> +
->> +       tmp_xflag =3D FS_XFLAG_COWEXTSIZE;
->> +       if (!(rw_user_mask & tmp_xflag))
->> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
->> +       else if (!(new_xflags & tmp_xflag))
->> +               fa->fsx_cowextsize =3D 0;
->> +
->> +       fa->flags =3D new_flags;
->> +       fa->fsx_xflags =3D new_xflags;
->> +       fa->fsx_xflags_rw_mask =3D 0;
->> +       fa->has_masks =3D false;
->> +
->> +       fa->fsx_valid =3D true;
->> +       fa->flags_valid =3D false;
->> +
->> +       return 0;
->> +}
->> +
->> +/*
->> + * Handle converting between RMW and masks formats based on userspace a=
-nd
->> + * filesystem support.
->> + * Preserve unchanged bits from old_ma.
->> + */
->> +static int fileattr_set_convert(struct file_kattr *fa,
->> +                               const struct file_kattr *old_ma)
->> +{
->> +       if (fa->has_masks) {
->> +               if (!old_ma->has_masks)
->> +                       return fileattr_set_mask_to_rmw(fa, old_ma);
->> +
->> +               /* Both have masks, pass the request through. */
->> +               return 0;
->
-> This is where the single has_masks bites twice.
->
-> fa->has_masks is supposed to mean "caller specified AT_FILEATTR_MASKS",
-> but for in-kernel get+modify+set callers (ovl_copy_fileattr(),
-> ksmbd_vfs_set_compression()) it was set by vfs_fileattr_get() of a fs
-> that reports masks, so their legacy requests are passed through as
-> masked requests instead of going through rmw_to_mask().
->
-> For ksmbd over ntfs, FS_COMPR_FL is not in the rw mask, so it is
-> silently ignored instead of failing with -EOPNOTSUPP as ksmbd expects.
->
-> old_ma->has_masks is used as "fs accepts masks in set", but it really
-> means "fs reports masks in get", which is the problem Lauri reported
-> for ocfs2.
->
-> As I wrote in reply to Lauri, these should be three different
-> properties:
-> - caller has specified masks (AT_FILEATTR_MASKS =3D> has_masks)
-> - fs reported masks in get (masks_valid?)
-> - fs can accept masks in set (accepts_masks?)
->
-> That last hint is the one that would help Lauri's case and read-only
-> btime and it remains vfs internal, not exposed to userspace for now.
->
-> Note that, as you have seen for yourself in the FUSE bug that you
-> fixed, overloading the _valid hints for both directions was a source
-> of bugs. If the _valid hints were split into hints from the caller and
-> hints from the filesystem, things might have been less confusing
-> (but you don't need to change that now).
+[1] https://lore.kernel.org/all/20260525083542.1565964-4-edumazet@google.com/
+[2] https://github.com/zariel/linux-rtnetlink-getlink-regressions
+[3] https://lore.kernel.org/netdev/20261027065012.191348-1-chunyuzhiqiang@yinhe.ht/
 
-I thought about this for the past few hours.
+The sections below were drafted by AI tools from the investigation
+records. I have reviewed them, and the numbers are from the run
+records in the bundle.
 
-For the 2nd field, I chose use_masks:
+What was observed
+-----------------
 
-  bool	has_masks:1;    /* struct has valid masks (get, only out) */
-  bool	use_masks:1;    /* equivalent to AT_FILEATTR_MASKS but for
-                           in-kernel calls (set, only in) */
+This was found while testing a Kubernetes node image. On Fedora guests
+running 7.3.4-300.fc45 (virtio-net, on a nested or busy KVM host),
+networkd logs "Link UP" and "Gained carrier", and then "Lost carrier"
+a few milliseconds later.
 
-(current WIP diff [1])
+In CI there were 4 hits in 12,798 link-ups on 7.3.4-300.fc45, and none
+in 12,521 on 6.18.65. Those counts come from the project's CI records
+and are not reproduced in the bundle. About 1,000 boots on a bare-metal
+host showed no hit. The failure was seen with networkd 262.1 on Fedora,
+and with 255.4 on stock Ubuntu 24.04.5 running a modified kernel
+(described below).
 
-While I don't like much having a 3rd flag for SETFLAGS (hence my comment
-above the EOPNOTSUPP return), I gave a quick look at ocfs2's code, and I
-can see how it could be not so trivial to switch to xflags (especially
-the testing), so I can convince myself it's fine if it's a temporary
-field before this is finished:
-> The long term goal is for all fs methods to be converted to deal only
-> with the canonical masked format, so they don't need to carry legacy
-> code and all conversions will be done in the vfs.  A fs should accept
-> masks in set only when all its writable flags can be expressed with xflag=
-s,
-> which may require adding new xflags first (e.g. DIRSYNC).
-(Which means it will become a permanent field, but anyway)
+In CI the loss persisted and DHCP never started (console excerpt in
+<bundle>/evidence/ci-console/), although the kernel had carrier:
+networkd later logged "Gained IPv6LL".
+
+One hit was frozen in the lab. Its kernel state was correct: NOCARRIER
+clear, operstate UP, carrier counters 1/1 and linkwatch idle. That
+guest recovered only after it was saved and restored. Restored guests
+heal, probably through QEMU's announce (an inference that was not
+tested), so this hit says nothing about whether the loss would have
+persisted.
+
+No hit from an ordinary boot was captured with tracing on. Which
+networkd message carried the stale state is therefore inferred from the
+networkd source, not observed.
+
+Architecture and compiler: x86_64, gcc 16.2.0 (from the "Linux
+version" lines under <bundle>/evidence/). Kernel configs are under
+<bundle>/kernels/configs/.
+
+Cause
+-----
+
+Before e896e5c0734b, the rtnetlink dispatcher held RTNL across the
+whole handler, so a reply was queued before any later notification,
+for example one from linkwatch. That commit made RTM_GETLINK
+RTNL_FLAG_DOIT_UNLOCKED.
+For a full request the reply is still filled under RTNL, but it is
+sent after the lock is released (master, v7.4-rc4):
+
+	unlock:
+		if (need_rtnl)
+			rtnl_unlock();
+
+		if (err < 0) {
+			...
+		} else {
+			err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
+		}
 
 
->> +       }
->> +
->> +       if (old_ma->has_masks)
->> +               return fileattr_set_rmw_to_mask(fa, old_ma);
->> +
->> +       fa->fsx_xflags_rw_mask =3D 0;
->> +
->> +       /* Initialize missing bits from old_ma. */
->> +       if (fa->flags_valid) {
->> +               /* FS_IOC_SETFLAGS */
->> +               fa->fsx_xflags |=3D old_ma->fsx_xflags & ~FS_XFLAG_COMMO=
-N;
->> +               fa->fsx_extsize =3D old_ma->fsx_extsize;
->> +               fa->fsx_nextents =3D old_ma->fsx_nextents;
->> +               fa->fsx_projid =3D old_ma->fsx_projid;
->> +               fa->fsx_cowextsize =3D old_ma->fsx_cowextsize;
->> +       } else {
->> +               /* FS_IOC_FSSETXATTR or file_setattr without AT_FILEATTR=
-_MASKS */
->> +               fa->flags |=3D old_ma->flags & ~FS_COMMON_FL;
->> +       }
->> +
->> +       return 0;
->> +}
->> +
->>  /*
->>   * Generic function to check FS_IOC_FSSETXATTR/FS_IOC_SETFLAGS values a=
-nd reject
->>   * any invalid configurations.
->> @@ -185,17 +420,27 @@ static int fileattr_set_prepare(struct inode *inod=
-e,
->>                               const struct file_kattr *old_ma,
->>                               struct file_kattr *fa)
->>  {
->> +       u32 rw_user_mask =3D fa->has_masks ?
->> +                          fa->fsx_xflags_rw_mask : FS_FILE_ATTR_XFLAGS_=
-MASK;
->> +       u32 changed =3D 0;
->>         int err;
->>
->> +       if (fa->has_masks && (rw_user_mask & ~old_ma->fsx_xflags_rw_mask=
-))
->> +               return -EOPNOTSUPP;
->> +
->> +       changed =3D (fa->fsx_xflags ^ old_ma->fsx_xflags) & rw_user_mask=
-;
->> +
->>         /*
->>          * The IMMUTABLE and APPEND_ONLY flags can only be changed by
->>          * the relevant capability.
->>          */
->> -       if ((fa->flags ^ old_ma->flags) & (FS_APPEND_FL | FS_IMMUTABLE_F=
-L) &&
->> +       if (changed & (FS_XFLAG_APPEND | FS_XFLAG_IMMUTABLE) &&
->>             !capable(CAP_LINUX_IMMUTABLE))
->>                 return -EPERM;
->>
->> -       err =3D fscrypt_prepare_setflags(inode, old_ma->flags, fa->flags=
-);
->> +       err =3D fscrypt_prepare_setflags(inode,
->> +                                      xflags_to_flags(old_ma->fsx_xflag=
-s),
->> +                                      xflags_to_flags(fa->fsx_xflags));
->>         if (err)
->>                 return err;
->>
->> @@ -204,21 +449,21 @@ static int fileattr_set_prepare(struct inode *inod=
-e,
->>          * namespace. Enforce that restriction only if we are trying to =
-change
->>          * the quota ID state. Everything else is allowed in user namesp=
-aces.
->>          */
->> -       if (current_user_ns() !=3D &init_user_ns) {
->> -               if (old_ma->fsx_projid !=3D fa->fsx_projid)
->> -                       return -EINVAL;
->> -               if ((old_ma->fsx_xflags ^ fa->fsx_xflags) &
->> -                               FS_XFLAG_PROJINHERIT)
->> +       if ((rw_user_mask & FS_XFLAG_PROJID) &&
->> +           old_ma->fsx_projid !=3D fa->fsx_projid) {
->> +               /* Caller is not allowed to change the project ID. */
->> +               if (current_user_ns() !=3D &init_user_ns)
->>                         return -EINVAL;
->> -       } else {
->>                 /*
->>                  * Caller is allowed to change the project ID. If it is =
-being
->>                  * changed, make sure that the new value is valid.
->>                  */
->> -               if (old_ma->fsx_projid !=3D fa->fsx_projid &&
->> -                   !projid_valid(make_kprojid(&init_user_ns, fa->fsx_pr=
-ojid)))
->> +               if (!projid_valid(make_kprojid(&init_user_ns, fa->fsx_pr=
-ojid)))
->>                         return -EINVAL;
->>         }
->> +       if ((changed & FS_XFLAG_PROJINHERIT) &&
->> +           current_user_ns() !=3D &init_user_ns)
->> +               return -EINVAL;
->>
->>         /* Check extent size hints. */
->>         if ((fa->fsx_xflags & FS_XFLAG_EXTSIZE) && !S_ISREG(inode->i_mod=
-e))
->> @@ -250,6 +495,13 @@ static int fileattr_set_prepare(struct inode *inode=
-,
->>                 fa->fsx_xflags &=3D ~(FS_XFLAG_EXTSIZE | FS_XFLAG_EXTSZI=
-NHERIT);
->>         if (fa->fsx_cowextsize =3D=3D 0)
->>                 fa->fsx_xflags &=3D ~FS_XFLAG_COWEXTSIZE;
->> +       /*
->> +        * No need for projid here, because
->> +        *  (xflags & PROJID) && (rw_user_mask & PROJID) && fsx_projid =
-=3D=3D 0
->> +        * should give the same result as
->> +        * !(xflags & PROJID) && (rw_user_mask & PROJID) && fsx_projid >=
-=3D 0.
->> +        * but it depends on how each filesystem wants to implement it.
->> +        */
->>
->>         return 0;
->>  }
->> @@ -283,21 +535,17 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap=
-, struct dentry *dentry,
->>         if (!inode_owner_or_capable(idmap, inode))
->>                 return -EPERM;
->>
->> +       if (fa->has_masks && !fa->fsx_xflags_rw_mask)
->> +               return 0;
->> +
->
-> I understand the logic behind zero rw_mask means do nothing,
-> but it looks to me like setting a trap for programs that read from
-> old fs (zero rw_mask) and set the same fa blob to new fs.
->
-> It is a variant of the caution clause in your patch 5 doc.
->
-> IMO, AT_FILEATTR_MASKS should treat zero rw_masks as EINVAL.
+A task delayed between rtnl_unlock() and rtnl_unicast() can be
+overtaken by linkwatch, which sends a newer RTM_NEWLINK to the same
+socket first. The older reply is then queued last.
 
-Yeah, that is probably better in the end.
+linkwatch_sync_dev() runs before the fill, so a stale reply needs
+netif_carrier_on() to fire after the fill. Its linkwatch work then
+takes RTNL as getlink drops it.
 
-> Alternatively, I hate to change everything again, but maybe we made
-> a bad choice with AT_FILEATTR_MASKS, because using
-> FS_XFLAG_HASMASKS may have been better for all the
-> backup/sync cases?
-> I leave it up to you if you want to explore this alley.
+The follow-up f3c496105472 ("rtnetlink: use dev_isalive() in
+rtnl_getlink()") does not change this ordering.
 
-Eh, unless I missed something, when I was thinking about using
-FS_XFLAG_HASMASKS, either we use it like AT_FILEATTR_MASKS rn and strip
-it before calling vfs_fileattr_g/set, so it wouldn't make sense even
-adding it vs keeping AT_FILEATTR_MASKS, or we use it instead of
-has_masks, but since it would be in fa/fsx_xflags, it would then be a
-nightmare to do operations/checks on the actual flags, since the
-FS_XFLAG_HASMASKS bit would alway be one (when using masks).
+The property that broke: a reply to RTM_GETLINK must not be older than
+notifications already queued to the same socket.
 
-So I think it's fine to just return -EINVAL on 0 rw_mask, the only use
-case I can think of where using 0 as rw_mask would make sense is probing
-the fs for support/permissions.
+Evidence
+--------
 
->
->>         inode_lock(inode);
->>         err =3D vfs_fileattr_get(dentry, &old_ma);
->>         if (err)
->>                 goto out;
->>
->> -       /* initialize missing bits from old_ma */
->
-> Is this comment not still relevant in this context after get of old_ma?
+The evidence for this report comes from vanilla kernel.org builds with
+taint 0 (small config, x86_64). Every row below, with its host
+configuration and run IDs, is in <bundle>/reports/results.md.
 
-Yes, but I think it's better to keep it on above the same if (which is
-why I copied it to set_convert along with the if).
+The Go reproducer, nlrace, subscribes one NETLINK_ROUTE socket to
+RTNLGRP_LINK and floods RTM_GETLINK on that socket from several
+threads, while a second socket toggles the carrier of a dummy device.
+It compares the last message received with a fresh read.
 
->> -       if (fa->flags_valid) {
->> -               fa->fsx_xflags |=3D old_ma.fsx_xflags & ~FS_XFLAG_COMMON=
-;
->> -               fa->fsx_extsize =3D old_ma.fsx_extsize;
->> -               fa->fsx_nextents =3D old_ma.fsx_nextents;
->> -               fa->fsx_projid =3D old_ma.fsx_projid;
->> -               fa->fsx_cowextsize =3D old_ma.fsx_cowextsize;
->> -       } else {
->> -               fa->flags |=3D old_ma.flags & ~FS_COMMON_FL;
->> -       }
->> +       err =3D fileattr_set_convert(fa, &old_ma);
->> +       if (err)
->> +               goto out;
->>
->>         err =3D fileattr_set_prepare(inode, &old_ma, fa);
->>         if (err)
->> @@ -390,7 +638,8 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -399,7 +648,10 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->> @@ -424,6 +676,17 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char =
-__user *, filename,
->>                 return error;
->>
->>         fileattr_to_file_attr(&fa, &fattr);
->> +       /*
->> +        * Caller doesn't know about masks, so it also doesn't know abou=
-t
->> +        * xflags added in or after VER1.
->> +        * Zero out the masks and strip VER1+ xflags.
->> +        */
->
-> See comment below on FS_XFLAGS_VER0_MASK
->
->> +       if (!(at_flags & AT_FILEATTR_MASKS)) {
->> +               fattr.fa_xflags &=3D FS_XFLAGS_MASK;
->> +               fattr.fa_xflags_rw_mask =3D 0;
->> +               fattr.fa_xflags_ro_mask =3D 0;
->> +       }
->> +
->>         error =3D copy_struct_to_user(ufattr, usize, &fattr,
->>                                     sizeof(struct file_attr), NULL);
->>
->> @@ -443,7 +706,8 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
->>         BUILD_BUG_ON(sizeof(struct file_attr) !=3D FILE_ATTR_SIZE_LATEST=
-);
->>
->> -       if ((at_flags & ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH)) !=3D 0)
->> +       if ((at_flags &
->> +            ~(AT_SYMLINK_NOFOLLOW | AT_EMPTY_PATH | AT_FILEATTR_MASKS))=
- !=3D 0)
->>                 return -EINVAL;
->>
->>         if (!(at_flags & AT_SYMLINK_NOFOLLOW))
->> @@ -452,7 +716,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>         if (usize > PAGE_SIZE)
->>                 return -E2BIG;
->>
->> -       if (usize < FILE_ATTR_SIZE_VER0)
->> +       if (usize !=3D FILE_ATTR_SIZE_VER0 && usize < FILE_ATTR_SIZE_VER=
-1)
->> +               return -EINVAL;
->> +
->> +       if ((at_flags & AT_FILEATTR_MASKS) && usize < FILE_ATTR_SIZE_VER=
-1)
->>                 return -EINVAL;
->>
->>         error =3D copy_struct_from_user(&fattr, sizeof(struct file_attr)=
-, ufattr,
->> @@ -460,9 +727,9 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char _=
-_user *, filename,
->>         if (error)
->>                 return error;
->>
->> -       error =3D file_attr_to_fileattr(&fattr, &fa);
->> -       if (error)
->> -               return error;
->> +       if (!(at_flags & AT_FILEATTR_MASKS) &&
->> +           (fattr.fa_xflags_rw_mask || fattr.fa_xflags_ro_mask))
->> +               return -EINVAL;
->>
->>         CLASS(filename_maybe_null, name)(filename, at_flags);
->>         if (!name && dfd >=3D 0) {
->> @@ -479,6 +746,13 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char =
-__user *, filename,
->>                         return error;
->>         }
->>
->> +       if (at_flags & AT_FILEATTR_MASKS)
->> +               fa.has_masks =3D true;
->> +
->> +       error =3D file_attr_to_fileattr(&fattr, &fa);
->> +       if (error)
->> +               return error;
->> +
->>         error =3D mnt_want_write(filepath.mnt);
->>         if (!error) {
->>                 error =3D vfs_fileattr_set(mnt_idmap(filepath.mnt),
->> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
->> index 09e32b84e02a..fb158269b4ea 100644
->> --- a/include/linux/fileattr.h
->> +++ b/include/linux/fileattr.h
->> @@ -3,6 +3,11 @@
->>  #ifndef _LINUX_FILEATTR_H
->>  #define _LINUX_FILEATTR_H
->>
->> +/* Version UAPI's struct file_attr based on size */
->> +#define FILE_ATTR_SIZE_VER0 24
->> +#define FILE_ATTR_SIZE_VER1 40
->> +#define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER1
->> +
->>  /* Flags shared betwen flags/xflags */
->>  #define FS_COMMON_FL \
->>         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->> @@ -35,6 +40,10 @@
->>         (FS_XFLAG_COMMON | FS_XFLAG_RDONLY_MASK | FS_XFLAG_VALUES_MASK |=
- \
->>          FS_XFLAG_DIRONLY_MASK | FS_XFLAG_MISC_MASK)
->>
->> +/* Flags only for fa_ fields */
->> +#define FS_FILE_ATTR_XFLAGS_MASK \
->> +       (FS_XFLAGS_MASK | FS_XFLAG_PROJID)
->
-> I think these two similarly named constants will be confusing
-> for coders and reviewers and the special-casing of PROJID is
-> a pain for documentation.
->
-> How about FS_XFLAGS_VER[01]_MASK?
-> Do not define FS_XFLAGS_MASK so each macro
-> user will need to be converted to use the correct macro.
->
-> Using alias FS_XFLAGS_LATEST_MASK could read nicely
-> in some common helpers, e.g.:
->
->         fa->fsx_xflags &=3D FS_XFLAGS_LATEST_MASK;
->         return 0;
->
-> explicit VER1 could read nicer in other helpers, e.g.
->
->         u64 mask =3D fa->has_masks ? FS_XFLAGS_VER1_MASK : FS_XFLAGS_VER0=
-_MASK;
+Violations out of iterations. Pass 1 used a 12 vCPU host with
+mitigations on, and pass 2 a 20 vCPU host with mitigations off. Both
+ran five concurrent guests per kernel, with no build running:
 
-Hmm, I don't think I like this approach too much, since right now my
-thinking for FS_XFLAGS_MASK is
+  series-base 2bcf59eefb9f (pass 1):    0 / 30,000
+  series-merge aa064a614efc (pass 1):   3 / 30,000
+  patch 2 00888feb6014 (pass 1):        0 / 30,000
+  patch 3 e896e5c0734b (pass 1):        4 / 30,000
+  v7.3.6 (pass 2):                      1 / 30,000
+  v7.4-rc4 (pass 2):                    3 / 30,000
+  v6.18.65 LTS (pass 2):                0 / 30,000
+  no flooders, every kernel above:      0 / 10,000
 
-"mask of only the already existing xflags + any xflag being added from
-the FS_*_FL counterpart"
+nlrace.c, the C reproducer, ran in one guest alone (20 vCPU host,
+mitigations off), five runs of 60 s with `-f 2`:
 
-while FS_FILE_ATTR_XFLAGS_MASK is
+  00888feb6014:             0 violations in every run
+  e896e5c0734b:             20 to 31 per run
+  v7.4-rc4:                 8 to 20 per run
+  v7.4-rc4 plus the fix:    0 in every run
 
-"FS_XFLAGS_MASK + all the future xflags that will be added (like
-MAYSHARE and BTIME)"
+The numbers in results.md from the first nlrace.c binary are
+qualitative only.
 
-For PROJID, personally it could also just be put in FS_XFLAGS_MASK, my
-concern is that it may break programs, even tho fsx_xflags is already
-expected to grow (as per your 276e136bff7e ("fs: prepare for extending
-file_get/setattr()")).
+The fix queues the reply before releasing RTNL. The two v7.4-rc4 rows
+used the same host, config and binaries. A v7.4-rc4 kernel with the
+fix, lockdep and KASAN ran the same reproducers with no lock-order,
+KASAN, RCU or might-sleep report, and taint 0.
+
+Test environment
+----------------
+
+The guests (L2) ran under QEMU/KVM with virtio-net. Their host (L1) ran
+Linux 6.18.64 and was itself a KVM guest (cpu=host, nested
+virtualisation) on an AMD EPYC 7302P (16C/32T) with ECC memory and
+power-loss-protected SSDs, running Proxmox VE's 7.0.14 kernel (L0).
+Pass 1 gave L1 12 vCPUs with default mitigations; pass 2 gave it 20
+vCPUs with mitigations=off. The bare-metal nlrace.c runs used an Intel
+Core i5-13600K (20 threads) on a distribution 7.3.5 kernel.
+
+Supporting evidence (modified diagnostic kernels)
+-------------------------------------------------
+
+To check the effect on networkd, a diagnostic kernel widened the
+window: kernel.org 7.3.4 with the Fedora config and a 50 ms sleep
+between rtnl_unlock() and rtnl_unicast() in rtnl_getlink(). On a guest
+with Fedora userspace it gave 4 persistent networkd hits in 20 boots
+(Gained carrier, Lost carrier, IPv6LL, no lease), against 0 in 20 for
+the same source without the sleep. These runs were made before test
+runs were serialised against kernel builds, so a build may have
+overlapped them.
+
+On a stock Ubuntu 24.04.5 guest (networkd 255.4), with a 20 vCPU host,
+mitigations off and the two kernels booted strictly in alternation,
+v7.3.6 plus the 50 ms delay gave 17 persistent hits in 100 boots, and
+v7.3.6 plus the fix series and the same delay gave 0 in 100.
+
+Taint was checked on a separate sample with the same kernels and
+guest: 10 boots of the fixed kernel and 10 of the delayed kernel. It
+was 0 on every read, early (about 8 s) and at the end, with no kernel
+warning on the console. Taint could be read only on boots without a
+hit, because a hit ends the guest before the taint lines print; the
+delayed kernel had 3 hits in that sample.
+
+Distribution kernels, as supporting evidence, with the Go reproducer
+in nested guests:
+
+  Fedora 7.3.4-300.fc45:    55 / 30,000
+  7.3.3:                    19 / 5,000
+  7.2.11:                   14 / 5,000
+  6.18.60 LTS:               0 / 30,000
+
+Reproducer
+----------
+
+nlrace.c is a single C file. It is appended at the end of this mail
+and is also at <bundle>/nlrace/c/nlrace.c:
+
+	cc -O2 -Wall -Wextra -pthread -o nlrace nlrace.c
+	unshare -Urn ./nlrace -t 60 -f 2
+
+
+It exits 1 on a violation, 0 on none and 125 on a setup error. A
+violation prints, for example, "round N: notification carrier=0, then
+reply seq=S carrier=1 (stale)".
+
+Run it five times; any violation means the kernel is affected. Zero
+violations in one run proves nothing, because outside a guest the rate
+can be about one per minute or lower. As supporting examples, a
+bare-metal distribution 7.3.5 kernel gave 0 in 4.68M rounds in one run
+and 5 violations in another, and my own four `-t 60 -f 2` runs of an
+earlier revision gave 1 each.
+
+Questions
+---------
+
+A fix series follows this report. It has three patches: a fix for this
+bug, a fix for a second bug from the same commit, and a selftest for
+the second bug. The patches are also in the bundle. A report of the
+second bug follows separately.
+
+- Should the RTEXT_FILTER_NAME_ONLY uAPI comment say that name-only
+  replies are not ordered against notifications, and should that path
+  report IFF_LOWER_UP without a linkwatch sync?
+
+I am happy to test other approaches.
+
+Disclosure: this investigation was carried out by AI agents under my
+direction. Claude Opus 5.5 coordinated it, designed the experiments,
+minimised the reproducer and wrote its review fixes and reader
+comments; Claude Fable 5.2 designed the offered fixes and tests and
+reviewed the package; Claude Sonnet 5.5 ran the test host, built the
+kernels, wrote the first nlrace.c and drafted the sections below the
+introduction of this mail; OpenAI gpt-6.2-sol and gpt-6.2-astra
+analysed the memory dump, wrote the first harness and Go reproducer,
+analysed the source and reviewed the fixes. The reproducers and the
+offered fix were run on the kernels listed above.
+
+My own part: I ran nlrace.c on my development machine and saw the
+reported failures. I reviewed nlrace.c, where I found races
+that the agents then fixed, and I read rtnl_getlink() and the fix
+patches. I searched lore for related bugs, reports and patches, and I
+reviewed this mail before sending it.
+
+Per-agent detail: <bundle>/reports/provenance.md.
+
 
 Thanks,
-koraynilay
+Chris Bannister
 
-> Thanks,
-> Amir.
+---- 8< ---- nlrace.c ---- 8< ----
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * nlrace: can the RTM_NEWLINK notification of a carrier change reach a
+ * NETLINK_ROUTE socket before an RTM_GETLINK reply filled before that change?
+ *
+ * Since e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with
+ * RTEXT_FILTER_NAME_ONLY", v7.2), rtnl_getlink() fills a full reply under
+ * RTNL, calls rtnl_unlock(), and only then calls rtnl_unicast(). A carrier
+ * change that takes RTNL in that window has its notification (linkwatch,
+ * netif_state_change(), rtmsg_ifinfo(), rtnl_notify()) queued on the socket
+ * first, so the older reply arrives last. A client that applies messages in
+ * arrival order then keeps the old carrier. Before that commit, the fill and
+ * the unicast happened under one RTNL hold.
+ *
+ * One socket S joins RTNLGRP_LINK and also sends the GETLINK requests, so
+ * replies and notifications share one receive queue. Threads:
+ *  - main, the carrier toggler: each round sets IFLA_CARRIER on the dummy
+ *    link nlrace0 to the opposite value, using a socket of its own, keeps
+ *    the flooders running until S has the notification of the new value
+ *    (flooding stops after a spin limit, and the run stops if the
+ *    notification is still missing 5 s later), waits up to 5 s for every
+ *    reply, then applies the oracle.
+ *  - flooders (-f): the requesters. They send RTM_GETLINK for nlrace0 on S,
+ *    with at most about -f requests in flight. A request is counted in flight
+ *    before it is sent, and is not sent once flooding has stopped, so the
+ *    toggler's wait covers every request of the round.
+ *  - receiver, the observer: it reads S and records whether the last
+ *    RTM_NEWLINK of the round was a reply or a notification, and its carrier.
+ *
+ * Violation: a round counts as a violation when all of these hold:
+ *  - the last message S received was a GETLINK reply;
+ *  - that reply carries a carrier different from the value just set;
+ *  - S had already received a notification that carries the value just set;
+ *  - a fresh GETLINK on another socket confirms that value is current.
+ *
+ * Why a correct kernel cannot produce this: the change and its notification
+ * both run under RTNL. The linkwatch work sends the notification, or
+ * linkwatch_sync_dev() sends it at the start of a later rtnl_getlink(),
+ * before that request fills its reply. So a reply that carries the old value
+ * was filled before the change. Under one RTNL hold it is also queued before
+ * the change, ahead of the notification, so it cannot be the last message.
+ * The confirming read rules out a change after the round. This rests on
+ * three assumptions:
+ *  - only messages for nlrace0's ifindex count; the receiver ignores
+ *    RTM_NEWLINK for any other link;
+ *  - a round ends only after S has the notification of the value just set,
+ *    so no round can take an earlier round's queued notification as its own;
+ *    if it does not arrive, the run stops instead of starting another round;
+ *  - the private network namespace means nothing else sends link
+ *    notifications for nlrace0 or changes its carrier.
+ *
+ * A stale reply counts only when it is the last message of its round. A
+ * fresher reply that arrives after it hides it, so the count is a lower
+ * bound. With "-f 0" no reply is ever received and the count is 0 on any
+ * kernel; that run checks only that the toggler and receiver work.
+ *
+ * Build: cc -O2 -Wall -Wextra -pthread -o nlrace nlrace.c
+ * Run:   unshare -Urn ./nlrace [-t SECONDS] [-f FLOODERS]
+ * Exit:  0 no violations, 1 violations, 125 the run gave no verdict (usage,
+ *        setup or netlink failure, ENOBUFS, or a notification or reply that
+ *        did not arrive in time), so "git bisect run" skips that commit.
+ *        unshare itself exits 1 when it cannot create the namespaces, so a
+ *        bisect script must check unshare separately (see README.md).
+ */
+#define _GNU_SOURCE
+#include <errno.h>
+#include <linux/if_link.h>
+#include <linux/netlink.h>
+#include <linux/rtnetlink.h>
+#include <net/if.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdatomic.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <sys/utsname.h>
+#include <time.h>
+#include <unistd.h>
 
-[1]:
+#define DEV "nlrace0"
+#define SKIP 125 /* exit status: no verdict; "git bisect run" skips the commit */
 
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index 314d779e41d6..4eda4c165ac6 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -185,7 +185,7 @@ static int file_attr_to_fileattr(const struct file_attr=
- *fattr,
- 	if (fattr->fa_xflags & ~mask)
- 		return -EINVAL;
-=20
--	if (fa->has_masks) {
-+	if (fa->use_masks && fa->has_masks) {
- 		u64 rw_user_mask =3D fattr->fa_xflags_rw_mask;
-=20
- 		if (rw_user_mask & ~FS_FILE_ATTR_XFLAGS_MASK)
-@@ -301,6 +301,7 @@ static int fileattr_set_rmw_to_mask(struct file_kattr *=
-fa,
- 	fa->fsx_xflags =3D new_xflags;
- 	fa->fsx_xflags_rw_mask =3D new_rw_mask;
- 	fa->has_masks =3D true;
-+	fa->use_masks =3D true;
-=20
- 	fa->fsx_valid =3D true;
- 	fa->flags_valid =3D false;
-@@ -374,6 +375,7 @@ static int fileattr_set_mask_to_rmw(struct file_kattr *=
-fa,
- 	fa->fsx_xflags =3D new_xflags;
- 	fa->fsx_xflags_rw_mask =3D 0;
- 	fa->has_masks =3D false;
-+	fa->use_masks =3D false;
-=20
- 	fa->fsx_valid =3D true;
- 	fa->flags_valid =3D false;
-@@ -543,8 +545,19 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, st=
-ruct dentry *dentry,
- 	if (!inode_owner_or_capable(idmap, inode))
- 		return -EPERM;
-=20
-+	if (fa->use_masks && !fa->has_masks)
-+		return -EINVAL;
-+
-+	/* This comes from an older call or caller wanted VER0 RMW semantics */
-+	if (!fa->use_masks)
-+		fa->has_masks =3D false;
-+
-+	// should probably also verify run rmw_
-+	//fa->has_masks =3D fa->use_masks;
-+
- 	if (fa->has_masks && !fa->fsx_xflags_rw_mask)
- 		return 0;
-+	//	return -EINVAL;
-=20
- 	inode_lock(inode);
- 	err =3D vfs_fileattr_get(dentry, &old_ma);
-@@ -754,8 +767,10 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __u=
-ser *, filename,
- 			return error;
- 	}
-=20
--	if (at_flags & AT_FILEATTR_MASKS)
-+	if (at_flags & AT_FILEATTR_MASKS) {
- 		fa.has_masks =3D true;
-+		fa.use_masks =3D true;
-+	}
-=20
- 	error =3D file_attr_to_fileattr(&fattr, &fa);
- 	if (error)
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index f307d97b929e..6d15dfd07780 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -187,6 +187,7 @@ int ntfs_fileattr_get(struct dentry *dentry, struct fil=
-e_kattr *fa)
- 	fa->fsx_xflags_ro_mask =3D NTFS_RO_XFLAGS;
- 	fa->fsx_xflags_rw_mask =3D NTFS_RW_XFLAGS;
- 	fa->has_masks =3D true;
-+	fa->use_masks =3D false;
- 	return 0;
- }
-=20
-diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-index 9a8de4190133..a5cbec020f16 100644
---- a/include/linux/fileattr.h
-+++ b/include/linux/fileattr.h
-@@ -64,7 +64,8 @@ struct file_kattr {
- 	/* selectors: */
- 	bool	flags_valid:1;
- 	bool	fsx_valid:1;
--	bool	has_masks:1;
-+	bool	has_masks:1;	/* struct has valid masks (get, only out) */
-+	bool	use_masks:1;	/* equivalent to AT_FILEATTR_MASKS but for in-kernel ca=
-lls (set, only in) */
- };
-=20
- int copy_fsxattr_to_user(const struct file_kattr *fa, struct fsxattr __use=
-r *ufa);
+static int nflood = 2, seconds = 30, ifindex;
+static int sub;                    /* subscriber socket S */
+static atomic_int flooding, inflight, stop;
+static atomic_uint seqno = 1;
+/*
+ * State of S for the current round, written by the receiver thread under mu.
+ * The toggler also polls saw_notif without the lock.
+ */
+static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;
+static int last_reply = -1, last_carrier = -1;
+static atomic_int saw_notif[2];
+static unsigned last_seq;
 
---e01bc58a7f2d6a4d339c7a53f98549d89b59c7d0ff05f945a99f4ae2346f
-Content-Type: application/pgp-signature; name="signature.asc"
+static void die(const char *what)
+{
+	fprintf(stderr, "nlrace: %s: %s\n", what, strerror(errno));
+	exit(SKIP);
+}
 
------BEGIN PGP SIGNATURE-----
+/* Next flooder seq. Never 0, which marks a notification. */
+static unsigned next_seq(void)
+{
+	unsigned s;
 
-iHUEABYKAB0WIQSgVimKafU5DQMcjcDmj22qf5IGXAUCawycogAKCRDmj22qf5IG
-XIOGAQDUrFR8vb8imUGkutZCYz67Nd8jnSiU6oAp9Jnh4nMoDQEAldXNxKZwxZ1A
-TqynL2oaIOoDHtgpn4vSw5EJ27g9hAk=
-=P6KG
------END PGP SIGNATURE-----
+	while ((s = atomic_fetch_add(&seqno, 1)) == 0)
+		;
+	return s;
+}
 
---e01bc58a7f2d6a4d339c7a53f98549d89b59c7d0ff05f945a99f4ae2346f--
+static int nlsock(int group)
+{
+	int fd = socket(AF_NETLINK, SOCK_RAW | SOCK_CLOEXEC, NETLINK_ROUTE);
+	int big = 1 << 24;
+	struct timeval tv = { 2, 0 };
+	struct sockaddr_nl sa = { .nl_family = AF_NETLINK };
+
+	if (fd < 0)
+		die("socket");
+	setsockopt(fd, SOL_SOCKET, SO_RCVBUFFORCE, &big, sizeof(big));
+	setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+	if (bind(fd, (void *)&sa, sizeof(sa)))
+		die("bind");
+	if (group && setsockopt(fd, SOL_NETLINK, NETLINK_ADD_MEMBERSHIP, &group, sizeof(group)))
+		die("join group");
+	return fd;
+}
+
+/* Send one rtnetlink request: ifinfomsg for ifindex, then optional attributes. */
+static void request(int fd, int type, int flags, unsigned seq, int idx,
+		    unsigned ifi_flags, unsigned ifi_change, const void *attrs, int alen)
+{
+	struct { struct nlmsghdr h; struct ifinfomsg i; char a[128]; } m = {0};
+
+	m.h.nlmsg_type = type;
+	m.h.nlmsg_flags = NLM_F_REQUEST | flags;
+	m.h.nlmsg_seq = seq;
+	m.i.ifi_index = idx;
+	m.i.ifi_flags = ifi_flags;
+	m.i.ifi_change = ifi_change;
+	if (alen)
+		memcpy(m.a, attrs, alen);
+	m.h.nlmsg_len = NLMSG_LENGTH(sizeof(m.i)) + alen;
+	if (send(fd, &m, m.h.nlmsg_len, 0) < 0)
+		die("send");
+}
+
+/* Carrier in an RTM_NEWLINK message, or -1 if it has none. */
+static int carrier_of(struct nlmsghdr *h)
+{
+	struct ifinfomsg *i = NLMSG_DATA(h);
+	struct rtattr *a = IFLA_RTA(i);
+	int len = IFLA_PAYLOAD(h);
+
+	for (; RTA_OK(a, len); a = RTA_NEXT(a, len))
+		if (a->rta_type == IFLA_CARRIER)
+			return *(unsigned char *)RTA_DATA(a);
+	return -1;
+}
+
+/* Wait for the ack of a request on fd. */
+static void wait_ack(int fd)
+{
+	char buf[4096];
+	struct nlmsghdr *h = (void *)buf;
+
+	if (recv(fd, buf, sizeof(buf), 0) < 0)
+		die("recv ack");
+	if (h->nlmsg_type != NLMSG_ERROR || ((struct nlmsgerr *)NLMSG_DATA(h))->error) {
+		errno = h->nlmsg_type == NLMSG_ERROR ? -((struct nlmsgerr *)NLMSG_DATA(h))->error : EPROTO;
+		die("netlink ack");
+	}
+}
+
+static void set_carrier(int fd, int on)
+{
+	struct { struct rtattr a; unsigned char v; char pad[3]; } c = {
+		{ RTA_LENGTH(1), IFLA_CARRIER }, on, {0} };
+
+	request(fd, RTM_NEWLINK, NLM_F_ACK, 0, ifindex, 0, 0, &c, sizeof(c));
+	wait_ack(fd);
+}
+
+/* The current carrier, read by a GETLINK on a socket that has no other traffic. */
+static int true_carrier(int fd)
+{
+	char buf[8192];
+	struct nlmsghdr *h = (void *)buf;
+
+	request(fd, RTM_GETLINK, 0, 1, ifindex, 0, 0, NULL, 0);
+	if (recv(fd, buf, sizeof(buf), 0) < 0)
+		die("recv truth");
+	return h->nlmsg_type == RTM_NEWLINK ? carrier_of(h) : -1;
+}
+
+/*
+ * Observer: reads S and remembers the kind and carrier of the last RTM_NEWLINK
+ * for nlrace0 of the round. A reply, or an NLMSG_ERROR for a flooder request,
+ * also completes one in-flight request.
+ */
+static void *receiver(void *arg)
+{
+	static char buf[1 << 16];
+
+	(void)arg;
+	while (!atomic_load(&stop)) {
+		int n = recv(sub, buf, sizeof(buf), 0);
+
+		if (n < 0) {
+			if (errno == EAGAIN || errno == EINTR)
+				continue;
+			die("recv subscriber");
+		}
+		pthread_mutex_lock(&mu);
+		for (struct nlmsghdr *h = (void *)buf; NLMSG_OK(h, n); h = NLMSG_NEXT(h, n)) {
+			int c;
+
+			if (h->nlmsg_type == NLMSG_ERROR && h->nlmsg_seq != 0) {
+				fprintf(stderr, "nlrace: GETLINK seq=%u failed: %s\n", h->nlmsg_seq,
+					strerror(-((struct nlmsgerr *)NLMSG_DATA(h))->error));
+				atomic_fetch_sub(&inflight, 1);
+				continue;
+			}
+			if (h->nlmsg_type != RTM_NEWLINK ||
+			    ((struct ifinfomsg *)NLMSG_DATA(h))->ifi_index != ifindex ||
+			    (c = carrier_of(h)) < 0)
+				continue;
+			/* Notifications carry seq 0; flooder requests start at 1. */
+			last_reply = h->nlmsg_seq != 0;
+			last_seq = h->nlmsg_seq;
+			last_carrier = c;
+			if (!last_reply)
+				atomic_store(&saw_notif[c & 1], 1);
+			else
+				atomic_fetch_sub(&inflight, 1);
+		}
+		pthread_mutex_unlock(&mu);
+	}
+	return NULL;
+}
+
+/*
+ * Requester: while flooding is set, sends GETLINK by ifindex on S whenever
+ * fewer than nflood requests are in flight. The check and the increment are
+ * not atomic together, so a few more can be in flight. flooding is read again
+ * after the increment: the toggler clears flooding before it reads inflight,
+ * so either it waits for this request or the request is not sent.
+ */
+static void *flooder(void *arg)
+{
+	(void)arg;
+	while (!atomic_load(&stop)) {
+		if (!atomic_load(&flooding) || atomic_load(&inflight) >= nflood) {
+			sched_yield();
+			continue;
+		}
+		atomic_fetch_add(&inflight, 1);
+		if (!atomic_load(&flooding)) {
+			atomic_fetch_sub(&inflight, 1);
+			continue;
+		}
+		request(sub, RTM_GETLINK, 0, next_seq(), ifindex, 0, 0, NULL, 0);
+	}
+	return NULL;
+}
+
+static double since(struct timespec *t)
+{
+	struct timespec now;
+
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	return (now.tv_sec - t->tv_sec) * 1e3 + (now.tv_nsec - t->tv_nsec) / 1e6;
+}
+
+int main(int argc, char **argv)
+{
+	int opt, ctl, tru, rounds = 0, bad = 0;
+	struct timespec start;
+	pthread_t rx, *fl;
+	struct utsname u;
+
+	while ((opt = getopt(argc, argv, "t:f:")) != -1) {
+		if (opt == 't') seconds = atoi(optarg);
+		else if (opt == 'f') nflood = atoi(optarg);
+		else { fprintf(stderr, "usage: %s [-t SECONDS] [-f FLOODERS]\n", argv[0]); return SKIP; }
+	}
+
+	/* Create and raise the dummy link, then find its index. */
+	ctl = nlsock(0);
+	tru = nlsock(0);
+	{
+		struct { struct rtattr n; char name[8]; struct rtattr li; struct rtattr k; char kind[8]; } a = {
+			{ RTA_LENGTH(sizeof(DEV)), IFLA_IFNAME }, DEV,
+			{ RTA_LENGTH(RTA_LENGTH(6)), IFLA_LINKINFO | NLA_F_NESTED },
+			{ RTA_LENGTH(6), IFLA_INFO_KIND }, "dummy" };
+
+		request(ctl, RTM_NEWLINK, NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL, 0, 0, 0, 0, &a, sizeof(a));
+		wait_ack(ctl);
+	}
+	if (!(ifindex = if_nametoindex(DEV)))
+		die("if_nametoindex");
+	/* Linkwatch sends a carrier notification only for a link that is up. */
+	request(ctl, RTM_NEWLINK, NLM_F_ACK, 0, ifindex, IFF_UP, IFF_UP, NULL, 0);
+	wait_ack(ctl);
+
+	sub = nlsock(RTNLGRP_LINK);
+	if (nflood < 0)
+		nflood = 0;
+	if (!(fl = calloc(nflood + 1, sizeof(*fl))))
+		die("calloc");
+	if ((errno = pthread_create(&rx, NULL, receiver, NULL)))
+		die("pthread_create");
+	for (int i = 0; i < nflood; i++)
+		if ((errno = pthread_create(&fl[i], NULL, flooder, NULL)))
+			die("pthread_create");
+
+	clock_gettime(CLOCK_MONOTONIC, &start);
+	while (since(&start) < seconds * 1e3) {
+		int suspect, want = rounds & 1, carrier_seen;
+		unsigned seq_seen;
+		struct timespec drain;
+
+		pthread_mutex_lock(&mu);
+		last_reply = last_carrier = -1;
+		atomic_store(&saw_notif[0], 0);
+		atomic_store(&saw_notif[1], 0);
+		pthread_mutex_unlock(&mu);
+
+		atomic_store(&flooding, 1);
+		set_carrier(ctl, want);
+
+		/*
+		 * The ack does not wait for the notification: linkwatch sends it
+		 * later, or a flooder request sends it through
+		 * linkwatch_sync_dev(). Keep flooding until S has it. A round
+		 * must not end without it, or a later round could take it as
+		 * its own.
+		 */
+		for (int spin = 0; spin < 1000000 && !atomic_load(&saw_notif[want]); spin++)
+			sched_yield();
+		atomic_store(&flooding, 0);
+
+		/*
+		 * Without flooders linkwatch sends the notification on its own
+		 * schedule, which can be about a second later, so wait for it
+		 * with a time bound.
+		 */
+		clock_gettime(CLOCK_MONOTONIC, &drain);
+		while (!atomic_load(&saw_notif[want])) {
+			if (since(&drain) > 5e3) {
+				fprintf(stderr, "nlrace: round %d: no notification of carrier=%d after 5 s\n",
+					rounds, want);
+				exit(SKIP);
+			}
+			sched_yield();
+		}
+
+		/* Wait for all replies. */
+		clock_gettime(CLOCK_MONOTONIC, &drain);
+		while (atomic_load(&inflight) > 0) {
+			if (since(&drain) > 5e3) {
+				fprintf(stderr, "nlrace: round %d: %d GETLINK replies missing after 5 s\n",
+					rounds, atomic_load(&inflight));
+				exit(SKIP);
+			}
+			sched_yield();
+		}
+
+		/* The oracle from the header comment. */
+		pthread_mutex_lock(&mu);
+		suspect = last_reply == 1 && last_carrier != want && atomic_load(&saw_notif[want]);
+		seq_seen = last_seq;
+		carrier_seen = last_carrier;
+		pthread_mutex_unlock(&mu);
+		if (suspect && true_carrier(tru) == want && ++bad <= 5)
+			printf("round %d: notification carrier=%d, then reply seq=%u carrier=%d (stale)\n",
+			       rounds, want, seq_seen, carrier_seen);
+		rounds++;
+	}
+
+	atomic_store(&stop, 1);
+	for (int i = 0; i < nflood; i++)
+		pthread_join(fl[i], NULL);
+	request(ctl, RTM_DELLINK, NLM_F_ACK, 0, ifindex, 0, 0, NULL, 0);
+	wait_ack(ctl);
+	/* The RTM_DELLINK notification on S wakes the receiver, which then sees stop. */
+	pthread_join(rx, NULL);
+	free(fl);
+	uname(&u);
+	printf("%s: %d rounds, %d violations\n", u.release, rounds, bad);
+	return bad ? 1 : 0;
+}
