@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795964438;
-	b=wDTHV5SBkQM2PaCD2rQ4ufrp6YvJSontXg7b6ULHcierYC74Smiy5BIG27teGf8aPDTh
-	 EEk3/328tQw/48C5XlyxFpewMG/bmGSNEt3mgMnK8+WB89U2clexPeIxSmopPncJkjrni
-	 Z6Szz2wz/KUFX9nNiY/rpiQGUW7kmonsa77Ir69id8FRhk6rtj6M+YmQgoi6YM9tmuPRh
-	 SgqLrl+QuDftWHQds8B2bFuakdhi50OG51axQU6XDleR+bMznmdX+T5qR2SzYkOCZJQQE
-	 YP0+YkLkLheJobMtZZGMxlzXxUpd0IKRIqk4RPzCEEfmEV3t9f4dFapTXPZR6TMvoKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795964438;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tNCJbQ1YUm4mRsJyfpAswyXqMXVefVXcAZ4KBJlo1jg=;
-	b=vk6LYhLuiP5s6GWz6jDyjLq3Gogrp9M0Re/Or0xj1GSKVic7GyK20Fojl35FCZ8T0cqH
-	 8bSgHhRzMa8cuQDCqAymJ4wwH1hmjOfxUmdTIS2EQktHo7E1G7IyUhnnG7PXrEKzPTpz0
-	 PZnFwCf6uCB2PumALbr9pV7GvADmsuM32qFkoAR47idoIvKnTKn2YzCUe86AuhHhf/ARM
-	 xCM2vqsfPPNnb9SwKMgiqoRlFxZf0gveqHjkd8M6R9U3C/D4JZc+nzqVqoAs7H6IfQ+c8
-	 SeH7vguwsv3AdBdCHgvm7CMIWNkhcSj3Sg0MeibUGgXeNUa+uY2uz156grDIBZbg+mw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ky+qOnEf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.49
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010049.outbound.protection.outlook.com [52.101.201.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795964466;
+	b=5D9EvtLswzylEdBdDgw89YiWg5bkzfjerb6ejcJ62ew+kVRvBzNKgFiQ4x9/0SM8mp0f
+	 +VQoXPKvz+CfYg+FRTfyYfX+XEiWXaXVkkWlaGUXw/oFEVsf24rI27oUB2pvyn6ZPgNPo
+	 /Vuqgxcv/7R1KvVlG8JHqlqfFKSRS29R+iiaGVe00qiN/2LIjO+ElNS1RRDV0ISsFL6uS
+	 kc1ZiMSaper7lzCmHHYajUkn7A7G4Zp0aVCPqitcSfXMMemwVKdnGdZgzvy0vAQhoDsYl
+	 nW6Ggja2gfcomVvTqFKGTFrJ/ksmhCbNVUdGAgnrJrrQOzvle5HnX3Cs+y6dO3agk6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964466;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=q6z6YcDGlhBVEjWPA9LlnPFpsOA3dGj7VO+SSk7Q1Gs=;
+	b=JDcp5xfgljHY2Hk7l3psIAdrU8Cy1TTF3LKGLiPo5psRYqrNjugcW6D4mJnrpQtYwvk9
+	 zwhEj5CAAwTQGj//L+ZEBN2jyis1t87m6z/1MHsOhAeojQcnJueM0ssxnU+iSEDvKW/9x
+	 ZEsQ4+Du3mAbTBdevu9SDdCJGx+p+5baRPCAA3pdOurWTsox9AWzVMZl5PgDCt2I5MluI
+	 /QSpxYyl55Nhtop1iz7OMPbu0+BVkFIDXhvbh8kAwlb5UC9b+/CDs6X7fx/OZvLy1fm/e
+	 Fezg0nLxXicryeNWBK/WJiPe75rZC8VBhUBrMeVlG1D0IVCVYkvP2hCRuV4iePoDKiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHAq+lt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6B3606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6B3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04417606A327;
+	Sun, 29 Nov 2026 15:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ky+qOnEf
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EmB/G+zyXAqZteCAtirpVrU6MfzDGSLEkJW536A66IISANRxOFuZp4/UIBTsNx1f9k3m1EIpsTaCxZzvrGH+CogU6+m5fTZB8uK1Rcf8Y17lsvanOwUqV8He1bnTGNaf6FNvVDnQWPDI7mTFwc07F8S5NMNkMQvuMzMyYoR99N6+X7CCSfIdmlhhhFgR5n7Rt8CFrvMPOD0JtrYoeUzOan2EZe0M+jReZM6c0SdTjHo4JLV40i5cBKGs50QyMQsD5c0MVd5udmuhMXW60b1yzmu3Ys9qz52drNTX//4cgZnskhp/le9dDS9unqThAzmUgfNl/peBSmTTRoFLbQ94ug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tNCJbQ1YUm4mRsJyfpAswyXqMXVefVXcAZ4KBJlo1jg=;
- b=eQyPNj7LBmNJmtNlLtjtxnrRrFV+1ah3xTH6uhW1FZMPORXDBqgAO3d4H+52Lo5hDRi8uZ6Xn+zsI6QWibICjDefnDd/kwUKqK8oZfEvsbQC2kc5iQPOoLeHtNJIgSAcRRfV6XxS2sq5mr6i7tAhz7KpyAxV51zRtshObvQgoNa0/xNMVvtA/LEE1UVIqouyVMYk4Piiw5e+hTlEvgHFaqwpGyhb2A1uWu9U9J0elohhA7O/NUVP/iSm//a05F3Nv9eP+kbrwZQARI0+WKmD2BstHE5xsL3gHteyqtyHxJe+jS/i9ieBVqnmTLR4WzKws3d5nZsArLy42I3OtURx7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tNCJbQ1YUm4mRsJyfpAswyXqMXVefVXcAZ4KBJlo1jg=;
- b=Ky+qOnEfJfi6wnprT94+7n+kprsu4InEMPCyR4ZFlIP4VvYoJB8AT7sD3sJUVroarCm8EkEtZjWXsZh8bPck7ZkKkKQy9U0RLSixZkbhj0PJwvuT+A2QfGPL8GzYJtrW1MVZl+7HyodIhD7V5NZsE3uPfSYg9gSOWZhqCK9hXbPsI8bk8fkFSrQ6YNdaM50PNX71ZGBf/4hoYemUsHrPDAAVIjqEgjUmIyibF6/CzKJYfHcoRiANizf83+s8qiImKBUm2lqYFW11J0V5k39pCuVNZZFLcHOzEZkHVLm0FU/+Du5EKUb1FNg0sA3/YshAG0yXxxk3EWl7gjYYg5VEGQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by LV1PR12MB999279.namprd12.prod.outlook.com (2603:10b6:408:3f7::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
- 2026 15:00:34 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Sun, 29 Nov 2026
- 15:00:34 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 00:00:31 +0900
-Message-Id: <DN7S99U8ZE0V.SYSUIJWBNIZ0@nvidia.com>
-Subject: Re: [PATCH 1/4] gpu: nova-core: gsp: add the r000 queue element
- header
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Gary Guo" <gary@garyguo.net>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>
-References: <20261127-nova-r000-staging-v1-0-4eaf6e3c0942@nvidia.com>
- <20261127-nova-r000-staging-v1-1-4eaf6e3c0942@nvidia.com>
- <DN62TQN60XV6.1KE46URIS7JR4@garyguo.net>
-In-Reply-To: <DN62TQN60XV6.1KE46URIS7JR4@garyguo.net>
-X-ClientProxiedBy: TY6P286CA0025.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b9::6) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqHAq+lt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200091F000C1;
+	Sun, 29 Nov 2026 15:01:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795964465;
+	bh=q6z6YcDGlhBVEjWPA9LlnPFpsOA3dGj7VO+SSk7Q1Gs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YqHAq+ltt3tmn8Vw0OHZ/wdCG6b0bmvJnEB2+olIh7yBJUitrIQYgsid034ydeUXC
+	 +HqpLPGTJlIKN20UvqfEGc9HMRQdLpophCzEAQA1+tbJjAo9Sjm3mpP2g8ITzHUh8O
+	 ssrj+wsVu7uUO8+u6CKlXuHT/tb/ozltRUjobmeQQWSsiUURo7CbpUCiQAl54UzyoD
+	 8McEgjUWg73oSv2nFicHgAowA69mdb7vIoj6TY8XSz+wJpasgjLN+KbSj8ZarbxQjL
+	 yvihZxjq1hzE2fbJzc4aVkDlHbtXptemcs+QQ2D5ussQJhNF7yA6XwEEtjmv6H2KHa
+	 VYvJLdUU4CB9w==
+Date: Sun, 29 Nov 2026 20:30:56 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Thomas Gleixner <tglx@kernel.org>, mhklinux@outlook.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
+	lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, bhelgaas@google.com, 
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org
+Subject: Re: [PATCH v4 1/1] PCI: hv: Spread load across CPUs when selecting
+ effective affinity CPU
+Message-ID: <aww87E-SZl-fT9Hu@debian>
+References: <20261101021928.52649-1-mhklinux@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,240 +59,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|LV1PR12MB999279:EE_
-X-MS-Office365-Filtering-Correlation-Id: 128d2fbb-5ae1-400c-4023-08df4e298505
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|10070799003|376014|1800799024|23010399003|261022115727099003|56012099006|10067099003|261022105027099003|261026121527099003|261022075727099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	u2MAYCDqu2DTDbOYZHREDICqskayMZJRJXfUl4+FBKeld/SXDH9kzs9Da1nqrZYg5KjsM44a3YmWA6OKork/D10ma1QVUgsyzruVwZFNCgPGYOEcQjCIrLj8ak17FP7p5MyzBI8lqJkPZglt5hQkgzjTXbin7RXd1CbWC6Z4dGqi1hfh74PRaYsZGWqz2deCwan0MqKn3sX9rMsYww/4yhLGd9fHU17GWHitKQULs9+/7NX5vdn8k0foHWlvNNCzlwg0eA1MchWpaiNtTAUGJ9Ga+enjWi1ZCtlnlvwUpuJpoeW98/rKdk6v+2bRBUJIARsQRFbcbZpoJGxKW52FsksLTcFc5YDaaDmac3CdUUzd3GS4PyDCtZsv5YRO8PIOYjJ5epFk2bIvtehR0ZjivrXmeotVKZl+ou4MizfAShxnHhhEflCsWVco8cCmG6EgNLuQOk7aPLmx7+8oVM/K9FqSrGiqDxnbPu5IQ0mebV+Q3dclUgp6mQR1ccTASJNEQLM0O/xV+h0oDHOAWtKyJWxRhyPfyWV9fPu/iAL82vKqu55TdmXniuhSx5/zCOc0yUwkQ4jVM14Fv6f8tc2nHDsElWATbT54vhP6l8mY6N5EbHHSTC8+/8BXoVqKaeSNT0ZwEfTV1leEVhwZYV9V4LMzRpEuBHT/ULjZRWwSnWg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(376014)(1800799024)(23010399003)(261022115727099003)(56012099006)(10067099003)(261022105027099003)(261026121527099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TFlJUUJWTFZGT0NBU2MwMVZueFBRZXAzL1FDS1pSRDZJMXpqbTF0TnI5dFpz?=
- =?utf-8?B?YUhERy8xdHZCeEcrdklzdWxxcElmamkwUityb0hWWi9yUkc1Q09wMm1NamJC?=
- =?utf-8?B?VHZNVVdoOUlYVW9STW5veTd3YWNDZnlJbW9SMlNDYmRtUmQxQ2RSejJFT0pZ?=
- =?utf-8?B?UVFEalZBRG9OUElZRVdxcy9tWWJaajJVWkYrU20raXlQR1BsWStCTWQzb2J0?=
- =?utf-8?B?U1k1K0NBamhyc1k2STUvSDJIbkl6S1Q2ZStRa2hvTm1nMFJkTUZxaVpWNDJM?=
- =?utf-8?B?Vld5UDZkWWZLOHN6WXNXSTc3MmlST2dwZXppOHVaQ2hkSTZSaDczYmw3Ulpq?=
- =?utf-8?B?RXZ2OWFnKyszNmZLaVc4b0drOFQ2NGdyV2QyRG9uTDNDMElRZVFZTUVPSEhX?=
- =?utf-8?B?WE1aclR1KzRqNGlQSnd5RlMxMWw3eW9PdWw1NFo5UjY2Vjh2Q0tjcE5iZkll?=
- =?utf-8?B?NHpXRDk1a29QWGNZMi9jaGo0UDV3MlVHeHh4dlZRd2h3SEFJSTdtOFp6cndB?=
- =?utf-8?B?RHBxeXFWWDgvbCsyS2lmSmxwN1F0N0xWZnQ5VmloMXJqeW9Oc1Y1dVBqb3Fq?=
- =?utf-8?B?SU9MYUZERzNkRS9aNCswak1DVnNzam40V3JvTDJ6VFJxSGdibUZaVzN6czVT?=
- =?utf-8?B?SUVLVHplRjJ3NFo4RCtDSWdRV0p0SGFhanRtQUVhUnlheDRmbytlMFR1TGdS?=
- =?utf-8?B?Yld1RGFHUFo3NnRwV2c4OHh0N0lLUTBrNnMvcWVGMHQwa0NVT2hrMXhYM2NH?=
- =?utf-8?B?UEhhdGR4Z3c2aXdIT3lFaFFITUN3SlZ5VDZSM1o1NVF0cGRDZFh6RWNEem16?=
- =?utf-8?B?N0pNQ29hekVjTXpzYW95bDVyZTQ1UEdRcmtNT1BabElFakxFczl0Z29hZnFT?=
- =?utf-8?B?U3J4bVpsNFF4WDhONGFlZS9lN1h6QW52KzV6Smh5UXptK1ovSXQrOFR4NnNL?=
- =?utf-8?B?WjdxZkpOWGt2bHlsOFpaM2xreU9oa1FHaFBlS3A1aUpxQ3V6aW5kdHdnWWl0?=
- =?utf-8?B?MitONVVxanlSL3YxaVNPeXo0ZzE3ZVZ2d3Y3SnFPa3E5VWlTeGhGV2RZUG9W?=
- =?utf-8?B?NExiYkpYRWFpdkVjSDFiaDlEVVlVWklOUElJVVZYQWRydG1HQjRkMnVYSW0z?=
- =?utf-8?B?UFJtM3lhc1pLaEt3QnkxRENZMVppQlo5ZkI2SXRURmo3VG50enZ4NVFQdjcr?=
- =?utf-8?B?MzJkZVNPNXVsL0NxNWxqZm91R3JvQnRxK2VFWGt4QUQyU1NGL0JXaWFtUUVh?=
- =?utf-8?B?M2NNZkFVcE9MbHh5eXYrd2xSeFNDQkFyUTlpSWdXTUZHc29wS3hoN0xXV056?=
- =?utf-8?B?MlU3UWhjUDdrcEdIbkYxRGxYRURUczdueDhCejBKbzZTWWIxallRU2kyS3E5?=
- =?utf-8?B?VEhmalhKZXh3ZzZiZFZDTURZUU14NklOSzRmWnB5Qk1VeXd0cjVjMHkrVUN6?=
- =?utf-8?B?TGZpSitoSDVIREpBZEQxS3NQVlg3ajBXVWJSRVZjWStLUGVzVGN5eU5qVG12?=
- =?utf-8?B?RjVlN1d5TGNlWkRXam5ONVlmTVhKWDk1Ukp4ZnREV2lUVFJxQ01GTFRMWkZ5?=
- =?utf-8?B?ZkdrdVl2SkFqWXV6Y2ZPNVN6b2o5YUF6dStYUzk0QTFyN1BtUEhsZVFlcmZW?=
- =?utf-8?B?VC96QjRKeG1uaXMyMU5oV1cwNXhNMzZFV1Y1aVMrNE5XUE5lMXQwbDVWRk9J?=
- =?utf-8?B?THBsSWpYbVhJSTMxYUhxeWY3c3daU011VUlQUy9SMTJPSVNVbjR0dVFDOC80?=
- =?utf-8?B?dVV4c3FCbDVVV052NWc5aHhVaytyTHFFUmU2WGxGUnVVYkduSWZiVitJeWs2?=
- =?utf-8?B?MlhvK2JFY29YTHB3Y01HUDhLZDFmRHd0Yzl4RVBTYjJvd2NQdWdvT0hRREV3?=
- =?utf-8?B?bHhMS1dMMHpHSlNXM29BVFRhTkJJYlJ6ZmNpdlRXU3l5d1lLVnFkUXVWSjk2?=
- =?utf-8?B?RWE1Rkh3WTdXbDZSSWN1ODVIVEFOSk11azBJcnRpbUdKcXpqY0tKT2ZIaDBl?=
- =?utf-8?B?SHA4Zk1VZjFFekhCZE9ZRnBvUFhoRlpPL2ZjalNIdFV1Vk1NNnNZS2wwQ3NP?=
- =?utf-8?B?aUdLY3RRZ0ltMVBNalZLNjE3QUwvc2FzK3U0Y1liTDNBVjdrSVk0UTg5OExK?=
- =?utf-8?B?RnhqQnJ6QmdsL1pWb010TjlhOFJ6RG1TN05keCt3ZW91aC9yMzF5a3JUdUk0?=
- =?utf-8?B?QzVuaE5BMG00Ykl2eW1lRjNpc1A5QXJIUDZYUzJ2VUErbCtUdkxodUNVQWY4?=
- =?utf-8?B?NWFkRmowZWpZVWwzeWx5K1g1djVXSUhSWi95WmpOOC82ZGJsUXhwTXhXZ2g5?=
- =?utf-8?B?eW5JTTV6WVFaZ1NqVWJ6VCtlNEJNbTB0R3NReTgvL05iU1pPdVJGR2tnaHRY?=
- =?utf-8?Q?T5Od9Mw4JbeKUiGnHvYqmBc/AzZDtOU8W4k+mcxAM6bsY?=
-X-MS-Exchange-AntiSpam-MessageData-1: 1Y6WO3T1eB4qvw==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 128d2fbb-5ae1-400c-4023-08df4e298505
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 15:00:34.5444
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M5ZnSOAFGKw6joaA69UqtK3tiYTbLD0L8EEcY4f39xZGCBCmni05TJocybeo6gvD4o4jzG1JQeX1wNgYXGXarA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999279
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261101021928.52649-1-mhklinux@outlook.com>
 
-On Fri Nov 27, 2026 at 11:52 PM JST, Gary Guo wrote:
-<...>
->> +/// First word of every r000 queue element: `"MCTP"` in ASCII.
->> +const MCTP_MAGIC: u32 =3D 0x4D43_5450;
->> +
->> +/// Header opening every element of the r000 GSP queues.
->> +///
->> +/// A queue element is laid out as follows:
->> +///
->> +/// ```text
->> +///     +------------------------------------+
->> +///     | Queue element header               |  QueueElementHeader: MCT=
-P magic, element length,
->> +///     |                                    |  MCTP header, NVDM heade=
-r, message length.
->> +///     +------------------------------------+
->> +///     | Message header                     |  RPC header or GMC API h=
-eader. The NVDM type
->> +///     |                                    |  selects between the two=
-.
->> +///     +------------------------------------+
->> +///     | Payload                            |  Message-specific data.
->> +///     +------------------------------------+
->> +/// ```
->> +///
->> +/// This is the `noEncryption` layout of the `GSP_MSG_QUEUE_ELEMENT` bi=
-nding. That binding keeps
->> +/// a 16-byte encryption tag, used only with confidential computing, in=
- a union with the two
->> +/// trailing fields of the queue element header, so wrapping the bindin=
-g would make every element
->> +/// 16 bytes larger than what the GSP expects. The fields are therefore=
- declared again here, with
->> +/// their offsets checked against the binding.
->> +#[repr(C)]
->> +pub(crate) struct QueueElementHeader {
->> +    /// Always [`MCTP_MAGIC`].
->> +    mctp_magic: u32,
->> +    /// Length in bytes of the whole element, this header included.
->> +    ///
->> +    /// Under confidential computing the GSP pads elements out to whole=
- queue slots, so this can
->> +    /// be larger than `nvdm_payload_size` plus the size of this header=
-, but never smaller.
->> +    mctp_payload_size: u32,
->> +    /// MCTP transport header of the element.
->> +    mctp_header: MctpHeader,
->> +    /// NVDM header of the message.
->> +    nvdm_header: NvdmHeader,
->> +    /// Length in bytes of the message following this header: the messa=
-ge header and its
->> +    /// payload.
->> +    nvdm_payload_size: u32,
->> +    reserved: u32,
->> +}
->> +
->> +/// Static validation of [`QueueElementHeader`] against its bindings ty=
-pe. Kept in a sub-module to
->> +/// stay out of the way of the rest of the code.
->
-> If you just want "grouping" then
->
->     const _: () =3D {
->     };
->
-> is usually the way and you don't need `super::*` with it.
++ Thomas (for inputs on IRQ affinity)
 
-Much better indeed, thanks!
-
+On Sat, Oct 31, 2026 at 07:19:28PM -0700, Michael Kelley wrote:
+> In a system with multiple devices with the same configuration (such as
+> NVMe controllers), the affinity masks are the same for all such devices.
+> Linux typically must select a single CPU from each mask to be the effective
+> affinity. If a fixed algorithm is used, such as picking the first CPU
+> in the mask, interrupts from multiple devices are assigned to the same
+> CPUs, while other CPUs are not assigned any interrupts, producing an
+> interrupt load imbalance.
+> 
+> On x86, the "APIC" IRQ chip avoids this problem by spreading the
+> interrupts across the CPUs in an affinity mask. It tracks the number
+> of IRQs assigned to each CPU, and chooses the CPU in the mask that
+> has the fewest assignments. Because Hyper-V vPCI device IRQs eventually
+> parent to APIC, the spreading done by APIC accrues to Hyper-V vPCI
+> devices, so all is good in x86 systems.
+> 
+> On arm64, the "ITS" IRQ chip for the GICv3+ITS does the same kind of
+> spreading for LPI interrupts. But Hyper-V provides guest VMs only with
+> a virtual GICv3, not including an ITS or LPI support. IRQs for vPCI
+> devices on arm64 are mapped to SPIs and parented to the "GICv3" IRQ
+> chip. The GICv3 IRQ chip always chooses the first CPU in the affinity
+> mask as the effective affinity, producing an interrupt load imbalance
+> for Hyper-V vPCI devices in arm64 systems.
+> 
+> The Hyper-V vPCI driver already has an arm64-specific IRQ chip to
+> allocate and managed SPIs for use by vPCI devices. Solve the imbalance
+> problem by extending this IRQ chip to implement a "set affinity"
+> function that tracks SPIs assigned to each CPU, and chooses the
+> least-loaded CPU as the effective affinity. Then invoke the parent
+> IRQ chip (GICv3) to actually set that single CPU as the effective
+> affinity in the virtual GICv3 hardware. As a result, IRQs are spread
+> across CPUs like on x86 and interrupt load imbalances are avoided.
 >
->> +mod queue_element_header_validation {
->> +    use super::*;
->> +
->> +    // Offsets of `QueueElementHeader`'s fields
->> +
->> +    static_assert!(
->> +        core::mem::offset_of!(QueueElementHeader, mctp_magic)
->
-> Perhaps import offset_of in the scope?
 
-Good idea.
+I'd like to get Thomas's opinion here. He already helped us implement the IRQ
+affinity support in DWC driver [1]. From my initial look, this patch mostly
+duplicates the GIC ITS LPI implementation. So I need an Ack from Thomas to
+confirm this is the correct approach.
 
-<...>
->> +#[expect(dead_code)]
->> +impl QueueElementHeader {
->> +    /// Creates the queue element header of an element carrying a messa=
-ge of NVDM type `nvdm_type`
->> +    /// and `message_len` bytes, message header included.
->> +    ///
->> +    /// # Errors
->> +    ///
->> +    /// - `EOVERFLOW` if a length does not fit its 32-bit field.
->> +    pub(crate) fn init(nvdm_type: NvdmType, message_len: usize) -> impl=
- Init<Self, Error> {
->> +        try_init!(QueueElementHeader {
->> +            mctp_magic: MCTP_MAGIC,
->> +            mctp_payload_size: size_of::<Self>()
->> +                .checked_add(message_len)
->> +                .ok_or(EOVERFLOW)?
->> +                .try_into()
->> +                .map_err(|_| EOVERFLOW)?,
->> +            mctp_header: MctpHeader::single_packet(),
->> +            nvdm_header: NvdmHeader::new(nvdm_type),
->> +            nvdm_payload_size: message_len.try_into().map_err(|_| EOVER=
-FLOW)?,
->> +            reserved: 0,
->> +        })
->> +    }
->> +
->> +    /// Returns the length of the whole element, this header included.
->> +    pub(crate) fn element_len(&self) -> usize {
->> +        num::u32_as_usize(self.mctp_payload_size)
->> +    }
->> +
->> +    /// Returns the length of the message following this header, messag=
-e header included.
->> +    pub(crate) fn message_len(&self) -> usize {
->> +        num::u32_as_usize(self.nvdm_payload_size)
->> +    }
->> +
->> +    /// Returns the number of slots (i.e. memory pages) used by this el=
-ement.
->> +    pub(crate) fn element_count(&self) -> u32 {
->> +        self.mctp_payload_size.div_ceil(cv!(GSP_PAGE_SIZE))
->> +    }
->> +
->> +    /// Returns the NVDM type of the message following this header, or =
-`EINVAL` if it is not a
->> +    /// known one.
->> +    pub(crate) fn nvdm_type(&self) -> Result<NvdmType> {
->> +        self.nvdm_header.nvdm_type()
->> +    }
->> +
->> +    /// Validates the framing of the element.
->> +    ///
->> +    /// # Errors
->> +    ///
->> +    /// - `EIO` if the magic, the MCTP version or the NVDM vendor is wr=
-ong, or if the element
->> +    ///   length is smaller than this header and the message together, =
-or larger than the
->> +    ///   maximum element size.
->> +    pub(crate) fn validate(&self) -> Result {
->> +        if self.mctp_magic !=3D MCTP_MAGIC
->> +            || !self.mctp_header.has_expected_version()
->> +            || !self.nvdm_header.has_nvidia_vendor()
->> +        {
->> +            return Err(EIO);
->> +        }
->> +
->> +        let element_len =3D self.element_len();
->> +        if element_len < size_of::<Self>().saturating_add(self.message_=
-len())
->> +            || element_len > GSP_MSG_QUEUE_ELEMENT_SIZE_MAX
->> +        {
->> +            return Err(EIO);
->> +        }
->> +
->> +        Ok(())
->> +    }
->> +}
->> +
->> +// SAFETY: All fields are integer types or transparent wrappers over on=
-e, with no padding.
->> +unsafe impl AsBytes for QueueElementHeader {}
->
-> Use zerocopy derives instead perhaps?
+- Mani
 
-That works yes. Most of the `fw` module still uses the old `transmute`
-traits, but we will convert them as well eventually so we might as well
-get the new ones right from the get-go.
+[1] https://patch.msgid.link/20251128212055.1409093-3-rrendec@redhat.com
+
+-- 
+மணிவண்ணன் சதாசிவம்
