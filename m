@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937266;
-	b=rKyK0R8jTkk6hn1hvlkzYFwZs9U2PRWsbgQasetyTFflaUGtZ42P5Z1rSXorn7ikHl5D
-	 jolybXbI0CZR6NqWYKrTPNw8mrytSrpOkx8GiWI2IXe7uuyEfAtCLz2u3bNNq1E8Baco7
-	 2S4DSRzwrBkJ++rsecW1KIk1hcj+2Wu3FybxW+w71zE51RiXG4fKIqu7NUaApPoxW/Bds
-	 U+NS58wrxoPKfQOwYobsdSi4qq75V9LrdEsAxP0WEoD6HY5B1def0XG15fB+HIaI2kWjA
-	 RLocLWMv2sBp5NNDzf8jSIuY2A1UMoHpsqzzFqhM49jjKTi7FcDArhSm2Y7lJyzi66Q==
+	t=1795937267;
+	b=wXqUkynIlBsUR0gU9raexjxwAdHcYc6+RcSL7YiZmT2ur9YYiUVomBI4Vy8ZRdmR/khh
+	 nfpT6COOpu7w44dMUgf3UFeh4J5/TKorJM3Wyrry0f65xHnNf6duDMaPnccQTx3pnvp41
+	 1OXFhoEtY24Vk1DPKgxwPtlzUG2nMdzu8KHaHx1kSFdGYUkBPR2OFe+xpPv5xlYhHBUzK
+	 iJnWlAs0CutQCICPRNOYSXN0mQ/WQ74BkOjy7gpYLtpZyeF8p4B0xWCQ+TPcR+9AHsuFu
+	 a2WCugSxfW5nq8IEwVnkP6AHCo20Flk6E1Uswg0FC2W3HaUKn7VjyPZxY4LjTO+clAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937267;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=LjK1KhZN1bG5D7o/KKKDbvrjZrBqfPJ0FBJZhhl0ndw=;
-	b=Iq/+DJg4q7b9PmaD6Hph6poWJQ2aUoLHKzO+QUBWYY53CXJpfhZ0JKN/cq/IBe8ora1d
-	 OAa7xVwvepinrcahqJg7ko0XfYt6lP+NpGVQ9t1WtsOHC+LeEYkEziPYp+iZkfHv8fpqu
-	 uJuT+LZT9sgGhgosTmdTL20/sJP4W/ahwlKZxN/vY3jtIRs2WTGDD9oSp5CLbhkSgP572
-	 o3dLL2++d9clo+Oy1Ax6xYesA2StgnxehQzigRG41AZHrhMFjXcoSMlb4uu5YcsVrwHXq
-	 65lQv7VgKxiImOBZYBbRODwmp7mZS+T2LNw++urCDE0TSklWRQQ3p25TLgTiZr6p8ZQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MIME-Autoconverted;
+	bh=R23oJmxfxen6IYpZzkX6Q1qUTmVlD/xKEUDF6lUMjwA=;
+	b=gePkbObOM00YhY55KsPnvlvWzAb1XXIQsMGsTyDPjwCFzqZj1U6BZJiu+AENwFR9SSak
+	 RkKDeHWXoYeGJE1nCpsrAr9i94Kz6dm+6ZwRnR/OE1se8i3KSRld7tlAP1FyCFTqMmeJ0
+	 TrQVYHYXqnLYX+Q8mA1DAWdxS934XsRKUldBTM6ssge+e7vCQZAPBfuGytsnMJCdn7ojv
+	 XbqnV5FRxESiNw3lQ5lxlMj/pXb+HZjV8YZ27o1fkjfwUMLeIxVxkL+nAjfkM1JRRKeNb
+	 ICZqijknP9cfUaCMxpLr2ClOuvXyquk1lnMEo8AW/NMrEMngmpEf4ZB4mZR++eiigpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=BNvxzDt8;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=uMdcYXWA;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fuzopOhA;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=YMF9SM2+;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CC2606A6A1
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91CC2606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1964E606A698
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1964E606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=BNvxzDt8;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=uMdcYXWA
-DKIM-Signature: a=rsa-sha256; b=BNvxzDt8SKdvvIEm+FVU3XhM6sBOiiza0luFJvHJvJPNIro3NYHU7u2cXM2Z7OO7e2NJeUJD9lXYJxtVbAGI6YrrU2rs2i2G8ACm0IIEIlK8egqaUYWmBlUUA3bSI2Wynt26cVuayUsfBLq4VgVfzoLeYIVWJMpf6ih8WKDfp+iMQxnnIR469ELo4rUsGU/zpVk1N6peIL7WLQLrG2DIYv4kwM2XludMavtqWHhZCkse0WYShBI8T7JzKxJR4vLb0SRJvs35WypOx5nxcQX/4IRWnI+pU0GB3141J5Nst8yHL7+qR6OiW169bCrmZMsJPfrniqXTBj5Z46cI8mxUjQ==; s=purelymail3; d=atomlin.com; v=1; bh=HIAfMmdsXmagVjlpb3AdC2YOtIBP56szosUTIRoRBp0=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=uMdcYXWASWb3PLiTjXc89Y/uPgze+z+OmjriEW1PJIGJNoPMbZXbmhK1MP+LSoIGN95N/AZg8pCct59RpsLLsip0UFbjw7nZgOYIbxWUNhVngAaNMw6lN4X76naTPKPyZBud1m/d2K+SZ5uhO7AcLxmGSwy8fAA4FTRcMwFXv4Vj/Duh2I2jkvMYSXI+stT0Yeur1NdmX8X9n4QtQJzG/LaGaW9z9RRc7RIuAVJLdTbODjDL+rgFXO7WQg03mcjse6SlAYn9eBYoIK0XGkvdv4efX/rU2cHmW8aii/ua3ip3OlrxkvI5gOooEb8sFQHK3vbuvVA1vJsRkpUksfo35Q==; s=purelymail3; d=purelymail.com; v=1; bh=HIAfMmdsXmagVjlpb3AdC2YOtIBP56szosUTIRoRBp0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=fuzopOhA;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=YMF9SM2+
+DKIM-Signature: a=rsa-sha256; b=fuzopOhATv8uD9pC5jh/t+rt4yuqV+rn9IgoOpTZegh9b5PZsp78hOG5s0QFp4RA1f0hrXZxV3g1hMJ0DkMMWm7EMQRz1YI93Mpli0uwYQ/kmIZG8GZI2QoQK1+XoMk5E81ucu20uQLTUf46FxQV0i/bskIgxVJvKP7rd0UyI4IhbceKNakckWIRMP2Mu9KxyAURj19TIiOAtH+zLAsApY0nQJIc5k/cxPRsS2b2d7bCa+7S53SPTaST5VY/NxMHSNpMH1EmlJeZoJ+NWSssABvdAQFt697g9d/bG23+28ERt7kKZSmbmMOnKbOy/V2dSdH08GIgM96ABOb/iI1MMA==; s=purelymail3; d=atomlin.com; v=1; bh=uG9a5qfPHo1ClDXLqFXpx8MT04kEjP0h5EqLCIYac5k=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=YMF9SM2+NLmWoN4tUe86WqCwzvrJKTynX6DKXc7raHCdQ9NT+2lV1D/6kwJc8v6hiRPnWkHiwm5oZ3L0Lv5eTwmP84DPNoppYzwj1+qGUvzJa5xYKCiorNofBlfvDezXsZxCqkzbTi4sfkgxbuHQ5xyD9kiOhC/lmzmxamuM98K4gHXuDrdKAdL/pVw8nIENXGWghx8KDXy1Pj6kGURwYjlH1DSUKHq/Ipkks9UB3xBiHfK8rJ5GnHRz2T2APd60ByGpI6kVoVjdXmrxHbH/Vlo3GeKRT4sSE8vBjTsmAHnI0R+4voPIO/zF5RysVhAg1rxqto8lRCKxzIEUDn+FKg==; s=purelymail3; d=purelymail.com; v=1; bh=uG9a5qfPHo1ClDXLqFXpx8MT04kEjP0h5EqLCIYac5k=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-kernel@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1657349675;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1520508824;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 07:26:13 +0000 (UTC)
+          Sun, 29 Nov 2026 07:26:15 +0000 (UTC)
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: axboe@kernel.dk,
 	tglx@kernel.org,
@@ -82,9 +82,9 @@ Cc: atomlin@atomlin.com,
 	linux-fsdevel@vger.kernel.org,
 	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 06/10] blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
-Date: Sun, 29 Nov 2026 02:26:06 -0500
-Message-ID: <20261129072612.257915-1-atomlin@atomlin.com>
+Subject: [PATCH v17 09/10] docs: update isolcpus=managed_irq documentation
+Date: Sun, 29 Nov 2026 02:26:09 -0500
+Message-ID: <20261129072612.257915-4-atomlin@atomlin.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
@@ -97,125 +97,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
 
 From: Daniel Wagner <wagi@kernel.org>
 
-When isolcpus=3Dmanaged_irq is enabled and the last housekeeping CPU for a
-given hctx goes offline, no CPU would be left to handle I/O. To prevent
-I/O stalls, disallow offlining housekeeping CPUs that are still serving
-isolated CPUs.
+The managed_irq flag now strictly restricts multiqueue hardware queue
+allocation and managed interrupt affinity to housekeeping CPUs rather than
+relying on best-effort post-allocation steering. Update its description
+across the kernel command-line parameters, core housekeeping guide,
+managed interrupt guide, and CPU isolation documentation accordingly.
 
 Signed-off-by: Daniel Wagner <wagi@kernel.org>
 Reviewed-by: Hannes Reinecke <hare@suse.de>
-Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
 Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
 Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 ---
- block/blk-mq.c | 75 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+ Documentation/admin-guide/cpu-isolation.rst   |  3 +-
+ .../admin-guide/kernel-parameters.txt         | 54 +++++++++++--------
+ Documentation/core-api/housekeeping.rst       |  5 +-
+ Documentation/core-api/irq/managed_irq.rst    | 52 +++++++++---------
+ 4 files changed, 62 insertions(+), 52 deletions(-)
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 54ccfc43c27c..57afd317bb4f 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -3726,6 +3726,76 @@ static bool blk_mq_hctx_has_requests(struct blk_mq_h=
-w_ctx *hctx)
- =09return data.has_rq;
- }
+diff --git a/Documentation/admin-guide/cpu-isolation.rst b/Documentation/ad=
+min-guide/cpu-isolation.rst
+index b9f13a928673..76762f5f7678 100644
+--- a/Documentation/admin-guide/cpu-isolation.rst
++++ b/Documentation/admin-guide/cpu-isolation.rst
+@@ -131,7 +131,8 @@ Interfaces
+ - The "irqaffinity=3D" kernel boot parameter for a default setting.
 =20
-+/**
-+ * blk_mq_hctx_can_offline_hk_cpu - Check if a housekeeping CPU may go off=
-line
-+ * @hctx:=09Hardware queue context being evaluated
-+ * @this_cpu:=09CPU going offline
-+ *
-+ * Prevent offlining the last online housekeeping CPU mapped to @hctx whil=
+ - The "managed_irq" flag in the "isolcpus=3D" kernel boot parameter
+-  tries a best effort affinity override for managed IRQs.
++  restricts multiqueue hardware queue allocation and managed IRQ
++  affinity to housekeeping CPUs.
+=20
+ Full Dynticks (aka nohz_full)
+ -----------------------------
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentatio=
+n/admin-guide/kernel-parameters.txt
+index dce9b8f3ae98..c5bf9db3d8aa 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -2815,28 +2815,38 @@ Kernel parameters
+ =09=09=09  "number of CPUs in system - 1".
+=20
+ =09=09=09managed_irq
+-
+-=09=09=09  Isolate from being targeted by managed interrupts
+-=09=09=09  which have an interrupt mask containing isolated
+-=09=09=09  CPUs. The affinity of managed interrupts is
+-=09=09=09  handled by the kernel and cannot be changed via
+-=09=09=09  the /proc/irq/* interfaces.
+-
+-=09=09=09  This isolation is best effort and only effective
+-=09=09=09  if the automatically assigned interrupt mask of a
+-=09=09=09  device queue contains isolated and housekeeping
+-=09=09=09  CPUs. If housekeeping CPUs are online then such
+-=09=09=09  interrupts are directed to the housekeeping CPU
+-=09=09=09  so that IO submitted on the housekeeping CPU
+-=09=09=09  cannot disturb the isolated CPU.
+-
+-=09=09=09  If a queue's affinity mask contains only isolated
+-=09=09=09  CPUs then this parameter has no effect on the
+-=09=09=09  interrupt routing decision, though interrupts are
+-=09=09=09  only delivered when tasks running on those
+-=09=09=09  isolated CPUs submit IO. IO submitted on
+-=09=09=09  housekeeping CPUs has no influence on those
+-=09=09=09  queues.
++=09=09=09  Strictly restrict multiqueue hardware queue
++=09=09=09  allocation and managed interrupt affinity to
++=09=09=09  housekeeping CPUs. The affinity of managed
++=09=09=09  interrupts is handled by the kernel and cannot
++=09=09=09  be changed via the /proc/irq/* interfaces.
++=09=09=09  Managed interrupts and multiqueue block device
++=09=09=09  queues are never created for or mapped to
++=09=09=09  isolated CPUs.
++
++=09=09=09  In the block layer (blk-mq), device queue allocation
++=09=09=09  and CPU-to-queue mappings are restricted to
++=09=09=09  housekeeping CPUs. For devices using managed
++=09=09=09  interrupts, hardware completion interrupts are routed
++=09=09=09  exclusively to housekeeping cores, shielding isolated
++=09=09=09  CPUs from I/O interruptions even if they initiated the
++=09=09=09  request.
++
++=09=09=09  Note: Using managed_irq restricts the number of
++=09=09=09  allocated hardware queues to match the number of
++=09=09=09  housekeeping CPUs for single-set drivers. This
++=09=09=09  prevents MSI-X vector exhaustion and forces isolated
++=09=09=09  CPUs to share submission queues.
++
++=09=09=09  Note: Offlining housekeeping CPUs which serve
++=09=09=09  isolated CPUs will fail. The isolated CPUs must
++=09=09=09  be offlined before offlining the housekeeping
++=09=09=09  CPUs.
++
++=09=09=09  Note: When I/O is submitted by an application on
++=09=09=09  an isolated CPU, the hardware completion
++=09=09=09  interrupt is handled entirely by a housekeeping
++=09=09=09  CPU.
+=20
+ =09=09=09The format of <cpu-list> is described above.
+=20
+diff --git a/Documentation/core-api/housekeeping.rst b/Documentation/core-a=
+pi/housekeeping.rst
+index 71ba5d86f249..b148d8d38d52 100644
+--- a/Documentation/core-api/housekeeping.rst
++++ b/Documentation/core-api/housekeeping.rst
+@@ -36,8 +36,9 @@ by the ``enum hk_type type``:
+ =09parameters. This includes remote scheduler tick, vmstat and lockup
+ =09watchdog.
+=20
+-3.=09HK_TYPE_MANAGED_IRQ matches the IRQ handlers moved away by managed
+-=09IRQ isolation performed through ``isolcpus=3Dmanaged_irq``.
++3.=09HK_TYPE_MANAGED_IRQ matches the multiqueue block devices and
++=09managed IRQs strictly restricted to housekeeping CPUs through
++=09``isolcpus=3Dmanaged_irq``.
+=20
+ 4.=09HK_TYPE_DOMAIN_BOOT matches the work moved away by scheduler domain
+ =09isolation performed through ``isolcpus=3Ddomain`` only. It is similar
+diff --git a/Documentation/core-api/irq/managed_irq.rst b/Documentation/cor=
+e-api/irq/managed_irq.rst
+index 05e295f3c289..850f4a7f9762 100644
+--- a/Documentation/core-api/irq/managed_irq.rst
++++ b/Documentation/core-api/irq/managed_irq.rst
+@@ -51,20 +51,20 @@ Isolated CPUs
+=20
+ The affinity of managed interrupts is handled entirely in the kernel and c=
+annot
+ be modified from user space through the /proc interfaces. The managed_irq
+-sub=E2=80=91parameter of the isolcpus boot option specifies a CPU mask tha=
+t managed
+-interrupts should attempt to avoid. This isolation is best=E2=80=91effort =
+and only
+-applies if the automatically assigned interrupt mask also contains online =
+CPUs
+-outside the avoided mask. If the requested mask contains only isolated CPU=
+s,
+-the setting has no effect.
++sub-parameter of the isolcpus boot option restricts multiqueue block devic=
 e
-+ * any isolated CPU mapped to @hctx remains online, avoiding stranded I/O
-+ * submissions. System suspend and hibernation are exempted via
-+ * cpuhp_tasks_frozen.
-+ *
-+ * Return: true if @this_cpu may go offline, false otherwise.
-+ */
-+static bool blk_mq_hctx_can_offline_hk_cpu(struct blk_mq_hw_ctx *hctx,
-+=09=09=09=09=09   unsigned int this_cpu)
-+{
-+=09const struct cpumask *hk_mask =3D housekeeping_cpumask(HK_TYPE_MANAGED_=
-IRQ);
-+=09int cpu, fallback_isolated_cpu =3D -1;
-+
-+=09/*
-+=09 * During system suspend or hibernation, tasks are frozen and all
-+=09 * CPUs are being taken offline. Allow offlining to proceed so
-+=09 * suspend is not aborted.
-+=09 */
-+=09if (cpuhp_tasks_frozen)
-+=09=09return true;
-+
-+=09/*
-+=09 * If the CPU being offlined is not a housekeeping CPU,
-+=09 * offlining it will not strand isolated CPUs. Allow it.
-+=09 */
-+=09if (!cpumask_test_cpu(this_cpu, hk_mask))
-+=09=09return true;
-+=09/*
-+=09 * If this CPU is not mapped to this specific hardware context,
-+=09 * offlining it will not affect the context's I/O routing. Allow it.
-+=09 */
-+=09if (blk_mq_map_queue_type(hctx->queue, hctx->type, this_cpu) !=3D hctx)
-+=09=09return true;
-+=09/*
-+=09 * Iterate over all online CPUs and manually check their mapping.
-+=09 * We cannot use hctx->cpumask here because blk_mq_map_swqueue()
-+=09 * intentionally strips isolated CPUs from it to prevent kworker
-+=09 * routing.
-+=09 */
-+=09for_each_online_cpu(cpu) {
-+=09=09struct blk_mq_hw_ctx *h;
-+
-+=09=09if (cpu =3D=3D this_cpu)
-+=09=09=09continue;
-+
-+=09=09h =3D blk_mq_map_queue_type(hctx->queue, hctx->type, cpu);
-+=09=09if (h !=3D hctx)
-+=09=09=09continue;
-+
-+=09=09if (cpumask_test_cpu(cpu, hk_mask))
-+=09=09=09return true;
-+
-+=09=09if (fallback_isolated_cpu =3D=3D -1)
-+=09=09=09fallback_isolated_cpu =3D cpu;
-+=09}
-+
-+=09if (fallback_isolated_cpu !=3D -1) {
-+=09=09pr_warn("blk-mq: cannot offline CPU %u: online isolated CPU %d is st=
-ill mapped to hctx%u\n",
-+=09=09=09this_cpu, fallback_isolated_cpu, hctx->queue_num);
-+=09=09return false;
-+=09}
-+
-+=09return true;
-+}
-+
- static bool blk_mq_hctx_has_online_cpu(struct blk_mq_hw_ctx *hctx,
- =09=09unsigned int this_cpu)
- {
-@@ -3758,6 +3828,11 @@ static int blk_mq_hctx_notify_offline(unsigned int c=
-pu, struct hlist_node *node)
- =09=09=09struct blk_mq_hw_ctx, cpuhp_online);
- =09int ret =3D 0;
++queue allocation and managed interrupt affinity strictly to housekeeping C=
+PUs
++(the CPUs outside the specified isolated mask).
 =20
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ)) {
-+=09=09if (!blk_mq_hctx_can_offline_hk_cpu(hctx, cpu))
-+=09=09=09return -EINVAL;
-+=09}
-+
- =09if (!hctx->nr_ctx || blk_mq_hctx_has_online_cpu(hctx, cpu))
- =09=09return 0;
+-CPUs listed in the avoided mask remain part of the interrupt=E2=80=99s aff=
+inity mask.
+-This means that if all non=E2=80=91isolated CPUs go offline while isolated=
+ CPUs remain
+-online, the interrupt will be assigned to one of the isolated CPUs.
++Isolated CPUs are excluded when computing the managed interrupt affinity m=
+asks
++and vector limits. In the block layer (blk-mq), isolated CPUs share hardwa=
+re
++queues owned by housekeeping CPUs so that completion interrupts never targ=
+et
++isolated cores, and offlining the last housekeeping CPU serving an active
++isolated CPU is rejected.
 =20
+ The following examples assume a system with 8 CPUs.
+=20
+ - A QEMU instance is booted with "-device virtio-scsi-pci".
+-  The MSI=E2=80=91X device exposes 11 interrupts: 3 "management" interrupt=
+s and 8
++  The MSI-X device exposes 11 interrupts: 3 "management" interrupts and 8
+   "queue" interrupts. The driver requests the 8 queue interrupts, each of =
+which
+   is affine to exactly one CPU. If that CPU goes offline, the interrupt is=
+ shut
+   down.
+@@ -84,33 +84,31 @@ The following examples assume a system with 8 CPUs.
+   (/sys/kernel/debug/irq/irqs/48). The dstate field will include
+   IRQD_IRQ_DISABLED, IRQD_IRQ_MASKED and IRQD_MANAGED_SHUTDOWN.
+=20
++- If the same "-device virtio-scsi-pci" instance is booted with
++  "isolcpus=3Dmanaged_irq,2-7", queue and vector allocation is restricted =
+to the
++  two housekeeping CPUs (0 and 1). Only 2 queue interrupts are allocated,
++  affine strictly to CPU0 and CPU1, while isolated CPUs 2-7 share those tw=
+o
++  submission queues.
++
+ - A QEMU instance is booted with "-device virtio-scsi-pci,num_queues=3D2"
+   and the kernel command line includes:
+   "irqaffinity=3D0,1 isolcpus=3Ddomain,2-7 isolcpus=3Dmanaged_irq,1-3,5-7"=
+.
+-  The MSI=E2=80=91X device exposes 5 interrupts: 3 management interrupts a=
+nd 2 queue
++  The MSI-X device exposes 5 interrupts: 3 management interrupts and 2 que=
+ue
+   interrupts. The management interrupts follow the irqaffinity=3D setting.=
+ The
+-  queue interrupts are spread across available CPUs::
++  queue interrupts are spread strictly across the housekeeping CPUs (0 and=
+ 4)::
+=20
+     /proc/irq/47/effective_affinity_list:0
+-    /proc/irq/47/smp_affinity_list:0-3
++    /proc/irq/47/smp_affinity_list:0
+     /proc/irq/48/effective_affinity_list:4
+-    /proc/irq/48/smp_affinity_list:4-7
+-
+-  The two queue interrupts are evenly distributed. Interrupt 48 is placed =
+on CPU4
+-  because the managed_irq mask avoids CPUs 5=E2=80=937 when possible.
++    /proc/irq/48/smp_affinity_list:4
+=20
+   Replacing the managed_irq argument with "isolcpus=3Dmanaged_irq,1-3,4-5,=
+7"
+-  results in::
++  leaves CPUs 0 and 6 as housekeeping CPUs, resulting in::
+=20
+     /proc/irq/48/effective_affinity_list:6
+-    /proc/irq/48/smp_affinity_list:4-7
+-
+-  Interrupt 48 is now served on CPU6 because the system avoids CPUs 4, 5 a=
+nd
+-  7. If CPU6 is taken offline, the interrupt migrates to one of the "isola=
+ted"
+-  CPUs::
+-
+-    /proc/irq/48/effective_affinity_list:7
+-    /proc/irq/48/smp_affinity_list:4-7
++    /proc/irq/48/smp_affinity_list:6
+=20
+-  The interrupt is shut down once all CPUs listed in its smp_affinity mask=
+ are
+-  offline.
++  While any isolated CPU mapped to CPU6's block hardware queue remains onl=
+ine,
++  attempting to take CPU6 offline fails with -EINVAL. Once those dependent
++  isolated CPUs are taken offline first, taking CPU6 offline shuts the
++  interrupt down rather than migrating it onto an isolated CPU.
 --=20
 2.55.0
 
