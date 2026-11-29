@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937267;
-	b=Yb74yIj3sMhN4fcP4zCkfUELC7no6aKVehy4xKGCMXaKNSA080xrjuougaSUQpwfQV0h
-	 wRZarAK0mVfU0I1Nm7wqAz8pjlNHOYutr3A++ZTFAOWdQGxYEBKqhgyUIr3tR7OUXzTDz
-	 14XIfaLCLItUmZg39h8x6LOk2IvqlrxWqwRso6NnBvuT5JhgnQ9zQI+nXrKfni0w0Z0gK
-	 mIT4m26et87mweXRNbQg8pggBWzr64dQ3NO40ni6Hb1vBGkvlFRo/39wlTAb1QZG/L39Z
-	 z1GetlD+jJHBa8NpC4i5cWRjLofJfEwz70xI8SsKp6yMevhSrUhw6VQc1Ai4QWma58A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937267;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-MIME-Autoconverted:Content-Type;
-	bh=R8vcRu4Ge2Aq3BWBcgi6kNbBKSR9IQe2ZO2NoEbk7rg=;
-	b=g7phwYTYX3ACFkZDepOsgquysG3kQVpdIbIuEKu8rk6Q2TbrUSbksiII+eE5pW+XnCSw
-	 ijs6SpCcH7X/lhxYMc0iBzx6bYsZpJMbcYkjYzaDIO85VN9U+eFsnHpoMKJ/aEfGqcSTQ
-	 +lqWuMHR3MpEjgJvi2w4IYkMB2pKzGPRmmG+OIMihoNl+2IVUQt45uY5tQ+V9XR8aM3N4
-	 6kC2KLlRNtYQpEzlANifxs/MvjO4kR/7PGNN7JT7wzpH+I9PewJStQX2Bz+Wmq64vsV/a
-	 VPUbHGO73mN8iIfoI0p9SvjSogh/wm05xFSmpvvN13kBuT8bC51rUDpzwct4dQvTZBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=UoDq7BNO;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b="eNxG/YCn";
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795937302;
+	b=qjQhAdgxY3S//sE3iDldvlsOb0OiWaPZMGWXkHm9PMTUo9VLDmnJDzQ3obrQRTVgGfFc
+	 XAdpnhIGxQRZPbJSjKKwIv55gg9r4dKeylLkf+15V7OAhDp5gH7oQgLZBfuLPz5dzVcK5
+	 XWijDNi2tqLz9yZQIuD7ZXKvGCzgFVKsXXFKx/Pz3zh/okN5bY1phCDNfDC52hMQHJh4u
+	 +5aOl80PkcP6DntwWsDfGWQFqYZU7fbSyxYqwpebe4iflYltQwBRpVH1uQ0Grxw/q0Bqb
+	 qPXfXmnL0wUrvopOSaHVBY+ABxOAsfxyyGTiqC6z6gVzHu4gfJ8p1n+qwUT4mb23tLQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937302;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kK0qAF/cBVnyiJ+7YVUfsCfVNXGgDDNdqJXgTDqPRic=;
+	b=IoeEr6DmE9bLcT/cLQpy4ivJDu4C9LRNp6i3Qm6gXkkoVAL6p3WuXWbQunkaMGSG/wQB
+	 U48ikw9dMrqG1kfftgPVOz7hnsZgljtcJgL08/o9QvmY+0niaoG8vE3A5WJRGYAbOBs3c
+	 +Tg9q/PxrYG7gMTbN+mx5ccplePwE+hK+98l8o/NmgtbLocBsFJlPlvaa0oUJwoIz3f82
+	 XdXLA5on3PfIsixPTFBfuQFJvySDHQGbG8RYGs+wn8lVR0mjTexmu9j+vwJ39kANRFvJZ
+	 uvbtQRBi0Kr4NOuiJwtJgkHUTHEuYaJxns3An9Ok/dzVQ1oaKQtyPkYrS9Z2cZ+seAQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSTB4GiX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816DF606A31C;
+	Sun, 29 Nov 2026 07:28:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSTB4GiX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937301;
+	b=O7F2Bsc8tdJqCbFB32MJ1nk7ZleuiBdFAAdjs2f7JEISQqdRPWP2o84rtHwVBSz75/hn
+	 Jq6ckMqTGZ6FhoO5ZlUI1+OivQl5eop9kSr6olqSFw276PwT/Elk1vPKwjrlyUKDc0W0a
+	 DQZcPNppM1RFJNZBDFcod3PLaahih7IZgH0SvsWL/sMn5RasXLPg9ontUGOgb9jO5i7RQ
+	 +KlDerVB8zBM+Qr7SLhcmAxMSc5kwNtczQWdaHS0QjDsJnYGPDI3AoJ/RhR3mYj4MnWHW
+	 V/CTJ3jhNgwdoabqdOKXe8UY7ipquvNoeReSVUx6tVXlaKWaOuQhdvwGsYsvLrSB1tg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937301;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kK0qAF/cBVnyiJ+7YVUfsCfVNXGgDDNdqJXgTDqPRic=;
+	b=bnQvxvQuPHD64WBQ9NacZYAU73e7wCLJbULJU+iHlIGVUyZ+Hxd4qXt+Y6T90eQAVb+g
+	 VecVY3MYEI1MYldpHxugY5ffCAyhnJ8jLq9DleAwegiHKN6MSpnZTdmmCJBxBqJJrptxL
+	 8H1ZWCBieGqcns39Cm9P8T5vC8l/BUYFsD+ec/6TpXJRaEHbI4o4hDe6l9kcVNSWCu8es
+	 vXgh6iTdk3KFYhLdU3+PLyO+3ui2nvKqfbzBe2ia0FuESBiE5tT7J9VQmkT7AyQxua7q1
+	 eP/QTLSkgI45nGzOoKqHojmdU0ubOYC94zo7w1SO/ZxsZb4E3Hp/JBex0RRPUWTqv4w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DCD606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7DCD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=UoDq7BNO;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=eNxG/YCn
-DKIM-Signature: a=rsa-sha256; b=UoDq7BNO72BrmVa+DhuMtafVuSSXpHXwjCJ6bqsboWH11u3ZCTdYO79sHIACPZXU3IdEoDax4SavqtIcoFSrgPBwrVEohB1qoV7fQVHNuPfGYo2rlCOyYJXka3OQ27myQmuvjxg4jQGV0NG+HfwzBvgY2y6OLGwD6BRZi8DrJP5y83sMBy5ucvBI0Lw/fHhayyxRxMCCescOSX69mWTgrYNaOwWjilLjOEBzAyvHTG9o6y4dlD6FV5H5xP58kFdqbSpL7lvjeigL9Z1ZHaJycbBys0ofgfMwifcjvuN3cM3MeEmlVWQZRIoaG1zG+L6tQlEoRUqbv0SOcvJkbOGocw==; s=purelymail3; d=atomlin.com; v=1; bh=DNg1VblgZ54Dh5eRQzIdkxrEwkqog5Basv3Sj99LtX4=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=eNxG/YCnWc0XO8m09H/LF6Yv9MIZGbRxMGEBTIqcecldz2y4rJ+exsnYksDY/NnpDJzqD4RVVrUWAeCkhlGki8U/hlI9M/yYd1fnvV8b+js9s3s2tFf8Wps94yskH19qe7wenJ0/dic+oiqWk2Heenu3GTKdOS3AB0b7fiU91o22JRXWxKBrTgqlo3YdWm0ZDHUxiW74H8MSLjJB2IB3XEjn/I9z4Q37+rfbxsPTTHgZzXXEs6plB/ZVeVnuEp2bijZ1L1KXll7YlpbJnpKaCTLopexN56ENVy3s5OhXdzNclnJV2ZkMItRjFxNDXMMaUlOU8U9AXEGoSnLyw9WtSw==; s=purelymail3; d=purelymail.com; v=1; bh=DNg1VblgZ54Dh5eRQzIdkxrEwkqog5Basv3Sj99LtX4=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1070021404;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 07:26:16 +0000 (UTC)
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: axboe@kernel.dk,
-	tglx@kernel.org,
-	aacraid@microsemi.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org,
-	frederic@kernel.org,
-	bigeasy@linutronix.de,
-	gmaglione@redhat.com,
-	vgoyal@redhat.com,
-	stefanha@redhat.com,
-	miklos@szeredi.hu
-Cc: atomlin@atomlin.com,
-	dwagner@suse.de,
-	eperezma@redhat.com,
-	tom.leiming@gmail.com,
-	ionut.nechita@windriver.com,
-	corbet@lwn.net,
-	vincent.guittot@linaro.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	radu@rendec.net,
-	akpm@linux-foundation.org,
-	steve@abita.co,
-	sean@ashe.io,
-	chjohnst@gmail.com,
-	neelx@suse.com,
-	mproche@gmail.com,
-	nick.lange@gmail.com,
-	marco.crivellari@suse.com,
-	rishil1999@outlook.com,
-	linux-doc@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 10/10] genirq/affinity: Confine pre and post vectors to housekeeping CPUs
-Date: Sun, 29 Nov 2026 02:26:10 -0500
-Message-ID: <20261129072612.257915-5-atomlin@atomlin.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AD93C1F00897;
+	Sun, 29 Nov 2026 07:28:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937301;
+	bh=kK0qAF/cBVnyiJ+7YVUfsCfVNXGgDDNdqJXgTDqPRic=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kSTB4GiXM6yIi2ZrunQ7LFWg5nj1Yrai/0/RDPFrq10bRQKN+J7nAy/DNPiqlYj/y
+	 v/XsCKf5tqRwCJN7Txpjrb0Egwl12L8K7b2+bpHNZW52dowgLOLqgP2637tFsxK5Ie
+	 L8XZzaHKwGoFsuPE+UkkAhZx5xN2VuJboOfjdfJiQAUWw4xpa6eO5Xzi/i0kfrHqJe
+	 DJHmtoXG9X0yRgMClBkEsdNd/CX9PmaQ/RCq4HkYH7581w0FiTDIaGBiY1dxW40XVQ
+	 hHdch1eSt9vMlnMAIGTfb0q/2Vd5TGzxK74qE2jML9K/feUw+ZBVRxzr0Q0Xs3WD9m
+	 lKSy+24u0EtzA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3A7514E390;
+	Sun, 29 Nov 2026 07:28:14 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:28:12 +0400
+Subject: [PATCH] serial: mvebu-uart: disable the clock when probe fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,156 +82,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-s2p-v08-v1-1-342b7170e692@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvSDpHWq4iFy2AskA6NRLy7Y
+ vkl/zkXCHkmgTK5wFNg4XWJMGkC3dQsIynuowE1FsagU4KbCtoqdDor7JBbdAZivXka+Pyeqvq
+ 3HO1M3f7O4b4fVqSeJ2sAAAA=
+X-Change-ID: 20261129-s2p-v08-290368f48291
+To: =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ Allen Yan <yanwei@marvell.com>, Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937293; l=2392;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=hghaCF2fU/ZFcqkvVaygzboE5IQocKQyETDzX3KwuEo=;
+ b=rpiweBq1RCWpOMuY/mwRIIIovnnM25FxzZH+janukwqG3M744q0+C2XZm7/Xn7vkVZL0AWjQf
+ ccA0hN1RAB6B+VsKM3J8iyEzCpTJUMIuWckz8wXzLFgB4y3fDGJ2O1L
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-From: Ionut Nechita <ionut.nechita@windriver.com>
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The managed IRQ affinity spreading for isolcpus=3Dmanaged_irq restricts the
-affinity of managed interrupt vectors to housekeeping CPUs. However, the
-reserved vectors that do not participate in managed affinity spreading,
-namely affd->pre_vectors (such as the NVMe admin completion queue) and
-trailing affd->post_vectors, are still initialised unconditionally from
-irq_default_affinity, which by default spans all CPUs including isolated
-ones.
+mvebu_uart_probe() prepares and enables the UART clock, but the later
+returns for a missing interrupt, including -EPROBE_DEFER from
+platform_get_irq(), and for a failed uart_add_one_port() leave it
+enabled. The clock comes from devm_clk_get(), so devres only puts it,
+and every deferred probe raises the enable count by one more.
 
-Although these reserved vectors are not marked managed, on a freshly
-probed device an admin queue interrupt can still be delivered to an
-isolated CPU before user space has a chance to re-steer it. On PREEMPT_RT
-this stray threaded interrupt wakeup on an isolated core directly
-perturbs latency-critical workloads.
+Disable and unprepare the clock through a devres action registered
+right after it is enabled.
 
-When HK_TYPE_MANAGED_IRQ is enabled, confine these reserved pre/post
-vectors to the intersection of irq_default_affinity and the housekeeping
-mask (falling back to the housekeeping mask if that intersection contains
-no online CPUs). This keeps unmanaged device queues off isolated CPUs
-from the moment of allocation while still honouring irqaffinity=3D when
-configured, and leaves behaviour unchanged when managed_irq isolation is
-disabled. Update the managed_irq documentation to reflect this behaviour.
-
-Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
-Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
-Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+Fixes: 68a0db1d7da2 ("serial: mvebu-uart: add function to change baudrate")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- .../admin-guide/kernel-parameters.txt         |  3 +-
- Documentation/core-api/irq/managed_irq.rst    |  9 ++++--
- kernel/irq/affinity.c                         | 28 +++++++++++++++++--
- 3 files changed, 34 insertions(+), 6 deletions(-)
+Found by the spec2patch formal prover, with the help of an AI coding
+assistant (Claude); I reviewed the analysis and the fix.
+---
+ drivers/tty/serial/mvebu-uart.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentatio=
-n/admin-guide/kernel-parameters.txt
-index c5bf9db3d8aa..6c99620a43ea 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -2827,7 +2827,8 @@ Kernel parameters
- =09=09=09  In the block layer (blk-mq), device queue allocation
- =09=09=09  and CPU-to-queue mappings are restricted to
- =09=09=09  housekeeping CPUs. For devices using managed
--=09=09=09  interrupts, hardware completion interrupts are routed
-+=09=09=09  interrupts, hardware completion interrupts and any
-+=09=09=09  associated reserved pre/post vectors are routed
- =09=09=09  exclusively to housekeeping cores, shielding isolated
- =09=09=09  CPUs from I/O interruptions even if they initiated the
- =09=09=09  request.
-diff --git a/Documentation/core-api/irq/managed_irq.rst b/Documentation/cor=
-e-api/irq/managed_irq.rst
-index 850f4a7f9762..4ad5b273f245 100644
---- a/Documentation/core-api/irq/managed_irq.rst
-+++ b/Documentation/core-api/irq/managed_irq.rst
-@@ -56,7 +56,9 @@ queue allocation and managed interrupt affinity strictly =
-to housekeeping CPUs
- (the CPUs outside the specified isolated mask).
-=20
- Isolated CPUs are excluded when computing the managed interrupt affinity m=
-asks
--and vector limits. In the block layer (blk-mq), isolated CPUs share hardwa=
-re
-+and vector limits, and any unmanaged pre/post reserved vectors allocated
-+alongside them are confined to housekeeping CPUs (intersected with irqaffi=
-nity=3D
-+when configured). In the block layer (blk-mq), isolated CPUs share hardwar=
-e
- queues owned by housekeeping CPUs so that completion interrupts never targ=
-et
- isolated cores, and offlining the last housekeeping CPU serving an active
- isolated CPU is rejected.
-@@ -94,8 +96,9 @@ The following examples assume a system with 8 CPUs.
-   and the kernel command line includes:
-   "irqaffinity=3D0,1 isolcpus=3Ddomain,2-7 isolcpus=3Dmanaged_irq,1-3,5-7"=
-.
-   The MSI-X device exposes 5 interrupts: 3 management interrupts and 2 que=
-ue
--  interrupts. The management interrupts follow the irqaffinity=3D setting.=
- The
--  queue interrupts are spread strictly across the housekeeping CPUs (0 and=
- 4)::
-+  interrupts. The management interrupts are confined to the intersection o=
-f
-+  irqaffinity=3D and the housekeeping mask (CPU0). The queue interrupts ar=
-e
-+  spread strictly across the housekeeping CPUs (0 and 4)::
-=20
-     /proc/irq/47/effective_affinity_list:0
-     /proc/irq/47/smp_affinity_list:0
-diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
-index a4bbcaafbe36..e1d64657a3c3 100644
---- a/kernel/irq/affinity.c
-+++ b/kernel/irq/affinity.c
-@@ -16,6 +16,30 @@ static void default_calc_sets(struct irq_affinity *affd,=
- unsigned int affvecs)
- =09affd->set_size[0] =3D affvecs;
- }
-=20
-+/**
-+ * irq_set_reserved_mask - Populate affinity mask for reserved pre/post ve=
-ctors
-+ * @dst:=09Destination cpumask to populate
-+ * @hk_mask:=09Housekeeping cpumask for HK_TYPE_MANAGED_IRQ
-+ * @hk_enabled:=09True when HK_TYPE_MANAGED_IRQ isolation is active
-+ *
-+ * Confine unmanaged pre/post vectors (e.g. the NVMe admin queue) to
-+ * housekeeping CPUs while still honouring irq_default_affinity when the
-+ * intersection contains at least one online CPU.
-+ */
-+static void irq_set_reserved_mask(struct cpumask *dst,
-+=09=09=09=09  const struct cpumask *hk_mask,
-+=09=09=09=09  bool hk_enabled)
+diff --git a/drivers/tty/serial/mvebu-uart.c b/drivers/tty/serial/mvebu-uart.c
+index 8a61517d81f2..d344ad2023a3 100644
+--- a/drivers/tty/serial/mvebu-uart.c
++++ b/drivers/tty/serial/mvebu-uart.c
+@@ -864,6 +864,11 @@ static const struct of_device_id mvebu_uart_of_match[];
+ /* Counter to keep track of each UART port id when not using CONFIG_OF */
+ static int uart_num_counter;
+ 
++static void mvebu_uart_clk_disable(void *data)
 +{
-+=09if (!hk_enabled) {
-+=09=09cpumask_copy(dst, irq_default_affinity);
-+=09=09return;
-+=09}
-+
-+=09if (!cpumask_and(dst, irq_default_affinity, hk_mask) ||
-+=09    !cpumask_intersects(dst, cpu_online_mask))
-+=09=09cpumask_copy(dst, hk_mask);
++	clk_disable_unprepare(data);
 +}
 +
- /**
-  * irq_create_affinity_masks - Create affinity masks for multiqueue spread=
-ing
-  * @nvecs:=09The total number of vectors
-@@ -65,7 +89,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_=
-affinity *affd)
-=20
- =09/* Fill out vectors at the beginning that don't need affinity */
- =09for (curvec =3D 0; curvec < affd->pre_vectors; curvec++)
--=09=09cpumask_copy(&masks[curvec].mask, irq_default_affinity);
-+=09=09irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
-=20
- =09/*
- =09 * Spread on present CPUs starting from affd->pre_vectors. If we
-@@ -104,7 +128,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct ir=
-q_affinity *affd)
- =09else
- =09=09curvec =3D affd->pre_vectors + usedvecs;
- =09for (; curvec < nvecs; curvec++)
--=09=09cpumask_copy(&masks[curvec].mask, irq_default_affinity);
-+=09=09irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
-=20
- =09/* Mark the managed interrupts */
- =09for (i =3D affd->pre_vectors; i < nvecs - affd->post_vectors; i++)
---=20
-2.55.0
+ static int mvebu_uart_probe(struct platform_device *pdev)
+ {
+ 	const struct of_device_id *match = of_match_device(mvebu_uart_of_match,
+@@ -871,7 +876,7 @@ static int mvebu_uart_probe(struct platform_device *pdev)
+ 	struct uart_port *port;
+ 	struct mvebu_uart *mvuart;
+ 	struct resource *reg;
+-	int id, irq;
++	int id, irq, ret;
+ 
+ 	/* Assume that all UART ports have a DT alias or none has */
+ 	id = of_alias_get_id(pdev->dev.of_node, "serial");
+@@ -935,8 +940,14 @@ static int mvebu_uart_probe(struct platform_device *pdev)
+ 			return PTR_ERR(mvuart->clk);
+ 		}
+ 	} else {
+-		if (!clk_prepare_enable(mvuart->clk))
++		if (!clk_prepare_enable(mvuart->clk)) {
++			ret = devm_add_action_or_reset(&pdev->dev,
++						       mvebu_uart_clk_disable,
++						       mvuart->clk);
++			if (ret)
++				return ret;
+ 			port->uartclk = clk_get_rate(mvuart->clk);
++		}
+ 	}
+ 
+ 	/* Manage interrupts */
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-v08-290368f48291
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
