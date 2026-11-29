@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924853;
-	b=Qn5khO2sDeRwByquFWQ8UXRtnG/utp3wJ5lKT73l4CXbmQui/JKhJDgc7B/Hqiv9AZFu
-	 pJsAztL5yurhCFjPdiK2k9nX5q4fVtTHbh1uRL8AlRsgpAMEvbCNSzyr/K5oamoE4S7Ti
-	 RVKUiva3EWIWFT6OB6ICn0QmuU8P6QJcDDwylsgZORjqIuhcOFNvjJXhfK7UFQ32EI5xw
-	 myqxBnvY7tMw1QXKyS95H0+7fPUdh0qD/wOutMHDeYAaXpQal5E0E9ws1AB1uiFt6+SZg
-	 RsHiFKyOx6MAeQ8SuX5oUJiEK6nV98GpGwIKnNxzoyfQ7QufQfJc/DUzWaz3/zbOWTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924853;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795924995;
+	b=HlMfPG9hFuvRqVV/reTLq8v/LxIwhD2mOAgsWU+9YM9vNNyFH2b1a8anJXTcsLVsqetY
+	 1TQ1dBaNqNNc6WFRofD9i4l3rwtBBq/7i1DkZjvU8gyShcFFNOQQE24jDwovmTxLKday4
+	 fw2ulQprS8uMeFeMx5baTUXHe+Nrf1KkYIEPHh8UkMljgP98QQBsmMUurfK5HVLNkerbD
+	 8TKLttVvyhlQUtAX7RwpbbhcsNkI1WsPSaCAaroEOzKzPqS9Qsy4i2Gs6spVQ2iPyPIRt
+	 miFkoepXyqM241IUJ1hhvDLQrHff18n5/ZbJOPUhk3EPvQyvMMkurGdn92FsoER6kvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-	b=3LcdMsa41+RDZkwJeR+j4yHOnAg7ZG2cK2wX/vG4bHJlQSYz14SDFYV4RMqgnyBjXxZ3
-	 eF0WS10l6qJhbfkwudrK3US+MNU4IZq9PsDwTd365ij8r0Kl3JgBy0aF2wScs+Np1fHG7
-	 4hNdeidavezUv3Od/UeoJTJLRfuaf3Trr6+MkPvJ1mTtNUId1fTPOh9iODmtgwwiaEF7u
-	 chFiU2R47zoGBU9G2cGeJWfBMT6YI/twYF1EjQlEhtIX4qP8veaXciRth62qhI8L+uCTK
-	 RmJSMjmhBGHXJTTUH2mhHZ22NWH1/xYltNyoQsPBKRTi0oMV3h53dolzNdGovYGv64w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=fmpuwKvTEvz25eiKUujf6BSUV+Guj9Y/qJwb4i9yR2k=;
+	b=VNLVc2BXbNKxpgZVd9O9u6Ke/un57o5f336+O18AJLb/xaSH2EtIQ72mrLhFNwUiJm1c
+	 45k6F3yGfMjNR4VAsunY+HDiASlhc0r5Yycmt+8clzHGLjM3qS0MfDOm7o8kDBg1Ngsxa
+	 +H8LYy66CrMGLvYKeewGNGVqDTIFbsYxN79LTFMVAj2zhoMC02fcgNW9VqffnNfrAOuam
+	 cuL68obI0Im/nHl+yfey+blltWojhpWJ3UfqO1jC5S5VNvWWNp1FrrGX6aAd0RuU5uFcQ
+	 1qyMkprJIFmSOcDLwyrtks3uQtCrOCJ9NlKvYpxK4IPY3H81X5Is/RLk5xJJSspfv6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmPSUiSw;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GIyjzb3R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF543606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF543606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCBF8606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCBF8606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmPSUiSw
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92100b756b0so72064826d6.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:00:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GIyjzb3R
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4c685c751so81763607b3.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:03:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795924994; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sXtQDHDlRMhlpCFWLJNusZAGyOvbeWtcH0c2sDYNIVYiHyUOQ9Ww28Feg4GH/czg8J
+         EsmCRJpsLXwNBDhkjj0fsPZo/NOzDzedcOHCZx9N5xIrwRl86TkpJrn4hAwLM4rO7JDa
+         Ifw+7HcHRwMUogiuIUHaBXoBVzkv95GKJ/7KUbYsifrxoq3BgfbnJRw7GpRojDRWosMd
+         PutnaZSQ+SfM0GDkOdHh31Xd/COPrK8C2rNcT7Dz6MIxor2RM588lSjTmRcNc3EPEY7K
+         0LvfvkDBUq+KEU3gc4xKvZgbYrbyyATMldCnJbLRpdQddcnBJf2duv/EUVjUMvu0K4PX
+         gQiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=fmpuwKvTEvz25eiKUujf6BSUV+Guj9Y/qJwb4i9yR2k=;
+        fh=3CtgovqZf5c/1JKR3iAZp6QmbsNlMlpx4ZVnm5YpqdY=;
+        b=NAD6Xhfs0D8HkK7gaq0EQSe241ssEC0toEFn19HtnpGPjlAuU60UxZUeYJ584HBlU/
+         S/aLjCnURfImdyTeyyB3gAiExjGHZq49fwOSqRD9RZJuaKRn+XowqynOkUkyUTtf9gYX
+         PNP7m8K0npSO4vgaXeaO4cfW2mmsZ4tcPQ5Thh0Tk9QI98bsMrLirACpc3VCZ5NE1HZ8
+         mWbSLGfneMDLfDLSZGILmpAW5nsfMXyDhFTwVGp0U2J8AJjxlAzT5fQ+Yw30/uaIJg78
+         ikhhaiitLqjDRkdQ7n1DiJOAaSHkkD3/dJJQnkZzdTwSLCSXsWZ2SYNe85QI5Yb3xSDD
+         BzQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795924852; x=1796529652; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-        b=WmPSUiSwqjvPde4DY2NDIteej9veB+FGndYI6r8vwmUPKUCI4bypKO+cPdczrYWyNI
-         TNu3spxaGNP1ImA/WbdeKVFWkNQNz6oCyOyOxV+/CaTfI5uSrVw9xQUDYYSqY+Z7Wh6n
-         iw2dhduMhSR5KY9H2WVRXe9B2s+rfgrX3UhveC5aYEX39Qrf0XH/IuqZt2uErSjChz4z
-         uhYsGHUMEMlBtl0KFdwHfXxdAsMG1Ci7DgdkFfbnxPFDo+E3Ulz03PQUAJhLygu/VeGY
-         OFlKeY7VU/C+PiCVP8CsuVOH/bDRfTI8xzMpSCoFCYzgL8h07MJbJtHWl7KeMdNSAh1d
-         Ap+A==
+        d=gmail.com; s=20260707; t=1795924994; x=1796529794; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fmpuwKvTEvz25eiKUujf6BSUV+Guj9Y/qJwb4i9yR2k=;
+        b=GIyjzb3RF/UIqB4u94MLoT2/htwnCOOWh+ZI8BNrvQKnXlXyz16l/qHUa2nrZCxk9j
+         RNYPFOSuMpBKxHsEhAPq5bKs9qIYHqVFST9i3wIiFEg8l5CLL6tpSuwycO2T0EFs9uQd
+         C+/mIwndrpYRyL1LEUR7lC15TLLwuTVc/3qW4wY4I7YFE5b6pKuiIJ8P3V4KLSxKQkyu
+         TSgsOuiMC8vs34YibG7pfuZ9niA2iDEw3y/xLSLd/K0AayAgqiJNVGsYAl2AzDD69CX4
+         MjSYg4tMiBAMadsD/YB4eRgGTU9sslBIJQ1l8vmQWsAVDNXjjjCTL7eJpAD2poO0AiPz
+         L4hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924852; x=1796529652;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-        b=r6icagW5NstI0Bc8t2eiaeAgNymVw8l8VS+XunZaaIodeQxnWFNlaPcPPUkqMcdIh8
-         91esr3F5MMvWg+81R2JG/+7XzdxisbRXIO1c/rm1xlCLhUdkPb+NiboNHY2jTC8prTvz
-         tGw15E7ECouM5NGY+tgttOjyI/uhDcqqGe3XgEuWv7pCawsSADVnPx6BJBBLRIoagyuH
-         fhHDU5PqZ3+SUDjsVvzHAkpQfVieKhc+xfsBVDRMh5Yb9Pjd15ne2LLzlOHH2PevnuSA
-         liS/SpLsN/hfFYchv5Cri9NN6VIM0OxTmeaRHt6flTeZdeyQmvZ06hU9Sh5jI70cG55K
-         yXQw==
-X-Forwarded-Encrypted: i=1; AL+hErHtbvf9xukuMMgqnzO8W1YPsea+ErP4piqdf/yLAbsMxJcomZzIBazoT/a7Ip0VqdV/5W3eQiwfaxkTUI8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XaICS9X/juA3H5qlcpLjCwdP7NijpNGpn28DJU9XCDp3atkyE
-	TPsk0OFQSLfjRCjuMprda3gQH1uufnIt/NFdQoDz8ZKM/JPK9kpX5LJ7
-X-Gm-Gg: AZFdTZfswPJqHemoXetIsT+7SYqZyNCdvPYZh4KYCytrV38o6HuRRYNa/8bqqL5wrrg
-	HcGX8RSu8HzxehU3pw9vPXDNZsIbZjXg6oesL9DK67d5N+lZAIkXjPfVksmVHTo+qShIe9Y6zU0
-	GO35a3/lJdbZ7JPZUI2Ml3oqCDqPbuc+37n5vXnM/0lztJP4UoXB4h8DljuwKxXiitH3wQpnNJN
-	+OrLfqSZRuLwzJJJH8DkcRpHeEChtgplEW41iIYw3PXKGNUnlOc/0FoP1mQU7zkt1jraxt0q3SQ
-	OiZVS+6sfoE81UWKrC4HzhCrsjeG+YtF4u2TrTB2rSs6PwYMHkHo6tSREgJp8wJmYrQOqYaH3HT
-	pDZhXqrwRbLs9z4yUwpo5L63sH/3rh6E4QR549cHli3CjtHKwBS3N+KNK0HFABvZvIPtD7/T5Sq
-	mZ/3Zaa3SheG1KRTEp7cTQVskBZJW/oUc5AhDiVhQM4zUXQ/wcKbqUswWH6nG8sbsblY/KQKLsx
-	QRUnxc6KiRulS2sDhiqnIYfolAP8QywKllpysR6+zgSSGyiPHdU7+uYYv5DuAreJRR2kBDAbr/w
-	IlOMdQ2N+mX1V+KaFXxUmRQgT7ko5PNX4APqXRxdPDz+BviWvMByzKPBA46YIvyXvKdIBVDTeBi
-	VrbiN
-X-Received: by 2002:a05:6214:5701:b0:921:7c1a:5953 with SMTP id 6a1803df08f44-9217c1a5a29mr248977306d6.14.1795924851679;
-        Sat, 28 Nov 2026 20:00:51 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a058aasm255473836d6.33.2026.11.28.20.00.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 20:00:51 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-Date: Sun, 29 Nov 2026 07:00:41 +0300
-Message-ID: <20261129040041.37139-4-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129040041.37139-1-ndokutovich@gmail.com>
-References: <20261129040041.37139-1-ndokutovich@gmail.com>
+        d=1e100.net; s=20260707; t=1795924994; x=1796529794;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fmpuwKvTEvz25eiKUujf6BSUV+Guj9Y/qJwb4i9yR2k=;
+        b=o6xwh65M50yFpbAfwrLmoDFWbjRkKAhAPXqTkzDilvMklnT88AjTYiiIrxbwRZv0Y5
+         lNmTtyD091ntbAluDO7Q/AhTNCqGRijnqml79S8jaL0BVw/LL+dgwmixaPunnk4SRO52
+         bFz0tGpUe09s7UPq1OM3VvQJtsjfRtll833RLQU4pZRSXdikVmlmLG/6JFvCIjxRpFeY
+         /HE6R84k+DgksNo0NaWK6LDafh+8kpBxc6dHVGqhx8uSsBA+ELt5b6zNT66uAobfuLLQ
+         ebRmzjZHUT8VvuVul7VatXUrglcTU0inper6L+W9wCz7FoAgN/IIhsNFeWG8vlRL88lo
+         m24A==
+X-Forwarded-Encrypted: i=1; AL+hErEaRMgsAxSLqPFeO/dEBekBhDFXK5LEYK3d7wpCvbjsY6YkGfNdUuQ3R9iFqhqIoNdZ57RVLgGqALOtWi8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Zyr720EpZfLf3LK/W847bnebpEtRIrlepIT5qgCofPPhXBVDZ
+	CGZzar2Msckm+19qHbTYet527OM/TIfvoJD5AYy6usvv3tX+Xy0xqNHqvcYWzqITOe3jeze+f/L
+	2NrbChUrrDB9jWsBTmVhp//Ocnrz2KQ==
+X-Gm-Gg: AZFdTZdoFEMNYk+npaCEeN4kS7v+ka86FfDDCUX9w9IVpvS1luXDioW79tpEfniFwcs
+	UxfBas+aP9G5BVowtFbueKMdnyIo3Su4oXYdgp8+5GZ5kBDmPznYj9XY1M25N69zU0TDj37l+P2
+	2inXrwwG8Bg69fjhp/ZK+57L+jTzpdtV1zmIj0qUwsRqHZqFMbGgDyfqmaHNlvZ8qNcc7mQfbJ8
+	BbmqIY1GSq0AEaxtsaSwkv9atHir8DsisqVzYKkZre8XngfWoynE/uuJ54z18Vo+Pz0ZlOUeWDl
+	fhl2CKlLWK2dXqVLBlUjZnq8ZEunMOYRzNOZiM1KFyiCYaKC1WyjEnhuliejzmTfUHXtwVyK1C5
+	fBG7/UL7XR9LnJeBuFl92WEd7IRhLEdR+YD4W9HolmidqZkLEQ1CjeGXYsAWSG0y4hdS1pKiskn
+	DZR/NdnpYdj/OOCJE=
+X-Received: by 2002:a05:690c:29a:b0:8b3:5b88:a20a with SMTP id
+ 00721157ae682-8b5204a9987mr108562607b3.61.1795924993762; Sat, 28 Nov 2026
+ 20:03:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,44 +104,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261120-k5c-dt-v1-v1-0-d9681df67bc0@gmail.com>
+ <20261120-k5c-dt-v1-v1-4-d9681df67bc0@gmail.com> <0750993c-1f37-46e1-884d-a4d2cffc76f7@arm.com>
+In-Reply-To: <0750993c-1f37-46e1-884d-a4d2cffc76f7@arm.com>
+From: Rajan Yadav <rajanyadav0307@gmail.com>
+Date: Sat, 28 Nov 2026 22:03:02 -0600
+X-Gm-Features: Aa3M54pUVWp2uJSrFhJnDH-vFpv1JD6XEgQB4yfyaYTyJSla-XCJ4kgDGrXaJTo
+Message-ID: <CANxy8yTMfgoJXdqK+FY4kyZzv4M4y-5Bi4G=iRj9XVfd-ZpGRw@mail.gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, Paul Kocialkowski <paulk@sys-base.io>
+Content-Type: text/plain; charset="UTF-8"
 
-test_prot_none() stores a unique value in every page of a PROT_NONE mapping
-through /proc/self/mem, which is a forced write.  With the default
-CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
+Hi Andre,
 
-    not ok 5 ptrace write failed
+On Thu, Nov 26, 2026 at 01:05:26AM +0000, Andre Przywara wrote:
+>> Mainline has no binding for the AXP707. Its chip ID register reads 0x51,
+>> which U-Boot's AXP803 code accepts, it works with the AXP803 driver, and
+>> the vendor device tree also describes it as an AXP803, so the PMIC node
+>> uses the AXP803 compatible.
+>
+> ... as on every other A133 board, so please drop the lengthy explanation.
 
-instead of skipping.  Probe the permission for a PROT_NONE mapping at the
-start of the test and skip when it is denied.
+Agreed, dropped in v2.
 
-Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-mm/config, which applies once that fragment is merged into the kernel
-configuration; this skip additionally keeps an installed binary from
-failing on a kernel that was not built that way.
+>> Not described yet:
+>> - Ethernet: the board has a Maxio MAE0621A PHY, which needs a driver
+>>   that is not in mainline yet
+>
+> Is that so? In the v1.3 schematic that I am looking at, it shows a
+> Realtek RTL 8211F, and also the board pictures on the KickPi website
+> clearly show a Realtek logo on the chip next to the magnetics and the
+> Ethernet socket.
+> So what is going on here?
 
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
- 1 file changed, 5 insertions(+)
+My board's PHY at MDIO address 0 reads ID 0x7b744411;
+a Maxio MAE0621A-Q2C. I even checked the V1.3 schematic
+shows RTL8211F. I believe on my board the part was substituted;
+other boards may have the Realtek.
 
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index 31c06c72203f..5d9dd533a575 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -629,6 +629,11 @@ static void test_prot_none(void)
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
-+	if (proc_mem_force_write_probe(PROT_NONE) == PROC_MEM_FORCE_WRITE_DENIED) {
-+		ksft_test_result_skip("FOLL_FORCE write into a PROT_NONE mapping returned EIO\n");
-+		return;
-+	}
-+
- 	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
- 	if (map == MAP_FAILED)
- 		goto unmap;
--- 
-2.43.0
+> And besides, even if you have a Maxio PHY: how is this clocked? Does it
+> have an external crystal oscillator? Or is it clocked via some PWM /
+> clock fanout pin from the SoC? Only in the latter case you need the PHY
+> driver, with a crystal it should work with the generic clause22
+> compatible string. Once we get a driver, the code will auto-detect the
+> PHY ID and use that driver, for a potentially improved feature set.
 
+The schematic shows a 25 MHz crystal on the PHY's XTAL pins,
+and the SoC doesn't clock the PHY (the EMAC-25M gate is off,
+and PH13 is used for the RTC's I2C). With "ethernet-phy-ieee802.3-c22"
+and the reset on the MDIO bus; auto-detection works.
+With the generic PHY driver, the MAC failed to reset
+("Failed to reset the dma") on 3 of 3 cold boots.
+Debugging showed that after power-on, page 0xd92 register
+2 reads 0x210a. Clearing bit 8 alone (0x200a, the value U-Boot's maxio.c
+writes as "clock mode: crystal") fixes it, on 3 of 3 cold boots.
+So even with a crystal, the generic driver is not enough on this -Q2C:
+a driver has to clear this bit.
+
+The updates are out with v2.
+
+https://lore.kernel.org/all/20261128-k5c-dt-v1-v2-0-eac2647049cd@gmail.com/
+
+Thanks,
+Rajan
