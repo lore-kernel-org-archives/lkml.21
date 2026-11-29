@@ -1,101 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795943124;
-	b=3AGVOzQmOxgAHbVGZkZEF4pr2mrnoBVCWd6qkPLQ/V/w5cuX+xgWoHNnKYJ7N/up/xXO
-	 BVMnTa1yF5krUPmBk0WwXOk+808BYuRAVuEaAIlai5qR9+pFTcTNn7BMRALoFjHXnZ/n8
-	 tlpUewCm9A8F3yAx5oGSt/FB5uEY3iwgIDYv9jkY/rx2uCQUy8uu4aEauCcZGCuB1RXnF
-	 oN74qjuz2Vk1DqAsnPGyjs5Z75BGnn2Ov0Ev9W/xO62mrD6YN3oJ06TWfRkWNEBQvLspz
-	 jTcPDhV3Vz8Txna2MujeebIi6sbXIm0p1IqBog1t3UtawzENEjcfWxTY31H+KbIs2ww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943124;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
-	b=UWZID2LrkDODtNwTUG+XulVNHIJw+QuuL05eT6hjMhPD315eXcaCkZU/i7g9MbZEhaZM
-	 rvdxuNIg0n2PVGGnzBrCDSY1kuzU2pVnD4wefvwDhncux8kN8Sb84zovhqcA4pWgwNQny
-	 26BnOdnKq3qe1eNaeLKHXTQJ7RufM+M3umSc37cQZrPulZ0Guhz3azIdnTi1e082NAdUI
-	 uP+U+2DhfZVQPDk9vaOgVTaZ24E+WklX1RKGETPs9iRFxhegMaxY5pv6u9P3MJRL+PUv3
-	 4xA14U6080DGaYn7VQr3qpBD79R/944ShVrlPTJ2XwcUURBFFQx1nDJkUvej3OSvYXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8h7HHSf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.34.13
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795943126;
+	b=PQUfXpbs3Q+SDnYPs9Hc6UMG55rjiz9o7XHxln/+cqH5vLcpt/f/fw/sSxlgEFbGZjF3
+	 Y5B4fWHhG1JEaK2nKUQ5HBN/1HEKPmAMJplTyTQuXX/oJJiMnR6SC8NLmhB4w0qUopZ1I
+	 6fLYmFnaCc70gRbCgzmucal5t6T0fuUXB7IRIVvgw1jD91CT6uQmdrj0lq7UMuAlnVOOw
+	 gK8GHcCQhUUnK8rrPf/1GrPrg+cL+1pxd1kl17tzqy6iBl2H51bzcjXDV0Wh6PwCvZZ/C
+	 FpM/D1qoXNtkMHkvcbrdtAp6xMM06Ju+jF7Eyg+yQQdgrNLGa7/31wr2DyvHqrw+i9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943126;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Virus-Scanned;
+	bh=5ev/a8J9OgRq/oDN18qqWzyB//twILCfcVc0BmjbKI4=;
+	b=H4aKdUlJ22s6n3eUM6i5FS0/Ny9m4adIWvRTRAD+OAueQ/TPhvpYspyc86EuriMOsnSC
+	 fF1UDQdw40xSnXMju85xUpRfFrlCQy8K8l7SHKjymIoZwWG5ExmazVERIfpl/hm+G4AtP
+	 MbUY9tuZPuj9s4OTeKF1eWgY9IkgS9qibLPNKI170Td+hTi3Ffrj5AUcmwzjlgj0G6VUA
+	 giR1RcwMUcsKU98Nu09EVOU7o6VLCE65rj9vF17AImv3UP1/fKch5FLWZb0vtOJlYIoKp
+	 t1d1p7AcXN4IADYqyFxz257eJIQvNhDkozTbIt3eqlTgWbJ8UV8f/YY52N4GTZ13xPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	arc=none smtp.remote-ip=92.121.34.13
+Received: from inva020.nxp.com (inva020.nxp.com [92.121.34.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48B0606A685
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48B0606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8h7HHSf
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-380c28f9e35so10372044eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:05:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795943123; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lZ8ecWMeoQIT3PdwMyM68or52WD9zIXE4gFslKJ+CRIqrcl6+pzxrfCLce/YRh0q0d
-         S1WLewT2cwLni/bOTRj4Kg0yCAO9Roxb1v01gcedFALyiNW1ISK1f5OsB7ybcpgpPlV8
-         U8VjADi7Kq1aOFPQBjW3OSP0KbIjsQLByokGPMVBD1vUgM82RLVEts9iwgcvHHLwOnzf
-         twkQGZio9a1wRm+C0HlpEIJ/83w11+giy2ymWtK74FsyQMjTgNREo9sBwdgOCQmG4lWA
-         9b4BpXFoICU4Ui3inOT2nhyGqh4NE88PYgYGln4N+IypBVaUH2ON6ckNsKBizFVGl6We
-         a9YQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
-        fh=osQWLQQ5+ENYOrwB9lWyjIravgW+bCw2vtnwZMde13Q=;
-        b=JSj5jUNmWbxca98euAVr0xqBXPFk8N0hHYFNIRQASHzRvVlI7d+SKe/Ovfv2qh0u8F
-         SWVWSVatE+MleFP9+v0uV3cvuBLeQZHqMt6MK4XYtFg8YqJRWdQyQVTFRQh0PJg/Q3Cf
-         b7kV0GTS6zZbFgfhMmmgNjEiqoEJ2A8kvkP0pHeagTloXdNZi4rO3rVy+yp7Oq0mL3Xm
-         ikm7Mk3j9vGsmWKs/lYqoLXx4uOlXNuk2S9HW2vRXnQAlIWoNOEoGqjSLDsxfIWOPvia
-         Q19UTuPYdsN0+rKMOkvfddd2AkIeWyYiCBdP0LMAV28BytfPDIlffgnu6p7vifvmRXHU
-         3kUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795943123; x=1796547923; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
-        b=P8h7HHSfCBjHohZGdBt4LNxJbJx5PMw++1nFtEpp4amopHthRm7V+x48i9OXCYaVsU
-         zpp8KPEvOQsRjESFmrgFFG+tpOlou36k/YqFpIMZ6XqgF4Vwz3Eapgo/o0jpHvPisRnn
-         BGx0l9jP2Ie0ADn4/oUXb8OFaSRxygf/8vvO35sLpid3FrplADc3Yh2cWL2tuHItMSEE
-         6giY3gJPUCBFGZRLdrE8sA8wSIMh+QssIuNlg0vVjsg1GsM96nqUTmZWxgWKCk0MoNrU
-         7C4v6oNZ+/5k00FjXlk32zDvmE5MkayvQhvdv7AKjcKi6JDVjadH4dXTGgKNjnZ5wJ+d
-         Dtuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795943123; x=1796547923;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
-        b=AFDeLeWDIPhJ7qruplFYoICzyxqg3zmLltBgAWMSOuiqMq9D8Hdo+Ovx6ZZhEEeoyq
-         g4+L8QFF8mEp86bt1Scg96+po44vX/JkTr5oTkMNmEYbmLEEO6UPpry83mPcVO2jXh2I
-         OlgNGSiuWZOhgTcWTaaakz1Ld/rxdXQ3cnQUweMcVzza8ijw/GUEvu9WcAXBtWse56QD
-         t7ouMeSU1ciFUhBPwCXAzz7Tq17yRcrKyrpu2G2RV1eFXfya9HQOTia1tP8XARZKKlX+
-         GXKYm/PS2Og2C9FqIhVjJt2oeapdFwTmYY7eZPo15SCUgraw+x2VmU0OUEE1IolmYYvB
-         oTvA==
-X-Forwarded-Encrypted: i=1; AL+hErFalpA3zDVnKMK1+kAFWlZtDBqImTSg7r/Gsca5fZ2epBOQz0GX6Xhfcb74uIjD6TdwBVcbXm8lnhzSAJ0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99ntWoVSxkkihl5gClo4kLw29XBDC8EWUy+3TKxr1Fw+qs9Qeh
-	DtRWjRZ8XsWqam9QaurgEBUwJpxBZ780pm/El4zQOXXHWamYW3M1Cz+mpvQ/IjTrpTSFTt+JqPg
-	dPXiBDid4WY74nG5OlwiIti0kgCAQpvw=
-X-Gm-Gg: AZFdTZf2gsHDZ8h712PikbY7y2tqT3LMSJoFfWdhk3RGD5OVdv3Rj61pgeYh9n89kLF
-	KOCxfkHSDe8kDctM8fzkNvoPT6v2Y/wF6ulHLozEnx3kgGCduUCvQq7QzSs/dufZiCFOkibKt9K
-	qteoAutfphHrTqoWF8VRVotR/7RLiBF8/46MyGAJWCjVvPoFTrQjm2Af64s1O0TyGcbHdGObnPm
-	Go8F9Bvgw2uenzWWHNdQ+oslnikifutE4Wj0+xMBIqhv8nHk6Av3COGj8HkiEViQGaofQuwVEme
-	Mfa3wihETttphMiUWUx658SksefsHYuTGDOinurNmpRpBItF4mNufnqCkCboid+fblb3JEbhDQ3
-	Rs6ers5yVT9XTL1WKTZEOdYgDZPQYurckT+3D7sIh8XUrnxMSEFZXRDhM8cQ0gS2sGBUWsdk0ky
-	UozNx5D+4zmz5yezviYHJYaiTk/azpYg==
-X-Received: by 2002:a05:7300:cd86:b0:36c:a3ae:936e with SMTP id
- 5a478bee46e88-384b398741bmr42607182eec.5.1795943122885; Sun, 29 Nov 2026
- 01:05:22 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3973F60A2603
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3973F60A2603
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+Received: from inva020.nxp.com (localhost [127.0.0.1])
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id CC4AB1A0018;
+	Sun, 29 Nov 2026 10:05:23 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 6A6CB1A0002;
+	Sun, 29 Nov 2026 10:05:23 +0100 (CET)
+Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 3FB7918000B1;
+	Sun, 29 Nov 2026 17:05:22 +0800 (+08)
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: linux-kernel@vger.kernel.org,
+	linux-i3c@lists.infradead.org,
+	alexandre.belloni@bootlin.com,
+	broonie@kernel.org,
+	mfd@lists.linux.dev,
+	lee@kernel.org,
+	Frank.Li@nxp.com,
+	lgirdwood@gmail.com
+Cc: vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	aman.kumarpandey@nxp.com,
+	Lakshay Piplani <lakshay.piplani@nxp.com>
+Subject: [PATCH v23 5/5] i3c: hub: p3h2x4x: Add SMBus slave mode support
+Date: Sun, 29 Nov 2026 14:35:06 +0530
+Message-Id: <20261129090506.101213-6-lakshay.piplani@nxp.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,59 +66,561 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260930072450.61836-1-clamor95@gmail.com> <20260930072450.61836-2-clamor95@gmail.com>
- <179305276926.4032096.5720095014424223708.robh@kernel.org>
- <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com> <awtODF0eJU2Ri7ge@venus>
-In-Reply-To: <awtODF0eJU2Ri7ge@venus>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sun, 29 Nov 2026 11:05:10 +0200
-X-Gm-Features: Aa3M54r2ZwWacnBbVuTdA-_6LEZ6gyomTXG0hoxxA5_JkFCjHuIBWhiciIEOkLY
-Message-ID: <CAPVz0n2Cdqw+HjO+e4NMh+j52_FCuPYn8-X8jNzKAh149A-qkQ@mail.gmail.com>
-Subject: Re: [PATCH v1 1/1] dt-bindings: power: supply: maxim,max8903:
- Document MAX8922L and RT9524
-To: Sebastian Reichel <sre@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
-	"Rob Herring (Arm)" <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: ClamAV using ClamSMTP
 
-=D1=81=D0=B1, 28 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 23:5=
-6 Sebastian Reichel <sre@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> Hi,
->
-> On Sun, Nov 22, 2026 at 09:33:36AM +0200, Svyatoslav Ryhel wrote:
-> > =D0=B2=D1=82, 27 =D0=B6=D0=BE=D0=B2=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
-00:12 Rob Herring (Arm) <robh@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
-> > >
-> > >
-> > > On Wed, 30 Sep 2026 10:24:50 +0300, Svyatoslav Ryhel wrote:
-> > > > Document MAX8922L and RT9524, which use a similar charging control =
-pattern
-> > > > to the MAX8903. The MAX8903 is set as a fallback for both chips. No=
- driver
-> > > > changes are required.
-> > > >
-> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > ---
-> > > >  .../bindings/power/supply/maxim,max8903.yaml           | 10 ++++++=
-+++-
-> > > >  1 file changed, 9 insertions(+), 1 deletion(-)
-> > > >
-> > >
-> > > Acked-by: Rob Herring (Arm) <robh@kernel.org>
-> > >
-> >
-> > Hello Sebastian! May you please pick this change, it is schema
-> > adjustment only and Rob Acked it. Thank you.
->
-> https://lore.kernel.org/linux-pm/179418737983.1255445.1422508562467772507=
-9.b4-ty@b4/
->
+Add SMBus slave mode support for the P3H2x4x hub SMBus target ports.
 
-Apologies, I did not received this letter. Thank you!
+The hub SMBus slave agent can receive downstream payloads into target
+buffers and report receive events through IBI. Add CONFIG_I2C_SLAVE
+to support the receive path and forward the received payloads to the
+registered I2C slave client through i2c_slave_event().
 
-> Greetings,
->
-> -- Sebastian
+Signed-off-by: Aman Kumar Pandey <aman.kumarpandey@nxp.com>
+Signed-off-by: Vikash Bansal <vikash.bansal@nxp.com>
+Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+---
+Changes in v23:
+ - Rebase onto v7.4-rc4.
+
+Changes in v22:
+ - Reject zero-length SMBus receive buffers before reading the address or
+   forwarding events to the slave client.
+ - Clear stale receive-buffer and overflow flags before enabling the SMBus
+   slave IBI during registration.
+ - Preserve the controller-agent transaction-finish flag when clearing
+   stale receive status.
+ - Reject unsupported 10-bit slave-address registration with
+   -EAFNOSUPPORT.
+
+Changes in v21:
+ - Handle both receive-buffer flags independently, including on overflow
+ - Acknowledge only the overflow flag to preserve buffer-refill events and
+   report the affected port
+ - Initialize optional IBI support before acquiring the routing mutex
+
+Changes in v20:
+ - No change
+
+Changes in v19:
+ - No change
+
+Changes in v18:
+ - Rebased onto v7.3-rc1; no intended driver behaviour changes
+
+Changes in v17:
+ - No change
+
+Changes in v16:
+ - Always clear the software slave state on unregister: even if the hardware
+   IBI-disable write fails, log the error but still set bus->tp_smbus_client = NULL
+   and return 0, so a later IBI cannot deref a dangling client and call a freed slave_cb
+ - Use a heap DMA-safe buffer for the SMBus-agent RX path
+   instead of a stack buffer passed to regmap_bulk_read() over I3C
+ - Advertise I2C_FUNC_SLAVE when CONFIG_I2C_SLAVE is enabled, and reject slave
+   registration with -EOPNOTSUPP unless an I3C upstream device and working IBI
+   path are available (hub->i3cdev and hub->ibi_ready)
+ - Validate the IBI payload length and bound the target-port loop by
+   num_target_ports
+
+Changes in v15:
+ - Retrieve the hub context through the shared MFD data instead of replacing
+   the I3C device's parent driver data
+ - Rework SMBus slave registration and unregistration to use the shared
+   protected-register lock
+ - Report protected-register relock failures separately from the original
+   enable or disable operation
+
+Changes in v14:
+ - Clear receive-buffer flags even on SMBus receive error paths to avoid
+   repeated IBI storms
+ - Decode receive-buffer status using FIELD_GET()
+ - Fix overflow status value and explicitly clear overflow after reading both
+   target buffers
+
+Changes in v13:
+ - Make IBI setup optional and robust: avoid probe failure when IBI is unsupported and add proper
+   cleanup using devm actions
+ - Fix SMBus slave receive path: avoid over-clearing buffer status, handle unregistered ports,
+   and ensure correct event delivery
+ - Improve safety by adding proper locking around shared state
+
+Changes in v12:
+ - Add devm cleanup for IBI request/enable path
+ - Fix NULL pointer dereference before tp_smbus_client check
+ - Clear tp_smbus_client before disabling SMBus-agent IBI in unreg_slave()
+
+Changes in v11:
+ - Improve SMBus slave mode payload validation and parsing
+
+Changes in v10:
+ - Split SMBus slave mode support into a separate patch
+---
+---
+ drivers/i3c/hub/p3h2840_i3c_hub.h       |  14 ++
+ drivers/i3c/hub/p3h2840_i3c_hub_i3c.c   |  51 ++++
+ drivers/i3c/hub/p3h2840_i3c_hub_smbus.c | 319 +++++++++++++++++++++++-
+ 3 files changed, 383 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/i3c/hub/p3h2840_i3c_hub.h b/drivers/i3c/hub/p3h2840_i3c_hub.h
+index 883a5dbded8b..b9e1fca4a392 100644
+--- a/drivers/i3c/hub/p3h2840_i3c_hub.h
++++ b/drivers/i3c/hub/p3h2840_i3c_hub.h
+@@ -316,6 +316,10 @@ struct p3h2x4x_i3c_hub_dev {
+ 	struct i2c_client *i2c_client;
+ 	struct hub_configuration hub_config;
+ 	struct tp_bus tp_bus[P3H2X4X_TP_MAX_COUNT];
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++	bool ibi_ready;
++	u8 *slave_rx_buffer;
++#endif
+ 	struct i3c_hub *hub;
+ };
+ 
+@@ -341,4 +345,14 @@ int p3h2x4x_tp_smbus_algo(struct p3h2x4x_i3c_hub_dev *p3h2x4x_i3c_hub);
+  */
+ int p3h2x4x_tp_i3c_algo(struct p3h2x4x_i3c_hub_dev *p3h2x4x_i3c_hub);
+ 
++/**
++ * p3h2x4x_ibi_handler - IBI handler.
++ * @i3cdev: i3c device.
++ * @payload: two byte IBI payload data.
++ */
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++void p3h2x4x_ibi_handler(struct i3c_device *i3cdev,
++			 const struct i3c_ibi_payload *payload);
++#endif
++
+ #endif /* P3H2840_I3C_HUB_H */
+diff --git a/drivers/i3c/hub/p3h2840_i3c_hub_i3c.c b/drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
+index ef93c577a68c..c06a48a1f86b 100644
+--- a/drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
++++ b/drivers/i3c/hub/p3h2840_i3c_hub_i3c.c
+@@ -10,6 +10,14 @@
+ 
+ #include "p3h2840_i3c_hub.h"
+ 
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++static const struct i3c_ibi_setup p3h2x4x_ibireq = {
++	.handler = p3h2x4x_ibi_handler,
++	.max_payload_len = P3H2X4X_MAX_PAYLOAD_LEN,
++	.num_slots = P3H2X4X_NUM_SLOTS,
++};
++#endif
++
+ static inline struct tp_bus *
+ p3h2x4x_bus_from_controller(struct i3c_master_controller *controller)
+ {
+@@ -71,6 +79,16 @@ static void p3h2x4x_disconnect_i3c_ports(void *data)
+ 			 "Failed to disconnect I3C target ports: %d\n", ret);
+ }
+ 
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++static void p3h2x4x_free_ibi(void *data)
++{
++	struct i3c_device *i3cdev = data;
++
++	i3c_device_disable_ibi(i3cdev);
++	i3c_device_free_ibi(i3cdev);
++}
++#endif
++
+ /*
+  * SETDASA-configured targets are represented on their respective virtual
+  * I3C buses. Targets discovered by ENTDAA are handled by the physical
+@@ -192,5 +210,38 @@ int p3h2x4x_tp_i3c_algo(struct p3h2x4x_i3c_hub_dev *p3h2x4x_hub)
+ 		p3h2x4x_hub->tp_bus[tp].is_registered = true;
+ 	}
+ 
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++	p3h2x4x_hub->slave_rx_buffer = devm_kzalloc(p3h2x4x_hub->dev,
++						    P3H2X4X_SMBUS_TARGET_PAYLOAD_SIZE,
++						    GFP_KERNEL);
++	if (!p3h2x4x_hub->slave_rx_buffer)
++		return -ENOMEM;
++
++	ret = i3c_device_request_ibi(p3h2x4x_hub->i3cdev, &p3h2x4x_ibireq);
++	if (ret) {
++		dev_warn(p3h2x4x_hub->dev,
++			 "IBI not available, SMBus slave mode disabled\n");
++		p3h2x4x_hub->ibi_ready = false;
++	} else {
++		ret = i3c_device_enable_ibi(p3h2x4x_hub->i3cdev);
++		if (ret) {
++			i3c_device_free_ibi(p3h2x4x_hub->i3cdev);
++			dev_warn(p3h2x4x_hub->dev,
++				 "Failed to enable IBI, SMBus slave mode disabled\n");
++			p3h2x4x_hub->ibi_ready = false;
++		} else {
++			p3h2x4x_hub->ibi_ready = true;
++
++			ret = devm_add_action_or_reset(p3h2x4x_hub->dev,
++						       p3h2x4x_free_ibi,
++						       p3h2x4x_hub->i3cdev);
++			if (ret) {
++				p3h2x4x_hub->ibi_ready = false;
++				return ret;
++			}
++		}
++	}
++#endif
++
+ 	return 0;
+ }
+diff --git a/drivers/i3c/hub/p3h2840_i3c_hub_smbus.c b/drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
+index 611290f02f43..6877a7e28a24 100644
+--- a/drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
++++ b/drivers/i3c/hub/p3h2840_i3c_hub_smbus.c
+@@ -3,6 +3,7 @@
+  * Copyright 2025-2026 NXP
+  * This P3H2X4X driver file contain functions for SMBus/I2C virtual Bus creation and read/write.
+  */
++#include <linux/i3c/device.h>
+ #include <linux/mfd/p3h2840.h>
+ #include <linux/regmap.h>
+ 
+@@ -15,6 +16,177 @@ enum p3h2x4x_smbus_desc_idx {
+ 	P3H2X4X_DESC_READ_LEN,
+ };
+ 
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++static void p3h2x4x_read_smbus_agent_rx_buf(struct i3c_device *i3cdev, enum p3h2x4x_rcv_buf rfbuf,
++					    enum p3h2x4x_tp tp)
++{
++	struct p3h2x4x *p3h2x4x = i3cdev_get_drvdata(i3cdev);
++	struct p3h2x4x_i3c_hub_dev *p3h2x4x_i3c_hub;
++	u8 target_buffer_page, flag_clear, temp = 0, i, addr;
++	u32 packet_len, slave_address;
++	struct i2c_client *client;
++	u8 *slave_rx_buffer;
++	int ret;
++
++	if (!p3h2x4x || !p3h2x4x->i3c_hub_priv)
++		return;
++
++	p3h2x4x_i3c_hub = p3h2x4x->i3c_hub_priv;
++	slave_rx_buffer = p3h2x4x_i3c_hub->slave_rx_buffer;
++
++	switch (rfbuf) {
++	case RCV_BUF_0:
++		target_buffer_page = P3H2X4X_TARGET_BUFF_0_PAGE;
++		flag_clear = P3H2X4X_TARGET_BUF_0_RECEIVE;
++		break;
++	case RCV_BUF_1:
++		target_buffer_page = P3H2X4X_TARGET_BUFF_1_PAGE;
++		flag_clear = P3H2X4X_TARGET_BUF_1_RECEIVE;
++		break;
++	default:
++		return;
++	}
++
++	target_buffer_page += P3H2X4X_NO_PAGE_PER_TP * tp;
++
++	ret = regmap_write(p3h2x4x_i3c_hub->regmap, P3H2X4X_PAGE_PTR, target_buffer_page);
++	if (ret)
++		goto ibi_err;
++
++	/* read buffer length */
++	ret = regmap_read(p3h2x4x_i3c_hub->regmap, P3H2X4X_TARGET_BUFF_LENGTH, &packet_len);
++	if (ret)
++		goto ibi_err;
++
++	/*
++	 * The length includes the address byte, so zero means the buffer
++	 * holds no transaction and its address field is stale.
++	 */
++	if (!packet_len)
++		goto ibi_err;
++
++	packet_len--;
++
++	if (packet_len > P3H2X4X_SMBUS_TARGET_PAYLOAD_SIZE) {
++		dev_err(&i3cdev->dev, "Received message too big for p3h2x4x buffer\n");
++		goto ibi_err;
++	}
++
++	/* read slave  address */
++	ret = regmap_read(p3h2x4x_i3c_hub->regmap, P3H2X4X_TARGET_BUFF_ADDRESS, &slave_address);
++	if (ret)
++		goto ibi_err;
++
++	/* read data */
++	if (packet_len) {
++		ret = regmap_bulk_read(p3h2x4x_i3c_hub->regmap, P3H2X4X_TARGET_BUFF_DATA,
++				       slave_rx_buffer, packet_len);
++		if (ret)
++			goto ibi_err;
++	}
++
++	client = p3h2x4x_i3c_hub->tp_bus[tp].tp_smbus_client;
++	if (!client)
++		goto ibi_err;
++
++	/* notify slave driver about received data */
++	if ((client->addr & 0x7f) == (slave_address >> 1)) {
++		addr = slave_address >> 1;
++		i2c_slave_event(client,
++				I2C_SLAVE_WRITE_REQUESTED, &addr);
++		for (i = 0; i < packet_len; i++) {
++			temp = slave_rx_buffer[i];
++			i2c_slave_event(client,
++					I2C_SLAVE_WRITE_RECEIVED, &temp);
++		}
++		i2c_slave_event(client, I2C_SLAVE_STOP, &temp);
++	}
++
++ibi_err:
++	regmap_write(p3h2x4x_i3c_hub->regmap, P3H2X4X_PAGE_PTR, 0x00);
++
++	regmap_write(p3h2x4x_i3c_hub->regmap, P3H2X4X_TP0_SMBUS_AGNT_STS + tp, flag_clear);
++}
++
++/**
++ * p3h2x4x_ibi_handler - IBI handler.
++ * @i3cdev: i3c device.
++ * @payload: two byte IBI payload data.
++ *
++ */
++void p3h2x4x_ibi_handler(struct i3c_device *i3cdev,
++			 const struct i3c_ibi_payload *payload)
++{
++	struct p3h2x4x *p3h2x4x = i3cdev_get_drvdata(i3cdev);
++	struct p3h2x4x_i3c_hub_dev *p3h2x4x_i3c_hub;
++	u8 payload_byte_one, payload_byte_two;
++	u32 target_port_status;
++	const u8 *data;
++	int ret, i;
++
++	if (!payload || payload->len < P3H2X4X_MAX_PAYLOAD_LEN)
++		return;
++
++	data = payload->data;
++	payload_byte_one = data[0];
++
++	if (!(payload_byte_one & P3H2X4X_SMBUS_AGENT_EVENT_FLAG_STATUS))
++		return;
++
++	p3h2x4x_i3c_hub = p3h2x4x ? p3h2x4x->i3c_hub_priv : NULL;
++
++	if (!p3h2x4x_i3c_hub || !p3h2x4x_i3c_hub->regmap)
++		return;
++
++	payload_byte_two = data[1];
++	guard(mutex)(&p3h2x4x_i3c_hub->etx_mutex);
++
++	for (i = 0; i < p3h2x4x->num_target_ports; ++i) {
++		if (!((payload_byte_two >> i) & 0x01))
++			continue;
++
++		if (!p3h2x4x_i3c_hub->tp_bus[i].is_registered) {
++			dev_dbg(&i3cdev->dev, "IBI for unregistered SMBus port %u\n", i);
++			regmap_write(p3h2x4x_i3c_hub->regmap,
++				     P3H2X4X_TP0_SMBUS_AGNT_STS + i,
++				     BUF_RECEIVED_FLAG_TF_MASK);
++			continue;
++		}
++
++		ret = regmap_read(p3h2x4x_i3c_hub->regmap, P3H2X4X_TP0_SMBUS_AGNT_STS + i,
++				  &target_port_status);
++		if (ret) {
++			dev_err(&i3cdev->dev, "target port read status failed %d\n", ret);
++			continue;
++		}
++
++		if (target_port_status & P3H2X4X_TARGET_BUF_CA_TF)
++			regmap_write(p3h2x4x_i3c_hub->regmap,
++				     P3H2X4X_TP0_SMBUS_AGNT_STS + i,
++				     P3H2X4X_TARGET_BUF_CA_TF);
++
++		/* Service the receive flags independently of the overflow flag. */
++		if (target_port_status & P3H2X4X_TARGET_BUF_0_RECEIVE)
++			p3h2x4x_read_smbus_agent_rx_buf(i3cdev, RCV_BUF_0, i);
++
++		if (target_port_status & P3H2X4X_TARGET_BUF_1_RECEIVE)
++			p3h2x4x_read_smbus_agent_rx_buf(i3cdev, RCV_BUF_1, i);
++
++		if (target_port_status & P3H2X4X_TARGET_BUF_OVRFL) {
++			/*
++			 * The helpers handle receive-flag acknowledgment. Clear only
++			 * overflow here, as a released buffer may already have refilled.
++			 */
++			regmap_write(p3h2x4x_i3c_hub->regmap,
++				     P3H2X4X_TP0_SMBUS_AGNT_STS + i,
++				     P3H2X4X_TARGET_BUF_OVRFL);
++			dev_err(&i3cdev->dev,
++				"SMBus receive buffer overflow on port %d\n", i);
++		}
++	}
++}
++#endif
++
+ static int p3h2x4x_read_smbus_transaction_status(struct p3h2x4x_i3c_hub_dev *hub,
+ 						 u8 target_port_status,
+ 						 u8 data_length)
+@@ -233,8 +405,149 @@ static s32 p3h2x4x_tp_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs, i
+ 
+ static u32 p3h2x4x_tp_smbus_funcs(struct i2c_adapter *adapter)
+ {
+-	return I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL;
++	u32 funcs = I2C_FUNC_I2C | I2C_FUNC_SMBUS_EMUL;
++
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++	struct tp_bus *bus = i2c_get_adapdata(adapter);
++	struct p3h2x4x_i3c_hub_dev *hub = bus->p3h2x4x_i3c_hub;
++
++	/*
++	 * Only advertise slave support when the upstream IBI path is usable.
++	 * Otherwise reg_slave() returns -EOPNOTSUPP while functionality()
++	 * reports I2C_FUNC_SLAVE, which is inconsistent for callers.
++	 */
++	if (hub->ibi_ready)
++		funcs |= I2C_FUNC_SLAVE;
++#endif
++
++	return funcs;
++}
++
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++static int p3h2x4x_tp_i2c_reg_slave(struct i2c_client *slave)
++{
++	struct tp_bus *bus = i2c_get_adapdata(slave->adapter);
++	struct p3h2x4x_i3c_hub_dev *hub = bus->p3h2x4x_i3c_hub;
++	struct p3h2x4x *p3h2x4x = dev_get_drvdata(hub->dev->parent);
++	int relock_ret = 0;
++	int ret = 0;
++
++	/* The receive path matches a 7-bit address only. */
++	if (slave->flags & I2C_CLIENT_TEN)
++		return -EAFNOSUPPORT;
++
++	guard(mutex)(&hub->etx_mutex);
++
++	if (!hub->i3cdev || !hub->ibi_ready)
++		return -EOPNOTSUPP;
++
++	if (bus->tp_smbus_client)
++		return -EBUSY;
++
++	/*
++	 * Discard data received while the port IBI was masked. The flags are
++	 * write-one-to-clear and clearing one frees its buffer; bit 0 belongs
++	 * to the controller agent and is left untouched.
++	 */
++	ret = regmap_write(hub->regmap,
++			   P3H2X4X_TP0_SMBUS_AGNT_STS + bus->tp_port,
++			   BUF_RECEIVED_FLAG_MASK);
++	if (ret)
++		return ret;
++
++	scoped_guard(mutex, &p3h2x4x->protected_reg_lock) {
++		/* Unlock access to protected registers */
++		ret = regmap_write(hub->regmap, P3H2X4X_DEV_REG_PROTECTION_CODE,
++				   P3H2X4X_REGISTERS_UNLOCK_CODE);
++		if (ret)
++			break;
++
++		ret = regmap_set_bits(hub->regmap,
++				      P3H2X4X_TP_SMBUS_AGNT_IBI_CONFIG,
++				      bus->tp_mask);
++
++		/* Lock access to protected registers */
++		relock_ret = regmap_write(hub->regmap,
++					  P3H2X4X_DEV_REG_PROTECTION_CODE,
++					  P3H2X4X_REGISTERS_LOCK_CODE);
++	}
++
++	/*
++	 * A relock failure does not undo the IBI enable, so report it
++	 * separately and keep the callback result tied to the IBI operation.
++	 */
++	if (relock_ret)
++		dev_err(hub->dev,
++			"failed to restore protected register lock: %d\n",
++			relock_ret);
++
++	if (ret)
++		return ret;
++
++	/*
++	 * Publish the software state only after the hardware IBI has been
++	 * enabled successfully.
++	 */
++	bus->tp_smbus_client = slave;
++	hub->hub_config.tp_config[bus->tp_port].ibi_en = true;
++
++	return 0;
++}
++
++static int p3h2x4x_tp_i2c_unreg_slave(struct i2c_client *slave)
++{
++	struct tp_bus *bus = i2c_get_adapdata(slave->adapter);
++	struct p3h2x4x_i3c_hub_dev *hub = bus->p3h2x4x_i3c_hub;
++	struct p3h2x4x *p3h2x4x = dev_get_drvdata(hub->dev->parent);
++	int relock_ret = 0;
++	int ret = 0;
++
++	guard(mutex)(&hub->etx_mutex);
++
++	if (bus->tp_smbus_client != slave)
++		return -EINVAL;
++
++	scoped_guard(mutex, &p3h2x4x->protected_reg_lock) {
++		/* Unlock access to protected registers */
++		ret = regmap_write(hub->regmap, P3H2X4X_DEV_REG_PROTECTION_CODE,
++				   P3H2X4X_REGISTERS_UNLOCK_CODE);
++		if (ret)
++			break;
++
++		ret = regmap_clear_bits(hub->regmap,
++					P3H2X4X_TP_SMBUS_AGNT_IBI_CONFIG,
++					bus->tp_mask);
++
++		/* Lock access to protected registers */
++		relock_ret = regmap_write(hub->regmap,
++					  P3H2X4X_DEV_REG_PROTECTION_CODE,
++					  P3H2X4X_REGISTERS_LOCK_CODE);
++	}
++
++	if (relock_ret)
++		dev_err(hub->dev,
++			"failed to restore protected register lock: %d\n",
++			relock_ret);
++
++	if (ret)
++		dev_err(hub->dev,
++			"failed to disable SMBus agent IBI on port %u: %d\n",
++			bus->tp_port, ret);
++
++	/*
++	 * Slave backend removal cannot be rolled back. Detach the
++	 * callback-visible state even if disabling the hardware IBI failed,
++	 * and return 0 so the core completes teardown; the failure is still
++	 * visible in the log above. etx_mutex serializes this with the IBI
++	 * handler, so later events are acknowledged without invoking the
++	 * removed client.
++	 */
++	bus->tp_smbus_client = NULL;
++	hub->hub_config.tp_config[bus->tp_port].ibi_en = false;
++
++	return 0;
+ }
++#endif
+ 
+ static const struct i2c_adapter_quirks p3h2x4x_tp_i2c_quirks = {
+ 	.flags = I2C_AQ_COMB_WRITE_THEN_READ,
+@@ -249,6 +562,10 @@ static const struct i2c_adapter_quirks p3h2x4x_tp_i2c_quirks = {
+  */
+ static struct i2c_algorithm p3h2x4x_tp_i2c_algorithm = {
+ 	.master_xfer    = p3h2x4x_tp_i2c_xfer,
++#if IS_ENABLED(CONFIG_I2C_SLAVE)
++	.reg_slave = p3h2x4x_tp_i2c_reg_slave,
++	.unreg_slave = p3h2x4x_tp_i2c_unreg_slave,
++#endif
+ 	.functionality  = p3h2x4x_tp_smbus_funcs,
+ };
+ 
+-- 
+2.25.1
+
