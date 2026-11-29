@@ -1,122 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795989909;
-	b=rxQrTfrkph2jhJ8Dx6tiD8f4q3siXjdksCkybcKOC4TooYtVefLf+btu9Gv6JP+FHn0F
-	 BdbiNAfVKRnVPfazCiep6uBVe8ehWfgU4mcQ4A87r+qzoXQWqgRsNpkRWFD7/61dwCrwt
-	 7GTJ8weT9jCedDhoLgu5GIMhTgYRS4eFb4HvWgVwS519mOY2oJommUkStMfq7IP1zLABQ
-	 yM0ecfRn7dwz3+g6pyHbbZIHfXxRKQgt73/DcZqtQIpurpcFeipI27iLyhBRisO4k/zNe
-	 J/6lRXOrv6+fy3bCcjuYcx55chdLW5YWaa8ZcDPf90ED3g/m24aF2hNHYXzUzNxVImA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989909;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IzwngvWf9wzwD4ZWfeXVELVLQmm60Hh0gzLlcDOT1mg=;
-	b=OiBD3TBU806BM80DygeVi3tg2GK4We0IIPI+Nz/ZuRHiZyE401jMv1oaWQdxIDU99gZ9
-	 ih+Syq2K77CkHCjj1yJ34p/Fh53S75AQNXtbrxMmz332ipB/l6Kk40w2NJEsb1qHiq7Tk
-	 J14W44MnmYzLd4pBodkE2XHpUrKTEnIaByGaAxZxD6cl7KvLZR0hsTW04Q7tkDu4d0F+H
-	 u/xZ0yy2Zdap1STr16QE8ohszpWtE4nZvLJlt+L/eQPFdOGMXx0m/QIUbfzVmJy5raBG3
-	 KRB/otHN0rzcbQGcc0YSn3AAYTwIE4ou0oKGQibXjDz4fSe3/cA1Top23J7O5OiuDRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VqTqZj6c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.36
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012036.outbound.protection.outlook.com [40.107.200.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795989936;
+	b=FeEmZvHeHIM02niaWzih7x5wWNy9cGgzBRY+Vx9+sFKggu5CTnY1SUMYKVuluVP56kTB
+	 ahVlCVU9SWdwq/BbsvTOapYPBn0Vt5nXh7tAM2JOH86BuqHb0D2LwFAx5sf+vNDYM7UxZ
+	 bddogU0GW9tdObzqo7umCLbxytMZAnye/5Klm76fO5xLf1V1SHDFXl5+fDow+nOgmMaqw
+	 /FW8ldfT+tUIf6vDS2z2jg3t1Fl7LWnXxoT7sJiV5706stHtaZj35P2aUr1blgqL7MUi7
+	 seGmuT8yCo2HqmeYTbXUufbK7hvGT0sKBg3NqL5S4OixAStpQTZADg989bLENQTt2Iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989936;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=XxtTA0Krgl/jryN5J2dzmwCRI/8NqhT9kCj3KIQV4tQ=;
+	b=G9OG2ue+2A6NJ/Yxd+3evoodznWQTb6/lb0e9qP8R7UUeyIWGB7HUlPVSeb1LdatPbtZ
+	 pKDtsehrjx0QXLPMaxx+T98oBzHsRtwS4OnSImauOS/ykC8sbxvOGSQwJ+3WJHePN/eld
+	 QmMisnpeDMfwFucFgoxt6TTgj0y942oGBjEzvuUxt2ZuZ5Dhn8e+M4wanzgqrLFRm4yZt
+	 U+rP1FkJmWkm1zUJn1btEHXAiRslp7PIixZ9386IaUoVJQLa0A7k2g2Yfz7m1MndydUQS
+	 yWTYLJVlsjM5K8Wa8hzQmiRFLczxpAhkOMcKjffIghU6U89VbfwZrT8EjQUddIOmObg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uYQKMqq2;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C81606A31C;
-	Sun, 29 Nov 2026 22:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09C81606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB96606A6A6
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB96606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VqTqZj6c
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wGn0kf7S6Vzj6mHxMx462cl5oLcpEgSQoH+JNR0A7r+gCVy5kF+ImIeao9mPESa5fhCI65MkcB8lcxLNKfgRzdL1VqrIIUQ7/HLqKQapKF+aq4vQWWHhGWsVcJPcOja6482UUgMuREwwH5/7U2S5ltK4FFLw//JLNtueT0PuJeg9FqCS9E2X2wXCHtHaXuoF+AIKCXmaC4UcpQLtXAAj5UCdqvgJWeEEuWILnzKpmCZEU8/nMl47h96PaXDjSdUXLSwDcc2nm2jkQZiKGnQyZMmim8P0CvfqQy+fBXJxYe6+Bfve/6haitJaIno9uPQ7U42Xnt6+ZQ2COM0D23Y86g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IzwngvWf9wzwD4ZWfeXVELVLQmm60Hh0gzLlcDOT1mg=;
- b=nl4dviGo6eYvamxIwUKsN26Yup22WDGhJvUdHZo1Qm2BRMrW1y+Kc/wEdSFVa/QRRkL7PNNKnhMYwYXjuRTPUvSZ9TKg4f90eQ3MfnRjssA49U/kG4i3o4RjzblBq2nAf7d4kR7SRWHac+x3oQyUxvOHdp1g57i2BzGbc2sSnzQNHiKk0GBMA1uyZcO9qAM6jtD1vqlPW6ptW6IHz/YtSeSBOoHQhfV9cK3dgvFtyBqYbw9uLneMWeRPbA7IOeabytSDF74LwmC9cWhdqCilu6AiXU2a2zfMjIbZz5mls5g6A6a2zWUO/X/zmhkXPg3v6huZyJqyuLPTKrIkCzNJUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IzwngvWf9wzwD4ZWfeXVELVLQmm60Hh0gzLlcDOT1mg=;
- b=VqTqZj6cpHZy2h8z+2+4MraZXK1fgp+RW2oVe2oYjhM8vumtaWUlnddNPpLjvbkuK99+n1l5IPeGufM/orE3HpQ4qyBwcg/RxjBlAvLFc14NfzsYTggpF9DzQIhvcXvdHVhLK3lwwyLNFOIhpK6M58pFNUim+eiG1K1KpY3Pckq3t4c3BAnONjINJqEto1XV8LgOTSZgZ+1RvNGYNjVb5uhOL2p4AEyibJIFnS46qZpqg3m6kXL61jL5PqNBh08PXT5G7p9KMQUu8pC/NuL37ClYgw1DUGRe8c3zBA6hnpwCGh2iuYqXWG81x0/tFYBjbfs3Z9w9AqYTz6lhbJuM5w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by IA4PR12MB9762.namprd12.prod.outlook.com (2603:10b6:208:5d3::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 22:05:04 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 22:05:04 +0000
-Date: Sun, 29 Nov 2026 17:05:02 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <awyhjqBjtnHdsNby@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
- <awuVms9ASXmn3Get@yury>
- <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128202010.18f36e612d57eda194a6c534@linux-foundation.org>
-X-ClientProxiedBy: BN9PR03CA0704.namprd03.prod.outlook.com
- (2603:10b6:408:ef::19) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uYQKMqq2
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862a5b64755so5484492a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:05:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795989929; x=1796594729; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=XxtTA0Krgl/jryN5J2dzmwCRI/8NqhT9kCj3KIQV4tQ=;
+        b=uYQKMqq2i/uLIPG+9+fZnpiOSkAo94l9ZH3KbZEEkUkJ0kDIAXjoVmIb5bHFf0w2HG
+         leixTAXOCoCo7qLFnURdlJD5ImqonqEWhhHWaMjKFiHWIV7Fr+6Y4uGcqXKkUZSLR7j5
+         J9Eyzh/8UFFB+3erq/UrgVVkSrrIt2659ZqNcDdoI/8v7Ap9XS9oRESXFlmlhA9f543M
+         HpFrd3c0NY5h14PZ6KtCOs9JNMQOriLfbVa+trMMLGmMZWsiSEK8LTRiTIuLgMkYKON1
+         UScwQ47twRsSROadZuqgxaxSHQaeOUTi39XcEyargFDP38gj7gZXWjBwCvVa3SLN1R2H
+         iUgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795989929; x=1796594729;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XxtTA0Krgl/jryN5J2dzmwCRI/8NqhT9kCj3KIQV4tQ=;
+        b=G0jIqYyDcUipZ7GtRxpv/yED2y+VA+Jwjxw04RBjD0OHzplE2uQU5sqX4LN6p/Kqbm
+         425dcwb74nAfbpFzvm6dfpjdkWDcKuX3IRhOLQ62+bYeR+2m0lni+V3J/kh44t/APNLL
+         vt2lsOmivaZR+w1jwfbkbvwKqpShLWTnPcbfl9lys+DRQChcFRY6KBcj772nzkC/l8um
+         1Q8zZ9SBmc48ebpEsMold9n6Yc4g9zL1ek/OKlB+oX1lcYGEWi/pO8TXNVhzabqXzLcl
+         U6qOkojRi/hAIFAjwbuDIa7YJp83abs4oMKtvIx78rMoYp117VwMwiPY0oMb7P4Ee/aD
+         LooQ==
+X-Forwarded-Encrypted: i=1; AL+hErHMsQ4dcwXSPKGYcuDCAP6xz3sT9recdYpgOhRTOeGlk7xlojTNEeKllaeC/JubXhj8OhP+KL1hmwgBnGo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/LSzVvLHexRActxrDNWQhXEs+8Lr9ju77xaJbvY5MBj1uDhz/J
+	GqCEwj4cAgLccWTHJhwPuA69ch5U7pECUaYD2YA+Rp6jrurZisc8LJw=
+X-Gm-Gg: AZFdTZdjAw6RQ1s00pE7AMQho2xi1QcIuzo4aL5zTktKupaHOrWK65XN9/vE2HoStiQ
+	qV1TJJIt1rKAkm+97gJ2qbtjyaThTekRJllmB8kQPQPS5B4wdHyyGmww3kAfAh4MT8k9J5mDT1j
+	MU44GdVCkknr98IUE5Z8ptFSRgy+Y5MTvMbgT1ceXldkWeDIXmQUmqs4TPDlAlUnQlgF2jD/6q8
+	pLz072aZSyiiY7FOYK4mzAtrbAhiHivwVnd8E2ngEA2rCWHClTQ9TtOqjYRjVsMEkMM06eCIRGX
+	a789lmeA7xMxpyyTOLQ72tqpJdexm4MlVZhe+krJNvJAaJDiVR1Y8/usBqzJhxUz6aMRX8T39Uc
+	PIcc90d4mgtRI2hny7l1E49ZO+QrzeyuyfkNgjCRAkhEEbqLpJh3LmqkL1dDZWVH8qB7WjGV+ha
+	cfHs0DWnRc4aCIGwJfxKSsL70jkufMDDh4Jqi1ti99IcVm4v1Y3rRNDKEBBzZGDxATBON8Mi1lk
+	U4dE1faAO8xLoRkoJWHXVzNnZsMnMJOX4jcef2Ypr5W6hnDEgY50sa5z8eh0hlxRZUJ2X1rxuFl
+	oTt+PcgdsmQELkN13cDh+55ysapdbOuX3yXP15AD1Nb5Bx+DGOoM5KE6PSYOFnHJ3NwSkqZwl/4
+	i+mEJ938tm3cWLg2y0N7yALv1PEeckneuenwALxU6Gt3zdj5WjZFLqPP4HSlV9YsscoHhXaVRYN
+	MQCsI4+IPNUJ1r
+X-Received: by 2002:a05:6830:442c:b0:862:b3fd:327f with SMTP id 46e09a7af769-863157869a3mr35655548a34.19.1795989929231;
+        Sun, 29 Nov 2026 14:05:29 -0800 (PST)
+Received: from [192.168.75.157] (162-232-235-235.lightspeed.livnmi.sbcglobal.net. [162.232.235.235])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639242b7eesm6333332a34.24.2026.11.29.14.05.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:05:28 -0800 (PST)
+Message-ID: <e531f7bb16aec43d03a3528508907488772424c9.camel@gmail.com>
+Subject: Re: [PATCH 1/1] xprtrdma: Post small RPC Calls inline
+From: Trond Myklebust <trondmy@gmail.com>
+To: me@andrei-z.com
+Cc: anna@kernel.org, linux-nfs@vger.kernel.org, cel@kernel.org, 
+	jlayton@kernel.org, neil@brown.name, okorniev@redhat.com,
+ Dai.Ngo@oracle.com, 	tom@talpey.com, linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 17:05:26 -0500
+In-Reply-To: <20261015124826.2962950-2-me@andrei-z.com>
+References: <20261015124826.2962950-2-me@andrei-z.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,378 +103,456 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|IA4PR12MB9762:EE_
-X-MS-Office365-Filtering-Correlation-Id: 72a6f761-982c-48a5-ef3f-08df4e64d244
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022113327099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	+bOUlBI34sL+gfb04gHWdKa5V23ZINU14pLWWFn004yCkFHedpxfCl/JhquocE/JplfQGV512c1fNrti9OiPf9kefEA8bCy71B7+FBgJmTInwuU9Eb9CMdmLIDhSRCVn143UbtOZRaLCsDrU1gQE+LcpJw1IsySwTfTnkCAJMwEZ4KU15YEfncKuGb1hJgtTdtC9iHmjjnhdpAPRE4Az1mqPnRVd4JKjvivzysSroNxzrj4sshn6hPnbIrFd+rSbnK0kyWaU1clfHgpCdRNPVyK/HWiMJ1cXs1pyPcwBqAFmii22rHQgQLVNn8S0gQmusxK+xbXDLiU7u9A2fQD/hAolD+TEbxF8EpQecW6XGC0zlbcGuWFyEvavDG9EqySLNXGzmCp5AZc/lMU68Xle55GN7HdeEuabyg2h16buU1tkVa6+NGADeZENNac/gkJgRB/dXuvS0b74pndET3mhTXBYBTRo3pFBKgXdvLf40YywpCIsRrveEBjXRyG2caNMz5k8UdYaPHk4xfnd7yGC6Jb8mLtyYCABZaU+NOiEvN4D3UozkTRSOxNqE0BjhqpEC8QR34C5i+i7skY60aSbNTR/0gDywb+GgnWR6dhFrsTrmOCgqQlZUWxkjclZxCZXR8csfooET+JoeXnT7DYem/Rxs4U7hDNjcayDWRQa4HA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xiGwWY/MBoFPZaRGEjiAtZlKRmMMCo52emY/T4YCKcm5lpn42AJNRnnKptUa?=
- =?us-ascii?Q?IToVHhk66/K6twGnvoqZJ/MuRSI29NXePPrUY8VHX0oH/B5J/rfCZX0YPQRO?=
- =?us-ascii?Q?adcoFYHOI0DcNh0n+pLpzT6c+PglEHr8PhRCmKoNk7nNZ0ppkLBOCfy9OV9r?=
- =?us-ascii?Q?Pwe30oWQDNYMEmw+uf6nE1Irq5ksBbPis2LUl8lMTQFJdtiWwdY/Yicuc3yh?=
- =?us-ascii?Q?cv1m/ykkQefuqrwsrjdz/QJ7stgdeuUOsKqpYyu6w5bQfHpI5dfw5wO9E4yO?=
- =?us-ascii?Q?6cFpAxUwPVi0pkcZlFVSzqoaAYWcgZYIySg5NhxXtJ1s8QlQWk9wkhdM12Ln?=
- =?us-ascii?Q?8V+gWoRxgWKgu7xdFVTlVtb1p5Npj/sluW8iOdXDoy9bfo/Gl7vuiiHSPPik?=
- =?us-ascii?Q?wg2bj2nMAVcP/OPiyUzvhpHSWRmA/IahXUyPttVtAPSWbP9Z7LEUGRXm1VaG?=
- =?us-ascii?Q?299cwjUMlnIxLWn+4uq4JgEQP8qpE69JW1yLOLEd61ZbB/BhAbtxCkmw565f?=
- =?us-ascii?Q?/Fo0H9xWsdjTxjJVStZSbqJLqar3HAfWokk7Cm5jMXQuK3kys5ewbhFuAHow?=
- =?us-ascii?Q?iUNHHiCksQLlehh803wo7g7C3jPq7bCKAXHAghfU+UVYDz9kZaH3pL/S6S19?=
- =?us-ascii?Q?sYZqFsvZH+tds1DVEm5mGTfOn6PsQm0fLQzTpOFugwTyMFoFfS8VDy5rSNET?=
- =?us-ascii?Q?VDyBy1pWp4XjrbzTWC6LqtqAjTgq63ImU+srLJ2HCjX8DN7ujMQUHjFY+/3w?=
- =?us-ascii?Q?IFTwy7yu+5iW+ZXpj5vWZXDkEl1dfN17DkmDSevYccDUi/mRdYe3EO3pnvok?=
- =?us-ascii?Q?FhfsPBumRK/Ij4X16PSn+d7jR7YsawwVB9NZX88t/8dg1x3xBI7gJJU+XFRl?=
- =?us-ascii?Q?+1pkK2SHjrv1J5ZawXysJinyUz3wboSgKoytH6QPSCcgQ0dhuvdd6aPFnN/u?=
- =?us-ascii?Q?XnvYmiDUBQAuwqc2arS5vXUCrJgSmctrSww7jrP893UfUmdcP45LPuj2fqjv?=
- =?us-ascii?Q?zkEidQ6Kky6HJZOdr1U0A/4pGcLhH7+sP3VjEqBsZ4s1Et83+F1V6uAik5qe?=
- =?us-ascii?Q?uhUl8ZNVFPF+K6nQMPZlC0vKVNCoNEy9DRz/PE5hbPxwCZl22ySai8CGMtUC?=
- =?us-ascii?Q?8NKD/xPMELJuOLTvSsEKlQsRjx1m97d9Du9Ye7GTM6qupUyJarU5YhTheMTQ?=
- =?us-ascii?Q?JbecwNLpCREr3ujJXKQTAtAfin5ybLXCSz7wJ+8fXnkc4Y9spF5+9m7OW72d?=
- =?us-ascii?Q?4QKUjKqqgLKmvOv4ULW83RbjsGAWJJkOVdV6QhV1Qw0hW1ki0wjGAP0sKDZ6?=
- =?us-ascii?Q?nV4gdvXkGS2KngXt3ExLNDKGi+CYpH35oqsmdF37y2nokDe+YAvfl2RzqD+J?=
- =?us-ascii?Q?2r9pHelmDX5C/QSNf+458tWfDh2gPX4evSSfKHrVMy0se+tIhYg/gl/Cxcqb?=
- =?us-ascii?Q?Dalu71t5XyU7y1cn2P3bJzgUwApD/cgKPsPkBig0UXiQZY+sbDg/xcdS5tL7?=
- =?us-ascii?Q?F7gAzf7DgZDM7KxUSmCcAOdulKhLAC9IE/QUrdCV9hzp/EAaTuC0oq55O7FF?=
- =?us-ascii?Q?JBU+YpPkc9UppqEu98o+GdLbVBxp/2SxYKiYryLXVG+6f4B4WWyCkkzFlDVF?=
- =?us-ascii?Q?iEttAWfZBzDIlF0PxNushYMa14Bpgs9JzKtxfaiE+vvtpMGbA7WhXGvZ8OOo?=
- =?us-ascii?Q?vs9vDyaI4xEqiUfM4Y19xUddVgmxNktw05wwMwhlEPE5jbrGHAXNgNIvegLq?=
- =?us-ascii?Q?FI+sUnwWzTjV7kOYHpyNOb4h60GsoB2gK77Pa0iQQ3r+u/ytxsfU?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72a6f761-982c-48a5-ef3f-08df4e64d244
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:05:04.4870
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jPxY+aa4FlrAftITlmbRPd1dnr7Iy+ZXN83Lh7ggMoEHMixJ+qB3KlSF2xr98OGIAPHmBEtbJDzVKWhXNOwGfQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB9762
 
-On Sat, Nov 28, 2026 at 08:20:10PM -0800, Andrew Morton wrote:
-> On Sat, 28 Nov 2026 22:01:46 -0500 Yury Norov <ynorov@nvidia.com> wrote:
-> 
-> > I would suggest another experiment. Let's on the system boot print a
-> > message like:
-> > 
-> >     The kernel is configured to support for up to 1024 NUMA nodes, while
-> >     the actual number of nodes on this system is 2. This leaves 99.8% of
-> >     the allocated resources unused. Please consider reconfiguring.
-> > 
-> > We can show it, say, at 90% rate or higher, and wait until this will start
-> > showing up in the people's boot logs. :)
-> 
-> I love it - you're a troll after my own heart.
-> 
-> I guess we could try it as a standalone thing with lots of convincing
-> justifications.  Are you able to estimate the cost of these wasted
-> resources?
+On Thu, 15 Oct 2026 15:48:26 +0300, Andrei-Alexandru Bleortu
+<me@andrei-z.com> wrote:
+> diff --git a/net/sunrpc/xprtrdma/rpc_rdma.c
+b/net/sunrpc/xprtrdma/rpc_rdma.c
+> index 7e5713367291..9c0ef7303439 100644
+> --- a/net/sunrpc/xprtrdma/rpc_rdma.c
+> +++ b/net/sunrpc/xprtrdma/rpc_rdma.c
 
-Yes, let me think about it for a few days, and I'll figure something
-out.
- 
-> otoh, I'm sure our downstream have considered all this and have good
-> reasons for these configurations so we should find out what those
-> reasons are before adding shouty things to dmesg,
- 
-I agree with Linus' comment on this.
+[ ... ]
 
-> ditto NR_CPUS?
-> 
-> Who                         NR_CPUS
-> Mainline default                  64
-> RHEL                           8192
-> SUSE                           8192
-> Oracle UEK                     8192
-> Ubuntu                         8192
-> Debian                         8192
-> Fedora                         8192
-> AWS (Amazon Linux)             8192
-> Google (COS)                    512
-> Microsoft (Azure Linux)        8192
-> Meta                        unknown
-> Tencent (CubeSandbox)           128
-> 
-> Seems that as long as the machine gets nr_cpu_ids reasonably correct,
-> the main cost here is one bit/cpu in the task_struct: 1k.  Which is not
-> insignificant.
+> +static void rpcrdma_prepare_send_inline(struct rpcrdma_xprt *r_xprt,
+> + struct rpcrdma_req *req)
+> +{
+> + struct ib_sge *sge =3D req->rl_wr.sg_list;
+> + unsigned int len =3D 0;
+> + int i;
+> +
+> + if (req->rl_sendctx->sc_unmap_count)
+> + return;
+> + for (i =3D 0; i < req->rl_wr.num_sge; i++)
+> + len +=3D sge[i].length;
+> + if (len > r_xprt->rx_ep->re_attr.cap.max_inline_data)
+> + return;
+> +
+> + sge[0].addr =3D (uintptr_t)rdmab_data(req->rl_rdmabuf);
+> + if (req->rl_wr.num_sge > 1)
+> + sge[1].addr =3D (uintptr_t)rdmab_data(req->rl_sendbuf);
+> + req->rl_wr.send_flags |=3D IB_SEND_INLINE;
+> +}
 
-In aec6487e994d2, Ingo says each supported CPU eats ~8KB. It's 10 years
-old measurements, though. I'll recalculate it myself.
+With this, every provider that reports a non-zero max_inline_data for a
+kernel QP starts receiving IB_SEND_INLINE Sends with two SGEs. Do the
+kernel inline paths in bnxt_re and hns deliver that payload intact?
 
-I think, the best solution for distros would be providing whatever
-kernel they want (but please better than now), then once loaded build
-it against localmodconfig, or similar. 
+In bnxt_re, bnxt_re_copy_wr_payload() puts inline data only into
+wqe->inline_data and leaves wqe->sg_list[] as zeroed by
+bnxt_re_post_send():
 
-I would like at least to have such an option.
-
-Our local{yes,mod}config doesn't trim NR_CPUS and MAX_NUMNODES to the
-actual values, though. The attached patch teaches it to do that.
-
-Thanks,
-Yury
-
-From 44c8589f38d5eb73b0eec64fff7f3602e3ff50cd Mon Sep 17 00:00:00 2001
-From: Yury Norov <ynorov@nvidia.com>
-Date: Sun, 29 Nov 2026 16:13:32 -0500
-Subject: [PATCH] kconfig: trim CPU and NUMA limits in local configuration
- targets
-
-localmodconfig and localyesconfig trim module selections but retain the
-CPU and NUMA limits inherited from their base configuration. Distribution
-configurations can reserve much more capacity than the local machine needs.
-
-Add a conf --localconfig option and use it from both targets.
-
-Skip topology adjustments when LSMOD is supplied, since the module list
-may describe another machine.
-
-Signed-off-by: Yury Norov <ynorov@nvidia.com>
----
- Documentation/admin-guide/README.rst |   7 +-
- scripts/kconfig/Makefile             |   8 +-
- scripts/kconfig/conf.c               | 144 +++++++++++++++++++++++++++
- 3 files changed, 153 insertions(+), 6 deletions(-)
-
-diff --git a/Documentation/admin-guide/README.rst b/Documentation/admin-guide/README.rst
-index 77fec1de6dc8..973facd8197c 100644
---- a/Documentation/admin-guide/README.rst
-+++ b/Documentation/admin-guide/README.rst
-@@ -201,9 +201,10 @@ Configuring the kernel
-      "make randconfig"  Create a ./.config file by setting symbol
-                         values to random values.
- 
--     "make localmodconfig" Create a config based on current config and
--                           loaded modules (lsmod). Disables any module
--                           option that is not needed for the loaded modules.
-+     "make localmodconfig" Create a config based on current config, possible
-+                           number of CPUs and NUMA nodes, and loaded modules
-+                           (lsmod). Disables any module option that is not
-+                           needed for the loaded modules.
- 
-                            To create a localmodconfig for another machine,
-                            store the lsmod of that machine into a file
-diff --git a/scripts/kconfig/Makefile b/scripts/kconfig/Makefile
-index 5baf1c44ffa2..1f79c5bf988f 100644
---- a/scripts/kconfig/Makefile
-+++ b/scripts/kconfig/Makefile
-@@ -55,18 +55,20 @@ endef
- 
- $(foreach c, config menuconfig nconfig gconfig xconfig, $(eval $(call config_rule,$(c))))
- 
-+# A supplied module list may describe another machine's topology.
-+localconfig-flag := $(if $(filter undefined,$(origin LSMOD)),--localconfig)
-+
- PHONY += localmodconfig localyesconfig
- localyesconfig localmodconfig: $(obj)/conf
- 	$(Q)$(PERL) $(src)/streamline_config.pl --$@ $(srctree) $(Kconfig) > .tmp.config
- 	$(Q)if [ -f .config ]; then 				\
--		cmp -s .tmp.config .config ||			\
- 		(mv -f .config .config.old.1;			\
- 		 mv -f .tmp.config .config;			\
--		 $< $(silent) --oldconfig $(Kconfig);		\
-+		 $< $(silent) $(localconfig-flag) --oldconfig $(Kconfig); \
- 		 mv -f .config.old.1 .config.old)		\
- 	else							\
- 		mv -f .tmp.config .config;			\
--		$< $(silent) --oldconfig $(Kconfig);		\
-+		$< $(silent) $(localconfig-flag) --oldconfig $(Kconfig); \
- 	fi
- 	$(Q)rm -f .tmp.config
- 
-diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-index 31c6fd25e6ec..000e6014af58 100644
---- a/scripts/kconfig/conf.c
-+++ b/scripts/kconfig/conf.c
-@@ -636,9 +636,132 @@ static void check_conf(struct menu *menu)
- 		check_conf(child);
+drivers/infiniband/hw/bnxt_re/ib_verbs.c:bnxt_re_copy_wr_payload() {
+ if (wr->send_flags & IB_SEND_INLINE) {
+ rc =3D bnxt_re_copy_inline_data(rdev, wr, wqe);
+ ...
+ } else {
+ *payload_sz =3D bnxt_re_build_sgl(wr->sg_list, wqe->sg_list,
+ wqe->num_sge);
  }
- 
-+static int lastnum(const unsigned char *str, size_t len)
-+{
-+	const unsigned char *start, *end = str + len;
-+	unsigned int ret = 0, pos = 1, d;
-+
-+	if (end > str && end[-1] == '\n')
-+		end--;
-+
-+	for (start = end; start > str && isdigit(start[-1]); start--, pos *= 10) {
-+		d = start[-1] - '0';
-+		ret += d * pos;
-+	}
-+
-+	if (start == end || (start > str && start[-1] != ',' && start[-1] != '-'))
-+		return -1;
-+
-+	return ret;
-+}
-+
-+static int local_capacity(const char *path)
-+{
-+	FILE *fp;
-+	unsigned char *buf = NULL;
-+	size_t size = 0;
-+	ssize_t len;
-+	int highest = -1;
-+
-+	fp = fopen(path, "r");
-+	if (!fp)
-+		return 0;
-+
-+	len = getline((char **)&buf, &size, fp);
-+	if (len >= 0)
-+		highest = lastnum(buf, len);
-+
-+	free(buf);
-+	fclose(fp);
-+	return highest + 1;
-+}
-+
-+static unsigned int ceil_log2(unsigned int value)
-+{
-+	if (value <= 1)
-+		return 0;
-+
-+	return sizeof(value) * CHAR_BIT - __builtin_clz(value - 1);
-+}
-+
-+static void conf_local_maxnumnodes(void)
-+{
-+	struct symbol *numa, *nodes_shift;
-+	struct property *range;
-+	unsigned int nodes, shift;
-+	unsigned long min;
-+	char buf[32];
-+
-+	numa = sym_find("NUMA");
-+	if (!numa)
-+		return;
-+
-+	nodes = local_capacity("/sys/devices/system/node/possible");
-+	if (!nodes) {
-+		fprintf(stderr, "Cannot get number of NUMA nodes\n");
-+		return;
-+	}
-+
-+	sym_calc_value(numa);
-+	if (nodes == 1) {
-+		sym_set_tristate_value(numa, no);
-+		return;
-+	}
-+
-+	nodes_shift = sym_find("NODES_SHIFT");
-+	if (!nodes_shift || sym_get_tristate_value(numa) != yes)
-+		return;
-+
-+	sym_calc_value(nodes_shift);
-+	shift = ceil_log2(nodes);
-+	range = sym_get_range_prop(nodes_shift);
-+	if (range) {
-+		min = strtoul(sym_get_string_value(range->expr->left.sym),
-+			      NULL, 10);
-+		if (shift < min)
-+			shift = min;
-+	}
-+	snprintf(buf, sizeof(buf), "%u", shift);
-+	if (!sym_set_string_value(nodes_shift, buf))
-+		fprintf(stderr, "Cannot set NODES_SHIFT to local capacity %u\n", shift);
-+}
-+
-+static void conf_local_nr_cpus(void)
-+{
-+	struct symbol *smp, *nr_cpus;
-+	unsigned int cpus;
-+	char buf[32];
-+
-+	smp = sym_find("SMP");
-+	if (!smp)
-+		return;
-+
-+	cpus = local_capacity("/sys/devices/system/cpu/possible");
-+	if (!cpus) {
-+		fprintf(stderr, "Cannot get number of CPUs\n");
-+		return;
-+	}
-+
-+	sym_calc_value(smp);
-+	if (cpus == 1) {
-+		sym_set_tristate_value(smp, no);
-+		return;
-+	}
-+
-+	nr_cpus = sym_find("NR_CPUS");
-+
-+	if (nr_cpus && sym_get_tristate_value(smp) == yes) {
-+		sym_calc_value(nr_cpus);
-+		snprintf(buf, sizeof(buf), "%u", cpus);
-+		if (!sym_set_string_value(nr_cpus, buf))
-+			fprintf(stderr, "Cannot set NR_CPUS to local capacity %u\n", cpus);
-+	}
-+}
-+
- static const struct option long_opts[] = {
- 	{"help",          no_argument,       NULL,            'h'},
- 	{"silent",        no_argument,       NULL,            's'},
-+	{"localconfig",   no_argument,       NULL,            'l'},
- 	{"oldaskconfig",  no_argument,       &input_mode_opt, oldaskconfig},
- 	{"oldconfig",     no_argument,       &input_mode_opt, oldconfig},
- 	{"syncconfig",    no_argument,       &input_mode_opt, syncconfig},
-@@ -665,6 +788,7 @@ static void conf_usage(const char *progname)
- 	printf("Generic options:\n");
- 	printf("  -h, --help              Print this message and exit.\n");
- 	printf("  -s, --silent            Do not print log.\n");
-+	printf("      --localconfig       Limit CPUs and NUMA nodes to local hardware.\n");
- 	printf("\n");
- 	printf("Mode options:\n");
- 	printf("  --listnewconfig         List new options\n");
-@@ -696,6 +820,7 @@ int main(int ac, char **av)
- 	int opt;
- 	const char *name, *defconfig_file = NULL /* gcc uninit */;
- 	int no_conf_write = 0;
-+	bool localconfig = false;
- 
- 	tty_stdio = isatty(0) && isatty(1);
- 
-@@ -708,6 +833,9 @@ int main(int ac, char **av)
- 		case 's':
- 			conf_set_message_callback(NULL);
- 			break;
-+		case 'l':
-+			localconfig = true;
-+			break;
- 		case 0:
- 			input_mode = input_mode_opt;
- 			switch (input_mode) {
-@@ -805,6 +933,22 @@ int main(int ac, char **av)
- 	if (conf_errors())
- 		exit(1);
- 
-+	if (localconfig) {
-+		struct symbol *maxsmp;
-+
-+		/* MAXSMP hides the CPU and node limits and forces their maxima. */
-+		maxsmp = sym_find("MAXSMP");
-+		if (maxsmp)
-+			sym_set_tristate_value(maxsmp, no);
-+
-+		/*
-+		 * Preserve the order to make sure that Kconfig doesn't reject
-+		 * disabling SMP if NUMA is still enabled.
-+		 */
-+		conf_local_maxnumnodes();
-+		conf_local_nr_cpus();
-+	}
-+
- 	if (sync_kconfig) {
- 		name = getenv("KCONFIG_NOSILENTUPDATE");
- 		if (name && *name) {
--- 
-2.53.0
+}
 
+but bnxt_qplib_post_send()->bnxt_qplib_put_inline() builds the WQE from
+wqe->sg_list[] only, and nothing reads wqe->inline_data any more:
+
+drivers/infiniband/hw/bnxt_re/qplib_fp.c:bnxt_qplib_put_inline() {
+ for (indx =3D 0; indx < wqe->num_sge; indx++) {
+ len =3D wqe->sg_list[indx].size;
+ il_src =3D (void *)wqe->sg_list[indx].addr;
+ t_len +=3D len;
+ ...
+}
+
+So data_len is 0 and the Send goes out with sqe->length =3D 0. This dates
+from commit 2bb3c32c5c5f ("RDMA/bnxt_re: Change wr posting logic to
+accommodate variable wqes").
+
+In static WQE mode (chips before P7) bnxt_re reports 96 bytes back to
+this
+probe. The NULL Call that rpc_ping() sends from rpc_create() uses
+AUTH_NULL
+and is 68 bytes with the transport header, and a CB_NULL reply on the
+backchannel is 52 bytes. Would an NFS/RDMA mount over these adapters
+fail
+at the ping?
+
+In variable WQE mode the reported size can also exceed the 96-byte
+wqe->inline_data[], and bnxt_re_copy_inline_data() then fails the post
+with
+-EINVAL, after which xprt_rdma_send_request() closes the connection.
+
+In hns, kernel QPs on HIP09 and later get HNS_ROCE_EXSGE_FLAGS, and
+update_inline_data() reports the extended SGE space as max_inline_data
+(512 bytes with 19 send SGEs). Any inline Send longer than 32 bytes
+goes
+through set_rc_inl()->fill_ext_sge_inl_data(), which advances the
+destination by the length of the next SGE instead of the one just
+copied:
+
+drivers/infiniband/hw/hns/hns_roce_hw_v2.c:fill_ext_sge_inl_data() {
+ ...
+ if (len <=3D left_len_in_pg) {
+ memcpy(dseg, addr, len);
+
+ idx +=3D len / HNS_ROCE_SGE_SIZE;
+
+ i++;
+ if (i >=3D wr->num_sge)
+ break;
+
+ left_len_in_pg -=3D len;
+ len =3D wr->sg_list[i].length;
+ addr =3D (void *)(unsigned long)(wr->sg_list[i].addr);
+ dseg +=3D len;
+ ...
+}
+
+For the same 68-byte NULL Call, the 40-byte RPC message lands 40 bytes
+into the extended SGE area instead of 28. The 68 bytes sent would then
+be
+the transport header, 12 stale bytes, and the first 28 bytes of the RPC
+message. This dates from commit 30b707886aeb ("RDMA/hns: Support inline
+data in extented sge space for RC").
+
+The only existing in-kernel inline user, SMC, uses a single SGE and
+never
+asks bnxt_re for inline data, so neither path appears to have been
+exercised before, and the rxe test in the cover letter covers neither.
+
+Should this wait for fixes to those two drivers, or avoid
+IB_SEND_INLINE
+on providers whose kernel inline path hasn't been verified?
+
+[ ... ]
+
+> diff --git a/net/sunrpc/xprtrdma/verbs.c
+b/net/sunrpc/xprtrdma/verbs.c
+> index 54957295a631..2e8a7fb6b1a6 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
+
+[ ... ]
+
+> @@ -487,7 +528,22 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+*r_xprt)
+> goto out_destroy;
+> }
+> =20
+> - rc =3D rdma_create_qp(id, ep->re_pd, &ep->re_attr);
+> + /* Ask for enough inline data to copy small Sends into the send
+> + * WQE (see rpcrdma_prepare_send_inline()), or for as much as the
+> + * device accepts.
+> + */
+> + attr =3D ep->re_attr;
+> + inline_size =3D rpcrdma_inline_size(device->attrs.vendor_id,
+> + RPCRDMA_WQE_INLINE_SIZE, false);
+> + for (;;) {
+> + ep->re_attr =3D attr;
+> + ep->re_attr.cap.max_inline_data =3D inline_size;
+> + rc =3D rdma_create_qp(id, ep->re_pd, &ep->re_attr);
+> + if (!rc || !inline_size)
+> + break;
+> + inline_size =3D rpcrdma_inline_size(device->attrs.vendor_id,
+> + inline_size, true);
+> + }
+> if (rc)
+> goto out_destroy;
+
+Does this probe print an error for each refused size on every connect
+and
+reconnect?
+
+bnxt_re_create_qp()->bnxt_re_test_qp_limits() logs each refusal at
+KERN_ERR:
+
+drivers/infiniband/hw/bnxt_re/ib_verbs.c:bnxt_re_test_qp_limits() {
+ init_attr->cap.max_inline_data > dev_attr->max_inline_data) {
+ ibdev_err(&rdev->ibdev,
+ "Create QP failed - max exceeded! ...",
+ ...
+}
+
+With a static-mode limit of 6 * sizeof(struct sq_sge) =3D 96, stepping
+down
+from 256 produces ten of these lines per connect. qedr_check_qp_attrs()
+does the same with DP_ERR() on qedr iWARP devices, where
+qed_iwarp_init_devinfo() sets max_inline to 128 (eight lines), and
+ocrdma_check_qp_params() prints two pr_err() lines per refused size
+when
+its firmware limit is below 256.
+
+The loop also retries on any rdma_create_qp() error, so a failure
+caused
+by another attribute is repeated, along with its driver message, up to
+17
+times.
+
+Could the size that worked be remembered per device so that reconnects
+don't repeat the probe?
+
+Is the larger send queue on mlx4 expected? set_kernel_sq_size() sizes
+the
+send WQE for the requested inline data and then reports
+cap->max_inline_data =3D 0 for kernel QPs. With 64K pages (four send
+SGEs)
+the SQ stride grows from 128 to 512 bytes, though no Call is ever
+posted
+inline there.
+
+[ ... ]
+
+I've dropped this from my testing branch for now.
+
+On Thu, Oct 15, 2026 08:48 AM, Andrei-Alexandru Bleortu
+<me@andrei-z.com> wrote:
+> rpcrdma_ep_create() asks for no inline data, so every RPC Call is
+> posted by reference. Before the HCA can transmit a Call it has to
+> DMA-read the transport header and the RPC message from host memory,
+> and for a small Call that read is on the latency path of every RPC.
+>=20
+> Ask for 256 bytes of inline data per Send WR when creating the QP. If
+> the device refuses, ask for less. Intel irdma has a fixed limit of
+> 216,
+> 101 or 48 bytes, depending on the generation, and Alibaba erdma one
+> of
+> 96. On those devices, found by vendor ID, try these limits first,
+> then
+> step down 16 bytes at a time to none. libfabric's verbs provider also
+> probes the inline limit by trial QP creation.
+>=20
+> Post a Call with IB_SEND_INLINE when its SGEs cover only the
+> persistently mapped transport header and head buffers and it fits in
+> the
+> granted size. Calls with page or tail SGEs, and larger Calls, are
+> posted
+> by reference as before. IB_SEND_INLINE is unrelated to the RPC-over-
+> RDMA
+> inline threshold.
+>=20
+> Providers copy inline data from sg_list[].addr as a kernel virtual
+> address, so on the inline path the SGEs point at the regbufs' virtual
+> addresses. These SGEs are rebuilt for every Send and are not used for
+> unmapping: rpcrdma_sendctx_dma_unmap() starts at the third SGE, and
+> the
+> regbufs stay mapped.
+>=20
+> fio ran 4 KiB direct I/O at queue depth 1 on an NFSv3 mount of a
+> tmpfs
+> export, between two Xeon Platinum 8360Y hosts with ConnectX-6 Dx over
+> RoCEv2 at 100 Gb/s on a 7.0 kernel. An earlier version of this patch
+> lowered the mean completion latency of random writes by 0.1923 us
+> (95% CI 0.1139-0.2769) and of random reads by 0.2705 us (0.1908-
+> 0.3502).
+> That version made the same check in frwr_send() and asked for 512
+> bytes. The largest Call in those runs was 216 bytes.
+>=20
+> Assisted-by: LLM
+> Signed-off-by: Andrei-Alexandru Bleortu <me@andrei-z.com>
+> ---
+> =C2=A0net/sunrpc/xprtrdma/rpc_rdma.c | 30 ++++++++++++++++++
+> =C2=A0net/sunrpc/xprtrdma/verbs.c=C2=A0 =C2=A0 | 58
+> +++++++++++++++++++++++++++++++++-
+> =C2=A02 files changed, 87 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/net/sunrpc/xprtrdma/rpc_rdma.c
+> b/net/sunrpc/xprtrdma/rpc_rdma.c
+> index 7e5713367291..9c0ef7303439 100644
+> --- a/net/sunrpc/xprtrdma/rpc_rdma.c
+> +++ b/net/sunrpc/xprtrdma/rpc_rdma.c
+> @@ -732,6 +732,33 @@ static bool rpcrdma_prepare_readch(struct
+> rpcrdma_xprt *r_xprt,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 return true;
+> =C2=A0}
+>=20
+> +/* Post a Send inline when its SGEs cover only the transport header
+> + * and head buffers and it fits in the granted inline size. The CPU
+> + * then copies it into the send WQE and the HCA does not DMA-read
+> it.
+> + * Inline data is copied from kernel virtual addresses, so point the
+> + * SGEs there. The buffers stay DMA-mapped and are not unmapped
+> + * through these SGEs.
+> + */
+> +static void rpcrdma_prepare_send_inline(struct rpcrdma_xprt *r_xprt,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0struct=
+ rpcrdma_req *req)
+> +{
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct ib_sge *sge =3D req->rl_wr.sg_list;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int len =3D 0;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0int i;
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (req->rl_sendctx->sc_unmap_count)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i < req->rl_wr.num_sge; i++)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0len +=3D sge[i].l=
+ength;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (len > r_xprt->rx_ep->re_attr.cap.max_inli=
+ne_data)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0sge[0].addr =3D (uintptr_t)rdmab_data(req->rl=
+_rdmabuf);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (req->rl_wr.num_sge > 1)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0sge[1].addr =3D (=
+uintptr_t)rdmab_data(req->rl_sendbuf);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0req->rl_wr.send_flags |=3D IB_SEND_INLINE;
+> +}
+> +
+> =C2=A0/**
+> =C2=A0 * rpcrdma_prepare_send_sges - Construct SGEs for a Send WR
+> =C2=A0 * @r_xprt: controlling transport
+> @@ -760,6 +787,7 @@ inline int rpcrdma_prepare_send_sges(struct
+> rpcrdma_xprt *r_xprt,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 req->rl_wr.sg_list =3D req->rl_sendctx->sc_sg=
+es;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 req->rl_wr.num_sge =3D 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 req->rl_wr.opcode =3D IB_WR_SEND;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0req->rl_wr.send_flags &=3D ~IB_SEND_INLINE;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_prepare_hdr_sge(r_xprt, req, hdrlen);
+>=20
+> @@ -783,6 +811,8 @@ inline int rpcrdma_prepare_send_sges(struct
+> rpcrdma_xprt *r_xprt,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out_unmap;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+>=20
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_prepare_send_inline(r_xprt, req);
+> +
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* The Send-side owner releases this referenc=
+e when the
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* Send has completed.
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> diff --git a/net/sunrpc/xprtrdma/verbs.c
+> b/net/sunrpc/xprtrdma/verbs.c
+> index 54957295a631..2e8a7fb6b1a6 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
+> @@ -55,6 +55,7 @@
+> =C2=A0#include <linux/sunrpc/addr.h>
+> =C2=A0#include <linux/sunrpc/svc_rdma.h>
+> =C2=A0#include <linux/log2.h>
+> +#include <linux/pci_ids.h>
+>=20
+> =C2=A0#include <asm/barrier.h>
+>=20
+> @@ -63,6 +64,44 @@
+> =C2=A0#include "xprt_rdma.h"
+> =C2=A0#include <trace/events/rpcrdma.h>
+>=20
+> +/* Bytes of inline data (IB_SEND_INLINE) to ask for on each Send WR.
+> + * This is unrelated to the RPC-over-RDMA inline threshold.
+> + */
+> +#define RPCRDMA_WQE_INLINE_SIZE=C2=A0 =C2=A0 =C2=A0 =C2=A0 (256)
+> +#define RPCRDMA_WQE_INLINE_STEP=C2=A0 =C2=A0 =C2=A0 =C2=A0 (16)
+> +
+> +/* The verbs API cannot report a device's inline data limit. Some
+> + * drivers have a fixed one: Intel irdma 216, 101 or 48 depending on
+> + * the generation, Alibaba erdma 96. Try those first, by vendor ID,
+> + * then step down RPCRDMA_WQE_INLINE_STEP bytes at a time to zero.
+> + * libfabric's verbs provider also probes the limit
+> + * (vrb_find_max_inline()).
+> + */
+> +static const struct {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0u32=C2=A0 =C2=A0 =C2=A0vendor_id;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0u32=C2=A0 =C2=A0 =C2=A0max_inline;
+> +} rpcrdma_inline_limits[] =3D {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0{ PCI_VENDOR_ID_INTEL, 216 },
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0{ PCI_VENDOR_ID_INTEL, 101 },
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0{ PCI_VENDOR_ID_INTEL, 48 },
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0{ PCI_VENDOR_ID_ALIBABA, 96 },
+> +};
+> +
+> +/* Inline data size to ask for: on the first try, @size capped at
+> the
+> + * vendor's first known limit; after a refusal, the vendor's next
+> + * smaller known limit, else one step smaller.
+> + */
+> +static u32 rpcrdma_inline_size(u32 vendor_id, u32 size, bool
+> refused)
+> +{
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0unsigned int i;
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0for (i =3D 0; i < ARRAY_SIZE(rpcrdma_inline_l=
+imits); i++)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (rpcrdma_inlin=
+e_limits[i].vendor_id =3D=3D vendor_id
+> &&
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(!r=
+efused || rpcrdma_inline_limits[i].max_inline
+> < size))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return
+> min(rpcrdma_inline_limits[i].max_inline, size);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0return refused ? size - min(size, RPCRDMA_WQE=
+_INLINE_STEP) :
+> size;
+> +}
+> +
+> =C2=A0static int rpcrdma_sendctxs_create(struct rpcrdma_xprt *r_xprt);
+> =C2=A0static void rpcrdma_sendctxs_destroy(struct rpcrdma_xprt *r_xprt);
+> =C2=A0static unsigned long rpcrdma_sendctx_next(struct rpcrdma_buffer
+> *buf,
+> @@ -392,8 +431,10 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rpcrdma_connect_private *pmsg;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct ib_device *device;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct ib_qp_init_attr attr;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rdma_cm_id *id;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rpcrdma_ep *ep;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0u32 inline_size;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 int rc;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep =3D kzalloc_obj(*ep, XPRTRDMA_GFP_FLAGS);
+> @@ -487,7 +528,22 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out_destroy;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+>=20
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D rdma_create_qp(id, ep->re_pd, &ep->re_=
+attr);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Ask for enough inline data to copy small S=
+ends into the
+> send
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * WQE (see rpcrdma_prepare_send_inline()), o=
+r for as much as
+> the
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * device accepts.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0attr =3D ep->re_attr;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0inline_size =3D rpcrdma_inline_size(device->a=
+ttrs.vendor_id,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0RPCRDMA_WQE_INLINE_SIZE,
+> false);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0for (;;) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_attr =3D a=
+ttr;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_attr.cap.m=
+ax_inline_data =3D inline_size;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D rdma_creat=
+e_qp(id, ep->re_pd, &ep->re_attr);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!rc || !inlin=
+e_size)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0break;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0inline_size =3D r=
+pcrdma_inline_size(device-
+> >attrs.vendor_id,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0inline_size, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (rc)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out_destroy;
+>=20
+> --=20
+> 2.56.0
+>=20
+>=20
+
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
