@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984555;
-	b=1BAp7JSyW+U6q4pGeMbRfq7ZLtdMYlqEoAJ/1azSL/xFHjtv/2TLBmgdV6vs2h+gNhdg
-	 qlvZzWe9/O1N+sNksJ+G+sa+ixcO8RBtH4+5lEOt3S2xsL0RdGPk6TgRe70uSpspkyMx+
-	 ZIzteoSTL6gURSZCgsN8JULiDVKXfZWkKN8ptQ0f9bC6Wf/zYgZTRkSsMMlT5dGerGLQy
-	 I04PLFIL1I7YkxEKCmw4jOJsOOYM3K1QPZqkFlnvzKuIJhIrpvRAyaX3nSoOgZAg4i1Pa
-	 TuzVDVVLboHy0CCl37+BoRvBhx8mnketwHLOwXQ6YPQ5JJazNX+kF0pmoxs7f8juxrQ==
+	t=1795984881;
+	b=gTRbqE9/IUP/R3RAkpQUpMJUx3j0S4cWl/XZnCzIKitxYZcOynVKNK/FYz8Jy+IzicPx
+	 oaC9UQpevsNb8pz/+lLlJYUvt4HOkws0ib9BiNuGro3DHjA0RIJ1GjgC8tlPl4bEnGU/o
+	 M3+/3oTlzObWACiZ3Zq/NL0OG0iyiWcAeqpVwh35h87xxzoCMO3KWK10qXw8IhE1++Bit
+	 4cT1lP5POWwyAz7ANVJ4LFPO3we0eZNZ//FDFTnaXo66jBIxcbO7Qky4NSgClf/XMr+VE
+	 t6xvAJVvFVG0LttVir1+zhLcPt/LXYkEX/CHoJyo3dZqsvziCDDvxTErsxyJg4QuBxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/BQgtBkPaS5du2eKYpqS5uhjzFPuHzNbfOpSUjrF5GM=;
-	b=UHWM0a+EeetMCbotZrbMfKNV6x8PLgMPeNuQ+KtSw/XIS2VLnZf/uTu/wrKJ9y6+VUaj
-	 vku74Mr5ECMbMc2tbByGy5FDocMkg0eXMww1bV7ekChfBy1nQZsAok3ZERD4OCnhy3dy4
-	 tuSKznu0xcOeg8r+lMxOU4k4oQKyDj2vrffUVCJY7Bela7G/0GL8DvnhRPOJsQ8sxFuNd
-	 xeRGb6Cs+nNhd/84pMLkTeeWUT0ZFALOTEk+GQPlNvbQXk/svppPv7U31hRedDqcALxPQ
-	 TsIt1zJdSIp0+tMS6u4QptAySzhs5c3Gio+e5nstslu6RlEwDMjXhVEha8/Ef6iq78g==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+	b=yUuMdaplI9X7hMk49DYjsVYuHLYIfjHjh1dN+0Yb/gij1vDvPJAwg7JM11JXO6U9erGT
+	 XhUkzST/Zu2/epwQqQxHyBGTGwLRtotHZbOFWvicbyBMzOoow+b+Sc1zST3AI8XIEzsxr
+	 TNLPPXn5238BvLXXFC3oohHf0q3ppvkVQEIjMwucsPrqCXH+/UQXB+YWevLQHbLShTrWc
+	 cv970AOJ6raSdIhJC3QQ1FV78DSyTZDrtZ8rR2gGQuZfpuj0kJlkMhK/7SjlK0pSdAv9x
+	 7djKemHoF7eH2XykavMWqgJOQQY9mnMFoQ5Npyj8EJWkwPgsYiIVeqNcFxWRxrGGWcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="FvTA+/05";
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Vt9Hhm;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAFF606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAFF606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29294606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29294606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FvTA+/05
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5adf7eacdso462650c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:35:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Vt9Hhm
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so8875129f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:41:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795984554; x=1796589354; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/BQgtBkPaS5du2eKYpqS5uhjzFPuHzNbfOpSUjrF5GM=;
-        b=FvTA+/05w6BC7sL7gm+dEZ/yDxSQsrEsRt+msqtvcEvHM7GH0bOIkRnGjv+Dh/SkCl
-         3Hpe4ctD8Olpy3qMDIoD53n/z20QkDEpZ+QPRlqq+/qiOysGhkwE3/LSe6j6VU2sDqqE
-         bN7qp6HldjaEpk2iiIWEebiGi+0M/FznF1OiCNZNXkWkvimRe+FengKAaqVnbYE6JiUm
-         FQLWF7TiUfMMv34aXtswYz+wpb0SDBBMLvW56GSdkJNVlPSm4yH0GYQ4qFSUs8Qz7uiw
-         xXEKyiOromMfiBkBANIQe3MV6b4cO/aox+ZNQ+yeIbIHgBspVsx9iWvDgctqv1sDVrVE
-         ZJCQ==
+        d=gmail.com; s=20260707; t=1795984879; x=1796589679; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+        b=f9Vt9HhmSq28pAy3OwEOryZOlyZLkfG4SyXfJiK260XAZAIzloPrl3SFd4uw7Dpfg+
+         Z98YWUjDuir++x8WPN2dbmwsD0fNu9+HTCy+RHGdg6o0Qdfm941eHlGshpuskNU2O2Ow
+         8oP9M/zGo0qYqQTbL8BiHxr9ztvJDrMCJeVransxGAr7m7w+Ye0kic6w+fisrONytDsh
+         VpvRSpD1P/YRQpEb71znEXIHgJMZEB9wCScRrGxWP9y3gOZhF3EMh24PTl5PwJDz1Kmn
+         HOcwH/VsSaw3nVg1cljJ4L/LdCO2ucGIWIRr51rgPYoPv/T11Oq+2rkYMcRiM1hTOilz
+         Bp/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795984554; x=1796589354;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/BQgtBkPaS5du2eKYpqS5uhjzFPuHzNbfOpSUjrF5GM=;
-        b=Sw/qcCgACAHSGooboI4QESluK9MOrpRt0e7olKK5SaLan8YycHM6SrKxQFtr69/egu
-         IF7FS/xUZhekjjDHr+BsLloRcnrQY604it1meF03FJcFBGMJmryEBt7lMkk8HwEFpZoc
-         rVoEvHoxl5x1AVV7+PwxK0yenOcBV9Cdk66ienSiq5W73FHZowIGFWrm2qVFmMW+1WxF
-         MHlWaNje8+zvnUReUXZsCkLXYzeU6g1B+tf0CNLyKzM4688TFjjMuJlk0dcmoLqHftBk
-         D+eDRLO+S3/B1ZFONB2uyCjxz7AdDkHGRyGv0aNRnGVaIuUQVnxkH8QYbir9YFc7/RHp
-         f0Jg==
-X-Forwarded-Encrypted: i=1; AL+hErE+w+244WXpsO/KodI8ExaqJt8flLF4XT2gg5p26/8s1s4KqFAL/aYKlgVdpBOfwMlWQKAp+EHAzLpou0I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80HlXKNhdh/9oSH7FTcyRVArLzIiC3HFP1itJ5wIQnY6NDm0e2
-	LOA9tw1TBenaJYPjRoS4ivkqB6QvCb4+MQAqeYIwQNF5PPhZ6G1WwAcn
-X-Gm-Gg: AZFdTZe+0zuCcABKnlrRdA+iHyi/kgQMr9c12I7odIS79wEKdvAyOoDc9e7TAOxLISD
-	/3qqWRAe4D4lplQIr+sH31KGUphkE5I+yF+XuSUHCh6gmPSq0ldpYJX2lQqIQjiIPy5dQvTp/DP
-	ACYcLMn7GbnbnufbeRNadfZcjhB87TDUGKL7ke4z3cvN84e5UXrEO0X0r2X0b/g7iZHUUdW2gxG
-	wmCRVHfTfpgmN+OLa27l2OaMlCs3MSKR4n74Dq1XWLHHPmad/5PSEcjXl1Rkf2f7rS4FVqmYYTh
-	H+Z1jtRNbDWwiukLgql9DUZI+E4X0dFMhB/I3bxELehL/miFE9LBF7Ag6kDafOw7uzQvha/4Y4d
-	r10puB80wDuWdqNpFfRHB8U9JHkQwSuEX7o+lS95uzP5oGVYQMnjNoQwzHe9OKEYYvF7BefEF1O
-	I2nf1MEpQz25pOIqkVK9/LQnP/TgdGIIc6pQ6oyc3872nShAASqpu6Dxq1l+bKlanR2AzmNS/mz
-	FMAo3pyYK5ygjx+jx4cWYz64zKpF/XTg7TmYTVmxz3D5iigUhXVW2z390JtB/77Oh838M+hhsCo
-	DZZvKvSufxW4C8VYPOnxbQZNMlZlixoj6xc8BWw9IqUcNqG0o6ImI6acmAPEAA0QbK9/qx/SWWk
-	/gp272cMfp/cghLOHwBWugzuVX7EtRq6uAy3WqHcDmcysbdvm32UIZvGc6id4AVa6bglx8ebKVG
-	VuoI3l0JX2gD2K39gPMPjshFqrqvanxSbngUOa4gHKPQ==
-X-Received: by 2002:a05:7022:b051:20b0:1b4:e533:ff50 with SMTP id a92af1059eb24-1b556912ca9mr34069316c88.40.1795984554451;
-        Sun, 29 Nov 2026 12:35:54 -0800 (PST)
-Received: from kapoor.iiserb.ac.in ([203.18.51.239])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm72764402c88.12.2026.11.29.12.35.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 12:35:53 -0800 (PST)
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] platform/x86/intel-uncore-freq: Fix error handling
-Date: Mon, 30 Nov 2026 02:05:47 +0530
-Message-ID: <20261129203547.952336-1-kapoorarnav43@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
-References: <20261129194445.2805447-1-srinivas.pandruvada@linux.intel.com>
+        d=1e100.net; s=20260707; t=1795984879; x=1796589679;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+        b=whIwGiKYD7oQpX22iYmPDHEVAvgHzZU+WFONCOXtkii9bUhudLG+R5HuVOJ8vUQrlg
+         55cfOOq/fSGeNPEPIla6gSziC1X+7xi+8m1aTqWnCs6/N31/De70COzUDVtdRBQ6vdzT
+         SEoHbeDzkl2ykeG18wFedKINGSJ4+Nse80QjmpRtOy6+fqZzqZDUL++a2fb195Ahf5ju
+         qcQbD4IWoy8Urp+FgtBU3EdwapvzvpENXm3RMsDNKbq/fiiOruyiJXCMbruPJvB8x1X2
+         o4mQEIyVxsJCKvCatQ8xgY9wjFm3N+qeZJfpfIKchCPx1jH/+C3mcBR610zqzPTA+YJt
+         aHVg==
+X-Forwarded-Encrypted: i=1; AL+hErH1Y8xot6Bw7jo8Io5tWnOZvBIvzsai9w2IDDdlsm9HV92WB1WMvwvBiKVlw5p8T+O0CUgy8GkN3oJplNc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tDYOhwz2v48XyqqQ3YZa8eOm8Qw8Px1+0YKzLoglm/5q25k5V
+	UXMtS71s/hlmePyqKMGd8CTt+NoDHXMpqBOFFLJXuWJl1XmQHywyOgUn
+X-Gm-Gg: AZFdTZeHc9+frzp9a72MinqDnj+36XfN9AtN44qNTmiST224nr1zDTJiFzqYoc7zYw+
+	4qpW/aoufd/2ijFfl5C2KYbpS7eBQn3LF8PLPi0ukNTq3Sw09bVtn/soLkhEuONG3eIlbUKpMz8
+	B7e+FVMPvwPiA8bxSii5z51iLCYdTpWpJvdu8k7qoGmI3jpfqR+mQgjReU9Q9oGZJ6k18vELFO9
+	uoByJWcinZcDHFQo2V7L66/YFPA9X/HPrsM3gzMYX3bd/WjkCBDdzvWUvIFFyuuDTjREsO4SwsU
+	9ZH9qfJLojIsyFahZRvEiBph4mqEAGy3B+VDt3IG0BtocK1KC2QNN8I+ndxldSmyQA2osYzoGbE
+	zNbjXN6pbhBi4XzLl5DX9wsvWmQuI6igblCO1Lg9DbptB1GwPCFBv9OQLhVMjbUDVpnOyfzmdJD
+	KIJtMIsbxXHTnchwIEGzZM9SICl5+HkrNFupy0JP8iHE7yFLVOVOnRdgoa36txt9McTM5VQIcyN
+	oSq1jhFoI//eQgRPNgWpLP/3PpEVJJVSReM0Tn/uGCT/ZUM+mlJf6+sMCPGRFlxZ9mo8EyBzD9O
+	zFgZZdtl6OiDkLT99hktwuEv
+X-Received: by 2002:a5d:5888:0:b0:48c:4a62:9af7 with SMTP id ffacd0b85a97d-4abb70d6148mr54471697f8f.28.1795984879213;
+        Sun, 29 Nov 2026 12:41:19 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57584924f8f.47.2026.11.29.12.41.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 12:41:18 -0800 (PST)
+Message-ID: <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
+Date: Sun, 29 Nov 2026 21:41:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,19 +92,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
+ arch restricts PFNs
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 11:44:43AM -0800, Srinivas Pandruvada wrote:
-> v2:
->  In patch 2/2: Use scoped guard
->
-> Didn't use Tested-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-> as there is code change.
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
+> entries, for example during mprotect(). The invalidated entry is not
+> present, but still contains the PFN.
+> 
+> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
+> PFN at or above l1tf_pfn_limit() points into the lower half of the
+> physical address space, where RAM might be. That's why
+> pfn_modify_allowed() forbids such entries for unprivileged users. But
+> we never check it when mapping huge PFN entries.
+> 
+> This was not a problem as long as only DAX used huge PFN mappings,
+> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
+> be at or above the limit, with huge entries.
+> 
+> Consequently, an unprivileged user with access to such a BAR can make us
+> temporarily create not-present entries that point at RAM, which is what
+> the L1TF mitigation is supposed to prevent.
+> 
+> Let's fix it by not mapping huge PFN entries at all in
+> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
+> restricts PFN modifications, and fall back to PTEs instead. We clear
+> PTEs instead of invalidating them when modifying them, and mprotect()
+> already checks for PROT_NONE PTEs.
+> 
+> This only affects old CPUs that suffer from L1TF; not worth optimizing
+> for.
+> 
+> This has low urgency, as it requires a CPU affected by L1TF and access
+> to a vfio-pci device.
+> 
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/huge_memory.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 0b4834f843c73..38b16333d3987 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
+>  	if (unlikely(is_huge_zero_pfn(pfn)))
+>  		return VM_FAULT_SIGBUS;
+>  
+> +	/*
+> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
+> +	 * them later.
+> +	 */
+> +	if (arch_has_pfn_modify_check())
+> +		return VM_FAULT_FALLBACK;
 
-Re-tested v2 the same way as v1 on a Tiger Lake laptop (MSR driver):
-no hangs or dmesg issues. The TPMI change is build-tested only.
+if I'm not wrong, that only checks the CPU, not the PFN, so
+drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
 
-Tested-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-
-Thanks,
-Arnav
+-- 
+cheers,
+jose a. p-a
