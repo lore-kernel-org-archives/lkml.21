@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795994944;
-	b=AQsRRVuGvj2bqH/If4W12OW1tS+e6EjSbsieNGwvIcLMEFEylvMs2/NAaicdy9gYoJKq
-	 32jDImyo/2nFf+3qIMnx2UAabkKWxpc0RXzWK7Dd62JQT7CiZgo8FkVKbwoy+H2dW581w
-	 K0OE1RwRv8JjBOC1mBjJgBqFX8e3rlLp5O6QZNNOLHo6CQOpy+6eSrfclgqmE6rdfiPvs
-	 kAn+QBO0ZNWa5tYs+iES7tOAyoN5B6Wfdl6D9eb2O5HS4SL7Cy4mhHYC9H6WPc6nw41ET
-	 muGbSQOFRoLajkda2yhTl3N9/Ndli689dXn2KTSzDp/UhnfmvEsKUUtOLylC1p6xFEg==
+	t=1795994948;
+	b=KCPwY5SafLHR4IXDK5Dy1M7hSNLDdARNvWDM2B6UaDEkWyWYn48tTZF1m6mK2K8QiQxU
+	 EL1SGO5LdJepsDnqfKMfCU+X2+VbhD80U5Pm4PdOfSPD40w522sUhaIF6VXK+PzkAnXSZ
+	 6lN4un0yt92OcaCD8xVZtI+fZ4HCmqDp9LtOaGh/+wjSwEmZ+FdTL92Xr9xE8ZYroapFO
+	 f4Vz4A0Cz5pDdA0Ysp8Lfl6dQ5BbuqD19xc02huvmt0f/8a9Lasdjdn53r9bAYAdtP/4w
+	 K7K0uDV+Mfx5wPWPbxYiXZDdfkqNQH6FEBuUfsOVSkoLKnGWwhr8Q5j0CP5ssBFhn1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994944;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 References;
-	bh=MMYCwAYYVI1HepjSOX9ITxJAUwoXiwbT8VuJbgfttPU=;
-	b=eM8xsuDz/aOOvCeHoXictzXHUF+rW+wQbXyAUc1Tr7LDH7/b7RJx0rsUHUJJTCj0HZQ1
-	 ldhZqsDv2wsi7VKmrDcSeFfBnSCmdQlhOn7elvDGTv/wTdwlb7J3mTuWsoi3ZkwZl50Up
-	 RFjsjWUDVanXDym8KR+xFo/8Inr/iVDIVu7GLxqOj/w0Sm+G6g3DQ8THaYzAHyMCTNaLI
-	 qgpuAWczWxb3qEYoZmfiQ0bNbUL1I+XBQ5mm5uHtnZ1cWKdUx+8jqW17IUR9+NzttKIGW
-	 WYIM3sE1UGB3PevBoguqGbQ9b5TbAZr1VCK8CdD+Mg9cIGUDJago1sWMRaJTzb+CiBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994948;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+	b=gwGXajD/EEZICe/7+ObgwOWXm+QdiqdS3K4xXjBcuAfQLzHljPb41QbgLiw1BbuAkIgc
+	 sN26QxmLc0quFB5VswSEM6afZRa6MJF8SbiGCUqxiVymj6rws/XF0mfhbOVnRco5U8G1u
+	 r1VrltifO7F5kzyG2nVaMfZZa6RVwNPsNQMVM71birI7rmt6xU25WcO4VOKblsGj33lZE
+	 XYczhzfC39i9KyleOswjkE9zQlMF9NfiNIziSKGYddWDPPmE4X5Bt/0opP5Nw9FrD5piW
+	 JMEGwV7K9mWD4TM7gFoUCrZFhhod/VLdYSE9x1XluTbsCTF4WcJWxejbwaQ0iFYedyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.pl;
-	spf=pass smtp.mailfrom=yahoo.pl;
-	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=XJNbzkSv;
-	arc=none smtp.remote-ip=34.2.82.16
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mft/qfCK";
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F295D606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F295D606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF63F606A32A
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF63F606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=XJNbzkSv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1795994942; bh=MMYCwAYYVI1HepjSOX9ITxJAUwoXiwbT8VuJbgfttPU=; h=From:Date:Subject:Content-Type:To:Cc:References:From:Subject:Reply-To:Content-Type; b=XJNbzkSvXw73sV5MA4huREdKYguq4lfo+INTtHmqrSTMIlx3RF3jF36Rhf2PJvEYxAZjd0SMJfLrH2a5+AKJz1sHFTyzD4gDVP/FhPXmQyg27csBkDcJmOgQ6F6qJ9FfhkgpngMYQossr8bouZaKAkXnw7bSqVSMnuy7HubibGPy9TWFADkB29Y4veve5vo3Bz8MMW8MOYTUAZS2pQ8wIdTBUgsCTx+simrnH2ylYaII84s5aOdDReLjKp4xQhivubfXfKJ+d2Wa2sQ7392yGbXG22M9IGYmV6dC2ZxmVph2AWGsknYMe/F7m950UTxmmMMHo3Jvtdf1tS7mKnvECg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795994942; bh=8xdBuztQzINHYIGYnrCf3Nh1kO3La79AoNtnZ/ZXcCO=; h=X-Sonic-MF:From:Date:Subject:To:From:Subject; b=sJPkBNaEO6zte1imeooqEmtzJSB1iivAzROJm/oJgbeEzpHdQ2dpxzEkOmvtH6xz4xzEqPunyZXyq1hcGfe7lXyn9+RefgV+BbfbXs8LKX769W/RR38AkNf8CKCLrQB7ulTK2nC0YsTv+yK3vrtt7s/RtbkOb+BO8LUMoi5W6kBkfRVjDR8Gd7RKYVuUz57IabcY4f7w3oOPc/T6jjk/ff6yvwdO9+70Gpdab5x1XDQepnvoW0pzqRnMXkbLW/aJSp4kDCr4NF6/lqMbdFxBlxlRu4MKdNM6bULSpHBWE3+dTxt17QRUyHb9BXlc76FFkXiCnbDU/TObOXRvqusfcA==
-X-YMail-OSG: IgSxbmUVM1neHVvG3cPDUiczi_cFRWIk2RoRiaf2wOaAIpnCcPUHfCmYbeLc_TO
- F4.QAA2OyllVzYYr6FClxVxl3YEY20SESZM58lx7rxEWqyN6oPccU6bh3sge.NI3ZQmb7C.FoE7q
- mJEZrFx390icUS3IbEZykpdU7au8kf_p3tJqOhaHkkSi20T3o6CA9wuShA84r_SruqWV.Lr3HmEF
- v.N6CAECa_A.LfkM58gSIdoSwwUMcKIPdOXPvTxM_fNOfORMh7mezlUJCACgqd.5sxMmDuRLKXq8
- a.zfTtLnBjslpTIjtpr6FUkSI93ywaXmNcIXCaie3gq1Y5bOhJmjvXVC1Wqr_G6ePvqfBdmlh0pa
- YjYOpXk1BmzesBV21xzhexJXMUK2jiGW4IfNzHRP_oJAHsiuUAkhm0KkAO2Vw2l1PvXDzIuEraYQ
- OPT.tg1wJrIOXqmLLhtBMpw62XiOfGsIbjO1jelowdK5zZ0VEJ4dSSGZZicq7s28X0XJMU8vzFZ5
- BLqZUro0XXuaUn5w1OCR1vnagBESmF._auzzhvKiNUBQPDUjPG3qRUmSpCC3QaCZ0WooJ7Z917lQ
- Hm65HkodJpP.hK81_IQOGyZ1e6SDBnwXfscF.HSj.Z5KC.x0NWY7UNtPeWnHIQg9EkFworjpHHYf
- ihOGYUjfdTw_YBTJAUeKh1a0zj8VJ1aD.OyGo35fkAwc.tlGJZSaz_ei5r1XbtNkS3BO0csJJAjH
- S.TIoVERu_5IOtLvirZxSKGj2HYQIDidY2iIJq0w7pLouKqPR.EqcwxOixZX0vO_SwRVPSKOUTqm
- dUmSjkSHZdcecXuGEgurfFvtL4dYkVY7jLpwofO3KZCrA30opQbVfAWqde3bNaxPbx.a4gUzU8dN
- nQV5x_29OW9R3XsDUJpPbd8iJSajqr6LvcCFry.oe6zFX0ejUV4QL8UnxUnSvqxJaFqKcAYwUddS
- MFk2nu7vCNVgtVycfpv86qismcZ135TDYYFz7IFsMLs0KTXxbgp5hJyG87V6nqe64wWkF7OBzUH_
- 1HKKjVzGAWlkgUsl7et7WZa5Z8KfqtNNGgGkielEbVi_xWeJgd4ffpGtMnmfvzBJggQGELl1Oers
- iyJT4WwG_8sPFkytrEINxBaEYvmXf.nIlAI_giaHqGieCGqUVfR36sgS2SOKYqmjCxxMcnu1lFhc
- ilSjiXFOjt2ZA7J35HjB8Zl6kfzQPHg1Igr4IOpWfi2WAma8eYmjqNiehNqEwI0pgOJXPp7mG3wG
- m4hgO6UTgIWokQc0sjzajWvILFrH4VYpVYXyD108Ltwx_NxSUZm6TUEnkQDTqzLD.4Ez5WdCuT4w
- fwFRUSBpasIIsHaQGL2QZj0cOQ5w5bM6Q6HacDiXGrvLXLLRrGQRCxZI_QFRswDOKPspJ5WN0Trz
- g9YKtehPYAYzNHqLvExigZ5EU7KmeRu6v_Ysusgs92CWPqZ1E.th8Ujce5M.Tlb_dRJ1C.00liR_
- MKcwSUxo5Q.3oH8c4aiqTEYzom9NheN3W_Go9XVbpYXwV4mNYa8UbQZIWifyv5NbHCZdoXCmPC3S
- QUqVmD8YP.5zXqn.hZwnYN3BiLZGeIwk3XjW_gyXWqNLTYAAxQsPLstViAeTFvEvMXW24aDOM4FU
- FwyhMdAVIyaYgRebAnJcJ2SjzUlWUXUxLK8tQN.U2PPoNFC5vVSUmube6j.877FQM65ndJ2EtiZP
- R1EeLo0Ap2F7n7pO.a942Sr3vzR8HQpnx09sCgCm6QmefXOwbHOyYqYUQXzgchHLn0dGJ8Hpzwuu
- Se9kiOIe8TQ1ZfufrSLu4Oor06eCbKEWDXrTR9BBC9IxNB5NUI34yMPgtM4FY3WB1usaz4DS2lOX
- G3whqThO_r4OR7yxICSSs92u2_m.svUHi_oPcdeeN9vByTTw.6QyfumhUOyo7aKftZ9SkoPs2Z7u
- FNXDTbjXnWv4ZKk99mLKqNsJ8rzt___CKypkqGH2Q_RPBuGwXTANnYieFEeqALYvl5lVEhxk0uJH
- lnnrpvx45fFtnHk5tOhWOHb3Be3ij2L0CPJVOpy5BfdYenRsa05iX
-X-Sonic-MF: <tomasz.unger@yahoo.pl>
-X-Sonic-ID: 538c6c20-4a6f-4925-a388-b773554212a9
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-106 with HTTP; Sun, 29 Nov 2026 23:29:02 +0000
-Received: from dip229.lsn.ir2.yahoo.com ([87.248.99.238])
-          by hello (SMTP) with SMTP ID 4a98b4b68073c3eddedde95e7e8fe940;
-          Sun, 29 Nov 2026 23:29:00 +0000 (UTC)
-From: Tomasz Unger <tomasz.unger@yahoo.pl>
-Date: Mon, 30 Nov 2026 00:28:58 +0100
-Subject: [PATCH] greybus: gb-beagleplay: Select CRC32
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mft/qfCK
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ccca948203aso6459621a12.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795994947; x=1796599747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+        b=Mft/qfCKE0R86crok0r+BPImDY+kWZu52kO229E5kzxTB7h+lId7m9wFMKHAPiiH6s
+         z7fWkjqVfQfWHejc6AK6wHfy4yODfayAyfR6V/gowjwk8ZkrLTJxvK0Cyl658LS/T5My
+         BcdvrByVLFg6Qkv0HmjnfNU6HqaGzA9tPWiYtonmCK+lG8BilvzNhUUmf3YOxopyHuTo
+         A1uevnty9/bd0hq32GQJYEFPzY5PeAM53rl/Fpm4Tw8eWpnEKcj0VN7kD1Aq+tZYKG5v
+         OpL0jv6ZX7G8jIkwR8U74etWCzDo3Z0mTcAWBCY9J08Ka67UYuJNouJNDIhLgE29Q4mu
+         fYoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795994947; x=1796599747;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S9KR9uNGedIlSFK4R7Pur3jGBOSowd/Kcd0LlbyzS6g=;
+        b=a9lOIDzBeTtoGdkwPQzUivVcjsVP746oXG7ul+YahVYI0kF3a6OIl4gnBXFOrT8P7M
+         aJqmhkgjJ96D/4gKzohfCCq7FmVA6c+Q2gR2Lik2JbENUAEVksBE1au4reWv61IJigD9
+         Z01P9NS0DNaichnaY9eskg/HV8dgjtUKQdsJbbAxWKFb7WcnJVcLTL/8vCudXnF23Up3
+         Ywf8tNa+93b+eGbQrak2Pc/gGcnMTCK2M4A4D9Zggr7ptITVVEfI2g1wtx7GVC7DwsDZ
+         Kxckr/QunPlezZDWHoB1o1cP1RVsguQSpghz7JSczf1mvIPRm3Vr4vLPXYbNjEf5FbyA
+         RS3A==
+X-Forwarded-Encrypted: i=1; AL+hErFtnMor9O0m3dcs0z8BkkHApFR9bMfDx1gZjXUh8w30cVcgIchPcgOoWHLhBXm4B5e9kkYbHurLQe35z+A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9eQGLx25K2EqeZamsZu8KVwJsdtiluXxyrmBiwmvF5SdW/3nd+
+	iX9gUKokQkXOFCszecQIlbrDcrzdYQsNzgso+zTa48MJI761kGJPrBox
+X-Gm-Gg: AZFdTZdxuCHCrPEk281/0cEttQo7SJCT/yIHg7SDZBGIxJb7QGjGzRL80k+4d/h0KXF
+	3KxHK+a5Xzm3TNLCgJwqyfk0FVacO0BOIRJF2CuULZSB31B7LpCZciGsr7Zv+gRuJb2N0TZb+Xu
+	afKlzS+IpqkOAZ72zplCrCMbgzyxvXU521JgndO8rY8H02uPl3bkHV2Xy+8SMcaJ16E+RuJxfVF
+	cu8oYf0QQ9LklaXzbiy5HtDrp68l8YEBIdDesCikcKPJZKUdw1o7tpRgLLS0zmJpWQ7g94KMQ/M
+	sM7MK48XnbFG9s+ArUrtFZjljG6rHfy2kUwYySo7t1Iy7vRPDkCuyhOu55DipcNS41e5z3BfMKc
+	yGWjTfuero5AgFIgX9UCxBCxH+i0b7EPEMpywCBpQuCXgNByQe1igquVt2KEPkx4uUMw1EYn+X8
+	8FJkuqrtA0wu7UndKb2p9leW6PYonR3YysrziBp6FhDaUKsSjTh5rGSKoDHCbRQli4UGK6+qz9u
+	uGs4NVV3wem9oeerQ7/D+VcNJ+zMwxL9mlIiY+7F7PL1jdm9OYvGQRlbSUTV+iTj+NnTR6cLdpA
+	o892A+Jz4r6MhkiPSICpvezvyuKj7yiGQ1j+aA==
+X-Received: by 2002:a05:6a21:e089:b0:3f9:20d7:984a with SMTP id adf61e73a8af0-4014a17aa71mr37579473637.13.1795994947063;
+        Sun, 29 Nov 2026 15:29:07 -0800 (PST)
+Received: from DESKTOP-NM9EKIA ([2001:e60:8508:45d6:1d71:59c3:f3cb:3c30])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea7c29sm16505073a12.1.2026.11.29.15.29.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 15:29:05 -0800 (PST)
+From: Joonhoe Kim <26rote@gmail.com>
+To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	sre@kernel.org,
+	heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org,
+	neil.armstrong@linaro.org,
+	abel.vesa@oss.qualcomm.com,
+	jishnu.prakash@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/5] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
+Date: Mon, 30 Nov 2026 08:29:07 +0900
+Message-ID: <20261129232907.451-1-26rote@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <20261129134442.579-1-tvlad744@gmail.com>
+References: <20261129134442.579-1-tvlad744@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,68 +108,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331@yahoo.pl>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTvQJBKqVxEXSZykU0ItGRWl9
- O6OdvnDe98KQo1J4Nyt0OjFwvdZwxw6SGOYCyHftMH21hvjeiwRI4VSaanhg0KV0gNTS85i9n5
- wJx0dswcFlkaZ33/8ct1bnnHSw0+EbfsClGZrB34AAAA=
-X-Change-ID: 20261130-gb-beagleplay-select-crc32-f668391304f6
-To: Ayush Singh <ayushdevel1325@gmail.com>, Johan Hovold <johan@kernel.org>, 
- Alex Elder <elder@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ayush Singh <ayush@beagleboard.org>, greybus-dev@lists.linaro.org, 
- linux-kernel@vger.kernel.org, Tomasz Unger <tomasz.unger@yahoo.pl>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795994939; l=1455;
- i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id;
- bh=FdJmN5Onf22yGck12Sudbl7ihgqeimyL2gWuscM5Vo4=;
- b=kg2+OHt8xZSiSCM8gTXHq7BxOv6PlHAdz3FmlV2Sw0TNIWgAmpeeiPyw9v1W0mQbSPgOGSQ7a
- PJ2MBCc3FClDoD+gugvEJ6j/G4/Voezgp0TUG8hqpCdwOwI1RZw8Ral
-X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519;
- pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
-References: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331.ref@yahoo.pl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The firmware upload support calls crc32() in cc1352_prepare(), but
-GREYBUS_BEAGLEPLAY does not select CRC32. When nothing else selects it,
-the kernel fails to link:
+On Sun, Nov 29, 2026 at 03:44:36PM +0200, Vladyslav Tymoshchuk wrote:
+> Joonhoe, I dropped your Tested-by, as the queueing is new. Could you
+> check this version?
 
-  ld: drivers/greybus/gb-beagleplay.o: in function `cc1352_prepare':
-  gb-beagleplay.c:(.text.unlikely+0x34b): undefined reference to `crc32_le'
+Tested on a Lenovo Y700 Gen 5 (TB323FU, Kaanapali), with the series on a
+v7.3-based tree, a USB-C monitor (DisplayPort alt mode, MST, USB 2.0
+hub) and a charger, in s2idle:
 
-This was reproduced with an x86 allnoconfig with BLOCK disabled and
-GPIOLIB, SERIAL_DEV_BUS and the driver enabled. In most configurations
-CRC32 is selected elsewhere (OF_FLATTREE on arm64, EFI_PARTITION with
-BLOCK), which hides the problem.
+- Unplugging the monitor woke the system through the UCSI notification.
+  The notifications held back during suspend were passed on after the
+  tasks were restarted, to ucsi_glink, then to the altmode client, which
+  set the FSA4480 switch. No errors.
+- With the UCSI wakeup disabled, plugging the monitor in did not wake
+  the system, and the notifications were passed on after a power key
+  wakeup.
+- With only the qcom_battmgr wakeup enabled, plugging in a charger woke
+  the system.
+- Plugging the monitor in woke the system about 26 s later, when the
+  firmware sent the UCSI notification.
 
-Select CRC32, as the driver already does for CRC_CCITT.
+A restart of the remote was not tested, so patch 1 was not exercised.
 
-Fixes: 0cf7befa3ea2 ("greybus: gb-beagleplay: Add firmware upload API")
-Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
----
-An AI coding assistant (Claude) helped find the bug and draft the fix.
----
- drivers/greybus/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+The first run of the plug test hung in resume, and the watchdog reset
+the system; a second run was fine. This is not from the series. In the
+suspend before it, the monitor had been unplugged: pmic_glink_altmode
+passes HPD to the DP bridge only for DisplayPort notifications, and the
+firmware sent only a notification with the USB SVID, so the bridge kept
+reporting the sink as connected. My tree replays the last HPD state
+directly from .hpd_enable on resume (Yongxing Mou's pending patch [1]
+does it from a work item), and the DP detect this started kept retrying
+AUX until the 30 s hardware watchdog reset the system. The same resume
+also logged a USB PHY init timeout, which I see without the series as
+well. Without the series, the same stale state stalled a later resume in
+my tree for 33 s, with nothing plugged in. I'll send a fix for
+pmic_glink_altmode separately.
 
-diff --git a/drivers/greybus/Kconfig b/drivers/greybus/Kconfig
-index c3f056d28b01..9c08964dd8be 100644
---- a/drivers/greybus/Kconfig
-+++ b/drivers/greybus/Kconfig
-@@ -20,6 +20,7 @@ if GREYBUS
- config GREYBUS_BEAGLEPLAY
- 	tristate "Greybus BeaglePlay driver"
- 	depends on SERIAL_DEV_BUS
-+	select CRC32
- 	select CRC_CCITT
- 	select FW_LOADER
- 	select FW_UPLOAD
+Tested-by: Joonhoe Kim <26rote@gmail.com> # Lenovo Y700 Gen 5 (TB323FU)
 
----
-base-commit: 4f618bb81ea5403c0922bda75411c4669b8a4641
-change-id: 20261130-gb-beagleplay-select-crc32-f668391304f6
+Thanks,
+Joonhoe
 
-Best regards,
---  
-Tomasz Unger <tomasz.unger@yahoo.pl>
-
+[1] https://lore.kernel.org/all/20260803-drm-usbdp-preboot-v1-1-2539b362be00@oss.qualcomm.com/
