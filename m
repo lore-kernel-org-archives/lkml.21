@@ -1,67 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795935842;
-	b=plNEngr598/tCnedbOdXMrdQU5QOqncsAZDeLagAw0vnmQD/mAUVUW46q7McOlFO4Pe6
-	 vj0/FKkwqeap1KHPawYUM+Lea9Q1joYXjqDyrEJNhl+BSmwngOXs5f23ietx5raTY3hQD
-	 LzC2pu0sc/0D1l6J+Ir9dCcw1Q4TeWplQfTM07tZMwS1LOY/N6oW5It4b6O2E0EdskOvl
-	 RNvwM0SSKX5di96VkJv9BjbHsnfDgn8/0eFraUxmUfozh1gb15X8n3YPEn3iWB1tBTXWJ
-	 +IuMnP2wLyc5cifOBQbbW0HOA48cMsaGWwSqjdSnmUdZDcWQxtqIG0JtYr2hz1fD2ew==
+	t=1795936457;
+	b=WmvOmEVUyrs8rkRIiHlmfpr9XFfDhHf2DwBP2nw5X0pJ4SfUVPeuhxadsw9cXCep1rpq
+	 utzqRpmXyA1Rv7CekPr+J5MpF/frD73I56YBZsGMGfZhJYLLIgSR44weB+nMLqa440u4X
+	 sKWLl8r3lPNTssDEhUTlm6ewB9mja06eWQf86zFpFfd+Wcds36VsrBWpXU13yDsJVBb7W
+	 qkIIYnoLL/l3iF3Hj/TZ7W9ui4BGS/ZvD8Lfs/giNjLkSleAq2H8MCjVHIF3L90ThSIrF
+	 1jgJyXsX6iOS1fYkl3LbpPc8Px3iZGzn0sgr68YHeY/8wlKbLX5w3oDTYvS9kPJ2LMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795935842;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
-	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
-	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=W5O1TmWoAdZqiB6uMjr0FL2lYEOo8PtBpwQ6uYZ78LE=;
-	b=aPYICZbSjwPw4kjMShQFA8Ys4xo78Wj2cWs6AZsqp6JIlIb0sL9FD83ju0GI2ckpJLq5
-	 YogrCgScXIcPAzQf2TOFqsO24cfcTx2L9Nv9yK88vZ+wC0x412hzezqKzSZWTfZa3m3Tt
-	 saH6v8sEEcEPHOAMphUdXrOwCL0R/xUwaJxbYabBL9eZWh0lLTrYW2l6Op9dbGSQoTvGD
-	 myw4jJP3HHCGq1yJYtlWRwxawfpAR3dbNHYTrEyvKsVfHYwyfMk7ZjaqfJ1alnOxuQozI
-	 p5P/pg+c5U4FyuNYukOLi/Qqaeck5PsAN70xk1GOxRLIVNEefi/R0OkWdR58Jhdscdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936457;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SKvAbz1X5mvZjSZa27nZ3lW0mPSCoa4mvUXsAhTv0YA=;
+	b=4vcoXry6Lz2MuZh2ui79Z7CPidTnuLz7tu/v+tL3R5BlOH+bC76nPvC9KdDoJf9km42e
+	 6FEXYJR2mopGQPl/f8UYbpZZMt9W9GevjQJRzGSfexO/jiCjdePSZPPPxrbAIzj5H00z7
+	 NDjwrMNpDGhiaIX3QhX6n2o5qLNmNzzYXbNNhysbB5rV+QPeMIc03v5vGzSP28GbhmYkI
+	 QLZvVUc8TzmdwkZPutLiZlWuMnWdDy48vhttLm0NRgU6AWaNBn1RuC4E/9wnVR9KN4v8K
+	 HpDYFhkXIjwKLbFH9MmafzTFTDLqi6WR0uoRFdpWWyPz19BgNMsC26x520p9f3KhyAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k9IyIsp6;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bT5HzrOc;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B05606A323;
-	Sun, 29 Nov 2026 07:03:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B05606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8616606A31C;
+	Sun, 29 Nov 2026 07:14:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8616606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k9IyIsp6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=W5O1TmWoAdZqiB6uMjr0FL2lYEOo8PtBpwQ6uYZ78LE=; b=k
-	9IyIsp63lmUPrI33EkOE1sLtSE0cqVNWpThWNW2bL3zbEV0clR8GEnYPqNp4O5in
-	QxvFhWExAT8r795kKTmdYklxypeZLrGXteLO3pxBFKdP9WzT3nuoV+fuDsQThA/0
-	/Mfbc5gp8l3qaB5u8hy1QG/N0TDncOTdHRhSgCrXI0=
-Received: from fuwh1120$163.com ( [240e:604:311:b4ab:bafe:7d1e:6033:4442] )
- by ajax-webmail-wmsvr-40-105 (Coremail) ; Sun, 29 Nov 2026 15:03:25 +0800
- (CST)
-Date: Sun, 29 Nov 2026 15:03:25 +0800 (CST)
-From: fuwh1120  <fuwh1120@163.com>
-To: "Jonathan Cameron" <jic23@kernel.org>
-Cc: linux-iio@vger.kernel.org, "Andreas Kemnade" <andreas@kemnade.info>,
-	"David Lechner" <dlechner@baylibre.com>,
-	=?GBK?Q?Nuno_S=A8=A2?= <nuno.sa@analog.com>,
-	"Andy Shevchenko" <andy@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] iio: adc: twl6030-gpadc: use
- devm_add_action_or_reset() to disable IRQ
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <20261128233649.74d80578@jic23-hlaptop>
-References: <20261123035331.1871875-1-fuwh1120@163.com>
- <20261123035331.1871875-2-fuwh1120@163.com>
- <20261128233649.74d80578@jic23-hlaptop>
-X-NTES-SC: AL_Qu2SB/WYukAr4yiRYukfmUwSj+s8WsO0vf4i245fO5B+jC/p9C8xZH5FI0bk0uaGASaCsRi5dhdN99xme618WLkOqf3NUBzEKTqCbAJDzVKUWQ==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=GBK
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bT5HzrOc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795936450; bh=SKvAbz1X5mvZjSZa27nZ3lW0mPSCoa4mvUXsAhTv0YA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bT5HzrOcFM8/cNeOOVEta2qAWJlKSCEefP6rYMLpUpiVLTs9YUQUDhdR2wLhm0yvV
+	 ZU8wbrptPIhvbLBRx9w0cXVpILZ/vYT3RnFTkAs+I/0NRwo0j/luz1giNJq1NiDaiJ
+	 8vOz4pR6UfKz3+nJLqqvc6myCne7I4pN9oCCtJBM=
+Received: from radxa-dragon-q8b.lan ([2409:8a7c:822e:e151:387e:72f8:fd6d:7686])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 3839D4C8; Sun, 29 Nov 2026 15:14:03 +0800
+X-QQ-mid: xmsmtpt1795936446tkliv9z0j
+Message-ID: <tencent_9AD984A6BE60BE89025645C689A413032507@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25Gegfm+Twr6j+vCv4LUrhTIbnO9eHPAQB6zR2bf3dVidQnGv9uqF
+	 pAHhK0ioUFvQnn9V9yfvm9sxeaIoNUvkj6YAjlmr1bVaTYQ3BNAmPTHkwZUrmL5B0yb1qUhOoIvg
+	 hbEg3CJz1zpqQGKUitlf3BN0Bar9uWC49Gs8E68xgUvEEQsFDLhZyYhxh6oDb+YtZ9OEaTtEVcxd
+	 vVuGcxYjw8DyQZM3cpPsP2FwEJosCMPWPVroqMdB1f53u+Q2+n2QFepaMyY6FyHfIXVyAIt/5Sm1
+	 wlXb0Su535tgqwY6WndhSlFqaBEwBgYLJpCzarNrz6UbEACSfGt43Pyn+KwqlFeaBRJSvYbkSBj/
+	 lCZKnqXu0sMeDhTVCzvcrSOZroRX2iYA1YDYBsv1F+MOXlzdoPPafhRP3tI87KouOEsrb+HVBEQ+
+	 c2L0n7uMj+JF2LkDFNl4qxMSzkcmXjTYfEeqWX1zHEuybAeydcg4OtX+7v2icoiasRNCCPRGay/O
+	 6CAWS7jiLWhL6MSiOG2YKAWYmO82WaY+/jqfxbZsLeszpeVAUAbtJ4IZHCX0Kx2VpBOWAbs9fZS5
+	 lLGazWbN/dVTn+ldFDqucP0hB3tVfO/xft9536Gp+gSiDUqWFH4wTlcmA+a02ldg+siQl3r2AVMs
+	 Q9PCS/NBFiaa8ywZpvA4ToWubTsi7RWKKF9dlFMT3rirTxO6obznzu7k7Jux0QwE+aNCQ2W6XS/N
+	 W4JuH3cR61t9rb66EqNUn6r8T3qpLJr4ozqYwILop23rbyJAeY4ouuDMLym1i/BW+AuPx0yzYqQq
+	 rfN/JQH88IQT++1tx5gn358gsADmTKGDWeQ1xt9HERAOcfg7X1i+tzmgplkvMNLmTxoDyeIpbpe7
+	 LEWF56uxePXuSNmpFsnCIS/NRpIX2kvNH4sWGXUur9M7uoDMLOaXzDDH9o5moDQCE45wmJYZOyKl
+	 tCz9+1QhNcbr8tmAkP7S7jvknh4qeZeWJngFiMDFKCa5Nyj5yXeHxBhnq2SWyHQONVUKuVbeDhNO
+	 SjwksUVa700GT1jCRtFPuQ1eHbAEOIThzmS0q/x+rg2P9rfYJYjbIakA8Hn8pCwTYErCULqL45HT
+	 dW172w
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Abduwaris Nurmemet <daabu@qq.com>
+To: linux-rockchip@lists.infradead.org
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/3] dt-bindings: pinctrl: rockchip: document io-1v8-domains
+Date: Sun, 29 Nov 2026 15:14:01 +0800
+X-OQ-MSGID: <20261129071403.4890-2-daabu@qq.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129071403.4890-1-daabu@qq.com>
+References: <20261129071403.4890-1-daabu@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,18 +87,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <2afbebcd.e91.1a2261da1d7.Coremail.fuwh1120@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:aSgvCgD3l+E+zgtrkMV1AA--.319W
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7h5gAGsLzj4SJQAA33
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+Content-Transfer-Encoding: 8bit
 
-CkhpLAoKQXQgMjAyNi0xMS0yOSAwNzozNjo0OSwgIkpvbmF0aGFuIENhbWVyb24iIDxqaWMyM0Br
-ZXJuZWwub3JnPiB3cm90ZToKPgo+VGhpcyBkb2Vzbid0IHN0YXRlIGFueXdoZXJlIHdoYXQgaXMg
-YmVpbmcgZml4ZWQuCj5JIHdhbnQgdG8gc2VlIGRldGFpbHMgb24gdGhlIGNhdXNlIGFuZCBpbXBh
-Y3Qgb2YgdGhlIGJ1Zy4KPgoKSSBmb3VuZCB0aGlzIGJ5IGNvZGUgaW5zcGVjdGlvbi4gSWYgcHJv
-YmUgZmFpbHMgYWZ0ZXIgZW5hYmxpbmcgdGhlIGludGVycnVwdCwKaXQgcmVtYWlucyB1bm1hc2tl
-ZCBhZnRlciB0aGUgSVJRIGhhbmRsZXIgaXMgcmVsZWFzZWQuIAoKSWYgZnVydGhlciBjb252ZXJz
-aW9ucyBhcmUgdHJpZ2dlcmVkLCB0aGlzIGNvdWxkIGNhdXNlIHVubmVjZXNzYXJ5CmludGVycnVw
-dHMgYW5kIENQVSB3YWtldXBzLiBCdXQgSSBoYXZlbid0IHZlcmlmaWVkIHRoaXMuCgpUaGFua3Ms
-Cldhbmh1aQ==
+Add the io-1v8-domains bitmask property.  It tells the pinctrl driver
+which I/O domains are supplied with 1.8V instead of 3.3V.
+
+Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
+---
+ .../devicetree/bindings/pinctrl/rockchip,pinctrl.yaml    | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+index 81747bb..0aaea2c 100644
+--- a/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml
+@@ -76,6 +76,15 @@ properties:
+ 
+   ranges: true
+ 
++  io-1v8-domains:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: |
++      Bitmask of I/O domains supplied with 1.8V instead of 3.3V.  Each set
++      bit selects the corresponding I/O domain (bit 0 is domain 0).  If
++      omitted, all domains are assumed to run at 3.3V.  Currently only
++      implemented for the RK3308, where the mask is programmed into
++      GRF_SOC_CON0 before the SDIO controller probes.
++
+ allOf:
+   - $ref: pinctrl.yaml#
+ 
+-- 
+2.47.3
+
