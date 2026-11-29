@@ -1,93 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972296;
-	b=T4Pndgsj/Mgm74Jpnnvq7xNdSKGv9cZqC6CjFhLWWrRKxv/A2Eqtahs1yHG68V3L/tFH
-	 oudZrJPYs5+z0XG6vxqS4k/IPe8UzhCQ/W4sGm9pmhWl5vS33GK6wKGOU+ZeGWdQpXEUV
-	 ky1uIbhE4J/u76CE727zeFuTHKasC+gjush1kb47uYlsRzxfdkGG5zuBIywg1v2dNJ/Me
-	 RFnm9LLpS/FGK6IyUEXOi6dZD6WaKupHEmJ1T2kK6dOUF89sPdKRZ36GHpfB6mTAuuQi5
-	 eJ1jTgBlYhZDyZv30OyKEVnJWHBL/mgfm/AV+mJWzcrqD6MxCjLVqG6T1f6Lq75UaNA==
+	t=1795972380;
+	b=brDSax+JtCvXZwvQWs2AbBZK/4A7iV+fqcC+16l3zPic5+9vYajNTIUFjIrAlPLxi6VK
+	 FqPZjp1ndamRmWYDITLMpcOsRw/ifY+AoRemk0WaZxeFTPvs2fLpq5JSkckXgFn6iHrvH
+	 neGoKNYqmRhe15YAE2swjL+vWE3Vt/zqHBJ1tsKANT+NM71Z6mp7dsbU12qeQG1higk3z
+	 cMLfE+WKvfKApdBPbJILZqA6/zeFuVJWipHL6EE+bC8X4V/guzI02aiSw1v7/VhVpdRBS
+	 DejZzHMlSZPIZw6w7nK/EhW6r3d4Zlifpv9l/3prk1RVvyQgw3r8I5SsKhTpKTDmvOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BeWy5wErF/Ag+o/GKsDX362UkoQYfi6PRmflFzgss7I=;
-	b=VhyX5mb7O0bdPCJFUU1mimXgGndro6zhwAqAeA0ypPVAup86qVB4pvi8KZzd0dGX1hgh
-	 u8ob4Qxnuk3UjIdelLYGrdpqZf1xDXGNxd9tLzsH05lG/v2yt+8DQl4MsDv3EmhwwwcG5
-	 qTVVsfCHJPDql4LVW2HQ7CwaX9t++xc2GnT//DUTq7YOgARjUMzHsSBYzVRu3KCmr2NV4
-	 zfKrDu8pUtZjtuDdEPPCHCDxmmTMQIud8S1PnzipF23Vax8JaNXa5icA//IgoCtvdLQ5z
-	 f8iA8CBiIboYsbo27uIqLZDiwxhFWrzmlG8MdYVYoowS755zBin+rPAOV1V3CoUDmcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972380;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=GuPGXfTX3Ju+pBwD8YWKXfH5MHBYnePqcs0cVcgEW5M=;
+	b=T+Kvj4nMyY2m/UJLnsphcUUBMgCv+SdQP5J7wItG40ATVXlgKNY8BfewOVrAC7YsuU++
+	 RBk+sz5XB9cKV/swTiCU0zoaWXkmwqmwbalokqQY1mQhP8UEGiLxYoZvGnZrPOw+LwGtU
+	 vrmZe+Ln1Os0p5PnTt6hu4AyBoaft/O55s7Qctdc7Em8TWHXMokT6uqborYaGowNYZX+m
+	 6xzRTwWeEAwos/ZrnbdBwLEIdtdTZ7EQKBhfUIYwcYcxeTVxX0sEvhwmlBSa004myIDtB
+	 wN8KDJ9hYmTpATPa00ScRrFmaRP/+T/f9Pdif9IQaNqzEFWSb7OpScCkOsh9VtKW/KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQYlZCIO;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=d+okpkvl;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC19606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC19606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E9F606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E9F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQYlZCIO
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so888171c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:11:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795972295; x=1796577095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BeWy5wErF/Ag+o/GKsDX362UkoQYfi6PRmflFzgss7I=;
-        b=AQYlZCIOXfJLylN7F2aVPxHpSO7FATWuLWW+jmt7qR3VEBh4VKB5BsH0bEs4S+Gkgd
-         K9Ml/pkzomybt5Wm3Xb/nFshP12edBGFXnkwPFyvSTN/Nl36cT9/CySrR3p8DeOTwTqZ
-         nz4kIZ79IEsuiZ4DtgfUe5GPmuIivY9b0/dCe1Dggya0524CoqApW+LLjWJLP/b26I9+
-         qqg9/oNlNPMu5+zvtzN9sjfKVlasudGa3PzEKOjVLPOfoZhgndde81NT2GQ8x1zoNpCO
-         xQ3Q8019w+rHJgwkL119QjOQWJl7M2+6laXAA3fxjGm6rZLEeKrHVs+mdFYpH8VgGatk
-         W7PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795972295; x=1796577095;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BeWy5wErF/Ag+o/GKsDX362UkoQYfi6PRmflFzgss7I=;
-        b=v8ojgM2Eth1lFpT+7LyGL4fdk9bdFmylxk8lIXjtYUeiw+4MdSf6JbkCYz8HY+Ss30
-         85atHMsW/kXR2LxdgIUKfY8vgXF0GKLgcpntRMc9ypzT0bznqDFcILJsqJakc4bZ3Cg5
-         uJIKnfpVeotwQorXk4BFP7QNa9pt/c2C7hu2sdwEDKD19F35QXFBTTZ9B4aeerZb2vzU
-         2yol6QzCMDyXMpdGDqBWmgr3/UfnZJDcHmJsC5xBKnnzgFG3riJ/Bt5DWIK60eKJ2s+I
-         PecajkL9jwNZ0/CIM8fIKguskyK6j9SRrqjMWa9EOf5D77zV3+gPjwId27ys4sFP4A88
-         zctQ==
-X-Forwarded-Encrypted: i=1; AL+hErGTzaGJqfPBsMfAmA2j3L/cOFQnxbED/CeyBeDlZSSRhxGlYlrIELmkPueUxIDBWG8sxA+GOw/siNK/03U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fFkOrGb+7HaYfTGgMeZAhCBhYsN5CYsRzsLwHYdYG3wvBy2DJ
-	1QTdWmx+mazyO+BYXjKcEcGl1RFSViZEju8x0n4eF/y7zWLXHEczH2+/
-X-Gm-Gg: AZFdTZeWB7Wfy/N713u0pDM4j2Kz/DXjamZNqjlq2GuA+t6vyrV5BZmx34zyiqw1BYY
-	Q1oRWoJbpf1A93lDAUk1EWt91u77xyqS2H3QDW2MIld1RcFIt6VrIs9oMBkB2iqstfGhWzwOFxk
-	uc9MNdKEOiUZ/r0XdKlTucYOm/XJj8WfDCeIqqJRPxDU42ELhBl7zrS9u7wRKpy1Q497G8oEdDe
-	NVvuJ3KH2LPH9eNunlbbAo7kWn0ZwY1j1N0Nz+QVdJvLdVbwr1GwUnO3T+zXWCGpXpv+Q3su5Jj
-	0036Cs3y0Fx1rFgYnPmeckpjwy090VFATYGL5lktR/CGIAhn9jB7A+eVrShlr13Y4rltn3dK53/
-	deN1mYgs0/7AUQWOxqvLn+TlykDPpWFt+pJ8d00Te+2L/pnS4GQArxkWWyJ+6WvplZN2EUBWbiB
-	MOJP0VphyYoeVSJ0mEyymEdSVmkaD2UcNyYxdKFMJqzI2TFlwu8ed1VD465FrgRxQdQ2aQszkr1
-	HckkW18Fom52vtPi1MxFWPdsnNX8GuJJNJgqfiBaGBI1beFOe7vv2AiqeDyPYj+nCShmxsPCkeA
-	UvuK+j7qgzMBxx8gCEHvvs8tg9OXdCiYELHzag1t+ITYlAQ=
-X-Received: by 2002:a05:7022:3d14:b0:151:6e80:baa9 with SMTP id a92af1059eb24-1b55687f17dmr43344570c88.12.1795972295051;
-        Sun, 29 Nov 2026 09:11:35 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b59d8c0cafsm18139277c88.7.2026.11.29.09.11.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:11:34 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Richard Weinberger <richard@nod.at>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mtd: ubi: nvmem: put the nvmem-layout node after the check
-Date: Mon, 30 Nov 2026 00:11:28 +0700
-Message-Id: <20261129171128.468311-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=d+okpkvl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=GuPGXfTX3Ju+pBwD8YWKXfH5MHBYnePqcs0cVcgEW5M=; b=d+okpkvlnQ/nbib0Z7vOSFvjPO
+	fDiLIwt9XpM+/MowW8QXGKMk3my23Q+dHklKRi7Dun803u2xtxB+IbHWtmN0paOYN78HTioa+9Rfy
+	YlCh8hJpM/PLQUWG4acw/vvTCJlJNL8CjUA8sfmA5tFf8HbYwCrh4LeaJW00o4hGxvYjCXtIaA3kM
+	KOpz4V0thOA25yZoYfU7VcVLSLKCDv6BAFYThJiqy6B5vkmvk6IYKXJ5tfxFX55ca5oFfylacOi3/
+	1U5zqg7LnFP1qE1HCwG7Hgu2sbTmmTBpJw2V+neMIxDLVu16Shr+FzXdR/0O/fB9MSdwWELuoJodC
+	FRXOT5KQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, aiyengar1990@gmail.com
+Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH] phy: rockchip: samsung-hdptx: Power down the lanes on
+ phy_power_off()
+Date: Sun, 29 Nov 2026 18:12:52 +0100
+Message-ID: <53_xeZk5SIWsPxtDV7trpA@sntech.de>
+In-Reply-To: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
+References: <20261110-hdptx-lanes-pwroff-v1-1-c2f85b7e06a4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,43 +65,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-ubi_nvmem_add() calls of_get_child_by_name() only to see whether the
-volume has an "nvmem-layout" node, and never drops the reference it gets.
+Am Dienstag, 10. November 2026, 08:16:41 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Arun Iyengar via B4 Relay:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> Since the PHY became a clock provider, rk_hdptx_phy_power_off() does
+> nothing but drop the shared usage count, and the PHY is only really
+> disabled when that count reaches zero.  The count is also held by every
+> clock consumer of the PHY PLL, so with a clock reference outstanding
+> the lanes keep driving the link after the HDMI controller has asked for
+> the PHY to be powered off.
+>=20
+> On RK3588 a clock reference is almost always outstanding: the VOP lists
+> the PHY clock among its clocks so it can source its DCLK from it, and
+> the Rockchip power domain driver puts every clock of a device under
+> pm_clk, which prepares the PHY clock (i.e. bumps the usage count)
+> whenever the VOP is runtime active.  As soon as any other video port is
+> in use, e.g. a DP output, switching the HDMI CRTC off therefore leaves
+> the HDMI lanes enabled and the TMDS clock on the cable, so the sink
+> never sees the link go away.  The lanes stay on until the whole VOP
+> goes to runtime suspend.
+>=20
+> The lanes belong to the PHY consumer alone, whereas the PLL is shared
+> with the clock consumers.  Hence disable the lane output and hold the
+> lanes in reset in rk_hdptx_phy_power_off() regardless of the usage
+> count, and keep leaving the PLL to the count.  This is the state the
+> PHY is in between PLL and lane bring-up anyway, and the next
+> rk_hdptx_phy_power_on() restores the lanes through the regular
+> rk_hdptx_post_enable_lane() path, so no additional PLL re-init is
+> needed.  The vendor driver does the same: its power_off callback only
+> clears the lane enable bits, leaving the PLL to the clock refcount.
+>=20
+> The DP mode is left untouched: its PLL is not exposed as a clock and
+> the lanes are torn down by rk_hdptx_dp_reset() from the usage count.
+>=20
+> Fixes: c4b09c562086 ("phy: phy-rockchip-samsung-hdptx: Add clock provider=
+ support")
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 
-Put the node right after the check.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-Fixes: 3ce485803da1 ("mtd: ubi: provide NVMEM layer over UBI volumes")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/mtd/ubi/nvmem.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mtd/ubi/nvmem.c b/drivers/mtd/ubi/nvmem.c
-index 2dade9727cf2..05bf71f66b34 100644
---- a/drivers/mtd/ubi/nvmem.c
-+++ b/drivers/mtd/ubi/nvmem.c
-@@ -61,6 +61,7 @@ static int ubi_nvmem_reg_read(void *priv, unsigned int from,
- static int ubi_nvmem_add(struct ubi_volume_info *vi)
- {
- 	struct device_node *np = dev_of_node(vi->dev);
-+	struct device_node *layout;
- 	struct nvmem_config config = {};
- 	struct ubi_nvmem *unv;
- 	int ret;
-@@ -68,8 +69,10 @@ static int ubi_nvmem_add(struct ubi_volume_info *vi)
- 	if (!np)
- 		return 0;
- 
--	if (!of_get_child_by_name(np, "nvmem-layout"))
-+	layout = of_get_child_by_name(np, "nvmem-layout");
-+	if (!layout)
- 		return 0;
-+	of_node_put(layout);
- 
- 	if (WARN_ON_ONCE(vi->usable_leb_size <= 0) ||
- 	    WARN_ON_ONCE(vi->size <= 0))
--- 
-2.25.1
 
