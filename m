@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977202;
-	b=B2L6lqDEYGOfolQfcdhu2cgcFYPMMc5icR7CYgwtI4oiBmMN5z2+fCOAJSxxLxZyxZah
-	 To12cb43P8AEOb43I0RJsC1/D4bX15S6Myet1ET7gb0DHj0rZO7TcGzfzhTwBbHXxFeS1
-	 Js1mNOIxuQzHUgazOsPszgf8YkmUsfvSxA7OU+XH5A5SCn7NpHSRh2qzIA/djVWx4Z/iZ
-	 f2Jh5eKImsJCuuAcGv5ps6mBUqqg9okev66oTKyZJcFZjgxMW5GUdShhzdbLLmCiwt2Mf
-	 LflZWU7IyrR69UpJ4Eff+ogYFBRhkXiS8w9UFoFlaTBQrKB0SsoysDd3eQ7vqWDpeeg==
+	t=1795977220;
+	b=mdZ08de7xZVCbFhf8SFMmIPPZyeiv/Xy3ixT275jCGTG4IlcWW2Z9Fwh71RpEMoMC5DD
+	 ao14iO6Yd5SPvN0/ThdyPMP5VrkapiI74sqdhlMm1kqRRt4JcJ5RJp+3j3WUKblnknS0D
+	 Sry9coWpqaQtNyBpJM2zECyFNWYvIQOc33xGjhZUwOsclf1mIFvm75X5Irb9iiyKX0q9S
+	 HOu4nkXjeyU2Gm2bhMxi91IpFEL48Jx21IYliUi9WWSPg/psuS3xYzWnko5BPjmuAOZ1t
+	 aSNjCmA8tMZzNbSw0JZEMJUFaqwTUDEUKAYq2z9Qa+U9n+B5eJEGdNId0idy5MA3FxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977202;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=a5t20UfVOIgMgAH8ZeWf5IVTnjdRsIDHZ2irY81aIGE=;
-	b=k+qJ0+cklA9Mvgty0OBHmqXMB6dLBN32P5CBcYsAFpH4uxrjyxzQJnPH8tGe5cefSWRR
-	 yh2nXaQdb4YkvAkwAM5iDVkImsE260iWs5Wa2oqmhqt0CrxDp3m6F9BFBb78vw1cyxg+m
-	 MGf3R9oS7QlnB6PTKWEPFg72l214vv0ah1JnIlmFdzFYUUgxUPoyzon68Of4N11SETlbG
-	 TRCfURtX83AXOlJZpQcGAF8K2eW9ybvAlN2bOdQMKoMdTjWt0lzEF2qfdU8nkuwRMM3OU
-	 cBcDd5HlVljofFZpKgzxR1z3Eo6KQgG8VJBqXkPm65j0qLKRAoNNE6cHdU/3sL0Cxmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977220;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=q/Un5OmS6aGksv4+r/rman+S8m4hdjQEFvVvVvSQMj0=;
+	b=Zj7eFhNxcpEXzH56TYgZdrsF2kP9ey4IWuOt8hZIqwtvCpJnZp6JWCww5cn1izg52fjf
+	 qK5RaXe1jIpPqgaSUqo0iIFqvATlCVSS8w7lUldYDshLZZnjHfTzr6NMWmrlhp5kbe32y
+	 lDPJvevTtRMpjv457NRCtX+sFkeUWHlxQXhfzk7FoOtlmMkoM45QTT9ye/47Gw1DIwmAK
+	 oqbRVXUCWH17zYyQbddFRiMSY3ha/ppRtpaXOCJbQZWoonoClfi7vU4hiBbfqtkh/wRad
+	 bgKBsz23JvIWlikRoXsIbPmmaA4D2BTtc5Z4YAHkDVCDdROvGuUynOif1oi5lFey9kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=BOegisBz;
-	arc=none smtp.remote-ip=109.224.244.118
-Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=U8V2ixTn;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6F1606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:33:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6F1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E67C4606A31C;
+	Sun, 29 Nov 2026 18:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E67C4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=BOegisBz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1795977199; x=1796236399;
-	bh=a5t20UfVOIgMgAH8ZeWf5IVTnjdRsIDHZ2irY81aIGE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=BOegisBzHcjUDs4jEbHqyIP5o+FOHe7BZPsYWfy/MIleWHaX0BoeWXk5vpSi/me4K
-	 WI5T9sUTpmm7X1srlfp4fFLsmjS5QG2zG3zKx/WVE3Khnr4UBbLiIlr1hx7pqLsKYE
-	 NdRiEG10UZURZFGMbvvSU8Bm6mbjXgy5huANaDgj3ZkWBuHGzrvn4kpIXCcSsnNmHE
-	 7FDX5tNyLQg/gFh9CSsEVZh2JSK07qJ4uwgQ0VhOk2L1FjR39ghZ04D4AnyxBt2rHd
-	 cSPjYsbfO5u4eQZPcuxnaY4F88HjGY/Dio4ddwBNxVTrk2NsI6x9qx5a9zDhhuBIx0
-	 9X3vD7Iq0EUsQ==
-Date: Sun, 29 Nov 2026 18:33:14 +0000
-To: Jens Axboe <axboe@kernel.dk>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 1/3] io_uring/rw: don't reissue requests that were issued blocking
-Message-ID: <20261129183214.3303492-2-arsenova@a7snv.com>
-In-Reply-To: <20261129183214.3303492-1-arsenova@a7snv.com>
-References: <20261129183214.3303492-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: fdf4dae7fbabb899efae62bee4c5b28a66c5f483
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=U8V2ixTn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1795977219; x=1827513219;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=q/Un5OmS6aGksv4+r/rman+S8m4hdjQEFvVvVvSQMj0=;
+  b=U8V2ixTnfYDFhEYlL5KUDKqoHTxS2J7YwiX+ur43uPauIKt/BLDMlNs+
+   PQjcc7CPnx1fSO3DRp5evrZ5giIwOYRzYn4hIMMqJmyxgNV3Ce7Uk/pHH
+   B/3RJlQOXgI1PHCZ/WMjzr7uRJ3WrXQowrzkTSS9A4ajAFuZ3X3HGMPKY
+   ZiwMEnxhM0b0U7lfnai0/dKCM+LzCPt5jjf5CdpnEuoPxKKO/WA7U9RqG
+   gW8n9eiJqbC2WtztK26T0Ymvwwn8aMAAc10+f8TVTkdnSC4SaBVYifMdf
+   QfZeWKm2LSrGy3mbpFLXYYspyNeKRhYvE7M2FrZQgkSnxAoHvZ9Ljy92J
+   g==;
+X-CSE-ConnectionGUID: RZyKFvIjTH28goFml/Elvw==
+X-CSE-MsgGUID: Mg7bgYi4T56Mzpbh2K/zow==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="35140373"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:33:39 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.236:21055]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.230:2525] with esmtp (Farcaster)
+ id 59f93640-e2e9-42c2-8ef2-229cad06dcd9; Sun, 29 Nov 2026 18:33:39 +0000 (UTC)
+X-Farcaster-Flow-ID: 59f93640-e2e9-42c2-8ef2-229cad06dcd9
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:33:38 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:33:35 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v2 20/23] nitro_enclaves: Set up the CPU pool under the CPU hotplug read lock
+Date: Sun, 29 Nov 2026 18:21:49 +0000
+Message-ID: <d10c56aea437f18e430a9d36cdbd74ae81a112cc.1795965039.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1794820000.git.graf@amazon.com>
+References: <cover.1794820000.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,85 +94,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-io_rw_should_reissue() decides whether a read or write that completed
-with -EAGAIN or -EOPNOTSUPP is retried from io-wq. It uses
-io_wq_current_is_worker() to tell whether the request has already been
-issued from blocking context. That only works when ->ki_complete() runs
-in the io-wq worker that issued the request. When the completion runs
-anywhere else, for example in the block layer completion path, in the
-iomap s_dio_done_wq worker, or in a FUSE server thread answering an
-async direct I/O request, the check is false and the request is
-reissued even though the previous attempt was already a blocking one.
-If the lower layer keeps returning the same error, the request is
-reissued forever and its CQE is never posted.
+An admin who writes a CPU list to ne_cpus while a CPU goes offline can
+get a pool built from the topology before and after that CPU went.
+ne_setup_cpu_pool() reads cpu_is_offline(), cpu_to_node() and
+topology_sibling_cpumask() for the list without the CPU hotplug lock.
 
-Before v6.14 such completions were not reissued:
-io_rw_should_reissue() returned false outside the submitting thread
-group and outside task context, and a reissue flagged from an async
-completion was not acted upon. The two commits in the Fixes tags made
-these completions reissue from io-wq, which is what the nvme multipath
-retry from a kworker needs.
+Take cpus_read_lock() over those reads, and drop it before the CPUs are
+offlined, because remove_cpu() takes the write side. The failure paths
+before the drop share one cpus_read_unlock().
 
-The kiocb already records how the request was issued: __io_read() and
-io_write() set IOCB_NOWAIT for a nonblocking attempt and clear it for a
-blocking one. Use that instead. A request that was issued nonblocking
-can still be reissued once from io-wq, so the nvme multipath case keeps
-working, and so does the LVM snapshot case, where REQ_NOWAIT bios fail
-with -EOPNOTSUPP while the snapshot is being created. That retry was
-restored by
-commit 927069c4ac2c ("Revert "io_uring/rw: drop -EOPNOTSUPP check in __io_c=
-omplete_rw_common()"").
-IOPOLL requests keep their current behaviour.
-
-This can be reproduced with NVMe fault injection. NVME_SC_INVALID_OPCODE
-with DNR set is mapped to BLK_STS_NOTSUPP:
-
-  cd /sys/kernel/debug/nvme0n1/fault_inject
-  echo 0x02 > opcode; echo 0x01 > status; echo 1 > dont_retry
-  echo 20 > times; echo 100 > probability
-  fio --name=3Dr --ioengine=3Dio_uring --direct=3D1 --rw=3Dread --bs=3D4k \
-      --size=3D4k --filename=3D/dev/nvme0n1
-
-Without this patch the single 4 KiB read uses up all 20 injected
-failures, then completes successfully, and fio reports no error; the
-loop is only bounded by the injection count. With this patch the read
-fails with -EOPNOTSUPP after two attempts, one nonblocking and one
-blocking. The same holds for an ext4 file on that device. Both kernels
-were tested in QEMU. The patched kernel was also tested on a KIOXIA BG5,
-with the same result. A FUSE server with FUSE_ASYNC_DIO and
-FOPEN_DIRECT_IO that answers READ with -EAGAIN or -EOPNOTSUPP shows the
-same loop for IORING_OP_READ.
-
-Fixes: d803d123948f ("io_uring/rw: handle -EAGAIN retry at IO completion ti=
-me")
-Fixes: b08e02045002 ("io_uring/rw: don't gate retry on completion context")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
+Signed-off-by: Alexander Graf <graf@amazon.com>
 ---
- io_uring/rw.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+v1 -> v2:
 
-diff --git a/io_uring/rw.c b/io_uring/rw.c
-index 3a8559ff4dc6..7917d1536c47 100644
---- a/io_uring/rw.c
-+++ b/io_uring/rw.c
-@@ -490,8 +490,10 @@ static bool io_rw_should_reissue(struct io_kiocb *req)
-=20
- =09if (!S_ISBLK(mode) && !S_ISREG(mode))
- =09=09return false;
--=09if ((req->flags & REQ_F_NOWAIT) || (io_wq_current_is_worker() &&
--=09    !(req->flags & REQ_F_IOPOLL)))
-+=09if ((req->flags & REQ_F_NOWAIT) ||
-+=09    (!(req->flags & REQ_F_IOPOLL) &&
-+=09     (io_wq_current_is_worker() ||
-+=09      !(rw->kiocb.ki_flags & IOCB_NOWAIT))))
- =09=09return false;
- =09/*
- =09 * If ref is dying, we might be running poll reap from the exit work.
---=20
-2.56.1
+  - Adapt to the pool setup that offlines the CPUs with no lock held
+  - Unwind failures before the lock drop with one cpus_read_unlock()
 
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 31 +++++++++++++++++------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index ed7af30f69afa..7fc6b0bb5dbc6 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -226,6 +226,11 @@ static void ne_detach_cpu_pool(cpumask_var_t **threads_per_core, unsigned int *n
+  *			 pool after the checks passed.
+  * @cpu_pool:	The CPU mask used for setting NE CPU pool.
+  *
++ * The topology of the pool - online state, sibling masks, core ids - is read
++ * under the CPU hotplug read lock. The lock is dropped before the pool CPUs are
++ * offlined, because remove_cpu() takes the write side of the same percpu-rwsem.
++ * Nothing reads topology after the drop.
++ *
+  * Context: Process context. No driver lock may be held: remove_cpu() and
+  *	    add_cpu() take device_hotplug_lock. The pool mutex only guards the
+  *	    publish of the finished pool.
+@@ -245,13 +250,15 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 	int rc = -EINVAL;
+ 	cpumask_var_t *threads_per_core = NULL;
+ 
++	cpus_read_lock();
++
+ 	cpu = cpumask_any(cpu_pool);
+ 	if (cpu >= nr_cpu_ids) {
+ 		pr_err("%s: No CPUs available in CPU pool\n", ne_misc_dev.name);
+ 
+ 		rc = -EINVAL;
+ 
+-		goto free_cores_cpumask;
++		goto unlock_hotplug;
+ 	}
+ 
+ 	/*
+@@ -265,7 +272,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 
+ 			rc = -EINVAL;
+ 
+-			goto free_cores_cpumask;
++			goto unlock_hotplug;
+ 		}
+ 
+ 	/*
+@@ -280,7 +287,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 
+ 				rc = -EINVAL;
+ 
+-				goto free_cores_cpumask;
++				goto unlock_hotplug;
+ 			}
+ 		} else {
+ 			if (numa_node != cpu_to_node(cpu)) {
+@@ -289,7 +296,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 
+ 				rc = -EINVAL;
+ 
+-				goto free_cores_cpumask;
++				goto unlock_hotplug;
+ 			}
+ 		}
+ 
+@@ -302,7 +309,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 
+ 		rc = -EINVAL;
+ 
+-		goto free_cores_cpumask;
++		goto unlock_hotplug;
+ 	}
+ 
+ 	for_each_cpu(cpu_sibling, topology_sibling_cpumask(0)) {
+@@ -312,7 +319,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 
+ 			rc = -EINVAL;
+ 
+-			goto free_cores_cpumask;
++			goto unlock_hotplug;
+ 		}
+ 	}
+ 
+@@ -329,7 +336,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 
+ 				rc = -EINVAL;
+ 
+-				goto free_cores_cpumask;
++				goto unlock_hotplug;
+ 			}
+ 		}
+ 	}
+@@ -345,7 +352,7 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 	if (!threads_per_core) {
+ 		rc = -ENOMEM;
+ 
+-		goto free_cores_cpumask;
++		goto unlock_hotplug;
+ 	}
+ 
+ 	for (i = 0; i < nr_parent_vm_cores; i++)
+@@ -373,6 +380,8 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ 		cpumask_set_cpu(cpu, threads_per_core[core_id]);
+ 	}
+ 
++	cpus_read_unlock();
++
+ 	/*
+ 	 * CPUs that are given to enclave(s) should not be considered online
+ 	 * by Linux anymore, as the hypervisor will degrade them to floating.
+@@ -410,8 +419,14 @@ static int ne_setup_cpu_pool(const struct cpumask *cpu_pool)
+ online_cpus:
+ 	for_each_cpu(cpu, cpu_pool)
+ 		add_cpu(cpu);
++	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
++
++	return rc;
++
+ free_cores_cpumask:
+ 	ne_free_core_slots(threads_per_core, nr_parent_vm_cores);
++unlock_hotplug:
++	cpus_read_unlock();
+ 
+ 	return rc;
+ }
+-- 
+2.47.1
 
