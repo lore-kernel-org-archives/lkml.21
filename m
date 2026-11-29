@@ -1,82 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795936468;
-	b=fV28MMYRQUqqnKuB8/IQ2g16N777gHFnyVFNFTpQ4ZOcnwTM6O9D2ynM2vjSzcVK9ydd
-	 Tb6BTaTJeO9mrv1puD3XSi+jkwpsyhyc3nSwFG/1cuo/mLO+8edvO9ORX01tbobq+fMgC
-	 X1r06pGCih9Y24rWHWCQz+VmspVmiQp8qW9qbl7vCTIKiWQYj/NMP09IR0PDCr4FrcDFo
-	 8tJ7tPU1R0jB9wSLSmYUwIQ+3NqQa/9lHEQG78WBAXiHYhv/bsKDIVqndpB3cHNhKKf+6
-	 ut4PxMs9WSLHaUR2l4dInjZi5fNhADfZieUo83YFC0zYZLIrHq/UbIG3XYLY7vxMuOg==
+	t=1795936566;
+	b=mBlxiuVYxWh++Kpu751bvwzCs2fWGKkwnv2ZWHGixGuiGHNDQx+XfzU9x1kFzfo6Q67u
+	 B8NapC4q7IQlhPKyfywFVbXYWGiEdHefrucgiCABuds4XKmFIID/+NdOPER8Vf/B7znSt
+	 rJmOmpjzIvjxaFxzqS/8eYQdB97JBbOUiv1kSf2d+n/q6ByEnSPIR0NehjXszBKofzdQJ
+	 Lr47ZxbpFBK5EBMZNd7xHepG+T2hgKlL60u++5X+p9tnitaE4QILTb/JJRJ6r24/cVJiX
+	 pIhEnuPNkOAqWFRG3rSVeo0Tw56dgOapNE7ja/Fi038RABxpO7cj3n7vJ1JWCkwmmlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795936468;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gXml6NWKtz+O5KupH39/0iTiN7o2XelyyosnFgNWACQ=;
-	b=kuCW4aOEOi/VHo+xlw4VwKJ4M0XePW7dmgLSjyIiLuBpaN2AsVrqABfL1DBbConupXpK
-	 Wj4xzDSF5bHtWVHnt7OKA3OA9sej7NKLISUf0QPZJwMqq4bLsToUTIBZaqJ3hS18EHByF
-	 969yI6Ww+2fE47gXASfU7yf0p2uT3IuikSw6qdMwT7TuYuHQxxWPBmnl/bFjcKae+f+EA
-	 6bejc5xIwLn5wPZyGzuxBuENGZQarPTdgO5a3b5rJZQP7Q58tdCabyBQpGKsBdMdmpioO
-	 sw+/mV28YugrP9Li6JABzR/J3qEoXYa+4erIATKIFfEW1AMZc69SCOcQABe3yeONUAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795936566;
+	h=DMARC-Filter:DKIM-Signature:From:Content-Type:User-Agent:In-Reply-To:
+	 Date:References:Received:X-Original-From:Subject:Message-Id:
+	 Mime-Version:X-Lms-Return-Path:Content-Transfer-Encoding:Reply-To:To:
+	 Cc;
+	bh=txTAP+EH3ujtErOZhJMTSr2378wdXF5k7yrAl2NqN/Q=;
+	b=fPCgqLsDE2e2Xjg07sXLgX+/dIBFJrRorVj10x+i8IK/18nkUxIVgs1E1P9h6/7q+rQF
+	 fylAGaQA2ICVeEXlr0zmFfMdufdEbWYvBUEzsyrNd6hdTtKoITjg/jhG4AdWBkCOyksqq
+	 l3cQp68X4O56L6cvyOhITya64n4dQp0YTdAijT4OllwMk3UdgZe9eNLPFR5WA/BdIjs8X
+	 yu9HcHQSFreC83IF6llMImMUovb0jOiEpxEvMYdaOyW0yMRYbhKnA+ZH9XyKkd4ckTQdO
+	 noR/CupQVWJS5hrcIPUnSi94QADJlts+tu7e/CMJJJhwVm+CiUrvQCn65ysftrCRCfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=WJQOilou;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gGDzKbUX;
+	arc=none smtp.remote-ip=209.127.231.19
+Received: from va-2-19.ptr.blmpb.com (va-2-19.ptr.blmpb.com [209.127.231.19])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C89606A31C;
-	Sun, 29 Nov 2026 07:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7C89606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0332A606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0332A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=WJQOilou
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795936456; bh=gXml6NWKtz+O5KupH39/0iTiN7o2XelyyosnFgNWACQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJQOilouR7+1j4LAA/JjQHBXciiU9obi8W7Sh7Lgy+GaM6KOrlBbw/fAThDAlAtZ5
-	 //4eRqCnmXFFOEaFtjJ6LZLxXmunGPhMwVX2lRZ+XcPKiIzBg8pKGIFHGNkGh+JcDm
-	 AjwFXM9s3i9JZAWPRrhJaAagc8a2rbin2ZrHlrNw=
-Received: from radxa-dragon-q8b.lan ([2409:8a7c:822e:e151:387e:72f8:fd6d:7686])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 3839D4C8; Sun, 29 Nov 2026 15:14:03 +0800
-X-QQ-mid: xmsmtpt1795936452t3q75q042
-Message-ID: <tencent_6C8F4D1FC13C132AAC5E8C52495606EEB208@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoel/+IxxE5kHVn9mQzvPlJZdcFN2UVLb7ptpTP+b0WUS9sv+C3Df
-	 3YAEApEaED8VeCnz9d+P+LZjQeKo+h+nl/M0uekomL4Cp2BoSIH/4UJ1BftiSqbo7DznyuhJIHA/
-	 cSLKlvwLx4NLnn55QFls5xye6AkF5J/aBfI2TBRuvoTs9QOgzE+sSuyRDvqsHFLn8LIsFzvAXz6A
-	 xPh+gDLhpaLHSduX+vFotwxFpd02a9FdU+bLFcKWGXAm1oNFbKAHiznF589bT/bkRJc/MZjjiuVQ
-	 NmmO2J+14qvEr27dr/5G1tapbsMrhovGl+J8j+iZGMtRbpKQe1qqeuBp1W7omO37Av9rNlbnTKu7
-	 MGfRtoTDSZR0L8OC9U4w9Szsm942PL4Dfl68ix2nMhl/TPvS1FwG1VJOJVw84FPzd80jdu51MkBQ
-	 +ESDxOyHmLAb8WybRTqiXVJa7AQ7H40sCV65RTV4Udi5hL4VE7JhvZ02kSIbT1OyANl05JMeX9YR
-	 IivlOMAtI+Dx8jER4v6fR/GLoZH6W5WFs2SO6nW7IibgdCkae6qRdarPEvbxU37+d2tb/oV9vSKd
-	 kWMGXjm5bu/kcTHMBBs9SSHWVtHqA2Npl9VCBgZfgzKX4C+biyS9pkkHVtRnZw5rmUwTemwtAyaW
-	 RwxkrlHzwqzJUJJQ1XEqHHEwXstJ44uDOTvHe+Ikut9FMRH9gICkkOu803dVDtJ9ptiBagX54aja
-	 uTc/rwMDIBhcOnIwUdS7LTiH4GlX4Qau9Mlv3FIjmGYXs7qj6gEIiGoz8ohTQx06JvMwq491xSQm
-	 9MQdlWUcbB02OCyrh4XrLMXYkjNDH4SLe6gR68gTpibVs304JpF1rTgUItRn1b9doHMzzJnoWHEO
-	 rF/ldegDn/316RxcF0XtrDqnjQHdnqXXBW8TA6Fao/IYGRKDj+sCqKiCUIS8EH8pnyP8O9Gc2cV9
-	 I0qRrKUMPdlzd2aSuDoAQJ573uHs2MLRNr+nIUAHfCMp4qNfnMWGCpVcvWzxm1pfY7HoIiN204lj
-	 F8C8AfNAmTq3e9iWd4UYKFGLO9RTpT9ldBvLJ9lFuCenvbz+6+uEQWGLc+r48R9Mfit6Vi5g==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Abduwaris Nurmemet <daabu@qq.com>
-To: linux-rockchip@lists.infradead.org
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: rockchip: fix SDIO WiFi on the Sakura Pi RK3308B
-Date: Sun, 29 Nov 2026 15:14:03 +0800
-X-OQ-MSGID: <20261129071403.4890-4-daabu@qq.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129071403.4890-1-daabu@qq.com>
-References: <20261129071403.4890-1-daabu@qq.com>
+	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gGDzKbUX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795936560;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=txTAP+EH3ujtErOZhJMTSr2378wdXF5k7yrAl2NqN/Q=;
+ b=gGDzKbUX2K8NqvHYrCEYUrLkNGYNTBgF6/b6VGTgDcYSHVX3wj2+ka9iK8T5iMvJ6cWoMx
+ h3qWdTnDfvVnax5A5dgsQh9qIZGxqZ+tSqPFCXHojmBu/B7fzuuo9B+H2pR4xn/E9ZWfSs
+ 9mfcfdr4xEAyhtCzXAWz/hXnWlkicdY2Z/YrHM1Lu4tkxFmXarb1HiAr3q7BTFYNTpXOqp
+ I+7lHNZRrXuOddHm4nNdclsIH3MFAIrWokQdUQRzGusJoBJ4uvOVk5UbquSWRX4pxSlC5+
+ UH3eNiw0mn6/K4eAeoPEoN4e2/WpzY/6sOTd/UyULnBGlVlhzpsNImBpQZ4s2w==
+From: "yu kuai" <yukuai@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+In-Reply-To: <20261120111757.4705-2-nenkov2004@gmail.com>
+Date: Sun, 29 Nov 2026 15:15:54 +0800
+References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com> <20261120111757.4705-2-nenkov2004@gmail.com>
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 07:15:58 +0000
+X-Original-From: yu kuai <yukuai@fygo.io>
+Subject: Re: [PATCH v2 1/2] dm raid: Clear MD_RECOVERY_WAIT on reshape setup failure
+Message-Id: <38e795e8-9c96-43b0-b1c7-d473f6519b83@fygo.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,44 +62,87 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b0bd12f+993fa9+vger.kernel.org+yukuai@fygo.io>
+Content-Transfer-Encoding: quoted-printable
+Reply-To: yukuai@fygo.io
+To: <nenkov2004@gmail.com>, <linux-raid@vger.kernel.org>, <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Cc: <dm-devel@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
+	<magiclinan@didiglobal.com>, <xiao@kernel.org>, <neil@brown.name>, 
+	<agk@redhat.com>, <snitzer@kernel.org>, <mpatocka@redhat.com>, 
+	<bmarzins@redhat.com>, 
+	<syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com>
 
-The AP6255 (BCM43455) SDIO WiFi module is connected to I/O domain 4,
-which is supplied with 1.8V on this board.  Without describing that,
-the bus is left at 3.3V and either fails to enumerate (mmc2: error
--84) or only works at a very low clock.
+=E5=9C=A8 2026/11/20 19:17, nenkov2004@gmail.com =E5=86=99=E9=81=93:
 
-Describe the 1.8V domain in the pinctrl node so the Rockchip pinctrl
-driver programs it before the SDIO controller probes, and allow the
-bus to run at 50 MHz.
+> From: Hristos Nenkov <nenkov2004@gmail.com>
+>
+> rs_start_reshape() sets MD_RECOVERY_WAIT to keep the sync thread
+> from running before the table reload. If setup, check_reshape() or
+> start_reshape() fails, raid_preresume() logs the error and continues
+> without a reshape. There is no reshape-related table reload to wait for.
+>
+> Clear MD_RECOVERY_WAIT on those error paths. Keep the bit set when
+> reshape setup succeeds.
+>
+> Suggested-by: Yu Kuai <yukuai@fygo.io>
+> Link: https://lore.kernel.org/r/4d13edef-f454-437b-8910-3a905697303e@fygo=
+.io
+> Signed-off-by: Hristos Nenkov <nenkov2004@gmail.com>
 
-Signed-off-by: Abduwaris Nurmemet <daabu@qq.com>
----
- arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts | 3 +++
- 1 file changed, 3 insertions(+)
+With following tag:
+Fixes: 644e2537fdc7 ("dm raid: fix stripe adding reshape deadlock")
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-index 3473db0..e0c1c8e 100644
---- a/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts
-@@ -135,6 +135,8 @@
- &pinctrl {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&rtc_32k>;
-+	/* I/O domain 4 (SDIO) is supplied with 1.8V on this board */
-+	io-1v8-domains = <0x10>;
- 
- 	bluetooth {
- 		bt_reg_on: bt-reg-on {
-@@ -193,6 +195,7 @@
- 	non-removable;
- 	no-mmc;
- 	no-sd;
-+	max-frequency = <50000000>;
- 	status = "okay";
- 
- 	brcmf: wifi@1 {
--- 
-2.47.3
+Reviewed-by: Yu Kuai <yukuai@fygo.io>
 
+> ---
+>   drivers/md/dm-raid.c | 10 +++++++---
+>   1 file changed, 7 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
+> index ac019a0f5..e132951f3 100644
+> --- a/drivers/md/dm-raid.c
+> +++ b/drivers/md/dm-raid.c
+> @@ -4004,7 +4004,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>  =20
+>   	r =3D rs_setup_reshape(rs);
+>   	if (r)
+> -		return r;
+> +		goto clear_recovery_wait;
+>  =20
+>   	/*
+>   	 * Check any reshape constraints enforced by the personalility
+> @@ -4014,7 +4014,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>   	r =3D pers->check_reshape(mddev);
+>   	if (r) {
+>   		rs->ti->error =3D "pers->check_reshape() failed";
+> -		return r;
+> +		goto clear_recovery_wait;
+>   	}
+>  =20
+>   	/*
+> @@ -4025,7 +4025,7 @@ static int rs_start_reshape(struct raid_set *rs)
+>   		r =3D pers->start_reshape(mddev);
+>   		if (r) {
+>   			rs->ti->error =3D "pers->start_reshape() failed";
+> -			return r;
+> +			goto clear_recovery_wait;
+>   		}
+>   	}
+>  =20
+> @@ -4037,6 +4037,10 @@ static int rs_start_reshape(struct raid_set *rs)
+>   	rs_update_sbs(rs);
+>  =20
+>   	return 0;
+> +
+> +clear_recovery_wait:
+> +	clear_bit(MD_RECOVERY_WAIT, &mddev->recovery);
+> +	return r;
+>   }
+>  =20
+>   static int raid_preresume(struct dm_target *ti)
+
+--=20
+Thanks,
+Kuai
