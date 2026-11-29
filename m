@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.135
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795994939;
-	b=HiBjBsrxztnHREDRICar099VrBjI/g8l7sppD2EeN6c4HiepDyL8jLbi2l/WVGRcFFeX
-	 whP7PC7M5cNTrM+SNPSYYIANgy31g06TjQWQ5fdPUOE+KUkycIBGmAGLkAIpDU75oPrdu
-	 Fvo3yPyoiB4cY95klRLI+v27dDhfE+KFt3NO5x1WFry3Gi13xJG9BhoomVK7gJlV2eOWm
-	 HYfabuOG9HYnOlCeQBDGmdYNPDKWWIrM3DY+N+3eEtzXoQGcI6JVP6QIIrBZjMHl441nl
-	 FXQJ/k49YrCZupIff5niai5B/O4qBVs8dltJDCvyxal5UUvvbgLMuSBwXnJx1DxUTzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994939;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=j6zNlSr5MSHdONsLRxMyKWwZa5u8EQc9Pbbq0SVmRWg=;
-	b=hQyhj8+ROJOkFaBpDrt0CC5xHfqo7vn0KcFoesUi4X8kC0osGwz60hMD03SMPfWo79oU
-	 EE3ZGc7/Lc5LTVv25SR+mRmdWjfDYkKtjgge8Pq9jWBna8PnFCRJGoCvD+wWlWXRQET/g
-	 /c/Zg/vIgs/YUa21c7MovsxrWFBKho1hwyG/f66fWv420nuBuBSHkKAMQpCcLqPo7TXEY
-	 2m+q4RNF01VONCkf7iyPZjxJnhQRoExpccdf+6B5n2Mu3DCFLRxX7DrGZHwqp9YYMK7jW
-	 w3Sy9ZnwA66OqFHYuY0cpDY3pMaXI99su6Rq5b0YxkqLk0b5exQ1suTzcSWTp3WuhwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yacoub.de;
-	spf=pass smtp.mailfrom=yacoub.de;
-	dkim=pass header.d=yacoub.de header.i=@yacoub.de header.a=rsa-sha256 header.s=selector1 header.b=I3ll6vNw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.135
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11023135.outbound.protection.outlook.com [40.107.162.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795994944;
+	b=AQsRRVuGvj2bqH/If4W12OW1tS+e6EjSbsieNGwvIcLMEFEylvMs2/NAaicdy9gYoJKq
+	 32jDImyo/2nFf+3qIMnx2UAabkKWxpc0RXzWK7Dd62JQT7CiZgo8FkVKbwoy+H2dW581w
+	 K0OE1RwRv8JjBOC1mBjJgBqFX8e3rlLp5O6QZNNOLHo6CQOpy+6eSrfclgqmE6rdfiPvs
+	 kAn+QBO0ZNWa5tYs+iES7tOAyoN5B6Wfdl6D9eb2O5HS4SL7Cy4mhHYC9H6WPc6nw41ET
+	 muGbSQOFRoLajkda2yhTl3N9/Ndli689dXn2KTSzDp/UhnfmvEsKUUtOLylC1p6xFEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795994944;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 References;
+	bh=MMYCwAYYVI1HepjSOX9ITxJAUwoXiwbT8VuJbgfttPU=;
+	b=eM8xsuDz/aOOvCeHoXictzXHUF+rW+wQbXyAUc1Tr7LDH7/b7RJx0rsUHUJJTCj0HZQ1
+	 ldhZqsDv2wsi7VKmrDcSeFfBnSCmdQlhOn7elvDGTv/wTdwlb7J3mTuWsoi3ZkwZl50Up
+	 RFjsjWUDVanXDym8KR+xFo/8Inr/iVDIVu7GLxqOj/w0Sm+G6g3DQ8THaYzAHyMCTNaLI
+	 qgpuAWczWxb3qEYoZmfiQ0bNbUL1I+XBQ5mm5uHtnZ1cWKdUx+8jqW17IUR9+NzttKIGW
+	 WYIM3sE1UGB3PevBoguqGbQ9b5TbAZr1VCK8CdD+Mg9cIGUDJago1sWMRaJTzb+CiBQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.pl;
+	spf=pass smtp.mailfrom=yahoo.pl;
+	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=XJNbzkSv;
+	arc=none smtp.remote-ip=34.2.82.16
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B15C606A31C;
-	Sun, 29 Nov 2026 23:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B15C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yacoub.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yacoub.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F295D606A32A
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:29:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F295D606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yacoub.de header.i=@yacoub.de header.a=rsa-sha256 header.s=selector1 header.b=I3ll6vNw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Wq6cPDYotxW/D8FOjjwIknyR7OcatUgcVAO24TrpNUbJiqMvUutF7U7vpelegl9AFEocbgHczBHgKGE9VPJvFvKxIcqbaPU3E4YUXvQt4canzf63Q/ChY9wDRRVHF2z0Wv4kdRkbFoaqAui4Y1LJDumSAwjojii8VfGL5l6ePzkSGXHXRWYA5bg0NMvr2MgGjGUZhVk4wSIiSSExpnfQMcKugjxo+iWSZQDwbftlcIFz2OpR5HqG09wDhVapFLIv4/8SaSf2oTJcjzCK0MqHJvv0lkfqqUkYhxtQCtYP4jLV9JDVVFKZawgrfjPc767YthZREdPdUsv3HDKW+K2VKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j6zNlSr5MSHdONsLRxMyKWwZa5u8EQc9Pbbq0SVmRWg=;
- b=mwHJ6l2VPDgSiSC4Z8bqiFjDSSl0H1k8srbaCkSA4Q3EOUp+3WW5BjsLska37jE9FtoTzzfNqX1RFNnVPDisyN+SmFj975pezDB7BfgUE11Mn9Fldu20LsEVnrAF1OktKsons6Lw3qeWdoByFFNp5t84E7XeS+eLgywfhLOzWauFnJcjuz7Mxglck0/47DuAHu0Bico0FbNdVJ+uEE5MGwAXk81crXH6jHRFBmZjMkxK6akK0drmwM9FlYshDIbUVE0Sw6pvlc2NBfeuwCGsTYpJmZ96C9pWykXajqqH4qkjEnC2mSGc+/fJ/WleTjX0zdf1E4GINUoHZR1rWa9JUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=yacoub.de; dmarc=pass action=none header.from=yacoub.de;
- dkim=pass header.d=yacoub.de; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yacoub.de;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j6zNlSr5MSHdONsLRxMyKWwZa5u8EQc9Pbbq0SVmRWg=;
- b=I3ll6vNwwIRLuvOy2sJrHH7xdZVdiNKtMPpKYfvdQzD3RD+UHRueRVB30ePC3pGyg/6mst8rjdxbd3JobuX47gCaUES4AsH7uScSYYo6IRoBLdo81pqoY/ajRueJ81uLGZl1rg7z35dc0f2mgrfeldqR4R8heHEwVdm8siouF69BOA6asIWoc4QJFr4vG5hQm+R/raShiOLt7UKvOv5PQRr7fRNSypBh7SJU2kdxoZ+3pvFV2RP+mN+Ls+xZlKRsFeH4zu9u81hwCwuR4zIq9VypiMX/UIz1ONmA5EfBGSfcl6yBch01zK59cCLOpNh6Dvvce27N/d0ph6pY7B0nCA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=yacoub.de;
-Received: from MRWPR04MB12069.eurprd04.prod.outlook.com (2603:10a6:501:99::13)
- by GV1PR04MB10918.eurprd04.prod.outlook.com (2603:10a6:150:207::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 23:28:51 +0000
-Received: from MRWPR04MB12069.eurprd04.prod.outlook.com
- ([fe80::37b9:4b72:7864:5809]) by MRWPR04MB12069.eurprd04.prod.outlook.com
- ([fe80::37b9:4b72:7864:5809%3]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 23:28:51 +0000
-From: Ramin Moussavi <ramin.moussavi@yacoub.de>
-To: Russell King <linux@armlinux.org.uk>,
-	Puranjay Mohan <puranjay@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Richard Cochran <richardcochran@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Nicolas Schichan <nschichan@freebox.fr>,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v3] bpf, arm32: build constants inline instead of using a literal pool
-Date: Mon, 30 Nov 2026 00:28:44 +0100
-Message-ID: <20261129232844.2693843-1-ramin.moussavi@yacoub.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261122195600.2573516-1-ramin.moussavi@yacoub.de>
-References: <20261122195600.2573516-1-ramin.moussavi@yacoub.de>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR0P281CA0086.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:1e::22) To MRWPR04MB12069.eurprd04.prod.outlook.com
- (2603:10a6:501:99::13)
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=XJNbzkSv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1795994942; bh=MMYCwAYYVI1HepjSOX9ITxJAUwoXiwbT8VuJbgfttPU=; h=From:Date:Subject:Content-Type:To:Cc:References:From:Subject:Reply-To:Content-Type; b=XJNbzkSvXw73sV5MA4huREdKYguq4lfo+INTtHmqrSTMIlx3RF3jF36Rhf2PJvEYxAZjd0SMJfLrH2a5+AKJz1sHFTyzD4gDVP/FhPXmQyg27csBkDcJmOgQ6F6qJ9FfhkgpngMYQossr8bouZaKAkXnw7bSqVSMnuy7HubibGPy9TWFADkB29Y4veve5vo3Bz8MMW8MOYTUAZS2pQ8wIdTBUgsCTx+simrnH2ylYaII84s5aOdDReLjKp4xQhivubfXfKJ+d2Wa2sQ7392yGbXG22M9IGYmV6dC2ZxmVph2AWGsknYMe/F7m950UTxmmMMHo3Jvtdf1tS7mKnvECg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795994942; bh=8xdBuztQzINHYIGYnrCf3Nh1kO3La79AoNtnZ/ZXcCO=; h=X-Sonic-MF:From:Date:Subject:To:From:Subject; b=sJPkBNaEO6zte1imeooqEmtzJSB1iivAzROJm/oJgbeEzpHdQ2dpxzEkOmvtH6xz4xzEqPunyZXyq1hcGfe7lXyn9+RefgV+BbfbXs8LKX769W/RR38AkNf8CKCLrQB7ulTK2nC0YsTv+yK3vrtt7s/RtbkOb+BO8LUMoi5W6kBkfRVjDR8Gd7RKYVuUz57IabcY4f7w3oOPc/T6jjk/ff6yvwdO9+70Gpdab5x1XDQepnvoW0pzqRnMXkbLW/aJSp4kDCr4NF6/lqMbdFxBlxlRu4MKdNM6bULSpHBWE3+dTxt17QRUyHb9BXlc76FFkXiCnbDU/TObOXRvqusfcA==
+X-YMail-OSG: IgSxbmUVM1neHVvG3cPDUiczi_cFRWIk2RoRiaf2wOaAIpnCcPUHfCmYbeLc_TO
+ F4.QAA2OyllVzYYr6FClxVxl3YEY20SESZM58lx7rxEWqyN6oPccU6bh3sge.NI3ZQmb7C.FoE7q
+ mJEZrFx390icUS3IbEZykpdU7au8kf_p3tJqOhaHkkSi20T3o6CA9wuShA84r_SruqWV.Lr3HmEF
+ v.N6CAECa_A.LfkM58gSIdoSwwUMcKIPdOXPvTxM_fNOfORMh7mezlUJCACgqd.5sxMmDuRLKXq8
+ a.zfTtLnBjslpTIjtpr6FUkSI93ywaXmNcIXCaie3gq1Y5bOhJmjvXVC1Wqr_G6ePvqfBdmlh0pa
+ YjYOpXk1BmzesBV21xzhexJXMUK2jiGW4IfNzHRP_oJAHsiuUAkhm0KkAO2Vw2l1PvXDzIuEraYQ
+ OPT.tg1wJrIOXqmLLhtBMpw62XiOfGsIbjO1jelowdK5zZ0VEJ4dSSGZZicq7s28X0XJMU8vzFZ5
+ BLqZUro0XXuaUn5w1OCR1vnagBESmF._auzzhvKiNUBQPDUjPG3qRUmSpCC3QaCZ0WooJ7Z917lQ
+ Hm65HkodJpP.hK81_IQOGyZ1e6SDBnwXfscF.HSj.Z5KC.x0NWY7UNtPeWnHIQg9EkFworjpHHYf
+ ihOGYUjfdTw_YBTJAUeKh1a0zj8VJ1aD.OyGo35fkAwc.tlGJZSaz_ei5r1XbtNkS3BO0csJJAjH
+ S.TIoVERu_5IOtLvirZxSKGj2HYQIDidY2iIJq0w7pLouKqPR.EqcwxOixZX0vO_SwRVPSKOUTqm
+ dUmSjkSHZdcecXuGEgurfFvtL4dYkVY7jLpwofO3KZCrA30opQbVfAWqde3bNaxPbx.a4gUzU8dN
+ nQV5x_29OW9R3XsDUJpPbd8iJSajqr6LvcCFry.oe6zFX0ejUV4QL8UnxUnSvqxJaFqKcAYwUddS
+ MFk2nu7vCNVgtVycfpv86qismcZ135TDYYFz7IFsMLs0KTXxbgp5hJyG87V6nqe64wWkF7OBzUH_
+ 1HKKjVzGAWlkgUsl7et7WZa5Z8KfqtNNGgGkielEbVi_xWeJgd4ffpGtMnmfvzBJggQGELl1Oers
+ iyJT4WwG_8sPFkytrEINxBaEYvmXf.nIlAI_giaHqGieCGqUVfR36sgS2SOKYqmjCxxMcnu1lFhc
+ ilSjiXFOjt2ZA7J35HjB8Zl6kfzQPHg1Igr4IOpWfi2WAma8eYmjqNiehNqEwI0pgOJXPp7mG3wG
+ m4hgO6UTgIWokQc0sjzajWvILFrH4VYpVYXyD108Ltwx_NxSUZm6TUEnkQDTqzLD.4Ez5WdCuT4w
+ fwFRUSBpasIIsHaQGL2QZj0cOQ5w5bM6Q6HacDiXGrvLXLLRrGQRCxZI_QFRswDOKPspJ5WN0Trz
+ g9YKtehPYAYzNHqLvExigZ5EU7KmeRu6v_Ysusgs92CWPqZ1E.th8Ujce5M.Tlb_dRJ1C.00liR_
+ MKcwSUxo5Q.3oH8c4aiqTEYzom9NheN3W_Go9XVbpYXwV4mNYa8UbQZIWifyv5NbHCZdoXCmPC3S
+ QUqVmD8YP.5zXqn.hZwnYN3BiLZGeIwk3XjW_gyXWqNLTYAAxQsPLstViAeTFvEvMXW24aDOM4FU
+ FwyhMdAVIyaYgRebAnJcJ2SjzUlWUXUxLK8tQN.U2PPoNFC5vVSUmube6j.877FQM65ndJ2EtiZP
+ R1EeLo0Ap2F7n7pO.a942Sr3vzR8HQpnx09sCgCm6QmefXOwbHOyYqYUQXzgchHLn0dGJ8Hpzwuu
+ Se9kiOIe8TQ1ZfufrSLu4Oor06eCbKEWDXrTR9BBC9IxNB5NUI34yMPgtM4FY3WB1usaz4DS2lOX
+ G3whqThO_r4OR7yxICSSs92u2_m.svUHi_oPcdeeN9vByTTw.6QyfumhUOyo7aKftZ9SkoPs2Z7u
+ FNXDTbjXnWv4ZKk99mLKqNsJ8rzt___CKypkqGH2Q_RPBuGwXTANnYieFEeqALYvl5lVEhxk0uJH
+ lnnrpvx45fFtnHk5tOhWOHb3Be3ij2L0CPJVOpy5BfdYenRsa05iX
+X-Sonic-MF: <tomasz.unger@yahoo.pl>
+X-Sonic-ID: 538c6c20-4a6f-4925-a388-b773554212a9
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-106 with HTTP; Sun, 29 Nov 2026 23:29:02 +0000
+Received: from dip229.lsn.ir2.yahoo.com ([87.248.99.238])
+          by hello (SMTP) with SMTP ID 4a98b4b68073c3eddedde95e7e8fe940;
+          Sun, 29 Nov 2026 23:29:00 +0000 (UTC)
+From: Tomasz Unger <tomasz.unger@yahoo.pl>
+Date: Mon, 30 Nov 2026 00:28:58 +0100
+Subject: [PATCH] greybus: gb-beagleplay: Select CRC32
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,72 +83,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MRWPR04MB12069:EE_|GV1PR04MB10918:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e08275f-bbcb-405d-ccc5-08df4e708696
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|10067099003|56012099006|11063799006|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|22082099003|18002099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	EpiVFxDacTKO7Tl8GtgNLTXtFzsq6FoObM4+QYzKV5jKp5k1XugqXf1LizKiCJl6PQtUO3rnoAlHm/WYuuwkd1CWn9s+ctnwkSkCuhOYO6OpD/LP8Qxpv65sKwzWyYg5oEe/L2oLRnZfti4gar8t7/hJadA7YT9bmkB3MJxb3TZ0wjj7PHEB8ZIEaVHplvYqI9sCFKBOaqA7ddiIQQMy6GpHKoV+rYc1ebGIbkhpkN+HwvA3TSeNr5NShCgFvCofbralQb3y0u2pYA5LtK/RcATrKBTVKfXKI2j6PPYOvyYnviRMMvUOu1bVi1ITvLGYyzu3IwOELfkkD2x/fR27foll4nOvfEplILBhwpdo+WkbpFUyG82Lt++4z2SxYwovqO4ao+JvWFso9yZUK4W2GV/rMc9TXz5SuZggbiSBTsxj3xTUTEkVXhLg+LvbnYK/Za0TrmXYJ2CnsphaGwfIz/y/7ftGmjpjcqBK+5M7B/+i0AiPXqmZ3f7VqidSQvFVSnG2cAwY3/VqbGvWDt9yTjld92qHQ5jCM22um4reAZTD27Gaj2NVmqQ5ccWgZYycnox1OXDjgq7JHjXb2PC9Vpv1PN0qk5OQBVtsJjlLyuWkz5Q9k65mfA4B0SgZ1o1GMM56IkbtBbVZdhbbhlBxOOmQw+4WQeR5vsuIjgzDMSA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MRWPR04MB12069.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(10067099003)(56012099006)(11063799006)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?y4DJYYuHda10wdEWcNK09W1uq7eAm5X3IBC3UDeli5JuVJc8dhggbZMzK2WG?=
- =?us-ascii?Q?M3EfTnNgBdroDWeYcKOGI1mi+k79HPV7HHYDJ6k0yc0RlColCYa7Q5f0sTio?=
- =?us-ascii?Q?AMcbRu8Vaw3aETuE9mJvTm+vTprqa4MIJMUYOPeeJjUL3Rr5qL0I7ly8QhJd?=
- =?us-ascii?Q?59lx+mlSDk2NyzAMvdJPE2bhAIK31Q47re3W6nczeIje2tgzu59XMef8mU60?=
- =?us-ascii?Q?DexfmDzuKsFcf8BQZR96x1dUcQGjz+6ne8uSnrJ7U5B+AzLt74Tp1YWFnBYx?=
- =?us-ascii?Q?QCJSOTXJqBiTWHkbpL/yYIxWwPjJUAphfEOA4l8PkByB8DBVqyHaIVDhSZmd?=
- =?us-ascii?Q?rNl0WHuKr3947vU5Y5nKx0+XJjADT2EjicJpeemu3pj4sagmxSLYvoR8nm9s?=
- =?us-ascii?Q?suIhnGVCTWbKGDjbcD4s4NJ9CtbL2CE+RD6TFEOcT0v93qy+kyom9OwIyHLi?=
- =?us-ascii?Q?ODGjJ4tnXVn2ktJz5ytsHnr4JfxEhxA4eqEN7t80hGoyUfJ+w/giAxLcY/b/?=
- =?us-ascii?Q?Tc/0zqbD7mLEcGg++XUiUSh6K3JAqj+eAebVtOqM6CeXr5sUyV4rdgN+kUaP?=
- =?us-ascii?Q?9m7XRkUyqg6n2+XUaFV83tRVRb0jSLghGDSw40nR5lZU7GhtG4ZaXH5wRWhE?=
- =?us-ascii?Q?L4mOD1ma2b9vUR/eck4b0B0BnsVWtJHCbk4nUJhOP+DoaMdNxcQEvjZRj7Ep?=
- =?us-ascii?Q?4H2vdI1S/lfny9KV+/8vNTolUjkQG6AhTNWwFjYRclxvNBzlf0EAzR4QBVL5?=
- =?us-ascii?Q?XexBwEkprclFguRxViqh60DJ5xZBgCanEuOZW17MbOAzUKYr2LlXxgmO9dnX?=
- =?us-ascii?Q?kuJQgNixgQZOMqBpHE75N0B6X15sPTFwB8n65FZG/hoCKs29qZ+ZeT91F5y5?=
- =?us-ascii?Q?yGOZUNjSxip1ig6opiEOJpwnhsXErbVU7mBMtLWapov0ZP39/1a8kOaVOS2o?=
- =?us-ascii?Q?N207ehm0rZ7yeKES3UO1jLNZtwJr2oujpVdZwg4hg6/34lEMmFbsR5upYXV8?=
- =?us-ascii?Q?ZxIKEjxwBk1muDNemIxdGt0TGkB6KQC8uey+AZogFiI6ldvJvAP9n3A2Gp+e?=
- =?us-ascii?Q?6BZ4DTU2CCXT9O7XCAv9tA88B4t05N99RY3ip/1ErYwu+6MfiKAWaA1JpOOM?=
- =?us-ascii?Q?EdbTCf0LVPlVo2/YXu7eyKbB1Z9qZdjWuY6OlsPuH4AMIgMHDSAD9PajFPiO?=
- =?us-ascii?Q?ZAdC0yg+tX147u4/u35ckGXp4sPAAGakmqWFHWdygZO6fq3Zvu8BiS1215Wz?=
- =?us-ascii?Q?gi9nBDu/tOzE8z8tDAeQ0uXCbFOhuxy8rvEQVuUAN5NHC4zZWdtFpiYW8DwS?=
- =?us-ascii?Q?IYvOCZ86IDNxLUX0Iwlu38Vq4bmGw1RB9EW5Y3AXu3iewW8zfBp8gt2X/4dX?=
- =?us-ascii?Q?hl2XAIiHU+bJsrK3s+0dCSzUrbxV/RxQdg4pXg9Z418iCKpfIGzYtTZoa63P?=
- =?us-ascii?Q?BmzupJQCkV09FCuaPNRIXLVxQDv/6IUw03wNEmxuDoJd6cqlRmzRM9LwHmAk?=
- =?us-ascii?Q?1Q1BRqeAIaEFASBHVhwYLHSwLU6+xkWVTiD3SV2P7eMrRPtvJSn7hSgxJBGA?=
- =?us-ascii?Q?hdtYkbju8SjXZLsacdbs70Lv3sUR/Fn8udGhvlL8RQJAehqq6FoBrygktH3E?=
- =?us-ascii?Q?cnOvZXgON6jcIDLz3IxA7u2ffgI5uzE7l1aj3s2b+f4g3U7/GEM7ifXAlF5W?=
- =?us-ascii?Q?6GNudqkCCL/X6AKGEgsS9Naea4ZzK8dBsw4hTVr9lAVRysjqKOEkET79pgo2?=
- =?us-ascii?Q?lMzW+BaoSJGdXaP1raZQRsnStghPeIM=3D?=
-X-OriginatorOrg: yacoub.de
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e08275f-bbcb-405d-ccc5-08df4e708696
-X-MS-Exchange-CrossTenant-AuthSource: MRWPR04MB12069.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 23:28:51.3674
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 2e96c4fa-c0f0-4eed-b0b5-8f85f5e8376c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Mt4nLO412D26O74muvMkArFCIEKu93i3gs5GKhkqRY5l4k8J00mUgXzE9RsSYf2JFY7L711ijyVr6Ib+Cj1GCgGavnk8CbO7WrrRT71k3f0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB10918
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331@yahoo.pl>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTvQJBKqVxEXSZykU0ItGRWl9
+ O6OdvnDe98KQo1J4Nyt0OjFwvdZwxw6SGOYCyHftMH21hvjeiwRI4VSaanhg0KV0gNTS85i9n5
+ wJx0dswcFlkaZ33/8ct1bnnHSw0+EbfsClGZrB34AAAA=
+X-Change-ID: 20261130-gb-beagleplay-select-crc32-f668391304f6
+To: Ayush Singh <ayushdevel1325@gmail.com>, Johan Hovold <johan@kernel.org>, 
+ Alex Elder <elder@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Ayush Singh <ayush@beagleboard.org>, greybus-dev@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, Tomasz Unger <tomasz.unger@yahoo.pl>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795994939; l=1455;
+ i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id;
+ bh=FdJmN5Onf22yGck12Sudbl7ihgqeimyL2gWuscM5Vo4=;
+ b=kg2+OHt8xZSiSCM8gTXHq7BxOv6PlHAdz3FmlV2Sw0TNIWgAmpeeiPyw9v1W0mQbSPgOGSQ7a
+ PJ2MBCc3FClDoD+gugvEJ6j/G4/Voezgp0TUG8hqpCdwOwI1RZw8Ral
+X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519;
+ pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
+References: <20261130-gb-beagleplay-select-crc32-v1-1-20c378cab331.ref@yahoo.pl>
 
-Ping.  v3 has been sitting in patchwork since Nov 22 with no reply, and
-it still applies cleanly to bpf-next/master (fcd1857c35eb).
+The firmware upload support calls crc32() in cc1352_prepare(), but
+GREYBUS_BEAGLEPLAY does not select CRC32. When nothing else selects it,
+the kernel fails to link:
 
-This mail adds the maintainers the CI listed as missing - v1 to v3 went
-to the ARM JIT entries only, so netdev@ and most of the bpf reviewers
-have not seen it at all.
+  ld: drivers/greybus/gb-beagleplay.o: in function `cc1352_prepare':
+  gb-beagleplay.c:(.text.unlikely+0x34b): undefined reference to `crc32_le'
 
-Dropping the pool costs up to four instructions per hard constant.  I
-have a follow-up series that takes that back out of the emitted code -
-2.7% smaller over the whole test_bpf suite, up to 28% on individual
-programs - but I would rather see this fix go in first.
+This was reproduced with an x86 allnoconfig with BLOCK disabled and
+GPIOLIB, SERIAL_DEV_BUS and the driver enabled. In most configurations
+CRC32 is selected elsewhere (OF_FLATTREE on arm64, EFI_PARTITION with
+BLOCK), which hides the problem.
 
-Thanks,
-Ramin
+Select CRC32, as the driver already does for CRC_CCITT.
+
+Fixes: 0cf7befa3ea2 ("greybus: gb-beagleplay: Add firmware upload API")
+Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
+---
+An AI coding assistant (Claude) helped find the bug and draft the fix.
+---
+ drivers/greybus/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/greybus/Kconfig b/drivers/greybus/Kconfig
+index c3f056d28b01..9c08964dd8be 100644
+--- a/drivers/greybus/Kconfig
++++ b/drivers/greybus/Kconfig
+@@ -20,6 +20,7 @@ if GREYBUS
+ config GREYBUS_BEAGLEPLAY
+ 	tristate "Greybus BeaglePlay driver"
+ 	depends on SERIAL_DEV_BUS
++	select CRC32
+ 	select CRC_CCITT
+ 	select FW_LOADER
+ 	select FW_UPLOAD
+
+---
+base-commit: 4f618bb81ea5403c0922bda75411c4669b8a4641
+change-id: 20261130-gb-beagleplay-select-crc32-f668391304f6
+
+Best regards,
+--  
+Tomasz Unger <tomasz.unger@yahoo.pl>
+
