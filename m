@@ -1,98 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795974044;
-	b=xwd/6xqo25RJs8sim5CTAalYgM6olKBJuwuSqEWK1p01zb37AEQVt7nzYvdrugbqp7Eo
-	 CFRSHr/OG/ddBg/A3Pe9yZbq/uMfSqIssKP87dZ38RFi517j8eUIY3C6f47w6zlfiJ9TD
-	 bU/pdn01cVaIdzeudFB3i/0A7JhpVvE5hqeZ0TDqL9qtwDYSitcmDRhF2kdfnY/7EK29F
-	 2et+5tbiB32TIPRS3osDRhy4Nv4zLoltq79Htmf1CLn2LkpkUNtZUz3bJIXr37gb+w8pU
-	 iHyVTaJ4FBKPtPWL9t4iFgnu4nl6P9xxQshrsl7MBqYozPalB2lPeH4gRW7hrsTzSew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974044;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795974062;
+	b=qZmrUtuaaGLMrUrZmMXQ9M3KZX3j5N5RCczBv4A12Aj1SIPzzZLi2tKIZZcmXoCq02es
+	 ZyPfPSad4RmpXsWtgPdAmYVY66CRgNAO4LZcYnzh5f1VZgxeSbtFLTs52RIb46rU2m/4T
+	 LPVaUtJgory9N0mwyP8Qds1caUj7u476vmfLEAoadu26wrRCl63k56P8Pk0j1AiFlZDFJ
+	 rHv3oM9qV00OxwbsVgr7HygFWYSK4T69L+Ivqa7+faEWJ3QtECDfizfx2IRt83Hu63Xsg
+	 MbPVdjw8SWq3G7FZvm8TM+hxQYdkAWHrz6bO1Nm+Y3in27tBWKAPvpS5MlJRjDyK7sA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974062;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-	b=KrcpLG0jqK+/BW9s+UmmsksNzDjc1f0/XLGDKmwnHrtFu05z+XMYVrh5Own8K5+yN/XB
-	 NxONVIF2EeUJtM68bA50Q2D37kZVmoZTRiWVkjLQFMrGdbm03ibh2FOJiBLRXPQiygyNr
-	 SVHjpDamwp6hteK3aPnA74mzm9lgqvR8BJi+zOlGI2cfXPg0AcoCY5G8FE7S0yIJMJPcX
-	 CX/T1TwbKXdUP4Tj3D4oE8EOQez36s5R+Bxm6iDya7j7MifFqMu1eEJlxt08uqsicxEgL
-	 CqXi18t69sxM4Ug1VxlNA0B8DZprDGB51trp2Cm8IxG3axwL+gSaZ1Qet/HWGzJ97VA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hTt1uvnj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=vf1DaxtUaMZ4/7Xv9I6aNQuOiak9+taI6k/haS/lbXs=;
+	b=UlB58R9zQEJybvGiQ4Z3WDLDhtCmd4xtOnb4BFlzt2OigN8NMSbagP0IK9FyNOay/ZOn
+	 zM0trX58UPR6L5vCFdj6QYqcnOQMYX6ax0YzD9gE960GIW98FIXMpXNs7fAgotFdFZ2yP
+	 mCHBK6GCNKSPc8E7T+lEFSwXsoRwXe1zGZ7Lj/5PPFiy6/Vhx3mpbwI8KvQMMuRJZCQ5n
+	 8QBLIiggbsuj5flZDeUuFe4YFqId03Lt/xgbLolVaHNgylcKnVpqbRNmkr683DHwARYUd
+	 tXbCR5h5r4xZ9E3GFgg7yUdCsSgogj9KhwkupyaVmgO1QQFGLfLmDyJJ4HX+odgqZrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jP1aZc9+;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F832606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F832606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5070606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5070606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hTt1uvnj
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4462934a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:40:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795974042; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Aly/ht79kvQ01RMPf4i+oI/KcGsjpgl3rsh0kNyH8RR1JQKhcOdact3EV/uoACI8WC
-         pxxl3WiBwHFPpgSxvi4D+cbebHvjUKv5/ewLanxwxF7CQ2z+vxHYqXl5r27JXm93t5oN
-         RdHhN5LxRmAAqtAYTiFAiBpHUcFkGisbEXrPKTR1qYkxYseoEO3Q37c2mO4mQ0BnTkN8
-         7itHti8oSkirLdv+R/wnsNajp9OW+/tndLpjdmNfqJMxErvn1CtaIVwz/mJqvmW5jjBc
-         QYwK3GlQXQ0k4oRNMR0AOO/ZfIO/6R0fCnFk7SPzXAXYYK1fge5DKldtMXo8+OKrRx/u
-         Qkog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-        fh=F3UelprcvnQK3e7Gxj03HHc6+t0M2ad1rMnnfQ7HbsU=;
-        b=bY/WrDYA3ZSf4ZDEuCZY+P1DHcgPFQqw+7sL5DnxyO5X1ugrhDvGeZcFo4gkWaR713
-         2PV4xFpIYlnHBkg+SneiZdYD1iwrEoLb7zSHlE9AC6kiQEpge++WSSdyukyATMQ321qs
-         2QK2DM+rkKm19wJ67FGC0iMgeDpW01V+VS8vRKwCD/YYToMm62HnauzlYrlXyIo03PH7
-         x3Ytrxch1wywAC56/w1AycN7CskAA10w4WuPoix/L91GBQoNdWw53xyMEzxzfUlNEleg
-         mcTFGUjOvWk5TKHhleGrf0FpLbMHdJWvbK+JzBROfi3/HdIYhWdaMbPSYxqB/UQq6Za3
-         YB8A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jP1aZc9+
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9210a12765eso159210826d6.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:41:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1795974042; x=1796578842; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-        b=hTt1uvnjRnJ1pZLFfc+gL5lvRp4Ab1quikjbLWGVt97LE+w8c/luwjh+YSuTbwfBZH
-         LhOCXo6k3coiv9iv1Jpee4ojeHLgGBFSvpzK3g/jIlTtyPzxb3KILDOd8jhcL0bTEyCS
-         wo4SeVAHQFF0Q+dbQaOOZryV6ljC4TegPNEdI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795974042; x=1796578842;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1795974061; x=1796578861; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-        b=I4OZvWh7vRem/x0PVQsB9lEQ7VOuqYwpOWXA6PyP0NAfK9oOY4F/v+g/DzxeuDuFsK
-         9X/u3EhF00+eq6du4PjOevQRyWhpg+MFWSU3zMgCnFIWfODU499GrgN9v+E6uaAqDckm
-         3fkNS3QuolVQ0rLFf0YJvL3Qmx41w3/zH2VMdREwkCe0S4UvnTUgjnoSSPWftrXZaown
-         Flo0PL9zZggAKTLzciD/En+bwmeyvegZsNCt29cdvmQsy+02JJtEevhzB3yI9MPzdvBY
-         rp3lFZeG7kxhmZi7kvOGfA/P4wwV5IuEti3bD/Ob0z8FUEK27QYtM3LiPKwKOCV/oRzd
-         gfYw==
-X-Forwarded-Encrypted: i=1; AL+hErGChuUPWtANof79nDhDrQC2IgW8UKR7Y7wcw7W9abWYThXMjRfgtNeZhhX7ccNP7XceQuGE4LgpJRP52V8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rAmy8Nb0BIdpgp5ZFuP2mTY6aT1LB+dAhKYmovT/M3ijKilNx
-	JvYsxZCSn115quu/jr/FOCbDiL1mrG7hAULDcBNwWgIZ//obChhkyB8sokn9TfP7acR8hLuEskm
-	mywIUY2GYn75f8ymAued0NcmSWQDuID+R2zjtek5z1Q==
-X-Gm-Gg: AZFdTZf0kuHp+8t0K22W9Iqqt5XJzGOB5bQcNUyItbjYMJGmDUmJxolrSc3tpLHGgY5
-	gV71ntFixbLv2F2gUaMDY0TFAak+koAg6w52sB7KnVvkMiUbyLemcDU13KPfR8xudoQFu0WM+uT
-	K830otbZWMXZ2k6Kzq92f3E7hSSjbTgpxEl1Zg3UsjTP1eib/E5EOIe852g/nDgw8fNiOPCNguL
-	+rRnDTJQuRuRmbWKSN+C4fbNUOJNouPRAxuVINy/K7SlTMy2h+mhhW6kbOpbAPtzfaUucYFjAss
-	JeavQiJUpecaaX+TItaYcxr893vEJFP4m+cP5Ja50O9Go1nof93AmRW/Hv9rTnJQrDBWd3Fb+JX
-	Lg8ka5XXF25Is8F0pSsLBJXtnUa9hgGvH3Qn6WEfIq4lQrZYZ58hy0gjs0UwSyXRvR/5tQzgG/M
-	HdwU782p0C+cYFcgoqajWuXQPezrof9Yivgq6IEXl+aJybpew5HgobqBM=
-X-Received: by 2002:aa7:d94a:0:b0:6b4:2960:d38e with SMTP id
- 4fb4d7f45d1cf-6ba37e874dcmr17141505a12.26.1795974042422; Sun, 29 Nov 2026
- 09:40:42 -0800 (PST)
+        bh=vf1DaxtUaMZ4/7Xv9I6aNQuOiak9+taI6k/haS/lbXs=;
+        b=jP1aZc9+xPwK7ATWjwhIfVUbctyqyA7eNcNL8bZ4uEx6TA6M+qzdNsdbBmGkLFitfe
+         5vgoByXBgQrQl84EaKSXv5XDqRC8ir8WUHyL5QBbxch/5HUSQNsIZt0So4Eha5j8vkte
+         +//NUFvUsfJpKBCU6A8I3He97haSw9oYCmmVrHsiiq05kbHd2PS3OzkuDP9oiWO7cl3l
+         L3PgFEiFvdSZDEvazTaBdjLH+h6lBdzo/xEwqAQr5s0mclFlLWU0pveDUZ/h5LzvPdf1
+         qlYKO/2quItt3wBNqdpQ0cwC04DBNHTozH2qnnaozUy3HFkez6sgoV/g5bZaGdnE6lJh
+         dtQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795974061; x=1796578861;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vf1DaxtUaMZ4/7Xv9I6aNQuOiak9+taI6k/haS/lbXs=;
+        b=vwEWt7xxHonlWMvok/Fhm4RmZbehE9FWcEqGnOhbihDzACAGS8LcPVblh5txWtvAnI
+         HTrmtEfpwB4fiapa8ztBhRWqsIJuJIboQxzSavgIMFZ9KR6ed9Acij4LQ+WO2UbRM240
+         sPK47wyAaxJx6GFNcAD1X1oe4iuwOIk6e/ICIZ5O9oKo3J+PEusbxnp/Bc8KCaCcE3JX
+         F6d+VdnQVRh+vMyaRIabGlpURl1f8KfTZjy/Ve2c5mqLsykPwuveWapRnW9wSm6bjbcD
+         1auWomiXBV4Dkfj5LdA9Gr6VpeE9yyZmTJjPU1EspSRe4Ot22RA1dwZ5Fy/Vu5cNgu78
+         m/kA==
+X-Forwarded-Encrypted: i=1; AL+hErFdMj8ZteKlAU3g0yx8zI5Jd29ak6U/q2ChP8D5J1TJ9yfSLScwDAb08xMrbMWXmj/VGqRtwiWDgLGfanc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/q9GHOmFjjFko3zKdS2a+Utc8rJSekpPyMwhSsK+2TWTu/1fye
+	eF6n6spiRIzXJAg2iMaRw44aAKz1WWYjibPUiEnBV6JBcfP9xfBvci3B+5RGTIagXrbKAqiuN52
+	Jwg72xuwIfQ==
+X-Received: from qvbcv7.prod.google.com ([2002:ad4:4d87:0:b0:921:7ad4:8617])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5949:0:b0:921:3153:f1ea
+ with SMTP id 6a1803df08f44-921349de29amr615777036d6.3.1795974060656; Sun, 29
+ Nov 2026 09:41:00 -0800 (PST)
+Date: Sun, 29 Nov 2026 12:41:00 -0500
+In-Reply-To: <179528810243.2011658.9050974542546209152@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,105 +77,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261124003526.78471-1-piyus@iiitd.ac.in> <20261124003526.78471-2-piyus@iiitd.ac.in>
- <ac39fb1720fc03069317f8a74aa0f34d86db2e30.camel@sipsolutions.net>
-In-Reply-To: <ac39fb1720fc03069317f8a74aa0f34d86db2e30.camel@sipsolutions.net>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Sun, 29 Nov 2026 23:10:32 +0530
-X-Gm-Features: Aa3M54qxn3bBLYEHAMHXf21pSJAt-pwUYdMenrkhNTAbF94rdNp7QwVCcPeHZas
-Message-ID: <CADq=QSwzYDiqmrnVtFAT791p0EfsYXaFv4CvcDNyudbMR7f2Og@mail.gmail.com>
-Subject: Re: [PATCH wireless 1/2] wifi: mac80211: do not copy the mesh RSN IE
- twice into the beacon
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <179528809256.2009509.5007624677973207521@gmail.com> <179528810243.2011658.9050974542546209152@gmail.com>
+Message-ID: <willemb.d4e907f6400@google.com>
+Subject: Re: [PATCH net v2 1/1] netdevsim: bound the peer TX queue index in nsim_start_peer_tx_queue()
+From: willemb@google.com
+To: Kyuwon Cho <kyuwoncho18@gmail.com>, Jakub Kicinski <kuba@kernel.org>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Hi Johannes,
+Kyuwon Cho wrote:
+> nsim_start_peer_tx_queue() wakes the peer's TX queue with the index of
+> the RX queue being polled, and only compares this device's TX queue
+> count with the peer's RX queue count. When the device is relinked to a
+> peer with fewer TX queues while its RX queues still hold traffic from
+> the old peer, the index is past the peer's TX queue array:
 
-Sorry for the delay. We have submitted another patch by condensing the
-commit message and the comments. The link to the patch is as follows:
-https://lore.kernel.org/all/20261129171732.1877563-1-piyus@iiitd.ac.in/
+>    BUG: KASAN: slab-out-of-bounds in nsim_poll  
+> (include/linux/netdevice.h:3834 drivers/net/netdevsim/netdev.c:60)
+>    Read of size 8
+>    Call Trace:
+>     <IRQ>
+>     nsim_poll (drivers/net/netdevsim/netdev.c:409)
+>     __napi_poll.constprop.0 (net/core/dev.c:7997)
+>     net_rx_action (net/core/dev.c:8217)
 
-Please let us know if this is OK.
+> Skip the wake-up when the index is not a TX queue of the peer.
 
-Thanks and regards,
-Piyus Kedia
-Kapil Vaswani
+> Fixes: ff2ac4df58ad ("netdevsim: implement peer queue flow control")
+> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+> ---
+>   drivers/net/netdevsim/netdev.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
 
+> diff --git a/drivers/net/netdevsim/netdev.c  
+> b/drivers/net/netdevsim/netdev.c
+> index eebc02ccc4a9..6e287ae692a8 100644
+> --- a/drivers/net/netdevsim/netdev.c
+> +++ b/drivers/net/netdevsim/netdev.c
+> @@ -53,7 +53,8 @@ static void nsim_start_peer_tx_queue(struct net_device  
+> *dev, struct nsim_rq *rq)
 
-On Tue, Nov 24, 2026 at 7:32=E2=80=AFPM Johannes Berg <johannes@sipsolution=
-s.net> wrote:
->
-> On Tue, 2026-11-24 at 06:05 +0530, Piyus Kedia wrote:
-> > ieee80211_mesh_build_beacon() budgets the user's extra IE blob once:
-> >
-> >       tail_len =3D ... +
-> >                  ifmsh->ie_len;
-> >
-> >       bcn =3D kzalloc(sizeof(*bcn) + head_len + tail_len, GFP_KERNEL);
-> >
-> > but two of the builders that fill the tail draw from that blob.
-> > mesh_add_vendor_ies() emits everything from the first vendor IE to the
-> > end of it:
-> >
-> >       offset =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0)=
-;
-> >
-> >       if (offset < ifmsh->ie_len) {
-> >               len =3D ifmsh->ie_len - offset;
-> >               data =3D ifmsh->ie + offset;
-> >               ...
-> >               skb_put_data(skb, data, len);
-> >
-> > while mesh_add_rsn_ie() searches the whole blob:
-> >
-> >       data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len)=
-;
-> >
-> > A blob that begins with a vendor IE therefore has its RSN IE emitted
-> > twice - once inside the verbatim vendor range, once on its own - and th=
-e
-> > tail copy runs past the allocation:
-> >
-> >   BUG: KASAN: slab-out-of-bounds in ieee80211_mesh_build_beacon+0xe3f
-> >   Write of size 479 at addr ffff88805ca1887b by task syz-executor
-> >    __asan_memcpy
-> >    ieee80211_mesh_build_beacon          net/mac80211/mesh.c:1110
-> >    ieee80211_start_mesh                 net/mac80211/mesh.c:1187
-> >    ieee80211_join_mesh                  net/mac80211/cfg.c:3330
-> >    rdev_join_mesh
-> >    __cfg80211_join_mesh                 net/wireless/mesh.c:214
-> >    nl80211_join_mesh                    net/wireless/nl80211.c:15399
-> >
-> > One NL80211_CMD_JOIN_MESH carrying such an NL80211_ATTR_IE is enough.
-> >
-> > Confine the RSN search to the non-vendor part of the blob, so the two
-> > builders cover disjoint ranges and their total cannot exceed the single
-> > ifmsh->ie_len the beacon was sized with.  The blob reaches us having pa=
-ssed
-> > validate_ie_attr(), which walks the element chain and requires it to en=
-d
-> > exactly at the end of the attribute, so the split returns an element
-> > boundary that is not past ifmsh->ie_len.
-> >
-> > An RSN IE placed behind a vendor IE is still emitted, as part of that
-> > verbatim vendor range; nothing that a well-formed configuration sends i=
-s
-> > dropped.
-> >
-> > How this was found: by AI-driven fuzzing built on top of syzkaller.  It=
-s
-> > analysis was checked by hand against the code, the fault was reproduced=
- on
-> > net.git main under KASAN, and the patched kernel is clean on the same
-> > reproducer with ordinary secure-mesh beacons unaffected.
-> >
->
-> Please write a better commit message. This is *mostly* just stating the
-> obvious, as LLMs always do.
->
-> johannes
+>   	/* TX device */
+>   	peer_dev = peer_ns->netdev;
+> -	if (dev->real_num_tx_queues != peer_dev->num_rx_queues)
+> +	if (dev->real_num_tx_queues != peer_dev->num_rx_queues ||
+> +	    idx >= peer_dev->real_num_tx_queues)
+>   		goto out;
+
+     This works around the out-of-bounds access without fixing why the guard
+     failed in the first place. Here dev is the RX device and peer_dev is the
+     TX device, so comparing dev->real_num_tx_queues with
+     peer_dev->num_rx_queues checks the opposite direction from the packet
+     flow (nsim_start_xmit() maps tx_dev's real_num_tx_queues onto rx_dev's
+     num_rx_queues).
+
+     The exact same devices-swapped bug exists in nsim_stop_tx_queue() right
+     below:
+
+         if (rx_dev->real_num_tx_queues != tx_dev->num_rx_queues)
+             return;
+
+     Fixing the comparison in both places to check the TX device's
+     real_num_tx_queues against the RX device's num_rx_queues:
+       - nsim_start_peer_tx_queue():
+           if (READ_ONCE(peer_dev->real_num_tx_queues) != dev->num_rx_queues)
+       - nsim_stop_tx_queue():
+           if (READ_ONCE(tx_dev->real_num_tx_queues) !=  
+rx_dev->num_rx_queues)
+
+     both fixes the inverted flow-control check (e.g. when a peer lowers its
+     channels via ethtool -L) and eliminates the OOB access by construction:
+     rq->napi.index is always < dev->num_rx_queues (allocated in
+     nsim_init_napi()), and peer_dev->real_num_tx_queues <=
+     peer_dev->num_tx_queues (where num_tx_queues and num_rx_queues are
+     immutable after alloc_netdev_mq()), so peer_dev->_tx[idx] is guaranteed
+     in-bounds even if ethtool -L concurrently reduces
+     peer_dev->real_num_tx_queues.
+
+     Note that READ_ONCE() also avoids a lockless read race against
+     netif_set_real_num_tx_queues() from nsim_set_channels().
