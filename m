@@ -1,122 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795920212;
-	b=y95QoR7GF+F9+lI9kox3K5YMgITi7I5x2lBII9D8T7LibA3uRGQDV3wAe5JNNnOD3Kcp
-	 zkOmLuVt9qjTVnXYF1pxxb2zOPQ1KKQRvimmmfiMihS6DTuSZxa9l+lh9vbk+ePZh/ztR
-	 VclnWhzfBZfStOuvGYQnbh1yrcCfLoXgkehwVmFzkV3QOZQ5Buf++v8zNeWdMJ8jEKmTa
-	 OFEiodm8xknN+ejlBoLnGYr+J5yo0cWq4EV9X4K/watuBOVCdY7VaNVausIC2/hvHCtAL
-	 iCSZm4kZza8vopBnR4JRGq99NWoSKjjJthLzJlav4AwfV+FkswNozrKg97BTZtOK5rA==
+	t=1795920288;
+	b=Fd4sSl/1IZ8X0BPwOW/DT/yPue1amkpEShj6KlQ74y9wjGLmgKG1Y+jESa9eV6GTrsEZ
+	 pVYjd5/fs3/rb3uVUeUig6kISaz52hrkq7sQzM7Y93Sr7zJaFJJ+Ze65JeVVQ36XJ7ufx
+	 I3KVyaxuKtRZbqMQAucq4nlxAgOzTV3fNvgsoXJjhmTn8XNiAGhyX3yCYitamdYEN1vqt
+	 CnvkXIM99K5Ukdb2QU5k4aHsg1brKei9muDsOTBc+Ngl4KtLMlG4kF17RJPl8SQXYVehZ
+	 8chm2hLtgM4y3SijIT3yj47LUeqv+RNmwOyauPmJIoj4yUp1cuCliYFyOytKbmkgRTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920212;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mfpEhfbyhPi8fEOS+N1QHzNJFz4cU/NZgKWTwuKYJ+M=;
-	b=TxLARDu8RXhcaUe9R+A704FsbjY9fnJ3u0bPpBr7Xm+p72Rf4AobeVgSMyb3Y7pBt3We
-	 SSAHKkxZPuFvtBnM3v383dsmHgX+Qq5A58BByFtzFE+i0x0l3u7fCZwZH1axBUTgMTFHw
-	 +vuhDClZuZ7eYUG9uVa9j1LRLUpPjKJrvUSulGj3RJ7urMMoIQWfl6efTsZPtivBadqOn
-	 BYnZcAlvVWY4KOFG6Nh5ycRnbc1HojfyZg3JhNhYlXFtqj6SsxToGod94C/Q/aryH0S+B
-	 oWsnJ2op5MVe9HN2BwyF9laCBQqS3LNSNkHZ6V5VnNzuya8e9VVhTw9pQGr78U7PJBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920288;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2cDJne/UxlQu2qdIXYJoQm1uxyg4eca5Fm4Ku2hlHTA=;
+	b=hnlmOG1HxmgXkcIVZN9mAjkmykPRAnNJpoDCFUK4aQsSHnoiHR6jgFzikstTDD7EKxAa
+	 9HGrTzkR1fSuSZN57nKV30PeUjTGkMrkjf18oRWEflw0p1d8skngMU7WrhO4gWCbWuGwX
+	 ZSMidhFpiKGAA+nVInCBgxMHeYiIBpN4IPBTU2Ri41z4YlXWeWutj83mqomzA34zzpFam
+	 JTLSxP/EEnOPX0w+Ds429NaL9GgXYWRjiYvLH2D+2/qySD/cW0s7nATycbg7F0rlX1nN7
+	 pbarWIMHltmU15TI8wcOykNQRv1ImXI8Czui8Wmnw6VvxSThlddMZmHwqfcqJOejcUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0fSQRdE7;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j28R1kUy;
+	arc=none smtp.remote-ip=91.218.175.204
+Received: from mta0.migadu.com (out-204.mta0.migadu.com [91.218.175.204])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3704606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3704606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E595606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E595606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0fSQRdE7
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso71415465e9.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:43:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795920210; x=1796525010; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mfpEhfbyhPi8fEOS+N1QHzNJFz4cU/NZgKWTwuKYJ+M=;
-        b=0fSQRdE7qkwEoPatP0uwNSzPwAcK54OhJ7HG6Lsa6xE5WIHGK674gIWkcgdBYFh9Co
-         uT825bCjE+f2QDnx45FLOQhL3QGAOWZv5m2epeyCxL58fVQZkeJ8Nt2OIJ7upmBopfgc
-         bvVmpcCQGr1JyLejGGhxtT0Nf7DwRvmuJLDqI6EoVTsyxrI0ia6ZqlvHJHaAzF7qoy8e
-         kF5KaoYQG44Gt3xvCDxl60rvQhico7bK/zbXfU3CH+DjGumhTJq8eLTJuCxNtkaWBoIT
-         NSwWE70LcabHGd45eLsGL2DEUrpoFSRDwK0f4U/0g/QxGLXvoG8WNnLI809U5XNQZHxD
-         Vsjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795920210; x=1796525010;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mfpEhfbyhPi8fEOS+N1QHzNJFz4cU/NZgKWTwuKYJ+M=;
-        b=EM2rJBocvlkbZ0C0GvJ+vI84CRtJQaBzdiSpnROXs3AXajs+yxdRQqmUgVP9URRShi
-         el5TU050NpbmpXvjhBi3tU5EEikhZH8fE2h4/Hnh78pX8PTE7UDJl46UiHg5Y1J/8lQO
-         f022l9QAPtgAes+ZnuDsfrGkXSIJxdGPCLlgKRL9QdWTIeIHP2QIwXC9zuQTmqFJPZlp
-         9ZAMy5b4U55SygRCFrHJ8I6iLiQCAz7PNhsb+FZDpQSOl62X07Jb7KTKfgXT8iNuOrUK
-         yMle9R7g7M817cjq+e24cwoL7tvX1M6GCzvKIwOvqxkwBlzuJwzqId/IzepssOdyitBI
-         /gFA==
-X-Forwarded-Encrypted: i=1; AL+hErG5tzVhCRJTTAo3ynhFHWl1SXd1BGzWGLUWf+Y3hNZhIGe5tQJs+urQUpHPa9DBK6pndwV4RRZywXpAk0w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4isOQXKzQHguJu6c1lFPeLzyYdGnyOBGsFws6VxZ3/05XWvSG
-	DhhfROYd1y2vEL3d83K9JFhrdi8yxNKghtrQL61CkYENIGGmpiL98utT
-X-Gm-Gg: AZFdTZdLD7btXZB0lhuNeqSpwXGAxzTGHamFWHDXseqZV825450YjRiRjjzpbRZR5Fa
-	qFPk3uz0yhsseI0Vqd2LOBy+LtNFJgw3Lj1rGqw6+uWF+lE48fitilWcCLic2Y7K9oB4FFQzrUJ
-	vxOdIcYdGeFi6g8AhdjJH2ABroMlspmlv5/RQRi7FKuBSmW0+f+duvdg0GVJ1yT5NB+7XjrV7Gh
-	X+06ZhdRncu3fTOOWMo6NkqkihGcRJK+4MbrAWq1PH+hEB8kzc3z/0wDQaR2lCAK5Rm95e1rLx6
-	6vtBWOXeSd/yPoFlznGO+nIE2xrzbAmKjCJBfbiWL6f/Ove8FsS24UkJsojPiKmrygIh8iiR+jy
-	Qb08Re3ZXspJJe6xwlKzN9EW4Y0RTs7AwXxetjceHFlj+s/Hdp7KgkkG+6p308uF1EF6RIuCQoA
-	AmHHV08wtrutgHxhyV/6zlT/d3LaRnXyUaRiAytmveyJ6KmigEK/EAK/VqjxiuwF+xvOorydLfr
-	NbSFsQBtDCUAQ35J7x5FK+mH7H5ulVSy+nnB4UEQcznQ5HCWTb331nStvXLTZXQGfiwj7d8LrWs
-	BOG7plXfcNwDteTZyKlQCBjUSZuFh9JQQLq4EPg8aH4DaA==
-X-Received: by 2002:a05:600c:3113:b0:4bb:693e:4c8e with SMTP id 5b1f17b1804b1-4bb88816a53mr622456625e9.21.1795920210127;
-        Sat, 28 Nov 2026 18:43:30 -0800 (PST)
-Received: from infinity ([2001:b07:5d26:7a6a:365a:60ff:fe0d:cfc6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110ba3sm46551960f8f.35.2026.11.28.18.43.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 18:43:29 -0800 (PST)
-From: koraynilay <koray.fra@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Eric Biggers <ebiggers@kernel.org>,
-	"Theodore Y . Ts'o" <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Alexander Aring <alex.aring@gmail.com>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	=?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
-	Lauri Gates <lauri.gates@gmail.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Dave Chinner <dgc@kernel.org>,
-	linux-btrfs@vger.kernel.org,
-	linux-xfs@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j28R1kUy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=bcP/MdEr71OVosxWqUZ/q1SyhkeFObhEhwJWBNrsdLA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795920285; v=1; x=1796525085;
+ b=j28R1kUybF4vWWYBv3f0Vz+e1v837s8qdRWYs8rWndQSOP+5UmhxU4BGFoqqXwziyijrzdHL
+ 7R7qof30w1CIRAZv9056nprKIMb2fev/96xVUSiP5Hafw4NMMUk+5Rv4/Oaz6MiCgCTuaaTfL2h
+ PWI8GdGnR2tUhVB/a00srsqY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a84dce428d4b4c6f;
+	Sun, 29 Nov 2026 02:44:44 +0000
+X-Mizu-Trace-ID: a84dce428d4b4c6f
+X-Migadu-Flow: FLOW_OUT
+From: Ridong Chen <ridong.chen@linux.dev>
+To: Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>,
+	cgroups@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	ntfs@lists.linux.dev,
-	linux-nfs@vger.kernel.org,
-	linux-api@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	koraynilay <koray.fra@gmail.com>
-Subject: [PATCH v3 1/5] vfs: use goto out on error in vfs_fileattr_set()
-Date: Sun, 29 Nov 2026 03:42:29 +0100
-Message-ID: <20261129024233.2361718-2-koray.fra@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261129024233.2361718-1-koray.fra@gmail.com>
-References: <20261129024233.2361718-1-koray.fra@gmail.com>
+	Ridong Chen <chenridong@xiaomi.com>
+Subject: [PATCH v6 00/12] cpuset: rework local partition logic
+Date: Sun, 29 Nov 2026 10:44:19 +0800
+Message-Id: <20261129024431.2485721-1-ridong.chen@linux.dev>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,73 +70,131 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch from using if (!err) { ... } to the cleaner if (err) goto out;
-in the main body of vfs_fileattr_set().
+From: Ridong Chen <chenridong@xiaomi.com>
 
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
----
- fs/file_attr.c | 45 +++++++++++++++++++++++----------------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+This is v6 of the cpuset local partition rework [1], which I started
+while at Huawei and am now continuing at Xiaomi. Since v4, the fixes and
+preparatory changes at the start of the series have been posted
+separately, last as [2], and merged into cgroup. This version is based
+on cgroup/for-7.5 and only has the part that consolidates the partition
+state changes into common helpers, the remaining parts will follow.
 
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index 833e03810b24..40d6518f1d8e 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -285,30 +285,31 @@ int vfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 
- 	inode_lock(inode);
- 	err = vfs_fileattr_get(dentry, &old_ma);
--	if (!err) {
--		/* initialize missing bits from old_ma */
--		if (fa->flags_valid) {
--			fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
--			fa->fsx_extsize = old_ma.fsx_extsize;
--			fa->fsx_nextents = old_ma.fsx_nextents;
--			fa->fsx_projid = old_ma.fsx_projid;
--			fa->fsx_cowextsize = old_ma.fsx_cowextsize;
--		} else {
--			fa->flags |= old_ma.flags & ~FS_COMMON_FL;
--		}
--
--		err = fileattr_set_prepare(inode, &old_ma, fa);
--		if (err)
--			goto out;
--		err = security_inode_file_setattr(dentry, fa);
--		if (err)
--			goto out;
--		err = inode->i_op->fileattr_set(idmap, dentry, fa);
--		if (err)
--			goto out;
--		fsnotify_xattr(dentry);
-+	if (err)
-+		goto out;
-+
-+	/* initialize missing bits from old_ma */
-+	if (fa->flags_valid) {
-+		fa->fsx_xflags |= old_ma.fsx_xflags & ~FS_XFLAG_COMMON;
-+		fa->fsx_extsize = old_ma.fsx_extsize;
-+		fa->fsx_nextents = old_ma.fsx_nextents;
-+		fa->fsx_projid = old_ma.fsx_projid;
-+		fa->fsx_cowextsize = old_ma.fsx_cowextsize;
-+	} else {
-+		fa->flags |= old_ma.flags & ~FS_COMMON_FL;
- 	}
- 
-+	err = fileattr_set_prepare(inode, &old_ma, fa);
-+	if (err)
-+		goto out;
-+	err = security_inode_file_setattr(dentry, fa);
-+	if (err)
-+		goto out;
-+	err = inode->i_op->fileattr_set(idmap, dentry, fa);
-+	if (err)
-+		goto out;
-+	fsnotify_xattr(dentry);
-+
- out:
- 	inode_unlock(inode);
- 	return err;
+The partition state of a cpuset is currently changed in many places, and
+local and remote partitions are handled by different code.
+update_parent_effective_cpumask() alone handles five partcmd_* commands
+for local partitions, while the remote partition helpers open code the
+same updates of partition_root_state, prs_err, effective_xcpus,
+subpartitions_cpus and isolated_cpus.
+
+The idea is to have one set of common helpers to enable, disable and
+update a partition. Local and remote partitions only do their own
+validation and then call these helpers, and all partition related
+state is set or changed only inside them. After this series:
+
+     update_prstate()        update_cpumask()
+     update_cpumasks_hier()  cpuset_hotplug_update_tasks()
+                          |
+          +---------------+---------------+
+          |                               |
+          v                               v
+  +-------------------+         +--------------------+
+  |  local partition  |         |  remote partition  |
+  |                   |         |                    |
+  | validate_local_   |         | remote_partition_  |
+  |     partition()   |         |     enable()       |
+  | local_partition_  |         | remote_cpus_       |
+  |     enable()      |         |     update()       |
+  |     update()      |         |                    |
+  +-------------------+         +--------------------+
+          |                               |
+          +---------------+---------------+
+                          |
+                          v
+  +------------------------------------------------+
+  |  partition_enable()                            |
+  |  partition_disable()                           |
+  |  partition_update()                            |
+  +------------------------------------------------+
+                          |
+                          |  partition state, only changed here
+                          v
+  +------------------------------------------------+
+  |  cpuset:  partition_root_state, prs_err,       |
+  |           remote_partition, effective_xcpus,   |
+  |           exclusive_cpus                       |
+  |  global:  subpartitions_cpus, isolated_cpus    |
+  +------------------------------------------------+
+
+  partition_enable()  - make a cpuset a valid partition root, or switch
+                        a valid partition between root and isolated
+  partition_disable() - make a partition a member or invalid, give its
+                        CPUs back to the parent and propagate the change
+  partition_update()  - update the exclusive CPUs of a valid partition
+
+A partition is disabled with partition_disable() directly, for both
+local and remote partitions, as giving the CPUs back to the parent needs
+no partition specific handling.
+
+With this, every caller follows the same pattern (validate, then
+enable/disable/update), and it is much easier to see where and why a
+partition state changes.
+
+Patches 1-3 introduce the common helpers and patches 4-6 use them for
+remote partitions. Patches 7-11 add validate_local_partition(),
+local_partition_enable() and local_partition_update() and convert the
+local partition paths, including the hotplug path, to them. Patch 12
+removes update_parent_effective_cpumask() and the partition_cmd enum.
+
+The series is meant to be functionally equivalent, except that the
+failure reason of an invalid partition is kept more accurately. For
+example, PERR_CPUSEMPTY of a partition with empty cpuset.cpus and
+cpuset.cpus.exclusive is no longer overwritten by PERR_INVCPUS when its
+parent changes.
+
+The remaining parts of the rework, e.g. validate_remote_partition(),
+removing the partition field updates left outside the helpers and
+simplifying update_prstate(), will be posted as a follow-up series.
+
+test_cpuset_prs.sh passes with this series applied, with no boot option,
+with isolcpus=10-11 and with nohz_full=8-11.
+
+Changes in v6:
+  - Rebase onto cgroup/for-7.5.
+  - Address the review comments from Sashiko and Guopeng.
+  - Link to v5: https://lore.kernel.org/all/20261114083124.1340140-1-ridong.chen@linux.dev/
+
+Changes in v5:
+  - Drop the RFC tag and rebase onto cgroup/for-7.4-fixes, which has
+    patches 1-3 of v4 merged [2]. Only post patches 4-14 of v4.
+  - Call partition_disable() directly, instead of local_ and
+    remote_partition_disable().
+  - Add validate_local_partition() in a separate patch.
+  - Keep PERR_CPUSEMPTY for empty cpumasks (Sashiko).
+  - Add __maybe_unused to unused helpers (Guopeng).
+  - Link to v4: https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+
+[1] https://lore.kernel.org/all/20261101114206.2434398-1-ridong.chen@linux.dev/
+[2] https://lore.kernel.org/all/20261112031931.2815548-1-ridong.chen@linux.dev/
+
+Ridong Chen (12):
+  cpuset: introduce partition_enable()
+  cpuset: introduce partition_disable()
+  cpuset: introduce partition_update()
+  cpuset: use partition_enable() for remote partition enablement
+  cpuset: use partition_disable() for remote partition disablement
+  cpuset: use partition_update() for remote partition update
+  cpuset: introduce validate_local_partition()
+  cpuset: introduce local_partition_enable()
+  cpuset: use partition_disable() for local partition disablement
+  cpuset: use partition_disable() to invalidate local partition
+  cpuset: introduce local_partition_update()
+  cpuset: remove update_parent_effective_cpumask
+
+ kernel/cgroup/cpuset.c | 849 +++++++++++++++++++----------------------
+ 1 file changed, 401 insertions(+), 448 deletions(-)
+
+
+base-commit: db5a3d08c70b0c656f5455251fadb9b459e9374c
 -- 
-2.56.0
+2.34.1
 
