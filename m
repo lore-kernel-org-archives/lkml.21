@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.34.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943122;
-	b=N3JskCSo/4U+XYE+lf8I62h3HhnwOC6IH7HNbXXeM+VgSjD1QAX9GWq3l4NR4+vWzUOA
-	 BKcmfmVdm9wnadhGQNDNe9slc5UAB35VcGKUMD9M+sFZHohOaxRd0MBly4TYaEK0duWS8
-	 qzNzf29uBrE/wXdhLetVFrs1Vq6oWSHU6jt5Sw8H+qLRFt3MB6x+X23yngAZ6d+MD65fr
-	 bIny/90usmph1jUwWpr9l4NYGutPLl+bEt3b9AZ1QBt0GIdDz0w2j3EErqxmRIljNY92/
-	 pfs3rEr/o8NL7u2uirnV50WHYkGTS6ByztotuCU4HMzAxW5NNNqUWugFStNH1kAl+yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943122;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=62J5Fd2Q0A36J/KfVBMylMumuhJttyH8OQWldYpcSUE=;
-	b=rTqSjM8DFnfY9no8hPwgPjuYaYm6ljJrpVTXxxBX98OYuDBYO1I0XQdpFu5gV6FS4C3i
-	 /2yeNeDKI/iFSjGyFmN97QBg24fCYkigUhCPE9Lg+RrZXk3YNE0GErdh0zR5msCtrAr3z
-	 DC9qiQilXMqPabUcYMkk+wyaY0s6otkQvC3sClXo9ZiKzNJDAUCeISLHdCWNAeP9deBjj
-	 SeLVjL97jghJ/eOkdyFqRKZ8TLUnFjXHMZamhqpAc+BbHnIFzLaKLPUYE2nMX9LVu7hSS
-	 NvVarx0nt0nd3KEuXi7OWgfd9Dw/CtWUsuwu5ta8ov4Moi4AihfTYVxOY7T68Kf0yEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	arc=none smtp.remote-ip=92.121.34.13
-Received: from inva020.nxp.com (inva020.nxp.com [92.121.34.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795943124;
+	b=3AGVOzQmOxgAHbVGZkZEF4pr2mrnoBVCWd6qkPLQ/V/w5cuX+xgWoHNnKYJ7N/up/xXO
+	 BVMnTa1yF5krUPmBk0WwXOk+808BYuRAVuEaAIlai5qR9+pFTcTNn7BMRALoFjHXnZ/n8
+	 tlpUewCm9A8F3yAx5oGSt/FB5uEY3iwgIDYv9jkY/rx2uCQUy8uu4aEauCcZGCuB1RXnF
+	 oN74qjuz2Vk1DqAsnPGyjs5Z75BGnn2Ov0Ev9W/xO62mrD6YN3oJ06TWfRkWNEBQvLspz
+	 jTcPDhV3Vz8Txna2MujeebIi6sbXIm0p1IqBog1t3UtawzENEjcfWxTY31H+KbIs2ww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943124;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
+	b=UWZID2LrkDODtNwTUG+XulVNHIJw+QuuL05eT6hjMhPD315eXcaCkZU/i7g9MbZEhaZM
+	 rvdxuNIg0n2PVGGnzBrCDSY1kuzU2pVnD4wefvwDhncux8kN8Sb84zovhqcA4pWgwNQny
+	 26BnOdnKq3qe1eNaeLKHXTQJ7RufM+M3umSc37cQZrPulZ0Guhz3azIdnTi1e082NAdUI
+	 uP+U+2DhfZVQPDk9vaOgVTaZ24E+WklX1RKGETPs9iRFxhegMaxY5pv6u9P3MJRL+PUv3
+	 4xA14U6080DGaYn7VQr3qpBD79R/944ShVrlPTJ2XwcUURBFFQx1nDJkUvej3OSvYXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8h7HHSf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C0A606A69C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C0A606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Received: from inva020.nxp.com (localhost [127.0.0.1])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id B98DA1A000C;
-	Sun, 29 Nov 2026 10:05:13 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 5A9601A0002;
-	Sun, 29 Nov 2026 10:05:13 +0100 (CET)
-Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 2DD7518000B1;
-	Sun, 29 Nov 2026 17:05:12 +0800 (+08)
-From: Lakshay Piplani <lakshay.piplani@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-i3c@lists.infradead.org,
-	alexandre.belloni@bootlin.com,
-	broonie@kernel.org,
-	mfd@lists.linux.dev,
-	lee@kernel.org,
-	Frank.Li@nxp.com,
-	lgirdwood@gmail.com
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	aman.kumarpandey@nxp.com,
-	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v23 1/5] i3c: hub: Fix downstream address reservations on parent bus
-Date: Sun, 29 Nov 2026 14:35:02 +0530
-Message-Id: <20261129090506.101213-2-lakshay.piplani@nxp.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261129090506.101213-1-lakshay.piplani@nxp.com>
-References: <20261129090506.101213-1-lakshay.piplani@nxp.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48B0606A685
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:05:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48B0606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8h7HHSf
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-380c28f9e35so10372044eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:05:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795943123; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lZ8ecWMeoQIT3PdwMyM68or52WD9zIXE4gFslKJ+CRIqrcl6+pzxrfCLce/YRh0q0d
+         S1WLewT2cwLni/bOTRj4Kg0yCAO9Roxb1v01gcedFALyiNW1ISK1f5OsB7ybcpgpPlV8
+         U8VjADi7Kq1aOFPQBjW3OSP0KbIjsQLByokGPMVBD1vUgM82RLVEts9iwgcvHHLwOnzf
+         twkQGZio9a1wRm+C0HlpEIJ/83w11+giy2ymWtK74FsyQMjTgNREo9sBwdgOCQmG4lWA
+         9b4BpXFoICU4Ui3inOT2nhyGqh4NE88PYgYGln4N+IypBVaUH2ON6ckNsKBizFVGl6We
+         a9YQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
+        fh=osQWLQQ5+ENYOrwB9lWyjIravgW+bCw2vtnwZMde13Q=;
+        b=JSj5jUNmWbxca98euAVr0xqBXPFk8N0hHYFNIRQASHzRvVlI7d+SKe/Ovfv2qh0u8F
+         SWVWSVatE+MleFP9+v0uV3cvuBLeQZHqMt6MK4XYtFg8YqJRWdQyQVTFRQh0PJg/Q3Cf
+         b7kV0GTS6zZbFgfhMmmgNjEiqoEJ2A8kvkP0pHeagTloXdNZi4rO3rVy+yp7Oq0mL3Xm
+         ikm7Mk3j9vGsmWKs/lYqoLXx4uOlXNuk2S9HW2vRXnQAlIWoNOEoGqjSLDsxfIWOPvia
+         Q19UTuPYdsN0+rKMOkvfddd2AkIeWyYiCBdP0LMAV28BytfPDIlffgnu6p7vifvmRXHU
+         3kUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795943123; x=1796547923; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
+        b=P8h7HHSfCBjHohZGdBt4LNxJbJx5PMw++1nFtEpp4amopHthRm7V+x48i9OXCYaVsU
+         zpp8KPEvOQsRjESFmrgFFG+tpOlou36k/YqFpIMZ6XqgF4Vwz3Eapgo/o0jpHvPisRnn
+         BGx0l9jP2Ie0ADn4/oUXb8OFaSRxygf/8vvO35sLpid3FrplADc3Yh2cWL2tuHItMSEE
+         6giY3gJPUCBFGZRLdrE8sA8wSIMh+QssIuNlg0vVjsg1GsM96nqUTmZWxgWKCk0MoNrU
+         7C4v6oNZ+/5k00FjXlk32zDvmE5MkayvQhvdv7AKjcKi6JDVjadH4dXTGgKNjnZ5wJ+d
+         Dtuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795943123; x=1796547923;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mtg/VDrCi9bmgVd0thRnd4T2zCaJ+uus29siotYoc3Y=;
+        b=AFDeLeWDIPhJ7qruplFYoICzyxqg3zmLltBgAWMSOuiqMq9D8Hdo+Ovx6ZZhEEeoyq
+         g4+L8QFF8mEp86bt1Scg96+po44vX/JkTr5oTkMNmEYbmLEEO6UPpry83mPcVO2jXh2I
+         OlgNGSiuWZOhgTcWTaaakz1Ld/rxdXQ3cnQUweMcVzza8ijw/GUEvu9WcAXBtWse56QD
+         t7ouMeSU1ciFUhBPwCXAzz7Tq17yRcrKyrpu2G2RV1eFXfya9HQOTia1tP8XARZKKlX+
+         GXKYm/PS2Og2C9FqIhVjJt2oeapdFwTmYY7eZPo15SCUgraw+x2VmU0OUEE1IolmYYvB
+         oTvA==
+X-Forwarded-Encrypted: i=1; AL+hErFalpA3zDVnKMK1+kAFWlZtDBqImTSg7r/Gsca5fZ2epBOQz0GX6Xhfcb74uIjD6TdwBVcbXm8lnhzSAJ0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99ntWoVSxkkihl5gClo4kLw29XBDC8EWUy+3TKxr1Fw+qs9Qeh
+	DtRWjRZ8XsWqam9QaurgEBUwJpxBZ780pm/El4zQOXXHWamYW3M1Cz+mpvQ/IjTrpTSFTt+JqPg
+	dPXiBDid4WY74nG5OlwiIti0kgCAQpvw=
+X-Gm-Gg: AZFdTZf2gsHDZ8h712PikbY7y2tqT3LMSJoFfWdhk3RGD5OVdv3Rj61pgeYh9n89kLF
+	KOCxfkHSDe8kDctM8fzkNvoPT6v2Y/wF6ulHLozEnx3kgGCduUCvQq7QzSs/dufZiCFOkibKt9K
+	qteoAutfphHrTqoWF8VRVotR/7RLiBF8/46MyGAJWCjVvPoFTrQjm2Af64s1O0TyGcbHdGObnPm
+	Go8F9Bvgw2uenzWWHNdQ+oslnikifutE4Wj0+xMBIqhv8nHk6Av3COGj8HkiEViQGaofQuwVEme
+	Mfa3wihETttphMiUWUx658SksefsHYuTGDOinurNmpRpBItF4mNufnqCkCboid+fblb3JEbhDQ3
+	Rs6ers5yVT9XTL1WKTZEOdYgDZPQYurckT+3D7sIh8XUrnxMSEFZXRDhM8cQ0gS2sGBUWsdk0ky
+	UozNx5D+4zmz5yezviYHJYaiTk/azpYg==
+X-Received: by 2002:a05:7300:cd86:b0:36c:a3ae:936e with SMTP id
+ 5a478bee46e88-384b398741bmr42607182eec.5.1795943122885; Sun, 29 Nov 2026
+ 01:05:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,390 +105,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: ClamAV using ClamSMTP
+References: <20260930072450.61836-1-clamor95@gmail.com> <20260930072450.61836-2-clamor95@gmail.com>
+ <179305276926.4032096.5720095014424223708.robh@kernel.org>
+ <CAPVz0n3-63X8fQbohNERGJMdytfpqRGSOPOMoNRpWxgmMaMrUw@mail.gmail.com> <awtODF0eJU2Ri7ge@venus>
+In-Reply-To: <awtODF0eJU2Ri7ge@venus>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sun, 29 Nov 2026 11:05:10 +0200
+X-Gm-Features: Aa3M54r2ZwWacnBbVuTdA-_6LEZ6gyomTXG0hoxxA5_JkFCjHuIBWhiciIEOkLY
+Message-ID: <CAPVz0n2Cdqw+HjO+e4NMh+j52_FCuPYn8-X8jNzKAh149A-qkQ@mail.gmail.com>
+Subject: Re: [PATCH v1 1/1] dt-bindings: power: supply: maxim,max8903:
+ Document MAX8922L and RT9524
+To: Sebastian Reichel <sre@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+	"Rob Herring (Arm)" <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Downstream I3C devices share the physical parent bus address space but are
-managed by virtual hub controllers. Marking their DT-assigned addresses as
-I3C_ADDR_SLOT_I3C_DEV causes the parent controller to incorrectly probe and
-register them during address reconciliation.
+=D1=81=D0=B1, 28 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 23:5=
+6 Sebastian Reichel <sre@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> Hi,
+>
+> On Sun, Nov 22, 2026 at 09:33:36AM +0200, Svyatoslav Ryhel wrote:
+> > =D0=B2=D1=82, 27 =D0=B6=D0=BE=D0=B2=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
+00:12 Rob Herring (Arm) <robh@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+> > >
+> > >
+> > > On Wed, 30 Sep 2026 10:24:50 +0300, Svyatoslav Ryhel wrote:
+> > > > Document MAX8922L and RT9524, which use a similar charging control =
+pattern
+> > > > to the MAX8903. The MAX8903 is set as a fallback for both chips. No=
+ driver
+> > > > changes are required.
+> > > >
+> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > > ---
+> > > >  .../bindings/power/supply/maxim,max8903.yaml           | 10 ++++++=
++++-
+> > > >  1 file changed, 9 insertions(+), 1 deletion(-)
+> > > >
+> > >
+> > > Acked-by: Rob Herring (Arm) <robh@kernel.org>
+> > >
+> >
+> > Hello Sebastian! May you please pick this change, it is schema
+> > adjustment only and Rob Acked it. Thank you.
+>
+> https://lore.kernel.org/linux-pm/179418737983.1255445.1422508562467772507=
+9.b4-ty@b4/
+>
 
-Mark DT-assigned addresses as desired to prevent their allocation during
-the first pass of the parent address allocator.
+Apologies, I did not received this letter. Thank you!
 
-Track parent bus address ownership per downstream device. Reserve the
-address during attach before SETDASA or SETAASA, update the reservation
-during reattach when the dynamic address changes, and release only the
-device-owned address during detach.
-
-Use I3C_ADDR_SLOT_RSVD for occupied downstream addresses to prevent their
-allocation in both allocator passes without triggering parent address
-reconciliation. Preserve the I3C_ADDR_SLOT_EXT_DESIRED marking when
-claiming and releasing addresses.
-
-Keep ENTDAA discovery and boardinfo matching within the parent controller
-to simplify address management across the physical and virtual buses.
-For ENTDAA-only devices, the desired address marking prevents allocation
-during the first pass of the parent allocator.
-
-Fixes: b0cfe49a2e3b ("i3c: hub: Add support for the I3C interface in the I3C hub")
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-
----
-Changes in v23:
- - Track parent bus address ownership per downstream I3C device.
- - Reserve addresses during attach before SETDASA or SETAASA.
- - Update parent address reservations during reattach.
- - Use I3C_ADDR_SLOT_RSVD to prevent occupied downstream addresses
-   from being allocated or treated as orphaned parent-bus devices.
- - Release only device-owned parent address reservations during detach.
- - Document parent-owned ENTDAA discovery and address assignment.
- - Add the Fixes tag.
- - Rebase onto v7.4-rc4.
-
-Changes in v22:
- - Add a generic I3C core fix for downstream DT-assigned address handling
-   on the parent bus.
- - Introduce i3c_bus_set_addr_slot_desired() to set
-   I3C_ADDR_SLOT_EXT_DESIRED without changing slot occupancy.
- - Avoid treating downstream addresses as orphaned parent-bus devices
-   during DAA reconciliation.
- - Preserve downstream address preferences across parent DAA.
----
----
- drivers/i3c/hub.c          | 185 ++++++++++++++++++++++++++++++++++---
- drivers/i3c/master.c       |  20 ++++
- include/linux/i3c/master.h |   2 +
- 3 files changed, 196 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/i3c/hub.c b/drivers/i3c/hub.c
-index 539028768084..c05881895be0 100644
---- a/drivers/i3c/hub.c
-+++ b/drivers/i3c/hub.c
-@@ -14,6 +14,7 @@
-  * @parent_desc: Permanent parent-facing descriptor whose master points at the
-  *		 physical parent controller, used to forward controller-specific
-  *		 operations there.
-+ * @parent_addr: Parent bus address reserved for this device, or 0 if none.
-  *
-  * The logical descriptor on the virtual hub bus keeps its master aimed at the
-  * virtual hub controller and is never modified. This separate descriptor lets
-@@ -22,8 +23,64 @@
-  */
- struct i3c_hub_dev_data {
- 	struct i3c_dev_desc parent_desc;
-+	u8 parent_addr;
- };
- 
-+/**
-+ * i3c_hub_claim_parent_addr() - Reserve a parent bus address
-+ * @parent: Physical parent controller whose address space the hub shares.
-+ * @addr: Dynamic address a downstream device uses on the parent bus.
-+ *
-+ * Mark @addr as I3C_ADDR_SLOT_RSVD so that the parent does not assign it to
-+ * another device. A reserved slot is skipped by both passes of the parent
-+ * address allocator and ignored by address reconciliation, which would treat
-+ * an I3C_ADDR_SLOT_I3C_DEV slot with no parent descriptor as an orphaned
-+ * device and register it on the parent bus. Any I3C_ADDR_SLOT_EXT_DESIRED
-+ * marking is preserved.
-+ *
-+ * Context: The caller must hold the parent bus maintenance lock.
-+ *
-+ * Return: 0 on success, -EINVAL if @addr is not a valid dynamic address, or
-+ *	   -EBUSY if it is already in use.
-+ */
-+static int i3c_hub_claim_parent_addr(struct i3c_master_controller *parent,
-+				     u8 addr)
-+{
-+	lockdep_assert_held_write(&parent->bus.lock);
-+
-+	if (!addr || addr > I3C_MAX_ADDR)
-+		return -EINVAL;
-+
-+	if (i3c_bus_get_addr_slot_status(&parent->bus, addr) !=
-+	    I3C_ADDR_SLOT_FREE)
-+		return -EBUSY;
-+
-+	i3c_bus_set_addr_slot_status(&parent->bus, addr, I3C_ADDR_SLOT_RSVD);
-+
-+	return 0;
-+}
-+
-+/**
-+ * i3c_hub_release_parent_addr() - Release a reserved parent bus address
-+ * @parent: Physical parent controller whose address space the hub shares.
-+ * @addr: Address reserved by i3c_hub_claim_parent_addr(), or 0 for none.
-+ *
-+ * Return the slot to I3C_ADDR_SLOT_FREE so that the parent can assign @addr
-+ * again. Any I3C_ADDR_SLOT_EXT_DESIRED marking is preserved.
-+ *
-+ * Context: The caller must hold the parent bus maintenance lock.
-+ */
-+static void i3c_hub_release_parent_addr(struct i3c_master_controller *parent,
-+					u8 addr)
-+{
-+	lockdep_assert_held_write(&parent->bus.lock);
-+
-+	if (!addr || addr > I3C_MAX_ADDR)
-+		return;
-+
-+	i3c_bus_set_addr_slot_status(&parent->bus, addr, I3C_ADDR_SLOT_FREE);
-+}
-+
- /*
-  * All i3c_bus rw_semaphores are initialized from a single call site in the
-  * I3C core, so lockdep assigns them one shared class. When a hub forwards an
-@@ -132,6 +189,18 @@ static void i3c_hub_master_bus_cleanup(struct i3c_master_controller *controller)
- 	controller->this = NULL;
- }
- 
-+/**
-+ * i3c_hub_attach_i3c_dev() - Attach a downstream device to the parent
-+ * @dev: Downstream device descriptor on a virtual hub bus.
-+ *
-+ * Allocate the parent-facing state for @dev, reserve the address @dev uses on
-+ * the parent bus and forward the attach to the parent controller. The address
-+ * is reserved before the core assigns it with SETDASA or SETAASA, so that a
-+ * conflict is reported while it is still unused. A device without an address
-+ * reserves one later in i3c_hub_reattach_i3c_dev().
-+ *
-+ * Return: 0 on success, or a negative error code.
-+ */
- static int i3c_hub_attach_i3c_dev(struct i3c_dev_desc *dev)
- {
- 	struct i3c_master_controller *controller = i3c_dev_get_master(dev);
-@@ -139,6 +208,7 @@ static int i3c_hub_attach_i3c_dev(struct i3c_dev_desc *dev)
- 	struct i3c_hub_dev_data *data;
- 	struct i3c_master_controller *parent;
- 	struct i3c_hub *hub;
-+	u8 addr;
- 	int ret;
- 
- 	hub_controller = dev_get_drvdata(&controller->dev);
-@@ -164,26 +234,70 @@ static int i3c_hub_attach_i3c_dev(struct i3c_dev_desc *dev)
- 	data->parent_desc.common.master = parent;
- 	data->parent_desc.info = dev->info;
- 
-+	/*
-+	 * An existing dynamic address stays in use; otherwise the core is about
-+	 * to apply init_dyn_addr, which for SETAASA is the static address.
-+	 */
-+	addr = dev->info.dyn_addr;
-+	if (!addr && dev->boardinfo)
-+		addr = dev->boardinfo->init_dyn_addr;
-+
- 	i3c_bus_maintenance_lock(&parent->bus);
-+	if (addr) {
-+		ret = i3c_hub_claim_parent_addr(parent, addr);
-+		if (ret) {
-+			i3c_bus_maintenance_unlock(&parent->bus);
-+			dev_err(&controller->dev,
-+				"address 0x%02x is already in use on the parent bus\n",
-+				addr);
-+			goto err_free_data;
-+		}
-+	}
-+
- 	ret = i3c_master_attach_i3c_dev_controller_locked(&data->parent_desc);
--	i3c_bus_maintenance_unlock(&parent->bus);
- 	if (ret) {
--		mutex_destroy(&data->parent_desc.ibi_lock);
--		kfree(data);
--		return ret;
-+		/* Nothing was sent yet, so the address is still unused. */
-+		if (addr)
-+			i3c_hub_release_parent_addr(parent, addr);
-+		i3c_bus_maintenance_unlock(&parent->bus);
-+		goto err_free_data;
- 	}
- 
-+	data->parent_addr = addr;
-+	i3c_bus_maintenance_unlock(&parent->bus);
-+
- 	/* Link the hub-private data (see struct i3c_hub_dev_data). */
- 	i3c_dev_set_master_data(dev, data);
- 
- 	return 0;
-+
-+err_free_data:
-+	mutex_destroy(&data->parent_desc.ibi_lock);
-+	kfree(data);
-+
-+	return ret;
- }
- 
-+/**
-+ * i3c_hub_reattach_i3c_dev() - Follow a downstream address change
-+ * @dev: Downstream device descriptor on a virtual hub bus.
-+ * @old_dyn_addr: Address the device used before the change, or 0.
-+ *
-+ * Called after @dev has been assigned a new dynamic address. Move the parent
-+ * bus reservation to the new address, reserving it before the old one is
-+ * released. If the new address is already in use on the parent bus, the old
-+ * reservation is kept and the error is returned; it is released when @dev is
-+ * detached.
-+ *
-+ * Return: 0 on success, or a negative error code.
-+ */
- static int i3c_hub_reattach_i3c_dev(struct i3c_dev_desc *dev,
- 				    u8 old_dyn_addr)
- {
- 	struct i3c_hub_dev_data *data = i3c_dev_get_master_data(dev);
- 	struct i3c_master_controller *parent;
-+	int claim_ret = 0;
-+	u8 new_addr;
- 	int ret;
- 
- 	if (!data)
-@@ -209,6 +323,32 @@ static int i3c_hub_reattach_i3c_dev(struct i3c_dev_desc *dev,
- 	 */
- 	i3c_bus_maintenance_lock(&parent->bus);
- 	data->parent_desc.info = dev->info;
-+
-+	new_addr = dev->info.dyn_addr;
-+	if (new_addr != data->parent_addr) {
-+		if (new_addr)
-+			claim_ret = i3c_hub_claim_parent_addr(parent, new_addr);
-+
-+		if (claim_ret) {
-+			/*
-+			 * The device already answers at new_addr, which is in
-+			 * use on the parent bus. Keep the reservation of the
-+			 * old address and report the conflict.
-+			 */
-+			dev_err(&parent->dev,
-+				"downstream device %llx moved to in-use parent address 0x%02x (%d)\n",
-+				dev->info.pid, new_addr, claim_ret);
-+			i3c_bus_maintenance_unlock(&parent->bus);
-+
-+			return claim_ret;
-+		}
-+
-+		/* Release the old address after reserving the new one. */
-+		if (data->parent_addr)
-+			i3c_hub_release_parent_addr(parent, data->parent_addr);
-+		data->parent_addr = new_addr;
-+	}
-+
- 	ret = i3c_master_reattach_i3c_dev_controller_locked(&data->parent_desc,
- 							    old_dyn_addr);
- 	i3c_bus_maintenance_unlock(&parent->bus);
-@@ -216,6 +356,14 @@ static int i3c_hub_reattach_i3c_dev(struct i3c_dev_desc *dev,
- 	return ret;
- }
- 
-+/**
-+ * i3c_hub_detach_i3c_dev() - Detach a downstream device from the parent
-+ * @dev: Downstream device descriptor on a virtual hub bus.
-+ *
-+ * Forward the detach to the parent controller and release the parent bus
-+ * address reserved for @dev. No RSTDAA is sent, so a powered target may still
-+ * answer at the released address until it is reset.
-+ */
- static void i3c_hub_detach_i3c_dev(struct i3c_dev_desc *dev)
- {
- 	struct i3c_hub_dev_data *data = i3c_dev_get_master_data(dev);
-@@ -237,6 +385,8 @@ static void i3c_hub_detach_i3c_dev(struct i3c_dev_desc *dev)
- 	if (parent) {
- 		i3c_bus_maintenance_lock(&parent->bus);
- 		i3c_master_detach_i3c_dev_controller_locked(&data->parent_desc);
-+		i3c_hub_release_parent_addr(parent, data->parent_addr);
-+		data->parent_addr = 0;
- 		i3c_bus_maintenance_unlock(&parent->bus);
- 	}
- 
-@@ -763,10 +913,17 @@ EXPORT_SYMBOL_GPL(i3c_hub_init);
-  * @hubc: I3C hub controller for a target-port virtual bus.
-  * @node: Target-port bus Device Tree node.
-  *
-- * Reserve parent bus address slots for the assigned dynamic address of each
-- * downstream I3C device described in the Device Tree, so that parent DAA does
-- * not hand the same address to another device. Downstream devices behind hub
-- * target ports share the parent controller's dynamic address space.
-+ * Mark the assigned dynamic address of each downstream I3C device described in
-+ * the Device Tree as desired on the parent bus, so that parent DAA avoids
-+ * handing the same address to another device while it is still free.
-+ * Downstream devices behind hub target ports share the parent controller's
-+ * dynamic address space.
-+ *
-+ * A desired address is only a preference: the slot stays free, so the parent
-+ * does not report it as occupied and address reconciliation does not mistake
-+ * it for an orphaned device that has to be probed. A slot that is not free is
-+ * left unchanged: it is already unavailable to the allocator, and the status
-+ * bits do not record who reserved it.
-  *
-  * The reservations describe a fixed Device Tree topology and are kept for the
-  * lifetime of the parent bus; they are not released when a target port is
-@@ -780,6 +937,13 @@ EXPORT_SYMBOL_GPL(i3c_hub_init);
-  * would also require tracking ownership of these reservations and releasing
-  * them when a hub is removed.
-  *
-+ * Downstream devices with static addresses are configured by their
-+ * virtual controllers using the corresponding Device Tree entries.
-+ * ENTDAA discovery and boardinfo matching are handled by the parent
-+ * controller to simplify address management. For ENTDAA-only devices,
-+ * marking an address as desired keeps it unavailable during the first
-+ * pass of the parent address allocator.
-+ *
-  * Return: 0 on success, or a negative error code.
-  */
- int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
-@@ -816,9 +980,8 @@ int i3c_hub_reserve_parent_addrslots_from_dt(struct i3c_hub_controller *hubc,
- 		status = i3c_bus_get_addr_slot_status(&parent->bus,
- 						      assigned_addr);
- 		if (status == I3C_ADDR_SLOT_FREE)
--			i3c_bus_set_addr_slot_status(&parent->bus,
--						     assigned_addr,
--						     I3C_ADDR_SLOT_I3C_DEV);
-+			i3c_bus_set_addr_slot_desired(&parent->bus,
-+						      assigned_addr);
- 		i3c_bus_maintenance_unlock(&parent->bus);
- 	}
- 	return 0;
-diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 9928c5dffb5b..146edbc279a3 100644
---- a/drivers/i3c/master.c
-+++ b/drivers/i3c/master.c
-@@ -448,6 +448,26 @@ void i3c_bus_set_addr_slot_status(struct i3c_bus *bus, u16 addr,
- }
- EXPORT_SYMBOL_GPL(i3c_bus_set_addr_slot_status);
- 
-+/**
-+ * i3c_bus_set_addr_slot_desired() - Mark an I3C address as desired
-+ * @bus: I3C bus.
-+ * @addr: I3C address preferred by a device.
-+ *
-+ * Record that a device would like @addr without claiming that a device
-+ * already uses it. Dynamic address assignment then avoids @addr while it
-+ * is still free, but address reconciliation does not treat it as an
-+ * orphaned device.
-+ *
-+ * The caller must hold the bus maintenance lock.
-+ */
-+void i3c_bus_set_addr_slot_desired(struct i3c_bus *bus, u16 addr)
-+{
-+	/* Narrow mask: set the desired flag without touching the status. */
-+	i3c_bus_set_addr_slot_status_mask(bus, addr, I3C_ADDR_SLOT_EXT_DESIRED,
-+					  I3C_ADDR_SLOT_EXT_DESIRED);
-+}
-+EXPORT_SYMBOL_GPL(i3c_bus_set_addr_slot_desired);
-+
- static bool i3c_bus_dev_addr_is_avail(struct i3c_bus *bus, u8 addr)
- {
- 	enum i3c_addr_slot_status status;
-diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
-index d58070a72a49..6c90ccb41e49 100644
---- a/include/linux/i3c/master.h
-+++ b/include/linux/i3c/master.h
-@@ -793,6 +793,8 @@ i3c_bus_get_addr_slot_status(struct i3c_bus *bus, u16 addr);
- void i3c_bus_set_addr_slot_status(struct i3c_bus *bus, u16 addr,
- 				  enum i3c_addr_slot_status status);
- 
-+void i3c_bus_set_addr_slot_desired(struct i3c_bus *bus, u16 addr);
-+
- void i3c_bus_maintenance_lock(struct i3c_bus *bus);
- void i3c_bus_maintenance_unlock(struct i3c_bus *bus);
- #endif /* I3C_MASTER_H */
--- 
-2.25.1
-
+> Greetings,
+>
+> -- Sebastian
