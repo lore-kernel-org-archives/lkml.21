@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795935531;
-	b=fM+C8ygrPgsbaBmhzHZfTH9TrdsHJDOtl5x0g6eOS6eSpviAA3TnkKPsFF2dCVSKlXge
-	 QiqjPsXWTfXJsfgbR6kgBKXIVle1Nm2dj3v30EqnzBl8Q15fRzks8r83vVjssJicNslJ7
-	 2E5wq8QYYwcPHX1O0tF5VRtDoFz6E+WVDYpmrW9CwltbsqTliCVLOChGydBZYlNDmiJRI
-	 NHDSt/urUbkj+JcCaCGVkOrc3uVINBB9zNRJHgDYuKKU/tbSAU6CTad9kvJyd67pUCT0b
-	 +i6yCqA2mBNHUOdYL2KqZbLmuUCy+dg03cBwfcmgBV12bieLYc3AIKv8i0kbPgER4iQ==
+	t=1795935534;
+	b=EnS98R2r1FD8UJe2wdua4OBTwzPHjPhUJf/5+YhtHN74oKlwAPi4ZlxIpTtIA03CsyAY
+	 LfAv+MuAgYyc9CpRWm9TWagGvtAsEMLTW54DXuC26xfmfOsu1vvfoltD30dMaozUFlVaK
+	 7dA6wTU07niYnukz0Z2QoyRNcND7CWFJPd7t+/6Pd6Q/yQAAFu23jBLPIB6VM4Xpwg079
+	 HvDmSWjR1yM8yf/Sf+WLiU1k4TmlG1qjmT0drkjPMkw5w9tFArsbqQet48ziJp8Uvwviy
+	 DlFiXmkFSqPShAQ2/G449+f76pWTgbg9ACZULSD6yZWItVuvpRIna13t7Y1g6oEU9JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795935531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795935534;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JzCD17d1vugSuqD8IPHgvOb6KGk4nTQDUvwbeDCk9mw=;
-	b=uEFJiyqJbkNVPBTXCvDkGq4WQ/jlRY5omh8usI2Tohfqtp19qViu/8NMENqyLyReHLpd
-	 jwXWpLxjINmQKlg4BAjSOQ5mqwXhJBjIGt6EpbBJEqr3dxkIBMDyf65GSH7dk18erS+f/
-	 5XrXIcAWsZenKVziRgnleEayKhQRF939OHY91D4+Niks4TU7jlAGaqgzUtuFMW9CUmPKH
-	 +85zqVovVU6Pl02iz1vbnZmZA4vfMXMkTb0uULzp+7yy3pfxexQ0dVSgpyrJnqvJeRxaV
-	 fxXSBgoZHX5eGVyMgaArtwED7Zss+jtW/wGy8Fy2AWkHjpKcGj/JZ5mYx5mt7dN2NUQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3VTyMidG014vLqLTPtNcUI8jPsRvjG7CxeA2ATnUqbk=;
+	b=0imVGYyJBJ8r3Y4tHh10krQwJgASxV5uqjjQXHZrnuTICF5QWlUNXbNOXbWJdsj5k6fZ
+	 hqyAQVXTSMcGV7kcd0AHLZyjJp3RxkpoOi6W91MDPBCTuZFjCENZAFs+pUwonbRh/u1qe
+	 zM1gqlO/pAEFtpGY+V7tao+KTLdYe3bKwTIHboS0xcMgOCgPU7BiV+IVWLWuCKCbeA5TM
+	 BL64Ey8/h79pxkbjOzHKmLg7Ne21sYv0OcwyGZ+ABbzn+Zmlj4aGul4dhRWnBAhbvxhCq
+	 8UbtghgjdbGUMK+k06kKyp8tD4/PRZ66riTk4IQJC+z/szBcp/Tlv9ai8tDPbGNdMoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=126.com;
 	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=EJFoVarg;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=dR2eeYgb;
+	arc=none smtp.remote-ip=117.135.210.8
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03C5C606A31C;
-	Sun, 29 Nov 2026 06:58:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03C5C606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C06606A32E;
+	Sun, 29 Nov 2026 06:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C06606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=EJFoVarg
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=dR2eeYgb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Jz
-	CD17d1vugSuqD8IPHgvOb6KGk4nTQDUvwbeDCk9mw=; b=EJFoVargbCzE5WI32P
-	CvOxFYnsa7V2+VE3jH9skHkX/E8oyJrn4OjH6AXD6+cLPc8hAKPCrgWh4pwgOpmh
-	Rr2xQyuxlNCAuUG9embhQJ/4GdXtUqbSTZZu/svpkyAtIRezW9JLYudmk8frDbEo
-	In5KB04ugjsgq1ZsgvK63d4u0=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3V
+	TyMidG014vLqLTPtNcUI8jPsRvjG7CxeA2ATnUqbk=; b=dR2eeYgb3rHCPy3ubj
+	OfcfufqqcBFQCVkhJnZ2aDOfd1Y9qaQ1uiVk88Pznnfk6JNRdIHttnl15gaKgCl4
+	W3G9nzPU9fkDIFoWnCv3i58+sh0Amtol0jFt77VYQhlqEpIFZBXMaa9F+PzFBdkt
+	JBceLClid1HIVkEOOOPUYvzI8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnj3z_zAtrpqXmEA--.25743S2;
-	Sun, 29 Nov 2026 14:58:13 +0800 (CST)
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnj3z_zAtrpqXmEA--.25743S3;
+	Sun, 29 Nov 2026 14:58:14 +0800 (CST)
 From: Bilal Hashim <AeeSec@126.com>
 To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
 	Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
@@ -50,10 +51,12 @@ Cc: linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Bilal Hashim <AeeSec@126.com>
-Subject: [PATCH] accel/qaic: Synchronize access to dbc->bo_lists
-Date: Sun, 29 Nov 2026 14:57:38 +0800
-Message-ID: <20261129065740.864-1-AeeSec@126.com>
+Subject: [PATCH] accel/qaic: Hold bo->lock when checking bo->sliced and bo->dbc in qaic_wait_bo_ioctl()
+Date: Sun, 29 Nov 2026 14:57:39 +0800
+Message-ID: <20261129065740.864-2-AeeSec@126.com>
 X-Mailer: git-send-email 2.47.0.windows.2
+In-Reply-To: <20261129065740.864-1-AeeSec@126.com>
+References: <20261129065740.864-1-AeeSec@126.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,99 +67,102 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnj3z_zAtrpqXmEA--.25743S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGr1fZr47tr45WFWrGr4fAFb_yoW5Kryxpr
-	WfZF98Ar45Z3s2gFWDKw18u3WrKanI9347K345C3yavF1YgFW5Z345JFy3ArnxJFy7CFsF
-	9r1jv3Z5ur47JF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziXAw3UUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrAUSrGsLzQUW6AAA3B
+X-CM-TRANSID:_____wDnj3z_zAtrpqXmEA--.25743S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1DAw1rKFWUXF18Ww1fCrg_yoW5Gw1kpF
+	ZagFWqqr45Xw4vgrW8Aa1DZw18K340ka13JF93CryYkwnIvrn8Wry5tF90yFy3CrW7AFZ0
+	qF1FvFs3Ja47AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRY2NNUUUUU=
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrQcSrGsLzQcYzgAA3o
 
-Each `struct dma_bridge_chan` maintains a `bo_lists` linked list of all
-sliced BOs attached to that DBC, which is modified in
-`qaic_attach_slice_bo_ioctl()` via `list_add_tail()` and in
-`detach_slice_bo()` (called from `qaic_detach_slice_bo_ioctl()` and
-`release_dbc()`) via `list_del()`.
+In `qaic_wait_bo_ioctl()`, `bo->sliced` and `bo->dbc->id` are read
+without holding `bo->lock`.
 
-However, `dbc->bo_lists` is not protected by any lock. Both
-`qaic_attach_slice_bo_ioctl()` and `qaic_detach_slice_bo_ioctl()` only
-hold the per-BO `bo->lock` mutex and shared SRCU read locks
-(`usr->qddev_lock`, `qdev->dev_lock`, and `dbc->ch_lock`). Two threads
-from the same user concurrently attaching or detaching different BOs on
-the same DBC can race on `dbc->bo_lists`, causing linked-list corruption
-and potential use-after-free when `release_dbc()` later iterates
-`dbc->bo_lists`.
+Concurrently, `qaic_detach_slice_bo_ioctl()` calls `detach_slice_bo()`,
+which invokes `qaic_unprepare_bo()` (setting `bo->dbc = NULL`) before
+`qaic_init_bo(bo, true)` clears `bo->sliced = false`. A thread in
+`qaic_wait_bo_ioctl()` can observe `bo->sliced == true` and then
+dereference `bo->dbc->id` after `bo->dbc` has been cleared to `NULL`,
+triggering a NULL pointer dereference.
 
-Add a dedicated `spinlock_t bo_lists_lock` to `struct dma_bridge_chan`,
-initialize it in `create_qdev()`, and hold it around `list_add_tail()`
-in `qaic_attach_slice_bo_ioctl()` and `list_del()` in
-`detach_slice_bo()`.
+Look up the GEM object and validate `bo->sliced` and `bo->dbc->id` under
+`bo->lock` before acquiring `dbc->ch_lock` (preserving lock ordering
+with `qaic_attach_slice_bo_ioctl()` and `qaic_detach_slice_bo_ioctl()`),
+then release `bo->lock` before sleeping in
+`wait_for_completion_interruptible_timeout()`.
 
 Found by manual code inspection.
 
 Signed-off-by: Bilal Hashim <AeeSec@126.com>
 ---
- drivers/accel/qaic/qaic.h      | 2 ++
- drivers/accel/qaic/qaic_data.c | 9 +++++++++
- drivers/accel/qaic/qaic_drv.c  | 1 +
- 3 files changed, 12 insertions(+)
-
-diff --git a/drivers/accel/qaic/qaic.h b/drivers/accel/qaic/qaic.h
-index 111111111111..222222222222 100644
---- a/drivers/accel/qaic/qaic.h
-+++ b/drivers/accel/qaic/qaic.h
-@@ -125,6 +125,8 @@ struct dma_bridge_chan {
- 	 * woken up
- 	 */
- 	wait_queue_head_t	dbc_release;
-+	/* Synchronizes access to bo_lists */
-+	spinlock_t		bo_lists_lock;
- 	/* Head of list where each node is a bo associated with this DBC */
- 	struct list_head	bo_lists;
- 	/* The irq line for this DBC. Used for polling */
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index 333333333333..444444444444 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -1089,7 +1089,9 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
- 		dma_sync_sgtable_for_cpu(&qdev->pdev->dev, bo->sgt, args->hdr.dir);
+--- a/drivers/accel/qaic/qaic_data.c	2026-11-29 14:54:02.057387256 +0800
++++ b/drivers/accel/qaic/qaic_data.c	2026-11-29 14:54:02.347387185 +0800
+@@ -1754,6 +1754,23 @@ int qaic_wait_bo_ioctl(struct drm_device
+ 		goto unlock_dev_srcu;
+ 	}
  
- 	bo->sliced = true;
-+	spin_lock(&dbc->bo_lists_lock);
- 	list_add_tail(&bo->bo_list, &bo->dbc->bo_lists);
-+	spin_unlock(&dbc->bo_lists_lock);
- 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
- 	mutex_unlock(&bo->lock);
- 	kfree(slice_ent);
-@@ -1903,10 +1905,16 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *dev, void *data, struct drm_file
- 
- static void detach_slice_bo(struct qaic_device *qdev, struct qaic_bo *bo)
- {
-+	struct dma_bridge_chan *dbc = bo->dbc;
-+
- 	qaic_free_slices_bo(bo);
- 	qaic_unprepare_bo(qdev, bo);
- 	qaic_init_bo(bo, true);
--	list_del(&bo->bo_list);
-+	if (dbc) {
-+		spin_lock(&dbc->bo_lists_lock);
-+		list_del(&bo->bo_list);
-+		spin_unlock(&dbc->bo_lists_lock);
++	obj = drm_gem_object_lookup(file_priv, args->handle);
++	if (!obj) {
++		ret = -ENOENT;
++		goto unlock_dev_srcu;
 +	}
- 	drm_gem_object_put(&bo->base);
- }
++
++	bo = to_qaic_bo(obj);
++	ret = mutex_lock_interruptible(&bo->lock);
++	if (ret)
++		goto put_obj;
++	if (!bo->sliced || bo->dbc->id != args->dbc_id) {
++		mutex_unlock(&bo->lock);
++		ret = -EINVAL;
++		goto put_obj;
++	}
++	mutex_unlock(&bo->lock);
++
+ 	dbc = &qdev->dbc[args->dbc_id];
  
-diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
-index 555555555555..666666666666 100644
---- a/drivers/accel/qaic/qaic_drv.c
-+++ b/drivers/accel/qaic/qaic_drv.c
-@@ -477,6 +477,7 @@ static struct qaic_device *create_qdev(struct pci_dev *pdev,
- 		if (ret)
- 			return NULL;
- 		init_waitqueue_head(&qdev->dbc[i].dbc_release);
-+		spin_lock_init(&qdev->dbc[i].bo_lists_lock);
- 		INIT_LIST_HEAD(&qdev->dbc[i].bo_lists);
- 		ret = drmm_mutex_init(drm, &qdev->dbc[i].req_lock);
- 		if (ret)
--- 
-2.43.0
+ 	rcu_id = srcu_read_lock(&dbc->ch_lock);
+@@ -1767,30 +1784,12 @@ int qaic_wait_bo_ioctl(struct drm_device
+ 		goto unlock_ch_srcu;
+ 	}
+ 
+-	obj = drm_gem_object_lookup(file_priv, args->handle);
+-	if (!obj) {
+-		ret = -ENOENT;
+-		goto unlock_ch_srcu;
+-	}
+-
+-	bo = to_qaic_bo(obj);
+-
+-	if (!bo->sliced) {
+-		ret = -EINVAL;
+-		goto put_obj;
+-	}
+-
+-	if (bo->dbc->id != dbc->id) {
+-		ret = -EINVAL;
+-		goto put_obj;
+-	}
+-
+ 	timeout = args->timeout ? args->timeout : wait_exec_default_timeout_ms;
+ 	timeout = msecs_to_jiffies(timeout);
+ 	ret = wait_for_completion_interruptible_timeout(&bo->xfer_done, timeout);
+ 	if (!ret) {
+ 		ret = -ETIMEDOUT;
+-		goto put_obj;
++		goto unlock_ch_srcu;
+ 	}
+ 	if (ret > 0)
+ 		ret = 0;
+@@ -1801,10 +1800,10 @@ int qaic_wait_bo_ioctl(struct drm_device
+ 	if (dbc->id == qdev->ssr_dbc)
+ 		ret = -EPIPE;
+ 
+-put_obj:
+-	drm_gem_object_put(obj);
+ unlock_ch_srcu:
+ 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
++put_obj:
++	drm_gem_object_put(obj);
+ unlock_dev_srcu:
+ 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
+ unlock_usr_srcu:
 
