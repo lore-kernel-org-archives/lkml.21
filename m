@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795935639;
-	b=4nFCOLmYK9E6YNDZfB+k19ZFA6vkt7aIp41slk6OurdQqmiADugVLJebIuWrOjhwFj32
-	 Kr0lKYnC2AxTkqHnmnLVYXYU/cNLjiUdO5xOyM2I6Eiy9vwBEShRqV4+dfAQ3eJL8Q8W+
-	 10tuIHWl+avkU7rwQVmFtoMEJCEyYRQzapETsB1TuLUe8buXkKLHpMupMmDyuXjLXqs1c
-	 vH36fm4MHeaImFD2EbIbP0ulPyIvcTSuPaqw07rVF8UGdetGwdkCTBftf06EqBO2HA8ur
-	 5St6D5oQMNN8D9Vn4Z4WmQTeHuQOiGs2xkPgHDfKPwo+adBR1LLBOQPUvshCF6FFVQw==
+	t=1795935825;
+	b=vTHGaOz2TfEq4Dlk+kNE++G4JKgVvvFr5Focs2aZxubL9njDBqeqeYK+etyA1z/czCOE
+	 g3MT7bewibwq77SYGxCQWGrvupKAc+ZsleI8WgimxCWbKNLzrta5q+a6DpDaNxmi+4VAh
+	 LYmZGaZAA7+bqAcLITcXRfCo/j/CFiK/lFYmgAdMg6sKzMLBzkX6uo/KUCnPZrSLzGV2l
+	 BK0DOWceFbRanxOTzHa4ng4Q5DwfKkl8U7jR3TNof0cz2Jkqwf5zWshsX0IBvKlMzc9np
+	 EQ3CVETtqRcpC40i2tboDJ4Kz5ARH5vz3SvMVqDGMHEjgf/DYsL32b2iLNSP/0W7rpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795935639;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=OOt9W4GGxXkrt89NJQmcsxVymIQ+eEhMtt5abJe1K/A=;
-	b=5Q1ius1PwPlaxz4bVHS/HwzI3feehu8aXVTsmx8GvmcacMoSLU8BEcQdfJbNxFNFH8TH
-	 jQzWJL7OirMKqeudFgi3do+FgNpiAKMruGNkWRFIgEg4WMkeHTae6iCv8Txkr+9U1ISiU
-	 oaWg8L+ZSreQVr2mCqOwiqQUxmBZaSLsb6KzYv+N3Nkx1rSNHAwNeG5X13tBmhMJLICrh
-	 Hvgu/Zw8Zq+DT4iPxahBTPZJWgaWWZ+6HyCjqiqx5rzw+upclsVHUspBY2psc8pUCITf5
-	 Zxlxdrq55y4y6DrfPvzvi9J0ToNmeqWaB+FRSSD0lXq/CX20RtGbTBVe7qoKZ+W5pzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795935825;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ZsMa+EhEEFOKfGqABeBqfQe8RyARSe1pxfsmzrY8OSo=;
+	b=RCKlAWFEXVjdPGAI/0Pb6v9FBle8jkbn5/kfwRPzXf0B1fQ1UNSZrVJMZOyAC941St7Q
+	 8n8NK6tm2UP0kR+VB0Tll2dH3ERgo9o8BS/vkX/IFolgbpmeH5spFbnFd9r5YNP09wCQJ
+	 MkFKRYb05lB+Ykd2xyWBXd33LHiCrMB4fUSVFUjagUy1WBvgapvcByuPOuJl/Qk44qrLf
+	 FY97M/rzGb/dzziL34NS5aPHpUIgroWhJlmi9j3x597A6kRbrdi+iD6dZ8RodYbA8ySZG
+	 5kZ2ajx+jYYeOBa4VoX1uOG8f6OiMW0EzZFjb5sqXW8ho55grTqIhahZEiOpqQjr1Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108B4606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108B4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-03 (Coremail) with SMTP id rQCowADX5ZZzzQtrCDkJAg--.28148S2;
-	Sun, 29 Nov 2026 15:00:05 +0800 (CST)
-Message-ID: <d6ce12d1fe788a227f034232c4c69c9d396669ae.camel@iscas.ac.cn>
-Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the
- hcomponent lbcc
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: Romain TISSERAND <romain.tisserand@gmail.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, Neil Armstrong	
- <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, Laurent
- Pinchart	 <Laurent.pinchart@ideasonboard.com>, Jonas Karlman
- <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>,  Simona Vetter <simona@ffwll.ch>, Sandy Huang
- <hjc@rock-chips.com>, Heiko =?ISO-8859-1?Q?St=FCbner?=	 <heiko@sntech.de>,
- Andy Yan <andy.yan@rock-chips.com>, Liu Ying	 <victor.liu@nxp.com>, Chaoyi
- Chen <chaoyi.chen@rock-chips.com>, 	dri-devel@lists.freedesktop.org,
- linux-rockchip@lists.infradead.org, 	linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 15:00:03 +0800
-In-Reply-To: <20261128162913.2534854-1-romain.tisserand@gmail.com>
-References: <20261101143031.880389-1-romain.tisserand@gmail.com>
-	 <20261127095556.1794628-1-romain.tisserand@gmail.com>
-	 <125b59ea3e5c6d48d325b3ea0c04dbba140bf1c2.camel@iscas.ac.cn>
-	 <20261128162913.2534854-1-romain.tisserand@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5FF606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE5FF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4fb73e868aaso10162840b6e.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:03:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795935824; x=1796540624;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZsMa+EhEEFOKfGqABeBqfQe8RyARSe1pxfsmzrY8OSo=;
+        b=ndQt/WLZnK3n9if9KcdFNZ6+sEBIUEJLbmbCE4f6mYo//NWyWmVBK52q465IciLTia
+         g+VF9hPvYlfMhM2vrs6fPd3yEEfJWSD51o9udSVbNWtM5u0UUz0PyNuSDxISi6tPmH5z
+         rw/y8OJ7T9JwjpV8tVfmTc4jzuntDC4qxevqAmejEfX+gFJEg3ceYTG1nf6v2JTKI1PO
+         wR0Mv6yAM8V/vuLaOmX3Z4Xj1jHaYa7UgfrYkfiHMrvihVxAiHOJU3qLwNN62l3GUMc1
+         1Bl3mBsbtToB9G+qISHzDO53AvyO8nft/16kbUSkaxsgIeO9Szi82KsqLKjC03Hj6zHM
+         5QhA==
+X-Forwarded-Encrypted: i=1; AL+hErF/CDCve9hFB/gcm6tixUB0GHCxtiq1SjQVON3zFlf670O57wXhfOzRde+jKqA6pp9fGnDUL6YEoEPNeTk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Pk7jNiUv9Pm5tIJoPiZc8V+QNQrsS9/N8xjKfi2aWdbsXZKV+
+	NSFQO80E3xjyH3r3ESEr/9XVlH05CFaik5kwB2Fkgp5kmcx89ZVFI+MjpaaKg8xzEscNkxambul
+	cHIAioHcJ2Rb9kbPlG7GbVOlvWB1cPEVHk5FbCJimb2vaqXBLhmjox+HoBwU=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,63 +58,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowADX5ZZzzQtrCDkJAg--.28148S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtFy5Ar18ZryUtFWDCrWrGrg_yoWkurb_X3
-	W5Z3Wqy348WanrJFs7tF4rZrWfWFWUWF1xZw1rGr18u3s3KFs8XFy8Ja4xZryfArWfCFWS
-	9rs0qrs2k3sFqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkKwAYFVCjjxCrM7AC8VAFwI0_Xr0_Wr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7
-	MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
-	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
-	67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
-	x0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
-	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
-	UI43ZEXa7IUYsSdPUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+X-Received: by 2002:a05:6808:30aa:b0:573:2f45:6441 with SMTP id
+ 5614622812f47-57a06b1d9c5mr30646769b6e.5.1795935823788; Sat, 28 Nov 2026
+ 23:03:43 -0800 (PST)
+Date: Sat, 28 Nov 2026 23:03:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0bce4f.417e6985.1597c7.009f.GAE@google.com>
+Subject: [syzbot] [f2fs?] kernel BUG in f2fs_put_super (6)
+From: syzbot <syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com>
+To: chao@kernel.org, jaegeuk@kernel.org, 
+	linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-=E5=9C=A8 2026-11-28=E5=85=AD=E7=9A=84 17:29 +0100=EF=BC=8CRomain TISSERAND=
-=E5=86=99=E9=81=93=EF=BC=9A
-> Hi Icenowy,
->=20
-> > I have to copy the ugly extra lane bandwidth logic from the rockchip
-> > glue to make my panel work.
->=20
-> Then the callback should help you too: with it, the TH1520 glue can
-> return its own lbcc from its lane rate instead of the core guessing it
-> from the pixel clock. If you try it on the Lichee Console 4A, a
-> Tested-by or a comment on whether the hook fits your glue would be very
-> welcome.
->=20
-> On the GPD XD panel burst mode is not an option: the ILI9881C on it
-> gives a black screen in burst mode, it has to run non-burst with sync
-> pulses, which is where the lbcc mismatch shows up.
+Hello,
 
-It's strange...
+syzbot found the following issue on:
 
-Let me check ILI9881C datasheet for any possible configuration flags.
+HEAD commit:    7cd8495c0f16 Merge tag 'io_uring-7.4-20261127' of git://gi..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=15291b4d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=ecf66ac0f0885fc5
+dashboard link: https://syzkaller.appspot.com/bug?extid=467d56faa7809a907f05
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
->=20
-> > BTW is it worth to get a GPD XD for $50-?
->=20
-> For mainline hacking, I'd say yes: RK3288, 2 GB, 5" 1280x720 ILI9881C
-> DSI panel, RT5631 codec, ESP8089 Wi-Fi. Display, sound, pad, Wi-Fi,
+Unfortunately, I don't have any reproducer for this issue yet.
 
-Ah ESP8089...
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/6882ee450f0f/disk-7cd8495c.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/2522d0f617b0/vmlinux-7cd8495c.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/d7bf9f20704c/bzImage-7cd8495c.xz
 
-~A little trauma~
+The issue was bisected by AI to:
 
-Thanks,
-Icenowy
+commit 2c8a4a28233482ad697db92d86da10fcb498eaf7
+Author: Jaegeuk Kim <jaegeuk@kernel.org>
+Date:   Tue Nov 14 01:46:38 2017 +0000
 
-> touch, accelerometer, LEDs and suspend work on a mainline-based kernel
-> (6.18 + a few patches); headphones and HDMI are still open. Boot is
-> from SD with the vendor RK loader.
->=20
-> Thanks,
-> Romain
+    f2fs: expose quota information in debugfs
 
+reasoning:      https://syzkaller.appspot.com/ai_job?id=afdc04f1-1f8f-4df0-b173-64508745fa2f
+
+AI-generated root cause summary:
+In f2fs, sbi->nr_caches[F2FS_DIRTY_QDATA] is incremented in
+inode_inc_dirty_pages() and decremented in inode_dec_dirty_pages() conditionally
+on IS_NOQUOTA(inode) (S_NOQUOTA), which assumes S_NOQUOTA cannot change while an
+inode has dirty folios. However, f2fs_quota_on() flushes dirty pages via
+filemap_fdatawrite()/filemap_fdatawait() without holding inode_lock,
+filemap_invalidate_lock, or denying concurrent writes/mmap faults before
+dquot_quota_on() -> vfs_setup_quota_inode() sets S_NOQUOTA on the inode. A folio
+dirtied during that window increments F2FS_DIRTY_DATA without incrementing
+F2FS_DIRTY_QDATA, and when subsequently written back or invalidated (including
+by sync_filesystem() inside dquot_load_quota_sb()) after S_NOQUOTA is set,
+inode_dec_dirty_pages() decrements both F2FS_DIRTY_DATA and F2FS_DIRTY_QDATA,
+driving F2FS_DIRTY_QDATA to -1 and triggering f2fs_bug_on(sbi, 1) in
+f2fs_put_super().
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=467d56faa7809a907f05
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 2c8a4a282334 ("f2fs: expose quota information in debugfs")
+
+F2FS-fs (loop2): detect filesystem reference count leak during umount, type: 2, count: -1, err: -5, cp_err: 1
+------------[ cut here ]------------
+kernel BUG at fs/f2fs/super.c:2084!
+Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+CPU: 1 UID: 0 PID: 9855 Comm: syz-executor Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+RIP: 0010:f2fs_put_super+0x145a/0x1460 fs/f2fs/super.c:2084
+Code: c1 e8 03 83 e0 01 48 8b 7c 24 18 31 f6 48 c7 c2 20 54 df 8b 44 89 f9 4d 89 f0 44 8b 4c 24 28 50 e8 fb 21 fd ff 48 83 c4 08 90 <0f> 0b 0f 1f 40 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+RSP: 0018:ffffc900060df8c0 EFLAGS: 00010296
+RAX: fdbdcb890ea42100 RBX: dffffc0000000000 RCX: fdbdcb890ea42100
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc900060dfb38 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffff52000c1bea1 R12: ffff88802a8b8084
+R13: ffff88802a8b8087 R14: ffffffffffffffff R15: 0000000000000002
+FS:  00005555614a9500(0000) GS:ffff8881247f8000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f146c9d7000 CR3: 000000003c794000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ generic_shutdown_super+0x140/0x2d0 fs/super.c:723
+ kill_block_super+0x44/0xa0 fs/super.c:1852
+ kill_f2fs_super+0x3b5/0x700 fs/f2fs/super.c:5788
+ deactivate_locked_super+0xbe/0x110 fs/super.c:558
+ cleanup_mnt+0x204/0x2a0 fs/namespace.c:1396
+ task_work_run+0x1d9/0x260 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x204/0x770 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x336/0x540 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f8ead2aadc7
+Code: a2 c7 05 2c 69 25 00 00 00 00 00 eb 96 e8 b1 13 00 00 90 31 f6 e9 09 00 00 00 66 0f 1f 84 00 00 00 00 00 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffd4e9e6048 EFLAGS: 00000246 ORIG_RAX: 00000000000000a6
+RAX: 0000000000000000 RBX: 00007f8ead33955b RCX: 00007f8ead2aadc7
+RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007ffd4e9e6100
+RBP: 00007ffd4e9e6100 R08: 00007ffd4e9e7100 R09: 00000000ffffffff
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffd4e9e7190
+R13: 00007f8ead33955b R14: 0000000000079cba R15: 00007ffd4e9e71d0
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:f2fs_put_super+0x145a/0x1460 fs/f2fs/super.c:2084
+Code: c1 e8 03 83 e0 01 48 8b 7c 24 18 31 f6 48 c7 c2 20 54 df 8b 44 89 f9 4d 89 f0 44 8b 4c 24 28 50 e8 fb 21 fd ff 48 83 c4 08 90 <0f> 0b 0f 1f 40 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90
+RSP: 0018:ffffc900060df8c0 EFLAGS: 00010296
+RAX: fdbdcb890ea42100 RBX: dffffc0000000000 RCX: fdbdcb890ea42100
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc900060dfb38 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: fffff52000c1bea1 R12: ffff88802a8b8084
+R13: ffff88802a8b8087 R14: ffffffffffffffff R15: 0000000000000002
+FS:  00005555614a9500(0000) GS:ffff8881247f8000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f146c9d7000 CR3: 000000003c794000 CR4: 00000000003526f0
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
