@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795938271;
-	b=saJ5D4JLqA1PG3bOqgB+bP8FH1hMdgoIA15JP2OGezKHWq1OkewQBhTe65EsswnH12xU
-	 Qmu7dLlzZALfy7my6nPm2r2vcGYUoCEVj00Y9GPDrEjsFKbYYpg5DQCCTP0EgysQLVpCZ
-	 EIY8YLmA2+aeO0q43JZlLPJrDpaeSJabEZKv2oJlWJpa/t6GWw2YKXb3SA3CKWt24Ir0W
-	 gRgvb6rcjueoUVmZJkVWjOt3yCSkjZwJF+UHJ2zWCDUx9jCETk1m2L7uTngNwgLBErdGT
-	 qZ4AsAcQCv1gdF4HjSKadjN8lDM4bXp6sSCylNj7ltqR+xpLgD3z65H/vy71arElu1Q==
+	t=1795938272;
+	b=wDhZFZXLLkvTlIilxu/3rik108EEdUCYTjxQPBGvHdHPQCtWwUHjSEeNf2erK3zsW6EL
+	 q/odxKMgepk4tGD2K+/Lj2KdtMdYG1pUeRht6wA4U0fswslsvPJHyq5d44lDiFgxkyzGh
+	 uh8IvesQMGjngNCKS7T8fo3O8IC6+klnZNez+o9GfajvPjFE4jyLT57nDu0E0nlIQQTIL
+	 Pp638bf1IUpnHAScuAsHY8o1O8ZU4RQ/4I1uWCOh4CidgJaESLnrUuAazeShmNokpIWYu
+	 SInglg0IhVQtaqS6UHkOVlHRFB3gLUcF14tRSjsZQ4YiWJZbnTN7KrX+WIDq++ewhDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938272;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0hLOGK4GWBci/jou3fht0ARaH4J/R9H9E75Ci/7JXwM=;
-	b=rwaKl+8h9f/6uoKQ4SgxU0ujp/VEVmKZxSj/h6f0gdi8miCgwwDVNtESCS6mcIx7QINp
-	 8v4blwKZ7xRy3dniGK0jgHDKgOCxKFvH/jDubR/4rYIHjHhEn2AFaD4qftHupuqg13/fe
-	 XwHrpMEwKtKG1IUVzrAypDUIKFXZN77aHcMrkHRY5FCH9Ud88T0K++ey+mWFtnjGhYTSA
-	 Fjyflw3yJxoPQmrn80gupvwh+Rj/TehcVFIu9Dc0vx77c1IplQxBcPKWtpbpoOJUli591
-	 vYjzw8A9sAXVuRmHscfTX1nL8EdqUu1Eys3WTNdHcbOOfHuxX1QqDsaLZ7IsjSdhCJQ==
+	bh=M5EQqAl2G5lMS2cjDB/tY0YrAQ6OTW78fA+F7Ouc514=;
+	b=5jLOvbXeNMcYY2A3qeAaUQEe7ITDPPZvVJdXyV0nPDYcffAPTSzYKYD1arI6DyXnVKKt
+	 oK7nQh2rN7xsS0uSEEzrlrMx7OEbkO1kHmH/x0YoDlATMPdg0BrNCv/LJbvW3hYgiN9D8
+	 kH66/5WYx+Qi9xh5hZwK5o8N54/dwMTPiBM2Gsye16zOhg+T1fBVV4pQae9zeMFWe6riy
+	 zTXD2RBabzCwQMIPozQjZZPWXAhKFvUxH/ufHDomz3DwFtkGdjsW1BmpliREyQtyM/++O
+	 hnF5gRt8Kjz+gJqj+PwQ5z9WbLMJo20UK/889PjpLz5fgq0iQ5w7Izad1qYRK5MgTAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOqA9Ph7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STBsUHFE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1056606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B0F606A333
 	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:44:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOqA9Ph7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STBsUHFE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1795938271;
-	b=oNqV9nGsQC1Bu+x2sgEd4dBLRI2vq0i2EbYGvVFYS0IurLXQIDdeEHeD9G6KlJEp8pbE
-	 wfecZhfGImplo24VAYY1GmbjzRy3CJJgsEYqL4bqx7KHcB8FaYkJHm7nMoROmw+eKcJF2
-	 unFAeIPQ2Hg3AHCYk5IKkk4vIOJx+HQ0tgD4DRi9Y/vNkmFuHM2NKsNCeCk/pa22Q1il3
-	 vyMJNGAmkJ/lXW9fkgED4q8bpTjcpd+KzFQ3HducRzo2pZ4ZudCSlaZAmmRE2Cx1obEeR
-	 sj+zNiUtcIbPYYJke5eMuSwO8kR+V9+ssgBPoApAGe/oDoDrDLFEO0uHNSB5CPUutsg==
+	b=HXV1l04+hv7ZGshLxFwfD19mPHxz77wh5zVSHmbl8kd7C2hVn3SrUFy+VXPvH13ScgSX
+	 7f6Ln9FChaTWqaDZ2cPewqEVZkoidB3NZEMKMcPhWBvwYbq1/b4Y0Q7oJddoxLOzSgvkn
+	 cmIUrL4C7GSpJoDp64zbs/hYGegRRwUF+DKI9i//gsKGDDoNHNF5LHQwhoX922pnZTwv3
+	 S86E9bemig1oiEtJxS24vsrq0FaurMf42921OuGCQwipkNRZOAmg+UaJbH2qJLXdd9kd+
+	 SU2I9V2VmQIzxrH52mD0AOyif2vrtMMxwb3n+irtUnvbUBaY0hsoutJnfFdevcxFgGQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1795938271;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0hLOGK4GWBci/jou3fht0ARaH4J/R9H9E75Ci/7JXwM=;
-	b=DKT89NJterBMPmJmgm+e/A75YJPK4RRffyzOFfT7+uD2Zt9HWXynk4O5uvEVJ4F3UYWn
-	 GGTm/6mwj909Qtxz2dbC5ZFBPVmwIRXZRT2DsyPkuj4ddFEWk1trWsBQbPMiMPXJnYF9z
-	 1Jvz9P7/56JXg6eiFhmfKGQkeWsfvPCejpw93f08BTT0t06lVawFoaKw+MWDCFn1ciZXj
-	 WI60iDFn66NVrmwJFBwEJQj2hG0sXLUp94Mf6ulBIWK9cuY2uqEcSGXMnK443bGDSKCAQ
-	 8V/isejgXo5bdupL/+fNHTcAAe4WwWOeeXJIS5R17smonPHqL24K9IyNONOd9zA7tPg==
+	bh=M5EQqAl2G5lMS2cjDB/tY0YrAQ6OTW78fA+F7Ouc514=;
+	b=nlpt6YHqqB284qUPLNPqdg3rsDZtdfzvRsrJe+FI0vnrS9EnxCGmkz0MIDkuW3It1wq0
+	 4gKainVQm/pk5S/HxRl8TJ9A+eDjxpxwuz9ZQkNILZrTVsljftyciE14y+mk7qoITNiq/
+	 EU+M++aHjebSkQAnjgRMapNhnUtAw7eTvcQtfigdsOg/mukvRPDH9aG5F01dsUQb2ziLp
+	 RxFs2pz3K2LGHsfBu0VSgs6l1JssE31j5j73oRD/1Zoy2rrR480cJZLD8QbJpd7YdjSPC
+	 HUjV2VDmc2+FKGmi5gpeHGB2Y8ckDRtwhZevz5pU2KSJgWCN0WmGwI+qPPZV5U7jMSw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 990B61F0089F;
-	Sun, 29 Nov 2026 07:44:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 366931F000C1;
+	Sun, 29 Nov 2026 07:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795938271;
-	bh=0hLOGK4GWBci/jou3fht0ARaH4J/R9H9E75Ci/7JXwM=;
+	bh=M5EQqAl2G5lMS2cjDB/tY0YrAQ6OTW78fA+F7Ouc514=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nOqA9Ph7RfvP7FQL4a9bTisyUQ2jOUBL7r7JHQjqJ5phNUg3expiPu63VcaFx8Ie9
-	 AJyUmtvOfBW+wTSVzYVpolz+W13YrwniAnOW2wFXSWHqH30qhHWdv6wD3WUzfGyVN2
-	 6FUR2rePK+iucGLdes+wLMkdeABklTDukwJRx/RwrN0C7K9u06THcV3RWXI+GQ2V+W
-	 rIysj4Juz3aQundexURY4MQLCSJ2IFpcn3kB2reBZb8qiq4TNZiXlc00hhl2RTuqh/
-	 GI0hu/Ws4kKkWXfkwC9iSZd22IV7kd5ZFPgopcjIulWlTFlXrsT8dP/5Q8+QxVp2Dk
-	 1I9njnH7F9/gw==
+	b=STBsUHFECM4Dl3T2k8Zw9emzs/cZNnn+OHpYqw9DwDX0LuM6rGyBk4al4BQu2jVS1
+	 ycp13wV0W8v8RMrPAZ4IVHv5Hq1H2HloMO/GpCp9utCubzuCept6bCV9BOSooEaabx
+	 IBDTtBDBvLQDKlg2rkRCiWsYxYJHhtNcKT/lgx55aRSc+x/twXrZKx2zTLdsi+GR1B
+	 bXdvLRaakNDiqtypMdxELgEjbSrXqgnE7hDKcW696DLw3igOmXg++EjHh97LngKzCv
+	 peOYUUxkx61Fn9P9a/WMkqX6qRDQM+sN/Xob0+saHsas4Mq4D58HvUkuMqhh7G+iQy
+	 kieQIcoBjkAFQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6818B4E3F8;
+	by lkml.kernel.org (Postfix) with ESMTP id 8B2E64E3FC;
 	Sun, 29 Nov 2026 07:44:19 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 00:44:19 -0700
-Subject: [PATCH v2 6/7] dyndbg: Batch classmap param bit-changes into
- multi-query
+Date: Sun, 29 Nov 2026 00:44:20 -0700
+Subject: [PATCH v2 7/7] dyndbg: Hoist lock and static_key_batch across
+ queries
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-jump-batch-261128-v2-6-b1829d2429f0@gmail.com>
+Message-Id: <20261129-jump-batch-261128-v2-7-b1829d2429f0@gmail.com>
 References: <20261129-jump-batch-261128-v2-0-b1829d2429f0@gmail.com>
 In-Reply-To: <20261129-jump-batch-261128-v2-0-b1829d2429f0@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -96,11 +96,11 @@ To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795938258; l=3427;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795938258; l=3923;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=VkeUhK9sMNtwN/aRcl9onpI1TGJgqZR7TMKlqJ/3d5I=;
- b=WdIuUVWiYsXY9smNxJzuYNd2FptXlEVDtPq7U4GNDW9OMCLAQB42HPQSJBEFMy+VFRdQBAz7d
- itwR9hy46eOCzcYDZ6bkAS+8uw5GfqkheWoTAZvUMeRuO7QzM2N+W91
+ bh=NslrMHUPFZK6+KZCeDLJnk3HpLByU0WM8Z6tZH8/AfA=;
+ b=p21Kzn3Ujyl3tZzoafP3GAZWDbmFdnMbPgoLd/QJodB6wKCgz54qHcd/PboeiGFOiHga5/Ish
+ Rqlues8GocjDVp//jQReiSxDDCmEtbXE71ocOwQfKHUceQj6ZIKcYQd
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -111,95 +111,116 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-ddebug_apply_class_bitmap() currently runs ddebug_exec_queries() once
-per changed bit in a classmap parameter, re-acquiring locks and
-re-scanning ddebug_tables for every toggled class in the classmap on a
-single sysfs write.
+ddebug_change() acquires and releases ddebug_lock and flushes the
+static-key batch on every single query, forcing semicolon-separated
+multi-queries (such as ddebug_apply_class_bitmap() updates or
+echo "class A +p; class B +p" > control) to send a separate text-poke
+IPI per sub-query.
 
-Assemble all changed class bits into one semicolon-separated multi-query
-buffer and submit them in a single ddebug_exec_queries() call:
+Hoist both ddebug_lock and static_key_batch up to ddebug_exec_queries():
 
-0. Return early when *new_bits == *old_bits or ddebug_tables is empty.
-   Built-in module parameters (e.g. drm.debug=0x1f with CONFIG_DRM=y)
-   invoke param_set_dyndbg_classes() from parse_args() in start_kernel()
-   before mm_core_init() initializes SLUB and before
-   early_initcall(dynamic_debug_init) populates ddebug_tables; returning
-   0 preserves the existing empty-table no-op while avoiding pre-SLUB
-   kmalloc().
-1. Allocate a PAGE_SIZE buffer via kmalloc(GFP_KERNEL) and format each
-   toggled bit as "class %s %c%s;" via scnprintf(), trimming the final
-   ';' before calling ddebug_exec_queries(). Each entry uses
-   strlen(name) + strlen(flags) + 9 bytes (<= 15 bytes syntax overhead),
-   so PAGE_SIZE (4096) fits up to 50-char names across 63 classes (and
-   113-char names across 32 classes) without chunked flushing, guarded
-   by WARN_ON_ONCE(pos == PAGE_SIZE - 1).
+0. Replace mutex_lock(&ddebug_lock) and static_branch_batch_begin/end()
+   in ddebug_change() with lockdep_assert_held(&ddebug_lock).
+1. Acquire ddebug_lock once around ddebug_exec_queries() and wrap the
+   sub-query loop in scoped_guard(static_key_batch), coalescing static
+   branch updates across all ';' and '\n' delimited sub-queries into a
+   single batched flush before releasing ddebug_lock.
 
 What's Unchanged:
 
-0. Unchanged bitmap bits are skipped without generating queries.
-1. Return value still reports total matched callsites or a negative
-   errno on allocation or query failure.
+0. Same-batch key reversals (e.g. "module foo +p; func bar -p") remain
+   safe: __static_key_set_queued() flushes the prior batch when a key is
+   already in-flight in the opposite direction.
+1. Lock hierarchy (ddebug_lock -> cpus_read_lock -> jump_label_mutex ->
+   text_mutex) is unchanged, and queries that toggle no static keys skip
+   text_mutex in static_key_batch_end().
 
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- lib/dynamic_debug.c | 34 +++++++++++++++++++++++-----------
- 1 file changed, 23 insertions(+), 11 deletions(-)
+ lib/dynamic_debug.c | 44 +++++++++++++++++++++++---------------------
+ 1 file changed, 23 insertions(+), 21 deletions(-)
 
 diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 48f520a57b22..02dfe37aa834 100644
+index 02dfe37aa834..9aedffe4938e 100644
 --- a/lib/dynamic_debug.c
 +++ b/lib/dynamic_debug.c
-@@ -609,11 +609,20 @@ static int ddebug_exec_queries(char *query, const char *modname)
- static int ddebug_apply_class_bitmap(const struct ddebug_class_param *dcp,
- 				     unsigned long *new_bits, unsigned long *old_bits)
- {
--#define QUERY_SIZE 128
--	char query[QUERY_SIZE];
- 	const struct ddebug_class_map *map = dcp->map;
--	int matches = 0;
--	int bi, ct;
-+	int bi, pos = 0, matches = 0;
-+	char *buf;
+@@ -170,7 +170,7 @@ static struct ddebug_class_map *ddebug_find_valid_class(struct ddebug_table cons
+  * Search the tables for _ddebug's which match the given `query' and
+  * apply the `flags' and `mask' to them.  Returns number of matching
+  * callsites, normally the same as number of changes.  If verbose,
+- * logs the changes.  Takes ddebug_lock.
++ * logs the changes.  Caller must hold ddebug_lock.
+  */
+ static int ddebug_change(const struct ddebug_query *query,
+ 			 struct flag_settings *modifiers)
+@@ -183,9 +183,9 @@ static int ddebug_change(const struct ddebug_query *query,
+ 	struct ddebug_class_map *map = NULL;
+ 	int __outvar valid_class;
+ 
++	lockdep_assert_held(&ddebug_lock);
 +
-+	/*
-+	 * Short-circuit no-op writes and early-boot param parsing before
-+	 * dynamic_debug_init() populates ddebug_tables and SLUB is up.
-+	 */
-+	if (*new_bits == *old_bits || list_empty(&ddebug_tables))
-+		return 0;
-+
-+	buf = kmalloc(PAGE_SIZE, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
+ 	/* search for matching ddebugs */
+-	mutex_lock(&ddebug_lock);
+-	static_branch_batch_begin();
+ 	list_for_each_entry(dt, &ddebug_tables, link) {
  
- 	v2pr_info("apply: 0x%lx to: 0x%lx\n", *new_bits, *old_bits);
- 
-@@ -621,15 +630,18 @@ static int ddebug_apply_class_bitmap(const struct ddebug_class_param *dcp,
- 		if (test_bit(bi, new_bits) == test_bit(bi, old_bits))
- 			continue;
- 
--		snprintf(query, QUERY_SIZE, "class %s %c%s", map->class_names[bi],
--			 test_bit(bi, new_bits) ? '+' : '-', dcp->flags);
--
--		ct = ddebug_exec_queries(query, NULL);
--		matches += ct;
-+		pos += scnprintf(buf + pos, PAGE_SIZE - pos, "class %s %c%s;",
-+				 map->class_names[bi],
-+				 test_bit(bi, new_bits) ? '+' : '-', dcp->flags);
-+	}
- 
--		v2pr_info("bit_%d: %d matches on class: %s -> 0x%lx\n", bi,
--			  ct, map->class_names[bi], *new_bits);
-+	WARN_ON_ONCE(pos == PAGE_SIZE - 1);
-+	if (pos) {
-+		buf[pos - 1] = '\0'; /* trim trailing ';' */
-+		matches = ddebug_exec_queries(buf, NULL);
+ 		/* match against the module name */
+@@ -264,8 +264,6 @@ static int ddebug_change(const struct ddebug_query *query,
+ 			dp->flags = newflags;
+ 		}
  	}
-+
-+	kfree(buf);
- 	return matches;
- }
+-	static_branch_batch_end();
+-	mutex_unlock(&ddebug_lock);
+ 	v2pr_info("applied %d queued updates to sites in total\n", nfound);
  
+ 	if (!nfound && verbose)
+@@ -576,26 +574,30 @@ static int ddebug_exec_queries(char *query, const char *modname)
+ 	char *split;
+ 	int i, errs = 0, exitcode = 0, rc, nfound = 0;
+ 
+-	for (i = 0; query; query = split) {
+-		split = strpbrk(query, ";\n");
+-		if (split)
+-			*split++ = '\0';
+-
+-		query = skip_spaces(query);
+-		if (!query || !*query || *query == '#')
+-			continue;
++	mutex_lock(&ddebug_lock);
++	scoped_guard(static_key_batch) {
++		for (i = 0; query; query = split) {
++			split = strpbrk(query, ";\n");
++			if (split)
++				*split++ = '\0';
++
++			query = skip_spaces(query);
++			if (!query || !*query || *query == '#')
++				continue;
+ 
+-		vpr_info("query %d: \"%s\" mod:%s\n", i, query, modname ?: "*");
++			vpr_info("query %d: \"%s\" mod:%s\n", i, query, modname ?: "*");
+ 
+-		rc = ddebug_exec_query(query, modname);
+-		if (rc < 0) {
+-			errs++;
+-			exitcode = rc;
+-		} else {
+-			nfound += rc;
++			rc = ddebug_exec_query(query, modname);
++			if (rc < 0) {
++				errs++;
++				exitcode = rc;
++			} else {
++				nfound += rc;
++			}
++			i++;
+ 		}
+-		i++;
+ 	}
++	mutex_unlock(&ddebug_lock);
+ 	if (i)
+ 		v2pr_info("processed %d queries, with %d matches, %d errs\n",
+ 			 i, nfound, errs);
 
 -- 
 2.56.1
