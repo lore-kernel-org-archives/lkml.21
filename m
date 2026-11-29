@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986605;
-	b=mH/6KVTPD3PERnPvSeWNQxT29AE6cmPgaXIFw5A6WkpIRd2uGQge+s/bduQY0II4wUUw
-	 dKsisuEtHDxdfgUkitZrsr24afdo7OeN36klpsCYxX8AHSUSscxvZWRUfyr/RuJnLb57O
-	 50VDrjC4Wj45fZ3L1N6jUyodlL08Wuwac3zKzTTvRZ+Jaru2ZH4aEC7GsE+hYyFrvK/CT
-	 BwD0QgDUmyVB8byIVtc6R74vwJKWx+rXn1epL0OgmgmTss0M320R8RmdnRQpDn76HjGHL
-	 xxkCCFG0F7HGp5vDfQtrY7UhbF28B4j6jzUqG+WpVzH3v+Qz0oncBc3Z9xMf5MIGXMg==
+	t=1795986816;
+	b=xIObkAlk2IxYg07iEsa5NoMaELQbfI0HL2bl9tO7FvHeLoCGuko9D+DXeoDreWP3yofB
+	 w0nX+4+cPpkPvRansVtREh2e2NO9rhVorrXvPBL7cn9aUq9h2IorG9NVfK0KVV5O3ScKS
+	 Cxfk65YX4sVHDyyXyFntbz+qSkFJGMSCUEvxum7WD6vZuGd0xGGUqebrCHb26ccS311Wv
+	 R4ucgP671vAzsJbKFp81xohhKVQSVmi0N8VRXKDH9BGXQXtf6zjLUi9EdNF0BsAYWWaia
+	 ngOceUib1jGokZXtQl8GBm8K0py2/rfoIBoTLJeeqeyBay44yfOVIrmQMNXPRP6UfdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986605;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=qyD2bM/t4pLopX3Jhnpxv6ya8xmUfVlAuAjulo860KQ=;
-	b=rbMJAxqRbQMjh1PJC8hkdppPSnM2MO1cXwmgcSDrDk/kg4EEl8FNMs/0Arm9+QxfqIP0
-	 iFe/QCy6Na1Jhzi02XsvAGoBTnVq4AB8YE3d/8cBgFDkuJUNJRD1ZR9z8jqf06RiWY/S6
-	 STURi2B2Jm81w68GTlXsc5nbyy6cQhRAudUIxWDELgZxQ2LgGNb2jQ2rTHPsY/dATQ40c
-	 27MYBpybRez7pn5HoTsoafbHPzivkDuPaidzxpe062eJe7vr20fFBcEUsSM18MrwfgN+P
-	 RLd5sAbH87vrqp0Vhs6VOXAqC3nTDW1sSLVklftmm4N71RkvrlrZLnhEX8++XFibv4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986816;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8u2MX8zMiRrvaGCi9t6plJTs+JJ36w5YqQq+DPSXk2k=;
+	b=ad3nq3L/tQpO+d5uXhf2E/V2HDfRQ1LHxV/4i4VFnGT2VucQBxfEX7ggxbOjMxHeCbWJ
+	 qzK1CHy3Tm9jFF2WMF8C7vpJ7S0Sk3r/cotsWS16OJJvLlJLiQskHwIpjIZ50/y2r/r1G
+	 L9H4RlywYeiLca9XNfbr84IZCm8W6SUGdXHtpzHs8mZTLQg5PBVReqs4jUig3d8WCNmPv
+	 lMp5riw3TL8LH2K6MaC95my5lmJgISuFfo1xk7WNJPVc/cQpkwZNy/kSsxw3eVh27Y9Iy
+	 SLribHKP+CBhbkVSM0/FNUz7LTDC2jE+nl0Dubozb2DHYCaNFqagAfB8Eb8kUDuxVJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=49CHXPHj;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVG4Xz9d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7D0606A31C;
-	Sun, 29 Nov 2026 21:10:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B7D0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4CC606A31C;
+	Sun, 29 Nov 2026 21:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=49CHXPHj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=qyD2bM/t4pLopX3Jhnpxv6ya8xmUfVlAuAjulo860KQ=; b=49CHXPHjURBp2qs7Cpzx+9J+af
-	5bYIMM5WfN9G34T/K+p+U9oDsXg4Qz/fwKeYQQOfHDeGdZ3lR2Kr7iEHkH7OHaAKaNl1lPQwNP0fs
-	VFTsKybvJoBTOhfMU2KjG017g5q2OpoBHA683vGu/b5X7FGAIiJM5xmdQJ5Y7fS+6C8c=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xXm9l-002Cmw-Ep; Sun, 29 Nov 2026 22:09:57 +0100
-Date: Sun, 29 Nov 2026 22:09:57 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Birger Koblitz <mail@birger-koblitz.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
-Message-ID: <880e060a-0c60-4f77-9836-3d4cc6c3658b@lunn.ch>
-References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
- <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
- <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
- <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVG4Xz9d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631C61F00896;
+	Sun, 29 Nov 2026 21:13:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795986816;
+	bh=8u2MX8zMiRrvaGCi9t6plJTs+JJ36w5YqQq+DPSXk2k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kVG4Xz9dbCoe9HGkI91yaELgKGWQgZKCuU5ufrkMnOU7Zw2JI5w+0KK9rJlYS1mTk
+	 IjRkU3RuARN1BgC1+IlJVaJZGiMchaQmc5YSxjDHeRnFs+24oi+5NUAvixS3Yw+fHD
+	 ts+DqQvHunzcDxuUGv/8Tb1V6JTkA0UYsPMgsfLgfX4P+0qK//nPD2KkkTBwXqVfvd
+	 Udk+87TsUOi9vT+2sG5cSgWzXatD3kbxW6Ywoyjz2gBoo40dZThfWdYdvQVqAyxGnT
+	 T/u20Z4Drs9rB1p6YJ9WG4t8pC+uJo4V1l39+Ol6KzM7v7MFUvT+Uk3BKoHOh5ZVzy
+	 uMuTRbSibPtuw==
+Date: Sun, 29 Nov 2026 23:13:28 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Chris Down <chris@chrisdown.name>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/7] kho: Report how much handover memory is preserved
+ and restored
+Message-ID: <awyVeNqmeRoxnnb8@kernel.org>
+References: <cover.1795857773.git.chris@chrisdown.name>
+ <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,27 +67,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+In-Reply-To: <1b0354d4bd39765d151632c0d7ab38bbae96dffa.1795857773.git.chris@chrisdown.name>
 
-On Sun, Nov 29, 2026 at 06:24:39PM +0100, Birger Koblitz wrote:
-> Thanks Andrew for reviewing this!
+On Sat, Nov 28, 2026 at 10:27:40AM -0800, Chris Down wrote:
+> Most memory the previous kernel preserved stays reserved until its user
+> restores it through KHO, either to use it again or to free it. If
+> nothing does, it stays reserved for as long as the kernel runs. On a
+> hypervisor host that can be gigabytes, but amusingly nothing really
+> shows it reliably. The host simply has less memory than it should, which
+> is not exactly obvious.
 > 
-> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
-> > > +static bool ptp_enable;
-> > > +module_param(ptp_enable, bool, 0);
-> > > +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
-> > > +
-> > 
-> > Module parameters are not liked. Is this needed? Why not always enable
-> > it?
-> I was not aware of that.
+> All preserved memory is reserved in kho_preserved_memory_reserve(), and
+> everything restored through KHO goes through kho_restore_page(), so KHO
+> can count both easily. Let's add preserved_size and restored_size, in
+> bytes, to /sys/kernel/kho/incoming/.
+> 
+> For example, after a live update preserving a 64 MiB memfd:
+> 
+>                      preserved_size  restored_size
+>     before retrieval       67403776           8192
+>     after finish           67403776       67395584
+> 
+> The 8 KiB left are the incoming KHO FDT and LUO's FLB header.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
+>  Documentation/ABI/testing/sysfs-kernel-kho  | 10 ++++++++++
+>  Documentation/admin-guide/mm/kho.rst        |  3 +++
+>  kernel/liveupdate/kexec_handover.c          | 15 +++++++++++++++
+>  kernel/liveupdate/kexec_handover_internal.h |  2 ++
+>  kernel/liveupdate/kho_sysfs.c               | 16 ++++++++++++++++
+>  5 files changed, 46 insertions(+)
+> 
+> diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
+> index 21488e35d1f3..a8251d663ce6 100644
+> --- a/Documentation/ABI/testing/sysfs-kernel-kho
+> +++ b/Documentation/ABI/testing/sysfs-kernel-kho
+> @@ -9,3 +9,13 @@ Description:	read only
+>  		           the walk of its preserved memory map.
+>  		"failed"   The kernel rejected the handover.
+>  Users:		system monitoring
+> +
+> +What:		/sys/kernel/kho/incoming/preserved_size
+> +What:		/sys/kernel/kho/incoming/restored_size
+> +Date:		Nov 2026
+> +Contact:	kexec@lists.infradead.org
+> +Description:	read only
+> +		Bytes preserved by the previous kernel and bytes restored
+> +		through KHO, respectively. Both are 0 unless the incoming
+> +		state is "revived".
+> +Users:		system monitoring
+> diff --git a/Documentation/admin-guide/mm/kho.rst b/Documentation/admin-guide/mm/kho.rst
+> index 8810813a5d0a..a12c1398eff2 100644
+> --- a/Documentation/admin-guide/mm/kho.rst
+> +++ b/Documentation/admin-guide/mm/kho.rst
+> @@ -87,6 +87,9 @@ sysfs Interfaces
+>  ``/sys/kernel/kho/incoming/state``
+>      Status of the incoming KHO handover.
+>  
+> +``/sys/kernel/kho/incoming/preserved_size`` and ``restored_size``
+> +    Bytes preserved by the previous kernel and bytes restored through KHO.
+> +
+>  See Documentation/ABI/testing/sysfs-kernel-kho for the sysfs ABI.
+>  
+>  debugfs Interfaces
+> diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+> index aff96aa401f8..5d9b724ab754 100644
+> --- a/kernel/liveupdate/kexec_handover.c
+> +++ b/kernel/liveupdate/kexec_handover.c
+> @@ -103,6 +103,8 @@ struct kho_in {
+>  	char previous_release[__NEW_UTS_LEN + 1];
+>  	u32 kexec_count;
+>  	enum kho_incoming_state state;
+> +	unsigned long preserved_pages;
+> +	atomic_long_t restored_pages;
+>  	struct kho_debugfs dbg;
+>  	struct kho_radix_tree radix_tree;
+>  };
+> @@ -545,6 +547,7 @@ static struct page *kho_restore_page(phys_addr_t phys, bool is_folio,
+>  		kho_init_pages(page, nr_pages);
+>  
+>  	adjust_managed_page_count(page, nr_pages);
+> +	atomic_long_add(nr_pages, &kho_in.restored_pages);
+>  	return page;
+>  }
+>  
+> @@ -636,6 +639,7 @@ static int __init kho_preserved_memory_reserve(unsigned long key, void *data)
+>  	info.magic = KHO_PAGE_MAGIC;
+>  	info.order = order;
+>  	page->private = info.page_private;
+> +	kho_in.preserved_pages += 1UL << order;
+>  
+>  	return 0;
+>  }
+> @@ -1746,6 +1750,7 @@ err:
+>  	kho_in.fdt_phys = 0;
+>  	kho_in.radix_tree.root = NULL;
+>  	kho_in.state = KHO_INCOMING_FAILED;
+> +	kho_in.preserved_pages = 0;
 
-It might not be written down anywhere, one of those things which gets
-passed down from generation to generation via the mailing list.
+I'm not sure we need to reset that if kho_mem_retrieve() fails. The memory
+is still preserved by the previous kernel.
 
-module parameters are hard to use, especially when it is builtin, or
-hot pluggable. It is messy to specify which of the 42 different
-instances of the device you want the module parameter to apply to,
-etc. We much prefer ethtool, or similar.
+>  }
+>  
+>  static __init int kho_out_fdt_setup(void)
+> @@ -1777,6 +1782,16 @@ enum kho_incoming_state kho_in_state(void)
+>  	return kho_in.state;
+>  }
+>  
+> +u64 kho_in_preserved_size(void)
+> +{
+> +	return (u64)kho_in.preserved_pages << PAGE_SHIFT;
 
-	  Andrew
+Any reason to declare .reserved_pages as unsigned long and cast here?
+And since KHO depends on CONFIG_64BIT, why do we need to return u64
+here?
+
+I don't mind either, but let's remove the casting :)
+
+> +}
+> +
+> +u64 kho_in_restored_size(void)
+> +{
+> +	return (u64)atomic_long_read(&kho_in.restored_pages) << PAGE_SHIFT;
+
+I'd add a local variable to make this clearer.
+
+> +}
+> +
+>  static void __init kho_in_kexec_metadata(void)
+>  {
+>  	struct kho_kexec_metadata *metadata;
+
+-- 
+Sincerely yours,
+Mike.
