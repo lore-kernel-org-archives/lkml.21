@@ -1,87 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912253;
-	b=l499uCYXQYdmXOBL8Mi1hxS909SsYE/FDALXsCaMw+laybTIxGi3NaRY9lArqdHIGrGp
-	 +FL0Utey7sWDur52VXo52kIquKCoAEp/Pz/J5ErciFOzAdKUvFhPASV+Jh8Q6F+7NK83x
-	 4yl2PFmYPfazNkHc9laSm35GqPDGpqJu+Vtjt119n+u6WRiD9YVyWUEMnFjE3yEUHmwgm
-	 LpCEo0AAyL0AtRaN7ASvyxUIDNzUKVbMfxFDkHCSALTcWBnwkfXE4KyTP2JII+yLm2F4/
-	 xaac50kOGpnbUW4dL5rYO25viGqGABk9tFHFdACDtOTkGhrmUIp2f4XJzbDnkg/JQfA==
+	t=1795912249;
+	b=Zz/+Dg//tt2jjGI0OAEJ5lUfeNtu0F2uly7BQvCBbDEsduIMxQlqT3aMbeF4RDNOtnhv
+	 Dj+d+maydrpES9GDydgJL/3JyW2JTfivNQqapmd+GPPPGHl0FpXnpZifEZ8JIHj21Ktj1
+	 M3Fcu/j81Npw8Md8JCenGcYxWjK6xISPJV2Q+RgeFwRrObT2OahV+D1p9UHx4gjDIPrxq
+	 yxMURA4vsQAcE4BPzQrw2vlqYdvpfDztDpaLs7mGmF9ByChQO9D19x2lWjrKWZZxTlx7g
+	 mE8MUbdit0zSqofPwYqPe7pSiKPH5/OTclzLYDCwwse2py3v233gr2v2xl8h1brUEDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=C/wLb1vx+EuYJBLYTvZGevE21Id0qZI6aBsl1mGGb5k=;
-	b=xJmaDIeVyfq5B2Yi69SUJmrJosU8OmYNDs5MSnNnDPYMctjQnagKVXaRZ6D74K+5++DR
-	 9Yc0Nafoi+GdAA0AdHPCD39tQ5L2QoPHqJlr04fdvCCiUXEkx37rD7F8VwZECTCGEm4np
-	 8a1K7v7WVYJOxS/qbduMrSZ+TSTBSa3CPEV/0gFWssxYKvC10g/ck2Ok+68qUPIVZIRkZ
-	 3DUyifBCziOYwSdu06Y6rSvgSVTAeWMlt8xSbJZaa1iDRn4l1F66ukb4Cf6ikKE8LyHLe
-	 tRsfZo+VwVtaxrpY69sDRiiNwO2jaSyCOduvyvhmng3OKdOrc1yltk5SqnjfeYz/j8g==
+	bh=AYdYmxR+bGS0Ju24jf7nOBGNLEVw+0tOxZ3DXtRDmeo=;
+	b=SZ43ugbZ8V0OvnN5ZrdUcxZYhoy8ZLpY4re0h4aJVjjxePPupl7aYAEoNdg9O990yNUu
+	 ivjWzXiMF0PTs52UScO73xolXyPi1CMmVhi0/MQhFfX//7fOjqEvfMvpeqwXDOXrSXjVV
+	 voT3oJ+rHHekiDIJo8u+f6O/9KQKjG+cwHm2NNBr0naftntzitT7lx7AufAD30ZYusz4u
+	 u+mMOz9MSEKRlZqFlLRvKV9Eat9ovCXvtr2zH3fHpKI+FhLfdXWUayLFJU0qFh6Dzp8hU
+	 ZwAM9yCqm2NP5+24ZEAxQzNmubLn8gDDmcS6jz5TR+F3lUMDiWeOcsAN3PFuCF9NRwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=eH1V2m6c;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PNFauSxa;
 	arc=none smtp.remote-ip=209.85.208.45
 Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C26606A32E
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:30:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42C26606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A6E606A321
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A6E606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=eH1V2m6c
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so11338602a12.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:30:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PNFauSxa
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso13055956a12.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:30:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795912252; x=1796517052; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1795912248; x=1796517048; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C/wLb1vx+EuYJBLYTvZGevE21Id0qZI6aBsl1mGGb5k=;
-        b=eH1V2m6cbzJABNccfXvDBmA+JSFmbz+AXT2nyMsXFAxXR5qb/6oZa3/d3zeYc/7NJn
-         0o7gxlIHk4a/XYOU8ByFf5iNqD9h6zOvw1hn5qd3t024Ez6vHin2diDcDDcOYpA2sLj4
-         FW5J/YF6LVzh1flQuLFD8cyCCiZ3ZzOTn3YmbCGJBk/5pdr8nWwdT1rjNyjK1lesuzLh
-         xodi4IvUIsTD5dlP+QSEzkmrTfo3PcVGlsLiR4puw18o9AoreMdmLxijjFc2l5y5Bhru
-         extqFW231UBIt8snbXQl4m3oWmQDdfI6Zu0lZay7l6JohedqEPX4leCjpZHP9qbxpUJR
-         iCxQ==
+        bh=AYdYmxR+bGS0Ju24jf7nOBGNLEVw+0tOxZ3DXtRDmeo=;
+        b=PNFauSxaKCiuqrEe4FGvDUNofXTMXw927TYnDJKsGIWoLkhbFKEr3unyit+2xg3Dib
+         oxI16AwIJOtFdSEOuzPtTbOJH/rOIKMsHgLrgAPb4x8oXogiJQF/z24Yc7R9M6ml5+LA
+         jPQt5l8vXQtSyw3JE93rMqyx5nqLCxGmhg2swdUd/MbyGFI9hwwgQD1f8e6qy98dJY8G
+         WneXm3Q0Mpt8idOsQv0NQ7Kjf+Rga3ZtFo5UCJcfSrDB+gTMfwxM0CkN4GGa1zwm4xoV
+         kav/LOa1J9pAv4H0rTK+yWaksLDfwk9vYK/MoQshMqFSTzMsuMAJk7DsNBUFF8fi0PPL
+         uurQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795912252; x=1796517052;
+        d=1e100.net; s=20260707; t=1795912248; x=1796517048;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C/wLb1vx+EuYJBLYTvZGevE21Id0qZI6aBsl1mGGb5k=;
-        b=AtmAmibtcilZdlyNUJ8daWh8Q/NH638PUv53wV+0Tv/DHddQaQOtWiqIcp4c/+n6Pt
-         +1o8/ny9bKTtxlMXPr4+R+YqArfjS0y6tkKwRxfK03jAnNh2Mx91h+2JvOr0fupKygwU
-         sjx5RfwkT/O4Llg9cyJDt/sXXHJenhHTSSvXFGHaMbqAM+jk7P3V2z8eVrv5L4+EtFMC
-         9SNXGHBZmkAhhN01YRaP2TTZNe6mzopoctN7ZkYYV8PnF4x4xEI0Mfqbz7ziHrXZ5ORC
-         jgiKYzDVRl9SAdVQFeWsFfwTX5JjE8racEm85oclzn7TAdX38JRes9VP/jbl7QS8r4lm
-         iR5g==
-X-Forwarded-Encrypted: i=1; AL+hErHkq4aDpwnDUrP6uySLAJyS4YqsTfPonox9eQPXbVICzB5OyrJZjXt/g8CttRtpcMXN6Gwr+rAvHPrPqTU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9nRolsOOUh3Jknh6+8qKnJY0kjzcxSXH15JksQUVHCkIrW0oXw
-	aFUyuOLFf2b1884acHUn5iC+pWgi1ySVRLSetDbBmUJJGoENVbwhTU3xKtNbo+y5Xg==
-X-Gm-Gg: AZFdTZeqHRUS7LqjO85MblfExw7t23AxO/CF1Td2/gT9cnAXjVIgXOW++vgFf9mlAtc
-	Rj7EDbqYHch4a5BfyTC2fg5kElqGi2jOCufxwZr36OyTaB2Krycy5zzS1pxP3islRmDY3zr1Lf9
-	TeWm7qCio6I21xtzJ0gP8swxg03z3alrxEBvd1WRkoAeKXNDWVmUjgN8gyXxDJqnI31ayRUGZ0z
-	KsijMP4k63Dg+uBl2w4j7gYDZoLYb7DFqCB8edRVV+z+Jhla7L/vpQGJDpwoO6b0gPvplyqu/m4
-	78jnGOla6CJRnqTbniIPxZT3Fs5Xi158Qgvm/QMtfuyH5QYOHpk56ayRvu5gD/CdV+FY0ImnwuR
-	CnnD8KFF7tUb0P3tVzansTLqji/zsP2vmGtDB8pG0YmzkbzhbOmKLv/WSsr8Dd87TlKjiiQKEHN
-	5odR2sXe24aTyYah+n/yDrKtYXxEBLzO6I82iTM/0y+JW5NNTqCgU6BOe9xz6/2/xSOxd8bJOjU
-	oUv3TR2O6HPa98eMiL/5WHn1dc32Y4h7hd1OZJ5L626gHn+toi4dllgXgWg6kyQD7ebKkIhpYa6
-	pQtncJ5fbXvpuaOkf5RHX4TKVgUfQc0YpFrkCMoQlO/IM1Wkw5fxG+6+Xskp0HSp6MzfkzOrfdH
-	Y3Av5Fqi+9HeObCqWmmz+YO9HoCs5HIoJiQUjWzugt9gpN/U8juDTPqJ+ZhAG4rAx1Q57ul5b+T
-	lQCHeNcWMZ14yHEGinzIbWrptNRV0UEofsrpcqtjpERL1fItBFWP8tGC767NlKgTXPn5zjyhn6S
-	cSwiSxp+UOEI7p6/aGs8xvxRs0k8OIEskG9y6onck51iuJs3+3J779d1C7hqzIO0UfbWlJC1J7u
-	F5w/QB55uesM
-X-Received: by 2002:aa7:c513:0:b0:6b7:f00e:5e56 with SMTP id 4fb4d7f45d1cf-6ba37c788f3mr15878175a12.1.1795912251536;
-        Sat, 28 Nov 2026 16:30:51 -0800 (PST)
+        bh=AYdYmxR+bGS0Ju24jf7nOBGNLEVw+0tOxZ3DXtRDmeo=;
+        b=pzG4IeXr/gbQ1rEnNMBnpcEVoSy4AEPk2aIw67waVqaz+0blWy0N6G6TCRco27yYKV
+         jheGJGuQAtjeYpMOObgTWgkqtyLgmT4e//dZMx7kmXqSerZxuSBfswqmTH0dJuCLlgF+
+         B07M4wnvFzL25m0W062aRYhLFr5ZSIEPfOPKwVULObqj4C+JPOZB+4IQrNjE9HGR1d1L
+         lrAchOMks5Ri4qGf9eJa4sEZnfeOVmAQc6rj0r/xGESn4DDkScDSxuXezsPWrDMnl4+t
+         N5JyFRCGTN8cr894EbRINkJGaUcht4zw45SsJdmnEz6JR5wIqlwoYuzAHtSS+p1KPoIf
+         NEHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHu3dBvetwTn1XW3eIRYfZcX2WqRYn2+JbvDjzu0SQP1ndZIlDWmF6mpOiQahJEEKfmHRQCRDg/aCdhvsw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Y99WT3Qxohm2FVd9weQtCCiejZI3whiRSBKoZ5vhhEZBDoPtO
+	dmV7QUh/EEM/bTPw15+AgDyXyB0g0Fy1iHpqB4lPa+aengvvMkB8Chaw5coifHxvCA==
+X-Gm-Gg: AZFdTZfGe+bxlX7z7+av646n4g6JWNUDOHytPjHjP/+y/AgYH1/sI9I7i0q4AQeNz84
+	FTwJiFqMCH02vIiYEgCcAO3xNpjStJBiWKsGF5R3ZqN+J1TkCx5vhI6WC1Me3ikLg1T5TZVXefw
+	KMx0j0h+6TzDCzLXcdBsSVD6Ik3P3LOjB2b+p+RIYnkvHc+rujUOZMREBz6sa/ixbOCSA4yGFtT
+	p/o/yiyzzu5RCi2VfsuYy9C5eGei9KGhctd7ZUq2g6Z9MewJZlpXmCs5ERpbBTdpSHL8izK/Ska
+	bVZwGxmwHawbQ6vGyQRRiYNO10TjYO2FzY3ryR/bjFQXV2XbFiTN25nko5Te4AOep2daAEhtX2M
+	8498dLNHagHI51rrtO+zDHAtYPUw/FubvZtDCv1A/AEyYv0J55nHMdmZrpcIhIj6HXMrxnQDwiA
+	NtZT0FxiT8pa5xgVti6jLmZ9fq7cvbeKXjTxM99fGHJ1O5RMsz/G7UHbc+CDaC1gjdl7ktOmKyE
+	LN81ozgKVhgJdYkHA0LrjcxL3GE7ib58W+PByCMlq8qh2qdEh8w0hc5gKnd/a2sQ4PXd6ekmTd6
+	PiJNYfG4IdQy6QbNeybdLY6kv/v8LyYlmw9Ai4QLFHRg6H+A7tKhjZvT7EWCBfQm6PpkVrFV3SC
+	og3/r1yy3zJbFarmPkoG/n5PGk0a2ZkXI184ObxNXjIBnWCleYcJfqqZWaYebH/2qCgcwiIcToe
+	ir6QcZis7LYwzQGpiL3bNW6v6paRg45BRd5O704tZHa6i4mPxEyui4hLsgv6wykbCF2dhHkl/xF
+	yGXXHuwftnHXs8Q45Ov8KOYRmLYZkwmmHS40OpmD2r3Wxgsc5r3bAOFXMmX56xEOBlrCl2aqE16
+	Fkv1NtQLC1EP
+X-Received: by 2002:aa7:c690:0:b0:6b5:9849:e335 with SMTP id 4fb4d7f45d1cf-6ba37c7c3b2mr15831814a12.1.1795912247771;
+        Sat, 28 Nov 2026 16:30:47 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb1ca4ff7bsm5891713a12.8.2026.11.28.16.30.49
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb1ca4ff7bsm5891713a12.8.2026.11.28.16.30.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:30:50 -0800 (PST)
+        Sat, 28 Nov 2026 16:30:46 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -98,9 +98,9 @@ Cc: linux-wireless@vger.kernel.org,
 	rosenp@gmail.com,
 	quic_vnaralas@quicinc.com,
 	yaojiale02@163.com
-Subject: [PATCH ath-next v2 9/9] wifi: ath11k: count the segments of a TX batch without an atomic
-Date: Sun, 29 Nov 2026 01:30:35 +0100
-Message-ID: <20261129003035.214349-10-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 7/9] wifi: ath11k: take TCP batches as long as GRO builds them
+Date: Sun, 29 Nov 2026 01:30:33 +0100
+Message-ID: <20261129003035.214349-8-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129003035.214349-1-julius@bairaktaris.de>
 References: <20261129003035.214349-1-julius@bairaktaris.de>
@@ -115,24 +115,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A batch the TCL segments from extension descriptors holds one reference of
-its skb per segment, taken with refcount_add() when it is sent, and each
-segment's completion drops one with skb_unref() in
-ath11k_dp_tx_buf_put_id(). That is an atomic on the skb's reference count
-line, which nothing else of the completion reads: in a profile of routed
-downlink at 900 Mbit/s (IPQ8074, one run) the instruction after it takes
-0.44 % of all samples.
+The netdevs offer ATH11K_DP_TX_TSO_MAX_SEGS (16) as their gso_max_segs,
+but a bridge or router hands them what GRO built on the ingress port: up
+to 64 KB (the default gro_max_size), and for a frame list up to 64
+segments, where tcp_gro_receive() ends it. At an MSS of 1448 that is 45
+segments. gso_features_check() clears the GSO features of every frame
+with more segments than gso_max_segs, so validate_xmit_skb() cut each
+such batch into one frame per segment before mac80211, and forwarded TCP
+downlink reached the TCL one segment at a time under load, when GRO
+batches are longest.
 
-Count the outstanding segments in the frame's control block instead, whose
-line the completion of the segment reads anyway. The send sets the count
-before the first descriptor is on the ring, with the frame held only by
-the driver (its reference count is 1 there), and every release of an id of
-the batch decrements it: the completion handler and the firmware release
-paths under the id lock, and the teardown, which runs alone. The send's
-failure path gives its ids back before any count exists, as it gave them
-back before any reference was taken. The release that takes the count to
-zero returns the frame, as skb_unref() did for the last reference, so the
-frames of a batch complete and are freed in the same order as before.
+The 16 is no limit of the TCL: each segment of a batch is a ring entry and
+an MSDU extension descriptor of its own, and a ring has 2048 descriptors.
+Raise the bound to 64. The transmit loop then takes a frame while 64 of
+the 512 TCL ring entries are free, and a batch keeps 256 bytes of ids and
+descriptor slots on the stack. A batch whose airtime does not fit the
+estimate is still cut by mac80211 before it is queued.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
 
@@ -140,75 +138,30 @@ Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v2: no change.
 
- drivers/net/wireless/ath/ath11k/core.h  |  5 +++++
- drivers/net/wireless/ath/ath11k/dp_tx.c | 17 +++++++++++------
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp.h | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index cd59f79f698d5..20fec1cff4436 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -130,6 +130,11 @@ struct ath11k_skb_cb {
- 	 */
- 	u8 tso_try;
- 	u8 tso_bad;
-+	/*
-+	 * Of a batch whose segments are counted here instead of in the skb's
-+	 * reference count: the segments whose completion is still to come
-+	 */
-+	u8 tso_left;
- } __packed;
+diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
+index a923ba792e4b3..1bdf2f564dac8 100644
+--- a/drivers/net/wireless/ath/ath11k/dp.h
++++ b/drivers/net/wireless/ath/ath11k/dp.h
+@@ -81,10 +81,13 @@ struct dp_rxdma_ring {
+ #define ATH11K_TX_COMPL_NEXT(x)	(((x) + 1) % DP_TX_COMP_RING_SIZE)
  
- struct ath11k_skb_rxcb {
-diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index 614ca9389299e..4fe01d1e6227b 100644
---- a/drivers/net/wireless/ath/ath11k/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -245,7 +245,7 @@ struct sk_buff *ath11k_dp_tx_buf_put_id(struct ath11k_base *ab,
- 		ath11k_dp_tx_tso_unmap(ab->dev, map);
- 		tx_ring->ext_free[tx_ring->ext_num_free++] = id;
+ /*
+- * The most segments of a TCP batch the TCL takes whole, and the payload
+- * pieces of one segment past the headers
++ * The most segments of a TCP batch the TCL takes whole: each segment is a
++ * ring entry and an extension descriptor of its own, so the bound is what the
++ * stack builds, the 64 segments at which TCP GRO ends a frame list aggregate
++ * and more than the 64 KB of any other GRO aggregate hold at an MSS of 1024
++ * or more.
+  */
+-#define ATH11K_DP_TX_TSO_MAX_SEGS	16
++#define ATH11K_DP_TX_TSO_MAX_SEGS	64
+ #define ATH11K_DP_TX_NO_EXT		0xffff
  
--		if (!skb_unref(skb)) {
-+		if (--ATH11K_SKB_CB(skb)->tso_left) {
- 			*more = true;
- 			return NULL;
- 		}
-@@ -701,9 +701,9 @@ static void ath11k_dp_tx_ext_unpad(struct sk_buff *skb, unsigned int len,
-  * its segments, and the payload in the fragments. A TCP batch has one
-  * descriptor for each of its segments, which also gives the segment's IP
-  * length, IP ID, TCP sequence number and flags for the TCL to write into the
-- * headers; every segment holds a reference on the batch, and the completion
-- * of the last one reports the batch to mac80211. A frame with fragments has
-- * one descriptor, and is a batch of one segment.
-+ * headers; every segment holds a share of the batch's segment count, and the
-+ * completion of the last one reports the batch to mac80211. A frame with
-+ * fragments has one descriptor, and is a batch of one segment.
-  *
-  * Returns -EAGAIN, with the frame untouched, for one the TCL cannot take
-  * whole. The ids, extension descriptors and ring entries of all segments are
-@@ -892,7 +892,12 @@ static int ath11k_dp_tx_ext(struct ath11k *ar, struct ath11k_vif *arvif,
- 	skb_cb->ar = ar;
- 	skb_cb->tso_try = 0;
- 	skb_cb->tso_bad = 0;
--	refcount_add(n - 1, &skb->users);
-+	/*
-+	 * Each segment's completion gives back one share of the frame,
-+	 * counted in the control block under the id lock every release of an
-+	 * id holds.
-+	 */
-+	skb_cb->tso_left = n;
- 
- 	ti.encap_type = HAL_TCL_ENCAP_TYPE_ETHERNET;
- 	ti.meta_data_flags = arvif->tcl_metadata;
-@@ -961,7 +966,7 @@ static int ath11k_dp_tx_ext(struct ath11k *ar, struct ath11k_vif *arvif,
- 		ath11k_dp_tx_ext_unpad(skb, hdr_len, pad);
- 	spin_lock_bh(&tx_ring->tx_idr_lock);
- 	for (j = n; j--;) {
--		/* no reference was taken yet: release the id only */
-+		/* no segment was counted yet: release the id only */
- 		tx_ring->bufs[ids[j]] = NULL;
- 		tx_ring->ext_free[tx_ring->ext_num_free++] = ids[j];
- 	}
+ struct ath11k_dp_tx_ext_map {
 -- 
 2.53.0
 
