@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959744;
-	b=tPGum1UNe3PAcAVxVpIdQCIeT78qLLXZHrfIN7Hsda3kOEluB7QLL6W8W8DCRkcRJ20t
-	 9ZhyKp8Wax9TLaCzyhLMiw+d/2CIF9ejl3VidBJeVP3HoKfrI2cw+DAXIj5xa05ijyuaY
-	 7iHPx6xoCO3D98o1/BCPmxZdI2Jk/mNYlqSLX8bqZxLc7jJwukejBzwEznnAbI+Yp4fz1
-	 +Zc1Pjhag56M+KV/vOjSPm30Wp2sNUcLfdIUsLml+JElzgVi002pb5wGJBTJXF33wg2L7
-	 DexlADvHlQcxYPYBDq/fNC+ZXuK6ivZh41h4mfb3uBpsXzqnbZVemnQurn7TZbnngTg==
+	t=1795959782;
+	b=krd4mf5nB/rv1ydyJQh6v7G3ULwTn7ojrBMRY0cSlGVWEJ/eZK6rPHDMC32aZ3k3d7rG
+	 cHdj+PXdBF2/NkD3EvRnl9vLS5xRvJOgb3sX0J0IOoT568D4fFT+I9P9zMqQS7mTZ/nPI
+	 hUQdiCLRDqy+nHLsG/mrWYQsgUG3eAb8hTbHREhBgRmUdeMG7E6msAwujcl9O4bOS2hS5
+	 r0czstn92VGkzg7UTlpoFu/ig+luQkCdwInGLZRTzlNwOBkAX6SUIBXnGuz77NIK6DO9J
+	 wGkM1ogRhgw0QDTcZlZeXFv4ZiT99Q7Aex1nhUeTTk3IgpwfnlwdwIroYgRSlbsI4rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959744;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=AATlpRjuuUi0ETpL1iAvcFvbviLlIZF+JiakuhEe8Y0=;
-	b=JqelwP2PRfm46F6DKEyjdgxsIjcH3ELK/Kg5lKznWqm24GOpQ1aY/FmkOCjRUPv5/Muy
-	 46+HqZrmIrEdsu/s24g3CorvCLDilvBj5oRsLF6uD6bpqXArSH8d7HhGNDODKys2JzdC6
-	 a0WoHGXOZGTu4hZAefXi6kQkJoCrYbSfatyTLlV2J/SkAwcd+d6Yotb2lGvfy2/LqLsAF
-	 4zemMFOJg3BqKNjr/hOIPVStWPkFLLNoPT5FfabJNM3AL5rBL4Jh+ZYrAR1UWOt4NorRL
-	 UNnY5QQtJEzUEaBJVqrfpQ3C6wllI2y5gzz7VaYqDcrKeWuV93PVtNOA9u7hmPpu9Kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959782;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wE9q7lxcYhd1DqDZ4jRNsZSmORAR7Iad/GzXQ/cTyBQ=;
+	b=i+hpntnynLg4Vv8H14tJ36XNZNuKR54XVn4Q7kowCRm+FK0PEsBTsWvujm5IvMwa9J6g
+	 orSUPRzLDweqF7pwA53/XJ8URsaiwDNcVJE9mN+s1uSPW9tsFem/3uSXimsso2smUXoXo
+	 BHQK49arJH1vcI96KvOLpGD9ib3FnwyHSje4HynJJIB2sebS4xCrJyC6LFT8HO5x31zHS
+	 iufYQvMPG3HWk+trHyugjMgYCqE3n8hVq5LWX6CWJEt2lyvRCH2JcR/xH2pD25+g1/ivX
+	 Awb708SW1jRGCdIAF2kGMAmBVoZTmWWYVWMJtG9+BpZrlfwAPJx1bUJUTUTJBMNKopg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=C9erBynP;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSrV24ZG;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF552606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:42:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF552606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6DF606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6DF606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=C9erBynP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1795959644;
-	bh=AATlpRjuuUi0ETpL1iAvcFvbviLlIZF+JiakuhEe8Y0=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=C9erBynPcmVpch02SJTxXmy1IlcOuGoxuhaC5gyOR3lFyLCWzw7VtyYul32PhEzml
-	 FseMsmwQ5itI/aR5fjcv99gUkfgarGbYkO8bsORpWXhbXv0rsLTZ0FV4j9Gl5ITyiH
-	 yZlxfIlK+eMfWusrqQnV+AfuKq4HcQgtLikKLrH4=
-X-QQ-mid: esmtpgz13t1795959636t2dab1ac3
-X-QQ-Originating-IP: 6szGsY5Q9GZlubcf4z3N7EZnyNDHrwrCv1zUjXRc8BU=
-Received: from = ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sun, 29 Nov 2026 21:40:34 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 9297754955585051613
-EX-QQ-RecipientCnt: 20
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSrV24ZG
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94959217274so994463585a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:43:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795959781; x=1796564581; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wE9q7lxcYhd1DqDZ4jRNsZSmORAR7Iad/GzXQ/cTyBQ=;
+        b=ZSrV24ZG9LNSF5woLmzMrBRIVNUnxPhyE7crlADtKnoy/hXwRWf9T5OLZ2SpqWQDX4
+         uGG07EGnh6HwnmGc8Q1MszS4b3RRjVbMsmPz0Qc6VMWEgFU6cZMoRGBHKu7/v9kQql4a
+         7pQoPa73688UNtP0wdVuCpwLhlr8DQUGUJ5bHSEvwozwPzXCmwQWasJpt2ZNpEYmFW9N
+         vmSABqXk2PJX5zpnnXLZanIUcsfCbH6EerKs3gGU+HGqkLQNQM+LxLQEtjFsBzKBe5rt
+         r5FW8wZr13KaIFxfhPGhvl1vAHr1Itt5DxjUolIj4Y0UY17kVn4eoZ/bE0idqvEovHYB
+         p7BQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795959781; x=1796564581;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wE9q7lxcYhd1DqDZ4jRNsZSmORAR7Iad/GzXQ/cTyBQ=;
+        b=aGX9hHuRLKoJoGjZJpNCIzRpX0Gf7FEzRlMQN295uaMvhHFl7EbnARCGZISqUzk4BF
+         KthaINDYaxoSL9vs7etQttw44iUrdM92WvYmsdltMi3F14pgqtg19HiQ6bVi495P4krl
+         1j0WfZfWoiMqHJSH0gAPgNt9Y48NPddQozbJb6BA5mQGNEPYHr658PUfZHncdqTPv2Mj
+         X3gfKPNSd+AdtVodZqctDjt0KFS/ktoIjPpfIlYTR7Ht4nlvyhI/QGJeKRePEB9iQHRY
+         m85z5H3LbxhX1LZ+kbq2PfRsBVNRfJKUtkHe4c/onx8kPs7E4rErzO51ta52vMErvSxs
+         2nqA==
+X-Forwarded-Encrypted: i=1; AL+hErEEjhguFPFoz5kwMy7ecljzKE72hew6ZTjKSvp6XNlUMNfnPCkmxaldsZsjPyoZPt13QHn49y6YZ0pykaE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9i4VNnGly+TFBwKlpP1AXNmX9k/ZF7cMgNWhPt97XyaM2L8Yax
+	pKls1xOR94SMxUARuBE5eRt8vmIVRyzzNaL0tq3jkCe9KLcdJhGj1P4=
+X-Gm-Gg: AZFdTZd7hppg3wrulUvTLLEM1YOep3mbZSp0NlB5rIZ4kO+FnEOBBWYsLWzMhN0/2i6
+	k4C/BDPluaxeQZSNqsMvCo8BCjaFKofcaB5aZ8Fz9OwqR7pvHUx2ld55x1MWqlyGu+siwz2SjfW
+	OpxQtoHtOnxMDy8NIqBK8uOJVwvJ50SNa1RR5VpIq47wW/J25iJvUg0R7IjyzRN5lLgE7AGRt9T
+	KVT4Io3Qcw+RV6Zj2Vl+T1ktNWzHnJAuQsdq7LZ5oO0htcllWFu7f7MK6F2l67yfug9LwfBm8sz
+	SEbCrZKuBEr2F/9xn1gZ3iqkvnvj43pdm8SeoAoBebAUAkPMtmHkKiRFhjgonPlHnfxwjiphT3R
+	Li5Zizg43oJ+gkgOW+zK9aKs9Wy1P3ScVCt5CcoLqkp+JKNCbWKQ8/xRYe0lp9TFnQJ0UejXB4y
+	MIbb0DbMSivnJCTDXpNNPqXzDUsvsHRlbUHP50nPS6+nKpTzZYc/y4VQJmvxQvJ6rYotAAVXzZz
+	A+M5IccoqsNlJhmEjUP8BGyJiaq1Xw3/QqtVyKGP2KWXQ+JAeyh/+0/xmlhsZVyI9B+AqggEPWX
+	gcYFeC6tg0T55BcqOJ1z89StMhkjHa9hIi5SZZ9RCh/zw9NN0FDONlJ/1EutH+ur9Y1i/OocXdO
+	K0Ski6oi1VF4E5gI=
+X-Received: by 2002:a05:620a:3188:b0:93e:869c:43e2 with SMTP id af79cd13be357-949baa0d797mr5022479785a.50.1795959780542;
+        Sun, 29 Nov 2026 05:43:00 -0800 (PST)
+Received: from Ixchel.lan (bras-base-mtrlpq3328w-grc-01-70-49-63-180.dsl.bell.ca. [70.49.63.180])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca6a0693sm2062678285a.20.2026.11.29.05.42.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 05:43:00 -0800 (PST)
+From: Vlad Banea <montrealtango@gmail.com>
+To: netdev@vger.kernel.org
+Cc: hkallweit1@gmail.com,
+	javen_xu@realsil.com.cn,
+	nic_swsd@realtek.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] r8169: recheck the TX descriptor after a vector-map interrupt
+Date: Sun, 29 Nov 2026 08:42:57 -0500
+Message-ID: <20261129134257.2722047-1-montrealtango@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,129 +101,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Sun, 29 Nov 2026 13:40:33 +0000
-Message-Id: <DN7QK1JOUKNZ.3CL5H25O5N27L@linux.spacemit.com>
-Cc: "Alessio Belle" <alessio.belle@imgtec.com>, "Luigi Santivetti"
- <luigi.santivetti@imgtec.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Yixun Lan"
- <dlan@kernel.org>, "Troy Mitchell" <troy.mitchell@linux.spacemit.com>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
- <spacemit@lists.linux.dev>
-Subject: Re: [PATCH v3] drm/imagination: re-check firmware idle state before
- runtime suspend
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Gyeyoung Baek" <gye976@gmail.com>, "Baihui Liang"
- <liangbaihui@linux.spacemit.com>
-X-Mailer: aerc 0.21.0-reader-ipc4
-References: <20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com> <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
-In-Reply-To: <CAKbEzntvh2jEzM01zta6G2jsZfqGn6ztjECb7ghe0-TPzyz6Fw@mail.gmail.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MLceTDIDNsx6PsDbQqW18W94/KbN3Vl0Q1PPr/J3InNvGmwR3WAAFkBs
-	5PR1Vv6Em5OagraLaCEGgsQz00SJU6rSp0iHC1z50Hb4FynctaI+oHHMB/bCjGmIGD8x4MA
-	m2ToW/fZwTmDbSkb64tIL2F+DFyqCC2I3mJBUBR2nNBz+sECIIS9g0xmYudATSiRNkT10hH
-	XKyAWAELDrCwB06GvXaVMjZJR6l++/da00h6RMr7G4uGSpbXuO5gM5EltW5zzkts05Yxbpc
-	6GltV40Jm0r7u3QEv8cLLy0+kA6CU30ahGLKCl//MAR3DGZhMtJlAs31r/l5RFsuFzVxEIp
-	2BmEgrkGDVLDg3/wZ8RC/NFlCHyNWGcPt2askgeidJnF3h0vmIpBK1NmO5ahjas0W/iBVM0
-	Ry86L8F6WYBswezIZ3vxibRy2rNqHBPclK1z6B8HN+TpjzBZtsbB6Z93fG6IxaziyuOTGHZ
-	YhD0/jrg1bKRxU41s7i1mL0puwGU+AweZ2sWsOMZ4gDXzuWUZDq4NzlPZ1Z29t4oZX+Q+lz
-	Eq5k/7MRMyirGucB/T3s6JkoVwmeJhq4sAVoRXR/XIF/qKUHRKITOjHbyYyWAt8jk5VT2e4
-	1usSdoXIttJ1LVO+kHxlccagXXV5Zg/fG9zhlFtwzuMiszjFlJ8mtEu/hRCrBKJxgp8ikUR
-	6NUX6s1N5Mdq33Ok2a0uM0OiBI/a84cWrEqclAOLr7Q911MGxiegG4By3E/VWn3XTNoIUkQ
-	TAwVtCV08IH/eyAUtyyNEv8zFGt0J5BXDj6JXHBsIWZZ5GXruoIGHqMGdlQRrLjTi+5tJP6
-	eXE0Q48o80kAvDjrjZigCTTx6nj/WrVlGCzpGhKfDHa0fHOBnMeea9P+FYyztejH4EgZFdZ
-	K2L4/vRxR0TYYQ7XICo6UVnAH9B+JDeaUyYoT151TOtGE8+V85NlHz1iCmJnD7pzsy6Ytvr
-	B0FkEAvReUtbi9Bm/J3tsm1ZYIQscaHKlIjpLupCCM9aSZDzw30Xwfj5sjU8d0DWMYp/49s
-	yW5FuLaneEb3DdlPcRC5fgNyh5WFTnxKB7ZlS2yY6ujVYGOVmV0CmG6Pcg3wZUcgba8pAoq
-	z9gS8wY+35kXJQgA5f9U5Gzyd1oyxLo+U1+Df4rdLX4/pNJbfPmjBy0odk1zeBBnyFaRZAS
-	J/Et
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+With the vector-map interrupt model, the TX interrupt can arrive before
+the descriptor write-back is visible to the CPU. rtl_tx() then stops at
+a descriptor that still looks owned by the chip, and completed packets
+stay unreaped until BQL stops the queue and the watchdog resets the
+chip. The legacy handler is not affected because it reads IntrStatus
+before polling.
 
-Hi Gyeyoung and Baihui,
+If the first pending descriptor still looks owned, read the vector-map
+interrupt status register, which makes the write-back visible, and check
+it once more. RX was checked the same way with a request/response test
+and showed no stranded descriptors, so it is left unchanged.
 
-On Sun Nov 29, 2026 at 6:27 AM GMT, Gyeyoung Baek wrote:
-> Hi Baihui,
->
-> On Fri, Nov 27, 2026 at 12:41 PM Baihui Liang
-> <liangbaihui@linux.spacemit.com> wrote:
->>
->> pvr_power_device_idle() rejects runtime suspend while the firmware
->> hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
->> idle notification after rejection, so no further pm_runtime_put()
->> arrives on an idle GPU and the device stays powered indefinitely.
->>
->> Move the idle check into pvr_power_device_suspend() and return -EBUSY
->> after pm_runtime_mark_last_busy() so the PM core reschedules the
->> autosuspend timer and retries until the firmware is idle.
->>
->> Factor the power-off sequence into a helper and call it from the
->> removal path with runtime PM disabled, bypassing the idle check.
->> Power off before destroying the job and free-list ID arrays, since
->> the IRQ handler can still process firmware commands during shutdown
->> and look up free-list IDs.
->>
->
-> This looks like the right fix to me. However, testing it on J722S
-> exposed a separate, pre-existing issue:
-> - The firmware doesn't seem to report ROGUE_FWIF_POW_IDLE after boot
->   until it has processed a command.
-> - Without this patch the GPU just stays active after probe; with it,
->   runtime suspend is retried indefinitely.
->
-> I've sent a fix for that separately [1]. I think that one should be
-> applied before this patch. With both, it works fine on J722S.
+Fixes: 677f8f8c4c5f ("r8169: add support for new interrupt mapping")
+Signed-off-by: Vlad Banea <montrealtango@gmail.com>
+---
 
-Thanks for testing on J722S. I don't think this patch depends on [1],
-though. The post-boot idle report is a separate, pre-existing issue.
-So I'd leave the order to the maintainers, and Baihui doesn't need
-to mention the dependency.
+Notes:
+    Changes in v2:
+    - read ISR_VEC_MAP_REG instead of IMR_CLEAR_VEC_MAP_REG (Sashiko)
+    - say why RX is left unchanged (Sashiko)
+    - v1: https://lore.kernel.org/netdev/20261125022643.1169045-1-montrealtango@gmail.com/
+    
+    Javen Xu confirmed that the RTL8127A, the chip upstream uses this
+    interrupt model for, is affected:
+    https://lore.kernel.org/netdev/d672fb6d16b04fb4a1c9b3202d276662@realsil.com.cn/
 
->
-> Two minor things:
-> - The Fixes tag seems to be missing (as sashiko suggested)
+ drivers/net/ethernet/realtek/r8169_main.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Agreed.
+diff --git a/drivers/net/ethernet/realtek/r8169_main.c b/drivers/net/ethernet/realtek/r8169_main.c
+index f151ab681393..844c48119028 100644
+--- a/drivers/net/ethernet/realtek/r8169_main.c
++++ b/drivers/net/ethernet/realtek/r8169_main.c
+@@ -5228,6 +5228,7 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
+ 		   int budget)
+ {
+ 	unsigned int dirty_tx, bytes_compl = 0, pkts_compl = 0;
++	bool recheck = tp->irq_nvecs > 1;
+ 	struct sk_buff *skb;
+ 
+ 	dirty_tx = tp->dirty_tx;
+@@ -5237,8 +5238,18 @@ static void rtl_tx(struct net_device *dev, struct rtl8169_private *tp,
+ 		u32 status;
+ 
+ 		status = le32_to_cpu(READ_ONCE(tp->TxDescArray[entry].opts1));
+-		if (status & DescOwn)
+-			break;
++		if (status & DescOwn) {
++			/* The vector-map TX interrupt can arrive before the
++			 * descriptor write-back is visible. Reading the
++			 * interrupt status register makes it visible, as in
++			 * the legacy handler; look once more.
++			 */
++			if (!recheck)
++				break;
++			recheck = false;
++			RTL_R32(tp, ISR_VEC_MAP_REG);
++			continue;
++		}
+ 
+ 		skb = tp->tx_skb[entry].skb;
+ 		rtl8169_unmap_tx_skb(tp, entry);
 
-> - The reproduction steps from v1 (repeated vulkaninfo on K3) are no
->   longer in the commit message. It would be good to add them back, so
->   it's clear when the issue occurs.
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+-- 
+2.53.0
 
-Yes, below the --- line.
-
-With these addressed:
-
-Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-
-> [1] https://lore.kernel.org/dri-devel/20261129-pvr-fw-idle-after-boot-v1-=
-1-f56572cc8f4c@gmail.com/
-
---=20
-Troy Mitchell
-
---cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCawwrUSEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+DOQEAlu4B7Imqs7Iy
-jPCjabDoHPwD+wUb1tOXO341Y5FkufwBANZmmLcfgeI7dwmBpBon9BaB3EFbtgfk
-79CTleJ6KpEH
-=KUNn
------END PGP SIGNATURE-----
-
---cb9dbe2248c62c4ef2a97a73e0941cfa431a716e2961fbb22d6405517adf--
