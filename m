@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950178;
-	b=jVDEu4QXNp1RyXgiXhpF3u+oVy8feasyA345lL317ptFJCyO/T0W4zxboRHbfYOVi7/1
-	 df5ILst6A9/rMLTgmegot0xJTB3FWY/GEyU3WUxB04Kd6mv3RXpWdEfFOAfbAVrpSkrP9
-	 98omqC5QeVtqFqHpOgGDhlVbetUJutKl14levQDmG/2Bqd/U15up7uqdpvjLj+eRCy+Gj
-	 rEigxD1b8RvRfE67YzWmb6fzqvvI0dCW+cC25hSqsBvPzqdRUXppQeO3lnVFnzEe/3XtJ
-	 Qrvj6oG3o2ZPlWRI4gSs39vnsmmv+ehAwV9x3JeQpEGdDMJxlPL1Btue/rqnBOcT6/w==
+	t=1795950180;
+	b=MvFiz9q8ypqB/j6KUgjWD5qyACIzx5nYZmArLCncpaWeITJOOuhWFqFuTiUDaUZYLXzt
+	 0Uj0C1QLxZoVFD0Bra0Ygp5L/aoQXVHRwHvybqUT1fafPKUK7Vk+DddrZyn74E6bcrFy6
+	 /6SLrelQAlE6EqpSD5FNJ4OAZISxQHY+g+WBXoSn5PNdaQOzjeHlXCInxONF7e9wjxc3S
+	 dRXWf+gCKfMR5E9wXThfDP2gUSaKHAxV2CvqmztpOU+osyvGuyhRKyRKAUi/drR+4vv0M
+	 ewqnftGwJ7D6/qFlxUI7h2NJV/kjvECmGdRW2OcIOYkSewLliaY0NpDZ/+t9+/WMrFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=IJK9wQQhmMaK1M2I+82/MQy8J0WviVNcI06zwltMTgs=;
-	b=LPCMxK4Kl5AneUORAwCFgScmwVwAJZlVb3IZQOVyag4AcWLXqAZ7XebKTwfrDzaeuAZK
-	 5jPeTUEJYA/A70Sjy2Y6fiOmtkp3rXpfjKxUbobuJljCa4opin1TGHdP6qSVgcJwCQHnU
-	 LKl2IQ10P77gutGZy758x2cXtWfcOiXBgs9Cp3W/UgCKCwsO9fQPOOavyxIYUHBxu1DJu
-	 xZhGNlrX/t0BBdFqsAACLkWWjzpMWsaOsq0DNfRDhN+sRDG7O5rYUaH2Nb045fQrGacDK
-	 r9OAM24JEcaqg+mdMujoEYzw2W1IGyBjsgi+8VuCKBCb1Y6GFHGcabBoEbCVWgPG2+Q==
+	bh=Fa7T7cgVTr9WCNSpUDmKrU7eURLiQ4+YYZrLAk8g9iM=;
+	b=wLWUj1CQDhL+14OkgqK5xYMHS+HurIiWi7xat03lgLTKygqxnHnJ+wKBAJEThSe9qxuO
+	 7FjMbbYGZaf1JzOcUdKWp66AiN2hc/KzlfpJkGuhUqUWuxgUGSf0zgILouIurA5fR6uFb
+	 1wx0f7l1XHAfFQdtBK3KPEsK2Aa9JWAwNWeDiu+IWAN1UhHarmCXvUBWo3wm/ptc1Jx6a
+	 gYHgObOTLtueLSCD2FBsnEnPpGlroKOWXo3pHd938Ep/evL1yM7l+H0ybxN4LM+HPa/Hg
+	 fohcB8iSomxZL39C5b/9OnsptLj43AC5FEYySXjv6ChmuFqaKiP0bF2SIkOcw3bY3Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeoofJFK;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FWvqtfJt;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB65606A333
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB65606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D8F606A69E
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:03:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D8F606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZeoofJFK
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e09aa5264so5539444f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:02:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FWvqtfJt
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso4000279f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:02:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795950177; x=1796554977; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795950178; x=1796554978; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IJK9wQQhmMaK1M2I+82/MQy8J0WviVNcI06zwltMTgs=;
-        b=ZeoofJFKXcEV6uMAI4qYyY0roxpu/YSnaIgutUeDJD6T11wlycUK3X2w5yRyy073mX
-         SLxB8DEtQARzfT2GIXHzAIEanPfQTdA1hz3CMkviEyvc61S251oDQAxngh5xAA12pU81
-         3A/FmwpSHtI+YSuq51i7DcR7U/0pYLCnua/gKDaFda3ObwcEg9qc1SSFNsP7mqFWNTPZ
-         igPX2G3lysS7Z1SXzPHaFojFs8mHWJra/sZ/ZEYEeVW5twpVvvaXhrxJbAHZX40h5Imi
-         GNQMY6y5TuIBVeGLlOpmGtpfvXH3bepSH/MDoHp/AyN7Y6wvoD9hvF9VT+fO3ENeZmUf
-         SH0w==
+        bh=Fa7T7cgVTr9WCNSpUDmKrU7eURLiQ4+YYZrLAk8g9iM=;
+        b=FWvqtfJt8Knd8qiHDvJtGYVBJqRikPLG1+UWUpmFwIqWdiNZGttTA1PnZ+Hi0fgU/C
+         IVwiKB9r+NDJgwyol7YoSapOWCEJnhdXf8A+ngyOTJVCSpUnkSH8u5ycnvOk5Y5rYjJJ
+         2yqwR6ufDz8QWDNbTsnytlXL2xJSU71S1UE/l3heMsI/d0ncsqrVqpWmrG5SdXjuWP58
+         jVezRipAj4QUuVN5F2R4ofKqdXRT0fsucZ/30EZckQdLg6s0AagoW9alNj0ipwKWVGUg
+         kPYhO1Q0tjDc1RDo7WUZ8e+6S7cm0U1s9RoAl//y71Tn/xko+sZoa6gs4dmOwASEFTKg
+         SVuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795950177; x=1796554977;
+        d=1e100.net; s=20260707; t=1795950178; x=1796554978;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IJK9wQQhmMaK1M2I+82/MQy8J0WviVNcI06zwltMTgs=;
-        b=PyURCQRWCiqs6HmsTCgySInWwhzLyJHIuPYUBeKxwXfCJckHrnWR8F6HOnpiFEkTCV
-         Zcrb5nEStgTlnBnfBrd5NIMlr1JdqQVetv9IJHO1gtyQ3hyJ8xalJcCsM6unrLryY6wC
-         M/0FcugBKXzGQruD9LrKiaa6zYgMkpvoOP/gfhrGcnZ6WIu4534rcEXZ0wy7E+CbsJDt
-         BwDsMulxyO5L6dngbjAeEyrK1r0o7YmaVYMBPNtJVP6UnyfCHDmV7wen3sMWVe8uRbnx
-         5uJxziFug2ClMgbNZbgxNKi89ggGF9Sgpo6GknexPxM/mYhY4QYzOaV24Bv+OwprgVwL
-         QGsw==
-X-Forwarded-Encrypted: i=1; AL+hErEIzOH+GTnct5fTJJ6Vc20daEca+OwotbUGqXXqsEYg11sQsJhJAtAdq/ft7/OPxyAVjqZzhoUpIVuwJnk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+R2myisfRC9Pw+2aTJ+QQUGSTQMdxZm0haQ9tPGOco8GjL+NpY
-	VrVeLFUhy++F9z9k4OY1mnlaVGERkSEMa9tOmXAsp1bjZ74qyrPEHOSC
-X-Gm-Gg: AZFdTZdCcPQpJV1nArTI40UAm2VHtHLcKhxe1iu73BebpHoSBwcIyhbPh1KpBDvaL/m
-	rHnn8RnFtV/V1EiF+HL+c1wQK167xUKUT1rgWPlwhovXWuPcCAHCq+dhGcnS4+FCZfbPqC39Ror
-	zDKjj6lAdkrLoneHW/8PUDrYZWtWWgO95Vol11NxrqUejzGxmQQgfOvUOkt+xXTaekg5jy9Z4ag
-	fasK7wbRlx2oYkepMqq1+/jXnXcxqqkAq4tKvA2+/TeGngFuID96E/afJs062O0Qpy/tWAqQzh2
-	674ZY2kCGSZ5WjEVShkIqWsJi7kjTSmyboRt0heRgmS8fpqjhUzuZMTv3V7bsWDLtpNlcsf4aMu
-	axocWvatM/R3q7G+QLeTQIwr6BCLDJK9+AcuyZEbUmUDesjsm9h+yMqD+4+v74hBmCEbTY/GP9Y
-	4nS033uvJqbxJUQh05EctXy4S7f5bs7PmdEn9dLazGC/cavnYwXisCJvzc54BqSvGvJOr3mLh9A
-	edB4sGO4IG/W2+FUJcUU0mpOorfLLWiw9fy7qzYzfHJnHUPdjt9YDDGo9em3mreUDLJUvMcLAPX
-	sBzwVpZR7h9kOibCnJjsyFfmL5UoMG3AyOPYEnrbaG22jhZGlWZAxJDhXvnLdr6j
-X-Received: by 2002:a05:6000:40e0:b0:4b8:5ccc:eed7 with SMTP id ffacd0b85a97d-4b85cccefccmr31282824f8f.51.1795950176519;
-        Sun, 29 Nov 2026 03:02:56 -0800 (PST)
+        bh=Fa7T7cgVTr9WCNSpUDmKrU7eURLiQ4+YYZrLAk8g9iM=;
+        b=RgXZj+P5ip0Et6w2gkqiH+IFMHosUHRUAzo5RuRAloCXCAxlGU2h1zERGwA2JA5Ghg
+         PYRW/UNqhllEngJ2v0v57E5UzAykggrwls2I39RcUioxrMV3V2kGyyvMzu4Y1mRXFXFV
+         JjgltlCef0DnMSiSzoXJR7gqyKzUMdPr6vtUMT/5v8omUUDLZzCGbtA9MyS2BTDx8OLW
+         r17JElFuX3jcAr7GerwcZ/XuJPRcdX2WkI7Oub8WKeiipCmjRGg8mdxGnW14qVX+gLWu
+         6u1OH8IC5FaXjD3pPUgUC3kpfoRbpcxDYU5LScULRNRWebrd4VpzHt0afRj+g1qtWEOl
+         +dxA==
+X-Forwarded-Encrypted: i=1; AL+hErGfa/ek0odLcf1JhI7LAFzUvodulLxkmrLS1XV8YmG7LUfhaI6T3v9IW2gPw6xQ1MWloT+wnsDgSTBB+Fc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RL4rwaRiLK2u67WJveA3X7Hp15uFDNe8qIJRrQHRgcmBAZr3w
+	IA1MY4dJhFbB9+O6Pp7fT4SE3/D2F2gq0DcjowbKpS6NunrdM9NNLbJu
+X-Gm-Gg: AZFdTZe3EKdMSsShs7H92g1nmDsGDs+Ag02N9iBJ4F8rPVmXYEwTC5I1GZtZrBxKtn+
+	jfp/mvI1lgPrTaAJk3TI6rYyLdZKh3639gkYFXP7S6HPIIugwGLUcGUJBh2q8P60ybwUia2DAfi
+	JlOQ6JJrBVRYbThVvfvi8myx5ZUEs78s/RvkZLxept0GyIn2Uxsp47e9hDFobYSRVDgZXSWiRox
+	2F2zSyvuIJvIhbL524Owwux1PSfHBR91tdgxky83B1H4gGkLH4PxU0DYqIqXvOnElIs+h1J4ZST
+	O2AaDf9ubxX9h7RtoGF/IdVMzNXvFA91p/SbPg78hxeyXVj3AkOjl3mnSxi7aWAipBnoNdis3Ym
+	xyrbZDfBOa20HyXE7+DxCiiuAd6UXib9U8TKtodtYFREP/PKeshOBMTliupWao3k6kZVcc9avRC
+	GLlUWuo3YpmrXfRhSXLrZ2JUPuBZZ4EL8QB5flJsPU5hKhUwqRIQzNgD+nqgBQ+X/RQwlW8YRjn
+	djwGIT+Oo5Bqt53dsZmo47M9tk5GFBqQ2LhgzkwFdy09K8JTBu7+ktmK3I6/dsHNRjaFXhj7FnU
+	p+or5POTjCbNfW2nZNxpFSU1vu91t5vMaYq6N2whTkY1xXWkxhXxqfWQZASvjKyg
+X-Received: by 2002:adf:e00e:0:10b0:4bb:c87d:62bd with SMTP id ffacd0b85a97d-4bbc87d6304mr17676926f8f.23.1795950178438;
+        Sun, 29 Nov 2026 03:02:58 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:47c2:6136:55cf:a49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm55888433f8f.56.2026.11.29.03.02.55
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm55888433f8f.56.2026.11.29.03.02.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:02:56 -0800 (PST)
+        Sun, 29 Nov 2026 03:02:57 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Date: Sun, 29 Nov 2026 11:02:53 +0000
-Subject: [PATCH v10 3/4] arm64: dts: renesas: r9a08g046: Add USB2.0
- function device nodes
+Date: Sun, 29 Nov 2026 11:02:54 +0000
+Subject: [PATCH v10 4/4] arm64: dts: renesas: r9a08g046l48-smarc: Enable
+ USB2.0 support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-usb_rzg3l-v10-3-35311c80e9b2@bp.renesas.com>
+Message-Id: <20261129-usb_rzg3l-v10-4-35311c80e9b2@bp.renesas.com>
 References: <20261129-usb_rzg3l-v10-0-35311c80e9b2@bp.renesas.com>
 In-Reply-To: <20261129-usb_rzg3l-v10-0-35311c80e9b2@bp.renesas.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -105,80 +105,135 @@ To: Geert Uytterhoeven <geert+renesas@glider.be>,
 Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795950172; l=2210;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795950172; l=2693;
  i=biju.das.jz@bp.renesas.com; s=20261020; h=from:subject:message-id;
- bh=lcU66GOE927dzo2DuszZoSjBAOcBvQrFim3nfRQ+uXU=;
- b=b0mjtSdBAQDbbrZMDw0+lBEnGlVs9R2NNjUV0vkiyF4oagG4/IE85CNJ1mh9Cjz5fbhzeoc6s
- V600DBfJlIACaVNwH7Py3J7mVSZXWBlfNZPFSqwkevV28e9RRead4/u
+ bh=UZAYFLIgnFc6cNRyqH3MZAoBuvTmvkw9nM+mmb6O6H4=;
+ b=c8X1L29d4C/bmAuxE5vAqEIiRTCTJXWo1kme1GvHK2uL/9A1ysBBCL4RFkWwz00RtlPzROevw
+ Qt7Fe7XtXjhDg2AQfsoQR8iyBvhNFXfZTnBWEU8+y67nkhoWDILvk5P
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=yzD2T1OLS3lEYflbk64xhLlxhk75lZ+NoOtkTOqrlVw=
 
 From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Add USB2.0 function device nodes to the RZ/G3L (r9a08g046) SoC DTSI.
+Enable USB2.0 Host/Function on the RZ/G3L SMARC EVK board.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Drop the explicit "disabled" overrides for the OHCI, EHCI and HSUSB
+nodes, as they are disabled by default in the SoC DTSI. Enable the USB
+PHY controller and both USB2 PHYs.
+
+Port 1 has no OTG pins.
+
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
-v8->v9:
+v9->v10:
  * No change.
+v8->v9:
+ * Restored usb1_pins to fix over-current condition during boot.
 v7->v8:
- * Replaced place holders.
-v7:
- * Moved the patch from [1]
- * Collected the tag.
-[1] https://lore.kernel.org/all/20260707145135.247565-3-biju.das.jz@bp.renesas.com/
+ * Updated commit header.
+ * Dropped redundant nodes from board dts as it is defined in common
+   board dtsi
+ * Dropped usb1_pins.
+v6->v7:
+ * Moved the patch.
+ * dr_mode changed to 'host' as function is not enabled yet.
+v5->v6:
+ * No change.
+v4->v5:
+ * No change.
+v3->v4:
+ * No change.
+v2->v3:
+ * No change.
+v1->v2:
+ * Updated commit description.
 ---
- arch/arm64/boot/dts/renesas/r9a08g046.dtsi | 35 +++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts | 49 +++++++++++++---------
+ 1 file changed, 29 insertions(+), 20 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-index e78243a23e2a..95f940cf61ae 100644
---- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-+++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
-@@ -1518,8 +1518,41 @@ usb2_phy1: usb-phy@11e90200 {
- 		};
+diff --git a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+index abe0ae7cbc44..c96d742422b3 100644
+--- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
++++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+@@ -132,18 +132,6 @@ &can_transceiver {
+ 	status = "okay";
+ };
  
- 		hsusb0: usb@11e30000 {
-+			compatible = "renesas,usbhs-r9a08g046",
-+				     "renesas,rzg2l-usbhs";
- 			reg = <0 0x11e30000 0 0x10000>;
--			/* placeholder */
-+			interrupts = <GIC_SPI 123 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 124 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 125 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cpg CPG_MOD R9A08G046_USB_PCLK>,
-+				 <&cpg CPG_MOD R9A08G046_USB_U2P0_EXR_CPUCLK>;
-+			resets = <&phyrst 0>,
-+				 <&cpg R9A08G046_USB_U2P0_EXL_SYSRST>;
-+			renesas,buswait = <7>;
-+			phys = <&usb2_phy0 3>;
-+			phy-names = "usb";
-+			power-domains = <&cpg>;
-+			status = "disabled";
-+		};
+-&ehci0 {
+-	status = "disabled";
+-};
+-
+-&ehci1 {
+-	status = "disabled";
+-};
+-
+-&hsusb0 {
+-	status = "disabled";
+-};
+-
+ &i2c2 {
+ 	pinctrl-0 = <&i2c2_pins>;
+ 	pinctrl-names = "default";
+@@ -195,19 +183,15 @@ &keys {
+ #endif
+ };
+ 
+-&ohci0 {
+-	status = "disabled";
+-};
+-
+-&ohci1 {
+-	status = "disabled";
+-};
+-
+ &pcie {
+ 	pinctrl-0 = <&pcie_pins>;
+ 	pinctrl-names = "default";
+ };
+ 
++&phyrst {
++	status = "okay";
++};
 +
-+		hsusb1: usb@11eb0000 {
-+			compatible = "renesas,usbhs-r9a08g046",
-+				     "renesas,rzg2l-usbhs";
-+			reg = <0 0x11eb0000 0 0x10000>;
-+			interrupts = <GIC_SPI 127 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cpg CPG_MOD R9A08G046_USB_PCLK>,
-+				 <&cpg CPG_MOD R9A08G046_USB_U2P1_EXR_CPUCLK>;
-+			resets = <&phyrst 1>,
-+				 <&cpg R9A08G046_USB_U2P1_EXL_SYSRST>;
-+			renesas,buswait = <7>;
-+			phys = <&usb2_phy1 3>;
-+			phy-names = "usb";
-+			power-domains = <&cpg>;
-+			status = "disabled";
- 		};
+ &pinctrl {
+ 	audio_clk_pins: audio-clock {
+ 		pinmux = <RZG3L_PORT_PINMUX(H, 4, 6)>, /* AUDIO_CLK_B */
+@@ -352,6 +336,16 @@ ssi0_pins: ssi0 {
+ 			 <RZG3L_PORT_PINMUX(H, 2, 9)>, /* SSIF0_RCK */
+ 			 <RZG3L_PORT_PINMUX(H, 3, 9)>; /* SSIF0_TXD */
+ 	};
++
++	usb0_pins: usb0 {
++		pinmux = <RZG3L_PORT_PINMUX(3, 0, 12)>, /* USB20_OVRCUR */
++			 <RZG3L_PORT_PINMUX(3, 1, 12)>; /* USB20_VBUSEN */
++	};
++
++	usb1_pins: usb1 {
++		pinmux = <RZG3L_PORT_PINMUX(3, 4, 12)>, /* USB21_OVRCUR */
++			 <RZG3L_PORT_PINMUX(3, 5, 12)>; /* USB21_VBUSEN */
++	};
+ };
  
- 		pcie: pcie@11e40000 {
+ #if SW_SER0_PMOD
+@@ -427,3 +421,18 @@ &ssi0 {
+ 	status = "okay";
+ };
+ #endif
++
++&usb2_phy0 {
++	pinctrl-0 = <&usb0_pins>;
++	pinctrl-names = "default";
++	vbus-supply = <&usb0_vbus_otg>;
++	status = "okay";
++};
++
++&usb2_phy1 {
++	pinctrl-0 = <&usb1_pins>;
++	pinctrl-names = "default";
++	vbus-supply = <&usb1_vbus_otg>;
++	renesas,no-otg-pins;
++	status = "okay";
++};
 
 -- 
 2.43.0
