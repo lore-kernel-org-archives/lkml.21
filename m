@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996545;
-	b=Rz76cwU6wuaEM9hkY345opg8kUmgJtHCYvGYzv0x9tTp8+eeSA1jqvGs+uOOK/xUPuZV
-	 4dyp8UkswbQXT5kGOJLEq7YOCGWUFlH4JkeXy4JRj+Wr0iWHu/5ByQceJnCzbZPKMpcrP
-	 T6eeFcPqlmhCiGqgPgv/xq7ToNiKJecDF9xNaoh22Weuwr+QCV0juFHdDxrzBJH1NQFkp
-	 3J/icZRBOmG+pzhMMoNalXSo0dxCl15zV7Z7DZIPm8Au40sobgSAhiu3jEJPEeUJ2a/NO
-	 Fgjs2YJoFLoz2oY9+MkMOWJ/fCPwCQcEPKcfHNbg1hwinRGYhIyW+gT7oYb4oq/4Ltw==
+	t=1795996543;
+	b=UiH+gCDrTrwfIAGGuyw20GXQNcYgqEuhKlxV5NTM8mRwKzMUAqGQWtoMgvpHwzIrU24S
+	 68wLKqaaCTctjH33D4SZfkZhj8z3YLJtb104ir7xUuljSrtOY9wX0TH4ApJL7Umqp4d67
+	 kv0pPIENk+xCBf8L2Wr7/DdewYgkTJNXOggnKPHkg9oKoQQNQmU0ASDE1ZxpobmF+Y2ZX
+	 UtruRheGwkAfIDN7k0mXPT/9cJDwc7yfKzLNeXGjL8nf2J8c9jJtYBBYaKP1/EpZiHdZl
+	 S/pk+K1Bo0nSno30E2//Ti8bCAsrKa8kJlRiezsYb71xvog3E+tbVQHBPDwU4mCRqFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996543;
 	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Fu2XKvbeweJIwUI+3Oh5N8DJEomwQfJi4lsci7BRYpQ=;
-	b=NVLT/K6p4b7I5PetiTwmWp3wN3GzknSunEBLO0aZ/CXNVS/qN6/XBKDBBI8HmAshStx7
-	 aSHX3m0HZyhrFMtY2OBPnRlpDBgcNGZ6uN7BVl4I/+wFWDt2L2IXgQyEEfH1gZPe8bg9I
-	 f7m9ip8SC/6PnxqBDd99D3IHdIP5QsPBH3WBWEzarUyXoWrrU3Fvupy9pT3gyAhlNxsCQ
-	 ba7rK3J3naO19RsFjykAtXqXkgr7mvhYXtUSKB1pvRjcNklkJX/um4NwMBT+PmV763OPo
-	 fbiaiD47uygIuHIKN0/6nLa4P0MiCtma7SwuCYaCDVnDRlR7iU8ljmg5L/E7bU9hxYQ==
+	bh=XNoYsLtDBa38S0ZDfA3Fh1LxrwGynH7JJsZPOWeEYQU=;
+	b=kLc0vNOeVV8y7Bc0OZ3vtKiiw3LTZN1wWLjR+3svLoDsoSRT+q2AiHXYFOnBiWc3pVjE
+	 KjZbT+B+bB+cfc+m5445CfkMJTTI8mthhKvgwKBk/bH/YbOrH1K2hm7opcA8UaQv+bk9m
+	 1VqNGie2wqbBHDeh0lkzdPkALt+qLz1JaOxia+LZm6ycWeHDS3ZmgSaNE8BZeIwQCprJ8
+	 eTU9P8K4qsA27Kladu20+LJ036JdU4pmVdxIX4ROcJvvh9l7yqZm1zqXTvLvW2l2r56qe
+	 SCwxfCXvYUI4/i478ki4R33Qhg/RUzyTRu3NT1Iai5IQq+ieWvAczF3UgYFa0xzKqzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=raidlab.org;
 	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=MeJuF2N2;
-	arc=none smtp.remote-ip=109.224.244.106
-Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b="Bj/1wzRd";
+	arc=none smtp.remote-ip=109.224.244.108
+Received: from mail-244108.protonmail.ch (mail-244108.protonmail.ch [109.224.244.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7D2606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:55:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A7D2606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DAE606A683
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69DAE606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=MeJuF2N2
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=Bj/1wzRd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1795996543; x=1796255743;
-	bh=Fu2XKvbeweJIwUI+3Oh5N8DJEomwQfJi4lsci7BRYpQ=;
+	s=protonmail; t=1795996541; x=1796255741;
+	bh=XNoYsLtDBa38S0ZDfA3Fh1LxrwGynH7JJsZPOWeEYQU=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
 	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=MeJuF2N2fCPotR+6ccIGTj43J+yKsoh/Agn5ifinxw5nhhjFm3i4t63NmxzQV/dUd
-	 HoPZ0o8IehqYgDfd3yVq+lKay8B2q4vrnxr2XSbMKMMKBs8OnZeMCMU/p9QRdoLMB2
-	 j/LJAk7tUm1EYX7JTG779QtL8yHIGM6316hIwaR7nJiTl7medpPukRvcbY8HbnaA5t
-	 fKOqhcPK7qdHJp9eMfyRITU3FtM5t9q6Gq79/l43fhTTzHwpoiFab8xqQibZU74miy
-	 AqtHanjx4sDJr8S0rqN8L6w5lT9Q7taMW8V8PTFQLTsU3v/u012utoOWYnq8Mahxcf
-	 aZoeEpFldi1OA==
-X-Pm-Submission-Id: 4jd3v11L2Kz2ScWP
+	b=Bj/1wzRd5GiWICy1DbysoLkr3pTmJuINQU2G9t8okq+L4H27nuQprcSnWHyX28ho/
+	 a91gpvVce5Z+FC6T0RRYyeUXX696lZ65OH2u2S1z8thnbtk2iEDFLfIQcJ9U11F1ZP
+	 b2GyPTHXOkN52bsxGFlsjk9Sxo7lFQEUDupbMwrnu0uxy9v6U99QP2TgiSXZrkABrc
+	 If9KUGIdU3yAqcJuZeJx/i6+botHfe7aE5rxoe51DjxeoiDtTq8PxJPaH+C1gk65d0
+	 dJG5taoVoeX4uL9XuHuhSsUHKpMbZ1ZD0z/TRTVevt4QEJABwPn6x86RBQStRycr6c
+	 1ex4N0tly1JmA==
+X-Pm-Submission-Id: 4jd3tz0qBKz2ScP5
 From: Miroslav Cimerman <mc@raidlab.org>
 To: linux-btrfs@vger.kernel.org
 Cc: David Sterba <dsterba@suse.com>,
@@ -53,9 +53,9 @@ Cc: David Sterba <dsterba@suse.com>,
 	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	Qu Wenruo <wqu@suse.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 3/3] btrfs: zoned: finish raid stripe tree zones once all data is written
-Date: Sun, 29 Nov 2026 23:52:26 +0000
-Message-ID: <20261129235226.459661-4-mc@raidlab.org>
+Subject: [PATCH v2 2/3] btrfs: zoned: wait for zone finish works at unmount
+Date: Sun, 29 Nov 2026 23:52:25 +0000
+Message-ID: <20261129235226.459661-3-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129235226.459661-1-mc@raidlab.org>
 References: <20261129235226.459661-1-mc@raidlab.org>
@@ -70,210 +70,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-btrfs_zone_finish_endio() finishes the zones of a data block group when
-the ordered extent that ends at its capacity completes. It assumes that
-all other data of the block group is written by then. Without the raid
-stripe tree that holds: btrfs_finish_ordered_zoned() moves an extent to
-the address where zone append wrote it, so the extent at the end of the
-block group is the last one the device wrote.
+btrfs_schedule_zone_finish_bg() finishes the zones of a full metadata
+block group from zone_finish_work. The work holds a reference to the
+block group, and nothing waits for it at unmount. When unmount starts
+shortly after a metadata block group became full, the work can still be
+queued or running when close_ctree() frees the block groups:
 
-With the raid stripe tree, an extent keeps its allocated address, and
-the stripe tree records where each copy was written. The extent at the
-end can then complete while zone append writes of other extents are
-still queued. On a device with a limit of active zones, they reach a
-finished zone and fail:
+  close_ctree()                     zone_finish_work
+                                    waits for the last extent buffer
+  btrfs_free_block_groups()
+    empties zone_active_bgs
+    ASSERT(refs == 1) fails
+                                    do_zone_finish()
+                                      drops the active_bg_list
+                                      reference a second time
 
-  C allocated at 14M, D at 15M, the capacity is 16M
-  D completes, btrfs_zone_finish_endio() finishes the zones
-  C's zone append writes reach the full zones and fail
+Without CONFIG_BTRFS_ASSERT, the work then drops its own reference on a
+freed block group.
 
-For such a block group, finish the zones from zone_finish_work, like the
-metadata path does. The work waits until the allocators are done and
-delalloc_bytes of the block group drops to zero, then finishes the
-zones. delalloc_bytes counts every extent that zone append writes to the
-block group until it is written or freed, and no more data can be
-allocated from the block group. Wake the work when delalloc_bytes drops
-to zero. Let btrfs_wait_block_group_reservations() accept a zoned block
-group with less than a sector left. Like a read-only one, it takes no
-new allocations.
+Wait for the zone finish works of all block groups once no metadata
+write is left, in close_ctree() and in the error path of open_ctree().
 
-The wait cannot run in btrfs_zone_finish_endio(). Its caller releases
-the delalloc bytes of its own extent only afterwards. Waiting for the
-ordered extents of the block group could hang. A writer that waits for a
-zone finish can hold a folio locked. Writeback started by that wait, or
-by sync while it holds the ordered extent mutexes the wait needs, would
-wait for the folio.
-
-Let btrfs_reset_unused_block_groups() skip a block group whose
-zone_finish_work is still queued or running. The work would finish the
-zones after the reset.
-
-Fixes: 568220fa9657 ("btrfs: zoned: support RAID0/1/10 on top of raid stripe tree")
-CC: stable@vger.kernel.org # 6.7+
+Fixes: 56fbb0a4e8b3 ("btrfs: zoned: properly finish block group on metadata write")
+CC: stable@vger.kernel.org # 5.19+
 Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 ---
-v2:
-- No new field in btrfs_block_group (Johannes). Finish the zones from
-  zone_finish_work, which waits until every extent that zone append
-  writes to the block group is written or freed (delalloc_bytes drops
-  to zero).
-- Let btrfs_wait_block_group_reservations() accept a zoned block group
-  with less than a sector left, and btrfs_reset_unused_block_groups()
-  skip a block group with a queued or running zone_finish_work.
-- Unmount waits for the work since 2/3.
-- Rebased on for-next. 6.12 needs a backport: it lacks system_dfl_wq
-  and wait_var_event_spinlock().
+Found while preparing v2 of 3/3. Tested with a test-only delay of 3 s in
+the work and an unmount right after the writes. Without this patch, 4
+of 4 runs on the metadata path hit ASSERT(refs == 1) in
+btrfs_free_block_groups() and then
+ASSERT(!list_empty(&block_group->active_bg_list)) in do_zone_finish().
+With it, unmount waited for the works in 6 of 6 runs, metadata and data.
 
- fs/btrfs/block-group.c | 16 ++++++++++---
- fs/btrfs/inode.c       |  3 +++
- fs/btrfs/zoned.c       | 52 ++++++++++++++++++++++++++++++++++++++++--
- 3 files changed, 66 insertions(+), 5 deletions(-)
+The flush runs after btrfs_zoned_release_dirty_metadata(), so no later
+metadata write can queue a work. It runs before
+invalidate_and_check_btree_folios(), since a queued metadata work holds
+an extent buffer.
 
-diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
-index 0736132624f8..ce3f7b98f00d 100644
---- a/fs/btrfs/block-group.c
-+++ b/fs/btrfs/block-group.c
-@@ -419,13 +419,19 @@ void btrfs_wait_block_group_reservations(struct btrfs_block_group *bg)
- {
- 	struct btrfs_space_info *space_info = bg->space_info;
+ fs/btrfs/disk-io.c |  7 +++++++
+ fs/btrfs/zoned.c   | 19 +++++++++++++++++++
+ fs/btrfs/zoned.h   |  3 +++
+ 3 files changed, 29 insertions(+)
+
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index fde9f4c4ea11..8f4f97e492cb 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -3867,6 +3867,7 @@ int __cold open_ctree(struct super_block *sb, struct btrfs_fs_devices *fs_device
+ 	 * kthreads
+ 	 */
+ 	filemap_write_and_wait(fs_info->btree_inode->i_mapping);
++	btrfs_zoned_flush_finish_works(fs_info);
  
--	ASSERT(bg->ro);
+ fail_sysfs:
+ 	btrfs_sysfs_remove_mounted(fs_info);
+@@ -4635,6 +4636,12 @@ void __cold close_ctree(struct btrfs_fs_info *fs_info)
+ 	 */
+ 	btrfs_zoned_release_dirty_metadata(fs_info);
+ 
 +	/*
-+	 * A zoned block group with less than a sector left takes no new
-+	 * allocations either.
++	 * No metadata write is left that could queue a zone finish work. Wait
++	 * for the queued ones, they still hold extent buffers and block groups.
 +	 */
-+	ASSERT(bg->ro || (btrfs_is_zoned(bg->fs_info) &&
-+			  bg->alloc_offset + bg->fs_info->sectorsize >
-+			  bg->zone_capacity));
- 
- 	if (!(bg->flags & BTRFS_BLOCK_GROUP_DATA))
- 		return;
- 
++	btrfs_zoned_flush_finish_works(fs_info);
++
  	/*
--	 * Our block group is read only but before we set it to read only,
-+	 * No more extents are allocated from our block group, but before that,
- 	 * some task might have had allocated an extent from it already, but it
- 	 * has not yet created a respective ordered extent (and added it to a
- 	 * root's list of ordered extents).
-@@ -3732,8 +3738,12 @@ void btrfs_free_reserved_bytes(struct btrfs_block_group *cache, u64 num_bytes,
- 	bg_ro = cache->ro;
- 	cache->reserved -= num_bytes;
- 	btrfs_maybe_reset_size_class(cache);
--	if (is_delalloc)
-+	if (is_delalloc) {
- 		cache->delalloc_bytes -= num_bytes;
-+		/* See btrfs_zone_finish_rst_workfn(). */
-+		if (!cache->delalloc_bytes)
-+			wake_up_var_locked(&cache->delalloc_bytes, &cache->lock);
-+	}
- 	spin_unlock(&cache->lock);
- 
- 	if (bg_ro)
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 40dd87276cc9..ca04fb0e667c 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -3128,6 +3128,9 @@ static void btrfs_release_delalloc_bytes(struct btrfs_fs_info *fs_info,
- 
- 	spin_lock(&cache->lock);
- 	cache->delalloc_bytes -= len;
-+	/* See btrfs_zone_finish_rst_workfn(). */
-+	if (!cache->delalloc_bytes)
-+		wake_up_var_locked(&cache->delalloc_bytes, &cache->lock);
- 	spin_unlock(&cache->lock);
- 
- 	btrfs_put_block_group(cache);
+ 	 * We must make sure there is not any read request to
+ 	 * submit after we stop all workers.
 diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index a4a5231daf9c..ca064be9056d 100644
+index 0277b2a48a73..a4a5231daf9c 100644
 --- a/fs/btrfs/zoned.c
 +++ b/fs/btrfs/zoned.c
-@@ -18,6 +18,7 @@
- #include "bio.h"
- #include "transaction.h"
- #include "sysfs.h"
-+#include "raid-stripe-tree.h"
- 
- /* Maximum number of zones to report per blkdev_report_zones() call */
- #define BTRFS_REPORT_NR_ZONES   4096
-@@ -2597,7 +2598,8 @@ static int do_zone_finish(struct btrfs_block_group *block_group, bool fully_writ
- 	 * new allocation) and the IO for the last usable block is completed, we
- 	 * don't need to wait for the other IOs. This holds because we ensure
- 	 * the sequential IO submissions using the ZONE_APPEND command for data
--	 * and block_group->meta_write_pointer for metadata.
-+	 * and block_group->meta_write_pointer for metadata. With the raid stripe
-+	 * tree, zone_finish_work waits for the other IOs first.
- 	 */
- 	if (!fully_written) {
- 		if (test_bit(BLOCK_GROUP_FLAG_ZONED_DATA_RELOC, &block_group->runtime_flags)) {
-@@ -2818,6 +2820,31 @@ bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags)
- 	return ret;
+@@ -2892,6 +2892,25 @@ void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
+ 	queue_work(system_dfl_wq, &bg->zone_finish_work);
  }
  
-+static void btrfs_zone_finish_rst_workfn(struct work_struct *work)
++/*
++ * Wait for the zone finish works of all block groups. Unmount calls this before
++ * it stops the workers and frees the block groups.
++ */
++void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info)
 +{
-+	struct btrfs_block_group *bg =
-+		container_of(work, struct btrfs_block_group, zone_finish_work);
-+	int ret;
++	struct btrfs_block_group *bg;
 +
-+	/*
-+	 * No more data can be allocated here. Once the allocators are done,
-+	 * delalloc_bytes counts every extent that zone append writes to the
-+	 * block group until it is written or freed. Waiting for the ordered
-+	 * extents instead could wait for a folio that a writer holds while it
-+	 * waits for this zone finish.
-+	 */
-+	btrfs_wait_block_group_reservations(bg);
-+	spin_lock(&bg->lock);
-+	wait_var_event_spinlock(&bg->delalloc_bytes, !bg->delalloc_bytes, &bg->lock);
-+	spin_unlock(&bg->lock);
++	if (!btrfs_is_zoned(fs_info))
++		return;
 +
-+	ret = do_zone_finish(bg, true);
-+	if (ret)
-+		btrfs_warn(bg->fs_info, "zoned: failed to finish zones of block group %llu: %d",
-+			   bg->start, ret);
-+	btrfs_put_block_group(bg);
++	for (bg = btrfs_lookup_first_block_group(fs_info, 0); bg;
++	     bg = btrfs_next_block_group(bg)) {
++		/* The work is initialized when it is queued the first time. */
++		if (bg->zone_finish_work.func)
++			flush_work(&bg->zone_finish_work);
++	}
 +}
 +
- int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical, u64 length)
+ void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg)
  {
- 	struct btrfs_block_group *block_group;
-@@ -2842,6 +2869,21 @@ int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical, u64 leng
- 	    block_group->start + block_group->zone_capacity)
- 		goto out;
+ 	struct btrfs_fs_info *fs_info = bg->fs_info;
+diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
+index 2225090839f3..e0934a93b06b 100644
+--- a/fs/btrfs/zoned.h
++++ b/fs/btrfs/zoned.h
+@@ -92,6 +92,7 @@ int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
+ 			     u64 length);
+ void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
+ 				   struct extent_buffer *eb);
++void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info);
+ void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg);
+ void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info);
+ void btrfs_free_zone_cache(struct btrfs_fs_info *fs_info);
+@@ -260,6 +261,8 @@ static inline int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info,
+ static inline void btrfs_schedule_zone_finish_bg(struct btrfs_block_group *bg,
+ 						 struct extent_buffer *eb) { }
  
-+	/*
-+	 * With the raid stripe tree, an extent keeps the address it was
-+	 * allocated at, and zone append writes it wherever the device puts it.
-+	 * The extent at the end can complete while other extents of the block
-+	 * group are still being written, so finish the zones from a work that
-+	 * waits for them.
-+	 */
-+	if (btrfs_need_stripe_tree_update(fs_info, block_group->flags)) {
-+		/* For the work */
-+		btrfs_get_block_group(block_group);
-+		INIT_WORK(&block_group->zone_finish_work, btrfs_zone_finish_rst_workfn);
-+		queue_work(system_dfl_wq, &block_group->zone_finish_work);
-+		goto out;
-+	}
++static inline void btrfs_zoned_flush_finish_works(struct btrfs_fs_info *fs_info) { }
 +
- 	/*
- 	 * The data of the ordered extent is written. A failure to finish the
- 	 * zones does not change that, so only report it.
-@@ -3294,7 +3336,13 @@ int btrfs_reset_unused_block_groups(struct btrfs_space_info *space_info, u64 num
- 			 */
- 			if (!spin_trylock(&bg->lock))
- 				continue;
--			if (btrfs_is_block_group_used(bg) || bg->zone_unusable < bg->length) {
-+			/*
-+			 * A queued or running zone_finish_work would finish the
-+			 * zones after the reset. No new one can be queued: the
-+			 * block group has no extent left to complete.
-+			 */
-+			if (btrfs_is_block_group_used(bg) || bg->zone_unusable < bg->length ||
-+			    work_busy(&bg->zone_finish_work)) {
- 				spin_unlock(&bg->lock);
- 				continue;
- 			}
+ static inline void btrfs_clear_data_reloc_bg(struct btrfs_block_group *bg) { }
+ 
+ static inline void btrfs_zoned_reserve_data_reloc_bg(struct btrfs_fs_info *fs_info) { }
 -- 
 2.53.0
 
