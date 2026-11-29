@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958965;
-	b=AdQXkxrTIE+l9VOLfWSh7oRBPRGPxaP+CEjiXGjLUnkUq4gLMn3yEKOS+aoHX4tfY4Jh
-	 i7216MxfH9NAqgNus/Gfwn47eI7XHwm6cXSgX1aDW/znXVhMDT1lXiDMC3mq/hC0x+C+s
-	 ExLA6cQcmq0OdirJSf8uOOq1lgLJcuyghkXICPMGntMGqoO0+rkofY2Fz6o4bQ/cLl60S
-	 sDjL4KuCttSjdCRXWpWkuon5LRFUxSjSUXX3qQgq/LLQ1f2Ojw5U8jzkTsRqWWn86W7tL
-	 RlnTbZCUVLl9/zK/Xru529tb1mqcf7Cem/IUuIOnIy86UCUxGCpVtOfLCzwhVXL+GmA==
+	t=1795959099;
+	b=jhXOMw8qm/h17J85dKEHMXQeEm479Gko/ixaWP85JQtIkq7H4+FORekxI94C3GcgVk69
+	 dAbEd8dDhGSRUE6WnOXWGLK9jh2gCrXMyrjwFi37YFYodkqzO1oQr+dvb5cJnZ0dfSaVC
+	 sz82AFUn2r5ifyzgd/0dhe+mzsVoPJZsPpExzQlKXRFuxiLc78Tr9PjsdiH+N2QiYjmD0
+	 FrF1U03pahUN8bFpmuAfgpnYHNIZNBQxZR4V8+tbqU10cEtN5VlACQ+6cQhBlvbt9a14P
+	 OpWg1/RJJhy5d80sngcH8vmUxvoYqYo5lpjsZMwiT3AUWIwDOneb9s5rZoap2beLpsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958965;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kmpXYGNA9xHdgfujTbBrKbDEB9DGzsyQX+uscw0O5zE=;
-	b=FvEkrSkhKsVMjewT+vObRNCilZt7ij/JrwCoOLuQ1Xy+bdZL4jEG+DrcyYcggNY6qlR5
-	 ZfMy5ymbflrPfkwO1qyLHQnHZvM+X+ZQJSV51ACsqd5hg6CPeis3/eSKcBYCpoeYvEC2h
-	 6ej09MX3E7YFuGG08mHoZKg5Z1sOJ/UUQ8YzL62AdJ2nLZ3N+qYZwLyvvlJo/nuOSPT1e
-	 QRy2WCdqV0o8/BWY7/t5iboEWKhghYeD5oNONYQgPAKuRCWZxdVDoYW5HqEZgVMlAYThA
-	 5WIXVFGuJ+nRDOPYyrFnOhJWuYHf9vbxKME5fJ5+8byQ0m4bnqv6oW0+/Shhbdn7mYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959099;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=u/rI4pR0jAyoRzQSOI5dy4Z+LG6/8aTj3WFCoLVom4U=;
+	b=uZPY+2Xnc/jdb7u29hovCcO6uO9IbBfX5GNBqLvg+xK2QDkcj9GbXo5+IuJZtEaUlZC+
+	 n832U1qGP+OvhnBuKd4BgvmaMCP0C2eBYus6WP0ZBPzlaDIQCFkAREgBamJaTuf40VgJa
+	 hB/FR66afUDMVA9EmNK5ov2NXteOOdaRBzifKXqFfl8av0ufWXvLcRLUj7WT/dmbz1Hq6
+	 m2Ecs4J8Q8uKVGTvl8rGduV3/dC8UQGYBHTjZMyld1xmtk8UahOFMmuj514wcbLeVdvkp
+	 eXjLoZklLzigpZtmXTxXoBgewg/2D3a+zJCLoOpzP7enWmZc+ES9zwFs5vVXytztQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTv2Fa1T;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL79L7pM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650DB606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:29:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650DB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B89606A32D;
+	Sun, 29 Nov 2026 13:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTv2Fa1T
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so6788836b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:29:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795958965; x=1796563765; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kmpXYGNA9xHdgfujTbBrKbDEB9DGzsyQX+uscw0O5zE=;
-        b=TTv2Fa1TCdwnIiDZ5xtE/krTSZ3AozSFcAMlMLm3KaX+jOUH2LVbozRTOAfmEi5334
-         +fMoYC04TXt21fcwbKdQKQxH8hPZWewGjhYsmRt0vApTW3h4NvfDjshBK4ubGSAfTTUd
-         fQEKS0UYKNI8L/xaNO4XF7v4lUvE63zbhLwqUtAilBfxf+3W0P3kL78gB8RPm/1+lgp8
-         p9zsfIiETLjpqbhUdXw/iSCzu/dywnhTtyZOlYKTibzOiZhlloX4Iyp/+IKnJ6//eG40
-         6ueMe501IgOVmA7uNn+Z8baM+6L2CDFnS6HG1lk/Gysvm74Vla5liPlNpUTQXdDiT+Rb
-         TyNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795958965; x=1796563765;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kmpXYGNA9xHdgfujTbBrKbDEB9DGzsyQX+uscw0O5zE=;
-        b=PcSwgV+26xkztlKb8v98lw/uRnzphVtKwWep7kMdMy4C6at7Aic/GSdhA1QGzJkcSe
-         aPY/fmZrDicNEYAUF/9wRAHymhMZtDNvSiyP+9/nnFpxhDkmjMeaQ13721AdReX0N34I
-         V0Qcy7nu6jcQ+oAOLPd97mBJMsjFtproh5a4zsJ6pFlgMN2WQyQe4TktpPkmkt97xaXX
-         wn8on2tRD24Z9iFyDaHehM3nSJGPYYvFiiLxlf53+S05YoTjOlu4cNOsCPnnVIrHCHaa
-         NnTnmXW73oc4VhlxwGzWk57SMrPDIyQGwFqTPzkhChM1t5wVhocOhiMasATyINBHEVjL
-         y4RQ==
-X-Gm-Message-State: APuU4Z+CRoaN6FI1Yhox5iQptEjGPvgWrqyISZFLj+5cryJcUcafRwLa
-	/a1/3pnvFTMwm7iZnh9licv+xjCb5sNcioQvRYftYwZHNh36pc+c5nv4
-X-Gm-Gg: AZFdTZd4YDkxjThhrgqXr6IXQnQS7YjKW5mNytjepHj4U54lgspm3f9o4TBpnSIvwFP
-	y0uCd5WR7YMGLCuCGqFZPgkoA96+UozEqMem3k1KYaoTvB4O3sLi3m906XoQZxUMxWVySlw+ZMP
-	KWKS/ENwHXcFafkdLNswF3McAxpFn0T8YiZYReTXBF2DZC/ghwvbpZsO9z3S6eeIcZQR3ccdnt+
-	02tIgSCgdnEmsU0aA+YqfKVkBBKXbJVAwo49KTxexpd33ZhS5nPv4RdsKCnGzFPB8ispoC9PFC6
-	SUun5oG4/yglUJe9AdsqTih3cHYpfgQxZiq8jI0E4zRoSx3vizN6mulqSDI0hgJStIFYXJWNjst
-	CYrG1KAWX6yEdA9BM6TEfQoSzWVyachKgO7BBZI+LwqoWVSCTt92YNRRVN0iPCRm92Zw4T6qWC0
-	DKP/5M7MiaDO1wVw0+VzzvXvi9qcPp48/W20m9WfjXq+wScGNJObmRKnlXg9x47B+mqe664+Qxr
-	KuAfs0D10D5Ei6gy/4T2+Dtm9X8S+CtPYke5PcJ4IdA+vDhqJ3PBlGWlaXC6YZwnC5Q7Hbu0/es
-	MXLgemv5HNJ5r3q6NPND6HgrWuKmUUOiGxodbNUGqMMETEVk/hlcAlHIcCEZMvBk7SxzjBRHTbw
-	I3Lv5eKciz3ChgoDLQqA0
-X-Received: by 2002:a05:6a00:1d93:b0:899:915:792b with SMTP id d2e1a72fcca58-8c87d70b7bamr29375667b3a.54.1795958964633;
-        Sun, 29 Nov 2026 05:29:24 -0800 (PST)
-Received: from localhost ([182.216.53.174])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87420be40sm15647404b3a.57.2026.11.29.05.29.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 05:29:24 -0800 (PST)
-From: Jaewon Jung <jaewon8868@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] tracing: Check for overflow in buffer_subbuf_size_kb
-Date: Sun, 29 Nov 2026 22:28:56 +0900
-Message-ID: <20261129132918.852689-1-jaewon8868@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lL79L7pM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442EF1F000C1;
+	Sun, 29 Nov 2026 13:31:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795959098;
+	bh=u/rI4pR0jAyoRzQSOI5dy4Z+LG6/8aTj3WFCoLVom4U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lL79L7pMwcoHs5d5ZZJd3977pOObp0I+mgWXls/4rSpukNmOrzIXHACAizPJtTgCa
+	 IZf6tHKl6yFZSBACwGdQDpv5sTl6tFmoHFKxbDUWpjsyIQtu7J0r1Pazkqn+FeAX9p
+	 qrkWD/oBGzPak6cahJwiUr9hFb9bk847MKArXHRBOAHVn/3/64EsmhaAjLtznlLjgM
+	 IhKxRTC2eKnI52k6658zwXIdlk68kcOTpRmJ+cKUk6VbNeqNHGGvbzE0FuuDNrlAR2
+	 Hyr2Gt+f38wxFosQLKicvv/5gCvVurSkDQtwxbD09eFTgXsv+/nh1GAOz+mgBPkgi9
+	 NWc3gKrPA2DGg==
+Date: Sun, 29 Nov 2026 15:31:34 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Mark Brown <broonie@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
+	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <20261129133134.GJ774860@unreal>
+References: <awjopqoCJqwChwnF@laps>
+ <awlCy3vDs0fKx1ku@gremlin>
+ <awlNYsu1y8EhYgor@1wt.eu>
+ <33c6cf3a-6b18-4e09-bd5c-68ed2c34de56@kernel.org>
+ <awlR9pQUjodcLjZK@gremlin>
+ <20261127133756.455469-1-sashal@kernel.org>
+ <awmJ2c87NSDjtSwp@gremlin>
+ <20261127143124.1039470-1-sashal@kernel.org>
+ <awmU4L01OH9kWEVv@gremlin>
+ <20261127153902.1320179-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,33 +83,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127153902.1320179-1-sashal@kernel.org>
 
-The KB-to-bytes conversion in buffer_subbuf_size_write() can overflow and
-wrap a huge request to a small value, which then passes the page-order
-limit and sets an unintended sub-buffer size.  Check for it before the
-multiplication.
+On Fri, Nov 27, 2026 at 10:39:02AM -0500, Sasha Levin wrote:
+> On Fri, Nov 27, 2026 at 02:51:35PM +0000, Lorenzo Stoakes (ARM) wrote:
+> >On Fri, Nov 27, 2026 at 09:31:24AM -0500, Sasha Levin wrote:
 
-Fixes: 2f84b39f4847 ("tracing: Update subbuffer with kilobytes not page order")
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
----
- kernel/trace/trace.c | 3 +++
- 1 file changed, 3 insertions(+)
+<...>
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 65b9d67647e5..45cffadd52f6 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -8337,6 +8337,9 @@ buffer_subbuf_size_write(struct file *filp, const char __user *ubuf,
- 	if (ret)
- 		return ret;
- 
-+	/* Reject values that would overflow when converted to bytes. */
-+	if (val > ULONG_MAX / 1024)
-+		return -EINVAL;
- 	val *= 1024; /* value passed in is in KB */
- 
- 	pages = DIV_ROUND_UP(val, PAGE_SIZE);
--- 
-2.43.0
+> >Where was this floated? I didn't hear anything about it? Was it another
+> >decision made by a cabal behind closed doors? :)
+> 
+> Hallway track during LPC mostly :) There's no "decision" here. Folks were
+> raising both concerns: "the changelogs are too long, they suck for humans" and
+> "the changelogs are too short, we don't get enough information / the AI fakes
+> stuff".
 
+People are not complaining that "the changelogs are too short". They are
+complaining that AI follows problematic guidelines and hides information to
+trick maintainers into merging patches.
+
+Thanks
