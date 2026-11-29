@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795920956;
-	b=OsmBZ0irs5DDAk9bkJg+/bjuFCoks0oT4W2cs1GDELpzaHbNZqG/ue3cP4VYcGvTxECh
-	 lwmZ0Ucy4lc5FykT+llvjW7qy25/FuIjWB0WlDycBJqv8LZNlpFRVeilmtfOwBuTLeaJC
-	 CXB84D2a8eqDVwuarR6pdAtOI5XCewiIY/f+9MEJAzCJB2nOODkGsHhL6cvvSTbF1Qttf
-	 ArFdNhcmEj6kvi8N0RjZfBtCT9G5ckdvnicHde/mKWIrdgCkdkkfR1RzHoYAiDY0yKzx2
-	 3ZC0hKiyXs6sx4StyHjiNPo6It8Igclz2UOQV/zZBhdLdyRuiK3cwbFZpptpjb+uBIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795920956;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:Reply-To:To:Date:
-	 X-Lms-Return-Path:In-Reply-To:X-Original-From:References:User-Agent:
-	 Received:From:Subject:Message-Id:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oKQ7JqwsSzDPKiTmcmDhmfKM0Bh27htu2ZZ2lMEYy44=;
-	b=qkPpIB2R9eO+LnGfJ37DCB/CqDcVfnrUft80A/6Jqs4M4AsL3YeGFZuLOlHhH3X/IVWK
-	 ySgaQCU6Z0KutOvsUALKqwCwgJTunA4p52+b46zHNoqHxH0pC0+/adkHek/NAxR5A23KW
-	 JajeMW7zSSF31leqw3dPeS8gTFixhiqzuFV6fvkRMbOQT0WjL/QozBMXUdboH70EU+D04
-	 XHiZ4SM0UJsZrsnEVseH2zCY9+E1/+XN4g/meS3xJ5mtJ0jbkDbS0uvb3LNhC6vXTUyDG
-	 v+aoRrqWG2b3q51jqALoCk7XkxqIlFyoBU+15K8cN3XVRg5BzCFsUj7JUzV+9wh9eOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=NOqvGHu9;
-	arc=none smtp.remote-ip=209.127.231.45
-Received: from va-2-45.ptr.blmpb.com (va-2-45.ptr.blmpb.com [209.127.231.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.67
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795920959;
+	b=3+q3WfWbkZUOl0ZJ6Q5Nz+bMfadzUmXL1shPVwpkbIO4URNccjhLKb3cWKW06JRH/g5G
+	 FK99djuMc9yACT7H6SRb5j7AbDef77BYvbByKQ6fLUkdnWVb3GNWdMRVuHsW/k86jLpmE
+	 Fexrvhoru4aZwZFPw3S4p8pLmCSx+WUu3qxCzzOP1qE8SckayTrccaQu3Y5hLjdYAZYGq
+	 VCbaXvfgPI7MwK9v4Lt9feDPT9+aKd2v3LRh9V4cYs/O7OhKFTWhLkbP1mv67KrBz8Aw5
+	 Bn89uShIt6cv2UYqp2EbRw0Fy4gwCrcoHnJVurHkKGQfwVp+9z7sIe77RSBDeyojypQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920959;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2bLfQfeQSx7TY8KmnV42/1ixFZlOsG9oKu8hkOxPZwk=;
+	b=AJ2fG8gwBeo1XedpG0jj8A8GxTMQJQBAC2ekKOwgntrD8o5h4m8svS/N1tSmtqeCS+RU
+	 8sAUS0J7uQo8WkZRhV9bOccPNUaMldYUMbsnUL4XH1pegceW2V/SW+1C1UiFEoO3Tg5ww
+	 FjqsCCLH7bfk4kKECsOyyBQYihY4oEpJzIQpAhtsfiQrow0t+sO1+PfKeAnCGllY98aNA
+	 +23KoLp32X5eCgNoZ6tiEoFSbcK8jRi4Co329TpWlTUwiNc5D6MNmw7VZ3g4PMmvjTNDG
+	 numOqsEffSB61Ib3wNdDd6nMkTE9RsLZR3C7qH201CDpY1qBIZl1YFPXEWmqpyYjhHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MuAyZsom;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.67
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010067.outbound.protection.outlook.com [52.101.193.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0E2606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D0E2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30FEE606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:55:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30FEE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=NOqvGHu9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795920947;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=oKQ7JqwsSzDPKiTmcmDhmfKM0Bh27htu2ZZ2lMEYy44=;
- b=NOqvGHu9y4py693b9cif9NZ/z67kI35+Ymdt6lWQH///bImiD56y3nDnf7EXEqS4EW38OL
- 1BajBBPiHEAdzA4MTcXllbbhda0tsyL0cWieITonHIxn4jTcx93IBfLgzpWp7L6sDW0lJK
- /MMjEJghsAQQilRUDyKSgTHNJ3X97V/cSP3PdB1pu6kPFBo22ELM4tPr5WJfBiO7DvZxRv
- aghDAOtA0Vf4BLKtV3wHp8zHRQWSK1P5y4LzFFGRyTwgfIRLJYvk6vorlZI7RUruZ40dq8
- dmXaQXb/atSDX6MLgjzE1UoozUnu4LE9nGvXqOFzp7kaAtC0vGFvkaMdg/gEqg==
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MuAyZsom
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ciyi6q2kKQyM2qvxQyQW79En0fagnCZjeNXHT6hs/ISlLK1qPBBtDp4tS3ZhO5LSz+RUaM0QCg4DbQPlEoLZan5aOdd2ZVFJ/AO81jLOXFDJLgtZhaOa/QctQuHiPkA29usFA7kdbGr/HRsBxvLEcVpRgYYm/xiMNuo/hKI25eGsTdfbYh0jagiNBhT/7HXHwbf7reolGmbT0ub2XifWZ0YRcsKwV9bRjPwEU0LEhta/AXI72NP1uTqJ8p58pQNGnF/J+cucRsDSKWLD84iaMWhJE6t7zCtRvA9IkIHfLoXgCOMPzH2LrDoVdkiIZuzXgUzQ8X+hzZsFQeG+9R9B8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2bLfQfeQSx7TY8KmnV42/1ixFZlOsG9oKu8hkOxPZwk=;
+ b=FuVgEWmPAXLvR712bJuwl2cvzr8ffmtf+zdSM+mxDAdKhqsYyno4XVMja4IrN0fqEYXeiWSQz2o/lqryhWOPqVkpJZ9SlFSeeUDLUzMiLnN7o2sX6XwH1G8/2TMJAsUqJLjzVfbdFlxFZQR/FjI2uR+GgC3+j71z/vSCmS/4NwqcV1EHlnMbvXXQbNDN9XHL/xCEYWbh7RKjOgQqVsvN74aYJYv3YRl/g35UPiJcMPbI/UXtWo2q3cODkHUzWku8YmU4Tta11sRYLF+p51tToKGvHL6nnP+VmXc6F56SrBeWVgjt3K1NxbKMngadVTDY5TFywQxKstbRL2C2W8dB0A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2bLfQfeQSx7TY8KmnV42/1ixFZlOsG9oKu8hkOxPZwk=;
+ b=MuAyZsomvbhR9FYCUHFdbgEugqxAgZce+/zha/ajmqIuxI4JFm296ga3NlW0Lcuc1KHsqZRvdGQNVYQzooHVEjWGm3X9CClfU6NAkAH9e7KG9HHqugeKvScrGGnJ5Lf+y47h0Rxyltw9D9/QKB34vNNoSDzYHHCCi/LoNZV2BpM8vxhNknTvknVwNr1Vjrg6lUu+Y2+IbYLaC434HZnTX3sZVTC2k8xd2M32yzDFHNjDrToHaPOngRN62PIqlrHxf64Nlhkebfr1qoZnCNztFzZyXo0uhDJ3VkEjlCd4V56DTRlKcS+yLeqdFsnMFMpca8AGYsu1d6dZq3KHnDLJIw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ SA1PR12MB7221.namprd12.prod.outlook.com (2603:10b6:806:2bd::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.11; Sun, 29 Nov 2026 02:55:54 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 02:55:53 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Subject: [PATCH v2 0/6] gpu: nova-core: merge `load` and `boot` for falcons
+Date: Sun, 29 Nov 2026 11:55:44 +0900
+Message-Id: <20261129-boot-rework2-v2-0-622f3560e18a@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WOy27CMBREfyW667qKHcdxsuI/EAs/ruFSEbe2C
+ VQo/14T2HQ50syZ84CMiTDD1Dwg4UKZ4lyD+GjAncx8REa+ZhCtUJyLntkYC0t4i+lLsM4q7LU
+ JajAIdfKdMNB9w+0Pr5yv9oyuPBnvRsKfa/0prxpYk5G5eLlQmRpjg1WytaIbJArlUYeguZdau
+ 270WvTS277TCE/6iXKJ6XdzX/gGe2uq/5oLZy0bR8O9U25wTu7mhTyZz3oLh3Vd/wB0kWSrBwE
+ AAA==
+X-Change-ID: 20261125-boot-rework2-3b6e58af67ae
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TY4P286CA0080.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:36d::12) To IA1PR12MB6411.namprd12.prod.outlook.com
+ (2603:10b6:208:388::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,177 +103,130 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Reply-To: yukuai@fygo.io
-To: "Herman Semenoff" <germanaizek0@gmail.com>, "Song Liu" <song@kernel.org>, 
-	"Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-Date: Sun, 29 Nov 2026 10:55:42 +0800
-X-Lms-Return-Path: <lba+26b0b9433+497367+vger.kernel.org+yukuai@fygo.io>
-In-Reply-To: <CAMnMt5bHeL-yk4hHmUYDC0yq6V5mxj8smkCPyGqjV-YnUBQ-xA@mail.gmail.com>
-X-Original-From: yu kuai <yukuai@fygo.io>
-References: <CAMnMt5bHeL-yk4hHmUYDC0yq6V5mxj8smkCPyGqjV-YnUBQ-xA@mail.gmail.com>
-User-Agent: Mozilla Thunderbird
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 02:55:46 +0000
-From: "yu kuai" <yukuai@fygo.io>
-Subject: Re: [PATCH v2] md/raid0: optimize stripe mapping with bitwise shifts for power-of-2 devices
-Message-Id: <b7ddf341-a25b-487e-9d20-1092b6ea8d7a@fygo.io>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|SA1PR12MB7221:EE_
+X-MS-Office365-Filtering-Correlation-Id: 407853ef-349a-401d-8ac6-08df4dc4480a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|10070799003|1800799024|18002099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022115727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	FGGaQkLLxk9Vg/pKmRHF19+522k5xGaECq1v6Hc/NWKNuDxUiaiuN9lq6OWoqGwjx0QBR9/fZg9zS4Pip+Tb0yGHNt85XoVU4eNlhKuYxHBE2ZE9lV9xwJea6eWbTtnnBFx9bJ+8VUQktqhH2YlSV0lIcripwhfdqI2cbg6+WrZVWeFPYV4JGSXQnLti/S2gqFb0ZP+5OCoXoKryIH7tM1zvSiOEwq2M8uH6y3Er+p0yIrO55IYHQnxLd3p3jcGGZjUKLdHGXzvvdMLOgn3OyHJQGnICYtvjhjww97p69AopXyF46IEK3uLeonPlVLvhbhxjvxKg4tiF1TWwFKKoY7a6d6XJCslZv5tbQ+qqhRjn5pWRY+VPYP8BnBwnHALFWvu13l41KmS2d8xYOuAW+uBysUnsB1LijxXw6/gp6HyaUrTnnMy2qDrOySLCrtTXWBX5quM4EMpZA3qy19teHs1y8SkWIB9lSZOw8rUwp4yUT7cDRasJKT4SmGJSYPFHYwHxoIB5pC4rJpvt/ttDGoF4CQz9/jbGz6jGxzVp1CjpsnMdm8cvJ9XBhgNdGSyGcSdexjHYf+ezL9L11lGyRh/+NIBoPS14mOWZ59q9pBUW6vjegRifIBzfhnE3X/02eUd50AikfDq7YYmuy2LZF26NZ2ECtEwHdj0m0VBbNA4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(10070799003)(1800799024)(18002099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022115727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eFdqWjhQRHpTNjh6Y1krRVR5eEtNazBwa2R2S0NwZ01yZlhhczdjcEk2SW5Y?=
+ =?utf-8?B?M0RxdWtKNzlnOFJnd1M1dUhnUUx4THJDdDVRMkVyMkovNjNTZnJwUm9neXRR?=
+ =?utf-8?B?d1FsSVZpaU8vV1JFQm9FKythdk10anNTdzR0TE9HYUxWaUhPVytiaElqRG1l?=
+ =?utf-8?B?UjJadm9JZXdmUlMxTDBHRGNjRTlqKzRIZWd2cERTRUJOMnpRWGRCVFJ2b3I2?=
+ =?utf-8?B?UTB4T3RGWjcvOEtmTytrSVE2ZzRHR2xQZG03Zm5qZHZFTUZQN0hUWC9BVmNq?=
+ =?utf-8?B?TnB4L0ZUMzJBQXBSQi9QZHRkL1NxaGR5Ynk2eW5UODZNOEZCd244dVJxVkVm?=
+ =?utf-8?B?Nno4OVlvdmlCYjF0S0RXOVg2Y0I1TTRnL2h6anN0eGY1Ri9wS0V2QmNhbU1j?=
+ =?utf-8?B?QWpZYVE1TVNFTkdhdmE3M2VXa3R0NnRBaFBNYjN0bHo5UCtPUGhDUUpjQ2Ft?=
+ =?utf-8?B?ZlNLYVFHRENvZmpFR1RSSXRJYUY5SnpEcUUyV2J5WDh6R0k0ZDlJT2xzYkRq?=
+ =?utf-8?B?M1oyVmNwZWJ1TnFFZWF6YXRWSlBjNjgydFRFYjN0TjlqaUJocUs2alBLS0hn?=
+ =?utf-8?B?UFdZZ1pYSDNnbTVqNnovRDBxL0NLOVFFdGNEVld6eVNmK2tWY1FzM210Y2ty?=
+ =?utf-8?B?eVFZWlpWTHltWDc5ZGsvTFpoZzZSZ0lSdWFmbUdEQ2ZGamlha1VWOU1PdDNM?=
+ =?utf-8?B?UXZtalRYUk1hY3MrYzE2N2NHWTVRTkt1UGVKN1JWVmV4cjhuUTBnUkxXVUJE?=
+ =?utf-8?B?MEtSMGNVYXB3NjFFN2ZnUzd5dTlrdElSaTlNblVwalBYNFZnMmtRMXl3T0Fk?=
+ =?utf-8?B?aTV6YVlVUEhhYlpoY1cvQmN4aUNZSXBENk53bVNYNVJUTElEVkNVekM5MjRy?=
+ =?utf-8?B?bjBTcXVLdk90VFZBYS9XYSt2R1pYSnJhVnZaN3lKZ214RWpqVkc1WkhQMWxa?=
+ =?utf-8?B?MzVCZlg2bk1tM0dZekkwcUJaUm9VUGZJdElRWS9VSDJtZk9la2ZoR3llNXd2?=
+ =?utf-8?B?djdpaDRBb1RZakh4cm5MN0FwQk5OWGdNUWVDNlRxejMydzQ1elZNaHZ3T3gz?=
+ =?utf-8?B?NXplMld6T3FRaGZrY2xVSkpXVmRWSkEvZ2JuUUluSHoxVW5YTWJPNkRERC9P?=
+ =?utf-8?B?UWd0NktOZTF3emUzMU1Dd1ZuRXhFYjMzNFlVbEhiZWdsalI5a2t3MnZ0NlAx?=
+ =?utf-8?B?TTJIaEJ4dEx3TlVQSlU3N1U5ZzVYNlJRLzFzOW15NXQvaTFiMXFWdDdnTFcz?=
+ =?utf-8?B?U0U4STFZU3cyejFucDRpVWJwbTJhdlovY2RYc3BvNkptcUdaUXduR05NQ05S?=
+ =?utf-8?B?bGl2dCsreE54OG5ZelVsSUxIL2RyckZoVHVEZFlxMGoxN01yY2Zkd2JMK0M4?=
+ =?utf-8?B?KzhQUWN1ck8wMVN6c0hKemVMajRoUU9zRFVydm5BUHpDVU16YnR5bGFoTkJz?=
+ =?utf-8?B?Q2xJcmxDS3FtZWYwUCtGNzVLeGp2REN1eURQb09SbHh5MlIra0pnNktLQXRX?=
+ =?utf-8?B?d0pvWEhMUldYeGU4RHdSaEZYQ3RVdUFCc0xrTTc0OXFNWVplSVlYblhxeVg0?=
+ =?utf-8?B?YmtsWEsrVUVWeGpiMCt0c3BSakUxK2ZLOFM4L1Nsc1EyMC9qaDFORXR5d0dp?=
+ =?utf-8?B?N2Z3SnRLT21ZM0dwVEJyQ041UHFiV1BORk5mbDVxK2N4SWtFbFNsMDF1S0tU?=
+ =?utf-8?B?WUNLNzlHNlZ4a0RZVWhBSS9qR081OTF2R3QwMzhZeHM0NDRDT0VNSjk4b1Iy?=
+ =?utf-8?B?SXVEbDNmTURIZEZCSldOM2F2ZmVMTHlsRGcyUnhZYkZmbGsvYlYyV1FLTEJ5?=
+ =?utf-8?B?T1orZ2hjaGlUbnhFQzk4a3hZK1I4RHFRbGpTMklSRFZWWTQ4VGZaak1TVmtW?=
+ =?utf-8?B?elo2emVzNEdHZ1kyL3N4eVRwWEQ5VlZZNVhLSU9RNUhMQjZnazhTS3dKYmdp?=
+ =?utf-8?B?aVJpYStTTzNSalFvTCtZVHlFTVordnErQlFUMmJMRVBCaVAvUmJMd1VsMEd0?=
+ =?utf-8?B?QWtsUTdlbXlGblNmTXRmOHl3Vlk3SlNSOGtJSWx0WEtaZjFVOHVZQ2Z6MFVm?=
+ =?utf-8?B?RFpXWjF6SGFGeXRVeXYxeGFQUzZyaCtZaE80ZXdpc0Y2YlU5OHdUR3NIVjBI?=
+ =?utf-8?B?T0ZxTTRxa2pYNWU2VFdRRS84R0x1d29XVnRiQmlqanZHNGFyby9CeElsVFBx?=
+ =?utf-8?B?Vkl5NE93YkdxRXpNeGNDUkRzeTg1OTkyWFh1K2tlbS9TM2FVQlJyV09yL3lK?=
+ =?utf-8?B?QzhIWHM0UFM1ZG1LY0NIbXZGRWd5QmF1eHgwZmNyWFpzTmhVTjNIL2Y2OFhv?=
+ =?utf-8?B?bmNPeWYwNXNpbjRiZU9wcFVzQWxrR3RhVzRXVVd3dnlHQkRmQnZSdzZYdlBU?=
+ =?utf-8?Q?fSjdE872VjWbwxvNTNwzdNOdQtpmKaFLpTYLbAzsmzAFg?=
+X-MS-Exchange-AntiSpam-MessageData-1: 2PeX31fUCpw83w==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 407853ef-349a-401d-8ac6-08df4dc4480a
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB6411.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 02:55:53.6000
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lCQhP4XeWv95ahclz26Z7t9+O+pGGRkreVxsCGHudRuxFCQg47rVAuCecj+PPXGN+r3jmysLUgncDMuhGi1uLQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7221
 
-Hi,
+Currently, loading the firmware and booting it is split into two
+separate steps. Load is always called in combination with boot. Rewrite
+the process to basically look like:
 
-=E5=9C=A8 2026/11/22 1:25, Herman Semenoff =E5=86=99=E9=81=93:
->  From 450ebc4be1d31f25855c6771e67d27718ab6540f Mon Sep 17 00:00:00 2001
-> From: Herman Semenoff <GermanAizek@yandex.ru>
-> Date: Sun, 8 Nov 2026 22:43:29 +0300
-> Subject: [PATCH v2] md/raid0: optimize stripe mapping with bitwise
-> shifts for power-of-2 devices
->
-> In drivers/md/raid0.c, map_sector() performs two 64-bit integer divisions
-> (sector_div) on every submitted bio:
->    1. sector_div(chunk, zone->nb_dev << chunksect_bits) to compute the ch=
-unk
->       offset within the member device.
->    2. sector_div(sector, zone->nb_dev) to select the target member disk.
->
-> For ultra-low latency solid-state storage devices, such as Intel Optane
-> (3D XPoint NVMe SSDs) capable of sub-10us latencies and multi-million IOP=
-S,
-> these un-pipelined 64-bit division instructions create unnecessary CPU
-> pipeline stalls and latency overhead in the I/O submission hot path.
->
-> When the number of member devices in a strip zone is a power of two
-> (e.g., 2, 4, 8, 16 disks, which is the predominant configuration for
-> NVMe arrays), both divisions can be replaced with bitwise shifts and
-> masks:
->    - chunk >>=3D (zone->nb_dev_shift + chunksect_bits)
->    - disk_idx =3D sector & (zone->nb_dev - 1)
->    - *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk
->
-> Store nb_dev_shift (ilog2(zone->nb_dev)) in struct strip_zone during zone
-> initialization when is_power_of_2(zone->nb_dev) is true, or -1 otherwise.
-> If nb_dev_shift is non-negative and chunk_sects is a power of two, fast
-> bitwise math is used with zero divisions. Arrays with non-power-of-2 disk
-> counts fall back to the existing sector_div() path without any behavior
-> or compatibility change.
->
-> In addition, annotate the bio split check in raid0_make_request() with
-> unlikely(), as standard MD devices already enforce chunk_sectors limits
-> via bio_split_to_limits() in md_submit_bio().
->
-> Tested on an 8-disk Intel Optane Memory M10 (MEMPEK1J016GAD) RAID0 array:
->    - Random 4K read QD1 latency:  avg lat 22.06 us -> 21.10 us (-4.4%)
->    - Random 4K read QD1 IOPS:     42.6k IOPS       -> 44.6k IOPS (+4.7%)
->    - Random 4K read QD32x8 IOPS:  1.11M IOPS       -> 1.72M IOPS (+54.5%)
->    - Non-power-of-2 disk arrays:  unaffected, identical fallback path
->
-> Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
-> Signed-off-by: Herman Semenoff <GermanAizek@aizekgroup.ru>
-> ---
->   drivers/md/raid0.c | 26 +++++++++++++++++++-------
->   drivers/md/raid0.h |  1 +
->   2 files changed, 20 insertions(+), 7 deletions(-)
+falcon.boot(<the firmware you want>, ...)
 
-This patch is still unacceptable, the format problem is still the same as v=
-1.
+Additionally, add a segment source for firmware already in the
+framebuffer (this is for HS binaries).
 
->
-> diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
-> index 35e103f0c2c3..aeb305077a5e 100644
-> --- a/drivers/md/raid0.c
-> +++ b/drivers/md/raid0.c
-> @@ -207,6 +207,8 @@ static int create_strip_zones(struct mddev *mddev,
-> struct r0conf **private_conf)
->    }
->    zone->nb_dev =3D cnt;
->    zone->zone_end =3D smallest->sectors * cnt;
-> + zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
-> +     ilog2(zone->nb_dev) : -1;
->
->    curr_zone_end =3D zone->zone_end;
->
-> @@ -246,6 +248,8 @@ static int create_strip_zones(struct mddev *mddev,
-> struct r0conf **private_conf)
->    }
->
->    zone->nb_dev =3D c;
-> + zone->nb_dev_shift =3D is_power_of_2(zone->nb_dev) ?
-> +     ilog2(zone->nb_dev) : -1;
->    sectors =3D (smallest->sectors - zone->dev_start) * c;
->    pr_debug("md/raid0:%s: zone->nb_dev: %d, sectors: %llu\n",
->    mdname(mddev),
-> @@ -330,6 +334,7 @@ static struct md_rdev *map_sector(struct mddev
-> *mddev, struct strip_zone *zone,
->    struct r0conf *conf =3D mddev->private;
->    int raid_disks =3D conf->strip_zone[0].nb_dev;
->    unsigned int chunk_sects =3D mddev->chunk_sectors;
-> + unsigned int disk_idx;
->
->    if (is_power_of_2(chunk_sects)) {
->    int chunksect_bits =3D ffz(~chunk_sects);
-> @@ -338,21 +343,28 @@ static struct md_rdev *map_sector(struct mddev
-> *mddev, struct strip_zone *zone,
->    sector >>=3D chunksect_bits;
->    /* chunk in zone */
->    chunk =3D *sector_offset;
-> - /* quotient is the chunk in real device*/
-> - sector_div(chunk, zone->nb_dev << chunksect_bits);
-> - } else{
-> + if (zone->nb_dev_shift >=3D 0) {
-> + chunk >>=3D (zone->nb_dev_shift + chunksect_bits);
-> + disk_idx =3D sector & (zone->nb_dev - 1);
-> + } else {
-> + /* quotient is the chunk in real device*/
-> + sector_div(chunk, zone->nb_dev << chunksect_bits);
-> + disk_idx =3D sector_div(sector, zone->nb_dev);
-> + }
-> + *sector_offset =3D (chunk << chunksect_bits) + sect_in_chunk;
-> + } else {
->    sect_in_chunk =3D sector_div(sector, chunk_sects);
->    chunk =3D *sector_offset;
->    sector_div(chunk, chunk_sects * zone->nb_dev);
-> + disk_idx =3D sector_div(sector, zone->nb_dev);
-> + *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
->    }
->    /*
->    *  position the bio over the real device
->    *  real sector =3D chunk in device + starting of zone
->    * + the position in the chunk
->    */
-> - *sector_offset =3D (chunk * chunk_sects) + sect_in_chunk;
-> - return conf->devlist[(zone - conf->strip_zone)*raid_disks
-> -     + sector_div(sector, zone->nb_dev)];
-> + return conf->devlist[(zone - conf->strip_zone) * raid_disks + disk_idx]=
-;
->   }
->
->   static sector_t raid0_size(struct mddev *mddev, sector_t sectors, int
-> raid_disks)
-> @@ -616,7 +628,7 @@ static bool raid0_make_request(struct mddev
-> *mddev, struct bio *bio)
->    ? (sector & (chunk_sects-1))
->    : sector_div(sector, chunk_sects));
->
-> - if (sectors < bio_sectors(bio)) {
-> + if (unlikely(sectors < bio_sectors(bio))) {
->    bio =3D bio_submit_split_bioset(bio, sectors,
->         &mddev->bio_set);
->    if (!bio)
-> diff --git a/drivers/md/raid0.h b/drivers/md/raid0.h
-> index 8cc761ca7423..70b73511fb14 100644
-> --- a/drivers/md/raid0.h
-> +++ b/drivers/md/raid0.h
-> @@ -7,6 +7,7 @@ struct strip_zone {
->    sector_t dev_start; /* Zone offset in real dev (in sectors) */
->    int nb_dev; /* # of devices attached to the zone */
->    int disk_shift; /* start disk for the original layout */
-> + int nb_dev_shift; /* log2(nb_dev) if power of 2, else -1 */
->   };
->
->   /* Linux 3.14 (20d0189b101) made an unintended change to
+This simplifies running HS binaries in the r000 load+exec boot process
+[1], because they can be treated as falcon firmware binaries directly,
+without having to call into the guts of the boot process code + make fns
+like `dma_wr` public.
 
---=20
-Thanks,
-Kuai
+This is not a pure refactor, with this `dma_load` uses two `Coherent`s
+(one for imem, one for dmem) instead of one. The extra `Coherent` is a
+consequence of splitting the storage vs transfer method more
+orthogonally. I don't think it's consequential but jfyi.
+
+Tested boot on TU104, GA104, AD106 and GB205.
+
+This is based on drm-rust-next.
+
+[1]: https://lore.kernel.org/20261120044704.165223-1-jhubbard@nvidia.com
+
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+Changes in v2:
+- Drop the patches that were applied to drm-rust-next
+- Rebase on drm-rust-next
+- Remove `FalconDmaLoadTarget` instead of renaming it to `FalconLoadTarget`
+- Fix the framebuffer `base` doc and link `MEM_BLOCK_ALIGNMENT` in
+  patch #4 (Alex)
+- Link to v1: https://patch.msgid.link/20261126-boot-rework2-v1-0-99a1dc6c7cc4@nvidia.com
+
+---
+Eliot Courtney (6):
+      gpu: nova-core: falcon: program BROM and BOOTVEC in `boot`
+      gpu: nova-core: use correct offset for imem in `BooterFirmware`
+      gpu: nova-core: remove some dependencies on FalconDmaLoadTarget
+      gpu: nova-core: falcon: separate staging data for DMA from its location
+      gpu: nova-core: falcon: add `FalconImage` for `FalconFirmware` trait
+      gpu: nova-core: falcon: load the firmware image in Falcon::boot
+
+ drivers/gpu/nova-core/falcon.rs                    | 425 ++++++++-------------
+ drivers/gpu/nova-core/firmware.rs                  |  74 +---
+ drivers/gpu/nova-core/firmware/booter.rs           | 120 +++---
+ drivers/gpu/nova-core/firmware/fwsec.rs            |  57 +--
+ drivers/gpu/nova-core/firmware/fwsec/bootloader.rs |  49 +--
+ drivers/gpu/nova-core/firmware/gen_bootloader.rs   | 103 +++--
+ drivers/gpu/nova-core/gsp/hal/tu102.rs             |   9 +-
+ 7 files changed, 344 insertions(+), 493 deletions(-)
+---
+base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
+change-id: 20261125-boot-rework2-3b6e58af67ae
+
+Best regards,
+--  
+Eliot Courtney <ecourtney@nvidia.com>
+
