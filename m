@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943030;
-	b=ZmghVee7OaertatNuSZsJ/sakQwlJJkiTDdTOdICeP9B9ckikLoFpiQWo6wloaN+QMbd
-	 664h3X7hxBtP/6Hm+37eCjRACNPFqDIYiKxa4ODm3BpQvtSUxtlf8Ih3dR/WaEMTmmIE4
-	 Jft+m60X7WuL2l28LJ2vIPDYUoXx2ZPCZZxF5OFkowZpFQZTB58dlGRnRaJRIIaoR5aDR
-	 puk4M1xFa2nYB2fMaEfyF2u+OiAmOe86zhHXHHh26kGpMsvv/kVei60B0NG+QoUrjYPt+
-	 4uUWe0hySjd3oACPZo9355PAbsTYREjdjjhbCoubqpz5B5CBo9zMSqfIqoVkAoPtcaw==
+	t=1795943067;
+	b=LB7GaAg4m71gCsjqpCf0dg76DS4l3zUO1nHDXnLeihUP9d0p/6FhnQRMSpjZoag/hv0L
+	 vLP5ACNYUlND2M1UZWDJ8l8urwqStlWJlojyUJtn6zjFonJ/8ECWx4JKtyzIVrMnhKszv
+	 53Yuy1iXv7+sIH1SJ/QCZodqlzcON9O8KTX3CYFJIqjn5+53OuiTMRexcGvDohpTQV8n7
+	 xhl88nvNmlWBhSDwLUbeiHv/V75ZkckcuLJkTLfufn3JBr4MAAUPYnl9H10cm0s/WsKg+
+	 yCHfS2SKyRyeCVm8PN9JDUmdZcuFqahzTKGtuODVDSZ0WAob1X1x9l5u/fv3cEfZgvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943030;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943067;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Mgr+wf3fpxLRiye3IrE/DxPzjl4mu19ZXVxLKTyOF18=;
-	b=0lt5OfllC8Yt5ExAffdHvmaOalbPzj/FcmT00tvFPpVkW81w+QwlsFSr2zoIhQMQl0vJ
-	 NLDb9hffa+XOotsnDG5Q4pj0GxVx8t36WZucPTwt7tWzUIbG/UfUTv8cPjkDi+NFD1ukq
-	 MZbKMOe81hOS+ZOPm5xq3NtkJ4Tk+ZQG9wNhB6GwOHO+FB1MaCWF/GwMTFid4q0graZf6
-	 YxJZ3HxvZETFCVJesRwts8RjPIRFcfOeVv7EAW4tAb2bfb3mvngizJ38opVU4xq0eA71w
-	 v0Icx/xmggl6hbym2KQVJdX4W1b+k6mUrWhf1a3JvfkqxZrUhBCYXZMH/ttbWsvWcog==
+	bh=oRXWY4TFCg9LvtEqxcbVC1iCw6ATVWZPcDB0QgwXPIw=;
+	b=jQQZsrkA0UjYKuVhHhAOlOoayBFhUVSkNPvfmrIlRyAPNiUHLFC0my2OCcMunhAcGdKv
+	 hHKFgs50fLepmekTMd/QA7hl5GlhQwmK7GPzqFiN62M8gXRiLvD95q7oS4nlM6nEhXI4e
+	 t7DnWNSdzlLCJ6Op8v3qlEmqerqmJKng7EZ9ewCdLfUy8JNSauoG8eRXxcb/YGbvu+wZG
+	 wZgVUFExGBTSt0Yw40nePlA912YJaGB9FbHV/gXx/psH/Aw7F7WLorqFw6N0IZxshxVFL
+	 5+s2YzrK9oUwD06UTdKJNIiCJ0Fy6yESBb3Ww2ny/iaH6qbnSDHlAshY0r6HNjNNRJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CNz+sxnx;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 477CF606A31C;
-	Sun, 29 Nov 2026 09:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477CF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=jebuYoSH;
+	arc=none smtp.remote-ip=185.70.43.100
+Received: from mail-43100.protonmail.ch (mail-43100.protonmail.ch [185.70.43.100])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B40D606A31C;
+	Sun, 29 Nov 2026 09:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B40D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CNz+sxnx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=CNz+sxnxkmOP1RDl87mD9tTduAUmvvXIenG8dtd0C9myxFhHb5Nhio60uaBUkDL4N1U/HPNeR2Ku3
-	 mAlvmQY85NvN8M1Lo6UfjJMiTQfkTnl2ZiLH+7P5KdWXbaAN99/Am5Ozf6wvMubkjmwC4yYDa79LPv
-	 yVHbuGbLaBn+hg8E=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0bea6f2f0-3c84f;
-	Sun, 29 Nov 2026 17:03:44 +0800 (CST)
-X-RM-TRANSID:2ee36b0bea6f2f0-3c84f
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0bea6dff8-cc1c0;
-	Sun, 29 Nov 2026 17:03:44 +0800 (CST)
-X-RM-TRANSID:2ee96b0bea6dff8-cc1c0
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	sashiko-bot <sashiko-bot@kernel.org>
-Subject: [PATCH] Input: ili210x - widen firmware address types to u32
-Date: Sun, 29 Nov 2026 17:03:41 +0800
-Message-ID: <20261129090341.1179-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=jebuYoSH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1795943064; x=1796202264;
+	bh=oRXWY4TFCg9LvtEqxcbVC1iCw6ATVWZPcDB0QgwXPIw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=jebuYoSHANxKtIZvsI5+75s+rB8FHC6Krc1EOVzBwuV+Ab5RP8PbBhriqlnN1r/oU
+	 VMwGprkSOZ2KF/kXiEK0+XbRWNJ5Mfd7hi0IP1ptzSvJ1PrgdH9ifmKcyl6UH+0fUC
+	 SrXvj8eaM8H1tBdDTWmTzu5NZDtkChIxN5hhhdF1IpuYP732VWzJXmuRFVDyEDSPXC
+	 6fk/A/MmDneDUmEjpJbQjl7tF7OjGDM2eTRD4Lz9qzbstV54C+gHkVd91iLbtjn0To
+	 x2awave5GPLzJIw5s9z6F5jegyiJ/sch4ptkprfNcOioEKrApSsMuV2zzJGML66EjE
+	 /ov+FQRFyK6uQ==
+Date: Sun, 29 Nov 2026 09:04:19 +0000
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
+From: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Hans de Goede <hansg@kernel.org>, Emfox Zhou <emfox@debian.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] media: i2c: ov13858: cap analogue gain at 15.5x
+Message-ID: <20261129090413.57128-1-lsa.uz@pm.me>
+Feedback-ID: 113843758:user:proton
+X-Pm-Message-ID: e32250d5062daeed80dcc5bc086432267e6823cd
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,87 +61,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The firmware write command uses a 3-byte address field, but the
-address variables (end, start, fw_addr, ac_end, df_end) are typed as
-u16, which truncates addresses at 0xffff.  The firmware blob validation
-allows the last block to end at SZ_64K (0x10000), so df_end can be
-0x10000 -- which truncates to 0 in a u16, making the upper byte of the
-3-byte address always 0.
+The analogue gain control is advertised up to 0x1fff, but the gain only
+follows it up to 0x7c0. Measured on raw Bayer at fixed exposure, on a
+Surface Pro 11:
 
-Widen the address types to u32 so that the full 3-byte address range
-is usable and the upper byte in the write command reflects the actual
-address.  For the CRC field, write 0x00 for the upper byte directly:
-CRC-CCITT always produces a 16-bit value, so the upper byte is
-constant, which also silences the Smatch warning about shifting a
-16-bit value by 16.
+  register   requested   measured
+      1984       15.5x      14.23x
+      2047      15.99x      13.71x
+      2048         16x       7.54x
+      8191         64x      14.28x
 
-Suggested-by: sashiko-bot <sashiko-bot@kernel.org>
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+At 0x800 the gain halves, and above it the gain repeats values from below
+0x800, so an auto exposure loop that raises the gain can get less signal
+back. Cap the control at 0x7c0, as ov13b10 and ov08x40 do.
+
+Tested-by: Emfox Zhou <emfox@debian.org>
+Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
 ---
- drivers/input/touchscreen/ili210x.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+v3:
+ - Assisted-by dropped; see the note on tool use below. The code is
+   v2's, byte for byte.
+ - Emfox Zhou's Tested-by from the v2 thread (Surface Pro 8, Tiger Lake,
+   IPU6). With libcamera's auto exposure he saw the gain park at 63.99x
+   without the patch and settle at 15.5x with it.
 
-diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
-index 03e4451d6..2e4681813 100644
---- a/drivers/input/touchscreen/ili210x.c
-+++ b/drivers/input/touchscreen/ili210x.c
-@@ -595,7 +595,7 @@ static ssize_t ili210x_calibrate(struct device *dev,
- static DEVICE_ATTR(calibrate, S_IWUSR, NULL, ili210x_calibrate);
- 
- static const u8 *ili251x_firmware_to_buffer(const struct firmware *fw,
--					    u16 *ac_end, u16 *df_end)
-+					    u32 *ac_end, u32 *df_end)
- {
- 	const struct ihex_binrec *rec;
- 	u32 fw_addr, fw_last_addr = 0;
-@@ -696,14 +696,14 @@ static int ili251x_firmware_busy(struct i2c_client *client)
- }
- 
- static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
--					u16 start, u16 end, u8 dataflash)
-+					u32 start, u32 end, u8 dataflash)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
- 	u8 cmd_crc = REG_READ_DATA_CRC;
- 	u8 crcrb[4] = { 0 };
- 	u8 fw_data[33];
--	u16 fw_addr;
-+	u32 fw_addr;
- 	int error;
- 
- 	/*
-@@ -717,7 +717,7 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
- 	u8 cmd_wr[10] = {
- 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
- 		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
--		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
-+		0x00, (crc >> 8) & 0xff, crc & 0xff
- 	};
- 
- 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
-@@ -781,7 +781,7 @@ static void ili210x_hardware_reset(struct gpio_desc *reset_gpio)
- }
- 
- static int ili210x_do_firmware_update(struct ili210x *priv,
--				      const u8 *fwbuf, u16 ac_end, u16 df_end)
-+				      const u8 *fwbuf, u32 ac_end, u32 df_end)
- {
- 	struct i2c_client *client = priv->client;
- 	struct device *dev = &client->dev;
-@@ -868,7 +868,7 @@ static ssize_t ili210x_firmware_update_store(struct device *dev,
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	const char *fwname = ILI251X_FW_FILENAME;
--	u16 ac_end, df_end;
-+	u32 ac_end, df_end;
- 	int error;
- 
- 	const struct firmware *fw __free(firmware) = NULL;
--- 
-2.50.1.windows.1
+v2: https://lore.kernel.org/all/20261002093507.43584-1-lsa.uz@pm.me/
+v1: https://lore.kernel.org/all/20260831180746.68878-1-lsa.uz@pm.me/
 
+Tool use, per Documentation/process/generated-content.rst (Assisted-by
+tags in commits were dropped in 7.4-rc1):
+
+* My contributions to this series were prepared with Claude Code
+  (claude-opus-5-5); work by others in it is their own.
+* This replaces any Assisted-by tags in earlier versions.
+
+ drivers/media/i2c/ov13858.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
+index c086d529253..394f0fe097f 100644
+--- a/drivers/media/i2c/ov13858.c
++++ b/drivers/media/i2c/ov13858.c
+@@ -63,7 +63,7 @@
+ /* Analog gain control */
+ #define OV13858_REG_ANALOG_GAIN=09=090x3508
+ #define OV13858_ANA_GAIN_MIN=09=090
+-#define OV13858_ANA_GAIN_MAX=09=090x1fff
++#define OV13858_ANA_GAIN_MAX=09=090x07c0
+ #define OV13858_ANA_GAIN_STEP=09=091
+ #define OV13858_ANA_GAIN_DEFAULT=090x80
+=20
+--=20
+2.54.0
 
 
