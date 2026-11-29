@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795916932;
-	b=WiWSq51NhoFknGbagZvq+ho2qp9DRdTD74RqkEhj+YR3JGjKWY6fk+Ew1xzSt1zfAG5p
-	 qlOj/FxZ2J8L2e7i4vqtj+j9/Y2cPFvJOuWXwfxNfgVTHPi9dhh2hW6LHB7/RJ4G8eCjI
-	 Y8adNWfjIBv8WGCFJvdiMqRjyRFlVU6qejaMSPx4AkZAmJdeF2zOLIMSBtQAFlf1aYtkP
-	 2W/t6VGn2CYF3xCcHoCjiZh/HdhE2DCyvijUeBGvLEIvtlPKjb4ezImisgyoHHTaI3p1F
-	 F0ktBeLcwfM4iL1JyV4F3teG/Y4Wa4LeKDp5/UzVt/XdA+GbCVGBHcBYzcgj5zoXLAA==
+	b=r1pDLEQ3l8vHchuRcYC5OL3Ta/K8hiviH4h7PzCVj82TWFfstcqxH52j4Mdi5kXlZ13n
+	 D7OaJTleJCE4FoEmuvS9KQ3WC2XTYlwF53B7rqxko5PQhtIvMfENR91+Nx7Aes3JxuihG
+	 7a1+kF4ZqUupCJUDwwCct4xjoCTNPoiYVDslk0xlvqNCqKQt8314epcAD9mp5VF9TLk1v
+	 2APiPztoZPnjcylqU54oj9/OpInL493QO8qNK5+FjM7+l9BNVzbPzb/THmG8M1CgIQX0E
+	 yCxkhXAZuGoUPXIEUjsAQSy5TWMHdOLYX9NMHVoo0botA3XFndwrzZ0OhymcYzQsy8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795916932;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VuuPdnGl0UxmqSbzXoSubxqhA0qs+SioG8naOKnSmIA=;
-	b=5lEbTsghYoyvuo34WV9dWPvNUcO1FGZ+rUEpc4mWVtZ6g92eCLRJ+gbwi0JIL34e84FJ
-	 Vct77R6rplp+BdYpO+076CKbh+d3ZGou6mg/3O/I2ypo/qH+CupfIPHxlur+ynXfyfJFo
-	 2RUpyzdRtZ18+za29vG65qHmeG2ZC5g0CIzFVsfJk/QtKYSS4+nKLWWhbIfqwhpx849BY
-	 yVQxrxsLJyfmklhsz4PGh7KCAFQ0nToD47ZqqUNc20qrpbAAaCsDXs4uPQqxwhl3z5arD
-	 AnfQO8t+sosvUIQjg587sre0TuDQzlQ/U8RqzagLKot1OV7+ryFuTtyneFWhEzWB8cA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nfUUQRHvRBYy8evvbW4bk9a9VnEsFUgZXfE/s5QPNWk=;
+	b=HRxVsfNSoZFjKFxQEYkDcSmUyo7gfxZ4o/Y4v7Is4qvRbQUBARcA55sVJ+8GyHeXZMYu
+	 UpRcB+Exyv+MuJWUQeWtDV3RQO5INo1Uv0EvzlWaUoaL0XYkytgdevPRI/xyjrPq3yart
+	 LYwOUHAl0xLfnm7b4ka/jPy3+BRAza7LaPV3uOrZGvzQaz10pDPOxwChHYju9dJ9zkLQZ
+	 6x/dPMZGwn/dqVNxB23pXkz8uSBkRCTx+Nrt9qAHVpG85pR6/LGyXWnyCRFs1E8+8s3dt
+	 XcpL91ivOAP8/yKW14Ctu0yBy9PyYkQX3zsqfnOnjNBXVk405cIYR/UkTxXNlWB0ZQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raYgktrY;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="gh/68HR/";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111D7606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DD5606A33A
 	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 111D7606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2DD5606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=raYgktrY
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3863db981d4so13184917eec.0
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=gh/68HR/
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38692f62b22so13295086eec.0
         for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:48:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916931; x=1796521731; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VuuPdnGl0UxmqSbzXoSubxqhA0qs+SioG8naOKnSmIA=;
-        b=raYgktrYKKbTuqMMZBS1w/sOdyRVpfKxNSFZ87cV1W20E+CJFxdpWCZ/GmTVPOXbUo
-         Dm8QE8YrZi+F5hucZKphla9ZJHTnFWS4HkVrltRt9+utrzMQIHKW79dXP08gsd5XL/+z
-         m2EkzkzmMnF9FntBGdT0gon7zANNp1Npwb9VvNPdsHbIG8sWvLyxRdSacRhtXlY9u7x9
-         xyLvJbZ3IWwBMGnBlDMO6wfGgYmqucJ0pCeVCoo1RuFbplvtl+Wd/8o+wrzBlQ1mRfGb
-         oJqxBbFJAxQb2InbTdHa/EACPAP2FUmdrz+MthQH+REzi8Pg9nftn64i46wD6CC57VnI
-         gAYg==
+        d=asu.edu; s=google; t=1795916931; x=1796521731; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nfUUQRHvRBYy8evvbW4bk9a9VnEsFUgZXfE/s5QPNWk=;
+        b=gh/68HR/HU6jvD7WABWGjIwRPHdbX1U67jEQk/RdSBSHuMbK/zwQK6yli0zYCRRIeN
+         ZrSgjLeztANTC4hSg1/krHmBFyB1OEoDW+EFsJawnNCiJZDDW5vzMu0sV1JxYCWF1SCi
+         7+buCLAriyENTRjbFFd8G8Evyv7E4HLSIbrSQvpCTiny/GGC9KFWbGemP4hkLSjnLOXK
+         6R1MU4OMeMSLyFerELoDIGP6FPff25sAYvjQiKuavLf+R/rffDkQY8ZuWxKeiizOeIG0
+         Kx9sgi+mLOe2WbiS7DfSpOu9lNL5IrpmE3ETcUnQoKwNajM4waZJJmVN+t/XTu5Csngp
+         wKxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1795916931; x=1796521731;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VuuPdnGl0UxmqSbzXoSubxqhA0qs+SioG8naOKnSmIA=;
-        b=xiG0HbTcWa3+zwY06mNAxgonc9KmaLR1j68dqKxF1P+kEAawopkTw6DvotfRjbs1FS
-         DylwKBc4rkBF/z+nGwT/j8PvyPeXD8qS+tLSeVa3+TMHafnYdE7lY+7HNUEFD95Uj+ib
-         ZTHRfXwvnmQIsDAcs2Qx16hHEr9xQ7irZUg73U1TmXqkb4s8fQhyI5wgkCoL1k8XP1cG
-         9iP1wIkWZ+ks2xDOhm3nQJ5Fzc8fTGf9uQIDAFfzWyTbRCwCXCg7FlQmen3EV4Tkj/zt
-         zUndmL7jJLViPrFI/mRXw7UjbMAXbKkrZSd5RtTVKNvcqJtWrN+FIUIqmhnYokklmdaJ
-         1+6Q==
-X-Forwarded-Encrypted: i=1; AL+hErE94wN6JeVwpz9CDYLP2PaG+9NtnQYaP08x7IVzLkvE/4lfGrXRs9zyr0dhE0LwH42IZhfkX/EWSoQiXjU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9jTHM3p34LOQHLqwpmo1bHb9izgXy49BIVbQXOPcntg+xiWrOu
-	9mlV7xNQJ1YyOhBNep0xdGhqQV4fwRrZs99JbplPg3QApM+n0bVYYjEr
-X-Gm-Gg: AZFdTZfUxYTTvi63GDJo+10XNArsfbMyn/QUTASb/cqrOfkZlfDlnZcu8BpwucvQ3TO
-	9ygi1es7h+wCSn4pQFTb8NXwGGsNMv1k36VZ/4ZfANgRLuDkakUzhjiJ1NcDy/MMT6Pzhvi+UNW
-	njlHKJX1mbrZEC2dbfispjMUsn3cIBIArUW6OLVnqx9eot/XBZ5Icg0i5nNEinqa2YGV+sNIBEY
-	dfmYts8qie9o7vZVvjUgeCIZzKMJ3f71tyYzOBvXPvclCB5uuzh6lFsrR9v717ojmFBXGZ5J5tQ
-	QwC+/HtCmRpXxuw1/QyGXu6Oppw5IYg9tZ/vRflzdCpqoIL33P1JHPvwMHwS3OZ9nf0ZML6JCrM
-	lcroOddhpYnOfwjD+LoAwo8EizZ3XqpNGbFqvW/6HrsFNNV9GY75vjgEPBmWpdy+23itzhsvghe
-	/hylQol5Uh0LDojnBkHcy6MFwyiamINIr07wJUYW76fbcD/LiyL4/DS1KrKrgeHeIJxPHXn/OaY
-	OZbiRny1kFG/focPmTInt0he0JpmOqlnSJZLA4RHbL5yjS4PXQW9u67hlpmX1NslcowjSkkBooh
-	7LvHkTRhBiXriP/9+yOHdQMCR1lFVdIzZk9EPJe0PA==
-X-Received: by 2002:a05:7301:6184:20b0:386:b006:c8 with SMTP id 5a478bee46e88-386b0060806mr19889077eec.35.1795916931181;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nfUUQRHvRBYy8evvbW4bk9a9VnEsFUgZXfE/s5QPNWk=;
+        b=vz03X7g7dddC+HPFKGCLWpr5Pqp+weyxyO1cJNpJlEb6DUiHzLRB4qA3Vp6ldCZQk9
+         /HRKdyVs3l/HramoZd1UPq5vJO5ZYRosRW9p6G3khnCEysqYnwZAcep89wDF141kVx+L
+         o/+YM7clCS3+LoGiXGS7kZg8fTa5ucdE91LqS4+pkeDaBKfPaiJE178e9wkSOepkF3HR
+         ktUpGISu9GS+m6Gt9s/z30xnKnyCiKJtO7Poh5wXJhVUWqFz8cHQSYn75EKdS8XrIzKo
+         eL5bqtvaUqDwkDVhv3WukseGbYMAQ8FOAdbd3ACUt1DwCixBaUWA2N0nr0hGMR5Yd9a6
+         WnWA==
+X-Forwarded-Encrypted: i=1; AL+hErHL6Tq0nzZ3PeWYO/E/EIsPzs7WyoA/q06eoTmjpjWQqEQPGihtPoRiC/D/fG+D9l0/aDJi7F3ZzqGkcfk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3Edd3kGfAE09nnvW92Xrc5RWv3PuhX2Fkab2w2cSf9d664+2c
+	gH4nvKuu2J7N9hp7zKn/Ff0pFHfLJECK/EzC+dYPFYSN0pA8GtjCQhDBR5TlGmFPnA==
+X-Gm-Gg: AZFdTZdOi0tymjfr+lx1PFP4Sq7dO+UA2z/mEp3Hcd/9QCwSZiJjUFZTY9Uk9YtCzEs
+	/QHP2O9YPPk6ZDF7FiVuVALeA/8PI+K3NBa0QuSYTulKGNpoYYTb2qoxSmXL6952pyCIdj33bLr
+	lQnFXVMunt3eAjUUpwfcABIGhPgraC8P3ovPhq9Yr5vYz7d6PrplQVVcoXN/Ixyc16HHTxMNm55
+	1CwHQ9mDw+Ozw4XuxGXtKKxLcotO/8x08NmEtYX38S3Bz6G39zuIQcV15naZZW+xS9UPOW1gfWS
+	QZttQMceofn9MsQoN5DFL51Bo9ItoWFF7XLDra9gY6wzbwxuY94qEBZPBX6cuFn5orgnYVQmslw
+	guba/ygVte89NkFMv1F4jBnQUQbxW/tKvWo7PdlSzULRU8DP4sk059qc03RARB4dx+CWIBHa4l/
+	C+Y2g3rZ4GqhhG8VSIBq4oe6o5GQ4Oiaqj7ukxh0Stz6wH4kYW6choo87/kujpezhQdDxcfeY6w
+	EfIHSoA5uetkcIrznwinLaKG1YO0Mgk58ngjE2Ib+JIrxBwUye+m2E02Ouj/BUqdtxJd9ZVZ0Dc
+	oiHwDrCD6zO7n97SZXLllAGfHeeXIzYUcYYPIfD/SfeikpZIMyFGh146wGMR3ZmCwbDT
+X-Received: by 2002:a05:693c:61cc:b0:386:98bf:c6c1 with SMTP id 5a478bee46e88-38698bfddfemr27288325eec.26.1795916931009;
         Sat, 28 Nov 2026 17:48:51 -0800 (PST)
-Received: from buffalo-ssd.taila54753.ts.net ([2a09:bac1:3b40:a18::2ff:66])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm107620417eec.11.2026.11.28.17.48.48
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm78104349eec.29.2026.11.28.17.48.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sat, 28 Nov 2026 17:48:50 -0800 (PST)
-From: Akari Tsuyukusa <akkun11.open@gmail.com>
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Akari Tsuyukusa <akkun11.open@gmail.com>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Miles Chen <miles.chen@mediatek.com>,
-	linux-clk@vger.kernel.org (open list:MEDIATEK CLOCK DRIVERS),
-	linux-mediatek@lists.infradead.org (moderated list:MEDIATEK CLOCK DRIVERS),
-	linux-kernel@vger.kernel.org (open list:ARM/Mediatek SoC support),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/Mediatek SoC support),
-	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS)
-Subject: [PATCH linux-next 26/33] dt-bindings: clock: mt8173: Drop unused _NR macros
-Date: Sun, 29 Nov 2026 10:47:38 +0900
-Message-ID: <20261129014745.3375923-27-akkun11.open@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261129014745.3375923-1-akkun11.open@gmail.com>
-References: <20261129014745.3375923-1-akkun11.open@gmail.com>
+From: Xiang Mei <xmei5@asu.edu>
+To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	co+24977a105aa177de@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>
+Subject: [PATCH net] udp: unlink GSO segments before per-segment receive
+Date: Sat, 28 Nov 2026 18:48:48 -0700
+Message-ID: <20261129014848.3203646-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,87 +104,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove obsolete clock-count macros that are no longer referenced
-by in-tree sources.
+udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
+segments and pass them on one by one, but each segment still points to
+the next one via skb->next.  If the receiver sends the skb back out (the
+GTP echo responder does), the transmit path sends the whole chain, and
+the loop then uses segments it no longer owns:
 
-Removed definitions:
-- CLK_TOP_NR_CLK
-- CLK_INFRA_NR_CLK
-- CLK_PERI_NR_CLK
-- CLK_IMG_NR_CLK
-- CLK_MM_NR_CLK
-- CLK_VDEC_NR_CLK
-- CLK_VENC_NR_CLK
-- CLK_VENCLT_NR_CLK
+  Oops: general protection fault, ... address 0xdffffc0000000021: ...
+  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+  RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
+  Call Trace:
+   <IRQ>
+   udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
+   udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
+   udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:538)
+   ip6_input (... net/ipv6/ip6_input.c:549)
+   ipv6_rcv (... net/ipv6/ip6_input.c:351)
+   __netif_receive_skb_one_core (net/core/dev.c:6451)
+   process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
+   __napi_poll (net/core/dev.c:8001)
+   net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
+   handle_softirqs (kernel/softirq.c:669)
+   do_softirq.part.0 (kernel/softirq.c:569)
+   </IRQ>
+   ...
+   __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
+   __dev_queue_xmit (... net/core/dev.c:5135)
+   packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
+   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
+Clear skb->next before passing each segment on, as the similar segment
+loops in ip_finish_output_gso() and ip6_finish_output_gso_slowpath_drop()
+already do.
+
+Cc: stable@vger.kernel.org
+Fixes: cf329aa42b66 ("udp: cope with UDP GRO packet misdirection")
+Reported-by: co+24977a105aa177de@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
- include/dt-bindings/clock/mt8173-clk.h | 8 --------
- 1 file changed, 8 deletions(-)
+ net/ipv4/udp.c | 1 +
+ net/ipv6/udp.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/include/dt-bindings/clock/mt8173-clk.h b/include/dt-bindings/clock/mt8173-clk.h
-index 89e982f771db..4fd3181122dc 100644
---- a/include/dt-bindings/clock/mt8173-clk.h
-+++ b/include/dt-bindings/clock/mt8173-clk.h
-@@ -149,7 +149,6 @@
- #define CLK_TOP_DSI1_DIG		139
- #define CLK_TOP_LVDS_PXL		140
- #define CLK_TOP_LVDS_CTS		141
--#define CLK_TOP_NR_CLK			142
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index 2e5562f353f8..a4cd085e3855 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2476,6 +2476,7 @@ static int udp_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, true);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
  
- /* APMIXED_SYS */
+ 		udp_post_segment_fix_csum(skb);
+diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+index a6886a0432f9..fabd097f6a32 100644
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -893,6 +893,7 @@ static int udpv6_queue_rcv_skb(struct sock *sk, struct sk_buff *skb)
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, false);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
  
-@@ -187,7 +186,6 @@
- #define CLK_INFRA_CLK_13M		12
- #define CLK_INFRA_CA53SEL               13
- #define CLK_INFRA_CA72SEL               14
--#define CLK_INFRA_NR_CLK                15
- 
- /* PERI_SYS */
- 
-@@ -230,7 +228,6 @@
- #define CLK_PERI_UART1_SEL		37
- #define CLK_PERI_UART2_SEL		38
- #define CLK_PERI_UART3_SEL		39
--#define CLK_PERI_NR_CLK			40
- 
- /* IMG_SYS */
- 
-@@ -241,7 +238,6 @@
- #define CLK_IMG_SEN_CAM			5
- #define CLK_IMG_CAM_SV			6
- #define CLK_IMG_FD			7
--#define CLK_IMG_NR_CLK			8
- 
- /* MFG_SYS */
- 
-@@ -304,13 +300,11 @@
- #define CLK_MM_SMI_LARB4		50
- #define CLK_MM_HDMI_HDCP		51
- #define CLK_MM_HDMI_HDCP24M		52
--#define CLK_MM_NR_CLK			53
- 
- /* VDEC_SYS */
- 
- #define CLK_VDEC_CKEN			1
- #define CLK_VDEC_LARB_CKEN		2
--#define CLK_VDEC_NR_CLK			3
- 
- /* VENC_SYS */
- 
-@@ -318,12 +312,10 @@
- #define CLK_VENC_CKE1			2
- #define CLK_VENC_CKE2			3
- #define CLK_VENC_CKE3			4
--#define CLK_VENC_NR_CLK			5
- 
- /* VENCLT_SYS */
- 
- #define CLK_VENCLT_CKE0			1
- #define CLK_VENCLT_CKE1			2
--#define CLK_VENCLT_NR_CLK		3
- 
- #endif /* _DT_BINDINGS_CLK_MT8173_H */
+ 		udp_post_segment_fix_csum(skb);
 -- 
-2.56.0
+2.43.0
 
