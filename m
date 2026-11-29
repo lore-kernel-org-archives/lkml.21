@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.117
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977150;
-	b=Ncd10i5H4h9MjSsKXk/DC0Kc4lixaqwMGOvy/IPAHCK2pqKsieVtiK5mSrxDnSnPaNT3
-	 Ue67w2KkCw+7t0tSg0O8CoehtpMRlViqOgutRL8Gvg/PvZZWou7ZgGhi55yRZx8T6dLM7
-	 yLyxlQ3zoaJUb/mxV6dVVOcNAO3UQpx6w8MgoEZw8VhRpXVh+M+qjsEX81V+rCXPQzI1r
-	 MR/jd9XhHTzo6G6ixO+DKgdCUjYL1T3w43x+Gg2aPyIRb3hmO7bVT6N597kLVz8q8wNC/
-	 gkjyZOdTjZgCevv1AiNcm6+uiWNAVrpdA9KmCDOMs/P0MgzGEQIpQRDQUrcGLZWvE2Q==
+	t=1795977178;
+	b=RBW5e2fJJhD0aQrCiJyrbcmsdI+la7WU56SHFlyt9UZX+kXafXO06/1YBBRD/JPyyvHL
+	 eP++hr2Oxtn9YGmmswL/Id+a84Uon28urnyva9WOR6TLHM9kVe9D+5Go6Yvk//cudONVl
+	 F8YqK6bvLQR20SMHnhOu73pLz2hFquby/YI6AcdPRCuMPrZTnEBxtVG4EppzAoGReJRnY
+	 9WB2RiyGwF2qjB9zrebBDd3fF2/TMDpMn5cklo8E9HVIiXVhvYjym19xAGrHmsrKAKaD+
+	 ZNq1BuU12WJLWHAlV+4VrHat4LOSudqHq5qrJibOdcXmtYvn6g/vrNUEvLg+gBUcGFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977150;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=H3jzCwVUR0Vp3ffCDLtoGBEJLuUzzlXOvoN4wq3dnbQ=;
-	b=hnFnKl9Spx6HPEkMdQznK2R3su7Hx142rufgrIbZX9Kg3uUROF8OEXwkCjblldjQEp5a
-	 LZmyBe9BkfbfW8NYTz5OEoHgEJ3u8rc1fyQrOIcU1nLNgmSd+YhZz+SHiZWXNW8TKa8zQ
-	 AUGubv3g36R6G1Et2k43a7SKVbtkXjXBee8U2VksVNTY7YyE4CLkkK/ChgfWRGb5LcuGK
-	 F8TcvUPRG4yYhGZJwVSTraMUYH2icpu/0cDGCAE4cC3eSest8bOBqCiUx7oj4jnVoe077
-	 gHcuOcqkQAdPMyYFr6vadtIw/cA5xdMIGAJaDaD2PPsxmzHGjKk3crKtchQcxooT2QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977178;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Pt9fUbhlxGiViQXVbRRyAUJQ/OoOw4xPrWdKgob+HPY=;
+	b=QF2yXVKAwjq6Lq1UhuFb3zTIOvft4zKDPEF0ey16hsyEdjDfezlUhEvPikbp0E82w2Mt
+	 MOv5NoDkIFLhBaidLCTQ28PKaLwv4PbL45bVdeJcBS4/L4kuOgxZMbxF+HcLr++f3PMXb
+	 7GIrSnSts4QmviEQfjyrhC6qYyiTYQ/2DIAnubJWCPRDz9Flr3gApuvyrp6qKCNAMMENO
+	 hXFjMI4FnQpDLy6UEIZDCfMoO5pG/n9lbGbdz25JOgund4Zop40fFovgLHXruL6/whjHa
+	 2PswmG3/vLpYK4PlHHb7aXntu20LC0DiJ8MVmTrELuZF+AhYEznfUO1qNE/h1Z71zmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="rB70/AJt";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=SZEDIQ2n;
+	arc=none smtp.remote-ip=79.135.106.117
+Received: from mail-106117.protonmail.ch (mail-106117.protonmail.ch [79.135.106.117])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD989606A31C;
-	Sun, 29 Nov 2026 18:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD989606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE34606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE34606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rB70/AJt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1795977149; x=1827513149;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=H3jzCwVUR0Vp3ffCDLtoGBEJLuUzzlXOvoN4wq3dnbQ=;
-  b=rB70/AJtYB8R3CeegSHc16Q1r9JsIZuUdW7DrsjtzGKvcv8mIk4IDviO
-   scx7Q/DH0oMDE418nu9LO++6oSH3F0DBlz92jmtoQP2T4Tug+cAvRC3ii
-   3NqSlESeVSLoHmsoJYqHLieBwyIGl+uaWsVpHZdbP4V1K8yxnmOuGv84m
-   Mra+J6p0JnUXmjtFAJomiFhmUUDQu6QRm3+wkFngKOPavSioPMQZSDAvN
-   j1Ys4D8jIgdq+suFUKHoobLo66nZvUYsVK7msRir2FLSR8tXkS1S5JDuv
-   Ge9erNV1mGBZx/pl9DeFWDl7Jz+QEowQ8CfE8ukZfNg2TO8lRGh20c2OW
-   w==;
-X-CSE-ConnectionGUID: XleY3PTvS0SweX1Y4EVd5Q==
-X-CSE-MsgGUID: xiZLFb6bTm6uPwrfANOL1w==
-X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
-   d="scan'208";a="35472944"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:32:29 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:17818]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.9.125:2525] with esmtp (Farcaster)
- id d5acba9c-6047-4ea3-b68f-fd759c9df1dd; Sun, 29 Nov 2026 18:32:29 +0000 (UTC)
-X-Farcaster-Flow-ID: d5acba9c-6047-4ea3-b68f-fd759c9df1dd
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:32:28 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Sun, 29 Nov 2026 18:32:25 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
- Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
- Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
- Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
-	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
-	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
-	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
-Subject: [PATCH v2 18/23] nitro_enclaves: Free the CPU pool that ne_exit() does not see
-Date: Sun, 29 Nov 2026 18:21:47 +0000
-Message-ID: <123ac5d978ee6892bc0a1e658edaad13159c1565.1795965039.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1794820000.git.graf@amazon.com>
-References: <cover.1794820000.git.graf@amazon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=SZEDIQ2n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1795977175; x=1796236375;
+	bh=Pt9fUbhlxGiViQXVbRRyAUJQ/OoOw4xPrWdKgob+HPY=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=SZEDIQ2n/W0MydP0UPK4GwJbvyALXKkxXhuOVcb6NoLpETaaHRF6GpAt5WQldvNbk
+	 OGV2ueq0+39sEbZa1SbQnu+SVCtgBTVvKt40enW2Z6dj5C5baEOP2HZmKqga7ulAKI
+	 ogw5/sZMl4WAvtkAvvNGhaMKzqKeay53l9kg3Rf7xCvpDPVTO8YIC8bTf9qdCfwmVS
+	 VPJnNINXVWulhNX+wopaVlEuW6LslDXjRlxey3zYKn8W6VDzZIjnG+Ol6T3Jlvw4pr
+	 pOdjK0XRMVDBOUpfPxigtj6cc+aRjrXXAX5QFEUwC7Cd5MXYqmXJ2mGsC5v0djZFXP
+	 sd8fvAmW2Otpg==
+Date: Sun, 29 Nov 2026 18:32:49 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] io_uring/rw: bound the -EAGAIN/-EOPNOTSUPP reissue
+Message-ID: <20261129183214.3303492-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 673be16cc206dc5df02eb3e16a36f3e7f7cb00ca
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,78 +61,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When the kernel command line carries nitro_enclaves.ne_cpus=, modprobe
-passes that value to the module ahead of its own arguments. A
-"modprobe nitro_enclaves ne_cpus=banana" then builds the pool from the
-command line value and offlines its CPUs. The second value fails to
-parse, which keeps that pool and aborts the load. ne_exit() does not run
-for a failed load, so the pool stays allocated with its CPUs offline.
-Every later modprobe fails with "CPU 2 is offline, has to be online to
-get its metadata" until someone onlines the CPUs by hand. Any other load
-failure after a pool was built ends the same way.
+A read or write that completes with -EAGAIN or -EOPNOTSUPP from a
+nonblocking attempt is reissued from io-wq. This series fixes two cases
+where that reissue has no bound, and stops the retry for dma-buf
+requests, where it can never succeed.
 
-rmmod can leave a pool behind too. A write to the ne_cpus parameter
-takes no reference on the module, so ne_exit() can tear down the pool
-while the write is still offlining the CPUs of a new one. The write then
-publishes its pool after the module tore down the old one.
+I found this while testing the ext4 dma-buf series [1] for bugs. A
+direct read into a dma-buf registered buffer that covers [mapped | hole]
+of a sparse file fails with -EOPNOTSUPP at the hole every time. The
+completion runs outside io-wq, so io_rw_should_reissue() lets the
+request be reissued again and again, and the CQE is never posted. An
+8 KiB read of 4 KiB of data followed by a hole took 348 device reads
+instead of 2 before it returned. A read of 2 MiB of data followed by a
+hole had not returned after 5 seconds and had read 15.6 GiB (15932 MiB)
+from the device by then. Only exiting the ring stops it.
 
-The module loader calls the free callback of every parameter when a load
-fails at or after the point where it parses the arguments. It also calls
-it on unload, after removing the parameter files, which waits for any
-write in progress and refuses new ones. Tear down the pool there.
+The loop is not specific to dma-buf or ext4. It happens whenever the
+completion of a blocking attempt keeps returning -EAGAIN or -EOPNOTSUPP
+and does not run in the io-wq worker that issued it. On v7.4-rc2 it can
+be reproduced on a raw NVMe namespace with fault injection (see patch
+1), or with a FUSE server that uses FUSE_ASYNC_DIO and FOPEN_DIRECT_IO.
+The loop exists since v6.14. Before that, these completions were not
+reissued at all.
 
-Fixes: ff8a4d3e3a99 ("nitro_enclaves: Add logic for setting an enclave vCPU")
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+Patch 1 makes io_rw_should_reissue() look at IOCB_NOWAIT in the kiocb
+instead of at the current thread. A request is still reissued once after
+a nonblocking attempt, so the nvme multipath case from commit
+b08e02045002 and the LVM snapshot case from commit 927069c4ac2c keep
+working.
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index f5d723cebb348..232bdc651f833 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -86,10 +86,12 @@ struct ne_devs ne_devs = {
-  * a kernel parameter e.g. if multiple sysfs files needed.
-  */
- static int ne_set_kernel_param(const char *val, const struct kernel_param *kp);
-+static void ne_free_kernel_param(void *arg);
- 
- static const struct kernel_param_ops ne_cpu_pool_ops = {
- 	.get	= param_get_string,
- 	.set	= ne_set_kernel_param,
-+	.free	= ne_free_kernel_param,
- };
- 
- static char ne_cpus[NE_CPUS_SIZE];
-@@ -591,6 +593,23 @@ static int ne_set_kernel_param(const char *val, const struct kernel_param *kp)
- 	return rc;
- }
- 
-+/**
-+ * ne_free_kernel_param() - Tear down the NE CPU pool when the module goes away.
-+ * @arg:	The NE kernel parameter argument, unused.
-+ *
-+ * The module loader calls this when a load fails at or after argument
-+ * parsing, and on unload once the parameter files are gone, so no write to
-+ * the parameter can still be running. ne_exit() does not run for a failed
-+ * load and can run while a write is still building a pool, so tear the pool
-+ * down here too.
-+ *
-+ * Context: Process context. No driver lock may be held.
-+ */
-+static void ne_free_kernel_param(void *arg)
-+{
-+	ne_teardown_cpu_pool();
-+}
-+
- /**
-  * ne_donated_cpu() - Check if the provided CPU is already used by the enclave.
-  * @ne_enclave :	Private data associated with the current enclave.
--- 
-2.47.1
+Patch 2 clears REQ_F_FORCE_ASYNC on reissue. Without it, an IOSQE_ASYNC
+request on a pollable file (FUSE) is issued nonblocking again from
+io-wq, and patch 1 alone does not stop the loop.
+
+Patch 3 stops converting -EOPNOTSUPP to -EAGAIN, and stops reissuing,
+for REQ_F_DMABUF requests. dma-buf I/O has no buffered fallback, so the
+blocking retry fails the same way. This costs a second device read, and
+with RWF_NOWAIT the application is told to retry something that cannot
+succeed. Unlike patches 1 and 2, this is only a cost and not a loop, so
+it is not marked for stable.
+
+Patches 1 and 2 are needed together to fix the loop for every case.
+Patch 3 is independent of them.
+
+Testing, all on v7.4-rc2 unless noted:
+- NVMe fault injection in QEMU, raw device and ext4: without the series
+  a single 4 KiB read uses up every injected failure and then succeeds.
+  With it, the read fails with -EOPNOTSUPP after two attempts, or one
+  with IOSQE_ASYNC. The patched kernel gives the same result on a
+  KIOXIA BG5.
+- FUSE reproducer, default and IOSQE_ASYNC, with -EAGAIN and
+  -EOPNOTSUPP: without the series the request is reissued until the
+  reproducer's server gives up after 20 failures (21 READs). With it,
+  the server sees 2 READs. Also run with KASAN and lockdep: no reports.
+- dma-buf on a raw NVMe namespace (patch 3): see the patch. A buffered
+  write from user memory to the same device is still retried and
+  succeeds.
+- With the ext4 dma-buf series: the sparse-file read above returns after
+  two device reads with patches 1 and 2, and after one with patch 3.
+
+The series is based on v7.4-rc2 and also applies to io_uring-7.4.
+Patches 2 and 3 conflict with the io_req_{set,clear}_flags() conversion
+in for-7.5/io_uring. I can rebase them onto it if you prefer.
+
+On tool use: Gemini (gemini-4-neon-high) found the IOSQE_ASYNC path that
+my first version of patch 1 missed, which patch 2 fixes. The patches,
+the changelogs and this cover letter were written with AI assistance
+(Claude, claude-opus-5-5). Claude was also used to build the tests that
+do not depend on the ext4 series (NVMe fault injection, FUSE, dma-buf on
+a raw NVMe namespace), to check that the problem is not caused by that
+series. I reviewed the patches and the test results.
+
+[1] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux=
+.dev/
+
+Yun Wang (3):
+  io_uring/rw: don't reissue requests that were issued blocking
+  io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
+  io_uring/rw: don't retry dma-buf requests that fail with -EOPNOTSUPP
+
+ io_uring/io_uring.c |  2 +-
+ io_uring/rw.c       | 16 +++++++++++-----
+ 2 files changed, 12 insertions(+), 6 deletions(-)
+
+
+base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+--=20
+2.56.1
+
 
