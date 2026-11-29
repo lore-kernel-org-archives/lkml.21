@@ -1,35 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982739;
-	b=rmcsVlx80LEy9dfohXOEuZ63ZbzpYynH2prsh8WkegK0rEIyv0xOrIWGiwjcMsgiNc5+
-	 VvPTC9RdFQgNvIxSukJFI0SfW1xj2yDRJVV01dNP9IlvLH6rXMfitfeTkeeI4xsu38qCN
-	 L41B3M0L/B1NgbFOWDDXZOFk7cUE6m37EN90Vd+fDDxM++W4hBDWo9I/M6nhkPO/vsRKA
-	 HvtNWXF/pnhjrOMq5oPCFCM6GgVn+mOlEQ7NKknCxpsUNwNRfirM3U53id7S1WAIoyLa8
-	 1FJiXljRIyRNsH8Dq03Kyik8rii5Vwu5BcXmLZC0KOCR4XW5UB7kaHCgzOHEUltnWdQ==
+	t=1795982842;
+	b=yYcc2WMYiIEwT+bAiSRsW7+qnshQPqfziAI9Jmfps3Jkf+qxX5AbvDBP+Cxzq7MkyPOh
+	 sxF1L4OEoe0e+69N+o3HzUmDa89IEb5pl5Gbp8jsXf463qsMDt0MhkM3SXp71zOSp/Ual
+	 0AIKVekTH3FjC+HPYsqsMhqo/7aQQ+jjzmEVCOXKQ8R7zApYAdy8i57rrsCvThtSnrRpF
+	 Dd6b1aBNjotWNjQqC6fqaTImytn69sJLsUBg8NIVhb1HVxbZ0sc81XQwpXlW8bVnJodJ9
+	 QULV4rijsMHEfEOfqVRtwWfYXtbe1KSyu7sDjXNfyKVjdpjb2VRwOl1+6p8FZAlQwcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982739;
-	h=Received:From:Subject:Date:Message-ID:To;
-	bh=QUEtDnNJkOM8S17tbG8qV2U2qhOGykSE+qNCoKA07GQ=;
-	b=qdnLg4jCPxSGwguZKa3hbO1eh4mQ3YeNzXoVF2GItbNRIIXALtnHeRq6ZeR8ycnXzhUT
-	 wlWKmIHEZZVzLJKWT3FvUwXG/irD7jCwr1iL8xtTr0VicW4F2k0BsQcjModWTrS73sqE8
-	 ZdDW4dWDecRJ5rScjykyb5KOdmBwgXD2zoRYwWDZVm6xqU1uxTl1NHL7YbleVs2/yF7w9
-	 JfTrurEeocJj63AR8DF1CKaFh8ScUvFoQGMPBsxH6VJyPq3uLzxjpvLGrV5ZeadqErm3M
-	 BWZHW1eGGADZBaADPKB6tnFn1HcAOTtevOhwqgYDuhnSFSZmu96ATsamoVs9QOyUR/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982842;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5SSWVNuNS3Stx8l60lK/j1QsCO9uwKKJxU0qkBSiWvQ=;
+	b=VQroEyfAAWrOxcrZM1JN2HCHl31xYiUyTKr+BNSvI+LWlxCEJcaEdHQNXS+91IWfVwDz
+	 ubsbrXL5zjWa87WnCcS8z0XNRazCtl4Wf8WQhwNlSVHEkytBY1ngOLhwuIPAkJsDAzWNL
+	 +rAbHBdk22YDeYXaffx6OZvEtv/7il/H0atbWvx/uymcQWr9DWEnQA4+wycBBPD+gZ4VE
+	 pLrzwYnlZdq1qa3H5Dr6GuMnmNK6z7DKsl13elk+J7Zdlh+YAmuWsDLHfyWvL+kfSz05R
+	 eL5cKnefLRMaWmMRyBygvvqeUuoSLCMOhek+11Cz/92OFMaGO27lU6kgHE6+Boer6eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=0uPJ3diw;
+	arc=none smtp.remote-ip=79.135.106.26
+Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8A606A31C;
-	Sun, 29 Nov 2026 20:05:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB161F00897;
-	Sun, 29 Nov 2026 20:05:38 +0000 (UTC)
-From: Clark Williams <williams@redhat.com>
-Subject: [ANNOUNCE] 6.1.193-rt73
-Date: Sun, 29 Nov 2026 20:04:58 -0000
-Message-ID: <179598269873.1374867.7834355305932770405@demetrius>
-To: LKML <linux-kernel@vger.kernel.org>,linux-rt-users <linux-rt-users@vger.kernel.org>,Steven Rostedt <rostedt@goodmis.org>,Thomas Gleixner <tglx@linutronix.de>,Carsten Emde <C.Emde@osadl.org>,John Kacur <jkacur@redhat.com>,Sebastian Andrzej Siewior <bigeasy@linutronix.de>,Daniel Wagner <daniel.wagner@suse.com>,Tom Zanussi <tom.zanussi@linux.intel.com>,Clark Williams <williams@redhat.com>,Pavel Machek <pavel@denx.de>,Joseph Salisbury <joseph.salisbury@oracle.com>,Luis Claudio R. Goncalves <lgoncalv@redhat.com>,Stable RT List <stable-rt@vger.kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594AE606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 594AE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=0uPJ3diw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1795982838; x=1796242038;
+	bh=5SSWVNuNS3Stx8l60lK/j1QsCO9uwKKJxU0qkBSiWvQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=0uPJ3diw1eofYQDObjRnT8SxIl2ImLwceTblBBi2hrM4jpZ2tCF5FnYDfsUnCzHFK
+	 w5vxSlAoJedcyiv1QYhHPMToGuOBYTnNI/2gP0YNddE9VUaosbCZz+tf20oogMQLdd
+	 LACoA42hsGGYrwwM/VBV1+iAeB3TaHRQ4MvCxYifAIPw4SzI6TgH4umn9pyJqr3ze6
+	 DR5KE3N/dCX4v6wHjtrd/P1TYPZxm1oD/rVcKzY7zx5OGbDLabdF95tiaaOTz6w87q
+	 15dzwDchdYXI3WlbB5WazvRNAZM4sfMZzMUxr1TkHvisAhdhrHTMpkv7Gd3CAAFgNL
+	 Pd2Bj5yWvuMuQ==
+Date: Sun, 29 Nov 2026 20:07:13 +0000
+To: yukuai@fygo.io
+From: Miroslav Cimerman <mc@raidlab.org>
+Cc: Song Liu <song@kernel.org>, Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, NeilBrown <neil@brown.name>, Mariusz Tkaczyk <mtkaczyk@kernel.org>, Kenta Akagi <k@mgml.me>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/8] md/raid1,raid10: fix writes acknowledged before a failure is recorded
+Message-ID: <2eTQR-lfskBqZ4Fi9JExtJWMv1IIOMR2cWzDoMGCWWB7ev4pmP339Dn0ZFQ9PCvjGxwkKVcwNI8YqfleLqF0jGuqA1Y2fgDBzLsuzsqIZ1I=@raidlab.org>
+In-Reply-To: <c3fedce6-7321-46cd-b3a8-e669894d05d0@fygo.io>
+References: <20261127003231.1180197-1-mc@raidlab.org> <c3fedce6-7321-46cd-b3a8-e669894d05d0@fygo.io>
+Feedback-ID: 232820807:user:proton
+X-Pm-Message-ID: 55394af14c24431fc1361581b600ecdff983c7e1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -38,26 +63,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello RT-list!
+Hi Kuai,
 
-I'm pleased to announce the 6.1.193-rt73 stable release.
+yu kuai <yukuai@fygo.io> wrote:
 
-You can get this release via the git tree at:
+> I don't think we should take this series for now. Device can fail at any =
+time,
+> we should not complicate already complex error paths for extreme cases wi=
+th little
+> benefit, specially no demonstrated correctness problem.
+>
+> Please separate actual bugs and keep the fixes minimal.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
+OK, I will drop patches 3 to 8 for now, and send patch 2 together with
+standalone fixes for the Sashiko findings and some additional bug
+fixes.
 
-  branch: v6.1-rt
-  Head SHA1: 778eef37cd31c67a42550ee7c302788a00629d37
+Some answers to your questions regarding the other patches:
 
-Or to build 6.1.193-rt73 directly, the following patches should be applied:
+3/8: You are right that the check after the wait does not close the
+     window. But I thought that an application that relies on the
+     return code of the write could notice the failure earlier in the
+     cases that the check catches.
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.1.tar.xz
+4/8: The write completes with success although no working device has
+     its data. Same motivation as 3/8: with the patch the application
+     gets the error from the write, not later from a read.
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.1.193.xz
+5-8/8: Each closes a window in which a write completes before md
+       records a failed device. If the array also loses another device
+       or power inside that window, reads can return the old data
+       although the write completed with success. These patches prevent
+       that.
 
-  https://www.kernel.org/pub/linux/kernel/projects/rt/6.1/patch-6.1.193-rt73.patch.xz
+Would you like me to send patch 1 as a standalone patch? It prevents a
+silent data loss: after a restart both disks assemble as in sync, and
+reads return the old data of a write that completed with success.
 
-
-Enjoy!
-Clark
+Miroslav
