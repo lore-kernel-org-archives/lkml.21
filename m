@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937264;
-	b=ftgnubh4Q1dpcyHS9mS8awgxalwa9VUbBu1hVEa0kf3d0yBRAaAQWCSf33NhMP2qbP4D
-	 Ghj585RW3DHfXMnYJpE1qGicRkIzJLx7HIUbcXyeh12+NV+2JsAlDWsB++e2UQNVxpixS
-	 l/fRuoo4YXUVWB8Ku21PkGTlVh1id9pD1vWWbWSiy30/G7jgaoEoNiN7Cmcq+yiNT2vY1
-	 1TvN14tRbMR2hqCYcdbuDWsAXp+RuworugpBXV/j3N+5TQ5SihlG4WFFI91woWCOOZLRn
-	 5FLCT+CAckGmqFCO1y2MLTo3gXtrpBEQfrYr53pmBGy2Lv52kJg0PVNxOZIZdByks2A==
+	t=1795937267;
+	b=Yb74yIj3sMhN4fcP4zCkfUELC7no6aKVehy4xKGCMXaKNSA080xrjuougaSUQpwfQV0h
+	 wRZarAK0mVfU0I1Nm7wqAz8pjlNHOYutr3A++ZTFAOWdQGxYEBKqhgyUIr3tR7OUXzTDz
+	 14XIfaLCLItUmZg39h8x6LOk2IvqlrxWqwRso6NnBvuT5JhgnQ9zQI+nXrKfni0w0Z0gK
+	 mIT4m26et87mweXRNbQg8pggBWzr64dQ3NO40ni6Hb1vBGkvlFRo/39wlTAb1QZG/L39Z
+	 z1GetlD+jJHBa8NpC4i5cWRjLofJfEwz70xI8SsKp6yMevhSrUhw6VQc1Ai4QWma58A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937267;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=IIxDUTjmHKuLGEPwvb9MoQyV0jh9qx9eaRowuYlwQDA=;
-	b=ROln+CCPeSrSAn/+YJ8vi2IhKmF2GOSAvgTfgclTH6L3mvio2u1nrcXroKAYx5wR1W0I
-	 uPIUOntY4acU/7ybejDplq0fZr+65vf6Fvhf9LZ/T1LN7mDp1ChQsnVfLCiMxBhKHRr9w
-	 NNwPpmd3Ogvzw+eI7ygLNLTosMI2/02wVTbXYlU/dl95RVyB1H53E5A/AeOefjaESDihR
-	 gF9llG6F+wmH6H09LG22zq3K17e3olR6LaXTEqil++dwdepvADeLFI5P1/YL2XmoFOkq7
-	 r327KeUapjiBR21yAU386cWwLfw3yAT6klLJRxtPruGRQs8NVVnQOL/9h/wlMCuGY+g==
+	bh=R8vcRu4Ge2Aq3BWBcgi6kNbBKSR9IQe2ZO2NoEbk7rg=;
+	b=g7phwYTYX3ACFkZDepOsgquysG3kQVpdIbIuEKu8rk6Q2TbrUSbksiII+eE5pW+XnCSw
+	 ijs6SpCcH7X/lhxYMc0iBzx6bYsZpJMbcYkjYzaDIO85VN9U+eFsnHpoMKJ/aEfGqcSTQ
+	 +lqWuMHR3MpEjgJvi2w4IYkMB2pKzGPRmmG+OIMihoNl+2IVUQt45uY5tQ+V9XR8aM3N4
+	 6kC2KLlRNtYQpEzlANifxs/MvjO4kR/7PGNN7JT7wzpH+I9PewJStQX2Bz+Wmq64vsV/a
+	 VPUbHGO73mN8iIfoI0p9SvjSogh/wm05xFSmpvvN13kBuT8bC51rUDpzwct4dQvTZBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Hbp3bAiR;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rUmptVAI;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=UoDq7BNO;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b="eNxG/YCn";
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC06606A33D
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:27:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BC06606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7DCD606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7DCD606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Hbp3bAiR;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=rUmptVAI
-DKIM-Signature: a=rsa-sha256; b=Hbp3bAiR2jHoDJQiAxudS7QxpGIkbAGFwyKkVCr1MM9QChvUsGqKXs67PsgRWsT2/uF5Myj19hSkoFoTD0kUx6xgljnFc/QkpZscWzbiYro0F0lDwhk1cCuD9KH9BPG1Y2e79C9QHk7qQdmQAsDPvh9rDGhZsf3ujhVOmPd4fjrgXbld5nZmx+PSjTKgbXhBbV5ce4i1Uj7uO212j/Y0ff9+3nK0XYJl4TQikIxAz2RZf4gSTw0gfXEFS7SwmgYTZ7ClvsRoEvhQKj2GTfgrAY7katjCQ84Kr3OEU3kgTicU5V7kYyiLKI2q5bsxR0+olLVN3PX6DJSUHzph61zkhQ==; s=purelymail3; d=atomlin.com; v=1; bh=cxhhqat/mahzigmhqJwJMejTqEnHjuaVHYL+NI0f2SE=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=rUmptVAISeDUgYp4Gh0LvJeqGBoKBTkl9zjvsPFjNfgl8b2lR8M1NwHsLBUyIJzvwhKjYxSFRILaV0A1MpdXUePe7MbMnRU/l5Y1ZpX2SR/RUs4UbRXMXpvX+rhP07Gjd+dH6RD3VYMY5NMwmfKcAurChB4930Eiv5/FUu8R/N8+9x6Tdyb/5NfGeOOZr3TDXR5fFhYnw+flX/30wGo2qjtxBEs5SR/LUCZWLa4SFt4V2NVHNstBVVcZ6WHpfd55t8k8f+MuNlk6Q5x0pL0LcfwgWTSNkFy8aqTBAocxUC/8wqo3QFLny1dDSBgNbWCVsGaZOu0x5mJKfDdKSCgJ4A==; s=purelymail3; d=purelymail.com; v=1; bh=cxhhqat/mahzigmhqJwJMejTqEnHjuaVHYL+NI0f2SE=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=UoDq7BNO;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=eNxG/YCn
+DKIM-Signature: a=rsa-sha256; b=UoDq7BNO72BrmVa+DhuMtafVuSSXpHXwjCJ6bqsboWH11u3ZCTdYO79sHIACPZXU3IdEoDax4SavqtIcoFSrgPBwrVEohB1qoV7fQVHNuPfGYo2rlCOyYJXka3OQ27myQmuvjxg4jQGV0NG+HfwzBvgY2y6OLGwD6BRZi8DrJP5y83sMBy5ucvBI0Lw/fHhayyxRxMCCescOSX69mWTgrYNaOwWjilLjOEBzAyvHTG9o6y4dlD6FV5H5xP58kFdqbSpL7lvjeigL9Z1ZHaJycbBys0ofgfMwifcjvuN3cM3MeEmlVWQZRIoaG1zG+L6tQlEoRUqbv0SOcvJkbOGocw==; s=purelymail3; d=atomlin.com; v=1; bh=DNg1VblgZ54Dh5eRQzIdkxrEwkqog5Basv3Sj99LtX4=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=eNxG/YCnWc0XO8m09H/LF6Yv9MIZGbRxMGEBTIqcecldz2y4rJ+exsnYksDY/NnpDJzqD4RVVrUWAeCkhlGki8U/hlI9M/yYd1fnvV8b+js9s3s2tFf8Wps94yskH19qe7wenJ0/dic+oiqWk2Heenu3GTKdOS3AB0b7fiU91o22JRXWxKBrTgqlo3YdWm0ZDHUxiW74H8MSLjJB2IB3XEjn/I9z4Q37+rfbxsPTTHgZzXXEs6plB/ZVeVnuEp2bijZ1L1KXll7YlpbJnpKaCTLopexN56ENVy3s5OhXdzNclnJV2ZkMItRjFxNDXMMaUlOU8U9AXEGoSnLyw9WtSw==; s=purelymail3; d=purelymail.com; v=1; bh=DNg1VblgZ54Dh5eRQzIdkxrEwkqog5Basv3Sj99LtX4=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-kernel@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1116906477;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1070021404;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Sun, 29 Nov 2026 07:26:13 +0000 (UTC)
+          Sun, 29 Nov 2026 07:26:16 +0000 (UTC)
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: axboe@kernel.dk,
 	tglx@kernel.org,
@@ -82,9 +82,9 @@ Cc: atomlin@atomlin.com,
 	linux-fsdevel@vger.kernel.org,
 	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v17 07/10] virtio-fs: honour isolcpus=managed_irq in queue mapping
-Date: Sun, 29 Nov 2026 02:26:07 -0500
-Message-ID: <20261129072612.257915-2-atomlin@atomlin.com>
+Subject: [PATCH v17 10/10] genirq/affinity: Confine pre and post vectors to housekeeping CPUs
+Date: Sun, 29 Nov 2026 02:26:10 -0500
+Message-ID: <20261129072612.257915-5-atomlin@atomlin.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129045436.255364-1-atomlin@atomlin.com>
 References: <20261129045436.255364-1-atomlin@atomlin.com>
@@ -101,176 +101,152 @@ Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 Content-Type: text/plain; charset=UTF-8
 
-Since commit df28040c7f24 ("virtio_fs: store actual queue index in
-mq_map"), fs->mq_map is zero-initialised to 0 (VQ_HIPRIO, the
-forget-only virtqueue) while virtio_fs_map_queues() populates entries
-only for CPUs in get_vq_affinity(). When isolcpus=3Dmanaged_irq restricts
-managed interrupt affinity to housekeeping CPUs, isolated CPUs remain at
-VQ_HIPRIO; requests submitted from them are treated as forget objects by
-virtio_fs_hiprio_done_work() and freed via kfree() without calling
-fuse_request_end(), corrupting slab state and hanging the caller.
+From: Ionut Nechita <ionut.nechita@windriver.com>
 
-Cap fs->num_request_queues to the HK_TYPE_MANAGED_IRQ housekeeping CPU
-count when enabled (or num_possible_cpus() otherwise), use
-group_mask_cpus_evenly() in the software fallback path, and spread any
-unmapped possible CPUs across active request queues so every possible
-CPU maps to a valid VQ_REQUEST queue.
+The managed IRQ affinity spreading for isolcpus=3Dmanaged_irq restricts the
+affinity of managed interrupt vectors to housekeeping CPUs. However, the
+reserved vectors that do not participate in managed affinity spreading,
+namely affd->pre_vectors (such as the NVMe admin completion queue) and
+trailing affd->post_vectors, are still initialised unconditionally from
+irq_default_affinity, which by default spans all CPUs including isolated
+ones.
 
+Although these reserved vectors are not marked managed, on a freshly
+probed device an admin queue interrupt can still be delivered to an
+isolated CPU before user space has a chance to re-steer it. On PREEMPT_RT
+this stray threaded interrupt wakeup on an isolated core directly
+perturbs latency-critical workloads.
+
+When HK_TYPE_MANAGED_IRQ is enabled, confine these reserved pre/post
+vectors to the intersection of irq_default_affinity and the housekeeping
+mask (falling back to the housekeeping mask if that intersection contains
+no online CPUs). This keeps unmanaged device queues off isolated CPUs
+from the moment of allocation while still honouring irqaffinity=3D when
+configured, and leaves behaviour unchanged when managed_irq isolation is
+disabled. Update the managed_irq documentation to reflect this behaviour.
+
+Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
+Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
 Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 ---
- fs/fuse/virtio_fs.c | 98 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 75 insertions(+), 23 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |  3 +-
+ Documentation/core-api/irq/managed_irq.rst    |  9 ++++--
+ kernel/irq/affinity.c                         | 28 +++++++++++++++++--
+ 3 files changed, 34 insertions(+), 6 deletions(-)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index d247a02cdca9..5afe98c8ed1d 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -9,6 +9,7 @@
- #include <linux/pci.h>
- #include <linux/interrupt.h>
- #include <linux/group_cpus.h>
-+#include <linux/sched/isolation.h>
- #include <linux/memremap.h>
- #include <linux/module.h>
- #include <linux/virtio.h>
-@@ -923,40 +924,88 @@ static void virtio_fs_requests_done_work(struct work_=
-struct *work)
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentatio=
+n/admin-guide/kernel-parameters.txt
+index c5bf9db3d8aa..6c99620a43ea 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -2827,7 +2827,8 @@ Kernel parameters
+ =09=09=09  In the block layer (blk-mq), device queue allocation
+ =09=09=09  and CPU-to-queue mappings are restricted to
+ =09=09=09  housekeeping CPUs. For devices using managed
+-=09=09=09  interrupts, hardware completion interrupts are routed
++=09=09=09  interrupts, hardware completion interrupts and any
++=09=09=09  associated reserved pre/post vectors are routed
+ =09=09=09  exclusively to housekeeping cores, shielding isolated
+ =09=09=09  CPUs from I/O interruptions even if they initiated the
+ =09=09=09  request.
+diff --git a/Documentation/core-api/irq/managed_irq.rst b/Documentation/cor=
+e-api/irq/managed_irq.rst
+index 850f4a7f9762..4ad5b273f245 100644
+--- a/Documentation/core-api/irq/managed_irq.rst
++++ b/Documentation/core-api/irq/managed_irq.rst
+@@ -56,7 +56,9 @@ queue allocation and managed interrupt affinity strictly =
+to housekeeping CPUs
+ (the CPUs outside the specified isolated mask).
 =20
- static void virtio_fs_map_queues(struct virtio_device *vdev, struct virtio=
-_fs *fs)
- {
--=09const struct cpumask *mask, *masks;
--=09unsigned int q, cpu, nr_masks;
-+=09const struct cpumask *mask, *constraint;
-+=09unsigned int q, idx, cpu, nr_masks;
-+=09unsigned long *active_vqs;
-+=09struct cpumask *masks;
-+=09cpumask_var_t mapped;
-+
-+=09active_vqs =3D bitmap_zalloc(fs->num_request_queues, GFP_KERNEL);
-+=09if (!active_vqs)
-+=09=09goto fallback;
-+
-+=09if (!zalloc_cpumask_var(&mapped, GFP_KERNEL))
-+=09=09goto free_active_vqs;
-+
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09constraint =3D housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-+=09else
-+=09=09constraint =3D cpu_possible_mask;
+ Isolated CPUs are excluded when computing the managed interrupt affinity m=
+asks
+-and vector limits. In the block layer (blk-mq), isolated CPUs share hardwa=
+re
++and vector limits, and any unmanaged pre/post reserved vectors allocated
++alongside them are confined to housekeeping CPUs (intersected with irqaffi=
+nity=3D
++when configured). In the block layer (blk-mq), isolated CPUs share hardwar=
+e
+ queues owned by housekeeping CPUs so that completion interrupts never targ=
+et
+ isolated cores, and offlining the last housekeeping CPU serving an active
+ isolated CPU is rejected.
+@@ -94,8 +96,9 @@ The following examples assume a system with 8 CPUs.
+   and the kernel command line includes:
+   "irqaffinity=3D0,1 isolcpus=3Ddomain,2-7 isolcpus=3Dmanaged_irq,1-3,5-7"=
+.
+   The MSI-X device exposes 5 interrupts: 3 management interrupts and 2 que=
+ue
+-  interrupts. The management interrupts follow the irqaffinity=3D setting.=
+ The
+-  queue interrupts are spread strictly across the housekeeping CPUs (0 and=
+ 4)::
++  interrupts. The management interrupts are confined to the intersection o=
+f
++  irqaffinity=3D and the housekeeping mask (CPU0). The queue interrupts ar=
+e
++  spread strictly across the housekeeping CPUs (0 and 4)::
 =20
- =09/* First attempt to map using existing transport layer affinities
- =09 * e.g. PCIe MSI-X
- =09 */
- =09if (!vdev->config->get_vq_affinity)
--=09=09goto fallback;
-+=09=09goto map_software;
-=20
- =09for (q =3D 0; q < fs->num_request_queues; q++) {
- =09=09mask =3D vdev->config->get_vq_affinity(vdev, VQ_REQUEST + q);
- =09=09if (!mask)
--=09=09=09goto fallback;
-+=09=09=09goto map_software;
-=20
--=09=09for_each_cpu(cpu, mask)
--=09=09=09fs->mq_map[cpu] =3D q + VQ_REQUEST;
-+=09=09for_each_cpu_and(cpu, mask, constraint) {
-+=09=09=09fs->mq_map[cpu] =3D VQ_REQUEST + q;
-+=09=09=09cpumask_set_cpu(cpu, mapped);
-+=09=09}
- =09}
-=20
--=09return;
--fallback:
--=09/* Attempt to map evenly in groups over the CPUs */
--=09masks =3D group_cpus_evenly(fs->num_request_queues, &nr_masks);
--=09/* If even this fails we default to all CPUs use first request queue */
--=09if (!masks) {
--=09=09for_each_possible_cpu(cpu)
--=09=09=09fs->mq_map[cpu] =3D VQ_REQUEST;
--=09=09return;
--=09}
-+=09for_each_cpu(cpu, mapped)
-+=09=09__set_bit(fs->mq_map[cpu] - VQ_REQUEST, active_vqs);
-=20
--=09for (q =3D 0; q < fs->num_request_queues; q++) {
--=09=09for_each_cpu(cpu, &masks[q % nr_masks])
--=09=09=09fs->mq_map[cpu] =3D q + VQ_REQUEST;
-+=09goto map_unassigned;
-+
-+map_software:
-+=09cpumask_clear(mapped);
-+=09masks =3D group_mask_cpus_evenly(fs->num_request_queues, constraint,
-+=09=09=09=09       &nr_masks);
-+=09if (!masks)
-+=09=09goto free_mapped;
-+
-+=09for (idx =3D 0; idx < nr_masks; idx++) {
-+=09=09q =3D fs->num_request_queues - 1 -
-+=09=09    ((fs->num_request_queues - 1 - idx) % nr_masks);
-+
-+=09=09for_each_cpu(cpu, &masks[idx]) {
-+=09=09=09fs->mq_map[cpu] =3D VQ_REQUEST + q;
-+=09=09=09cpumask_set_cpu(cpu, mapped);
-+=09=09}
-+=09=09__set_bit(q, active_vqs);
- =09}
- =09kfree(masks);
-+
-+map_unassigned:
-+=09if (bitmap_empty(active_vqs, fs->num_request_queues))
-+=09=09goto free_mapped;
-+
-+=09q =3D find_first_bit(active_vqs, fs->num_request_queues);
-+=09for_each_cpu_andnot(cpu, cpu_possible_mask, mapped) {
-+=09=09fs->mq_map[cpu] =3D VQ_REQUEST + q;
-+=09=09q =3D find_next_bit_wrap(active_vqs, fs->num_request_queues,
-+=09=09=09=09       q + 1);
-+=09}
-+
-+=09free_cpumask_var(mapped);
-+=09bitmap_free(active_vqs);
-+=09return;
-+
-+free_mapped:
-+=09free_cpumask_var(mapped);
-+free_active_vqs:
-+=09bitmap_free(active_vqs);
-+fallback:
-+=09/* If even this fails we default to all CPUs use first request queue */
-+=09for_each_possible_cpu(cpu)
-+=09=09fs->mq_map[cpu] =3D VQ_REQUEST;
+     /proc/irq/47/effective_affinity_list:0
+     /proc/irq/47/smp_affinity_list:0
+diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
+index a4bbcaafbe36..e1d64657a3c3 100644
+--- a/kernel/irq/affinity.c
++++ b/kernel/irq/affinity.c
+@@ -16,6 +16,30 @@ static void default_calc_sets(struct irq_affinity *affd,=
+ unsigned int affvecs)
+ =09affd->set_size[0] =3D affvecs;
  }
 =20
- /* Virtqueue interrupt handler */
-@@ -1000,7 +1049,7 @@ static int virtio_fs_setup_vqs(struct virtio_device *=
-vdev,
- =09 * the multi-queue mapping and interrupt affinities
- =09 */
- =09struct irq_affinity desc =3D { .pre_vectors =3D VQ_REQUEST };
--=09unsigned int i;
-+=09unsigned int i, max_queues;
- =09int ret =3D 0;
-=20
- =09virtio_cread_le(vdev, struct virtio_fs_config, num_request_queues,
-@@ -1008,9 +1057,12 @@ static int virtio_fs_setup_vqs(struct virtio_device =
-*vdev,
- =09if (fs->num_request_queues =3D=3D 0)
- =09=09return -EINVAL;
-=20
--=09/* Truncate nr of request queues to nr_cpu_id */
--=09fs->num_request_queues =3D min_t(unsigned int, fs->num_request_queues,
--=09=09=09=09=09nr_cpu_ids);
-+=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ))
-+=09=09max_queues =3D cpumask_weight(housekeeping_cpumask(HK_TYPE_MANAGED_I=
-RQ));
-+=09else
-+=09=09max_queues =3D num_possible_cpus();
++/**
++ * irq_set_reserved_mask - Populate affinity mask for reserved pre/post ve=
+ctors
++ * @dst:=09Destination cpumask to populate
++ * @hk_mask:=09Housekeeping cpumask for HK_TYPE_MANAGED_IRQ
++ * @hk_enabled:=09True when HK_TYPE_MANAGED_IRQ isolation is active
++ *
++ * Confine unmanaged pre/post vectors (e.g. the NVMe admin queue) to
++ * housekeeping CPUs while still honouring irq_default_affinity when the
++ * intersection contains at least one online CPU.
++ */
++static void irq_set_reserved_mask(struct cpumask *dst,
++=09=09=09=09  const struct cpumask *hk_mask,
++=09=09=09=09  bool hk_enabled)
++{
++=09if (!hk_enabled) {
++=09=09cpumask_copy(dst, irq_default_affinity);
++=09=09return;
++=09}
 +
-+=09fs->num_request_queues =3D min(fs->num_request_queues, max_queues);
- =09fs->nvqs =3D VQ_REQUEST + fs->num_request_queues;
- =09fs->vqs =3D kzalloc_objs(fs->vqs[VQ_HIPRIO], fs->nvqs);
- =09if (!fs->vqs)
++=09if (!cpumask_and(dst, irq_default_affinity, hk_mask) ||
++=09    !cpumask_intersects(dst, cpu_online_mask))
++=09=09cpumask_copy(dst, hk_mask);
++}
++
+ /**
+  * irq_create_affinity_masks - Create affinity masks for multiqueue spread=
+ing
+  * @nvecs:=09The total number of vectors
+@@ -65,7 +89,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_=
+affinity *affd)
+=20
+ =09/* Fill out vectors at the beginning that don't need affinity */
+ =09for (curvec =3D 0; curvec < affd->pre_vectors; curvec++)
+-=09=09cpumask_copy(&masks[curvec].mask, irq_default_affinity);
++=09=09irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
+=20
+ =09/*
+ =09 * Spread on present CPUs starting from affd->pre_vectors. If we
+@@ -104,7 +128,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct ir=
+q_affinity *affd)
+ =09else
+ =09=09curvec =3D affd->pre_vectors + usedvecs;
+ =09for (; curvec < nvecs; curvec++)
+-=09=09cpumask_copy(&masks[curvec].mask, irq_default_affinity);
++=09=09irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
+=20
+ =09/* Mark the managed interrupts */
+ =09for (i =3D affd->pre_vectors; i < nvecs - affd->post_vectors; i++)
 --=20
 2.55.0
 
