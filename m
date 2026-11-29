@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977363;
-	b=yfxLp/4UtG5DE3E9mwRazY4qvrkaMfiY3Isy6XzRMcwmvXIFJwk4SCbholeA/UJ0qBZz
-	 6YmA7gX55JSnLMyZtU5IJx0+Zh29kYpy/6sNgMQfaJJmOdHaFUWTxOzc1t5cXZ5xs+5rb
-	 spZ02yR60VC6ygPkA+yb9FYvOB4h2XlfomZF3k3wtA+0n1SxwmrNUX8d2lZuKFSebInFy
-	 0ei8C7luXNNNEWnhhSgx3V5oZLFPziCQjtca+yOcHgVm3MMClwolX1UCk0mXY22+q7lKE
-	 YUHzNiGPNYN5EZBxJCcICVoaQ41oEppxOU+fxGPcZCEijXUVM/YadZh1sV0rfPOiV7A==
+	t=1795977365;
+	b=yvYfA+8pYNYMq2HZpklXYof2D1I29zCRLK6n8V87n4VFZV7PbBtMmh25ZRMV9eBKLdjO
+	 hkKVU7se5uNj1Mdj8et8LqMpLUdXsMBfGRgwgN27dUXUdBxwqY1/vVx3cUZSKn96FDqdX
+	 6IvuGe54ifUMmL3Q84ux2tnAXGsZ7pJiEZf08OkfwfkEs/9b4UdLuZluwzWXJCC3YlYbT
+	 /HNCnx3lwP/lxY1oCEJmV8P+EsEk46xyxgyZlu9mP9vlKn7TCSodHybBkdGT/cDXsCb5R
+	 BHMOTyAbhzvXbAzKf3W6iVW71fvtvAi050Wsq5GAv13VTSbrIa3OrE54sc9eq6m1jqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977365;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+O2GBqH4AtNpEhLN/wm8G+mH0oiuOxFtMBw4u3xFap4=;
-	b=AVbgDIiclzmscV98AGJV1TZE+EhelbCFuee0bw9+7zIVMahDN7it0Em2U8xwe+FAzc63
-	 2aMEP4C/1QZnqNeyniPgEOkYiw9DvR4FuzPSIATwRgnS1cpM9hHhSlW0D7/W2CVFjNHjC
-	 bNxYAosFo1oKAt1mubKbPxT6oGV3Ilogd0Ktqk9qA0WF9A6sAKBF5BflKTlqhykzRZOLV
-	 +/6XKEM19y7EvO0qH2bho69BmjRxvkrDVdeO84pfqUUErrDhdke/GZCotHYmBLw9U/y/L
-	 d4+lkPF7pgl8Sz6ohq+kaMAKKM702UbnfgFrTm4UskzSg1EmmkL3vMSCJs6cGj/z9Ew==
+	bh=EQXOLyTqH3t+R9+uY5VzXm+B3ATYpL9iS+B5Dh3JAFY=;
+	b=tvutQMdnnremEgQV84txG0ba+SVzQK7U/Vlsez9WbYwgPQ/sLsWb/mrfa4DcqNr14Qgl
+	 HyN2byAqRbDivC43mcbSBQB0fZhRluaYGxiYeH3tXDKttBtjTcP4+F9ZQcfoEoOwV3gXm
+	 Bgzyh4vZaeZsMsY5EnUC91I10QW2d14W96ZMLSFZLJQg1WsTeCyyq7eCPphlRyfdPcyp4
+	 u8CotqmmrxHBGsLFK6QB1QK2wcWshyzjHwtYKah7z1IL5HmKx1y74kPakzvPyJvmXUbNP
+	 sOgGGcilmpqgqS6wVGHnfhhJjUrTPs8Kfjs2tJXTdTFdovw71ullck9MZkCrn74tqog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t6irD41m;
-	arc=none smtp.remote-ip=95.215.58.177
-Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=th1e26WC;
+	arc=none smtp.remote-ip=91.218.175.225
+Received: from mta0.migadu.com (out-225.mta0.migadu.com [91.218.175.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D613606A33A
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D613606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CAC606A68F
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CAC606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t6irD41m
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=th1e26WC
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ncOOK6JyypZCAnH3ny/bc7aTVkOBIfxVMsunmowZ658=;
+DKIM-Signature: a=rsa-sha256; bh=o9tV5SLbWyr+/CMR6/quYXiLR8FQmHMRNb0u0jBM/4E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795977361; v=1; x=1796582161;
- b=t6irD41m/yQ3ANAZWD/N+vBzYFalv8MS2W85xyzqngqJg3ALPRIt5Pda/gw8eDmeWxXKCYxN
- 1wQ5eMTsoYSJAWY2MRFZDSYlpWTsKr3WV545qsdg8KngaOHOmOtn2W77ePpL3tRtRwaqDiQ3VEo
- ZH1Q1nP3R/KTIg20k9BLkmdA=
+ t=1795977363; v=1; x=1796582163;
+ b=th1e26WCaTGDXApWfzyEMHBAB54go8pWGFRLgsHXpHeBSkmzc0GPDwmDWGij611He/ayWAon
+ 1+tiYmMasbRE973YsisLA39LD750n++qT+xozwlkroeM6PhRJynAcJBFru0PIg6UAo9uDhF8ZSY
+ OX414TLIW6/t+4d0Rim9MmvM=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b9f44feb3edf7841;
-	Sun, 29 Nov 2026 18:36:01 +0000
-X-Mizu-Trace-ID: b9f44feb3edf7841
+Received: by smtp.migadu.com with ESMTPS id 166a31aad597ddf0;
+	Sun, 29 Nov 2026 18:36:02 +0000
+X-Mizu-Trace-ID: 166a31aad597ddf0
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -64,9 +64,9 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 6/9] selftests/cgroup: test cgroup.kill in a threaded cgroup
-Date: Sun, 29 Nov 2026 10:35:21 -0800
-Message-ID: <20261129183524.1052436-7-shakeel.butt@linux.dev>
+Subject: [PATCH 7/9] cgroup: factor out cgroup_kn_break_active() and cgroup_kn_unbreak_active()
+Date: Sun, 29 Nov 2026 10:35:22 -0800
+Message-ID: <20261129183524.1052436-8-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261129183524.1052436-1-shakeel.butt@linux.dev>
 References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
@@ -81,105 +81,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Check that writing cgroup.kill in a threaded cgroup fails with EOPNOTSUPP
-and kills nothing, and that the thread root can still kill a process whose
-thread was moved into the threaded cgroup.
-
-This is existing behavior. The next patches change how cgroup.kill checks
-for threaded cgroups, and this test shows that the behavior stays the
-same.
+Move the part of cgroup_kn_lock_live() that runs before cgroup_mutex into
+cgroup_kn_break_active(). It pins the cgroup and drops the node's active
+reference. cgroup_kn_unbreak_active() undoes it. Later patches use them in
+writes that don't take cgroup_mutex. No functional change.
 
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- tools/testing/selftests/cgroup/test_kill.c | 68 ++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
+ kernel/cgroup/cgroup.c | 52 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 37 insertions(+), 15 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/test_kill.c b/tools/testing/selftests/cgroup/test_kill.c
-index 756bc7193d4b..d3fab2ba732b 100644
---- a/tools/testing/selftests/cgroup/test_kill.c
-+++ b/tools/testing/selftests/cgroup/test_kill.c
-@@ -471,6 +471,73 @@ static int test_cgkill_exited_leader_migrated(const char *root)
- 	return ret;
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 73da6bfb9ebf..e16595905edf 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -1640,6 +1640,37 @@ static u32 cgroup_calc_subtree_ss_mask(u32 subtree_control, u32 this_ss_mask)
+ 	return cur_ss_mask;
  }
  
 +/*
-+ * cgroup.kill is refused in a threaded cgroup, as killing is directed at
-+ * whole processes.  The thread root can still kill a process whose thread
-+ * was moved into the threaded cgroup.
++ * Pin the cgroup of @kn and drop @kn's active reference, so that removing the
++ * cgroup doesn't wait for the caller.  The cgroup stays accessible but can go
++ * offline at any time: the caller checks cgroup_is_dead() under a lock that
++ * removal also takes.  Undo with cgroup_kn_unbreak_active(), or
++ * cgroup_kn_unlock() if cgroup_mutex is held.
 + */
-+static int test_cgkill_threaded(const char *root)
++static struct cgroup *cgroup_kn_break_active(struct kernfs_node *kn)
 +{
-+	char *parent = NULL, *threaded = NULL;
-+	int ret = KSFT_FAIL;
-+	pid_t pid = -ESRCH;
++	struct cgroup *cgrp;
 +
-+	parent = cg_name(root, "cg_test_kill_thread_root");
-+	if (!parent)
-+		goto cleanup;
++	if (kernfs_type(kn) == KERNFS_DIR)
++		cgrp = kn->priv;
++	else
++		cgrp = kn_priv(kn);
 +
-+	threaded = cg_name(parent, "threaded");
-+	if (!threaded)
-+		goto cleanup;
-+
-+	if (cg_create(parent) || cg_create(threaded))
-+		goto cleanup;
-+
-+	if (cg_write(threaded, "cgroup.type", "threaded"))
-+		goto cleanup;
-+
-+	pid = cg_run_nowait(parent, child_fn, NULL);
-+	if (pid < 0 || cg_wait_for_proc_count(parent, 1))
-+		goto cleanup;
-+
-+	if (cg_write_numeric(threaded, "cgroup.threads", pid))
-+		goto cleanup;
-+
-+	if (cg_write(threaded, "cgroup.kill", "1") != -EOPNOTSUPP)
-+		goto cleanup;
-+
-+	/*
-+	 * The refused write must not kill the child.  A SIGKILL from it would
-+	 * end the child well within this delay.
-+	 */
-+	usleep(100000);
-+	if (waitpid(pid, NULL, WNOHANG)) {
-+		pid = -ESRCH;
-+		goto cleanup;
-+	}
-+
-+	if (cg_kill_wait(parent))
-+		goto cleanup;
-+
-+	if (cg_read_strcmp_wait(parent, "cgroup.events", "populated 0\n"))
-+		goto cleanup;
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	if (pid > 0) {
-+		kill(pid, SIGKILL);
-+		wait_for_pid(pid);
-+	}
-+	if (threaded)
-+		cg_destroy(threaded);
-+	if (parent)
-+		cg_destroy(parent);
-+	free(threaded);
-+	free(parent);
-+	return ret;
++	/* ensure @cgrp stays accessible and break the active_ref protection */
++	if (!cgroup_tryget(cgrp))
++		return ERR_PTR(-ENODEV);
++	kernfs_break_active_protection(kn);
++	return cgrp;
 +}
 +
- #define T(x) { x, #x }
- struct cgkill_test {
- 	int (*fn)(const char *root);
-@@ -482,6 +549,7 @@ struct cgkill_test {
- 	T(test_cgkill_clone_into_killed),
- 	T(test_cgkill_exited_leader),
- 	T(test_cgkill_exited_leader_migrated),
-+	T(test_cgkill_threaded),
- };
- #undef T
++/* undo cgroup_kn_break_active() */
++static void cgroup_kn_unbreak_active(struct kernfs_node *kn,
++				     struct cgroup *cgrp)
++{
++	kernfs_unbreak_active_protection(kn);
++	cgroup_put(cgrp);
++}
++
+ /**
+  * cgroup_kn_unlock - unlocking helper for cgroup kernfs methods
+  * @kn: the kernfs_node being serviced
+@@ -1660,9 +1691,7 @@ void cgroup_kn_unlock(struct kernfs_node *kn)
+ 		cgrp = kn_priv(kn);
  
+ 	cgroup_unlock();
+-
+-	kernfs_unbreak_active_protection(kn);
+-	cgroup_put(cgrp);
++	cgroup_kn_unbreak_active(kn, cgrp);
+ }
+ 
+ /**
+@@ -1688,26 +1717,19 @@ struct cgroup *cgroup_kn_lock_live(struct kernfs_node *kn, bool drain_offline)
+ 	struct cgroup *cgrp;
+ 	int ret;
+ 
+-	if (kernfs_type(kn) == KERNFS_DIR)
+-		cgrp = kn->priv;
+-	else
+-		cgrp = kn_priv(kn);
+-
+ 	/*
+ 	 * We're gonna grab cgroup_mutex which nests outside kernfs
+ 	 * active_ref.  cgroup liveliness check alone provides enough
+-	 * protection against removal.  Ensure @cgrp stays accessible and
+-	 * break the active_ref protection.
++	 * protection against removal.
+ 	 */
+-	if (!cgroup_tryget(cgrp))
+-		return ERR_PTR(-ENODEV);
+-	kernfs_break_active_protection(kn);
++	cgrp = cgroup_kn_break_active(kn);
++	if (IS_ERR(cgrp))
++		return cgrp;
+ 
+ 	if (drain_offline) {
+ 		ret = cgroup_lock_and_drain_offline(cgrp);
+ 		if (unlikely(ret)) {
+-			kernfs_unbreak_active_protection(kn);
+-			cgroup_put(cgrp);
++			cgroup_kn_unbreak_active(kn, cgrp);
+ 			return ERR_PTR(ret);
+ 		}
+ 	} else {
 -- 
 2.53.1-Meta
 
