@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795985274;
-	b=Iy5dGu6PgKG4aSCqI1OepoIL8wTSeduuv4eFfIXZTUNXxEUbH76u0BLjzX2497gtgNEp
-	 jCTUMuRYsTVdsHriN7MV6VFg0LT/7ygJ2WYLmft9bF9KDldxMyRfQj9hyFAnmtnFZga14
-	 0pfS5lt7wl98quuX31u5Bc8P1+ITK4IBG8JRMl379xJAy0diwKeKIeN0CCyK4vTPGRrP2
-	 PAPIZEZ/8WY8CyUS1vMAheghWUr63luHKYoeaTLU1XXzy6l8MBrkqhA7bc9s/BkP1g6/D
-	 OIrVUclGgLSayCx+MdBrZoge2MqFUMIIoMN3By20b7DqWXvNs7D3J55qYWKJLKcZC/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795985274;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795985422;
+	b=J5hGAf+V4eQR6IJBGztWNsPD6pzRiXo5NI5BZDb4Bk2r8iIrhsGCm6suFL/I2CH8Kkk0
+	 /Bda2wA0GbPyWo0Kdy1ddLSGmpb1OUvGb+zwZqTrBn+k5Adl3xCvUNUHqXM4CytvVguJ+
+	 wPhYGZPK9o88OOb+eS8PgIMJxUsWE7dkvRZvzVeg118EgbUplIu/H+2BHKtgySEPmYk8y
+	 qmvXYHzpqdbBeX0w2GKf76KxwxPnXIZlnKcUMSMDjV2zr0c0OV1ryhnLbSDxMKOI48XyR
+	 UXRH65CsqaPxLF6pxbBLBvA1zPLRnSNU0lP3qAA2XKsh9oSbU5RxEnGyh8/twWsdNQA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795985422;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=RMQXWsRPmpsE7gFgPXuL1Ql1/yGU055GY56e0Hvfqj0=;
-	b=BqJXmEYdJDLNnYNSPj1k6k3Pjw6ZVpQCYEuDcTsBRE/EkgwlEF5Id+nb1dIZwrn6ctaP
-	 UcJe8XJ2tOp8jwBkf3Kewo/mt0nIysvbagRPxuarpG8eMsjJF60y6JOAe+vsDUJnO9wru
-	 KPXvMx6v96WDCeqItIdQr9LtFclIV8+2xcv1ApJtQk/7fZamWCOF9FYob9EE8KuMrmuJg
-	 +2Q9ZHCMEQmragwuxqyHse+myoMm/VgXpmotdW+bFzuVoNq+8YnMUwBOtxMaSnBalCqyk
-	 wP2XiHfZVxgo1qhSXTKB4NcfJtyJSs7SVW94h/RZ64/ozgsKdWFof0vtwfdnd7I/mLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rIVFcBVWHzmBKjJmlHw4Xft9KMriatAB3nThKox5rgQ=;
+	b=5Ri/f2w5i6+R5H82QwFs6WsHRMoH2CjdlRLdWYg2UeKrLRk3FqI3psQMEXzJhAJzorbj
+	 TrW+t+bTKy4O3L2UyVXd2UHUOLPuZl/clitjOTQXdULX7Pv9Cd75/dfG6Bam7gf+kWxCb
+	 jztIEqGeD0RJ0Zls4onqxh15HlIkl5f1Ro7q96BTW54KvoeL/aJhq7GUj8QW7srzU0meO
+	 21OUE99eZ/dj7ZPhunY/4WKcBG8IXG6fH3/kR4+FDdc3fbzbC7oTTO00kY9kq0Aebr8T8
+	 ioDxJBLwBPAgdQU5VadxHNR+9XKmBDlWv9+lJ3UvIjjZUpgXqh1drdiMQXh3MW9J6IQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHDA3we5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.169
-Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJ9+3eRX;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E36606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:47:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E36606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9563606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9563606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GHDA3we5
-Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5eafaeb8684so2902071e0c.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:47:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795985273; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iH1yrxA1FRbNjt4IrjWroXk3dmBRUC8YkGJ9OPrb89sW38uqBbBppsE09IastitahZ
-         FZRJOB2EsIk9GJ9Ib83z000HTU8L7/ood1gkW+U0nOpILLrLC4SbWAKXf3tP0D+OCVXH
-         D2pElPp3EXvrjEJ2awNkz594WGYHniJji3oCn5QpVoCJc1OEPwOj1EEiNiOl7Um3orr1
-         2CEsTvIrEYyZF8/qxjCtYkPDG7ahpWtHujCJdL7K6kDU7xH5dW73tq72kVq7UQShGh8u
-         3N4wnGlp4UsOlWxspkWD7E2U7bNzs0FW3AkXmgMzsjs0Nxfe06EqUxvGJcFJ0tGeU5lH
-         afgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=RMQXWsRPmpsE7gFgPXuL1Ql1/yGU055GY56e0Hvfqj0=;
-        fh=uR7X+0EDRNR51ft/EbaSzg36x59EvdGQ0kbNGue7cvE=;
-        b=JE7wfzxEF3PUTwsU8y6msTY4wSyGiySTYYQiyaXnwHN5PyxD0jIeI0ROx4VJwGiQjB
-         iPN1bxk6tZ/uo6OcfhOqMvqZifh3sWheVqEpsI7TdWCN7HiiNv82wtf3dBZek317mBT5
-         aD5he7waR6Ht1Q2cU9pd1RtVPaZCYticx1O6hu1QueJ7BJq+IO5hDqbrTLmV1B/GAxx1
-         OUby1oLN2plT7byY4uR90n4033lTyJks6shAvjkfxmSWRcKcyo2Vfy5czlaN8fO7vbQB
-         a9XnnkWlFoRwxBqn0AejXTwA+hljQ0rxHIFLbo7LdpXCxFukJASS4GY1vEqsKo7l+N3k
-         h0rw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uJ9+3eRX
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a357b1c649so5555943f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:50:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795985273; x=1796590073; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795985420; x=1796590220; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RMQXWsRPmpsE7gFgPXuL1Ql1/yGU055GY56e0Hvfqj0=;
-        b=GHDA3we56qmUNwiK4W8G3TZ8/29s2u3N/RaW39HZjHqLsiVhpxrcOwpiQe6uwpBNd5
-         NwtCP1EsYj9fabAjaaCL9G3U4EJ7xS+RnwdQRXJSLkm8gEFuA7Cr1YGpHKa+3muiLwf9
-         145xNLRzxhqRJWkNMMgl1ONJ9G8P2uPS70JK0PYfv7JB8rDUiaSHPNSHgBwrDYxi8cVZ
-         QD/wFbV8t2eG3k1gCnzUPn2cIePA5BrgPunMALehPa5lpYRC6NjrzflLjamhbBWAZ4L/
-         4qlkZ3qfs7Fg4Yf0ValDVDIHq/prF45hKg9w37ikWnOayEKTsiipycBUiUuCauKR50ex
-         sZjw==
+        bh=rIVFcBVWHzmBKjJmlHw4Xft9KMriatAB3nThKox5rgQ=;
+        b=uJ9+3eRXt4kl9TZanm5Wo8mxHJ3jaFKyxZAlJukZDjxzeMyeJL0h7AI/4kZ4Ku2K3M
+         ezAarllmhoKtsskwzQuSrX6zgEKYGHPb34dREdL1RfoDWJOnhwoyM4oEDSgSIpna2R2Y
+         JVCGxgbJTp1xyhWWl10D17xYVDXYL30xL4+BrhoLBLHbpQfa/lhOvN+SFYsYEY+PgLZI
+         W2EwrkIs9NM3c9hvrrg7aMsBBgqoyOYVWwybo/ObalhW2p+dfgASVB5b2fP7wd+bQIG7
+         woDSryaYPxzRws91qPd6ACrDcK5dc1fcDC980BEhhX66F68vDHXqtI81MaElUH8UCXzd
+         jiZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795985273; x=1796590073;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=RMQXWsRPmpsE7gFgPXuL1Ql1/yGU055GY56e0Hvfqj0=;
-        b=Qd9vlml75Uj5d/6QfyYysQ4As9pdYDZpduK2jsEV+Nd5zx2YBtzbicPr0of7q5ndYE
-         Ab7XWrzRKZkbwHHMWbDbro7t1Jv9DOF6wZlv4fi4vV53VtiHCKBtA069Rh9skhyLj77W
-         f7IJxvRACYTM8aaeYgf964bDhaaU6g/t3hbEGYipNlo9HCf8nmF0wgUjZupCtmlX4MV5
-         M81vVGL6FSTIeTGfVcU+cHmwa/C023kGmucNRE843XP6yXZi6aLWyfq0bXER7knaQ1GZ
-         etjytyf0Z/9Jd+Xe4i55fnek87Dk7mIStth+lMogz6jfF/a2IJ5q8XCBOyPAaCSNui8y
-         04ng==
-X-Forwarded-Encrypted: i=1; AL+hErG1tx2cg4n9BBOpgWzR8a3qGEm+ORERVICZhjAVYqmpWzuEbhe1ZmsGfyJVFnqC/c3GHSAi5XUa/oOPPz4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Eua/1pz3FiPlngkgjxI+OcLJgKWcYIx0eyPI/whZ2cG38JW3J
-	VJwmi2AU3V9B7TFu+QD9PLB+8ZB9KYKhCF5nybbO5pi7Gn8g7nAqvjNHW+MiKFbH3mkchejZfYS
-	Ue0t0/XVSLnpxwxlnhqF6Vx+rsKFdC8w=
-X-Gm-Gg: AZFdTZf0AqGiW+33loENz1mid+hg0sv87CsHm2sfwONO96NgEZf+AdhgE/QiPXVZT7w
-	GtzzMdDUIoHEybVEd0J9CA0lFu8HEHBAzNNJsKMbkCwJ/O+PA7Fnmr+Qqkwf4tXrxRcNfiJJh6G
-	EwvPa98vjss/BbCTf+Vw0C+pmig+egasfACUaBoExWEQncjcWYW/8gp0m9zAR3xXhLlsZK//Uho
-	xFXKo2wnjKG2ITb3hYJGMumETRqHVNjRExF/Y+c3KByjAAS0MtcfIv3dxCYk/0C8VoHgUSPinfy
-	NXXeu74C9+YUhaKZ7j2H4sEpHYT0KZp5WRN3PgymPrOlyr5OFig/Io4pVevWxaB/d7sO3RDzXDn
-	YWk4nqYN92b862bAvYeRC6h+Gk6s2711eZzVPjUIaju8ZEjVefZE3lEtf5aYL9Y4A2Wl9SwIE+s
-	/LalG9SZEhtmPzP8tXUidHHY8QJsPCOJ09DcdrXmXlCO4b3ypJ5YEtINef9oRnz921F8LKz9q7+
-	vtOb6IU4LK/DntpJwlUlt0qz/arGg==
-X-Received: by 2002:a05:6122:3d11:b0:5c9:a60b:e5d6 with SMTP id
- 71dfb90a1353d-5ee8af30e79mr19443244e0c.16.1795985272473; Sun, 29 Nov 2026
- 12:47:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795985420; x=1796590220;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rIVFcBVWHzmBKjJmlHw4Xft9KMriatAB3nThKox5rgQ=;
+        b=YnVtnD3ln2kIoayKzDoeqainMYmYgBFBSQCjO0UQrFO9cjAAH+3Au6geJvHtgjw4tx
+         I5V2YvFQdlwooGsHcPnMFSxd+rL8cyOxuyuYS3uj8nN/GsFQs0gs7poPJbIa+vyIu6l3
+         5v4yAdHL6H4sdocuSCcFj7knLHqmwBDxREBdKuvL3rUoowoRd50slqGaepYmVN9kRF1b
+         sH5ilwleK1rZkEDibSoOPtNVEjPC66ECaHCbIM8MkwCmTUczn7eGWwMgpB+05EEe6o97
+         oVM12qL4XjvrmSvSnRF+NlSMZk7Q3t8WGIDLbj3yw9mPmCSnChwN+NzUnv7COi8cZZV9
+         oDNA==
+X-Forwarded-Encrypted: i=1; AL+hErHuVyCJ0uwMxtZnJqm+5x65MSygKV4nA/G6p3QJAqwswqtj3uM++JaXiAwxRL1yEQZHCQo0jfhjM9/Capw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85l3S0SAPfxBWXtvZo38zoW0+cbKqZAMTGILfhwtr9TEl0u62A
+	KVBqRWVYkWDQKWPc4vqFvnB5e2FqDxlsIMwjNh0fYI0Nhj8A7EfOO8et
+X-Gm-Gg: AZFdTZd9rzCLMrKIDfuWxtToKBOWAjXuOxnxoxJeEc80IuvvDgVp/y7G26OYap5cKhG
+	iPsfDW8BD5zSruDWtkCPn4jU3P+9qWYvfUBITDmFLr/++yRFej5G0GjAzepMlvbSpEIrBPzSEyd
+	lumAv3vgexKsgnneK4ZkRXMGvoukMEd1hOD4x1jRczXnJPaYeWs9qbQzCkmzsrGPKSrNQTauIay
+	RBs1+w/bqf+ReHaJ9TRzEcpbiaqRi353UZ6wBfQ95SQLd9FV2db3pFhD4xSKONWxamwNVoJurjf
+	RMOrGBcZSX/zkXdEFlpdPTsM9vkMn+0axazCVuCv+/qwLoFWYuMb7UeMhd5+KFYcMqITt29T5dD
+	744Uq1YcSL5DGadCDFFKx0a6E0oPexDg+SVa1Q12gTSBUA0LyXtKdFFD9P8u29LJMT+hJlHdUcA
+	C2gJqrGJs5BiefFMPj909tJDCMxT5X28Mo2IU8hodjdIEbYVRpARifSXAtwI5g0Dig9xx2T/Z7z
+	lzqgxRAm5zM6z+6XksNJRdfAqaoeWk/8j7w19Fm0CJrTHhVGngdywiovqaFEqHVWyUA9D3sbUa/
+	3ODK+eNGnAyJBdz5JcEu9/3j
+X-Received: by 2002:a5d:5e02:0:b0:493:1004:96f7 with SMTP id ffacd0b85a97d-4abb4c7aa66mr50775423f8f.54.1795985420122;
+        Sun, 29 Nov 2026 12:50:20 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm55034956f8f.23.2026.11.29.12.50.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 12:50:18 -0800 (PST)
+Message-ID: <766c753b-0fe1-4bb6-81c3-0601e59177ea@gmail.com>
+Date: Sun, 29 Nov 2026 21:50:14 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,85 +92,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129085612.22266-1-jackwallner@gmail.com> <20261129085612.22266-8-jackwallner@gmail.com>
- <20261129173816.1e27aa56@pumpkin>
-In-Reply-To: <20261129173816.1e27aa56@pumpkin>
-From: Jack Wallner <jackwallner@gmail.com>
-Date: Sun, 29 Nov 2026 12:47:41 -0800
-X-Gm-Features: Aa3M54ooj8u2QubHtcfqvsHHRHPxQtyHaONJFyRElL3X3osHf2Xgij7ZQIB-0xw
-Message-ID: <CAPtfcKhoDEWA=xXQEQEkPJY3Fo-bfy6La0TD8NC9Rhs4k3ZNtQ@mail.gmail.com>
-Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 17/32] mm/memory: drop the swap device ref before
+ do_wp_page()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> swapoff kills si->users and waits for the last put_swap_device() with
+> wait_for_completion(). do_swap_page() currently holds its reference to the
+> swap device until it returns to the caller. If it ends up calling into
+> do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
+> until the user space handler has processed the event and woken up the
+> thread:
+> 
+>     do_swap_page()                 swapoff
+>     ==============                 =======
+>     get_swap_device()
+>     set_ptes()
+>     folio_unlock()
+>     do_wp_page()
+>       handle_userfault()
+>         schedule()
+>                                    try_to_unuse() returns 0
+>                                    percpu_ref_kill(&p->users)
+>                                    wait_for_completion(&p->comp)
+>     put_swap_device()
+> 
+> Consequently, swapoff hangs until the user space handler resolves the
+> fault.
+> 
+> Let's fix it by dropping the swap device reference before calling
+> do_wp_page().
+> 
+> This has medium urgency, as an unprivileged process can make swapoff hang
+> for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
+> 
+> Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: minor code cleanups, adjust comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-On Sun, 29 Nov 2026 17:38:16 +0000 David Laight wrote:
-> scripts/bloat-o-meter will tell you exactly where the changes are.
-> It might be that the code is actually larger in a few places.
+LGTM:
 
-You're right, it is. I rebuilt every C file that calls PTR_ALIGN() for
-the seven compiler and architecture pairs in the changelog (allmodconfig
-with KASAN, UBSAN and KCOV off), once on the base tree and once with the
-series applied, and compared each object. Function text, leaving out the
-new test:
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-  x86-64 GCC     +1394 bytes  (+0.07%)
-  i386 GCC        +980 bytes  (+0.05%)
-  x86-64 Clang    +758 bytes  (+0.04%)
-  arm64 Clang     +536 bytes  (+0.02%)
-  powerpc Clang  +1524 bytes  (+0.06%)
-  arm Clang      +7860 bytes  (+0.38%)
-  riscv Clang    +7496 bytes  (+0.39%)
 
-Every architecture gets 12 to 18 new __fortify_panic() call sites (153
-to 166 on x86-64 GCC). Those are the checks the patch is meant to
-enable, and on x86, arm64 and powerpc the functions that gained one
-account for most of the growth; ovpn_aead_decrypt() gains two, for
-example. The two largest growths on x86-64 GCC have no new check,
-though: ath12k_dp_reoq_lut_setup() grows by 416 bytes and ismt_access()
-by 256.
-
-On 32-bit arm and riscv the checks are a small part of it. There the
-growth is spread over hundreds of functions (834 grow on arm, 351 on
-riscv), and on arm 7360 of the 7860 bytes are in functions that gained
-no check; gf128mul_lle() is the largest, at 184 bytes. So the changelog
-is wrong to put the growth down to the object size. I don't know the
-cause yet and will find out before v2.
-
-> How did that happen?
-> Why isn't it just ((x) & ~((a) - 1))
-
-It is older than this series. ed067d4a859f ("linux/kernel.h: Add
-ALIGN_DOWN macro", 2017) replaced three local versions, the metag one
-being the mask form, and kept the udl form, ALIGN(x - (a - 1), a).
-
-The mask form would need a cast to typeof(x), or an unsigned 32-bit a
-clears the top half of a 64-bit x:
-
-        ((x) & ~((typeof(x))(a) - 1))
-
-I'd rather keep that out of this series, but I can send it as a
-separate patch if you think it is worth doing.
-
-> Too long.
-
-Cut down to:
-
-/*
- * Add the padding to @p instead of casting an integer back to a pointer,
- * so the compiler still knows the size of the object @p points into.
- * Use ALIGN() for integers.
- */
-
-> Doesn't belong here at all.
-
-Dropped. That reasoning stays in the changelog only.
-
-Both will be in v2.
-
-Thanks,
-Jack
+-- 
+cheers,
+jose a. p-a
