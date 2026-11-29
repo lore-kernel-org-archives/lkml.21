@@ -1,103 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795948210;
-	b=NT7Hdq4xME6zoxOPdXWBTIxqrmjk0syWxp+TQYX7QEmgdjekDk+6nzYKbefNP1khjj8E
-	 Zg5RkGoIHR1E+bIpG+sHNv0KfLok7iGOOytMAjFwth8TdiSyR2KWi3ppE61CDz4NuDXHR
-	 OWzH6CLSgIREK+BRkciDBKE7KMwiQAJcops720qtOHkAGHGx+jixoqPA+b57wd8vgqQOI
-	 XfdM6scpTHsT3Ri9/rxL2HK3sqJQE8s4nOoFjLRbQ/Z6Db+BUdLhQLz32261Xvi+HjwuI
-	 8ROtBDDQ3y3ND1oU11FOp0vB2auoB0Wgce5jxGbxoZTUewe3Fnom0iWwPiM6KtQTxAQ==
+	t=1795948350;
+	b=O1PYUGdl17FKhmHvW9tFLMypgKt4PjoHJmzFSVlxIOn01ip9537SVPz4QjALPJlXfWfq
+	 zihXz+MXdXIhiAUPibyacbJqOWHwI1Cw9hLK3kRY5bx5NRdYF3HAa+YGIZyotkDO4FBPk
+	 SY3lsy/O6e5YVt93Nj0KR+N9xPzJYJEJYKmBgDdFbUSmyA9jZj92OGmZhrzdSyfr9elaD
+	 ge1AIdejzAjHbPSoi5aYvWY8hOVxHQFWxCEi9se84fQHTp15OUkVDYhVjcwCK7l/8CkxK
+	 950e2ZSEMz7XUUMYGAvE+zzKaZaAMqMBseGKoN1iUZZzsg6sWaiaZutklI8XJroGU+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795948210;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lorOvDpfcpG+ckD/tufesLsJ9S2u1LpGKFGNcqqsN3I=;
-	b=w0YYAhPxMDNIgfeitahGOj9IvGi+PkU/+gmhnLKZdnhiPKQ4GvliU0/GjbKp3bC42nir
-	 SHoA9ugSjEoJrTEFX975Gdht+uaPQOOE+7M3hWxEJE9VqvQMPSRycKkG+kFO5SbiQUplB
-	 OjS5neuZhGzPfAPCcfbGoNbVg1cqQs07UJgBosZBdE5ET/QB+YLXyOwJ8hCQZjvZSaIMn
-	 TOGqdWBsf4bn6Hx9VlGGTW3z1odWEjCUP5+wPog0YjHaSGp/bzvdiUb2JTmL2nypoeNDw
-	 jbukQzd6XoRS4ZO4h+fQzmd76dG+Ncoif9e05OHzqarF2KJtFLz1tCZy8LU/UTVdkzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948350;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
+	b=YvOzUKqlhSeJqeVB0LarqanWT2Om7rEP+wK+db28qLiVlY0/6gYGeVzQQEvtGkxNLOEF
+	 +JWrOXKWhvAaMxP8a/i/N02i3dSJbZv6Ydc2EIPgWD4ZzGd7qw2qC2T361z5FLukewqUU
+	 RjQAuqKEPS/4KPA63MFFui3sWy9mEhxq0Ep6KLqMC6mhgwIbLvNmIUMMhc1PqhcqteqWc
+	 hwpCimY+sbGWyftE0QcSAPaTrPWelA1KcNbl8v366+x2oHelIEx0jZv3q22zGnarHT8dy
+	 X4nVyoMcvSoSIsY3/IrjG6ju+7LHEJS/1XcaFlpHVnODaVRl8lTWjJnnOf+jxAQSbow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ED6b9aSg;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azErJuvO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DF8606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:30:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DF8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37724606A31C;
+	Sun, 29 Nov 2026 10:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ED6b9aSg
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492f0a1b685so6841729f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:30:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795948209; x=1796553009; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lorOvDpfcpG+ckD/tufesLsJ9S2u1LpGKFGNcqqsN3I=;
-        b=ED6b9aSgjq+WJUk177KbXpXK+pNtsY4mBOTWkFrOk6BNwdU3BWvFzYQ2RBtx2AxExC
-         SUZKGOx0oNc/FFe9qYqQJMX4cUdgoMZ/yw1e5ENwKUGy7+L3FkL3Bh4Z2ba/hP0gMC0p
-         SpYAyqGufD7pa5ZO795Gyb2hp4pNGWnejM450EopGUljXBsz83iQ/zlzMV0A65+c73Fz
-         Xho5o35oeKnHRU658WFZELrWOSBBOzECNeF+lL816Ym1hIRCVnHTiOj+ZxErkcK7AR/v
-         ZXUGdcWLeBxpWsVqsHfeydnJCykvzCL1mc/fVBVTrfeZqN1CVoaMG3kuHJOiBk5J4uaP
-         SGVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795948209; x=1796553009;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lorOvDpfcpG+ckD/tufesLsJ9S2u1LpGKFGNcqqsN3I=;
-        b=v/Ax5m+ffsKSyhcQ3TMQYtdE4+imSr4gx6nTBFkwN0UB5sqs4MTyuDuS1LfQaYsgHS
-         9F8emDm9AceybKZa0Tcik1ItOzriEalFRILTYJNQxgOFUMepbPeaC40TGdyAB8j2i+FB
-         8cHutpYC4l15fS8V5t8wh8m94zSZu32RDPoBjUbHaA+ej38+4JizJWOO68WmEjakTNHk
-         Hto7vJ3eblwLJqCRrZeKeckGTH0d5DaLzQzmYaEtgyPSM6/G+siatlCFilo0kFtfT5xX
-         Al3w1cDGIVslGvGRqlmsUrMZfHqChZL+wz92XwXM1baveaXNONWgpeZZsZCVsMGf2LSC
-         jUaA==
-X-Forwarded-Encrypted: i=1; AL+hErF4OL71uaSFjQ1tsyx9WtqcpiqY/cAPY+be7/fLUSuE+xvkB+5HAFjfNxwFO0EiyjYzqDk0956O2EfsUcI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88dXVhAuKIkFRRX3JPPNEWlXVkto1tzun/MeuEtK5+sI/dcmO3
-	XHR2UmiLGYwFN+V8mxoZs2UAUfU94MvrOCBz2ir6QU11JgiQqez/+sKx
-X-Gm-Gg: AZFdTZct/AG2Whfdl7miwMW4yzYulRGfbSY6bOGWcYZCToMLKV3LA9WSQXlJ8qSeahb
-	pZ5BkH5Fv8jM45BnbmQ4oIv9O3YWX9oEpsbT7KSS/nPHRo1aXgRKVWRgeozrFG5j+FVQ5Ghw9ai
-	epjNMfqAIkF/NrSeylFmRs3pkisARHCUYNuEeOoLXcEzqiug1tfEV2TMAvuP8HyXab/MTW1pwKP
-	Lhio4621zlqafxzWRWIShwOfs+ZNuabnSRAgfzOSdzwyKTyHhMSvJoTi5ekpwFDh4mT4QqvXFcH
-	ms6sWa/7OsgNVz1yA4W4RNDk7J+tixALEVXGAJ/UKLe1x2oY/gnSs2jmY9CGaa1C6IPBO0pgi7i
-	9G5XaNAJZ6ssEQqY8HOqQYuYAWg0itRhv2xVP3ABcGw5wMjj6mEVU4eikpo3g/R2ifIuKiusHqD
-	d4qH6YlceMfWj2CqdfFiT77qwyy9oMucB8j9GhlsQxclI6BDtZdboj6RVzRmCSdXkRlLy1lIu+K
-	7HOVRqhLMTf6aP6MlF9meKTy9oW+F1DxdVve0PNcAHkxSbCUAVBO6Z4TEj3ZVto3UDq/LkbvVyb
-	x48X6KTWDyxhtlPTA0Qqsd0KyGMRZgV3p4I7atZEbv4OY051wDzPan7nK5vzY3psmbmr2HTlNPm
-	V
-X-Received: by 2002:a05:6000:2489:b0:4a5:8f40:a644 with SMTP id ffacd0b85a97d-4abb1baa9eamr60726090f8f.9.1795948208646;
-        Sun, 29 Nov 2026 02:30:08 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110c50sm57165005f8f.37.2026.11.29.02.30.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 02:30:07 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Kavan Smith <kavansmith82@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO rate in determine_rate
-Date: Sun, 29 Nov 2026 13:30:04 +0300
-Message-ID: <20261129103004.357862-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=azErJuvO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1955F1F00896;
+	Sun, 29 Nov 2026 10:32:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795948349;
+	bh=fpQN0fVt6qUqgvG962YtFlNmhmKnIGjYY/K6Y2l+MWg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=azErJuvOZUdqG2Z791EZHO5nDvTgOXqCxnMw+WfLz4jwsLa1qfMWdLEx4CsWUuaO5
+	 XwFpMuRuk3TcsfTlaSuLw1bn9MFbHR2gbBQoP0cmLuzZ3cTarwovSsL4yyjOuW5YnL
+	 1/R5Yola3Edfw4+ioohBaeRbzhY9IxQz6U9P1mOE9ZSQf5n4A8Rs1txJBb4Nr3CMub
+	 F5ETgCdczW+epmokMG9GERAWQwj2Yuhl191nmIJQLylxioUZ+cWNinrONwZlDe45zT
+	 yGJ2d8EKk9NaTIS82XTIrKXjNyWZyeCJg7imkmJNdstXk5E43nVJumdtOB9nrc/F+j
+	 TK4xyhToNK20A==
+Message-ID: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
+Date: Sun, 29 Nov 2026 11:32:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,245 +51,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
+To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
+ <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261126053433.88531-1-namjain@linux.microsoft.com>
+ <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
+ <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Commit 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the
-PLL-achievable value") relies on clk_round_rate(byte_clk) returning the
-rate the DSI PHY PLL actually achieves so later link_clk_set_rate() calls
-from msm_dsi_host_xfer_prepare() become no-ops in the clock framework and
-do not re-lock the live PLL during video scanout.
+On 11/27/26 05:05, Naman Jain wrote:
+> 
+> 
+> On 11/26/2026 6:42 PM, David Hildenbrand (Arm) wrote:
+>> On 11/26/26 06:34, Naman Jain wrote:
+>>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+>>> in a single bio") made bio_add_page() reject pages from different
+>>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+>>> with compatible DMA mapping requirements.
+>>>
+>>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+>>> compatible zone device pages") allows these pages in separate bvecs.
+>>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+>>> prevents physically contiguous bvecs from different pgmaps from being
+>>> merged into one segment.
+>>>
+>>> But direct I/O now fills a bio using iov_iter_extract_bvecs(), which
+>>> retained the original restriction and bypasses bio_add_page().
+>>> For a non-atomic request handled by a single bio, only the data before
+>>> the pgmap boundary is submitted. The rest is not transferred, and the
+>>> request completes with fewer bytes than requested.
+>>>
+>>> Fix this by moving zone_device_pages_compatible() from blk.h to
+>>> memremap.h and using it in iov_iter_extract_bvecs(). This allows
+>>> compatible pages to be added as separate bvecs without relaxing the
+>>> same-pgmap requirement for PCI P2PDMA.
+>>>
+>>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+>>> Cc: stable@vger.kernel.org
+>>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+>>> ---
+>>>   block/blk.h              | 19 -------------------
+>>>   include/linux/memremap.h | 19 +++++++++++++++++++
+>>>   lib/iov_iter.c           |  3 ++-
+>>>   3 files changed, 21 insertions(+), 20 deletions(-)
+>>>
+>>> diff --git a/block/blk.h b/block/blk.h
+>>> index 50abfd9328861..460c064f1d1b0 100644
+>>> --- a/block/blk.h
+>>> +++ b/block/blk.h
+>>> @@ -142,25 +142,6 @@ static inline bool biovec_phys_mergeable(struct request_queue *q,
+>>>   	return true;
+>>>   }
+>>>   
+>>> -/*
+>>> - * Check if two pages from potentially different zone device pgmaps can
+>>> - * coexist as separate bvec entries in the same bio.
+>>> - *
+>>> - * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+>>> - * state from the first segment and applies it to all subsequent segments, so
+>>> - * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+>>> - *
+>>> - * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+>>> - * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>>> - */
+>>> -static inline bool zone_device_pages_compatible(const struct page *a,
+>>> -						const struct page *b)
+>>> -{
+>>> -	if (is_pci_p2pdma_page(a) || is_pci_p2pdma_page(b))
+>>> -		return zone_device_pages_have_same_pgmap(a, b);
+>>> -	return true;
+>>> -}
+>>> -
+>>>   static inline bool __bvec_gap_to_prev(const struct queue_limits *lim,
+>>>   		struct bio_vec *bprv, unsigned int offset)
+>>>   {
+>>> diff --git a/include/linux/memremap.h b/include/linux/memremap.h
+>>> index c8a4979d4c780..a1d447a847990 100644
+>>> --- a/include/linux/memremap.h
+>>> +++ b/include/linux/memremap.h
+>>> @@ -202,6 +202,25 @@ static inline bool is_pci_p2pdma_page(const struct page *page)
+>>>   		folio_is_pci_p2pdma(page_folio(page));
+>>>   }
+>>>   
+>>> +/*
+>>> + * Check if two pages from potentially different zone device pgmaps can
+>>> + * coexist as separate bvec entries in the same bio.
+>>> + *
+>>> + * The block DMA iterator (blk_dma_map_iter_start) caches the P2PDMA mapping
+>>> + * state from the first segment and applies it to all subsequent segments, so
+>>> + * P2PDMA pages from different pgmaps must not be mixed in the same bio.
+>>> + *
+>>> + * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys() path
+>>> + * as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>>> + */
+>>>
+>>
+>> Can you convert this to proper kernel doc while at it?
+>>
+>> Also this should all be working on folios instead of pages. But that will need a
+>> zone_device_folios_have_same_pgmap() so we can defer it, not suitable for this fix.
+>>
+> 
+> IIUC, you want me to change this comment to kernel doc, something like this.
+> 
+> /**
+>   * zone_device_pages_compatible() - Check if pages can share a bio
+>   * @a: First page
+>   * @b: Second page
+>   *
+>   * Check if two pages from potentially different zone device pgmaps can
+>   * coexist as separate bvec entries in the same bio.
+>   *
+>   * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
+>   * mapping state from the first segment and applies it to all subsequent
+>   * segments, so P2PDMA pages from different pgmaps must not be mixed in
+>   * the same bio.
+>   *
+>   * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
+>   * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>   *
+>   * Return: %true if the pages can coexist as separate bvec entries in the
+>   * same bio, otherwise %false.
+>   */
+> 
+> I can do that in next version. Thanks.
 
-However, dsi_pll_28nm_clk_determine_rate() only clamps req->rate to
-[min_pll_rate, max_pll_rate] without quantizing it to the PLL's SDM
-fractional-N grid, while dsi_pll_28nm_clk_set_rate() truncates the
-multiplier via a 1/1000 intermediate step.  For example, on MSM8916 with
-the Samsung AMS452EF01 panel (requested byte clock 57741000 Hz, VCO
-461928000 Hz), clk_round_rate() still returns 57741000 Hz whereas
-recalc_rate() reads back 57739160 Hz (VCO 461913281 Hz).  Every runtime
-DCS command (such as backlight updates) therefore still sees a rate
-mismatch and re-programs the live 28nm PLL, producing visible scanout
-corruption.
 
-Compute the 16-bit fractional-N divider and resulting VCO rate in a
-shared helper dsi_pll_28nm_calc_vco_rate() used by both determine_rate()
-and set_rate(), matching the exact mult_frac() formula in recalc_rate().
-Also set CLK_DIVIDER_ROUND_CLOSEST on analog_postdiv and
-CLK_MUX_ROUND_CLOSEST on byte_mux so rounding the returned byte clock a
-second time stays on the same divider/mux path instead of rejecting a
-1 Hz higher VCO rate.
+Yeah, can we rename the function while moving it? in bio.h the "bio" context was
+quite clear. In memremap.h it's a bit weird.
 
-Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, AMS452EF01): byte clock
-settles at 57740991 Hz (VCO 461927929 Hz, within 5 Hz of pixel clock)
-and backlight updates no longer corrupt scanout.
+If this is all about bios, I'd squeeze that into the filename and make it
+clearer for *what* they are compatible.
 
-Fixes: 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the PLL-achievable value")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c | 119 +++++++++++++++------
- 1 file changed, 87 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-index d00e415b9..2d4a29b54 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
-@@ -6,6 +6,7 @@
- #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
-+#include <linux/math64.h>
- 
- #include "dsi_phy.h"
- #include "dsi.xml.h"
-@@ -114,31 +115,101 @@ static void pll_28nm_software_reset(struct dsi_pll_28nm *pll_28nm)
- /*
-  * Clock Callbacks
-  */
-+static unsigned long dsi_pll_28nm_calc_vco_rate(struct dsi_pll_28nm *pll_28nm,
-+						unsigned long rate,
-+						u32 *div_fb, u32 *frac_n,
-+						bool *frac_n_mode)
-+{
-+	unsigned long min_rate = pll_28nm->phy->cfg->min_pll_rate;
-+	unsigned long max_rate = pll_28nm->phy->cfg->max_pll_rate;
-+	unsigned long actual;
-+	u32 ref_clk, div, frac;
-+
-+	rate = clamp_t(unsigned long, rate, min_rate, max_rate);
-+
-+	if (rate % VCO_REF_CLK_RATE == 0) {
-+		if (frac_n_mode)
-+			*frac_n_mode = false;
-+		if (div_fb)
-+			*div_fb = rate / VCO_REF_CLK_RATE;
-+		if (frac_n)
-+			*frac_n = 0;
-+		return rate;
-+	}
-+
-+	ref_clk = VCO_REF_CLK_RATE * 2;
-+	div = rate / ref_clk;
-+	frac = DIV_ROUND_CLOSEST_ULL((u64)(rate % ref_clk) << 16, ref_clk);
-+	if (frac >= BIT(16)) {
-+		div++;
-+		frac = 0;
-+	}
-+
-+	actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
-+	if (actual > max_rate) {
-+		if (frac > 0) {
-+			frac--;
-+		} else {
-+			div--;
-+			frac = BIT(16) - 1;
-+		}
-+		actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
-+	} else if (actual < min_rate) {
-+		frac++;
-+		if (frac >= BIT(16)) {
-+			div++;
-+			frac = 0;
-+		}
-+		actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
-+	}
-+
-+	if (frac == 0) {
-+		if (frac_n_mode)
-+			*frac_n_mode = false;
-+		if (div_fb)
-+			*div_fb = actual / VCO_REF_CLK_RATE;
-+		if (frac_n)
-+			*frac_n = 0;
-+		return actual;
-+	}
-+
-+	if (frac_n_mode)
-+		*frac_n_mode = true;
-+	if (div_fb)
-+		*div_fb = div;
-+	if (frac_n)
-+		*frac_n = frac;
-+	return actual;
-+}
-+
- static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- 		unsigned long parent_rate)
- {
- 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
- 	struct device *dev = &pll_28nm->phy->pdev->dev;
- 	void __iomem *base = pll_28nm->phy->pll_base;
--	unsigned long div_fbx1000, gen_vco_clk;
--	u32 refclk_cfg, frac_n_mode, frac_n_value;
-+	unsigned long gen_vco_clk;
-+	bool frac_n_mode;
-+	u32 refclk_cfg, div_fb, frac_n_value;
- 	u32 sdm_cfg0, sdm_cfg1, sdm_cfg2, sdm_cfg3;
- 	u32 cal_cfg10, cal_cfg11;
--	u32 rem;
- 	int i;
- 
- 	VERB("rate=%lu, parent's=%lu", rate, parent_rate);
- 
-+	gen_vco_clk = dsi_pll_28nm_calc_vco_rate(pll_28nm, rate, &div_fb,
-+						 &frac_n_value, &frac_n_mode);
-+
- 	/* Force postdiv2 to be div-4 */
- 	writel(3, base + REG_DSI_28nm_PHY_PLL_POSTDIV2_CFG);
- 
- 	/* Configure the Loop filter resistance */
- 	for (i = 0; i < LPFR_LUT_SIZE; i++)
--		if (rate <= lpfr_lut[i].vco_rate)
-+		if (gen_vco_clk <= lpfr_lut[i].vco_rate)
- 			break;
- 	if (i == LPFR_LUT_SIZE) {
- 		DRM_DEV_ERROR(dev, "unable to get loop filter resistance. vco=%lu\n",
--				rate);
-+				gen_vco_clk);
- 		return -EINVAL;
- 	}
- 	writel(lpfr_lut[i].resistance, base + REG_DSI_28nm_PHY_PLL_LPFR_CFG);
-@@ -147,42 +218,26 @@ static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- 	writel(0x70, base + REG_DSI_28nm_PHY_PLL_LPFC1_CFG);
- 	writel(0x15, base + REG_DSI_28nm_PHY_PLL_LPFC2_CFG);
- 
--	rem = rate % VCO_REF_CLK_RATE;
--	if (rem) {
--		refclk_cfg = DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR;
--		frac_n_mode = 1;
--		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 500);
--		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 500);
--	} else {
--		refclk_cfg = 0x0;
--		frac_n_mode = 0;
--		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 1000);
--		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 1000);
--	}
-+	refclk_cfg = frac_n_mode ? DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR : 0x0;
- 
- 	DBG("refclk_cfg = %d", refclk_cfg);
--
--	rem = div_fbx1000 % 1000;
--	frac_n_value = (rem << 16) / 1000;
--
--	DBG("div_fb = %lu", div_fbx1000);
--	DBG("frac_n_value = %d", frac_n_value);
--
-+	DBG("div_fb = %u", div_fb);
-+	DBG("frac_n_value = %u", frac_n_value);
- 	DBG("Generated VCO Clock: %lu", gen_vco_clk);
--	rem = 0;
-+
- 	sdm_cfg1 = readl(base + REG_DSI_28nm_PHY_PLL_SDM_CFG1);
- 	sdm_cfg1 &= ~DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET__MASK;
- 	if (frac_n_mode) {
- 		sdm_cfg0 = 0x0;
- 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(0);
- 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(
--				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
-+				(div_fb & 0x3f) - 1);
- 		sdm_cfg3 = frac_n_value >> 8;
- 		sdm_cfg2 = frac_n_value & 0xff;
- 	} else {
- 		sdm_cfg0 = DSI_28nm_PHY_PLL_SDM_CFG0_BYP;
- 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(
--				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
-+				(div_fb & 0x3f) - 1);
- 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(0);
- 		sdm_cfg2 = 0;
- 		sdm_cfg3 = 0;
-@@ -538,9 +593,8 @@ static int dsi_pll_28nm_clk_determine_rate(struct clk_hw *hw,
- {
- 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
- 
--	req->rate = clamp_t(unsigned long, req->rate,
--			    pll_28nm->phy->cfg->min_pll_rate,
--			    pll_28nm->phy->cfg->max_pll_rate);
-+	req->rate = dsi_pll_28nm_calc_vco_rate(pll_28nm, req->rate,
-+					       NULL, NULL, NULL);
- 
- 	return 0;
- }
-@@ -650,7 +704,7 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
- 			&pll_28nm->clk_hw, CLK_SET_RATE_PARENT,
- 			pll_28nm->phy->pll_base +
- 				REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG,
--			0, 4, 0, NULL);
-+			0, 4, CLK_DIVIDER_ROUND_CLOSEST, NULL);
- 	if (IS_ERR(analog_postdiv))
- 		return PTR_ERR(analog_postdiv);
- 
-@@ -675,7 +729,8 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
- 				&pll_28nm->clk_hw,
- 				indirect_path_div2,
- 			}), 2, CLK_SET_RATE_PARENT, pll_28nm->phy->pll_base +
--				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1, 0, NULL);
-+				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1,
-+			CLK_MUX_ROUND_CLOSEST, NULL);
- 	if (IS_ERR(byte_mux))
- 		return PTR_ERR(byte_mux);
- 
-
-base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
 -- 
-2.43.0
+Cheers,
 
+David
