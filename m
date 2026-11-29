@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958553;
-	b=ov649JKqEQmj8V5Y4vMstH7aWA7jn9HhY9UWj3Ow3pbVGRN+Q1see8klVrixDC10LfPo
-	 m56WVxMaCjifO/T6RGAJd891B+g58AZ6VJHQs228U59zoVtWGLhidMCDUVAnY2Q9tk68Z
-	 nQ4VQ8/qAchgod4zuLNGr5yibE3ew6oT635XFUSb4GN2I1FQdbeI4WuSzNoF8+WrGOuP5
-	 Yy27hYOQnRXlf3qDz5dw4xKoDDZgl5ifAPGTxVryxOAho98Q4ERnp/2nsqkppiYBK8dZt
-	 6LB5QlcvZpA0UIrH9EUP02tZRZlr7jMnoEwt2kZwzqxKmJA7hIuxjNc/SWu+OWV0Ykw==
+	t=1795958620;
+	b=LXtUBP5SQtMOLvuJE8emqmE17EQ/1QDPggh1BKkrgBTXu0/YQ+LIlAFNm6o9WNMB3sAl
+	 Xz4GJxkBxwa2W8P4J2Ef62o1X2Wxh9H8YoZSRXY/VI630mM2TL5cDBuw2G9ad23n0W3BI
+	 gY6y5XRxVlipgJi4PPI2CYSG505QAu1StVmnYQixBXxGGADZeBKzQj8o5N8LrxancS1Sb
+	 plMQQ2DHg7gQMGwe6m0D4/C33xjTFpzo9NCCALy5XzjOKSqwXd45D8hH+ZQRR6uFpcLKx
+	 c5j3c8O+2h4YIDJiRj4NXlKlVWWsIzhjNKsqPVGRAPeuSFdUm/URZ/H1k09DpuGnJTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958553;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=aflc3LrO7W7yTHROG1DP1yaC76mOWaWWcPl4lRLSKgY=;
-	b=cYb6T2FjzqAGGH0Ar/4VK6Hyx1Xn/0+ja5OBckZIhPaLA5t1sk4Y4iE8kqODyvr36bLn
-	 oWbU3kiw0TMHl0m/O1rfoQ3GP5YE72P8mYthMmrK3CPzpOC9b2sjH1/0O7UygqUIz0i0J
-	 nlg9fAqbL/nQtveB5zFsmzOHt6u0fNAKDxQ0nmYr0IXFHkszR81y9rGi5H0v2xxpZENUl
-	 QGyyqhakL7fH6Bw1Vs28Z2exyyBVgW+a2m9kDRbn5s7BW55EUlkACR/ejjo0DOxKToYLx
-	 0Mb8CV3P17fMNyoQFo3GC+OHPbxmTS5f6plZ9JXx/JvqPCvJtkz0lnb7pygMzXsPU4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795958620;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=C9uKug8YsY30/c5qBqeGoAtr4CvhC/JE1jKAM7+Zj54=;
+	b=YLal11QACk0nr4qutr0YqAdQrPcoMBzF9sSXdX/2o7PUyyTr6kfdLdxZDxhyJQahUb+j
+	 0wfMDkUDhngDMWxGSlmPcGmksxYxnlc1ZRD5FoUwm0i1hrqmMbXiv3h+jRxd5mo0gBv5g
+	 kem8J4dET7pv89y4twQPziVDnBLq8cNCYsmtYh6HwiWDV09gxttXJ6IooABqdxDzS552v
+	 ccVfilas6cNTd8IKxgDMh13anzQ2+1147H1xU0Ak1Z+9JJOPTckCqsKoG5MAnmURj1xoO
+	 kl7UBYZkaJFsl/quNy2pRQxaCDYvBQMNOdZUl12GMOgD7ezlNHbz+eDCIXIko2tWPQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu09gnXN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=VW95Pvu3;
+	arc=none smtp.remote-ip=185.70.43.101
+Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4BF606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:22:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D07606A325;
+	Sun, 29 Nov 2026 13:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D07606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu09gnXN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4C91F00896;
-	Sun, 29 Nov 2026 13:22:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795958553;
-	bh=aflc3LrO7W7yTHROG1DP1yaC76mOWaWWcPl4lRLSKgY=;
-	h=Date:From:To:Cc:Subject;
-	b=Xu09gnXNEWersOtzfAGZMIAY5sIUG2KG3NZeBD54duTCTi/3/5AYNvfXhylrD9SkN
-	 9U3L0lXWadMEP/dN3xwtgYUORaLX3omr5TlErOjQHTWz5+jXL8RkY/tQCPXXFSM4cK
-	 3CHeNT4B+vJ2hZUKGtZErUKNOarwa1soLTzqdwhzqmyqDOvCsSMU3Yy4axHe5X/vVs
-	 ugMQLla4LmAqlAGLy1Kv6rYZG6c1gTfsnj9WHpQgZmyACLSJSeuG/EOX4IG8Zt1ljV
-	 yxWZP6PGGdbFMxM3GfJIw5gNCluGI/LIaUWXkaW6TlfYuBcmNS4GkvR+4Ac5J1wGdg
-	 BnVtQLKYt7NQg==
-Date: Sun, 29 Nov 2026 14:22:29 +0100
-From: Ingo Molnar <mingo@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Namhyung Kim <namhyung@kernel.org>
-Subject: [GIT PULL] perf events fixes
-Message-ID: <awwnFWhIeR_2-Pdt@gmail.com>
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=VW95Pvu3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1795958618; x=1796217818;
+	bh=C9uKug8YsY30/c5qBqeGoAtr4CvhC/JE1jKAM7+Zj54=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=VW95Pvu34lYs41Qtu/TC7PbjpHgeEmydqb5t0c8mRPl9NN68V/zWYCIk35f5/903a
+	 M5Z6T88NM4UUcbhmfUnCTUf+MHnY1gm9vAImxtM8HIvYrj+FWhUJbNZkgGEjfULNjD
+	 EORSF3Pt+uMZcNGqu8GXbE49jd3vJcisx1/VJFjT444IGwoLyI7dg8juPUkVUqpoiX
+	 8APOT55Am9qCYae6NSLapaszSr70aG7r1hlaBvsM5EZZsKvuU1vmW7aswYkS34fcjY
+	 GlEJzDntU01iajGGybcZmh+mt9BvEbuiqnsV0RGEdsy0qAX9QeP06qbthsEr/SLMRz
+	 /OHU+1PHWSBGg==
+Date: Sun, 29 Nov 2026 13:23:33 +0000
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Haruka Amakawa <macchacat@pm.me>
+Cc: Breno Leitao <leitao@debian.org>, Andreas Hindborg <a.hindborg@kernel.org>, Slawomir Stepien <sst@poczta.fm>, William Chuang <founder@logarcheon.com>, Roy <rongh7426@gmail.com>, linux-fsdevel@vger.kernel.org, linux-usb@vger.kernel.org, target-devel@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com, Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+Subject: Re: [PATCH RFC v3] configfs: don't lock the root inode in configfs_depend_item_unlocked()
+Message-ID: <DC84RzKfckmiafrYLvhq6tSVs-mKwIhzAS9cXzOen2z8rhHvJpbvahq-at76-v5QFhi06nfrxQzO6sXhlK4YLR9WoNNPLD9pgcvD7su_1Kw=@pm.me>
+In-Reply-To: <2026112946-curing-bankroll-840b@gregkh>
+References: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me> <2026112946-curing-bankroll-840b@gregkh>
+Feedback-ID: 234364414:user:proton
+X-Pm-Message-ID: 9a96a2dffdac75582792dab0008c64cc24334b97
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,71 +64,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Linus,
+On Sun, Nov 29, 2026 at 10:18 PM Greg Kroah-Hartman <gregkh@linuxfoundation=
+.org> wrote:
+> Please please slow down, there is no rush.  At the least, wait 24 hours
+> between patches, usually longer, especially for stuff like RFC ones...
 
-Please pull the latest perf/urgent Git tree from:
-
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git perf-urgent-2026-11-29
-
-for you to fetch changes up to 67b34211a9eb103aba474bc179fab3dd2912f07e:
-
-Performance events fixes:
-
- - Cancel hrtimer on perf_pmu_unregister() (Peter Zijlstra)
-
- - Fix perf_pmu_register() sysfs race (Peter Zijlstra)
-
- - Fix UAF from remove_on_exec with perf_event_open() (Phat Dinh)
-
- - Fix perf_sample_data reuse across software events (Usama Arif)
-
- - Don't let BPF programs read an uninitialized sample addres
-   (Usama Arif)
-
- - Prevent duplicate sigtrap task work enqueue (Tengda Wu)
-
- - Fix sigtrap for software events (Peter Zijlstra)
-
- - Fix sigtrap vs fast-switch (Peter Zijlstra)
-
- - Don't allow extended register sampling for Intel BTS events
-   (Jiwoo Kim)
-
- - Use the elapsed period for frequency-mode period adjustment
-   (Jay Hilton)
-
- Thanks,
-
-	Ingo
-
------------------->
-Jay Hilton (1):
-      perf/core: Use the elapsed period for frequency-mode period adjustment
-
-Jiwoo Kim (1):
-      perf/x86/intel: Don't allow extended register sampling for BTS events
-
-Peter Zijlstra (4):
-      perf/core: Cancel hrtimer on perf_pmu_unregister()
-      perf/core: Fix perf_pmu_register() sysfs race
-      perf: Fix sigtrap for software events
-      perf: Fix sigtrap vs fast-switch
-
-Phat Dinh (1):
-      perf/core: Fix UAF from remove_on_exec with perf_event_open()
-
-Tengda Wu (1):
-      perf: Prevent duplicate sigtrap task work enqueue
-
-Usama Arif (2):
-      perf/core: Fix perf_sample_data reuse across software events
-      perf/core: Don't let BPF programs read an uninitialized sample address
-
-
- arch/x86/events/intel/core.c |  10 ++++
- include/linux/perf_event.h   |   1 +
- kernel/events/core.c         | 109 +++++++++++++++++++++++++++++--------------
- 3 files changed, 85 insertions(+), 35 deletions(-)
+Understood, sorry for the churn (and to the LLVM folks for the stray
+Cc). I'll wait for review on this version before sending anything else.
