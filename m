@@ -1,83 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972269;
-	b=GYA1RRP+FP6SLXq5o+2Pzlue6dRHvEocjLijsa4rwF9/L1ClQgunT56HURszl0m6DFg2
-	 x3IGubaXD64gdbd0EF8PVIM7S44MKg+T1squT8gFXk6Fkom3RYWMxsJwUKtrvIpCcdV/s
-	 OHM3pZdpr8kP07HQ6lLjB/hFYUlimMpx1/98UleH5x7yeOEz53LS+zGmxDcagPoPDCHbf
-	 wrlTlesRG8kyTB6f5/xWlZSMdSyW46h1ILMO1+sGVSnBQD5fev1G/L9ilaLKqjMuFYQfE
-	 WWfljyy3dYvFv+OgA3bLWhaMtO/HofdxYBZnyIYlknZOxndx9d5shPlV89e53mrdt7g==
+	t=1795972296;
+	b=T4Pndgsj/Mgm74Jpnnvq7xNdSKGv9cZqC6CjFhLWWrRKxv/A2Eqtahs1yHG68V3L/tFH
+	 oudZrJPYs5+z0XG6vxqS4k/IPe8UzhCQ/W4sGm9pmhWl5vS33GK6wKGOU+ZeGWdQpXEUV
+	 ky1uIbhE4J/u76CE727zeFuTHKasC+gjush1kb47uYlsRzxfdkGG5zuBIywg1v2dNJ/Me
+	 RFnm9LLpS/FGK6IyUEXOi6dZD6WaKupHEmJ1T2kK6dOUF89sPdKRZ36GHpfB6mTAuuQi5
+	 eJ1jTgBlYhZDyZv30OyKEVnJWHBL/mgfm/AV+mJWzcrqD6MxCjLVqG6T1f6Lq75UaNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972269;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=x+I0UEHR6nXTi7uChZFmivlTi2yP5CewujKShS1KsGo=;
-	b=VtvGj2qAI3zm+EUadj268ptap1y8wUx70jIyZEKiwTRa6/dcUqOuXUEqROzuHCpCv8+7
-	 GfoKpNN8Fv9Pak2buXf97SBT5YS4IiU0je3bkIv0sSQepWR8RVXlzKAv1os6FtXVtzaOr
-	 iFBKQqjdliizvJAF1XA/YGBlfNFXgTd1m0rAkV/ddLO/eaS4Vp8j2LLVb7NCFO33rlLMk
-	 XwkWkg+CBJEWY2SWlyC4Q636eWwZN53IcQsXUAi1AysXDb0q2PN+T495iLQ71Ucp7rXVR
-	 S7kS5kB25fuJ8JzVbKMTAWb+f8nNWjKBrIlHyALaZG/hNmAHozkjpJAIutOeK7rricQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BeWy5wErF/Ag+o/GKsDX362UkoQYfi6PRmflFzgss7I=;
+	b=VhyX5mb7O0bdPCJFUU1mimXgGndro6zhwAqAeA0ypPVAup86qVB4pvi8KZzd0dGX1hgh
+	 u8ob4Qxnuk3UjIdelLYGrdpqZf1xDXGNxd9tLzsH05lG/v2yt+8DQl4MsDv3EmhwwwcG5
+	 qTVVsfCHJPDql4LVW2HQ7CwaX9t++xc2GnT//DUTq7YOgARjUMzHsSBYzVRu3KCmr2NV4
+	 zfKrDu8pUtZjtuDdEPPCHCDxmmTMQIud8S1PnzipF23Vax8JaNXa5icA//IgoCtvdLQ5z
+	 f8iA8CBiIboYsbo27uIqLZDiwxhFWrzmlG8MdYVYoowS755zBin+rPAOV1V3CoUDmcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwFah1FJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQYlZCIO;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B9B47606A31C;
-	Sun, 29 Nov 2026 17:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC19606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC19606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwFah1FJ
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 64B5C1F000C1;
-	Sun, 29 Nov 2026 17:11:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795972269;
-	bh=x+I0UEHR6nXTi7uChZFmivlTi2yP5CewujKShS1KsGo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BwFah1FJcQ/yClgF/hZmfNvfXAVJWOJL1yMh0QMpYEYH4LAn+58Hw00b/3LBugvGP
-	 KcEalZkNPvAcLYgDUifnWuV0Au1T8p4Y/yLQ94iDxK2XOFcU7wqMJVHnVkYn3+OTyy
-	 jJNXfnqAa5GJOfTYJjLnMll9xUd+JbhAtzAvnrRmOHm5JnlHMko+Otktb7uWurPxHl
-	 UNcE2ySEevSrvl+NfAADl2lK3iKjTBhWVDHoI34S6lRFFNhzF+RG/WfZWyTEN5dZ3H
-	 Px9wtt1qMFBrYPRyzFuEDeBs8BAWpLJdmEKJovEXzd2+5wJf5bpUU9wWv7EqjVUItw
-	 eVFfItY4IDcwQ==
-Date: Sun, 29 Nov 2026 19:11:05 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-afs@lists.infradead.org, linux-cifs@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-security-module@vger.kernel.org,
-	netdev@vger.kernel.org, samba-technical@lists.samba.org,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Anna Schumaker <anna@kernel.org>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>,
-	Marc Dionne <marc.dionne@auristor.com>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
-	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH v7 00/14] KEYS: Drop key_type_dead
-Message-ID: <awxcqd5pArbBbCs9@kernel.org>
-References: <20261129170543.2915157-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQYlZCIO
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so888171c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:11:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795972295; x=1796577095; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BeWy5wErF/Ag+o/GKsDX362UkoQYfi6PRmflFzgss7I=;
+        b=AQYlZCIOXfJLylN7F2aVPxHpSO7FATWuLWW+jmt7qR3VEBh4VKB5BsH0bEs4S+Gkgd
+         K9Ml/pkzomybt5Wm3Xb/nFshP12edBGFXnkwPFyvSTN/Nl36cT9/CySrR3p8DeOTwTqZ
+         nz4kIZ79IEsuiZ4DtgfUe5GPmuIivY9b0/dCe1Dggya0524CoqApW+LLjWJLP/b26I9+
+         qqg9/oNlNPMu5+zvtzN9sjfKVlasudGa3PzEKOjVLPOfoZhgndde81NT2GQ8x1zoNpCO
+         xQ3Q8019w+rHJgwkL119QjOQWJl7M2+6laXAA3fxjGm6rZLEeKrHVs+mdFYpH8VgGatk
+         W7PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795972295; x=1796577095;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BeWy5wErF/Ag+o/GKsDX362UkoQYfi6PRmflFzgss7I=;
+        b=v8ojgM2Eth1lFpT+7LyGL4fdk9bdFmylxk8lIXjtYUeiw+4MdSf6JbkCYz8HY+Ss30
+         85atHMsW/kXR2LxdgIUKfY8vgXF0GKLgcpntRMc9ypzT0bznqDFcILJsqJakc4bZ3Cg5
+         uJIKnfpVeotwQorXk4BFP7QNa9pt/c2C7hu2sdwEDKD19F35QXFBTTZ9B4aeerZb2vzU
+         2yol6QzCMDyXMpdGDqBWmgr3/UfnZJDcHmJsC5xBKnnzgFG3riJ/Bt5DWIK60eKJ2s+I
+         PecajkL9jwNZ0/CIM8fIKguskyK6j9SRrqjMWa9EOf5D77zV3+gPjwId27ys4sFP4A88
+         zctQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTzaGJqfPBsMfAmA2j3L/cOFQnxbED/CeyBeDlZSSRhxGlYlrIELmkPueUxIDBWG8sxA+GOw/siNK/03U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fFkOrGb+7HaYfTGgMeZAhCBhYsN5CYsRzsLwHYdYG3wvBy2DJ
+	1QTdWmx+mazyO+BYXjKcEcGl1RFSViZEju8x0n4eF/y7zWLXHEczH2+/
+X-Gm-Gg: AZFdTZeWB7Wfy/N713u0pDM4j2Kz/DXjamZNqjlq2GuA+t6vyrV5BZmx34zyiqw1BYY
+	Q1oRWoJbpf1A93lDAUk1EWt91u77xyqS2H3QDW2MIld1RcFIt6VrIs9oMBkB2iqstfGhWzwOFxk
+	uc9MNdKEOiUZ/r0XdKlTucYOm/XJj8WfDCeIqqJRPxDU42ELhBl7zrS9u7wRKpy1Q497G8oEdDe
+	NVvuJ3KH2LPH9eNunlbbAo7kWn0ZwY1j1N0Nz+QVdJvLdVbwr1GwUnO3T+zXWCGpXpv+Q3su5Jj
+	0036Cs3y0Fx1rFgYnPmeckpjwy090VFATYGL5lktR/CGIAhn9jB7A+eVrShlr13Y4rltn3dK53/
+	deN1mYgs0/7AUQWOxqvLn+TlykDPpWFt+pJ8d00Te+2L/pnS4GQArxkWWyJ+6WvplZN2EUBWbiB
+	MOJP0VphyYoeVSJ0mEyymEdSVmkaD2UcNyYxdKFMJqzI2TFlwu8ed1VD465FrgRxQdQ2aQszkr1
+	HckkW18Fom52vtPi1MxFWPdsnNX8GuJJNJgqfiBaGBI1beFOe7vv2AiqeDyPYj+nCShmxsPCkeA
+	UvuK+j7qgzMBxx8gCEHvvs8tg9OXdCiYELHzag1t+ITYlAQ=
+X-Received: by 2002:a05:7022:3d14:b0:151:6e80:baa9 with SMTP id a92af1059eb24-1b55687f17dmr43344570c88.12.1795972295051;
+        Sun, 29 Nov 2026 09:11:35 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b59d8c0cafsm18139277c88.7.2026.11.29.09.11.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 09:11:34 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Richard Weinberger <richard@nod.at>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Zhihao Cheng <chengzhihao1@huawei.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mtd: ubi: nvmem: put the nvmem-layout node after the check
+Date: Mon, 30 Nov 2026 00:11:28 +0700
+Message-Id: <20261129171128.468311-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,223 +97,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261129170543.2915157-1-jarkko@kernel.org>
 
-On Sun, Nov 29, 2026 at 07:05:29PM +0200, Jarkko Sakkinen wrote:
-> This installation of the series is mainly published due the improved
-> draining code that filters according to the key type. Teardown is further
-> softened by a dedicated fail-tolerant WQ and chunked reading.  There is no
-> rush to merge this but getting the influenced subsystems to review their
-> part would be important and valuable so that we can start planning
-> scheduling with likely earliest ETA of v7.6.
+ubi_nvmem_add() calls of_get_child_by_name() only to see whether the
+volume has an "nvmem-layout" node, and never drops the reference it gets.
 
-v7.5 lands rhashtable migration (from assoc_array). For neither there
-is a perfect timing to land them as they do a "from old to new
-world" change but by staging these "vector fixes" the whole process
-is manageable. Nothing that unusual or unforeseen.
+Put the node right after the check.
 
-> 
-> Replace key_type_dead retyping in unregister_key_type() with module
-> reference pinning on struct key_type so live keys and keyring restrictions
-> keep their backing module loaded until key_gc_unused_keys() completes, and
-> drop key_type_dead along with its multi-pass garbage collection machinery.
-> This has a user-space visible effect: rmmod returns -EBUSY while keys or
-> keyring restrictions still reference the module.
-> 
-> CHANGES
-> =======
-> 
-> v7:
-> - Renamed the patch set to "keys: Drop key_type_dead".
-> - Dropped the three KEYS: trusted TEE fixes merged in v7.4-rc5.
-> - Reordered the dedicated key_gc workqueue (now WQ_PERCPU without
->   WQ_MEM_RECLAIM) and chunked key_garbage_collector() patches to the
->   front of the series.
-> - Filtered key_gc_flush() by struct key_type (including keyring
->   restrictions) and serialized flushes in a single bounded pass.
-> - Deferred NFSv4 and SMB client last-user cache clearing to work items so
->   client and noreclaim demux paths do not block on synchronize_rcu().
-> - Split nvme_tls_psk_key_type into nvme-psk-key.ko, flushed key GC on
->   turris-signing-key release, and moved TEE key-type unregistration to
->   trusted_tee_exit().
-> - Hardened rxrpc, s390/cert_store, and KEYS core module reference release
->   and dead-keytype cleanup based on pre-review findings.
-> 
-> v6:
-> - Split "KEYS: trusted: TEE: Synchronize session lifetime" into two
->   patches:
->   1. "KEYS: trusted: Update static calls before init"
->   2. "KEYS: trusted: TEE: Synchronize session lifetime"
->   No actual code changes.
-> 
-> v5:
-> - Another round of fixes resolving Sashiko remarks.
-> - Reordered TEE session lifetime synchronization patch before suppressing
->   sysfs bind attributes.
-> - Release conn->key in rxrpc_process_event() on init_connection_security()
->   failure
-> - Update Documentation/networking/rxrpc.rst to reference
->   net/rxrpc/security.c instead of net/rxrpc/server_key.c.
-> - Store the delay-adjusted reap timestamp in gc->end in
->   key_garbage_collector() instead of recording unadjusted key->expiry and
->   adding key_gc_delay a second time.
-> 
-> v4:
-> - Replaced WARN_ON() around fallible keyring_clear() in CIFS idmap and
->   SPNEGO cache-clearing helpers with pr_warn_ratelimited().
-> - Moved key garbage collection from the shared events workqueue onto a
->   dedicated WQ_MEM_RECLAIM | WQ_PERCPU workqueue (key_gc), allocated in
->   key_init(), so WQ_MEM_RECLAIM workers (nfsiod/cifsiod) and reclaim paths
->   can flush key GC safely.
-> 
-> v3:
-> - Split dns_resolver and rxrpc key types into dedicated provider modules
->   (dns_resolver_key.ko and rxrpc_keys.ko) instead of client refcounting,
->   so cached or retained keys do not pin dns_resolver.ko or rxrpc.ko.
-> - Dropped the standalone nvme-keyring fix as it was picked up by the
->   subsystem maintainers.
-> - Hardened key_gc_flush() to serialize against chunked key_gc_work
->   continuations, and fixed a restriction module reference leak on failed
->   keyring instantiation.
-> 
-> v2:
-> - Used v1 as a test probe for Sashiko to detect the corner cases instead
->   of trying to resolve even the known ones beforehand.
-> - Converted the client subsystems to be compatible with the module
->   pinning semantics.
-> 
-> VERSIONS
-> ========
-> 
-> - v6:
->   https://lore.kernel.org/keyrings/20261112040242.247168-1-jarkko@kernel.org/
-> - v5:
->   https://lore.kernel.org/keyrings/20261108222719.304712-1-jarkko@kernel.org/#t
-> - v4:
->   https://lore.kernel.org/keyrings/20261107131512.3603168-1-jarkko@kernel.org/
-> - v3:
->   https://lore.kernel.org/keyrings/20261105005311.804098-1-jarkko@kernel.org/
-> - v2:
->   https://lore.kernel.org/linux-integrity/20261103030226.2685251-1-jarkko@kernel.org/
-> 
-> Cc: keyrings@vger.kernel.org
-> Cc: linux-afs@lists.infradead.org
-> Cc: linux-cifs@vger.kernel.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-integrity@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-nfs@vger.kernel.org
-> Cc: linux-s390@vger.kernel.org
-> Cc: linux-security-module@vger.kernel.org
-> Cc: netdev@vger.kernel.org
-> Cc: samba-technical@lists.samba.org
-> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-> Cc: Anna Schumaker <anna@kernel.org>
-> Cc: Bharath SM <bharathsm@microsoft.com>
-> Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: Eric Dumazet <edumazet@kernel.org>
-> Cc: Heiko Carstens <hca@linux.ibm.com>
-> Cc: Jakub Kicinski <kuba@kernel.org>
-> Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> Cc: Jonathan Corbet <corbet@lwn.net>
-> Cc: Marc Dionne <marc.dionne@auristor.com>
-> Cc: "Marek Behún" <kabel@kernel.org>
-> Cc: Mimi Zohar <zohar@linux.ibm.com>
-> Cc: Namjae Jeon <linkinjeon@kernel.org>
-> Cc: Paolo Abeni <pabeni@redhat.com>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Paulo Alcantara <pc@manguebit.org>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: Shyam Prasad N <sprasad@microsoft.com>
-> Cc: Simon Horman <horms@kernel.org>
-> Cc: Sumit Garg <sumit.garg@kernel.org>
-> Cc: Sven Schnelle <svens@linux.ibm.com>
-> Cc: Tom Talpey <tom@talpey.com>
-> Cc: Trond Myklebust <trondmy@kernel.org>
-> Cc: Vasily Gorbik <gor@linux.ibm.com>
-> Cc: Willem de Bruijn <willemb@google.com>
-> 
-> Jarkko Sakkinen (14):
->   KEYS: Move key garbage collection to a dedicated workqueue
->   KEYS: key_garbage_collector(): process in chunks
->   KEYS: Add key_gc_flush() for draining RCU callbacks
->   dns_resolver: Move the key type into a separate module
->   NFSv4: Clear idmap keyring cache when the last client unloads
->   smb: client: Clear idmap/SPNEGO caches when the last session is
->     unloaded
->   s390/cert_store: Start tracking subsystem keys
->   rxrpc: Release conn->key when init_connection_security() fails
->   rxrpc: Move key types to their own module
->   nvme-keyring: Move the PSK key type into a separate module
->   platform/cznic: turris-signing-key: Flush key GC on key release
->   KEYS: trusted: Unregister key type on module exit in TEE backend
->   KEYS: Pin the backing kernel module for a key type
->   KEYS: Remove key_type_dead
-> 
->  Documentation/networking/dns_resolver.rst   |   8 +-
->  Documentation/networking/rxrpc.rst          |   2 +-
->  Documentation/security/keys/core.rst        |  29 +-
->  arch/s390/kernel/cert_store.c               | 175 ++++----
->  drivers/nvme/common/Kconfig                 |   9 +-
->  drivers/nvme/common/Makefile                |   2 +
->  drivers/nvme/common/keyring.c               |  68 +---
->  drivers/nvme/common/psk_key.c               |  74 ++++
->  drivers/platform/cznic/turris-signing-key.c |  15 +-
->  fs/nfs/nfs4idmap.c                          |  40 ++
->  fs/smb/client/cifs_spnego.c                 |  14 +
->  fs/smb/client/cifsacl.c                     |  14 +
->  fs/smb/client/cifsfs.c                      |   4 +
->  fs/smb/client/cifsproto.h                   |   9 +
->  fs/smb/client/misc.c                        |  39 +-
->  include/linux/key-type.h                    |   8 +-
->  include/linux/key.h                         |   7 +-
->  include/linux/nvme-keyring.h                |   4 +
->  net/Makefile                                |   4 +-
->  net/dns_resolver/Kconfig                    |  15 +
->  net/dns_resolver/Makefile                   |   4 +-
->  net/dns_resolver/dns_key.c                  |  65 +--
->  net/dns_resolver/dns_query.c                |  70 ++++
->  net/dns_resolver/internal.h                 |   7 -
->  net/rxrpc/Kconfig                           |  20 +
->  net/rxrpc/Makefile                          |   7 +-
->  net/rxrpc/af_rxrpc.c                        |  21 +-
->  net/rxrpc/ar-internal.h                     |  53 ++-
->  net/rxrpc/conn_event.c                      |   7 +-
->  net/rxrpc/key.c                             | 128 +++---
->  net/rxrpc/proc.c                            |   6 +-
->  net/rxrpc/rxgk.c                            |  69 +---
->  net/rxrpc/rxkad.c                           |  47 ---
->  net/rxrpc/security.c                        | 185 +++++++++
->  net/rxrpc/server_key.c                      | 260 +++++++-----
->  security/keys/gc.c                          | 418 +++++++++++---------
->  security/keys/internal.h                    |  14 +-
->  security/keys/key.c                         | 233 +++++------
->  security/keys/keyring.c                     |  87 ++--
->  security/keys/permission.c                  |   7 +-
->  security/keys/proc.c                        |   2 +-
->  security/keys/trusted-keys/trusted_tee.c    |  16 +-
->  42 files changed, 1245 insertions(+), 1021 deletions(-)
->  create mode 100644 drivers/nvme/common/psk_key.c
-> 
-> 
-> base-commit: 822ba3a89c7896b26e4beb70e2ebffb881924dfe
-> prerequisite-patch-id: 6b9f0c26cb5c2290d5a2a78c18ccf225b09a6bbb
-> prerequisite-patch-id: 0f71199bbbbaf9fe1fa82afb1926b452c493532e
-> prerequisite-patch-id: 97be79eb77addef7282d5cb9966c4208cf0e965e
-> prerequisite-patch-id: 4517a290b914c1a79717aece49041479eca4b399
-> prerequisite-patch-id: 0b49963321abe30437c8e82ffd64fa235c9746bd
-> --
-> 2.47.3
-> 
+Fixes: 3ce485803da1 ("mtd: ubi: provide NVMEM layer over UBI volumes")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/mtd/ubi/nvmem.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Br, Jarkko
+diff --git a/drivers/mtd/ubi/nvmem.c b/drivers/mtd/ubi/nvmem.c
+index 2dade9727cf2..05bf71f66b34 100644
+--- a/drivers/mtd/ubi/nvmem.c
++++ b/drivers/mtd/ubi/nvmem.c
+@@ -61,6 +61,7 @@ static int ubi_nvmem_reg_read(void *priv, unsigned int from,
+ static int ubi_nvmem_add(struct ubi_volume_info *vi)
+ {
+ 	struct device_node *np = dev_of_node(vi->dev);
++	struct device_node *layout;
+ 	struct nvmem_config config = {};
+ 	struct ubi_nvmem *unv;
+ 	int ret;
+@@ -68,8 +69,10 @@ static int ubi_nvmem_add(struct ubi_volume_info *vi)
+ 	if (!np)
+ 		return 0;
+ 
+-	if (!of_get_child_by_name(np, "nvmem-layout"))
++	layout = of_get_child_by_name(np, "nvmem-layout");
++	if (!layout)
+ 		return 0;
++	of_node_put(layout);
+ 
+ 	if (WARN_ON_ONCE(vi->usable_leb_size <= 0) ||
+ 	    WARN_ON_ONCE(vi->size <= 0))
+-- 
+2.25.1
+
