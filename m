@@ -1,94 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958737;
-	b=JXovsFw1cTUHxWoxXtU7PjZ/Jspm0HNjAFVt9FgnlvPwkFfkATUBMk+ji91K0j9FgwJg
-	 9kjfteHDH+qNfNQph5JC9ML3+rtEsG+UHADc6iM9NaC9WE7xVSrVGL9nWn1T67B/FxCM9
-	 PRW5HVslJ9/YrkdPZjixiAiA3YN13Up4zU8GxzG1LARkdEYadP4L0AF7/6GKXpJEziCmd
-	 ow73EC+q5q1o/DUaKalAa2RD6BphiSiQkFhvus9Na5d4hn4pJ4NR5DDHnRkhAr1C2qTnL
-	 F1zFLsbSP0HVoqVqrBrhtYkoYPVgw99JpH3jImOMGESLOjGXwq8DUKWSqx27cH/uXnw==
+	t=1795958869;
+	b=cErCmZNpZhB3kQrsxehfH1ChM8UBX96qWPMa+gpXT/b/p34K1n7A4rZhoZTnhSuxnt2s
+	 Jxz+QhbGZJkZ+40T6rYtVY7BoMVszK24FiBa4w/Cq92Ims1qSeowYHu1Gz39J1U8KuXOn
+	 MvjpdaRTReZz17KUUc9Hru2W10M9b5kQrlkT1kwfxDi0/T2iNf497ybzEct6FgFUQ4P15
+	 C/CVJvLc8+c/z6X9ou/adKz+OEpUk5D4Wbqt5aYnUNsPdg/zdpefmDcWiR81+PbJsKGF7
+	 9y2uAwveVqmDjuYmelU9JepBkPtToxC8nbi8NNihkROO83ljpwnP93WFBl+OPuTI4VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795958869;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FwoFiahUVZcaaX5N5cfSTO7qj0y1qaTyEO+LrGCbO5M=;
-	b=b4Xtuv0aNFF636imhRVmNg5C2xJNI3qtuVSStOT4nOCMXYNrKTsiyc4BAJJ8UXoGUJ6A
-	 pKt8lZyq8pYSmBTOyZpbGuxpiJmQDoRkjwXfI4OTEVdlqF/Xd6tQh9dLyiAqMQvAgPhqK
-	 fOcCZbCn0ui+x5/HA6YlfljVSLnZE7aU+3CcbycAMDf7BHIsHBwM8h3yp8Ldr4Qa8PWGp
-	 bHJNR6e5yMui6C4JhfzjOb7GJLh8r+YkT1v3seXBvCdceudwLPaGEgL3KZ+7E+JsVzUp5
-	 kZ/Bzbbpbz7sjg62gYfrhCKy/eEs9c/bOMKLwhuTHC0DGgkjaHyQA8VLvAVJ5qe3qzA==
+	bh=c1huHjW5opEfthcb7vf0g5ZMoMkoYwNmrjEVG7EiTeU=;
+	b=F+La1gbPrLZYsx+tD9uTkhI+g02BoL89rmWEvGQKVXMBJ/LO6efsfPrBpvg6C1H7qv05
+	 LjA+IWjojUQLUQefXL9SmrPKH1hLeGBw/wtpnjjrXldc7QJIQnKumGNqT+JB/0QXmj2Z8
+	 esryMwkS+g7jb7lqrOLQ/aTqNu2swSKY6NbcBHh4T7Pw3NkkAfX9N6bB0FKC+K77J3Nnw
+	 9WTDQZS9Q9IsEiMXzFq8Y1vFCkDus+CNdBRMCv4rj4xXTR6dR1MgZALKDp0Wc6Q5LQgMz
+	 bPZcqMzbgta5UwHhrHr7q2mR7A2n2FRPLO5FZWKUIjpzJdAH0+ZPXet0m7QLQDGFy0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PA067Sue;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TtoAwGmY;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4148C606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:25:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4148C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4773B606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4773B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PA067Sue
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8a070781f63so4450538b3a.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:25:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795958736; x=1796563536; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FwoFiahUVZcaaX5N5cfSTO7qj0y1qaTyEO+LrGCbO5M=;
-        b=PA067SueiLV5jwxq+044nitFoRMcu8TrAhjPpmlHDkKqXII3ilmSPMVsr0G9dDP+3q
-         Uk1e05eTFZnaHqADYuD5Q9IOZkJOIqSdm2DNj0rfZM2RXpowsGZAJeZJdAH/NZ+Gg6PQ
-         VQHHiBPRH5E8hZeodYN3A/iuTTeq8wJv6lqRsdh8DxjIcOMcm4BjiURXThjyX/wcxQDM
-         vAkqp6uMOIVPt1Nrl6HCblejthai+BJ1SOx6jaxkOoY3JBJGfr5WHPCSSdJfed1n2xLq
-         GvFk+6KQNj3VT9Hfl99agZIOO5Hf1KqdR7k3JF/xzLDoRFOajIusUKI85+LCu59eC8aQ
-         hMxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795958736; x=1796563536;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FwoFiahUVZcaaX5N5cfSTO7qj0y1qaTyEO+LrGCbO5M=;
-        b=h4dzIp7hUXeL6Tn1j3tHEo8kda4UgjbjcfEjkTfcIdN5+dr2qdnuB4xdVT6l+asftJ
-         aO53HJ5QJB6gcXkUc/m4Y/tVIuSWqCNox0gZmxk4v5bd9DAFIdtn6pE/Fg5qxoMGBzCG
-         eXUbNYMrqxy8DBZUuByIf7N/prV25xizMn7lErdQ7HW8MxjgENi+j4Da6fs7E2h5BRmA
-         nT67DUTKBVd92kYcgB9ZBew2VZaPcs50bPev/YGj+BSViX8aslUaPcpCB1QpnIZsz1Hi
-         HtDuJw2e+DICibr3M7fT7n/bCd66M9bp3bpJSfO1csBeoeSbJFS9xISfu7zSiD5mKaSS
-         0xqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFw49K8eji9mdBRjAXIBTFRdFIjgDXnmtqCeBXGhghItDRIexp9LkRKYk0/HukfNvY58TaWlRXL6qPjZqg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8aIsmgtX2Sko3MbFtaNlxVdROCAOvckfa6A6YKKQbq9kfgWjjJ
-	iEQ1bik15g3tpqgWM7Z9oNkBrh85g8/RNNgIQez/D2dF05HFFatNIOBf
-X-Gm-Gg: AZFdTZfNSFIJt4hdAPOwOvwrC/fQesaQuYEibQ7ZRvjGu1IIvM14a7a0EmzZndyQWVZ
-	0u0XxTtEJfB7pMeE4vU0sWEn+smtFsz82RLpXaKrw85+9rsMT0OZVIBdZC0/hnk7xWWU7XD+YL2
-	sezk52534R1iAVFjh6tWN7waJYPQvGwIv4MSlm8zOFMoruLXBSOyZZaeP6TL9M1jmWXrnOc+kHT
-	f+yRSr7m3932bQrgV0/JEJ4gaQbSr1fzahNz6+KuF0rrlJHYtd9/4wqNyqCikAcAGmI9fOWsmDk
-	mcWWTqqaRNYr90y85pQqqpO3ZMNugI3/0ZI0RTHoKqdqKUBgKnmvMOWz5oxkxkLgBFizsvM1sEz
-	vAerdWLlNVeo0FZqPoJtk/37gQUFxN7ETvUgrpNwAAXXkVygNXpwK9ao9aHMqUrS+uYRcXRxNCs
-	E/nSqGrAyfExXS2eOLlQLtkLiOvpuVgvny5pO5e1PuZGwc7OVBHKaQlmZsOpXnOq20caw5rzH+G
-	3t/t10FoiLmx6j4T5mL4Uz46r1gjza8Vhz67cm+1ZZkFtW4DKq1dfy2GKtpgFNsP5VSU7G3md4a
-	Ss9VKyxXu705uHggYDjQbkjAVJnpQznptRMETB/uKJZeNcEioBUiPPo+hMh/6mt6RE8bM58C7+S
-	YDYHA3ba8BwmudiLIw9aebmvdeO5FvjxXxl/cWg3PQxuNet9K14hluSljnw==
-X-Received: by 2002:a05:6a00:92a6:b0:8c6:71c1:e65e with SMTP id d2e1a72fcca58-8c87c3882f1mr30842211b3a.27.1795958736450;
-        Sun, 29 Nov 2026 05:25:36 -0800 (PST)
-Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f571sm15470150b3a.34.2026.11.29.05.25.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 05:25:36 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	linux-usb@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TtoAwGmY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1795958862; bh=c1huHjW5opEfthcb7vf0g5ZMoMkoYwNmrjEVG7EiTeU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TtoAwGmY+nNrKjGOJqUFnRsB1GeAFwvCM1cA9whLmby82/JZSLCMdDto6lcrvnR32
+	 NYLSSKAwmD5gBBrbQ81G8tLp8W8qX/31D7cxjPFNRdJEXy6X8Eh0UfPrR6Gx3AmEkS
+	 ctrxqbRXeGGF3zfYT6/3FQAuDefjFeB5+SX2MqOM=
+Received: from localhost.localdomain ([220.202.195.191])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 6E7B263A; Sun, 29 Nov 2026 21:27:39 +0800
+X-QQ-mid: xmsmtpt1795958859tphlmsnv1
+Message-ID: <tencent_A68EE0252BB862851ECA718E362D0ADBDC07@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5KC2MWy03DmYvRyrusytrAah08AjCozqzGOFHDU3I/b7OqcOj1a
+	 jVI9T0BSEyrQJXtjzouD/26IGut5P/aG7p/bqsbDDi8VGaHJar61T/mpMtykqyEf6POC3bc5p8xP
+	 PhRKhdznQKU5LUkhPbSUwvE4jmqbxq8FBFXU1Rt+T5C033orV0gEUvGUM6s8tcDvnfDv8jn9c4wD
+	 z/oZglOjNvf4uxEzaN2AcVJ1bKZQwNYt9bEbboODrKcl3Px0/6xfAu6pO3P/lUldCEYlVNeL5846
+	 NYE4km64AsNA7+1RiM0HwdU5467cWdqCQthbJ9lxL4m6Wf/m0iexzDLUX7aIn/2Q4y9ePxP9rW7M
+	 582M55oHXAIJHUXNIeTYv+/kadu7NhybpWT+bM7XEPezELdRizPPmmH3BFvxMJS2J+eXWyV1+Nta
+	 dXkVjiuw6+n6R0KonmxQ7veR+NoNvffFuePahJw86hgVcsVO3ZA6vsLfIpR1VT0OVXTD//oWSGNJ
+	 bP41UzzdZ0HnBKk0o3UBh7E2nZNq4OnpCT/E2HzWkogHzo8jLrjzhTqDFrpyxsafJbFSL21X99JC
+	 Tt+8ktC0XtQbYUVGqyyCN9+esSsuuDKSFo9HVU/TIT5g5RtcHfHq3GNRWtCbwIj90dAymGL+n39r
+	 TPH/LCP27p1+A8KRC1S0Ul/HOSjU2HPCI7V6rDI0xsKrR8eRKf1rm3Eq3v/TC4LRBnO8cvm7Rj+/
+	 sXWhmm6M8Ip4jhh++Ln/z2PR6PSHLq5t4HOJKGG+9r/RfwHvWCLdMIvBnrkUAn9DiwWEZR7Eax8u
+	 qXNEVw6iJF0CshHWxdTOKWPpmJZTT6hvuBqeF+/9iKHTJLPinsKjM2xLQIRh2ntqEjG1+qVMC38l
+	 VDAFEHP/AUOpP6Ycgpditl+QxX/z/WwuotfPjjaBqvwH3K2OP2ur7iVcK3YkakXy+zCQVTqiweD8
+	 4ARcqpznSUJUsRGa1wZ2RwxFpwER0wbfz52Iefzb7aEaJC6fazqFRw5W1ymqGmkzlJeEi7o/Rq+V
+	 FZxyS/N/474ZVAz5HrHDRyHk0JJrbriGnNqDb8xg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Chao Huang <958028483@qq.com>
+To: cmllamas@google.com
+Cc: gregkh@linuxfoundation.org,
+	aliceryhl@google.com,
+	arve@android.com,
+	tkjos@android.com,
+	brauner@kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] usb: gadget: configfs: free ext_prop data on property removal
-Date: Sun, 29 Nov 2026 22:25:07 +0900
-Message-Id: <20261129132508.387095-1-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Chao Huang <huangchao@kylinos.cn>
+Subject: [PATCH v4] binderfs: free minor on binder-control creation failure
+Date: Sun, 29 Nov 2026 21:27:06 +0800
+X-OQ-MSGID: <20261129132706.26383-1-958028483@qq.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <tencent_8D7B76C623DA3A29EE73D38217ACB08AFB09@qq.com>
+References: <tencent_8D7B76C623DA3A29EE73D38217ACB08AFB09@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,56 +86,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ext_prop_data_store() allocates the property value with kmemdup() and
-stores it in ext_prop->data (freeing the previous value), but
-ext_prop_drop() only frees ext_prop->name:
+From: Chao Huang <huangchao@kylinos.cn>
 
-	list_del(&ext_prop->entry);
-	--desc->ext_prop_count;
-	kfree(ext_prop->name);
+The binderfs_binder_ctl_create() implementation in rust_binderfs.c
+allocates a minor before creating the binder-control dentry. If
+d_alloc_name() fails, the error path frees the device and drops the
+inode, but leaves the minor allocated in binderfs_minors. Repeated
+failures can therefore exhaust the global minor IDA.
 
-and usb_os_desc_ext_prop_release() frees only the item itself. So every
-rmdir of an OS descriptor extended property that has been given a value
-leaks that value.
+Release the minor from a dedicated error path after a successful
+allocation.
 
-Reproduced by creating an ncm function and repeatedly doing mkdir
-functions/ncm.usb0/os_desc/interface.ncm/p, writing type 3 and a value,
-and rmdir. kmemleak:
-
-unreferenced object 0xffff88804b79e000 (size 1024):
-  comm "bash", pid 9567, jiffies 4294950045
-  hex dump (first 32 bytes):
-    41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA
-    41 41 41 41 41 41 41 41 41 41 41 41 41 41 41 41  AAAAAAAAAAAAAAAA
-  backtrace (crc 2fcade99):
-    __kmalloc_node_track_caller_noprof+0x4cd/0x880
-    kmemdup_noprof+0x2b/0x60
-    ext_prop_data_store+0xb4/0x300
-    configfs_write_iter+0x307/0x500
-    vfs_write+0xc11/0x1140
-    ksys_write+0x121/0x240
-    do_syscall_64+0x132/0x7c0
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Free ext_prop->data together with ext_prop->name.
-
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Cc: stable@vger.kernel.org
-Assisted-by: ZCode:GLM-5.4
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Acked-by: Carlos Llamas <cmllamas@google.com>
 ---
- drivers/usb/gadget/configfs.c |    1 +
- 1 file changed, 1 insertion(+)
+Changes in v4:
+- Update only rust_binderfs.c because drivers/android/binderfs.c has been
+  removed from the current tree.
 
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
-index 51df6d1d1487a..46a2f1c6308c1 100644
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1450,6 +1450,7 @@ static void ext_prop_drop(struct config_group *group, struct config_item *item)
- 	list_del(&ext_prop->entry);
- 	--desc->ext_prop_count;
- 	kfree(ext_prop->name);
-+	kfree(ext_prop->data);
- 	desc->ext_prop_len -= (ext_prop->name_len + ext_prop->data_len + 14);
- 	if (desc->opts_mutex)
- 		mutex_unlock(desc->opts_mutex);
+ drivers/android/binder/rust_binderfs.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/android/binder/rust_binderfs.c b/drivers/android/binder/rust_binderfs.c
+index 5f020226720d..47c4ca9ea74d 100644
+--- a/drivers/android/binder/rust_binderfs.c
++++ b/drivers/android/binder/rust_binderfs.c
+@@ -427,7 +427,7 @@ static int binderfs_binder_ctl_create(struct super_block *sb)
+ 
+ 	dentry = d_alloc_name(root, "binder-control");
+ 	if (!dentry)
+-		goto out;
++		goto out_with_minor;
+ 
+ 	inode->i_private = device;
+ 	info->control_dentry = dentry;
+@@ -436,6 +436,11 @@ static int binderfs_binder_ctl_create(struct super_block *sb)
+ 
+ 	return 0;
+ 
++out_with_minor:
++	mutex_lock(&binderfs_minors_mutex);
++	ida_free(&binderfs_minors, minor);
++	mutex_unlock(&binderfs_minors_mutex);
++
+ out:
+ 	kfree(device);
+ 	iput(inode);
+-- 
+2.54.0 (Apple Git-157)
+
