@@ -1,119 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996202;
-	b=o8gBcAPfIoBIVOcocw79Q31L52gxFIncshc7V4iVV0zLJBlLgDsTh7fksXlmyqT5Hwnl
-	 EHLz86QcDPgAspBlFBvoopiNE32QvxRXfeAmI2FCM6uGEm0xaeQgvhsfyWu2px8g8qhid
-	 m7S7deZ4nRmczyJHv9oD9xPXs18sJhSfbGEnDhuCWVQjbJb2BVe4VuJiIb5Ixr0lqveJc
-	 9w/T8xEEtshsDis5LokskUKJpfguDLIYMCgueg9wWFLdI+muuvGA0Q9Su185Eq62RHUjs
-	 vOsrQfVjL68sdERC8aOFle7A/MiEyKK9N5iEI4ex6cV6MtKoZa+2YL1nekEgzyhNfEg==
+	t=1795996230;
+	b=IXUo04ILhUwMT9sETpWFFjbEluLydcgnJTva2OFLC3/+YMMGuv3nEWkgbx02I6mMKq31
+	 1OJFKHvqJPJojHHWy9XBCzUukNxoTmCSQ0gNOz22VosvP/L8CweO+sc2MZPuL3A+Ajjq3
+	 7pNP0GhdE4wI5c0gwD1kvg6hKE1YJvcqLTa9oPLBGOedrC9TTSqZlKqgxmpc2QxCjqGgd
+	 VuMKeLhQG9Pz0b3naWAEbLb96RBym1yJgxF2lBOZpAZSOcF52N0AQvnDBc3Tg3cwBNKdN
+	 /d4zy4tmD+WvyZlPeDVi/q7jfFCr1oRcyCALVQZIbYtOeyKN8VSu8zrLmE9X+tLndCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996202;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=;
-	b=JY1Hxbv67/OBgZaGVsRO0pEMwo1t2icTdzEnnka38GN45MBO0UUfE7SE54uALGXCCPL2
-	 LYqBtV2o25uT+Usn24uqXbItkw2hfwWAff4/MRFDTkqo+Ajee3gXecxRdE72ONeA6J7Gq
-	 4hzWt5LnGVFVj+Y0PfeoX9Dzqhyw1C2j7hR0XtzCPBScw7cou1wx++xiXMmyVsvpbTnZw
-	 dY1pkpY3gL43h27gWdiElugH342PQc04VEoW/OWGzGxxpEAwVs73rUtJ8227Qn8pp9rUf
-	 EXT6Ry8/0IsfefhQQECaQUl7Ztt+41kDPXqLuI2/+j2iO7a7IAe5LF79yhVI24wM6XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996230;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=bkaPXOpA2rlCSnlU2CYm7OW3D8lfBPGvHOC2M9V9lgc=;
+	b=B/gTM53MSAkICxHmIl0UqU52CnHr3F1AbJdSGzQhliC3RTzoNCaWs28mlITLWlqxxiEn
+	 WdVxVL+T+GZdcgDrMCTksPz1KOLy0xTo6XXObrkdwX9aPTV2vBveXsYyGKDgus5FoVs92
+	 hyONhyHsdjgUM27Y62apEedSVBfiQRMwAgmKvFDx8/DMMBXpR48fNCurYi06aaK2cju/q
+	 0JY3DuhGWYSZX+Spnni1s/zok26siXjs2cwgV/gF1lElFH3wmvRFa6GP/k2M/HfU6ZJLW
+	 i1yibW8b1bbdMeQVvETo7oEzxj0/mGKMXJMTtwDwoskOl4YukptLG8QebajUxUVA9Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshtriplett.org;
-	spf=pass smtp.mailfrom=joshtriplett.org;
-	dkim=pass header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt;
-	arc=none smtp.remote-ip=202.12.124.156
-Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDWAJ2Nt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E81606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71E81606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshtriplett.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshtriplett.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA9A606A31C;
+	Sun, 29 Nov 2026 23:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=joshtriplett.org header.i=@joshtriplett.org header.a=rsa-sha256 header.s=fm3 header.b=MkWxEooU;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=e3DS4urt
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id D5CF87A0512
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:50:00 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Sun, 29 Nov 2026 18:50:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	joshtriplett.org; h=cc:cc:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1795996199;
-	 x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5AShaRWOIzg4M=; b=
-	MkWxEooUJkx07WLjOogern74hcyYIexFBXWP/eEcInTQYxz78WMHhb3KqzKGVvxz
-	8RkVKL2lXejt7V0F9FZk2zCxC9gGgTqc6ukJHdoYs1WdwGG99O4sYcdSi3On5M1W
-	C42A4+B4ulmhFhTZLSPZNZ/Q4Ab9lS5coI/8kioqP2+Dc9J5lX5ZurnjLvx05QnQ
-	MuAnjAgGViHKqjRqt8w0O8++jzA2fWEhI2i3B/y2vLl0n3egj4881GM8w+6jr11x
-	wEc0DIdHc1ZJxT/qU5gRbiRXblqsKv/WJn9LHIcNglt6lfPn5lJ2yVRBl4L8GJpm
-	w34VvwVX9DToCkSPU6rFuA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795996199; x=1796082599; bh=dIpL4r1UBYpBMjjyYcTcAM+3ffAk7M5ASha
-	RWOIzg4M=; b=e3DS4urtmIdLdyFd3s2C57al67zccOluqcz1sP1esz2b6ZsVb4B
-	BkHyFDvwBfgvFJ8EgLg3JGzj5hrtQzUDLMlAjAJ7WidJcpbmNM7FO2gq55lD89gf
-	Ze9JNuLit/NbA5dPxQuGRusbk/PJyHt/BCJ6BFhBV7o0nJ8ZZLcTPaZSMq1Uwx6G
-	vs78i2P95zEU5b7csDzmFzpCZcglKumf0ERp42sQvVmiitsqYTZlaVzwsWZPAkFs
-	mBQXKJrr6Zul9s2eIg6ZEGVJPp2hqW0WIAEw3zWBo5VCGB3eol2iurkcgTzNLpHT
-	xCKlzRf1bfKHxR5QwPVFWKsCdyeBPdRO/Qw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=joshtriplett.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795996199; d=joshtriplett.org;
-	mf=PGpvc2hAam9zaHRyaXBsZXR0Lm9yZz4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:wddJ0N+3yFsuKfvfFf0r6g0TGZWpGohaghybMV6BYbKwwCf
-	RQfSFT77GjvPUGRcH8wVOPTrlDxL2ra+hj+i3bQOHvDBikt6W2Q4RlvRMnd+G9M1
-	g6dBmzaa6wXF0dIMDpdJvxDswsWCZITtm3zlJfB3KlD8O/xckHZlrQsy/9lALrAl
-	PURkq1d/BjL4I9/25fSIZlZ5kGW8ii9Q8dj/J+aeX/xMSrLbbBhjgEe7ydbl9+gF
-	tFJkQBtO3nTueQHS8MKDAXrslVHGqJX1+SW0X6Czh0Df2HwFcLEXMQXMBMTlPSIk
-	qwKqfgugaGhWSu96mmQ5YWp3EQmsW5/GKpc+s6w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jhQ1GDIn6cb6ai1yVG+UFSj1pCtog1Zu9YhNrGwyeCU=:gw0YkQgLIIRRknGKtYKk7oTlw2U2PQoKY4nMrWsjJb8=;
-X-ME-Sender: <xms:J7oMa117O-YRWviWBpyLssAxHMT2iACEGTZsgCDF0vCSwOHWrl5mKQ>
-    <xme:J7oMa2J0MirxgbrXnHTvEKUEz7mCNRnuERDLnFjvij35xY2mv93ivSBFAZy0jXCNM
-    rd9_5x_m7Hp4Ewo4ZOtZhXLC0SvpsQlqriPbUiohlheO4OebgEsF_aI>
-X-ME-Received: <xmr:J7oMa1z1PQbKErXoP9F82PUCAqrsJfUGsLDzXUHm5xHmsciIP0DmFVKOfQ>
-X-ME-Proxy-Cause: dmFkZTEc9e55/8yAdcBjoA4Amau8vfvOrYqfoAwShvA9SWwp2lqfNbvio0uc2XWTs5XTU5
-    mqVlBiSTGpQol1ZIuwCnIB0vAG/ysaWVhRO4QUofCxEM6rKf6JTxdxdbdTF4akryTFdO3R
-    0H4mCZ2om9Ikz20DTZz2QgGDLkQFR6+lgqWS9BI0SEUTYkARzFEjWKiMCgHfsCXbY0S4NA
-    7QRc/5pXBl3PeP1Djz00AIRr4hcfQIQ/kp1FBucK2jYyaTLBc+j9q+P5InHOpb6/w3IePk
-    cKIV0piRPvt9/xv93N0Yok55nJFLbV/PVgho0S044dEYY7m3W4n+WvAxpupZZoMgTo6cOD
-    G9Xxsir+g0dFBgJ+cOZ8zmvLcwFWW1kWueSorUiDYmet5Psgfrzk5K+lXRryFxKZoY88QY
-    ycNvzWZswNpFNFYl6X/DPAq7MVO0f57h42TBial/ow8gmqaF2Yyw8aWolMxERc2SpU5xSR
-    RMHLth/jo7ITppQQkXHt+m5a7KmO3PnezdHHXUAfmlzWuPDTCwQmVG84xr6kMQU6dy6nlA
-    dsJZdY2eetI5vyGEt2UBfwthY3JkSBV3okqhq4Wf0gHuTKXYvEBAO1glosvHVvU7tHOumY
-    buFO+fdX2FfNlqoWQSmB8bpyZpGIoP8LfTVlPxBvvj295J97aDqYyfJTRoTA
-X-ME-Proxy: <xmx:J7oMa0UbC9rZM8aY-hU9ZEE0akuti1Vg8InrLoWfDPCupxxrl7kXFw>
-    <xmx:J7oMa1hYY15BDiwEqrdFLQh9GUDKDo92-kJj_9CXZI2r6KNNEu0VSQ>
-    <xmx:J7oMa0DLtKdDE_b2PLTk98poO6PqR-ZM17G6Iyfr0VuH1tJRa2csoA>
-    <xmx:J7oMa7uY1N0yF-LrrLj0Fa65rkclO0Qrvv2Z3ZfzzFcIujIH77BizQ>
-    <xmx:J7oMa3xFtEWWktw0MJIFnXtYuyIVStBwpHLieZODo1EUXntmnTbbFOAx>
-Feedback-ID: i83e94755:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 18:49:58 -0500 (EST)
-Date: Sun, 29 Nov 2026 15:49:58 -0800
-From: Josh Triplett <josh@joshtriplett.org>
-To: David Carlier <devnexen@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [RFC PATCH 0/2] pidfd: add PIDFD_GETFD_NO_SELF
-Message-ID: <awy6Jmb_focbBy8n@localhost>
-References: <20261129212732.805592-1-devnexen@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDWAJ2Nt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BF0E1F00896;
+	Sun, 29 Nov 2026 23:50:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795996229;
+	bh=bkaPXOpA2rlCSnlU2CYm7OW3D8lfBPGvHOC2M9V9lgc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=NDWAJ2NtdqD+ru4Xy7b/IocHDNMihr+kMfCn7jFYgIAHLRkAKY/Y4xS3M6V4VLhn0
+	 wErDcnad5CHMLMEAIFPx/j6Y9tPMH7Zhc5PUCksQya6uEnH7txj/XmELXmknrtrAjL
+	 1wUjBBENXKUprysqecIq0JH3VzFyO6iFaYuqrVxo80azlRmoJybOZB6Xa08H3QTuv3
+	 fqZB+nogZHZlCorP1qiNsHQgIrTH3K80/ttfMtOXXK/xJltdzBkG1HE+z4DPFJxctq
+	 PJp1n/czK+4fYAN9/gmSosiD6hhbaEdoWaO5ixI29s1I6ZxloaY8Slb3YVy0cMwzYx
+	 TkthTAbOS1gvQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,34 +49,253 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129212732.805592-1-devnexen@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v15 3/5] clk: en7523: protect concurrent access to
+ reset and PCI register
+From: Brian Masney <masneyb@kernel.org>
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261121212738.170775-4-ansuelsmth@gmail.com>
+References: <20261121212738.170775-1-ansuelsmth@gmail.com>
+ <20261121212738.170775-4-ansuelsmth@gmail.com>
+Date: Sun, 29 Nov 2026 18:50:16 -0500
+Message-Id: <179599621642.201962.7289868292731447862.b4-review@b4>
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7678; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=/LNfHvxRXIUuXuj5/vyeftvgUr1XKHHNZYOvvQP6pJ0=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ5dlkmP0sUftc9NfvYzJzqOVH+L381cUde2jbDZUfFN
+ C+RmN/pHaUsDGJcDLJiiixLco0KIlJX2d67o8kCM4eVCWQIAxenAExk/imG/05uYnZpHtZlM9l+
+ RPR37p24bTrXcjPb+5VbtJLsM4WTNjEyfNnBbHzx8pVrXnpnatRDm+bqVc0r1rUsTbvluu38RlY
+ TTgA=
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-On Sun, Nov 29, 2026 at 09:27:30PM +0000, David Carlier wrote:
-> pidfd_getfd() on a task that shares the caller's fd table duplicates one
-> of the caller's own descriptors. This is the only case that forces a
-> pidfd_getfd() wrapper in the Rust standard library to be unsafe [1].
+Hi Christian,
+
+> Use spinlock for concurrent access to reset and PCI register to catch case
+> when clock is enabled/disabled while a reset is also operated at the same
+> time. This is needed as register are shared for both clock and reset
+> operation and rmw operation require protection against writing inconsistent
+> data.
 > 
-> Add PIDFD_GETFD_NO_SELF, which makes pidfd_getfd() fail with ELOOP when
-> the target shares the caller's fd table: the caller, its threads, or a
-> CLONE_FILES task that has not unshared. The check is on the fd table
-> rather than the thread group. A tgid comparison in userspace misses
-> CLONE_FILES, and kcmp(KCMP_FILES) depends on CONFIG_KCMP.
+> Some minor rework was needed for PCI unprepare case to permit calling it
+> before clk_hw_register and reference the global spinlock.
 > 
-> ELOOP is open to change. It only has to differ from EINVAL so that
-> userspace can tell an old kernel from a refused target.
-> 
-> Suggested by Josh Triplett.
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> ---
+>  drivers/clk/clk-en7523.c | 104 ++++++++++++++++++++++++++++++---------
+>  1 file changed, 82 insertions(+), 22 deletions(-)
+>
+> diff --git a/drivers/clk/clk-en7523.c b/drivers/clk/clk-en7523.c
+> index d1d8935f0a1a..280918ec25e3 100644
+> --- a/drivers/clk/clk-en7523.c
+> +++ b/drivers/clk/clk-en7523.c
+> @@ -150,6 +150,7 @@ struct en_clk_soc_data {
+>  	const struct clk_ops pcie_ops;
+>  	int (*hw_init)(struct platform_device *pdev,
+>  		       struct clk_hw_onecell_data *clk_data);
+> +	void (*pci_unprepare)(struct device *dev, struct en_clk_gate *cg);
+>  };
+>  
+>  static const u32 gsw_base[] = { 400000000, 500000000 };
+> @@ -584,53 +585,95 @@ static int en7523_pci_is_enabled(struct clk_hw *hw)
+>  static int en7523_pci_prepare(struct clk_hw *hw)
+>  {
+>  	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
+> +	struct device *dev = clk_hw_get_dev(hw);
+>  	void __iomem *np_base = cg->base;
+> +	struct en_clk_priv *priv;
+>  	u32 val, mask;
+>  
+> +	priv = dev_get_drvdata(dev);
+> +
+>  	/* Need to pull device low before reset */
+> -	val = readl(np_base + REG_PCI_CONTROL);
+> -	val &= ~(REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT);
+> -	writel(val, np_base + REG_PCI_CONTROL);
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_PCI_CONTROL);
+> +		val &= ~(REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT);
+> +		writel(val, np_base + REG_PCI_CONTROL);
+> +	}
+> +
+>  	usleep_range(1000, 2000);
+>  
+>  	/* Enable PCIe port 1 */
+> -	val |= REG_PCI_CONTROL_REFCLK_EN1;
+> -	writel(val, np_base + REG_PCI_CONTROL);
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_PCI_CONTROL);
+> +		val |= REG_PCI_CONTROL_REFCLK_EN1;
+> +		writel(val, np_base + REG_PCI_CONTROL);
+> +	}
+> +
+>  	usleep_range(1000, 2000);
+>  
+>  	/* Reset to default */
+> -	val = readl(np_base + REG_RESET_CONTROL1);
+> -	mask = REG_RESET_CONTROL_PCIE1 | REG_RESET_CONTROL_PCIE2 |
+> -	       REG_RESET_CONTROL_PCIEHB;
+> -	writel(val & ~mask, np_base + REG_RESET_CONTROL1);
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_RESET_CONTROL1);
+> +		mask = REG_RESET_CONTROL_PCIE1 | REG_RESET_CONTROL_PCIE2 |
+> +		REG_RESET_CONTROL_PCIEHB;
 
-Thank you. This looks reasonable to me, and I don't think it's otherwise
-possible race-free in userspace without kcmp.
+The continuation line lost it's alignment and should be aligned with
+REG_RESET_CONTROL_PCIE1.
 
-The other option would be to *only* reject a pidfd that refers to the
-current process, and allow one referring to another process that happens
-to share the fd table. However, I think the behavior in this patch
-series is more useful.
+> +		writel(val & ~mask, np_base + REG_RESET_CONTROL1);
+> +	}
+> +
+>  	usleep_range(1000, 2000);
+> -	writel(val | mask, np_base + REG_RESET_CONTROL1);
+> +
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_RESET_CONTROL1);
+> +		writel(val | mask, np_base + REG_RESET_CONTROL1);
+> +	}
+> +
+>  	msleep(100);
+> -	writel(val & ~mask, np_base + REG_RESET_CONTROL1);
+> +
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_RESET_CONTROL1);
+> +		writel(val & ~mask, np_base + REG_RESET_CONTROL1);
+> +	}
+> +
+>  	usleep_range(5000, 10000);
+>  
+>  	/* Release device */
+> -	mask = REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT;
+> -	val = readl(np_base + REG_PCI_CONTROL);
+> -	writel(val & ~mask, np_base + REG_PCI_CONTROL);
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_PCI_CONTROL);
+> +		mask = REG_PCI_CONTROL_PERSTOUT1 | REG_PCI_CONTROL_PERSTOUT;
+> +		writel(val & ~mask, np_base + REG_PCI_CONTROL);
+> +	}
+> +
+>  	usleep_range(1000, 2000);
+> -	writel(val | mask, np_base + REG_PCI_CONTROL);
+> +
+> +	scoped_guard(spinlock_irqsave, &priv->lock) {
+> +		val = readl(np_base + REG_PCI_CONTROL);
+> +		writel(val | mask, np_base + REG_PCI_CONTROL);
+> +	}
+> +
+>  	msleep(250);
+>  
+>  	return 0;
+>  }
+>  
+> -static void en7523_pci_unprepare(struct clk_hw *hw)
+> +static void __en7523_pci_unprepare(struct device *dev, struct en_clk_gate *cg)
+>  {
+> -	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
+> +	struct en_clk_priv *priv = dev_get_drvdata(dev);
+>  	void __iomem *np_base = cg->base;
+>  	u32 val;
+>  
+> +	guard(spinlock_irqsave)(&priv->lock);
+> +
+>  	val = readl(np_base + REG_PCI_CONTROL);
+>  	val &= ~REG_PCI_CONTROL_REFCLK_EN1;
+>  	writel(val, np_base + REG_PCI_CONTROL);
+>  }
+>  
+> +static void en7523_pci_unprepare(struct clk_hw *hw)
+> +{
+> +	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
+> +	struct device *dev = clk_hw_get_dev(hw);
+> +
+> +	__en7523_pci_unprepare(dev, cg);
+> +}
+> +
+>  static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
+>  					       void __iomem *np_base)
+>  {
+> @@ -648,8 +691,8 @@ static struct clk_hw *en7523_register_pcie_clk(struct device *dev,
+>  	cg->base = np_base;
+>  	cg->hw.init = &init;
+>  
+> -	if (init.ops->unprepare)
+> -		init.ops->unprepare(&cg->hw);
+> +	if (soc_data->pci_unprepare)
+> +		soc_data->pci_unprepare(dev, cg);
 
-Reviewed-by: Josh Triplett <josh@joshtriplett.org>
+This should be a separate commit from the scoped guard changes.
 
-> [1] https://github.com/rust-lang/libs-team/issues/939
+>  
+>  	if (devm_clk_hw_register(dev, &cg->hw))
+>  		return NULL;
+> @@ -670,10 +713,16 @@ static int en7581_pci_is_enabled(struct clk_hw *hw)
+>  static int en7581_pci_enable(struct clk_hw *hw)
+>  {
+>  	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
+> +	struct device *dev = clk_hw_get_dev(hw);
+>  	void __iomem *np_base = cg->base;
+> +	struct en_clk_priv *priv;
+>  	u32 val, mask;
+>  
+> +	priv = dev_get_drvdata(dev);
+>  	mask = REG_PCI_CONTROL_REFCLK_EN0 | REG_PCI_CONTROL_REFCLK_EN1;
+> +
+> +	guard(spinlock_irqsave)(&priv->lock);
+> +
+>  	val = readl(np_base + REG_PCI_CONTROL);
+>  	writel(val | mask, np_base + REG_PCI_CONTROL);
+>  
+> @@ -683,10 +732,16 @@ static int en7581_pci_enable(struct clk_hw *hw)
+>  static void en7581_pci_disable(struct clk_hw *hw)
+>  {
+>  	struct en_clk_gate *cg = container_of(hw, struct en_clk_gate, hw);
+> +	struct device *dev = clk_hw_get_dev(hw);
+>  	void __iomem *np_base = cg->base;
+> +	struct en_clk_priv *priv;
+>  	u32 val, mask;
+>  
+> +	priv = dev_get_drvdata(dev);
+>  	mask = REG_PCI_CONTROL_REFCLK_EN0 | REG_PCI_CONTROL_REFCLK_EN1;
+> +
+> +	guard(spinlock_irqsave)(&priv->lock);
+> +
+>  	val = readl(np_base + REG_PCI_CONTROL);
+>  	writel(val & ~mask, np_base + REG_PCI_CONTROL);
+>  }
+> @@ -787,11 +842,14 @@ static int en7523_reset_update(struct reset_controller_dev *rcdev,
+>  			       unsigned long id, bool assert)
+>  {
+>  	struct en_rst_data *rst_data = container_of(rcdev, struct en_rst_data, rcdev);
+> +	struct en_clk_priv *priv = dev_get_drvdata(rcdev->dev);
+>  	u32 offset = rst_data->bank_ofs[id / RST_NR_PER_BANK];
+>  	void __iomem *addr = rst_data->base + offset;
+>  	bool inverted = false;
+>  	u32 val;
+>  
+> +	guard(spinlock_irqsave)(&priv->lock);
+> +
+>  	/* For PCIC reset logic is inverted, 0:assert 1:deassert */
+>  	if (offset == REG_NP_SCU_PCIC)
+>  		inverted = true;
+> @@ -832,6 +890,7 @@ static int en7523_reset_status(struct reset_controller_dev *rcdev,
+>  		inverted = true;
+>  
+>  	val = readl(addr) & BIT(id % RST_NR_PER_BANK);
+> +
+
+Drop the whitespace change since nothing else in this function is
+touched.
+
+Brian
+
+-- 
+Brian Masney <masneyb@kernel.org>
