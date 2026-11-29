@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.55.182.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795949334;
-	b=UtxwEdH81aPq5d/lnfZnDtksgoB3wuqkRagT8jwET/f8ZcYWP6NOA1oMtafabhe6jy8+
-	 s42HC5gxKqM5fbbDiEhFsPfWCL/omxfaLBdcPMtqUHO7XEykvsnujpvGE7I1g8RhZ8Ywg
-	 FH8TKw/UcTKBdD21dqbIABf/FPeCc7fEx6tO6r8kWSX68cVjqpa4hWuRbi0YcXcPIwhI7
-	 0fzPbYnWp8tCff8/25mXKSzvVcdkEK/r/NdCgGLdikEiSVyS0Zyo2qjEH4pnY2whpSqlS
-	 eIWz9SwmTZciZ8ayrqNLY8V9Gs9u953PbJmQyHjxDeybZ2j9eovIzcEGQgyVxW5KTWQ==
+	t=1795949477;
+	b=I6pDENn67z+OJd9wb4SD8lMHFqnbCI5ouXiYdR6izqJ1PGLw8eltG94NLrwxlODSW0zn
+	 mlgJAlFFG73SePbXMhXFWH5psuCFiYcYrXc4Sj9MaPYiHKQPNXlOyTVcTG0aYsuGDBCOv
+	 gn9R7VQQc48F5FItKYDt8HHzbkIg3uvgb4Ll3VSEgsGUWAgHGQwo6wA5NYYXVcMeRAqVb
+	 VsGu21WkBQjMKezd+66dJ9ryRpWTq2QFYdg64R5/1wphdOczOjYZvHgTOMCAL8CftgXYO
+	 p+2cVfeJlAiNhpJYgfRhB/WPpTjN82uZTa6BzOcKZw20iNKreDD+7Uj+V6bk1ezX9xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795949334;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:In-Reply-To:References:Message-Id;
-	bh=G6JHF/xRCZV5Wr9pYQCuNzMTAJnlLelH5RVkMZdD4vQ=;
-	b=0vEl+mBPbYw7voLVHsoN1ohD2cd4Pgysd2yjni6eYz3L3WcbsGEfu51JQAoD+QfVAxhT
-	 fqHTy072MYGlXya8FTFxPl78dim+7+p6+o30r4u63sD1RHtdXsKOoBUyJqm9m3mQ0AFlt
-	 Ca0j4LxwdiBdxzqX44d+FhIUGpAsoL2SlhU9Lbkb1aJYjU/8HwMwUWJTtdcgRSEykgFwb
-	 HdJd3aSdvZvUZ49cSHmV1cXtYm7jro3Ji2EaH9ZxFJewmfM12ZmN6MfX0BmbyrTecH372
-	 SZOTKvsIFWneEhvCMU9U+/SWSAyJgE711/5g00Ws61UX/nWqu/NdXCmVOhTQjfkEZHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795949477;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nPyC1546TntgDYYEsdpL5Uai6WfQ19hkfI07DOsbsjs=;
+	b=iQsz+GCVGRMnpNLbVzlO5JqJ5zw43YetkpG4K7UFAcE2Y+Npzgfexn9I4v4Y6PR82lcG
+	 Ofkiugmch5+Rio8K9skNZ84w8IMDqNDw1Ry2QGEuklqq2AVjqfphgWCK8A94nTn29eXPc
+	 EEgaSm+EPD2qTu5nr9rMqenCd2OV7DqoQXgWqtJm2M4XjZk0SOq3yUEbo03mtjzfT7gCy
+	 laxjqg2eLCglGd4nORMFV9UPgEUCut5JBYAiUa9nLfkKyFsdeZSTOvbR25H0c2SJIkELX
+	 5Ra9HeYqLuj3K8/JcygpnSEGrHWOoDKOKuzWWO7NDckwwgdjDh6uaAS3u+5df5lNcgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=docomonet.jp;
-	spf=pass smtp.mailfrom=docomonet.jp;
-	dkim=pass header.d=docomonet.jp header.i=@docomonet.jp header.a=rsa-sha256 header.s=20240125 header.b=Cn4asTMz;
-	arc=none smtp.remote-ip=180.55.182.99
-Received: from ocn-ckd-mts-122c34.ocn.ad.jp (ocn-ckd-mts-122c34.ocn.ad.jp [180.55.182.99])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SxMFJLtz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24460606A323;
-	Sun, 29 Nov 2026 10:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24460606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=docomonet.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docomonet.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F985606A31C;
+	Sun, 29 Nov 2026 10:51:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=docomonet.jp header.i=@docomonet.jp header.a=rsa-sha256 header.s=20240125 header.b=Cn4asTMz
-Received: from ocn-spm-mts-105c1.ocn.ad.jp (ocn-spm-mts-105c1.ocn.ad.jp [153.128.190.234])
-	by ocn-ckd-mts-122c34.ocn.ad.jp (Postfix) with ESMTP id CC81B2C000BD1;
-	Sun, 29 Nov 2026 19:48:44 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=docomonet.jp;
-	s=20240125; t=1795949324;
-	bh=y9IG+SXkTb272tXemjcW58MlQe8rFyEXWwm4XBDOOis=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Cn4asTMzdoN4l0GNVHPrWzpLxDrnjC8WUQiDUsJ7VkSuHz7/rWXKGifdkTuks1ULj
-	 OfY93HUwzSNTwWz9mLk4wtNbdII9RtAYtX/98L+eX+JBNQxN060qVqIiDCoywc/bT5
-	 j4yT9iSFjDphDeoOPPS6r8LtWMiCQq9GzK9ty7b4=
-Received: from ocn-vc-mts-109c1.ocn.ad.jp ([153.149.236.232])
- by ocn-spm-mts-105c1 with ngmta
- id 9990b1cd-18ec7e653ff9ec30; Sun, 29 Nov 2026 19:48:44 +0900
-Received: from ocn-sdpx-mts-111c1.ocn.ad.jp ([153.128.117.205])
- by ocn-vc-mts-109c1 with ngmta
- id 8a552321-18ec7e65015136b4; Sun, 29 Nov 2026 19:48:43 +0900
-Received: from docomonet.jp (p3688129-ipoe.ipoe.ocn.ne.jp [153.238.101.128])
-	by ocn-sdpx-mts-111c1.ocn.ad.jp (Postfix) with ESMTPA;
-	Sun, 29 Nov 2026 19:48:43 +0900 (JST)
-From: "Shigeaki Asai" <y-asai.0816@docomonet.jp>
-To: Young-Jun Hong <nirvanah@nirvanahyj.com>
-Cc: Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>,
- iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] iommu/io-pgtable-arm: use inner shareable for Mali LPAE on a non-coherent GPU
-Date: Sun, 29 Nov 2026 19:48:43 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SxMFJLtz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8D321F000C1;
+	Sun, 29 Nov 2026 10:51:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795949476;
+	bh=nPyC1546TntgDYYEsdpL5Uai6WfQ19hkfI07DOsbsjs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SxMFJLtzcnG8kuKyoA8XZO+B9PK0oqVOJHswKZk2DktvTH1hqMwbXwLERZOg30K2l
+	 HR62eCz7eBYqf2E3bNWS5/B3sOLfnuyRq/0VfD/auMOiYxR/a/SbohNfJfg2Vbu3/s
+	 vZTU72T0nb2h3+cuIwy1dXTibOPUtVI9o7nr1OtTVcd2XsdzC/nWjN1Z8vusWRUc4a
+	 lYN8Ix8/SlvhpOID02ze96u47qWsm/1Hzh3EyfB2h8hxol0uVeGT3mNuAdGBZVX50+
+	 ezJgif5Pu+jxkvbye7dz3gzcagZyKoNqQpoheuUtSoUtdnp6mZwn7+0tC5bADqIUfL
+	 aotjDE39LyIMg==
+Date: Sun, 29 Nov 2026 11:51:13 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Maxim Storetvedt <mstoretv@cern.ch>
+Cc: andersson@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, lkml@antheas.dev, marcus@nazgul.ch, 
+	marijn.suijten@somainline.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com, johan@kernel.org, 
+	konradybcio@kernel.org, kirill@korins.ky
+Subject: Re: [PATCH v9 1/3] dt-bindings: arm: Add Samsung Galaxy Book4 Edge
+Message-ID: <20261129-grouse-of-pleasurable-criticism-34c36b@quoll>
+References: <20261122184337.6551-1-mstoretv@cern.ch>
+ <20261122184337.6551-2-mstoretv@cern.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,32 +60,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Mailer: HidemaruMail 7.47 (WinNT,A00)
-In-Reply-To: <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
-References: <20261106054210.2893230-1-nirvanah@nirvanahyj.com> <20261106054210.2893230-2-nirvanah@nirvanahyj.com>
-Message-Id: <6DD7FEF33C53392F3006A@docomonet.jp>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261122184337.6551-2-mstoretv@cern.ch>
 
+On Sun, Nov 22, 2026 at 07:43:18PM +0100, Maxim Storetvedt wrote:
+> Add the Samsung Galaxy Book4 Edge compatibility bindings.
+> 
+> These were previously a single entry, but split to accommodate for the
+> two common 14- and 16-inch SKUs, which differ in several areas.
+> 
+> Signed-off-by: Maxim Storetvedt <mstoretv@cern.ch>
+> ---
+> Changed in v7: the single compat binding became the two 14/16inch
+> entries below, one for each of the two common SKUs. Re-review
+> requested, as the tag received by Marcus was for the
+> previous single-entry version.
+> 
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 7 +++++++
+>  1 file changed, 7 insertions(+)
 
-On 11/6/26 14:41, Young-Jun Hong wrote:
-> io-pgtable marks every ARM_MALI_LPAE PTE outer shareable (SH = 2).
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Tested on an ODROID-XU4 (Exynos 5422, Mali-T628 r0p1),
-kernel 7.3.4, LibreELEC with Kodi.
-
-With this patch, the board ran for about 4 hours without freezes or
-errors. H.264 1080p60 (over 10 minutes) played three times and HEVC
-1080p30 (over 8 minutes) once, without any panfrost errors.
-
-Without this patch, the Kodi GUI never appeared after the splash
-screen, and the following messages were logged repeatedly:
-[   25.284080] panfrost 11800000.gpu: AS_ACTIVE bit stuck
-[   25.295125] panfrost 11800000.gpu: gpu soft reset timed out, attempting hard reset
-...
-
-Tested-by: Shigeaki Asai <y-asai.0816@docomonet.jp>
-
-(I used Claude (AI) to help read the logs and to check my English.)
-
+Best regards,
+Krzysztof
 
