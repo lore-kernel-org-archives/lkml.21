@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952919;
-	b=SHcq35Bv1PLdViMR3RtdAp85yNZPLMlhIJd9jxsqWnVKaqDfM/XXxrD+/nryOLXKAXtI
-	 jyfc8CPB1dWh+to5Si99WpTE/gRqsLf5laSpjBeT51HXkO7Feln+A3XQiJOTTF8MHHgth
-	 lA1fzbHNXGMt5HIY46g1j0fehsyTtM3VNdn96R/L4h8vCYdQFqzIfscFkWc+nlRe0zGrD
-	 E4C9B4wPPzO/oVJtvcvB2AHK/01w+VSIaz8FG8f4TS/4l+icft+/EpliBcAsIIktB/jZw
-	 7E4Alux/wPcNIdMBL+UxIXfbQ4Zn8SY8Ydx1L5ZmV9Vh+jbnBFGv61tTODHS3sbWE/Q==
+	t=1795952957;
+	b=1iC3ZoRjeHX1RgUX2MbJhofxX+t2OSHWE+QAAuDDGAguP4sHbHQDC5+rcXuiqXOZje7Z
+	 gAy6gsTJZ20y8r3I0U8LID/+qh1dH5PeCzNNgAyP+idu598btpzrJfeO5rH6cs1Z0f/xH
+	 pMtiFxfD4AiXowA2mrF8HVl+6g2g3YabcNCfTFG2aXxRq3tULYZKA1OdG0sCU+M7vipRq
+	 atZYd4vJcjko4xgUNBguA2otX2RYTwQWxr1hMfK08VMmgiLLlJH+MJ44ZychvjyfewCxG
+	 vPqd964R/Jhnh08rhQqmZHqKMMMssVZcWeXykBMNOrj0Mp0tKjKh27XCTtSP1hsSZZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952919;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=kS6JL0POCY79q/fEv/wHJhbi/ERUzjTOB4fymdB09fw=;
-	b=23SFB6YRHIwfkHq4VwH9kMsxTsRiahpz32yicqFyv5mZGp+Cgwq3ah6nHUquZxE3rk2j
-	 2tJNk9EexAQLUny4COxT/oUeROZr9f73PK7KJUQ86m7beBhhdolzEjiCbn5aii3DwQ7e2
-	 +RobVv3qORmtKKrwhCTXOenmV5Yt85Y+IyjXFKbssITRlsi6cA+/xipcYX80vkyiOgvxd
-	 flL7akFnZWk0+J3VAP211vcqtzBIFEIqBKKIlhOcTFGsYSN2zCy2qtuOl1KtqQIT8iPYb
-	 eIaIvJ22aT9Y7+XOB0Z0dHv2Nid30kY/VcQjlhMM3YFgmKDRnTfhUJR6/RjtNs5MAdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952957;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Xp16Uj81nXuIFInG/jAhVxsXCTVhqRLqV24rCHxS+WM=;
+	b=XTtxI+WARvaC90dP+gJrqmYS8/59KQkuOtvxdW5tCHuw4JPrnvrVCeOftmjV7fHvXsGh
+	 bSmomgelTKtLzKlgvvS8nOJr8+SIieKuiYjb6H1KMNcipPdk5uBxjeNGqvXUdIv31D0KO
+	 fDyemnEkaNsuq7XhdOK8l/Pn71m0TBkLD7s0iGCY4U/fvkkqz7gcV/9/K8Zpert7Sroji
+	 C5buHNyM2QJFdAdL2ovzmK9HDFOHQIfXfNme3Y7DPGapX/dOlYCfH+IzofuOJxDipziyh
+	 LmAV/gPAOUoVXP5GS74//NBXuAWuT8zrtF1vOPoskvoGPEYZpYGaAsia3m3yBLQh1aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgYj6w0D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnQnJDE0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7303A606A68F;
-	Sun, 29 Nov 2026 11:48:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B8A606A6A6;
+	Sun, 29 Nov 2026 11:49:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgYj6w0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21C71F00896;
-	Sun, 29 Nov 2026 11:48:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnQnJDE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D5641F00896;
+	Sun, 29 Nov 2026 11:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795952919;
-	bh=kS6JL0POCY79q/fEv/wHJhbi/ERUzjTOB4fymdB09fw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BgYj6w0Dj/oRGZkpourOmKNFNHJ3pww0yfPWzusAGG7fU3W/HFgYIVEDWuvongwnG
-	 K7wpHRIOnN97HTMubvsytDVGcMvPuNSg3taiH0lYzBA0aGSYdo8hObpAJlAcgcM9CN
-	 19c0jr3Yij7hPXaReyjWDMwxmB73XbLUdtzyrmo+gVfVvkGN04A1INuLUtLp4EeKMy
-	 tTXBSe2IZJ0BZNWTaPPgPcVQTl0KFGVNJKbII+pyiovQjGpROPgGZKwptUuzPLYTW2
-	 734T4d0xcoizWQ3in9w/hXzMvBCfEfXFjiklOahFPUSIaE2hVFdT9rRudPUecMbcud
-	 jE+y17x1TIwMQ==
-Subject: Re: [PATCH net v5 2/2] net: atl1c: free the RX buffer when the
- descriptor reports an error
-From: netdev-bot+sashiko@kernel.org
-To: federico@rimpianto.com
-Cc: chris.snook@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 29 Nov 2026 11:48:38 +0000
-Message-ID: <179595291831.3146.7906490727635927112@kernel.org>
-In-Reply-To: <20261125113120.99743-3-federico@rimpianto.com>
-References: <20261125113120.99743-3-federico@rimpianto.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1795952957;
+	bh=Xp16Uj81nXuIFInG/jAhVxsXCTVhqRLqV24rCHxS+WM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dnQnJDE0DiTZEI3+OiQV1/bUIw1OiKZV8pGkftc9ePmo3H+XjSj1EpsXT2XoMvXLl
+	 mZrY9psW8bN0sYTba8R3jlGSaoJ4Kn6GLI3QHX5Ef38H2ZbioqqAMV/Zv8C5n1WP0a
+	 gUyd/0N3nUA2PJFpi6RK/FQiwjZO9fuBtq+SwCic9yWxR7jv+J1f/FgaUGNcbGObAn
+	 GYL7yGPOGrON6eZYfSQhzMW/6XlXR4KhKAEC1EjlTNWbVQm2mtT18Z64/gwMOsAs8e
+	 UGcOk0jveqkpdzMm2dDNMJRUA7/Brdn02zr1LXEqvgnvsXgBSwxVCovXuPoXlykN33
+	 Q46fPPT1Wrd0w==
+Date: Sun, 29 Nov 2026 13:49:08 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Alexander Graf <graf@amazon.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Tarun Sahu <tarunsahu@google.com>,
+	David Matlack <dmatlack@google.com>,
+	Samiullah Khawaja <skhawaja@google.com>, kexec@lists.infradead.org,
+	linux-mm@kvack.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH 0/5] KHO map
+Message-ID: <awwRNLVKfMLywZUW@kernel.org>
+References: <20261116134013.1636689-1-pratyush@kernel.org>
+ <avwoBj5ceKYjcS9G@chrisdown.name>
+ <2vxz1p8jhcpx.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,127 +67,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2vxz1p8jhcpx.fsf@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Tue, Nov 17, 2026 at 01:19:38PM +0100, Pratyush Yadav wrote:
+> Hi Chris,
+> 
+> On Tue, Nov 17 2026, Chris Down wrote:
+> 
+> > Hi Pratyush,
+> >
+> > Pratyush Yadav writes:
+> >>The main user of the map is memfd. Currently memfd uses a vmalloc buffer
+> >>that has a pair of {index,pfn} to track the folios in the file. That
+> >>uses 16 bytes per page. The KHO map uses only 8 bytes per page with some
+> >>overhead. So for a 1 GiB memfd, it uses roughly half the memory.
+> >
+> > That only holds for order-0 folios though. A leaf covers 512 indices, so
+> > a populated memfd needs one leaf page for every 2M of file whatever the
+> > folio size, while the array needs 16 bytes per folio. Per 2M of file,
+> > that works out as:
+> >
+> >     folio size   array    map     map/array
+> >     4K (o0)      8K       4K      0.5x
+> >     8K (o1)      4K       4K      1x
+> >     16K (o2)     2K       4K      2x
+> >     64K (o4)     512      4K      8x
+> >     2M (o9)      16       4K      256x
+> 
+> Right.
+> 
+> >
+> >>- Multi-index entry support: currently, while the map is very efficient
+> >>  with 4k folios, it is horribly inefficient with 2M folios. Each folio
+> >>  in the memfd takes up a full page to track. Multi-index entry support
+> >>  can fix this by tracking entries that cover a whole page in the
+> >>  previous level, similar to page tables.
+> >
+> > Since patch 5 makes things worse for memfds with large folios, I agree
+> > with Pasha that this needs fixing before memfd switches over. Storing
+> 
+> Right, I agree as well.
+> 
+> > PMD-sized entries at L1 fixes the 2M case, but mTHP sizes between 4K and
+> > 2M would still take a full leaf for every 2M of file. Do you expect
+> > mTHP-backed memfds to be preserved? If so, it's probably worth handling
+> > them in the format before it becomes ABI.
+> 
+> mTHP will still work, it will just be less space efficient than 2M THPs.
+> Even then, the overhead is around 2M for every 1G, which is roughly
+> 0.2%. Even then, I don't think that is too bad. If you want to be more
+> space efficient, use 2M THPs, or hugetlb[*]. I think that is a fair
+> tradeoff. Using larger page sizes also makes KHO more efficient.
+> 
+> We _can_ make mTHPs fairly efficient, but that comes at the cost of a
+> more complicated ABI. For example, we can have a per-order KHO map in
+> the memfd, and shift the keys by the order. That should improve the
+> density. We could also do some other tricks like the shifted key
+> encoding scheme that KHO preserved memory map uses (see
+> kho_encode_radix_key()) to improve density.
+> 
+> So unless someone can explain why mTHP memfds are important to optimize
+> for, I'd say mTHP users can either take the 0.2% preservation overhead,
+> or use 2M THPs.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+In general mm moves to managing memory in larger chunks and mTHP is one of
+the means for that and sometime in the future mTHP is going to be
+"mainstream".
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+So the question is "when" rather than "why" ;-)
 
-- [Medium] In atl1c_clean_rx()
-  (drivers/net/ethernet/atheros/atl1c/atl1c_main.c), the new RRD check…
+And I believe we should consider how much complexity it will add later too,
+including the handling of compatibility.
 
---
+E.g. a per-order KHO map does not sound that complex if we add it now, but
+extending ABI to support that along with the current proposal could add
+some pain.
 
-net: atl1c: free the RX buffer when the descriptor reports an error
-
-This commit changes atl1c_clean_rx() so that errored frames no longer
-leak their skb and DMA mapping: the buffer is now unmapped and freed. It
-also checks the RFD count and index in each RRD against
-rfd_ring->next_to_clean. On a mismatch it schedules an adapter reset
-through ATL1C_WORK_EVENT_RESET. Finally, it adds a dma_rmb() after the
-valid-bit test and clears the RRD ring in atl1c_clean_rx_ring().
-
-> diff --git a/drivers/net/ethernet/atheros/atl1c/atl1c_main.c b/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
-> index afab3e16903ba..8383203623c17 100644
-> --- a/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
-> +++ b/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
-
-[ ... ]
-
-> @@ -1952,47 +1947,66 @@ static int atl1c_clean_rx(struct napi_struct *napi, int budget)
->  		if (work_done >= budget)
->  			break;
->  		rrs = ATL1C_RRD_DESC(rrd_ring, rrd_ring->next_to_clean);
-> -		if (likely(RRS_RXD_IS_VALID(rrs->word3))) {
-> -			rfd_num = (rrs->word0 >> RRS_RX_RFD_CNT_SHIFT) &
-> -				RRS_RX_RFD_CNT_MASK;
-> -			if (unlikely(rfd_num != 1))
-> -				/* TODO support mul rfd*/
-> -				if (netif_msg_rx_err(adapter))
-> -					dev_warn(&pdev->dev,
-> -						"Multi rfd not support yet!\n");
-> -			goto rrs_checked;
-> -		} else {
-> +		if (!RRS_RXD_IS_VALID(rrs->word3))
-> +			break;
-> +
-
-[ ... ]
-
-> +		rrs_word0 = le32_to_cpu(rrs->word0);
-> +		rfd_num = (rrs_word0 >> RRS_RX_RFD_CNT_SHIFT) &
-> +			RRS_RX_RFD_CNT_MASK;
-> +		rfd_index = (rrs_word0 >> RRS_RX_RFD_INDEX_SHIFT) &
-> +			RRS_RX_RFD_INDEX_MASK;
-> +		buffer_info = &rfd_ring->buffer_info[rfd_ring->next_to_clean];
-> +
-
-[ ... ]
-
-> +		if (unlikely(rfd_num != 1 ||
-> +			     rfd_index != rfd_ring->next_to_clean ||
-> +			     !buffer_info->skb)) {
-> +			dev_err_ratelimited(&pdev->dev,
-> +					    "RRD out of sync: RFD count %u index %u, expected index %u%s; resetting\n",
-> +					    rfd_num, rfd_index,
-> +					    rfd_ring->next_to_clean,
-> +					    buffer_info->skb ? "" : " (no buffer)");
-> +			set_bit(ATL1C_WORK_EVENT_RESET, &adapter->work_event);
-> +			schedule_work(&adapter->common_task);
->  			break;
->  		}
-
-[Severity: Medium]
-Can this check turn a legitimate multi-RFD frame into a full controller
-reset?
-
-For any mtu <= 1522, atl1c_set_rxbufsize() leaves rx_buffer_len at
-AT_RX_BUF_SIZE (1522):
-
-	adapter->rx_buffer_len = mtu > AT_RX_BUF_SIZE ?
-		roundup(mtu + ETH_HLEN + ETH_FCS_LEN + VLAN_HLEN, 8) : AT_RX_BUF_SIZE;
-
-atl1c_configure_rx() writes that value to REG_RX_BUF_SIZE. Meanwhile
-atl1c_configure_mac() sets the MAC frame limit to mtu + 22:
-
-	AT_WRITE_REG(hw, REG_MTU, hw->max_frame_size + ETH_HLEN +
-			VLAN_HLEN + ETH_FCS_LEN);
-
-So with 1501 <= mtu <= 1522 (mtu 1508 for RFC 4638 PPPoE, for example),
-the MAC accepts frames of up to 1523..1544 bytes into 1522-byte RFDs.
-
-Suppose the device splits such a frame over two RFDs and reports
-RRS_RX_RFD_CNT = 2. This branch then sets ATL1C_WORK_EVENT_RESET, and
-atl1c_common_task() runs netif_device_detach(), atl1c_down() and
-atl1c_up() once per frame.
-
-Errored multi-RFD frames (RRS_RX_ERR_SUM or RRS_802_3_LEN_ERR) used to
-be consumed by atl1c_clean_rrd() and atl1c_clean_rfd() with rfd_num, and
-RX carried on. With this patch they also reset the controller. Nothing
-limits how often the reset can be scheduled, so a peer that keeps sending
-such frames could keep the link flapping.
-
-The commit message names alx_clean_rx_irq() as the model. alx can treat
-a count other than 1 as fatal because its rxbuf_size comes from
-ALX_MAX_FRAME_LEN(mtu), which is always at least the ALX_MTU register
-value. atl1c does not hold to that for mtu 1501..1522.
-
-It isn't confirmed whether the hardware splits an oversized frame across
-RFDs or truncates it into one. The old "TODO support mul rfd" branches
-and the 4-bit RFD count field suggest that splitting can happen.
-
-Would it work to size rx_buffer_len from the same expression as REG_MTU,
-for example max(AT_RX_BUF_SIZE, roundup(mtu + ETH_HLEN + VLAN_HLEN +
-ETH_FCS_LEN, 8))? Another option is to drop and recycle a multi-RFD frame
-whose index matches next_to_clean, and keep the reset for a real desync.
-
-[ ... ]
+> -- 
+> Regards,
+> Pratyush Yadav
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125113120.99743-1-federico%40rimpianto.com
+Sincerely yours,
+Mike.
