@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795932341;
-	b=Q5MQV7syqcUSdpxv4Nmw2gKuFwZJFIBxKcijnAYW9iV2Ra3TbWmoK6fc9tKZ1jvnQ1ex
-	 gszTNfCXHsCffg4U9jxe8TF+d0vjhlRXPdkI2yjymJYBzQ+/dWt9a7p1nd2m64FYfvXko
-	 7qDUER5IavXgzm8eKuPJljm/ua7Hwypg3q1UPao4ISuLHoOqcMfQ0nm+rVrM0QN12YDpI
-	 AMs2yNdIk4kGHO5dRpz8mIAhKaCrB84tdFTaHLExeJKyf9LFxLQfYJtJkLMx4OlUZY3Vy
-	 LcieqOpykFbu3TgflGFiSTpVG9Ch+Q72xDwf1XQSj3s2X8V7msyYMRwZC+lRobWaSZw==
+	t=1795932452;
+	b=p8LH/Yo6tc2kbwtomcIsd5IV7nSGSYdMkp8ciMSzmu40XVtnB0jkr+OQLkQWU6yW/Z4v
+	 fsvOtmcr3+OPdVNQMIG3oBM8equ1Zh0+Da2lxSAjHRTKaI1TFqLLOrcrcWJTO0UlMkJoH
+	 SZfL7MwY2GwGeirlicuwVc+aHHR0Dl2HYeilp7WMk2P+O6N5ak3VoNuDD40EOudJEEeXm
+	 GR9Q2KF8AWPmPTMZzjObmRX4Mcx4TokVgwpgRsK1RJQ2Q+GmmDeTlxUhFmschzwLyH/+Z
+	 IkZv9ZNBiHvErzqQ9+XBzJ4g7dgfr40gc7ZTm/X6ov+Ze7HqUyoicHbWZsLkiGybPnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795932341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932452;
 	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
 	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=uKNYLR4/m6I0Di2eHac47ZE6nOAZd5E9xa5iAraRc9I=;
-	b=Nm9RnHG73/qu5jBYKs3Q+9OVltqC+9FoymogcXMyJDUoZu8DLxsuVOQQ8JwakORnKeKC
-	 8CXDGLd83J08jftJ8Fnl0CxzLKRxWyecTSprRjEhB8BSVURvz1IMhH5Z9YNyJsiNOxXGN
-	 AqO9hRvOcXnVYvpKCWeFbaf/YuWgonrqG3KmzoYe833UFj6Nn/sKcecJHVXEVaAvFSsCh
-	 i+Fh+rM9+6bu32ajXZM/twR4AjnoiOuiaOj5d5d0onDLpJtljw8vBwl6rf35avR8iex3Y
-	 5MmDFCVryGj0gcrDENDPSkuUXFdqDZbEiDV2yDVdSiB3a0a4KyGUnu6smKl71uzcdaQ==
+	bh=NYjN4HjYaXo8A9zWrc2zThjEcWuaKbIYxjB+d3OqHhA=;
+	b=uNXMJvNNU93/+V6ZcvzXXq1L8NL4NVFdNFU00+jn4Z0546L1x/X4lo8zWZVa+JMUzIOm
+	 xO+doQVZ1UW93zPOmtALBIo0u3VqV+dZVtvS9G0JVjh9osakluBU3w7A9E+5Y/0+V4zWK
+	 xVdCSQs5Rt/VnemJ8Ogaxy3NhLEu+A8UHKbJ0WHhDZ+3u2HG3P972yLIwKDZ+PBK9kLjE
+	 tYSjIHUS5pAOyfhX+NZfH5xBTtDLUloFbwiRYgNViDMl1Gjc1sVK4ZlytO+Z+isS5N3xM
+	 JPVLJVNBgfs2rieq3mqsEWlwrYw4veB6If25wyUFlsWVxNhOBRcKYtoXnc/GYuWnnSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8v1dVHm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FG/VOK5Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41543606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E23606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:07:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8v1dVHm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33741F00898
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FG/VOK5Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C555F1F000C1
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:07:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795932341;
-	bh=uKNYLR4/m6I0Di2eHac47ZE6nOAZd5E9xa5iAraRc9I=;
+	s=k20260515; t=1795932451;
+	bh=NYjN4HjYaXo8A9zWrc2zThjEcWuaKbIYxjB+d3OqHhA=;
 	h=From:Date:Subject:To:Cc;
-	b=V8v1dVHm0ZcKnwQj78C5Sd56zPTMuQNEXPwcMTt+GW0ZK35VjB7rxWvNI2VA+i5F4
-	 2AvTu2gnvJlMPfc51XqbFr6asG6xgTCNEN0s7sEOBDggnMgcVxxbCiA58d0lCfXUb0
-	 FssnizY2PKP4eOSbbQmDw9iUxPcLl1naMgivnY6icbLftknutM4ejNniBetW69PBz/
-	 12Qn55TBjoYxVlmybcKcElcH7tfzqKX/KEzLAmf28acwTHePwnEo/ouDmBWtxrfLKf
-	 h6srgeJvOjrou5gGW71bv7oHWBqYr8joE5dM09FzGIvJMrkUdqALg6mFIG5oqG2jsV
-	 UdKe4i6X3Prjg==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51373ae637so557995066b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:05:40 -0800 (PST)
-X-Gm-Message-State: APuU4Z83Zf1bo2uqWLOLVOXx6YKq++4MOfdZ1xlIBdqcEemhWGaR3zxo
-	xEAveUrhh+bIh5doR8U0Jm9l6K4bzpjeJrH6FErbENYVggKsGcaDV2HqaOadWOMB8itAY0SHhzL
-	5WCLguc8UwAiyUOKQ+ahs/zXzlHhPdC0=
-X-Received: by 2002:a17:906:4750:b0:c3f:dce3:20d5 with SMTP id
- a640c23a62f3a-c513a88a462mr1889647066b.22.1795932339640; Sat, 28 Nov 2026
- 22:05:39 -0800 (PST)
+	b=FG/VOK5Y39oYNB6Up9wlMnscK6cn8pWxZCi/m6O5d6howMXRNp3BpCyYCd4TblngU
+	 OASrFcmmihyU0Q79dZcL47glfv77XBplh+S9um0Ebkh06xv91nBkDthBZPCZuOwb/h
+	 uDFEdZ5wwLrjxF99SwUBW8xsI2Lx+NVMZp1YCamyJo1W9XH3jFk+apfRX20qWj0kuJ
+	 ai2yEkfrvR2Yi6KDFvJRb13rftKlQnCJDJp5ieIAQ8q25u1jZNvPwBEqmrOaNcQsXO
+	 KqHXC8ggK2QVZPn7E0qiBZddj9R8AgucKdq/MGG21JhU3L0g6CcLCXHIkDVQi4T+W2
+	 gSzN1jeYyuxEA==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1663228566b.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:07:31 -0800 (PST)
+X-Gm-Message-State: APuU4Z94QcUBw+QIiKT8iWrrV1xj3ZynbPH5hXxfV6DoXeT3e7EH8zSQ
+	X4903FCRkZIz1aH85gsDwKH1leUs8BmRnz8higNsqMaHsLBNQBiliJ/Vo+pdI8y8mc29xsp4Ulc
+	aPcxYuXrJD5ki8RSfZ51Oda328SJ36+Y=
+X-Received: by 2002:a17:907:1396:b0:c48:a838:c16d with SMTP id
+ a640c23a62f3a-c513ab4925bmr1622567866b.30.1795932450461; Sat, 28 Nov 2026
+ 22:07:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,19 +58,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 29 Nov 2026 15:05:27 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd95mTAm3tjsuuJvuxiy_fVC__CbQhMj+WgowwSJ77oWBw@mail.gmail.com>
-X-Gm-Features: Aa3M54q5LneJVpYPprCibEBBK3FCJ4DSYbwx3pBfik-ouv-RntZ4SWJAnvpQMqI
-Message-ID: <CAKYAXd95mTAm3tjsuuJvuxiy_fVC__CbQhMj+WgowwSJ77oWBw@mail.gmail.com>
-Subject: [GIT PULL] ksmbd server fixes for 7.4-rc5
+Date: Sun, 29 Nov 2026 15:07:18 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oL6vxPkroD9HKORobflJYxeC-OwJPo8PUhQKEBM78kREmw9JubxUJeEEo
+Message-ID: <CAKYAXd_fqxJ80-cfmdi5J0aGWnu0WichbRzGS2LM-1xxT+oqsQ@mail.gmail.com>
+Subject: [GIT PULL] ntfs fixes for 7.4-rc5
 To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, CIFS <linux-cifs@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	"open list:NTFS FILESYSTEM" <ntfs@lists.linux.dev>
 Content-Type: text/plain; charset="UTF-8"
 
 Hi Linus,
 
-This is ksmbd server fixes pull request for v7.4-rc5. I add a description of
-this pull request below. Please pull ksmbd with following ones.
+This is ntfs fixes pull request for v7.4-rc5. I add the description of
+this pull request below. Please pull the following ntfs fixes.
 
 Thanks!
 
@@ -82,47 +83,58 @@ git://git.kernel.org/pub/scm/linux/kernel/git/xen/tip (2026-11-14
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git
-tags/ksmbd-for-7.4-rc5
+  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/ntfs.git
+tags/ntfs-for-7.4-rc5
 
-for you to fetch changes up to f2f961e0983c8f339f842e1a8c351e6963793868:
+for you to fetch changes up to ea04295b4f1f4c40b955e85f432ddde72f659ee3:
 
-  ksmbd: fix negative timestamps being saved to disk (2026-11-15 10:08:13 +0900)
-
-----------------------------------------------------------------
-- Validate SMB2 LOCK requests before checking the unlock-only rule for
-  expired Kerberos sessions. This prevents an out-of-bounds read while
-  allowing clients to release existing byte-range locks.
-
-- Align and sign the final response when an SMB2 compound ends early so
-  clients can verify the compound response.
-
-- Process the SMB2 CREATE allocation-size context only on writable
-  shares, preventing disk space reservations through read-only shares.
-
-- Normalize timestamps before the Unix epoch during NT-to-Unix
-  conversion so the nanosecond field is valid when written to disk.
-
-- Recognize the -1 and -2 timestamp sentinels in FileBasicInformation
-  to prevent corruption of inode and DOS xattr timestamps.
-
-- Use filesystem birth time as the default creation time in directory
-  entries, with inode change time as the fallback.
+  ntfs: convert a named $DATA stream safely when making room in a
+record (2026-11-21 21:05:20 +0900)
 
 ----------------------------------------------------------------
-Ian Bridges (2):
-      ksmbd: fix out-of-bounds read in expired-session LOCK check
-      ksmbd: ignore the allocation size create context on a read-only share
+- Convert the correct named $DATA stream when making room in a full
+  MFT record. Check for an exact name match, skip cached sibling
+  streams, and avoid waiting on folio locks under the MFT record
+  lock to prevent resize deadlocks.
 
-Michail Andreas Michalopoulos (1):
-      ksmbd: sign the last response of a compound that ends early
+- Wait uninterruptibly for metadata reads to prevent fatal signals
+  from leaving metadata updates incomplete or causing spurious
+  mount failures and read-only remounts.
 
-koraynilay (3):
-      ksmbd: set create_time to btime in ksmbd_vfs_fill_dentry_attrs()
-      ksmbd: fix timestamp corruption on special values
-      ksmbd: fix negative timestamps being saved to disk
+- Flush sibling attribute mappings during stream fsync to make data
+  moved out of an MFT record during resize durable. Skip self-parent
+  FILE_NAME entries to avoid recursively locking the root directory's
+  MFT record.
 
- fs/smb/server/misc.c    |  3 +-
- fs/smb/server/smb2pdu.c | 94 ++++++++++++++++++++++++-------------------------
- fs/smb/server/vfs.c     |  5 ++-
- 3 files changed, 52 insertions(+), 50 deletions(-)
+- Limit mount-time $MFTMirr comparisons to system records 0 through
+  15. This avoids false corruption reports and read-only mounts when
+  Windows 10 leaves later mirror records stale on volumes with large
+  clusters.
+
+----------------------------------------------------------------
+Baolin Liu (1):
+      ntfs: limit MFT mirror comparisons to system records
+
+Namjae Jeon (1):
+      ntfs: flush sibling attribute mappings during stream fsync
+
+Wahid Khan (1):
+      ntfs: convert a named $DATA stream safely when making room in a record
+
+Yue Yang (1):
+      ntfs: don't let a fatal signal interrupt metadata reads
+
+ fs/ntfs/aops.c     |  60 +++++++++++++++++++++++++++++
+ fs/ntfs/attrib.c   | 111 ++++++++++++++++++++++++++++++++++++++++++++++++-----
+ fs/ntfs/bdev-io.c  |   2 +-
+ fs/ntfs/bitmap.c   |   7 ++--
+ fs/ntfs/dir.c      |   4 +-
+ fs/ntfs/file.c     |  11 ++----
+ fs/ntfs/inode.c    |  40 +++++++++++++++++--
+ fs/ntfs/inode.h    |   2 +
+ fs/ntfs/lcnalloc.c |   2 +-
+ fs/ntfs/logfile.c  |   4 +-
+ fs/ntfs/mft.c      |  20 +++++-----
+ fs/ntfs/ntfs.h     |   4 ++
+ fs/ntfs/super.c    |  23 +++++++----
+ 13 files changed, 242 insertions(+), 48 deletions(-)
