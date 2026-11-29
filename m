@@ -1,76 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795938067;
-	b=VCkFITb7NTLenytQ56dsQmkKvHKd0Xbd7M+3baFW+ILHZUVYdMH5pJcs7NMBBTqEr298
-	 E8+7ioTCXNoppmW6fCmqRLVfFm0xBl+lrrrA6tC3/Rn5A2NTy50Z+OOxXs/8IeTe+L4Qh
-	 14+M3XNwiiv/OkM7Nl8HyQOfiVJwJlm23qSTF3P+WIowntIBlStbUiXcBp4NYvVTq94EC
-	 muJ8/0fjRrXCEyd95NWAazbxiE4xoC8mBQPPIIPE+7JpNFlJetJ/le7bwcoGuX5gRI039
-	 TXw9zh/9VXk83kzRJxfJIgG9/MbuHGFKqEL+oXAmbGXVTCv3cwgPVpTu2vTyhEbK5aQ==
+	t=1795938155;
+	b=uVRy1PhzNWIi33MTxSndAhJZeUG8OpzBCSEhiTDqV6TgtUwsoUxICtK7F/1l1atldSa3
+	 p1aOtvCYn5oSHsdnOzEHPiQpKLUn/wY1F/0txdJvutR4TZf38iZewS6hCxdJIYxbexxy0
+	 /hoBHPKlXRyeAtqE5juo3fsimRtTrIejLskqBvza20Kbb65tOhbGPzRx8kPy6314LVvqP
+	 FMlhwRvEzB11+QzZJyCjAOw8b31znEm/juxD17AkzdQ2hu4+6g3FTmckKSnGiYOL3fIaQ
+	 3J1QjOZoW2H0ne10OypGVs3pwOl2jcUb+dE24qLr8B1qsX8Dzj1HLll3YWcIYkBlyPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795938067;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-MBO-RS-ID:X-MBO-RS-META:X-Rspamd-Queue-Id;
-	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
-	b=UuZZIjn/xfDXveCa0/4k/tLA7kj4POiuCiINdGxRMlSKCTkaQWzSxwKhUr9pncm8I9Qs
-	 uPu5Skm9fyCfAJs2uJd6DcwH3HLaWxLlEteC0B98+z0aFvWL8dBQW9ywx9zVHVi/NAlmd
-	 iXNah67GX65riKSqHHiD37uUeYSFbVSo0YllHjohiJuCDWYhQHAzlj1p69r7ZzIPdHd1K
-	 7jrWVGON4Vk+5wqrWs76F3k0osp84ojfUTZQ9lBXZyzCkxjfGa2bMASGcqjIxzueep9Z+
-	 I4eYLVOXhBiuWV0DP9ujgYJfI/dFid+PTZTYpLCDjLLHl3EjfdEZWxx126nAlbOBl8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938155;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=P07G1z1tkFzhDR5L4pxDm6jcpa8LGpXX11IYq03AOcs=;
+	b=3Nt3IquqV0hlW9stEAq7+hI+gspfyX8Y5wEvCANxK+ctuc9qwoQSxIvpsvDkuZRb5y92
+	 UKAH3gRW1kF27vuvCMImUqNcDAX4bUTE8/91CnYF1eHIsLW4cKB321y3H7y+JQxrPjrMP
+	 vqavZjvlNzhweI8oUS7Usg3ty1IuOQGdUFn5iEVTR2RNxN4s1dDQZ5/MzyUwTRJwo/90H
+	 9DQpSGpO/KZelwwjpdGgw6OZVBgnfaWlu0ftuJ3EyORPdcoZkZrBsINCdbxcOl+hoAuZn
+	 RUvuRRDF6aDg2CQtNxoznX8iGM2EVwyoMDIuWVbCAxwF4tBW1Fid9EfrY88ScLMya8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI0YNnio;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A5606A31C;
-	Sun, 29 Nov 2026 07:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4A5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5757E606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5757E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcfGH5hwyzMlmW;
-	Sun, 29 Nov 2026 08:40:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1795938061;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
-	b=dc78UcKSbdcYbpkJz4dBdb7M3nUmjgT37L7fJ7HQaSxCYr/j1/k4g0PrsrGvD8nSYZle3E
-	m6soAUpxPsgFctwR049zr75FmF9pil2HUSpWRKM1WmUEq9l5X1Tp3JmvIpUZYUQI1jQdiN
-	NgaCO/XgMVnSOHqjJqx6kU5s5UFjo2po8TJm+K6ge7QTBr0yDWYVT/CzPZBCA9ofX/S+Zb
-	lEd+kUrpQXajCtZ4IvI96mtr19+RP+1mv3CVWnVlAa36zvv4uEMAX1GWQ4JRRWxvNYMK90
-	A1SY8lh8qYo9Qt2/GPfBSo1BJMvSeZ+lowOdtNjFlLNCANVjWDqCc3iI2oFoRA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of manuelebnerli@mailbox.org designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=manuelebnerli@mailbox.org
-Message-ID: <64a9e601da9b44bd8f8b141023c5b214b89cc34e.camel@mailbox.org>
-Subject: Re: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on
- counter overflow
-From: Manuel Ebner <manuelebnerli@mailbox.org>
-To: arina.kharlamova@mbzuai.ac.ae, Jonathan Corbet <corbet@lwn.net>, Shuah
- Khan	 <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- Kees Cook	 <kees@kernel.org>, "Gustavo A. R. Silva"
- <gustavoars@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo
- <harry@kernel.org>, Hao Li <hao.li@linux.dev>,  Christoph Lameter	
- <cl@gentwo.org>, David Rientjes <rientjes@google.com>, Roman Gushchin	
- <roman.gushchin@linux.dev>
-Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	linux-mm@kvack.org
-Date: Sun, 29 Nov 2026 08:40:44 +0100
-In-Reply-To: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
-References: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YI0YNnio
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so119790305e9.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 23:42:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795938154; x=1796542954; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=P07G1z1tkFzhDR5L4pxDm6jcpa8LGpXX11IYq03AOcs=;
+        b=YI0YNnioJQBrQw5IMZMrQYbMPy19SU8LGELePx06iNtCBMD10+v/9OOaFLOo9hhgYf
+         85qYzYGBe1zxI8ewgoT2C2fEgGMfWDY5WP8IoK3RixKSkGZHWe0nwYz9rFl0H9CJSkEQ
+         Z+CteZBNrz8Dq7WwK4nJxlfWnBbQOh3N8mEXv92hLoIOrfjJbVC3igJQgE2nsxT+UFcG
+         z2WQcRe9eThkeXVCR/KEfutQ9ZIQAua9EVu3HWWidmROsnwj9w+zjr7CUT5ojPKYyjDd
+         fCzOgRnNl/1G18KvNFokbZPVWbDLowo2nKXaJ2FQvVs++Tgikgh2Q0tW9cjAVA8cBtBN
+         YE3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795938154; x=1796542954;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P07G1z1tkFzhDR5L4pxDm6jcpa8LGpXX11IYq03AOcs=;
+        b=XIdF+wOmn9ZY3FmOEFdr0kvk/ko8Cao/Te/BsrMpG/iBN55/VDCnUK20v7kdBZ1dbO
+         zcbj2t+66dSdqe020755cK8NJjyHoCvXIFUkUKfBgQjG7wzGDyYnV0Q5EXLiJMG+2BQ1
+         ZNF2lOBeAhEQieMgZtDUP9eOEkTvPMxQjCd+qMafsxALa/CWFlOBdbpF9HRx5SymAT0c
+         MVlZImJA8HcnHyZCgU8kG5bon53XDaw/MXillCFli3eEAHpkYqVV1D3jsDO2Wx/j6Cdv
+         Rm+Drwep88bcXd06b5EWyMOVgZtR9NrKEOatBuzGPeqJFU8buVF+HHkGFR934XNqSBpp
+         hmNA==
+X-Forwarded-Encrypted: i=1; AL+hErGAeLustt6fUOL7TBLJ5fvdEg1BFVtrQK/a8xaeMTWhlktVaIHklQ3/gv0p8c7/YUhsS2e2fwxyUCy+nLA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vAC+eBE3vsDvXJwbMVH8OdP8wvXY37Kn/oWiPwHDxm6zezkpq
+	D27d5CBzBlMbjl60F+7XvB0pgkLMH/le4Ljvtl5C/YK0smQ1UlS9G87c
+X-Gm-Gg: AZFdTZcoMzYSTFCkQFx17s8b6JwC7rdt5MATjOyhgcVKQOLI+VaRi1cc3VxO6yxlr8q
+	dBXsBphdeibR02Yc9RRD9Pka0KSLt/v121+aRTMnO5eL3lQVPoxbGeokUZLS8fTT2DIdYpJhonr
+	W62LMh2jfZSvxryVO/xzAN47jn6G4+WloNNjtxx5S9vhX3U1IomSK0VtkWzgu5OHKPb8/w2QQ5G
+	ftp5dxu92pXodExPb9plWr7vDfRO/XvvGjqXnqZZ9YenUIXEAQgD9/m/+NMl+0qKGl7JAjsom0w
+	kqtWuiQXiP+q+cKbjS2RFUf7zhTlyaUFfAv/4bC4V0HB6Y1wtyWo50VBKLeUyOpmWbukECLTZpN
+	KEbokHOm4HiAIUX31ifc9JzpDP9u9yXdPBM7F+8rQNAlMztzBEpPDfuIXQuDO2ijzDCXvIHhUqf
+	vKXz6kismUuzKwaP20pHVwJlzZwupLcnGlg16fzuxLJ1xvQcPRcJtHK5yYEZqRdilW6lDrWkOdX
+	o6QWTbO3E86zI1vWLbpcr+5R9VyBMY96xly8xmi9EcY7Ouq6qkfJHh5R7k8/hhZ+jMFrU8Wzvrg
+	HkocIY6Ow4jFRIHdJ/ev6+DK6DzYd9bot4EIcU7e5vZc59nN9SpZJOGKq3KQNau9w72LS4V1
+X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bb888160c2mr632400085e9.15.1795938153546;
+        Sat, 28 Nov 2026 23:42:33 -0800 (PST)
+Received: from [192.168.0.220] ([84.117.81.82])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067846esm603097255e9.4.2026.11.28.23.42.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 23:42:33 -0800 (PST)
+Message-ID: <3da13e9348af47870f86739ce97dcb13fc2334e4.camel@gmail.com>
+Subject: Re: [PATCH 0/8] ALSA: hda: Add AW88399 HDA side codec driver for
+ Lenovo Legion
+From: "l4b.bogdan.barbu@gmail.com" <l4b.bogdan.barbu@gmail.com>
+To: Thomas <cyberfix@gmx.net>, Takashi Iwai <tiwai@suse.de>, Mark Brown
+	 <broonie@kernel.org>
+Cc: Marco Giunta <marco_giunta@outlook.it>, tiwai@suse.com, perex@perex.cz, 
+	lgirdwood@gmail.com, linux-kernel@vger.kernel.org,
+ linux-sound@vger.kernel.org, 	rafael@kernel.org, lenb@kernel.org,
+ hansg@kernel.org, 	ilpo.jarvinen@linux.intel.com,
+ linux-acpi@vger.kernel.org, 	platform-driver-x86@vger.kernel.org,
+ wangweidong.a@awinic.com, 	nadim@symbolic.software, imitoy@imitoy.top,
+ munzirtaha@gmail.com, 	yakov.till@gmail.com
+Date: Sun, 29 Nov 2026 09:42:31 +0200
+In-Reply-To: <204bfdd7-04c7-4fa7-8626-0fe5f5c0e757@gmx.net>
+References: 
+	<DS7PR19MB77247D9AD698CF0FF37DB58BFCC62@DS7PR19MB7724.namprd19.prod.outlook.com>
+	 <06572961-d2c6-4de5-9102-2b5fc6d5ef5d@sirena.org.uk>
+	 <87se548s81.wl-tiwai@suse.de>
+	 <204bfdd7-04c7-4fa7-8626-0fe5f5c0e757@gmx.net>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
@@ -83,76 +111,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 56d5ac669de922cbc2b
-X-MBO-RS-META: b69k6u3kbq11k6j7quksn1sm15d5snb7
-X-Rspamd-Queue-Id: 4jcfGH5hwyzMlmW
 
-Hi Arina,
+Hello,
 
-On Sun, 2026-11-29 at 10:04 +0400, Arina Kharlamova via B4 Relay wrote:
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->=20
-> Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
-> in flex allocations") removed the counter overflow check from
-> __alloc_flex(), but the kernel-doc and deprecated.rst still say that the
-> allocation fails if COUNT does not fit in the __counted_by() counter.
->=20
-> Update them to match the code. While at it, fix the Returns: line of
-> overflows_flex_counter_type(), where true and false are swapped.
->=20
-> Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling=
- in flex allocations")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> Found by checks derived from the spec2patch kernel API specifications,
-> with the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix.
-> ---
-> Changes in v2:
-> - Shorten the changelog and the comments (Harry Yoo)
-> - Rebase on slab/for-next
-> - Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c=
-8@mbzuai.ac.ae
-> ---
-> =C2=A0Documentation/process/deprecated.rst |=C2=A0 7 +++----
-> =C2=A0include/linux/overflow.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 5 +++--
-> =C2=A0include/linux/slab.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 10 ++++------
-> =C2=A03 files changed, 10 insertions(+), 12 deletions(-)
->=20
-> diff --git a/Documentation/process/deprecated.rst b/Documentation/process=
-/deprecated.rst
-> index 22a5e62c92ea..ea392cf36fb8 100644
-> --- a/Documentation/process/deprecated.rst
-> +++ b/Documentation/process/deprecated.rst
-> @@ -405,7 +405,6 @@ become, respectively::
-> =C2=A0=09__auto_type ptr =3D kmalloc_obj(struct foo [, gfp] );
-> =C2=A0
-> =C2=A0The argument gfp is optional, the default value is GFP_KERNEL.
+I have the same laptop model and experienced the same issue. I would
+like to confirm that this fix works for me. It should be considered for
+upstream.
 
-could you add this diff in you patch?
-https://lore.kernel.org/all/20260909141255.1367539-2-manuelebnerli@mailbox.=
-org/
+Cheers,
+Bogdan
 
-Else looks good to me.
-Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
-
-Thanks
- Manuel
-
-> -If `ptr->flex_member` is annotated with __counted_by(), the allocation
-> -will automatically fail if `count` is larger than the maximum
-> -representable value that can be stored in the counter member associated
-> -with `flex_member`.
-> +If `ptr->flex_member` is annotated with __counted_by(), the caller must
-> +make sure that `count` fits in the counter member associated with
-> +`flex_member`.
-> diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+=C3=8En data de Jo, 30-07-2026 la 20:08 +0200, Thomas a scris:
 >=20
-> [...]
+> Hi,
 >=20
-> Best regards,
-> --=C2=A0=20
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> I found an additional Lenovo system that requires the existing
+> > ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN|quirk.
+>=20
+> *System:*
+>=20
+> =C2=A0 * Product: Lenovo Legion 7 16AGP11
+> =C2=A0 * Machine Type: 83Q8
+> =C2=A0 * Codec: Realtek ALC287
+> =C2=A0 * Codec Subsystem ID: 17aa:3956
+>=20
+> *Problem:*
+>=20
+> The internal tweeters follow the master volume correctly, but the
+> bass
+> speakers (woofers) remain almost at full volume even at very low
+> volume
+> settings (e.g. 5%).
+>=20
+> This matches the behavior that the
+> > ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN|fixup was introduced to
+> > correct
+> on other Lenovo systems.
+>=20
+> Without the fixup:
+>=20
+> =C2=A0 * Tweeters are volume-controlled correctly.
+> =C2=A0 * Woofers are already loud at very low volume settings.
+>=20
+> With
+>=20
+> > options snd-hda-intel model=3D,,alc287-yoga9-bass-spk-pin|
+>=20
+> the problem disappears completely:
+>=20
+> =C2=A0 * Tweeters and woofers track the volume control together.
+> =C2=A0 * Bass volume scales correctly across the complete volume range.
+>=20
+> The system contains multiple HDA controllers, therefore the model
+> parameter must be applied to the third controller (|,,|).
+>=20
+> It looks like adding the following quirk is sufficient:
+>=20
+> > diff --git a/sound/hda/codecs/realtek/alc269.c=20
+> b/sound/hda/codecs/realtek/alc269.c @@ + HDA_CODEC_QUIRK(0x17aa,
+> 0x3956,=20
+> + "Lenovo Legion 7 16AGP11", +
+> ALC287_FIXUP_YOGA9_14IAP7_BASS_SPK_PIN),|
+>=20
+> For reference:
+>=20
+> > Codec: Realtek ALC287 Subsystem Id: 0x17aa3956 DMI Product: Legion
+> > 7=20
+> 16AGP11 Machine Type: 83Q8 Kernel: 7.1.3 Distribution: Debian sid|
+>=20
+> I have verified that the existing fixup completely resolves the
+> speaker
+> volume issue on this machine.
+>=20
+> Tested-by: Tom cyberfix@gmx.net
+>=20
+> Thanks,
+> Tom
+>=20
+>=20
+> On 7/27/26 15:41, Takashi Iwai wrote:
+> > On Mon, 27 Jul 2026 13:57:06 +0200,
+> > Mark Brown wrote:
+> > > On Fri, Jul 17, 2026 at 03:25:02PM +0200, Marco Giunta wrote:
+> > > > Several Lenovo Legion laptops (Pro 7i 16IAX10H, Y9000P IAX10,
+> > > > Pro 7 16AFR10H, R9000P ADR10) use AWINIC AW88399 smart
+> > > > amplifiers
+> > > > to drive their bass woofers, connected via I2C as side codecs
+> > > > to a Realtek ALC287 HDA codec.
+> > > The following changes since commit
+> > > 1590cf0329716306e948a8fc29f1d3ee87d3989f:
+> > >=20
+> > > =C2=A0=C2=A0 Linux 7.2-rc4 (2026-07-19 13:54:41 -0700)
+> > >=20
+> > > are available in the Git repository at:
+> > >=20
+> > > =C2=A0=C2=A0
+> > > https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git
+> > > =C2=A0tags/asoc-aw88339-lib
+> > >=20
+> > > for you to fetch changes up to
+> > > 15c9fdb3c39d5073463ffa746cc64ad9682c875f:
+> > >=20
+> > > =C2=A0=C2=A0 ASoC: aw88399: add channel setter for HDA side codec (20=
+26-07-
+> > > 21 19:16:08 +0100)
+> > >=20
+> > > ----------------------------------------------------------------
+> > > ASoC: Add AW88399 HDA side codec driver for Lenovo Legion
+> > >=20
+> > > In order to support AW88399 HDA side codec used on the Lenovo
+> > > Legion we
+> > > need updates to it's ASoC driver.
+> > Pulled to for-next branch now.=C2=A0 Thanks.
+> >=20
+> >=20
+> > Takashi
+>=20
+>=20
 >=20
