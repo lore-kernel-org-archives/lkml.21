@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979311;
-	b=qwQ3QuXC8ujHH234H2FOMdcXAm3pVTgrlXmJD0zEkHCCY8AMsNVIF2xItSi620C1X8cA
-	 3UASKOv9eqgKHPyCKQtuXSDoHecI9sGh63wzCAhLibJ0Uguxn9H/E1Ft0aDWByWGR3KmZ
-	 kFinRsGZSkO/DnJRh+FDqoJii+E8aLO/fmsXtya0eTk+fnri0FZHP/jnqpVTB4Z4LX50P
-	 CKXxDmIz3/xgmYilCLMUXfY57iroy1msF3PrdYPRyvBukE0eV5riI8ZWpkpNa2iodg0s5
-	 w1Kz6CoF6vNIPBz1kfDpAoMZGhsdkfBvfgxYlIST+wltBgAK3iyuq2iZ5mlNrrN42yg==
+	t=1795979429;
+	b=XRTUC44qZH/JCbGAf3clpmTHf3TC3oTUWPXzTuxKNtt2sK/Orcf+btsTAiRtjg21dLnh
+	 jFplb9VZf73FByMel1cFaJKNKObpmXjfzBXQm3RgJf9ugnkAkkn6MgRCx9QcMDoTjXgML
+	 aI2WvQVutZpYLO+sDgm6Q6BFc5928S8OBfAA3bxN3FAJSPnzlIfDv5MIGsfsmwDTxfbH2
+	 wWNtIHBdxSXn/M1NWiIpc7HuXOGY+sIoJd+vqZnSkWWUchKUSg+A2/2tuyngu2LnCckjg
+	 JAOnF+ZsOJhsaaTfhUQMHyw2D6i4h+gfrCsRyMAEqi/H8eQmAXQcCIFPwgqRVqRlccw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
-	b=Gr0OO5+u34PKA2f4yj49+ti74XrENd6UTVZ5llpU4W50f27VhsojJfExcMnQCfYA/QEH
-	 ETMW88JgfKPIL0G9HX9UCexwuGLPlSBsdrZn74W0cUeKqZXdlQsnorBa7iN9J8PKS6lnN
-	 hrWgfzBZPvBPWUimP/quUt3LNK/4kpjEDKOskaI8BkYpXlPEioBDrBQwmpuAKWtBuZ9Yk
-	 BKNFyffQIYH0NeIO0h9SlBWzwpkG0714MKuqDHO8/mU6PLzz6BINjBk9qbIucnE+HYLmo
-	 IuByntjf0dThjBcxhGbiX4yuJz/Rg3TcWjMgSc3pYre1V/7N7BOpwNu/gt/by4RLZ2Q==
+	 From:To:Cc:Subject:Date:Message-Id:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=i/QTpHBcACr1lLL7ZFBCACG0iSlscA4OJecObLImnsY=;
+	b=tG2H+uXGl/41xF1N1OVJGI8JiAwLEsgAIrHORgsPKuDdFdN52D8JgNY3gJYegnL91Db5
+	 TuMQGjnApfAQjfPBpGSgfAqqzakc/l7a+fby/wEGClBx4fB7v8EmJDeJvs4k8/9Pe3iop
+	 r4jsGBkz4GK6PSfGG+wDWezWDzkRqqGP3wJS25FI6uYKXPXhayx3aynH6XEwPVeBbdU/r
+	 YYL1qLc0Mj1wRe8UqP9QCWXd03jWj2DFuLvPvbTxj1PNRsHBJZU+0MvRMsuQtaiYnsWRx
+	 KbR8iAp0nJO7q0sS49D9XU4otkY7zfaqsqKhfawHem0TPMIe4sp1VYBuQesNAS6IBdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVZbwpQv;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724C0606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 724C0606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4452E606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:10:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4452E606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MSokISlR
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492f0a1b685so7015607f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:08:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVZbwpQv
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92106d5371dso127715806d6.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:10:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795979310; x=1796584110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
-        b=MSokISlR3g2A2UZUFd0w+vghXqNMmzsOhwC36521wruHNXZ0P2TBoUuGrZv6X1Qqx0
-         OBhiWfQu8X+0nru15hPKsQ42KLosUUtgqfEA4Jx8rZJdBQzXbwnea9gFpTpe3RRRhBYr
-         pDgz8XJ4JZz4zwP48MWRUROWbIz2i/0+SWM+W1IJpqKyyXO77u9uCRz96C7hj60sxl5q
-         OS8ysRgVyAhfwu4nXzqUcltxPTlC0hvLUFlPEmtbUEsB0u9IxhZVG3YHiw8b2qdket+X
-         4rKwzOsX8ODH7KGmxFOvBPaFTUXvVaeHHdx/p8+YeeWd1NhNb189uVJT7GcCqmMbXqI3
-         Bo+g==
+        d=gmail.com; s=20260707; t=1795979428; x=1796584228; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=i/QTpHBcACr1lLL7ZFBCACG0iSlscA4OJecObLImnsY=;
+        b=KVZbwpQvxi4Wb+EOZCbcEaZU/soMYeElf5urhZwUSFWhPMZyK9kxNUZVwd86U8RD+k
+         RhzqKJ3AZxUxR84srtnzagDr/MM9pmSo18/RnTxjp63QwrGvKEiKQ8f5CGBRQzRVThqq
+         Xh/RLSpz0fJRDgH5in4Vjm9xC+LnSwjr/s4owwRrXoXGiBcTOTpzIIXUcwvCRFYLdCcU
+         v+ncCguUFBDXEMHH3djymYzO5+reJ8wNV6lxV1qo3kSaqedvPthd5t/fTreX8WoV6Jvo
+         lIHnVs9UZPMFghTRfGYFK7o6Bg6Sh9djyClz9Pf0QSY7++1Cm/4rSFzt0qvZcOAcjzQf
+         G5tA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795979310; x=1796584110;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KdmPiT+UB4YH2HPH0osAf6J53uvbw/LYQBQRfmDqlcQ=;
-        b=pWnNCuNwFKhIaFrWGJYjeEgl97Z+7uygCaiN+qeIQV4d7SO/ZbBk/Rd/VuCsr3UTSC
-         a/DakVReZzuh9/+he3uALEUecs98NHeIJ8Z2bGZH93/8oJvy2LCAfIXWNAUWe5YafqHL
-         Pp3r4MSAiAfTnY+YwAfVSk6Q+JCOrzjTuLY+qp+4IQnSBEkMbSw8NyGXrfRSIPJzJUob
-         Huoa0X6a3MD1gbq6W1LSaxWn5H0lODHl8Kyxoi0/rha2JL0YhhSrySlSHMv5XY8ILdh2
-         9N8F5R7QW1S6FHGyMSpiKo/pmpHnKDNilI1szXuCF/DLHH14OVSHYU8J52/LfQt/Y0gY
-         c3Lg==
-X-Forwarded-Encrypted: i=1; AL+hErGpmdL8L9W3pSU0bQlo2ugS0hvr5pFOBDZsUE2cI7N0lP0HoDJS4U1tZab27twYE2ZxG6mWySJ1ZihGf0Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+KGhS7B08+5qis+FhvJNDYkBE7Hvz4ay/lLEs/559UzXD8eggj
-	e6k91rR39h9susou5URXkGZuf5rjiaXp14wF7dPdmkEpEcaQYa3Dfs4+
-X-Gm-Gg: AZFdTZdo2W8qJfA/a3iIVvxsvELHD462Hz+C8hMQ5HB7Y4KrgMXfQtQ5n5oH5S0Cv3P
-	wwTh43znrtmTHv+lkC6UysWpg62sJnBIUzJ700sid8Idu2UUrevpYziES0f6yj37X9tEueO8ACr
-	pf+c1qpwute8QFB0jX7frHka06pnFHSliz2sMY7j6ZfDDBaBTjrzh8qjkklMem1bODNtuTNRj6Y
-	ZQ2/rDnIz8kMBni5CYmu3rZ6rImS/RQ93QLfh+M1Z/canTfzMCgOJdKmzDQ4I9XfUHwrdlLFn0i
-	hZW4s3CTR+5cxaMY9bNsqZUoZzHFI0m5l62k2S1lLMKvKqMTLdKfFf7qUUp8LTsHObWqclCO1rk
-	1LLKJeKSp+23fnX3WrPuy/ZJnjERRMRM4hhZsMuHxj763+zwe6HIt9PEN5EqlcpBDwin9RMHlOr
-	o0buNbbge+qq2vXKYXVuzh6qEHpATxApYu0dXso492RinSbF5aTg+aFbFmxAxWvVUjw7rxlFD0k
-	eTLcIEawPlHJnPBBUH2aLdBcEaCK9YL/jNnYXDpkrZ5Ea9VUqhWfwNwBCRsU0mE2pUXEAjnX2VB
-	xxMxTzOok+CJsZ5tnB1PE548bTwdBgOU+AnLgPzbYFXr/Y8kDH/YxAEP
-X-Received: by 2002:a5d:5f86:0:b0:4a5:ba8b:e00e with SMTP id ffacd0b85a97d-4abb4f5a324mr58767335f8f.45.1795979309593;
-        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
-Received: from localhost.localdomain ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57239667f8f.47.2026.11.29.11.08.28
+        d=1e100.net; s=20260707; t=1795979428; x=1796584228;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i/QTpHBcACr1lLL7ZFBCACG0iSlscA4OJecObLImnsY=;
+        b=M7vKm8EiPxhZE8h+Bn1r2eKdWpyDfF0jzJwD7WNZrOzUpf1AotuhFqAnrNClUOnVh3
+         CdvXkHXs1KZWCFzHEUqy4zVqh32sw2ZPfNXH6MK3qWZbJq7od6GL2iXsZC0VVTM6mpjK
+         n2fTj4v9oOnjVdMsOBOASsqNtjX7YVhdogbKGYHCe0tL+n6oxi6JuuevEq8dHYdyF+cG
+         AH+YBbyXK9wIGlr3kPojz18h9Uf1S3iQJ5HrDUk17VfxhH0t1wkUwPJW3uXUm5HuAbYz
+         V89F+GIgAT3+7r5gszb3Oda/noTbxIAcR3IR6UAH1eYLzPzfCAdnwipOAvLTuW+vWpNl
+         B2Uw==
+X-Forwarded-Encrypted: i=1; AL+hErG1Ddz3CN5/3Woj3ts0C8fsAvQsAUUc3tSU9d4LSH9+u2xWj3jbDam0m0erCJlIlZYjyedOT5yMFeSRjPc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9L744RGex1eMbQAD0mKpe+Ctbo0W8fBMN12VU98s+vRI3StFsI
+	uBLw4lU8mIvGepMbs/6Tpo7EwgXp5cxOWICXGbT2n6M5Etp+ZR8NsKmd
+X-Gm-Gg: AZFdTZfOUAVY/uuse2cfexHTA5S3WgL1fNfcIvNzPzq7+zlrtkwwzM0o+QzCzlrMTx4
+	qE2pK3fmuM3qEhmcHy5Q225vblx7qunt4BbERXPBOWxFJtqxVkS/Bw1/+qZIkdcjjL6fn5+ScSj
+	BzbskLOgp6ofZ+rUjY+SvrGjf5VZtorQF2MqVmyJdz8Ozcb3iX9Jg/W6R8og7kyNd6uwFJJVcKl
+	MEo317SxJsj9zt9Aw1Smugraa/vha75xQigxasrACX1OcN4xYPv+1Ds07W5KK5+9FCV5BrQIwQc
+	fe2qwboWpYSYGDFn8aMEPDr5328ZjNVN65pxQfM/NISLJRBY4KnIPlfnKdDv3xNXCvW09W71OvO
+	MXjcIOyKD0e5ZSmeWxuLxQVNDMiug/A0qcCiRe9zP5mLp4tdeoJey4VyZnuOz9qYJW6yi+7WCtI
+	GhCaL2CGxGQo6QytHa6vsoHclgRs//7hCmPMBrz2PqTMbFE3Qn7g45UFO1TccuGGl+1VrhpJtZC
+	fOJIaRMm8sBLCM2Li1uQoHU2UzEE1IBR4MO9MSQtNWefFDvwNuH5AfQ8agBJVnGRVaFhbSOVzHE
+	y48a332HzZQPAhBWl4rvG5msPvBkaFqdXawwDG9EtFvQ6G5XrsCRoG6RSea8VRToxw3AOrm2enO
+	rF4wbvJOJUB8fByS/O9Rm9xX9
+X-Received: by 2002:a05:6214:29c8:b0:919:5896:e93b with SMTP id 6a1803df08f44-92134b3f322mr537670576d6.19.1795979428047;
+        Sun, 29 Nov 2026 11:10:28 -0800 (PST)
+Received: from runnervm3lb7s.ob0ekxp3bd2urlvam0p4gi5szb.bx.internal.cloudapp.net ([172.208.109.74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213514d20esm275387766d6.23.2026.11.29.11.10.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:08:29 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: yzddMr6 <yzddmr6@gmail.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Melody Olvera <melody.olvera@oss.qualcomm.com>,
-	Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: llcc-qcom: Reserve ISLAND1 ways on SM8750
-Date: Sun, 29 Nov 2026 21:08:17 +0200
-Message-ID: <20261129190817.594-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
-References: <20261111-sm8750-llcc-island1-v1-1-64055702ca3f@gmail.com> <79ac053a-3235-4da0-87da-ebd8da01e4a4@oss.qualcomm.com> <CAB63uaGQzATJHQgA2ohAothVDYsAhAhPDrcPmgLzwO9EvnB-Vw@mail.gmail.com>
+        Sun, 29 Nov 2026 11:10:27 -0800 (PST)
+From: TAKANO Mitsuhiro <takano32@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
+ greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+ linux-kernel@vger.kernel.org, TAKANO Mitsuhiro <takano32@gmail.com>
+Subject: Re: [PATCH] staging: greybus: loopback: change async field type from
+ int to u32
+Date: Sun, 29 Nov 2026 19:10:27 +0000
+Message-Id: <179597942728.2146.8146570185363401376@gmail.com>
+In-Reply-To:
+ <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
+References:
+ <20261128-b4-greybus-loopback-async-type-v1-1-62d4f672376b@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,80 +104,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 17, 2026 at 12:47:50AM +0800, yzddMr6 wrote:
-> With the five macros suspended, only the LPI pin controller could still
-> hold them, so I would expect a count of at most 1; 6 looks like all six
-> were active when you read it.
+Hi Greg,
 
-You are right, the 6 was an artifact of how I read it. clk_summary takes
-a runtime PM reference on every clock provider before it walks the tree,
-and the TX macro is one (it provides "mclk"), so reading clk_summary
-resumes it and its pm_clk prepares both votes. Right after a clk_summary
-read the TX macro is active; without it all five macros are runtime
-suspended.
+Sorry for the noise (and for the earlier HTML reply that bounced from the
+lists). I missed that policy on AI-assisted patches in drivers/staging/,
+and I am withdrawing both this patch and the greybus audio patch I sent
+alongside it. I will keep AI-assisted changes out of drivers/staging/
+going forward.
 
-> Since you offered to run variants: could you read the three prepare
-> counts right before suspend on the kernel that resets?
-
-On v7.3-rc5 without the MC0 sleep-set vote, read from
-clk/<name>/clk_prepare_count right before rtcwake, MACRO, DCODEC and LPR
-were 0, 0 and 0 in all ten runs where I read them, and in the eight of
-those where I also read runtime_status all five macros were suspended.
-Every one of those runs ended in a reset.
-So the resets here happen with the LPASS votes released.
-
-Five runs or more per case, one s2idle cycle each, 10 s RTC alarm,
-gadget soft-disconnected and input current limit 0 (cable present in
-some runs; the resets came both with and without it):
-
-  MC0 voted in the sleep set                      5 of 5 resumed
-  no MC0 vote                                     5 of 5 reset
-  no MC0 vote, Konrad's table fix [1] applied     5 of 5 reset
-
-In the seven new runs where I have the time, the reset came 60 to 72 s
-after s2idle entry; earlier runs spread from 11 to 111 s, once before
-the alarm fired.
-
-One boot was different. On the kernel without the MC0 vote the ADSP
-audio services did not come up (APM commands timed out, the LPI pin
-controller and all macros stayed in deferred probe), and that boot went
-through eight s2idle cycles without a reset, one of them 4.7 hours.
-That is a single boot, so it may be chance. Keeping only the LPI pin
-controller module out, so that no macro binds while the ADSP and APM
-work normally, still reset 3 of 3. So if that boot was not chance, what
-matters is the state of the ADSP, not the APPS-side LPASS drivers.
-
-With the LPI pin controller module kept out, stopping the ADSP
-remoteproc right before rtcwake resumed 4 of 4 (three boots), and
-stopping it and starting it again 30 s before sleep reset 3 of 3.
-Keeping the ADSP awake through suspend with an open playback stream also
-resumed 3 of 3. Unloading the pmic_glink clients (battmgr, UCSI,
-altmode) with the ADSP running still reset 3 of 3, and so did disabling
-island mode in the sensors registry.
-
-I would not read "the ADSP does it" into the resumed runs, though. In
-ddr_stats the DDR goes to 200 MHz during s2idle with the MC0 vote and
-both DSPs running, but stays at 547 MHz for the whole suspend when a
-DSP remoteproc was stopped before it (ADSP or CDSP, also with the MC0
-vote present) and in the playback runs. So in the runs that resumed
-without the MC0 vote and where I logged ddr_stats, the DDR was not
-taken down at all; the resets come where the ADSP is running and idle.
-What holds it there after a DSP stop I do not know: in the AOP vote
-table I found no vote that tells those runs from the control runs that
-go to 200 MHz.
-
-In an earlier test a sleep-set vote on llcc_mc -> ebi from a test module
-avoided the reset; one on chm_apps -> qns_llcc (SH0/SH1) does not.
-
-> If the Pad 3 behaves like the Pad 2 Pro, the ISLAND1 slice is not in use
-> during its s2idle, and this patch could not make a difference there.
-
-In the five resumed runs adsp_island stayed at the same count before
-and after each cycle, so it does look like the Pad 2 Pro here.
-
-[1] https://lore.kernel.org/r/20261113-topic-8750_llcc-v1-1-6536cb46d7fe@oss.qualcomm.com
-
-Thanks,
-Vladyslav
+Mitsuhiro
