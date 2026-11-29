@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942601;
-	b=TJqE/9E0+zP+bW2ZE4ly6kCTmDRrbft27CMvCbEo6FgT625EI3+iwsCIRTQ+Y0BP6XId
-	 ydgat37A2MbO0PktvRp+vR+F4g8zCtgewZ81I0hruPBXcqW3D5YuImwPk3kV5Dsjb87l/
-	 W3tnFeZ6+xTXbkJEdDbt7VITe7cg2T02AluVh4JBuWW9X7f2RhfDX3ntj+58uTOhdAWA2
-	 e5LBbbcSLMLkZK2HUBERFE0kpOXd3OClDJGKGqT2pVmQar0h+xzZwc04gtYzX71vCJEjQ
-	 N4T97BxvnAaEe/0gWjwhKIJ5O04w3r+aEai+ULr6+iAF2yD/mzKCA7u5XodLfwCDmsQ==
+	t=1795942603;
+	b=UcFYbA/VW9MVBOCS1vQmzJ5rYxi0pSeSeqXAlFdiAP+ZlgwxUXvJcfv9wFqNvwBFEgtQ
+	 mPSWVp3gYF6MwWii1Gyu/KwDjXmkCKhWg5vtnads3gyVUQrylKJGwDp8iCkjcPoDjAf8X
+	 bFDvjG3h4I/wal6PVxG4yAzS6FwRxwWGlSCWl2Jr7QUPMJnY7fRPW9TsVSrV68kAYl2+V
+	 mwMOU5YOTZsyY20Dx8QUy1ujHKOdgU8bMSBE+/4QSrQY0eR18TvqCQJgb1cwOgTfm6HT5
+	 yRvwjlqRyL3GDpLwygeLRRa4Qqaaq61t9PpI35vzUC2etgYsV+naCHiHTrgFZS+gtfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=r189/xtudAnPcCf1aQrsjXgBOLwpJxmS0KHEPXUpSI4=;
-	b=D8CTgSDqO4bcXbMQmD6uvBpAGRTHGuOhYGuKQwBzRAq4+ugabhdk2sRf2h22uvyqUl2Z
-	 m1tiTNKKW8ViMsX/KRc/ZXtH+34bHAP1VeACcIPAORDcR69/33vN2IuQUAY93/OONTRNR
-	 r/5R5gRguqMSCLBf9/YcOEmJbmtc7shRm/oP0ErgjZwDdNQE/tBidf4Lv/3XCmpa+gGHT
-	 mcQlyM3KF2Cb5kv7q1hu/+aTpFxuvo25QqA6OFfQF5f9/vnsUUe+jhlrBSnRn2CVLKeul
-	 kCrGISXJ0xBXL2rVpSh9JN6WKZ0WPkiJh5mNGoMXhRB6FWMQ6aoEdpyeLrGDRPxP+Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942603;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pCsEHZMzsaO3ug5pmS4mUmPH7+lJme4I2zvcjWbhJNo=;
+	b=ESzZqYK2N8pKCpPyFUzP8F9rdKvwDJVyiaDp8RomgtmJ77WAA314bCh22w2ze9rxm4pF
+	 9NxcW3gR/fSDgIzS1aGRy08uDXLfGo1vRmaAfVAPJ799z0kYTXIBXZM5/1+co6bZivmGP
+	 9Ixq2KKYkNic8Y8WDRdewnEpgMgD+uzlgB4xOvPtLhCi2K9dZ87fW27MA/eu3EoFg0cx1
+	 QENR9Bk6jpMuLlmJliWZdczx90Cn6EBY62vNDN/4p4ppceTuUtmI0SnUZTgmdfkg0FIh7
+	 O4dhKJIGNIZmDH7ge5zQs7ed9cEn0PD6P7sff70DIhHvUG714JPv+vBsGvp+J1QP6Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cODvGYgN;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDv5IyIn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F9C60A2607
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F9C60A2607
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D26606A6AC;
+	Sun, 29 Nov 2026 08:56:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cODvGYgN
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02f04a426so74771285ad.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:56:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795942600; x=1796547400; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r189/xtudAnPcCf1aQrsjXgBOLwpJxmS0KHEPXUpSI4=;
-        b=cODvGYgNj6wFqBY3Dy/ol6jmQ9KoLXgwOsxjgWU3xbmsJDVBAe/Jeicn/XdNx7tMvu
-         pwn6iRWD4jXV1/GaMo4NvivAbGgvoPt7RdtUEWr6jEInWSePlTpePjL7NuXc8bsi9SKq
-         uzIrHdh9ybP88RQKUQgSoLULARL0nQ7LzdESEn9Vkyp8wKGTrYZfsnLPTmcpCpThyopL
-         HYdY1aBsn0no6d8hdSVoN0RGCabEQp+z7NyeULVYR6uSkI1D65QEdsocwBLL9eSAo4c4
-         5jFqZsryiCVcO83GLL9or60KVvZ8e5604sfgCRwcneuoH2ciwYRh8o8/WOEsNATzBb+H
-         z1FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942600; x=1796547400;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r189/xtudAnPcCf1aQrsjXgBOLwpJxmS0KHEPXUpSI4=;
-        b=uFur/0DaA49SSoW4xJU4hgj7A997qTWMj2ge3p27O2Ey2Ir6gNtsdfpIJ9wLZvZyct
-         W1ujCZZX3XnvEomQfWIqCfKTTS1Ab0HkbImaOpVGHZN9WroWlmxUSn53hVJtQPqk7MUp
-         EPcaypmPAQ4X18v8fGsR+GKswF1oQ+mNOp9wjPgEYvKEsmOOk1W3QPShPm1cbSNsHYyt
-         PgpPA7jQ1ZlWJNO1yVf205NV6ds7nQU093lRBRTo6JkejBeq+XjnSLzpIabHnw5irPoc
-         F+lblYDbAHw0iMIj3czFtlDwLTl9EnX0cVHVpmA9zgCmJH6FI2fQN8sOelnTe7vgcG/O
-         g+gw==
-X-Forwarded-Encrypted: i=1; AL+hErFQkNJ1P8mX6wI8aG1fDbf6TDT0kU+bSlJ5ClC5zBxqsFV+9RQWFHtssxC47mIoVffqcIvjJZ+5NTHRtpY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mJWThaxuJiLspzuMb1Q3ENV6PrjwBnJvP7neMoKtUwmCwjTNp
-	nnRYBTvjmTxNK+021Hv0cx2zbxczBU49NCb9JxVjrUADOyHFYIPMtvEI
-X-Gm-Gg: AZFdTZeewfSo4GdMu5Nc+UaZ0SXIDk7guvot8Ff67pWG0OaeSJTJaV+JBgQsFJNH07J
-	K2pSwFZU4uJUKGh/4goe9rrcFgrLBLb5XwjZUTFW1CpSVo5r4h2KbDvorl4Z/C3gK8OOzd4KsOb
-	m1E56GtBUHGm8OvjGjtjskUcjtLKuhQVY/FanrR2sgDDD6peZgboVxIfrOXwE9qr1p6I14Fau9U
-	YMVu1sM2J+R64Usul+gQOS0X3oAN2UE1GzeOpJ3SH0a+uj2jZN1vzo/fMVytsQORg62PgKdw1/R
-	yJj50nji1P1FFcRzEbsf6xEnQCGLAdUSvpL6EDysB+G1vkX4eBppsT8CAMx+AeOCNco0k0FmsPe
-	92bSgjtsVUgvsYtURVV7KofEcUC5MDRo6/N+2c7lgZQ010ePBbEyUI/eepJz+nd+6WH51UyVxjM
-	/q3e198wTAlh6Ll9zNBfIxphbHP5aI3SGaokkwZLNHbPw2guG3SLzjGP+XYi3siBJLuaQrtoLPy
-	Q5jIsGtBa1Em8SPbY4ciFhmV5d0dx+JCFzfhUZuSMleXIFZzBIz7pxOy5PkX8z6F0TWOYSVXVXS
-	z00LRe3MXK3Dj2MbwlNNny4eSKCVIE0Jv4rwYKrR/Dho0r2ZawjxItxjA417dIPj7NGs+OksMMA
-	rr+bMMGhMEIJu0z/m26Oq0uo6au80jfI/4vAR/Afc2TrvKCm36MvSbYqkJQhg4RCDve8EbDssJ2
-	lbsvq6
-X-Received: by 2002:a17:902:d4c2:b0:2f0:8799:415f with SMTP id d9443c01a7336-2f087995606mr250011155ad.44.1795942600273;
-        Sun, 29 Nov 2026 00:56:40 -0800 (PST)
-Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.39
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 00:56:39 -0800 (PST)
-From: Jack Wallner <jackwallner@gmail.com>
-To: Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ketan Mukadam <ketan.mukadam@broadcom.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org
-Subject: [PATCH 6/8] scsi: be2iscsi: Use ALIGN() on a DMA address
-Date: Sun, 29 Nov 2026 00:56:08 -0800
-Message-ID: <20261129085612.22266-7-jackwallner@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129085612.22266-1-jackwallner@gmail.com>
-References: <20261129085612.22266-1-jackwallner@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDv5IyIn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3151F00896;
+	Sun, 29 Nov 2026 08:56:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795942602;
+	bh=pCsEHZMzsaO3ug5pmS4mUmPH7+lJme4I2zvcjWbhJNo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=kDv5IyIndG/pbp/4qVlGS/Y3pyMqJyU52flCcb0C42xi2mLuKloGUJvfYlVoTKWJ/
+	 ZKmQcPOTNBL/5YujR+n74gmonnwu40csi+ir44ciw+DvaEGZEuXrN2uk3dPLHdML/P
+	 4LBhz7Ak+HVg88yTEohYO1Hqmpw0Yw2PIsL2pgHO8uy59MtEwm+U5dzbuc9fraQbGC
+	 YMtArac1me3pSIEnkFUS/xCw+aJowlV6oO2XAY7taOhfz2OhUUXlcfAAfppp4g50tL
+	 xuwntnfCPQdWaA9fGD/nuIjTxyuJjhREHcM61x81lxZfS9prj//zw8JGpUt8OPkCUn
+	 oixFQydfmeNJQ==
+Message-ID: <5547f61f-3b38-4b8e-83b7-c674e80837e8@kernel.org>
+Date: Sun, 29 Nov 2026 09:56:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,50 +51,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/6] dt-bindings: clock: qcom: document the Seca TCSR
+ Clock Controller
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Tyler Baker <tyler.baker@oss.qualcomm.com>
+References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
+ <20261127-seca-clocks-v1-3-1781298e658b@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261127-seca-clocks-v1-3-1781298e658b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-PTR_ALIGN() is meant for pointers. be_ctrl_init() passes it the DMA
-address of the mailbox, a dma_addr_t. That compiles because PTR_ALIGN()
-casts its argument to unsigned long and back.
+On 27/11/2026 12:41, Bartosz Golaszewski wrote:
+> Add devicetree bindings for the Top Control and Status Register Clock
+> Controller on Qualcomm Seca SoCs.
+> 
+> Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/clock/qcom,seca-tcsr.yaml  | 65 ++++++++++++++++++++++
+>  include/dt-bindings/clock/qcom,seca-tcsrcc.h       | 25 +++++++++
+>  2 files changed, 90 insertions(+)
 
-A later patch in this series makes PTR_ALIGN() do pointer arithmetic on
-its argument so that the compiler can keep track of the object size.
-With that change this line gets -Wint-to-pointer-cast and
--Wpointer-to-int-cast warnings on 32-bit kernels with a 64-bit
-dma_addr_t (x86 with PAE, for example).
 
-Use ALIGN(), which works in the type of its argument. There is no change
-on 64-bit kernels. On a 32-bit kernel with a 64-bit dma_addr_t the old
-form would drop the upper 32 bits of the address. I have not seen that
-happen and did not try to trigger it: this is a cleanup and a
-prerequisite for the PTR_ALIGN() change, not a fix for a reported
-problem.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Compile tested only, including i386 allmodconfig, which has a 64-bit
-dma_addr_t.
-
-The change and this changelog were written by an AI coding assistant
-(Claude, run in Claude Code) at my direction. See the cover letter for
-how it was used and tested.
-
-Signed-off-by: Jack Wallner <jackwallner@gmail.com>
----
- drivers/scsi/be2iscsi/be_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/be2iscsi/be_main.c b/drivers/scsi/be2iscsi/be_main.c
-index cadcaefaa..4e1387a39 100644
---- a/drivers/scsi/be2iscsi/be_main.c
-+++ b/drivers/scsi/be2iscsi/be_main.c
-@@ -561,7 +561,7 @@ static int be_ctrl_init(struct beiscsi_hba *phba, struct pci_dev *pdev)
- 
- 	mbox_mem_align->size = sizeof(struct be_mcc_mailbox);
- 	mbox_mem_align->va = PTR_ALIGN(mbox_mem_alloc->va, 16);
--	mbox_mem_align->dma = PTR_ALIGN(mbox_mem_alloc->dma, 16);
-+	mbox_mem_align->dma = ALIGN(mbox_mem_alloc->dma, 16);
- 	memset(mbox_mem_align->va, 0, sizeof(struct be_mcc_mailbox));
- 	mutex_init(&ctrl->mbox_lock);
- 	spin_lock_init(&phba->ctrl.mcc_lock);
--- 
-2.43.0
-
+Best regards,
+Krzysztof
