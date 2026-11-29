@@ -1,87 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795969297;
-	b=dGbI40xhIqhPL9yK3eSeC/IV6e3nT75qYZJpYqCy2BhUz5j4hCl7erhqz3HH4PwQnAGA
-	 eZZi0AZkK/fTJ+Op1ghFN18zDoVn7vexkZIb+ZYdjbhTaoOS8N6eBZlqPAh0JVWi6vhGz
-	 DF1eL0ryWmDEohsL3u4mm1fMczIXPYQJj3a9AIXAjKPH5GxsaA8YLimFAQE9f4zJ5aX+h
-	 iUWMd5b9blugyUHHqqOmA5L9eXWAfez/ztQOuHyhEv/RDJenho0jdAN+r3C/V8dUtPE7O
-	 ifB2JMRFOoAe9iuw5ASXcDSE04Gls0xOr80X5n6y/H81Fa6vtuwWHoLXJxm3oqcCqVg==
+	t=1795969314;
+	b=t7JeLbUJg8LYVY+xkeXhcUZ9uwIR5fXTfn9Ou3JFM1zg3xFH0iwcZKHCyBK5u3Snd9eU
+	 m5VyzPp0wkdYoDKVWW72k1PCDPMEScV4KTqvgdsdZgVZvYQ+4DN6bxh69PLtrXn07QnYz
+	 1CCmRObSGzjWIeaHSkEQ/fyi0A1kGu33/3+mbfuMox7YgsdItOfDz+sFkfjLk9XrrUK+I
+	 /tRv4gPW/hRSekz9xM98IQFqmFuP825GmAbppWN7As4JGRDIxXFQGe5lvjHt/98t2fZEj
+	 oaJ36GmDznWi5VdgJt7yXQAxZUZT7GTFJ+7rVa2hUMgpZK7JsN6EuagneAeiWFNViWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
-	b=dLXmHxasIAGz11qY793TKmnE5u1/ER0z8zcBiROqW6QM0yx6C240+ChHurC0R1eqb/ua
-	 ltKLtJlRhfNQmPD6LgOABGpziZs+ZQFm7keiTeRm0Xf4ewWQhx9jHXQ9c1702ddJXfdvW
-	 ANeWkUsX+LhF9u2jJavTbo+AZNURu139g/BrmgEJxJtrqew5jN6YVWzny77tfybxAwh+h
-	 rkEacuKAvryHTzgo/w/UaYUfChIeLixMPlZdezpSgxx+73hzPvd4cQytjVBmUQxh7bEkP
-	 qF9XqZS/aeaQTsCBGoyxiLXJG7QFiKOno1ybVAwYRZSskT/pcAFkrXH+UCRn1ZYAJNA==
+	bh=aszhETH5IiMZRHiM/OgpubJ6Qgi/oxnxZFiG3YAg0+M=;
+	b=3bzFwKZCH+AvbyTbEcN8JXMzPBhGVsENyWZjBkWCYn+rOUqKnXDThRhbShIr639zMkOG
+	 Nc/QNhZGGY3CIUVKki3lOIiM2hsZwUxmzgu5HdTCoXR3SVEvQjHJDZF+2Ks3gHXdYOr20
+	 lGoAdUl9drw+G+raDmsgHP2Orgz3gBZsW+9A9rxLJB3NLnPzY58rBzC9wPAL8/p2b0SHn
+	 W58DD0aJwtzENSUFueGqSytEdU4o8evE2P8mWSGodkuTv5z1Q7KSr93/UW8+29HJMYQLN
+	 TaUFCqdDCW6w38hTcYwIIWv0+V24A4h4tmIyWxnbTTZXxjOyR9FqdscSl9tn8HMHV4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=embeddedlinux.blog;
 	spf=pass smtp.mailfrom=embeddedlinux.blog;
-	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=eyuIEtXH;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b="0uu/k450";
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C959606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C959606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A32B606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:21:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A32B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=eyuIEtXH
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f045b921caso54656965ad.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:21:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=0uu/k450
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b0ae87069dso3933397a91.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:21:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=embeddedlinux.blog; s=google; t=1795969295; x=1796574095; darn=vger.kernel.org;
+        d=embeddedlinux.blog; s=google; t=1795969313; x=1796574113; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
-        b=eyuIEtXHB9ry9SuPRoYKti4EIuBzh9pMLWwwUEglglVlnCivQOG6jxtKUUKeaTzGwJ
-         SX6J1Ur+7E6cr+SJUOEPPwIXG6XIsx+yQl9iuWtYFGK4QkTvuX+fYLjn9+ekaGIepfDO
-         7MXAx8AV2mqolTpc/4WOAQ/MiA36NjG1zAF1Yg6NZHzOt1zZ51e5fMULrrtcqnihvSp5
-         ZqQYuBwLliJ4iSqi+qZA1zNUXEvr7oqcHWhP3ldcUUf5qzAiO043I6r6Wy1qMhZMTJmj
-         jDzeYjkWEeQOCvywbEDZj+cU7+aC21ujsXhdViSJ3+fYTHq59k1Sk7BgdD+iPvBGWuGF
-         kyyg==
+        bh=aszhETH5IiMZRHiM/OgpubJ6Qgi/oxnxZFiG3YAg0+M=;
+        b=0uu/k450ap0rWQko0cUEmvsP3wvFUt/rUJZFEsLcwjp4gUjtHuVkI0oNbpmjBp4ECC
+         4ut+aGzv3v6W84hWVq65z470p7Zv5aIwVGd3nRVIB2EvtKNq8s3mzOBLZfeXsA38grEZ
+         WSyNpSfSVa0PtSdt0MJ+e6uZd6ngxxba3hz3stUH+WxDOrbkOtwqKyyvmgKynfQ2IyaZ
+         3d4MubClNY6M6Ql0/niFxUvE7PTVVB6HoszAgyiMhDNR195i+/xTbF4xbBjdKJbyrzHg
+         NJXSg460nV/IYb978aC7zmaPHBYyJEzSXEOwf1TltUIl8cuJMpEsU/pGJYR2woGqE5Lv
+         zS2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795969295; x=1796574095;
+        d=1e100.net; s=20260707; t=1795969313; x=1796574113;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CkoFsCVOv+AkNvYvsUu1UAEVmfetl0BTfqSFjF8gu68=;
-        b=zpWEOGAbqwqXAL+1lZTr39nrQFyoCmm3oNw5XRfvjhXGY7R9Ng73vY/v4jOVoq2Jju
-         GcFetyARubr3JcntUbYtnxLKOlZ9pBZAZBMfFyKbgg+2mWgHPSKgI+HI9VIR50qf9kKo
-         lnyvCT/40lJicD7+iCjx+OEzMKQII8w0jrgNYjUVVG8dAIe28SPKTMn79gI4Gn5MWGuZ
-         jlV2+u2bJBEJX8yKO7BsxbJQzCzbYLmWtWxMfqK4Bzb/ZO4ZC0ACanOKXh/rEuCA3luC
-         2iIP5robm8GWWHEgYEXfNoRQzCJvMppSy5lBt2waV5ktPNPIzhvBS5Q60Fw0kOO/7sVp
-         LTmw==
-X-Forwarded-Encrypted: i=1; AL+hErFcf6csVFKHgfWeT1NiuaBAE4nTpDIQ7ooVpGt9Pb5zOmexQ63Ct93+GP2SZx0NNWpRzpW7KnA0JOK1Yog=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zIvTORJZZm5o0DOyJyje/tqMT0lpGrr1U8v/YQQ8u9j0MPYX/
-	C6ocNhqIpHHbdec+DOuYm6j7PHNIvkkQHFb+rQgYAwwZWU6IaVKeXKhnFVprW8wqLphq
-X-Gm-Gg: AZFdTZdONafmYoqD42L385KGlbO/hXvgJoAXr+D/vU4xH7DjddmmjpyIXRgHZx7UWyY
-	bv7iM9YTihGO4mgiMvuLQUCzUUzxfZC2wF/vF8FtNmjhk00hxVGyN5PBJvEAamd1UcAq32gGA1M
-	lQES1G4oIavOJPJqtrkU/vFD4AyC5Qs2Fn3EY03GqDFLxZM7/mKLv6T9SFeOT5gvqVRCVzkNWD9
-	YsSt3qMZHRdBqsZyz8dnqw1V8y7qgGwFb0KkSzibZPrpAgtWQrCcwhegLL8WavaS9+AHA0s78n0
-	yqxZL67vlFeOSXhEzN8uHdbV90+6kA6dZ3vZ4cpB8qmuF4+DLpIuuRyDSKcKJGlN84loh/jo4O5
-	KvGO4VwsbwfYR6Yf8yN7mGRq/BeQUMuMMWfvuHPj4TkzFX6sAzpwAe66i8n7aTYgpNS8lfiq8TC
-	GoZ1uzaxj8mQxc+cy7HpbcstPpRu/FDMR5QMes17yhy40eHjNbpgAhvHfgmG9fWyBzj4yr1CwE5
-	aoQUhAIq/XFhWnLR7vkqRq6khoZTb91SJKM5vZ3P8YWE+26V4l/+0gzkTa1XjQ3yNfMSH/nOjch
-	yvh4id7gLdgTQWGVFbBmxBWLOY6xqsM4jI6TBFO/2A==
-X-Received: by 2002:a17:902:ea0c:b0:2ef:f3fc:e610 with SMTP id d9443c01a7336-2f03f1cf406mr361997835ad.57.1795969295496;
-        Sun, 29 Nov 2026 08:21:35 -0800 (PST)
+        bh=aszhETH5IiMZRHiM/OgpubJ6Qgi/oxnxZFiG3YAg0+M=;
+        b=U96saPQWsr9OMtE4UgKn3kMSRmYWgMpOSsPVvhdmVgTG3RfHS8NQauJZLWzB1xIWtP
+         Ui7O0pG5FyNDbHnKv+dCYHO4tHbOk5NE5+kargCuCWYokzcXOrWEuFsHkXlmzEQEJxnl
+         TWRdZXHDnXhBR5ZY8H6dp7ZIMta832ogiIhjvD6RVnxNLES5z3+UFiwC25g9k++lrYG6
+         7g6MZEbukeimPadpRZo+Dgcil74w13LCgfOjmDb9xpvWGjCfRpabHjEjubK0rEnC0oua
+         OpxZ/MZbDGRLZ/DD2PwycxB3AxsvmSIPwEg7AuCn+UqjMhJ2P7b5tcmUda+S3jffoxPz
+         scTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGHkkdNOpO2vY6pHsXlVTXV9Q3fUOLnu00JuREaCjnE7dqRCxiijV0gAw+dOpPpc8Fjd6RJ98yyHbXR8x0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1cHkuaIoVRwJotSWBlYSNTg1O02cDRvlT+h4yca5x0gxWXCd/
+	XtrObCpZj7n6czKtUj3AQCgoYZd8qRrnjXG1ODnyUf5v6JdNmZ/VZb3lYsQBIoIOIvd2
+X-Gm-Gg: AZFdTZfBPaXqjQ6xcxqcAyfYI/RzSa/xhDPbdr5Eem84yAWz/lLTum5z8kR13u9bLik
+	tIAFuNBrsKVq9Yo+AWVGFH9cmR+HglHXULW0U1gMMVeSVr/UXlhBRJF1NIht6zwu5tQ19aAJU0D
+	dIWLQvUP4p4IejCDOqVRaOJKvneK6a3KUuY5kIM2slzrMtDqDM/ead3BMINw/SbiQ71NvNbGzci
+	PN1aDsT8fkDHWAIwaFjv636KWzba4erF0KI1+BUnguuUd7u5Sjn49Z0goS9ANkqxrkFKCoTGqW8
+	tSirPCtKSg0FCkQOdTMWUB9twnyq5FbWZKQq3romXtb+t5z9GBbR+A28Z1xlHKS929iOlO/DeDj
+	N1wtjjMP3uwxzQDqm4YC5oTnh6CUSpCm1EoRv0k04hJZUoOvsb8P/wY/aazOV2UsbkdJfrDJNEa
+	OfA/w/w8G5ai1agO2ADsd8MROMXsm98z+MbuqH/tlWXimPjyJVuT36a6IutPKUa2Y0Ksu9vjU86
+	YoihUjR1Kf1SWi1nSfELSP49bHFg4nitgj/zfv8iyWXWdlBWzA6uQg0CcCiiJMM52uqu/pNJh+P
+	MhxiwbZux0pUMuxecWepO2ELkOj2r3nBrmiHlU+juGXRkHl1qW/vKPT/TqfntA==
+X-Received: by 2002:a17:90b:134e:b0:3ac:9a5e:9ce7 with SMTP id 98e67ed59e1d1-3b41c96764dmr31787118a91.49.1795969313397;
+        Sun, 29 Nov 2026 08:21:53 -0800 (PST)
 Received: from ltu.. ([171.245.23.133])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c6e50sm151622885ad.13.2026.11.29.08.21.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b792474sm23367352a91.3.2026.11.29.08.21.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:21:33 -0800 (PST)
+        Sun, 29 Nov 2026 08:21:52 -0800 (PST)
 From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: linux-watchdog@vger.kernel.org,
-	Maxime Ripard <mripard@kernel.org>,
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
@@ -94,9 +92,9 @@ Cc: linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Andre Przywara <andre.przywara@arm.com>,
 	Enzo Adriano <enzo.adriano.code@gmail.com>
-Subject: [PATCH] dt-bindings: watchdog: sunxi: add Allwinner A733 compatible string
-Date: Sun, 29 Nov 2026 23:21:18 +0700
-Message-Id: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
+Subject: [PATCH] dt-bindings: nvmem: SID: Add binding for A733 SID controller
+Date: Sun, 29 Nov 2026 23:21:36 +0700
+Message-Id: <20261129162136.4157306-1-tien.nguyenminh@embeddedlinux.blog>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -109,51 +107,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Allwinner A733 SoC has a watchdog compatible with the one in the
-A523: the control, configuration and mode registers sit at the same
-offsets, with the same key fields and timeout encoding, and the same
-choice between a clock derived from the high-frequency oscillator and
-the 32 kHz one.
+The SID controller of the Allwinner A733 is compatible with the A64 one:
+the eFuse values start at offset 0x200, and the fields in use (the chip
+ID, the CPU speed bin and the UFS calibration words) all lie within the
+256 bytes the A64 variant exposes.
 
-Add the A733 compatible string, with the A523 one as a fallback. The
-A523 entry is already in the list of IPs with two clock inputs, which
-the A733 watchdog has as well.
+Add the A733 to the SoCs that use allwinner,sun50i-a64-sid as a fallback.
 
 Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
 ---
 
 Notes:
-    Tested on an Orange Pi Zero 3W (A733). The sunxi_wdt driver from
-    next-20261127, built as a module for the board's vendor 6.6 kernel,
-    bound to the watchdog at 0x02050000 through this compatible pair, and
-    keep-alive, magic close and the expiry reset all worked.
-    
-    WDT_CFG bit 8 was measured on the same board, in interrupt-only mode
-    with a 4 s interval: it fired after 3.906 s with bit 8 = 1 (the
-    32.768 kHz clock) and after 4.094 s with bit 8 = 0 (about 31.25 kHz,
-    from the 26 MHz DCXO side). That is the A523's assignment; the A733
-    user manual (V1.00) describes this bit the other way around.
+    Checked on an Orange Pi Zero 3W (A733): the chip ID read at offset
+    0x200 gives the same serial number as the vendor kernel, and every
+    non-zero eFuse byte lies between 0x200 and 0x2bf. The vendor's eFuse
+    map puts the chip ID (0x200), the speed bin (0x24c) and the UFS
+    calibration words (0x260, 0x264) in that range.
     
     The node will follow on top of the A733 .dtsi under review:
     https://lore.kernel.org/all/20261126-a733-cubie-a7s-dt-v6-0@gmail.com/
 
- .../devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml  | 3 +++
- 1 file changed, 3 insertions(+)
+ .../devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml       | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
-index b70a6b45a..c49abea74 100644
---- a/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/allwinner,sun4i-a10-wdt.yaml
-@@ -34,6 +34,9 @@ properties:
-           - const: allwinner,sun20i-d1-wdt-reset
-           - const: allwinner,sun20i-d1-wdt
-       - const: allwinner,sun55i-a523-wdt
-+      - items:
-+          - const: allwinner,sun60i-a733-wdt
-+          - const: allwinner,sun55i-a523-wdt
- 
-   reg:
-     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml b/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml
+index f67470b8a..52de91285 100644
+--- a/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml
++++ b/Documentation/devicetree/bindings/nvmem/allwinner,sun4i-a10-sid.yaml
+@@ -28,6 +28,7 @@ properties:
+               - allwinner,sun50i-a100-sid
+               - allwinner,sun50i-h616-sid
+               - allwinner,sun55i-a523-sid
++              - allwinner,sun60i-a733-sid
+           - const: allwinner,sun50i-a64-sid
+       - const: allwinner,sun50i-h5-sid
+       - const: allwinner,sun50i-h6-sid
 
 base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 -- 
