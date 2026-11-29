@@ -1,61 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983224;
-	b=32vNnj2cl8T1746BUNCF4pEhwOrWa4MxR6tI+sfRaNszX2pejmAVeePdi8spC/Rl43LU
-	 dfWbNSuNkxPldMf0ic5HWmpCPS2/oWsHWdLITdZVrDealK621rZBUoZwKMqXrCapjcqOv
-	 ZQEKXMMJM+X+RnmR0mi8LKBTUQrV1W2hUe8cnh+JBvz6BwUgIUNduuiXB7V7iFSnkL5Gk
-	 vOdB2Bd0a9n3kaLxGdUho9udWG62YCmuRRw1adE9G1FghIuu9y1znN44a7IcdKx/0B5JW
-	 5fTV8UntEbuRpBMssE2FF3MVBGk1SE6LHKZw+FnYRYAhbs+9iq+0r3zuO85rLseED4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983224;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
-	b=DmpaJiTflgtxFjQ3X2MWWUsD8iA9I5atTGjHkYtqH9ZlgYxInn0LvjfieM/U5yNqBzAt
-	 /LrMijy4YQbims/v6MA3z1FOwXx8CzJbrbTHf2BSoEOrECduQOk2eYfSP6CgqB57aaohf
-	 f5HgGsVB0nfDDnowXVWdbkwFYcMG2M5s+uHpYQmj5zzCCh7c5rTFCjydNCGaMyYn9t7xc
-	 8UHgTgvnKk0XxckTjDKWTZqTNPV2dGJDwl2lpRbfU5jdFdApC2ceubc5WTA016kTjf+pK
-	 YZnEiBx7cLAixzVFvJh5nUcrYCbNon32gw+ryuTZDfpHibxkhrRvO8IqhVEhCB6Sasw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awElyuql;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795983370;
+	b=AXeORyKxu7uSM+38mqcl2k7gCxOvN8GLoC6dRoVsVpcle/jh8x82MI9aqIOV0OidFl1e
+	 tFJ63kpzUMaFGKESDxOv/LGxAuZfJGP3GZhA6JqPq6L/suAlL27Ej81zS5Z00wRQHgimc
+	 B66WePi+1DtCLVvG55tregIGftIWaaOlVpXYIueRXsbiK7IWlzEjDshjafKQyDcAZYnrj
+	 wYDcHTknFlhVHkxmGBi9LkpIIClFgQWOQ60CEA+DoM8kGW6MyisrLf4nD4NN5KuGGtqg0
+	 NWk29MnCFluHjBQbf7YHJc9kYS+4RYAZo1DKtYxRCvwDLiIRGIan+jBaMD6PH7moMNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983370;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=1UIGFpqxnqsYI9Rsi3pUBpdBp/UDMtwGrtOuNT8sGw8=;
+	b=AjPjNazoNrcNcm6x0SM0/vzmOmewyLSRXRSNR/mTPlf8f+m+3ok5GKyy0ardjU76zSkU
+	 8NVp8iirOYWHtFPRaVSlB/uVCnPH8EC1joOl0tKMuVqpD96Y0YXgvKUqySlDF63JFwMHg
+	 YO9pYPTxqYt58H1SNyuB5DLuF2JrPjl83lC7AxEjdcyhh10VPrvoaQEb1Gtt7grqy9/vQ
+	 7TicxxXxzRxqXHpTtfemelXIzySbtnl0wQwjIFmMGQkMfPJmyNL1x62/sO19MREpPSSmX
+	 xBQ5KtreehNclfNA4QGLnrKFZsDTLPNMHosiapL0HsiwFakZBALbzl680t6zoUVJrKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FfxJLfz1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7595C606A31C;
-	Sun, 29 Nov 2026 20:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A693606A31C;
+	Sun, 29 Nov 2026 20:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A693606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awElyuql
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52531F000C1;
-	Sun, 29 Nov 2026 20:13:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795983224;
-	bh=IqZipUyOqAxmX1kkUO3kYS5em3ruxl0VhpgQQBp7VuE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=awElyuqlSKilI9kUmpY00LHjZlcv9MA/9da+9AvCnXWONus6aOInXhikrYZYn0Ih4
-	 pbn1BlJmBTA5Jm/hh4cYm3uKMGywkySzaedrad8ENN9+B3yifseGIUnnKZzsTSTJyw
-	 1C9PjfutFg1s8Z/mEPVqKIFTbJBMethFVdGyg3CGnIxMrzQ5QOBOIvvgBbccaPv84o
-	 EDg9pLo5B2voJYGIBNDf58kKlUM0eY+aZUsJfrG13cHArSWlfQkhEkmktlUk94++om
-	 yvqVLw0w7PfSFPzBeY1VMUtfVnFRNIydtk54q6jzeZAnMRQ3Ma6ZeFQuruOAhssJGv
-	 MJDmRmG/7TVGA==
-Date: Sun, 29 Nov 2026 22:13:36 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, kexec@lists.infradead.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable
- from dropped files
-Message-ID: <awyHcLHeKAYz-8-0@kernel.org>
-References: <cover.1795857773.git.chris@chrisdown.name>
- <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FfxJLfz1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795983370; x=1827519370;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=U7Jz9SsQCbKq1kwjw+yzowErJejUXrllqUSJGhv4TFI=;
+  b=FfxJLfz16UvHt5446vyOei2aYgtusYgKzbMndVzZzfGl2kkvlKvurCww
+   +TcbqI3GHcL4KeOroJZY+dG51Jyn7O/SbV5YGI5vkphuJM34dTA/LIU2k
+   1AiwQCk9Nr29f21s3BXwLY3YO17pyd9TNzdBPkRJd8BD+agETAv0aqnhJ
+   K+7bZat7NwwU7WMyRomLmbfvcTENxQz4ftkUzTN4m6908fvHC5WVo97PP
+   g2q90yFh0FqjeR0oL1ev/wbME0GEvUEFHxU+DCsGUP87XW938BKTNCevX
+   auSoToEOrOpRVKOst16JM/Kwb8h4NH8GGTCNC1W++k6NEplu6p6p/wF04
+   w==;
+X-CSE-ConnectionGUID: 0W2qHSpJQ56VGR0iaBcv1A==
+X-CSE-MsgGUID: f5ERReeXQ/SiKWp+5H+NWA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4713682"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4713682"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 12:16:09 -0800
+X-CSE-ConnectionGUID: 1J5EXDBpQPO19iRbhNtRhA==
+X-CSE-MsgGUID: y0Nm4vmlTvGNESfQCHcfuw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="14460057"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 12:16:09 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 29 Nov 2026 12:16:08 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Sun, 29 Nov 2026 12:16:08 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.9) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 29 Nov 2026 12:16:07 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LpKsDpGuJVuqgCfSt1KUKY2+ykD4yuP+J/rW4buQuiSdexrMY1sSRmzpKIyHlSfgUoknIpnn7L0Bss8RZNbHmBXVY/wkbIwrmKcUgwRsxql7iM+3Bh30JwE7m8jzOMf+YXYXA/FRdtCZ7U8w0qv9zvdIqfoEhal6uELzLfclDXb/i8eN6zt062KuCwIms725vY3sRUI4O9FMaH6NcQIkZdWQfPdx5bI9B2QvooAatU4tyIb2IDZwLAshIljIrTP57TAUYcowXzcfTipYYA/VxpKdVqYX221QiF0Podqbym8+ImiWevw01FvUNL+R/oI3zESl3uLEITkTLgmCMH23QA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1UIGFpqxnqsYI9Rsi3pUBpdBp/UDMtwGrtOuNT8sGw8=;
+ b=qH0Z7XPtrSb+sSu9aPijh8LJOVE0hMvefjwwrfF9QWT3bF/uliHnJ+/sIXIHJyxRaKbUuHclsiTqBjNlofZQZHo8Fn7FeF+myNfcAkQFb/QiJXNvKrd8ghO0RobDELPgw17mAH1AvBSuUOjafC5pYtSGk69NnIAGnPG9Blh3QZw0acQiPRi+2wthy2e/FFJQmyRTCDfvmg5oKXkFODECvVZ9dHMaUeRtmiOV8FUGGx2JtxqWPhlnbYDHuM/c/IzDVQON45L4wkW4qXGMhfFiKMlvQGtAjo0dUtx17fi7Sv43LPUm/6IP9Pz7w51D/D7Y+ApcT+N0kMWBl4Z0qwxGPw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from MN2PR11MB4645.namprd11.prod.outlook.com (2603:10b6:208:269::20)
+ by DS7PR11MB6104.namprd11.prod.outlook.com (2603:10b6:8:9f::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Sun, 29 Nov 2026 20:15:57 +0000
+Received: from MN2PR11MB4645.namprd11.prod.outlook.com
+ ([fe80::5cb4:804e:bfb4:dad0]) by MN2PR11MB4645.namprd11.prod.outlook.com
+ ([fe80::5cb4:804e:bfb4:dad0%2]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 20:15:57 +0000
+Message-ID: <52046ad3-e7d8-4426-9484-6193b07cb5c1@intel.com>
+Date: Sun, 29 Nov 2026 22:15:50 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 2/5] e1000e: do not cache the hwtstamp config before
+ it is applied
+To: "Loktionov, Aleksandr" <aleksandr.loktionov@intel.com>, Linkui Xiao
+	<xiaolinkui@126.com>, "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+	"Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>, "andrew+netdev@lunn.ch"
+	<andrew+netdev@lunn.ch>, "davem@davemloft.net" <davem@davemloft.net>,
+	"edumazet@kernel.org" <edumazet@kernel.org>, "kuba@kernel.org"
+	<kuba@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>
+CC: "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Linkui Xiao
+	<xiaolinkui@kylinos.cn>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261028090455.2291659-1-xiaolinkui@126.com>
+ <CH3PR11MB566895BB8161C896AFE24A0B7AE56F2@CH3PR11MB566895.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: "Kadosh, MoriyaX" <moriyax.kadosh@intel.com>
+Organization: Intel Israel (74) Limited
+In-Reply-To: <CH3PR11MB566895BB8161C896AFE24A0B7AE56F2@CH3PR11MB566895.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TL2P290CA0028.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::10) To MN2PR11MB4645.namprd11.prod.outlook.com
+ (2603:10b6:208:269::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,161 +142,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <796edd4ceaa5cf5a28403dab816c04c47754c4df.1795857773.git.chris@chrisdown.name>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN2PR11MB4645:EE_|DS7PR11MB6104:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35966587-f181-4fb1-5300-08df4e5593bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|921020|10067099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|18002099003|22082099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: PdEsl2AAIuF0AtYDPwjsCHZf+S1kREAHiezKLzDKU93bkTGooobjdSyDVa9qaPhlhdZpXXTsHPzuafYHCIXxpLimG9qVjnnsmtubc5C5BnNdAZ7S5Kx1QGRz+Ib6x8r+oyXRdNgu2rtgUWh46SeeFb5Gqt4NFyBwmZczO0Rdo5qoEuz8s0Pb5r1AzSRz+iG4FvGSI87t2zxP5253kB2wR5n88m9ghH7bHhSbQTntvTZ4f0apM3QlDP18UPtwvxhCF5m+RJuzy0hbLa0X0+ze9wb3BLvdVVFB8Iy29AKuyV43iP6NFBpjoc0hziYFjIJlz7hkGcW1O39ZtKHh8GyWaqGo8U+0lTEIhizkLsQ8HZNauXuV3EP3xW5GVrbv6rBrmSCGsj8eZTLypnDKYBccTWreT+jxguEYCuya79pdpbCH1DNOde4i0LtczM6Yxvd45UHCUpDmwD7jtCewPCzpDA4qUtWe08+jjnNKCenHDLvHdJWu8UiGYE9eaD5nAyas60gnqM7ZNU6WKsweDAMGyNeQsZoBpQ1v4K2M9iGfaN/O/wnfY2t0qOUNuWvQLakaMLGf9A0gRoZxD5zMxvDpiJv3mC84az4c5zrWHGcSw/h3YySWdUiXwCMLR7ApeVpGqo2VSjNZ3JMJxODDnyNz7Im0Ntco4nDJngQcKBNJIXGbOhV9gpO7JAYe4F0gzM7BgX5qG0VjWQKrPV+I/rlUbQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR11MB4645.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cUViR29EeXBLcXhZU0VNa08wMHhlc08yc3U5TzY3U2ZnV1R4Q0hjM1JSRXNR?=
+ =?utf-8?B?eFdGUVg5a0ZhQlZQSndVZnY5bHNjak5NQUNKSS8vaHpxalBDeUM2RnFpbVEy?=
+ =?utf-8?B?NXZRNTdsbmxFeGVLOTRoY2l2S29JUERISDZ5eUdxQjYrQlFvSFltdGQwdCsr?=
+ =?utf-8?B?MzJIckxvUEd5OFl5R0xLRGNoUTdhVUNHUTdlQ0Q4ZnZhbklDL1ByZXhFSWFW?=
+ =?utf-8?B?VlJtTzByc2RId0t3WmlYU0h1elFvUTNkb1BsakZsbVoxdHBiamViTFdrNTk5?=
+ =?utf-8?B?eEtMVXo2SFgwR0hWZnR0Skh6VVI0cEROSUcvN1E0NHpjUVVwVEtwYUErWHRM?=
+ =?utf-8?B?MzB4SGVSY0VjMjZjdWVxbkUxWXQzbkxxNW5YWlhWTTNtcngrY3Y4NVQ4ejhs?=
+ =?utf-8?B?TVhIcG4zT2RiRWlkVmI5Tys2YXYwSXJHczFuQnlabkdJWSt5bVd5STlWengv?=
+ =?utf-8?B?dERzcXRhUXlEcS8ybVl0ZnZqbWNzMGVldmRlTGx6TEVvdXR4em1ZbXFGWmw1?=
+ =?utf-8?B?NHpoL3MrbGZQY0tQVXg3dkNFNGpjU2k3SjdoZUVuaXMyN1ZFWnlTRmpOaDJK?=
+ =?utf-8?B?bjE0YWE5eE5ZVnJVQ0QxM09aMzRrazlndnR1QU83enFJMTJMSVByTExIbitH?=
+ =?utf-8?B?czRscmtpT1RsT1RnTWREYjIyV2RsWFZ0TEZub3VzeXJyTnRudFJ6dHR1Zmpy?=
+ =?utf-8?B?S0JPK3VRMUJBb2t5OXpiWGhZaWZ3eklXWG44M01icXl0TXNidWZBOEJzTW4v?=
+ =?utf-8?B?Qm4zWkNjUWlUNExDOHA1MzBxaGFKS0pvWXd0bGY2aVRJMjJkVExFVGUvYmF5?=
+ =?utf-8?B?WHJTWnRva0M0NGltVDVDTWo5eUdlaFJKNmJodlhPclU3QTdQenhIUjVzcGd2?=
+ =?utf-8?B?U2J1V2x1cE50Q25MRVZ5anR5UGhjYVBVWnhtNm5TemVZVUdITEV0TVErYURO?=
+ =?utf-8?B?cThuWkxtNGdGaDhxVGoyWmZ5QWpoMHhMczVzUnZ6U1JZaUp4ZENneEE2OUdN?=
+ =?utf-8?B?NmIzUHlybUhZVmIzYndiWWI4NUd1U3JxNyt5VTJVQUJPTTdFN1ljM0tYZmsw?=
+ =?utf-8?B?RFRkeC9UT2ltUW1PSFhFeDYvT0NBOFdtS3BhZERVbDZhRmRUdGxPVkNOdi9s?=
+ =?utf-8?B?UWptQkJ3SklUcGRDUlBPSTlsUHY4L1F3eU1VTXdWMjE4YnhlNzJsMW54OWFv?=
+ =?utf-8?B?aURuWDMzS0JMbmVjRmQrZjFBNHVtODJ4QmtIT0VoVnBUVlZTSnpBVkw4SDR2?=
+ =?utf-8?B?L2dBV09Fa0dTMFJkT3lmUmQya1dHbjAvaVNFNVVjaDR6b3BwalFndHNDMk13?=
+ =?utf-8?B?K1dNUms3N01KMWZCbW5EdHpJVldOVWI4aUc0cTlWTkhZQUlCVVB5TlFlZ2FZ?=
+ =?utf-8?B?RkF6RVFVWnAvNkloa2cvamRadG1BRUVrT0RBbTNSU1RHa29lQlZESWtNeFBP?=
+ =?utf-8?B?ay9wc0tBanE3dWpnTG5SbXFaZFp3V3FjRVdqMHRjbzF2UmRpeVlhZmtlVWVw?=
+ =?utf-8?B?QjVZUVc4VlNNWnpPNDZJYWQ5RXlIVW1ZN21MWjdHYytuUzAzUzNnWk80MTBP?=
+ =?utf-8?B?VkcxbjRXS2dGODNodklxRUtHQis5WlBlVXRsVktpS3h0dStDTnUwVEhtOHZM?=
+ =?utf-8?B?YXFwUUNQVFp0aVFFSjRpbnBmUDh1VVdyMy9EVjBYQlVNMmZyWGJITUNVaVJp?=
+ =?utf-8?B?TUswRE9ab0N0bTdoZWMxTjljZVg2M0d2KzhVZFpXVTlSNndkYnU1ODFOS1Fs?=
+ =?utf-8?B?bGtzZlhxOGNPR0xjaTRaT2t2MnBBU09GbTArVXBqSmlBSzB4cmR6eDRRbVRq?=
+ =?utf-8?B?T2ZpSHhPR3JtT2VTdTFZeElaVnFzb2lBSzVFUWxRRXExZUZnZjZPK0FxNlZ4?=
+ =?utf-8?B?OFVYQ2xGYWE5cG5ZOEkyaC9SWDVTQ3RiMXpTRWpGLy9laUxGZHBNTXhQbzdj?=
+ =?utf-8?B?ZllRVHlVbFRVQzF5K2NrSXpmczZOaWZtczBocDE2SVNLYUExV0NnODlqNm12?=
+ =?utf-8?B?dG1Yd2RXNlRCU1phZVExbm4rbUdtM1FJUTcwNnp0aXp6SFI4Q3RlaTF4bkR2?=
+ =?utf-8?B?SDNoLzhOS2hqbTZFc0dyRENBL05ZeVVBUVBTZ2NsZEtscTZyV0FyV25RYnhS?=
+ =?utf-8?B?SGdaTkR1VWlleDN4ZWU2WHgrbTVmMTMxMnpaQTQ2VExMTVcxdkI0TFhmRm9q?=
+ =?utf-8?B?ekZOczl0RHJRcStybzFBZTh6S3h6UWdpS2pITk94TnFZUC9kajFHaG5GVjV3?=
+ =?utf-8?B?ZnU3bjZlSmh3WUtJN2RnZno0cm5EOVBVRjRCbkdsNmliRlNDVXBOZnpaSEZY?=
+ =?utf-8?B?SFRhdVdRcUxxbGRlK1VkU0RBR0ZxTzNqbTFXZTEvUHRNc2lSdEE5QT09?=
+X-Exchange-RoutingPolicyChecked: Lq7zm9OvHyQrHQLlHSKQynrcTx6YSLoGeWF2IVYHVFYI5eBprL9vb85NhG9nkRfkjC5e2H0xWrLk9+SwysaM3KYOb4E9fSUXgi5FGvztdqLxhfEvJQxL/P+N0M39L+3ZAyuNN3UorSCg1brwpzw13cefSnfIE3NDd6ZqpieRP+Xg+Hfz/fYg3GwzwPpedwNUEGeo2lEmZh9jFddDBT5cR1KUVms/ugEmzBywXdQ+KjkkT52CUap8YDajuKkytz6C3TWH7cP3RRQmQlbY96V++iGfzDp5YQbO6p50HRy9MCEGlFpLVEQx4P2uBJsTCruKLZ8Zg57iHJV25XMnLi/iLA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35966587-f181-4fb1-5300-08df4e5593bd
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4645.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 20:15:57.0127
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YxoQ8/HtWFSaSLKkWTCe5J7TOENluswjru8GGblPFMObFzlWJuVfMyoqvQGPnIoVjS1LO4wgmRUMGdyPN0tc3WkVxwOQgPEQbILu4uirGvc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR11MB6104
+X-OriginatorOrg: intel.com
 
-Hi Chris,
 
-On Sat, Nov 28, 2026 at 10:27:33AM -0800, Chris Down wrote:
->
-> Subject: [PATCH v2 2/7] liveupdate: Make failed retrieves distinguishable from dropped files
 
-IMHO the subject should mention sysfs as it's the major user visible change
-here. Another comment about it below.
-
-> At Meta, we want to use live update to upgrade hypervisors in place and
-> preserve service fd stores across systemctl kexec. Our kernel rollout
-> stops automatically when host health checks fail.
+On 28/10/2026 20:32, Loktionov, Aleksandr wrote:
 > 
-> We need it to stop if the new kernel can't give back state that a VMM or
-> service handed over. We also want to track files that userspace never
-> asks for.
-
-We are not as strict as x86 about the imperative mood, but still it's
-preferable :)
- 
-> Today the process that tries a retrieve sees its error, but a fleet
-> collector can't see that error or tell whether a session went unclaimed.
-> Opening /dev/liveupdate to check would itself trigger deserialisation on
-> the first open and can get in the way of the real restorer because the
-> device is exclusive-open. The collector polls procfs and sysfs, so it
-> needs a result it can read after the event.
 > 
-> Let's expose the incoming deserialisation state and aggregate session
-> and file counts under /sys/class/misc/liveupdate/incoming/. A collector
-> can stop the rollout on state=failed or files_failed > 0, and track
-> files that were dropped or are still held. The session owner already
-> knows which VM or service it belongs to, so there is no need to expose
-> session names.
+>> -----Original Message-----
+>> From: Linkui Xiao <xiaolinkui@126.com>
+>> Sent: Wednesday, October 28, 2026 10:05 AM
+>> To: Nguyen, Anthony L <anthony.l.nguyen@intel.com>; Kitszel, Przemyslaw
+>> <przemyslaw.kitszel@intel.com>; andrew+netdev@lunn.ch;
+>> davem@davemloft.net; edumazet@kernel.org; kuba@kernel.org;
+>> pabeni@redhat.com
+>> Cc: intel-wired-lan@lists.osuosl.org; netdev@vger.kernel.org; linux-
+>> kernel@vger.kernel.org; Linkui Xiao <xiaolinkui@kylinos.cn>;
+>> stable@vger.kernel.org
+>> Subject: [PATCH net 2/5] e1000e: do not cache the hwtstamp config before
+>> it is applied
+>>
+>> From: Linkui Xiao <xiaolinkui@kylinos.cn>
+>>
+>> e1000e_config_hwtstamp() stores the requested configuration in
+>> adapter->hwtstamp_config right after the rx filter has been
+>> translated, but the two register writes that follow are verified by
+>> reading the registers back and each of them can fail with -EAGAIN.
+>>
+>> When one of them does, the driver is left holding a configuration the
+>> hardware never accepted:
+>>
+>>   - e1000e_hwtstamp_get() hands it back to user space, so an
+>>     application that reads the configuration back is told that
+>>     hardware time stamping is in effect while it is not;
+>>
+>>   - e1000e_systim_reset() re-applies it after every reset, including
+>>     the ones the watchdog triggers, and keeps failing;
+>>
+>>   - e1000_watchdog() starts polling TSYNCRXCTL_VALID for the cached rx
+>>     filter, and e1000_xmit_frame() still parks skbs that ask for a Tx
+>>     time stamp because it only looks at FLAG_HAS_HW_TIMESTAMP, so they
+>>     are eventually dropped by e1000e_tx_hwtstamp_work() with a
+>>     "clearing Tx timestamp hang" warning.
+>>
+>> Cache the configuration only once both registers have been verified, so
+>> that adapter->hwtstamp_config always describes what the hardware is
+>> programmed with.
+>>
+>> Fixes: 62d7e3a2d006 ("e1000e: Validate hwtstamp_config completely before
+>> applying it")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+>> ---
+>>   drivers/net/ethernet/intel/e1000e/netdev.c | 4 ++--
+>>   1 file changed, 2 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c
+>> b/drivers/net/ethernet/intel/e1000e/netdev.c
+>> index 35f5590228eb..7ae33273734f 100644
+>> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
+>> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
+>> @@ -3715,8 +3715,6 @@ static int e1000e_config_hwtstamp(struct
+>> e1000_adapter *adapter,
+>>   		return -ERANGE;
+>>   	}
+>>
+>> -	adapter->hwtstamp_config = *config;
+>> -
+>>   	/* enable/disable Tx h/w time stamping */
+>>   	regval = er32(TSYNCTXCTL);
+>>   	regval &= ~E1000_TSYNCTXCTL_ENABLED;
+>> @@ -3763,6 +3761,8 @@ static int e1000e_config_hwtstamp(struct
+>> e1000_adapter *adapter,
+>>   	er32(RXSTMPH);
+>>   	er32(TXSTMPH);
+>>
+>> +	adapter->hwtstamp_config = *config;
+>> +
+>>   	return 0;
+>>   }
+>>
+>> --
+>> 2.25.1
 > 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  .../ABI/testing/sysfs-class-misc-liveupdate   | 44 ++++++++++++++++
->  Documentation/userspace-api/liveupdate.rst    |  7 +++
->  MAINTAINERS                                   |  1 +
->  kernel/liveupdate/luo_core.c                  | 50 +++++++++++++++++++
->  kernel/liveupdate/luo_file.c                  | 16 +++++-
->  kernel/liveupdate/luo_internal.h              | 34 +++++++++++++
->  kernel/liveupdate/luo_session.c               |  6 +++
->  7 files changed, 156 insertions(+), 2 deletions(-)
->  create mode 100644 Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> 
-> diff --git a/Documentation/ABI/testing/sysfs-class-misc-liveupdate b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> new file mode 100644
-> index 000000000000..25e3b49d7aeb
-> --- /dev/null
-> +++ b/Documentation/ABI/testing/sysfs-class-misc-liveupdate
-> @@ -0,0 +1,44 @@
-> +What:		/sys/class/misc/liveupdate/incoming/
-
-I wonder if we want to link this from /sys/kernel/liveupdate or that would
-be too much?
-
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:
-> +		Incoming Live Update Orchestrator (LUO) state and counters.
-> +		Present when live update is enabled. Each attribute is read
-> +		independently.
-> +Users:		system monitoring
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/state
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Status of incoming LUO sessions:
-> +
-> +		"none"          No sessions were handed over.
-> +		"pending"       Deserialization has not finished. It
-> +		                starts on the first open of /dev/liveupdate.
-> +		"deserialized"  The sessions can be retrieved.
-> +		"failed"        Deserialization failed. Opening
-> +		                /dev/liveupdate returns -EIO.
-> +Users:		system monitoring
-
-I'd suggest splitting this into two patches: the first would add sysfs
-plumbing and /state and the second would add the counters.
-
-Than it will be easier to bikeshed about sysfs layout, attribute names :)
-
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/sessions
-> +What:		/sys/class/misc/liveupdate/incoming/files
-
-For instance, I suspect that 'sessions' and 'files' would grow new attrs,
-so maybe it's worth giving each a directory?
-
-Even though is more of boilerplate for a little value today, we'd avoid
-multiple file_<attr> and session_<attr> later.
-
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Number of sessions deserialized and number of files in
-> +		those sessions, respectively. Counts can be partial while
-> +		state is "pending" or after it changes to "failed".
-> +Users:		system monitoring
-> +
-> +What:		/sys/class/misc/liveupdate/incoming/files_retrieved
-> +What:		/sys/class/misc/liveupdate/incoming/files_failed
-> +What:		/sys/class/misc/liveupdate/incoming/files_dropped
-
-And these would be 
-
-	/sys/class/misc/liveupdate/incoming/files/count
-	/sys/class/misc/liveupdate/incoming/files/retrieved
-	/sys/class/misc/liveupdate/incoming/files/failed
-	/sys/class/misc/liveupdate/incoming/files/dropped
-
-and we also could easily add 
-
-	/sys/class/misc/liveupdate/incoming/sessions/files_count
-
-sometime later.
-
-> +Date:		Nov 2026
-> +Contact:	kexec@lists.infradead.org
-> +Description:	read only
-> +		Number of successful retrieves, permanent retrieve failures,
-> +		and files discarded at session finish without a recorded
-> +		retrieve outcome, respectively. Retrieves and failures are
-> +		counted when they occur.
-> +Users:		system monitoring
-> diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
-> index cdd74627ab75..39bbb91d0dd4 100644
-> --- a/Documentation/userspace-api/liveupdate.rst
-> +++ b/Documentation/userspace-api/liveupdate.rst
-> @@ -45,6 +45,13 @@ For details, see:
->  - `sd_pid_notify_with_fds(3)
->    <https://www.freedesktop.org/software/systemd/man/latest/sd_pid_notify_with_fds.html>`_
->  
-> +Monitoring
-> +==========
-> +
-> +Read ``/sys/class/misc/liveupdate/incoming/`` to monitor incoming
-> +sessions and file retrievals without opening ``/dev/liveupdate``.
-
-Maybe
-
-``/sys/class/misc/liveupdate/incoming`` allows monitoring of incoming
-session and file retrievals without opening ``/dev/liveupdate``.
-
-> +See Documentation/ABI/testing/sysfs-class-misc-liveupdate for the sysfs ABI.
-> +
->  See Also
->  ========
-
--- 
-Sincerely yours,
-Mike.
+> Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Tested-by: Moriya Kadosh <moriyax.kadosh@intel.com>
