@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795965428;
-	b=BnUnxk+kI7hQuJ9wB7uS9UMLZTelbxzaijiDWK5cKERQnnYn97rtmDLxQy5mBMCznxLv
-	 82k5mCWQ/LNZh3HcqOj1VcpBL3xMcMGsX3aKvlx78iosC9BkPTF5QBnYOSjh1dd+NVw65
-	 kWYeLa07WZ6kLTA/0z1uA6HIvtr2c2xfJ12/GohgYVbtA0Dq3CKC5m/PBSjH3UrdOgeA+
-	 +VtUY5f6ADstxLbM3akRYsBYmXyhZSlpp3dbd6kMVZjezWh2SfT3/Mx+jnjjPgshHNE/K
-	 J5aBAcyUqlc4QEbpJaoB0SJB13D0ZuL1VKGtrqMHb+ypzD5MUjo3HLpbuJA1hWLH6Kg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795965428;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/NwIHh/0rZrCm6Yb3uNPngpPCWfVOV40uAilEo8b6mg=;
-	b=jR6BqknSDaGaKxs5g454i+dsOZSpNOB9pbQq9vcspwu061Hl78I7aZNuclUt8QjJZ7Pv
-	 Z3yj/SsrBC8Yp3y2z53Vld6xEEZeyUm0TidzgtYjD/46xqKPmuSPRA11qTcOMmbd7X8TA
-	 BsiFJFVLqmbYH5Y24uKM6UhewJDg6DPZwLVjZiLt/rzyYcwLaVzsL4JReqEqCr3bTiFMS
-	 WXwoDnelAAE7Uk7pIy+m9cH4T5Q7OsWIXqLNYSXxMeOS5kPCbzCyKtvuSXIYhZxdEV8t0
-	 qFhD2aQAXSJ04wnRnpwRfI+LFehhdCx0VhUPjpmG4rYBuscg27OMFnmgzB3lX0mpqug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795965786;
+	b=Uhu2Z88iav1P8fhV6KzlZwKG97OFCMAJKHH6G/6KKtu6EUYghA7gPKQr+JnuFiHEFYgQ
+	 6CP7ECEi7U1hhksNMUxe1q5eFFNuPfjDonu4vi9yacXf7lDmV3wikh6OcAuqllGsM9KI/
+	 4PCP4apw/z0My/KbMKy/OLx2kkfJhCDN44muYyVZymICAdvCna2x6NhlF5b7SRuh7EHfB
+	 DH3ih1MwLA5zI7P4/cP51nnfqsChtReKz9KB+1J8/rhi3Qr8vbgGfwb1/azeyO8jy66kg
+	 mpqdcDCNMhPkb+QWdxz37ISvL0rYzIdPMVJKw8Nmdh8ZILVPUiienghC24VEowamrRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965786;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ukThYwGmShoreR3SW32SMwYvQpJYYk6gyhfT8vZSZHY=;
+	b=ksHkvJlSWoA1DA+1ZGD6OZLB/5NAKDAY7fL1NSfoUJlmFg48hQAHNBlMMJhh1GVdGIb5
+	 nF0ZKRaDQo+G4mzggA3kNNUJEw6LfG0QOmfRY5DODBpAA9e8GPzi7UFRjdDMyCc160ahf
+	 ruid0FgnAraI1Kd+JFIPIU5jOwdlj1UaiFJwmm7TPD2mReUQMMIz1D4ps5TX2MRZvUHME
+	 BCiubgyXvAsVup70yv641FkhZ1qVdup9Cu1JMICgjDyr/GhwCiaK1+6doqsO6yNcwglfX
+	 EZR4+WPhrdpQ51jDhFgecqlpfSOGzRk1YWoBjjxSe1zKNCyqRhvj+CjoJ7ZD8fq94DQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BP593NVz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.46
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011046.outbound.protection.outlook.com [52.101.52.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFCE606A33E;
-	Sun, 29 Nov 2026 15:17:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CFCE606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA66606A31C;
+	Sun, 29 Nov 2026 15:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECA66606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GEWeMjD2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795965427; x=1827501427;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mNz/8UzKSN5cgwp7OJ21Hu2dU0S03CDF7y7Fpx6dCJk=;
-  b=GEWeMjD2qW5fSi/nryzmqma6x/Ky4juldbOftTH7iEZmGh0L4AaipioW
-   yj7Z/HBIlcFoRuaEeCoGJyX6zsc5vLLIL/3noukruSBtaS/ZNQpaLk0uo
-   TvAYyPz/h6NZvKV9hsjhMssYr5WACwUDzJXxD71GL1pldWi55mwBW4/XU
-   G+AsGnLuBrJT3GibW2ZTbZ7tbqeAzFmMNBzBTDZYkGpt5/OEcs1qqtJkN
-   vZBhnBjLa0CVcFVHe+sl5+s15iMEJ46E9KY6rLFi+DhxB9C+0GcuGtkea
-   NORjdbKICcvnzG1mzkq5jt/8U1ysVpr6B5jj9uXAMR3INV7icydhTr7HP
-   A==;
-X-CSE-ConnectionGUID: 8D0J4G59S2u7TOV5iPReeA==
-X-CSE-MsgGUID: y/dzB5RwSDmp7uBEgKfEGA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709893"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709893"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 07:15:49 -0800
-X-CSE-ConnectionGUID: nwz7+GVmRaaIIuCScthLiQ==
-X-CSE-MsgGUID: 5qQqdSYIS5G/s3LKmNyTQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13113427"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa009.jf.intel.com with ESMTP; 29 Nov 2026 07:15:45 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXgcw-00000001Z6f-0JTN;
-	Sun, 29 Nov 2026 15:15:42 +0000
-Date: Sun, 29 Nov 2026 23:15:09 +0800
-From: kernel test robot <lkp@intel.com>
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>,
-	Viktor Malik <vmalik@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-Message-ID: <20261129230741.qz8O6JBC-lkp@intel.com>
-References: <20261126130004.127155-6-gmonaco@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BP593NVz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JhEJzhvDhJUDV8azz5LBTASQzTLT+Kusjy3lpl1ZArF8EmZAisuuoDz6GOdD6pYIkUpBgFMyKnxYLWrYIJfmskqZO0DY9ROfqxmSkJSg/0wGiuPAv67zgvBpMjNkysCZ2nHLf/zDH/kGLk05ye6UPiLEOjxM+NeU69Vt6fxcYjw/S/n9HjS9ylyLawDEWGTq3qt3PoWWv5asSyBkliOoEA/WIe2Z88MALq9Cx7cedBnmJoZ20ZR86zjVbjhqdJI+OrzQgn9DKA6K4POqt/YZMeZXJI9/DlV22l4DedPDsiHPS1R35x0n6G4rkGhnFnYCuxjviWV38BqpNtwqZttqAQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ukThYwGmShoreR3SW32SMwYvQpJYYk6gyhfT8vZSZHY=;
+ b=daTasXLqgyywMmvSOIVBNjMbLGEUhFw+gEIR1pVjMC+YpssuFcDLXf97djBquGCo7Fi0a2u3zfnLXok6UlTMUWf48kYI68qPUZfmBEXRgtel9W55liV2ikMJMSP46AznoRT5mR1JkA+Ink3ROPqIrEbQHNHa/9AYyJlyhKn6bTmvyutMEPd5JQlua0I0dIzD2kbJ59dSJCz2uAvcw02Em+bDzNmcBKzJ/yqU7KfNnuE/OHD1knyLPJD32s4Us5UlHdxTlWvPsBGc2VnLbG6pN9yki/LgwH3b1YT52n4QAWWI3tthuc97Y816M8CgKcGywz0AU/xDdFblBIlcvTIPeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ukThYwGmShoreR3SW32SMwYvQpJYYk6gyhfT8vZSZHY=;
+ b=BP593NVzNviIPEEecz6c6zX9nQW9z1JwLkTGLcugviv6Hu3sCM2EvUZKH3IZ5JW6Ydn0GgDLTnui7DA5xjeDQ7zM7futw0y9g/YgdXth3XKC0PEZ+fbRBXSjawIxYS42E9R96zs0qeufmb/by2F+rHDkK3mhwyzDsN7RjOT1WyIoIJEwZMbhCD0ZFruTZoTj6Sr9Ze15U9xlKgzLfoJa179pPryJKx3ehggDiJFMD3vLrwMiBwKnOpPmHmhokVDB6gj2DUeHe7OnMX0gdFUNjwRdNaSnZYDyYsrsRw4QV7o2o0bY0JiFMCLpC1NSsHOuch/KVkfkJRGfrnFUkyW+tg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL3PR12MB6473.namprd12.prod.outlook.com (2603:10b6:208:3b9::16)
+ by DS0PR12MB7948.namprd12.prod.outlook.com (2603:10b6:8:152::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 15:23:01 +0000
+Received: from BL3PR12MB6473.namprd12.prod.outlook.com
+ ([fe80::778:72e1:e792:df81]) by BL3PR12MB6473.namprd12.prod.outlook.com
+ ([fe80::778:72e1:e792:df81%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 15:23:01 +0000
+Message-ID: <22927f31-0733-4909-9794-b3db9e2fe912@nvidia.com>
+Date: Sun, 29 Nov 2026 17:22:57 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-rc] RDMA/mlx5: Don't WARN on a user iova that can't
+ be mapped
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Yishai Hadas <yishaih@nvidia.com>
+References: <20261129-mlx5-no-warn-page-size-v1-1-02b15ebaea8c@nvidia.com>
+ <20261129141957.GN774860@unreal>
+Content-Language: en-US
+From: Edward Srouji <edwards@nvidia.com>
+In-Reply-To: <20261129141957.GN774860@unreal>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TL0P290CA0010.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::14) To BL3PR12MB6473.namprd12.prod.outlook.com
+ (2603:10b6:208:3b9::16)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,53 +99,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL3PR12MB6473:EE_|DS0PR12MB7948:EE_
+X-MS-Office365-Filtering-Correlation-Id: a229e29d-68b0-4810-1f1b-08df4e2ca7e5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	FNDFcgwEpz9oxM5QrRHvWH6PSc1IWm7N0bOMmONxvJ+r5BTbwsGSdvXwh49V9Wcja57oxBOwsi/D1eOpM38uKlYTp5uTU70PZ1oE5XY05hWGSNw9ZGinXwmjVCUWWaQvG8Ag5yp2oZ3YcJf2rpjqPouZ7LHZHH1pA0TmNG6t7Y7ryGNZBYKe0bNLnEtZFieMaT+EdQ0y9h+m+keBD0BejSK2ZfhXTMinl3XrGKff5NWczqfvqnYEAmcq1D3E3MdLGj3O+p4mPKObRsTTUNWezIYyZBC3lZ7NcRlLMbQBb7uLys3GWQzI6IAK6YOGrCUDWnSSJVcL/XWHzibXU457SmvUwRhSr6zuEWLEMQG86lCjQNe7ukmNyDyUvamQ/hKSStpL/dq5yQ/YkmnWu7B5oBW5yEhoumfLesVhWekPpiCYJhMBAiUOdAOO0Oe3dWPlNNK/Wp0OV1lF7mjZPYzf3xRSkLGQ2CVMr9BWUIwLBAF0KP8xOUao4V7YxG/JCgQdemUajtyQ4XK1OTNvemWyU04d/OFFCv/8yAVH6lNkyyySbip3MQhW23nX2ob8pCGieftPCGdqj6UfJEhpHIa/utgifDhDAOezv8LZMt17YtnuV0GL8ejdvk7Krh2RcidgZ8o6BS0/Dprqf2srHyY741UkDuUTffwBlIIL1PsL4Ig=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL3PR12MB6473.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VndmQkJBd0RJVHpaUEtSeDE0bkRrQTFsb1N6RTRDYWZKZG5Fa3gyZFJ0MmxR?=
+ =?utf-8?B?SVVSYzBjQklIRk56V2t2UXhsQU1JaXV5aVVQUzZkaFB4VERPUXJLQXlUa1kx?=
+ =?utf-8?B?RTBKbGc4T0xpdituWFdDa0NiR2JHcE5XRElYR3JEYVRKY3dYc2pTa3JtSk1Z?=
+ =?utf-8?B?V3JMM0dncUtpZWdGdXVlclpuSmQydTU1blBOWU14Y3VJQlg4TUdEeVNocmVY?=
+ =?utf-8?B?WjE0NTREaXQweUp6TVN5azIvOXdpNTQxcjV0T3NlRS9DSkZqTXdIaGhKQkRz?=
+ =?utf-8?B?QXlkak05NGE3ZUFQZnpEK2ZRWnp6dUFlVWNZNUpqRmdqenZJYWpYRUhBVkNC?=
+ =?utf-8?B?Q08xL0VYdnBid3Z4Uk45K2Q0c09iNWd6RS95S0wzYzg4bjl0MG9FQzdmRDhB?=
+ =?utf-8?B?WEFvbGRsUm9qYXU1YjdvcUhwbjZOcnlReEJPeFplOE5xWmFQY2d5TlExb3Z1?=
+ =?utf-8?B?ZUpxNXpZSjc5bEtST09LSVZuV2dWSVZhZ1VBZUw0MFNFbE45Ty9ENTZFRW0y?=
+ =?utf-8?B?QWpYMzkxYUlZSGhuS3hMNjFJaEhhRDMwbm4xTXljeEhPNkJ5ZmNoUmVXZGs3?=
+ =?utf-8?B?U3FBUmViUHVGVmkrUWt0dWFabTZUcUtnUkgzYzd5clBMbU91TTZNR2MyT0xl?=
+ =?utf-8?B?KzN4QkNGei9aU0VmbUg4OUVmZ3dtRkRPTW5XMlI2Rk82S2habHQzbE5OUEdx?=
+ =?utf-8?B?WE8yUms3N0Zsa1k5RjRuUUF6UDJFcHF5NDByeDBpUnJONVZHVzhiakowNSs0?=
+ =?utf-8?B?Y0Z3eU8vWFJiNllFWHZzS2lnQzFvaXBTRTFjQXFOaVJHd0lxL3VPMDd3c3lp?=
+ =?utf-8?B?VWRObzRCaVJKQVBwSUJLc3lPamYwRWhRdTJWTDlIVkpjRWVFQXVZL2lkTisv?=
+ =?utf-8?B?a3lYRDUzQUVnbFdPQlZ0R0xNNHFrdi9COCtrMWQ3Q0Z6VDdUbjdxaytNUmRx?=
+ =?utf-8?B?blJmNmZpRXdkMDhXT1JReEs5d1VzaHhrSlZhVzlXTE9UVWd3YnZqNkdMcjlH?=
+ =?utf-8?B?TWx5TEpaYUUvdjNlVXNWVStGdlZJcHk1SXBUNHNYVXhsZGQydTcycFdVSFJP?=
+ =?utf-8?B?Wjk4c25seGxuU2ozWU5tV25aYXpiNXdNRXI0TlQyR3ZzMG9aQ0pYUWJQSzB4?=
+ =?utf-8?B?eDVsSUNRdWRUeWNvaEl4VlQ4UXhrejlJSmJqSnYyNE1MNW04VG55cm1IblJZ?=
+ =?utf-8?B?ZzM5NUxqVzBTb0RvcjJ3RjBMOUhPdElmWE5xRXVTRXRRS1RPZ3d4OFcvUDBi?=
+ =?utf-8?B?YWYxaVdYcHBSK0FjYzIwb0Rua1VldVRKNzNOSEE3SEZ6Y3ZIWHhNREF1SUF1?=
+ =?utf-8?B?UExsUnlKVVdZQjJZS29TWlNWcU9ZTDMxblFvSGpzRUhKWkduOGx6YWVVdFhV?=
+ =?utf-8?B?aWFiL1hucUxkNVdMOHhVdUdrNHZ5ejN0YytkMHp3M1Y2WllTWWpEMks4MVRu?=
+ =?utf-8?B?QUNPcHkvUFVmc1BhbmZxeVZkS09WSDBRWUt1ZXNCMnRrWUs5aThtVlFaSXlB?=
+ =?utf-8?B?MXZlUk5WdVFWWENsNjhHWTBnMnpYMHdGbGRzMkUxM1pCN3AzR1FNQ3NNUVlW?=
+ =?utf-8?B?L0lIQU9vSWZpcDYwK2FwYUNjdVZOUnY5ZUl2bzd0YWFGUGR3ZTV3VW55R0hJ?=
+ =?utf-8?B?UjBqOVNDeWFTYjJ6SGZBTkcrZC9QQXBQd3ErdlFzK0hicU9UUGo5Y2FhckI5?=
+ =?utf-8?B?enUydVZSS0xXcGpQYm1wcnlaVkFWWUVQOElKYWgzRDlBb0tUa0ZqOTJ4YjZ0?=
+ =?utf-8?B?YWN5bmNLVHRuLzgxMnlYSmdXSVcvR0VZejF6ZkZGNHdDZkQwWjFaZ1FSeVhD?=
+ =?utf-8?B?aGZjR2Yrcmk5OXp3aERIbUhNNEFDTW8xTVM3bzQ1Q2QwU3dNVklacGFKVC90?=
+ =?utf-8?B?MllFa2RVT0JoYUVpeVpieGFnSWJ2ek52a2xESndyMXI2dW81U1paLzNVeVI1?=
+ =?utf-8?B?Z1hKYlB5a2x5WVBQSTRQY2drM2hpZjA5TnNSSFczdzJ5NmxxME42emErT3NE?=
+ =?utf-8?B?dVBNNWVkU1dyb0ZzeTJHMXk0MDVkNWFzVE5YQzdySFNvYWZxV25jM2toSC9X?=
+ =?utf-8?B?cHRjNTFxa2FFTk1vZVN5c1RJUWxHMWJmWmVuWDlXYXlhUitrWlVURUJ3VmFO?=
+ =?utf-8?B?UDhvU2lEaSs3UnlWY3FMTGFWMlQvdElkamQyVWxDd0hUdi9SZENDc3RXSU9q?=
+ =?utf-8?B?c0VUQlpubU90MmQvTWhZZXFKVGJWdGR5NUlaOXYyOUhnOHNXcHNjRTdCZ2hx?=
+ =?utf-8?B?eDlUazFabGcvU3l2b3pibzNtODN5b2dYaFVZbFRaNjN0TXhvM3ZaV0pQRHJR?=
+ =?utf-8?B?VWZ4TFRoeDQyK0J3YmZweEtoWXA2aWwvbDlFbFlJNW9mS01RZ2V0Zz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a229e29d-68b0-4810-1f1b-08df4e2ca7e5
+X-MS-Exchange-CrossTenant-AuthSource: BL3PR12MB6473.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 15:23:01.4529
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6GkenNYWqujRRfyRAIE0Ub/1J4cGcxurSplmPJHZvDURahXhdeLYAJtHgL7Q4IpfdQuB5KY5FbmV08LiltgJOg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7948
 
-Hi Gabriele,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
-patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
-config: i386-randconfig-r123-20250410 (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129230741.qz8O6JBC-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261129230741.qz8O6JBC-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
->> kernel/trace/rv/rv_trace.h:324:(.text+0x2d): undefined reference to `__tracepoint_event_monitor'
->> ld: kernel/trace/rv/rv_trace.h:324:(.text+0x41): undefined reference to `__SCT__tp_func_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
->> kernel/trace/rv/rv_trace.h:328:(.text+0x135): undefined reference to `__tracepoint_error_monitor'
->> ld: kernel/trace/rv/rv_trace.h:328:(.text+0x149): undefined reference to `__SCT__tp_func_error_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x14): undefined reference to `__tracepoint_error_monitor'
 
 
-vim +324 kernel/trace/rv/rv_trace.h
+On 11/29/2026 4:19 PM, Leon Romanovsky wrote:
+> External email: Use caution opening links or attachments
+> 
+> 
+> On Sun, Nov 29, 2026 at 01:54:13PM +0200, Edward Srouji wrote:
+>> From: Yishai Hadas <yishaih@nvidia.com>
+>>
+>> alloc_cacheable_mr() and can_use_umr_rereg_pas() warn when no page size
+>> fits the MR. The WARNs rely on ib_umem_find_best_pgsz() never returning
+>> 0 for drivers that support PAGE_SIZE, as its kdoc promises.
+>>
+>> commit 09ea6837a043 ("RDMA/umem: Be careful about boundary
+>> conditions in ib_umem_find_best_pgsz()") broke that promise, the
+>> function now returns 0 when iova + length overflows. The iova is
+>> provided by the user on MR registration and rereg, so any user can
+>> trigger the WARN and panic a system running with panic_on_warn.
+>>
+>> Drop the WARN in both places, and handle it as any other bad input.
+>>
+>> Fixes: 09ea6837a043 ("RDMA/umem: Be careful about boundary conditions in ib_umem_find_best_pgsz()")
+>> Signed-off-by: Yishai Hadas <yishaih@nvidia.com>
+>> Signed-off-by: Edward Srouji <edwards@nvidia.com>
+>> ---
+>>   drivers/infiniband/hw/mlx5/mr.c | 4 ++--
+>>   1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> This does not apply. Please don't send multiple patch series in parallel unless
+> each series can be applied independently.
 
-   323	
- > 324	DEFINE_EVENT(event_template_monitor, event_monitor,
-   325		TP_PROTO(const char *mon, const int *id, const char *msg),
-   326		TP_ARGS(mon, id, msg));
-   327	
- > 328	DEFINE_EVENT(event_template_monitor, error_monitor,
-   329		TP_PROTO(const char *mon, const int *id, const char *msg),
-   330		TP_ARGS(mon, id, msg));
-   331	
+I'm aware of it, and was tracking the SD-prep[1] series, I was planning 
+to rebase other series/patches accordingly whichever is first accepted.
+Since SD-prep series touches many major mlx5_ib files, it would have 
+blocked a lot of mlx5 patches if I've waited on it.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+This patch applies cleanly on wip/leon-for-rc though, and trivially 
+conflicts with *-for-next.
+Do you want me to rebase on *-for-next and sent it as rdma-next?
+
+[1] 
+https://lore.kernel.org/linux-rdma/179595548593.1476292.12697977062439372489.b4-ty@kernel.org/ 
+
+
+> 
+> Thanks
+
