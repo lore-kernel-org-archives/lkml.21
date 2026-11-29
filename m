@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924850;
-	b=H/g8AuJdUr3B0vv3U/HqwNuKnGtlrjfsGfKzY13RHLK2qrJ13oaB1ffIgz11wODofz0R
-	 NxfJkCjXaFmOYdvRPfd0ZnVpPa4k/e1FzQdqVqMBzXej2r/vwGLFvGnBhToEtqEnwkmb/
-	 vbwrmi1zY2973yCRpNRUsnYgya07YXBt7bljbU9os3udnK+9g14QctZptBc1/fWaaocc4
-	 izOauUQtAXP2UtAroqctF6640vk0Ony4kIOlLqJ7n0neOXudp6jyIIriKQvUvbqlUNvzn
-	 94lD/KzVT2T48zgPvxJqF0cI2TkRUcpBuPNgd3o9TBKGya91IKmc1BbIP1hCJZQLYCw==
+	t=1795924853;
+	b=Qn5khO2sDeRwByquFWQ8UXRtnG/utp3wJ5lKT73l4CXbmQui/JKhJDgc7B/Hqiv9AZFu
+	 pJsAztL5yurhCFjPdiK2k9nX5q4fVtTHbh1uRL8AlRsgpAMEvbCNSzyr/K5oamoE4S7Ti
+	 RVKUiva3EWIWFT6OB6ICn0QmuU8P6QJcDDwylsgZORjqIuhcOFNvjJXhfK7UFQ32EI5xw
+	 myqxBnvY7tMw1QXKyS95H0+7fPUdh0qD/wOutMHDeYAaXpQal5E0E9ws1AB1uiFt6+SZg
+	 RsHiFKyOx6MAeQ8SuX5oUJiEK6nV98GpGwIKnNxzoyfQ7QufQfJc/DUzWaz3/zbOWTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924853;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BMfICwFrn18rZRjtJ+tOjxbMNKDf2YtLQPFB+LFbbHc=;
-	b=l+2Yri7SFoMlXaVDuuiLTLtab8svD27S8sVpMoP5WMnjh9LOSoV4NDEf5ID0qojTsich
-	 cE7we3PHj86x7KIp6gaV6h8unIvBnEaMqvUOIhejwtbRl28/8oOEagLYXs1c2SXz2B4jJ
-	 XhlLDfHNo56MDTAZTdaaMatTshQVa8E8A1JfvHKG2I4PztfmOBov9WyOftFlljQl0J2/Q
-	 6tT8YIqJ7jmgl6yKvgT6r0I0sfcMUvh6fqEg2h7nzGJ8+zllsR+kbaKgl69grtQJPn+PI
-	 2Ol9oafqquo172vNmJ6zHoTQVmVRcO5HO5F37tBf9LwFvzQ6GzLU7yp/FMIEcYmE3Fw==
+	bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
+	b=3LcdMsa41+RDZkwJeR+j4yHOnAg7ZG2cK2wX/vG4bHJlQSYz14SDFYV4RMqgnyBjXxZ3
+	 eF0WS10l6qJhbfkwudrK3US+MNU4IZq9PsDwTd365ij8r0Kl3JgBy0aF2wScs+Np1fHG7
+	 4hNdeidavezUv3Od/UeoJTJLRfuaf3Trr6+MkPvJ1mTtNUId1fTPOh9iODmtgwwiaEF7u
+	 chFiU2R47zoGBU9G2cGeJWfBMT6YI/twYF1EjQlEhtIX4qP8veaXciRth62qhI8L+uCTK
+	 RmJSMjmhBGHXJTTUH2mhHZ22NWH1/xYltNyoQsPBKRTi0oMV3h53dolzNdGovYGv64w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUFKMuP8;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmPSUiSw;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F3D606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F3D606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF543606A32A
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF543606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RUFKMuP8
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-943e8d35f74so918298585a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:00:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmPSUiSw
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92100b756b0so72064826d6.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:00:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795924849; x=1796529649; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795924852; x=1796529652; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BMfICwFrn18rZRjtJ+tOjxbMNKDf2YtLQPFB+LFbbHc=;
-        b=RUFKMuP8AEKB4hr/UFu/EPpCz1xZEBVbzEmnhA507kOWNi/n6oYAvvQtR9NnLXiePr
-         CE9/8BMfNAiUVAInPIttZ7ZCDrpfz7Bjzgwak+pqjxnW+yaNy43HHSSPnQ4YsyyTFutj
-         fhDn8U3M8JB5iMxv0UhM7mZ7tGEw/OoxzTRGtd2jGoFmFm1C4/knKi83z3mHUohY/QKh
-         0m7Njr11DsZPQLIipP6pux2pqR/pGevxghx5EiwryiuEMQlqHf/Yh3yDXWPOWCUA67G5
-         rMMgtQIhpRO+6I5aCgLo2GB2fgNh63153R8CAIKlQBaZoea6ACNAWqz/9FyuUrflAzy7
-         GYoQ==
+        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
+        b=WmPSUiSwqjvPde4DY2NDIteej9veB+FGndYI6r8vwmUPKUCI4bypKO+cPdczrYWyNI
+         TNu3spxaGNP1ImA/WbdeKVFWkNQNz6oCyOyOxV+/CaTfI5uSrVw9xQUDYYSqY+Z7Wh6n
+         iw2dhduMhSR5KY9H2WVRXe9B2s+rfgrX3UhveC5aYEX39Qrf0XH/IuqZt2uErSjChz4z
+         uhYsGHUMEMlBtl0KFdwHfXxdAsMG1Ci7DgdkFfbnxPFDo+E3Ulz03PQUAJhLygu/VeGY
+         OFlKeY7VU/C+PiCVP8CsuVOH/bDRfTI8xzMpSCoFCYzgL8h07MJbJtHWl7KeMdNSAh1d
+         Ap+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924849; x=1796529649;
+        d=1e100.net; s=20260707; t=1795924852; x=1796529652;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BMfICwFrn18rZRjtJ+tOjxbMNKDf2YtLQPFB+LFbbHc=;
-        b=vBwViTrAokGIzGiLge3ve/32lUFBQy6r4H6nLtmlGFpGSmpZPb1mAF7OXHwC1JGNq3
-         f6QzsPOGqfbjqup6DzljP0JxG2h48w2VFBbxFAaf1DmfFWt9RtoizAOhvATnvbYxA0yV
-         zdWkAgpwqZVvN1UB3TUZeFuJGw9zSlPZvoGxkgRy0r+m72rwLyxD3IJedE7u4Y/HN9xX
-         8hLfT3sJ4GtH1F6HG2Ji1uXDzWOqz4PqjyqJ2GpIN7mxIjDZnFAa4X6o47u8mctZN9Zx
-         v0Npdbe968qRr5DZGqxw+1E/VECuwvPOpph0d5mf1UD5iclPasqL6hpaSgczGU/cEoAi
-         RUzA==
-X-Forwarded-Encrypted: i=1; AL+hErH8x/T0HX6TWyUsg1wSyX4ei1Y+UsTCKLMWjGIKVbjjn5i9sEeA1Mdhhfx41EvOtZUF5DyOACc6OWXiTSY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/qBe1ZvL0Rn4lcZ/EK0PojTzYxFtGc4cKf5+Ytdu+UTcOLjzoZ
-	YmqJ3E++7WRt9wQoq2rSOjm6FBrDP9t8lBmkadY0Kk165JO0oN9wKIYz
-X-Gm-Gg: AZFdTZei8MxEI+hy4A+4dljIXhwZ9PpnK+iHT4kUS+la7KdR2RAxmXQm5lZV1rRfBUV
-	nVykydEkF4JXwEW3eQ40yGAVcFf7iiAlZrB35fCv91969+UI9CV0lw7ZKZDzs40mezVpZmfQITZ
-	QVqNSilh/4xWMBU5HSZVfQQFzJPHAeEPkzrWa12xGTKPskT83lmk2tCqelJTn30uIz5vx/N/xfl
-	GanPdALvi+w5bDzfOK1ovL/V6s9X1IwWtwvNP2WL18nhVIeivlja/S17qd11VUOsuEgodZhvFrE
-	HGpH1NNGWQ7DL4lMssObn3NylIfLqTq6/dQODf9zk5fZ4fOeJu5cazWw3+FA7GZg31fREQekX5f
-	TmgVeQinunrumMX6axojF7rrRWPFoFGPYRXR6l5wHm+/1OQQ9i6nhUd3ivulb+ElCxA1q+6KNdA
-	UtAWVAff3shOGsOtIx/vkXk0sQh+b6eq7HQXVMxxXLMLNoTh7FFDNsNxD1qE+9F6MRheQJ7wOQX
-	HcsWc3Q8u5aBXHmh25F/ZWPXFNxZYQbDeGnBbGuUC9PbREGwCYS7Qpcl7K6gBCi1Kf0YDv9N9EC
-	jlgZnzris+9YewImKpMdZkNXVHmkz7VYCC8pgAiLd7IJy/8B+Whtv8vXRcS/Xr1sJxk1VK30wW+
-	yyLIH
-X-Received: by 2002:a05:620a:8001:b0:93f:2aa8:c555 with SMTP id af79cd13be357-949ba9fdb81mr4863413285a.57.1795924849108;
-        Sat, 28 Nov 2026 20:00:49 -0800 (PST)
+        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
+        b=r6icagW5NstI0Bc8t2eiaeAgNymVw8l8VS+XunZaaIodeQxnWFNlaPcPPUkqMcdIh8
+         91esr3F5MMvWg+81R2JG/+7XzdxisbRXIO1c/rm1xlCLhUdkPb+NiboNHY2jTC8prTvz
+         tGw15E7ECouM5NGY+tgttOjyI/uhDcqqGe3XgEuWv7pCawsSADVnPx6BJBBLRIoagyuH
+         fhHDU5PqZ3+SUDjsVvzHAkpQfVieKhc+xfsBVDRMh5Yb9Pjd15ne2LLzlOHH2PevnuSA
+         liS/SpLsN/hfFYchv5Cri9NN6VIM0OxTmeaRHt6flTeZdeyQmvZ06hU9Sh5jI70cG55K
+         yXQw==
+X-Forwarded-Encrypted: i=1; AL+hErHtbvf9xukuMMgqnzO8W1YPsea+ErP4piqdf/yLAbsMxJcomZzIBazoT/a7Ip0VqdV/5W3eQiwfaxkTUI8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XaICS9X/juA3H5qlcpLjCwdP7NijpNGpn28DJU9XCDp3atkyE
+	TPsk0OFQSLfjRCjuMprda3gQH1uufnIt/NFdQoDz8ZKM/JPK9kpX5LJ7
+X-Gm-Gg: AZFdTZfswPJqHemoXetIsT+7SYqZyNCdvPYZh4KYCytrV38o6HuRRYNa/8bqqL5wrrg
+	HcGX8RSu8HzxehU3pw9vPXDNZsIbZjXg6oesL9DK67d5N+lZAIkXjPfVksmVHTo+qShIe9Y6zU0
+	GO35a3/lJdbZ7JPZUI2Ml3oqCDqPbuc+37n5vXnM/0lztJP4UoXB4h8DljuwKxXiitH3wQpnNJN
+	+OrLfqSZRuLwzJJJH8DkcRpHeEChtgplEW41iIYw3PXKGNUnlOc/0FoP1mQU7zkt1jraxt0q3SQ
+	OiZVS+6sfoE81UWKrC4HzhCrsjeG+YtF4u2TrTB2rSs6PwYMHkHo6tSREgJp8wJmYrQOqYaH3HT
+	pDZhXqrwRbLs9z4yUwpo5L63sH/3rh6E4QR549cHli3CjtHKwBS3N+KNK0HFABvZvIPtD7/T5Sq
+	mZ/3Zaa3SheG1KRTEp7cTQVskBZJW/oUc5AhDiVhQM4zUXQ/wcKbqUswWH6nG8sbsblY/KQKLsx
+	QRUnxc6KiRulS2sDhiqnIYfolAP8QywKllpysR6+zgSSGyiPHdU7+uYYv5DuAreJRR2kBDAbr/w
+	IlOMdQ2N+mX1V+KaFXxUmRQgT7ko5PNX4APqXRxdPDz+BviWvMByzKPBA46YIvyXvKdIBVDTeBi
+	VrbiN
+X-Received: by 2002:a05:6214:5701:b0:921:7c1a:5953 with SMTP id 6a1803df08f44-9217c1a5a29mr248977306d6.14.1795924851679;
+        Sat, 28 Nov 2026 20:00:51 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40ea12sm2224162185a.35.2026.11.28.20.00.48
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a058aasm255473836d6.33.2026.11.28.20.00.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 20:00:48 -0800 (PST)
+        Sat, 28 Nov 2026 20:00:51 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: David Hildenbrand <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>
@@ -91,9 +91,9 @@ Cc: Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH 2/3] selftests/mm: skip the mkdirty ptrace write tests without FOLL_FORCE
-Date: Sun, 29 Nov 2026 07:00:40 +0300
-Message-ID: <20261129040041.37139-3-ndokutovich@gmail.com>
+Subject: [PATCH 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
+Date: Sun, 29 Nov 2026 07:00:41 +0300
+Message-ID: <20261129040041.37139-4-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129040041.37139-1-ndokutovich@gmail.com>
 References: <20261129040041.37139-1-ndokutovich@gmail.com>
@@ -108,18 +108,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mkdirty writes through /proc/self/mem into read-only PTEs and expects the
-kernel to force the write.  That is only allowed when the writing task is
-tracing the target task, which is not the case here, so on a kernel with
-the default CONFIG_PROC_MEM_FORCE_PTRACE the setup write fails and the test
-reports a failure instead of skipping:
+test_prot_none() stores a unique value in every page of a PROT_NONE mapping
+through /proc/self/mem, which is a forced write.  With the default
+CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
 
-    not ok 1 write() failed
+    not ok 5 ptrace write failed
 
-Check the permission once in main() and skip the two ptrace write tests at
-their entry when it is denied.  A kernel built with
-CONFIG_PROC_MEM_ALWAYS_FORCE or booted with proc_mem.force_override=always
-still runs them for real, so a genuine failure is still reported.
+instead of skipping.  Probe the permission for a PROT_NONE mapping at the
+start of the test and skip when it is denied.
 
 Commit a3907a3169d0 ("selftests/mm: specify requirement for
 PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
@@ -127,58 +123,27 @@ mm/config, which applies once that fragment is merged into the kernel
 configuration; this skip additionally keeps an installed binary from
 failing on a kernel that was not built that way.
 
-The remaining subtests do not depend on the forced write and keep running.
-
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- tools/testing/selftests/mm/mkdirty.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/mkdirty.c b/tools/testing/selftests/mm/mkdirty.c
-index 68dd447a5454..427436330d9e 100644
---- a/tools/testing/selftests/mm/mkdirty.c
-+++ b/tools/testing/selftests/mm/mkdirty.c
-@@ -29,6 +29,7 @@ static size_t pagesize;
- static size_t thpsize;
- static int mem_fd;
- static int pagemap_fd;
-+static enum proc_mem_force_write foll_force;
- static sigjmp_buf env;
+diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
+index 31c06c72203f..5d9dd533a575 100644
+--- a/tools/testing/selftests/mm/ksm_functional_tests.c
++++ b/tools/testing/selftests/mm/ksm_functional_tests.c
+@@ -629,6 +629,11 @@ static void test_prot_none(void)
  
- static void signal_handler(int sig)
-@@ -91,6 +92,11 @@ static void test_ptrace_write(void)
+ 	ksft_print_msg("[RUN] %s\n", __func__);
  
- 	ksft_print_msg("[INFO] PTRACE write access\n");
- 
-+	if (foll_force == PROC_MEM_FORCE_WRITE_DENIED) {
-+		ksft_test_result_skip("FOLL_FORCE write into a read-only mapping returned EIO\n");
++	if (proc_mem_force_write_probe(PROT_NONE) == PROC_MEM_FORCE_WRITE_DENIED) {
++		ksft_test_result_skip("FOLL_FORCE write into a PROT_NONE mapping returned EIO\n");
 +		return;
 +	}
 +
- 	mem = mmap(NULL, pagesize, PROT_READ, MAP_PRIVATE|MAP_ANON, -1, 0);
- 	if (mem == MAP_FAILED) {
- 		ksft_test_result_fail("mmap() failed\n");
-@@ -128,6 +134,11 @@ static void test_ptrace_write_thp(void)
- 
- 	ksft_print_msg("[INFO] PTRACE write access to THP\n");
- 
-+	if (foll_force == PROC_MEM_FORCE_WRITE_DENIED) {
-+		ksft_test_result_skip("FOLL_FORCE write into a read-only mapping returned EIO\n");
-+		return;
-+	}
-+
- 	mem = mmap_thp_range(PROT_READ, &mmap_mem, &mmap_size);
- 	if (mem == MAP_FAILED)
- 		return;
-@@ -350,6 +361,8 @@ int main(void)
- 	if (pagemap_fd < 0)
- 		ksft_exit_fail_msg("opening /proc/self/pagemap failed\n");
- 
-+	foll_force = proc_mem_force_write_probe(PROT_READ);
-+
- 	/*
- 	 * On some ptrace(FOLL_FORCE) write access via /proc/self/mem in
- 	 * read-only VMAs, the kernel may set the PTE/PMD dirty.
+ 	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
+ 	if (map == MAP_FAILED)
+ 		goto unmap;
 -- 
 2.43.0
 
