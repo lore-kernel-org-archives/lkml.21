@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982132;
-	b=YasuqZWjIB2QV0On3mpAsQh0kMyKPxBg+5isTOEZ+xfEb85NohbWz2Yi2ufSp3CasOah
-	 IwU3AYSsSEkMGvj+z+1pVsAjitNfCoPykhUdysEIW6ZkJzaKf1VIKCedTmxYj5xuAtSt3
-	 67ckU20qPslKjAstfXXvQbOjjUqnjLS4OMIAVBM5Fy0CK7/5A4udq6UYOOogwrEHsYvfg
-	 Cm04+cQ5vcH/HzE3jGIdy/82lgovOEjRs+SfWnFYKQYouuzIEMYTlA5/CEdmiMp4PTozy
-	 O2o09tsA8rH4+KY9CyM9y/75p1j9JVgsljQhNFtxEInwefcd26YXU2+VffHkFJwCqPA==
+	t=1795982298;
+	b=hwJ92MCDISjToRoFdGNTg/LQIyaQeACD3rqt2yb9MKxyL5duJuct65/3ho9BwZ6pielX
+	 Oz64W3KUCV0p0NWJj6uip9EUSBokhTmTv8V2R94vGntVgHCzq8HJgNhii78zFioH99lWg
+	 dz0Fnogaer8UQOsQv1NNYLmUyAXkIE7uCsF9fTafyzJCSJgyJqQGAHXz3Fhi2w4pCRwvI
+	 Bj9axekL+sJQTjKa4zlrbI1OGdb9bW0qo/xqhPMME//MrV4KAkYvyJvJbtExOj9nBKAkY
+	 cUraniIIQftElmPdUi1UeJ0TIYtVUrxLLXrFt3SFExT00jK8v0SaKbZOzNAS/PYjlcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=10lIXH+ug9JyJ9Q2jEr15V5UxJ7Xq2lKcnYCfQtSLj0=;
-	b=Mh/7jC3sSbwZkBPqUpRgo/OkY7YFTYek+FuUbmZ+rElNB8RQ1k83hqBmuq+DiD6kpx3X
-	 IQfLM7YPUSUEz6jEwwDq8FPsXdES8ampJfIE7lpmAqK+4jdswafFY7SNKxviVhsfYJc53
-	 q1enACWZQST41C4Z+VBrCjBLEDK8o5k35Pjn3AER4Uo/w9eL9Ks68m0iDmz9sdF+wOk3W
-	 6AmTG0AFxhh5mYWBr4HicBI0LbRSKwPth/FCcnZoXO5xgw8BuqNbCfnKGo/i/d5azMfPl
-	 0gr9dwPbtcqtS6t5dzXc3iBzRehgXXNbgwOz3A89im1+8y9DIvNFN26uuvjLbElYeSw==
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=v3wswv2dLvuGmVJ0Zq/HLD40AdcZlI6QQFaKWTPZx34=;
+	b=qEEBLC1LZ5chWiG0kqHpTw/7d4X2+i4lLndyEAjYfhb8Nt4EFCpl3qCu5BbuYrc6Utw0
+	 VRpR501X7ljnzyB36fbFVvu1ZhTglJo02QwXoQSjetRgJzYAARjwY2e/ns926mtNo7aBr
+	 AVOpwy4V7kbjc6aAnmtDaf5/KX7fl0ixYM/OvKAD1PYjIMGP1W5HCCIclr19LhxA0Yvjd
+	 1DBj5IcFNyBkBcMjaZf1OfA0A+piPSCwcTGWr1KIKCYTzk/WgBmiXkuW3u4rZd0FdU0tt
+	 Ri11HLpDCI9sZsNIVptm9DxsadGkkDjMwXG21Ed5gPDH2fXIfY7nJD+5u+jX6ODOJrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xd0VurdK;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=ahOzTcJp;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1660606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1660606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD59606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCD59606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xd0VurdK
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so124022695e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:55:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=ahOzTcJp
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so320297a91.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:58:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795982130; x=1796586930; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=10lIXH+ug9JyJ9Q2jEr15V5UxJ7Xq2lKcnYCfQtSLj0=;
-        b=xd0VurdKpcISSvjMfQBhBaMEKo5GSeSIivjCm3BFHCsgUCR3ys3TlepQm+5m8mdOov
-         hkRXt+XoQjjMDc00yskX/LN4bZAzmeVikAkcVPbHFsyBVG9XUUB/GambMXyDsgoGD4rP
-         n3oLx+Aqg3jRjwEO9kizVG/Q19syoI8stiS4CoSAUtqR1xpdLIANWajOqLHlujNERskm
-         XJ6Ju0f5zILBrT07sIBW+2pskOIH7HIyx01zoyp4eUSQ+zilzSXabmVUUIeo7D8HT6kD
-         2fEV9eFbFs2U8QGSUFjuoDlzZswYi0jVff/xgKVj2TuhBeP+KYGq7HTAs4t7aQfXkP3K
-         8zug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795982130; x=1796586930;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=andrii.net; s=gmail-2025; t=1795982297; x=1796587097; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=10lIXH+ug9JyJ9Q2jEr15V5UxJ7Xq2lKcnYCfQtSLj0=;
-        b=u3hN/THCga4dA53nCKy2lPOVAIYRCU6Ql8durCAOAz+1SDpbYhs5bF2Py/8gbNOjld
-         fvtakSZVGV99KEU/N4gF7FgJUlPJQ6lfgnmQn8bel2s3akG81iobesjb/GGmCE/PtxJ7
-         5mVrCWtvIH9+ohV9NbWbxY2TTMj5eJQBRVxbNCc3oARBUvFN9Fg5+JMulWYtZ/H4LI1M
-         Sy/Qv8Tn9csLFD6BR81lN8BYoy0IRVVO8XbgkNnCxizyd8NjoCSfDXhBdWEYBGzOjS4D
-         xCjbPEM9jQODdTLys5MHfpeTFD7MYe3JnGwNeiCMclGmjvflweZN8JPskrJ0VQMQ9qiL
-         ChAQ==
-X-Forwarded-Encrypted: i=1; AL+hErETKbbUlJqK3jP0uadz4RAODprcbV0az0YLsDbEuccG8yjCZlLjmhZ9bznPsY2U63JffIbX1IbxhHE7kiU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RZ/N9esn6XefrYtmbWdh6226E/4u88NQthkdm0EA2mwCe6xxu
-	Pq8yNBP0m6gzAaYVZBFYgF0QGo96n7rXQfVyChRH1EaxBPJMWEa6Dw9k
-X-Gm-Gg: AZFdTZcfzvLsnzWGz/SxNZZKIk+EgPFoJ3M5+vkMt+N3yGuPDQpXVKlE4SyvfPbCec5
-	UBseg3Rh5p2mpcAe/P6p+FScsPg5ze6NUtNMB2LEU9hfS4dOFkr8u0kMpIApeFBf4G0I7LP3n1g
-	AzAlxO88T/ICmaG80PV3JyJWWGDuenghPDxzgpaVFAGXX1tFFom94VOnKz4Z+sV+0whKHlKM1kw
-	b2Ekqv5Nk33Ti9YDqx3oYaSTlx45qNc1frGIVrm+Ej8mMee80mplZFqxcHQaK7uLqI3cpFtIMV2
-	nw/3xPHQ6JMa4bBxonC0wTpGogFHWUtbodkdmspjBg3OAPXbmX4s9KFRwZxBHimzs211ioLN8OA
-	v0KFExH/gvYqek22t35ZRL3Ps/Vs82eR3SDVxOhZ7c5+XYzHcadPFDdywgCNFdaxsIaDZriYUjT
-	/6IdO31QTvYl1M5afow/BGr5bQfj0fNrCNo4UkpWIk6u4NaSqExl0MJ3hQHPBaof2hczrnh/ChF
-	Wey05zPHzT1tUfbTuD67RDM5zMwBM22Gdsi+vSgKqNU81RsnLRh2/2s6QdcbotQezHUseBY3N8T
-	areXVsc3eS1d6brl/rmk5wgl
-X-Received: by 2002:a7b:c5c1:0:b0:4bb:b850:15ba with SMTP id 5b1f17b1804b1-4bbb850174cmr118843285e9.11.1795982129986;
-        Sun, 29 Nov 2026 11:55:29 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a68048esm62984965f8f.29.2026.11.29.11.55.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 11:55:28 -0800 (PST)
-Message-ID: <99ebb6f3-1647-4067-b6aa-198b54ff556c@gmail.com>
-Date: Sun, 29 Nov 2026 20:55:24 +0100
+        bh=v3wswv2dLvuGmVJ0Zq/HLD40AdcZlI6QQFaKWTPZx34=;
+        b=ahOzTcJpuYOaKRlaUqJqJJdQZlUk+uNcGMQaWTulHdx8xk+RReH0RzKxyxA6jvuye+
+         yyu3F5TBKkFd8RrseBHim2EjxZnZLIFnpTuUUEVByKLl4DpFUA+MiV8y68yQX1pQ6CBb
+         j+2jnvx8dzc5f8Wvoj8qtOm9pvOrjwreOwq3CKXujuo3AWoO/UM0wBeG/s75yuNWOyaV
+         R4fwdkVnBkiYHc8xwNGw4fGIHbyjs4VLUH0OrrVpzvFQljfX3f9YBFXKwX147oJycRZV
+         Xr9Jysd41sRNcZYzefUrrvMuQI6+6a6Kqb/N1g8zTolwFAzIRfu1bbvcEX2JuX6mE9zB
+         kIYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795982297; x=1796587097;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v3wswv2dLvuGmVJ0Zq/HLD40AdcZlI6QQFaKWTPZx34=;
+        b=fp5VdoM67qvBx2SMr572s2dFihzzg3O2+RzYFvhcXd4OfbSgC67CQAVaxFMJVa0V5w
+         uoh1B7L4LYh+PHOSRkqtMAw48blCOa6sAo/T1ExEm8lPdOEOQ2v6ACFY6hOsH+yIvH7F
+         /P5VwLnICBfnz9YwwEKaC4fUEZMDA8wdvWUqtDrtG6/E1yHoGg9f3nRt95TcvUoAZY7o
+         vUSQm0nZFLxFm8X+2rKXdj+QsVmNzEw8/QXc48XC5bh0tSZCpZlKnYXsEZ/errzw6RNt
+         4AtQy2LkSDKCp9bEdrSt/3Sj2MLzIpdt60Znfxj3KWGgeq1QFJFtFnb4OnBjdHbc1rUL
+         FwwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGCo3T+vxWH+M6KIXQpJdCWaOdtWTGj0BEjYc5P43AGIh7BZfBgKxTI5AUm1SKccEOfabxxEPEbVOa29ek=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PAtA6tnKz/kjVtn6tEzyZRSJSTrCOWRWAOyygDcklGWDcdjeG
+	Y3pXsWG2GCzd8jML28Fd0hyal1ZaYQwpNfZhlG3AD+ZDuQHCS/dBsRSTv8UDubxvp07xSZFoQ22
+	kRRe/hXkDysf/+pvWN3TByDRD10IV2C4UGYDhUq9oAkcEzyeZnv5/
+X-Gm-Gg: AZFdTZflbGNvMl/JN8zJX/DBzcver51ZQnShHp8CKGBys0Gp1mH4SCfz9arJY0VprwK
+	L+rl/O1uHUx8TyBmttj1WGyJEyBp5yI06yBgZtOONUlCa59WwGDymHHqiLtg3+nqlg4r2fV59oT
+	ba3wxyDZzxIifmtsHS/UjmT3J25FJ77KiF0F6kbGm1888ddlze8y+MoUSLbuBCydIKJtnEzs9pi
+	zMTJBXgeKb+V4jpXmA4fugMYk9jzF7R+ds/Z3tj7xwN0xtFVlGYcqVWR0jMyXp/+7tLfZxFLKPN
+	NQqrVsK+pGqUWJ9LRTO5t15KP1f9ofMLiMiOqYWnDCXp6XH3JxBOOOASvsqjwyNhZy6ax5p/34y
+	LW4exwhIll+jBcS6HzFXivhaAji0=
+X-Received: by 2002:a17:90b:268c:b0:3b5:32db:11c with SMTP id 98e67ed59e1d1-3b532db0430mr10421626a91.12.1795982297108;
+        Sun, 29 Nov 2026 11:58:17 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ab582a3sm20654853a91.0.2026.11.29.11.58.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 11:58:17 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec] xfrm: iptfs: give a runt-started inner packet a MAC header
+Date: Sun, 29 Nov 2026 12:58:14 -0700
+Message-ID: <4de11468-7743-409e-83a6-d7c839df56d7@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e@mid.andrii.net>
+References: <e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e@mid.andrii.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,95 +105,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
-> through find_pmd_or_thp_or_none() before verifying that the VMA is still
-> as expected.
-> 
-> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
-> a pointer to a PMD table.
-> 
-> Consequently, we can end up interpreting the memory mapped by a PUD leaf
-> as a PMD table.
-> 
-> Let's fix it by performing the thp_vma_allowable_order() check before
-> the page table walk.
-> 
-> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-> by rejecting any pgd/p4d/pud leaves.
-> 
-> This has high urgency, as unprivileged users can trigger it, although
-> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
-> in most setups.
-> 
-> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Both AI reviews [1][2] raise the same issue with this patch, which
+another of my patches fixes, plus two older issues outside it. Neither
+review was mailed to the list, so I am answering here.
 
-LGTM:
+Sashiko (netdev AI review) wrote:
+> Can this write past the end of the newskb buffer when skb->mac_len is
+> larger than the headroom of newskb?
+>
+> newskb comes from iptfs_alloc_skb(skb, ipremain, false). That call reserves
+> a fixed amount of headroom and ignores tpl->mac_len:
+[...]
+> The note below the --- line says "this copy relies on C1 ... for long MAC
+> headers". That patch is not in this tree. git am also drops the note, and
+> the Cc: stable tag lists no prerequisite.
+>
+> Would it be safer to check skb->mac_len against skb_headroom(newskb), or to
+> call skb_cow_head(), before the copy? Another option is to send this with
+> C1 as one ordered series.
+>
+> __input_process_payload() already has the same unchecked pattern:
+[...]
+> So a fix would need to cover both places.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Sashiko (sashiko.dev) raised the same point.
 
--- 
-cheers,
-jose a. p-a
+Yes. "xfrm: iptfs: reserve room for the outer MAC header in new inner
+skbs" [3] fixes it in iptfs_alloc_skb(), which both places allocate
+from: it reserves at least tpl->mac_len, rounded up to a cache line.
+Without it, this patch adds a second place with the overflow that
+__input_process_payload() already has, so it has to be applied after
+[3], and stable needs both, in that order.
+
+Steffen, could you take [3] first? If you would rather have them as one
+series, I will resend both as a v2, with the order spelled out for
+stable.
+
+Sashiko (sashiko.dev) wrote:
+> Also, if skb->mac_len is non-zero but smaller than ETH_HLEN, writing
+> eth_hdr(newskb)->h_proto writes past the end of the skb->mac_len-byte MAC
+> header into the IP header at newskb->data.
+
+That is true of every h_proto store on the xfrm receive path: the
+reuse branch of __input_process_payload() and
+xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() guard with
+"if (skb->mac_len)" too. This patch follows them. I don't know of a
+device that hands ESP up with a MAC header shorter than ETH_HLEN, so I
+have left it as is.
+
+Sashiko (netdev AI review) wrote:
+> This issue was not introduced by this patch. The new comment names
+> __input_process_payload() as its model, but the allocate path in that
+> function does not have this mac_len guard:
+[...]
+> Should that store also be guarded with if (first_skb->mac_len)?
+
+Sashiko (sashiko.dev) raised the same point.
+
+Yes. Over IPIP, point-to-point GRE, ip6ip6 and ip6gre, only one inner
+packet per outer packet survives it. I have a fix ready that adds that
+guard, and will post it separately, with other IP-TFS receive fixes.
+
+Sashiko (sashiko.dev) wrote:
+> This problem wasn't introduced by this patch, but earlier in
+> iptfs_reassem_cont() the blkoff == 0 handling triggers [...] an
+> out-of-bounds read when skb is completely non-linear:
+[...]
+> Direct dereference of *skb->data neither checks that linear data is present
+> nor reads from the sequential state st at offset data, so it reads past the
+> empty linear buffer on a fully non-linear skb and otherwise inspects the
+> outer IP-TFS header subtype byte instead of the inner padding byte.
+
+Yes, that check reads the IP-TFS header instead of the data block. The
+fix, which reads the first octet of the data block with
+skb_copy_bits(), is in the same receive series.
+
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e%40mid.andrii.net
+[2] https://sashiko.dev/#/patchset/e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e%40mid.andrii.net
+[3] https://lore.kernel.org/all/a502a95c-de83-4f8d-986e-80f804ebe76c@mid.andrii.net/
+
+Andrii Tereshchenko
