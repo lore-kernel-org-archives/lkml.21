@@ -1,99 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795966814;
-	b=GnqGsFjgUUxUB1wtnXbGcNTcbXUj/1srjOajL3E9f5k/51/bebpKdRRd2SHHZV+uC2MO
-	 8oealj0UTYu5T8w5aYCNM8UfBHdV0u7UAsMnOGXaXFAO54cA/kdQY1C55a97KaYKE7VuN
-	 6UG6KbJxL/ABqcEx+9XHP1sdUH8TRMhjSKucBu0X82r2VfYEGZK7+nAi8X1UxeCEk5/FB
-	 Mlgn2SylQkZ/6IkNUfsvN+jL/JsLYjY45l42+z2/uTJFZ6LdMlJbdMEZhDxpkYV/5wtDR
-	 0jvnHAbvHTisHyR5ptQ8BE4TJU1yoGKh9nIqXmSRQfV98BXVg2J75ZcZOrkArcPdjJQ==
+	t=1795966916;
+	b=E6KVDGqijRvY9J4BHaGDt4HXV7eFPfMrBIu7ObSelmtY9KU1svVPWBUa4kOXPolyrfMR
+	 hMqGfB3t+Oc4t1TyoCyahaO6t4gW2s5ZqlaqByRbjg2s0iJbiFR8uDaw79RF1b7y4jvFR
+	 GHdN6a1+RZkUQk3JxEBfWGDfzZjyo4h1EioqLZxKbXvfQhpfI5//1ZUMyWgdtSoQeP4D/
+	 Dej1onvFtzG3ZH7J6iKV6ZStoT0tjqNvsH+e8KQ97/mdWjBpej/fVuWH1bOBqUsaFvNhJ
+	 X970Q7SQ+OS9/XA47P+CcjeeLvq8yLjYzTh5p69ZzR72Qq4bjEK7MVHrNgYkCsG0o5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795966814;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
-	b=kbRIElkx9mxff9sNgvTZl5gOpvVAoNPl9G3SpQwXpKoEB6X0PKmrN6OJgo+HjRjiqHiv
-	 m3wfhwaZA6uKbhSlRpOu6lSwxjafb3Wd5Ptm/Xlehm6mSPfzd4PIuqmb2GxQouYkncxZA
-	 /popL4NkfUilFueUViyAvh3u9Fa60jTx34O8zwcKhPLq5AmLYV+oUgCW0qBCzyeBOm9WQ
-	 RyneUHCFrvy79BlfJlcDVvAoPlwojpLqYK/I4TuJEfKXM25e3yFYC+Z2ByYKzzoEzV/UL
-	 hfpz8Yt7QnC/Ng5hFXavIV3GsjykCoyP+7Llx9N+F9rcA2w1/ONajgqqWUzOL2mYxwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966916;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
+	b=NtOUwF5kUzqoo0OQLE5JdBfih+Q3M8qz0u9kMOo27iVWnA1hdVOya2mGLgX2k41XOZqA
+	 AwjoG/FawWAAevl3aGF12BXFtmgEJ49Yraq2XrOCpyGk7k+9lIrgSOCPiZaUv3J1sU4ZS
+	 AwdXovQOXY4OFbI3/eRT/QUqjlPkkis1S88bY2KttKkTkCksu/KVzOae0Z6C0wy2SbBn1
+	 vcuW51baoJDmwcyvmPMnpsOqx4x7kAZ3wPbgzVtYWs86q/QhPjPVbRPwuBdFkhBVkdSPk
+	 7x1Ge7Ffw8J3nquODEvDU1bRYJ8XiylIQqhjwIeXteFAHHeI+MenRqK43thmwX0iC5A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU5dOGzd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="IwlK2/gz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23401606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:40:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23401606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28255606A323;
+	Sun, 29 Nov 2026 15:41:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28255606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU5dOGzd
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c14a204305so6417738e87.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:40:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795966812; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QPcI96qwQpyYXFN2XhcsFVqXvDXbgvdGKmfEdDx67mo0a5nEC3kIeE3MLPJxmrgy9v
-         Dk8nWCVh21n8F/7G4jn4HwAy5YRqo++2lFDifHGm4LSnnpEDUlCwDGICkPiw+Cg10ew0
-         STfEQ7Xt+QWCXTbVuRtr+IccdLNG28o9hMfrg3DjgHxVJqNWModopeJwUyLb7SsK7Sx5
-         fyt+J4J+JEE1FSZQk+6ha1LsriIz7tR68cxVaJL3gbFZ04Q3cR8Cacw8WkGQJbqcdMMb
-         e/iMlNaVW+qwwwFgQJpAUKAKapF7ZDJWuyLa/K56OELaAVOQJ5E2/oaBqoihE0gjX5c4
-         0ROg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
-        fh=cUxsvPkJ9gENWswXO+b4Gs1BO/zRzWkMieQKHo7caKw=;
-        b=sN6S4uCmEhAQ4TIAsvLuX7bQTW5qPeXl9PqcN1EwL1sWbD4mQ6YZJ9jbzeGiav7GF0
-         2TcDnhdkuzjlup12pKV9HnN+DI6j/riQTHBBmZSv8eb1MndN+xnfoBJa1YNuro19fhks
-         o6IoR1pWInsd0nyvZRTAmyOJtU6Z8e2WscFSjuWPuePixQTbSKBDs9+Jfp0TXLNeCYfe
-         nxNozIT6dmGEI5kFo4jyoPlrkS/nIHbt9wYry6mUnZm3HbKQD+/YfWHZm/uHlW67Auo8
-         Uj0ZqosrbLDm64NGYWsCNMbu33//uOUnOYpLMHpGzsUI608uEzBMlFM6f2z1tcJxHvfu
-         cUYQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795966812; x=1796571612; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
-        b=CU5dOGzdBPToouiizxd3KxiULsa4i/8yxQwkJaa5puATr1x/GlfFVxUz81txlcSWeB
-         5GvG642wx7xQHry06SZL+chd7CKXHjtDz4BQTU5sGIVjKXHAXIqw/Njnjlgy9+icoSHm
-         TijUCbkJjcKl4I65QWeQ5EjuGPN94fklNFsFn7o35DAkUyL79coux+t7X2EnNQv71h6A
-         ntkPW/h6weOWF4RUc7pWYB/Vg3N4wYGKFvkhusx8MZg8Ct5ooHyBc4x0V30MPAbU5XKt
-         EYN1aZAICcThezDBaXPPnf0meX7deqFO61gW7BnsWX1oPdrmKtAFH2O5GtsmZNLhkUaw
-         6Zxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795966812; x=1796571612;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jPZunMo0SP7I9p6kc+2wfGYWLZkvykWoGV9vvG+pKhI=;
-        b=CuUVQQqJxO+cGsE6elZhAw45CfMU05rLvx7+wR60SqkiecV0Sql+gsblKmghBIJooC
-         NUTk3ELJ/uonAjfAwKcZ5Y0HFGIzhLjHcM1sZTUTobchEebeE36ZkOtEUJ61YU6BvnTr
-         QXtElIKdO/g7GdSS/bQZb9j5BkfOSAHPpqDRG2G7hCSTr38Zt1ceCcimweVURT3q4znx
-         7GF14oL4mZw6f7TCpgqK1SSgIwVOWfPExFP3Y60pK1WgZJxvqign1VX8GmDFzPuFBojT
-         IqR2MaYCW06qwAF1n26VuehvEHh3wGkyDmz/D2zGqfyc0+YlzHY4k2yx8EWiEgXb+HVs
-         Mauw==
-X-Forwarded-Encrypted: i=1; AL+hErFhizPgkjVjt3yLZih/OQvqyKemnTZC8XxEPPVMU2Lxv40yyzIvcx2NqQ0Hwid1eRXAr2xDyVp/v+1/8F4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+yWKY1vu9wPoYMI2WgaFBSwl8lESOmcCwU8iK6Qis5LTGDyIru
-	hCCqQZYHBLwx0yU4SXUAlugNGhoTUciE1L9Rnxr7vOxTkxLkBNV2pY0Net2zLWA3NQ+0tzhZk0z
-	3F6OyCJg9menrlARMNwtFHwavf5wmtCo=
-X-Gm-Gg: AZFdTZd8mcuYA0pXUIKI6niBZV11kmcAOyMuq+zLE5GXZ6sW07Kdda5HLuoamCZ+HqP
-	YMBR1JNrNpwfpagGzKnWCPiTYje6d0vyh3mrDrYf2fcWz21RntvBRAh9oHVtzbyM817D/IMQWE/
-	Y+zLyqKbg8a0qANC58tPp1lAmpj7rw2sUm7O7XXxhWaTCup8JXWkVZjvLRpWfgwUDTtLRyHr+qp
-	rGzALXXKMYgCOcn6VWBCNkUt5LPBra0NvcZb6xJHevDwhcGD1a/04/tMFDIpTYOnlzYbAuN1a/V
-	wmbJ2D0ZndcHROHh2wTfyVGyt9pWppX+3XrOD+z0GjfsH3YTcvL8fkKxecDxLXN4kSxgdD+yNOp
-	3W1NbM6W7oew6dX76QhWRzQ9j2c6JYNOjAubiKYQ=
-X-Received: by 2002:a05:6512:3da5:b0:5ba:3fbc:272d with SMTP id
- 2adb3069b0e04-5c1bc7d651fmr8765916e87.33.1795966811993; Sun, 29 Nov 2026
- 07:40:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IwlK2/gz
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 415BE2007BB;
+	Sun, 29 Nov 2026 16:41:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795966913;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
+	b=IwlK2/gz+w3qCKNU75v4NdpVEprkXUB3tzXJr0x/bQtHYoVGkFxSmOR/YpuOGzFsDjsWnr
+	A5/zd8DWd+ldMO7GbbEmehWqu/ASbHnZ6dgXhnOR9dECK3CBdblyoJWmg1AFi758hq5zfk
+	IbuARR6irHaXZqOxE1dhs5z5wBLnAX4xO0khePOTOdykA0GO6ihrYkkGBpAVaWmmstY2Kh
+	PwXFRFsWYrnr+xYpTZXVF1HMxkInTEhMpjqXCYBO5epkDWJmQs7yeaRv3a98UPQogRzW5Z
+	FMXdb3T4M4ghnnowi1ecd5BiZj8CYUQw1y3MP0q79KvPXnX/0A0ADlqvjUmA4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1795966913;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
+	b=YkG/68hL+1zu4K6htmzw2YuF8Yq6DsJEgLxmUxl4Qq6aqsMSdDpKJW7dmyELwvoXJsaEnJ
+	TZZ0FLmLmdUGBwUmSvh4v8wmD0BGibAUtaGe7/EXHvX9PWMh5FVLmEGXkylSTR2xVRuv/H
+	KAZvrlrtSbjnw+QHz18ppeKzdmGlosEF+W2xhkQSy3DgZv9hqPMQkXcnFs7Fd6zXk23cmr
+	ofJnA3GByD087CYUjAZmL0rLo3SoOja0ZfYGLZ3JfC6snnPT1sAFmtY6Keom84bk6EAb8u
+	4fi//a62WGxOwoW7OpoH0ovDkCKC46qAWw+1D0FIlME6DXbd0Vv90K8RCRccZQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966913; a=rsa-sha256;
+	cv=none;
+	b=L1MMUH5LIlJ13DpQVvQ5CY/c52K4cPVM+wnkl+46TflrXbJj+bTuZC0LaJEEj1UQQ5aarj
+	E7DI/nWgFMUAV1J/tqIGie+n+zABODCoKl1clt4YCOTA341ehhZMwtbDX9zDNpYrk7QqOk
+	tOWtaehleUQyKwbBsIHofSNq7tHc6+nihHyTbkLDocqU8maU25qivS3wyzKn9Kegp2uYzb
+	SBXyBRpmS1edBW80fjBawoVluBsoJcyGMVwRR/NvX+2hWrrOlElN3dcroq43nYajBRUNRn
+	pQnDn/iPCFAuDWJcutWntuMJ5oFjzyZTsIqxpgzU9Fkx4FcAt4KQS76RNBYN5w==
+Date: Sun, 29 Nov 2026 16:41:53 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
+Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
+ K1 CAN0
+Message-ID: <20261129-righteous-faithful-dodo-3b33c8-mkl@pengutronix.de>
+References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,65 +90,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109155743.83740-1-muchamadcoirulanwar@gmail.com> <20261128235858.39e8e5f6@jic23-hlaptop>
-In-Reply-To: <20261128235858.39e8e5f6@jic23-hlaptop>
-From: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Date: Sun, 29 Nov 2026 22:40:00 +0700
-X-Gm-Features: Aa3M54pzSeN5nM5KeBLPKa-AMsmJPMHC_gN7W7JI7OUfQLL7k80ZVyN7LKllOYw
-Message-ID: <CAO26r3T-2uY8QoxucKTPaFz75-Un1968+QR66zGZCXsOcfYDxg@mail.gmail.com>
-Subject: Re: [RFC PATCH v7 0/4] iio: position: add Rust driver for ams AS5600
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>, 
-	Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	Alice Ryhl <aliceryhl@google.com>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Mark Brown <broonie@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Shuai Liu <847807867@qq.com>, 
-	linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vk427mnqeb3ocdkf"
+Content-Disposition: inline
+In-Reply-To: <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 
-On Sun, 29 Nov 2026 at 06:59, Jonathan Cameron <jic23@kernel.org> wrote:
+
+--vk427mnqeb3ocdkf
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
+ K1 CAN0
+MIME-Version: 1.0
+
+On 29.11.2026 21:20:28, Liu Changjie wrote:
+> On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
+> and the CAN protocol engine in reset at power-on. Enabling the two clocks
+> leaves both domains in reset when register_flexcandev() first accesses the
+> controller.
 >
-> > This series adds a Rust driver for the ams AS5600 12-bit magnetic rotary
-> > position sensor. It also adds fallible I/O, SMBus access, and the IIO
-> > abstractions needed by the driver. The driver exposes raw angle and scale
-> > through IIO sysfs.
-> >
-> > Feedback on the I2C and IIO lifetimes, locking, and device teardown would
-> > be appreciated.
-> >
-> > The Region-based view models byte-addressed registers and is not a
-> > general model for command-indexed 16-bit registers. The standalone
-> > word-read helpers accept any SMBus command byte.
-> >
-> > The current interface is intentionally limited while a Rust regmap
-> > abstraction is unavailable. Feedback on whether this is an appropriate
-> > interim approach, or whether the work should wait for regmap, would be
-> > appreciated.
+> Deassert the K1 reset in flexcan_probe() and keep both domains out of res=
+et
+> for as long as the driver owns the controller.
 >
-> Do we have any like timescale on regmap support?
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
 >
-> Long term I think things should go that way simply to avoid duplication.
-> Given the rust bindings we have here are very strongly assuming a register
-> interface regmap should in most cases probably replaces these.
+> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
+xcan/flexcan-core.c
+> index a05928d5e..8753d5590 100644
+> --- a/drivers/net/can/flexcan/flexcan-core.c
+> +++ b/drivers/net/can/flexcan/flexcan-core.c
+> @@ -31,6 +31,7 @@
+>  #include <linux/property.h>
+>  #include <linux/regmap.h>
+>  #include <linux/regulator/consumer.h>
+> +#include <linux/reset.h>
 >
-> The irony is that I'd be much happier seeing an i2c only binding if it
-> was for the many i2c devices that don't present a simple register interface.
+>  #include "flexcan.h"
 >
-> Note though that this stuff is effectively internal to the kernel so
-> I wouldn't mind going forward with I2C register interface now and
-> then flipping over to regmap and deprecating the I2C register interface
-> later.
+> @@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_d=
+evtype_data =3D {
+>  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
+>  };
+>
+> +static const struct flexcan_devtype_data spacemit_k1_devtype_data =3D {
+> +	.quirks =3D FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS=
+ |
+> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
+> +		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
+> +		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_ECC_WRITE32 |
+> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RT=
+R,
+> +};
+> +
+>  static const struct can_bittiming_const flexcan_bittiming_const =3D {
+>  	.name =3D DRV_NAME,
+>  	.tseg1_min =3D 4,
+> @@ -2084,6 +2093,7 @@ static const struct of_device_id flexcan_of_match[]=
+ =3D {
+>  	{ .compatible =3D "fsl,ls1021ar2-flexcan", .data =3D &fsl_ls1021a_r2_de=
+vtype_data, },
+>  	{ .compatible =3D "fsl,lx2160ar1-flexcan", .data =3D &fsl_lx2160a_r1_de=
+vtype_data, },
+>  	{ .compatible =3D "nxp,s32g2-flexcan", .data =3D &nxp_s32g2_devtype_dat=
+a, },
+> +	{ .compatible =3D "spacemit,k1-flexcan", .data =3D &spacemit_k1_devtype=
+_data, },
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, flexcan_of_match);
+> @@ -2162,6 +2172,14 @@ static int flexcan_probe(struct platform_device *p=
+dev)
+>  		return PTR_ERR(regs);
+>
+>  	devtype_data =3D device_get_match_data(&pdev->dev);
+> +	if (devtype_data =3D=3D &spacemit_k1_devtype_data) {
+> +		struct reset_control *rst;
+> +
+> +		rst =3D devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
+
+If you use the _optional variant, you can get rid of the devtype_data
+check.
+
+> +		if (IS_ERR(rst))
+> +			return dev_err_probe(&pdev->dev, PTR_ERR(rst),
+> +					     "failed to deassert reset\n");
+> +	}
+>
+>  	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
+>  	    !((devtype_data->quirks &
 >
 
-Hi Jonathan,
+Marc
 
-Thanks for allowing the interim I2C register interface for now. I agree
-that regmap is the right direction long term, and I'm happy to migrate
-AS5600 once Rust regmap support is available. I'll link this discussion
-in the v8 cover letter as well.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-Thanks,
-Coirul
+--vk427mnqeb3ocdkf
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> Jonathan
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxHvgAKCRDMOmT6rpmt
+0oX9AP9H+Yk4cwHDWeTy3h94SuTnqXIvFqvmAF5XiBepch0vDAD/cJcu9lm2K2cx
+b2TbsonZ+40w1dP7n5c599lTd90+dwk=
+=ikhw
+-----END PGP SIGNATURE-----
+
+--vk427mnqeb3ocdkf--
