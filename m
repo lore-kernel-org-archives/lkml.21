@@ -1,47 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956992;
-	b=qbERyxGLPC24KaeqNukfT3Ax03I8GqF3u1LyoYU0qkcfGpPmafpxgzHw8HojHlqB2OoI
-	 AAfFnP51xCUFPhRhuv+HF7fuUVBfj1tEg1fCNgvfIOIKQWbyh+16bOmGoOl5fqQFmMdO3
-	 6TxL1sTzpmvdn3bJIeTDT76JWHv0z6hewExOJRVLNjfQi0xU6k4bAVon33ZV1itKUaG9U
-	 wHs23olB84y0WoCfESfRAfOghsJvN00EMxAT30AKOOfK1ZHgMnNAxFdPYACufkAGoqg1X
-	 YU2PVRjMEhCfayQpj/7ywhYi9zkZ1Sdk7lu7H8RUIbHohtjjZASBB2dATeP3SHYM6hQ==
+	t=1795957106;
+	b=r+gcnLVL4qLhayz4EB9jitxGjYhtKj2viLDKc7N8YFwSQXtGkQVZU/BrSPhSgUmcjtA2
+	 6MlrEdmqVtfbOi7TafTbdC4oDyu+ljfbePq94/v58rpT+O1cW5z7+2q4Vew1fv969ZzTU
+	 tGhr8qNAxlS7rDLltTmZmt+8EhBLyvyRHR4noISf1x0cqd4sidbPm+wtcT2J5slfFR3dV
+	 nmX1qkX6BrVHCKYoxX3FMWLSooaeMq38hBl4IjkeAt4EppzwyEAtyKYBgtJR2w8xnROPw
+	 TqaZ5+rBPw41sjskMqB8RsiKioU5rmKOmqYOPD8YpJN6CGugCh7FqhjxKAJIQcoa8mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956992;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
-	b=oZFkV7CQj8nrssJGYHFOLV9EzenvskGWsTZcvrS3NlbImvFFUSpHOETsCf9EA9izMMkU
-	 E1U0hXcQkzgOiBkSasunbqQCbiPElIFEZRli1kMfMTltilKUXPUYmmXVi14GsfvAa65s1
-	 +aLZT1sg40H9ttyvfwxhX5R/WogG7/gU1yWbJtbERO1rkeFsDSpubm0WrfKb6y8ZRLDFL
-	 3AYqgQR78JEV4R0e4LS9U+vVOSEdbtuQQ4eOTDfvl3etMzbFWgISry/5u9vYHgrvJtlR/
-	 7Hujgg01MC0Qt9+HiMNpnXTM5cUWzuZvnO5UHrrJhLEtdEmb0uO3ZT5HRZNot3FaA7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795957106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fyQ0iZ+WRLc/Nma7esn93yusrN9b+gc73TBZvdbewOU=;
+	b=a6wnUnTJFNIpWPJxyf7tiK1JwV6b6PIGYfUuodpgpO1wxTGjHdvhq0fZWJN2WVzhlTs7
+	 ZGTDn5NoGA8RuiB+Wiokp+GlpSk8AocADKDFn0Sk7ewfG/3N4bz/m/cgrjGO2uQVftcGV
+	 w/Q/ikXD9BwvH7g1+bVA+X+H9Wuo9aFbl6iTbitqyQQwkAPXvnrWaU7w0EBMo2pgAMjbj
+	 QxVNHq3D2MqnXgeL8ZyTVAfJEEu7QHRNIeVqkEfNyB01edSDwT3KOZy9NC7a2EzZR384J
+	 x8GXr6dZwy33iWVhBkoUAWg09ZgBOUDfusgLZ3CtcuTDZXmtaQAY0+FIr7WKyKFtupg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqq3ol2o;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6A1606A31C;
-	Sun, 29 Nov 2026 12:56:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E376606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E376606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BB01F00898;
-	Sun, 29 Nov 2026 12:56:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795956991;
-	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SPjYrS4SApXYEemR3tZKBStHNggnLy5CGqkpDHeOgwzhm4n+DEeAXoAMrS1JSI/S1
-	 9O2innSPx1gh5pifBD3zaWBgVL7qltIvQdUYdcWaQY/Xd+ihlYzIXzf9tNXnnInE1g
-	 pnGJ0iBKgOqZ21GkL6RT7zFpFzTen2/OLY79gk7Ml1E4+jBXcH8+ha9F4Rja54a9Q5
-	 6geG8Wm8ypzXMNL5/lsBbY7h0V7HRIczNbo5fYemQ/iiWjcl95gflHoxmmCgSPhajp
-	 m0gvxxVwXhKH26z85Dwv5lrhwdmNEboFeutDPxE4SeqBnpVsGbWKpO+v21G0QL1OdK
-	 nDQGqBws8TVSQ==
-Message-ID: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
-Date: Sun, 29 Nov 2026 13:56:16 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zqq3ol2o
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so6712701f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:58:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795957104; x=1796561904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fyQ0iZ+WRLc/Nma7esn93yusrN9b+gc73TBZvdbewOU=;
+        b=Zqq3ol2o1ucb3SogM2z8gO7D2eUkuvLASL2/Zh0q3GolmhuZFLbIcoQbP22CaBwkBO
+         o+lVDwBiM9pJ8qB6Rhc/N1C0F1DTNBXIKDqy+99hBHasD5nweGblol6+B0gqQx/oSW9j
+         34npn6/qJRnH+I6AJRj7+REjjibbRUyIG6vD3ftpUH9x3vDOaGkUh2yY2wsiMaXizu0a
+         ZyX02YPet4p7Tf6w0FOE39kYe5iiayNWh2jACBCXVVrZHdq7mm0psClMNebBXObSbsz+
+         4Bd3ia1nIryQcAza8oArwM/bqTcAe4Tv9tzpJjchHs3kFGiKjy2yTYXtvUAQIyjmwRwK
+         60Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795957104; x=1796561904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fyQ0iZ+WRLc/Nma7esn93yusrN9b+gc73TBZvdbewOU=;
+        b=ujnjLYNSbNDLbYo/rgU9mrsNdNxVp530sWuAlggn8RktS6yh8thn5upbeRuebOYvHi
+         VKyWEl7Q/R7GQE3uHHjxAEbcF/H4pJ4skc7LW1UZnPhQbiiZ05ybqCa+k2dF8icngybs
+         gBR8Ca5jXhsS5TZqHtDKXdFSjU1mcTeY1ckK8quIoa+z6K/KbXTpxNlD1szVm+jvRL0f
+         aI6HmOIqd8OVsQkDqGyU4GlSPTXFdKR7rCUZ5DYMrt76M5y6spsoyHWdoH8FmZftFjFJ
+         KiMJcbIvjb7NJ725lWRt8wqSDBhLOaBBx1zrYJ86NxoU4wPHGG1JTDKWgFf0bwX6eElB
+         LZAw==
+X-Forwarded-Encrypted: i=1; AL+hErF+r9oUEjhWn0JrIQ/PzMXhaC8BCfNUDoGEXcQkrOXQ1wwI9RaZgM7jnp6u8cv9HSQNJ937WmkAEzg3Dsg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vpIcS3fIwz5quAwusT6n4ti6/0dBpXgYNIKC/qJ9f1aUJAFZo
+	4zxmcF85AvXIrHTLzJEVIUJeSynp83WglAgc2reyTI8kk2ZyE508v4/Q
+X-Gm-Gg: AZFdTZfpMIAnyhU8NgAvG9iJqjmD8h2yag6hvLC9kJGDgjWp436yy2agXLFe62DHnjz
+	1H/a+iGVyJ+HOW7QwNEOTDRnJZzlu3hDfVDAaoinq68K5KVrsn02pkw5LKItYLBbxGkiP5OynxG
+	/OOsvgF4VS7emigZVkkZRQU3aazjdbUjWCyAaZfqte0oQS1qGA3+IJ+Ocq+TnqngWH2naWZxMFd
+	KLE5BFGhF2mBFixXXZTe5xNqH08vmmpyHg6D8y2nm/9CmsXYnz+Fp/D9t+TFe7ebS303YGWZsJb
+	teh05ndcM89FkP5H/zXz8vyQLxeE+ruZe9PCdOXFWZrI55+/AWzaDatYhgbba5YFunVqy6HZzQu
+	Y7FlegJ4xVLkoQF9ROd0z62kuDKhnqQgdY8MoS2G9Wf+RGByRzXecGyYB6JV1fBjROow8tUF4w6
+	F6daEC0GN+IaXbjsqJPJW9VAwCv2uApjLadIlkRKuBVWPpB1bDmlCWOfTqAP8orPNQLEPiO+9UR
+	ED3Tlo/KB46ciIJQ2rrU5kn4I6gJkfhNess2nZCI4nLeACDKY9myVJ8GNuWhMGSeTVPs0G+Rsmz
+	Pt5cZ1vC85rC2/ppS0KS8XnD2CY9iCMIMBectdHBAe2dNbtUcmdMgImUIYlF6IR5MeFP+Qnxndw
+	=
+X-Received: by 2002:a05:600c:1d09:b0:4bb:6b59:aac3 with SMTP id 5b1f17b1804b1-4bb88816050mr636478475e9.29.1795957103410;
+        Sun, 29 Nov 2026 04:58:23 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm951011005e9.3.2026.11.29.04.58.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 04:58:22 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Kavan Smith <kavansmith82@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] drm/msm/dsi: phy_28nm: return exact PLL-achievable VCO rate in determine_rate
+Date: Sun, 29 Nov 2026 15:58:21 +0300
+Message-ID: <20261129125821.568347-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,245 +107,504 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/2/26 12:21, Yeoreum Yun wrote:
-> From: "David Hildenbrand (Arm)" <david@kernel.org>
-> 
-> The default helpers fallback to pud_offset(), passing a pointer to the
-> stack value.
-> 
-> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-> pointer to the stack value like the default handlers would.
-> 
-> With this patch, Drop the arm64 custom variant that did that. As it documents:
-> 
-> 	Note: reusing the original pointer means that it may be
-> 	dereferenced the same (live) page-table entry multiple times.
-> 	This is safe because it is still only loaded once in the
-> 	context of each level and the CPU guarantees same-address
-> 	read-after-read ordering.
-> 
-> Do not document this, as the double read will be removed in the next patch.
-> 
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
->  include/asm-generic/pgtable-nop4d.h |  7 +++++++
->  include/asm-generic/pgtable-nopmd.h |  7 +++++++
->  include/asm-generic/pgtable-nopud.h |  7 +++++++
->  4 files changed, 21 insertions(+), 23 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-> index 763c5a411d64e..b391f325670f8 100644
-> --- a/arch/arm64/include/asm/pgtable.h
-> +++ b/arch/arm64/include/asm/pgtable.h
-> @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
->  #define p4d_clear_fixmap()
->  
->  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
-> -
-> -static inline
-> -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
-> -{
-> -	/*
-> -	 * With runtime folding of the pud, pud_offset_lockless() passes
-> -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
-> -	 * will offset the pointer assuming that it points into
-> -	 * a page-table page. However, the fast GUP path passes us a
-> -	 * pgd_t allocated on the stack and so we must use the original
-> -	 * pointer in 'pgdp' to construct the p4d pointer instead of
-> -	 * using the generic p4d_offset_lockless() implementation.
-> -	 *
-> -	 * Note: reusing the original pointer means that we may
-> -	 * dereference the same (live) page-table entry multiple times.
-> -	 * This is safe because it is still only loaded once in the
-> -	 * context of each level and the CPU guarantees same-address
-> -	 * read-after-read ordering.
-> -	 */
-> -	return p4d_offset(pgdp, addr);
-> -}
-> -#define p4d_offset_lockless p4d_offset_lockless_folded
-> -
->  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
->  
->  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
-> diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> index c6a5a43899b50..019c3f074b771 100644
-> --- a/include/asm-generic/pgtable-nop4d.h
-> +++ b/include/asm-generic/pgtable-nop4d.h
-> @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
->  	return (p4d_t *)pgd;
->  }
->  
-> +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-> +		unsigned long address)
-> +{
-> +	return (p4d_t *)pgdp;
-> +}
-> +#define p4d_offset_lockless p4d_offset_lockless
-> +
->  #define p4d_val(x)				(pgd_val((x).pgd))
->  #define __p4d(x)				((p4d_t) { __pgd(x) })
->  
-> diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-> index 4e5aaf253b6a5..1dd5b165234be 100644
-> --- a/include/asm-generic/pgtable-nopmd.h
-> +++ b/include/asm-generic/pgtable-nopmd.h
-> @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
->  }
->  #define pmd_offset pmd_offset
->  
-> +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-> +		unsigned long address)
-> +{
-> +	return (pmd_t *)pudp;
-> +}
-> +#define pmd_offset_lockless pmd_offset_lockless
-> +
->  #define pmd_val(x)				(pud_val((x).pud))
->  #define __pmd(x)				((pmd_t) { __pud(x) } )
->  
-> diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-> index 6c9bca78047c4..5a2b0a81ae197 100644
-> --- a/include/asm-generic/pgtable-nopud.h
-> +++ b/include/asm-generic/pgtable-nopud.h
-> @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
->  }
->  #define pud_offset pud_offset
->  
-> +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
-> +		unsigned long address)
-> +{
-> +	return (pud_t *)p4dp;
-> +}
-> +#define pud_offset_lockless pud_offset_lockless
-> +
->  #define pud_val(x)				(p4d_val((x).p4d))
->  #define __pud(x)				((pud_t) { __p4d(x) })
->  
-> 
+Commit 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the
+PLL-achievable value") relies on clk_round_rate(byte_clk) returning the
+rate the DSI PHY PLL actually achieves so later link_clk_set_rate() calls
+from msm_dsi_host_xfer_prepare() become no-ops in the clock framework and
+do not re-lock the live PLL during video scanout.
 
-This commit seems to fix a real issue as reported by sashiko.
+However, dsi_pll_28nm_clk_determine_rate() only clamps req->rate to
+[min_pll_rate, max_pll_rate] without quantizing it to the PLL's SDM
+fractional-N grid, while dsi_pll_28nm_clk_set_rate() truncates the
+multiplier via a 1/1000 intermediate step.  For example, on MSM8916 with
+the Samsung AMS452EF01 panel (requested byte clock 57741000 Hz, VCO
+461928000 Hz), clk_round_rate() still returns 57741000 Hz whereas
+recalc_rate() reads back 57739160 Hz (VCO 461913281 Hz).  Every runtime
+DCS command (such as backlight updates) therefore still sees a rate
+mismatch and re-programs the live 28nm PLL, producing visible scanout
+corruption.
 
-@Levi, can you identify the correct Fixes: tag?
+Compute the 16-bit fractional-N divider and resulting VCO rate in a
+shared helper dsi_pll_28nm_calc_vco_rate() used by both determine_rate()
+and set_rate(), matching the exact mult_frac() formula in recalc_rate().
+Quantize downward (largest frac whose truncated mult_frac() does not
+exceed the requested remainder) so the PLL never returns a rate above the
+request on the byte-clock path, which would otherwise cause
+clk_byte2_determine_rate() to jump from 1:1 bypass to a 1.5x divider.
 
+Also propagate the integer-division remainder (rate * div + div - 1)
+through the 28nm byte-clock dividers (analog_postdiv, indirect_path_div2,
+and dsiNpllbyte) so clk_round_rate(byte_clk, ...) is idempotent under
+downward truncation instead of stepping down by one SDM increment on each
+call, and enable CLK_DIVIDER_ROUND_CLOSEST on dsiNpll (POSTDIV3) so an
+SDM step sitting a few Hz above M * pixel_clk_rate (within the remainder
+budget) still selects divider M within clk_pixel_determine_rate()'s
+100 kHz window rather than stepping up to M + 1.
 
-"On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
-CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
-pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
-check into a no-op.
-arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
-CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
-p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
-pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
-pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
-evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
-stack of gup_fast_pud_range() rather than the live page table entry.
-CPU0                                  CPU1
-gup_fast_pud_range()
-  pudp = pud_offset_lockless(p4dp, p4d, addr)
-    /* pudp = (pud_t *)&p4d */
-  pud = pudp_get(pudp)
-  gup_fast_pud_leaf(pud, pudp, ...)
-                                      munmap() / mprotect()
-                                        /* zaps or write-protects
-                                           live PUD entry */
-    folio = try_grab_folio_fast(...)
-    pud_val(orig) != pud_val(pudp_get(pudp))
-      /* reads stack p4d; always false */
-When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
-DAX PUD page) races with munmap(), mprotect(), COW fork() or
-__split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
-instead of the live entry and fails to detect that the PUD changed before
-try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
-or write to an unmapped or write-protected 1GB folio, causing memory or
-data corruption."
+Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, AMS452EF01): byte clock
+settles at 57740991 Hz (VCO 461927929 Hz) with zero drift across
+repeated backlight updates and no scanout corruption.
 
+Fixes: 6cd33b6f4155 ("drm/msm/dsi: round 6G byte clock rate to the PLL-achievable value")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+Changes in v3:
+- Enable CLK_DIVIDER_ROUND_CLOSEST on dsiNpll (POSTDIV3) so when the
+  byte-path remainder budget lets the VCO lock a few Hz above
+  M * pixel_clk_rate (e.g. 4-lane RGB888 at 32018 kHz), POSTDIV3 picks
+  the closest divider M (within clk_pixel_determine_rate()'s symmetric
+  +/-100 kHz window) instead of stepping up to M + 1 and failing with
+  -EINVAL.
+
+Changes in v2:
+- Quantize frac downward in dsi_pll_28nm_calc_vco_rate() instead of using
+  DIV_ROUND_CLOSEST_ULL(), and drop CLK_DIVIDER_ROUND_CLOSEST /
+  CLK_MUX_ROUND_CLOSEST on the byte-clock path so dsiNpllbyte never
+  exceeds the requested rate.
+- Replace the generic fixed-factor/divider ops on the 28nm byte-clock path
+  (analog_postdiv, indirect_path_div2, dsiNpllbyte) with floor-exact
+  determine_rate() callbacks that pass (rate * div + div - 1) upstream so
+  clk_round_rate() remains idempotent without downward drift.
+
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c | 307 +++++++++++++++++----
+ 1 file changed, 258 insertions(+), 49 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+index d00e415b9..abc30c763 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_28nm.c
+@@ -6,6 +6,8 @@
+ #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
+ #include <linux/clk.h>
+ #include <linux/clk-provider.h>
++#include <linux/limits.h>
++#include <linux/math64.h>
+ 
+ #include "dsi_phy.h"
+ #include "dsi.xml.h"
+@@ -67,8 +69,21 @@ struct pll_28nm_cached_state {
+ 	u8 byte_mux;
+ };
+ 
++struct dsi_pll_28nm_fixed_div {
++	struct clk_hw hw;
++	u32 div;
++};
++
++struct dsi_pll_28nm_postdiv1 {
++	struct clk_hw hw;
++	void __iomem *reg;
++};
++
+ struct dsi_pll_28nm {
+ 	struct clk_hw clk_hw;
++	struct dsi_pll_28nm_postdiv1 postdiv1;
++	struct dsi_pll_28nm_fixed_div indirect_div2;
++	struct dsi_pll_28nm_fixed_div pllbyte;
+ 
+ 	struct msm_dsi_phy *phy;
+ 
+@@ -76,6 +91,8 @@ struct dsi_pll_28nm {
+ };
+ 
+ #define to_pll_28nm(x)	container_of(x, struct dsi_pll_28nm, clk_hw)
++#define to_pll_28nm_fixed_div(x)	container_of(x, struct dsi_pll_28nm_fixed_div, hw)
++#define to_pll_28nm_postdiv1(x)		container_of(x, struct dsi_pll_28nm_postdiv1, hw)
+ 
+ static bool pll_28nm_poll_for_ready(struct dsi_pll_28nm *pll_28nm,
+ 				u32 nb_tries, u32 timeout_us)
+@@ -114,31 +131,98 @@ static void pll_28nm_software_reset(struct dsi_pll_28nm *pll_28nm)
+ /*
+  * Clock Callbacks
+  */
++static unsigned long dsi_pll_28nm_calc_vco_rate(struct dsi_pll_28nm *pll_28nm,
++						unsigned long rate,
++						u32 *div_fb, u32 *frac_n,
++						bool *frac_n_mode)
++{
++	unsigned long min_rate = pll_28nm->phy->cfg->min_pll_rate;
++	unsigned long max_rate = pll_28nm->phy->cfg->max_pll_rate;
++	unsigned long actual;
++	u32 ref_clk, div, rem, frac;
++
++	rate = clamp_t(unsigned long, rate, min_rate, max_rate);
++
++	if (rate % VCO_REF_CLK_RATE == 0) {
++		if (frac_n_mode)
++			*frac_n_mode = false;
++		if (div_fb)
++			*div_fb = rate / VCO_REF_CLK_RATE;
++		if (frac_n)
++			*frac_n = 0;
++		return rate;
++	}
++
++	ref_clk = VCO_REF_CLK_RATE * 2;
++	div = rate / ref_clk;
++	rem = rate % ref_clk;
++	/*
++	 * Largest frac whose truncated mult_frac() does not exceed rem,
++	 * keeping calc_vco_rate() idempotent without rounding above rate.
++	 */
++	frac = div_u64(((u64)(rem + 1) << 16) - 1, ref_clk);
++	if (frac >= BIT(16)) {
++		div++;
++		frac = 0;
++	}
++
++	actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
++	if (actual < min_rate) {
++		frac++;
++		if (frac >= BIT(16)) {
++			div++;
++			frac = 0;
++		}
++		actual = ref_clk * div + mult_frac((unsigned long)ref_clk, frac, BIT(16));
++	}
++
++	if (frac == 0) {
++		if (frac_n_mode)
++			*frac_n_mode = false;
++		if (div_fb)
++			*div_fb = actual / VCO_REF_CLK_RATE;
++		if (frac_n)
++			*frac_n = 0;
++		return actual;
++	}
++
++	if (frac_n_mode)
++		*frac_n_mode = true;
++	if (div_fb)
++		*div_fb = div;
++	if (frac_n)
++		*frac_n = frac;
++	return actual;
++}
++
+ static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+ 		unsigned long parent_rate)
+ {
+ 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
+ 	struct device *dev = &pll_28nm->phy->pdev->dev;
+ 	void __iomem *base = pll_28nm->phy->pll_base;
+-	unsigned long div_fbx1000, gen_vco_clk;
+-	u32 refclk_cfg, frac_n_mode, frac_n_value;
++	unsigned long gen_vco_clk;
++	bool frac_n_mode;
++	u32 refclk_cfg, div_fb, frac_n_value;
+ 	u32 sdm_cfg0, sdm_cfg1, sdm_cfg2, sdm_cfg3;
+ 	u32 cal_cfg10, cal_cfg11;
+-	u32 rem;
+ 	int i;
+ 
+ 	VERB("rate=%lu, parent's=%lu", rate, parent_rate);
+ 
++	gen_vco_clk = dsi_pll_28nm_calc_vco_rate(pll_28nm, rate, &div_fb,
++						 &frac_n_value, &frac_n_mode);
++
+ 	/* Force postdiv2 to be div-4 */
+ 	writel(3, base + REG_DSI_28nm_PHY_PLL_POSTDIV2_CFG);
+ 
+ 	/* Configure the Loop filter resistance */
+ 	for (i = 0; i < LPFR_LUT_SIZE; i++)
+-		if (rate <= lpfr_lut[i].vco_rate)
++		if (gen_vco_clk <= lpfr_lut[i].vco_rate)
+ 			break;
+ 	if (i == LPFR_LUT_SIZE) {
+ 		DRM_DEV_ERROR(dev, "unable to get loop filter resistance. vco=%lu\n",
+-				rate);
++				gen_vco_clk);
+ 		return -EINVAL;
+ 	}
+ 	writel(lpfr_lut[i].resistance, base + REG_DSI_28nm_PHY_PLL_LPFR_CFG);
+@@ -147,42 +231,26 @@ static int dsi_pll_28nm_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+ 	writel(0x70, base + REG_DSI_28nm_PHY_PLL_LPFC1_CFG);
+ 	writel(0x15, base + REG_DSI_28nm_PHY_PLL_LPFC2_CFG);
+ 
+-	rem = rate % VCO_REF_CLK_RATE;
+-	if (rem) {
+-		refclk_cfg = DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR;
+-		frac_n_mode = 1;
+-		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 500);
+-		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 500);
+-	} else {
+-		refclk_cfg = 0x0;
+-		frac_n_mode = 0;
+-		div_fbx1000 = rate / (VCO_REF_CLK_RATE / 1000);
+-		gen_vco_clk = div_fbx1000 * (VCO_REF_CLK_RATE / 1000);
+-	}
++	refclk_cfg = frac_n_mode ? DSI_28nm_PHY_PLL_REFCLK_CFG_DBLR : 0x0;
+ 
+ 	DBG("refclk_cfg = %d", refclk_cfg);
+-
+-	rem = div_fbx1000 % 1000;
+-	frac_n_value = (rem << 16) / 1000;
+-
+-	DBG("div_fb = %lu", div_fbx1000);
+-	DBG("frac_n_value = %d", frac_n_value);
+-
++	DBG("div_fb = %u", div_fb);
++	DBG("frac_n_value = %u", frac_n_value);
+ 	DBG("Generated VCO Clock: %lu", gen_vco_clk);
+-	rem = 0;
++
+ 	sdm_cfg1 = readl(base + REG_DSI_28nm_PHY_PLL_SDM_CFG1);
+ 	sdm_cfg1 &= ~DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET__MASK;
+ 	if (frac_n_mode) {
+ 		sdm_cfg0 = 0x0;
+ 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(0);
+ 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(
+-				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
++				(div_fb & 0x3f) - 1);
+ 		sdm_cfg3 = frac_n_value >> 8;
+ 		sdm_cfg2 = frac_n_value & 0xff;
+ 	} else {
+ 		sdm_cfg0 = DSI_28nm_PHY_PLL_SDM_CFG0_BYP;
+ 		sdm_cfg0 |= DSI_28nm_PHY_PLL_SDM_CFG0_BYP_DIV(
+-				(u32)(((div_fbx1000 / 1000) & 0x3f) - 1));
++				(div_fb & 0x3f) - 1);
+ 		sdm_cfg1 |= DSI_28nm_PHY_PLL_SDM_CFG1_DC_OFFSET(0);
+ 		sdm_cfg2 = 0;
+ 		sdm_cfg3 = 0;
+@@ -538,9 +606,8 @@ static int dsi_pll_28nm_clk_determine_rate(struct clk_hw *hw,
+ {
+ 	struct dsi_pll_28nm *pll_28nm = to_pll_28nm(hw);
+ 
+-	req->rate = clamp_t(unsigned long, req->rate,
+-			    pll_28nm->phy->cfg->min_pll_rate,
+-			    pll_28nm->phy->cfg->max_pll_rate);
++	req->rate = dsi_pll_28nm_calc_vco_rate(pll_28nm, req->rate,
++					       NULL, NULL, NULL);
+ 
+ 	return 0;
+ }
+@@ -615,6 +682,121 @@ static int dsi_28nm_pll_restore_state(struct msm_dsi_phy *phy)
+ 	return 0;
+ }
+ 
++static unsigned long dsi_pll_28nm_fixed_div_recalc_rate(struct clk_hw *hw,
++							unsigned long parent_rate)
++{
++	struct dsi_pll_28nm_fixed_div *fdiv = to_pll_28nm_fixed_div(hw);
++
++	return parent_rate / fdiv->div;
++}
++
++static int dsi_pll_28nm_fixed_div_determine_rate(struct clk_hw *hw,
++						 struct clk_rate_request *req)
++{
++	struct dsi_pll_28nm_fixed_div *fdiv = to_pll_28nm_fixed_div(hw);
++	struct clk_hw *parent = clk_hw_get_parent(hw);
++	unsigned long parent_req;
++
++	if (!parent)
++		return -EINVAL;
++
++	/* Include remainder so floor(parent / div) stays idempotent */
++	if (req->rate > (ULONG_MAX - (fdiv->div - 1)) / fdiv->div)
++		parent_req = ULONG_MAX;
++	else
++		parent_req = req->rate * fdiv->div + fdiv->div - 1;
++
++	req->best_parent_rate = clk_hw_round_rate(parent, parent_req);
++	req->rate = req->best_parent_rate / fdiv->div;
++
++	return 0;
++}
++
++static int dsi_pll_28nm_fixed_div_set_rate(struct clk_hw *hw,
++					   unsigned long rate,
++					   unsigned long parent_rate)
++{
++	return 0;
++}
++
++static const struct clk_ops dsi_pll_28nm_fixed_div_ops = {
++	.recalc_rate = dsi_pll_28nm_fixed_div_recalc_rate,
++	.determine_rate = dsi_pll_28nm_fixed_div_determine_rate,
++	.set_rate = dsi_pll_28nm_fixed_div_set_rate,
++};
++
++static unsigned long dsi_pll_28nm_postdiv1_recalc_rate(struct clk_hw *hw,
++						       unsigned long parent_rate)
++{
++	struct dsi_pll_28nm_postdiv1 *pdiv = to_pll_28nm_postdiv1(hw);
++	u32 div = (readl(pdiv->reg) & 0xf) + 1;
++
++	return parent_rate / div;
++}
++
++static int dsi_pll_28nm_postdiv1_determine_rate(struct clk_hw *hw,
++						struct clk_rate_request *req)
++{
++	struct clk_hw *parent = clk_hw_get_parent(hw);
++	unsigned long best_rate = 0, best_parent = 0;
++	unsigned long rate = req->rate ?: 1;
++	u32 d;
++
++	if (!parent)
++		return -EINVAL;
++
++	for (d = 1; d <= 16; d++) {
++		unsigned long parent_req, p_rate, now;
++
++		if (rate > (ULONG_MAX - (d - 1)) / d)
++			parent_req = ULONG_MAX;
++		else
++			parent_req = rate * d + d - 1;
++
++		p_rate = clk_hw_round_rate(parent, parent_req);
++		now = p_rate / d;
++		if (now <= rate && now > best_rate) {
++			best_rate = now;
++			best_parent = p_rate;
++		}
++	}
++
++	if (!best_rate) {
++		best_parent = clk_hw_round_rate(parent, 0);
++		best_rate = best_parent / 16;
++	}
++
++	req->best_parent_rate = best_parent;
++	req->rate = best_rate;
++
++	return 0;
++}
++
++static int dsi_pll_28nm_postdiv1_set_rate(struct clk_hw *hw,
++					  unsigned long rate,
++					  unsigned long parent_rate)
++{
++	struct dsi_pll_28nm_postdiv1 *pdiv = to_pll_28nm_postdiv1(hw);
++	u32 val, div;
++
++	if (!rate)
++		return -EINVAL;
++
++	div = clamp_t(unsigned long, parent_rate / rate, 1, 16);
++	val = readl(pdiv->reg);
++	val &= ~0xf;
++	val |= div - 1;
++	writel(val, pdiv->reg);
++
++	return 0;
++}
++
++static const struct clk_ops dsi_pll_28nm_postdiv1_ops = {
++	.recalc_rate = dsi_pll_28nm_postdiv1_recalc_rate,
++	.determine_rate = dsi_pll_28nm_postdiv1_determine_rate,
++	.set_rate = dsi_pll_28nm_postdiv1_set_rate,
++};
++
+ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **provided_clocks)
+ {
+ 	char clk_name[32];
+@@ -626,8 +808,26 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
+ 		.name = clk_name,
+ 		.flags = CLK_IGNORE_UNUSED,
+ 	};
++	struct clk_init_data postdiv1_init = {
++		.parent_hws = (const struct clk_hw *[]) {
++			&pll_28nm->clk_hw,
++		},
++		.num_parents = 1,
++		.name = clk_name,
++		.ops = &dsi_pll_28nm_postdiv1_ops,
++		.flags = CLK_SET_RATE_PARENT,
++	};
++	struct clk_init_data div2_init = {
++		.parent_hws = (const struct clk_hw *[]) {
++			&pll_28nm->postdiv1.hw,
++		},
++		.num_parents = 1,
++		.name = clk_name,
++		.ops = &dsi_pll_28nm_fixed_div_ops,
++		.flags = CLK_SET_RATE_PARENT,
++	};
+ 	struct device *dev = &pll_28nm->phy->pdev->dev;
+-	struct clk_hw *hw, *analog_postdiv, *indirect_path_div2, *byte_mux;
++	struct clk_hw *hw, *byte_mux;
+ 	int ret;
+ 
+ 	DBG("%d", pll_28nm->phy->id);
+@@ -646,25 +846,25 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
+ 		return ret;
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%danalog_postdiv_clk", pll_28nm->phy->id);
+-	analog_postdiv = devm_clk_hw_register_divider_parent_hw(dev, clk_name,
+-			&pll_28nm->clk_hw, CLK_SET_RATE_PARENT,
+-			pll_28nm->phy->pll_base +
+-				REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG,
+-			0, 4, 0, NULL);
+-	if (IS_ERR(analog_postdiv))
+-		return PTR_ERR(analog_postdiv);
++	pll_28nm->postdiv1.reg = pll_28nm->phy->pll_base +
++				 REG_DSI_28nm_PHY_PLL_POSTDIV1_CFG;
++	pll_28nm->postdiv1.hw.init = &postdiv1_init;
++	ret = devm_clk_hw_register(dev, &pll_28nm->postdiv1.hw);
++	if (ret)
++		return ret;
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%dindirect_path_div2_clk", pll_28nm->phy->id);
+-	indirect_path_div2 = devm_clk_hw_register_fixed_factor_parent_hw(dev,
+-			clk_name, analog_postdiv, CLK_SET_RATE_PARENT, 1, 2);
+-	if (IS_ERR(indirect_path_div2))
+-		return PTR_ERR(indirect_path_div2);
++	pll_28nm->indirect_div2.div = 2;
++	pll_28nm->indirect_div2.hw.init = &div2_init;
++	ret = devm_clk_hw_register(dev, &pll_28nm->indirect_div2.hw);
++	if (ret)
++		return ret;
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%dpll", pll_28nm->phy->id);
+ 	hw = devm_clk_hw_register_divider_parent_hw(dev, clk_name,
+ 			&pll_28nm->clk_hw, 0, pll_28nm->phy->pll_base +
+ 				REG_DSI_28nm_PHY_PLL_POSTDIV3_CFG,
+-			0, 8, 0, NULL);
++			0, 8, CLK_DIVIDER_ROUND_CLOSEST, NULL);
+ 	if (IS_ERR(hw))
+ 		return PTR_ERR(hw);
+ 	provided_clocks[DSI_PIXEL_PLL_CLK] = hw;
+@@ -673,18 +873,27 @@ static int pll_28nm_register(struct dsi_pll_28nm *pll_28nm, struct clk_hw **prov
+ 	byte_mux = devm_clk_hw_register_mux_parent_hws(dev, clk_name,
+ 			((const struct clk_hw *[]){
+ 				&pll_28nm->clk_hw,
+-				indirect_path_div2,
++				&pll_28nm->indirect_div2.hw,
+ 			}), 2, CLK_SET_RATE_PARENT, pll_28nm->phy->pll_base +
+ 				REG_DSI_28nm_PHY_PLL_VREG_CFG, 1, 1, 0, NULL);
+ 	if (IS_ERR(byte_mux))
+ 		return PTR_ERR(byte_mux);
+ 
+ 	snprintf(clk_name, sizeof(clk_name), "dsi%dpllbyte", pll_28nm->phy->id);
+-	hw = devm_clk_hw_register_fixed_factor_parent_hw(dev, clk_name,
+-			byte_mux, CLK_SET_RATE_PARENT, 1, 4);
+-	if (IS_ERR(hw))
+-		return PTR_ERR(hw);
+-	provided_clocks[DSI_BYTE_PLL_CLK] = hw;
++	pll_28nm->pllbyte.div = 4;
++	pll_28nm->pllbyte.hw.init = &(const struct clk_init_data) {
++		.parent_hws = (const struct clk_hw *[]) {
++			byte_mux,
++		},
++		.num_parents = 1,
++		.name = clk_name,
++		.ops = &dsi_pll_28nm_fixed_div_ops,
++		.flags = CLK_SET_RATE_PARENT,
++	};
++	ret = devm_clk_hw_register(dev, &pll_28nm->pllbyte.hw);
++	if (ret)
++		return ret;
++	provided_clocks[DSI_BYTE_PLL_CLK] = &pll_28nm->pllbyte.hw;
+ 
+ 	return 0;
+ }
+
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
 -- 
-Cheers,
+2.43.0
 
-David
