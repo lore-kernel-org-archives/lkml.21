@@ -1,87 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970849;
-	b=KgzsQv2D+ZujLh4n1FERjVPNZcKOrbxMzCQUOdW6Ak+OkSVdEsJpULZRiTJzO7YDLgpX
-	 WmciujtcYMf5lFou+ObJbBr5Aoe5iEzjxwK9C130JzRYgsn1WgEzSgagRjfL8sZHa43od
-	 Zh3AkEQ/Yl8Yzzcnttexy/B+O5xWG0qD9L5l2OguIh2WSxei7cOPlRGEt9r1bdhdtwWut
-	 YMPamqZr0lEDgMfgu4FEi06k+A42mOIxMpQIcW7n1WVlHlyoQNgk9L6MMeC5zlc0JAFYb
-	 DSNICVPUsbPIbj+v7YmyIgeoaatt70NGv3pSmPXmHUhfxQkuurwnCWOyhg8RUsfWejg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970849;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y61URKZB/FfAtHytLRD2ZLSq8HpXdfMZ4XWRdgHAd/o=;
-	b=nBGHEeXhaW6f4u8T/8RVse5tDLx20IUU7/GYhKt5Gj2w9bm2qwNYE5oH2IV0Vydbe212
-	 RJ/79eCBpDazBmFpM7PsVe5fIddnAqtX+I3tnOKiPAjgeWnwkEBfxjCVh+X5SOFyD1dY+
-	 5WZwr2S4bujgUE0FTa/a91/Bwm0fqzLJHjGSPqIc/TpxHo2JkjACP8Q/O0sf21liJqFfD
-	 8NfG25guQ7UJ7q4k5jogEAKNvUy8jIvvvmz+1lk7dfP5DUkhbg2JNZH96W3rtAZzDOCSj
-	 LeZXAl7w0Xdu1yHZRo6iPk/uzNjic03Xr4ZdmY1is/rZBoZu3+Hc3G+QcMnbkPbR9vA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="m/+BWS+Y";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795971034;
+	b=P4yrSKoqTOGu0GN53GVKpqLF4Mddstq4lpLubOWLtV56R5H9gRKkZSN4MBDPfwT9TbRd
+	 3cayj0XghlAKgKtCEKSWA6mWN+paa2x9gEk72wZC/rijbHBUqyIg5InDEd0W098azNLKg
+	 kw9DJUDd3eINC5d50SxmqDIrCdUeTBmfeMqIk3YSh6GGvDZ2SdXqXNAfGH5UC5EvaYSmR
+	 /nC5VwnfRMvXk8HAHhfrvInI4o/g9VNjhwuE7n2xra6mZQSO7f7lWkrak6jC3TLo+8kLu
+	 G0wnsycppBirRPEUUY+SjmAs1SZCcTSqFJxYW4YiQm55FPA3sQphSOO89cZHRej/VVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795971034;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=C1jCklBoTt3aDo0tkALPKSTSqtGKwTspDRE5/8Mom+0=;
+	b=nyK3K70JeSTtK9Wta6LS5Yg1zElbfQYCZ/diFtVwQpWdlq9GITcoRvgNXE7JQi+2Odpu
+	 5moVc+H0XDm19AHjyFawXgZOvi2EA8GVJLCuWlQpzLVYpk8X/1qxIHjm3g4Wqbx7H+QfS
+	 3UxKU4c4w7RFpmrfCl7lQMtMxaKl4czzTeaasPzBzQ1OYs/k+z/cyFjFvIm8HpAIN953j
+	 2hr/xffckfqoy7U54tDo6YSKOr6OlvKewO7PJ3GetLVfqJIQk3p36NHfs+DMS9WVQlZUx
+	 wQI6YYAq3hJvTQqyF7EsnA5zX6/HWrCz1gd2vlDGivQ7yYnt7NDcFpS2ld0jUa2fOnA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nokia-bell-labs.com;
+	spf=fail smtp.mailfrom=nokia-bell-labs.com;
+	dkim=pass header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=p07emyNF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.55
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010055.outbound.protection.outlook.com [52.101.84.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B284606A696;
-	Sun, 29 Nov 2026 16:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B284606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E20E606A32A;
+	Sun, 29 Nov 2026 16:50:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E20E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia-bell-labs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia-bell-labs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=m/+BWS+Y
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATCo5nG364760;
-	Sun, 29 Nov 2026 16:47:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=Y61URKZB/FfAtHytLRD2ZLSq8HpXdfMZ4XWRdgHAd
-	/o=; b=m/+BWS+Yiv1xXwWXo9x02aPQb7AOjDkaFMktxdZH8gKqFbiJdX1uCYc09
-	BUBbFlWWH3hQP050ij1w3rIhe9XALIoHeEhmrOUOF3uOShbUNHloa4v5YrQ0CA21
-	DCC3Ss3URrL9UWmVpBfK2gNAkvXlupkbg8hRbaPDMO9mzjQhfICu0Ctuh80cO9J7
-	h8NfYKTSl/gjhBsxc8Mj5WVrCppmCUuQuudcVmRyTXlLqEB3w7YIcr/5aqOgOX1A
-	1ViMvUQT7KmzNhdBKfwdgis76xN4ajrKM7o9JzdbC3oPa30DosRRf7mYcBvwNPG9
-	9apYFDWDGfTICcXLBXCx/1R9VTYaQ==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5mpfg-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 16:47:07 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATALRm63643108;
-	Sun, 29 Nov 2026 16:47:06 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asghuvp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Sun, 29 Nov 2026 16:47:06 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6ATGl5IO32375512
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Sun, 29 Nov 2026 16:47:05 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9654958056;
-	Sun, 29 Nov 2026 16:47:05 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DD0BF5803F;
-	Sun, 29 Nov 2026 16:47:04 +0000 (GMT)
-Received: from li-505aefcc-3230-11b2-a85c-f1e8e6da9e06.ibm.com.com (unknown [9.61.147.237])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Sun, 29 Nov 2026 16:47:04 +0000 (GMT)
-From: Cam Miller <cam@linux.ibm.com>
-To: jpb@kernel.org, joro@8bytes.org, will@kernel.org
-Cc: robin.murphy@arm.com, iommu@lists.linux.dev,
-        virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-        schnelle@linux.ibm.com, mjrosato@linux.ibm.com
-Subject: [RFC linux v2 0/3] iommu/virtio: Fix remove
-Date: Sun, 29 Nov 2026 11:47:01 -0500
-Message-ID: <20261129164704.279261-1-cam@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key, unprotected) header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=p07emyNF
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NumvW6PLCR4HxHc7HsZUW/XDPCqHir7TBen/babmJWiv6e9WE3H/GfBRyTA61RrFXh0DS1Rzg5bf13k2JGM829gE2o4r10iT99QIkhDRzs1znJ3ZR+5TE+19ED9o7P23F6/WCI0+sPeBQhOtC+9VOqCG+YcjfUPGcSQ4FhBZSen2ByqnEgMFP74rsc5WWDNiqT+irq4zlIzOxXulVJjuCJZLl3GFWlgq5XWHlJOFGHLJa+P73ne/I3rEYBhkL2CgRi6vhUwk28aX247HqoMXZx1DVKK63+Uo93/kX3GjUs3AO3d6B0+QcQnn3+wyGa/+6UfZeriWdw5udlYUD/RvpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=C1jCklBoTt3aDo0tkALPKSTSqtGKwTspDRE5/8Mom+0=;
+ b=tbljkj97Rp0DPXmMbf7l3UQi/MZfSMG9Zv5H/Qx1PTOBXjYzQM9Hh9+wxQdpShMnHNq1nFyKFhIsmzhFuf8uq1sf4kiry2yY3/cs0ATcPLF/lNlxP0tdF1PM2xys21DnJweNXNhc0UMlDUYaKeMrbiXbKElAQ8mFasKouNKb82FpfKazOjENnBnNbs1Q4Aqp9wYEP7thZI9tBg7Apj6jMMsHpGz+bj5bS+pu+CJPR2Fs1J0OyHll16oby1kKEnZVmv1BjowqZGJO/rye7GD/kHzq3jnupyabKC0heskaH7TDBuw+v6jjadblhkMI40IBW2buXrwsgrqMhwFkMT4rCg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia-bell-labs.com; dmarc=pass action=none
+ header.from=nokia-bell-labs.com; dkim=pass header.d=nokia-bell-labs.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia-bell-labs.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=C1jCklBoTt3aDo0tkALPKSTSqtGKwTspDRE5/8Mom+0=;
+ b=p07emyNFmnDIE/ynDO4zEUFQDL96hzofj9cQu2r4oIa48yaQ4GckvvMwQbAyg2zSHazLsaF+piufynAneMw0lZ7zHRnJF+3inVBuT86lwR0FoB0997VQ0tt85tFhpkazo3XUp5M0E8lfZbVRxSLxe9LJ01H5H2VrIhoL1oPj1WMpe7XSi2HonCXP6drn762viBact7K2fgdwvD9h0AgxN/P/3RLXBlUZ5RoF8I2nD72PXPY/OcO13dnwoVrCNBYWAa5FQOnqpFp6JQMkePSPJjYaZTPXSWEKeL2Qbsy2A/9msaDYcNKW11uuxClShV9cJUmF2CzMoc8rYbWQnfDgNg==
+Received: from AS2PR07MB9123.eurprd07.prod.outlook.com (2603:10a6:20b:55a::8)
+ by PAXPR07MB9604.eurprd07.prod.outlook.com with HTTP via P2P; Sun, 29 Nov
+ 2026 16:50:31 +0000
+Received: from AS2PR07MB9123.eurprd07.prod.outlook.com
+ ([fe80::ddd6:7bad:4de5:5106]) by AS2PR07MB9123.eurprd07.prod.outlook.com
+ ([fe80::ddd6:7bad:4de5:5106%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 16:50:31 +0000
+From: "Chia-Yu Chang (Nokia)" <chia-yu.chang@nokia-bell-labs.com>
+To: Eric Dumazet <edumazet@kernel.org>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"kuba@kernel.org" <kuba@kernel.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
+	"davem@davemloft.net" <davem@davemloft.net>, "kuniyu@google.com"
+	<kuniyu@google.com>, "ij@kernel.org" <ij@kernel.org>, "ncardwell@google.com"
+	<ncardwell@google.com>, "koen0607@gmail.com" <koen0607@gmail.com>,
+	"g.white@cablelabs.com" <g.white@cablelabs.com>,
+	"ingemar.s.johansson@ericsson.com" <ingemar.s.johansson@ericsson.com>,
+	"mirja.kuehlewind@ericsson.com" <mirja.kuehlewind@ericsson.com>,
+	"cheshire@apple.com" <cheshire@apple.com>, "rs.ietf@gmx.at" <rs.ietf@gmx.at>,
+	"Jason_Livingood@comcast.com" <Jason_Livingood@comcast.com>,
+	"vidhi_goel@apple.com" <vidhi_goel@apple.com>, "Mike_Rudolph@comcast.com"
+	<Mike_Rudolph@comcast.com>, "Jeff_Howe@comcast.com" <Jeff_Howe@comcast.com>,
+	"srichard@netapp.com" <srichard@netapp.com>
+Subject: RE: [PATCH net-next v4 2/4] tcp: rename ECN transmit helper function
+Thread-Topic: [PATCH net-next v4 2/4] tcp: rename ECN transmit helper function
+Thread-Index: AQHdeFANLnYSmEQEwk+dUokQBwdJf7c1v6yAgA+J3oA=
+Date: Sun, 29 Nov 2026 16:50:31 +0000
+Message-ID:
+ <AS2PR07MB91235EDFAAF930ACB746BBA6A34F2@AS2PR07MB9123.eurprd07.prod.outlook.com>
+References: <20261119180143.2912138-1-chia-yu.chang@nokia-bell-labs.com>
+ <20261119180143.2912138-3-chia-yu.chang@nokia-bell-labs.com>
+ <CAL4WiiqgAmakzRozSD8RvieAyriXJQSJ57kpD35ja6Tz5BB8BQ@mail.gmail.com>
+In-Reply-To:
+ <CAL4WiiqgAmakzRozSD8RvieAyriXJQSJ57kpD35ja6Tz5BB8BQ@mail.gmail.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia-bell-labs.com;
+x-ms-traffictypediagnostic: AS2PR07MB9123:EE_|PAXPR07MB9604:EE_
+x-ms-publictraffictype: Email
+client-request-id: 37f0aeef-4dae-44f7-a3ad-a0e71b8e744f
+request-id: f7227ec2-fe62-4247-e6d5-08df4e38e140
+x-ms-office365-filtering-correlation-id: f7227ec2-fe62-4247-e6d5-08df4e38e140
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|1800799024|23010399003|366016|4143699003|261009223027099003|22082099003|18002099003|56012099006|10067099003|5023799004|261102123227099003|261026130827099003|261021133027099003|261021121427099003|261026121527099003|261026135527099003|261026140227099003|261028144727099003|261022113327099003|261021130227099003|261021135927099003|261021123027099003|261022115727099003|261022105027099003|11063799006|261022075727099003|38070700021;
+x-microsoft-antispam-message-info:
+ 4cyKPsRNEoL+rkbrKdCXipsjPsfVHe1eQlXCP9oYOjAiEMIeG7YUre1CESvcoDIM+9D0QPl+65s4GdfngpXs5sFwUnq30R3U/y8nwCXkgPcGwz1+7dWD0p/NixHzlpxcxV8AEaOvPEEweQr/0I6ZetB4EWcBtnWnWgenY2fzM3wcYD0Pws4QOM+DkWveKdGGB57O8J80tRIt2fycM3FX4Y9lZNGd00Fl5M1CydD6pkQn+iebGUAbFljdcSva9NW7NdjifLI0566/nMU+fV5r8MA9J1iaHVshGaguSW6SFZyr85q4Os8vgaBy8zJrA7G9Wz2TjP3eUVWMHQkMGaBJ7LwEWZApHiGtvAw9QcR5gsnlrPDuPK9+9+Be7cjxwkcnI2GD99WW9587HhZ40MTMNY1+TNpI4od5uyh/dLhsw4ykX17RhIHRUjZdv4kkhTFZFwDBnDiQU2eiLykN43pX+ddxAIT5cRzkRswTuc85tnMvXHBIe6elsCh+Hseff4zvKh7o3daqpbxSju6UBeMZpUG2Xy6Uohe6XB6QExhuOGwpRhjDg16XKrJrXyevpmuWlLJ5E4pQUOqsMdCwegUP/OYVYwjHYTsrCee4/0ljQ1W1KQU70F9CkRhLS56fWzpl/dOEc8HTgKanKF8jz0qj9GJk7D9aM+4KTDkNgBMqqIyMPw4VXWgA6ONdU8KsVYsi
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(5023799004)(261102123227099003)(261026130827099003)(261021133027099003)(261021121427099003)(261026121527099003)(261026135527099003)(261026140227099003)(261028144727099003)(261022113327099003)(261021130227099003)(261021135927099003)(261021123027099003)(261022115727099003)(261022105027099003)(11063799006)(261022075727099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?MTNnMFczOStpZTdhTHYzMytreHowY0w5VUZmZEVGM05oU2tkMHQ0QkhzUk9H?=
+ =?utf-8?B?c0lqazhENTJPdURHNzNGbTdwTzdlMmdmSCt5R1pqYU1YL0wvU2kxV0l0RVo4?=
+ =?utf-8?B?VGZ4MncrbGNRTDhhNUJZK1Zhek1ydkc1TU8yZDdTcCtsYS8yNmQvWGNlZUZv?=
+ =?utf-8?B?RzNzUGNqOUtDcmxudzd3Tll1OUVKaDI4MmJYeXJqbGlvMW1SYUlHc1FLenZT?=
+ =?utf-8?B?YS9tWTVKUFpEazhCWkxtTFhJN2dzdGRrY2ZzMjJjWXh1ZzZFbm50ZGp6Nlpo?=
+ =?utf-8?B?Y0J5MmdscEs0SitKZk5za2RqU2RReWtzdjI3aHRSd3g1UUxDallONFZMSFpn?=
+ =?utf-8?B?MzYxM2pHaWd1TThrNjhnWFpJUmE3V3ZoR01kK01qaVd1c1BoTmh2MGxsZ2ty?=
+ =?utf-8?B?VC8xMW94djNhNEhNMk5RaWVKZkVrKzFkNWZnZGU2Y2xDa2lQVFpnOEZ2V3h4?=
+ =?utf-8?B?RjhOUkFjeVE3VGErcTg0MnFkQlBycTQ0VThwcHhTbExUUGdqMmFaUGp5SnhR?=
+ =?utf-8?B?K3FFNjA3VUVGYks3dDFqcWprSTZLUDRpSGNkYW1uelcwc1dPbW12cnVJK3VO?=
+ =?utf-8?B?dmdvY0VTWVlnaDFwRUo1WkdHTno2ZE9oVDVLUzBmMU5CN0VwbnpXOVNTUUVa?=
+ =?utf-8?B?RDVabG5mZW1QdTdWQmx5WlExdW14enV4cGVxYk9vVE1ZcDloRjZ0YWgvMGpu?=
+ =?utf-8?B?TmpBamZDQ25tK0I3MWtCekpEQkJTREh3TGYxNDNPbmhmZTJxeGFZTHA4T2V6?=
+ =?utf-8?B?c200L21OTUozeTNoR2ZReFlRVGRHNk5TbXdySFRHVXhyU0pFeDBZcHhNUnov?=
+ =?utf-8?B?a0xyK00rMFcwZ2RYZlNMUTZJMDBqVUxUa0NIRWwwY29LSkw1aUJkaGRjYnFr?=
+ =?utf-8?B?YmU5c05ZNXorVXg2WHlHd3AxZDJ4Ky9meElnbGUzWWNpeUk2dFZwZFl2d0Vk?=
+ =?utf-8?B?K0laYlV0SlBJd2xVcTc3R0N5aHdmanJLdU53ZGFienJRaHNkMUlmR3lJcEJU?=
+ =?utf-8?B?ZzZlNVJlTUJJbGpRemVCRjVKWmtVMStIZjFmNGx2TVNYd2FPVGdhNG4yYUIr?=
+ =?utf-8?B?czlBMUVCK3pnL0V2ZSs2dHcvNkFueU56NUx6N3ZiMDlyd29DOExwbEcwNCs3?=
+ =?utf-8?B?M0xRUDFIN2VOZS82bGtROENUQWw5ZS80R1kxdlBNRXltUTBzTm9BalBqNUh6?=
+ =?utf-8?B?cmd6amRxTkdQTlpLQzRCbmJUYno1YldRYWQ0Y003ZGlQMEFieE5mTG1sUGtj?=
+ =?utf-8?B?L2R2NmU4ZTlmSUJwUVlBTHduQ3NXVEw2R0ZNaC9nS1JYVXlKNC9UYkh2OGFC?=
+ =?utf-8?B?YXJuVEhrTGoxNkJsQXMzaTdNQ1NJV2VCNWw0K3pDYyttQk9CVE1wWm5XM3No?=
+ =?utf-8?B?QmhKSS8xR3d4RFhzVDcvWTRSY3h6d1ZsY1d2YS9aRnVGMW5kZXVEOVMwa3hQ?=
+ =?utf-8?B?WExqVHRZcEVTNEttQldnZUJXbStQZ0p2UWZKaFJUbTBER3NQSVN2RmpDYUM0?=
+ =?utf-8?B?c1FVbldnSHhqbExkYjlBZXlZMHZuTXJqVEhaUWwrbGgzK1ZTR0NiY1VsWUth?=
+ =?utf-8?B?cExDOVpJK2hJY3NoWXpuSC9sMDVLUWtVTFlDVFhUTTNoS2NQUDVidlBrdDE5?=
+ =?utf-8?B?NFI1NWp3VFhUcWduOXJ1cGx6d3FBQUpnbUZCSHhBOXFrU2d3eWl5T0pmSk1t?=
+ =?utf-8?B?OHovME1EWVkyNG9uOEllREtUYUFHTTlEQnVleGhIbTBrblBkMDJ4TmN2K2dT?=
+ =?utf-8?B?cEVXQkMzdCtodCtOdys3N0VlRHBQOFhpcnhsYXRLQW0yRHZFTzBPdnlVVStQ?=
+ =?utf-8?B?MVNENlhORnpjc2w2bVFtVm5DUHFKeEk4Y3FsaEVyQndWVTdMdmNJdWJKazU5?=
+ =?utf-8?B?V2JBWkZ5VHhPUTgyNCtaRFR1RVF5U1FyQzk1UmR2NlZ1TGdmZHd1elJwOElo?=
+ =?utf-8?B?TGdRT2Jua2tCajUxbXVkY1JTYlRLY2I3ei8rS1lMRE5pUkp4WmJlaCthNDky?=
+ =?utf-8?B?NVJoVm4xVDl1ZlRIRUJrdjhpOTdxNjZUOTRKSVpNcXRJWC9kdVdjQWk3Q2Iz?=
+ =?utf-8?B?cVYyeWlPZWhrc3VCVW13Ujk3bHVvalhlbGswWkRVVGU4NVpZQU01MkduWlZn?=
+ =?utf-8?B?QTlOaHpUQnRQU0pGWjBGcjhiNlkwNlJjSmxkRHlXOXpxMlVsZFJ0S1JuVHdr?=
+ =?utf-8?B?Qm8vNTgvelByNEowTlVWTDN1ZFZKNUlOQWdYaksvNFRkZ3I4MGVWREZhcFJV?=
+ =?utf-8?B?OHdyRXJ6bEhiY2JRS0VBcGwyU2Y4YnI3Q2xEN3IxYjJ6NjZ1cGJUaDdReVlM?=
+ =?utf-8?B?VjUwUGV2U1BnTVdHWVdUTkJyUjFzSm1rU3B0d2dUWlczRlpFZ1EvQllSNFdk?=
+ =?utf-8?Q?CtdwjFUVX1mx7psQ=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,235 +170,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: g6uYbj8c33h5GrxmFBBwXVG-nFha0mCz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfX6TOf9iFwlnrR
- e966vTaAeaxIbnIl3oKQPnZJgqmRbgvo851nVRI/IfU44alHZTOL+MNKNWRmDd2JcKbO84cdcOE
- RJ+gWcep4drdWtTQhDXWk3uDc7r134o=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA2NiBTYWx0ZWRfX1TyYW8i3Ncb/
- 690pc7YIuxXLsvSt0zyjf2pgY1w50Ozq/69qK/2oed6w7n36sQCYqNNDxUvpbucPEA5CXbrR/a3
- t9AfpBcMJ+y4T+FuQVE1vMc4geqjIO+r+78pOSoFVhD36Od+i/U8+Th9pgiPZe96XEpOktVVCTK
- iUTb1R0TLFYuJIkutBfqZv6pNNVSOc2muswUz4Y8oyulnh6i9W9kanWPvLvXjBdJwK+3eSpDAPP
- 9+AU1DBF7wTFhZcrBatSCGv/ccRB3PMACsfDGGAsMzTaS0GiStiKhrmhGSFunJuw3DaoEstOlbz
- LyG0Szc6cV3+YJyzBToicmKQc2zdX9VVVvgtrI5MTkxyuIRfgvqqxistyAn30EJGPQJcNerq/4w
- 2o5MnuWKmOOqAoDfdYIdRAcSgzeXLBzVM5JoW9Y2IjNWXvGXk1vBIJOVOsvrwdE4VOKxkyINGkK
- h0EaMkOmZ5iPwXkT84Q==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0c570b cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=SqMvC5kiAAAA:8 a=Ad2mtP5WQe4-xdD8JBkA:9
- a=_o8VnCo6Hb5Oqlm6Mk7M:22
-X-Proofpoint-ORIG-GUID: g6uYbj8c33h5GrxmFBBwXVG-nFha0mCz
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611290066
+X-OriginatorOrg: nokia-bell-labs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS2PR07MB9123.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7227ec2-fe62-4247-e6d5-08df4e38e140
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 16:50:31.3877
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Vm03bDp9QVXobGAU5Rv50ek+xiqp8a2q0b0ZXBlGI1C966DBvbiDUwHnbrwhUpqdrFFKJsdKcw97lJBIizqxugK5VUzTXf4fqkMjmKAg802bDRlNzQg1G0dS0w/GhwU/
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR07MB9604
 
-This series allows for hot-removing a virtio-iommu device via sysfs to
-succeed, by fixing 2 separate day 1 bugs.
-
-Patch 1 addresses a NULL pointer dereference due to a pair of
-out-of-order calls. Patch 2 prevents driver unbind via
-suppress_bind_attrs. Patch 3 unbinds IOMMU endpoint drivers before
-removing the IOMMU.
-
-
-Change log
-==========
-
-v1 -> v2
---------
-- Failed device_link_add() call will now lead to return on -ENODEV.
-
-
-Bugs
-====
-
-Before patch 1, attempting a removal caused the following kernel crash
-on x86.
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000030
-  --- snip ---
-  RIP: 0010:sysfs_remove_link_from_group+0x10/0x40
-  --- snip ---
-  Call Trace:
-   <TASK>
-  --- snip ---
-   ? sysfs_remove_link_from_group+0x10/0x40
-   iommu_deinit_device+0x2a/0xe0
-   __iommu_group_remove_device+0xb0/0xe0
-   ? __pfx_remove_iommu_group+0x10/0x10
-   remove_iommu_group+0x35/0x60
-   bus_for_each_dev+0x83/0xd0
-   iommu_device_unregister+0x3d/0xb0
-   viommu_remove+0x25/0x60
-   virtio_dev_remove+0x3c/0x90
-  --- snip ---
-
-After resolving this bug with patch 1, a 2nd bug was exposed. Live
-endpoints remain active after unregistering the IOMMU. All their IOVAs
-become stale, causing page faults.
-
-The following warning catches this case.
-
-  WARNING: drivers/iommu/iommu.c:743 at __iommu_group_free_device.constprop.0+0xb9/0xe0, CPU#1:
-bash/1250
-  --- snip ---
-  Call Trace:
-   <TASK>
-   __iommu_group_remove_device+0x95/0xe0
-   ? __pfx_remove_iommu_group+0x10/0x10
-   remove_iommu_group+0x39/0x60
-   bus_for_each_dev+0x85/0xd0
-   iommu_device_unregister+0x3d/0xb0
-   viommu_remove+0x1d/0x60
-  --- snip ---
-
-As a consequence, endpoint drivers attempting IO hang.
-
-  igb 0000:01:00.0 enp1s0: NETDEV WATCHDOG: CPU: 5: transmit queue 2 timed out 5120 ms
-  igb 0000:01:00.0 enp1s0: Reset adapter
-  igb 0000:01:00.0 enp1s0: igb: enp1s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
-  clocksource: Watchdog remote CPU 7 read timed out
-  igb 0000:01:00.0: Detected Tx Unit Hang
-
-Shutting down the system at this point leads to a kernel panic.
-
-  BUG: unable to handle page fault for address: ffffee9903ffffc0
-  --- snip ---
-  RIP: 0010:dma_free_contiguous+0x59/0xb0
-  --- snip ---
-  Call Trace:
-   <TASK>
-   __igb_close.isra.0+0xb0/0x1c0 [igb]
-   __igb_shutdown.isra.0+0x27a/0x310 [igb]
-   igb_shutdown+0x2f/0x90 [igb]
-   pci_device_shutdown+0x35/0x60
-   device_shutdown+0x118/0x1b0
-   kernel_power_off+0x35/0x80
-   __do_sys_reboot+0x1d4/0x240
-   do_syscall_64+0xbe/0x470
-   ? vfs_writev+0xe8/0x3c0
-   ? do_writev+0x7f/0x110
-   ? do_writev+0x7f/0x110
-   ? do_syscall_64+0xfa/0x470
-   ? do_user_addr_fault+0x2ae/0x7b0
-   ? irqentry_exit+0x40/0x730
-   ? do_syscall_64+0x37/0x470
-   ? __irq_exit_rcu+0x4c/0x110
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  --- snip ---
-
-Patch 3 resolves this bug using device links. These links ensure that
-the IOMMU endpoints get unbound before viommu_remove() runs.
-
-
-Testing
-=======
-
-I tested this patch using a libvirt-managed q35 qemu machine (i.e. x86 guest).
-
-I used default-bus-bypass-iommu=true and placed root disk (as well as
-other devices) on the default bus. This way, access to the root
-filesystem was not affected by the IOMMU removal.
-
-Libvirt domain XML:
-
-  <domain type='kvm'
-    xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
-    <os><type arch='x86_64' machine='pc-q35-9.2'>hvm</type></os>
-    ...
-    <!-- second host bridge, not bypassed -->
-    <controller type='pci' index='15' model='pcie-expander-bus'>
-      <target busNr='32'/>
-    </controller>
-    <controller type='pci' index='16' model='pcie-root-port'>
-      <address type='pci' bus='0x0f' slot='0x00' function='0x0'/>
-    </controller>
-    <!-- test endpoint, behind the root port -->
-    <interface type='user'>
-      <model type='igb'/>
-      <address type='pci' bus='0x10' slot='0x00' function='0x0'/>
-    </interface>
-    <iommu model='virtio'>
-      <address type='pci' bus='0x00' slot='0x04' function='0x0'/>
-    </iommu>
-    <qemu:commandline>
-      <qemu:arg value='-machine'/>
-      <qemu:arg value='default-bus-bypass-iommu=true'/>
-    </qemu:commandline>
-  </domain>
-
-Guest topology (abridged `lspci -tv`):
-
-  -+-[0000:00]-+-00.0  Intel Corporation 82G33/G31/P35/P31 Express DRAM Controller
-   |           +-01.0  Red Hat, Inc. QEMU PCIe Expander bridge
-   |           +-02.3-[04]----00.0  Red Hat, Inc. Virtio 1.0 block device   <- root disk
-   |           +-04.0  Red Hat, Inc. Virtio 1.0 IOMMU
-   |           ...
-   \-[0000:20]---00.0-[21]----00.0  Intel Corporation 82576 Gigabit Network Connection
-
-Device links created:
-
-  # ls /sys/class/devlink/ | grep virtio0
-  virtio:virtio0--pci:0000:20:00.0
-  virtio:virtio0--pci:0000:21:00.0
-  # cat /sys/class/devlink/virtio:virtio0--pci:0000:21:00.0/status
-  active
-
-Removal:
-
-  # echo 1 > /sys/bus/pci/devices/0000:00:04.0/remove
-  [  146.791872] igb 0000:21:00.0: removed PHC on enp33s0
-  [  147.538710] virtio_iommu virtio0: device removed
-
-I also tested removal with DMA in-flight.  I removed the IOMMU while running
-iperf3 from the guest to the host (SLIRP backend).
-
-  # iperf3 -c 10.0.2.2 -t 120 -i 5 &
-  ...
-  [  5]  10.01-15.01  sec   109 MBytes   183 Mbits/sec    0   68.4 KBytes
-  [  5]  15.01-20.01  sec   110 MBytes   184 Mbits/sec    0   68.4 KBytes
-  # echo 1 > /sys/bus/pci/devices/0000:00:04.0/remove
-  [  5]  30.00-35.01  sec  65.1 MBytes   109 Mbits/sec    1   1.43 KBytes
-  [  5]  35.01-40.01  sec  0.00 Bytes  0.00 bits/sec    0   1.43 KBytes
-  ...
-  # dmesg | tail -n4
-  [  234.227669] clocksource: Watchdog remote CPU 15 read timed out
-  [  260.920027] igb 0000:21:00.0: removed PHC on enp33s0
-  [  261.578453] virtio_iommu virtio0: device removed
-
-The transfer stops because the NIC is unbound, as expected.
-
-Rebinding an endpoint after the removal succeeds.
-
-  # echo 0000:21:00.0 > /sys/bus/pci/drivers/igb/bind
-  igb 0000:21:00.0: deferred probe timeout, ignoring dependency
-  igb 0000:21:00.0: added PHC on eth0
-  igb 0000:21:00.0 enp33s0: igb: enp33s0 NIC Link is Up 1000 Mbps Full Duplex
-
-Rebooting after removal completes cleanly, resolving the oops. After
-reboot, the links are active again and everything works.
-
-
-Thank you
-=========
-
-
-Cam Miller (3):
-  iommu/virtio: Fix out-of-order teardown in viommu_remove()
-  iommu/virtio: Prevent driver unbind via sysfs
-  iommu/virtio: Add device links for endpoints
-
- drivers/iommu/virtio-iommu.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
--- 
-2.54.0
-
+PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBFcmljIER1bWF6ZXQgPGVkdW1h
+emV0QGtlcm5lbC5vcmc+IA0KPiBTZW50OiBUaHVyc2RheSwgTm92ZW1iZXIgMTksIDIwMjYgODow
+MCBQTQ0KPiBUbzogQ2hpYS1ZdSBDaGFuZyAoTm9raWEpIDxjaGlhLXl1LmNoYW5nQG5va2lhLWJl
+bGwtbGFicy5jb20+DQo+IENjOiBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnOyBrdWJhQGtl
+cm5lbC5vcmc7IG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc7IHBhYmVuaUByZWRoYXQuY29tOyBkYXZl
+bUBkYXZlbWxvZnQubmV0OyBrdW5peXVAZ29vZ2xlLmNvbTsgaWpAa2VybmVsLm9yZzsgbmNhcmR3
+ZWxsQGdvb2dsZS5jb207IGtvZW4wNjA3QGdtYWlsLmNvbTsgZy53aGl0ZUBjYWJsZWxhYnMuY29t
+OyBpbmdlbWFyLnMuam9oYW5zc29uQGVyaWNzc29uLmNvbTsgbWlyamEua3VlaGxld2luZEBlcmlj
+c3Nvbi5jb207IGNoZXNoaXJlQGFwcGxlLmNvbTsgcnMuaWV0ZkBnbXguYXQ7IEphc29uX0xpdmlu
+Z29vZEBjb21jYXN0LmNvbTsgdmlkaGlfZ29lbEBhcHBsZS5jb207IE1pa2VfUnVkb2xwaEBjb21j
+YXN0LmNvbTsgSmVmZl9Ib3dlQGNvbWNhc3QuY29tOyBzcmljaGFyZEBuZXRhcHAuY29tDQo+IFN1
+YmplY3Q6IFJlOiBbUEFUQ0ggbmV0LW5leHQgdjQgMi80XSB0Y3A6IHJlbmFtZSBFQ04gdHJhbnNt
+aXQgaGVscGVyIGZ1bmN0aW9uDQo+IA0KPiANCj4gQ0FVVElPTjogVGhpcyBpcyBhbiBleHRlcm5h
+bCBlbWFpbC4gUGxlYXNlIGJlIHZlcnkgY2FyZWZ1bCB3aGVuIGNsaWNraW5nIGxpbmtzIG9yIG9w
+ZW5pbmcgYXR0YWNobWVudHMuIFNlZSB0aGUgVVJMIG5vay5pdC9leHQgZm9yIGFkZGl0aW9uYWwg
+aW5mb3JtYXRpb24uDQo+IA0KPiANCj4gDQo+IExlIGpldS4gMTkgbm92LiAyMDI2IMOgIDE5OjAx
+LCA8Y2hpYS15dS5jaGFuZ0Bub2tpYS1iZWxsLWxhYnMuY29tPiBhIMOpY3JpdCA6DQo+ID4NCj4g
+PiBGcm9tOiBDaGlhLVl1IENoYW5nIDxjaGlhLXl1LmNoYW5nQG5va2lhLWJlbGwtbGFicy5jb20+
+DQo+ID4NCj4gPiBSZW5hbWUgSU5FVF9FQ05feG1pdF9lY3RfMV9uZWdvdGlhdGlvbigpIHRvIA0K
+PiA+IElORVRfRUNOX3htaXRfbmVnb3RpYXRpb25fZWN0KCkuIFRoZSBwcmV2aW91cyBuYW1lIHN1
+Z2dlc3RzIHRoYXQgdGhlIA0KPiA+IGhlbHBlciBhbHdheXMgdXNlcyBFQ1QoMSksIHdoaWxlIGl0
+IGFjdHVhbGx5IGNob29zZXMgdGhlIEVDVCBjb2RlcG9pbnQgDQo+ID4gdG8gYmUgdXNlZCBkdXJp
+bmcgdGhlIEVDTiBuZWdvdGlhdGlvbi4NCj4gPg0KPiA+IFRoaXMgcmVuYW1pbmcgYWxzbyBwcmVw
+YXJlcyBmb3IgdGhlIGludHJvZHVjdGlvbiBvZiBhIHNpbWlsYXJseSBuYW1lZCANCj4gPiBoZWxw
+ZXIgZnVuY3Rpb24gZm9yIGVzdGFibGlzaGVkIGNvbm5lY3Rpb25zIGluIHRoZSBmb2xsb3d1cCBw
+YXRjaC4NCj4gPg0KPiA+IFNpZ25lZC1vZmYtYnk6IENoaWEtWXUgQ2hhbmcgPGNoaWEteXUuY2hh
+bmdAbm9raWEtYmVsbC1sYWJzLmNvbT4NCj4gPg0KPiA+IC0tDQo+ID4gdjM6DQo+ID4gLSBSZW5h
+bWUgaGVscGVyIHRvIGJldHRlciByZWZsZWN0IGl0cyBiZWhhdmlvcg0KPiA+IC0tLQ0KPiA+ICBp
+bmNsdWRlL25ldC90Y3BfZWNuLmggfCA2ICsrKy0tLQ0KPiA+ICBuZXQvaXB2NC90Y3BfY29uZy5j
+ICAgfCA0ICsrLS0NCj4gPiAgMiBmaWxlcyBjaGFuZ2VkLCA1IGluc2VydGlvbnMoKyksIDUgZGVs
+ZXRpb25zKC0pDQo+ID4NCj4gPiBkaWZmIC0tZ2l0IGEvaW5jbHVkZS9uZXQvdGNwX2Vjbi5oIGIv
+aW5jbHVkZS9uZXQvdGNwX2Vjbi5oIGluZGV4IA0KPiA+IDg2NWQ1YzVhNzcxOC4uOWNhMDE2ZDk4
+OTcyIDEwMDY0NA0KPiA+IC0tLSBhL2luY2x1ZGUvbmV0L3RjcF9lY24uaA0KPiA+ICsrKyBiL2lu
+Y2x1ZGUvbmV0L3RjcF9lY24uaA0KPiA+IEBAIC0zMyw3ICszMyw3IEBAIGVudW0gdGNwX2FjY2Vj
+bl9vcHRpb24geyAgfTsNCj4gPg0KPiA+ICAvKiBBcHBseSBlaXRoZXIgRUNUKDApIG9yIEVDVCgx
+KSBiYXNlZCBvbiBUQ1BfQ09OR19FQ1RfMV9ORUdPVElBVElPTiANCj4gPiBmbGFnICovDQo+IA0K
+PiBXaGlsZSB5b3UgYXJlIHJlbmFtaW5nIGl0LCBwbGVhc2UgZXhwYW5kIHRoaXMgY29tbWVudCwg
+aXQgaXMgcmF0aGVyIGNyeXB0aWMuIFNvbWV0aGluZyBsaWtlIDoNCj4gDQo+IC8qKg0KPiAgKiBJ
+TkVUX0VDTl94bWl0X25lZ290aWF0aW9uX2VjdCAtIHNldCB0aGUgRUNUIGNvZGVwb2ludCB1c2Vk
+IGJlZm9yZSBDQSBpbml0DQo+ICAqIEBzazogVENQIHNvY2tldA0KPiAgKg0KPiAgKiBNYXJrIHRo
+ZSBzb2NrZXQgRUNOLWNhcGFibGUgZm9yIHRoZSBwYWNrZXRzIHNlbnQgd2hpbGUgRUNOIGlzIHN0
+aWxsIGJlaW5nDQo+ICAqIG5lZ290aWF0ZWQgKFNZTiwgU1lOLUFDSyksIGkuZS4gYmVmb3JlIHRj
+cF9pbml0X2Nvbmdlc3Rpb25fY29udHJvbCgpIHJ1bnMuDQo+ICAqDQo+ICAqIFRoZSBjb2RlcG9p
+bnQgaXMgY2hvc2VuIGJ5IHRoZSBjb25nZXN0aW9uIGNvbnRyb2wgbW9kdWxlOg0KPiAgKiBFQ1Qo
+MSkgaWYgaXQgc2V0cyBUQ1BfQ09OR19FQ1RfMV9ORUdPVElBVElPTiwgRUNUKDApIG90aGVyd2lz
+ZS4NCj4gICoNCj4gICogVGhpcyBkb2VzIG5vdCBkZWNpZGUgd2hldGhlciBFQ1Qgc2hvdWxkIGJl
+IHNlbnQgYXQgYWxsOiBjYWxsZXJzIG9ubHkgdXNlDQo+ICAqIGl0IHdoZW4gdGhlIG1vZHVsZSAo
+VENQX0NPTkdfTkVFRFNfRUNOKSBvciBhIEJQRiBwcm9ncmFtIGFza2VkIGZvciBFQ1QNCj4gICog
+b24gdGhlc2UgcGFja2V0cy4NCj4gICoNCj4gICogVGhpcyBjaGFuZ2VzIHRoZSBzb2NrZXQgVE9T
+L3RjbGFzcywgbm90IGEgc2luZ2xlIHBhY2tldCwgc28gdGhlIGNvZGVwb2ludA0KPiAgKiBzdGF5
+cyBpbiBlZmZlY3QgdW50aWwgdGNwX2luaXRfY29uZ2VzdGlvbl9jb250cm9sKCkgb3IgdGNwX2Vj
+bl9zZW5kKCkNCj4gICogc2VsZWN0cyB0aGUgb25lIHVzZWQgZm9yIHRoZSBlc3RhYmxpc2hlZCBm
+bG93Lg0KPiAgKi8NCj4gDQo+IFRoZSBoZWxwZXIgYWRkZWQgaW4gcGF0Y2ggMyAoSU5FVF9FQ05f
+eG1pdF9lc3RhYmxpc2hlZF9lY3QoKSkgd291bGQgZGVzZXJ2ZSB0aGUgc2FtZSB0cmVhdG1lbnQs
+IHNvIHRoYXQgdGhlIHNwbGl0IGJldHdlZW4gdGhlIHR3byBpcyBjbGVhci4NCg0KWWVzLCB0aGlz
+IHdpbGwgYmUgYWRkZWQgaW4gdGhlIG5leHQgdmVyc2lvbi4NCg0KVGhhbmtzLg0KQ2hpYS1ZdQ0K
