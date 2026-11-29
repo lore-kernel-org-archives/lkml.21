@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795992433;
-	b=iIJDUYKoZ1xZ9kDo3bxggVoxa962R0cqq/yir40NnzQ59PJtcE6yGXUu5wNdSpXWk1Lt
-	 TIlIdQlpCfAO16ALnyIF5EWcG0VYaQmDz8v6RNeN4HcjXeYTt1WWm2Qy6EYjziG1rQeMj
-	 fEYWbicBVPOqCsdQIAeTthnVBK0BfhlXlUpfuHOCSeTCSzyWkYMt7x9MIwlQrS2H1j3Qp
-	 gMXwVsdsLfHAL3fcZA5ObFt7mAn9gTFTus3/qisyePS6yLD1LNB57TBFau4B76prtGqSd
-	 Ihi3rhGGyTlCH0DnKmaTZi/lfqpD4UWpwFIHddU1FdUmxWfC4oV0BCZi8z9csF/mGJQ==
+	t=1795992451;
+	b=YeHXJRO79Fxy+yrY9FiQ69kjbgnrCZRkW/TwJangSzDr+dEVqUMV2QSQCONJYMfptv3/
+	 OX3iddTSG/LR4ylxqZ70gxEzCkKDqvRISn1jzgFaS5by9gPfJBiCAQM0M6XvTQu8QJh6B
+	 2L3agRsIuHpJXkpXARh7YHzU0xUgwQT6Ds3vk2PnY4nncAwjYqkjpvtjbjHih4NncEXy3
+	 1UGIrG1wO1agGNl+72ixuIStqh0V0dFD9qB8qhbR2FYGjJca//XHPPev7n/lRuZExl1/u
+	 CEy452AqUKv+P6aKCovL2iJeXJGqLwnFxDTTJXDI7h3TuX3iWvDRMLGcG6BOVBwVKwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795992433;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gNDKmichvZUMf4ew/KRMneFKRFd8Z+9pE79W77w3CH0=;
-	b=SNFvuKsZTOF8ShMRCFAmjmTF1hUvjKTdpO97kktiUEzL3tdK6zZr1dImN0FZsdmWJD2f
-	 DC8GMwfX6iTaxlZ/YzPcCPahholQBvhk3vohnzE4ko2t2sqnm5foOmxEwMIbYsK31BLGX
-	 TBtt9TeH+eCm4DUcvj3G8CCXZL0TMwGQjqCEIKSpNiA6f2aPZ7t4KYw6oKYfen3axjg1p
-	 BspeZ3xEsnAMNxvC+lLYbinVJyrhc70EYkKm5BoURGGt8AuomDM3gl3JGIxCqky2mttt0
-	 RjS8XXYVya2y/odAV2yUtEHwEjoS190aMh/iN0KgL0R+yJ8oSr6lWkLswfMzAhNA66A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795992451;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6MUSzN7bW/+m51gX5UIh/Ic8Tf23VGpN+4X+t5LewOE=;
+	b=Jp2wyKLSX27VYY7YUjVvClfN+SxCwVcYOQRMJRQ2tJC3Z2ZmRxIw8xOmZ3HkkwBV3ohM
+	 1cmkd/uPbpF+iTfGnhqJyNoBQWP9dI6iQtuTE6punY1KMOkh4q6e2vNzyToghzhQ61hSe
+	 KkaUJuOoJsU2J+q+OQh2kMSUKqyvjrHEtizQUpgBgYGoxbqbUC91CjNIb9Ds6yvlnXqXY
+	 YV+DG1mc9trzwCXBpg1BJsrsLObIbBmac5xVh8vf6FoPSY1EQlZPdBswegEJZrLqRr3Cg
+	 F7OzkxaQVrRJ5IT/HayEJZIuAqbgt0HU+Topi57ULhaftOO9JM5D7LLAo6+7+uE424Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=PDZM+c7A;
-	arc=none smtp.remote-ip=209.85.214.227
-Received: from mail-pl1-f227.google.com (mail-pl1-f227.google.com [209.85.214.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lQte9H+d;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FAF606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FAF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2DB606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E2DB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=PDZM+c7A
-Received: by mail-pl1-f227.google.com with SMTP id d9443c01a7336-2f0d23553b1so6216405ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:47:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1795992431; x=1796597231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gNDKmichvZUMf4ew/KRMneFKRFd8Z+9pE79W77w3CH0=;
-        b=PDZM+c7AxL8yIwcg8A/cDM/VG7esppZkpk3akz8/Q7Snt11GvexLgY41POf1Px8GrJ
-         Kky+G9vFn1nELspKsNThKwBnxlex/Y4YCX+3ZypBFqTj3qav2pZWvqCbGrGi6C3yuizF
-         7A4ho0efmj+JMX7IZdnqV9OkgJA94Pq9A4lhIvWaUrraDf6i7MP3mwAmcCLquI3gzwl9
-         aulJT47fl8For4H+61Tdb+yTI38At92Tv4vxmEiTqaKs+9wYwy9dHRo4BuQ9oiI7tp4l
-         phcGNo0STacF/dphXD8r+iMs++HjdS1pOnrbrm5nCLKHjPEBjyiE76c85uYf4nM/6vJA
-         Zk8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795992431; x=1796597231;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gNDKmichvZUMf4ew/KRMneFKRFd8Z+9pE79W77w3CH0=;
-        b=p0A3wjIO0S1W3E6NGm4KuvTc0BQoxKi9fBoq+TvVTElO4G4tr1nkxtDTO2u9yyWG+j
-         sWisPXx4DbHzCxOYF+5OjnxJdOJf7scST6KLjVNjTNP9TMZ0PR7T2uIq9FD3bkVJ1MyA
-         3y/KhgrWjBXBVLafabgb3YfZbh0XVMFHEOPOujVPVUTioC7BKFnUaPY0xKqQujTbk5eK
-         1cq55rtzSX2vX9kjXxjc/jrhP6jTiLB4r6kCHlQIN/RNsECU7leTja8gVPv2pOOfc4Xh
-         X6uvoLCFu2WsU55NyJTllNBb/r16ZC1+DswWbGzahElPZUB2tVP8hK9H8vXwM6KX8KjY
-         yTTw==
-X-Forwarded-Encrypted: i=1; AL+hErE+p56ASKPLjnbs1YYPlSlZ9gbWWLn43cW9SY65aTFgObS/bNNX/bO1JjcUnDqlHCWX25+DcDeaGaFG+Ac=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Mi/MjNzBk6FkGXTnbLxggcg8G2KMLo+24jDRvpgCPKKPYJjc0
-	mMGXCILGROil2oW0NbG8cljQ4W1PNZ9+Zd95vyTMiiR5BxjBJ66sCBtEQ+TxMjagkVGWaX4RT1f
-	Y4TbiFzJAkEqIszE0bzk7QqIzhVz503RQVAEU09S1NkejxXyLpFRO
-X-Gm-Gg: AZFdTZcuaRpeiJbSlsWXJCv/v2DSr2M/XscbFpO1f378rzWVhnZSMvD5iGdWfIAe4vl
-	ZiXgDTqI05xKd8ShMfQSD1xc6nNFmJhB6Z9b4cJCo9Od2s8LaO16jPy92KlB592EEhv6CwPP2qa
-	FA1lrG1cMe+DcdeXrwhPSnTLTEzJnBA8OU6Irp6MFA4zOvz98VNFHO8RuUb2EjBaHp23LfWeurb
-	XM/zBH1dcYSXf/SmeV5HEEfIFSjW1zPGAgaBsy6ZfGpCTBc39dCSuq8lPoNDhEC1Cpq8DTq7loQ
-	ILJx8/Vo+pcP3MHBfvybbwWimGLMXxyxebHJ3WR/eFmjFYQAdQGjchBoV/0x7zIKLIOfK7vjXg1
-	k4sErd6FtXkNVqWY6Og==
-X-Received: by 2002:a17:90b:2701:b0:3b3:ab75:c947 with SMTP id 98e67ed59e1d1-3b41c7b60aamr46946885a91.1.1795992431510;
-        Sun, 29 Nov 2026 14:47:11 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([2620:125:9017:12:36:3:6:0])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b411775fa6sm21950592a91.1.2026.11.29.14.47.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:47:11 -0800 (PST)
-X-Relaying-Domain: purestorage.com
-Received: from dev-csander.dev.purestorage.com (dev-csander.dev.purestorage.com [10.17.2.4])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 9B5804014C;
-	Sun, 29 Nov 2026 15:47:10 -0700 (MST)
-Received: by dev-csander.dev.purestorage.com (Postfix, from userid 1557716354)
-	id 945DBE402D8; Sun, 29 Nov 2026 15:47:10 -0700 (MST)
-From: Caleb Sander Mateos <csander@purestorage.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Caleb Sander Mateos <csander@purestorage.com>,
-	io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] io_uring: only run task work once for SETUP_DEFER_TASKRUN
-Date: Sun, 29 Nov 2026 15:47:04 -0700
-Message-ID: <20261129224706.822216-1-csander@purestorage.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lQte9H+d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795992452; x=1827528452;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SX+Tl5t7uFzDpToc4YeOmlAJwHfArBjLmk27DaHnR6U=;
+  b=lQte9H+dG2UTWFTEsg8Wkfauda0O3/ApOhYTxxaxrlAth+41MBhzNntf
+   07Ew9GNXB2A3x4bY+oH0aPoOi8591q//LGKWXU2T3olBu2uJRUvsYXRKv
+   0bl/6FT9tUE0CSpS4x1AOE1QBTnTbvesUkc0MNKaPGAd9LZbwXoCL2B1B
+   4rw9Qw3qH27prGmkL6r4f47cYoWudSpN2YvPl9TtTOtVriku2ux9YyK68
+   /JEcLwfWPav8qtS52cxww63jgWgQWVensp6MrVUxY6Q3cndFNtGTl6J5M
+   cyiPYSIrR2etwYhyPIMdv/yTafbSCTciwWIZVyvfWs314ZHpQVAU+yCaY
+   g==;
+X-CSE-ConnectionGUID: zJNaGs+SQVm5S7w2grTHPQ==
+X-CSE-MsgGUID: TCdQWfyAQ+uBqznmVI54gg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4719858"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4719858"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 14:47:31 -0800
+X-CSE-ConnectionGUID: asDnD7sSRH6EfprR5DS1QA==
+X-CSE-MsgGUID: YS6juX0zT/qjB5PCCFytIQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12792793"
+Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 29 Nov 2026 14:47:29 -0800
+Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXng6-0000000019C-3Mxn;
+	Sun, 29 Nov 2026 22:47:26 +0000
+Date: Sun, 29 Nov 2026 23:46:27 +0100
+From: kernel test robot <lkp@intel.com>
+To: Edward Adam Davis <eadavis@sina.com>,
+	syzbot+97fde463a8ffb9e839d2@syzkaller.appspotmail.com
+Cc: oe-kbuild-all@lists.linux.dev, tj@kernel.org, jiangshanlai@gmail.com,
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] workqueue: Avoid noise generated by real-time tasks
+Message-ID: <20261129234130.on7LtRsQ-lkp@intel.com>
+References: <20261126102530.37205-1-eadavis@sina.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,136 +83,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126102530.37205-1-eadavis@sina.com>
 
-An io_uring_enter() syscall on an IORING_SETUP_DEFER_TASKRUN ring with
-to_submit and IORING_ENTER_GETEVENTS set will execute up to
-max(IO_LOCAL_TW_DEFAULT_MAX, min_events) task work items while the
-uring_lock is held for io_submit_sqes(). This optimization was
-implemented in commit 44f87745d5f2 ("io_uring: optimise locking for
-local tw with submit_wait") to avoid acquiring the uring_lock mutex a
-second time for the task work. However, io_cqring_wait() is still called
-afterwards. It calls io_local_work_pending(), which loads the contended
-mpscq tail again. And if any task work has been queued concurrently (or
-is in the middle of the two-step mpscq push), io_run_local_work() is
-called, which takes the uring_lock again to execute the task work.
+Hi Edward,
 
-Avoid the redundant mpscq check and uring_lock acquisition, which are
-quite expensive on workloads with high task work volume. Pass a bool
-tw_ran to io_cqring_wait() to indicate whether task work already ran.
-Only running task work once can add latency to the small fraction of
-task work items arriving shortly after, but returning faster from the
-syscall provides latency savings for all other work on the thread.
+kernel test robot noticed the following build warnings:
 
-Remove the comment in io_uring_enter() about io_run_local_work_locked()
-errors. io_run_local_work_locked() can only fail in the warning case
-that the current task isn't submitter_task, which has already been
-checked by the earlier io_uring_add_tctx_node() call.
+[auto build test WARNING on tj-wq/for-next]
+[also build test WARNING on linus/master v7.4-rc4 next-20261127]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Signed-off-by: Caleb Sander Mateos <csander@purestorage.com>
----
- io_uring/io_uring.c | 11 +++++------
- io_uring/wait.c     |  4 ++--
- io_uring/wait.h     |  2 +-
- 3 files changed, 8 insertions(+), 9 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/workqueue-Avoid-noise-generated-by-real-time-tasks/20261126-182530
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/tj/wq.git for-next
+patch link:    https://lore.kernel.org/r/20261126102530.37205-1-eadavis%40sina.com
+patch subject: [PATCH] workqueue: Avoid noise generated by real-time tasks
+config: powerpc64-randconfig-r2301-20261129 (https://download.01.org/0day-ci/archive/20261129/20261129234130.on7LtRsQ-lkp@intel.com/config)
+compiler: powerpc64-linux-gcc (GCC) 10.5.0
+sparse: v0.6.5-rc1-21-g84ec0658
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129234130.on7LtRsQ-lkp@intel.com/reproduce)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 38de85e76b3d..5c21f0a0d21f 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -2868,10 +2868,11 @@ struct file *io_uring_ctx_get_file(unsigned int fd, bool registered)
- SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 		u32, min_complete, u32, flags, const void __user *, argp,
- 		size_t, argsz)
- {
- 	struct io_ring_ctx *ctx;
-+	bool tw_ran = false;
- 	struct file *file;
- 	long ret;
- 
- 	if (unlikely(flags & ~IORING_ENTER_FLAGS))
- 		return -EINVAL;
-@@ -2922,16 +2923,14 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 			goto out;
- 		}
- 		if (flags & IORING_ENTER_GETEVENTS) {
- 			if (ctx->int_flags & IO_RING_F_SYSCALL_IOPOLL)
- 				goto iopoll_locked;
--			/*
--			 * Ignore errors, we'll soon call io_cqring_wait() and
--			 * it should handle ownership problems if any.
--			 */
--			if (ctx->flags & IORING_SETUP_DEFER_TASKRUN)
-+			if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
- 				(void)io_run_local_work_locked(ctx, min_complete);
-+				tw_ran = true;
-+			}
- 		}
- 		mutex_unlock(&ctx->uring_lock);
- 	}
- 
- 	if (flags & IORING_ENTER_GETEVENTS) {
-@@ -2954,11 +2953,11 @@ SYSCALL_DEFINE6(io_uring_enter, unsigned int, fd, u32, to_submit,
- 			struct ext_arg ext_arg = { .argsz = argsz };
- 
- 			ret2 = io_get_ext_arg(ctx, flags, argp, &ext_arg);
- 			if (likely(!ret2))
- 				ret2 = io_cqring_wait(ctx, min_complete, flags,
--						      &ext_arg);
-+						      &ext_arg, tw_ran);
- 		}
- 
- 		if (!ret) {
- 			ret = ret2;
- 
-diff --git a/io_uring/wait.c b/io_uring/wait.c
-index 367d49d631ec..5ccaeba4d3c9 100644
---- a/io_uring/wait.c
-+++ b/io_uring/wait.c
-@@ -211,22 +211,22 @@ static inline int io_cqring_wait_schedule(struct io_ring_ctx *ctx,
- /*
-  * Wait until events become available, if we don't already have some. The
-  * application must reap them itself, as they reside on the shared cq ring.
-  */
- int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
--		   struct ext_arg *ext_arg)
-+		   struct ext_arg *ext_arg, bool tw_ran)
- {
- 	struct io_wait_queue iowq;
- 	struct io_rings *rings;
- 	ktime_t start_time;
- 	int ret, nr_wait;
- 
- 	min_events = min_t(int, min_events, ctx->cq_entries);
- 
- 	if (!io_allowed_run_tw(ctx))
- 		return -EEXIST;
--	if (io_local_work_pending(ctx))
-+	if (!tw_ran && io_local_work_pending(ctx))
- 		io_run_local_work(ctx, min_events,
- 				  max(IO_LOCAL_TW_DEFAULT_MAX, min_events));
- 	io_run_task_work();
- 
- 	if (unlikely(test_bit(IO_CHECK_CQ_OVERFLOW_BIT, &ctx->check_cq)))
-diff --git a/io_uring/wait.h b/io_uring/wait.h
-index eb5ae8a6fc94..c7a4e5b85c44 100644
---- a/io_uring/wait.h
-+++ b/io_uring/wait.h
-@@ -37,11 +37,11 @@ struct ext_arg {
- 	bool ts_set;
- 	bool iowait;
- };
- 
- int io_cqring_wait(struct io_ring_ctx *ctx, int min_events, u32 flags,
--		   struct ext_arg *ext_arg);
-+		   struct ext_arg *ext_arg, bool tw_ran);
- int io_run_task_work_sig(struct io_ring_ctx *ctx);
- void io_cqring_do_overflow_flush(struct io_ring_ctx *ctx);
- void io_cqring_overflow_flush_locked(struct io_ring_ctx *ctx);
- 
- static inline unsigned int __io_cqring_events(struct io_ring_ctx *ctx)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129234130.on7LtRsQ-lkp@intel.com/
 
-base-commit: 33e97a6c608064795dc5e36643a9cc66d98bfa99
+sparse warnings: (new ones prefixed by >>)
+>> kernel/workqueue.c:8319:27: sparse: sparse: incorrect type in assignment (different address spaces) @@     expected struct task_struct *p @@     got struct task_struct [noderef] __rcu * @@
+   kernel/workqueue.c:8319:27: sparse:     expected struct task_struct *p
+   kernel/workqueue.c:8319:27: sparse:     got struct task_struct [noderef] __rcu *
+
+vim +8319 kernel/workqueue.c
+
+  8254	
+  8255	static void wq_watchdog_timer_fn(struct timer_list *unused)
+  8256	{
+  8257		unsigned long thresh = READ_ONCE(wq_watchdog_thresh) * HZ;
+  8258		unsigned int max_stall_time = 0;
+  8259		bool lockup_detected = false;
+  8260		bool cpu_pool_stall = false;
+  8261		unsigned long now = jiffies;
+  8262		struct worker_pool *pool;
+  8263		unsigned int stall_time;
+  8264		int pi;
+  8265	
+  8266		if (!thresh)
+  8267			return;
+  8268	
+  8269		for_each_pool(pool, pi) {
+  8270			unsigned long pool_ts, touched, ts;
+  8271	
+  8272			pool->cpu_stall = false;
+  8273			if (list_empty(&pool->worklist))
+  8274				continue;
+  8275	
+  8276			/*
+  8277			 * If a virtual machine is stopped by the host it can look to
+  8278			 * the watchdog like a stall.
+  8279			 */
+  8280			kvm_check_and_clear_guest_paused();
+  8281	
+  8282			/* get the latest of pool and touched timestamps */
+  8283			if (pool->cpu >= 0)
+  8284				touched = READ_ONCE(per_cpu(wq_watchdog_touched_cpu, pool->cpu));
+  8285			else
+  8286				touched = READ_ONCE(wq_watchdog_touched);
+  8287			pool_ts = READ_ONCE(pool->last_progress_ts);
+  8288	
+  8289			if (time_after(pool_ts, touched))
+  8290				ts = pool_ts;
+  8291			else
+  8292				ts = touched;
+  8293	
+  8294			/*
+  8295			 * Did we stall?
+  8296			 *
+  8297			 * Do a lockless check first to do not disturb the system.
+  8298			 *
+  8299			 * Prevent false positives by double checking the timestamp
+  8300			 * under pool->lock. The lock makes sure that the check reads
+  8301			 * an updated pool->last_progress_ts when this CPU saw
+  8302			 * an already updated pool->worklist above. It seems better
+  8303			 * than adding another barrier into __queue_work() which
+  8304			 * is a hotter path.
+  8305			 */
+  8306			if (time_after(now, ts + thresh)) {
+  8307				struct task_struct *p;
+  8308	
+  8309				scoped_guard(raw_spinlock_irqsave, &pool->lock) {
+  8310					pool_ts = pool->last_progress_ts;
+  8311					if (time_after(pool_ts, touched))
+  8312						ts = pool_ts;
+  8313					else
+  8314						ts = touched;
+  8315				}
+  8316				if (!time_after(now, ts + thresh))
+  8317					continue;
+  8318	
+> 8319				p = pool->cpu >= 0 ? cpu_curr(pool->cpu) : NULL;
+  8320				if (p && (p->policy == SCHED_FIFO ||
+  8321					  p->policy == SCHED_RR))
+  8322					continue;
+  8323	
+  8324				lockup_detected = true;
+  8325				stall_time = jiffies_to_msecs(now - pool_ts) / 1000;
+  8326				max_stall_time = max(max_stall_time, stall_time);
+  8327				if (is_percpu_pool(pool) && !(pool->flags & POOL_BH)) {
+  8328					pool->cpu_stall = true;
+  8329					cpu_pool_stall = true;
+  8330				}
+  8331				pr_emerg("BUG: workqueue lockup - pool");
+  8332				pr_cont_pool_info(pool);
+  8333				pr_cont(" stuck for %us!\n", stall_time);
+  8334			}
+  8335		}
+  8336	
+  8337		if (lockup_detected)
+  8338			show_all_workqueues();
+  8339	
+  8340		if (cpu_pool_stall)
+  8341			show_cpu_pools_busy_workers();
+  8342	
+  8343		if (lockup_detected)
+  8344			panic_on_wq_watchdog(max_stall_time);
+  8345	
+  8346		wq_watchdog_reset_touched();
+  8347		mod_timer(&wq_watchdog_timer, jiffies + thresh);
+  8348	}
+  8349	
+
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
