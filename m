@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795916484;
-	b=CbnlIS0uwUmV5CZBa+lIsrjP+F4tATYoHK36Sd5jQc8CVtYMRN3l4ZIY+/7OPtMWGze7
-	 7mnullDdV7xbXkK8CxZ4lWdR9b12wtcgb2vKDaB+DwciYpIoAfdM2n0rB0/H0WQomqN85
-	 GPgpXVHzZt2BD/CRAyyVeEacUNJo3JV/Pd9VT+JhUNgFMZn/nbSfv3EpwBP3yRXqHqBYr
-	 Ma8ZDqsNkB47EacFyUKZlbOXimnrYuJVwDPGwvvBSXuqTFRgbg+DZpt6V2wZ7wyRp2pOd
-	 7A5zcBsXRVFuOLDPy446Dk5GcEE9F1bc794Zc547vmocZsKpxDMeRaWU/xX/wy4Ii7w==
+	t=1795916487;
+	b=Xcpha88XVxNf/x7KeZlrt8xi/XGNzeEvNQNwfHmfbtJ0yB+FLs/WaZ21T7SId1hZmm2+
+	 C+q3DxH2lb1/k1A3QRTHevCPcsxBtOKPrAmasX6G++Tj8V0ONV1QlsqSKTLl7W/G3bH8z
+	 iEwRUSDaFx5A/vArcvjkC7gvqwh/MwlBdTpo669bPo+c98077YHVWMwAMKWs9rDJs0Qzf
+	 5CT5FPdu3Hdq4z1nvUM+pqd3vuBmTGF6Gv8BsJ7SUeBm+3a3F5c6O5dBI0OwVVvelfSJm
+	 TBGLW46smy/Y+rqFNh4bwKYzbsICeUmL28dBfKlGFnYn969RINbCEl6s8PKcpp+DjNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795916484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795916487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kSj7pDrXAP+/hvwKTbkrZkuMCUjQH8GFPL5O5FPIsdA=;
-	b=QdjUFOZz4rMRCGeZ/WDOmrQJnmzFLgiUulx0xxuQLb4v8aNkPtppNRjj3jGyDroLyI7w
-	 EqjU7zamAPNKfjLheQPlQHBmX96Pcdq1un9O0lZePGS/gXTb6mdraTKG1MJ2Duw9QV/0D
-	 8SmvInf2aojVXUWq8fnOHCQebRQnHjOZ+LALK1SAYDG8d4ygy9pGAeVihELtfM+8qx6vq
-	 70eJ+Gs0O78V0EB0AAfMgpYlF/p8bl0E7WPkR81xpJUSuT/21lehU7BMWf4JeAq5Gnptr
-	 FjDNVQWHhtso47eXAr4PJre6YBaU8m18xScm7WZHPGgCuNmQW+LOz9K1wVsygGv9CfQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ChKJU/7Zg4pnTyIde2snYmQqgqsrup0Flm3eWi4Vvhs=;
+	b=wEqu8D5btLxAqBe9WBjwXmAh4FS2FhMdfLeFStXhLzE1EY9Z3yM28fv/PC7qaQIBwxTL
+	 C/xsvIOii+IIud7diyky6w1feJFIXwVB5Ho0jaXQNL7JClgStD+e64JTpqEZqNP1Qvwbq
+	 70NWLyJdLmzRI5IUfenyI8gqjtEjSOzh3pNPUYBOgb+LhShMQf8AZWK57MqiG4W37ffhW
+	 UI3Lev2TpqKFAf3xxAjXOnPD6fZsvPPzdu5J/3RJNAmFEd2RggY7RCwIdt5WWuwqx/LOz
+	 7aWIhgSdpYeKEt/FOLeHipiKNcuPCMzkBA6GMprdbkv3wuI0G5LI90f05aWkmghbJmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLqcBrwR;
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vev8BM3d;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F69606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46F69606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E380606A68F
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E380606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLqcBrwR
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5366ae57896so94558641cf.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vev8BM3d
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-94958650b09so887314485a.1
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 17:41:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795916483; x=1796521283; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795916486; x=1796521286; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kSj7pDrXAP+/hvwKTbkrZkuMCUjQH8GFPL5O5FPIsdA=;
-        b=FLqcBrwRjkCsFDAoxY+Jq25zu2n8crRBGSjVVEbPeQHCDuDyMCIgyWj9zup6mXnErC
-         yGSmoXAL6c3cq6w1peSuf+18j4QqE4RtfKbS3oyoXQtBzyhmKwFst5ygdrtdOMvp+3On
-         nmMySgh5mjulBHHtoc/jNd0/NJeqV6jPl3velxsg0V5vh2NC0CwICjPkPp31He/ETxNB
-         ZLNHs/MI2V66Yh9W0iCEuFtrByrlCp5kSBqJcNSaYopSqvf8xe/fBEbD3TccaCzfF5CN
-         eL40HJSzoBg1I32U7D0L34JO5xRASo0DbZri3X6Qap9/GAcIN23MNHnbsncky+ko2+AH
-         V5jA==
+        bh=ChKJU/7Zg4pnTyIde2snYmQqgqsrup0Flm3eWi4Vvhs=;
+        b=vev8BM3dK9Gi38kFAFwIoQfv/hZyeYIlG2yZb/aqNRzpbnTKf0OOGKg7EaLuQyKZxn
+         L9RvEHOJJ/kAFFQ7O51dkoA05nzPO9tAzPQoC45Rt6RNlnpZlYsTcHaeQQUGbuLe0/F6
+         qZyubuqN2l71YV0znroPeypwuNNgc4Q1v7MHwiOzv2sT8DQzbLMbQ7f6Lqm1ik9EhaDl
+         wRgB1wm7wlGoXMV6mr2GYW2lCl9P+iucWSyK7WkzriTS/oMTg96nlrv+1/1g57VHL/GD
+         r0QEvMDSBgUqBm/OHpioHOcl2krGZci8abbariYEqk/ia5fFsjbKPxGlf+43YFZlEvNQ
+         YGGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795916483; x=1796521283;
+        d=1e100.net; s=20260707; t=1795916486; x=1796521286;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kSj7pDrXAP+/hvwKTbkrZkuMCUjQH8GFPL5O5FPIsdA=;
-        b=Y2a45ORVnhS21OxCTLIrCTUGEKqSBupnhX8z7XYyquuh+v2YGCZRQrIlEEqV4SejcR
-         aaMfjUf2M1+iteMQ+gNJXg5dgYq3HRqOhW0sQ05YRCJmGUjbg5rS+HUAbBWG/7oFgQwK
-         Kb92ShjrFUFZD7JWI78oysUOVxHlRisGfF/+bQRsxleWjFYZisDassDAMAX9LX6JlU23
-         E5HgPeWVOzmEG7RRe8M6nYsQ9VBp1VeeM7Z9cR9BZMirDvDVndg9NoDrAHb27HR3Yuad
-         8uu2mrJ7JCNHM6K20bc60372kpIzwDt3LCfLrxVOrqoC2vbNvIfPSd3SlYEt4NnbM9YO
-         1FIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGej3yOJoc+PwFYiMPh95FPbg9Jq/dU2AW7/ST5jYmQWQni5CL5x3iNEWg1dOGLKcYA+ky4a1/MbmV0QUA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/1oM9Ixr9ZZuKrCXY3TJJFBo9Me0NgyrtgGMefcBOI56Th7fud
-	Q+sclvyEGbu5LhJGUL405qqOm/6kMX5epAoXIhMuWJhKKOIwW1UQozd4
-X-Gm-Gg: AZFdTZe+uVCqAFZMok0Sj71zJk9J5hH67bqmbiZY/027e7WM9P6xFQAjAXgBtybVdx8
-	4cJXHbD9vUV1jPhnfUCEwXMAZvLXV5vmtQq736nI4PkCbH2myQbOERuwK0aGjtNeWrqKYyZkdRh
-	cfXMv1RpKfJMPQ1S9zE3tIvajUDVRlLxKKQimIJSi6p6+5zW3vnOzKU9y3ahO9tqz0welu9XMC/
-	OjbTT3ygb9kxluVFY882ZvOzMUGmBvsrlxOxhKgu0haxqRiEnVwPUNZ2oKzQhFk209Y8BPK23Rk
-	ymgWnwgJ7ccChZe/+gjmVWEl1AvbfGlZdqlHzwLbEleM4CED2IaEhNkHWZKtLfDKCPuRAVuAgFm
-	i+8IYUad6aABC4dGWnem3z6l2C+auiXBFaA6u2kQm9kug9SIBaOcu4lVjK3YerTG2GTv9s94YeF
-	FIHVjd0jlzNcbZgpcRCR6TfWqFTa/Ylci2FvfKvl6O03Kr6c1dL5Cq48fPiTgPBvfVPKwYgLL3y
-	FwFgWITrRbPLpahkPfEEuGz0MvL7xKO7IxxhUw/qeVJFLg8Jw1Rgf/L+Xc8NJlgY9u8QKnKVqzU
-	SLsw4WvzcWV4VR1qcGSiQ05VC9YqDSssV3og8snMmRoQuHVP/kWUh0Vuew4k8bZC2u50XRFb7TA
-	E9JHR
-X-Received: by 2002:ac8:598e:0:b0:55d:2f53:4e89 with SMTP id d75a77b69052e-55d76aef4c7mr552707481cf.71.1795916483270;
-        Sat, 28 Nov 2026 17:41:23 -0800 (PST)
+        bh=ChKJU/7Zg4pnTyIde2snYmQqgqsrup0Flm3eWi4Vvhs=;
+        b=iHRSkaaP14TDFgDq0Utwcd780wE+6EIA2jsvF/kGW4bb72jfMuibsU929NwXcc/L3c
+         OqnxpEZbLxPzODm9KOxY1BNuych0D314YxMAvmGJwqELjEAzPDj6WHhh58IS5IiuYRJ2
+         rrs42cgV06kYlt0g+STlZne1hAqJmjJ+f95IlrZRDh4kRXNi1e1NdWlsfX0Mbz2hW5Bo
+         +n4g+rzxk/WcTvK5bOzjLP81zOoKq3lyyxJb/CNaFSJxi6WnK9G0eKRxbsTzcAWERJiQ
+         suvWNLonDqIqxUn9F4f4yUKk80LVkvPqlS8NOPLIpgVqJi+A9xToFCIfJyk/xiv59QKQ
+         1ZpA==
+X-Gm-Message-State: APuU4Z/OWA6Rgr8Z8Ys7C7mQi8A+6EghfKEsljs1eO8+B3t3ce6FgKAH
+	gdlxqqXmn9jnp/B7l8k8saZ7w33/WLd8SCNk4udwtjgIJbULRYYCy9kH4o2u+Tl4G7w7yw==
+X-Gm-Gg: AZFdTZe2AYr/pDn1t/iz/24Jtusjlnek74bceO+9OibWMlELhgNLCx/q1/K87Sud17b
+	GaCIHmnYGj/EgI34DW8vOgGe0C+KvcmS8GY/tp5DjsYIIN5IyJt5urPUA82EpTGtChd+gTddikD
+	qIu974gbx2xA+4IKNEA98iauL6DwQjkuHj650H8bVjVi5wX0zH3pv3AOFkfm5Y81cIH2fmdx0S5
+	mSU3vsKlhY5PJ1JVLo2qbPwd0n714YvBLX8vZh8brbNkehEx+dHFt7tn8Bk3rx2FmrBFt7I5W+N
+	peVicFD2PP296JaXJ4Xd47V2DkdsHSZadOdnowCqxGwK6EiUcIvAnZ67w05lrjWFcBiIihMZUdu
+	1vZ/XIspdMp8Ee7bxKK+1mwdyhwbJZhI/6Fc+4ZINOg9V/69vj5EVN2D6cB/o/GdBLNTH0AizvG
+	Fs+6/rMkErEi2RLqosZhYf1se8WdR96ZN6Qs40Q2jQk7CAQBaVCpK5BZM96ikC2g84LMYvK6Lfx
+	VKSKWKvXGLLWStgimWlJ9o3cFFQ/0DEhO3klY1VJuquRCy54yNxB04RvmSDEetFjIuMdgaPpGEB
+	Yv0vyGOQDFJ2NR1iDWvLNSo0X0WHrgYYm2ONnwLcQ/QWerBfNJMriHb7B+L2lFCkARRR7ZjiBHB
+	qnTOO
+X-Received: by 2002:a05:620a:460e:b0:949:7792:1106 with SMTP id af79cd13be357-949ba823b70mr5211154385a.1.1795916486036;
+        Sat, 28 Nov 2026 17:41:26 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d78451407sm247792091cf.2.2026.11.28.17.41.22
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb4219c4sm2197453985a.41.2026.11.28.17.41.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 17:41:22 -0800 (PST)
+        Sat, 28 Nov 2026 17:41:25 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>
-Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
+To: netdev@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
 	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH] vduse: drop the stale v1 member from vduse_iotlb_entry_v2's doc
-Date: Sun, 29 Nov 2026 04:41:20 +0300
-Message-ID: <20261129014121.57356-1-ndokutovich@gmail.com>
+Subject: [PATCH] net: dcb: correct the enum values named in the dcbnl kernel-doc
+Date: Sun, 29 Nov 2026 04:41:23 +0300
+Message-ID: <20261129014123.57368-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -101,33 +95,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The structure used to embed struct vduse_iotlb_entry as member v1.  The
-fields were flattened into vduse_iotlb_entry_v2 later, but the
-kernel-doc still lists @v1.
+Two kernel-doc blocks name members that do not exist in the enums they
+document:
 
-Fixes: ebcff9dacaf2 ("vduse: avoid adding implicit padding")
+- enum dcbnl_commands is documented with DCB_CMD_GBCN and DCB_CMD_SBCN.
+  The enum has DCB_CMD_BCN_GCFG and DCB_CMD_BCN_SCFG, and the
+  descriptions were swapped as well, "get" for the one and "set" for the
+  other.
+- enum dcb_general_attr_values is documented with DCB_ATTR_UNDEFINED.
+  That name belongs to enum dcbnl_attrs; this enum's only member is
+  DCB_ATTR_VALUE_UNDEFINED.
+
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- include/uapi/linux/vduse.h | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ include/uapi/linux/dcbnl.h | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/include/uapi/linux/vduse.h b/include/uapi/linux/vduse.h
-index b7f8c04a0a44..2fb458ea7ef9 100644
---- a/include/uapi/linux/vduse.h
-+++ b/include/uapi/linux/vduse.h
-@@ -298,7 +298,11 @@ struct vduse_iova_info {
+diff --git a/include/uapi/linux/dcbnl.h b/include/uapi/linux/dcbnl.h
+index 7e15214aa5dd..820cef1c1875 100644
+--- a/include/uapi/linux/dcbnl.h
++++ b/include/uapi/linux/dcbnl.h
+@@ -290,8 +290,9 @@ struct dcbmsg {
+  * @DCB_CMD_GCAP: request the DCB capabilities of the device
+  * @DCB_CMD_GNUMTCS: get the number of traffic classes currently supported
+  * @DCB_CMD_SNUMTCS: set the number of traffic classes
+- * @DCB_CMD_GBCN: set backward congestion notification configuration
+- * @DCB_CMD_SBCN: get backward congestion notification configuration.
++ * @DCB_CMD_BCN_GCFG: request the backward congestion notification
++ *                     configuration
++ * @DCB_CMD_BCN_SCFG: set the backward congestion notification configuration
+  * @DCB_CMD_GAPP: get application protocol configuration
+  * @DCB_CMD_SAPP: set application protocol configuration
+  * @DCB_CMD_IEEE_SET: set IEEE 802.1Qaz configuration
+@@ -730,7 +731,7 @@ enum dcbnl_bcn_attrs{
  /**
-  * struct vduse_iotlb_entry_v2 - entry of IOTLB to describe one IOVA region
+  * enum dcb_general_attr_values - general DCB attribute values
   *
-- * @v1: the original vduse_iotlb_entry
-+ * @offset: the mmap offset on the returned file descriptor
-+ * @start: start of the IOVA region
-+ * @last: last of the IOVA region
-+ * @perm: access permission of the IOVA region
-+ * @padding: padding to align @asid
-  * @asid: address space ID of the IOVA region
-  * @reserved: for future use, needs to be initialized to zero
+- * @DCB_ATTR_UNDEFINED: value used to indicate an attribute is not supported
++ * @DCB_ATTR_VALUE_UNDEFINED: value used to indicate an attribute is not supported
   *
+  */
+ enum dcb_general_attr_values {
 -- 
 2.43.0
 
