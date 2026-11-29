@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961871;
-	b=Tcb0HHOQcZBYL9yOWtJc4BagxcO68+Hs5FXpC9Sqh4eRtoq8OpBBfwguWj5XGphb9r7H
-	 +anV1CG+JUAz7zbSNwcrzomgaUZ1MVimO0n3qkTDo0/KPhMKDHKsTfKEsdgvdJWV9pHTS
-	 naDrXjvncxp1Nbt1EuQjYGFQ8DpC9BgvOw40X79JnBQBAej/18qLrSNSYtwoU1I5eEWqt
-	 /DYLFeA46AS6PfnMVpcdPg/hBl+BzLTe+CxD96FRml4ynBoM3fGLyO/XogTlOkDIKNj8Q
-	 IsgfdggRvcVUWGmII8y3648DuQovbmBO/z4pORHTh1EoN6jx9bPQHbYn1uJ2vQe87OQ==
+	t=1795961893;
+	b=FUPtxckKaVM9KzzI6E6A5wA5NvUw+kIg1yg8EfyBVkD0vMMuPsiiRjV4x9eia61KCCiz
+	 AimyCFtY6vuwTFE6J3KBMIxHkH9MUpTHWLni1qXCQBu+o13ZDK6c6EIYzPmLy8Mf3XbYM
+	 KY/hbrMmUlQR0GC0eYHz3Wexz47Oh8FYxkh3CVo7ws614QD56rfxQYGoyy/H75xZzjQP/
+	 hj2qlhHuaH+BWPHIM7FIefnMnqpQG+LarWK8ZTTll2ZCDdtqWqJNKHpZ4NqnKfUVpNIjP
+	 WaxzuDQUSorzcvOhBJsbNDoAit48icv0bAh4zyozoIkoVu8kY9HVYh70FTvYQAJLTVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961871;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=imMVS1GGxFqX9mnp8lWzSxawqG2dIbB1jCjCHzktM4E=;
-	b=Pim4KN/BEMD2w+Tg3NWpPWkZAipZTlAT2sbn2oT6eSIEeNimh7H97wK+9XX7SSj6FOf0
-	 tj1cIroNXKW/Pw/Yyd8qWIkCzQsLioBC2/cqFezoB/jUrhzz7NtP1UXZAU4neMa8cLrKM
-	 yWbZZpR0iBwsoBK0NoH3Gwoo3CW0mc51IoVDTZTEZOgClQHIlj1Ymvn/MopuqmSEVzlxT
-	 PK3zeBRJVSS/JPB5SAmAvXgDirRp/xKIS+m9WBJ2DZO2Z2ShiGwYdwsM7iGQoMaCW2x5u
-	 l1VyQ6nEfcbup9VZBPAIhPm0VCj8mjBlpPaWBr8aMUO+l7f0woRFqPt1Tef6367wLKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961893;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=ksTUsk6ZPJh/lVMujr5J+YSZVUoXI0arP1HjXecSiQI=;
+	b=4z6EAu+0Z1Q+HSGAcKbg1dqEu53k/TZS2WRnDwqksj+uI+i+LD1FKgUkPHEHTlcNu99X
+	 UpAGwKL6OtOp7m/afJMCeWQSK8eusmM0CqY8lwRRURfYS5sOAhqs6kmOyzc6aQUpo+MGl
+	 LyFP/nLVGCR2eVstyxwvm+PUi8N7Y2m3g3lw6p4i3/3QSXfeF7LyxuhkwU8G7z4kn2iGP
+	 KndqqUfzYa3A0ziSjvbF/SxFjBwxRPhGBG2oxH8NCR9pntkRET3wu3weQ5P1lqHldlfTQ
+	 Hbhz61rnOVvCTU187maw8MZWE5TeBEO7Tmk8j/hqq8MewoM867txmzOfrUzZfGFUOYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jFDn95fV;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNvu9nb4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A497F606A31C;
-	Sun, 29 Nov 2026 14:17:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A497F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD55606A325;
+	Sun, 29 Nov 2026 14:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jFDn95fV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795961865; bh=imMVS1GGxFqX9mnp8lWzSxawqG2dIbB1jCjCHzktM4E=;
-	h=From:Date:Subject:To:Cc;
-	b=jFDn95fVpW5qn+LchIQ4ZXAQSbBmD1/Gm7zaWXfkKAsM+T/H8+btiAMmnD5o1Jp+h
-	 CIV0pFTxG1xOzYvqAX3XcrHvfEyvrsnvcW5vWVU5HUGKrv5uKJOJDD58ivKeycNunN
-	 cyA33+32KV5vd7dgycFxiWZwZ3W7fPzqJpnpc6ek=
-Received: from [127.0.1.1] ([5.195.0.150])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795961803t6dgaddyu
-Message-ID: <tencent_E3561AD45714CD407AEA6E39D1013AFDEA0A@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3Ju3wMHpsFSVsofmGtMUd+B+vY3cmT2WuQqJ55b0rSfq7JBp/1UvU
-	 MVwvfY4wA+WOQwooIvPRVvzDfk9RnFpRkwa7n1v+mZFpXdtaCWr+6lmxg0gAQC3wPNCJ+BMy6H+W
-	 PvIaheHr7WPKO8TP81BFjbD1Z1cShqU/4UvWc4HNXwC1+6V35QlZTCKBt3rGKHNzQTlN2vNiWiEN
-	 jOFl6EQKl+zq9FxmUAH55XP/wVWI6c3pCl3RXIFLQO+VxCKTbDkRMtyR6q/ZLzg5cLlyMS/8yhi/
-	 F85L7DfZS9E8AzJyaU9VAexuJXUPSo+gpyZ4kNPIbDq3joSNfAEIfwkwWe56u6ip+MaWzR4GUOdh
-	 t+XSvtjEgnp4RiczxWposbyFt5Bia8zYBHdUmlQ/vS2GJ3OZ2FtYVhE8eeMDRsPdThli1sf6QX4i
-	 dr01la4iDVHfJKTN/BtObzzaJgGBxQvu5GS1MWzEuPNDlBsN1OsKADlyg6RetRPFlkxxd3y76RFH
-	 Fl7Pmxxg0W3D4Byp3QhU4yUH8x5A8cJhgUIBf4NMm0f7ixeCyK59bB82BSnoM61+q3gYI3p0AduV
-	 wBSqJZBoYgBQu4KPILec4C5qsiR/p8D/IZpan0ul1jp0qHTjKU2NR9p8P34RCLvLmTV27Nd+xi3S
-	 ljBap0qrGL0Ecpkl5H2oTavmTb9cGR+N9IFyVEjEy8wVdHlRcnnuQTrHKSWMZuSLP7OtF0I96LQm
-	 6OOWt+j178kXbP8/EwChjgaji3YkjpQlIIBAKTQEaij5kZdB/rTAgaDi9m6jV+vqHJOB58ftjKJ7
-	 cjVru7DtsGGo4ulxYdNfQYJxKud7O5Y0t0lx31vdftgovgfcb3ZUo7/j0nsRnFbYZoLaYTr9MlUE
-	 Ya21vvfJkharII82Cr4G3NsS58tGxv26WY+jS+bZiKUYXSn6y0Ign4QP6qrpWGeCP4N4zB2Dy3/m
-	 PHkb/b+sueWY6tbD0ID+yCN6cIJVuvxI8l6vOVekRQ0A3s6K3jFECMYF49aQxXdPSVethYC54UQ/
-	 wf21gESO6fo8hnUSkPiztMVECl715NaVbJEfnPHwiGz3VDy9NULaHsK4qBfa/ZUUF3kRGv8w==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:38:06 +0400
-Subject: [PATCH 1/2] spi: don't mark the controller suspended if queue stop
- fails
-To: Yinbo Zhu <zhuyinbo@loongson.cn>, Mark Brown <broonie@kernel.org>
-Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jNvu9nb4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BA91F00897;
+	Sun, 29 Nov 2026 14:18:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795961892;
+	bh=ksTUsk6ZPJh/lVMujr5J+YSZVUoXI0arP1HjXecSiQI=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=jNvu9nb43PH8bbD9zf0jjvWJzz4TESvcfuM6UbyCTtIS6OZZculuFRBe3it9pEdJZ
+	 5ljeAezO4eXOtjeKbb3Cyxue6PTNWJkSrqQJbUBb2Mcm9hzTT55GIoTfKzf0nsxt0C
+	 70K7Ns1sMUcp9sXTANipbTrmMcFWZLLjWMiHARPEp3Ls9J5jdIpH1gAuEiq5PwclcK
+	 p1HgC+gKxyGlLfyTA4qCGLlfOCpQHOq1eV6PVt319eU+JlD8iSPFHZBnk06M+Exf2r
+	 ipBbqIGiziXm1EqAmTJUAQpfsxbZvjsBvmyL+6E9Bqq50rNEq081PIxzmODtADIISl
+	 aN8IQ3nj15KUg==
+Date: Sun, 29 Nov 2026 15:18:09 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+cc: Benjamin Tissoires <benjamin.tissoires@redhat.com>, 
+    Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+    Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+    Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: Re: linux-next: build failure after merge of the hid tree
+In-Reply-To: <awmTvGNur_ENfpxT@sirena.org.uk>
+Message-ID: <927q1450-20s4-q884-0o0o-238402p05rs1@xreary.bet>
+References: <awmTvGNur_ENfpxT@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,46 +59,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <a98d03272ed5f075ecf0.1.20261129141643073183@1298662399.qq.com>
+Content-Type: text/plain; charset=US-ASCII
 
-spi_controller_suspend() logs and returns spi_stop_queue() failure but
-still marks the controller suspended. Device PM does not call resume for
-a device whose suspend callback fails, so a caller that checks the error
-leaves the controller permanently marked suspended and blocks further
-transfers.
+On Fri, 27 Nov 2026, Mark Brown wrote:
 
-Return before setting SPI_CONTROLLER_SUSPENDED when the queue does not
-drain successfully.
+> Hi all,
+> 
+> After merging the hid tree, today's linux-next build (arm64 defconfig)
+> failed like this:
+> 
+> In file included from /tmp/next/build/drivers/hid/hid-core.c:37:
+> /tmp/next/build/drivers/hid/hidraw.h:30:37: error: 'HIDRAW_BUFFER_SIZE' undeclared here (not in a function); did you mean 'HID_MAX_BUFFER_SIZE'?
+>    30 |         struct hidraw_report buffer[HIDRAW_BUFFER_SIZE];
+>       |                                     ^~~~~~~~~~~~~~~~~~
+>       |                                     HID_MAX_BUFFER_SIZE
+> 
+> 
+> Caused by commit
+> 
+>    bed04b3b8a67d (HID: hidraw: Make hidraw.h private to HID subsystem)
 
-Fixes: bef4a48f4ef7 ("spi: Fix null dereference on suspend")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
----
- drivers/spi/spi.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+That was my mismerge of two conflicting branches into for-next.
 
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index f57f8d5c04345..747acf2d56847 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -3975,12 +3975,14 @@ int spi_controller_suspend(struct spi_controller *ctlr)
- 	/* Basically no-ops for non-queued controllers */
- 	if (ctlr->queued) {
- 		ret = spi_stop_queue(ctlr);
--		if (ret)
-+		if (ret) {
- 			dev_err(&ctlr->dev, "queue stop failed\n");
-+			return ret;
-+		}
- 	}
- 
- 	__spi_mark_suspended(ctlr);
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(spi_controller_suspend);
- 
+Shoudl be fixed now, thanks.
+
 -- 
-2.34.1
+Jiri Kosina
+SUSE Labs
 
