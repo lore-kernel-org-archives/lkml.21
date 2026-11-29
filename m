@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963116;
-	b=KTT8Z7cB7+tU3RCfhH1aYxOpWe0/dY6H64VOJv+Uw9yyn4yPA+Fv95pPdCJegso8RGjm
-	 bF/r1Tmwekh8MKvCxdoPhub+uuKUVEpVVLdJ49Mu15iDBMcY9t0nPDgMXzVBNLnp/mO77
-	 NU1q1tyk6PKvTTFIZxSqakv630J0L7vY/hzlyT9Fnz2JeOmHDvy+oIMUO5GNn6PWIwqWq
-	 hxPjWMUzfybDk1QLvl2S3IkInNmzSjMBtTGQToJUQ2aQU514EqO0KMKdvAPI5so0J002a
-	 ZJNnJd/K7SOb8hBXPu9Wyw8inAlX30pknjyKbHdgx7h0bJ1ElapiQRCT9tii4dcQ8wg==
+	t=1795963128;
+	b=3Zf+eRd+ZvO08F9LmYNcVKPsPO0afNcKAVl1h+/7pOusHM6td1EU++wfCD/YUBtkQ/mZ
+	 v/aFLG/c4CZT9/tF3L4d/Nvm4187/ItdjelluSXgPZFvMx1AiNKJfoNCDCdAxW8joTofK
+	 sfNiSIGaa4kPVURwatBSe4Kn0MAKraP2NNQQtSaisZfiHZcCJu/K0d1mTUdWxeagkadDU
+	 SOlRghw1Btka7lje9gvLmGcFoxj8gnPOmzfMn2oc0xMZasTBCe4DKtGuHqryN1ANZWpiZ
+	 fIFdQ02sCFuSbegCy5mO0Zy/QRj04k5LZiQrLl58Droz8jJc00xpf+E3xRIQDW45aDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963128;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qrazpSDmUqZmBzI85MTbGEO3hQxkAHF1sikeDvegTiM=;
-	b=P7b/4nnyE4FtJFUgCvOrgA+ZTH3Y5UPLb53mEM/HzlkvChchD2Qq/d7KOCrHNhdiZl+H
-	 IjB9CnM5P5tHNWDA4gBEPKJ8zX6+ee/gxgp5sazIZu+XPaw9lN7HZaHQQqGV6+POqpBGO
-	 llrR4n7a1HJRqzMB6npwiaKMO9KgYKzkJpJQWPJZSVvaSTEu88eb25M2Xqo0wujoXRT0+
-	 G6LytW+hjZp7cz2i7+c9JbaGysjYk/WzNep3XnxwHSjPC3Woh0qsCTMAgctWhZbvDTcfg
-	 V+sJp6x3cXVnV/RT0jHzin34aECSrQbRzd5jrskgX6HMgofu3LfSh9t0SBwnvD/kagQ==
+	bh=+Q3doZjgPwQWzRhv7Yu0nXjP4H51P5/WVdSZvCDASSA=;
+	b=iGDtQUCODRJWnmWKD9kDO2olKC9cHOe0l4ZF6Pw9s5wc9t/lUCr2NHgIzJ51q8gLX7JW
+	 Yb3BTEFbKG9J8CnybBqlIPliYBs/JMSkOn8RStkVnSMvUjc1wOS5h3/GBm4uZF06EQ0v6
+	 cnfKwiCopieHpFLH6TKFfZSC9NN4uqg7z//ywZ0xFkq9xx/6G5fA96L02Xqk3fsTGI554
+	 7MgnaTiM6/3WO4Lfa811ipO3juIpFJPYOS3vMhmTUeaccv5SIjSnZpkUdps20pTmqzLgc
+	 umv7EzO1E6TNxxD6jQia+DfxihOqNXn9rSFvEe+kag6bYgUoFC8BI+6yO/YpTeAxY8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYxGBmND;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hY/MzHr8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F7B606A31C;
-	Sun, 29 Nov 2026 14:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B857F606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYxGBmND
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CB91F000C1;
-	Sun, 29 Nov 2026 14:38:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hY/MzHr8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C583E1F00898;
+	Sun, 29 Nov 2026 14:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795963116;
-	bh=qrazpSDmUqZmBzI85MTbGEO3hQxkAHF1sikeDvegTiM=;
+	s=k20260515; t=1795963128;
+	bh=+Q3doZjgPwQWzRhv7Yu0nXjP4H51P5/WVdSZvCDASSA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AYxGBmNDwVO5HC78Sqm0JCsFZCozatgsFArbYA8mSS51RF5qqphYSUvMk7cDQDU+e
-	 Ftrw9xCWN7MP5pZJjQc6HsqWQWHwjXQENZksBL8TqqLAm2TAX4kyJLx89Riijaykga
-	 lVYRIV6s7iSFnANW2AvAk88Oex2CZb3FH0pzCkrVEq4VtoZKW2bSafjhyDc6K3tTZV
-	 h40nsBMk31E0hTezOCJwHsz8bnJ4J3UDwSliG41M/+ooB+E53DIXIazrtl0du8Wknb
-	 ++ergDkY/fYo7K9/3Sa5IUHOR+VAIT5ACM6r4pTsWknvtEr9JZlG3IIh4pmcD1o/LG
-	 G5pJKNYfSC1Vw==
+	b=hY/MzHr8TNh3bFdqqMrXqyvuMJ4DoG6fF74psqczg6YQoaK2Ag4K7s4dnwR8sENPD
+	 mGihr5wg8Uad26RpPYEZlP6NDd8iPJMv8uhwRncIi0ox1Y3TzEenUgQTNIjh/7qxFH
+	 cStXw8S3oCJTL0Lzs0aX06LOzyjuhNDs5JW7pn5bM3FvU6+3+xJRk4Q3t/jyDniT7F
+	 vL3WuDXuyPFIHUmOt9WoyjcEQET9EyUyP7L6IZXCbMpW/sR6/Tta+oWa/AHx+WbTdA
+	 aFO+pjSreV8GsuTwUXENIvSzdywsAB3W1OZP7AyhfL8wfsvZVLDC/FQd0G4K2pkwYn
+	 Cc/5IVm1GBJhg==
 From: "Barry Song (Xiaomi)" <baohua@kernel.org>
 To: akpm@linux-foundation.org
 Cc: hannes@cmpxchg.org,
@@ -57,11 +57,10 @@ Cc: hannes@cmpxchg.org,
 	linux-kernel@vger.kernel.org,
 	ridong.chen@linux.dev,
 	yuzhao@google.com,
-	stable@vger.kernel.org,
 	Barry Song <baohua@kernel.org>
-Subject: [PATCH 2/3] mm/mglru: test PG_lru before taking a folio reference
-Date: Sun, 29 Nov 2026 22:37:58 +0800
-Message-Id: <20261129143759.96221-3-baohua@kernel.org>
+Subject: [PATCH 3/3] mm/mglru: report root reclaim to memory.pressure_level
+Date: Sun, 29 Nov 2026 22:37:59 +0800
+Message-Id: <20261129143759.96221-4-baohua@kernel.org>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261129143759.96221-1-baohua@kernel.org>
 References: <20261129143759.96221-1-baohua@kernel.org>
@@ -78,69 +77,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-With MGLRU, reclaim that races with compaction for a folio can deadlock
-on the lruvec->lru_lock that it already holds.
+With MGLRU enabled, memory.pressure_level listeners on the cgroup v1
+root can miss global reclaim: kswapd sends them no events, and direct
+reclaim only "critical" ones.
 
-isolate_folio() runs under the lru_lock. It takes a reference, and drops
-it again if another isolator has already cleared PG_lru. That
-folio_put() must not be the last one, since the free path takes the
-lru_lock if PG_lru is set. But compaction can release the lru_lock while
-the folio is still on the list with PG_lru clear. If the folio is
-truncated or unmapped meanwhile, the two isolators hold the only
-references:
+On v1 the eventfds are only fed by vmpressure() calls with tree=true.
+shrink_node() makes that call after walking the memcgs, but it hands
+root reclaim to lru_gen_shrink_node() and returns first. The MGLRU walk
+only calls vmpressure() from shrink_one(), with tree=false, which has no
+consumer on v1. That leaves vmpressure_prio() in direct reclaim.
 
-    isolate_migratepages_block()  evict_folios()
-    ============================  ==============
-    folio_get_nontail_page()
-    folio_test_clear_lru()
-    goto isolate_abort
-    lruvec_unlock_irqrestore()
-                                  lruvec_lock_irq()
-                                  isolate_folio()
-                                    folio_try_get()
-                                    folio_test_clear_lru() fails
-    folio_set_lru()
-    folio_put()
-                                    folio_put()
-                                      __page_cache_release()
-                                        folio_lruvec_lock_irqsave()
+The fix used here is to make the same subtree report at the end of the
+MGLRU walk of a node.
 
-The fix used here is to leave a folio alone if PG_lru is already clear,
-before a reference is taken, as isolate_lru_folios() does. An isolator
-that clears PG_lru after that test has to take the lru_lock before it
-drops its own reference.
+Listeners for "medium" and "critical" can miss events they got before,
+since a vmpressure_prio() report is now averaged with the pages that the
+walk freed in the same window.
 
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Cc: stable@vger.kernel.org
+Fixes: e4dde56cd208 ("mm: multi-gen LRU: per-node lru_gen_folio lists")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[Kairui: Improved the comment]
-Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 ---
- mm/vmscan.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ mm/vmscan.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 60c416819c57..5fb3055a4302 100644
+index 5fb3055a4302..99cb209797b4 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -4802,6 +4802,15 @@ static bool isolate_folio(struct lruvec *lruvec, struct folio *folio, struct sca
+@@ -5511,6 +5511,7 @@ static void lru_gen_shrink_lruvec(struct lruvec *lruvec, struct scan_control *sc
+ static void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
  {
- 	bool success;
+ 	struct blk_plug plug;
++	unsigned long scanned = sc->nr_scanned;
+ 	unsigned long reclaimed = sc->nr_reclaimed;
  
-+	/*
-+	 * If PG_lru is set, the folio_put() below can't be the last one and
-+	 * free the folio: whoever clears the flag keeps its reference until
-+	 * it sets the flag again or takes the folio off the list, and it has
-+	 * to take the lru_lock we hold before it can do either.
-+	 */
-+	if (!folio_test_lru(folio))
-+		return false;
+ 	VM_WARN_ON_ONCE(!root_reclaim(sc));
+@@ -5545,6 +5546,11 @@ static void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *
+ 	clear_mm_walk();
+ 
+ 	blk_finish_plug(&plug);
 +
- 	/* raced with release_pages() */
- 	if (!folio_try_get(folio))
- 		return false;
++	/* Record the subtree's reclaim efficiency */
++	if (!sc->proactive)
++		vmpressure(sc->gfp_mask, sc->order, sc->target_mem_cgroup, true,
++			   sc->nr_scanned - scanned, sc->nr_reclaimed - reclaimed);
+ done:
+ 	if (sc->nr_reclaimed > reclaimed)
+ 		kswapd_try_clear_hopeless(pgdat, sc->order, sc->reclaim_idx);
 -- 
 2.39.3 (Apple Git-146)
 
