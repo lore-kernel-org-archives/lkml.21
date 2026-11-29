@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987366;
-	b=BVatmkZZoBSPpBt3TakPSlKaGG2hwsN8O7ehNjWlh9nB6NL8xWAX8N5heQNzNhcpp8bt
-	 QqwxplZQpUOFkNXu5ZVqMf7PT9ccPZqyMvLZhtfYLq0zd2Qfaevb5FdOlRf7dGc02GINu
-	 /YHvuoflvLl3j7lTO9sRnBQMkExQz3cft5Dh0tirgUYcN2vcLRRUmm3phwHc07fAKDkR9
-	 LvaLEH1ofxi123m6wbJTyh30qkxVTx03aPoPxmvVXkDmsu9n0bObcbThyB7SfCcMxCPJQ
-	 0U7ZBZqSlpUvlDclEQuNPjazf4V2HkIhQco1Nt41IWa+WfecJ0pFbGGGWPUf7WvndoQ==
+	t=1795987399;
+	b=FLJJ+AALHQGm2Psn4n3Xf2qeiNeqIGDAtoCisbZvp7K55Ug5m2PSXYeirsBreDrKsX/9
+	 n2v1RKR+W6T4hs8Pq0jhZBDcbNFPNoXkOy5sapwfA0vkrOOxrFoIgGbf31SrSbNP8dZYd
+	 PrTN8dn4Wn/axlKD2+FeG3fJkZ32gVcqiJcoRJQ4+g493QM8YPr+v17+AWrkDCzVRefLo
+	 hfHMgV6sgZnxcQWJRJduiqI8r6Tj7GmE3R6Dhu7r9VoK4wNWn0PpsxObZTLS/iJEfqkHl
+	 xHRgs6BDlAFSv3eeihJMsPVilEnO1xLpGpN2hoL//+Vbe5PRWLtTgxKz0SssXBhPkfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XBOD70DkDsqjJCrdSA5y5tXHdBATNKntCu8omzPhsgo=;
-	b=PxhkAjStT55k5Gwf45ep7Y1MxvTzNS2yeX5zrzhWqbYeVolGVIUFpQJGbmis4dfyXznL
-	 AjuzKl61baaDWqJDCaswH4CyMC1Qe8z67us83E2K1c3eeqmBVI+AzHF2Ezg7sUTvmtQLv
-	 NR92X7BoNNr0j3daRH6AKKFBOq+DW54aWs5V2d2D2OBeQPQ3jw6IN94Jnj2c960Q+O1c8
-	 OwtdlEBJoA/cSJ2QYhGD0tzj8bAQLSEiqOdJbKiP5ofWC0ni3Q06kgW6JW4OJkZMlcRcq
-	 76g8Aq+9Y3hLSsBvUuiMjWa1+xXfRgpKUyyFd8G7X7UwlZWTmUzlP8TGRv0JbWuEuUw==
+	bh=36ckgAOxHhtIN4RdTTBLnmFcQ1nPO9ZJdEKoPg4v404=;
+	b=4R30yi5uDvfrD6OZHVWJsCsmZ2ar7tq/9OssEWS3rgYqNJ6cNCjlw3kFTKEF2/9pD5gw
+	 NtrUNK39w4oFH1ija+X38WC2rL0R2vaN6acz18Wqe3KKr/8vC6fZaR3ianxG4myMcnQv9
+	 exoWjrBDcUZgRiZE1qeGveJppdnURTewR8C3/3u+ttrp2v3Zzj4EgviJu9W5QHPRkKBI9
+	 QPS1A9Ibi520j9AtDej2G8dyWrJvqoc9c+RZYKW9WYGmokMO4ZrH2gJFKFpYXmbzhsRF0
+	 8rFQG/sL8SG71GkPHL3e1VDsMIOHKAkl+sLHGjwF7mbA6MPK0NINAsAY/M6aOf3Ostg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xB9EEpZK;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NjkmAn8F;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E86A606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:22:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E86A606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B11606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 21:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B11606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xB9EEpZK
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1492452366b.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:22:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NjkmAn8F
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso712093466b.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:23:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795987364; x=1796592164; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1795987397; x=1796592197; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XBOD70DkDsqjJCrdSA5y5tXHdBATNKntCu8omzPhsgo=;
-        b=xB9EEpZKtF+tffAIgyCqe7fwkrLQz0WbWSZDlyAjbWzvYhbV0PbIzY4FZEG2VY1gro
-         ale8rp/OJrcC5iwns2TJP3bWfz2Q2x8Xy9WGEZurLYd1Qf+UIvTtLvsd9JfT3qnO13k3
-         YKgrFki2T+wC7gXdWtIycK66V3Q7fJmbaHCIApnCTLTpyRkGeQvPTN0gkWuNDN4eUriT
-         GChCu9/zK2razQN5MKrr6fEZdEUFdHKEQY1ro/F4sgNUr2njCIwto5f+7Fkb2UOcyAc+
-         PohritDbqljBJFSKyfQenYxOaMm9Cey9OY0krTPUvECXBDpxgkM7jOqSLLpTLDywQ5cm
-         DewA==
+        bh=36ckgAOxHhtIN4RdTTBLnmFcQ1nPO9ZJdEKoPg4v404=;
+        b=NjkmAn8FrAddeb6+XrX1Fzy9tTuL+YOqe73KrSoXifPE6+33Fp8R4HN1tOauwF4vUe
+         ezA1HzTS2xhKMD/mmNTYAynihWtm+NDkzqG6fWE8izNL7c8hburAlhNe+orazVhVh/pb
+         Xn2WGECWn8z0hTl+Cee0PE89MEtWOi70NiMDyMo8namwjBFIBKMCrNJ8Z/FioNdg/pdu
+         y+9l1oBcdobtQx1O+rnpEJtLKb8mphGy2g0iVSxzQ+fY56yxgRw1TQ7AagtmbKfBRw61
+         O7o+++6PDAESASle09hgIE0033EM+3+Y8KbfkqJ/pVrz9OqKXvamEGlrud1p34hbUNOq
+         lo0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987364; x=1796592164;
+        d=1e100.net; s=20260707; t=1795987397; x=1796592197;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XBOD70DkDsqjJCrdSA5y5tXHdBATNKntCu8omzPhsgo=;
-        b=ojsIgwdHpN+XpmQV37nDtm0E8KGt7Uu2tYqyPYLCiibkQcJtPJQ0YCKNiR8Risuild
-         u0YUODXHhYcBzYPe/KI70uX5ZcZbseCzDKCq05sIGaSehDpC41TCQ9lzTFbMubmw9F3V
-         IErrnWaaCSrBBrL20LIa5bYOQAAQPcNX1t9Cboubs+85JY5O9+wHann4vsZhOfN94mUS
-         WXJ+R/9dQ0n5Ak5FupPyvtKxdv22XbqRhz6h5bP6J42pZGnVDmusTz+FsT3/vxKTz4yB
-         wiNPCSehz6O4CNlJzn9wK3jdwiVaWc60lN81PKQOqHg2/Ihupmw+yuy0KH9AfUeWNL4U
-         cHUg==
-X-Forwarded-Encrypted: i=1; AL+hErGpm3n8d3RfayV/8m6dkOCbfNS6hQvAA6yhXl2QbILAz+QNbhRsVofZb7KSPS9kaHk6h0huOEJpji5et1U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dN4HKIL9ciF0Ntoiw3lCurX5yv/byf0OTuGdqo4PhAi85mA1X
-	t52PIUu/SeWUNYtTh6FaeC99XXamEMXRUqGuusq6CvEq3j2wb9wSu/Z/dI7hFWPX5Q==
-X-Gm-Gg: AZFdTZcBepCflyvT/+2kTIHN5RrIVWsNo0tKDij+wjYkldjUWjsg6cnA9aiEUVL/jH3
-	WqrTG+D+Pq6wL70lj0t5iSWD9OL8NbqqCxDisqomOQxJP9QrueWSt+OMU6pqqGCI6qxVVIWhcN/
-	H4ajVEg/tg91ld0xMAGVa/pMeG1tfzjEkUmlo3Gzrnl3LDXsKtgsztSueYs8FFAOmUvpJBariVp
-	4gugnUrfHD3dnQI9ntRRoHCGgxYeaXWMhDMQOvA8t9Ft1qzp8kvw6vfsfl8XRUMPyehofxc2pgh
-	KwIPBmZa+Gy12j7vFcbVi3pBdGXCybAIAhhRpovLSE6WeAs8vdJKmwJh/9hkKWjAmIrgPeOnJkA
-	Vt71ssAjejKoYs4LgKl/nLn3t4s1BG/0KVUTa5NZKAgjDa9j1lhNqzMw/r9q3hicA5mXWwPEvWc
-	jZocUUFEmKrPcLeOgaxb6IsqUl8/8mzFcogHWK1anmEHtqLu+6KiQs+r9jZl36GdkIc4hzvS6we
-	cZPMpLNnXCLSI8F688nhenntEiPj0qKrgb18piAfGD32074CIodzy0lFBR/Z3UR49vqoZ/huhzB
-	ELlWFfnA23d5O7YGAT8iv2My354kmEXV1ayJwqs3WPwUl2Q3A87LyAqdepKmhisPubH++Op3J4C
-	UiGIKkM0s6XhUYRSdeoSMbCTI29697vn+fpkE+spxZAutKtj5QbDOAb2ZhInBZX5e6n8cW6cF6M
-	ct7BlT4/5FXi/3bGT0d90KiRRBc1bWH+n63BuKwcfOQlG/d3/PunSGM4jDPHA990f0EihMLStgR
-	sm/CSjogQn90YTMSosu9ZiTE1+TfJbf9hx302la1Bvva4syzonxbdMtrT9jYHn4tc0RKYCX2Amh
-	ZnmR1Gi+5dxm
-X-Received: by 2002:a17:906:688a:b0:c41:4d5:e97c with SMTP id a640c23a62f3a-c513aaad0b5mr1877574866b.37.1795987363504;
-        Sun, 29 Nov 2026 13:22:43 -0800 (PST)
+        bh=36ckgAOxHhtIN4RdTTBLnmFcQ1nPO9ZJdEKoPg4v404=;
+        b=wuB8ddcWyAepdq8ZPxfoCqjI26ualCoaPuImG0ccq9UjWIbnxNp0hO/+K78Y0e8CeY
+         bEin4ydq6T0gCfxxj6B4Z3wsrkjyCmzY+XP8G/zFSAd59rRSwfFHDr5ZV/4k6e3XPixb
+         QSqTJyXvZlZVQFaUnobkxzuvxNfJxEJbZgfF38SB7dcSUp1ATdVh17F5Ru7csQu3I64C
+         ZMAbbfK+E1CXn7xfTpjiUrLf+LTwYu/Ci14OSxVpTAh9yq1g6o0Ht9fi01v7iPGPhBLU
+         1BItnWnm7nEj2ij2qcXCYtk4LERM6W4Sis71FNdUexM5hDF+GC0uqvZrMjgLFFCDx8tk
+         ashg==
+X-Forwarded-Encrypted: i=1; AL+hErFYok5bCtYc/SEoS1rhhU5yNjXV4W8LZwtZNotkeVK2oisv3pv00gQh6g9JNX0PwypHcJKeRdAQVhoZLLo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EYn5xtNVsnHPUSF+yoxCpKmgbTdvUnb6w5ushj4+biA2scUBi
+	/XXQ86AmU1hrafNdn9m7bP3d4DSLKXPNNBHYXSvOQaZjuhRn92Nv33Q7s4zTyjBmzg==
+X-Gm-Gg: AZFdTZc953MCsIgnSL3a/5IRZiiKYQiiBZllBRV69VWBXZhO4JlL/oaWDTl1DX/xgnz
+	DaCcWN25zd1+RSf98yzpjwOlHljMOkY7d/mZR/sofGw73o8zB6YgNKGzUMKDvzq1jchGq0DgDYx
+	DUOPUFRLioTAsCZ2cpvgOut35IGG4voaqY2yjjqEdfwYETWNuTU/obcBZfbx7NIE/CkSYCki09R
+	ZkUxkUd0n96w3Tv71yRdhERZpJd55m9tcb9BuUJrPEChgFS9P2TrPPgHPSXrA/MdLdFV7GPW7BM
+	EgN3sARWFctAryfjIMvjb5vhFbG8wQlNWqAqXh6ehESkcPUKk+S7wl2bwEYPJcU1NWkQa+DmiwL
+	5KS0xfnyuwUpQpvlnVW+mPvwY7vJZXwUzPqpfB0u6K9Ik2VQ/NPt9ihqZqovJvX+jIhOz5+EKnq
+	srAP1VBljPCfcIZbbvN/iLJ3OY5Pyj8d22UN17Etdhy3ZJI922Vj1zmzpzwixOkqltcRij5wWoF
+	zbfQGzBNbdo/NxClkhmwC6PW23y5q8WnpFutNf6eapvgEl5QC5YdqV+iiv5a/9MbtdE+EKZsVtL
+	hP53+qmKHZDi3sQKSEe/ceRh6UvFyUvjIfrVsUAbz8z2BfEMR5ovnk1+ztMDOaf+kC7KVoYTTaj
+	PdxtgvfJ9Z5r538aajP5CaeC1GHQtOBbZopov0h7XKihvsbOg7UxG3XVdI2ZKK06JFPaJxCdfHz
+	gDhr7cyaYggUF/YlTbwC2BMqyQHEpOoTgvfvZCcpPuLRfaY9nWX/FoPnJzB4XeGjnBev1XeYecr
+	IkQszIJ0qguNwaNWiIVIi11X3VbLHrNy1Q+O7ZKbCUTUdZ6V//cqLqD2qTufVCIevvl3MgQovuB
+	IkDOgMtScufx
+X-Received: by 2002:a17:907:2d0e:b0:c51:e820:661b with SMTP id a640c23a62f3a-c51e8209357mr394582066b.27.1795987397299;
+        Sun, 29 Nov 2026 13:23:17 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1085343866b.11.2026.11.29.13.22.42
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b022e84sm1096544366b.84.2026.11.29.13.23.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 13:22:43 -0800 (PST)
+        Sun, 29 Nov 2026 13:23:16 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>
 Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>,
 	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Yuqiang Sun <izaiahsun@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] mtd: concat: include <linux/mtd/mtd.h>
-Date: Sun, 29 Nov 2026 22:22:42 +0100
-Message-ID: <20261129212242.3471386-1-julius@bairaktaris.de>
+Subject: [PATCH] mtd: virt_concat: join the parts in part-concat-next order
+Date: Sun, 29 Nov 2026 22:23:16 +0100
+Message-ID: <20261129212316.3517322-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -104,46 +106,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 59509da0cb51 ("mtd: Move struct mtd_concat definition to
-header file"), <linux/mtd/concat.h> embeds a struct mtd_info in struct
-mtd_concat, and its declarations use bool, but the header includes
-nothing. It builds only after <linux/mtd/mtd.h> has been included; a
-file that includes concat.h first fails with
+The partition that carries part-concat-next is the first part of the
+concatenated device, and the partitions it lists follow in list order.
+mtd_virt_concat_add() however appends each part to concat->subdev[]
+when its partition is added, so the parts end up in partition table
+order, and mtd_virt_concat_create_join() concatenates them as they
+are. When the partition carrying the property is not the first of its
+chain in the table, the device is assembled in the wrong order. With
 
-  include/linux/mtd/concat.h:19:25: error: field 'mtd' has incomplete type
+	part1: partition@0 {
+		reg = <0x0 0x10000>;
+	};
+	part0: partition@10000 {
+		reg = <0x10000 0x10000>;
+		part-concat-next = <&part1>;
+	};
 
-Include <linux/mtd/mtd.h> in the header so it can be included on its
-own.
+the first 64 KiB of "part1-part0-concat" are part1, so every access to
+the concatenated device lands at the wrong flash offset.
 
+Sort the parts into the order of item->nodes[], which holds them in
+part-concat-next order, once all of them have been added and before the
+device is created.
+
+Fixes: 43db6366fc2d ("mtd: Add driver for concatenating devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 
 Notes:
-    Found when OpenWrt's out-of-tree mtd-concat driver, which includes
-    concat.h before mtd.h, stopped building on v7.4. All six in-tree users
-    include <linux/mtd/mtd.h> first, so no in-tree build fails, and the
-    patch carries no Fixes tag. A file that includes only
-    <linux/mtd/concat.h> fails to build on mtd/next with the error above
-    and "unknown type name 'bool'". With this patch it builds without
-    warnings at W=1 for arm64 and for UML x86_64, and so do mtdconcat.c,
-    mtd_virt_concat.c, mtdcore.c and mtdpart.c for arm64.
+    Found while checking whether OpenWrt's concatenated flash layouts can
+    move to part-concat-next. Reproduced on mtd/next in UML booted with a device tree: a test
+    driver registers a RAM-backed MTD device whose 64 KiB blocks hold 'a',
+    'b', 'c' and so on, and whose partitions p0 to p7 form three chains:
+    p0 -> p1, p3 -> p2 and p6 -> p4, p5. Before the patch /proc/mtd lists
+    "p2-p3-concat" and "p4-p5-p6-concat", whose blocks read "cd" and "efg";
+    with it, "p3-p2-concat" and "p6-p4-p5-concat" read "dc" and "gef". The
+    chain p0 -> p1 reads "ab" in both. mtd_virt_concat.o builds without
+    warnings at W=1 for arm64 and for UML x86_64.
+    
+    Yuqiang Sun's teardown rework [1] and James Hilliard's retained
+    concatenation patch [2] also keep each part in the slot of its node, as
+    part of larger changes. This patch only orders the parts, once all of
+    them are present, so subdev[] stays dense for the put and teardown
+    paths and the fix can be backported on its own.
+    
+    [1] https://lore.kernel.org/all/20261103143953.69642-1-izaiahsun@gmail.com/
+    [2] https://lore.kernel.org/all/20261115-submit-rawnand-retained-handle-lifetime-v1-v5-4-cbc49c5c5e74@gmail.com/
+    
     I used Claude (Anthropic) to help write these patches.
 
- include/linux/mtd/concat.h | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/mtd/mtd_virt_concat.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/include/linux/mtd/concat.h b/include/linux/mtd/concat.h
-index f8d4d6ac1..337769b4f 100644
---- a/include/linux/mtd/concat.h
-+++ b/include/linux/mtd/concat.h
-@@ -8,6 +8,7 @@
- #ifndef MTD_CONCAT_H
- #define MTD_CONCAT_H
+diff --git a/drivers/mtd/mtd_virt_concat.c b/drivers/mtd/mtd_virt_concat.c
+index 6abc88251..37cac1ba4 100644
+--- a/drivers/mtd/mtd_virt_concat.c
++++ b/drivers/mtd/mtd_virt_concat.c
+@@ -284,6 +284,30 @@ int mtd_virt_concat_node_create(void)
+ 	return ret;
+ }
  
-+#include <linux/mtd/mtd.h>
- 
- /*
-  * Our storage structure:
++/**
++ * mtd_virt_concat_order - Put the parts of a concatenation in DT order
++ * @item:        concat item whose parts have all been added
++ *
++ * mtd_virt_concat_add() appends each part when its partition is added,
++ * which follows the order of the partitions in the partition table. Sort
++ * the parts into the order of @item->nodes[], which is the partition that
++ * carries "part-concat-next" followed by the partitions it lists.
++ */
++static void mtd_virt_concat_order(struct mtd_virt_concat_node *item)
++{
++	struct mtd_concat *concat = item->concat;
++	int i, j;
++
++	for (i = 0; i < concat->num_subdev; i++) {
++		for (j = i; j < concat->num_subdev; j++) {
++			if (concat->subdev[j]->dev.of_node == item->nodes[i]) {
++				swap(concat->subdev[i], concat->subdev[j]);
++				break;
++			}
++		}
++	}
++}
++
+ /**
+  * mtd_virt_concat_create_join - Create and register the concatenated
+  *                                 MTD device.
+@@ -310,6 +334,8 @@ int mtd_virt_concat_create_join(void)
+ 		if (item->count != concat->num_subdev) {
+ 			continue;
+ 		} else {
++			mtd_virt_concat_order(item);
++
+ 			/* Calculate the legth of the name of the virtual device */
+ 			for (idx = 0, name_sz = 0; idx < concat->num_subdev; idx++)
+ 				name_sz += (strlen(concat->subdev[idx]->name) + 1);
 
 base-commit: b3b86fbd14b98c6a1786308ba0ecd666827dcb0e
 -- 
