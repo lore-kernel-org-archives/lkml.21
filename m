@@ -1,65 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795934138;
-	b=slG+ZVlWncDuO8GbYMgWpx8uA02fO6Syb5PNmoO/aDbBjJhZ1MiGRmC+ep1hXc/0QvoO
-	 Vq+09YoGJGyU9FOuNlyuUpN+bRKdUBjjsZs37czLJaz9H5M31oskjHaC264fXtSU0/F0P
-	 WzsMCd1cMOpgexzcmNLd+xlH9VzFJfNIv8gOhduWkshOUNBxlG2cQxF2gV+lx5QdxxOmn
-	 hcfpzxsdTe4e0xUFpU65gzZ+Lqy3C4CfKWEUEIivX6TZ0tRlrKeMhEWQvURGDno5VJ+Gu
-	 /5JZL6jcX7LlW09FkxEcswkVwouiuAMsoMmFhEb5+2Y5t01ZhmRr4l9VWkRRMaRR5zQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795934138;
-	h=DMARC-Filter:DKIM-Signature:Cc:To:Message-Id:
-	 Content-Transfer-Encoding:Reply-To:From:Subject:User-Agent:References:
-	 In-Reply-To:X-Original-From:Date:Mime-Version:Received:
-	 X-Lms-Return-Path:Content-Type;
-	bh=6sasA2k7ddisIa5FAD9e5ycGHIZb+wPz5224YWiEexQ=;
-	b=j58+dKCFnHjJp52HOfF6C6epFxD1M85COHhP3nRmyYgnuM6X2/cQNZYo4IrS4u6WD1tr
-	 cYd8SiRUesP22/LFUauijiZpiqxjbbSiZvDL6zTW9+7jVFMhCWvkHunOynkiotWOzGdcj
-	 +fER4p8/iCdvLnlV/lqJKShYBJpktNfzuTGFme+FRYtMzOV6QJ+XunZS5mOKclt7w6q1C
-	 IW0V7JFNoTPGlR+yy2wBRcZCxTuiG74C8xlh0BNIdE+Mu3hNz+4oDAqZGMo6W2U0fTDD3
-	 aBX38hmPwbF/auCKqgG7GtJ6v3mQ2ExKcuaoekpVmkZ3r/S8H5VDMJViYIEwkqSiQSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=cliGTQcG;
-	arc=none smtp.remote-ip=209.127.231.16
-Received: from va-2-16.ptr.blmpb.com (va-2-16.ptr.blmpb.com [209.127.231.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795934391;
+	b=tD51tDtArA4TMhg8f165oBqzWOy0dOwT7jtR2FDMjLKvvofF6ghL3K1bRBwHsHByZY06
+	 eSfQs/iR6CE2FRa4jvpHGEljUAc0f9B2WB3W1vUaGoTqydBdetCEICEr5udXK4XjPbROL
+	 D6BpamsI4ZsV3w8Gg+Oe+lXuOeB6jp51naMb27xanR1U1ybZi9aLxPVHGTMEZI80TvgH1
+	 iq4qiTnpsYeC70IJ9vYYsupaC34gb7IjvLbcpdDGJbnGKs0FBrklBqL9NA3Sv/nz7aTPx
+	 Z6cXwjMVJV9XkAzo4T8dZDjrQ3PH/G03H2cNiTF0Mixx2YhKcLd8CE57lCRtnFEzGqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795934391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+	b=LqYV/8TOeLp4ha3MyvdpCaewshy49IsSspSISfD7qG2cnfZ64GtmiItCxCDc5jMMxIaO
+	 5MMCrjNOwIdyRELsVAovSNUCFTrRKJnTZpZUcCthyMj/kiGcgHW3OOEtVW1fdmOOIN8i7
+	 Kt7097p+PCX0xNZjDfFp1e+71oIh+fjHxP5YNIAoJbDzUyX4yH+P042qzhSoZ+j73EBuQ
+	 KHmeWKrKg6zUu196rXLXKvq3b10d90kJwCurMICOrOVc0ROx4/u1XY1oqqK2H/PE1Zs5h
+	 JsKyBMxla/MKEEAmckTy0NTMUEQuG2EEC0Z6+AR2An6qzuMwtxMIvfxP7zVqKRyArfg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ucCUgZHh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B726606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:35:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B726606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AC5606A324
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56AC5606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=cliGTQcG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795934133;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=6sasA2k7ddisIa5FAD9e5ycGHIZb+wPz5224YWiEexQ=;
- b=cliGTQcGsmHeAgp1UUPlerhthfctiiWDjrrylbXVNfRzm0+Pq0rKkcVNhvECwo5RhPmcyC
- z6M2KFan7kHgRRfFEQ4cyqtd/EnvQ5q867PPmEpoTLo46rcn9t5+BfBpFgUeo/KxaWfKsB
- BmMDzb4A86PRcfGt6qQnXg58yqXaiJstnyfJ0KUfBYtBIkGg57ZqZUF5twrHeIloEUZktu
- YUlknUjENx1UtiNm2CS8sNcfdb5IiFDQ2Pc7/9Trp0c9qUBvrwtoiJx2ISJGwiWfdN/EHt
- Nnu3Lc17CsfQsOwFSuvmHOx6JzEICoZbc+1JceNWlMHlXHfGalfucTY4bSjofA==
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	"NeilBrown" <neil@brown.name>, "Mariusz Tkaczyk" <mtkaczyk@kernel.org>, 
-	"Kenta Akagi" <k@mgml.me>, <linux-raid@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-Message-Id: <40d81b93-e71e-4ed3-894c-bcaa4985b7a9@fygo.io>
-Content-Transfer-Encoding: quoted-printable
-Reply-To: yukuai@fygo.io
-From: "yu kuai" <yukuai@fygo.io>
-Subject: Re: [PATCH 4/8] md/raid1,raid10: fail held writes that no working device has
-User-Agent: Mozilla Thunderbird
-References: <20261127003231.1180197-1-mc@raidlab.org> <20261127003231.1180197-5-mc@raidlab.org>
-In-Reply-To: <20261127003231.1180197-5-mc@raidlab.org>
-X-Original-From: yu kuai <yukuai@fygo.io>
-Date: Sun, 29 Nov 2026 14:35:28 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ucCUgZHh
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71b45386310so4495716eaf.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:39:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795934390; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FJEdyW2wEVEoqfTRKreh+CMk7PvWaa5TbwRg4Er4OzxbhF60ewqfG4Bq+KtRpokSbx
+         rGqQh2h49hn1LuVyuocxLLoJve6dM9lW++vvhU6U9LSPZANdZZmPStB877Wyg+uYTvjl
+         w6IdONeA3g+2Nlm+3PRLq4QjVt4PpT9NLF/b9chvCldWuQvmPeYmXYhCFBqH27xopG4F
+         iKUADOGiRK/JxIQaWvOiOSLqeZF7wtMc2yZwZRKrwMP16ixt4N92ue7kfBEHkLYYdy0/
+         D+VdyLc4pprJWxFNr0R5bBTWzFEBwJhepRiQp3smRfZ59VBCwgOfhXZ4/wcsoENhsbkf
+         tPRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        fh=jBhSu4J3fuqkLtwHAMuzH/d1iEGeouXl9U0OSiTPVe8=;
+        b=m83cq0JTWSa+tg3pIpgfdbuWBl7u3/SoWoZRsFf2dRh+JQhV/nhKGboMzG9Uf4Irq6
+         JVKFjS13O97UaGC7UzcwvQCjbbCsw3xcm4WAtY7aFaO529IxtEqupZHSfQyvvfeXhlc0
+         sIiOItyyedYln2JJXVC1v5leZ1PE35q6iyW8qAVsS31phBTB+qfn4TseNGL0O+8phbpg
+         k+A+PwClL3+Ru7djn+HftTGQPeQ1MMgM4fcGV9tVvznsg7WVc7MY+Xvn+DdyK025p82i
+         bUyjgFcAvZKMHj4K7hif0PAdqo7k1Xwc3WCfG6r3wIJobSUPLyVg+15/S6SgLvlirEdB
+         lArg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795934390; x=1796539190; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        b=ucCUgZHhVkDNgHDiBK4NF6pQ4QlHIS1FS02Z0cuhAMJ81TO+qzwb9Q8IAGFyoNudvs
+         HgjUqgCXJycHqp6XXge3ohc3Pkg7YMyFjug0H/5odDgqw4SD/uOImq31Rll9+B8TltkB
+         iAnAa5WFgC0oWDgBsoDd6kiCwRg7IDVMV2Zr0huCcuSuz3FK6nx6b3JVcZwkKJETi9JJ
+         WDS6b4yI5gpej18KqPqncJman4Zt6D9OeYumeFDOf9pOE1TN4kEYJO6EJ0d3K3Cn9V6a
+         5TLu8r8HctdJfodDeJUkL87+/TkvWI8H7BjeBUgLP9Yjbw8z8ge8meREE01BZUDqlVQ7
+         wctA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795934390; x=1796539190;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wPPlATwLj9qFxxPTr2592Ij1tryUz3gNfSOejGTb1j0=;
+        b=RTTtewFJP0UhrAf7fDqLk5/AMvC+qyfRAtu0MpxAKo2IO7rjuNTpLSBmipE992PS9t
+         jhHeeyeWDqM0A9LjjPGJoRKvXuyjehndy4Onq9ySbnTuf02CUGKDR/BRIn5C+io2pN93
+         EptLNcrsmO+YuBW+/jz8hQaiBbxqw3wUIA82ahL55hDF84k1pSH2EszdG8W6caIxX+7J
+         PYRKq+AynPAvcyoJ6qtYw8QsKfRDnsc0JeUK3pGwNoIRT/E7tU6KZR7D8sWM3ITDRF5U
+         B8lF0Mil9vmMG9vaf6Enyg1uzrBaXr7oHbeARyXO3G+MohEPNnkhuJ75b2W/NsjSOHPa
+         tQvg==
+X-Forwarded-Encrypted: i=1; AL+hErEs7xCp+XRd4kzqcFe3rOHpqwcpMiFe8m7yuCh/G0q1x/dBMKgx+pVOubE1L/t+syNyXHUsqc5JBlLMCNU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZlGzWaPKh2R9FjE90q221RZZYPkPglQPdpqChcIB1cS+6o8or
+	Wgulgw0GTubWIyNiM16ViUEqETXUZJyUM95A0lpH1KalpWMNQaB0j3sZWjLaecwoPn5bTPN+7JM
+	ed55Pj/7BRL+B8LtB6AUUtE8G+XH6Ozk=
+X-Gm-Gg: AZFdTZdeJBrxlWdQQMhciU7TTNkw9ue4nQXSGw4Iygk1VWqTFOEsyYRqGvvUxB78fkB
+	wJhldu54Y+HpvT+OeF9s/5iGiZOGMCfiSslx7mZZ7y5y5jBib7NUiTqzrc6Kwy6udGTFkGNNNDU
+	15pFL6YWu6dkpk8/bgww+seQhWHY/slbnTvKFL3N4CFnxYksV6L7qTdD0Ul0TypJ/RL3hz4JQpO
+	z5F2eOiWyKnQsfjmmFzqmUtumG+/d6YAvVGUk3LKjhWvz7xDB5KEl3dqsTcBy1YOrfnDloSJ5sG
+	FMeAllMSo4rD8qYBnXLcT2waFABpwvzpYFllWxnHQRQtKhHS7n1MuIB2DZnPxMCoFaei5uMEl6V
+	rMOxu62DE0kfpr26Mo8nbPAyyARfsW1dZ+6F8aQ==
+X-Received: by 2002:a05:6820:4185:b0:71a:fb4b:a990 with SMTP id
+ 006d021491bc7-71b395919c2mr21462582eaf.79.1795934390314; Sat, 28 Nov 2026
+ 22:39:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,146 +103,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 06:35:32 +0000
-X-Lms-Return-Path: <lba+26b0bc7b5+9d93ea+vger.kernel.org+yukuai@fygo.io>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+References: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+In-Reply-To: <20261111163819.143147-1-himanshu.bakshi478@gmail.com>
+From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
+Date: Sun, 29 Nov 2026 12:09:38 +0530
+X-Gm-Features: Aa3M54o0rRDRrWx3AHDaizIOfyHKpiD1YFZ-gvG2siEhrcSibJ4QQj74iUNWGEo
+Message-ID: <CAGLmz9+PdyZbZ4u5UJ+n19nwoYKR4gOgVYMoogZ7CdmNG-=M2Q@mail.gmail.com>
+Subject: Re: [PATCH v4] staging: fbtft: remove unused fbtft_init_dbg()
+To: gregkh@linuxfoundation.org
+Cc: andy@kernel.org, error27@gmail.com, cenzhang@linux.microsoft.com, 
+	dennylin0707@gmail.com, dri-devel@lists.freedesktop.org, 
+	linux-fbdev@vger.kernel.org, linux-staging@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Wed, Nov 11, 2026 at 10:09=E2=80=AFPM himanshu bakshi
+<himanshu.bakshi478@gmail.com> wrote:
+> Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Reviewed-by: Dan Carpenter <error27@gmail.com>
+> Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
 
-=E5=9C=A8 2026/11/27 8:32, Miroslav Cimerman =E5=86=99=E9=81=93:
-> With a bad block log, a failed copy is recorded as a bad block, and its
-> device stays in the array. If the superblock write then fails on the
-> device with the good copy, md marks that device faulty while the write
-> is held. The write still completes with success, although no working
-> device has its data, and reads of it return EIO.
->
-> Check at release that a working device has all of the write, and fail
-> the write otherwise.
->
-> Fixes: 55ce74d4bfe1 ("md/raid1: ensure device failure recorded before wri=
-te request returns.")
-> Fixes: 95af587e95aa ("md/raid10: ensure device failure recorded before wr=
-ite request returns.")
+Hi Andy and Greg,
 
-Same as patch 3, device can be faulty at any time. And What's the problem h=
-ere?
+Just a gentle ping on this patch, It received Reviewed-by tags from
+Andy Shevchenko, Dan Carpenter and Hungyu Lin about 18 days ago, and I
+wanted to check if anything else is needed from my side before it can
+applied.
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-> ---
->   drivers/md/raid1.c  | 28 ++++++++++++++++++++++++++++
->   drivers/md/raid10.c | 34 ++++++++++++++++++++++++++++++++++
->   2 files changed, 62 insertions(+)
->
-> diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-> index 88bbe81c7798..fcdbccf6e368 100644
-> --- a/drivers/md/raid1.c
-> +++ b/drivers/md/raid1.c
-> @@ -2572,6 +2572,26 @@ static void handle_write_finished(struct r1conf *c=
-onf, struct r1bio *r1_bio)
->   	}
->   }
->  =20
-> +/*
-> + * A device that is In_sync, not Faulty and has no bad block in the rang=
-e
-> + * of the write was not skipped and did not fail, so it has the whole wr=
-ite.
-> + */
-> +static bool raid1_held_write_has_copy(struct r1conf *conf,
-> +				      struct r1bio *r1_bio)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < conf->raid_disks * 2; i++) {
-> +		struct md_rdev *rdev =3D READ_ONCE(conf->mirrors[i].rdev);
-> +
-> +		if (rdev && test_bit(In_sync, &rdev->flags) &&
-> +		    !test_bit(Faulty, &rdev->flags) &&
-> +		    !rdev_has_badblock(rdev, r1_bio->sector, r1_bio->sectors))
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
->   static void handle_read_error(struct r1conf *conf, struct r1bio *r1_bio=
-)
->   {
->   	struct md_rdev *rdev =3D conf->mirrors[r1_bio->read_disk].rdev;
-> @@ -2649,6 +2669,14 @@ static void raid1d(struct md_thread *thread)
->   			if (!mddev_is_dm(mddev) &&
->   			    test_bit(MD_BROKEN, &mddev->flags))
->   				clear_bit(R1BIO_Uptodate, &r1_bio->state);
-> +			/*
-> +			 * Fail the write if no working device has it now.
-> +			 * Skip write-behind writes: they completed already,
-> +			 * and nothing pins their rdevs.
-> +			 */
-> +			if (!test_bit(R1BIO_Returned, &r1_bio->state) &&
-> +			    !raid1_held_write_has_copy(conf, r1_bio))
-> +				clear_bit(R1BIO_Uptodate, &r1_bio->state);
->   			if (test_bit(R1BIO_WriteError, &r1_bio->state))
->   				close_write(r1_bio);
->   			raid_end_bio_io(r1_bio);
-> diff --git a/drivers/md/raid10.c b/drivers/md/raid10.c
-> index a38b95585e35..838ae71205c1 100644
-> --- a/drivers/md/raid10.c
-> +++ b/drivers/md/raid10.c
-> @@ -2837,6 +2837,37 @@ static void handle_read_error(struct mddev *mddev,=
- struct r10bio *r10_bio)
->   	allow_barrier(conf);
->   }
->  =20
-> +static bool raid10_rdev_has_copy(struct md_rdev *rdev, sector_t addr,
-> +				 int sectors)
-> +{
-> +	return rdev && test_bit(In_sync, &rdev->flags) &&
-> +	       !test_bit(Faulty, &rdev->flags) &&
-> +	       !rdev_has_badblock(rdev, addr, sectors);
-> +}
-> +
-> +/*
-> + * A device that is In_sync, not Faulty and has no bad block at the copy=
-'s
-> + * address was not skipped and did not fail, so it has the copy. Check t=
-he
-> + * replacement too: a finished replacement stays in its slot until moved=
-.
-> + */
-> +static bool raid10_held_write_has_copy(struct r10conf *conf,
-> +				       struct r10bio *r10_bio)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < conf->copies; i++) {
-> +		int d =3D r10_bio->devs[i].devnum;
-> +		sector_t addr =3D r10_bio->devs[i].addr;
-> +		struct md_rdev *rdev =3D READ_ONCE(conf->mirrors[d].rdev);
-> +		struct md_rdev *rrdev =3D READ_ONCE(conf->mirrors[d].replacement);
-> +
-> +		if (raid10_rdev_has_copy(rdev, addr, r10_bio->sectors) ||
-> +		    raid10_rdev_has_copy(rrdev, addr, r10_bio->sectors))
-> +			return true;
-> +	}
-> +	return false;
-> +}
-> +
->   static void handle_write_completed(struct r10conf *conf, struct r10bio =
-*r10_bio)
->   {
->   	/* Some sort of write request has finished and it
-> @@ -2963,6 +2994,9 @@ static void raid10d(struct md_thread *thread)
->   			if (!mddev_is_dm(mddev) &&
->   			    test_bit(MD_BROKEN, &mddev->flags))
->   				clear_bit(R10BIO_Uptodate, &r10_bio->state);
-> +			/* Fail the write if no working device has it now */
-> +			if (!raid10_held_write_has_copy(conf, r10_bio))
-> +				clear_bit(R10BIO_Uptodate, &r10_bio->state);
->   			if (test_bit(R10BIO_WriteError,
->   				     &r10_bio->state))
->   				close_write(r10_bio);
-
---=20
-Thanks,
-Kuai
+Thanks and Regards,
+Himanshu Bakshi
