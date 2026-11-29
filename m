@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910422;
-	b=Cv76GWbHBWS6m2Q9QKFWfjf0VFjf4Qk18Kg650P+1s4g78UbP1KH9vY3eIfQABNauDYl
-	 tLxsRkUZAn4FWo8HyUWtV19vfKU7tbCePCZTdquxcgromfbkH1oJ5tzB5204iUyselE+Z
-	 +y8AwtcBQx97dYAu+kUWfFmZwZxHfFb9B1PBYknzvW2rdGD4ZozUqdDRRpYtrzFVBTlKy
-	 ssqj/DIEQFkbMP6HDYPGI9LJjVzP2frU9C9RscKwRYMI/DtGBEmo7YGC5+TfW3znK+iox
-	 EnTO6Kel1aN2YBiKyLgnI82tx19QfT6cmOdJAJ/wWOypBNQ7Q0MCEltF3t0yvVarpkg==
+	t=1795910538;
+	b=fm6LpSAWFf8UjObg7d8ZOwq6LFlKPmFCty9bjhQVTKVSyqJ0Fuab0pz7DF9bv25IZMdb
+	 FE9NN2jWS+VVcwKbIRF29POxBUeMtnJ8Idrl6pbawLTPiiN+vZ5+lNLM7u8ImLKdenyn0
+	 iTCdJYsq9RRHy9iuef+AaDlSPz4A7E5zf6w538NVL50o6JPytdWpuAa/fuXY9f0V4PGLU
+	 MOhxR0TqPxUSDNW0svArWJuy5fugbNUCMgmrMMtY6TghAtZTvmqRZ+OfSyzmuZRVScqBH
+	 tctOjTXO2fcmzLSgR6vIwUKSHelvf2WK6jq/gLZCkzKIi/SzO2eTw9qUzVnNCn5S9Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910422;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tou2D+5G6NTgQ9PhwQ46DvH70btBxt6Yn8L25Mw8BDk=;
-	b=U3xp088f6MZCGvVx14UwofD5mqcA/ffg3gF9otml+ByqnEVleKT2PUdOcw5pPXWchm35
-	 lJkGlnCoN0EcatiA4QzxXyrASKA8fQAIQZpwpyDla1AqDM4NRDqZ1SXyQ0OyBO8UEdnMJ
-	 egVGImx3s0XNFblQHHlO2GGGOOuLJNsBRiFy2DlSXNKEGk6yqy28f7SK58weBJDioakCl
-	 nkEmfLGoNt/fzzVv9J3lMMo5T0P7RDOwChIm+84GUqHakLZwlf7ZoXeGlP3JPO3dtTYeR
-	 BACCpQSLnHIR5MRRzz4GWQglfi17XuADEAID6jfh+/PKvvwjXPLJ7mx2VfrW0QfFaYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910538;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OFubHepaawuayIuUKgcxbXZajcnbmZkYNCBXiH3SIMU=;
+	b=idhGN3eHtGdQeFMNeUwaGFLkGdHwFTw1rwCyg1OjZe7qmwyAK3OVyO8NFfTj7mC0Soui
+	 x01+zfZXgZlsofzXQmVEoFemQeZG6057FIdRTr6yK0XkndAKyP3+vPTEZjAbL3r8L9Kal
+	 TaPAhPlcTbT783ydxTRrsO2r4mEePnt4gtNB75E0gDsiReph+vT59WFYICpKTjjVd1UD6
+	 VM5HalkPnB0Z0bEN/q4UmSO0O6WBTf3omhtu1xAjFYziYL07JDJIC4uDHGxI/l/Boay8b
+	 ElWJZetYnZ31OXMsIoZgqDjdfwvNUkIDaSZ/eNewrB36PvkPUPB+t/qHb/pH4Wz+3Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNndi+3T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mR0gxldF;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 91361606A69C;
-	Sun, 29 Nov 2026 00:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD13606A321;
+	Sun, 29 Nov 2026 00:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD13606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNndi+3T
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 541241F00A22;
-	Sun, 29 Nov 2026 00:00:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795910422;
-	bh=tou2D+5G6NTgQ9PhwQ46DvH70btBxt6Yn8L25Mw8BDk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CNndi+3Tc6jltgwk7XK53WyBWf1bAFEwR0X6/aSJIcCoi8wcdVC+4hr2ThCACfNGo
-	 uvi777dkzOzz6EwHJD1I06pBQ05nagD5zO+vrz4esaewsCbvogzifOKk4nLaq/sL/c
-	 TZehxl7K9YC8zHwit5Iiryug+X+VaUPR6gRpXxFx6lEbBDoVqSntGbXVb8HaZBOgLu
-	 IqPim2xomtP/VLHtv1WDLSoREzxMKLzKWM57azTPsnVcJ5moNk0mZK50Hxo0DIjwaJ
-	 HjJGa2dFA125g+x4dJJzQ/714HSQP60VCabAY2ll4LIMRW8NZrmKLhhjqugXT0rN9r
-	 SYWaoU19Z6AVw==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	bpf@vger.kernel.org,
-	containers@lists.linux.dev,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>,
-	James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: [RFC PATCH v8 29/29] MAINTAINERS: Add entry for USERLAND
-Date: Sun, 29 Nov 2026 01:58:08 +0200
-Message-ID: <20261128235808.2369970-30-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mR0gxldF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795910536; x=1827446536;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=0L6iVDZeKh5lns4E3nc/q6tftzw/UiQV37U9wm98JeY=;
+  b=mR0gxldFOJ3E8r+2TcOnU89FCBV/OFrBcdlUJ/wFCmQe1Ua8AxkkDLma
+   fPmN7oOqsNPhow9iRcb9yA4JUGTxLL5lg7wafxlfQNb64Jl8JVI5sbo/p
+   LeVjcXeyMaBv5lXwZzG/tBVdIYo4O1RufT51RvVRqrL+/uXuknPps9a1y
+   a5DqlKkn0PchhY8BmIKhJPKIGUDqliZi3qfHd15VisU1E37qjQZFX3oWx
+   boifJy3GtcbotvbtPL69ZoQoR32zFQjL8qa/E7MCSeasy7HtemK0KeBuC
+   /QTZhN4/qjsM+dWuE0K3SN6Tcr67YzvMJzEt0dUjIqAVfosAdYsthabi/
+   w==;
+X-CSE-ConnectionGUID: fmfyUm/gRRGkH4nFeTpwOw==
+X-CSE-MsgGUID: sKH5gwEzSHm3LHkjXwFGjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11980"; a="4700191"
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="4700191"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Nov 2026 16:02:16 -0800
+X-CSE-ConnectionGUID: slIwfL/pTxO21u09PIidVg==
+X-CSE-MsgGUID: exdmiExvQouzIXl0EzsjXQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,238,1787036400"; 
+   d="scan'208";a="12420715"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 28 Nov 2026 16:02:14 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXSMt-00000001Y9S-1rTk;
+	Sun, 29 Nov 2026 00:02:11 +0000
+Date: Sun, 29 Nov 2026 08:01:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+Message-ID: <20261129074739.N82dAQss-lkp@intel.com>
+References: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,38 +86,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310@changeid>
 
-Record maintainership and mailing list routing for userlands across
-their uAPI headers, core implementation, documentation, and selftests.
+Hi Patrick,
 
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+kernel test robot noticed the following build errors:
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index c72a281a8167..579beed3f488 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -29244,6 +29244,17 @@ F:	arch/um/
- F:	arch/x86/um/
- F:	fs/hostfs/
- 
-+USERLAND
-+M:	David Howells <dhowells@redhat.com>
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+L:	linux-fsdevel@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/userspace-api/userland.rst
-+F:	include/linux/userland.h
-+F:	include/uapi/linux/userland.h
-+F:	kernel/userland.c
-+F:	tools/testing/selftests/userland/
-+
- USERSPACE COPYIN/COPYOUT (UIOVEC)
- M:	Alexander Viro <viro@zeniv.linux.org.uk>
- L:	linux-block@vger.kernel.org
+[auto build test ERROR on 9437ee8b6cf607e883b36e44bd755968daaebd48]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Patrick-Delaunay/dt-bindings-power-st-add-STM32MP-PM-domain/20261127-191825
+base:   9437ee8b6cf607e883b36e44bd755968daaebd48
+patch link:    https://lore.kernel.org/r/20261127191823.v2.2.I59b2ea87f07947037b772c49c277092c887f4310%40changeid
+patch subject: [PATCH v2 2/7] pmdomain: st: add STM32MP power domain
+config: arc-randconfig-1001-20261128 (https://download.01.org/0day-ci/archive/20261129/20261129074739.N82dAQss-lkp@intel.com/config)
+compiler: arc-linux-gcc (GCC) 8.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261129/20261129074739.N82dAQss-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261129074739.N82dAQss-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   drivers/pmdomain/core.c: In function 'genpd_queue_power_off_work':
+>> drivers/pmdomain/core.c:986:13: error: 'pm_wq' undeclared (first use in this function)
+     queue_work(pm_wq, &genpd->power_off_work);
+                ^~~~~
+   drivers/pmdomain/core.c:986:13: note: each undeclared identifier is reported only once for each function it appears in
+   drivers/pmdomain/core.c: In function 'genpd_dev_pm_qos_notifier':
+>> drivers/pmdomain/core.c:1247:25: error: 'struct dev_pm_info' has no member named 'ignore_children'
+      if (!dev || dev->power.ignore_children)
+                            ^
+   drivers/pmdomain/core.c: In function 'rtpm_status_str':
+>> drivers/pmdomain/core.c:3915:16: error: 'struct dev_pm_info' has no member named 'runtime_error'
+     if (dev->power.runtime_error)
+                   ^
+>> drivers/pmdomain/core.c:3917:21: error: 'struct dev_pm_info' has no member named 'disable_depth'
+     else if (dev->power.disable_depth)
+                        ^
+>> drivers/pmdomain/core.c:3919:21: error: 'struct dev_pm_info' has no member named 'runtime_status'
+     else if (dev->power.runtime_status < ARRAY_SIZE(status_lookup))
+                        ^
+   drivers/pmdomain/core.c:3920:31: error: 'struct dev_pm_info' has no member named 'runtime_status'
+      p = status_lookup[dev->power.runtime_status];
+                                  ^
+--
+   drivers/pmdomain/governor.c: In function 'default_suspend_ok':
+>> drivers/pmdomain/governor.c:90:17: error: 'struct dev_pm_info' has no member named 'ignore_children'
+     if (!dev->power.ignore_children)
+                    ^
+
+Kconfig warnings: (for reference only)
+   WARNING: unmet direct dependencies detected for PM_GENERIC_DOMAINS
+   Depends on [n]: PM [=n]
+   Selected by [y]:
+   - STM32MP_PM_DOMAIN [=y] && (ARCH_STM32 || COMPILE_TEST [=y])
+
+
+vim +/pm_wq +986 drivers/pmdomain/core.c
+
+c8f0ea45169c57 drivers/base/power/domain.c Geert Uytterhoeven 2014-11-10  976  
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  977  /**
+86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  978   * genpd_queue_power_off_work - Queue up the execution of genpd_power_off().
+a3d09c73492e57 drivers/base/power/domain.c Moritz Fischer     2016-01-27  979   * @genpd: PM domain to power off.
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  980   *
+86e12eac1f7f84 drivers/base/power/domain.c Ulf Hansson        2016-12-08  981   * Queue up the execution of genpd_power_off() unless it's already been done
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  982   * before.
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  983   */
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  984  static void genpd_queue_power_off_work(struct generic_pm_domain *genpd)
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  985  {
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02 @986  	queue_work(pm_wq, &genpd->power_off_work);
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  987  }
+29e47e2173349e drivers/base/power/domain.c Ulf Hansson        2015-09-02  988  
+
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
