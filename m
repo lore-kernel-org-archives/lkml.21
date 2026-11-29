@@ -1,97 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996379;
-	b=XI5sVw5CL969cIhJHRoDyoINfpfeBQWarKs9x8l2vOx7SWkweCB9NRlD4CqR5OKS+tb4
-	 mSAEEvi0Y5XDjDWCmnFpvGRT+rdpabvLT2vyZDPKzck7foixfqFv4BtklSbL1dnhOpNF5
-	 q2YSDtc0iQiyzpkf91Cz1GkWASZcx5vO4JVk378Kikpuxb/iS2SWVfc6/czW12icVKD28
-	 sw4891etYqjmHNKB8tsEgaHK6x383VvT4MQCtOZ9mq7fVATJ81a8iuYyZ6vI2BOFoROPu
-	 OR7O7rFe1sS0wmGhn1UNkb5+MG4MXPAi19/vOkAMvEaA00v3wxZRddOuop92FDGlL3A==
+	t=1795996542;
+	b=b6FW16wB8ncyXEVlWvwk4gV6eVdWDpavAHwqtBslW5oOFTIkPXjEUcvJmUpZbK+6XAHE
+	 5OBdffWG5+Ouor3fPB0Xs7Aqybvtj60GFstmtGeiMyD5PB4xIqA+JhI+wO3TK1cK/x+9g
+	 s4P/1zWWaE6qtcz1QtkWgqQlfCUtBILNBVxJ/ctTcd+4VR5HVEmfbx9yyPQYPOB7Mukbq
+	 YWNNGPWvh1VLFJV+2HGwoLhV3nJnxIm0IVtwuzSkLvGZQPuiosU9lt70bThIjlZ+nEBwh
+	 xVyaTo6LqSha7fHMH1kxrCp8OdtgcN6wgEKH/00Z/OBMdBqMfcPujACYM9MEAt37wtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996379;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HKWlEFe1qSqF4zp9cN8cbbxyL9PzRfl+ebrHuhqREjs=;
-	b=bxdcq1I3TWvZn/TMY2apvbKts/NYpKD711HuXy8ZwAg7ojJq6qK+BzfwDdWWUpWK747A
-	 KXSUMD5Rt9yvCcuR60KdoLokvZCTxYWt4shupS0FgsO/2Uqq3Gg4+YdQtzI6KfF7l963/
-	 t4ejyRzLeDUgllZWEZugR6Zf3ZndTZ5U+hGRpJb3KNh3ARLA7tBDb29n6L7cojGWP2Rja
-	 KZIjO53yWFKjJOD0bdadV9dP6uxW2vE4sVr+O/ecZ9scL090xzzSaVyxQmh7JJ1QDharV
-	 0PLF1MZ9i9ZModOtmhkwCfBzyIuokM2znZf9rJBYOrH1zupeikV5UrLBKPCeLR//lvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996542;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ALKu72hGpwsIvVy1jiErLmS1E0BoEy1DyZREUV2NNIE=;
+	b=b7Qcrz6GAq8iJUxVz0y91+7ope876vHwRNDnFwUAcKl9ZxYHgdUReVUjLXKyRf54uhq8
+	 R3V47R14e9j4ghlmy1GuaFRA9lZKsu4BR9VmxKq5rGalUydVpHnN2xTtHehCSYywSkpId
+	 3YehcjmXahymnhGgziFG3NxMTGEDCnx53OgZu8RVD0+xAUN80243SF2qwKex71g991Ppy
+	 KihM2QHHulAeuZcM3gRXLlFUSxESad+6J/5f+AKcWZeeaVfsYgb65TtCrBEvlZIXu+KlJ
+	 50mG0uZ2UMo3wdSHNbDweZVOhnexHsOCzA2OGqmSspqSgFCtYXuA3VxPM3JiDrFFjtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOJ73jK3;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=raidlab.org;
+	spf=pass smtp.mailfrom=raidlab.org;
+	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=qQscRCCl;
+	arc=none smtp.remote-ip=79.135.106.112
+Received: from mail-106112.protonmail.ch (mail-106112.protonmail.ch [79.135.106.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E327F606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:52:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E327F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FE1606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79FE1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOJ73jK3
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a3c08d6928so14738005c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:52:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795996378; x=1796601178; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HKWlEFe1qSqF4zp9cN8cbbxyL9PzRfl+ebrHuhqREjs=;
-        b=lOJ73jK3hRFKTThkjY//RZaSQH7oo35mmGRBxi0ipKdElp3iXFFz3/qCGYnzUUZ4mw
-         YtLZkaDyfzGldHCPMaMH8zKgk9gNTmYR5byONrFnSEQ9MAbKYeiaJvkdBIRe5XadMNmL
-         anuwhhpD7BOKYhJuAtJKJbTamgnPEC0xPhGZZqIuVlI8XZfy7r6WPxGw3uIUgprms9dn
-         UBA0coRmxoEohAnF/pBZKy3o01WTeXj3fAYQBhHilCT6VW2HVzRx6E7BNT+RVfr1hHoW
-         y7VP6k72xCczNs6POZUtpBbe5VceY15OOoGqKRVTmf79IEkKAQVN1UYI8oxZqPxec8Iy
-         UgBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795996378; x=1796601178;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HKWlEFe1qSqF4zp9cN8cbbxyL9PzRfl+ebrHuhqREjs=;
-        b=tECU8VoD3WKfkYHIcGnvc4I37SvgipiWPlFTw6vRWAjM6CBkzDBEvDckdOk4psX8vi
-         G8o3p+LyvWZhe46IabQ2KKpD5gf3CDu9DbI1FhtHgBW0/e3h3lxb7C46l0CILqLp1tlM
-         Xk+psoTrzwZDTjkuGIbfiJU9rRDwR7zDtGvx/XieK1Q2vzW0HVyKHAxfDblX81BnWTyH
-         DSi49yt7/qo8BRBuJUXoTMHEipBw7zCM/OzA1RcnXFCV41Y78MOmmd/usZHN6LZUqqko
-         06PojGNdJJGZuKSnqvNy1TFKrULcycChUjxn23l/+qPOiNYuD8CBdjoCoGuRd7HAaPp7
-         8Y4g==
-X-Forwarded-Encrypted: i=1; AL+hErFSLqeat8Csp03WzqUv9zJs6ql57leExQPq7j1SmaxQdcyCcfA0r65cRAXWlEeqxiXa62DeGhh0b+2HeHA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8S5Ch+zGasew1w1sLdrWYKGqRUehajpkzeKdwruUYO4nsK/7Z6
-	H6r5X6x0GGjW2naEnsBaSg3Sf6D/GJl1b+jZQXPCYPP1Kb72mp4bdgoS
-X-Gm-Gg: AZFdTZfMRkuV3iMbjzImToKl7ETsWg9h5A7oKTHIlONVl9Bjs+mWmqyrL3s2MtXxX09
-	jsmPgPwHsqh0ERXgAyO4Rhpw/BVVQvbOvFzDPQeeMaL6NkbQ50OIsOG8XDg83D87dBvWsCG2PCo
-	RcSCmunj1cA9S8D+zsUI/8qmBc1X8ynz82vrMt6jWuTXFYO+NW/mnMgcgf9j0ePJYr+vuA+goa+
-	9UrbXy58z5Mpe5X83C9MTyV50OqFu6IOgVKZ7FruuV/PGV8igfApq+7RBo5QpVOtb7cfL+NdZSa
-	ZxhMOTBevDzqhJkALNQqlZfrefxdVU+Hbm4F1F0Vt6oDBgXWJ09NDQuVQ926JzjfDWu4qe7sPtb
-	9JIm4bfMDCMX32DKZ2bucpi/Nz2vn/MV8lu3kMi0LcSHx1B+4KuSmupiwKprYfehAQEHEPe7Kk9
-	P8g8kpVEVRSrPcRgYfMNcxnSP+p0YhTajrf0Q8+fpHPQRLZyt8z0RMZjaAjtzeytfzyY3ORG8mA
-	/IIagEXMVYKGjvh0XoUMiGDXJh57MpD28SW+3hZEpiw9F7jw6/G7xN2BOQch3BZikHR/cutHGod
-	IytAyv6ntNlw+xi1yOOw2uQeLIdMlQ8efpMtnvdHBy0kgnF139eWeZ1dPncNaeoqhA5OOPx3rwt
-	uOd6ElkGHZQ0=
-X-Received: by 2002:a05:701b:4513:20b0:14a:d8fe:3390 with SMTP id a92af1059eb24-1b5568cf65bmr29867803c88.32.1795996377613;
-        Sun, 29 Nov 2026 15:52:57 -0800 (PST)
-Received: from dev-oss-0.tail8d7c7c.ts.net (c-73-70-201-200.hsd1.ca.comcast.net. [73.70.201.200])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5569bffd2sm68432403c88.0.2026.11.29.15.52.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 15:52:57 -0800 (PST)
-From: Qian Xiao <heyheyco@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Krystian Kaniewski <krystianmkaniewski@gmail.com>
-Subject: Re: [PATCH v3] xarray: fix index jumping backwards in xas_find_marked()
-Date: Sun, 29 Nov 2026 15:52:55 -0800
-Message-ID: <20261129235255.848478-1-heyheyco@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=qQscRCCl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
+	s=protonmail; t=1795996538; x=1796255738;
+	bh=ALKu72hGpwsIvVy1jiErLmS1E0BoEy1DyZREUV2NNIE=;
+	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=qQscRCClrx4xmWUKrgOwVR1TH9ynvt127oTSyZ+m0uqs9kW+ouev0XqqfSrN1E3az
+	 rRXphD3FldmK6ZMtToatvMGBhAaRCUxmqWDcz7IVSgfF7BpmOLe2ZrNI7hXwHzIbBs
+	 ZcPEVecMZJopvZ2Cd54lnKeR6+akCtU0iReTjyjEGO2sW91MOuq6FQSkCKnMp6Bh0O
+	 bQSrzFU0cGfAnfhoMNGT4IoMmQiKl/OP/ofLCo1RfO8Av84n5EPDXsgs2HM42gEeRj
+	 0SrMDRDXXttXyJnuVdxjZvwK9gfd39Q0ODJil8JhS82UFl1waU4UZRsZPHteLTZzfE
+	 zpf7BJygBgMYQ==
+X-Pm-Submission-Id: 4jd3tv5Kbyz2ScP5
+From: Miroslav Cimerman <mc@raidlab.org>
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Naohiro Aota <naohiro.aota@wdc.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Qu Wenruo <wqu@suse.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] btrfs: zoned: unwritten copies of mirrored data writes
+Date: Sun, 29 Nov 2026 23:52:23 +0000
+Message-ID: <20261129235226.459661-1-mc@raidlab.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org>
-References: <20261124213424.2224554-1-heyheyco@gmail.com> <20261126190847.3064508-1-heyheyco@gmail.com> <20261127222110.3755894-1-heyheyco@gmail.com> <20261128191203.6d8a42b8a55809048367f903@linux-foundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,17 +67,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 19:12:03 -0800 Andrew Morton wrote:
-> What is the relationship between this and Krystian's identically-named
-> patch?
+On a zoned filesystem, a mirrored data write can lose a copy, or fail,
+without any problem on the devices. The bugs fixed by 1/3 and 3/3 need
+writes to one zone to arrive out of allocation order, which parallel
+writers do.
 
-Thanks for taking a look. Krystian's patch is a4e667346a8d. It only
-changes xas_find(). This is the same fix for xas_find_marked(), and it
-doesn't touch xas_find().
+1/3: since 7.0, every copy but the last is a regular write. A regular
+write that arrives before an earlier one fails.
 
-> The kernel was not built.
->
-> Well that isn't encouraging :(
+2/3: since 5.19, unmount does not wait for the work that finishes the
+zones of a full metadata block group. 3/3 uses that work for data too.
 
-Fair point. I've since built an x86_64 defconfig vmlinux
-successfully, without errors.
+3/3: since 6.7, with the raid stripe tree, the zones of a block group
+are finished when the extent at its end completes. Zone append writes of
+other extents that are still queued then fail.
+
+Changes in v2:
+- 1/3: Reviewed-by from Johannes. Stable tag 6.18+: the fixed commit
+  is in 6.18.y too. Rebased on for-next.
+- 2/3: new.
+- 3/3: no new field in btrfs_block_group (Johannes). zone_finish_work
+  finishes the zones once every extent that zone append writes to the
+  block group is written or freed. Rebased on for-next.
+
+Tested on for-next 1adb6f14ca90 as in v1 [1], with 8 active zones per
+device. With 1/3 alone, zone append writes failed in 10 of 10 runs with
+8 direct writers. With the series, 31 runs showed no failed write. A
+test-only print showed the work waiting for other writes before 82 of
+160 zone finishes. With a test-only delay in the work, an unmount right
+after the writes hit an assertion in 9 of 9 runs without 2/3 and in
+none of 6 runs with it.
+
+Found by an LLM while testing a fix on zoned RAID1. The analysis, the
+fixes and the tests were done with the help of an LLM. I reviewed
+everything.
+
+[1] https://lore.kernel.org/linux-btrfs/20261122034826.2333981-1-mc@raidlab.org/
+
+Miroslav Cimerman (3):
+  btrfs: zoned: use zone append for every copy of a mirrored write
+  btrfs: zoned: wait for zone finish works at unmount
+  btrfs: zoned: finish raid stripe tree zones once all data is written
+
+ fs/btrfs/bio.c         |  1 +
+ fs/btrfs/block-group.c | 16 ++++++++--
+ fs/btrfs/disk-io.c     |  7 +++++
+ fs/btrfs/inode.c       |  3 ++
+ fs/btrfs/zoned.c       | 71 ++++++++++++++++++++++++++++++++++++++++--
+ fs/btrfs/zoned.h       |  3 ++
+ 6 files changed, 96 insertions(+), 5 deletions(-)
+
+
+base-commit: 1adb6f14ca90851ae4a8279ee90442589c312ba3
+-- 
+2.53.0
+
