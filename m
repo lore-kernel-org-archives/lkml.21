@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952839;
-	b=fYbqI9kMObvIZ1iTwXhXgF452wG3PfWN4u3vl69d47DPfyMex+fzNBhoKExsm+LecWK1
-	 9+mhZu0giOoX8aDIQHP6OWql5h1LROHpxTSpjKwiNr9KRZn+IHPauyLbXqygnPu7TKMDQ
-	 u532AbiKwSZtUMgr3rAhli/DX85BbKPuLAtSeQRROPxU/BRCpQwxarBavqBFfPsqZDfhR
-	 9ISkpn9d/PkR6MCkTNuqV1IhzWKHSAr5GSxMLnfGMaHWo6jv6Z+zm7w0BOitSfy0mxaUp
-	 nPyGUASc9i2TGezDYXQ/YekmKrS7bUVhbw9iiYEm0LOoMpVEqLOL5bil27e9/7Whq+A==
+	t=1795952918;
+	b=wCjMWVzZiUhJgw2EGQA8OHlgiHzvWZa3OUPM6d6eAGRIqySy09GgCOtbKF3zK0qDElQl
+	 WbKTFFcTP+6cVw2nnMHC2uaBdK+LzOO93TH7TZIrC/rwsqtQGeb58K3Dz1pvmWaSUHz9C
+	 hRsU7uAd8CTbje6xyM7qFtYru1qzBR9AFARYx6WySbFHzRhnWbwKG+OUACuh0xis2pmp0
+	 TEbgN72NQaLRWKSDzOU/dOX0iP0WgUEH7gmi2TXPq8wXf8OXfvv/0152ScyvHCIL+IBYT
+	 z/JAl1QWNJ0A/LbeuRqd4TvrNX7qXDhgPqRIIWy06DOLF8UF3h7ykP4daqH/UuBC64w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
-	b=c9W3uMlVSCHoz1P4QVKARHJ1qDZE8pOrnpKjyZkrTidT2oEiUKBH+HPfgMMPbaSqKsCv
-	 FPLhGFz+PXm+u9G2X+unnRTB2APxRA7wdqwpmKZ+2IONkGcu+lL1g1SxK+n3g/i5Ty7ec
-	 TZ0FZv5q5oALLG2s7IrG75Fe8eJi3nB9GryKthQT2NROlfkXKWtRnwHBtufcV5jBjc5Gd
-	 9eZdr5fUZgYuvNic53vRcYZ1/9JSrWvP806Zhmwzg5+khhdyE13VsWDBAcmqY1F9IVMhG
-	 Crdz81IaRUo9X7JxfLaD95+UntegcgiJdr49V+qkLMAVkBUHc6EbKI+jMWvsyRT7c2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952918;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SrL1uV1aluT7odiJfTC4qcKP+n1EifNIQWzvvq0fqLw=;
+	b=wp5cGRRCT5nEyJfP7zPjFcJ6PumFkY4/mORvKaMXLvRIrB5h8pHE8JFdMQIS6MF3bz1w
+	 YJIEwga1j1kn1CVzy8Tf1snQHTkt6zy8eYHj3zA0sVAEYfzaTil5t+/HsNsuNaLmNn7+O
+	 e8cA97el/JDulTPqVxiOxcg6wBkBKxTCSOHWnOABT6iosH7xoung2NEbPI42U+GlCUZkH
+	 L366iimKiR507QowVNm6XG24MXhMwUuBPHq/3eRgPRTgyQNo/nK3+Yumc75uuDjiBpJbl
+	 l3Oqar3w1iv1HdiHR/LTb5B2iZJCjseZo1F3SjBk4rXIYQZljI54NarY6Ic8k8FBx4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPtIFT4v;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKnJoLQf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C59D606A6A0
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C59D606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B257606A69E;
+	Sun, 29 Nov 2026 11:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aPtIFT4v
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c506187deb9so156151366b.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:47:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795952827; x=1796557627; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
-        b=aPtIFT4v8EudMnsDAqsBZDz00f3WRODuQqHvSEzlFiYMolIK4DKZmeQrfxqpIWbgiy
-         NcmkQAkOyA5lLTD67lpVzdUrh0I6l/ZpOaOAQWwE232pffOTXmYSQDiZ3ErEdzzqYrds
-         +ucyH8DZm75DBWxty1Og14Qt5x6tnZz0DiBjQl/9BzGK4iZNY/sthkfpOGYWET+Yg/QI
-         NTNuw6MXSLrQinGhCIOv+13jWc9aIhRjmBI2lXi2zh/6NbKRGepnN2F7gMJbTqADdtjf
-         pd9WKtbjZlCnLtIDuLq3JlpLG8bukgh0Y+ualYRYjzh05YjUZHt2Y3G7rVC9rsEPTCWt
-         d32g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952827; x=1796557627;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=A0fdAMKq1h/hDvYBbGi/4o1CzLWnLJDh8W8gB9lINds=;
-        b=dsZbbyKv550aoPsrt4y82tZmMgA3TzjTGjDkoR6ytuBhqMlvPGH5ZRY16IyHHReeAg
-         K4FOIzgXZLsVt6WSebACCSOlJNKvrE2nwkQLXMuyjRbjreh5AFm+0LB20niggR6B86Im
-         ozAXAEo/Fm0PkAa6bH5zBgbQTpMMBmwyzWqHFIUarglF7TyhjAZxAShGNjgppueVE9Ng
-         0AGjEhynn2LcgLApE0c5cTTqYheIl9b6VJPr82N1Y8CfaT/Qtnk5wAA1QhJSoKfHNbgs
-         N/5EXbwB+/fx+0c8IqBsPGsRW7+PuSSRAFk7+kM3IUijIeZAKa30+44Vr2+u+y5TrFXk
-         +QaQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnOIx1TzaeJwb2imLimtYbNYai+ZSgO4ZjvoVALtb5VE2n6CXybt6hQoKT7sP/5I0YpXehxEtaGqhwirw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9PKPqKwh3X7gR+vjI0Vxv+JBjrBpK0puXX6ki0VHJ/oHlrLuNa
-	cb5euFhVEdIY+lljgZWZbwo+3Ac9auPFLbnXFngfLuXKZ/VThy65CEJK
-X-Gm-Gg: AZFdTZcryK9k2s/VghuHBSgbkSPCTiUoxAje6i19/jwKnN7GKUQ79moolrpyD6tEsWz
-	mMLX2GyEuM4oAXuS9iwCWi66qWSPBV4b3S+ICMifBwIFJq73uKTQaaaCtesFeAZX/0exL0unrQZ
-	6ArkrsTiIAOpVIEHnmtGmf4i6Y/e/+OzXgjSh6sH5iYbsDEUsqUzShpSh80oJw0MD1zCIEsC/qw
-	K7RSTY4ZdZH6EKcJ50E8UpvpRIMkMHKkBJ87/p2avHRmB7rY70vFxCsIyAFyzS9R+SSM/H0eWo2
-	677uW3ZvXHHi6K3we4rzKQd1OwJvt/atGnds7ECAq6ZTpPYhvDmG445hMuTW/HUd0HyqJ1ixI2N
-	tr85UZNkxf2QcrQVzIjPuTVXWfyeQR7YC3UzbTnXSb79TngLPs0NWHQS7trrl2dhJJGl5Y53sxY
-	mkdafZVHiWOrLobXChrJmqGczuTllK5njvmX6TruuJSx2UrDH2m8693CWEsjOS4KHCfnDktr/L6
-	JGcbBpDq+B4K756V7DZYwXm+9TljWrP62/nrFGfTDIDFkZOrqojHYyDnIqHfVx/n0rZj53OLt08
-	hdh2faPUrQW8alF2+uqc0c6+9rSr6sU29gR3mGpKccMJYNoiHC/muOz7I/veXfdkXuOovcvKtsS
-	XOL7YQAtwkWfSss/K
-X-Received: by 2002:a17:906:26c5:b0:c51:3b84:6fb8 with SMTP id a640c23a62f3a-c513b84886cmr2144833166b.4.1795952827283;
-        Sun, 29 Nov 2026 03:47:07 -0800 (PST)
-Received: from Nuel20.localdomain ([105.117.21.47])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1045424866b.64.2026.11.29.03.47.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:47:06 -0800 (PST)
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-To: linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org
-Cc: corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	mchehab@kernel.org,
-	aleksander.lobakin@intel.com,
-	aleksandr.loktionov@intel.com,
-	tudor.ambarus@linaro.org,
-	bvanassche@acm.org,
-	takano32@gmail.com,
-	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
-Subject: [PATCH v3] docs: kdoc: fix struct_group_tagged() parsing regression
-Date: Sun, 29 Nov 2026 12:46:57 +0100
-Message-ID: <20261129114700.12614-1-emmaonana18@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKnJoLQf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAEA91F00896;
+	Sun, 29 Nov 2026 11:48:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795952918;
+	bh=SrL1uV1aluT7odiJfTC4qcKP+n1EifNIQWzvvq0fqLw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NKnJoLQfBwtuw4uw2CQO7GHIAUmrqYn6of/YHOSieZaJNLlRcmssma/iwPxqOMEPt
+	 sxrG6+Z8ySyDjNXP8FRDPt4jvulvc1RyGYbPrzTWu+/cEp6uOQwb5SVTV5NGC0FjeK
+	 YAlWeE1azXPC7KmvQeLixHodvS1fAXg/SGMOJyTy9hYkO1xIrGPbAX0gCWvm5l3Cw9
+	 Sgmkio/8ODZb8k4FwitsaX31pt9es1mTQGOqPgwyo6EvxIZ/1Bp+v2ZklsFXXueB9Y
+	 xPOl+qJaU0fRQY0If9U9+wZCTpty6bW05PAM7OXnJaW1yj075VpRDxE+f33ujKmUZF
+	 rzxRlZ+ofRsGQ==
+Subject: Re: [PATCH net v5 1/2] net: atl1c: wait for in-flight RX polls before
+ the link-down ring reset
+From: netdev-bot+sashiko@kernel.org
+To: federico@rimpianto.com
+Cc: chris.snook@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 11:48:37 +0000
+Message-ID: <179595291724.3146.10471005923458447939@kernel.org>
+In-Reply-To: <20261125113120.99743-2-federico@rimpianto.com>
+References: <20261125113120.99743-2-federico@rimpianto.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,109 +63,275 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-kernel-doc reports struct_group_tagged() members as excess because
-the macro transformation rewrites it to an anonymous struct and drops their
-member names.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Keep the tag and member name when transforming struct_group_tagged(). The
-nested members are then recorded as names such as fast.order; accept the
-existing unqualified @order documentation tag during validation.
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
-Add a regression test based on struct page_pool_params.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reported-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://lore.kernel.org/all/0cf8ea5f-418f-45f0-907c-3d1ed4f03e9f@infradead.org/
-Fixes: 2f07ddbd5793 ("docs: xforms_lists: better evaluate struct_group macros")
-Assisted-by: LLM
-Tested-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+- [Medium] When atl1c_rx_poll_sync() returns false (timeout, or
+  __AT_DOWN), atl1c_check_link_status() returns at line 325, right after…
+- [Low] The new comment above atl1c_rx_poll_sync() (lines 253-258), and
+  the matching sentence in the commit message, say that…
 
----
- tools/lib/python/kdoc/kdoc_parser.py  |  4 ++-
- tools/lib/python/kdoc/xforms_lists.py |  2 +-
- tools/unittests/test_kdoc_parser.py   | 37 +++++++++++++++++++++++++++
- 3 files changed, 41 insertions(+), 2 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  leaves it reachable: the link-down reset still frees TX buffers while…
+- [High] This problem wasn't introduced by this patch, but the new
+  __AT_DOWN gate does not close it.
 
-diff --git a/tools/lib/python/kdoc/kdoc_parser.py b/tools/lib/python/kdoc/kdoc_parser.py
-index 80d4245acd172..54b4b7bb32de4 100644
---- a/tools/lib/python/kdoc/kdoc_parser.py
-+++ b/tools/lib/python/kdoc/kdoc_parser.py
-@@ -635,7 +635,9 @@ class KernelDoc:
-                 continue
-             if param_name.startswith("{unnamed_"):
-                 continue
--            if param_name in self.entry.parameterlist:
-+            if param_name in self.entry.parameterlist or \
-+               any(actual.endswith('.' + param_name)
-+                   for actual in self.entry.parameterlist):
-                 continue
- 
-             hint = self.get_suggestions_hint(param_name, self.entry.parameterlist)
-diff --git a/tools/lib/python/kdoc/xforms_lists.py b/tools/lib/python/kdoc/xforms_lists.py
-index db23fb650ea85..a4c5b111d191f 100644
---- a/tools/lib/python/kdoc/xforms_lists.py
-+++ b/tools/lib/python/kdoc/xforms_lists.py
-@@ -62,7 +62,7 @@ class CTransforms:
-         #
-         (CMatch("struct_group"), r"struct { \2+ };"),
-         (CMatch("struct_group_attr"), r"struct { \3+ };"),
--        (CMatch("struct_group_tagged"), r"struct { \3+ };"),
-+        (CMatch("struct_group_tagged"), r"struct \1 { \3+ } \2;"),
-         (CMatch("__struct_group"), r"struct { \4+ };"),
-         (CMatch("context_lock_struct"), r"struct \1"),
-     ]
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 4baa78ca02b3f..d31967262d639 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -444,6 +444,43 @@ class TestContextLockStruct(GenerateKdocItem):
-         self.assertEqual(entries[0].name, "debugfs_cancellation")
-         self.assertEqual(entries[0].warnings, [])
- 
-+
-+class TestStructGroupTagged(GenerateKdocItem):
-+    def test_nested_struct_group_tagged_members(self):
-+        source = """
-+            /**
-+             * struct page_pool_params - page pool parameters
-+             * @fast: Fast path parameters.
-+             * @order: Order of pages.
-+             * @pool_size: Number of pages.
-+             * @slow: Slow path parameters.
-+             * @netdev: Net device pointer.
-+             * @queue_idx: Queue index.
-+             * @flags: Flags.
-+             */
-+            struct page_pool_params {
-+                struct_group_tagged(page_pool_params_fast, fast,
-+                                    unsigned int order;
-+                                    unsigned int pool_size;
-+                );
-+                struct_group_tagged(page_pool_params_slow, slow,
-+                                    struct net_device *netdev;
-+                                    unsigned int queue_idx;
-+                                    unsigned int flags;
-+                );
-+            };
-+        """
-+
-+        kernel_doc = KernelDoc(self.config, "test.c", self.xforms)
-+        patcher = patch('builtins.open', new_callable=mock_open,
-+                        read_data=dedent(source))
-+        with patcher:
-+            _, entries = kernel_doc.parse_kdoc()
-+
-+        self.assertEqual(len(entries), 1)
-+        self.assertEqual(entries[0].warnings, [])
-+
-+
- #
- # Class and logic to create dynamic tests from YAML
- #
+--
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+net: atl1c: wait for in-flight RX polls before the link-down ring reset
+
+This patch makes the link-change work item wait until NAPI_STATE_SCHED is
+clear on every RX queue before atl1c_check_link_status() resets the MAC
+and the DMA rings. The wait starts after netif_carrier_off() and an
+smp_mb(). It is bounded, and it gives up if __AT_DOWN appears, in which
+case the link-down reset is skipped. atl1c_up() passes false and does not
+wait.
+
+> diff --git a/drivers/net/ethernet/atheros/atl1c/atl1c_main.c b/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
+> index eddd8406867f7..afab3e16903ba 100644
+> --- a/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
+> +++ b/drivers/net/ethernet/atheros/atl1c/atl1c_main.c
+> @@ -248,7 +248,52 @@ void atl1c_reinit_locked(struct atl1c_adapter *adapter)
+>  	clear_bit(__AT_RESETTING, &adapter->flags);
+>  }
+>  
+> -static void atl1c_check_link_status(struct atl1c_adapter *adapter)
+> +#define ATL1C_POLL_SYNC_TRIES 500
+> +
+> +/* atl1c_clean_rx() looks at the carrier only when it is entered.  A poll
+> + * that passed that test before the carrier went off keeps walking the RRD
+> + * ring.  NAPI_STATE_SCHED is held for the whole poll, and a poll that
+> + * starts later sees the carrier off and returns without touching the
+> + * rings, so once the bit is observed clear on every RX queue no poll is
+> + * running and none can start.
+
+[Severity: Low]
+Is this description accurate? The commit message makes the same claim:
+
+  "NAPI_STATE_SCHED is held for the whole poll, so observing it clear on
+  every RX queue means no poll is running"
+
+On every completion path, atl1c_clean_rx() calls napi_complete_done()
+first, which clears NAPI_STATE_SCHED. Only after that does it write
+REG_IMR:
+
+quit_polling:
+		napi_complete_done(napi, work_done);
+		spin_lock_irqsave(&adapter->hw.intr_mask_lock, flags);
+		adapter->hw.intr_mask |= atl1c_qregs[rrd_ring->num].rx_isr;
+		AT_WRITE_REG(&adapter->hw, REG_IMR, adapter->hw.intr_mask);
+
+Every poll takes this carrier-off quit path during the new wait.
+atl1c_clean_tx() has the same tail. So the poll is still running, and still
+writing a device register, after the bit being sampled has gone clear.
+
+That write re-arms the mask that atl1c_common_task() cleared with
+atl1c_irq_disable(). It does not check irq_sem. Two cases leave device
+interrupts live during atl1c_reset_dma_ring() and atl1c_configure():
+
+  - the write lands after the soft reset in atl1c_reset_mac();
+  - atl1c_intr() runs (shared INTx or netpoll) and writes REG_ISR = 0.
+
+New polls can also still start through IRQs, busy-poll or netpoll, which
+contradicts "none can start". RX polls that start later return early once
+they see the carrier off, so the RX ring argument still holds. The IMR
+rewrite in the poll tail also predates this patch.
+
+Could the comment and the commit message describe the guarantee more
+narrowly?
+
+[ ... ]
+
+> +static bool atl1c_rx_poll_sync(struct atl1c_adapter *adapter)
+> +{
+> +	int i;
+> +
+> +	for (i = 0; i < adapter->rx_queue_count; ++i) {
+> +		int tries = ATL1C_POLL_SYNC_TRIES;
+> +
+> +		while (test_bit(NAPI_STATE_SCHED,
+> +				&adapter->rrd_ring[i].napi.state)) {
+
+[Severity: High]
+This is a pre-existing issue, but the patch leaves it reachable. Only
+rrd_ring[i].napi is sampled here. Once this returns true, the link-down
+path calls atl1c_reset_dma_ring(), which frees every TX buffer first:
+
+	/* release tx-pending skbs and reset tx/rx ring index */
+	for (i = 0; i < adapter->tx_queue_count; ++i)
+		atl1c_clean_tx_ring(adapter, i);
+
+atl1c_irq_disable() only calls synchronize_irq(). It does not wait for a TX
+NAPI that is already scheduled or running on another CPU.
+
+atl1c_clean_tx() has no carrier gate. It walks the same buffer_info[]
+entries without a lock:
+
+		atl1c_clean_buffer(pdev, buffer_info, budget);
+		if (++next_to_clean == tpd_ring->count)
+			next_to_clean = 0;
+		atomic_set(&tpd_ring->next_to_clean, next_to_clean);
+
+atl1c_clean_buffer() checks ATL1C_BUFFER_FREE, unmaps and calls
+napi_consume_skb(). Only after that does it clear skb and dma.
+
+Can atl1c_clean_tx() and atl1c_clean_tx_ring() both see the same entry as
+live? That would mean a double DMA unmap and a double napi_consume_skb() of
+the same skb. The poll could also write a stale next_to_clean back after
+the reset has zeroed it.
+
+The argument that "a poll that starts later sees the carrier off and
+returns" holds for atl1c_clean_rx(), but not for atl1c_clean_tx().
+
+The Fixes: commit 5e5c0964d9b9 added this reset specifically to release
+pending TX skbs. The notes below the --- list the TX side as not addressed,
+but those notes are dropped when the patch is applied. The second patch in
+the series does not touch the TX side either.
+
+Since this is tagged for stable, should the commit message say that the
+TX half of the reset is still racy?
+
+> +			if (test_bit(__AT_DOWN, &adapter->flags))
+> +				return false;
+
+[Severity: High]
+This is a pre-existing issue, but does this check close the race with a
+concurrent atl1c_down()?
+
+__AT_DOWN is only tested while SCHED is observed set. If every RX SCHED
+bit is clear when sampled, the function returns true without looking at
+__AT_DOWN. Nothing rechecks it before atl1c_reset_mac() (which includes a
+msleep(10)), atl1c_reset_dma_ring() and atl1c_configure().
+
+atl1c_down() does:
+
+	set_bit(__AT_DOWN, &adapter->flags);
+	netif_carrier_off(netdev);
+	for (i = 0; i < adapter->tx_queue_count; ++i)
+		napi_disable(&adapter->tpd_ring[i].napi);
+	for (i = 0; i < adapter->rx_queue_count; ++i)
+		napi_disable(&adapter->rrd_ring[i].napi);
+	...
+	atl1c_reset_dma_ring(adapter);
+
+Only atl1c_close() calls cancel_work_sync(&adapter->common_task) first.
+These callers reach atl1c_down() while the work item may be running:
+
+  - atl1c_change_mtu()
+  - atl1c_reinit_locked() (ethtool)
+  - atl1c_suspend()
+  - PCI error recovery
+
+The work item takes neither __AT_RESETTING nor RTNL.
+
+Case one: atl1c_down() has set __AT_DOWN but has not yet disabled the RX
+NAPIs, or it starts after the wait has returned true. Both contexts then
+run atl1c_reset_dma_ring()->atl1c_clean_buffer() on the same buffer_info
+entries. Could that double-free and double-unmap the skbs? The work item's
+atl1c_configure() could also refill rings that the teardown is freeing.
+
+Case two: a full down/up finishes inside that window.
+atl1c_up()->atl1c_check_link_status(adapter, false) can turn the carrier
+back on, then clear __AT_DOWN and call napi_enable(). A new RX poll would
+then pass the carrier gate and walk the RRD/RFD rings while the work item
+frees them.
+
+The notes below the --- acknowledge the missing serialisation. The commit
+body, though, presents the __AT_DOWN check as the answer to a concurrent
+teardown.
+
+Does this need real exclusion? One option is to take __AT_RESETTING or the
+instance lock in the work item and recheck state under it. Another is to
+have every atl1c_down() caller call cancel_work_sync() first.
+
+> +			if (!tries--) {
+> +				dev_warn_ratelimited(&adapter->pdev->dev,
+> +						     "RX poll won't finish, skipping link-down reset\n");
+> +				return false;
+> +			}
+> +			usleep_range(1000, 2000);
+> +		}
+> +	}
+> +
+> +	return true;
+> +}
+
+[ ... ]
+
+> @@ -265,6 +310,20 @@ static void atl1c_check_link_status(struct atl1c_adapter *adapter)
+>  	if (!link) {
+>  		/* link down */
+>  		netif_carrier_off(netdev);
+> +		if (sync_polls) {
+
+[ ... ]
+
+> +			smp_mb();
+> +			if (!atl1c_rx_poll_sync(adapter))
+> +				return;
+
+[Severity: Medium]
+When atl1c_rx_poll_sync() returns false, this return skips the whole
+link-down hardware sequence, not only the ring reset:
+
+  - hw->hibernate = true
+  - atl1c_reset_mac()
+  - atl1c_set_aspm(hw, SPEED_0)
+  - atl1c_post_phy_linkchg(hw, SPEED_0)
+  - atl1c_reset_dma_ring()
+  - atl1c_configure()
+
+Nothing records that this work is still owed.
+
+The next link-change event is normally a link-up. atl1c_link_chg_event()
+has already set adapter->link_speed = SPEED_0, so the link-up branch runs
+atl1c_set_aspm(), atl1c_post_phy_linkchg() and atl1c_start_mac() on a MAC
+that was never stopped or reset. Would that leave TX descriptors pending in
+the DMA engine, the condition 5e5c0964d9b9 was added to fix?
+
+On msi_lnkpatch parts, the SPEED_0 branch of atl1c_post_phy_linkchg()
+restores MIIDBG_SYSMODCTRL and MIIDBG_MSE16DB. That branch is skipped. The
+link-up branch only rewrites those registers for SPEED_100, so a link that
+comes back at 1000M would keep the 100M thresholds.
+
+hw->hibernate also stays false while the link is down. On l2c_b2 and
+l1d_2, atl1c_read_phy_core() and atl1c_write_phy_core() then use the fast
+MDIO clock instead of MDIO_CTRL_CLK_25_128.
+
+Under NAPI threaded busy-poll the timeout is not rare, it happens every
+time. napi_complete_done() returns without clearing NAPI_STATE_SCHED while
+NAPIF_STATE_IN_BUSY_POLL is set:
+
+	if (unlikely(n->state & (NAPIF_STATE_NPSVC |
+				 NAPIF_STATE_IN_BUSY_POLL)))
+		return false;
+
+In that mode every link-down sleeps about 0.5-1 s in the work item with
+device interrupts masked, logs the warning and skips the reset. The commit
+message only says "the rings are left untouched and the handler runs again
+on the next link-change event".
+
+Could the steps that don't touch the rings (hibernate, set_aspm(SPEED_0),
+post_phy_linkchg(SPEED_0)) run before the wait? Alternatively, could the
+skipped MAC/DMA reset be deferred, for example by setting
+ATL1C_WORK_EVENT_RESET?
+
+> +		}
+>  		hw->hibernate = true;
+>  		if (atl1c_reset_mac(hw) != 0)
+>  			if (netif_msg_hw(adapter))
+
+[ ... ]
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125113120.99743-1-federico%40rimpianto.com
