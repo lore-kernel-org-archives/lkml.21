@@ -1,75 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961172;
-	b=LDqzwuavxvcR42DjWpF0oZvxJxQo7y6CgiFUGMvGtxI8qTZijVIui235wn67UNQlY9HA
-	 57JDGIfE8QELfwf+WF98duf6w/miZ0KGqDbmpvzyudzZDZ5oBt7vuPqmgnkgjLiyNk4A0
-	 62v38c//3SZsbVLMeqwCapl1ou+It7GoMJU8XorBn9IM4BT4ObZk0Jv5Rb0fywGVTcTue
-	 1FVjm5dAIqHyaRuOSKh+y1uERW/eTHZKFvv2UzPcd+ratM41Fv0qAPJBhmkGeg1JCtQzy
-	 T0UY3sCMv1yTsI71my0BL0rBRKjLCl2MfvoyhGHb6ft/jodP2k5f4+A6rG/Hxp/rBHg==
+	t=1795961215;
+	b=Q7ub3lzKHEdd2WFw6Gftj1dQPJlZ4Kz47Uy4ahcpJf3pGh8Dh6eeDR0yVseQjTiy/pw5
+	 RK46CrXZgIR3SmgO5U7lcmIYPSnlTxuhVxTaercPD2/L1eEUR7XNckbgSESgYxn7fMBQj
+	 OREKYe1VWllmMUTKxqBpCqoP2c6/BaQPpFawn+9gsuwbbjMKWfjhBHrYOC389u+pTgkjS
+	 ZZ4Wg5RLeTbuElLxkMNSVp4sTtMmrEDk24OKb8s5+SVfEDyMgvIJRZ17nIQ97g4PDkaQn
+	 Mpcw+WnrUBp5r08eJel3OnKzgbSVqUnk+n73YPt3sKmfDJv8Q/n4l8NWUqZcYh7RLcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961172;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=f0Ifp6GrUb9saYBTaGRlIr6gFTN90LerRFhX+dUpTQ4=;
-	b=sSWaz0efMg098IUjxrKRHTEQsKKgBK5nks5Orgrt1llkuRLf4ighNTpYYiIb97uJvXSC
-	 dWDP6jFSvv69nDfiSeOsYKLQo4Mebh7q1MTpUFVTiauFlCNNnDkUK0z/0jZLI7+x/conR
-	 GcA480G3W1wKxGG8LO9lR3orASCMQz69NrpnMwUhHIAE3M6N2qK9AS2GTmL/F4iwl95DE
-	 29xwUJlj/nXUJOS4RmA7aB8FHfva8vBeoaPb/AoQtv6hsjR95y6yvrUAGVY99aNYLJFIr
-	 ghR85UQRpLCLv2y0+0ou+shw9wJAWtCeHrR0I0N7jNl/SmkCEzAObHc3PC+EXDfUFYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961215;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xWWXISWThF1jLJJrf2RzSl1SbomM0g/uqWUpnE+qjPA=;
+	b=ediqgkd8F1baMAZ/pYUoXwdOZgUm+hu8g5BrkuS1a9BowdJgW0aZcjw2ih93B/rJ3L6Y
+	 miP9y77RCVE0zfcqvcwXXsIghsP+/jinkl/KAd5wRMqhF0ERZRS2SbQhYqtz3NFhUuIgF
+	 vzpLWNbFRqXCewMvxJXnxBv8r2w6V0i0Ccgu/6yp/yEd3dJeZXLggTX+jLJhGNYvm9Tp5
+	 /eKpW/XlLmhq78ibU4zXC3TANPmzgJzBRR50PUAdjkrndh8IJIsxy3sx4G7Aqxxmiydzc
+	 0XL7JBEHel7DfD2qI6rPkoSmbY6V84y/V3MbCeU+jKwFl/HD/K8yIemc1PiaMo7usGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ILaQL+A7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZoO7zaAz;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuXDk2Hx;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F9A606A31C;
-	Sun, 29 Nov 2026 14:06:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F9A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AE1606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AE1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=ILaQL+A7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZoO7zaAz
-Date: Sun, 29 Nov 2026 14:06:08 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1795961170;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0Ifp6GrUb9saYBTaGRlIr6gFTN90LerRFhX+dUpTQ4=;
-	b=ILaQL+A7NYHgfPrqN535/QI9iXa0/IWDSP28VBYtLaizaApZ6Xx9qApz/eiZteomJzKe+g
-	tl0ofCRykjRlKzz5ID4ecywUPhNZjmfyvmmo87Wboux5nUuiliyAzl4dohfv9i/Vn6m6yW
-	GCSldQELdbl+7PFmzTVLQeebkE3fyFzNgEC51+njRzZBgkwInwc5oUzIdcsuMFJQ2SnvL0
-	wrazO45ejJYkvcPu16RytkWuHHhGljCcBDGL4fSGifcyElto3vpE8AQPMKgVWMpkvwR26e
-	IOBMYGdJUkxdR3xbXnFUJPXCpc5tF3yQ3cv2YC0uC0xfZJHA00yAKbvti65cZQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1795961170;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f0Ifp6GrUb9saYBTaGRlIr6gFTN90LerRFhX+dUpTQ4=;
-	b=ZoO7zaAzGvMDD/pM8Dh8x9MPaO+jLibN7lIB3COmu++aaMPge7DL1an8H93jlNEIxDKwsL
-	j4xeshGMJ0Og7ECQ==
-From: "tip-bot2 for Ibrahim Elshahed" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: sched/core] selftests/sched: Add a test for stuck forced idle
- under core scheduling
-Cc: Ibrahim Elshahed <lshahed@amazon.de>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>,
- Ingo Molnar <mingo@kernel.org>, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261120105822.7770-4-lshahed@amazon.de>
-References: <20261120105822.7770-4-lshahed@amazon.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuXDk2Hx
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1aefd1bf74aso5642677c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:06:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795961214; x=1796566014; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xWWXISWThF1jLJJrf2RzSl1SbomM0g/uqWUpnE+qjPA=;
+        b=VuXDk2HxiHeYMD5gIcsBJC9AoB/p1g1ADphD8RZfFkFxC6QjL6UmqDKOSg0vOp7x9F
+         72RUuBzV9FmK+Ljg2PXVh3Rthn9ZINFdS6CStctIEgTd9hFouCV3f1uzpYLWSMBH/Vwg
+         eFYJILOi6uFfXuKnvZd+6PZIoBDd/v9zSsOn7d7OyV39NbhoS2VW/SVntA0zz/l91uH2
+         IQPxwV46ZOzF74fZ9BAX73dZsXBRVzHGdEvC6z6+uegohxXTMzs1GWvu5Z+XnAVHtuZx
+         7vmY5pTmBT9o5AvMiBWfuzV/aEccZQZhVWKh16opmaAO3LyQTikN+oiz+llmtql1SJUy
+         XGMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795961214; x=1796566014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xWWXISWThF1jLJJrf2RzSl1SbomM0g/uqWUpnE+qjPA=;
+        b=SDmvEkWbYZHPf4YyJDf+w4wcNNux0YExlJYogvHurFJmCLtkC4Wtgm3mAZ0uUQpJOe
+         1SQzXw14dZDq+x+cWUHQQgquG2S4cUQU5QzlQYqDZ8alxQR42uj4+VUmwyvdSYZO4m1L
+         6LC/R20OEwabW6o4YHaIUpjuGZVdj5/uTgaC0ai46KH/AfDc4tPWF6bLGYZROKTX5Thi
+         SArCrJi1pLkqmBkMPUWzM3ouV+bOr66th75lNW8Ev60pNNhtgAYfbDCH4vGLB9MYJGgV
+         fnTgPjyeMIs/Qd3q5aD5+0jV+KcB3wpsTDL1DFC8QsxawtSSO1fL71itphLCHiLHbpk6
+         Jlfw==
+X-Forwarded-Encrypted: i=1; AL+hErHBxDT4fenIBOzrTiMqFMjwnkqMv5Y7Q5ohllQlQkNMmcQxnaXW4OuzqeOd4m3j+Vpefgs1PXbnX5YBteM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+i2wRibvej5wbg5iWMCbsU3DMhFixbVlEc3P3xU0sjtGV1SbDM
+	opIiFu5662n1/jyWBm+PUylF2KQwlLgEg5vLGQc1LIDTxTVOEMgmZT4W
+X-Gm-Gg: AZFdTZfyg7lN6uPRUAAwvzkmAlf2KWCeSZZFQLLh0/q+zg6D68nOfY71TUUnLFcTsCk
+	BjIWAqdEcgejYeVfEyZoPHI2XSy+LjMLdisr93oynrFdFvBGV46jAW41SY8vWfrFoXT9Acjt9Ys
+	ev+BX/N6FFs8Z+wrok+9vKfTlvC7jnAkYUPUk2AJ7J0yQy7SQzYSiWoujiplqcjgl9Buoe2Jrdl
+	PiDHk60K7Nj2U6+fb91mKGW3QPGzwP5og47m2AytefM/vZDP2fmqnsk0DskJVdFTpLRkKgJAAlh
+	Eu6jjYpKwPU3J/KDvXo0DM2T8gla1DNCq0OOPpu+i02fIuwywO+4D2EL4cks8/2JktcHHOQeuWb
+	eWnzo68rdeNnyAd/FXYXBXnJ7TyvxRziSPHeTJOliHfYKCank7+HuclWxJKVJmNs9XyIAK08aAR
+	J5hbiMDy77j83xxRDtXKdSIxUvJwfdp8wZpnsPsyRP6zl7srQ0Sf0FookidG6SgZxzRH2wdH4jg
+	r2E6AA+hHGmlkUaSTDn2PnI7F8FgYkU5WQQvjZAx66YsSI6Pa75SqXCMthqhRVItKxpBSaohiko
+	Tgjn65wOczomHzFRrrB02ONnbDoqJAXAJvNPG7n4Iik5pO9p28F5Yg5SjBiXwF4JeKs/1Bq5OHc
+	kRVqcnUGbA4Bn9ZFPQk0ztTnOILyEHJoeh7GjQw/D3kES5ZA6B1/Sv4ep0w==
+X-Received: by 2002:a05:701b:2319:b0:1b3:a8fc:6306 with SMTP id a92af1059eb24-1b55247e725mr26457795c88.6.1795961213927;
+        Sun, 29 Nov 2026 06:06:53 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm71191594c88.12.2026.11.29.06.06.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 06:06:53 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_midi: restart IN transfers after SET_INTERFACE
+Date: Sun, 29 Nov 2026 23:05:55 +0900
+Message-Id: <20261129140555.651497-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,563 +98,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179596116805.1190409.17865526705472962653.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The following commit has been merged into the sched/core branch of tip:
+When the host sends SET_INTERFACE for the MIDIStreaming interface,
+f_midi_set_alt() calls f_midi_start_ep(), which starts with
+usb_ep_disable(). f_midi_disable() is not called first, so the IN
+requests stay in midi->in_req_fifo. usb_ep_disable() gives back the
+queued IN requests with an error status, but f_midi_complete() only
+resets req->length on a successful completion; the -ECONNABORTED/
+-ECONNRESET/-ESHUTDOWN branch handles the OUT endpoint only:
 
-Commit-ID:     74ce3843347b0fe192e9bf29f46e1a266515defa
-Gitweb:        https://git.kernel.org/tip/74ce3843347b0fe192e9bf29f46e1a26651=
-5defa
-Author:        Ibrahim Elshahed <lshahed@amazon.de>
-AuthorDate:    Fri, 20 Nov 2026 10:58:22=20
-Committer:     Ingo Molnar <mingo@kernel.org>
-CommitterDate: Sun, 29 Nov 2026 14:57:37 +01:00
+	if (ep == midi->out_ep) {
+		f_midi_handle_out_data(ep, req);
+		/* We don't need to free IN requests because it's handled
+		 * by the midi->in_req_fifo. */
+		free_ep_req(ep, req);
+	}
+	return;
 
-selftests/sched: Add a test for stuck forced idle under core scheduling
+If any of them was in flight when the host sent SET_INTERFACE, it
+stays in the fifo with req->length > 0; once it reaches the head,
+f_midi_do_transmit() returns without queueing anything:
 
-Add cs_forceidle_test, which checks that a core does not stay forced
-idle after the task that a core-wide selection picked for an idle SMT
-sibling is migrated away before the sibling schedules, and that the
-pick left behind is not used once that task is freed.
+	if (req->length > 0)
+		return 0;
 
-On one SMT core, a task with its own cookie yields in a loop on one
-sibling. Each attempt wakes a SCHED_FIFO task with another cookie on
-the other sibling, so the core-wide selection picks it there and forces
-the first sibling idle, and migrates it to a CPU of another core 0-50 us
-later. The yielding task must make progress again within 20 ms; an
-attempt where it does not counts as a stall, and the first test fails if
-there is any.
+Since nothing is queued on the re-enabled IN endpoint, no completion
+ever resets a length and MIDI output from the gadget stays stopped
+until the function is disabled (disconnect or SET_CONFIGURATION).
+A writer on the gadget's rawmidi device blocks in snd_rawmidi_write().
 
-The woken task also runs in its own cgroup. After a stall the test kills
-it, removes its cgroup, waits 100 ms for RCU to free both, and runs a
-short-lived task on the sibling. A kernel that kept the freed task in
-the sibling's rq->core_pick then charges forced idle time to it and its
-cgroup, and crashes in __cgroup_account_cputime_field() or reports a
-use-after-free with KASAN. Forced idle time is only accounted with
-schedstats, so the test turns them on for its duration if they are off.
-This second test is on by default and is skipped with -n, without cgroup
-v2, or without schedstats.
+To reproduce, fill the IN requests from the gadget while the host does
+not read, then send SET_INTERFACE(1, 0) from the host and read bulk IN.
 
-The test runs for 30 s by default, -t sets the duration. It is skipped
-when not run as root, without an SMT core and two other online CPUs, or
-when core scheduling is unavailable. Also list CONFIG_SCHED_CORE in the
-config fragment, which cs_prctl_test needs as well.
+Mark IN requests given back with an error as free, and restart
+transmission after SET_INTERFACE.
 
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Link: https://patch.msgid.link/20261120105822.7770-4-lshahed@amazon.de
+Fixes: e1e3d7ec5da3 ("usb: gadget: f_midi: pre-allocate IN requests")
+Cc: stable@vger.kernel.org
+Assisted-by: ZCode:GLM-5.4
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 ---
- tools/testing/selftests/sched/.gitignore          |   1 +-
- tools/testing/selftests/sched/Makefile            |   1 +-
- tools/testing/selftests/sched/cs_forceidle_test.c | 471 +++++++++++++-
- 3 files changed, 473 insertions(+)
- create mode 100644 tools/testing/selftests/sched/cs_forceidle_test.c
+ drivers/usb/gadget/function/f_midi.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/tools/testing/selftests/sched/.gitignore b/tools/testing/selftes=
-ts/sched/.gitignore
-index 4e3a025..8fcb37a 100644
---- a/tools/testing/selftests/sched/.gitignore
-+++ b/tools/testing/selftests/sched/.gitignore
-@@ -1,2 +1,3 @@
- cs_prctl_test
-+cs_forceidle_test
- cs_dl_server_test
-diff --git a/tools/testing/selftests/sched/Makefile b/tools/testing/selftests=
-/sched/Makefile
-index fa50d13..7d3e9cc 100644
---- a/tools/testing/selftests/sched/Makefile
-+++ b/tools/testing/selftests/sched/Makefile
-@@ -10,5 +10,6 @@ LDLIBS +=3D -lpthread
-=20
- TEST_GEN_FILES :=3D cs_prctl_test cs_dl_server_test
- TEST_PROGS :=3D cs_prctl_test cs_dl_server_test
-+TEST_GEN_PROGS :=3D cs_forceidle_test
-=20
- include ../lib.mk
-diff --git a/tools/testing/selftests/sched/cs_forceidle_test.c b/tools/testin=
-g/selftests/sched/cs_forceidle_test.c
-new file mode 100644
-index 0000000..ca89a46
---- /dev/null
-+++ b/tools/testing/selftests/sched/cs_forceidle_test.c
-@@ -0,0 +1,471 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Check that core scheduling does not leave a core forced idle after the
-+ * task a core-wide selection picked for an idle SMT sibling is migrated
-+ * away before the sibling schedules, and that the pick it leaves behind is
-+ * not used once that task is freed.
-+ *
-+ * On one SMT core with siblings A and B, a task U with its own cookie
-+ * yields in a loop on A. Each attempt wakes a SCHED_FIFO task V with
-+ * another cookie on B, so that the core-wide selection picks V for B and
-+ * forces A idle, then migrates V to a CPU of another core 0-50 us later.
-+ * U must make progress again within STALL_MS; an attempt where it does not
-+ * is a stall.
-+ *
-+ * Unless -n is given, each V also runs in its own cgroup. After a stall,
-+ * V is killed and its cgroup removed, and once RCU had time to free both,
-+ * a short-lived task is run on B. A kernel that kept the migrated V in
-+ * B's rq->core_pick then charges forced idle time to the freed task and
-+ * cgroup, which crashes it in __cgroup_account_cputime_field() or makes
-+ * KASAN report a use-after-free. Forced idle time is only accounted with
-+ * schedstats, so the test turns them on for its duration if they are off.
-+ * This part is skipped when cgroup v2 is not mounted or schedstats are
-+ * unavailable.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <getopt.h>
-+#include <limits.h>
-+#include <sched.h>
-+#include <signal.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/prctl.h>
-+#include <sys/stat.h>
-+#include <sys/wait.h>
-+#include <time.h>
-+#include <unistd.h>
+diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
+--- a/drivers/usb/gadget/function/f_midi.c
++++ b/drivers/usb/gadget/function/f_midi.c
+@@ -299,6 +299,8 @@ f_midi_complete(struct usb_ep *ep, struc
+ 			/* We don't need to free IN requests because it's handled
+ 			 * by the midi->in_req_fifo. */
+ 			free_ep_req(ep, req);
++		} else if (ep == midi->in_ep) {
++			req->length = 0;
+ 		}
+ 		return;
+ 
+@@ -412,6 +414,8 @@ static int f_midi_set_alt(struct usb_fun
+ 		}
+ 	}
+ 
++	queue_work(system_highpri_wq, &midi->work);
 +
-+#include "../kselftest.h"
-+
-+#ifndef PR_SCHED_CORE
-+#define PR_SCHED_CORE			62
-+#endif
-+#ifndef PR_SCHED_CORE_CREATE
-+#define PR_SCHED_CORE_CREATE		1
-+#endif
-+#define PIDTYPE_PID			0
-+
-+#define STALL_MS			20
-+#define FREE_WAIT_MS			100
-+#define DEFAULT_SECS			30
-+#define SCHEDSTATS			"/proc/sys/kernel/sched_schedstats"
-+#define CG_PATH_MAX			(2 * PATH_MAX + 64)
-+
-+static uint64_t *progress;
-+
-+/* cgroup part: parent cgroup of the per-attempt cgroups, if in use */
-+static char cg_parent[CG_PATH_MAX];
-+static int cg_active;
-+static int schedstats_restore =3D -1;
-+
-+static uint64_t now_ns(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return ts.tv_sec * 1000000000ULL + ts.tv_nsec;
-+}
-+
-+static int pin(pid_t pid, int cpu)
-+{
-+	cpu_set_t set;
-+
-+	CPU_ZERO(&set);
-+	CPU_SET(cpu, &set);
-+	return sched_setaffinity(pid, sizeof(set), &set);
-+}
-+
-+static int create_cookie(void)
-+{
-+	return prctl(PR_SCHED_CORE, PR_SCHED_CORE_CREATE, 0, PIDTYPE_PID, 0);
-+}
-+
-+static int write_str(const char *path, const char *val)
-+{
-+	ssize_t len =3D strlen(val);
-+	int fd, ret;
-+
-+	fd =3D open(path, O_WRONLY);
-+	if (fd < 0)
-+		return -1;
-+	ret =3D write(fd, val, len) =3D=3D len ? 0 : -1;
-+	close(fd);
-+	return ret;
-+}
-+
-+/* Find an SMT core with two online siblings and two CPUs outside it. */
-+static int find_cpus(int *a, int *b, int *helper, int *ctl)
-+{
-+	long ncpus =3D sysconf(_SC_NPROCESSORS_ONLN);
-+	char path[128];
-+	int cpu, s0, s1;
-+	FILE *f;
-+
-+	*a =3D *b =3D *helper =3D *ctl =3D -1;
-+	for (cpu =3D 0; cpu < ncpus && *a < 0; cpu++) {
-+		snprintf(path, sizeof(path),
-+			 "/sys/devices/system/cpu/cpu%d/topology/thread_siblings_list",
-+			 cpu);
-+		f =3D fopen(path, "r");
-+		if (!f)
-+			continue;
-+		if (fscanf(f, "%d%*[,-]%d", &s0, &s1) =3D=3D 2 && s0 !=3D s1) {
-+			*a =3D s0;
-+			*b =3D s1;
-+		}
-+		fclose(f);
-+	}
-+	if (*a < 0)
-+		return -1;
-+
-+	for (cpu =3D 0; cpu < ncpus; cpu++) {
-+		if (cpu =3D=3D *a || cpu =3D=3D *b)
-+			continue;
-+		if (*helper < 0)
-+			*helper =3D cpu;
-+		else if (*ctl < 0)
-+			*ctl =3D cpu;
-+	}
-+	return *ctl < 0 ? -1 : 0;
-+}
-+
-+/* Probe in a child so this process keeps no cookie. */
-+static int core_sched_available(void)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	pid =3D fork();
-+	if (pid < 0)
-+		return 0;
-+	if (!pid)
-+		_exit(create_cookie() ? 1 : 0);
-+	if (waitpid(pid, &status, 0) !=3D pid)
-+		return 0;
-+	return WIFEXITED(status) && !WEXITSTATUS(status);
-+}
-+
-+static void cg_cleanup(void)
-+{
-+	if (cg_active)
-+		rmdir(cg_parent);
-+	if (schedstats_restore >=3D 0)
-+		write_str(SCHEDSTATS, schedstats_restore ? "1" : "0");
-+}
-+
-+/*
-+ * Set up the cgroup part: find the cgroup v2 mount and this process's
-+ * cgroup in it, create a parent for the per-attempt cgroups below it, and
-+ * turn on schedstats. Returns NULL on success or why it is unavailable.
-+ */
-+static const char *cg_setup(void)
-+{
-+	char line[PATH_MAX], mnt[PATH_MAX] =3D "", own[PATH_MAX] =3D "";
-+	char *sep;
-+	FILE *f;
-+	int val;
-+
-+	f =3D fopen("/proc/self/mountinfo", "r");
-+	if (!f)
-+		return "cannot read /proc/self/mountinfo";
-+	while (fgets(line, sizeof(line), f)) {
-+		sep =3D strstr(line, " - ");
-+		if (sep && !strncmp(sep + 3, "cgroup2 ", 8) &&
-+		    sscanf(line, "%*s %*s %*s %*s %s", mnt) =3D=3D 1)
-+			break;
-+		mnt[0] =3D '\0';
-+	}
-+	fclose(f);
-+	if (!mnt[0])
-+		return "cgroup v2 not mounted";
-+
-+	f =3D fopen("/proc/self/cgroup", "r");
-+	if (!f)
-+		return "cannot read /proc/self/cgroup";
-+	while (fgets(line, sizeof(line), f)) {
-+		if (!strncmp(line, "0::", 3)) {
-+			line[strcspn(line, "\n")] =3D '\0';
-+			snprintf(own, sizeof(own), "%s", line + 3);
-+			break;
-+		}
-+	}
-+	fclose(f);
-+	if (!own[0])
-+		return "not in a cgroup v2 cgroup";
-+
-+	f =3D fopen(SCHEDSTATS, "r");
-+	if (!f)
-+		return "schedstats unavailable (CONFIG_SCHEDSTATS=3Dn)";
-+	if (fscanf(f, "%d", &val) !=3D 1)
-+		val =3D -1;
-+	fclose(f);
-+	if (val < 0)
-+		return "cannot read " SCHEDSTATS;
-+
-+	snprintf(cg_parent, sizeof(cg_parent), "%s%s/cs_forceidle_test.%d",
-+		 mnt, strcmp(own, "/") ? own : "", getpid());
-+	if (mkdir(cg_parent, 0755))
-+		return "cannot create a cgroup";
-+	cg_active =3D 1;
-+	atexit(cg_cleanup);
-+
-+	if (!val) {
-+		if (write_str(SCHEDSTATS, "1")) {
-+			rmdir(cg_parent);
-+			cg_active =3D 0;
-+			return "schedstats off and cannot be turned on";
-+		}
-+		schedstats_restore =3D 0;
-+	}
-+	return NULL;
-+}
-+
-+static void run_u(int cpu)
-+{
-+	if (pin(0, cpu) || create_cookie())
-+		_exit(1);
-+	for (;;) {
-+		sched_yield();
-+		__atomic_fetch_add(progress, 1, __ATOMIC_RELAXED);
-+	}
-+}
-+
-+static void run_v(int cpu, int ready, int go)
-+{
-+	struct sched_param sp =3D { .sched_priority =3D 50 };
-+	uint64_t t0;
-+	char c;
-+
-+	if (create_cookie() || sched_setscheduler(0, SCHED_FIFO, &sp) ||
-+	    pin(0, cpu))
-+		_exit(1);
-+	if (write(ready, "r", 1) !=3D 1 || read(go, &c, 1) !=3D 1)
-+		_exit(1);
-+	/*
-+	 * Run briefly so the migration can catch V runnable, then block: a
-+	 * spinning FIFO task would force idle the CPUs it shares a core with.
-+	 */
-+	t0 =3D now_ns();
-+	while (now_ns() - t0 < 200000)
-+		;
-+	for (;;)
-+		pause();
-+}
-+
-+/* Run a task on @cpu that exits right away, so that @cpu schedules. */
-+static void poke(int cpu)
-+{
-+	pid_t pid;
-+
-+	pid =3D fork();
-+	if (!pid)
-+		_exit(pin(0, cpu) ? 1 : 0);
-+	if (pid > 0)
-+		waitpid(pid, NULL, 0);
-+}
-+
-+static void cg_remove(const char *cg)
-+{
-+	int i;
-+
-+	/* The cgroup can stay busy until the killed task is fully released. */
-+	for (i =3D 0; i < 1000 && rmdir(cg) && errno =3D=3D EBUSY; i++)
-+		usleep(1000);
-+}
-+
-+/*
-+ * One attempt; returns 1 on a stall, 0 if U made progress, -1 on error.
-+ * Increments @freed when it frees a stalled V and its cgroup.
-+ */
-+static int attempt(int b, int helper, unsigned int *seed, unsigned long *fre=
-ed)
-+{
-+	static unsigned long nr;
-+	int ready[2], go[2], stall =3D 1;
-+	uint64_t t0, spin, start;
-+	char cg[CG_PATH_MAX + 32], path[CG_PATH_MAX + 64];
-+	char pid[16];
-+	pid_t v;
-+	char c;
-+
-+	if (pipe(ready))
-+		return -1;
-+	if (pipe(go)) {
-+		close(ready[0]);
-+		close(ready[1]);
-+		return -1;
-+	}
-+	if (cg_active) {
-+		snprintf(cg, sizeof(cg), "%s/v%lu", cg_parent, nr++);
-+		if (mkdir(cg, 0755)) {
-+			close(ready[0]);
-+			close(ready[1]);
-+			close(go[0]);
-+			close(go[1]);
-+			return -1;
-+		}
-+	}
-+
-+	v =3D fork();
-+	if (v < 0) {
-+		stall =3D -1;
-+		goto out_pipes;
-+	}
-+	if (!v) {
-+		close(ready[0]);
-+		close(go[1]);
-+		run_v(b, ready[1], go[0]);
-+	}
-+	close(ready[1]);
-+	close(go[0]);
-+
-+	if (cg_active) {
-+		snprintf(path, sizeof(path), "%s/cgroup.procs", cg);
-+		snprintf(pid, sizeof(pid), "%d", v);
-+		if (write_str(path, pid)) {
-+			stall =3D -1;
-+			goto out;
-+		}
-+	}
-+
-+	if (read(ready[0], &c, 1) !=3D 1) {
-+		stall =3D -1;
-+		goto out;
-+	}
-+	usleep(1000);			/* let V block on the pipe */
-+
-+	spin =3D (rand_r(seed) % 51) * 1000ULL;
-+	if (write(go[1], "w", 1) !=3D 1) {
-+		stall =3D -1;
-+		goto out;
-+	}
-+	t0 =3D now_ns();
-+	while (now_ns() - t0 < spin)
-+		;
-+	pin(v, helper);
-+
-+	start =3D __atomic_load_n(progress, __ATOMIC_RELAXED);
-+	t0 =3D now_ns();
-+	while (now_ns() - t0 < STALL_MS * 1000000ULL) {
-+		if (__atomic_load_n(progress, __ATOMIC_RELAXED) !=3D start) {
-+			stall =3D 0;
-+			break;
-+		}
-+	}
-+out:
-+	kill(v, SIGKILL);
-+	waitpid(v, NULL, 0);
-+	close(ready[0]);
-+	close(go[1]);
-+	if (cg_active)
-+		cg_remove(cg);
-+	if (cg_active && stall =3D=3D 1) {
-+		/* Let RCU free V and its cgroup, then make B schedule. */
-+		usleep(FREE_WAIT_MS * 1000);
-+		poke(b);
-+		(*freed)++;
-+	}
-+	return stall;
-+
-+out_pipes:
-+	close(ready[0]);
-+	close(ready[1]);
-+	close(go[0]);
-+	close(go[1]);
-+	if (cg_active)
-+		cg_remove(cg);
-+	return stall;
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	unsigned long attempts =3D 0, stalls =3D 0, freed =3D 0;
-+	int a, b, helper, ctl, opt, ret =3D 0;
-+	const char *cg_skip =3D NULL;
-+	int secs =3D DEFAULT_SECS;
-+	unsigned int seed;
-+	uint64_t end;
-+	pid_t u;
-+
-+	while ((opt =3D getopt(argc, argv, "nt:")) !=3D -1) {
-+		switch (opt) {
-+		case 'n':
-+			cg_skip =3D "disabled with -n";
-+			break;
-+		case 't':
-+			secs =3D atoi(optarg);
-+			break;
-+		default:
-+			fprintf(stderr, "usage: %s [-n] [-t seconds]\n",
-+				argv[0]);
-+			return KSFT_FAIL;
-+		}
-+	}
-+
-+	ksft_print_header();
-+	ksft_set_plan(2);
-+
-+	if (geteuid())
-+		ksft_exit_skip("must be run as root\n");
-+	if (find_cpus(&a, &b, &helper, &ctl))
-+		ksft_exit_skip("needs an SMT core and two other online CPUs\n");
-+	if (!core_sched_available())
-+		ksft_exit_skip("core scheduling unavailable\n");
-+
-+	progress =3D mmap(NULL, sizeof(*progress), PROT_READ | PROT_WRITE,
-+			MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	if (progress =3D=3D MAP_FAILED)
-+		ksft_exit_fail_msg("mmap: %s\n", strerror(errno));
-+
-+	if (!cg_skip)
-+		cg_skip =3D cg_setup();
-+	if (cg_skip)
-+		ksft_print_msg("freeing stalled tasks with their cgroups skipped: %s\n",
-+			       cg_skip);
-+
-+	if (pin(0, ctl))
-+		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
-+
-+	u =3D fork();
-+	if (u < 0)
-+		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
-+	if (!u)
-+		run_u(a);
-+	usleep(100000);
-+
-+	ksft_print_msg("core %d,%d, migrate to %d, %d s%s\n", a, b, helper,
-+		       secs, cg_active ? ", one cgroup per woken task" : "");
-+	seed =3D getpid();
-+	end =3D now_ns() + (uint64_t)secs * 1000000000ULL;
-+	while (now_ns() < end) {
-+		ret =3D attempt(b, helper, &seed, &freed);
-+		if (ret < 0)
-+			break;
-+		attempts++;
-+		stalls +=3D ret;
-+	}
-+
-+	kill(u, SIGKILL);
-+	waitpid(u, NULL, 0);
-+
-+	ksft_print_msg("attempts=3D%lu stalls=3D%lu (no progress for %d ms)\n",
-+		       attempts, stalls, STALL_MS);
-+	if (ret < 0)
-+		ksft_test_result_fail("attempt failed: %s\n", strerror(errno));
-+	else
-+		ksft_test_result(!stalls, "no stuck forced idle\n");
-+
-+	if (cg_skip)
-+		ksft_test_result_skip("free a stalled task and its cgroup: %s\n",
-+				      cg_skip);
-+	else if (ret < 0)
-+		ksft_test_result_fail("free a stalled task and its cgroup: attempt failed\=
-n");
-+	else
-+		ksft_test_result_pass("free a stalled task and its cgroup (%lu freed)\n",
-+				      freed);
-+	ksft_finished();
-+}
+ 	return 0;
+ }
+ 
