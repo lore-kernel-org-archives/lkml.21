@@ -1,47 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942572;
-	b=UWxU+1TZIg9U8NzdB0oy6aY8i94/krlLwUczStk47d7U9BoAiVWV320sWU7JxZKjCWSR
-	 lqVnTM7cF9KTX5TMVmjcVQjLJiR620Ng8zTbLyT94nWFr+z6tIbULhjwUHQHucnPjsTE7
-	 bA1LGtDT4qeUdIqUCJVN2Q6XLasG7GLPYCJhaJM3741FHqTQfr2A2RAqNkqYEcJvjhBon
-	 8+CzFbZW9zJVVdZrZe2JNkNoPu/SEqMWqPE6I68b5ueNWu5IYWgnY67q04bKI2AMmYvID
-	 KE3tYPPtz/5KP2jEIwFd14sKrYZ1TSIZ0Thldm+0lgKRUezduEEhknFAf/NXaS1D5nw==
+	t=1795942589;
+	b=VdUxtak4rGh4x/o4ThFnzh9mmExrxX1A1aasmRpNy2aZiG7IhKrlH2xEVorI1OHYvLPF
+	 9lJAJ91Q0eEes9XofILMdr7IILUQAS3weD6Yc/Jl28ELWkrJ9Nem/lY8zcror6qLwYK/x
+	 1Yrjs382LnJHq2IPuErdmeZTWPXydkkMNIi1UTdW+YqyF5xe91pcCP69lpQ0RDnVdZKqQ
+	 r2y083HNG7rkQGaZ7XIxDLXBJ/On7QwZQlpmSMA/0S0oWjfLkKxQGyPOn0j3wa2WDPIo3
+	 PXWzz/jTVameUyLv8f45emaLwxKV1RUthrsNdCClR+8qQw8hGwsSFaWq7F7aood7cvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942572;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ln5gjqDz86GOu140ysUnA1z41TdnxBD0ko7xUmzof9I=;
-	b=tWUukpJVGzdj3glnKpe+IFX4io8ZNGvjCH4pvrK4ski48tWyrWWWcwdiSloo3RtrxOe4
-	 K5G11k+61EiazAynm9HilUB9r3Yb1z7wperDb+hvs+wDkCkPaIPvAUZ8V11LpOqAJo3te
-	 r+fqROQ5NZDBZf/B9Q9ivEaWqDSnRaaJfNNMmXhpYXqYyXV8RGeUX8aH/VLnZxZUPodu3
-	 GoRLSS1xtGF4XJCiVFQRFU5Hn8zS5GXpSEd+zQYu1fMiU55t1IjaNoA8QCnC6LLx4OiH9
-	 AP6J4KcMkkRI2c74bo7za0/sSYjbJ3PuuXK0FsnNqfUyjmXw5FPzndH1OOEKKpXyYrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+	b=IpnPIiyMyOmampWkFKn2o6F+Z99V8Anrrc4Ab0gTZDqRQNoii34uBdeyUvke1zOF/M3t
+	 2pvvH+lH+UyiIivuxuEC48XWCG+FUb/rHbmuUV0HcxqDNaSSieKYZBPdmI439Zg7EkZHs
+	 bDYQCQHFtw9zoag3mYnx+wiap3yRfE4gu9D8TzuF8Jr6N5AkykETe6JzIvDHCJSB23EMD
+	 qcPpIkugeJThLS9Je29mXy99IRDQ0JCFNpAuCv41LSh2cQ4DHSxWODsl2y1oIRZlq8Uy9
+	 A3PVrTAALr2T8Nw05DJIKjCa4OGsQ5jh9JrKvAsZFnXne1hX2JSY97/EpSePseIPIIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kA1RT/KW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JLPN/nWP";
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DEF606A323;
-	Sun, 29 Nov 2026 08:56:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A28606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A28606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA1RT/KW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D441F000C1;
-	Sun, 29 Nov 2026 08:56:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942571;
-	bh=ln5gjqDz86GOu140ysUnA1z41TdnxBD0ko7xUmzof9I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=kA1RT/KW4zUfGBQ3uX4unnVVhGSK/fMCa5feMELSgPVa/FnYBXVR1R8uw/TdGbcCN
-	 +kNF6T/SE90tvnR0H/Wwn7SYg5nARz2qPt6itQvHvWa1WFcCsJCbn0NSYIV3WvaPF5
-	 fGTytoJnRGkmGz6uQHN/8uBCNQ8/VoK2+ZaYsbnyhqA0XK4TkOI3mU4cWUlraoURLL
-	 bD2yXnEI/gp7lW4wyopfE4bGjWpBtPCtRP8WXHmqMeL50CmbR1PGCNDzlWx/X0G5GT
-	 9kZTQiayXpqHCvAZvyVs9sH97VxXHqBJlvWN0sW+gl51Q54Lf4c4yXBFe7F/yY4oCz
-	 JZsiJ5lJhA3zA==
-Message-ID: <6e581ca6-479e-461a-a77d-2ead9d3d72a2@kernel.org>
-Date: Sun, 29 Nov 2026 09:56:04 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLPN/nWP
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0621eec70so67779795ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:56:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795942589; x=1796547389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+        b=JLPN/nWPXdWDWsPWKzjyrue9UzLSwl27HltDSu7lqSS0sgLpg56VT7oXEuW2vjrR+C
+         r+iwwSNJM9LHJLHlaNH5bqnBECPexzvJBxnDoHyqblFIuWggPgx4FrnanLjsM7lcvnFG
+         6aDEG9YzGCSC3UfJtIznfeBbi4sC3rcD1OfLnuKC4vhMngaK8T3D+KFiY+LUpsKYi3CW
+         K3MxAZVkRJTC+lt5yAVHWNNhjYfAb4sO9mrsZ75vCDmhRcnP5Lse2jVPHX2BE8nXQ2i3
+         F7n97WRHqLh5Zl/Ba2Jto4Lu3hANsf1Rde0PujxZxk/PBV+RIpG5s9+Z/7L6iWXVNIuh
+         +YYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795942589; x=1796547389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+        b=Jk/IT9M/oGVufB/4rKtkhebhpM9u3EVaEPX7GjKCWqJy/9UtZRWDOM0wOq8kpS2Jcj
+         hkOuRqcOT8RfZVrqqOXOMt0ZuLs6r1DiUjA42tqLJzr6Qr32YyZ4yuPETNuFoEJnr0OI
+         GMQCsR3Sh05hRBjpgvU5vH9UVMWSXrt+ohcEgw0S7j9l9uPFOcJke/lkuuTw2I5KgeQ7
+         PAmxan336uzRLllC2u3pm7mk8hVDn6gZNMn1Mgvd+pVxnfTLaX1yRNNP6CWnkPuX/X1x
+         c8d6dNQTlGGz0Ontq6Jn6OT8wB0tucpC/K0poromm91jqc+k50mbK2HY3xl+XgmEqAeu
+         cu7g==
+X-Forwarded-Encrypted: i=1; AL+hErHMfnTL1oLFD9o4AD2JJzbB8CCOMErBcGngcTodtYRPB1asUVMz3/RlfDVg2qbDl4Gzd1MnLlvG3OqAsbI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PjIsSfPtPhoKBRf8vLjFSTEt4GmiV+atK/3AruKIt5BVlECU5
+	fcBzyQYM0P7fM926EG/GRf6aaQ6Nd0XC3QqB4Xu+Zy3Vp/ncEKXZBcQa
+X-Gm-Gg: AZFdTZdsqKti7axM5LpCDOBYoBmCVZvPRXAEh4osFY+Hpf+AetMm031hrLlSD7shbnJ
+	x/KqY8n9pS+rR3CXjWdytG/vovF42f336cH2dxWMpnzmQIQH9pY0n7scfyS7JywKOoV69VvM36h
+	4j2+aOSWkJcCV8+z3oWmOSYWRZlGZpd+adM7qJZ3tTTkaKUafttzonG3fjvaaWtM96Bl0ntDEKF
+	hKvXkuWAybNG874Wrx2cxvXpkd+KjbtVH6GMNUEI2U0YIXqac8+p//0c7gaTnxFonKwNGLAY3OQ
+	hOu3DAWT8uxqs23mqbW7vn0dsdRRX4J9rnfbjLPDa96E5k/CMf4whXjvH5pvRZS90GmJXSeSnsF
+	BHnOLqjcglQ3W17CrqDr+C6oupkLuzkW+iMXdL+QSCTMClZxkquUWFBtkjvfyE3m7DxUO9XIIW/
+	Ta5MWFb2ueeXxJzf/SLftDeyBD21FNmfh42FS41ev04ONiUh50l8qsFGpg9I1vZAdxwDR5wCyZX
+	xILjJCdWt0zCgDpi6C2GIAG0bLa6ycBtH6Nmt+x3rowIttELfNbTxVMBk4RFDSKboVrswbOmJbb
+	bRfWC32lUccdrkpAt4r4IAZElbMyn6VtkZGEzwm8XIoFmGGykoMu7unkr+IwQEQk9U6bJAbG6ra
+	V+PqOZ9HQ1Gy72ih1N04dXhmbzISaREpXPjmRn8KGnXzUbaHSRZPXNQjSlmIZnYFLnqsTvBdTmd
+	yx8yJ9
+X-Received: by 2002:a17:902:e88e:b0:2f0:4f8d:377a with SMTP id d9443c01a7336-2f04f8d38d3mr290354535ad.34.1795942588601;
+        Sun, 29 Nov 2026 00:56:28 -0800 (PST)
+Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 00:56:27 -0800 (PST)
+From: Jack Wallner <jackwallner@gmail.com>
+To: Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-pci@vger.kernel.org,
+	Ajit Khaparde <ajit.khaparde@broadcom.com>,
+	Sriharsha Basavapatna <sriharsha.basavapatna@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Ketan Mukadam <ketan.mukadam@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: [PATCH 0/8] Preserve object size through PTR_ALIGN()
+Date: Sun, 29 Nov 2026 00:56:02 -0800
+Message-ID: <20261129085612.22266-1-jackwallner@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,99 +126,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] clk: qcom: add the Global Clock Controller driver for
- Seca
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- Tyler Baker <tyler.baker@oss.qualcomm.com>
-References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
- <20261127-seca-clocks-v1-2-1781298e658b@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261127-seca-clocks-v1-2-1781298e658b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 27/11/2026 12:41, Bartosz Golaszewski wrote:
-> Add the driver for the North East and North West modules of the Global
-> Clock Controller on the Qualcomm Seca SoC.
-> 
-> Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  drivers/clk/qcom/Kconfig      |   11 +
->  drivers/clk/qcom/Makefile     |    1 +
->  drivers/clk/qcom/negcc-seca.c | 1458 ++++++++++++++++++++++++++++
->  drivers/clk/qcom/nwgcc-seca.c | 2138 +++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 3608 insertions(+)
-> 
-> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-> index e6c58e8b184963fa3d885a7661ad982aaa5bcbc0..0680926b0ae0903d46fed642dd60e6187642e56b 100644
-> --- a/drivers/clk/qcom/Kconfig
-> +++ b/drivers/clk/qcom/Kconfig
-> @@ -328,6 +328,17 @@ config CLK_NORD_VIDEOCC
->  	  Say Y if you want to support video devices and functionality such as
->  	  video encode/decode.
->  
-> +config CLK_SECA_GCC
-> +	tristate "Seca Global Clock Controller"
-> +	depends on ARM64 || COMPILE_TEST
-> +	select QCOM_GDSC
-> +	default ARCH_QCOM
+PTR_ALIGN() rounds a pointer up by casting it to unsigned long and back,
+which makes the compiler lose track of the object the pointer belongs
+to. __builtin_object_size() and __builtin_dynamic_object_size() then
+return "unknown" for the result and FORTIFY_SOURCE cannot bound accesses
+made through it. This is KSPP issue 191:
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+  https://github.com/KSPP/linux/issues/191
 
-Best regards,
-Krzysztof
+Patch 7 changes PTR_ALIGN() to add the padding to the original pointer
+instead, which is the approach the October triage note on that issue
+suggests. Patch 8 adds a KUnit test. Patches 1 to 6 prepare callers.
+
+Patch 1 changes two crypto templates that compute an address starting
+one past the end of a struct member. That only escaped a FORTIFY warning
+because of the integer cast in PTR_ALIGN().
+
+Patches 2 to 6 convert the ten callers that pass a dma_addr_t to
+PTR_ALIGN() over to ALIGN(), one patch per subsystem. Patches 3, 4 and 6
+are needed before patch 7: without them it adds cast warnings on 32-bit
+kernels with a 64-bit dma_addr_t. Patches 2 and 5 are
+for drivers that depend on 64BIT, where nothing would warn, and are only
+there so that no caller passes an integer to a macro meant for pointers.
+
+PTR_ALIGN_DOWN() is not changed. Its result is often meant to point
+before the object its argument points into (the start of a page or of a
+block of page table entries), so it needs its own look at the 25 users.
+Patch 7 has the details.
+
+I do not know which tree this should go through. The driver patches are
+independent of each other and can be picked up by their maintainers. If
+it is easier, the whole series could go through the hardening tree with
+acks.
+
+Testing, on mainline at 946d9ed1aa02 (v7.4-rc4 plus a few merges), all
+with the full series applied unless noted:
+
+- lib/tests/fortify_kunit and the crypto self-tests
+  (CRYPTO_SELFTESTS_FULL) under QEMU on x86-64, built with GCC 13.3 and
+  with Clang 18, with and without KASAN: 26 of 26 fortify cases pass and
+  there is no FORTIFY or KASAN report. With the old macro the new test
+  case fails on both compilers and the other 25 pass. Without patch 1
+  the GCC boot prints the warning quoted in patch 1.
+- The same boot with Clang 18, UBSAN_BOUNDS and UBSAN_TRAP, which turns
+  on -fsanitize=local-bounds, with and without the series: no trap.
+- allmodconfig builds with W=1 of the C files that use PTR_ALIGN(),
+  before and after: x86-64 and i386 with GCC, and x86-64, arm64, arm,
+  riscv and powerpc with Clang. No new diagnostics in any file that
+  builds. arch/x86/kernel/unwind_frame.c is not part of that
+  configuration and fails to compile with and without the series. 125
+  of the 136 files build in at least one of these. Six more build with
+  the series applied on s390, loongarch and mips with Clang, without a
+  diagnostic from the macro. The other five did not build in any
+  configuration I tried.
+- sparse (built from git) on the callers that align __user and __iomem
+  pointers on x86-64: no new warnings, also with -Wcast-to-as.
+- The compile-time scan described in patch 7, which is how I looked for
+  callers that would get a new FORTIFY report.
+
+Not tested: any of the drivers on real hardware, GCC other than 13.3,
+Clang other than 18, LTO builds, and sparse on the arm64 __user caller.
+linux-next has four new PTR_ALIGN() users in lib/crypto/tests/ that the
+scan did not cover. They align pointers into buffers allocated with
+room for the padding.
+
+Use of AI tools, as Documentation/process/generated-content.rst asks:
+the code, the test and the changelogs in this series were written by an
+AI coding assistant (Anthropic's Claude, run in Claude Code). I asked it
+to pick one open KSPP issue and produce a fix that could be merged, and
+then had separate Claude sessions review the result with the instruction
+to find reasons to reject it. Those reviews are where the caller changes
+in patches 1 to 6, the compile-time scan and the UBSAN boot came from.
+The assistant also ran every build, boot and scan listed above, on my
+machines. I have read the series and the test results, and I am
+responsible for it.
+
+Jack Wallner (8):
+  crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV from the request
+    context
+  crypto: nitrox, octeontx, octeontx2 - Use ALIGN() on DMA addresses
+  misc: pci_endpoint_test: Use ALIGN() on DMA addresses
+  be2net: Use ALIGN() on a DMA address
+  octeontx2-pf: Use ALIGN() on a DMA address
+  scsi: be2iscsi: Use ALIGN() on a DMA address
+  vdso/align: Preserve object size through PTR_ALIGN()
+  kunit/fortify: Add PTR_ALIGN() object size test
+
+ crypto/ccm.c                                  |  2 +-
+ crypto/gcm.c                                  |  2 +-
+ drivers/crypto/cavium/nitrox/nitrox_lib.c     |  2 +-
+ .../crypto/marvell/octeontx/otx_cptpf_ucode.c |  2 +-
+ drivers/crypto/marvell/octeontx2/otx2_cptlf.h |  3 +-
+ drivers/misc/pci_endpoint_test.c              |  8 +--
+ drivers/net/ethernet/emulex/benet/be_main.c   |  2 +-
+ .../marvell/octeontx2/nic/cn10k_ipsec.c       |  2 +-
+ drivers/scsi/be2iscsi/be_main.c               |  2 +-
+ include/vdso/align.h                          | 23 ++++++-
+ lib/tests/fortify_kunit.c                     | 63 +++++++++++++++++++
+ 11 files changed, 97 insertions(+), 14 deletions(-)
+
+
+base-commit: 946d9ed1aa021d572467a1cdcdc2991f89b788a1
+-- 
+2.43.0
+
