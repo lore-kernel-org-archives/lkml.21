@@ -1,116 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973586;
-	b=CWAncuZaEB2TtSB7pRvPojYa5PjQKDDH8tqSlKmDLsAQHtx0PdCuOMlFJLAIEv4N4ziC
-	 Jx71FfhNchrwMzWDTFMkSXQ85gbggFdfc8wF8I/340n8Pal3k0+AgJhqdZaMoNnFrQLHH
-	 hDH5EGulo8sRRfZc2qcVrrPC5usorCsuAkonK4i9ttEK4uEdeZRJyixyyvj/Wm+hU6gn+
-	 n/IHPELd4hIRZUxIjsaw8zyCAsFHWtzLHFJbmd9PduEAUf98cfyMfhDfeF1XGHnNyUzpw
-	 8s1B8pJBlfl0pMY/r2Q+U9f3Eg2aWf3A6f98zcq/Ot6rZ1qWLSXxNcc/P6YKbgOdZeg==
+	t=1795973765;
+	b=0RxitfHe3Y/jTig+CLtFtzEjXdbsR+px7Jsx6EERloPaBBb8Xy1VGP9Sp7B3XPJUTKMf
+	 RwTakgE2Sjwx5maR331XkZ5iEd/40ujvJfuL7m9InVZEj7blybVA6sck82MzZOsp10LY3
+	 SYwfLrWZFPqiwMTCxZIHDq0PmHUf0iZhtkmHD5FrqJ+dCxAnZxIZ9ufUemDRnmqSCWwpI
+	 CMMYrSH+6YW7fu/P/1RiXFo3gal19OyXIXoL2WPGsR/qouDUGdz61tmdLNoEeYIE3XIRC
+	 mTqdDCi6BMTXdq8J2aFRf13rPYa9/6OWalusy8t5kSkhlIFFMCSuSHwWlTBGtd1+RfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973586;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=;
-	b=Z9Q/Ze2brwq5cndgmT8sPfZY/IcE7W1BVQwG/fK7p15+wIaKLzPySD/1OHmtHfIYGtJF
-	 pBtbAlGVyoBNGHy870dBP2+nkgAzF6qium/gCwkgLBjSCTYGloPZFJR7Gi5qVxpVtolUz
-	 Dz7vmvV9q9/eFbmaDugbUgffLY/1zdbP3PHyxDXaHvGtyhOWCWFZAPqnKZOuoiln+e0is
-	 aS6DN533538TjWzK785Lwd6cQHguVVgFm4oZ0KGBoo1O5NwUlD/6C7k2fpURzavPK5jYh
-	 GIHwJqb37DWK7GPsjZ4TQ3jM4AZcupEDvhdM0XHNsBdgQxBPmLI8pWfXx3+xGJrfSVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973765;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=fg7lB+kFuimUily3NYmfKd8bm2aLhHWRvvYDFE4zoXg=;
+	b=n+oTOAtVlHP3LKpb89bTlyxfFJJ0DN22/MdLjyM+pZGllxESsxuDCNUEOxJ0R0NgACiK
+	 P/bwns8lm6Q3kOytclt2jNzYN47Ozxr6U5VE/xV62v4ZnGVfOkToHXTpNfWmqUabPLcTA
+	 tImlMM/jk7xv/5M8blKti70NAYinbpRvlAGFfqvjLNo1st5+WulHMoOQSjyzfuYltqNmm
+	 oCaEt84CURY7W9BavFi3EdtijvGkACZpibH6k0RrXM6Ds5Vbmtyjqqw1YRAbspPEUQ4xQ
+	 4ayDOsLtaYZFLWr/rKFbRNs/if2HcciYUiK73b65zMSV1FgSON9SHhC91NLyahP505g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=cb1tZhrV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Cm32tz+I;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sHCAD91W;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B353606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B353606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98997606A31C;
+	Sun, 29 Nov 2026 17:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98997606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=cb1tZhrV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Cm32tz+I
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id C8A1E1D002DE
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 12:33:05 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:33:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795973585;
-	 x=1796059985; bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=; b=
-	cb1tZhrVq/00L8Mk3CQz10ArcykkM48VlnSJET9jyNSR4FRgMkkPJj5oHA+vREbs
-	K0x8G77u95//94vCYtNyB5SlMwhiTaz+ocbxi67zVhvgq/gBR6IELQF9zrYjggwC
-	oJnuLnnO8ikQj/zqqhdWXgKtqgK5eJx+/g0rBT5am1rdCbdDf5VC7wEVIfU6CeHE
-	bA3Sm8rKIujA/NE8b6oNWmM+/36a9/pwNHndCDgqXzhH7Fosu9AKCPFUKbBqbrf6
-	OvKd+1Smi8DW3mQ0p2h0ZNojhgjpcKLDItYnfRfmWuWaRALDp5CM90Fqx9G0g0Bz
-	y6vVMw+ZkC34HQO5f8MyOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795973585; x=
-	1796059985; bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=; b=C
-	m32tz+IMWuCL5w+PC+lBQeL/vaIdAhlxtE6PdHdtxwUHyZvAclCn7smq9HlzEqL6
-	eNLfPgUqGshvEOgYx5FFipSIL22s1H78l7M8Ke488iwZXqVuRYrX2cL7h8dJX4Jv
-	pXKtfNXby4L113bgQZ6OHI/J9VkSEw8Xb65YSzQj74bsRHjnM39MeMUV03H+d+pd
-	2NJDV+I9DVfnCzDNwMuNkjEAXuOvv2jcrby84CadCj0RQDCUTH7yifC7MhlOYyf3
-	a6Z0PiNPAp/e+gbOPhOYPnj1PnrTUdd5eo9bNUWV3EfroZ1NAYqUIlmPYkfnTZPu
-	iZPzjwmsCxxDwd+Mr2hIA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795973585; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:pzrZ7aWUplfyu5BPiid0T1UZMdUWEw/opWig3lY5Ci8XP5q
-	bjTFqApahfNjXy8dnSDG0bSFuDE1bqCNKiSPGTRQBhktBuigbc4w5F6KjUix98Wl
-	dgxHkGkT9Vb1eaqr/ERfnclGvybkBwwX+275PhR1IBmDOOPeakYCVnXWKI66WQML
-	ofcF+WP9md0taHFeXxSDQ90gcfFY79/Va8jJDVGvz1O7ESM9D2z7XoGQG+riQKn0
-	Yn7fb4uparLXRL6+vZW1zYfT3dSIsiTLXiUpYZG/xBf4/lGlrbHIySyxHDcbHMDE
-	cNcSGQ+PVHeHLXm6gFpIcyPZy2bQfegU2yfu4Zw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Em72HE4Pd9V0a5d9MNX5nMsGY2Rn1jY9Aw0Quuo1CAI=:2EUJrEEwgEPp/vttYWinJPD+t3Ktv8vcgcedSbeN/NI=;
-X-ME-Sender: <xms:0WEMa4VplEKHqrETIbpLl9sqywyYVtY9Bp40uPsLa9DDngC_xiz3Nw>
-    <xme:0WEMaynjnCUSwMWi3Uvt1Hzs4R7I3iB8xbb1xebtIJ0QxrarPd0B_MxOLtiNMAw5y
-    WZMnEAOjx20M6WMceS3Z7jLQ-yrL6tMzvJ77JTU_aAb7-Iyka9NqNbE>
-X-ME-Received: <xmr:0WEMa3P3b4MmZLITWKBnnlhJ-h0GBRbbj1-gpHHhCESw7wjV5Cf3Zs3D63Od7XPVdbM4nN4zzHhLfEMg5_gOO7-uYl0avre7etWNiA>
-X-ME-Proxy-Cause: dmFkZTFQbORf59bO7VqlMjTjx9zIGzr9HPoBlRQTwUBLctL2ouEzB9iQBc2ahpqgI0Yskz
-    vtypaogV66ZexqZbpRYA1zCVcMjYBrkAYTMeSAzV3AYtVZLqUC9eXMyHpDVADU8dw0xHVx
-    Cnc9u1GHXCe4uc3cKLEqTKjJ39UUIl6X1+eyoMNJ9fTOcoHYGX87sPi+oetcGCHQ6C4Kis
-    onCn/+P1IkL8WwEnADcIpe9CPxpHprilLjRokX6JjYAbkay2E1dVrUcZif6e7s8x967Fy3
-    bdMkwJKFTbIX52DBaOwYc0ur0S72SZergwvhQiBYaO7tyQXhwIGBS/OJCGStkIHB2IIokh
-    Q9IviilYT0aJAZgL/KEuXKuePiEVBFvuQSvpoK+qH2OMMrpq1FjPTdT+/w131JL485YdXM
-    QP7seGqjxVim+04HybL4gzqHsDpe6aKQWCQCGQDdepY6/LHrRnflNKAx8cLcnHYnR/0dyQ
-    tyWYYOvNSGTbe5xG+BsUQNwyuwQ7uR0mLyuOH1ZWuXqiYUIWzlVxq9Dc3buTOpTP64S4Rh
-    8bUsGusFaNbJy+tzR9SMjIFe/2lW9JkcPQgQvuWwIwSfDWSVEM9Cby81xP4ANZktLCYm9Q
-    N209q+OA+k5fWjxkzF+RH/spzcyktuA4GBQIsVJDCTup38G+/LP5FGiJ+oqg
-X-ME-Proxy: <xmx:0WEMa6K-cykM_cSdZRfBsUJYArpRhX5iT9-WHFSqFHqAA5YtE47Umg>
-    <xmx:0WEMax15YGY__Ewp1ggHCJlr35Tf57t0U3BRKRGM0rb4r5l129quJQ>
-    <xmx:0WEMa2UlGHOG_VDeT4rjhtwsfsPRCS0npElSWP039zfXA0mRDl8uzg>
-    <xmx:0WEMa7PtSrkQs_WYhVXx0h5X72FfBZiuDXolj9WYaca7QJGSqQLGQg>
-    <xmx:0WEMa7SMhB7mQilfuzoZUkJ5h-pjNEwo_iV5nELNtgMaWLni9OHuxSgT>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 12:33:04 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Sun, 29 Nov 2026 18:32:49 +0100
-Subject: [PATCH v4 3/3] net: atlantic: AQC113: Fix
- hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=sHCAD91W
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net C0913410B2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1795973763; bh=fg7lB+kFuimUily3NYmfKd8bm2aLhHWRvvYDFE4zoXg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=sHCAD91WCcE2ei4f6VWcG4Zsh/JlRux+2+SmU5RA2AKumyZ6cDwlUM4u3WRl7QLI1
+	 m32bu3VONhTyFJug2Hv0F4hIj2Y+51p/rcZO1DjuHX3yQ17ZNZygiukPxlk5SRpGbE
+	 c+a1hYgBnAxBg3p06VxzGqfaiaR3Vs59nEAzLZ0V1zJo/flsDzJ5JZROlX5AUESMFA
+	 ij6UnRDEDzFJ2XwkruY4pRTwvzP4PosMVIfOe/JJp5wu1IfO6TElgIbJJNiUUVU3VD
+	 6zayfder28mnCazG1P+nFPAlq7Q6D1Tf/eX9qyoBlMIpApZHk8+lCBGyu9iW0jrWwp
+	 oXcPx/ThCnvsA==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id C0913410B2;
+	Sun, 29 Nov 2026 17:36:03 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Linus Torvalds <torvalds@linuxfoundation.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Willy Tarreau
+ <w@1wt.eu>
+Subject: [GIT PULL] security-bugs.rst updates
+Date: Sun, 29 Nov 2026 10:36:02 -0700
+Message-ID: <878q2bk0al.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,125 +64,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-3-a3dcbe04967d@jannau.net>
-References: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-In-Reply-To: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4391; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=2EUJrEEwgEPp/vttYWinJPD+t3Ktv8vcgcedSbeN/NI=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMPZ2ziZhVVObVmqbyDMO9Exa4pB5dy507/byV1yV
- 0/s1JHtKGVhEONikBVTZEnSftnBsLpGMab2QRjMHFYmkCEMXJwCMJHWZkaGzadK7qwtybNz+Of8
- 3YmhRPtDHJv3mZXC9YseX5Xe/m6DKMP/usQLNzaJXtV3sL13avp3z+bsgFqenmXb7Xxetph0um1
- nBQA=
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+Content-Type: text/plain
 
-hw_atl2_hw_packet_filter_set() wraps hw_atl_b0_hw_packet_filter_set()
-which has no concept of `l2_filters_base_index` and enables/disables
-filters from `HW_ATL_B0_MAC_MIN` (1) to `HW_ATL_B0_MAC_MAX` (33). After
-commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
-slot, MAC address") this may result in disabling filters set in
-hw_atl2.c including the l2 filter for the MAC address. This results in
-broken networking on Apple silicon systems with AQC113. The firmware in
-this systems report `l2_filters_base_index = 9`.
-Copy the formerly wrapped `hw_atl_b0_hw_packet_filter_set()` and modify
-it to handle this additional complexity on atl2 hardware.
+Willy asked if these changes could find their way into 7.4, since they
+are expected (or hoped at least) to reduce the load on the security
+folks.
 
-Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Janne Grunau <j@jannau.net>
----
- .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  |  4 +--
- .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
- .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 36 +++++++++++++++++++++-
- 3 files changed, 37 insertions(+), 6 deletions(-)
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-index 639ec472aa0d..608ebad669c5 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-@@ -1038,8 +1038,8 @@ int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask)
- 
- #define IS_FILTER_ENABLED(_F_) ((packet_filter & (_F_)) ? 1U : 0U)
- 
--int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
--				   unsigned int packet_filter)
-+static int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
-+					  unsigned int packet_filter)
- {
- 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
- 	unsigned int i = 0U;
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-index 5298846dd9f7..35c43762c35a 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-@@ -69,7 +69,4 @@ int hw_atl_b0_hw_irq_enable(struct aq_hw_s *self, u64 mask);
- int hw_atl_b0_hw_irq_disable(struct aq_hw_s *self, u64 mask);
- int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask);
- 
--int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
--				   unsigned int packet_filter);
--
- #endif /* HW_ATL_B0_H */
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-index b6d16ea1e670..ddfec0fc9306 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-@@ -759,9 +759,43 @@ static int hw_atl2_hw_ring_tx_init(struct aq_hw_s *self,
- static int hw_atl2_hw_packet_filter_set(struct aq_hw_s *self,
- 					unsigned int packet_filter)
- {
-+	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
-+	struct hw_atl2_priv *priv = self->priv;
-+	u32 base_location = priv->l2_filters_base_index + 1;
-+	unsigned int num_l2_filters = min_t(unsigned int,
-+					    HW_ATL2_MAC_MAX - base_location,
-+					    priv->l2_filter_count - 1);
-+	unsigned int i = 0U;
-+	u32 vlan_promisc;
-+	u32 l2_promisc;
-+
- 	hw_atl2_hw_new_rx_filter_promisc(self, IS_FILTER_ENABLED(IFF_PROMISC));
- 
--	return hw_atl_b0_hw_packet_filter_set(self, packet_filter);
-+	l2_promisc = IS_FILTER_ENABLED(IFF_PROMISC) ||
-+		     !!(cfg->priv_flags & BIT(AQ_HW_LOOPBACK_DMA_NET));
-+	vlan_promisc = l2_promisc || cfg->is_vlan_force_promisc;
-+
-+	hw_atl_rpfl2promiscuous_mode_en_set(self, l2_promisc);
-+
-+	hw_atl_rpf_vlan_prom_mode_en_set(self, vlan_promisc);
-+
-+	hw_atl_rpfl2multicast_flr_en_set(self,
-+					 IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-+					 IS_FILTER_ENABLED(IFF_MULTICAST), 0);
-+
-+	hw_atl_rpfl2_accept_all_mc_packets_set(self,
-+					       IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-+					       IS_FILTER_ENABLED(IFF_MULTICAST));
-+
-+	hw_atl_rpfl2broadcast_en_set(self, IS_FILTER_ENABLED(IFF_BROADCAST));
-+
-+	for (i = 0; i < num_l2_filters; ++i)
-+		hw_atl_rpfl2_uc_flr_en_set(self,
-+					   (cfg->is_mc_list_enabled &&
-+					    (i < cfg->mc_list_count)) ?
-+					   1U : 0U, base_location + i);
-+
-+	return aq_hw_err_from_flags(self);
- }
- 
- #undef IS_FILTER_ENABLED
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
--- 
-2.56.1
+are available in the Git repository at:
 
+  git://git.kernel.org/pub/scm/linux/kernel/git/docs/linux.git tags/docs-secbugs-7.4
+
+for you to fetch changes up to 9fb6d9a19e51b413ef88f257e09f331febd0ee75:
+
+  docs: netdev: drop references to the securit list in the doc (2026-11-27 10:34:37 -0700)
+
+----------------------------------------------------------------
+A set of updates to security-bugs.rst from Willy Tarreau, who says:
+
+  Here comes the v2 of a new batch of updates for the security bugs doc,
+  essentially to make it more readable and to address some of its apparent
+  contradictions for those not reading it entirely. Some additions were
+  made to explain how to send a patch and a reproducer separately, and to
+  ask that first-time reporters send a single report at once first.
+
+  The first patch looks big, it only reorders paragraphs to fix the current
+  mess resulting from minimal and incremental updates we've done over the
+  last 6 months in reactions to some repeated mistakes found in
+  reports. This accumulation has resulted in certain topics being discussed
+  in a somewhat inconsistent way at different places in the document.
+
+  Aside this big patch (which only reorders, doesn't change a word, which
+  can be verified with "git show --color-moved", there are 13 small patches
+  each touching a single paragraph.
+
+  Interestingly, I discovered that the list's address was still present in
+  historic areas of the netdev doc and in submitting-patches, which could
+  be an explanation for the non-negligible amount of reports we receive
+  showing proofs that the doc was never read, so I've fixed that as well.
+
+----------------------------------------------------------------
+Willy Tarreau (14):
+      docs: security-bugs: reorganize the document without changing its contents
+      docs: security-bugs: clarify when to Cc the security team
+      docs: security-bugs: never publish reproducers of bugs with a security impact
+      docs: threat-model: clarify the case of automatically mounted file systems
+      docs: security-bugs: explain how to send a fix that can be applied
+      docs: security-bugs: do not send archives or binary attachments
+      docs: security-bugs: first-time reporters must send a single report first
+      docs: security-bugs: explain what to do when a report gets no response
+      docs: security-bugs: reports left unanswered for 7 days will be dropped
+      docs: security-bugs: add a section for maintainers receiving reports
+      docs: security-bugs: explain why directly sent reports add extra work
+      docs: security-bugs: explain why AI-found bugs are handled publicly
+      docs: submitting-patches: defer to security-bugs.rst for security fixes
+      docs: netdev: drop references to the securit list in the doc
+
+ Documentation/process/maintainer-netdev.rst  |  12 -
+ Documentation/process/security-bugs.rst      | 409 ++++++++++++++++++---------
+ Documentation/process/submitting-patches.rst |  10 +-
+ Documentation/process/threat-model.rst       |  23 +-
+ 4 files changed, 300 insertions(+), 154 deletions(-)
