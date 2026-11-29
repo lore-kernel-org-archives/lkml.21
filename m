@@ -1,80 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958869;
-	b=cErCmZNpZhB3kQrsxehfH1ChM8UBX96qWPMa+gpXT/b/p34K1n7A4rZhoZTnhSuxnt2s
-	 Jxz+QhbGZJkZ+40T6rYtVY7BoMVszK24FiBa4w/Cq92Ims1qSeowYHu1Gz39J1U8KuXOn
-	 MvjpdaRTReZz17KUUc9Hru2W10M9b5kQrlkT1kwfxDi0/T2iNf497ybzEct6FgFUQ4P15
-	 C/CVJvLc8+c/z6X9ou/adKz+OEpUk5D4Wbqt5aYnUNsPdg/zdpefmDcWiR81+PbJsKGF7
-	 9y2uAwveVqmDjuYmelU9JepBkPtToxC8nbi8NNihkROO83ljpwnP93WFBl+OPuTI4VA==
+	t=1795958965;
+	b=AdQXkxrTIE+l9VOLfWSh7oRBPRGPxaP+CEjiXGjLUnkUq4gLMn3yEKOS+aoHX4tfY4Jh
+	 i7216MxfH9NAqgNus/Gfwn47eI7XHwm6cXSgX1aDW/znXVhMDT1lXiDMC3mq/hC0x+C+s
+	 ExLA6cQcmq0OdirJSf8uOOq1lgLJcuyghkXICPMGntMGqoO0+rkofY2Fz6o4bQ/cLl60S
+	 sDjL4KuCttSjdCRXWpWkuon5LRFUxSjSUXX3qQgq/LLQ1f2Ojw5U8jzkTsRqWWn86W7tL
+	 RlnTbZCUVLl9/zK/Xru529tb1mqcf7Cem/IUuIOnIy86UCUxGCpVtOfLCzwhVXL+GmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958869;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=c1huHjW5opEfthcb7vf0g5ZMoMkoYwNmrjEVG7EiTeU=;
-	b=F+La1gbPrLZYsx+tD9uTkhI+g02BoL89rmWEvGQKVXMBJ/LO6efsfPrBpvg6C1H7qv05
-	 LjA+IWjojUQLUQefXL9SmrPKH1hLeGBw/wtpnjjrXldc7QJIQnKumGNqT+JB/0QXmj2Z8
-	 esryMwkS+g7jb7lqrOLQ/aTqNu2swSKY6NbcBHh4T7Pw3NkkAfX9N6bB0FKC+K77J3Nnw
-	 9WTDQZS9Q9IsEiMXzFq8Y1vFCkDus+CNdBRMCv4rj4xXTR6dR1MgZALKDp0Wc6Q5LQgMz
-	 bPZcqMzbgta5UwHhrHr7q2mR7A2n2FRPLO5FZWKUIjpzJdAH0+ZPXet0m7QLQDGFy0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795958965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kmpXYGNA9xHdgfujTbBrKbDEB9DGzsyQX+uscw0O5zE=;
+	b=FvEkrSkhKsVMjewT+vObRNCilZt7ij/JrwCoOLuQ1Xy+bdZL4jEG+DrcyYcggNY6qlR5
+	 ZfMy5ymbflrPfkwO1qyLHQnHZvM+X+ZQJSV51ACsqd5hg6CPeis3/eSKcBYCpoeYvEC2h
+	 6ej09MX3E7YFuGG08mHoZKg5Z1sOJ/UUQ8YzL62AdJ2nLZ3N+qYZwLyvvlJo/nuOSPT1e
+	 QRy2WCdqV0o8/BWY7/t5iboEWKhghYeD5oNONYQgPAKuRCWZxdVDoYW5HqEZgVMlAYThA
+	 5WIXVFGuJ+nRDOPYyrFnOhJWuYHf9vbxKME5fJ5+8byQ0m4bnqv6oW0+/Shhbdn7mYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TtoAwGmY;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTv2Fa1T;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4773B606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4773B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650DB606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650DB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TtoAwGmY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795958862; bh=c1huHjW5opEfthcb7vf0g5ZMoMkoYwNmrjEVG7EiTeU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TtoAwGmY+nNrKjGOJqUFnRsB1GeAFwvCM1cA9whLmby82/JZSLCMdDto6lcrvnR32
-	 NYLSSKAwmD5gBBrbQ81G8tLp8W8qX/31D7cxjPFNRdJEXy6X8Eh0UfPrR6Gx3AmEkS
-	 ctrxqbRXeGGF3zfYT6/3FQAuDefjFeB5+SX2MqOM=
-Received: from localhost.localdomain ([220.202.195.191])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 6E7B263A; Sun, 29 Nov 2026 21:27:39 +0800
-X-QQ-mid: xmsmtpt1795958859tphlmsnv1
-Message-ID: <tencent_A68EE0252BB862851ECA718E362D0ADBDC07@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5KC2MWy03DmYvRyrusytrAah08AjCozqzGOFHDU3I/b7OqcOj1a
-	 jVI9T0BSEyrQJXtjzouD/26IGut5P/aG7p/bqsbDDi8VGaHJar61T/mpMtykqyEf6POC3bc5p8xP
-	 PhRKhdznQKU5LUkhPbSUwvE4jmqbxq8FBFXU1Rt+T5C033orV0gEUvGUM6s8tcDvnfDv8jn9c4wD
-	 z/oZglOjNvf4uxEzaN2AcVJ1bKZQwNYt9bEbboODrKcl3Px0/6xfAu6pO3P/lUldCEYlVNeL5846
-	 NYE4km64AsNA7+1RiM0HwdU5467cWdqCQthbJ9lxL4m6Wf/m0iexzDLUX7aIn/2Q4y9ePxP9rW7M
-	 582M55oHXAIJHUXNIeTYv+/kadu7NhybpWT+bM7XEPezELdRizPPmmH3BFvxMJS2J+eXWyV1+Nta
-	 dXkVjiuw6+n6R0KonmxQ7veR+NoNvffFuePahJw86hgVcsVO3ZA6vsLfIpR1VT0OVXTD//oWSGNJ
-	 bP41UzzdZ0HnBKk0o3UBh7E2nZNq4OnpCT/E2HzWkogHzo8jLrjzhTqDFrpyxsafJbFSL21X99JC
-	 Tt+8ktC0XtQbYUVGqyyCN9+esSsuuDKSFo9HVU/TIT5g5RtcHfHq3GNRWtCbwIj90dAymGL+n39r
-	 TPH/LCP27p1+A8KRC1S0Ul/HOSjU2HPCI7V6rDI0xsKrR8eRKf1rm3Eq3v/TC4LRBnO8cvm7Rj+/
-	 sXWhmm6M8Ip4jhh++Ln/z2PR6PSHLq5t4HOJKGG+9r/RfwHvWCLdMIvBnrkUAn9DiwWEZR7Eax8u
-	 qXNEVw6iJF0CshHWxdTOKWPpmJZTT6hvuBqeF+/9iKHTJLPinsKjM2xLQIRh2ntqEjG1+qVMC38l
-	 VDAFEHP/AUOpP6Ycgpditl+QxX/z/WwuotfPjjaBqvwH3K2OP2ur7iVcK3YkakXy+zCQVTqiweD8
-	 4ARcqpznSUJUsRGa1wZ2RwxFpwER0wbfz52Iefzb7aEaJC6fazqFRw5W1ymqGmkzlJeEi7o/Rq+V
-	 FZxyS/N/474ZVAz5HrHDRyHk0JJrbriGnNqDb8xg==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Chao Huang <958028483@qq.com>
-To: cmllamas@google.com
-Cc: gregkh@linuxfoundation.org,
-	aliceryhl@google.com,
-	arve@android.com,
-	tkjos@android.com,
-	brauner@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chao Huang <huangchao@kylinos.cn>
-Subject: [PATCH v4] binderfs: free minor on binder-control creation failure
-Date: Sun, 29 Nov 2026 21:27:06 +0800
-X-OQ-MSGID: <20261129132706.26383-1-958028483@qq.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <tencent_8D7B76C623DA3A29EE73D38217ACB08AFB09@qq.com>
-References: <tencent_8D7B76C623DA3A29EE73D38217ACB08AFB09@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TTv2Fa1T
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so6788836b3a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:29:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795958965; x=1796563765; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kmpXYGNA9xHdgfujTbBrKbDEB9DGzsyQX+uscw0O5zE=;
+        b=TTv2Fa1TCdwnIiDZ5xtE/krTSZ3AozSFcAMlMLm3KaX+jOUH2LVbozRTOAfmEi5334
+         +fMoYC04TXt21fcwbKdQKQxH8hPZWewGjhYsmRt0vApTW3h4NvfDjshBK4ubGSAfTTUd
+         fQEKS0UYKNI8L/xaNO4XF7v4lUvE63zbhLwqUtAilBfxf+3W0P3kL78gB8RPm/1+lgp8
+         p9zsfIiETLjpqbhUdXw/iSCzu/dywnhTtyZOlYKTibzOiZhlloX4Iyp/+IKnJ6//eG40
+         6ueMe501IgOVmA7uNn+Z8baM+6L2CDFnS6HG1lk/Gysvm74Vla5liPlNpUTQXdDiT+Rb
+         TyNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795958965; x=1796563765;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kmpXYGNA9xHdgfujTbBrKbDEB9DGzsyQX+uscw0O5zE=;
+        b=PcSwgV+26xkztlKb8v98lw/uRnzphVtKwWep7kMdMy4C6at7Aic/GSdhA1QGzJkcSe
+         aPY/fmZrDicNEYAUF/9wRAHymhMZtDNvSiyP+9/nnFpxhDkmjMeaQ13721AdReX0N34I
+         V0Qcy7nu6jcQ+oAOLPd97mBJMsjFtproh5a4zsJ6pFlgMN2WQyQe4TktpPkmkt97xaXX
+         wn8on2tRD24Z9iFyDaHehM3nSJGPYYvFiiLxlf53+S05YoTjOlu4cNOsCPnnVIrHCHaa
+         NnTnmXW73oc4VhlxwGzWk57SMrPDIyQGwFqTPzkhChM1t5wVhocOhiMasATyINBHEVjL
+         y4RQ==
+X-Gm-Message-State: APuU4Z+CRoaN6FI1Yhox5iQptEjGPvgWrqyISZFLj+5cryJcUcafRwLa
+	/a1/3pnvFTMwm7iZnh9licv+xjCb5sNcioQvRYftYwZHNh36pc+c5nv4
+X-Gm-Gg: AZFdTZd4YDkxjThhrgqXr6IXQnQS7YjKW5mNytjepHj4U54lgspm3f9o4TBpnSIvwFP
+	y0uCd5WR7YMGLCuCGqFZPgkoA96+UozEqMem3k1KYaoTvB4O3sLi3m906XoQZxUMxWVySlw+ZMP
+	KWKS/ENwHXcFafkdLNswF3McAxpFn0T8YiZYReTXBF2DZC/ghwvbpZsO9z3S6eeIcZQR3ccdnt+
+	02tIgSCgdnEmsU0aA+YqfKVkBBKXbJVAwo49KTxexpd33ZhS5nPv4RdsKCnGzFPB8ispoC9PFC6
+	SUun5oG4/yglUJe9AdsqTih3cHYpfgQxZiq8jI0E4zRoSx3vizN6mulqSDI0hgJStIFYXJWNjst
+	CYrG1KAWX6yEdA9BM6TEfQoSzWVyachKgO7BBZI+LwqoWVSCTt92YNRRVN0iPCRm92Zw4T6qWC0
+	DKP/5M7MiaDO1wVw0+VzzvXvi9qcPp48/W20m9WfjXq+wScGNJObmRKnlXg9x47B+mqe664+Qxr
+	KuAfs0D10D5Ei6gy/4T2+Dtm9X8S+CtPYke5PcJ4IdA+vDhqJ3PBlGWlaXC6YZwnC5Q7Hbu0/es
+	MXLgemv5HNJ5r3q6NPND6HgrWuKmUUOiGxodbNUGqMMETEVk/hlcAlHIcCEZMvBk7SxzjBRHTbw
+	I3Lv5eKciz3ChgoDLQqA0
+X-Received: by 2002:a05:6a00:1d93:b0:899:915:792b with SMTP id d2e1a72fcca58-8c87d70b7bamr29375667b3a.54.1795958964633;
+        Sun, 29 Nov 2026 05:29:24 -0800 (PST)
+Received: from localhost ([182.216.53.174])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87420be40sm15647404b3a.57.2026.11.29.05.29.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 05:29:24 -0800 (PST)
+From: Jaewon Jung <jaewon8868@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Check for overflow in buffer_subbuf_size_kb
+Date: Sun, 29 Nov 2026 22:28:56 +0900
+Message-ID: <20261129132918.852689-1-jaewon8868@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,52 +97,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chao Huang <huangchao@kylinos.cn>
+The KB-to-bytes conversion in buffer_subbuf_size_write() can overflow and
+wrap a huge request to a small value, which then passes the page-order
+limit and sets an unintended sub-buffer size.  Check for it before the
+multiplication.
 
-The binderfs_binder_ctl_create() implementation in rust_binderfs.c
-allocates a minor before creating the binder-control dentry. If
-d_alloc_name() fails, the error path frees the device and drops the
-inode, but leaves the minor allocated in binderfs_minors. Repeated
-failures can therefore exhaust the global minor IDA.
-
-Release the minor from a dedicated error path after a successful
-allocation.
-
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Acked-by: Carlos Llamas <cmllamas@google.com>
+Fixes: 2f84b39f4847 ("tracing: Update subbuffer with kilobytes not page order")
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
 ---
-Changes in v4:
-- Update only rust_binderfs.c because drivers/android/binderfs.c has been
-  removed from the current tree.
+ kernel/trace/trace.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- drivers/android/binder/rust_binderfs.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/android/binder/rust_binderfs.c b/drivers/android/binder/rust_binderfs.c
-index 5f020226720d..47c4ca9ea74d 100644
---- a/drivers/android/binder/rust_binderfs.c
-+++ b/drivers/android/binder/rust_binderfs.c
-@@ -427,7 +427,7 @@ static int binderfs_binder_ctl_create(struct super_block *sb)
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 65b9d67647e5..45cffadd52f6 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -8337,6 +8337,9 @@ buffer_subbuf_size_write(struct file *filp, const char __user *ubuf,
+ 	if (ret)
+ 		return ret;
  
- 	dentry = d_alloc_name(root, "binder-control");
- 	if (!dentry)
--		goto out;
-+		goto out_with_minor;
++	/* Reject values that would overflow when converted to bytes. */
++	if (val > ULONG_MAX / 1024)
++		return -EINVAL;
+ 	val *= 1024; /* value passed in is in KB */
  
- 	inode->i_private = device;
- 	info->control_dentry = dentry;
-@@ -436,6 +436,11 @@ static int binderfs_binder_ctl_create(struct super_block *sb)
- 
- 	return 0;
- 
-+out_with_minor:
-+	mutex_lock(&binderfs_minors_mutex);
-+	ida_free(&binderfs_minors, minor);
-+	mutex_unlock(&binderfs_minors_mutex);
-+
- out:
- 	kfree(device);
- 	iput(inode);
+ 	pages = DIV_ROUND_UP(val, PAGE_SIZE);
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
