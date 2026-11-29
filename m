@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795913797;
-	b=1FC1cwloPu9Y5gnjiqszJz5OsrhyA2N3O4mrn24zex24TE3pJryj8F7Mz3Tq0i/YTQbi
-	 NVYi9fv3LoULy3kaJK56UxAPZPIVQB4o56NRolnbGUFgepdgVHNARqZlHqR9ecOafeeV3
-	 dK29dXAkPT9EjfQ5MfMVw1Y8F7CzajqPePcEiIGsOPXlE1b/XRNEo3wVbIG32FZRvQyfs
-	 Rkpou8xHtdtxp6/0fL9U4vLCGMrngOOelDNUqDpY+JwlBHTlsWQ/DqjqgBTOYMki8lVVA
-	 njte4YoBmYjOiJNU1Jmvvs9o58+lLKaAcefHDvBoOpJFLHe0O8v7tcYvBL6Ojjrca0A==
+	t=1795913821;
+	b=hfjQrliIL1ZJGwzCLPF+erh38wjllnVj/gM+rbzR3YvvOJDNjUdfHSkrIMskaOdAZaKW
+	 zihikY/tnZ+iq/+/9toFMQMGB4t292ZX4Hr8v8ylAj7a1uxnbBwmb/Rb79wlhhY1UtkjG
+	 lHAAo3pz4+H+kQ0UlTAvCQ/Cjn89yd0nJU4DeR22z3lQA+UnLSgTMEobRZzjo+eBzaZxh
+	 bmbGTSXgTaR0Jb2fcDBmmQJNs45qFYQd2TP3CW8jSasCTOKp/VvLC96bWba1YJQQXFFZF
+	 ZHfG3mc3X+YwD8BXEop6yB3Ed8JAReRdYa5PULhBMcvpabUnaZG8+iqsDdLpAg9EFPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795913797;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=HiCsX06htCik9qSfCbMtamEKaOh1p77jHrr3MS9ujy8=;
-	b=AIvJSywAmjfPst+bw6c3v7yK4kl5WDItarARPmQqIkt8z2KFGxH6A68fZLZThzyLruHr
-	 KLm4m7NA1tyu/pWTBZkFR6EjgbQocU0cKeiXeYEaaQLe8LqPatKguwmJ8xeukqYhV4Yz5
-	 +gXpfNRISafdQY6XH8M3wuU4E1wIZBA65LaXopGcu9epd8frdnw/4xwHykhIG+uS/Rch4
-	 9pfQGri3Y7beDxLEC3YXF1DCii3kILQoSIqCkoZ0VAL0jOzPu+Hzl2dDkAEfXU/P8SNYr
-	 C/JFujUBwT3i6b+IZm2aBdeXiZy5k4Zegq/I/upKRut2VOxhnj40Tb6gNCAtsn1ivmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795913821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UoUtPBiNz4KIq2KUlSpKkwYxbG8BMgd2/6b0Qk11yKE=;
+	b=bS/z9bWU4e9ytUmsAXp32anL9+Lla8IqJ2HBJ4e1+oIUzO343jzTHJzacYoE/PU6ssog
+	 7aK02pXXGLlWy9c9Sd2LJAjZmedYujCm5HTDJhAiwvtSkv5m4UxHOMFVTY8Q9U6iUgjgx
+	 uJTlrQfj5N056Z6wKYva5sc39SLDLEA0aqsz0zmy45cQfGN2iMHls5Qscn3s1H9UFYSJV
+	 AoBwDwgDhLlOwPWoIm6MYidYqTAaVrxUtDNJ53Sf7fd3T5ASxZPJqy5lUJc5U+sjskdSS
+	 PKwslVG1QsgvjihHSePcUOxC6XBndFiaSmbKfTY/C8J5jaFBFY22wndujRlQRlcWX5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n63D//Re";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rhs4yoei;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06278606A31C;
-	Sun, 29 Nov 2026 00:56:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85EA606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A85EA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n63D//Re
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325951F00896;
-	Sun, 29 Nov 2026 00:56:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795913796;
-	bh=HiCsX06htCik9qSfCbMtamEKaOh1p77jHrr3MS9ujy8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=n63D//ReH6aPqwwVVdEP9dB2YMUxXoFttz6tTETTAseIvyJSeEcBaWiOa1JpoO5ox
-	 BXaUdy0sGLaiDKp0ALiObiycP9GxIM9LYz5o4vQBWavntQgG8cTgRaLq53yUvVFCZ/
-	 Z1JqpSR+16N4dYGDJ2ffwjRhUvN4udHwu9bmLl4kjUhSKUHR/fCAVc4qvLXERLs2/M
-	 xm+3A7AqExMlPr+qe1IMaVY3F7nY4akseReRhy2WFlvqAa76EKDG+b+5AIZM7KJnmO
-	 mnKAg8sc+2P3b5Lu/fHanv9DntGOH/vMM/opBg5zo+bW28cVbeoAwRKWyodHTG7cFK
-	 DLnAI/ASMU7UQ==
-Message-ID: <1ea6f3606dc3c3caaed3e013a1a51a4b2c78d909.camel@kernel.org>
-Subject: Re: [PATCH v2] NFS: keep in-flight slots when shrinking the session
- slot table
-From: Trond Myklebust <trondmy@kernel.org>
-To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 19:56:35 -0500
-In-Reply-To: <20261026105215.1149970-1-teel4res@gmail.com>
-References: <20261026105215.1149970-1-teel4res@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rhs4yoei
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921342fae7eso94343256d6.3
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:57:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795913819; x=1796518619; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UoUtPBiNz4KIq2KUlSpKkwYxbG8BMgd2/6b0Qk11yKE=;
+        b=Rhs4yoeiCUf6YZ0y2HjPGQLc1ZA+As3GL6Tx9yEiy9XA4wl1itZPLRPuDzweb/txCR
+         cVbePAgxpqtG3uqTAHOO3IZT344b1xUlibI8L8eDOamf141VmqDzGtDruRmfOKcPb8FS
+         ZOqAVJHwpwBm/bU/eoIJecHyyoqMO6+o4qVKqAAE9dIfNC2LUin+nwY9VHLIT8w4a7Nl
+         2N6kpxyGLcxyTREVKFw6kuY4cAh1kCRne+17Qdk0G+WS2y1SysfmRTbRlgpPybGBaw2T
+         B5nI3At/6hC2QFUbAqGfnwUKlYRoOXdKn5ySRPStXzgaxMr0Gdo0y20cZcEnrEjxWiUb
+         SYVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795913819; x=1796518619;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UoUtPBiNz4KIq2KUlSpKkwYxbG8BMgd2/6b0Qk11yKE=;
+        b=ZgVE4+T0z0Pbd/aaetzhSDoiOzznwHeUs/BCWP+xjVDETvjpT+ZFBMCh5DVNTyMV74
+         FxcWxEmXU05GKX+e8YTYO6Df8CzKWEYn/VBdzMr3zhKqnZsgC2YAD5qSrTzOUvbWwwGR
+         /S2AJ2TwVQmMNodm1a389PTAmUXLjzXYbg0F09vccdjk2lrSpdayhi3Md64pp2ZzrOKo
+         zitIlt5O8XIm8lpyxYtGhZn00biqwJMxaeXpXFZTZ6XtWiHTWitW7Fs/KM7ehX6qErah
+         urrLn/o+QacpG07y0y3889/sZH5EiAiXSzMJrg2/c7NKGpF8eEVuoWuSY2byUMDWFh2x
+         qWqw==
+X-Forwarded-Encrypted: i=1; AL+hErFa4hCDUKEhEhIs6RmQ5pcsTSm0u72ueKMIuwo3TMjOatRhqLQqBjTCh/9P9I7Kph8X5O8OrKmm1x0VxpA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8g+bJnqj6bbu0OdXo0JGaBoJZ+DbzsOSqsgGjMsyqfETGHveBW
+	AkKH+OkILEKUZJmZekJ/3SfVnjCvg9ck9143fa5m9PEARUjJGZ3UXPEk6IEeHybFB8Asyw==
+X-Gm-Gg: AZFdTZeUinQVxygzwb/Jil99y/wfjEPxMXaCdw5y1b8KS5oriayv95dKwOzIVziltcn
+	Mo3JYce/jn+/52+En/bz44DBIB+QRybNdt8y/1/5OYPRB853ktb0W2vYPBcPL0sV2l+DeQznMAR
+	DCMsQuC1Qo1d0KazF2eSd38Quz4vfvrE4c74yrJNfL07M+1k5TYm8a9c8F3vJogVjm2V2ke6MPK
+	TpfKXy1qqYH7HlYVpETS3/Rp/jVczmIUGZq36nQzPP1jmZv+N/mHjfChqr89eCDANQvpHJEBIz7
+	83FFzB3Q71yRezpME+fYo817SwtbBtlixtIHyoAPyU0PViCSQP3CiRKJI0d2AsK8vLvGpP/r4bU
+	h2AjUMFHd6N9t3E2+4wONpQ0oII/Y2CC3jP6mwbccDrm6x4amerKkhq3FTxFwARK5UXOlU60+oc
+	C1TXj1dwofDxrO1G2nCgWonL51OMVNzhtCMSDsT8jY/kfERl5mw1szVr+CY0xnVDlgHcmDRTdLq
+	v0TYg/QdgrXfXU6q6AKhiH4MN1NPRR2ulZqVjIFpb7Xgn5VmgL3F7vPuw6o1M97uRdXd402O6H+
+	5n4gqnmVPlM/adRJaWyZ5ryEuze7wEOc9ybQNda+s6zUCOuXSvh9O5b0Xz75qdcm91RHzPab8Jf
+	DahOj
+X-Received: by 2002:a05:622a:4113:b0:55d:339e:1f94 with SMTP id d75a77b69052e-55d76a4c13amr581990281cf.28.1795913819527;
+        Sat, 28 Nov 2026 16:56:59 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7c654585sm238428571cf.5.2026.11.28.16.56.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 16:56:59 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: Shuah Khan <shuah@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Paul White <paul.white.kernel@gmail.com>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Nikolai Dokutovich <ndokutovich@gmail.com>
+Subject: [PATCH] selftests/ipc: restore ENOSYS handling for MSG_COPY and clean up
+Date: Sun, 29 Nov 2026 03:56:56 +0300
+Message-ID: <20261129005656.52865-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,38 +100,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-10-26 at 03:52 -0700, Cheng Yongkang wrote:
-> nfs4_reset_slot_table() shrinks the forechannel slot table to the new
-> session's max_reqs without checking whether any of the slots being
-> freed are still in use.=C2=A0 The session drain it follows only snapshots
-> highest_used_slotid once, while nfs4_setup_sequence() and
-> nfs41_assign_slot() deliberately let privileged RPCs (sa_privileged,
-> e.g. the DELEGRETURN sent while an inode is being evicted) allocate a
-> slot after that snapshot.=C2=A0 If such an RPC owns a slot with
-> slot_nr >=3D max_reqs, nfs4_shrink_slot_table() kfree()s it and the
-> reply path (decode_sequence(), nfs41_release_slot(),
-> nfs4_free_slot())
-> later dereferences the freed slot: a slab-use-after-free.
->=20
-> Clamp the shrink target to highest_used_slotid + 1 when the table is
-> not empty, so only slots above the highest used slot are freed, and
-> stop resetting highest_used_slotid: the high-water mark is still
-> needed
-> to release those slots and to complete a later drain.=C2=A0 max_slotid is
-> still set to the server's new highest slotid, so new RPCs cannot use
-> the preserved slots above the new max_reqs.=C2=A0 A server advertising
-> max_reqs =3D=3D 0 arrives with server_highest_slotid =3D=3D NFS4_NO_SLOT;
-> make
-> that wrap explicit.
->=20
+msgrcv(MSG_COPY) is rejected with -ENOSYS by do_msgrcv() when the kernel
+is built without CONFIG_CHECKPOINT_RESTORE: prepare_copy() is stubbed to
+return ERR_PTR(-ENOSYS) in ipc/msg.c. The test used to skip on that
+error, but commit fd3c1fd8baf4 ("selftests: ipc: change operation not
+supported error number") changed the check to EOPNOTSUPP, which is not
+what this kernel path returns, so the suite now reports
 
-NACK. nfs4_reset_slot_table() is never called on a session table that
-is in use. It is called as part of the create_session workflow, and as
-part of the NFSv4.0 client initialisation.
+    not ok 1 Failed to copy IPC message: Function not implemented (38)
 
+on every kernel without CONFIG_CHECKPOINT_RESTORE.
 
---=20
-Trond Myklebust
-Linux NFS client maintainer, Hammerspace
-trondmy@kernel.org, trond.myklebust@hammerspace.com
+While here, stop skipping from dump_queue(): ksft_exit_skip() leaves the
+queue allocated, and a rerun in the same IPC namespace then fails at
+msgget(IPC_CREAT | IPC_EXCL) with -EEXIST. Return the error to main(),
+remove the queue and only then skip.
+
+Reproduced on a kernel without CONFIG_CHECKPOINT_RESTORE: before the
+fix, a run failed with the message above and a second run failed with
+"Can't create queue: -17"; after it, both runs report
+
+    1..0 # SKIP MSG_COPY not supported
+
+Fixes: fd3c1fd8baf4 ("selftests: ipc: change operation not supported error number")
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+ tools/testing/selftests/ipc/msgque.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/tools/testing/selftests/ipc/msgque.c b/tools/testing/selftests/ipc/msgque.c
+index 4b4c1abfac0f..b6058be9a005 100644
+--- a/tools/testing/selftests/ipc/msgque.c
++++ b/tools/testing/selftests/ipc/msgque.c
+@@ -161,8 +161,8 @@ int dump_queue(struct msgque_data *msgque)
+ 		ret = msgrcv(msgque->msq_id, &msgque->messages[i].mtype,
+ 				MAX_MSG_SIZE, i, IPC_NOWAIT | MSG_COPY);
+ 		if (ret < 0) {
+-			if (errno == EOPNOTSUPP)
+-				ksft_exit_skip("MSG_COPY not supported\n");
++			if (errno == ENOSYS)
++				return -ENOSYS;
+ 
+ 			ksft_test_result_fail("Failed to copy IPC message: %m (%d)\n", errno);
+ 			return -errno;
+@@ -222,6 +222,15 @@ int main(int argc, char **argv)
+ 	}
+ 
+ 	err = dump_queue(&msgque);
++	if (err == -ENOSYS) {
++		/*
++		 * MSG_COPY is not available. Remove the queue before leaving:
++		 * a leftover queue makes a rerun fail at msgget(IPC_EXCL).
++		 */
++		if (msgctl(msgque.msq_id, IPC_RMID, NULL))
++			ksft_exit_fail_msg("Failed to destroy queue: %d\n", -errno);
++		ksft_exit_skip("MSG_COPY not supported\n");
++	}
+ 	if (err) {
+ 		ksft_test_result_fail("Failed to dump queue: %d\n", err);
+ 		goto err_destroy;
+-- 
+2.43.0
+
