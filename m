@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795932089;
-	b=EWNIfu4IscZGTdHxY/vQUD1GKjpF8444YU0vX/Jha8S5WJ007AcWxYn+524368AKyOR2
-	 Kkdts5Lt6FgVZ7MmGwwsxpZgXCAC/k/rfMbDwg1vfeQV2WBK8KQF7+19yqIz+nBr5WSDJ
-	 Br6a0LYzwDYGEvyQ6C34ptMF0uqslN2HUxBsE1ZgK80dov2GW5tq8dR5Oi2XuR+tWVHdb
-	 z5vqY/3S71f8PojftAXK5hmHhkb+UrHjOrKCEvXb8naEP6o3Uk9s6JFcbeViKbqUUPPrl
-	 xZgVMxQk9lk22XYBLi6SCIUF9ffF9O4Kn2L/gb2N0MpoBU+s1nDMjZZDwFHkSDo7PAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795932089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=CWGWSuSW7oq7BZqtFZp3HGLRWhds+6mTxVuT2leQ87k=;
-	b=x2Rxt5PCjeIOiRQ7vVtsHdozR6/8qJij5Yj5SiWPOgnSVKQUE4zA5X2vaYW4JD9eE1WB
-	 jAKiEoRF1B3hXuECLj/kvDve9BvHuBjkCD/5EKsow0czSMEHzbf1xZNdersD9sTqZkfXh
-	 X4s55Nm/1hyCwHzPaJTMyxqn/pWZ4c9iZlDOf7bRxiKwTYaCiJABtOlvQ1ncoWH39KFr+
-	 dZ1R85vpsdmFb4K/ouuHGduKFnkG90OIQoEAOFN8/INGrAL8S7YXk+Smd+NRVtbDUyVDn
-	 jARM/3OI9+uYuhdHipVOVLVLbAEuFNwcL/dcGWk6gagf+xBIjFwmDbVL51BSO8LfQow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDTQGuQ4;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795932301;
+	b=QoQmU5kJrrI4y3/5sSLt44BVnRspEEJs/I9L8sLbw9NW10j96q0wFForkve8Z8O88Old
+	 egX3gcQja79PJJjJMui8wHkX3R7RlyvxEjAbinJLNc6lfU/2iXoYx3VMxhXRyiTACWYRq
+	 kNcmsm125j/jYI6MUC61N7cAnuRysjZkbsZ9btM022trDWKCNV0smW7B2+hq9am53/dSx
+	 S4VFCWh3TNtuuvP6/Agbqi4SlYC9qZ89lYYo/oVHQQkVtyxRLEOJFMJD2e1blrbsy/1V7
+	 M3r+eWJCH2evMA8n06yFGRX5w6buvq0uoUUidDl9GJ0RZOxlX2KeEBJt0nqGHdZXZdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932301;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
+	b=cMkbcsEjvQNsO8gp8bgm+yOIrBBEY1syHnHxmn/PyW2kaKZAUS858igQA45GjFi1SRsc
+	 PwVpHoNTy1Z3a0+oID+TcLqc0cGkth0LrYolV9AmB9UPYpEjIJ27JVPPnxNg+LSU9YcWG
+	 PCwh9rGYzVpGP5R+ORF7pR3h5iOXcMZq3WAzkpchndBS4CtYv1ga/i0Jr5YqIue1ehslY
+	 KKr4hmWcJ4d4loiSMLK4870aNNyR9bpF9oDP6jrTuGsUgZ10LPoXK7ZFVByczTLhakdKG
+	 u0T7X0mlP9T/9zG3R9+cp4014d3y3PJFioBvJJYlEWTOC4mblkDLE2TcGt6kemJbriw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJ1p7y4l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851FF606A31C;
+	Sun, 29 Nov 2026 06:05:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJ1p7y4l
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795932301;
+	b=bnm31xAnqzAV7OdbbOVV11B64//8nX3nhDPyWRHJAvf5vyiMK3asjpoyyiYfAbVojp/a
+	 Q2ZftIXqVKZG6PwR9az4iCHT9MzbgcirNy+mgXRrVqCOoiPeoAznOu6tVrR3I8eCLF3aL
+	 /DIbWQvIOmTtNHEtcqPxReTlkUpI0in6v6cWE750aAO/QN9ZwtuyePe9OJF2mkwYLhHX4
+	 dnnwPp6AlmBdqlEtYI62jnaubnn6+NhUiqTU/9f/hDnxwer04IcL5+o5z8EXZgNWHHT7G
+	 POzD+XtJU8BX2+3AL53PjRDKMtA9ve7N2Z4oWj1OqFGvdOaabO8h8gahulHhJZOR4BA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795932301;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
+	b=jNgKQjPeKFLIxS1X3CTVEURAqYi68Y0BiP7Bg7gfsWLDjjTDOvB15KvZmqEMyw6X9iUz
+	 6yCjtOnS2Ff2we1hiO+Ce7AviWEyuOwjZP3czzGS0CR8e+9EICB4sbomqpv6vzJHniugu
+	 2H62wtM07uC2GzhHnadEpboWTprzpugWL3+3cn51OMB5jwvB3JsQEhz0g4OXHr+9UJTKv
+	 NhCciVXn00gGU9m6alZQz1vhlP+uL9ncIMjg0QmZOGPm9daGD6/N9ERc5MKUa76XWJrNN
+	 7CICGdCEfeo4NuBNswq2L2UyxNy+oH7UsUqqXFCGoBYDnd6jreCsqAKJVaBumJSv2hg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73868606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73868606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FDTQGuQ4
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso5430636a91.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 22:01:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795932089; x=1796536889; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CWGWSuSW7oq7BZqtFZp3HGLRWhds+6mTxVuT2leQ87k=;
-        b=FDTQGuQ481GQJLrWOXXsJaWfSEjcElnmQQHdjnAGbwS/vVK12+9wkGfmNWlUB4VZDD
-         I98yMbkaZ34vZBHHDL4A+z+6VubtDlF1KRa/lIcS+0k3mk+soOcGIzK3RkzpHoihmDBt
-         wP6edgT1SIL6bLVTgMF1CLw+qgsiqW/FzmtrPvIwB3ZoyOcMD/kA/xKtOA2d4zU1xmCh
-         ZkTTj/1CMdk7S255fKJjCxVK+UkgRbHu0FJ88OREnROWRPagDY+xBZvvaNl59oMMiYTo
-         xWbXZIhIGVgCRue4837AFGDJwV70ydk2ubtWa2dS8xRlqkphQSzYCciLF91FVRIxUmSe
-         /1qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795932089; x=1796536889;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=CWGWSuSW7oq7BZqtFZp3HGLRWhds+6mTxVuT2leQ87k=;
-        b=i8k71dxkCWwlJtg8nk8OObvNAyFDv/yqpX8X3LGRq9OAmlV92EKd8dUBX5j5Z18img
-         jTebyUzB9Obu92XYl42EL5bhjNf1V+rbZGlsYkXDqVwR6OKm5F4bbre0jPglDac0Yn8W
-         W6vR7MInfNb5gGBMOIakbmV/ZQpZgUBIIp7Z7NFziTqh0l1s5iBGH1Hayk2JELm/L/yH
-         GEsLKYOpO2erDLGSCmnmum4OA+2m5WlSXXi624L8VdBTuj7WJMpEeo9qKSjpMvXLEP6Y
-         Rv7NrWX21+6hZoUfYtvAAUWpgO4PxU6OV7NeR8d9YlvpcJ6yj6pVcgFlW5dSN8f4OHFx
-         K5yA==
-X-Forwarded-Encrypted: i=1; AL+hErEskQd1sBl2Z7OZDO8aETkRKTsJ+IGQcLXt00BRaFfuuS9yjqawdX4rlVtsrzOWORusDU0GpPLyUBybr/4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9PItp7g61/4ibKuJNWvZasKio8qSbRuz24ty4TcWrd21mnpk5e
-	o7QoY9QIoRWsCF0rp9adHPmmmSnZBlTc0C/wiCip6BuDRelo5qV0L0WA
-X-Gm-Gg: AZFdTZfFh8rqzL7723ozm9y7RJEPhzdm7+bY2lX0uoi2tXuDZpP5tm3kXNpyiGUrKBG
-	yA9UlivRlevpZIm/VfBfsa6hTnJ8DZwh61bQ6fR1fQRH88jDpaHWq6ytbfF1CMrMbLDqD00sDT0
-	mbpAoR2qy9WT6vNu7UpTf71tN80HCUy+gUVRfWP3eL/tVgoc581NDFGUOCnVJlFcHLVCqCUCbCd
-	5F2X4oUDXI2dngxFcG3fYoxtS3mkp9rX6lBHt6ry5JXPsfk+49nGGVYnJzzejaa85QcYfLv4Ri0
-	Kx7UHc9oujnefv7wpYJeeLcuMIHlPxKILpLJRNDhhw1WkJRG9YkIWscgWDjvMXWdx7+uvmqOdY7
-	I3ZmRuhlfLkQIpImTFQHwYZkml/dRyA91DgbN2ayy19JaYcyvcoIQhDycYdZ+pwNtceqDAkZRDS
-	wBQYVc/d/dd5xqdZoAxR7PVfDWWPYZjOY1oWhPPYP/9DBDkjqEGSPpje0Zn6+LVOtr/cQf4mtE4
-	umKrRWDiFTRUvjydE2CWrI8VpzgaZyVB61jOnUA3NcPqeoUmE8brUDz3rUhUPxMWZk7d7H8WHTL
-	scRSK+OJZ35zli2KCShmA67Isg==
-X-Received: by 2002:a17:90b:554e:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3b41c981a67mr20137801a91.41.1795932088655;
-        Sat, 28 Nov 2026 22:01:28 -0800 (PST)
-Received: from [127.0.1.1] ([121.125.115.175])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm48850181a91.17.2026.11.28.22.01.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 22:01:27 -0800 (PST)
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sun, 29 Nov 2026 15:01:13 +0900
-Subject: [PATCH] drm/imagination: Treat firmware as idle until kicked after
- boot
+	by smtp.kernel.org (Postfix) with ESMTPS id 95A1C1F000C1;
+	Sun, 29 Nov 2026 06:04:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795932301;
+	bh=9URZIJO7+/9ybR+Qn0SsQzxeavWfzyaXeB3sSlkPEQ0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fJ1p7y4lsbvNbJjwQzU1UqNzx/Q2VppZ1T0c92kgkbMkOMVmWyv7kxvykf+WVgMu+
+	 fbnr5a1UiC60kBO4rkIcNTC1KLqItuGSa1qaRdPTfO8zimZpsz12BULD3Beh9muOxb
+	 CcitwLKlyziFzAV4HxZcsJx9/07VhAU9i3mwHvigcGHnJ3cnIpJfCQdSr0CQ92CwxD
+	 rL0BQFLPO7Ha3jLTb5UPdzWpjJX79MWQ49UNH0aFFg7XS46PgaZlk4xUpzoOHb2EOp
+	 r6qua3aIbQ/de2hujq/lW8LgJrTJgV8q0euUpCQ5ZDcYJR8Yk48pwIx8Ojul1wmkzF
+	 1fYvTssraqJzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E5D3B4E35A;
+	Sun, 29 Nov 2026 06:04:56 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 10:04:53 +0400
+Subject: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on counter
+ overflow
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,148 +84,130 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbUmnaRBceQ/DokwHGaNgWiAq6
+ d0F3Lp8yfvvLxA5CEc4ZQsEniXK0K9gDhlQ5/orK/Erg9GmQDRWxbtrlB9IYVlZctp6rQtY9Wf
+ gVl576lL/OE7NjWnc9pvRSRyH8N6/Zty8P9kZFaqqRetbYnuk8vxoPpOT3FHuGOqU0hc+4AULt
+ QAAAA==
+X-Change-ID: 20261124-slab-doc-1894ca04d006
+To: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>
+Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ linux-mm@kvack.org, Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795932295; l=4445;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=XIKvcz34odH/K3g1Cn7Nbr7etS5HIBTl+aGX9+bQk50=;
+ b=XauT25nQ41EyElYKSwBA+IP2VCWXx2wfz9oe5u2uK1sJmoOxAAdW3gMC1pJsjnqaTRP1UkZKz
+ cKNJ2Xp1JlvAic/BRieacY7uq4kAS8BkP7vCTjkdpqd7AuZJ63RExVJ
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-pvr-fw-idle-after-boot-v1-1-f56572cc8f4c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKi/C2sC/yWMWwqDMBQFtyL3uxdMCordSulHEk+a9KFyo7Yg7
- r1J/ZzhnNkoQSISXaqNBGtMcRwyqFNFLpjhDo59ZtK1bpTSHU+rsP9k+wIbP0PYjuPMTdsBvtW
- +1j3l8yTw8fsPX28Hp8U+4OZSKwtrEtiKGVwoqnRleh9hgQtwT17PtO8/PGZh7qQAAAA=
-X-Change-ID: 20261129-pvr-fw-idle-after-boot-679eef72f02d
-To: Alessio Belle <alessio.belle@imgtec.com>, 
- Luigi Santivetti <luigi.santivetti@imgtec.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Baihui Liang <liangbaihui@linux.spacemit.com>, 
- imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Gyeyoung Baek <gye976@gmail.com>
-X-Mailer: b4 0.15.1
 
-After the firmware boots during probe, the GPU should autosuspend, but
-its power and clocks stay on indefinitely until the first command is
-sent:
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-  pvr_device_init()
-    pvr_device_gpu_init()
-      pvr_fw_init()              /* firmware boot */
-    pm_runtime_put()
-      pvr_power_device_idle()    /* .runtime_idle, async */
-        pvr_power_is_idle()      /* false */
-        return -EBUSY
+Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
+in flex allocations") removed the counter overflow check from
+__alloc_flex(), but the kernel-doc and deprecated.rst still say that the
+allocation fails if COUNT does not fit in the __counted_by() counter.
 
-Since pvr_power_device_idle() returns -EBUSY, the PM core never
-attempts to suspend.
+Update them to match the code. While at it, fix the Returns: line of
+overflows_flex_counter_type(), where true and false are swapped.
 
-The cause:
-
-- pvr_power_is_idle() requires the firmware to report
-  ROGUE_FWIF_POW_IDLE.
-- The firmware does not report ROGUE_FWIF_POW_IDLE until it has
-  processed a command. On J722S it stays in ROGUE_FWIF_POW_ON.
-
-Fix this by treating a firmware that has not been kicked since boot as
-idle regardless of pow_state, as it has no work to do. The downstream
-driver likewise powers off a freshly booted firmware without waiting
-for ROGUE_FWIF_POW_IDLE.
-
-Track this with a flag:
-
-- Clear it once the firmware has booted (pvr_wait_for_fw_boot()).
-- Set it when the firmware is kicked (pvr_fw_mts_schedule()).
-- Skip the pow_state check in pvr_power_is_idle() while it is clear.
-
-To reproduce, load the driver and check runtime_status after a second
-(J722S, FW 36.53.104.796, 10 iterations):
-
-  # modprobe -r powervr; modprobe powervr; sleep 1
-  # cat /sys/bus/platform/drivers/powervr/*/power/runtime_status
-
-  without this patch: active    (10/10)
-  with this patch:    suspended (10/10)
-
-Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
+Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling in flex allocations")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
-Found while testing [1]. With [1] alone, runtime suspend is retried
-forever after probe, so this patch should be applied first.
-
-Tested on J722S with and without [1] (module reload, repeated
-vulkaninfo, remove right after probe). The hard reset path is untested.
-
-[1] https://lore.kernel.org/dri-devel/20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com/
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
 ---
- drivers/gpu/drm/imagination/pvr_fw.c    | 6 +++++-
- drivers/gpu/drm/imagination/pvr_fw.h    | 7 +++++++
- drivers/gpu/drm/imagination/pvr_power.c | 8 ++++++++
- 3 files changed, 20 insertions(+), 1 deletion(-)
+Changes in v2:
+- Shorten the changelog and the comments (Harry Yoo)
+- Rebase on slab/for-next
+- Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c8@mbzuai.ac.ae
+---
+ Documentation/process/deprecated.rst |  7 +++----
+ include/linux/overflow.h             |  5 +++--
+ include/linux/slab.h                 | 10 ++++------
+ 3 files changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
-index c7988278df3..cf7930617a0 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw.c
-@@ -850,8 +850,10 @@ pvr_wait_for_fw_boot(struct pvr_device *pvr_dev)
- 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
+diff --git a/Documentation/process/deprecated.rst b/Documentation/process/deprecated.rst
+index 22a5e62c92ea..ea392cf36fb8 100644
+--- a/Documentation/process/deprecated.rst
++++ b/Documentation/process/deprecated.rst
+@@ -405,7 +405,6 @@ become, respectively::
+ 	__auto_type ptr = kmalloc_obj(struct foo [, gfp] );
  
- 	while (ktime_to_ns(ktime_sub(deadline, ktime_get())) > 0) {
--		if (READ_ONCE(fw_dev->fwif_sysinit->firmware_started))
-+		if (READ_ONCE(fw_dev->fwif_sysinit->firmware_started)) {
-+			WRITE_ONCE(fw_dev->kicked, false);
- 			return 0;
-+		}
- 	}
- 
- 	return -ETIMEDOUT;
-@@ -1043,6 +1045,8 @@ pvr_fw_mts_schedule(struct pvr_device *pvr_dev, u32 val)
- 
- 	/* Ensure the MTS kick goes through before continuing. */
- 	mb();
-+
-+	WRITE_ONCE(pvr_dev->fw_dev.kicked, true);
- }
- 
- /**
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index 626a1fdb6a4..d32950e35b3 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -301,6 +301,13 @@ struct pvr_fw_device {
- 	 */
- 	bool initialised;
- 
-+	/**
-+	 * @kicked: %true if the firmware has been kicked since it last booted,
-+	 *          %false otherwise.
-+	 * Must be accessed by READ_ONCE()/WRITE_ONCE().
-+	 */
-+	bool kicked;
-+
- 	/**
- 	 * @processor_type: FW processor type for this device. Must be one of
- 	 *                  %PVR_FW_PROCESSOR_TYPE_*.
-diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
-index c7c160913d7..f1268d91cf0 100644
---- a/drivers/gpu/drm/imagination/pvr_power.c
-+++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -160,6 +160,14 @@ pvr_power_is_idle(struct pvr_device *pvr_dev)
- 	enum rogue_fwif_pow_state pow_state = READ_ONCE(pvr_dev->fw_dev.fwif_sysdata->pow_state);
- 	bool kccb_idle = pvr_kccb_is_idle(pvr_dev);
- 
-+	/*
-+	 * The FW only reports ROGUE_FWIF_POW_IDLE after processing a command, and stays in
-+	 * ROGUE_FWIF_POW_ON after boot until then. A FW that hasn't been kicked since boot has no
-+	 * work to do, so treat it as idle.
-+	 */
-+	if (!READ_ONCE(pvr_dev->fw_dev.kicked))
-+		return kccb_idle;
-+
- 	return (pow_state == ROGUE_FWIF_POW_IDLE) && kccb_idle;
- }
- 
+ The argument gfp is optional, the default value is GFP_KERNEL.
+-If `ptr->flex_member` is annotated with __counted_by(), the allocation
+-will automatically fail if `count` is larger than the maximum
+-representable value that can be stored in the counter member associated
+-with `flex_member`.
++If `ptr->flex_member` is annotated with __counted_by(), the caller must
++make sure that `count` fits in the counter member associated with
++`flex_member`.
+diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+index d0f04436343e..2eb5490c2f2c 100644
+--- a/include/linux/overflow.h
++++ b/include/linux/overflow.h
+@@ -566,8 +566,9 @@ static __always_inline size_t __must_check size_sub(size_t minuend, size_t subtr
+  * @FAM: Member name of the FAM within @TYPE.
+  * @COUNT: Value to check against the __counted_by annotated @FAM's counter.
+  *
+- * Returns: true if @COUNT can be represented in the @FAM's counter. When
+- * @FAM is not annotated with __counted_by(), always returns true.
++ * Returns: true if @COUNT cannot be represented in the @FAM's counter.
++ * When @FAM is not annotated with __counted_by(), @COUNT is checked
++ * against size_t.
+  */
+ #define overflows_flex_counter_type(TYPE, FAM, COUNT)		\
+ 	(overflows_type(COUNT, typeof_flex_counter(((TYPE *)NULL)->FAM)))
+diff --git a/include/linux/slab.h b/include/linux/slab.h
+index ad645967a3ee..5d67144c5a81 100644
+--- a/include/linux/slab.h
++++ b/include/linux/slab.h
+@@ -1092,9 +1092,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
+  * @COUNT: how many @FAM elements to allocate space for.
+  *
+  * Returns: Newly allocated pointer to @TYPE with @COUNT-many trailing
+- * @FAM elements, or NULL on failure or if @COUNT cannot be represented
+- * by the member of @TYPE that counts the @FAM elements (annotated via
+- * __counted_by()).
++ * @FAM elements, or NULL on failure. @COUNT is not checked against the
++ * type of the __counted_by() counter of @FAM.
+  */
+ #define __alloc_flex(KMALLOC, GFP, TYPE, FAM, COUNT)			\
+ ({									\
+@@ -1137,9 +1136,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
+  * @...: optional GFP flags for the allocation (GFP_KERNEL when not specified).
+  *
+  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, NULL on
+- * failure. If @FAM has been annotated with __counted_by(), the allocation
+- * will immediately fail if @COUNT is larger than what the type of the
+- * struct's counter variable can represent.
++ * failure. If @FAM has been annotated with __counted_by(), the caller
++ * must make sure that @COUNT fits in the struct's counter variable.
+  */
+ #define kmalloc_flex(VAR_OR_TYPE, FAM, COUNT, ...) \
+ 	__alloc_flex(kmalloc, default_gfp(__VA_ARGS__), typeof(VAR_OR_TYPE), FAM, COUNT)
 
 ---
-base-commit: e950f467b8adbfb2f460d9b9454280cdbf597885
-change-id: 20261129-pvr-fw-idle-after-boot-679eef72f02d
+base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
+change-id: 20261124-slab-doc-1894ca04d006
 
 Best regards,
 --  
-Gyeyoung Baek <gye976@gmail.com>
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
