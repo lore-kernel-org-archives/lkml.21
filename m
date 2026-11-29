@@ -1,82 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795976741;
-	b=2s7p3hE+5vJTTuFG6fj6e9YxiLram175/KMXf8HDnCQ0OrTOoqFa20jeQbZbX4tOPF2c
-	 7JuTJx5ODPzQOaDbxA1GTdYFD/krtceZmbIRn/1tg2w7+5UcIGBdnaQQBIbNh4c8/K2KU
-	 gJ5LmTFLJ+QUgDQhYlhy9I/Leoc44++rTUl6PKFNh7uMgcGEumw63LMxMNbt2NFoIaMjw
-	 FI2vczU5+MFP9MXTClZl40E1ZdU6/AwfBUs14cciZa2D0j2Zi7rCaSa6i+BDQlSoCWN93
-	 VTzPvx0XY+N2Fjwv7wmQ85m+2Wobnx6GWgppzDkGndt59Em+A+tT2GYVWwXcKitgE6A==
+	t=1795976767;
+	b=pQmgyc6Brq2US6iwOwyVlCfSv6XOmoUQwXNyXsYwaN6EeoafTrbeupSpnvoFjGIvItu3
+	 M34ZtrsH5/5y9Wvxx31lna92LOHk5x4DtzpZDg8yLVqwbXF5SbOCiYBp0mMnLEUn7pol3
+	 IW73G3uepx0ENg2NjOXXUAkrgntzVK9RL8NSNy2/0QP2A4Y2J9+KCWWg5hs4++DaipBlL
+	 ZRFoPuEQ8uVKEZHAZrGPV5ZFK8CncBwl3nBOAofvPW1oXaiL0y2kEmtKWTfmQMsN7b2QO
+	 OR3kvCqlY5CBZ3JCZWgBRB26kooiQkrxvgruYygrf405dgp0Wx3nSGqJowvSRezi6VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976741;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=rbgFQqA0GYa/LuDeLCEgcHVjZGfOtql+HUpKwdKy42I=;
-	b=JXmN4bTzbTkFlD7Xx5NJj17CvvhSW9YebGW0ZQ8l1l3X0PXNoerMJlVmJqu1qWZySWTu
-	 4ZEAsZKam95EHdEmkniKwLpLFj348JUgrFmHElxHqicnLMRXG2kyGBhxrPjXfaC7LXHPM
-	 +uIz1s2VatmMpkPfVhQbPmqlhpffyDSCJzzNsmankJDeu/DdorhX44L+StgvSVKCuVHlE
-	 OvxpCe12Lkk449zG9RKBCRaWygFkKw4SrJ8cOvEQfIPmbLOd8LvSUsoH+JEgES60DOQxU
-	 Gf3/NRWak9TZ1K+SSwp8/r2884R2grZAsKow8ExmHusjmoOus1JDAaXRNnFM2M5BOEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976767;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=xa/Bq6jq9zqEwFicGzHc9DwYx55a+r2GfXTdMQg1ZvY=;
+	b=UQY4jtLix9ANiq63spiZ8u34oUSXLWttvrv515lvn2aELHkggNY11u/zOjW7TcEf1AM6
+	 oQUCIx9qMGJIuXGbn9+0GM+tEo0NNJKrz2tKX3l43Z5WKg0NzFc3nbEIJKHDeMeyqD13I
+	 TE1LO52WNhxx2liwl2TMGgsD898vX5afpcyejnhz5m16a4cdEkCu8uVDAoPUL+fr5AKnh
+	 RPjUwCESGMaOIGfIQx2gcpNQ1TnsbnOUi9SVXj/tiz+cOXowVXBIUz30WhfhOw4H4BAhf
+	 NCCHGsgd6T5xaJXmLcAp6p8EoiOwJ9pXUx3F4Q4EWk7n46FdaXim86xWsop/q3If5MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=JNMs6kF+;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qT4gSEfR;
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3976D606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3976D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCD4606A31C;
+	Sun, 29 Nov 2026 18:26:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCD4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=JNMs6kF+
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id XI28xIcPcRiNxXjamxBttD; Sun, 29 Nov 2026 18:25:40 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id XjalxElHUxmi7XjamxRI79; Sun, 29 Nov 2026 18:25:40 +0000
-X-Authority-Analysis: v=2.4 cv=KuFN2XWN c=1 sm=1 tr=0 ts=6b0c6e24
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10
- a=y9j1hLIKKI93KUnajiwA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=rbgFQqA0GYa/LuDeLCEgcHVjZGfOtql+HUpKwdKy42I=; b=JNMs6kF+c0ckFeUukRw1f6iX9q
-	LlS4t1M/SCWc1m+aYEVGRDWmM8C8bF3PtnFTQzJ955krZgmCRj/dYWcxx9Bht0gdlHaZdeHAzfMQP
-	TyF0E3dAUflNTTa74dIRqMGJJfn7spmgF2e8MraRrGbBbwGp6jHhb9GexOzokmEjlymF86x16cYFq
-	fDBjbuOXynoc+Xnr9xU53RLOKl6/vl4/GC8svGuNU7CCIsuxTCwSRzVY5lNE3D0qwGbaVjlhgN4+8
-	qq5xwxImMT0Z6brAUj7wKQyvk/HzvM3iM/naBoZGhnr80O+bfq4xrPBZwvxz+feIDirOpLJw9R/6J
-	DmN1p5sg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57242 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xXjal-00000001rTe-2Awv;
-	Sun, 29 Nov 2026 23:55:39 +0530
-Date: Sun, 29 Nov 2026 10:25:38 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Tomasz Bojanowski <tomasz@bojanowski.me>
-Cc: linux-hwmon@vger.kernel.org,
-	Hamza Mahfooz <someguy@effective-light.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (nct6683) Return -EBUSY if a fan curve is no
- longer supported
-Message-ID: <ac259755-67e6-445b-9336-19b082bbcf12@roeck-us.net>
-References: <20261129174305.813063-1-tomasz@bojanowski.me>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qT4gSEfR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1795976766; x=1827512766;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=xa/Bq6jq9zqEwFicGzHc9DwYx55a+r2GfXTdMQg1ZvY=;
+  b=qT4gSEfR/ZlUW7aQt2LBAiDQw5isJFR6h4w3rsrOTFGe7X/M+IVIZkGE
+   CxiJ+/vE3GS4Y5ZyUN2+kyQlTX3JQuuCZwRPBULKCFWybWwi4yUoz2IkR
+   TfC3Tc3c5MrttU9vSupcUAYOIPZg4CpABVSKNPon4gWUK+dIpiJqkU6sw
+   O18wTgxKdg6DpGLnd0m3mJMLWYKLPkQOLahYeu/oUNbexqgNAlOFrELgp
+   Vk5GRsxEtYFPto637fZD1PK5UNZ19Y5cDwcELC7BaJncQxTlfiJQjY5ZY
+   Kof0Gu0Nqm2BCrDjs/YQg9jAOHrsLz66QzM8HXtsyPKQjulN5qnYk9Rxn
+   w==;
+X-CSE-ConnectionGUID: QoS62T5fSBCyWK/5l8PDYQ==
+X-CSE-MsgGUID: 3SUyUlCeSeSmzkdHZwoDmA==
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="35371081"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:26:04 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:2346]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
+ id 2c7b6034-d97a-45aa-ae9e-b889b1eb32a7; Sun, 29 Nov 2026 18:26:04 +0000 (UTC)
+X-Farcaster-Flow-ID: 2c7b6034-d97a-45aa-ae9e-b889b1eb32a7
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:26:03 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Sun, 29 Nov 2026 18:26:00 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	<linux-kernel@vger.kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, Andrew Morton <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, "Randy
+ Dunlap" <rdunlap@infradead.org>, <diapop@amazon.com>, <mancio@amazon.com>,
+	<mknaust@amazon.com>, <nh-open-source@amazon.com>, <kvm@vger.kernel.org>,
+	<virtualization@lists.linux.dev>, <iommu@lists.linux.dev>,
+	<linux-mm@kvack.org>, <linux-doc@vger.kernel.org>
+Subject: [PATCH v2 07/23] nitro_enclaves: Stop sending commands to a broken device
+Date: Sun, 29 Nov 2026 18:21:36 +0000
+Message-ID: <6a29782085adb4a42be80d861f746d5fa1d14933.1795965038.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1794820000.git.graf@amazon.com>
+References: <cover.1794820000.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,136 +94,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129174305.813063-1-tomasz@bojanowski.me>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xXjal-00000001rTe-2Awv
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57242
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLpwh8IzRU6hnhBM3qBJJpwl9udiNJ3jIrGdt7owm9ofHEdVohQpClJXVsE/F6pwiO0V+s+RnDy7HUAClgHKllF9SEsmxN6x+BxokOhvzid53pC72vSU
- lqB+s92GmSV+PbMbQpO74zqFdcHxP04FS12V6j7uCZo+7TiQON+1PFRMT9z8xq0CeVJ+59aE+wPJ1uM9MlJt0jFOVxLP+KeVyzXywHVJsw6dSDqezDDoF3Uw
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Sun, Nov 29, 2026 at 06:43:05PM +0100, Tomasz Bojanowski wrote:
-> Before writing a point of a fan curve, the driver checks that it still
-> supports the curve which is set in the EC. If it does not, nothing is
-> written, so this is not an I/O error. Return -EBUSY instead of -EIO.
-> 
-> Writing pwmN_auto_channels_temp already returns -EBUSY if its check of the
-> current temperature source fails.
-> 
-> -EIO is still returned if the EC does not take the new curve. Document
-> both, and that the check includes whether the curve sets a duty cycle.
-> 
-> Compile tested.
-> 
-> Signed-off-by: Tomasz Bojanowski <tomasz@bojanowski.me>
+The Nitro Enclaves device always answers quickly to its commands. Consider
+it broken if it does not reply to a command within 120s. Except for
+STOP/FREE commands which legitimately may take longer because the
+hypervisor performs cleanup work that may take some time. For those,
+use a 10 minute timeout.
 
-Applied.
+Rework the request handler logic to enforce these limits. But still keep
+processes killable during that time. Except for stop commands, which
+are used as part of the slot shutdown sequence and have to block.
 
-On a side note, I tested the recent changes on boards with
-NCT6683_CUSTOMER_ID_MSI3 (MAG B650M MORTAR WIFI (MS-7D76) and MAG B650
-TOMAHAWK WIFI (MS-7D75)). This is what I get on the Tomahawk board:
+If a STOP/FREE command failed to respond in time (10 minutes), the
+device is clearly broken. Switch to a mode then where it no longer
+accepts any new commands.
 
-pwm1:87
-pwm1_auto_channels_temp:1
-pwm1_auto_point1_pwm:51
-pwm1_auto_point1_temp:0
-pwm1_auto_point2_pwm:89
-pwm1_auto_point2_temp:45000
-pwm1_auto_point3_pwm:178
-pwm1_auto_point3_temp:65000
-pwm1_auto_point4_pwm:255
-pwm1_auto_point4_temp:80000
-pwm1_auto_point5_pwm:255
-pwm1_auto_point5_temp:80000
-pwm1_auto_point6_pwm:255
-pwm1_auto_point6_temp:80000
-pwm1_auto_point7_pwm:255
-pwm1_auto_point7_temp:80000
-pwm1_enable:2
-pwm1_step_down_time:100
-pwm1_step_up_time:100
-pwm2:255
-pwm2_auto_channels_temp:1
-pwm2_auto_point1_pwm:255
-pwm2_auto_point1_temp:32000
-pwm2_auto_point2_pwm:255
-pwm2_auto_point2_temp:32000
-pwm2_auto_point3_pwm:255
-pwm2_auto_point3_temp:32000
-pwm2_auto_point4_pwm:255
-pwm2_auto_point4_temp:32000
-pwm2_auto_point5_pwm:255
-pwm2_auto_point5_temp:32000
-pwm2_auto_point6_pwm:255
-pwm2_auto_point6_temp:32000
-pwm2_auto_point7_pwm:255
-pwm2_auto_point7_temp:32000
-pwm2_enable:2
-pwm2_step_down_time:100
-pwm2_step_up_time:100
-pwm3:87
-pwm4:153
-pwm5:79
-pwm6:153
-pwm7:153
-pwm8:97
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 20 ++-----
+ drivers/virt/nitro_enclaves/ne_pci_dev.c  | 63 ++++++++++++++++++-----
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  |  4 ++
+ 3 files changed, 59 insertions(+), 28 deletions(-)
 
-and:
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index b94c300b92e06..45ed6c3d89fdb 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -1500,29 +1500,17 @@ static int ne_enclave_free_slot(struct ne_pci_dev *ne_pci_dev,
+ 		rc = ne_do_request(pdev, ENCLAVE_STOP,
+ 				   &enclave_stop_request, sizeof(enclave_stop_request),
+ 				   &cmd_reply, sizeof(cmd_reply));
+-		if (rc < 0) {
+-			dev_err_ratelimited(ne_misc_dev.this_device,
+-					    "Error in enclave stop [rc=%d]\n", rc);
+-
++		if (rc < 0)
+ 			return rc;
+-		}
+ 
+ 		memset(&cmd_reply, 0, sizeof(cmd_reply));
+ 	}
+ 
+ 	slot_free_req.slot_uid = ne_enclave->slot_uid;
+ 
+-	rc = ne_do_request(pdev, SLOT_FREE,
+-			   &slot_free_req, sizeof(slot_free_req),
+-			   &cmd_reply, sizeof(cmd_reply));
+-	if (rc < 0) {
+-		dev_err_ratelimited(ne_misc_dev.this_device,
+-				    "Error in slot free [rc=%d]\n", rc);
+-
+-		return rc;
+-	}
+-
+-	return 0;
++	return ne_do_request(pdev, SLOT_FREE,
++			     &slot_free_req, sizeof(slot_free_req),
++			     &cmd_reply, sizeof(cmd_reply));
+ }
+ 
+ /**
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.c b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+index 199c3c7f8c42e..70fda4d29891f 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.c
+@@ -46,9 +46,10 @@
+ #define NE_CMD_RETRY_TOTAL_MSECS	(40000) /* 40 sec */
+ 
+ /**
+- * NE_FREE_TIMEOUT_MSECS - How long after a first -EAGAIN ENCLAVE_STOP and
+- *			   SLOT_FREE may still go out. Scrubbing a large enclave
+- *			   can take minutes.
++ * NE_FREE_TIMEOUT_MSECS - How long the driver waits for the reply to
++ *			   ENCLAVE_STOP or SLOT_FREE, and how long after a first
++ *			   -EAGAIN it sends either again. Scrubbing a large
++ *			   enclave can take minutes.
+  */
+ #define NE_FREE_TIMEOUT_MSECS		(600000) /* 10 min */
+ 
+@@ -98,13 +99,14 @@ static void ne_retrieve_reply(struct pci_dev *pdev, struct ne_pci_dev_cmd_reply
+ /**
+  * ne_wait_for_reply() - Wait for a reply of a PCI device command.
+  * @pdev:	PCI device for which a reply is waited.
++ * @timeout_msecs:	How long to wait for the reply.
+  *
+  * Context: Process context. This function is called with the ne_pci_dev mutex held.
+  * Return:
+  * * 0 on success.
+  * * Negative return value on failure.
+  */
+-static int ne_wait_for_reply(struct pci_dev *pdev)
++static int ne_wait_for_reply(struct pci_dev *pdev, unsigned int timeout_msecs)
+ {
+ 	struct ne_pci_dev *ne_pci_dev = pci_get_drvdata(pdev);
+ 	int rc = -EINVAL;
+@@ -112,10 +114,13 @@ static int ne_wait_for_reply(struct pci_dev *pdev)
+ 	/*
+ 	 * TODO: Update to _interruptible and handle interrupted wait event
+ 	 * e.g. -ERESTARTSYS, incoming signals + update timeout, if needed.
++	 *
++	 * A slot that is being scrubbed holds the reply for minutes, which is
++	 * no hung task, so wait idle.
+ 	 */
+-	rc = wait_event_timeout(ne_pci_dev->cmd_reply_wait_q,
+-				atomic_read(&ne_pci_dev->cmd_reply_avail) != 0,
+-				msecs_to_jiffies(NE_DEFAULT_TIMEOUT_MSECS));
++	rc = wait_event_idle_timeout(ne_pci_dev->cmd_reply_wait_q,
++				     atomic_read(&ne_pci_dev->cmd_reply_avail) != 0,
++				     msecs_to_jiffies(timeout_msecs));
+ 	if (!rc)
+ 		return -ETIMEDOUT;
+ 
+@@ -179,9 +184,23 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
+ retry:
+ 	/*
+ 	 * Use this mutex so that the PCI device handles one command request at
+-	 * a time.
++	 * a time. A slot being freed can hold it for minutes, so let a task
++	 * that waits for it be killed, unless the task frees a slot itself:
++	 * release has to do that for a process that is being killed too.
+ 	 */
+-	mutex_lock(&ne_pci_dev->pci_dev_mutex);
++	if (ne_cmd_frees_slot(cmd_type)) {
++		mutex_lock(&ne_pci_dev->pci_dev_mutex);
++	} else {
++		rc = mutex_lock_killable(&ne_pci_dev->pci_dev_mutex);
++		if (rc)
++			return rc;
++	}
++
++	if (ne_pci_dev->failed) {
++		rc = -ENODEV;
++
++		goto unlock_mutex;
++	}
+ 
+ 	if (deadline && time_after_eq(jiffies, deadline)) {
+ 		dev_err_ratelimited(&pdev->dev,
+@@ -197,10 +216,18 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
+ 
+ 	ne_submit_request(pdev, cmd_type, cmd_request, cmd_request_size);
+ 
+-	rc = ne_wait_for_reply(pdev);
++	rc = ne_wait_for_reply(pdev, ne_cmd_frees_slot(cmd_type) ?
++				     NE_FREE_TIMEOUT_MSECS :
++				     NE_DEFAULT_TIMEOUT_MSECS);
+ 	if (rc < 0) {
+-		dev_err_ratelimited(&pdev->dev, "Error in wait for reply for cmd type=%u [rc=%d]\n",
+-				    cmd_type, rc);
++		/*
++		 * A reply does not name the command it answers, so a reply that
++		 * comes after this would be read as the answer to the next one.
++		 */
++		ne_pci_dev->failed = true;
++
++		dev_err(&pdev->dev, "No reply for cmd type=%u, not sending more cmds\n",
++			cmd_type);
+ 
+ 		goto unlock_mutex;
+ 	}
+@@ -242,6 +269,18 @@ int ne_do_request(struct pci_dev *pdev, enum ne_pci_dev_cmd_type cmd_type,
+ 	rc = 0;
+ 
+ unlock_mutex:
++	/*
++	 * A device that does not stop or free a slot leaves the driver unable
++	 * to tell what the slot still uses, so treat it like one that did not
++	 * answer.
++	 */
++	if (rc < 0 && !ne_pci_dev->failed && ne_cmd_frees_slot(cmd_type)) {
++		ne_pci_dev->failed = true;
++
++		dev_err(&pdev->dev, "Slot not freed, cmd type=%u [rc=%d], not sending more cmds\n",
++			cmd_type, rc);
++	}
++
+ 	mutex_unlock(&ne_pci_dev->pci_dev_mutex);
+ 
+ 	return rc;
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 6e9f28971a4e0..19e129d14a3a0 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -279,6 +279,9 @@ struct ne_pci_dev_cmd_reply {
+  * struct ne_pci_dev - Nitro Enclaves (NE) PCI device.
+  * @cmd_reply_avail:		Variable set if a reply has been sent by the
+  *				PCI device.
++ * @failed:			A command got no reply in time, or the device did
++ *				not stop or free a slot. No command is sent to
++ *				the device after that.
+  * @cmd_reply_wait_q:		Wait queue for handling command reply from the
+  *				PCI device.
+  * @enclaves_list:		List of the enclaves managed by the PCI device.
+@@ -294,6 +297,7 @@ struct ne_pci_dev_cmd_reply {
+  */
+ struct ne_pci_dev {
+ 	atomic_t		cmd_reply_avail;
++	bool			failed;
+ 	wait_queue_head_t	cmd_reply_wait_q;
+ 	struct list_head	enclaves_list;
+ 	struct mutex		enclaves_list_mutex;
+-- 
+2.47.1
 
-fan10_input:0
-fan10_min:0
-fan10_pulses:2
-fan1_input:825
-fan1_min:0
-fan1_pulses:2
-fan2_input:0
-fan2_min:0
-fan2_pulses:2
-fan3_input:775
-fan3_min:0
-fan3_pulses:2
-fan4_input:0
-fan4_min:0
-fan4_pulses:2
-fan5_input:707
-fan5_min:0
-fan5_pulses:2
-fan6_input:0
-fan6_min:0
-fan6_pulses:2
-fan7_input:0
-fan7_min:0
-fan7_pulses:2
-fan8_input:598
-fan8_min:0
-fan8_pulses:2
-fan9_input:0
-fan9_min:0
-fan9_pulses:2
-
-On the Mortar board a fan is connected to pwm2/fan2, so the data for that
-channel works as expected.
-
-pwm control is enabled on all fans. I don't know if that means that pwm3+
-have a different register set. Either case, I figured that it would be too
-risky to enable pwm control for these boards; I just wanted to let you
-know.
-
-Thanks,
-Guenter
