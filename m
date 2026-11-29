@@ -1,80 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.190.32
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795965088;
-	b=2qFVDaU5gXdygmL3ZGq449ha2FUoZqfn8lXxhWLoA6bZZgMU9L8aSTFZGJxPqEgBr16+
-	 tlltNOwg4+GoXo4O3+p/Ior/px/+zzTzdzavWjqe/hpJQltQew8jXH7XGl9y/iYMG6pUr
-	 wPmK2aOFi4o1p2D2F0JGuD5j9Lte5nrUgUidaqwwNbWwbryV7IknlOiqcGRSc6H981OJ6
-	 O+6lRk80rQPmQN/dB3C3Ikv+Q6VaGtiZDeLML1+boBPQXBmebHsIAm/mw1jAYKOrE3w4h
-	 BFrqd2wiXAMdk/45mgIe9skazvZdQTrxxdseJbq8MgCepDamH/rTTMxEeuGHwsDrTkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795965088;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=sUVPesAUE/0eiueLXsN2A7h+Wddm/W+aq0cdoGz7ERU=;
-	b=MDp/vjD4eCbEkWaAVKN6fU8yfZjQ6Z5NLWzl5/Hk7Y25+TE+oDBsHg7niLiew5H21HqN
-	 RH9ZDcGIu4N+eu1tvvscHR7rDhfngde10gSMKHB5aZfKFx+eJVyYlYyaAHHyVX1bG2jg/
-	 /D1yqy64L0qjExR1vjJn/0LvWgt+DkN4AOTBvoFXSFd0lkiphgiXS4ZvRsklnk6xk8A0L
-	 QY7B6+n279b9uOo4ZtYIrTso4nbZffUDYCYssqMNmHrNvcZh5prZvCGqiefe8n6J5pCkA
-	 3Wjfc9UC5cDVGefigMWuY1ULKRvX5u17kQea59lTYJKmYqvdT7ZzPnK6W+IqpdGBkFA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=T3aS8or6;
-	arc=none smtp.remote-ip=66.163.190.32
-Received: from sonic307-9.consmr.mail.ne1.yahoo.com (sonic307-9.consmr.mail.ne1.yahoo.com [66.163.190.32])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795965089;
+	b=vS5DXyK0K86O4sdX3+Cn+Xfv5KTKu4qr90JRbV7diEbOjVSEUF6uTRwgI2WZOwVUch9o
+	 aGpMJ6vA9Lc1AYKZlSj7RsCMZtz7aeygPo43GdVz63pBMIa6/CEU9194r0DtAn1t+y7yh
+	 KeDtvAVgyH4Di34pIB6P7h/wc+aEh3FzMqCXUzN3VLNp+1QJpxLIYBefXmQWn1VCbuvwP
+	 UJLgdWrlcGcdvd9EcioRb/VApi9sVvPlrphqdnOIlGa+/bpwGoZsDsFUfewKoOnR8DNsV
+	 ktKFU96GuVUYF51o9DWnKys3ljgY788C5V0LdPwlwSOsUpqSDcQ7/oJw9cEKqIWnqpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965089;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Ly3kFmYPRoUhYHjFVxi5xeUT0cUWES1B0db+QKYw8oo=;
+	b=fS3WjZaI2A79zVCLY127tj0P/x18Aq0d6oEJJj5afutbN4GIxk3HA8WjqMHBdsE2V37t
+	 sx5jP+BBttAgyXHkQkSnzXJQunc47VlbI/jb9F3RX3EsqDA+PpeNsxXvFqjepkH6qaOdi
+	 QmME0iZD6cqtelww5IxDsTDG9crA5BC8GVPW6CZx0vXWp9wbwrxCKX3U8Z6N+p+GBr3Qj
+	 GQ7odbNYGi8TA1AqBEMid7YMOWjc+vdOnU+vmbwD5yhE7X8TPrCWzIKYxD08RLc89uFHC
+	 sEqhem/Wd4/klGKzb8HeqRQJPvCuH0i4w0REPKOw61H8OB6VqoIQFryZb0TRMZ8UE1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nPXJ2x6l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.33
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012033.outbound.protection.outlook.com [40.93.195.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E86F606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:11:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E86F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C47606A6A0
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 15:11:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C47606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=T3aS8or6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795965085; bh=sUVPesAUE/0eiueLXsN2A7h+Wddm/W+aq0cdoGz7ERU=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=T3aS8or6vYQZU9mKoBGCeCi7IjZTK57dhzPoctXtd/5eB0rEz65XZE/ORhqUNxA6aUWfrhH7GDJL+yE/rjLPwqhPYO1LrET5Hit1EynehBXdqHLUd4hyIvXdokvrgP8mWok1zLtyrd6QBKTFEWgos1/is8CaPdD8viYWZwu25OevCyM6tgYq4T4qMUd7vFkeOTUQey3STNNGO3mSgzHZVaHBZpIc1r9XuSA91LaA9YHFvM+MeSzC/8+L7k36ACrfkHfkkl+OgiRWdfCdl6Ty1+3H75c07Izz9/RnwJS+VzepHnpxfdA46xyB2Iqopd3DN5pCfF3/x6i1sCyZwWCIDQ==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795965085; bh=cxFQWGcwdZvIOomCFnluL2p7QEH+A9Y4ODcw3X4XtSK=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=U5CjWmja/IjQtiHNEE6sgPDrZ6rWpECPkxwsdHLSIsqjn1vRnNSc+l8D7YFS5LDIgoe/IzPeT1Me3mbWzAftE5gqVVahVg677FmQ3RWyd91bL/sY/AjOy8z+cBbHBXDNIvbEoUwk2BmVVDpwoIP6dYqcO9TE1j/s606Mirw0E+5FYEUqnWz2AzBF5RwDWe6lluYtGCwA8zVSRDid3wWJ8c6cEtIroN9XtmUZ3eJbmZa8Rf7/eSiQNICIWm+CiPkkMY+RumBijcwDS7lBrNANevnLRxu+oIGvtC0RAfJRnyGl0kHfv07euFB+q2cbLsTTlsMpFUfbpxUVg1TxAwn7Bg==
-X-YMail-OSG: j2zWptkVM1kG5EHum41.sSnsCCJTo9cZpLXencWwMK5lMH2JobKqXBOla_Q9DCR
- dl4bSpd0FUFRARK08LcmK9CQ8Bp_zhXkS5q_bbVke8A8cOcusf5flJQ6dKYpoUYm9Yy1KpXn5dsz
- 1ZA288q6_jKsXMrzkRhQLJZfe5dsduZpbCrW463_QfrNLvVLEFVsvY8BtGSrp7yCPQKQVRAxHEKa
- t9QM8DpQ88xWZt213yskYLFe5UTcZI3HE07AgBHhFL3VgZhbbD2gwjxKREDK402SO6CWY7q85o3Q
- I9Lx0VmCysZ7MC81QHeNJLe6dAys0ruSg2UaAt_3oRYXCvUL.ikexu3S33A6WnZSuDwILvPi2Y7P
- M1KgFyzY0EX2zffTJlCBhz9C35Zqjh0GjfotN.Jke1mSoIr8hnRk59bOoA5J_HsRvbhFVFzLAaRo
- lEf.y3nqwYLRWGL0e3_BrOpAwWl.M9fjQTfe100hZbTGqihFYKgJUOW4HbmCp_Ch3oFJnkrLiiNO
- ci7Xzxy5bzMuD2TNH1jw3Ob.lB8O4sSkqr_YoVX2La.g_3xymSBH_SVJonhfmMT5DzonjS6uzlzE
- th8UktS2Jh9yCzqQZog8MDdu9cT8LD23qfw4VS962hWIndAjO62qXcTY7tT323VLDbF5ypZn9uo9
- hHfd6t0AQbPvYD9r5K298EpTusBkkvLtXzWqa1BsLLIwmdXvP9hfpj8uDTZi01RpXJcifmvAk0gC
- R00bGGpZdJHlWHBuGGf2r.ptdQcs4fvIUTOP_snvZnyttIlVKWue2RPurSg1_7qAjATXOslBWrVy
- m__Ql3yfRT3tO2BqEgGFHjeFAq4nSPwSNyCEuRiqYO3Lxge7eHERq7Zj_Z7E.vD_M3DGRxRMMs7n
- Cwdv4Xta03mkldLkjKbkxiSmeDHuWxIWRS97n0gBRjH2AVJeJ4L4ToZB2v.v15zUvB4I_Mhobr0m
- d3BwbalyQhaKFOzncKfvz_5HrXeJttkstbK2UGM_JvfZvnPtxlL4Mw.p4WKqk2yMVuhoTy5j2Xcf
- iw4PGCHfNrzq97e5vn8GSfJxs.BUUFzXfLjgduSXy63wcTkH9bwVU7z8_BCWmMETrAdqFEyvjqaz
- pd6Xb0iwzzenvHvORuwYQMEHjriTDsFCFm.p8623Pts17.W4OgJ_X0rpbUY6g2WanH49RV8kY8tR
- 8AL2PtwWZ4PAYuSBt0cX8J5IXdmWBTOnc4ZQ3IDncQbuFlEvw8o_eZY7KtiJkGExI2LItA54k0Ha
- P0mziNenZ3I.GrL58qEiCVPUfjeHAp6uRIFBknCBRZYvv0tBVVOLkg2X_A9mKX0pqHtPrtTj8noa
- 3z8wxJhv9EXKW1IZA1kL5wtBsqr3q.meCoOPsrkh8Ytip.lGcUf81fzCT_p.br4xGH_SX4Y781yZ
- idxqi6XwWQbcJNd_Hr1WRljQzXPCG8bfqSR9JK4mrNu8dAKr0FKKyV8PC_MbTOqzjrG6vweDTqBV
- EpEqoyPeu50eSW_j7qUVs8CYExVPU_Gzzuy6wrkg9eWvQ13.1Tlyguvyv259fJxw1r9nEzyfwTV8
- .rTFlLlJdOEHOaUd_7pEbyHrj4LUEcvJK7QwNsH1ZRajSW1Pf2zh.EJcZdAyH5bFxCYfQYdMzwEV
- oZtYfcnPJGyxz3f1RjtpwNi4Zy8exT5jfcRlTtDLEgi5O2U6aozucm0J9kD1GvWMiBS1.PF4eayU
- KBqZy3xI4cJ9LWLPz1_rYqN4XholfDoBBzFLLDRdftfJ4TOJOp1IUyCXhlUH94.ynwHSHOu.dDSa
- XIz3mniAfUpknjiq8mr3nArCi8VEqUCxQnCptFphH_fagbgpwjmuB0xtP5T0R5CpD6u4SxdYRf7y
- OyXNJI_SbHNBf7onDwBlIPguaiEB6L2E.UB5aNjYkBcuiLGARvMhfuwfiAAgULFLF56j_C260BRG
- dOQY2l5NG7XW_.9mO35eoJgh0aWhmbuj2f_CFFCzwVwqxShpBdgeEQGgaUSH2bzhx.3SiX5SaVMl
- mC0DIxQC8k_9pgLIxZvE7pSrNxpp7GObXlYflhdkPd8Jv8VeBMCgY8JOPD8zOU4r.r7t0uIvR3r_
- AbEFJgI3JHmZxJIgUU_Ey0TElHFAylt1.y_YTlCZlimIPxl8O_DyiUmmcpeHo2v7Qdk8TfZtlOJO
- bJJF2BnPPseAiL6WR6Xb_HjbX3.Cbti.MsYIYZN0kAGgjStkFhpr9T.iuPlk2Lqr3LV7QeQllvtZ
- Nd9LuQ6GuCnHuJ7VyLPzqH0KPBwTO_ygpEyLNDsv1Z3qwyA04EbK3AINq19qQj43mqVPes4YJ4Ah
- FsWK15lyw9pwXiWp8.17G_EjyRonGI1Xv76AfDGEg2nsMeVjY
-X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 8457704f-1365-4ea1-8e25-1c4daab1c338
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic307.consmr.mail.ne1.yahoo.com with HTTP; Sun, 29 Nov 2026 15:11:25 +0000
-Received: by hermes--production-ir2-7c4859dc89-hgxcv (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID a928ef0114c5ae412fc7a2d492df5ad6;
-          Sun, 29 Nov 2026 15:11:23 +0000 (UTC)
-Message-ID: <d095cf30-6a85-476c-bc7c-febadbda27a2@yahoo.com>
-Date: Sun, 29 Nov 2026 16:11:20 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nPXJ2x6l
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aZ/p/f8w3E8cPhJ03F/0hEPjDErahzZhjuQt5+N84AoSzRMN/PN0eJbWW2lf88BxCOIpRKMmHRtzT2JoDnSfY3Rb/eIDy47Acp7VrtjDjZMNQlNf0jlrU9kXlAGFip+ibdwbFzPogKNkekpu/1nMtWswcvdqG2TZWSDDN7l29IU1+PITJIfVxaWFUKXXGKodka7Hw5VPU7FseelpP9uhn4SGnInF3mVWJ9J1foWxZZzTbMZ8gmd77TjVmhqj0u6/bSCV0p2nV9wkMrInl0mVGbzepx2lW8kChxMYJECWKthpzS2SuwlusorWJ6+T1JxvJySSUU242aXemCdK+OPmkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ly3kFmYPRoUhYHjFVxi5xeUT0cUWES1B0db+QKYw8oo=;
+ b=bCuDRlhn80Gd0Iat/rKGaXHQtChT4RFFrn4pMQh2hsESdOK9wwHgSNmaWmKFdIG6t4tCKkdIyh5+RtG7aw24nlryhe9Pa3N/TtnMVa56pI9KJ2JnogCUace5NCWLNGGZiuiJ1NVUQlOTpCfdQTSwGXPbWRQUHi4PFU/6ug5Q4KtEMlkFKCBrhC61gd19l2Fc6+sibEv9PhgScNxVGlu3lNpkVlgkiqZPqFXS9yh2rASHrpbsgbzYQdEIU/xWfCeTFtPSBwkq7xh+3bp6g4vwA2lqnrVyQN8PqQusEBMnA6Nz7W43mwXpHUJikxCMFwV3KPGjkIXDgkK0ynsQP+yJtQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ly3kFmYPRoUhYHjFVxi5xeUT0cUWES1B0db+QKYw8oo=;
+ b=nPXJ2x6lRbnkEdIEB+atWSlQNKdjHCMdC2m89X1pR+nFY8R+xjV1183fqrm7vMLuswL3A4TpR+/FxaGqd+Z8Z95SaKcoMG/7eVTHoWhZ5XfN0VjvvNPfaY8t3cTtxQKyFtcP2yWRlA2vNs1Qc2HJFL9a1y3rZuxRKjOUQuEyqtXE2I2iGuQ16nYc4i4ZQ4EPdk1D8gXM4jkzHCxlpos2frBDWykMZjKd26Q/bK2oY+4/3UBvrkFLD89187t2mnhF5kh6fOvqUyw7/GU1YqCajvYBCgcsVmIYThKMMBDzrEXFFqfU67vxT5gEdH9IT67+GSCfmQhr5H6FO+aSNgcI+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by IA3PR12MB524589.namprd12.prod.outlook.com (2603:10b6:208:705::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
+ 2026 15:11:26 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0662.001; Sun, 29 Nov 2026
+ 15:11:26 +0000
+From: Alexandre Courbot <acourbot@nvidia.com>
+Date: Mon, 30 Nov 2026 00:11:05 +0900
+Subject: [PATCH v2 06/11] gpu: nova-core: gsp: logbuffer: make LogBuffer
+ generic over its size
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-nova-r000-staging-v2-6-afd079026a61@nvidia.com>
+References: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
+In-Reply-To: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Alexandre Courbot <acourbot@nvidia.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: TY4P286CA0046.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:36e::13) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,582 +102,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v16 10/15] net: dsa: realtek: rtl8365mb: add family D
- SDS13 PCS support
-To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
- davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
- linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
- fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
- o.rempel@pengutronix.de
-References: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com>
-Content-Language: pl
-In-Reply-To: <aebcc7f6-d5f8-4157-b63a-e2e707d9859b@yahoo.com>
-From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|IA3PR12MB524589:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e4819b2-1e97-4796-2f09-08df4e2b09b3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|10070799003|11063799006|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261021135927099003;
+X-Microsoft-Antispam-Message-Info:
+	B5lmSSrSYaI06G7cGgzdvIvmyukyl41v6FVBnCQzJTOkaH4+0sPDQWIYIpnl6puOcO/23T2XUI8yyyCmd9DZT17SyEa/XHPClfAKE7scF3az2e5eURW4mLlXMCuxPYPoxWqomnwc4ZJj2oW4xe5cyRniVwWnf3IB/0Ek/9hRU5IJzsmC4OMEwND0szRp7IuB5mN5BaC8ITKOwvTn94XsyIsLx/uk0j3Uktlyyd5OYlwg8GMoIEeJGz0jicK9mc+H947Y+KldCeyDd8YsGxXa7aajokkbkkbPb99mVcQ61bjNSLkcLqrYW3CSyzt9kHhSUBmMzaLK+LCOIF3ODrBNkZOgwyyieJLeDS3W18jkxTFPCaSW7V8N1r2LKku9MXZH7UPruv2hjY7yzbCNjL0jse6ZzvjNboUlyC9k3YXAz0OVPMp1qcPXtDypvug2f8+HNvpOC/T9TCIjG64YPf5ue1dG94GkfoHYTDdO3q6L/vM/mts9NGZXuGmsftJ88FQycCLxp0pye24qFUfEs3lg2vybRrloY61ieGaStOTjNu/DpxQhIWB7wIfVLr9Hb28RGwxblRjjIyFgGBAj32dlzt6hJG1uZdNnSdymsRiDfwLkR+6CyEElJCJiMMkdROel4FO/UU029MZivOqXX/AJcu6WhLSd6IZ8t6x0MVjrfOI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(10070799003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261021135927099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?U0d3SjM1bTg1SStuem4rRnRFNUZnd25QeFpocEZWMjN3RXY3RHc2U1lKOTNw?=
+ =?utf-8?B?T29PVDJVL1VpSE1nalA1T0JUem5Ud09RZDg5YlE0eXo5cFFucHh3UkRWalJV?=
+ =?utf-8?B?bjJVNDlhNU9uQ051YkNlcXZBaVlickh6bFFsL3MrSkxzaVE5N3VwNHoya1hS?=
+ =?utf-8?B?QkxDbFo1eXM2dk50Y0lDOU9BNzFlWkw3eE5QSHptTVNZT1JLQVBraDBlU2Ro?=
+ =?utf-8?B?SnFQYTlsVWdXQUo4VzVQZGVnUVNJVFNoM0FSYUR3bW9PNFJPRW5CZ0ZFQkZV?=
+ =?utf-8?B?WWp6MDJGYUJOK25ld3QvN1U5U2FpOFVGWmNIOVp5cXpScmtld1U5SUU1ejZW?=
+ =?utf-8?B?M0J5SUR4OUpjU3A4UTI4eWFkVHk0UGxMWjB0NGlTMzZPZjBBYmdCWGM3cjdt?=
+ =?utf-8?B?cVBrZW4xZHBFR0dtaHMrYUJjMlpDQVh1YzdaVk5vZWJKVjNKSW14QkpPYjNF?=
+ =?utf-8?B?MDVZVnJkMTlJQ29pK1FmZmVqY1BoRUM2UmJhc1ZKMlRqOEE2Tm0rcGRzZE5t?=
+ =?utf-8?B?R0ZOdVdhd0hxRVBSaFd0ejFGbnJaV0IxQ2pvRktYNlFWenZObDlVa1JUdzZq?=
+ =?utf-8?B?QUpqSldydUYraXJWY09HNi9FcG5iejJTR21DdWxaUHR4QmlKbEh6M0xkTHRm?=
+ =?utf-8?B?T0UwTXBsVUNUVUpYbzZkY0l4WFhnVlA1OHVpL0tRY3EyRnRGZFVTSnBkL2hD?=
+ =?utf-8?B?dWozeTkwRXZJdlM5ZHNYekxnZXc0VCtOK1AzeGZFZWhxdC9YdmpqdCtLZTV5?=
+ =?utf-8?B?Y1NUSkNEWUV0NXJPOW1wK20rc3lMNFowUS91RmxWWm1XN0F3cmpLcEZ2K1Vq?=
+ =?utf-8?B?ZmpVemdhS0xHMmVtVW4wczNXL0M5NjF3TEFvVWo1d0VESUhENThpd2NOeDNP?=
+ =?utf-8?B?MWU5NFpqcWJQNTNkN1A4M05GejlNbFNCUy80SkY5SmpTaHl1UTdHSUlRYW5M?=
+ =?utf-8?B?QjdpRHk4MEgxcnROTVBhbndpN3lZdmNxaHNQUnhqdERKOTUrVzRjWklXUDFI?=
+ =?utf-8?B?TGFNK0FyVGlKT28rTXh2TERNQW1qK2hCSU1ybUFJZFBCRnFHOEtXbENldlZR?=
+ =?utf-8?B?K01sdnFQMWVjN1ZOSHNDUWlNOG9xdUJJVFAxNUdNMm9velphczZsQWtQT0Qw?=
+ =?utf-8?B?ViswM0tRdVo5TTBhaVdVMDcrMHhUR3dvdi9Fc2NNYWxOWEpJNUliZUZPYWpF?=
+ =?utf-8?B?cjdDYU1FeVJmbHpieFBXVGV0eWMwTzRiSm5ZUmpIQWFKUHJUcHRISzRnbUE2?=
+ =?utf-8?B?YkNqVFlrN0RzTm1BQmtGa3J3TkpVaDZ1bUdDR3RXZDd1SmluQzcybDRPRzh3?=
+ =?utf-8?B?UXBWb08rRjgrVUtZTGx4ZmFSb3RVWjExNjZnSXdHUklHemxjOGM4VVc2TUt1?=
+ =?utf-8?B?RWVJUTZlaXZMYWNoRUhmL1VsbmpRZWFEYlk5eXNmYkxvdzIzQVhjVDQxdWVV?=
+ =?utf-8?B?ckV3c2g1c2tKL2dXWGphcE1VVWhFUVptOTF0Z0VNRU9QQ1VQRXl6ZXU1alpZ?=
+ =?utf-8?B?OGMzd0d1UVhMczcxOE1HS2I1NjJBcVV1elhiSEJhZWExQ2xxcUU0KzNEaW9P?=
+ =?utf-8?B?cVg4UWtML3V4Y0JkVmhkVW9HSVE3SG5kOEVRTlRuaTlTdW5LQnpjUWl3anBt?=
+ =?utf-8?B?dUlRdG8yVU9IK2h5R1dlb0tTNUIvdlR4S3NEdVkvWDdEcEN6czBNSmQ5M1Bt?=
+ =?utf-8?B?eGx4eUx3SG02NTBiL0tsNkF4WnVmTXNHb29Sb1k5YWw1dTNLdUJtUFlYRUR0?=
+ =?utf-8?B?cUNyZDZZSWFvVE9UdEZzV2hLY3YwSUhUUEROdlpUajNJV2ltK0w4SGNldFll?=
+ =?utf-8?B?T0UzbkxJQXE5WW9EaWpyQmtheWwyNFNlQ3FKVXV0Q0k4KzFxZHdsa0d1eWpu?=
+ =?utf-8?B?MFdBdVlXcjBXRTJ1Vi9MbGZXZUFKWENwZVRpRWYxRXZBcE5waGRKRUFTQXFG?=
+ =?utf-8?B?TWtxaHhmV2hLZmlXZkZvUmZEMTV5UjNNd2FKLytrVHF5MTJYTlZJWi9Bb1lm?=
+ =?utf-8?B?ek84c0hCYnVFNlVMeHU4K09XemdPQmM1czNGcXR1Z0tzSkVXZGpRQzV2bC84?=
+ =?utf-8?B?Z0ZaRVBja01ISlhTZXl4L3c5azlDcjBuNHN4bzdkR0V6QUV0YW9JSEtDWDlI?=
+ =?utf-8?B?MGlXL0hxQ2E1VDlkc3hNaGN4elVLS0RMNDU4cXo0ck15TEhMZ2RFL1l0NURp?=
+ =?utf-8?B?ZkJ3NWt2RU1XT2hvNVJPTUNyOHVpclFXVlZ0T1c1anVNU01sMHE3aGJvOXVI?=
+ =?utf-8?B?V0c2UXB0WTA3azhkU0FDQ2NLOXkwNExTSEh5Z3lNQ0R6NHJvVU9iRWJSZVZh?=
+ =?utf-8?B?T3FxaHF6Tyt5aEtJQ0k5dnMyZW5HbmJoenpPTEZTaVJDUXBjbjR5SHgwSjUx?=
+ =?utf-8?Q?Eu2ond++qUIfMlc9vMJ2MMMF9OwRw6QDQF51esW0GQO5+?=
+X-MS-Exchange-AntiSpam-MessageData-1: UVmEkYtNC4GEBA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e4819b2-1e97-4796-2f09-08df4e2b09b3
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 15:11:26.4366
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: QFD3KvT1TQb4mVR4nrE2Ncbdtc0P6h6HwlEIeqqTBewdzsAc3MQv9lhDUZmUZRGUSFzhkdZ7cSSGJe7o0bErnA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB524589
 
-Extend the existing RTL8367S SGMII/HSGMII PCS implementation in this
-driver for family D switches, whose CPU SerDes is reached through the
-indexed SDS13 window and whose SDS_MISC fields differ from family C.
+From: John Hubbard <jhubbard@nvidia.com>
 
-The register sequence and tuning tables are derived from the GPL-licensed
-Realtek RTL8367D port API distributed in the Mercusys MR80X GPL release.
-Keep the existing family C path unchanged and select the new behavior from
-the driver's chip-family metadata, making the implementation reusable by
-other family D boards.
+The r000 firmware has more log buffers than r570, of two sizes.
 
-The SerDes line rate bypass register (RTL8365MB_BYPASS_LINE_RATE_REG,
-0x03f7) is laid out the same way in the RTL8367D port API as for
-family C: one bit per port, with bit 0 being port 5 (the
-RTL8367D_BYPASS_PORTn_CONSTRAINT_* definitions cover ports 5 to 7). The
-existing mask for port 6 therefore applies to family D as well.
+Make `LogBuffer` generic over its number of pages. An array length
+cannot be computed from a const parameter, so the buffer becomes an
+array of pages instead of an array of bytes, and a snapshot is copied
+page by page.
 
-This patch only prepares the family D paths; they become reachable
-when the RTL8367S-VB chip entry is added in the last patch.
+No functional change.
 
-On family D rtl8365mb_sds_probe_option() does not read the family C
-option register. It sets sds_supported only when the chip metadata
-describes an SGMII or HSGMII external interface, so family D chips
-without a SerDes do not get the port 6 rate-limit setup. The only family
-D chip in this series, the RTL8367S-VB, has a SerDes interface on port 6.
-Its port 6 rate-limiter register addresses and field masks have been
-verified against the vendor RTL8367D API and match family C.
-
-Nothing on family D programs a SerDes rate for 10 and 100 Mbit/s:
-pcs_link_up() does nothing and the MAC force register only sets the MAC
-side. It is not known whether the SerDes follows that register, and only
-1G SGMII and 2500base-x were tested, so do not advertise 10 and 100 Mbit/s
-on the SerDes port of family D.
-
-On family D only the MAC force register carries the pause bits; on
-family C the SerDes TXFC bit is what gates pause frames. Flow control
-on the family D SerDes port has not been tested.
-
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Co-developed-by: Fabiano Tassotti <fabianotassotti@gmail.com>
-Signed-off-by: Fabiano Tassotti <fabianotassotti@gmail.com>
-Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
 ---
- drivers/net/dsa/realtek/rtl8365mb_main.c | 295 ++++++++++++++++++-----
- 1 file changed, 228 insertions(+), 67 deletions(-)
+ drivers/gpu/nova-core/gsp/logbuffer.rs | 38 +++++++++++++++++++++-------------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index 7500ea9..59901e6 100644
---- a/drivers/net/dsa/realtek/rtl8365mb_main.c
-+++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -264,7 +264,10 @@
-  * interface, indexed by the external port number with port 5 (the first
-  * external port) as the base. Other RTL8367 families index this register
-  * differently (e.g. the RTL8367R uses (id + 1) % 2), so this mapping only
-- * holds for the RTL8367C-style parts this driver supports.
-+ * holds for the RTL8367C-style parts and for family D, where it is the same
-+ * (one bit per port, bit 0 being port 5), as in the vendor RTL8367D API.
-+ * Port 5 is not an external port on the RTL8367S-VB, whose external ports
-+ * are 6 and 7.
-  */
- #define RTL8365MB_BYPASS_LINE_RATE_REG		0x03F7
- #define RTL8365MB_BYPASS_LINE_RATE_MASK(_port)	BIT((_port) - 5)
-@@ -286,6 +289,7 @@
- #define   RTL8365MB_SDS_INDACS_CMD_BUSY_MASK	BIT(8)
- #define   RTL8365MB_SDS_INDACS_CMD_RUN_MASK	BIT(7)
- #define   RTL8365MB_SDS_INDACS_CMD_WR_MASK	BIT(6)
-+#define   RTL8365MB_SDS_INDACS_CMD_INDEX_MASK	GENMASK(5, 0)
- #define RTL8365MB_SDS_INDACS_ADR_REG		0x6601
- #define RTL8365MB_SDS_INDACS_DATA_REG		0x6602
+diff --git a/drivers/gpu/nova-core/gsp/logbuffer.rs b/drivers/gpu/nova-core/gsp/logbuffer.rs
+index a825cb57dba5..40fb6682d83d 100644
+--- a/drivers/gpu/nova-core/gsp/logbuffer.rs
++++ b/drivers/gpu/nova-core/gsp/logbuffer.rs
+@@ -32,7 +32,6 @@
  
-@@ -315,8 +319,10 @@
- #define RTL8365MB_SDS_REG_LINK_STATUS		0x003d
- #define   RTL8365MB_SDS_LINK_STATUS_LINK_MASK	BIT(4)
+ /// Number of GSP pages to use in a RM log buffer.
+ const RM_LOG_BUFFER_NUM_PAGES: usize = 0x10;
+-const LOG_BUFFER_SIZE: usize = RM_LOG_BUFFER_NUM_PAGES * GSP_PAGE_SIZE;
  
--/* The embedded SerDes can only be muxed to external interface 1 (MAC8),
-- * which is port 6.
-+/* On family C the embedded SerDes can only be muxed to external interface
-+ * 1 (MAC8), which is port 6. Family D has it on external interface 0
-+ * (MAC6), see RTL8365MB_D_SDS_EXT0_INDEX. RTL8365MB_SDS_EXT_INTERFACE_ID
-+ * below is the family C id; the SerDes port is 6 on both families.
-  */
- #define RTL8365MB_SDS_EXT_INTERFACE_ID		1
- #define RTL8365MB_SDS_EXT_INTERFACE_PORT	6
-@@ -334,7 +340,25 @@
- #define   RTL8365MB_SDS_OPTION_ARM_KEY		0x0249
- #define RTL8365MB_SDS_OPTION_REG		0x13C1
+ /// The logging buffers are byte queues that contain encoded printf-like
+ /// messages from GSP-RM.  They need to be decoded by a special application
+@@ -48,9 +47,17 @@
+ /// then pp points to index into the buffer where the next logging entry will
+ /// be written. Therefore, the logging data is valid if:
+ ///   1 <= pp < sizeof(buffer)/sizeof(u64)
+-pub(super) struct LogBuffer<'a>(pub(super) Coherent<'a, [u8; LOG_BUFFER_SIZE]>);
++pub(super) struct LogBuffer<'a, const NUM_PAGES: usize>(
++    pub(super) Coherent<'a, [[u8; GSP_PAGE_SIZE]; NUM_PAGES]>,
++);
  
-+/* Family D uses the SDS13 indirect window for its MAC6 SerDes.
-+ * RTL8365MB_SDS_MISC_REG is at the same register address as on family C
-+ * in the vendor RTL8367D API, with the bit layout below.
-+ */
-+#define RTL8365MB_D_SDS_EXT0_INDEX			13
-+#define RTL8365MB_D_FIBER_CFG2_REG			0x13E8
-+#define   RTL8365MB_D_FIBER_CFG2_RX_DISABLE_MASK	GENMASK(7, 6)
-+#define   RTL8365MB_D_FIBER_CFG2_RX_DISABLE_SDS0	BIT(6)
-+#define RTL8365MB_D_SDS_MISC_PA33PC_EN			BIT(11)
-+#define RTL8365MB_D_SDS_MISC_PA12PC_EN			BIT(10)
-+#define RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0		BIT(9)
- #define RTL8365MB_D_SDS_MISC_MODE_FIELD_MASK		GENMASK(4, 0)
-+#define RTL8365MB_D_SDS_MISC_MODE_SGMII			0x02
-+#define RTL8365MB_D_SDS_MISC_MODE_HSGMII		0x12
-+#define RTL8365MB_D_SDS_MISC_CFG_MASK			\
-+	(RTL8365MB_D_SDS_MISC_PA33PC_EN |		\
-+	 RTL8365MB_D_SDS_MISC_PA12PC_EN |		\
-+	 RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0 |		\
-+	 RTL8365MB_D_SDS_MISC_MODE_FIELD_MASK)
- /* Shared "disable" encoding for both SDS_MISC's and SDS1_MISC0's
-  * 5-bit mode fields.
-  */
-@@ -728,6 +752,21 @@ static const struct rtl8365mb_jam_tbl_entry rtl8365mb_sds_jam_hsgmii[] = {
- 	{ 0x0424, 0xD810 }, { 0x0001, 0x0F80 }, { 0x002E, 0x83F2 },
- };
- 
-+/* Family D tuning tables from the Realtek vendor port API. */
-+static const struct rtl8365mb_jam_tbl_entry rtl8365mb_d_sds_jam_sgmii[] = {
-+	{ 0x0427, 0x4E0C }, { 0x0428, 0xAA00 }, { 0x0425, 0x5189 },
-+	{ 0x0424, 0x8414 }, { 0x0423, 0x1020 }, { 0x0410, 0x0002 },
-+	{ 0x0484, 0x011B }, { 0x0421, 0x8E13 }, { 0x0422, 0x1140 },
-+	{ 0x0004, 0x074F },
-+};
+-impl<'a> LogBuffer<'a> {
++/// A log buffer at the default size, [`RM_LOG_BUFFER_NUM_PAGES`] pages.
++///
++/// Matches the registry defaults for the init, interrupt and RM tasks
++/// (`NV_REG_STR_RM_GSP_LOG_BUFFER_SIZE_TASK_*_DEFAULT`).
++type TaskLogBuffer<'a> = LogBuffer<'a, RM_LOG_BUFFER_NUM_PAGES>;
 +
-+static const struct rtl8365mb_jam_tbl_entry rtl8365mb_d_sds_jam_hsgmii[] = {
-+	{ 0x0427, 0x4E0C }, { 0x0428, 0xAA00 }, { 0x0425, 0x5189 },
-+	{ 0x0424, 0x8414 }, { 0x0423, 0x1020 }, { 0x0410, 0x0002 },
-+	{ 0x0504, 0x051B }, { 0x0421, 0x8E13 }, { 0x0422, 0x1140 },
-+	{ 0x0004, 0x074F },
-+};
-+
- enum rtl8365mb_phy_interface_mode {
- 	RTL8365MB_PHY_INTERFACE_MODE_INVAL = 0,
- 	RTL8365MB_PHY_INTERFACE_MODE_INTERNAL = BIT(0),
-@@ -940,8 +979,10 @@ struct rtl8365mb_port {
-  * @mib_lock: prevent concurrent reads of MIB counters
-  * @ports: per-port data
-  * @pcs: PCS for the SerDes external interface
-- * @sds_supported: SerDes tuning parameters match the chip option, so the
-- *                 SerDes interface modes can be advertised
-+ * @sds_supported: SerDes interface modes can be advertised: the tuning
-+ *                 parameters match the chip option (family C), or the chip
-+ *                 is family D, which does not use the option but must
-+ *                 describe an SGMII or HSGMII external interface
-  *
-  * Private data for this driver.
-  */
-@@ -1376,7 +1417,8 @@ static int rtl8365mb_ext_config_rgmii(struct realtek_priv *priv, int port,
- 	return 0;
++impl<'a, const NUM_PAGES: usize> LogBuffer<'a, NUM_PAGES> {
+     /// Creates a new `LogBuffer` mapped on `dev`.
+     fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+         let obj = Self(Coherent::zeroed(dev, GFP_KERNEL)?);
+@@ -59,9 +66,9 @@ fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+ 
+         let pte_view = io_project!(
+             obj.0,
+-            [build: size_of::<u64>()..][build: ..RM_LOG_BUFFER_NUM_PAGES * size_of::<u64>()]
++            [build: 0][build: size_of::<u64>()..][build: ..NUM_PAGES * size_of::<u64>()]
+         )
+-        .try_cast::<PteArray<RM_LOG_BUFFER_NUM_PAGES>>()?;
++        .try_cast::<PteArray<NUM_PAGES>>()?;
+         PteArray::init(pte_view, start_addr)?;
+ 
+         Ok(obj)
+@@ -69,7 +76,7 @@ fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+ 
+     /// Copies the buffer, or returns an empty vector if the GSP never wrote to it.
+     fn snapshot(&self) -> Result<VVec<u8>> {
+-        let put = io_project!(self.0, [build: ..size_of::<u64>()])
++        let put = io_project!(self.0, [build: 0][build: ..size_of::<u64>()])
+             .try_cast::<u64>()?
+             .read_val();
+         if put == 0 {
+@@ -80,8 +87,11 @@ fn snapshot(&self) -> Result<VVec<u8>> {
+         // GSP that failed to boot may still be writing.
+         dma_mb(Read);
+ 
+-        let mut snapshot = VVec::zeroed(LOG_BUFFER_SIZE, GFP_KERNEL)?;
+-        io_project!(self.0, [build: ..]).copy_to_slice(&mut snapshot);
++        let mut snapshot = VVec::zeroed(NUM_PAGES * GSP_PAGE_SIZE, GFP_KERNEL)?;
++        for (i, page) in snapshot.chunks_exact_mut(GSP_PAGE_SIZE).enumerate() {
++            // PANIC: `snapshot` holds `NUM_PAGES` pages, so `i` is below `NUM_PAGES`.
++            io_project!(self.0, [panic: i][build: ..]).copy_to_slice(page);
++        }
+ 
+         // The copy reads "put" again, unordered against the data, so keep the value read above.
+         snapshot[..size_of::<u64>()].copy_from_slice(&put.to_ne_bytes());
+@@ -94,11 +104,11 @@ pub(super) struct LogBuffers<'a> {
+     /// Device the buffers belong to.
+     dev: &'a device::Device<device::Bound>,
+     /// Init log buffer.
+-    loginit: LogBuffer<'a>,
++    loginit: TaskLogBuffer<'a>,
+     /// Interrupts log buffer.
+-    logintr: LogBuffer<'a>,
++    logintr: TaskLogBuffer<'a>,
+     /// RM log buffer.
+-    logrm: LogBuffer<'a>,
++    logrm: TaskLogBuffer<'a>,
  }
  
--static int rtl8365mb_sds_write(struct realtek_priv *priv, u16 addr, u16 data)
-+static int rtl8365mb_sds_write(struct realtek_priv *priv, u8 index,
-+			       u16 addr, u16 data)
- {
- 	int ret;
+ impl<'a> LogBuffers<'a> {
+@@ -109,9 +119,9 @@ impl<'a> LogBuffers<'a> {
+     pub(super) fn new(dev: &'a device::Device<device::Bound>) -> Result<Self> {
+         Ok(Self {
+             dev,
+-            loginit: LogBuffer::new(dev)?,
+-            logintr: LogBuffer::new(dev)?,
+-            logrm: LogBuffer::new(dev)?,
++            loginit: TaskLogBuffer::new(dev)?,
++            logintr: TaskLogBuffer::new(dev)?,
++            logrm: TaskLogBuffer::new(dev)?,
+         })
+     }
  
-@@ -1394,10 +1436,13 @@ static int rtl8365mb_sds_write(struct realtek_priv *priv, u16 addr, u16 data)
- 	 */
- 	return regmap_write(priv->map, RTL8365MB_SDS_INDACS_CMD_REG,
- 			    RTL8365MB_SDS_INDACS_CMD_RUN_MASK |
--			    RTL8365MB_SDS_INDACS_CMD_WR_MASK);
-+			    RTL8365MB_SDS_INDACS_CMD_WR_MASK |
-+			    FIELD_PREP(RTL8365MB_SDS_INDACS_CMD_INDEX_MASK,
-+				       index));
- }
- 
--static int rtl8365mb_sds_read(struct realtek_priv *priv, u16 addr, u16 *data)
-+static int rtl8365mb_sds_read(struct realtek_priv *priv, u8 index,
-+			      u16 addr, u16 *data)
- {
- 	u32 val;
- 	int ret;
-@@ -1407,7 +1452,9 @@ static int rtl8365mb_sds_read(struct realtek_priv *priv, u16 addr, u16 *data)
- 		return ret;
- 
- 	ret = regmap_write(priv->map, RTL8365MB_SDS_INDACS_CMD_REG,
--			   RTL8365MB_SDS_INDACS_CMD_RUN_MASK);
-+			   RTL8365MB_SDS_INDACS_CMD_RUN_MASK |
-+			   FIELD_PREP(RTL8365MB_SDS_INDACS_CMD_INDEX_MASK,
-+				      index));
- 	if (ret)
- 		return ret;
- 
-@@ -1430,14 +1477,17 @@ static int rtl8365mb_sds_read(struct realtek_priv *priv, u16 addr, u16 *data)
- 	return 0;
- }
- 
--/* The vendor driver selects between two sets of SerDes tuning parameters based
-- * on the chip option register. Only the variant for a non-zero option has been
-- * tested on real hardware - the RTL8367S parts seen so far all report 1. The
-- * variant for option 0 uses different tuning values that cannot be verified,
-- * so probe the option once at setup and only advertise the SerDes interface
-- * modes when the tuning parameters are known to match, so that an unsupported
-- * variant fails at phylink validation time rather than when configuring the
-- * link.
-+/* Determine whether the SerDes interface modes can be safely advertised.
-+ * Family D chips use a fixed SDS13 programming model and unconditionally
-+ * support SerDes modes whenever an external SerDes interface is present in
-+ * the chip metadata. For family C chips, the vendor driver selects between two
-+ * sets of SerDes tuning parameters based on the chip option register. Only the
-+ * variant for a non-zero option has been tested on real hardware - the
-+ * RTL8367S parts seen so far all report 1. The variant for option 0 uses
-+ * different tuning values that cannot be verified, so probe the option once at
-+ * setup and only advertise the SerDes interface modes when the tuning parameters
-+ * are known to match, so that an unsupported variant fails at phylink
-+ * validation time rather than when configuring the link.
-  */
- static int rtl8365mb_sds_probe_option(struct realtek_priv *priv)
- {
-@@ -1447,6 +1497,20 @@ static int rtl8365mb_sds_probe_option(struct realtek_priv *priv)
- 	int ret;
- 	int i;
- 
-+	/* Family D uses a fixed SDS13 model; check metadata only */
-+	if (rtl8365mb_is_d(priv)) {
-+		for (i = 0; i < RTL8365MB_MAX_NUM_EXTINTS; i++) {
-+			extint = &mb->chip_info->extints[i];
-+			if (extint->supported_interfaces &
-+			    (RTL8365MB_PHY_INTERFACE_MODE_SGMII |
-+			     RTL8365MB_PHY_INTERFACE_MODE_HSGMII)) {
-+				mb->sds_supported = true;
-+				break;
-+			}
-+		}
-+		return 0;
-+	}
-+
- 	/* Nothing to probe if no external interface is wired to the SerDes */
- 	for (i = 0; i < RTL8365MB_MAX_NUM_EXTINTS; i++) {
- 		extint = &mb->chip_info->extints[i];
-@@ -1492,7 +1556,8 @@ static int rtl8365mb_sds_probe_option(struct realtek_priv *priv)
-  * the cap has been observed on hardware. Raise them likewise, to 0x7FFFF
-  * (~4.19 Gbps, above the HSGMII line rate). The related HSGMII scheduler
-  * line rate register (LINE_RATE_HSG_H, 0x03FA) is already set to its
-- * maximum by the family C init jam table.
-+ * maximum by the family C init jam table; family D has no init jam table
-+ * and leaves 0x03FA at its reset default, matching the vendor RTL8367D API.
-  */
- static int rtl8365mb_sds_raise_rate_limits(struct realtek_priv *priv)
- {
-@@ -1528,31 +1593,54 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	const struct rtl8365mb_jam_tbl_entry *sds_jam;
- 	const int id = RTL8365MB_SDS_EXT_INTERFACE_ID;
- 	struct rtl8365mb *mb = pcs_to_rtl8365mb(pcs);
--	struct realtek_priv *priv;
-+	struct realtek_priv *priv = mb->priv;
- 	size_t sds_jam_size;
--	u32 mode;
-+	u32 misc_mask;
-+	u32 misc_val;
-+	u32 sds_mode;
-+	u8 sds_index;
-+	bool is_d;
- 	u16 val;
- 	int ret;
- 	int i;
- 
--	priv = mb->priv;
-+	is_d = rtl8365mb_is_d(priv);
- 
-+	/* Select the appropriate tuning table and SDS mode */
- 	if (interface == PHY_INTERFACE_MODE_2500BASEX) {
--		sds_jam = rtl8365mb_sds_jam_hsgmii;
--		sds_jam_size = ARRAY_SIZE(rtl8365mb_sds_jam_hsgmii);
--		mode = RTL8365MB_EXT_PORT_MODE_HSGMII;
-+		if (is_d) {
-+			sds_jam = rtl8365mb_d_sds_jam_hsgmii;
-+			sds_jam_size = ARRAY_SIZE(rtl8365mb_d_sds_jam_hsgmii);
-+			sds_mode = RTL8365MB_D_SDS_MISC_MODE_HSGMII;
-+		} else {
-+			sds_jam = rtl8365mb_sds_jam_hsgmii;
-+			sds_jam_size = ARRAY_SIZE(rtl8365mb_sds_jam_hsgmii);
-+			sds_mode = RTL8365MB_EXT_PORT_MODE_HSGMII;
-+		}
- 	} else {
--		sds_jam = rtl8365mb_sds_jam_sgmii;
--		sds_jam_size = ARRAY_SIZE(rtl8365mb_sds_jam_sgmii);
--		mode = RTL8365MB_EXT_PORT_MODE_SGMII;
-+		if (is_d) {
-+			sds_jam = rtl8365mb_d_sds_jam_sgmii;
-+			sds_jam_size = ARRAY_SIZE(rtl8365mb_d_sds_jam_sgmii);
-+			sds_mode = RTL8365MB_D_SDS_MISC_MODE_SGMII;
-+		} else {
-+			sds_jam = rtl8365mb_sds_jam_sgmii;
-+			sds_jam_size = ARRAY_SIZE(rtl8365mb_sds_jam_sgmii);
-+			sds_mode = RTL8365MB_EXT_PORT_MODE_SGMII;
-+		}
- 	}
- 
-+	sds_index = is_d ? RTL8365MB_D_SDS_EXT0_INDEX : 0;
-+
- 	/* Hold the embedded DW8051 microcontroller in reset and keep it
- 	 * disabled. The vendor driver loads firmware into it to manage the
- 	 * SerDes link, but the firmware only duplicates work that phylink
- 	 * already does: it polls the port status and forces the external
- 	 * interface configuration in the very registers this driver manages.
- 	 * Letting it run would race with phylink.
-+	 *
-+	 * The CHIP_RESET (bit 4) and MISC_CFG0 (bit 5) bit definitions
-+	 * for the DW8051 reset and enable controls are identical on both
-+	 * family C and family D switches in the vendor SDK.
- 	 */
- 	ret = regmap_update_bits(priv->map, RTL8365MB_CHIP_RESET_REG,
- 				 RTL8365MB_CHIP_RESET_DW8051_MASK,
-@@ -1575,34 +1663,58 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 
- 	/* Tune the SerDes with vendor-prescribed parameters */
- 	for (i = 0; i < sds_jam_size; i++) {
--		ret = rtl8365mb_sds_write(priv, sds_jam[i].reg,
--					  sds_jam[i].val);
-+		ret = rtl8365mb_sds_write(priv, sds_index,
-+					  sds_jam[i].reg, sds_jam[i].val);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	/* Family-specific post-tuning configuration */
-+	if (is_d) {
-+		/* The register and field names follow the vendor RTL8367D API,
-+		 * whose SDS numbering differs from the SDS13 window used
-+		 * here. As in the vendor sequence the whole 2-bit field
-+		 * (bits 7:6) is written, so bit 7 is cleared as well.
-+		 */
-+		ret = regmap_update_bits(priv->map, RTL8365MB_D_FIBER_CFG2_REG,
-+					 RTL8365MB_D_FIBER_CFG2_RX_DISABLE_MASK,
-+					 RTL8365MB_D_FIBER_CFG2_RX_DISABLE_SDS0);
- 		if (ret)
- 			return ret;
-+
-+		misc_mask = RTL8365MB_D_SDS_MISC_CFG_MASK;
-+		misc_val  = RTL8365MB_D_SDS_MISC_PA33PC_EN |
-+			    RTL8365MB_D_SDS_MISC_PA12PC_EN |
-+			    RTL8365MB_D_SDS_MISC_MAC6_SEL_SDS0 | sds_mode;
-+	} else {
-+		/* Mux the SerDes to MAC8 in the requested mode */
-+		misc_mask = RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
-+			    RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK;
-+		misc_val  = (sds_mode == RTL8365MB_EXT_PORT_MODE_SGMII) ?
-+			    RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
-+			    RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK;
- 	}
- 
--	/* Mux the SerDes to MAC8 in the requested mode */
- 	ret = regmap_update_bits(priv->map, RTL8365MB_SDS_MISC_REG,
--				 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
--					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK,
--				 mode == RTL8365MB_EXT_PORT_MODE_SGMII ?
--					 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
--					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK);
-+				 misc_mask, misc_val);
- 	if (ret)
- 		return ret;
- 
--	val = mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
--	ret = regmap_update_bits(priv->map,
--				 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
--				 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
--				 val);
--	if (ret)
--		return ret;
-+	if (!is_d) {
-+		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
-+		ret = regmap_update_bits(priv->map,
-+					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
-+					 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
-+					 val);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	/* Take the SerDes out of reset. The vendor driver does this only
- 	 * after the SerDes mux and the interface mode are configured.
- 	 */
--	ret = rtl8365mb_sds_write(priv, RTL8365MB_SDS_REG_RESET,
-+	ret = rtl8365mb_sds_write(priv, sds_index,
-+				  RTL8365MB_SDS_REG_RESET,
- 				  RTL8365MB_SDS_RESET_DEASSERT);
- 	if (ret)
- 		return ret;
-@@ -1612,27 +1724,32 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
- 	 * This flushes the FIFOs and ensures a clean state for the link,
- 	 * preventing silent drops and CRC errors.
- 	 */
--	ret = rtl8365mb_sds_write(priv, RTL8365MB_SDS_REG_BMCR,
-+	ret = rtl8365mb_sds_write(priv, sds_index,
-+				  RTL8365MB_SDS_REG_BMCR,
- 				  RTL8365MB_SDS_BMCR_DPRST_PHASE1);
- 	if (ret)
- 		return ret;
- 
--	ret = rtl8365mb_sds_write(priv, RTL8365MB_SDS_REG_BMCR,
-+	ret = rtl8365mb_sds_write(priv, sds_index,
-+				  RTL8365MB_SDS_REG_BMCR,
- 				  RTL8365MB_SDS_BMCR_DPRST_PHASE2);
- 	if (ret)
- 		return ret;
- 
- 	/* Keep SGMII in-band autonegotiation disabled: the link parameters are
--	 * forced from rtl8365mb_pcs_link_up() instead.
-+	 * forced from rtl8365mb_pcs_link_up() instead (family C), or from
-+	 * mac_link_up() (family D).
- 	 */
--	ret = rtl8365mb_sds_read(priv, RTL8365MB_SDS_REG_NWAY, &val);
-+	ret = rtl8365mb_sds_read(priv, sds_index,
-+				 RTL8365MB_SDS_REG_NWAY, &val);
- 	if (ret)
- 		return ret;
- 
- 	val &= ~RTL8365MB_SDS_NWAY_EN_MASK;
- 	val |= RTL8365MB_SDS_NWAY_RESTART_MASK;
- 
--	return rtl8365mb_sds_write(priv, RTL8365MB_SDS_REG_NWAY, val);
-+	return rtl8365mb_sds_write(priv, sds_index,
-+				   RTL8365MB_SDS_REG_NWAY, val);
- }
- 
- static bool rtl8365mb_interface_is_serdes(phy_interface_t interface)
-@@ -1657,18 +1774,27 @@ static void rtl8365mb_pcs_get_state(struct phylink_pcs *pcs,
- {
- 	struct rtl8365mb *mb = pcs_to_rtl8365mb(pcs);
- 	struct realtek_priv *priv = mb->priv;
-+	u8 sds_index = 0;
- 	u16 status;
-+	bool is_d;
- 	u32 val;
- 	int ret;
- 
--	/* In-band autonegotiation is not implemented, so the link parameters are
--	 * forced from rtl8365mb_pcs_link_up(). The real link state must still be
--	 * read from the SerDes itself: the embedded DW8051 microcontroller that
-+	is_d = rtl8365mb_is_d(priv);
-+
-+	/* In-band autonegotiation is not implemented, so the link parameters
-+	 * are forced from rtl8365mb_pcs_link_up() on family C, and from
-+	 * mac_link_up() on family D. The real link state must still be read
-+	 * from the SerDes itself: the embedded DW8051 microcontroller that
- 	 * the vendor firmware uses to poll the SerDes is kept disabled (see
- 	 * rtl8365mb_pcs_config()), so the link status register can be read
- 	 * directly through the SDS_INDACS window without racing the auto-poll.
- 	 */
--	ret = rtl8365mb_sds_read(priv, RTL8365MB_SDS_REG_LINK_STATUS, &status);
-+	if (is_d)
-+		sds_index = RTL8365MB_D_SDS_EXT0_INDEX;
-+
-+	ret = rtl8365mb_sds_read(priv, sds_index,
-+				 RTL8365MB_SDS_REG_LINK_STATUS, &status);
- 	if (ret) {
- 		state->link = false;
- 		return;
-@@ -1679,6 +1805,23 @@ static void rtl8365mb_pcs_get_state(struct phylink_pcs *pcs,
- 	if (!state->link)
- 		return;
- 
-+	if (is_d) {
-+		if (state->interface == PHY_INTERFACE_MODE_2500BASEX) {
-+			state->duplex = DUPLEX_FULL;
-+			state->speed = SPEED_2500;
-+		} else {
-+			/* Keep what phylink passed in, but never report the
-+			 * link up with an unknown speed: mac_link_up() cannot
-+			 * force the port with it.
-+			 */
-+			if (state->speed == SPEED_UNKNOWN)
-+				state->speed = SPEED_1000;
-+			if (state->duplex == DUPLEX_UNKNOWN)
-+				state->duplex = DUPLEX_FULL;
-+		}
-+		return;
-+	}
-+
- 	/* The speed and duplex are forced; read them back from the values
- 	 * programmed into the SerDes MISC register.
- 	 */
-@@ -1720,6 +1863,12 @@ static void rtl8365mb_pcs_link_up(struct phylink_pcs *pcs,
- 	u32 r_speed;
- 	int ret;
- 
-+	/* Family D forces the external MAC ability from mac_link_up(); its
-+	 * SDS_MISC fields do not share the family C link-force layout.
-+	 */
-+	if (rtl8365mb_is_d(priv))
-+		return;
-+
- 	/* The speed field has no value for 2.5 Gbps: the rate is determined by
- 	 * the HSGMII SerDes configuration, and the vendor driver programs the
- 	 * 1 Gbps value here.
-@@ -1982,10 +2131,17 @@ static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
- 	}
- 
- 	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_SGMII &&
--	    mb->sds_supported)
-+	    mb->sds_supported) {
- 		__set_bit(PHY_INTERFACE_MODE_SGMII,
- 			  config->supported_interfaces);
- 
-+		/* The SerDes rate is not programmed for 10 and 100 Mbit/s on
-+		 * family D, see rtl8365mb_pcs_link_up().
-+		 */
-+		if (rtl8365mb_is_d(priv))
-+			config->mac_capabilities &= ~(MAC_10 | MAC_100);
-+	}
-+
- 	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_HSGMII &&
- 	    mb->sds_supported) {
- 		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
-@@ -2064,7 +2220,7 @@ static void rtl8365mb_phylink_mac_link_down(struct phylink_config *config,
- 	/* phylink has no pcs_link_down callback, so on the SerDes path only the
- 	 * MAC external interface force is reset here. Clearing the MAC force is
- 	 * enough to bring the link down; the SerDes keeps presenting its last
--	 * forced state until the next pcs_link_up() reprograms it.
-+	 * forced state (family C) until the next pcs_link_up() reprograms it.
- 	 */
- 	if (phy_interface_mode_is_rgmii(interface) ||
- 	    rtl8365mb_interface_is_serdes(interface)) {
-@@ -2099,9 +2255,11 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
- 	p = &mb->ports[port];
- 	schedule_delayed_work(&p->mib_work, 0);
- 
--	/* The SerDes forced link state is programmed by the PCS in
-+	/* On family C the SerDes forced link state is programmed by the PCS in
- 	 * rtl8365mb_pcs_link_up(); here only the MAC external interface force
--	 * is configured, for both RGMII and SerDes.
-+	 * is configured. On family D pcs_link_up() does nothing, and the MAC
-+	 * external interface force is the only forced link state, for both
-+	 * RGMII and SerDes.
- 	 */
- 	if (phy_interface_mode_is_rgmii(interface) ||
- 	    rtl8365mb_interface_is_serdes(interface)) {
-@@ -2114,18 +2272,21 @@ static void rtl8365mb_phylink_mac_link_up(struct phylink_config *config,
- 			return;
- 		}
- 
--		/* The SerDes has its own pause enables; program them from
--		 * the resolved pause modes, as the vendor driver does when
--		 * forcing the link on a SerDes external interface. These
--		 * bits, not the MAC force pause bits, gate pause on the
--		 * SerDes external interface: flow control testing shows
--		 * that pause frames are only emitted with the SerDes TXFC
--		 * bit set, while the MAC force pause bits alone have no
--		 * effect on this port. This is done here rather than in
--		 * rtl8365mb_pcs_link_up() because pcs_link_up() carries no
--		 * pause information.
-+		/* Family C: the SerDes has its own pause enables; program
-+		 * them from the resolved pause modes, as the vendor driver
-+		 * does when forcing the link on a SerDes external
-+		 * interface. These bits, not the MAC force pause bits, gate
-+		 * pause on the SerDes external interface: flow control
-+		 * testing shows that pause frames are only emitted with the
-+		 * SerDes TXFC bit set, while the MAC force pause bits alone
-+		 * have no effect on this port. This is done here rather
-+		 * than in rtl8365mb_pcs_link_up() because pcs_link_up()
-+		 * carries no pause information. Family D does not use this
-+		 * path: its pause bits are set in the forced-mode register
-+		 * by rtl8365mb_d_ext_config_forcemode().
- 		 */
--		if (rtl8365mb_interface_is_serdes(interface)) {
-+		if (rtl8365mb_interface_is_serdes(interface) &&
-+		    !rtl8365mb_is_d(priv)) {
- 			u32 val = 0;
- 
- 			if (tx_pause)
---
-2.53.0
+
+-- 
+2.56.1
 
