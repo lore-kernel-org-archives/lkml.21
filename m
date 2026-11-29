@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942715;
-	b=Snr6ppzMFLinkB5lCpSjKZUNIlXvOmYvKm9CTEVVR4zobDGwr+UWGewya0mQ+97m49wo
-	 Q+wndDGXSe95RePxcV6DY3T1rodMyLXr8t5tCPN+Nhr6eCF6/H4Mq1b3jJvEtpcFIo+W+
-	 imTJa2iM13Oza7zb0Hn0J7ur49eduLtUYUKfpVqoRlqa6YL0rYGWTQxLcKxHdp07CW3Ly
-	 vr44V38M9mVDXfbIplOmYYkmRTmh0qFrY9XP6ex+w6HfnXYu1qUq5UG0TrjNdv8QZdC5U
-	 lLtVb+APHIipZG/8cVF117mf5qJP6fDIZeXbrdHqIHjrErd7s/q6Id3SzvL/0/BQNWQ==
+	t=1795942787;
+	b=SBHR7KOg8QmLEFLaLkHskHU3J1mmnhfFUAHxYVzCCxBBEgabQPmcMpyDZuPdBXTFZshI
+	 TWdO2lz6Te3+DdxqJHVHXN2t7BUC/PdnegmjTCCV8onxcoUpkOC53ePzqe8y2DgqGk9gU
+	 ST6trp5rdpOLvJG3w08KeKFM8PqGwSv4FeLve8AXGsxt9fG9RU9jxYb7rvq7BQQJZ1j1y
+	 QBoj4PZE2W5Ckc8TglejKL694THXkMc/TX6Qt2M/Zm6r2/rqJVPGdDcNoaV14RSR+BV0G
+	 PYHuI1VNVp9EXHTN/EDq+u5vUrzkTr1/NEl+ir652j9/EKsfE5+j8/lGHBBs8zZ0UmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942715;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K1EP/3ItokgRQrfBYGd5HgmPUhLurTuO3SZba+Ia6Yc=;
-	b=tFI+GYfs0t2Ax3P/8yzpQ8ZpwOiTRMIdzkCt27sq6jW8FW9PGlu0vH93mNMNmmALP8wb
-	 JXYFgCIvxPMlO5S53eoSXfB9PfKD8j24opqu47ylJW3SmECdFdt8Ob956Lhbgs2Omws+R
-	 Lhox5Juq3NFLQbJB2GQEoVTBcwYp8Cs4aPQC2kOaotu+sqtIjQ4saqu6LtbTSPvORIHjY
-	 wAyDTuPel5waq8+3yEstIDrg41jIu+dilmaE/6bWORQ86yQ46/rEseRXm+m1wkP9frllu
-	 rYib66t7pE1JGU4rLnkv9Hr/SmkvP6V9JJTRXUTsEbglJgk0Ic7Tg4R97ALR1+N/a+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942787;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
+	b=C+xoN5sOb4l5OSxH6I1gu66F749Z8qVYbCimU3ELxkMp9VYzmd4n0O/zxttB9qA8L9QQ
+	 A7ofhe/b+QQRwo4Ad9WIZfhhbQcyfD7st+PKls5Scy+SxPgu3hYVsExBaTmTCjjVkv5RW
+	 Elh4XhgcJC7VA6LNTmolGr9PNBahVktBPruK/bghegmSB4SCZSObNHzR6ADeGMfqRM9MQ
+	 pqxnNTwbPhBLxfGrvgKOvJ/iPVbUc8yA75QF8+EbPnsXlkh9/9mtClsF+ssbYgJbTw440
+	 AqT5YB0drk+WFESvj9Jueu590lQlwC7F65gS2OKOQ/fz9/l5FR6OfP5iOGt8PoNrEBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQbqsiVk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34033606A31C;
-	Sun, 29 Nov 2026 08:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4CB606A323;
+	Sun, 29 Nov 2026 08:59:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4CB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQbqsiVk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5211F000C1;
-	Sun, 29 Nov 2026 08:58:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795942714;
-	bh=K1EP/3ItokgRQrfBYGd5HgmPUhLurTuO3SZba+Ia6Yc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OQbqsiVkdVYc1RZO4xTbod7zlzBGLKDIuNHTDx2F1a8FMnZuvX+orim2nEFcQWHNE
-	 e4ZEgoWPyCEjazxOVqysvXzd3tioiKp3SA0TdJ5jIl4vwN/y90UzaPshCF5kbTcNKK
-	 GEVscRzmgVLRBV6lRH7aejRFp3lgvQ2GNGeweb/lBd7kvOoDKMlDb5Pf3Ymq3PWd+r
-	 YmDHoNY93MBKrXZzw7Db78KzT+aYtpFqG9ce7hfQwqgks05cQpE1lvcgcxUzoGN8gI
-	 H10BKxaXjpkKED2bDlVguBCnC1+zG/OIerjpDKqPUC3ZJyLB5qDGTp+d8/mjzl/Lu4
-	 0UXSYkUlypMWw==
-Date: Sun, 29 Nov 2026 09:58:31 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Tyler Baker <tyler.baker@oss.qualcomm.com>
-Subject: Re: [PATCH 4/6] clk: qcom: add the TCSR Clock Controller for Seca
-Message-ID: <20261129-industrious-barnacle-of-memory-7b9fdc@quoll>
-References: <20261127-seca-clocks-v1-0-1781298e658b@oss.qualcomm.com>
- <20261127-seca-clocks-v1-4-1781298e658b@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1795942783; x=1796201983;
+	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=l6ebaC7MDNssSObcFnXIHvtUZV0fop/lVUD4F/61Mp34IddekDl6mW7BpLcihBC29
+	 NJlPHv3x+AkzuYF6y2z/hnMGKtNyHCppP5QzOFbhKS8go0nmz1+VNz+khi37dl1HhQ
+	 8BGbzJQL6fZFNZdMLDWmx/vmHqd7ByxsFKiOkQhJ84PB8nUWs9DoBHt1Eie0/FhPFU
+	 WW1b4EzM7TPZdawVXp3avhEWHw/OVFmm9kn2Q5oQzrPb/cJ2dB7pAPI+cfM3UCxEAH
+	 by2xW86ZLITsHZsGnhC0JkU9lm0/itb3ycMVSemd2FF7mp3qvw2UeaLEPUt3NIt+4t
+	 cZBBnTGzgzClg==
+Date: Sun, 29 Nov 2026 08:59:37 +0000
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans de Goede <hansg@kernel.org>
+From: Sergey Lebedev <lsa.uz@pm.me>
+Cc: Daniel Scally <dan.scally@ideasonboard.com>, Jakob Berg Jespersen <dev@berg.pm>, George Neacsu <geocausa@gmail.com>, Bryan O'Donoghue <bod@kernel.org>, German Pablo Lindo <germanpapulindez@gmail.com>, Simon Kruse <simon0x+git@proton.me>, Emfox Zhou <emfox@debian.org>, Haipeng Lin <jimmie.lin@gmail.com>, linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v5] media: i2c: ov13858: add regulator, clock and reset GPIO handling
+Message-ID: <20261129085927.55133-1-lsa.uz@pm.me>
+Feedback-ID: 113843758:user:proton
+X-Pm-Message-ID: 4d1310f5bf4ac3caa3c9d8629cc23f54a5dcb5f5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,37 +62,291 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261127-seca-clocks-v1-4-1781298e658b@oss.qualcomm.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 12:41:33PM +0100, Bartosz Golaszewski wrote:
-> Add the driver for the Top Control and Status Register Clock Controller
-> on the Qualcomm Seca SoC.
-> 
-> Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  drivers/clk/qcom/Kconfig       |  10 +++
->  drivers/clk/qcom/Makefile      |   1 +
->  drivers/clk/qcom/tcsrcc-seca.c | 147 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 158 insertions(+)
-> 
-> diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
-> index 0680926b0ae0903d46fed642dd60e6187642e56b..13a6deb0db4f0524e0c2077a66a024ec35167ec2 100644
-> --- a/drivers/clk/qcom/Kconfig
-> +++ b/drivers/clk/qcom/Kconfig
-> @@ -339,6 +339,16 @@ config CLK_SECA_GCC
->  	  USB, SD/UFS, PCIe etc. The clock controller is a combination of
->  	  NE_GCC and NW_GCC.
->  
-> +config CLK_SECA_TCSRCC
-> +	tristate "Seca TCSR Clock Controller"
-> +	depends on ARM64 || COMPILE_TEST
-> +	default m if ARCH_QCOM
+The driver assumes the sensor is already powered when probe() reads its
+chip ID. That holds where the rails and clock are ACPI power resources,
+but not where an INT3472 companion device registers them as regulators, a
+clock and a reset GPIO for the sensor driver to consume, which this
+driver does not do.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Request the three supplies and the reset GPIO, and sequence them along
+with the clock the driver already looks up, in runtime PM callbacks.
 
-Best regards,
-Krzysztof
+Tested-by: German Pablo Lindo <germanpapulindez@gmail.com>
+Tested-by: Simon Kruse <simon0x+git@proton.me>
+Tested-by: Emfox Zhou <emfox@debian.org>
+Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD 5G)
+Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
+---
+Changes in v5:
+- Assisted-by dropped, as offered in the v4 thread; see the note on tool
+  use below. The code is v4's, rebased on media-committers next, with
+  the same patch-id.
+- Emfox Zhou's and Haipeng Lin's Tested-by from the v4 thread: a Surface
+  Pro 8 (Tiger Lake, IPU6) and a Surface Pro 11 with Snapdragon, where
+  George Neacsu's device tree series supplies the rails, clock and reset.
+- the int3472 and ipu-bridge pieces this needs are in v7.4-rc1 now; the
+  note below says so.
+Link to v4: https://patch.msgid.link/20261016210246.58562-1-lsa.uz@pm.me
+
+George's series builds on this patch. Its prerequisite-patch-id names
+v4, which v5 matches:
+https://lore.kernel.org/all/20261018-ov13858-x1e-v2-0-cd35434cfcfe@gmail.co=
+m/
+
+Changes in v4:
+- runtime PM ops only, without the system sleep handlers that
+  DEFINE_RUNTIME_DEV_PM_OPS() adds, as camera-sensor.rst asks. With them, a
+  system suspend tried during a stream powered the sensor off before the
+  IPU6 ISYS refused the suspend, and the stream stalled; now it goes on.
+- German's and Simon's Tested-by from v3 kept: the change touches only
+  system sleep, which neither reported testing. Simon's was not threaded
+  under v3:
+  https://lore.kernel.org/all/20261010142353.23707-1-simon0x+git@proton.me/
+Link to v3: https://patch.msgid.link/20260831130312.26296-1-lsa.uz@pm.me
+
+Changes in v3, from Sakari Ailus's review of v2:
+- wrapped the one line over 80 columns
+- dropped an unrelated hunk in ov13858_id_table. It was not deliberate: v2 =
+was
+  regenerated against mainline from a tree based on a distribution kernel, =
+and
+  that difference came along with it.
+Link to v2: https://patch.msgid.link/20260831124352.86935-1-lsa.uz@pm.me
+
+Changes in v2, from the review of v1:
+- commit message cut down; the detail below
+- dropped the comment on the supply names; it is a KAPI with int3472
+- ARRAY_SIZE() directly instead of a local macro
+- fsleep() instead of usleep_range()
+- one function each for power on and off, used as the PM callbacks directly=
+,
+  instead of a pair of wrappers
+- removed the now-useless dev_err() in the probe error path
+- i declared inside its loop
+Link to v1: https://patch.msgid.link/20260831100404.40463-1-lsa.uz@pm.me
+
+Without the patch the first I2C transaction fails:
+
+  ov13858 i2c-OVTID858:00: failed to find sensor: -5
+
+The power sequence follows ov02c10: supplies, then clock, then release rese=
+t,
+and the reverse on the way down.
+
+Measured on a Microsoft Surface Pro 11 for Business (Intel Lunar Lake, IPU7=
+),
+with the parts isolated one at a time:
+
+  supplies enabled, clock enabled   sensor identifies, driver binds
+  supplies enabled, clock left off  -EIO
+  supplies left off, clock enabled  -EIO
+
+so both are needed; a longer settling delay alone is not enough. Verified
+across five module unload/load cycles with no probe failure, and again afte=
+r
+this rework, with the sensor streaming each time.
+
+On that machine the dvdd rail is an INT3472 GPIO of type 0x08. Since
+v7.4-rc1 int3472 registers it as a regulator, commit 34e31390a3b9
+("platform/x86: int3472: support the POWER1 GPIO type"), and ipu-bridge has
+the OVTID858 entry the camera also needs.
+
+The same sensor on the Surface Pro 10 was made to work downstream by forcin=
+g
+the regulators on for the driver's lifetime, which the people who did it
+called too broad for upstream. Runtime PM keeps them off while the sensor i=
+s
+idle instead.
+Link: https://github.com/linux-surface/linux-surface/issues/2153
+
+dovdd is not described on this machine, nor on the Surface Pro 8 and 9 it
+was tested on, and resolves to a dummy regulator. It is listed because it i=
+s
+one of the three supplies these sensors normally take.
+
+Tool use, per Documentation/process/generated-content.rst (Assisted-by
+tags in commits were dropped in 7.4-rc1):
+
+* My contributions to this series were prepared with Claude Code
+  (claude-opus-5-5); work by others in it is their own.
+* This replaces any Assisted-by tags in earlier versions.
+
+ drivers/media/i2c/ov13858.c | 91 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 88 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
+index c086d529253..86e226726ba 100644
+--- a/drivers/media/i2c/ov13858.c
++++ b/drivers/media/i2c/ov13858.c
+@@ -3,9 +3,12 @@
+=20
+ #include <linux/acpi.h>
+ #include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/i2c.h>
+ #include <linux/module.h>
+ #include <linux/pm_runtime.h>
++#include <linux/regulator/consumer.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-event.h>
+@@ -1034,9 +1037,17 @@ static const struct ov13858_mode supported_modes[] =
+=3D {
+ =09}
+ };
+=20
++static const char * const ov13858_supply_names[] =3D {
++=09"dovdd",=09/* Digital I/O power */
++=09"avdd",=09=09/* Analog power */
++=09"dvdd",=09=09/* Digital core power */
++};
++
+ struct ov13858 {
+ =09struct device *dev;
+ =09struct clk *clk;
++=09struct regulator_bulk_data supplies[ARRAY_SIZE(ov13858_supply_names)];
++=09struct gpio_desc *reset_gpio;
+=20
+ =09struct v4l2_subdev sd;
+ =09struct media_pad pad;
+@@ -1706,6 +1717,54 @@ static void ov13858_free_controls(struct ov13858 *ov=
+13858)
+ =09mutex_destroy(&ov13858->mutex);
+ }
+=20
++static int ov13858_power_on(struct device *dev)
++{
++=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
++=09struct ov13858 *ov13858 =3D to_ov13858(sd);
++=09int ret;
++
++=09ret =3D regulator_bulk_enable(ARRAY_SIZE(ov13858_supply_names),
++=09=09=09=09    ov13858->supplies);
++=09if (ret) {
++=09=09dev_err(ov13858->dev, "failed to enable regulators: %d\n", ret);
++=09=09return ret;
++=09}
++
++=09ret =3D clk_prepare_enable(ov13858->clk);
++=09if (ret) {
++=09=09dev_err(ov13858->dev, "failed to enable clock: %d\n", ret);
++=09=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->su=
+pplies);
++=09=09return ret;
++=09}
++
++=09if (ov13858->reset_gpio) {
++=09=09/* Hold reset for at least 1 ms on a back to back off-on */
++=09=09fsleep(1000);
++=09=09gpiod_set_value_cansleep(ov13858->reset_gpio, 0);
++=09}
++
++=09/* t4: 8192 XVCLK cycles after reset is released, before the first I2C =
+*/
++=09fsleep(5000);
++
++=09return 0;
++}
++
++static int ov13858_power_off(struct device *dev)
++{
++=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
++=09struct ov13858 *ov13858 =3D to_ov13858(sd);
++
++=09gpiod_set_value_cansleep(ov13858->reset_gpio, 1);
++=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->suppl=
+ies);
++=09clk_disable_unprepare(ov13858->clk);
++
++=09return 0;
++}
++
++static const struct dev_pm_ops ov13858_pm_ops =3D {
++=09RUNTIME_PM_OPS(ov13858_power_off, ov13858_power_on, NULL)
++};
++
+ static int ov13858_probe(struct i2c_client *client)
+ {
+ =09struct ov13858 *ov13858;
+@@ -1729,14 +1788,34 @@ static int ov13858_probe(struct i2c_client *client)
+ =09=09=09=09     "external clock %lu is not supported\n",
+ =09=09=09=09     freq);
+=20
++=09for (unsigned int i =3D 0; i < ARRAY_SIZE(ov13858_supply_names); i++)
++=09=09ov13858->supplies[i].supply =3D ov13858_supply_names[i];
++
++=09ret =3D devm_regulator_bulk_get(ov13858->dev, ARRAY_SIZE(ov13858_supply=
+_names),
++=09=09=09=09      ov13858->supplies);
++=09if (ret)
++=09=09return dev_err_probe(ov13858->dev, ret,
++=09=09=09=09     "failed to get regulators\n");
++
++=09ov13858->reset_gpio =3D devm_gpiod_get_optional(ov13858->dev, "reset",
++=09=09=09=09=09=09      GPIOD_OUT_HIGH);
++=09if (IS_ERR(ov13858->reset_gpio))
++=09=09return dev_err_probe(ov13858->dev,
++=09=09=09=09     PTR_ERR(ov13858->reset_gpio),
++=09=09=09=09     "failed to get reset GPIO\n");
++
+ =09/* Initialize subdev */
+ =09v4l2_i2c_subdev_init(&ov13858->sd, client, &ov13858_subdev_ops);
+=20
++=09ret =3D ov13858_power_on(ov13858->dev);
++=09if (ret)
++=09=09return ret;
++
+ =09/* Check module identity */
+ =09ret =3D ov13858_identify_module(ov13858);
+ =09if (ret) {
+ =09=09dev_err(ov13858->dev, "failed to find sensor: %d\n", ret);
+-=09=09return ret;
++=09=09goto error_power_off;
+ =09}
+=20
+ =09/* Set default mode to max resolution */
+@@ -1744,7 +1823,7 @@ static int ov13858_probe(struct i2c_client *client)
+=20
+ =09ret =3D ov13858_init_controls(ov13858);
+ =09if (ret)
+-=09=09return ret;
++=09=09goto error_power_off;
+=20
+ =09/* Initialize subdev */
+ =09ov13858->sd.internal_ops =3D &ov13858_internal_ops;
+@@ -1780,7 +1859,9 @@ static int ov13858_probe(struct i2c_client *client)
+=20
+ error_handler_free:
+ =09ov13858_free_controls(ov13858);
+-=09dev_err(ov13858->dev, "%s failed:%d\n", __func__, ret);
++
++error_power_off:
++=09ov13858_power_off(ov13858->dev);
+=20
+ =09return ret;
+ }
+@@ -1795,6 +1876,9 @@ static void ov13858_remove(struct i2c_client *client)
+ =09ov13858_free_controls(ov13858);
+=20
+ =09pm_runtime_disable(ov13858->dev);
++=09if (!pm_runtime_status_suspended(ov13858->dev))
++=09=09ov13858_power_off(ov13858->dev);
++=09pm_runtime_set_suspended(ov13858->dev);
+ }
+=20
+ static const struct i2c_device_id ov13858_id_table[] =3D {
+@@ -1817,6 +1901,7 @@ static struct i2c_driver ov13858_i2c_driver =3D {
+ =09.driver =3D {
+ =09=09.name =3D "ov13858",
+ =09=09.acpi_match_table =3D ACPI_PTR(ov13858_acpi_ids),
++=09=09.pm =3D pm_ptr(&ov13858_pm_ops),
+ =09},
+ =09.probe =3D ov13858_probe,
+ =09.remove =3D ov13858_remove,
+--=20
+2.54.0
+
 
