@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977663;
-	b=KpYkEL/itJiwH2y/628qddOowvNicnPmBeImD48hH/Mez9DqBJpoKIHe+15xcBGQ2fAy
-	 rtunvDTvFBY5EG2X53l/yK4c+hb1rLK7jEJAPyJ12npg7bqUbV2uJCGm/C6+369FeAaAK
-	 w81mrgdCWszjSkrpZ4hliS/dH10yOaIVfOBt79ZN05XlvQyHi+P8PWCiApRxFHr40LXkA
-	 WQkzAidgIK3vYEQoKHOKv3ew+PzYyrAXowzAHawiInxyjBEkLqWyWoN1a2m2nEWdzx1hI
-	 89xGfJ/uINFE3fK/BhKv416oGbj6yJGr10qPq1Wz6cF8sGwtcIoajKncQXyW0ATcenA==
+	t=1795977710;
+	b=u7HErn5/CmutB+8Pz3ibhbvHEwXJodrkKS8+CA6ZeYDajARWPMWyXopHo6bfR4T2WiUb
+	 5Lkdlg4hwV5nOFYhsX3XdCyTyqRYZsBNNRo/MQaFizwnUK+ZILRTAKv1Bk4q/iR7eYDHt
+	 C9S7so5vUvQ9WLBVlwzsZOJOFkeqXsFRkxN+yZ08F2VA0FvYNV8K0JKKCXlriKw2lSX1T
+	 LhVhIUWaakmhXuAI1jDKayipgAcoIpQNAPdKqxnun4aWEbCH4/vlUYAl2pvpkXHhw+Far
+	 815bz/MzU5h17eXUttdMcWP9rNY+uv38YM9HMxvr4MZeBnEt/0zUE83tYyCzz42qAZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977710;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6NzyyrdYSgoBwE+MsvObb0Og2EElLOjBP2t5OuSBGGs=;
-	b=WXw51xCG1z/K4zXq5TPKHAjaVhnBkJl3W+KGFWm7cMbkcXcvxSPFXx7CbCCkB6MDLWyh
-	 YOKk4ZMEhwCAX/uS8V49Gd8yaS8tJNurZVA/Bea9WhHopq+OMQRWbRxdP/93VVv+h4QfV
-	 giyKERyHDUhNbPT4JvlIQT6RSnVNCNHiUxU7y1anuef4Epa8gSpD4MAY8Z4eaIiUr88t+
-	 VZdcsnMZZrKuZFbVa/EOqgbErNOTFSKgLQmdNYPLoLYr5JMBZ5eLi30bBSsYL7RUj+9bj
-	 cWxFwQn4QiM5HiXdLN/kVBzgDOJxpei8+oStcew+ccmFLjeJAOuMgkSK49gM0kuQUbA==
+	bh=0FWnnfnaVde/Fv7mKzqndoQGLgBJmw7Qa5RO5vl4J+0=;
+	b=aLbL5Mofz8J7gq9P0xRdDd9NgP1uWH+8Q7xFuuyktXSwOgkIDofHAecLUIsJctV8SUXC
+	 2XWSRe2lVdvUepYfp8KJ6RSM+ppSxHXREiOjz71Inn+5nyfXlmYjMtvA4F0gnQ7HuuK0V
+	 gJCd7x0VvuNsr7I7ABdBlChMUcnSYZu7o4/7JprHH9RjppWr14qB7OxdoH8GxzZwaRZps
+	 sAa/+VW1IYHgeRftPXQNZbBeGxB+O2SqkFDXAuCWKiyzUE3LUWlzV2ITjvxaU8jdmpRNU
+	 O3ScqCH8+gAkGtQBC4oZ2umRTyioblJSVHvmnMPcME94fFx/kyUjOEyZTvTCup4TvdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rIAkbCIe;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxHRvtWQ;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EB5606A68E
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93EB5606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADB9606A69B
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:41:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ADB9606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rIAkbCIe
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso97172485e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:41:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wxHRvtWQ
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-862b98b2e47so3795356a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:41:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795977661; x=1796582461; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795977707; x=1796582507; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6NzyyrdYSgoBwE+MsvObb0Og2EElLOjBP2t5OuSBGGs=;
-        b=rIAkbCIeR+doY6vb7cbhjkgHZjU+fTT2z9ee7QsSb+vOrml3M+pfe/cKuMp6M+Q/y7
-         gQaQm6t/G+oK8TacRqKsYOiRsrAFB6EizdKiZPSNAq9YCXgAfviA5700Gpy5FLHvUOg6
-         W6x4zVZRdQn0DaQ4n0wwumrd9jbwRPq0ggLkPZAGFRwCz3I+GQLFNigZzP7DxRAO+Plt
-         Mti8ktgVbhsB+26MrqqAYFDkDi4mq+EAfAbUknh2t7KFVUteU8vXnB2G87p4FFKAOdPI
-         VJ5rTdZyXb4cuzOKgK5bK2DBEV4fasYmnSEZhaGQI/infBdb5fVefe1kLce8J+CIGok+
-         otRQ==
+        bh=0FWnnfnaVde/Fv7mKzqndoQGLgBJmw7Qa5RO5vl4J+0=;
+        b=wxHRvtWQHS1S8VJvsk0v3nd8Eb6WSTRrXDVrYxczYvsMmSQvo4+dIilP1s0E+weHHN
+         C0U1aCFAgVxtNWpNvbyrBVvU0ndQ2/H1Zm7PG9NesAa0GUB7v62Ypu964XEeFXH2NP7k
+         ffeEtGkOv8OwiSjWml/UbAkjQ1mOI6u/jJBhPEwflyZdfZJGXxgCx8pWWuYqj0jbIT3w
+         G4gwOhwRWfZJqKe31VKMODMb1LwhLwzHwaV6ncXdsBaaVmajlrQ8uIM+5603BdqyqKRG
+         WFDhM+bH/S5MPaushw20iwapX5Exq00Y8iaXv55dHSPsM87/7jJWSNIDmufG/C+03K0f
+         MCeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795977661; x=1796582461;
+        d=1e100.net; s=20260707; t=1795977707; x=1796582507;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6NzyyrdYSgoBwE+MsvObb0Og2EElLOjBP2t5OuSBGGs=;
-        b=LNKXc/iLtquIKzWrKd3OjsSoF+575Tq6/h/hhkkhKhC6Z0bQ59Rl/PTN5Xgy9MKMYN
-         rhpsipnDLFYHywbArh+d8vq9U8B6tLruxQDFSPyQENmJxYg9AFm3P+tXUSpxZreR5fDw
-         AV1tv9NObx44xQkjYmJKUCRiG9y6ak37eEhwu+f1BH+62CiArazJOLlmCc4Zl4vfJBrS
-         vL8qIO30koTfYKAhIiysQmWF7sGYv/DU8+YPYVPEhnDXlBxsu2bCq/LM0rXynGUhF6R4
-         g52hATxGhrP79fpaDV8tTHJX9y69o4dzhftWbpz+vbAE9qVkdrbkteMb/b7T35WtEFBA
-         L+WA==
-X-Forwarded-Encrypted: i=1; AL+hErF5EAkVzkSsXnGPIt7z0kDVlT70dCRGJOItlfmxhecqPU4KOV6/WqMvPnHs5iX9OY1dPq6MNJd0CkamMA4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MI6Ormfydbxf6TUXfBNRBjD0ZwM73UNmkF+fiC+UCM43BvM+k
-	t4itWHlKzaRaSIcV9UjY8UZNnTpmsx7NsCKROkdqbl4iIf0k5nknNs3ol2Cp9J6If2g=
-X-Gm-Gg: AZFdTZcLz1y3fD/uco0fwq6Pb1ppWCNNXm9WzZ1BzICxFw3ZJyC8szWOEoz/aljwCy8
-	raLhGh+BsHpmYv7y+Cy2I2KjWx7on51xLjkqoZ3sJOeIKa/spMOTqJWDZFPR11DGeO6SPbyxLGP
-	EK4JzVoSiSOeVlUf8UsVyvNB+TSrfVaZFF1mbYOD3DSc42FFnf2hjjKGRHJlhyBNJY1bBWFFHYx
-	zOBI4v36kGRbPKU++2YTp6n4aoiVs1ZT4mhI9fyF9WpmPeuXzZU0GSdvELQ7h/RiSXzPEVd6BUH
-	ukRP/F2sGqV6eC2PPtJP0oUH7pac3exqeRtCG92QFedmVmtIdB2wGDqX9KTUoa679+ybeB6Ou5w
-	2kFo0YIbnAvbuMpga/+htV0KZyWubwQfV1yYrITX1Nz+lowA1QFqb0Jh/yFIzKxjo9w1EXvCHfS
-	mfjoXBZT8iqFHi7qSpoarLG68x+f5ZwS0Gi4XAkUIZvit3YbWhKcIUgPBUSZny1l/MyISMywJ5p
-	GeK27AUI24tep9PybzasQpcHpIM9UzM3H//EsuOSV7UQ3ufOiOkmEKa7SpyeqiSdJyphsM4ZP/e
-	cVTzSjZzXdrjccYH+1F//BwmFX2cMJmaNapUAbYuEzG942HSKnt4NxdKZzeBuni4PUKEbHiSKkA
-	uhKbntRly
-X-Received: by 2002:a05:600c:a088:b0:4a2:1a:a120 with SMTP id 5b1f17b1804b1-4bb8880ac02mr590794405e9.6.1795977660926;
-        Sun, 29 Nov 2026 10:41:00 -0800 (PST)
-Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm490361645e9.1.2026.11.29.10.41.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:41:00 -0800 (PST)
-From: Qais Yousef <qyousef@layalina.io>
-To: Ingo Molnar <mingo@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Stultz <jstultz@google.com>,
+        bh=0FWnnfnaVde/Fv7mKzqndoQGLgBJmw7Qa5RO5vl4J+0=;
+        b=OZe2REDvBONLrs40Ey/EUDRuDmBmC5UasmF1zMl42df3jmI/4LWxztA2TXvfJ8lK+b
+         SrTyYI/Iyv6EYhwTI+ZRDLpPvEIQCGRDY+VH9ZJJQ8wf2DmFRsyg6vv/I69xND43FrU0
+         fCo1blCG9u4ovbIrwzhHm5AS2CE+lPqby5NYJOjr5CNjPn2R/vKwZdvbgqyiMnd9McIB
+         2A3Xjn+bE16KEzvzh7QYpUWPkAowKaU2YG0jAQuzhoYU9GIUgwGq5gR9neb7lM0BpGdN
+         RGgv2t9HksgiFMtahuzdPQvheIJhZ9749+1+UY7NMcfrStodwPNAQY5UN6OG2LmqbUSe
+         G5ng==
+X-Forwarded-Encrypted: i=1; AL+hErEwsrW5hu/yhIwTxNIW7kqNbgSEvFjU4HkwZtPqwxxaDw9mCVAvb6zjhmjWnNwJtVwb9kwMbBxLkUxvwNM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qWWvOIbtndykJTEC0AJNp9enhc55Z9YgS+3XHxc+gW3CPxAnH
+	JKQnbwDrkFGmOBw7Sso3xcRXqvsqJ6aTo4fijyXqJLx68IY3YMqNgUTI
+X-Gm-Gg: AZFdTZeSvyFTO4isj5w9b56QW+d9lm6qyuMCbx0WQLrw9PiJvXyQimOTwdQXI7WEpg6
+	lip+/Ws0TE6ocdqTejIlanxPEcKwCDE8MY2XcdJ3lfjgqMr4PBJQ1SEe8gtOec4l2t9HqqwLLws
+	norsgOeSneHR3817Avpv+5qwBtWIGXDTomwP3vpc2cRZKlvZ3b7XOlpLEJhCz/vgmVSHjj9HZXV
+	HYWoiQ4R7AftM+DL3ARkrQ9XItdKs7I+e9o0Gdb5JOa1RZEHNQhtOm3tPijh9+E14TxronDyu2D
+	8in0PpX2FKZaRchIHDo5bVtvyjER9dLjIqN2f5MpwG2yV5A2B2+5gUj8Zq8iOTpYTI/3pD2As6F
+	0m5vMD8Rb3O2eFtbbkUnECdrx8DtbWvUWQotAA+fPuSrvBAJiZTadrW5oHK5SC7IXDJ/bCKYpCp
+	Z2rWzo0DT7ZsqtwayFwTQjGmPndaIMBPWiph34+2RupsLLBSuhmiRWlSLGOnzEZluGNtfNnF6nt
+	ySX/3SzrlKFcvKMYX8WCffXgKU0hZG/IZ90AqwOR25bz9ZR6toJm7EAibphYKn6udWNFQ2UMTsU
+	M2dJmUgqy69xc8zhZ4AR2aGZe2hTD68fQ8+SFHtPaOJUZgxqN+fEw7fPUYFsqLdySoJ2Rd348DG
+	u9szh2OYwMe0=
+X-Received: by 2002:a05:6808:6d92:b0:574:93c0:5aea with SMTP id 5614622812f47-57a0c6c050dmr28385344b6e.63.1795977706843;
+        Sun, 29 Nov 2026 10:41:46 -0800 (PST)
+Received: from localhost.localdomain ([72.12.197.23])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35e5ab03sm22929710b6e.16.2026.11.29.10.41.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 10:41:46 -0800 (PST)
+From: Aditya Tipre <tipreaditya@gmail.com>
+To: louis.chauvet@bootlin.com
+Cc: dri-devel@lists.freedesktop.org,
+	hamohammed.sa@gmail.com,
+	simona@ffwll.ch,
+	melissa.srw@gmail.com,
+	oaroraetimis@gmail.com,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	Wei Wang <wvw@google.com>
-Subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
-Date: Sun, 29 Nov 2026 18:40:52 +0000
-Message-ID: <20261129184052.15594-4-qyousef@layalina.io>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129184052.15594-1-qyousef@layalina.io>
-References: <20261129184052.15594-1-qyousef@layalina.io>
+	tipreaditya@gmail.com
+Subject: [PATCH RESEND] drm/vkms: Keep composition enabled for concurrent users
+Date: Sun, 29 Nov 2026 13:41:41 -0500
+Message-ID: <20261129184141.14809-1-tipreaditya@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261025194727.89093-1-tipreaditya@gmail.com>
+References: <20261025194727.89093-1-tipreaditya@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,170 +107,271 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Static keys are not guaranteed to be enabled atomically across CPUs.  Or
-across callsites on the same CPUs. Which means when sched_uclamp_used is
-enabled, some CPUs/callsites will return true for uclamp_is_used() while
-others won't, leading to asymmetric uclamp_rq_{inc, dec}_id. If we
-decrement without increment this is safe as documented in the code. But
-an increment without a decrement is a problem and will leave the
-uclamp_rq in a corrupt state.
+From: atipre <tipreaditya@gmail.com>
 
-The reported case seems to happen due to callsites on the same CPU not
-seeing the flipped state.
+CRC capture and writeback share composer_enabled. Cleaning up a writeback
+clears this flag even when CRC capture is still active. The composer then
+stops producing CRC samples while the CRC data file remains open. Cleanup
+of a prepared but uncommitted writeback can also disable composition for
+another user.
 
-Update init_uclamp_rq() so that we do uclamp_rq_set() to ensure
-WRITE_ONCE() is used to update the value field and keep KCSAN happy.
+Replace the shared boolean with a user count protected by the output lock.
+Hold one vblank reference for the combined lifetime of all composer users,
+refunding redundant references when concurrent first users race. Track
+whether each writeback job acquired a composer reference so its cleanup
+only releases a reference it owns. Propagate CRC acquisition errors and
+signal a failed writeback's own fence before cleaning up the unqueued job.
+Read the user count under the output lock in the vblank callback and remove
+the resolved documentation TODO.
 
-Plugging the race is hard as discussed in [1]. Take it for granted and
-do correction actions on going to idle to guarantee this state is
-transient for a short period after uclamp_sched_used is enabled.
+A local IGT kms_writeback@writeback-preserves-crc regression times out
+reading CRCs on the unmodified kernel and passes with this change on ARM64
+QEMU with one and two CPUs. All four existing applicable writeback subtests
+also pass; two unsupported XRGB2101010 subtests skip on both kernels.
 
-Tasks can still end up with an enqueue without a dequeue and with this
-patch can trigger WARN_ON_ONCE(!bucket->tasks) in uclamp_rq_dec_id().
-This can happen if uclamp_update_active() is called for a sleeping,
-delayed or throttled task with a stale uclamp[].active flag. Fix this by
-skipping the reinc for such tasks and resetting their active flag.
-
-[1] https://lore.kernel.org/lkml/CANDhNCqyXsZ6G77z+9s=rTO6BZifRG9+hVxMTah+tAv6pB6h3w@mail.gmail.com/
-
-Reported-by: Wei Wang <wvw@google.com>
-Fixes: 46609ce22703 ("sched/uclamp: Protect uclamp fast path code with static key")
-Signed-off-by: Qais Yousef <qyousef@layalina.io>
+Fixes: dbd9d80c1b2e ("drm/vkms: Add support for writeback")
+Signed-off-by: atipre <tipreaditya@gmail.com>
 ---
- kernel/sched/core.c  | 21 +++++++++++++++++----
- kernel/sched/fair.c  |  4 ++--
- kernel/sched/idle.c  | 19 +++++++++++++++++++
- kernel/sched/sched.h |  3 +++
- 4 files changed, 41 insertions(+), 6 deletions(-)
+Resending the October 25 submission; no changes to the code or commit
+message.
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 770fa669e8494..ab6de35b89045 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -1971,10 +1971,24 @@ uclamp_update_active(struct task_struct *p)
- 	 * If the task is not yet RUNNABLE and its task_struct is not
- 	 * affecting a valid clamp bucket, the next time it's enqueued,
- 	 * it will already see the updated clamp bucket value.
-+	 *
-+	 * Skip tasks that are not queued on rq, or have already been
-+	 * decremented by delayed dequeue or CFS bandwidth throttling; if a
-+	 * task missed uclamp_rq_dec() during the static-key enabling race,
-+	 * clear its stale active flag instead of decrementing a potentially
-+	 * reset rq.
- 	 */
-+	if (!task_on_rq_queued(p) || p->se.sched_delayed ||
-+	    task_is_throttled(p)) {
-+		for_each_clamp_id(clamp_id)
-+			p->uclamp[clamp_id].active = false;
-+		goto unlock;
+Retested on November 29 against mainline
+ca20d5a011d35fc25e328fe31ac47f7aae557c5a (7.4-rc4), using the
+posted IGT v4 series based on c9e2cc3119d9. Fresh baseline and patched
+ARM64 kernels used the same configuration, with lockdep and atomic-sleep
+checks enabled. With one and two CPUs in QEMU/HVF:
+- The standalone regression times out reading CRCs on baseline and passes
+  with the fix.
+- The full writeback suite reproduces the same distinction; all four
+  existing applicable subtests pass on both kernels. The two unsupported
+  XRGB2101010 subtests skip on both.
+- No kernel WARN, Oops, panic, or hung-task diagnostics were detected.
+
+Both normal kernel builds and a focused W=1 VKMS build pass without
+compiler warnings. An initial full-tree W=1 attempt stopped on existing
+ARM64 syscall-table override-init diagnostics before applying the patch.
+
+Original submission:
+https://lore.kernel.org/dri-devel/20261025194727.89093-1-tipreaditya@gmail.com/
+
+The accompanying IGT regression is now available as v4:
+https://lore.kernel.org/dri-devel/20261129180700.89278-1-tipreaditya@gmail.com/
+
+There is also an overlapping composer-user series:
+https://lore.kernel.org/dri-devel/20261119-composer-v4-0-5973fc9296ee@gmail.com/
+Please advise which implementation should move forward and how best to
+coordinate.
+
+ Documentation/gpu/vkms.rst            |  5 ---
+ drivers/gpu/drm/vkms/vkms_composer.c  | 47 ++++++++++++++++++++++-----
+ drivers/gpu/drm/vkms/vkms_crtc.c      |  5 +--
+ drivers/gpu/drm/vkms/vkms_drv.h       |  9 ++---
+ drivers/gpu/drm/vkms/vkms_writeback.c | 21 ++++++++++--
+ 5 files changed, 64 insertions(+), 23 deletions(-)
+
+diff --git a/Documentation/gpu/vkms.rst b/Documentation/gpu/vkms.rst
+index 1e79e62a6bc4..fe7dc8def44a 100644
+--- a/Documentation/gpu/vkms.rst
++++ b/Documentation/gpu/vkms.rst
+@@ -246,11 +246,6 @@ module through configfs. Use/Test-cases:
+ Writeback support
+ -----------------
+ 
+-- The writeback and CRC capture operations share the use of composer_enabled
+-  boolean to ensure vblanks. Probably, when these operations work together,
+-  composer_enabled needs to refcounting the composer state to proper work.
+-  [Good to get started]
+-
+ - Add support for cloned writeback outputs and related test cases using a
+   cloned output in the IGT kms_writeback.
+ 
+diff --git a/drivers/gpu/drm/vkms/vkms_composer.c b/drivers/gpu/drm/vkms/vkms_composer.c
+index 0fc915a954ba..5860e86e66b6 100644
+--- a/drivers/gpu/drm/vkms/vkms_composer.c
++++ b/drivers/gpu/drm/vkms/vkms_composer.c
+@@ -711,19 +711,44 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *src_name,
+ 	return 0;
+ }
+ 
+-void vkms_set_composer(struct vkms_output *out, bool enabled)
++int vkms_composer_get(struct vkms_output *out)
+ {
+-	bool old_enabled;
++	bool already_enabled;
++	int ret;
+ 
+-	if (enabled)
+-		drm_crtc_vblank_get(&out->crtc);
++	spin_lock_irq(&out->lock);
++	if (out->composer_users) {
++		out->composer_users++;
++		spin_unlock_irq(&out->lock);
++		return 0;
 +	}
++	spin_unlock_irq(&out->lock);
 +
- 	for_each_clamp_id(clamp_id)
- 		uclamp_rq_reinc_id(rq, p, clamp_id);
++	ret = drm_crtc_vblank_get(&out->crtc);
++	if (ret)
++		return ret;
  
-+unlock:
- 	task_rq_unlock(rq, p, &rf);
- }
+ 	spin_lock_irq(&out->lock);
+-	old_enabled = out->composer_enabled;
+-	out->composer_enabled = enabled;
++	already_enabled = out->composer_users != 0;
++	out->composer_users++;
+ 	spin_unlock_irq(&out->lock);
  
-@@ -2126,15 +2140,14 @@ static void uclamp_post_fork(struct task_struct *p)
- 	uclamp_update_util_min_rt_default(p);
- }
- 
--static void __init init_uclamp_rq(struct rq *rq)
-+void init_uclamp_rq(struct rq *rq)
- {
- 	enum uclamp_id clamp_id;
- 	struct uclamp_rq *uc_rq = rq->uclamp;
- 
- 	for_each_clamp_id(clamp_id) {
--		uc_rq[clamp_id] = (struct uclamp_rq) {
--			.value = uclamp_none(clamp_id)
--		};
-+		memset(uc_rq[clamp_id].bucket, 0, sizeof(uc_rq[clamp_id].bucket));
-+		uclamp_rq_set(rq, clamp_id, uclamp_none(clamp_id));
- 	}
- 
- 	uclamp_rq_set_idle(rq);
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 847ddee276e3a..479707e252317 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -6932,7 +6932,7 @@ static inline int lb_throttled_hierarchy(struct task_struct *p, int dst_cpu)
- 	return throttled_hierarchy(tg_cfs_rq(task_group(p), dst_cpu));
- }
- 
--static inline bool task_is_throttled(struct task_struct *p)
-+bool task_is_throttled(struct task_struct *p)
- {
- 	return cfs_bandwidth_used() && p->throttled;
- }
-@@ -7945,7 +7945,7 @@ static void check_enqueue_throttle(struct cfs_rq *cfs_rq) {}
- static inline void sync_throttle(struct task_group *tg, int cpu) {}
- static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq) {}
- static void task_throttle_setup_work(struct task_struct *p) {}
--static bool task_is_throttled(struct task_struct *p) { return false; }
-+bool task_is_throttled(struct task_struct *p) { return false; }
- static void dequeue_throttled_task(struct task_struct *p, int flags) {}
- static bool enqueue_throttled_task(struct task_struct *p) { return false; }
- static void record_throttle_clock(struct cfs_rq *cfs_rq) {}
-diff --git a/kernel/sched/idle.c b/kernel/sched/idle.c
-index 451b4846219d5..c3882e3fbdf78 100644
---- a/kernel/sched/idle.c
-+++ b/kernel/sched/idle.c
-@@ -506,6 +506,25 @@ static void set_next_task_idle(struct rq *rq, struct task_struct *next, enum snt
- 	 * lost_idle_time of clock_pelt
- 	 */
- 	update_idle_rq_clock_pelt(rq);
+-	if (old_enabled)
++	/* Another user may have enabled composition while we got vblank. */
++	if (already_enabled)
++		drm_crtc_vblank_put(&out->crtc);
 +
-+	/*
-+	 * Due to a race condition when enabling sched_uclamp_used static key,
-+	 * we can end up with imbalance where uclamp_rq_inc_id() has happened
-+	 * on a CPU without uclamp_rq_dec_id() on another CPU that hasn't seen
-+	 * the static key flipped. The race condition is unlikely, but ensure
-+	 * the uclamp_rq() state is set properly on each entry to idle.
-+	 *
-+	 * The reset will cause the uclamp_max from uclamp_idle_value() to be
-+	 * lost. Since we are imbalanced, hard to know what is right. So just
-+	 * cleanup. This should be a transient error state once we recover
-+	 * everything should work as expected.
-+	 *
-+	 * We need to be careful of some paths that can force idle with tasks
-+	 * are still queued.
-+	 */
-+	if (uclamp_is_used() &&
-+	    !rq->nr_running && unlikely(!uclamp_rq_is_idle(rq)))
-+		init_uclamp_rq(rq);
++	return 0;
++}
++
++void vkms_composer_put(struct vkms_output *out)
++{
++	bool last_user;
++
++	spin_lock_irq(&out->lock);
++	last_user = --out->composer_users == 0;
++	spin_unlock_irq(&out->lock);
++
++	if (last_user)
+ 		drm_crtc_vblank_put(&out->crtc);
  }
  
- struct task_struct *pick_task_idle(struct rq *rq, struct rq_flags *rf)
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index b5ccb60ebe8ab..40a39f0a2731b 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -580,6 +580,7 @@ extern void __refill_cfs_bandwidth_runtime(struct cfs_bandwidth *cfs_b);
- extern void start_cfs_bandwidth(struct cfs_bandwidth *cfs_b);
- extern void unthrottle_cfs_rq(struct cfs_rq *cfs_rq);
- extern bool cfs_task_bw_constrained(struct task_struct *p);
-+extern bool task_is_throttled(struct task_struct *p);
+@@ -734,8 +759,12 @@ int vkms_set_crc_source(struct drm_crtc *crtc, const char *src_name)
+ 	int ret = 0;
  
- extern void init_tg_rt_entry(struct task_group *tg, struct rt_rq *rt_rq,
- 		struct sched_rt_entity *rt_se, int cpu,
-@@ -3811,6 +3812,7 @@ static inline unsigned long cpu_util_rt(struct rq *rq)
- #ifdef CONFIG_UCLAMP_TASK
+ 	ret = vkms_crc_parse_source(src_name, &enabled);
++	if (ret)
++		return ret;
  
- unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id);
-+void init_uclamp_rq(struct rq *rq);
- void uclamp_rq_inc(struct rq *rq, struct task_struct *p);
- void uclamp_rq_dec(struct rq *rq, struct task_struct *p);
+-	vkms_set_composer(out, enabled);
++	if (enabled)
++		return vkms_composer_get(out);
  
-@@ -3921,6 +3923,7 @@ uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
- 	return SCHED_CAPACITY_SCALE;
+-	return ret;
++	vkms_composer_put(out);
++	return 0;
+ }
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index fe17f49305a9..69ec6b14a864 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -17,7 +17,7 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
+ {
+ 	struct vkms_output *output = drm_crtc_to_vkms_output(crtc);
+ 	struct vkms_crtc_state *state;
+-	bool ret, fence_cookie;
++	bool ret, fence_cookie, composer_enabled;
+ 
+ 	fence_cookie = dma_fence_begin_signalling();
+ 
+@@ -27,9 +27,10 @@ static bool vkms_crtc_handle_vblank_timeout(struct drm_crtc *crtc)
+ 		DRM_ERROR("vkms failure on handling vblank");
+ 
+ 	state = output->composer_state;
++	composer_enabled = output->composer_users != 0;
+ 	spin_unlock(&output->lock);
+ 
+-	if (state && output->composer_enabled) {
++	if (state && composer_enabled) {
+ 		u64 frame = drm_crtc_accurate_vblank_count(crtc);
+ 
+ 		/* update frame_start only if a queued vkms_composer_worker()
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
+index 381483aa4fb0..4919d8036668 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.h
++++ b/drivers/gpu/drm/vkms/vkms_drv.h
+@@ -89,6 +89,7 @@ struct vkms_writeback_job {
+ 	struct iosys_map data[DRM_FORMAT_MAX_PLANES];
+ 	struct vkms_frame_info wb_frame_info;
+ 	pixel_write_t pixel_write;
++	bool composer_ref;
+ };
+ 
+ /**
+@@ -210,8 +211,7 @@ struct vkms_crtc_state {
+  *	       vblank timestamps
+  * @composer_workq: Ordered workqueue for @composer_state.composer_work.
+  * @lock: Lock used to protect concurrent access to the composer
+- * @composer_enabled: Protected by @lock, true when the VKMS composer is active (crc needed or
+- *		      writeback)
++ * @composer_users: Protected by @lock, number of CRC capture and writeback users
+  * @composer_state: Protected by @lock, current state of this VKMS output
+  * @composer_lock: Lock used internally to protect @composer_state members
+  */
+@@ -222,7 +222,7 @@ struct vkms_output {
+ 	struct workqueue_struct *composer_workq;
+ 	spinlock_t lock;
+ 
+-	bool composer_enabled;
++	unsigned int composer_users;
+ 	struct vkms_crtc_state *composer_state;
+ 
+ 	spinlock_t composer_lock;
+@@ -317,7 +317,8 @@ int vkms_verify_crc_source(struct drm_crtc *crtc, const char *source_name,
+ 
+ /* Composer Support */
+ void vkms_composer_worker(struct work_struct *work);
+-void vkms_set_composer(struct vkms_output *out, bool enabled);
++int vkms_composer_get(struct vkms_output *out);
++void vkms_composer_put(struct vkms_output *out);
+ void vkms_writeback_row(struct vkms_writeback_job *wb, const struct line_buffer *src_buffer, int y);
+ 
+ /* Writeback */
+diff --git a/drivers/gpu/drm/vkms/vkms_writeback.c b/drivers/gpu/drm/vkms/vkms_writeback.c
+index ecf29a2c0c8e..584a71862aaf 100644
+--- a/drivers/gpu/drm/vkms/vkms_writeback.c
++++ b/drivers/gpu/drm/vkms/vkms_writeback.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0+
+ 
++#include <linux/dma-fence.h>
+ #include <linux/iosys-map.h>
+ 
+ #include <drm/drm_atomic.h>
+@@ -118,7 +119,9 @@ static void vkms_wb_cleanup_job(struct drm_writeback_connector *connector,
+ 
+ 	drm_framebuffer_put(vkmsjob->wb_frame_info.fb);
+ 
+-	vkms_set_composer(vkms_output, false);
++	/* Prepared jobs can be cleaned up without ever being committed. */
++	if (vkmsjob->composer_ref)
++		vkms_composer_put(vkms_output);
+ 	kfree(vkmsjob);
  }
  
-+static inline void init_uclamp_rq(struct rq *rq) {}
- static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p) {}
- static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p) {}
+@@ -137,13 +140,25 @@ static void vkms_wb_atomic_commit(struct drm_connector *conn,
+ 	struct vkms_writeback_job *active_wb;
+ 	struct vkms_frame_info *wb_frame_info;
+ 	u32 wb_format = fb->format->format;
++	int ret;
  
+ 	if (!conn_state)
+ 		return;
+ 
+-	vkms_set_composer(output, true);
+-
+ 	active_wb = conn_state->writeback_job->priv;
++	ret = vkms_composer_get(output);
++	if (ret) {
++		struct drm_writeback_job *job = conn_state->writeback_job;
++
++		conn_state->writeback_job = NULL;
++		if (job->out_fence) {
++			dma_fence_set_error(job->out_fence, ret);
++			dma_fence_signal(job->out_fence);
++		}
++		drm_writeback_cleanup_job(job);
++		return;
++	}
++	active_wb->composer_ref = true;
+ 	wb_frame_info = &active_wb->wb_frame_info;
+ 
+ 	spin_lock_irq(&output->composer_lock);
 -- 
-2.53.0
+2.50.1 (Apple Git-155)
 
