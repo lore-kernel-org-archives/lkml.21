@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945050;
-	b=TAUqt9J7zBwchsguUqosRaI6KnV7ZjwJGxM5fh4xY6z72rytInDiGqs/8SP6IuihceA7
-	 2LNUZlYlXcmxSs/mKXFSlw4vYpfE39mM3Hy4JAUb2gqN6yUuvau0SWVETayRIp67Q3fBR
-	 UJ7mSk/K6mx6QTt9V/NogK6CTu9HTOARd7SQUHh0LOoTZfE1vdL0QJhiwJQ0fu5odD930
-	 1kG9TFZj+JsYfl2Bz1K4zeH5CTlx1g0YCCXjQ87Ctexh0vBgRB0iRSd8vq+VFQ3VBO8YG
-	 aq61a+QZU4ieVN510DgBbdYfJicrUzBOnkCRTPozIiXq1R20f1L+th4aRv+C59+p6/A==
+	t=1795945092;
+	b=rMp8tMzUAA35uA0hDZr1GOVRAKACPg7Fa8ofiTAyGEWlukyXxlXBuVLg9x/zYU1SUj07
+	 VeH8Rb8xTt0hiAHl0ToyX9ePZEsRgwTf+8PzA1q0ZTN/2bSZYqy7IpBGBsa1l0jvQxQcP
+	 ztRnbK8lG5YwztdNXxQUJFfXvD/XpOCQ3Wtx0bt4XMgb0Obydmg/0k+nVcnk/oOI5/5ki
+	 +FtlLIcFPar9BACCYjfJRRwiHUy1Vn4Z78KaCoK0YvwXkAaNT+1ze5qIpKsMChIDvCHnn
+	 RYRek+e8YmlwXPqEFyWPtEezSR521hDtQrvN1VWLxTZMLpTM/u5l7AmOXGb5HoyOIbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945050;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/d0QAVw0BIEJh0OLp5bDbqIsom1RoZBiRRhIQ7j48C4=;
-	b=TuJq4DXMCWysOhslGwge5Ck6oIEqRG7yimEpBR26E925grIkhiVKvf42C6APRG9DxvdA
-	 OopyvEW7IiBbv/KjtrBCOWNMS/ghDAWy2SHZ13+fCDw+c45KQcLoWQIgLtc0l5gsGgXUN
-	 5my9Aq19BX3U0p2cFpSV7uUMOTYJ26XFLTe9n3TxjxtzKGR36d8+cOMbQ2P0IawW3ithk
-	 pUyiU00PYJpe/asoUo7c3QpKoHzHd+hPGZcvEUVYWUpoMTxKl9l0hA/ylELnbuKLxOnI5
-	 /QcqaRWh181/UVtQVm1Mz5WfbFqgveFiBcJOM4/ikNWOIuyOoyuJJ0gQs9EhEFRKf3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945092;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
+	bh=CPxC5FHa/ssJ6vJyCjW2Po6VMtR2eoPM/EfaFV8CQOI=;
+	b=tqcGx6RuJSWwaAWPQdBCn9m6KmQS/2ktDTOgHj9dFLVGVbSF8ZbCCb0wEU/Sgjwk1Ws2
+	 6xZfbLInlUjo03Ia/JuLS4FW3Ye8KDzqlU2Pq9UIcOHeaD4LZpeFIjkHTLAhVNo9u6WeT
+	 Dk3OU5+YjL0G/PVzLQJcMpM37yDAx3HqNAxDiSwB5xKPwvyC43t2EtW4s2d/xlotepLlo
+	 En09wYdsTgESp0xgvFYPSRpzvqmLg8IkyKC/jRsga6+GeFxop4EIS0h2POVcPxBE8EoMO
+	 W5J+kI9h+q2Rd9mJbPBpKNA8wRotN+QScUxK1llaKoe3UqhimSDoxUuXsQGNi2OOTrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZbMusZA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U44893sV;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9DB606A332;
-	Sun, 29 Nov 2026 09:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE42606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE42606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZbMusZA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594901F00899;
-	Sun, 29 Nov 2026 09:37:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795945049;
-	bh=/d0QAVw0BIEJh0OLp5bDbqIsom1RoZBiRRhIQ7j48C4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KZbMusZAuPXiX1FTvtqK7ZcltdaOHAZvEfHuo7jj0Pj+4E9K3vbmotiT5/cKf2bqh
-	 v5CSGt8IlV739w22Vywhn/WnCLpMh5BrlIbX44NJJwP7yO3YSdC2bMAFtQJmrW+N3p
-	 PrkkEoMebuGy6gLW3LB5yRGNaYnlxEXEONjwUZnO0V82yjtRR6UUuKCaS0jeneZXOX
-	 N8kcGJu55TuEpnaUjCErSfzLuDol8IqBH1lPz9q3SlqWepoH1evJOOrvxX8NGLVTk7
-	 gA/NbEBevOGgFJmWv/tJY10+kbL0+/Yx43xnZwhF30rqyFwRjEALGsJUhtFtq/41Dr
-	 i2sNpO3xE+QGw==
-Message-ID: <c61fdfc4-0845-4fd7-ae77-1c998907345a@kernel.org>
-Date: Sun, 29 Nov 2026 10:37:23 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U44893sV
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e47347279so5733984f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795945090; x=1796549890; darn=vger.kernel.org;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CPxC5FHa/ssJ6vJyCjW2Po6VMtR2eoPM/EfaFV8CQOI=;
+        b=U44893sVmJ381sImxQelEtIO8Xm+nb2nZXmMjEurDEwpvQjfSkmZqT9NKb+3SIopA+
+         B6/5GhWRAYrHUczoKLt+ut+8cdx+CWHP/c3f5nksLm3ABmD+V74FOEPAXOlijvXNg2rL
+         Oonhjw2N/BZqUwnIKKAo9YQ+kznyl8eCR9ItKIfp/Jngye6+MAZOFeGvhYx0l2QZZxNM
+         ym0YvO13wUE/QEyuykg9B27rsHv4iJ/N/N716qiBZZOPPytJK+qiU2V6QdpgCBtWv5+i
+         Cc3CsKiUCzlZCOVO0XWTJoOSjn32uOI5fvaNBxE+KvIckw3re25iYhUszwHCaSZb3GCb
+         Ld/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795945090; x=1796549890;
+        h=to:references:message-id:content-transfer-encoding:cc:date
+         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CPxC5FHa/ssJ6vJyCjW2Po6VMtR2eoPM/EfaFV8CQOI=;
+        b=FR+pX6fGZxNGoz8hK++VETFXCJmAPmzMhXaaMokFIpgxr08pDfPWNowiMf6znU2ZTX
+         JuOQnejvh9UFxjCcdjmi+rW/NxGdXWwqvYuhfJUqjplJrJail9+QFgmO/uIRckVE5JVt
+         pTtYxMXY52aK10CYqp5/5V92+rCrd86JgaMXppOYGFvNtfA56/DnSvT5DvBcm/b0J64z
+         rOhowtuh5sCPkYx7pgQwExhoq4fhR5Z/kuW/Tw9mcEl3cJ+X9ftqLb+t3PypAUI3SXDb
+         LGvplR8kyGkibjNzglHtcT2QKzNatORbYEyUjIfjmUXC3jhMe8C3XogAp4pKEiWAplF9
+         2eyg==
+X-Forwarded-Encrypted: i=1; AL+hErElTOWmU64PIv6iBH/YIO7tZtqHK4sFcYJwNyCgWm8/lIWXmvEAcwN7Ngy1F224ikf+VhGcCK4zYNCnV08=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7SHgoDCHveRsZyrsO/FcPBZ9TzSEA8F9F/NOn6g9t5S8drzCY
+	5vUqGmkzEN2BNS1IFqpJsyVRoNTYoYnjQdGbjM9LQ+h/9zpfWCxgAxI=
+X-Gm-Gg: AZFdTZej6de5CBADvZ5ZjR64xdg3QV80d9LP7kAFScKmMX9Cp+4jqzfwj1Q0czNNEGa
+	YS91Qhv6w4M7+cynPD049BeR6A9UsdjV73Y5LSgTvScoiHLoW8Kk+Iu8AhmVP2RCczsGxPnp732
+	vaueVuS9gLq1im70mG7zZ4ZhjNyRf3jiYb7MGomXMlxKhRY/ivRTycxG6fujJ9xhNeFEkt7vf89
+	naFwlol6jt43qC05XAYQ1f6lUfNbOfaIpekbNF9+uv8raYq7993aekgpBaNfWwtF0BsR6kUzSRv
+	9cK8HKHlPuSQdV8ndd9+D04p9dwa+YYGuSktVT/N9W50oYgKwWUjpTWhD38s2dChi/1Aj7RvTlh
+	fbrsKJ/InZkZke0wIl7AUGGITA3EUkPhKk4CjB8zFWiDYylMRvW9cZ3fdnPG1w6VPDSsd5BKvEg
+	740/DARw2t2y+y0Ryh0sZW7+i0diobhZBd+VWR2c+XEk7vwVN5aBbIoRamcS5qKPsgvI8kn966y
+	rfVJY9wK0ic7n0g0i+tbDRxWNRCGDYDwP6KqP3ORw2Z5VkLPijZfvyeZvSe6FySHZASYVRQkYl1
+	VX9Y1VhY5/MZaj5B3GJf3aMyuhasM+PhOyPLKZ5JcBLsHlAT3g1yGBtq/Z4/2yczqEu2WIM7Qmi
+	s8HCH
+X-Received: by 2002:a05:6000:40da:b0:4b7:83a0:6c06 with SMTP id ffacd0b85a97d-4b783a06c89mr35574659f8f.15.1795945090143;
+        Sun, 29 Nov 2026 01:38:10 -0800 (PST)
+Received: from smtpclient.apple ([151.35.243.10])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm58407009f8f.44.2026.11.29.01.38.07
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 29 Nov 2026 01:38:09 -0800 (PST)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,76 +90,46 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: defconfig: enable STM32 camera drivers
- (CSI/DCMIPP)
-To: Alain Volmat <alain.volmat@foss.st.com>,
- Hugues Fruchet <hugues.fruchet@foss.st.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: linux-media@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261127-stm32-enable-arm64-csi-dcmi-dcmipp-v2-1-07e837968466@foss.st.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261127-stm32-enable-arm64-csi-dcmi-dcmipp-v2-1-07e837968466@foss.st.com>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+In-Reply-To: <20260721064115.64809-4-royalnet026@gmail.com>
+Date: Sun, 29 Nov 2026 10:37:57 +0100
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org,
+ kernel@collabora.com,
+ devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 Content-Transfer-Encoding: 7bit
+Message-Id: <5B034F4E-F827-4115-ABC6-2FD7FA405E60@gmail.com>
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <20260721064115.64809-4-royalnet026@gmail.com>
+To: Igor Paunovic <royalnet026@gmail.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On 27/11/2026 09:47, Alain Volmat wrote:
-> Enable STM32 camera drivers (CSI and DCMIPP) as modules being
-> used on stm32mp2x based boards such as stm32mp257f-dk and
-> stm32mp257f-ev1.
-> 
-> Signed-off-by: Alain Volmat <alain.volmat@foss.st.com>
-> ---
+Hi Igor,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Tested on a ROCK 5B+. The tree is v7.4-rc4, where the driver and the
+binding already are, plus Collabora's rockchip-devel, my board and NPU
+patches and two unrelated debug hacks. With this patch unchanged and a
+board enable for the 5B family like your 4/4, a 1080p60 source gave
+12 s of NV24 video with no missing buffer (720 of 720) and stereo
+S16_LE 48 kHz capture with the expected tones and no xrun.
 
-Best regards,
-Krzysztof
+Tested-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com> # ROCK 5B+
+
+I can send the 5B board patch on top of yours once 3/4 is in, or you can
+fold it into the series, whichever you prefer.
+
+An LLM agent (Hermes) scripted and ran the capture on my board, and
+Claude helped write this mail. I checked the result.
+
+Francesco
