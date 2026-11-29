@@ -1,101 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795918675;
-	b=fq4HrtABqcG6lUJqbtmvwbh5PU6yFneVCrWsZKI14WtUbDrXw9RpqgL9T/4X3XcpZZWL
-	 Dwwb/MS1gH97QhXEA/q9o8Y6sR4PvcejnlOZnxSv2t9mIhfVOgFTspsK+p3RAxgF7Dxik
-	 QjhPqsj4uY4b+VcWy26ydbYpld8RpvOoTvLXpqE0AAYk0uso91WOcZpzcq2//EIF/AVog
-	 Xchbgh3YvOkqdgagzuTZ6NHi6UYA49Z6DXdqTIUac1q4Lm5QMIITg2VbTa+5PFFbKrSGR
-	 GtwTVYihRHvQyp//EKe/h+nzAozDiAsxzeml/gOYjUzPGZdxZ/LSFz4led9UrLnp2Cg==
+	t=1795919703;
+	b=ou41bUBNiG7T/eUJ6aSkT0Kvn8ClQniKqdXaZ0Pk158QWsnP9fnoYbOa4sf+Flkv+wsK
+	 uFpx10xkNMd33FR3MBn3deEedy/YlWbxIESdg/b8SDHHGcT+R03QjV7zmEU5Ln5PPb8MI
+	 ZS6PH8bVvlMN0GBxpzpBhfjqoGL1MkJIM1qgF52DDDGaRp9Vao825DZx31F2MLiGSg0in
+	 MPhKQYMIshYapyMaCqzR/+qwDeU9FlrnNP8os3GJ3oHdVMA+XlDPQggE9YNo63mSgvHcy
+	 0w/PX7F/Zb5caSqwywVh1LQffTu27B83cj2kRvOm2G32Anr1RwJFg8VgaZ1KsQlh9qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795918675;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TKmsryLjaCINbIHNj2eSJ+s8a+RI0fxs/2DIWYQFwgw=;
-	b=acYviRkj9bAusm4IO4JVAvG3wFQtVHVjL2m+ruogz4jZNDcBKyLbQcQPZ9RwVoLsjtCW
-	 mividS3dneFO0fF31BAD0ulJOMfEGiAS4Mkla3pWAIBzuscqhRW7x1MMMk2i1ypaclTKY
-	 wrqkxrl4q0ICs9qZVqut9m7foGInv/IAsI9Zg20pBzC7oTQFnqrZdYcMZZFKxKu1s3nUu
-	 cxsozCMkpXM9I2FUZDMNnEdQcrPxZL0kfEOc54yH86Rhn97s7JkYCzWgSzkgYY6M5OrOD
-	 EtlEYOzA9QFIrzFYImY55gX13sV+2vtOgs9MNYwyEpbPtCJBAyvR3rYG5reckYGOpFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795919703;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nDzC8u43tqpcEKQ2Gn6/nrDTslEJEfR3lqWqsn+to38=;
+	b=wFiLJ9/MetXppA78N+Y2eUfjh3VIoJVWUIVCDJj0flgSgn9A1Wm/9s8R4CLWFyN2j2kr
+	 UtIL3+1hU1+Uss5R9m+2MhfC43qArwL1IEUtxKw4Oa+Eqd0aujrj9wN/mOEjv5FBznz6G
+	 aUUtWu0tXzVLZg70Mx7Pp0/02/cVAbKf59+aiuIOEi1eQK6Ct63A2+6fGiW5myccPym57
+	 XYsyHFOhH8livhlrE4ESdOGpQmdiPh7BcYIH/PvF7LV+LeChMvUnPUmturZGx7XTNe1N6
+	 DZz15SsX5N+yZdAQwyuJaOCiLvli6n2V2TAx/gHyUnACBNW+ExrY4pocN01A2JfbOQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="YFY/7nF9";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ej4i4k51;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4336606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 02:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4336606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9832F606A31C;
+	Sun, 29 Nov 2026 02:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=YFY/7nF9
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso114638985e9.1
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 18:17:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795918673; x=1796523473; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TKmsryLjaCINbIHNj2eSJ+s8a+RI0fxs/2DIWYQFwgw=;
-        b=YFY/7nF93rS3huHAOzsv7XKVaSzI4GWw/+F6i181+ohVUm6Zz9stKwbjcgLUCG0S/w
-         4fZKwN1J3N5Ursy2nHs3ybYzRUynhEOUSupzW9cgVZ/DRrOFJQ5kfvArJGmjEbWHjy8l
-         oVFDnHZAR7hf6l3HsrrF0CdHkLcNeDVJIxwQb2b0yWAUGs3OfmNYQHxuVf6wiXnTMNDb
-         G0Fjd7f/W2l1SG2dBuYBvXkumhtlE0pGAl3dNOA7c6x6gDNSu329lQ0OYx1kcw57RZzF
-         VYMaWrTyFYimTZvvmiWq37I/yVmeIcCvSQspAGEhndU/pj8xJ9DXg3KC57rxQRReSxbO
-         GDXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795918673; x=1796523473;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TKmsryLjaCINbIHNj2eSJ+s8a+RI0fxs/2DIWYQFwgw=;
-        b=EiWaxqc42PaC8GS1o23Fp8jUMdGgbPisL+RxWXhu78wFpRHOx1qkAxRt99IICNKsOY
-         brrqu452TbCNzyprs8Nlkdct0Dhx2CwOTA3q4kcQK/WvJIdt6zEpPYnQGCCPVXlJma8s
-         1VOnI6vtwWctYcUdXA6C91BPRwRzGRDP5eoTIyPcShHqff8B2b31j94AVl4sF7Nq3NfN
-         31mq59CDOG+g8QuuEwi2SJV/p3upQX1IOkqD7yVS87otnO7lMoNoTICwE9u16002j2cH
-         7/Itwm7TxboYEtFvW7k15hL9sDy3fIrW0WRttMjPtVVzwjusI3lyIRccMQWQ4sWfjzT6
-         3hyw==
-X-Forwarded-Encrypted: i=1; AL+hErHUTHZHdxeBHdgTTA1idwKkZqoVJUUeM6iWo0tZEesSGmJrjAqmf4qkZYHff+SeAgnsv7LEs/9eflaNS58=@vger.kernel.org
-X-Gm-Message-State: APuU4Z82uYgTKunZ7FxijsUNtksX/CPBaG8bl0UUzs1Kf6JdbhPNBzR7
-	oy9DkuS5/xS+1biSknbyXAQDVOsg66Z5+AbOyvl9TVR79DLgA0j59ZT/lkqzN09wMhk=
-X-Gm-Gg: AZFdTZeTfMzH5ycR06eQr6jbt/w4/jlSMrLDNlIV8Lo6st7KNsTK8fCqFQFQ4J4NoS+
-	VSd+nRfW3tMrFSydw0BLGcqBlRvlmO3bsfJ9iHOmHxNdMzKbLcrl1WqYzcQakM7fHljflrw4TzF
-	28k44JgP7S6awauwbUVzYvMMp4TBEgHXryCUtz6MoauZtytnMv5YouKoDUm5urb3WyHjF0KfUpP
-	OnrHgAPY54acUlf/yI04spZfQG5lEWQEgMlGSR0p5HKG3LobzyBl1wwfRg7dUkKhO3DtwCzUlsn
-	uSCTWKYVp+ODM8phTxaTN3v1T4P9WAsie5303LZjWaeWH/Ed0wl5n6dyW2Q54wm46ZJnu/Nd5T9
-	GudWItnnA6CkZ6r6k3nOIwa678/MMqhpQKgC9F9A+griE7rlVt6H+H/WkAcyQsxwTjgMwYeONtL
-	3sOrH0gLxYie+8OKkauhJNJ1ihM2uhDTK18VMGscskKu0R6AzeNmOm3+Gx3QWeT9KTLKway/LzW
-	DaETkmwuBLcEoHJ9VoHuyTZ1aez5SYSOmw49CeM64oB/qQNNuXMCxdXsV09gUbhQCfCKZyyciJS
-	Q+2t0dvqQ9FOSbV68RJVN/nsW1htMYP+EzRbLdO/t01FFzWQLqtdzRe7kD+nSwEkgrjtoVKq7Ni
-	IJtLOV4gX
-X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr507676165e9.5.1795918673416;
-        Sat, 28 Nov 2026 18:17:53 -0800 (PST)
-Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm750281535e9.9.2026.11.28.18.17.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 18:17:53 -0800 (PST)
-From: Qais Yousef <qyousef@layalina.io>
-To: Ingo Molnar <mingo@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Stultz <jstultz@google.com>,
-	linux-kernel@vger.kernel.org,
-	Kayra Cizmeci <kayracizmeci@gmail.com>,
-	Qais Yousef <qyousef@layalina.io>
-Subject: [PATCH v8 1/3] sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
-Date: Sun, 29 Nov 2026 02:17:46 +0000
-Message-ID: <20261129021748.8707-2-qyousef@layalina.io>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129021748.8707-1-qyousef@layalina.io>
-References: <20261129021748.8707-1-qyousef@layalina.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ej4i4k51
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6C4FE1F00896;
+	Sun, 29 Nov 2026 02:35:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795919703;
+	bh=nDzC8u43tqpcEKQ2Gn6/nrDTslEJEfR3lqWqsn+to38=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ej4i4k51Erj9PKlNjywTIJnoAeF2AIiVe2UlAGVz/DqJ72h1KTDk1JheEnZKUmeb/
+	 zCeqx98/8MCyaPbL4Tg30MeazoBQYXOSEGLggRHDb/jdloPxgB7qLTM7UoZfwvSD9I
+	 wZi2UzbBqzHdx8ulGkGy8LN5JXJc0rR5F1LsybiWfAb/U28so+T10XSJ4NLfsgo9Zj
+	 w5Uc0bQt92sewfcC68B94NG2mX2gz7LTJbenpxo34RL2CU3DThIyL4eDc46Nmiklpb
+	 V7U4goAZE1XTDNs/wcl2FDP7xIiYWDQTVK4rjFLMIhzZSJjl5T+G7y5+715HfMs7qd
+	 Z12woedM82bww==
+Date: Sun, 29 Nov 2026 04:34:59 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: fsdevel@vger.kernel.org
+Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
+	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Andy Lutomirski <luto@amacapital.net>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Christian Brauner <brauner@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
+	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	John Johansen <john.johansen@canonical.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Lennart Poettering <lennart@poettering.net>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
+Subject: Re: [RFC PATCH v8 00/29] userland: Userland containers
+Message-ID: <awuPU1-MMtyDROlE@kernel.org>
+References: <20261128235808.2369970-1-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,94 +85,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128235808.2369970-1-jarkko@kernel.org>
 
-We already have uclamp_rq_is_idle(), but it wasn't used everywhere.
-Replace open coding with the function and add new wrapper to set and
-clear the flag which enhances readability.
+On Sun, Nov 29, 2026 at 01:57:39AM +0200, Jarkko Sakkinen wrote:
+> WIRING
+> ======
+> 
+> Experimental userspace integrations probe userns_set_idmap() and
+> userland_open() at runtime and fall back to
+> /proc/<pid>/{setgroups,uid_map,gid_map} and classic namespace cloning on
+> older kernels:
+> 
+> 1. SystemD: atomic ID mapping via userns_set_idmap(), systemd-nspawn
+>    bootstrap via userland_open(), USERLAND_SHARE_NSFD,
+>    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND), plus live
+>    systemd-machined bind mounts and udev device hotplug.
+>    https://github.com/jarkkojs/systemd/commits/userland
+> 2. Bubblewrap: opportunistic userns_set_idmap() and direct sandbox mount
+>    population via userland_open(), FSCONFIG_SET_USERLAND,
+>    MOVE_MOUNT_T_MNTNS, and clone3(CLONE_INTO_USERLAND) without
+>    pivot_root().
+>    https://github.com/jarkkojs/bubblewrap/commits/userland
+> 3. Podman: opportunistic userns_set_idmap() and a built-in "userland"
+>    runtime (--runtime=userland, also used opportunistically for default
+>    pod infra containers) backed by userland_open(), MOVE_MOUNT_T_MNTNS,
+>    CLONE_INTO_USERLAND, waitid(P_USERLAND), and pidfd_send_signal().
+>    https://github.com/jarkkojs/podman/commits/userland
 
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
-Signed-off-by: Qais Yousef <qyousef@layalina.io>
----
- kernel/sched/core.c  | 14 +++++++-------
- kernel/sched/sched.h | 10 ++++++++++
- 2 files changed, 17 insertions(+), 7 deletions(-)
+Two important pratical consequences:
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ea89471d4743c..0062df1fdaaba 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -1654,7 +1654,7 @@ uclamp_idle_value(struct rq *rq, enum uclamp_id clamp_id,
- 	 * max-clamp.
- 	 */
- 	if (clamp_id == UCLAMP_MAX) {
--		rq->uclamp_flags |= UCLAMP_FLAG_IDLE;
-+		uclamp_rq_set_idle(rq);
- 		return clamp_value;
- 	}
- 
-@@ -1665,7 +1665,7 @@ static inline void uclamp_idle_reset(struct rq *rq, enum uclamp_id clamp_id,
- 				     unsigned int clamp_value)
- {
- 	/* Reset max-clamp retention only on idle exit */
--	if (!(rq->uclamp_flags & UCLAMP_FLAG_IDLE))
-+	if (!uclamp_rq_is_idle(rq))
- 		return;
- 
- 	uclamp_rq_set(rq, clamp_id, clamp_value);
-@@ -1918,8 +1918,8 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
- 		uclamp_rq_inc_id(rq, p, clamp_id);
- 
- 	/* Reset clamp idle holding when there is one RUNNABLE task */
--	if (rq->uclamp_flags & UCLAMP_FLAG_IDLE)
--		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-+	if (uclamp_rq_is_idle(rq))
-+		uclamp_rq_clear_idle(rq);
- }
- 
- static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p)
-@@ -1958,8 +1958,8 @@ static inline void uclamp_rq_reinc_id(struct rq *rq, struct task_struct *p,
- 	 * Make sure to clear the idle flag if we've transiently reached 0
- 	 * active tasks on rq.
- 	 */
--	if (clamp_id == UCLAMP_MAX && (rq->uclamp_flags & UCLAMP_FLAG_IDLE))
--		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-+	if (clamp_id == UCLAMP_MAX && uclamp_rq_is_idle(rq))
-+		uclamp_rq_clear_idle(rq);
- }
- 
- static inline void
-@@ -2150,7 +2150,7 @@ static void __init init_uclamp_rq(struct rq *rq)
- 		};
- 	}
- 
--	rq->uclamp_flags = UCLAMP_FLAG_IDLE;
-+	uclamp_rq_set_idle(rq);
- }
- 
- static void __init init_uclamp(void)
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 32f76551a0c5e..7b7291da1fde4 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -3853,6 +3853,16 @@ static inline void uclamp_rq_set(struct rq *rq, enum uclamp_id clamp_id,
- 	WRITE_ONCE(rq->uclamp[clamp_id].value, value);
- }
- 
-+static inline void uclamp_rq_set_idle(struct rq *rq)
-+{
-+	rq->uclamp_flags |= UCLAMP_FLAG_IDLE;
-+}
-+
-+static inline void uclamp_rq_clear_idle(struct rq *rq)
-+{
-+	rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-+}
-+
- static inline bool uclamp_rq_is_idle(struct rq *rq)
- {
- 	return rq->uclamp_flags & UCLAMP_FLAG_IDLE;
--- 
-2.53.0
+1. Userland features can be upgraded gradually across OS stack.
+2. Given the self-contained nature of the syscalls, they are relatively
+   easy to backport e.g., for enterprise kernels.
 
+Br, Jarkko
