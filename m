@@ -1,120 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795921315;
-	b=cl8uGuczZu4m6m08J/QW4NGIg0DC7wcAHOZGzsHZZ69lPPBXiMR1PtUWQ6AtkrQKMmjN
-	 2ZZ0Nfv1DUXhQ4Gpn408JpQGOTie/c/znF2PukEX5h2poKUme7HpQqIMs5cFzu1TY07oy
-	 fZxvw7X+uNcls+QnnScjQgEyShxW5LJTA2E7I/T/vFRYa9sogFJJmIQint9uYkSmIywXc
-	 K4nfPc1ra8Cl7k6iNI6MqFbfQgca4urcHaTi5xP2Opi17DGfbwkSkhX0TZWQlTrUoS0xe
-	 e5tfzFZq7OuvJzcJ2htP8TB8rgIBaX7pFsMN8QoGLYqsTTFFaT8ja9MZ+lE/n+Tk/+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921315;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=A58DCb7pHmHyEhkTWh7U7hOsahDt6AV5p+E0Cwjs1A8=;
-	b=lLKN2EteLpicjr9i98zyEwf0ciWljIHXK7dfAAkAqnaCfzwYAmLTXpV4c+QaxNQ/ezAX
-	 3aSXug5Mc8zmAwiWwopF2WuzRGOgAnZcBzms48XC1WIUrPGMLK8tYWbqw1Me+o573qNhx
-	 Lxz3WUIIYVJpt7UK2od2V49QuFwXdSGuFxAUsw7Nk6OBny8tq3bdmEPL8tgD5YBAa6m6G
-	 fGo7PO/AGtXwp81M3yioi4O2DihNUOYkJW9b5NmBM1F6RqTjMvjbMg9WlPyCEHUD/UFZb
-	 HuM2yJg9NNsCNYJWI4nD3fFDzGQ2IQvjf+ne1yAFEXYQym7gCp97AGHU3xIcFh9VSAQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ngkSHX1Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.19
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012019.outbound.protection.outlook.com [40.107.209.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795921721;
+	b=nsqFS2xBrez2QjmY3435iX8cQBzo+TXh2UgloEH4+JCWrXrAmPBff+Q3f8kzXKUbYCd5
+	 nUV2HyQiCH03JsWuxDaqOFkacwmj+NEfzZwIhzxhXcwlFACBd9sz5CFI9I/0BmEmRT/M5
+	 Y9WyO83ksR8vTUTrXoWOlXDJ/zHYJJFoH0M3yNXwruh6EPlwFJfl+rHgmFydz5Z9Nm10p
+	 Al+ElbBpVT8ycAc82sbzr5DlGAaJGwmbN37RJn22EeTYgvy3mcbJx6E1m8lRMK0ugyk1V
+	 ZtLriE+pkS4v38uYORBX4QBSbHmzfuLtzg9MDIlkkxgAZ/tQnTF6lAeYF4OfkEMGXTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795921721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
+	b=mOzRJZb2o3DVqB6j8/6xUTXvQdqW8Y0vqY4GVcCndMA1/EmLGlcimqg1ujRC2bNc9JuU
+	 OYwN+HscoHeQEuNWa5YTyl1roVZNwA01/fxWHWhjhMawWQdLFNeSc3lvld2HQXf+F4786
+	 ODbdhH+3orDM8gm01RTJTgUMlThlpiIaNsK7fJ7EpZ0dv9Unj0CxMeOIt7Jll6BFrHaFE
+	 rvP1JwxLNa5vdC5/sdvFB5Goe55jrwvM+WeDy1ptfrPzDeULPs430oaqDls1eTYZUEyGn
+	 487anLWHVtWqlyx3lrwiw1aCdU2U/H0C8hwhjW+QxpWCOVB8eyfe53u1ekMvNmjJ6pA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvii7wkm;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85C8606A31C;
-	Sun, 29 Nov 2026 03:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D85C8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB636606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:08:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB636606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ngkSHX1Q
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FL9hbUIyl+Jbs3Owf4XWJuJqC6AKewMAL8nD0gwCDN7fQtNKQbGaHngfaMvOgnKuPECt2Pc+AwZcZLSeizLnYcozRr9Nr3ZGKZ00r1/D8b3blow7Tkujn7I0YHWZXLRX2sIL8pVkiKZkZ2aIUnCnmv6jL0G+LZdXAHGbgMNdji9dQo0vRqaJBlMGhr0Srovcc0yaMNPp9A8q1EpsJTsGqyhJ5jMmPfMTgfjs1m70v3h7hU1p+Z+qhqt7M645fW1QTaGVvjFf87g2MGQj5g5F/806i4npCzo1wLa4eOmb095xX1RWgrsF7awzfPKAZeT1abvd9FEQt32csLNx/uh6Og==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A58DCb7pHmHyEhkTWh7U7hOsahDt6AV5p+E0Cwjs1A8=;
- b=JQWGT6XhRKtMay/cK8frVQtONSJ0eJPaFg/aLWnEJ6LjpNG5ST1RiYiTnGOLQa09RWNtZkc0et8vN+xUyW5gpTFJQ1PB2k8QtwaKSGz0aoj1K3Mfh8M0iuImUpobpqsNcM52kt/PRWd9guLnT9tOfC9TqoPmxlIIM3adei4MOd4B9oD4+c1L41kfaEyStqB1KUP/Xg9VSJeJTGdXPu4h5tXnq/V6qPuvtKn6tnlXy1mmn2ZEY+mF3HhrqF2Q2W++J9IFcyEvE9UrQZV+rkf2wKZzqipwQdTXad8TsizD4/Nm1zaC6OkJd42qFkuOumxIKlTFD9qWDu+KYYkWYGNdzQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=A58DCb7pHmHyEhkTWh7U7hOsahDt6AV5p+E0Cwjs1A8=;
- b=ngkSHX1Q6K6Ywe5V6QOJ2XYhl0XNXDB145c/YjxlS02nVIjv0grGkhP1i6H4I5DkzUvRnAeaqK4XM/hqWR3h1dLysEYB9UUVIr5SabKFiiNq5BZ86qfEBSM6a2dPFkfeCax1j8jadBXzUXVLpbe28fcZXjeAJCpH5lTETx1mpgRV659LDM8mmHXWxw0FjxCcDERuLq4EvzyDdDx8sRw5xEU+vyI269+GqBhtM0tZo3BlAKE84INsWT5nZzZwJJti42wIQ075LMthDX7CiAamA+2421zXdA5s9ERRT1V0qBbwzME52Wef3AC/KRAfzjMuFSvWxjtJCPduQln8OBy/Ng==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by SA1PR12MB7197.namprd12.prod.outlook.com (2603:10b6:806:2bd::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Sun, 29 Nov
- 2026 03:01:49 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 03:01:49 +0000
-Date: Sat, 28 Nov 2026 22:01:46 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <awuVms9ASXmn3Get@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
-X-ClientProxiedBy: MN2PR16CA0064.namprd16.prod.outlook.com
- (2603:10b6:208:234::33) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vvii7wkm
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5786e099cso8501127c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 19:08:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795921720; x=1796526520; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
+        b=vvii7wkm1JKrFLKQk9up9bnGtemoEDOU5+/bzKhbS1OIH58Pz0i9i6oZVWuHB4dtGD
+         TsyXOpZ9jzNt7NpQf2v8TQPb9bYlSDBTmpk0O7GwYioERqdpF55oz4r8CVvYYIA77tmW
+         18cDReugujXu7mV3pVdekYtS/tzMnu1MevEBiB7Sw3GvvbzLDV5JNp09UGCKYN7jbvwe
+         Hs2MlWuV4c/WRTvcevEixKyPA6vtTlZ9ob4ZmyY0+m9JvltK6Nkb2tkZyGEH0ZyFmIgX
+         TbUDBAjSI7aW5YQCcG7ZytjRPZQfq8x+CiyDxeoTJIlpkFN/41EGte3EK4qISlhF8y5m
+         bw+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795921720; x=1796526520;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nts57ja+akcxl/LRN10e02WA6w6YV6uHmI48hzpJJPY=;
+        b=pJZ8SAZiQ1dlSZkyfsLTBY4qb7a+rNosa8/nZp1h/XTHXujluUf4u+Y4M04teCL3sf
+         rxvnpp+RveTc02GaAyOANYj8a15fw8HXgaFl4X1NaKdXoDWATy6/J1/TOakJpluaDmxK
+         T0w4Be2+owA4GTtFdCe/SywMydrOfaTQLEFHenh+yhj1Y7of/nl2bh7GOscwa+BDUWrq
+         lAl6UwUI432pP5KxmpgkKfQ9awyT+m1VWyMs+ToD+KETugv74QFCBwYYz0Jvz+d7ueQG
+         8w2fnD1HHqQk7qCPk/c0keoq9RpOwl+lZNPJFMLw1MVRLppn7/+RRwIu62Ao4TRHM+bH
+         6kqw==
+X-Gm-Message-State: APuU4Z+Z3MKv0v0UVwg+dYu7aKqhVN/b927Gt/sNut9XLRRY8RKN6N4h
+	6hKcnVL0ifsLbnEIx0PBLQ4mgM+DbavCh8UuHK9Gk0wEORU+yDxy9pvf
+X-Gm-Gg: AZFdTZcnExyU4sEqmUPPV6+kBAEHaygnQrz6OErlxur5gx0ZNf3bFitLyNllAl2uTuZ
+	pU7sborUO0BimSS1jHtkKpCvcEZfEHjtqoqhwhphWptL/jOeq1kHDdUNFzJP34HXYWXgprEXVXN
+	4xnSCu1dGPEEqmfvtbXkrciPmLraWSVt4VLrQqoIniEPOBicZcCs5m0i4aIHRFZyy/JX5J7gLYy
+	h85fBZ8Us+ZEN/KK+k4C1hIPx3pUCeDU/hiA6NdzAdk2G17FLnoHlKC6im4gXIW7RtEomnGCyH3
+	BxJCjWQ29AKYJq2Two6m0cbkXztjaozYWpP3G5HGZ1+33e5kA6MH+tv3fK6XsoMfxC/6zPiWLdi
+	gHqJ+BUr9SJSXolCvCt7F3q4vpv8z2hfA3BWPbG7c8Kps9vl9B7EeI3ybFacmbQ8uZtmkfC1Fu3
+	IcjltfNiF87eQK9o5GVJLbXtkQ8dXGNDGX8LX3g+LGiML5KZ1wRSp2a2yWv1yu25mC8BnsNgKQO
+	70fgu/qPRCxyU41psyR4GdgDgFFE5LX58hvxivyZvj9c10+S5M5K638ucQJC8qsAztq7SFmNiUM
+	HW+AttEkx2zYPCb27zcIvhMfsw3OXLPYMuCtOymp9Fs+Wuj1BUZvUoT+kRn6ZtROquExomM=
+X-Received: by 2002:a05:701b:4541:20b0:1b5:6e71:3f0b with SMTP id a92af1059eb24-1b56e713f86mr20065403c88.18.1795921719760;
+        Sat, 28 Nov 2026 19:08:39 -0800 (PST)
+Received: from localhost (61-245-143-184.3df58f.per.nbn.aussiebb.net. [61.245.143.184])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm67749052c88.8.2026.11.28.19.08.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Nov 2026 19:08:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,192 +86,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SA1PR12MB7197:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7b5e3b19-c35b-4919-b03a-08df4dc51c1b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|10070799003|6133799003|18002099003|22082099003|10067099003|261021121427099003|261102123227099003|4143699003|56012099006|11063799006|261022113327099003|261022105027099003|261021135927099003|261022075727099003|261026121527099003|261021123027099003|261026140227099003|261009223027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	otJffj4kG4bkyIkt9+Pw/U/1RxaBgv1C9y+Q88YOYNzUDqhFvWhAfzWGjGmmdMvyH8fiS8ELBUT8xFxuo7SGghdpETfBmuTq/XKoGQiE/Eb5TCtoZNdYlCIlLqlASY5+zo2uRA1zhM/EVTFgWo+9NbX2G2md0OtxaIkltKzQSyYPpdk3No1bq1ddddIhLd01z9b0lOYMo2t1aq6zPC2E8zgeraW7iS3ddkNFeRJtchQejjFWtkOmXEF5iQIA31Hx3/AW/bC3Zz6hy0jzyD520/fZDo9tjlilWwW/cD9NDhuA93ZzZd4uApMSb0/C1v8KC3PWlk5u01tff7/FIzwC/AuaiIWRSgqRiT9WUcl15U5jX/oFDvoB5ozwM3t4a66kHuiG068tambT/lK1vK1p6YWS3XcKUdEdNhOPoVgqPcwHPlnCyfXmEAxPjmT3zk1fIGS1mj9ohmdhMu7keqe6YSaI4VCGV5jtidCthHho4dS5m4epLHJEmW/5FEAgviR8sKZukTQfYHKENuq317aiyFHeijvWQzR0eUbEg6CPiTHeqD6kvY5kQXDKnbo7nbOO3LaRI/FuftfZbTp/NA6O9zkm4qZG3sg5JhClNPI99tv6eZFZV54QanB/5dw5KAJv6GKH6GOvOSDmhvYbniirDSkQ2YEVAK6toVvpOvG5ZQQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(10070799003)(6133799003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261102123227099003)(4143699003)(56012099006)(11063799006)(261022113327099003)(261022105027099003)(261021135927099003)(261022075727099003)(261026121527099003)(261021123027099003)(261026140227099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?PJzWZXdxS8JUon/8V6AO5vrn/Zw/ublmNh9CPVue55RAkRTVfpbe6Ji4vj5k?=
- =?us-ascii?Q?ARUA4IQQF00tMNoYQkbfFi2Z7TFHRkP/Dc/jkIBWC8mdJPv7rno0BPW9eieY?=
- =?us-ascii?Q?4NtnLoFAYc0Il7SYivAJl/J5DRSPnKMHMEDfUGwX5x62CuOF8i5Foe4ZNfWE?=
- =?us-ascii?Q?ymlxnaLDgRpRuUuqB/ebQrIKMCN4+pt8aLDU9+24mPveR4ql+IuphGCiLA4+?=
- =?us-ascii?Q?vAqg6mdVEuyxPbsnVXGUHbKGI1wKBGFHNZwuAsXpX76e8myNE+U9Vx27NcDZ?=
- =?us-ascii?Q?3fXKYfUZGJYtBCFVeQh8bcjboZsEYIi6VCewvHqJYi4PlWUk21XSKGAdszTa?=
- =?us-ascii?Q?8ZE/JAhGe2aLuc9OtHyyndOkxuxjsop2A0RV+JM+TbLHhjZpytQp1qk6N/gR?=
- =?us-ascii?Q?3PclwMB5btCkIJY7yZFPS7gZ8Qf0rmbBlmpGscqRVsf2/6rD5wNEWVbD0j4j?=
- =?us-ascii?Q?+NxvEOFvezMB/bPHtI8I6/Te7jewmLWDv96vQZDlDtcag5SostgLU/Auzfm9?=
- =?us-ascii?Q?kzPZfr6g6aNxWwxwoX71rG3w3V1aJda8wL2UkGX6M3+cKTsY9zgj4WHdOFp/?=
- =?us-ascii?Q?9p6QGNAjTID/cMnXA0A5pmEOc87mPykgS3XYEc3KBmDH3/U9K6r4ZQE3Hjcx?=
- =?us-ascii?Q?L/nY+c9C7eW2ucRiesXPnZ4LBSQEE7ypdwFGGx33a1XfLd4pNBsToAyJqXH2?=
- =?us-ascii?Q?nh4e7Zle0CCMQ6U2Ew53sMDnhNK7aFNSl7YRnDhWrKgYpFRptDMr66KnN/eh?=
- =?us-ascii?Q?Gf/8tg2WrYGYL+Vk+6FJPQzMU+QvGCtBlglhLaL49hPh0tE9NYMxYvAkC1m3?=
- =?us-ascii?Q?a7xwxVei/OfytuN719fruUi3zWZ3hHrZj9mOwTv+71JVz4CQcDz8mri3nDXb?=
- =?us-ascii?Q?QanNc8WieAh+nA1uKPmQxGwuzBNaalfDnC9yK9cJKRd9pOjByQsWU4KNxK0W?=
- =?us-ascii?Q?TGAnMw2uzOnKJjHzwg3R59tCfLk4nVRTf0gKFFygTVC99pZhUXQLLUYDy0Ac?=
- =?us-ascii?Q?fIlNDGW31wCgoyOYn5GHAs4MiKKvGvBMLW52bmF5CDA3EeguPexWWjJjp0re?=
- =?us-ascii?Q?EYEq1ZxNScub//6HGB0LBhZH4KF1vAbuM6WVh31MDo4MzOKLnGb0U7f3VJQq?=
- =?us-ascii?Q?8yQmtKUEVDEQR/U+otbPqUqNPNXp62PFFhhDKZzLiSDz4cyIHW0zrOPWGPBr?=
- =?us-ascii?Q?voD5R5RQF37eHjRYRf2dxbrGmsMyYKBqetcQPDR8hqCzrxJAElv0hGKNC3pF?=
- =?us-ascii?Q?n4gWDhLsl6dk2wytsIIy5oDngo7PvA7+m0ZocpVrdzVgwPnCh6b0FRuNcDrN?=
- =?us-ascii?Q?P+rykcIZdMOYhuwcCDU/mvcKLxXbPuTN2siQkffTilZCzuLLw7p+aZGNs7Pv?=
- =?us-ascii?Q?d0aqjioTRUg+RG+CeZLKfwYITQVzBoqtI3/2Q3OdOQPXSDM3lJbpdRJSi/Lr?=
- =?us-ascii?Q?vx/2WvplH4kCQPuwrMrGXdHxtcQF3Vy0mDZ94VDRuNsUIDCtVZB0c+aFrbaQ?=
- =?us-ascii?Q?ScTGDzDNkUXvpwnsntUIQsSQ51cfc4qNHW4QwdsntQ2TlBrZbX1pwIV7u5d7?=
- =?us-ascii?Q?hCZ1ngHtYXkWOAJTngJowNrxk34L7LZKgjZ+ns4bvV/Di6MHNe2pga6rGJQ0?=
- =?us-ascii?Q?a9PIwp3xYTynbn2QMf39iuNbwg8540chITfeKzHGIbKgWWKU9G6rbhOjmiFA?=
- =?us-ascii?Q?kLmK4+eGvVqqXZJPjxPwZSaMZsRQk6V1KVhhwRecpZ+u2OfPaWyfCRiafnJI?=
- =?us-ascii?Q?LEizLU0qdeR8u6mTKVykhkI0OVvQKNZBK03FTkmhxV2o+Qu8/cKR?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b5e3b19-c35b-4919-b03a-08df4dc51c1b
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 03:01:48.9459
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0NOdPVxPPtH5nJZ66QcFIIgWWsw+ZEthICWgBFHxU2iws4xE3zLedqKd+WQH6+xzRWIZv9qPrPThy35GKLFSjg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7197
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 29 Nov 2026 11:08:31 +0800
+Message-Id: <DN7D44I6DC6B.2NFTVC7KACBSD@gmail.com>
+To: "Armin Wolf" <W_Armin@gmx.de>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
+ Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>
+Cc: <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <platform-driver-x86@vger.kernel.org>
+Subject: Re: [PATCH v2 4/4] rust: wmi: add Buffer and
+ Device::invoke_method()
+From: "Nick Dowsett" <nick42d@gmail.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261127-rust-wmi-v2-0-5bfafabd6a6e@gmail.com>
+ <20261127-rust-wmi-v2-4-5bfafabd6a6e@gmail.com>
+ <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
+In-Reply-To: <f84eb81a-7072-4280-8731-7d1639f09cb8@gmx.de>
 
-On Sat, Nov 28, 2026 at 03:40:39PM -0800, Andrew Morton wrote:
+Hi Armin,
 
-From: Yury Norov <ynorov@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Bcc: 
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <awuQdcugLFR1NK_5@yury>
-Reply-To: 
-In-Reply-To: <20261128154039.e898002e7af1e8af883c6c8a@linux-foundation.org>
+>> +impl Deref for Buffer {
+>> +    type Target =3D [u8];
+>> +    #[inline]
+>> +    fn deref(&self) -> &[u8] {
+>> +        if self.0.length =3D=3D 0 {
+>> +            return &[];
+>> +        }
+>
+> Hi,
+>
+> this might not be necessary, because an empty WMI buffer from the subsyst=
+em will
+> never contain NULL for .data, instead said field will be set to ZERO_SIZE=
+_PTR.
 
-On Sat, Nov 28, 2026 at 03:40:39PM -0800, Andrew Morton wrote:
-> On Fri, 27 Nov 2026 18:01:17 -0500 Yury Norov <ynorov@nvidia.com> wrote:
-> 
-> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > nr_node_ids describes the runtime node ID usage.
-> > 
-> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > actual number of nodes is typically smaller. All nodemask functions
-> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > on every traversing operation.
-> > 
-> 
-> Thanks Yury, this is a worthy effort!
+Good to know - thanks! Would you be open to me adding a doc comment in C
+as part of this series to reflect this - or is it kind of implied already?
+I'm not super experienced in C.
 
-Thanks Andrew, I'm glad you like this.
+>> +impl Drop for Buffer {
+>> +    #[inline]
+>> +    fn drop(&mut self) {
+>> +        // SAFETY: By the type invariant, `self.0.data` is exclusively =
+owned and
+>> +        // freeable with `kfree()`.
+>> +        unsafe { bindings::kfree(self.0.data) };
+>> +    }
+>
+> This is wrong for WMI buffers used as input for wmidev_invoke_method(), b=
+ecause the data
+> might be statically allocated. I suggest that you keep struct wmi_buffer =
+internal and
+> instead return a KBox<[u8]> from invoke_method().
+>
+> IMHO struct wmi_buffer only exists because C does not define a standard s=
+lice type,
+> so there is no reason for exposing struct wmi_buffer as a separate public=
+ rust type.
+>
+> Thanks,
+> Armin Wolf
 
-> First thought: mainline Linux defaults x86_64 MAX_NUMNODES to 64.  But
-> 99.9% of our users say "well that's crap, let's use X instead".
+Note that the Rust implementation of `invoke_method()` actually takes a Rus=
+t
+byte slice as input and converts it to a `struct wmi_buffer` internally,
+so the `wmi::Buffer` type here was just to be used for the allocated return
+type case.
 
-I guess, 99% of our users don't even know that MAX_NUMNODES exists. I
-think they don't care, and they shouldn't.
+It was my initial thinking to use KBox here, but some warnings from an LLM
+steered me away from this. From my own research, for regular Rust Box types
+it can be a bit of a safety minefield to convert from C types (see
+https://doc.rust-lang.org/std/boxed/index.html#memory-layout) and I am
+unsure if KBox is in the same boat. I also couldn't see anywhere else in th=
+e
+kernel where we construct a KBox from a C type either. So my preference
+for now is to keep this unless someone from R4L is able to advise otherwise=
+.
+If the naming is confusing because wmi_buffer is also used as input on C
+side - would you prefer this to be named BufferOwned?
 
-The real problem is that those major distros configure their kernels
-without common sense check. Even consumer oriented Ubuntu tunes the
-kernel knobs to full max where possible for no good reason.
+I agree that looked to be your intent so it would be very nice to return
+KBox in future if possible! I was a bit surpised there isn't a generic C
+slice type in the kernel btw and wmi has needed to define it itself.
 
-That's how we end up with the NR_CPUS == 8K and MAX_NUMNODES == 1K. In
-real life, if systems incorporating that many CPUS and memory nodes ever
-exist, they will likely run highly customized version of Linux, not
-something like stock Ubuntu or Fedora.
-
-So, in my opinion the mainline Linux makes better choice for an average
-setup than the distros do.
- 
-> The below is unreliable and very approximate, but my LLM's scouring
-> turned up the following guesstimates:
-> 
-> Who                    MAX_NUMNODES
-> RHEL                   1024
-> SUSE                   1024
-> Oracle                 1024
-> Ubuntu                 1024
-> Debian                 1024
-> Fedora                 1024
-> AWS                    ~1024
-> Google                 ~64
-> Microsoft              ~1024
-> Meta                   ~64-1024
-> Tencent                ~1024
-
-Yeah...
-
-It's another interesting topic to estimate the bloat in kernels
-delivered to end users, comparing to what we've got in defconfig.
-
-> I suggest that we change mainline's default so what-we're-testing
-> better represents what-they're-using.  This somewhat offtopic, but
-> wdyt?  Would such a change affect this patchset?
-
-The patchset would not be affected. It switches to runtime number
-of nodes, which, to some extent, helps to mitigate insanely high
-MAX_NUMNODES bloat. The small/large nodemask sizes machinery borrowed
-from cpumasks allows the users who configure their MAX_NUMNODES to
-reasonably small values to have the API optimized at compile time.
-
-I would suggest another experiment. Let's on the system boot print a
-message like:
-
-    The kernel is configured to support for up to 1024 NUMA nodes, while
-    the actual number of nodes on this system is 2. This leaves 99.8% of
-    the allocated resources unused. Please consider reconfiguring.
-
-We can show it, say, at 90% rate or higher, and wait until this will start
-showing up in the people's boot logs. :)
-
-> > This series switches the kernel to runtime length of nodemasks, which
-> > also saves up to 8K of .text for minimal config, and accelerates basic
-> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
-> 
-> I'm saddened by how many instances of MAX_NUMNODES remain in the tree! 
-> I'd love to see that become zero.  But that would involve using
-> alloca() or its equivalents.  I think alloc() is neat but I've always
-> lost that fight (LT), never really understood why.
-> 
-> Series looks nice, applies cleanly for me.  Sashiko said a thing
-> (https://sashiko.dev/#/patchset/20261127230128.111933-1-ynorov@nvidia.com).
-> I'll continue to monitor, see what reviewers have to say (please).
-
-Thanks for the feedback. Now waiting for more comments. Then will send v2
-if needed or take it with bitmap-for-next (or with your -mm if you prefer).
-
-Thanks,
-Yury
+Cheers Nick
