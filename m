@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.26
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795953312;
-	b=x0KMUw7HvM+PDYzIS2c3CHyJj9mVTyxSpiMQCAQAreLKDTr3mVvAivnNLNLketY7X5hV
-	 znl+NQNs4eudwNrwJObio/dVP4Dp7LIEUVKIyFwg7Mr183+O/eu5DCng2fTRYjJgmK960
-	 S4iHlGwerPyNMCLRC7cb84C6CV1jEfd91k/lvExrP3oWIC/MH7MV8YDrZ3imosYrhFAsQ
-	 lPX2Kjc2n1pvS46CQ4zegP6Vs7FjMUsUWYDk4PznpgzkuO1ie5teexelH5WY+7XLvbDOm
-	 g1LKgY+94N2TF9MZukqO89x5gaIzjM3UXyholVmWG81MXmLtebtKPIjSPaOb7TSCXGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953312;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NPd3pZcnQx5BbcBsF+U2e0fQ+sJ9orprp/o65ERE7j8=;
-	b=jq++ezzCNU/IzTC3U4LHw5m8UITIx8D9sir2X6A85Xz5FleXH1zrEgzimMkJKftFzk9i
-	 hcy4lh4yRE3JeaGJrIxe0OZMuCMkiYSCZXK1k2nNJ9oXsqJOE2kLS7tt1JOhea0kqEq0X
-	 oKaKHKC6sDXng4pAxmOs4lzA4ztKGYZER/DEYiaaFymyZsB5uVw1jDKLL14E4MZXqVHpN
-	 y3TrZZLb+qq2xgrkeqNBmpQJcnrG3TYuaUfMq8O9ZH9gnVwHfPu3kNh6d1VdAVXvJajFM
-	 LglwcKaLi114XqMMcjg8BOr3PaXuea75XdzAGnkJHPztpdlBQxyu35EsUGD456SoPmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SyiE+1pm;
-	arc=none smtp.remote-ip=95.215.58.26
-Received: from mta1.migadu.com (out-26.mta1.migadu.com [95.215.58.26])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795953592;
+	b=BeuBXfLRFnZ/QKaGDFt4rtH2NZ0tGAZAcmolay/Ktb3n6Leo7WRjRaEHAq20cSLQLAZN
+	 OEm6a5NOK/iKw6zPIoK0Nobp4bqFItpb413h1NHUjNGIlqQMp9i1cJb/fuTU7qYPRyHCS
+	 jjTCJ3B+ukeM81ikbSH4p0P2678XSnfLivbiiEm0DlZJTlvmO1JP+VuEHWRGIqeCReKat
+	 gtrZjr2PAnmThFszbFFhwEOtWsPw+nLI7Ig7bmisSWaKe4fjf+sTO4Q9uHm+yleNtHuya
+	 1ZvOYqP96hMGw1EUJKf2bCNfAYyz+RDtP4Orf3tnf3MNwPf0FE2mC/JRbhxnR6dyDHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795953592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+	b=fd7LqDJbJGRyPru124XFKkc6YXa+W581/VYvOKQANIZEM8WaBYXRrNRPdMFsEly91imc
+	 Tab4yCEAyajRqCVWYym3CZw09VLfxg1HKycN7HKyYJe6npHtgDjCG+x+rZy23JMop+BIO
+	 qrF6Tly8zz3aAXrlwVdJScxvflRFHQ4o4wtwFZ5u8XOe+fpXiDp5t1m+UkbAtpiAiEWA3
+	 vV4gUh/pj4q49EXCz54iHc1xGcPOXZQFlHenL2Qm8enWAewTERr6ULmylfDeZ7AUAxzrJ
+	 9TaEKBMF6Aw/cCx5ZEYBvSYHpBQKz8B2RaY6re82jnA6tSL58lun8BXWOW8e6cdtS1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i61B73Em;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E083606A684
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:55:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E083606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62755606A33B
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 11:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62755606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SyiE+1pm
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7/dCEs80KnpL2qvEoWoKJkaCdWqNm2JH7cytUNm5OHM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795953307; v=1; x=1796558107;
- b=SyiE+1pmhssC7R1VAMFh/Cmu1Hi0ALMue4v8JB5ZjHJkq3jmxlCFZb8cMDYKtxFLF0aJxkY4
- 3UGnISJlBR2enGzaAHbq8MoxAmfG6/KXdj66LkS5698srlgQoN0TGIfTrJeqgEZ9FDZPP/hEzAx
- 1qm71wneKmJDcLJHKNjAAZ2I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a4e5b2a666657a9a;
-	Sun, 29 Nov 2026 11:55:05 +0000
-X-Mizu-Trace-ID: a4e5b2a666657a9a
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 29 Nov 2026 19:56:41 +0800
-From: Chen Yu <chen.yu@linux.dev>
-To: Reinette Chatre <reinette.chatre@intel.com>
-Cc: Chen Yu <yu.c.chen@intel.com>, tony.luck@intel.com, tglx@kernel.org,
-	bp@alien8.de, mingo@redhat.com, dave.hansen@linux.intel.com,
-	hpa@zytor.com, fenghuay@nvidia.com, babu.moger@amd.com,
-	hongyu.ning@intel.com, x86@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 11/12] x86/resctrl: Add the ERDT CMT scale
-Message-ID: <awwSwTJbyedefLow@three-body>
-References: <cover.1793864720.git.yu.c.chen@intel.com>
- <051539a40e662d6cf0a9f0fd35204f23571137da.1793864720.git.yu.c.chen@intel.com>
- <b880dfaf-90d8-4a68-abef-5c96e8da9115@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i61B73Em
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso6481010e87.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 03:59:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795953590; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p52xxFHU3kSq8aU7/Qo9/eGoF8XjC589W3VcFaofmbj5Ly1sJM12ph0z4iJsXkR5Ek
+         7vmUi9gXrLGUFSrtwRB63LRMCdfLrq685m3nIxCkCRIYT7tQ4i040Br4eeyIF7gxZ1Cn
+         tFpy+WkmnWfFfozB569B9MuB3DT7BU65ff8v6+GpmH/YhvEAF3WEPcUqHWKJbBy/U38m
+         d3bz4WTnk0NyNB5CGbDfaenTClixFGb2wH8Ruu9dmxCS1FMIPnx3yNw86F1XDmL5Uoc3
+         gvyHmT5fW6mbGF48hvb7yde8+MkLhNWzgRR3j9X5g1X4dH06j96ID6XDYpCGk9Le5AXl
+         mqdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+        fh=wwzfpLb07DMLzDoXxAP873nS7s+ehfEiHRj2G2XYM28=;
+        b=I/IYGUMRRQ6C3WXNfOpGEOSQChCPNjltVVLxoIfsXq2G8GhrL6doWM2XNfGcMsJDyF
+         G0WYiiLhqNk+Lt14EquRdCXRgLlTjti5DavQqcbBUEJ8tRDJ86Awcr4IKyxeTMklv2EA
+         egUBhSFpLBQUBASuK72bttMSuVDfya1e8m5x6/z2nEzG6+uRWraGeOaKBewpxPPXkfsp
+         KEhOVJdtqTDX+6EnU18SSfUvNI5lShryuLq/AWOttz/V2Wfd89Nhqof/dD3tNTbBepZT
+         i41GDx9+mzNp6PNN5tUUAPcpHjqsXZ/TW8ZfofFQjTZrFaqm6f5nXbXIO+417rB3xfrp
+         1tdQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795953590; x=1796558390; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+        b=i61B73EmDWizOJCAOhjV7lqx9LUQP/wADV6ozCaad2Sw0TJ+yJCRWnY9W/ywmn2m50
+         py04A1M186B3/nf1XZS0pFHaN1Sso5tT27RNaL1wMyLCd4J+rfykH+nd10x+BxfNbjGt
+         JpFE7Yi66nLF5jrM5NdtAoxSpGYEYXmP5zGqgbXGNGQAijUcIaWEzhfZmQLVmMAtoLz6
+         ByM67awiuWc84hFQo/xXW0+1iayK09dSilG1rX1IsfAm58bO9i1LQm/s7d8DCJjZ2bKS
+         xUycaMvOSfOeT7TdvaJILX/U7ASsTv+hFRV1qLH5o0jeNwy+XGaNAhMfbehzK+0rT1dG
+         pNfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795953590; x=1796558390;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GS3heTgZjZNIzHWC8/h+p9JM76kKPoxEPpKK70Wvii0=;
+        b=LZwQRUeLMya3MwfiNgksRLF4rLOROpApeEPFWWnUbvVwE5vLPOPjVc27i0zBWg/jIY
+         nIZfqQOc0uTkS+bF+P/EbXXhJOfqgsVQeFNKSDitePAcB3SvdQhrTjDQQVXH2/ifHDAb
+         JfWzlIkiSSPCOZZqefPXAbBczyLKlFsP5497v6Julz4+5OFCWuPjHyADKGFZn2p20JiW
+         zKPwJ5NFasej2hVl2tRGCjZ2nTVafK0i0pAy4srhGzP6oFC/XVdXnGNSBkxCQdovSOI4
+         /C+htzFtfh66ql6f2nfS4hVzsEhf2vPB1Gqw3pSm3ifB/nFIVozebTb6fAp7sb6/BLqN
+         sLDw==
+X-Forwarded-Encrypted: i=1; AL+hErHulO1aTfr9JBW+I784x91rOLHQBKuk/xeDCrdJqs7xjLxExkTJPpFE/K2pqFBgFcezdkJj2zDDMqzc9qo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82DbRGQGKi1ZJyrS2XAOjCuMMKUAXVmxuI+XU8SxgxsIDYUr6a
+	Pajwt394YFWy77voaD1wYLWl3Nr8z2asnA/zfWjzy6SzlKxe16MCJBVCl/m3mb+foV6fyMB7aSC
+	LtQAVll83sUimDfQ0gJvRhxmheVeswvE=
+X-Gm-Gg: AZFdTZd/jzxKDm68NMHBTwW68vaJSInEFCcmUXX58OlFajsJvAXKH7TDHkzeiBMWXld
+	B7qbFKoZcDsdMWY65ndZN3HgpM4rw0tllfzaO0wLKPmlR0rtzMt+yx8QovZOvb0IJHqFseJ1fmb
+	1hkFhlgScwuzUEuKIRyDe4VpslaXI+pE/zj+yHBNVMvocgpcjyNknNN0BILKebWFwSlNRGavtPh
+	mAgfrZjwyuhFza1fhgYt4ZARzpF/XBGxAEV/ZvtA2fiY+d+c1cMKCjPZQkPLBOCl5JrBq+6Y213
+	WP48nBkSaDy8td4lnQCc5B6tYP5zoo5tJfqlDOTclsUijStl72YJqzwduhtiUeWVBfHk2OmfXoZ
+	cZQi4qQpKS4z6qDGYGze/fQ8jhLUEM7oO7Sk=
+X-Received: by 2002:a05:6512:400c:b0:5c3:3a8b:9e8 with SMTP id
+ 2adb3069b0e04-5c33a8b0b9dmr2673718e87.63.1795953590261; Sun, 29 Nov 2026
+ 03:59:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,122 +103,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b880dfaf-90d8-4a68-abef-5c96e8da9115@intel.com>
+References: <20261125-regmap-kunit-val-bits-v2-0-81db3b79cd3f@gmail.com>
+ <20261125-regmap-kunit-val-bits-v2-2-81db3b79cd3f@gmail.com>
+ <awbk6Ah554O_Nxg5@ashevche-desk.local> <awbncgC-qNTtr_ID@ashevche-desk.local>
+In-Reply-To: <awbncgC-qNTtr_ID@ashevche-desk.local>
+From: Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
+Date: Sun, 29 Nov 2026 11:59:38 +0000
+X-Gm-Features: Aa3M54pJNmGL7GNHYqoU5uZCBv49Zyhh3_DEdTI7G-WK454LKrd__T2-LMUzvRY
+Message-ID: <CAJsKa+5dvApyOapLg0BU2mBiyoOpNUcK1kSJift4ofiu0j+Mew@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] regmap: mask values to val_bits on write
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Mark Brown <broonie@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-sound@vger.kernel.org, 
+	Neo Chang <YLCHANG2@nuvoton.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Reinette,
-
-On Wed, Nov 25, 2026 at 11:12:42AM -0800, Reinette Chatre wrote:
-> 
-> Hi Chenyu,
-> 
-> On 11/5/26 2:09 AM, Chen Yu wrote:
-> > The limbo handler polls the LLC occupancy of limbo RMIDs and makes an RMID
-> > available for reuse once its occupancy drops below
-> > resctrl_rmid_realloc_threshold. User space sets this threshold in bytes by
-> > writing to the "max_threshold_occupancy" file. The occupancy counter only has
-> > the granularity of its scale, the number of bytes one counter unit represents,
-> > so resctrl_arch_round_mon_val() rounds the written byte value down to a multiple
-> > of that scale before it is stored in resctrl_rmid_realloc_threshold.
-> > 
-> > resctrl_arch_round_mon_val() uses the CPUID-provided scale. LLC occupancy read
-> > via ERDT is instead scaled by the CMRC up_scale of each ERDT domain.
-> > resctrl_rmid_realloc_threshold is a single global value, so one scale has to be
-> > derived from the per-domain values.
-> > 
-> > Add erdt_cmt_scale to hold the largest CMRC up_scale among all ERDT domains. Use
-> > the largest because rounding is a floor: a larger scale yields a slightly lower
-> > threshold, i.e. an RMID has to drop to a slightly lower occupancy before it is
-> 
-> Regarding "a larger scale yields a slightly lower threshold". I do not think this
-> is universally true.
-> 
-> resctrl_arch_round_mon_val() computes threshold using
-> 	threshold = (val / scale) * scale
-> 
-> With an input of val=100 and a sample of scale values the threshold could vary:
-> scale = 30 -> threshold = 90
-> scale = 40 -> threshold = 80
-> scale = 60 ->  threshold = 60
-> scale = 100 ->  threshold = 100
-> 
-> Above shows that it is not guaranteed that a larger scale automatically yields a
-> lower threshold so perhaps there are some built-in assumptions in this implementation?
+On Wed, 25 Nov 2026 at 13:49, Andy Shevchenko
+<andriy.shevchenko@intel.com> wrote:
+> > no? In other words, do we have cases IRL when val_bits > 32?
 >
-
-You are right, previously I thought the larger the scale(denominator) is, the smaller
-the final value would be - and that is not be the case according to your example.
- 
-> If all domains actually have the same up_scale, then that could just be enforced
-> directly instead of routed through a max that is not actually a maximum?
-> 
-> If, instead, the maximum scale is a multiple of all the possible scale values,
-> which is the only scenario under which the changelog statement is accurate, 
-> then that should be stated clearly?
-> 
-> If, instead, as the changelog implies, scale values can be arbitrary,
-> then using the max does not seem justified. 
+> But this question stays for this check
 >
+>             config->val_bits < BITS_PER_TYPE(map->format.val_mask)
 
-There is no description in the spec saying whether each CMRC could have a
-different up_scale value. Let me check with the silicon team whether each
-domain should have the same up_scale in the CMRC table. If yes, let me change
-the max() into a sanity check. If there is no answer on whether each domain
-must have the same up_scale, can we use the first up_scale detected, just as
-the current code does in the legacy MSR-based path, using the boot CPU's
-boot_cpu_data.x86_cache_occ_scale and print a warning?
+No, I could not find any. Values are passed as unsigned int, the core
+formatters and regmap-mmio only support up to 32 bits, and regmap-sdw-mbq
+rejects anything wider. GENMASK(31, 0) is also fine, so the check is not
+needed and only val_bits == 0 has to be handled:
 
-> ...
-> 
-> > diff --git a/arch/x86/kernel/cpu/resctrl/erdt.c b/arch/x86/kernel/cpu/resctrl/erdt.c
-> > index 107d599bf586..3d34e1050794 100644
-> > --- a/arch/x86/kernel/cpu/resctrl/erdt.c
-> > +++ b/arch/x86/kernel/cpu/resctrl/erdt.c
-> > @@ -36,11 +36,30 @@ static u16 first_rmdd_domain_id;
-> >  /* Largest RMID that is valid in every ERDT domain. */
-> >  static unsigned int erdt_max_rmid;
-> >  
-> > +/*
-> > + * Used only to round the global resctrl_rmid_realloc_threshold for the limbo
-> > + * handler. resctrl_rmid_realloc_threshold is exposed to user space as a single
-> > + * global value, so ERDT uses one scale derived from the per-domain
-> > + * cmrc->up_scale values. Keep this single threshold conservative across
-> > + * domains because the rounding is a floor: a larger scale yields a slightly
-> > + * lower threshold, i.e. an RMID has to drop to a slightly lower occupancy
-> > + * before it is reused.
-> > + */
-> > +static unsigned int erdt_cmt_scale;
-> > +
-> >  bool erdt_support(int flag)
-> >  {
-> >  	return false;
-> >  }
-> >  
-> > +unsigned int erdt_get_cmt_scale(void)
-> > +{
-> > +	if (!erdt_cpu_has(X86_FEATURE_CQM_OCCUP_LLC))
-> > +		return 0;
-> > +
-> > +	return erdt_cmt_scale;
-> > +}
-> > +
-> >  static void __iomem *erdt_ioremap(resource_size_t base, u32 num_pages, const char *desc)
-> >  {
-> >  	void __iomem *addr;
-> > @@ -256,6 +275,9 @@ static __init bool parse_rmdd_table(struct acpi_subtbl_hdr_16 *rmdd_hdr)
-> >  	else
-> >  		erdt_max_rmid = min(erdt_max_rmid, rmdd->max_rmid);
-> >  
-> > +	if (domain_info->cmrc)
-> > +		erdt_cmt_scale = max(erdt_cmt_scale, domain_info->cmrc->up_scale);
-> 
-> The above truncation is very far from the check that ensures the truncation is
-> safe. Could you please add a small comment here?
->
+if (config->val_bits)
+    map->format.val_mask = GENMASK(config->val_bits - 1, 0);
+else
+    map->format.val_mask = UINT_MAX;
 
-OK, let me add some comments after getting feedback from you on whether the max() or
-just the first up_scale will be used.
+I will change it in v3.
 
-thanks,
-Chenyu 
+Best regards,
+Raffaele
