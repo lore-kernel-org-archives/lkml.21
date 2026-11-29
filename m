@@ -1,63 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795937578;
-	b=ZA6U7KZTSVlQwZxvT0VLBIn21WoMy9HunYK90rZmZ+QtPJ5MZjBsdwgOTqUx2KXoYmU4
-	 sMQym+xeNmFA3f1dRb8tYiCssYN0clPJl4WlnJWnuNXQ4KdkkuyjS6ozxnqR0wGpq4EnB
-	 ZEh2ANImI43mvujbsV37Zhc87QISnuYhIUpnR9ITlsLlREQ4OGCItc2Pp+kvWPcLsCVTe
-	 P89oWabSLavnOuGO+UZAliu3x5vyxsypcLRC3SaxYv9liPo2046JKE9F2WoEwCKbAgdOP
-	 PnaJ/PNoOOvViWjIX3gF2NLOtnwS48IwzVd8wLhb2mznG4JvqHwsIPE0hjItthNfiig==
+	t=1795937820;
+	b=sbWHsLKOi0+rt7pvkx+oc5e/P+WhR6ZmAyM2ZuE6qGV4ds4f/Gx9ni4rp1a2jcZFUoHX
+	 9yqTWpa1VkWydFp4ZMpNMgdQ036LtP5vGoxi/dO9W5KZ13l48Ii15f55sL/AmKSUF3EaP
+	 iX1u/NJBemA/Wy4CPuloXIQlpet7+aDU1Bonq18/e8D7Yxbu1qchsQup8bGBBwhweIz8j
+	 NyjVdE1OT0L0MLetNpQuJe/ORNvy5FQgCUGfVbZSkG6sNinEzKgFWOcJgn4uXIXLHx9ch
+	 nmatPoaXhGpBWN0g2neQII7dnj0DmlkBYPnuqJlL/BG2bbBBdzBQ8Z+isizKrD6lveQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937578;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uVYW8BankVX4zx4qLJDBJq5C0yocbTv+MKeulxzXSwU=;
-	b=yhMxH7nRsu/Z5wzHgTU+TPxhQubnnPeTOcJ5ASv0oHisLA8fTNMJHV9kCw4FwbnCbLDp
-	 m/4iJXNJYzEEAEHPTYvFPeIXThQkYL9+pqTVAtw9hJWKq7UkMuLDGhNJ791kykxbIfKVN
-	 WCRRl8DOv8YRP1RjkLAN5rrN76vz8ryyieIPldT+KNS4MS2IUEas9Dv/8kfOnYb7cVZds
-	 fzdzPYlRJ2ZzpshRztcGsMJMWRUEyvEV1T3B/tVbd4O20VEWVcVQcUNT6kp4eQVocXWJE
-	 DQ9rYqqK0839H66I89jJWfvReI95ykWoxXghbLtxjY6WVUqt8IZcdMmoAYxQCHcA17A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937820;
+	h=DMARC-Filter:DKIM-Signature:Cc:Subject:Message-Id:To:From:
+	 X-Lms-Return-Path:Content-Type:In-Reply-To:X-Original-From:User-Agent:
+	 Content-Transfer-Encoding:Received:Reply-To:Date:Mime-Version:
+	 References;
+	bh=a1dLIjLNNbrD97va3FbO4TATuCiNDR2HfyZmG907lWo=;
+	b=HvHu8JFsdx8hHYW7b7eEmC1ihicIoIVngX2vueDmc+weJfj76+AKrXD37mg4XkQJ1EJ2
+	 Iho/0K+dqsgrDhbEt/Gpb1f9xX26QD7p3ALEVjdHAF+vyIYbkngYJztunim94X7LeA5HA
+	 YNrc2jO/EppftFahuUXoxSH1R+absR2HzZyX+9diFy57ngxZzVDHvTq1626MOy2d0vglQ
+	 E8H9x9avCvPHiYr7m3bmpNGxmdnEbYfvVISiul3dl6x8WSXI7MmCzHqyhUQvXuV7EOlfJ
+	 1BiVQCmoYMSTut657tad0LoHFhKrQ5taQZJq1e2HhjcRbZPmiT3CVgexgHXKUfCENFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=MZl2Y52d;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1E6FF606A31C;
-	Sun, 29 Nov 2026 07:32:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E6FF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gEVkMGVr;
+	arc=none smtp.remote-ip=209.127.231.43
+Received: from va-2-43.ptr.blmpb.com (va-2-43.ptr.blmpb.com [209.127.231.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA943606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 07:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA943606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=MZl2Y52d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=MZl2Y52dbSI/tROAIxAhhBF0TuE4gyeHKlj8qYyBBTXWoJzzCSyb7s09XOdNkoYKGDtBFks8ZAfFj
-	 GMxUiua2wO0eOD1fbY0i5m8ts0nIB/vTwundKVWuPp9iBvewP8tfI0F5khftpxOFbrYX0Q5Wr0xfs9
-	 0CSFq6kbxF9I1iJg=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b0bd51cde6-3c340;
-	Sun, 29 Nov 2026 15:32:52 +0800 (CST)
-X-RM-TRANSID:2ee36b0bd51cde6-3c340
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b0bd5215c2-ca82f;
-	Sun, 29 Nov 2026 15:32:52 +0800 (CST)
-X-RM-TRANSID:2ee56b0bd5215c2-ca82f
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] Input: ili210x - avoid shifting 16-bit values by 16
-Date: Sun, 29 Nov 2026 15:32:49 +0800
-Message-ID: <20261129073249.1622-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=gEVkMGVr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795937814;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=a1dLIjLNNbrD97va3FbO4TATuCiNDR2HfyZmG907lWo=;
+ b=gEVkMGVrd55r0NrzOztwvF6Dl3ryu3+ZXmHlRTUWfmD1sDd29zdgGbMPugGE8w7OHpuxA8
+ Y0LAxkKXzW8t8mQrymWmj3pazSFXj2DR+/rSnBQibd8aCG1liSNsbxOONAqEWki0PufCF/
+ D4N4Usc7b9d6fVcKWGefaXL4qkDj64Ej5mNZtJ4E/LvNqyCKvY3CTdXaRnWa/UhoVD718m
+ 02LT4iAJG3cxpT6fSsFtwnrQltL5ahPN2IRtmD+lbt+i5WTsMu9ZFoBdKzlRpl7pkf8R4L
+ FXYaxCTcO+hf+T6fsGQG80/W6zwFD7RK0glgp3tTDhkGgTrmz1qBloonjYy/lg==
+Cc: <dm-devel@lists.linux.dev>, <linux-kernel@vger.kernel.org>, 
+	<magiclinan@didiglobal.com>, <xiao@kernel.org>, <neil@brown.name>, 
+	<agk@redhat.com>, <snitzer@kernel.org>, <mpatocka@redhat.com>, 
+	<bmarzins@redhat.com>, 
+	<syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com>
+Subject: Re: [PATCH v2 2/2] md/raid10: Preserve recovery flags on reshape abort
+Message-Id: <d490c53f-01f2-44e3-af60-066b076a9028@fygo.io>
+To: <nenkov2004@gmail.com>, <linux-raid@vger.kernel.org>, <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+From: "yu kuai" <yukuai@fygo.io>
+X-Lms-Return-Path: <lba+26b0bd616+bf38d1+vger.kernel.org+yukuai@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261120111757.4705-3-nenkov2004@gmail.com>
+X-Original-From: yu kuai <yukuai@fygo.io>
+User-Agent: Mozilla Thunderbird
+Content-Transfer-Encoding: quoted-printable
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 07:36:53 +0000
+Reply-To: yukuai@fygo.io
+Date: Sun, 29 Nov 2026 15:36:49 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,49 +71,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <4d13edef-f454-437b-8910-3a905697303e@fygo.io> <20261120111757.4705-1-nenkov2004@gmail.com> <20261120111757.4705-3-nenkov2004@gmail.com>
 
-ili251x_firmware_write_to_ic() builds the write command with the upper
-byte of the 16-bit address and CRC:
+=E5=9C=A8 2026/11/20 19:17, nenkov2004@gmail.com =E5=86=99=E9=81=93:
 
-	(end >> 16) & 0xff, ...
-	(crc >> 16) & 0xff, ...
+> raid10_start_reshape() can fail before it updates the recovery flags.
+> Its abort path clears the entire recovery word, including the
+> MD_RECOVERY_FROZEN bit that dm-raid requires until raid_resume().
+>
+> Keep the recovery word intact when rolling back reshape setup. The
+> preceding dm-raid change clears MD_RECOVERY_WAIT on failure in the
+> caller that set it.
+>
+> Fixes: bb63a7019df9 ("md/raid10: resize bitmap when required during resha=
+pe.")
+> Reported-by:syzbot+8b22a0459202f76b4096@syzkaller.appspotmail.com
+> Closes:https://syzkaller.appspot.com/bug?extid=3D8b22a0459202f76b4096
+> Signed-off-by: Hristos Nenkov<nenkov2004@gmail.com>
+> ---
+>   drivers/md/raid10.c | 1 -
+>   1 file changed, 1 deletion(-)
 
-Shifting a 16-bit value by its own width is undefined behavior, and
-smatch has been reporting it since the firmware update support was
-added:
+Applied patch 2.
 
-  drivers/input/touchscreen/ili210x.c:719 ili251x_firmware_write_to_ic()
-    warn: right shifting more than type allows 16 vs 16
-
-Both values are 16-bit, so the upper byte is always zero, but the shift
-itself has to be defined.  Promote the values to unsigned int before
-shifting them, which keeps the emitted command unchanged.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/all/202112071130.VjoibOrG-lkp@intel.com/
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- drivers/input/touchscreen/ili210x.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
-index 03e4451d6..94e6db4d9 100644
---- a/drivers/input/touchscreen/ili210x.c
-+++ b/drivers/input/touchscreen/ili210x.c
-@@ -716,8 +716,10 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
- 	/* Unlock write to either AC (application) or DF (dataflash) area */
- 	u8 cmd_wr[10] = {
- 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
--		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
--		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
-+		((unsigned int)end >> 16) & 0xff,
-+		(end >> 8) & 0xff, end & 0xff,
-+		((unsigned int)crc >> 16) & 0xff,
-+		(crc >> 8) & 0xff, crc & 0xff
- 	};
- 
- 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
-
-
+--=20
+Thanks,
+Kuai
