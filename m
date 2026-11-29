@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929651;
-	b=ijVB0DTXY2AnTt+NpaaN4mq4GECdeoHal26OnNr0zynt0xk5f4w/xyWbQCUp4ALdftSC
-	 B372aW0Y6Y1JL4cm0s/k/T114taFu3ZZEsN9JQwwWHX/LdpCLV8RWxlRmsRJscbcnHzob
-	 2lZ1y30FnByPgSzMFXdUiAmQL62On5dE1azdnIC8zGP/mjC/gp5zYJuA6cyOaPB3KpBuE
-	 oM4n/EZaT25Jz5z6x1okTuWdeGdVjOjyfWDb2YNYk9T/Qx2VkJQL9qphSFmuANVUct1Aw
-	 AtADUQtv6rM5IeGyHNKw3qx2VvKyvTQ7TU1aCVI/kjiQ53iSxp+tjfoV6bShPhFlysA==
+	t=1795929671;
+	b=pBWdctbqsFaoKz3zcvV1yu27aRcnvHOKU/E/sUQXcImeQ7s/DvR2kyuBu41MK+QjU3xt
+	 3UErRMDmR6TgH+VsElEiXj1bvHz6YSrbmY9g52R7Gs9kyxeIClMi/FWoWp0cuzqQxOREK
+	 uVgLp0RKRd0VuyPo1N/73ZzkI9CbrESvkADbhJ3eWNOEzfqkOSHJRRFpSu+CEn3oX3USH
+	 UMjjCgmqN1zeLI5fDciVBWTl4C6q0gpAeLrQlXs8BzdfQNg+c3+yM5lx+mrroI1YDRAso
+	 3wzC3TKSLjI9b91c0tDr4R26GqCa2Zw38F73HtrfoQvoBSyt07gKMXf1HaFOP3VX7Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929651;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=glI8oozhHOQKwWXCqB2QnK81qL591Bzpx5uW1cdnaUg=;
-	b=bPi7yNM4ZPbnf/4jBVPimE19CreH+TPvRDqQYDAhDZud8enElwx0y/GnZYB/Flmr4KJ+
-	 qN+unhyeJU+969l3plT5MHkYkjH4/CXAZSQACh7c1+SVfwiH56JV07HKp4L7unxPy6DTb
-	 Ks9ePkbU2+nOQvcx6T2cl4uj8pc2SmN154xU7q/NpJalCUv1sqGgTIVkg4IaRREpP1D9M
-	 bGlzu8hWGe+1Hmwj37tzyxOrA7jhR5A2eP5rMeK3ZHMyQeFOcGKRrQJuvvLM0836Nms5z
-	 Xt2TRU60mxx4f7zn+wHfz0hsz/iRDi2AnyyssiA7jQQCsXb4Tw8oQVHX1pMYAqRb+3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929671;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
+	b=nJjgHJatHmRmF96P4jAKYYS6Qr8hBRUrnUtDTDOjNf8zYBKsWVYWDZScTbGVL4WAZrBB
+	 oUd5sI56Vy5h7qxi1yc19XjwBW4O0VQjHZn1OnBp5aAm5dUVTjc5Ve6ppP13CLOOBRPeU
+	 ciZOV8AKhNs6KHROJ6hAJCV+fhyEfq/OHoiDY/i7+w2VrkKJTDHwRnKPE8XcvB81ElXvy
+	 PzE0KtGqRxx1WHOrX7n6SGelwMuCk69sZBeEV8hQvPETMmMDWCSALILCB/1fUxf1ZaB8e
+	 BTR3nvK3cFjWNUstH7vsfy3X0oXMYTVDB91y2gqGambJ7MStBIp1MGWwTLZsW5mMulA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7og5H4i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sKSEpmuo;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BA8606A31C;
-	Sun, 29 Nov 2026 05:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B775606A324
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B775606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7og5H4i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8BF1F00896;
-	Sun, 29 Nov 2026 05:20:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795929650;
-	bh=glI8oozhHOQKwWXCqB2QnK81qL591Bzpx5uW1cdnaUg=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=K7og5H4imQwceD1v/CWRnVgpUM8FkTiHudqPRWNLPSQyL2R/SiWE4T9HGPfwWEKsg
-	 1klTxMS2WAoZrx476m9O124E0LCFCagk0jM6IABquJ4PzvtIeyPxHl/s5fQegS9b4l
-	 30ntSYdzrAQQM9XAuBnWlMtzFfAyQ5KSwkDGDLV5POeJ//CU/QfRWnLBRHYuMYHGwr
-	 MbnffcmLfgvPFpAIpVAnt/zsFoDk5h+kFy72Wjo08+AmYGzfU7zgGM9w6liKb0Sg7+
-	 66ez7Er2aDo1/Y8CZyDVwwk1+YIQw+yu92LQnQxGYOIGCDwTouDLt9rWYR9Y9funPi
-	 ZhXlY/12JvE3g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71921392B1DA;
-	Sun, 29 Nov 2026 05:20:50 +0000 (UTC)
-Subject: Re: [GIT PULL] SCSI fixes for 7.4-rc4+
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <170a0b5727e8d1807ac3da1c26e7e8b103d177e4.camel@HansenPartnership.com>
-References: <170a0b5727e8d1807ac3da1c26e7e8b103d177e4.camel@HansenPartnership.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <170a0b5727e8d1807ac3da1c26e7e8b103d177e4.camel@HansenPartnership.com>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
-X-PR-Tracked-Commit-Id: efd68f17acca65f581b9f2fa9ba50c8643ab544d
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 4f069ab1ec243e6b60dc438772905855c60774e8
-Message-Id: <179592964900.2172772.9663948481819449219.pr-tracker-bot@kernel.org>
-Date: Sun, 29 Nov 2026 05:20:49 +0000
-To: James Bottomley <James.Bottomley@HansenPartnership.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Linus Torvalds <torvalds@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, linux-kernel <linux-kernel@vger.kernel.org>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sKSEpmuo
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b0dba37a7fso75817487b3.0
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:21:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1795929670; x=1796534470; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
+        b=sKSEpmuoSFsWKDtGmE/XcZCkv5yxPVs2BlVr8sYHY6CQHB4NQTId9Fnza0zbwAom5z
+         8exhETtUsY8rzRvxANJIDaNVs/qVQEv/s9WbFjveIWWXh/qfacGlImoKCcS+q9jahZnv
+         4Z/gTB+VZvmeCzlGl0d5dYS6PL5r7MvYn+zaU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795929670; x=1796534470;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
+        b=vUioOA5d6Msz+8EooHbTex+TiUVH2zwDaR+bH/gTbiWWzQraoR1mq+5tgX9McRyAjC
+         sme4/ZxdZXJcAQviVbKdeHqk4abflX0eLm9X7SifYEcPpqLWE67+QBaZU3Fz4MBPIyTZ
+         6SvV5NN4xrRYZePhGz450cC4F3+agdDjCDhCZbRl1Fq9LLBt5xvUHYdVHHoSQSrkGVVN
+         t1+ZokL3nv9eFfruV6+xNy6j3az9zshOZn8MtyGWT9IjW+GeyzZ8q2jgu3WdnNv2Lou1
+         vkA8VzMQbnqC9LQIjfhaWQ77UHDTA8SJENKs4MQCtoT7STiL9+MsKTbkwHzuHuDnCx4z
+         B01Q==
+X-Forwarded-Encrypted: i=1; AL+hErEunLjs5+zeJYnoKzzCASHB1mhYxV8rQWOx8KQe3fu1Nf3Ee424daVznL2eUu8aAmD6NNZkPoLKq6tQRug=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82qaEIqNT4ug0ZNjCmcj/UKcyNy78AZLTtGVn5it8jlWDf8Abz
+	E4KOsYj+RuiZeMcaPPfLXz5Y+/PH2EdH7I5NLJRNXXi7UHWM8aI+sK9UB6Z76SABTzc=
+X-Gm-Gg: AZFdTZctGb1vQu9eKmtOVJuJlGyD9l9LFPPFAyx3bkSGFz6rw75auv/KwbZNv0kcEB0
+	zwM9VB6RniRd0ynwlm5DqnQOpqfSsO3Jh5+y9qBdrjBQCqKO7yYHC7xS2Xqzfd9wJ9SMP2T0WYB
+	eSw00CpWICBd8LK1X5oYNuCJFUpjrM31WIjBMMxSXJATScpJDG4mFFf3x6W4mLC6BfWidtm1vGO
+	mnoZ6WzfN507ZMF64ugoKqV4hOIcbo0548ezf9KQY0e9vTgsn/8mH9Lai4k9Q2owiCmrfeJp4OG
+	WcHs8cSRpg3ovkSZ5YreoXxSEOnCsXpEfsL0U4mOXBXk0TMM3/SyKWdRiiepkLLmTerpuz5ZUKf
+	xyaeNP0NBmDSbHU1l+TQky1WQTqsuA5K6wR3yeVvyzIngiu+8u+IZV+Gx6mDDMBcWCnzg4RCGMj
+	UbORmtAWh9H11LOINLkI14XbSjNj9dt2+VtkAPunLl5EmoMPBYuRT1mLlhKb1d7BBbPEksn6Fnj
+	BL8DTum3BFfvQ5Cx1frHYrIwnH/XSNPgL97s70qLrJTX1OxamdpUK4whaxmsiNV6Hy6Or2FPIqG
+	LUkIDc6d8Q/oMJpduMQvd1Y0UirrKTFMyz2kbX2P/rWv2ThLoVjwQK+EODQgeXAMNhihthYYefg
+	0F3nrB0S0RfJsHCJsePKsP6Qxnj3z8beacZaSdX/XPAlp5hhcVNp5EE07dsdjJQp8Yppfu+qcZl
+	vcu54pWqkFlk/8aKZi0xOjjVbkEanZeWQ7j55UoYQL7dA1IVqBTKTLFwk0P0EcR5SjvlVtGvRLO
+	V2mYW2+F1fCQOk5Rbu0Gjo=
+X-Received: by 2002:a05:690e:4503:10b0:67d:a0e0:1c8 with SMTP id 956f58d0204a3-67df4425b61mr7314888d50.40.1795929670176;
+        Sat, 28 Nov 2026 21:21:10 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33a1cddsm13609703d50.18.2026.11.28.21.21.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:21:09 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:21:06 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Marco Elver <elver@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
+	GONG Ruiqi <gongruiqi@huaweicloud.com>, Jonathan Corbet <corbet@lwn.net>,
+	linux-mm@kvack.org, linux-hardening@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening features
+	at boot
+In-Reply-To: <CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
+References: <cover.1794506262.git.chris@chrisdown.name>
+	<CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
+Message-ID: <awu2Qux1XD5TsFp_@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +103,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-The pull request you sent on Sat, 28 Nov 2026 23:43:11 -0500:
+Hi Marco,
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
+Marco Elver writes:
+>One thing that users may want is an "all off" option, similar to
+>mitigations=off, should they wish to get max performance back with a
+>single option. So you could consider slab_hardening=off. But at that
+>point it may be more consistent to drop slab_buckets= and
+>kmalloc_partition= in favor of arguments to slab_hardening=, such as
+>slab_hardening=nobuckets,partition. This would mirror mitigations=,
+>and should cater to the usecase of slab_hardening=off to get max
+>performance with a single option.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/4f069ab1ec243e6b60dc438772905855c60774e8
+That makes sense. In that case, in v4, I will have slab_buckets= and
+kmalloc_partition= go away, and slab_hardening= will take "on", "off", and
+[no]buckets and [no]partition as a comma separated list.
 
-Thank you!
+>But I would not add options such as 'light', 'full'.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Agreed.
+
+Thanks!
+
+Chris
