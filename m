@@ -1,77 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962907;
-	b=fA+uCP9MbwUX8zmQ6mhMdk3DpJT6yaypNTnEHj3io7a5ff7uqxVSy3ozVk8tjxh/7PaT
-	 p7xBMC48XsI2NvAPp7Vy4Gf5zhxMZj+b2hQuRlggkLJCssrpgVmvoY0KPIjwPOFswPYYY
-	 TD4URsEy04UWwBHtvd5xywHM7HSipylqLq/LEG8Eql0JOq3eO0IinB+Wh7L36/tYn3V7k
-	 sMKFT0OcHSsG4HbfNqMIkZ5z+B+17K8xlrIY15lftHYlEe4RX4nGvhhcenMPAP76T2Elw
-	 JlVzx6cKfNxNppOSDcO2+h7rd0eKjOzOxo1Wjfyarsui7n241RnaoP+xg8ZChkYdfHQ==
+	t=1795963098;
+	b=HePDRVKaykrrQFaCjXavi4XwZGUaxGcjwf1mfJBcDM4GcBGEmge9h3PBXY+92f2yl2Tj
+	 Ocj3r1V/b6rLatQhxrGnITdc44oAJKMfmxAHJ6Xe92NcNNaUd/kQpIBcVa14+RK0G+wWc
+	 w+ZuyI/Rgsket7fMwqa7NhfYy1npSuX9pF7vUOdlRdt7wQmAYUUrGJ/lRBRKFkfDp30Ab
+	 AajzcS0d5y2j6g0owRZEBfcp80ylIecUcTBFW2eZxbBksLythGrqBGzEEckXywobYg9js
+	 qCaGq9Eo9FvNG6iYzBIho9wJQKfubJDDiOJZ1ZeyHeqwtVf0ebvG7LxarArGkMufR+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962907;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=4XqKpHDVIW//GOjN+vmnrmaSZRwkXWAG2z52MCk+s08=;
-	b=0fOrdVoE4GGni+l5rf6hVomHRQOlPcYBcTMbcgJAZJYcBdF3dJ7HsRmEef2eD349e8KL
-	 BEiE94TmJxL7rIGNlohxGw9ShEszotGZtpmZEMhLOVdyw7hEmScA0WCJa2ZjA4uaPbSQq
-	 scpWmUBRljbGNzPVFR7veS3LeXjZGWKQ+rZOVA16ILlXNww8GNQa8jGxjS+1KoRiUeBoa
-	 +HMWA7Q7BPYP5jRnpklKoJhAzjp/IUNV8kuFnZ4Ty6ltmRO5l/nz0/RWHir4m11mbdd+E
-	 AdEGjItasCn/af1C4oZCslP1KUzJr/QpjwW8fOMZYIUps40oDheSJpiRY6F+VmRBJPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963098;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Gin5/KfH+jOm6xY9XkE7jURmmwF2/kFm6zkovVy81jE=;
+	b=QfgbYAoBwpHxHsLq+JwnBnubM39byPSQcPj56PlkbrDh7DOh1Kpp0ZbW/C1UuG+6VHjb
+	 oIqu5vZWs0r4xz8ZszxopE2sqTR/QGfnI7PklkJxZI/UpQ3kMSrkE7/epBWJaijxiq+Hy
+	 mavFuN5BrZ6RiUQIlQB8MWEXqs3Y1G155jJqxXT3eU457JRu5/SQtPHAe2zJZsAtxQ0/q
+	 TZKwKsqI1lSWGGtiGltUyFj5qDHLbZKeC8vmvSpmnBD+8inbdyFbfott9oe/a6S7wtqk9
+	 U3UeUyZPzURa1qmV9jbfOJ8qdcfqmd/HHNq+1S9lHRps8v/lSpnaV4WGaiwSC4BFaiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aN2M1x1x;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AsH1oWZ/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55484606A327
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:35:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55484606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E429606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:38:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aN2M1x1x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1795962905;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4XqKpHDVIW//GOjN+vmnrmaSZRwkXWAG2z52MCk+s08=;
-	b=aN2M1x1x4J4A/JmGDf2irXa3lfGutCbUnHJI03iCMzO+Nc2jC9vcSQy9F8doqVZNxbyCbR
-	bidOkptA5y1obWw7hv852dMzeWiI7O33GTX8o7ziuBOcPtMhCx6AoYmCu+UYW3cYOYUyoA
-	HEbS0T5ChainCEePdLVXwRUmKsVfilo=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-272-e0PgZ0xcMOiUnF-5Z3WYcA-1; Sun,
- 29 Nov 2026 14:35:01 +0000
-X-MC-Unique: e0PgZ0xcMOiUnF-5Z3WYcA-1
-X-Mimecast-MFC-AGG-ID: e0PgZ0xcMOiUnF-5Z3WYcA_1795962899
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 915A61800351;
-	Sun, 29 Nov 2026 14:34:59 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id E719C1956055;
-	Sun, 29 Nov 2026 14:34:57 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Sun, 29 Nov 2026 15:34:59 +0100 (CET)
-Date: Sun, 29 Nov 2026 15:34:56 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Avi Weiss <thnkslprpt@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] signal: explain the still_pending check in
- dequeue_synchronous_signal()
-Message-ID: <aww4EJVsvlUvzot7@redhat.com>
-References: <aww3-2LIfZqiIWMK@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsH1oWZ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195351F000C1;
+	Sun, 29 Nov 2026 14:38:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795963097;
+	bh=Gin5/KfH+jOm6xY9XkE7jURmmwF2/kFm6zkovVy81jE=;
+	h=From:To:Cc:Subject:Date;
+	b=AsH1oWZ/6AILWJeubfcegHFw7nU992PSq7hFY0Pmrfp4IwCCZJJpmvtNsGtvANz0X
+	 n8GQIzGpv9/ysywgI0CyEijm6Mj+OPgHEFjZZxhA/pxjjtifL1oj/EyMxb5FY1UKQG
+	 FK65Q+mHpzPpXXGAzYq9vCjwxP/u4mQMFAH00dceClkQxRm1TtRQrSd7ZzGo7zOAyb
+	 7swYRariMKV5+u1jnY8xsnOZc/wUoI2K9ORdtohwIlS3iNAdYETxJExsHX0q/6fP9l
+	 m/I/QHUq9inm854tqy/f/Yhvr2gSpooZYQ/zO8giK7Kktc+dYFTjyqpK4uyrhZ2Y6E
+	 HgI2xgk/3CUFQ==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: akpm@linux-foundation.org
+Cc: hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	mason@kernel.org,
+	david@kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	ridong.chen@linux.dev,
+	yuzhao@google.com,
+	"Barry Song (Xiaomi)" <baohua@kernel.org>
+Subject: [PATCH 0/3] mm/mglru: fix a few reclaim issues
+Date: Sun, 29 Nov 2026 22:37:56 +0800
+Message-Id: <20261129143759.96221-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,41 +71,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aww3-2LIfZqiIWMK@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Transfer-Encoding: 8bit
 
-The "still_pending" logic in dequeue_synchronous_signal() is actually
-correct, but looks either unnecessary or incomplete: it is not clear how
-we can find another siginfo with the same .si_signo < SIGRTMIN; and if
-this is possible it is not clear why that siginfo can't be queued before
-"sync".
+This series contains three MGLRU fixes originally proposed by Chris
+Mason and passed on to us by David Hildenbrand.
 
-Add a comment to explain both subtleties.
+The issues addressed are:
 
-Signed-off-by: Oleg Nesterov <oleg@redhat.com>
----
- kernel/signal.c | 5 +++++
- 1 file changed, 5 insertions(+)
+1. Reparented folios becoming unreclaimable due to generation accounting
+   falling outside the parent's [min_seq, max_seq] range.
+2. A potential deadlock between reclaim and compaction when isolating
+   folios.
+3. Missing vmpressure notifications for global reclaim on cgroup v1.
 
-diff --git a/kernel/signal.c b/kernel/signal.c
-index 482db380a498..e744bd146e80 100644
---- a/kernel/signal.c
-+++ b/kernel/signal.c
-@@ -695,6 +695,11 @@ static int dequeue_synchronous_signal(kernel_siginfo_t *info)
- next:
- 	/*
- 	 * Check if there is another siginfo for the same signal.
-+	 *
-+	 * sync->info.si_signo < SIGRTMIN, but posixtimer_queue_sigqueue()
-+	 * bypasses legacy_queue() and adds non-SI_FROMKERNEL SI_TIMER to
-+	 * the tail. It can't appear before SI_FROMKERNEL "sync" which had
-+	 * to pass legacy_queue() in __send_signal_locked().
- 	 */
- 	list_for_each_entry_continue(q, &pending->list, list) {
- 		if (q->info.si_signo == sync->info.si_signo)
+Kairui and I have reviewed the fixes and made minor adjustments where
+necessary.
+
+The series is based on mm-new.
+
+Chris Mason (3):
+  mm/mglru: count all generations as evictable
+  mm/mglru: test PG_lru before taking a folio reference
+  mm/mglru: report root reclaim to memory.pressure_level
+
+ mm/vmscan.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
 -- 
-2.55.0
-
+2.39.3 (Apple Git-146)
 
