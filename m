@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977660;
-	b=TeOIHVLdM1Egui1FTpQ1YzLI16UBmL+3yj0BpGkpBb/esPhMELzzCuwtQPYi+ndyCaKv
-	 TH09dV8jeIzObqBIvMFCVE+m7QeHVJx2VfjWnMXK9laaWFM/DvH9l7bIamwaQzfAFaMBC
-	 PhulsDv5i2F+bhe4gJ9f1ToJ0BKnfEC44mlhljl64Kol4KVWy8jo4IxdiAy6Fd+npSLIV
-	 EP7FJUIUrikzBVdn1zl/NaRub3eHod7LajG0/KH8Mnar6FHFQTiqEm1G2UU12HbBtStHi
-	 d/lqH86j5TH+4ewsWrws22RcSibUZC5A7mCjDFLth4Mu9i1bDxWFV1HvoVlpgB1LFlw==
+	t=1795977662;
+	b=SdymKXWY+/67kZY+QRDCtKORAQQidfxuO/3uuoolDfv5MJP96F928qRjkFJKVzj9HiGJ
+	 GAGQVNTEPNI8jf5YOAQvYt8Og0fOygyxeNyuzkQfRU+qNVccKc5cr2IRn8DNMgBXHd+hI
+	 rYqT369ZyKXzwZ/YTL0paKkxGx3bcsRytpdgJ1vIafLJQTy41ZcyrJ1stQ3HsMmMOYWWn
+	 j6J8yUud+3MvTX29sL+vxyFe8jC8CUTq/YxQ4ElsORGQOIYb4bkWzFhzIniNzI9OWyXbx
+	 7ebSp0xhFmOKnL/aim/QAiP4349+5agwsrYEHI2qyyjf/Nlwb+CABBjW6vs/V+Ong7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795977662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TKmsryLjaCINbIHNj2eSJ+s8a+RI0fxs/2DIWYQFwgw=;
-	b=jmHQ93oz0RAs2SjYmJ7uQGIQIBtKCUOCmrb3WcMOwZa857bUl69qG+tJdWfWty+QnjS2
-	 J6do/9APg7q0DRy7IfpqSMHF5xBBgJggnodfo+MT4+GEv43eDHDGdM9nFbdqPx8Rco0Vt
-	 EIQakBW1hmuwJZ825wMiSMXwn46ruyigJ6MlqWuP74wdgtAlCYaikdzdan9vtFKuvHFgI
-	 k65OlnQp3Fot3iqn2beDpNroODysQuvIy2VCJHXYb6aXanDRknsAJIzRcWfKGClmolFpf
-	 kFyO1O9aVKkvnx2avhoxhQAhbcZaw9MlvOdrT1a4pqykxCVdeUPfukvZdphkI3kghVQ==
+	bh=7NLHQnsM/ciRXsDny785tvb8c/0BWd82Bo95cTLPDbo=;
+	b=ArlBeUKyHGi1mvruE6JMZ0ds1pMOkotdqt97g/sMjGR4EljsXF3uvtdfUglUh6gwEbR4
+	 7pv87WKeSQ1asaY9dgLy6u9aJQFY0l8XUD8IbVDtn/A6y+yDaAjhAEZcAF+Heb0Ib8H77
+	 /r+Q/4QEiLH4Yxc335YkjBC+yHkCKkF2hMmpX8+ucSjLut5Bd/KB0STJmkN0ercXMB1dZ
+	 ziSJvZrynhB7w3t+uszHWhxH7qT49hYHnnoKlCIcgSPPUgzqWz2f+h8RQCoI9mI9QCUfJ
+	 sTWRYOcg1h4rGSEGxxJLdKk/zQcBQFyG4HvxV4tfu322ualtW+Q7kEKE8NPKNlHCJfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=layalina.io;
 	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IkS1lJ2Y;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g2lPkP14;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08605606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08605606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91527606A33F
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91527606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IkS1lJ2Y
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so47181845e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:40:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=g2lPkP14
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so76481065e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 10:41:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795977658; x=1796582458; darn=vger.kernel.org;
+        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1795977660; x=1796582460; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TKmsryLjaCINbIHNj2eSJ+s8a+RI0fxs/2DIWYQFwgw=;
-        b=IkS1lJ2Yg6NDncPEBFRLWr8gGRgTQlOUJpLbgmr8eXbfCRb1BOUaKxJ64ktEBmUDYk
-         mhgATG4UrCilmBBJaS1ots+P7GHu10HnoB4FX9inoz7T8pcj8HHVuFZMmCXDPxBdZx2M
-         6rxdtIxNHNjERu9xkq7gpBDsOIylic/Pwas/++FW9NJATPi9kYFKCXNs/VWBn+TXR8L1
-         FsAlgjg8Uf5G426qkTwKPOiUH4jBiyVrlJ2YDcabdY4CD6I/2TL4r6yPFB5ndiaOvbLS
-         9f1GhtSsAvluCKsgukH8EqLgWn22VXNAuBmE/rLfBc7aUe7MiRPOoR1aiUl7lKh2ILlr
-         ZVVA==
+        bh=7NLHQnsM/ciRXsDny785tvb8c/0BWd82Bo95cTLPDbo=;
+        b=g2lPkP140cYO5ub5flUNd2ycOlyqlEWUmKUAqzaiVauBeaVbXh54bUqypvFTchef7I
+         wYkQ88AObyRoWHa850sUJxrTND/ukHcfawCEXx7h1h5v9TlgVx6BI3eMcxuA+zw7OLmk
+         NSwN4sGisHERUICFA9aYlZ9Tfu8Li+SN8t2o5497AxvCi+LpvjcfGnDZq8MAWQ4HY1Eu
+         lpeI8n0OxqJs/3b0kq61EBradad63zQlKGaZ/9QVxRtKnOYSCJUFlctsyzR8SVCABpFH
+         sEPl8vuFc/sVTl71DrHWJFDe57P6xxyhBwMOUB69Pjw7j+41Xug84Cd+oNyVN8sKhahK
+         eUfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795977658; x=1796582458;
+        d=1e100.net; s=20260707; t=1795977660; x=1796582460;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TKmsryLjaCINbIHNj2eSJ+s8a+RI0fxs/2DIWYQFwgw=;
-        b=kfH9lmlFF8Cb+7uVFpt2IXxlD6Vyn4KvE5+3q9P7+vkbXJfSY6fFDZg0S7lNPoYvUt
-         5Ibx46Cwc6DSN2AbcRuOmbiGYxSSGTVaiu322uk/MXUlVC+xi7sCI2xyfAvyNGudGMz/
-         SW6KgySPUIZycy1SHs9TYYnpEE1nO+G2NzR8tjXSahP3AhDr4iAp0TY1A5cgADlznUAt
-         hUMzqGxr93CX0bxyUWXHmOk6rY7dKdAIc8OSkekjrqAw8n2k9IaPsMHEGFWU5IedH4gz
-         O4zE8OrCuwn2kfbqqZtU1ReSuh4mj73W4Zn7ycD82AVjMoFSvT17B1wRWmabzLCWN657
-         QV1w==
-X-Forwarded-Encrypted: i=1; AL+hErGxvtZL3T95Z5+RMLo63zb9faItTn1EObGpnhBmVRHWbJpotq6MnJY35z3EOEyDG4GyO9RM4Ek7O8BHZz4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/t6lJYBJxJZzmuH1fxCglXrUO02tOsL+TDSt7UQDxM7tVt12FT
-	BaHnkttq5qqhdEgOGxhrITGzLUt91T8kAgB2CZoSGO+tWI9kdT953jw+OgJk84dm2do=
-X-Gm-Gg: AZFdTZdIypVB8yXFjp54hh2GvIM/x/yHCOyjhEVkU6lnBOOJosmnPxG7fF8qt5LncFV
-	xJ2PuGvlc7mzbUR8vl7rKzOpHtdNSvlSax5XJ3Vq+E0942xYRd+wmbWI5j4YOsWE+FuITYsesEd
-	TJLy92uU14NJwfBb7Qus/KOD82qnT8tNu8XJIwSjnkShavSMg+47LGk6PYiGEcpMZ20TjdxYlWU
-	SfjvwY2r9lWC2WFmiXCvPYQL9iO301YyVRdfiCV/dbNH/SuuajOOPKT7uWf/7dLhQ5YxAJgz19w
-	FMjxWX8bh3apYnsQdSWjogDjD7XeZQ4KC0EOakJk3ROb2LUGCPNFox7Xd97QeVRFFeIpLzQBtN/
-	Hy5L5L/4kywBskKUVM1t/QT+nF3adzrd/he+7Jx+fMR8MCoAJd/0PsTX4qnP353UGYSrTqGMrsz
-	u3XQhGNqdEyJe++jSjBhTgL0RY0rWRlm5U4nHApijGxdscjf8c6Ub9fht+ZdlWjBvVSXSnHLfdn
-	Gnb6YHcww1N5eOwfGKLDuwNqvuSYi5GUF6T6mCI2qeAk4A+cqRyRpYyY6jIVNUmuBsAJ9iJxfis
-	NY5qWRHvLPKDRuqHroXhmT7UY2kPioop0jt0rNBs8AUOJU4GK1b2e65pBuQdhdnBGso4k24gjoy
-	WxZtGDTI9
-X-Received: by 2002:a05:600c:46d3:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bb88812200mr672068585e9.17.1795977658241;
-        Sun, 29 Nov 2026 10:40:58 -0800 (PST)
+        bh=7NLHQnsM/ciRXsDny785tvb8c/0BWd82Bo95cTLPDbo=;
+        b=l6Bta7bdhVmblf+OJnlJDStY1SxelQXjFtXuQFmqZ3O96qLIBc2d95Orc7eEvwaVyI
+         jf8GbLpr53uDiN7LiE9G1yZdVFnLI9JEcaCK4Bg3QceCtp6PDu1HYK2PnUkBA31IIk05
+         /0d9KqF2KjGtRJe8wyLlVY5vTO9aG/8b4mZSSvg3a/FbH8gH2yN5PjfB7mwrUdSMIqsj
+         BohlhyXrUQadaNIekGo4KcKLJXhJ926nLlyS/9tZgzSOdOD7EJCwYvSwK2gKho6iJp4g
+         j/+2Ra5wmocScN2yWd5EG3mC1PUzqh/4jewvt9xeMqQb8SY60xhdGHnFF234fHturlwj
+         HRkg==
+X-Forwarded-Encrypted: i=1; AL+hErGeiW2U0GAgj4gaXXj6G3eTwGrAA1PhTHgRCFWr96n8gFHX3UTOS17ZPR9qiJXzHDkKDiA4kp1BwsP5buM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+hmIFE6+wxKpQrwk+AdWIFHm3HBAxJlRmJNtclL7z9ZuoyMkl
+	ENu4F1TJTZPH34fygSAzGBCFy7DaHiJXBbQ94Yiuc/4cA1WbggfAt+FePUhhcmNgyko=
+X-Gm-Gg: AZFdTZdkJ+z3gUd4DYqNUu6jICTLvJ2xZSxIwgh4VNP3KIvotNXVGxPP062mTYkSU0V
+	xZAWNcL67qLZhXU59GbAe3hZX/+9gKV5tEem8NtopKC9/Lx7Wdo905OaxkiR8aLQ66ubRE5iNIg
+	zltTjZLd/NjWQEOaR5bwZI2T8lhsobyutymIzXJKUKFktNhU4XJ+uZ9DvbFx5frPKvqFnxP0W9r
+	qn+FJn9osl/aDK9GT1uDV0lDCRCCKGNbtEg8yciy39XwCfpXQvKTOJxQ4Tzumb/s4jIPdztHsRQ
+	Zl9akuqKUYWisaJUUSUIA2ye4hKiYViNy5aNQRcl9ec/6oZ03RBlKsr5ZW+J2EUGbUxAR8yGnzv
+	sTxMeXQ+UJF5ml4LOaRLF6D2uww0je0IzwTECuup3IG66yTKki3SFiKYLzcW2PTVIs+bCrBt7dB
+	FhvHD9PDDpkbyFJrHCSIqdkZiAZBGoZRIX/lq7qIt8jMVPhhPT3BagKakuio/y/cLHJH25xu0oZ
+	VF4O6GPN23Ty8RgGuNLQzDxDQdpAcl3SNQwCebu2ggPD//LiC5orxpmk4OIGzrP2Wkneh4qLrt7
+	wstpfPAb0yiHHKWYbYjAFAkHWh0Zdb1Ve4C1mc3Rt7kYwB28SeIhvSKPAbnPqz6jk18atN1L5f1
+	DNEU+gqfV
+X-Received: by 2002:a05:600c:800e:b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bb8881b9d7mr644418875e9.19.1795977659889;
+        Sun, 29 Nov 2026 10:40:59 -0800 (PST)
 Received: from aerith (host109-153-232-219.range109-153.btcentralplus.com. [109.153.232.219])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm490361645e9.1.2026.11.29.10.40.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm490361645e9.1.2026.11.29.10.40.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 10:40:57 -0800 (PST)
+        Sun, 29 Nov 2026 10:40:58 -0800 (PST)
 From: Qais Yousef <qyousef@layalina.io>
 To: Ingo Molnar <mingo@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
@@ -90,9 +90,9 @@ Cc: Christian Loehle <christian.loehle@arm.com>,
 	linux-kernel@vger.kernel.org,
 	Kayra Cizmeci <kayracizmeci@gmail.com>,
 	Qais Yousef <qyousef@layalina.io>
-Subject: [PATCH v9 1/3] sched/uclamp: Use wrappers instead of open coding UCLAMP_FLAG_IDLE
-Date: Sun, 29 Nov 2026 18:40:50 +0000
-Message-ID: <20261129184052.15594-2-qyousef@layalina.io>
+Subject: [PATCH v9 2/3] sched/uclamp: Move uclamp_rq_{inc, dec}() from core.c
+Date: Sun, 29 Nov 2026 18:40:51 +0000
+Message-ID: <20261129184052.15594-3-qyousef@layalina.io>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129184052.15594-1-qyousef@layalina.io>
 References: <20261129184052.15594-1-qyousef@layalina.io>
@@ -107,92 +107,252 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-We already have uclamp_rq_is_idle(), but it wasn't used everywhere.
-Replace open coding with the function and add new wrapper to set and
-clear the flag which enhances readability.
+Fair bandwidth control can dequeue tasks without going through core
+leading to partial dequeue and corrupt rq uclamp state. Fix the problem
+by moving uclamp management to each class enqueue/dequeue path so that
+the accounting is handled by the class like nr_running.
 
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+Remove the sched_delayed guards from uclamp_rq_{inc, dec}() since we now
+react at the appropriate time to do the operations and no longer need to
+care about this detail. With this gone, the flags parameter can be
+dropped too.
+
 Signed-off-by: Qais Yousef <qyousef@layalina.io>
 ---
- kernel/sched/core.c  | 14 +++++++-------
- kernel/sched/sched.h | 10 ++++++++++
- 2 files changed, 17 insertions(+), 7 deletions(-)
+ kernel/sched/core.c    | 33 +++++++++------------------------
+ kernel/sched/ext/ext.c |  6 ++----
+ kernel/sched/fair.c    | 12 ++++++------
+ kernel/sched/rt.c      | 10 ++++++----
+ kernel/sched/sched.h   |  9 +++++----
+ 5 files changed, 28 insertions(+), 42 deletions(-)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ea89471d4743c..0062df1fdaaba 100644
+index 0062df1fdaaba..770fa669e8494 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -1654,7 +1654,7 @@ uclamp_idle_value(struct rq *rq, enum uclamp_id clamp_id,
- 	 * max-clamp.
- 	 */
- 	if (clamp_id == UCLAMP_MAX) {
--		rq->uclamp_flags |= UCLAMP_FLAG_IDLE;
-+		uclamp_rq_set_idle(rq);
- 		return clamp_value;
+@@ -1894,7 +1894,7 @@ static inline void uclamp_rq_dec_id(struct rq *rq, struct task_struct *p,
  	}
+ }
  
-@@ -1665,7 +1665,7 @@ static inline void uclamp_idle_reset(struct rq *rq, enum uclamp_id clamp_id,
- 				     unsigned int clamp_value)
+-static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags)
++void uclamp_rq_inc(struct rq *rq, struct task_struct *p)
  {
- 	/* Reset max-clamp retention only on idle exit */
--	if (!(rq->uclamp_flags & UCLAMP_FLAG_IDLE))
-+	if (!uclamp_rq_is_idle(rq))
+ 	enum uclamp_id clamp_id;
+ 
+@@ -1907,13 +1907,6 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
+ 	if (!uclamp_is_used())
  		return;
  
- 	uclamp_rq_set(rq, clamp_id, clamp_value);
-@@ -1918,8 +1918,8 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
+-	if (unlikely(!p->sched_class->uclamp_enabled))
+-		return;
+-
+-	/* Only inc the delayed task which being woken up. */
+-	if (p->se.sched_delayed && !(flags & ENQUEUE_DELAYED))
+-		return;
+-
+ 	for_each_clamp_id(clamp_id)
  		uclamp_rq_inc_id(rq, p, clamp_id);
  
- 	/* Reset clamp idle holding when there is one RUNNABLE task */
--	if (rq->uclamp_flags & UCLAMP_FLAG_IDLE)
--		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-+	if (uclamp_rq_is_idle(rq))
-+		uclamp_rq_clear_idle(rq);
+@@ -1922,7 +1915,7 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
+ 		uclamp_rq_clear_idle(rq);
  }
  
- static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p)
-@@ -1958,8 +1958,8 @@ static inline void uclamp_rq_reinc_id(struct rq *rq, struct task_struct *p,
- 	 * Make sure to clear the idle flag if we've transiently reached 0
- 	 * active tasks on rq.
+-static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p)
++void uclamp_rq_dec(struct rq *rq, struct task_struct *p)
+ {
+ 	enum uclamp_id clamp_id;
+ 
+@@ -1935,12 +1928,6 @@ static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p)
+ 	if (!uclamp_is_used())
+ 		return;
+ 
+-	if (unlikely(!p->sched_class->uclamp_enabled))
+-		return;
+-
+-	if (p->se.sched_delayed)
+-		return;
+-
+ 	for_each_clamp_id(clamp_id)
+ 		uclamp_rq_dec_id(rq, p, clamp_id);
+ }
+@@ -2179,8 +2166,6 @@ static void __init init_uclamp(void)
+ }
+ 
+ #else /* !CONFIG_UCLAMP_TASK: */
+-static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags) { }
+-static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p) { }
+ static inline void uclamp_fork(struct task_struct *p) { }
+ static inline void uclamp_post_fork(struct task_struct *p) { }
+ static inline void init_uclamp(void) { }
+@@ -2216,11 +2201,10 @@ void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
+ 		update_rq_clock(rq);
+ 
+ 	/*
+-	 * Can be before ->enqueue_task() because uclamp considers the
+-	 * ENQUEUE_DELAYED task before its ->sched_delayed gets cleared
+-	 * in ->enqueue_task().
++	 * Need to be careful what operations are done here, some classes like
++	 * fair can enqueue tasks without going through core due to features
++	 * like CFS bandwidth throttling.
  	 */
--	if (clamp_id == UCLAMP_MAX && (rq->uclamp_flags & UCLAMP_FLAG_IDLE))
--		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-+	if (clamp_id == UCLAMP_MAX && uclamp_rq_is_idle(rq))
-+		uclamp_rq_clear_idle(rq);
+-	uclamp_rq_inc(rq, p, flags);
+ 
+ 	p->sched_class->enqueue_task(rq, p, flags);
+ 
+@@ -2250,10 +2234,11 @@ inline bool dequeue_task(struct rq *rq, struct task_struct *p, int flags)
+ 	psi_dequeue(p, flags);
+ 
+ 	/*
+-	 * Must be before ->dequeue_task() because ->dequeue_task() can 'fail'
+-	 * and mark the task ->sched_delayed.
++	 * Need to be careful what operations are done here, some classes like
++	 * fair can dequeue tasks without going through core due to features
++	 * like CFS bandwidth throttling or delayed dequeue.
+ 	 */
+-	uclamp_rq_dec(rq, p);
++
+ 	return p->sched_class->dequeue_task(rq, p, flags);
  }
  
- static inline void
-@@ -2150,7 +2150,7 @@ static void __init init_uclamp_rq(struct rq *rq)
- 		};
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index a9e36b5bb0386..ded8c9bce0822 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -2496,6 +2496,7 @@ static void enqueue_task_scx(struct rq *rq, struct task_struct *p, int core_enq_
+ 	p->scx.flags |= SCX_TASK_QUEUED;
+ 	rq->scx.nr_running++;
+ 	add_nr_running(rq, 1);
++	uclamp_rq_inc(rq, p);
+ 
+ 	if (SCX_HAS_OP(sch, runnable) && !task_on_rq_migrating(p))
+ 		SCX_CALL_OP_TASK(sch, runnable, rq, p, enq_flags);
+@@ -2613,6 +2614,7 @@ static bool dequeue_task_scx(struct rq *rq, struct task_struct *p, int core_deq_
+ 		return true;
  	}
  
--	rq->uclamp_flags = UCLAMP_FLAG_IDLE;
-+	uclamp_rq_set_idle(rq);
++	uclamp_rq_dec(rq, p);
+ 	ops_dequeue(rq, p, deq_flags);
+ 
+ 	/*
+@@ -5922,10 +5924,6 @@ DEFINE_SCHED_CLASS(ext) = {
+ 	.prio_changed		= prio_changed_scx,
+ 
+ 	.update_curr		= update_curr_scx,
+-
+-#ifdef CONFIG_UCLAMP_TASK
+-	.uclamp_enabled		= 1,
+-#endif
+ };
+ 
+ s32 scx_init_dsq(struct scx_dispatch_q *dsq, u64 dsq_id, struct scx_sched *sch)
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 731d78155e654..847ddee276e3a 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -8223,8 +8223,10 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ 	 * Let's add the task's estimated utilization to the cfs_rq's
+ 	 * estimated utilization, before we update schedutil.
+ 	 */
+-	if (!p->se.sched_delayed || (flags & ENQUEUE_DELAYED))
++	if (!p->se.sched_delayed || (flags & ENQUEUE_DELAYED)) {
+ 		util_est_enqueue(cfs_rq, p);
++		uclamp_rq_inc(rq, p);
++	}
+ 
+ 	update_curr_eevdf(cfs_rq);
+ 
+@@ -8423,8 +8425,10 @@ static bool dequeue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+ 		return true;
+ 	}
+ 
+-	if (!p->se.sched_delayed)
++	if (!p->se.sched_delayed) {
+ 		util_est_dequeue(&rq->cfs, p);
++		uclamp_rq_dec(rq, p);
++	}
+ 
+ 	if (!__dequeue_task(rq, p, flags))
+ 		return false;
+@@ -15962,10 +15966,6 @@ DEFINE_SCHED_CLASS(fair) = {
+ #ifdef CONFIG_SCHED_CORE
+ 	.task_is_throttled	= task_is_throttled_fair,
+ #endif
+-
+-#ifdef CONFIG_UCLAMP_TASK
+-	.uclamp_enabled		= 1,
+-#endif
+ };
+ 
+ #define SCHED_DEBUG_MAX_ITER 4096
+diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+index 81a71aa5f094a..f353add1cc854 100644
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -1189,6 +1189,9 @@ void inc_rt_tasks(struct sched_rt_entity *rt_se, struct rt_rq *rt_rq)
+ 
+ 	inc_rt_prio(rt_rq, prio);
+ 	inc_rt_group(rt_se, rt_rq);
++
++	if (rt_entity_is_task(rt_se))
++		uclamp_rq_inc(rq_of_rt_rq(rt_rq), rt_task_of(rt_se));
  }
  
- static void __init init_uclamp(void)
+ static inline
+@@ -1201,6 +1204,9 @@ void dec_rt_tasks(struct sched_rt_entity *rt_se, struct rt_rq *rt_rq)
+ 
+ 	dec_rt_prio(rt_rq, rt_se_prio(rt_se));
+ 	dec_rt_group(rt_se, rt_rq);
++
++	if (rt_entity_is_task(rt_se))
++		uclamp_rq_dec(rq_of_rt_rq(rt_rq), rt_task_of(rt_se));
+ }
+ 
+ /*
+@@ -2644,10 +2650,6 @@ DEFINE_SCHED_CLASS(rt) = {
+ #ifdef CONFIG_SCHED_CORE
+ 	.task_is_throttled	= task_is_throttled_rt,
+ #endif
+-
+-#ifdef CONFIG_UCLAMP_TASK
+-	.uclamp_enabled		= 1,
+-#endif
+ };
+ 
+ #ifdef CONFIG_RT_GROUP_SCHED
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 32f76551a0c5e..7b7291da1fde4 100644
+index 7b7291da1fde4..b5ccb60ebe8ab 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -3853,6 +3853,16 @@ static inline void uclamp_rq_set(struct rq *rq, enum uclamp_id clamp_id,
- 	WRITE_ONCE(rq->uclamp[clamp_id].value, value);
+@@ -2729,10 +2729,6 @@ enum snt_e {
+ 
+ struct sched_class {
+ 
+-#ifdef CONFIG_UCLAMP_TASK
+-	int uclamp_enabled;
+-#endif
+-
+ 	/*
+ 	 * move_queued_task/activate_task/enqueue_task: rq->lock
+ 	 * ttwu_do_activate/activate_task/enqueue_task: rq->lock
+@@ -3815,6 +3811,8 @@ static inline unsigned long cpu_util_rt(struct rq *rq)
+ #ifdef CONFIG_UCLAMP_TASK
+ 
+ unsigned long uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id);
++void uclamp_rq_inc(struct rq *rq, struct task_struct *p);
++void uclamp_rq_dec(struct rq *rq, struct task_struct *p);
+ 
+ /*
+  * When uclamp is compiled in, the aggregation at rq level is 'turned off'
+@@ -3923,6 +3921,9 @@ uclamp_eff_value(struct task_struct *p, enum uclamp_id clamp_id)
+ 	return SCHED_CAPACITY_SCALE;
  }
  
-+static inline void uclamp_rq_set_idle(struct rq *rq)
-+{
-+	rq->uclamp_flags |= UCLAMP_FLAG_IDLE;
-+}
++static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p) {}
++static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p) {}
 +
-+static inline void uclamp_rq_clear_idle(struct rq *rq)
-+{
-+	rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-+}
-+
- static inline bool uclamp_rq_is_idle(struct rq *rq)
- {
- 	return rq->uclamp_flags & UCLAMP_FLAG_IDLE;
+ static inline bool uclamp_rq_is_capped(struct rq *rq) { return false; }
+ 
+ static inline bool uclamp_is_used(void)
 -- 
 2.53.0
 
