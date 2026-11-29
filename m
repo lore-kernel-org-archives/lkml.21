@@ -1,71 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915501;
-	b=4tV2Jpt5t3XTwvB30Y8sE02GN0TmB0R11ANJwv3GEsG41yvO0JExA186IXtsLVaGwFYq
-	 n2DCMn01LEW6N1PAkxbD2uM67QRp/P1DgykJqKiopfT4+y5n7Z5wj5QeGfLlVnf6aywue
-	 KF71TQU593BaWRVjiMg/REhlS/YiJ2qlhlhTnd6nzEX5610O9EN46ECJvZkf4c0frSoRL
-	 z9RVezh0uIQxOSpXfLt+D6N+mKceeGqN99BhrCr+50fHEvBGTO6tCm4BXjlEUPiqr2Ogz
-	 ffqHMl7HzOQmgLjKHfHwQBX4oU3H/GgVa4yOrRLy/UVbGZQx3rOXHGmKPr3J4++6jdg==
+	t=1795915538;
+	b=b89eVzqnKs3+sIueGvi1eIUFcVJq1ZNxmRDcigc7f8z1WPD8PGKLhgqTOiViSUV1qsme
+	 kQS9C04x3cWDegG/ex3BEUAX6cWnhz3Bgmbw6Aclq/rcAUdzpHtevVebA0ty2SLeHBu4F
+	 Lfa3FEThoKIMIOOPy2S6rLckvKWsnfJVLgxFsn3yFcmAdSVGW/PoonmLJYyzD0yTUKPoL
+	 /l/gftX6pWNfONBupj1UYxb5c5fn+gsTTLKVnPUFzBhoY+RHIDYru4H2YOwaHChA9+yLo
+	 eRvQ8eVyUV4KOi7/PGT0q08qKvBi5PTjpG6yQLPzjN+dkyXyceRte2AI5kdbo6iUZsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915501;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
-	b=SCWB/5bMUfQ8i2yRHatIXzJaR6ir3LfGnJ47iZYmr0TCy1O+1TI041dNvpefFq81/yNy
-	 F0PADB3AAmns060kR4QDW04pvDT7kvyA1S7P0tIAINqoj+mCeuoVUcYUjtnNUXvnm4h1l
-	 jU/Y7/kGF/+eJJWw+vGP+rz2iiHvWn10UrsB4O52TYlIrd1qxo+TfgrDeV2KgtI1dzIB0
-	 Yc0MllKHtT2BYYeFNGjTD8KKXYIuDlxAJeOauhC4a/ELzAjdb/nYY0xS3joLdPoXoIM8Y
-	 0Cj+ytiBPwXts93f7Ch5Tp0Bz2AtiD0UdbBYAJvIo2uHGqTPHtRxjuKrHp3ym0m03WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915538;
+	h=DMARC-Filter:DKIM-Signature:Reply-To:Date:X-Original-From:
+	 X-Lms-Return-Path:Content-Type:Cc:From:Message-Id:In-Reply-To:
+	 References:To:Subject:Mime-Version:Content-Transfer-Encoding:
+	 User-Agent:Received;
+	bh=lSt1yxNpYMzPktCNIgOVJL0dH7JkN0aAd1E6uc1Wbqw=;
+	b=2849yro0Pi56Km/8azhMp4Rvd/Ejo4rcTHkClh7cXQSRb4EaCVYMYRdJ9a2o10GhJ3Wc
+	 Drnjob8rkuhHG6/ISAVB55QIuzwVSQUM6AQRCheD3Xfm6RXNaYk1RQRnEyd6A/N6FnTvx
+	 aAbxybfdXpyXouINiCaBBntsjf9whe4J/uKnRwdU+a+zXya71a/6yl+wtqxO8LRx6Yxff
+	 RxlNpPNuefgFJdr3r37TcignV4hqH06ILPNu5oVYb/H9sRN9R8Db50Go8OYwo6P2fh6NM
+	 03rywE4CUAGxNULvi00MqD6NiidsEEobuqXfEjVFB/QTStxHmtSaYMgXLlc2y+nn/9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b="IVk/JxFB";
+	arc=none smtp.remote-ip=209.127.231.60
+Received: from va-2-60.ptr.blmpb.com (va-2-60.ptr.blmpb.com [209.127.231.60])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF6606A31C;
-	Sun, 29 Nov 2026 01:25:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11FBF606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 01:25:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11FBF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMIAyrO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C83F1F00896;
-	Sun, 29 Nov 2026 01:25:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795915501;
-	bh=HdrGvd78M4fG8yfF3BHlifj6muXqJSAVUt9SwrKNb2k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hMIAyrO6ny6hTEnD9oRFpqOBeGvTW7Fr+vUv1ViBz2GxwDGkQvWc3xmSmzMP+Y7O+
-	 JiJbQ5IC9+7U3hitmC7QtuQ0QaMKSxSRVVhvR1oZwJiZNsCAGACRTIVEft/CL1a2w2
-	 YdO4wlfabkuc6NLD01JjD0+5BMpB84cgi1H73L2aeuqdlCsNFSQ2BCftqUvhBeVYlj
-	 cEuXd6C0lgwY1DqtteioM6YN9qtoFxox2gSi55bQBYHB5yuc+OO8cJC6o7Ou6+2sWV
-	 aduYiInCAMXwKh3RKnqDlaaqTQ0UIIqS9gDAudFLZXz9eNOsDjtLU+rA7DBbXpl3FF
-	 26PewLGibwAbQ==
-Date: Sun, 29 Nov 2026 01:24:56 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: "Luca Weiss" <luca.weiss@fairphone.com>
-Cc: "David Lechner" <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, "Zhang Rui" <rui.zhang@intel.com>, "Lukasz
- Luba" <lukasz.luba@arm.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Laxman Dewangan" <ldewangan@nvidia.com>, "Bjorn Andersson"
- <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Hans de
- Goede" <hansg@kernel.org>, "Jens Reidel" <adrian@mainlining.org>, "Casey
- Connolly" <casey.connolly@linaro.org>, "Val Packett" <val@packett.cool>,
- "Daniel Lezcano" <daniel.lezcano@kernel.org>,
- <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-iio@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-pm@vger.kernel.org>,
- <devicetree@vger.kernel.org>
-Subject: Re: [PATCH v4 1/5] iio: adc: qcom-spmi-adc5: Add battery thermal
- channels
-Message-ID: <20261129012456.526c5670@jic23-hlaptop>
-In-Reply-To: <DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
-References: <20261117-bat-temp-adc-v4-0-14d5d309ebfa@fairphone.com>
-	<20261117-bat-temp-adc-v4-1-14d5d309ebfa@fairphone.com>
-	<20261122031305.0fdc69cd@jic23-hlaptop>
-	<DN2H797ASILD.3P89IOZH1IU1H@fairphone.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=IVk/JxFB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795915532;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=lSt1yxNpYMzPktCNIgOVJL0dH7JkN0aAd1E6uc1Wbqw=;
+ b=IVk/JxFB8NvAzek60MRUu5ei9wcG0zgrszqlAYGEZabCUmo8QEr9/fNaEv9jcaN1p2hK8v
+ lx2/GRv9UpKVl9xuugOEzcQo45izD6AD1HZos2clcR4lQBtSKqAO492wt4wA50f//iU1kJ
+ 7u00mVGB/WS8L1APdHBXtQg90aac1Y5/ZSESW0RSVcIz7FJ/NIwmpSHi8IX5f8POoYF+Mx
+ OUgrtCZpuKxAyMpuhoQTxvMvl5U5gkcMRZ8SXNuBKmtC6f+hHkrVQFVw0Kh1ks/zs0DvG0
+ jrPZsQIPS5HpeGftjXV/OtZguhMrMbBjieGb6RKpJPNv3rGBSF7ALh2LNGm41g==
+Reply-To: yukuai@fygo.io
+Date: Sun, 29 Nov 2026 09:25:26 +0800
+X-Original-From: yu kuai <yukuai@fygo.io>
+X-Lms-Return-Path: <lba+26b0b7f0b+b35108+vger.kernel.org+yukuai@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"Anton Gavriliuk" <antosha20xx@gmail.com>
+From: "yu kuai" <yukuai@fygo.io>
+Message-Id: <8fec6c92-cfa5-45ac-afd1-1be26ea75360@fygo.io>
+In-Reply-To: <20261116133954.5111-1-mc@raidlab.org>
+References: <20261116133954.5111-1-mc@raidlab.org>
+To: "Miroslav Cimerman" <mc@raidlab.org>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+Subject: Re: [PATCH] md/raid5: grow stripe hash table with the size of stripe cache
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,140 +67,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 01:25:30 +0000
 
-On Mon, 23 Nov 2026 10:17:21 +0100
-"Luca Weiss" <luca.weiss@fairphone.com> wrote:
+=E5=9C=A8 2026/11/16 21:39, Miroslav Cimerman =E5=86=99=E9=81=93:
 
-> Hi Jonathan,
-> 
-> On Sun Nov 22, 2026 at 4:13 AM CET, Jonathan Cameron wrote:
-> > On Tue, 17 Nov 2026 09:23:11 +0100
-> > Luca Weiss <luca.weiss@fairphone.com> wrote:
-> >  
-> >> Add the BAT_THERM channels with millivolt as output, which can then be
-> >> used along with information regarding the NTC in the battery, to get the
-> >> actual battery temperature.
-> >> 
-> >> A static lookup table in the ADC driver won't work since different
-> >> devices have different Ohm and Beta values in their battery NTCs, for
-> >> example a NTC can be 10kOhm & B=3435K.
-> >> 
-> >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>  
-> > Given this is independent of the following elements other than
-> > the dtsi changes, do you want me to pick it up now?
-> >
-> > You may need to use numeric values in dtsi until the header
-> > catches up then chase with a patch flipping to the defines next cycle.
-> > That's how we normally avoid that dependency slowing things down.  
-> 
-> Sounds good from my side. Thank you!
-> 
-> I think realistically, there's no other option than what's implemented
-> in this patch, even if PATCH 2/5 (dt-bindings change for generic-adc) is
-> not reviewed yet. But I hope the dt maintainers will be okay with that
-> as well.
-> 
-I'm going to hold off on this until patch 2 discussion resolves.
+> The stripe hash table has a fixed size of one page, 512 buckets with
+> 4 KiB pages. With stripe_cache_size at its current maximum (32768), a
+> bucket contains 64 stripes on average. Every stripe lookup walks one
+> chain with interrupts off and the hash lock held, and with random I/O
+> most lookups miss and walk the whole chain. This costs CPU time on
+> every request and makes the hash locks more contended.
+>
+> Grow the table when stripe_cache_size is written, to about
+> STRIPES_PER_HASH_BUCKET (two) stripes per bucket, rounded up to a
+> power of two. The new table is allocated before any hash lock is taken,
+> and the stripes are moved to it with all hash locks held. The table
+> size stays a power of two and a multiple of NR_STRIPE_HASH_LOCKS, so
+> every stripe keeps its hash lock. If the allocation fails, the old
+> table stays. Moving about 24k stripes (only stripes that have been
+> used are in the table) took about 2 ms with interrupts off on the
+> Xeon machine below. This happens only when stripe_cache_size is set.
+>
+> The table starts at one page as before. It needs at most 8 bytes per
+> stripe: 128 KiB at stripe_cache_size=3D32768, where the stripe pages
+> alone take 768 MiB on RAID-6 4+2. The table is not shrunk when
+> stripe_cache_size is lowered.
+>
+> 2x Xeon E5-2699 v3 (one NUMA node used), RAM disks, chunk 512K,
+> stripe_cache_size=3D32768, group_thread_cnt=3D8, io_uring, without -> wit=
+h
+> this patch:
+>
+>    RAID-6 4+2  4k random write, 16 jobs QD64  320k -> 355k IOPS  (+11%)
+>    RAID-6 6+2  4k random write, 16 jobs QD64  345k -> 381k IOPS  (+10%)
+>    RAID-5 5+1  4k random write, 16 jobs QD64  437k -> 514k IOPS  (+18%)
+>    RAID-6 4+2  1M seq write, 4 jobs QD16      4410 -> 4971 MiB/s (+13%)
+>    RAID-6 4+2  4k random read, degraded       543k -> 705k IOPS  (+30%)
+>
+> HPE DL345 Gen11, AMD EPYC 9455, 6x PCIe 5.0 NVMe (KIOXIA CM7-V 3.2 TB),
+> the same md settings and chunk size:
+>
+>    RAID-6 4+2  4k random write, 16 jobs QD64  501k -> 536k IOPS   (+7%)
+>    RAID-6 4+2  2M seq write, 1 job QD64      10342 -> 13523 MiB/s (+31%)
+>
+> The CPU time per I/O drops by 21-34% on the Xeon, and by 12% (random)
+> and 49% (sequential) on the EPYC. In the 4k random write tests,
+> find_get_stripe() drops from 9.2% to 0.6% of all cycles on the Xeon,
+> and from 3.4% to 0.2% on the EPYC. With md's default stripe_cache_size
+> nothing changes.
+>
+> Signed-off-by: Miroslav Cimerman<mc@raidlab.org>
+> ---
+>   drivers/md/raid5.c | 60 +++++++++++++++++++++++++++++++++++++++++++---
+>   drivers/md/raid5.h | 14 ++++++++---
+>   2 files changed, 68 insertions(+), 6 deletions(-)
+Applied
 
-J
-> Regards
-> Luca
-> 
-> >
-> > Thanks,
-> >
-> > Jonathan
-> >  
-> >> ---
-> >>  drivers/iio/adc/qcom-spmi-adc5.c         |  6 ++++++
-> >>  drivers/iio/adc/qcom-vadc-common.c       | 16 ++++++++++++++++
-> >>  include/linux/iio/adc/qcom-vadc-common.h |  3 +++
-> >>  3 files changed, 25 insertions(+)
-> >> 
-> >> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
-> >> index d57ba8526e0c..24ac84580570 100644
-> >> --- a/drivers/iio/adc/qcom-spmi-adc5.c
-> >> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
-> >> @@ -542,6 +542,12 @@ static const struct adc5_channels adc5_chans_pmic[ADC5_MAX_CHANNEL] = {
-> >>  					SCALE_HW_CALIB_DEFAULT)
-> >>  	[ADC5_XO_THERM_100K_PU]	= ADC5_CHAN_TEMP("xo_therm", 0,
-> >>  					SCALE_HW_CALIB_XOTHERM)
-> >> +	[ADC5_BAT_THERM_30K_PU]	= ADC5_CHAN_VOLT("bat_therm_30k_pu", 0,
-> >> +					SCALE_HW_CALIB_THERM_VOLT)
-> >> +	[ADC5_BAT_THERM_100K_PU] = ADC5_CHAN_VOLT("bat_therm_100k_pu", 0,
-> >> +					SCALE_HW_CALIB_THERM_VOLT)
-> >> +	[ADC5_BAT_THERM_400K_PU] = ADC5_CHAN_VOLT("bat_therm_400k_pu", 0,
-> >> +					SCALE_HW_CALIB_THERM_VOLT)
-> >>  	[ADC5_BAT_ID_100K_PU]	= ADC5_CHAN_TEMP("bat_id", 0,
-> >>  					SCALE_HW_CALIB_DEFAULT)
-> >>  	[ADC5_AMUX_THM1_100K_PU] = ADC5_CHAN_TEMP("amux_thm1_100k_pu", 0,
-> >> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
-> >> index b03cf584b165..101b3c724f8d 100644
-> >> --- a/drivers/iio/adc/qcom-vadc-common.c
-> >> +++ b/drivers/iio/adc/qcom-vadc-common.c
-> >> @@ -309,6 +309,10 @@ static int qcom_vadc_scale_hw_calib_therm(
-> >>  				const struct u32_fract *prescale,
-> >>  				const struct adc5_data *data,
-> >>  				u16 adc_code, int *result_mdec);
-> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
-> >> +				const struct u32_fract *prescale,
-> >> +				const struct adc5_data *data,
-> >> +				u16 adc_code, int *result_mV);
-> >>  static int qcom_vadc7_scale_hw_calib_therm(
-> >>  				const struct u32_fract *prescale,
-> >>  				const struct adc5_data *data,
-> >> @@ -333,6 +337,7 @@ static int qcom_vadc7_scale_hw_calib_die_temp(
-> >>  static const struct qcom_adc5_scale_type scale_adc5_fn[] = {
-> >>  	[SCALE_HW_CALIB_DEFAULT] = {qcom_vadc_scale_hw_calib_volt},
-> >>  	[SCALE_HW_CALIB_THERM_100K_PULLUP] = {qcom_vadc_scale_hw_calib_therm},
-> >> +	[SCALE_HW_CALIB_THERM_VOLT] = {qcom_vadc_scale_hw_calib_therm_volt},
-> >>  	[SCALE_HW_CALIB_XOTHERM] = {qcom_vadc_scale_hw_calib_therm},
-> >>  	[SCALE_HW_CALIB_THERM_100K_PU_PM7] = {
-> >>  					qcom_vadc7_scale_hw_calib_therm},
-> >> @@ -583,6 +588,17 @@ static int qcom_vadc_scale_hw_calib_therm(
-> >>  				 voltage, result_mdec);
-> >>  }
-> >>  
-> >> +static int qcom_vadc_scale_hw_calib_therm_volt(
-> >> +				const struct u32_fract *prescale,
-> >> +				const struct adc5_data *data,
-> >> +				u16 adc_code, int *result_mV)
-> >> +{
-> >> +	*result_mV = qcom_vadc_scale_code_voltage_factor(adc_code,
-> >> +				prescale, data, MICRO / MILLI);
-> >> +
-> >> +	return 0;
-> >> +}
-> >> +
-> >>  static int qcom_vadc_scale_hw_calib_die_temp(
-> >>  				const struct u32_fract *prescale,
-> >>  				const struct adc5_data *data,
-> >> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
-> >> index 3bf4c49726a7..7586016ff14d 100644
-> >> --- a/include/linux/iio/adc/qcom-vadc-common.h
-> >> +++ b/include/linux/iio/adc/qcom-vadc-common.h
-> >> @@ -93,6 +93,8 @@ struct vadc_linear_graph {
-> >>   *	voltage (uV) with hardware applied offset/slope values to adc code.
-> >>   * @SCALE_HW_CALIB_THERM_100K_PULLUP: Returns temperature in millidegC using
-> >>   *	lookup table. The hardware applies offset/slope to adc code.
-> >> + * @SCALE_HW_CALIB_THERM_VOLT: Returns voltage in mV of a temperature channel.
-> >> + *	The hardware applies offset/slope to adc code.
-> >>   * @SCALE_HW_CALIB_XOTHERM: Returns XO thermistor voltage in millidegC using
-> >>   *	100k pullup. The hardware applies offset/slope to adc code.
-> >>   * @SCALE_HW_CALIB_THERM_100K_PU_PM7: Returns temperature in millidegC using
-> >> @@ -114,6 +116,7 @@ enum vadc_scale_fn_type {
-> >>  	SCALE_PMI_CHG_TEMP,
-> >>  	SCALE_HW_CALIB_DEFAULT,
-> >>  	SCALE_HW_CALIB_THERM_100K_PULLUP,
-> >> +	SCALE_HW_CALIB_THERM_VOLT,
-> >>  	SCALE_HW_CALIB_XOTHERM,
-> >>  	SCALE_HW_CALIB_THERM_100K_PU_PM7,
-> >>  	SCALE_HW_CALIB_PMIC_THERM,
-> >>   
-> 
-> 
-> 
-
+--=20
+Thanks,
+Kuai
