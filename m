@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795924837;
-	b=R4dlygSHms0lxIOkxXHbRCqpYyit/E9eOxqeCEqLNdqy2E3eoD6bCkYMVetyQ7fbN+6d
-	 qbjPPlrZOEgPjkhK4igZBEPAMALeRaUIwB9dThSY+iIc7M0UDqp2Bd4bf3yXpwm1gO/fd
-	 5obPBMB5PQzYUpyw6q81yDeAp1lmTKg6XOkQDup/gRrlikB2inHNMiMXarAtH/6sjfL5d
-	 WC8rDstvDTse+tSCbRc9mvWvwd7RFKU+xOZNByNzJZpmllI7nGPFGGQbAcMxW9YvWCr5M
-	 fjmjBG3uJ5jOmInB3WjRXdOf5A23kQf+IMeHYUTbEvaNuMTxNNgRAG0jUtTmA45N3RQ==
+	t=1795924833;
+	b=lSffIa//rXPVZJYKIUbNqSN9DqpxeqcibWW123w31cri99K1o/AngUUyuuqy/EKfsZiQ
+	 wFSAdZ6RwHW0zwNMNOk9cXamozoLX0AOOEMInVvLOxQg3MSHQqxV14uGxdGbqOHA1e/QU
+	 oqGpVBqyalUGVLpfO94rGEk1J13j3kJcU1d/FmgBlojS7TrdIaNDb/TQIMKwrJwXdl7U9
+	 WBHmSe7+QzljivIE3Vf3GWIUemB8/hLB15PUCmza/XHBjjo35ONC3wSjC7JcJBBIRWWfn
+	 6ciLtZBYs1nudb5p1hZ+oF2O+MocbfEqgaXObT6LEgqN97tlZLkYAvf+60YdLSttJ7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795924837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-	b=TBPx4SPD7pkmwnGTTH8ViUKpi7qkCyyRtz8d0scnBmnGdo6VHThicb6ynqmYZkmje3tg
-	 XyZAodAEaf3Kv68K6gYzWkQiOm1phm2i8cAhmbzh/yQW+UvY/Gm0BvNa7oueP9QV39f6d
-	 58YzQ9HlG6u7wRk65Y+5NNXPZjYO3NTS4fsEFPNvk+CMuqy+FVGri1bJk9k9HYOFKAk1n
-	 H3B8Wi2eexmMl5gR3y/SDATdiBP3QFYa6aXTUwxOkeBJ6WoE1HIja7eQzYhW64B4iK/PC
-	 63jMAGHeTPM8TLL85oj/0VdViU/IK2I66z+0taLXlES97bEvJsotYZLQ/IbHqgHUqKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924833;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yxNLiFVNkzeMyqW0iVUV6ORBHnpyG2G34iAt9ariCFA=;
+	b=d9RJKHpV+zvW86etdKwl5UxDJ5DHIqB85ga02Ls5Dz3EBX2dNY5RfK2zx1bCXYxFll39
+	 GcMgtsA3R5Idx/Dj55SeR/1aylHnP6Hg4Nt40/l8osDDgH9S0g85WE36Vf+0NaSyhLJW1
+	 oCDelqSJ4tkm4NPSRQctrIU5g2bDg2oKqTtpxYM+VSmi5ZQW+yCRvsUx8V6dHU6mfRrqY
+	 aBH1ni1Nq6Xv76sTPbCteYTu5HvkaI50/gFQFgAdjJ660NrT8FyeBohoopr1skTsPIh96
+	 ismblu9zPxf/xWtyT3erGoJMUGrbY9IhqDbBK3eG+kc64620E5IAlR10SNwskWo38rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=srlJFquY;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaF0uYhN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92868606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92868606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F117F606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=srlJFquY
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-92125687442so91959276d6.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:00:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795924836; x=1796529636; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-        b=srlJFquYEPDIZ7NqyN4zntG1HS2xraKVWT2AQfafSrpa1LAVCUBHfqXIx1goFjXUDg
-         l/r2aL32j2BbLw6gM+B8JlmZUF7Oj3vYCziXyEPJ/qXsmBih8u78oJqpIif4971Uyl3n
-         +3agIAAe8tMxzzm54Jk/pV8XgYJXfjrAWFKXoBS06u0IgjZjA52gJUCx3sZLcgwE8NVN
-         3X8JJGRYVdNlYjhfWUqpWaWFVzp6KAY+m3jNP3flyL+WROolpqeB30kqPzEXqUrrFm9q
-         Ih1QabklPpV6c/vemGXmn7QXiQJPRPZ9YMQoYw9nZnKJ25fy1HZwGUauYfGkzq9IAtgh
-         X3FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795924836; x=1796529636;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=COl0RfvTzA2WS0+dirJxieZFNddtICe+XiYFcpDJ8x8=;
-        b=NT0hz1NJ3XVi6mSm3tEM7eYtPV/9/PDkgeZyLtqoJQl93IMmoPqENq+HoJKgjOy7+H
-         DH9zFZyz1k/nRAdoGT+vlk3r/eo2+qJn7QIFJsRI1okTxFdMnJFxWRNnhh+knqiSmr3v
-         mR5a0qO+Iu6FUEAErhibokzYruzExbrEdfDyTpvEkvu9wopPSX5oe+Wf4kYhfm1oftsc
-         CGjvCj4LwP/iPtdGf6akXRU/FeOA9S8MiyXjcrzoXB+oQuE3+dqrbj3wGZYhJtv94/4y
-         6a4eNeiaYURYrQea3bfh3SBO3MLZAKfCYnSm9r+958KqORUcFuuES/AEQwRp5xes3BD+
-         xByQ==
-X-Forwarded-Encrypted: i=1; AL+hErHM12C1rFzau8V1iw/f2fgOasu/cT8qn6YxF0tZ38pnF2x1HMdlh0t8Q5gGvfVpSsNTmRkMQUEV4c9CQ4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9iOs2RS/bWeubcTxMuCLk9en1FsEM2z5DneI96GTzZ9kXwUybJ
-	wRqrXVXRemrc2Ij4xDAwuE6GkpmM87VdOvUh4PuTD6y6JVhrJcBYou8F
-X-Gm-Gg: AZFdTZcYidZV3uXOy1mZ5t9oHL1r9GWGnh3Xp/xPw36pzV9wzR/TZrZR+V88X4IIn1N
-	egaM0Qv7tXXpoDW3jTKyEbA/otiH8mVVM23ygX/jVwrgDyrmxoxrdf+2Sch7s0TaREUHSg7mkC+
-	Z53vjKhZ0W7q3TdY4XPcUEo6sj8/E2GYrOk86s8P1IJPwKNRXMcuK0Dy/J8Rf8FwUMUtyyDYCi5
-	ryGY5vzyigSq/5Ns+lX5dHGARMtitcduiPh85ZO+qSF1wk6JyntiQcpSL0hNema0D4+4gyNfJOE
-	cKFuvrJQxLmLz9Inc8FyK3jSuJtwp6+iQJ5MxBviXE8Yy0OFOyc82DbhCkNxLd/wu4WW6H0G2C8
-	WyuaoXgHGDVGOgyD6Cm8yiVTVBU/BSe6r9PVOWxzOJWjuV1W0Lqf2Dew4OkgGr50ku+zSZYtPwa
-	o7gLkchyshxtWyLak4QJwL2nEk/fny1jCUYIIgEI80kZgHLN2geAKcJB2lpfUthFcS1MyRpho6T
-	1X+f3djKoxDotVPfyL/0V6OYo/bmLtyLiUJv1Ws83h8acpuuDkX0dUEQN7/urXF6onZEGc31dor
-	ju1C7PYRcYsQ5mwePYzxcUF1ACWw6aB+GdiWOKbYayS/x5yGlYFUCDrwElDpFBT5WPsqeOAvHcB
-	J9UYiA3/NHIzOFXKziHiSGqcj0A==
-X-Received: by 2002:a05:620a:6886:b0:947:7f5e:2b63 with SMTP id af79cd13be357-949ba99a9demr5135274785a.34.1795924835652;
-        Sat, 28 Nov 2026 20:00:35 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb397b4bsm2219730285a.21.2026.11.28.20.00.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 20:00:35 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: [PATCH 3/3] selftests/mm: skip the ksm PROT_NONE test without FOLL_FORCE
-Date: Sun, 29 Nov 2026 07:00:25 +0300
-Message-ID: <20261129040025.37113-4-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129040025.37113-1-ndokutovich@gmail.com>
-References: <20261129040025.37113-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaF0uYhN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F1021F0089C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 04:00:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795924832;
+	bh=yxNLiFVNkzeMyqW0iVUV6ORBHnpyG2G34iAt9ariCFA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=kaF0uYhNN09NZ70iZwj7sEy1AxdyY44kvKuX8/n+hQoEHMq73KvAUMeeAoh0VLoB7
+	 r0EgocXFmo+grYV0PFzaLmOft/NbLqWuMZVSKbSCQ9OXDFjw7jJV06iBKQm+mkYS5C
+	 dJ9c27kIi5qCni8a/yQ5nQGkaaQXQ5kbT/H3BCN1eQNrTih6zafdYzvVl4eDHsT5+m
+	 2gcBtPiMqdasJRMh6E1WXtd9yyK6RcIu8CPctTU4bmbAJxNKgzikGE63iZC2Yq+8EQ
+	 fAWdxVn57ZsMZr6fdGVz7UElGU8VFXG7bqIMp6SHmGtIKWero5Ilmuu5eItm2aXcz0
+	 kWYVfNAbm2x7Q==
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so14563079a12.2
+        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 20:00:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH9E2hN9qPPua7fgeJ+rOs+rQBORJkgefneMzYh7Gr5b7qixYKoLbs0VsBaMeeC1LB2cnjfU4nFyVDs2QY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Aa/Di6/g25+y45+UHhjdgquw0LILmiwHL8OKGVoNnd2cCvEsx
+	OpR2RtBmCDPjjS1E6qZ1WdusOL8ZRkXT4Z0Pcn3Vj10YNbZwBSAg1DNikjPFMzJnAKT7mdQBoBB
+	OJR3JvI3RcparOfNl2+F2cMu+u/D9Htk=
+X-Received: by 2002:a05:6402:2743:b0:6b4:be3f:51b3 with SMTP id
+ 4fb4d7f45d1cf-6ba37d17d1dmr21901993a12.12.1795924831262; Sat, 28 Nov 2026
+ 20:00:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,44 +59,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261127185822.158216-1-mathieu.desnoyers@efficios.com> <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261127185822.158216-9-mathieu.desnoyers@efficios.com>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Sun, 29 Nov 2026 12:00:20 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+X-Gm-Features: Aa3M54o4Zq9npb0iBNoXHu8ZHno3gofIwTJYAceSYhyQIfrOZ__n313wCNzJM-s
+Message-ID: <CAAhV-H7b5trXwZX6tUMz3DbMAS+vz9xKr0M5Hz0PQc1VsN9vLw@mail.gmail.com>
+Subject: Re: [PATCH v2 08/16] LoongArch: membarrier: Add full memory barrier
+ in switch_mm()
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	WANG Xuerui <kernel@xen0n.name>, "Paul E. McKenney" <paulmck@kernel.org>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-test_prot_none() stores a unique value in every page of a PROT_NONE mapping
-through /proc/self/mem, which is a forced write.  With the default
-CONFIG_PROC_MEM_FORCE_PTRACE the kernel denies it, so the test reports
+Hi, Mathieu,
 
-    not ok 5 ptrace write failed
+On Sat, Nov 28, 2026 at 2:58=E2=80=AFAM Mathieu Desnoyers
+<mathieu.desnoyers@efficios.com> wrote:
+>
+> The expedited membarrier commands need a full memory barrier after
+> the scheduler stores to rq->curr, before the CPU returns to
+> user-space. membarrier() skips the IPI to a CPU which it sees running
+> another mm. This barrier orders the user-space accesses of the
+> incoming thread after that check. See scenario (A) in
+> kernel/sched/membarrier.c.
+>
+> LoongArch has no dedicated barrier. It used to get it from
+> spin_unlock() in finish_lock_switch(), which was a full barrier
+> ("dbar 0").
+>
+> This is no longer true. Commit e031a5f3f1ed ("LoongArch: Support dbar
+> with different hints") made smp_store_release() an ordering barrier
+> ("dbar 0b10010"). It does not order a previous store with a following
+> load. That commit kept a full barrier in queued_spin_unlock(). Commit
+> 9c68ece8b2a5 ("LoongArch: Define the __io_aw() hook as mmiowb()") then
+> removed it.
+>
+> Nothing else is a full barrier on a switch between two user
+> processes. switch_mm_irqs_off() writes CSRs and sets a bit in the mm
+> cpumask with a plain "amor". finish_task() uses smp_store_release().
+>
+> The LoongArch manual lists the instructions which order memory
+> accesses: DBAR, IBAR, the AM*_DB instructions and LL/SC pairs. A CSR
+> write and ERTN are not among them.
+First of all, thank you for your patch. But after consulting with the
+chip designer, I found this patch is unnecessary.
 
-instead of skipping.  Probe the permission for a PROT_NONE mapping at the
-start of the test and skip when it is denied.
+LoongArch doesn't ensure every CSR write imply a full memory barrier,
+but it protects all hazards by hardware. This means part of CSR write
+imply a "dbar 0", and CRMD, EUEN, EBASE, ASID, PGDH, PGDL are all
+included.
 
-Commit a3907a3169d0 ("selftests/mm: specify requirement for
-PROC_MEM_ALWAYS_FORCE=y") asks for CONFIG_PROC_MEM_ALWAYS_FORCE=y in
-mm/config, which applies once that fragment is merged into the kernel
-configuration; this skip additionally keeps an installed binary from
-failing on a kernel that was not built that way.
+>
+> This was found by reading the code and the architecture manual. On
+> Loongson-3A6000 or newer, a thread which is scheduled in would run
+> user-space code without the barrier which membarrier promised to the
+> caller. User-space would see a memory ordering failure: the caller of
+> an expedited membarrier command would miss a recent store of that
+> thread. Older processors treat every dbar hint as "dbar 0" and are not
+> affected.
+>
+> Do as powerpc and riscv: add membarrier_arch_switch_mm() and call it
+> from switch_mm_irqs_off() when the mm changes. It issues smp_mb()
+> only when the next mm registered for an expedited command.
+Another question:
+You said smp_store_release() is not enough, but smp_store_release() is
+the same as smp_mb(), and this patch uses smp_mb(). Why?
 
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- tools/testing/selftests/mm/ksm_functional_tests.c | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index 31c06c72203f..5d9dd533a575 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -629,6 +629,11 @@ static void test_prot_none(void)
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
-+	if (proc_mem_force_write_probe(PROT_NONE) == PROC_MEM_FORCE_WRITE_DENIED) {
-+		ksft_test_result_skip("FOLL_FORCE write into a PROT_NONE mapping returned EIO\n");
-+		return;
-+	}
-+
- 	map = mmap_and_merge_range(0x11, size, PROT_NONE, KSM_MERGE_MADVISE);
- 	if (map == MAP_FAILED)
- 		goto unmap;
--- 
-2.43.0
+Huacai
 
+>
+> Compile-tested only.
+>
+> Fixes: 9c68ece8b2a5 ("LoongArch: Define the __io_aw() hook as mmiowb()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> ---
+>  arch/loongarch/Kconfig                   |  1 +
+>  arch/loongarch/include/asm/membarrier.h  | 33 ++++++++++++++++++++++++
+>  arch/loongarch/include/asm/mmu_context.h |  4 +++
+>  3 files changed, 38 insertions(+)
+>  create mode 100644 arch/loongarch/include/asm/membarrier.h
+>
+> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+> index b5ed4881d3c0..be6e7545d646 100644
+> --- a/arch/loongarch/Kconfig
+> +++ b/arch/loongarch/Kconfig
+> @@ -22,6 +22,7 @@ config LOONGARCH
+>         select ARCH_HAS_FORTIFY_SOURCE
+>         select ARCH_HAS_KCOV
+>         select ARCH_HAS_KERNEL_FPU_SUPPORT if 64BIT && CPU_HAS_FPU
+> +       select ARCH_HAS_MEMBARRIER_CALLBACKS
+>         select ARCH_HAS_NMI_SAFE_THIS_CPU_OPS
+>         select ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+>         select ARCH_HAS_PREEMPT_LAZY
+> diff --git a/arch/loongarch/include/asm/membarrier.h b/arch/loongarch/inc=
+lude/asm/membarrier.h
+> new file mode 100644
+> index 000000000000..1789f878821f
+> --- /dev/null
+> +++ b/arch/loongarch/include/asm/membarrier.h
+> @@ -0,0 +1,33 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +#ifndef _ASM_LOONGARCH_MEMBARRIER_H
+> +#define _ASM_LOONGARCH_MEMBARRIER_H
+> +
+> +static inline void membarrier_arch_switch_mm(struct mm_struct *prev,
+> +                                            struct mm_struct *next,
+> +                                            struct task_struct *tsk)
+> +{
+> +       /*
+> +        * Only need the full barrier when switching between processes.
+> +        * Barrier when switching from kernel to userspace is not
+> +        * required here, given that it is implied by mmdrop(). Barrier
+> +        * when switching from userspace to kernel is not needed after
+> +        * store to rq->curr.
+> +        */
+> +       if (IS_ENABLED(CONFIG_SMP) &&
+> +           likely(!(atomic_read(&next->membarrier_state) &
+> +                    (MEMBARRIER_STATE_PRIVATE_EXPEDITED |
+> +                     MEMBARRIER_STATE_GLOBAL_EXPEDITED))))
+> +               return;
+> +
+> +       /*
+> +        * The membarrier system call requires a full memory barrier
+> +        * after storing to rq->curr, before going back to user-space.
+> +        *
+> +        * Nothing else provides it on this path. spin_unlock() and
+> +        * smp_store_release() are ordering barriers ("dbar 0b10010"):
+> +        * they do not order a previous store with a following load.
+> +        */
+> +       smp_mb();
+> +}
+> +
+> +#endif /* _ASM_LOONGARCH_MEMBARRIER_H */
+> diff --git a/arch/loongarch/include/asm/mmu_context.h b/arch/loongarch/in=
+clude/asm/mmu_context.h
+> index 304363bd3935..dba62dd7a131 100644
+> --- a/arch/loongarch/include/asm/mmu_context.h
+> +++ b/arch/loongarch/include/asm/mmu_context.h
+> @@ -9,6 +9,7 @@
+>
+>  #include <linux/errno.h>
+>  #include <linux/sched.h>
+> +#include <linux/sched/mm.h>
+>  #include <linux/mm_types.h>
+>  #include <linux/smp.h>
+>  #include <linux/slab.h>
+> @@ -91,6 +92,9 @@ static inline void switch_mm_irqs_off(struct mm_struct =
+*prev, struct mm_struct *
+>         bool need_flush =3D false;
+>         unsigned int cpu =3D smp_processor_id();
+>
+> +       if (prev !=3D next)
+> +               membarrier_arch_switch_mm(prev, next, tsk);
+> +
+>         /* Check if our ASID is of an older version and thus invalid */
+>         if (!asid_valid(next, cpu))
+>                 get_new_mmu_context(next, cpu, &need_flush);
+> --
+> 2.47.3
+>
+>
