@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981079;
-	b=VjTJCRVCZaKNhuf6+RBmkxX2OjWay0e0ub5WLMNjpaLVbOhuVxXwHNwuDhwQIQ2zBnC6
-	 yCD2wxYpBDgywCWRz+OutKDYNpjQq6YuosPsEvI/48+zqFOqcvMeR7XZQPUH/6DWzX7Rn
-	 f7Ds1g7yem0yO3dmi+AnOMyx6bYLleqxMyQpe83diSdrAlumFSV83hb+ATe1NldgWnbL2
-	 Ze1IrJvsaz/HBvb977CCNmT7ZhlyBRCgyzsGysP5XTBsZD2047SBnDk1olt94oAv/+XEB
-	 RXvQOszwFX+oLKT6jFIwqyYc7Rutu+02EtR3lwbVk8rLwQK55UsNOm/SJIxPf3b5x5w==
+	t=1795981496;
+	b=03mOYXco0bh4Hoc13LDy+nURvS0rquls3XzDVinCS/H+5tunxiC8vyA2ONjIOdw+9WSk
+	 A1Utom69pOMsq9/NLjGGCxzqxCjH7Cm8kMwnA4gavRcihHIvgyAztAb9IpE+G+0V5auRN
+	 O9DDez1xGQ6zk8mamplLo3JExeryaMkDEeJCkIinPQtsvZ5fW+GlvlORewdE5BH5TnYLU
+	 h3393lMrzoDoHJF8QP1wO6j2sENSE1Bzc21VwH3n40oOQlXXMAAZ9v1UjqnBHicI/+xL1
+	 V6BmAKJNJDgtZWZg4JaYJMHvZkx//NOIgbHbmUdyIvfZIFeVQIFGCkWgMGh2s6wAUHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981079;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mPZ2Ha1AWvl9g4pHPh/vvjbx+gDIzd6ahTB0Vz/Tvso=;
-	b=ek2v5yRZYOMBARsnov9SAYTZBUQIZJgZxtme9Gt+fU39eSQNzTHxMft0zjeCB0BCcL1F
-	 4uNEdXhUwLhMDUW66+IQjo3lRJL/JmiA8GjxHsAwmXoiYXzDe3YFh79KrAYbE4s8wS128
-	 FoXIpHs68osVbpfFBV5J7cEgv1AwYe9r/qrIL80M4H0CQeFp0X3EbysWfRWlOycDVgwhk
-	 xneMCIJIk9R2Tksv1Ksat5ZYtY3hNr6dyiODwuOnZtX4t6dxc3YHmrvlR5bVPCyawhVKu
-	 p1tl7xZNu4wKZJNqPYnBlufLWA/atbQa+TWKw+jthtOUDX9qd3P5mvc0su955K2WE5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981496;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=dpajgHNU4Ut8E6ybyiNV7ohX+wo7iSDxGOzcA4IzLxM=;
+	b=Pig54I0Sd6P7VGpiHg2DhJKI9WYkM1DvHYwT1Uey+nR5icqBLUdhsjdMOrpYXlhHPyyv
+	 ZM9HoCBH0haCnDZ+jtmEuUx3jgHpxh2lgV8911VXLT1E1pnHG7GZw56BxQXaj5JHfjdtu
+	 n1DLpPLqgrr3NwWE/nwNa30DogBHh6gVkhzajOXKqs7EmDE+T9/HrmE1VwQqNjzhGplX4
+	 EFNW9UTeW+3YqQuvQEXesPQuPiR2oaLV53oZwSZ3H3pPxnBQKEhbrnCF/zedUbrlwlpgp
+	 wISHDPgmtkTfXhty0SQOLG8SSQ0dlZpgojSzMNAkHcnzB20YMYTlGy8lJvszAU9c69w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDcOMzuk;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4D53606A31C;
-	Sun, 29 Nov 2026 19:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4D53606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=uChNtTCB;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837FE606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:44:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837FE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDcOMzuk
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 13FD11575;
-	Sun, 29 Nov 2026 11:37:55 -0800 (PST)
-Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0D2E63F86F;
-	Sun, 29 Nov 2026 11:37:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1795981077; bh=zc+NZIEkcSQl49HE9Tzk/R/R12aJv0sv+qhF2M0R8dc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=tDcOMzukv1NMkthhQdajrSaLHaYZVcjB1RSTItfwDdZ9GDhoM9XXmYx6aZIHE39YU
-	 ypQ1pDG8neb4sCqnbWI8ddlLiTnFKggdsQP7u3mzLFOs03eNF6JreUCZPuzqU1/hLX
-	 Dtwbn+u1y32rn7L7KGTJiHxbcqVSrNf3hvGqCy1A=
-From: Cristian Marussi <cristian.marussi@arm.com>
-To: linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	arm-scmi@vger.kernel.org
-Cc: sudeep.holla@kernel.org,
-	philip.radford@arm.com,
-	tanure@linux.com,
-	Cristian Marussi <cristian.marussi@arm.com>
-Subject: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency
-Date: Sun, 29 Nov 2026 19:37:02 +0000
-Message-ID: <20261129193702.3730319-1-cristian.marussi@arm.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=uChNtTCB
+DKIM2-Signature:  i=1; m=1; t=1795981493;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:mBQDcf47ulcpxRWv0id0dyZMbSNP
+   6XKlMMHlIkyfsz2qG89JnstZS18LXksGuUjGUyDQfgLvN3rXx9Loi96hvgQ+bC2RrPYNkWfU8VW
+   V9abacpoJY8ZMoylcXm+w0fUj/V+2DgzaxO2m79E42qvpNnlFAPdBD7u5dEF1wlF/dA0Y6U8bf4
+   UVf6SiOALUpkwMm8HYJ2R4GHKvMBY+RWQsrcfGtSYsTUdxKIAOqelxGVSLxkilT6z48U2/8TeQN
+   umbpAt3rtUbsx3mp2PfZ+/Cs6jf3n8DqMUBgDeGnKuDeCGs6TLdqHqU9Y5qrBbioZnAlXSUWtMD
+   wCFy4qO/N+RAFQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   uCkfuTMOrwydfkNBW+H64BeVH2XfUAf+DwgQfXaHIAE=:
+   dpajgHNU4Ut8E6ybyiNV7ohX+wo7iSDxGOzcA4IzLxM=,
+  sha512:
+   T3620ei8ZzWnQeRzpWVEpFCIGIPjmeMpTraUYL+iT2Mhno+ozfQjBX6wNEgaFlKxp1kM2v9RHD2XCL1rnEANHQ==:
+   YjN0ZrVbRsbZh5NwBHEYh0/3tVc8DkC3S7lsh2JlEiEuY2o89oZNlfDKPAMqybTxB70ykc7ZdqWFWtXp7lPvAA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1795981486; x=1796586286; i=markus.elfring@web.de;
+	bh=dpajgHNU4Ut8E6ybyiNV7ohX+wo7iSDxGOzcA4IzLxM=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=uChNtTCBa+s8MXnNYlWq5Z1ugV22aW6Yi8V3gYX4T+/bhL5r5nHibcMApUavOgOb
+	 41E8+COOY2OO5nGXzvoctQQX/wVIOR5NPlzj80aU6KPAfPLN2N+xllRoK1mAuXjhC
+	 giAw5jWzJSxNba5+EZA6L8AvKxyZL+MJXz59MLwunI/SzLKVDlmueNB/bBjakx3nh
+	 kpJ/c91sj3mOSpvDQ2y2uEqpFZSMHzdR6vtKIOgqKGR5I85d2p4dHKavZC49JZkNW
+	 2L90mAZcQTR0PgJTPx+p1JLuP8TwbE/y9biEgDn1Sg6O2N4p2NC3sYp2CIJSxeVxM
+	 pl3mohZHv4u55Fwm9w==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MqqPT-1yKLBX19Iv-00iHyU; Sun, 29
+ Nov 2026 20:44:46 +0100
+Message-ID: <84ab8db8-8766-418c-b0c5-447dda48d106@web.de>
+Date: Sun, 29 Nov 2026 20:44:42 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,108 +79,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Jiawen Liu <1298662399@qq.com>, linux-mmc@vger.kernel.org,
+ Adrian Hunter <adrian.hunter@intel.com>, Ben Dooks <ben-linux@fluff.org>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Fabio Estevam <festevam@gmail.com>, Florian Fainelli <f.fainelli@gmail.com>,
+ Frank Li <Frank.Li@kernel.org>, "H. Nikolaus Schaller" <hns@goldelico.com>
+References: <tencent_AD6918D0E637A7B2AD5EAA6810724C57C705@qq.com>
+Subject: Re: [PATCH] mmc: sdhci-s3c: handle interface clock enable failures
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <tencent_AD6918D0E637A7B2AD5EAA6810724C57C705@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:GqIoDsJQkCfB6cviJTedpacxeZRze6ANZDrkcARfyPwwK+Hl81z
+ X2ptE3Y3StJ336unAO6eC3HJfsn2kD4X4C7zOacwXbQU8ZsE2S4mwYiowSUN4e1NvYPmFrc
+ 6mWNnHGeshMFRfq7M1FTT5U58bmCM0HTuFrG1+m5GH84c+2y85WnauU1YhiaZFTAPeeOGaf
+ zCVp93+ewTWZ56eTFtgDg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:tVCIcFPNRL0=;zLPVg7qVT4R5RMDvpOPj/liuIgf
+ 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
+ BzdHgN5fi5PCWe3cwtt+k=
 
-Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
+> sdhci_s3c_probe() ignores the result of enabling the hsmmc interface
+> clock. The clock helper unwinds partial preparation on failure, but prob=
+e
+> continues into controller setup without a successful enable. A later
+> probe error also reaches cleanup that assumes the clock was enabled.
+>=20
+> Propagate the original error immediately and leave the successful-enable
+> cleanup labels for paths that actually acquired the reference.
 
-Reported-by: Lucas Tanure <tanure@linux.com>
-Closes: https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
----
-RFC since it ahas to be tested on AMLOGC affected devices and maybe the quirk
-matching rules updated.
+Will the function =E2=80=9Cdevm_clk_get_enabled=E2=80=9D become applicable=
+ once more?
+https://elixir.bootlin.com/linux/v7.4-rc2/source/include/linux/clk.h#L615-=
+L632
+https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/mmc/host/sdhci-s3=
+c.c#L530-L537
 
-v1 --> v2
- - also access to the field MUST not be attempted, as reported by Sashiko
----
- drivers/firmware/arm/scmi/clock.c  | 20 ++++++++++++++++++++
- drivers/firmware/arm/scmi/quirks.c |  2 ++
- drivers/firmware/arm/scmi/quirks.h |  1 +
- 3 files changed, 23 insertions(+)
-
-diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
-index ed93970c3b87..08f0db58661a 100644
---- a/drivers/firmware/arm/scmi/clock.c
-+++ b/drivers/firmware/arm/scmi/clock.c
-@@ -355,6 +355,19 @@ scmi_clock_get_permissions(const struct scmi_protocol_handle *ph, u32 clk_id,
- 	return ret;
- }
- 
-+#define QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING				 \
-+({									 \
-+	/* Ignore clock_enable_latency, always missing in the reply */	 \
-+	if (PROTOCOL_REV_MAJOR(ph->version) >= 0x2)			 \
-+		rx_size = offsetof(struct scmi_msg_resp_clock_attributes,\
-+				   clock_enable_latency);		 \
-+})
-+
-+#define QUIRK_CLK_ATTRIBUTES_LATENCY_IGNORED	\
-+({						\
-+	clk->enable_latency = U32_MAX;		\
-+})
-+
- static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
- 				     u32 clk_id, struct clock_info *cinfo)
- {
-@@ -368,6 +381,8 @@ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
- 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
- 		rx_size -= sizeof(attr->clock_enable_latency);
- 
-+	SCMI_QUIRK(clock_attributes_latency_missing,
-+		   QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING);
- 	ret = ph->xops->xfer_get_init(ph, CLOCK_ATTRIBUTES,
- 				      sizeof(clk_id), rx_size, &t);
- 	if (ret)
-@@ -386,6 +401,9 @@ static int scmi_clock_attributes_get(const struct scmi_protocol_handle *ph,
- 		if (PROTOCOL_REV_MAJOR(ph->version) >= 0x2)
- 			latency = le32_to_cpu(attr->clock_enable_latency);
- 		clk->enable_latency = latency ? : U32_MAX;
-+
-+		SCMI_QUIRK(clock_attributes_latency_missing,
-+			   QUIRK_CLK_ATTRIBUTES_LATENCY_IGNORED);
- 	}
- 
- 	ph->xops->xfer_put(ph, t);
-@@ -1014,6 +1032,8 @@ scmi_clock_config_get(const struct scmi_protocol_handle *ph, u32 clk_id,
- 	if (PROTOCOL_REV_MAJOR(ph->version) < 0x2)
- 		rx_size -= sizeof(resp->clock_enable_latency);
- 
-+	SCMI_QUIRK(clock_attributes_latency_missing,
-+		   QUIRK_CLK_ATTRIBUTES_LATENCY_MISSING);
- 	ret = ph->xops->xfer_get_init(ph, CLOCK_ATTRIBUTES,
- 				      sizeof(clk_id), rx_size, &t);
- 	if (ret)
-diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
-index 9ed5ce4feded..f07de6b9b7f4 100644
---- a/drivers/firmware/arm/scmi/quirks.c
-+++ b/drivers/firmware/arm/scmi/quirks.c
-@@ -172,6 +172,7 @@ struct scmi_quirk {
- /* Global Quirks Definitions */
- DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
- DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
-+DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
- 
- /*
-  * Quirks Pointers Array
-@@ -182,6 +183,7 @@ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
- static struct scmi_quirk *scmi_quirks_table[] = {
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
- 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
-+	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
- 	NULL
- };
- 
-diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-index d8ba60b95652..11b57ffb2d4d 100644
---- a/drivers/firmware/arm/scmi/quirks.h
-+++ b/drivers/firmware/arm/scmi/quirks.h
-@@ -48,5 +48,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
- /* Quirk delarations */
- DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
- DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
-+DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
- 
- #endif /* _SCMI_QUIRKS_H */
--- 
-2.54.0
-
+Regards,
+Markus
