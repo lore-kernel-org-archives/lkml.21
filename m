@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970284;
-	b=hZyF+H0cMsyEe+JXiwnJy4VaFPvYoWp7BD3f8EyE37MWHMTysENCUo7lG3Nm/+LynQLY
-	 5SXlsCBL1Kev0LXIquVZ10UYVUvHSO/KjZQAfeaAgpRAFcW6VBMS1kT+1tCOS5FSCIg3O
-	 isTMW59+6ulMxpC+EWBPXXpmvzejS6/INStEQb8nkvsbUnPB8abn17jW91F3Ho3aIkqdM
-	 qyMCg/lfvLh5kupOiQ5ijwGUi9i/G4A999OE6tOo3i05DbCW3LRuUiT7e9ETN07byVFD2
-	 qnN/Ab1fqlnrZGRf0FTY5v9e8E0tGCBhGLpe19+fSll/Om4jXBRxJyikQ6hbS/xJLcw==
+	t=1795970291;
+	b=HE+UqBxS46apuAUjHlaSfr3cjibCkk+Q/Juj2Wt5nOpKn30Q6vm28gPP1mPpn8bhWLDO
+	 bLrd9Jq70jh9Ph5o68ijdrZ5HbUOaCQMeiFnBwkPNHwy00PipDlGFG9/XVvjlflq4ylxO
+	 Nr25a0oa8YNk2HXCHDHK4EV1KYgRG1qqpFB/Pq27KJ5YWTICwSa47et4zOCeA10V9regl
+	 cingPf/GMv4wJsTR6IgeSpym7tpN+D2kTJx9KajkfJfC3s1RNwdWpU+C3hGJRO/Z+5/EO
+	 OtGRM2Bl2rOutqqm6CnHslDlG7ErvT5udCgeCJsjm67N88/NWaRo6ufUZB13oETzrSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970284;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wvKXoveb4fgD646Ud0DYcPI5JOpCx47v9fDxEO4XfUg=;
-	b=c+RZdYV/ncnJFo/JmU0Wa6Ra1scgkyyGlBqCbUl/zkUOnUOTmLqauVdC3botqxnyC/UK
-	 Qytrwydi7pWzett4YAIH8jNu0+TKl50rigl5aA+YKHkfnFL0ZV7AkYSmQeLh47vrW3DQF
-	 /qPPAMegyd+ZCcSf8CAA/DA97+buVvRJsVyA6U5HzqGWLeImxK4CXuF4u8vLJ+Vm30b65
-	 h2PaMPuYh5bjkvIiV80w9Xn4hVbgEYcxY7hY5SUQ4GV6ZhQqPY7wMR1YumI79OR+CbARx
-	 86jhWzG+TA/qMs6bcVleVRCrPhHbPx7+CUMxcPxs7BMjR4wcJf/duNIdHXMpziVjz5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970291;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VSpo/LkAQ/H+wVvjPeUMXkIh2ARkcjT4tlKUYf6VrL8=;
+	b=jejjnURsoDVHXj65pVKH6QJe1YrMv89todmzMtSeDqCOuAnf6KyuoN19p3NZfOC9CsRY
+	 zloibMhnZ6I3ZbBCFzr42eEzMH9xU+X2xeLz8vYmusHdUr5R53yFC+mN0bCUO/p2L+NOv
+	 s4rGAFqBrEFw8+j3L1LTAb8eac7ap88ph+ztr+ng/EZNwH7fYqkrQ5fkUjqPx/77fqyak
+	 pCOFZdbN604Sbw8kPkSiuRVpSowBw8YKqvFJfPpius0B+xDlVTd4sBZt8s7SzSiG3UC0L
+	 Bp1exrzJaWIDuZJg/uKJ/OV0iUCe+Em2/em7U/zE2wLlJT/nVr0XuCzQhdr9wVp+EiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=dMZkzbwP;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhMXdH2z;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99D2606A31C;
-	Sun, 29 Nov 2026 16:38:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C99D2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0328F606A32E
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0328F606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=dMZkzbwP
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jctB328hzzlfvps;
-	Sun, 29 Nov 2026 16:38:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1795970280; x=1798562281; bh=wvKXoveb4fgD646Ud0DYcPI5
-	JOpCx47v9fDxEO4XfUg=; b=dMZkzbwPv7KBxtO03vvBFQDe7aXV7JjwKPz/PMgX
-	W9k0lIs61iB3Jtj+iMUcFWoD8NUeRyIwrIFqAZ7vCpoNSmukdJVF/Im4XiQDLkLe
-	DilOIfwIj4nj8sRfSUShRpXzx+8cvNts+HYGDtKBsrzzxymkXTrp9A414y0ubiKs
-	urgXN4V0q5BvKIT7OThllo3c2PQk9z/ZunLOIGRXUeyiirAM0kuSQupqsrjZRGaZ
-	+mjCSy+TB7e9BY78YAok5rp44V0kmTz1XKtNmLkYQZXE0P7Y3fLHPb6SHka93uY4
-	oIptDxw/bn8oDJUlEQLam+JsA3LHUeYIzGh7MWfkLyQl3w==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id dtDHKDSAsrCJ; Sun, 29 Nov 2026 16:38:00 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jctB0128RzlfvpK;
-	Sun, 29 Nov 2026 16:38:00 +0000 (UTC)
-Message-ID: <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
-Date: Sun, 29 Nov 2026 08:37:55 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhMXdH2z
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so56242825e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:38:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795970289; x=1796575089; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VSpo/LkAQ/H+wVvjPeUMXkIh2ARkcjT4tlKUYf6VrL8=;
+        b=IhMXdH2zmgDCASadZpBtwJnYyhuG8X2dPU/oxhX2YwZTjIaWEc7ORzWv4G5inZ6s5x
+         y2wmqWCUH04EKxNVl5L12n/AAh39J5bvUpiivjhfgdEOAdhuAz3iwnc1MKwRBTgVEy7Z
+         O+JPpsziiPPMGZu+tg9nIvqss7aC5lki+wO0ZuVrjo5PwHlFJ7JOhA+2lasgHzZrL9Ac
+         Sncm7383squ1b+Y2r0JDNxinZasdK8rKY24asjQ/E7fAvD890tlz49Co90H9yakSMK9h
+         us2a+/vrxmRpH+MCFUrrAc9cVUpU0kn56QuPvKs/vGBx9939ARG5/rBV9ZaPZrfhpxk7
+         euig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795970289; x=1796575089;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VSpo/LkAQ/H+wVvjPeUMXkIh2ARkcjT4tlKUYf6VrL8=;
+        b=RufwKWLi0yE2odcGJNaisnf4jio0CBlMzzOUZ3Uy6LckcQAZ6OYlVK3l5Vf64lxmu8
+         KZDwwpT5BETDMi57DtcUFG/B3gaolihPFLpOu0q0P9fM3bVK1lTgPKnX34z64rdwxLtI
+         58fYHdi/0XXvAHyr+CDtD+Lc7KyYWv7djjaejW1uW4rLCTXXUXf9G5+XsQIKVcJvXuGP
+         FhLz22wm50fx5eX/JfwZ7kui9r4ev2r6VUQ9dZVz2mDX/qAQA/RezM8eB9+YrsyK4CnL
+         D5+ctCC2//GiKYuDwwEhcHdzFxsFPcQOZH4P/1Q7VRveWxEoMmqtXj9ez2ifoghf8asj
+         b10Q==
+X-Forwarded-Encrypted: i=1; AL+hErGoX3p+NWHBPah53jySM0n3+jgs+sEjkr5yN9Gq9OTTsbZUD2sSbg7mIaNhbqfk926DWLUAeh0C55AcFh4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B+7vGmmhS+wXAEyrZ0ZqWGdFiQR7BiyNBS58YVNMdxaDA8E6m
+	JjfOF3wdQR+ezoprzGCJwTnoHY4w6KfQQhdIb1yYD7fKSkZ/foXpfVWh
+X-Gm-Gg: AZFdTZfY+Jb6cv5GX4S6xhvJY9EJiBVQjwiODtkM5mjH/fbRcVDC1USnijSpX/7haD4
+	CTANY05oICwfSsVZbrq8xhPupsEkEgBB39MHhnLZsB1Wit8tDZzc3sIYGJg1F3oCJZuoSQPcNXP
+	61E1brMGgj3hBsslzVupguIGFn/LvbgToQwvGmR2YV53e4qL6Tz7up2EukGwfiqjHJIR3LFFCOM
+	McxysWaKDoFrECPQWCKBTz/yz93lo5ZFOekiUOIZwtp747upMRjwnuftoaNCwnpYdJBd9Mne4gM
+	OawZSygzme5rw9Qgn5RqUqaMhfd3nzbKTcY/17MSbDYYMit5ms3S+fF0r+K0S/G9p2MiQjwsC1P
+	ncApwRSelT7iR1NjonQQ+MhVUfUV/t/c8L1g07FNCb8/LYd1+WXCYYBuLK1HxvM0SH+2l4sOX6c
+	jISH4M8px/ZxyYdEE1Xp/S0JRDOHdlfVeeq7x0wZ97geeJlhz3A5iaCK8tzQ6J1whjEkmVIQRy7
+	xtPAi60eRpytmZq5V0p2WufiNrViHDldnzY3drqRJNrZz+TOV06RqU78VtwHpiHjf69P9xGVfFy
+	0o5PJryizUNfrTe/m7UvDisslodZsuT7rRPu3KRDqw==
+X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bb88934652mr599783345e9.27.1795970289183;
+        Sun, 29 Nov 2026 08:38:09 -0800 (PST)
+Received: from localhost.localdomain ([104.28.179.233])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm900861855e9.3.2026.11.29.08.38.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:38:08 -0800 (PST)
+From: Eli Gavril <eli.gavril@gmail.com>
+To: Niko Mauno <niko.mauno@vaisala.com>
+Cc: gregkh@linuxfoundation.org,
+	jirislaby@kernel.org,
+	michal.simek@amd.com,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	jakub.turek@elsta.tech,
+	andriy.shevchenko@linux.intel.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] serial: xilinx_uartps: fix oops when disabling RS-485
+Date: Sun, 29 Nov 2026 18:37:58 +0200
+Message-ID: <20261129163758.146604-1-eli.gavril@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261113145000.17691-1-niko.mauno@vaisala.com>
+References: <20261113145000.17691-1-niko.mauno@vaisala.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,41 +104,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: ufs: core: disable exception work before
- removing hwmon
-To: Yaohan Li <shunsheng1218@gmail.com>, "Martin K . Petersen"
- <mkp@kernel.org>,
- "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Bean Huo <beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>,
- linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261126111400.2828356-1-shunsheng1218@gmail.com>
- <20261127072503.3922964-1-shunsheng1218@gmail.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261127072503.3922964-1-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/26/26 11:25 PM, Yaohan Li wrote:
- > Fixes: e88e2d32200a ("scsi: ufs: core: Probe for temperature 
-notification support")
- > Cc: stable@vger.kernel.org # v6.10+
+Hit the same oops on a Zynq UltraScale+ RFSoC (XCZU47DR, arm64) when
+minicom opened a uartps port. With this patch on 6.18, disabling,
+enabling and disabling RS-485 again with TIOCSRS485 on ttyPS1 runs
+without an oops.
 
-The Fixes tag looks inaccurate to me. Commit e88e2d32200a added
-ufs_hwmon_probe() and ufs_hwmon_remove(), but did not touch
-ufshcd_exception_event_handler(). Calling ufs_hwmon_notify_event() from
-eeh_work was introduced in the next commit:
-
-Fixes: 322c4b29ee1f ("scsi: ufs: core: Add temperature notification 
-exception handling")
-
-More generally, the missing teardown of hba->eeh_work in ufshcd_remove()
-goes back to commit 66ec6d59407b ("[SCSI] ufs: Add support for host
-assisted background operations"), as eeh_work can also outlive
-ufshcd_remove() even without hwmon.
-
-The code change itself looks good to me. Hence:
-
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Tested-by: Eli Gavril <eli.gavril@gmail.com>
