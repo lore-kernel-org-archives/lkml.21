@@ -1,125 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963370;
-	b=G2+twqZNF47murMdac6egNBc2NqrrfTdSeNEmcwMcT2xJNcvw2fkVjvvq83JTwO2gDN1
-	 tN2Vg1Jtz47IGW1fu+wO91lb1/JIlb2EbiFpvixnNYuZrAHdugaxFI31vNKosafFEM+Iy
-	 f5Eb7AGEJQEk4A6gY8x2kiKLmH+5JndT4Hd2TAaZA0BZjpdNWVHwfplIUiFoS7+6nTj+g
-	 8wWnrhoOQd1fPFCBcKtljuzdIRbAmgw7zX6wxDP4c59sGAf1ybpzKfJVj1CuuYS7duLLt
-	 SRMaUuU2cr/yInAErLA3bQu7r1lTtaaLe4LbaGY2D87Rxf1NBPhgJ6ED+y5iGMVCROg==
+	t=1795963378;
+	b=prHVvBjfcco/mMgXGVgCDUun7vrBWzDXUD2bP0NHsE6zvc1F36WyEL/UJ5/qA5fI7J5n
+	 5M53K//PXfmtjgy2Y0/CK1ISBE/0FfXl9GTUJUfBk2860nyr/MPvn6VHCOLy1YVhFH3WC
+	 fIpGkTgWSeW0BnMDszmaHrxHtEO9PaD+4xdgT3UR/iSVWi0UiN00kSj2P/ip5kRKoXj54
+	 t9f/QpLQCES27Kq7IXyV0SnDQfE798gNjzOtjhH0wk6tqS6EJga83UslcRW/MhGwIzUX2
+	 kg5Hgyssy2gyRl4XS67JwiYgmWDVYxGn0T2SkohpULBIHUxNqKqzUF21b75McC7HUfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963370;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=QS25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=;
-	b=yUQ97UXfrIKJHmaWn6iesXFBag7/lBv97g3BWuQIZ/mh4SvCNrGkK/Rq/mp86q4W+8K3
-	 1zYmMKNsBpPoS84H2HVpXrE1Zko0wRqX9htWWWckSk7NNe/4tJ/w3dmhIavRORvfp/xRT
-	 He2I1R2VVTgU4sMXgbK0PX3yAfmQLUeX1EIc2F7a5qoDPTKV8HeNMfZKNg2wUW+6JVB+2
-	 h6Eor7ocjPtndTOVbIi6T9snP0LQS1AgeMHriHwnvFLdyokfitK2+/MmGssdaoFCxMFuh
-	 SzVlbTbE58F7hARTg3k/b7IVHwrNQHDzxaNHByBeJkgzDizQnA6eOh+4GmFwtqrKwQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963378;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
+	b=NG83WpkjHujfuU9+UVAyZw9ellRLLHYSvwPP0FC5ebg1EN6MPezO59ojZStpr5H1eISW
+	 AIPv3EKBr2zUK9l2LWUNpBotNOjyPhALUrUbpYSD7Rds5y6Tn8PGqSMYZ7jNkhQfSvMDz
+	 qqVSSe0wJ2tIpqlJfAVUE6LcTRAKe9fnZdMOJWjl+ChAoqDKY0veJBy16XD17kMYlpxqy
+	 aeIUQIJFe0vyL89LzHykaOXZ+qFTEUwEWsizZMX+SzFrXG2wDMnY4fVZsUeWs9ojhaZk2
+	 wATpFO3a8pCAebEZopq52uPvhjqPYK4ujhFSdayoSjedWcknwvxflhY80qSnitNUG1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=temperror header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b="u/k7gGam";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vZfcKPRE;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJDr8wLe;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B1D606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:42:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70B1D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47185606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47185606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=u/k7gGam;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vZfcKPRE
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id 8AFBAEC0948
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 09:42:49 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Sun, 29 Nov 2026 09:42:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1795963369; x=
-	1796049769; bh=QS25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=; b=u
-	/k7gGam1T+yIs7wpyg00E8HMNNG202PD/beBuammXfgbqMLH/1u9fJawtQs1Xakq
-	J0WsN/FrQ8P64AimO9xCWK492dgDCifuxmnzhwSPSaL4TcDfPR+YXADZojXbJiEq
-	OUEA1WZ/TXbB+6SBh9YGPhZs9AIh1C1COY7AikLo4BYXcKmmTbgYASxPfjY39ESY
-	QfJaAMP+QUYm2Ft2yYZMnzNWWchmFXH629gW86xS9GtR0Nl5Idkg+z9L6V+Hof2t
-	StP+078xLsLFpctdbRGGoi67BYUrrQ5KSwH7KF8mfRrC3RD9995Ee0Nbt+hO1fAp
-	cU+2UiJUpIoSTZvR39Wqw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795963369; x=1796049769; bh=Q
-	S25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=; b=vZfcKPRExSxuwRTuq
-	F2q1YjpXQQ0gpM6VdqREDd4ZHnqJIlvUslMOHYFCO9RajKhS6vx0jbSgT/lqi6C0
-	ciTJdeWwB4JPxNF1UzP6l28kmO/Zt1xDpUkW7+tSie4c0VjgYksNbKb00JJtZiWZ
-	vrN1Oa4KzQzdPbN/veLsqwL/u4N5XQkKgIkk+Rn2axvpCoBZTsqAhFKq9ftALCeU
-	cNCdIGsuvtNuV0ghWBpT0pRvncbwbEJQfivtkGdv/WxGNdkgThflrqlnKG2tvV7z
-	o//jZwc7FgDwBifBXiegET9bnup8TwaPf9qdZmqQGxbTPjX75CLEXsDefZfd4HzG
-	o45ew==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795963369; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:xodkCES+RrUgsQctuw+gp1Szjx8I6yJcUMM/xWUEvHaEOZn
-	ZSzR3VSASOD3kI1nIYoX6gm47yuK0Dk0dF6JmiDym3YrKO5Mu800ocXWCRdnzO8F
-	rP1Ao5tabq5o3Hx4WT9lV+fZi/Mn1MegIVF2v1YcRwXkKkxov659ekPnz8QpJzNg
-	k/1lpTQsHzGqKyJeurWuLUilsGSWWuCAP7vIxuwkWrMmY0k5aqsZarXYiIdKcOtQ
-	VwwcfKwXpqLu+BrVZtdZZTQrINK3eNd/0fjJszd0k0EcUTTnEMF2N3lMp/sCvVuK
-	xgTGbXsP+UDfsLPw4LYa/t8HN0mwBCd59vdn84w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZcJiT0g/w8MXHxxx2aJTWkhbiVr/OfOq46GYXoXAHEc=:QS25yluRG6cnksuS8AXVHqcwPBWMT+xJYaFxJPPlmrY=;
-X-ME-Sender: <xms:6TkMawk62L_1QKiXznWDRU1eQ2l1r_Te3_vqQgHti2cuXLv7C3rZGA>
-    <xme:6TkMawg6MNBxhWb2YElsZjxaTolgxQ45lVUjj9auD6I1yKFDVLg482X-wyKmMl635
-    FrGkWltLDnbCoBz5qTfypiXjeL09NpAZ4Z8jhVS5rW2xVETJvkoFi1R7w>
-X-ME-Received: <xmr:6TkMa825wK-qsV1vZlr6J2zPnXHik5iyEliyeTtUPeF2nY6f82v3W6KhHV84r8TT>
-X-ME-Proxy-Cause: dmFkZTGwtaK1HsqZiAWpI+cho4ODHb/dzCY9zpj0xz3cCaDukV1eh/trKP48fm+QU7bn2U
-    G0yCEbu4vdH3WXLMOrWeCqk31rJgpC33wasQkDla7knaoMLkvxqVmZsDuJ4Hljb8VurF8x
-    C9prxdb6NfH4QX465zkBC4g8rGjAQ4WaO1tKyToTyNiOcszClZQdkTBisWxvFvS+2XvVEr
-    9nlpHesdE92PPcev/OlNKCdN+4yLsaofAYKnOc8DkL8cMiyUQFA/p361GQQm0+SkG48G8X
-    ZbITI6iJO+tYPDVvH5wdzh7J8ZvUa2FJ8OkCjdrP6F7IF9Xy4vWfxd4SizoG+9sV7CLZQw
-    dbfJ7krzf2ZuJoHgOS/qeGr5bkfgWf4i4emlDNW5Jjq656MeudXa6tZedas7VNMYtsLWO7
-    12utgQtsPldeW7iJPsrqRXu5j4PFTvAfJ6EXHC+ueciQFlemT1Vn19Eor9ngNdqTQcP81V
-    SYyyFDkKcRWYyHKXV3zJ9xGbwN6IdCnehbOLn1MNAuyDgR/IVUBzz0W/BQsAgpm3DwMKTj
-    BwPyIaMzX+tKbQh4duZU1TP/X/U+JNDAA4o7JC8E54r07fNaDZ0CSdB6/+AdnxV7G3iufz
-    0fA8oLZCACUCCkLJAu01jZ+As2wU2dSN4d7jM22fBlcDddp/b2xSmrbsXhQw
-X-ME-Proxy: <xmx:6TkMaxKqRl2G7bnNPR6t55gL86NKrnIAOYK7osLVih1hYQMHVh10AA>
-    <xmx:6TkMa0zxVAxMrfUPBVOXgaSlAKBn6QRYa4vZAe4MOi2wWtM5o6hF9g>
-    <xmx:6TkMa3UAbnkX7kge9udCRLG-zzAuHXSUwP-HkpMQzzDCTN5KBVDUKw>
-    <xmx:6TkMa8gNqP1x-3IBadRl__G_zKx4CoGdVlQrJrojWsnD37y8vd_QcA>
-    <xmx:6TkMa6bLhjICRmlmsTeJgLCmM4Sz0x6Wpxp5HutLSPNM1MVzTfsWlZ9d>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 09:42:48 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v2] ksmbd: return the cause of a failed link
-Date: Sun, 29 Nov 2026 08:42:41 -0600
-Message-ID: <20261129144241.1922573-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CAKYAXd_Fos0EggdBag1Mzz+sn=WBXNRUNT__fRUExfMrB4ivSQ@mail.gmail.com>
-References: <20261128151818.1784793-1-icb@fastmail.org> <CAKYAXd_Fos0EggdBag1Mzz+sn=WBXNRUNT__fRUExfMrB4ivSQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJDr8wLe
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-92125ff2d08so102119406d6.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:42:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795963377; x=1796568177; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
+        b=KJDr8wLeJET6V/oMw9GoSzVeQHKW8RR1WNFPU6568DMViG7yBpWtx8H1whaTHHqTN/
+         gugvy17NwovrDLrCZvxXfjNbD7DeSED/MkDPBlCd8lnZZWFqG31HIQsbgbcq1OuB3I67
+         2moaj/tNS/lJPPK71rSj8+RLVB2ZYnkqb1ATMsPtFb/sNfFm8OTPwSWQAdK7/leuy8xb
+         o69U4HUYJ68qjzUanL9g3kyi6cVM96gMKeSTcUYzl+FHvwmCj7T/qUffa6x/LNLcEzlD
+         ErBsq3FhA64+ybuHcCy77Jz3V5u8d6gVq4/4Mbn1Vi8baytVbGu/kY1vYylJZS7q/ryM
+         XUVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795963377; x=1796568177;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n9cznenDBjNMmqLcPw2270BvimHH6kMy/QStNpz2m28=;
+        b=WHJNbIi10tDtegr3wUJpOXxsEyB66wTlS/34P4z/YH3lGRBtKY8VhCDiC9pAhwIoOb
+         pPY8LMqrs8iGgrMxPuDXRSNtMpcv4zgvPjC/+hVvITmJxTL8aV1s27qE1+nyeMmQjBZX
+         ApmD2LCXdgsPOlNVYU/5h2W4VBpK3eZZFwNjoCSesyFpYSkSVtHFStYNvHt4v4SbzsT/
+         dk2eOkMqXb2x8vgebdIW/ev6AbIzeMvLI/EiOrdLtI+62ELoLYezUkyDlcfWQWR0kdG6
+         KvXps9bQpycfYc9oiuz9p1PPow3kmG9Y55G/wpV2qgS3MKHqgpQG4ON9Th89O2WZo8ig
+         mhHw==
+X-Forwarded-Encrypted: i=1; AL+hErHeyQFUBJmVrZQtoD51pTiOUDfnPWCh+dhF+t1yIG9wjXvhbv1O1KG0BfdYWZ4uVEQjrkqTyqzkhEMSx48=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QqmYrn/wwt95buToR2BhVSWp4o06uORtNAjlTH8cUd+WDGysz
+	EE/gypRb+rpUA7MAp+SjvAnqp4fJka+2z7hgJwrtV5jXKWNFCYe58Ajuefs6jWNwit49WhGW+Qr
+	5G9WOfdPlNQ==
+X-Received: from qvax19.prod.google.com ([2002:a05:6214:4153:b0:921:1c72:827b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:4601:b0:921:5577:a429
+ with SMTP id 6a1803df08f44-9215577a4d9mr422780006d6.6.1795963377035; Sun, 29
+ Nov 2026 06:42:57 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:42:56 -0500
+In-Reply-To: <20261124214025.11603-1-emmaonana18@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,44 +77,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261124214025.11603-1-emmaonana18@gmail.com>
+Message-ID: <willemb.18c9c8b6e72e4@google.com>
+Subject: Re: [PATCH net-next v7 0/2] selftests: net: veth: propagate check
+ failures to exit status
+From: willemb@google.com
+To: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>, tianyi@cloudflare.com, hangbin.liu@linux.dev
+Cc: kuba@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org, shuah@kernel.org, 
+	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org, 
+	john.fastabend@gmail.com, sdf@fomichev.me, skhan@linuxfoundation.org, 
+	kernel-team@cloudflare.com, tianyi.gao@linux.dev, 
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Hi Namjae,
+Omokefe Emmanuel Onanaroghene wrote:
+> Four checks in tools/testing/selftests/net/veth.sh report failures
+> without setting ret, allowing the script to exit 0 even when a check
+> fails. Set ret=1 in chk_channels() and the three "bad setting"
+> negative tests identified by Tianyi during review of v2.
 
-Thanks for the review. Please drop this patch. I'm moving the work to
-my backlog, for two reasons.
+> Patch 1 fixes the invalid TX channel test, which used nproc + 1
+> to determine an out-of-range value. However, nproc can be lower
+> than num_possible_cpus() when CPU affinity or cpusets restrict
+> a process, meaning the kernel may accept the requested queue count.
+> This could cause false failures on a correctly functioning
+> kernel once the propagation patch makes failures honest.
 
-The patch does not fix a bug. A link that should fail already fails,
-and only the status is less exact than it could be. And your comments
-showed me that a correct change is a bigger job than I expected.
+> Use the kernel-reported max_tx + 1 instead, ensuring the
+> attempted value always exceeds the device's supported maximum.
+> Spotted by Sashiko AI review of v2.
 
-The core problem is that one errno often has more than one meaning by
-the time it reaches the handler. Your -EXDEV comment is one case. The
-lookup returns it for a name that leaves the share, and the link code
-returns it for a different mount. The FUSE case is another. vfs_link()
-returns -EPERM for an immutable file and also for a filesystem that
-refuses hard links, and the i_op check only finds some of the second
-kind. A shared map in the handler cannot tell these apart. Each one
-needs a special case next to the map, and v2 was already collecting
-them.
+> ---
+> v7:
+>    - Fix [1/2] subject numbering, lost in v6's send
+> v6:  
+> https://lore.kernel.org/all/20261124211645.5751-1-emmaonana18@gmail.com/
+>    - Squash the two propagation patches into one  and add
+>      Tianyi's tags.
+> v5:  
+> https://lore.kernel.org/all/20261121182217.4609-1-emmaonana18@gmail.com/
+>    - Retarget to net-next and drop the Fixes tags
+>    - Move the invalid-tx fix first, so no commit in the series can
+>      report a false failure on a correct kernel.
+>    - Fix the subject prefix on the invalid-tx patch, lost in v4's
+>      send.
+> v4:  
+> https://lore.kernel.org/all/20261119003003.40482-1-emmaonana18@gmail.com/
+>    - Patch 2: use if/else instead of "&& { ...; } ||" chains, keep
+>      lines within 80 columns (thanks Tianyi for the review).
+>    - Add patch 3 deriving the invalid tx value from the kernel maximum.
+> v3:  
+> https://lore.kernel.org/all/20261116084107.6675-1-emmaonana18@gmail.com/
+>    - Add Tianyi Gao's Tested-by to patch 1 (thanks!).
+>    - Add patch 2 fixing the remaining three checks.
+> v2:  
+> https://lore.kernel.org/all/20261115214702.50817-1-emmaonana18@gmail.com/
+>    - Correct Fixes tag to 1ec2230fc721.
+> v1:  
+> https://lore.kernel.org/all/20261115212117.48496-1-emmaonana18@gmail.com/
+>    - Initial posting.
 
-I tried a version that solves this at the source. Each helper in vfs.c
-returns errnos that have one meaning each. Where the VFS itself gives
-one errno for two causes, the helper looks at the state after the
-failure to find the cause, without reading i_op. Results that are
-ksmbd's own decisions set the status where they are decided. Each
-handler then ends with the shared map and no special cases.
+> Omokefe Emmanuel Onanaroghene (2):
+>    selftests: net: veth: derive invalid-tx test value from kernel max
+>    selftests: net: veth: propagate check failures to exit status
 
-That gave the right statuses for link in my tests. But it does not
-work as a small change. The lookup helpers are shared, so cleaning up
-their errnos changes the statuses of smb2_open() and other handlers at
-the same time. Some of those handlers also depend on the old values.
-To be correct, every handler has to be converted and tested together.
-That is a series of its own, and it should not ride on a patch that
-fixes no bug.
+This no longer applies cleanly to current net-next due to recent changes in  
+tools/testing/selftests/net/veth.sh; please rebase and resend while  
+retaining the existing Reviewed-by and Tested-by tags.
 
-I'll come back to it once the fixes I have queued are out.
+--
 
-Thanks,
-Ian
+pw-bot: cr
