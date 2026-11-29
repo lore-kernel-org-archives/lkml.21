@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795955570;
-	b=Msm6hZnKsGQPIB2uPc6gFXbhzqPnjQqjunSjQo2INI15BVBBjL6LFM+w6HdYlWRxrRph
-	 SvKj7LcpBOweNgbDllmm+OKoFQwEQBYbTYVJ/Nu+KzjrTCN1Ui/mjyTYobfEiOT0TuDmc
-	 3aAoZp+Ulv3Aup90cW5Mr10yykA8DYfelcdn9SZ6TUZVWfw6xvUR2xqzRStneK5CqwbzW
-	 zof4OjSlg/VSquL0XrMk0cJz4D6VkGnH0PKDxEMrdRoYa6rKDiz7N81ZKkGDFTw4hf0dU
-	 ee8lrinEeGyLP6RGkI6/DeRaK/qRhHTFQaS+Be7Hd/aNW4JWVdEBigtjx1XwYdvddkg==
+	t=1795955576;
+	b=auct48Fsbr9/BMQhtJUebcJTZEELN/mARSxV6u2tg+hpTB3KRaQACA4cyjSeqNfNi3DT
+	 2QDWvsd5fbnYAzuWcDTyy0OIEus35mNiGGFeLFFOQkHYL+HDMHfQIuxHRkBFj8kVbk5GA
+	 P4AVn35mVolObwxb5cWWhHQUmpMWK+OANXCOBm1U/1xWtx/cq2N1EIbbWxKB5Lm3OF+PE
+	 Wv49zT+TpFcDekjcoyH5bAas7DNXTlqGASHj270AwQmplnbDr1IoU+GZhItkVxqOeCX68
+	 m+2rFRFkD/XmssP7luLSD9EonGPfgoW8CtlH1z9NhnU6Hz5utlEEXBuUivui7uORTkQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795955570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795955576;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DKboxepvruFMbAKDdQHyvnLYt3/FWl4e0W5VRMt/0DA=;
-	b=i36y9voyWeZbJudQqlgyzQLKvpcVhD9YhgZfuuyNnEUxHwvx+FAjnEZESBltiuHFOsEA
-	 C0iBW67wdxQ1QvH89Io25sr7Qds2CC6RnzFdGJHJYfDSWbaM1mWlk0FXUwTMRERk+yuY5
-	 rJud4UMfWhqAGR8CYgDrFIG1KxJPZCHhv8UJMXGT8RyR6f+/XfNi3jhvmxjbw45wT6pjr
-	 YVmsra+9t3HiFZFC8YRmXxtqiTD7UDDGUJKI4PJc9Jujx7RT4Lh+0AgOXXvSbPnd5/ZZd
-	 hfRhpcOdgtBQzzkW75+pEkB8lGuIYzuWCKs7kjrSQOdiobpsYTnjLPDzh3StMzzdFYQ==
+	bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
+	b=T0NJWUB/+R9Q+G9gGn8kwnIr2I59GvrPS5/w91JtcVg2RRULnqMrWhazL3h35vOqpab5
+	 qahEUhUtdyzVNt6kv8FrcVoOxX8pY54bY6O3kOmuIJCNXS/7QJ36OR08MnEEMAJpQFIkY
+	 uiKbddbmURrn9enuWfuIgbRlv6jEhwvzplT4T+QkRuRsjavfkv9/07G7jSfufAu80S3ei
+	 smCtJDT4rracC7SBA6RcEDcTMLdKzE2BI7ukj+PFmy3BvGFnHqCIBToJ7zmOlG3NFoexV
+	 8l+5axvStUCPvdOZJ13ZkirS9TwElF8Bt1BprW/f4X47r6AP9dTIQfs8Og3lB4kbTCA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGkvoXIJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV85tSVG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10E4606A31C;
-	Sun, 29 Nov 2026 12:32:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C302606A33A;
+	Sun, 29 Nov 2026 12:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGkvoXIJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SV85tSVG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795955569;
-	b=MWKwdtMCHeAM06eDx1Vb+mPsMkomkSy2PQXMymp8sklnHcib13/EPzAKhwsCSa7lrKjK
-	 tcNDO9ABptuseqHDi5r6AcqXPehutyq9qkcnNNUFSr9h9mNz+CpOZcZu3ApbejyPBKWxt
-	 nCZKLEnaomGcq2PoGXdvSYw3x4EqdZB6FQTg/4v2y5ZWAm9eaqqQtr7amcptBezUtLjwc
-	 zHprhiqkn081LjX5n2kYA4fepjCWyxdIDLedS8/pGwcc7MrPXFbPWVO0liRjhx2wOgUd/
-	 mLZWIxNEHybKCGkbNN11XxpCMOWcF+bpd1NnCvK05+qlLztYjP4nvzrn8ElvLL8jg0g==
+	t=1795955576;
+	b=1QjzMyBEd9HrkoEZkJX7pB5EqPRq4DuXQG4EGeiTU7n3OLOCbiPpkeAMIRzV9bOvNPGK
+	 fqh0rhlTCCX7wyST9sm2mOy+OGO+Heeiftr/oCfFpLwdMaZhlfqX8GOyx6o+SyLIi+RIa
+	 uP4h3zsFJUtjwU2kS6hHXDmZyYW2iQFrGCxmg5YJfTIG8Nb/ilJEIK1hGNwL+X0yQSNlC
+	 4QMYa9o+cTcsf/FFdduktMNAQs92cimKFv5P1X1x5KSXwfpp3rZKiPdT00a4ZNCl5mbIS
+	 +zUAO9WhOfQ0w4+1hIdnaPGvgDbCfFdGt546kiGriylgMEnWBmdQ6AfICEtfXhia3tQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795955569;
+	c=relaxed/relaxed; t=1795955576;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=DKboxepvruFMbAKDdQHyvnLYt3/FWl4e0W5VRMt/0DA=;
-	b=Vum2mkQUVC3exhZHVQRlM/zw5qh+dPNoc8h6MJ5L/eK9n2958PHvgLf0nIyJUFcDgCz7
-	 ZB50CqyYeltIPuXdiAm0F0eqYwL+wAs/O+rBrd/hGbKACVeq+MAV5TCjVVbuPPegRpf6H
-	 8pFn7f647S+P+A1AUJhbrhIytme36iWGN6aWYQkdAP8HqbiwbGr6m0bXtzUzeyZEGi0od
-	 yAzUR6W9L+SlOAaTq5RgY/ZaIN4k7JTd50QmVB9CupTYW1GlxI6gm94K8ko4LLafB84tP
-	 A9xMeSpYoua4Fwe3LjjYh4z6NjahiMvJottae2bi1Wn/VLlfPQ5/w31Ach9fCUIMHEA==
+	bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
+	b=C07yTQScj/gVCjtgZ9B+NnTbWZYYJYT8OQCuYy+qvXn3bJ0JUYoFILSUrtHAtck//O9l
+	 PXnSLGLqIZWSDsqNrZnqHb3fFDo0aZwXpSylJqgfVK8eOWEaGYzwU+jJzdVciDwboOPUU
+	 mKaJ31cwKtjPTt+/0Xe+x41v+LE+n45yVrU8jo6eNXZWZtWVdYQuYYxpyrnKx7y1Rcsv5
+	 l/8Zz0SgMukOf74ma4iMu68O+yEVZ+Jshn8skVNN5VW1kGfSwPH3OjBk10GJNzSa6HIRl
+	 nnjz+3eFTaSvKMakOD/GchORFlwic7p7Bdm6pLZINI2FfmpSKNA199iuVAA8ZMiBN6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A3AB1F0089F;
-	Sun, 29 Nov 2026 12:32:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F2F31F0089B;
+	Sun, 29 Nov 2026 12:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795955569;
-	bh=DKboxepvruFMbAKDdQHyvnLYt3/FWl4e0W5VRMt/0DA=;
+	s=k20260515; t=1795955576;
+	bh=ClMVSLckarXkyo5oBcHGB5YMlmWTyOnHRJzqe0I8aVg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=KGkvoXIJfRNUIlAITpIisqvdoH+Z5f0/EzWIc1g7IPiXySVd2P78vUjuaspFpxBeT
-	 Ognh9GyGlSMMx5eG3UPTroZvIOy3C2v1Y0GxnbNrWTjlITc9MplMNOFEOwUJuQ3gFl
-	 0EKPLjj/gzipgpwdSaU5GEdpYMZHtq03KK6+/CYZARiVVFOwCAcIBkut7NxsgtT35c
-	 kNF4GSmKUxB/BBJJ1cjXKYzW8jCbwXqlHX4t0xFzhL3R0+1j8clj4veVBO2FX19yt6
-	 rp017uwr5J02RZpLfyrIg8VcQtXSHL4PrRIlg3upOhEJkw0U49maENum4Xoq/Xny20
-	 duUurhxpeuW4w==
+	b=SV85tSVGbPLGoF1SYE31IPjATaJletu3LMpcaDOHnsue1Pbqhe7C9rQf3iZcH9IEM
+	 DkNtXXlVNRCjCqTPYHDcO9IUq7FXmFqvDnDdOnQnDkQM89y8ONRKtmyVJZFJxWt3Bm
+	 eYB4DK7mJVi5h2tyLcNNd+7CxqZ1fr2It7vYqx1XyAL6b5dmNabd9Sw1Us4K4ounfR
+	 Kl9MLJ8BqcHobCeMtn09zOurPF2+ublP+S1pKkhFeFAgSxe1OhLxJF/umYjzCgEKXa
+	 CWkuP5WnTOhxy3uO6Dx6Ef9jHYNZC5yLqqqTO1V1JENa56tdR/oBPVAUZW52oB8ICe
+	 chS4jpuF3NKHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 308FD4E499;
-	Sun, 29 Nov 2026 12:32:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3B1554E4B5;
+	Sun, 29 Nov 2026 12:32:31 +0000 (UTC)
 From: Cody Kang via B4 Relay <devnull+codykang.hk.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 20:32:18 +0800
-Subject: [PATCH v4 06/16] drm/spacemit: add Saturn DPU register model
+Date: Sun, 29 Nov 2026 20:32:25 +0800
+Subject: [PATCH v4 13/16] riscv: dts: spacemit: k3: add display nodes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-k3-display-v4-6-ce6cf7988202@gmail.com>
+Message-Id: <20261129-k3-display-v4-13-ce6cf7988202@gmail.com>
 References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 In-Reply-To: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
 To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
@@ -111,11 +111,11 @@ Cc: Cody Kang <codykang@vsit.ai>, James Morris <jmorris@namei.org>,
  linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
  linux-clk@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=18582;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795955545; l=5559;
  i=codykang.hk@gmail.com; s=codykang; h=from:subject:message-id;
- bh=HUBuFMS6c3sLPRH1CrrbZH49JHYjHY5J/BrTPNUTOx4=;
- b=Jmqb6NepnEolhDyU0pcLhdHtZfbe3nioxOXm5e85gOBNEK9bUqOQ6KuzCRMUhPqWZNJE4z7/M
- DbJNe9hdD+sDKo63p0W5AapJwbhvlY2zgbmurKrfhPlZsVe88AcNLV/
+ bh=FflTYpSWTseb34HsctPcICFetx70lFYDmwXnSeexmPE=;
+ b=N873v8SdTwvdUFBZCNOmZBiLkwDlSCK8RxeJ5WmixCyAw5KnhA42pMn2Bk/06fwDluYsyK27c
+ i5L6QoKTw0LDRRhIqSurGyYCyNXo2MCO8BH28CWiI2IBVjYc6g/B825
 X-Developer-Key: i=codykang.hk@gmail.com; a=ed25519;
  pk=Osn6/cs9Su/mHHw4P19cmVc3v2FMQfiWahjsN0vEkuk=
 X-Endpoint-Received: by B4 Relay for codykang.hk@gmail.com/codykang with
@@ -125,458 +125,202 @@ Reply-To: codykang.hk@gmail.com
 
 From: Cody Kang <codykang@vsit.ai>
 
-The Saturn display processing unit is programmed through a set of
-register blocks (composer, RDMA, timing generator, cmdlist engine,
-display MMU) laid out identically in both DPU instances of the K3.
-Add the block address map, the per-field word offset and mask tables
-consumed by the field accessors, the interrupt bit layout and the
-compositor and output-format ID encodings. The address map covers the
-whole IP block, including blocks the driver does not touch; the field
-tables carry only the fields the driver programs.
+Add the SoC-level display nodes: the two Saturn DPUs, the two DP/eDP
+controllers with their PHY children.
+
+The PHY PLLs feed back into the APMU as pixel-clock mux parents, so
+list them as clock inputs of the APMU node. The PHYs take the 24 MHz
+oscillator as their reference.
 
 Signed-off-by: Cody Kang <codykang@vsit.ai>
 
 ---
 v4:
-- drop an offset that nothing uses
-- drop fields that nothing programs
+- give the PHYs their reference clock
 v3:
-- write single-bit register fields as BIT()
-- name the include guards after their files
-- commit message: reworded
+- order the display nodes by unit address
+- commit message: reword the sentence about the APMU node
 v2:
-- no change
+- edp0/dp1: add port@1 with a board-completable endpoint, needed once
+  the binding requires port@1 (Rob Herring, on patch 03)
 ---
- drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h |  24 ++
- .../gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h |  64 +++++
- .../drm/spacemit/dpu/saturn_regs/saturn_fields.h   | 286 +++++++++++++++++++++
- drivers/gpu/drm/spacemit/spacemit_dpu_ids.h        |  26 ++
- 4 files changed, 400 insertions(+)
+ arch/riscv/boot/dts/spacemit/k3-display.dtsi | 168 +++++++++++++++++++++++++++
+ 1 file changed, 168 insertions(+)
 
-diff --git a/drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h b/drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h
+diff --git a/arch/riscv/boot/dts/spacemit/k3-display.dtsi b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
 new file mode 100644
-index 0000000000000..ce8c7e5964b2c
+index 0000000000000..c870b0372d381
 --- /dev/null
-+++ b/drivers/gpu/drm/spacemit/dpu/saturn_regs/dpu_int.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
++++ b/arch/riscv/boot/dts/spacemit/k3-display.dtsi
+@@ -0,0 +1,168 @@
++// SPDX-License-Identifier: (GPL-2.0 OR MIT)
 +/*
-+ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
++ * SpacemiT K3 display subsystem (DPU0/eDP0 + DPU1/DP1) shared
++ * device-tree definitions for inclusion alongside k3.dtsi.
 + *
++ * Copyright (C) 2026 SpacemiT Co., Ltd.
 + */
 +
-+#ifndef DPU_INT_H
-+#define DPU_INT_H
++#include <dt-bindings/clock/spacemit,k3-clocks.h>
++#include <dt-bindings/reset/spacemit,k3-resets.h>
++#include <dt-bindings/interrupt-controller/irq.h>
 +
-+#include <linux/bits.h>
++&soc {
++	dpu0_crtc0: dpu@c0340000 {
++		compatible = "spacemit,k3-saturn-dpu";
++		reg = <0x0 0xc0340000 0x0 0x54000>;
++		interrupts = <90 IRQ_TYPE_LEVEL_HIGH>,
++			     <89 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-names = "online", "offline";
++		clocks = <&syscon_apmu CLK_APMU_LCD_PXCLK>,
++			 <&syscon_apmu CLK_APMU_LCD_MCLK>,
++			 <&syscon_apmu CLK_APMU_DPU_ACLK>,
++			 <&syscon_apmu CLK_APMU_DSI_ESC>,
++			 <&syscon_apmu CLK_APMU_LCD_DSC>;
++		clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
++		resets = <&syscon_apmu RESET_APMU_LCD_MCLK>,
++			 <&syscon_apmu RESET_APMU_LCD>,
++			 <&syscon_apmu RESET_APMU_DSI_ESC>,
++			 <&syscon_apmu RESET_APMU_DPU_ACLK>,
++			 <&syscon_apmu RESET_APMU_LCD_DSCCLK>;
++		reset-names = "mclk", "lcd", "esc",
++			      "aclk", "dsc";
++		status = "disabled";
 +
-+#define DPU_INT_CMDLIST_CH_FRM_CFG_DONE		GENMASK(18, 11)
-+#define DPU_INT_FRM_TIMING_UNFLOW		BIT(8)
-+#define DPU_INT_CFG_RDY_CLR			BIT(5)
-+#define DPU_INT_FRM_TIMING_CFG_LINE		BIT(4)
-+#define DPU_INT_FRM_TIMING_CFG_EOF		(BIT(2) | BIT(3))
-+#define DPU_INT_FRM_TIMING_EOF			BIT(1)
-+#define DPU_INT_FRM_TIMING_VSYNC		BIT(0)
-+#define DPU_REST_INT_BITS			(DPU_INT_FRM_TIMING_CFG_EOF | \
-+						 DPU_INT_FRM_TIMING_CFG_LINE | \
-+						 DPU_INT_FRM_TIMING_EOF | \
-+						 DPU_INT_CMDLIST_CH_FRM_CFG_DONE)
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
 +
-+#endif /* DPU_INT_H */
-diff --git a/drivers/gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h b/drivers/gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h
-new file mode 100644
-index 0000000000000..f58922745bde6
---- /dev/null
-+++ b/drivers/gpu/drm/spacemit/dpu/saturn_regs/reg_map_hee.h
-@@ -0,0 +1,64 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
-+ *
-+ */
++			port@0 {
++				reg = <0>;
++				dpu0_out: endpoint {
++					remote-endpoint = <&edp0_in>;
++				};
++			};
++		};
++	};
 +
-+#ifndef _SATURN_REG_MAP_HEE_H_
-+#define _SATURN_REG_MAP_HEE_H_
++	dpu1_crtc0: dpu@c0440000 {
++		compatible = "spacemit,k3-saturn-dpu";
++		reg = <0x0 0xc0440000 0x0 0x54000>;
++		interrupts = <139 IRQ_TYPE_LEVEL_HIGH>,
++			     <138 IRQ_TYPE_LEVEL_HIGH>;
++		interrupt-names = "online", "offline";
++		clocks = <&syscon_apmu CLK_APMU_DSI4LN2_LCD_PXCLK>,
++			 <&syscon_apmu CLK_APMU_DSI4LN2_LCD_MCLK>,
++			 <&syscon_apmu CLK_APMU_DSI4LN2_DPU_ACLK>,
++			 <&syscon_apmu CLK_APMU_DSI4LN2_DSI_ESC>,
++			 <&syscon_apmu CLK_APMU_DSI4LN2_LCD_DSC>;
++		clock-names = "pxclk", "mclk", "aclk", "escclk", "dscclk";
++		resets = <&syscon_apmu RESET_APMU_DSI4LN2_LCD_MCLK>,
++			 <&syscon_apmu RESET_APMU_DSI4LN2_LCD_SW>,
++			 <&syscon_apmu RESET_APMU_DSI4LN2_ESCCLK>,
++			 <&syscon_apmu RESET_APMU_DSI4LN2_DPU_ACLK>,
++			 <&syscon_apmu RESET_APMU_DSI4LN2_LCD_DSCCLK>;
++		reset-names = "mclk", "lcd", "esc",
++			      "aclk", "dsc";
++		status = "disabled";
 +
-+#include "dpu_int.h"
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
 +
-+/* Block base addresses */
++			port@0 {
++				reg = <0>;
++				dpu1_out: endpoint {
++					remote-endpoint = <&dp1_in>;
++				};
++			};
++		};
++	};
 +
-+#define DPU_TOP_BASE_ADDR 0x0
-+#define DPU_CTRL_BASE_ADDR 0x3c0 /* dpu_ctl_top start address */
-+#define CMDLIST_BASE_ADDR 0x500
-+#define DPU_INT_BASE_ADDR 0x700
++	edp0: edp@cac84000 {
++		compatible = "spacemit,k3-inno-dp";
++		reg = <0x0 0xcac84000 0x0 0x4000>;
++		interrupts = <132 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&syscon_apmu CLK_APMU_EDP0_PXCLK>, <&edp0_phy>;
++		clock-names = "pxclk", "pll";
++		resets = <&syscon_apmu RESET_APMU_EDP0>;
++		phys = <&edp0_phy>;
++		phy-names = "dp";
++		status = "disabled";
 +
-+#define DPU_ONLINE_IRQ_MSK	(3 * 4)
-+#define DPU_ONLINE_IRQ_STS	(12 * 4)
++		edp0_phy: phy {
++			compatible = "spacemit,k3-inno-dp-phy";
++			clocks = <&vctcxo_24m>;
++			#phy-cells = <0>;
++			#clock-cells = <0>;
++			clock-output-names = "edp0_pll_pxclk";
++		};
 +
-+#define DMA_TOP_BASE_ADDR (RDMA0_BASE_ADDR + 0x280)
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
 +
-+#define RDMA0_BASE_ADDR (0x00001000)
-+#define RDMA1_BASE_ADDR (RDMA0_BASE_ADDR + 0x1000)
-+#define RDMA2_BASE_ADDR (RDMA0_BASE_ADDR + 0xa000)
-+#define RDMA3_BASE_ADDR (RDMA0_BASE_ADDR + 0xb000)
++			port@0 {
++				reg = <0>;
++				edp0_in: endpoint {
++					remote-endpoint = <&dpu0_out>;
++				};
++			};
 +
-+#define MMU_BASE_ADDR (0x1100)
-+#define MMU_TOP_BASE_ADDR (MMU_BASE_ADDR + 0x100)
++			port@1 {
++				reg = <1>;
++				edp0_out: endpoint {
++				};
++			};
++		};
++	};
 +
-+#define TBU0_ADDR 0x1100
-+#define TBU1_ADDR 0x1180
-+#define TBU2_ADDR 0x2100
-+#define TBU3_ADDR 0x2180
-+#define TBU4_ADDR 0xb100
-+#define TBU5_ADDR 0xb180
-+#define TBU6_ADDR 0xc100
-+#define TBU7_ADDR 0xc180
++	dp1: dp@cac88000 {
++		compatible = "spacemit,k3-inno-dp";
++		reg = <0x0 0xcac88000 0x0 0x4000>;
++		interrupts = <140 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&syscon_apmu CLK_APMU_EDP1_PXCLK>, <&dp1_phy>;
++		clock-names = "pxclk", "pll";
++		resets = <&syscon_apmu RESET_APMU_EDP1>;
++		phys = <&dp1_phy>;
++		phy-names = "dp";
++		status = "disabled";
 +
-+#define CMP0_BASE_ADDR 0x00018000
-+#define CMP1_BASE_ADDR (CMP0_BASE_ADDR + 0x18000)
-+#define CMP2_BASE_ADDR (CMP0_BASE_ADDR + 0x30000)
++		dp1_phy: phy {
++			compatible = "spacemit,k3-inno-dp-phy";
++			clocks = <&vctcxo_24m>;
++			#phy-cells = <0>;
++			#clock-cells = <0>;
++			clock-output-names = "edp1_pll_pxclk";
++		};
 +
-+#define PREPIPE_SCAL0_BASE_ADDR 0x14000
-+#define PREPIPE_SCAL1_BASE_ADDR 0x14400
-+#define PREPIPE_SCAL2_BASE_ADDR 0x14800
-+#define PREPIPE_SCAL3_BASE_ADDR 0x14c00
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
 +
-+#define POST_PIPE_ADDR (CMP1_BASE_ADDR + 0x300)
++			port@0 {
++				reg = <0>;
++				dp1_in: endpoint {
++					remote-endpoint = <&dpu1_out>;
++				};
++			};
 +
-+#define EE_ADDR (CMP1_BASE_ADDR + 0xd00)
-+
-+#define DPU_SCENE_CTL_BASE_ADDR (0x300)
-+#define DPU_SCENE_CTL_SIZE 0x40
-+#define DPU_SCENE_CTL_ADDR(i) (DPU_SCENE_CTL_BASE_ADDR + (i) * DPU_SCENE_CTL_SIZE)
-+
-+#define TMG0_BASE_ADDR (0x00051000 + 0x200)
-+
-+/* Byte offsets from DPU_CTRL_BASE_ADDR */
-+#define CMDLIST_CH_START_CMPS_Y      0x90
-+#define CMDLIST_CFG_READY            0x34
-+
-+#endif
-diff --git a/drivers/gpu/drm/spacemit/dpu/saturn_regs/saturn_fields.h b/drivers/gpu/drm/spacemit/dpu/saturn_regs/saturn_fields.h
-new file mode 100644
-index 0000000000000..6eff698b0d12c
---- /dev/null
-+++ b/drivers/gpu/drm/spacemit/dpu/saturn_regs/saturn_fields.h
-@@ -0,0 +1,286 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
-+ *
-+ * Saturn DPU register field map: word offset and mask per field, consumed by
-+ * the accessors in spacemit_dpu_reg.h and spacemit_cmdlist.h.
-+ */
-+
-+#ifndef SATURN_FIELDS_H
-+#define SATURN_FIELDS_H
-+
-+#include <linux/bits.h>
-+
-+/* CMDLIST_REG: 128 x 32-bit registers */
-+#define CMDLIST_REG__NWORDS	128
-+#define CMDLIST_REG__cmdlist_reg_0__cmdlist_ch_start_addrl_WORD(i)	(0 + (i))
-+#define CMDLIST_REG__cmdlist_reg_0__cmdlist_ch_start_addrl_MASK	GENMASK(31, 4)
-+#define CMDLIST_REG__cmdlist_reg_16__cmdlist_ch_start_addrh_WORD(i)	(16 + (i))
-+#define CMDLIST_REG__cmdlist_reg_16__cmdlist_ch_start_addrh_MASK	GENMASK(5, 0)
-+#define CMDLIST_REG__cmdlist_reg_48__cmdlist_ch_y_first_WORD(i)	(48 + (i))
-+#define CMDLIST_REG__cmdlist_reg_48__cmdlist_ch_y_first_MASK	GENMASK(24, 12)
-+
-+/* CMPS_X_REG: 146 x 32-bit registers */
-+#define CMPS_X_REG__NWORDS	146
-+#define CMPS_X_REG__module_enable_WORD	0
-+#define CMPS_X_REG__module_enable_MASK	BIT(0)
-+#define CMPS_X_REG__dst_w_WORD	1
-+#define CMPS_X_REG__dst_w_MASK	GENMASK(15, 0)
-+#define CMPS_X_REG__dst_h_WORD	1
-+#define CMPS_X_REG__dst_h_MASK	GENMASK(31, 16)
-+#define CMPS_X_REG__bg_color_r_WORD	2
-+#define CMPS_X_REG__bg_color_r_MASK	GENMASK(9, 0)
-+#define CMPS_X_REG__bg_color_g_WORD	3
-+#define CMPS_X_REG__bg_color_g_MASK	GENMASK(9, 0)
-+#define CMPS_X_REG__bg_color_b_WORD	4
-+#define CMPS_X_REG__bg_color_b_MASK	GENMASK(9, 0)
-+#define CMPS_X_REG__layer00_area_left_WORD	8
-+#define CMPS_X_REG__layer00_area_left_MASK	GENMASK(15, 0)
-+#define CMPS_X_REG__layer00_area_right_WORD	8
-+#define CMPS_X_REG__layer00_area_right_MASK	GENMASK(31, 16)
-+#define CMPS_X_REG__layer00_area_top_WORD	9
-+#define CMPS_X_REG__layer00_area_top_MASK	GENMASK(15, 0)
-+#define CMPS_X_REG__layer00_area_bottom_WORD	9
-+#define CMPS_X_REG__layer00_area_bottom_MASK	GENMASK(31, 16)
-+#define CMPS_X_REG__layer00_blend_mode_WORD	13
-+#define CMPS_X_REG__layer00_blend_mode_MASK	GENMASK(15, 14)
-+#define CMPS_X_REG__layer00_colorkey_en_WORD	13
-+#define CMPS_X_REG__layer00_colorkey_en_MASK	BIT(18)
-+#define CMPS_X_REG__layer00_en_WORD	14
-+#define CMPS_X_REG__layer00_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer00_blend_sel_WORD	14
-+#define CMPS_X_REG__layer00_blend_sel_MASK	GENMASK(2, 1)
-+#define CMPS_X_REG__layer00_solid_en_WORD	14
-+#define CMPS_X_REG__layer00_solid_en_MASK	BIT(3)
-+#define CMPS_X_REG__layer00_dma_id_WORD	14
-+#define CMPS_X_REG__layer00_dma_id_MASK	GENMASK(7, 4)
-+#define CMPS_X_REG__layer00_layer_alpha_WORD	14
-+#define CMPS_X_REG__layer00_layer_alpha_MASK	GENMASK(15, 8)
-+#define CMPS_X_REG__layer00_alpha_ratio_WORD	14
-+#define CMPS_X_REG__layer00_alpha_ratio_MASK	GENMASK(23, 16)
-+#define CMPS_X_REG__layer01_en_WORD	21
-+#define CMPS_X_REG__layer01_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer02_en_WORD	28
-+#define CMPS_X_REG__layer02_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer03_en_WORD	35
-+#define CMPS_X_REG__layer03_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer04_en_WORD	42
-+#define CMPS_X_REG__layer04_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer05_en_WORD	49
-+#define CMPS_X_REG__layer05_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer06_en_WORD	56
-+#define CMPS_X_REG__layer06_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer07_en_WORD	63
-+#define CMPS_X_REG__layer07_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer08_en_WORD	70
-+#define CMPS_X_REG__layer08_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer09_en_WORD	77
-+#define CMPS_X_REG__layer09_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer10_en_WORD	84
-+#define CMPS_X_REG__layer10_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer11_en_WORD	91
-+#define CMPS_X_REG__layer11_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer12_en_WORD	98
-+#define CMPS_X_REG__layer12_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer13_en_WORD	105
-+#define CMPS_X_REG__layer13_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer14_en_WORD	112
-+#define CMPS_X_REG__layer14_en_MASK	BIT(0)
-+#define CMPS_X_REG__layer15_en_WORD	119
-+#define CMPS_X_REG__layer15_en_MASK	BIT(0)
-+
-+/* DMA_TOP_REG: 25 x 32-bit registers */
-+#define DMA_TOP_REG__NWORDS	25
-+#define DMA_TOP_REG__pixel_num_th_WORD	1
-+#define DMA_TOP_REG__pixel_num_th_MASK	GENMASK(14, 9)
-+
-+/* DPU_CTL_REG: 15 x 32-bit registers */
-+#define DPU_CTL_REG__NWORDS	15
-+#define DPU_CTL_REG__nml_rch_en_WORD	0
-+#define DPU_CTL_REG__nml_rch_en_MASK	GENMASK(9, 0)
-+#define DPU_CTL_REG__nml_scl_en_WORD	0
-+#define DPU_CTL_REG__nml_scl_en_MASK	GENMASK(13, 10)
-+#define DPU_CTL_REG__nml_outctl_en_WORD	0
-+#define DPU_CTL_REG__nml_outctl_en_MASK	BIT(18)
-+#define DPU_CTL_REG__nml_frm_timing_en_WORD	0
-+#define DPU_CTL_REG__nml_frm_timing_en_MASK	GENMASK(25, 23)
-+#define DPU_CTL_REG__both_cfg_rdy_WORD	2
-+#define DPU_CTL_REG__both_cfg_rdy_MASK	BIT(0)
-+#define DPU_CTL_REG__video_mod_WORD	3
-+#define DPU_CTL_REG__video_mod_MASK	BIT(0)
-+#define DPU_CTL_REG__dbg_mod_WORD	3
-+#define DPU_CTL_REG__dbg_mod_MASK	BIT(1)
-+#define DPU_CTL_REG__timing_inter0_WORD	3
-+#define DPU_CTL_REG__timing_inter0_MASK	GENMASK(7, 2)
-+#define DPU_CTL_REG__timing_inter1_WORD	3
-+#define DPU_CTL_REG__timing_inter1_MASK	GENMASK(13, 8)
-+#define DPU_CTL_REG__sw_start_WORD	4
-+#define DPU_CTL_REG__sw_start_MASK	BIT(0)
-+#define DPU_CTL_REG__nml_rch_vrt_reuse_WORD	7
-+#define DPU_CTL_REG__nml_rch_vrt_reuse_MASK	GENMASK(9, 0)
-+
-+/* DPU_CTL_TOP_REG: 53 x 32-bit registers */
-+#define DPU_CTL_TOP_REG__NWORDS	53
-+#define DPU_CTL_TOP_REG__dpu_ctl_top_reg_0__cmdlist_rch_en_WORD(i)	(0 + (i))
-+#define DPU_CTL_TOP_REG__dpu_ctl_top_reg_0__cmdlist_rch_en_MASK	BIT(0)
-+#define DPU_CTL_TOP_REG__dpu_ctl_top_reg_10__cmdlist_cmps_other_en_WORD(i)	(10 + (i))
-+#define DPU_CTL_TOP_REG__dpu_ctl_top_reg_10__cmdlist_cmps_other_en_MASK	BIT(0)
-+#define DPU_CTL_TOP_REG__dpu_ctl_top_reg_10__cmdlist_cmps_top_en_WORD(i)	(10 + (i))
-+#define DPU_CTL_TOP_REG__dpu_ctl_top_reg_10__cmdlist_cmps_top_en_MASK	BIT(1)
-+
-+/* DPU_INTP_REG: 50 x 32-bit registers */
-+#define DPU_INTP_REG__NWORDS	50
-+
-+/* EE_REG: 51 x 32-bit registers */
-+#define EE_REG__NWORDS	51
-+#define EE_REG__m_benable_WORD	0
-+#define EE_REG__m_benable_MASK	BIT(0)
-+
-+/* MMU_TBU_REG: 21 x 32-bit registers */
-+#define MMU_TBU_REG__NWORDS	21
-+#define MMU_TBU_REG__tbu_en_WORD	0
-+#define MMU_TBU_REG__tbu_en_MASK	BIT(0)
-+#define MMU_TBU_REG__tbu_burst_limit_en_WORD	0
-+#define MMU_TBU_REG__tbu_burst_limit_en_MASK	BIT(4)
-+#define MMU_TBU_REG__tlb_fetch_active_en_WORD	0
-+#define MMU_TBU_REG__tlb_fetch_active_en_MASK	BIT(5)
-+#define MMU_TBU_REG__tbu_qos_WORD	0
-+#define MMU_TBU_REG__tbu_qos_MASK	GENMASK(11, 8)
-+#define MMU_TBU_REG__tbu_base_addr0_low_WORD	1
-+#define MMU_TBU_REG__tbu_base_addr0_low_MASK	GENMASK(31, 0)
-+#define MMU_TBU_REG__tbu_base_addr0_high_WORD	2
-+#define MMU_TBU_REG__tbu_base_addr0_high_MASK	GENMASK(11, 0)
-+#define MMU_TBU_REG__tbu_base_addr1_low_WORD	3
-+#define MMU_TBU_REG__tbu_base_addr1_low_MASK	GENMASK(31, 0)
-+#define MMU_TBU_REG__tbu_base_addr1_high_WORD	4
-+#define MMU_TBU_REG__tbu_base_addr1_high_MASK	GENMASK(11, 0)
-+#define MMU_TBU_REG__tbu_base_addr2_low_WORD	5
-+#define MMU_TBU_REG__tbu_base_addr2_low_MASK	GENMASK(31, 0)
-+#define MMU_TBU_REG__tbu_base_addr2_high_WORD	6
-+#define MMU_TBU_REG__tbu_base_addr2_high_MASK	GENMASK(11, 0)
-+#define MMU_TBU_REG__tbu_va0_WORD	7
-+#define MMU_TBU_REG__tbu_va0_MASK	GENMASK(31, 0)
-+#define MMU_TBU_REG__tbu_va1_WORD	8
-+#define MMU_TBU_REG__tbu_va1_MASK	GENMASK(31, 0)
-+#define MMU_TBU_REG__tbu_va2_WORD	9
-+#define MMU_TBU_REG__tbu_va2_MASK	GENMASK(31, 0)
-+#define MMU_TBU_REG__tbu_size0_WORD	10
-+#define MMU_TBU_REG__tbu_size0_MASK	GENMASK(15, 0)
-+#define MMU_TBU_REG__tbu_size1_WORD	11
-+#define MMU_TBU_REG__tbu_size1_MASK	GENMASK(15, 0)
-+#define MMU_TBU_REG__tbu_size2_WORD	12
-+#define MMU_TBU_REG__tbu_size2_MASK	GENMASK(15, 0)
-+#define MMU_TBU_REG__vsync_update_en_WORD	13
-+#define MMU_TBU_REG__vsync_update_en_MASK	BIT(1)
-+
-+/* MMU_TOP_REG: 23 x 32-bit registers */
-+#define MMU_TOP_REG__NWORDS	23
-+#define MMU_TOP_REG__sram0_tlb_axi_port_sel_WORD	1
-+#define MMU_TOP_REG__sram0_tlb_axi_port_sel_MASK	GENMASK(1, 0)
-+#define MMU_TOP_REG__sram1_tlb_axi_port_sel_WORD	1
-+#define MMU_TOP_REG__sram1_tlb_axi_port_sel_MASK	GENMASK(3, 2)
-+
-+/* POSTPIPE_REG: 50 x 32-bit registers */
-+#define POSTPIPE_REG__NWORDS	50
-+#define POSTPIPE_REG__m_inwidth_WORD	13
-+#define POSTPIPE_REG__m_inwidth_MASK	GENMASK(15, 0)
-+#define POSTPIPE_REG__m_inheight_WORD	13
-+#define POSTPIPE_REG__m_inheight_MASK	GENMASK(31, 16)
-+
-+/* RDMA_PATH_X_REG: 60 x 32-bit registers */
-+#define RDMA_PATH_X_REG__NWORDS	60
-+#define RDMA_PATH_X_REG__layer_mode_WORD	0
-+#define RDMA_PATH_X_REG__layer_mode_MASK	GENMASK(1, 0)
-+#define RDMA_PATH_X_REG__layer_cmpsr_id_WORD	0
-+#define RDMA_PATH_X_REG__layer_cmpsr_id_MASK	GENMASK(15, 13)
-+#define RDMA_PATH_X_REG__is_two_layers_WORD	1
-+#define RDMA_PATH_X_REG__is_two_layers_MASK	BIT(0)
-+#define RDMA_PATH_X_REG__is_offline_WORD	1
-+#define RDMA_PATH_X_REG__is_offline_MASK	BIT(1)
-+#define RDMA_PATH_X_REG__base_addr0_low_ly0_WORD	9
-+#define RDMA_PATH_X_REG__base_addr0_low_ly0_MASK	GENMASK(31, 0)
-+#define RDMA_PATH_X_REG__base_addr0_high_ly0_WORD	10
-+#define RDMA_PATH_X_REG__base_addr0_high_ly0_MASK	GENMASK(1, 0)
-+#define RDMA_PATH_X_REG__base_addr1_low_ly0_WORD	11
-+#define RDMA_PATH_X_REG__base_addr1_low_ly0_MASK	GENMASK(31, 0)
-+#define RDMA_PATH_X_REG__base_addr1_high_ly0_WORD	12
-+#define RDMA_PATH_X_REG__base_addr1_high_ly0_MASK	GENMASK(1, 0)
-+#define RDMA_PATH_X_REG__base_addr2_low_ly0_WORD	13
-+#define RDMA_PATH_X_REG__base_addr2_low_ly0_MASK	GENMASK(31, 0)
-+#define RDMA_PATH_X_REG__base_addr2_high_ly0_WORD	14
-+#define RDMA_PATH_X_REG__base_addr2_high_ly0_MASK	GENMASK(1, 0)
-+#define RDMA_PATH_X_REG__rdma_stride0_layer0_WORD	15
-+#define RDMA_PATH_X_REG__rdma_stride0_layer0_MASK	GENMASK(15, 0)
-+#define RDMA_PATH_X_REG__rdma_stride1_layer0_WORD	15
-+#define RDMA_PATH_X_REG__rdma_stride1_layer0_MASK	GENMASK(31, 16)
-+#define RDMA_PATH_X_REG__img_width_ly0_WORD	16
-+#define RDMA_PATH_X_REG__img_width_ly0_MASK	GENMASK(15, 0)
-+#define RDMA_PATH_X_REG__img_height_ly0_WORD	16
-+#define RDMA_PATH_X_REG__img_height_ly0_MASK	GENMASK(31, 16)
-+#define RDMA_PATH_X_REG__bbox_start_x_ly0_WORD	17
-+#define RDMA_PATH_X_REG__bbox_start_x_ly0_MASK	GENMASK(15, 0)
-+#define RDMA_PATH_X_REG__bbox_start_y_ly0_WORD	17
-+#define RDMA_PATH_X_REG__bbox_start_y_ly0_MASK	GENMASK(31, 16)
-+#define RDMA_PATH_X_REG__bbox_end_x_ly0_WORD	18
-+#define RDMA_PATH_X_REG__bbox_end_x_ly0_MASK	GENMASK(15, 0)
-+#define RDMA_PATH_X_REG__bbox_end_y_ly0_WORD	18
-+#define RDMA_PATH_X_REG__bbox_end_y_ly0_MASK	GENMASK(31, 16)
-+#define RDMA_PATH_X_REG__pixel_format_WORD	29
-+#define RDMA_PATH_X_REG__pixel_format_MASK	GENMASK(5, 0)
-+#define RDMA_PATH_X_REG__uv_swap_WORD	29
-+#define RDMA_PATH_X_REG__uv_swap_MASK	BIT(6)
-+#define RDMA_PATH_X_REG__rot_mode_ly0_WORD	29
-+#define RDMA_PATH_X_REG__rot_mode_ly0_MASK	GENMASK(10, 8)
-+#define RDMA_PATH_X_REG__fbc_mem_size_WORD	31
-+#define RDMA_PATH_X_REG__fbc_mem_size_MASK	GENMASK(15, 0)
-+#define RDMA_PATH_X_REG__fbc_mem_map_WORD	31
-+#define RDMA_PATH_X_REG__fbc_mem_map_MASK	BIT(28)
-+
-+/* TMG_REG: 30 x 32-bit registers */
-+#define TMG_REG__NWORDS	30
-+#define TMG_REG__split_en_WORD	0
-+#define TMG_REG__split_en_MASK	BIT(0)
-+#define TMG_REG__cmd_screen_WORD	0
-+#define TMG_REG__cmd_screen_MASK	BIT(1)
-+#define TMG_REG__fm_timing_en_WORD	0
-+#define TMG_REG__fm_timing_en_MASK	BIT(2)
-+#define TMG_REG__cmd_wait_en_WORD	0
-+#define TMG_REG__cmd_wait_en_MASK	BIT(3)
-+#define TMG_REG__cmd_wait_te_WORD	0
-+#define TMG_REG__cmd_wait_te_MASK	BIT(4)
-+#define TMG_REG__disp_ready_man_en_WORD	0
-+#define TMG_REG__disp_ready_man_en_MASK	BIT(5)
-+#define TMG_REG__hsp_WORD	0
-+#define TMG_REG__hsp_MASK	BIT(7)
-+#define TMG_REG__vsp_WORD	0
-+#define TMG_REG__vsp_MASK	BIT(8)
-+#define TMG_REG__user_WORD	2
-+#define TMG_REG__user_MASK	GENMASK(15, 12)
-+#define TMG_REG__hfp_WORD	3
-+#define TMG_REG__hfp_MASK	GENMASK(27, 16)
-+#define TMG_REG__hsync_width_WORD	4
-+#define TMG_REG__hsync_width_MASK	GENMASK(9, 0)
-+#define TMG_REG__hbp_WORD	4
-+#define TMG_REG__hbp_MASK	GENMASK(27, 16)
-+#define TMG_REG__vfp_WORD	5
-+#define TMG_REG__vfp_MASK	GENMASK(15, 0)
-+#define TMG_REG__vsync_width_WORD	5
-+#define TMG_REG__vsync_width_MASK	GENMASK(25, 16)
-+#define TMG_REG__vbp_WORD	6
-+#define TMG_REG__vbp_MASK	GENMASK(11, 0)
-+#define TMG_REG__h_active_WORD	6
-+#define TMG_REG__h_active_MASK	GENMASK(29, 16)
-+#define TMG_REG__v_active_WORD	7
-+#define TMG_REG__v_active_MASK	GENMASK(13, 0)
-+#define TMG_REG__background_r_WORD	9
-+#define TMG_REG__background_r_MASK	GENMASK(11, 0)
-+#define TMG_REG__background_g_WORD	9
-+#define TMG_REG__background_g_MASK	GENMASK(27, 16)
-+#define TMG_REG__background_b_WORD	10
-+#define TMG_REG__background_b_MASK	GENMASK(11, 0)
-+#define TMG_REG__sof_pre_ln_num_WORD	14
-+#define TMG_REG__sof_pre_ln_num_MASK	GENMASK(16, 0)
-+#define TMG_REG__vsync_align_with_hsync_WORD	15
-+#define TMG_REG__vsync_align_with_hsync_MASK	BIT(0)
-+
-+#endif /* SATURN_FIELDS_H */
-diff --git a/drivers/gpu/drm/spacemit/spacemit_dpu_ids.h b/drivers/gpu/drm/spacemit/spacemit_dpu_ids.h
-new file mode 100644
-index 0000000000000..d5ec7d51ca3a4
---- /dev/null
-+++ b/drivers/gpu/drm/spacemit/spacemit_dpu_ids.h
-@@ -0,0 +1,26 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2025-2026 SpacemiT Co., Ltd.
-+ */
-+
-+#ifndef _SPACEMIT_DPU_IDS_H_
-+#define _SPACEMIT_DPU_IDS_H_
++			port@1 {
++				reg = <1>;
++				dp1_out: endpoint {
++				};
++			};
++		};
++	};
++};
 +
 +/*
-+ * Saturn online compositor ids. Both K3 DPU instances are wired as COMPOSER1,
-+ * which selects the composer registers, the scene control block and the
-+ * composer's command-list enable and CFG_RDY bits.
++ * Feed the PHY PLL pixel clocks back in as the APMU mux parents. This lives
++ * here, not in k3.dtsi: the PHYs only exist where this file is included.
 + */
-+#define COMPOSER0	0
-+#define COMPOSER1	1
-+#define COMPOSER2	2
-+#define COMPOSER3	3
-+
-+/* Output-format encoding of the timing generator's user field. */
-+#define OUTFMT_RGB121212	0
-+#define OUTFMT_RGB101010	1
-+#define OUTFMT_RGB888		2
-+#define OUTFMT_RGB666		12
-+#define OUTFMT_RGB565		13
-+
-+#endif /* _SPACEMIT_DPU_IDS_H_ */
++&syscon_apmu {
++	clocks = <&osc_32k>, <&vctcxo_1m>, <&vctcxo_3m>, <&vctcxo_24m>,
++		 <&edp0_phy>, <&dp1_phy>;
++	clock-names = "osc", "vctcxo_1m", "vctcxo_3m", "vctcxo_24m",
++		      "edp0_pll_pxclk", "edp1_pll_pxclk";
++};
 
 -- 
 2.43.0
