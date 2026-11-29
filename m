@@ -1,32 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968572;
-	b=J4yP9lVTDALiidVt+KcEQvsDDkiDHMPa7RbZM8nbFafJt3wkEBlM0QrQmFlDGFHZcAG1
-	 msNk8KC41rKP4pNzwfB2yrwQq7dU3yeMOi1p0x1hzIEB0pno4v8opAZJ6/eyyzcwZHZfp
-	 e9ssmf/r0J79T4IpewofwYRELmq7h2RzV4DbgOAtE+lKoYoUTzL294TIv37uRpoDTQvcZ
-	 XRn6yLRQgYyd9xlIKdJu6OfujQodIMv9AQ1OqUADSUm5eZvJzjx+BemVUn+MbXLdSknc3
-	 aFWy0CuEYwpXSPJttpPmt7agOxsiydggKTUPQORI+bb1a88JOJs5i5zv9Ah1OCNx4jg==
+	t=1795968768;
+	b=2+YWaAWDIaNbdXKvXPI1I+rONAzPvt1l7H6XzfIINOr5j7xAokmAt8nxbhbMRvPCdHTj
+	 /96fkgVZ2s83pgEx5ppHKY0MtSebpjLYafYP1oPriEc1mBunyBZ2CRIEhjozpOq1joHkm
+	 zVF6n9rWWMXAL/4dWtlkF3g6D6cTcaXC5TngCKULnzPabQvarDPqa0iz6IfG/ZZXFZeYr
+	 HZgW5NCOGPS3wmpFscePHMw19/WP3Ncpzlduy3L7e4/ytCI0nrjAEd13ZlwL1UmME+KqL
+	 1GypYPmq2dUyVqRnm5Ub22kTWZt/HewvZoGk+K+lYWz7KAx+xA36OU/zfcnMCwZ9YPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968572;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=rQ3EmzSkGhLvmIcSafwlmOPEmEsZSr7frQbOzaXtDUg=;
-	b=xob9oh4w1NYFrzfBotiA+qJBRA7/fgU/Ynpzc9Tkn+7wfF+EoqfkPMaYjzM6ul3crpg9
-	 aw94Jo4hxzFSx1gAag+/G2iFBrdCQ7vfYbJ74c6JP9u6So5XkhmGERx6G7WD/sf9NikF7
-	 pcQO25QdfXHipzrO/k8g+UcjuTNuLq3quloXEFGbdt7MglieM2nCm9hbzYlalJ57qYCWF
-	 nF9N8w+LPa4iaOuFW2dKQpCWTanaeaUDPJMBOSXAARKZUY3WL00xcLF27Qoym7SuXb8oE
-	 HzDXwgicR2bq4QdRDwcV60nf49nIr3B6vg5gUW49MKDSG4wVl2IfX6HLyJxC0JGGhhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
+	b=AEASMdhe0IrUsZNLwPVUH9Z5iQUDy6BWPge8QKsAGyr3fD8dVIU7OsbRyhZNmwM21PE4
+	 M24bQJAvn+f4yPI0Y95C7xpvnpgVzdzVbALVp3Eijyvu08JoNL9b/4JtDDT+mUqfHuwqV
+	 ZUS9VgjCyfCcQ24Tbi21VgE+URbagdDpwlxPOKVpu8J810HKJqxR23frlNv+5Zl6dqCzx
+	 eck07b+/x7Mi26bBF9pYcldV7bgiESOBvmOPTDArRQXtToHdHyHa+yehfM9QmbPI4vSv8
+	 16/a8hZkzchVnsPlqxKDzJ8ieKIr0WAdi9xfZdoFEdKjMi4pVhpIFeA6gSW7N3TvVTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1E7606A31C;
-	Sun, 29 Nov 2026 16:09:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95EA1F000C1;
-	Sun, 29 Nov 2026 16:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE412606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE412606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt2b5wb5
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-385d8a00598so16277952eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:12:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795968766; x=1796573566; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
+        b=Tt2b5wb5ikzhQPtekXqe+xem8N8JWVplr+MyP79HbN2HHlAPu0ehrKi/ER34INpspF
+         ArRLRe8JpHbfXZZIYEb5OxDzr+2Rpnf/tTWtSuFobt0VtpW/CILVWODTcke+volIfeAj
+         QPA0jBDnSdlPQMu3TlMXvornOR8vlIHlVpJrzWYnjQMCEl+o030CxvTSVQ9kZRH0ai3J
+         JWOAZulOwdw2ZkyuLSzFjuMQjAmS31Epk0MEr0rF4aRMKqXx1Klc4E1ih4F/MMUd+/QS
+         fbJTQxo0nx6a7kWii0AAzRb5AbGRm6rye5h+lSkU9oDhbs1zMO6bAWMdnxPoW2tXuMfI
+         e/AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795968766; x=1796573566;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PoaIMXS7lUjGzcDL9yXPGryF1HpvALJUYEoom4dTDsI=;
+        b=ypXkMdlypBBvR167/6wMLgpI4nCysOfnQ7P/FNlJdPCB2QSUZ+PAFYXxX141iIdF3Y
+         RSQXKALYS1ltnoB/z3a/+GQDq1uu1gcNaeVNMBxr2P0qGx5bXxEMwtEW1TfRvslHGKAL
+         ZFpKpg7P6SlFtaR4Sk+Dn4279DicVSPUw7+P3oI++so0k5FbpUm4s7IUNivC3qP4LZJH
+         rkg+cOVWiOCVg7eLnPZh0QV4bZ81348RaEPsXagvfmjOXe1mXJxF2QUbbllzZBzCi1iU
+         ZJMo4dzS64L7Pt6/EUTE4Qw8+eyfrR2q7i/2BkD+38/JlInn5D9S7PldRSi2ekWL/R5L
+         h7Sg==
+X-Forwarded-Encrypted: i=1; AL+hErGZtP2AeFT0vp+dUbctTiz266b2jluwk3AFI+DmAXISmZ8/EOWQNS2CeDgwZfig6yL5Ive5RbP4JbcG7nc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Pm1kG4hCi/QczE8tvKRiwsewl/1xC4tfqBXJOA6mfrWNNMF8Q
+	fezaneQIEYXFhWNTabUXSMDU7DSS8dTyEonz2u4FbFzG7MA9UCH6xmj0
+X-Gm-Gg: AZFdTZeBO3g6/pWKVEJgTiwKemexnAG62IGAVpglVloEe7/14v87wW93buNqEvPt0YO
+	EvmpBzSVVx4nvSwgmVvHl0MlNyz3HDnPxsfm1nDlZCftJ7mnO0ZKiFzIsnDyd9g10FdaubjYDIB
+	ps/Jnvg4GzUpawhIt7AIM41VWF+tVfvoXbcXeanEUfCUUAnMZD8Q7hRyoAYqHpmRZm7va2UG7ld
+	kAXtdM6QMfEDhsspw76bMijtIrddk6/yvac7jFM2/7A2LPIRoGet4VDwN5Gzo9j+EWytFUMRYN9
+	g2KcV29W7cdCiQqCInx6675YxefVOXbDFCM370ZZxckVR4aqVZgxsqvwg1DSkUH6ccHnj10InK+
+	pjRJEv2V6PD6Pg1+lQO7a/VkPAz5QAu11UivNYVS+QCO+Om2p2wsiTN6W5rUsY38HM4UxqCm4+M
+	vL/6witEas/qNe333LAwgmx+DWIlU3x4sikzgoLKzO2QxVyFESCVdFggDUCZAnxl+IgbNKoWVGw
+	BTHJhjJlD0kxGKx5p8ZZwH5TWQzvE/kGleFCB9MxhIOsN1mIZAJCgdKLu+BlvkPQQOD68JGQ5O1
+	X/fyQE8y8ImZci3I3GKcRl/rDH6WLUx7plNHe1OmYs2b+qrf5WnP7OsQqnjdENlLyFvhX34XNqY
+	mPA==
+X-Received: by 2002:a05:7301:d587:b0:381:d92e:ecab with SMTP id 5a478bee46e88-3856f25884emr28096451eec.11.1795968765942;
+        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm96677539eec.6.2026.11.29.08.12.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:12:45 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+685321905e91e206@bugs.sh
+Subject: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie request sockets
+Date: Sun, 29 Nov 2026 08:12:29 -0800
+Message-ID: <20261129161228.4185092-2-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -36,149 +108,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E5=9B=9E=E8=A6=86=3A_=5BPATCH=5D_PCI=3A_aspeed=3A_Dro?=
- =?utf-8?q?p_PROBE=5FPREFER=5FASYNCHRONOUS_to_fix_enumeration_race?=
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Jacky Chou <jacky_chou@aspeedtech.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-aspeed@lists.ozlabs.org, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <SEYPR06MB513455ADB80786FF8E4AD6A89D452@SEYPR06MB5134.apcprd06.prod.outlook.com>
-References: <20261109-aspeed-pcie-sync-probe-v1-1-71cc9e718623@aspeedtech.com>
- <179539502571.13869.8848645925220262755.b4-reply@b4>
- <SEYPR06MB513455ADB80786FF8E4AD6A89D452@SEYPR06MB5134.apcprd06.prod.outlook.com>
-Date: Sun, 29 Nov 2026 21:39:22 +0530
-Message-Id: <179596856291.2288.11802318260827917932.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6646;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=I6ZC9jypf4y/NSzJew8thfQ8O4iJYuPQ4kDxau3zJXo=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDE41cEwApynWobCRUZ/60B6HpbJRH6fYz4vJ2
- NW1+fvqdFqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCawxONQAKCRBVnxHm/pHO
- 9dwLCACOOsodCIkBfUSxAuKo4QcSwlrqyUtlCA/HNOE5vfi1apHFnT08EpuOBKjnBsM5Ae0DnNw
- h/dKSUUyEDtvWGrVoYL6IdHK4HjYmYpLgo0RrhaUCAokt3Gf8KjyM1RqIRCFYCBPlgqlAHlN8RZ
- +merR5Gxpvg014ZhVZ+oGYT6KuFoHUVryVKJMAdD6ocWWw5VRosW337gtEi0np8N8Val8Q+mw9d
- zS6vZ1KPKpSXlSYkxh/BlilpPF6IPQiDfqrOymC/tJaWwJhO7W71jjJP4ioW5e3zUVyD/FNQgmw
- 0RIRl1ZoyPYqj8aBdVi/5WHieh2R/J4WQ/FalyxUP8KPuW5v
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-23 05:21 +0000, Jacky Chou wrote:
-> Hi Mani,
-> 
-> Thank you for your reply.
-> 
-> > > The ASPEED PCIe RC driver opts in to asynchronous probing via
-> > > PROBE_PREFER_ASYNCHRONOUS. This allows the driver core to probe it on
-> > > a kthread in parallel with other drivers instead of waiting for it to
-> > > finish during the synchronous probe pass.
-> > >
-> > > On boards where a PCIe endpoint driver is bound early (e.g. built into
-> > > the kernel or probed from an initcall that runs before late_
-> > > initcall), this races against the RC driver: the EP driver can start
-> > > probing before the RC driver has finished enumerating the bus, so the
-> > > EP device is not yet present and the EP driver fails to bind.
-> > >
-> > > Remove PROBE_PREFER_ASYNCHRONOUS so the RC driver probes
-> > synchronously
-> > > again, guaranteeing that bus enumeration completes before any
-> > > downstream EP driver's probe() runs.
-> > >
-> > 
-> > I don't understand the problem here. EP drivers will get enumerated only
-> > during bus scan, which depends on the RC driver's pci_host_probe() call.
-> > 
-> > Are you saying that the PCI devices are created before RC driver probe and
-> > gettting enumerated? Not sure how that can happen.
-> > 
-> 
-> We found there is a NIC from Realtek (10ec:8168) could reproduce this.
-> The following log is from dmesg when booting on our system.
-> 
-> ```
-> [    2.127140] aspeed-pcie 120f0000.pcie: PCI host bridge to bus
-> ** replaying previous printk message **
-> [    2.127140] aspeed-pcie 120f0000.pcie: PCI host bridge to bus 0001:00
-> [    2.127158] pci_bus 0001:00: root bus resource [bus 00-ff]
-> [    2.127168] pci_bus 0001:00: root bus resource [mem 0x80000000-0x9fffffff]
-> [    2.127259] pci 0001:00:00.0: [1a03:1150] type 01 class 0x060400 PCIe Root Port
-> [    2.127281] pci 0001:00:00.0: PCI bridge to [bus 00]
-> [    2.127291] pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
-> [    2.127299] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
-> [    2.127311] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
-> [    2.127324] pci 0001:00:00.0: enabling Extended Tags
-> [    2.130479] pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
-> [    2.130629] pci 0001:01:00.0: [10ec:8168] type 00 class 0x020000 PCIe Endpoint
-> [    2.130780] pci 0001:01:00.0: BAR 0 [io  0x0000-0x00ff]
-> [    2.130796] pci 0001:01:00.0: BAR 2 [mem 0x00000000-0x00000fff 64bit]
-> [    2.130808] pci 0001:01:00.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
-> [    2.130966] pci 0001:01:00.0: supports D1 D2
-> [    2.130972] pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
-> [    2.131287] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
-> [    2.131324] pci 0001:00:00.0: bridge window [mem 0x80000000-0x800fffff]: assigned
-> [    2.131335] pci 0001:00:00.0: bridge window [mem 0x80100000-0x801fffff 64bit pref]: assigned
-> [    2.131344] pci 0001:00:00.0: bridge window [io  size 0x1000]: can't assign; no space
-> [    2.131351] pci 0001:00:00.0: bridge window [io  size 0x1000]: failed to assign
-> [    2.131368] pci 0001:00:00.0: bridge window [io  size 0x1000]: can't assign; no space
-> [    2.131375] pci 0001:00:00.0: bridge window [io  size 0x1000]: failed to assign
-> [    2.131385] pci 0001:01:00.0: BAR 4 [mem 0x80100000-0x80103fff 64bit pref]: assigned
-> [    2.131411] pci 0001:01:00.0: BAR 2 [mem 0x80000000-0x80000fff 64bit]: assigned
-> [    2.131434] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: can't assign; no space
-> [    2.131440] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: failed to assign
-> [    2.131455] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: can't assign; no space
-> [    2.131462] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: failed to assign
-> [    2.131476] pci 0001:00:00.0: PCI bridge to [bus 01]
-> [    2.131485] pci 0001:00:00.0:   bridge window [mem 0x80000000-0x800fffff]
-> [    2.131494] pci 0001:00:00.0:   bridge window [mem 0x80100000-0x801fffff 64bit pref]
-> [    2.131504] pci_bus 0001:00: Some PCI device resources are unassigned, try booting with pci=realloc
-> [    2.131510] pci_bus 0001:00: resource 4 [mem 0x80000000-0x9fffffff]
-> [    2.131517] pci_bus 0001:01: resource 0 [io  size 0x1000]
-> [    2.131524] pci_bus 0001:01: resource 1 [mem 0x80000000-0x800fffff]
-> [    2.131531] pci_bus 0001:01: resource 2 [mem 0x80100000-0x801fffff 64bit pref]
-> [    2.131876] pcieport 0001:00:00.0: enabling device (0000 -> 0002)
-> [    2.133870] pcieport 0001:00:00.0: PME: Signaling with IRQ 68
-> [    2.134638] r8169 0001:01:00.0: enabling device (0000 -> 0002)
-> [    2.135491] ------------[ cut here ]------------
-> [    2.135497] WARNING: kernel/module/kmod.c:145 at __request_module+0x1bc/0x2c0, CPU#0: kworker/u16:1/41
-> [    2.455514] Modules linked in:
-> [    2.458928] CPU: 0 UID: 0 PID: 41 Comm: kworker/u16:1 Tainted: G        W       T   7.4.0-rc3+ #8 PREEMPT(full)
-> [    2.470290] Tainted: [W]=WARN, [T]=RANDSTRUCT
-> [    2.475147] Hardware name: AST2700 EVB (DT)
-> [    2.479812] Workqueue: async async_run_entry_fn
-> [    2.484874] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-> [    2.492645] pc : __request_module+0x1bc/0x2c0
-> [    2.497506] lr : __request_module+0x1b8/0x2c0
-> [    2.502367] sp : ffff8000820bb370
-> [    2.506061] x29: ffff8000820bb370 x28: ffff000006ed6000 x27: ffff000006ed5000
-> [    2.514032] x26: ffff000006ed60b8 x25: ffff000005d5ea80 x24: 0000000000000000
-> [    2.522004] x23: ffff000006ed5000 x22: ffff80008098fd6c x21: 0000000000000001
-> [    2.529976] x20: 00000000001cc915 x19: ffff800081470d78 x18: 0000000000000002
-> [    2.537948] x17: 0000000000000000 x16: 0000000000000001 x15: 0000000000000000
-> [    2.545920] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000001
-> [    2.553891] x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
-> [    2.561861] x8 : ffff8000820bb428 x7 : 0000000000000000 x6 : 0000000000000000
-> [    2.569831] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000030
-> [    2.577802] x2 : 0000000000000008 x1 : ffff80008008ba74 x0 : 0000000000000001
-> [    2.585774] Call trace:
-> [    2.588499]  __request_module+0x1bc/0x2c0 (P)
-> [    2.593363]  phy_request_driver_module+0x118/0x17c
-> [    2.598713]  phy_device_create+0x238/0x264
+bpf_sk_assign_tcp_reqsk() allocates a request socket with
+inet_reqsk_alloc(ops, sk, false), stores the listener in
+req->rsk_listener without taking a reference, and attaches it to the
+skb with skb->destructor = sock_pfree.  Because neither the request
+socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
+listener pointer is only valid within the ingress RCU read-side
+critical section.
 
-Ah, the classic PHY/driver core issue with async probing. We were bitten by it
-already [1], but no fix yet.
+__nf_queue() lets the skb outlive that critical section while waiting
+for a userspace verdict.  Its prefetched-socket check only handles
+!sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
+sk_fullsock() is false for request sockets, and
+nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
+If the listener is closed and its RCU grace period elapses while the
+packet is queued, reinjection returns the freed req->rsk_listener from
+skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
 
-I'll apply this one.
+  BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
+   include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
+   net/ipv4/tcp_ipv4.c:2121)
+  Read of size 1 at addr ffff888025542812 by task exploit/194
+  Call Trace:
+   tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
+   ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
+   ip_local_deliver_finish (net/ipv4/ip_input.c:241)
+   ip_local_deliver (net/ipv4/ip_input.c:262)
+   ip_rcv_finish (net/ipv4/ip_input.c:492)
+   nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
+   nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
+   ...
+   __x64_sys_sendto (net/socket.c:2286)
 
-- Mani
+Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
+__nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
+nf_queue() drops the skb.  Calling skb_orphan() instead would discard
+the validated request socket and cause tcp_v[46]_rcv() to fail
+cookie_tcp_check() and send a spurious RST on reinjection.  Matching
+on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
+also avoids a data race against reqsk_timer_handler() updating
+num_timeout in the same bitfield byte on hashed request sockets.
 
-[1] https://lore.kernel.org/linux-pci/20260226101032.1042-1-linux.amoon@gmail.com/
+Fixes: e472f88891ab ("bpf: tcp: Support arbitrary SYN Cookie.")
+Reported-by: <co+685321905e91e206@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Assisted-by: LLM
+---
+Note: this conflicts with "[PATCH RFC bpf-next 1/4] net: track references
+owned by prefetched socket assignments"
+(20261124151244.1423343-2-razor@blackwall.org), which rewrites the
+skb_sk_is_prefetched() block in __nf_queue() (patch 2/4 of that series,
+20261124151244.1423343-3-razor@blackwall.org, addresses the sibling
+skb_do_redirect() escape).  This check needs to stay outside the
+!sk_is_refcounted(skb->sk) branch.  If pinning req->rsk_listener on
+struct nf_queue_entry is preferred over dropping these packets, happy
+to send a v2 with that approach instead.
+
+ net/netfilter/nf_queue.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/net/netfilter/nf_queue.c b/net/netfilter/nf_queue.c
+index 166d05e994ac..ee9d2ee49855 100644
+--- a/net/netfilter/nf_queue.c
++++ b/net/netfilter/nf_queue.c
+@@ -198,6 +198,10 @@ static int __nf_queue(struct sk_buff *skb, const struct nf_hook_state *state,
+ 	if (skb_sk_is_prefetched(skb)) {
+ 		struct sock *sk = skb->sk;
+ 
++		if (READ_ONCE(sk->sk_state) == TCP_NEW_SYN_RECV &&
++		    !refcount_read(&sk->sk_refcnt))
++			return -ENOTCONN;
++
+ 		if (!sk_is_refcounted(sk)) {
+ 			if (!refcount_inc_not_zero(&sk->sk_refcnt))
+ 				return -ENOTCONN;
+-- 
+2.56.1
 
