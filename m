@@ -1,99 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929520;
-	b=JUzdzxywGh5wlhO9Zu4Rej/NP210cVtVy34mW4dDqb3ibHCbojxwOhG7Tb8RAQY4h9c/
-	 wwAtSvnnMPjHPZDI2oIFerlM41TzWOdnt4X6qh2N3JWBVpP9zd6+Ypc7ZbjV4GbPXjW58
-	 h0WHwralNacVgPnX5/EmdoMuucBmJ2J3zUF4E1gAyeAvubl1bGy0qALD4iPEn07ZeWexk
-	 1ZBMflmu17oaa+J5ANg4Ms3zMR4Sl0qjX2O/5DuZdebKJKv8pjD+J2peBctc4n1NdKoBe
-	 qgrVocCrQoZroyM219eK05pEc8FJ6PV7nPkK/tpRbsunGk1IpbgZ0236e9ZFIF168+g==
+	t=1795929651;
+	b=ijVB0DTXY2AnTt+NpaaN4mq4GECdeoHal26OnNr0zynt0xk5f4w/xyWbQCUp4ALdftSC
+	 B372aW0Y6Y1JL4cm0s/k/T114taFu3ZZEsN9JQwwWHX/LdpCLV8RWxlRmsRJscbcnHzob
+	 2lZ1y30FnByPgSzMFXdUiAmQL62On5dE1azdnIC8zGP/mjC/gp5zYJuA6cyOaPB3KpBuE
+	 oM4n/EZaT25Jz5z6x1okTuWdeGdVjOjyfWDb2YNYk9T/Qx2VkJQL9qphSFmuANVUct1Aw
+	 AtADUQtv6rM5IeGyHNKw3qx2VvKyvTQ7TU1aCVI/kjiQ53iSxp+tjfoV6bShPhFlysA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929520;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KN2MjU1LMg74XyaU1M5w7o/8xkfxlZSxU+iWydJWEEU=;
-	b=BUtaxuEWI4q0A0H/VgyJkeKQqyK5EyPJX5CyOdOSPRci3v+xk6hYDXAu0/et/LMxWhQt
-	 TowhTcQ9B99gryc+3mlI2EIvlqy5ySh3SqGhiSLwAo4C8m7CyWjUZkxdLnrzP204zFX0I
-	 VJMeZUx+mwoEEMlr4+wzamObHZNnaQtfIdRk6KGoDYZ+NZHcYvphPrHn9/s1jynOqgTHI
-	 5WhEI7zW1WJq4yJjlYM10unwiOJurhxMHFxAeGfnabYoQwdK18RUhf60Y3JZDvSQi003G
-	 CIrLsS3/oC4VdLy78RU+Yn+u6iRoeZ4lhAY4FrEyDdPU6DH7KYTs3/vE1Feet30Sm9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929651;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=glI8oozhHOQKwWXCqB2QnK81qL591Bzpx5uW1cdnaUg=;
+	b=bPi7yNM4ZPbnf/4jBVPimE19CreH+TPvRDqQYDAhDZud8enElwx0y/GnZYB/Flmr4KJ+
+	 qN+unhyeJU+969l3plT5MHkYkjH4/CXAZSQACh7c1+SVfwiH56JV07HKp4L7unxPy6DTb
+	 Ks9ePkbU2+nOQvcx6T2cl4uj8pc2SmN154xU7q/NpJalCUv1sqGgTIVkg4IaRREpP1D9M
+	 bGlzu8hWGe+1Hmwj37tzyxOrA7jhR5A2eP5rMeK3ZHMyQeFOcGKRrQJuvvLM0836Nms5z
+	 Xt2TRU60mxx4f7zn+wHfz0hsz/iRDi2AnyyssiA7jQQCsXb4Tw8oQVHX1pMYAqRb+3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFh3Jind;
-	arc=none smtp.remote-ip=209.85.161.45
-Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7og5H4i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96F23606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96F23606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BA8606A31C;
+	Sun, 29 Nov 2026 05:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFh3Jind
-Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71b47eede22so5520934eaf.2
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:18:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795929518; x=1796534318; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KN2MjU1LMg74XyaU1M5w7o/8xkfxlZSxU+iWydJWEEU=;
-        b=aFh3JindhFg4o5oQWsAxOulZgDZCVTkKFO6LITQDs7J+C+ynT28hO4OhcqgjYziOx+
-         tfOjI6xnODbtY01tZ4JYdH/lC7unf8nLP7Lb0lXbuoH815u+YM+mba8D8JHjgea0vRx6
-         p0an4fmb9S9V3UiP0LlVNZ/BQGB9ozD3cX4UMXbDx7YAnl1UWc1Rsw0DAWud1H162bNB
-         f2eEDmAm2FGCc1C4paQ6ciPHCKy1jivQ5YT9xnAZjwyxhWGmSVk74WNCFQzSSA4eC8AX
-         1d69dZziOH5AIEEsyqV6Wylmi0vqBMiskv4aiERuvx3Y8whKSNYJP9mfdwYUiK0QyNaJ
-         FGAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929518; x=1796534318;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KN2MjU1LMg74XyaU1M5w7o/8xkfxlZSxU+iWydJWEEU=;
-        b=KCni+Z5ZBrZfJ3SCECL/vEtpqlMohM3lccVJsFtsvTbNd/QvZ8MpK2CVsszDEuyIoa
-         dqqcfDETvi+UGmnRmpI3uzqCIqkZwrkzNKWdhPrcHga3Y5vJDSzpI6UE9hivvqWuT++1
-         QuiFDsjznsATJ7JrJOEU389i4uS/zoIPgzKdEDBvDRfW7d/fXI3lfJG2d9L40LhoWsjK
-         zGKf0zjZcW/dH3C9l+R5OyszDUduqZ+9YzkJ4XawDnWGSDDkLNcdr6+XZBdoZppEqwxD
-         fGzZNAb1tUFmT9mk9TtVAQZzR0htck9G6rQtngXV2dxGuHjblt1xW1LbxWLmkyhulwAh
-         x3cQ==
-X-Forwarded-Encrypted: i=1; AL+hErFT7+oMAnL9QF78AyT3+njmXUmA/faTP/iLnuSHW3cKPecspfwCa7d0NEKH4OJcQB+2zNLIM5azdyCYgkw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/K3aSb3L3EpGFICDGMeuCtGvmEp6E6p1/wyFM3n3QNIeECFtLO
-	fdIiAmlkFogpqvRdq2O5wV+XBCg9uoMLURnzjsmz8sP4tH+rvZQq8iE9
-X-Gm-Gg: AZFdTZc/x+IsSATyGXyCJAlR4ZC+RQM/XyxbVjh+fN0msaBHwvB2+woLgUyIVux3iwo
-	gfcZ2M8T3IgAdYwtQFOisjDyaRVQrzWE+SIE9plozlvETRk4MJhS+3CWonpKOG9dNYcWY/cdD+G
-	TbxiHvuYPxazc+JGphoc3fdkWLawYuZrcGkfMSBWiToaeQZueoB0AdKVDimfVdCbDdUG0S7h16Q
-	8JQVRhX++DElK5pC3DhUsnbOleytCt+72NuNDY6Q2kqqH+RNn/NZWiKGBc3HY0On1Q9ooFrCKqs
-	6xRhAEGjV7FusuEqPjbs5L3KGfwFnjjdFg8cp95ggy2TBh0I4Gk+u1g9Lw2+BU6TYDqTKEskY+w
-	wTs7KvaLE+1+2wlTA1P/h36wLbbZwC2hG+Isf2StVM1HxW29N0wWFDDZ3SYNejcEqc5A4vMQjsU
-	7nm+vYxzIcbEMRYaUzWtbJhaHoFHFXvteLsPEGQ2T8NbH/MRtoCfuJbXlZDq/E7kTOf6ROXUoXL
-	MIQ0Rcl6H/3VWmmgok6QoumDKRO+2CsDIfid2F0KGSFUyciEH+d9cIZDNjc5BlnrmolG/GKfTxZ
-	mm42h0Wd0tHXQDwMgx/OVEhMvFM=
-X-Received: by 2002:a05:6820:808:b0:71b:1653:93cf with SMTP id 006d021491bc7-71b394d5f46mr26504875eaf.51.1795929518508;
-        Sat, 28 Nov 2026 21:18:38 -0800 (PST)
-Received: from localhost.localdomain ([107.192.152.67])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380e5472sm21007101eaf.14.2026.11.28.21.18.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:18:37 -0800 (PST)
-From: John Ho <jckmail23@gmail.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com,
-	kvm@vger.kernel.org
-Cc: tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
-	hpa@zytor.com,
-	linux-kernel@vger.kernel.org,
-	kernel-janitors@vger.kernel.org,
-	John Ho <jckmail23@gmail.com>
-Subject: [PATCH] KVM: SVM: Replace stale references to svm_ir_list_add in comments
-Date: Sun, 29 Nov 2026 05:13:39 +0000
-Message-ID: <20261129051339.93508-1-jckmail23@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K7og5H4i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8BF1F00896;
+	Sun, 29 Nov 2026 05:20:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795929650;
+	bh=glI8oozhHOQKwWXCqB2QnK81qL591Bzpx5uW1cdnaUg=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=K7og5H4imQwceD1v/CWRnVgpUM8FkTiHudqPRWNLPSQyL2R/SiWE4T9HGPfwWEKsg
+	 1klTxMS2WAoZrx476m9O124E0LCFCagk0jM6IABquJ4PzvtIeyPxHl/s5fQegS9b4l
+	 30ntSYdzrAQQM9XAuBnWlMtzFfAyQ5KSwkDGDLV5POeJ//CU/QfRWnLBRHYuMYHGwr
+	 MbnffcmLfgvPFpAIpVAnt/zsFoDk5h+kFy72Wjo08+AmYGzfU7zgGM9w6liKb0Sg7+
+	 66ez7Er2aDo1/Y8CZyDVwwk1+YIQw+yu92LQnQxGYOIGCDwTouDLt9rWYR9Y9funPi
+	 ZhXlY/12JvE3g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 71921392B1DA;
+	Sun, 29 Nov 2026 05:20:50 +0000 (UTC)
+Subject: Re: [GIT PULL] SCSI fixes for 7.4-rc4+
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <170a0b5727e8d1807ac3da1c26e7e8b103d177e4.camel@HansenPartnership.com>
+References: <170a0b5727e8d1807ac3da1c26e7e8b103d177e4.camel@HansenPartnership.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <170a0b5727e8d1807ac3da1c26e7e8b103d177e4.camel@HansenPartnership.com>
+X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
+X-PR-Tracked-Commit-Id: efd68f17acca65f581b9f2fa9ba50c8643ab544d
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 4f069ab1ec243e6b60dc438772905855c60774e8
+Message-Id: <179592964900.2172772.9663948481819449219.pr-tracker-bot@kernel.org>
+Date: Sun, 29 Nov 2026 05:20:49 +0000
+To: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Linus Torvalds <torvalds@linux-foundation.org>, linux-scsi <linux-scsi@vger.kernel.org>, linux-kernel <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,52 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Replace stale references to svm_ir_list_add() with avic_pi_update_irte().
+The pull request you sent on Sat, 28 Nov 2026 23:43:11 -0500:
 
-Commit c3d591c91f9c99a35f8cf80d28ea689214a1acf3 ("KVM: SVM: Take and
-hold ir_list_lock across IRTE updates in IOMMU") removed and folded
-svm_ir_list_add() into avic_pi_update_irte(). As such,
-svm_ir_list_add(), referenced by the changed comments, no longer exists
-as a function. Its functionality, including usage of ir_list_lock to
-ensure up-to-date entry information, is mirrored in avic_pi_update_irte().
+> https://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git/ tags/scsi-fixes
 
-Based on kvm-x86/next branch.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/4f069ab1ec243e6b60dc438772905855c60774e8
 
-Signed-off-by: John Ho <jckmail23@gmail.com>
----
- arch/x86/kvm/svm/avic.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Thank you!
 
-diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
-index 1a184d167fb5..acce9ba11d6e 100644
---- a/arch/x86/kvm/svm/avic.c
-+++ b/arch/x86/kvm/svm/avic.c
-@@ -1063,9 +1063,9 @@ static void __avic_vcpu_load(struct kvm_vcpu *vcpu, int cpu,
- 	/*
- 	 * Grab the per-vCPU interrupt remapping lock even if the VM doesn't
- 	 * _currently_ have assigned devices, as that can change.  Holding
--	 * ir_list_lock ensures that either svm_ir_list_add() will consume
-+	 * ir_list_lock ensures that either avic_pi_update_irte() will consume
- 	 * up-to-date entry information, or that this task will wait until
--	 * svm_ir_list_add() completes to set the new target pCPU.
-+	 * avic_pi_update_irte() completes to set the new target pCPU.
- 	 */
- 	raw_spin_lock_irqsave(&svm->ir_list_lock, flags);
- 
-@@ -1126,8 +1126,8 @@ static void __avic_vcpu_put(struct kvm_vcpu *vcpu, enum avic_vcpu_action action)
- 	 * Take and hold the per-vCPU interrupt remapping lock while updating
- 	 * the Physical ID entry even though the lock doesn't protect against
- 	 * multiple writers (see above).  Holding ir_list_lock ensures that
--	 * either svm_ir_list_add() will consume up-to-date entry information,
--	 * or that this task will wait until svm_ir_list_add() completes to
-+	 * either avic_pi_update_irte() will consume up-to-date entry information,
-+	 * or that this task will wait until avic_pi_update_irte() completes to
- 	 * mark the vCPU as not running.
- 	 */
- 	raw_spin_lock_irqsave(&svm->ir_list_lock, flags);
 -- 
-2.56.1
-
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
