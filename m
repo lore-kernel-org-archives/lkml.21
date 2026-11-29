@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795929727;
-	b=Ql1wbfeEjbN51ZmDfKD0ig2OFCNFsXcsA31tTtf9OHlK8rEUbpbLX6XbUICaBb/ALI5D
-	 V3Zfb3YMlYTnN1Wl2Kl1r2w00cENaJwy1qFFlCVG1wxqlt5GqPqYiqSl5ZYXUCbD8oDf4
-	 ty1dIX33Gxt2NQN3gN3w9oZbtduq2nX09Udo4LTkpoOgDbZq/JKMjvwXuGnEyek00iz75
-	 MBlRNsGG5GUnjFxr3s6vfCbyikX+Y2bbOOKea7vx81LsY2tHhZDYXdi/Xphl3h84JbwSY
-	 /jUdz/D+hLEVUdQRFmb5KJuQkGZdpA2JmpcTt1Clz1l5MAD9ednBbisi+rLg/FmjFHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
-	b=TbiyZJLT/JKPBn0v5e3jwe1iT8Qv1caUBkeT1QZUwmwD9VIXX6lMaGdX8etejBc/KwjW
-	 g1+6yXGFmDfZmskzJ5yFQZLMxrOFy3wONiMvh0J4hu0K4scuDDzDszSD6bp30o34z25xs
-	 RDpFI/Mvrj0caeH4C2Gdnlvy+zZhauwoxby976BFKuynThx/hXrEv0ELTp0ThMxMoWu6h
-	 P1DbhGjUpsEuKy2AgoKkebX/nE+vNXY9jerxMUxopCS24wzVw7dy7ah2KVxhzlTwp0B6Q
-	 eGVtXeBdWRtMNvDm5ca7ktN+DL78DiTwK3DzLhtd/FDucQKBi9ktkI6p0wJ4+nhcb4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=bnyprvEy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795929795;
+	b=VNAp85VaV41ZFH2AThdHGpbmIyEF60K9/58ZsU5i93M2KE7LbBKDvD1lJPkn0LlHvjC7
+	 CbDeTCHXEDVLdnM+VDCQyZr4UHVHMe/kcN09VegpTPdWIXFx7r4TuQUluH1LmgwnWOLRp
+	 RXVnSHOgCvHFCrbrlGK2ojz0BRN2tkGljV/60klF1+2BPSa49K16Sq5f+K65SomSZZFzO
+	 ZHrwslDAHfNZK2GoWqjHOuvZU29dyc8Sl/QMIKqdFz1BFFAYrMimbW8ko1n//O9J7y6Iu
+	 HYkHlTKjuFbofTdOoy0/sv2hD8pU8TgmDr3Wh/hMO85mk3a2fsGvxMPGGSivODuQTEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929795;
+	h=DMARC-Filter:DKIM-Signature:Cc:Message-Id:Content-Transfer-Encoding:
+	 X-Lms-Return-Path:X-Original-From:Subject:In-Reply-To:Reply-To:Date:
+	 Mime-Version:Content-Type:To:From:User-Agent:Received:References;
+	bh=zA/3VUS7dUFb8+nulEdiwj86vnohFXrprw6bK7nWDlE=;
+	b=wL+JyioOCtnqYy3l24KoXzvLLzLgFbMVB+o6JHAIKE2nflMY+V0DeToPJbWuoReH5RsF
+	 pB3loDIUctSt1ml2sqd6taF7eysRoJ+NVXLzfVDuukUrqWaAIJ3kfke8p+3hyDG0hdNGY
+	 4cXXuw+FIhLeLaE4cNF5W4A1SSDycwj2E/2ENyDmzgw1vWqgUDA/dIkt/ez9wb8DeeZ8X
+	 PaR/NbcTqrxSTTdQ0uErIpQcX6unEBstKSa4IOK270nEiUng9dKnY8UhXI/jySisHXSKO
+	 jsnYZtEBHfyNFHUh3E63rwaiZRsJ+3DGTnlpoUtVBHhq0QuCJu353kd1wveaf5EXdag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=bDXFzWD5;
+	arc=none smtp.remote-ip=209.127.231.18
+Received: from va-2-18.ptr.blmpb.com (va-2-18.ptr.blmpb.com [209.127.231.18])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA0C606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:22:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA0C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357B2606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 05:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357B2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=bnyprvEy
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so64998435e9.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 21:22:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795929725; cv=none;
-        d=google.com; s=arc-20260327;
-        b=szVdaxge1X6i5BeHIkOW6gvcxiS8J6NkpYR0j6AEtj4b+jE/+IFULlfKYIV4nzUhXM
-         eYihw0lm7JVyoC8FP0a0Z7A4cXCs1aePt/OwNCf9jtga2t1MGAbinG0B8ZMl1LKKw1P1
-         cACTPNcksN7SQF9HSFf4sEvEcLiL6pAd9zagb2o0cAeY88QnpKF03OlEgu5ooX+jP36E
-         P4sgX/XIRp3lLt0OoJfoYAh04OjhtT4hT0nM5wWOCfs4f0+cbaTIs2X0jhiH/jfVfMM4
-         vgVzYwgLlP/7vLbtox4BmMXeqrhcoa8f+DpYROrb5OsOmceu7uCbADj0I2qeycrPDGxS
-         pCFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
-        fh=qWUrx7DP23o/uv+4TtsnwE/9RjHDU7Fp06CRjq8jVeE=;
-        b=do2HYeTO25G/9Oz8cBsrEFgyiRSuYJp5OS4fWQmIiyj/HwGGgrsHlpMAB6B7LCakrS
-         meZ9lb831g+T1voYBf5f2K5URjhorhf/JecYC5zDgguuXghU4c9sgbWom+2OJe5Mzrsk
-         YDdCAUKqMRSps8fmwxCqmPBwCMVSZ+q8mVs07XJ9Bn1rIKOo6b8/x81M3Gi2EPNYBe2n
-         YNPgz0OCD3Ui8Nf6WKFqWXx8IB/m8H3CbdmEuJRnxtCoefKqTVJr68/jwIwwrwCxIsPE
-         KYL3+Xhqg0S9KO9ZT9mx7bGqB6vos+lM2UlKORvZDu/crr9iMe6BS4fIsYm+2QinTj9J
-         5Sxg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1795929725; x=1796534525; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
-        b=bnyprvEy0uBR3c7dic4uOd6w04og6ObQdD860A8+7MdLjEi7dVrl0aha71TqGjhKvc
-         1FMWSVldZ7t2uXCokuDX2obzchaatGGMWU09MbBJwnxfbbxFCHUZJlWzM06+5Tx9Blj7
-         XlUM1mKdDWMKvhu74b6kj+S9MOeH+ifMfVE6XmHr88b+Ze07/30UgnowaH7kWN0kdynd
-         tQTU6wz011InlFBj+WAJY8XJJ8e/bOXjttp7FbTE44zYe9ctzZ1zA9ijBeuSdTa0WsLT
-         KGD42r823c+Q/7nUZSwLgv/BLOZT9DJg1jekm35nMTEsQLhxTpoWRiSxu6sWDVqNmalH
-         6B1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929725; x=1796534525;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ca7M54+LgHshmEDLUkHGMbyRBHFh/g0Gh/T0KKq2WR4=;
-        b=hbKEJiM0ehUSkgqT/m5Z7oip12SQttwqAMqrCZbKiBF2Nys98I2hew9Q0Nvdfvab+8
-         /QdlI4HVH6bN7glHxHPr4Poz42+oy16/SUykeHxRob63L2rGtALBIKHOsuNw0bCwDsUx
-         KFro9LLa6ErWjb7H5vrhsk+w6oROeg8eMxTwFCZnRUala7wDo7SnAd4EE1N7d3KgJKy7
-         3zfh0CQsVefAMOyviKWpq6BhECc9SG6UEImyfxyFkUCg4yM8GaXouGFAzp0OW1S1ccWD
-         FXak/BETim1IoKz6hfV3K62D7/Qtbw3y/GPIFPPgM9jDXNW58cqwaC0UUcibg0HM4ZUB
-         rNZw==
-X-Forwarded-Encrypted: i=1; AL+hErEpdDYzLO2XPVKWifLHftCkN0JNNzl4bYiAoMF+VXYV/GpFgC1Com483wzoB1+S3Yl7o6b0AF9zzNo5a4Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8snU4VApLQikj4h3prXeVxWhqYb5jmdz45dJCBf5baIc1SNKHB
-	GI3zfG6XwuxUw+V2bD65TfZz4l9HCnG6mWdykmsIxEopiIXumc1RkVXlnmI7A1iycj2lEvzcvMF
-	1lQEa7PcoKtj/ftWZFudUW/TXXvv9gQRvTteX+7wyZA==
-X-Gm-Gg: AZFdTZdDke8kFwh6jaPC+u/D9vXpiFrucuFCMJIt9Swf57Y8tPxyS29XL73hSo1QlEw
-	ntMzTkISGC8bzp3LmL9CBOj7fyGzgmR/QaFIq1EN/WCFrZvzLuIVuxIGvK6gHa7pij5xsIpfyXv
-	6P32jzabMTqOmYoDyuvklbt8VH0l7+KHxWv3cBe1g4LYTI1Qw7I4zlo5ow0+GGdtn+HSAIfR5bk
-	UMYPTc7V0MKnOEWm2bfGljjL9Dco1aUzWWhZH8vDPQR1lJpsgkuF3Gc4pBcUlg5XstcDAdtOMJ9
-	jzr4FPQpAAOyX2pwGbTJkC1HRnKUq6QjULmCCOAdJ1uNyNG0wSV6YUJzoYiiv5Znt+lfBh9tktb
-	58nH1Km2eALH2nS0wiC4UJg2PVcOhHpCtMUWnSl57R66CZ8lm7+/vr4y28ZWNcTvsgC2x1jJgFF
-	aC8nGhdAz8igVW76v7L1ZXwARYEZcylcif2ITqqwYTT1TU3vQyEcUR4Mzj
-X-Received: by 2002:a05:600c:4f50:b0:4a2:1612:637a with SMTP id
- 5b1f17b1804b1-4bb888063f3mr737052625e9.16.1795929725074; Sat, 28 Nov 2026
- 21:22:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=bDXFzWD5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795929789;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=zA/3VUS7dUFb8+nulEdiwj86vnohFXrprw6bK7nWDlE=;
+ b=bDXFzWD57iUC9MNZ/30P2y+gFPsenKmXtP/b35klM5v2H2Nnsja/c6IO7TwaWDTcLRbUNe
+ yB0UraSml1eVmdZapPK+agEe5bljT1fByQSv7XM37nK+f1ZWB4IGeKVN1jBf3w9LvjL/3z
+ UkqJZx8kUAKk0iYTL9b96gUz7GBuT6YlyBSKswBWXC2gfEU/zj4ygU7k+oEapu+I1J9q3G
+ NINHmhoAFgybKx3+yvY4+ID12DWjkWSsuQBQZCAphBXRHkJOJs3qEur1CyttM0qv/vOgd5
+ ku6klGWAZjbl2y1jR8s832j1ZYb15/Qwue3my99vWqJZrv62Hc0m3YdiM2Hhig==
+Cc: <magiclinan@didiglobal.com>, <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <dm-devel@lists.linux.dev>, 
+	<linux-kernel@vger.kernel.org>, 
+	<syzbot+a53c2918175b36cfd601@syzkaller.appspotmail.com>, 
+	<liyouhong@kylinos.cn>
+Message-Id: <08b4204b-6468-4a28-994b-26a325735930@fygo.io>
+Content-Transfer-Encoding: quoted-printable
+X-Lms-Return-Path: <lba+26b0bb6bc+2d0733+vger.kernel.org+yukuai@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+Subject: Re: [PATCH v7 0/2] md: fix sync_work vs array teardown races
+In-Reply-To: <20261126083210.210866-1-dayou5941@163.com>
+Reply-To: yukuai@fygo.io
+Date: Sun, 29 Nov 2026 13:23:04 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,77 +64,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <cover.1793223506.git.paul.white.kernel@gmail.com>
-In-Reply-To: <cover.1793223506.git.paul.white.kernel@gmail.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Sun, 29 Nov 2026 10:51:53 +0530
-X-Gm-Features: Aa3M54rZmdp5O_393g5YQlFhDseiS4kUgOBO2uGcepqUIEob0SgM0e9kU_HRdfk
-Message-ID: <CAAhSdy2Kk_Wn6gYU+rzYkS-XzZPbFU7PTP1QyC9S-g4yH4kOgw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] KVM: riscv: Unify and optimize FP register loops
-To: Paul White <paul.white.kernel@gmail.com>
-Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, kvm@vger.kernel.org, 
-	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+To: "Li Youhong" <dayou5941@163.com>, <song@kernel.org>, <agk@redhat.com>, 
+	<snitzer@kernel.org>, <mpatocka@redhat.com>, <bmarzins@redhat.com>, 
+	"yu kuai" <yukuai@fygo.io>
+From: "yu kuai" <yukuai@fygo.io>
+User-Agent: Mozilla Thunderbird
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 05:23:07 +0000
+References: <20261126083210.210866-1-dayou5941@163.com>
 
-On Thu, Oct 29, 2026 at 4:13=E2=80=AFAM Paul White <paul.white.kernel@gmail=
-.com> wrote:
+=E5=9C=A8 2026/11/26 16:32, Li Youhong =E5=86=99=E9=81=93:
+
+> From: Li Youhong <liyouhong@kylinos.cn>
 >
-> The change to both patches in this series is a
-> structural/architectural one. Both functions set_reg and get_reg use
-> identical code to locate the register the application specified in the
-> token even though they do different things with that location
-> information: the set_reg function adds data the application requested
-> to send to that identified location  (in the copy_from_user function)
-> while the get_reg function retrieves what data is at that identified
-> location and sends it to the application (using the copy_to_user
-> function). Everything else is the same. That is the only difference
-> between the code.
+> dm-raid tears down arrays via md_stop(), which cleared mddev->pers
+> without waiting for previously queued sync_work. That work could
+> then call remove_spares() with pers =3D=3D NULL, or keep using mddev
+> after raid_dtr() frees it.
 >
-> Therefore I was able to apply the same solution to both of the
-> function's finding-the-requested-register parts (which is everything
-> up until the final if statement) which were filled with redundancy.
-> The solution I came up with is to create local variables for the
-> entire function for all the variables of the original code that would
-> be different, depending on the floating point type. Then once I ask
-> whether it is a double floating point or single floating point mode, I
-> assign the aforementioned variables to the values they should have for
-> that mode so that when I go through the if statements that ask whether
-> the requested register number is a status control register or data
-> register, I only have to go through it once because the respective
-> floating point values/addresses would have been assigned to the
-> aforementioned local variables, so the whole code kind of changes or
-> is tailored to the floating point type.
+> do_md_stop()/md_stop_writes() already call stop_sync_thread() before
+> teardown. md_stop() needs the same wait, plus a few related holes
+> around work_busy(), MD_RECOVERY_FROZEN on the read-only path, and
+> event_work on the raid_ctr() error path.
 >
-> This architectural change/solution will make the cpu execute the code
-> faster (as the cpu will have less decisions to make and the bare-metal
-> math used to figure out the address of the register is executed faster
-> by the cpu than looking up object properties and array indexes), is
-> more maintainable, and is more readable.
+> This series splits the previous combined fix so the work_pending ->
+> work_busy change can land on its own.
+>
+> Li Youhong (2):
+>    md: use work_busy() to flush sync_work in stop_sync_thread()
+>    md: fix sync_work vs array teardown races
+>
+>   drivers/md/dm-raid.c |  7 +++++++
+>   drivers/md/md.c      | 39 +++++++++++++++++++++++++++++----------
+>   2 files changed, 36 insertions(+), 10 deletions(-)
+Applied
 >
 > ---
-> v2:
->   - Both patches had the same flawed line of code. The checking if the
->     token's size was 32 or 64 bits line allowed token's with mismatched
->     sizes & types to pass. I fixed this by checking it had the right
->     size for its type by replacing the u32/u64 parts with a
->     mode-dependent local variable, byte_offset.
+> v7:
+> - Resend v6; the previous v6 mails were not posted as one continuous
+>    dependent series. Please ignore that v6 and use this one instead.
+> - No code change since v6.
+> - v6: https://lore.kernel.org/linux-raid/20261126080821.144057-1-dayou594=
+1@163.com/
 >
-> Paul White (2):
->   KVM: riscv: Eliminate redundancy in get_reg function via pointers
->   KVM: riscv: Eliminate redundancy in set_reg function via pointers
+> v6:
+> - Split into two patches per review:
+>    1/2: only replace work_pending() with work_busy() when flushing
+>         sync_work in stop_sync_thread(); Fixes: f52f5c71f3d4.
+>    2/2: remaining changes (md_stop wait, idle early-return gated by
+>         work_busy(), INTR only when RUNNING, RO FROZEN check,
+>         flush event_work on raid_ctr() error path).
+> - Keep if (work_busy()) flush_work() in 2/2; do not turn it into an
+>    unconditional flush (that would make 1/2 pointless).
+> - v5: https://lore.kernel.org/linux-raid/20261112013523.120428-1-dayou594=
+1@163.com/
+>
+> v5:
+> - Restore idle early-return in stop_sync_thread() gated by work_busy(),
+>    so locked callers keep reconfig_mutex and do not race with do_md_run()=
+.
+> - Flush event_work before raid_set_free() on the raid_ctr error path
+>    (md_stop() may drop the mutex and let md_reap queue it).
+> - v4: https://lore.kernel.org/linux-raid/20261111015027.4029184-1-dayou59=
+41@163.com
+>
+> v4:
+> - Always flush_work(&sync_work) in stop_sync_thread(); do not delay
+>    clearing MD_RECOVERY_RUNNING (that can drop MD_RECOVERY_NEEDED via
+>    md_check_recovery, and does not cover the successful sync_thread
+>    registration path).
+> - v3: https://lore.kernel.org/linux-raid/20261110063045.912703-1-dayou594=
+1@163.com
+>
+> v3:
+> - Honour MD_RECOVERY_FROZEN before queueing sync_work on the
+>    read-only md_check_recovery() path.
+> - (superseded) delayed MD_RECOVERY_RUNNING clear on not_running.
+> - v2: https://lore.kernel.org/linux-raid/20261109023055.2164333-1-dayou59=
+41@163.com
+>
+> v2:
+> - Drop the pers NULL check in md_start_sync().
+> - Call stop_sync_thread() from md_stop() before clearing pers,
+>    matching do_md_stop()/md_stop_writes().
+> - v1: https://lore.kernel.org/linux-raid/20261106083543.249267-1-dayou594=
+1@163.com
 
-No need to have separate patch for get_reg and set_reg function
-because the overall idea and approach is same which is also reflected
-in the commit description.
-
-Create a single patch with the following subject:
-"KVM: riscv: Eliminate redundancy in get/set_reg_fp functions"
-
-Please also address issue pointed by sashiko-bot in PATCH2
-
-Regards,
-Anup
+--=20
+Thanks,
+Kuai
