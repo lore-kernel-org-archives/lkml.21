@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968533;
-	b=OngNJxxakneWwdxJ1JqQrKz+6nfU7LNROjefsWup/fR2BehGc7MBlmob+TJ+3oczYZpF
-	 BVP3zjiTMiyupEEWhWMFEbGrJiUbHtFSkAQMOYUaJ4ygE3G2n91wL6s0ySw7xMkSLDRDn
-	 DVRqO0vsOSWb82wrHefkHrDq8KwU+ICUkV6o1f4vgtaH04FsMgy1aUJD0bncRJ2hpooRA
-	 daWQRQM4zvHy2Pp8glhAPTYeNRGR7GjnewWQC9NMdq0JuYjI56TCprLaZqMHdndIynvkN
-	 xn2zDHn4bkOW/ETxwvnO4W4B/uCOp59d+Tz/RMF3GokqvQtCQU4ZcHZ0M4Ias8KwzsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968533;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Al1cSEnp0UNnV4Uf9ytEE9Yz9F7H5QC1Gg/4U2lcXWQ=;
-	b=agWf/5FlS1IXFQd358p3qzYHj1DL2zuZo9b42vRbc/u069rYMfBUjPhzRJqfWtPzlaeK
-	 VGPyiDf78FPURK+Fryx5i23Zt2p87zgnbC+Ua62n8DIfHo0/Mqlxyt1M812rx7ZTPrhN2
-	 Ewy/AuuMsQH0ubkrW9TSDF38Uc7AfY3PrmOoGgmAS4TmC24S6OQw15MH9Ys7zFbanKhBe
-	 26jc0eWrX9gI5PahvS7SuZwy0K4oUPkJn04IaGVT2eFREaIKN6xulug6F4NJcDoIrYqH3
-	 8u76bR99aAdn9uUXYXBisZBGxuBwQ/TDP4m+8mV7+a9FIGk0FFfrRZHf/fXYKGUDOfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795968544;
+	b=17Kgdl9+pLZFnkzvj1VguOG7ucnLKx2x+Dte9J9mOi/snh7OkvaY7OnOr2zSYXB1gmax
+	 m5sz1bbmZAQ3yodqZSDO947xFValiSSxwB3urtKfsjM04A6cBzyPFaDgeMCbyODFTEknA
+	 tS0iMfTdOG6wklxbxLr9A/otWNcv9K0mroWD81FJCGGJgIkB6UuhIbqfVzZuU730sDQzE
+	 OjffbZ561IDK1BwU/aw9FUrifRzsLAxn4yiDgQ4GgiwSFovUx29Ahih367l3HthhxXXEH
+	 o9Mc+LphLWXOlY30vG+fS9S4j7TKCsyJ/7AO+b4WDsM4PBKMF26aR807B6n1+m9AWzQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968544;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
+	b=EeWickJF6qAdz+lvng2brZRf1Ndu+f31Ij2q6SsiqECcZVyIcdn1C64YtpHG8LeLYefK
+	 wil6y9PkOEDNcz399853l4ovevctVeeb6ZJF+n6jYTU30cddLDOyP3NrnGVyGTzZWn1Zm
+	 Lucr+0bqZFJa2wD/NywRbDMHCKFFLmXbq6sCvQ1fqCctTPvaSo5T5I3dPFlag8d5PtY+u
+	 fn0Jb6Je7mwBmJfLzb7Ksz7aK3Davg+6gbeBvS03V5WHXz+Z8xydisHXA+noanZM8bSCU
+	 pN0vTZn0GVNLtT1fDroRsh1sl6tbZgW0zxeA6O0TQIRDD8fKaup7eCHP8aV7uv4O4gw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjWLwcR3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3005E606A323;
-	Sun, 29 Nov 2026 16:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3005E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5D2606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C5D2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795968532; x=1827504532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mKL7Dim8hXlKD81egwg7peSIhRl2oQ/rMA3wIDCvCnU=;
-  b=Iv7LmhQbOkesxftGFeT8WKc13WbiucNIBetw+Ry7T9HIgQMgXXHUERC2
-   dv4/UoW7ApaUjrj5exEM1bt5+WOS3gWAG1npYWvkZJsR4lRvEylR5PFdq
-   Nul4gt4r/rBpEfDuFW5dzbqsLdaD2vSY7b9F6tV87iwfqSlJqCoj9hi/2
-   URi6hXaZzdmLHsBxTPpDbbo7Qul7CclvPyayYFRGMKVXJ4DKed95W0FaX
-   45Yga8pYB9b1vpP5k3THBXURp6qQCSac6tn9hg/AJPLZ2CU3F4JnwKc1x
-   3S0DAuKzm1l/hU9Qlj0Ghi3JerAfLuWb+7g/bSeQ84R/n1XpyGLTtqzy8
-   Q==;
-X-CSE-ConnectionGUID: nyys6QdFTd66dZ+b7vl67g==
-X-CSE-MsgGUID: Qr5XDL/TQG+y1oN3NkBcfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709625"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4709625"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:08:51 -0800
-X-CSE-ConnectionGUID: yEuoheQERE2kBnwawa6yRg==
-X-CSE-MsgGUID: bh1Rh2qBQ+uDP0aSCzkbwQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12655678"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 08:08:48 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXhSH-00000001ZAV-1IJy;
-	Sun, 29 Nov 2026 16:08:45 +0000
-Date: Mon, 30 Nov 2026 00:08:41 +0800
-From: kernel test robot <lkp@intel.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca,
-	leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
-	netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
-	hdanton@sina.com,
-	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-Message-ID: <20261130000118.mvVQ8b5B-lkp@intel.com>
-References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjWLwcR3
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so14115788eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 08:09:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795968543; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Dse7Ci2rCeu42WtMEwps8lHTEkppekwVLKxXGubeMvvv5nAC+73vhBDSabp4aybyPI
+         /SZxDGb/e6VsU5JrwKwsx88Jwdq2XnBkvSgiryy9RvRBgzMs4vJ28WSOurFSJY09OdMJ
+         yk8lwA0FZcWEgTPBw2AKZQA8DPx4U7H8mlFxmJUwDy8YDJD+XwVEQpbWQ0Lh6eSng3x8
+         wkOPcNge4L11NuUDlC0+KSDVzMGmFIl2ubA8R2dMtwAMFgssvPza6GoGXNjhU8mA8DHw
+         c7fQRRFjoFZI/PXdIMHKAHCvIXhPclITWMVLzZo0XWrdQOn7JCH9DUSMZaTFtx3XLWsS
+         n1kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
+        fh=cHQWnRFfuuEXnzCnC5Yy66puzRTBEH4akMmkOSSCcvU=;
+        b=hJhLo8UvSCaTPx/vtjURZn5BfLZrA71mjFlWfRxcmkVz2CjhxnrYzOlLRhYpdGTFXI
+         bZ0qKNh4i+BZXV3PWoKUD4XOqradI18cZ+PLAZDqjxp3OoYqvYolI9FRGJMR1CGJHBkZ
+         HrvC7MTTw3Yfm3pVYJsMRP/wPMVKepZRRO1H9YbehU19FMvxur1AbsXBo9caVouy3dhn
+         44oCk2p8aonjlHtgYQQBxFWN8jdavs8YbzN6tafxYYIgsG/+EVY5lFZnhMr6txl9DYEJ
+         tPu7Y4mRIgQGh6paOfN6S77J4kBxZmT66LwrmV0tv1MAKq6Tg79h8P5o62cwebrhmqVw
+         A2vg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795968543; x=1796573343; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
+        b=gjWLwcR3ERFp83D83Ka99hxva+c+nqh357oy8nmC9Ysg6QgLHLv32zn+zCnesa7zWl
+         WDJXTKiAvRGwnVQsEqnl5oL3qyQa7bTGyx+3wSZ7JgueURAJ0GGjITjDdToUQcdwFupV
+         gLcKxd9Fk57sZzoF0fU5IiWOq7beAmYbNNPK5sXzOpgcMH/BBthuAHoFWVwCMUzDqQ5+
+         rruAj0/lvbt3f7nktiYJFqyqnn+SOxncaZ4ylqQ+pD/B8xuv/tmcf1nwSEdLuodo4eQq
+         MrBAdc5x+T95rSKBD3+gV915wRHHsGUeRZVhvSRjOg5SntviG6uvk7onQMX8zY8nYvia
+         0jkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795968543; x=1796573343;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OoL7O9Il+RiNeowDNZgZE1LBVnL/P8pLdCmwQkMMG4E=;
+        b=DXyjvk5OWxqWlJ+Wi4IaCT2tyabiABhaNNf5VPqHYVb/PrZJPLHBV3fxDHk6r/ZvzD
+         SmIonbcOB8Sbvl6t+QHJzmx8f8pTIwoc+my8PBw0Sv5UnsKSQqM26xCKlIa9LnIaAgL5
+         nMgNIFDW875Xu+UrG2BiY2Qe7U4YTDv7hjBJ26IzaBD4j1nGLXiq8yJmEOdBorPevtFe
+         GikuSREjhehQDHJxa33FGA/bhZ22vCZdmqWUto6dz0mjvurPmLDPJDacPo6EQhedDTLV
+         4ZrYt5O39BYm7HUA/Vp9C4xnfvtyTlQ1omO7nbOCiVXsTUQCTzEwvr+CSZZJDnMdPzuQ
+         K+xA==
+X-Forwarded-Encrypted: i=1; AL+hErHN3hKN8qnMgqwL+nJd6+HDOn4vjll2hXiaA+0UaZwNbBO0YQYGY+NP7XqNiBYo8H9XY7FRZoEcdgI7o1w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gOnbs+WpKytUzpOiIHzjIpq99ipxMfK8Lar8ebOynaRqP+TgQ
+	v57oaw0qmNB3J7V2s0hv4NOq7PDv7ONot3v+7Tf/Y9k93zcDY/y7YMylqA0KhQLOV006SF1pd2e
+	qetmUEIv1HG1G0p47hBX0HquO8hMeBGo=
+X-Gm-Gg: AZFdTZdJWVdSOFlm+Uf2DU4XRH79sybWeJcLzcBV8+AqNuP4EsFYVef05InFZndTukZ
+	2GKxPJ5tnTA0FTNAdTDwT7gC2MDshfv7qg2UrwIB/st9r/xXbx54d8GkC2bhDkV9Ne3b+sOIAeU
+	5bP8GMNrGGmmpvaF/vglEsoHNrimfrSrM8YudccRZnXoSnQpz5v2ukhMaSXP4cG6YaHoPGCGbRP
+	v+A3CTqm0Q9gr5oHWVtQ5XtGGGQINNd/2r4TrR+++PNKlt9IXJLg4ZAAER/Yb/sjHAp9Hn5bDQ1
+	v/aRSladVqvOBFTD2HfM/PZCk31lLu2f78DXSTutPKnZ45vUqvaTozzHe2wWSgPDemJbbeAfjDf
+	aW8Wv2v8WAL1zxLy57K2KbvEj8VXmjCCcP9+da6BsCTUvLW0XaFM2+IUtSZFa7XE4gBwLuUJhYK
+	IxmczTMIwU0xFt8sxYkRMevuAkYWVMJECOInO/XTAFGo16FSGLnX0=
+X-Received: by 2002:a05:7300:ce0f:b0:386:b827:de97 with SMTP id
+ 5a478bee46e88-386b827e2ffmr21003796eec.34.1795968543013; Sun, 29 Nov 2026
+ 08:09:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,57 +105,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+References: <20261123150725.212836-1-clamor95@gmail.com> <20261123150725.212836-4-clamor95@gmail.com>
+ <awSNc2piI26LgyAU@ashevche-desk.local> <CAPVz0n2yBtFh-TJ13cH8WXtiyzR3tOrbhACyq8MThi_6+7DOYg@mail.gmail.com>
+ <awSaBqLabqZ68ak9@ashevche-desk.local>
+In-Reply-To: <awSaBqLabqZ68ak9@ashevche-desk.local>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sun, 29 Nov 2026 18:08:51 +0200
+X-Gm-Features: Aa3M54qQxLNyiUuYcJAkCNBdXDp23_HAoK0G6LAOhmUfEPNEQ4qx9r6VjUTt1OI
+Message-ID: <CAPVz0n3VPNaVmvxZCdTA_CO=fb6Kng-=F5dSWTjS=H_-755M5A@mail.gmail.com>
+Subject: Re: [PATCH v3 3/4] iio: adc: Add support for MAX8907 ADC cell
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, =?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-iio@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Aibing,
+=D0=BF=D0=BD, 23 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 21:5=
+4 Andy Shevchenko <andriy.shevchenko@intel.com> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> On Mon, Nov 23, 2026 at 09:24:30PM +0200, Svyatoslav Ryhel wrote:
+> > =D0=BF=D0=BD, 23 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
+21:01 Andy Shevchenko <andriy.shevchenko@intel.com> =D0=BF=D0=B8=D1=88=D0=
+=B5:
+> > > On Mon, Nov 23, 2026 at 05:07:24PM +0200, Svyatoslav Ryhel wrote:
+>
+> ...
+>
+> > > > +#define MAX8907_CHAN(_type, _idname, _datasheet_name) {           =
+   \
+> > > > +     .type =3D (_type),                                        \
+> > > > +     .address =3D MAX8907_REG_##_idname##_MSB |                \
+> > > > +                MAX8907_REG_##_idname##_MEASURE << 8,        \
+> > > > +     .indexed =3D 1,                                           \
+> > > > +     .channel =3D (_idname),                                   \
+> > > > +     .info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW) |          \
+> > > > +                           BIT(IIO_CHAN_INFO_SCALE),         \
+> > > > +     .scan_index =3D (_idname),                                \
+> > >
+> > > Using () means that you expect an expression as a possible input. In =
+such
+> > > a case the macro is buggy as it will evaluate it twice for _idname. T=
+he
+> > > simple solution is to drop these parentheses and expect that this mac=
+ro
+> > > won't ever be used with the expressions in the parameters.
+>
+> > You have a point but current state should not cause issues as well.
+>
+> I know, but I saw Sashiko's complain somewhere else on a similar situatio=
+n.
+> It might or might not complain, better to be prepared.
+>
+> > > > +     .scan_type =3D {                                          \
+> > > > +             .format =3D IIO_SCAN_FORMAT_UNSIGNED_INT,         \
+> > > > +             .realbits =3D 12,                                 \
+> > > > +             .storagebits =3D 16,                              \
+> > > > +             .endianness =3D IIO_CPU,                          \
+> > > > +     },                                                      \
+> > > > +     .datasheet_name =3D (_datasheet_name),                    \
+> > > > +}
+>
+> ...
+>
+> > > > +     struct regmap **regmap =3D iio_priv(indio_dev);
+> > >
+> > > Then logically better to go further and have
+> > >
+> > >         struct regmap *map =3D *regmap;
+> >
 
-kernel test robot noticed the following build errors:
+So if you want this, then it is better to restore driver data with
+regmap pointer in it. Would be easier to read without those **, it
+would follow established patterns and if extension is needed, driver
+data is ready.
 
-[auto build test ERROR on net/main]
+> > This is matter of taste, I was inspired by MAX77541 ADC which uses
+> > exactly this approach.
+>
+> Not really, however it's very unlikely to happen IRL. When you dereferenc=
+e
+> something the compiler is in its right to do it as many times as you used=
+ in
+> the code. Hence theoretically (in this driver) somebody might replace the
+> pointer and two consequent regmap calls will get different regmap.
+>
+> ...
+>
+> > > > +             ret =3D regmap_bulk_read(*regmap, MAX8907_TO_REG(chan=
+->address), &data, sizeof(data));
+> > >
+> > > This is a bit too long.
+> >
+> > 101 char, yeah 1 char too long, though maybe it is not wort resending
+> > for a single char too long?
+>
+> IIO is tending to follow documentation in majority of the drivers and cas=
+es
+> which is 80 limit.
+>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
-base:   net/main
-patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
-patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-config: s390-defconfig (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/reproduce)
+So wrap everything 80 chars strictly? Just asking to be sure.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130000118.mvVQ8b5B-lkp@intel.com/
+> > >                 ret =3D regmap_bulk_read(map, MAX8907_TO_REG(chan->ad=
+dress),
+> > >                                        &data, sizeof(data));
+>
+> ...
+>
+> > > > +static int max8907_adc_init(struct regmap *regmap)
+> > >
+> > > Why not name it 'map'?
+> >
+> > Because regmap is more explicit and is used consistently across the dri=
+ver.
+>
+> And messes with the data type name :-)
+>
 
-All errors (new ones prefixed by >>):
+And use struct regmap *map ?
 
->> net/rds/ib.c:408:14: error: use of undeclared identifier 'rds_ib_probe_pending'; did you mean 'rds_destroy_pending'?
-     408 |         atomic_dec(&rds_ib_probe_pending);
-         |                     ^~~~~~~~~~~~~~~~~~~~
-         |                     rds_destroy_pending
-   net/rds/rds.h:997:20: note: 'rds_destroy_pending' declared here
-     997 | static inline bool rds_destroy_pending(struct rds_connection *conn)
-         |                    ^
-   1 error generated.
+> ...
+>
+> > >         ret =3D regmap_update_bits(map, MAX8907_REG_TSC_CNFG1, GENMAS=
+K(1, 0), BIT(1));
+> >
+> > which map? bitmap? statemap? or maybe geographical map?
+>
+> Read the name of the call. This is really silly question here.
+>
+> > > > +     if (ret)
+> > > > +             return ret;
+>
+> ...
+>
+> > > > +     /* Check for internal reference IRQ */
+> > >
+> > > Please, make style of one-line comments consistent ("all or none" are=
+ with or
+> > > without period, same for the first letter =E2=80=94 capital or small)=
+.
+> >
+> > First comment has 2 sentences, that is why it has periods. Second only
+> > one, so it does not need period.  "same for the first letter =E2=80=94 =
+capital
+> > or small" - have you even checked the patch?
+>
+> Then make the style equal. Two sentences can be written differently.
+>
+> And please, stop being rude. Yes, I read the patch, The second part is
+> unrelated, I am sorry for mentioning it.
+>
+> ...
+>
+> > > > +     ret =3D regmap_read_poll_timeout(regmap, MAX8907_REG_TSC_STA_=
+INT, value,
+> > > > +                                    !(value & MAX8907_MASK_NREF_OK=
+), 10, 1000);
+> > >
+> > >         ret =3D regmap_read_poll_timeout(map, MAX8907_REG_TSC_STA_INT=
+, value,
+> > >                                        !(value & MAX8907_MASK_NREF_OK=
+),
+> > >                                        10, 1 * USEC_PER_MSEC);
+> > >
+> >
+> > hmm, replace 1000 (4 chars, pretty readable) with USEC_PER_MSEC (12
+> > chars and twice wrapped line and needs tinkering or looking into
+> > units.h), I don't think so.
+>
+> Because the point is missed? We have tons of much longer multipliers that=
+ kill
+> two birds with one stone:
+> - avoiding possible typos when many 0:s are in them (one can be missed or=
+ too many)
+> - hinting reader of the units of the used values without even looking int=
+o the docs
+> - (and reading 1...MSEC is quite natural, without counting 0:s and thinki=
+ng how
+>    many of them and what 1000 microseconds, after spending time on the
+>    documentation, means in practice)
+>
+> Please, use multipliers where it's makes code better to understand for
+> unprepared reader.
+>
 
+And may you explicitly say how you want it to look?
 
-vim +408 net/rds/ib.c
-
-   398	
-   399	static void rds_ib_destroy_id_work(struct work_struct *work)
-   400	{
-   401		struct rds_ib_destroy_work *w =
-   402			container_of(work, struct rds_ib_destroy_work, work);
-   403	
-   404		rdma_destroy_id(w->cm_id);
-   405		kfree(w);
-   406	
-   407		/* Matched by the decrement in this function. */
- > 408		atomic_dec(&rds_ib_probe_pending);
-   409	}
-   410	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> ...
+>
+> > I would like to hear what Jonathan has to say.
+>
+> OK.
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
