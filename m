@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959863;
-	b=a8IUpwjqdephYnOCkHCDfi5Q4ZY+F54QCDfmo04abgZNlD3LubZmIBXEbAmJkIbIicTw
-	 3mLbDT2ezdMvL5DWbqq59kwxFp4UQcFIQgmh4AStcJhmPdBWWFZswyEynhh3TtZaC9mbg
-	 sTP8yawvtudc2rv/LkowXT+4Xw6ixMQDCYANjrKueey4qvDjmTFZD5XgU/zXFsD+0FHYc
-	 cGGxqK/dv7ya+xFKw7cPN5eD/gvPfxBbVmt0wN8jAk3TCPiUpGpuyIjon0EGkrQv156H+
-	 NJ9EhwWfeqaXUFwuWit1WbxoIC+2Hj1BzKPWEj7ryMIotK9fy7EdITwXWLy/HIv9Hmw==
+	t=1795959872;
+	b=z3214AUY7meV4thvnGqg2/4Ayy3LXVsvR8xQpGsC2t11vosRvCImnOnAlVlOoQHvOl/r
+	 kLp/Xweto6VKinknodLRIxCCR+38BCTQiihwNcCifWjMrn3KkRqfg2/HUugnYtrT3DvU/
+	 2Gor5zWSjZh5ohI1rfMBiI5M9mWAyNfArr5DBn6h4tgjJKDvTI+jG+Ec4NO+j65v3h8rp
+	 9O5iP5Yoc1ih2b/RXG/sH+UXJu2L4ckHaX3kPUREhghVWXQGVpF5zR7LI+MtWl/RQbmei
+	 PUuPgvbHwrN9klKXt6eOqjXe3v7uWE8czl40/OJn6wCaeircyWYKtg93MjG9L6XwEvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959872;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jByQMGmXjCJYMLyL62RDDglVrMPciymS1ZmsLA8K84c=;
-	b=vvnk+h8bD55D3nc1QCaT96U8fGonUll/e7wLZsboPedUnf42f1P3EhH2bdIwqEVmE8fO
-	 b/U6/wJ7lDvOFtoynv8CgY0nQD2G/MUE7SVjN4VZasMJ+DHujJGByL5qvzApL/0V1j8Zi
-	 EiV3wmpBhsiE15vWWQz7N41BVbHMQisjTMasFXNeCWjkK7ZWM3aNWB41Us0jhNdfWxd7+
-	 FmyFUxPZFzhLJYbY8uWidNkC2F0z8GldCNog6iE9CuD95jQnpswHiRs0lD3OvoR5lc/P3
-	 ENkSnsfeQkDInxJWh7sKkZjLYOhh6HruQ8s+yb0hK9M6LHScMK3kdnQ1UvTlELv3qGA==
+	bh=AfPfqwJmE+VxJR2DMrYNC4c/MYRmftOC6M9e9JelxwI=;
+	b=DI1KkBO3eTsQ+LRqE0+V1SoGEpCw3k4QzSsZXOLyJRGFgTFbTr4iVrDmM04A4lYi9TSn
+	 RrhqG/8ej/LtZvLNoXX3s+fBjDXZMZZd0bv1xLMwqkJf/9D5TNFNpBnkNhzb4plVhkDP/
+	 Vt31jYXdfMzzxBCu9eww6+o3IpgNlafKIUsaNUyW7Cbmhzdkuf1x1p81na3XKe961z3kv
+	 +6DbGIRaK8ODA/C7DJladMnV6LfczsIHTxBFuZuxrON8vHz5BEAa/43k3NCKg7BRm5/lF
+	 RekOQM00agrssWl4iSS6/vAerooiZjImduV6qQvhUhT9fPlX2O9+XIcIzn7CmNmnn+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NhufuWWJ;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB0V0ktO;
 	arc=none smtp.remote-ip=162.62.57.137
 Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60CE2606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60CE2606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA696606A323;
+	Sun, 29 Nov 2026 13:44:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA696606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=NhufuWWJ
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=UB0V0ktO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795959858; bh=jByQMGmXjCJYMLyL62RDDglVrMPciymS1ZmsLA8K84c=;
+	t=1795959867; bh=AfPfqwJmE+VxJR2DMrYNC4c/MYRmftOC6M9e9JelxwI=;
 	h=From:To:Cc:Subject:Date;
-	b=NhufuWWJq005tinY5KFrTaceWTRrwhsuF2VUW0tXe8V58x8dQoQDL7yr90q2gugXV
-	 TiSEwbSye6ojZ421J+Iuit5r+tKCUDdCEbZz92WPaKUdDK3U8r4uw6rv2YAxjtUWoc
-	 5qi/uCRX8F492Fz38WCIWWEWjl1ZzcMThIdu/HJ0=
+	b=UB0V0ktO8PZj+ASeeZZn8FA/gLI35+/5XcdgL8dBRstFchHfT94t3wL6GNrZsVb/V
+	 peOnwsTdWAQXjT9zQHM4XQZ8ntnILl4lgsb3vDi+t0n/6qm7Z0XWcccgZ40yEbrInb
+	 C5JypG9tOcBHMRWpRGepHZzO1Sh3IbCR4TNmqAmI=
 Received: from ws006419.mbzu.ae ([5.195.0.150])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id B0F30A8A; Sun, 29 Nov 2026 21:44:15 +0800
-X-QQ-mid: xmsmtpt1795959855tgfq13r3h
-Message-ID: <tencent_531ED5DB1555404EEBA239A1010EFD02560A@qq.com>
-X-QQ-XMAILINFO: Nx5J06Esz7r7Bx6+tgYqiKWB5WwjN4vfZ6fuFkxLLtQy5iRbSOuWxGFyR/TsQ/
-	 AyPXtRdoya9f8ekHNyhDdTG6MpTGwTHECtMI9fVRFX9q8KgEn+dDeWiWWb1bx1Z1/9Xfh4d+YtPM
-	 aAgU9PKiUodWSv4yHokZJi2kJOUA/Z0pgKxBrPYcf0S+tI/Lc9WC0Zxn3ttP8PHHf2mSTRBdr52E
-	 DeGqYQ+cGsOfTc24Acano4ZaBZRd6DdZmjgW0dKRV900aNsgiXrsc9BJB/7z+RFvaJAUrx/GvKe7
-	 epe/a50Yn2OsbOpHIGL2+KF0KItecM0HmX6r8ItfzltyKVMpkr8a2t1xuT7STLTRXZxLoUhPu/GQ
-	 3IoCht6XwiD1nbPftvCaCNAKBmef7bb3K2qAWmzC3t1kg5UdvtHGB+/R4vcgWz4cILj9zT+82OkQ
-	 LzWFao8ssrD344Z7+GTYcIeJl/ZRnmzuffzaCHMZIfjrzJApVfdD5iBcOsyhr7WKu+snhY5x9qwl
-	 Qkq0j/iWIRgf9gcDth2e9OzScyO6QUNFcBUb3/Hi6JXEjha6SLtlLFPYbKwvim/kwz79l6+dBo3M
-	 aYsXONM1NbG+M9tWvAzpBfIJz1q10tZvYDyWSommshqOAbqX/8YY52+tAAM2MVu8cyxCk9T7MDdG
-	 KBeq/oen3f9QHXxosVksgErK4d+LyIcuBq9cARYsfTe99/vyeMBl4BhedQwbgt9CPb6yIsIL4/gU
-	 /IqMM5Jr1TImFXZ0hTcuZkFR/brVoeDEdnwnf/dWvRMfju89YVHuJBjeUg+A0UvHSH135pMgE68H
-	 QdHe3O8eWuwRXnVbb9Thtr05wDisQ1E0uOEBl5tPRlc2jPazCovJhApizGMfpVPgieqCysdL4qXJ
-	 75bY+d6OWHM9tJHs0Y8ZjlzXup1jut+TNkhBXLIFelvz43REJo91j5rz4K1qFIsgI++Hsin8Bjkm
-	 zZ9Odi6obHUe/9/VJldepoiu6q40Rfdgto3lllaIpCZ8Q7SOvkEnxyzYeEznxmaHgGE9MZsviwvI
-	 wznqTPi+sMCw2dGRWB/AnLJ6THSU6Ssws0Vb7tzIt7cRUt519lXJah6LWlGX2uRAg1aCZsJQ==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id B17260F5; Sun, 29 Nov 2026 21:44:23 +0800
+X-QQ-mid: xmsmtpt1795959863te9fxb9az
+Message-ID: <tencent_99826EAE931660C42F52657EFD51112EA406@qq.com>
+X-QQ-XMAILINFO: OW+Aa38L0qVBK7nFk8NFxZxYVjfPCRwB0WcnV1AeANYt7R8ZcColENu+njMn18
+	 5W017BkxMbVOCamP971swYFYFCcDsSPW1QkQh9wiHn7FmumOyi5QStK+GVgvEKalOae5hM3C1HxQ
+	 htXPtJzVXM5CLT1ls9CM/A9aMx8h/EO/I3ekuMp42gi5fl4SEVN7pH/8TlIHBHOra3YUG7YlQGUt
+	 lPt7FuN1edY5GlC04bASZLz64aVr5DjPAVSwscnVL1U+/e3Q5DGuBShfG+LHQsyP/XV21HM6wY+k
+	 2EYpcd6GVFCTjT607KFcOSCuWZNfxJMFeLaIZmvzQF9uZ01BIBw+pxVMdG0nN/epQVImXw4Aav80
+	 ZXK9eJvC/6y0TKs2lr1L6lev4cKmtbyRj0LSLeRP0gadJk9MzGlM9fHd9nXnVygH8rwsauCcNV/d
+	 mZBUn/A+dvfdxLCJgcBGT1aZpNnEplzF7y0WFYr8tKZ5ujlbEdtNPzR5RqUxRrgYNd/mG/7Q9EUU
+	 bI+rhbvLbJ4MdyIYmIfjLYtcjcQXhlKD0VE4elXEcZtMm4BsKGWrIOfZOPRa8O4CWT9ZvT6EzYJh
+	 qEzNKhesGBDNXefFVNP9GBhFhW0sLRA57DnbLjD1lz/kM+tPQ0yzY3SGr5F3A4WUpd3I7Mett012
+	 IWi1me1xQJadX96mo4kxVjzKvzAPGIse7Bx7gpSvaahhPCC4bZUZGrll2uAwnBWtJJoMkhx57VWF
+	 ctRL2g9nhzK+lx9Ih+58nBG8kld2hF8BPY6WTQcVQ1Y3DnIw7iZHU9aqDhZrm4Lu2rJbmmgy8/Go
+	 wKAxI41Q6quVR4+AzBVLbzHvd6qqaM59N35VNp5XrkGIGylpsyc7yJXxw3hK2Ek1+ABVBxF5VBFZ
+	 pIENzJo9Nvw7PTtQrnnU8nW92MD3AlcxIKh8LzPekH/DigHt7YYZGbzSDmgLmlrrHy7Ak4puUGzZ
+	 GoKmNBNBNebTb0ylzITW5POgoLt9UPK8Em/YExTXeO5CEs1JS1Ni3Nb07Lz3Y7alOuR6IC0N46fG
+	 scyZ+k5UsO9JwP6VRR8fZ6aJ4x25IAGCcW2PmQNQ==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 From: Jiawen Liu <1298662399@qq.com>
-To: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] memory: stm32-omm: fail probe if runtime PM setup fails
-Date: Sun, 29 Nov 2026 17:44:14 +0400
-X-OQ-MSGID: <20261129134414.1554161-1-1298662399@qq.com>
+To: David Rhodes <david.rhodes@cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-sound@vger.kernel.org,
+	patches@opensource.cirrus.com,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pinctrl: cs42l43: fail probe if runtime PM setup fails
+Date: Sun, 29 Nov 2026 17:44:22 +0400
+X-OQ-MSGID: <20261129134422.1568227-1-1298662399@qq.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,35 +83,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-stm32_omm_probe() ignored a failure from devm_pm_runtime_enable(). The
-helper rolls runtime PM back when action registration fails, but probe
-could continue and later require runtime resume while runtime PM was
-disabled.
+cs42l43_pin_probe() ignored a failure from devm_pm_runtime_enable(). The
+helper rolls runtime PM back when action registration fails, but the
+probe could still register pinctrl and GPIO providers that require
+runtime resume for hardware access.
 
-Propagate the setup error before configuring the OMM or populating its
-children.
+Propagate the setup error before requesting runtime idle and registering
+either provider.
 
-Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
+Fixes: d5282a539297 ("pinctrl: cs42l43: Add support for the cs42l43")
 Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
- drivers/memory/stm32_omm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/pinctrl/cirrus/pinctrl-cs42l43.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-index e5d646e0a13cf..2d0c8fe7625be 100644
---- a/drivers/memory/stm32_omm.c
-+++ b/drivers/memory/stm32_omm.c
-@@ -337,7 +337,9 @@ static int stm32_omm_probe(struct platform_device *pdev)
+diff --git a/drivers/pinctrl/cirrus/pinctrl-cs42l43.c b/drivers/pinctrl/cirrus/pinctrl-cs42l43.c
+index a1c839b355578..71fc493de83e2 100644
+--- a/drivers/pinctrl/cirrus/pinctrl-cs42l43.c
++++ b/drivers/pinctrl/cirrus/pinctrl-cs42l43.c
+@@ -585,7 +585,10 @@ static int cs42l43_pin_probe(struct platform_device *pdev)
  
- 	platform_set_drvdata(pdev, omm);
+ 	device_set_node(priv->dev, fwnode);
  
--	devm_pm_runtime_enable(dev);
-+	ret = devm_pm_runtime_enable(dev);
+-	devm_pm_runtime_enable(priv->dev);
++	ret = devm_pm_runtime_enable(priv->dev);
 +	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to enable runtime PM\n");
++		return dev_err_probe(priv->dev, ret,
++				     "Failed to enable runtime PM\n");
+ 	pm_runtime_idle(priv->dev);
  
- 	/* check if OMM's resource access is granted */
- 	ret = stm32_omm_check_access(dev->of_node);
+ 	pctldev = devm_pinctrl_register(priv->dev, &cs42l43_pin_desc, priv);
 -- 
 2.34.1
 
