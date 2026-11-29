@@ -1,52 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795958282;
-	b=gz1vmiXELJzHhJ6mpsZdHIvdut81YUERWJJVW6KWbQHUN+wd/mBwAt9+dhcTrtrb7iVm
-	 BvP8d7o/vpmolwz6sHCCwsAufRwaenv1TLp4LmUySmCmgfnqz4JHSAnZPWivBzJG9qtFS
-	 MKw9El24FiAU0Vl9s6hSIJaQgDstJFcUuGmfawd1dx7kAtrn0TgvQB1iEM9vqRoZwRWz2
-	 Ffh0r7URm2BwFvTsIrunPqYObCC3Lyo4espsHmUjZyq0WqkzXrpFlnXJMB92g2QgH6iCT
-	 +8KtN9kFWJF/TZQRkTxkH9GdlZR/2aGcPefPRAV99dV2qBT5atElFeSYkz9B4g0eeLw==
+	t=1795958298;
+	b=n+EYChJQrAqGwearIm0j0GBs0A8auOWp1ex7boysAkFZ70Oe72P9vPA4O0v8+mcROu7P
+	 V4nKWOif+9XUxa6ZC2qdllYmJ0hAH1UXu4/P85Zng2bT3VIf1R9J8CiLODvIlc+IkZsW/
+	 O4K7Sm6mLb0AgN/iNwyU6PJ1nE7a7ggN5JnVwyOzvnU997qb0sgseH7ZVLip2fsjUZCU5
+	 Ej1XyqhiYPObWtoIVv6iDI5hLNipsdDn/l47AwozT0e380NW8R0O9ij/oeoT6KUR86WPC
+	 cmqymQRvQ4a0AqKo3tk82J4A6Hj7qLxv1/4g4jv9VE8xtP5iDSVzYHu4z8AkkpEKAaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795958282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795958298;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=hoy4obdyI5dPD2NOaAmeHBhvxHMQgX8v/OYLLdUdt8k=;
-	b=0MStD4f3KWu4BvwzhYxgJk48JUExp8x8p7YN/h69nmz+z6CgUQseiwSQNnvoAVmul6rh
-	 PSlYNjG61yrrDvH96XfxRbOCdq6VZRB4b+5RVTB4Vfg8sPfsdQk+aG22nN/S6imYpVbHB
-	 7RHYG4beZF2CUs8EBYuU6BsvHtCWg6NGI2SYFPuqYI3WRX4V5EWhiAMqAdRCBt2tgd1sA
-	 t4V/7FPL18UDjWzWmvuOt7S90/BlHSXfC5HDXt/k9/1PUehq9eEMbnwb2cp4VWEqPF+MI
-	 hHJ5sveI/hrmANpWwlKaNgsCLPCxWj1TkayNTQ6yauMcJX3uWnqAzOMqo8M9aeeUwyQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pq0W9FEnSQ0UWJf1K1Ka7tyXux70BOv2m031mat6h1c=;
+	b=5i4LhM3N/1HkzPeh2GpcDqe3pZ4rPiZzozYfEfXkAj/+qcIltnBuAmaRI+R6g8NltUB/
+	 +IFv7gm1peFfURfI90vE7ebF6nZinTtCZTylOexQ7L2IZoCCcdWkbzW4BSMkHWt4KdbjC
+	 0UyZ/uy9IcuR4566tvOIIYesTvOEsdpRgqbYQPhIBnom50xnEH899hNLkjvet5OXpoVuH
+	 zCsOazAEpYuvZlf6HTk/rKgBtY/ERDMv9LM9Kw7RKDxI+umH4N1oZZDuT6gKSDncu6eZs
+	 TjMOqaB21CglNTtQHWOoVFfnJ4LbVCDIuiiTK1VQuIlZavFskiK/QcuUqskAMOb8KMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV8Kva2O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ib/DMmxz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21D8606A323
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07E3606A323;
+	Sun, 29 Nov 2026 13:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV8Kva2O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B61671F00896;
-	Sun, 29 Nov 2026 13:17:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795958281;
-	bh=hoy4obdyI5dPD2NOaAmeHBhvxHMQgX8v/OYLLdUdt8k=;
-	h=Date:From:To:Cc:Subject;
-	b=hV8Kva2OHlUlWNkaEaLlUNv39X0MlRivVoQeW1aIlr3/3YDbySnM7A9iotmKfL7sM
-	 DA9Yyl7aRjprawMaoSctvLfM2FcuWy/nB5Rd7MMR+hkin8GB4gSBirhhkW46KQ+NjN
-	 kuU//5px+5XCG/IbdnAVOJr6wSAdiAp2kNEy89cGEZjEwrzTXstaxPDTBNQatxQuuo
-	 Wy/GfdMZ3CwQkixRBvPyJwhiwuzTx9vPUEW4xW4SnVGzD22GzHP79VgRpUd+fAvWa4
-	 A3lWTxGS0vcb9ToR6U/wxtP71JwPxCmE2ed5bt8Y+99p227d4Hbpgi1rPGtyL/UpMm
-	 6Kdfn2h18DAsw==
-Date: Sun, 29 Nov 2026 14:17:56 +0100
-From: Ingo Molnar <mingo@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@linutronix.de>, Will Deacon <will@kernel.org>,
-	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>
-Subject: [GIT PULL] locking fixes
-Message-ID: <awwmBLfHsoxhYO8y@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ib/DMmxz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CD151F000C1;
+	Sun, 29 Nov 2026 13:18:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1795958298;
+	bh=pq0W9FEnSQ0UWJf1K1Ka7tyXux70BOv2m031mat6h1c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ib/DMmxzsZ97Is3GZDv7yT/tnaQKRBh7tyfZv+3sxOEsrevqmClTyVtLvpFpl1qY3
+	 HnCY0cggobeZxOkAkjnqEx9ZhWrOGzQGClbxg+PlhOFzI8yPY4XuJDD4kTtNkRFDcq
+	 /7Keos/ap/N1AefUV3qbHZAHCTButuO2oQkToq8I=
+Date: Sun, 29 Nov 2026 14:18:14 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: macchacat@pm.me
+Cc: Breno Leitao <leitao@debian.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Slawomir Stepien <sst@poczta.fm>,
+	William Chuang <founder@logarcheon.com>, Roy <rongh7426@gmail.com>,
+	linux-fsdevel@vger.kernel.org, linux-usb@vger.kernel.org,
+	target-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	syzbot+8c0a48f6c8357c9da819@syzkaller.appspotmail.com,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev
+Subject: Re: [PATCH RFC v3] configfs: don't lock the root inode in
+ configfs_depend_item_unlocked()
+Message-ID: <2026112946-curing-bankroll-840b@gregkh>
+References: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,36 +65,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261129-configfs-depend-root-lock-v3-1-82417fbbaba0@pm.me>
 
-Linus,
+On Sun, Nov 29, 2026 at 09:56:21PM +0900, Haruka Amakawa via B4 Relay wrote:
+> Changes in v3:
+> - Annotate the two new helpers with __must_hold(&configfs_dirent_lock)
+>   instead of a comment, as Greg asked; no other code changes. Checked
+>   with CONFIG_WARN_CONTEXT_ANALYSIS and CONTEXT_ANALYSIS=y for
+>   fs/configfs (clang 23): no warnings, and dropping the spin_lock() in
+>   front of them makes it report the calls.
+> - Link to v2: https://patch.msgid.link/20261129-configfs-depend-root-lock-v2-1-8e7210fac4f3@pm.me
 
-Please pull the latest locking/urgent Git tree from:
-
-   git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git locking-urgent-2026-11-29
-
-for you to fetch changes up to e2652119b5944e7732ff856ba8057afaa28f5ac8:
-
-Locking fixes:
-
- - Fix the __bitlock() macro definition (Bart Van Assche)
-
- - Disable context analysis for __free() helpers (Bart Van Assche)
-
- - Make the srcu_dereference_check() reader lock check conditional
-   (Bart Van Assche)
-
- Thanks,
-
-	Ingo
-
------------------->
-Bart Van Assche (3):
-      bit_spinlock: Fix the __bitlock() macro definition
-      cleanup: Disable context analysis for __free() helpers
-      srcu: Make the srcu_dereference_check() reader lock check conditional
-
-
- include/linux/bit_spinlock.h |  2 +-
- include/linux/cleanup.h      |  6 ++++--
- include/linux/srcu.h         | 13 +++++++++++--
- 3 files changed, 16 insertions(+), 5 deletions(-)
+Please please slow down, there is no rush.  At the least, wait 24 hours
+between patches, usually longer, especially for stuff like RFC ones...
