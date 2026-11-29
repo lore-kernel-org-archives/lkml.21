@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963414;
-	b=WCzie1peT15vgE0Qp1M7c3jc5D0xikY+Q/yx4krA6tlwy2CCyGb/+TejMDgb9BnG2xV/
-	 jYd1FicMlscfbe69d4i72zet+ySO5ZL0kJM4QcTCAkRxE7O5gruX6dCPEYBD9H5MRwcLX
-	 PJ4TTzRUduwUs5xK4Vn25fcmGO6/yCsxWsm3EJjHq2VK321uvvRNC+KdDFjXm+tP/TcRG
-	 jbSQgzIzPBaSuXlI9TFLoL6cuzvuX0GBbKN3ghsKOqJMz5d3yhTeUNvgw306eRXit37eN
-	 jxmLHjNmC9KFA+KGA3ZD1YWfOpzfQUN+x9WvIG9ZTVqAaqcg0SjmoD01ypXhw4NdPWg==
+	t=1795963419;
+	b=Vnvj0rDdAJyThZCzkCjPQnRYmn4wXCuMDfgkSG4fseKg60McLfW3tiR//5Dj6HbTqIvw
+	 u8mvM2eB58jMqZzsyOLC4IA5LkQXhfwA/v2wCD40JSPh1K/xkEkJ1y1fZXCws0rbDOEr1
+	 cEWW5QtsELGW0ssD6my1wjgyWVOlekk/zK9M7j0XIOhInQ+PTMmrpFjI6wyRWPdh36GO6
+	 WjzO+tCa7OVupbeUozJJVt1P+ut9TD8xtIy78J+T0NhOj5fVulLHnjPApD56uDZVn+FjV
+	 8L4at4D8hJv+Jyo4vVsHh0c6xqGqYnWY5Lh0VnQMdM/jnTedKSzARu8/V9AgBSF3Wow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=82JBmQGWkNqLfVOPZN9HYSTLoUh+g11sNZnNKTMRfmY=;
-	b=hyjdPxABRQGLIcdwNAbaFOHODI65furKLhynkZFGJSK6MOMW3EPui8nV4ykyA+KXkc4z
-	 xzjuoMI+u74mYQHDWYsBvYtjMxr2WGD46UqM6YFfhd6peXa3hmJwWjF2QW1L+JaJ3GG0B
-	 vo70uV5waz8CAnvGbsHCP8oEkJ4HfFHNbLDEK9WJxb0wLtKE8q59FYKc5cBc6RgjID1en
-	 gnEbB8IkhQvNZ1H9rTx3BU6L9IXdeSeW3T7Va32hbowRIvRCRJovI65WYPn5uGF+mSwdM
-	 d80VJrmKBvIubRJgnXq6Au/d3WEFAPp/LkecKu9O9cDYzUs0GdTY/fXn4WBzHH6Ki4A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YtPpwqT0RY3R6ujRgb/ym5DFrcjRWn/+cm9aN5vCi9Q=;
+	b=5USafxCLB42Me3Z/ujoK/a1ERRANB/p2fSvTW2xIpSm6IlwZuhlB40l59yXmac7cUlIS
+	 2xEjzogEz/qramfOW6Hw5QG1pTQCR6PLRNe8hnvi6NmQGyzhDaUKxk4b7phwv6Pw94xF+
+	 lcoQREtKHTJyNGF975UfpCV6OCVndR1CmruiciOVZmiXm95q2WvhxkM3e5pFyyUQ4ocWz
+	 TNY22+syr2kU+qNmhLTV5JSmzGaCfpQNtZmrB4MPBpwZnDOXcsQ15Sb/rrr21H16wRinL
+	 47WSSdjUA/1KXId5RBstrZTypIyLYpVSqRxYvQASCTAGWJLI3aO9QFjbFBGPCLKCP0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hev9dvju;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CMaAEkGr;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5418D606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:43:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5418D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3849B606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3849B606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hev9dvju
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-385d8a00598so16161628eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:43:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CMaAEkGr
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso8360451eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:43:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795963412; x=1796568212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=82JBmQGWkNqLfVOPZN9HYSTLoUh+g11sNZnNKTMRfmY=;
-        b=hev9dvjuqsaH9CCGY8XL20oflCaoeQ+7GfRqPjfUQQjMCpONr+uBH8rO4aiEHa6xZL
-         bGItHab7hnR/QlMkP9fyqJsZlbuj7Yx6OLbaR5AgVdF8ZTxGHz/JdmykmekQebdnfZVZ
-         tp3r5xWJxb5cNPMjvq3JmMY8FsCMATcnNyHpUXJFWWgC6cLnLhqYPtUf61atwaUm3VHx
-         WBUVE9z/ZPBGbm6CUKnN4YoGmnt5QXp+mmivv0SOP2VSChAQXLU640gK5YI3dLTd0UO6
-         xgGrTs3V8xo/EuaEoqC9Hm9JwSxIhsWd6nC3Dah/wzPpylKW17X+qTVmPbi6Q4sStY2y
-         W4vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963412; x=1796568212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1795963418; x=1796568218; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=82JBmQGWkNqLfVOPZN9HYSTLoUh+g11sNZnNKTMRfmY=;
-        b=UD6iHD7/z12m0Ea0UAhd/8hPodOzPtPEEHfDGskJ3NMzNjbMLe8SCactzNGhc+jGav
-         gC+dkXY8+5Uch9QGIPmc8/nU8ivK5siStloPSy2hDCz9Nsg5qy0tmR37kU/S9bxOgIIG
-         p16NZZZCQOxZVEl6xYgSG/mYQg5pIooH56z+TytASjZCb87+Ija3sJnRbKiwfe5q1coN
-         vSuiEZ2htUhROZtINVLtokuass7Ym4mmG6HPkD+0Lthtz1QXpqJELP2DkqhVn33k7QGz
-         +RjnXCMgdg+jkTgSF5i3x/ebIMfyMsUpWZNr6PLaXpTsgVyUiX0PEqN4UAHm85L8/HuJ
-         TKUg==
-X-Forwarded-Encrypted: i=1; AL+hErEEIJr8f9JOliDvw/z9zFRHwNg6XRFyYghuXj7iu2ZBw9Pz5zHfItBI1Eq3bpvKRdJnakM3HPaWEvrVFSA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iZN82blqWcsUa46ICB7xZLxIMi4ltTkRfvM9VYJFv81G6HiVT
-	9n0vSubOsAjHW4kV7Mys9sZW3SwE6So0zmbfw1okGojXCvVobn0Ok2xi
-X-Gm-Gg: AZFdTZf9Kd1HZFdyikggrhSQeqlS3wmVd7eIe1cZ8GbTrJj11U19m8jLLTYcunnofEA
-	vRPaZ2QnwjsTIQ7SdMhf91cCcMZwHraLNm3LoFvkWid2CKyMo9hJGWVUxNraR1FNHII9FIK3sQn
-	pJbAE/yG++ILC9JqMvCVKwhOCdp09sBmKFMGDKEGJLeDOE+30tsk5WyRgNYn+mAr00+jVCQ52fQ
-	/xNo9O0ZFi6SgnwOfJRFGQ/Ad6scFwlCk4WaVDJ+/MRJMZo5R0wUenMGUsJX6sKxgWQhbgVM39s
-	HLXT9H8vcxA1bAtGN46yR/nHj+ctRqNrUAE0vaOTph+XkQ9KgvfwTFgxDt/OsNoBNUVP9USlZ7/
-	wGgJmI7CafvRSVggkCvQX+wXxIM9qdKE8VYa1CKl9e8qOFValNpwyWU6DtDQ+bmGUJYtYHb+VmB
-	7j5qNjcHEVW1i/cfdl/J7WsIW/jQbKwbVVIQxNK3Ox+3C4Cxc13/fR21O4fPVSPMUg3MwzYEz5c
-	k+A7geiz6ejS2bzVMHe2n77ZrG8mpC3b8zA913WrcAq2U/kB6+13gj3NjVLjgVZZSNYbRPR0exD
-	/vXCE6iXgA92EGRtmtz6jhHwCYyMPsE=
-X-Received: by 2002:a05:7300:7316:b0:386:c5d3:7300 with SMTP id 5a478bee46e88-386c5d37603mr22967841eec.12.1795963412243;
-        Sun, 29 Nov 2026 06:43:32 -0800 (PST)
+        bh=YtPpwqT0RY3R6ujRgb/ym5DFrcjRWn/+cm9aN5vCi9Q=;
+        b=CMaAEkGr4WpNzgNeQXFe9MYnPBcBkm9XnjC5dEdtKkskvrGE/fYLxHwlRyYBY/Cqya
+         3YDdl1KlNHlMb+TgnxHBwXFKMjqjEIO3Q9KBWAwxoOguoVFbdkdbJCumHDLvykz7USXj
+         dbZLV5xq5nC7jWrDqIJpYvyUHIryeRzYs/SLE9FU1LuImLe0PNGbqz0Vwg2XnxGiv/zy
+         gB9ZedS941IGd4PxAIqh5qH51VFtql6W9GHvM4QBQ8yfOZaK9yEtCM6qj5UbLCqGg68F
+         98vmNBr7oDePIy4zvn3aq3Wodg79zXm2JsRW47sxvpI4nbV0smJHg++8/jz/C4tqenet
+         l3OA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795963418; x=1796568218;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YtPpwqT0RY3R6ujRgb/ym5DFrcjRWn/+cm9aN5vCi9Q=;
+        b=i+yi0iTHVbDiqwF3tL+ApsOHSBu42Rw7dnrBbMR3c1pKlqZBOGnDS9SJG0P7CYRycX
+         TAYAafs2Ip0aIhdXOut02Xyd/jlZFQG38EYHNFbZI98vnuvml04ugMochCl+6Flr3Hn+
+         SkdwNRskJ4OrXOdskIdm9N6oTChWuZ7ZQhn23UNjz5RjnF6QRz22JZ9TsAKp/18llEmP
+         tU65qG6pM5sdyaajTi4/6rlZNuq2It+bSmzWpU6eVGysw4fjZ5Fm7GvV02ET1OW/SK+I
+         pfYF1fk5CYAYoV60DvCDfUDqOVLygcRQJ4fSPxIqY2KayIp5ZbP2sD9LcCEvFL+ItHsM
+         XgYQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKNFyyBeIkHEkbCfZIHK/a9qq5p5zDfN2hz31pZQaGYqF0Z32E++3ts3XB8w8lcW7IZSIRLO/oGlsV42o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8OkRwpD8X4OlNCTU+QW+KZ5Hk92hO2Ih7/5HzxZUlH6ZO7kltj
+	NooUPS24fE22iSRW8DVrExnKS17cX3riFElxyZ/gyrBS1/7nWDqmXc/M
+X-Gm-Gg: AZFdTZfZ2TG0YlE9yHa04is3/tAEjQO+fSp9xV/WlTs4dY7SjrxXYUsiaEP24Pb29zp
+	kuRzXor4oLLmq3gnz8g7UTqsYeWrY+C9J/pXARA/wjd/fYFFkKTSx+RZCnutSd5ev2HJ/f7vV5o
+	cKsd31FO4n4ja6a/rCJiX1RVKffKU3kDHJnwl3Y2Uxz/FJwPl/bJTugsVKI48LgwAMFBXjcaAQk
+	Wkg7bkooQnghVM+KtPCZhIzWg5ge8hHr+oFx/dcKGZE8rtGo/UPanM5MFvMYqe/pnab120REjKz
+	LGJ1cKflUk3lJYT1jd4IdNIUvUzk1oPqTNHqHMJXLT11XYhH849veVs+84468kyIW+VPJ2CNdGr
+	4BHNT/HnhQu3dwbiZAAUFEuNhwE6XNbGVuaXaQfmEcdbn1bZRv2RnVjEy1qAOFUWg042950BFqN
+	q7wrrSbRFkqbxjl4zczqUlDamdx9+WI4JKGdMKgBOw3X058IAgMxryDzaZxOuqLAtGkGZKlx/y+
+	OD+OivAg6YYEdFcgLD44tMl9sLNYrCXMtBmaxshDXJKQ0wiXqQMrMvUvoDcZwrAbP4WvvSsbmRg
+	SBCF6cC1H+1B5fCqDapX90wIB1GWU+g7JLkojC4cIzMDhOBWWtcJ
+X-Received: by 2002:a05:693c:8859:b0:386:b494:864e with SMTP id 5a478bee46e88-386b4948821mr16591052eec.15.1795963418311;
+        Sun, 29 Nov 2026 06:43:38 -0800 (PST)
 Received: from duge-G3-3500.lan ([138.199.21.246])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm17465018eec.27.2026.11.29.06.43.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm17465018eec.27.2026.11.29.06.43.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:43:31 -0800 (PST)
+        Sun, 29 Nov 2026 06:43:37 -0800 (PST)
 From: Jiayu Du <duge1256@gmail.com>
 To: srini@kernel.org
 Cc: robh@kernel.org,
@@ -96,10 +97,12 @@ Cc: robh@kernel.org,
 	spacemit@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Jiayu Du <duge1256@gmail.com>
-Subject: [PATCH v4 0/3] Add read-only SpacemiT K3 eFuse support
-Date: Sun, 29 Nov 2026 22:42:47 +0800
-Message-ID: <20261129144250.3212056-1-duge1256@gmail.com>
+Subject: [PATCH v4 1/3] dt-bindings: nvmem: Add SpacemiT K3 eFuse controller
+Date: Sun, 29 Nov 2026 22:42:48 +0800
+Message-ID: <20261129144250.3212056-2-duge1256@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129144250.3212056-1-duge1256@gmail.com>
+References: <20261129144250.3212056-1-duge1256@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,66 +114,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds read-only NVMEM access to bank 0 and bank 7 of the
-SpacemiT K3 eFuse controller. These banks contain temperature calibration
-parameters and other configuration data.
+Describe the SpacemiT K3 eFuse controller, its clock and reset, and the
+bank-based NVMEM layout. Banks 0 and 7 provide configuration and
+temperature calibration data.
 
-Tested on a SpacemiT K3 COM260 Kit. Both banks returned the same data
-across repeated reads and five unbind/rebind cycles. Reads from the other
-banks returned zeros. With the separate K3 thermal series applied, all
-seven temperature channels resumed reporting after each rebind.
+Signed-off-by: Jiayu Du <duge1256@gmail.com>
+---
+Conor's Acked-by from v1 is not carried over because this version changes
+the NVMEM address layout described by the binding.
 
-Changes in v4:
-- Restore the explanation for excluding the root key and SSK banks in
-  the driver comment and commit message.
-- Collect Tested-by tags for the driver and DTS, and Reviewed-by for
-  the DTS.
-
-v3: https://lore.kernel.org/all/20261122173810.2409146-1-duge1256@gmail.com/
-
-Changes in v3:
-- Use an exclusive, managed reset and assert it on detach or a subsequent
-  probe failure.
-- Use a 512-byte NVMEM space with bank 0 at 0x000 and bank 7 at 0x0e0;
-  cover the other banks with keepouts.
-- Update the binding and DT calibration cell offsets to 0x1c and 0xea.
-- Clarify the shadow reload names and remove the incorrect reset comment.
-- Drop Conor's Acked-by from the binding patch after changing the NVMEM
-  address layout.
-
-v2: https://lore.kernel.org/all/20261116075423.1519438-1-duge1256@gmail.com/
-
-Changes in v2:
-- Trigger a shadow reload before polling FUSE_READY; fail probe on timeout.
-- Enable the clock only while accessing hardware and leave the shared
-  reset deasserted on teardown.
-- Explain why the root key and SSK registers are excluded.
-- Use an aligned __le32 cache instead of put_unaligned_le32().
-- Drop unnecessary Kconfig dependencies and the bootloader initialization
-  requirement.
-- Use devm_platform_ioremap_resource() and align the register definitions.
-- Enable the eFuse node by default in k3.dtsi.
-- Add Conor's Acked-by to the binding patch.
-
-v1: https://lore.kernel.org/all/20261106060525.346873-1-duge1256@gmail.com/
-
-Jiayu Du (3):
-  dt-bindings: nvmem: Add SpacemiT K3 eFuse controller
-  nvmem: Add read-only SpacemiT K3 eFuse support
-  riscv: dts: spacemit: Add K3 eFuse and temperature trim cells
-
- .../bindings/nvmem/spacemit,k3-efuse.yaml     |  63 ++++++
- MAINTAINERS                                   |   6 +
- arch/riscv/boot/dts/spacemit/k3.dtsi          |  23 ++
- drivers/nvmem/Kconfig                         |  11 +
- drivers/nvmem/Makefile                        |   1 +
- drivers/nvmem/spacemit-k3-efuse.c             | 206 ++++++++++++++++++
- 6 files changed, 310 insertions(+)
+ .../bindings/nvmem/spacemit,k3-efuse.yaml     | 63 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++
+ 2 files changed, 68 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
- create mode 100644 drivers/nvmem/spacemit-k3-efuse.c
 
-
-base-commit: d6bcfc94eb4da6e089c5473970cd96727292fd97
+diff --git a/Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml b/Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
+new file mode 100644
+index 000000000000..a7c27ed1e3d3
+--- /dev/null
++++ b/Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/nvmem/spacemit,k3-efuse.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SpacemiT K3 eFuse controller
++
++maintainers:
++  - Jiayu Du <duge1256@gmail.com>
++
++description:
++  The K3 eFuse contains 16 banks of 32 bytes. NVMEM uses little-endian data
++  and places bank N at offset N * 32 bytes. Read access is limited to
++  banks 0 and 7.
++
++allOf:
++  - $ref: nvmem.yaml#
++
++properties:
++  compatible:
++    const: spacemit,k3-efuse
++
++  reg:
++    maxItems: 1
++    description: The 0x400-byte eFuse controller register block.
++
++  clocks:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/spacemit,k3-clocks.h>
++    #include <dt-bindings/reset/spacemit,k3-resets.h>
++
++    efuse@f0702800 {
++        compatible = "spacemit,k3-efuse";
++        reg = <0xf0702800 0x400>;
++        clocks = <&syscon_apmu CLK_APMU_AES_WTM>;
++        resets = <&syscon_apmu RESET_APMU_AES_WTM>;
++
++        nvmem-layout {
++            compatible = "fixed-layout";
++            #address-cells = <1>;
++            #size-cells = <1>;
++
++            temperature-trim@ea {
++                reg = <0xea 0x2>;
++                bits = <4 8>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 46c416cadacd..0a9eb764ffee 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26525,6 +26525,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/sound/spacemit,k1-i2s.yaml
+ F:	sound/soc/spacemit/k1_i2s.c
+ 
++SPACEMIT K3 EFUSE DRIVER
++M:	Jiayu Du <duge1256@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/nvmem/spacemit,k3-efuse.yaml
++
+ SPACEMIT RESET CONTROLLER DRIVER
+ M:	Guodong Xu <docular.xu@gmail.com>
+ L:	linux-riscv@lists.infradead.org
 -- 
 2.43.0
 
