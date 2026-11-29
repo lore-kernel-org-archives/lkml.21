@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.59
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795991857;
-	b=rtBhGGkKDqm5pRmMeJqMXugOmgxGCy3+8cdS5Jl3g/2/SlVSzzem/EiBvh3AwOfTPDlJ
-	 j0Stjg2hI+pSVl52pBVj3ihLKE/DxPUU8CzgR7Oz9G53LUwrEBxLDqpT5IaOjW/AnPZou
-	 08EW7A4bjra4j6WIsarP21hwn5UDfoaESlReZvhg+2mkpSlEnGk3rYEStk7wcobzfW9et
-	 ZzC1skiLTFwKLcjuwCqziNVMX7pJQCe3ZESwRop5cmPDyhF02BWDcHjBszDqHUOoWbqNu
-	 kZXK1wsfPlJcUCYvQdI//6Ga4zIKQIm8l52Vg2WtFsMGqOQuJONRZ4w/sbEGSwbnvEg==
+	t=1795991875;
+	b=ucwQRQWebASxhC/alq0KldKJhuvW1ZCnhUljWv13tARn6DfIDisQE3Z+DWAMfJ0Nvjx4
+	 aFLnO5nf7aH8NjISUjYm688bO42KENB//7VsKEKg4zJ9YkJpYI7tAIneWYeDGEVBhcpJ/
+	 1p6HQBm8EFnns+djBuaJy2WfrMJdDXorvAIXNPzeawCvyvLpvBEd3x5VBIxBsxIZ5cD+w
+	 zdJI6rkWKXr5vQ5jIbq9KXDt/t/oDu+O/5hWSKDabVpE4CbbtHHeTZGsgj/SoHJnSV8W+
+	 sJqrMVmruGJSeeM+ldBwQw6cGFzrBR8GnKPPKulXFPhEbcMKVwymi560/NX8byjowTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991875;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rQjg+d3ZAnv46Vj21X1xbrvb/5HDwh1/4yemUuQVpLo=;
-	b=A7j+YhKBEIHA2dy4/5EwykJMEJLpZ8ZlgbbFr/au+7ekZm/AwOlPD4Z71KHl4eqA1kbR
-	 V9SIi2vGgbFtvecg5igJls4YJmtl9wS5mPWHb34cqadJbvEk0lFwK189VJpf/v2ezB07T
-	 1F/n1CgunCKASVFFwrzbOGJZWU3AC8P01Eb1AFvnK+x0RXnD2KobqZieZC6thQjU+afyv
-	 RUIBqiaV4MzwPLnOjbNMClvrpuKEjmhzt7caar+4kDV0sOtE3fygE0F0nmu6Upm+W2U13
-	 9nYLcFvzVtE5VNz4zEuzuFvdioGkiTj2keeqd5nfhzGcVFPVmWlAUea7qp8+FrDSKUA==
+	bh=4v9rI9wcXFNP6jxBgxGgS3tMTkoUrmcwQpvdz6X6pjM=;
+	b=brl7mqwAE4t7TCH77NB1FNAVRmyz/tsIYYTPlp0af6w4oRKsbTiit2h0+1Ero8Dc3d0v
+	 gGBJUndQZighGWnVekj1/GgLl5Q+834idkDPi3J2z4yv8VCO0bbkTOYoodsfe6UiB77qn
+	 KLXXr9345wBlZXve/MpgM+j2eXJxxd85yTSZjNNsLpPAH3EnF0MfFOalnWbU7r382awlC
+	 WLnK1ZALbUPcJG4W4PAcZS25PEf9V7q2EFuyzFZubheM1mS2S4ag2jl4bjh0DInC2XfmX
+	 Zu3Zo4nY1dCrysrcy+C1LJxehHHvgVGjIc8oDeKFBhA+7Cs4LbMSgT28YY1GC/ons0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SbLshmNj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.59
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012059.outbound.protection.outlook.com [40.93.195.59])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aZyt0Iln;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013008.outbound.protection.outlook.com [40.93.196.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA4E606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA4E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50105606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50105606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SbLshmNj
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aZyt0Iln
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=y0hiPdmQMdQZcpnOYg4RtfJNcY4JhBZrDoSpPXOryUN/0vMQhXKNc2ddo1U2ejfAZQrVddAV4LUftOgBQDiV1ht5qeU81aQAtKEQKCLW0Mkx9iXp4f3ax2d+jTVsKbg6reyP2ak3y4u+ATyrscgwfuPvVQRGPGJsQbqnmF0TY/g/g7Qh+uuKz7OOACCeLoixieji0wCkXtW/CkTv71EW3bl/HNVK/4m/3SThfA7t2rcVAX2C5uMOGScmthjMNwTfPtP+pUZVQ7kwtNceM1DTRvj96XlTn2hhIDGCv1Ta6DAhA5QT7Gb1TDCpXpMvNJOXwMmYcAvaBEfoAZfftLoCaQ==
+ b=km8ohst788etPwMLzt+lvi7yUuA6DqLoH6UTRp5mDCPNgToOCODwTzh6D4Op8nVVNQNL99FqjneEbU0exl/yhdP70NuO8XtPHZW/zALxcyQWNyx8GvG5JDm1iQf/hwHNfwN7qCNGtmfKSSg/bxdTIsMKes+/CCglOR6XFlxcQp5hlqCNG1OYWIJGfFR2lAzF7XcQ2sj+GZl/5fpKE9JrXe9ouzz0p1mAkruE/tREhY3M0gW5GQpDrsOBMoinpdekfaFCqnSThRwfYhFJLqHnfTYcDKgBVFrNWm3Uw8zy9G1PmOGcT6NfRxvoAgHX179czNNXA2gQocMgFl8rd+ZKGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rQjg+d3ZAnv46Vj21X1xbrvb/5HDwh1/4yemUuQVpLo=;
- b=PZiO32G4hn4L0DLHC06oXzIjhb6eoqv0AEjr3yBbffq9+raYVW1n6vyrpKyyNBqlsAbISbg+0Tyoz3xhdax7hbCmXrSj0dwDeZT2gLMLHOQacwKb2fjtcTbsTgl6dhZ4DIW+fCI4onMjHJlP/6OKY0x4wZYmT3+25/A1QwNOQmVHKH5k1AA8st4aLY0BYy9hGLwWMRonx4HTG2h1AoJ8Pb3G2nGoAswdW2g2d1R4p9b2uPO2PXMS/d2YiW6ciXTMPqrb27Xi0eK267nIbWNtfgpBhYA/eqf6OuCBQLQLqGgi/U60UxRW0Nuettldi7HHdVJRJrYUZRharuvWDNIKqA==
+ bh=4v9rI9wcXFNP6jxBgxGgS3tMTkoUrmcwQpvdz6X6pjM=;
+ b=jJNxKxuhFtn5W1AMSNv4iEFJgmk6u4JtI0wDeT7Jdu62906SfUuqxSwI1NcoC44rj86BIWUN8Dj2RyC0tjKzdQ3+ecg+tGJs/h4RJtIG7zZJTIUiSB11Il+LkaTSVCSSGzLbNi66ACfH8OCw1IY+L0oZ4/LuqFIx+GwlbKrFBGuApTqjIzobZ0zcHzgeidQqv2tEbuaAvbJaC8lFedSOebf+4ZXL0Lollbt6cteBCtl39pyPua1aF1F5e2TuR2DBP6VfqG08UDkZP/OA3GK73xEn1Fa2dJ1ztNTSgnPG1VzrWwLvnI6Pc/XyasMQtaFt5MPRhP6yOuRcYVYDZUdXIA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rQjg+d3ZAnv46Vj21X1xbrvb/5HDwh1/4yemUuQVpLo=;
- b=SbLshmNj5hspcqdKsrCRnvYvne+4po+4670Sc3V3so9jldNnpwiWZutbAKG1ye5je7Kl1xASD0FE2m2KVcdeAwSrFdl7BcbDxaQMH/jhiSiQbJ70ihQLS5UkusrStGBxwrQe4lO8Hz+33+hxbSdwIOkZLJVpBZLBYpt2SIjNRbU=
-Received: from CY8PR02CA0018.namprd02.prod.outlook.com (2603:10b6:930:4d::15)
- by SA1PR12MB5672.namprd12.prod.outlook.com (2603:10b6:806:23c::5) with
+ bh=4v9rI9wcXFNP6jxBgxGgS3tMTkoUrmcwQpvdz6X6pjM=;
+ b=aZyt0IlnHmX+n3gM2ufPIsDgcAznBAXbCEa8reAFpLPdOcsNtS0sKZE20e9NCUa9PAJaA9lfdc6e9496Z+u6O2iJi9cCMfy1+ZsKAJM9ICw5H3TJwlt60UA1ApDSuNlSWfMQWU2Zo7t2T9WWQFImlRk2ippPOrCcdq4Vx2RVgWk=
+Received: from CY5PR15CA0167.namprd15.prod.outlook.com (2603:10b6:930:81::13)
+ by CH3PR12MB9430.namprd12.prod.outlook.com (2603:10b6:610:1cd::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sun, 29 Nov
- 2026 22:37:32 +0000
-Received: from CY7PEPF000000F5.namprd05.prod.outlook.com
- (2603:10b6:930:4d:cafe::1d) by CY8PR02CA0018.outlook.office365.com
- (2603:10b6:930:4d::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 22:37:49 +0000
+Received: from CY7PEPF000000F7.namprd05.prod.outlook.com
+ (2603:10b6:930:81:cafe::91) by CY5PR15CA0167.outlook.office365.com
+ (2603:10b6:930:81::13) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
- 29 Nov 2026 22:37:31 +0000
+ 29 Nov 2026 22:37:49 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000F5.mail.protection.outlook.com (10.167.247.153) with Microsoft
+ CY7PEPF000000F7.mail.protection.outlook.com (10.167.247.155) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:37:31 +0000
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:37:49 +0000
 Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 16:37:27 -0600
+ 2026 16:37:44 -0600
 From: K Prateek Nayak <kprateek.nayak@amd.com>
 To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
 	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
@@ -96,9 +96,9 @@ CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
 	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
 	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: [RFC PATCH 25/27] x86/entry: Prepare IDT entry for shadow stacks
-Date: Sun, 29 Nov 2026 22:29:50 +0000
-Message-ID: <20261129222953.9124-26-kprateek.nayak@amd.com>
+Subject: [RFC PATCH 26/27] x86/syscall: Toggle shadow stack busy on entry and exit from syscall
+Date: Sun, 29 Nov 2026 22:29:51 +0000
+Message-ID: <20261129222953.9124-27-kprateek.nayak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
 References: <20261129222953.9124-1-kprateek.nayak@amd.com>
@@ -117,277 +117,143 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F5:EE_|SA1PR12MB5672:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f6067ad-736d-4fa6-9529-08df4e695b42
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F7:EE_|CH3PR12MB9430:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7715ee56-2971-402a-d507-08df4e6965aa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|10067099003|56012099006|261026121527099003|261102123227099003|261021135927099003|261021123027099003|261021121427099003|261022075727099003|261009223027099003|18002099003|22082099003|11063799006|6133799003;
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|7416014|376014|82310400026|10067099003|56012099006|261102123227099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	hqlC5pCnKDLp52WRQnUY6RFNAlfASguaussdbWfLByQa7mnmvOb8nsY/shL8EUYhO9UaEFkC2Q8dyf0TYVMXkMNKNpZwpWo5CgY8ke+rz/Tm5sCxyQapElnQn2/PcwziD61jp/yiuIjz1EF6RlzIuGkPV/B4ubg5kbI7hhezqive8nQjdvVKf+/mC/gcGj5jeLwNbWeoftEWv0TMOe/CtcA7Cm254E9fW1iOeEKgiOWQa2nDTE/aPmcH7TgawERtyMaJKtacXKWxfPjwEgeRmZ6V6Aj3bM9v2I7CPLFknd7bagV9KYnc2BL8t+t8bsmLySN+ul1anXLI14wN4crdxCLJYBnY2uPXH2WrE2rdsPSFzVQz9IOyP1eOSKj48B1cHcme8zrkzvxYWAWj2Qt78jorz7uELpuabpL+8JNLcXOKDYnvtCEcRIW4XqXVgVodmokPxt0fVfkb7z3dB7xidFUZkfrXIRlaBmmsC+mC9eHshB+1h3n3GjGq0TXY6zS0l5QM/7KyXoet9VG5XRCBpbbggMFVuoZuqzSJbNNvc7akB1ZPZEl+SpPt5aHd5GzcoktnzzHGDAas7FfmzaAOtAYprNv93P6nLX8m0g8m+cHKJ7EMwuwJQUDuzq3+4pOG5ow2iaMeBAllFvZ06j2oww/fcCD6qwJhKR5PKSBjaYlizVKznsUnN15olDnb7yHzU3xt4eZcY15RxcPA/rNIDg==
+	yIZHrYwf9xLrY6AFtAAtyAoDFvgceXcNCf+S3gEaax7STX53Jrg1SHpQm+oacoEBtdAVoT+OxSb5/+CtVa5mP8AshAM9kbYsNARcWvwaZDRZLqWAzwcoV9GR8G5yjLLEYMs4iQ7K+2bL34X4Hwsg3oIR9jrMB0Sz5PCxa6c6BBB77w1J5Zwfpsa+CUSVBGiXfbMIwzEKLJXODJkgD1dDEYNQpgmaOuYQEp80xcqFx7UA2Md5iZzgDgj71WOJuET1b1sfq2FpKuu3wSDtkU5IQcuIvfOMo3rWQjhgdmw7T4ALsWST0ZdYWJwf0vB3+TqzxhhiO9Y8lBcrTdgRbFSO629vDHqN3uR3Bqubf78cMP1jsZQnaYafr9kUQkDuoM9Y0zP0ZGLvE9kt82RKnrGbqu1BKSOG5jzRGb26v1/ftj46em631TbCBeqEkwdi+n4dYX+anLlXbN86xdhcOO7m2RRSAnVCR6dHdf5md+d6zbCH0zlrXgSySd/+aBDJpszM3FehK/X3OD3WPIr/9vnosRjcuFIwJJSwl3mb5PVzYBVOu90QGDdMAvW+9rVhVS68xw9PD5jvF/94FffmlXK9fZor1a/FMtjlTO7P9Gl4/eYNi07UjjtSLL4S9FATP8EsQfB7vtbWuZ0pR0Pvr0OIJmyKTu622s3TsCkpSoveSMjS63INoZC/4byK/8HMn9HdQYbPAeIp/S4LynXQbHI5aQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021135927099003)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(7416014)(376014)(82310400026)(10067099003)(56012099006)(261102123227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	90wRyEzVhdbtwfyLgKAW/1ezRTtR6R2v9okT5SA/LdEr7yAxAW0GTaRCr2BvEqJc+n/fYzdo8N5b7d6kVyMEKsTDmEYdHy2wkf4dna1Iry2LtQ63o+gkB86z9u2pJTk8wKCNqsC6Zx9fgMQQF9KLIEA7zGQxa3n8cnESy9TWwxVyOui45Kgb4fg8HFoIdG7pr7p8Eb7zbAmM43DXoBXAWBqeVKo/1+oIV7x2D+5ucSmAMX8yOspgoqPcwI3lOAO63x801YPUajMl6TCihWyo0zoFAHMaXMYslUq7v2JPvs1jgeG7WGTP5c/WDfPeJ861OT/8LfS+pliOZe6dcGyEXL00GpJ2XgJesQjW9qmQWifWtJ6bd2nLgU3ONhtiVu9/YTt5TdbOxASN6NwV2t3AjIqEXic5Hg48siW9rSXTda2NE5CzXjSme3J7Ser5fSM4
+	WCRyJCjVxKQq/3ozv2x9M2ne6ZmjbAOoB08kbeDdpmQ/oXJGR7q9BrrFKe6+6VDMtQ966MyIV7MKyMMUn0P3iOgF1218nfUNMejYMe1MfnjEVYyAeASS1MnMl0un21hOcFzEN4Q8m2i0ImaftuqpyOp+EkFtZLPxh2KIFFk8awMhcPlhcthXGXX5341hbKQ8DaAqNAM01o3TxBEvRdA23SLo5B/7nh2H1tWfTRPhISoJhyeKT+whQMI64peDFhYbCI130PTSPqUF0o64jgvGf60MyDzNaQ9NqfJ9g+Ky/DhB0g18u66mJphj40UIOrtCmZI5fiEgzqIerMWn9wYZQ2CylIGOFq7Jq3FyI/9sT4TmAoJC8I+xaiatH7pOgRt3sfeyTQk7LRjlc03eR/Hl4lswRzJsdF3N4dzDeJnZJrVuWba1SOrw+p+J2v3PZ2bx
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:37:31.8640
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:37:49.3242
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f6067ad-736d-4fa6-9529-08df4e695b42
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7715ee56-2971-402a-d507-08df4e6965aa
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F5.namprd05.prod.outlook.com
+	CY7PEPF000000F7.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB5672
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9430
 
-Similar to FRED entry, IDT entry must populate a metadata frame around
-the pt_regs. Unlike FRED entry point which clearly distinguishes entry
-form kernel vs entry from user, IDT entry has a common entry point.
+On IDT systems, a syscall to Ring-0 will set SSP to 0. Intel SDM for
+"SYSENTER - Fast System Call" reads:
 
-The POP_KERN_SHSTK_FRAME needs a consistent stack state to locate CS and
-pop accordingly which makes the handling complicated. Always push two
-slots - two blank ones for user entry and the correct FRED frame for
-entry from kernel such that POP_KERN_SHSTK_FRAME can always see a
-consistent state.
+  When shadow stacks are enabled at privilege level where SYSENTER
+  instruction is invoked, the SSP is saved to the IA32_PL3_SSP MSR.
+  If shadow stacks are enabled at privilege level 0, the SSP is
+  loaded with 0.
 
-Once the CET helpers see a non-NULL shadow stack pointer, it can operate
-on the shadow stack frames for kernel events.
+Before IRQs are enable, execute a setssbsy to load the SSP0 shadow stack
+and clear the busy status before SYSRET to allow IST Gate 0 events from
+userspace to mark it busy.
+
+Kernel events at level 0 will not inspect the busy bit.
 
 Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
 ---
- arch/x86/entry/calling.h       | 85 ++++++++++++++++++++++++++++++++++
- arch/x86/entry/entry_64.S      | 24 ++++++++++
- arch/x86/entry/entry_64_fred.S | 73 -----------------------------
- 3 files changed, 109 insertions(+), 73 deletions(-)
+ arch/x86/entry/calling.h         | 14 ++++++++++++++
+ arch/x86/entry/entry_64.S        |  6 ++++++
+ arch/x86/entry/entry_64_compat.S | 10 ++++++++++
+ 3 files changed, 30 insertions(+)
 
 diff --git a/arch/x86/entry/calling.h b/arch/x86/entry/calling.h
-index 77e2d920a640..402c08bac5b5 100644
+index 402c08bac5b5..2d471ec9d8e8 100644
 --- a/arch/x86/entry/calling.h
 +++ b/arch/x86/entry/calling.h
-@@ -381,6 +381,91 @@ For 32-bit we have the following conventions - kernel is built with
- 	wrgsbase \scratch_reg
+@@ -453,6 +453,16 @@ For 32-bit we have the following conventions - kernel is built with
+ 	addq	$16, %rsp
  .endm
  
-+#ifdef CONFIG_X86_KERN_SHADOW_STACK
-+
-+/*
-+ * A INT3 breakpoint can emulate a CALL which requires pushing the
-+ * return frame below this FRED event. Allow the handlers to communicate
-+ * if it emulated a CALL by setting a flag on the stack.
-+ *
-+ * FRED event pushes { SSP, LIP, CS } onto the shadow stack and SSP
-+ * points to record three slots for top here and it should stay that
-+ * way.
-+ *
-+ * CALL emulation will consume the SSP, push a return frame below, and
-+ * set a flag on stack. If the flag is set, FRED_EXIT will add an
-+ * shadow stack frame on top by doing an INTRA_FUNCTION_CALL and
-+ * populate the top with a pointer to three slots below, thus recreating
-+ * the correct FRED frame.
-+ */
-+.macro PUSH_KERN_SHSTK_FRAME
-+	xor	%eax, %eax
-+	rdsspq	%rax
-+	pushq	%rax
-+	/*
-+	 * Frame metadata:
-+	 *
-+	 *   [15:8] Context (FRED_EVENT)
-+	 *   [ 7:0] fred_exit_work_flags
-+	 *
-+	 * Context data is used by CET helpers to interpret
-+	 * SSP frame. fred_exit_work_flags is used to fixup
-+	 * shadow stack for CALL emulation.
-+	 */
-+	pushq	$0x100
++.macro SET_SHSTK_BUSY
++	ALTERNATIVE "", "setssbsy", X86_FEATURE_KERN_SHSTK
 +.endm
 +
-+/* Clobbers RAX, RCX; Both will be restored later. */
-+.macro POP_KERN_SHSTK_FRAME
-+	popq	%rax /* fred_exit_work_flags */
-+
-+	/* Only one action is supported currently. */
-+	test	%al, %al
-+	jz	.Lpop_shstk_done\@
-+
-+	/*
-+	 * CALL Emulation has overwritten the shadow-stack frame and
-+	 * SSP is lost. Point it back to 3 slots down where the real
-+	 * return has to go.
-+	 *
-+	 * Doing a CALL here will add a RSB which the next RET will
-+	 * mispredict on but all RETs after that are balanced.
-+	 */
-+	ANNOTATE_INTRA_FUNCTION_CALL
-+	call	1f
-+	int3
-+1:
-+	/* Synthesize the corrct SSP to fix the FRED Frame. */
-+	addq	$8, %rsp
-+	rdsspq	%rax
-+	leaq	24(%rax), %rcx
-+	wrssq	%rcx, (%rax)
-+
-+.Lpop_shstk_done\@:
-+	popq	%rax
++.macro CLEAR_SHSTK_BUSY scratch_reg
++	ALTERNATIVE "",								\
++		    __stringify(rdsspq \scratch_reg; clrssbsy (\scratch_reg)),	\
++		    X86_FEATURE_KERN_SHSTK
 +.endm
 +
-+.macro PUSH_USER_SHSTK_FRAME
-+	subq	$16, %rsp
+ #else /* !CONFIG_X86_KERN_SHADOW_STACK */
+ 
+ .macro PUSH_KERN_SHSTK_FRAME
+@@ -463,6 +473,10 @@ For 32-bit we have the following conventions - kernel is built with
+ .endm
+ .macro POP_USER_SHSTK_FRAME
+ .endm
++.macro SET_SHSTK_BUSY
 +.endm
-+
-+.macro POP_USER_SHSTK_FRAME
-+	addq	$16, %rsp
++.macro CLEAR_SHSTK_BUSY scratch_reg
 +.endm
-+
-+#else /* !CONFIG_X86_KERN_SHADOW_STACK */
-+
-+.macro PUSH_KERN_SHSTK_FRAME
-+.endm
-+.macro POP_KERN_SHSTK_FRAME
-+.endm
-+.macro PUSH_USER_SHSTK_FRAME
-+.endm
-+.macro POP_USER_SHSTK_FRAME
-+.endm
-+
-+#endif /* CONFIG_X86_KERN_SHADOW_STACK */
-+
- #else /* CONFIG_X86_64 */
- # undef		UNWIND_HINT_IRET_REGS
- # define	UNWIND_HINT_IRET_REGS
+ 
+ #endif /* CONFIG_X86_KERN_SHADOW_STACK */
+ 
 diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index c255722cd66d..6ce8c523b2d6 100644
+index 6ce8c523b2d6..53ea96470f15 100644
 --- a/arch/x86/entry/entry_64.S
 +++ b/arch/x86/entry/entry_64.S
-@@ -296,6 +296,26 @@ SYM_CODE_START(xen_error_entry)
- 	RET
- SYM_CODE_END(xen_error_entry)
+@@ -109,6 +109,9 @@ SYM_INNER_LABEL(entry_SYSCALL_64_after_hwframe, SYM_L_GLOBAL)
  
-+.macro PUSH_IDT_SHSTK_FRAME
-+	testb	$3, CS(%rsp)
-+	jnz	.Lpush_from_usermode\@
-+	PUSH_KERN_SHSTK_FRAME
-+	jmp	.Lpush_shstk_done\@
-+.Lpush_from_usermode\@:
-+	PUSH_USER_SHSTK_FRAME
-+.Lpush_shstk_done\@:
-+.endm
+ 	PUSH_AND_CLEAR_REGS rax=$-ENOSYS
+ 
++	/* SYSCALL zeroed SSP; claim the task's supervisor token before any CALL. */
++	SET_SHSTK_BUSY
 +
-+.macro POP_IDT_SHSTK_FRAME
-+	testb	$3, CS+16(%rsp)
-+	jnz	.Lpop_from_usermode\@
-+	POP_KERN_SHSTK_FRAME
-+	jmp	.Lpush_shstk_done\@
-+.Lpop_from_usermode\@:
-+	POP_USER_SHSTK_FRAME
-+.Lpush_shstk_done\@:
-+.endm
+ 	/* IRQs are off. */
+ 	movq	%rsp, %rdi
+ 	/* Sign extend the lower 32bit as syscall numbers are treated as int */
+@@ -156,6 +159,9 @@ syscall_return_via_sysret:
+ 	 */
+ 	STACKLEAK_ERASE_NOCLOBBER
+ 
++	/* SYSRET does not free the token; SSP is back on it here. */
++	CLEAR_SHSTK_BUSY scratch_reg=%rdi
 +
- /**
-  * idtentry_body - Macro to emit code calling the C function
-  * @cfunc:		C function to be called
-@@ -324,10 +344,14 @@ SYM_CODE_END(xen_error_entry)
- 		movq	$-1, ORIG_RAX(%rsp)	/* no syscall to restart */
- 	.endif
+ 	SWITCH_TO_USER_CR3_STACK scratch_reg=%rdi
  
-+	PUSH_IDT_SHSTK_FRAME
+ 	popq	%rdi
+diff --git a/arch/x86/entry/entry_64_compat.S b/arch/x86/entry/entry_64_compat.S
+index a45e1125fc6c..59998d70c800 100644
+--- a/arch/x86/entry/entry_64_compat.S
++++ b/arch/x86/entry/entry_64_compat.S
+@@ -87,6 +87,9 @@ SYM_INNER_LABEL(entry_SYSENTER_compat_after_hwframe, SYM_L_GLOBAL)
+ 	PUSH_AND_CLEAR_REGS rax=$-ENOSYS
+ 	UNWIND_HINT_REGS
+ 
++	/* SYSENTER zeroed SSP; claim the task's supervisor token before any CALL. */
++	SET_SHSTK_BUSY
 +
- 	/* For some configurations \cfunc ends up being a noreturn. */
- 	ANNOTATE_REACHABLE
- 	call	\cfunc
+ 	cld
  
-+	POP_IDT_SHSTK_FRAME
+ 	/*
+@@ -210,6 +213,9 @@ SYM_INNER_LABEL(entry_SYSCALL_compat_after_hwframe, SYM_L_GLOBAL)
+ 	PUSH_AND_CLEAR_REGS rcx=%rbp rax=$-ENOSYS
+ 	UNWIND_HINT_REGS
+ 
++	/* SYSCALL zeroed SSP; claim the task's supervisor token before any CALL. */
++	SET_SHSTK_BUSY
 +
- 	jmp	error_return
- .endm
+ 	IBRS_ENTER
+ 	UNTRAIN_RET
+ 	CLEAR_BRANCH_HISTORY
+@@ -271,6 +277,10 @@ SYM_INNER_LABEL(entry_SYSRETL_compat_unsafe_stack, SYM_L_GLOBAL)
+ 	 *
+ 	 * %r8/%r9 are zeroed before the sysret, thus safe to clobber.
+ 	 */
++
++	/* SYSRET does not free the token; SSP is back on it here. */
++	CLEAR_SHSTK_BUSY scratch_reg=%r8
++
+ 	SWITCH_TO_USER_CR3_NOSTACK scratch_reg=%r8 scratch_reg2=%r9
  
-diff --git a/arch/x86/entry/entry_64_fred.S b/arch/x86/entry/entry_64_fred.S
-index 284976114c70..2119d0da50b4 100644
---- a/arch/x86/entry/entry_64_fred.S
-+++ b/arch/x86/entry/entry_64_fred.S
-@@ -17,79 +17,6 @@
- 	.code64
- 	.section .noinstr.text, "ax"
- 
--#ifdef CONFIG_X86_KERN_SHADOW_STACK
--
--/*
-- * A INT3 breakpoint can emulate a CALL which requires pushing the
-- * return frame below this FRED event. Allow the handlers to communicate
-- * if it emulated a CALL by setting a flag on the stack.
-- *
-- * FRED event pushes { SSP, LIP, CS } onto the shadow stack and SSP
-- * points to record three slots for top here and it should stay that
-- * way.
-- *
-- * CALL emulation will consume the SSP, push a return frame below, and
-- * set a flag on stack. If the flag is set, FRED_EXIT will add an
-- * shadow stack frame on top by doing an INTRA_FUNCTION_CALL and
-- * populate the top with a pointer to three slots below, thus recreating
-- * the correct FRED frame.
-- */
--.macro PUSH_KERN_SHSTK_FRAME
--	xor	%eax, %eax
--	rdsspq  %rax /* NOP if SHSTK is off. */
--	pushq	%rax
--	/*
--	 * Frame metadata:
--	 *
--	 *   [15:8] Context (FRED_EVENT)
--	 *   [ 7:0] fred_exit_work_flags
--	 *
--	 * Context data is used by CET helpers to interpret
--	 * SSP frame. fred_exit_work_flags is used to fixup
--	 * shadow stack for CALL emulation.
--	 */
--	pushq	$0x100
--.endm
--
--/* Clobbers RAX, RCX; Both will be restored later. */
--.macro POP_KERN_SHSTK_FRAME
--	popq	%rax /* fred_exit_work_flags */
--
--	/* Only one action is supported currently. */
--	test	%al, %al
--	jz	.Lpop_shstk_done\@
--
--	/*
--	 * CALL Emulation has overwritten the shadow-stack frame and
--	 * SSP is lost. Point it back to 3 slots down where the real
--	 * return has to go.
--	 *
--	 * Doing a CALL here will add a RSB which the next RET will
--	 * mispredict on but all RETs after that are balanced.
--	 */
--	ANNOTATE_INTRA_FUNCTION_CALL
--	call	1f
--	int3
--1:
--	/* Synthesize the corrct SSP to fix the FRED Frame. */
--	addq	$8, %rsp
--	rdsspq	%rax
--	leaq	24(%rax), %rcx
--	wrssq	%rcx, (%rax)
--
--.Lpop_shstk_done\@:
--	popq	%rax
--.endm
--
--#else /* !CONFIG_X86_KERN_SHADOW_STACK */
--
--.macro PUSH_KERN_SHSTK_FRAME
--.endm
--.macro POP_KERN_SHSTK_FRAME
--.endm
--
--#endif /* CONFIG_X86_KERN_SHADOW_STACK */
--
- .macro FRED_ENTER ssp=0
- 	UNWIND_HINT_END_OF_STACK
- 	ANNOTATE_NOENDBR
+ 	xorl	%r8d, %r8d
 -- 
 2.43.0
 
