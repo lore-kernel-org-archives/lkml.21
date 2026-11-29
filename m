@@ -1,83 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959837;
-	b=oG2p5lgkp3gJLe8k/YCblJqoOg42pjj5o8wNcVe2vamQoo/M9S78q/WVZf4TvgpxMqix
-	 k+1JVQLGQHgLY1N2d6tZaj19yDfZ6rHcj1HEzWKKrW5kt0jkn+mbkGoXJhKPAMb/O6af5
-	 s8PyuFZCcB5zsJNCYDQ1SVte4n/rjqhZOSVeNR0shXsLjw0o97S+jimYok17em8RJEmQJ
-	 nO/ETAnJeSsU0RRiwbl/zr+gnYzuyV6JmeNTfWl1PM0d7XhVq2Ianyml1GhfLt4lMMm5w
-	 9aSG7hUGn9e3GkaCHzkvTE/7TU0jIQNsxCvsAdlrNsCTWaethdOml/Li36DxoeIKr9g==
+	t=1795959839;
+	b=YunRULX4+LJV8FG2K81wP5TxQ+6ETaEuxin5mXA2Jtj+yWqx3OciYAG9dJmShztZWXRw
+	 62pOK63QDuQpqgm9/7CtRS4Bzmyv1ZYZtVs3wg5vUp8NielaW5zCOj0yCaQOsvHv9yzL/
+	 WimZPJSZbtwBWq7aFQj+VcqXFZb54xzFEBwY+sQ+lfYn3QNg8ZbKi0uct0OgyMFyK5X9g
+	 CEOCveeBkQd4v8LmyJGVThRuvYDrF8peCxH0+lCP0VFa3niH8hRV/f8bb5I4LWMmwkyxU
+	 mQ84e6W3hStr0LGNYyGa2YZ7XqXydRli8ADCPqj7WTkVYnpse7VcXGKvby5LXqoELcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959837;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GD1Tz9Scopje72YpEL1QUQn7q+fhVpT5yYRflfoVLKQ=;
-	b=RXDtknFySTdCXkZjq4OxfvNMUhB0puz6cfopWDLEeww81o/8bN+MbTLretR+ODeX4oCi
-	 7vr3o/2iOPy1LKWLUCmcFtKAbT7JyeHxHpGDkTKgc6Rkeaekg7qgnLGurgHC4GiodZIaX
-	 U9vEVTmmDmA/EKDp3ZiaBkqTaJGiFYqR+8H5qZx8FEogOOCK5+vg41sXY0rFGS3i2SI/A
-	 vgmwwNBfGpR0ROmHuCO1SU+zG1ULnWejdv22D78kKu5MsYL8cQMRKgwQiCPIC+KsoPsCj
-	 T0bMWQUg/yFiC6TiTrrbLQBXGcgGLG3KPERzcS5y6L6tmgqCS3mPA5UtoQtETe8kvMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959839;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=TekMeHL/oZMSfvWiB6Bd1nYwuAN2FJhMWBsWwGrzn/0=;
+	b=wD823LmxybYZOlikuK9YVA5vBMU4j2XdAH0OCu0VmSav39DFoLX2WoyJp+Uiru6YZWBW
+	 IchJDopy133ij9JEtNlxmfd/miv/V/RAyfpvz6BWQlUpa0zAATzlIal5d5RyEJysBL6dk
+	 oQcW3qZD6dpx2Y0gxiCV4Pa8Yl4vDKfgoeUPRgpjpIk2wrmgrqFH0qNang8CQeyUqf60u
+	 /RZLqQEjXDYKutbOMQ+lq3hyTyww2NQbY7OTDMBZZcFIiNySgDRYfSnG5dgwaHK0EiKar
+	 MoaeETPyFAO7Hmr3TAnWt9trev5DqYjSV4gIQQi3ILNH8KN3wBz7YnJsb5zsmWR66hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C+mZbFMv;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E97CD606A329
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 13:43:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E97CD606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=C+mZbFMv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795959832; bh=GD1Tz9Scopje72YpEL1QUQn7q+fhVpT5yYRflfoVLKQ=;
-	h=From:To:Cc:Subject:Date;
-	b=C+mZbFMvWeQhE2KwgYPK8kuMvbvElN1TMq0GGC5k1H4VIBxLgExb+4fC5sq/7Tchz
-	 cSz3g7BccZxinYPddr0IPTiQS+8AUAQaoYBhaahH9MlYg/FmnV6Mh06zN+JJxyv+t5
-	 yhubaAS66XKUl+WUN4JDbYxSjTaNg7xkMtmZ0xQs=
-Received: from ws006419.mbzu.ae ([5.195.0.150])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id AEF1648D; Sun, 29 Nov 2026 21:43:47 +0800
-X-QQ-mid: xmsmtpt1795959827t7uf8q7eq
-Message-ID: <tencent_F4BEB14804925057C0890410EDF7B152AD05@qq.com>
-X-QQ-XMAILINFO: N0fQvfW76Vv16oHbqOrtNMcNbWq6lycLd91CIcaMmWVgtwERqniDrKNYH1hBMR
-	 Bc+/GDDjmsjlsyTR780Jt6Nk9fm1lUDgnIPDjw8Zjp7nOvCCij+YaJmBKsAWRU+Db07e+fZCqXLf
-	 IC20bvQSLFDwLcsrrtTDVgKzSmvWXexqyrUqtq2uKC7tnAIkRrvEw66CuugJ2rst6vS+qEmgQDSM
-	 BDY12nuLNO0XZvflH6KiMj1g6rpctytb34Na5TItg4WhTmjrYbANJGAjrKfa2jV6EmUvAfHHchYV
-	 KucguHGPrIHimW2C88GRWB9G1OTzunoxpIaTCKmCxw6kS0IRi7xcmffy287ZAUKydRiNAWFnIEFu
-	 TVKKXmfjkMedxU8X0OQ4T5WhY4BGYTgKmycM+FZn/mm2KLAaQOeJn2xa/xFxQ9aZtjVjKdbLpGFF
-	 IrGhlsCXPHPQ064Os4rS3NxPcWxmbeu7bzjv7P3fxjKwaLLAbfZu86+oVsHNx2MNwaMNtDe1pSqV
-	 6fNyHHi4JYj1YnQwlfmG+gV4HNyJ3PwdpXJGsTOgQWH4e8wY3Z/rOL9S6dXQsm7qHjx4Il8VQzk5
-	 AJOV5AWCbe9clZJTMHV5DodL/CbSaBOlL9xOf48zm195kCHy1cED2uAhXmGST3Ur7uBNnxLq7+ld
-	 TV5aHDSnPYcbaXcAMChsMU01gwhgpcGfk/qysjky1mKF+zGC26PBBC9y1fUcP8h0Qqa21Y/fLvsE
-	 ytnvPE7QlLhhqKliwMVJfdb1crd+QpGi6DGF0x0DDQADa99wimnLZQkr9i/BhfmKhUj97cgrdTmK
-	 WMjf+Il/CTY0vI4fRuJHQWOT2zT6nVSIvyoA5qEkJhUfHM57g7/rh8GU8o0WLKGvAbduYR0CLSAN
-	 g0emW8XY770N2qJ/J5Jw5lXmHu05h18M9696cOResp5XTR/nXXZKtFu2xWZ9ULVEvqF036MRW5+Z
-	 Mpv7xsm+qGRSe7kDbstoan+Yl6aIdfwnkfalpOD396ghzEiLtUEfYVoykRLka0vkyCVjf8y6UgDx
-	 RkjZFaKs3QSAZhp/RVy+NiSoLky1vcJ89nEMqW6d1vR0BKdBXkVfOxoXb+AJY=
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Jiawen Liu <1298662399@qq.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/bridge: dw-mipi-dsi2: fail probe when runtime PM setup fails
-Date: Sun, 29 Nov 2026 17:43:46 +0400
-X-OQ-MSGID: <20261129134346.1516325-1-1298662399@qq.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BDFF606A32C;
+	Sun, 29 Nov 2026 13:43:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6DB21F000C1;
+	Sun, 29 Nov 2026 13:43:53 +0000 (UTC)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,46 +36,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 0/3] PCI: Fix ECAM config window use-after-free in five
+ drivers
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Hongyan Xu <getshell@seu.edu.cn>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+ Marc Zyngier <maz@kernel.org>, 
+ Daire McNamara <daire.mcnamara@microchip.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, Robert Richter <rric@kernel.org>, 
+ Zhou Wang <wangzhou1@hisilicon.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Krzysztof Wilczynski <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261108105640.875-1-getshell@seu.edu.cn>
+References: <20261108105640.875-1-getshell@seu.edu.cn>
+Date: Sun, 29 Nov 2026 19:13:45 +0530
+Message-Id: <179595982504.2288.5307901597669855886.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=852;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=sObHQMeMo4bqQHzbxdWSSm/qSmgH9v45ZfwMDBfro5Q=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDCwUzZlsa274IasaB2H+OQTOFlCxAnkJUNKF5
+ UB8SHWaNkWJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCawwsFAAKCRBVnxHm/pHO
+ 9eTsB/wMGmidyKDEGjf0Fc36E2lRF+fijMhE3o4G0wPh9VKLBvAt7kWg9XwBn+aaOBxe+yQkiv0
+ iRQ3QqGitbbxo56sBECaMKfehJbx8ucnbaF7OKlU9mSOBtcwvM1YAw8yPaOvQuDW/e5Rhk8NBAM
+ 87CN8nyHO0X+bACUxwA8NWAMCRCTrrPMUJbwJnBJB6YDqLc+vokEoFED/RmqQKTE4XzOyiG2bei
+ /Js+SA3A6sSDpAUQ1H94iU7nA556ey9Ja9nYSBYM6b2rgF9WlLs+7yCl9MsdDuPHu00hwiKs9BQ
+ 7xT5AdOQD//uu+A1xH/3g6p0tO6Pb/wrcJCjxtuizGzQgTQl
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-devm_pm_runtime_enable() can fail after it has already rolled runtime PM
-back to the disabled state. __dw_mipi_dsi2_probe() ignored that error and
-could publish a MIPI DSI host whose mode-setting path then issues
-pm_runtime_get_sync() calls against a runtime-PM-disabled device.
+On 2026-11-08 18:56 +0800, Hongyan Xu wrote:
+> Five PCI host controller drivers use pci_host_common_probe() or
+> pci_host_common_init() but install no ->remove, so unbinding frees the ECAM
+> config window through devres while the bus tree is still registered, and
+> the next config space access is a use-after-free.
+> 
+> Patch 1/3 is the apple driver.  CONFIG_PCIE_APPLE=m plus
+> module_platform_driver() means one root command, "rmmod apple_pcie", is
+> enough to trigger it.
+> 
+> This series fixes the lifetime of cfg only.  It does not make these drivers
+> safe to unload: apple's IRQ handlers and microchip's PLDA IRQ domains are
+> still not released, both pre-existing and out of scope here.
+> 
 
-Propagate the setup error before registering the host.
-Leave runtime PM cleanup to devres if host registration then fails, so
-runtime PM is not disabled twice.
+As Marc stated, you should prevent these drivers from unbinding by setting
+'suppress_bind_attrs' to properly fix this issue.
 
-Fixes: 0d6d86253fef ("drm/bridge/synopsys: Add MIPI DSI2 host controller bridge")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
----
- drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c b/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c
-index eb7d5713bd285..6ac2ed9378580 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-mipi-dsi2.c
-@@ -973,14 +973,16 @@ __dw_mipi_dsi2_probe(struct platform_device *pdev,
- 		clk_disable_unprepare(dsi2->pclk);
- 	}
- 
--	devm_pm_runtime_enable(dev);
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return dev_err_ptr_probe(dev, ret,
-+					 "Failed to enable runtime PM\n");
- 
- 	dsi2->dsi_host.ops = &dw_mipi_dsi2_host_ops;
- 	dsi2->dsi_host.dev = dev;
- 	ret = mipi_dsi_host_register(&dsi2->dsi_host);
- 	if (ret) {
- 		dev_err(dev, "Failed to register MIPI host: %d\n", ret);
--		pm_runtime_disable(dev);
- 		return ERR_PTR(ret);
- 	}
- 
--- 
-2.34.1
+- Mani
 
