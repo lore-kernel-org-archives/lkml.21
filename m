@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942787;
-	b=SBHR7KOg8QmLEFLaLkHskHU3J1mmnhfFUAHxYVzCCxBBEgabQPmcMpyDZuPdBXTFZshI
-	 TWdO2lz6Te3+DdxqJHVHXN2t7BUC/PdnegmjTCCV8onxcoUpkOC53ePzqe8y2DgqGk9gU
-	 ST6trp5rdpOLvJG3w08KeKFM8PqGwSv4FeLve8AXGsxt9fG9RU9jxYb7rvq7BQQJZ1j1y
-	 QBoj4PZE2W5Ckc8TglejKL694THXkMc/TX6Qt2M/Zm6r2/rqJVPGdDcNoaV14RSR+BV0G
-	 PYHuI1VNVp9EXHTN/EDq+u5vUrzkTr1/NEl+ir652j9/EKsfE5+j8/lGHBBs8zZ0UmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942787;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
-	b=C+xoN5sOb4l5OSxH6I1gu66F749Z8qVYbCimU3ELxkMp9VYzmd4n0O/zxttB9qA8L9QQ
-	 A7ofhe/b+QQRwo4Ad9WIZfhhbQcyfD7st+PKls5Scy+SxPgu3hYVsExBaTmTCjjVkv5RW
-	 Elh4XhgcJC7VA6LNTmolGr9PNBahVktBPruK/bghegmSB4SCZSObNHzR6ADeGMfqRM9MQ
-	 pqxnNTwbPhBLxfGrvgKOvJ/iPVbUc8yA75QF8+EbPnsXlkh9/9mtClsF+ssbYgJbTw440
-	 AqT5YB0drk+WFESvj9Jueu590lQlwC7F65gS2OKOQ/fz9/l5FR6OfP5iOGt8PoNrEBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795942809;
+	b=XCa85ihCnXF0A0aEM4pkm09/i6q6dChnzSCnpSFiSb4slLHcSphFACnI+GiDiecpctK7
+	 dDeTCCF+/+2zmbSG5NXP/oQXLmglKfKO8kiMnz+ovn4eyr82TDsXTsbILFN5TecigcuwR
+	 /WtgJO7LVK6rPuf6W6mCG3vxuZ25l+XIrK3eZdFPEdNY317/9RsCOg6LvIa7+F02IU5oI
+	 7qLa0XLU+MaxIj0XJh1M8OKzXfjImfkkGIX5qOubZQ3DhDK2zOV7xsuowP5SMJFFHMaEG
+	 g/tzIQqc3eU9i7LrrFafwbnfa/lAcxanNGT1q4W1p9xJYJ673QXfNxbZPDymJfTDjrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942809;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6QzFJ9BjhKIGEAEcZwKE3CXJxrBTQwD9J8MFOOULNR4=;
+	b=Gv1zKZsLSRXsXQJqYPHxEWraF2N74WqgIu9kLBX8/1nqFk1LgDAMa1uh7F/E1o5oVsRj
+	 2rSbxO7uFDcbg86PF4qEUnizV0StShHFQ3+sCZNsLl3mq8+8B/9FHVaRwjOP4xJnje+Pu
+	 Wa3mWtqiC7lTDaPXgpq4tygx1E3XwQLzFKScEySBny5DVd7ho442uGnkPo9JJ27UkWCsp
+	 N1ygw2cjDkAx0RhYxLRpQvDdK/EUYOrTqXYkOswGVhZw/z9Ve36bETAJ5VPX7khBFXWs5
+	 0z5wXzWDqtJlLQfADvrLZ5FvI6ijiklxFqSf+luqIQP9u/Mi3rZ0WG0JHmjvNkWdqPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=enhv63kn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.56
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010056.outbound.protection.outlook.com [52.101.85.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4CB606A323;
-	Sun, 29 Nov 2026 08:59:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4CB606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4546606A31C;
+	Sun, 29 Nov 2026 09:00:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4546606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=l6ebaC7M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1795942783; x=1796201983;
-	bh=3cHP/7LVF/nQ1jyRZjeIFdUnNB0yzsr9KX+xux9k52c=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=l6ebaC7MDNssSObcFnXIHvtUZV0fop/lVUD4F/61Mp34IddekDl6mW7BpLcihBC29
-	 NJlPHv3x+AkzuYF6y2z/hnMGKtNyHCppP5QzOFbhKS8go0nmz1+VNz+khi37dl1HhQ
-	 8BGbzJQL6fZFNZdMLDWmx/vmHqd7ByxsFKiOkQhJ84PB8nUWs9DoBHt1Eie0/FhPFU
-	 WW1b4EzM7TPZdawVXp3avhEWHw/OVFmm9kn2Q5oQzrPb/cJ2dB7pAPI+cfM3UCxEAH
-	 by2xW86ZLITsHZsGnhC0JkU9lm0/itb3ycMVSemd2FF7mp3qvw2UeaLEPUt3NIt+4t
-	 cZBBnTGzgzClg==
-Date: Sun, 29 Nov 2026 08:59:37 +0000
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans de Goede <hansg@kernel.org>
-From: Sergey Lebedev <lsa.uz@pm.me>
-Cc: Daniel Scally <dan.scally@ideasonboard.com>, Jakob Berg Jespersen <dev@berg.pm>, George Neacsu <geocausa@gmail.com>, Bryan O'Donoghue <bod@kernel.org>, German Pablo Lindo <germanpapulindez@gmail.com>, Simon Kruse <simon0x+git@proton.me>, Emfox Zhou <emfox@debian.org>, Haipeng Lin <jimmie.lin@gmail.com>, linux-media@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v5] media: i2c: ov13858: add regulator, clock and reset GPIO handling
-Message-ID: <20261129085927.55133-1-lsa.uz@pm.me>
-Feedback-ID: 113843758:user:proton
-X-Pm-Message-ID: 4d1310f5bf4ac3caa3c9d8629cc23f54a5dcb5f5
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=enhv63kn
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hGEZ/a/a3lQmndWvmZZMznRoq3ZdqNuP0+k4bKmVqgWacFxNgA8J5bAaohEK/TrDPnsxwNOJJt1rR4w7SqYRkBuRuq9FjIxkhfVawpRsHWqTOazg86n077Ne7JvD5UqNceqM0o1laIyB2LHIm83jU0Isd+9yjzxg1ISYS8WR+2oO/t/zXkMoiqRPLfD+OKNSJNpjAmxN6+hUjcW+PSyjTR2JajuFa9YDFk9hpgpAi0V1MsBU7MINwG04bq6nQREi+rjYF4v0DX5ge3SGGleitxmipir9Pirz7SymHPnBi/dmITeGt/hDGndVVpmcitZFiA2MIUDiWpSUkLqHISYo1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6QzFJ9BjhKIGEAEcZwKE3CXJxrBTQwD9J8MFOOULNR4=;
+ b=I7fxEAIAoEjOPR1M8kacybyj18/r20eHZMW29IYsLSakfOn1rUnafrDGng7ZZOhg0Xccyg+SjEc6aDdbpyXlDS4iLGnVqvMwqY/W4N4KqhMrSufd9q5lqtAuNojVymnEfEWxjtgsDC1HBFHP0CiY12XIHLqepVRxQY9OnV6dj0ISRxp5pAzhaHmM5nBfFrk9xeGF9QzD7YGVxpJQLPm9FO9N9iIcC30tpwP2K/VqyH7EpsjseYA6jCiC5g2hJX0Z7QBc5aVggUCWcUbNEroIEYIBfEtUCtW7cjwsQqC44Qlh6HK95IHf3ctrqCI2JdFmKihkOl2gbse1Is3FKpWYPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6QzFJ9BjhKIGEAEcZwKE3CXJxrBTQwD9J8MFOOULNR4=;
+ b=enhv63knsFaGYW/fVKnG2ieKTM4xzg8U2Kccv+pzZvb4/tSlX052YcKFKeL+ebjeH3kppP4X8efNKgixJyk21TIhpntP3dmxLntsteXvJCsmt3bjJJ8Ww4FgTOMw/PCQ4JmJAaudg4/vaA+TbimxGrFK3Y7VYZINNtWk0o8q9Ely8cpbqHn1MqReRE164vzDX1sBqVHHfztGLbqACLM27GI4XvLf7LUelfquK8kebIwHmAOyWp+s9G+6iVyfOUEhIcyzp2gtYhoXPEB6lZ7ejgO5TgvNg3w/HeeFwaD+FBYGtz3Pou8Yexi5NhKPzQjansK+crdWgMnfY7R8A85JqA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by IA1PR12MB6555.namprd12.prod.outlook.com (2603:10b6:208:3a1::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
+ 2026 09:00:04 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 09:00:04 +0000
+Date: Sun, 29 Nov 2026 10:59:55 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Sam McNally <sammc@google.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+	David Ahern <dsahern@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] ipv4: route: do not allocate unreachable dst
+ for non-IP packets
+Message-ID: <20261129085955.GA594066@shredder>
+References: <20261126024858.4013811-1-sammc@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126024858.4013811-1-sammc@google.com>
+X-ClientProxiedBy: TLZP290CA0003.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::17) To LV8PR12MB9407.namprd12.prod.outlook.com
+ (2603:10b6:408:1f9::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,292 +99,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA1PR12MB6555:EE_
+X-MS-Office365-Filtering-Correlation-Id: cf03afc3-4a44-4ba0-8aef-08df4df72851
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|6133799003|22082099003|18002099003|3023799007|56012099006|11063799006|5023799004|261022105027099003|261026121527099003|261102123227099003|261026140227099003|261009223027099003|261028144727099003|261022075727099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	kc5q8YTiAb7iIs9346jxjWKybH4hsryKgBAatRiYbRCZoK6NXW2PepeGXtFE1PpbrFCmveayjOFgb1XRRKLbYT8hzHjGdxfOItOC97yqfYoXxk3QAJSEddSagiQCPWExWdJyCeGsKDxW1WSmyDuUujVP7w+LOcT+xRwg7+bwPOC6R3rNhOqeVPnxBRGKldM1BHo3UX+3WSfKcbzNYUW1GJBQHz18icHd89uQdFeaH0JhhOhDLUU8UM1Mnq7N+EEHrrM+vGE2+M8cdploYjPSF/cPiS6XTBgPB6dDlrqQvBtsAJ/TK2++gBbRCMFwntY+MjENlIqV564YBQIxdMtbx18AanlXkvZUUUJyzDl9f9psRRd4edsqpV3HXyWWZuct79eYR9LqnkPMf7l7AOxKwEFZnm08+EBVZJd+RyP0l7Qqana1oguLOdB8/WRsNJake189HIKWth438PszcuthOoRyl0Z6kR9PHTaiB5MZt+peE6XJ2SPQOLDN9B6EyTN1uEq81J8oOuFtyNiA6xyJ/adnTdNDPHhAQBx94h+DPdfLxr+He8IwTRN/qog82Gb3pB4gDlUUSUO3hTVkbCbp7aUyF7IJ2KMP3o173iERJ6Pth2IQmA9dx5YGYXZid3m8vNFh/EnN4DFT7343E3XSu5gmkHDMMsvUb35rvqQC+fY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(6133799003)(22082099003)(18002099003)(3023799007)(56012099006)(11063799006)(5023799004)(261022105027099003)(261026121527099003)(261102123227099003)(261026140227099003)(261009223027099003)(261028144727099003)(261022075727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?OGGAlEOiAYFpRezAzc1TqOFHIH8UoeQuqoBceUqhzazytyPseNqYkRR38JrT?=
+ =?us-ascii?Q?cLqcF2+yfaHAJ67MR/527w0ulN+F9IvrLxlY6RiDJgR727eWCPPuMZYqsL0U?=
+ =?us-ascii?Q?fbcGVxLENCyNELYdvlp5I9Q41b2IDjIzGzDGJhDnweetZhdkNqc1KjYW4dMO?=
+ =?us-ascii?Q?izdJpuZKVSqX1Se3oCrAff7+rHTW4ClS7WbWAbZWdBv8L4RfLVXu4J12iPtQ?=
+ =?us-ascii?Q?XSDB/2j+NeqU5XMNuWQ+sDSUOVpKgn3XbsDCEJv+vIoMV68WTXyl0KC2lPBS?=
+ =?us-ascii?Q?CcOkFLmvMo06od8U0nVjNejM7dbI1QG9StUcKHZ099kpk0VV1xtsKwP4ovmN?=
+ =?us-ascii?Q?oRNlri59y9oOMuEyovWQ3xDmFT24MTgu9EUCes8OKvPO9UM5pv1v6AaCVs2u?=
+ =?us-ascii?Q?dYnrnXH3loPUGLaI7NVGUFS36lDKVl9ocZ0xL3s0PL2D3uvARySJLDXNR6Ir?=
+ =?us-ascii?Q?I89Y1WYicJuNsEQZCdepbuLd1jU8uqMgrKaGnGPX11ZHktXyPmT0L53w3CYw?=
+ =?us-ascii?Q?Rg6bZD0i+QGK8IZgSK6uie6lkce2L4h+MIeVJxuPf+ckJcstRrVXYGNN3zVT?=
+ =?us-ascii?Q?H7pdb2fCH7ETPNoIlv3Eye/uyJCfgQvz8FiVg2QiatzgnR9JydKT/9+EDRsc?=
+ =?us-ascii?Q?BgeCful7aj4yJ+i3EKdJ1lOE8fEO5kLPVc+doDPJtAMOJFUJ8Hls9UNFwUvI?=
+ =?us-ascii?Q?28qIqtkb3uoIsWKjCv249gFBF/moLRRzg1edTpHf11XJ5xxFccTTT2u39r1f?=
+ =?us-ascii?Q?ovC3IE0M+QHz+OdaFHOsiaV5sOHIy4FjCY7VWQTzIv4jsQ6pdf3t2OIWKo1l?=
+ =?us-ascii?Q?PURq2tjIBbpxaPqtbrPoi4SzBaXxW45Rd0EBWDrT39Qdye0sYiuLtgMiOYjT?=
+ =?us-ascii?Q?/zkQrEj7F5U67K2XM0fTyrE9o81nswSiVWpcIr+FAe6HhtD+8LJvnM9Up10R?=
+ =?us-ascii?Q?9H6mKysAIKUrXhUY2XS5BI7dD2sesPO5sSi/N/xKKsg2tiP6+PoVGIxq70uc?=
+ =?us-ascii?Q?ZKKrsRlkZkHlT0Lm3Ywxm3nGklhJfHW/iE5WOEtG1sxWWHpHZS0Eco7tyGwu?=
+ =?us-ascii?Q?kDviEeYPxYohVCVGSR9rcx4+H6VrFcTpeUuiJUoQno9os+Itw4yD7aGzx5Dz?=
+ =?us-ascii?Q?EFccQq34kzQas1xCTzTgjtvos9cfxWjg12gG0a2Re3VPKim2rPpC+UHbRg0m?=
+ =?us-ascii?Q?ACl3IXeY1crHH+9+cEVRdDHENOt4Enb41TKSD7TJ29/t6uRiauUD4tBvc4hm?=
+ =?us-ascii?Q?v0cXMr2HV3Sq9S3kyeyCWS1isbTuTbogJs36Sjky1C/N+WKMUKZuPqROaZII?=
+ =?us-ascii?Q?4MKXR1Pt+Sf00JfgXX55QrK65PAWlpKUFEDqEcO96XhZXhr4UYj+uxX6IHty?=
+ =?us-ascii?Q?lf8KlPInpCOrCdIrrtC0Zoo00ghMLnlmQubksbRm2IAe0YR3j5ilORkeAuJ5?=
+ =?us-ascii?Q?ddnuoj1q0NbclrWjTFOyMAqLjCWxkA5m9hHucvCKv8igHdLSumNkCpOUBpYW?=
+ =?us-ascii?Q?h3+XMb66FnHXEtGO01wfhB/kwH2j3E3kJRQ0Z5APamouDiyf6m5qKYaoAJnU?=
+ =?us-ascii?Q?uU/KrILn3vAuBQ8BLoULVCQcQCxBz2jwXdgK8UNxB0TC3hECqk4SZ3zt/oDO?=
+ =?us-ascii?Q?CXKg3gDYzgt9LWpY6HtjfjluDIEN7+GEyoPiay8AqWBbJX4cMRbQJ33yOyTd?=
+ =?us-ascii?Q?WQCagfUtNpGYs4YO3qE/BhKNv6xfLfcogLdn6jnvDu8EBwC/?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cf03afc3-4a44-4ba0-8aef-08df4df72851
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 09:00:04.0163
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: n94JyyCQKtu+RAyx9Q8VM3TzfgD1i1I7jvA7JROEz0OYkVvU0iMPT2Orfep/6wdYiaPm1lvbWhZD3Q3bzrl8Fg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6555
 
-The driver assumes the sensor is already powered when probe() reads its
-chip ID. That holds where the rails and clock are ACPI power resources,
-but not where an INT3472 companion device registers them as regulators, a
-clock and a reset GPIO for the sensor driver to consume, which this
-driver does not do.
+On Thu, Nov 26, 2026 at 01:48:58PM +1100, Sam McNally wrote:
+> When ip_route_input_slow() reaches no_route: (from a missing FIB entry
+> or !IN_DEV_FORWARD(in_dev) for a non-local target), falling through to
+> local_input: allocates an uncached RTN_UNREACHABLE rtable
+> (dst.input = ip_error), increments in_slow_tot, inserts it into
+> rt_uncached_list under spin_lock_bh(), and attaches it via
+> skb_dst_set().
+> 
+> Non-IPv4 callers such as arp_process() never invoke dst_input(skb) to
+> send ICMP errors; they ignore RTN_UNREACHABLE and release the dst in
+> consume_skb(), unlinking it from rt_uncached_list under spin_lock_bh()
+> and queuing dst_destroy_rcu() via call_rcu_hurry(), which wakes RCU
+> kthreads immediately since
+> commit 483c26ff63f4 ("net: Use call_rcu_hurry() for dst_release()").
+> 
+> Return SKB_DROP_REASON_INVALID_PROTO at no_route: when skb->protocol !=
+> htons(ETH_P_IP), matching brd_input: and ip_mc_validate_source(), while
+> preserving ip_route_input_noref() rp_filter source validation when tip
+> is RTN_LOCAL.
+> 
+> Observed during idle power testing on CONFIG_RCU_LAZY=y systems, where
+> background broadcast ARP traffic with IPv4 forwarding disabled
+> repeatedly woke RCU kthreads. Tested on x86_64 and arm64 under
+> synthetic broadcast ARP load (~45 ARPs/s) and live /16 network traffic
+> (~20-40 ARPs/s): live in_slow_tot dropped by >95% and 60s idle
+> rcu_preempt wakeups fell by ~70% on arm64 and ~75-88% on x86_64,
+> raising x86_64 package C10 residency from 62.5% to 84.6% and saving
+> ~100-250 mW of SoC package power. An AI coding assistant was used to
+> help analyze the code path and draft the patch and changelog.
+> 
+> Signed-off-by: Sam McNally <sammc@google.com>
 
-Request the three supplies and the reset GPIO, and sequence them along
-with the clock the driver already looks up, in runtime PM callbacks.
-
-Tested-by: German Pablo Lindo <germanpapulindez@gmail.com>
-Tested-by: Simon Kruse <simon0x+git@proton.me>
-Tested-by: Emfox Zhou <emfox@debian.org>
-Tested-by: Haipeng Lin <jimmie.lin@gmail.com> # Surface Pro 11 (LCD 5G)
-Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
----
-Changes in v5:
-- Assisted-by dropped, as offered in the v4 thread; see the note on tool
-  use below. The code is v4's, rebased on media-committers next, with
-  the same patch-id.
-- Emfox Zhou's and Haipeng Lin's Tested-by from the v4 thread: a Surface
-  Pro 8 (Tiger Lake, IPU6) and a Surface Pro 11 with Snapdragon, where
-  George Neacsu's device tree series supplies the rails, clock and reset.
-- the int3472 and ipu-bridge pieces this needs are in v7.4-rc1 now; the
-  note below says so.
-Link to v4: https://patch.msgid.link/20261016210246.58562-1-lsa.uz@pm.me
-
-George's series builds on this patch. Its prerequisite-patch-id names
-v4, which v5 matches:
-https://lore.kernel.org/all/20261018-ov13858-x1e-v2-0-cd35434cfcfe@gmail.co=
-m/
-
-Changes in v4:
-- runtime PM ops only, without the system sleep handlers that
-  DEFINE_RUNTIME_DEV_PM_OPS() adds, as camera-sensor.rst asks. With them, a
-  system suspend tried during a stream powered the sensor off before the
-  IPU6 ISYS refused the suspend, and the stream stalled; now it goes on.
-- German's and Simon's Tested-by from v3 kept: the change touches only
-  system sleep, which neither reported testing. Simon's was not threaded
-  under v3:
-  https://lore.kernel.org/all/20261010142353.23707-1-simon0x+git@proton.me/
-Link to v3: https://patch.msgid.link/20260831130312.26296-1-lsa.uz@pm.me
-
-Changes in v3, from Sakari Ailus's review of v2:
-- wrapped the one line over 80 columns
-- dropped an unrelated hunk in ov13858_id_table. It was not deliberate: v2 =
-was
-  regenerated against mainline from a tree based on a distribution kernel, =
-and
-  that difference came along with it.
-Link to v2: https://patch.msgid.link/20260831124352.86935-1-lsa.uz@pm.me
-
-Changes in v2, from the review of v1:
-- commit message cut down; the detail below
-- dropped the comment on the supply names; it is a KAPI with int3472
-- ARRAY_SIZE() directly instead of a local macro
-- fsleep() instead of usleep_range()
-- one function each for power on and off, used as the PM callbacks directly=
-,
-  instead of a pair of wrappers
-- removed the now-useless dev_err() in the probe error path
-- i declared inside its loop
-Link to v1: https://patch.msgid.link/20260831100404.40463-1-lsa.uz@pm.me
-
-Without the patch the first I2C transaction fails:
-
-  ov13858 i2c-OVTID858:00: failed to find sensor: -5
-
-The power sequence follows ov02c10: supplies, then clock, then release rese=
-t,
-and the reverse on the way down.
-
-Measured on a Microsoft Surface Pro 11 for Business (Intel Lunar Lake, IPU7=
-),
-with the parts isolated one at a time:
-
-  supplies enabled, clock enabled   sensor identifies, driver binds
-  supplies enabled, clock left off  -EIO
-  supplies left off, clock enabled  -EIO
-
-so both are needed; a longer settling delay alone is not enough. Verified
-across five module unload/load cycles with no probe failure, and again afte=
-r
-this rework, with the sensor streaming each time.
-
-On that machine the dvdd rail is an INT3472 GPIO of type 0x08. Since
-v7.4-rc1 int3472 registers it as a regulator, commit 34e31390a3b9
-("platform/x86: int3472: support the POWER1 GPIO type"), and ipu-bridge has
-the OVTID858 entry the camera also needs.
-
-The same sensor on the Surface Pro 10 was made to work downstream by forcin=
-g
-the regulators on for the driver's lifetime, which the people who did it
-called too broad for upstream. Runtime PM keeps them off while the sensor i=
-s
-idle instead.
-Link: https://github.com/linux-surface/linux-surface/issues/2153
-
-dovdd is not described on this machine, nor on the Surface Pro 8 and 9 it
-was tested on, and resolves to a dummy regulator. It is listed because it i=
-s
-one of the three supplies these sensors normally take.
-
-Tool use, per Documentation/process/generated-content.rst (Assisted-by
-tags in commits were dropped in 7.4-rc1):
-
-* My contributions to this series were prepared with Claude Code
-  (claude-opus-5-5); work by others in it is their own.
-* This replaces any Assisted-by tags in earlier versions.
-
- drivers/media/i2c/ov13858.c | 91 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 88 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/media/i2c/ov13858.c b/drivers/media/i2c/ov13858.c
-index c086d529253..86e226726ba 100644
---- a/drivers/media/i2c/ov13858.c
-+++ b/drivers/media/i2c/ov13858.c
-@@ -3,9 +3,12 @@
-=20
- #include <linux/acpi.h>
- #include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/module.h>
- #include <linux/pm_runtime.h>
-+#include <linux/regulator/consumer.h>
- #include <media/v4l2-ctrls.h>
- #include <media/v4l2-device.h>
- #include <media/v4l2-event.h>
-@@ -1034,9 +1037,17 @@ static const struct ov13858_mode supported_modes[] =
-=3D {
- =09}
- };
-=20
-+static const char * const ov13858_supply_names[] =3D {
-+=09"dovdd",=09/* Digital I/O power */
-+=09"avdd",=09=09/* Analog power */
-+=09"dvdd",=09=09/* Digital core power */
-+};
-+
- struct ov13858 {
- =09struct device *dev;
- =09struct clk *clk;
-+=09struct regulator_bulk_data supplies[ARRAY_SIZE(ov13858_supply_names)];
-+=09struct gpio_desc *reset_gpio;
-=20
- =09struct v4l2_subdev sd;
- =09struct media_pad pad;
-@@ -1706,6 +1717,54 @@ static void ov13858_free_controls(struct ov13858 *ov=
-13858)
- =09mutex_destroy(&ov13858->mutex);
- }
-=20
-+static int ov13858_power_on(struct device *dev)
-+{
-+=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
-+=09struct ov13858 *ov13858 =3D to_ov13858(sd);
-+=09int ret;
-+
-+=09ret =3D regulator_bulk_enable(ARRAY_SIZE(ov13858_supply_names),
-+=09=09=09=09    ov13858->supplies);
-+=09if (ret) {
-+=09=09dev_err(ov13858->dev, "failed to enable regulators: %d\n", ret);
-+=09=09return ret;
-+=09}
-+
-+=09ret =3D clk_prepare_enable(ov13858->clk);
-+=09if (ret) {
-+=09=09dev_err(ov13858->dev, "failed to enable clock: %d\n", ret);
-+=09=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->su=
-pplies);
-+=09=09return ret;
-+=09}
-+
-+=09if (ov13858->reset_gpio) {
-+=09=09/* Hold reset for at least 1 ms on a back to back off-on */
-+=09=09fsleep(1000);
-+=09=09gpiod_set_value_cansleep(ov13858->reset_gpio, 0);
-+=09}
-+
-+=09/* t4: 8192 XVCLK cycles after reset is released, before the first I2C =
-*/
-+=09fsleep(5000);
-+
-+=09return 0;
-+}
-+
-+static int ov13858_power_off(struct device *dev)
-+{
-+=09struct v4l2_subdev *sd =3D dev_get_drvdata(dev);
-+=09struct ov13858 *ov13858 =3D to_ov13858(sd);
-+
-+=09gpiod_set_value_cansleep(ov13858->reset_gpio, 1);
-+=09regulator_bulk_disable(ARRAY_SIZE(ov13858_supply_names), ov13858->suppl=
-ies);
-+=09clk_disable_unprepare(ov13858->clk);
-+
-+=09return 0;
-+}
-+
-+static const struct dev_pm_ops ov13858_pm_ops =3D {
-+=09RUNTIME_PM_OPS(ov13858_power_off, ov13858_power_on, NULL)
-+};
-+
- static int ov13858_probe(struct i2c_client *client)
- {
- =09struct ov13858 *ov13858;
-@@ -1729,14 +1788,34 @@ static int ov13858_probe(struct i2c_client *client)
- =09=09=09=09     "external clock %lu is not supported\n",
- =09=09=09=09     freq);
-=20
-+=09for (unsigned int i =3D 0; i < ARRAY_SIZE(ov13858_supply_names); i++)
-+=09=09ov13858->supplies[i].supply =3D ov13858_supply_names[i];
-+
-+=09ret =3D devm_regulator_bulk_get(ov13858->dev, ARRAY_SIZE(ov13858_supply=
-_names),
-+=09=09=09=09      ov13858->supplies);
-+=09if (ret)
-+=09=09return dev_err_probe(ov13858->dev, ret,
-+=09=09=09=09     "failed to get regulators\n");
-+
-+=09ov13858->reset_gpio =3D devm_gpiod_get_optional(ov13858->dev, "reset",
-+=09=09=09=09=09=09      GPIOD_OUT_HIGH);
-+=09if (IS_ERR(ov13858->reset_gpio))
-+=09=09return dev_err_probe(ov13858->dev,
-+=09=09=09=09     PTR_ERR(ov13858->reset_gpio),
-+=09=09=09=09     "failed to get reset GPIO\n");
-+
- =09/* Initialize subdev */
- =09v4l2_i2c_subdev_init(&ov13858->sd, client, &ov13858_subdev_ops);
-=20
-+=09ret =3D ov13858_power_on(ov13858->dev);
-+=09if (ret)
-+=09=09return ret;
-+
- =09/* Check module identity */
- =09ret =3D ov13858_identify_module(ov13858);
- =09if (ret) {
- =09=09dev_err(ov13858->dev, "failed to find sensor: %d\n", ret);
--=09=09return ret;
-+=09=09goto error_power_off;
- =09}
-=20
- =09/* Set default mode to max resolution */
-@@ -1744,7 +1823,7 @@ static int ov13858_probe(struct i2c_client *client)
-=20
- =09ret =3D ov13858_init_controls(ov13858);
- =09if (ret)
--=09=09return ret;
-+=09=09goto error_power_off;
-=20
- =09/* Initialize subdev */
- =09ov13858->sd.internal_ops =3D &ov13858_internal_ops;
-@@ -1780,7 +1859,9 @@ static int ov13858_probe(struct i2c_client *client)
-=20
- error_handler_free:
- =09ov13858_free_controls(ov13858);
--=09dev_err(ov13858->dev, "%s failed:%d\n", __func__, ret);
-+
-+error_power_off:
-+=09ov13858_power_off(ov13858->dev);
-=20
- =09return ret;
- }
-@@ -1795,6 +1876,9 @@ static void ov13858_remove(struct i2c_client *client)
- =09ov13858_free_controls(ov13858);
-=20
- =09pm_runtime_disable(ov13858->dev);
-+=09if (!pm_runtime_status_suspended(ov13858->dev))
-+=09=09ov13858_power_off(ov13858->dev);
-+=09pm_runtime_set_suspended(ov13858->dev);
- }
-=20
- static const struct i2c_device_id ov13858_id_table[] =3D {
-@@ -1817,6 +1901,7 @@ static struct i2c_driver ov13858_i2c_driver =3D {
- =09.driver =3D {
- =09=09.name =3D "ov13858",
- =09=09.acpi_match_table =3D ACPI_PTR(ov13858_acpi_ids),
-+=09=09.pm =3D pm_ptr(&ov13858_pm_ops),
- =09},
- =09.probe =3D ov13858_probe,
- =09.remove =3D ov13858_remove,
---=20
-2.54.0
-
-
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
