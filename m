@@ -1,126 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795991802;
-	b=EPaz+IAeMEL343cKVzqYRzwdGqB2T5SlW6j7s6DTch8wCCOdox28BKBPIJ9AWPtV+uaL
-	 3Q1i8cXWuQhwPy3uN6lPURJUNMNUo8hcKyZRo0x6bgKoxw6uaOKNhTSNJbHo3X9yhlkk1
-	 lg4M1h9euP2WLB+OrA3Xt4xVW113z7E/ydqco917QAdo8Y6ZdA8kCC2QRsvgMqyRrgX9m
-	 kXSzNTU8i5VMaM8554JxXtNuXO3bC9ErEudeg5WPvMGWsXe380K5EGFr6RQsn8WFAMSc8
-	 DFZvyWNCqz07+WxqWPMJOZAeOXpX7Bopmjw+M0blPAfniqAsS9Qc+g2rODNK8GDT7eg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795991802;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=;
-	b=pYtVET3ihOqd+nr3efiz17IWQkOyBVRLmpRqak1o88e5jWNGBZOlCIlGzzWgyaJsIbra
-	 eEmkEnkNJn83v2Nx6u33Pu/g70YHq47YIOyxbfywuhhR9x5hh2gl20ru8LBuWN8XpeWt9
-	 Id9VJ6jARwlFmOFrkWyCKkpsx3+yRrLMZqInnywVtw053V642J11vMpP3SybanYimk0D7
-	 YfkZPc8fN2f3R9s6smu/dKa7VjVy+jFy8DNxqIVPCCQSRVKkc2QHJf8cpHNltCnr00WMk
-	 HAuHc17doJLwgKfIr+bRBUlU1VC/NDrC/tqF7j2b2PDVXJgG5xhkuoU/BypPpXH39rA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cbannister.uk;
-	spf=pass smtp.mailfrom=cbannister.uk;
-	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795991807;
+	b=HbKQabpyKOoLfLMzJ1YZOQ7RjY+aiFCKV/GXgbUCENY8TkkMExXzuH9OL+de1MU3ne2+
+	 5hpsFlYA+70cmkui4S5c7bwQwvhn/USe7KOPmhV18IP1RbwUJ/84gRThRq4/CxiK5Y5oI
+	 Wcw1VsUz21Iaduc4htHMOoEkq6NvQQN00uYM6MgUZSS5GTNEy4UnUL8OXZ4OCKPTqoapl
+	 uY8kViMhnhPRi7YH3dXdfaJJuCRcocfv89MbOF5Q1hnxIkENioNWVSgE3CwOJlaOGKxHK
+	 GoXkwsmsD2f37PNjP6PQSaMxbB+CKYpth/OEahYdJ0xvD1d8qvOSK0E6BUNl8vn/fSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991807;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=nR68V9VdzqIyny3Lc0HOwE2ibbt6Mgvg6P8KR56G7vI=;
+	b=txSpKxAL8Y/3JqMvMSm/sExvY0HEsChuJd1zeQspQB41EEeQJdVvTu8znChIFVu8YrsP
+	 dBmnXh5RilajTOAdNOwWmD/lvq/zjdi+iBSomrHPuCX3MhNiazZ9XWnnsA3L1bzjY3jAr
+	 92kH9VTGT+Q8vs2xlFv4XRvPJP2Ri50OnGuz9QJBB+NVoMdZMN4PBiTy29nr2dGBtp7gI
+	 Q3bfQrbn3Ub78bRgkPiryRmw2SuG5kF8kvcEPyYa27P5OYH8UzaBrkou8UI2SK8TSXofF
+	 sx/3zMHb01MKsgIvgaAIj1QVBOdMWBync4krBoPEAxMek13hXSrkfKp4S9rOhadAu5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="2ktOk/sq";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012010.outbound.protection.outlook.com [40.93.195.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8332B606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:36:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8332B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C2E606A327
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:36:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C2E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm3 header.b=GClABYiz;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eu1MQ8pl
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id A7D3DEC0ABA
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:36:40 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Sun, 29 Nov 2026 17:36:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm3; t=1795991800; x=1796078200; bh=qj8dhSF9Qd
-	/QoV2avVmtqyt0sk2gleWc6V91YNfSdtc=; b=GClABYizgSwl4kvUbPIXcLHiHs
-	VgSzhz+SKls5UTtX5cT5oKyQc3G/T3dmJx9HLPFjm2L+XBop+4lUB2xc57syTcPp
-	6tFLn9Ts+Wx0irxiF+Y/0Yo9LaMI13rvlDvQo3ZM71bx81AT5qE0dZ6iuSmznnd+
-	WWkHMZ+X/p8nwemKJksTAbBGThwyoyyDtH6OgJW2BVg5vMCAExh+VKLTB24Sh2PN
-	AmI2yuVxrf1O14MhaNldU2zEY65iO/f6QF3y0QMQtn6Zr6SLec+GsjwY8ul30tAR
-	CbBa8xu5hP+smFd1jWZ+SSC7WsLHzfGkGBEvyYuD3tg+krOjCKBQ3qFyNIhQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1795991800; x=1796078200; bh=qj8dhSF9Qd/QoV2avVmtqyt0sk2gleWc6V9
-	1YNfSdtc=; b=eu1MQ8plE1K901rNPsFJKrmPjpykppsniOCdKMrpT44rUBTsd8y
-	mQDiad+9e9eRR3pECKSff35bnHtRiwimZaEJkRXxFFfT4tS1uoqHxtSyZAZC9k+8
-	bjGXr5+sXooY/u22T1HrHlcAQsIz+ukuBEMuHJVYnXApGLl6Vh6ypMs55XzslyQP
-	Jm4qxSCNB1IOjN6DnaB3TR6b9r9JlA9veVkqBVzxM98yfW5vVNJlM4tbKSKpI24K
-	AwFflvCVK6OAgWqzGhqxCWiVJq7ciZsU53TVoi/vzaFWTn0naxPwu+PJW24aK3GC
-	KB8rV96NtNR2WGHOATT0rCxsq/9216xFEQg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=cbannister.uk a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795991800; d=cbannister.uk;
-	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:VzRqJbBNo3UnPCjBCsMFLVYgvedvtVW68zVnsLiHvshLn1Y
-	z93iwO8e/pKVtQpW6KQfdG/xhGmgKngH3rBDTzhRyZUl3SwYJzHEEC0msVujQON1
-	BnK73qG/MlS1WGi8FuRHwvZQAybfv4pPRUGyzJlAj9wFRgyLdnCakkbGDQDcNib2
-	8Kkx5up7vk9jbS0pmkeqmayk6Nr+Xgg1f86myFV7AtikklCdQegXPEROcZpYWFda
-	eYnBCyG6cg0VkEJ5AbPp2fOI6UskHa+22yUjbpvobOjF7G9cbTnN1NmUeagTjsnv
-	+wDf5yO4Ja7VsgnKY9yh542OY0HZET5qTXPEgbw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:E5yoAsI8Cwd6mr7xLPh2/ozp7ibn5I9vGzs9mIJp11A=:tuXPFvgmoPMhB6Mg/1kRd9SnL8rVC1pA6RO9i8RRynI=;
-X-ME-Sender: <xms:-KgMazQySAMaGGkRQq1DnvSBN32OM64zkHyvMFpgeKCNwBzxN2vjgw>
-    <xme:-KgMa7KWMvVo_A_CVln4WixCitB2Z0xJZeDKy4A3W2eUDjtlXlm8R0n62SHV_YBkR
-    W4L6TuN_1gWVmayg6lsF2C5F4RfWhBfiyAo5YYJAH82yOc1Yfy1Uxx6>
-X-ME-Received: <xmr:-KgMa1E39p7Fv6eg4F4HYHTStykDAxgf-elTyoj-amy-8rYVYJ7cmqpIIvAtQ8l4WRT61UFliD7-0ezzf5E9Hr7QpJJ39o7WiRtC>
-X-ME-Proxy-Cause: dmFkZTFp8+U4ZPNXtVo4/XFRY73kihlQyRSGo6RHccqTXw3cW8Coe2i2vOsgn4nQtZT47R
-    y/RKSx2OsoPcuqTEWuyT1c0/8qv5IRz3mHMDXzPftHxE6BosenyFYF/SS/B8lmZSmVapNd
-    bm7PrSk8z/oxZDqkse9iJTV9nVDQGjgcEGVTp87JsQMGtIfbl8gaYuVVAUEgFzW1dIih8d
-    3f5j+KNvhV8SLDBT+O8lbCACk5pUnZLd9toXqq6t1bbzwajs9A3ikLJWmrRob897Qh/2Aj
-    UNRlGtsI3/Ot0aaqYsFNXZXJz2M8h8qpBwENau/VbCyOT8NDdUIHVh7dUzeQhVItKgI1BE
-    I0t5Tik7Vm5gqJOXy6yjhUhYW2r6NiRgdq8+WDkGW8k2rLNHUDb3za2FQxTWGIgS2+urWH
-    07bUXfw4Edt5CNJyZQJ8vAREslmWvh8pd6fyP0ACXAd32CoIg2KN9dcYQMQeeSQ2bCOv0P
-    iVbt5D9x6xVCFvaWRXL73S8wBGOo0ZbLmf2ZYPq2cF0cXoJdKLLYDPiDAEtnqgzHe3TPxz
-    D5UMUEWQj0kheRPDu8K6yxMvjIrCuU5ub/vF2KaMljA8fBAy4usSXkdDpZBMkwaSDJ9dkk
-    BxB9ymDUiUuvq2sPS0vhOEZZWjgwxzkwhD3yNm9nwMDHAmGMd5rQ+y82sY2A
-X-ME-Proxy: <xmx:-KgMaw3zoYbnos5ViVYIURApnN3RqsXbU_EaTqzo7dSlOtGx1jhdQQ>
-    <xmx:-KgMa1I1OMJDBvtgKDAs8yXK8U5l4kxsFqXPexkLcwNN8U-c0uG4EQ>
-    <xmx:-KgMa92rGIMMHUVMGtP8SnBs_EVQhaTpuBsR_76PYTFiev1YAY1dSQ>
-    <xmx:-KgMaxmek4vxhgganSv_lBhZf7Qlhyj2nf5n0fXAPUrzc7kd5Hvstw>
-    <xmx:-KgMa7PQH1T3VdK176tkJBvGJdw7xvgsyXkXDsjW-M-hoMj92pIrNEfJ>
-Feedback-ID: ic4a04a9c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 17:36:39 -0500 (EST)
-From: Chris Bannister <kernel@cbannister.uk>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	netdev@vger.kernel.org
-Cc: Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/3] rtnetlink: build full rtnl_getlink() replies in one RTNL section again
-Date: Sun, 29 Nov 2026 22:36:25 +0000
-Message-ID: <20261129223628.2167924-1-kernel@cbannister.uk>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2ktOk/sq
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=SS0bHFkcgowlisr177PeDctnAjwkG77nFMLmRDXFIi+UWet09xT9e5hxtp0WsQITbTvi3KWtt5YHaOy7mR+ZT9IWByepao6JuFMQLuetxYaZkP84uhPUuSu29cYKw5axMtLL09VRSFcCH7W2K3bZrEj8nm6GNiw7GZx1XmnIuloDUR1AokfkTb637aqMLjVYyiWgil/OqZReFjk4LBWpzfOP62F7QjIKvPnek4O4TWrGV6TWlqdXQqz4VWWw9sWTj4Hyfr51R9RHhcduJVSMSqpy02scoSCzAXfsNuLvhn+ohvA3l8+HZ4BfN2olfADVePxfwZTMkfh5DXxG2uXETw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nR68V9VdzqIyny3Lc0HOwE2ibbt6Mgvg6P8KR56G7vI=;
+ b=KjlNyhN47NmwoQd2OR3faIMg65l4F8sFpWbzWhOSU1rO5ldkpQNC7T04nwtwe6kMrfkNsI1VundHMjN0RQ7xWBflh9bWDh/H4ElFpEZkSMxPWc3jlo69sLEfEhY/8uqDjIocJx06wbWJhjEzXsDoZVsv4LdSa14K+GvVUxFuUIyR8/ZkXRed3J6vNZfGbVPy0ZS4EemJxevIO6F7XSUlxFZWEgAiNIpOWTypACcBjekXLLFkHRzhkBq3Y1awIHYMiQIcqNsCByMJCll2RnbK2/uwDzYsw3F9WK5AZ8gsAUyaHEVWSVm5vIwpAgpomNwC99OaNFdHrqycOcuw4GfQ2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.intel.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=nR68V9VdzqIyny3Lc0HOwE2ibbt6Mgvg6P8KR56G7vI=;
+ b=2ktOk/sq9XF/tVbLyOv6Cgbrcb9kbFP+JHcuack/nXGJVUhosdAtDiQmyLuyAlA+Pxg5UwADcDwCSt27O0SW4G/PtIdOVw/R2F4DzbSMF395mocd3flySfFXbmHjELnbdiS15xJ8Y56r04Ln+EdBJZz4lluQ41fuKKj9rFyjoe4=
+Received: from DS1PR06CA0028.namprd06.prod.outlook.com (2603:10b6:8:23e::8) by
+ PH7PR12MB6420.namprd12.prod.outlook.com (2603:10b6:510:1fc::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
+ 2026 22:36:39 +0000
+Received: from CY7PEPF000000F2.namprd05.prod.outlook.com
+ (2603:10b6:8:23e:cafe::1a) by DS1PR06CA0028.outlook.office365.com
+ (2603:10b6:8:23e::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Sun,
+ 29 Nov 2026 22:36:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY7PEPF000000F2.mail.protection.outlook.com (10.167.247.150) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Sun, 29 Nov 2026 22:36:39 +0000
+Received: from BLRKPRNAYAK.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
+ 2026 16:36:34 -0600
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+To: Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, the arch/x86 maintainers <x86@kernel.org>,
+	<linux-kernel@vger.kernel.org>
+CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
+	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
+	<pawan.kumar.gupta@linux.intel.com>, K Prateek Nayak <kprateek.nayak@amd.com>
+Subject: [RFC PATCH 22/27] x86/shstk: Save and restore shadow stack pointer during kexec
+Date: Sun, 29 Nov 2026 22:29:47 +0000
+Message-ID: <20261129222953.9124-23-kprateek.nayak@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129222953.9124-1-kprateek.nayak@amd.com>
+References: <20261129222953.9124-1-kprateek.nayak@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,78 +112,112 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F2:EE_|PH7PR12MB6420:EE_
+X-MS-Office365-Filtering-Correlation-Id: ab2ab2d2-1fa2-4b76-053c-08df4e693bde
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|5023799004|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	eKjpj7QLNpBNR2+sBl5/ieytKggfbizUadotJAxzsSPoE1WMqo15+OLOXeVfJi2BbQlpzKSyp9L2ayBHS8IhVEmRURp44bZlatunZ9sqy0xXODwiXMw3mX+yAD5mBaNS2aQRLJRZAzCjWmbGBc6FIoNN7XprrhhA0YvplBofOiIvTXkpECHJM3aapwWeXunN1yjwADS6Gya38vjcxw0TSD3uYuAJaSmw4R/+alTrA58kQN4HotEtU1LYXtZTv0IkWQA4OuQhTVnkz3otNQ4CIGB71WcZIPX+ZeJPqNTKzKvHpR1KrvIuGIi+hTFJ779cQXxQbh7dAJ9lqw7vUrwxOG8tlasMEfXYZ5sRr3PlaQvLqQD3xG/aX9yoOXTq9nl3YZhPwqmSvC06e/M9Xg7rD7wIK5joioaNLJEmEtR+S1oZKP4GFhsAKTmO2yxL0yqgf7c9U99xjK0l+5Xm/tUe4Gc7W+rK7U/jYMjehqHrYPzO0Zi6q+Z0iYZLS04k7e2dypJ1EkV4mxsPYoTZCuxGqrinGVyUVoOzTGh8yX/vCvPA+4XAKt2r8oCb6P/AmS7goQFKBiylS1YakeZI4LDt5Gmsmh1Ai9JrsoSbrih7YB7zxOcMlQU377wBsseOEWUNYg+Oixg07tpAzKrQbjlX2/q8iF6jtQKDHsFQ059ujz8wJJiZjD/5nYpkGqS7TWNzOI2KB/tb6wLr+JTBBehtgQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	6aH34Jy8ZYCDCpkNHZMGTqs+p3rxfAP18whSKIJl9YTj7i1/pc8byfQfPGdyj6kFJs40gfz8Wv+RuGOD7qxzPAU2jC6NV8sE0K/TYom+4skhABDbyOO8CoeujenDUSC9JypEdTXxZXqd9hX/Uc6gBtmHCiR8T/D1ZSuNRnAhrz/GdOltGFZy80wHa9TP+Q/WPSaZw3E91VmLf6S/pCZ1O8HF2yHAqRT9q8kQNeYnBiabCqIEfPlgyDrW4WiwAoLn1AXjFjVCIxqyj6G/99z0ZbiXg0F/2ewbOg27cCflgVtskKZTQqf5U07oLN1QVxS9kypLToYFtAY2EGqQvNeFErmlhflOl8BTUoDuLHwyAJ5b4ppMu216bVFI5l80P6A/SiGB0gz5yEabaK7suvJBgbAtVJUtv9VrN1VGvABoeFluGScDnmFPBWA/bvXUiAnU
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 22:36:39.1960
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab2ab2d2-1fa2-4b76-053c-08df4e693bde
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY7PEPF000000F2.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6420
 
-Since commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
-rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), an RTM_GETLINK request
-that still needs RTNL looks the device up before taking RTNL and sends
-the reply after releasing it. Both gaps are reproduced on unmodified
-kernels:
+To support KEXEC and KEXEC_JUMP, save and restore shadow stack token on
+either side of relocate_kernel_ptr(). On regual kexec path,
+disable_kernel_shstk() from stop_this_cpu() will disable shadow stack on
+APs after the APIC is turned off. KEXEC_JUMP would disable the shadow
+stack from the offline callback.
 
-- A reply can be queued after a link notification built from newer
-  state on the same socket. systemd-networkd applies such a reply as
-  the current state, which is consistent with the VM boots where this
-  was found: they lost carrier just after gaining it and got no DHCP
-  lease. Reported in
-  https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/.
+restore_processor_state() populates the CR4 and FRED exceptions, RSPs
+and SSPs on the way back - restore the shadow stack token on the way
+back in machine_kexec() after the necessary FRED bits have been
+initialized.
 
-- A request by ifindex that races a move of the device to another
-  netns can be answered with the device's data from its new netns.
-  Reported in https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/.
+APs re-enable shadow stack when coming online in start_secondary.
 
-1/3 looks the device up under RTNL again for requests that need RTNL.
-2/3 sends the reply before releasing RTNL. 3/3 adds a deterministic
-selftest for the netns case, which fails on that commit and on
-v7.4-rc4 and passes with 1/3 and 2/3.
-There is no deterministic selftest for the ordering. A single-patch
-version of 1/3 and 2/3 is available if preferred.
+Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+---
+ arch/x86/Kconfig                   | 4 ----
+ arch/x86/kernel/machine_kexec_64.c | 4 ++++
+ arch/x86/kernel/process.c          | 1 +
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
-One point on 3/3 needs a maintainer's judgement. The test holds RTNL
-by making the copy_to_user() in SIOCGIFCONF fault on a userfaultfd
-page, so it rests on dev_ifconf() copying out under RTNL. I cannot
-judge whether a test that depends on that detail is acceptable; if it
-is not, 1/3 and 2/3 stand without it.
-
-Each patch states how its bug was found and how the fix was tested.
-In short, on v7.4-rc4 against v7.4-rc4 with this series, with the
-same config, host and binaries: the ordering reproducer nlrace.c [1]
-saw 8 to 20 inversions in each of five 60-second runs, against none;
-the netns reproducer counted 47 foreign replies in 20,000 iterations,
-against none; and a lockdep, PROVE_RCU and KASAN build of the series
-ran the reproducers with no report. The only modified kernels cited
-here were diagnostic v7.3.6 builds with an inserted delay, used to
-confirm the effect on systemd-networkd boots.
-
-AI assistance: the investigation, the reproducers, the fix, the
-selftest, the commit messages and this cover letter were produced by
-AI tools directed by me: Claude Opus 5.5, Claude Fable 5.2 and Claude
-Sonnet 5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via
-Codex. Claude Fable 5.2 designed the fix and the selftest, and
-gpt-6.2-astra reviewed the fix.
-
-I personally reproduced both regressions on a bare-metal machine,
-reviewed nlrace.c and the fix patches, read the selftest without
-running it, and read rtnl_getlink() and __dev_change_net_namespace().
-
-[1] https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c
-
-Chris Bannister
-
-Chris Bannister (3):
-  rtnetlink: look the device up under RTNL in full rtnl_getlink()
-    requests
-  rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
-  selftests: net: test that RTM_GETLINK answers from the target netns
-
- net/core/rtnetlink.c                       |  73 +++--
- tools/testing/selftests/net/.gitignore     |   1 +
- tools/testing/selftests/net/Makefile       |   2 +
- tools/testing/selftests/net/config         |   1 +
- tools/testing/selftests/net/rtnl_getlink.c | 356 +++++++++++++++++++++
- 5 files changed, 405 insertions(+), 28 deletions(-)
- create mode 100644 tools/testing/selftests/net/rtnl_getlink.c
-
-
-base-commit: fad0d57b12f6979bc0127f0a4f704c6d7177ca78
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 4f5097fdd365..c101f7b23644 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -1907,10 +1907,6 @@ config X86_KERN_SHADOW_STACK
+ 	depends on VMAP_STACK
+ 	depends on AS_WRUSS
+ 	select X86_CET
+-	# relocate_kernel() switches CR3 and CR4 with a shadow stack live
+-	# and uses "pushq $0 ... ret" as the handoff into purgatory. It
+-	# needs S_CET.SH_STK_EN cleared first, which nothing does yet.
+-	depends on !KEXEC_CORE
+ 	# __efi64_thunk() drops into 32-bit firmware with LRETQ and comes
+ 	# back with LRET. Far returns are shadow stack checked and expect
+ 	# a far CALL frame that was never pushed.
+diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
+index c3f4a389992d..e18f7d292d62 100644
+--- a/arch/x86/kernel/machine_kexec_64.c
++++ b/arch/x86/kernel/machine_kexec_64.c
+@@ -386,6 +386,7 @@ void __nocfi machine_kexec(struct kimage *image)
+ 	unsigned long reloc_start = (unsigned long)__relocate_kernel_start;
+ 	relocate_kernel_fn *relocate_kernel_ptr;
+ 	unsigned int relocate_kernel_flags;
++	unsigned long shstk_token;
+ 	int save_ftrace_enabled;
+ 	void *control_page;
+ 
+@@ -399,6 +400,8 @@ void __nocfi machine_kexec(struct kimage *image)
+ 	/* Interrupts aren't acceptable while we reboot */
+ 	local_irq_disable();
+ 	hw_breakpoint_disable();
++
++	shstk_token = disable_kernel_shstk();
+ 	cet_disable();
+ 
+ 	if (image->preserve_context) {
+@@ -461,6 +464,7 @@ void __nocfi machine_kexec(struct kimage *image)
+ 		restore_processor_state();
+ #endif
+ 
++	enable_kernel_shstk(shstk_token);
+ 	__ftrace_enabled_restore(save_ftrace_enabled);
+ }
+ /*
+diff --git a/arch/x86/kernel/process.c b/arch/x86/kernel/process.c
+index 7b3a9f112451..357c815d4522 100644
+--- a/arch/x86/kernel/process.c
++++ b/arch/x86/kernel/process.c
+@@ -902,6 +902,7 @@ void __noreturn stop_this_cpu(void *dummy)
+ 	set_cpu_online(cpu, false);
+ 	disable_local_APIC();
+ 	mcheck_cpu_clear(c);
++	disable_kernel_shstk();
+ 
+ 	if (this_cpu_read(cache_state_incoherent))
+ 		wbinvd();
 -- 
-2.56.0
+2.43.0
 
