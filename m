@@ -1,109 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912249;
-	b=Zz/+Dg//tt2jjGI0OAEJ5lUfeNtu0F2uly7BQvCBbDEsduIMxQlqT3aMbeF4RDNOtnhv
-	 Dj+d+maydrpES9GDydgJL/3JyW2JTfivNQqapmd+GPPPGHl0FpXnpZifEZ8JIHj21Ktj1
-	 M3Fcu/j81Npw8Md8JCenGcYxWjK6xISPJV2Q+RgeFwRrObT2OahV+D1p9UHx4gjDIPrxq
-	 yxMURA4vsQAcE4BPzQrw2vlqYdvpfDztDpaLs7mGmF9ByChQO9D19x2lWjrKWZZxTlx7g
-	 mE8MUbdit0zSqofPwYqPe7pSiKPH5/OTclzLYDCwwse2py3v233gr2v2xl8h1brUEDQ==
+	t=1795912431;
+	b=XmQ4wrCsZTnC+C6mKySA3qz3TBnBNHzborJ45lYuJB4QUxte0bloHU5QCSVXIltjN+/L
+	 sS8c9Vzv8VEtcc5cloGTvXYY2hZVDGd9ETIvH6Of/vJM3ua6FALWfdGfqFuiyixIiV+8l
+	 68Bk1bPamyLujka/Cc6I016d3W3FkZM7CsoaEfYEFF8Y95SIERSFFdXG1qZ9dtPht05IH
+	 //zrhEhZatB6QjwXjG7bloJwcNPuO5Fqrp9aEBEzN9COTcx+75i7PUgmwi68f8Rs+EC4F
+	 xWZ2PJhs4FRHzZTTb71RE6pwDIDCqEoMSW0qskGPYDWOCD1uusph71UuQAQHp5iYuNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AYdYmxR+bGS0Ju24jf7nOBGNLEVw+0tOxZ3DXtRDmeo=;
-	b=SZ43ugbZ8V0OvnN5ZrdUcxZYhoy8ZLpY4re0h4aJVjjxePPupl7aYAEoNdg9O990yNUu
-	 ivjWzXiMF0PTs52UScO73xolXyPi1CMmVhi0/MQhFfX//7fOjqEvfMvpeqwXDOXrSXjVV
-	 voT3oJ+rHHekiDIJo8u+f6O/9KQKjG+cwHm2NNBr0naftntzitT7lx7AufAD30ZYusz4u
-	 u+mMOz9MSEKRlZqFlLRvKV9Eat9ovCXvtr2zH3fHpKI+FhLfdXWUayLFJU0qFh6Dzp8hU
-	 ZwAM9yCqm2NP5+24ZEAxQzNmubLn8gDDmcS6jz5TR+F3lUMDiWeOcsAN3PFuCF9NRwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912431;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=kiWvKzf741yKnVba+haDMgjpjnGE2jUPhf2WrV3ToNw=;
+	b=ZlYJMxFBDvDBavGAHSsMPBNi0apMCthcAZI5EZxapUF9dSC4JCm7fDCP17symXLtJpoF
+	 auG9fFcmW5F5ddDAE/tY+7yckJIFSKuqavgmgz3BQUDDD/AcbICt++Dp9zlcL46s1k+yF
+	 KNIO7w09a847yH4w1JdYE/wj+/hSwYj94Jko2HHfNCqgr8FsxeFGPiPDgZfat/vbtfB2N
+	 QC8WFGHUAiS/TWbK9DMB3KrTJVmJjPMLfac4KSQYtMive+rAhjciju1+xRnfN1Rw1idYT
+	 nyTAD8gDTCwqYGePZHuphLc/oLzseXSBBW7hnir+LOvapZuIiZq2YdWevstLZy1apfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PNFauSxa;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=PyAq4iRw;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A6E606A321
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A6E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905BA606A31C
+	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 00:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905BA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PNFauSxa
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso13055956a12.3
-        for <linux-kernel@vger.kernel.org>; Sat, 28 Nov 2026 16:30:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795912248; x=1796517048; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AYdYmxR+bGS0Ju24jf7nOBGNLEVw+0tOxZ3DXtRDmeo=;
-        b=PNFauSxaKCiuqrEe4FGvDUNofXTMXw927TYnDJKsGIWoLkhbFKEr3unyit+2xg3Dib
-         oxI16AwIJOtFdSEOuzPtTbOJH/rOIKMsHgLrgAPb4x8oXogiJQF/z24Yc7R9M6ml5+LA
-         jPQt5l8vXQtSyw3JE93rMqyx5nqLCxGmhg2swdUd/MbyGFI9hwwgQD1f8e6qy98dJY8G
-         WneXm3Q0Mpt8idOsQv0NQ7Kjf+Rga3ZtFo5UCJcfSrDB+gTMfwxM0CkN4GGa1zwm4xoV
-         kav/LOa1J9pAv4H0rTK+yWaksLDfwk9vYK/MoQshMqFSTzMsuMAJk7DsNBUFF8fi0PPL
-         uurQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795912248; x=1796517048;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AYdYmxR+bGS0Ju24jf7nOBGNLEVw+0tOxZ3DXtRDmeo=;
-        b=pzG4IeXr/gbQ1rEnNMBnpcEVoSy4AEPk2aIw67waVqaz+0blWy0N6G6TCRco27yYKV
-         jheGJGuQAtjeYpMOObgTWgkqtyLgmT4e//dZMx7kmXqSerZxuSBfswqmTH0dJuCLlgF+
-         B07M4wnvFzL25m0W062aRYhLFr5ZSIEPfOPKwVULObqj4C+JPOZB+4IQrNjE9HGR1d1L
-         lrAchOMks5Ri4qGf9eJa4sEZnfeOVmAQc6rj0r/xGESn4DDkScDSxuXezsPWrDMnl4+t
-         N5JyFRCGTN8cr894EbRINkJGaUcht4zw45SsJdmnEz6JR5wIqlwoYuzAHtSS+p1KPoIf
-         NEHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHu3dBvetwTn1XW3eIRYfZcX2WqRYn2+JbvDjzu0SQP1ndZIlDWmF6mpOiQahJEEKfmHRQCRDg/aCdhvsw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Y99WT3Qxohm2FVd9weQtCCiejZI3whiRSBKoZ5vhhEZBDoPtO
-	dmV7QUh/EEM/bTPw15+AgDyXyB0g0Fy1iHpqB4lPa+aengvvMkB8Chaw5coifHxvCA==
-X-Gm-Gg: AZFdTZfGe+bxlX7z7+av646n4g6JWNUDOHytPjHjP/+y/AgYH1/sI9I7i0q4AQeNz84
-	FTwJiFqMCH02vIiYEgCcAO3xNpjStJBiWKsGF5R3ZqN+J1TkCx5vhI6WC1Me3ikLg1T5TZVXefw
-	KMx0j0h+6TzDCzLXcdBsSVD6Ik3P3LOjB2b+p+RIYnkvHc+rujUOZMREBz6sa/ixbOCSA4yGFtT
-	p/o/yiyzzu5RCi2VfsuYy9C5eGei9KGhctd7ZUq2g6Z9MewJZlpXmCs5ERpbBTdpSHL8izK/Ska
-	bVZwGxmwHawbQ6vGyQRRiYNO10TjYO2FzY3ryR/bjFQXV2XbFiTN25nko5Te4AOep2daAEhtX2M
-	8498dLNHagHI51rrtO+zDHAtYPUw/FubvZtDCv1A/AEyYv0J55nHMdmZrpcIhIj6HXMrxnQDwiA
-	NtZT0FxiT8pa5xgVti6jLmZ9fq7cvbeKXjTxM99fGHJ1O5RMsz/G7UHbc+CDaC1gjdl7ktOmKyE
-	LN81ozgKVhgJdYkHA0LrjcxL3GE7ib58W+PByCMlq8qh2qdEh8w0hc5gKnd/a2sQ4PXd6ekmTd6
-	PiJNYfG4IdQy6QbNeybdLY6kv/v8LyYlmw9Ai4QLFHRg6H+A7tKhjZvT7EWCBfQm6PpkVrFV3SC
-	og3/r1yy3zJbFarmPkoG/n5PGk0a2ZkXI184ObxNXjIBnWCleYcJfqqZWaYebH/2qCgcwiIcToe
-	ir6QcZis7LYwzQGpiL3bNW6v6paRg45BRd5O704tZHa6i4mPxEyui4hLsgv6wykbCF2dhHkl/xF
-	yGXXHuwftnHXs8Q45Ov8KOYRmLYZkwmmHS40OpmD2r3Wxgsc5r3bAOFXMmX56xEOBlrCl2aqE16
-	Fkv1NtQLC1EP
-X-Received: by 2002:aa7:c690:0:b0:6b5:9849:e335 with SMTP id 4fb4d7f45d1cf-6ba37c7c3b2mr15831814a12.1.1795912247771;
-        Sat, 28 Nov 2026 16:30:47 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb1ca4ff7bsm5891713a12.8.2026.11.28.16.30.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:30:46 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Felix Fietkau <nbd@nbd.name>,
-	rameshkumar.sundaram@oss.qualcomm.com,
-	vasanthakumar.thiagarajan@oss.qualcomm.com,
-	miaoqing.pan@oss.qualcomm.com,
-	mr.nuke.me@gmail.com,
-	rosenp@gmail.com,
-	quic_vnaralas@quicinc.com,
-	yaojiale02@163.com
-Subject: [PATCH ath-next v2 7/9] wifi: ath11k: take TCP batches as long as GRO builds them
-Date: Sun, 29 Nov 2026 01:30:33 +0100
-Message-ID: <20261129003035.214349-8-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129003035.214349-1-julius@bairaktaris.de>
-References: <20261129003035.214349-1-julius@bairaktaris.de>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=PyAq4iRw
+Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
+	by cmsmtp with ESMTPS
+	id XKhfxs1L1AR1iXSrWxKNyV; Sun, 29 Nov 2026 00:33:50 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id XSrVxSrw7Gh2BXSrVxcO10; Sun, 29 Nov 2026 00:33:49 +0000
+X-Authority-Analysis: v=2.4 cv=Aszu3P9P c=1 sm=1 tr=0 ts=6b0b72ed
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10
+ a=oBGSyr-UrL0_s_d6Or4A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=kiWvKzf741yKnVba+haDMgjpjnGE2jUPhf2WrV3ToNw=; b=PyAq4iRwpGcvS967F1tzw83JWT
+	ShRop57IUditdTx9PqTiEcdd2B6autLziCuLc6+V+/ovAn6iwQzVtnMBR89zrR79vDhmwGxCJDXbJ
+	SHshKDkt7sv/m5yppy2LYtFjyEqHyC0PuMlGqoH8Lj3oMGu94aEPEMzwQkSt6kfVCY1/XwNcbraEh
+	QdjPoQq5sROCisCbMIBJCxkrVsIFRGjI840MfezZYM4Y6fMAy+UPi+bFmP4JGO8ghf+54Se+s3EeA
+	iXeK9ALlxTv7fnrXrYl6Tqajpg1LHaaMuIdL/pDmeV2b1qdifXr7ZgV4MhuC3JZBkdOPrinqRl/Fu
+	8WAu7cAw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34068 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xXSrV-000000030rL-0MOE;
+	Sun, 29 Nov 2026 06:03:49 +0530
+Date: Sat, 28 Nov 2026 16:33:48 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Tomasz Bojanowski <tomasz@bojanowski.me>
+Cc: linux-hwmon@vger.kernel.org,
+	Hamza Mahfooz <someguy@effective-light.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] hwmon: (nct6683) Document manual mode on unload and
+ MSI-only fan curves
+Message-ID: <cba0defc-b9bc-4cf5-8a5b-f7abbe9a8a32@roeck-us.net>
+References: <20261128205511.177514-1-tomasz@bojanowski.me>
+ <20261128205511.177514-2-tomasz@bojanowski.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,55 +87,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128205511.177514-2-tomasz@bojanowski.me>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xXSrV-000000030rL-0MOE
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34068
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfFV8VvS0TgfETuJ+33VOG2YN04rKgxJJVzMgl6CjQ78pdMFMR0UG6HhcHIBo0qD0+wALtgDOCoj/IbOAAhypysLam7sZnWJq1C57t8pTfmQAfS4Ltutw
+ ys/r+IKZ/ezJh4pIGs+lrdkhOSAMoL7hsruG+trVucaC1LMpg9ZHjB7jHHIwzGC5iF6Q2FFNqkBIHG0i/D2gBe1qDedTr+v9KGF19kY6n3jSorYR6YThRDcB
 
-The netdevs offer ATH11K_DP_TX_TSO_MAX_SEGS (16) as their gso_max_segs,
-but a bridge or router hands them what GRO built on the ingress port: up
-to 64 KB (the default gro_max_size), and for a frame list up to 64
-segments, where tcp_gro_receive() ends it. At an MSS of 1448 that is 45
-segments. gso_features_check() clears the GSO features of every frame
-with more segments than gso_max_segs, so validate_xmit_skb() cut each
-such batch into one frame per segment before mac80211, and forwarded TCP
-downlink reached the TCL one segment at a time under load, when GRO
-batches are longest.
+On Sat, Nov 28, 2026 at 09:55:10PM +0100, Tomasz Bojanowski wrote:
+> The fan control documentation has not kept up with two recent changes:
+> 
+> - Fan control was enabled on ASRock boards, which have pwmN_enable but
+>   no fan curve attributes. The documentation still says that the curve
+>   of each fan with a pwmN_enable attribute is reported.
+> - Fans set to manual mode through the driver are now switched back to
+>   automatic mode when the driver is unloaded. The documentation only
+>   says that the curves are kept.
+> 
+> Update both.
+> 
+> Signed-off-by: Tomasz Bojanowski <tomasz@bojanowski.me>
 
-The 16 is no limit of the TCL: each segment of a batch is a ring entry and
-an MSDU extension descriptor of its own, and a ring has 2048 descriptors.
-Raise the bound to 64. The transmit loop then takes a frame while 64 of
-the 512 TCL ring entries are free, and a batch keeps 256 bytes of ids and
-descriptor slots on the stack. A batch whose airtime does not fit the
-estimate is still cut by mac80211 before it is queued.
+Applied.
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
-
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2: no change.
-
- drivers/net/wireless/ath/ath11k/dp.h | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
-index a923ba792e4b3..1bdf2f564dac8 100644
---- a/drivers/net/wireless/ath/ath11k/dp.h
-+++ b/drivers/net/wireless/ath/ath11k/dp.h
-@@ -81,10 +81,13 @@ struct dp_rxdma_ring {
- #define ATH11K_TX_COMPL_NEXT(x)	(((x) + 1) % DP_TX_COMP_RING_SIZE)
- 
- /*
-- * The most segments of a TCP batch the TCL takes whole, and the payload
-- * pieces of one segment past the headers
-+ * The most segments of a TCP batch the TCL takes whole: each segment is a
-+ * ring entry and an extension descriptor of its own, so the bound is what the
-+ * stack builds, the 64 segments at which TCP GRO ends a frame list aggregate
-+ * and more than the 64 KB of any other GRO aggregate hold at an MSS of 1024
-+ * or more.
-  */
--#define ATH11K_DP_TX_TSO_MAX_SEGS	16
-+#define ATH11K_DP_TX_TSO_MAX_SEGS	64
- #define ATH11K_DP_TX_NO_EXT		0xffff
- 
- struct ath11k_dp_tx_ext_map {
--- 
-2.53.0
-
+Thanks,
+Guenter
