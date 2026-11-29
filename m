@@ -1,94 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961215;
-	b=Q7ub3lzKHEdd2WFw6Gftj1dQPJlZ4Kz47Uy4ahcpJf3pGh8Dh6eeDR0yVseQjTiy/pw5
-	 RK46CrXZgIR3SmgO5U7lcmIYPSnlTxuhVxTaercPD2/L1eEUR7XNckbgSESgYxn7fMBQj
-	 OREKYe1VWllmMUTKxqBpCqoP2c6/BaQPpFawn+9gsuwbbjMKWfjhBHrYOC389u+pTgkjS
-	 ZZ4Wg5RLeTbuElLxkMNSVp4sTtMmrEDk24OKb8s5+SVfEDyMgvIJRZ17nIQ97g4PDkaQn
-	 Mpcw+WnrUBp5r08eJel3OnKzgbSVqUnk+n73YPt3sKmfDJv8Q/n4l8NWUqZcYh7RLcg==
+	t=1795961221;
+	b=ah/NdLl+AaYNa6QBLL36wO+ECoeS5gE6jQ9b2flABND7geDDT75JlGoM9c8ZgLb34oWi
+	 fm2BefkQcGjQ+erMJmLFYwmJQNhgcqOfmA+3G+xQTmdSdM6rS16gZuOkUGDEnK1rnmwAF
+	 aOnRZ98j6biMbH4Rwp7M333f30F3g60gWyTbCXp2ifBlsDJqClGgS2s1OPKrPEbi5JGj0
+	 pBuEw+yvUPOxmwFq5gt8tB/56BRHgIIFTs3WzX16C6g+Eb3yTjTsCah9AASO9okrqFmhK
+	 9G/Zwduliq+mfKwQOAa0yPHKcWsZsy0L5Rx5kjJTnXvWIiAWuOrZvjxcAtFsBIa6URg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xWWXISWThF1jLJJrf2RzSl1SbomM0g/uqWUpnE+qjPA=;
-	b=ediqgkd8F1baMAZ/pYUoXwdOZgUm+hu8g5BrkuS1a9BowdJgW0aZcjw2ih93B/rJ3L6Y
-	 miP9y77RCVE0zfcqvcwXXsIghsP+/jinkl/KAd5wRMqhF0ERZRS2SbQhYqtz3NFhUuIgF
-	 vzpLWNbFRqXCewMvxJXnxBv8r2w6V0i0Ccgu/6yp/yEd3dJeZXLggTX+jLJhGNYvm9Tp5
-	 /eKpW/XlLmhq78ibU4zXC3TANPmzgJzBRR50PUAdjkrndh8IJIsxy3sx4G7Aqxxmiydzc
-	 0XL7JBEHel7DfD2qI6rPkoSmbY6V84y/V3MbCeU+jKwFl/HD/K8yIemc1PiaMo7usGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961221;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MrSbZYFLVLz3EG3uEQMV23LCW9CQ2AW01ailPLejfr4=;
+	b=JODV5g2GgeFYWEy8+qzANedKZWh6Kw3g3lmdSzuvyupwQ/HMkoiGANJB42QklEVYT05i
+	 naEe5Gq0uzT9T7WdIBt4LVLjjemeQ0kbr7o4UESFBDcu+avdneChmJsNf8MK0uwekM3Az
+	 ksgSMjM41Qfku6wZJLqACEeDyBWiPFOuyPHJ+1tPGqVm3FsUsEKIj6fRBq+Du5Fa+GjDU
+	 3xF76wQMWvY3CwoxcrXBt7UpRpl4YzhtPOKmkv1+cawy2oSsOCIuNh80hzgq3IEZy3XbF
+	 mY9REM+nziNndT4ZwSe32PuY1WJtpgQ6JlqicH9m/GBk8RN0ZbBW6g3m+5F/HLYeJ1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuXDk2Hx;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3EYZrRu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7AE1606A31C
-	for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 14:06:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7AE1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DDF606A31C;
+	Sun, 29 Nov 2026 14:07:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VuXDk2Hx
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1aefd1bf74aso5642677c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 06:06:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795961214; x=1796566014; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xWWXISWThF1jLJJrf2RzSl1SbomM0g/uqWUpnE+qjPA=;
-        b=VuXDk2HxiHeYMD5gIcsBJC9AoB/p1g1ADphD8RZfFkFxC6QjL6UmqDKOSg0vOp7x9F
-         72RUuBzV9FmK+Ljg2PXVh3Rthn9ZINFdS6CStctIEgTd9hFouCV3f1uzpYLWSMBH/Vwg
-         eFYJILOi6uFfXuKnvZd+6PZIoBDd/v9zSsOn7d7OyV39NbhoS2VW/SVntA0zz/l91uH2
-         IQPxwV46ZOzF74fZ9BAX73dZsXBRVzHGdEvC6z6+uegohxXTMzs1GWvu5Z+XnAVHtuZx
-         7vmY5pTmBT9o5AvMiBWfuzV/aEccZQZhVWKh16opmaAO3LyQTikN+oiz+llmtql1SJUy
-         XGMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795961214; x=1796566014;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xWWXISWThF1jLJJrf2RzSl1SbomM0g/uqWUpnE+qjPA=;
-        b=SDmvEkWbYZHPf4YyJDf+w4wcNNux0YExlJYogvHurFJmCLtkC4Wtgm3mAZ0uUQpJOe
-         1SQzXw14dZDq+x+cWUHQQgquG2S4cUQU5QzlQYqDZ8alxQR42uj4+VUmwyvdSYZO4m1L
-         6LC/R20OEwabW6o4YHaIUpjuGZVdj5/uTgaC0ai46KH/AfDc4tPWF6bLGYZROKTX5Thi
-         SArCrJi1pLkqmBkMPUWzM3ouV+bOr66th75lNW8Ev60pNNhtgAYfbDCH4vGLB9MYJGgV
-         fnTgPjyeMIs/Qd3q5aD5+0jV+KcB3wpsTDL1DFC8QsxawtSSO1fL71itphLCHiLHbpk6
-         Jlfw==
-X-Forwarded-Encrypted: i=1; AL+hErHBxDT4fenIBOzrTiMqFMjwnkqMv5Y7Q5ohllQlQkNMmcQxnaXW4OuzqeOd4m3j+Vpefgs1PXbnX5YBteM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i2wRibvej5wbg5iWMCbsU3DMhFixbVlEc3P3xU0sjtGV1SbDM
-	opIiFu5662n1/jyWBm+PUylF2KQwlLgEg5vLGQc1LIDTxTVOEMgmZT4W
-X-Gm-Gg: AZFdTZfyg7lN6uPRUAAwvzkmAlf2KWCeSZZFQLLh0/q+zg6D68nOfY71TUUnLFcTsCk
-	BjIWAqdEcgejYeVfEyZoPHI2XSy+LjMLdisr93oynrFdFvBGV46jAW41SY8vWfrFoXT9Acjt9Ys
-	ev+BX/N6FFs8Z+wrok+9vKfTlvC7jnAkYUPUk2AJ7J0yQy7SQzYSiWoujiplqcjgl9Buoe2Jrdl
-	PiDHk60K7Nj2U6+fb91mKGW3QPGzwP5og47m2AytefM/vZDP2fmqnsk0DskJVdFTpLRkKgJAAlh
-	Eu6jjYpKwPU3J/KDvXo0DM2T8gla1DNCq0OOPpu+i02fIuwywO+4D2EL4cks8/2JktcHHOQeuWb
-	eWnzo68rdeNnyAd/FXYXBXnJ7TyvxRziSPHeTJOliHfYKCank7+HuclWxJKVJmNs9XyIAK08aAR
-	J5hbiMDy77j83xxRDtXKdSIxUvJwfdp8wZpnsPsyRP6zl7srQ0Sf0FookidG6SgZxzRH2wdH4jg
-	r2E6AA+hHGmlkUaSTDn2PnI7F8FgYkU5WQQvjZAx66YsSI6Pa75SqXCMthqhRVItKxpBSaohiko
-	Tgjn65wOczomHzFRrrB02ONnbDoqJAXAJvNPG7n4Iik5pO9p28F5Yg5SjBiXwF4JeKs/1Bq5OHc
-	kRVqcnUGbA4Bn9ZFPQk0ztTnOILyEHJoeh7GjQw/D3kES5ZA6B1/Sv4ep0w==
-X-Received: by 2002:a05:701b:2319:b0:1b3:a8fc:6306 with SMTP id a92af1059eb24-1b55247e725mr26457795c88.6.1795961213927;
-        Sun, 29 Nov 2026 06:06:53 -0800 (PST)
-Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm71191594c88.12.2026.11.29.06.06.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:06:53 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: f_midi: restart IN transfers after SET_INTERFACE
-Date: Sun, 29 Nov 2026 23:05:55 +0900
-Message-Id: <20261129140555.651497-1-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3EYZrRu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551DF1F000C1;
+	Sun, 29 Nov 2026 14:06:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1795961220;
+	bh=MrSbZYFLVLz3EG3uEQMV23LCW9CQ2AW01ailPLejfr4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J3EYZrRub5ApOBxPSAR6Fp5QcrjuQmD0nVOV+GrMeCpzPLq2KnMEUFKgeZgWg00aH
+	 uTF688UjD8UsivDyQlTUiPE80xoGW7YVUTlEB/PC7rR3WfzmohZtIP4rR75QFqbwge
+	 4hJy7LWfGoAOn7ND11f9Xiv1WQPZF0Ha9R5pKD9w=
+Date: Sun, 29 Nov 2026 15:06:55 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jaegyun Lee <dreams200260@gmail.com>
+Cc: Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: f_printer: take dev->lock on
+ copy_from_user() failure
+Message-ID: <2026112917-starship-petty-26cf@gregkh>
+References: <20261129135824.450263-1-dreams200260@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,68 +54,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129135824.450263-1-dreams200260@gmail.com>
 
-When the host sends SET_INTERFACE for the MIDIStreaming interface,
-f_midi_set_alt() calls f_midi_start_ep(), which starts with
-usb_ep_disable(). f_midi_disable() is not called first, so the IN
-requests stay in midi->in_req_fifo. usb_ep_disable() gives back the
-queued IN requests with an error status, but f_midi_complete() only
-resets req->length on a successful completion; the -ECONNABORTED/
--ECONNRESET/-ESHUTDOWN branch handles the OUT endpoint only:
+On Sun, Nov 29, 2026 at 10:58:24PM +0900, Jaegyun Lee wrote:
+> printer_write() drops dev->lock around copy_from_user(). When the
+> copy fails it puts the request back on dev->tx_reqs without taking
+> the lock again, racing with tx_complete(), which adds completed
+> requests to the same list under dev->lock from the UDC giveback.
+> 
+> Reproduced: a printer function where one gadget thread writes 64 KiB
+> buffers to /dev/g_printer0 and another writes from a PROT_NONE buffer,
+> while the host drains bulk IN:
+> 
+> [   40.986249][    C1]  slab kmalloc-128 start ffff888024617600 pointer offset 88 size 128
+> [   40.986284][    C1] list_add corruption. next->prev should be prev (ffff88802afa9170), but was ffff888024ee6d58. (next=ffff888024617658).
+> [   40.986774][    C1] ------------[ cut here ]------------
+> [   40.986779][    C1] kernel BUG at lib/list_debug.c:29!
+> [   40.986795][    C1] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+> [   40.990506][    C1] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+> [   40.991508][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+> [   40.992428][    C1] RIP: 0010:__list_add_valid_or_report+0xf0/0x1a0
+> [   40.993076][    C1] Code: 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 a6 00 00 00 49 8b 54 24 08 4c 89 e1 48 c7 c7 a0 bc 66 8c e8 31 46 a3 fc 90 <0f> 0b 48 89 f7 48 89 34 24 e8 72 7e 17 fd 48 8b 34 24 48 b8 00 00
+> [   40.994976][    C1] RSP: 0018:ffffc900001f8c10 EFLAGS: 00010086
+> [   40.995575][    C1] RAX: 0000000000000075 RBX: ffff888024617e10 RCX: 0000000000000102
+> [   40.996356][    C1] RDX: 0000000000000000 RSI: ffffffff81a10b90 RDI: 0000000000000005
+> [   40.997138][    C1] RBP: ffff88802afa9000 R08: ffffffff81a092f1 R09: 0000000000000000
+> [   40.997917][    C1] R10: ffffffff8fcfa1ab R11: 0000000000000000 R12: ffff888024617658
+> [   40.998695][    C1] R13: ffff888024617e58 R14: ffff888024617660 R15: ffff88802afa9170
+> [   40.999474][    C1] FS:  0000000000000000(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
+> [   41.000346][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+> [   41.000995][    C1] CR2: 0000561c51e97730 CR3: 0000000050d84000 CR4: 0000000000350ef0
+> [   41.001767][    C1] Call Trace:
+> [   41.002107][    C1]  <IRQ>
+> [   41.002392][    C1]  tx_complete+0x16d/0x340
+> [   41.002839][    C1]  dummy_timer+0x19a3/0x35c0
+> [   41.003308][    C1]  ? find_held_lock+0x2b/0x80
+> [   41.003781][    C1]  ? find_held_lock+0x2b/0x80
+> [   41.004255][    C1]  ? __pfx_dummy_timer+0x10/0x10
+> [   41.004747][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
+> [   41.005337][    C1]  __hrtimer_run_queues+0x17f/0xa00
+> [   41.005859][    C1]  ? __pfx_dummy_timer+0x10/0x10
+> [   41.006358][    C1]  hrtimer_run_softirq+0x1c9/0x360
+> [   41.006872][    C1]  handle_softirqs+0x20e/0x9e0
+> [   41.007359][    C1]  __irq_exit_rcu+0x184/0x240
+> [   41.007829][    C1]  irq_exit_rcu+0x9/0x30
+> [   41.008262][    C1]  sysvec_apic_timer_interrupt+0xa8/0xc0
+> [   41.008823][    C1]  </IRQ>
+> [   41.009121][    C1]  <TASK>
+> [   41.009413][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+> [   41.010011][    C1] RIP: 0010:pv_native_safe_halt+0x1e/0x30
+> [   41.010581][    C1] Code: 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 0f 1f 44 00 00 eb 0c 0f 1f 44 00 00 0f 00 2d 29 f8 15 00 0f 1f 44 00 00 fb f4 <c3> cc cc cc cc 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 90 90 90 90
+> [   41.012330][    C1] RSP: 0018:ffffc9000047fdf8 EFLAGS: 00000202
+> [   41.012855][    C1] RAX: 0000000000011ba1 RBX: ffff8880404b0000 RCX: ffffffff8bd63249
+> [   41.013541][    C1] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+> [   41.014227][    C1] RBP: ffffed1008096000 R08: 0000000000000001 R09: ffffed100fdc6825
+> [   41.014906][    C1] R10: ffff88807ee3412b R11: 0000000000000001 R12: dffffc0000000000
+> [   41.015591][    C1] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+> [   41.016279][    C1]  ? ct_kernel_exit+0x1d9/0x240
+> [   41.016705][    C1]  default_idle+0xe/0x20
+> [   41.017086][    C1]  default_idle_call+0x6c/0xb0
+> [   41.017505][    C1]  do_idle+0x3c1/0x5c0
+> [   41.017866][    C1]  ? __pfx_do_idle+0x10/0x10
+> [   41.018281][    C1]  ? _raw_spin_unlock_irq_enable+0x120/0x160
+> [   41.018806][    C1]  ? lockdep_hardirqs_on+0x7d/0x110
+> [   41.019272][    C1]  cpu_startup_entry+0x4f/0x60
+> [   41.019691][    C1]  start_secondary+0x21d/0x2d0
+> [   41.020122][    C1]  ? __pfx_start_secondary+0x10/0x10
+> [   41.020585][    C1]  common_startup_64+0x13e/0x158
+> [   41.021034][    C1]  </TASK>
+> [   41.021301][    C1] Modules linked in:
+> [   41.021644][    C1] ---[ end trace 0000000000000000 ]---
+> 
+> sashiko pointed this out in its review of "usb: gadget: f_printer: Fix
+> fsync waiting for active transfers".
+> 
+> Take dev->lock around the list_add() on the failure path.
+> 
+> Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+> Link: https://lore.kernel.org/all/sashiko-outbox-206117@kernel.org/
+> Cc: stable@vger.kernel.org
+> Assisted-by: ZCode:GLM-5.4
+> Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+> ---
+>  drivers/usb/gadget/function/f_printer.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+> --- a/drivers/usb/gadget/function/f_printer.c
+> +++ b/drivers/usb/gadget/function/f_printer.c
+> @@ -665,7 +665,9 @@ printer_write(struct file *fd, const cha
+>  		spin_unlock_irqrestore(&dev->lock, flags);
+>  
+>  		if (copy_from_user(req->buf, buf, size)) {
+> +			spin_lock_irqsave(&dev->lock, flags);
+>  			list_add(&req->list, &dev->tx_reqs);
+> +			spin_unlock_irqrestore(&dev->lock, flags);
+>  			mutex_unlock(&dev->lock_printer_io);
 
-	if (ep == midi->out_ep) {
-		f_midi_handle_out_data(ep, req);
-		/* We don't need to free IN requests because it's handled
-		 * by the midi->in_req_fifo. */
-		free_ep_req(ep, req);
-	}
-	return;
+A spinlock and a mutex?  Ugh, are you sure that is right?
 
-If any of them was in flight when the host sent SET_INTERFACE, it
-stays in the fifo with req->length > 0; once it reaches the head,
-f_midi_do_transmit() returns without queueing anything:
+And if so, please use a guard, and test this?
 
-	if (req->length > 0)
-		return 0;
+thanks,
 
-Since nothing is queued on the re-enabled IN endpoint, no completion
-ever resets a length and MIDI output from the gadget stays stopped
-until the function is disabled (disconnect or SET_CONFIGURATION).
-A writer on the gadget's rawmidi device blocks in snd_rawmidi_write().
-
-To reproduce, fill the IN requests from the gadget while the host does
-not read, then send SET_INTERFACE(1, 0) from the host and read bulk IN.
-
-Mark IN requests given back with an error as free, and restart
-transmission after SET_INTERFACE.
-
-Fixes: e1e3d7ec5da3 ("usb: gadget: f_midi: pre-allocate IN requests")
-Cc: stable@vger.kernel.org
-Assisted-by: ZCode:GLM-5.4
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
----
- drivers/usb/gadget/function/f_midi.c |    4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
---- a/drivers/usb/gadget/function/f_midi.c
-+++ b/drivers/usb/gadget/function/f_midi.c
-@@ -299,6 +299,8 @@ f_midi_complete(struct usb_ep *ep, struc
- 			/* We don't need to free IN requests because it's handled
- 			 * by the midi->in_req_fifo. */
- 			free_ep_req(ep, req);
-+		} else if (ep == midi->in_ep) {
-+			req->length = 0;
- 		}
- 		return;
- 
-@@ -412,6 +414,8 @@ static int f_midi_set_alt(struct usb_fun
- 		}
- 	}
- 
-+	queue_work(system_highpri_wq, &midi->work);
-+
- 	return 0;
- }
- 
+greg k-h
