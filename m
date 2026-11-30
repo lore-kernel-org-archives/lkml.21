@@ -1,128 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057306;
-	b=BqesMqGMbamovrYnFJFt5mfiY4YyaWJ/H1Nt2pXqfkCZTgxNA4OThgjo1Eb5d+KknZyr
-	 v8nxxsedQ+G+1F7QJDWnd7W9cBDTGCFA7oQdc49GeR52Hz0htyNNTTwxkQ5dvI8gPJvWl
-	 eGEvtnnmSN6Tv6KDRuvNt8NzQnZfdWlZgFRLPiso/63Jj1TaPxlcIS+pi26NJgOlIsmcx
-	 LN8Cqh4u3VqrdzkVslpa+/rp/L1OEccCZrhPpBr6FTBTpNRqy7dmGQsG9/7Z3OlTudn3V
-	 zn07WNT5KGz38qWdBHWI+qIWJ5JyB+Kt0S1QJik2p58cIY5eYu3hxwYmpm5J5RZTd0g==
+	t=1796057319;
+	b=nc27TcU85dXzVxYgrHvqVSJQHnDWFf8fSeSfXTsOK1r/dfVQdsDeFaeuSXzgVmMjAWbY
+	 R5iL3z32zKr5cWLEnfHwDl2yCplu1Hp53wW0lzL9f4YlBfEV9d30L9x1rLv2lcJD7D6Xf
+	 a5yUWKWwTxPGSTA9EBY0n2wjOcq9+NBxWyGEBuegQwAki637++VhqX9+rbqQmmCOocVPz
+	 CqXQKbi7Cjtt6tgwh2lOb+XL/3XX5fgLy2LeyO8SmtR7ZeEWzakHoGJ9CcV/mvoDICg7p
+	 Ts4V/0W8qxPjAt3vIo0jqpOdlPIOz13LS5cYvXmai/ai8bR/2byJnobfYV1hZbO6Njw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057306;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Mail-Followup-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
-	b=NrD2/nIOmEMzBE5ctdzCxPUQBS5WVxQzbtjmT6Pk0+3t2JIkI1HYjQJYV9wEdyfwN6dQ
-	 +TFc9j+Y9qO0MaFSIIR0i4ofJxgwmptZq+l27uw1rgfguQ9oqgt7tajmX3UwAX3s10Y5+
-	 zWPnAk3usEiu5NO28rsntHZZcMitYHtnXnoifvch7oK+MqLNbE25esLpF0A52iwxMppS4
-	 Vzs18f3D73aMZ4114K5ErL2cY2yeN/uN1D0ZlfpCBADxh1rqW+4u9htEeu3jLIsRq26F9
-	 66wNobOsd6XWzGVGhyhPsRWrnVM1frByMUzHh/EoIlRuxg5V6CeQsMiocwvAkByurxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057319;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=QDlxTbBrsz6GKqBIcpuFBy4FWATVxhz0WginwkvUts0=;
+	b=rkV0cZolUxjuj8a4Zzdat4jBv/s9x/9AAIN+TVgbw3zsPcxMW+yp5oVgtskehz5WLjrR
+	 tSz6dRbB4VbdZk1ubTg4hNn34lK6bMfVOGEA0ffiZN0LHq5bnZWarFUgrKJeBDB0/32SQ
+	 UYtbOrWp5Kac7V1WPiwaUUa8hf/7yixeaYxdICumR++8AVgNZqooZRjUAKKuxiWCITAPe
+	 YgAwDmsf0djWruZMTnIVavwj607M9yOiWdJm6BedustCXWyvB/X+b3mklvvsDF1qyBUKW
+	 vZD+z6k80+E5aD/jHURuL1MmJJflStPkuyP4ax8Zo02ixU0gpP3CSEfXPSj5IsJetUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NfThiaK;
-	arc=none smtp.remote-ip=209.85.210.49
-Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9itALOJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EB5606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EB5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29539606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NfThiaK
-Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-847ac7ccd85so5950702a34.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:48:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057305; x=1796662105; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
-        b=0NfThiaK6dr4krpNlciB2KV3QyrqpTtZGVS5oAfsNyckGEq15iozNu4OGbC4qf+QtD
-         wk3xF+9QthUl0FCbOvW1oq0mg8gWvF/2aJ5Shd/OV0I/yOD5cYAJ06rCKpRsv60ebDJ+
-         6gPKp0xXtQb2JfTS1Fg8AcrMXQFRahPZuaQWdrkkazTHWanzvlhRXcHfpk6n44XcfXnV
-         Jx9Ins9I+8NLRWZOqRmYjXDHbz5WKuc7haIrfYW0D9AIpRDr0V7/MLQYmxqoJ1ELAXWB
-         SBU/iMhkeEWlgHk80W2cmj/SUGCOXo8ugjdntaQmu9rkli+J5hCPX9LlbFe4jfx9mUJF
-         zrdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057305; x=1796662105;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
-        b=CvBZpe3g8Dtr0FsaNnZ+diym6EliPgjuz3FmhoPWPv/gN4rX4gNgpAY5IBkk5DzJjw
-         srwkwCfrw8FccfPeYUNKuCLm65hlsZl6FT72kqNt+dRCcVHv/kkEOFytXecw4v59hfSP
-         EUK2M+44R/8yfsAzvu1jQEBKTVUweKwkEw4lqTHvzLW8qdtYHXPNyi98Bxw/PXfrOtBB
-         0vtzogppLnGw1y5u8Vgq5wI9PFq75Qh3vi61MUV33XRgZ1z5lIWEZab0texMXWetCCX6
-         DptPbYlChzd1X5R0QC+Lu+h84RAHGmXLmtDFrPstXexLENukvJlHr/eLgaxiXEHIgMw0
-         /3lg==
-X-Gm-Message-State: APuU4Z+fyo7bKU2heatUdcYrVmin2xSWYZCX2hQMPQzd9B229n1G2RbV
-	oTusdrzTQjOFbOU0v3SltiobIhTQFfMOr007bgALVFodEdM094hIq4yB
-X-Gm-Gg: AZFdTZdtKOVDfIr9z+++YAjI7wk1A8epypGD7DNiREtR8BwteVMMPvU8VLAScrsdMer
-	YTgBgFE/PHxgXtmVQtzwuEVAfpn7AqWrnTLp5SiUhqWl3FOwRkLXonMj1V7ETQjxSBjK4nyjHAs
-	ylw5EBCAxJ7QfGYBpYOEpI5cBfc4jeGZbfXr0kvsGmx0x6dY28nOMBVv1Am6j04DF0Yr5mhgHwm
-	LMb+cFFldXnwfoCD+XodyajH3KO2hloWA/ARsSi38eRyJtrwFZUxyaWE0JCY/jgVovKLj33w+D5
-	JHAKZpjyls/3F3Ge0D2UXkWV37iTIAnnQ7K6Xqfaw/oEJ4vk/YganXam5kwJ4QyBkFyRuo/4sII
-	KHNpGea1F32GEWKygLgvpUlItHQLcSznClYVgDTvkpzpxNHxB5wF6OZfWV1t+qlVdsRomm2EkrS
-	DqMgnh+r0RhVC8qcC05/U4uuVetBUhyj0KZL73E7Ywmu0aDQpqyZP39fnFyyR/WuzQeOb3y1O+8
-	2zV1Wt4+sSYihPiRW8U5BYBqV7+5KmxpUh6xYnFlsF8/Oe28EzzmsEBBOQbReLoQlJVGgVWocUc
-	CCM8Gz2gaHerhOJ3jzDT8NUK4LmLF/ePds/Cs9nx7T1S34cZGngfyFnQHi4FFPvBUm5nDT8/Rsi
-	olR8Juw==
-X-Received: by 2002:a05:6808:4fca:b0:572:e0b1:18f4 with SMTP id 5614622812f47-57a0a405395mr36392452b6e.20.1796057305169;
-        Mon, 30 Nov 2026 08:48:25 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:56::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a34252251sm26279822b6e.6.2026.11.30.08.48.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:48:24 -0800 (PST)
-Date: Mon, 30 Nov 2026 08:48:24 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
-Mail-Followup-To: Yury Norov <ynorov@nvidia.com>, 
-	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9itALOJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DECF61F00897;
+	Mon, 30 Nov 2026 16:48:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796057318;
+	bh=QDlxTbBrsz6GKqBIcpuFBy4FWATVxhz0WginwkvUts0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=g9itALOJ/wvp/cbb2KVuXtbdn3knBqW92XwjhcPdkCurMwrCILFYp/sfpmCpkMwv3
+	 5B5deabej22hWjyGCpysum0k2TgX/EXmPjgS3oqBL23C8zqwjuH3L+wlrs3kMyVLgz
+	 747+t0GG9eFtpNG35Xh3RJgX/ccAw4jIFZMvrM491cBsZqK2KnVAMPFDBcukXEvJP5
+	 5lBvOd/r4w8sh8umvJfFR4WtSWOaB2jqA22UA1h5rECjW6m/l/+wT77FX9B5uIu/6a
+	 hvmHKGm62Td84/a2c4Vkdks1SxT0HaFFep/XXUMnsoWI0ZIZkAeK49IPnHZCDZ2IAY
+	 JwWngDw+cvq4w==
+Date: Mon, 30 Nov 2026 16:48:33 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Chengfeng Lin <lin2530632123@gmail.com>
+Cc: Dev Jain <dev.jain@arm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, linux-kernel@vger.kernel.org
+Subject: Re: mm/mprotect: testing a zero-offset fast path
+Message-ID: <aw2onPsw6K2r6Yfy@gremlin>
+References: <CANGjgd=LeQwXaV0nH3wojMvZDQbBJV06jpGcd7BoYp9qzdEPew@mail.gmail.com>
+ <aw2fLfCw1k7_SUUV@gremlin>
+ <CANGjgdkxcEXQY5ssDB6x9_VFFtYreUJYRz3T1wL63UAiUCMkgA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,77 +60,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANGjgdkxcEXQY5ssDB6x9_VFFtYreUJYRz3T1wL63UAiUCMkgA@mail.gmail.com>
 
-On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> nr_node_ids describes the runtime node ID usage.
-> 
-> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> actual number of nodes is typically smaller. All nodemask functions
-> currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> on every traversing operation.
-> 
-> This series switches the kernel to runtime length of nodemasks, which
-> also saves up to 8K of .text for minimal config, and accelerates basic
-> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+On Mon, Nov 30, 2026 at 08:44:45AM -0800, Chengfeng Lin wrote:
+> Hi Lorenzo,
+>
+> Thanks for taking a look. I meant to share a microbenchmark result,
+> not submit an RFC or patch. Sorry I didn’t make that clear.
+>
+> I don’t have evidence that this matters in an application workload,
+> and the follow-up test actually showed a slowdown when most offsets
+> were nonzero. I agree that these results don’t justify adding the
+> branch, so I won’t pursue the change.
 
-Hi Yury,
+Ack OK well I don't want to scare away reasonable discussion either :P
 
-Thanks for the series. I think it looks good and a 4x speedup on the
-nodemask operations is pretty awesome. I had a question that was a bit
-orthogonal to this series, I wanted your opinion on right-sizing
-MAX_NUMNODES.
+Probably the easiest way to clarify is to prefix [DISCUSSION] to the thread
+but I don't think we really have a great convention for this.
 
-Something that's been bugging me is how much memory is wasted by
-statically allocating MAX_NUMNODES sized arrays, e.g:
+Always with this stuff it's a bit of a 'why are we doing X' vs. benefit
+trade-off.
 
-- mm/page_alloc.c: node_load[MAX_NUMNODES]
-- mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
-- mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
-                    hugetlb_cma_size_in_node[MAX_NUMNODES]
-		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
-... etc ...
+But do welcome feedback + discussion, sorry didn't mean to dissuade that :)
 
-In addition to the script to build the configs to match the local
-configs... I was wondering if you've thought about this side of the
-problem too. To be honest I'm not sure if there is much we can do, but
-I thought I would just bring it up : -)
-
-Thanks, Yury. As for the series I agree with Lorenzo, I think some
-additional context for the cover letter would help me think about these
-changes.
-
-Have a great day!
-Joshua
-
-> Yury Norov (11):
->   nodemask: add 'small' and 'large' compile-time sizes
->   nodemask: pass nodemask length to node search functions
->   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
->   mm/mempolicy: preserve full-width userspace nodemasks
->   mm: switch to runtime nodemask length
->   MIPS: IP27: switch nmi_dump to runtime nodemask length
->   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
->   mtip32xx: switch next_online_node() to runtime nodemask length
->   nodemask: add nodes_copy_and_extend()
->   sched/numa: bound cpuset trace masks by nr_node_ids
->   nodemask: add cpumask-style operation size bounds
-> 
->  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
->  drivers/acpi/numa/srat.c          |   2 +-
->  drivers/block/mtip32xx/mtip32xx.c |   2 +-
->  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
->  include/trace/events/sched.h      |   7 +-
->  mm/hugetlb_internal.h             |   2 +-
->  mm/mempolicy.c                    |  55 +++++++++-----
->  mm/mmzone.c                       |   2 +-
->  mm/vmscan.c                       |   2 +-
->  9 files changed, 123 insertions(+), 73 deletions(-)
-> 
-> -- 
-> 2.53.0
-> 
-> 
+--
+Cheers, Lorenzo
