@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020615;
-	b=nzoKBpd7bb8A7KK8TeiGv0U7WMekW/jiBqJa4HSRxA1imq//AuFDAMVr7XQCTwsUGofJ
-	 WLwfkx6kge8bNEZF/CEYYZTAWDrXFX5zG+wIwbnSuBgD3yOWSGxK9udQ4WBvYfs8dOKbT
-	 58eY3/v2EmuPIfePWETVUPSbzkrFmyVE60BOMH4+z78P5Rvd/s08DNorWUlM5nDbMHF8m
-	 xYHsjt9R9V5kdgWq1wbFng4JvL+tXwI/heEIohnZbWL0ncYkLgfXMIEtapHivVIWfSOEc
-	 8feGKItS4arpy5dC5WnmYTS9Of6JgsjDickPNJJBTv/TQ+khX23XcqGb00a2YD6bHEQ==
+	t=1796020619;
+	b=JtP2jrrwucULaeQthw2Y/pu2JBwH6nVRm0b1D1WLviuMLaMdcy7enVzKm46eeZvur95k
+	 gbQXoDcevlh8WzN0UH0rThGPu9Lto0ssKOUYIEK5tFOYMpgFmSATjPZLWGxl4q9Uz+AkF
+	 04sMSccwdSGAv0sl+GYZGcfSD1w0JQcPyIkyoHBu5dWuk9CKXBw3jZAX0LBEutx6HHDqK
+	 KYg1vFHlr/uPlMAdpdlvxHbUQ5nURkeejNHfLR0urWs8gQdvReJ1OOXXrK8yBKLvpY6wQ
+	 vHqSvO4dqot/SB8Ey6CAnq4QFjs+3IhC+viXS+cJ6OG71R6Rfo1lFQxW3tTGFlPC9SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vomciqv5bxEANES7IwwNCT4Yn1g7YW0OfHq388RF0Lw=;
-	b=vIf3W0u5yyYibCxaOO8Mi1c3sZ9AMvcCgLc1S1R8eT491NMFOXWuhw8DST+dOQOWXEsG
-	 bPCWeVUmLUcGzBS10XTlyf3edxAzHxooMF6DnKrMGHnH+TuFrfVDgjfIWnLgoWCA0rVkL
-	 7rHCSZixUbVHTffu9rL104ygL3HoI512eiqZp4NzFcTGmWAXHRm3GMD1YsTiFCZtP+Ezp
-	 1UV9ftwwqmH++kTbhZvb9YMw4mtU28gTFi2VD+bktdrUis9zQbJL8x2YsE05QRU0ltQzL
-	 fiDDYHIJtSPeJANeXtRhAM8ZFROOPIHLF64a46oUh5Km8QYA4brrIR9nJmLPkQZknIg==
+	bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
+	b=bn8GOGC6FWwsS6PqmRWxzSgrqRfaZEsEFXvlgL+SSBecdMma4n+s5yt7bRV5JXwR1228
+	 wFlbazjolbKvMJAYer3waP17EjzMZGqvNPxR+0T4oRLl30CuJmazfkGCMeXopm+8i4aoo
+	 LHPdubEM5qy5lbzViiKS54a3+aiUh8pJDRIa1hhfJmA3JDEeIQ/hz5t7N6dydXOvl36FQ
+	 EK48UDdWrZQcsY4PfbMyD6FJDl77aWqbK96Nuxu+eROPET6c9YlqN30krZDBCpwYDk7H5
+	 aI098JE1RaBOZI/0WxKd2eXNBZqMKLyJ3waKphOo2lrZzhfvWTOiso+Vw38EARJmYhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XWnIx1GW;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsweYfxV;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB84A606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB84A606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45DA606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45DA606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XWnIx1GW
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso4632962a91.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:36:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsweYfxV
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so484973a91.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:36:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796020614; x=1796625414; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796020618; x=1796625418; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vomciqv5bxEANES7IwwNCT4Yn1g7YW0OfHq388RF0Lw=;
-        b=XWnIx1GWzuhXPShV2ZbUWizdvd2jTDJSjoAgWqxqDncaryIiJ/qhXa6LM5wS8m1O/L
-         RJ949OZnzCEDv5c5DE75LjC2Pd6rCKt8kO46enNgY24HEiC+uq2USenTynn2EGlakGVA
-         6cDWi9nRo3e66rc5zXTP7UDNxj8ubnRidPfM5xdLAfIr7DXRB9nMD/UjRLgpCz5OnxJY
-         bA7AVLXwJ359ohsX6n0FJOJLkTb9VeKaS3XVYQRvvtheFzVr70xy845CVIhVHbKKbJU8
-         ucENTq8vGRT3gCZMYV9eEF6UIMJso7u84b0ptPZ9nozlH0KcQwuJdLku4k4gxAHh22H6
-         YMuw==
+        bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
+        b=DsweYfxVaFhTBlT1DHTpWPt+GXWdRKjga71NzS2MFeLdxHPvxZNnL99HiqcLLLVgNp
+         MgPHkFTM2eNZHxbYw+/bYWjTVhYtB/YYtAmRd3LWuTL0mWqdsNdARCdvjVvppJCQzLUq
+         dmiUYu/BLhEpuOa+XVl0vRMi6nwbPlTeOkPxAeY/tBMXG2OdOtxDlO2MLtU+6PkpqhcY
+         OBA7pbDjcWxNs5jO0mGyXPrlW4+CxSGRufX6r49KYYRQx4ZGsc22hhmvGl2CCrqe4lFa
+         91Gs/YcSO5A6htjCfS9nYJEzAxueV1VGuxXI09lYap2MonJ2L979k2ZcVNtrunRRVwAN
+         yqIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020614; x=1796625414;
+        d=1e100.net; s=20260707; t=1796020618; x=1796625418;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Vomciqv5bxEANES7IwwNCT4Yn1g7YW0OfHq388RF0Lw=;
-        b=Y38hPp7Vjs6PTZIZwc5P3jXsYwC+gwxNlYn4nKHe94C9uCDELAhB9PbfiazGFp8dOF
-         oYqN0WmxDUPOKMyUo+chNxxI9nhsDCxJHofmykAzHQrEltJo+7AtKyB5+VzGNyC98mY+
-         2gJduuCBrf512tR6hlfn4m0DI/27p/z+pP8zVvfFOpVR6UsSAHszKRZqxXnBSiuDeQIG
-         5KmlKvGFwL1BFCw7Syt7lSmAXk8C04FX2JxP5BhHO4yre59dnMwj+n84cvzydvC1NCbu
-         8vbJOcUCz60f5TvTzxiqB5QlYC5yIW/aZYONzqrbBZ6/rXVI/HgmbCwoo53L5rV1gXkv
-         1HEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFDxWcu6vU6znQG0riIQtkzoWa5kRvR+MNxLCNNYtdGaYgq4c09IuaHCMOITaFD3y/BXwuwL3sbFK0HJpA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+SNnr7tSCAxOb15m/JWk1psnqie96GbNT8ouo53h/oOK3K6Gpe
-	UrkaLf9Agpldpud1J7X0/iiMm5THActPhEQfa+xP+RZGPznRzFotrGps
-X-Gm-Gg: AZFdTZd0IyqRgmMpH8xjRDogGyvoAryqWBaqjjzWOwGZwiRmLHwBp3blU2kitqCUKVF
-	eF+PiQD99ia2Tbk2w/JTasiiSc6xDapu1NJS2lGopcamef/xw1InHg98rIP24LXj5U1WZhTuhGX
-	l8wwbCz5FOwT4KkoxDRug+9WG9/X5tJtPgv+vj2+mvFpqJG6grnRhhx8rWMxNMHl0GOJmo3kmE8
-	nfkOYeNsiwo9wfOEwvsBu9qIetcoMZT4Us6eDygckYHuJOiu6gePUwuSbZ7qiXC8OuEj2tmGfNf
-	A5s/s4sZ2YIHRGBijWnK0yNgleieQ7azmRTTaF5qXBCM13/ouT064uv4Fm6elSy02CtmCPEM6eS
-	7QyWUVS/jccQWDAmSABsCNaVMiHYOcXlwJ7waS8l/QUp1XvPPLYjDZBY8HeTURjkoYxPwhCp3mh
-	VU757RRkUCmw5630WhQSNXdCP0PeAkh/vmM5QNLfZL9/nVDP0jD/CPvRXRPkycEiDfnuPbW7M29
-	Dwwk0AHpiiY8XSET/zdkTKr2H+D1nUIEG6S1RLgscFyVJQXG0IlH7KSs3z/76FD4RBxaQa9V4uQ
-	T0KgBCg/rHqpKEBI2XvHBeX+pLA=
-X-Received: by 2002:a17:90a:e710:b0:39e:6c68:fd91 with SMTP id 98e67ed59e1d1-3b41c96151cmr21685560a91.38.1796020614074;
-        Sun, 29 Nov 2026 22:36:54 -0800 (PST)
+        bh=hTiPLnuhm9c+sQTiXQOQx7ZKb4J6MdJg30zjhBmPJWM=;
+        b=ToiKCX4jeVrOF4POv1sEM+g79ROH0mPwIK+sglLSs0NDxOwkOZ1TSpEW7fSJX2MTPj
+         IfC6cmEYOTiAmqYLMa+QlJWD5nrNL5Q18Izqw60NAyaxAIqRXVaOKO8car9Nh7e86/e5
+         QZoxvtwtptoihzgkPtdLhRhlC9DpUybUxtQLWzlVSJDxUrsA/6PyayRXGmAHubjqqHus
+         g34o+UeeeBFfNWEU6l5Jxb7gwPMlf/sDOQaFqatQL+c2DIXXUtCLfOCBf6HTzm+VxQJv
+         7oAFsiPAc7Aa1+PitCNpeRCD9fM82zCQtC+keBtvr/oO7qDA03+fX9ETGKdoPBWZ31DY
+         czdg==
+X-Forwarded-Encrypted: i=1; AL+hErGoPrpRL7nldUpzGhfyUCTTyWz8HaYLt7xml6sY90hk+4T3zPbzEILWcrPAAUIhs3tmUzj35vMAo+0KyDo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TCPNiN1WX1QyCnFZCJbTgotKV9wstkzw+iXwcUCvbpZI9yqnd
+	GgCB8bLmp9tUDGEWCJ4+ZDHAe7dLyuCZGA4OxSSwlE+2+sj3ePL5qoQc
+X-Gm-Gg: AZFdTZfrgL8sKdpGX8QBMB7x5BkwgTZ8Z9IKldRiHtHj4HaQEANjFRkWh9r/RN4gR31
+	ktb6JzDARMRfWErFoaHPc2nVrDas7kA+St8rKRiXjndb761HTSVr1o2RtZFm/ZwBU60XsBiDJkj
+	VHhoIph6313bnfPHbLoakKf8DpAIDpKiAsynZh2vw6g4usKIJfDVB6nE+HU+i4X2deHurXzo65X
+	0dKC1aSE/yo0ZZ6+kjIGlYKHXhMFFOg/zFOubvC7o6rtUYKmhJUPlr23hJkDRn34lYxNjiHGTwG
+	EyhhIrKT+0tRm56Z9ng3+prjycGF1euhQ8pxDYsJkq9AdO8w+BZtkSM8QFaDLjr3jaRW+4t9OR1
+	HbdR6Jf6DXl95IvpDbYRDN53PYjRs29X3QWrpgqBqt3u3hkztATnDzOWF44Yf46dJsX8lT/Htv9
+	RAswLV7ppNQNyU8CDg+L+zm5IL2j75Mxzk3hMAovO3D1puuqmdMR9bgrVWOiT+K7cYX+d7tnsCK
+	2LPzqXAN9jXgswAPy+5EOzXEBIinzdkOe9Mdl8PbaZ7AsFXhZLVV/o7BEnA6GByulkG6EM/ccEo
+	dcHEnnXkqWHJ7U2s4dA6FeLvIL8=
+X-Received: by 2002:a17:90b:5109:b0:39e:6a7e:ee18 with SMTP id 98e67ed59e1d1-3b41c9157acmr31814233a91.36.1796020618200;
+        Sun, 29 Nov 2026 22:36:58 -0800 (PST)
 Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm53822836a91.11.2026.11.29.22.36.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm50581729a91.9.2026.11.29.22.36.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:36:53 -0800 (PST)
+        Sun, 29 Nov 2026 22:36:57 -0800 (PST)
 From: Inochi Amaoto <inochiama@gmail.com>
 To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Jonathan Corbet <corbet@lwn.net>,
@@ -114,9 +114,9 @@ Cc: linux-doc@vger.kernel.org,
 	linux-phy@lists.infradead.org,
 	Yixun Lan <dlan@gentoo.org>,
 	Longbin Li <looong.bin@gmail.com>
-Subject: [PATCH v6 7/8] PCI: cadence: Use phy bulk data api to simplify the logic
-Date: Mon, 30 Nov 2026 14:36:06 +0800
-Message-ID: <20261130063607.294823-8-inochiama@gmail.com>
+Subject: [PATCH v6 8/8] ata: ahci_imx: Use bulk PHY APIs for calibration PHYs
+Date: Mon, 30 Nov 2026 14:36:07 +0800
+Message-ID: <20261130063607.294823-9-inochiama@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130063607.294823-1-inochiama@gmail.com>
 References: <20261130063607.294823-1-inochiama@gmail.com>
@@ -131,132 +131,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-According the document of cadence PCI controller, it use multiple
-phys for multi-lane setup, so replace the loop of phy operation
-with phy bulk apis.
+Currently the i.MX8QM SATA PHY relies on the first two HSIO lanes
+for shared impedance calibration. Store these calibration PHYs in
+a bulk array and acquire them by name with devm_phy_bulk_get().
+Then process it in the lane id order in the imx8_sata_enable().
+
+The document of this controller shows that the PHY will enter
+calibration mode only after it is deasserted. And this deassert
+is performed in the PHYs' power_on() callback. As the init()
+callback only enabled the clocks of the calibration PHY. It
+should be safe to use bulk api to init all the calibration PHYs
+before powering on them, as the bulk api can preserve the power
+on order.
 
 Signed-off-by: Inochi Amaoto <inochiama@gmail.com>
 Reviewed-by: Vladimir Oltean <olteanv@gmail.com>
 ---
- drivers/pci/controller/cadence/pcie-cadence.c | 62 +++++--------------
- drivers/pci/controller/cadence/pcie-cadence.h |  2 +-
- 2 files changed, 16 insertions(+), 48 deletions(-)
+ drivers/ata/ahci_imx.c | 54 +++++++++++++-----------------------------
+ 1 file changed, 17 insertions(+), 37 deletions(-)
 
-diff --git a/drivers/pci/controller/cadence/pcie-cadence.c b/drivers/pci/controller/cadence/pcie-cadence.c
-index 0ac980249941..8ed2a679625d 100644
---- a/drivers/pci/controller/cadence/pcie-cadence.c
-+++ b/drivers/pci/controller/cadence/pcie-cadence.c
-@@ -179,39 +179,22 @@ EXPORT_SYMBOL_GPL(cdns_pcie_reset_outbound_region);
+diff --git a/drivers/ata/ahci_imx.c b/drivers/ata/ahci_imx.c
+index 6aaa18e29abc..3f7856eb4f08 100644
+--- a/drivers/ata/ahci_imx.c
++++ b/drivers/ata/ahci_imx.c
+@@ -25,6 +25,8 @@
  
- void cdns_pcie_disable_phy(struct cdns_pcie *pcie)
- {
--	int i = pcie->phy_count;
--
--	while (i--) {
--		phy_power_off(pcie->phy[i]);
--		phy_exit(pcie->phy[i]);
+ #define DRV_NAME "ahci-imx"
+ 
++#define NUM_CALIPHY		2
++
+ enum {
+ 	/* Timer 1-ms Register */
+ 	IMX_TIMER1MS				= 0x00e0,
+@@ -66,8 +68,7 @@ struct imx_ahci_priv {
+ 	struct clk *ahb_clk;
+ 	struct regmap *gpr;
+ 	struct phy *sata_phy;
+-	struct phy *cali_phy0;
+-	struct phy *cali_phy1;
++	struct phy_bulk_data cali_phys[NUM_CALIPHY];
+ 	bool no_device;
+ 	bool first_time;
+ 	u32 phy_params;
+@@ -428,30 +429,20 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
+ 	 * Initialize the first two lane PHYs here, although only the
+ 	 * third lane PHY is used by SATA.
+ 	 */
+-	ret = phy_init(imxpriv->cali_phy0);
++	ret = phy_bulk_init(NUM_CALIPHY, imxpriv->cali_phys);
+ 	if (ret) {
+ 		dev_err(dev, "cali PHY init failed\n");
+ 		return ret;
+ 	}
+-	ret = phy_power_on(imxpriv->cali_phy0);
++	ret = phy_bulk_power_on(NUM_CALIPHY, imxpriv->cali_phys);
+ 	if (ret) {
+ 		dev_err(dev, "cali PHY power on failed\n");
+-		goto err_cali_phy0_exit;
 -	}
-+	phy_bulk_power_off(pcie->phy_count, pcie->phy);
-+	phy_bulk_exit(pcie->phy_count, pcie->phy);
- }
- EXPORT_SYMBOL_GPL(cdns_pcie_disable_phy);
- 
- int cdns_pcie_enable_phy(struct cdns_pcie *pcie)
- {
- 	int ret;
--	int i;
- 
--	for (i = 0; i < pcie->phy_count; i++) {
--		ret = phy_init(pcie->phy[i]);
--		if (ret < 0)
--			goto err_phy;
-+	ret = phy_bulk_init(pcie->phy_count, pcie->phy);
-+	if (ret)
-+		return ret;
- 
--		ret = phy_power_on(pcie->phy[i]);
--		if (ret < 0) {
--			phy_exit(pcie->phy[i]);
--			goto err_phy;
--		}
+-	ret = phy_init(imxpriv->cali_phy1);
+-	if (ret) {
+-		dev_err(dev, "cali PHY1 init failed\n");
+-		goto err_cali_phy0_off;
 -	}
--
--	return 0;
--
--err_phy:
--	while (--i >= 0) {
--		phy_power_off(pcie->phy[i]);
--		phy_exit(pcie->phy[i]);
--	}
-+	ret = phy_bulk_power_on(pcie->phy_count, pcie->phy);
-+	if (ret)
-+		phy_bulk_exit(pcie->phy_count, pcie->phy);
- 
- 	return ret;
- }
-@@ -221,10 +204,8 @@ int cdns_pcie_init_phy(struct device *dev, struct cdns_pcie *pcie)
- {
- 	struct device_node *np = dev->of_node;
- 	int phy_count;
--	struct phy **phy;
--	int i;
-+	struct phy_bulk_data *phy;
- 	int ret;
--	const char *name;
- 
- 	phy_count = of_property_count_strings(np, "phy-names");
- 	if (phy_count < 1) {
-@@ -233,31 +214,18 @@ int cdns_pcie_init_phy(struct device *dev, struct cdns_pcie *pcie)
- 		return 0;
+-	ret = phy_power_on(imxpriv->cali_phy1);
+-	if (ret) {
+-		dev_err(dev, "cali PHY1 power on failed\n");
+-		goto err_cali_phy1_exit;
++		goto err_cali_phy_exit;
+ 	}
+ 	ret = phy_init(imxpriv->sata_phy);
+ 	if (ret) {
+ 		dev_err(dev, "sata PHY init failed\n");
+-		goto err_cali_phy1_off;
++		goto err_cali_phy_off;
+ 	}
+ 	ret = phy_set_mode(imxpriv->sata_phy, PHY_MODE_SATA);
+ 	if (ret) {
+@@ -465,10 +456,8 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
  	}
  
--	phy = devm_kcalloc(dev, phy_count, sizeof(*phy), GFP_KERNEL);
--	if (!phy)
--		return -ENOMEM;
--
--	for (i = 0; i < phy_count; i++) {
--		of_property_read_string_index(np, "phy-names", i, &name);
--		phy[i] = devm_phy_get(dev, name);
--		if (IS_ERR(phy[i])) {
--			ret = PTR_ERR(phy[i]);
--			goto err_phy;
--		}
--	}
-+	phy_count = devm_phy_bulk_get_all(dev, &phy);
-+	if (phy_count < 0)
-+		return phy_count;
-+	else if (phy_count == 0)
-+		return -ENODEV;
+ 	/* The cali_phy# can be turned off after SATA PHY is initialized. */
+-	phy_power_off(imxpriv->cali_phy1);
+-	phy_exit(imxpriv->cali_phy1);
+-	phy_power_off(imxpriv->cali_phy0);
+-	phy_exit(imxpriv->cali_phy0);
++	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
++	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
  
- 	pcie->phy_count = phy_count;
- 	pcie->phy = phy;
+ 	/* RxWaterMark setting */
+ 	val = readl(hpriv->mmio + IMX8QM_SATA_AHCI_PTC);
+@@ -480,14 +469,10 @@ static int imx8_sata_enable(struct ahci_host_priv *hpriv)
  
- 	ret =  cdns_pcie_enable_phy(pcie);
- 	if (ret)
--		goto err_phy;
--
--	return 0;
--
--err_phy:
--	while (--i >= 0)
--		devm_phy_put(dev, phy[i]);
-+		devm_phy_bulk_put_all(dev, phy);
+ err_sata_phy_exit:
+ 	phy_exit(imxpriv->sata_phy);
+-err_cali_phy1_off:
+-	phy_power_off(imxpriv->cali_phy1);
+-err_cali_phy1_exit:
+-	phy_exit(imxpriv->cali_phy1);
+-err_cali_phy0_off:
+-	phy_power_off(imxpriv->cali_phy0);
+-err_cali_phy0_exit:
+-	phy_exit(imxpriv->cali_phy0);
++err_cali_phy_off:
++	phy_bulk_power_off(NUM_CALIPHY, imxpriv->cali_phys);
++err_cali_phy_exit:
++	phy_bulk_exit(NUM_CALIPHY, imxpriv->cali_phys);
  
  	return ret;
  }
-diff --git a/drivers/pci/controller/cadence/pcie-cadence.h b/drivers/pci/controller/cadence/pcie-cadence.h
-index 4a96e1869e53..3cde29592331 100644
---- a/drivers/pci/controller/cadence/pcie-cadence.h
-+++ b/drivers/pci/controller/cadence/pcie-cadence.h
-@@ -274,7 +274,7 @@ struct cdns_pcie {
- 	bool			             is_rc;
- 	bool				     is_hpa;
- 	int			             phy_count;
--	struct phy		             **phy;
-+	struct phy_bulk_data		     *phy;
- 	const  struct cdns_pcie_ops          *ops;
- 	const  struct cdns_plat_pcie_of_data *cdns_pcie_reg_offsets;
- 	int				     max_link_speed;
+@@ -844,15 +829,10 @@ static int imx8_sata_probe(struct device *dev, struct imx_ahci_priv *imxpriv)
+ 		return dev_err_probe(dev, PTR_ERR(imxpriv->sata_phy),
+ 				     "Failed to get sata_phy\n");
+ 
+-	imxpriv->cali_phy0 = devm_phy_get(dev, "cali-phy0");
+-	if (IS_ERR(imxpriv->cali_phy0))
+-		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy0),
+-				     "Failed to get cali_phy0\n");
+-	imxpriv->cali_phy1 = devm_phy_get(dev, "cali-phy1");
+-	if (IS_ERR(imxpriv->cali_phy1))
+-		return dev_err_probe(dev, PTR_ERR(imxpriv->cali_phy1),
+-				     "Failed to get cali_phy1\n");
+-	return 0;
++	imxpriv->cali_phys[0].id = "cali-phy0";
++	imxpriv->cali_phys[1].id = "cali-phy1";
++
++	return devm_phy_bulk_get(dev, NUM_CALIPHY, imxpriv->cali_phys);
+ }
+ 
+ static int imx_ahci_probe(struct platform_device *pdev)
 -- 
 2.56.1
 
