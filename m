@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027105;
-	b=sS8MYV8I0pKPey7JHdctghCFJtYmezJU/P3xS7w2BpMYH9Di/MOVkpccIi2HhI1wpmwW
-	 3DjoeP+8NNG5InOUZP8oZcegPMef7JZZEizrQf2mLlTpJu4N106v0bNDo/sOyPZGL6Vie
-	 j+U4XCUBBZCr7pQhz4SlF35CH7xZUWkBv+QFMq2jd/PRYgaGmF2RawDqaxFeJrPQDIS/X
-	 TUSNOmZfz/h+sjEqYyAIBFZqEnagPsynWSTVh35MXDzTg+opXkuzitOrpU0qBaCD1UzOI
-	 yKkC5FJif2WtyGul1ELlNZ9CkA3EouJ38F1UYlzY75FWXrzu0Fu5qxQ8d5+dd88X8Hw==
+	t=1796027116;
+	b=aFYEKBqhukOMBI01vt1hzo9Ws4E+qCFJk4Rke0yohNEc0MDw0LCOwFABXRTv/4pEnb+h
+	 hpMfMJ3WqblgE/vw+i3Z4VOM/TO1nSeMNluaPHGt58q9fCDPZdeSUcnCQch5KxiLjCK4H
+	 P357JF4qVXSAFq8+itbp+yNjYjxo2KCw5UnTRBJ9E+F9thPGVokiG7+W+2i22Epe9dOYr
+	 KvziJHa4BYZlphdQOP64zuyy0okUSxjhxECEeQVDT5WcYo0WpfPqr56GtgIuRnoV9whTN
+	 IEvzBxSpW//QP1Fe0v1INhCcMSzOcLrHt7q5/3PDRLJ8Fu/wbqmJQ/lV940jcU6Xx4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YbSBhagiafirHB9SM4KeMnMUZ5YpdN6eUgUxtg993LM=;
-	b=iRkIjNHPZP9r01lUjm3SRF6CzeDJIrH3IT1YJAjLVCHEowpbhWcKlQ76o73dkyM6kGNB
-	 h2AL13pekXcDXUqPsG8Nk3v55nnFxYmseuVPwTLoz9Xi6Ck0QciCbCTuTlLaZWO3bNkZ4
-	 LAohqIQC9YoF3VkxSxliwsM5NdNYlTfAYy0xuJkxxXj/HP8QsFfrMPCzO+IXbDqVwNPvH
-	 2m2NxBCVSkZ76aN5rSZnd7TZdrgeeYC8lqw9gmfA8U/LXZ+5NG75ND9EApVL6emDThsE6
-	 rNffO7SKVEZmkHp9pytPxkpxOqt9LLFdZCPSKhtSkv2ly5mFVyhi7HuMj04FnkTPwdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027116;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=rbV1hsUDZXcGGz9Xlee1Wv4IcdlE1oLLJnzmSOd9pX8=;
+	b=EjF3rxBWsb0jOPzXFic4KholBO7zRy8k9lbyY1sSwzIfU0tnBvgc/fm6GrcVaMVXLi/A
+	 YP/f7PeR0KHQjs5PTHUdlSr7kztr1QPVOgph0CN8s9HC0GqZ5m/3xqLdjKUkULop4UwJ8
+	 YxKe2Lddd7A3BtwIduMaWVzSxbO5xM1+0pzEZzgonOdMGlp1Z5p2hi8rlujffSuoX4Vk4
+	 X88bmqRuL3kb/7NB27J8hrM9t62GSbh3XusmdiJRrR/0rMmF3x+xaFK0zQe//afxsXQJO
+	 XttkrZv8TNVuPRHJCKevExHUpTafJY4O71c1cKPO4KLSoL93rtVkq5rFiEe8Yv5ay/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LFwKJaHH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hk6MgNMf;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=c+1ddxjQ;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816A6606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816A6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E30606A31C;
+	Mon, 30 Nov 2026 08:25:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45E30606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LFwKJaHH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hk6MgNMf
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5GUSS1298872
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:25:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YbSBhagiafirHB9SM4KeMnMUZ5YpdN6eUgUxtg993LM=; b=LFwKJaHHBnhbaVza
-	7jronVvgk4tNAtpOvDLpkPldkNSGZiWNlPeooup0mrezY+d+W9QoIKk7eJce7G/D
-	nRaPM903ofT7AaDqPuQLlnUcZmm/U0rUsUSQnEFHJqaNfPHFzKVfB2IJZ6kMhI5E
-	BGKPB05JdELII0c83ygNHB0KhiI0u66lAQKDozDwQUCTieIZ/BZyYP3VEuA3Yu+y
-	PbHbtOTuxgl+kTamXDVc3j5Gtey611ucZ6OBsGg/3QhEc7AkjZq7Lt0SBpaQUFXb
-	FWydDyhu20whtikpdScAU3C1aYAKcjplDDWLLX+y7J2O2exK3qZeZN25z9gKaJag
-	Xlsc+Q==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7db7t-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:25:03 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-54e4ecd1b4cso23224731cf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:25:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796027103; x=1796631903; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YbSBhagiafirHB9SM4KeMnMUZ5YpdN6eUgUxtg993LM=;
-        b=hk6MgNMfKABjYFSNmia2/Zti6i4KTE9zUAMED1YiEUXMY8w+6UNuyOtLBcXXyok0Wq
-         ga5yWbwp4njxQlwihqWC9wjb23xwH7iFWS/cVcmlfHwFF3gdBf7nNte50eBXU7cHtfq3
-         XIY/EbvqPFxrDC7rwxTN3hAFvMaoYvpn8TCoxKUVoLneCJNWVehR3ieowxd7D3lVTBxI
-         bE3tCgz+nWR5gtL77P/G4GfAQNRV/7DKBca/kOpnMhkHbkexvVsrFbRBhxXECl8FByvn
-         YL3BtouQcOVL8H93YitmD1uvd7hbwVta7pQ8BVoIROEojg4CptSbMp9W68y3SY+ptkSq
-         OwSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027103; x=1796631903;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YbSBhagiafirHB9SM4KeMnMUZ5YpdN6eUgUxtg993LM=;
-        b=WpQW9noG50Bu3Ipl+sDiYBsdsJS8hKnWOkA9XfafTvZl5xixzlEL8vsiwg9X6l3TnB
-         M+vG5APfaFYTdUdg4I+EsQYKg0Xj8QeMRY2pBFgd3RufjBWP1R6PhOOou5dmmaQ3CL6C
-         aLYW0lElJgiYjpCpzK2Z6nRgckr/9WF1JHKuUiDtxFYO6fl1+cwLoKWtk2IPDxCP6IzF
-         Gizc8lgYfyvhVVn38W0qEF2194L3g1drdHHYmis0vRfpya3DkS5OaEiDpjpGDIMXJ4vt
-         aZFWyc13VY7TXkHpscnj8SPEQIrwQuMLwZaAXOs8LWWZIAqUNw078FrAyzqvw2Rw34D/
-         rnqQ==
-X-Forwarded-Encrypted: i=1; AL+hErHz+8r1pY8drraDttocBGmUlemctnYFQ53QEfWy4OMSiNkRM8yfxCob/XnLgPkBk+74xGeX/SdraquaHjQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gdh7amU1PIQubn3Fas9cIaT4+vaAK1dOBJ7xZUMVoblIdfMfD
-	BvEvQh1aX+GhhqBypqfEjXWC8JQUklUNil3Cb9Cza0aLpQp9ckkSpgfAUDkSNlNW3lNOyDW2cUv
-	QsS81ifLhkcgk52+kfsXRXq7ieBVK0PO2LcTbXk16IOKCFv24tTdc26J+d13yEsPUti4=
-X-Gm-Gg: AZFdTZe+BwBn3Bv6R++GjiX8tyLdgX12J5As+dfwoGDxhBVE2iUuK6+5rTPdCymJFMZ
-	7T8AdRp+s8nptYAlkAjTc9xH0+2SANA3+LE9Ht3s+lBHOFjVwDlqZxzB8OZXLskjwtIxfEZATOA
-	lYAqBQofduGarankTs8F/BLTz5MXuyjwHbRW22Fxl4gJKTqCRempcSmUPCIA/kDFiFgapBWxuSA
-	2CLeU+xt53td1NcL13Vxo76ZETO5B3qaBeXNG8eGNALa2gY1JF9OF0W/fcHxdACW4GEnIoiS8d6
-	oaAtHGHAbw8ycbE4XprCjIffvJ0PDvYBgU9h4wXUKvz2l5MEYfFzvuS47ZKr+7+71bhOdaOx69l
-	iwi524d3nSMnCVu6yYpkuZwUTCNJ0b5RQfdJwB/lZv+e6+xejTg93N4gW7nQchrOABpJRYmo=
-X-Received: by 2002:a05:620a:8807:b0:93f:740f:5a62 with SMTP id af79cd13be357-94a410cbdd8mr702794885a.6.1796027102752;
-        Mon, 30 Nov 2026 00:25:02 -0800 (PST)
-X-Received: by 2002:a05:620a:8807:b0:93f:740f:5a62 with SMTP id af79cd13be357-94a410cbdd8mr702791385a.6.1796027102319;
-        Mon, 30 Nov 2026 00:25:02 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fbf0esm14062227a12.23.2026.11.30.00.25.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 00:25:01 -0800 (PST)
-Message-ID: <134a9277-97e7-434f-8bdc-bd79192b2d9e@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 09:25:00 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=c+1ddxjQ
+X-UUID: 8e4e5f7eec9711f1b9cf3d4034dccee2-20261130
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=rbV1hsUDZXcGGz9Xlee1Wv4IcdlE1oLLJnzmSOd9pX8=;
+	b=c+1ddxjQWgiI2+t1sCsf6SDQuufZyP6XbWNf6cU6/lBlx48LrTcRNVtUJwid/cqYBAzrojAP1pPeatIlrRWE9pBdV80pwZpGmDEleC5eB1sGNpN8i1Eob29p4Mkh+InclK9EvDmQq5VVF/jmVm5iGZeFudQrBOwFzXphwnezn1o=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:33421908-e13a-49a2-933e-8d351d9e5595,IP:0,U
+	RL:0,TC:0,Content:2,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:2
+X-CID-META: VersionHash:b0318ac,CLOUDID:401ffa66-4b51-4c95-bb1b-80ac6aad9c96,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	4|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8e4e5f7eec9711f1b9cf3d4034dccee2-20261130
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 2056868115; Mon, 30 Nov 2026 16:25:09 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 16:25:08 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Mon, 30 Nov 2026 16:25:08 +0800
+Message-ID: <3e6e2ab4d7ab38528b4cf639dc05e4820d10d14e.camel@mediatek.com>
+Subject: Re: [PATCH v2 2/3] scsi: ufs: mediatek: allow clock scaling when
+ ufs_fde is absent
+From: Peter Wang <peter.wang@mediatek.com>
+To: Ilia Snezhkov <iasnezhkov@gmail.com>
+CC: <martin.petersen@oracle.com>, <James.Bottomley@HansenPartnership.com>,
+	<matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+	<louisalexis.eyraud@collabora.com>, <linux-scsi@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Date: Mon, 30 Nov 2026 16:25:08 +0800
+In-Reply-To: <179578594781.39039.17064629203450675282@gmail.com>
+References: <20261126031008.27506-1-iasnezhkov@gmail.com>
+	 <20261126031008.27506-3-iasnezhkov@gmail.com>
+	 <7b7d94ab4283b82aec13eae3f9c1d2e77873d88f.camel@mediatek.com>
+	 <179574184161.52486.4990124402659702610@gmail.com>
+	 <484a58e10c4bc9cde24ef731a4bd3051b9decac6.camel@mediatek.com>
+	 <179578594781.39039.17064629203450675282@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,61 +92,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] regulator: qcom-labibb: use the platform device in
- dev_err_probe()
-To: Cong Nguyen <congnt264@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>,
-        Mark Brown <broonie@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261128164039.1831620-1-congnt264@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261128164039.1831620-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 2jsSnCgCtqiXWGhwHscoUXi29tKRUY14
-X-Proofpoint-GUID: 2jsSnCgCtqiXWGhwHscoUXi29tKRUY14
-X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0d32df cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=IZnxlIq397hjSffwkcoA:9 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX9BMtU+MWlzWy
- mbf6gEdU/cVFXvZhI9R2AnjeQl4xmIn76owTQHXxyEDVFGDp+DoNN9ZcqqGFCH4MlLivc53nBnA
- QL0WdZPUBquuVtmXF1kTiNl4Kuz5AbQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMyBTYWx0ZWRfX1RWfQw9sWpvI
- g0xcHoMy5Ji6pGl5j3bmHnSoy/jHJR5Je0PJl2XQvPc1aZD3R/YSidzygYJxnyaVa86QjJBXax6
- RQD2jhSMNId0I3RZFGVqB6t2DLUxzdJTtLjX5BRDGOdZdUOiOOAB6F3KnKFyQZ8CNgSnSzMM2NT
- /K10RHL7Hf8r0qIM8A/R7ocMu5IAZVNJLawYkay9UJzuz7A1oyj1Cme7xg2nAPktbumVkAw6syA
- yeXASh0gwEEK/yEB6TbJdbEGAyW9fhDmoz+BzPj1CBkXHwWbDMRcoYLPZLD3N37aS8X2vj8Yxza
- +V/v9xVjrzEqQyKiZzDQkQBnEOl9NRT3s2S+nBUNefLhXETzrXXbawWi8q5nxDRNgYyKRmW79kz
- DITB8ta7pqMa3dNa+1MNco2EzdMOW3IjvQinnswZGPbhRtbi1nW0bif+o1c2WRKrtpjTruwy3A9
- mLDb/SXbsDBbpvzjUVA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
- bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300033
+X-MTK: N
 
-On 11/28/26 5:40 PM, Cong Nguyen wrote:
-> When the short-circuit interrupt cannot be found, the probe loop calls
-> dev_err_probe() with vreg->dev. vreg->dev is only set a few lines further
-> down, so at this point it is still NULL.
-> 
-> If of_irq_get_byname() returned -EPROBE_DEFER, dev_err_probe() passes the
-> device to device_set_deferred_probe_reason(), which calls
-> dev_driver_string() on it.
-> 
-> Pass the platform device, which probe already has in dev.
-> 
-> Fixes: 390af53e0411 ("regulator: qcom-labibb: Implement short-circuit and over-current IRQs")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
+On Fri, 2026-11-27 at 21:25 +0800, Ilia Snezhkov wrote:
+> Should ufs_fde remain optional as ufs_mtk_is_clk_scale_ready() and
+> clk_fde_scale indicate? If so, I will update Patch 2/3's commit
+> message
+> in v3 to describe the mainline 5e5976f5242d mismatch cleanly
+> (dropping
+> the misleading MT6789 example) and carry your Reviewed-by tags on
+> Patches 1/3 and 3/3. Or if ufs_fde is intended to be mandatory
+> whenever
+> clock scaling is enabled, please let me know and I can adjust
+> accordingly.
+>=20
+> Best regards,
+> Ilia
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Hi Ilia,
 
-Konrad
+Thank you for your detailed explanation.
+
+I checked different platforms, and FDE is indeed not a=20
+required setting. However, these platforms set ufs_fde_max_clki
+and ufs_fde_min_clki to the same value. This patch allows that
+unnecessary setting to be removed.
+
+As I said at the beginning, the logic is basically fine,
+so update the commit message should be enough.
+
+Thanks
+Peter
+
