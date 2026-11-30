@@ -1,58 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040607;
-	b=t7spafNiBl8rh2FU/6CwQbQrGOiTbGJFTHjAV3UI1/PN73HChSW+t8HYaaIcBuy3aibL
-	 OqtGSLsWbuHYNcx29DtNUQw/o6DjbN7RWxvN//oaOaM73Z9DRAWeHZ6vRR1kel6S8YJPo
-	 sudRmylznIMoYW8yLTWS7upyQMrX2EfUUp9WSbs6H1SjTncyETrkx6vxeDcjaLFSELe49
-	 mVaN2xgwgG4TN5oauAeo+GfZSfdb/brsG03Bx+t+0XdDMH0+PJa1SJNa5R/f3KX0Dmpf8
-	 ZWQO31VkmygbOpRTPvRo2mRGqeL/OHZlLwhLXixSE9AbsK5oKhMr7Ieo69BZOsEPssw==
+	t=1796040619;
+	b=SllfCo1lJEusvbJa74XjTkjKoEwkAJk3H282ShGNUL4NerQv2NN+rzeHFhcWAd6BJtA1
+	 /KQBHOmhV84CPWvB7yOjxm08HnSilePURQk8d/rUyDoKZKIKg3jG3CkYJ9elbQsfcBO+y
+	 DVn1qXy04UWcGW3DpuowSuYgWdUWWEN9CHVpgc0pNZRITDDcCbFSaWKtEh+NSKaq0uoSB
+	 mdYrOY9VSuA1DnBKirjciuSXChF39ykT6Tgl0r7Hc01DC4V1qsgpY13zH07k73hoxm8r/
+	 cIgurD/XzKV+JC2exSpxsExmun/lyFuTT2R7DmSxdxa1sMBTUEGsJESVgd5L9kHkbzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040607;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=PJPcvyG+opNEwxLmzP11dx9Bb0tcHo43mGChffTV4d4=;
-	b=W0Aoos3dOqbBmjfkxn2wuWY4Jfib4Ql15IWuvEIoGGl+AuJn0FZAOj76nMIipf9QJImi
-	 aKohWRGyfAvr2XYDImaX83baL6Y5WX915d6F884MShkCtPV+K2bqPqQiCCQyB2cncH0t2
-	 My8PK71eDIg7GB72h/nw7Tgs9RV0cJBCRVr+K55VPyDglrWrsrV5ojRyd1PYpfIvNdoeR
-	 Sn2rd7FM+6A+WFL7v5pGJQA7RTONoqRw5LWFNNKpr359/GpGj0tkxKwR9R1DDQJVV6wEc
-	 0+ldcq7XXCC0FoXQlXw7y8e40Sd60ilURLkG/SY7lxM54AlqXaY7OlAgs7FzxsgC5hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040619;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=30SVLq52DAJRqABIZS6JyC5fO+VNtb+nwXQkQQCBaBQ=;
+	b=wDAh7BHDd412rHwjFEv2YJtFIz4KRkFTopkEP5LcqEXFBvE1wQ2MzK0l9TDWNREm4hPu
+	 DmiSJhcp2++gBCR8l+XDigIadUWU36DtuPcZMQk1lL8ODVxpDhUGK+y3h9DS5nHI6n4Bk
+	 zoRPZp/hIRqntanzwf6QHaX5JmTJVboiP8AYVrHd2fyqyjcR1st2M3cFvEiJkJ7rUvByB
+	 48F4xDQb+anTLCgkmIfK8XLoMElbw+E2My1Enjl84D4MeLvf27QaVauDhoHCDYCrYW7Sm
+	 +6YdIXmQnjGBf7DxgOpJ9GP3rU0hHo6uTd+Rt6hwQr/QAanGCEvOs2NMOQG2rO650PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Kj7sbogi;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D54fkBCw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KIS8uQjY;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C394606A32C;
-	Mon, 30 Nov 2026 12:10:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C394606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D06A606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:10:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D06A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=Kj7sbogi
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=PJPcvyG+opNEwxLmzP11dx9Bb0tcHo43mGChffTV4d4=;
-	b=Kj7sbogikaLk8ZFXPPF2ISt0DsByk9Rv7S5L3tHEwhkaBihq+p1ezsLsaFm1M43U29MSfhhiP
-	wEhCguqtCwqMGOGtwZ/2K1vX91/h3Mz1q7uCzayNZ+2JFGgksffh1mmCbhEEjdZgMDt0lf/cFzH
-	bsbHPqtFo/KhO1fidDIJmsA=
-Received: from mail.maildlp.com (unknown [172.19.163.104])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jdN8s4k5RzpSyf;
-	Mon, 30 Nov 2026 20:08:45 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 200F14056E;
-	Mon, 30 Nov 2026 20:09:57 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
- 2026 20:09:56 +0800
-Message-ID: <34c87ce1-e1ae-45d4-bc79-a7a1a0e553a3@huawei.com>
-Date: Mon, 30 Nov 2026 20:09:55 +0800
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D54fkBCw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KIS8uQjY
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9UpEv2375728
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:10:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	30SVLq52DAJRqABIZS6JyC5fO+VNtb+nwXQkQQCBaBQ=; b=D54fkBCwQDxLF2Hs
+	6h4kP6jZd9vyXOFFD4ndE3ex1l+Jpzpc/86P3z1dOr9kWK5ux0txV26OEtp2jFcg
+	RqZCAQzIQPslSQHsk5mDIhaWyb80YzttjdSCVq0QtLSdzgo9ZsNCos+jL3tVftho
+	hjzh+0w7Ifi5vQRRHkAnbwLFQP0dqRJP0fy6a0ehggvl6kWgbNOFPZcV49INv9/a
+	lZj6j76nv7U6afwJeLJ4CJdHrh5s1nhMwmY3lq+vlCqkSwKXmM2AmQtLV8NwCwCe
+	p1knuFSDAr/e1xzx4nv5NOlWI592AQq4ZT7JNuVK3jYBGtN30qi4uufzo45bDcy5
+	mvrzkw==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j96c0rpke-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:10:18 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53635fe2335so15331841cf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:10:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796040618; x=1796645418; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=30SVLq52DAJRqABIZS6JyC5fO+VNtb+nwXQkQQCBaBQ=;
+        b=KIS8uQjYWLxubltcHRps52WvAvmcJqjSMsQRTEHoIRuSWfD7DRymZYIW/j9Fk3M0A/
+         56DG7f4YfcXPYjUbCVpVWSSjdhXWqf2M4ed41xJJldQKvRjN77caLtuHmFK186/VoYZY
+         opEcYlzlCq18nvGnpw2eETfj35TcItO77wspsgX2ujqVe+BhH6Ps0mL5M0Chwe4B0Cv/
+         6ZoDztfyUGMFiVG51Zx4+Lkaxwkacfiwiho2c57mRjFhB3BaqRHadzwqy5hgqgDLr8MH
+         G9AW3tZci9bL54/6BjOM0s/6Dt3hh/y9T23Zt3nVy1607n6CabJ0LIe8hS2ug9tj7rP2
+         udHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040618; x=1796645418;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=30SVLq52DAJRqABIZS6JyC5fO+VNtb+nwXQkQQCBaBQ=;
+        b=f6Fs0eKmtejLQhcCO84A0PQo4sYG5yRiphYbIjwDEkizsj8n0N9TN5OhNRIr4CJh3j
+         UMEKgoocAhBbpw8EQGCI2RT/gJ3T1C8UN8WbmDhNj1JuxhP62RUeujGIoXQS6ZGRpqKS
+         N/1Za/i3rmc4fZ0qAQxCGL/Ctb6S0st+W1H0eCcFaGg75rbrzR2vlA/rYj/AP5bT1wbX
+         oM1ipi0JJ8ao5fxdUIgbolaVBUuhxPDPUodBxUrf7HwxWcQ75MPE9A63qCThQelygd9R
+         ky69K1hijwB7Fw1pUkCOiL9oakjmPXs4Ie9etFQFrms7keJOLaK4TW9UJNfz/H1onsLY
+         6tYA==
+X-Forwarded-Encrypted: i=1; AL+hErGM1/WofdDS7cxLDJHnc9vPjwJU9bpBHdObHEKuKcrZmWx3xL8O0Vn2zVIKfh210MVxsFc9EolUQmNiCYA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1l2ySR4Gvnb7yNYrSL+XUT/OeI3mabogEltaffBBLEtJRzoiX
+	vCp6f6E626hcFNIkwHgbhH0RLaB03k1kmF86YyWocEvRuD+BPQcMbtR7SPh1metUkeeDHey/NN4
+	oz1mUKH31j6RkOuii7s33zgwaVgZK1P+sPKghKzs1laKKAunMx9OafEAw3ITA2i2bJZU=
+X-Gm-Gg: AZFdTZc+WXWh/sHyt1B5aENXdOiTYvYFTYpWviMSdmszCfplvUARGRzaskTgQqmA0Yb
+	caPgVf2sSBcLA/Isrd4qt0HoXB1KofiR5KG/WfUrYBxbE9abd0KNH0ig/CQvgtdkaqx+5K5mOQl
+	r+RQ0tmNQMSTAT6qMdiYnfxGf2pvlyuqoIFRs2V+76Og3O2RGxDj83YiEDtERFULhgXFDRQJOgD
+	GTZQmDIb5+IVeAURHc5L1HcQvrq+JahRWfIKAiQ5xeS2NCpsJRmO/WeraZ3sXR8Qi/3LIapAXcS
+	+RxXZyIwL81vR/dfYOBt7TCyMG+QWNlbaze7qm4WezHF9HdUFnvBUgygPhTyd9HBbuDvWFArxev
+	/EGf4cyT/2cFeC90CZPyZF6v8dfP8CtTTU7rcooEa0hns8m8J4f+UP42ipr91DdISY3f5tPM=
+X-Received: by 2002:a05:620a:8719:20b0:949:b116:182c with SMTP id af79cd13be357-949bab698d9mr5446105585a.6.1796040617601;
+        Mon, 30 Nov 2026 04:10:17 -0800 (PST)
+X-Received: by 2002:a05:620a:8719:20b0:949:b116:182c with SMTP id af79cd13be357-949bab698d9mr5446101185a.6.1796040617089;
+        Mon, 30 Nov 2026 04:10:17 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b022b2bsm1161537466b.83.2026.11.30.04.10.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:10:16 -0800 (PST)
+Message-ID: <337eeafb-33ce-468d-ae93-7a76eb82958f@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 13:10:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,219 +116,61 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/13] resctrl: Introduce a framework for logical
- control IDs
-To: Ben Horgan <ben.horgan@arm.com>, Yunhui Cui <cuiyunhui@bytedance.com>,
-	<tony.luck@intel.com>, <reinette.chatre@intel.com>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <babu.moger@amd.com>, <fustini@kernel.org>,
-	<tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
-	<dave.hansen@linux.intel.com>, <hpa@zytor.com>, <fenghuay@nvidia.com>,
-	<shuah@kernel.org>, <corbet@lwn.net>, <skhan@linuxfoundation.org>,
-	<rdunlap@infradead.org>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-riscv@lists.infradead.org>,
-	<linux-kselftest@vger.kernel.org>, <kunit-dev@googlegroups.com>,
-	<linux-doc@vger.kernel.org>
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
- <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm7125-samsung: add grip sensor
+To: Erikas Bitovtas <xerikasxx@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112-sm7125-samsung-grip-sensor-v1-0-d45dd9c845e7@gmail.com>
+ <20261112-sm7125-samsung-grip-sensor-v1-2-d45dd9c845e7@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112-sm7125-samsung-grip-sensor-v1-2-d45dd9c845e7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: IBSiR-aSlt6ftRZEmKHzzcEMEd2Vv4ku
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXxMAmEpAgxPx+
+ vGdJ9TOEy1b9kV/4B++dEhjp0kCuDADLTMBXd9p2h+uIoDDWD25JAzPPGlW4wHk3MJfC1OyMuLw
+ Utz59SsV9LaEqMTFNbRBGTIZkacuEc4=
+X-Authority-Analysis: v=2.4 cv=OvnaWC/t c=1 sm=1 tr=0 ts=6b0d67aa cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=qex7-HbQ-9tnDZ91_pMA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX3wIayZtcIxIm
+ B2Hp+ypYwdWzt5N3VQTc2RBZtriB71YCl8QVpnZ1TAxid0z313PX1bwBH4iwwtliPOXE1BsnbUW
+ S76q4UGDYIVVSWJVCQqGKe03LgqBcpDM5RQ8mLo9JAA8ZW5s+QONDuo2YGOegS0bXpNTbPN8tdE
+ ORSRQk/wxtjDm3aLZECY9QarSh/l31TIXBBlyeZF2kw1LQG20OqYkBb6wtmkaRvO3XF5LCmUHMH
+ q+DcOMUE7EnmYyICZQFUUhGvB4R4QErKj/eCAGfMGkHsaCxu344NiJDW8N94XMr9J/lUev2bhnc
+ eDtlFDVIAPVnnD1Ljh0HPWqk7lxsEKoG0rgxL/BWlPnCem+DvpQdAXdyApPPCL6uJpL9qU1ARnb
+ LH3IX3JX2tiK/Lv2Idok05sM3Ik0ZwbTwZbXctXR3gh1hTI8TXrpUzChepr5/SGKVBFzJ8i0zWC
+ 4qAjuS8LWTLae3OCh8A==
+X-Proofpoint-ORIG-GUID: IBSiR-aSlt6ftRZEmKHzzcEMEd2Vv4ku
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 suspectscore=0
+ lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
 
+On 11/12/26 2:32 PM, Erikas Bitovtas wrote:
+> Samsung Galaxy A52 and A72 use a Semtech SX9360 SAR sensor to detect if
+> the phone has been gripped. Add this sensor to the device tree
+> configuration.
+> 
+> No I2C bus is being muxed on GPIOs 51 and 52 on SM7125, so we bit-bang
+> instead.
+> 
+> Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+> ---
 
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-在 2026/11/30 19:22, Ben Horgan 写道:
-> Hi Jinjie, Yunhui,
-
-Hi Ben,
-
-> 
-> On 30/11/2026 06:15, Jinjie Ruan wrote:
->>
->>
->> 在 2026/11/30 10:29, Yunhui Cui 写道:
->>> Some resource controllers can accept a wider request-ID namespace than
->>> the number of configuration entries they provide. Arm MPAM PARTID
->>> narrowing is one example: requests carry a PARTID, while an MSC maps it
->>> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
->>
->> We have been working on narrow partid  for a long time. Could you please
->> drop the patches related to MPAM narrow partid?
->>> Link:
->> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-> 
-> As I see it, there are 3 different options for the use of PARTID narrowing:
-> 
-> Static mapping.
-> 
-> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowing series [1], is the latest
-> posting on this. This is an internal mechanism to the MPAM driver to provide more RMIDs to resctrl.
-> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. This works, without
-> altering the user interface, resctrl itself or the interface between resctrl and the MPAM driver.
-
-Yes, the current static solution is like this, basically there is no
-need to change resctrl, or the interfaces between resctrl and mpam.
-
-> James also has a prototype branch [2] which has some known problems but demonstrates that only the
-> MPAM driver needs to change.
-> 
-> At components without PARTID narrowing non-aliasing controls have to be hidden, e.g. any MIN or MAX
-
-Yes. In the v8 discussion, if both narrow partid and alias control are
-not supported for a class, the narrow partid feature will not be enabled.
-
-> controls. The number of controls needs to be sanitized to the smallest number of intPARTID in any MSC.
-
-> 
-> The static mapping is useful for existing systems without many PMG in hardware and that don't have
-> important non-aliasing controls on the MSC without PARTID narrowing. If monitors just match on PMG
-
-Yes, if there are few PMGs, then there are few monitoring groups
-available for each control group. In this case, more monitoring groups
-can be supported through narrow partid for mpamv1.
-
-> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the static mapping doesn't give
-> us anything over the default MPAM driver policy of a 1-1 static mapping.
-> 
-> Dynamic mapping.
-> 
-> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqPARTID, PMG) for RMID and
-> intPARTID for CLOSID but it changes the mapping at monitor group creation to allow more flexible
-> placement of monitor groups.
-> 
-> This was prototyped here [3]. Similar to the static mapping in that it provides PMG constrained
-> MPAMv1 systems a way of having more monitor groups. resctrl would need to have an arch hook to call
-> into the architecture on monitor group creating so that the MPAM driver can create the mapping.
-> Similar to the static mapping, the non-aliasing controls at MSC without narrowing must be hidden,
-> the same intPARTID sanitization is needed and is only relevant for MPAMv1.
-> 
-> User-controlled mapping.
-> 
-> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the mapping.
-> 
-> To make full use of MPAM PARTID narrowing the mapping of the request control ID (reqPARTID) to the
-> internal control configuration (intPARTID) would need to be made visible to the user. For each
-> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal configuration, e.g. for L2:
-> red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: wolf, dog, fox... The
-> internal configuration would determine the actual hardware values, e.g. red could be the cache
-> bitmap L2=0xff00. And in the schemata file you would specify the internal configurations, e.g.
-> L2:0=red;1=blue
-> L3:0=owl;1=nightingale
-> MB_NODE:32=wolf;64=fox
-> 
-> *L3 and MB will need the same mapping if they are backed by the same MPAM class.
-> 
-> With a user-controlled mapping there is no need to sanitize to the smallest number of intPARTID as
-> each resource/mpam component can have a separate mapping. This allows having a heteregeneous number
-> of controls at different points int the system. Non-aliasing controls, on MSC without PARTID
-> narrowing, don't need to be hidden.
-> 
-> The user-controlled mapping still makes sense when RMID is not scoped to CLOSID and so the only one
-> of these proposals than is potentially useful across architectures. It is however a big change to
-> the resctrl interface and would need some good justification.
-> 
-> From an MPAM driver point of view the static mapping makes sense to concentrate on first. Any
-> changes here can be fully within the MPAM driver. After this we can consider whether a dynamic
-> mapping would be useful or if a user-controlled option supersedes this. The MPAM policy for when we
-> make use of the static mapping and if we need any flags will need to be carefully considered so that
-> we don't make future options harder.
-> 
-> Yunhui, does your series fall into one of these categories? I haven't looked in any detail but it
-> looks to me to be a constrained version of the user controlled mapping. What's are the motivating
-> usecases for this series?
-> 
-> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-> (Same link as in Jinjie's message)
-> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?h=mpam/narrowing/v0
-> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
-> 
-> Thanks,
-> 
-> Ben
-> 
->>
->>
->>> expected to need a similar mapping from request RCIDs to controller-local
->>> entries. Resctrl currently uses one ID both to identify a control group
->>> and to select its hardware entry, so the smallest table limits the number
->>> of groups exposed to user space.
->>>
->>> The framework uses a logical control ID in generic resctrl while each
->>> architecture selects a hardware entry according to its own model:
->>>
->>>                          generic resctrl
->>>                         logical control ID
->>>                                 |
->>>              +------------------+------------------+
->>>              |                  |                  |
->>>             x86             arm64 MPAM       RISC-V CBQRI
->>>         direct index        MSC mapping     mapping (proposed)
->>>              |                  |                  |
->>>        hardware entry     internal PARTID    controller entry
->>>
->>> Without controller-local request-ID mapping, the same request ID directly
->>> indexes every controller. If g1 configures only A and g2 only B, g1
->>> cannot select its private entry in A and B's root entry while g2 makes
->>> the opposite selection. Each group therefore consumes an entry in both
->>> controllers. Controller-local mapping makes these selections independent,
->>> so A needs entries only for the root group and g1 while B needs only the
->>> root group and g2.
->>>
->>> This series gives control groups logical IDs. A new group initially
->>> selects the root policy and consumes no private entry on a narrowing
->>> controller. Its first explicit policy write allocates and programs an
->>> entry only on the affected controllers, then publishes the
->>> request-to-internal ID mapping. Controllers that have not been configured
->>> continue to follow the root policy. A same-value write still creates a
->>> private policy, so a later root update does not change it.
->>>
->>> Entry reservation is completed before a multi-controller policy update
->>> and mapping changes are published only after the entries are programmed.
->>> Group removal maps requests back to the root entry before an internal
->>> entry or logical ID can be reused. CDP keeps separate data and code root
->>> entries so the default policies remain distinct.
->>>
->>> Identity-mapped architectures retain their current behavior, and I/O
->>> allocation continues to address a hardware entry directly. The generic
->>> framework supports both direct-index and mapped controllers. The RISC-V
->>> backend itself is outside this series.
->>>
->>> Base: next-20261127
->>>
->>> Yunhui Cui (13):
->>>   resctrl: Introduce interfaces for logical control IDs
->>>   resctrl: Add prepare, commit and abort hooks for control updates
->>>   resctrl: Add a release hook before logical control ID reuse
->>>   arm_mpam: Record PARTID narrowing capacity per MSC
->>>   arm_mpam: Select PARTID narrowing per component
->>>   arm_mpam: Add an internal PARTID allocator
->>>   arm_mpam: Add request-to-internal PARTID mapping
->>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>>   arm_mpam: Separate request and internal PARTID limits
->>>   arm_mpam: Map CDP data and code defaults separately
->>>   arm_mpam: Add kunit tests for PARTID narrowing
->>>   selftests/resctrl: Add a test for control ID allocation and reuse
->>>   docs/resctrl: Document logical control IDs and hardware entries
->>>
->>>  Documentation/filesystems/resctrl.rst         |  88 ++
->>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>>  drivers/resctrl/mpam_internal.h               |  25 +-
->>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>>  fs/resctrl/rdtgroup.c                         |  18 +-
->>>  include/linux/resctrl.h                       |  17 +-
->>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>>
->>
-> 
-
+Konrad
