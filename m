@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043986;
-	b=0tl5uXyDwLaksUo+WxahAMvN3AyiOt28CRn5KLuf4CnITBac0zmBPzIjrR2U8CDZMx5f
-	 b0So9u05r1QZpKPiPazVtujdGUqjKgBGqJoebK87SdotscRkowsyQkp5Ty+utYyKJJNgV
-	 ML61YWwIyOqJvxFUFrX6D+62srHzm1f72yLj+OAzjmsFWJNJOc6CnSDevk/W0IVVdtp2V
-	 LQmPAdQ6qep6qt/ZKTppDhXc6I+o8gVazjBX8ZRoFJmois4+UdZJbfrebNCvmRzNLSvx2
-	 8Gkx29HCvREIKGW8KdGlmyGPA8x16oUyQa0bHQAdStYMMBnKlWKZ9excvMYE/L+58tQ==
+	t=1796044036;
+	b=Mn5Fu0lMoMomdbUfZaZuv0r+TvIivjiKJlJPCfLSFE+BuhGymnXDljyfmDoS22wkTxzZ
+	 RWxrpUjsryX6FUcivyyQ2h8X9GP0d7Lu0XkWV3sL1eeY4npcPqlwQwTx1+CWb05GtQ/IJ
+	 aRB1GLFz3wPF8K7wFv/rT4cFhAUfCX6r7qE2xEHGJ0H8EqbB0mVZ17dS84vCYPDbedk2W
+	 7ePiaTZTjLssBtYdCx7zDXH/dQtMbIqePBdmb/ZNHZs3gNRUMTxHlkl2RmFEn7SVMSt3b
+	 nxlPC8+Q22wp+tS9DpB6Jpe3CX9jyDOvmLGYTlEbZzxrfN78+FT3v0OZsYBYLfR8F7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043986;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=5fpOnf4yz0HUoal1xfKDWPyqjJwSU7K3gxIymIGyejA=;
-	b=iqOgSVRyi1LNO6k9BwfSKC+6RslJUzfvM/NzHspU18sBpNy+kTEANW8KAXoPU4ayuSql
-	 PA9SNlow76RVSOYOOOkJOMnmCD3zGk3jA7iUq2NMlJRtEaCX+9wBWuxBUwOHlhmUVxoj+
-	 J9OkUhuxG/I+TQ4nQowZSv2gvM0bPZQzqMpfCGOROUOSV7hp41K34jtfDfgQHI3jJxRf3
-	 Fi43wuQjiLykAzNasgfpYlYnTiybPAKms9eULlR7w9t5G8cdW78IXuUp01QT9cDs8/IFx
-	 598USwHWEcFDlVoNsUovuLa4vZz/n3ZKr9OM3NbkJhyzu1dc48G7Wa8xrt4kbgfjtOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044036;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/j5VqcdnmKSYVfhbFeEKYs+xZhQ8j1suErSjT6ioBrE=;
+	b=LUIiNSH0mPOmktpgdEYes7Pfa4MYxNgki3g3jbL6GxtfzrNHsFb6n2XaYOFOPqmSM51v
+	 1MJtT4LLDLOJry4dmy1XMYN2QK/qWgtItDve8t4LvuFWaOCj+pQjZczWtv5fbXuyfjjR8
+	 hpcdeltX93R+cJog3w31BZO+370QO+3hCljRdEvrWwrhZnEZ7Q0NjuJ86mhZ+OORu63BN
+	 UupGoAETJflVhYoc0O1zAXw86XD66LOOgeqA6Cz2jMA7uolzsG2qC59coWRjn6xj7kUE9
+	 sENIskoDU/Zf3Wga9+uCjeLAgvO1DEmqGrc8r4+gUt5K4N6OGC7QcCLHpHbFXsL98QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BVaHYuEz;
-	arc=none smtp.remote-ip=209.85.218.71
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gKxrAIG4;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E91606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E91606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346E3606A329;
+	Mon, 30 Nov 2026 13:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 346E3606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BVaHYuEz
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c5095dd1514so895053166b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:06:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796043985; x=1796648785; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5fpOnf4yz0HUoal1xfKDWPyqjJwSU7K3gxIymIGyejA=;
-        b=BVaHYuEz20u4dU0OH5oIJrd8Tps0tMJ/28qF7Nh4wJS5iOWFMYD2yAs7mrynjHk9zf
-         8vtys+EA4iyHptk0Mr5tKlSTZLpZOHIaSdBPKBX0A2IteAzy6kihdIoov1TkB5MHhWSv
-         LBvEQoShU5sHytlcOVWx8J6+pQQEttJjy7Xy07/kRooclDs2AIZIVv7R2kxW63tQ9+V/
-         PEid6oa7d37OzXOdZMHfUVXKO7lpJpVXXiq+kSt/dv0dG5NEKUcWHbr3ukAUfc+rwpC0
-         NK6VWE/Ci9GmTJsh4mXtK5skgxAP9E9fS1QTzPrWYBo5u2rKfnGCWAcUiLDTidUe7SUG
-         /24A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043985; x=1796648785;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5fpOnf4yz0HUoal1xfKDWPyqjJwSU7K3gxIymIGyejA=;
-        b=OYK+EgXiG3KwbY/mudXkF2vINQ+dKk2uYz5IlUbMjWP89dU475IIUWvbFJve14/+cC
-         hnzBaPKr7JrGef88tI1KC/SnGTlLGJGN780J6oD9M3Ruky2Uv+ORd8NFZawbRk2fkR0u
-         p5UMLb2KEY/5QHR12qu8LZEnpq8WGdtWRQTlINVcdTyhhXDpCy/iHfni7JWnDiGZchjT
-         z/oe1s3RA8S+RRQQE0Wl8atbZ0+oHXrJzLwJomn8J7E+uSvZz359YGp+n1pbY/CAdlZO
-         2p+c719c0P3bRjOdaSjJbpVwuVx7gHWqnaqur1PWta1724yl/fwxXiD2rAiRJSrFkIXI
-         0G5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHZo++XqTN9J/rRL0G4YmQcNLRsWUDSZgTP0JIlhOECffZn2pr8UMs8T8fgYb6CRCF1/S14vCzbr/GzwwE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Bm8E3kFDcaIXXBx6NAysz8H+uC1NMXkr0RUBswLCKW6QGW4f4
-	2ydUSS2JWpRTYF7aA5lOOj0lRibQWAmR1tt3gKYcAwTDm6ydJf1joURPzlRjqk4agwqNmvUmYWy
-	g+8DEb0Lrw96yyA==
-X-Received: from ejfv12.prod.google.com ([2002:a17:906:3bcc:b0:c2e:1582:b113])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:2c10:b0:c4c:b545:f29d with SMTP id a640c23a62f3a-c513a9ab757mr2019929766b.36.1796043961185;
- Mon, 30 Nov 2026 05:06:01 -0800 (PST)
-Date: Mon, 30 Nov 2026 13:05:57 +0000
-In-Reply-To: <20261130130447.2225810-1-jpiecuch@google.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gKxrAIG4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/j
+	5VqcdnmKSYVfhbFeEKYs+xZhQ8j1suErSjT6ioBrE=; b=gKxrAIG4XOmjLOcYBp
+	xfu0GcXqeAgV4gSXISpfLT/YVuevKxUFPSid4jpg1uojzWT7hYcUhcM1Z0dN+tW6
+	DgbGK1w5v9omzsPVE47usYdmesihxoETIZrm9Q2LXoeSmP3IlB1Dp25DfS56297E
+	swne1ix3AMJRrpSV4R8rP7+qg=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3Dy3ydA1rK6RpMA--.51402S2;
+	Mon, 30 Nov 2026 21:06:58 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: djakov@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] interconnect: qcom: select REGMAP_MMIO for RPM and RPMh
+Date: Mon, 30 Nov 2026 21:06:56 +0800
+Message-ID: <20261130130656.79415-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,109 +60,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130130447.2225810-1-jpiecuch@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130130447.2225810-2-jpiecuch@google.com>
-Subject: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued wakeups
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Peter Zijlstra <peterz@infradead.org>
-Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3Dy3ydA1rK6RpMA--.51402S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CFW5Jr4rury5Ww13ur1Utrb_yoW8XFWkp3
+	y3KayfCr18Jay5KrsxCa4ruF95Cws7WrW7Cr4qg34v9Fy5AryF9r4Dtws7Ga45Gr4kGrW7
+	Z34jgay3tFyrGw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hJ3QGsNdPJQfAAA3H
 
-ENQUEUE_RQ_SELECTED tells a sched_class that ->select_task_rq() was
-called for a task wakeup. sched_ext exposes this flag to BPF schedulers
-as SCX_ENQ_CPU_SELECTED.
+The RPM and RPMh interconnect implementations create MMIO regmaps
+for their register resources. INTERCONNECT_QCOM_SMD_RPM and
+INTERCONNECT_QCOM_RPMH do not select the MMIO regmap backend,
+leaving unresolved initialization calls when it is not enabled
+elsewhere.
 
-When a BPF scheduler sets SCX_OPS_ALLOW_QUEUED_WAKEUP, a wakeup can be
-delivered through the ttwu wakelist in two ways:
+Select REGMAP_MMIO from both implementation symbols. This ties the
+dependency to the objects making the calls rather than enabling it
+unconditionally from the top-level Qualcomm interconnect option.
 
- 1) from the p->on_cpu path, before ->select_task_rq() is called. In this
-    case WF_RQ_SELECTED is not set and SCX_ENQ_CPU_SELECTED is correctly
-    clear;
+The issue was found by our static-analysis tool and manually reviewed.
 
- 2) from ttwu_queue(), after ->select_task_rq() has been called. In this
-    case WF_RQ_SELECTED is set in wake_flags, but sched_ttwu_pending()
-    only carries WF_MIGRATED across the wakelist, so the flag is dropped
-    and ops.enqueue() is wrongly told that ops.select_cpu() was skipped.
-    This also results in undercounting SCX_EV_SELECT_CPU_FALLBACK events.
-
-Fix case 2 by preserving WF_RQ_SELECTED across the wakelist in the same
-way WF_MIGRATED is, so that ttwu_do_activate() passes
-ENQUEUE_RQ_SELECTED to activate_task(). Case 1 is unaffected.
-
-Fixes: 3539c6411a7c ("sched_ext: Implement SCX_OPS_ALLOW_QUEUED_WAKEUP")
-Cc: stable@vger.kernel.org # v6.15+
-Acked-by: Tejun Heo <tj@kernel.org>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Fixes: 2b6c7d645118 ("interconnect: sdm660: merge common code into icc-rpm")
+Fixes: 0a7be6b35da8 ("interconnect: qcom: icc-rpmh: Add QoS configuration support")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
- include/linux/sched.h |  6 ++++--
- kernel/sched/core.c   | 10 +++++++++-
- 2 files changed, 13 insertions(+), 3 deletions(-)
+AI assistance: gpt 5 (patch preparation and review).
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 1c93da75226e..2770cd507034 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1006,7 +1006,7 @@ struct task_struct {
- 	/* Unserialized, strictly 'current' */
+ drivers/interconnect/qcom/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
+index 7f3a977..634ab92 100644
+--- a/drivers/interconnect/qcom/Kconfig
++++ b/drivers/interconnect/qcom/Kconfig
+@@ -250,6 +250,7 @@ config INTERCONNECT_QCOM_RPMH_POSSIBLE
  
- 	/*
--	 * This field must not be in the scheduler word above due to wakelist
-+	 * These fields must not be in the scheduler word above due to wakelist
- 	 * queueing no longer being serialized by p->on_cpu. However:
- 	 *
- 	 * p->XXX = X;			ttwu()
-@@ -1016,9 +1016,11 @@ struct task_struct {
- 	 *     p->on_rq = 0;			p->sched_remote_wakeup = Y;
- 	 *
- 	 * guarantees all stores of 'current' are visible before
--	 * ->sched_remote_wakeup gets used, so it can be in this word.
-+	 * ->sched_remote_wakeup and ->sched_rq_selected get used, so they can
-+	 * be in this word.
- 	 */
- 	unsigned			sched_remote_wakeup:1;
-+	unsigned			sched_rq_selected:1;
- #ifdef CONFIG_RT_MUTEXES
- 	unsigned			sched_rt_mutex:1;
- #endif
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index f7a452123ef5..c0c8c8580d09 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -3975,13 +3975,20 @@ void sched_ttwu_pending(void *arg)
- 	update_rq_clock(rq);
+ config INTERCONNECT_QCOM_RPMH
+ 	tristate
++	select REGMAP_MMIO
  
- 	llist_for_each_entry_safe(p, t, llist, wake_entry.llist) {
-+		int wake_flags = 0;
-+
- 		if (WARN_ON_ONCE(p->on_cpu))
- 			smp_cond_load_acquire(&p->on_cpu, !VAL);
+ config INTERCONNECT_QCOM_SA8775P
+ 	tristate "Qualcomm SA8775P interconnect driver"
+@@ -527,3 +528,4 @@ config INTERCONNECT_QCOM_X1E80100
  
- 		if (WARN_ON_ONCE(task_cpu(p) != cpu_of(rq)))
- 			set_task_cpu(p, cpu_of(rq));
- 
--		ttwu_do_activate(rq, p, p->sched_remote_wakeup ? WF_MIGRATED : 0, &rf);
-+		if (p->sched_remote_wakeup)
-+			wake_flags |= WF_MIGRATED;
-+		if (p->sched_rq_selected)
-+			wake_flags |= WF_RQ_SELECTED;
-+
-+		ttwu_do_activate(rq, p, wake_flags, &rf);
- 	}
- 
- 	/*
-@@ -4025,6 +4032,7 @@ static void __ttwu_queue_wakelist(struct task_struct *p, int cpu, int wake_flags
- 	struct rq *rq = cpu_rq(cpu);
- 
- 	p->sched_remote_wakeup = !!(wake_flags & WF_MIGRATED);
-+	p->sched_rq_selected = !!(wake_flags & WF_RQ_SELECTED);
- 
- 	WRITE_ONCE(rq->ttwu_pending, 1);
- #ifdef CONFIG_SMP
--- 
-2.56.1.839.g22a8290db9-goog
+ config INTERCONNECT_QCOM_SMD_RPM
+ 	tristate
++	select REGMAP_MMIO
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
