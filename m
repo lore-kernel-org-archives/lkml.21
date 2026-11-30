@@ -1,70 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004897;
-	b=FbLrCSPanAGcRyOwK4Y8jcbhctQ4Z/VoGJvK8wHZmT25H4gCLPE5SmaWHRnRmW5XeTgP
-	 6sH2PyToRxftRWOLBTgmpszuj20c3x/PZrK3yf0VG+isRZrBUJnHjBz5vXLAz1xLTzyZw
-	 Bx87VjLJ/MFCMvc1OMu5HCp2pFZpOF9vqUlJU9v70uxaj9HFkrNI42wT7iYmlsHdOTnt2
-	 PdTif6w6v5Llo+MgqSPjaMoaEL9fFayifQY9e5UgH+HmMEaE9ABempB8/ZlcbeiPuro97
-	 0aTr0jKTU+pSJ9pOk68RzFaziWLXgFE1HVdOcd3KHzKNHz/7/5HDDZRpJ9nWQv7/Ijg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004897;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EX7GBMj1gmDUtrE3rISrtCWMNeIyA9ZYmUr/ElcJiJ8=;
-	b=ohqRx9C8V018Yjs9yWYg1i6S0FAuX3Hz0sc37TEFAVFjfaKmbryZqtaiVet4xqZVmveJ
-	 Rf8xwVHZksGnjurB63TksUFau0L7vcIW6laa8OyCde0BhQRHup4wTgEQ9UMDEnJ/CaG0g
-	 3Jj2Z3nNXW2hOIUTncBAjkERpN2TZruaZHfsFGtLS55a8G0wKWjoT6uqTdVn1g6RpEjCh
-	 FuHuAoKjiSTIlaEM+icWb8vuQKhfGifgj5zlTnHLNnCbnL6ld1WHbPlneiNQUVEjGOve+
-	 Ndi7ZzUM4vHe5JbQmcyjDiuITXNpmvoQ+8PBuP6MZKJkKkEfF99tVc7X9K3BrlC2xBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=eGjdVi12;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 48227606A31D;
-	Mon, 30 Nov 2026 02:14:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48227606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796005221;
+	b=F+nVHXbb0dEbyh1wamEM71ugh3ZgVNCTRAflf6ZWb9kY5oSJtSdYVnF1FBXZZWvI8k/2
+	 0H5v8z0VPFYNkgRqy0pbdbFdS0RVEsnPAFpJo4paZbaosnznIuEnm8rQ/6pRcCdKnDffE
+	 sjObKMalMtOVsf4KLBf+qkvt1DuTaT141jZiiTH0Adl/5HGXgyqueNYo5Z4mPUWA+oGA1
+	 Q+5XD75DPozI/RhgAZs7WGVo1FqAzj3G83KbJqO3eUoxv7xpxj5ibPF8DLyyjb6xDBClu
+	 iIzYtViq1dF1dEHN1c0HG5g8rO7uLea14EtphRU8oabmg67FkYDO18lUH/I5daF8tfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005221;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=wtvWppkErBvGYKwa2E/Bk/d6+lV95I7AI2BI2JGqXw8=;
+	b=j88xeEvji2woNfA/RuWvcCz+cs43wo1FuqYvqic+5ZhBIk1yPYtFVnD60IBjC2St5pa8
+	 qvPxGjc5xfpi2QwY5d3VHab9UjRXS51yFrJoStHI+opZakVG9saGLfb0zDzHQzeRqo7I0
+	 C+TWfffq2BxpW6V0+0MmX1rs3oDGpL3wxQZwkrYjb92KYOPjsuK7sJslxWp25BNywjwxA
+	 gz+699M41JuxBO5IEHNfi6gRgssSjSGgi/eYUbIVeRHjx08paRL+s0OIlY++ifKfAmseT
+	 wGpSDsCmWhnXyZCikQNFi5+UFTwmXwS/b7u8Oe+wEgEPVxCfvSAW8bSNUR7rnd8IA9w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S8C3+6nf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.37
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012037.outbound.protection.outlook.com [40.93.195.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1612606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:20:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1612606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=eGjdVi12
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=eGjdVi12hC+n/6D8/acqJpuMvY+pu6VsgWcotWFB7XSeGSGJoJzzB83HUZGtGfu8HyflCGytu40q9
-	 PL+hlzwRmjoAJEXXjtwnR4G5m25Zi6XGc0/k99FvQhmnbk5TenUpvsn0GWhiEOwfAC/Mi0XlTXQHCd
-	 NTwg97j3oFrGChB8=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b0cdc1cdd7-158d5;
-	Mon, 30 Nov 2026 10:14:52 +0800 (CST)
-X-RM-TRANSID:2ee46b0cdc1cdd7-158d5
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from Z04181456177947 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b0cdc19993-6a363;
-	Mon, 30 Nov 2026 10:14:52 +0800 (CST)
-X-RM-TRANSID:2ee36b0cdc19993-6a363
-From: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	linux-phy@lists.infradead.org,
-	Thierry Reding <thierry.reding@gmail.com>,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Subject: [PATCH v2] phy: tegra: xusb: fix OF node leak on lane probe failure
-Date: Mon, 30 Nov 2026 10:14:48 +0800
-Message-ID: <20261130021449.537-1-zhaofeng2@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.55.0.windows.5
-In-Reply-To: <20261109074711.1751-1-zhaofeng2@cmss.chinamobile.com>
-References: <20261109074711.1751-1-zhaofeng2@cmss.chinamobile.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=S8C3+6nf
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NFVDTrgtonNRcdqV9FWrdgCVxTKHyOd+JEHC/bjNpgsI4mD0h/D7smVQRE0CrzCSc06VyJuixm9V6Xw2MNKkwDyOfiayYuzzNwHgeraDvSE2+45MFMtv1DYsMRCIpfCIvDvV6rjGPblADS4GMHQGWpnW3/KeEGDH/6Evjdc9EAEUjqtdcDOd4n8Oa5tarp8e0CCxyvZxAO4gcjVNuezENGkqSiMk2YfGXBpy/pxf1D7a2wSmPl5SVwV7NZhSxcEVOtoZbIzxOL011vPsDQYNl6N1KbNrGyD3J3j4GYnPNZr8wFXTaqgC/81VNDU2xwkAug9zTTgB6iv0oVQgsyb8MQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wtvWppkErBvGYKwa2E/Bk/d6+lV95I7AI2BI2JGqXw8=;
+ b=H9XOGJm1x5j6FK5/yM6RiGZDcUq7zVfBcvL0zbKqYkwlpIunMLbzh3h6vTQe2GLt+Tc9/yyhOYvPtNXdzrjyE/ekSYBzcrpYZku9ZazWiDjpgiDw+EZcyMe6wj8D2XQPuPUkYCjuHdgV0KCARrE87fYXbx53UNOR4ll4ilp8X9gejiFUtYRBqMaF408z52Rnw4Qb6wytzPI8yxESw1Vm3yE9sKsGeERyCJeNk6mofC2w4VJqIqNHVhz+/QHnFXoZkabtRGviA9z6Aq9CXCTUyPF0Np968JZBrlvHdOIAO7g+MRY4Tb9C4oLEImpSS24diCI6ufVgLJBA5sCjsAOc3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wtvWppkErBvGYKwa2E/Bk/d6+lV95I7AI2BI2JGqXw8=;
+ b=S8C3+6nfMJklkDe+fmZKWV795v/e32l/d+CWEsdzOApnGb+vk9hnL3uC3AkCU6l3xPrsMHfOZ5etG0W1kwHLscDl36cQnWneDfa2P9hYonydxfOo58B8z8Yk9SUeq9cM1cHGoogkX+P8cIzA1Hi7mmWzvStfsZcF4+aB4ysfKk8UYOnLYhM1BXS0wxhClx9jsUkoDY2J9TomWMwS0On3ILPflu/NyhKSNpF5m4CPVUV5RJTY7DuT8bu7omaWA0TPdYX9/amzihdz0q/nWUJeFRzcz1OSpVEhIB/vBHHt/iWwOyalIAfhDVx+XfG0hDdTT9g45ugKz4TRKoGiujKSMw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ PH0PR12MB7984.namprd12.prod.outlook.com (2603:10b6:510:26f::6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Mon, 30 Nov 2026 02:20:15 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 02:20:15 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 11:20:11 +0900
+Message-Id: <DN86PNV506EQ.2JNUZ4VAX3GP5@nvidia.com>
+Cc: "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, "dri-devel"
+ <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH v2 02/11] gpu: nova-core: gsp: rename and move the
+ static configuration type
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Danilo Krummrich"
+ <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261130-nova-r000-staging-v2-0-afd079026a61@nvidia.com>
+ <20261130-nova-r000-staging-v2-2-afd079026a61@nvidia.com>
+In-Reply-To: <20261130-nova-r000-staging-v2-2-afd079026a61@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0269.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:455::20) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,44 +104,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH0PR12MB7984:EE_
+X-MS-Office365-Filtering-Correlation-Id: 145cc579-0780-46a6-67ed-08df4e88783f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	6V8lgme+IpR/67J56kifmRXa+oBilfjHDKvF+bMN1BqWkwKFIKkgbRpyN1gWrDvWBYNjajPc+Su2ww/MjAExyMOjY6ZM1s6VA/AjJ8iNakhBExaUTgHcYSAtYIxcJ5cfRmtEo0Akkas2s7FFMrnP5y2Ga0zxvTSJKQCOBjt0UGraBHzxEbjWJxYUjBvVbsN0BZbDGimHJWlB79LzN+nkBCGvxzqPbUE2Ip/ZxmolIGT1oSupG5LO9XTnI+f+xymT7rX5fwgy40MuqkRTuHfZ6ynx8PWyJ01FfNwR5mZTi2LxaSt1B4RGXJVAAC4flEKnGB6Hpwl4xea9Zq31P+EBhWrpiVGVaQwl85KonrqL6/EtjJLJBU0yp0RbVAVwQ1nPYITjfnvsrk+nK/515FDGRAhTVkbmZ70cLR80uB4K+QNg6i0gshNh1c+D02Q95mqRyBoHDabKPztcMRf6NPfqu/06jYdYSvCH7hXnnWRo/wF/2hY1ChxqRaiUYFL063hDvpFvFNshrpMxWIRyA53qw4IpFSY1vu4nZAAfnaWJb7yVGKYPq7fY7H2QsSPcJ0Lb1ZhcNdN4eFFT9Q5ALfrzcsvfVyYBB05uE32c2ORDp+8UH33nb0z9Ihap5wKlz+pIwOkd7qK7pdrGAbCaWvwew5cLB6fkjzB1L3VMIkolv20=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QXhtVE8yWXo3Z3lFZ3ZSaUVTbmxoTFFyNi9GdWxTRHg4eWlEMkMvYnpFeENh?=
+ =?utf-8?B?ekY2dGNhYnhyMzBiRTFaOW9FWEF6aDd6U2MzY1Nnak42MUUzckcyZU1hNHNs?=
+ =?utf-8?B?c0xNUW1sZ0hIcG1jczV4WVJDL24rMC9kaERpeU9SbkpVTWthOUh3S2ZXbS9z?=
+ =?utf-8?B?QXpNSUttcExhakUrN25tTGhxbllZT25HVjA2YVo2NSs5UDRublYyZWcyb0xn?=
+ =?utf-8?B?WnhneStaS1p6OXZnVEV3dU0yNkppWXd0WjNCZ0FQQzNOaVY2VHkrQVJKb05W?=
+ =?utf-8?B?QnAreHRmQ3VKeFc2OFlnRCtzem1QRGFQSi9DRFE0RlJQQXV4QXhkMDRtUVB3?=
+ =?utf-8?B?czREZXBQakVYZmJISUVZb09adkFoOERtLzZjSlpITTl0R0VwOW9URWk2T3Vk?=
+ =?utf-8?B?Z25PaGk4bXlhWGFMcTBRYlhVS1JLaUpkOUJCemEyNFlHMUt2OTVCWTBtY0s5?=
+ =?utf-8?B?OHlGeWwvdGMrNThvWHRTYXcvRURJRGFhSy91SjVJK1ZwSjZOTEtLdWlyT0VQ?=
+ =?utf-8?B?RHRBbEttQUZicSs2SCt0Z3N6R0RCU1UzTU1vV3djejhDYUZybjJwS0NXanpL?=
+ =?utf-8?B?UlBSQ0FFS0VqcFRjVmMrdDJxZ0hnV3dpbDZBYm95T2Q5dEc1TTVvQkZGdERU?=
+ =?utf-8?B?T0xFWmhBZ3pvNFgvTTNEZDIwQ0xPT2JPS1k2dFJTNzI0YnlxcVFhbTZ0SEU1?=
+ =?utf-8?B?MW1Cd085dmlQUWRPOFZtZ2ZzRTBuMWdnWUs2M1FOMVJWTVRKbS9VOHJiVnpD?=
+ =?utf-8?B?Q2FTRm4xaDI0VFpEcWJzOTBxZGN5aWJVemFsbUlGY1oyTlJqa0I4a01COGVF?=
+ =?utf-8?B?cXUzMGxkOHFsVjBlTU85WlJHZENQMWM1Z0I2LzlSbWh5U05DNXFsRGlnTnhS?=
+ =?utf-8?B?RmJZeVBxa3ExeWc2MWxESnRKcS9HUDNCZys5RHJTZWE5RXRkdmdqeFJvN3Nz?=
+ =?utf-8?B?dkN4ejFHeGZSRDEzTkh0YlpTa3lKbTI0WnpIWFVFRENDVTNCVHJlNmh6MzNi?=
+ =?utf-8?B?ZXBGL2xObUVzRkQ3bE52elFRMVFvdTkrQi9qeWd3UDFVOTlHTkhPM0VhZ3FQ?=
+ =?utf-8?B?WnZMUEE2VTJSUEZFQmZvMUFaWW9Gd1NKK25PWFJrbzd2RFNMazQ5UUxocVI4?=
+ =?utf-8?B?WlhEZGZ4SVVBbnozb0RiK1NHUW9BazlPYWpVa0xWWDN3RTUxMW12REVUUyto?=
+ =?utf-8?B?WU95dGsxc2lZS3BhZGJ6c3loTHZBUE5BaWdZOWVXbVJGR0NzbTRmTjJCckdL?=
+ =?utf-8?B?UVE3UTZIVXNJdUttZ0tneW1SeWtuZEV1VXRtUVJPTk1BRmxSSFo0WkNOUkx0?=
+ =?utf-8?B?UUZJQVRjb3hSYnYrWE8zd0tjRXB3dXF4ZlA1eDgxd1RkWDVOaFhRdUxWa1Zj?=
+ =?utf-8?B?N0RzaVJoYWVSZlZXVXVrU2QzaTJnWG4wTlVJRGFVamV2ODdLekhjWisvZFQr?=
+ =?utf-8?B?RndhSVo2eVpvbnpIMkJqbUFsbTlkb28zS3diV0ZMYkNlZFRFb0VHU2pGUS9O?=
+ =?utf-8?B?Q2R2OTMrNkwyaFoxR0Uvb1dDM0xlMWNxdWE5SVMycldJbVJaaE5HdVplbTdQ?=
+ =?utf-8?B?clMyTjFPZlR4NUk2dFpidHhiVkxxSE9RSi9XRll3V3FHYWljR2I3TWhJL1FX?=
+ =?utf-8?B?K3h4MlQ0NDcxRisxaCttNTFGSFR4UHVtSFRKSFVNSzQ3M1EzdkZaYitWUlZP?=
+ =?utf-8?B?ZlZxQlpOaGRiaitjbHFxOGhadU1RSjZNb0xyRlhDQ0ZNT2pTeEl6VDdnUmVX?=
+ =?utf-8?B?NUtqNnh2WnBoaGZ3bTdRTUYxb1RxYWozN1M0K2hWMlNOQ1FiaHY2cnFBU1Nt?=
+ =?utf-8?B?V0pHRmpuMnlyYmd4Vm5aUUlpNUF4dXRZRlVuVm9rKzM4WjJHR3RqNnVhTmFE?=
+ =?utf-8?B?VnM4L0tBQkZsOUJ5SGRHWWJtbUxnK2tOYUpvTUVPN3hlTTRvTVViaHNManFS?=
+ =?utf-8?B?UjRVRm1aUTR0N0pGVkVvLzlUTWw0QmYvYXJSY1kxK1R2bWF6bmxJQUZzODRV?=
+ =?utf-8?B?cXlkUkhWUVZRR21TUkVEK3c0bmVvNnEzNG8xb2o5Nms2cC93SEFJRGhwTnM2?=
+ =?utf-8?B?cHdvbnRRVFVzcFpBNDloYlgrYzF2bkhHOFRybk9XOUR6Zy9XS0lZWHN1ZkJ0?=
+ =?utf-8?B?U0QxQi9vT3RUNU12b3ROZGx4ekNoRzZwcU5NOU81am9oQTh2Sy9xeHJNSnRR?=
+ =?utf-8?B?SjBBUklicFBQTWtGcUVVK2VxY0hmZE5TZXJWNGFvSGVUOTJ2ZklsdTdnWEpO?=
+ =?utf-8?B?YWxlQmdhRTh6eXhsSWpLTkQyR2kvSW4zSFhFQjZ3WGx3Qno1VnVFVlNRQ001?=
+ =?utf-8?B?Zi9qRUs5ZTR2QWRzbEhtWDc1b2RGc3dIdUlWY3czTE1pSnlQUHBYQW5IUkpO?=
+ =?utf-8?Q?pMMbsCsl25rtwH8gI9fc3jPyPGWJe4McHoLX9MbcXOxEg?=
+X-MS-Exchange-AntiSpam-MessageData-1: kXa1f/caWOuadA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 145cc579-0780-46a6-67ed-08df4e88783f
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:20:15.1415
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: P38smztROtq1z9e6nenkVw2DdE1GMVi5l4X4XlHGZKvRFnyR28c7EtS/Cz55KbCTv10iKn8BaB6uOF0n73vc2A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7984
 
-From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+On Mon Nov 30, 2026 at 12:11 AM JST, Alexandre Courbot wrote:
+> From: John Hubbard <jhubbard@nvidia.com>
+>
+> With the r000 firmware, GSP-RM reports the static GPU configuration in
+> its reply to GSP_INIT, a GMC command, and no RPC command fetches it.
+>
+> The type that holds the configuration is named after the r570 RPC
+> command that fetches it, and it is defined among the RPC commands.
+>
+> In order to make the type available to a GMC reply, name it after its
+> contents, and move it out of the RPC commands, up into the commands
+> module.
+>
+> No functional changes.
+>
+> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> ---
 
-tegra_xusb_pad_register() obtains a reference to each lane node via
-tegra_xusb_pad_find_phy_node().  On success the reference is
-transferred into the lane (lane->np), and the disabled-lane and
-phy_create() failure paths drop it, but the pad->ops->probe()
-failure path (e.g. tegra_xusb_lane_parse_dt() rejecting the
-"nvidia,function" property) jumps to remove without dropping it,
-leaking one node reference per failed lane.
+[...]
 
-Drop the reference on that path, mirroring the phy_create() failure
-path right above.
+> +#[derive(Debug)]
+> +pub enum GpuNameError {
+> +    /// The GPU name string does not contain a null terminator.
+> +    NoNullTerminator(FromBytesUntilNulError),
+> +
+> +    /// The GPU name string contains invalid UTF-8.
+> +    InvalidUtf8(Utf8Error),
+> +}
+> +
+> +impl GspStaticInfo {
+> +    /// Returns the name of the GPU as a string.
+> +    ///
+> +    /// Returns an error if the string given by the GSP does not contain=
+ a null terminator or
+> +    /// contains invalid UTF-8.
+> +    pub fn gpu_name(&self) -> Result<&str, GpuNameError> {
+> +        CStr::from_bytes_until_nul(&self.gpu_name)
+> +            .map_err(GpuNameError::NoNullTerminator)?
+> +            .to_str()
+> +            .map_err(GpuNameError::InvalidUtf8)
+> +    }
+> +
+> +    /// Returns the short name of the GPU as a string.
+> +    ///
+> +    /// Returns an error if the string given by the GSP does not contain=
+ a null terminator or
+> +    /// contains invalid UTF-8.
+> +    pub fn gpu_short_name(&self) -> core::result::Result<&str, GpuNameEr=
+ror> {
 
-Fixes: 53d2a715c240 ("phy: Add Tegra XUSB pad controller support")
-Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
----
-v2: drop the stable tag per Manivannan Sadhasivam (not a critical
-    fix to backport); no functional change.
+nit: while you are here, use Result not core::result::Result ?
 
-Verified against current upstream master.  Not runtime-tested (no
-Tegra hardware).
-
- drivers/phy/tegra/xusb.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/phy/tegra/xusb.c b/drivers/phy/tegra/xusb.c
---- a/drivers/phy/tegra/xusb.c
-+++ b/drivers/phy/tegra/xusb.c
-@@ -234,6 +234,7 @@ int tegra_xusb_pad_register(struct tegra_xusb_pad *pad,
- 
- 		lane = pad->ops->probe(pad, np, i);
- 		if (IS_ERR(lane)) {
- 			phy_destroy(pad->lanes[i]);
-+			of_node_put(np);
- 			err = PTR_ERR(lane);
- 			goto remove;
-
+Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
 
