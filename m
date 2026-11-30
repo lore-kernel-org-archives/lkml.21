@@ -1,81 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056376;
-	b=YRD+hlegLIcu7LTHiRi13gTVACaUNri9rzG95erHq8ow4u4IrXIIRpW4J695CPnAk6EA
-	 rdD6Jv5uooIwgb+n/yXAbOqjEDbtWsvQj8lmevBBWvJzDL4jNBAdu815Xii+0Jaqd2aIF
-	 LJ2WIqZaVJFc0/W/qxoBXb++6i8elp6a7s+7gOoWUQKMnS2niR9HemNtiOP67t0vD7lFY
-	 RTwdjUrB303elr48gD0ECQv86Hesdj2ojAnUb+K6sy4SMXbkEnLVpqqzXsfLTxE55mJSw
-	 LYfW8PVeBqUvWzq/dqFMrpS5ErwpITZPbeZeCOWZWUx19MId+ZdK9RlpyCKA4GA2dTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056376;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PBmYLbV+XT1rBUQpcyRq3uxJUPWDGLEtH2Oub3+kmRs=;
-	b=yPvNIk92zb3dwN1wfP+VEpgX14+uudVAtAvm9LPU6gkjdszHmci+r5Ygh/Z3hVy6ZvJu
-	 BV11hOgQpwPpEL2l15yGxKwJ8381Y0QQuvTLKfp3CCdVT7mBRbDcMfeh64B9fX714mPvF
-	 vzo3I5RxB8ySzj/xAb3MFO6nVGVYC1D9Y8fcHjzIJpWClzHq53w4eFSajerBFjkHNkFSG
-	 NCHMKKxoY77MjBzSqTLx1PnUsKSsN9DFyh9vopB35+Ax6deCXHOoFKPVSbLWoQXCGfWNQ
-	 f8lS+ucr8bQsNsQGzkEOwecIyvYf6CgKw6wj+PxhdPM5gdry2xR7wd//f1NFaywEpNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Fm/XQX1S";
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796056380;
+	b=VCa2gDnM5Ok9KKr+ZWvnRA9b0Gatc6CMU+D9TdEEDfjGA9qxzOEQ5cHFsNksJabQYM2r
+	 Q5yLNjTQmtd4VMxqIrHDidjbD3S7bD0kaTBeiejJLo7qpdWcWPRuy0EvZ6zzTtHSlMWoW
+	 0On9iOph8VMRhUd19uiBYNP9ucYacGRgS4peeTlS+zlHiBF92m60IXSqX7zqjVLNXHd8y
+	 XcaMYkiBcSz1xHZ1gecIXAt2ts4K19KNjeri7f8PmXUbyKT4oDDJrqO7Hw0XHZtd5omaS
+	 B1uahd6faazhck1k/tKR9/5eMBddbn7vM+HJOr2PmW67tdQFpaFJTavNdCfJ8bAws4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056380;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=vwiJ8qqo8DOhee19TgU6DY9j0/J+wnkMOgPltuTHsRQ=;
+	b=nRnHcDZBi0oYlUy3OOPjmpb1VjoEOz9wLp/htvFZg291PkfJzsvQobXcqKqY71upCDed
+	 KkeVFNgPGQuL7GsVp/9ygag5cCS6f/GhhhDvQd8vSfz6ZRa5bRNC0fQNeeyBmnihwOD5t
+	 H+gAvQYfffNBwgnt/H9dUKEWkxwE95by8TFPbVdBQuYX6MYBEtQjvfKWvZjqPpCo81Te+
+	 zIr9UT8tx45GhFm5T3rRg+pSLZaB1ChwDxkKgcnDZSf8ilcHX6oqZZKkH4gLw7jLGcrBz
+	 KBwaWgldoyeAMieA76Yn2cprZPWtSLjjo2JiRT9uwBhS7zQIJNzkNeLo6s6IIcaijwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DVuddF6W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.19
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012019.outbound.protection.outlook.com [40.107.209.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7EC606A320;
-	Mon, 30 Nov 2026 16:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7EC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F910606A32A;
+	Mon, 30 Nov 2026 16:32:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F910606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fm/XQX1S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796056376; x=1827592376;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=PBmYLbV+XT1rBUQpcyRq3uxJUPWDGLEtH2Oub3+kmRs=;
-  b=Fm/XQX1SR3tbNqp5wPnBbez8scQ4fuOOQPzjqALw2dOqUBP7KhYn1hZ2
-   /mCXG/nYvV1TIOom/0I69KK4ZKUq77aJw0cGoS9zGciDBG8UIWVvc2Rsu
-   jzuK1HuixaRmeVVePqqFg7OyiMB6R6dwvkrfNQz+McoLZ5DVp30ciJR/V
-   qPYtwHyo6eu5kRO6BEL7DNbpIC7lQlTsqyHHDX/kPyk5Wncyt9GL6K2cP
-   orU9+RCFyQEFnBnpSHBuRZO/229dn9z4L2ALgCa4GzWol5H203ryD1vPk
-   hjc3TytAWmuvv4SzVoP3fPME8OE6fUXOefS8dEqweI47wpTLXxN2DtLpe
-   g==;
-X-CSE-ConnectionGUID: XIPtSDAXSuqvk01e/ZJxWg==
-X-CSE-MsgGUID: 6uDbHNo0SES7/HsVR0N9jQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4777133"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4777133"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:32:55 -0800
-X-CSE-ConnectionGUID: 4lxTcy2VSlCaeSSN8XSWNQ==
-X-CSE-MsgGUID: uweVMIGlQa2LhmJh67tJFA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12964140"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 30 Nov 2026 08:32:52 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xY4J7-00000001b9F-16zl;
-	Mon, 30 Nov 2026 16:32:49 +0000
-Date: Tue, 1 Dec 2026 00:32:41 +0800
-From: kernel test robot <lkp@intel.com>
-To: Edward Adam Davis <eadavis@sina.com>,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Cc: oe-kbuild-all@lists.linux.dev, djwong@kernel.org, jack@suse.cz,
-	krisman@kernel.org, linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com, tytso@mit.edu
-Subject: Re: [PATCH] ext4: Add validity checks for the casefold feature
-Message-ID: <20261201001916.FMgZboPW-lkp@intel.com>
-References: <20261130110526.116017-1-eadavis@sina.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DVuddF6W
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xyHx7iQM5fUAE16gxoi9e/H2grCGIBr0qkJdFzQxJ5M7oEbS6GWdEY1uMX37WlIGtWII+ndgnCk3hG9UBNxzctyamWaVixnAI7DyubsuOkTIbH8aOqpdnO3ABGaico/57Y0VBMbZK0ot9yU/AFV5LpM1bi/Uo/+K7hLRiamSDsBDiJD1p63KlhXsy8nvRk4izYlCjcslnIB5my9h0s3XVzoUw1kY+rJaUHsLbx8G95W5Ta/IfkvAybTbm/XzMvtGfLIYWKfT84vCVThHjYv/UrCo2G6qVyL3d7UCc5IKKMs0kcdnoJOsT1GBv5g4ISW4aCbFgZMtAcZJ5Bk6EXpNqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vwiJ8qqo8DOhee19TgU6DY9j0/J+wnkMOgPltuTHsRQ=;
+ b=QvlRJY8CK29Mez3JO1V+oiRr6eX0o+xyNEXcqAS1BZBWf/h8POEl77BrQ/+prcMA8LqYU380WIlbSympEfjq74NOX6F3SRJyjnty4gKPu6GqlDq+2YA6A72kBYGctHKWd8uNfYBBcZ8q//J+u+yJyy/Z3e+/uVMGkiK0Xhgyyk9MN1TJU1xOD3pMABiXVR2NKEdkmJwxYQiGuqwNQugfrWI6tL2kRG4CeDAhF3l/EmW6nSdhE3p5iIdOjheH4S0vRSf2NEQ1Pyja1kwQvrlqDDOCjCfLjfVT+cGFVcZ/iVWfaK03PBjAIi84RYBT5KNbudjPOBicW8hW/mu1TgaGEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vwiJ8qqo8DOhee19TgU6DY9j0/J+wnkMOgPltuTHsRQ=;
+ b=DVuddF6WXugh9xtam9TMtrOXb0UP6NJj37q1VhFLtF8HlSw2F4bH1HSyLkiIhC0+FVjfVSkTZW9BMshUnktCTaSkwmuBVcpu0fZwqrKrkqWar85mYFr3WkqFcIXhMyHQcyueTCrsNivRZOeamWaLp5qQGnXaD6kAz3//BgLq+pqs7iA9JoNdnIrgF3ezS4a/liRqmaodTWD7/6950P0GYPuc4pKJKHG4SkVTIt35MgT/vXoF3n7IQ1pDNccI3UK/sUtBNATK/Q5Ry6v9B7w50pCNwuvKLKopP8zAQdzsll077HG8aWh/EfMclf+f3P3GhrSMUQ7ATwv6F8xOQgk65A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by IA0PR12MB8227.namprd12.prod.outlook.com (2603:10b6:208:406::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 16:32:51 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:32:51 +0000
+Date: Mon, 30 Nov 2026 11:32:48 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Kairui Song <kasong@tencent.com>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw2lMLz-q4M9kMKU@yury>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <aw1i4o4RrVpUg3L4@gremlin>
+ <8e3cd089-308d-426b-a40b-6f5ec545ec7a@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8e3cd089-308d-426b-a40b-6f5ec545ec7a@kernel.org>
+X-ClientProxiedBy: SJ0PR03CA0112.namprd03.prod.outlook.com
+ (2603:10b6:a03:333::27) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,178 +125,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130110526.116017-1-eadavis@sina.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|IA0PR12MB8227:EE_
+X-MS-Office365-Filtering-Correlation-Id: 449fe207-b211-4183-64bb-08df4eff9337
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|1800799024|366016|7416014|376014|4143699003|6133799003|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	AmAO6VLlf8HPx8AGVzuCg8yDhUy44p80eMusG3bIiNWL8+EXz1by2Hzm0WWHyCWynhXKOqSfRJ0hdpnXecKRt2rg9Btpa5fl7S7g+R1U6kOdJPYbRIYcjJUssb74sY6N1Ntwg0bSfkiNJIkDAhmgTyEE7fvYLeSLbVIAny8RP9sRLWU2XEq/iNqczJZ4Y8oBQkZIX9cThjdqLnGm+junZlYOW+eMISVukkgh0R0g+WQ1pY1HzM9WC5obPtf2lR8LoptVCWIoLExWqUIGahGqKTPJO4Xh8Dg1nIpyISUavhvjyZl5xA0DbjFsRRKiK+tO/DVUJbA1AxPSgszetiwS/bTG6SuNbMs873uICC7r8g/yGCF0Y5DiLarPkjGiEJb8ziHRPcp+yyZbh5bfHO5JH+6NMg8Od+e4TAciPB8E3ozUG6FFUmi+pLplvO/DkWQ6dqvaZ/xLF89GdcpqLrWfEUd/2ajVQ67Eo0s98j6j2BLF/pkbCdLJOlZxwnIDZRPHTI+kojreF7cwyf8fMer3Lh9pCH/KmU0JmH36+VdlFW7CqL1SReRR98218IVUYesPt3FDQSp6rWnRM+8ZxRAoHeNZt/l3incePhIyTPq+L1k5wVa295YLMCSCwCNUaMjfmLxEdLl70ManoyamuYLshQbK1gQknMJ0RD2nB7Ano+k=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(1800799024)(366016)(7416014)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?SraJNHMvjF7qklaKJ4pcXwhk/6/FX0lXgjhjMlG9tEF3TOe9ybc7Si3IT7HZ?=
+ =?us-ascii?Q?OALKQ5nUL2qSOaE5FtMSAzeswuBofBI8ENq6X5ngkWGw1yEp5EhdSpWoNAvz?=
+ =?us-ascii?Q?J1WzHC2cxQPjjmpunDgcOJ2QwSo+kFsDaeD+5PXaynr7qeCUdF7xNRGdsPF8?=
+ =?us-ascii?Q?7SUELwI7tHQfavR0GYWDAT7Ht16j8Qai/nWwKRc4EPduSPBYdqfI7EwrTTQ/?=
+ =?us-ascii?Q?HoFYEtiN8hQ+vE1U+No5N+dP0pQffwRB1RYtYoOk2TTboRCzgBV2lQb+Jsmj?=
+ =?us-ascii?Q?gTzWua9PbOCb2gy+gZ+gV+nbvuuB+9xqaPMb36i5PkxqsnZ3OqJN2LzxxiiI?=
+ =?us-ascii?Q?3TFEA3bFKOmCrUMhwAQnKfZnsx8xBM6+MJgCVoLr29/KlGLUvDRzXjOAHfiR?=
+ =?us-ascii?Q?mypmlbgdQ5lJ9AtKH+dtIoBMYJnp5xoo4aWifchAH5ahJ8x/F+Kklnt0/D2l?=
+ =?us-ascii?Q?Z4tNwhO7mPst7DIaov6KCQuoI5yYrb30IlmeCQVM1zf2hbFNEbuimXR3GP3F?=
+ =?us-ascii?Q?wVIAegX25FJFQFTsG0SjrQ1eEhWBEF0YAwYnAZRWLqxI75wB4u+CxnLSCv2P?=
+ =?us-ascii?Q?ZUn8lkFfeTlfdkQDMXK0p079D+Y67/h3vjRABQkcVyZQuz/wOGtnKwEmYoa9?=
+ =?us-ascii?Q?21P8dlGUiDSzpOFmryAx9u0MDZVif0gxy3+Cpb2JGDIJXMBFEex0u9Z3Z4bg?=
+ =?us-ascii?Q?nReEUGgHxfokXWpGscccWq/oHDY3La2+SwpVbCvYFVQm4Cxm2pEjWkScNgy/?=
+ =?us-ascii?Q?tdGLZnQdPL27GTSV/X4QfSxJhej/UgeoL5+F8Np+C8S5e+r8RDuY2VG5zqpV?=
+ =?us-ascii?Q?rqLOTBIPgIT8F2TladXSYO31DQeZNtByfSenbkG4itTN3CX44c7Wz/74zGvQ?=
+ =?us-ascii?Q?7yjwHiL5Ady/C5TzzZT1pRrz05VIHMZCmgvMULnxhZClQhiuA6yIZR3ywoSv?=
+ =?us-ascii?Q?fhuYDEzqias9gIn3RWCvskUxAjFIWP7ZZAdPY5nGxEVN8v3DB4woYQdo763f?=
+ =?us-ascii?Q?nDjsQoK4fuKDsskQ4yY8yZ8M0S0aSDE69C1lPc45QnmqjykprVWGyCTdTI7d?=
+ =?us-ascii?Q?e4cIjnK+2ne9j2z08CTXFJnvuqxtlcQOKbC0RULI9q4KeSKQzWspHWB8X0hL?=
+ =?us-ascii?Q?+Bmg0qmrUV6zzjrHesF0Hh/z8NcAutorkBWC08hwZ2F6PTC/XnTgXViyPQij?=
+ =?us-ascii?Q?AsxFJYzAoFZhtu2X9xGCEn5zL39arpXebBirgiPVnW+CXeGfdt8SNfubBru2?=
+ =?us-ascii?Q?UEhqySQ3QnooHwVi4DImixphc0qnhH8VQg1ztHv8yGFIfPw4AAM7Sg/GxdEJ?=
+ =?us-ascii?Q?r7DGp0N2tZVWRUPcEdtNPOgvaIAutVsojzEVj3vIXAnV4GUGCNNEFxHgeriK?=
+ =?us-ascii?Q?uK3ehnVKFAXhkMqcN1I9d9oLo9R13nps72GNWMdjCy26b1vZTwRCOS4BHq7Y?=
+ =?us-ascii?Q?XKIv3HXWXpZBLL59X+XojGBaG1Jc4x6VkNnY9bPqETvYrmv33YMmfkiDEfLH?=
+ =?us-ascii?Q?Ysd0P2W2wRoPHmxOPYlcSaWL27vByMm3ud/Lsdr3TxwNgMiwy4gpmxtjPbi4?=
+ =?us-ascii?Q?uUngq8NYWkbp94FWdwvXMAeENjKFmOAQGZdnNu5L9EZk3OTfU0Xbn+Fs0SAZ?=
+ =?us-ascii?Q?WcD5TUz1SOTRJTursDHVq0t32+bLqKeWidIrDaP2tFNVo7GQlI7XTwtE6cBp?=
+ =?us-ascii?Q?/TK9N3fy/iQa51f1c40L+XHpFKPrXliOSiDaPqvA4O5ZMtBbADbmmz1hEA+L?=
+ =?us-ascii?Q?w2woPPh4vCa+tQybsJsPkWfTaxvSJzndtWkx4Q9uTKU9/TctshKb?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 449fe207-b211-4183-64bb-08df4eff9337
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:32:51.2354
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: rT1Gq2XnhFS9BInc5Ts+WBFgG/sR6fpGPVm52PdtJp9Q/sKDuxVNH7tezcwMKeyKCtVe6GQpSySav26VddkpIA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8227
 
-Hi Edward,
+On Mon, Nov 30, 2026 at 01:17:53PM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 12:51, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> >> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> >> nr_node_ids describes the runtime node ID usage.
+> >>
+> >> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> >> actual number of nodes is typically smaller. All nodemask functions
+> >> currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> >> on every traversing operation.
+> >>
+> >> This series switches the kernel to runtime length of nodemasks, which
+> >> also saves up to 8K of .text for minimal config, and accelerates basic
+> >> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+> >>
+> >> Yury Norov (11):
+> >>   nodemask: add 'small' and 'large' compile-time sizes
+> >>   nodemask: pass nodemask length to node search functions
+> >>   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
+> >>   mm/mempolicy: preserve full-width userspace nodemasks
+> >>   mm: switch to runtime nodemask length
+> >>   MIPS: IP27: switch nmi_dump to runtime nodemask length
+> >>   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
+> >>   mtip32xx: switch next_online_node() to runtime nodemask length
+> >>   nodemask: add nodes_copy_and_extend()
+> >>   sched/numa: bound cpuset trace masks by nr_node_ids
+> >>   nodemask: add cpumask-style operation size bounds
+> >>
+> >>  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
+> >>  drivers/acpi/numa/srat.c          |   2 +-
+> >>  drivers/block/mtip32xx/mtip32xx.c |   2 +-
+> >>  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
+> >>  include/trace/events/sched.h      |   7 +-
+> >>  mm/hugetlb_internal.h             |   2 +-
+> >>  mm/mempolicy.c                    |  55 +++++++++-----
+> >>  mm/mmzone.c                       |   2 +-
+> >>  mm/vmscan.c                       |   2 +-
+> >>  9 files changed, 123 insertions(+), 73 deletions(-)
+> > 
+> > Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
+> > looking to take anything non-fixy further this cycle ([0]).
+> > 
+> > David, what do you reckon?
+> 
+> It's not a lot of churn, so we might just be able to squeeze it in. No guarantees :)
 
-kernel test robot noticed the following build errors:
+It's not a fix, no need to squeeze it in late RCs. I plan to move it
+myself, and submit PR when the merge window opens.
 
-[auto build test ERROR on tytso-ext4/dev]
-[also build test ERROR on linus/master v7.4-rc5 next-20261127]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/ext4-Add-validity-checks-for-the-casefold-feature/20261130-190526
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tytso/ext4.git dev
-patch link:    https://lore.kernel.org/r/20261130110526.116017-1-eadavis%40sina.com
-patch subject: [PATCH] ext4: Add validity checks for the casefold feature
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261201/20261201001916.FMgZboPW-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201001916.FMgZboPW-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201001916.FMgZboPW-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   fs/ext4/ioctl.c: In function 'ext4_validate_tune_sb_params':
->> fs/ext4/ioctl.c:1470:25: error: 'struct super_block' has no member named 's_encoding'
-    1470 |                      !sb->s_encoding))
-         |                         ^~
-
-
-vim +1470 fs/ext4/ioctl.c
-
-  1404	
-  1405	static int ext4_validate_tune_sb_params(struct super_block *sb,
-  1406						struct ext4_tune_sb_params *params)
-  1407	{
-  1408		struct ext4_sb_info *sbi = EXT4_SB(sb);
-  1409		struct ext4_super_block *es = sbi->s_es;
-  1410		int enabling_casefold = 0;
-  1411	
-  1412		if (strnlen(params->mount_opts, sizeof(params->mount_opts)) ==
-  1413		    sizeof(params->mount_opts))
-  1414			return -E2BIG;
-  1415	
-  1416		if ((params->set_flags & ~TUNE_OPS_SUPPORTED) != 0)
-  1417			return -EOPNOTSUPP;
-  1418	
-  1419		if ((params->set_flags & EXT4_TUNE_FL_ERRORS_BEHAVIOR) &&
-  1420		    (params->errors_behavior > EXT4_ERRORS_PANIC))
-  1421			return -EINVAL;
-  1422	
-  1423		if ((params->set_flags & EXT4_TUNE_FL_RESERVED_BLOCKS) &&
-  1424		    (params->reserved_blocks > ext4_blocks_count(sbi->s_es) / 2))
-  1425			return -EINVAL;
-  1426		if ((params->set_flags & EXT4_TUNE_FL_DEF_HASH_ALG) &&
-  1427		    ((params->def_hash_alg > DX_HASH_LAST) ||
-  1428		     (params->def_hash_alg == DX_HASH_SIPHASH)))
-  1429			return -EINVAL;
-  1430		if ((params->set_flags & EXT4_TUNE_FL_FEATURES) &&
-  1431		    (params->set_flags & EXT4_TUNE_FL_EDIT_FEATURES))
-  1432			return -EINVAL;
-  1433	
-  1434		if (params->set_flags & EXT4_TUNE_FL_FEATURES) {
-  1435			params->set_feature_compat_mask =
-  1436				params->feature_compat &
-  1437				~le32_to_cpu(es->s_feature_compat);
-  1438			params->set_feature_incompat_mask =
-  1439				params->feature_incompat &
-  1440				~le32_to_cpu(es->s_feature_incompat);
-  1441			params->set_feature_ro_compat_mask =
-  1442				params->feature_ro_compat &
-  1443				~le32_to_cpu(es->s_feature_ro_compat);
-  1444			params->clear_feature_compat_mask =
-  1445				~params->feature_compat &
-  1446				le32_to_cpu(es->s_feature_compat);
-  1447			params->clear_feature_incompat_mask =
-  1448				~params->feature_incompat &
-  1449				le32_to_cpu(es->s_feature_incompat);
-  1450			params->clear_feature_ro_compat_mask =
-  1451				~params->feature_ro_compat &
-  1452				le32_to_cpu(es->s_feature_ro_compat);
-  1453			params->set_flags |= EXT4_TUNE_FL_EDIT_FEATURES;
-  1454		}
-  1455		if (params->set_flags & EXT4_TUNE_FL_EDIT_FEATURES) {
-  1456			if ((params->set_feature_compat_mask &
-  1457			     ~EXT4_TUNE_SET_COMPAT_SUPP) ||
-  1458			    (params->set_feature_incompat_mask &
-  1459			     ~EXT4_TUNE_SET_INCOMPAT_SUPP) ||
-  1460			    (params->set_feature_ro_compat_mask &
-  1461			     ~EXT4_TUNE_SET_RO_COMPAT_SUPP) ||
-  1462			    (params->clear_feature_compat_mask &
-  1463			     ~EXT4_TUNE_CLEAR_COMPAT_SUPP) ||
-  1464			    (params->clear_feature_incompat_mask &
-  1465			     ~EXT4_TUNE_CLEAR_INCOMPAT_SUPP) ||
-  1466			    (params->clear_feature_ro_compat_mask &
-  1467			     ~EXT4_TUNE_CLEAR_RO_COMPAT_SUPP) ||
-  1468			    (params->set_feature_incompat_mask &
-  1469			     EXT4_FEATURE_INCOMPAT_CASEFOLD &&
-> 1470			     !sb->s_encoding))
-  1471				return -EOPNOTSUPP;
-  1472	
-  1473			/*
-  1474			 * Filter out the features that are already set from
-  1475			 * the set_mask.
-  1476			 */
-  1477			params->set_feature_compat_mask &=
-  1478				~le32_to_cpu(es->s_feature_compat);
-  1479			params->set_feature_incompat_mask &=
-  1480				~le32_to_cpu(es->s_feature_incompat);
-  1481			params->set_feature_ro_compat_mask &=
-  1482				~le32_to_cpu(es->s_feature_ro_compat);
-  1483			if (params->set_feature_incompat_mask &
-  1484			    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
-  1485				enabling_casefold = 1;
-  1486				if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
-  1487					params->encoding = EXT4_ENC_UTF8_12_1;
-  1488					params->set_flags |= EXT4_TUNE_FL_ENCODING;
-  1489				}
-  1490				if (!(params->set_flags &
-  1491				      EXT4_TUNE_FL_ENCODING_FLAGS)) {
-  1492					params->encoding_flags = 0;
-  1493					params->set_flags |=
-  1494						EXT4_TUNE_FL_ENCODING_FLAGS;
-  1495				}
-  1496			}
-  1497			if (params->set_feature_compat_mask &
-  1498			    EXT4_FEATURE_COMPAT_DIR_INDEX) {
-  1499				uuid_t uu;
-  1500	
-  1501				memcpy(&uu, sbi->s_hash_seed, UUID_SIZE);
-  1502				if (uuid_is_null(&uu))
-  1503					generate_random_uuid((char *)&sbi->s_hash_seed);
-  1504				if (params->set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
-  1505					sbi->s_def_hash_version = params->def_hash_alg;
-  1506				else if (sbi->s_def_hash_version == 0)
-  1507					sbi->s_def_hash_version = DX_HASH_HALF_MD4;
-  1508				if (!(es->s_flags &
-  1509				      cpu_to_le32(EXT2_FLAGS_UNSIGNED_HASH)) &&
-  1510				    !(es->s_flags &
-  1511				      cpu_to_le32(EXT2_FLAGS_SIGNED_HASH))) {
-  1512	#ifdef __CHAR_UNSIGNED__
-  1513					sbi->s_hash_unsigned = 3;
-  1514	#else
-  1515					sbi->s_hash_unsigned = 0;
-  1516	#endif
-  1517				}
-  1518			}
-  1519		}
-  1520		if (params->set_flags & EXT4_TUNE_FL_ENCODING) {
-  1521			if (!enabling_casefold)
-  1522				return -EINVAL;
-  1523			if (params->encoding == 0)
-  1524				params->encoding = EXT4_ENC_UTF8_12_1;
-  1525			else if (params->encoding != EXT4_ENC_UTF8_12_1)
-  1526				return -EINVAL;
-  1527		}
-  1528		if (params->set_flags & EXT4_TUNE_FL_ENCODING_FLAGS) {
-  1529			if (!enabling_casefold)
-  1530				return -EINVAL;
-  1531			if (params->encoding_flags & ~SB_ENC_SUPP_MASK)
-  1532				return -EINVAL;
-  1533		}
-  1534	
-  1535		return 0;
-  1536	}
-  1537	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Yury
