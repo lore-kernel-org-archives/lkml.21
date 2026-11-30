@@ -1,73 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063425;
-	b=L5Irl6OIwNutNa4ChRyfetRR0Ubsoe923jKv5XEbAk1NI3rrlGnqfZLLnFGIE9D3HyhY
-	 JgVPWZMSYVAAqYqak7cegLHZotRoiF2TvCrD2Fwq5PV1tGbjLp8swDopXFEYTGrgZi87E
-	 zmqj2AwN/FsftPLOIgr14lBsrDAxyaA/LGEPlVPeaqRCWlEND2LDYD/cQPp0mMo+ro9HU
-	 cqiOs0UYeZublmB/sUvMAg1ARUX+rzJNpiV1bGvGo/ALWpk2iqhOdxYF57MRazRVcw76v
-	 ZiYMKLDULQKGk/TbVK2TFsiw88YhskT7JIt00WCYdYWaNz6VYfG9RbxXebdE6kgOWNA==
+	t=1796063426;
+	b=kSIk43v7OekQQrIwzbjM0nf8pdtOnHP4pEhXHdJXiZ0hSr+tgHDeUZ9NzSYortOl2dXq
+	 7gLDDm91vx+TGDpPiUiG6XK9Mz5XAReUh+mrna4U8FD6t7VHQPKxVyWuHyIndAN5Zf5SJ
+	 T++5smz8Luh8wYndw+xR2PvOa8130MSnU+syPlnoMmQEOGegbULS1EqjnqX406fZpoMzz
+	 LXsiRWudUi1ArqydgmPa/VCNJtCBbE1h+NOUjClgq09ztJsbAaMEV+akKMM/2XCq3k/SO
+	 ptENCDn6vn36fY2SybsMqCv0uLFP5HdwMvq+z2NGJGjLNxmBZreuS+H3H2MPka+HV9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063426;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2FwQ7tYp01M98Y0OgU+TBc4Z1XWMtFPN/wR4plK8Uq0=;
-	b=2Rvx3pgysTZ+xT14rqQxfp3jKfYfxw8RuMsDF+Cv1SXxF+gqMsY3KGNwvgs7Uh4+ijp5
-	 YWDJ8cfdercoLeXGWVs1mIKhoi1dAHo+2/aDTkuLgliFqyhOamoGq6iTccAtNUB8y+2CI
-	 G4zVjKMXBWaaoTtsdgFgpbZ4bJopy/e2+1Vpb4Lnmg1UfQiE8+euTXk9ZusNGptkqma90
-	 XIuTHFePCZD1SCG2ni1pZUdKC1eTSR+1XHILcNaAoqOhSrkJwzZTNYbaNTZwtqPkUPo2Q
-	 tfSoblqzXsjquh0eQoxY7DvA3NKGQmcpzGXP/kO+yQxJA+OleQEg3IbNANOt+m/KKig==
+	bh=CdeoI7ldXl5Ct64md0c1rkPQZde7mDV+gauSkhhML9E=;
+	b=uTbm/8y++59GO07vkJg8z7L+vT2S//TUXBHUg0IuS09Pwi1zNG6bpScaN8lRtgEC3S2V
+	 CZJPho7Q06xy/T9Sd+kRFgvx6ZCn9gbmuBM5IuqTrJZ+Rqw3S9Al4VfTZQ3nN6bm3oKvS
+	 V9Tu+L0icP3/MB1z3qKlpSja269aK2CSarqXuNvljKDkcfsu7KyckYdCEl8UTChKQzndS
+	 WLt8xFCmEOWbGRIfUZtLsgYvf2aUvhdtvZy6Qcz8n4QCnaDrQDRgean8FRkEF+jYwPnCT
+	 lRxt0lj2N4N9w8eOvrinFCsYPGVnjZcZuGt9HMyZ/I0sHxSDdBfWA3nPAKc3GEyNGAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gcnQBsTK;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DEAE606A331;
-	Mon, 30 Nov 2026 18:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DEAE606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31171606A333;
+	Mon, 30 Nov 2026 18:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31171606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=m9WFAUHp
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gcnQBsTK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063422;
-	bh=KordWpiEZxiYMAmfrNJYOUfwvH2vuQktTwBJDFCZU54=;
+	s=mail; t=1796063424;
+	bh=2xxTJ/wrE4rJ/ie6dhh52t3XV3rE3NfQXWUiM97deNo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=m9WFAUHpFy2L0yhF1cIpCfDC82akEX9IrSCOIRU5HmrCW2xy74nFNN7A1U/IvkvYJ
-	 o5Aw2vHWA+5dUjGMb/x0DwvOPlqGB/Gjb4HdiPud/kvgwmlYrEZLBXPXMvYECxEeUN
-	 DMJeacMRKmKngSEy0VLtyl+JvkP4ib0W4rfcdQfFhT6IgFBIRm4gV6oZEMjBE/7qZF
-	 WxaBDvGNC/QPL7v4saG9M99UgXw54+2vT5lgMlbBxfQJm+du+VGZNgzWc1HSMWxX0K
-	 lqPQgu4X/EDmyH0BfarNtnJa6Id0n1enjNCvocTpc989YBitg+OjrwYofZVRjco2fA
-	 SPYCJgZg4/Eog==
+	b=gcnQBsTKL666eBQ9sl+euTNeAJBKsvteoQqi/aTesLdu57gj12/I3OS0tPj97S92e
+	 H9MzRrBTj2bgVlgHBXouMxRAmaqxlC2/yzOKDewrPy9BiBhRvNRM78sPjVkFf4Dkpe
+	 nR4OtrMb1XPCgQ27d7KMoI1OpNcglbwUsmPnrAVQTPz2l5vp+LdFx4vHuGxfVHGYTe
+	 4CYSaVPbBKJy9Z3iWxihewmSSwbxH20q1ey3fG1ImCM+4oBwYfhZYb0ArArUeJEauV
+	 ZOzfGRrDC2GwDM/A2ZJRTu4U8S4wMeKcNrTnwtCvtY6oL2xEvER/1FrmoGtzYPueSu
+	 nlSApRsHbhVNQ==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id F161817E09D8;
-	Mon, 30 Nov 2026 19:30:20 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 107AA17E0A80;
+	Mon, 30 Nov 2026 19:30:22 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Alex Kazinsky <a.kazinsky@ideco.ru>
+To: neil.armstrong@linaro.org,
+	Alfie Varghese <alfievarghese22@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
+	gregkh@linuxfoundation.org,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: Re: [PATCH v3] media: rkvdec: Handle interrupts without a current context
-Date: Mon, 30 Nov 2026 13:29:25 -0500
-Message-ID: <179606297687.348956.4377531584519999165.b4-ty@collabora.com>
+	linux-amlogic@lists.infradead.org,
+	error27@gmail.com
+Subject: Re: [PATCH v3] staging: media: meson: vdec: propagate devm_clk_get() errors
+Date: Mon, 30 Nov 2026 13:29:26 -0500
+Message-ID: <179606297681.348956.8298737215020804453.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
-References: <20261113102456.4155237-1-a.kazinsky@ideco.ru>
+In-Reply-To: <20260717030559.167-1-alfievarghese22@gmail.com>
+References: <20260717030559.167-1-alfievarghese22@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,23 +79,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 13 Nov 2026 14:24:52 +0400, Alex Kazinsky wrote:
-> The watchdog can finish the current job before the threaded IRQ handler
-> retrieves its context. In that case, v4l2_m2m_get_curr_priv() returns NULL,
-> but the variant IRQ handlers unconditionally dereference ctx->dev.
+On Fri, 17 Jul 2026 08:35:58 +0530, Alfie Varghese wrote:
+> vdec_probe() hardcodes -EPROBE_DEFER for all devm_clk_get() failures.
+> This masks the actual error code returned by the clock framework, such
+> as -ENOENT when a clock is not registered or -ENOMEM on allocation
+> failure.
 > 
-> Pass only the device pointer to the variant IRQ handlers, so they can
-> acknowledge interrupts without accessing the current context. Retrieve
-> the context inside rkvdec_job_finish() instead. In the IRQ path, this
-> happens only after successfully cancelling the watchdog, while the job
-> is still active.
+> Return PTR_ERR() instead to propagate the real error to the caller.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: rkvdec: Handle interrupts without a current context
-      commit: 16aeaa611a7af47426322dda56ef2ffd53932681
+[1/1] staging: media: meson: vdec: propagate devm_clk_get() errors
+      commit: 0f812d946bd6a9a0f2a7912c566ba4b5c746f67f
 
 Best regards,
 -- 
