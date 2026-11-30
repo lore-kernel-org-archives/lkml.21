@@ -1,112 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074482;
-	b=LCSItqi9ddZbEX6DZkeHhngsL4OWqEPR4ZhYzlDtNAMbgFy+BZVY8jFTtgr5aWLAlGZO
-	 u3mQFCZGkjjc+FtJDhAT060WDsqisej10QiYbMHV6d9Lw183i21ZZ9lLC1brtrpTyZnMB
-	 yrImbeBHbvqtckKAxMTt6vrad6cQib+8lARjEumwKLYXz70pB2tye58EcE/+g+KvSNDxG
-	 fSxdEY6cGpn4l1lIZJGU9rTpMqkm5dU1vUAwdR/KcUwAjlLENQSRpt7h1NKtxgwM6rLQ0
-	 UNBybeNhVHun1NPpNY6FcoyQpzF4u8bcESGdmzw9y+FXWIHilf8cLNMUTvSJiP5rGnA==
+	t=1796074488;
+	b=xNsAkHlEcoiVKNBaiojBg+JydjiFzPNDfZOqDmVfbRAKW1GSHlnWk/Kq5ZdkQOyghzdk
+	 cfkBEjlv0t1LpOwTaeSJ98OJXR/4/6DwgOYLYOReAlTDmz2W29tENry1PzTXwMgpWH3NA
+	 5GJJS0oO8tVUmBJqTw5P5z/FHAtX2kTTklEu08U5vqqfZryJH1pjYIyZ1TZy+U+Yvyn1U
+	 qfJE/YJzbMf61tqcyRMlXD+ZRzy1YeaN/giNMAVhGlg6JnfdWUxjTrIRA18AnPToTFjaC
+	 Jc4EheCZkK5fnJqz6ddFYwV0+uLLWyKWiEeopzfjvh6rgb+hZEQHT3gefMChQKytVaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074482;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AYNoqGnjV1+hzLw5lDI9aB4BP4UM0ATjdrn5Yyoc7z8=;
-	b=c7GHK/5emEAz3iRJTsfHo25j8D230jxxyThXuFdbI8RQprQzJOmH2GHpg61cvmp6qRB8
-	 FSQ7zkp4MPPi1OrlWJI8KiE2asJlEbnw9FaoxKFczSacJ8IanRjgrAHOwtnIv6pZmJeOI
-	 FVjxmKkf6DZBf9VIXdvmnwUzof2AeFUkoU9A3LRRTajUokqMLicWK6RGztqBf/ez8j6db
-	 GKJblqryl7dmBVFlmCMKyp+I4Lc7XUiyWCLbiDGQqPshxHxo26nvxxnEkw9lC4YKfwNnV
-	 vPug352RTynbf51O9H8FnyyAquZuiIxEBy4bUNz1zzebEcTwtVj60Yx+YxKF7sZpSMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074488;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=eAINfv56+zSEwh9II5wu6HOgd/jpPsJ7fUXVoAhDsjM=;
+	b=Ctcj05LUZHOBWq8Bn17RR0UOQVrQMWGRDG4PanZb1EpmmI4XQ1uzydnWyREmsJ75VQs2
+	 uXzB5EWsx4IUKyvFBcga0Mbw/DrBYBpSpF4kgzGavmQAd1zOibJllO7p1B+H7GrWKVcye
+	 Du9H2NzPCeVyHf9IChuiqxQn9aF4U6UY+/YDQdIYPdtxKoKbG3bAdX7cjx0H6bGdPNia4
+	 EjjHOKkTaOM6fudZT13decZagfeiKVvyYGFXPodmFFFgzWephPithc0nY2uOIIH0497Uh
+	 J7eBvq/MswOJBoy9GfQd4/Si1p6bEuWjTpB54GeOqqR9BWMNaybqE0X2minaL/UQVCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YQPaBSrh;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EzQOYmgk;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="2Da/2oSK";
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFF6606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFF6606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E241606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E241606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YQPaBSrh;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EzQOYmgk
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQAwH3467233
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AYNoqGnjV1+hzLw5lDI9aB4BP4UM0ATjdrn5Yyoc7z8=; b=YQPaBSrhkelVm906
-	5W9zom0P5kvMOIIZVag+CS0ueNFc9wghUd0LfAxOpiPvzUd49nLvI9/MydvYoG2H
-	yr6Kiqgw8qsdY42o8/TXWsT9Wrhrr5EgP3NtU5M6z/Q5coAfvblRT7/FzF41gXmx
-	A10twDRgtTWfxyl9875p82qClu0s+7z030msaZrcW9javu943RYS33pWWhNbbIa2
-	gJ+cwaLSN0An4BVWLj7U3G4QdP3Eeb9W22wGTFmTOzDxjHEtP3WkTFV0/E9tZXmp
-	K1LAB5O0v7UVEhbNQDPCduOyVTF+d0bxooc+Dt5lx4txk1Yc7oTIQwanlXlQgPn6
-	6ccxgA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ffgrcqt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:41 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386b8624cf7so5181249eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:34:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796074480; x=1796679280; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AYNoqGnjV1+hzLw5lDI9aB4BP4UM0ATjdrn5Yyoc7z8=;
-        b=EzQOYmgkiL+dCa+Ab+o9o1rBhvqp2sS88gmkpRMSoti5KtE12+yg3OH0P4QaOLKqS/
-         5mL88HpoobK9ogmrQgBOMdu0rluBoqgCSfUQCxhccLj746TGWybZUgUdcVPzKVyl7fSE
-         SwT//9Slj/EnP8HF4J1T32v/4UpdG1O6oCBt+dIQ68tITK9krqrE2dMX/8fo1M4A/X/f
-         l6dKsn+6tBKKAVRF2KtEFfbsWiQAIK7+BYBef8/k9DCt/gSWfdRD9sBt/vC8mmDcvs6J
-         j4AKqAgvy558MGMO6bjGk9NDeoubasJJPtc2OQkwVV1qMforeU9mjkC8Gj2vSn6xJkK7
-         Y84Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074480; x=1796679280;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AYNoqGnjV1+hzLw5lDI9aB4BP4UM0ATjdrn5Yyoc7z8=;
-        b=qDQXQ2K+vHC/hCZeNfHB4BH+/nzjB+LAacP79eBEhjlhlxsJ0nB/8w/MKipNEcDKOd
-         T35LShAXxqahksk2Xq5HOL9CRqbtNfAlpth07keoQgoIipxS5+zevuZF2qFA5zbxSdW5
-         8qA43CvsCuMYWm6Fcz14RAtuznl++OomzdAHLY3zBN2jNvUl+G81iMfxLCWerkI9hzyn
-         gJphLiwJtSSwL+WJn+PkwCc9P+VA5K5D2Yj4rWrS+vPv+/EXUbzfRYZk4jujG6fOQumE
-         +9R3gHwEtGPZHB4kDLbccMHoXLRefWW7tyRK+hBsiurTciRLCB0AGCQCpaDniYd6f5ME
-         jvZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMDMTRNbHp1AFwjrMZLdmSfpXgHcJFKnDw9fCFv56o8s+sPSlsnV8pEaVlfg9rMKLXeCeGKzjZObwUSMA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zh3nAysJWnAq50ZezK0Bc0H57ae9LPFGeqhUvmbNr33zZwnCl
-	AqNt6X7zqcBo4L/4ZBWwhBOWfoz2X4sTQfH1WaUiW8pXHqX91kIRMu+bZQ7u5Q/Dlh/s4FsXW+Y
-	ot1U1yCUESVkB3Hm1yGjLEAGFCLurCF5lYP7njxXREoPSzzHcNif/bqoyWm1uSSufvQg=
-X-Gm-Gg: AZFdTZe/OKQq1Ju1bcHUkjAOA2d++laf7aOlaWrwxkwCWPNtcgQ9FBCZY7bc16U+zmD
-	edumZ+UCcJSaUVagmiYcUmpSyZXnMvX08f3NQhbDYgsEnY9aeT0NgSAkGLfbkHZljnXJ5yrkzs4
-	F4c0FE2QyBFk6iUGG4GXX+vo/Lz9qDtiqBt1Xvdsk09P9SzTtMFjCNz/iaf+FkxNmaZTBa2nAZm
-	o28epZ807sEYrb7RRjmEfc2ERMNoqayJm906eA7KOq/i8zx6Syi+G3DcSIjr8MGoClxT/BQUKnP
-	XqnCPQx0zTXjEwN9i6s4kGAaDZ9GFSFHI1w5WRmXxqZ9+2teMG7qBSEIEa4d+Z3KiwpVZqO8088
-	BKQq/FZALDDPJm0cdn3fyh0olkoUCsr1+mvW2x9pnbs1y7zAqgilhPH4tXkNw6vBJHKyyESNHKw
-	HuCsRxIOseWQ==
-X-Received: by 2002:a05:7300:d108:b0:386:c6dd:2616 with SMTP id 5a478bee46e88-386c6dd29ffmr19880237eec.41.1796074480397;
-        Mon, 30 Nov 2026 13:34:40 -0800 (PST)
-X-Received: by 2002:a05:7300:d108:b0:386:c6dd:2616 with SMTP id 5a478bee46e88-386c6dd29ffmr19880214eec.41.1796074479821;
-        Mon, 30 Nov 2026 13:34:39 -0800 (PST)
-Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:34:39 -0800 (PST)
-From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 03:03:58 +0530
-Subject: [PATCH v8 3/9] ASoC: qcom: lpass-rx-macro: Add shikra compatible
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2Da/2oSK
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id Y64axsfQ1OOJnY91Kx5bk8; Mon, 30 Nov 2026 21:34:46 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id Y91Kxu1tob2qJY91KxiUHv; Mon, 30 Nov 2026 21:34:46 +0000
+X-Authority-Analysis: v=2.4 cv=A7tsP7WG c=1 sm=1 tr=0 ts=6b0debf6
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=_jlGtV7tAAAA:8 a=p-LfKV-GAAAA:8 a=uo_nQMLpUkETrUM0uB8A:9 a=QEXdDO2ut3YA:10
+ a=nlm17XC03S6CtCLSeiRr:22 a=97BuGM4RKn6GwmfqMd6i:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=eAINfv56+zSEwh9II5wu6HOgd/jpPsJ7fUXVoAhDsjM=; b=2Da/2oSKMteo
+	vk3+uKCqzn/HeCKaI5RNXzTZUbPwrUg1H8EawbcFmYGMmuRQcgUxEYkGlxls/xRa4hs+xjzr41huz
+	SqNVo5B+KktD3k5QFrMI/VxNSJUKOa3Yi2RqlxXgMGqEaLMb6+Q1S6BWIW83eePee3pCDqwDELk2r
+	HreDBSwLrGgQbVBgEcbfknZ6ZacFCxniIsH6p7kocQ48QKku81iCF90TIC9Vg21JsQfSZralfSUbh
+	QQAwWsz4nue/rCjlfOA6EL3DrGXbq3k2o9FOAcW0GkNWKtwADMwD/7Et0TxsBJBSqLsmoT8hFnML+
+	rnbWdsaathKX1CMDL02gTw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:58630)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xY91H-00000000Lwy-32IY;
+	Tue, 01 Dec 2026 03:04:43 +0530
+Message-ID: <23cd1a9a-cfc1-4766-9787-2a0521890d22@roeck-us.net>
+Date: Mon, 30 Nov 2026 13:34:41 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,182 +76,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/3] dt-bindings: hwmon: Add National/TI LM77
+ temperature sensor
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Lukasz Majewski <lukma@nabladev.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Shawn Guo <shawnguo@kernel.org>,
+ Daniel Baluta <daniel.baluta@nxp.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+ devicetree@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-hwmon@vger.kernel.org
+References: <20261126124402.3015577-1-lukma@nabladev.com>
+ <20261126124402.3015577-2-lukma@nabladev.com>
+ <1c56cd6a-18f2-4104-9d5d-1c6bff6dc848@roeck-us.net>
+ <aw3Y-RR_CX35sv7D@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
+ RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
+ nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
+ 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
+ gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
+ IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
+ kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
+ VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
+ jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
+ BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
+ ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
+ CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
+ oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
+ VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
+ 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
+ onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
+ DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
+ rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
+ WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
+ qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
+ 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
+ qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
+ 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
+ pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
+ J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
+ pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
+ 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
+ ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
+ I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
+ nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
+ HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
+ JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
+ H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
+ njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
+ dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
+ j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
+ scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
+ zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
+ RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
+ F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
+ FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <aw3Y-RR_CX35sv7D@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add_shikra_support-v8-3-5e56d0ad3810@oss.qualcomm.com>
-References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
-In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>, Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=4621;
- i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
- h=from:subject:message-id; bh=8/MSRJyQg7sr3UOnFXfHmVZ4mBH0hPfKGgfpXQPW67w=;
- b=612deYuWrLhiWYQb1ecEDIJdi8DI4xKf+Uc8ZT0vacJR7tcU/1MAycfCrXBF3L6Ke+7N5dfup
- a1xGtic+kHEB51GwZTBJMkrx+XElRfSap/rZ1dp6aeIHt4GTJQXZ43z
-X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
- pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX6ApaSPpkiLwL
- FU9//7KYCtnfEsy4v4+69PQ2YWjdXiQzTQcJ2rK0nl4BMXsoMGKLLmWEXwVKCsrDsSmecEecvro
- 2fi6NsPcFou9GKU52kudf7D3D4ZIVHPzHqKT2Ho5fBhb02un0thiSPNdC5h3WZGzd6drWYHbmpv
- TeQo4l4v/12vV5lOgMQ87h3yIABDEwnB17WWpSZ3VZNpz4ra3mEYGxt8pXTtCSLF2m3bQQihcy5
- 1BbqJ0VNQFFSzW9XZeQj45xbpmEc1hzeibGYOQX4tLIHqqdK8a5BRS13TttpvaINUMa7+h0YAM4
- kxKi5vA2TQUsF7uiWaRXPKuEP0KctK1vDLLARYduH60yhEdjvk+AfOd+oI1LjIbuC4QGa8syVCu
- WqV7FFR78Celv1cTTdmpfCgzj2rYVDDhHhK/bXTAgaducsFoMk1+3gXJnZvi3vb7aKLLi36vYtw
- nwTR8X8Ye9K/0604P2Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX/PaoOgdw834G
- E3mVZ/QiSBGeLpgt90wBTyNGhY2NkYzMmOxJsKRnIzmhoIGaEPYCC6Atpg6kuyrH6YQhrdkbGSA
- 08v4Tl3deDTqQqBYJGLAeqKJYYbrS9Y=
-X-Proofpoint-GUID: mWt93M0tTBn_w4i9I_sn4JMdPT-kkFWV
-X-Authority-Analysis: v=2.4 cv=dvpOmFg4 c=1 sm=1 tr=0 ts=6b0debf1 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=NMmcyecwr9U0xRdsPIcA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: mWt93M0tTBn_w4i9I_sn4JMdPT-kkFWV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 bulkscore=0 clxscore=1015 suspectscore=0
- adultscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300086
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xY91H-00000000Lwy-32IY
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:58630
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfAK/JtKtv1qMJI0G9doi0gYQ5NA1MWaR13bxPrdHLJ8eAqcZX0VamEQB4la6QmhAIfANTZUrAjV0Rb1lnBctNhihENbJJgw0W2uCIj9yktbCWsvOQ3+m
+ 5QvxCO+HhDehDnWpKKzB50ATZ18tdxv1hZjma3t4eEKernOyM7RpgRzoQptqBtTQsvoue2xJziatIn7sLM0mCcgIf2PkFpniAB2VxC/P9F58bFCKImG35wuA
 
-Add Shikra RX macro compatible data and hook it into the LPASS
-codec v4.0 flow.
+On 11/30/26 12:13, Frank Li wrote:
+> On Fri, Nov 27, 2026 at 07:38:11AM -0800, Guenter Roeck wrote:
+>> On Thu, Nov 26, 2026 at 01:44:01PM +0100, Lukasz Majewski wrote:
+>>> Add binding description for National/TI LM77 temperature sensor.
+>>> When compared to LM75 - it has two output pins one for interrupt
+>>> and another one to signal the critical temperature alarm.
+>>>
+>>> It also has only two I2C address pins (A0 and A1) - possible I2C
+>>> addresses are: 0x4[89ab].
+>>>
+>>> Signed-off-by: Lukasz Majewski <lukma@nabladev.com>
+>>> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+>>
+>> Applied.
+> 
+> Guenter:
+> 
+> In v4,
+> https://lore.kernel.org/imx/20869dbe-f47f-424a-98d2-2c61768790f6@roeck-us.net/
+> 
+> You said this patch was expected to be applied through other tree.
+> 
+I did, but then I didn't recall a note saying that it was applied elsewhere,
+and I didn't want for it to get lost. I don't care which tree is used to
+apply it. Let me drop it.
 
-The Shikra RX macro register layout matches the existing v2.5+
-layout, so reuse the v2.5 register access helpers, controls and
-widgets.
-
-For shikra requires the FS counter to be bypassed before enabling
-it during MCLK enable.
-
-Reviewed-by: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
-Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
----
- sound/soc/codecs/lpass-macro-common.h |  5 +++++
- sound/soc/codecs/lpass-rx-macro.c     | 15 +++++++++++++++
- 2 files changed, 20 insertions(+)
-
-diff --git a/sound/soc/codecs/lpass-macro-common.h b/sound/soc/codecs/lpass-macro-common.h
-index 573b2145e1c4..77933eb8c4d5 100644
---- a/sound/soc/codecs/lpass-macro-common.h
-+++ b/sound/soc/codecs/lpass-macro-common.h
-@@ -10,6 +10,8 @@
- #define LPASS_MACRO_FLAG_HAS_NPL_CLOCK		BIT(0)
- /* The soundwire block should be internally reset at probe */
- #define LPASS_MACRO_FLAG_RESET_SWR		BIT(1)
-+/* FS counter control bit[7] must be toggled*/
-+#define LPASS_MACRO_FLAG_BYPASS_FS_CONTROL	BIT(2)
- 
- enum lpass_version {
- 	LPASS_VER_9_0_0,
-@@ -30,6 +32,7 @@ enum lpass_codec_version {
- 	LPASS_CODEC_VERSION_2_7,
- 	LPASS_CODEC_VERSION_2_8,
- 	LPASS_CODEC_VERSION_2_9,
-+	LPASS_CODEC_VERSION_4_0,
- };
- 
- struct lpass_macro {
-@@ -70,6 +73,8 @@ static inline const char *lpass_macro_get_codec_version_string(int version)
- 		return "v2.8";
- 	case LPASS_CODEC_VERSION_2_9:
- 		return "v2.9";
-+	case LPASS_CODEC_VERSION_4_0:
-+		return "v4.0";
- 	default:
- 		break;
- 	}
-diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
-index 94a272916ece..ada88e5f3b1a 100644
---- a/sound/soc/codecs/lpass-rx-macro.c
-+++ b/sound/soc/codecs/lpass-rx-macro.c
-@@ -59,6 +59,7 @@
- #define CDC_RX_FS_MCLK_CNT_ENABLE	BIT(0)
- #define CDC_RX_FS_MCLK_CNT_CLR_MASK	BIT(1)
- #define CDC_RX_FS_MCLK_CNT_CLR		BIT(1)
-+#define CDC_RX_FS_CNT_BYPASS		BIT(7)
- #define CDC_RX_CLK_RST_CTRL_SWR_CONTROL	(0x0108)
- #define CDC_RX_SWR_CLK_EN_MASK		BIT(0)
- #define CDC_RX_SWR_RESET_MASK		BIT(1)
-@@ -651,6 +652,7 @@ struct rx_macro {
- 	bool is_ear_mode_on;
- 	bool hph_pwr_mode;
- 	bool hph_hd2_mode;
-+	bool fs_cnt_bypass;
- 	struct snd_soc_component *component;
- 	unsigned long active_ch_mask[RX_MACRO_MAX_DAIS];
- 	unsigned long active_ch_cnt[RX_MACRO_MAX_DAIS];
-@@ -1660,6 +1662,7 @@ static bool rx_is_rw_register(struct device *dev, unsigned int reg)
- 	case LPASS_CODEC_VERSION_2_7:
- 	case LPASS_CODEC_VERSION_2_8:
- 	case LPASS_CODEC_VERSION_2_9:
-+	case LPASS_CODEC_VERSION_4_0:
- 		return rx_2_5_is_rw_register(dev, reg);
- 	default:
- 		break;
-@@ -2092,6 +2095,11 @@ static int rx_macro_mclk_enable(struct rx_macro *rx, bool mclk_enable)
- 					   CDC_RX_CLK_MCLK2_ENABLE);
- 			regmap_update_bits(regmap, CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL,
- 					   CDC_RX_FS_MCLK_CNT_CLR_MASK, 0x00);
-+
-+			if (rx->fs_cnt_bypass)
-+				regmap_set_bits(regmap, CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL,
-+						CDC_RX_FS_CNT_BYPASS);
-+
- 			regmap_update_bits(regmap, CDC_RX_CLK_RST_CTRL_FS_CNT_CONTROL,
- 					   CDC_RX_FS_MCLK_CNT_EN_MASK,
- 					   CDC_RX_FS_MCLK_CNT_ENABLE);
-@@ -3700,6 +3708,7 @@ static int rx_macro_component_probe(struct snd_soc_component *component)
- 	case LPASS_CODEC_VERSION_2_7:
- 	case LPASS_CODEC_VERSION_2_8:
- 	case LPASS_CODEC_VERSION_2_9:
-+	case LPASS_CODEC_VERSION_4_0:
- 		controls = rx_macro_2_5_snd_controls;
- 		num_controls = ARRAY_SIZE(rx_macro_2_5_snd_controls);
- 		widgets = rx_macro_2_5_dapm_widgets;
-@@ -3863,6 +3872,7 @@ static int rx_macro_probe(struct platform_device *pdev)
- 		return PTR_ERR(base);
- 
- 	rx->codec_version = lpass_macro_get_codec_version();
-+	rx->fs_cnt_bypass = !!(flags & LPASS_MACRO_FLAG_BYPASS_FS_CONTROL);
- 	struct reg_default *reg_defaults __free(kfree) = NULL;
- 
- 	switch (rx->codec_version) {
-@@ -3886,6 +3896,7 @@ static int rx_macro_probe(struct platform_device *pdev)
- 	case LPASS_CODEC_VERSION_2_7:
- 	case LPASS_CODEC_VERSION_2_8:
- 	case LPASS_CODEC_VERSION_2_9:
-+	case LPASS_CODEC_VERSION_4_0:
- 		rx->rxn_reg_stride = 0xc0;
- 		rx->rxn_reg_stride2 = 0x0;
- 		def_count = ARRAY_SIZE(rx_defaults) + ARRAY_SIZE(rx_2_5_defaults);
-@@ -3990,6 +4001,10 @@ static const struct of_device_id rx_macro_dt_match[] = {
- 	}, {
- 		.compatible = "qcom,sc8280xp-lpass-rx-macro",
- 		.data = (void *)LPASS_MACRO_FLAG_HAS_NPL_CLOCK,
-+	}, {
-+		.compatible = "qcom,shikra-lpass-rx-macro",
-+		.data = (void *)(LPASS_MACRO_FLAG_HAS_NPL_CLOCK |
-+				 LPASS_MACRO_FLAG_BYPASS_FS_CONTROL),
- 	},
- 	{ }
- };
-
--- 
-2.34.1
+Guenter
 
