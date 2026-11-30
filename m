@@ -1,102 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796025921;
-	b=EQVM7CQW2X2I2+kP5Bd2CLozw4Ti8TUW8f5Y7MO60ZY1Wvk3/9/LD2f3Rvj7umLpRdkg
-	 27NIOrQYbq3qK83KRZ/UVB/q/l8YEFU1bryB4X/2xc7jzNjoNJNRS5G1e/N/eq4tRwFzB
-	 qWwaL1g1lB6yNi3+aqPdzp5BvZ7Mx9G1+IErE6NcB6sCYjrgWJK113+2Q4tW8sdynkzuq
-	 JuZE4TEjP+IknRJF1OVDY95XFHFhCCjINodtneD4VJmDLUIp4sgJpRuhfI5o8eujE56F4
-	 QtHt/5ASRjfVvrfgcFfPNuBrxfDOmPFtgXvPIertccmedZOa/qSjFCTKZ0H1pQ9SMOg==
+	t=1796026024;
+	b=VfXZoNkfSxbuGFBor5KuDpb6emzY5ZlBzJJSRfMu8ZNjucA9KMSFxQJhjxS6O73X7Lp2
+	 Z42aYdjaqgQIlPbr7zmgY+gdVQWdgOlVu0bLGTZKTTCRCVFiFdKSwAy8N46HMmGLE3m/e
+	 SJMQQB4k4FLgyG0EAmupenISsEWI92d7BBefHWO6lpZubnt/bPXbff49eMmbDhy9Gxz9r
+	 4KQRmZIKbKvGkhhoCOii9DrdMMdSvehmeCUayG5RsludIqjL+5zL2U9/ABZfc1T0VSFyU
+	 8AqDVd0xrn/+v6PMRsiwq/3QqjkKvlNiAya2+3ZMoCWohk89SRiIhJGcvnz0Xp+v0Eg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025921;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3mYay2fTIOsSNKOs0N/C1tLmZHYI+TsIdacd85sBgSo=;
-	b=c6OLGL/S04sx0xCMYsREwpaMynkZAg1uZgOf2Tm4Ec/DG/6IPNctghgcgmZ3A/wXLyKi
-	 w4CBc1p8megPtC2ogUP9kD2pupBqfmdxgC0Cm+gniOo0tD3GhjP49K0M0bIMRqJoeaZrW
-	 lSVR3QnrhSxgnfLw6mLIMugg0UFVIg4WAoLafsnB9/qEqfxzqwZP/RuvzvUfVa/M8uhGq
-	 H6aKwSYUd8f53pqa3yMY4JjIz9+wO+WoSt3Ve0nm1rGfeO1GGR6b73shLjNEO25VNe4qo
-	 CLJe97HirmzrwU2vOqOQ9+SL+hUHGiRMPziKF7bwapWnLMUogOj2JLkf9BroP9KKOzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=SdsUsITtlsuL4niRzBXtKtpw2PaEbnL2CgOLDe/EuqA=;
+	b=FehWXcCz9ZJmiKPs9PMRy8cYwl9RwLzPWJRCiP35oC5NYirzmBzrcRJDCxVK7QqZkjG6
+	 OmFexdWrvZU9JI+z8b5wNM17ML/Asfozt6E4CNNduZFbI8F5aMKEpRC9eoDp4mmEG9jSF
+	 zeM43A1e5lrq6DqC9hFqHH5WnpVSNBADnPGhRHEwyb33R9D1o0gjRIN2uwc3XX6Lg3bXI
+	 Vdyys+RlgShPdM6NtA2NEa3kMzn0PXG7+E9RxyiLmlDiG8jUkB+v2TGdUR2Y4x6cSH6YK
+	 eCSoC2ZIIzDceTfQXEklRudvP5O+pWld5wWtqNKfHiOSuTnucbRWdbFnG8pFBBoM8BA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i+22aJjt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.35
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012035.outbound.protection.outlook.com [52.101.53.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBpBg2bH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA7A606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CA7A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A81B606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A81B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i+22aJjt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bB618biPEBdp3K4n0U/zvPI/yzFwLr0QdMYONH61SM92Ysrv7Uo5anU6t3T9f1J4Tn1nT763/ZGrK9xLbSTQyQ7EIjGW6Y2L4HcpcL47rkLZnzuvbE1uJvEfYszG6ZWVJtuimDWkjJNot0mT7S4yOLD9KkcHYn5OEZnPCCieoZOq3myrFbWhruhQda67P4mV96pwLMe+QfpOht4bMVgl/C1tVXTjuY2JpCMtO+ZxzLCipOFpOwSJW1O7b9HQM0PsGtQ9nwPOJWsQemlwci9hpUBxH+vo8a+jb2cMvocoqRS+PD3ZjbMhEDugPp2KOX0ckNY9PEV1GnxbOFIlWEHGWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3mYay2fTIOsSNKOs0N/C1tLmZHYI+TsIdacd85sBgSo=;
- b=n98axdnwQUX9wv79R3tZpj50tYEqAsN1GVYUAnEBS9A34O9p+xmfpEX+JTdy42FZZvotCJHf8lYZ7AxBzjirBoMVyihtDy54Rar/Im+Zy62yPVkbbuAWeDVdX94tvtxnevBoIK0rDNyvKCa3N20OOqXON4ldnb5/dueOWO5jPJp2CD6sCAhgUN9GKlnqyJkxfR7ICWB93yZB9T90f0EwmF0ov+fHXF7x1kATiZUcB0dQp2Rw09ovmELUG5YZ5O1Yj22uHDshIxvr51Kab24G/MMAM9PXXGaU7epf47Z60SfBQuCGXtyIv0kBrsrgWK1ZmIXUX270NWEgFgGTQ1tlKA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3mYay2fTIOsSNKOs0N/C1tLmZHYI+TsIdacd85sBgSo=;
- b=i+22aJjtESJHtED+sBgbAcP2CuYzKWL+6jQEVPWcP6i9avZkO81oAB1X4HCfp2YMiRqMKnk9UwjvDI+D9lbq3AqkTJqUa7S+4BdeFlzLcv39/hTraxv4FdRqTmepMpMiuNBDvSnqyfQSn1iwmxS0mzxPJR65RNYgwA4kKS/0MOLh1Qkz8dUfmmTberEgrtBek6rnOIF6lKxxtvRbgaYMDW/w6r67Odx5DpU+uzyHgGqiIH0H0iaoIISbP86Ue/tLZj+4j983OVcJXvh7uK2wzqo9njHDTAVgQJoHmYo0bt1LahGxbSzUwCFTWNwNi2Djvha7yqQ1E9lOQnqycEtbmQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- CH3PR12MB8709.namprd12.prod.outlook.com (2603:10b6:610:17c::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 08:05:16 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:05:15 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 17:05:11 +0900
-Message-Id: <DN8E1TI5QHGC.1JO7UXJTL9TSI@nvidia.com>
-Subject: Re: [PATCH v2 3/6] gpu: nova-core: remove some dependencies on
- FalconDmaLoadTarget
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
- <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261129-boot-rework2-v2-0-622f3560e18a@nvidia.com>
- <20261129-boot-rework2-v2-3-622f3560e18a@nvidia.com>
- <DN8AC95F9GL4.ZO000FYJDN3E@nvidia.com>
-In-Reply-To: <DN8AC95F9GL4.ZO000FYJDN3E@nvidia.com>
-X-ClientProxiedBy: TY4P286CA0066.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:371::10) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBpBg2bH
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c08539c827so7871760e87.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:07:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796026021; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BtAiI/qlEgprviFn4DR6njE3zjowsO8cXUIxi5zWeF9gBKQZY6nRiiqz0aofV0ThbP
+         5wRwB0b4791d1uayjqq5AIUi+UOk0hc99d2pEoCWv5WelFJobLw+q5vZM8EmY+WnmVWF
+         U6KFjb0h1mt9jjIEy7fh7qbIPCuvnkBuoS43mYsFhgwiUXUY8TFTbUfiJWbeLTFKmAxt
+         F9PRz+IhLbC9J+udc6bLI1ba06WCqEIuEu+HiofSBDhvUBJlmTUWv4xiXYAo7V3EAIku
+         Aio0RgjmohXrCMk6h6Re+Wj+HhG6D1bH4aqdOuRlREXL4oHsYfyBLV8lllMzidJcrmLz
+         wIWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=SdsUsITtlsuL4niRzBXtKtpw2PaEbnL2CgOLDe/EuqA=;
+        fh=BDIC1aWilb5RFM9Rn06bMyyWxvbtRjflZ28KLbHHsVY=;
+        b=ME7ApHwq6unoJwG5vJkM+XDICA5ZEQbGxrEzftxT32iju4F/ZfhNjOivwCgrjgBbc5
+         lH3f+FJBFLlACtxCbHA9JG9/JRGXxsrmG0JRKgMdyyb5FucyTBXN1CAelwBPB0qz2tJE
+         4s3gjjLety5GEZQT6MoML6LQVvNCVgl539NK41lWcynxT76IyPKvWXhR0XiLmZfCMa6F
+         ZpkfsHeqWqvGokdj8jQTRcv6Nnt7nNjZZvIfK2tBsJPFKpLz64ycGqI3xT8YaXrhCwgp
+         WoeMqHoJGQzVxYRwfi2fBg6H90z6vVbg7MijDMCzExAF9TMXGB4XTHCAyHdA4+E0cve3
+         Sa1g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796026021; x=1796630821; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SdsUsITtlsuL4niRzBXtKtpw2PaEbnL2CgOLDe/EuqA=;
+        b=XBpBg2bHTgI8Vr/T8Pxg7okT/pSg4YV7ferC2kK5JQvdkVyV+S0caUi2PXDcBzA0TN
+         MCw29LNo9oh1/j6TvaVku6rccd5GhwTL4+kCiVExL9Q8iLt5O8s4eG0qopuFJik6ChI/
+         91x8gUm5hFH0eicAvfiqR+o6vTck77LPugr+sDyRMy71ZM56z9h4ugeOMjooTz1B8TmT
+         BHIJwGMwdoUD6RaupEZR5EZM/NVjHpgA1jBYGxZYPDwzsJTtjy0tytgds1ymlY0nJiSm
+         Vgjoy3BS0IjOW/TVUx2svq9+f+n1tA8ryNBOmvg/UlehCB3+SWqwoMF0PXXajYCMcU59
+         Hgzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796026021; x=1796630821;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SdsUsITtlsuL4niRzBXtKtpw2PaEbnL2CgOLDe/EuqA=;
+        b=rEcrAOR2uRZoqf1I17e+jcAOP737AR44zAfBzmKgxnG1NLX6tmTtvBMVkEeviVxv0M
+         lY7RosilHGb5Z8fb5pWXHC/zdJ85Mca1UksxOwWHj9HhzjMw9jxa2ZLTM2gKXLPZ7nmz
+         xnpZwa6bo5foZwR25aXeWP41ik0x2gbucO5Y0XZpoE43K99cCyL24csxBNZlV5RIuSin
+         MlC3Q+T1JOxuBfdmw8LXbBdnmaHQpvjCUET/8WB9RHQL2Qe6lISqVkd34juDMmpfkfAJ
+         j/NSROjOlmrnEKIABirVN09PeClVfCepSfRh1CTusg8so1ODCN/rNkYWH4DZibZnMzwf
+         aOng==
+X-Forwarded-Encrypted: i=1; AL+hErGybtRHnlHcrdoELpPt+H5bEPFqzFIf3M6q9XGDt4DpSlya8CbIwqY/efMJCbXvOQgT6vFEpsCIVcvjmao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wlPdXexnBHZKfQek+KqPEj62/cUWE6tn60+INJ4iYRnMHD1bb
+	88J+uafZqJBD2Y4SnnF3ApaFiJVSAwj8oXA8sHLR/Z4iIrKjO/f00Y8z0yqLGtgssrLo1yh7eMJ
+	lIYQsNOlLimbVVJPxfps6w+4aNxBB6b8=
+X-Gm-Gg: AZFdTZcD0z+d61Fucfg14a4axSRg9Jvc1fzlkJj8k7ItWm7Q4KhJVHnGTaT3XhKvwY/
+	G/PkMmG/D9Sa5irTswPUcLeEyvWKj9QQZIY7JhqyztHDfiGHvDJ5W4MEzL65a/QHEshcBq9dAuR
+	REq8rXeBxV4zfIlIzZX8LbaiXwYm6VEwL76FzPmR8n/hIvEzdkpQ0caNzbYCBiQQq1+u3XruYoX
+	8iDDhnIOjfOls6THLakT2QlxzWDn7pif01eHn+GtVGLvq7NhEu61i/HPb5GDpRJSIiUgRMk4VfU
+	OfDfyK63ZaySj1E9GuzdSziBLynkmBR5eZrhdFxEaGIeA55nU0mf5f40yB2J1o7Edk8wHGqvTXT
+	EyhrNeAhXx2VLG5TSzhiNw+2c/wsvUVb0SlzCbZlQpb0gpc8z5fHiebBBrwZ+rjLm2cRkakltQj
+	lxm5J6mA2fyWLrsRxN4ro4vg==
+X-Received: by 2002:a05:6512:1394:b0:5bf:d004:a84d with SMTP id
+ 2adb3069b0e04-5c1bc6d11ebmr8624987e87.5.1796026021216; Mon, 30 Nov 2026
+ 00:07:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,136 +105,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|CH3PR12MB8709:EE_
-X-MS-Office365-Filtering-Correlation-Id: 028ae34d-43f8-4638-23be-08df4eb8aa55
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|10070799003|10067099003|56012099006|261026121527099003|261026140227099003|261022115727099003|261022105027099003|261022075727099003|261028144727099003|261021135927099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	Xd52h9qc/saEqfr+Mloo4o1MUYK8R8zNqfn/BNRF+spE/Dypokejowib3epxxGEwb/jy0P2IlEcX2SmBwu4rXO9NaO2540LqoEuUIXbDM/C2UMxVu/gV2QAl+vdoOule3rWjboAJeHiKSEGjoFHK9CGyM0jh0bj6RRASYcDsGDZSITNiZd2u1kaQaBP9cUHhApABXV4vNakkoQ1Shqt3iA7djnSrnoSSWYaExZTxf5ozlZ1yq7c6Un6H5ZTp1Sz/FufX4z4XdDDnJSeI/U8OMGd/4FOGEp1ALGoeK6BbI+GnEycUoIKEHLFxujL5H3spvJYdroVk/9NJTguSKQklUKEHiIQssuUxVFXVTaqFNxchzpfQOvtBTh5JLlWWiU+INDKgo0ge+wgWchz/IyGfNMGOERkjW/bzqdcKUHOj8uoZHigppq9BMHGOtJfxK6NvlV8LcIsULRckVx7xd+pCf8mHAHt38dC9KPy15cB5gNHLTuTZzpwb2zOkOmOl3zR/pt/BO0d+7s4kaG0iXdbvcP+0uI5CZIuoEaTdowm+Pzxf7uhzm9Pj6ClyZ8SDvmj5pcm6ZOsefSg3Elnkja32Exejv22geF99N6eoqJSlyDQPnYldCBTaONNHuuOGyEufnLNmP/Yw7JMwTrdZqFg4EgnwxXJUln2RP6SEfZ2pOpc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(10070799003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021135927099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?V251NDdob1FySVNhYUlYSXFEZTg3ZjhzTXNmU21oa0w0blNkYnlrS3dCZjlB?=
- =?utf-8?B?M3JyRUdjSXdtSTVrSjR4Q3dqWUJGemNrRStuSHQxbUpzZkZMTmJOOGJEUFk0?=
- =?utf-8?B?Y2ZVd0h0T1p2cWZVMDZuU3VGMkNzSFhOaHFsTExYSDhwNVZ0dkpzNTNNNkhL?=
- =?utf-8?B?UVJSR1BmL0VSQnpjb25CNWMvRnliRkZBdm9TSkJ6ZStmTG5IeHNreGgzVFZP?=
- =?utf-8?B?and4cjJYVUtWa1YvNEg5U0M2a3ZiOE9KNWU1aUt0ZHhtdUxNQUFPNnhqaVlK?=
- =?utf-8?B?azJpZklDSElCY20zZGc2L0JtbGNYZTJhRE0xUWRkR1RYRlMwWDBlTWRhREdo?=
- =?utf-8?B?bERVYzIwa2JCejRWaG5sTERKZnJFd0dmZDdyRXRLRnYwZyt5QXdaWFRwWExE?=
- =?utf-8?B?Qm5LUUJwczVuNmRST1YrV0lUZHFPbzdLRGVKc1FWQkw2WFk3b2tUSW5SMzRD?=
- =?utf-8?B?azVLU2ZEMUZzNTJTVFRvMEdQRnBHMStMV1Yremw0d3pBTTF2WUp1UTB2KzRo?=
- =?utf-8?B?aXVLL2FzTnB4cWxEaTFQdXJCR2pjaXFSRHc3QjFYVFJuK3gvNkVZTnhBMEtB?=
- =?utf-8?B?VEhjRXRmYzNSSS9hTUphUWk3VDZDVzJOb3VJb0Yxbm5sOFdYbWRvZUl1MXcz?=
- =?utf-8?B?UDlnTHlPNHJ3VERDQW9Ua1ozMEIxR2lnbmRxOTNZR2dVQkZtRVJudFJDU0tt?=
- =?utf-8?B?SFMrMXUrK3lPK0cvMXVIZC9VWC83aHVYbGwzS1hjZkgzQ3NXQ0E4SHNIT2M4?=
- =?utf-8?B?Z0E4TS9ERXFJNTBDRW9NcGNLWkRYaTZVb3pEVW1BQVBOTjRORE84VjBCeUhI?=
- =?utf-8?B?dnVwLytBOGZHZTVEblgyWVNhem13MlhZWVpTMitiaC9NYkpOLzNuWm9MTHVC?=
- =?utf-8?B?TTNsb1czQllYR1ViUWFTOWs3d3N5a1laL2tmWElvZm1yendFNFhwb24zMWJh?=
- =?utf-8?B?ZDkxcDdhSWF1eUUydDdQNWNiZVV5S3FxMXU3bjhScWM5U3NrS1BCdWNrajkv?=
- =?utf-8?B?SzY4blRra1p6RVE4M0lqa0pZLzMya3dXY044QjBXWVgra2xVYzZxUHFPSmlZ?=
- =?utf-8?B?U0p1NCtmUXk2bFhWYjA1VU0yRDJTSVAyWnJyOEdscVBXbjdrby81MmNtN2ZT?=
- =?utf-8?B?Qmg5aGEvOWdtMUxRM1pER0NGRkFsQm5qaDlMSVMya0cwNCtYSUNiWHVHL09T?=
- =?utf-8?B?dnk3c2VxdmsyRmh1UC8zMnFQN1lCOTZIU29OMWU1blBSUzZ1OWxZdmxyYkVI?=
- =?utf-8?B?Y2NtUFBhcDllWWlQMXBBUUM1cE9LUWc4WW8vWitpUTV3WlAreFh5RXRJUTNq?=
- =?utf-8?B?bUZ6bVBNeU9qSk1ZSjRGYVdnYW5ZeVY0Smg5N1AwNkNTWllwQVVtMVhQUWpP?=
- =?utf-8?B?dnFmVWpUWDhBVTk1WS9zOE1MNkRkU1Q0bEUyb293eUZOak5XVTFkcDBRWGgy?=
- =?utf-8?B?andRSG9PVEpCV0RuNTE5ZHU4WU10WUMvZDFiNVlmSzNqcjd6SmRiQjUxbjRO?=
- =?utf-8?B?Si8yMUpnQ05JQlRoV05VejEwekJQSGt0anJ0UXpKME1yQWFGcTFaZlFiL0sz?=
- =?utf-8?B?RXYvVzA4Z0UweDFGZmwrVk5wUDFPS3VKTFFodjgwQlNGSmZxNEdSR0tZdXZv?=
- =?utf-8?B?cHZwZWNHSzk3L0plRE9Ca1JwdytxM0hZb2pmdkxiT3F3bmRrNGVvVVdkUmla?=
- =?utf-8?B?TU5DTUVTUVZidzNISWtIOCs3MmpWeDRXZDdhTEFHTEFmNUZaSTBDdG85elJ6?=
- =?utf-8?B?aTYxSytreEd4Q3lkTWF6T2R5OFNxbm9vWUlaWmh6ZHlFaEg2KzJqYzh5MHBJ?=
- =?utf-8?B?cVh2NjgvVmdIUjdhUWgyR1dMU2l3RG90Snk5MG1uaHRhK0RwYTlSUXdtLzla?=
- =?utf-8?B?R0V4WXpXQnFnRUsvSFk2Y3hIR1pjbDNYNHdSK1hYNzhOaWF2SUpIVzRHR2VJ?=
- =?utf-8?B?aEpQWW9Ob1lwTE9iZS9MYytKdnBmQ0J6RDV4eXpuTnpQNDF4bFRIaWFNZit1?=
- =?utf-8?B?UGZDWHduaGhYR1d3ZzM4RjNKRzJyc0Y4MlZNV3I3dEl2ZXp0THk2VXd3R1Er?=
- =?utf-8?B?UzVweVZ1emVUTFJZMlAxZWtvVmpvWkdGWFJlODByQ01VZXpyWnpSM2hIam9O?=
- =?utf-8?B?c0d3ZEp2dUliMkhnMnc4cmMxYXh3NktvMVhBMmFxOGZMOVlqNzhrYXZMcUpB?=
- =?utf-8?B?em9pK2xIVE5YOTNGRGNwMjlXVk9VL3hhNitYNFNmaGQxemtiUkJkWUVqenF6?=
- =?utf-8?B?ZmpBbUNNRGZKbzFmaUhDcEZWUmlHRVFTQ09aS3RjYzFudFltYkE4dUdTSDM1?=
- =?utf-8?B?SElGcUczSU9kUHVDRGRVMlN4amFSTk4zVEZPT2xmeXprQlo1M1NPeUNvaVpn?=
- =?utf-8?Q?RKLUkDU97Q0CcZasL2DZm0n1fH4+yoZT2sG3nt+5KJOZS?=
-X-MS-Exchange-AntiSpam-MessageData-1: wvZ3C0cNUTgz+w==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 028ae34d-43f8-4638-23be-08df4eb8aa55
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:05:15.1359
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: x/F705lxws/V3gLiEZCp3AoukyyyNadZC7Km0YD0RRoJI7YugjRsUrPK+WeUTgblgvtb9TViR9zZ2Ac1vkiJXA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8709
+References: <20261130045157.642174-1-congnt264@gmail.com>
+In-Reply-To: <20261130045157.642174-1-congnt264@gmail.com>
+From: Keguang Zhang <keguang.zhang@gmail.com>
+Date: Mon, 30 Nov 2026 16:06:24 +0800
+X-Gm-Features: Aa3M54q6uNsDTMrUGBOr7XQjW1ne1FNaR-9DutDAahW78aNIB1_oYaNK6sIzJa4
+Message-ID: <CAJhJPsWBCqi8e_gBrHDGmNN7uusr20z2=C6TGaFPfwDgmq_8XA@mail.gmail.com>
+Subject: Re: [PATCH] mtd: rawnand: loongson: unmap the DMA resource on probe
+ error and remove
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, linux-mtd@lists.infradead.org, linux-mips@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon Nov 30, 2026 at 2:10 PM JST, Alexandre Courbot wrote:
-> On Sun Nov 29, 2026 at 11:55 AM JST, Eliot Courtney wrote:
->> In order to remove `FalconDmaLoadTarget`, remove usages of it in
->> `FwsecFirmwareWithBl` and `BootloaderDmemDescV2`. `FalconDmaLoadTarget`
->> ends up non-orthogonal with `FalconImage`, `FalconImemSegment`,
->> `FalconDmemSegment` which are added in a following change. These three
->> new types take over the job of denoting where code/data uploaded to a
->> falcon is stored and where it is sent to. This is part of making the
->> locations of where the falcon data/code is represented separate from how
->> it is sent to the falcon. `FalconDmaLoadTarget` conflates those two
->> things.
->>
->> Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
->> ---
->>  drivers/gpu/nova-core/firmware/fwsec/bootloader.rs | 49 +++++++--------=
--------
->>  drivers/gpu/nova-core/firmware/gen_bootloader.rs   | 42 ++++++++++-----=
-----
->>  2 files changed, 38 insertions(+), 53 deletions(-)
->>
->> diff --git a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs b/driver=
-s/gpu/nova-core/firmware/fwsec/bootloader.rs
->> index 461e5e6f7899..1efcf7a8624d 100644
->> --- a/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
->> +++ b/drivers/gpu/nova-core/firmware/fwsec/bootloader.rs
->> @@ -19,7 +19,6 @@
->>      falcon::{
->>          gsp::Gsp,
->>          Falcon,
->> -        FalconDmaLoadable,
->>          FalconFbifTarget, //
->>      },
->>      firmware::{
->> @@ -28,6 +27,7 @@
->>              BootloaderDmemDescV2,
->>              GenericBootloader, //
->>          },
->> +        FalconUCodeDesc, //
->>      },
->>      gpu::Chipset,
->>      num::FromSafeCast, //
->> @@ -52,61 +52,44 @@ pub(crate) fn new(
->>          dev: &'a Device<device::Bound>,
->>          chipset: Chipset,
->>      ) -> Result<Self> {
->> +        let desc =3D match &firmware.desc {
->> +            FalconUCodeDesc::V2(desc) =3D> desc,
->> +            FalconUCodeDesc::V3(_) =3D> return Err(EINVAL),
->> +        };
+On Mon, Nov 30, 2026 at 12:52=E2=80=AFPM Cong Nguyen <congnt264@gmail.com> =
+wrote:
 >
-> I'd just add a short comment to clarify:
+> loongson_nand_probe() maps the "nand-dma" resource with
+> dma_map_resource(), but nothing ever unmaps it. Both the probe error
+> path and loongson_nand_remove() go through
+> loongson_nand_controller_cleanup(), which only releases the DMA
+> channel.
 >
->     // Bootloader-loaded FWSEC is only used with V2.
+> Keep the mapped size in the host structure and unmap in
+> loongson_nand_controller_cleanup().
 >
-> And actually, this signals we can simplify the code even more by
-> matching against the header version in the TU102 HAL, and calling `new`
-> only when we matched against `V2` (passing the V2 descriptor to it
-> directly), as there seems to be a strict equivalence between "V2
-> descriptor" and "needs bootloader".
+> Fixes: d2d10ede04b1 ("mtd: rawnand: Add Loongson-1 NAND Controller Driver=
+")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
+>  drivers/mtd/nand/raw/loongson-nand-controller.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 >
-> This would then let us remove the `needs_fwsec_bootloader` property of
-> the Tu102 HAL.
+> diff --git a/drivers/mtd/nand/raw/loongson-nand-controller.c b/drivers/mt=
+d/nand/raw/loongson-nand-controller.c
+> index 320d009ebf8c..74a3bd384e2f 100644
+> --- a/drivers/mtd/nand/raw/loongson-nand-controller.c
+> +++ b/drivers/mtd/nand/raw/loongson-nand-controller.c
+> @@ -125,6 +125,7 @@ struct loongson_nand_host {
+>         struct regmap *regmap;
+>         /* DMA Engine stuff */
+>         dma_addr_t dma_base;
+> +       size_t dma_size;
+>         struct dma_chan *dma_chan;
+>         dma_cookie_t dma_cookie;
+>         struct completion dma_complete;
+> @@ -766,6 +767,9 @@ static void loongson_nand_controller_cleanup(struct l=
+oongson_nand_host *host)
+>  {
+>         if (host->dma_chan)
+>                 dma_release_channel(host->dma_chan);
+> +
+> +       dma_unmap_resource(host->dev, host->dma_base, host->dma_size,
+> +                          DMA_BIDIRECTIONAL, 0);
+>  }
 >
-> I'd do that as a follow-up though (i.e. not in this series), this patch
-> is correctly scoped and does a lot of simplifications already.
+>  static int ls2k1000_nand_apbdma_config(struct device *dev)
+> @@ -907,6 +911,7 @@ static int loongson_nand_probe(struct platform_device=
+ *pdev)
+>         if (dma_mapping_error(dev, host->dma_base))
+>                 return -ENXIO;
+>
+> +       host->dma_size =3D resource_size(res);
+>         host->dev =3D dev;
+>         host->data =3D data;
+>         host->controller.ops =3D &loongson_nand_controller_ops;
+> --
+> 2.25.1
+>
 
-Yeah very nice idea, I will send a follow-up for that.
+Reviewed-by: Keguang Zhang <keguang.zhang@gmail.com>
+
+--=20
+Best regards,
+
+Keguang Zhang
