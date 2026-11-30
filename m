@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045707;
-	b=IGeY1D8q8WVkR7dcquzf2KTR1HSYOPJvasO/9v/RuSaNN22YsejG1SxkXEbkdDlk/EKP
-	 ZSV3aj0cHg/5IXRNRHxP02ZBVrpF9R+q0Z/3r7/17AjkfagjSg/BG1Yy/ImpeK3IFz4Jy
-	 Yer3kCw92EPCY3uR9RUWR/BeS/GY44Q7VpHhJapKsnw+DkQ31Cx170+/HECUwIiNCKeQQ
-	 7D/oe5PAGlKTWgV7WyVc6aOdzRYcISfrBb3WFHkrZRe3iSCb0TB7q/OdLsVxgb0W89KIR
-	 /sH4sn1APiHpz4IX6md4cZ4xBmzhDS6xstV9BdxMpC6WPVbxGMZ2Fo4csICLzaxqCOQ==
+	t=1796045756;
+	b=lovTvO4zfq1vKmKZWmHbQx0yudPKdu1GB356pfCwHuSinnAxgPc+TPdWFRgi/0piDKad
+	 BoaP+wEV/YGeANeFf+9huWVY9uzgx5NjImuF54B6hKGnGCXe2kmRYuGpIZU9LlfdJ+T8t
+	 znqQEq3Q66Jl/v1Q2/4xRrefqLE7F84ozWKFtLBCx77nT56o8S1l2zMksJUTUBO4KOH5i
+	 ELsE4nh5s3tC6bLe0S6eq+72F1/xR2NZ8xA/pFmQLua8rDW6F3XgWdmCtNXx5HBqj/m/6
+	 Eibs/BJuBHIGZuzcLz7ndsLCWGgLY5Z2eIJFYPhnoZmEgE+2YNwPqYsAhUCiBGx6TOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045707;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=llDggxype5KbLSiynB4bvtZrKcBazAKI83DSyFtSGKk=;
-	b=5sdbLuFQR2XHUWTgXWBEpolbZnqohHKyC7VGHuNbKB+znirTmSWJvbRCDR9OynI417/s
-	 IDlKhUmt9SavN2pHiFDFS0f77TNH7ON4qRovRnxKD3PHS1a/NwCSZFju46KL7DRBzDyiV
-	 QqVSgHo55pk42TNqj8gBJzgsCebVoO68LG5u29wxqAeOauFEPs3B27tucSe+iCGQZAdId
-	 cLTxeXPQMrK0zX0Q8oaa4sdXJhU6mWr9FCDQUUZ+xB1TFG7AjGbpkaWd4Wlpn/rZUTPRU
-	 SkZczsAaneiI4J0Iq+XpgtxSbBfYSaqPNZn5+MBRuFz01naOzouoMuY1LxKtVGrvPOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045756;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=xwgfaYpWo/hCOoP3+T9dn4SyKZBGHfp8SFCG/w/vsd8=;
+	b=VYAXqauPHHmYwZdvMTisN40//VW9rDACuOOOjmk45pz3jT2Cv6cY4qctSNjKDEPiPFJE
+	 3rEGc0zWJxAa5Ai6UGv89VL8FR3KMcOFNAHdIYSDWigYOEQWlnoborvKNIddWr9Pqe89L
+	 iGKjAAySOxAeqV2iM3havUUy74gKAblVCkVwz7H6ol/CzEzBQL9FjjuA8VRQb20aq7UOc
+	 +1E6NqI+uWky3K8oRqU/1QwSGupcs+EoGcsftQ9qPoPFlFJxPwPbg+lFqOsbaQ3dTzfir
+	 m0BS6a3EKhzqv8lcuBGmyB7e0HgrbCJUnCkGhYXd4wui54NZLWuIyFKC4IzFYApkNVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZJOSLoip;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BE5606A31C;
-	Mon, 30 Nov 2026 13:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BE5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZJOSLoip
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ll
-	Dggxype5KbLSiynB4bvtZrKcBazAKI83DSyFtSGKk=; b=ZJOSLoip0JnZ5P1rVy
-	WnWmQFYwE61+zdEFiNgHoXy+38S5tcT0UZl9ICG+hzGTpkryFDs1ri2oRqHTuZ4k
-	edRm0odfQyye9N7//UgzlTNrshwh6Gp5Qh5asslpZ41xzxQvmEFwl3X2MEnKopkw
-	TbhS/ZfJ5bs6oi9ZzDD/y4e4U=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3Xzszew1r2kVuMA--.59088S2;
-	Mon, 30 Nov 2026 21:33:40 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: bp@alien8.de
-Cc: tony.luck@intel.com,
-	kflin@nuvoton.com,
-	yschu@nuvoton.com,
-	andrew@codeconstruct.com.au,
-	avifishman70@gmail.com,
-	tmaimon77@gmail.com,
-	tali.perry1@gmail.com,
-	venture@google.com,
-	yuenn@google.com,
-	benjaminfair@google.com,
-	linux-edac@vger.kernel.org,
-	openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] EDAC/npcm: Select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:33:37 +0800
-Message-ID: <20261130133337.85474-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189E7606A325;
+	Mon, 30 Nov 2026 13:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189E7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jdQ4x2lFRz1c1WT;
+	Mon, 30 Nov 2026 21:35:29 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 8BBB540719;
+	Mon, 30 Nov 2026 21:35:43 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAXTu2tew1r7xCiGQ--.49893S3;
+	Mon, 30 Nov 2026 21:35:43 +0800 (CST)
+Message-ID: <a4f57c6a-8e98-4127-aac9-d1a2e4240594@huaweicloud.com>
+Date: Mon, 30 Nov 2026 21:35:40 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,45 +51,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V2] xfs: remove duplicated lines
+To: Christoph Hellwig <hch@lst.de>, Zizhi Wo <wozizhi@huaweicloud.com>,
+ Carlos Maiolino <cem@kernel.org>
+Cc: dgc@kernel.org, djwong@kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com
+References: <20261126135947.2820748-1-wozizhi@huaweicloud.com>
+ <20261130125256.GA27971@lst.de>
+ <86f04f98-36b4-48d3-9ee9-f4545c53bfd1@huaweicloud.com>
+ <20261130132233.GA29956@lst.de>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <20261130132233.GA29956@lst.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Xzszew1r2kVuMA--.59088S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruw17CFykuF4UGF1UZw4fZrb_yoWkuFg_uF
-	ZYqF47Ja1q9rWDCrnrXF4SvrWFkan5ur17JanFgwn3ZryfZFZ2qrs0kFWqqw17Gw4UGFn0
-	q39YyrWxCw17JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUgdjtUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RQK0msNezSW6wAA31
+X-CM-TRANSID:gCh0CgAXTu2tew1r7xCiGQ--.49893S3
+X-Coremail-Antispam: 1UD129KBjvdXoWrKF1kKF15uF4kKw4fXr18Krg_yoWxtrbEgr
+	15ArykAF4UAFyvvayayFyxZrWrKryUKws8Wr95Gw4kJ345Xan7CF4ktF1SvF1FqayxJr4Y
+	yr98A348Cr12gjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbc8FF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_
+	Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s
+	1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0
+	cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8Jw
+	ACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lc7CjxVAaw2AFwI0_Jw0_GFyl
+	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
+	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
+	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
+	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
+	6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUonmRUUUUU
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-npcm_edac.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but EDAC_NPCM does not select REGMAP_MMIO.
-The driver can therefore be enabled without the required
-register-transport implementation and fail to build.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
 
-The issue was found by our static-analysis tool and manually reviewed.
+在 2026/11/30 21:22, Christoph Hellwig 写道:
+> On Mon, Nov 30, 2026 at 09:19:34PM +0800, Zizhi Wo wrote:
+>> I squashed them together because when I sent a similar dead-code cleanup
+>> series earlier this year [1], Carlos suggested that trivial removals
+>> like these don't really need to be split per-file and could live in one
+>> patch. I took that as the preferred style for this kind of change.
+> 
+> Splitting up per file is obviously always a bad idea.  Splits should
+> be per logical change, and removing two totally unrelated duplicate
+> prototypes / forward declarations is not really only logical change
+> by any definition.
+> 
 
-Fixes: d244c610f1d9 ("EDAC/npcm: Add NPCM memory controller driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+Understood. I'll send v3 as two separate patches.
 
- drivers/edac/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-index 4c70729..7e6f17d 100644
---- a/drivers/edac/Kconfig
-+++ b/drivers/edac/Kconfig
-@@ -550,6 +550,7 @@ config EDAC_ZYNQMP
- config EDAC_NPCM
- 	tristate "Nuvoton NPCM DDR Memory Controller"
- 	depends on (ARCH_NPCM || COMPILE_TEST)
-+	select REGMAP_MMIO
- 	help
- 	  Support for error detection and correction on the Nuvoton NPCM DDR
- 	  memory controller.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Thanks,
+Zizhi Wo
 
