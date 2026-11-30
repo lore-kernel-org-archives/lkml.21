@@ -1,93 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796025488;
-	b=emZ1YSPwsC/ce79e2FE1oV+ve5dxfAU6SzgVBT4xUm+rPdpyYVD22Q0kdAR9pMrVnDFh
-	 8qv5vRIzQoEzAK8xtVmw6ZHsgp3Qzsky+0vPO+IOtAXB9cmKtDKAwHvPGObOp3AaeGNOk
-	 IjKqR91u5y+OJXR8FB7QDuC0adq912p8Xdq0pAh7aCGV0SngAoX5NIfmEy9vQHqUU5KG2
-	 4lKm7WwMm1CFFh36crYOKAo7TnrUb85UKe+BbLB1aQm4NITZRg0fXVvJ4WbQL6eB9yk96
-	 8HW3StRj7X31SougzmRZYj50pn0XJGYXlI2/XdB47jUUBJY95YQNbbRERX08fhq7pIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025488;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=o3a+FzfFfSwe2xpXqFPUljDb4ePZHEiWW8uoNEUt0Gk=;
-	b=tG7od8d9gMgxsG+E7DRv3YMm0Upf6nYOj9GY7/L74txi7rtU/thkVWcBdaVIa5HkZMbh
-	 YAlAGWFRGs1yjI9Ul57gQqWhNrih/cvvR/X00bzlXE6kwbn3MuNQYJzo450GAqxUDU2O2
-	 dv1sg4pd4QYTDjNpgKGkh4Rk9ZExkBaw+TWxpD/Vp1Om21FY1TvWbczkjE+6uwPrDNwoD
-	 Iw+bMwex0UXaSYCnYRKcM2ix/nop1bj305RxTr+gr7psLjTS7awyE75MfUtHU1WTJCuZ9
-	 z/vY3LF3uyfB46dbppQ9JILQcuwlx9vvusaMpNpra05L1FsPQdUQ1LxB6kLtZ1JO0mQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=q62ChTNd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.28
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010028.outbound.protection.outlook.com [52.101.201.28])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796025490;
+	b=06o61mlHR4M1ymYhJbtLKBsCtXQFSx1H6uxIyex6/Q5TkhQyBqNnkE11jRskCyUFLGTI
+	 /TeZHGCR0XjwJJZXz/BlcPY7SPaRB/ekkMe4agSbtB3Zj+qQjN7KOltECICXeDDyMdQ71
+	 TUzSGWMt+OKdEp18MCOIwGSrmnqm5eXv2ad2cuf5MkDhhQ9toUF6vgwKxy5m1Pw8tHaT8
+	 8QZ611eX9bUbAWjjHGeZO1F/t+gIRoK76e565yWNZURxxMr5scIFWITR5arF6kg3VsDrd
+	 q7zIhX8atn1ZhlUpx9AgpV8txL1xB0n5KL7lZI0ZM3MI8HlK4G4RawkEd0qPVO/XHKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025490;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=9oNiPK6tt0erxwY38J7TRoGXBriBvXkw4OWaz/VDidw=;
+	b=2h61jjSQcAQmeEk+XGZxGpe2MoCmq4ybFeWKytT0FhfM4qXroO8EZk7IGa4GO9araiuL
+	 aHa7jPgDSB+IsgIWls7aOaejGnSuGToRSiyuUbzPa50aEaFPIY7kZVlfHLXKXDMx0XdYA
+	 SvtQk/Fovl/9REs2kUGiVc/+B0cGpKaN+ZbxkJollyd8UMzJUZt3ZvFqTJINmiPRcUZPJ
+	 wBVFTShPa+t+aos9Zhkmifyf9lo3iXGibn/5HJxp3jT598Do0K1quECnMOPSJjOMcWFPc
+	 0nsxpPuVqwwMC1EV5ozvcIDlHBrExnv1ZKtt6ewa8wvDrIrDQc4szGutwR/66alhlOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SM152W3o;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7A1606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C7A1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FF0606A31C;
+	Mon, 30 Nov 2026 07:58:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8FF0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=q62ChTNd
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XmnjlfSHy1klUqawSulKk3IdDa9tFOh8AUGgSIAL+Gkj2+HL+d3aZ661G9TXTNdkzB02BatIoC2cwlM71cldr7toe7udzr/ysTD3gCHKdD/SyYTtra/bIZPlJHwWn2W5GHrSbKOU8aSJ/m+bEjTbzUAIGWqYzuZmOOHG/qzhe/KWQ82cOBiDw/fWmMqvwBjBJot8wiLMBTeMBLh47e11b/ittQM9DIIMeJ9vaGxJPMsUg3bC09lZHBhTVbwM3gPbvFIhcx9/OLZ/tx5FxCP5vHl1b1iXIMTG68ArI/gKJNIEm1GBF6dZZFANDfOcHsX/AZqpdQ866WxCcuqlZHER9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=o3a+FzfFfSwe2xpXqFPUljDb4ePZHEiWW8uoNEUt0Gk=;
- b=Ce/N1bavp/9s+/HrSKoqLWD/I+Mtruss8m1Ykm3uXLUbBd0/5LDzbU3hKsvfc4mBiqseACRAFonJGaUz9mjfiKsOm/V/SaGvC3QCPkrJIho22WmqIihnrieDc0w5h04387r+PhLUSoDQaRxwGGwhLx9UR3u62+mh6Gh43/ho6rFRbcu5BFHA9HoW0xIJIYbOakSj1G8d6YIqwKO/7V7meMD/QFtD+es+z6MNLgUxwfe4G7CD7T64VL9a3KPJxlAfzaka9b6I2mb2UnDdw8esfWKpY3NP4peqvsxoyHSxLpbMh54KnDfj4fH9frKp26+4M28Y6aq9qgoNSBW7zQaeWw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=o3a+FzfFfSwe2xpXqFPUljDb4ePZHEiWW8uoNEUt0Gk=;
- b=q62ChTNdBupzi1f4yLuv/1eysv2PMeXIyKM8KqTBLIYkdQz5G5d9g4gHYn7stuCgI8S4xLqshgVONfFRipDf7gK+bMFpoTNRkwu7eyX7T+nn8nwR39R5uyVITyz36+iA8fl4EGLDJgdZuF1iBxXvCVgGvrxEbNEXy/zosG3qOzSBSBQr2R0iOtxNDkob7e2Ybk8+LPmNqXru/1g9RAeDBGURaiYgBlmlB8hUSYcbVYVbyowpSNNJLN4a3CxXxDlEefvKTyVUn1znzEhK/laCmtJf/rURcAgNYyxg0FdQ4f2ma2GUErRXEY4x1rb4lO4RjnR0KTLS75n0ZuVNdupHkw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS0PR12MB8246.namprd12.prod.outlook.com (2603:10b6:8:de::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 07:57:53 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 07:57:51 +0000
-Date: Mon, 30 Nov 2026 08:57:44 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Masoud Aghasi <maghasi@disroot.org>
-Cc: sched-ext@lists.linux.dev, tj@kernel.org, void@manifault.com,
-	changwoo@igalia.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH sched_ext/for-7.4-fixes v2] sched_ext: Fix kernel OOB
- memory read in scx_bpf_x_bstr kfuncs
-Message-ID: <aw0sePKGSuoI1Erk@gpd4>
-References: <20261130054957.570822-1-maghasi@disroot.org>
- <aw0k2SsiRs5NRtAv@gpd4>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0k2SsiRs5NRtAv@gpd4>
-X-ClientProxiedBy: FR4P281CA0094.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cb::11) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SM152W3o
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=9oNiPK6tt0erxwY38J7TRoGXBriBvXkw4OWaz/VDidw=;
+	b=SM152W3o4rpm1oK3E3dUUnHuTjBak8uwhk3LVlPhv890eEMDx+1IAPUKTfeiLYNgFadbBvLJP
+	Z/Sc3V5OcczaQAM6cPWTeIWUNyaTMsCM/aHtGKlyEfe+O4xJRcWH5Rg0RbH9b/ivXi+Mh74PXDL
+	PIGymSKBGCpNFZskLxlIHCw=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jdGb02ScDzLlSd;
+	Mon, 30 Nov 2026 15:57:32 +0800 (CST)
+Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4941140563;
+	Mon, 30 Nov 2026 15:57:59 +0800 (CST)
+Received: from octopus.huawei.com (10.67.174.191) by
+ whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 30 Nov 2026 15:57:57 +0800
+From: Cai Xinchen <caixinchen1@huawei.com>
+To: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
+	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
+	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <caixinchen1@huawei.com>,
+	<maguicai@kylinos.cn>
+CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
+	<lujialin4@huawei.com>
+Subject: [PATCH v4 1/8] lockdown: Add break in lockdown_write
+Date: Mon, 30 Nov 2026 16:29:07 +0800
+Message-ID: <20261130082914.129495-2-caixinchen1@huawei.com>
+X-Mailer: git-send-email 2.18.0.huawei.25
+In-Reply-To: <20261130082914.129495-1-caixinchen1@huawei.com>
+References: <20261130082914.129495-1-caixinchen1@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,98 +73,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS0PR12MB8246:EE_
-X-MS-Office365-Filtering-Correlation-Id: f8ba7f25-a953-4d14-4f71-08df4eb7a1e6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|4143699003|18002099003|22082099003|3023799007|10067099003|11063799006|56012099006|261028144727099003|261022115727099003|261022105027099003|261022075727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	A6SX+28sV5rsoUz1cByJ2RFCgPMAmZ5ke9JCz69BlbcUpX3YBkdkCUht5YECREyiWVSxGCX6R6bbLWVngjSQyDvMWA11StXdd3QEbD56JI2w08SokNrSyIZGBkNDsTxifkYuCb77GA94iiNkMrw8/OjVEZDKQFRuBcrC3D40/nkycezclWcHMYqn1Yq48mx0lWQADbfvlsh/naaEmL/vBXTcI+nGowiAz9L0HObXS8zh2lshmgrimPsggS1Auzf6oEAbZXVWt5UzHdiwXtyclUwdwnbxJgtQG39o8mdq92iEJ6qHYw6PUHyu/xLCE1tAkWnVsJS154PizpJq1+V3QQIPn+5Lb+VmPEvxeSQXEvMwbXn5uhqzShcv8MNaTEuHvkKCuA2ZLsXoVk4Oxzwd0YF5YKf2Zxc+YnHNtp6Q8amOAqWYAbl8c+7deZX644WTl97Uaih0UvsXyV0fNO71cYyMCNkOlclX4ViVowBPGGSb3o3N6Q4ieoDZbVyGLpWzkVwxetd/aeFVqCemv+9LHCCjU3AjEbic9XMgIKbzM9E68xTFkP5Vx2Fx9jxqNXu/VMBEcTSHaBbwuIVNXTlEscRUxaoPoYu1RNctZgCULoojyc8OwJXdM9ENsOPtdc4w57v6b5uUuvo/KLp1dqPKDVNdfsSrfC4uqqz7TrG46QQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(18002099003)(22082099003)(3023799007)(10067099003)(11063799006)(56012099006)(261028144727099003)(261022115727099003)(261022105027099003)(261022075727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?9LCJQlbauVH/QKa8fVqynrWhlEdM8fTdcdDeO8b2qjMABVjv+BdcMVd9bCY7?=
- =?us-ascii?Q?QxHAyEFnnhiHbvNNOFzDc+XqSSxYu8rbHrU7pXi5OskjLSYm+geuiz9wBmgd?=
- =?us-ascii?Q?37jojtWoYwj686CwbHCUi269It0+w/6YfhQcCcLG4s9UFG06J8PObVLHwAsD?=
- =?us-ascii?Q?YfZSVHOVJ/k4GoOdW9LtNCkwH2pGNgAtFPUJQa88yJMx/kppXUIut5xbBT7h?=
- =?us-ascii?Q?4NVd83mZM9p/c/FJtzP8kOer5/awaham4ATLcPbwnPAC+7KIl9r6Y/riVYt4?=
- =?us-ascii?Q?SEJ05hwnQ9In7vwPSYA780mBIeKEiuogI8UJ2OvpcYu/wKCD1wIukPgDL5eZ?=
- =?us-ascii?Q?+2gChi0xLVkgf2Nlw0rT2mYLLd/HvXIpLhJvJYFIZRNaQjORkCnhMSYM5fDh?=
- =?us-ascii?Q?CZ2LLER4hGumgqevMxhHdQwuHQTrrUVki7YKjg2EN70a7wF+dKQN+X9K78Xn?=
- =?us-ascii?Q?YT2dlYVvWaLEiBNUg3WeVEgrlHAnZ/A0EXA/QDyX8mrg8WN69CeDfFzGJz3i?=
- =?us-ascii?Q?ElOXs9fKhOKjbVOxg6p4/kewckF+vgSEWTMXPi7diBqlcPvvqu3K6h/+UYOt?=
- =?us-ascii?Q?KNMdVEuNh+PnQ63xoRfihBKStwITd2miBmwsFlVu1c3j8jiwf/NrzX3On1vJ?=
- =?us-ascii?Q?TAl3ZSufjlBmq5zy+g4wQJmMAjNrmmX3ylIZIDh6Mt40bbVw13QQ2JpyHwt4?=
- =?us-ascii?Q?wd3lXoMD4+yUVtQl2mtdGwLRdOc+Ro0rxQXmzHaXIr4VXeiJfjqmik31J2gA?=
- =?us-ascii?Q?yd5Ty4Yc7bvoXzYgKQKO3L6pyJ0oIwIY3a1bovGSs8YCGHr7JO862CeVZRX6?=
- =?us-ascii?Q?7HQ1atDThn2OJbb5wWhqBkP+USe+Crf/bNi3on/Pt2cMGgZxuLqGW6/Nbjxc?=
- =?us-ascii?Q?xgaoLC//goVISk6osOxofZeCiJJU9yz+O1aYqOZQ50y1ckgEalHpqsWS1oP5?=
- =?us-ascii?Q?16KPb5ORWd5aPc68ynDxneZPYsBS1cCoSCTKPvHGZm+zcZPeKcnU49xBmLqP?=
- =?us-ascii?Q?IfBH7jOXqGqXGKeKSnw4CysaK2cuDXhQ/x96w4aGvw0nHOk1zofp4NA19nJI?=
- =?us-ascii?Q?mVGGckCAGlnWfBzI8TfMDGWWXhpSI8jZfADMMqwtGw4Vx1MB7ziOG8WgYvaI?=
- =?us-ascii?Q?3VYTakYRqc4ynZRPT3rIwuoFri9GiCHcPtCdKAyEsHrNCWW8/PbdTaw3r1d8?=
- =?us-ascii?Q?4StYEPcFt8IdIeqYJ4nuGs1fVjHXqoh9xnaVyCljOufzHMbySwvoo2rr7pX2?=
- =?us-ascii?Q?1CovJVdgt6kwcFaWBq02cmyMGBfaUwz9iJHLEui8LCWenhsYmTPcYZ3Pzt5U?=
- =?us-ascii?Q?chct9RRG6TXJVK5BJbdeeNCFAtuY3arOIiCW63b9Xx2rWw5swULoUn9O3zwE?=
- =?us-ascii?Q?pXwO0AOGdLqySTkWgQQd3ZO8/WGfp8t0mHCEty3S+t0KmAarLmEIi3hnl624?=
- =?us-ascii?Q?gFoIwN5OuFQAmNhNNeSO+fweO7rTHW+4XDesz1gcbCdMI6wQheu1xps/neQk?=
- =?us-ascii?Q?v3PmFJsRo0Xq2f78tWNrMB+tSl7cIygw/YRuZIR+H8RnpfooFanqRzgyjwVb?=
- =?us-ascii?Q?qnpaH2SWk+9OE3xXEBnTY1SRmGmjS5YXzN8y6yH1Jl8L9MtKP2J8jz7PyjDd?=
- =?us-ascii?Q?q6yQsQc8CgFTTukIavrnjCd9IqZvf+kDEU3tZeXSUgMLU//WuoaVEaIi41c3?=
- =?us-ascii?Q?veLHuAovzPkL15VvOvqOZCiEfCu5XXbzvzNZq07V6lbeBO5G?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f8ba7f25-a953-4d14-4f71-08df4eb7a1e6
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 07:57:51.3335
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iHIwDw9UlhtFqG6Gu3Y4jSNSHSbwMiJQn9MB0p3c0OtbPoqHAlruKiT5GU0WA/c7hsnXIUqhORnGsBrkpYMSKg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8246
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
+ whupemk100010.china.huawei.com (7.152.184.41)
 
-On Mon, Nov 30, 2026 at 08:25:13AM +0100, Andrea Righi wrote:
-> Hi Masoud,
-> 
-> On Mon, Nov 30, 2026 at 05:49:57AM +0000, Masoud Aghasi wrote:
-> > The format string arguments of the sched_ext BPF kfuncs ending in
-> > _bstr() are passed to bpf_bprintf_prepare(), which searches for
-> > a terminating NUL using strnchr().
-> > 
-> > Previously, the verifier only checked that these pointers were
-> > accessible for a single byte. It did not guarantee that the format
-> > strings were NUL-terminated. Consequently, an unterminated format
-> > string could cause an out-of-bounds read during the initial
-> > strnchr() call.
-> > 
-> > Additionally, format strings larger than INT_MAX could cause
-> > signed integer overflow in the subsequent formatting loop, which
-> > uses an int index. This could result in out-of-bounds accesses
-> > regardless of whether the format string was NUL-terminated.
-> > 
-> > Annotate the format string arguments with __str so the verifier
-> > validates that they point to valid NUL-terminated strings.
-> > 
-> > Also, limit the maximum format string length to INT_MAX to
-> > prevent signed integer overflow in the formatting loop.
-> > 
-> > Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-> > Signed-off-by: Masoud Aghasi <maghasi@disroot.org>
-> 
-> There's one issue I didn't consider in my previous review, this breaks
-> compatibility with existing BPF schedulers in both directions (see
-> below).
+After the label is matched successfully, no other iteration can match,
+so comparing the state against the remaining levels is meaningless.
+Leave the loop as soon as the level is matched.
 
-This should fix the issue maintaining backward and forward compatibility
-with the BPF schedulers:
+The level labels are distinct, so at most one iteration can match and
+the behaviour is unchanged.
 
-https://lore.kernel.org/r/20261130075303.1261456-1-arighi@nvidia.com
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
+Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
+---
+ security/lockdown/lockdown.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Masoud, can you take a look and see if it makes sense?
+diff --git a/security/lockdown/lockdown.c b/security/lockdown/lockdown.c
+index 8d46886d2cca..263dcc80d839 100644
+--- a/security/lockdown/lockdown.c
++++ b/security/lockdown/lockdown.c
+@@ -139,8 +139,10 @@ static ssize_t lockdown_write(struct file *file, const char __user *buf,
+ 		enum lockdown_reason level = lockdown_levels[i];
+ 		const char *label = lockdown_reasons[level];
+ 
+-		if (label && !strcmp(state, label))
++		if (label && !strcmp(state, label)) {
+ 			err = lock_kernel_down("securityfs", level);
++			break;
++		}
+ 	}
+ 
+ 	kfree(state);
+-- 
+2.18.0.huawei.25
 
-Thanks!
--Andrea
