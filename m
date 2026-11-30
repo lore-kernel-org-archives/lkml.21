@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018018;
-	b=O/Z+Gjj1/UvkAC543j2Z9VYkIoS309LBxcVk6qTZhTmI6JAM4r8ZY98azIBFXt+odYcj
-	 bp+DOYWJ7iWv6yhUeR1X08GCzM+o9K7eiOAB77SftPzKjDPXv9+R07gUGf/6NaOdgZFmM
-	 jAsrN5DeiuIqtVJebntiD23ghkMIyYa7M0vbmWqHfVc+8cuezgmdeRi7ZClCB/vYj7mE/
-	 eIf1K+sUtQyH6iFUKXF1TozuLzn/rF8w7Nb+0GqCwWVD/AGppaUTlnmzwOA92VhTPzpEI
-	 wuJy8pL/kwW9Aa+O5PotyE+wYpqKVuCWXNzZo/MRJuX3e+hhta40nMYmr9JLNXWlU1A==
+	t=1796018119;
+	b=Cxw/M54UTfxo4pGJAhJn084mnddg8B6N24atwoXumw2meK4VhKARlV+EAKeh8Hd5zzYw
+	 4e5fP5T0gTxyP9rni+EuNcyFnNZqV6VzuQ0/7vz9NWnluCH48gwhMUCeviFGdpSOhRNJH
+	 mr9FyirlGRR1Su4gqT2HwXH1oRw2JCyd5IDd4EifZ2oJMa3OBX9XglkbuIvf4+ql1oa4S
+	 o+TqqAYwfNZPXvo3zgPDlFT0r/90ZqBZJjiYXxlkpdyXneQ1lqcP7todekbBH9kUJwH4I
+	 84cfCMfQn4glbLoYgksd2A0j8xz0OBojJ8Nfx8oBX/lfkhZWFeFGhHNy5aSZyw5uZnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018018;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NacrDqIlfcMMQj/TyO7LuXcjTh491aSeHruh7GKMg5E=;
-	b=3VoCPL44ZOJ1LWdjh5wECv++QYM2wmTkK18k5I7w6oDxPhLu35/RL8/O12bE5GimxgcV
-	 47vmAnN+3OEy1Q459WDeu786sWB1yweviEsGNIoTmjWdYCp1pcVV/itvpo0XkAFSnxBYl
-	 tA8MXRXhFiGAnwY8ghIuRyCba6IXlHsnEKc+lYlfjLLOZESzQddkk0TCUYVnKoBscS8RZ
-	 j/M7FNXTxEX6qvLGxrzmCeHTyT14KdzJ2Wb0MkpJSSf93Uj1DcMsiokK1tBg469KmxJqS
-	 RwcVhl4eUQGa4/+K4yTjNCPxhQJ25NldLI5qOJeecFVZTiX2rEpScvQarR0UClFGdKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018119;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sTBoVbZMgLWt/3S2YSrDdJVUGAdbKnQN/dgWTAmgA3A=;
+	b=rg57HXFU6ZTD9gqF49kIwWo4bv8ZFasKKi01eQR4hUwGOeWahiK6fSpWouj5T7zauKX/
+	 L3I2/pprRlnT46zkKm6KyCmvT5x8Ft3vTv6w/WcwGY3wm/mHMtj8LHJlg+Wc18ok2emGP
+	 Zy9Nku9BUkv2zeEPjZ5Jurlwq5WwtIAEhb0C0KfZtXTCgoHeUFpcJAAvAuc854Ok6cxWQ
+	 xdFJ/uU4Dtu1VsIKtXRLTzYt+FcVrkG395uDfgjAaFOorhn7HgDbTN3qVGuDngmsaBTKh
+	 IqHyhkzqO++IGZdUQO/L3O3CtAl9mgvAnT734wlGREJ/wion1uOclcd8zuZbEpPZVgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMre7Lm9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="J7Ev/9uw";
+	arc=none smtp.remote-ip=115.124.28.146
+Received: from out28-146.mail.aliyun.com (out28-146.mail.aliyun.com [115.124.28.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96E9606A31C;
-	Mon, 30 Nov 2026 05:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA73606A329;
+	Mon, 30 Nov 2026 05:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA73606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMre7Lm9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0931F000C1;
-	Mon, 30 Nov 2026 05:53:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796018017;
-	bh=NacrDqIlfcMMQj/TyO7LuXcjTh491aSeHruh7GKMg5E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TMre7Lm9dmKg9RgcOGhTmZ59XWLHrtMZCi/aPZctWP+BMtNx1IJps9nZ181HWmRfy
-	 N4nOGsyowy6CQms0+cvv8JFupoBCmqlxuWP4rshJzvahCmdsaylR8XeT390tJ0n6YA
-	 2V1R+SDq2A+HY+Y6umJ4RcEbAeen6On6kCdJRwtnaeMJm7QBevXPy2odMN4FOoc0R7
-	 MjuS4LWwXneGJIw+Cny8cmJSWtphbdXsDvliMIyLJ1MLHjgek1q87xuVuGlkTyS1z6
-	 Q3Q/1wd+Eel/vjvtBNgDdnXErGFR2+nxE72IgxcM8FAvc/UNgT6rlYcFUhNoxS6y1w
-	 pbmSTq1daXt1A==
-Date: Sun, 29 Nov 2026 21:53:36 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Joel Stanley <jms@oss.tenstorrent.com>,
-	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-riscv@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
- Atlantis PLL
-Message-ID: <aw0PYCXD26HbX8MI@x1gen8>
-References: <20261127132958.2714501-1-lee@kernel.org>
- <awu9rfdD9BpYDGVX@thelio>
- <awycmXTyaNYNlVPJ@x1g10>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=J7Ev/9uw
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796018106; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=sTBoVbZMgLWt/3S2YSrDdJVUGAdbKnQN/dgWTAmgA3A=;
+	b=J7Ev/9uwF+t4e3me6qRz/1DOlfB2tUGSDpX1Jhz/jZJSKcZA1h+1at7NknMjc3GD599lwb93u9rV2DAKsvBCCe4iRp+HV9g0uHQ+ahi7/F6zp9UNK6o7EuNjmNPtwRt+Hs9spmD2tLK8WrGrEnaNowHmAPPkXNYLWhRIQklvnfQ=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0746295|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0570072-0.00498009-0.938013;FP=15969278309726510218|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kD3liiD_1796018105;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kD3liiD_1796018105 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 13:55:05 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: trondmy@gmail.com
+Cc: anna@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	liuwb@xiaopeng.com
+Subject: Re: [PATCH] NFSv4: fix bitmap length check in decode_bitmap()
+Date: Mon, 30 Nov 2026 13:55:05 +0800
+Message-ID: <20261130055505.834766-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <413396f84dc887a43ccd3a752cd78ad58b7c1670.camel@gmail.com>
+References: <413396f84dc887a43ccd3a752cd78ad58b7c1670.camel@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,48 +63,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awycmXTyaNYNlVPJ@x1g10>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 04:43:53PM -0500, Brian Masney wrote:
-> Hey Drew,
-> 
-> On Sat, Nov 28, 2026 at 09:52:45PM -0800, Drew Fustini wrote:
-> > On Fri, Nov 27, 2026 at 01:29:36PM +0000, Lee Jones wrote:
-> > > The Common Clock Framework invokes .enable callbacks in atomic context
-> > > with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
-> > > atlantis_clk_pll_enable() is registered as the .enable callback yet
-> > > waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
-> > > interval, triggering a sleep-in-atomic bug via usleep_range().
-> > > 
-> > > Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
-> > > .is_prepared instead of .enable, .disable, and .is_enabled so that the
-> > > PLL lock wait executes under the sleeping prepare_lock rather than
-> > > atomic enable_lock.
-> > > 
-> > > Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller driver")
-> > > Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725735
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Lee Jones <lee@kernel.org>
-> > > ---
-> > > v1 => v2:
-> > >  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_prepared so PLL lock polling runs under the sleeping prepare_lock instead of enable_lock, per Brian Masney's review.
-> > >  - Keep regmap_read_poll_timeout() rather than switching to the atomic variant.
-> > >  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation change.
-> > >  - Drop the other patches from v1 that were already applied or superseded.
-> > 
-> > Reviewed-by: Drew Fustini <fustini@kernel.org>
-> > 
-> > Brian - should I take this through tenstorrent-clk-for-next, or are you
-> > planning to apply it?
-> 
-> I'm fine either way. Let me know what you prefer.
-> 
-> Brian
+On Sun, 29 Nov 2026 17:04:46 -0500, Trond Myklebust wrote:
+> The wrap is real, but bitmap4 is a variable length array, and a
+> well-formed bitmap with four or more words, for instance one with
+> trailing zero words, is legal.  The current code accepts such a bitmap
+> in CB_GETATTR and CB_RECALL_ANY, and ignores the words past bitmap[2].
+>
+> > +	if (unlikely(attrlen > 3))
+> > +		return htonl(NFS4ERR_BADXDR);
+>
+> Doesn't this make both of those callbacks fail with NFS4ERR_BADXDR for
+> such a bitmap?
 
-I would appreciate it if you could take it as I don't have anything
-queue this cycle for the tenstorrent clk branch.
-  
-Thanks,
-Drew
+Yes.  attrlen > 3 rejects every bitmap with four or more words, legal or
+not, so both CB_GETATTR and CB_RECALL_ANY would fail with NFS4ERR_BADXDR
+where the current code accepts the bitmap and ignores the words past
+bitmap[2].  The bound I picked was the size of the local array, not the
+length bitmap4 allows, and I did not test a long bitmap before sending.
+
+> Could the length be bounded without rejecting long bitmaps instead?
+> xdr_stream_decode_uint32_array() checks the count against
+> SIZE_MAX / sizeof(__be32) before it calls xdr_inline_decode(), and
+> returns
+> -EMSGSIZE for an array longer than the destination.  decode_bitmap4()
+> in
+> fs/nfs/nfs4xdr.c already treats that -EMSGSIZE as success.
+
+It can.  I rebuilt the decode_bitmap() from Anna's v2 2/3 [1] in a
+user-space replica and compared it with the current code and with this
+patch:
+
+  - attrlen = 0x40000000, message ending after the length word: the
+    current code reads past the end of the buffer, this patch returns
+    NFS4ERR_BADXDR, and 2/3 returns NFS4ERR_RESOURCE.  The length is
+    computed as size_t, so there is no shift to wrap.
+
+  - attrlen = 4 with four words present: the current code and 2/3
+    decode the first three words and skip the rest, this patch returns
+    NFS4ERR_BADXDR.
+
+So 2/3 fixes the wrap and keeps the behaviour for long bitmaps, and
+nothing is left in this patch that 2/3 does not cover.  I should have
+checked the list before sending it.
+
+I'm withdrawing this patch.  Thanks for the review, and sorry for the
+noise.
+
+[1] https://lore.kernel.org/linux-nfs/20261020163749.262930-3-anna@kernel.org/
+
+-- 
+2.43.0
