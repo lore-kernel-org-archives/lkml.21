@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796069448;
-	b=e+lVEbnosyEn5GovokD8TXJT6KIYhExX3nzv+oh/cNZrbsVYue2GEdyQed/S2GTsEpzD
-	 h8weUIeYKTKnUBh+52h4C75ZZ4KaTkUdj/dx1nm+jR3giFMuE8/Anx8u91nrOQXg6Ozih
-	 IaOvleqeY5J/J+jV+4cjnTJl7YLm/l6Z5Z7QnN6jEtEX2dZQDdLaZe6PIRO9qMS3vFuS8
-	 /gSkO6jvX8SOmfrxAGF87yjPk8SzpYK/xy/ED2AfZ+ZVZggaq8itRaf68LenLqJzfAEwI
-	 BNzOZrU/YEsxsWPE7Sw760sHw8Xkvj0bfbyvucjoNB1t431ahMUlNp2FWG9CAUp60JQ==
+	t=1796069444;
+	b=OV8flsu1e5mISwJX9k2gzDyBzkz0NF4p68pUZRMsbaxFFsmKtSGkt89jYqXdsY6GzTcT
+	 4XbOoO7PbgfC0q2tFXWGyDr7BPsbGFsr4pePWkfXmYgrWMjn+XF5QeRwAWMKfygKngN5H
+	 Oo65rn30nSVSAu6GiASxtCn2D3xGzkj2i8Gt6GByXjmfht00VQjVspvJzd81hSWh1I9R5
+	 h02VhZsuiO/u2EyWr/5+kJduh5D1JuT2g6tjlMm9qMMCCVmA6LA41TDSCCJy+ZUXaT+Za
+	 FHUHFW2/2pGikeHahGF+K4dZyqP8zLhQ9b36TKWym6xlVzqcKtJNHOzjMGDsFr1YHFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069444;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HF0DXjECFlnQxyjOjm0ixtO4Nbn0PzTgyPHmb5Gvx3U=;
-	b=yIH6tSWXiZgxxK4IIUEf7dm+i0GzkgSs9YpcuVF3wvrx4MZfzgNh6l3I7vDgpyqliuL7
-	 jJdefR/RnmxDlBPSglfxmBcMZwhMF2l4nZR5AqU1Yz8K3dHkBxGIdtDgFthOtoHvoe5L5
-	 diY+ou50uzt2OG4bE6tw+1BlizDnSsgl6ZDxP5nWUpzbKo8FAzcHEUXxrsohiaD1SYgkN
-	 JtZp6YttxugA3kHCMDPzsQTzE/kpJkFXuVNBnvVPSKoJlueCleL7/yGYTyK9vjT9MIaNT
-	 zGSaiaxRYevEmAZqoqP5nyFfL+BUeMUeNhN51qiBFsXSN4RtbyrfWypC0337Kw0EKPQ==
+	bh=KIwL1bXZJkktq3D1a/Us1PayPZPdgzGoadnLN7sYDos=;
+	b=oU4Kmso3byNZGU9wwJbch33HAZWvGK7DBzfsR9tVsl1r0uWhe3IUAOAyE5m8csISturO
+	 dIVwFNN2gAUvJBiO4cIFOZ5c4WtSKRIw39zAGFnTPHo2+lOks65renZeLHYGKm0DPNGuO
+	 9a92+TrShhqbfFidQZB2lfPNDMuBOOEmGt86L18CkGCY/SeEk2JyaShgCR46y6r1XAw6/
+	 zfroOPBhqqEqyioDoYWRlI2Ri/5TowtS6YovUo1YVy0LeN4bI2XhWe8IQdBCQq7nlXoV/
+	 ZwmFHAm+SXV8N/UTztK9McjOim4r9otYPynPW7HnRwIiVlNU9/eX3ahmEzSFWC0yo6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgc2Ftd3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKsJyMun;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E53606A335;
-	Mon, 30 Nov 2026 20:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF08606A31A;
+	Mon, 30 Nov 2026 20:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgc2Ftd3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKsJyMun
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796069448;
-	b=uxHNGXdPYg/E96mkCEEDbWFxL6RUwV1C4cwjIjN4qrRrCRn/TYBP8wYIQSE7YuUiTqLx
-	 U047pzLta3dunp4RjTBlA7rtCJawIA4C5fjtr3CYSJH3bZbxUQFRJx73o3EwwEAlfAAQj
-	 mnrgKCsC9r+NBoscnup+OBS9l0VO8hl9HUwjVhrNgYYx8vTFSM6AG1j7PlbnVV1TnapJt
-	 v7nG8rXaHl/wk5P8Oo1hjDI4AvSW6BhevzXx4wB7PIPyqslAXnnuKUJASchTtX0XX3J1c
-	 r0bn3qlu6Ei5xQYTaYZBu9IbKb9W4/a84WL0lIb9HNcYsF+0nsZv7ojHNaimPzodufQ==
+	t=1796069443;
+	b=F7UkghG1ozLvndy/mrGmpkod45fANvedSYqjl/by0XY5NVCdCnzJbq0c6nJZLPgTafV7
+	 QoPE5JpN/6iaOmTm3IdfwB3ReST/xTs+Wb0Izh+M3bBUJxh3DFlgVCovcy+vhVG9JOHdq
+	 41qpTFVmA0spN+qBXdIWTHiLNW2h4a4+FrZ3TEw2e9KuJKP9QhnZtYnohvn7L3soiP6y/
+	 g8kSTZW6vTCMU38pTRyH9O39hVTTZRpp+exX5dPFyOpRAmJUStT7f5TREel+ha236Hmtm
+	 dEh4xWgSTIJksIistN5zTlltHcuP0M657qGOVJVxB8j9tJ5QwhmeHm3vHXBeWn1Y2DQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796069448;
+	c=relaxed/relaxed; t=1796069443;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HF0DXjECFlnQxyjOjm0ixtO4Nbn0PzTgyPHmb5Gvx3U=;
-	b=fpYGYTfkptygEHuVnfC7t5YSJynEMFIiGiNHkeGvM0iR8cW3oxesSZFbMQcskg9c0RR3
-	 HfioPCl2qLSz2dgmSH0p0FJVUghP7Gf3TyTtT25kXpgLRdOOfqVc9MIddP3Brw88kYMKq
-	 Xz3Uf4qa3Twj1xbI9P8er8/GH4RcGfnU2qoCSV4VIM9JOIDC2jeO5D/oI3KlwKTKd9uOh
-	 mtfIbjVc22t3xI7Tzl2SChLqCvsuafEiL7eiXiWoSs80O2Bm9ehy8IHjC9FK9bg6WQAdt
-	 nMJ9Fd5BkaG3r0uA7T3cdL+t+aO0KRYFhHEdi6u/Nw9NiJ8ufyXSOaojvu0fUMQNx8A==
+	bh=KIwL1bXZJkktq3D1a/Us1PayPZPdgzGoadnLN7sYDos=;
+	b=1qFPVTaYIA6EjS16gS1E6ii1FPrsHLlGLYb1/u/R3CiMG4wu81EZiatNav2DcI9bXHAJ
+	 Fey+a8udZd2wZ04pXGxnlZ/54zfPNdpca4Jf28+J5JWnxtL7k1wT1E2BgKU27I6/eDKr4
+	 0yc1MwDvF5gerHyyQH0LRMnzxVQ4pq+CnGJ4ufketT0+Kh5pYBGHKsPKybj8NX+5Xpzbp
+	 +sViy9qCHOrdyGNGHLFkSvj7oyf2Jepdtas9rUnzmXqA6dqzxH+ZpCINaTWXV+1EmCCMY
+	 ftbdz0C9XwnV1yOtMyDq2Kc/qmmItdlcxg9VNJht7XdhJBB1myb6ng3c7PUohWe9YaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 51B4A1F00896;
-	Mon, 30 Nov 2026 20:10:37 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E753A1F00926;
+	Mon, 30 Nov 2026 20:10:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796069448;
-	bh=HF0DXjECFlnQxyjOjm0ixtO4Nbn0PzTgyPHmb5Gvx3U=;
+	s=k20260515; t=1796069443;
+	bh=KIwL1bXZJkktq3D1a/Us1PayPZPdgzGoadnLN7sYDos=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kgc2Ftd3gO7FK8FkoWGaXEljg6QJYFDVwqO5lJOal2+ke2YKt2oCl1PRREdAd4C1u
-	 woew5V+/YzMf5KarJ4bUX/snYINbIXK4nr1XNHIGiLK6JH0fhTGnHbpFobVYmgfkH/
-	 uQ+bYaxNbwEtwmrniKKCqWQOLiKMd+a6uYnJ5ymotoBVSivn3NKduZ1ZFE0mEcewBu
-	 tO+j1jlpTw09WN9l7h5/S7ARr6yZAfzZ16z8kM5Y9Cqg6SFDZNVwd/i04MGsy0W3bF
-	 fZkuu1Nl/rhWqMU91Fcu9yCzRjd0eNYjnjPSU3hcC1pWaf2PEdrzGrTl6wzRuruwz1
-	 5w2d95vJlH4QQ==
+	b=GKsJyMunmsOBQQZ8Elvg/tMfUrSdtV2IxdD/mgdNT8dNJOIfyy/VbAL0Z3KUaCe2z
+	 eum8Ar+VdHlf+u6A6gU+J8TIryfxJUmOkJ51O/zZT7fRs5rG1MwHWZ7Br17l75BzUw
+	 Eg1gIvgqh4mpSJp0aHc1yVG16KeqTCLYVukFgYorbqFXxo8c8l7ycaJmAbECrOSGSs
+	 DXEIWRNlQYr3iJGmAaGie4VweQlCG9Jx/ya3M8v65zaF6Ag2pGW0F57gOpHJy6Hr/2
+	 KnPWUbl6vDszagH71T00fYzIj5TnffIENS7AO+O0ObnTUy9dXuiy618H1zJNj4Req5
+	 mzbmcBqeTWUZQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D70114E9B7;
+	by lkml.kernel.org (Postfix) with ESMTP id 70E534E99F;
 	Mon, 30 Nov 2026 20:10:36 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 21:10:36 +0100
-Subject: [PATCH v3 4/4] media: i2c: ov7251: support non-continuous MIPI
- clock mode
+Date: Mon, 30 Nov 2026 21:10:33 +0100
+Subject: [PATCH v3 1/4] media: i2c: ov7251: wait for software reset before
+ global init
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ov7251-strobe-ncont-v3-4-cc706dd0e716@gmail.com>
+Message-Id: <20261130-ov7251-strobe-ncont-v3-1-cc706dd0e716@gmail.com>
 References: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
 In-Reply-To: <20261130-ov7251-strobe-ncont-v3-0-cc706dd0e716@gmail.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -99,11 +99,11 @@ Cc: Antoine Pichot <antoine.pichot@gmail.com>,
  linux-kernel@vger.kernel.org, Robert Ijtsma <robertijtsma@gmail.com>, 
  Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069435; l=1840;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796069435; l=2318;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=iYMD7W8d2+XvLhklCu7QmGnta3lKpQRyUp4O5aryU5g=;
- b=i/dGdtQ3zNZIqoEKYdCGbYVH+s8kdMn9xBSCvqmZDeTuU31NaLOSKT6vcLoHWk4uRgmR1iZ+h
- 0OrNCoHb3DDAhOMd/fZWxFP+0conlMCn88+K46YN/S0HQak/mFPPQV6
+ bh=EHC/aveA6Auo7eKFp/aG412O4BPmyi+3DLt/cZMOFPw=;
+ b=9I8Gr2OhnsMiMP67F4+rSmXO5R2eFa9osdAI3/IGwzWWICaq5ZUvWTgaoP3wg2bo3cU1EkFLS
+ 3XuisdsqlTCB5AJabaneoW0XIyGAKnV22oG2Ot/sfmWcjkSeiktVBx2
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
@@ -114,67 +114,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Check V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK from the parsed CSI-2 endpoint
-in ov7251_check_hwcfg() and set BIT(5) (CLOCK_LANE_GATE) in
-OV7251_MIPI_CTRL00 (0x4800) during power-on when non-continuous clock
-mode is configured, allowing the sensor to gate the MIPI clock lane in
-LP-11 idle periods (required by Qualcomm SC8180X CSIPHY).
+ov7251_set_power_on() writes software reset (0x0103 = 0x01) as the first
+entry of ov7251_global_init_setting[] and immediately follows it with
+the remaining common initialization registers.
 
+Issue OV7251_SC_SOFTWARE_RESET explicitly and wait 5-10 ms for the
+sensor to finish resetting before writing ov7251_global_init_setting[]
+so subsequent I2C writes are not NACKed or lost during reset.
+
+Fixes: d30bb512da3d ("media: Add a driver for the ov7251 camera sensor")
 Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
- drivers/media/i2c/ov7251.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ drivers/media/i2c/ov7251.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
-index 8c6e610586cd..f4ba9e000a66 100644
+index 9e9bbee998ad..393260929f29 100644
 --- a/drivers/media/i2c/ov7251.c
 +++ b/drivers/media/i2c/ov7251.c
-@@ -81,6 +81,8 @@
- #define OV7251_TIMING_VTS_REG		0x380e
- #define OV7251_TIMING_MIN_VTS		1
- #define OV7251_TIMING_MAX_VTS		0xffff
-+#define OV7251_MIPI_CTRL00		0x4800
-+#define OV7251_MIPI_CTRL00_CLOCK_LANE_GATE	BIT(5)
- #define OV7251_INTEGRATION_MARGIN	20
+@@ -30,6 +30,8 @@
+ #define OV7251_SC_MODE_SELECT		0x0100
+ #define OV7251_SC_MODE_SELECT_SW_STANDBY	0x0
+ #define OV7251_SC_MODE_SELECT_STREAMING		0x1
++#define OV7251_SC_SOFTWARE_RESET	0x0103
++#define OV7251_SC_SOFTWARE_RESET_ASSERT	0x01
  
- struct reg_value {
-@@ -171,6 +173,7 @@ struct ov7251 {
- 	u8 timing_format2;
- 
- 	bool power_on;
-+	bool clock_ncont;
- 
- 	struct gpio_desc *enable_gpio;
+ #define OV7251_CHIP_ID_HIGH		0x300a
+ #define OV7251_CHIP_ID_HIGH_BYTE	0x77
+@@ -248,7 +250,6 @@ static const struct ov7251_pll_cfgs *ov7251_pll_cfgs[] = {
  };
-@@ -714,6 +717,19 @@ static int ov7251_set_power_on(struct device *dev)
- 		goto err_power_off;
+ 
+ static const struct reg_value ov7251_global_init_setting[] = {
+-	{ 0x0103, 0x01 },
+ 	{ 0x303b, 0x02 },
+ 	{ 0x3005, 0x00 },
+ 	{ 0x3012, 0xc0 },
+@@ -698,17 +699,27 @@ static int ov7251_set_power_on(struct device *dev)
+ 			       DIV_ROUND_UP(ov7251->xclk_freq, 1000));
+ 	usleep_range(wait_us, wait_us + 1000);
+ 
++	ret = ov7251_write_reg(ov7251, OV7251_SC_SOFTWARE_RESET,
++			       OV7251_SC_SOFTWARE_RESET_ASSERT);
++	if (ret < 0)
++		goto err_power_off;
++
++	usleep_range(5000, 10000);
++
+ 	ret = ov7251_set_register_array(ov7251,
+ 					ov7251_global_init_setting,
+ 					ARRAY_SIZE(ov7251_global_init_setting));
+ 	if (ret < 0) {
+ 		dev_err(ov7251->dev, "error during global init\n");
+-		gpiod_set_value_cansleep(ov7251->enable_gpio, 0);
+-		clk_disable_unprepare(ov7251->xclk);
+-		ov7251_regulators_disable(ov7251);
+-		return ret;
++		goto err_power_off;
  	}
  
-+	if (ov7251->clock_ncont) {
-+		u8 val;
++	return 0;
 +
-+		ret = ov7251_read_reg(ov7251, OV7251_MIPI_CTRL00, &val);
-+		if (ret < 0)
-+			goto err_power_off;
-+
-+		ret = ov7251_write_reg(ov7251, OV7251_MIPI_CTRL00,
-+				       val | OV7251_MIPI_CTRL00_CLOCK_LANE_GATE);
-+		if (ret < 0)
-+			goto err_power_off;
-+	}
-+
- 	return 0;
++err_power_off:
++	gpiod_set_value_cansleep(ov7251->enable_gpio, 0);
++	clk_disable_unprepare(ov7251->xclk);
++	ov7251_regulators_disable(ov7251);
+ 	return ret;
+ }
  
- err_power_off:
-@@ -1309,6 +1325,8 @@ static int ov7251_check_hwcfg(struct ov7251 *ov7251)
- 	}
- 
- 	ov7251->link_freq_idx = j;
-+	ov7251->clock_ncont = bus_cfg.bus.mipi_csi2.flags &
-+			      V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK;
- 
- out_free_bus_cfg:
- 	v4l2_fwnode_endpoint_free(&bus_cfg);
 
 -- 
 2.56.0
