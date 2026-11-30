@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024296;
-	b=CiSYPVesGFllziotgf9jXuiZJKQPyQyXkyNwOSmjbRyzlj/Y/ybMcp9IHUSttjZhaTnr
-	 LSVN/ZFku7/DQJtIh4jNWdJgyphf/wBvhrDc6pDH5SvbTSWSRIgksl1a/vG4MzXA1ccJ/
-	 bZTozleLKrsSCNxhJhlPeJxbIe82oLvHkLU2NxY1D+D1lskRBkrEBOikzgR8LWuDCjBGF
-	 5VK3YVeCe8tm/kkJGAS0AZa6WBOjr1xhKA+cyoESLqer2mMFawpn76omDZcEiMRkCZHFt
-	 65c+vde7qTjI4BV/69uNIAE3DyaUpjhIjLcJ/WKVNzPqPsm6emm7QVfKJkRtt64fiDw==
+	t=1796024309;
+	b=0bF24o1m8Rpwe1tF6EF+41+tQRmnmLazLJf3GZC2ckT8utszuKxzX8trOk+OU5BYcgHV
+	 Q+awuQaUPMlQ5WZUakzkNuSKFcKlOJV7AIpIUrQSpC4+WTsbeWshbJ37VDT1zi6w8x8pt
+	 bLr0dHL0AkAHqVT08XS3KFhJBkABAD52NzltNSbTLdSz8csJgi0yFjwSggJWRuVdt8DcW
+	 BZRmVenkHLp8YF3yZMtoCLfbrg0UIPqI7Ll/PzZUqbbQOBa21Xx33+OEKVWx01uy0Uklu
+	 pn+d20Sd11J/9PmP5vVYnib6+DXtbi0sNOaXc4zIDE2WvD0PGnMYywSfj9xl1IFC6nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024309;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=93jM+J+lP3mtxvwi0EkvYqkk7JnNKj4lbENkiARVaow=;
-	b=MbxRdGxBHS0Vjq+B6EcRxoNddlcdFid7T07YxirrtJLP24irt9dgbEKjGiQcAbkgUPrT
-	 HjWECeHFlXMNy5aEOSSjNJ3hdXGHGRIqX2T0zlCyXSrmi3d3d9yoGKwkfLEFDF0kknkGu
-	 HwgEYNkKxdACDfDKXnTSB4c5KXcec3BcYAn3RSZ0rZ5VxZ7bsGitGPW/ZddT8ib6AVSlu
-	 m/HpdJcFzH93p8Jp1XetmooIM0SEj52IY7bc0TAjuyOu2craKvx8qF80bjuKuHdbj6T+H
-	 aj7ZzNJsJysbu3iv2W1MzQFVwo6FQJ4bUZGiiSwtKsgYtgWWqkKAr243PEs9Ix6UBiA==
+	bh=d0nVKt187Fk3nxPa644tOys2T8lIkAsFnQ4+JWVEh9Y=;
+	b=WkpopW5qwGJy9ayiM5bvulGcDzE1jyrfSAqbwsSgtnKX0lCeZNiQIBAQ7huj4cU66tTi
+	 azOPVd/SMb0DvzNwFasufRPMhfaXWHboodOhdBUHahvOajyJDdoI0D1lUEtCiX8SXwbew
+	 apLgWzexdEwuOCc/ypUknDwuwniCO3wajDiQtPkfplsZplxdTX+22p/flXKz8jZXAWJsY
+	 nIPfLEWqzLK/RWXu8MtY0rjt5lDOns7PeLfh/oUGeANjn1jTisXTlKkkZ2cZ8zOwaLlHB
+	 OejYHyU79Xjx9n2p1N1YhbdJb9s18EOO4iITBMrgvuwWKhgvaF3pCxzBkrl616p+PBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=G0pgUvlz;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HP+9fwRz;
 	arc=none smtp.remote-ip=68.232.154.123
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FD4606A332;
-	Mon, 30 Nov 2026 07:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FD4606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8588606A320;
+	Mon, 30 Nov 2026 07:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8588606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=G0pgUvlz
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HP+9fwRz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796024304; x=1827560304;
+  t=1796024309; x=1827560309;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=9sspgSaYTLzPxx3ClMpy7dqKoUQ+jVKhLBbkq1ajX5A=;
-  b=G0pgUvlzZ1ALPz+pxfohZdBMAH0fdHwoQQRhn0ntKY/ctoQ6pA22u9ar
-   32WJMAmFhWJAkRnef3TVjli/ztw2CV8yAaEUPz8F3bnKjBMf55XELqmOT
-   h3QvuK/WgMxyMb0ml4yHyIuNZQJfchMJQOtHe7fxN1gBzItjhneYy9pjM
-   uw+iBVKKRoklqUMC+yE4LMVY7XM0gMSXHDB0i1ZStvQsU5yPaujU67yUX
-   lfCbYWpyOgFjteJCQKJAFvDIzoLqHybfAtUITkB2Aqh85OP5uHv4jWtXQ
-   gq1NCiQT38oWvPJJNDpc7eKTIHf/WanmTHfz5HZKBhO0QbK2nhZ8Kzt5c
+  bh=PVE1brV9ww7cD9+aKZdAnQlGzR+tyLt70zrQ1z23I7c=;
+  b=HP+9fwRzKqV1NtcR/kqp6vQT+0uCYrTdTjfF63760S7KwUbIM0aX6DsB
+   1IIiChWwDmPoGqNHerVKdKEeXzaL8+y1WMI8qb+/e1A/v1jvC3RH67cbg
+   rDxWa1e0xDTYeZp/V+Nqxk2THd+P+ZGbYAJDIJap8q+h1tTV/cooWegYk
+   eaVwHoxaZlDHRg/j+ZCDP8kldWS3mNG6LDrSGdPL4kAslC4GL5VdCu4ez
+   dReooUUW3XOf52JEsEv3JSwLrBzfMUfTxLa8lcPRr9J4exLMMOWQZFuQJ
+   wMhR0SgR4RWHfLdqBMjK0gbr5izEaH9Ne3zZQGHna5OxveO2YzJOqlLyU
    A==;
-X-CSE-ConnectionGUID: V4YohNNNRFe5IiEM34ktUA==
-X-CSE-MsgGUID: bldzO69WQnqeaqjMi2fNbA==
+X-CSE-ConnectionGUID: olVmLwrCTYW9k7D8rLZIqg==
+X-CSE-MsgGUID: O3p3q0BaTSSMrHNYbkZAvQ==
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="66225521"
+   d="scan'208";a="234244524"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 00:38:22 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:38:28 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Mon, 30 Nov 2026 00:38:13 -0700
+ 15.2.2562.57; Mon, 30 Nov 2026 00:38:27 -0700
 Received: from che-ll-i67131.microchip.com (10.10.85.11) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:38:04 -0700
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:38:15 -0700
 From: Manikandan Muralidharan <manikandan.m@microchip.com>
 To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
@@ -75,9 +75,9 @@ To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<netdev@vger.kernel.org>
 CC: <manikandan.m@microchip.com>
-Subject: [PATCH v11 2/8] dt-bindings: nvmem: layouts: add Microchip/SST SFDP EUI layout
-Date: Mon, 30 Nov 2026 13:07:25 +0530
-Message-ID: <0e6fd197ab7177909a4f93c1ae4d6a3a870260fe.1796023049.git.manikandan.m@microchip.com>
+Subject: [PATCH v11 3/8] nvmem: core: take a reference on dev.of_node in nvmem_register()
+Date: Mon, 30 Nov 2026 13:07:26 +0530
+Message-ID: <d4c87ff31e043ce76b304f3f482d75821a3190b1.1796023049.git.manikandan.m@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
 References: <cover.1796023049.git.manikandan.m@microchip.com>
@@ -93,98 +93,51 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-Add a binding for the NVMEM layout that exposes the factory-programmed
-EUI-48 identifier from the Microchip/SST vendor-specific SFDP parameter
-table (e.g. SST26VF064BEUI) as a "mac-address" NVMEM cell, and reference
-it from nvmem-layout.yaml.
+nvmem_register() stores config->of_node (or config->dev->of_node)
+into nvmem->dev.of_node without taking its own reference. Callers
+that get the node via of_get_compatible_child() etc. and drop their
+reference right after registering leave nvmem->dev.of_node backed by
+no reference at all.
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Take an of_node_get() when assigning nvmem->dev.of_node and release
+it in nvmem_release(). Existing callers that hold their own get/put
+pair around the registration call need no changes, since get/put on
+a device_node is per-holder and independent of core now also holding
+one.
+
+Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Reviewed-by: Michael Walle <mwalle@kernel.org>
+Suggested-by: Michael Walle <mwalle@kernel.org>
 Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
 ---
- .../layouts/microchip,sst26vf-sfdp-eui.yaml   | 60 +++++++++++++++++++
- .../bindings/nvmem/layouts/nvmem-layout.yaml  |  1 +
- 2 files changed, 61 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/nvmem/layouts/microchip,sst26vf-sfdp-eui.yaml
+ drivers/nvmem/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/nvmem/layouts/microchip,sst26vf-sfdp-eui.yaml b/Documentation/devicetree/bindings/nvmem/layouts/microchip,sst26vf-sfdp-eui.yaml
-new file mode 100644
-index 000000000000..37357efb7840
---- /dev/null
-+++ b/Documentation/devicetree/bindings/nvmem/layouts/microchip,sst26vf-sfdp-eui.yaml
-@@ -0,0 +1,60 @@
-+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/nvmem/layouts/microchip,sst26vf-sfdp-eui.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: NVMEM layout of the Microchip/SST SFDP EUI-48 identifier
-+
-+maintainers:
-+  - Manikandan Muralidharan <manikandan.m@microchip.com>
-+
-+description:
-+  Some Microchip/SST serial flashes (for example the SST26VF064BEUI) are
-+  factory programmed with a globally unique EUI-48 identifier stored in a
-+  vendor-specific SFDP parameter table and permanently write-protected. This
-+  layout locates that table and exposes the EUI-48 as an NVMEM cell so that,
-+  for example, a network driver can use it as a MAC address. The location of
-+  the data is discovered at runtime from the SFDP; no offset is encoded in the
-+  device tree.
-+
-+select: false
-+
-+properties:
-+  compatible:
-+    const: microchip,sst26vf-sfdp-eui
-+
-+  mac-address:
-+    type: object
-+    description:
-+      The factory-programmed EUI-48 identifier, usable as a MAC address.
-+    additionalProperties: false
-+
-+required:
-+  - compatible
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        flash@0 {
-+            compatible = "jedec,spi-nor";
-+            reg = <0>;
-+
-+            sfdp {
-+                compatible = "jedec,sfdp";
-+
-+                nvmem-layout {
-+                    compatible = "microchip,sst26vf-sfdp-eui";
-+
-+                    mac-address {
-+                    };
-+                };
-+            };
-+        };
-+    };
-+...
-diff --git a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
-index 382507060651..e63b93083821 100644
---- a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
-+++ b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.yaml
-@@ -20,6 +20,7 @@ description: |
- oneOf:
-   - $ref: fixed-layout.yaml
-   - $ref: kontron,sl28-vpd.yaml
-+  - $ref: microchip,sst26vf-sfdp-eui.yaml
-   - $ref: onie,tlv-layout.yaml
-   - $ref: u-boot,env.yaml
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index d976c0d6603b..a755cc4318dc 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -570,6 +570,7 @@ static void nvmem_release(struct device *dev)
+ 	nvmem_device_remove_all_cells(nvmem);
+ 	ida_free(&nvmem_ida, nvmem->id);
+ 	cleanup_srcu_struct(&nvmem->srcu);
++	of_node_put(nvmem->dev.of_node);
+ 	kfree(nvmem);
+ }
  
+@@ -972,9 +973,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 	nvmem->keepout = config->keepout;
+ 	nvmem->nkeepout = config->nkeepout;
+ 	if (config->of_node)
+-		nvmem->dev.of_node = config->of_node;
++		nvmem->dev.of_node = of_node_get(config->of_node);
+ 	else
+-		nvmem->dev.of_node = config->dev->of_node;
++		nvmem->dev.of_node = of_node_get(config->dev->of_node);
+ 
+ 	switch (config->id) {
+ 	case NVMEM_DEVID_NONE:
 -- 
 2.43.0
 
