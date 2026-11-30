@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006140;
-	b=iigWnIW66KLc9nqXUP1lH+pnyeGCxy+euFwgLcWyQpiePR/EWkB8xMsZN7DrMz64E6MN
-	 xJFgLD83K5Fff+ftxdcQy0ygLnZU2Q2oKeeFORnViGLahFgb0NiirIBKbU+gphRs+1/9U
-	 6E94dLAyg4Y/aggvpn+gD9ct1q+Eg39SpJSibwBn21zHkIAL5h3wK3LHMaMrGHIbPeuyO
-	 asV/9hbKH+3MmwQA4yYBK9/0QKfZDEgXU4YhOuvoVyk8t+pdXWivoU2Hm9GKxWjjhh9xt
-	 AyRV3qMNdatJwqFjdBY17k2fU7A0AqxsyWSRRFlRjZ7xlRF0c0gOtZs4YNBK5KMmZ3Q==
+	t=1796006191;
+	b=MFdaIe4OlIChPeb6oXXmBhPSDd2hh8/v2uNORGqiU3t2qxdMzU46690/S2s5h0UgSumW
+	 91PU6p8JFvQRerg+gz/D7v8dZTZoaAYftOtnBPj54FalhSc9wqhBLzCwwG1v4iflGRmuu
+	 OWcDghGNI0nyx3GPdt4NYTOOGbDjOKoXzArz36cDoLAswC52txc3MEOFCkuQKUkHDtAey
+	 BTfoqiEye/MHu4HcSaALmnISpdKmDDfn+qJZAfQf8QAwiW1dHw1rk+EiOd0b9RUMSS3AJ
+	 LkyY8/mvN63dZGNjqBLeQkiA1fJjFhe1jnLDaF2vO0l8ybvjgPdutRwH3QGs+PZ0ehA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006140;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=+WVXZ6L1lJwDMNtPb0Fx5MDcr0JewDFS4VWbs2LS8Hw=;
-	b=wsskzXXiJYfiegWCExVUf7nLBjOwPgDPSz0xc5EPpGawNPjckpwkXHl8S+Fyl4XsbyG6
-	 glRAMEILKdyYuXEKFiJlCUtZtacGSKgwn37VoCPRzUhxqYueEcB/CyhXqOuKi60gY6ruA
-	 Bzp2piPQZP3HMqIa2HcmG8WCNAUjQyrll4X/HUSfZW0fCleOeoPlKvsxw5Qw88+cal2Wy
-	 7jXuUfy0ID+Yl9BFvJQ8M6xIODPNcZyxP03x7j+IilA9LZZU0vdtL/5ay1q4z0HphQVpz
-	 sT2iMC4INb/Hp1dqvSjhLyFuiAAhzlc9oy6mmgU3tMyPJh6no3hJsCznSWiWiA+NANA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006191;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
+	b=e2jL8da13O80Q6kbmkQ/dm55Z+rNWsFS3KI7DHdJ3Yh0CSR/Wzq5UMy5801bwAxykXfG
+	 r2136m5sBd6SAGKaOBDm2ShBJexz4pqQtUg9TT+fyKOFOXlZS7HLG46Oz9DDDwzDs6oMb
+	 jfnkDElX++5WZwSuuoZU7o/CWJQ9+ngGLe1FfYUEtLVTCgo3uaNKjGeXZQgvbfLXCIK0v
+	 8GvWQHOKtEXO12C3aKS6pnbaDDsl1D9a2kYDw1G4pO5Jlq+Ud/AbQFWyTGoC3dmulRDAD
+	 AL2UqFvUdgfPw7wIrWsLOhHVm4h/lzOwLtuCKD+/nRgMH8szO0h/NW6sT5Gli1YfFZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2P2ODwUh;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C86606A683;
-	Mon, 30 Nov 2026 02:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C86606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=2P2ODwUh
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=+WVXZ6L1lJwDMNtPb0Fx5MDcr0JewDFS4VWbs2LS8Hw=;
-	b=2P2ODwUhtXcjGANc0sJwuDGb1UXRRBiIgLr3AyWnmBNaEZAkjboiPRyBeqNYamFjamYpVSsz3
-	wHKS7tYx7BFwzJhE5N6zNsyXtKBGWUaZT+XzHVDuf/Cboe8u+UrNzFjyQGvV6bmXy4ppU++UU48
-	mdrtxqVDr0mLkUOc87lEUsA=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jd7Qw1hQpzmV7D;
-	Mon, 30 Nov 2026 10:35:04 +0800 (CST)
-Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
-	by mail.maildlp.com (Postfix) with ESMTPS id E813640578;
-	Mon, 30 Nov 2026 10:35:30 +0800 (CST)
-Received: from localhost.localdomain (10.50.159.234) by
- kwepemo200009.china.huawei.com (7.202.195.26) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Mon, 30 Nov 2026 10:35:30 +0800
-From: Long Wei <longwei27@huawei.com>
-To: <rppt@kernel.org>, <pasha.tatashin@soleen.com>, <pratyush@kernel.org>
-CC: <shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <hewenliang4@huawei.com>, Long Wei
-	<longwei27@huawei.com>
-Subject: [PATCH v2 2/2] selftests/liveupdate: add seal-after-preserve kexec test
-Date: Mon, 30 Nov 2026 10:32:47 +0800
-Message-ID: <20261130023247.2728481-3-longwei27@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130023247.2728481-1-longwei27@huawei.com>
-References: <20261130023247.2728481-1-longwei27@huawei.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B60606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B60606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86287b38a31so9541754a34.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:36:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796006190; x=1796610990;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
+        b=GKFZAg95DhJmwLbb6c2cXbpo/UEV/09nAtL5jWBp0h/aekkZiSIH2ac+bbe7mfi3B6
+         tKWE4ey+5+2JXqnW5HEWHMTQZMaCA2wb3gW5xvoXg8WYGCITkaD51CNvwKrrBwc+ywav
+         cRoVyiTo9yC2UQptyfxjazJwxs+VAoUzwdNAN6ag1SGz+obkdpqOPlIV7OriFvAcUCp2
+         pGYCz/9LCrWxTVJGrgg67RZ0xb2Mj9gsrVcd76oha8kKifWkhCdSlXhKdGuGsWm6969Y
+         6953ZDvZjJZhGX+4B8uEQjMh+Y9iYFufd1to9+B9Oot9auMRGaJKGf8no+E95w7EPIee
+         xAxg==
+X-Forwarded-Encrypted: i=1; AL+hErFoNt4HCZnkIJVwL+IpgkWLxQ7RE2T3rfP5fmh4D9txRiIKU9t4/e2jNiaHfN/DnC7sAwv802c7OmBaauI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//KOKxdpFzXM1cCsaEQV4/965knF46oganod4vMbTqLQhgx0qD
+	CUHoCBvej3GgmIZRT+eRwSq7JTSimM/tR8JoiTErNARiZWovSOzs/FXbW1+4hZYPVPzgsSxsxKn
+	zZQmnR5y3L8inkxmSu05M1/gQw3CGGlTFgTrDlce+pqpj3AvQtImlW9RON/c=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,230 +58,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemo200009.china.huawei.com (7.202.195.26)
+X-Received: by 2002:a05:6808:e8c:b0:4f3:e98f:fa27 with SMTP id
+ 5614622812f47-57a09c1107cmr35050189b6e.16.1796006190520; Sun, 29 Nov 2026
+ 18:36:30 -0800 (PST)
+Date: Sun, 29 Nov 2026 18:36:30 -0800
+In-Reply-To: <69e2ca14.a00a0220.1bd0ca.0031.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0ce12e.8ccee5ca.1045fd.02b2.GAE@google.com>
+Subject: Re: [syzbot] [block?] general protection fault in lo_rw_aio
+From: syzbot <syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, axboe@kernel.dk, bigeasy@linutronix.de, 
+	brauner@kernel.org, bvanassche@acm.org, clrkwllms@kernel.org, 
+	cui.tao@linux.dev, eadavis@qq.com, hch@lst.de, hdanton@sina.com, 
+	jfs-discussion@lists.sourceforge.net, linux-block@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, penguin-kernel@i-love.sakura.ne.jp, 
+	rostedt@goodmis.org, shaggy@kernel.org, stable@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, tom.leiming@gmail.com, 
+	viro@zeniv.linux.org.uk, zenghongling@kylinos.cn
+Content-Type: text/plain; charset="UTF-8"
 
-Add luo_seal_after_preserve, a kexec test that preserves an unsealed
-memfd, adds F_SEAL_GROW *after* the preserve (which used to be silently
-lost across the handover), and verifies after the kexec reboot that
-both the data and the seal survived.
+syzbot has found a reproducer for the following issue on:
 
-The test creates its own memfd instead of using the
-create_and_preserve_memfd() helper because the helper creates the memfd
-without MFD_ALLOW_SEALING, which makes it unsealable forever.  It is
-registered in TEST_GEN_PROGS_EXTENDED and TEST_NAMES so it runs in the
-vmtest CI.
+HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=106e707e580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
+dashboard link: https://syzkaller.appspot.com/bug?extid=cd8a9a308e879a4e2c28
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11ac28e9580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16da0611580000
 
-Signed-off-by: Long Wei <longwei27@huawei.com>
----
- tools/testing/selftests/liveupdate/Makefile   |   1 +
- .../liveupdate/luo_seal_after_preserve.c      | 170 ++++++++++++++++++
- .../selftests/liveupdate/run-vmtests.sh       |   1 +
- 3 files changed, 172 insertions(+)
- create mode 100644 tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/f49a65f385d3/mount_0.gz
+  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=17ae707e580000)
 
-diff --git a/tools/testing/selftests/liveupdate/Makefile b/tools/testing/selftests/liveupdate/Makefile
-index 634211c66652..03bb09bb9867 100644
---- a/tools/testing/selftests/liveupdate/Makefile
-+++ b/tools/testing/selftests/liveupdate/Makefile
-@@ -6,6 +6,7 @@ TEST_GEN_PROGS_EXTENDED += luo_kexec_simple
- TEST_GEN_PROGS_EXTENDED += luo_multi_session
- TEST_GEN_PROGS_EXTENDED += luo_stress_sessions
- TEST_GEN_PROGS_EXTENDED += luo_stress_files
-+TEST_GEN_PROGS_EXTENDED += luo_seal_after_preserve
- 
- TEST_FILES += do_kexec.sh
- 
-diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-new file mode 100644
-index 000000000000..19239a55ca37
---- /dev/null
-+++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
-@@ -0,0 +1,170 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+/*
-+ * Copyright (c) 2026, Huawei.
-+ * Long Wei <longwei27@huawei.com>
-+ *
-+ * A selftest to validate that a seal added to a memfd with F_ADD_SEALS
-+ * after the memfd is preserved is transferred across a kexec reboot.
-+ *
-+ * Note: the create_and_preserve_memfd() helper cannot be used here because
-+ * it creates the memfd without MFD_ALLOW_SEALING, which makes the memfd
-+ * unsealable forever.
-+ */
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdio.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <sys/syscall.h>
-+#include <unistd.h>
-+
-+#include <libliveupdate.h>
-+
-+#ifndef F_ADD_SEALS
-+#define F_ADD_SEALS 1033
-+#endif
-+#ifndef F_GET_SEALS
-+#define F_GET_SEALS 1034
-+#endif
-+#ifndef F_SEAL_GROW
-+#define F_SEAL_GROW 0x0004
-+#endif
-+#ifndef MFD_ALLOW_SEALING
-+#define MFD_ALLOW_SEALING 0x0002U
-+#endif
-+
-+/*
-+ * 32-bit architectures using the generic syscall table only have
-+ * __NR_fcntl64; 64-bit ones only have __NR_fcntl.
-+ */
-+#ifdef __NR_fcntl64
-+#define LUO_FCNTL_NR __NR_fcntl64
-+#else
-+#define LUO_FCNTL_NR __NR_fcntl
-+#endif
-+
-+#define STATE_SESSION_NAME "seal_after_preserve_state"
-+#define STATE_MEMFD_TOKEN  0x1000
-+
-+#define TEST_SESSION_NAME  "seal_after_preserve_session"
-+#define TEST_MEMFD_DATA    "seal-after-preserve"
-+#define TEST_MEMFD_TOKEN   0x1001
-+
-+/* Unsealed, non-empty memfd open for sealing. */
-+static int create_sealable_memfd(void)
-+{
-+	long page_size = getpagesize();
-+	void *map = MAP_FAILED;
-+	int mfd = -1, ret = -1;
-+
-+	mfd = memfd_create("seal_test", MFD_ALLOW_SEALING);
-+	if (mfd < 0)
-+		return -errno;
-+
-+	if (ftruncate(mfd, page_size)) {
-+		ret = -errno;
-+		close(mfd);
-+		return ret;
-+	}
-+
-+	map = mmap(NULL, page_size, PROT_WRITE, MAP_SHARED, mfd, 0);
-+	if (map == MAP_FAILED) {
-+		ret = -errno;
-+		close(mfd);
-+		return ret;
-+	}
-+	snprintf(map, page_size, "%s", TEST_MEMFD_DATA);
-+	munmap(map, page_size);
-+
-+	return mfd;
-+}
-+
-+/* Stage 1: Executed before the kexec reboot. */
-+static void run_stage_1(int luo_fd)
-+{
-+	int session_fd, mfd, seals;
-+
-+	ksft_print_msg("[STAGE 1] Creating state file for next stage (2)...\n");
-+	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
-+
-+	ksft_print_msg("[STAGE 1] Creating test session '%s'...\n",
-+		       TEST_SESSION_NAME);
-+	session_fd = luo_create_session(luo_fd, TEST_SESSION_NAME);
-+	if (session_fd < 0)
-+		fail_exit("luo_create_session");
-+
-+	ksft_print_msg("[STAGE 1] Preserving unsealed test memfd...\n");
-+	mfd = create_sealable_memfd();
-+	if (mfd < 0)
-+		fail_exit("create unsealed sealable memfd");
-+
-+	if (luo_session_preserve_fd(session_fd, mfd, TEST_MEMFD_TOKEN))
-+		fail_exit("preserve unsealed memfd");
-+
-+	if (syscall(LUO_FCNTL_NR, mfd, F_ADD_SEALS, F_SEAL_GROW) < 0)
-+		fail_exit("F_ADD_SEALS(F_SEAL_GROW) after preserve");
-+
-+	seals = syscall(LUO_FCNTL_NR, mfd, F_GET_SEALS, 0);
-+	if (seals < 0)
-+		fail_exit("F_GET_SEALS");
-+	if (!(seals & F_SEAL_GROW))
-+		fail_exit("F_SEAL_GROW missing (F_GET_SEALS=0x%x)", seals);
-+
-+	ksft_print_msg("[STAGE 1] F_SEAL_GROW added after preserve (seals=0x%x).\n", seals);
-+
-+	close(luo_fd);
-+	daemonize_and_wait();
-+}
-+
-+/* Stage 2: Executed after the kexec reboot. */
-+static void run_stage_2(int luo_fd, int state_session_fd)
-+{
-+	int session_fd, mfd, seals, stage;
-+
-+	ksft_print_msg("[STAGE 2] Starting post-kexec verification...\n");
-+
-+	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
-+	if (stage != 2)
-+		fail_exit("Expected stage 2, but state file contains %d", stage);
-+
-+	session_fd = luo_retrieve_session(luo_fd, TEST_SESSION_NAME);
-+	if (session_fd < 0)
-+		fail_exit("luo_retrieve_session");
-+
-+	ksft_print_msg("[STAGE 2] Restoring and verifying test memfd (token=%d)...\n",
-+		       TEST_MEMFD_TOKEN);
-+	mfd = restore_and_verify_memfd(session_fd, TEST_MEMFD_TOKEN,
-+				       TEST_MEMFD_DATA);
-+	if (mfd < 0)
-+		fail_exit("restore_and_verify_memfd for test memfd");
-+
-+	seals = syscall(LUO_FCNTL_NR, mfd, F_GET_SEALS, 0);
-+	if (seals < 0)
-+		fail_exit("F_GET_SEALS");
-+	if (!(seals & F_SEAL_GROW))
-+		fail_exit("F_SEAL_GROW silently lost across kexec (seals=0x%x, expected 0x%x)",
-+			  seals, F_SEAL_GROW);
-+
-+	ksft_print_msg("[STAGE 2] F_SEAL_GROW survived the kexec (seals=0x%x).\n", seals);
-+
-+	close(mfd);
-+
-+	if (luo_session_finish(session_fd) < 0)
-+		fail_exit("luo_session_finish for test session");
-+	close(session_fd);
-+
-+	ksft_print_msg("[STAGE 2] Finalizing state session...\n");
-+	if (luo_session_finish(state_session_fd) < 0)
-+		fail_exit("luo_session_finish for state session");
-+	close(state_session_fd);
-+
-+	ksft_print_msg("\n--- SEAL-AFTER-PRESERVE KEXEC TEST PASSED ---\n");
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	return luo_test(argc, argv, STATE_SESSION_NAME,
-+			run_stage_1, run_stage_2);
-+}
-diff --git a/tools/testing/selftests/liveupdate/run-vmtests.sh b/tools/testing/selftests/liveupdate/run-vmtests.sh
-index c3d828cfd63b..fbc853d981db 100755
---- a/tools/testing/selftests/liveupdate/run-vmtests.sh
-+++ b/tools/testing/selftests/liveupdate/run-vmtests.sh
-@@ -20,6 +20,7 @@ TEST_NAMES=(
- 	"luo_multi_session"
- 	"luo_stress_files"
- 	"luo_stress_sessions"
-+	"luo_seal_after_preserve"
- )
- 
- function usage() {
--- 
-2.43.0
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com
 
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000014: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
+CPU: 0 UID: 0 PID: 1169 Comm: kworker/u8:10 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+Workqueue: loop0 loop_workfn
+RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
+RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
+RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
+Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
+RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
+RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
+R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
+FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00005555593cba28 CR3: 000000003d258000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ do_req_filebacked drivers/block/loop.c:430 [inline]
+ loop_handle_cmd drivers/block/loop.c:1847 [inline]
+ loop_process_work+0x638/0x11d0 drivers/block/loop.c:1882
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+ kthread+0x38b/0x470 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
+RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
+RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
+Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
+RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
+RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
+R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
+FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fd50ca72708 CR3: 0000000039050000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	e8 6f 4c ff fb       	call   0xfbff4c74
+   5:	85 db                	test   %ebx,%ebx
+   7:	0f 84 d8 00 00 00    	je     0xe5
+   d:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+  12:	48 8d 98 a0 00 00 00 	lea    0xa0(%rax),%rbx
+  19:	48 89 d8             	mov    %rbx,%rax
+  1c:	48 c1 e8 03          	shr    $0x3,%rax
+  20:	48 b9 00 00 00 00 00 	movabs $0xdffffc0000000000,%rcx
+  27:	fc ff df
+* 2a:	80 3c 08 00          	cmpb   $0x0,(%rax,%rcx,1) <-- trapping instruction
+  2e:	74 12                	je     0x42
+  30:	48 89 df             	mov    %rbx,%rdi
+  33:	e8 4c 47 73 fc       	call   0xfc734784
+  38:	48                   	rex.W
+  39:	b9 00 00 00 00       	mov    $0x0,%ecx
+  3e:	00 fc                	add    %bh,%ah
