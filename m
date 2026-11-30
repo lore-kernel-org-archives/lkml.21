@@ -1,77 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007766;
-	b=WWVGswP/b9bjjbcyg+VQDVkblNVyQaO+IdzzL+I+5UzmtmwOneejbElocn0lRCUtxZe+
-	 hBpfy8bQT0EiOyge6Xx8uJnMHaDCtsyDEYr3ghEC4wBZ0gqBY/pfMY+5jBm/J+hKO5yc/
-	 9ImgyFON5BeJx0kEtchSUCz14PEGRUnmE+tAN7AxDbAmNrjkaCRHykM8WgnaZdOr1UHog
-	 nySZEVgXWrZMTZsNQc6ukdj9VZj5Da96AYpyvrJWusj+bjPEUFwm5atAosGM7kidhXGKJ
-	 ZqdQbfzfd383g/aJJcg7nuI9ZDyr15xNw/g06qZjzAk/C42rk3RRjqhphIrVeOo78RQ==
+	t=1796007755;
+	b=1ym5gg2yoO7B9Nm3ZH9tQ7LWdu8lwV6B5x2HK5NwbHQt6F3jkRTEx6d6FeoOvbzUDz5H
+	 yBXS8au8zRPHco3hf/gbPJeIVW+lEBVn1+c6zkWgXksj8tuBbOdN+1+ifcdvKci43udwp
+	 30gimj0Zx/5SUXWlIqvR/CxHpsfnIUnwQ3pxwMJG0TPcfYYZMOkhs+YKQrjoLuioZFUlA
+	 XFJfIQcDA1/gi7oJDRl+EueHsV+lC1WJ5kEHsbC3MQyLquKtKD6+uSShs/UZ3iLFCjKte
+	 YvNs4nru5l+tXxXWWXFs36IP5ozVTWyhNcsy9e9RVDYxziG6TXrE4iZjOjWdCNPkgWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007766;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=QvxLCF0y4pcIBlTcVRuCkAgPk5C2pgdQIEKg9cbqGUc=;
-	b=GXWWRj8J/fvajh4v0kP3cattrI6O6e0yeB9W5Sio+TqUBy00Puw/3wSSfoxYIuXq/fMh
-	 v5ElVfym6WoWrUNX740oyiw2GVP90EauyBbqPMB5GBIPIWFWRSEDDZNgpxHcJOMtITUkc
-	 rqrzNoMxZ9spuPC4O3c5eF3/9+GDRx/SFP7xchLXwIwBai5mTKz9YeSOmqCy6OlvLYzPW
-	 GcfPxJsoxADoQVjxXsW285wZGc2fHXOxTxShGPkO1WGMaNBiQWtFgveKEa5IEnTOolGmw
-	 MhEscSwy/Js5pIg0/Y0Eam5NoWwCbGWl/o34Mto3d5aR+PhJg/foV/22HVzrrP/LxWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007755;
+	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=;
+	b=xhOcN08xwpTvCxQpIj5blR70iD3D05FYHqbxCgfmsnyDA9QnQUsz2Pkge5d5CUfzJJo9
+	 ay7XkxA6ewVLGwjo49BqMWd9Dq3LXPjcVHClU43xP7hcmF/M4HHEKEPDwQbowWSWABzWB
+	 5iKNBUp+5UYc7lrB9k8p2W4YMISnT4/DRdJV7sWiapUc3iglUKIL8UY3mDuUhrd9P7YXB
+	 byITKtqmIlWjGFYiCGE9wGSjhFYa4cjJzaqZjcNS2XsKSdWBiMzrkEBJ7kWNmjXN0mKDn
+	 XqogZzErrHd8GPeSjC5RrkTxEVWVLUp+ukjN48BQbh3ppIhVAnZ6YA7GjXq6HbraMQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KD5XtrME;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=richtek.com;
+	spf=pass smtp.mailfrom=richtek.com;
+	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=0JcU4EmJ;
+	arc=none smtp.remote-ip=220.130.44.152
+Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28751606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:02:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28751606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CA4606A32F;
+	Mon, 30 Nov 2026 03:02:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CA4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KD5XtrME
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796007764; x=1827543764;
-  h=date:from:to:cc:subject:message-id;
-  bh=Unxrh1id95x2BhhFiBRtbdAzAk/BZOB0pksT4AsvOy0=;
-  b=KD5XtrMEJg7Gf/78STs2xA60ANHKkROgI94QSPAHYkmmTRJ1ApNfPLvp
-   3bndsycZknfwxntVcrSIOYp5vZCrPJaLoXZVrVDiwcNfc3X2UbtVnJL+S
-   F/LUN7Twmf4rXME07LVY0oL6ZVIPu0X54Qm/MHJZIZIw8LPqANVHZxHbL
-   aupQFugbXby7hJOsgMrKLZ+g1RQDXFmKm5aTH60FFVRjjqi8VAVH8C+HD
-   PHGvGlONo7fYarb9KTlNeBqmh72uAkBtTq/wu0gJOx0gEOYKB9oCZmzH3
-   g8/xVP2nbw7DKkviiKzY4KDxLFHh+RywskeaLXA/KogJp1zCPOQlpUSBI
-   g==;
-X-CSE-ConnectionGUID: E4YdoEIaQbq+joDcsexFJA==
-X-CSE-MsgGUID: yYNFoGG+SDe43RkF/jnmRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4823176"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4823176"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:02:44 -0800
-X-CSE-ConnectionGUID: +O7CEaRrS0ida6I0Y6qhdw==
-X-CSE-MsgGUID: zxfPDFT/R9C0Vs/omMe9lg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13177563"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 29 Nov 2026 19:02:43 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXrf6-000000001Ew-08iT;
-	Mon, 30 Nov 2026 03:02:40 +0000
-Date: Mon, 30 Nov 2026 04:01:41 +0100
-From: kernel test robot <lkp@intel.com>
-To: Florian Westphal <fw@strlen.de>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: net/netfilter/ipset/ip_set_hash_netiface.c:163:25: sparse:
- sparse: cast to non-scalar
-Message-ID: <20261130035749.gmjBqmkZ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=0JcU4EmJ
+X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
+	s=richtek; t=1796007745;
+	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=; l=2216;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=0JcU4EmJKGPdx0tz3g/p/JHJKMlWVcqEJHBS3JGHLb7pL0gzVwjFk11noodIjRr72
+	 trSvhFkn4wDCa5dwyLOWwABCYI4CDRvlYTnon6Xxow4FQtZrIP30TAWA0afgTFNjbT
+	 IW1JISaUx5SnqyOet5k/6V/Fr2SCYWn3lgZVlbm5l+KM118FeRxMsTth9KXhYljf/l
+	 oMXoP48t8eoYNqUgeURcrJXpE67m32g5YDr9k3/3mKO12vPB2OcZc8KAzp88tCIaVX
+	 /n+eZVlDaRNLJ9NtvR2bN/bMDWsGX87UESC4bi+1tJ70JIfI9o62yD7D7G485ZdmsF
+	 n5kc3KuEHil7g==
+Received: from 192.168.10.46
+	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325282:0:AUTH_RELAY)
+	(envelope-from <cy_huang@richtek.com>)
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Mon, 30 Nov 2026 11:02:05 +0800 (CST)
+Received: from ex6.rt.l (192.168.10.47) by ex5.rt.l (192.168.10.46) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Mon, 30 Nov
+ 2026 11:02:05 +0800
+Received: from git-send.richtek.com (192.168.10.154) by ex6.rt.l
+ (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
+ Transport; Mon, 30 Nov 2026 11:02:05 +0800
+From: <cy_huang@richtek.com>
+To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>
+CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+	<rdunlap@infradead.org>, Alexis Czezar Torreno
+	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
+	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
+	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
+	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
+	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
+	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
+	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
+	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
+	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH 1/2] dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
+Date: Mon, 30 Nov 2026 11:01:58 +0800
+Message-ID: <6420e55349f8dfbc5d72408ec07bc58286fe3f10.1796005535.git.cy_huang@richtek.com>
+X-Mailer: git-send-email 2.43.5
+In-Reply-To: <cover.1796005535.git.cy_huang@richtek.com>
+References: <cover.1796005535.git.cy_huang@richtek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,75 +86,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
-commit: e80456d79ec83b00a6bd44c377684b1632ccc3c7 netfilter: ipset: remove need to allocate memory on delete operations
-date:   3 months ago
-config: alpha-randconfig-r2301-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130035749.gmjBqmkZ-lkp@intel.com/config)
-compiler: alpha-linux-gcc (GCC) 16.2.0
-sparse: v0.6.5-rc1-21-g84ec0658
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130035749.gmjBqmkZ-lkp@intel.com/reproduce)
+From: ChiYuan Huang <cy_huang@richtek.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: e80456d79ec8 ("netfilter: ipset: remove need to allocate memory on delete operations")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130035749.gmjBqmkZ-lkp@intel.com/
+Add a Devicetree binding schema for the Richtek RTQ2886B PMBus
+buck regulator.
 
-sparse warnings: (new ones prefixed by >>)
-   net/netfilter/ipset/ip_set_hash_netiface.c: note: in included file:
-   net/netfilter/ipset/ip_set_hash_gen.h:368:22: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:368:22: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:440:22: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:440:22: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:460:22: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:460:22: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:1333:40: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:1333:40: sparse: sparse: cast from non-scalar
->> net/netfilter/ipset/ip_set_hash_netiface.c:163:25: sparse: sparse: cast to non-scalar
->> net/netfilter/ipset/ip_set_hash_netiface.c:163:25: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_netiface.c: note: in included file:
-   net/netfilter/ipset/ip_set_hash_gen.h:368:22: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:368:22: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:440:22: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:440:22: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:460:22: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:460:22: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:1333:40: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_gen.h:1333:40: sparse: sparse: cast from non-scalar
-   net/netfilter/ipset/ip_set_hash_netiface.c:384:25: sparse: sparse: cast to non-scalar
-   net/netfilter/ipset/ip_set_hash_netiface.c:384:25: sparse: sparse: cast from non-scalar
+The RTQ2880B and RTQ2882B are register-compatible derivatives of the
+RTQ2886B and use "richtek,rtq2886b" as a fallback compatible string.
 
-vim +163 net/netfilter/ipset/ip_set_hash_netiface.c
+Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
+---
+ .../hwmon/pmbus/richtek,rtq2886b.yaml         | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
 
-c737b7c4510026 Florian Westphal 2015-04-02  154  
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  155  static int
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  156  hash_netiface4_kadt(struct ip_set *set, const struct sk_buff *skb,
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  157  		    const struct xt_action_param *par,
-5d50e1d88336a9 Jozsef Kadlecsik 2013-04-08  158  		    enum ipset_adt adt, struct ip_set_adt_opt *opt)
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  159  {
-21956ab290f7f3 Jozsef Kadlecsik 2015-06-26  160  	struct hash_netiface4 *h = set->data;
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  161  	ipset_adtfn adtfn = set->variant->adt[adt];
-5d50e1d88336a9 Jozsef Kadlecsik 2013-04-08  162  	struct hash_netiface4_elem e = {
-8e5fd2a55e2468 Jozsef Kadlecsik 2026-07-30 @163  		.cidr = INIT_CIDR(h->rnets[0], HOST_MASK),
-bd9087e0407bfb Jozsef Kadlecsik 2012-09-10  164  		.elem = 1,
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  165  	};
-ca134ce86451f3 Jozsef Kadlecsik 2013-09-07  166  	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  167  
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  168  	if (adt == IPSET_TEST)
-5d50e1d88336a9 Jozsef Kadlecsik 2013-04-08  169  		e.cidr = HOST_MASK;
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  170  
-5d50e1d88336a9 Jozsef Kadlecsik 2013-04-08  171  	ip4addrptr(skb, opt->flags & IPSET_DIM_ONE_SRC, &e.ip);
-5d50e1d88336a9 Jozsef Kadlecsik 2013-04-08  172  	e.ip &= ip_set_netmask(e.cidr);
-e385357a2f214e Jozsef Kadlecsik 2011-06-16  173  
-
-:::::: The code at line 163 was first introduced by commit
-:::::: 8e5fd2a55e2468f6225ef5af01ae58cdbcbae8cf netfilter: ipset: rework cidr bookkeeping
-
-:::::: TO: Jozsef Kadlecsik <kadlec@netfilter.org>
-:::::: CC: Pablo Neira Ayuso <pablo@netfilter.org>
-
+diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+new file mode 100644
+index 000000000000..ff6638ebbdbc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/hwmon/pmbus/richtek,rtq2886b.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Richtek RTQ2886B PMBus Buck Regulator
++
++maintainers:
++  - ChiYuan Huang <cy_huang@richtek.com>
++
++description: |
++  The RTQ2886B is a single-output synchronous buck regulator with a
++  PMBus interface.
++
++  The RTQ2880B and RTQ2882B are register-compatible derivatives of the
++  RTQ2886B and are supported through the same driver. The primary
++  difference among these devices is their maximum load current
++  capability and they shall use "richtek,rtq2886b" as a fallback
++  compatible string.
++
++allOf:
++  - $ref: /schemas/regulator/regulator.yaml#
++
++properties:
++  compatible:
++    oneOf:
++      - const: richtek,rtq2886b
++
++      - items:
++          - enum:
++              - richtek,rtq2880b
++              - richtek,rtq2882b
++          - const: richtek,rtq2886b
++
++  reg:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++        regulator@5e {
++            compatible = "richtek,rtq2882b", "richtek,rtq2886b";
++            reg = <0x5e>;
++            regulator-name = "vcore";
++            regulator-min-microvolt = <300000>;
++            regulator-max-microvolt = <5500000>;
++            regulator-boot-on;
++        };
++    };
++...
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
