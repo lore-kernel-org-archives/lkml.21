@@ -1,68 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058218;
-	b=PSInAa6D5S7ZY80gjlLlXNdF49lQsZ1QaIdbc/TTfPp4cbZ+CkuhNzTUnaxAAVha7i0r
-	 Fq68NcIqXNA61EkO59v/KwLuf1/u7poOa2j02CyRjACRD3rr0nzPA4pyZcU4zZfPC2S5V
-	 hYTNu9uQGhUbMIqpWlXGyUiDpxYnOSYfO+x2q4++kTOdUCax1KvwuyE2xA5pw40FmMRSz
-	 kVnkZf456JzorfYsi8e37jR/r2aEh7M01QDWa1qmVjkDwHeHB22dTvPglJFrAohhbFRWs
-	 0h7Sh4S846ZQNoRswUCYkyu4Nb/wuAHzn4ybBG/F5gE/sgErG++6Un3lcwECYSRJTGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058218;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OjxvnUIpq/EWOPAxRX5+xpGqOQ1ciwRTp7bjc1elmAg=;
-	b=OiSXVkWwVry9bsutwn68Z4M2Av3Pvs9l9+M6GXV8Mr+IF95LwwCL7vILm70WJtlonEey
-	 u3hXlQMTSJXcsZPJmf4vjCqZEMVGJ9HpEoz/rUAoh2pdaO+BfVFAVfIKrb+YD2Y7HANge
-	 u3l2LmEpeg1V2jikfR3O+xZ5pbHDSbLEct0pN9K0Lz+Dfm3N7hMkPsl0m6OOoSG1jiVG+
-	 ADfomvHwDw12i4Ix3tida2aZVO9S+DUrSEhjohlhBKBvQzuwKjFojpFUoTCpuAxRjeWOl
-	 VKzh+rDCsCUW8/HJf8c8KV5nVGfCaxzSTzRPT2D/bIkP3SxwEe0/mT/hL7HReCZQn8w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HpWTjh+b;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796058237;
+	b=Qqj5Sxpqs7I5hG0mB8KmWeOMPqv/fHfII1is+mx2BKmRpLljdIGTzpcWgUFKb0ypebRe
+	 pdBhMygT1fMnFRDtS1utNexXoWfLXyStXZPCGGWhoc4TEJJK8avKZtQ+WCvGPj9dgNSGv
+	 Q/VLFGbU9roLnCqkIbmsQ7J9JVcvuJb8Er9Jc8gkm+6LzLndYEd9e7nNsBPAH5zuBfjis
+	 SHEhQn8JvcobTOwgZExjjKeHcdimHjaF81vBAWpX347ptNRkr8GNo6yx2Jcly5QcNKBOZ
+	 zcD85w/04BJlYXazotoBYEizm0ENw1rPzAXC4ENvucWtCu5yAQYJs+iOyO9qPNZsObQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058237;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=VKh+paOZffLrp8dKwfFF2F5fUCYiLBeVZrGYvllMMRI=;
+	b=Q2f3FocWj3oSPwNaY4A0IOhCXmOPj1qMsvfKXy7ti6rfyzFXz1OPkH1vlmV4MGEJaSjd
+	 lFKYFUUaKntXRTgAPmMy1uUuUX3k92cGSX+yYfGUHJ1DKmCjtyY/2rfmRtaoSJnG2QKYp
+	 3Ho0KALNcFSMaBxuWoGws9JPaL1FwynSl0Zl+7IxO2AjKndozkQt1cAlUOdnmOHk5foTR
+	 QFYqkSjpEhUugWO/2InPrwIiFBjX6bQX26qVQKKnNIUsBl+OquAd+S05Ngb/drTK1VqMa
+	 oTR9WuxSJoIV7Pf2blq2+LKIFBsBp0xPNA3YRh3bVsV/BwUIexBRstJGrLKxD7bMmdQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a37wWnNx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.0
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012000.outbound.protection.outlook.com [52.101.48.0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F33606A32A;
-	Mon, 30 Nov 2026 17:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4F33606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741EF606A31C;
+	Mon, 30 Nov 2026 17:03:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 741EF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HpWTjh+b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796058218; x=1827594218;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=OjxvnUIpq/EWOPAxRX5+xpGqOQ1ciwRTp7bjc1elmAg=;
-  b=HpWTjh+b5diIXpiGmOcWI9xOipCwf1mznx/KopENjBmgLkRZSNNmJpJe
-   Gz2TLrCu0v51scFxpep6ACeZ+uABKIP2jq4jdTsf6jhWFAaU8WoNmH1zW
-   +rj1MDZNtmP8+iVCM+FyuQv3vrRQboDKXOrhni6esHwTGuxm8or1SamZc
-   QSJiIKYvXovbpHLnq9WZ31hddd87Aj7n2b6w8xUo/0PeuOqmWdPsy61pP
-   jhja8zmGUh6SekpcZiwlG7v1IzS0b+WbItqZe03rS0gbOS3ADvtKYvGtB
-   0Dndqbt14gorg6HZN3kYsRKw3HD4sUHbqa5MQtp1UrWKjxNbekGd83pRv
-   Q==;
-X-CSE-ConnectionGUID: EIyfh926T/S5KhYOQ+nVRg==
-X-CSE-MsgGUID: TkKr3IYgRvyXtXzBvMUo9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4905232"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4905232"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:03:26 -0800
-X-CSE-ConnectionGUID: borlscrjQbuzRv9MgwXrfQ==
-X-CSE-MsgGUID: +mypBFRMSeKNt12MpRJGFQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12786418"
-Received: from cooperst-gp92.amr.corp.intel.com (HELO [10.125.110.218]) ([10.125.110.218])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:03:25 -0800
-Message-ID: <e160537d-7f65-4bf8-96cc-11044c960fd9@intel.com>
-Date: Mon, 30 Nov 2026 10:03:23 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=a37wWnNx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gyU9AHJ4g/rBeV2vaurbRILg9b1Yj3xmd8OsDZj84/rNBOuY2fw/HSBYQEBcenkZBululfxpfyJLG2EyHqsokLZ8aVhDCVH5Pg85D2nti7E1FiMX6lBXhrUn/GOGv7BbrfdYdMzZd1O1NkZsNfHs5u5n54N2QPgg0HJyDL3jJpfeglLvctsRfy6mcIge4zZqzyYjI2crwYEPY6iaReqp3ErpA261yGxDg8SLp6Bt9ijPWyElKjvZW+4BekzoLpLQXRHeDEm72gHfA49FH5IxwNGHtoZ2C+f7FDzgEnf3AMFa6kJLD+V8plsZzzNbloBPRT1VOeQcI62cN99NI2h2Ng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VKh+paOZffLrp8dKwfFF2F5fUCYiLBeVZrGYvllMMRI=;
+ b=lP0Ctus4pM1hjzFNr0CbClMD45ma0vIHP4JHXNryM2yDVmWDCT+6/KnAcj+vk8VlutsBQh8WMCIdBz9YT28NhIgYGq+BoQAihrWKWKVhstmx8YmhMvmDjsY9RbHZNCZwHKXsjDyInl2KHXl7vm+nHP9vc94xfXYHb9siMFjzfkDuOcinxQIntmQXJQh/aSa3If+1xT9YDpUuuqk6GiVvcALLq0v4mvQvv2OFZJZbY4uwTEkvkwNkaLDAsbbGRCCApP8tbqc+Wl4X8Mpu0OmCSwOv9i98dw6Vl03KkFT6oXJPntyUdYuUOssaTOaH5/+n3P5gotosWLtHJUQpCqCQ8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VKh+paOZffLrp8dKwfFF2F5fUCYiLBeVZrGYvllMMRI=;
+ b=a37wWnNxRWybB1637EJO3WseD0JyTWTlIxMob4bGLuhYvT8uZVLhtmhQqSeT9p+3E8OCq76M6Fk5pQjMJsP7NPM5jgdsz6jEdewzjgiygyZ1e/1h/HNI2BnNmTv7lzLWhHwJ0wOZ/YXgM+r5gDCVb4ht0J3Py1wbQtstgM5yhae6OzJwT8w9rAFWZrbR0lA+EsfGXZO35ojnH2bc0Vs061DnSo4BnDMmCK3D/+ygyWTRpAi1LyImJvucmFiiGAZrrByM/pFEwJfYozUfF4YH/rV0Ew2IVZ9zy1EomMkDGvKqKzDefMEu8EmQXSgJ45iAYTedI81KyPB5wV9OPJYmIA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by CH3PR12MB9145.namprd12.prod.outlook.com (2603:10b6:610:19b::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Mon, 30 Nov
+ 2026 17:02:19 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 17:02:19 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 12:02:13 -0500
+Message-Id: <DN8PH04Y0AZC.3FCACQ8TDNAUX@nvidia.com>
+Cc: <linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, <linux-cxl@vger.kernel.org>,
+ <linux-rt-devel@lists.linux.dev>, "SJ Park" <sj@kernel.org>, "Chris Mason"
+ <mason@kernel.org>, <stable@vger.kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>, "Hugh Dickins"
+ <hughd@google.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Mike Rapoport" <rppt@kernel.org>,
+ "Peter Xu" <peterx@redhat.com>, "Michal Hocko" <mhocko@suse.com>, "Kiryl
+ Shutsemau" <kas@kernel.org>, "Manfred Spraul" <manfred@colorfullife.com>,
+ "Davidlohr Bueso" <dave@stgolabs.net>, "Cyrill Gorcunov"
+ <gorcunov@gmail.com>, "Liam R. Howlett" <liam@infradead.org>, "Nico Pache"
+ <nico.pache@linux.dev>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev Jain"
+ <dev.jain@arm.com>, "Barry Song" <baohua@kernel.org>, "Lance Yang"
+ <lance.yang@linux.dev>, "Usama Arif" <usama.arif@linux.dev>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Rik van Riel" <riel@surriel.com>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>, "Jann Horn"
+ <jannh@google.com>, "Yang Shi" <shy828301@gmail.com>, "Zach O'Keefe"
+ <zokeefe@google.com>, "Song Liu" <song@kernel.org>, "David Stevens"
+ <stevensd@chromium.org>, "Kefeng Wang" <wangkefeng.wang@huawei.com>, "Alex
+ Williamson" <alex@shazbot.org>, "Suren Baghdasaryan" <surenb@google.com>,
+ "Dave Jiang" <dave.jiang@intel.com>, "Matthew Wilcox"
+ <willy@infradead.org>, "Miaohe Lin" <linmiaohe@huawei.com>, "David
+ Rientjes" <rientjes@google.com>, "Shakeel Butt" <shakeel.butt@linux.dev>,
+ "Jan Kara" <jack@suse.cz>, "Mel Gorman" <mgorman@suse.de>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "John Hubbard" <jhubbard@nvidia.com>, "Gerd
+ Hoffmann" <kraxel@redhat.com>, "Vivek Kasireddy"
+ <vivek.kasireddy@intel.com>, "Dave Airlie" <airlied@redhat.com>, "Matthew
+ Brost" <matthew.brost@intel.com>, "Joshua Hahn" <joshua.hahnjy@gmail.com>,
+ "Byungchul Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>,
+ "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Hagen Paul Pfeifer" <hagen@jauu.net>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Felix Kuehling"
+ <Felix.Kuehling@amd.com>, "Alex Sierra" <alex.sierra@amd.com>, "Balbir
+ Singh" <balbirs@nvidia.com>, "Kairui Song" <kasong@tencent.com>, "Qi Zheng"
+ <qi.zheng@linux.dev>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He"
+ <baoquan.he@linux.dev>, "Oscar Salvador" <osalvador@suse.de>, "Muchun Song"
+ <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Rakie Kim"
+ <rakie.kim@sk.com>, "Hao Li" <hao.li@linux.dev>, "Christoph Lameter"
+ <cl@gentwo.org>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Sebastian
+ Andrzej Siewior" <bigeasy@linutronix.de>, "Clark Williams"
+ <clrkwllms@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Alexei
+ Starovoitov" <ast@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Shivank Garg" <shivankg@amd.com>
+From: "Zi Yan" <ziy@nvidia.com>
+Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios
+ in collapse_file()
+X-Mailer: aerc 0.22.0
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
+X-ClientProxiedBy: CH5P220CA0007.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:610:1ef::13) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,157 +139,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/8] dmaengine: idxd: Fix the device registration error
- paths
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Fenghua Yu <fenghuay@nvidia.com>, Shuai Xue <xueshuai@linux.alibaba.com>
-Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com>
- <20261125-wt-idxd-fixes-v2-4-25a4691dfb9e@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261125-wt-idxd-fixes-v2-4-25a4691dfb9e@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|CH3PR12MB9145:EE_
+X-MS-Office365-Filtering-Correlation-Id: a1ff3c3b-c20b-43d5-f254-08df4f03b159
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|18002099003|22082099003|921020|11063799006|56012099006|261022105027099003|261028144727099003|4143699003|261026140227099003|261102123227099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	pJE0geT38bUwJr065a2tUP6NWSihmNjCCE1Mbhf2IL4cm/BMaGJ/rwe23+mqL2k2mZLcZ+4W1myQluS1WHpmfyIbb5REjEqKsW1O/dWY7BZlZTfgdDt4b+AUiwmmWfhOT7MPyliBtVTyvbWForwAB6+SIWgEQhqAlBaWX7PgA/MVJP9AuTwJ5rObBFBrHPl3L2OV05InBRpOydryDN9SCDVMZWghsF3Qgk9S8DaYDejSGmuh4I82t5X7vHcmdqkbcePgk/y63O5dFwBf58Z07vegSH763kVlL/q4EryyLsqVaADj2NwjJPd1uNWriQpSn9xbvrSSpWpyQRpBFza60DBCSPckprmSFcGuUAJp9i+54iHP+4wmJnlz1B1/vYDHBC4bakjT0BthbM8g8WbJL9f830fNTIJeWmU6IIqJHv4441DnZ6EAIy32jjAb2twnZXIiGBin2IQJZKG2arNMuYBupdJZFVjwHVvil8Ob5ArjU1zgB48Fb8z5SA2TQZDxWqoSOnoN8Y10aHY3Z1qJXThZQ+4G/rZzWxitdNipJSmF+X7W3lKwEjU1RD2OjLYiTGid1ae6ezNOLprB2Zso0YK8er/8pF+VAMtwvjCOb61bnNAr/NyUi8FqphAVBWEX4qb+PPr4E4/zxTD+SZBqlZSPLLnuv6lJLbEqBmg1d3Rv+kjLJpws7j0AEIwxkN6y9Wzmd/iEvzeJmvwEbWtVPQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(18002099003)(22082099003)(921020)(11063799006)(56012099006)(261022105027099003)(261028144727099003)(4143699003)(261026140227099003)(261102123227099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZlpUR2Y3Y0R3eFlVRGNUQW05NVI0RHEzc3N6R3I2enBmbXdMSGk2RVIyVjQ2?=
+ =?utf-8?B?Z3paQmRRMndPSGZxSHYxUityNWdRUURXeWlzZCs3QmFWaDlkcXNlK2d1NUhU?=
+ =?utf-8?B?aFY2czY5YlE3bTU3ZnBOWEFPZE1aQW45bU5KSWsvWEVUd2hKUVpHK0hQUVoz?=
+ =?utf-8?B?ek9sazY1VytuMHREaFBnd1YySStsNkVyVHJHaWNVbDJIQzRmMlZIaVM3aVFE?=
+ =?utf-8?B?R1ZSdTVURndiSG9VMDR0Y0kvOTY2U1NSMFBZMENSR25uREZpV0RiRnY3QUJi?=
+ =?utf-8?B?UEttMW1Ud1NFNWtIbTB0VzRrOHAwVmpjQ3R1QzJlUTNWLzNBbFVPRUNHNEZw?=
+ =?utf-8?B?VXp6VXk0Nmpka2d1RGw2THpIemN2Ni9URjRtM3R2NnRicU5YWURLakQyVFp4?=
+ =?utf-8?B?UkRwc1ZIOFRQd1RBLy9BeE5DQloxZHgzNGozODhNU0xVaXVWK3lqcFlrTmVh?=
+ =?utf-8?B?U1h1b2FZaGozMFBwbWRWTTFIU2lhR3cyWjlXbmk4RFU0amY5SGJoMWgxdGM5?=
+ =?utf-8?B?cHF2dGdGcEZvUUJkbEFSd2dQNnNybWQzUWI2TFdhNGphaldxRGxQRVBJckYy?=
+ =?utf-8?B?dS9yOGFudHdvR242Zkk4cG15VnF1UW1IRnhIcGFnc0c1ZWhQYXdndEw4aDIv?=
+ =?utf-8?B?VjVsaVRjeXp2M01JQktMSmlhS0ptQUM1VjNOZFBoUms0RDd4WkFvSFI1M1FN?=
+ =?utf-8?B?Vzh2ZEpXRWdOeWQ0MFVSMENGb0RCbHYwVWRUWFpSMTJKZ1k5OElOTG4xdW03?=
+ =?utf-8?B?dHZKQ0pXOFREUitqZ0RrczYwTlFEbk1DRlpXdExNdVp3K1d4OExZbW1hOWtj?=
+ =?utf-8?B?NWd1dlhnUXBZRXNtZzNiNjJwQlV3OGIzZXNZTUZQYms2czV3RUpFSWRFRGZp?=
+ =?utf-8?B?Y2VtTXhxOGxJWmpJWmFRRm1NRjYxL1V4V0dQd05iN2IvMnJpZ3FycjVWYnZr?=
+ =?utf-8?B?bmN1VCtZWTRSU2E1aHpQaGVJdTJTdFlGZVFwODR4Vk9BWEY0UE5MTEZVZzMr?=
+ =?utf-8?B?dzFYVGhhTTNmc0x4WExrZ044RUJxMkxpM3k4MVN1YlBnOWYxbzVZYlZLRWtJ?=
+ =?utf-8?B?Y1V5ZGs2RVlRV1JXdHQxd0xrYkJvWWlNK0E0RzBJT003d3hQbzJBQnRlcUVM?=
+ =?utf-8?B?L0pHYXF3ajVmakJsUWRTcFFETGovVFR2L0xUeFRFN2Z2M2N1ZjFaeFFMa1hC?=
+ =?utf-8?B?V3JvODFjUFBxS2RYdlA3OGgwWFVrdXdKVUFTTitWcEtpN1RHR1Z6MW9icm9K?=
+ =?utf-8?B?OU5Pc0JseVFPWG5rcXgrK08zRCtSUGdJZzdleWIwU3RhSS9LMHBnQ29STjZE?=
+ =?utf-8?B?T2ZiQTZ5Y0FWQXpCYjhVTjhHRUtubjZmaFQyT3NVanFUbHkzUWM3Z2p2RW4v?=
+ =?utf-8?B?US9lOTRiSEJzNjQwZXVrUVNqaStXeE8rT3lwdi9rMUlURWlzdGQ5ZG92THAx?=
+ =?utf-8?B?SHN1RklQNDArVkp1UnRNN2JyNVpVMDZCUVBaTEhEMW5MaEZJZU9GR2FudnRk?=
+ =?utf-8?B?MGsraXJLR2VtcDFweFo1M3JmL0JnTXRiZW5CQWJmK2h1Z2pYVDRwczdBbUVU?=
+ =?utf-8?B?TjF6WVBFU2pvUE13NW5tWStmUGl3dysvNjhCTi93NXJzRzZneG4yYzJ1VUgx?=
+ =?utf-8?B?OHBOeW9yWGpxUkNnSUF2T29oM1dHVzZGYUh4MjJyMTBKbWxrcnRET0p5SFBK?=
+ =?utf-8?B?b0JBeG16aVA0ZTgvdlk1T0ZzVWd5cDAxUmpVNWtlUmFvazVndm5oY3dvSFkv?=
+ =?utf-8?B?VncxeUkrZjh6aEIxZmdONlRXbVJVbTlSbVlTSjgvMElxTnA5Y0xlRzdiUUFJ?=
+ =?utf-8?B?cE1JQndHbUQ0UVpIS2RVRkdaVVFOaDZmRlBiOCtlM2Vyd043bkNLdVVOUmVR?=
+ =?utf-8?B?Y2JmRTZlS2lBTHZmcGlyQTIxKzJQbXJvUHF0WlZaUHJybDBNYU9YVExhcFFo?=
+ =?utf-8?B?VU5JTTcxRHBISkZPMjVuOE5mbGsra3hiS2VFQTVhNXk0VnN3WldIZGdlTWZl?=
+ =?utf-8?B?MVlINTVQa01pa0hDMDF3K0ZrZkhYZWZLT3N4TndaVElBMTRoa0p0QW5aRkhY?=
+ =?utf-8?B?NWtzRU8vc0FpSW83SjdUNlR3dCt5VzdWVlk0K2lFTEFkNU5VY05Ub0QwVHF0?=
+ =?utf-8?B?R2pJVW9NMFNKS0paR0dEc1ViVHVzZDNXamdna21kL2JIdm00cnBzVEhBRko5?=
+ =?utf-8?B?YjFXZkk5TlpCV1NHUkN0cVFoa0paV29OZHRId0g2NU5YL0t4MXpjQ3RGTjAx?=
+ =?utf-8?B?WlhPZ25DSjREb1Q5bnBHNlVZOFRlSmlPczZ3eWxQdjVRU3NlM1QwUXpkbHNw?=
+ =?utf-8?Q?sogZhvL5JqIpK3pf57?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a1ff3c3b-c20b-43d5-f254-08df4f03b159
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:02:19.0181
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MpX9zAgGwwGU2Wfn+a/5a8tE7egTpKYVgOOBjcLHoHq4DKa4htSRAaoQmtys8imP
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9145
 
-
-
-On 11/25/26 4:49 PM, Vinicius Costa Gomes wrote:
-> idxd_setup_*() takes a reference on each wq, engine and group device,
-> and idxd_cleanup_internals() drops it. When registering the devices
-> fails, the error paths drop it first:
-> 
->  idxd_pci_probe_alloc()
->  |-idxd_register_devices()
->  | \-idxd_register_{wq,engine,group}_devices()
->  |   put_device() or device_unregister() on each device.
->  |   The last reference is gone, the device is freed.
->  |
->  \-idxd_cleanup()
->    \-idxd_cleanup_internals()
->      put_device() on each device again, use-after-free.
-> 
-> idxd_register_devices() does the same, with device_unregister(), for
-> the devices registered before the failure.
-> 
-> The rollback in the helpers is also off by one. With j = i - 1 and
-> while (j--), it skips the last device added. When the first device
-> fails, j starts at -1 and the loop walks off the front of the array.
-> 
-> Only device_del() the devices that were added, and leave the references
-> to idxd_cleanup_internals().
-> 
-> Fixes: 7c5dd23e57c1 ("dmaengine: idxd: fix wq conf_dev 'struct device' lifetime")
-> Fixes: 75b911309060 ("dmaengine: idxd: fix engine conf_dev lifetime")
-> Fixes: defe49f96012 ("dmaengine: idxd: fix group conf_dev lifetime")
-> Fixes: ddf742d4f3f1 ("dmaengine: idxd: Add missing cleanup for early error out in probe call")
-> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
-
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-
+On Sun Nov 29, 2026 at 5:06 AM EST, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+>
+> collapse_file() calls filemap_flush() when it encounters a dirty folio in
+> a file that is not open for writing. At that point, source folios earlier
+> in the range are still locked. The writable-open check is racy: a writer
+> can open the file after the check.
+>
+> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
+> takes a journal handle before locking folios, and a journal commit blocks
+> new handles while waiting for existing handles to be released.
+>
+> Consequently, we can deadlock: collapse_file() waits for a handle, the
+> commit waits for extent movement to finish, and extent movement waits for
+> a source folio lock.
+>
+> Let's fix it by deferring filemap_flush() until rollback has unlocked all
+> source folios.
+>
+> This has medium urgency, as it can deadlock ext4 in some scenarios.
+>
+> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case i=
+n collapse_file()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; simplify comments and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  drivers/dma/idxd/sysfs.c | 40 +++++++++++-----------------------------
->  1 file changed, 11 insertions(+), 29 deletions(-)
-> 
-> diff --git a/drivers/dma/idxd/sysfs.c b/drivers/dma/idxd/sysfs.c
-> index d5ffc641c856..87fa4f43e27c 100644
-> --- a/drivers/dma/idxd/sysfs.c
-> +++ b/drivers/dma/idxd/sysfs.c
-> @@ -1864,7 +1864,7 @@ const struct device_type iax_device_type = {
->  static int idxd_register_engine_devices(struct idxd_device *idxd)
->  {
->  	struct idxd_engine *engine;
-> -	int i, j, rc;
-> +	int i, rc;
->  
->  	for (i = 0; i < idxd->max_engines; i++) {
->  		engine = idxd->engines[i];
-> @@ -1876,15 +1876,9 @@ static int idxd_register_engine_devices(struct idxd_device *idxd)
->  	return 0;
->  
->  cleanup:
-> -	j = i - 1;
-> -	for (; i < idxd->max_engines; i++) {
-> +	while (i--) {
->  		engine = idxd->engines[i];
-> -		put_device(engine_confdev(engine));
-> -	}
-> -
-> -	while (j--) {
-> -		engine = idxd->engines[j];
-> -		device_unregister(engine_confdev(engine));
-> +		device_del(engine_confdev(engine));
->  	}
->  	return rc;
->  }
-> @@ -1892,7 +1886,7 @@ static int idxd_register_engine_devices(struct idxd_device *idxd)
->  static int idxd_register_group_devices(struct idxd_device *idxd)
->  {
->  	struct idxd_group *group;
-> -	int i, j, rc;
-> +	int i, rc;
->  
->  	for (i = 0; i < idxd->max_groups; i++) {
->  		group = idxd->groups[i];
-> @@ -1904,15 +1898,9 @@ static int idxd_register_group_devices(struct idxd_device *idxd)
->  	return 0;
->  
->  cleanup:
-> -	j = i - 1;
-> -	for (; i < idxd->max_groups; i++) {
-> +	while (i--) {
->  		group = idxd->groups[i];
-> -		put_device(group_confdev(group));
-> -	}
-> -
-> -	while (j--) {
-> -		group = idxd->groups[j];
-> -		device_unregister(group_confdev(group));
-> +		device_del(group_confdev(group));
->  	}
->  	return rc;
->  }
-> @@ -1920,7 +1908,7 @@ static int idxd_register_group_devices(struct idxd_device *idxd)
->  static int idxd_register_wq_devices(struct idxd_device *idxd)
->  {
->  	struct idxd_wq *wq;
-> -	int i, rc, j;
-> +	int i, rc;
->  
->  	for (i = 0; i < idxd->max_wqs; i++) {
->  		wq = idxd->wqs[i];
-> @@ -1932,15 +1920,9 @@ static int idxd_register_wq_devices(struct idxd_device *idxd)
->  	return 0;
->  
->  cleanup:
-> -	j = i - 1;
-> -	for (; i < idxd->max_wqs; i++) {
-> +	while (i--) {
->  		wq = idxd->wqs[i];
-> -		put_device(wq_confdev(wq));
-> -	}
-> -
-> -	while (j--) {
-> -		wq = idxd->wqs[j];
-> -		device_unregister(wq_confdev(wq));
-> +		device_del(wq_confdev(wq));
->  	}
->  	return rc;
->  }
-> @@ -1976,10 +1958,10 @@ int idxd_register_devices(struct idxd_device *idxd)
->  
->   err_group:
->  	for (i = 0; i < idxd->max_engines; i++)
-> -		device_unregister(engine_confdev(idxd->engines[i]));
-> +		device_del(engine_confdev(idxd->engines[i]));
->   err_engine:
->  	for (i = 0; i < idxd->max_wqs; i++)
-> -		device_unregister(wq_confdev(idxd->wqs[i]));
-> +		device_del(wq_confdev(idxd->wqs[i]));
->   err_wq:
->  	device_del(idxd_confdev(idxd));
->  	return rc;
-> 
+>  mm/khugepaged.c | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+>
+
+Makes sense.
+
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+
+
+
+--=20
+Best Regards,
+Yan, Zi
 
