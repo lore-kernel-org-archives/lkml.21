@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038944;
-	b=HXa2GfAh3b7yijtbkurJsJa3ZWWqrfPMCP1aX06o1wYbKhrVKQmoWgNSujNbctSHbyoT
-	 iMh2+bFoLPT10QQ2vF5FFTYUXxCqJ/f6FnVv9220mvlSsC3hd1hk1QUZVfzk+EF6HvXLY
-	 lfJzZdKj/OBOZ4sFOktnqN8UWt2ln8dV2yTOTtV2CLUT7bvZuFVl/RjryQO5hiB5gh6Ks
-	 IzryO0SC2qTTrZhIY+THgrGAdMfy5IVQC37Ys6oZhHDZmsCEdcGF/MrwuMiDCK10aGslR
-	 0dPfPFDbSU34aJkJFSV72m/WJhdt9Zfp86SFlJ4cfKJAjW2+4YhoMjzGZZM4arj/6Zw==
+	t=1796038946;
+	b=TbNg3vF+YVGwyeXmjWNgAU0bGf4ikzsON3MgC3zA8oxJINb/hRAjJtS/oywrMpKfg1QW
+	 FMc8DCxlHT/mEm5x9heitbj/LlCdK8qDD69z6lcr6Hzect02DFfcGrmC14nY44GfUGlWk
+	 cye3aJfuDpEvIQeVhKBYSsicj4VQBNw+Hs5+CKWHibikaeE9rGU9uvbZ1tZIgN/GXlPsG
+	 A5N38aEFNoMICoJfFTK0agwHS76yzF8vTHyfpEWZTyLlxvVT70wKP7Wh7z1prxLmRcAE6
+	 XcuoSMTB5tWRsEsurXPV+KNiJDZh+6ymaXYpaQ+hY0WN4ZbNI8QnfIstak1XKmFYCbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038946;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zk35XQqLuKwwcsgeCMoX+XXihrQcIaE5/Eyz4bwd/bQ=;
-	b=BYoViyJeMqbGZlIXmZbzqJKq95ye52cSGlp11e5GOG446QKwVJPy/PfifEBnc/c2YnOB
-	 6duUh2VhAm/GUHqPxgu48upso0ZJlG5SwZJQOkRM5ljyy249XUbjBUDkA+el18q7bU5YR
-	 xywjCYGeZnDtqt3GHjobkXQamBKzSd1xrBT2gIQlVx6aFw1NHP2gHBus9NUQCHJYdmsz4
-	 4Dq6/zOX2MiTJOS5kUzGGbnRhjpJe8UMBCvt4tUaPQ6p/Dbd1HaD+qiezI/cvY5V8d0eC
-	 9C/mlXVlDwNJclNBcgsExjc6AjjydvYtXay/Cz7e7Kijym+w+Vkc/7VWRslQam+uZxQ==
+	bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
+	b=PO/nphJoGmlrtn6gCJ+8pxm+PGVl888l9LvWrKNqjuT+v+X8d6pAcJ5PVjvxeHNF9nQi
+	 1VfUZUi/yTlxmze+SSxhBin3sLd6K/RdTBQyiZm1T3FWPoyHmcj9xLGRxVjdHuUAFmfaS
+	 aFkLbFknWonjmzHRl4Gz3haDOEiuM0jSufrDBT6Y+38bVYOp+04TnKagZSa+5eS5F73s2
+	 2MMBFxcxyq8E7C/38hQlEkzuR3sz5iCdVUwFyv5iI5PLEwEZt6UH1K2IOfIy1rP8kTR0s
+	 IQt8vV/WYGjO4NTi+8TRcoTgStQjH3HRwRJFRsQPt7kDGsuRv7D7o2dR+RlNX1rm6Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1niP9wu;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6YsGihF;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A8B606A699
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73A8B606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60AF606A6AD
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60AF606A6AD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1niP9wu
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4203bbb1e9so1739773566b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:42:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X6YsGihF
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c50aaad19fbso1109353266b.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:42:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796038943; x=1796643743; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796038944; x=1796643744; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zk35XQqLuKwwcsgeCMoX+XXihrQcIaE5/Eyz4bwd/bQ=;
-        b=k1niP9wuZfV0XCOy8YxNsadl/5hcYhu3FTdLUKUSk9wl5TE0opWExFEhZvg6zw7uWE
-         FKXc3LQR9dqULNvzIWFfcurWNlCy8s1arcfvTfGem/Z2ag+yYRkPYiQMdxn8TfAYI+KU
-         499qoPIhqInSu3F+ZReW488JiU0jo7WtVaR4aQcZqmagLnIf4iE7x4kOO3Ms/5czbISm
-         QI5Uto6ArWfkIQ0rH3Kl7BqXxBJacAmXn2n0IVLhiNo3P1pusPOaPRjKTwba2wYNwJCp
-         XIsxviCOxmimHAGhD0FYelSZpSg4bJwQ9WPsLIsi+0C0iFqdQ/flCE/1KGCAV6VASYEX
-         90Rw==
+        bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
+        b=X6YsGihFAvhp+IJeBVUvON6JQpiOzhJWc1nlsxSIkgGVyqvIevCZkN4NhoEt8uD9jJ
+         4NSNKL4DdLjCei7yfMyOOJLPlpvE8TAYwXLa9Bc4f2EHfnkONzH2dmzuqRPsriS9/kVn
+         lUCN3qUagk1VHAiywbviHj1zt87CBpNe3xTmYvSnhSaxzBzWQk5kwPCArmtkUe5JUQBN
+         0/U3TuOH9kPuXHccPzsUtsFIyJgqn5jV1INHqryTjTLZNlGdkK6JGBsAHYE39o7R4DdQ
+         PlHGW6198qXyeFU6APAusjJIlDPvYAdRHjext1SO8rIYW/1aUgPyLPC5CmFekreXxIdb
+         deDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796038943; x=1796643743;
+        d=1e100.net; s=20260707; t=1796038944; x=1796643744;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zk35XQqLuKwwcsgeCMoX+XXihrQcIaE5/Eyz4bwd/bQ=;
-        b=mKQXWyJNuDgajTPeCWj1RBdayvIim6dNqKZ7nIu0jizdKz+rpm39rYsALxOFAlypPl
-         1zOvaX1Og2glBsDyuQdpLl5VCpitZaQef0I3Oha+eF1PZHoS1LS9oEi3Rh4T6EY0Z3ey
-         XYjA5HOSOWfo5orv9o3aO4fdyREIPrIbZAqDvDX0Hm73UQEwbLCzV41etIhyd8ilkVPA
-         H5ShCkn7rddNiX0/zZmlZeFzAuCnEgMRH178HeRG31xTolXqXKnq/5RHhQ6YssoWQ9Ik
-         79YNZoXCVB4rvl8dH5CJVdFVCMevCcGzRfmNSeXlFJN3xodLbbz9utCRj5yGxNcOmrH2
-         hyTg==
-X-Forwarded-Encrypted: i=1; AL+hErEKo40d/EdQiKYDpVgrceBMtcgffaazHRw3jgqeU7KGey1DeXVZ4gOJtcSH6Fta5gznpIAt1HTZ/0J3jZk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ktivLJ7S+qfdW7uwKfNZlmnO467YZO7Iz0l/ecjez+6556xpO
-	v9cWd1VbUOCwcJeZcjhg1ORTlp8Gv6rUGPMwJ5cy9Hm1KDJiWb78GaPI
-X-Gm-Gg: AZFdTZdTBO3d7vtipXG9KvQjaU/zGr3XP9Nstx36vlmzMiw5wjRFjKtwK2iSIE9uf1O
-	6NOfmkL/+EIkFWaTCgc1UQsHKSFuB3Y7Y5zGN73tbRCDfZMeA+0LND128oxwxxvECpQLeb9Vtgs
-	PsIA07gP7U2pvyJTVKshy0Ib7XAXGblUxcSVkQdCWMXXvEFlP/euYatnsy1n1YdhJ2IGPb+B44G
-	DI2Af80+L4QX8ZQ2zViTeKyH8e3CAxglKywZy2RtgtYqpaDrN09PVvqrmAAgLBr+eA5xWMBubKu
-	dNnYuKAhcAb1HTy8K14TXAN7ZGDlDz0xkqth75spWX3Ve0vCrjEaeMBvIx9k9ZT5w5I+7hrqkT4
-	yrlRMMHkT7/GSWq+ylbZ9JOzN3Hv/vtV+OrpkffN15QPsBlQqh3KPFyenwAJgNIBj3rxmeZtCnP
-	YSO0uaWfnFURJMaM/uTNnOu8TxLRx7gGL4WS3cTu4gnxh8qlqp0YUorFC3KmiMQl8Xa4SsCa06b
-	9MLowaTaT8Yz6laeAe3l7COVgkD14SMScS/Ibz27va2uIe0/+A/BxB3haUjUB49IkaOEp6sZJ6n
-	jS1p3WBF71NcLARXa/RT19JwpYnYyrjSmCiD4lxAtfg5GjjWWB89xWI86Dun3r+OSwgjuzSvOeU
-	SfvS2qOpiqA==
-X-Received: by 2002:a17:907:7403:b0:c51:36d6:d96d with SMTP id a640c23a62f3a-c513a39efcemr1967582166b.4.1796038942724;
-        Mon, 30 Nov 2026 03:42:22 -0800 (PST)
+        bh=LYuOJTtauctG5i82XYjL605dOVEGNfGoEWLQO13pvmM=;
+        b=MlZXJjC3f7Mhw5dEK6gWeR8oFMf8KDEwGgT580ng++gDdaS9CgbfU2PnVnh8Vt2qC7
+         EYguvPc6+/DiGVNhCySEJwQeAZeqUhTrKM90qJOGryoRtqmDSSuPO+/5/Fmr5ypxcrSy
+         fQpVpwa7idyItXDtMASl54FwISV1mXhK5PJ6rwVR0xJeYii4b0e6c7qmoBcUqWPjG+cG
+         yxYX4SZV79jXjsVLpRjN0Adpkou+q4pICV/5SHVdNKlU0+aKAp9Zei8ohJp4x0sVehjq
+         wN1Cr7WUKeIc4dtISNbvTgvn0QSL8CBp+oMDp8CpqQT/uhIbZipIly0LbThv5v5OBjMf
+         Ua3Q==
+X-Forwarded-Encrypted: i=1; AL+hErHBm2qbyMXUtst7TRNHOXNPcULL2vz0PCgP0E49S+ylBWIc25xuRNRo77LGhuKbcjE/bbKqZiQdvodEaqA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GOdwDR+B8Me/RH5bpchcX6kWoTMnFFBxg2EowlQU98oFoUm/E
+	wB0hyQfZmEkJc6H+HjREwgtWZe74ay8ayiXT909WIVSbwnfWabTzL+jw
+X-Gm-Gg: AZFdTZeKAyHMxuX8TO/LTsSw4sDDNUX4lfCgpVPLa1LzuhNmfEsRJAakvz0XAK1H9s7
+	UC2Z0VHaDgCh+In7fA1xqwS8QAv8qZnuNdfJCcP9UTYDkL3GDeFbE1Ea6YfLabVoaLVmTIowOSK
+	cyWWt190EWY6qDRf6f0476Ie6M8EYS933lwobxL/VJhCkmGZrPARqyCJ4C0iLaEr+aPpJtAlfc4
+	bx82OQM3LiPDIHDMkEFbiLyPZedp/90Ifm8ngcW6jT9KT1AUtX2EgqttTmJ/qeaYeyP4qxwike/
+	AyRFnNZDLxumO/pRsbGVMd37o1Ju0p1r8n7neCj2svpeb2TR5h6fS5CQgjLE07RCwTNTJi//O7Q
+	QHN0xVNnMYAeqseQwO8G+fA7gjkMd5geHubWe5oxNLgt8kGgPCcPoecRivIHz5cRgeqpeMAtf27
+	zzMqkVbcha2joAY3QdviqPTGABqinmS1OeufUUTFakt8kWTmW1MUyTviFIsj+0c9BcsgViX0BCR
+	mE5oJZWdUqy6gPJAMLRMDRzH7PGPq1xB1UZ4afoL1U671IWwvLiUlSYwUR5ZLHh+hyoCTUfo/ru
+	GFjKeMI7muvpe5/pFq/yDu4vX8vPkttMmeWZ1Dk5WUyZMkMy+R/LCPVnhZ+Z885BGFTcbuCCWzU
+	cnCubxt1gdysKpN8J2YuGOBRpucvPU8BP
+X-Received: by 2002:a17:907:8e86:b0:c51:8e78:2a3b with SMTP id a640c23a62f3a-c518e7839demr1673161966b.44.1796038944108;
+        Mon, 30 Nov 2026 03:42:24 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:42:22 -0800 (PST)
+        Mon, 30 Nov 2026 03:42:23 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 04/13] drm/panel: panel-lg-lh400wv3: Convert to use MIPI DBI bus
-Date: Mon, 30 Nov 2026 13:41:45 +0200
-Message-ID: <20261130114155.72920-5-clamor95@gmail.com>
+Subject: [PATCH v9 05/13] drm/panel: panel-lg-lh400wv3: Convert to mipi_dbi_write_seq_multi()
+Date: Mon, 30 Nov 2026 13:41:46 +0200
+Message-ID: <20261130114155.72920-6-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
@@ -115,137 +115,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Switch from a generic platform driver to a dedicated MIPI DBI Type B
-driver.
+Switch from the internal panel command-sending macro to a generic one to
+improve code reuse.
 
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 34 ++++++++++-------------
- 1 file changed, 15 insertions(+), 19 deletions(-)
+ drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 91 ++++++++++-------------
+ 1 file changed, 40 insertions(+), 51 deletions(-)
 
 diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-index 557bcb6f2ca70..6fe9654a7c3e8 100644
+index 6fe9654a7c3e8..f2dad3a6a2b7e 100644
 --- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
 +++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
-@@ -6,16 +6,14 @@
- #include <linux/gpio/consumer.h>
- #include <linux/media-bus-format.h>
- #include <linux/module.h>
--#include <linux/of_platform.h>
--#include <linux/platform_device.h>
--#include <linux/property.h>
-+#include <linux/of.h>
- #include <linux/regulator/consumer.h>
- 
- #include <video/mipi_display.h>
- 
- #include <drm/drm_mipi_dbi.h>
-+#include <drm/drm_mipi_dbi_bus.h>
- #include <drm/drm_modes.h>
--#include <drm/drm_of.h>
- #include <drm/drm_panel.h>
- #include <drm/drm_probe_helper.h>
- 
-@@ -25,7 +23,7 @@ static const struct regulator_bulk_data lg_lh400wv3_supplies[] = {
- 
- struct lg_lh400wv3 {
- 	struct drm_panel panel;
--	struct mipi_dbi *dbi;
-+	struct mipi_dbi_device *dbidev;
- 
- 	struct regulator_bulk_data *supplies;
- 	struct gpio_desc *reset_gpio;
-@@ -40,9 +38,10 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
- ({ \
- 	const u8 d[] = { seq }; \
- 	struct drm_panel *panel = &(priv)->panel; \
-+	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
- 	struct device *dev = panel->dev; \
- 	int ret; \
--	ret = mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); \
-+	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
- 	if (ret) \
- 		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
- 	ret; \
-@@ -54,10 +53,6 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
- 	struct device *dev = panel->dev;
- 	int ret;
- 
--	priv->dbi = dev_get_drvdata(dev->parent);
--	if (!priv->dbi)
--		return -ENODEV;
--
- 	gpiod_set_value_cansleep(priv->reset_gpio, 1);
- 
- 	ret = regulator_bulk_enable(ARRAY_SIZE(lg_lh400wv3_supplies), priv->supplies);
-@@ -73,7 +68,7 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
- 	usleep_range(10000, 11000);
- 
- 	return 0;
--};
-+}
- 
- static int lg_lh400wv3_enable(struct drm_panel *panel)
- {
-@@ -129,7 +124,7 @@ static int lg_lh400wv3_disable(struct drm_panel *panel)
- 	usleep_range(10000, 11000);
- 
- 	return 0;
--};
-+}
- 
- static int lg_lh400wv3_unprepare(struct drm_panel *panel)
- {
-@@ -182,9 +177,9 @@ static const struct drm_panel_funcs lg_lh400wv3_panel_funcs = {
- 	.get_modes = lg_lh400wv3_get_modes,
- };
- 
--static int lg_lh400wv3_probe(struct platform_device *pdev)
-+static int lg_lh400wv3_probe(struct mipi_dbi_device *dbidev)
- {
--	struct device *dev = &pdev->dev;
-+	struct device *dev = &dbidev->dev;
- 	struct lg_lh400wv3 *priv;
- 	int ret;
- 
-@@ -203,6 +198,9 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
- 				     "Failed to get reset gpio\n");
- 
-+	priv->dbidev = dbidev;
-+	mipi_dbi_set_drvdata(dbidev, priv);
-+
- 	ret = drm_panel_of_backlight(&priv->panel);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-@@ -211,9 +209,7 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to add panel\n");
- 
--	platform_set_drvdata(pdev, priv);
--
--	return 0;
-+	return devm_mipi_dbi_attach(dev, dbidev);
+@@ -34,19 +34,6 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
+ 	return container_of(panel, struct lg_lh400wv3, panel);
  }
  
- static const struct of_device_id lg_lh400wv3_of_match[] = {
-@@ -222,14 +218,14 @@ static const struct of_device_id lg_lh400wv3_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, lg_lh400wv3_of_match);
+-#define panel_dbi_command(priv, cmd, seq...) \
+-({ \
+-	const u8 d[] = { seq }; \
+-	struct drm_panel *panel = &(priv)->panel; \
+-	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
+-	struct device *dev = panel->dev; \
+-	int ret; \
+-	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
+-	if (ret) \
+-		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
+-	ret; \
+-})
+-
+ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+ {
+ 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
+@@ -73,57 +60,59 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+ static int lg_lh400wv3_enable(struct drm_panel *panel)
+ {
+ 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
+-
+-	panel_dbi_command(priv, MIPI_DCS_EXIT_INVERT_MODE);
+-	panel_dbi_command(priv, MIPI_DCS_SET_TEAR_ON);
+-
+-	panel_dbi_command(priv, MIPI_DCS_SET_PIXEL_FORMAT, MIPI_DCS_PIXEL_FMT_24BIT |
+-			  MIPI_DCS_PIXEL_FMT_24BIT << 4);
+-
+-	panel_dbi_command(priv, 0xb2, 0x00, 0xc8);
+-	panel_dbi_command(priv, 0xb3, 0x00);
+-	panel_dbi_command(priv, 0xb4, 0x04);
+-	panel_dbi_command(priv, 0xb5, 0x42, 0x10, 0x10, 0x00, 0x20);
+-	panel_dbi_command(priv, 0xb6, 0x0b, 0x0f, 0x3c, 0x13, 0x13, 0xe8);
+-	panel_dbi_command(priv, 0xb7, 0x4c, 0x06, 0x0c, 0x00, 0x00);
+-
+-	panel_dbi_command(priv, 0xc0, 0x01, 0x11);
+-	panel_dbi_command(priv, 0xc3, 0x07, 0x03, 0x04, 0x04, 0x04);
+-	panel_dbi_command(priv, 0xc4, 0x12, 0x24, 0x18, 0x18, 0x02, 0x49);
+-	panel_dbi_command(priv, 0xc5, 0x65);
+-	panel_dbi_command(priv, 0xc6, 0x41, 0x63);
+-
+-	panel_dbi_command(priv, 0xd0, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd1, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd2, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd3, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd4, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
+-	panel_dbi_command(priv, 0xd5, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
+-
+-	panel_dbi_command(priv, MIPI_DCS_SET_COLUMN_ADDRESS, 0x00, 0x00, 0x01, 0xdf);
+-	panel_dbi_command(priv, MIPI_DCS_SET_PAGE_ADDRESS, 0x00, 0x00, 0x03, 0x1f);
+-
+-	panel_dbi_command(priv, MIPI_DCS_EXIT_SLEEP_MODE);
++	struct mipi_dbi_multi_context ctx = { .dbidev = priv->dbidev };
++
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_INVERT_MODE);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_TEAR_ON);
++
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_PIXEL_FORMAT, MIPI_DCS_PIXEL_FMT_24BIT |
++				 MIPI_DCS_PIXEL_FMT_24BIT << 4);
++
++	mipi_dbi_write_seq_multi(&ctx, 0xb2, 0x00, 0xc8);
++	mipi_dbi_write_seq_multi(&ctx, 0xb3, 0x00);
++	mipi_dbi_write_seq_multi(&ctx, 0xb4, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xb5, 0x42, 0x10, 0x10, 0x00, 0x20);
++	mipi_dbi_write_seq_multi(&ctx, 0xb6, 0x0b, 0x0f, 0x3c, 0x13, 0x13, 0xe8);
++	mipi_dbi_write_seq_multi(&ctx, 0xb7, 0x4c, 0x06, 0x0c, 0x00, 0x00);
++
++	mipi_dbi_write_seq_multi(&ctx, 0xc0, 0x01, 0x11);
++	mipi_dbi_write_seq_multi(&ctx, 0xc3, 0x07, 0x03, 0x04, 0x04, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xc4, 0x12, 0x24, 0x18, 0x18, 0x02, 0x49);
++	mipi_dbi_write_seq_multi(&ctx, 0xc5, 0x65);
++	mipi_dbi_write_seq_multi(&ctx, 0xc6, 0x41, 0x63);
++
++	mipi_dbi_write_seq_multi(&ctx, 0xd0, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd1, 0x00, 0x46, 0x74, 0x32, 0x1d, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd2, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd3, 0x00, 0x46, 0x74, 0x32, 0x1f, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd4, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
++	mipi_dbi_write_seq_multi(&ctx, 0xd5, 0x01, 0x46, 0x74, 0x25, 0x00, 0x03, 0x51, 0x15, 0x04);
++
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_COLUMN_ADDRESS, 0x00, 0x00, 0x01, 0xdf);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_PAGE_ADDRESS, 0x00, 0x00, 0x03, 0x1f);
++
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_EXIT_SLEEP_MODE);
+ 	msleep(120);
  
--static struct platform_driver lg_lh400wv3_driver = {
-+static struct mipi_dbi_driver lg_lh400wv3_driver = {
- 	.driver = {
- 		.name = "panel-lg-lh400wv3",
- 		.of_match_table = lg_lh400wv3_of_match,
- 	},
- 	.probe = lg_lh400wv3_probe,
- };
--module_platform_driver(lg_lh400wv3_driver);
-+module_mipi_dbi_driver(lg_lh400wv3_driver);
+-	panel_dbi_command(priv, MIPI_DCS_WRITE_MEMORY_START);
+-	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_ON);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_WRITE_MEMORY_START);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_ON);
  
- MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
- MODULE_DESCRIPTION("LG LH400WV3-SD04 MIPI DBI Type B panel driver");
+-	return 0;
++	return ctx.accum_err;
+ }
+ 
+ static int lg_lh400wv3_disable(struct drm_panel *panel)
+ {
+ 	struct lg_lh400wv3 *priv = to_lg_lh400wv3(panel);
++	struct mipi_dbi_multi_context ctx = { .dbidev = priv->dbidev };
+ 
+-	panel_dbi_command(priv, MIPI_DCS_SET_DISPLAY_OFF);
+-	panel_dbi_command(priv, MIPI_DCS_ENTER_SLEEP_MODE);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_SET_DISPLAY_OFF);
++	mipi_dbi_write_seq_multi(&ctx, MIPI_DCS_ENTER_SLEEP_MODE);
+ 	msleep(150);
+ 
+-	panel_dbi_command(priv, 0xc1, 0x01);
++	mipi_dbi_write_seq_multi(&ctx, 0xc1, 0x01);
+ 	usleep_range(10000, 11000);
+ 
+-	return 0;
++	return ctx.accum_err;
+ }
+ 
+ static int lg_lh400wv3_unprepare(struct drm_panel *panel)
 -- 
 2.53.0
 
