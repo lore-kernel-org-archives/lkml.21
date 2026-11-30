@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053280;
-	b=s9vwv5qsZZ3ymDx/9HnVDPFn4U9KxKRja4veuOTAwZVPHjmrEdIoo8gO4NYRqlJsgfzG
-	 jSnBzveY4rnN0qDCLSoTlZRm/PkjAqu+IOz88wygTMSWxLQEzCYtR9ctX35yyAnVHtOGc
-	 rBquf+bRYQJQaJRdCuMPxdqUYHXQE3R2U7A+zAi/q4i1vE0uhxYLpB8Pgr3yWz60LkXcn
-	 7DJmXbCOpiXx1V3SQ/Fujurusu0nlT99hqeLquZGHj/UdnxWzq5RM5Wa5zmO57gc6uIn/
-	 H6ynKWaZ5Alv9WjdbamYpLk+vwuffBgB2CF36uaXLcMyYDF0aiee+mttSyONeUGh7+w==
+	t=1796053285;
+	b=iRIum0M1O/SMcM3rYzpYvyKOqzQTnQ7mYwi4euQvsyYshBRyZ0vQ5UPshQNCYGPMKVwr
+	 5T0JhFuv4p3DviB/7/qgXquFASRB/7TQKLco1QkGRNJ+LB0GOG22gBdMOKxzbbmZM5QX0
+	 M1EgGt+6I2QdGta3MmQOGJm1698WZ92FbVZja9etCmQ+zqM43CuqlDbAGA59zVX91u+Z/
+	 UURi6RTeCv3A3EDt8O2mU0/YQl/Ph1rwk4qH5ytcOWMEhkn5EY/tTP1em+lvKdMmqbVOZ
+	 X2msszMRsJWm5ZTTDUFlRpS4RINZdArsXXXyFlTbvYM00yrXn96qrf5fqmujJmw09mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053280;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+XygoXZvTCElu5fOjksYLlx1X5iuAHGiLpxEupkxd7s=;
-	b=X+wMJszyptwd2f9Tzzuh98h1tdYY6WpYg0C1YJmzduVtxPzgfRyMjSg8G4GZhun6J6KS
-	 jz/IY424Ar7GD93iWDGc5/sqhu0LuvyBQK5o5jnRBCeN6ZnnD+8Nix3Wh08p0R2DWAGN5
-	 YfIxVXLbqUF3Q+6p83vnD6MVinlP/7FMF1i8oxEnMSEnSRCyiIbc03W49HVlJVYcJ86KH
-	 iY5TNFC8H9Tqf6uNmrL+Q9ZWuvPSW2NN4uwpKIS90O2fRyjvwA0nE9CbAS9U/oXNKeR17
-	 +RCsOAa+8GJqRT40EqwoCNX3y6rZ4FNGGjb6Wej3ZMdir1Hi0mmrzab80p400LmDDNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053285;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=9ZNDKBZlw9bz1NStBivadp81PPd8VfS1+WzzV9JZC2A=;
+	b=CmTUn1hqn8QTs8xQndHLkKfgjgZE9ZNVYWidLzact5eNKkBXWIfHLcSgq4OxjmVpBvCV
+	 iq44vQEtrqQk4nOF4dyAMwiE+HdL4MuCEKjS7GwSEhSoLI2X5IbAXnBhKJUNZ/MSfjAgw
+	 0n385xhGAg1tbZBregvsYnPWVZLC4wTzDZp3TsXBjRXnsMCSqQTdvgdD7k0rQsDcOLLK2
+	 Ie0YbBQmTxLPwnifaL36aSjCObHlUgtyUQgjK2PKjaYAF2G/0PydaAjJTVckj8LCZJpV6
+	 Luydips1LAp9Vl4e1QY9eMH+XvBK2td+eCUTDUAb2UTuE/vujKwSFwQqU8iXS5SVenQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fXBW7OLV;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10361606A325;
-	Mon, 30 Nov 2026 15:41:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10361606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaEPs0ZK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88195606A32F;
+	Mon, 30 Nov 2026 15:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fXBW7OLV
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8A05D1595;
-	Mon, 30 Nov 2026 07:41:16 -0800 (PST)
-Received: from [10.57.63.145] (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 84EF33F86F;
-	Mon, 30 Nov 2026 07:41:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796053279; bh=cpm+dFgip6gRnCRtC/TRNyU6YMq5jJ9WU08QsPSQA9s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=fXBW7OLV/O2j0wMXo7l9DZsKkFmPI1NRUmh8FTeFJnJzEgFpRUYjdReQcx/vPEM+6
-	 +CpR773SuFoHnIryvMvoSq1h/tmVGLgLso1ce+7NqF1zHkH8CcJaFy3HgoycsrHzMI
-	 jozFOE11PF63eCld/A0fLiWlQxI8A+9TF3OsdHg0=
-Message-ID: <3baa0985-6e66-4c3f-ac7c-fbc313a6a584@arm.com>
-Date: Mon, 30 Nov 2026 15:41:10 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HaEPs0ZK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E2F11F00925;
+	Mon, 30 Nov 2026 15:41:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053285;
+	bh=9ZNDKBZlw9bz1NStBivadp81PPd8VfS1+WzzV9JZC2A=;
+	h=Date:From:To:Cc:Subject;
+	b=HaEPs0ZK47UZiPjFaxSVw8k7CCDLuuHU4ldRtHWAYQLl502O+YTi8jsW/zex2Mlgo
+	 zYMM53+5NjFsjri4MLvYW4Xg9u7+N2Ujs9sPZ6x2/nLV44158lWFvicpUvsyWXHKeA
+	 8fz5GpNzpug0wCp88Ztnw+SWmDDBeiydoxqwim7YgmECDSo+LVZIQaK83O0LSu6+EK
+	 gZOgGoh0s39KUJdliZmg/bQ1pO6tH4Dl/gMH3hVQHOssfwB68m4voUwLnwXvQ+qcUF
+	 HgfGeadmn4OJRQoNOVW7nkwqolfmSuJaQFZ0U6ieFRMwxKTWZcJNdcWkGwgR4mdk8+
+	 aEGSTOeftCW6g==
+Date: Mon, 30 Nov 2026 15:41:20 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>, Leon Romanovsky <leonro@nvidia.com>
+Cc: Akiva Goldberger <agoldberger@nvidia.com>,
+	Edward Srouji <edwards@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Shay Drory <shayd@nvidia.com>
+Subject: linux-next: manual merge of the rdma tree with the origin tree
+Message-ID: <aw2ZIBy1yfvSJVmr@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,83 +59,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement
- for memslots
-To: kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>, Ackerley Tng <ackerleytng@google.com>
-References: <20261130142534.219108-1-steven.price@arm.com>
- <20261130142534.219108-2-steven.price@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261130142534.219108-2-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 30/11/2026 14:25, Steven Price wrote:
-> Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
-> them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
-> set for mmap-capable guest_memfd files, reflecting the original arm64
-> requirement for userspace-mappable backing.
-> 
-> Realm VMs also need to bind private-only guest_memfd files, which do
-> not support mmap. Their fault path obtains PFNs directly from
-> guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
-> Remove the memslot restriction so these files can be used by Realms.
-> Userspace remains responsible for supplying backing for shared IPAs.
-> 
-> Suggested-by: Ackerley Tng <ackerleytng@google.com>
-> Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
-> Signed-off-by: Steven Price <steven.price@arm.com>
+Hi all,
 
-Suzuki and I just had a chat, and I think I might have got the wrong end
-of the stick with this patch. I think actually this patch can be dropped
-altogether. It's not needed for CCA, and I'm now not convinced it's the
-right change. But if other's disagree then please chime in!
+Today's linux-next merge of the rdma tree got a conflict in:
 
-Thanks,
-Steve
+  drivers/infiniband/hw/mlx5/ib_rep.c
 
-> 
-> ---
-> Changes since v4:
-> - Remove the arm64 memslot check that requires mmap-capable guest_memfd;
->   Realms can use private-only guest_memfd backing.
-> ---
->  arch/arm64/kvm/mmu.c | 7 -------
->  1 file changed, 7 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..40e6159f4aed 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2838,13 +2838,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
->  	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
->  		return -EFAULT;
->  
-> -	/*
-> -	 * Only support guest_memfd backed memslots with mappable memory, since
-> -	 * there aren't any CoCo VMs that support only private memory on arm64.
-> -	 */
-> -	if (kvm_slot_has_gmem(new) && !kvm_memslot_is_gmem_only(new))
-> -		return -EINVAL;
-> -
->  	/* guest_memfd is incompatible with MTE. */
->  	if (kvm_slot_has_gmem(new) && kvm_has_mte(kvm))
->  		return -EINVAL;
+between commit:
+
+  da0c7b9ba5e91 ("RDMA/mlx5: Add missing error flow in mlx5_ib_set_vport_rep")
+
+from the origin tree and commit:
+
+  147f90e88ca22 ("RDMA/mlx5: Enforce dev/mdev naming for device pointers")
+
+from the rdma tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
