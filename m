@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051516;
-	b=CLmCAKK71osE5/iLqYLJr12Q7f+Q5ADBR0f3rJQ6HiHgxfr2/1EVpFbXscQgfrdOpePt
-	 R5UBc1xG+5WQ/HI0AvxqnLxBn1u1QESxpOZsaL7evjOIBrfcitfdxXwBwm2BrMsNYNtVV
-	 cG/drn9LxG++w9DK76lL2Mfilpf/H5Zavy0pYKzlVwNUWLl8JU5l6IIybqcEl+7xv2L1R
-	 Mq5yX3OoWRozldEyvWp93bD6qHoLSTMwUef5uOsIq5x5IzdxKNwdtEpVsDBrnFTJx92Go
-	 3QaDtmnVTIMrO2zsHbB0fGeUI7Aib7cIhXP0LfYuL4Pzy+25yNRlxSaqP0CT69y0Qcg==
+	t=1796051530;
+	b=gfJuEL2vZ9261P528xFmyQP5rjcZbo8RS3Mwiquh36/I181o32zOAvWwHwIT2kT03F7K
+	 Ahk2cu9XlEeo3j3N+fxbbmpLOIFtqk0U6srIwgwi6q56bfwrVRbu7ufQX3swNK94Kac+g
+	 SPm/Im/CsslVhG8zcPaocX9932VWUGnC41RobNKLujLEXt1uVLyeBBMfa62edV/tqL98A
+	 uLw8L8gagdDz2ddvMqVXI4IH2YizkpXoS6k1x/YTE42aqmFM5rhMkiIHB97lgo3jQ+KuR
+	 3GTgaTYrVOkEHfOnBkDU5G97eqPTTIV67VcpQYDn+yHSCe3qatsrFQb1xpvBg+Ppw3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051516;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VbZfvor+lAvm/ngwI8Pzg8wAHhJs1BpNu2+XFHFARL0=;
-	b=H1Kl8ICxpdbNn6J8dzjl3nB5xqp8/gZpJOLfPlulQtE5qS/KO3lFE/MGl1Nee6pm0icX
-	 ebGBD37b0TJKPhjoencXj5o4mnDUe9qBQqIutk0yaodXOTZbO948YMoOVYYjc7jyHIGo1
-	 R/Mg0jYSojzTcPpnZyHXmUx9vacFiqMD6ALXTY9Wcsob36myqoos5VcfONDe2r8z1p8s3
-	 q92G8ZbpDV094ogSLj2McqeZAq9qPFF6q1g6UxYYXTiwrfJ2m9SNqN8Ii0L67EUXihonr
-	 MW97t/Pqk+NPI3mttgV2rk1G/B+QLS3tOyhsA0vDRlylzAqLL6OQl8pGuhfR8rVXETw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051530;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=WtkVrhs4R6oUpXDvDN0HNgoYR1ZvFU/AEZqfUM5RRic=;
+	b=aAUfULTnsxQOWZkT5OkamGwglWv3yC/VRdyAnTGgLO8PpVwOXWfBpVBPqvPeu4sc6mdS
+	 RBWYqt1a5xeNghiYZhdsFKo7VfUMz3YqZbqBdf8is+UXb+gp2J8I/2RMeBGPIoZWJg5iK
+	 VAq/oQ9w0sYW9wbIjxWVZHCYXORz0OsZG2Z3oW09c1vu8AdCB1GNMgQ5Cb2XvhdYwPfc5
+	 vU+5Ve6fywbXCDx750o60YQQjFozpehuZsdAgfRzqhLBK4bkhXtIehv8WJy7bC3hPDzv1
+	 4RUzUdsvuxvONSfU3PG2Vb1K+gJat6BMaAB81cRwalBB+CQuJqwSfwxDyXxgYG4gQIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=JQhw3ILr;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bCvdyW33;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yERPxbbT;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04AF606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B04AF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293E8606A320;
+	Mon, 30 Nov 2026 15:12:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 293E8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=JQhw3ILr
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48df3912dd2so723927f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:11:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796051514; x=1796656314; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VbZfvor+lAvm/ngwI8Pzg8wAHhJs1BpNu2+XFHFARL0=;
-        b=JQhw3ILrRtlpPQSrJelecyVPlzx/D2gHlPmqRRKzhEdHODwhqJlmF/t5UDJwL1y+WQ
-         feym1lynUhf7N+Zc3oTuwNdhoQAmmULLAsNQQSgeOjjfCWDbSMr0E/bT5gUa1Mk4AXBG
-         Ho63ZWiaU4UeUCa6F2iGVeq9/q9nx/WDsooT0A8yXMZ4WgvHXYM5Zuy8db8P9tA7d8Ac
-         XiMOdSTs+Ilz5IWLX0MBoiFtnnBednjz7laSj9TaPN5V/aGWgbr/GFNcDu+wvtkt75zq
-         uqaazJjSeDIIe7qlKB9bfg0oFSukQmFhfhExq4Jr20SG+dFyEYaxJ3+iiujBVexcmEZR
-         DoMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051514; x=1796656314;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VbZfvor+lAvm/ngwI8Pzg8wAHhJs1BpNu2+XFHFARL0=;
-        b=0M4za6gXZKQfahXFF5D+it7wuWUh8bjCFtluKfTB25rdgXpMnJw1XV04fNdfNvSPW4
-         CNbejMJwsCcXP2ML7/M9NPUjcVGzZNa5ZILAFiLVBQhWsGpKHbi+oB8Ei4V7VFsB3tJ/
-         KzPlvLFvLO9z36fvo+tw8c0OZ6JcT0gvSxONIX3DEE7vTeqcemKr9vEDCptBl/d2QEqT
-         +3PaMEOqJ25V/oM2wYXy2A3noPse1JSRfdkwIXMAb9gIfrVoMV8XZbb4jyuTPhw0EzoP
-         rE/bhSiEtE4M3RT1py3Kpme501PFi1FTseBJKyBdcWy0wTRi4DtmP3ZbVK51K16KKTz7
-         zRYg==
-X-Forwarded-Encrypted: i=1; AL+hErHHkxzGxOr3moehb4SBKaqHT/QgcoJQGmSO3/7jWnmdI9qT45MJSARm/BL/d92qGH5o0py/cdVotDFQEsk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tshyNwRaUriICekdpjRSuhjSxcdGB6kibNhsPj+PrGUVcPBzW
-	RBywa+bKWOZKw66gneRFJJzbG+UOIHOrP5j1w7QV1oaKzlloERdGMcK+5/AudHHTZIA=
-X-Gm-Gg: AZFdTZdN+KSvjIGbPk/op8Oe2Huh31Pim/lGpflXPuG4EmX0XSBlbZJ7OUm38A42zJd
-	AhvDIeqZ7NJWol+r+6bsbnwyi4C0yIYYRFgtwy/jIdoD/0463ofHt2zssjPb6+JaTIiwF7pB085
-	O1enXc3DlZN+9eamY0+Qv+UHR1cGess9YDFTzz4ip8DH4/Uc8hWBxg008U/bEeVB07Q1svlOdtC
-	jUxCzBo+rgeEj+gE7FVO/W3bABSYUBc4yxQ7HzXA73tEcSdKuMNT8pFRqLSRon3w2l04XMMAdBt
-	ELSFjVCKi3EhzF78YkOCGpxvJDpdlYwzjnwmptpxucr3h+UzWZPqQg5LSEqWQtYxIGmJvyACm4q
-	qBKHoJf9MSqnnZRX7JuQijfxEi1QZRQ2rBsj5rqfc0Slb2V2t9r24SFpg/SUAa1c2wv+j6GxHf7
-	bAxM9IWfrmXKxBfEo5gi1tpf8NV3rBaseiQyqvUTVDAVVsPJcyzxgxwp86R7sbXiLQYAfkiBO7x
-	XVJu7NHLLvM1axqEoPsLwY4VL+b+G1Lsmm6vs6SyCl3ly15dS4X7ywJ7mojfg/Db7txhRjJDzCU
-	3pWzJ5WpIbxyYJxYNSo3wE1QzLAcI/W4hxz15FMwAVr7KRqmkHhh97VsNNnnB5fpLSoLYiOuvmc
-	DRNkeuw==
-X-Received: by 2002:a05:600c:154c:b0:4ad:5ec2:d3b3 with SMTP id 5b1f17b1804b1-4bb887f43d8mr654577105e9.1.1796051513701;
-        Mon, 30 Nov 2026 07:11:53 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm67217317f8f.20.2026.11.30.07.11.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 07:11:53 -0800 (PST)
-Message-ID: <32381389-f6ae-4a1e-b3ed-bcc445430a5a@6wind.com>
-Date: Mon, 30 Nov 2026 16:11:52 +0100
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bCvdyW33;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yERPxbbT
+Date: Mon, 30 Nov 2026 15:12:06 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796051528;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WtkVrhs4R6oUpXDvDN0HNgoYR1ZvFU/AEZqfUM5RRic=;
+	b=bCvdyW338h5CPfvt5FtnubO47Xxrh4620aPEz/cm7GCdQeZ2Rkgqv3MDPIoN81tui1NeXo
+	si9wYbCHzAjIvE+j1UugpPgiqEWKhsvfi9rJxB7e+hGCCrDyWpkDofIoEVIbTGbDbMBLmK
+	aA1A3tse+aLv9qD6kSSxNH/jx1AkwbGx0sCqBLi1JFPF0MleJUnERoi7NE6McYCcu7U9rH
+	h2emWjNTpU/KPBA0h3CI91ZYX33Erg47XHaxITcxS3/m61Vr+nblF9A2ShsuMDf7p/6AVv
+	2s8LC/3JfTuW5N5VUb/RlWhG0VifKO9Us0okQJX+66JUDZFdflVvuZTSaAmZrA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796051528;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WtkVrhs4R6oUpXDvDN0HNgoYR1ZvFU/AEZqfUM5RRic=;
+	b=yERPxbbTKQVgdkrYsIDBJFyMUu+BAMQ2K6v4ZsXh6Ol2gpe6vf2REc/N6CzixXT0LzCbEr
+	k2mF4/6S9IycP2AQ==
+From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh_=28Schneider_Electric=29?=
+ <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] rtc: test: Remove test_rtc_lib.c
+Cc: thomas.weissschuh@linutronix.de, Thomas Gleixner <tglx@kernel.org>,
+ Cassio Neri <cassio.neri@gmail.com>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261130-time-time64-to-tm-v3-4-f68748ad4118@linutronix.de>
+References: <20261130-time-time64-to-tm-v3-4-f68748ad4118@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,86 +79,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH net] vrf: pull the full IPv4 header on xmit
-To: Xiang Mei <xmei5@asu.edu>, David Ahern <dsahern@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, co+bfd69dd4e073f1e9@bugs.sh
-References: <20261129013404.3192386-1-xmei5@asu.edu>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <20261129013404.3192386-1-xmei5@asu.edu>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-ID: <179605152621.1190409.17334813964600271371.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Le 29/11/2026 à 02:34, Xiang Mei a écrit :> A frame sent on a VRF device with
-AF_PACKET carries an IPv4 header
-> written by the user.  vrf_process_v4_outbound() makes sure the first 20
-> bytes are there, but never checks that the packet is as long as the
-> header says it is (ihl * 4).
-> 
-> With a transport-mode ESP SA, xfrm4_transport_output() strips ihl * 4
-> bytes from the front of the packet.  If the packet is shorter than that,
-> skb->len wraps around to ~4G and ESP walks off the end of the
-> scatterlist.  An unprivileged user can do this inside a user + net
-> namespace:
-> 
->   Oops: general protection fault, probably for non-canonical address ...
->   KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
->   RIP: 0010:scatterwalk_ffwd (crypto/scatterwalk.c:191)
->   Call Trace:
->    crypto_authenc_encrypt (crypto/authenc.c:201)
->    crypto_aead_encrypt (crypto/aead.c:91)
->    esp_output_tail (net/ipv4/esp4.c:600)
->    esp_output (net/ipv4/esp4.c:675)
->    xfrm_output_resume (net/xfrm/xfrm_output.c:562 net/xfrm/xfrm_output.c:597)
->    xfrm_output (net/xfrm/xfrm_output.c:656 net/xfrm/xfrm_output.c:837)
->    __xfrm4_output (net/ipv4/xfrm4_output.c:28)
->    xfrm4_output (./include/linux/netfilter.h:314 net/ipv4/xfrm4_output.c:33)
->    vrf_ip_local_out (./include/net/dst.h:471 drivers/net/vrf.c:485)
->    vrf_xmit (drivers/net/vrf.c:537 ... drivers/net/vrf.c:568)
->    dev_hard_start_xmit (net/core/dev.c:4084)
->    __dev_queue_xmit (net/core/dev.c:5101)
->    packet_xmit (net/packet/af_packet.c:274)
->    packet_sendmsg (net/packet/af_packet.c:3209)
->    __sock_sendmsg (net/socket.c:818)
->    __sys_sendto (net/socket.c:2283)
->    __x64_sys_sendto (net/socket.c:2286)
->    do_syscall_64 (arch/x86/entry/syscall_64.c:89)
->    entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
->   Kernel panic - not syncing: Fatal exception in interrupt
-> 
-> Drop the frame unless all ihl * 4 header bytes are present, the same
-> check ip_rcv_core() does for received packets.
-ip_rcv_core() also rejects a header with ihl < 5. It would be nice to add the
-same check here to ensure the IP header validity.
+The following commit has been merged into the timers/core branch of tip:
 
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 193125dbd8eb ("net: Introduce VRF device driver")
-> Reported-by: co+bfd69dd4e073f1e9@bugs.sh
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> ---
->  drivers/net/vrf.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
-> index 79d433f49f80..9453c26aca97 100644
-> --- a/drivers/net/vrf.c
-> +++ b/drivers/net/vrf.c
-> @@ -496,7 +496,8 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
->  	struct net *net = dev_net(vrf_dev);
->  	struct rtable *rt;
->  
-> -	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
-> +	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)) ||
-> +	    !pskb_may_pull(skb, ETH_HLEN + ip_hdr(skb)->ihl * 4))
->  		goto err;
->  
->  	ip4h = ip_hdr(skb);
+Commit-ID:     f21571ed8908094d4d1c15271487475e02864496
+Gitweb:        https://git.kernel.org/tip/f21571ed8908094d4d1c15271487475e028=
+64496
+Author:        Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@=
+linutronix.de>
+AuthorDate:    Mon, 30 Nov 2026 15:20:50 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 30 Nov 2026 16:08:42 +01:00
 
+rtc: test: Remove test_rtc_lib.c
+
+Now that rtc_time64_to_tm() is only a thin wrapper around time64_to_tm()
+the dedicated test is not necessary anymore. time64_to_tm() is already
+tested with a similar test in kernel/time/time_test.c
+
+Remove it.
+
+Signed-off-by: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weissschuh@=
+linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Cassio Neri <cassio.neri@gmail.com>
+Link: https://patch.msgid.link/20261130-time-time64-to-tm-v3-4-f68748ad4118@l=
+inutronix.de
+---
+ drivers/rtc/Kconfig        |   9 +---
+ drivers/rtc/Makefile       |   2 +-
+ drivers/rtc/test_rtc_lib.c | 106 +------------------------------------
+ 3 files changed, 117 deletions(-)
+ delete mode 100644 drivers/rtc/test_rtc_lib.c
+
+diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
+index 73ec923..3fd586a 100644
+--- a/drivers/rtc/Kconfig
++++ b/drivers/rtc/Kconfig
+@@ -96,15 +96,6 @@ config RTC_DEBUG
+ 	  Say yes here to enable debugging support in the RTC framework
+ 	  and individual RTC drivers.
+=20
+-config RTC_LIB_KUNIT_TEST
+-	tristate "KUnit test for RTC lib functions" if !KUNIT_ALL_TESTS
+-	depends on KUNIT
+-	default KUNIT_ALL_TESTS
+-	help
+-	  Enable this option to test RTC library functions.
+-
+-	  If unsure, say N.
+-
+ config RTC_NVMEM
+ 	bool "RTC non volatile storage support"
+ 	select NVMEM
+diff --git a/drivers/rtc/Makefile b/drivers/rtc/Makefile
+index 46f1a0f..51e2ca2 100644
+--- a/drivers/rtc/Makefile
++++ b/drivers/rtc/Makefile
+@@ -15,8 +15,6 @@ rtc-core-$(CONFIG_RTC_INTF_DEV)		+=3D dev.o
+ rtc-core-$(CONFIG_RTC_INTF_PROC)	+=3D proc.o
+ rtc-core-$(CONFIG_RTC_INTF_SYSFS)	+=3D sysfs.o
+=20
+-obj-$(CONFIG_RTC_LIB_KUNIT_TEST)	+=3D test_rtc_lib.o
+-
+ # Keep the list ordered.
+=20
+ obj-$(CONFIG_RTC_DRV_88PM80X)	+=3D rtc-88pm80x.o
+diff --git a/drivers/rtc/test_rtc_lib.c b/drivers/rtc/test_rtc_lib.c
+deleted file mode 100644
+index 0eebad1..0000000
+--- a/drivers/rtc/test_rtc_lib.c
++++ /dev/null
+@@ -1,106 +0,0 @@
+-// SPDX-License-Identifier: LGPL-2.1+
+-
+-#include <kunit/test.h>
+-#include <linux/rtc.h>
+-
+-/*
+- * Advance a date by one day.
+- */
+-static void advance_date(int *year, int *month, int *mday, int *yday, int *w=
+day)
+-{
+-	*wday =3D (*wday + 1) % 7;
+-
+-	if (*mday !=3D rtc_month_days(*month - 1, *year)) {
+-		++*mday;
+-		++*yday;
+-		return;
+-	}
+-
+-	*mday =3D 1;
+-	if (*month !=3D 12) {
+-		++*month;
+-		++*yday;
+-		return;
+-	}
+-
+-	*month =3D 1;
+-	*yday  =3D 1;
+-	++*year;
+-}
+-
+-/*
+- * Check every day in specified number of years interval starting on 1970-01=
+-01
+- * against the expected result.
+- */
+-static void rtc_time64_to_tm_test_date_range(struct kunit *test, int years)
+-{
+-	/*
+-	 * years	=3D (years / 400) * 400 years
+-	 *		=3D (years / 400) * 146097 days
+-	 *		=3D (years / 400) * 146097 * 86400 seconds
+-	 */
+-	time64_t total_secs =3D ((time64_t)years) / 400 * 146097 * 86400;
+-
+-	int year	=3D 1900;
+-	int month	=3D 1;
+-	int mday	=3D 1;
+-	int yday	=3D 1;
+-	int wday	=3D 1; /* Jan 1st 1900 was a Monday */
+-
+-	struct rtc_time result;
+-	time64_t secs;
+-	const time64_t sec_offset =3D RTC_TIMESTAMP_BEGIN_1900 + ((1 * 60) + 2) * 6=
+0 + 3;
+-
+-	for (secs =3D 0; secs <=3D total_secs; secs +=3D 86400) {
+-
+-		rtc_time64_to_tm(secs + sec_offset, &result);
+-
+-		#define FAIL_MSG "%d/%02d/%02d (%2d, %d) : %lld", \
+-			year, month, mday, yday, wday, secs + sec_offset
+-
+-		KUNIT_ASSERT_EQ_MSG(test, year - 1900, result.tm_year, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, month - 1, result.tm_mon, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, mday, result.tm_mday, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, yday, result.tm_yday, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, 1, result.tm_hour, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, 2, result.tm_min, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, 3, result.tm_sec, FAIL_MSG);
+-		KUNIT_ASSERT_EQ_MSG(test, wday, result.tm_wday, FAIL_MSG);
+-
+-		advance_date(&year, &month, &mday, &yday, &wday);
+-	}
+-}
+-
+-/*
+- * Checks every day in a 160000 years interval starting on 1900-01-01
+- * against the expected result.
+- */
+-static void rtc_time64_to_tm_test_date_range_160000(struct kunit *test)
+-{
+-	rtc_time64_to_tm_test_date_range(test, 160000);
+-}
+-
+-/*
+- * Checks every day in a 1000 years interval starting on 1900-01-01
+- * against the expected result.
+- */
+-static void rtc_time64_to_tm_test_date_range_1000(struct kunit *test)
+-{
+-	rtc_time64_to_tm_test_date_range(test, 1000);
+-}
+-
+-static struct kunit_case rtc_lib_test_cases[] =3D {
+-	KUNIT_CASE(rtc_time64_to_tm_test_date_range_1000),
+-	KUNIT_CASE_SLOW(rtc_time64_to_tm_test_date_range_160000),
+-	{}
+-};
+-
+-static struct kunit_suite rtc_lib_test_suite =3D {
+-	.name =3D "rtc_lib_test_cases",
+-	.test_cases =3D rtc_lib_test_cases,
+-};
+-
+-kunit_test_suite(rtc_lib_test_suite);
+-
+-MODULE_DESCRIPTION("KUnit test for RTC lib functions");
+-MODULE_LICENSE("GPL");
