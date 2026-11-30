@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024961;
-	b=BowZ7bfitws3HbWMQ95/Pvf1CwmR5yZQ8x7JzFzv1UtxZTqqdk2V3RtAgoWl21nldkta
-	 YEaq7+nQMn0itwPYiJI0KJPmMEqgblqbCPqaIiERQ+MNSuiFx7zjOVUSKyBe97ShgwNvd
-	 uwmPkSCcJ8RKfjUmM88xL6vA7Vf38ThEWCD3qxlpehC34KWSkE/GspSfLAkBadcLmPnKn
-	 ZdO8oVRejqT00ZEgJiAnhIcRi2HIL26BodQemMfpVIgYSLh57NWOKYfLHxs4aS9qLKzwv
-	 BiOS/1+F6FrnwkLf/rQMGJ0/A5p1LWcKTmiMnNA8+BFL5JhkdbNuycT4iRHUEg2XmAw==
+	t=1796024974;
+	b=ba8zbOZ9QPwfld144PAn4PHFZTwXA7Ui5viJTeF04btMsmNMfItVm4F4CLAVTF84szOZ
+	 vdx8uA1i2+mAFYv6SQO+J35LMqBNVQUrVc/QU3giu2aDmupn7i2VbvIJQQIEpQqu0acpz
+	 fRdrKvMYqatv9K2ycec/xg9Ls6foD0qQDJfOCrXbNNKf08U9BlUc8sIGjclp0YbKUv35a
+	 r8VjvPId27L6qkd10GOxcK5TQHcYhyNRxgkAXP1/4GtqhHwbYxaB7/iwrosqwWlq5bv+C
+	 udzC/LilFYKxs+l/QsVnuFoLetgipovgs7+v85Z8ZPCPgWZS+F84cV3G0EgMCALF1yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024961;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=;
-	b=kbRwhbIOF50//xX/r8/bL9R9jfMD/XL3yoYe0SKkVs/XLTpG6UTstuoky2scoyQtGrhE
-	 r22uu914XkDEXEMVmccCAQjHJW+HzM7OXt6xqH8YQiONq/njWfRywlh+1OJO1nSt3X2XO
-	 1iqdNCprRKo5CxSZpXIDRStxN2tOTFqLOl3AoEfSEzmndDolq4CC0EqxRCcqqAbHe2iQC
-	 uYB+WhB3uDnhng6nsl3/u8N8kkRX6BvFaZEU50FCxNLlF5friRdYIzPss/R5qMn+akhWO
-	 yFu/HwxyDbEdQovILL8CMyBTYrcXaZVs5WNbKoXDPvLkoiS8+clQU64T1OcP6iEcdVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024974;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=w9sQogtl9vHaYS0cMLn2kmXFQpS543Xqpjf9OkRMElg=;
+	b=oc9FOILomvcssHqvwq1DYfPJrNTb2REOPPIZa0qZExU9azYmojUGuhLqBWxsIxL/cuOB
+	 5rzz+rIXNWkM0pxmH2CspcMmSlGCb45+I+X6wymYwg2E4x2+Cog6m8XB7v6Okq9rDY8ou
+	 1sPyV4noiB+P6jKwOufLLRTLfg5IGZ8poXAPjK8nuaBkfYInuh/F8RXHkzsyfoBe78p5o
+	 C/KdEriCONA/LXmqAUK7rUVsq+apRtyWtmAw3O0xtSIKdJ/Du4HteU2cV71pwu5UDDfQJ
+	 HO6qzbNUbz/Spl56YMpGCbNyhRikmkO6/5MKGuawOfVmCsFsyaZd0jeZwMtn32DQJRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya6hLtAC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="bmvDk/Tx";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1AF606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5DFE606A31C;
+	Mon, 30 Nov 2026 07:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5DFE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ya6hLtAC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAE1F000C1;
-	Mon, 30 Nov 2026 07:49:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796024960;
-	bh=itMvXpZARcxMn2QYKFtNxNrfB0jquHmLMeQh0Bf1orQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ya6hLtACenEG0Oz51q9epKD/pCwo1Knnpy2yBX/UxAWoYIyUrXS1kjTyCu2EYSsBd
-	 +I3ZLD41sEO16Cq3rq4ZP73jui3HEqi9NnNqpi1/HgcMTyD/8n31euEUSMHU9dnsPJ
-	 3HmFmQBcQkmFXOsbtWju8BYBUSjOYj1qPIUMapvqChpsLbggbga0aJKp/k3BO+xw5W
-	 6ShHoTjktEdUoA5iQnyXXV2mGms3GqY50W8WbrT0JLIQ0upZ9OQhIt16p6jrnSI5FG
-	 CptCwEIxrbWr/1gRmnR/t5tqwTAQ4b9agRwK0PyK4gEzLE6prH9stExqrj7JGTZn+N
-	 AOe2VjcDiDevQ==
-From: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Chris Down <chris@chrisdown.name>
-Cc: Mike Rapoport <rppt@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	kexec@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	David Hildenbrand <david@kernel.org>,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] mm, kho: count KHO bootmem in CmaTotal and in zoneinfo's cma
-Date: Mon, 30 Nov 2026 09:49:13 +0200
-Message-ID: <179602494088.246013.16082861920715935273.b4-ty@b4>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796006500.git.chris@chrisdown.name>
-References: <cover.1796006500.git.chris@chrisdown.name>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bmvDk/Tx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=w9
+	sQogtl9vHaYS0cMLn2kmXFQpS543Xqpjf9OkRMElg=; b=bmvDk/TxA+r/RgjuMz
+	FANDCRdj8iR4RAdi2Ptu/vK0HIXkMERpP5k1POIG1eWsm+6tz/gZheSWwL3XNkev
+	jGODJ8mG9RpYkItCPv0eJWXW9ErzAdtwzz/H6d3DCxLUzCw9vsTYlz+sI4isl3eL
+	eYjkLaQ2YVtP+zG/z+3thNaEE=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAnyRddKg1rZ6j1IQ--.28115S2;
+	Mon, 30 Nov 2026 15:48:45 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: casey@schaufler-ca.com
+Cc: Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] smack: mediate file attribute syscalls
+Date: Mon, 30 Nov 2026 07:48:45 +0000
+Message-Id: <20261130074845.2537541-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <9cd7e2c5-22a0-45fc-ad41-56bac8bcbbeb@schaufler-ca.com>
+References: <20261128082823.3074924-1-shawnq1@163.com> <9cd7e2c5-22a0-45fc-ad41-56bac8bcbbeb@schaufler-ca.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,35 +65,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgAnyRddKg1rZ6j1IQ--.28115S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur4ftr1fZr18AF4DXry5Jwb_yoWrXFy3pF
+	90gasxKwn5JFW7Gr93KF17Z3ZY9F4xWrWUXF9F9F1xZ3WDJw1xKFyjv34jyF13Grn7uws0
+	qF4j9rnrWFn8A37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2T5dUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8R6-zWsNKl5hWAAA32
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Hello,
 
-On Sun, 29 Nov 2026 20:19:22 -0800, Chris Down wrote:
-> KHO bootmem is handed to the buddy allocator in MIGRATE_CMA pageblocks,
-> so its free pages show up in CmaFree, but two of the CMA counters leave
-> it out. CmaTotal in /proc/meminfo never includes it, and the cma line in
-> /proc/zoneinfo includes it after a cold boot but goes to 0 after a KHO
-> kexec.
-> 
-> Patch 1 counts bootmem in zone->cma_pages after a KHO kexec, as
-> kho_init() already does on a cold boot. Patch 2 then adds bootmem to
-> totalcma_pages after both kinds of boot.
-> 
-> [...]
+Thanks for the review. I added kernel-doc comments to both new hook
+functions, including their parameters and return value.
 
-Applied to liveupdate-7.5 branch of liveupdate/linux.git tree, thanks!
+Smack lacks the inode_file_getattr and inode_file_setattr hooks. As a
+result, file_getattr() and file_setattr() could bypass Smack's existing
+read and write checks. The patch implements both hooks with the same access
+checks as the existing getattr and setattr hooks.
 
-[1/2] kho: count bootmem in zoneinfo's cma after a KHO kexec
-      commit: 87e70b5804ca0a315fd9f1539eff7f3d09a02674
-[2/2] kho: count bootmem in CmaTotal
-      commit: 0ec4b690e8cd27e58764892d8889f0046fdb3bd1
+The reproducer runs as uid 1000 without capabilities and changes its Smack
+label to Subject. A stat() on /mnt/secret is denied, but file_getattr() on
+the same file succeeds. Subject can read the Control label but cannot write
+it. Yet file_setattr() clears flags on /mnt/control. Ordinary
+open() checks continue to be enforced. With the patch, denied calls return
+-EACCES, while permitted operations on /mnt/public still succeed.
 
-tree: https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux
-branch: liveupdate-7.5
+Tested source:  v7.3-23903-g7cd8495c0f162
+compiler:       gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
 
---
-Sincerely yours,
-Mike.
+The CONFIG_SECURITY_SMACK-enabled smack_lsm.o build completed with
+KCFLAGS=-Wframe-larger-than=1280. The kernel-doc check for both callbacks
+completed without warnings. The behavioral reproducer and console output
+are unchanged from v1:
+https://gist.github.com/shaos26/fbf8b7f663ee82593d7d41623aa2e2c4
+
+Fixes: defdd02d783c ("lsm: introduce new hooks for setting/getting inode fsxattr")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Changes in v2:
+- Add kernel-doc comments for both new Smack hooks.
+
+ security/smack/smack_lsm.c | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+
+diff --git a/security/smack/smack_lsm.c b/security/smack/smack_lsm.c
+index 3a4a33568297b..493d66f83e96a 100644
+--- a/security/smack/smack_lsm.c
++++ b/security/smack/smack_lsm.c
+@@ -1311,6 +1311,48 @@ static int smack_inode_getattr(const struct path *path)
+ 	return rc;
+ }
+ 
++/**
++ * smack_inode_file_getattr - Smack check for retrieving file attributes
++ * @dentry: file to retrieve filesystem attributes from
++ * @fa: attributes to get
++ *
++ * Returns 0 if access is permitted, an error code otherwise.
++ */
++static int smack_inode_file_getattr(struct dentry *dentry,
++				    struct file_kattr *fa)
++{
++	struct smk_audit_info ad;
++	struct inode *inode = d_backing_inode(dentry);
++	int rc;
++
++	smk_ad_init(&ad, __func__, LSM_AUDIT_DATA_DENTRY);
++	smk_ad_setfield_u_fs_path_dentry(&ad, dentry);
++	rc = smk_curacc(smk_of_inode(inode), MAY_READ, &ad);
++	rc = smk_bu_inode(inode, MAY_READ, rc);
++	return rc;
++}
++
++/**
++ * smack_inode_file_setattr - Smack check for setting file attributes
++ * @dentry: file to set filesystem attributes on
++ * @fa: attributes to set
++ *
++ * Returns 0 if access is permitted, an error code otherwise.
++ */
++static int smack_inode_file_setattr(struct dentry *dentry,
++				    struct file_kattr *fa)
++{
++	struct smk_audit_info ad;
++	struct inode *inode = d_backing_inode(dentry);
++	int rc;
++
++	smk_ad_init(&ad, __func__, LSM_AUDIT_DATA_DENTRY);
++	smk_ad_setfield_u_fs_path_dentry(&ad, dentry);
++	rc = smk_curacc(smk_of_inode(inode), MAY_WRITE, &ad);
++	rc = smk_bu_inode(inode, MAY_WRITE, rc);
++	return rc;
++}
++
+ /**
+  * smack_inode_xattr_skipcap - Skip the xattr capability checks?
+  * @name: name of the xattr
+@@ -5185,6 +5227,8 @@ static struct security_hook_list smack_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(inode_permission, smack_inode_permission),
+ 	LSM_HOOK_INIT(inode_setattr, smack_inode_setattr),
+ 	LSM_HOOK_INIT(inode_getattr, smack_inode_getattr),
++	LSM_HOOK_INIT(inode_file_getattr, smack_inode_file_getattr),
++	LSM_HOOK_INIT(inode_file_setattr, smack_inode_file_setattr),
+ 	LSM_HOOK_INIT(inode_xattr_skipcap, smack_inode_xattr_skipcap),
+ 	LSM_HOOK_INIT(inode_setxattr, smack_inode_setxattr),
+ 	LSM_HOOK_INIT(inode_post_setxattr, smack_inode_post_setxattr),
+-- 
+2.34.1
 
