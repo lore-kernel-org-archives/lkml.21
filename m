@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056280;
-	b=1oSrKVHtmJam9+4V6gSVGtA/MKZ2pknUxaQvn3yHzWcrwA9gTc7ffI/P82n03ESTIxVm
-	 5o+SqZJ6a1RUoILnE0nmz+b8PN4brkiyc8Mn0xcM5iSlqb+UHNyc77i7fvESyYPweDBvH
-	 4VmqWGX7H0ZpoC1d1mecHyCm7BqDs0TWz3IbaZAdEV03MpG2JfnqpsSo+5ZX2beyHhoUW
-	 iDLwAytE/1MNKKJzdAqDnZrRsQCsLLyN0w9kjs517t+NwS7G5EXH9AG2XwLOwASvsjopC
-	 z4XVvOzKBHj9yLWigWj+U6CdxvEKTyUyv8wWEnOQVdLsdK4yfAYInlRUgsH1EjERe6A==
+	t=1796056288;
+	b=vlJOewt2IFgXqU6DpcUFj2jKz928mT604+NtZLKM6la+cQ5B4nxyztBV4WzEz86Ztor4
+	 mvrT3MMY9dpFwzslefZ9Ltli9rM5x0XMhsXieR9VpzJA2GSP0ydArMzmjdUv+mrlL2oir
+	 NtPKbX9d2+NH9//3mdgjM6widk6hslqfMAiZs84qKsdzat9v5PChl246aQ6nwvJOqam4I
+	 5uS49u7XiyPJPrdzhutk63fFQrlTZ61cTjQDPy1giID8w6k9iWqA+EKxr87qNWouHCZQO
+	 a/OOIFLqvZ5hKfH9JX3yhbaKQiB1d9+qIdRNLZZiMfXR33/XhqpMZY8kPiIkVoAW6JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056280;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=VW3WED34LGsUsufb8Yw9IvbV9ZlmylxF2P/HkeopVdc=;
-	b=hw4T4R/k+5x+mtLkgOEud7eDCEyfwa0wxLN60C3mfFpV3O3GFCSzpgJP3I8iJfihGKiI
-	 /E2BkxsX3Xb7F0MubqsO0iCQk6qHElqMR+DAtuewmim3jx9lCUGTaTHq/odeLCl2c2+Ay
-	 iwjFSmuWPTqXgM1zHY2yLhQSadnO3lOuDPQLBege3O4F0L+j/+84DhoMCAyetPasntq3+
-	 I1n7HwaQibsqKJfpN+t+WtMKRfjX87It4ZTC8nsbvRIiu6Dt9VJqsoJxf1jml5X5VosOb
-	 w+P0zGl7+ak1gSTvWlBjiHClmvn97DAgY9WqPBWWVLRQKchRcBZbqSbZtOUrwT6OYhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056288;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aGP82qnTeIyCkes4by16/SHhblSuny5E/SnhzohyBIU=;
+	b=P8dhh3fHrh3R2hUyBN292hzf19a62WOO8IBhW768mwbgI0QeI3BajKX/3Ky08aeWgnNz
+	 eqirBO7T5S7o/V5hQ2k/IlIXwAbbY0oYTzFTZYOLySTah1ZXjeY96aJHEcxy3gX71RKPb
+	 UuZHTuT4QHY3ZzLUc2jw+vleoDYX8redCsTlhom1iEg5yK2Fb7zbwF/GlYncUu6xYFxC1
+	 llEQIHVmtxUEjyRL2Vl2bN8UU1HZkpmtzmCynfoSA8yDt+RXo2Zr24iHueqAMcoN2lOuy
+	 iH53c4T8ksdn5qxzfh2l7LvY9Bh1/Cf4k+7+yk7KGhXsn5mBnRRIMwRGn9B6LzXQGRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=E4Ap4roR;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAuupd94;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEE0606A31C;
-	Mon, 30 Nov 2026 16:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EEE0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 593F2606A325;
+	Mon, 30 Nov 2026 16:31:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=E4Ap4roR
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id CD2211A0A63;
-	Mon, 30 Nov 2026 16:31:11 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id A9A9220027;
-	Mon, 30 Nov 2026 16:31:09 +0000 (UTC)
-Date: Mon, 30 Nov 2026 11:31:08 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Song Liu <song@kernel.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Keep preemption disabled until the recursion
- bit is cleared
-Message-ID: <20261130113108.293e4d1d@gandalf.local.home>
-In-Reply-To: <awymd-hlDBuj_JRD@gmail.com>
-References: <20261113011333.20813-1-kmehltretter@gmail.com>
-	<20261124111425.487a2ec8@gandalf.local.home>
-	<awymd-hlDBuj_JRD@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bAuupd94
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6589D1F00896;
+	Mon, 30 Nov 2026 16:31:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796056287;
+	bh=aGP82qnTeIyCkes4by16/SHhblSuny5E/SnhzohyBIU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bAuupd94B0zhMvqlwI3goDIlYJWsr8jneonC/bIunAi8o/BIdRoTEpzVHKpP8/rkB
+	 Oxkx9RGWJbvQMO/4vJooLwwlifLJHLhKYvbHqOPbT2gvit5lnasFGakUG0xA3zFrh4
+	 83UiZYSHkByztdQNwSYUkmev7q5Wr2PN9zYs2HxcFjgFh+3s2ILmisrn+iKHQTW4mK
+	 YcP99g6AY/xpGspLIug3GnM8cKjLlc7k8NB7TTMUDF9GqWF3cQCzraHwEpzwoY+52b
+	 qnp1ygxf7kdXk60d/eLIMu+q1BIc0Iwx20EUXIpAZ/14nqJ8bDTXoPPY/Tb0HP1hiE
+	 YdXUtHgrY/R2w==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: acourbot@nvidia.com,
+	aliceryhl@google.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	lossin@kernel.org,
+	gary@garyguo.net,
+	nova-gpu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] gpu: nova-core: minor NovaCoreApi cleanup
+Date: Mon, 30 Nov 2026 17:31:22 +0100
+Message-ID: <20261130163122.603740-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111161935.750047-1-dakr@kernel.org>
+References: <20261111161935.750047-1-dakr@kernel.org>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,63 +68,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ubim8s4r99yuruydn7fu5k36b6uyr6ic
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: A9A9220027
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/tHZV0PixzRF0wyrtdgrxqtxgtiND4fuw=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=VW3WED34LGsUsufb8Yw9IvbV9ZlmylxF2P/HkeopVdc=; b=E4Ap4roRQzo+3RsfKGmxhMI2JkHGd7qZXqELPSsfZbQa3vROgWxDjDfHDYgUL4Nsr0dQnnH1aNL99cPtNfigOhhiUC37L25thXlkTTkeEVOArbuBM7ptANpfKnHdNnujl+v3w2YpvGjsNx28+BUhTnbYxBQS8N/vhD5KowOftDQ=
-X-HE-Tag: 1796056269-412570
-X-HE-Meta: U2FsdGVkX19/w2cCWyqLi+E9ORRuDFqYz1S7Bn9aFNKLn1qRE79Zj3RIUDFTKZvQekQoRA0gbId5KDKDrNlTVkl1lKCTnkgs+oCAyiDzKcCxZzpU4OBTzmXJtnXm1+4DiNt1l6VAFHXKmKoxW+/GJcb6Mh+YYzFVAAkirve1/vz+o3rc1540lUX1vHNv5bWKc1R41RMX87COVbaK0sYHkbyTWtCjHZeOVco4N3MdmRQO/z7iPsPCoqj4Ai2mXLrqZ8275r6poQEEuVKwpEH5v3SpYnKVw9RnJZIF+l992cPRdYqvCPkNOS2dir0pAe1+AXnqOYpwLYDZ+baX0njVijYOZrFqZiUO
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, 29 Nov 2026 23:34:57 +0100
-Karl Mehltretter <kmehltretter@gmail.com> wrote:
+On Wed, 11 Nov 2026 17:19:02 +0100, Danilo Krummrich wrote:
+> [PATCH v2 1/2] gpu: nova-core: minor NovaCoreApi cleanup
 
-> Would you rather drop the patch, or go with one of these?
-> 
->   1. Send the partial fix above as v2 (keeps your check, fixes >99%,
->      leaves the two short interrupt windows).
->   2. Reorder as in my patch using small noinstr helpers for the count
->      updates (closes both windows, objtool checks noinstr on x86, loses
->      the runtime check, adds a helper call).
+Applied, thanks!
 
-Why are disabling preemption before the checks anyway. It's not the checks
-that are causing the issue, it's the setting of the bits themselves.
+  Branch: drm-rust-next
+  Tree:   https://gitlab.freedesktop.org/drm/rust/kernel.git
 
-Why not this patch which disables preemption *before* setting the bits,
-which should give you the same results?
+[1/2] gpu: nova-core: minor NovaCoreApi cleanup
+      commit: 304a8a570af6
+[2/2] gpu: nova-core: use pin-init self-referential support
+      commit: e55a991e09e3
 
--- Steve
+      [ Expand the commit message to explain lifetime variance constraints.
+        - Danilo ]
 
-diff --git a/include/linux/trace_recursion.h b/include/linux/trace_recursion.h
-index e6ca052b2a85..95c3a066dab7 100644
---- a/include/linux/trace_recursion.h
-+++ b/include/linux/trace_recursion.h
-@@ -149,12 +149,12 @@ static __always_inline int trace_test_and_set_recursion(unsigned long ip, unsign
- 		}
- 	}
- 
-+	preempt_disable_notrace();
-+
- 	val |= 1 << bit;
- 	current->trace_recursion = val;
- 	barrier();
- 
--	preempt_disable_notrace();
--
- 	return bit;
- }
- 
-@@ -163,9 +163,9 @@ static __always_inline int trace_test_and_set_recursion(unsigned long ip, unsign
-  */
- static __always_inline void trace_clear_recursion(int bit)
- {
--	preempt_enable_notrace();
- 	barrier();
- 	trace_recursion_clear(bit);
-+	preempt_enable_notrace();
- }
- 
- /**
+The patches will appear in the next linux-next integration (typically within 24
+hours on weekdays).
+
+The patches are queued up for the upcoming merge window for the next major
+kernel release.
