@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002011;
-	b=D1KEqFN4p9yLIrjCZPvv9p81Wc0V/NEodgyxlmMdyHvXJU12JmGniY25a3bhk6Kt/tnu
-	 GIJNGu0KzDzhqy0BhnGM/tzU9XaEoQWY7X3HtmV5tf93rq8y9Urb8x+Hx0lvpyIYvjY3m
-	 u+8h2GN5zb24obRd0VrhqJD3TsOgN/d7Ms+gP9ovD694HeCe6KvUNx88483hR3pyk8e5r
-	 /oNFO3PPw1QYZInjLJ1IQasGqnS0N434S+g3FyrTFxDB1FJdm0dVvynlsOPYNmxZjbwLB
-	 WoE5uLwjY8nzJAYCf3HwOtB+zc/yqu8FuyCbWSDKiQldDr/zVNrls6ThpFV6SqCPwGw==
+	t=1796002103;
+	b=NziMuXs59gSrizPWuXG8QYh+tjsgA3u5qpS9Bd73M1+a0vxWgifB0WyWQkYdrFJn8aoD
+	 eLK4r2FjOH1fGCpqWRFMmV6pAwuDC+5vaUd2ZeipjFP/HmBsSgnzubsmYXhqyc4l99JNi
+	 wGomaE/TIYiR/jtHNnYki6fgo8uz8SQUSJuhwYJlRFVsXpJ/F5dokznZcYTYKxnI6SDqJ
+	 4a6PZCZ9iyyOGA9qrZzymLMRSCtxsDclD/SWGUyZQlYpZgzeyAtgVHMuYDKW620xm9oRK
+	 uLmNCl8q7S36CxKi9NtXFly8UZ58hezFt+jkTDsL12oxcoYeQWF7MdpoVr83HvWKBsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002011;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nu0JjaMUNddHT8QpzlNxBu7dAinaiWuk8AB2sKp6zLA=;
-	b=V2RHDQawpaxo50QIs3NFBnJwt8k7BlbAmFZRc02X7cGl2PkQQTSyawUmqlHDZzP2cRmh
-	 tsoE0Vb8gU+tYPRbkQKiep0sEfihf72MNFE2drnPlLud4y1darbHsMkjwTuGePBVdjvub
-	 KuWM3fHY7d5czMNZE55egctc9+eTVEw+0D4ZbZUDoMMB/jRsaEXCaIiC8c2VUjv190XAK
-	 tYdsRJDiGUjpLkHviPvtmDXS80VsjM/vxJ4T8aRZljtye6joalhXFUIpOGigkqsSYBkzL
-	 SbH+C/C1AooDXP+Zj7TsemzOCUw/5ghlD6Sp+EpZ4kvcMKqxc6Urydp+68OP88sdUOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002103;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=I7eWPJzXWAJ1OiptHyT5SHee3R9WaxnUHtTaJRbMphE=;
+	b=nYyH5TOXD8yreaC/ZcH9ERcfKwu71oAiVXcYRR00jjTeXc/622ZWqXeEKr8Qf/YnP2Pd
+	 VPhJs9ZWOQxhbQrOc8l4OihkimmIRMPsVqv/7la27mthoNI+QFSc/8cfh1amW5zcaKiOW
+	 FF1plxMx9hylFuw4XZ7N1h+RNmBxGkhbC9Onjy7dRC6eG9xoR2TkHeZtjFGxw4Q52/97V
+	 UOaxfXUzOVj7S5sFNXasvn//CKfGcJPaqneZDjZe5inqglpGdJAfDG6fVZ0XiYLiMhNc1
+	 wYP3NUroOa/dmUMGauhCVRwnKUrQdtABD9lgvJDUwFaq+kdmlDewfIxg/4HCwSe6kGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPjGyXRM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=L5ec0nIq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA4C606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19253606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hPjGyXRM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E71D1F0089B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:26:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796002011;
-	bh=nu0JjaMUNddHT8QpzlNxBu7dAinaiWuk8AB2sKp6zLA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hPjGyXRMtmuXcDFzUqoUi2qnNEaeg5sHmK6xh5jNullob2LyxIqsDU8Mf5Lp1Lz5T
-	 BBGTroGBfsOiaH+omYiCkAW56GXQULZ6z6tT4TR/8YvwZyjR4mdCcDyGmc14mfEkVH
-	 jdxpGs43UtWwnZDkM2+m+kFAIP8c0Obm7Xy4rGOYJZbfc1M1QH8jiXhqGVTDwnJ2t5
-	 /qX5Af8LnKrpFw26WeW3jBJBLT5/TLQQC0K9iYzLRBY7GpjVfEQ1pucNeea0C7B5Y1
-	 lhGYZd5QonU9pFAAwqHWAnWkY+eqshR3LXG/5fyjRDF+RqiQ6mJ6YNoqioPc4WxJys
-	 8O+7M66eyTiaA==
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490d59c3edaso6717597f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:26:51 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF8lIayovwIqTX//Pvdt3sy5Jfyug66ACC4FZhy2fmjqUCrJ/KtOjKmfqJICmwY6uxA3jZK1HuZI9acgOQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Qb6kLOLmT0dCx+pmBhrHWgmVx8yjKLY/ATXvCnVRDgBudrSp4
-	4EMdSd431lY0FCKbTTDGOOAfHWnvbLK2WzoX/aJR347X3BEIpSe9DIF+HCBwCM+WZ761+644BJg
-	KtEhlMc7mQnCXS/I/dllc0tAMjDN9Kq4=
-X-Received: by 2002:a05:6000:1acc:b0:4a7:a8f:5297 with SMTP id
- ffacd0b85a97d-4aa57b91bbcmr69171071f8f.19.1796002009747; Sun, 29 Nov 2026
- 17:26:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=L5ec0nIq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69C51F000C1;
+	Mon, 30 Nov 2026 01:28:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796002101;
+	bh=I7eWPJzXWAJ1OiptHyT5SHee3R9WaxnUHtTaJRbMphE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=L5ec0nIqqbHfgY6sZxOH2B/omtzqLLBWFqElESvivMjvNtsF8K5K7MObU0q5tE9Bs
+	 zo0PYmjJ+vvVH2TyUSSMV4I5Zjy8l0Y2DZKjbgoefqLnCVqE1NT3Bl8FfCWz4Ixn3+
+	 FnH+rIjIZfHRqRwpBvBOwGlwN10TN0WPqLWctLG4=
+Date: Sun, 29 Nov 2026 17:28:21 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Egor Shalashnov <shalasheg@gmail.com>
+Cc: linux-mm@kvack.org, dennis@kernel.org, tj@kernel.org, cl@gentwo.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] percpu_ref: replace the global switch lock with
+ hashed locks
+Message-Id: <20261129172821.ff27377465a4a3c939155ece@linux-foundation.org>
+In-Reply-To: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
+References: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,120 +56,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org> <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
- <awujpqBwzap2_nF4@inochi.infowork>
-In-Reply-To: <awujpqBwzap2_nF4@inochi.infowork>
-From: Guo Ren <guoren@kernel.org>
-Date: Mon, 30 Nov 2026 09:26:37 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
-X-Gm-Features: Aa3M54pw_DpPju80yBKh4i6c_Psld7S8kWqatkhCE7ZVNIpvlTUQeD_fRX1UT-g
-Message-ID: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
-Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
- csky,c900-aclint-sswi compatible
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Inochi Amaoto <inochiama@outlook.com>, Samuel Holland <samuel.holland@sifive.com>, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Chen Wang <chen.wang@linux.dev>, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-csky@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 12:03=E2=80=AFPM Inochi Amaoto <inochiama@gmail.com=
-> wrote:
->
-> On Sun, Nov 29, 2026 at 03:25:21AM +0000, GUO Ren (XuanTie) wrote:
-> > Add the "csky,c900-aclint-sswi" compatible for the XuanTie C9XX SSWI
-> > device. The "thead,c900-aclint-sswi" compatible is deprecated.
-> >
-> > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
-> > ---
-> >  .../bindings/interrupt-controller/thead,c900-aclint-sswi.yaml         =
-| 4 +++-
-> >  1 file changed, 3 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/interrupt-controller/the=
-ad,c900-aclint-sswi.yaml b/Documentation/devicetree/bindings/interrupt-cont=
-roller/thead,c900-aclint-sswi.yaml
-> > index 0b34ed5b4639..edaf3af49912 100644
-> > --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900=
--aclint-sswi.yaml
-> > +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900=
--aclint-sswi.yaml
-> > @@ -18,13 +18,15 @@ description:
-> >
-> >    Following variants of the SSWI ACLINT supported, using dedicated
-> >    compatible string
-> > -  - THEAD C900
-> > +  - THEAD C900 (deprecated)
-> >    - MIPS P8700
-> > +  - C-SKY C900
-> >
-> >  properties:
-> >    compatible:
-> >      oneOf:
-> >        - enum:
-> > +          - csky,c900-aclint-sswi
-> >            - mips,p8700-aclint-sswi
-> >            - spacemit,k3-aclint-sswi
-> >        - items:
-> >
-> > --
-> > 2.43.0
-> >
->
-> Hi Guo,
->
-> Since T-HEAD C900 is marked as deprecated, is it better to also mark the
-> compatible thead,c900-aclint-sswi as deprecated.
-Yes, I would put below in the next version:
+On Mon, 30 Nov 2026 02:43:26 +0300 Egor Shalashnov <shalasheg@gmail.com> wrote:
 
---- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-acl=
-int-sswi.yaml
-+++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-acl=
-int-sswi.yaml
-@@ -18,8 +18,9 @@ description:
+> Currently, percpu_ref uses the global percpu_ref_switch_lock to
+> protect the mode switching operation. When multiple percpu_ref
+> perform mode switching at the same time, the lock may become a
+> performance bottleneck.
+> 
+> This patch introduces a hashed array of 64 cacheline-separated
+> spinlocks to fix this issue without introducing a separate
+> spinlock for each percpu_ref.
+> 
+> The contention was observed during full-volume discard in a
+> thin-provisioning implementation in an out-of-tree module.
+> Logical regions are processed concurrently, each requiring its
+> reference to be killed, drained, and reinitialized after processing
+> discard. Reinitialization also clears the per-CPU counters while
+> holding the switch lock.
+> 
+> In module-local fio discard benchmarks with 128 jobs, one pinned
+> to each logical CPU, the 64-lock implementation gave the following
+> completion times in seconds:
+> 
+> Volume (TB)    Global    Hash64    Speedup
+>           1     3.393     0.722      4.70x
+>           2     5.039     1.399      3.60x
+>           4     8.705     1.471      5.92x
+>           8    16.955     2.834      5.98x
+>          16    34.056     4.997      6.82x
+>          32    67.177     9.467      7.10x
+>          64   134.081    20.311      6.60x
+>         128   263.881    40.135      6.57x
+>         256   543.297    83.590      6.50x
 
-   Following variants of the SSWI ACLINT supported, using dedicated
-   compatible string
--  - THEAD C900
-+  - THEAD C900 (deprecated)
-   - MIPS P8700
-+  - C-SKY C900
+Thanks, lgtm.
 
- properties:
-   compatible:
-@@ -27,10 +28,15 @@ properties:
-       - enum:
-           - mips,p8700-aclint-sswi
-           - spacemit,k3-aclint-sswi
-+      - items:
-+          - enum:
-+              - sophgo,sg2044-aclint-sswi
-+          - const: csky,c900-aclint-sswi
-       - items:
-           - enum:
-               - sophgo,sg2044-aclint-sswi
-           - const: thead,c900-aclint-sswi
-+        deprecated: true
-       - items:
-           - enum:
-               - anlogic,dr1v90-aclint-sswi
-@@ -82,7 +88,7 @@ examples:
-   - |
-     //Example 1
-     interrupt-controller@94000000 {
--      compatible =3D "sophgo,sg2044-aclint-sswi", "thead,c900-aclint-sswi"=
-;
-+      compatible =3D "sophgo,sg2044-aclint-sswi", "csky,c900-aclint-sswi";
-       reg =3D <0x94000000 0x00004000>;
-       #interrupt-cells =3D <0>;
-       interrupt-controller;
+> --- a/lib/percpu-refcount.c
+> +++ b/lib/percpu-refcount.c
+> @@ -1,12 +1,15 @@
+>  // SPDX-License-Identifier: GPL-2.0-only
+>  #define pr_fmt(fmt) "%s: " fmt, __func__
+>  
+> +#include <linux/cache.h>
+> +#include <linux/hash.h>
+>  #include <linux/kernel.h>
+>  #include <linux/sched.h>
+>  #include <linux/wait.h>
+>  #include <linux/slab.h>
+>  #include <linux/mm.h>
+>  #include <linux/percpu-refcount.h>
+> +#include <linux/spinlock.h>
 
---=20
-Best Regards
- Guo Ren
+I'll slip a #include <linux/log2.h> in here and I'll queue this for
+test and more review.
+
