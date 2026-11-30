@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048154;
-	b=ugemDbofU6GDaIjYZilqwAeKG5w3V/JgeZBzr9zAnCM/+nAaKoYg6isnzP/d4Ih4Rg8h
-	 sQaOJg8qMzTnTvMcfR33IQ62fWhgG6lY+gjmVW/w1VocUyYWB+8e2YF44W4zNcjWPOhMV
-	 MK1uNFFC1gSCEotKxVZREhMTCUJvXB0F48DnXZpT7jWA41U8tPmn+8a2bUAzRPp4i3nSf
-	 7wos/1MISdFOzemC9AefRxpptqAHm6o0j+utWbRtF90pjn2F8H4f1NV1y9UzLi7cGV6JS
-	 si+9C3n9Ll90ADEAHArVfg+iWepSjUO87SB8QbCLKU4QrU5ArAAZAKez4teNMinReSg==
+	t=1796048174;
+	b=Nczf4ROXy0SuVMobiuFtesKqTNfLFAMJmUj60LQJTLMSCCm9/IrCSCa+pkrH2KNv9/Xp
+	 tRFLXMpNA5D10rAzN1zXuQm7GD/VRIY8c/yHM0Sg+YJvqcJ2C8mN1e7C/9oC8Fv4NXR/b
+	 KVHIuIFFmPcIS/JwC7Uf5TTsAv/mqDtr7sodTD9I3kjwtbxivGZsvlIGUnDmgDDLdFTMV
+	 zKh0Esj+nIwIeoRTlFGx6nDOnGXsn1Ntzu2jkTXymA1w2+peP1zR752U5bupZZWu//whp
+	 wqq5G3zZvkjqaghHnc0BNrVlfQiWjZaCif9WJzIqw9dS9rV90LWXJjoxqa1XWkxbtPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048154;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=rVYzl+/LISsZPr587vuQImchfEvnimWY35cYSv59sPY=;
-	b=nNUOoxWespmnIVFAI8d28jTmQA32XMxeMhkUgKfcNzELp6jHS9k6U18sN5hwMcciQC4O
-	 NzpNid5O9H63XOczAN4uv87s7T64591RfFXa5bFqW6vIH3BfQx17R3spfbmlruw+9Za4B
-	 Hvn5hnJrT6Wn/DuAOMYEcaIlDaUkFGZbraWhzhaiCUe9xvxLbW3iS2XwNivxHfFHNzNoR
-	 X1B6yJwOsD9cQXe4wJnqk99alJJhGwhCWRm2F4WTFOs5umfizGzH+5XDw/8MQp2R18fEb
-	 IZiw2Gs0QH4CcXzc0vunsaURUUTNMZuAg03hjGhl1RPPD75pw7K7fLBROxrJE6XB2Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048174;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=w5JpH/Uk8xdjdlixTU2h6qvqF3wUUbO4X4WTzlanac4=;
+	b=AQ9oeC6Jcy75C3lPeaCM+C765KoBRbGaraMcboEAfHvJdLtMMdJJKTOStCP5o2yNbcY8
+	 YB0oW4bZJEmrZ99k63XqVnP0D0jR9EBcPZdDJLerWjXHm31kDSSyDYJxAkix+Znb/Hmsn
+	 V495RknPqI3eW2II5c3I8zGglgFftGHZYAa/to73pvVd31VSMUur7H7+1P7juH6BTzfvq
+	 eMmx5syskhnMv2lb4KOScHbcYbmAOqM7oNqBsgo3mjMca0a4wdB4KP6uMnIMAw2+EvCD0
+	 040wQY0oPQdg7pNOMvyCw9ajc/1+Gx8XQdOjah9x5fLvj+LGHAvZUZ9CS4rE/TuM1Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYhb+b5z;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=f3vDGhle;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E37C606A32D;
-	Mon, 30 Nov 2026 14:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E37C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4614606A327;
+	Mon, 30 Nov 2026 14:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4614606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PYhb+b5z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796048154; x=1827584154;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=rVYzl+/LISsZPr587vuQImchfEvnimWY35cYSv59sPY=;
-  b=PYhb+b5z2BFNGypU4YFCioHdJ65FE+ITo+/DTp1NLrGUvofGAPY0xeP+
-   fJffq+GAKCPRKC/8eh62ZlJtr3SvaE8OoapVB7hG+akBTDMIo8TYSXDng
-   tVyuJ2gAcFglxiBIH9ByiASwPzB0pYS9bYGLHBb8zbDwNiOpFzYKDCXH1
-   X0R+mmkT8p/ovcIMs1n4dxS3xU5gaJzvvZMFaugaQrksSFxxogMkcPJBA
-   vIByXWmoOggPWg/AGpXuWGhHocrF37B14bdXgq5Wv1cQC/uYC6XRUofe3
-   up7HJC+nhjGGzJf9RxgwAK8+yWAgDJ7DsRtJeegyOwe76Bero/C7pbLn1
-   Q==;
-X-CSE-ConnectionGUID: iDT16IC0QNuZuSeb6qSUmA==
-X-CSE-MsgGUID: rtuy1jbGRsiGP4Vn4iwAgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4782109"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4782109"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:15:40 -0800
-X-CSE-ConnectionGUID: XZ36gBLFRGCLJjFThs5Rdw==
-X-CSE-MsgGUID: iWyekqZnRh6JAQLEV+dwiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4451145"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:15:36 -0800
-Date: Mon, 30 Nov 2026 16:15:33 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux@analog.com, jic23@kernel.org,
-	Michael.Hennerich@analog.com, nuno.sa@analog.com,
-	eblanc@baylibre.com, dlechner@baylibre.com, andy@kernel.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	olivier.moysan@foss.st.com, marcelo.schmitt1@gmail.com
-Subject: Re: [PATCH v2 3/5] iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
-Message-ID: <aw2FBYN1I0XxsGaN@ashevche-desk.local>
-References: <cover.1795816065.git.marcelo.schmitt@analog.com>
- <e92787fd505e967d32352db854b40e1f1985b51c.1795816065.git.marcelo.schmitt@analog.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=f3vDGhle
+Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C56C5A8426;
+	Mon, 30 Nov 2026 14:16:06 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id B406B6000F;
+	Mon, 30 Nov 2026 14:16:04 +0000 (UTC)
+Date: Mon, 30 Nov 2026 09:16:03 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Cc: Martin King <martin3kx@gmail.com>, Peter Zijlstra
+ <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, Thorsten
+ Leemhuis <regressions@leemhuis.info>, regressions@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-rt-users@vger.kernel.org
+Subject: Re: [PATCH] sched/rt: push a queued task when its priority is
+ boosted
+Message-ID: <20261130091603.51ee966b@gandalf.local.home>
+In-Reply-To: <179526068763.97100.12205093734161349836@gmail.com>
+References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com>
+	<20260814183652.611e7ecf@gandalf.local.home>
+	<6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info>
+	<20260903092037.5b739980@gandalf.local.home>
+	<20261015061915.126442-1-chaosheng.qu.linux@gmail.com>
+	<20261015084615.05957ae3@gandalf.local.home>
+	<179526068763.97100.12205093734161349836@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,78 +68,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e92787fd505e967d32352db854b40e1f1985b51c.1795816065.git.marcelo.schmitt@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 7ndbo71er68wnhbz7n6f3gtsc9tsk5ye
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: B406B6000F
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18JJXlJP/WgbXYwOgNswq3RsSqcmMWPXpk=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=w5JpH/Uk8xdjdlixTU2h6qvqF3wUUbO4X4WTzlanac4=; b=f3vDGhlewVAkcMaP3zEvYTbyxJGi5CvzWPj+/vj54DhpfE2GYCgTkv/JJIc/ciEOVykVa6vqvpz7hGgxhPIprfDiuKkspt3PO4+UBIsnrmUoBCG91gw0MkVVaedEj3zaAyynNI3sSskwd01I6R9zBj06SnSrZa03QPRp8/PzNdE=
+X-HE-Tag: 1796048164-847616
+X-HE-Meta: U2FsdGVkX1+pc8zMrTBI9j4aXw5fgKIv/qW42SevGtDApl6ofpKg8Mbyl9VXc/uuqEem2IwrBRkWIMnXz5OpctfvRMu0qg713zF0yQ3FgSoY7Lz3D2gibB3rhImjAAdPQ4BktfcfcXFpKT7tFLqoezwA3M47KNuxT9T0HTVHGC95bWgwX3+Cf1nUF2GvgU680FXG5Hv1A9kK13j1t+/Uq7C7k5VEiu4HOKaLMmX1VHMDs4S+tG6Ntu8BTBnzJTpAkUmkbUeC42kHDibgfLAEtxDAXjycLv8EQJciJ32MtPjxpHnzq5QDvV0qnZLUmcdFQwUl7QsVXtinvbrMErEhdkaIPP4OQIp5
 
-On Fri, Nov 27, 2026 at 06:52:38PM -0300, Marcelo Schmitt wrote:
-> The AXI ADA4355 IP core provides the HDL interface to ADA4355 devices. It
-> differs from the generic AXI ADC core in its register layout and requires
-> a data frame setup step in which the number of active serial lanes is
-> programmed.
-> 
-> Add a separate backend operation for the AXI ADA4355 IP core and register
-> it as a new compatible of the adi-axi-adc driver.
+On Sat, 21 Nov 2026 19:31:27 +0800
+Chaosheng Qu <chaosheng.qu.linux@gmail.com> wrote:
 
-> Link: https://analogdevicesinc.github.io/hdl/library/axi_ada4355/index.html
-
-Don't put unreferred Link tags. Better to add a reference to the tag
-(in a form of Link: $URL [1]) and use [1] in the commit message.
-
-...
-
-> +static int axi_adc_ada4355_calibration_source_set(struct iio_backend *back,
-> +						  enum iio_backend_calib_source source,
-> +						  unsigned int lane)
-> +{
-> +	struct adi_axi_adc_state *st = iio_backend_get_priv(back);
-> +	u32 val;
+> diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
+> index 85303add7..db93bfff7 100644
+> --- a/kernel/sched/rt.c
+> +++ b/kernel/sched/rt.c
+> @@ -2499,6 +2499,19 @@ prio_changed_rt(struct rq *rq, struct task_struct *p, u64 oldprio)
+>  		 */
+>  		if (p->prio < rq->donor->prio)
+>  			resched_curr(rq);
 > +
-> +	switch (source) {
-> +	case IIO_BACKEND_CALIB_SOURCE_NONE:
-> +		val = 0;
-> +		break;
-> +	case IIO_BACKEND_CALIB_SOURCE_FRAME:
-> +		val = ADI_AXI_ADC_LVDS_FRAME_ERROR;
-> +		break;
-> +	case IIO_BACKEND_CALIB_SOURCE_DATA_LANE:
-> +		if (BIT(lane) & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
-> +			return -EINVAL;
-> +		val = BIT(lane);
+> +		/*
+> +		 * A (PI) boost can make @p the highest priority
+> +		 * pushable task on this rq while it still cannot run
+> +		 * here, because the running task is of equal or higher
+> +		 * priority. If @p's affinity excludes the CPUs that
+> +		 * become idle, the pull side cannot pick it and it may
+> +		 * stay queued until the current task schedules out.
+> +		 * Trigger a push for the new priority.
+> +		 */
+> +		if (oldprio > p->prio && p->nr_cpus_allowed > 1 &&
+> +		    p->prio >= rq->donor->prio)
+> +			rt_queue_push_tasks(rq);
+>  	}
+>  }
 
-Why not the opposite order?
+Nit, it should be an if/else statement:
 
-		val = BIT(lane);
-		if (val & ~ADI_AXI_ADC_LVDS_LANE_ERROR)
-			return -EINVAL;
+	if (p->prio < rq->donor->prio) {
+		resched_curr(rq);
+	} else if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
+		/*
+		 * The task priority increased but not more than the
+		 * current running task. There may be other CPUs that this
+		 * task can now run on. Let's check for that.
+		 */
+		rt_queue_push_tasks(rq);
+	}
 
-since 'val' is local, it doesn't make any functional difference.
-
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	return regmap_update_bits(st->regmap, ADI_AXI_ADC_REG_LVDS,
-> +				  ADI_AXI_ADC_LVDS_FRAME_ERROR |
-> +				  ADI_AXI_ADC_LVDS_LANE_ERROR, val);
-> +}
-
-...
-
->  	{ .compatible = "adi,axi-adc-10.0.a", .data = &adc_generic },
->  	{ .compatible = "adi,axi-ad408x", .data = &adi_axi_ad408x },
->  	{ .compatible = "adi,axi-ad485x", .data = &adi_axi_ad485x },
->  	{ .compatible = "adi,axi-ad7606x", .data = &adc_ad7606 },
-> +	{ .compatible = "adi,axi-ada4355", .data = &adi_axi_ada4355 },
-
-I'm a bit puzzled with the ordering here, but despite the generic record,
-the rest seems okay.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+-- Steve
