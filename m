@@ -1,113 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006525;
-	b=TOiVPhM8/HDLYdhaDgDb5IkfJmIE9jKwzHw9mklrli/94ZFdyaJpG0LFtke03j7Yf0SV
-	 INByUJ3QPRPte2O4BFWphrSnCY/e3+jSVnghNViQTa2TeoqMkupHnj1uvnfkz6v9TuqT4
-	 XV6tdUONv/kIM6tTI3mMVYEfd1x3kx29OgWqtE2uVM7sHoiPjtdAcdGgz/7l9EmLhoyVK
-	 UvmsrMz7ZQaE5VD2u9nAFzqZIHVhGfW+ui3aiqBVaaRJHR+0Cmsbbc+5lY6MlzcswgRc1
-	 E2dgJSJZ239ZybPjx/4E1C3Zy6BwUleqtz6hXV3IyhpD54DGidzYp+d3zPiFe0C+xDw==
+	t=1796006585;
+	b=47CFMiZupQ3ReWloCxnHQ2Td8ywaEa+RCzPexZxe/atT/CNWmcZFXLGSI0SsWoUopYH/
+	 p3rujJijkaW+mowG/8LC/QkpEifSVFL6Kur/F5ef0FPy1LbyMlS2xC2eJo/VV0Hgu+8iL
+	 tShTkSsUDdFXQ/kdekrBxGZS8wgR97YzE1IWmUZB44QaEgXhMFHWUEAHDTadlmQcjamj/
+	 thObXuxEflhHhVBKBDn1EJaY1Uai+WBJwnu2EKwMJsX8cjoluFZwuXeng5EM6gTff1pZc
+	 CZq+XXi8Mj9f9MKQuhPuHSSV8+xDnzGaPE5ealeYQYKVI9Pt2LMc+xEgKcCqemtO8Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006525;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Sau6lH6iCzVK97Ty1zKzpprjf8/1cnxu4vysvwkNyU0=;
-	b=HWuDX/lc/0rolyA8ZwklAVzT/OybX3hvnIfzPsZKgIhvs//1RKsrOA14IxMLkBqntp5K
-	 f+Gd1E98T2TV+0kNP7tW42zfLv4STtDFEs7et487CUWqKZ+/rzvTkiRh5Kw2n5E2LQiGc
-	 JSuCX1UiziTip1RtJBHzC9YX2pFLwVVvCBMOTY+VUHLYAl9C9LiIQz63aB+TpEA25LH+v
-	 FTQFjZT7cC1XH1mhbEedW6ZnVukrWzKx3AmdTcIjSnUMbFm1G5BeFuLCcpKlwHWa1hoxQ
-	 psvmVWzarwSYypHKf3uAmEzxxUddraYbkvsnwjc7Qn46veyCXyPXJr9oJjNS3FAbMYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006585;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1M5ZvMq3ioOpZHBbBrjYotjuGmLJ4vPq5ISTvXes4Ko=;
+	b=dIr29w1+nbWVsUxYOJpqL6Ld1cfmb0VBjGKFbGAPTO1xeAS+7W/oLRCdRPsXQFp1RiCn
+	 /pkm4CmSEGGncZy4qiGDx2k3OoWaxVY/20zZbfp/B+fN+090KV218WlwGCwiuC92kh0Ee
+	 +GG/QWEPZEfSagv8V9110/yIlm4Hf4yxIrEwQNU0d65gLprhgsGVnP7QnuK1ceEuqatNG
+	 71r+c4SjP7CuuBrrU0QXI3QHZ978boesZtyL374WV9pp3asCSXYpMIm3SXQIv38yQLobf
+	 GcomFzavlIk9GqiBjYv1B+RX6UPK/7krjeP8k2INut7sbWXVngfzxHKnu0KDj3oehEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=HLTKRyAQ;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RzAgGQlT;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F0A606A681;
-	Mon, 30 Nov 2026 02:42:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4F0A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1896606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1896606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=HLTKRyAQ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Sau6lH6iCzVK97Ty1zKzpprjf8/1cnxu4vysvwkNyU0=; b=HLTKRy
-	AQx5wNFnUwHUcfLA36ZOQ2/Euv5aizroDOVyf93BOHOgbtjqUZuxianLppSdtj/aYOm5C7yDl9Iz3
-	pfsn23Nx8s5IsnrKDTPxYM5BYEeIb5lT+l7NxFGs3i4p1Adj5ovB2Tn/E77hP2dCTZ1eLxxb0A4P7
-	abvpO+KgGXjIZ7PouEdnrEKNBQHnVLDuBs1G3qPVm6e1HZvqdWBygMO81shNmyO3xOjUgoucWTR//
-	2YsMZeKDV8+HxV2cV2/mHSbb/QTISQN4+Qg83hOJyciJAD6kA2OsN7rtAreIJkW+MmZvkujP1jWEe
-	v1WQ3hunXHIPHLG//4TS10dpq5mg==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xXrJn-000000015th-0vY5;
-	Mon, 30 Nov 2026 02:40:39 +0000
-Message-ID: <ae9a0f9000a729df9fb82544cd606002ca6ede60.camel@surriel.com>
-Subject: Re: Virtual Swap Sync
-From: Rik van Riel <riel@surriel.com>
-To: Kairui Song <ryncsn@gmail.com>, Nhat Pham <nphamcs@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Johannes Weiner	
- <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>, Baoquan He	
- <baoquan.he@linux.dev>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin	
- <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Muchun
- Song	 <muchun.song@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>,
- Barry Song	 <baohua@kernel.org>, YoungJun Park <youngjun.park@lge.com>,
- Chengming Zhou	 <chengming.zhou@linux.dev>, "Lorenzo Stoakes (Oracle)"
- <ljs@kernel.org>,  "Liam R. Howlett"	 <liam@infradead.org>, "Vlastimil
- Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Suren
- =?UTF-8?Q?Baghdasaryan=EF=BF=BC?= <surenb@google.com>, Qi Zheng	
- <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, Yuanchu
- Xie	 <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, Wenchao Hao	
- <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins	
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo	
- <tj@kernel.org>, Michal =?ISO-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>, Shuah
- Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, Meta
- kernel team	 <kernel-team@meta.com>, Linux Memory Management List
- <linux-mm@kvack.org>,  Linux Kernel Mailing List
- <linux-kernel@vger.kernel.org>, "open list:CONTROL GROUP - MEMORY RESOURCE
- CONTROLLER (MEMCG)"	 <cgroups@vger.kernel.org>, Andrew Morton
- <akpm@linux-foundation.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, Wei Xu
- <weixugc@google.com>, Yosry Ahmed <yosry@kernel.org>
-Date: Sun, 29 Nov 2026 21:40:38 -0500
-In-Reply-To: <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
-References: 
-	<CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
-	 <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
-	 <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RzAgGQlT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796006585; x=1827542585;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=vdz6DmV7FYkGrNQtNMpwCh4R9h0A27TY/M3diP4sEBo=;
+  b=RzAgGQlT7haRK7h5jAEFaGpbRHrFPzmVq5GDzzFNhIh0FyW1WtviCA1i
+   xnsROScteLzjksfFHTFwnTZn2Kd1W88FdUginAN78ZzeEnfLuYrkhU/Cd
+   s3q9MXtVu4c110pIXATVNn+738NKDkCbQCiFrK7U87YCxdjjz+6AA31t/
+   ZZIuz/9hX0kMjMcTZ+CfLNK+hW/y9ZUNDQpjCNp4EU9ePgQsdSTJc3DmA
+   RQGp4/F1UyclbNcVSiHSppbFm3e87jRlsN1saylviCKQbjqY+zpReyLcH
+   qx5ABeFt+bXPIS9l4ulMp6LOUTuHdF74VpRXA6z7cvna3yGlJ9kg8uxAy
+   w==;
+X-CSE-ConnectionGUID: a3Tj6pCrSrm2kJ4yiFyShA==
+X-CSE-MsgGUID: bkBCglAPTfSBSZAMr79JQQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4833512"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4833512"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 18:43:04 -0800
+X-CSE-ConnectionGUID: 7S+lPWVRTca3iS/FWWPMjQ==
+X-CSE-MsgGUID: Jsn1fqJURF+ucn2fq5v+JQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="13174839"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa006.fm.intel.com with ESMTP; 29 Nov 2026 18:43:01 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXrM2-00000001Zrx-0N75;
+	Mon, 30 Nov 2026 02:42:58 +0000
+Date: Mon, 30 Nov 2026 10:42:48 +0800
+From: kernel test robot <lkp@intel.com>
+To: Qais Yousef <qyousef@layalina.io>, Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Christian Loehle <christian.loehle@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org,
+	Kayra Cizmeci <kayracizmeci@gmail.com>,
+	Qais Yousef <qyousef@layalina.io>, Wei Wang <wvw@google.com>
+Subject: Re: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to
+ imbalanced uclamp_rq
+Message-ID: <20261130101002.Z9w2mfyr-lkp@intel.com>
+References: <20261129184052.15594-4-qyousef@layalina.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,33 +90,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129184052.15594-4-qyousef@layalina.io>
 
-On Mon, 2026-11-30 at 00:40 +0800, Kairui Song wrote:
->=20
-> For this part, it's a bit tricky, it's the logical / virtual part,
-> basically like memsw but without cgroups. We need one host-global
-> size
-> for the logical footprint, enforced by the OOM killer,=20
+Hi Qais,
 
-Wait, how is a host size limit ...
+kernel test robot noticed the following build errors:
 
-> In one of our use cases, we give the workload a fixed logical
-> footprint, e.g. on a 2G VM with 2G zram, so memset(region, 0xff, 4G)
-> will work, memset(region, 0xff, 4G + 2M) will OOM (NOTE, it's not
->=20
+[auto build test ERROR on tip/sched/core]
+[also build test ERROR on tip/master peterz-queue/sched/core linus/master v7.4-rc4 next-20261127]
+[cannot apply to tip/auto-latest]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-... supposed to solve a use case of multiple
-lightweight VMs, that should each have their
-own limit?
+url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-uclamp-Use-wrappers-instead-of-open-coding-UCLAMP_FLAG_IDLE/20261129-184050
+base:   tip/sched/core
+patch link:    https://lore.kernel.org/r/20261129184052.15594-4-qyousef%40layalina.io
+patch subject: [PATCH v9 3/3] sched/uclamp: Fix race condition leading to imbalanced uclamp_rq
+config: powerpc-randconfig-1001-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130101002.Z9w2mfyr-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 12.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130101002.Z9w2mfyr-lkp@intel.com/reproduce)
 
-I don't really understand how those two fit
-together.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130101002.Z9w2mfyr-lkp@intel.com/
 
-I'm all for making your use case work, but it
-feels like this policy should be a different=C2=A0
-layer of the system than the swap subsystem.
+All errors (new ones prefixed by >>):
 
-What am I missing?
+   kernel/sched/core.c: In function 'uclamp_update_active':
+>> kernel/sched/core.c:1982:13: error: implicit declaration of function 'task_is_throttled'; did you mean 'task_is_traced'? [-Werror=implicit-function-declaration]
+    1982 |             task_is_throttled(p)) {
+         |             ^~~~~~~~~~~~~~~~~
+         |             task_is_traced
+   cc1: some warnings being treated as errors
 
---=20
-All Rights Reversed.
+
+vim +1982 kernel/sched/core.c
+
+  1951	
+  1952	static inline void
+  1953	uclamp_update_active(struct task_struct *p)
+  1954	{
+  1955		enum uclamp_id clamp_id;
+  1956		struct rq_flags rf;
+  1957		struct rq *rq;
+  1958	
+  1959		/*
+  1960		 * Lock the task and the rq where the task is (or was) queued.
+  1961		 *
+  1962		 * We might lock the (previous) rq of a !RUNNABLE task, but that's the
+  1963		 * price to pay to safely serialize util_{min,max} updates with
+  1964		 * enqueues, dequeues and migration operations.
+  1965		 * This is the same locking schema used by __set_cpus_allowed_ptr().
+  1966		 */
+  1967		rq = task_rq_lock(p, &rf);
+  1968	
+  1969		/*
+  1970		 * Setting the clamp bucket is serialized by task_rq_lock().
+  1971		 * If the task is not yet RUNNABLE and its task_struct is not
+  1972		 * affecting a valid clamp bucket, the next time it's enqueued,
+  1973		 * it will already see the updated clamp bucket value.
+  1974		 *
+  1975		 * Skip tasks that are not queued on rq, or have already been
+  1976		 * decremented by delayed dequeue or CFS bandwidth throttling; if a
+  1977		 * task missed uclamp_rq_dec() during the static-key enabling race,
+  1978		 * clear its stale active flag instead of decrementing a potentially
+  1979		 * reset rq.
+  1980		 */
+  1981		if (!task_on_rq_queued(p) || p->se.sched_delayed ||
+> 1982		    task_is_throttled(p)) {
+  1983			for_each_clamp_id(clamp_id)
+  1984				p->uclamp[clamp_id].active = false;
+  1985			goto unlock;
+  1986		}
+  1987	
+  1988		for_each_clamp_id(clamp_id)
+  1989			uclamp_rq_reinc_id(rq, p, clamp_id);
+  1990	
+  1991	unlock:
+  1992		task_rq_unlock(rq, p, &rf);
+  1993	}
+  1994	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
