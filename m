@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060140;
-	b=vHROWqHt6029HsLH7lSlJjrDedJIslV5ZXVadU51qg4b2LjAB7s+YhzsMtH9WkNpB2Fq
-	 yf+ewT067iKiJ147Ur752dcmHaLmyOcvnTPFmSZDF6pTme7vSs9Fm0itl/YAXka0dt2sf
-	 vzgKP5wySmMfzmGs1szcvIjs0yZ1795/0nyJjBwsZRreDzxh+ix+Il3DIEgm97VqdJuH6
-	 Xxc4IgHHLVxPBBj8Aonl/dhhODuQEhr3c5YdcptSo6hv+zrcRG5i6qOAkshzUJXQ+OWqE
-	 MOvCMtQ1WCqEINlOaZ2p5ho/TJzhtDi3cTo0lFIdo8nPf65nf/hW94uT0WAhQmnJwjA==
+	t=1796060150;
+	b=OJ42JZ+5U60B9pdG9xgIPYeAOu0wIp1QbHy2efnSphadVXC1w/2mPu6+t85M604Kmmfq
+	 1C6mE1Jd7mP+GVUTixy5HYOPaeJazt6KUR8AXfQkMCWUtIRlWg7ykEIKpv/vpzXfK2yxQ
+	 BGV8l4EKrvGc28BqO3oK+sczLP2GJuYNHul99K2LdWIXphJFrJE8ayC9MOwmjAAgkK746
+	 73ZaoY5awXEHkL1mmz0eEHVl5iEOtNGF91W/ulbl8y3bc+O/f6zv6EnEkYPJ0plpVO2Nv
+	 qSqMzjgywaCjlSS4FMtVK4ziJvyslQ5bNK1MsHLau1b9FOBDDm/yW8/1gzn/YMQIQ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060140;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
-	b=lUo5Ji5ad8ij76T1z0k92AZR7osdZEKftagFsjvQ5UxMOUtqTPZYo+txISduRB2Ie34I
-	 L4oj8tDhFO0S19mlvD5pSEjF0M+sOQcRF9IlAci3Lbsdub9yoKpp4VJ6eQqvgXwAaYQam
-	 AAdHZm/w7Ak7bVSsMgzOABNOwOdGD2lnkVMdgqWNMfOweTd62VLQw61/ncszBSLaqQUx4
-	 0mDgMimqNxiMZjJ3O+9mOjy1kG0FrPk5gPeqyMvbVi+xO2kDBWdmi1sJXQDQdD+3Uo7AB
-	 9bf8o8iTWGp3wBCaxqVB+YpktoxDNe4kAv2QuvdluFFBrbLnue6hvuFbWnewOOKk6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060150;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yZi0Ms3JZk0HHFhZzcPPrMvLvSYW9OwbMMNBJXqX5rU=;
+	b=1rwLoq5f99MLtp21hqewnm+HWoXq3nfwKhcJkNYjriKIUfch+QZGHSyPbN+aTkcHMR2x
+	 XuyYZydqSW6hwl3EXv5Lk9T9ssvTrGPYIDCLbkP7XJoJuMGRYTpL9QkvRCtJz1GYenpCR
+	 qn3VqYLKn+CIZrbYnqgT/a0PhHaNiYNF3gXGKxIW6qMIfHy+uFSkpoy0dW7mynHBVzYZH
+	 7hYbwOPCGsbcv8LezrgSS0E8R5ekiyMpUZm9olUUhcNyhArEKJHzuUqos2VKcoYhp6IPq
+	 ppeseGSZ0XhRmZc3gMsfNp9DNEovvBYE0ddWmjKSatG+tGcbEW4ZS10M9ZJ8MHak4+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aij6Asus;
+	arc=none smtp.remote-ip=95.215.58.186
+Received: from mta1.migadu.com (out-186.mta1.migadu.com [95.215.58.186])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CBD606A334;
-	Mon, 30 Nov 2026 17:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823D1606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 823D1606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnHKZmS0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FDA1F00919;
-	Mon, 30 Nov 2026 17:35:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796060140;
-	bh=2eoFSez/THgZZ5t1Qv4DI0HacUzdZI1nkl8ycZRAMs0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cnHKZmS0BMdw1EaMXUYDOFZtyvpXa/w+bFQCh18JA2kyb+Xgb/EYu0PagAT32NLWD
-	 mXYCFDjCrQUWoXu5F7M8Yy32Q5zIO6CqB5aizFR/tVKXFUC6xCiBHMDgyDMRjkSw0T
-	 cD6YGfPiXsfi+Rcwlnv0X6DXe/YoelpYb0EW0AXhlqfHQ3MMSEfL5Y3a5yhvsppbzV
-	 vPgWRHzwbC4plaCnkpU3GyP6YnBqMRwOBbyCAxtEkNrXvjUN0j21gqlzwP/sUetlo3
-	 iafrWhp+ydQexNGXs4Qv09gGMbWH1uFFJM/lvBwQaxrkjJSrgiukAR0TQxTmUgZWq8
-	 8wP3V6aDfrJgA==
-Message-ID: <5db262d9-37e0-4c43-9037-fcece96f82ba@kernel.org>
-Date: Mon, 30 Nov 2026 18:35:33 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aij6Asus
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Xtl0eS968j9WQEApkVg+jj1oXHwErGYuORHy4gAGYM8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796060146; v=1; x=1796664946;
+ b=aij6AsusvDyfiZk9rk8EvSgSi6Qs0BjQB4UXuwVoSzyU2I7E3f46QxRgNl3/OLNuVMRLLp3A
+ eS7LPVrpDEjRQAASG64rFJZoWtjzyDGqxck6AHVXR6EvTkAfIcHGWFy3+Mu5LTAIfe4fKbMb1Wh
+ 7YHLdLVI8rTCs9TuK7/Wmprk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 76e38addec297353;
+	Mon, 30 Nov 2026 17:35:42 +0000
+X-Mizu-Trace-ID: 76e38addec297353
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 11/11] cgroup/freezer: don't hold cgroup_mutex for cgroup.freeze
+Date: Mon, 30 Nov 2026 09:34:25 -0800
+Message-ID: <20261130173425.4117363-12-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,89 +79,455 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v2 0/5] lisp: add a LISP (RFC 9300) tunnel device
-Content-Language: fr
-To: vjardin@free.fr
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- Nicolas Dichtel <nicolas.dichtel@6wind.com>, Simon Horman
- <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Danielle Ratson <danieller@nvidia.com>
-References: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261128-for-upstream-lisp-v1-v2-0-68e8649c3ed2@free.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Vincent,
+cgroup.freeze holds cgroup_mutex while it walks the subtree and its tasks.
+cgroup_mutex kept freeze writers apart, gave new cgroups a stable parent
+state, and blocked migrations. Replace it:
 
-On 28/11/2026 01:41, Vincent Jardin via B4 Relay wrote:
+ - Serialize cgroup.freeze writers with a new cgroup_freeze_mutex. Nothing
+   else takes it.
 
-(...)
+ - Protect freeze and e_freeze with css_set_lock. cgroup_create() copies
+   the parent's e_freeze and links the new cgroup in one css_set_lock
+   section, so the walk either sees the new cgroup or the new cgroup sees
+   the new state. cgroup_freeze_show() reads freeze without a lock, so
+   mark its accesses.
 
-> The lisp support of iproute2 is a separate series, for
-> iproute2-next. The tests are skipped without it:
-> 
->   https://lore.kernel.org/all/20261127-iproute2-lisp-v1-0-df8ea175bc06@free.fr/
+ - Check that the cgroup is alive in the section that changes freeze.
+   rmdir clears CSS_ONLINE under css_set_lock, so a write either takes
+   effect before the removal or fails with ENODEV, as before.
 
-@net maintainers: just added on the CI side, it CI should now stop
-skipping the new tests.
+ - Set each task to the state of the cgroup it is in at that moment, under
+   css_set_lock, instead of the walk's direction. A task can move after
+   the walk picked it.
 
-I don't know if I can reset this series to "active", let's try:
+ - Set the new state of every cgroup in the subtree first, and walk the
+   tasks after that. Otherwise a task that this write already froze could
+   move to a cgroup that the walk hasn't reached and run again until the
+   walk gets there. A task frozen by an earlier freeze of a nested cgroup
+   can still run again if it moves while the states are being set, until
+   the task walk reaches it.
 
-pw-bot: new
+ - A task can also move before the walk reaches it, with
+   JOBCTL_TRAP_FREEZE still set from an earlier freeze.
+   cgroup_freezer_migrate_task() returned early for it, and the task froze
+   in a cgroup that isn't freezing. Don't return early while the bit is
+   set. All writers of the bit now hold css_set_lock.
 
-Cheers,
-Matt
+ - Read the clock for each cgroup when its state changes, under
+   css_set_lock. With one timestamp per walk, a cgroup created during an
+   unfreeze walk had its frozen time wrap around to a huge value.
+
+ - A walk can now notify a new cgroup before its files are populated.
+   Publish cfile->kn after its timer and lock are set up.
+
+ - Walk the subtree under RCU, pin each cgroup while its tasks are walked,
+   and skip removed cgroups.
+
+The walk relies on the task iterator to return every task that stays in
+a cgroup during the walk. This needs "cgroup: don't lose a task in
+css_task_iter when a migration fails".
+
+Tested in a VM, with sleeps added by a debug patch that is not part of
+this series: cgroups created during a freeze come out frozen, tasks that
+move during a freeze or thaw end up in their new cgroup's state, a frozen
+task moved ahead of the walk stays frozen, a task whose migration fails
+during the walk ends up in its cgroup's state, and frozen_usec stays
+sane. The test_freezer selftest passes with lockdep on.
+
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ include/linux/cgroup-defs.h |   7 ++
+ include/linux/cgroup.h      |   2 +-
+ kernel/cgroup/cgroup.c      |  64 +++++++++------
+ kernel/cgroup/freezer.c     | 152 +++++++++++++++++++++++++++---------
+ 4 files changed, 162 insertions(+), 63 deletions(-)
+
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+index a6f42dede900..7c96a2d6cfe9 100644
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -455,6 +455,13 @@ struct cgroup_rstat_base_cpu {
+ };
+ 
+ struct cgroup_freezer_state {
++	/*
++	 * freeze and e_freeze are protected by css_set_lock.  cgroup_freeze()
++	 * also holds cgroup_freeze_mutex when it changes them.  cgroup_create()
++	 * sets e_freeze of a new cgroup in the css_set_lock section that links
++	 * it to its parent.
++	 */
++
+ 	/* Should the cgroup and its descendants be frozen. */
+ 	bool freeze;
+ 
+diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
+index 7279613d6804..7d051aad0f14 100644
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -931,7 +931,7 @@ static inline void cgroup_sk_free(struct sock_cgroup_data *skcd) {}
+ void cgroup_enter_frozen(void);
+ void cgroup_leave_frozen(bool always_leave);
+ void cgroup_update_frozen(struct cgroup *cgrp);
+-void cgroup_freeze(struct cgroup *cgrp, bool freeze);
++int cgroup_freeze(struct cgroup *cgrp, bool freeze);
+ void cgroup_freezer_migrate_task(struct task_struct *task, struct cgroup *src,
+ 				 struct cgroup *dst);
+ 
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index cb8d9165ead2..4a4de2b7b552 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -4414,7 +4414,7 @@ static int cgroup_freeze_show(struct seq_file *seq, void *v)
+ {
+ 	struct cgroup *cgrp = seq_css(seq)->cgroup;
+ 
+-	seq_printf(seq, "%d\n", cgrp->freezer.freeze);
++	seq_printf(seq, "%d\n", READ_ONCE(cgrp->freezer.freeze));
+ 
+ 	return 0;
+ }
+@@ -4433,15 +4433,20 @@ static ssize_t cgroup_freeze_write(struct kernfs_open_file *of,
+ 	if (freeze < 0 || freeze > 1)
+ 		return -ERANGE;
+ 
+-	cgrp = cgroup_kn_lock_live(of->kn, false);
++	/*
++	 * No cgroup_mutex: cgroup_freeze() has its own writer mutex.  Still
++	 * drop the active reference, so that removing the cgroup doesn't wait
++	 * for a long walk or for another writer.
++	 */
++	cgrp = cgroup_kn_break_active(of->kn);
+ 	if (IS_ERR(cgrp))
+ 		return PTR_ERR(cgrp);
+ 
+-	cgroup_freeze(cgrp, freeze);
++	ret = cgroup_freeze(cgrp, freeze);
+ 
+-	cgroup_kn_unlock(of->kn);
++	cgroup_kn_unbreak_active(of->kn, cgrp);
+ 
+-	return nbytes;
++	return ret ?: nbytes;
+ }
+ 
+ static void __cgroup_kill(struct cgroup *cgrp)
+@@ -4768,7 +4773,12 @@ static int cgroup_add_file(struct cgroup_subsys_state *css, struct cgroup *cgrp,
+ 
+ 		timer_setup(&cfile->notify_timer, cgroup_file_notify_timer, 0);
+ 		spin_lock_init(&cfile->lock);
+-		cfile->kn = kn;
++		/*
++		 * A cgroup.freeze walk can notify a new cgroup before its
++		 * files are populated, see cgroup_create().  Publish the
++		 * initialized timer and lock with the node.
++		 */
++		smp_store_release(&cfile->kn, kn);
+ 	}
+ 
+ 	return 0;
+@@ -5026,7 +5036,8 @@ void cgroup_file_notify(struct cgroup_file *cfile)
+ 	unsigned long flags, last, next;
+ 	struct kernfs_node *kn = NULL;
+ 
+-	if (!READ_ONCE(cfile->kn))
++	/* pairs with smp_store_release() in cgroup_add_file() */
++	if (!smp_load_acquire(&cfile->kn))
+ 		return;
+ 
+ 	if (timer_pending(&cfile->notify_timer))
+@@ -6274,23 +6285,7 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
+ 	for_each_subsys(ss, i)
+ 		RCU_INIT_POINTER(cgrp->e_css[i], cgroup_e_css(parent, ss));
+ 
+-	/*
+-	 * New cgroup inherits effective freeze counter, and
+-	 * if the parent has to be frozen, the child has too.
+-	 */
+-	cgrp->freezer.e_freeze = parent->freezer.e_freeze;
+ 	seqcount_spinlock_init(&cgrp->freezer.freeze_seq, &css_set_lock);
+-	if (cgrp->freezer.e_freeze) {
+-		/*
+-		 * Set the CGRP_FREEZE flag, so when a process will be
+-		 * attached to the child cgroup, it will become frozen.
+-		 * At this point the new cgroup is unpopulated, so we can
+-		 * consider it frozen immediately.
+-		 */
+-		set_bit(CGRP_FREEZE, &cgrp->flags);
+-		cgrp->freezer.freeze_start_nsec = ktime_get_ns();
+-		set_bit(CGRP_FROZEN, &cgrp->flags);
+-	}
+ 
+ 	if (notify_on_release(parent))
+ 		set_bit(CGRP_NOTIFY_ON_RELEASE, &cgrp->flags);
+@@ -6309,6 +6304,27 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
+ 
+ 	/* allocation complete, commit to creation */
+ 	spin_lock_irq(&css_set_lock);
++
++	/*
++	 * New cgroup inherits effective freeze counter, and if the parent has
++	 * to be frozen, the child has too.  cgroup_freeze() doesn't hold
++	 * cgroup_mutex: inherit and become visible to its descendant walk in
++	 * the same css_set_lock section, so that the walk either sees the new
++	 * cgroup or the new cgroup sees the parent's new state.
++	 */
++	cgrp->freezer.e_freeze = parent->freezer.e_freeze;
++	if (cgrp->freezer.e_freeze) {
++		/*
++		 * Set the CGRP_FREEZE flag, so when a process will be
++		 * attached to the child cgroup, it will become frozen.
++		 * At this point the new cgroup is unpopulated, so we can
++		 * consider it frozen immediately.
++		 */
++		set_bit(CGRP_FREEZE, &cgrp->flags);
++		cgrp->freezer.freeze_start_nsec = ktime_get_ns();
++		set_bit(CGRP_FROZEN, &cgrp->flags);
++	}
++
+ 	for (i = 0; i < level; i++) {
+ 		tcgrp = cgrp->ancestors[i];
+ 		tcgrp->nr_descendants++;
+@@ -6321,9 +6337,9 @@ static struct cgroup *cgroup_create(struct cgroup *parent, const char *name,
+ 		if (cgrp->freezer.e_freeze)
+ 			tcgrp->freezer.nr_frozen_descendants++;
+ 	}
+-	spin_unlock_irq(&css_set_lock);
+ 
+ 	list_add_tail_rcu(&cgrp->self.sibling, &cgroup_parent(cgrp)->self.children);
++	spin_unlock_irq(&css_set_lock);
+ 	atomic_inc(&root->nr_cgrps);
+ 	cgroup_get_live(parent);
+ 
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index b905df5e416b..41c8e22668cd 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -167,27 +167,37 @@ static void cgroup_freeze_task(struct task_struct *task, bool freeze)
+ }
+ 
+ /*
+- * Freeze or unfreeze all tasks in the given cgroup.
++ * Set or clear CGRP_FREEZE on a cgroup whose effective freeze state changed.
++ * Read the clock here: a cgroup created during an unfreeze walk takes its
++ * freeze_start_nsec from the time it was created.
+  */
+-static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze, u64 ts_nsec)
++static void cgroup_set_freeze(struct cgroup *cgrp, bool freeze)
+ {
+-	struct css_task_iter it;
+-	struct task_struct *task;
++	u64 now = ktime_get_ns();
+ 
+-	lockdep_assert_held(&cgroup_mutex);
++	lockdep_assert_held(&css_set_lock);
+ 
+-	spin_lock_irq(&css_set_lock);
+ 	write_seqcount_begin(&cgrp->freezer.freeze_seq);
+ 	if (freeze) {
+ 		set_bit(CGRP_FREEZE, &cgrp->flags);
+-		cgrp->freezer.freeze_start_nsec = ts_nsec;
++		cgrp->freezer.freeze_start_nsec = now;
+ 	} else {
+ 		clear_bit(CGRP_FREEZE, &cgrp->flags);
+-		cgrp->freezer.frozen_nsec += (ts_nsec -
+-			cgrp->freezer.freeze_start_nsec);
++		cgrp->freezer.frozen_nsec +=
++			now - cgrp->freezer.freeze_start_nsec;
+ 	}
+ 	write_seqcount_end(&cgrp->freezer.freeze_seq);
+-	spin_unlock_irq(&css_set_lock);
++}
++
++/*
++ * Freeze or unfreeze all tasks in the given cgroup after its CGRP_FREEZE
++ * changed.
++ */
++static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze)
++{
++	struct css_task_iter it;
++	struct task_struct *task;
++	struct cgroup *tcgrp;
+ 
+ 	if (freeze)
+ 		TRACE_CGROUP_PATH(freeze, cgrp);
+@@ -202,7 +212,17 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze, u64 ts_nsec)
+ 		 */
+ 		if (task->flags & PF_KTHREAD)
+ 			continue;
+-		cgroup_freeze_task(task, freeze);
++
++		/*
++		 * Without cgroup_mutex, @task can have migrated since the
++		 * iterator returned it, and cgroup_freezer_migrate_task() has
++		 * already set it to its new cgroup's state.  Set it to the
++		 * state of the cgroup it is in now.
++		 */
++		spin_lock_irq(&css_set_lock);
++		tcgrp = task_dfl_cgroup(task);
++		cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &tcgrp->flags));
++		spin_unlock_irq(&css_set_lock);
+ 	}
+ 	css_task_iter_end(&it);
+ 
+@@ -232,11 +252,18 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
+ 
+ 	/*
+ 	 * It's not necessary to do changes if both of the src and dst cgroups
+-	 * are not freezing and task is not frozen.
++	 * are not freezing and task is not frozen, unless the task still has
++	 * the freeze trap set: an unfreeze clears CGRP_FREEZE before it gets
++	 * to the tasks.
+ 	 */
+ 	if (!test_bit(CGRP_FREEZE, &src->flags) &&
+ 	    !test_bit(CGRP_FREEZE, &dst->flags) &&
+-	    !task->frozen)
++	    !task->frozen &&
++	    /*
++	     * The trap bit is set and cleared under css_set_lock, but other
++	     * jobctl bits change under siglock alone.
++	     */
++	    !data_race(task->jobctl & JOBCTL_TRAP_FREEZE))
+ 		return;
+ 
+ 	/*
+@@ -257,55 +284,75 @@ void cgroup_freezer_migrate_task(struct task_struct *task,
+ 	cgroup_freeze_task(task, test_bit(CGRP_FREEZE, &dst->flags));
+ }
+ 
+-void cgroup_freeze(struct cgroup *cgrp, bool freeze)
++/*
++ * Serializes cgroup.freeze writers.  The freeze state is protected by
++ * css_set_lock, which cgroup_create() uses to inherit it, so cgroup_mutex is
++ * not needed.
++ */
++static DEFINE_MUTEX(cgroup_freeze_mutex);
++
++int cgroup_freeze(struct cgroup *cgrp, bool freeze)
+ {
+ 	struct cgroup_subsys_state *css;
+-	struct cgroup *parent;
+-	struct cgroup *dsct;
+ 	bool applied = false;
+-	u64 ts_nsec;
+-	bool old_e;
++	int ret = 0;
+ 
+-	lockdep_assert_held(&cgroup_mutex);
++	mutex_lock(&cgroup_freeze_mutex);
+ 
+ 	/*
+-	 * Nothing changed? Just exit.
++	 * rmdir clears CSS_ONLINE under css_set_lock, so the write takes effect
++	 * before the cgroup is removed or fails.  Nothing changed? Just exit.
+ 	 */
+-	if (cgrp->freezer.freeze == freeze)
+-		return;
+-
+-	cgrp->freezer.freeze = freeze;
+-	ts_nsec = ktime_get_ns();
++	spin_lock_irq(&css_set_lock);
++	if (cgroup_is_dead(cgrp))
++		ret = -ENODEV;
++	if (ret || cgrp->freezer.freeze == freeze) {
++		spin_unlock_irq(&css_set_lock);
++		goto out_unlock;
++	}
++	WRITE_ONCE(cgrp->freezer.freeze, freeze);
++	spin_unlock_irq(&css_set_lock);
+ 
+ 	/*
+-	 * Propagate changes downwards the cgroup tree.
++	 * Propagate changes downwards the cgroup tree.  Set the new state of
++	 * every cgroup first and walk the tasks after that, so that a task that
++	 * moves inside the subtree during the task walk lands in a cgroup that
++	 * already has the new state.  New cgroups inherit e_freeze from their
++	 * parent under css_set_lock and become visible to this walk in the same
++	 * critical section, see cgroup_create().  Removed cgroups are skipped.
++	 * A cgroup removed during the walk only has exiting tasks, and
++	 * cgroup_update_frozen() leaves it alone.
+ 	 */
++	rcu_read_lock();
+ 	css_for_each_descendant_pre(css, &cgrp->self) {
+-		dsct = css->cgroup;
++		struct cgroup *dsct = css->cgroup;
++		bool e_freeze;
+ 
+-		if (cgroup_is_dead(dsct))
++		spin_lock_irq(&css_set_lock);
++		if (cgroup_is_dead(dsct)) {
++			spin_unlock_irq(&css_set_lock);
++			css = css_rightmost_descendant(css);
+ 			continue;
++		}
+ 
+ 		/*
+ 		 * e_freeze is affected by parent's e_freeze and dst's freeze.
+ 		 * If old e_freeze eq new e_freeze, no change, its children
+ 		 * will not be affected. So do nothing and skip the subtree
+ 		 */
+-		old_e = dsct->freezer.e_freeze;
+-		parent = cgroup_parent(dsct);
+-		dsct->freezer.e_freeze = (dsct->freezer.freeze ||
+-					  parent->freezer.e_freeze);
+-		if (dsct->freezer.e_freeze == old_e) {
++		e_freeze = dsct->freezer.freeze ||
++			   cgroup_parent(dsct)->freezer.e_freeze;
++		if (dsct->freezer.e_freeze == e_freeze) {
++			spin_unlock_irq(&css_set_lock);
+ 			css = css_rightmost_descendant(css);
+ 			continue;
+ 		}
+-
+-		/*
+-		 * Do change actual state: freeze or unfreeze.
+-		 */
+-		cgroup_do_freeze(dsct, freeze, ts_nsec);
++		dsct->freezer.e_freeze = e_freeze;
++		cgroup_set_freeze(dsct, e_freeze);
++		spin_unlock_irq(&css_set_lock);
+ 		applied = true;
+ 	}
++	rcu_read_unlock();
+ 
+ 	/*
+ 	 * Even if the actual state hasn't changed, let's notify a user.
+@@ -319,5 +366,34 @@ void cgroup_freeze(struct cgroup *cgrp, bool freeze)
+ 		TRACE_CGROUP_PATH(notify_frozen, cgrp,
+ 				  test_bit(CGRP_FROZEN, &cgrp->flags));
+ 		cgroup_file_notify(&cgrp->events_file);
++		goto out_unlock;
++	}
++
++	/*
++	 * Do change actual state: freeze or unfreeze the tasks of the cgroups
++	 * changed above.  A descendant with its own freeze set kept its state,
++	 * and so did its subtree.  Only writers, which hold
++	 * cgroup_freeze_mutex, change freeze.
++	 */
++	rcu_read_lock();
++	css_for_each_descendant_pre(css, &cgrp->self) {
++		if (css != &cgrp->self && css->cgroup->freezer.freeze) {
++			css = css_rightmost_descendant(css);
++			continue;
++		}
++		if (!css_tryget_online(css))
++			continue;
++		rcu_read_unlock();
++
++		cgroup_do_freeze(css->cgroup, freeze);
++		cond_resched();
++
++		rcu_read_lock();
++		css_put(css);
+ 	}
++	rcu_read_unlock();
++
++out_unlock:
++	mutex_unlock(&cgroup_freeze_mutex);
++	return ret;
+ }
+-- 
+2.53.1-Meta
+
