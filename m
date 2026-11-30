@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043194;
-	b=Ayvz3q9/DH/1W2+O6jfuL2AFPScSuHAP6CJSMry2GBS+1mzqTiSxLWlFF0Ocg7oX2Q+m
-	 HumEDHLiAgufq0rSJyuYlDog16upN01iLI0PYUBSc0oochY40ZMRFKGtPQdCqRXaozH2P
-	 F+iGD4aU1ba5kIxOS4dZwrxPnZ3LVTh1rHN1Xeqjt9LOgcXQTzA1jDmz5k0hbYum8raST
-	 I82UhaJIlnhMgCh0Og33SlXvl5+O1GX7uA1jpYwOHzhQ8+1kB9W5wWsVaexK3KXHRsr97
-	 lIQKrk5IrsE1gzu5KNdlXlq/KYjwjyk47V1xevzARuodqPNNrNhu6ZFsTVdT/xv+DXA==
+	t=1796043210;
+	b=J4aCu0G7zG+TZU6FMvj7fx755QL8e7l+RpEidd/PQO8jtL87O4Z46/us6Ei35mkkmm5O
+	 LSWO6PaLA4MDSmfxabCOHa8r2gzrescx1eh6WfuR7W3ho8owKYuHiKDwGIe3wD+oMvPil
+	 A296a6+RPozPx8BlmV4Df/P3rsJGi6+qLd4dV4/fYlD18KtsAurs9tex9RPIPnEToIpB0
+	 iyKKGLHmfFi0o01hv4fDVCv2jPcidmNxLsXdk08jOWJblQjtlgTXMl06NUVw3+qR/TOxl
+	 gU9efqWrvKvErnPtDjPB/n+PTBRaCcodJUOzDtI+thDD2oZVjvdMPr2DCeFUXFp0OMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=rTFqe3OM/HQmLjC5t9DeRVpqh4lqH/nSE+VddPxEjt0=;
-	b=TftQkakm/W/8wtXfZ2GJSTWasTA5h4kav2sJpqc/S+8rSI/suKpkaL+RLHFQFvlYAO/a
-	 WIh9iDqVHNbIM7Tmf+MtZjpZ7DS7P/dw2PDIAPvc/oJuy/2ld5sJHevZdD9Fwn9gaQzA5
-	 EkzcyKb96JJ8YKL3+XoDLc+F6ICbQtL/kK6oc9R48NZE+bef6tOC9XPFGBXjf3o6+5Ly2
-	 HTA12YEItl10nPxu6/NZdi9ShsLvB8XPHGa8WvzcI3fXW4QP2z+X+yTE0pzkPSRSSsb78
-	 mpMtGpYAp61dlfNCMuHxBHdeAhknITtOL+memvc4VnKnspZJg6ibMkmIrDc7YxYUaBw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=RVfaxphyrGW8yfayOuQuDVe8ZjKYFsfZGMt9fv2Ov8U=;
+	b=2Jhq1RY3tOZ9hSTRhthuZZiYzq6lMWw7QGuM2xeb2TRsFabjmwATAG+46LrpXbTm7Gdk
+	 ciy/0QBdX4VU1k5boQOy9oSnPXEd5e4XpJ19x9QOsWUdbwFZrgPZtnHpszrkbIXJsfyBE
+	 l90+3r9uFi+YrE4vm3C/sGakk7A+5H5TcCATsqZtBU6osyHmyiOba5I9XnbgNqVPK/r0H
+	 CgTjikmezMt9roZNQQHHL7zRYaFBfgU106u2qRse6RmsGmK8vxmlz/yL1gDkAvAJTypgc
+	 +KDvNSPyCCR9Gyw0s6KZ5eQTAjH4pjMzG/+ypYQ/H/VpxxcJe0ZEkhimane1NJKG5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6y5DFtg;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dI8nAhqG;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EBB606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:53:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46EBB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBB6606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:53:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FBB6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G6y5DFtg
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so830979a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:53:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dI8nAhqG
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso405193f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:53:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796043194; x=1796647994; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rTFqe3OM/HQmLjC5t9DeRVpqh4lqH/nSE+VddPxEjt0=;
-        b=G6y5DFtgS8KPjI+tSVG/YDtT7sWXqZEzq4svdynBXrK8jUdqJZT2MrDGB6Y6BRJS2c
-         CNZNd5NoPhYS/lbnA+0DSy2wraIfZpWZs9i4yfOUAXPxHVc7wcoqVVOeOSbf3hDON3dV
-         VHfZG4yFLQD41GP6LAnMg+11Lf3RmoKZZf51pKj/ASD9qeAmlf79q8a8dTt2w67jFyMg
-         bCStY+2McoMNg0kTqAkHlr/ZEix2txAopPdJxfPS2EgBdM8yyIOY1MXv4fWz4gRouga5
-         VnkFctUy6ADvn5XfZIrwzkrkgnGmNcOgyR7jsH8ncD32mHYmnYcQ7q33l/3tGIUqPcKs
-         cdbQ==
+        d=google.com; s=20260707; t=1796043208; x=1796648008; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RVfaxphyrGW8yfayOuQuDVe8ZjKYFsfZGMt9fv2Ov8U=;
+        b=dI8nAhqGbIMIlDQNMawXttaN9cRuGRPSlQeIZpBuX8n8hPEojAuoD7BAlSAPUnRS+C
+         lWRFS4kmr0+nrHKWbKlKNCyXyeA/lqOqOSYsjfNJFCDtN/ZePU7S+1lF2mK6+qTet9wE
+         oXMiQv6Ma3mkhpSlZ2mlTiR+wi290aBeizKEBohyv6XUQ3rpNW5u2CUA3mTKEpXNGfde
+         G6Kv3cdV3ne1Nj1EAfoCivogAmEszmSHE7U3w/1ZMQsTRZ3nyVd5FnTKZe9DXkwwb0z3
+         wqQwfJ6+RZ/thJmAQBveZwcSDgLopGLaGB3+kDavmBVaaHWOgrYJFpzEuT67UMzjLFmU
+         aQMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043194; x=1796647994;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=rTFqe3OM/HQmLjC5t9DeRVpqh4lqH/nSE+VddPxEjt0=;
-        b=fkNO0CnsfdIyVj7r7z87uYeU8rtWXTj9O52FTAwuK6uBsGFt0nRHAGuYAK+JZX3Npp
-         BNXQcoeyR1p4P0stxDDHwhDtyQr8ILmYGjayBh1mH6tn5uy7d+poT6xF15wlzprrPUqK
-         1FTwq2ukiCSEAI9Ocej4ZUMJvubI/tZCHBJ6YL2ca+yQNvGqb9s5hvylcV7oF2cCnvty
-         jsmAm9P2W4mIO0h/z8LmvjcvWaL9jDNyB2DsBy50rdiS0edu2fAVoz9IRPVSzDCrysuJ
-         joXqdiuB7HDYnM7B9i3e4GYG0hqGQp6PvINyEmhsaee6OkpTpSYPp3TjcUrHRtGLL4+/
-         6ftg==
-X-Forwarded-Encrypted: i=1; AL+hErHALQMuHvsz69RywPxcdNmEUVlq3nyD8NUK9VoW91FFGDo4nGw7rD8xjxyQxBPo0w6vTkOTNrEZluqHWjY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KhYM54XkTpzXZByr356DwSgBiMQlULoRRL9s8xwJbYhsI0VvA
-	vnUlWHwoszoieagFDbv9jzwVLvlZai15dvRljrVSc3mxyQbd8MFAP3Hb
-X-Gm-Gg: AZFdTZcvtJSCi1/iGdICuDXbXwuZApSG1hA/kOujk2eEsHWTb7dK+osx47m7USHVFPH
-	SIUAxrlR7MgaV/alHh6nkMWsH/eznsfwzEW2GbwJK6m2NlC1a+uhkj+Ozuk0Cvq5GdVEc8saUYG
-	bcWDnHUsXWyALjWlIz9B8znoIOAJzj3QGtk8EwRGLG0mdl/u61uo560rfLlJxBqWZk7D3WcPdtt
-	hg/1nBjZ9C3EHiuBB3wbMpdy7VQ8nktSncNuOBuAY43HdNOC/Z2HStrbqCymxSgGGB1NgywcxKu
-	zODIBhiOznsKTvihtMnn6FWdiU2d55PpBx7t+v/5OlEs3QRGfnHhbKI4f5tugFbT3UFEetpO1Fg
-	lUB0qwzgOhRvy6R1ZDnsxoTH8WLuTQaM7eUKBNFFwDE0xSBV2mgUV3sJGgcAIzLfBRhvnwuSJCF
-	AxWrXiCsq+0LQ/n6zHippGee4CXy8TTJ6wVq6ccaE6hbQcgH3ZQw8xRsfojVI5YAxWbKIbfOtoC
-	WBXKWtji6UrUn1py4n0BYwF9simxXa5JQt9+JwIpeIZlhNKpJLYieV0mhVGk8Nb0Nj115DRedvp
-	XwDeX4Cc8IwQrEZA5/ir6NbS956BdBKzDzfxeALJkgFHHtsQWSZe3jU6CJkf5YNlLfsKQgN2os1
-	qLHvxoFBeZA5yzNQSYB/gl+nwjIhTtSLa5CgZvwjrq1BL3qP4AY+68FKSuL5p7ZUNmiRcFwJaiJ
-	V4uXXoEIhI
-X-Received: by 2002:a17:90a:d2cf:b0:3aa:f2c4:12e9 with SMTP id 98e67ed59e1d1-3b41c7c22b4mr30168811a91.3.1796043193507;
-        Mon, 30 Nov 2026 04:53:13 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7d36bcsm23525863a91.3.2026.11.30.04.53.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 04:53:13 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 30 Nov 2026 23:25:42 +1100
-Subject: [PATCH RFC] mm/damon/core: preserve region age differences during
- merging
+        d=1e100.net; s=20260707; t=1796043208; x=1796648008;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RVfaxphyrGW8yfayOuQuDVe8ZjKYFsfZGMt9fv2Ov8U=;
+        b=YOr9sIxoy43KZ1JK2DaCMscZ7LB92O+DzcO2QHtEDW3pyJjBM0L5TN5v2gWjPCgpnk
+         +Rwz9L7gW88/9aasdd1UNbrkduqOHGLu5D/eOi3Y7Xg4aczCDPO6rLTHdog7qnKOrJAb
+         X0EBNqIloP8sLq355k/D6J41GnY1ukzlufHZRuKK1FD1GiXWiA81dvWLByP3tXqymX0W
+         bFoPTmgTqNt8ljqkkwMwE7fxrbIBRnMxAsLVbnzqLOdavrzHswW0DHkLhPW+lUenecjI
+         eX0sim+3XF3jqknkMZOuKb8a7cSBN3ALtdVLm5gK/6EelcOfwfVeILfra2uoUnLMjCj3
+         gPvQ==
+X-Forwarded-Encrypted: i=1; AL+hErEGPl/W7Y0Nzvuv2eknYwBKxKnfho4WfIv7jOn3Bmv06J13qcBrBbpuDdVXw6va+9p3PnLb0zTW/K35Ez0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XAtvIHVXwDHTf4+umE3AKeVJ+p5Kc7zqxK2TGK+LpzYD+5OaQ
+	3hSGwKHBMsirWM/uwWx4+rAL3D/V+vjd/XduSqLnNCIosZv1zEjIiacq3NWO2RwO9M+i8SnfdNW
+	y/8tMV1jgGj73LQ==
+X-Received: from wrvd9.prod.google.com ([2002:a5d:5389:0:b0:4a7:85c3:7bf9])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:2f84:b0:4a6:4f35:31fa with SMTP id ffacd0b85a97d-4abad5ac888mr68882681f8f.3.1796043207519;
+ Mon, 30 Nov 2026 04:53:27 -0800 (PST)
+Date: Mon, 30 Nov 2026 12:53:26 +0000
+In-Reply-To: <8e4043f995e96c0d4642287bc5009000@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,79 +78,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7WDTiqhbwQO4FReTdNJGMJFJL
- YXSuzupy/957y2QWQJnuFQLCE8hhxR1mF0FbqDYM4ZONzR1czSmrbGjd4r4EVZxYhTu1UBS0Nk
- zGToY608tqK+MD/PWfsD9doXn/8xf+2I3lmrBLGVGKxTdUK6tv/dJMPI8wrr+AMjq5LGjAAAA
-X-Change-ID: 20261130-damon-preserve-region-age-cb9a1a41bf83
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
+Mime-Version: 1.0
+References: <20261125153353.1364467-1-jpiecuch@google.com> <8e4043f995e96c0d4642287bc5009000@kernel.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130125254.1864040-1-jpiecuch@google.com>
+Subject: Re: [RFC PATCHSET sched_ext/for-7.4-fixes] sched_ext: sub: Don't run
+ ops.sub_caps_updated() in an SCX op context
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
+	Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-DAMOS can split a region to fit the remaining quota and reset the age of
-the part it acts on. If the two parts still have similar access
-frequencies, a merge can bring the size-weighted age below the scheme's
-minimum age and delay work on the untouched part.
+Hi Tejun,
 
-On the first merge pass, keep adjacent regions separate if either has no
-accesses and their ages differ by more than both ten aggregation
-intervals and the younger region's age. Leave the retry passes free to
-merge them when the region count exceeds the configured limit.
+On Fri, 27 Nov 2026 15:43, Tejun Heo wrote:
+> The synchronous delivery is intentional. Once it's deferred, it becomes
+> unclear what happens when there are competing updates.
+>
+> ops.sub_caps_updated() is there only so that a sub-sched can propagate
+> grants and revokes to its own children. It isn't the place for any other
+> operation. ops.sub_ecaps_updated() is the one that reports a change once
+> it's in effect on the cpu and it runs with the rq locked, so anything
+> that acts on the caps, e.g. setting cpuperf, belongs there.
+>
+> All the listed failure modes are self-inflicted, e.g. a sub-sched calling
+> scx_bpf_cidperf_set() from ops.sub_caps_updated() or a parent granting
+> from ops.dump*(), and none of them is critical. Isn't this more of a
+> documentation problem than anything else?
 
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-Hi all,
+That makes sense, thanks for clarifying the intent.
 
-I'm not sure how this change would behave in production. I ran an
-eight-range SQLite workload for 900 seconds per run with PADDR, a
-120-second minimum age, and THP=never. Started with the default limit of
-1000 regions. In three exploratory pairs with tracing enabled, the patch
-saved 164 to 203 MiB, but SELECT throughput fell by 3.60% to 4.04%.
-Including reclaim and tracing, kdamond used 32.88 to 42.54 ms more CPU
-per monitoring second. Swap-ins increased by roughly 65,000 to 96,000
-pages.
+The doc comment on @sub_caps_updated in kernel/sched/ext/internal.h
+currently says "Delivered asynchronously after the change is recorded",
+which is easy to read as running in a separate unlocked context, and
+doesn't mention that it may run synchronously in the parent's
+grant/revoke context (inheriting whatever lock the parent holds) in
+addition to running unlocked.
 
-So I then tried lower limits. In this case, 300 regions looks like a
-reasonable trade-off. In six fresh pairs with tracing disabled, the
-median memory saving was 84.45 MiB (76.89 to 97.12 MiB). Median SELECT
-throughput loss was 0.72% (0.28% to 1.03%). The median increase in
-kdamond CPU time, including reclaim, was 10.64 ms per monitoring second
-(8.18 to 11.94 ms/s). Swap-ins increased by a median of about 35,800
-pages.
+I'll drop this RFC and send a doc patch clarifying @sub_caps_updated
+(may run synchronously in the caller's locking context as well as
+unlocked, intended only for tracking caps and propagating
+grants/revokes, with cap-acting operations like scx_bpf_cidperf_set()
+belonging in ops.sub_ecaps_updated()). Let me know if you'd also want
+scx_kfunc_context_filter() to reject rq-lock-sensitive kfuncs from
+ops.sub_caps_updated() at load time, or if updating the doc comment is
+enough.
 
-Those measurements used the same merge rule on a v7.4-rc2-based kernel.
-All 56 DAMON KUnit tests passed with this patch on damon/for-next in
-x86-64 QEMU. I may also experiment with different age difference
-thresholds later.
-
-I'd be interested to hear from you guys :)
-
-GPT-6 Astra helped through these tests.
----
- mm/damon/core.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index b791a2621bd6..70545b3e16ff 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3745,6 +3745,11 @@ static void damon_merge_regions_of(struct damon_target *t, unsigned int thres,
- 			goto set_prev_continue;
- 		if (damon_sz_region(prev) + damon_sz_region(r) > sz_limit)
- 			goto set_prev_continue;
-+		/* Preserve age differences for DAMOS on the first pass. */
-+		if (count_age && (!r->nr_accesses || !prev->nr_accesses) &&
-+		    abs_diff(prev->age, r->age) >
-+		    max(10U, min(prev->age, r->age)))
-+			goto set_prev_continue;
- 		damon_merge_two_regions(ctx, t, prev, r);
- 		continue;
- set_prev_continue:
-
----
-base-commit: cb30f5a374c534a3d12879d85f73599489172eb6
-change-id: 20261130-damon-preserve-region-age-cb9a1a41bf83
-
+Thanks,
+Kuba
