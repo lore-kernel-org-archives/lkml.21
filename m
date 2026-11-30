@@ -1,60 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010518;
-	b=mgRSoK/VKKgY5CvOW4sHp1XCFzdgYt6TZriQSteY1e9doQNGuqR50eH19ADDgiF+Nul5
-	 +CxLfT1sBd6DyXgL/REp6E0mPIImU739E4I+giNP2QindMyd+k95VNFRS0zg+CgnA2jj4
-	 z3cvMiTvjDOaE+epBaKa8nXkWDVjSZwMkG9mTxj6SD84EINm8EmU3sYW7Qp8Nn7jjWos5
-	 I9r4LWizNZ0qUV+UrSCNBIq37ahgl5Q9UjuwbFVAPn/cpK2ccXUHel9/edgoC3QU7F4Kf
-	 2A6lVvPB3xodmhB/ERMmGfmO0S2ME+wyH6QPr6AxUb0ccXNOroqoO//JDUIcUfl1ErA==
+	t=1796010568;
+	b=zOJroSVQHiyDYDVuBJrN8XLzdDqUEw8ZZOuHanf+dSfQP0JxN2Huw+QB9POKkXVmxZ9L
+	 KUUi8/ADWycn5CbI3DAzlCAE+hHhvNDXhE3lp1ePRPKoPizvNSjUybzwLhfYaWSOeF4I1
+	 eLRgEdd8O5XyeOdQyUUqPKAu3tgmPy8mWq1ZM6Y29vu7NMMD7xVzu7Fy9ydUme2TL2jtD
+	 7sk4Ez5JgArHmdVho2zV0UWXU8LjhVbI5B4tAq5kIA3/vDpuJi1L84TxPgkNVuPF5MluK
+	 6cHa6wHbRNqfCbkFOoIK9fb09mjeIO40N5BmIl4qFR2I1Ar4zNepOkkDzsaDtWXDNRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010518;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=efKkDOAzeDEANwFAQBAYxIMpwL24hkq2bsM9DTfhGSw=;
-	b=gf6fJEbN56nJdWNBFba5T/dkyWl/EWyOGpW0oZV/e9NjGE76FrsT7Vib329xHjdVIhc7
-	 JwSNh73SXm6KaYeDFtIXhLxQdEkygu0f6ZfFlF+T6d4jdBUatjx101sc7nXnfl1jI227t
-	 buvzojToSWuQ+hi5y2akL0KPpgR/mA/aZSyT5i4yzedkeppm8DnSSrVzbpIQUc3XyWQlC
-	 W5U/X91kz0r26+toIJTDTJ6vIH5s4CqXde66HGMgKbwYohd5e5kDhIb7QM2/KCDgmjwPy
-	 y/qjSyNcKOl3vd76gjDngfvHTW+u9+wxc2dOrNDB+erpalQKlyNuYY0ff5ZRRYT60ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010568;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=AS8rHTYB4QC3JuR+2tYU/WFz1gG1lv7qfuXBBRBkCLI=;
+	b=rk1boU57FxAdpkUwnqm/xcOKAil5cMmhZDWAnjh4u9kUl7XrTR15CMUn0HIaECu+sMLl
+	 f526Qkwju5djcvaXcsho7iUlxdRpr/fa9mVRWFLtOFhx8azXTbG60hBh404Txslfc19wk
+	 QVe8Q2B1GvIkpv8XtCyq16R3hgj1p3GncTVX7o+csLmNSK8gx+Sf+nNlVyCJQ3CRefCjf
+	 sl6usYUycIgY61eKLnVo0esw1FY1jWULr7FvgsrVcacDvAiOGdz9oEBGtO1l/2U2SM34q
+	 SI5OUP4EcyLjFMpFXODVdFCkgCCHpHaKPPlNXX/ZC4mbFfJiSOvJ/YSjaBfHWznYqrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNOCUrS4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="gdQntC/f";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD25606A6AD;
-	Mon, 30 Nov 2026 03:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFA9606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCFA9606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNOCUrS4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07B3E1F00936;
-	Mon, 30 Nov 2026 03:48:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010517;
-	bh=efKkDOAzeDEANwFAQBAYxIMpwL24hkq2bsM9DTfhGSw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RNOCUrS4dqXMi9Bfcr9kd8aHqA5tCErtGxBqGs6hVD3C4wRSgQ2TWhGQe9dX/e1mp
-	 0JG7SB43YXBr0/N/dHrcQuR7PPrJYFMopoJCppHXZIP2H6RJ6QFdhp1BFs34K4S5A8
-	 fiwCVmxG+ZXbsm6cvyh2OfKXD6RmYBgyTX+TnqtaUh3srlelXp+AFIlH/fg6P9iLsz
-	 Lsk7M7HlL1/wYLmb2dhfxym5UgTWG+rpQIXXzes95piTAMd7MUwwNwSaUG5uoPHrXr
-	 2VCq/RjrP4Bm4aF4tl5ujapZdyKHUOpVbydGZCO5IVWMF+ytG/ehxOLlMCvs+1kMQu
-	 q2h+xZbZXyiBA==
-Subject: Re: [PATCH net-next v4 12/12] selftests: net: add amt_gw_v6.sh for
- the IPv6 netlink attributes
-From: netdev-bot+sashiko@kernel.org
-To: omar@blockcast.net
-Cc: ap420073@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- horms@kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, willemb@google.com
-Date: Mon, 30 Nov 2026 03:48:36 +0000
-Message-ID: <179601051658.3146.1044784961486897007@kernel.org>
-In-Reply-To: <20261129034652.1853485-13-omar@blockcast.net>
-References: <20261129034652.1853485-13-omar@blockcast.net>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gdQntC/f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=AS8rHTYB4QC3JuR+2tYU/WFz1gG1lv7qfuXBBRBkCLI=;
+	b=gdQntC/fCFd8gn5STqNFDR1TlDUF3zxSm48+d7bWNktdSAwCbDKCGcYcCbXyo2
+	6/rAV4StbZZeLOzs13oyIE+Ga3Eo/Ysjm8BJK4fD9gPJuQGjibVRyreWPNJveKII
+	zt1xhnB63WrbT3/AuZGOcVSgfnT0/Ru3Tup/eMXdyhBKs=
+Received: from [IPV6:2409:8900:6ae:3295:bdf5:7149:7d26:d2ca] (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3H3gv8gxrmAgUKw--.44548S2;
+	Mon, 30 Nov 2026 11:49:04 +0800 (CST)
+Message-ID: <615143b6-da2b-4d8e-b974-653024d59360@163.com>
+Date: Mon, 30 Nov 2026 11:49:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,71 +54,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/6] ntfs: mark the record dirtied by a resident write
+ at iomap begin
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Baolin Liu <liubaolin@kylinos.cn>
+References: <20261130030708.59798-1-zenghongling@kylinos.cn>
+ <20261130030708.59798-2-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261130030708.59798-2-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H3gv8gxrmAgUKw--.44548S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4DXr4fZFyfWr4UXryrWFg_yoW8Zw1kpF
+	Zak3W7Gr4qvw1Uuan7KF4jqFyF9rWfGw4UXr15tF45ZayFq392gFn2gF1Fvw1Sk3s3JayF
+	vr4q93y5W34UZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j55r7UUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6RCmcWsM8jCtwgAA3k
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
 
-- [Low] The file header of tools/testing/selftests/net/amt_gw_v6.sh
-  (lines 8-12) contradicts probe_v6_gateway() in the same file.
+在 2026/11/30 11:07, Hongling Zeng 写道:
+> A buffered write to a resident attribute is copied straight into the
+> mft record found by the search in ntfs_write_iomap_begin_resident().
+> With an attribute list that record can be an extent record, while
+> ntfs_write_iomap_end_resident() only marks the base inode dirty, so
+> the record holding the copied data is never written out and the write
+> is lost on a clean unmount.
+> 
+> Mark the record the lookup found at begin time, while the search
+> context still points at it.  This is safe against a concurrent
+> writeback of the record: extent records are only written out from the
+> write_inode path of the base inode, which takes the same mrec_lock
+> the write path holds until iomap_end.
+> 
+> Keep marking the base record in iomap_end.  The base record also
+> holds the standard information, which the write's timestamp update
+> modifies and which is likewise only written out when the record is
+> marked dirty.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> ---
+>   fs/ntfs/iomap.c | 9 +++++++++
+>   1 file changed, 9 insertions(+)
+> 
+> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+> index ce916707f69b..8933f432aa68 100644
+> --- a/fs/ntfs/iomap.c
+> +++ b/fs/ntfs/iomap.c
+> @@ -682,6 +682,15 @@ static int ntfs_write_iomap_begin_resident(struct inode *inode, loff_t offset,
+>   		goto out;
+>   	}
+>   
+> +	/*
+> +	 * The record holding a resident attribute can be an extent record.
+> +	 * Mark the record the lookup found dirty here, while the search
+> +	 * context still points at it.  The writeout of the record cannot
+> +	 * overtake the inline copy: it is serialized by the mrec_lock held
+> +	 * until iomap_end.
+> +	 */
+> +	mark_mft_record_dirty(ctx->ntfs_ino);
+> +
+>   	a = ctx->attr;
+>   	/* The total length of the attribute value. */
+>   	attr_len = le32_to_cpu(a->data.resident.value_length);
 
---
+Looks good to me.
 
-selftests: net: add amt_gw_v6.sh for the IPv6 netlink attributes
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
-This adds a netlink-only selftest for the AMT IPv6 attributes,
-IFLA_AMT_LOCAL_IP6 and IFLA_AMT_DISCOVERY_IP6. It checks that IPv6 and
-IPv4 local and discovery addresses read back through amt_fill_info(), and
-that each invalid combination is rejected with the expected extack
-message. A probe skips the test when iproute2 or the kernel lacks IPv6 AMT
-support.
-
-> diff --git a/tools/testing/selftests/net/amt_gw_v6.sh b/tools/testing/selftests/net/amt_gw_v6.sh
-> new file mode 100755
-> index 0000000000000..b1467f3121bd8
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/amt_gw_v6.sh
-> @@ -0,0 +1,219 @@
-> +#!/bin/bash
-> +# SPDX-License-Identifier: GPL-2.0
-> +#
-> +# Netlink coverage for the AMT IPv6 attributes, IFLA_AMT_LOCAL_IP6 and
-> +# IFLA_AMT_DISCOVERY_IP6, and the rules that validate them. amt_v6.sh covers
-> +# the data plane; this needs only one netns and one dummy device.
-> +#
-> +# Not covered: `discovery <v4>` together with `discovery <v6>`, or `local <v4>`
-> +# together with `local <v6>`, in one command. iproute2 rejects the duplicate
-> +# argument itself, so those checks are reachable only from a raw netlink
-> +# client, as is a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP, which
-> +# the exact-length policy refuses before any rule here runs.
-
-[Severity: Low]
-This isn't a bug, but does this header comment match what
-probe_v6_gateway() does later in the same file?
-
-The header lists a 16-byte IFLA_AMT_LOCAL_IP or IFLA_AMT_DISCOVERY_IP
-under "Not covered" and says only a raw netlink client can send one.
-
-probe_v6_gateway() expects that same refusal from an older iproute2 that
-packs the IPv6 literal into the 4-byte IPv4 attribute. It also logs the
-refusal as a passing test before it skips:
-
-	*"binary attribute size out of range"*)
-		# An older iproute2 on this kernel: the exact length of
-		# the IPv4 attribute is what refused the 16 bytes.
-		RET=0
-		log_test "16-byte IPv4 address attribute is refused"
-
-The commit message says the case is "reachable only from a raw netlink
-client or an older iproute2", which agrees with the probe.
-
-Could the header drop the 16-byte clause from the "Not covered" list and
-mention the older iproute2 path? The other option is for the probe to stop
-calling log_test for this case.
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129034652.1853485-1-omar%40blockcast.net
