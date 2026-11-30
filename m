@@ -1,73 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041743;
-	b=uJoberj1pMUoAhtU4scI/V5+0VZHBrRz37HFQMK+LqkuZmosSN6NmssBIL43eo5juQy1
-	 yYhWT2UXsW1CHhHn9b1Gsy2h6ckm/K9Ccorxd01+qkT1MqPsrPiCq3Idu9qZGLL+ILKyh
-	 0qgJBfHMbqoY1yBrOeYkO9l2jW80jkePaL3qUbdSbRTP4IZzyYUymCVn9b1nLCsPR6lvL
-	 MvO7/0fiWE/1DbTV34FksTDcyDZ4u/MaT9RNwU063wwmKL06FvCmDm/K44euSezemoPNP
-	 kpFwbm67UNDzHK4d2OC1j9f3Ez+QfVdmtL87Pe6XwvLiCFVcfPXR/LP5uUGN4DGAeKQ==
+	t=1796041761;
+	b=bqqFYCr7BE8J1KJG/id/92AFpeg1PI11koqj6eXvSjsEvl/s40RjOA1NRbdMUiLpxi7I
+	 d7YqcjrkFR8zZJrzTYe9TlhZ+sPzznHxwrMbkGHFdfSKw6oCICWgoN7LSXw92yi95gp4p
+	 Z8qS4JV2WImh7S/p3ryItQ81PYTQCALH9UE5EUvpTphVMKwSG+R27gaFqtn+RNJrdSjmI
+	 ZoyIeJTo3e0Sd7m6VlbXzlnCbfYYUSkVIgwtl873sNxRPwOQK0/NMWe9ym6jDtWqoT0MA
+	 nXTrxHJbjvJZ0Ns5jDBYFVKM5jbSmE5M3PBl0/3s1bog8IvaKZfN9c9WxNKFQRpdJKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041743;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=TibLvA7bNfWtCmuf9GlDDSmbMckui4JZeUmIUIupxCc=;
-	b=wu0PTcAI6ODiFrB0AuzAncRJrJvgdInDGxK3UPSnRf0YcBpU2ZNriKOcJjgZXjYIsXM2
-	 oUC1wZhDSUmw2hUvKboIuJkl21dLeul1YF0LCoZEKx4iAtUzlabXNsiykG3BrocrpmpZo
-	 DTMO4YstWwRgKJ6IVE0RDs547xopDUrE0ThhB7dkxiJM7f5zI1DQfDYiYFaEq+16SFrZq
-	 niyRf1q8c6GxoGQxA0eGV6jV2ksPoPWei7BjwWlj4HzHY/UHbt9LNHrhZ/iPHy7o3pAMy
-	 Eni+gd1/T/VCzkoP/Rr4nLPRsQoX9HzcFx1WujKfvCw3cRNiaNv7LSeviraDPA4AZrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041761;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BYN83Wq7hPHpjXw539uz+zt2HEqXlPyw9lWJvRYAxrY=;
+	b=XKnLbpjCxeWXAJz6BY84HuorFiQ+HHVywta82ItEEmbMudKdIE0yWw20CK9xmSSC0gIs
+	 ehH+/m0mLyVRW1BZW/E8OhAJAe1paOff7xYQrJvQqaNzdaYA1SOPnUZhsI0P52svBrI5k
+	 TG0UJ1IXTWDiW/h7UWgQzG0FWCjPHjHi3rge3HlXSXqmbMDO8lwY4R3i6nofd6Hc7y84w
+	 BuVwd9dqMxv2Ku88lEx816XwIDOPBCrarA484Bl6nUGlGNorqaaQKMHcGgWgK12EoLZbJ
+	 iH8hTWz5dCMqaXpZuSgotnp2DTBoVgf9/+ii8q9EEAH69jWlIivCvxjv4aVrA1uvWuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1KbAUYgB;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GW0DX8qA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55469606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55469606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9302E606A31C;
+	Mon, 30 Nov 2026 12:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1KbAUYgB
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 385CB1A1888;
-	Mon, 30 Nov 2026 12:29:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0DFC46007C;
-	Mon, 30 Nov 2026 12:29:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7D9FB11EA021B;
-	Mon, 30 Nov 2026 13:28:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796041737; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=TibLvA7bNfWtCmuf9GlDDSmbMckui4JZeUmIUIupxCc=;
-	b=1KbAUYgBQUkuW1xBBgmR0eQvxQI9KfU20CcPDD6CiIg6Fxj13JJrO88u1sSSYdmSKb9r/v
-	PULbjT4fOfcwykOO5XNMvTlabZgpSBUm21hJIVQ+N2Cu8v/MvWxPCBV9loM5QYgrH+6wX1
-	DKVwQKzulbrhnxO45mdZYLxXZj/JuWjBAX/dddwzNBIC9EoUIWxENoXegjYqCoML0BzARS
-	lBdLeh4L4EgdClQopde5TQddZ+2YEWc0Dxz4OTmFl3jtvhiWyQwA73VFE7T5Qw38GavUpg
-	z9UhQhaASH4mC4yVcImVek5bJWaKpF/LYJjIJppaZfd1IvBniWybmwgJtFtrUg==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Mon, 30 Nov 2026 13:28:27 +0100
-Message-ID: <20261130122827.157946-3-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130122827.157946-1-paul.cercueil@bootlin.com>
-References: <20261130122827.157946-1-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GW0DX8qA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1034C1F00919;
+	Mon, 30 Nov 2026 12:29:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041760;
+	bh=BYN83Wq7hPHpjXw539uz+zt2HEqXlPyw9lWJvRYAxrY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=GW0DX8qA8jUXDDvCVmHswX2D2UJVI4hKp5/S46I9wxmjYwRaI7wYZRBaPu4cCYn7w
+	 rU49tAhK6EljamDXkrfbSRuDOu7ftgZhuYuYJb0fUmerN1rna4stHO2nkZ5OyLtbxy
+	 IFbwTCFktoKfkBRZ8k2WEPVwtkxN7gpWvcGn7h+eVKWbpB9MB2WRFa1sQ0v2WESTYp
+	 8DG/4KxkHAdWhenImzHUdzFWhsy5b8WZDrhNWqkIfpGNlD34FRMQrFm5bM7USavZWv
+	 tltRvtY56eK33uQjIyhqN/t7qsKbUayOmFkCtghnBFxDOO4WWIw9Bl95tXAWcReCPR
+	 XFlackenmD2OA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,61 +49,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 2/3] media: qcom: iris: venc: detect scaling against
+ the visible resolution
+From: bod@kernel.org
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Wangao Wang <wangao.wang@oss.qualcomm.com>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261117-iris-fixes-v2-2-0b21201ab137@oss.qualcomm.com>
+References: <20261117-iris-fixes-v2-0-0b21201ab137@oss.qualcomm.com>
+ <20261117-iris-fixes-v2-2-0b21201ab137@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:29:15 +0000
+Message-Id: <179604175599.1329975.6250887736707032540.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1179; i=bod@kernel.org;
+ h=from:subject:message-id; bh=aGgAYieF0ohjsAoxdD60DsVcpg8AwKQh3FYBSNTiR0c=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDWwcmhUrbEeyUDQbDiIIRyudzH8NOCy7SLvMB
+ C/DR8r+0yWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1sHAAKCRAicTuzoY3I
+ OtpqD/9EojVWT3KQlGjUeweZWH32PZU5TvWl3jbZu6b1tFG/qtv5Upijcpts0UzAvNFZNayR+Nh
+ 6ZeGpNOF9N2ReW03r6wD2pERDL4g0nmrkqM5VK4yo5qU3gkjSBxOj2/tz6GCJ3MlbI3221fn2PK
+ nfBH3aw5peTtylL67LCIvryhmH0TI2P7yW3qI8bMnV1W1+kAPxzG4tgd9Kx9/g2Y2u0QNPVJmx/
+ VymlfmVYNefg22OuaSIfgaRnkvihRKPZhPUBpDF1yZRHfNlKArx/xoX3sZxT7N0nOuTfagLiy7d
+ yo8hANiHu16oqnJZAXGPKUt9A5bx2cYfRCIgkzDRUmMoaYnN5pAG0LpD8kJ4jBM+AXsVjRSUmFf
+ mxWfgke2oyvrkp0XPjSR9Zggw5aqS9Dgv93//UQfWjTjV+/XEP/Dz9OMstPhb9jyk2IO2q/qtLB
+ zTikd5T9Z+/07KtMnAQN1EJ13ot7MurC2pcHchaUJa0iQbwMQ8AGh20sSfQTwM4ZvxOdg/fKaRh
+ QOjfTqqjK+PKgIe8vwIcICxDNEyFTvYWGvvAYbbqFeetUWy4tJJnMqhdjvKkwC7voVEh6BjwL8A
+ E9BMYz0RNlaiv0sldIKkwFq3klOoy39sFBGBH7ru6htftOxdn74pwo8GMdOQB+AmBfJ6QJLNtt3
+ I45uvPvANUJrcAA==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks. If we can't find our clock there,
-fall back to the regular path.
+On 2026-11-17 11:46 +0100, Loic Poulain wrote:
+> iris_venc_s_fmt_output() decides whether the session scales by comparing
+> the requested coded size against inst->fmt_src, the padded buffer
+> geometry, while enc_scale_* is relative to the visible resolution in
+> enc_raw_*. A 1280x720 session that sets the same 1280x720 on the CAPTURE
+> queue is therefore taken for a 736 -> 720 downscale.
+> 
+> Compare against enc_raw_* instead. iris_venc_s_fmt_input() has to seed
+> fmt_dst from the visible size too, otherwise the internal S_FMT it issues
+> on the CAPTURE queue hits the same mismatch. The encoder does not use
+> fmt_dst for stride programming.
+> 
+> Seeding fmt_dst from the visible size also means the codec alignment has
+> to be applied on every path and not only when scaling, so that the
+> CAPTURE queue keeps reporting the coded size. For 1920x1080 that is 1088,
+> and the firmware signals the visible 1080 with SPS frame cropping.
+> 
+> Fixes: d9967fa37ca9 ("media: qcom: iris: Improve format alignment for encoder")
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
-
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
 ---
-
-v6: New patch
----
- drivers/clk/clkdev.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..396715f30ff0 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,7 +101,9 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
- 	struct clk_hw *hw;
-+	struct clk *clk;
- 
- 	if (dev && dev->of_node) {
- 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
-@@ -108,6 +111,13 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
- 
-+	if (dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		clk = clk_get(&adev->dev, con_id);
-+		if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
-+			return clk;
-+	}
-+
- 	return __clk_get_sys(dev, dev_id, con_id);
- }
- EXPORT_SYMBOL(clk_get);
--- 
-2.47.3
+bod
 
