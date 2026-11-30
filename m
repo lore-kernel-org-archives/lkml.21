@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047842;
-	b=2FljgkG839O9Sh6/5Ad8hseG+EFngQUnuhHZi5fsTwg25BIlPZjtJTImzg/BXs8cA5s6
-	 rDxEgGE1eMKE8nqDb1npsq6xcI/TVcNdPcLrkuAW3bavZi5rcQZO2wtewEC9fQcRu0AVo
-	 xnGJXuTkjy6D/4BdOm+HLinTiZCdYauA7JSdVxxRwztXduS6LzxIK1gXDLb2NKdWiNbxd
-	 XPGGDP8gvWEXzZ159FyircG0FWfihiBvcAUkhy/tk8Bp5BC3GGlmbBIYv15HLdD9gLSef
-	 39gHi5C12UjcIzMtcxOskSTI/yFMVM7ihvMqqwRRV4BS+qBNNQAbC8nthfuv1ErLafw==
+	t=1796047871;
+	b=o12VjtdNfl9McfC9DKEq2iJi4xCahegN6z7jbsPKAoQgMZElJjQkIfNA/PXzJlle9jYG
+	 8ojAc//0meKTLYMwozwjbBDrIFR+FNj6JjGC3Q+R3EZ6nTEUNlwjmqyJC21wWkUaWqVS7
+	 o7NRuJahGzXI8+DK7uF3Vr2MQkzLZAerYUOqxyaSSgZBb7hIo4ApvGuonVR2Sgywvt7kY
+	 saUnmKFpKQU5fosDvasgXj8k47jfIKHHxN3fwam94rqN95ZATxA4bCIvdGG+neS7FOHQR
+	 leUxMSXZMSBTzrQjkjZ3hdXBnvsGBaPkQoZ4kJZrZ2W2G/Y02KSxyxW/SYVjUO6+cLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047842;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=8fhN4hwWstM3M5JPIq+9MKHxG1lyCbqIyCG0RA/NalQ=;
-	b=l1uF6BMaBLxBYbIYOZ8i52iaVSzzlov6jZYeSZglZG5JeZ4n3LtW7H86FZN6DC+fMjj0
-	 ej6tVfPtvadqcF6F0ImMGe/N5KKsv1IQoJzTUpwJhBIoVZ3Y45eu1glAe9AfOmlM5SUpA
-	 FyS4SCwLsvofFFi2BdYIfbvZcy63FAcbp3se2692lx3NDKigp97E4KOG7UZgz5UJAl34d
-	 Sorr89s5CMEe+WmACbNu/vHJwcPZLPal2BfH3P+hR4mt5OkTZ13xWndtU518U2C0bylts
-	 knfhgwWo2XJVSdcU5L6777weshxqYBSO2gW5emMkdxwGbY4WvPKi7iYyLxxkc0t5dvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047871;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
+	b=BC6ws4imNuONcBrJyTLT+blXVgCujLzexSLGLgiY2LOV7MAKlErD1AGQyaXYDI+FrkSp
+	 xTHBghLsIG1Pa8s5X0S/+N29iaCAAPbQ902KNytMP6F/xIRD4Hu11FOp8gbNgTqF0UIUQ
+	 21yJprMj2xlph27AvIi7XkkQKiwlx90L6l6mmFu2ONTf8R+hADjmf66ZZ/OvfTO9svqu0
+	 1/kENRBX/I5gXL9pcE4/D6aDL/pXL5hM6h8sP5Xx7tKdOd4849PnUWnzQI5a1i4DzuTqW
+	 aZNxIR3pAktnAK5v5jHk5OirwQUqEW1ZLrjA/hs7ULKE0iIwyOII6U5eBc2J19UAQZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t7rmAaQy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="FJOL/STh";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B67606A320;
-	Mon, 30 Nov 2026 14:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B67606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jdQsD4ZF6z20gJ;
-	Mon, 30 Nov 2026 22:10:24 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id 55DE140900;
-	Mon, 30 Nov 2026 22:10:37 +0800 (CST)
-Received: from huaweicloud.com (unknown [10.50.85.155])
-	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZPPbgw1rqkqlGQ--.57952S4;
-	Mon, 30 Nov 2026 22:10:37 +0800 (CST)
-From: Zizhi Wo <wozizhi@huaweicloud.com>
-To: cem@kernel.org,
-	dgc@kernel.org,
-	djwong@kernel.org,
-	hch@lst.de,
-	linux-xfs@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	yangerkun@huawei.com,
-	chengzhihao1@huawei.com,
-	wozizhi@huawei.com
-Subject: [PATCH v3 0/2] xfs: remove duplicated lines
-Date: Mon, 30 Nov 2026 22:00:56 +0800
-Message-ID: <20261130140058.2600810-1-wozizhi@huaweicloud.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A91606A31C;
+	Mon, 30 Nov 2026 14:11:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A91606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t7rmAaQy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=FJOL/STh
+Date: Mon, 30 Nov 2026 14:11:01 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796047863;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
+	b=t7rmAaQyhjBICgHRFsST/FP6amyIMldesr5RzTdCgtn+r4xD6W5UwiqG8yJNqNuwn77F3p
+	kxrkWtjbbwPe5DcqlMcJyEyvfC06WZ2XBdPjN8R9jElcoAFKQbjSQJvB+Y3uyX5qq2Cejk
+	mQR5aclAb7o9YcaTozT5FSfwtSXahnG045pncvKbMRPjToOYR7MNo+HGDRYlNbvuljO07y
+	kZc8EtGw58WFqvLiFUp8tVQ52k341T9E8Wb9zxOFXmB1DF22zGH4rwYN5nJ+jJK3PnH4hy
+	L4qEFAqPTzXxwJmeS4BRFOOTF8hZCeiqaxrxZUp6+nhDhft1ISUAJCo2pwFi1Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796047863;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
+	b=FJOL/SThRN9RHymXl9jBp5Po05Acb/31TXjTdWmMTkWGuJi4p4fSF8Gsl6rpFnqIHiSb0c
+	9LT+x7aAIDIoelDg==
+From: "tip-bot2 for Jiwoo Kim" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: locking/urgent] futex: Don't check lock_ptr of an unqueued
+ requeue-PI waiter
+Cc: Jiwoo Kim <arpe1618@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261117152428.1477-1-arpe1618@gmail.com>
+References: <20261117152428.1477-1-arpe1618@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,53 +78,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:gCh0CgAnZPPbgw1rqkqlGQ--.57952S4
-X-Coremail-Antispam: 1UD129KBjvdXoWrKr45WFy5Zr1DKr47WF4UJwb_yoWfJwc_C3
-	93tw1kG34UJF1xGFs5KF4ktF1DtrW5GrsFya4qyFWSgr17JFs7XrZ5JryavFyYka93J3Z8
-	G3s8Z3Wqkr1ayjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbzkYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E6xAIw20E
-	Y4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28CjxkF64kEwV
-	A0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcVCY1x02
-	67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
-	j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
-	kEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0E
-	wIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E74
-	80Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0
-	I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04
-	k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7Cj
-	xVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UAwIDUUUUU=
-X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
+Message-ID: <179604786129.1190409.2821351370808451003.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Zizhi Wo <wozizhi@huawei.com>
+The following commit has been merged into the locking/urgent branch of tip:
 
-This series removes two duplicated lines that were added by mistake:
+Commit-ID:     8c85b034ff02a8fa6ec0111c68a049e992ca29ef
+Gitweb:        https://git.kernel.org/tip/8c85b034ff02a8fa6ec0111c68a049e992c=
+a29ef
+Author:        Jiwoo Kim <arpe1618@gmail.com>
+AuthorDate:    Wed, 18 Nov 2026 00:24:28 +09:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 30 Nov 2026 15:07:33 +01:00
 
-  - fs/xfs/libxfs/xfs_ondisk.h checks the size of struct xfs_attrlist
-    twice.
-  - fs/xfs/libxfs/xfs_rtgroup.h declares xfs_rtginode_irele() twice.
+futex: Don't check lock_ptr of an unqueued requeue-PI waiter
 
-No functional changes.
+Since commit bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during
+signal/ timeout wakeup"), futex_proxy_trylock_atomic() unqueues a top
+waiter in Q_REQUEUE_PI_IGNORE state from hb1 itself, and
+handle_early_requeue_pi_wakeup() only unqueues the futex_q when it is still
+queued.
 
-Changes in v3:
-  - Split the changes into two self-contained patches as suggested by Christoph.
-  - Drop the Fixes: tags that were added in v2.
+A futex_q unqueued this way keeps q->lock_ptr pointing to the lock of
+its hash bucket. futex_rehash_private() only moves futex_qs which are
+on a hash bucket chain, so a resize of the private hash before the
+waiter gets to handle_early_requeue_pi_wakeup() leaves q->lock_ptr
+pointing into the old hash:
 
-v2: 
-https://lore.kernel.org/all/20261126135947.2820748-1-wozizhi@huaweicloud.com/
+  Task A (waiter)                 Task B (requeue), Task C (resize)
+  futex_wait_requeue_pi()
+    times out, requeue_state
+    =3D Q_REQUEUE_PI_IGNORE
+                                  B: futex_proxy_trylock_atomic()
+                                       unqueues A from hb1
+                                  C: futex_rehash_private()
+                                       does not move A
+    locks its hash bucket in
+    the new hash
+    handle_early_requeue_pi_wakeup()
+      WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr)
 
-v1:
-https://lore.kernel.org/all/20261126122229.2281679-1-wozizhi@huaweicloud.com/
+The warning triggers, although the futex_q is not queued anymore and
+q->lock_ptr is not used. Besides PR_FUTEX_HASH_SET_SLOTS, the private
+hash is also resized when threads are created, see
+futex_hash_allocate_default().
 
-Zizhi Wo (2):
-  xfs: remove duplicated xfs_attrlist size check
-  xfs: remove duplicated xfs_rtginode_irele declaration
+This was observed as an unprivileged user in a QEMU guest, with threads
+of one process doing FUTEX_WAIT_REQUEUE_PI with short timeouts,
+FUTEX_CMP_REQUEUE_PI and PR_FUTEX_HASH_SET_SLOTS at the same time:
 
- fs/xfs/libxfs/xfs_ondisk.h  | 1 -
- fs/xfs/libxfs/xfs_rtgroup.h | 2 --
- 2 files changed, 3 deletions(-)
+  WARNING: kernel/futex/requeue.c:734 at futex_wait_requeue_pi+0x67a/0x6f0
 
--- 
-2.53.0
+It did not trigger with the requeue or the resize left out.
 
+Only check q->lock_ptr while the futex_q is queued.
+
+This was found with an AI coding assistant, which also drafted this
+patch and its changelog. The problem was reproduced in a QEMU guest,
+and the fix was tested there.
+
+Fixes: bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during signal/ time=
+out wakeup")
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261117152428.1477-1-arpe1618@gmail.com
+---
+ kernel/futex/requeue.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/kernel/futex/requeue.c b/kernel/futex/requeue.c
+index 842d852..150517b 100644
+--- a/kernel/futex/requeue.c
++++ b/kernel/futex/requeue.c
+@@ -730,14 +730,17 @@ int handle_early_requeue_pi_wakeup(struct futex_hash_bu=
+cket *hb,
+ 	 * wakeup code can't change q.key from uaddr to uaddr2 if we hold hb.
+ 	 * It can't be requeued from uaddr2 to something else since we don't
+ 	 * support a PI aware source futex for requeue.
+-	 */
+-	WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr);
+-
+-	/*
++	 *
+ 	 * We were woken prior to requeue by a timeout or a signal.
+ 	 * Conditionally unqueue the futex_q and determine which it was.
++	 *
++	 * If futex_proxy_trylock_atomic() unqueued the futex_q already, a
++	 * resize of the private hash since then did not move it, so
++	 * q->lock_ptr can still point into the old hash, which may have
++	 * been freed.
+ 	 */
+ 	if (!plist_node_empty(&q->list)) {
++		WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr);
+ 		plist_del(&q->list, &hb->chain);
+ 		futex_hb_waiters_dec(hb);
+ 	}
