@@ -1,107 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047949;
-	b=3GE9ISex5jWkTmHuwdRekutBwwzr5cUofAlTwwrIJE4iCXjCvlYJDnxBzgImhtc8wAiT
-	 X3LQEUHELvqSWoJdTU44yOicXL5NU9y/UwtlDeCb8PRJEPScHdW2X8bKXMd8GHGfK/ASS
-	 uaITbXDfvEqjNaXKQdfa2yT4Fx6Q+yjg3kvLL59OekRQSQTb9KBsHloX9xK1aFlOhZ+35
-	 68tD5X5Yysp0ysk6qRVsIGabb04bOfcEJyU2bwVxe1BSiq3q5XT9LzGIHbg/N2G1u6GP3
-	 cnuJV4Sbil8d27y8X0jHGoTfcy0DmOqVjBtxUmb5u65qvShJh2aLpU6I4Usn0fGu3Mg==
+	t=1796047952;
+	b=ND5b+s+akvzkuagTPH2eelapCB0RRD7SdWDKrnXtcAIDaLBQeSTCUQY2+RaANOkZiB8r
+	 1jnmnl4RVzOjOJUKl1JFIRgJf0XNNS/b0FxaqfSZvOur40XsCxI5Jfj57EOj3g1qTNVu/
+	 wANffv7rmUFCNmwys24IFCIDG04rp2baju31HMvlpBnLYtqxwYcMtN1mLRTCCEBYWpWkj
+	 EPQU7BfgW3pYb/7SEkLhYXR5zeLwgM9Fb0aEXOh+JCZHVsMrqCtYUXsQd2vm38+hy5EPo
+	 2euGzH/TR2T2CzaCg0L/E51W2Qrxe4waHjWT1E4N03H44GJEwDAOdNX8GeNvhGMMUmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
-	b=cGmrJSPUvYbM3Rz/OLxYaSV73RPZRBJstujULVqwiWdZOXJfwrQZ3SepD+f4WIEUunQE
-	 Fvp/nz2tFVrDcz0AQY8nqsswQrDy0+o72HX1ubZoNYnQXP4MhyoNFbpgt1+VdaVR+TCEE
-	 GCzdnVWEuv2ym759FqzRIEDmZnjAj/ofluSNWgjozlQADbJhoLDc5n9IxG2KVXQHBN0Pt
-	 fhNhOmaWKrMsVETPi52C53Rh9Yo6FMbDVp6+zv6xRWZXTLdviADds1CWeA3Hw8ZsDw4Y5
-	 hnYdqz/mV5an5StbBe0AZm+xIrzCPhLFMFSKVUVbs5oecWs24j7OjZmkPNVIZUVeYwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047952;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	b=QKjT/T/jpRvVUJhE25dgnUFX4XCakGYxzS7lVa3ojbh55RCyDgP/HtL6o8ECZ3QLezKA
+	 rWJk46ZWAo1/QlT5lnJ8RNzufFyIpLhmv2XaGHrZ0AE70F3v0VZ44fL/QXSEfRFcHs/a2
+	 oWf7D6N6zdOUdanUIusjT7Us0i/d09QhQi4JKjziVZ7OPNOOixOJKH0O3MaZzMMnrV04n
+	 SZtHfJ82hirBdNKpVPkimCGPenWajHSJG/rrPZk+hXL5WkhO6RHGCAQyIyq9nfgB5KDJ5
+	 UF2haMC3SYxRMoTM7clp1tGLHCuSFBU8oLA2csC5M5czAksTlrbA20kNRHUA31mptbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ree2+JV7;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABB0606A32D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:12:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABB0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2F606A33D;
+	Mon, 30 Nov 2026 14:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ree2+JV7
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb61185057so66731705e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:12:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796047948; x=1796652748; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
-        b=ree2+JV7B9dL0hA0/YjwsMQkJjXTTIbwRfD65rEkLDZjqgr6fUv02BVmc3zWsrNlt+
-         iTzz5AbhRSJVC73+Ix4fIwB7iaNT2baJNMlE+d/XlmoA8288kt7PSAeKEzFnUvYSIirv
-         5psP6mCQxaepHkH/9K0jpsqx0S9hKwKnEBEUbhQZHu55damfXV64YrvxwfzVHSW5Lqve
-         abD2PZ67meqYOWUAp0d8FZwwHY3j6SoDbECcZgR2dCaSlOaFI9+OiH80ARjyCu/FEXm6
-         tyT6GkYLgKffJa6inRfc7NZYAyvz0G63lgi7cUpBQyPtvlZqgejXJXVTNZnQ0sWaVfrO
-         NruA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047948; x=1796652748;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A8kaaLF3LbRoc4EYNSmMHmu1512JRet03500xbuEAl4=;
-        b=rdIt0yOs/yZ8Wu76xeu5tiI0UvGRsTp3Ncel1GL0+yftdkI8RPpOZ41WRag2yw7qom
-         tAQ3BbHut1kmXekutQfSarpbwQXwYCc809WnyF3frLJ/4d5kaXomWZCWAhSXdnK4fJ8t
-         AKSLc4K64hRkTk6MVlh6GupRRHIicu+lrhx7sE8U2y0DSx0DVmwkhNnFttytPy/j8fXZ
-         HJD8KEuwK66YyjMWdCNCRVi7bG/ePAIeg0x8ie9fPLE/wX/p28RhfgYLxyKy685Wx2+P
-         Rb1rmU1W+pkt6SE7EOQn3VlZJ9ZvaqqrM23ozpRFOjlbU7goHcyWIopZok68mEXNTzk1
-         JK+g==
-X-Forwarded-Encrypted: i=1; AL+hErFUYuAInlsf2if9SGK6Od59cEoIkUdR1SfbiiPIoagSS4P8hWg1oRgZeUpL6OCfhPDxny5p8TF7fhPUEKU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+byS4tOUnK5PoI4jLer3eJQ27C6chk2OY6UDLpzzooJi50HiEv
-	QdwaehLSU+Y+atQ0ukBn9fPntiIC1RNFDkcXYtI7HoyAta0qBtCiB+ZJ
-X-Gm-Gg: AZFdTZctXZyQmI2+BAEpl6I5t47Waitq7vUqcnm5A1eJ6RcP/kJ3WGNb5LJVBDMTnYa
-	pCbIvioENbz5rybKLdzz1A7hvaaTeGb9pSlCruJaTKHZ5FT2jG9niQDIjiq4pmURogEFhAXtdJo
-	S0mSB4XTr6y4LzuKy8m8nydja/BhMADfpwJsPJdWrnu6Fke0YlCyorb2FtmKXK2q0PcT/j4bVlB
-	t05hO5RtMDcW6yn3+vuCGuMRhKxFGFhSX/XOx2PMCs/D/puNpHAGrrpR2xUpRSb8WCACyQ6RERx
-	hbWq4vFtiNFIrkz/vd+70EGea8zx0aqv818NPhVYIfMhnnRrbQLuwZQ23CuTTYZW2a1tUzrEiDX
-	nYAqVl/HhrRvpYKgvHiQkPy9qWUss22PHFzlsMa/bjlQVu65n/61sQdU1Wx+3F+eP1ARTFrZcm0
-	AETuL8AsmnWNPDAJppg6+VOaLapvRd/qJnb2YCRL3+wqTyQaHx0DJz3i0EScUHyE1+Vnh08tdpg
-	TvIQQuIWMkalyaDtZRf77/R0swJqG+pLwA7EBkjnygctD3/AQNfG4LTd1YsJlsvy/z93s+gLoTE
-	URQCqTRIFi5+x+FV58b9aYFGVmcpGmPUma9gtKuc0OYY4QfTnx/bw4h/FMoDUxUmxQ==
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr743644175e9.18.1796047947488;
-        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb39dd4e7sm259499355e9.0.2026.11.30.06.12.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:12:27 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:12:25 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
- boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
- bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
- tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
- longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
- m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
- linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
- to 32 bits in __dl_add/sub()
-Message-ID: <20261130141225.1e78e5f2@pumpkin>
-In-Reply-To: <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
-	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRrX+oh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234BC1F00897;
+	Mon, 30 Nov 2026 14:12:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047951;
+	bh=MoJ4MNRMzrNID2bK5pKPhy50UIXjZJ/NDVG0lG4yOPY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iRrX+oh4k0CfUiHRTxUSTz39qOZATr8KvisaZt3ABJlofQIlTCAsogykRqcq+xfMI
+	 dBfH73AI4b96MygBTH9L1Mnk7PcF90/+9mg57W0pP2HGOLChp8cJpgXzRpt3A63kEo
+	 OXz5VoLKb1aFlxJPlJ6efMS0CLpldDImQVDaPgKk2IyHZl39hSKs6KJwOW7ImgEiaM
+	 YUou9eo6Kt0fSv7nX9BHIidEb+ZQv5R7bZ6dRR/4/k5pBOaeck8afWEcSIPCAoYTjz
+	 SMz3EfZr+wU52rEIt+bhRSHNPyAqMucBwNIZqp430GiYowacM1P70cGFGa78SpeGil
+	 WRqtpf8Cy0MBA==
+Date: Mon, 30 Nov 2026 15:12:24 +0100
+From: Benjamin Tissoires <bentiss@kernel.org>
+To: Jiri Kosina <jikos@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Mark Brown <broonie@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jingyuan Liang <jingyliang@chromium.org>
+Cc: linux-input@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, hbarnor@chromium.org, tfiga@chromium.org, fqwqf@fqwqf.xyz, 
+	daleyo@gmail.com, Jarrett Schultz <jaschultz@microsoft.com>, 
+	Dmitry Antipov <dmanti@microsoft.com>, Angela Czubak <acz@semihalf.com>
+Subject: Re: [PATCH v7 00/11] Add spi-hid transport driver
+Message-ID: <aw2D9rP-d63n4PcK@beelink>
+References: <20261024-send-upstream-v7-0-abad13174b43@chromium.org>
+ <179603667800.328104.9375209355503748002.b4-ty@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,74 +65,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179603667800.328104.9375209355503748002.b4-ty@b4>
 
-On Fri, 27 Nov 2026 09:35:47 -0500
-Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
-
-> __dl_add() and __dl_sub() spread a change of total_bw over the extra_bw
-> of the active CPUs of the root domain. Commit daec57983670
-> ("sched/deadline: Reclaim bandwidth not used by dl tasks") added this,
-> for the bandwidth of one task. That is at most 1 << 20, the bandwidth
-> of one CPU.
+On Nov 30 2026, Benjamin Tissoires wrote:
+> On Sat, 24 Oct 2026 00:51:34 +0000, Jingyuan Liang wrote:
+> > Add spi-hid transport driver
+> > 
+> > This series picks up the spi-hid driver work originally started by
+> > Microsoft. The patch breakdown has been modified and the implementation
+> > has been refactored to address upstream feedback and testing issues. We
+> > are submitting this as a new series while keeping the original sign-off
+> > chain to reflect the history.
+> > 
+> > [...]
 > 
-> But cpuset_can_attach() reserves the sum of the bandwidths of all the
-> deadline tasks it moves, with dl_bw_alloc(). __dl_add() and __dl_sub()
-> cast the bandwidth to s32 before the division. Past S32_MAX, more than
-> 2048 CPUs of deadline bandwidth, the cast flips its sign. The extra_bw
-> of each CPU then moves the wrong way. GRUB lets reclaiming tasks run
-> more than the free bandwidth, or less. This was found by reading. It
-> needs a machine with more than 2048 CPUs, so no case tests it.
+> Applied to https://git.kernel.org/pub/scm/linux/kernel/git/hid/hid.git (for-7.5/spi-hid), thanks!
+
+I've temporarily dropped the series from for-next. We are missing SoB
+from Jarrett in patches 1, 2, and 9.
+
+Cheers,
+Benjamin
+
 > 
-> Fix this by dividing on 64 bits, with div_u64().
+> [01/11] Documentation: Correction in HID output_report callback description.
+>         https://git.kernel.org/hid/hid/c/13e66e46f131
+> [02/11] HID: Add BUS_SPI support and define HID_SPI_DEVICE macro
+>         https://git.kernel.org/hid/hid/c/5650fa1193f2
+> [03/11] HID: spi-hid: add transport driver skeleton for HID over SPI bus
+>         https://git.kernel.org/hid/hid/c/228adae75caa
+> [04/11] HID: spi-hid: add spi-hid driver HID layer
+>         https://git.kernel.org/hid/hid/c/198270c33dc0
+> [05/11] HID: spi-hid: add HID SPI protocol implementation
+>         https://git.kernel.org/hid/hid/c/bfa737d083ac
+> [06/11] HID: spi-hid: add spi_hid traces
+>         https://git.kernel.org/hid/hid/c/10e0ca21496a
+> [07/11] HID: spi-hid: add ACPI support for HID over SPI
+>         https://git.kernel.org/hid/hid/c/53a73eb282b9
+> [08/11] dt-bindings: input: Document hid-over-spi DT schema
+>         https://git.kernel.org/hid/hid/c/373cb0928cbe
+> [09/11] HID: spi-hid: add device tree support for HID over SPI
+>         https://git.kernel.org/hid/hid/c/2fd9dcb0aeb8
+> [10/11] HID: spi-hid: add power management implementation
+>         https://git.kernel.org/hid/hid/c/547efcd26b57
+> [11/11] HID: spi-hid: add panel follower support
+>         https://git.kernel.org/hid/hid/c/b0515d0016cb
 > 
-> The Sashiko AI review of the first series found this.
+> Cheers,
+> -- 
+> Benjamin Tissoires <bentiss@kernel.org>
 > 
-> Fixes: daec57983670 ("sched/deadline: Reclaim bandwidth not used by dl tasks")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org
-> ---
->  kernel/sched/deadline.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
 > 
-> diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-> index 3f02d150e15d..7a6057326611 100644
-> --- a/kernel/sched/deadline.c
-> +++ b/kernel/sched/deadline.c
-> @@ -205,7 +205,7 @@ void __dl_sub(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
->  {
->  	dl_b->total_bw -= tsk_bw;
->  	if (cpus)
-> -		__dl_update(dl_b, (s32)tsk_bw / cpus);
-> +		__dl_update(dl_b, div_u64(tsk_bw, cpus));
-
-It looks like the casts were added to avoid an expensive 64bit divide.
-So I'm not at all sure it is sensible to remove them.
-Changing to (u32) is enough to stop the sign being flipped and requires
-4096 CPU before there is any overflow.
-
-The code seems to have loops across all the cpu - so I'm not sure how
-well it actually scales for large systems.
-
-I'm also not sure of the locking for the 'rq->dl_extra_bw += bw' in
-__dl_update().
-
-If this code runs every time a deadline process suspends it could
-get very expensive even without the divide.
-
-David 
-
->  }
->  
->  static inline
-> @@ -213,7 +213,7 @@ void __dl_add(struct dl_bw *dl_b, u64 tsk_bw, int cpus)
->  {
->  	dl_b->total_bw += tsk_bw;
->  	if (cpus)
-> -		__dl_update(dl_b, -((s32)tsk_bw / cpus));
-> +		__dl_update(dl_b, -(s64)div_u64(tsk_bw, cpus));
->  }
->  
->  static inline bool
-
