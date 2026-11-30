@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055559;
-	b=ON6S2yyp67US18KuC0mTFCe6uZYuFq7XVdNo9N+M84hOvReUIslaRJC4g43+qV8qmHi5
-	 otybD5UdoylV6FSW3v7dg/sldRfoTNFKM1OAXUtCfxJD7Bms5sAijF1QQJtB4PcTy1MiK
-	 uvXmaIMjhAAb1n60GP5DUFb5SJ1YA5qR/RMzJN48LRN4m2cXiKfLzDQQboiSDmAfuqXn8
-	 pfoxd6ZUH6AqBXasDih729fPj/qwQtq428Wv6UZu2lb9LpvtRMGGSo2JyDCgiM/eNNg5X
-	 hJ32DuDoFVNVyXwjD7WQ21ECqO+eNd2oQRyj8QYcfA86P7EnwuKC7h7tnXUDOzhYC/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055559;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
-	b=n71KU6CvkhoONQSkxrVZ6mO5J+aCz3oV5ievuModUY9tkDagagm9iq6VIl8SV92xcVub
-	 sjjgqc/hz/0Gdx6Ng4xdspNm2IoU4u8sCH54fxbrO+LxTnDW8zPc/ZfsmnEy1kkfBsMlh
-	 byhj9udWhIW6LkC2LzVUVx+ZaEdguQyjC3jq+cYLQjkPKVq+M/t6JaUaOmm2fS90QV6cc
-	 q20Fi5kMLKLsiuqoeFWgqkqJF4NlZifN4KdOQEH7Cp2VqywW4Q6hWJ9RzKqgzG0kHWpj5
-	 4tgWrA6YNeduke4klT4U1wkd3LDOfB9LxKXaC+0pnPuLFKgLklmyLyfILhfPmSeyJeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796055574;
+	b=I/KpFG4lwV2qY6QRliZUvgjmdj/u/mHIWlkkrF2z1xefuyVteXa0CcZpbRgRNTkLC8Ps
+	 +3grebwLfhlgcn6knwme3rvB+CBvBS97VH9oq50dBeJZW8coTQ6bPCGsijnza0u4BiEif
+	 mbYiu2LfPnBnQI67tjiKSAy3JBWPxT6bgJ/HB4grSb9kph1iUp+5mgD2og+b40ifUiBiV
+	 8COV/gnbDf46gAmYQroL1Ji+K3niWlfvBpJP3cMfD7quzeVA0+VjwIgZivKnNZSAUbhuh
+	 ylRUw3aOcZAtC2pQ7sd/edUjd2VfMtCkLApLEAzhMMd21cowUJRNpOVY30PDfA7ruIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055574;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FZ/qn2dBkzhPas851LtX83IhR3R2AU/69zKGE4hNo0k=;
+	b=IX+3viwI2eOP0stchskOxesD4Ah+Jfo7sVzWmmWh0ZA0hmCl00MSXcpNy4iZ/M7f91W1
+	 yoUCPe+tnwCRXqFRjcOpwcT3rkr0KiJYB3LJxgTlnpuC2lNhrrcR1j8IBNvJ4/YG/OsJi
+	 lOWmFQw43L2rZjyNVK8pz0Jx1+VvjE7JJcs6fY+NPMOl6NWTUKDwpljxpjeFpKJxcEed2
+	 WtBIRvHZ2EpcUXpnOFRThRRMPJa70KBLxz6IK4bXqOfOnDkRMhhy9WUJrsRkhfrrIcjiy
+	 q13MjG6ApFVPC98oDoINmYS6cBnWsaJYGo4hxExqPRI8bNsYK9SB4iMHaU6TuANzfnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GdDbh5d9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.7
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012007.outbound.protection.outlook.com [40.93.195.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAEF606A32E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3846606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:19:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3846606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035511F00929
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:19:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055559;
-	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FX6NoRjCu8knfkEPUFvnuRAYlwswNOWt9lefRzNTmXIFycJUgI4oScoRBysl6EB43
-	 ELMivDrtXQCbDXW0YZrIVkl+GfrqfMiQRrRU6ghRMOG13tOeyEEQeqjLblCNI/VmIv
-	 AcxvYNffAcsgJmePsW+qT8wxWW831bmiIVWq/4VmYasfaECPHpZeXpshHUnEV1z1e3
-	 rgRzkE4cG2kVemUq9+08GwSofFdGLCFe6kjxTmdKjY0MYpPnsAUcB58f3Y4EYLAk9c
-	 b36inOKRQQtup7dksZRiD9RVnGBXh03x7zmgmAmcVhqUQrRfSssFI88mZEgSjYKDnx
-	 E/TnLnO5iZ29w==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c521de65d01so71746566b.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:19:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEDvzVK9DWwkBhC4s+qDA32yF4Uu6UhdJVL5iWqQq1WegjZqZNWHFg50d1eURCqgsxXuWBDeQJWt20yNkQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/pJ7XBYZN5BgIzCDEokOPJ1LZX9DA+nJMdLYA0cW4tSV2nfVy
-	t9mrDyx3Ur9Kzz78vauK5l+TURAyAAkxJ8CWXmHoqvOhGdVbi9p/YyfIPtmP+dFYHPoBqgu7STp
-	WpK0hnEfQj/PBll1S15Bp8P626D6iILSFrbfyLmjBig==
-X-Received: by 2002:a17:907:3ccb:b0:c3f:84aa:af0d with SMTP id
- a640c23a62f3a-c513a811d6amr2716967166b.18.1796055557860; Mon, 30 Nov 2026
- 08:19:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GdDbh5d9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WYE4+EZj3U66V/oibH2Z0mIcsEWU9ajhKhk3PhR5J5AK+zYIvLey/Vr+oPPV33r8n0NUJ9Xq1vEg47CgXFEDYuocytt1KbYaanWHFNy1xyfzA/ghCtuEbCJS3OWDbUWj1ZPtHIlhGly8HdljEwI0gQJyvoeU9ItzIEntCa0H7jZCnVTELckEQvcvEKcdWOJLZxj6pxAkdKbUzRn3bPPF/viw5Jvf/86+pagDTs0BbvmQ3p6wVg0fgojMDxe9EV2YpSCAtO+LAf6NZpawho3IVeKnxdnTx230nvaVtJ6nBG3tHxMzA3U+3CwdGuQzClAXX9/HwWpnwMDmvby/y9z9Sg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FZ/qn2dBkzhPas851LtX83IhR3R2AU/69zKGE4hNo0k=;
+ b=VraumZ5vKf1R42rhMjwS9wsYf+lqKVkP2N4QWf1y0QJ6M9i0ct+HdJj2MdJBWec/E5wIyppVDRZ+HvLMbGB2Ml/+z+dK8txmEBf4vZzA3AYQQyi7UC89iaUFcl7LaVt+fkET9Ka/Ui3V8hat1EieUHCReNhUcH0+WUCozIGUZxSVxdo4vsglR5DqD/2SLkmQKPvuRgcDs4AnYHwNjZIUOLZPdvZPzBOHjnIptFs06Y58IYQf2RFKPLVcOBt3TfiEirzC1cYIkWFu3JbBWn+tYRJbE4J8ORQJJ6QlfPgQoxCUNyhehH3wfQ99ptcoAYktEpHcaZIE/XH0zIqcniSJag==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FZ/qn2dBkzhPas851LtX83IhR3R2AU/69zKGE4hNo0k=;
+ b=GdDbh5d952kb4ke9sxrMyYPFsE5vlzABPHLqPccf+aoDaN+6/7l3NImRVOuUGYF5SisEC46VnM0Im/RJotNmSWVh0u05shwNsOuF6QnKz+KZELVFa5zFI1AvMgUDjzQpS/xQ9ynB7MXPLsESAAZNg41wSrXfaFRTGszbEWovAS+gpxdu9fcoR9YYFa2mtg/XcoxMkBKjNhTnE2PFs0GixWIFVreN64dfElz/jl0JAFaPdasKsi8IPbAU7KG4nDXHF1zxclxhrKLUXti1QVjrQwxJIZtWQRzTFS8Y1gJxgavpcI2dCjAXU8vLGICnWhe7nLeKtHlffpiEcl/95yjkpA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by PH8PR12MB6793.namprd12.prod.outlook.com (2603:10b6:510:1c4::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 16:19:28 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:19:27 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>
+Cc: Masoud Aghasi <maghasi@disroot.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCHSET v2 sched_ext/for-7.4-fixes] sched_ext: Fix unbounded format string reads in the bstr kfuncs
+Date: Mon, 30 Nov 2026 17:18:26 +0100
+Message-ID: <20261130161913.1379563-1-arighi@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MI3PEPF00008C06.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::468) To BN9PR12MB5179.namprd12.prod.outlook.com
+ (2603:10b6:408:11c::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,181 +97,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:19:06 -0800
-X-Gmail-Original-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oFTd2cRGihV-t9MqGfphLEIdV6YNn267Oy7IdoCD-vd6ROJtHbbzh0FGg
-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
-Subject: Re: [PATCH v5 17/19] mm/swap: advance the global queue cursor
- directly between priority rings
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|PH8PR12MB6793:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0276e822-5600-4aec-b698-08df4efdb457
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|6133799003|18002099003|11063799006|10067099003|56012099006|261021123027099003|261021121427099003|261022075727099003|261009223027099003|261022115727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	3wFF9W+cqyw4JX66r2FQsQcdbzxzdQPwGUexjtJxS44UgD2xHP9Mk5OOohAcjknIiQBUwsfsUELZM9opLQJ8hQm3+onUDDQBWowl0PKLfv77zGyvrt4LSg/CBZ/f6S+qciKCkvbcLvbjd8zReaNI64/f09mlZvIykYdkaKhdlCwKE/xP7zlwg4CmzHS90cx6LmNUkO2Ik3ZQOzdzQPQv0ra4JSLcOj16vELjh3jUd+QNfyeQigub26tfUxzroyr8cmsjMhAjI+fp+h+6mII5cYAoM2Y/Pn38mamR/68GitF2mXw2inzgAMYnIrp0jt6o6gRQ1APSM58PojwrWzyonBdZAqcMCqcewvarLfmaL1gbLGK+v2cvFyvLaGGWvmEk7vyk+DYpoPKTvgYhfqyJXWaV36LXp1R2E7Sv5AmZldcmedO60LXGw5uGVBhRzFa/Rt7lxOPnnaUfvRZ8KgUqckAPVxZrPVN4uWFDXubL4yzrwGpU8v7+OZoxhPmWJ+v5yqFwC/7sFynqxlRcpr73YnGR9ioYZooJ41PRctzchIZ0qjzitAsPinP+JTUWQqYsYgdYg8KuQyLloK4sJsLSNDgappBNI4nxtWvBxHhZFBSXzwWzceJEsJ2I9yFnbPO+oesoSkCAgZkXenHubYWjIP9ROoL/xcT5tQY86N5a68w=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(6133799003)(18002099003)(11063799006)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261022115727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?pAhWn9+zEOP2YqR034rkbf1WWLh9nG35rqgZhyQKWVqbJGQAdIJGMLk9B50G?=
+ =?us-ascii?Q?3BuYeJZb8jp3xz3tp+vueCdnV5/TiyZmDcZ1xImg8cf6748F+Q0edRAl3wUv?=
+ =?us-ascii?Q?mdhLq9T/zMWu+sO2LKgaonVOwMh2mxhm4vtMw3uSsX376xv+2ihAk9f45+Jp?=
+ =?us-ascii?Q?SIAl801S+8S0UV8nfrkaqoVcy5rsiR09zBPTkZknzwVH0isMLQ6ze8wIcfrh?=
+ =?us-ascii?Q?wDgZSXOmPlFoUtN47XrvnuZ5vZVi4QGZIX40GA81D71LzN2frZJ1Zyh9lr2W?=
+ =?us-ascii?Q?MaNYZckZL0ZSKTcwStALPWu5TYs/lIRbFPYFWQNU6ubNfASMNDxhfKS6plQk?=
+ =?us-ascii?Q?zzTyCtnRf2W7ICCeI2EI6Zh7Jn88y3UcSS5IuM31SAP0hr1AunQgbrFQXsr1?=
+ =?us-ascii?Q?oYs/r4uqNISu0EaafVHPENjDUwZTFOMdJ5HBiwv6IVLaG+r2v+OyFJzkJaqm?=
+ =?us-ascii?Q?oXMui7enTD/j3EseIItpUj2KkmOsN1UCJqQ2FeC+Is7fNzxk3TQPp+m4klMx?=
+ =?us-ascii?Q?XEFBpucYg5nGmFs9LAxo2Sa7jY/U+1ShUOaHZ/BNMya8pumo01FYjSFuutb4?=
+ =?us-ascii?Q?6SGAcygC1p/sfC7wegkKgkXKtPqblWLyjUKx0WDNVsBLfIAPFpVht9D+GZD9?=
+ =?us-ascii?Q?oyzuuJ2jBSUX76qh0ISyAAGAKh61WhLaQNeTKk8uKpVCeiYkNWPBRMJiIv72?=
+ =?us-ascii?Q?Gd5vsZ7jl9u4AuVd3POGMf/3SfV/HTo5oesX1mRk0o2isPmpJ33BR6KzHdMp?=
+ =?us-ascii?Q?9MvyqtZOeFLGoweV9z1ugnKjdIVLJa+pgk25CkwekLajvJJASYrHw8Od18T6?=
+ =?us-ascii?Q?BGm04foV/rUl75QuvQyGYqufXKOaQar/Adv3Ae5wlpcbfFIXqeO6rDgP41kU?=
+ =?us-ascii?Q?fOClsS8WBqCy0n/tykQmki7fT84np4bnI/mDKwFaUlrmqY/D1fRr0sIcMem9?=
+ =?us-ascii?Q?te8I55JiqoUtjeXmwH/m2Oa8duzzEl9fmlUc2GQFhyR0OFx0Yyg8nMocx/bN?=
+ =?us-ascii?Q?OnpbXd7xaQ1UgMCEg4yh3+V02kZQm9sCYjc5xS/FzlECohB/tlm78bcZdZb8?=
+ =?us-ascii?Q?LNlOJy28i/KLSrJ9RRoM1Tks33dyTq5dOte4MERIBxSZgAG8haUqbDGmP9UH?=
+ =?us-ascii?Q?PKIkrgVQwCN0F50NO5jSyTTQigJERVVw74ROBvfMtkQdYSb9mYp/rGtbP/nY?=
+ =?us-ascii?Q?30j0OgHJy9cmGZOgCEztNoTbFPxf8mfKNnHXwnjI9I7vsYU/WneJTRt5KPj4?=
+ =?us-ascii?Q?11zDcO+hhB7nithSi0myz23N1tak+Kafu0DTSti6HaGGYSAwneo+Ou3Q/ILi?=
+ =?us-ascii?Q?ypj47Lxd5l4UuzQlgqLvwaYvsd7P8/ePlFyXwfsjzI2ApfWIwt1w8FQDwrdT?=
+ =?us-ascii?Q?+CqrsTEcvZmv9UwaUAyKYojLZyMUFjN3Ttn/g1Zr1qVRhKJcst+HhbYtElfY?=
+ =?us-ascii?Q?PuZgCyWwpR/AccNld8ZZypBr6fMkbQwU84ExX4nATzlFkyy4VfUl+7IHczWe?=
+ =?us-ascii?Q?BhbP5uLyRbYNk9kKmhAsgb7J+3b+yIChKcGfOdnNUdyESp3uHYAZSPeFR/fW?=
+ =?us-ascii?Q?3HCHXVhmDkFQNpIPde/BRTzTViDQoK3b+wgHN6Uh9K6s/Dzvud9pNqw458tt?=
+ =?us-ascii?Q?zbM6Bsg+wecOeOEN1pyK9VCm5/ZZpSmHVhhOTccnoOOV9bR+8C7vTCZ2pNRn?=
+ =?us-ascii?Q?UV3gOwdPSTSgGONgusI3SPg5IN/HGEfUz0zokRXETXz4xsoa?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0276e822-5600-4aec-b698-08df4efdb457
+X-MS-Exchange-CrossTenant-AuthSource: BN9PR12MB5179.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:19:27.2873
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tuae/kA0+U7H6u+2JsXBfHru9sqtykADhMkN7+OWaWj3mtpwYZrW5iGdbpf9vdheO/2DruV9AHuEex6TTi9gfg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6793
 
-On Mon, Nov 23, 2026 at 6:20=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> The allocation walk previously passed a total retry index to the selector=
-.
-> Each retry translated it back to a priority ring by scanning from the
-> beginning of swap_queue. Keep the ring index and the number of attempted
-> peers in the task-local cursor instead.
->
-> Snapshot the starting device only on the first visit to each ring and
-> advance each peer exactly once, including masked entries. Preserve the
-> large-folio same-ring boundary and the stale reader-offset correction.
-> The selector's complete walk is linear in the devices and priority groups=
-;
-> device cluster scanning and availability updates have their own costs.
->
-> Keep the topology read lock and CPU migration protection across the walk.
-> The global selector uses only existing priorities and adds no per-memcg
-> device-selection state or ABI. Existing swap charging and limits remain
-> in folio_alloc_swap(), whose failure path classifies allocation errors.
->
-> The walk no longer returns an ignored internal error to that caller.
+The format strings passed to the sched_ext bstr kfuncs are only checked
+by the verifier to be readable for a single byte, so an unterminated
+format makes bpf_bprintf_prepare() scan past the end of the BPF object
+[1].
 
-Again I did not review much of the rest of the change considering the
-alternative idea might impact it.
+Annotating them with __str would break compatibility in both directions,
+since common.bpf.h places the formats in writable .data. Instead, copy
+the format into a private kernel buffer with a bounded, fault-safe read
+and use only the copy for both preparation and formatting, leaving the
+kfunc prototypes and the BPF-side wrappers unchanged.
 
-I will comment on the idea in reply to the cover letter.
+[1] https://lore.kernel.org/all/20261130054957.570822-1-maghasi@disroot.org
 
-Chris
->
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
->  mm/swapfile.c | 51 ++++++++++++++++++++++++---------------------------
->  1 file changed, 24 insertions(+), 27 deletions(-)
->
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 0c4452fa53ae..5a8663e9f954 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -194,10 +194,10 @@ struct swap_queue_reader {
->  };
->
->  struct swap_queue_cursor {
-> -       bool valid;
->         bool no_fallback; /* Do not descend to a lower priority ring. */
->         unsigned int ring_idx;
->         unsigned int offset;
-> +       unsigned int nr_iter;
->  };
->
->  static __percpu struct swap_queue_reader *swap_queue_readers;
-> @@ -307,37 +307,39 @@ static void swap_queue_install_readers(struct swap_=
-queue_reader __percpu *reader
->         swap_queue_reset_readers();
->  }
->
-> -static struct swap_info_struct *swap_queue_get_device(long nr_alloc, int=
- nr_iter,
-> -                                                     struct swap_queue_c=
-ursor *cursor)
-> +static struct swap_info_struct *
-> +swap_queue_get_device(long nr_alloc, struct swap_queue_cursor *cursor)
->  {
->         bool rotate =3D false;
->         struct swap_info_struct *si;
->         struct swap_queue_reader_head *head;
->         struct swap_prio_ring *ring;
-> -       unsigned int dev_idx, queue_idx;
-> +       unsigned int dev_idx, queue_idx, nr_iter;
->
-> -       if (!swap_queue_len)
-> +       queue_idx =3D cursor->ring_idx;
-> +       if (queue_idx >=3D swap_queue_len)
->                 return ERR_PTR(-ENOENT);
->
-> -       queue_idx =3D 0;
-> -       while (nr_iter >=3D swap_queue[queue_idx]->size) {
-> -               nr_iter -=3D swap_queue[queue_idx]->size;
-> -               if (++queue_idx >=3D swap_queue_len)
-> -                       return ERR_PTR(cursor->no_fallback ? -E2BIG : -EN=
-OENT);
-> -       }
-> -       if (cursor->no_fallback && cursor->ring_idx !=3D queue_idx)
-> -               return ERR_PTR(-E2BIG);
-> -
->         ring =3D swap_queue[queue_idx];
-> +       if (cursor->nr_iter >=3D ring->size) {
-> +               if (cursor->no_fallback)
-> +                       return ERR_PTR(-E2BIG);
-> +               queue_idx =3D ++cursor->ring_idx;
-> +               if (queue_idx >=3D swap_queue_len)
-> +                       return ERR_PTR(-ENOENT);
-> +               cursor->nr_iter =3D 0;
-> +               ring =3D swap_queue[queue_idx];
-> +       }
-> +
-> +       /* Consume masked peers too, so every walk remains bounded. */
-> +       nr_iter =3D cursor->nr_iter++;
->         local_lock(&swap_queue_readers->lock);
->         head =3D this_cpu_ptr(&swap_queue_readers->heads[queue_idx]);
->         /*
->          * Snapshot the starting offset for this walk. Other allocations =
-on
->          * this CPU can move the shared head between retries.
->          */
-> -       if (!cursor->valid || cursor->ring_idx !=3D queue_idx) {
-> -               cursor->valid =3D true;
-> -               cursor->ring_idx =3D queue_idx;
-> +       if (!nr_iter) {
->                 if (head->rr_counter < nr_alloc)
->                         rotate =3D true;
->                 else if (head->offset >=3D ring->size)
-> @@ -1845,29 +1847,25 @@ static bool get_swap_device_info(struct swap_info=
-_struct *si)
->         return true;
->  }
->
-> -static int swap_alloc_entry(struct folio *folio)
-> +static void swap_alloc_entry(struct folio *folio)
->  {
->         struct swap_queue_cursor cursor =3D {};
->         long nr_pages =3D folio_nr_pages(folio);
->         struct swap_info_struct *si;
-> -       int nr_iter, ret;
->
->         percpu_down_read(&swapon_rwsem);
->         migrate_disable();
-> -       for (nr_iter =3D 0;; nr_iter++) {
-> -               si =3D swap_queue_get_device(nr_pages, nr_iter, &cursor);
-> +       for (;;) {
-> +               si =3D swap_queue_get_device(nr_pages, &cursor);
->                 if (IS_ERR(si)) {
-> -                       ret =3D PTR_ERR(si);
-> -                       if (ret =3D=3D -EBUSY)
-> +                       if (PTR_ERR(si) =3D=3D -EBUSY)
->                                 continue;
->                         break;
->                 }
->                 cluster_alloc_swap_entry(si, folio);
->
-> -               if (folio_test_swapcache(folio)) {
-> -                       ret =3D 0;
-> +               if (folio_test_swapcache(folio))
->                         break;
-> -               }
->
->                 /*
->                  * For large allocations, try every device at the same pr=
-iority,
-> @@ -1882,7 +1880,6 @@ static int swap_alloc_entry(struct folio *folio)
->
->         migrate_enable();
->         percpu_up_read(&swapon_rwsem);
-> -       return ret;
->  }
->
->  /*
+Changes in v2:
+ - Add a patch to disallow scx_bpf_dump_bstr() from tracing programs,
+   preventing a nested call on the dumping CPU from overwriting the
+   format snapshot of the outer call (Sashiko)
+ - Link to v1: https://lore.kernel.org/r/20261130075303.1261456-1-arighi@nvidia.com
+
+Andrea Righi (2):
+      sched_ext: Disallow scx_bpf_dump_bstr() from tracing programs
+      sched_ext: Fix unbounded format string reads in the bstr kfuncs
+
+ kernel/sched/ext/ext.c      | 55 +++++++++++++++++++++++++++----------
+ kernel/sched/ext/internal.h |  4 +++
+ kernel/sched/ext/types.h    |  1 +
+ 3 files changed, 46 insertions(+), 14 deletions(-)
