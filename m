@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052185;
-	b=FFHlIorrqch7qfawClv4bP4MUvNZxX5J8EOxdwkwdfdtPKUMy8bBQ4ueSxrJBe7qUxfd
-	 P4+m/ViRPZzDSDHMm4Dszhxm9epHyOYDEVl/SsfYvAw3gn8KBkOgELfzUBheaqwhOBgFZ
-	 NI9OgXLpEpGr7VL9+s/ttSjaHagMRnL+jHvxOb69kcSi2/nAYBoU+PAxi8+Rem4dcS87U
-	 ThpZI2ofxJzXzDpo2Z1+rxfrHgZzDG0gOjbxlBmAj85o0mXyFo6RfIqISOVNSxa1NueBa
-	 4y0YnoclbFCJtD85aiZ2QmHi9ybWRB3wSjZugpXqo+93PwvmxhuGhcvIzayFSCCjCJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052185;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uaNXCbC94Z1PaaHtEjI7MaAmLB6wDSw3f4YQpauwmjA=;
-	b=kjv25BahyXwhJvcffNuPyh3GOulb1ec4zwr6pvu3cHpV6PEQ4m/kbGW/bv9I2Kv1EHeW
-	 Zq9RVXwIpgwaVvAL+v0OpgTj8YeDc/tG0t6B8MzBw51yhdjws61Sz2yysxnaLJVNGYm/h
-	 jAPOhdZ4X+JXixvKhWCcRYthoMVUbpo4mjBWUpl92AX8ttHhUtG7NHqXuDKQbjqcugOT8
-	 2odxIwKMpwXc7i9HYhcfllihLE7vNd/QnD3kKRA/d89+4auqDrCPrrdpX/TLFLhZrhWWa
-	 5p4W+Mf+0Hkv16s3jm1z/3nu2ZjIpGYX64OIGGHOqXsoQm5g26IdTSKIfcelLKsYmag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgBMCH85;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B3E0606A31C;
-	Mon, 30 Nov 2026 15:23:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3E0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052201;
+	b=w2VxPnGAqpglSbal94P6cqU0pC58Cd73Crd+3W4MjDXjEgPcpyXtMqsDxh9FMT2MVKvu
+	 Y5qjdejSE6vTdgZqnAC5Tw6N8EPj3t68ucyTQNg4u/vkx7qZwNTVMS9OTU0V6NigEYj59
+	 SixfCdPcny+pwNNJXjMyZUgLwBCZtFEwIo8oQ75zIVU3KFdp8wcTOQnrXpyBiK/O9qQ5d
+	 v40OYmePB9paX2zAWJbDBtzSanD1z4WeB8ODNy3nyewlL4DJEZloID2UqRsxDb2rC/391
+	 uiIBD+3S6w0Cqzf8sTDqMPkuz82sk0bxqJX4jxr19PyX5xtvDXgXxAYMOeOONSmxEvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052201;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TstAgX4hPwFs1fE1ZXsCL2LZH9EnF+ApT3/0QVXbQJU=;
+	b=ftKQ5xyZwt/kaL1XL1l0g8KIhFFCPuSmyEGzcbTRZU2OaFy1HhUapNjEU2CWQ1Zr49e6
+	 cclRaQ+LQFBObyvrIfgmPekyzhpWTykm0BxMSCO3WBrwyvmH+ilUWWVSEPTKA8GMr1hxW
+	 sfq7zON+ERj/gWukjMx2QwAXmGHRjRtCilQC6+iA3jEzkJRP+VYt81ZQ1Lg15wuwAXjzI
+	 YViSKrDAxB9lZrzSg7H3J83U+pHAeq6oh2E3/WmuGu4xwT3pg905pqwi3nCqF2A2Z1PRQ
+	 hDJDSr9JUUlBF8uftIVaocikqv/Spu0Yg5fqU6FVT/Pgs0paOvusP4i+MUhY5KXW1AA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hq/EvzyS";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
+Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 147B5606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:23:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 147B5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XgBMCH85
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 88490152B;
-	Mon, 30 Nov 2026 07:22:59 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C9E373F86F;
-	Mon, 30 Nov 2026 07:22:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796052182; bh=2vMN9WDz+xcu866M5AgLm0Rwi/AlMUArdUQTotoafuM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=XgBMCH85sjJg+fMRncCgMzteWWrm9RLFHar53oNO5JNjYfIKoKhildUo1MVfmD9Ex
-	 VcPEDPsBT2n0WJxcQ45IbwEsMvmF+vdI6IQjmcWBY026A+uFpOglJF+PBHrYmqmcZ3
-	 cnR5LP9K80fP7jmKzqnfw76BRlFQjITxUOCW3d2k=
-Message-ID: <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com>
-Date: Mon, 30 Nov 2026 15:22:56 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hq/EvzyS
+Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-4911df1e196so5668917fac.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:23:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796052200; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CNJXlWA+woOKB3E0qJor8jcxARsLXRO0tpLLEf/b9rSKLd72EsGILy4KwWlls3VSyW
+         P03UBwlO+lYqiD1Fs+RTXi437dh/0EIxR5ByPrSbkqyFVgzHuPM1dKwJI8Pzw6f6of0z
+         EbnvoeKBAc5tc0VKGmItUr2OjlyFY/3ljDdnghcoHDeS0JMMDD2VvYJ8gB79Zpi/mPm/
+         KtGgBCnZ3ObnYCAMA1HDxKejl7I8iLwgOG2nyZk7tx7cC/vJ6pl4sALxPEJZD9nL1rxT
+         cygBrj2z3QubNFsih8hjN1UHnsVdZbtPi0BWgkscJavoDlFDIjZdCqCjZdOFVs+aFoES
+         Q7iA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TstAgX4hPwFs1fE1ZXsCL2LZH9EnF+ApT3/0QVXbQJU=;
+        fh=xiC2wezrI0oqoZZGyJc3zUyMfDL4tQ7jF8Egj6LJ8K4=;
+        b=gz7+Mc10mzaEqgv8EGhuO39SdDiNddsOdWpBEgA3kGulGNdP/uVJb7vRrNPa2NC8BG
+         uLOTr4YYmZNptQLzOLZi6DlotcoNPsPCF1Pyd0RMcvngllKcJoUexGSvzmCk5KySobVA
+         6XKPEnc6XEVfUvOETnFsnmwztOwMoXCTw++3d28ab1zHpIu3uC1FADamTzZm2YhnULz2
+         dZeBCG/pzog7geLH77kZtk784+KD/v+O8mQAiPfvt9pc87JiX110MLjcgIeX7oSQZFfK
+         ONZQNBSba8l801nrLbI3LvmZbgJpQeXS1J8//IvtyFUfRzX51Ul82WMG0zHvWh/LQVZa
+         a+ng==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796052200; x=1796657000; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TstAgX4hPwFs1fE1ZXsCL2LZH9EnF+ApT3/0QVXbQJU=;
+        b=Hq/EvzySj8RZoOIEGxB2lzzglPwhHOSQGAc6flZXalhYbYOGXFspGq97bWEWSUYS1U
+         ij3rlVggBrLpJJIVjP6f7fdoYog9SuAt13WfcWTOK+vkTW/3dxooPXb23DxNj9Y4V4TF
+         9EDpjhvSpUtyFUioP/fHh8xO8f3cmyPPkitrAYxOWlCK2Orpl+cacQP5Qyl7BvJqF8kF
+         xeAvsWf3SagaQCR0LphFnz3QeNI7BOc0NZ6yx/ULyH1h+PsGsG+RGv24g6O5gNTTw046
+         RfU34c+dxQwiGIkP+OgVyntUEt1Mf33MkzYKdTBetR8tqIZLZdzZFBZC3YhEVfmUDKdJ
+         3uBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052200; x=1796657000;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TstAgX4hPwFs1fE1ZXsCL2LZH9EnF+ApT3/0QVXbQJU=;
+        b=dE89PDHG6tCP+k8vX9CzzzsE7/cSydCvQOqpr+S0V2hQhdjYDVRVPqg8J/1PbYD+li
+         EsFJ05QrXGC75154Dz9wZ1RjChqMtHSV75/ThBcmYkBl4UN6YQpy0BM9UouvL/St8FFT
+         LBPnlDozbmB+ClSAJuChdIKEfv3mfHFP+uK+gRkPq0pr7qkg70TobWz1Jjd5ohmbepAv
+         IRYnpkaTAlizL/P5hsKeLooqo8tG/YApKZvksqO2+ib2mcucjMu6qViPkiXisY7gAwKv
+         0TOdtyG23QjEjS6abc4WVQyBTkYT0Cbzg6R9otg3F9q0LkRge0mPtJgfAeMz8+q4KaB/
+         tRUw==
+X-Forwarded-Encrypted: i=1; AL+hErFtQD/cQfpWeLQs2TP5CioPWbRaxjV6/tRqIhhQfwyUHgHYKHGfzZ3ljuHJzPRwxaLtT/8kSro5yEKYrjw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5wO0S4jjJ9TEgdNWsbor47L3NbZ9p65lBzK1cGMIvf7OUh1Wf
+	mpxRObUASrF99hMHNJD2TQzF4kMdtH5WD1BYBcorCPH8hy+/heNPNzpfU6vmwwMCAxqlIHfe9qG
+	f8Qty5tK9Nh3YRpAU3pd4pAYeloON+Eo=
+X-Gm-Gg: AZFdTZc7mEXhm/DCf/kdXavuRZNuPldQsB7yRSBCgqZa5EX4JvOBLnZZoQsYvze+j2p
+	9yA4NtBKRsNgpXYpYb1YcUzF/tDT7WaTvJN8BtnEONV4mw9meMf2E2ApxBouF7w7AV2kocQZwdw
+	iAs3uSOjw9mb2fSygIDJwAkQAZfR7k5WdHWGMZ6Cn9EV0tZ83SoXRqruN5W353CHkSIio3Ybd1v
+	hrwc9kK/s2VdwZjqhnTKr//htBIO3xU7GHnbHQEbKuq77mjjayBsHP/sBTFr5/fvn8lzctJG1x/
+	LjCtGv35JKb8Qjzg/fzX8sxlDlOvbqCo5vz0lzHyQm4QklXy5hyfHvWspZhwYQ1RCWvCAm/GlTB
+	NPCRUHcE/xm9+uc3I3JkRsgcOBP6oLAG8Es1QFTqkXaS/VTvLm/GXptLcCFj/fknIdNZ41BQ2ox
+	rsdKPUu8sNQ9xp2esf/pW7Od32Q7YlxbA=
+X-Received: by 2002:a05:6871:8912:b0:4b4:4d98:2514 with SMTP id
+ 586e51a60fabf-4bc8259c9c6mr33509546fac.11.1796052199644; Mon, 30 Nov 2026
+ 07:23:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,305 +105,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: yunhui cui <cuiyunhui@bytedance.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, Dave.Martin@arm.com, james.morse@arm.com,
- babu.moger@amd.com, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
- fenghuay@nvidia.com, shuah@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, x86@kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linux-kselftest@vger.kernel.org,
- kunit-dev@googlegroups.com, linux-doc@vger.kernel.org
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
- <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
- <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261123142203.3860616-1-hjf3108@gmail.com> <20261123142203.3860616-3-hjf3108@gmail.com>
+ <CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com>
+ <CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com>
+ <CAHi4H7H+=WiAXhDQPRP9epDtzOWFZ+UcMLPVO9L=9E6F6bpNWg@mail.gmail.com> <CABOQOSVJjKyQWWFEhNrL+pmPbHknSb88DCoeWBSXrOG7u1fOzA@mail.gmail.com>
+In-Reply-To: <CABOQOSVJjKyQWWFEhNrL+pmPbHknSb88DCoeWBSXrOG7u1fOzA@mail.gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Mon, 30 Nov 2026 23:22:43 +0800
+X-Gm-Features: Aa3M54oN8H_pbfJThaoG83Vv5NGnSzz7dYZHNux0O0dlutR_jhfAGDJiJl7txpE
+Message-ID: <CABOQOSWvAQ2C24gZLxs-ebmkmaiYKaK=sdUMtV46pwiDqzJgTQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
+To: William Zhang <william.zhang@broadcom.com>
+Cc: Linus Walleij <linusw@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+	Russell King <linux@armlinux.org.uk>, Anand Gore <anand.gore@broadcom.com>, 
+	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Yunhui,
-
-On 30/11/2026 14:09, yunhui cui wrote:
-> Hi Ben,
-> 
-> On Mon, Nov 30, 2026 at 7:22 PM Ben Horgan <ben.horgan@arm.com> wrote:
->>
->> Hi Jinjie, Yunhui,
->>
->> On 30/11/2026 06:15, Jinjie Ruan wrote:
->>>
->>>
->>> 在 2026/11/30 10:29, Yunhui Cui 写道:
->>>> Some resource controllers can accept a wider request-ID namespace than
->>>> the number of configuration entries they provide. Arm MPAM PARTID
->>>> narrowing is one example: requests carry a PARTID, while an MSC maps it
->>>> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
->>>
->>> We have been working on narrow partid  for a long time. Could you please
->>> drop the patches related to MPAM narrow partid?
->>>> Link:
->>> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
->>
->> As I see it, there are 3 different options for the use of PARTID narrowing:
->>
->> Static mapping.
->>
->> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowing series [1], is the latest
->> posting on this. This is an internal mechanism to the MPAM driver to provide more RMIDs to resctrl.
->> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. This works, without
->> altering the user interface, resctrl itself or the interface between resctrl and the MPAM driver.
->> James also has a prototype branch [2] which has some known problems but demonstrates that only the
->> MPAM driver needs to change.
->>
->> At components without PARTID narrowing non-aliasing controls have to be hidden, e.g. any MIN or MAX
->> controls. The number of controls needs to be sanitized to the smallest number of intPARTID in any MSC.
->>
->> The static mapping is useful for existing systems without many PMG in hardware and that don't have
->> important non-aliasing controls on the MSC without PARTID narrowing. If monitors just match on PMG
->> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the static mapping doesn't give
->> us anything over the default MPAM driver policy of a 1-1 static mapping.
->>
->> Dynamic mapping.
->>
->> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqPARTID, PMG) for RMID and
->> intPARTID for CLOSID but it changes the mapping at monitor group creation to allow more flexible
->> placement of monitor groups.
->>
->> This was prototyped here [3]. Similar to the static mapping in that it provides PMG constrained
->> MPAMv1 systems a way of having more monitor groups. resctrl would need to have an arch hook to call
->> into the architecture on monitor group creating so that the MPAM driver can create the mapping.
->> Similar to the static mapping, the non-aliasing controls at MSC without narrowing must be hidden,
->> the same intPARTID sanitization is needed and is only relevant for MPAMv1.
->>
->> User-controlled mapping.
->>
->> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the mapping.
->>
->> To make full use of MPAM PARTID narrowing the mapping of the request control ID (reqPARTID) to the
->> internal control configuration (intPARTID) would need to be made visible to the user. For each
->> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal configuration, e.g. for L2:
->> red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: wolf, dog, fox... The
->> internal configuration would determine the actual hardware values, e.g. red could be the cache
->> bitmap L2=0xff00. And in the schemata file you would specify the internal configurations, e.g.
->> L2:0=red;1=blue
->> L3:0=owl;1=nightingale
->> MB_NODE:32=wolf;64=fox
->>
->> *L3 and MB will need the same mapping if they are backed by the same MPAM class.
->>
->> With a user-controlled mapping there is no need to sanitize to the smallest number of intPARTID as
->> each resource/mpam component can have a separate mapping. This allows having a heteregeneous number
->> of controls at different points int the system. Non-aliasing controls, on MSC without PARTID
->> narrowing, don't need to be hidden.
->>
->> The user-controlled mapping still makes sense when RMID is not scoped to CLOSID and so the only one
->> of these proposals than is potentially useful across architectures. It is however a big change to
->> the resctrl interface and would need some good justification.
->>
->> From an MPAM driver point of view the static mapping makes sense to concentrate on first. Any
->> changes here can be fully within the MPAM driver. After this we can consider whether a dynamic
->> mapping would be useful or if a user-controlled option supersedes this. The MPAM policy for when we
->> make use of the static mapping and if we need any flags will need to be carefully considered so that
->> we don't make future options harder.
->>
->> Yunhui, does your series fall into one of these categories? I haven't looked in any detail but it
->> looks to me to be a constrained version of the user controlled mapping. What's are the motivating
->> usecases for this series?
-> 
-> Thank you for laying out the three options in detail.
-> 
-> As I understand it, the existing Narrow-PARTID work primarily uses
-> additional request PARTIDs to expand the monitoring-group namespace.
-> Please correct me if I have misunderstood or missed anything.
-> 
-> The use case I am trying to address is the control-group limit imposed
-> by the smallest internal PARTID table. Consider a simple example where
-> the request PARTID range is 0..31, and both A and B support
-> controller-local mapping but have different internal table sizes:
-> 
-> Controller A: 32 internal entries
-> Controller B:  8 internal entries
-> 
-> The control-group ID is currently tied to the hardware entry number,
-> so the whole system is limited by the smaller table:
-> 
-> num_closids = min(32, 8) = 8
-> 
-> This allows only the root group and g1..g7 to be created.
-> 
-> Under the current model, g8, which uses ID 8, would need to select
-> entry 8 in both A and B. A has that entry, but B does not, so simply
-> increasing num_closids to
-> 32 would not be sufficient.
-> 
-> Similarly, if only B is configured for g1, the desired result would be:
-> 
-> A: g1 -> root entry 0
-> B: g1 -> private entry 1
-> 
-> The current ID 1 instead selects entry 1 in both A and B. Although A's
-> entry 1 can be initialized with the same value as the root entry, it
-> remains a separate
-> entry and consumes capacity.
-> 
-> The approach in this RFC is to treat the resctrl control ID as a
-> logical ID. On controllers that support mapping, all logical IDs
-> initially map to root entry 0.
-> Creating a control group allocates only a logical ID, and a private
-> entry is allocated on a controller only when that controller is first
-> explicitly configured through schemata.
-> 
-> This would allow g1..g7 to configure only B and g8..g31 to configure only A:
-> 
-> Controller A:
-> g1..g7   -> root entry 0
-> g8..g31  -> private entries 1..24
-> 
-> Controller B:
-> g1..g7   -> private entries 1..7
-> g8..g31  -> root entry 0
-> 
-> In this case:
-> 
-> A uses the root entry plus 24 private entries: 25 entries in total
-> B uses the root entry plus 7 private entries:   8 entries in total
-> 
-> Neither controller exceeds its local capacity, so all 32 logical
-> control IDs could be provided:
-> 
-> Current:  num_closids = 8
-> This RFC: num_closids = 32
-> 
-> My intention is not to expose internal configurations to users. The
-> existing control-group and schemata interfaces remain unchanged, and
-> the kernel establishes the mappings in response to policy writes.
-> 
-> Controllers without mapping support would retain their existing
-> limits. The intended change is only that the internal-table size of a
-> mapped controller would no longer impose a global limit on the whole
-> system.
-
-Thanks for the explanation. If I've understood correctly, please correct me if not, you're always
-creating 1-1 mappings between reqPARTID and intPARTID except for when you are mapping to the default
-intPARTID. At control group creation the mapping is reqPARTID to 'default intPARTID' and the mapping
-for a resource is changed to reqPARTID->'private intPARTID' when the schemata is written. Once
-you've exhausted the intPARTID for one control then that control can't be configured away from the
-intPARTID. Assuming that is the case, this breaks the user expectations of resctrl of always being
-able to write to and configure the schemata file when its there. I would consider this an ABI break.
-
-I do see value in supporting different number of controls for different MPAM components or resctrl
-resources but I think we need to be very careful not to break the ABI here and to create a good
-interface.
-
-Thanks,
-
-Ben
-
-> 
-> I hope this clarifies the use case I am trying to address. I would
-> appreciate your thoughts on whether this distinction makes sense.
-> 
-> Thanks,
-> Yunhui
-> 
->>
->> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
->> (Same link as in Jinjie's message)
->> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?h=mpam/narrowing/v0
->> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
->>
->> Thanks,
->>
->> Ben
->>
->>>
->>>
->>>> expected to need a similar mapping from request RCIDs to controller-local
->>>> entries. Resctrl currently uses one ID both to identify a control group
->>>> and to select its hardware entry, so the smallest table limits the number
->>>> of groups exposed to user space.
->>>>
->>>> The framework uses a logical control ID in generic resctrl while each
->>>> architecture selects a hardware entry according to its own model:
->>>>
->>>>                          generic resctrl
->>>>                         logical control ID
->>>>                                 |
->>>>              +------------------+------------------+
->>>>              |                  |                  |
->>>>             x86             arm64 MPAM       RISC-V CBQRI
->>>>         direct index        MSC mapping     mapping (proposed)
->>>>              |                  |                  |
->>>>        hardware entry     internal PARTID    controller entry
->>>>
->>>> Without controller-local request-ID mapping, the same request ID directly
->>>> indexes every controller. If g1 configures only A and g2 only B, g1
->>>> cannot select its private entry in A and B's root entry while g2 makes
->>>> the opposite selection. Each group therefore consumes an entry in both
->>>> controllers. Controller-local mapping makes these selections independent,
->>>> so A needs entries only for the root group and g1 while B needs only the
->>>> root group and g2.
->>>>
->>>> This series gives control groups logical IDs. A new group initially
->>>> selects the root policy and consumes no private entry on a narrowing
->>>> controller. Its first explicit policy write allocates and programs an
->>>> entry only on the affected controllers, then publishes the
->>>> request-to-internal ID mapping. Controllers that have not been configured
->>>> continue to follow the root policy. A same-value write still creates a
->>>> private policy, so a later root update does not change it.
->>>>
->>>> Entry reservation is completed before a multi-controller policy update
->>>> and mapping changes are published only after the entries are programmed.
->>>> Group removal maps requests back to the root entry before an internal
->>>> entry or logical ID can be reused. CDP keeps separate data and code root
->>>> entries so the default policies remain distinct.
->>>>
->>>> Identity-mapped architectures retain their current behavior, and I/O
->>>> allocation continues to address a hardware entry directly. The generic
->>>> framework supports both direct-index and mapped controllers. The RISC-V
->>>> backend itself is outside this series.
->>>>
->>>> Base: next-20261127
->>>>
->>>> Yunhui Cui (13):
->>>>   resctrl: Introduce interfaces for logical control IDs
->>>>   resctrl: Add prepare, commit and abort hooks for control updates
->>>>   resctrl: Add a release hook before logical control ID reuse
->>>>   arm_mpam: Record PARTID narrowing capacity per MSC
->>>>   arm_mpam: Select PARTID narrowing per component
->>>>   arm_mpam: Add an internal PARTID allocator
->>>>   arm_mpam: Add request-to-internal PARTID mapping
->>>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>>>   arm_mpam: Separate request and internal PARTID limits
->>>>   arm_mpam: Map CDP data and code defaults separately
->>>>   arm_mpam: Add kunit tests for PARTID narrowing
->>>>   selftests/resctrl: Add a test for control ID allocation and reuse
->>>>   docs/resctrl: Document logical control IDs and hardware entries
->>>>
->>>>  Documentation/filesystems/resctrl.rst         |  88 ++
->>>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>>>  drivers/resctrl/mpam_internal.h               |  25 +-
->>>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>>>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>>>  fs/resctrl/rdtgroup.c                         |  18 +-
->>>>  include/linux/resctrl.h                       |  17 +-
->>>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>>>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>>>
->>>
->>
->>
-
+On Mon, 30 Nov 2026 at 23:12, Jie Feng <hjf3108@gmail.com> wrote:
+>
+> Hi William,
+>
+> On Fri, 27 Nov 2026 at 10:49, William Zhang <william.zhang@broadcom.com> =
+wrote:
+> >
+> > Hi Jie,
+> >
+> > On Wed, Nov 25, 2026 at 7:06=E2=80=AFPM Jie Feng <hjf3108@gmail.com> wr=
+ote:
+> > >
+> > > Hi Linus,
+> > >
+> > > On Thu, 26 Nov 2026 at 05:01, Linus Walleij <linusw@kernel.org> wrote=
+:
+> > > >
+> > > > Hi Ho Jie,
+> > > >
+> > > > thanks for your patch! It's nice to see others building on this
+> > > > idea, for a while I thought I was the only person in the world
+> > > > who care about BCMBCA upstream.
+> > > I'm also trying to boot OpenWrt on a BCMBCA router and already got
+> > > many things working. Going to send the dts upstream soon.
+> > >
+> > > > On Mon, Nov 23, 2026 at 3:22=E2=80=AFPM Ho Jie Feng <hjf3108@gmail.=
+com> wrote:
+> > > >
+> > > > > +++ b/arch/arm/mach-bcm/bcmbca_headsmp.S
+> > > >
+> > > > > +#include <linux/linkage.h>
+> > > > > +#include <asm/assembler.h>
+> > > > > +
+> > > > > +       .arm
+> > > > > +ENTRY(bcmbca_secondary_startup)
+> > > > > + ARM_BE8(setend        be)
+> > > >
+> > > > Are you aware about any people booting these platforms
+> > > > in big endian? I don't think that works, just skip this.
+> > > >
+> > > > > + THUMB(        badr    r9, 1f          )
+> > > > > + THUMB(        bx      r9              )
+> > > > > + THUMB(        .thumb                  )
+> > > > > + THUMB(1:                      )
+> > > >
+> > > > This code is for the CPU to switch from thumb mode to
+> > > > ARM mode if it was booting in thumb mode. Does this
+> > > > actually happen in practice? Else you can skip this too.
+> > > > It just looks overly cautious.
+> > > I am not very familiar with how bcmbca is used. Since these kernels
+> > > can be booted by CFE and I do not know what kinds of CFEs or
+> > > bootloaders are there, I left that in.
+> > Neither CFE nor u-boot bootloader on these chips use thumb mode.
+> W
+Typo, I meant to type Will fix in v2
+> > >
+> > > > Also the ordinary secondary_startup_arm does the same things alread=
+y!
+> > > >
+> > > > > +       mrc     p15, 0, r0, c0, c0, 5
+> > > > > +       bic     r0, #0xff000000
+> > > > > +       adr_l   r6, bcmbca_cpu_release
+> > > > > +pen:   ldr     r7, [r6]
+> > > > > +       cmp     r7, r0
+> > > > > +       bne     pen
+> > > > > +
+> > > > > +       b       secondary_startup
+> > > >
+> > > > And why are you first spinning on the GPIO address
+> > > > and then spinning again in this "pen" (as a place for
+> > > > livestock, such as CPUs ;) it was added to mach-versatile
+> > > > to work around a CPU bug in early silicon.
+> > > >
+> > > > As Russell King writes in 2018:
+> > > > https://lore.kernel.org/linux-arm-kernel/20181213175952.GC26090@n21=
+00.armlinux.org.uk/
+> > > >
+> > > > > The "pen_release" thing was created for ARM Ltd development platf=
+orms
+> > > > > where there was no way to individually control secondary CPUs lea=
+ving
+> > > > > the boot loader - they all jumped to whatever physical code addre=
+ss
+> > > > > was supplied at the same time.  This made it necessary for _these=
+_
+> > > > > platforms to have a "holding pen" for the CPUs while the kernel
+> > > > > initialised.
+> > > >
+> > BCMBCA SoC is not subject to this silicon bug.
+> >
+> > > > The "pen" is only needed if all CPUs jump to that address at the sa=
+me
+> > > > time. I don't think the BCMBCA platforms do that because you send
+> > > > one IPI to each CPU?
+> > > I can experiment with that.
+> > >
+> > > > So I would skip this assembly completely...
+> > > > I don't understand why you're doing this other
+> > > > than copy/paste?
+> > > >
+> > > This is obtained from the vendor source code where there is also a ho=
+lding pen:
+> > > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release=
+/src-rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/platsmp.c
+> > > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release=
+/src-rt-5.04axhnd.675x/kernel/linux-4.19/arch/arm/plat-bcm63xx/plat-ca9mp-h=
+eadsmp.S
+> > >
+> > >
+> > > > > @@ -58,17 +76,27 @@ static int bcmbca_boot_secondary(unsigned int=
+ cpu, struct task_struct *idle)
+> > > > >         /*
+> > > > >          * The CFE stub reads GPIO GeneralPurpose after an interr=
+upt and
+> > > > >          * branches to it in ARM state. Clear any Thumb function =
+pointer
+> > > > > -        * tag and complete the MMIO write before sending the wak=
+eup IPI.
+> > > > > +        * tag and complete the MMIO write before opening the pen=
+ and
+> > > > > +        * sending the wakeup IPI.
+> > > > >          */
+> > > > > -       writel(__pa_symbol(secondary_startup_arm) & ~1, mailbox);
+> > > > > +       writel(__pa_symbol(bcmbca_secondary_startup) & ~1, mailbo=
+x);
+> > > > >         dsb(sy);
+> > > > > -       arch_send_wakeup_ipi_mask(cpumask_of(cpu));
+> > > >
+> > > > Have you actually tested *not* changing this code and see if
+> > > > all CPUs just come up? It should just send each CPU in order to
+> > > > secondary_startup_arm like we want?
+> > > I traced the code to drivers/irqchip/irq-gic.c, since
+> > > arch_send_wakeup_ipi_mask will eventually end up there.
+> > >
+> > > - Line 1248-1253 every gic_cpu_map[] entry is set to 0xff
+> > > https://elixir.bootlin.com/linux/v7.4-rc1/source/drivers/irqchip/irq-=
+gic.c#L1253
+> > > - Line 836, 845 the driver ORs the map, so IPI get sent to all second=
+ary CPUs
+> > > https://elixir.bootlin.com/linux/v7.4-rc1/source/drivers/irqchip/irq-=
+gic.c#L836
+> > >
+> > > Since this platform is booted by the CFE and not using PSCI, I decide=
+d
+> > > to use the vendor source code since it looks like the safest option.
+> > >
+> > The Asus-Merlin code you referenced is not too old and it supports
+> > PSCI by default with u-boot instead of CFE. See psci node in this dts:
+> > https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/main/release/s=
+rc-rt-5.04axhnd.675x/kernel/dts/ip/bcm_cortexA7_quad.dtsi
+> >
+> > If  Asus-Merlin still uses CFE, it is fine but the
+> > plat-ca9mp-headsmp.S code for non-PSCI CFE boot is bit out of date,
+> > although it still works. However, we don't use it in our production
+> > which uses PSCI.
+> > It should be replaced by kernel existing secondary_startup_arm
+> > function as Linus suggested and should work. And you correctly pointed
+> > out that it also covers the l1 cache invalid.
+> The router I have uses CFE as the bootloader and there is no PSCI in
+> there. The CFE wakes all of the secondary CPUs and parks them, and
+> sending an IPI will get them out of it. Calling
+> arch_send_wakeup_ipi_mask will wake up all the secondary CPUs, due to
+> the cpu map being 0xff.
+> Sending individual IPIs does work, but requires bypassing irq-gic and
+> probing registers directly. I didn't think that would be accepted
+> upstream.
+> Vendor source includes source code to power up CPUs from reset in the
+> bootloader, but those registers are not accessible, probably only
+> available to the CFE before it drops down to the non secure level.
+> I am not sure how to solve this without a holding pen.
+>
+> Best regards,
+> Jie Feng
