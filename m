@@ -1,74 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070494;
-	b=FStv3jVxQZsmSufqUPcmc3wduDjllkuINPr9I1/eTqg+/TkwWXCCp5Tsd+SPGZO8nQnU
-	 Y5FBiCMrpQCVRJ7A4ImugWP9Q2QQ7TnikZ17swG48i09zdV5+dnhZSVXGDe3eLY8gFUcf
-	 R0EIkCc82o3FW5kN77hCqCJOWw7GDkDMnmSTtrGqYrcSMOkKRIKuxeUj/Lxl35OfqhO+G
-	 9DpQNDWX2ER4sdjhavg1hX1vyo3T6KN/7RwpWW5yDiSBwrnbBJvnxoYuiuzzdn+j63zKY
-	 TotjZkLoSIIG4uM5DdYnsNFfexZR442jovZ3zzOtJaKAI+Z23wgcuKRscNlPWCA50pw==
+	t=1796070606;
+	b=sTydUX0GaKPiXLIcztsi71FBZx3QFMjGQDeF0gvq92bb8Qp8WIHsXqZfzI/QBvBusKCq
+	 trTyS7SmTGVg6XpQVC3wRTfCgL8HkO8b8KlIzYLBPI3QHXFoONguN9omMmJS5A3V9VjY0
+	 WKuXhsP6ryiBZlMWsjiXwBTX8NGzWTnF5pmBPgvsHKnRpFdaUiSBddzNZvJVIxSQxIyeR
+	 35MVAIcIloy/12lHPZb/rxzpK4MPKeKLS2N7/Qh4st220kP3cqGSJuv2VIHNb2PQHL21N
+	 FG4OBtHISl58G0wU54BRwzm1504tCoq9UAlkKddIGQD3fakRlW4v9dOsj3jSj3C6p4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070494;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=gl3oR54YcBbg3AevgUInh6eoKbyKL0XG0T7nVKOzRE8=;
-	b=gooBrGmrqIs2AT1sCcTcSvXTtr7W5sL7PlEL2PSB+/fN3SJmGvBW+Cngce3VnW+YBleO
-	 8weEn0lotKRwvESCrnowpj3OYTA6Fz1Obdx83MscPfET0npy4X9ENEx6swo9vmMGTBy7L
-	 GCtl9UkKn/LqNYvswJUPjY6jOjRygI/0hQglWWurgJ4hOIZZ9IdEOTR9xQ/eAEN7rbXlA
-	 fIz6qhuJdYCEk8L1WNCCZtYXTnB0WW3sdFEgGhOsec0KBEPfVzyIAVul6PbS2bqg/PsCw
-	 9zJiLOLU74ityZgY5kopCYwFt6/61oLcL4kBdWMTo77LDiqYAOqLsEe2AfNOTmRLs3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070606;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cl7LvcgBOTXSeXKgOWuNNDHfqstrKox9kzUMuc2zoFM=;
+	b=XAwAGjBtOGmeYqPFyBRu9QiQQ+4v1mmGu4XjRXklqMQvRrl/aG/DqFmGgyrp/ZxWdmdm
+	 c4pe5FuPjrPb6k4SYDrIWHthTelVYMnJ8cz1LWp9LGcdXcKevK9jK1wHPe4PGeTEZjzOe
+	 Y5isJOb+LOgtyG26jNWvwNNf62kzpobfD7HBq67s36D93wfut8CQfUty2XOAtyHu1oiXU
+	 6PJkmuCCsuU0s3mAQjlT/O6pAaPqSvi1S1C0xe2NK4rOebiQoKo5Mdyh/iz7mAo1N5ZBw
+	 b51TvQqe5seZ0Yr66q7QfGudOd7jc3PL6HUh0vplyPt/g9tKtZjGchxiGslJT+Wu66A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=b7ZN2FJB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0Z293kZj;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UMIZ0E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E9C606A685;
-	Mon, 30 Nov 2026 20:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E9C606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316B0606A327;
+	Mon, 30 Nov 2026 20:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=b7ZN2FJB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0Z293kZj
-Date: Mon, 30 Nov 2026 20:28:10 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796070492;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gl3oR54YcBbg3AevgUInh6eoKbyKL0XG0T7nVKOzRE8=;
-	b=b7ZN2FJB1gPez8lOrbHr56o1MNYrVOSSrgb4bzuWY1KxDrl3+ADlyHNwz1l5x+VaQ+jen7
-	Jf3A/84tazJIoJIqkr1a7biRDgtV/rH7P9QWrDYog8HjEnLkZ7lBkL84u/ABnzaNzaKNZA
-	YDRg/sSnp3nEwTiYDlVKdfZNWsIjsFpeLkgUnRXawLVaYMP3FdiNE2fe/RI0hpiQ8BZ5C7
-	w2RaN2aHB2RIB4nn3uE3vGlGPm7p4FgMOtAKbujBearhaf7mZMn1FAi3wqnRqca79icrMR
-	MmBX49Ix1q1f88tdWAqEn5TTlD+O1qbLQTOEBHZC9GXlgf0K25OaNDXx/c54PA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796070492;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gl3oR54YcBbg3AevgUInh6eoKbyKL0XG0T7nVKOzRE8=;
-	b=0Z293kZjkNzYrHw3GcNi5k1JZOnuvSptFZbhPYko3YgSKaGowYL0E4VFmAdESOLg4s+Rns
-	rx7XfsFW9lhDEWDA==
-From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: timers/vdso] selftests: vDSO: vdso_test_abi: Also test ALARM clocks
-Cc: linux@weissschuh.net, Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@weissschuh.net>
-References: <20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@weissschuh.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+UMIZ0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6841F00897;
+	Mon, 30 Nov 2026 20:30:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070605;
+	bh=cl7LvcgBOTXSeXKgOWuNNDHfqstrKox9kzUMuc2zoFM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Y+UMIZ0E3U/MI7wNAQ4aB/VHNzJStGwLlg7UzCKy+G1LPOZ9Qc+O6H8kNd2eLVO4o
+	 WNXX2PFB8VFqey45Bd9iHrVeb0q0GxkNGo6GyO8/tjzte1Q+eC5gvtCjkhyMZiKw8V
+	 8g4wMedh5ztqjQxL7LvQS8slBC11sgDqLOLXsf7+bCexeqAP25e5M1wSyuBsaF5vCu
+	 YLcqyqKkntcjmOJ8njxgD/MZ1pdouFyKLoVRA+dU2BJ2XM2VhoN+g8KDucNagyFRQI
+	 nDXuoVG1juaY08pfNJfWGmDtzlEoqXTWgYnzNng8I+XbUnTCf06qiTJNb5nXY7rpbq
+	 EKimrQemvB3ZA==
+Date: Mon, 30 Nov 2026 14:30:04 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Moritz Hiller <m.hiller@pc-heini.de>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nvme-pci: wait for MMIO to come back after resume from
+ suspend
+Message-ID: <20261130203004.GA356922@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,92 +60,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179607049085.1190409.126619379794532342.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127104637.219891-1-m.hiller@pc-heini.de>
 
-The following commit has been merged into the timers/vdso branch of tip:
+On Fri, Nov 27, 2026 at 11:46:21AM +0100, Moritz Hiller wrote:
+> On an ASUS ROG STRIX X570-F GAMING (BIOS 5044) with a Samsung 9100 PRO
+> attached directly to a CPU root port, the root NVMe drive sporadically
+> does not come back after resume from S3 (roughly 5-10% of resumes):
+> 
+>   nvme nvme0: Disabling device after reset failure: -19
+> 
+> The single readl() of CSTS in nvme_pci_enable() returns all-ones about
+> 200 ms after resume. At that point config space answers, the link is
+> up, the device is in D0 and there are no AER errors. The controller is
+> not dead, it just needs a few hundred milliseconds longer before its
+> MMIO space responds.
+> 
+> The platform apparently removes power from the device during S3 while
+> the PCI core still treats it as D3hot. pci_power_up() finds PMCSR
+> already in D0 and does not wait, and pci_bridge_wait_for_secondary_bus()
+> only runs after D3cold and only checks config space, so nothing waits
+> for MMIO to come back.
+> 
+> Move the CSTS check into a helper. If CSTS reads all-ones and the
+> controller was shut down for suspend (NVME_CC_SHN_NORMAL still set in
+> ctrl_config, the same test nvme_reset_work() uses), poll CSTS every
+> 100 ms for up to 10 s while the device is still present. Controllers
+> that answer on the first read, probe and other resets are not affected.
+> 
+> Without the patch, 4 of 39 automated S3 cycles on the machine above
+> failed. With it, none of 45 failed (30 on a v7.3.4 based kernel, 15 on
+> v7.4-rc2), and whenever the wait triggered the controller answered
+> after 200-400 ms. This version has been running on the same machine
+> for several days of normal use: 9 resumes from S3, none failed, and
+> the wait triggered 4 times (200-400 ms).
 
-Commit-ID:     befb4225588c93796054be49dc589c20ad848ce5
-Gitweb:        https://git.kernel.org/tip/befb4225588c93796054be49dc589c20ad8=
-48ce5
-Author:        Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
-AuthorDate:    Tue, 10 Nov 2026 13:19:32=20
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Mon, 30 Nov 2026 18:05:18 +01:00
+This sounds suspiciously similar to pci_suspend_retains_context(), see
+https://git.kernel.org/linus/ada02d0894fd ("PCI: Add
+pci_suspend_retains_context() to check if device state is preserved
+during suspend").
 
-selftests: vDSO: vdso_test_abi: Also test ALARM clocks
+But pci_bridge_wait_for_secondary_bus() waits for a PCI/PCIe device to
+be ready, and AFAIK the PCIe spec doesn't require any extra time after
+that for the device to be ready for MMIO access.
 
-Extend the tests to also handle CLOCK_REALTIME_ALARM and
-CLOCK_BOOTTIME_ALARM. These are currently not handled by the vDSO,
-so will fall through to the system call and succeed.
+Maybe this is some NVMe-specific requirement, or maybe
+pci_bridge_wait_for_secondary_bus() is missing something.
 
-The tests will become useful when the vDSO will start handling these
-clocks in later patches.
+> The failure analysis, the code reading and this patch were done with
+> the help of an LLM assistant (Claude). I reviewed the change and ran
+> all tests on my hardware.
+> 
+> Link: https://lore.kernel.org/r/598ee2b4-32aa-4ad3-99c7-db7f9a7e7736@pc-heini.de
+> Signed-off-by: Moritz Hiller <m.hiller@pc-heini.de>
+> ---
+> 
+> Notes:
+>     Changes since the proof of concept in the bug report:
+>     - Renamed the helper to nvme_pci_csts_readable() and moved the initial
+>       CSTS read into it, so the whole check is in one place (Christoph)
+>     - Rebased onto nvme-7.5, sorted the linux/delay.h include
+>     
+>     Open points from the report that I left as they were:
+>     - The 10 s upper bound is arbitrary.
+>     - The wait also triggers on thaw/restore after hibernation, because the
+>       same bit is set there.
+>     - The wait sleeps with shutdown_lock held, as nvme_wait_ready() already
+>       does in the same call chain.
+>     
+>     Build-tested with W=1 on nvme-7.5, checkpatch --strict is clean.
+> 
+>  drivers/nvme/host/pci.c | 38 +++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 37 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+> index f8088d5aa..342cd0609 100644
+> --- a/drivers/nvme/host/pci.c
+> +++ b/drivers/nvme/host/pci.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/blkdev.h>
+>  #include <linux/blk-mq-dma.h>
+>  #include <linux/blk-integrity.h>
+> +#include <linux/delay.h>
+>  #include <linux/dmi.h>
+>  #include <linux/init.h>
+>  #include <linux/interrupt.h>
+> @@ -3427,6 +3428,41 @@ static bool nvme_pci_update_nr_queues(struct nvme_dev *dev)
+>  	return true;
+>  }
+>  
+> +/*
+> + * A controller that was shut down for suspend may have lost power while the
+> + * PCI core still treats it as D3hot, so nothing waited for it to come back.
+> + * Config space can already answer while MMIO still reads all-ones. Give such
+> + * a controller some time instead of declaring it dead on the first read.
+> + */
+> +#define NVME_RESUME_MMIO_TIMEOUT_MS	10000
+> +#define NVME_RESUME_MMIO_POLL_MS	100
+> +
+> +static bool nvme_pci_csts_readable(struct nvme_dev *dev)
+> +{
+> +	struct pci_dev *pdev = to_pci_dev(dev->dev);
+> +	unsigned int waited = 0;
+> +
+> +	if (readl(dev->bar + NVME_REG_CSTS) != -1)
 
-[ tglx: Skip the tests when the syscall fallback returns -EINVAL, which
-  	means that no RTC is available or posix timers are disabled in
-  	Kconfig ]
+I see that this is merged already, but PCI_POSSIBLE_ERROR() or similar
+might be appropriate and might help future readers find things related
+to this case.
 
-Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@w=
-eissschuh.net
----
- tools/testing/selftests/vDSO/vdso_test_abi.c | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/vDSO/vdso_test_abi.c b/tools/testing/sel=
-ftests/vDSO/vdso_test_abi.c
-index b162a4b..b98ede0 100644
---- a/tools/testing/selftests/vDSO/vdso_test_abi.c
-+++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
-@@ -126,7 +126,24 @@ static void vdso_test_clock_gettime(clockid_t clk_id)
- 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
- 		ksft_test_result_pass("%s %s\n", name[1],
- 				      vdso_clock_name[clk_id]);
--	} else {
-+		return;
-+	}
-+
-+	switch (clk_id) {
-+	case CLOCK_REALTIME_ALARM:
-+	case CLOCK_BOOTTIME_ALARM:
-+		/*
-+		 * If no RTC device available or disabled in Kconfig
-+		 * the syscall fallback returns -EINVAL.
-+		 */
-+		if (ret =3D=3D -EINVAL) {
-+			ksft_test_result_skip("%s %s\n", name[1],
-+					      vdso_clock_name[clk_id]);
-+			return;
-+		}
-+
-+		/* fallthrough; */
-+	default:
- 		ksft_test_result_fail("%s %s\n", name[1],
- 				      vdso_clock_name[clk_id]);
- 	}
-@@ -261,7 +278,7 @@ static inline void vdso_test_clock(clockid_t clock_id)
- 	vdso_test_clock_getres_time64(clock_id);
- }
-=20
--#define VDSO_TEST_PLAN	38
-+#define VDSO_TEST_PLAN	46
-=20
- int main(int argc, char **argv)
- {
-@@ -284,7 +301,9 @@ int main(int argc, char **argv)
- 	vdso_test_gettimeofday();
-=20
- 	vdso_test_clock(CLOCK_REALTIME);
-+	vdso_test_clock(CLOCK_REALTIME_ALARM);
- 	vdso_test_clock(CLOCK_BOOTTIME);
-+	vdso_test_clock(CLOCK_BOOTTIME_ALARM);
- 	vdso_test_clock(CLOCK_TAI);
- 	vdso_test_clock(CLOCK_REALTIME_COARSE);
- 	vdso_test_clock(CLOCK_MONOTONIC);
+> +		return true;
+> +
+> +	/* Same test nvme_reset_work() uses to detect a resume. */
+> +	if (!(dev->ctrl.ctrl_config & NVME_CC_SHN_NORMAL))
+> +		return false;
+> +
+> +	while (waited < NVME_RESUME_MMIO_TIMEOUT_MS &&
+> +	       pci_device_is_present(pdev)) {
+> +		msleep(NVME_RESUME_MMIO_POLL_MS);
+> +		waited += NVME_RESUME_MMIO_POLL_MS;
+> +		if (readl(dev->bar + NVME_REG_CSTS) != -1) {
+> +			dev_warn(dev->ctrl.device,
+> +				 "CSTS read all-ones after resume, controller ready after %u ms\n",
+> +				 waited);
+> +			return true;
+> +		}
+> +	}
+> +	return false;
+> +}
+> +
+>  static int nvme_pci_enable(struct nvme_dev *dev)
+>  {
+>  	int result = -ENOMEM;
+> @@ -3438,7 +3474,7 @@ static int nvme_pci_enable(struct nvme_dev *dev)
+>  
+>  	pci_set_master(pdev);
+>  
+> -	if (readl(dev->bar + NVME_REG_CSTS) == -1) {
+> +	if (!nvme_pci_csts_readable(dev)) {
+>  		dev_dbg(dev->ctrl.device, "reading CSTS register failed\n");
+>  		result = -ENODEV;
+>  		goto disable;
+> 
+> base-commit: 524994430562e49610802a2c0c0859ce316a72f0
+> -- 
+> 2.47.3
+> 
