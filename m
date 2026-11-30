@@ -1,48 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036264;
-	b=z0DbulGmBu4ZVtpKD4nyz+oSv5rEzAzTG2s5/tTQy2j+xCQEZWlEDVE7Kj/o3hF/taxd
-	 hhr69J550XlQDzzx1pZjvDg2Vss5c8UhvPr6nYADCOhtzKmvubK2YxnBR5gnrOcN5F2Gi
-	 Ei6dgg/H7BELKbW3M6ixMwiefQUib7JgEGYKXPnj8okHMMs9hYapNZFWhZX+rmC/vqiV4
-	 vKeDcIK/lXfZ70olTxm+z0Ebte12frifTU2yGNqoDq7rdzguED/eYy7GIb4X4nPrRENnU
-	 Yjjwf3ID3/Uu2xohy/GCzGMqenhk5hlUekbXJDm3WzFeXIwsF5mShhppSfBkFl5e5BA==
+	t=1796036271;
+	b=G5wPC68C5G1SebWm9gaiDgaREoASTzEJsIS1OdBlPwytjmxGQzTOAccTTCzUwn3CCn9c
+	 QLAn2O0lpVsLLekUyWKm35TyY++ZFHfPKRyLbhBL1klR7dM+XyAskXMzL/1Jdupf0J2Zs
+	 DmP+4uWd/fK6WpEQmBhV6GQE/brlFv+P0wXQDXzfO6dRZKWLPfBXcZ18xxpocKsNw+jD+
+	 yI+7KI2IMea6wqB07C55AFKMTauVAiaUj13rmY/wwMN5pjprPcZE2cPcc5XnmnJgjEyAS
+	 hlGFG97l5Pv0Kq4XJh3U1tqsZGEUTHhuVPzGNNg1ODUm/pP4JMZKFNe38DgUnG9yKvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036264;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=mz+NEnAs6uQBgMWOdazpCakjoyugTKKM75uyBMs8QP4=;
-	b=cDYKJmeAUd7439R0OcajUhVbLlqg9vb734nS9jUEGm4JCnE56tEbUaNm+mh0XZT2xskJ
-	 zrBOpqRYrnA5q+P7ulkA5nx2/3kRxFHsl2EWT/SwCmGHL2uIQdAOdckFMgkRUAAu9No/Q
-	 EnP2OGWE5PAlMgVE2yvJNy/LNNX+pwsi/5UzYP4dyFMXhY58+rnB2RK7P4WqBsH7Kd4xi
-	 OgJbzCPZznqpXcLbdpXdZb9M59APgAxzFp/n6K9Kbo6wIOqe79HK4ctKcZNNuFTkSiLS+
-	 51j8n7LP4wbBJcybimlBfk9rvxrsYPDwafpK85y8H/i4tAfGy4aMIb0Rau48jhPeTdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036271;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=J+yDxdJggCRqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=;
+	b=U+X1QN6JgY21k5Eju6VD/S3u4eAhQR8KogAyD8N3cJ7/QpbBHjU7m0JyDcurVlvoVj9q
+	 qgOdFLGBsEaEJhlnKUVlFiW7j+1ZN5BEPdyqpgSGHq2oF9EqRGzRkHDx9oLqJpexpcGlp
+	 aoWddi5d5wiBdytoD/Yw2fElEb8v+M4xDjFArZ9bi8fDP+xnP/L70PPhk6d5dRs1DQ0of
+	 37tXh+HpU4sMYrQT5vUNxqIOZvQCuiMXT/nLiIxhtfAyTVxVcRRKsI4+0009Mthg5wDeg
+	 ZIVFmlk7M9OqyWBK6fxGiS3OsoDm7CUc6Ub1JtKOa1DF7EmQaTqhK9PJi625DioMuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AK88dWMy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E913606A334;
-	Mon, 30 Nov 2026 10:57:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AK88dWMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05371F00899;
-	Mon, 30 Nov 2026 10:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036263;
-	bh=mz+NEnAs6uQBgMWOdazpCakjoyugTKKM75uyBMs8QP4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=AK88dWMyBfZA5/5CCWUiPfB/w1VWvCxFjjGV0IjAhRk87O/ptwqDNHpWrusbw9wPP
-	 jY94xZpt69iUolJI+pVpMgSImWnJFSpVyUUCL+siu8gPrquyCmKKGxfc8WjthdHDHZ
-	 vQwJtanHh+m54Z7SQthFh7VegHsy6rtQ4JHczLWaeY1dDmAmg6K+/zulHcBeBtU3u/
-	 7xzobdva7r83eaPvu7vkrduu8br5JZ/gYx6tbq1I+D4Y07fO8Z7F2cIMjIZQuC6p4R
-	 BZsB+Q0Y7oN32B0wZVd8ky609wSRFMUWizfb3SSnXqxBAkJMarFSnuNmhEeNDRd64B
-	 tDdrSd8+t5eaw==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Mon, 30 Nov 2026 11:57:37 +0100
-Subject: [PATCH v4 1/2] PM: runtime: add additional suspend/resume metrics
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E4A0606A327;
+	Mon, 30 Nov 2026 10:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4A0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=J+yDxdJggC
+	RqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=; b=DW3+ZaVOz33EwcJ1yZa+gND07q
+	8K4jeMV+GPYVdcevrXgfVjwb2xRFFGvxOuk+jVdpoNaFXIQ73mw9Vjzy87nZ+6yF
+	zxTprvbappJ2DdEtkq46pF8n8LgRMsFGd/qTAYj6JoRXyijh/lhX4UkhrlwUiSGZ
+	8ycfxB4SpkFj/TtCY=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkD2GwKgVg1rv9loAg--.4110S2;
+	Mon, 30 Nov 2026 18:57:36 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: kobil_sct: fix URB submitted while active
+Date: Mon, 30 Nov 2026 18:57:35 +0800
+Message-Id: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,169 +58,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-pm-runtime-summary-v4-1-154a4c079ea7@kernel.org>
-References: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-In-Reply-To: <20261130-pm-runtime-summary-v4-0-154a4c079ea7@kernel.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
- Samuel Wu <wusamuel@google.com>
-Cc: linux-pm@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036261; l=5094;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=fZLjxKPybE+MLdXvZ23UXwnmC2sY0eWzcu/AHhWEiIo=;
- b=jaruangq5rDVPcpDb+u/eBHOmM3j0Hg3QBzvGqd+4ozCdS6oYDxGQ9iI+Aa6ONqzU3sD8imwi
- FF50IfNpwdKCiXfrMkI9Af9e629hzbqkYx06RkM5yJ89CZm/ZbpT52J
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkD2GwKgVg1rv9loAg--.4110S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW7Jr1rpa
+	yY93y5tFWDXr4293ZxJr40vF1Yyw4kAF9rGFy8K3ySyr1aq34rKayIkwn0vFyFg3srJ34a
+	vFZ0vrWUGa1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8kb1UUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wACsN
 
-The current implementation only logs the total accumulated time a device
-spends in suspended or active states.
+kobil_write() splits a command block into interrupt-out URBs of at most
+the endpoint packet size and submits the same port interrupt-out URB in
+a loop, sleeping 24 ms between submissions. The completion handler is
+empty, so nothing guarantees that the previous transfer has finished
+before the URB is reused.
 
-Add tracking for the following metrics, which will be available through
-debugfs:
-- resume_count: number of successful transitions to active
-- suspend_count: number of successful transitions to suspended
-- last_suspended_time: duration of the most recent sleep cycle (ns)
-- min_suspended_time / max_suspended_time: shortest and longest sleep
-  cycle durations to help detect power thrashing (ns)
+A device may delay or NAK a packet, in which case the URB stays active
+and the next usb_submit_urb() call triggers a "URB submitted while
+active" warning, after which the packet is silently dropped. The driver
+also rewrites the transfer buffer and length of an URB that may still be
+in flight.
 
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Wait for the URB to complete before submitting the next chunk, stop
+sending the block when the transfer fails or times out, and do not
+restart the interrupt-in URB unless the block has been sent. Bail out
+if the port was disconnected while waiting, since the private data may
+already have been freed.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+
 ---
- drivers/base/power/runtime.c | 65 ++++++++++++++++++++++++++++++++++++++++++++
- include/linux/pm.h           | 18 +++++++++++-
- 2 files changed, 82 insertions(+), 1 deletion(-)
+v2:
+- Check urb->status and stop sending the block when the transfer fails
+  or the URB is killed (for example at close).
+- Only restart the interrupt-in URB once the block has been sent.
+- Bail out if the port was disconnected while waiting.
 
-diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index 4e9c23059a40..5b010abede5d 100644
---- a/drivers/base/power/runtime.c
-+++ b/drivers/base/power/runtime.c
-@@ -103,11 +103,74 @@ static void update_pm_runtime_accounting(struct device *dev)
- 		dev->power.active_time += delta;
- }
+Note that kobil_write() already sleeps between chunks (msleep), so the
+completion wait does not introduce a new requirement on the calling
+context.
+---
+ drivers/usb/serial/kobil_sct.c | 44 +++++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
+index 4a622cf8e6ae..59fa951e34b8 100644
+--- a/drivers/usb/serial/kobil_sct.c
++++ b/drivers/usb/serial/kobil_sct.c
+@@ -105,6 +105,7 @@ struct kobil_private {
+ 	int filled;  /* index of the last char in buf */
+ 	int cur_pos; /* index of the next char to send in buf */
+ 	__u16 device_type;
++	struct completion write_done;
+ };
  
-+#ifdef CONFIG_DEBUG_FS
-+static void rpm_account_suspend(struct device *dev)
-+{
-+	if (dev->power.active_sleep)
-+		return;
-+
-+	dev->power.suspend_time = dev->power.suspended_time;
-+	dev->power.suspend_count++;
-+	dev->power.active_sleep = true;
-+}
-+
-+static void rpm_account_resume_complete(struct device *dev)
-+{
-+	u64 duration;
-+
-+	if (!dev->power.active_sleep)
-+		return;
-+
-+	duration = dev->power.suspended_time - dev->power.suspend_time;
-+	dev->power.last_suspended_time = duration;
-+
-+	/* Update min/max extrema at the exact same moment as last_suspended_time */
-+	if (!dev->power.min_suspended_time || duration < dev->power.min_suspended_time)
-+		dev->power.min_suspended_time = duration;
-+
-+	if (duration > dev->power.max_suspended_time)
-+		dev->power.max_suspended_time = duration;
-+
-+	dev->power.resume_count++;
-+	dev->power.active_sleep = false;
-+}
-+
-+static void rpm_update_runtime_metrics(struct device *dev,
-+				       enum rpm_status old_status,
-+				       enum rpm_status status)
-+{
-+	if (old_status != RPM_SUSPENDED && status == RPM_SUSPENDED)
-+		rpm_account_suspend(dev);
-+	else if (old_status != RPM_ACTIVE && status == RPM_ACTIVE)
-+		rpm_account_resume_complete(dev);
-+}
-+
-+static void rpm_init_debugfs_metrics(struct device *dev)
-+{
-+	dev->power.resume_count = 0;
-+	dev->power.suspend_count = 0;
-+	dev->power.suspend_time = 0;
-+	dev->power.last_suspended_time = 0;
-+	dev->power.min_suspended_time = 0;
-+	dev->power.max_suspended_time = 0;
-+	dev->power.active_sleep = false;
-+}
-+#else
-+static inline void rpm_update_runtime_metrics(struct device *dev,
-+					      enum rpm_status old_status,
-+					      enum rpm_status status) {}
-+static inline void rpm_init_debugfs_metrics(struct device *dev) {}
-+#endif /* CONFIG_DEBUG_FS */
-+
- static void __update_runtime_status(struct device *dev, enum rpm_status status)
+ static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
+@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
+ 	priv->filled = 0;
+ 	priv->cur_pos = 0;
+ 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
++	init_completion(&priv->write_done);
+ 
+ 	switch (priv->device_type) {
+ 	case KOBIL_ADAPTER_B_PRODUCT_ID:
+@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+ 
+ static void kobil_write_int_callback(struct urb *urb)
  {
-+	enum rpm_status old_status = dev->power.runtime_status;
++	struct usb_serial_port *port = urb->context;
++	struct kobil_private *priv = usb_get_serial_port_data(port);
 +
- 	update_pm_runtime_accounting(dev);
- 	trace_rpm_status(dev, status);
- 	dev->power.runtime_status = status;
-+
-+	rpm_update_runtime_metrics(dev, old_status, status);
++	complete(&priv->write_done);
  }
  
- static u64 rpm_get_accounted_time(struct device *dev, bool suspended)
-@@ -1870,6 +1933,8 @@ void pm_runtime_init(struct device *dev)
- 	pm_suspend_ignore_children(dev, false);
- 	dev->power.runtime_auto = true;
  
-+	rpm_init_debugfs_metrics(dev);
+@@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 		}
+ 
+ 		todo = priv->filled - priv->cur_pos;
++		result = 0;
+ 
+ 		while (todo > 0) {
+ 			/* max 8 byte in one urb (endpoint size) */
+@@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 			port->interrupt_out_urb->transfer_buffer_length = length;
+ 
+ 			priv->cur_pos = priv->cur_pos + length;
++			reinit_completion(&priv->write_done);
+ 			result = usb_submit_urb(port->interrupt_out_urb,
+ 					GFP_ATOMIC);
+-			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
++			if (result) {
++				dev_err(&port->dev,
++					"%s - failed to send write URB: %d\n",
++					__func__, result);
++				break;
++			}
 +
- 	dev->power.request_pending = false;
- 	dev->power.request = RPM_REQ_NONE;
- 	dev->power.deferred_resume = false;
-diff --git a/include/linux/pm.h b/include/linux/pm.h
-index ef3f1310e749..077153b26c19 100644
---- a/include/linux/pm.h
-+++ b/include/linux/pm.h
-@@ -747,6 +747,13 @@ struct pm_subsys_data {
-  *   state.
-  * @accounting_timestamp: Timestamp in nanoseconds of the last runtime PM state
-  *   accounting update.
-+ * @resume_count: Number of transitions from suspended -> active
-+ * @suspend_count: Number of transitions from active -> suspended
-+ * @suspend_time: Snapshot when device entered RPM_SUSPENDED mode
-+ * @last_suspended_time: Residency of the last sleep period (ns)
-+ * @min_suspended_time: Shortest sleep duration
-+ * @max_suspended_time: Longest sleep duration
-+ * @active_sleep: Whether a runtime suspend cycle is currently being tracked
-  * @subsys_data: Subsystem-specific power management data.
-  * @set_latency_tolerance: Callback for setting latency tolerance.
-  * @qos: Per-device PM Quality of Service (QoS) constraints.
-@@ -816,7 +823,16 @@ struct dev_pm_info {
- 	u64			active_time;
- 	u64			suspended_time;
- 	u64			accounting_timestamp;
--#endif
-+#ifdef CONFIG_DEBUG_FS
-+	u64			resume_count;
-+	u64			suspend_count;
-+	u64			suspend_time;
-+	u64			last_suspended_time;
-+	u64			min_suspended_time;
-+	u64			max_suspended_time;
-+	bool			active_sleep;
-+#endif /* CONFIG_DEBUG_FS */
-+#endif /* CONFIG_PM */
- 	struct pm_subsys_data	*subsys_data;  /* Owned by the subsystem. */
- 	void (*set_latency_tolerance)(struct device *, s32);
- 	struct dev_pm_qos	*qos;
-
++			/* Do not reuse the URB before the transfer has completed. */
++			if (!wait_for_completion_timeout(&priv->write_done,
++					msecs_to_jiffies(KOBIL_TIMEOUT))) {
++				usb_kill_urb(port->interrupt_out_urb);
++				result = -ETIMEDOUT;
++				break;
++			}
++
++			/*
++			 * The port may have been disconnected while waiting, in
++			 * which case the private data may already have been freed.
++			 */
++			if (port->serial->disconnected)
++				return count;
++
++			result = port->interrupt_out_urb->status;
++			if (result) {
++				dev_dbg(&port->dev,
++					"%s - write URB status: %d\n",
++					__func__, result);
++				break;
++			}
++
+ 			todo = priv->filled - priv->cur_pos;
+ 
+ 			if (todo > 0)
+@@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 		priv->cur_pos = 0;
+ 
+ 		/* start reading (except TWIN and KAAN SIM) */
+-		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
+-				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
++		if (result != -ENOENT &&
++		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
++		     priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID)) {
+ 			result = usb_submit_urb(port->interrupt_in_urb,
+ 					GFP_ATOMIC);
+ 			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
 -- 
-2.47.3
+2.34.1
 
