@@ -1,86 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033468;
-	b=TmWMQVilpGV9jdh6cVcPUuBM0Df+sz8A2qndWk0l1Ot8QQ3JuuLZjPR42bOsw8toZuon
-	 0Q8dyIBceSrM5jbRqaWsFMRYoRjxDw7dJC1PXpOsHZNSrZhYgcNYKqLkuJf+gazTJPp95
-	 0Fgi0qJgtZDYq405RCLPh45aYrRnT4M5wcX30r2WwAjGQqm4Mp4kp79il3C5GaxJAEGpG
-	 e5b/zDLgYBSwywqU27OtV6+1BH9K9vWREvEM78ItVesCtuHvwzu2XNpDN/lsciHG+rVor
-	 ZUhQGie+TGSYqlSimBaDkK7YNMVzvE8h6aOjNUu81RJpmQR7PeaqVnfVDE3L7pa5QHw==
+	t=1796033481;
+	b=fFyas9hlq7eo3vjZcxCsCldSgZiQvVzVGZ7PvWDTuZOZp4LEcG5qpxbMaO5jOl1QSWI3
+	 jrVxvI7imd23CL16FG4r/qvHjdK6EPWpStPkP66Jew1rZ4yc/+UygldcLMryNpxKfUSrm
+	 doC2U8NxGB+VYKG4vTP1yCCQ1bA73vcwUUJQEWGgPVADTQfhOIDt6Xj9U166+E1BXXo/Y
+	 salE7e1LpApctxPmLxEIveceEOr/YBmAGg+RW64jtwOxjhGu2DpXCQogQxB02C5qmpWBe
+	 KUMAKde2u35n7R2DorCPL3yT36egMPplwhHBd0LA7NvsqeBer52zjFT0r45JPez0DcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033468;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
-	b=ebYDr8M0kIBNCpeOXMOZ9idLmFbPq+bJzLGodMTx3g9rmefrdG7iJo1XaXM9uGQNRemV
-	 QvMJZzmA68gK3qtuN5scu7LfG/pp0MqekfFW+ICJufrwgmLmMEmxk1hBBLjrKSt7yFFYD
-	 xTYhm3y15oYbdR2WyPTffVA3tFGIukDQy6cCYqiSthkAxbXIUK0BwJbHiZgkFbZaVlLkX
-	 v+z/3NG3VXIAr9a93HH0ceDb98IPuNShEKwmyv6SMHuVzB9M3FixoTArS1qFXo9pyVPlx
-	 g8N/c+H9PGl+pRRjTDQ+Dw+K9EKv05U4D8lOvTOmnfYe2aILV1TTOSNNEIiB9w7G1Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033481;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NqUMiKer1SzzCPgeGuTrDrX0ecMC8hw9CRFsou8LB+g=;
+	b=JcOm4t20mfWO8BBfGDFDSEjryEKh0WJWBb3/9iuhPL9DmBWaJZRw4n37pc1lrFOKG8Y5
+	 lLRpB8I4x1C94B/twsvU1tuwmV09z9RXYsBJWPpwFET/QhbmqbKhOzP7g85n8u/FDHMtW
+	 45gaXkfnvKNCiZKC6JNkT+QTY0TXX11z6vKJcbKTDytZtNlEG6+02Kpp4we5i2gH8/P+y
+	 xLu4PUfn5Gp0nmE1uLrRj7mj1iZCrOiUW5WCbeClvumZvXgfEdNddjjIVv/GBE9DsJOOR
+	 /mu9isV69helQZmDAbMP3HHWXKp50iOkKSAacZnTJfsRvsCFdn/sVSs41CSr8349hHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YzQyjGV/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT1S2381;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C739C606A320;
-	Mon, 30 Nov 2026 10:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269F6606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YzQyjGV/
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 69FEB1F00934;
-	Mon, 30 Nov 2026 10:11:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KT1S2381
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5C051F00899;
+	Mon, 30 Nov 2026 10:11:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796033467;
-	bh=zAgG/+yspsokeAfWiv2bYM5arPE+3xOuj36WClXPxpI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YzQyjGV/d94RasbwJKgzxbULUjRFtkiFzfnjfA/6AhU9674Q0yv6Riqy/WsKzomR+
-	 L9tmzXwJtZQ8HzQd1oEsXE/UgrkWzFogqkheUQo7sXdI+wLF/BzrlakaXJUcrCBDO2
-	 KXvnac24OyXJh5z8T5KQ9FrUlN1WUY1DeRjAk4NZnVEeirh0W9iJLA87nxGz91EB5c
-	 hXNvE3aTm+t2QqUWcAF3DzOPqjo+O/lL3Fzc2rhWzWGl3zgtBqSNNdo04Ri9oSdcYi
-	 Kzy086/CmfrwygTjvE9uIx16GTyDLjzL3EdLLcvhv/z8d5Bge4udaeyg5cM3JJU1vX
-	 gJYK3nFNEHTGQ==
-Date: Mon, 30 Nov 2026 12:11:03 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org, linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Christian Brauner <brauner@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	Hugh Dickins <hughd@google.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>, Kees Cook <kees@kernel.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Lennart Poettering <lennart@poettering.net>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Neal Gompa <neal@gompa.dev>, Oleg Nesterov <oleg@redhat.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v8 28/29] selftests/userland: Add userland test suite
-Message-ID: <aw1Ltw6fvcuDX2sq@kernel.org>
-References: <20261128235808.2369970-1-jarkko@kernel.org>
- <20261128235808.2369970-29-jarkko@kernel.org>
- <awzSm7-0rV-fR9bx@kernel.org>
- <awzh6QL5y30wmTHr@kernel.org>
- <aw0cgk4LT71qxZj1@kernel.org>
- <aw0fSTHHo9vMYyEH@kernel.org>
+	s=k20260515; t=1796033480;
+	bh=NqUMiKer1SzzCPgeGuTrDrX0ecMC8hw9CRFsou8LB+g=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=KT1S2381ACjxGGNY7vJ5c35LNF7h04zRPx5oWRD5H01+dVxJwlDsiBT9Y2fPsCcYT
+	 KRGcvaws4xBxQlHfV2raZqsb/aef7te7nP6udic750geSuVfsuRFFkDrzDWnWTyU3h
+	 A+pFN3V8Oo4QuRZ+rJOyYHH0oBkNm44RH87f4ZG92LeZun0ZX/374Rhzk5O4+9b/2n
+	 elI9a8jJjt64tOQUDH8HTgu/da0D/o9XY8QOzo/dVaWsu8UBmdc1j3CiqIxc4fiF26
+	 pyjc0svpx+hqsATFuctpXvpcM4NIVfb/iyKHmEwbE4XgKj9ZNkqhPlPHRzIBsA/t56
+	 UWCr5Mak4pCBA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: Radu Rendec <radu@rendec.net>, Anup Patel <apatel@ventanamicro.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1] genirq/msi: Fix the mapping race of wire to MSI
+ interrupts
+In-Reply-To: <CADGQE7FyCJHSnbQUomx6JBAtfCgKVK8y1DDDq+3c=Q2ZE1yXKA@mail.gmail.com>
+References: <20261017025420.792976-1-nickolai@csail.mit.edu>
+ <87jymmuj2l.ffs@fw13>
+ <CADGQE7FyCJHSnbQUomx6JBAtfCgKVK8y1DDDq+3c=Q2ZE1yXKA@mail.gmail.com>
+Date: Mon, 30 Nov 2026 11:11:16 +0100
+Message-ID: <87jylur5mj.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,158 +60,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw0fSTHHo9vMYyEH@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 09:01:34AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Nov 30, 2026 at 08:49:42AM +0200, Jarkko Sakkinen wrote:
-> > On Mon, Nov 30, 2026 at 04:39:42AM +0200, Jarkko Sakkinen wrote:
-> > > On Mon, Nov 30, 2026 at 03:34:23AM +0200, Jarkko Sakkinen wrote:
-> > > > On Sun, Nov 29, 2026 at 01:58:07AM +0200, Jarkko Sakkinen wrote:
-> > > > > Verify the userland_open() control object, namespace sharing,
-> > > > > mount-namespace configuration, waitid(P_USERLAND), pidfd_send_signal(),
-> > > > > and userns_set_idmap() uAPI and security invariants across privileged,
-> > > > > unprivileged, SCM_RIGHTS delegation, and edge-case scenarios.
-> > > > > 
-> > > > > Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > 
-> > > > 
-> > > > At https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd-test.git/:
-> > > > 
-> > > > 	$ make
-> > > > 	  make help                 Show this help
-> > > > 	  make list                 List available defconfigs
-> > > > 	  make download             Prime the download cache
-> > > > 	  make sdk                  Build and cache SDK toolchains
-> > > > 	  make configure            Force <BOARD> configuration
-> > > > 	  make savedefconfig        Save minimal <BOARD> defconfig
-> > > > 	  make linux-update-defconfig Save minimal <BOARD> kernel defconfig
-> > > > 	  make build                Incrementally build <BOARD> (FORCE=1 to run again)
-> > > > 	  make userland             Build <BOARD> with userland trees (FORCE=1 to run again)
-> > > > 	  make ssh                  Open an SSH session to <BOARD>
-> > > > 	  make burn                 Write existing image to DEVICE (does not build)
-> > > > 	  make clean                Remove build artifacts
-> > > > 	  make clean-sdk            Remove cached SDK toolchains
-> > > > 	  make lint                 Run linters
-> > > > 
-> > > > "userland" target builds a a hybrid ISO containing a bootc/composefs
-> > > > based OS build, and having Userland-patched Linux, SystemD, Bubblewrap
-> > > > and Podman. My kernel testing suite has developed into  a Silverblue'ish
-> > > > environment because I needed something like that for testing lockdown
-> > > > hibernate patches.
-> > > > 
-> > > > Here's virsh hosted "tpmdd_amd64.iso" built with "make userland
-> > > > BOARD=tpmdd_amd64" running the kselftest:
-> > > > 
-> > > > 	TAP version 13
-> > > > 	1..1
-> > > > 	kselftest: Running tests in userland
-> > > > 	# timeout set to 45
-> > > > 	# selftests: userland: test_smoke.sh
-> > > > 	# TAP version 13
-> > > > 	# 1..17
-> > > > 	# ok 1 UserlandUapiTest.test_cell_broadcast_kill
-> > > > 	# ok 2 UserlandUapiTest.test_cell_lifecycle_exec_and_hot_mount
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 3 UserlandUapiTest.test_clone_flags_and_pidns_ancestry
-> > > > 	# ok 4 UserlandUapiTest.test_concurrent_bootstrap
-> > > > 	# ok 5 UserlandUapiTest.test_create_flags
-> > > > 	# ok 6 UserlandUapiTest.test_get_nsfd
-> > > > 	# # UserlandUapiTest.test_landlock_namespace_use: Landlock not enabled
-> > > > 	# ok 7 UserlandUapiTest.test_landlock_namespace_use # SKIP
-> > > > 	# ok 8 UserlandUapiTest.test_mount_and_fsconfig_validation
-> > > > 	# ok 9 UserlandUapiTest.test_pivot_root_and_standalone_mntns_hot_mount
-> > > > 	# ok 10 UserlandUapiTest.test_proc_submount_and_nested_namespaces
-> > > > 	# ok 11 UserlandUapiTest.test_send_signal_and_kill_on_close
-> > > > 	# ok 12 UserlandUapiTest.test_setns_owner_vs_foreign
-> > > > 	# ok 13 UserlandUapiTest.test_share_nsfd
-> > > > 	# ok 14 UserlandUapiTest.test_unprivileged_without_entering_userns
-> > > > 	# ok 15 UserlandUapiTest.test_userns_set_idmap
-> > > > 	# ok 16 UserlandUapiTest.test_userns_set_idmap_delegation
-> > > > 	# ok 17 UserlandUapiTest.test_wait_poll_and_clone_dead
-> > > > 	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-> > > > 	# # Totals: pass:16 fail:0 xfail:0 xpass:0 skip:1 error:0
-> > > > 	ok 1 selftests: userland: test_smoke.sh
-> > > > 	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
-> > > > 
-> > > > Yes, I should "CONFIG_LANDLOCK=y". It's the next thing on the list.
-> > > > 
-> > > > Generally I plan to make it model based stochastic test with seed
-> > > > printed at start so that failures can be replayed.
-> > > > 
-> > > > I've used model based testing lately very successfully in my Landstrip
-> > > > stateless parametric agent sandbox (compatible with Anthtropic's policy
-> > > > format): https://github.com/landstrip/landstrip
-> > > > 
-> > > > It feels like right way to go so that the syscall interface can be
-> > > > actually stressed.
-> > > 
-> > > It's also "crypto-ready" architecture. I.e. given that entities are
-> > > inspired by confidential computing workloads, there's a clean staging
-> > > phase, and that provides integration points for having cryptograhic
-> > > measurement, if that is ever wanted. Obviously, that would be still
-> > > non-trivial problem but architecture is doing best effort on helping
-> > > to resolve it.
-> > 
-> > This could be useful actually in lockdown-hibernate. It could have
-> > more zeroing host OS state mode as long as boostrap can decrypt
-> > the container after powering up back from S4.
-> > 
-> > Unconsidered idea, and partly off-topic but had to write this down
-> > as lockdown-hibernate is active review process.
-> > 
-> > I.e., possibly in addition to PCR 5 trampoline, it should have
-> > "container mode".
-> 
-> In container-S4-wakeup the same trampoline would be used but I'm
-> thinking could you only sign a critical portion of the RAM and
-> forget rest and wake up rest of the state from a container.
-> 
-> Might be a bad idea but highlights how important it would be for a
-> container abstraction to be relatively opaque object so that other
-> things like authentication and power management have also room for
-> consideration.
-> 
-> I think where the design is going wrong all the time is to consider this
-> as Linux namespaces feature while container is actually more like "soft
-> arch" and the feature that I've been doing can be imagined as "soft
-> kexec".
+On Mon, Nov 16 2026 at 08:49, Nickolai Zeldovich wrote:
+> On Mon, Nov 9, 2026 at 10:21=E2=80=AFAM Thomas Gleixner <tglx@kernel.org>=
+ wrote:
+>> Something like the uncompiled below is less intrusive and avoids the
+>> subtle breakage.
+>
+> Thank you, your version looks better than what I was proposing.  I'm
+> happy for you to take over this fix (your patch works and passes my
+> testing against v7.4-rc3), if that's easier for you.
 
-I have now rudimentary model-based test. Initially it just generates a
-test case per category but before I push this I'll make it generate a
-bunch of test cases per category; each randomized per run.
+Nah. Just make it a proper patch and add "Suggested-by: tglx...".
 
-I also pixel-perfected Cells-emulator quite a lot and it is much more
-comparable than the one in this patch set. These obviously exercise
-also kselftest/cells/userland stack. The test is now in fact in good
-shape enough that it would be easy to to make it even cross patch
-set compatible.
+> Also, in the same function, there are two other potential races. Let
+> me know if these seem important enough to fix, and if it's useful for
+> me to send a patch for them or if you want to take them over as well.
 
-Example output:
+...
 
-	TAP version 13
-	1..1
-	# timeout set to 120
-	# selftests: userland: test_smoke.sh
-	# TAP version 13
-	# 1..6
-	# # seed 0xdeac25bb4153280d (replay: USERLAND_SEED=0xdeac25bb4153280d)
-	# ok 1 reproduce 
-	# ok 2 lifecycle 
-	# ok 3 idmap 
-	# ok 4 mounts 
-	# ok 5 cells 
-	# # landlock: Landlock not enabled
-	# ok 6 landlock # SKIP
-	# # 1 skipped test(s) detected. Consider enabling relevant config options to improve coverage.
-	# # Totals: pass:5 fail:0 xfail:0 xpass:0 skip:1 error:0
-	ok 1 selftests: userland: test_smoke.sh
-	# Totals: pass:1 fail:0 xfail:0 xpass:0 skip:0 error:0
+> One fix would be to do these checks and stores under desc->lock.
 
-Yep, it's again landlock ;-)
+Correct. Below is a skeleton to start with.
 
-Br, Jarkko
+Thanks,
+
+        tglx
+---
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -911,11 +911,24 @@ int irq_populate_fwspec_info(struct irq_
+ }
+ #endif
+=20
++static int irq_validate_trigger(int virq. unsigned int type)
++{
++	if (type =3D=3D IRQ_TYPE_NONE)
++		return virq;
++
++	/* Protect against concurrent modifications */
++	scoped_irqdesc_get_and_lock(irq, 0) {
++		struct irq_data *d =3D irq_desc_get_irq_data(scoped_irqdesc);
++
++		// Do the checks based on @d. Return virq on success
++		// 0 on fail.
++	}
++}
++
+ unsigned int irq_create_fwspec_mapping(struct irq_fwspec *fwspec)
+ {
+ 	unsigned int type =3D IRQ_TYPE_NONE;
+ 	struct irq_domain *domain;
+-	struct irq_data *irq_data;
+ 	irq_hw_number_t hwirq;
+ 	int virq;
+=20
+@@ -944,32 +957,7 @@ unsigned int irq_create_fwspec_mapping(s
+ 	 */
+ 	virq =3D irq_find_mapping(domain, hwirq);
+ 	if (virq) {
+-		/*
+-		 * If the trigger type is not specified or matches the
+-		 * current trigger type then we are done so return the
+-		 * interrupt number.
+-		 */
+-		if (type =3D=3D IRQ_TYPE_NONE || type =3D=3D irq_get_trigger_type(virq))
+-			goto out;
+-
+-		/*
+-		 * If the trigger type has not been set yet, then set
+-		 * it now and return the interrupt number.
+-		 */
+-		if (irq_get_trigger_type(virq) =3D=3D IRQ_TYPE_NONE) {
+-			irq_data =3D irq_get_irq_data(virq);
+-			if (!irq_data) {
+-				virq =3D 0;
+-				goto out;
+-			}
+-
+-			irqd_set_trigger_type(irq_data, type);
+-			goto out;
+-		}
+-
+-		pr_warn("type mismatch, failed to map hwirq-%lu for %s!\n",
+-			hwirq, of_node_full_name(to_of_node(fwspec->fwnode)));
+-		virq =3D 0;
++		virq =3D irq_validate_trigger(virq, type);
+ 		goto out;
+ 	}
+=20
