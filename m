@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079260;
-	b=u/dhKcS5cQjoiXAY8j07luc8SKRX/bmCnORI8Zfbd1+c9W0u3f8Q4tRN/pBLqBchSsOM
-	 dLSwQu/5R1ibuYzjPksJ0sC+rY2Ke0Lh796pXjkJpFIhoY+QtM85ARCnL0FePHPKiKvek
-	 tCcYkAW0F+e0nSWSS5CkAXKyK0C/zavC4Rq48HMo34crFMgcpaJss9jC8qlNxZQ7MxyMa
-	 L0vV1x8gMdqjiLQEcg7dpqGaFrRFtQJMQVZ39Acylph4R3Xpp7JpP6g6wp9kOhNKVkXZU
-	 Jrfm4yFPJo1RXRt/eozreMYLAa6Fw2lWnwBi7p1y/jelMDvEl9dS8d46PhsIJ0l66qQ==
+	t=1796079262;
+	b=fpC71ombn3sP2MiUgE/+bD+sVQrHVKpqnOOB6javhGwhAHn0bKwV+MSAq9d0B+WECoAN
+	 7Ss/mCxi33RM0FSaqh4SHLGzZRbEuteuCs6OnZ47S+mDlw/CAevbL89GZO6rYl6NclZoy
+	 scG1bPYpQwFKZWkJ/3J904CyO7ip5lIU2+DTJ9ZGuWle6l4EOCwprYOKQGxuDKcfQBc17
+	 Ir7+H0gaMFmAHtvvl44CHafFLNmytRqtbENXbACPWxYgq1WT8O13ZxT/iqEfu+IKRrIhO
+	 UT6UxQ7xHQOnlT9a96h5Q52FDaM4FI1eSkEGXLciPFUby2fQJU2jCGPEgYtirNUK7RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079262;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=FlG8AIZAWRukcBJO3tGSMFh93CCV+EbMJEvh7mcy16k=;
-	b=kPbcBhb4QQ8NI49bEU7/cmX/L/Z+g4nHe2Uln0fZEbrB+/UNJA4aIKwPrluOfISYY37D
-	 lWyHu+KjaqmN3EdHgqNkNiKGrzgj/pZd8T6CVzfNVCVDcMIv4jTogiHWvtSI+stlbT8mj
-	 GVi22OiUDmzVrZwCyNH6e7j6WwuVIdkV9QNfxdbdV3BkGNK0FHPRFnaKiSP4Uaic8sMVZ
-	 Is0HOvL95UJB9pPYelnL+x6Tl5ebvCdfuk4Ks8PjEqI60tHym50FjFhdSb9BAKraqkjJO
-	 iPhvL5iDX1qWdJqHxQCFhFxHOKsgWYv+e/OFX7lgv+fq421kU6PJHMymI7Rz1xBgEHw==
+	bh=ooQPWoKhbJCn1xD+KMhFGFYVwMGRhMdPi2Fe5RC3xHk=;
+	b=dOrBr+vCD77pqD6DZrv4GBZbYRo3p/e/YWQCzk6Evt7ZnWEdiy7VEM2beBtEbcSqJwwx
+	 bP1PO7qkSvGlOf1TXzqW0G7Q3gy4wAlsZau6SExjCtFZ3+68sJ4L+HezyAhuTFeWDnRW5
+	 O9JtPCSkKra1/dF1pHWF8KTGZT0259tauSK8nHEMPG+bWuaNAiFzrsjCUnWDN+8zn9BLo
+	 VVKtwWCUqyiwwFTegNW9yWNiyMOEzPM6spHvEprRPDn9x+HB0HQjAqQIzeWra/FWPchmK
+	 qfYctwzqF0YeqlH3NvVkS/8y2o3vgDds7Q6Szv9u1+ALHNUgCBB07GfRXkU7DD3e8Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bk01dNfG;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q8PGWhnC;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B647606A336
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B647606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5C3606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A5C3606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bk01dNfG
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3869865a304so11942041eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q8PGWhnC
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-384c78aa0dbso13535784eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079259; x=1796684059; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796079261; x=1796684061; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FlG8AIZAWRukcBJO3tGSMFh93CCV+EbMJEvh7mcy16k=;
-        b=bk01dNfG4OinFvgjhun7CZ052RBrjcMzcRnDe42ygZ5QPGzZBHikjcsY5WxBKlFSTi
-         gE6Dfo+1j/BEx9GkDDBRFTjsjDREXxFkybwB6Ol+89Bts/vzjLQqcbyNXa/KyiSZ/iJv
-         RLW/ZsAkZLJgUSltmtBma6sPNrYfxjTWb97ZFnLr97naU5l+TWt5FDIQc2aSFdi4WvvC
-         OaxO4fvO5UUWKgS6xW1Zzc5jVdoUvLiQIo6hDE/uCpsnCL7qrq//DpIu9s39AtmU7bS7
-         0AOAL9kUmrcrhuYT739dAtPALSBRF58vz7TGVW/lYVeX8R50kZE4wuvQwu+W1bo5zUil
-         3jgw==
+        bh=ooQPWoKhbJCn1xD+KMhFGFYVwMGRhMdPi2Fe5RC3xHk=;
+        b=Q8PGWhnCRBwx5GdwBzX1D6vm8RlKGn5C6D2GChlns6tOdNQo97OHt7rtfhjyiFt/uR
+         i4vs1Yl/JdYtMfaBuOn7jOMrMIixgiZ2Si2bqkbQHgQD2cvnVliG+x2eGnCsvi1+p0TX
+         Lx8F2hEyPTf4pz2O11i23KDskwtT2NthWatOOWpYP8XdITYPiT5RqYsNrEmHQapp5+YK
+         7WOmc9lnqZetqmLZLVdVvgKRIMvJAjePGG/8YxBCekWqB2awLc9z/KxWuaGTiv5QQV9D
+         +fkxEZblB+lT95DYQAN/As4tfqqJjfo9poCimb7l1gnkcsjFSEPmr80SzJArDd5yl/Ka
+         r32Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079259; x=1796684059;
+        d=1e100.net; s=20260707; t=1796079261; x=1796684061;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FlG8AIZAWRukcBJO3tGSMFh93CCV+EbMJEvh7mcy16k=;
-        b=b4r6/aZh//YlQ85fFu+EZ8/rmFpxECUJU/gSvf1MaewP5TEgdkday5vy5vOs1hI2cg
-         FguIf2q59S05J73/gbkwNVVkTR97Y1LLBmiTztIfrRFhQJ39P6NdcGhUk80iLj8OsdXP
-         3iiZVFZv61wKgrjFsP5zJelPgWgEUfdRzpG1Kdq1TSuXQAFpHmEhnhYgMlZ3alK66jxC
-         imhKcDjFk2EcUdU+5WRdGKRj5NkoQfm9UvGe5AX3qRltkvXOAs3tXiaoh1BsT7MJ0Wxi
-         C5DfqJQCKsLd79wU+imC8qW3WISmKsVSLYr9PgXNoJiUiQpv9q50aoiPp0oURDabUkMA
-         wXIg==
-X-Forwarded-Encrypted: i=1; AL+hErGfOOr98RCJ+JzMoD1Z8MiZxRgH1v908xeW9if1cIgb+xsWz8x5xcETK0kPpxhlTp1HAO2RgroejiE3zGQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UNBeuOKJWatVWfXTUDN1fGDV8o8FZmuTs/U6bf6JCoi5CP0z5
-	TNAAYDWF03jKCFRA0URJsPRZK5sWoO3lSpjqfQlMjphXXBERdUz2QgnrlLMXYaHYgwfX0CPOfHZ
-	OepksfCtC2w==
-X-Received: from dycnn7.prod.google.com ([2002:a05:7301:1407:b0:384:71f1:1227])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:5994:b0:386:a915:8b97
- with SMTP id 5a478bee46e88-386a9158dcamr33170425eec.27.1796079259012; Mon, 30
- Nov 2026 14:54:19 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:06 -0800
+        bh=ooQPWoKhbJCn1xD+KMhFGFYVwMGRhMdPi2Fe5RC3xHk=;
+        b=oZrH+USZO9VYPNid9TMdejy0cp0RnZ2OUtjAHi+/4XcBKke0wTy+cYhMQ6fR73fyR8
+         QjsmA4QLsS+BTkGWe9iaKTX4q3HBx+OGqkwPMXi3vUUoEaw78ZJ61Kkw7ELvDoNI708j
+         ud8nuNO2lXgRasXDWhnXIt4i0MLyq/4o2q0pcEkbxQxe6hTSllzVgqGNXDsYYMu8v+yw
+         gv2keu+ChlV7YmHPov0Cwoh4HtypegPacB2KtsQxX5fqSneJ90KSeMnuUDoGDCjw4VN2
+         bkQW+5j2/WM+P1fJ5snUImDPMxE6b2DUCAxM2RdK20qE8R+oIgInp3UDUjQ9dRIIo05e
+         j4Lw==
+X-Forwarded-Encrypted: i=1; AL+hErHbYzyZrxP/MH+/Xhj3JtEZxO/3UgRSnKkwQkEUDBx29Dbo+cSg7esQV5/PdMFK3vCEMvS11Rsk2/SX32k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HXDsJ5SDUO0ClGkfoItU9MW3Nf61i9gNenNOqJjV4ZWSVqBgF
+	iPxNBlspTWV++yx+bpKKn/+VeO4EXXOSAcEaxwFsKtzk5S/H/6t4cmGKQ+/eEcGc43EyHUWLT2z
+	KQoSFqKhqwA==
+X-Received: from dydd28.prod.google.com ([2002:a05:693c:61dc:b0:380:d132:ca9a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:f14e:b0:386:d917:8d8a
+ with SMTP id 5a478bee46e88-386d91794ecmr15639567eec.27.1796079261083; Mon, 30
+ Nov 2026 14:54:21 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:07 -0800
 In-Reply-To: <20261130225410.98349-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,13 +81,13 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261130225410.98349-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225410.98349-3-irogers@google.com>
-Subject: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Message-ID: <20261130225410.98349-4-irogers@google.com>
+Subject: [PATCH 3/5] watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
 From: Ian Rogers <irogers@google.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
 Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Matti Vaittinen <mazziesaccount@gmail.com>, Lee Jones <lee@kernel.org>
+	William Breathitt Gray <vilhelm.gray@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 
 watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
@@ -97,27 +97,27 @@ try_module_get(NULL) succeeds without incrementing any module reference
 count, omitting .owner = THIS_MODULE allows the module to be unloaded
 while the watchdog character device is open.
 
-Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+Set .owner = THIS_MODULE in ebc_c384_wdt_ops, found with Clang's
 require_explicit_initialization attribute.
 
-Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+Fixes: c36a483d8007 ("watchdog: Add watchdog timer support for the WinSystems EBC-C384")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- drivers/watchdog/bd96801_wdt.c | 1 +
+ drivers/watchdog/ebc-c384_wdt.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/watchdog/bd96801_wdt.c b/drivers/watchdog/bd96801_wdt.c
-index ce93a900b0be..38d14b22b09d 100644
---- a/drivers/watchdog/bd96801_wdt.c
-+++ b/drivers/watchdog/bd96801_wdt.c
-@@ -94,6 +94,7 @@ static const struct watchdog_info bd96801_wdt_info = {
- };
+diff --git a/drivers/watchdog/ebc-c384_wdt.c b/drivers/watchdog/ebc-c384_wdt.c
+index c80a28b09de0..e931f43bcc3f 100644
+--- a/drivers/watchdog/ebc-c384_wdt.c
++++ b/drivers/watchdog/ebc-c384_wdt.c
+@@ -78,6 +78,7 @@ static int ebc_c384_wdt_set_timeout(struct watchdog_device *wdev, unsigned t)
+ }
  
- static const struct watchdog_ops bd96801_wdt_ops = {
-+	.owner		= THIS_MODULE,
- 	.start		= bd96801_wdt_start,
- 	.stop		= bd96801_wdt_stop,
- 	.ping		= bd96801_wdt_ping,
+ static const struct watchdog_ops ebc_c384_wdt_ops = {
++	.owner = THIS_MODULE,
+ 	.start = ebc_c384_wdt_start,
+ 	.stop = ebc_c384_wdt_stop,
+ 	.set_timeout = ebc_c384_wdt_set_timeout
 -- 
 2.56.1.839.g22a8290db9-goog
 
