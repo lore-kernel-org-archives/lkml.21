@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036673;
-	b=QZgBeZe+hzCHl9pn6t8TIdqhZWAQoRv4dNwNXxdC7fgLMDLCpCKo+gAL2NGbdQE/VECF
-	 MkenTHBJRrT57W6VChhUc9BRxIGJ9AXRTFgR7lFMs/JyAiIOFn6dm3YKYm/BpFng5y60y
-	 /DqY3ELZD4WUhofRKeypwsZ0CPJCfRRc1inCvCjppIav211SlAYaJFtyYPZhyRAWaxRxn
-	 IdyaSjAIzWAMRCyNrBenk8FrKPE1VHYZ4yuAZTYZHubPRAq9+JtvFZ5BXVankxSfqgdRe
-	 dM7INkiD2M+bUZx93XKC3PhGFZ0PXMU8faJnIWIdP21l/3hb1YntaQK++uH7T1WbNhA==
+	t=1796036680;
+	b=IDljdfVzSunT//nigkY6/nWIXenEOveF3pTd7v+oOkws2CeSsuWImEDpqH3pAxFKHBY0
+	 AvWd6RXWJ+ZlunTYgqfA5pGwoRqceQbz7h5mCIsl83LJCpaLMlAC6JZrDveO3LuCai4B4
+	 yHCKr3MRZNcygxG5xgByd5o2b8ZmrZEpa/fmOlQWR6LcfcLE/gHKFRoN5P/1x50Dt2sla
+	 cv7he1/HKai1+ZtyVvhMEM/Jot+uM6xdUfzYs3vIe5f3uL73fALDain5iLHCPfve0FfnE
+	 3U/x0aH9+zn7ZtD9vwAMmuy560PES73vMcw+uaJcZqVOnJbkGsYmOJZPPgog1ipLlkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=pXZWG6L93v7LzAG+eL4QjSOSmiKFme3u8iGYn78Loj4=;
-	b=DOzVO5gr+J0oOhs6fAa3ECHoGRqOnXspNqcxPnNKZ9AJs4d/EnHYXihQ+0hYuQ5fSQJi
-	 umC0kBzXNreDIBx6dkEek5EiW89qrti2JfqVbiEWVHKEJvJaVEAkCBlLXk+rP4m7OsDXk
-	 k71yWDbAXwAm/dfxEB5GV/g7m3QHq+uFWl0Thkmw0kTbefzqPLWvBfFi8n4eny3RdbU9V
-	 LBK1j+CruWLaXO21JA+CIfPvHMlD9g5f4wYYo3q2r1yUyfzc1MOn59Ovj4G+x2D2RbeJd
-	 LETESR8OnN17XmzTU0kyGUoig2CoFnwyY5ADXvwAad+GfRouZoB2LEYKOgC5IYWEHBw==
+	bh=B+g57B9+QG6D/l4+vxc7lfaHcaHjhUSvyQ9jkxBipgc=;
+	b=Ne33dcMoNulV10TggGQLtgxiQuqe15wj1pdOOQcoz0VLwZGIKCEHT+ipxPE00ZEEAoT8
+	 H2TyPGXD+g7n3xNESOIx7PFyec6T/tiC+CarOFp2sHtYMHDKg8fCtiGiLrZjg9LFv9hi1
+	 h3PurqVOpa2yD0ImLOmlrkV/5HBcjlsC0E+V32t0kqpK8TZe4cnbfBQjJfAxAYJk6+ZXl
+	 X0dB+ZaEwm35tIZMalTCoIGfdrx48Sn6a97kGn0ONj6B4fxfRpWmCPv+AEOX7edAGtmj0
+	 t034xmYKhagjelcGPsKhPpIJv0aCx1kPZnWvgs9f4lZV81XDm/OzW+FwmllFVoOv8sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgfaSwGB;
-	arc=none smtp.remote-ip=209.85.221.178
-Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oJHZRZqc;
+	arc=none smtp.remote-ip=209.85.221.177
+Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E61A606A685
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E61A606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAB6606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BAB6606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgfaSwGB
-Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5eac6c5f927so4094191e0c.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:04:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oJHZRZqc
+Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5eac7220e9cso3981306e0c.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:04:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796036672; x=1796641472; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796036678; x=1796641478; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pXZWG6L93v7LzAG+eL4QjSOSmiKFme3u8iGYn78Loj4=;
-        b=JgfaSwGBURJnNhQDIsXUFo+/UP9L005pMgGjwo2UocVmUbZFQNK1y4Lv2rgRgi9aPN
-         8Uzt055psaq8yjvNkPgyL/BJMQkKZYwpFbj4NA/C+J9HcEN5yENfSxqwQZzb81Z9ALOH
-         sjP1qQpln/fGGIuM294ejj+6KmUxTfxGrArCSbBcjMZs1AcSai4h0BApgDC+FTPXRX0A
-         UlyJ/txmH2lVkmBshZdOSREQjoJVOW+iGESsy0uuFDVCT1f3SzxVwyfsLM6T26O8Rnnp
-         oR8Gdt9PToi+0pCdhpEYSgW4A7iShEbLi2wKsnPTu3Pylxwjz/OMVOcT4iYaujtlIRXj
-         xcsA==
+        bh=B+g57B9+QG6D/l4+vxc7lfaHcaHjhUSvyQ9jkxBipgc=;
+        b=oJHZRZqcRjILBPZB6ifI9IbCmCwFSiU2UGcZDwARFAJf6Jeh7mVACuEKh6h2NOOS4X
+         Da472rBqPYgGlJNdp4Ww93YJZyJOkcwoToHPrQ/SrS8OaqgtGcEC3UrVUUzFMrqhPdZX
+         BEr9L59j4clnPGBWdC8K9vD/0RN+deuxMyILq+CrhLHwpmTOgl7iu1cktAz8Zw9aPSfN
+         Uaq5Hogw3sEIHqowepiSSjFQvjd3ZT6qACUXjXfmdzX5TMfhKOCO+LBIQB6FMG9cA/ch
+         mDtaeOqiy1bAp0HSV6xhjMkc9yJ09dMbepdmGqxXqoqLt2E3T2Hxx/xDK+Sy/AHbUhAe
+         K56Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036672; x=1796641472;
+        d=1e100.net; s=20260707; t=1796036678; x=1796641478;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pXZWG6L93v7LzAG+eL4QjSOSmiKFme3u8iGYn78Loj4=;
-        b=tlHYhnk1qFMCmnQuQd3uyWyp9kQ8eIxlvFbI1QR8Y5Y3LhB61DYJDt3tRooY2E6S57
-         O+3aydsOIR3+gkQ7cmV+oPMp2GRFP89HLT2pHbfyFxXOIQNHaNF6HgGXtg2i9u5s5T+H
-         zyH3LVdzWEhw4ulE6t33VSSTASCIubi1oHPYysYuaHl5hYoRHh/rvGabwJ2lwAPUcQJE
-         dVKK/lDpRdu7P4a1L2InKo0h6Gdy0c0MTrLGL0ueqJ1OjoKup1vX7z9semkw6RF9d2pJ
-         4csxjk/Y/wy/zmqG53e0U5TLCe61d0JmvOEDFJMgAEk76F3HuYb0aJJU5UMifKO+mtDp
-         1etA==
-X-Forwarded-Encrypted: i=1; AL+hErGu3OdBN8xeCnw7Lpnm91WMPPwRMjLVNOwCIWEIGqR0LPObpfPPTb2qgJnjwTXqrGHziFb2vhZATcoxmRw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lp0td1Jz9Zm0SIKLMqByCxxxfTovqrCw13KxuhUXQexppuehm
-	GfY2kejvFs5cUowDcXv+hDBYazRnxY9dvx6cpYkHAYHHAHce7iaoHBY3xZJRX0X2
-X-Gm-Gg: AZFdTZfRqigY/Ks+5/gW7ZlpiwxVTtG9k1z7Y8BgQsFZueRtR6lLJO77Gvc/oFhF8rE
-	0FXQvBRs0u5thUva41Yn0CwQ6IjGCtFfnAkeUnA7A2SmJ1ZFTDkfhUqUSyU400qjjvh5EBEq+aJ
-	aG3jldOf+JWPG4XHZ5mRUZI8qbfAnhKVMSbabKx1ZOCZf2xkb9g355GkA/QSKv01ppoB5Ng57rc
-	H3uA9DQPVWQn1LSqtcIZquEUhLOzsJ8BAXFpBygOFngzD3wakYaNw98UMVjBG6dFwLulf/EJZGk
-	kpSCGpQfKTx3D5ykEvjBOeB4PxoM4sh7/mpIbwguR7FsGDq2vHWopRsxuglbFdCJcYwbQXgjlnY
-	E75fz52T6GPBblPzOiojgaE9oLkcosSwaqeJ4NIEd40HlHTt2WeX6yqotT5fUovKrzx5J+BSFZQ
-	OFPQUGesFtOs3a09CKmNy8KzC5ubcfauEOHnm4qMhUrae0xrgFf10FtYJsfZfFkd+iIyBalwL+X
-	AXVJjlnZ9MyDsrLh4gY3Fj8rV+7YBM8qCJGu0lx1HHiBA0LdFvAJ0SDfoRYGVsTiiBtwIAdH6W7
-	4+22MFnmjQ2Hcll/J+oWzD0b1wLvkwUXShM=
-X-Received: by 2002:a05:6122:62b1:b0:5ea:b04a:cefd with SMTP id 71dfb90a1353d-5ee8aea71dcmr18754006e0c.7.1796036672409;
-        Mon, 30 Nov 2026 03:04:32 -0800 (PST)
+        bh=B+g57B9+QG6D/l4+vxc7lfaHcaHjhUSvyQ9jkxBipgc=;
+        b=sDcmRK3vN+ZcpEC9xfB7TdA51RrH/ZVn7OJp2Bs2Q66JP+qXE3nB0oB3ejkitJ5B38
+         UpC0skbVk95fv54n4atbSIEMKSOaKbkMdeyEDrDpDIOMI6TdveWyte0zNEt/t5xRYT6E
+         YY8WjYca1TiamtYudSVthVGuQr3ksD+W8s0YSQsnEmq2xyl6uCXSXxZ7lyrnOh65HIvw
+         UEbSjhRucCK7C+pUNRS7FYW40IQ4bWiwW1DZUsXpqnXzTfUXO3L6Z+e9Egi6cDBfQF5f
+         jlSUt5gkrKJGD5g4mnoYkvICNUJ2WLw/o3XACyALPdx6kYLuGBCrPsZ1zqBqYY+Nypub
+         RxRg==
+X-Forwarded-Encrypted: i=1; AL+hErFVyv8RhfvndcYvEh5M4mtMXbPKToF+AttDviiHHch8fflokwnReKT5b7JMsresIk8955lDR9gY2hqe/Is=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FPSbWkHBLsvbliS3SlhbKuo1e9QuhdjNcaaFMoY3q6vAcx8+f
+	o8Ujw3bJ5N4jXwdOlWld0msWB6Gu2U2tgcG5LwFHqpbzDYksTdp1cmSL
+X-Gm-Gg: AZFdTZcQO4OkEjqTV0CcC4lk3BOPsmre23X+/8fkDya/qmJH1BBA9DciQRVIrfBINvM
+	2UEZbYsx11tDkyNjWeFXvsmf2HDrX0ia+3A/sTj0vd1gOOncT3Ox1sVYF7Ii4XxHaGpteyfPfmL
+	18jh+uNaNkwC5YUYciShjpJinCaCtXNik5dGQtH4VrHXiSnl//Pcwy2qefkX8LeWFpl2+mj6cga
+	W6KyJ9dtm4Ij9LKrsqR76CmN4YujCaPfa2mA0t7wdk802Vj9MT+IqHu7KB4MloQfoyNfLLyN8fr
+	1/dcuRD6kqs8d9n27ynhD86WiReDZKmVRPas0eqNm40Tr+JVFmIpegTqPf3Nf9kA3SnyqGuZwF9
+	7WHeLGwKcd8htR0k2RBh1bfYi2sBEBBVL7XVqm515Fgx06nYhfIJHNeH4MxTqKieMT9b3CMlwR3
+	kmCA9nuhtpO3o980aHo2mUZSMNbnywr5o8WqAEjdkuxpTWgBecYOUAiJuE3omGIBIfaHS3ETEZ8
+	bpqPGR0t60qKzaI/+0NDrro/gvx+O2ahNQ7PSgkalFa7BUCS6a/FVI8theSV7piMBxQtecdPzgX
+	/rTUQ1g/DA9NcI9JClsauIMQao/q7OcDKmU=
+X-Received: by 2002:a05:6122:7ca:b0:5ea:fae8:e69e with SMTP id 71dfb90a1353d-5ee8aefbc08mr21024469e0c.11.1796036677913;
+        Mon, 30 Nov 2026 03:04:37 -0800 (PST)
 Received: from [127.0.1.1] ([2804:1b3:a700:1033:3e5f:a53d:1122:b984])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e0686b1sm34636961241.10.2026.11.30.03.04.26
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e0686b1sm34636961241.10.2026.11.30.03.04.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:04:32 -0800 (PST)
+        Mon, 30 Nov 2026 03:04:37 -0800 (PST)
 From: Leonardo Costa <leoreis.costa@gmail.com>
-Date: Mon, 30 Nov 2026 08:02:46 -0300
-Subject: [PATCH net-next 4/5] net: ethernet: ti: am65-cpsw: Add PCS for
- 10GBASE-R ports
+Date: Mon, 30 Nov 2026 08:02:47 -0300
+Subject: [PATCH net-next 5/5] net: ethernet: ti: am65-cpsw: Enable
+ 10GBASE-R/XFI mode for J784S4 CPSW9G
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-v1-aquila-am69-add-xfi-support-v1-4-d2a3ca4f284f@toradex.com>
+Message-Id: <20261130-v1-aquila-am69-add-xfi-support-v1-5-d2a3ca4f284f@toradex.com>
 References: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
 In-Reply-To: <20261130-v1-aquila-am69-add-xfi-support-v1-0-d2a3ca4f284f@toradex.com>
 To: Vinod Koul <vkoul@kernel.org>, Roger Quadros <rogerq@kernel.org>, 
@@ -111,166 +111,37 @@ Cc: Matheus Barbosa <matheus.barbosa@toradex.com>,
  linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org, 
  netdev@vger.kernel.org, Leonardo Costa <leonardo.costa@toradex.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036644; l=5726;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036644; l=986;
  i=leonardo.costa@toradex.com; s=20261001; h=from:subject:message-id;
- bh=sBTKx+zoPMH/xG/dB8umcxh7knGN17E8WRAQP+gC2mk=;
- b=Tf8c6cRJIDPiWhIjO2x0lmsY9ZOMeotusyWfIgDCoS7wVLwnXAXnsDYve6Rshi7QZEhlkPdNc
- MivJWor+sEUD2lwwfuVVGT2gldGHGFGeMdkzO/JUeItFIou6VfWcmap
+ bh=sfXiKMjJDPdO4rCnQ3Fzcb5U9yDy/J53gE5uaK4BNiw=;
+ b=UDpkI6F2guUg5b1YZfE34qSnOfv14J69cgq82Nz08QbyJa9H/EhvdIVoSkiJ286/Ol/ylxlNE
+ QLaDjsKey5EDRs5e9ErKUSHmaX/TRdPeI7QKqh25/VJJc6xeOMth3pw
 X-Developer-Key: i=leonardo.costa@toradex.com; a=ed25519;
  pk=4xvoVLDt+NxIz9D8BJHhT0fD43Ig6XgSDw4jRN/gHzk=
 
 From: Leonardo Costa <leonardo.costa@toradex.com>
 
-phylink manages SFP ports in in-band mode and takes the MAC side link
-state from the PCS, so without one a 10GBASE-R port connected to an
-SFP+ cage never comes up.
-
-Add a phylink PCS for the 10GBASE-R PCS (PCSR) of the port, reporting
-link up when the PCSR receive status has block lock and no high BER.
-The PCSR has no interrupt, so the link state is polled.
+The J784S4 9-port Gigabit Ethernet Switch (CPSW9G) supports 10GBASE-R
+(XFI). Add 10GBASE-R to the extra modes of J784S4.
 
 Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
 ---
-
-Running sashiko locally, it pointed out that the
-AM65_CPSW_XGMII_PCSR_RX_STATUS_REG register read in
-am65_cpsw_pcsr_get_state() may need to be done twice if the
-RX_BLOCK_LOCK and RX_HI_BER bits are latched.
-
-Checking the CPSW PCSR registers on the J784S4 TRM register map, these
-bits are not latched. They are marked with "R" in the "Access" column,
-while a latched bit would be marked with "R/WC", such as TX_FAULT for
-example, which requires a write to clear. A single readl is enough for
-this case.
----
- drivers/net/ethernet/ti/am65-cpsw-nuss.c | 64 ++++++++++++++++++++++++++++++++
- drivers/net/ethernet/ti/am65-cpsw-nuss.h |  2 +
- 2 files changed, 66 insertions(+)
+ drivers/net/ethernet/ti/am65-cpsw-nuss.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.c b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-index f04ed95ba2ca8..c49e3db7f5852 100644
+index c49e3db7f5852..6adf4c6a8ab72 100644
 --- a/drivers/net/ethernet/ti/am65-cpsw-nuss.c
 +++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.c
-@@ -45,6 +45,7 @@
- #define AM65_CPSW_SS_BASE	0x0
- #define AM65_CPSW_SGMII_BASE	0x100
- #define AM65_CPSW_XGMII_BASE	0x2100
-+#define AM65_CPSW_XGMII_PORT_OFFSET	0x100
- #define AM65_CPSW_CPSW_NU_BASE	0x20000
- #define AM65_CPSW_NU_PORTS_BASE	0x1000
- #define AM65_CPSW_NU_FRAM_BASE	0x12000
-@@ -85,6 +86,10 @@
- #define AM65_CPSW_SGMII_MR_ADV_ABILITY_REG	0x018
- #define AM65_CPSW_SGMII_CONTROL_MR_AN_ENABLE	BIT(0)
- 
-+#define AM65_CPSW_XGMII_PCSR_RX_STATUS_REG	0x00c
-+#define AM65_CPSW_XGMII_PCSR_RX_HI_BER		BIT(31)
-+#define AM65_CPSW_XGMII_PCSR_RX_BLOCK_LOCK	BIT(30)
-+
- #define AM65_CPSW_CTL_VLAN_AWARE		BIT(1)
- #define AM65_CPSW_CTL_P0_ENABLE			BIT(2)
- #define AM65_CPSW_CTL_P0_TX_CRC_REMOVE		BIT(13)
-@@ -2160,7 +2165,57 @@ static void am65_cpsw_nuss_mac_link_up(struct phylink_config *config, struct phy
- 	netif_tx_wake_all_queues(ndev);
- }
- 
-+static unsigned int am65_cpsw_pcsr_inband_caps(struct phylink_pcs *pcs,
-+					       phy_interface_t interface)
-+{
-+	return LINK_INBAND_DISABLE;
-+}
-+
-+static void am65_cpsw_pcsr_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
-+				     struct phylink_link_state *state)
-+{
-+	struct am65_cpsw_port *port = container_of(pcs, struct am65_cpsw_port, slave.pcsr);
-+	u32 val;
-+
-+	val = readl(port->xgmii_base + AM65_CPSW_XGMII_PCSR_RX_STATUS_REG);
-+
-+	state->link = (val & AM65_CPSW_XGMII_PCSR_RX_BLOCK_LOCK) &&
-+		      !(val & AM65_CPSW_XGMII_PCSR_RX_HI_BER);
-+	if (!state->link)
-+		return;
-+
-+	state->speed = SPEED_10000;
-+	state->duplex = DUPLEX_FULL;
-+}
-+
-+static int am65_cpsw_pcsr_config(struct phylink_pcs *pcs, unsigned int neg_mode,
-+				 phy_interface_t interface,
-+				 const unsigned long *advertising,
-+				 bool permit_pause_to_mac)
-+{
-+	return 0;
-+}
-+
-+static const struct phylink_pcs_ops am65_cpsw_pcsr_ops = {
-+	.pcs_inband_caps = am65_cpsw_pcsr_inband_caps,
-+	.pcs_get_state = am65_cpsw_pcsr_get_state,
-+	.pcs_config = am65_cpsw_pcsr_config,
-+};
-+
-+static struct phylink_pcs *am65_cpsw_nuss_mac_select_pcs(struct phylink_config *config,
-+							 phy_interface_t interface)
-+{
-+	struct am65_cpsw_slave_data *slave = container_of(config, struct am65_cpsw_slave_data,
-+							  phylink_config);
-+
-+	if (interface == PHY_INTERFACE_MODE_10GBASER)
-+		return &slave->pcsr;
-+
-+	return NULL;
-+}
-+
- static const struct phylink_mac_ops am65_cpsw_phylink_mac_ops = {
-+	.mac_select_pcs = am65_cpsw_nuss_mac_select_pcs,
- 	.mac_config = am65_cpsw_nuss_mac_config,
- 	.mac_link_down = am65_cpsw_nuss_mac_link_down,
- 	.mac_link_up = am65_cpsw_nuss_mac_link_up,
-@@ -2633,6 +2688,9 @@ static int am65_cpsw_nuss_init_slave_ports(struct am65_cpsw_common *common)
- 				  AM65_CPSW_NU_PORTS_OFFSET * (port_id);
- 		if (common->pdata.extra_modes)
- 			port->sgmii_base = common->ss_base + AM65_CPSW_SGMII_BASE * (port_id);
-+		if (common->pdata.extra_modes & BIT(PHY_INTERFACE_MODE_10GBASER))
-+			port->xgmii_base = common->ss_base + AM65_CPSW_XGMII_BASE +
-+					   AM65_CPSW_XGMII_PORT_OFFSET * (port_id - 1);
- 		port->stat_base = common->cpsw_base + AM65_CPSW_NU_STATS_BASE +
- 				  (AM65_CPSW_NU_STATS_PORT_OFFSET * port_id);
- 		port->name = of_get_property(port_np, "label", NULL);
-@@ -2848,6 +2906,12 @@ am65_cpsw_nuss_init_port_ndev(struct am65_cpsw_common *common, u32 port_idx)
- 		return -EOPNOTSUPP;
- 	}
- 
-+	if (port->xgmii_base) {
-+		port->slave.pcsr.ops = &am65_cpsw_pcsr_ops;
-+		port->slave.pcsr.poll = true;
-+		__set_bit(PHY_INTERFACE_MODE_10GBASER, port->slave.pcsr.supported_interfaces);
-+	}
-+
- 	phylink = phylink_create(&port->slave.phylink_config,
- 				 of_fwnode_handle(port->slave.port_np),
- 				 port->slave.phy_if,
-diff --git a/drivers/net/ethernet/ti/am65-cpsw-nuss.h b/drivers/net/ethernet/ti/am65-cpsw-nuss.h
-index 7750448e47468..df2a6ef866ee4 100644
---- a/drivers/net/ethernet/ti/am65-cpsw-nuss.h
-+++ b/drivers/net/ethernet/ti/am65-cpsw-nuss.h
-@@ -38,6 +38,7 @@ struct am65_cpsw_slave_data {
- 	int				port_vlan;
- 	struct phylink			*phylink;
- 	struct phylink_config		phylink_config;
-+	struct phylink_pcs		pcsr;
+@@ -3566,7 +3566,7 @@ static const struct am65_cpsw_pdata j784s4_cpswxg_pdata = {
+ 	.ale_dev_id = "am64-cpswxg",
+ 	.fdqring_mode = K3_RINGACC_RING_MODE_MESSAGE,
+ 	.extra_modes = BIT(PHY_INTERFACE_MODE_QSGMII) | BIT(PHY_INTERFACE_MODE_SGMII) |
+-		       BIT(PHY_INTERFACE_MODE_USXGMII),
++		       BIT(PHY_INTERFACE_MODE_USXGMII) | BIT(PHY_INTERFACE_MODE_10GBASER),
  };
  
- struct am65_cpsw_port {
-@@ -47,6 +48,7 @@ struct am65_cpsw_port {
- 	u32				port_id;
- 	void __iomem			*port_base;
- 	void __iomem			*sgmii_base;
-+	void __iomem			*xgmii_base;
- 	void __iomem			*stat_base;
- 	void __iomem			*fetch_ram_base;
- 	bool				disabled;
+ static const struct of_device_id am65_cpsw_nuss_of_mtable[] = {
 
 -- 
 2.43.0
