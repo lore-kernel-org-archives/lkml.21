@@ -1,97 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796055159;
-	b=mIMWoCtIyDhJSbihXmijXbWF6uQhFdQG6jwXEk3vll4CBpk2Mcozrm1pHSrfKfVWzog1
-	 F8Bi+nGitLirj7WF9792T+VpMmjYilsBe7qzTVGgldCs7H1qh4fVcwX4dbzVB0TiLM8sp
-	 Z6J2iOTfxp7TMMA83WY3/XMG0mnOgrkqTC170DTzaJg2X9sEHdhEWiGHZ06NXsD7moCjt
-	 dNohl9G2X+pUNrdVNlyI8PFnOLYMm0H1WW+ISFiKeb4XluslNaEP4qjGXFdpSufejxHkX
-	 IRtfiyYwQU0AmiYc4TFrfXy0EgL6ClS4ahjBZNhdQ+6Lyxs9PJYb4+8rLbXYhwnVIHQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055159;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
-	b=U3aH050AgYHDVfuupcIHOp1zCAHIEl3b49a7jwi24gVFgPYS5/mcGyJDCIeO9YmDpUdj
-	 +Krgn0jNTQTF9g/K6xJB2264g+bXthbw65npHQfz5XvSKmNtsp3830orFqZocNdbgkc0q
-	 OhpfySezo7ZmpX1CCm4GWqns5hjS8abDTF5zCZmHlpDhiqWS8mRUHTxuxXBvTPCmQ1MX/
-	 Lw5/wxt9fnjpMFnN06uWSD2Y+NPcAbUa2lS4/hgNqMWonbfXvCQDyv06TYlaVB97abO+D
-	 ALQNHBGtxCtW7LZ8aSqB24C0q+K4uwIULO1pTnWc3l+XtwTIPTzWBbOHIaqPexDsGOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YXIFJeax;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.55
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011055.outbound.protection.outlook.com [52.101.62.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796055189;
+	b=oJLNkBbvgV3ljnXtZZORo9NKz+y4FcXYx32fdal3F6uVOYqSlhAzkxVxLC/bZszKHguZ
+	 K8zSeGnx/KOelFYRQ10+Gdu5Cd1QYDv2yg7Op94y61vsv59v8258KZwyb/dj6wJ02Um64
+	 FZfyd/uFvizIQ1P98G9NI19dszJQmuYKQ/cDeEs5c6REceKuEi5V4kpxOV2h6yZfJLwJd
+	 6CVa6ShOwGB6a8XZ70Yehlskf2QosTsw9AnOYG65b+96HunGcmtEBZe8GSR1bkfUDiP06
+	 sCGTvC8GXBP2nM9boebEwvZTFeQ2QQjMSTXvS52JUUhqScdoiPn849QggSSV9Ha1E9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055189;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=5Yd636lwXHBN1Hn+kcsK6fThao813DHUMXkiKCydKuU=;
+	b=twEjQxxzeNRfPGMSCiiDXrVTod2M5R+gtCSeU2+yb0EdhaGSgMCJZdzzEFWt2bO0vbRx
+	 qHRHGi0M/VsimOnBIVddFqo4kZoGhf6lDpUVNjaQfT3ylIP9ySiZLQxydMqh8A/7D3Jq3
+	 2vZZ5HE9O6nPDGbMX2Y8WHQdAOjVI87ls0MgN7/j952PuT2KPyNo3UqVgNkwB82szAZDO
+	 9znPYZ8aRKMNAxUPaAQvImnbRJYL6KgQHTb5JbOSgmlLUWq7PRiByrwu714KFpXbOKpgm
+	 LyqTkiwa+t8D3+yMjMYQG1LRqOsSo26VNaelyW0NuULeDMFQ5fCFGubCsnU/hvnt/OA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NXl2M3mt;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C4C606A31C;
-	Mon, 30 Nov 2026 16:12:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C4C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C94606A31C;
+	Mon, 30 Nov 2026 16:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C94606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YXIFJeax
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Y3Mf4TSGb29UV18EU1uepKSSlWpd6HaZjfC4MbfHN9sQO7r3zAuGPS8tdwhxCzep6FXUyNK4ievaKccIAH59MYRihCnKixxKNLSkkPXtrQV2CZln0n+0gEj3AyIugpIkFywF0jyToGdAqBB/PWrLCCVEUmOxCpPpFBmIoEXC5vVbHM2erd84NA+guCDE8GvRIU3OamVm5leDLqidwP7NM5sI4nSeJHt27eVNkGAzbYCJ+TwNWnBzRntaOoQFTYLK0G7nUsxoyh1XMDlTw3tBTf7c2HX9rpiYzCui12mFQms7wiRl/XhJhqIt5umRuQB/bMzPF6SO8PU96mJBxcTv4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
- b=JHZYux3VI4DbeZEkNKOGPAlQtL/c61Vdvo+4isf6yCLvU3nQYDSEK7YqeZa/ocMkUGwG0vwyTAKPs8cVYcrnd0xPSfCTo2ZRSJLU8X6jr1e7OGu/OTA8jcbA29KB6haYz21slHb3GBYMEEWYM34ir3gXzGEdj5g5MfHRBorAaa4MPmFL6iVttlIWIolMH2icTpMaAi6DiWd4Sc9vj+Q4RaYuTgd+5zYst9bOndwnsXvc4+mgjqxdCsOCpz5STZw6hGrzGnZJTIlLOiKacUexFgax2/zR7IOQb7hM8kZE3doh+y8a5UvXoQY+3ObaQ4qVgfP/V3+ZGKNXnrGwYod8Tw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
- b=YXIFJeaxKSWFejJ/vFMvjuBV+/5Kev99ymcJj0ftMucJox2YvP+lisqhXX1IgtLrsyMSVr7fVulq9JhvZ0Fohar0SOSkGgU1wxHV58ssDFnrejmJc1I2TIvayboTpUj8E6OXBLcqy0OqQTorznQglNX6eHu/UJwOlak8CLR2Q8o=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB9174.namprd12.prod.outlook.com (2603:10b6:510:2ed::9)
- by DM4PR12MB5770.namprd12.prod.outlook.com (2603:10b6:8:61::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 16:11:24 +0000
-Received: from PH7PR12MB9174.namprd12.prod.outlook.com
- ([fe80::eaaa:b430:ba9:5dc]) by PH7PR12MB9174.namprd12.prod.outlook.com
- ([fe80::eaaa:b430:ba9:5dc%7]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:11:24 +0000
-Message-ID: <1fb3be35-376a-4485-aee8-30c8d481c081@amd.com>
-Date: Mon, 30 Nov 2026 10:11:21 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
-Content-Language: en-US
-To: Moncef Mechri <moncef.mechri@gmail.com>, irenic.rajneesh@gmail.com,
- xi.pardee@linux.intel.com
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org
-References: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
- <5a9fa09a-47b5-4891-8f4a-9b9a1a9027ce@amd.com>
- <CAJAFLDG+yVw-mEotMH6SLx0Ca4+oheXVg4N2qqNWTWF1JGhbOA@mail.gmail.com>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <CAJAFLDG+yVw-mEotMH6SLx0Ca4+oheXVg4N2qqNWTWF1JGhbOA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SN7PR04CA0031.namprd04.prod.outlook.com
- (2603:10b6:806:120::6) To PH7PR12MB9174.namprd12.prod.outlook.com
- (2603:10b6:510:2ed::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NXl2M3mt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796055190; x=1827591190;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=5Yd636lwXHBN1Hn+kcsK6fThao813DHUMXkiKCydKuU=;
+  b=NXl2M3mtmOHS4drEcafrVS9lUpuqZ/8BZOLI+oYJIDJKnX4Oc4Fqj+2b
+   LlbgcjHDfHFRLp0o99+Pw3nfQfuohuBv+A4MCNW7x1hYjtxEo/6WFS1ql
+   PYP69YUyn+zlYjGRQFxGeplUY0EfP0pHgXOU98+4YhHvxLeUuoUW9Gti2
+   ZTQrOe7sg4cD0j0vmCPPsYt2fm2o+23EZcAtkr5E70xjpiiKH6jKx40aY
+   G8tMngHQTcKO0i36NrBAHujbIvq3r72NyNAcLmvQG97ww6EdIN82EijVL
+   aqjkgbX+DlHx2TdzHCZrK8HvpM+sfepHl2UNaxEt/ML6/vErJku7twIbH
+   Q==;
+X-CSE-ConnectionGUID: AlmdednwQyi5i+ybMGjNNw==
+X-CSE-MsgGUID: Ls/T52aASf24G5ReO0Lf1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4894224"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4894224"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:13:09 -0800
+X-CSE-ConnectionGUID: mJwoAaM1Rp+GfuvZrwX3bg==
+X-CSE-MsgGUID: anhh2YNTSbG0tN3rktE4cQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13577547"
+Received: from cooperst-gp92.amr.corp.intel.com (HELO [10.125.110.218]) ([10.125.110.218])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:13:09 -0800
+Message-ID: <19b9c24d-cc88-4e7d-a330-e98acf20503e@intel.com>
+Date: Mon, 30 Nov 2026 09:12:57 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,174 +72,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB9174:EE_|DM4PR12MB5770:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ab73c3c-2005-4862-80cc-08df4efc943b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	4lXV/LWF/CbxCRJn1Aven51IK4ptbYWLwA5ySjsTLTCjUVK9DC/GbEvgQLAVldr6AZylIMxSoNNKNQfYwQJPXwCluygApjFbMzxYetgHv6wvDAadPpRKUao83XLOJA+TvSY2IYKxN47kX9DTQN1oVMl1Z2mmyEnqzXT2zvh2BdsocnKHMrc8X6dVSJMeJzFSPbhE6DKJAILt9uoesK7xLsKm/4n8YSbipPY1m+pjiQR4IJ/ckJ2EsB8fvKGfNecN+78jIt7eRSa7hr9l419b2YlesH6rxPiNyGxmwdjp0+8Soi9/EvsTGh4oq5PluLf7Au2FH5EHF0DNrTc2tS+0cwZtuj7V6R6s+0CaqbuWL23JwYMgIeMbPxnPvQIo0SnvG2s0mFuC4+lwK9cSj/m03mx5iSraQk7IZeisJVoj7LJC+zSzEN7I9ztYVG+s7fQijjXLYSV/0u9Ou5pUNNqfUi9vpfKICeWILrLAefhqcHidpN0v3JlYpp+cZcJO2Oq1lVKqY8dviIdRLZU/eAev1CtYWFoGWfHFggtPfs6XOOGUuWVXDIGRqFl4Ti/Z4B1fwzVDTnWzp6Qx7oMpNZgqUUjgezUfgCeStr3RHrMhoQM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB9174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?elJiOXFhVzBCOFF3NU1JelljaklGSi84TDRpQnhKYkRNQXZXL0F0b0VuVzU4?=
- =?utf-8?B?YnVPNkxnd1ZqT0Q0U1MyMHJ4K2M1c0RrNjJodVo2dmE0MmRoZHNHNHR4d0dW?=
- =?utf-8?B?RzRLMjNuUklEOTFSajE5MUtuYjZtbUFxOWY5Q1Yyc1lXLysxVDdaampBTENE?=
- =?utf-8?B?MlFlU1dzVDRTRCtzaVpPV1hUbi9GakZwK2V6a2RLWUhkTGVaTEdJL0VYNndC?=
- =?utf-8?B?ZHJMWlp5VmcwbUFzcWRBaEFBMnNUN2NZb2xjaWIwVG56WmV3WDE0dkhrekFH?=
- =?utf-8?B?aEpJdFp5NFFwN3UzeW9nRXlPSk5IMHpNV1lNVzFUbkZQeC9FRGJQOFlUSzRW?=
- =?utf-8?B?Q0sybGdtREFIeHUzT0JURlJuOVhmR1VuWjlEdEJneHFxS0U2dVNQTEpWdlZP?=
- =?utf-8?B?SDkvYTk0c0ZXTUlldVN0NHMxTk1PZVZPTk1qdmt3STN4aGRQQ0pJMzFMSm9D?=
- =?utf-8?B?N1F2aklvOGQ0NnBlcXhlR1ZsR1NLVGMvUG84eGlLYzBWUlpTWmFDRC9zallr?=
- =?utf-8?B?OWltNlh5eS9WblVRTWJwOXNKM05zbUdteTAraXE4Y05QbzZxV2pFd05aL3Ny?=
- =?utf-8?B?ZUx1RnFFYWZxNnJzUVdGRStHMi9NTkZ0L3hMWkpnR25NcnBMZDhqVzBmTDVR?=
- =?utf-8?B?dnpqb25oOFpUNlROMXpwU1M0UFZhSEJCYURLYkZtZ3IxUnAvT0h6UnZUVXZQ?=
- =?utf-8?B?RVJSQUx2eFh0Zm1XdGYyVnJzd3h1TVYvTkhXcitENy81QXVzVkMxYjc3VE9D?=
- =?utf-8?B?T1p4VnU5UzBzaUNwQmZIbjlYU0V3ZHNVL3BML0tZbUZQRmJyOXhJRDVTQm1U?=
- =?utf-8?B?Ty9vcldvNlNzSUpWTXVkK2EyYzZsSS9qK1IvZWV1NExwWG0xV1JPYjVNa1Iz?=
- =?utf-8?B?NVYrZ2hxTFQzVVRleWUxZFp4NFNwRGNZbXRKS3g5dlYwQUduaDBMelh6N3lk?=
- =?utf-8?B?Q1Z3RzdWY0FNZFAzb0EvWmpZTTk4ak9RQmtmTE9EK3JGY2ZtcVZKRStMN0Uy?=
- =?utf-8?B?ek9HZEJwQ2Y1ZUNHOFh1bktQTjJRR1VvR3NrTmVjNXo3a2VSSWJ3TVJ2Z2Qy?=
- =?utf-8?B?YmpHcjltWTlPejl0WXJGdk5POVdmQ3FvQ2l5NTErUkliTWhXeFErL2JXRE5F?=
- =?utf-8?B?TjZkeVVWY0pJUHF1WFdGYWhHc3k1RWRwYXUyQ0IrUHNIbmg3UUIvMWIwenZq?=
- =?utf-8?B?dXZVWFhTWDNYZE90OUJrdWhNNmRqVjBjcVdWdE5YZGx3L2tkTDZvZE13aXZD?=
- =?utf-8?B?NWVPcDNJNWJ0em01a2wyQWhBWXRSQ3F1YmtwbkRnUFZEakpIcDREVzU5Skcy?=
- =?utf-8?B?dmsyamdwT0RXNnlseW1HdWZhYzZ0NXhBdFVWMUxLTzQ2djhoU3NEM1ppb2J4?=
- =?utf-8?B?UGd0RDVvUHNTZXdIVnd6SW5qSVZvVHVzR0Y0K0hYRXZvcGxFalJPVUZNb1k3?=
- =?utf-8?B?eVVWcm5MeDlFUit3WkNHZVRva3BkVHFVQjh4V2ZhVndibTdFYkQ3SnBDaE9n?=
- =?utf-8?B?aXFuajVlN2N5LzNDc0xSR0svQ24veXRVeHJNaU90a21KRHBJNldzcEVsT0lP?=
- =?utf-8?B?cW51MEU0TElKY2tnby90RGVOcExkQ3dZS0VMeWltNGs2UTlTUFVud1V2Rnlt?=
- =?utf-8?B?TkVhK2JRSWJHeXczSm82NktOYWpkN2IxL3BUeVNiMStzVzMrc1Y4MTdRRkM3?=
- =?utf-8?B?aGNLa05RS1JadDZ3MWJJU3BUdmwvQXBGYzNUOHVQQ0lQUC9DcmxPUUd1K0FG?=
- =?utf-8?B?MUpaWkNKRzNFZGJqSmRwWTJXb2FncVkzbUtFaWtqclhOZUZVZ1c2SjMvVDNS?=
- =?utf-8?B?NUc2U2JwVDFnREVVL1ZQVlJSRVliSWE4aTFiT3RXaUgveTlSeE1JVi8wK3dO?=
- =?utf-8?B?OXdmdDBLTGpySTVjQWxwNngrUi9kc1F6R0ptQ0FzS1BCeExEVnZjbkxmVTFu?=
- =?utf-8?B?UjJVR3NGa2FsSjg2c2d2N1pSdTMzRmNXeW01ZVlVMlE1aGhLRW50OVZ6SWdG?=
- =?utf-8?B?cnk4VjRaa2xtSFVSVHM0WmhoYmpnb3Q3OFMwQnNRbTZMbjdlMno5a0NVc1Bp?=
- =?utf-8?B?VjN2R3BrR2tyOE1oVFV2a2VKNFRYbzlPUmpJSm52eEJrVGdvMkRRUEowclcv?=
- =?utf-8?B?UURyZ2FKSmpPTU1BY1VkNXdsNk5Kb1ZLc0FwUmNSWUkvRStWNUxLc3FTV2tM?=
- =?utf-8?B?Nm5uV1AvOTIxVWJpWHExbHBpaGtTWE1kUVdQY1NxL1JHMlV4WlBJc0M4SWRj?=
- =?utf-8?B?T2pvazRHSllnMVhVL096bDJ6UG1MamphK2RKV3FtTnVhTHU4bUl1NXBXSG1S?=
- =?utf-8?Q?U3BzRTJ8SAQlop+vdn?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ab73c3c-2005-4862-80cc-08df4efc943b
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB9174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:11:23.9542
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yi+r9As29NuCU6mA8YLL1vjJuRVmFn+R3YCzNWYrYhbELu8P16rsef16yo1cNsD3Ktxn48JZq15w9XnO19mrSQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5770
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dmaengine: idxd: Fix deadlock on interrupt handle
+ revocation
+To: Ziyu Zhang <ziyuzhang201@gmail.com>, vinicius.gomes@intel.com,
+ vkoul@kernel.org
+Cc: Frank.Li@kernel.org, kevin.tian@intel.com, dmaengine@vger.kernel.org,
+ linux-kernel@vger.kernel.org, baijiaju1990@gmail.com
+References: <20261125113553.94215-1-ziyuzhang201@gmail.com>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <20261125113553.94215-1-ziyuzhang201@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
 
-On 11/30/26 10:02, Moncef Mechri wrote:
-> I only have access to the affected Dell system, so I cannot establish 
-> whether this is a SoC/PCH-wide issue or specific to Dell’s platform 
-> implementation.
+On 11/25/26 4:35 AM, Ziyu Zhang wrote:
+> idxd_misc_thread() is the threaded handler of the misc MSI-X vector and
+> the only context that completes idxd device commands: it calls
+> complete(idxd->cmd_done) for IDXD_INTC_CMD.  On an
+> IDXD_INTC_INT_HANDLE_REVOKED interrupt it allocated a work item with
+> GFP_ATOMIC and, if that allocation failed, called idxd_wqs_quiesce()
+> inline to fall back.  The quiesce takes wq_lock of every enabled kernel
+> work queue, so the misc thread can block there behind a command
+> submitter that holds wq_lock and waits for cmd_done, which only the
+> misc thread can complete.  Nothing bounds that wait.
 > 
-> Given that StorageD3Enable is a firmware-provided property, I would be 
-> reluctant to override it on other platforms without evidence that they 
-> are affected as well.
+> This potential deadlock was found by our experimental static analysis
+> tool, which analyzes lock usage and completion-based synchronization.
 > 
-> Is there a known SoC/PCH limitation that would suggest a broader match 
-> is appropriate here?
+> Embed the work item in struct idxd_device and queue it unconditionally,
+> removing the allocation and its synchronous quiesce fallback.
 > 
+> Revokes received while the work is pending are coalesced; the queued
+> work refreshes all valid interrupt handles. A revoke received while the
+> work is running can queue another execution to refresh handles that
+> have already been processed. Reusing the same work item on the same
+> workqueue also serialises revoke handling.
 > 
+> Fixes: 56fc39f5a367 ("dmaengine: idxd: handle interrupt handle revoked event")
+> Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
 
-I've looped in the guys on "INTEL PMC CORE DRIVER" from MAINTAINERS for 
-comments.
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 
+Looks reasonable to me. Were you able to test this?
+
+DJ
+
+
+> ---
+>  drivers/dma/idxd/idxd.h |  2 ++
+>  drivers/dma/idxd/init.c |  1 +
+>  drivers/dma/idxd/irq.c  | 27 ++++-----------------------
+>  3 files changed, 7 insertions(+), 23 deletions(-)
 > 
-> On Mon 30 Nov 2026 at 11:29, Mario Limonciello 
-> <mario.limonciello@amd.com <mailto:mario.limonciello@amd.com>> wrote:
-> 
-> 
-> 
->     On 11/30/26 08:21, Moncef Mechri via B4 Relay wrote:
->      > From: Moncef Mechri <moncef.mechri@gmail.com
->     <mailto:moncef.mechri@gmail.com>>
->      >
->      > The Dell XPS 13 7390 firmware sets StorageD3Enable for the internal
->      > NVMe slot. With an Intel 760p in that slot, honoring the hint selects
->      > simple suspend and puts the controller in D3hot during s2idle. The
->      > CPU package reaches C10, but the PCH SLP_S0 residency counter does
->      > not move. The laptop draws roughly 0.8 W in this state.
->      >
->      > Booting with nvme.noacpi=1 restores 556.8 s of S0ix residency over a
->      > 596.7 s suspend. An Intel 760p-specific override measured 556.5 s of
->      > S0ix over a 596.5 s suspend and roughly 0.2 W over a 5.8 h suspend.
->      > These measurements are from a 7390 with BIOS 1.29.0 and an Intel
->      > SSDPEMKF512G8 (firmware 7002) on Linux 7.3.6.
->      >
->      > The firmware exposes the same StorageD3Enable value for the internal
->      > NVMe endpoint regardless of which SSD is installed. Set
->      > NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND based on the exact Dell system
->     vendor
->      > and product name. This reuses the existing probe check that skips the
->      > ACPI hint.
->      >
->      > With this change, the same laptop resumed successfully on Linux
->     7.3.6.
->      > The PCH spent 556.6 s in S0ix during 596.6 s of timekeeping
->     suspension.
->      >
->      > Fixes: df4f9bc4fb9c ("nvme-pci: add support for ACPI
->     StorageD3Enable property")
->      > Suggested-by: Christoph Hellwig <hch@lst.de <mailto:hch@lst.de>>
->      > Cc: stable@vger.kernel.org <mailto:stable@vger.kernel.org>
->      > Assisted-by: Claude:claude-opus-5-5
->      > Assisted-by: Codex:gpt-6.2-sol
->      > Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com
->     <mailto:moncef.mechri@gmail.com>>
->      > ---
->      > Changes in v2:
->      > - Match the Dell XPS 13 7390 by DMI, regardless of SSD PCI ID.
->      > - Reuse NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND to skip the firmware hint.
->      > - Add Mario Limonciello and linux-pci to the recipients.
->      > - Link to v1: https://lore.kernel.org/r/20261130-nvme-xps13-7390-
->     quirk-v1-1-b065e0a1033d@gmail.com <https://lore.kernel.org/
->     r/20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
->      > ---
->      >   drivers/nvme/host/pci.c | 8 ++++++++
->      >   1 file changed, 8 insertions(+)
->      >
->      > diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
->      > index 076603df0..3c1fc555f 100644
->      > --- a/drivers/nvme/host/pci.c
->      > +++ b/drivers/nvme/host/pci.c
->      > @@ -3876,6 +3876,14 @@ static unsigned long
->     check_vendor_combination_bug(struct pci_dev *pdev)
->      >                       return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
->      >       }
->      >
->      > +     /*
->      > +      * The Dell XPS 13 7390 advertises StorageD3Enable for its
->     internal
->      > +      * NVMe slot. Following the hint can prevent S0ix during
->     s2idle.
->      > +      */
->      > +     if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
->      > +         dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
->      > +             return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
->      > +
-> 
->     Is this really going to be tied to that specific OEM's DMI data?  Or is
->     it really better to be tied to the SOC+PCH?
-> 
->      >       /*
->      >        * NVMe SSD drops off the PCIe bus after system idle
->      >        * for 10 hours on a Lenovo N60z board.
->      >
->      > ---
->      > base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
->      > change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
->      >
->      > Best regards,
-> 
+> diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
+> index ce78b9a7c641..03a73da22596 100644
+> --- a/drivers/dma/idxd/idxd.h
+> +++ b/drivers/dma/idxd/idxd.h
+> @@ -366,6 +366,7 @@ struct idxd_device {
+>  	struct idxd_dma_dev *idxd_dma;
+>  	struct workqueue_struct *wq;
+>  	struct work_struct work;
+> +	struct work_struct int_handle_revoke_work;
+>  
+>  	struct idxd_pmu *idxd_pmu;
+>  
+> @@ -762,6 +763,7 @@ int idxd_load_iaa_device_defaults(struct idxd_device *idxd);
+>  
+>  /* device interrupt control */
+>  irqreturn_t idxd_misc_thread(int vec, void *data);
+> +void idxd_int_handle_revoke(struct work_struct *work);
+>  irqreturn_t idxd_wq_thread(int irq, void *data);
+>  void idxd_mask_error_interrupts(struct idxd_device *idxd);
+>  void idxd_unmask_error_interrupts(struct idxd_device *idxd);
+> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+> index 4b827a329756..f3ade8036ddb 100644
+> --- a/drivers/dma/idxd/init.c
+> +++ b/drivers/dma/idxd/init.c
+> @@ -108,6 +108,7 @@ static int idxd_setup_interrupts(struct idxd_device *idxd)
+>  	}
+>  	dev_dbg(dev, "Enabled %d msix vectors\n", msixcnt);
+>  
+> +	INIT_WORK(&idxd->int_handle_revoke_work, idxd_int_handle_revoke);
+>  
+>  	ie = idxd_get_ie(idxd, 0);
+>  	ie->vector = pci_irq_vector(pdev, 0);
+> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+> index 6a25e1fd0e62..6d3355ce88f7 100644
+> --- a/drivers/dma/idxd/irq.c
+> +++ b/drivers/dma/idxd/irq.c
+> @@ -24,11 +24,6 @@ struct idxd_resubmit {
+>  	struct idxd_desc *desc;
+>  };
+>  
+> -struct idxd_int_handle_revoke {
+> -	struct work_struct work;
+> -	struct idxd_device *idxd;
+> -};
+> -
+>  static void idxd_device_reinit(struct work_struct *work)
+>  {
+>  	struct idxd_device *idxd = container_of(work, struct idxd_device, work);
+> @@ -127,17 +122,15 @@ static void idxd_abort_invalid_int_handle_descs(struct idxd_irq_entry *ie)
+>  	}
+>  }
+>  
+> -static void idxd_int_handle_revoke(struct work_struct *work)
+> +void idxd_int_handle_revoke(struct work_struct *work)
+>  {
+> -	struct idxd_int_handle_revoke *revoke =
+> -		container_of(work, struct idxd_int_handle_revoke, work);
+> -	struct idxd_device *idxd = revoke->idxd;
+> +	struct idxd_device *idxd =
+> +		container_of(work, struct idxd_device, int_handle_revoke_work);
+>  	struct pci_dev *pdev = idxd->pdev;
+>  	struct device *dev = &pdev->dev;
+>  	int i, new_handle, rc;
+>  
+>  	if (!idxd->request_int_handles) {
+> -		kfree(revoke);
+>  		dev_warn(dev, "Unexpected int handle refresh interrupt.\n");
+>  		return;
+>  	}
+> @@ -216,7 +209,6 @@ static void idxd_int_handle_revoke(struct work_struct *work)
+>  			udelay(100);
+>  		idxd_int_handle_revoke_drain(ie);
+>  	}
+> -	kfree(revoke);
+>  }
+>  
+>  static void idxd_evl_fault_work(struct work_struct *work)
+> @@ -504,20 +496,9 @@ irqreturn_t idxd_misc_thread(int vec, void *data)
+>  	}
+>  
+>  	if (cause & IDXD_INTC_INT_HANDLE_REVOKED) {
+> -		struct idxd_int_handle_revoke *revoke;
+> -
+>  		val |= IDXD_INTC_INT_HANDLE_REVOKED;
+>  
+> -		revoke = kzalloc_obj(*revoke, GFP_ATOMIC);
+> -		if (revoke) {
+> -			revoke->idxd = idxd;
+> -			INIT_WORK(&revoke->work, idxd_int_handle_revoke);
+> -			queue_work(idxd->wq, &revoke->work);
+> -
+> -		} else {
+> -			dev_err(dev, "Failed to allocate work for int handle revoke\n");
+> -			idxd_wqs_quiesce(idxd);
+> -		}
+> +		queue_work(idxd->wq, &idxd->int_handle_revoke_work);
+>  	}
+>  
+>  	if (cause & IDXD_INTC_CMD) {
 
