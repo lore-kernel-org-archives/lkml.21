@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008708;
-	b=5k0PzSVqk9oycmzKd6sd2VhW19/oofIT4ym4CHffjpW/smXn0OYsGmTsiFUQKVtG7q2L
-	 lS9NhyI8JL/mGOeAZWEchYq6J7lpib4qrjVRQj+qpRqwKAVQxRHILmO8OZwEt99rZVU3p
-	 /vJePF/6hqZdFIrnpw/eMm1n8b7Ou9FyIjC/0rlvHSn8WfAObSP7tpBw7td6isHdCttNp
-	 j1vvfY3KcVNPCGbABfGRTskmpofYjSjA4gJiyQArDPGzU9PwCYUchNWunXaKnE1vQn74G
-	 l53Y9oqjz5MIsm9bz/0Rd2zTGhRgur+77FT03cMIhhLK6WLenYm+5NftWZl+uj5wscQ==
+	t=1796008731;
+	b=2q+lkKlzShXbQI4W/cVcrVzarQgU1nX+NYfd6T1r59KMxMdojksgc7n//hQcbZi0UKK1
+	 FhIWtfDfFm8bykNDppODZKK4VCcUC9YYeLftnNNQwsql8sMBQ24o0V3Ccg4Pxk312mhuq
+	 TaPm+LjOaLYByWCEwCFHrcEdHu2UgvjyByHQ9C9oG6PJTA/J/HQwLou+vBrD7unggS2vZ
+	 Ylay4z1lpKKGkghqSHw6cUz6xCXhbTAwToGX1i0XRWeDY0ge+4DutA2hww+E6/TODs786
+	 PCPJkFy8Z2Gq5nRepct9lWRLp1p1gedTMQUMwzQyugs4M+Hr02M9SNlOsmCumgJrdLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008708;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
-	b=0F5dRH0qOJ9kx69k94Vz5E/3+yhSE1ENWN13v0OAtiZ0is0dP2v9FgQcpCgfsbpWdyPM
-	 wOESygYmWzczev+yNeSGiLPfJLDCDtEL8Vj7+CRTqFJvnTxLVjTLfb55pCr8jTCPxNJng
-	 vvv1VdEUvEF06SVMrsWmMHGRxmbSQe7LiZihgJsy6XCu7lDi/Q3jeQZNvk8E80g1wI+qG
-	 nP//mMsqA0zMjk7rF3vkPkH9I4dl2h3NNYYQKdmr3kX+n2hVwzFC0tAgIuqV6V/OSk4Yu
-	 Nvv7DL6agCf03gjXsy3qKNOZPhScv9K5xEpl1BUlGaUoB7gsDRoTMRfk6pbz+usO2Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008731;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/Gd3kVyGADwpRVrcOUw263bXDXpl+ydwwNYIvg/dwgo=;
+	b=RaL88plN5ePmX/+uUV5y0h5p/mI5NhqFnsc2RRfzq5yYCTS725mx8rdU+tvt4bK7nzQr
+	 VYL8B6gtGWVes2Rb7GNhbMsyYwfHyGCzYq2FQLFQ6lEOMR/yUds0kpGsIGN+aIlrx2MFF
+	 GdjmygukX8vQCiKm0Wd1CK7uD0piqD0HC/aImuNSKJ9zMhJpGq+bCPaSAUHWcO6muH14s
+	 W7D+sn1xtXipvErO3EfPP6MWqL3WSuGMn7/97cacavAeei7DyFSxcca43C2Kp7a81VLUm
+	 xo4u6Ll39WtzuFFCxqUr/ZD7u4bK/OtLqd1K+O0owSb6UUyGaIQZbeXG1+oYMCndJwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=archive.org;
-	spf=pass smtp.mailfrom=archive.org;
-	dkim=pass header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=aQdKzhyM;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=T2oCPYBX;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B15C606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:18:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B15C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=archive.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archive.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79989606A33A;
+	Mon, 30 Nov 2026 03:18:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79989606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=archive.org header.i=@archive.org header.a=rsa-sha256 header.s=google header.b=aQdKzhyM
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5adf7eacdso968991c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:18:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=archive.org; s=google; t=1796008707; x=1796613507; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
-        b=aQdKzhyML2bUsRKzXagKcUpLYjzxzFjsBSwIdyB7PpXuFq1VXrvxdO2/N3anzGOTht
-         kYPLWBh/alu67kMDCIQODnnG1uba6g83pu7Xn84VOl4OIogoDY8Lt/YjVmumTRGBqSEC
-         z7BOXHG39fyN0ZIYeW4NBinJYMtPKho9hFbykQc70sagvFcAmtPVfQe7fdVhCmFLa1ti
-         KjLjMFCVIfByfxgnHG1b9Xu7iX+EsFjtr8YN1Xp1eN3ws1XDAJWwiW7vGR92vFL/jJZl
-         o9W87sL29Q7fCgIvjOQ/riT1oFumGylCg9llUYuvxJMju+LQyCueG2ijjnglyMrpVuus
-         BcaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008707; x=1796613507;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E/bZsIOaKlUECGFKFQTxZqU7sGUpQOMmVC9xtTBCtek=;
-        b=fiqj2qwm4zOuaPZpgJHbtRr2pB1B8nEDqofAqgeifwVrxfKls+pvjzB5IdmiXia9Lv
-         T1lDRZ/65jibz0mVcT144hEYts8CIvlxOlre7X8zBzaA4mPgmSmV1oWfg+EJ2pALRkAE
-         woeCWN0JLMsX9lQqUkZCLYxxtSJQ04/lGXpMXB9qcc2TibjuUClcl3TJvgsQSMgbBb2o
-         Qv7+o6gAzUout8YnKsBqYTDpNJMSZTrJ646kPavJ9FBaUo5fv7SB8qCdm3HZOkgcVAJi
-         aBZZXYCMS7Z8zScyjz1hzganKXjmfYSCX0tMNiM/Qfz/FDj5baLTDEPmZBGCgKWwMaaz
-         1Buw==
-X-Forwarded-Encrypted: i=1; AL+hErFAalK1OdvcpuVBMv1oza4tw629Gpg9pI0vHoSYwj1fnhxxcM+EjtC69eE2QXXoUC0SjsDS8MQ+UniTQ8k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GOUrdIByr7+VP0LeNeSuKkTpEWJWwM7HtcB57W70ZAOrYnljy
-	DYPzgAsbZBHdwd/udxYpTdHBHuSamk+AvprLl/5/OrVmFd4pQ6nPlFSNSbgYdPELJR4=
-X-Gm-Gg: AZFdTZev8SzouUDfRnysewM4M7Dq9/lSiR5DAX75F87twU/BIEt4kj7qlHyuXDvcfjS
-	BJ9so+0+K9AoLQP0SmKsvQd/l1pinMLIPKND3aN6Z+66BfiI0hMEnNERiAgNojothXuMFhGegwl
-	uDS+cyQBsLaO9tK8A0heJym+BdaIdYTf7dRX9GYC08O1y81EnUzcSHMI8M4VlVltM32mFJc1fMw
-	tGaIurZd4dlQeOmr7npKOUn0X/jA9XaUlip1cjrVFjI3UNJbJwK8v1qNs2e/kChPXbcVyb+uqKt
-	2dABk75CqfVRZZr+5PC3pKVAymwpruS516ojGMONXKFfjbhkDh5zLgKZprtW/L/OyXKkymZq2Iq
-	5ozBjocowIxi/8nPQuM8xQH/scTJ1IZNs2R+QFD/XuTio53aEewraZ3uhBes7871QaRboLaUCtL
-	Fln9uisC5XtlHsPX7hhQud6NXKlxHrkwp5dAwDLttjlq6rWjyCc6G/lUzvqZE1nbpYTs4cWMP4R
-	fStXU40zvR48EGlKDVBIwKW7yVGP/vcBJvTUmYuKzim6k8/c/G3Htl8mB5DThXtdTTdBK0sJhL9
-	EhWnlqA5KcXHZ4SO1zgxIVO3
-X-Received: by 2002:a05:701b:4555:20b0:190:8f72:445e with SMTP id a92af1059eb24-1b556877915mr35091178c88.11.1796008707137;
-        Sun, 29 Nov 2026 19:18:27 -0800 (PST)
-Received: from omarchy ([98.47.114.6])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm86058760c88.6.2026.11.29.19.18.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:18:26 -0800 (PST)
-From: Raymond Berger <ray.berger@archive.org>
-To: dev@deq.rocks
-Cc: Sven Peter <sven@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	asahi@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=T2oCPYBX
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id D8981411A9;
+	Mon, 30 Nov 2026 14:18:40 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796008720;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/Gd3kVyGADwpRVrcOUw263bXDXpl+ydwwNYIvg/dwgo=;
+	b=T2oCPYBX/VaZ+yYgmB5QlAjToBXQPVU5JvOJJOPnjzPvH5iLuhhGYGaUZz3uNjRijm7y+/
+	5UpomAQy42aDJBKOBsQ9x385kj53twfZdde87gYdJzGb7occo/WzCEzptYmvpwam508V3a
+	3GI4J7o3Il2LY7Hy5Bny2E91Lv5+v76OYYw+LM091kv81qaP8r4QWWkmJ64yOXDU6S9Kk5
+	Ut6ipTzQB0X7FtvFsrJ5Ro59lAvQ3F75GecYpEeyPyM7uwjgA0jGhejkwktkEjJfPq89iz
+	v+RAYAIxSz0VPhbigVoPOydZvPa3lIgCAQWNUd+9F5i5gwOfH39bJ7yQCsx2+w==
+X-GPT-Reason: legitimate; this is a technical software development
+	email containing a Linux kernel patch for Allwinner A733 hardware;
+	the content matches the sender's domain (alastair@d-silva.org)
+	and the intended mailbox (alastair@d-silva.org); the presence of
+	technical details like "dts: allwinner," "SPI0 NOR flash," and
+	"kernel.org" URLs confirms it is a standard developer communication;
+	there are no signs of phishing, urgency, or marketing.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-sunxi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] Bluetooth: hci_bcm4377: check hci_register_dev() for a negative return
-Date: Sun, 29 Nov 2026 19:17:50 -0800
-Message-ID: <20261130031750.26239-1-ray.berger@archive.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127132501.262651-2-dev@deq.rocks>
-References: <20261127132501.262651-1-dev@deq.rocks> <20261127132501.262651-2-dev@deq.rocks>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v3 0/3] arm64: dts: allwinner: Enable A733 SPI0 NOR flash
+Date: Mon, 30 Nov 2026 14:18:37 +1100
+Message-ID: <20261130031840.3709230-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,24 +82,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is my first time replying on the kernel lists, so please do tell
-me if I'm doing anything wrong.
+Enable the SPI0 controller on Allwinner A733 and the onboard SPI NOR
+flash on the Xunlong Orange Pi 4 Pro (XMC XM25QU128C, 16 MiB) and
+Radxa Cubie A7A (Winbond W25Q64FWZPIG, 8 MiB).
 
-Tested on a MacBookAir9,1 (BCM4377) with an out-of-tree re-probe on
-resume (linux-t2-patches PR 87 [1]). Without this patch, both resumes
-I tried with A2DP audio streaming at suspend hit this bug: the
-re-probe registered the controller as hci1, the PCI core logged
-"Driver probe function unexpectedly returned 1", and BR/EDR stayed
-dead (page timeouts) until reboot. Reloading the driver then oopsed in
-bcm4377_enqueue() from hci1's hci_cmd_work, which looks like the stale
-registration your commit message describes.
+Dependencies:
+This series depends on:
+- "[PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support"
+  by Enzo Adriano <enzo.adriano.code@gmail.com>
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+- "[PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support"
+  by Alastair D'Silva <alastair@d-silva.org>
+  https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
 
-With this patch on top of PR 87, 11 of 11 such resumes worked, with
-two different speakers; with the whole v3 series, 3 of 3 did.
+Changes in v3:
+- Rebase onto next-20261125 with the A733 v6 SoC/Cubie A7 and OrangePi 4
+  Pro v2 prerequisite series (4-cell GICv3 interrupts).
+- Enable SPI0 NOR flash on Radxa Cubie A7A (compile/dtbs_check tested).
 
-[1] https://github.com/t2linux/linux-t2-patches/pull/87
+Tested on Orange Pi 4 Pro:
+- SPI0 probes at 50 MHz max and registers /dev/mtd0 (16 MiB, SFDP).
+- Verified non-destructive read of the eGON.BT0 header at offset 0x0.
 
-Tested-by: Raymond Berger <ray.berger@archive.org>
+Alastair D'Silva (3):
+  arm64: dts: allwinner: sun60i-a733: Add SPI0 node
+  arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable SPI0 NOR
+    flash
+  arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable SPI0 NOR flash
 
-I used Claude Opus 5.5 to help run these tests and go through the
-logs.
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 13 +++++++++
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 24 +++++++++++++++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 27 +++++++++++++++++++
+ 3 files changed, 64 insertions(+)
+
+
+base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+-- 
+2.53.0
+
