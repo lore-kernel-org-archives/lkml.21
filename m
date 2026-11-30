@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044897;
-	b=DNf4ymiQBgUQJVDi8/zCWVOrGA1J/dTyb9fZFPjOByr8+fWO6A4zOBSvQVKZTOg/zGON
-	 B0OnH6cWZemnfzR+Tmk+ZNebHLX0gLVz3OQv60rGEDLAVh/0veTrE8YBYjVEPerbbYdcS
-	 ka+smUe0DlxLqQSoiuc5zr+vkkedcEUdIJTvy6TvZFvoi2qQ4cj862rSkLbFWXOSmasBK
-	 q82jUAteL+93Jn+9/6bjGeF0C0lyWOgUT2ywEj1ASfKKEl9ndUliLhfg+5ru9ZS3UDycF
-	 CllSjmPwbzzr3h6lgRj5pg0pB8mvKIwNaake11WnfjWSAqK0YVvTC/noeHrU/k9c9dQ==
+	t=1796044898;
+	b=NBieq9JRC0bg5yeBCSG1nh7QEXL+AuM25krFwmg2i7fLvGfuOG6+5F1EKRavQTuGBOkS
+	 I9KP1UbDR2V/LOF5vyBGtPy2Bo0pYxi3Bm/s3lJIDco1S1iriMYggNrlveWkC4tWMjg5m
+	 hhHufXzSDJJEhAOi/SYk/bxNbssI0VbtVMI0YFaQ4OvaQTHTvb5dwIhRm/wEG5sJSfT2w
+	 c2126PXzBGnr7zBXZpxFBMPQUvuKAKNBap/ZzZ5u2WqhpLvRbQjL+x48/gib3UKKfnWzI
+	 XzXgdGfhLu4BhPrjTh0Io1ojIZ0hsd0RkVbziFFSJIX1hXz4L4Y/xKjZFzj3KCJCf2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044897;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=E5/pucnNMI/c2ojblg/G0Oa6lamaWazaHZpn915p/WM=;
-	b=Xq2XvxV+wmdKrf7C7ydv/p2+y3cLNe5gq3z+bB8yPoqnisadoaxPIb6dTZGxQ1jLRUi3
-	 MbwmNBPmLTF3Ds5PTjYpWeDWx9y6gOhDA42Lia5k9GY0igr/o+z1RU2rB6MyQiIWOje0n
-	 FeKtfagi6kH+pFi17MUd+osGPu/adoL9rsvCggm9PSdVXIXwhLF/im9pXoTCovvhzvSZ8
-	 HJYX7J7/F8faPn4ZT+EqLNbl/TgLDx17rSWptrxNd3Fg3Zw8k0WdSTZipGpRklPGT+G5F
-	 RSss+o6tDPmumiGZoTVgCBaBHH1OEHy54283GvaQj54hfGMhnxjF3Duy9ZL1ihWdNFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044898;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=GuY0LziU8NmT7d4XDbZ8T3dvpNocKcnEva4xGnSZB5Y=;
+	b=OBo7c04vpJz054TQK1cmnLmW5JE1YAZZwxW6UU4xchSmDC/FokYk8ELIZkB0wU80C0NB
+	 jy+hhRjEACtJDTwfmX8UxGlOQckcXJboQR+LJguu0Lo68BXgOVb7OszTyLhwVE4nkUN4s
+	 pS5klpaUy3ChmM54BUSxtgGYYi9n3798p3JmLAA4CGX933GEfOKIoLoKd0MOGJTPxgpVK
+	 ZJ8h3x+FzeiLaCWab0CqIe+LneZCvfro27VFamoGBfzDFDqxQOIFiIhM7qo8KmzulAm2y
+	 Y2qJGnZoXEL4U2V2+JlpU88PnuZb2Z8jBk16/YYHP1xNRJieXFcZpiv5Zbcu3vDXRYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7Sph6rR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=balyVCSu;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1047A606A68C;
-	Mon, 30 Nov 2026 13:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C0D606A69A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C0D606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7Sph6rR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CD661F0089F;
-	Mon, 30 Nov 2026 13:21:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044896;
-	bh=E5/pucnNMI/c2ojblg/G0Oa6lamaWazaHZpn915p/WM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=C7Sph6rRRyM6Rf/lHquPUMsbq4kGI0kXqSdb+aAzZhK/JqUAbvJ1pJEIO7lZFq8cF
-	 dUJf7EpClFgQ5MZhXgWccQYWGbXYfSKQEG3ze6ZPfIuBV6pdNvjtGOQce9J+5qAisW
-	 bFWjPWQg6ShpiFCKq2F4Td3tnomJvVygZWZ9M6leARJbA5nmkCXphOZ7qjdpRipK1T
-	 7EmeD347h+hwveZlRSm6onwE8bzL9hYB6n4iBTW/xIvzs4+gRnIwcoe1THA8Can2ar
-	 IfNyPToGFLQBO5kakOiujAgExWO4EWZKyxpvlMGNCqgC8F6/Sdlz8X5uhylFrMYpT/
-	 ckgAmUHztTiEA==
-From: Jeff Layton <jlayton@kernel.org>
-Date: Mon, 30 Nov 2026 08:21:03 -0500
-Subject: [PATCH v5 01/12] scsi: mpt3sas: Don't leave requeued firmware
- events pending at teardown
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=balyVCSu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796044897;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GuY0LziU8NmT7d4XDbZ8T3dvpNocKcnEva4xGnSZB5Y=;
+	b=balyVCSuUQBEnOiA4Uf6/7la3WT54h/0jtgt5YrQEwl+XCTTc5vtsDzNoDBZrObUgDy7yk
+	u/0tEg0JzF5cAzPkNDhXcBCPahFyJUFu5Alg4qeONEsoS2N02tldCpDFluo7RRWodqJ4nH
+	dD3VR75wuWanMCEP7TKo65gdtYWnKoQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-563-y5pjgVPeNOOPjy-gvRy4ag-1; Mon,
+ 30 Nov 2026 13:21:33 +0000
+X-MC-Unique: y5pjgVPeNOOPjy-gvRy4ag-1
+X-Mimecast-MFC-AGG-ID: y5pjgVPeNOOPjy-gvRy4ag_1796044890
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8A5E8195DE76;
+	Mon, 30 Nov 2026 13:21:30 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7EB711801A67;
+	Mon, 30 Nov 2026 13:21:23 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Grzegorz Nitka <grzegorz.nitka@intel.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Wojciech Drewek <wojciech.drewek@intel.com>,
+	Marcin Szycik <marcin.szycik@linux.intel.com>,
+	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Alice Michael <alice.michael@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Patryk Holda <patryk.holda@intel.com>,
+	Rinitha S <sx.rinitha@intel.com>,
+	Aaron Ma <aaron.ma@canonical.com>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v6 2/4] ice: do not leave switchdev mode while subfunction ports exist
+Date: Mon, 30 Nov 2026 14:21:04 +0100
+Message-ID: <20261130132107.1177185-3-poros@redhat.com>
+In-Reply-To: <20261130132107.1177185-1-poros@redhat.com>
+References: <20261130132107.1177185-1-poros@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,184 +101,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-sas-abba-v5-1-487c39d1114f@kernel.org>
-References: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
-In-Reply-To: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
-To: Sathya Prakash <sathya.prakash@broadcom.com>, 
- Sreekanth Reddy <sreekanth.reddy@broadcom.com>, 
- Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>, 
- Ranjan Kumar <ranjan.kumar@broadcom.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Nagalakshmi Nandigama <Nagalakshmi.Nandigama@lsi.com>, 
- James Bottomley <JBottomley@Parallels.com>
-Cc: Keith Busch <kbusch@kernel.org>, 
- Sreekanth Reddy <Sreekanth.Reddy@lsi.com>, MPT-FusionLinux.pdl@broadcom.com, 
- linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Jeff Layton <jlayton@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5227; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=13z5+kTDnv8IEmsjpCIo3UEfpOKkYSck2pI/NA8WCjI=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhas5fpOM0Y/Ck1fQ3eH6mtv2gKQuQ0HYz35
- 2fHk5v/KSuJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14WgAKCRAADmhBGVaC
- FUtkD/9n0e4qHs9z+3jcuJRErh6ZEb/3bmzOxhcRQjOIXBEMVAsuUnmKXuwzOHfSJcX6L33SnUd
- AO4ZbvnSjW02JoF08K2b14iyMN5nJ/uXAZSbI6lySaPre741UuKAqw5R+M1qbUavouMAniKzSeS
- E+gf+uU0+EiRxnfdtXGSuqLd0VcUIvrDVt5axTGCc7XeO30GDZ/uPMxPG13+iEiqaHIvq/NAr3i
- Pudw5c+Yxf9e4OPhrzqtzU9vZt5LvOWOlFV6x2C4yX/F8mOHgYWEW9Fa+jv8LBmw+mu433rd7T4
- CqT/efFcF6DNqf8k6AskNFN9N3peLGkGUbDYQN611nhhkaGD4D2otLfWFX/1fVsUpMTryppT/Iu
- KN0USAg2ckS/TqNAT/KY4nILqOe1u9mUDeUNPbRtP3GH7cq0/SQGl0/b0ODqK+kXtTm+JYYvMFA
- 5RL4/53TnfDuSvMJSDBO4rIEVYxEJxkLp2a6XrPTcMpRA1wUdvti1KpCLGzpB6lL5UKA6LejCQb
- RM9K8/bJuvTVe5AiYIzeMoOeQEORWTW4vJKToVV3mnX0feW0I71igAXWYRWmepPBEIvyC9/QmPC
- w01MjHkW5BztimlQAI5pFH7X2UypQuYL7MnFejxLEtuzVnqIml2WNFl54+aRf5Uh6/Afm3Xx4/9
- VIXZyb61l2OIYCA==
-X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
- fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-When a topology change event finds a busy device,
-_scsih_fw_event_requeue() retries the event. It queues the event's
-delayed_work on firmware_event_thread, with a one-second delay.
-_scsih_fw_event_cleanup_queue() cancels only the event's work, not its
-delayed_work. Thus the timer stays armed. Then scsih_remove() destroys
-the workqueue. After the workqueue is freed, the timer queues
-_firmware_event_work_delayed() on it:
+ice_eswitch_mode_set() refuses a mode change only while VFs exist, but a
+subfunction port has a representor and a switchdev session too. devlink
+core usually refuses the change first, because of the devlink rate nodes
+the representors export, but ice exports none while DCB is active. A
+switch to legacy then destroys the representor xarray under the running
+session and the uplink stays in its switchdev configuration. Deleting
+the SF port afterwards frees its devlink port while it stays
+registered, so a later devlink port dump reads freed memory.
 
-  BUG: KASAN: slab-use-after-free in __queue_work+0xa12/0xb50
-  Read of size 4 at addr ffff88814fefd1c0 by task swapper/10/0
-   __queue_work
-   call_timer_fn
-   __run_timer_base
-   ...
-  Allocated by task 11:
-   __alloc_workqueue
-   alloc_workqueue_noprof
-   _scsih_probe [mpt3sas]
-  Freed by task 0:
-   kfree
-   rcu_core
-  ...
-  workqueue: cannot queue _firmware_event_work_delayed [mpt3sas] on wq fw_event_mpt3sas0
+Refuse the switch to legacy while subfunction ports exist. Check
+pf->dyn_ports, which only changes under the devlink instance lock held
+here, while ice_sf_dev_probe() can change the representor xarray
+without it.
 
-The cleanup does not wait for a running topology change event. If such
-an event finds a busy device, it requeues itself. This can occur after
-the cleanup passes the event.
+Found by AI code review. Reproduced on an E810-C (FW 8.1.1, ICE COMMS
+package 1.3.55.0) with the firmware LLDP agent off, without kernel
+changes:
 
-Fix this:
+  dcb ets set dev $PF tc-tsa all:ets tc-bw 0:50 1:50 prio-tc 1:1
+  devlink dev eswitch set pci/$BDF mode switchdev
+  devlink port add pci/$BDF flavour pcisf pfnum 0 sfnum 88
+  devlink dev eswitch set pci/$BDF mode legacy
 
- - In the cleanup, cancel the delayed_work of a requeued event.
+The last command succeeded, the representor netdev stayed registered
+and promisc off no longer took effect on the PF. Deleting the SF
+port then returned 0 and the next devlink port list read its freed
+devlink port, KASAN reported a slab use after free in
+devlink_nl_port_fill(). With this patch the mode switch fails with
+"Remove all subfunction ports before changing eswitch mode", after
+the SF port is deleted it succeeds, and promisc off takes effect
+again. No kernel selftests cover this.
 
- - Do not requeue an event while the cleanup runs or while the driver
-   removes the host. Do this check under fw_event_lock, which the
-   cleanup also takes.
-
- - Instead of a requeue, drop the reference that the work held.
-   Previously, this reference leaked when firmware_event_thread was
-   NULL.
-
- - Also drop the reference if the delayed_work cannot be queued.
-   Cleanups can overlap. Thus one cleanup can clear fw_events_cleanup
-   while another cleanup cancels the delayed_work. The cancel disables
-   the delayed_work.
-
- - Initialize the delayed_work when the driver allocates the event, not
-   at the first requeue. Thus a cleanup never cancels the delayed_work
-   before it is initialized.
-
-Fixes: ad5957193107 ("scsi: mpt3sas: Add firmware event requeue support for busy devices")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Fixes: 977514fb0fa8 ("ice: create port representor for SF")
+Signed-off-by: Petr Oros <poros@redhat.com>
 ---
- drivers/scsi/mpt3sas/mpt3sas_scsih.c | 49 ++++++++++++++++++++++++++++--------
- 1 file changed, 38 insertions(+), 11 deletions(-)
+v6:
+- Check pf->dyn_ports instead of the representor xarray, which
+  ice_sf_dev_probe() can change without the devlink lock of the PF.
+- Refuse only the switch to legacy, so an unknown mode gets "Unknown
+  eswitch mode" again.
+- The message says what deleting the SF port does after such a switch
+  and names the use after free that the devlink port dump then hits.
+- New title, was "ice: do not leave switchdev mode while representors
+  exist".
+- Dropped Ivan's Reviewed-by because the check changed.
+All after the Sashiko review of v5.
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-index 04255286a2a6..545913123d01 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -320,6 +320,11 @@ static struct fw_event_work *alloc_fw_event_work(int len)
- 		return NULL;
+v5: https://lore.kernel.org/all/20261127085714.1207361-3-poros@redhat.com/
+---
+ drivers/net/ethernet/intel/ice/ice_eswitch.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+index 6e7bba4738989b..44ef1fcfc6e4a5 100644
+--- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
++++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+@@ -356,6 +356,13 @@ ice_eswitch_mode_set(struct devlink *devlink, u16 mode,
  
- 	kref_init(&fw_event->refcount);
-+	/*
-+	 * Initialize the delayed_work up front: a cleanup may cancel it
-+	 * while the event is being requeued.
-+	 */
-+	INIT_DELAYED_WORK(&fw_event->delayed_work, _firmware_event_work_delayed);
- 	return fw_event;
- }
- 
-@@ -3696,6 +3701,9 @@ _scsih_fw_event_del_from_list(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work
-  *
-  * Context: This function will acquire ioc->fw_event_lock.
-  *
-+ * The reference held by the work that ran @fw_event passes to the delayed
-+ * work.  If the event can't be requeued, that reference is dropped.
-+ *
-  * Return nothing.
-  */
- static void
-@@ -3704,20 +3712,31 @@ _scsih_fw_event_requeue(struct MPT3SAS_ADAPTER *ioc, struct fw_event_work
- {
- 	unsigned long flags;
- 
--	if (ioc->firmware_event_thread == NULL)
--		return;
--
- 	spin_lock_irqsave(&ioc->fw_event_lock, flags);
-+	/*
-+	 * Don't rearm the event while the queue is being flushed or the
-+	 * host is going away.  _scsih_fw_event_cleanup_queue() may already
-+	 * be past it, and the timer could then fire after the workqueue
-+	 * has been destroyed.
-+	 */
-+	if (!ioc->firmware_event_thread || ioc->remove_host ||
-+	    ioc->fw_events_cleanup)
-+		goto drop;
-+	fw_event->delayed_work_active = 1;
-+	/*
-+	 * Cleanups can overlap, and one can clear fw_events_cleanup while
-+	 * another is cancelling, and so disabling, the delayed work.
-+	 */
-+	if (!queue_delayed_work(ioc->firmware_event_thread,
-+	    &fw_event->delayed_work, msecs_to_jiffies(delay)))
-+		goto drop;
- 	fw_event_work_get(fw_event);
- 	list_add_tail(&fw_event->list, &ioc->fw_event_list);
--	if (!fw_event->delayed_work_active) {
--		fw_event->delayed_work_active = 1;
--		INIT_DELAYED_WORK(&fw_event->delayed_work,
--		    _firmware_event_work_delayed);
--	}
--	queue_delayed_work(ioc->firmware_event_thread, &fw_event->delayed_work,
--	    msecs_to_jiffies(delay));
- 	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
-+	return;
-+drop:
-+	spin_unlock_irqrestore(&ioc->fw_event_lock, flags);
-+	fw_event_work_put(fw_event);
- }
- 
-  /**
-@@ -3869,9 +3888,17 @@ _scsih_fw_event_cleanup_queue(struct MPT3SAS_ADAPTER *ioc)
- 		 *
- 		 * If it did execute, we wait for it to finish, and the put will
- 		 * happen from _firmware_event_work()
-+		 *
-+		 * An event requeued by _scsih_fw_event_requeue() is pending
-+		 * on its delayed_work instead, and its timer must not fire
-+		 * after the workqueue is destroyed.
- 		 */
--		if (cancel_work_sync(&fw_event->work))
-+		if (fw_event->delayed_work_active) {
-+			if (cancel_delayed_work_sync(&fw_event->delayed_work))
-+				fw_event_work_put(fw_event);
-+		} else if (cancel_work_sync(&fw_event->work)) {
- 			fw_event_work_put(fw_event);
+ 	switch (mode) {
+ 	case DEVLINK_ESWITCH_MODE_LEGACY:
++		/* subfunction ports have representors too */
++		if (!xa_empty(&pf->dyn_ports)) {
++			NL_SET_ERR_MSG_MOD(extack,
++					   "Remove all subfunction ports before changing eswitch mode");
++			return -EOPNOTSUPP;
 +		}
- 
- 	}
- 	ioc->fw_events_cleanup = 0;
-
++
+ 		dev_info(ice_pf_to_dev(pf), "PF %d changed eswitch mode to legacy",
+ 			 pf->hw.pf_id);
+ 		xa_destroy(&pf->eswitch.reprs);
 -- 
 2.56.1
 
