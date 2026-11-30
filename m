@@ -1,77 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054309;
-	b=1TOI4vMNF5Z5IsUtPxa6Jr95f8OjlksQbAJxBQtLPQc14qVWVMCrTNERxPojdyOfbfsU
-	 dqeC+OUVp3cCTW/MEV3/yH3Kto65OIrQlESlDesMzc/sl+WmUVpPzaW+U0kwTQ19cZW2Q
-	 y40rhF8CvDYMadtL+ak2U81MvRop20CHo/6hW1ly6VcvpbYV5uWH7QZ/PYZkz0/gtT9O0
-	 96SEvLgcI6xN1hyyfVZidb76JwTCuAOjkiQOZY8RTH3A6iYFPzg9NExAn8WcCAMETd52r
-	 4QUW0YGDDubS1/WqXvAdzmwE3E+Z1vs3mj0B8FJSGHCL/4Kjq+5IqL5SRPttVebdmWQ==
+	t=1796054334;
+	b=ORuD5rr9pdaleNbadpgdbIulHc+zq5DT8JQm4lnKkQapf/F+TT2FbqfplIu0jjpbT1HZ
+	 fCXkzBVr+DLsuhMfVSEjB6tYNna5hI3Ik0eYUojAx58E8ynpKFxDURTanZKmSjedaEt21
+	 SMOlzCe5vszGMN/OgODFEhQwsro8kTAqRk8XHVzxOk3LvyNSFQtfTQ4fHau4DdQH3qKS3
+	 eWhaYDwLgTirODwBC1GTYtnCZF9fN8sB0KrQZnH88SrdBEwmJJCqcbUiVCES6kEFTU107
+	 XVQ5yy4jH919HSeN2RYPuDGDpWOj038+FCbYpKLnCdmsOtQ5MU7IWzAKzn7Hfoh1Kqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054309;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=tDN2WaMGmGsunmuGsu252BYQpmhIT7JlvOZJ983KEYQ=;
-	b=U5veI32dnK+VJCmmue0D4GaHSfGhV70SeqIqRKbGLPqg/81PMccMER0dzF6SD8US0wV/
-	 3pNXtNvP03v9QwyO4Rm+zn7Kdx8aXrGG1x1o1nF98ObVcOLsdIZOIdlt0aA/F6nWodpsF
-	 JzDsmSQ48tTiQz0Fvgpkk5S+dSto87ZJrvnfLccOoQ/FHEu8NR6dKpzPetU05mAqx93wo
-	 GmpzpnedOPrGkB0qSe4LB7/F+iMyhh6qohdEGAYVvt05LjsP0ZFf3yhk4TI4toXY1TLzb
-	 49GP3vINCYzUCYKbygaWwtdMORJf1vj5T5Y4GiTj/lBW8d5wBRvZLtvhGYQjrBBP5SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054334;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PFWwiMwVhJJcT6wfpjZy/hVQUlC2BnyNvXVoF7G+Qvg=;
+	b=1dFLDi/BzrS32H5i/PT9tJBaZ8tiSt8nXPJMkHF0g/Gvn5S80QAQnaUjbhoHLH7y3U0Q
+	 uKyPgHFe+nArTnxYYhZNpSjm3us933e+O41NiwsFEFfF9B5z4pmDmdigI1RYrKXTVQFkS
+	 wDqyYbgfd+OlZ5J4Wz2vpb1md08kuO1nD6ObOs3obwXCo4DHJtV0ucU5AzI/jndEHRt7V
+	 fWApIhG/8oxoa9kEoPTDspaJdWv2bwVFT+UPgs5BMFrhaL/sbNhEWdgveFNLfzagoZJnf
+	 u6/usU9KWemF7vSQRHQkDjfoDByCBm5RXcsHzELVWUXT49DvC+eDrfBKHS9TIEIYx0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=aLgV6Gn2;
-	arc=none smtp.remote-ip=212.227.17.11
-Received: from mout.web.de (mout.web.de [212.227.17.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8WYgTcT;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F280F606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F280F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14291606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14291606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=aLgV6Gn2
-DKIM2-Signature:  i=1; m=1; t=1796054307;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:Y2+Oy5uIvnDlu0OZ9KUUpkIWQYBs
-   nwgkk4hEHsdMQkuvnCv6llq07m2ohnYFDCtuHUPR/h6R0kCqHl0b7FsAhlLPbyhuFFATr+yC2Dj
-   GvnRwKbWda1pvHCctuNFuCEkk4/O732mM9i7zpKT9OO/+hzbxvWM1/hamho5y//H+aa4xdks4ZF
-   Sp06PaKuNcQCcv9Rxefd48LUDejgCZwtduyQcCwWQwL4pJUru4SLBSOXpc0FrQuZkUsicIujs5u
-   wtghrF0aX56fwIcWhcHHb6FY42riAutjTnXoGFB4bGzlgHWqHQ3IS2FSm29jpepGt4oe56lBQd5
-   Sn6caHzO+bDDIA==;
-Message-Instance:  m=1;
- h=sha256:
-   hSf3BCdavjJuZbTttrRy4pfakFQQ598++b373B6HYWQ=:
-   zmC1p4bRiSztrpZqY87I/7N8RwOfEfnOy2WeN5hW+O4=,
-  sha512:
-   25degddNhKyR2MP0P+Mo1JHSlBPXjni2h7D2gBZ9IuuOeJlbgjl2te4cSJ4tv1M3KHoL+cL9M9idZhmEYZYU9g==:
-   4c3vRBi6IXpebmVA8OR/33EIU800DTK/L+uyp+Gb+10v6/SsiXj1TAUvxFCuaUgpX7FIqQSolnTOntPd9lRLcQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796054298; x=1796659098; i=markus.elfring@web.de;
-	bh=tDN2WaMGmGsunmuGsu252BYQpmhIT7JlvOZJ983KEYQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=aLgV6Gn2JAfL0DRlI9mCIKYIEwgNEIpnS8AcBPEC4jOdG6qhsai78WvSr6x/11xm
-	 nnJkhvJ9g6Xdynwkx+5XNr4aY7d3YwmWfj1ccj4ofwNgwXRALGGmZn+IlfBo+DFzA
-	 XZS5IziTtlDuMT4rJ+2gOMf8OOhk+VVbvB7bsegfyP5rlLiIf7zWX025Bcq3BDLTH
-	 NCfVdG5g4pUrmyL2+QuL56+Jv1HaqpPs/Z/mNHYjg3mfvUnwAIUqhLC5NUDX5f3RI
-	 BGUM/ztHleJ4Aea6U3ZRu8tmN7zLuSRA3Y+RyeuF1e5EPzOcbeAk4Ee28krolnNuH
-	 ODbrpFG58Q3SseJBgA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1Mrfp8-1yJEUf3prg-00p7mu; Mon, 30
- Nov 2026 16:58:17 +0100
-Message-ID: <eaf12453-3dcd-4e59-b201-dd42c45046b9@web.de>
-Date: Mon, 30 Nov 2026 16:58:15 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8WYgTcT
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-18818daa3e7so5220214c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:58:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796054332; x=1796659132; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PFWwiMwVhJJcT6wfpjZy/hVQUlC2BnyNvXVoF7G+Qvg=;
+        b=H8WYgTcT/C5NaOECtknChnlFaJgJAMGc2NH8JqvI3m+ASyjfR+ZjD4E9OgZvSUtE43
+         zbq6Rfsol8mUXjyFb2R1RuVpQDQp+rLtBg0pUprr99yNHm0cjm6F2tnWNkOWPR1mEZoK
+         4R4MsVcSVoOyi9Y1BFjIHnlqa1hKTS8c3/IzHlOBszbVTOYr2ThbUhp9hD5UWiK+oiP6
+         CqsA0rZvePDGQeSuHoEOdykgejgR8+eqriZZyP6okTbE47MYKyY03flE858T8viB3B7L
+         P4bW0vXOxsOJPrLHzYaMjmLdkHB5P6oqW7Pe/VPQgXQFtDpvxdsaljc4hig3Hv8XwkoU
+         fSVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054332; x=1796659132;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PFWwiMwVhJJcT6wfpjZy/hVQUlC2BnyNvXVoF7G+Qvg=;
+        b=wg4M5AZ7y7VkH0nhm+6ksNHy9acYn53NGnM8hJ9l8CFDXbSizVO3/vKTU02Io1t3a8
+         WhMrYGDIO+Zk4OC1TysmjqoPH3zUg07/g7VrcHCGH5P0ckDwIpjxRhkKP0Cco6TDdZXx
+         bb+/cx6eWprvsSNBPkeTo7mkyGy4j/IieevpUpp7r76LkJW2IaPaamuqn8bqC+lbFykZ
+         c5tWDgNFLcWw/ZFRvUqq4S9hRZ+K4ovYV5QAJ7cNgYYtYF7VA2W0PjF9L5sEOdJlcxlz
+         LnIGbRf3J07lmZBN1F4eqRiQFyvbWQOQ1V8RP1xJz9ReuSbNoXtR2uS3rKH2IQm7MO19
+         +ugQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdIOkhxyHNbGCk07eBLBcCvQDVfa5nm1FxK3HtfglXihwAwMRkK9a/k4Zc6azB05+t2XUYTUUEQmaqD2Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xSlSJ3S1W6zrtaHS325Q+WgT7vh841mfYiz2foX0BYRCn7TS5
+	FXPYFsqK/+MoVtW3B5JaWeulu3IAGL/5X21NLlAYyNSYpXW6meMwtULW
+X-Gm-Gg: AZFdTZcewPeBjYtz6/IX7UkB6w7bhoPEBq3/wdiYZpzwLVNIdgee7UANmY9OAnb0sEj
+	SIxQ4MPpIyzxylVaTqbfmDIbCq+oDMNoLVhFg1eAXcWKdwFFEwGx2CGhJwKBupyDBAG04zuLnv2
+	VgRmJEucfDv2t0Kc9x3pFMmINAa903GiIY1ie+x4tNqJskgQj/eQaDvyUdmnRoNEAQD8/YYM3+w
+	s9gxbIp92lqio+kjNKD0GzfDQp4Tnzcv6QILC5kSkv4s08vY323L8TC5DukHiPyNe719U2mkVgu
+	cQCPcqd43+1DhZICrLF85/nkX++/lmwZA1LKWl+KRcT26ygKoIihr0xAKXBSw9BCW9KrCZ2+acE
+	SVbpqJ658ZNsS9AXbObcusVjJuVrq8/h0KgwZ7CHZaUulY7b9CPe1CtHZkzr+7QR7FsJqgmpq7G
+	Bod/B1cpsRhtoGaCMQ8yTb+rxkJym7dNZO8+3by01JBy3Ax6di3S3kXeLJypwzQGiJ5g8rPZ3fH
+	+usL5EFgGGPvNA+wsNNz1Rephqozu67dDbZ102W1NmaygdqGCTuqQ8IWfZK4vC4AhODgK1zw1ay
+	LGkM0R6I+TmkYORniaQTNLfpiWbgpERSY3Ay7QZPEDmpLkmm6QBf7pLjUgEQ87Fh0vBFJhRFvXm
+	NF8ISAh1g0gjsKQiFv9h/vg==
+X-Received: by 2002:a05:7022:3c8b:b0:1b2:459d:331f with SMTP id a92af1059eb24-1b5525d007fmr28270412c88.16.1796054331755;
+        Mon, 30 Nov 2026 07:58:51 -0800 (PST)
+Received: from acemagic-m1 ([2401:7400:c804:b668:201b:f838:b7fe:aaf7])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm76444791c88.15.2026.11.30.07.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:58:51 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: dri-devel@lists.freedesktop.org
+Cc: cyrozap@gmail.com,
+	Ho Jie Feng <hjf3108@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8] drm/tiny: trigger5: Add MCT Trigger 5 USB display driver
+Date: Mon, 30 Nov 2026 23:58:23 +0800
+Message-ID: <20261130155824.959124-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,146 +101,1141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [cocci] [RFC] Detecting unchecked return values (with SmPL)?
-To: Julia Lawall <julia.lawall@inria.fr>, cocci@inria.fr
-Cc: tools@kernel.org, kernel-janitors@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>
-References: <214cdbae-b798-4ea4-8c1e-9eabdfd1663a@web.de>
- <3241c2f-7d9-f7e-d2f5-1e7980340c4@inria.fr>
- <992efd40-4f9f-48e3-83e8-ebff61c4f295@web.de>
- <2143c92c-6cd4-223-dea4-b8f4e6fa97b9@inria.fr>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <2143c92c-6cd4-223-dea4-b8f4e6fa97b9@inria.fr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:Bzil/5JLP9okdmq6k6WG/d4s+oDyA4eRKVDf0kGfpMo0ytg6tuc
- 7ntWWoCS8rqtIFhcMjfNtzIG6rfk/BR1Zo5t2zbGvMMMPfhjaFt4nP72gg17ETy+VsNU36v
- dPKB/s0zzfVPGIaaR5ulywylPQusl1Wa8lwbWlpcZfaRB8HlmA4PpAQVs1Kqe4zuPJK7EVJ
- sQXTGJf5wK4BEUchf6fSA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:V2W8bIdeYvs=;AgqpbfGQ+1QqfjF0foRia2gzoQh
- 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
+Content-Transfer-Encoding: 8bit
 
->> Would you find the following SmPL script variant more appropriate for
->> efficient source code searches?
->>
->>
->> @display2@
->> expression e;
->> identifier i;
->> @@
->> (e =3D i(...)
->> |
->> *i(...)
->> );
->>
->>
->> Would you be looking for more advanced data constraints here?
->=20
-> *i(...);
->=20
-> seemed completely fine.  There is no need to consider the other contexts
-> in which a funcion call can occur.
-Will such information influence the incomplete software documentation any =
-more?
+Add a DRM driver for MCT Trigger 5 USB display adapters.
+This supports USB 3 to HDMI/VGA displays adapters with
+trigger5 chipsets from j5create, StarTech and various others.
 
-Regards,
-Markus
+The driver implements modesetting and USB framebuffer updates,
+connector detection, and EDID retrieval.
+
+The protocol is based on reverse-engineering work by Forest Crossman
+(cyrozap) at: https://github.com/cyrozap/mct-usb-display-adapter-re
+and usb packet captures between the Windows driver and the device.
+
+Only the HDMI path has been tested. VGA selection is inferred from the
+absence of USB audio interfaces.
+
+Tested on JUA355. The list of USB device IDs are taken from the
+Windows driver INF.
+
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+---
+
+Patchwork:
+https://patchwork.freedesktop.org/series/176855/
+
+Changes in v8:
+- Use the clipped plane source rectangle for the damage offset and size.
+  (should be fixed in v7 but accidentally dropped due to shuffling
+   some git stuff around)
+- Use drm_mode_config_create_initial_state() and fail the probe on error.
+
+Link to v7:
+https://lore.kernel.org/dri-devel/20261130144114.910972-1-hjf3108@gmail.com/
+Changes in v7:
+- Add a header comment.
+- Move the connector last in struct trigger5_device.
+- Only check the hardware limits in mode_valid.
+- Drop the conversion buffer reservation from the plane atomic_check,
+  since other USB drivers don't do that either.
+  - note that drm_sysfb_plane_helper_atomic_check()/ssd130x/ssd132x
+    does the same check.
+
+Link to v6:
+https://lore.kernel.org/dri-devel/20261112154520.151617-1-hjf3108@gmail.com/
+Changes in v6:
+- Replace the USB transfer worker and vmalloc frame buffers
+  with eight URBs that send the frame in chunks
+- Remove keepalive work, it is not needed if it is never sent,
+  and disarm any keepalive it already has
+- Use container_of_const(), drm_dbg(), and drm_err_once()
+- Group plane code and function tables before CRTC code and tables.
+- Use the standard NULL-CRTC plane-check pattern and remove redundant
+  mode checks, the driver-specific no-EDID fallback, and the INF comment.
+
+Link to v5:
+https://lore.kernel.org/dri-devel/20261026112843.69795-1-hjf3108@gmail.com/
+Changes in v5:
+- Fix warnings found by kernel test robot
+
+Changes in v4:
+- Move the driver to drm/tiny
+- Remove the buffer resizing to reduce size of file
+
+Changes in v3:
+- Flush the vmalloc buffer before submitting the USB transfer.
+- Support display panning by using the source offset
+
+Changes in v2:
+- Move the buffer resizing to crtc_* functions so that we can report
+  out of memory errors to userspace
+- Change the PLL search function so that it is faster and doesn't
+  produce checkpatch warnings
+- Update drm functions: crtc reset becomes create_state
+- Fix warnings reported by kernel test robot
+
+sashiko review false positives in v1-4:
+- atomic in these function names mean that the changes should go through
+  through at once or not at all, nothing to do with atomic context.
+  Furthermore other drivers also have similar patterns
+- drm_gem_fb_begin_cpu_access is also required
+
+ MAINTAINERS                     |   7 +
+ drivers/gpu/drm/tiny/Kconfig    |  14 +
+ drivers/gpu/drm/tiny/Makefile   |   1 +
+ drivers/gpu/drm/tiny/trigger5.c | 984 ++++++++++++++++++++++++++++++++
+ 4 files changed, 1006 insertions(+)
+ create mode 100644 drivers/gpu/drm/tiny/trigger5.c
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0afa391498..1a74dc0320 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8455,6 +8455,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/display/panel/mantix,mlaf057we51-x.yaml
+ F:	drivers/gpu/drm/panel/panel-mantix-mlaf057we51.c
+ 
++DRM DRIVER FOR MCT TRIGGER 5 USB DISPLAY ADAPTERS
++M:	Ho Jie Feng <hjf3108@gmail.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
++F:	drivers/gpu/drm/tiny/trigger5.c
++
+ DRM DRIVER FOR MGA G200 GRAPHICS CHIPS
+ M:	Dave Airlie <airlied@redhat.com>
+ R:	Thomas Zimmermann <tzimmermann@suse.de>
+diff --git a/drivers/gpu/drm/tiny/Kconfig b/drivers/gpu/drm/tiny/Kconfig
+index 267b3103d3..2c0f3e82be 100644
+--- a/drivers/gpu/drm/tiny/Kconfig
++++ b/drivers/gpu/drm/tiny/Kconfig
+@@ -109,6 +109,20 @@ config DRM_PIXPAPER
+ 
+ 	  If M is selected, the module will be built as pixpaper.ko.
+ 
++config DRM_TRIGGER5
++	tristate "MCT Trigger 5 USB display adapters"
++	depends on DRM && USB && MMU
++	select DRM_CLIENT_SELECTION
++	select DRM_GEM_SHMEM_HELPER
++	select DRM_KMS_HELPER
++	help
++	  DRM driver for USB display adapters based on the MCT Trigger 5
++	  chipset, including the StarTech USB32VGAES and USB32HDES and the
++	  j5create JUA310 and JUA350.
++
++	  To compile this driver as a module, choose M here: the module
++	  will be called trigger5.
++
+ config TINYDRM_HX8357D
+ 	tristate "DRM support for HX8357D display panels"
+ 	depends on DRM && SPI
+diff --git a/drivers/gpu/drm/tiny/Makefile b/drivers/gpu/drm/tiny/Makefile
+index b4fa1554ae..61a7159f0e 100644
+--- a/drivers/gpu/drm/tiny/Makefile
++++ b/drivers/gpu/drm/tiny/Makefile
+@@ -8,6 +8,7 @@ obj-$(CONFIG_DRM_GLANDA) 			+= glandagpu.o
+ obj-$(CONFIG_DRM_GM12U320)		+= gm12u320.o
+ obj-$(CONFIG_DRM_PANEL_MIPI_DBI)	+= panel-mipi-dbi.o
+ obj-$(CONFIG_DRM_PIXPAPER)              += pixpaper.o
++obj-$(CONFIG_DRM_TRIGGER5)		+= trigger5.o
+ obj-$(CONFIG_TINYDRM_HX8357D)		+= hx8357d.o
+ obj-$(CONFIG_TINYDRM_ILI9163)		+= ili9163.o
+ obj-$(CONFIG_TINYDRM_ILI9225)		+= ili9225.o
+diff --git a/drivers/gpu/drm/tiny/trigger5.c b/drivers/gpu/drm/tiny/trigger5.c
+new file mode 100644
+index 0000000000..36e0340748
+--- /dev/null
++++ b/drivers/gpu/drm/tiny/trigger5.c
+@@ -0,0 +1,984 @@
++// SPDX-License-Identifier: GPL-2.0-only
++
++/*
++ * Driver for MCT Trigger 5 USB display chipsets
++ *
++ * Copyright (C) 2023-2026 Ho Jie Feng <hjf3108@gmail.com>
++ *
++ * This chipset has additional functionality not currently implemented:
++ * - Cursor plane
++ * - Frame compression
++ */
++
++#include <linux/array_size.h>
++#include <linux/atomic.h>
++#include <linux/completion.h>
++#include <linux/err.h>
++#include <linux/iosys-map.h>
++#include <linux/jiffies.h>
++#include <linux/math.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/overflow.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <linux/types.h>
++#include <linux/usb.h>
++
++#include <drm/clients/drm_client_setup.h>
++#include <drm/drm_atomic.h>
++#include <drm/drm_atomic_helper.h>
++#include <drm/drm_atomic_state_helper.h>
++#include <drm/drm_connector.h>
++#include <drm/drm_crtc.h>
++#include <drm/drm_crtc_helper.h>
++#include <drm/drm_damage_helper.h>
++#include <drm/drm_device.h>
++#include <drm/drm_drv.h>
++#include <drm/drm_edid.h>
++#include <drm/drm_encoder.h>
++#include <drm/drm_fbdev_shmem.h>
++#include <drm/drm_format_helper.h>
++#include <drm/drm_fourcc.h>
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_gem.h>
++#include <drm/drm_gem_atomic_helper.h>
++#include <drm/drm_gem_framebuffer_helper.h>
++#include <drm/drm_gem_shmem_helper.h>
++#include <drm/drm_managed.h>
++#include <drm/drm_modeset_helper.h>
++#include <drm/drm_modeset_helper_vtables.h>
++#include <drm/drm_plane.h>
++#include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
++#include <drm/drm_rect.h>
++
++#define DRIVER_NAME		"trigger5"
++#define DRIVER_DESC		"MCT Trigger 5 USB display adapter"
++
++#define DRIVER_MAJOR		1
++#define DRIVER_MINOR		0
++
++#define TRIGGER5_NUM_URBS	8
++#define TRIGGER5_URB_BUF_SIZE	SZ_128K
++#define TRIGGER5_MAX_FRAME_SIZE	SZ_8M
++
++struct trigger5_transfer {
++	struct trigger5_device *trigger5;
++	struct urb *urb;
++	struct completion done;
++};
++
++struct trigger5_device {
++	struct drm_device drm;
++	struct usb_interface *intf;
++	unsigned int bulk_pipe;
++
++	struct drm_plane plane;
++	struct drm_crtc crtc;
++	struct drm_encoder encoder;
++	struct drm_connector connector;
++
++	u16 frame_counter;
++
++	int next_transfer;
++	struct trigger5_transfer transfers[TRIGGER5_NUM_URBS];
++
++	atomic_t needs_reset;
++};
++
++struct trigger5_pll {
++	u8 prediv;
++	u8 mul1;
++	u8 mul2;
++	u8 div1;
++	u8 div2;
++} __packed;
++
++struct trigger5_mode_request {
++	__be16 height;
++	__be16 width;
++	__be16 line_total_pixels; /* minus one */
++	__be16 line_sync_pulse; /* minus one */
++	__be16 line_back_porch; /* minus one */
++	__be16 unknown1;
++	__be16 unknown2;
++	__be16 width_minus_one;
++	__be16 frame_total_lines; /* minus one */
++	__be16 frame_sync_pulse; /* minus one */
++	__be16 frame_back_porch; /* minus one */
++	__be16 unknown3;
++	__be16 unknown4;
++	__be16 height_minus_one;
++	struct trigger5_pll pll;
++	u8 hsync_polarity;
++	u8 vsync_polarity;
++} __packed;
++
++/* gm12u320.c uses the same header format */
++struct trigger5_bulk_header {
++	u8 magic; /* 0xfb */
++	u8 length; /* 0x14 */
++	__le16 counter; /* lower 12-bit counter, upper 4-bit packet flags */
++	__le16 horizontal_offset; /* lower 13-bit offset, upper 3-bit unknown */
++	__le16 vertical_offset; /* lower 13-bit offset, upper 3-bit unknown */
++	__le16 width; /* lower 13-bit width, upper 3-bit unknown */
++	__le16 height; /* lower 13-bit height, upper 3-bit unknown */
++	__le32 payload_length; /* lower 28-bit length, upper 4-bit flags */
++	u8 flags; /* bit 0 must be set */
++	u8 unknown1;
++	u8 unknown2;
++	u8 checksum;
++} __packed;
++
++#define TRIGGER5_REQUEST_KEEPALIVE		0x91
++#define TRIGGER5_REQUEST_GET_REGISTER		0xA5
++#define TRIGGER5_REQUEST_GET_STATUS		0xA6
++#define TRIGGER5_REQUEST_GET_EDID		0xA8
++#define TRIGGER5_REQUEST_SET_MODE		0xC3
++#define TRIGGER5_REQUEST_SET_REGISTER		0xC4
++#define TRIGGER5_REQUEST_SET_CURSOR_POSITION	0xC8
++#define TRIGGER5_REQUEST_FIRMWARE_RESET		0xD1
++
++#define TRIGGER5_BULK_TIMEOUT_MS		2000
++
++#define to_trigger5(x) container_of_const(x, struct trigger5_device, drm)
++
++static void trigger5_stop_io(struct trigger5_device *trigger5)
++{
++	int i;
++
++	for (i = 0; i < TRIGGER5_NUM_URBS; i++)
++		usb_kill_urb(trigger5->transfers[i].urb);
++}
++
++static int trigger5_usb_suspend(struct usb_interface *interface,
++				pm_message_t message)
++{
++	struct trigger5_device *trigger5 = usb_get_intfdata(interface);
++	int ret;
++
++	ret = drm_mode_config_helper_suspend(&trigger5->drm);
++	if (ret)
++		return ret;
++
++	trigger5_stop_io(trigger5);
++
++	return 0;
++}
++
++static int trigger5_usb_resume(struct usb_interface *interface)
++{
++	struct trigger5_device *trigger5 = usb_get_intfdata(interface);
++
++	return drm_mode_config_helper_resume(&trigger5->drm);
++}
++
++DEFINE_DRM_GEM_FOPS(trigger5_driver_fops);
++
++static const struct drm_driver trigger5_drm_driver = {
++	.driver_features = DRIVER_ATOMIC | DRIVER_GEM | DRIVER_MODESET,
++
++	/* GEM hooks */
++	.fops = &trigger5_driver_fops,
++	DRM_GEM_SHMEM_DRIVER_OPS,
++	DRM_FBDEV_SHMEM_DRIVER_OPS,
++
++	.name = DRIVER_NAME,
++	.desc = DRIVER_DESC,
++	.major = DRIVER_MAJOR,
++	.minor = DRIVER_MINOR,
++};
++
++static const struct drm_mode_config_funcs trigger5_mode_config_funcs = {
++	.fb_create = drm_gem_fb_create_with_dirty,
++	.atomic_check = drm_atomic_helper_check,
++	.atomic_commit = drm_atomic_helper_commit,
++};
++
++static u64 trigger5_calculate_pll(struct trigger5_pll *pll, int clock)
++{
++	u64 ref_clock = 10000000;
++	u64 target_clock = (u64)clock * 1000;
++	u64 calculated_clock, calculated_err, best_err = U64_MAX;
++	int prediv_div2, prediv, mul1, mul2, div1, div2;
++
++	/* Use values found in the capture */
++	for (prediv_div2 = 0x02; prediv_div2 <= 0x100; prediv_div2 <<= 1) {
++		for (mul1 = 1; mul1 <= 0x32; mul1++) {
++			for (mul2 = mul1; mul2 <= 0x32; mul2++) {
++				for (div1 = 1; div1 <= 0x32; div1++) {
++					if (!best_err)
++						break;
++					calculated_clock =
++						div_u64(ref_clock * mul1 * mul2,
++							prediv_div2 * div1);
++					calculated_err =
++						abs_diff(calculated_clock,
++							 target_clock);
++					if (prediv_div2 <= 0x10) {
++						div2 = prediv_div2;
++						prediv = 1;
++					} else {
++						div2 = 0x10;
++						prediv = prediv_div2 >> 4;
++					}
++					if (calculated_err < best_err) {
++						best_err =
++							calculated_err;
++						pll->mul1 = mul1;
++						pll->mul2 = mul2;
++						pll->div1 = div1;
++						pll->div2 = div2;
++						pll->prediv = prediv;
++					}
++				}
++			}
++		}
++	}
++	return best_err;
++}
++
++static void trigger5_reset(struct trigger5_device *trigger5, int err)
++{
++	if (!atomic_xchg(&trigger5->needs_reset, 1))
++		usb_queue_reset_device(trigger5->intf);
++
++	drm_err(&trigger5->drm, "USB transfer failed: %d, resetting adapter\n",
++		err);
++}
++
++static void trigger5_urb_complete(struct urb *urb)
++{
++	struct trigger5_transfer *transfer = urb->context;
++	struct trigger5_device *trigger5 = transfer->trigger5;
++
++	switch (urb->status) {
++	case -ENOENT:
++	case -ECONNRESET:
++	case -ESHUTDOWN:
++		break;
++	case 0:
++		if (urb->actual_length == urb->transfer_buffer_length)
++			break;
++		fallthrough;
++	default:
++		trigger5_reset(trigger5, urb->status);
++		break;
++	}
++
++	complete(&transfer->done);
++}
++
++static struct trigger5_transfer *
++trigger5_get_next_urb(struct trigger5_device *trigger5)
++{
++	struct trigger5_transfer *transfer =
++		&trigger5->transfers[trigger5->next_transfer];
++
++	if (atomic_read(&trigger5->needs_reset))
++		return ERR_PTR(-EIO);
++
++	if (!wait_for_completion_timeout(&transfer->done,
++					 msecs_to_jiffies(TRIGGER5_BULK_TIMEOUT_MS))) {
++		trigger5_reset(trigger5, -ETIMEDOUT);
++		return ERR_PTR(-ETIMEDOUT);
++	}
++
++	trigger5->next_transfer =
++		(trigger5->next_transfer + 1) % TRIGGER5_NUM_URBS;
++
++	return transfer;
++}
++
++static int trigger5_submit_urb(struct trigger5_transfer *transfer, size_t len)
++{
++	int ret;
++
++	transfer->urb->transfer_buffer_length = len;
++	ret = usb_submit_urb(transfer->urb, GFP_KERNEL);
++	if (ret) {
++		drm_err_once(&transfer->trigger5->drm,
++			     "failed to submit USB transfer: %d\n", ret);
++		complete(&transfer->done);
++	}
++
++	return ret;
++}
++
++static void trigger5_free_urbs(struct trigger5_device *trigger5)
++{
++	int i;
++
++	for (i = 0; i < TRIGGER5_NUM_URBS; i++)
++		usb_free_urb(trigger5->transfers[i].urb);
++}
++
++static int trigger5_alloc_urbs(struct trigger5_device *trigger5)
++{
++	struct usb_device *udev = interface_to_usbdev(trigger5->intf);
++	struct trigger5_transfer *transfer;
++	struct urb *urb;
++	void *buf;
++	int i;
++
++	for (i = 0; i < TRIGGER5_NUM_URBS; i++) {
++		transfer = &trigger5->transfers[i];
++
++		urb = usb_alloc_urb(0, GFP_KERNEL);
++		if (!urb)
++			return -ENOMEM;
++		transfer->urb = urb;
++
++		buf = kmalloc(TRIGGER5_URB_BUF_SIZE, GFP_KERNEL);
++		if (!buf)
++			return -ENOMEM;
++
++		usb_fill_bulk_urb(urb, udev, trigger5->bulk_pipe, buf,
++				  TRIGGER5_URB_BUF_SIZE, trigger5_urb_complete,
++				  transfer);
++		urb->transfer_flags |= URB_FREE_BUFFER;
++
++		transfer->trigger5 = trigger5;
++		init_completion(&transfer->done);
++		complete(&transfer->done);
++	}
++
++	return 0;
++}
++
++static size_t trigger5_mode_buf_len(const struct drm_display_mode *mode)
++{
++	return size_add(array3_size(mode->hdisplay, mode->vdisplay, 3),
++			sizeof(struct trigger5_bulk_header));
++}
++
++static int trigger5_plane_atomic_check(struct drm_plane *plane,
++				       struct drm_atomic_commit *state)
++{
++	struct drm_plane_state *new_plane_state =
++		drm_atomic_get_new_plane_state(state, plane);
++	struct drm_crtc *crtc = new_plane_state->crtc;
++	struct drm_crtc_state *new_crtc_state = NULL;
++
++	if (crtc)
++		new_crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
++
++	return drm_atomic_helper_check_plane_state(new_plane_state,
++						   new_crtc_state,
++						   DRM_PLANE_NO_SCALING,
++						   DRM_PLANE_NO_SCALING,
++						   false, false);
++}
++
++static u8 trigger5_bulk_header_checksum(const struct trigger5_bulk_header *header)
++{
++	const u8 *data = (const u8 *)header;
++	u16 checksum = 0;
++	size_t i;
++
++	for (i = 0; i < sizeof(struct trigger5_bulk_header) - 1; i++)
++		checksum += data[i];
++	checksum &= 0xff;
++	checksum = 0x100 - checksum;
++	return checksum & 0xff;
++}
++
++static void trigger5_plane_atomic_update(struct drm_plane *plane,
++					 struct drm_atomic_commit *atomic_state)
++{
++	struct drm_plane_state *old_state =
++		drm_atomic_get_old_plane_state(atomic_state, plane);
++	struct drm_plane_state *state =
++		drm_atomic_get_new_plane_state(atomic_state, plane);
++	struct drm_shadow_plane_state *shadow_plane_state =
++		to_drm_shadow_plane_state(state);
++	struct trigger5_device *trigger5 = to_trigger5(plane->dev);
++	struct trigger5_transfer *transfer;
++	struct trigger5_bulk_header *header;
++	struct drm_rect current_rect, src_rect, clip;
++	struct iosys_map data_map;
++	size_t payload_len;
++	int width, height, lines_per_urb;
++	int idx, y;
++
++	/* So far, no way to send a batch of rects atomically is found */
++	if (!drm_atomic_helper_damage_merged(old_state, state, &current_rect))
++		return;
++
++	if (!drm_dev_enter(plane->dev, &idx))
++		return;
++
++	drm_rect_fp_to_int(&src_rect, &state->src);
++
++	/* Clip merged damage to the new resolution. */
++	if (!drm_rect_intersect(&current_rect, &src_rect))
++		goto exit;
++
++	width = drm_rect_width(&current_rect);
++	height = drm_rect_height(&current_rect);
++	payload_len = array3_size(width, height, 3);
++	lines_per_urb = TRIGGER5_URB_BUF_SIZE / (width * 3);
++
++	if (drm_gem_fb_begin_cpu_access(state->fb, DMA_FROM_DEVICE) < 0)
++		goto exit;
++
++	transfer = trigger5_get_next_urb(trigger5);
++	if (IS_ERR(transfer))
++		goto exit_end_cpu_access;
++
++	header = transfer->urb->transfer_buffer;
++	header->magic = 0xfb;
++	header->length = 0x14;
++	/* flags 0: uncompressed 24-bit RGB888. */
++	header->counter =
++		cpu_to_le16((trigger5->frame_counter++) & 0xfff);
++	header->horizontal_offset = cpu_to_le16(current_rect.x1 - src_rect.x1);
++	header->vertical_offset = cpu_to_le16(current_rect.y1 - src_rect.y1);
++	header->width = cpu_to_le16(width);
++	header->height = cpu_to_le16(height);
++	header->payload_length = cpu_to_le32((u32)payload_len);
++	header->flags = 0x1;
++	header->unknown1 = 0;
++	header->unknown2 = 0;
++	header->checksum = trigger5_bulk_header_checksum(header);
++
++	if (trigger5_submit_urb(transfer, sizeof(*header)))
++		goto exit_end_cpu_access;
++
++	clip = current_rect;
++	for (y = current_rect.y1; y < current_rect.y2; y += lines_per_urb) {
++		clip.y1 = y;
++		clip.y2 = min(y + lines_per_urb, current_rect.y2);
++
++		transfer = trigger5_get_next_urb(trigger5);
++		if (IS_ERR(transfer))
++			break;
++
++		iosys_map_set_vaddr(&data_map, transfer->urb->transfer_buffer);
++		drm_fb_xrgb8888_to_rgb888(&data_map, NULL,
++					  &shadow_plane_state->data[0],
++					  state->fb, &clip,
++					  &shadow_plane_state->fmtcnv_state);
++
++		if (trigger5_submit_urb(transfer,
++					width * 3 * drm_rect_height(&clip)))
++			break;
++	}
++
++exit_end_cpu_access:
++	drm_gem_fb_end_cpu_access(state->fb, DMA_FROM_DEVICE);
++exit:
++	drm_dev_exit(idx);
++}
++
++static const struct drm_plane_helper_funcs trigger5_plane_helper_funcs = {
++	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
++	.atomic_check = trigger5_plane_atomic_check,
++	.atomic_update = trigger5_plane_atomic_update,
++};
++
++static const struct drm_plane_funcs trigger5_plane_funcs = {
++	.update_plane = drm_atomic_helper_update_plane,
++	.disable_plane = drm_atomic_helper_disable_plane,
++	.destroy = drm_plane_cleanup,
++	DRM_GEM_SHADOW_PLANE_FUNCS,
++};
++
++static const u32 trigger5_plane_formats[] = {
++	DRM_FORMAT_XRGB8888,
++};
++
++static void trigger5_crtc_atomic_enable(struct drm_crtc *crtc,
++					struct drm_atomic_commit *state)
++{
++	struct trigger5_device *trigger5 = to_trigger5(crtc->dev);
++	struct usb_device *udev = interface_to_usbdev(trigger5->intf);
++	struct drm_crtc_state *crtc_state =
++		drm_atomic_get_new_crtc_state(state, crtc);
++	struct drm_display_mode *mode = &crtc_state->mode;
++	struct trigger5_mode_request request = {};
++	u8 data[4];
++	u64 clk;
++	int idx, ret;
++
++	if (!drm_dev_enter(crtc->dev, &idx))
++		return;
++
++	trigger5_stop_io(trigger5);
++
++	/* Sequence recovered from USB captures. */
++	ret = usb_control_msg_recv(udev, 0,
++				   TRIGGER5_REQUEST_FIRMWARE_RESET,
++				   USB_DIR_IN | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0x0000, 0x0000, data, 1,
++				   USB_CTRL_GET_TIMEOUT, GFP_KERNEL);
++	if (ret)
++		goto err;
++
++	request.height = cpu_to_be16(mode->vdisplay);
++	request.height_minus_one = cpu_to_be16(mode->vdisplay - 1);
++	request.width = cpu_to_be16(mode->hdisplay);
++	request.width_minus_one = cpu_to_be16(mode->hdisplay - 1);
++
++	request.line_total_pixels = cpu_to_be16(mode->htotal - 1);
++	request.line_sync_pulse =
++		cpu_to_be16(mode->hsync_end - mode->hsync_start - 1);
++	request.line_back_porch =
++		cpu_to_be16(mode->htotal - mode->hsync_end - 1);
++
++	request.frame_total_lines = cpu_to_be16(mode->vtotal - 1);
++	request.frame_sync_pulse =
++		cpu_to_be16(mode->vsync_end - mode->vsync_start - 1);
++	request.frame_back_porch =
++		cpu_to_be16(mode->vtotal - mode->vsync_end - 1);
++	request.unknown1 = cpu_to_be16(0xff);
++	request.unknown2 = cpu_to_be16(0xff);
++	request.unknown3 = cpu_to_be16(0xff);
++	request.unknown4 = cpu_to_be16(0xff);
++
++	request.hsync_polarity = (mode->flags & DRM_MODE_FLAG_PHSYNC) ? 0 : 1;
++	request.vsync_polarity = (mode->flags & DRM_MODE_FLAG_PVSYNC) ? 0 : 1;
++
++	trigger5_calculate_pll(&request.pll, mode->clock);
++	clk = div_u64(10000000ULL * request.pll.mul1 * request.pll.mul2,
++		      (u32)request.pll.prediv * request.pll.div1 *
++			      request.pll.div2 * 1000);
++	drm_dbg(&trigger5->drm,
++		"pll: %02x %02x %02x %02x %02x -> %llu kHz (want %d kHz)\n",
++		request.pll.prediv, request.pll.mul1, request.pll.mul2,
++		request.pll.div1, request.pll.div2, clk, mode->clock);
++
++	/* wValue can be any value since we are sending a custom mode */
++	ret = usb_control_msg_send(udev, 0, TRIGGER5_REQUEST_SET_MODE,
++				   USB_DIR_OUT | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0, 0, &request, sizeof(request),
++				   USB_CTRL_SET_TIMEOUT, GFP_KERNEL);
++	if (ret)
++		goto err;
++
++	ret = usb_control_msg_recv(udev, 0,
++				   TRIGGER5_REQUEST_FIRMWARE_RESET,
++				   USB_DIR_IN | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0x0201, 0x0000, data, 1,
++				   USB_CTRL_GET_TIMEOUT, GFP_KERNEL);
++	if (ret)
++		goto err;
++
++	ret = usb_control_msg_recv(udev, 0,
++				   TRIGGER5_REQUEST_GET_REGISTER,
++				   USB_DIR_IN | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0x0000, 0xec34, data, sizeof(data),
++				   USB_CTRL_GET_TIMEOUT, GFP_KERNEL);
++	if (ret)
++		goto err;
++
++	data[0] = 0x60;
++	data[1] = 0x00;
++	data[2] = 0x00;
++	data[3] = 0x10;
++	ret = usb_control_msg_send(udev, 0,
++				   TRIGGER5_REQUEST_SET_REGISTER,
++				   USB_DIR_OUT | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0x0000, 0xec34, data, sizeof(data),
++				   USB_CTRL_SET_TIMEOUT, GFP_KERNEL);
++	if (ret)
++		goto err;
++
++	goto exit;
++
++err:
++	drm_err_once(&trigger5->drm, "failed to configure display mode: %d\n", ret);
++exit:
++	drm_dev_exit(idx);
++}
++
++static void trigger5_crtc_atomic_disable(struct drm_crtc *crtc,
++					 struct drm_atomic_commit *state)
++{
++	struct trigger5_device *trigger5 = to_trigger5(crtc->dev);
++	struct usb_device *udev = interface_to_usbdev(trigger5->intf);
++	u8 data;
++	int idx, ret;
++
++	if (!drm_dev_enter(crtc->dev, &idx))
++		return;
++
++	trigger5_stop_io(trigger5);
++
++	ret = usb_control_msg_recv(udev, 0,
++				   TRIGGER5_REQUEST_FIRMWARE_RESET,
++				   USB_DIR_IN | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0x0001, 0x0000, &data, 1,
++				   USB_CTRL_GET_TIMEOUT, GFP_KERNEL);
++	if (ret)
++		drm_err_once(&trigger5->drm, "failed to disable display: %d\n", ret);
++
++	drm_dev_exit(idx);
++}
++
++static enum drm_mode_status
++trigger5_crtc_mode_valid(struct drm_crtc *crtc,
++			 const struct drm_display_mode *mode)
++{
++	struct trigger5_pll pll;
++	u64 err, ppm;
++
++	/* sync pulse and back porch are sent minus one */
++	if (mode->hsync_end == mode->hsync_start ||
++	    mode->htotal == mode->hsync_end)
++		return MODE_H_ILLEGAL;
++
++	if (mode->vsync_end == mode->vsync_start ||
++	    mode->vtotal == mode->vsync_end)
++		return MODE_V_ILLEGAL;
++
++	if (trigger5_mode_buf_len(mode) > TRIGGER5_MAX_FRAME_SIZE)
++		return MODE_MEM;
++
++	err = trigger5_calculate_pll(&pll, mode->clock);
++	ppm = div64_u64(err * 1000, mode->clock);
++	if (ppm > 10000)
++		return MODE_CLOCK_RANGE;
++
++	return MODE_OK;
++}
++
++static const struct drm_mode_config_helper_funcs
++trigger5_mode_config_helper_funcs = {
++	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
++};
++
++static const struct drm_crtc_helper_funcs trigger5_crtc_helper_funcs = {
++	.mode_valid = trigger5_crtc_mode_valid,
++	.atomic_disable = trigger5_crtc_atomic_disable,
++	.atomic_check = drm_crtc_helper_atomic_check,
++	.atomic_enable = trigger5_crtc_atomic_enable,
++};
++
++static const struct drm_crtc_funcs trigger5_crtc_funcs = {
++	.atomic_create_state = drm_atomic_helper_crtc_create_state,
++	.destroy = drm_crtc_cleanup,
++	.set_config = drm_atomic_helper_set_config,
++	.page_flip = drm_atomic_helper_page_flip,
++	.atomic_duplicate_state = drm_atomic_helper_crtc_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
++};
++
++static const struct drm_encoder_funcs trigger5_encoder_funcs = {
++	.destroy = drm_encoder_cleanup,
++};
++
++static int trigger5_read_edid(void *data, u8 *buf, unsigned int block,
++			      size_t len)
++{
++	struct trigger5_device *trigger5 = data;
++	struct usb_device *udev = interface_to_usbdev(trigger5->intf);
++	int idx, ret;
++
++	if (!drm_dev_enter(&trigger5->drm, &idx))
++		return -ENODEV;
++
++	ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
++			      TRIGGER5_REQUEST_GET_EDID,
++			      USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			      block, 0, buf, len, USB_CTRL_GET_TIMEOUT);
++	drm_dev_exit(idx);
++
++	if (ret < 0)
++		return ret;
++	if (ret != len)
++		return -EIO;
++
++	return 0;
++}
++
++static int trigger5_connector_get_modes(struct drm_connector *connector)
++{
++	struct trigger5_device *trigger5 = to_trigger5(connector->dev);
++	const struct drm_edid *edid;
++	int count;
++
++	edid = drm_edid_read_custom(connector, trigger5_read_edid, trigger5);
++	drm_edid_connector_update(connector, edid);
++	count = drm_edid_connector_add_modes(connector);
++	drm_edid_free(edid);
++
++	return count;
++}
++
++static enum drm_connector_status
++trigger5_detect(struct drm_connector *connector, bool force)
++{
++	struct trigger5_device *trigger5 = to_trigger5(connector->dev);
++	struct usb_device *udev = interface_to_usbdev(trigger5->intf);
++	u8 status[2];
++	int idx, ret;
++
++	if (!drm_dev_enter(&trigger5->drm, &idx))
++		return connector_status_disconnected;
++
++	ret = usb_control_msg_recv(udev, 0, TRIGGER5_REQUEST_GET_STATUS,
++				   USB_DIR_IN | USB_TYPE_VENDOR |
++					   USB_RECIP_DEVICE,
++				   0xff, 0x3, status, sizeof(status),
++				   USB_CTRL_GET_TIMEOUT, GFP_KERNEL);
++	drm_dev_exit(idx);
++
++	if (ret)
++		return connector_status_unknown;
++
++	return status[1] == 1 ? connector_status_connected :
++			     connector_status_disconnected;
++}
++
++static const struct drm_connector_helper_funcs trigger5_connector_helper_funcs = {
++	.get_modes = trigger5_connector_get_modes,
++};
++
++static const struct drm_connector_funcs trigger5_connector_funcs = {
++	.fill_modes = drm_helper_probe_single_connector_modes,
++	.destroy = drm_connector_cleanup,
++	.detect = trigger5_detect,
++	.atomic_create_state = drm_atomic_helper_connector_create_state,
++	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
++};
++
++static int trigger5_connector_init(struct trigger5_device *trigger5,
++				   int connector_type)
++{
++	int ret;
++
++	drm_connector_helper_add(&trigger5->connector,
++				 &trigger5_connector_helper_funcs);
++	ret = drm_connector_init(&trigger5->drm, &trigger5->connector,
++				 &trigger5_connector_funcs, connector_type);
++	trigger5->connector.polled =
++		DRM_CONNECTOR_POLL_CONNECT | DRM_CONNECTOR_POLL_DISCONNECT;
++	return ret;
++}
++
++static int trigger5_usb_probe(struct usb_interface *interface,
++			      const struct usb_device_id *id)
++{
++	int ret;
++	struct trigger5_device *trigger5;
++	struct usb_endpoint_descriptor *bulk_out;
++	struct drm_device *dev;
++	struct device *dma_dev;
++	struct usb_device *udev = interface_to_usbdev(interface);
++	/* Heuristic: Presence of audio interfaces indicates HDMI. */
++	bool is_hdmi = udev->actconfig->desc.bNumInterfaces > 1;
++	u8 data;
++
++	trigger5 = devm_drm_dev_alloc(&interface->dev, &trigger5_drm_driver,
++				      struct trigger5_device, drm);
++	if (IS_ERR(trigger5))
++		return PTR_ERR(trigger5);
++
++	trigger5->intf = interface;
++
++	ret = usb_find_bulk_out_endpoint(interface->cur_altsetting, &bulk_out);
++	if (ret)
++		return ret;
++	trigger5->bulk_pipe =
++		usb_sndbulkpipe(udev, usb_endpoint_num(bulk_out));
++
++	/* Disarm the keepalive */
++	usb_control_msg_recv(udev, 0, TRIGGER5_REQUEST_KEEPALIVE,
++			     USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_DEVICE,
++			     0, 0, &data, 1, USB_CTRL_GET_TIMEOUT, GFP_KERNEL);
++
++	dev = &trigger5->drm;
++
++	dma_dev = usb_intf_get_dma_device(interface);
++	if (dma_dev) {
++		drm_dev_set_dma_dev(dev, dma_dev);
++		put_device(dma_dev);
++	} else {
++		drm_warn(dev,
++			 "buffer sharing not supported"); /* not an error */
++	}
++
++	ret = drmm_mode_config_init(dev);
++	if (ret)
++		return ret;
++
++	/*
++	 * The device has a built-in mode list, however we ignore
++	 * the mode list because the device accepts custom modes
++	 */
++	dev->mode_config.min_width = 1;
++	dev->mode_config.max_width = 8191;
++	dev->mode_config.min_height = 1;
++	dev->mode_config.max_height = 8191;
++
++	dev->mode_config.funcs = &trigger5_mode_config_funcs;
++	dev->mode_config.helper_private = &trigger5_mode_config_helper_funcs;
++
++	ret = drm_universal_plane_init(dev, &trigger5->plane, 0,
++				       &trigger5_plane_funcs,
++				       trigger5_plane_formats,
++				       ARRAY_SIZE(trigger5_plane_formats), NULL,
++				       DRM_PLANE_TYPE_PRIMARY, NULL);
++	if (ret)
++		return ret;
++
++	drm_plane_helper_add(&trigger5->plane, &trigger5_plane_helper_funcs);
++	drm_plane_enable_fb_damage_clips(&trigger5->plane);
++
++	ret = drm_crtc_init_with_planes(dev, &trigger5->crtc, &trigger5->plane,
++					NULL, &trigger5_crtc_funcs, NULL);
++	if (ret)
++		return ret;
++
++	drm_crtc_helper_add(&trigger5->crtc, &trigger5_crtc_helper_funcs);
++
++	ret = trigger5_connector_init(trigger5, is_hdmi ?
++					      DRM_MODE_CONNECTOR_HDMIA :
++					      DRM_MODE_CONNECTOR_VGA);
++	if (ret)
++		return ret;
++
++	ret = drm_encoder_init(dev, &trigger5->encoder, &trigger5_encoder_funcs,
++			       is_hdmi ? DRM_MODE_ENCODER_TMDS :
++					 DRM_MODE_ENCODER_DAC, NULL);
++	if (ret)
++		return ret;
++	trigger5->encoder.possible_crtcs = drm_crtc_mask(&trigger5->crtc);
++
++	ret = drm_connector_attach_encoder(&trigger5->connector,
++					   &trigger5->encoder);
++	if (ret)
++		return ret;
++
++	ret = trigger5_alloc_urbs(trigger5);
++	if (ret)
++		goto err_free_urbs;
++
++	ret = drm_mode_config_create_initial_state(dev);
++	if (ret)
++		goto err_free_urbs;
++
++	usb_set_intfdata(interface, trigger5);
++
++	drm_kms_helper_poll_init(dev);
++
++	ret = drm_dev_register(dev, 0);
++	if (ret)
++		goto err_poll_fini;
++
++	drm_client_setup(dev, NULL);
++
++	return 0;
++
++err_poll_fini:
++	drm_kms_helper_poll_fini(dev);
++	usb_set_intfdata(interface, NULL);
++err_free_urbs:
++	trigger5_free_urbs(trigger5);
++	return ret;
++}
++
++static void trigger5_usb_disconnect(struct usb_interface *interface)
++{
++	struct trigger5_device *trigger5 = usb_get_intfdata(interface);
++	struct drm_device *dev = &trigger5->drm;
++
++	drm_kms_helper_poll_fini(dev);
++	drm_dev_unplug(dev);
++	drm_atomic_helper_shutdown(dev);
++	trigger5_stop_io(trigger5);
++	trigger5_free_urbs(trigger5);
++}
++
++static const struct usb_device_id id_table[] = {
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5800, 0) }, /* HDMI */
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5801, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5802, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5803, 0) },
++	{ USB_DEVICE(0x0711, 0x5804) }, /* VGA */
++	{ USB_DEVICE(0x0711, 0x5805) },
++	{ USB_DEVICE(0x0711, 0x5806) },
++	{ USB_DEVICE(0x0711, 0x5807) },
++	{ USB_DEVICE(0x0711, 0x5808) },
++	{ USB_DEVICE(0x0711, 0x5809) },
++	{ USB_DEVICE(0x0711, 0x580A) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x580B, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x580C, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x580D, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x580E, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x580F, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5810, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5811, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5812, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5813, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5814, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5815, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5816, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5817, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5818, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5819, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x581A, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x581B, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x581C, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x581D, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x581E, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x581F, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5820, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5821, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5822, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5823, 0) },
++	{ USB_DEVICE(0x0711, 0x5824) },
++	{ USB_DEVICE(0x0711, 0x5825) },
++	{ USB_DEVICE(0x0711, 0x5826) },
++	{ USB_DEVICE(0x0711, 0x5827) },
++	{ USB_DEVICE(0x0711, 0x5828) },
++	{ USB_DEVICE(0x0711, 0x5829) },
++	{ USB_DEVICE(0x0711, 0x582A) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x582B, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x582C, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x582D, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x582E, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x582F, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5830, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5831, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5832, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x5833, 0) },
++	{ USB_DEVICE(0x0711, 0x5834) },
++	{ USB_DEVICE(0x0711, 0x5835) },
++	{ USB_DEVICE(0x0711, 0x5836) },
++	{ USB_DEVICE(0x0711, 0x5837) },
++	{ USB_DEVICE(0x0711, 0x5838) },
++	{ USB_DEVICE(0x0711, 0x5839) },
++	{ USB_DEVICE(0x0711, 0x583A) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x583B, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x583C, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x583D, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x583E, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(0x0711, 0x583F, 0) },
++	{},
++};
++MODULE_DEVICE_TABLE(usb, id_table);
++
++static struct usb_driver trigger5_driver = {
++	.name = DRIVER_NAME,
++	.probe = trigger5_usb_probe,
++	.disconnect = trigger5_usb_disconnect,
++	.suspend = trigger5_usb_suspend,
++	.resume = trigger5_usb_resume,
++	.reset_resume = trigger5_usb_resume,
++	.id_table = id_table,
++};
++module_usb_driver(trigger5_driver);
++MODULE_AUTHOR("Ho Jie Feng <hjf3108@gmail.com>");
++MODULE_DESCRIPTION(DRIVER_DESC);
++MODULE_LICENSE("GPL");
+
+base-commit: 52b66f0dfe8d1a393b4ca342afdb89bc16f0892c
+-- 
+2.53.0
+
