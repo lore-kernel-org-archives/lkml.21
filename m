@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796055046;
-	b=Dom+DbJgk9mSdsNA3KF9RBR+F+tm7OJmMnSMRaXFewYkG/hQR5GppCGWThOHJnflR1E/
-	 XjGOePggCA2hbkKcIVVlPftzyVw3U94brg3lcxpUk/90NOBImmNk/DKrCpI1dpfn/54Fm
-	 IXkbAFtYLoJc1jPR/74oV/CZu4Z27ctPaBS1pWlGYwh/DPcOYMuwVm3WxuMP+bV9SKhuk
-	 +hoLYjNYYs1/48dKoPxnAeOCjhy54u9/vq+ZeJP+sFCvwwL8ZEO/DrLx+I/DF2emf94nu
-	 25SLkPBCsvfStNfWSbKzddFG2RbwkC6onFVDTgjQHnG8+AnvyJVACiX/IdYXq8sbOYg==
+	b=1kKiIUhYRrxHMUT+r7lhra00u9N10PEqDA3+vpFRHCtdkWWRU7fE5/HNnxMaIFBqI1Ny
+	 +kvlDi1xx5f38TlP9u1NTLQHEAwVoK5mlAALBWqXUWvooXUN1xPzhOnKjOp+JU1XIlaqH
+	 J0goKz5YDAoi7AEmmePGy/4CcVwnyOziRI2ulovtmawmAtv2S/xU3gcqO9g67YcN8n4MU
+	 vjLh8/yt8nblHHxkDPHzOvQ6LfZ2gceBvKcvexeG/y+071K5X37pJ+vuagzXCN2LAgKIL
+	 VzkVYiP6pau4QKxn+Fp5YPFughX6kuyJbFMHxEGZIwAa3Ki1aPFcmf4lFRbqMZUlJyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796055046;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BgGc00PAYQ1DB09Ha2WfTebYYTt6oGnU7wIGDEjinlk=;
-	b=UmH5zbIs1l8yZjM0eTtOCy8HPIYWsHdqNeRVgi+sCuATOwAp7Ia7YlDb6Q5qG08s8yZM
-	 OOMBRHOXKOaMXiFLf9bkyp6jacauiO+fjMQeI5CSHl/HTWNbqDbUhxNBh2vjrSTiDnken
-	 EZXHnakr1RCpJXdYEzatYbQgNUoRpuI2bGditcuGUreUXmlHOcAWadmHCF39GmRjwqTG0
-	 Z5sTdp8/VT3+XZLL2BjyIW3b6aa+fndarvdxsrezKMwDb9niQ3TtZneNTXFiA8+0YVpGB
-	 iu5hwwJQE6x35oEx2oY7u5b+XT6bDM+TWX+fyn0/R6yBnXTy35c01N288VxOSSwBTFw==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AQerY+P4ueCywFpYTeZPTAWo1e9FZ+QvN/yCvqYJ860=;
+	b=WE6Wwf0jLTHL9sybOy2JDMmn4GbWFzV7uj++Xz0GkQ66r3Pv8gW4nw5u8lTg4mOcxykk
+	 xhkCj4mgblVKcelPq0rbFoEG3WBnoctfjqjrCpd/j+uY1cl0eaEwHDztJzUwDxZkdYMv9
+	 JF0dG1KDAtmCFFS4bfk9eFMsO4dxnD8hn+fVV1WFwVJD0Up/8sxZfFIe9rS6278cQutB3
+	 crUcKLP00twcmNgwHLobJNFoNhIsJAkbD4SHHMw9k+KaeyIYDGrj1OA0oNSV3dEDfZsGy
+	 1nlWU1Fn6QN6Ff9MM24yat6L+uvMlAOO73tpLcVg4CE0uE2SDqvEFnaZdTCoW3rrI0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HL8c1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnzR7TfU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18015606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 280DA606A325;
+	Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HL8c1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96BAC1F0089F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:10:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnzR7TfU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 182951F00897;
+	Mon, 30 Nov 2026 16:10:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796055045;
-	bh=BgGc00PAYQ1DB09Ha2WfTebYYTt6oGnU7wIGDEjinlk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=A+HL8c1dy4ZYK2p3PmWGyGyC8FPJmP9MmE1vEFMUc6BbF2Yf7kZhBU9koFG0uSpb0
-	 kpN2cW33HkwHevxG0kuqpZsPn/x1ov8/HIfThZgV2wyxO3uoMQBj8hkcUD97yOjgl7
-	 Coj4W0DHkuoN2cfPGwmb/Kc77lpF36CDt0E0xS6XjKoI0RIxK7KeBWieCB5K4gSYno
-	 3/oKpu8njT9GPMhMp6WpeMS9888qZKchp9kpUqziUTWL392O2cBU0VnxlY3hCNM8S1
-	 MhBqHSo3iirLlFajP8UIPUxbo46tk0JfyoUdZH5KCPuaf49O2+cH8xMGVMCdzVLNUV
-	 +o6GwnH51U4Xw==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c506a231b88so1409252066b.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:10:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEB/Mod7yDHRnpw6xNsal/L6KJfq4oIpUHZ+azxK7V4bdwifhfGhgVJ7f3SD8IC+ZOlGBe4RfE7hkTPhbs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PBnRC/MyA1vZ6O8tz44qn+tnRbQgP9I6CAG+jqewwM7pWnzm2
-	gllzbO9cBGgdmilm5PA46QmhGZwDAI/+q6jaoGjR7dJqN2hkMT2Y/E4INsnsUkPw/RkXjae23LR
-	x4/mrGxxCJ8h44HxZTlsH4NwGVHKKgZkZBElsvTSfRA==
-X-Received: by 2002:a17:907:d48c:b0:c51:bcdc:15ba with SMTP id
- a640c23a62f3a-c51bcdc16d2mr1248876766b.43.1796055044475; Mon, 30 Nov 2026
- 08:10:44 -0800 (PST)
+	bh=AQerY+P4ueCywFpYTeZPTAWo1e9FZ+QvN/yCvqYJ860=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JnzR7TfULC3Xnb+YJyojuk/6HJa6HnRjNxfcv1rgubGA3e0c2yyVQyc7/oD1mkV0u
+	 Fb0B7hXUr+31SmMlBnPHLb9KXoD0iKc4XFCuG9/91inGCPKZrjA9Uu/gb7Hd76mH/F
+	 6brXfDZlqEXTzsG+6x0CmnD0DOwZQoCQt+BukLFsYnJfMvLWMcUkGvleK8YZKyGfu4
+	 otQ33UAZ6VCtOPFHK7GVx4z0jndPdiDyi4N5z5XHwqIWElovK7KKvHvvtxcnEUSPZL
+	 /UjVINdAoKqKoNwnIrm2nCZCj5Fgjcaer5jR5Ci5czWwt8rmEjHkgjLvXhgMTTU3Yy
+	 V5mq3IANdz5xw==
+Date: Mon, 30 Nov 2026 17:10:43 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: keguang.zhang@gmail.com
+Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 2/3] pwm: loongson: Reset the counters before enabling
+ PWM
+Message-ID: <aw2e2gUE75XjJhv9@monoceros>
+References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
+ <20260920-pwm-loongson-fix-v4-2-41b36b3c6497@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,159 +58,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <939710bc5e908b4e30d86aecacfca0524ef11d6e.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <939710bc5e908b4e30d86aecacfca0524ef11d6e.1795439990.git.lianux.mm@gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:10:32 -0800
-X-Gmail-Original-Message-ID: <CACePvbWPEbNZFJiph670Vqr7ZfEqFitg5O=9ZcRk+=2yz9jm9g@mail.gmail.com>
-X-Gm-Features: Aa3M54qSU8JY7kd9PpgNqAZKJpgli6l0atzp5sfjHZWesBoJoW7m67H-Ivngrm4
-Message-ID: <CACePvbWPEbNZFJiph670Vqr7ZfEqFitg5O=9ZcRk+=2yz9jm9g@mail.gmail.com>
-Subject: Re: [PATCH v5 15/19] lib/plist.c: remove requeue function
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j3qjadi5m6b34qon"
+Content-Disposition: inline
+In-Reply-To: <20260920-pwm-loongson-fix-v4-2-41b36b3c6497@gmail.com>
+
+
+--j3qjadi5m6b34qon
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 2/3] pwm: loongson: Reset the counters before enabling
+ PWM
+MIME-Version: 1.0
 
-On Mon, Nov 23, 2026 at 6:19=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> From: Kairui Song <kasong@tencent.com>
->
-> Now the last user of plist requeue is gone, this function can be
-> removed.
->
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-
-Acked-by: Chris Li <chrisl@kernel.org>
-
-Chris
-
+On Sun, Sep 20, 2026 at 08:02:07PM +0800, Keguang Zhang via B4 Relay wrote:
+> From: Keguang Zhang <keguang.zhang@gmail.com>
+>=20
+> The PWM controller may retain its initial hardware state when the driver
+> binds. Reset the counters before enabling to ensure that the PWM starts
+> from a known state.
+>=20
+> Fixes: 2b62c89448dd ("pwm: Add Loongson PWM controller support")
+> Fixes: 0de9b836a3bc ("pwm: loongson: Reload PWM configuration through cou=
+nter reset")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
+> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
 > ---
->  include/linux/plist.h |  2 --
->  lib/plist.c           | 71 -------------------------------------------
->  2 files changed, 73 deletions(-)
->
-> diff --git a/include/linux/plist.h b/include/linux/plist.h
-> index 16cf4355b5c1..73d359c1a053 100644
-> --- a/include/linux/plist.h
-> +++ b/include/linux/plist.h
-> @@ -132,8 +132,6 @@ static inline void plist_node_init(struct plist_node =
-*node, int prio)
->  extern void plist_add(struct plist_node *node, struct plist_head *head);
->  extern void plist_del(struct plist_node *node, struct plist_head *head);
->
-> -extern void plist_requeue(struct plist_node *node, struct plist_head *he=
-ad);
-> -
->  /**
->   * plist_for_each - iterate over the plist
->   * @pos:       the type * to use as a loop counter
-> diff --git a/lib/plist.c b/lib/plist.c
-> index b0273533c04d..b05ae7ffea87 100644
-> --- a/lib/plist.c
-> +++ b/lib/plist.c
-> @@ -142,65 +142,6 @@ void plist_del(struct plist_node *node, struct plist=
-_head *head)
->         plist_check_head(head);
->  }
->
-> -/**
-> - * plist_requeue - Requeue @node at end of same-prio entries.
-> - *
-> - * This is essentially an optimized plist_del() followed by
-> - * plist_add().  It moves an entry already in the plist to
-> - * after any other same-priority entries.
-> - *
-> - * @node:      &struct plist_node pointer - entry to be moved
-> - * @head:      &struct plist_head pointer - list head
-> - */
-> -void plist_requeue(struct plist_node *node, struct plist_head *head)
-> -{
-> -       struct plist_node *iter;
-> -       struct list_head *node_next =3D &head->node_list;
-> -
-> -       plist_check_head(head);
-> -       BUG_ON(plist_head_empty(head));
-> -       BUG_ON(plist_node_empty(node));
-> -
-> -       if (node =3D=3D plist_last(head))
-> -               return;
-> -
-> -       iter =3D plist_next(node);
-> -
-> -       if (node->prio !=3D iter->prio)
-> -               return;
-> -
-> -       plist_del(node, head);
-> -
-> -       /*
-> -        * After plist_del(), iter is the replacement of the node.  If th=
-e node
-> -        * was on prio_list, take shortcut to find node_next instead of l=
-ooping.
-> -        *
-> -        * prio_list is a headless ring, so from the LAST bucket ->next w=
-raps
-> -        * round to the first one; in that case node_next is the list hea=
-d.
-> -        */
-> -       if (!list_empty(&iter->prio_list)) {
-> -               struct plist_node *first =3D plist_first(head);
-> -
-> -               if (iter->prio_list.next =3D=3D &first->prio_list)
-> -                       goto queue;
-> -               iter =3D list_entry(iter->prio_list.next, struct plist_no=
-de,
-> -                                 prio_list);
-> -               node_next =3D &iter->node_list;
-> -               goto queue;
-> -       }
-> -
-> -       plist_for_each_continue(iter, head) {
-> -               if (node->prio !=3D iter->prio) {
-> -                       node_next =3D &iter->node_list;
-> -                       break;
-> -               }
-> -       }
-> -queue:
-> -       list_add_tail(&node->node_list, node_next);
-> -
-> -       plist_check_head(head);
-> -}
-> -
->  #ifdef CONFIG_DEBUG_PLIST
->  #include <linux/sched.h>
->  #include <linux/sched/clock.h>
-> @@ -238,14 +179,6 @@ static void __init plist_test_check(int nr_expect)
->         BUG_ON(prio_pos->prio_list.next !=3D &first->prio_list);
->  }
->
-> -static void __init plist_test_requeue(struct plist_node *node)
-> -{
-> -       plist_requeue(node, &test_head);
-> -
-> -       if (node !=3D plist_last(&test_head))
-> -               BUG_ON(node->prio =3D=3D plist_next(node)->prio);
-> -}
-> -
->  static int  __init plist_test(void)
->  {
->         int nr_expect =3D 0, i, loop;
-> @@ -269,10 +202,6 @@ static int  __init plist_test(void)
->                         nr_expect--;
->                 }
->                 plist_test_check(nr_expect);
-> -               if (!plist_node_empty(test_node + i)) {
-> -                       plist_test_requeue(test_node + i);
-> -                       plist_test_check(nr_expect);
-> -               }
->         }
->
->         for (i =3D 0; i < ARRAY_SIZE(test_node); i++) {
+>  drivers/pwm/pwm-loongson.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>=20
+> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
+> index 7af5d4ce1060..977d867bdb8a 100644
+> --- a/drivers/pwm/pwm-loongson.c
+> +++ b/drivers/pwm/pwm-loongson.c
+> @@ -110,6 +110,14 @@ static int pwm_loongson_enable(struct pwm_chip *chip=
+, struct pwm_device *pwm)
+>  	struct pwm_loongson_ddata *ddata =3D to_pwm_loongson_ddata(chip);
+> =20
+>  	val =3D pwm_loongson_readl(ddata, LOONGSON_PWM_REG_CTRL);
+> +
+> +	/*
+> +	 * Ensure that the values of LOW and PERIOD are sampled into
+> +	 * the shadow register when the hardware starts running.
+> +	 */
+> +	if (!(val & LOONGSON_PWM_CTRL_REG_RST))
+> +		pwm_loongson_writel(ddata, val | LOONGSON_PWM_CTRL_REG_RST, LOONGSON_P=
+WM_REG_CTRL);
+> +
+
+When the PWM transitions from one enabled state to another the driver
+doesn't go through pwm_loongson_disable() + pwm_loongson_enable(). The
+reference manual specifies to do that though (as I already noted in my
+review of patch #3). If this is kept (which might be ok if verified
+properly, and pointed out in a comment that this is against the
+recommendation of the docs), I wonder about
+
+	If the register is reconfigured while PWM is running, it does
+	not complete the currently running period.
+
+which is written at the top of the header. If the internel counter is
+not reset but stays at the current value it might happen to be bigger
+than the new period. What happens then?
+
+Best regards
+Uwe
+
+--j3qjadi5m6b34qon
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNoAEACgkQj4D7WH0S
+/k4M3Af/bdzRyQtAqgArbTAxryZh6kHf6wBtkFT2oBqylMf582BW05ApWC5YNnYv
+GXg6K8Bu+0BskANQ71ZW0BrHM88ux20oHbKqrk7hSPOKIZVk/Jt8EJb5xAMbleEQ
+iL20/BmfADU0O/Ig6K7H3NsBr/ThK5BXGCGI7OC1XfyQ7saLQDFNH0g962+07W7x
++wmz0B7MLuYZU/1E7jfWGe8Ak2Bqnb7/7v4HLzY9SU1BRDG6GxUrWA/gn2OkhQlt
+Hkx0wDmZGlR8ZuIfXKzBFotjOaJWrxJTfjxlbA9Nmr6xmBjHNbT6E+7Ya7QfmwJV
+BzwRg/a3liJoG40wqqEXqoSMNFxOgw==
+=BMFT
+-----END PGP SIGNATURE-----
+
+--j3qjadi5m6b34qon--
