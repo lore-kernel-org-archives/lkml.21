@@ -1,79 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796072432;
-	b=aZVHLiFJRm4ZFtBw0TVWZCMWadKlo3gykax8j69yf1vIOH3rLJIuO5GYr1X2ATjb2Fsy
-	 UreuXU+p4xCzCV3OMzF8vNbIY4Qs7A7vCXmqAmsEdKI82kO0gYdgo+yvnpGTBbhWwHX9y
-	 4Wp+21NSecWuRPMtIEpCe3PIjaNuecpQgYBsWBnk7aTsRW7jyug3XWZWqGieerI/C/irZ
-	 fXw4rTmmYYJfAwE7T3vN/QD561AvOimrsLwwfSRcG5s5+sBSIfodYbSRci7cbRgTCKsR0
-	 WfsEbYT79vu9PTY7A+hLJYTiE+hhRAcl0GGgopN3HUKpaxpRLAT6pCzR2QGvETv3nnw==
+	t=1796072470;
+	b=Rf8cJ26HPHxYMvwcCTiP5IGs1yHBr9yI/q29zwJR3IxWCAGnq5JwBwiM7VgUiNCRjKGr
+	 CXdGWxSpsd2HKdf3C/qVU/6to1V3cd+Q4x9qXhzaLRYkGch4CS+87bKIF4C0LhDTHMWQ7
+	 L5huvufydMlk5qi88ul6k3qgHbRS8zdxINXFMc/f8+oCCRW9iCY2/fUv2cm8PQEmWBXQl
+	 3qJ/6AS14fb6Vt0Kk7ucRRxoMxWe45/XAp3Re3Zk6rWWHiCTtOf+SRKhRCQVfqCr2gYcX
+	 VvO3ktmvM3YATdHiW3bNxNh47+jWq1AoUu+Qb7i6pliqwCpsm/EiJy3jhPvS0TJiGZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072432;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9SvVhIixpaRVnmqwVg6W83LLSAF0dBQplvs8EujwCh0=;
-	b=C3cR5iSFisK0Fy4N/GUH47zgY4WsyX3o4HOUzPxeFu6vUtxu7N/qq2eI2INVLjjO/H+U
-	 i1xkBbcMZOWWb4nkoAKGnCP5tqBNAjEkZhYGtpcHm8Atfpu9+DKUjO3TN9E6qPiETEEkk
-	 ecO+x6qrj78oqQCiL3e7SfYjOm+nECXBxQmKjumdD0DHEh0MQYYKlp9ZB6q8xBJEXRgD+
-	 0tvgAHw/+h368R2DqbMt/9oWga0DwiP7ilLu3VuEb/TpnZN4SI/xNH6muUgttVIGPtbUM
-	 EG1a0NviIQTrEvlUjwAePbjkOuqz2Z9PaJWosPTcLTfQ2tZcwGT8N9lCKKW1/P56k3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072470;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QJiNbaLCsuJZLDdcLpFpdLfd4OPpK/iDNizcKIrRix8=;
+	b=aw1PiHumNUplvKrigPYzwQBzhqIBkVEtLANqBkvD3Yrfj3iCTJ+fjUeGxiHhQ0ZpPPgV
+	 eAf8vvQk38PWCehyc3CHIQhJBDJxE+2Bkh5QXuRuJjAlcX3Y+joYWigzXMW1U6FDwSyrb
+	 yXyV0LFOorhuzSAdfpQoeZZgRLP/gMetT+QtKp5sDZhrDf5yq/7c3hSZUPv4pP9SwUdM/
+	 8WfRmM3kaKmB9aiBlzDwDs9IWY0wRYEjeFYTaViuWzb4CqJhJVLOPA0URHo+psfJAq24m
+	 fxcswYQ6NlERpYhPjG1K3iA3vKOGnxp3AalGy+0EslD5FJ+J1RVEK877dFGv9eABgXw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir0kXG8D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bwxhgx4T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.46
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012046.outbound.protection.outlook.com [52.101.48.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB656606A68D;
-	Mon, 30 Nov 2026 21:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B57D606A320;
+	Mon, 30 Nov 2026 21:01:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B57D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ir0kXG8D
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796072432;
-	b=HQ3II4anHPLy6xLrX73LDot9V/HC1EY/umj1RM7dZPCeJAzEVL39OiQmlY2PjuuEa9g4
-	 R0Oyub5CkbHDbXuPt+MK0M90MB4NYWc36+b+7t1Jh0sg2yAPyhdQBZ9UIORzdsHIXtJyx
-	 JliiENHq0qSB8dmGzOiY7jFmRPbFWYrhOYk/cStpih4HnnjU4ysPcOu+9DwpMKH6GFC8V
-	 S4Gu+i2pIJKrBud7n8ooWG56gcRGpGSR2Mb+yv8JBENFKzb4+sXfzrrhg5iqNxNeMZOIU
-	 n71bZ180SEBQxTDtSc2kGXGDPHhEbV6PZ8PH54fFA3z/Uaw4zXx8o+Ty/ZfHWbKV8Rg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796072432;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9SvVhIixpaRVnmqwVg6W83LLSAF0dBQplvs8EujwCh0=;
-	b=PuE1M57OFmDCcM6+tWkEMhB+vwkG6q7P8+dECkCMY1U2bW2HhLngU1R89UQXCUl/yAT8
-	 ENMJNGsqJiRfh+mDUswUtNTy7M7pUEeTCaNPKvq8DI3igwfRBxc/u+S2EkCUOabOrmVyk
-	 Z7jqz1ccaT60L+L+QcTQTgryp9+AExZt2Zb11ThcvDLY9if1udoDPw/+hZ5S9sP1Og28g
-	 M3SALzlXqbJ+7RCfrli656vGsXS44sr1WtYP+d7y1OWS/1Cw1OK3JmfkCLYeDUGNvgBNw
-	 mc+ccCCGTeW4eTOmBgrqulKl0ynSaJhe3Ryf/flKXXWf1rihkzkMSLfvT+0YiNeI8Sg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BBF891F00896;
-	Mon, 30 Nov 2026 21:00:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072431;
-	bh=9SvVhIixpaRVnmqwVg6W83LLSAF0dBQplvs8EujwCh0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Ir0kXG8DC3tpxoliybXQwPuFn0noUz9yvTo46iyrGeStbEPXjD0TF9qWdqnDx0+6U
-	 OEQ6dCryrbDRXGaMp7WC1WxpudP5RRd9a7jQkS4yaNN0zYgyrRwZFzKto+RcMtOYSn
-	 +WWmnOSgZstbjSrOmsyvO/2Digj9/Fc3wPvNJ15SoZ/CGnsynjPaeR6oG2bfVtk98P
-	 iX+M1sbRGmcJwUnBqi5zi7g5B5JwfGQAtupF8Tg3c+uoyzXbGa7yEgUocdTtA/END3
-	 d+5Qhf52giTpaIk9pdm68AWW91wB2laM14lgKWFIRfVMolipmzpw5UYMGu7iG3z7p+
-	 DeDTjfeF/EHDA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA23A4EA1E;
-	Mon, 30 Nov 2026 21:00:05 +0000 (UTC)
-From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
-Date: Mon, 30 Nov 2026 15:00:13 -0600
-Subject: [PATCH v20 12/13] scsi: ibmvfc: register and use asynchronous sub
- CRQ for events
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bwxhgx4T
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mdTL9JESxanbnrQcsLt2zSIMuAjbbnpFYuMWqOFvquXunAgiR0vbXuggrEwLWxHC1pZYj7iM2AyizKK11lrwfefCJju7w2RjpqWA6Jla0uuczFEqUJcQ54vIM2k4cfn7esFfT1LaruCRCKTSEAStRE72Du0yLGB48jhHzC0EE4FQsuKyGR7Zk/NXLc9WVbk3HTzoh/NMDqrNFhWUniYkNzxPY/L18cwFVLb4T8KTDhwzZ7D/CNlW+Pqe+qE2yZDygCbu7bOd5BJSHOEfp+/2fmz8HLUmyoZ9TRiUiOZDZKpTCQaHGN3NifRUFZo5Z3QI8/FbOqbb4C56yts4Oou/mw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QJiNbaLCsuJZLDdcLpFpdLfd4OPpK/iDNizcKIrRix8=;
+ b=i4J8l1brCmeZyHfM1MYSyHmFj0T1Col/YdS7/dW+vVzTMCxA6dpI+5LYGkUXZb4YUv/7lvxnr2FSbF/bASz5QKlV5k18aVMCnnB5m9cSO8m4jOyKYbvo3bkFLi8un1ZcXKViFYSigH55kFJ1CSQOnEzy4tTTyCy/rAhIxCaLT80Y2CFnl2B5ccYJA9PKS9AL+ld/7InbPUr/cEIGc6LvbuS2lNNmiDpYD7hcteWN0T2QnLY67G32S7YrDM/vLlNNHPRh3KK3a6dAY09CaRbS7WD7EwCPoVlSMgKToe6zYMQOAZpzG/IHrW8SM59Y8EHcjvatlC9dhuRWGjUnceDHbA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QJiNbaLCsuJZLDdcLpFpdLfd4OPpK/iDNizcKIrRix8=;
+ b=bwxhgx4Tph12X1p615OyYlaPIDyI/qRNEdm2xTAvjDo0wvkzASqXhU8e0V0vZaWZ3aYxF4Vl1BRCur/afJXg+tUjAR+5E1vNSCursLmnWpiyG8xYXteK8aG+fjHlXjzpKxq6acAI1DeWPa+yGtHSJiwgYXuBTehAoGr/LGLKlhy5hDHPZjNUsUk/x7fxmlym6M9FB2/aF0wOgEAO5+HoROLmAZUc/IYgp1nnoiLRrCTGNIF+ZbAEC7ivz8+XjVzekEEnTGkJ8lS6VDx8DbqRdBZM0FS+ToYcbVr2OK04bd/yNTnWvjQN/AVRHjQ5kYnNENmo3uwr+vUt/R3QcQ+y/w==
+Received: from MN0PR12MB5786.namprd12.prod.outlook.com (2603:10b6:208:375::13)
+ by LV3PR12MB9117.namprd12.prod.outlook.com (2603:10b6:408:195::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 21:01:02 +0000
+Received: from MN0PR12MB5786.namprd12.prod.outlook.com
+ ([fe80::ae61:c9b4:847b:4854]) by MN0PR12MB5786.namprd12.prod.outlook.com
+ ([fe80::ae61:c9b4:847b:4854%5]) with mapi id 15.21.0662.004; Mon, 30 Nov 2026
+ 21:01:02 +0000
+From: Brian Mak <bmak@nvidia.com>
+To: Hans de Goede <hansg@kernel.org>, =?utf-8?B?SWxwbyBKw6RydmluZW4=?=
+	<ilpo.jarvinen@linux.intel.com>, Armin Wolf <W_Armin@gmx.de>,
+	=?utf-8?B?UGFsaSBSb2jDoXI=?= <pali@kernel.org>
+CC: David Cemin <dcemin@nvidia.com>, Lucas De Marchi <ldemarchi@nvidia.com>,
+	Kurt Borja <kuurtb@gmail.com>, Stuart Hayes <stuart.w.hayes@gmail.com>,
+	Matthew Garrett <mjg59@srcf.ucam.org>, Lyndon Sanche <lsanche@lyndeno.ca>,
+	Prasanth Ksr <prasanth.ksr@dell.com>, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+	"Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2 00/10] platform: dell: Move out of x86 and support Dell
+ XPS 16 Creator Edition
+Thread-Topic: [PATCH v2 00/10] platform: dell: Move out of x86 and support
+ Dell XPS 16 Creator Edition
+Thread-Index: AQHde5/BufZnwY1GvEavRAJPiDdBr7dHJI+A
+Date: Mon, 30 Nov 2026 21:01:02 +0000
+Message-ID: <a83a5834-0f5b-402b-8677-5e96a9b40b02@nvidia.com>
+References: <20261123230905.13899-1-bmak@nvidia.com>
+In-Reply-To: <20261123230905.13899-1-bmak@nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN0PR12MB5786:EE_|LV3PR12MB9117:EE_
+x-ms-office365-filtering-correlation-id: 31f101c6-5abd-491d-a880-08df4f250afa
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|38070700021|10067099003|56012099006|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261022105027099003|261021121427099003|261102130727099003|261102123227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|6133799003;
+x-microsoft-antispam-message-info:
+ ywIibT4wnfLBJSLAOZvIsU7qrVe7NfXAPW2sYPFiwAPaaSot9GD8jt+/ll0QYmKPIaZUPSCmDflnEgOazybP/9hoQc42CByWyCe9Ta7AV5Eqqn7oiMg+l8ojA7WBiare0BLobD4UPBsWh0DCZVgTqq3D4hyv3y8TIxu2dke7MZeytzhF5Dqy2z9vfusK97onz5GEBs8ibJDIUChY9aYI8vMF/CL+IJ8hM7xmQHWt8Wk2Fyhb3Jr3EO05eqkCb2Qg8ND6wV6f/+ARaMKd18dc3Z7JvSO972IMqCBlBTfgnDcXQLG6ohh1dmd++Tc8bB8WEK+3bOvluXMs3ReGKhHUZlfEaEUtukAozdNX9cAw5unS29hc0cwNDOYTP4k4USWsKk0hDxcQqTBOQjudzJp3Wj6h4MbBekCQHtHbCOOwMOCcZ7Tqe9fjSbDbWPf53GYHU3qCxPVP0ihLyR2wvaY44BIPES8elCMMTD5lc3zIL6LnIH7+cZMUCwhcjTQLAICjCuZV/ZFlxIh3PV0uwNnkIKf4V3MAwS5nzuQ35ojCyFPMDYTAkzJJC8MLsR0cKUQVEylDTzy4mbR5d3JAIXPCeEn3VyR11nAAeHMuzLTm2ffOT3S7xXUsxlJwbAMrkYoSdPQwO+yvunm3cRErMufaxWz+hA3OG5SqDQibqUV71+riN9jzKvk/Oae+WnBKLBX/i80Z16L7qgVHPPc5zqIb5a6Vt+n7SHjJXEU4ZGAez/c=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN0PR12MB5786.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(38070700021)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102130727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?VXdlWm9wcDRDaEczMHpFUG1Ub1ZoYmt3dnBleExWYmJDMnpFdkpGQU9qOTJq?=
+ =?utf-8?B?bWp5TXJxZXFQb0tsYmtFZkFoOW9jN0wxakpzazdHZ0pqdWNrbEFDdXArTlEw?=
+ =?utf-8?B?ckZTNTdOZ0JPM3A0cWJOV1IvYzdZbXlZYW8yQ1JTMnZOdGdlZHpHbzd4V2lS?=
+ =?utf-8?B?WUVSWC82MlBMdkpGWGVjN1B0end4S3Z3Q00wMXpoUzQ1VXMrVG8yRFplMC9X?=
+ =?utf-8?B?N1o2SThYbys4dHBXV1FaTHJJK2UzUi9IKzVzMkh3WDR3SVNmUUhiS2JzRzcw?=
+ =?utf-8?B?ejIvbnVGbzRiMUJQSVZLK09EWUk1MDJFSFloUEJURlFtNGpTWWZPeTVlOWRM?=
+ =?utf-8?B?N1RPYXowTWo0ZkVGVDVnUVluNWhxcTl2eWNrTUlBbExLaTMzZldUSTRMUDFG?=
+ =?utf-8?B?VmlQa2ZIWXhBYVhaOURWK0lpZkdaYlVZbGp1QWN2djBDdEtjenFya2ZwMm52?=
+ =?utf-8?B?cHY4VHJiLzl1RmVOTHl1OCtkejNwVlBwTEJBNmRXMk5LZ3hDdmRHZ2IvSnRn?=
+ =?utf-8?B?cERKYzF6alhkTHVseHVaM2l5ZnFMNVBETDNlSlVsYWx4RExWbm56RURxdXJk?=
+ =?utf-8?B?NE12WjZoWHlxYW5UaEU1azI3UWhiZ1ExWmdpN2lhYXo3NFQxaDI1V2l0aGpt?=
+ =?utf-8?B?REsxU2U2bFRlT3llbnQ5NWM0OU5ScTZRQlR0YXZsbzdadG93UDFCNUNSdHpm?=
+ =?utf-8?B?ZjNCcTNmMnBvS0YyL2drcEl0Wk5vQ3ZCd0JMRFZOalZKYTNtSGQzNmtPcTRO?=
+ =?utf-8?B?Mlp0VHdOYTFyenNPSlNzM0tiNmdPbHpRMCtxc291NWdpY2RGMEthazJvVGRl?=
+ =?utf-8?B?dEdGZUcrb253RTZZcGVjVXdHR3RnMmRxUENlT3gyOU40NCtzTi9Tbko2dkdI?=
+ =?utf-8?B?TlFsRzdaa2orWUZuU1VkNHlEUGZRY1Mwam00Nkt2eXJBbXlRMXBTQVB3bVRH?=
+ =?utf-8?B?V0ZxZ29Nd2lBYmpLT0UrQWFKdTNJWFpJUVV2aHhUZlV6amhwYjRHTlova3RE?=
+ =?utf-8?B?YTdnckluSGRGTlZNcWxCNEh1ZG0wSmtpODNLNm53UTM5UUJ3UjVCUkhkS1J4?=
+ =?utf-8?B?Z2tpcDZXdVF5emZhcG42QTd4dFlVTTdlTFpvRU9oZ2JNV3Q4b29RVXE4b3pz?=
+ =?utf-8?B?ZzBaM3pnWVZJRGdBNS83dnduUGgreE1GR25CSllhZ3ZqTlhFbGdoZmhnNm1y?=
+ =?utf-8?B?dGpOdUZQVTRaQ3RDb2JEK014d09YZWNNYVo2dFlEai9KS00zYWNsOVdRYmFy?=
+ =?utf-8?B?V05jdlN2QWEwTW5XWGY5OEVXT2ErUGRsZnA2clpRZWJFejU5alJqWjU1SVpB?=
+ =?utf-8?B?QVg0eVFqYlczYndOUFU1em9aYm1KNUpBY0RYSWNhcHY3UTBTMVJ4d0hWZzAw?=
+ =?utf-8?B?RUl2UStEVkk4UUo5Uk0rRlB6TlpaRFUweXR4b2dNUHZteDljdzhtQVo0Skh3?=
+ =?utf-8?B?SlVmazJVQndLaDFXWlhWcElUOGVZK2hUbUpCbVA1YjRlN2pZbXlGL3JpKzl3?=
+ =?utf-8?B?dFMwdG1qL0pvOEpzaWlQejR3T0lvdDhDZVpWV3Z3VjdBdDd0a3h5Z2p5YTJw?=
+ =?utf-8?B?WVhId1hpU3pvQlQxYU41T3JnZDJRc2JucEFsOTBBaXcwdzhsR3ZURGZuK21r?=
+ =?utf-8?B?TmpBMG14VkIvNGIrckUyQnk5dmt0a2N6dVBrNFl4YXVPczdYSHdTNzAySUhz?=
+ =?utf-8?B?VGFvNlVtekZaSml6aVYvaUcvcDk3N2EyRWJjdlFDalZSWlV2TnFXOExkZERC?=
+ =?utf-8?B?cEFSWHJubW9DME50YUhzZldMdTBQWlJFaVY1Rk9CWnlYOUVmc3ltQ3R6QWVp?=
+ =?utf-8?B?VmtKVVBoUnNMN0M2YVlOQ1dCRDQxVm9tdG1WME1tUURiUXNjU1hyNHVCSWZK?=
+ =?utf-8?B?VmpjaHBKNzZBaGJmT1YvdXFIYjFzdXRud2s1T1V6MkpMS1l4R1J5Zk5nazRW?=
+ =?utf-8?B?VG51VUdRUjVNYmhaM1Jic2c2bWxTei9JaFRNUnB1UEtFWkRVcWM2YklwcHVC?=
+ =?utf-8?B?N2s0U0orWVo4UXhLWVQvU0p3L1ROVVpVejAyTGZDQXBLdG1tVW5lNjUySk8z?=
+ =?utf-8?B?ZGVtcmhHc1MwNzZ6SFkxcXd0eTFtUHNoR1ZzR2lqaS9abVNpR2xZb3dvbGRC?=
+ =?utf-8?B?dmJSNFJ6d0w3ZUx6VHZlZzVxaUp6M0ZaVytLTTFuTDc0OXA3MHA1cnVIMnl1?=
+ =?utf-8?B?NzlXNlMzSmdjUUExOUVJSFpXQnhJMXFUNzAvVmVhTXJBcTVVTEM0ZngzRGU2?=
+ =?utf-8?B?TndUMHpvRGhyYXZDaVRMY1NQSFpkOU1Jc3oxbkdvT3Z5ZjN2WHJuZVlaZFZD?=
+ =?utf-8?Q?wsjPeN96hsOESJ9KP/?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <53FC874BE01FD64BAD0F6BE1EB596D3E@namprd12.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,485 +163,208 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-ibmvfc-fpin-support-v20-12-50beb6e4b62a@linux.ibm.com>
-References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
-In-Reply-To: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Tyrel Datwyler <tyreld@linux.ibm.com>, 
- Brian King <brking@linux.vnet.ibm.com>, Brian King <brking@linux.ibm.com>
-Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796072403; l=18559;
- i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
- bh=W/Je3F8JsNFZlqX/i1wJX/6q/LD5Ge6NSCDVQuXemEA=;
- b=nRijbMvzd70+WUA8/Wuns3sXPfEILb2eQN3ZOkHXgeQELwrKll+0q0UyoikUVHdmRSheoEhnm
- 2nu02Af2ZPRBdCN1P32q3dA00SBxiKa7br06DBnQ9hDuLamrrSoal0Q
-X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
- pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
-X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
- auth_id=689
-X-Original-From: Dave Marquardt <davemarq@linux.ibm.com>
-Reply-To: davemarq@linux.ibm.com
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5786.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 31f101c6-5abd-491d-a880-08df4f250afa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 21:01:02.5835
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: oFmIgupKaunxJfwmxECnJXM8UPhAnW1yP37UYsaiXfxSwx9z8v36k2t9uZeyhYcH
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9117
 
-From: Dave Marquardt <davemarq@linux.ibm.com>
-
-Wire the async sub-CRQ into the sub-CRQ lifecycle so it is allocated,
-registered, and freed alongside the SCSI channel queues.
-
-In ibmvfc_probe(), initialize vhost->async_scrqs with desired_queues=1,
-max_queues=1, and protocol=IBMVFC_PROTO_ASYNC.
-
-In ibmvfc_init_sub_crqs(), allocate the async sub-CRQ via
-ibmvfc_alloc_channels() before allocating the SCSI channels. Change
-ibmvfc_reg_sub_crqs() to return int (0 on success, -1 on failure) so
-ibmvfc_init_sub_crqs() can detect registration failure per channel set
-and unwind correctly: async registration failure releases async_scrqs
-and disables multi-queue; SCSI registration failure releases scsi_scrqs,
-deregisters and releases async_scrqs, and disables multi-queue.
-ibmvfc_reg_sub_crqs() returns -1 on failure and leaves flag management
-to its callers. In ibmvfc_init_sub_crqs(), registration failure of any
-channel set triggers cleanup of that set and all previously registered
-sets, then clears vhost->mq_enabled and vhost->do_enquiry to prevent a
-host state machine stall: without this, mq_enabled remaining set causes
-ibmvfc_npiv_login_done() to enter the multi-queue branch while
-do_enquiry is 0, bypassing ibmvfc_channel_enquiry() and leaving the
-host indefinitely in IBMVFC_HOST_ACTION_INIT_WAIT. In
-ibmvfc_reenable_crq_queue() and ibmvfc_reset_crq(), if any
-ibmvfc_reg_sub_crqs() call fails, all three channel sets are
-deregistered, active_queues is zeroed for each set, and mq_enabled
-and do_enquiry are cleared. Zeroing active_queues keeps
-ibmvfc_nvme_active() and ibmvfc_nvme_create_queue(), which test only
-that field, from using queues that are no longer registered.
-
-mq_enabled and do_enquiry are bitfields packed into the same word as
-other state flags such as using_channels. All failure-path writes to
-mq_enabled, do_enquiry, and nvme_enabled are performed under host_lock
-to prevent lost updates from concurrent read-modify-write operations on
-the packed bitfield word. The active_queues resets are made under the
-same lock so they are seen together with the cleared flags.
-
-Remove vhost->mq_enabled from the ibmvfc_dereg_sub_crqs() guard,
-relying solely on !channels->scrqs. The previous guard caused all
-deregistration calls after a registration failure to be silently
-skipped: since ibmvfc_reg_sub_crqs() clears mq_enabled on failure, any
-previously registered channel sets (e.g. async_scrqs registered before
-scsi_scrqs fails) would be leaked -- their hypervisor sub-CRQ
-registrations and IRQ handlers left active while
-ibmvfc_release_channels() subsequently freed the underlying memory.
-ibmvfc_deregister_channel() already guards individually on scrq->cookie
-and scrq->irq, so iterating unconditionally over channels with scrqs
-allocated is safe.
-
-In ibmvfc_alloc_channels(), select IBMVFC_ASYNC_SUB_CRQ_FMT for async
-protocol channels instead of IBMVFC_SUB_CRQ_FMT, so the queue is sized
-for ibmvfc_async_sub_crq entries. Zero active_queues on allocation
-failure to ensure the field is always consistent with scrqs.
-
-In ibmvfc_release_sub_crqs(), ibmvfc_reenable_crq_queue(), and
-ibmvfc_reset_crq(), deregister and re-register the async sub-CRQ
-alongside the SCSI channel queues.
-
-In ibmvfc_channel_setup_done(), compute async->active_queues from the
-VIOS response: set it to 1 only when async->scrqs is non-NULL and the
-response contains a non-zero async_sub_crq_handle, otherwise 0. Store
-the handle in vhost->async_scrqs.scrqs[0].vios_cookie via the
-active_queues loop. Clamp scsi->active_queues and nvme->active_queues
-to their respective max_queues values before using them as loop bounds,
-preventing out-of-bounds access to scrqs[] if the hypervisor returns a
-larger value than was allocated. Treat the NVMe channel count as 0 in
-ibmvfc_channel_setup() and ibmvfc_channel_setup_done() when
-nvme_scrqs.scrqs is not allocated (NVMe disabled, or its allocation or
-registration failed), so the array is never indexed through a NULL
-pointer. In ibmvfc_channel_setup(), guard the
-access to async->scrqs[0].cookie behind a NULL check to prevent a
-dereference when mq_enabled is 0 and async->scrqs was never allocated.
-Set async_sub_crq_handle unconditionally so the handle is communicated
-to VIOS even when scsi_channels and nvme_channels are both 0; omitting
-it on the CANCEL_CHANNELS path would leave the async sub-CRQ registered
-and advertised but unused.
-
-When the response carries IBMVFC_CHANNELS_CANCELED, zero active_queues
-for the async, SCSI and NVMe channel sets before leaving the switch.
-IBMVFC_CANCEL_CHANNELS also cancels the async sub-CRQ, so none of the
-sets is usable afterwards and none should be left marked active.
-
-In ibmvfc_set_login_info(), advertise IBMVFC_USE_ASYNC_SUBQ,
-IBMVFC_CAN_HANDLE_FPIN, and IBMVFC_YES_SCSI capabilities whenever
-multi-queue channels are enabled. IBMVFC_YES_SCSI was previously only
-set for NVMe-enabled configurations; move it to the common multi-queue
-path so it is always advertised when channels are in use.
-
-Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
-Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
----
- drivers/scsi/ibmvscsi/ibmvfc-core.c | 192 ++++++++++++++++++++++++++++--------
- 1 file changed, 151 insertions(+), 41 deletions(-)
-
-diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-index 5e8b25673ff5..4a67a1a472f2 100644
---- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
-+++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-@@ -191,7 +191,7 @@ static void ibmvfc_tgt_implicit_logout_and_del(struct ibmvfc_target *);
- static void ibmvfc_tgt_move_login(struct ibmvfc_target *);
- 
- static void ibmvfc_dereg_sub_crqs(struct ibmvfc_host *, struct ibmvfc_channels *);
--static void ibmvfc_reg_sub_crqs(struct ibmvfc_host *, struct ibmvfc_channels *);
-+static int ibmvfc_reg_sub_crqs(struct ibmvfc_host *, struct ibmvfc_channels *);
- 
- static const char *unknown_error = "unknown error";
- 
-@@ -966,6 +966,7 @@ static int ibmvfc_reenable_crq_queue(struct ibmvfc_host *vhost)
- 	struct vio_dev *vdev = to_vio_dev(vhost->dev);
- 	unsigned long flags;
- 
-+	ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
- 	ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
- 	ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
- 
-@@ -988,8 +989,20 @@ static int ibmvfc_reenable_crq_queue(struct ibmvfc_host *vhost)
- 	spin_unlock(vhost->crq.q_lock);
- 	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
- 
--	ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs);
--	ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs);
-+	if (ibmvfc_reg_sub_crqs(vhost, &vhost->async_scrqs) ||
-+	    ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs) ||
-+	    ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs)) {
-+		ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
-+		ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
-+		ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
-+		spin_lock_irqsave(&vhost->host->host_lock, flags);
-+		vhost->do_enquiry = 0;
-+		vhost->mq_enabled = 0;
-+		vhost->async_scrqs.active_queues = 0;
-+		vhost->scsi_scrqs.active_queues = 0;
-+		vhost->nvme_scrqs.active_queues = 0;
-+		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+	}
- 
- 	return rc;
- }
-@@ -1008,6 +1021,7 @@ static int ibmvfc_reset_crq(struct ibmvfc_host *vhost)
- 	struct vio_dev *vdev = to_vio_dev(vhost->dev);
- 	struct ibmvfc_queue *crq = &vhost->crq;
- 
-+	ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
- 	ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
- 	ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
- 
-@@ -1044,8 +1058,20 @@ static int ibmvfc_reset_crq(struct ibmvfc_host *vhost)
- 	spin_unlock(vhost->crq.q_lock);
- 	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
- 
--	ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs);
--	ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs);
-+	if (ibmvfc_reg_sub_crqs(vhost, &vhost->async_scrqs) ||
-+	    ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs) ||
-+	    ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs)) {
-+		ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
-+		ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
-+		ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
-+		spin_lock_irqsave(&vhost->host->host_lock, flags);
-+		vhost->do_enquiry = 0;
-+		vhost->mq_enabled = 0;
-+		vhost->async_scrqs.active_queues = 0;
-+		vhost->scsi_scrqs.active_queues = 0;
-+		vhost->nvme_scrqs.active_queues = 0;
-+		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+	}
- 
- 	return rc;
- }
-@@ -1586,9 +1612,11 @@ static void ibmvfc_set_login_info(struct ibmvfc_host *vhost)
- 
- 	if (vhost->mq_enabled || vhost->using_channels) {
- 		login_info->capabilities |= cpu_to_be64(IBMVFC_CAN_USE_CHANNELS);
-+		login_info->capabilities |= cpu_to_be64(IBMVFC_USE_ASYNC_SUBQ);
-+		login_info->capabilities |= cpu_to_be64(IBMVFC_CAN_HANDLE_FPIN);
-+		login_info->capabilities |= cpu_to_be64(IBMVFC_YES_SCSI);
- 		if (vhost->nvme_enabled) {
- 			login_info->capabilities |= cpu_to_be64(IBMVFC_YES_NVMEOF);
--			login_info->capabilities |= cpu_to_be64(IBMVFC_YES_SCSI);
- 			login_info->capabilities |= cpu_to_be64(IBMVFC_CAN_USE_WWPN_ALL);
- 		}
- 	}
-@@ -5912,6 +5940,7 @@ static void ibmvfc_channel_setup_done(struct ibmvfc_event *evt)
- {
- 	struct ibmvfc_host *vhost = evt->vhost;
- 	struct ibmvfc_channel_setup *setup = vhost->channel_setup_buf;
-+	struct ibmvfc_channels *async = &vhost->async_scrqs;
- 	struct ibmvfc_channels *scsi = &vhost->scsi_scrqs;
- 	struct ibmvfc_channels *nvme = &vhost->nvme_scrqs;
- 	u32 mad_status = be16_to_cpu(evt->xfer_iu->channel_setup.common.status);
-@@ -5925,12 +5954,19 @@ static void ibmvfc_channel_setup_done(struct ibmvfc_event *evt)
- 		ibmvfc_dbg(vhost, "Channel Setup succeeded\n");
- 		flags = be32_to_cpu(setup->flags);
- 		vhost->do_enquiry = 0;
--		scsi->active_queues = be32_to_cpu(setup->num_scsi_subq_channels);
--		nvme->active_queues = be32_to_cpu(setup->num_nvme_subq_channels);
-+		scsi->active_queues = min(be32_to_cpu(setup->num_scsi_subq_channels),
-+					  scsi->max_queues);
-+		nvme->active_queues = nvme->scrqs ?
-+			min(be32_to_cpu(setup->num_nvme_subq_channels),
-+			    nvme->max_queues) : 0;
-+		async->active_queues = (async->scrqs && setup->async_sub_crq_handle) ? 1 : 0;
- 
- 		if (flags & IBMVFC_CHANNELS_CANCELED) {
- 			ibmvfc_dbg(vhost, "Channels Canceled\n");
- 			vhost->using_channels = 0;
-+			scsi->active_queues = 0;
-+			nvme->active_queues = 0;
-+			async->active_queues = 0;
- 			break;
- 		}
- 
-@@ -5942,6 +5978,8 @@ static void ibmvfc_channel_setup_done(struct ibmvfc_event *evt)
- 		for (i = 0; i < nvme->active_queues; i++)
- 			nvme->scrqs[i].vios_cookie =
- 				be64_to_cpu(setup->channel_handles[scsi->active_queues + i]);
-+		for (i = 0; i < async->active_queues; i++)
-+			async->scrqs[i].vios_cookie = be64_to_cpu(setup->async_sub_crq_handle);
- 
- 		ibmvfc_dbg(vhost, "Using %u SCSI channels\n",
- 			   scsi->active_queues);
-@@ -5976,10 +6014,11 @@ static void ibmvfc_channel_setup(struct ibmvfc_host *vhost)
- 	struct ibmvfc_event *evt = ibmvfc_get_reserved_event(&vhost->crq);
- 	struct ibmvfc_channels *scsi = &vhost->scsi_scrqs;
- 	struct ibmvfc_channels *nvme = &vhost->nvme_scrqs;
-+	struct ibmvfc_channels *async = &vhost->async_scrqs;
- 	unsigned int scsi_channels =
- 		min(scsi->desired_queues, vhost->max_vios_scsi_channels);
--	unsigned int nvme_channels =
--		min(nvme->desired_queues, vhost->max_vios_nvme_channels);
-+	unsigned int nvme_channels = nvme->scrqs ?
-+		min(nvme->desired_queues, vhost->max_vios_nvme_channels) : 0;
- 	int level = IBMVFC_DEFAULT_LOG_LEVEL;
- 	int i;
- 
-@@ -6003,6 +6042,9 @@ static void ibmvfc_channel_setup(struct ibmvfc_host *vhost)
- 				cpu_to_be64(nvme->scrqs[i].cookie);
- 	}
- 
-+	if (async->scrqs)
-+		setup_buf->async_sub_crq_handle = cpu_to_be64(async->scrqs[0].cookie);
-+
- 	ibmvfc_init_event(evt, ibmvfc_channel_setup_done, IBMVFC_MAD_FORMAT);
- 	mad = &evt->iu.channel_setup;
- 	memset(mad, 0, sizeof(*mad));
-@@ -6848,6 +6890,9 @@ static int ibmvfc_alloc_queue(struct ibmvfc_host *vhost,
- 		queue->evt_depth = scsi_qdepth;
- 		queue->reserved_depth = IBMVFC_NUM_INTERNAL_SUBQ_REQ;
- 		break;
-+	case IBMVFC_ASYNC_SUB_CRQ_FMT:
-+		fmt_size = sizeof(*queue->msgs.async_scrq);
-+		break;
- 	default:
- 		dev_warn(dev, "Unknown command/response queue message format: %d\n", fmt);
- 		return -EINVAL;
-@@ -7089,25 +7134,41 @@ VISIBLE_IF_KUNIT void ibmvfc_deregister_channel(struct ibmvfc_host *vhost,
- }
- EXPORT_SYMBOL_IF_KUNIT(ibmvfc_deregister_channel);
- 
--static void ibmvfc_reg_sub_crqs(struct ibmvfc_host *vhost,
-+/**
-+ * ibmvfc_reg_sub_crqs - Register all queues in a channel set with the hypervisor
-+ * @vhost:	ibmvfc host struct
-+ * @channels:	channel set to register
-+ *
-+ * Iterates over channels->max_queues entries and calls ibmvfc_register_channel()
-+ * for each. If any registration fails, previously registered queues in this
-+ * channel set are deregistered and -1 is returned. The caller is responsible
-+ * for clearing vhost->mq_enabled and vhost->do_enquiry and for deregistering
-+ * any previously registered channel sets. Returns 0 immediately (without
-+ * iterating) if mq_enabled is 0 or channels->scrqs is NULL.
-+ *
-+ * Return:
-+ * * %0	- success, or multi-queue disabled / channels not allocated
-+ * * %-1	- channel registration failed
-+ */
-+static int ibmvfc_reg_sub_crqs(struct ibmvfc_host *vhost,
- 				struct ibmvfc_channels *channels)
- {
- 	int i, j;
- 
- 	ENTER;
- 	if (!vhost->mq_enabled || !channels->scrqs)
--		return;
-+		return 0;
- 
- 	for (i = 0; i < channels->max_queues; i++) {
- 		if (ibmvfc_register_channel(vhost, channels, i)) {
- 			for (j = i; j > 0; j--)
- 				ibmvfc_deregister_channel(vhost, channels, j - 1);
--			vhost->do_enquiry = 0;
--			return;
-+			return -1;
- 		}
- 	}
- 
- 	LEAVE;
-+	return 0;
- }
- 
- static void ibmvfc_dereg_sub_crqs(struct ibmvfc_host *vhost,
-@@ -7116,7 +7177,7 @@ static void ibmvfc_dereg_sub_crqs(struct ibmvfc_host *vhost,
- 	int i;
- 
- 	ENTER;
--	if (!vhost->mq_enabled || !channels->scrqs)
-+	if (!channels->scrqs)
- 		return;
- 
- 	for (i = 0; i < channels->max_queues; i++)
-@@ -7129,16 +7190,21 @@ static int ibmvfc_alloc_channels(struct ibmvfc_host *vhost,
- 				 struct ibmvfc_channels *channels)
- {
- 	struct ibmvfc_queue *scrq;
-+	enum ibmvfc_msg_fmt fmt;
- 	int i, j;
- 	int rc = 0;
- 
- 	channels->scrqs = kzalloc_objs(*channels->scrqs, channels->max_queues);
--	if (!channels->scrqs)
-+	if (!channels->scrqs) {
-+		channels->active_queues = 0;
- 		return -ENOMEM;
-+	}
- 
-+	fmt = (channels->protocol != IBMVFC_PROTO_ASYNC) ? IBMVFC_SUB_CRQ_FMT :
-+		IBMVFC_ASYNC_SUB_CRQ_FMT;
- 	for (i = 0; i < channels->max_queues; i++) {
- 		scrq = &channels->scrqs[i];
--		rc = ibmvfc_alloc_queue(vhost, scrq, IBMVFC_SUB_CRQ_FMT);
-+		rc = ibmvfc_alloc_queue(vhost, scrq, fmt);
- 		if (rc) {
- 			for (j = i; j > 0; j--) {
- 				scrq = &channels->scrqs[j - 1];
-@@ -7154,30 +7220,6 @@ static int ibmvfc_alloc_channels(struct ibmvfc_host *vhost,
- 	return rc;
- }
- 
--static void ibmvfc_init_sub_crqs(struct ibmvfc_host *vhost)
--{
--	ENTER;
--	if (!vhost->mq_enabled)
--		return;
--
--	if (ibmvfc_alloc_channels(vhost, &vhost->scsi_scrqs)) {
--		vhost->do_enquiry = 0;
--		vhost->mq_enabled = 0;
--		return;
--	}
--
--	ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs);
--
--	if (vhost->nvme_enabled) {
--		if (ibmvfc_alloc_channels(vhost, &vhost->nvme_scrqs))
--			vhost->nvme_enabled = 0;
--		else
--			ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs);
--	}
--
--	LEAVE;
--}
--
- static void ibmvfc_release_channels(struct ibmvfc_host *vhost,
- 				    struct ibmvfc_channels *channels)
- {
-@@ -7196,9 +7238,74 @@ static void ibmvfc_release_channels(struct ibmvfc_host *vhost,
- 	}
- }
- 
-+/**
-+ * ibmvfc_init_sub_crqs - Allocate and register all sub-CRQ channel sets
-+ * @vhost:	ibmvfc host struct
-+ *
-+ * Allocates and registers the async, SCSI, and (if nvme_enabled) NVMe
-+ * sub-CRQ channel sets in order. Returns immediately if mq_enabled is 0.
-+ *
-+ * On failure at any stage, previously registered and allocated channel sets
-+ * are deregistered and freed in reverse order, and vhost->mq_enabled and
-+ * vhost->do_enquiry are cleared under host_lock to prevent the host state
-+ * machine from stalling in IBMVFC_HOST_ACTION_INIT_WAIT.
-+ */
-+static void ibmvfc_init_sub_crqs(struct ibmvfc_host *vhost)
-+{
-+	unsigned long flags;
-+
-+	ENTER;
-+	if (!vhost->mq_enabled)
-+		return;
-+
-+	/* register async_sub_crq channel */
-+	if (ibmvfc_alloc_channels(vhost, &vhost->async_scrqs))
-+		goto out;
-+
-+	if (ibmvfc_reg_sub_crqs(vhost, &vhost->async_scrqs))
-+		goto release_async_sub_crq;
-+
-+	if (ibmvfc_alloc_channels(vhost, &vhost->scsi_scrqs))
-+		goto deregister_async_sub_crq;
-+
-+	if (ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs))
-+		goto release_scsi_sub_crqs;
-+
-+	if (vhost->nvme_enabled) {
-+		if (ibmvfc_alloc_channels(vhost, &vhost->nvme_scrqs)) {
-+			spin_lock_irqsave(&vhost->host->host_lock, flags);
-+			vhost->nvme_enabled = 0;
-+			spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+		} else if (ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs)) {
-+			ibmvfc_release_channels(vhost, &vhost->nvme_scrqs);
-+			spin_lock_irqsave(&vhost->host->host_lock, flags);
-+			vhost->nvme_enabled = 0;
-+			spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+		}
-+	}
-+
-+	LEAVE;
-+	return;
-+
-+release_scsi_sub_crqs:
-+	ibmvfc_release_channels(vhost, &vhost->scsi_scrqs);
-+deregister_async_sub_crq:
-+	ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
-+release_async_sub_crq:
-+	ibmvfc_release_channels(vhost, &vhost->async_scrqs);
-+out:
-+	spin_lock_irqsave(&vhost->host->host_lock, flags);
-+	vhost->do_enquiry = 0;
-+	vhost->mq_enabled = 0;
-+	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+}
-+
- static void ibmvfc_release_sub_crqs(struct ibmvfc_host *vhost)
- {
- 	ENTER;
-+	ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
-+	ibmvfc_release_channels(vhost, &vhost->async_scrqs);
-+
- 	if (!vhost->scsi_scrqs.scrqs)
- 		return;
- 
-@@ -7464,6 +7571,9 @@ static int ibmvfc_probe(struct vio_dev *vdev, const struct vio_device_id *id)
- 	vhost->task_set = 1;
- 
- 	vhost->mq_enabled = mq_enabled;
-+	vhost->async_scrqs.desired_queues = 1;
-+	vhost->async_scrqs.max_queues = 1;
-+	vhost->async_scrqs.protocol = IBMVFC_PROTO_ASYNC;
- 	vhost->scsi_scrqs.desired_queues = min(shost->nr_hw_queues, nr_scsi_channels);
- 	vhost->scsi_scrqs.max_queues = shost->nr_hw_queues;
- 	vhost->scsi_scrqs.protocol = IBMVFC_PROTO_SCSI;
-
--- 
-2.56.1
-
-
+T24gMTEvMjMvMjYgMTU6MDgsIEJyaWFuIE1hayB3cm90ZToNCj4gVGhlIERlbGwgWFBTIDE2IENy
+ZWF0b3IgRWRpdGlvbiAoRFgxNjI2MykgaXMgYW4gQVJNNjQgbGFwdG9wIGJhc2VkIG9uDQo+IE5W
+SURJQSBSVFggU3BhcmsuIEl0cyBmaXJtd2FyZSBleHBvc2VzIHRoZSBzYW1lIEFDUEktV01JIGFu
+ZCBTTUJJT1MNCj4gaW50ZXJmYWNlcyBhcyBEZWxsJ3MgeDg2IGxhcHRvcHMsIHNvIGV4aXN0aW5n
+IERlbGwgcGxhdGZvcm0gZHJpdmVycw0KPiBhcHBseSB0byBpdCBhcy1pcy4gVG9kYXksIHRoZXkg
+bGl2ZSB1bmRlciBkcml2ZXJzL3BsYXRmb3JtL3g4Ni8gYW5kIGFyZQ0KPiBnYXRlZCBvbiBYODZf
+UExBVEZPUk1fREVWSUNFUywgc28gdGhleSBjYW4ndCBiZSBlbmFibGVkIG9uIEFSTTY0Lg0KPiAN
+Cj4gVGhpcyBzZXJpZXMgbW92ZXMgdGhlIERlbGwgZHJpdmVycyB0byBkcml2ZXJzL3BsYXRmb3Jt
+L2RlbGwvLCBtYWtlcyB0aGUNCj4gb25lcyB0aGF0IHdvcmsgdGhlcmUgYXZhaWxhYmxlIG9uIEFS
+TTY0LCBhbmQgd29ya3MgYXJvdW5kIHNvbWUgZmlybXdhcmUNCj4gcXVpcmtzIGZvdW5kIG9uIHRo
+ZSBEZWxsIFhQUyAxNiBDcmVhdG9yIEVkaXRpb24uDQo+IA0KPiBQYXRjaCAxIG1ha2VzIERFTExf
+VUFSVF9CQUNLTElHSFQgZGVwZW5kIG9uIFg4NiBiZWZvcmUgdGhlIG1vdmUuIFRoZQ0KPiBkcml2
+ZXIgcmVsaWVzIG9uIHRoZSBERUxMMDUwMSBoYW5kbGluZyBpbg0KPiBhY3BpX3F1aXJrX3NraXBf
+c2VyZGV2X2VudW1lcmF0aW9uKCksIHdoaWNoIG9ubHkgZXhpc3RzIGluDQo+IGRyaXZlcnMvYWNw
+aS94ODYvdXRpbHMuYywgYW5kIG9uIGRyaXZlcnMvcGxhdGZvcm0veDg2L3NlcmRldl9oZWxwZXJz
+LmguDQo+IFdpdGhvdXQgdGhhdCBxdWlyaywgbm8gc2VyZGV2IGNvbnRyb2xsZXIgb3IgcGxhdGZv
+cm0gZGV2aWNlIGlzIGNyZWF0ZWQsDQo+IHNvIHRoZSBkcml2ZXIgd291bGRuJ3Qgd29yayBvbiBv
+dGhlciBhcmNoaXRlY3R1cmVzLg0KPiANCj4gUGF0Y2ggMiBmaXhlcyBwcmUtZXhpc3Rpbmcga2Vy
+bmVsLWRvYyB3YXJuaW5ncyBpbiBkY2RiYXMsIHdoaWNoIHRoZQ0KPiBrZXJuZWwgdGVzdCByb2Jv
+dCByZXBvcnRlZCBhcyBuZXcgYWdhaW5zdCB2MSBiZWNhdXNlIG9mIHRoZSByZW5hbWUuDQo+IA0K
+PiBQYXRjaGVzIDMtNCBtb3ZlIHRoZSBkcml2ZXJzIHRvIGRyaXZlcnMvcGxhdGZvcm0vZGVsbC8s
+IHJlbmFtZQ0KPiBYODZfUExBVEZPUk1fRFJJVkVSU19ERUxMIHRvIERFTExfUExBVEZPUk1TIChr
+ZWVwaW5nIHRoZSBvbGQgc3ltYm9sIGFzIGENCj4gdHJhbnNpdGlvbmFsIGNvbmZpZyBzbyBleGlz
+dGluZyAuY29uZmlncyBjYXJyeSBvdmVyKSwgYW5kIGFkZCBhDQo+IE1BSU5UQUlORVJTIGVudHJ5
+IGZvciB0aGUgbmV3IGRpcmVjdG9yeS4gVGhlIHBlci1kcml2ZXIgTUFJTlRBSU5FUlMNCj4gZW50
+cmllcyBhcmUgdXBkYXRlZCB0byB0aGUgbmV3IHBhdGhzLiBEQ0RCQVMsIERFTExfUkJVIGFuZA0K
+PiBERUxMX1NNQklPU19TTU0ga2VlcCB0aGVpciBYODYgZGVwZW5kZW5jeS4NCj4gDQo+IFBhdGNo
+ZXMgNS02IG1ha2UgREVMTF9MQVBUT1AgYnVpbGRhYmxlIHdpdGhvdXQgU0VSSU9fSTgwNDIuIFBh
+dGNoIDUNCj4gY29tcGlsZXMgb3V0IGRlbGwtbGFwdG9wJ3MgaTgwNDIgdXNhZ2UgKHRoZSB0b3Vj
+aHBhZCBMRUQgYW5kIHRoZSByZmtpbGwNCj4gZXZlbnQgZmFsbGJhY2spIHdoZW4gU0VSSU9fSTgw
+NDIgaXMgZGlzYWJsZWQuIFdoZW4gbmVpdGhlciBkZWxsLXJidG4gbm9yDQo+IGk4MDQyIGlzIGF2
+YWlsYWJsZSwgaXQgc2tpcHMgcmZraWxsIGluc3RlYWQgb2YgZmFpbGluZyB0byBsb2FkLiBQYXRj
+aCA2DQo+IHRoZW4gcmVsYXhlcyB0aGUgZGVwZW5kZW5jeSB0byBTRVJJT19JODA0MiB8fCBTRVJJ
+T19JODA0MiA9IG4uDQo+IA0KPiBQYXRjaCA3IGZpeGVzIGRlbGwtc21iaW9zLXdtaSBwcm9iZSBv
+biB0aGUgWFBTIDE2IENyZWF0b3IgRWRpdGlvbi4gVGhlDQo+IGN1cnJlbnQgZHJpdmVyIG9ubHkg
+YWNjZXB0cyB0aGUgbWlzYyBCSU9TIGZsYWdzIHN0cnVjdHVyZSAoU01CSU9TIHR5cGUNCj4gMHhC
+MSkgYXQgaGFuZGxlIDB4QjEwMCwgYnV0IHRoZSBYUFMgMTYgQ3JlYXRvciBFZGl0aW9uIGZpcm13
+YXJlIG51bWJlcnMNCj4gaXRzIGhhbmRsZXMgZGlmZmVyZW50bHkuIFRoZSBoYW5kbGUgdmFsdWUg
+aXMgaXJyZWxldmFudCwgc28gbWF0Y2ggb24gdGhlDQo+IHR5cGUgb25seS4NCj4gDQo+IFBhdGNo
+ZXMgOC0xMCBoYW5kbGUgYSBmaXJtd2FyZSBwcm9ibGVtIG9uIHRoZSBzYW1lIG1hY2hpbmU6IHRo
+ZSBTTUJJT1MNCj4gY2FsbGluZyBpbnRlcmZhY2UgY29tcGxldGVzIGV2ZXJ5IHJlcXVlc3QgdG8g
+dGhlIERlbGwtcHJvcHJpZXRhcnkNCj4gaW50ZXJmYWNlIHdpdGggYWxsIHplcm9lcywgZXZlbiBm
+b3IgcmVxdWVzdHMgdGhhdCBzaG91bGQgZmFpbC4gQXMgYQ0KPiByZXN1bHQsIGRlbGwtbGFwdG9w
+IHJlcG9ydHMgYm9ndXMgYmF0dGVyeSBjaGFyZ2UgbW9kZXMgYW5kIHRocmVzaG9sZHMNCj4gYW5k
+IHJlZ2lzdGVycyBtaWMgbXV0ZS9tdXRlIExFRHMgdGhhdCBkbyBub3RoaW5nLCBhbmQgZGVsbC1w
+YyBmYWlscyB3aXRoDQo+ICJwbGF0Zm9ybV9wcm9maWxlIHByb2JlIGZhaWxlZCIuIFBhdGNoIDgg
+YWRkcyBhIERNSSBxdWlyayBsaXN0IGFuZA0KPiBleHBvcnRzIGRlbGxfc21iaW9zX2NhbGxzX2Z1
+bmN0aW9uYWwoKS4gUGF0Y2hlcyA5LTEwIG1ha2UgZGVsbC1sYXB0b3ANCj4gYW5kIGRlbGwtcGMg
+cmVmdXNlIHRvIGxvYWQgb24gYWZmZWN0ZWQgcGxhdGZvcm1zLiBkZWxsLXNtYmlvcyBpdHNlbGYN
+Cj4gc3RpbGwgbG9hZHMsIHNpbmNlIGRlbGwtd21pIGRlcGVuZHMgb24gaXQuDQo+IA0KPiBUZXN0
+aW5nIGRvbmU6DQo+IC0gQnVpbGQtdGVzdGVkIHg4Ni02NCBhbmQgYXJtNjQgd2l0aCBhbGwgRGVs
+bCBwbGF0Zm9ybSBkcml2ZXJzIGVuYWJsZWQuDQo+IC0gQnVpbGQtdGVzdGVkIHg4Ni02NCB3aXRo
+IFNFUklPX0k4MDQyIGRpc2FibGVkLg0KPiAtIFJ1bnRpbWUtdGVzdGVkIG9uIERlbGwgWFBTIDE2
+IENyZWF0b3IgRWRpdGlvbi4gTWljIG11dGUga2V5IGlzDQo+ICAgIHdvcmtpbmcuDQo+IA0KPiBO
+ZWVkIGhlbHAgdGVzdGluZzoNCj4gLSB4ODYgRGVsbCBsYXB0b3BzL2Rlc2t0b3BzIGZvciByZWdy
+ZXNzaW9ucy4NCj4gDQo+IE91dHN0YW5kaW5nIGlzc3VlcyAob3V0c2lkZSBvZiB0aGlzIHNlcmll
+cyk6DQo+IC0gV2hlbiBzcGFtbWluZyB0aGUga2V5Ym9hcmQgYmFja2xpZ2h0IGtleSwgdGhlbiBw
+cmVzc2luZyB0aGUgbWljIG11dGUNCj4gICAga2V5LCB0aGUgbWljIG11dGUgZXZlbnQgaXMgc3Bh
+bW1lZC4gVGhpcyBpcyBhIG11bHRpLXBhcnQgaXNzdWUgYmV0d2Vlbg0KPiAgICB0aGUgRUMgYW5k
+IERTRFQuIEkgaGF2ZSBhIERTRFQgcGF0Y2ggdG8gZml4IHRoaXMuIEkgd2lsbCBiZSB3b3JraW5n
+DQo+ICAgIHdpdGggRGVsbCB0byBnZXQgaXQgcmVzb2x2ZWQuDQo+IC0gV2hlbiB0aGUgZGVsbC13
+bWkgZHJpdmVyIGlzIG5vdCBsb2FkZWQgYW5kIHRoZSBrZXlib2FyZCBiYWNrbGlnaHQNCj4gICAg
+YnV0dG9uIGlzIHNwYW1tZWQsIGl0IHdpbGwgZXZlbnR1YWxseSBzdG9wIHdvcmtpbmcgYW5kIEZG
+LUENCj4gICAgbm90aWZpY2F0aW9ucyBzdG9wIGZpcmluZy4gVGhpcyBpcyBsaWtlbHkgYW4gaXNz
+dWUgd2l0aCB0aGUgRUMncyBldmVudA0KPiAgICBxdWV1ZSBmaWxsaW5nIHVwIGFuZCBub3Qgbm90
+aWZ5aW5nIGFueW1vcmUgYWZ0ZXIgYmVpbmcgZnVsbCAoc2luY2UNCj4gICAgdGhlcmUncyBubyBj
+b25zdW1lcnMpLiBJIHdpbGwgYmUgd29ya2luZyB3aXRoIERlbGwgdG8gZ2V0IHRoaXMNCj4gICAg
+cmVzb2x2ZWQgdG9vLg0KPiANCj4gQ2hhbmdlcyBpbiB2MjoNCj4gLSBOZXcgcGF0Y2ggMjogYWRk
+IG1pc3Npbmcga2VybmVsLWRvYyBwYXJhbWV0ZXIgZGVzY3JpcHRpb25zIHRvIGRjZGJhcy4NCj4g
+ICAgVGhlc2UgVz0xIHdhcm5pbmdzIHByZWRhdGUgdGhlIHNlcmllcywgYnV0IHRoZSBrZXJuZWwg
+dGVzdCByb2JvdA0KPiAgICByZXBvcnRlZCB0aGVtIGFnYWluc3QgdGhlIG1vdmUgaW4gdjEgYmVj
+YXVzZSB0aGUgcGF0aCBjaGFuZ2VkLg0KPiAtIE5ldyBwYXRjaCA1OiBjb21waWxlIG91dCBkZWxs
+LWxhcHRvcCdzIGk4MDQyIHVzYWdlICh0b3VjaHBhZCBMRUQgYW5kDQo+ICAgIHJma2lsbCBldmVu
+dCBmYWxsYmFjaykgd2hlbiBTRVJJT19JODA0MiBpcyBkaXNhYmxlZCwgYW5kIHNraXAgcmZraWxs
+DQo+ICAgIGluc3RlYWQgb2YgZmFpbGluZyB0byBwcm9iZSB3aGVuIG5laXRoZXIgZGVsbC1yYnRu
+IG5vciBpODA0MiBpcw0KPiAgICBhdmFpbGFibGUgb24gTGF0aXR1ZGUgYW5kIFByZWNpc2lvbiBt
+b2RlbHMuDQo+IC0gUGF0Y2ggNjogcmV3b3JkIHRoZSBjb21taXQgbWVzc2FnZS4gVGhlIGRlcGVu
+ZGVuY3kgY2FuIG5vdyBiZSBvcHRpb25hbA0KPiAgICBiZWNhdXNlIG9mIHBhdGNoIDUuIE5vIGNv
+ZGUgY2hhbmdlcy4NCj4gLSBQYXRjaCA3OiBkcm9wIHRoZSBzcGVjaWFsIGhhbmRsaW5nIG9mIGhh
+bmRsZSAweEIxMDAgYW5kIG1hdGNoIG9uIFNNQklPUw0KPiAgICB0eXBlIDB4QjEgb25seS4NCj4g
+DQo+IHYxOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9sa21sLzIwMjYxMTIxMDAwNTU2LjE3MzAy
+OC0xLWJtYWtAbnZpZGlhLmNvbS9ULyN1DQo+IA0KPiBCcmlhbiBNYWsgKDEwKToNCj4gICAgcGxh
+dGZvcm0veDg2OiBkZWxsOiBNYWtlIHVhcnQtYmFja2xpZ2h0IHg4NiBvbmx5DQo+ICAgIHBsYXRm
+b3JtL3g4NjogZGVsbDogZGNkYmFzOiBBZGQgbWlzc2luZyBrZXJuZWwtZG9jIGRlc2NyaXB0aW9u
+cw0KPiAgICBwbGF0Zm9ybTogZGVsbDogTW92ZSBvdXQgb2YgeDg2IGRpcmVjdG9yeQ0KPiAgICBN
+QUlOVEFJTkVSUzogQWRkIERlbGwgcGxhdGZvcm0gZHJpdmVycyBlbnRyeQ0KPiAgICBwbGF0Zm9y
+bTogZGVsbDogbGFwdG9wOiBDb21waWxlIG91dCBpODA0MiB1c2FnZSB3aXRob3V0IFNFUklPX0k4
+MDQyDQo+ICAgIHBsYXRmb3JtOiBkZWxsOiBBbGxvdyBERUxMX0xBUFRPUCB0byBiZSBhcmNoLWlu
+ZGVwZW5kZW50DQo+ICAgIHBsYXRmb3JtOiBkZWxsOiBzbWJpb3Mtd21pOiBGaXggcHJvYmUgb24g
+UlRYIFNwYXJrDQo+ICAgIHBsYXRmb3JtOiBkZWxsOiBzbWJpb3M6IEFkZCBxdWlyayBmb3Igbm9u
+LWZ1bmN0aW9uYWwgY2FsbGluZyBpbnRlcmZhY2UNCj4gICAgcGxhdGZvcm06IGRlbGw6IGxhcHRv
+cDogRG9uJ3QgbG9hZCBpZiBTTUJJT1MgY2FsbHMgYXJlIG5vbi1mdW5jdGlvbmFsDQo+ICAgIHBs
+YXRmb3JtOiBkZWxsOiBwYzogRG9uJ3QgbG9hZCBpZiBTTUJJT1MgY2FsbHMgYXJlIG5vbi1mdW5j
+dGlvbmFsDQo+IA0KPiAgIC4uLi9hZG1pbi1ndWlkZS9sYXB0b3BzL2FsaWVud2FyZS13bWkucnN0
+ICAgICB8ICA0ICstLQ0KPiAgIE1BSU5UQUlORVJTICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICB8IDM2ICsrKysrKysrKysrLS0tLS0tLS0NCj4gICBkcml2ZXJzL3BsYXRmb3JtL0tj
+b25maWcgICAgICAgICAgICAgICAgICAgICAgfCAgMiArKw0KPiAgIGRyaXZlcnMvcGxhdGZvcm0v
+TWFrZWZpbGUgICAgICAgICAgICAgICAgICAgICB8ICAxICsNCj4gICBkcml2ZXJzL3BsYXRmb3Jt
+L3t4ODYgPT4gfS9kZWxsL0tjb25maWcgICAgICAgfCAyMSArKysrKysrLS0tLQ0KPiAgIGRyaXZl
+cnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvTWFrZWZpbGUgICAgICB8ICA0ICstLQ0KPiAgIC4u
+Li97eDg2ID0+IH0vZGVsbC9hbGllbndhcmUtd21pLWJhc2UuYyAgICAgICB8ICAwDQo+ICAgLi4u
+L3t4ODYgPT4gfS9kZWxsL2FsaWVud2FyZS13bWktbGVnYWN5LmMgICAgIHwgIDANCj4gICAuLi4v
+e3g4NiA9PiB9L2RlbGwvYWxpZW53YXJlLXdtaS13bWF4LmMgICAgICAgfCAgMA0KPiAgIC4uLi9w
+bGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9hbGllbndhcmUtd21pLmggICB8ICAwDQo+ICAgZHJpdmVy
+cy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kY2RiYXMuYyAgICAgIHwgMTEgKysrKystDQo+ICAg
+ZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kY2RiYXMuaCAgICAgIHwgIDANCj4gICAu
+Li4ve3g4NiA9PiB9L2RlbGwvZGVsbC1kdzU4MjZlLXJlc2V0LmMgICAgICAgfCAgMA0KPiAgIGRy
+aXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1sYXB0b3AuYyB8IDIzICsrKysrKysr
+Ky0tLQ0KPiAgIC4uLi9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLWxpczNsdjAyZC5jICB8
+ICAwDQo+ICAgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXBjLmMgICAgIHwg
+IDMgKysNCj4gICBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtcmJ0bi5jICAg
+fCAgMA0KPiAgIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1yYnRuLmggICB8
+ICAwDQo+ICAgLi4uL3t4ODYgPT4gfS9kZWxsL2RlbGwtc21iaW9zLWJhc2UuYyAgICAgICAgIHwg
+MjIgKysrKysrKysrKysrDQo+ICAgLi4uL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtc21i
+aW9zLXNtbS5jIHwgIDANCj4gICAuLi4vcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1zbWJp
+b3Mtd21pLmMgfCAgMiAtLQ0KPiAgIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVs
+bC1zbWJpb3MuaCB8ICAxICsNCj4gICAuLi4ve3g4NiA9PiB9L2RlbGwvZGVsbC1zbW84ODAwLWlk
+cy5oICAgICAgICAgfCAgMA0KPiAgIC4uLi9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXNt
+bzg4MDAuYyAgICB8ICAwDQo+ICAgLi4uL3t4ODYgPT4gfS9kZWxsL2RlbGwtdWFydC1iYWNrbGln
+aHQuYyAgICAgIHwgIDIgKy0NCj4gICAuLi4vcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC13
+bWktYWlvLmMgICAgfCAgMA0KPiAgIC4uLi9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXdt
+aS1iYXNlLmMgICB8ICAwDQo+ICAgLi4uL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21p
+LWRkdi5jICAgIHwgIDANCj4gICAuLi4ve3g4NiA9PiB9L2RlbGwvZGVsbC13bWktZGVzY3JpcHRv
+ci5jICAgICAgfCAgMA0KPiAgIC4uLi97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1kZXNjcmlwdG9y
+LmggICAgICB8ICAwDQo+ICAgLi4uL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLWxl
+ZC5jICAgIHwgIDANCj4gICAuLi4ve3g4NiA9PiB9L2RlbGwvZGVsbC13bWktcHJpdmFjeS5jICAg
+ICAgICAgfCAgMA0KPiAgIC4uLi97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1wcml2YWN5LmggICAg
+ICAgICB8ICAwDQo+ICAgLi4uL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLXN5c21hbi9NYWtlZmls
+ZSAgIHwgIDANCj4gICAuLi4vZGVsbC9kZWxsLXdtaS1zeXNtYW4vYmlvc2F0dHItaW50ZXJmYWNl
+LmMgfCAgMA0KPiAgIC4uLi9kZWxsL2RlbGwtd21pLXN5c21hbi9kZWxsLXdtaS1zeXNtYW4uaCAg
+ICB8ICAwDQo+ICAgLi4uL2RlbGwvZGVsbC13bWktc3lzbWFuL2VudW0tYXR0cmlidXRlcy5jICAg
+IHwgIDANCj4gICAuLi4vZGVsbC9kZWxsLXdtaS1zeXNtYW4vaW50LWF0dHJpYnV0ZXMuYyAgICAg
+fCAgMA0KPiAgIC4uLi9kZWxsL2RlbGwtd21pLXN5c21hbi9wYXNzb2JqLWF0dHJpYnV0ZXMuYyB8
+ICAwDQo+ICAgLi4uL2RlbGwtd21pLXN5c21hbi9wYXNzd29yZGF0dHItaW50ZXJmYWNlLmMgIHwg
+IDANCj4gICAuLi4vZGVsbC9kZWxsLXdtaS1zeXNtYW4vc3RyaW5nLWF0dHJpYnV0ZXMuYyAgfCAg
+MA0KPiAgIC4uLi97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1zeXNtYW4vc3lzbWFuLmMgICB8ICAw
+DQo+ICAgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsX3JidS5jICAgIHwgIDAN
+Cj4gICBkcml2ZXJzL3BsYXRmb3JtL3g4Ni9LY29uZmlnICAgICAgICAgICAgICAgICAgfCAgMiAt
+LQ0KPiAgIGRyaXZlcnMvcGxhdGZvcm0veDg2L01ha2VmaWxlICAgICAgICAgICAgICAgICB8ICAz
+IC0tDQo+ICAgLi4uL3g4Ni9kZWxsLXVhcnQtYmFja2xpZ2h0LWVtdWxhdG9yL1JFQURNRSAgIHwg
+IDQgKy0tDQo+ICAgNDYgZmlsZXMgY2hhbmdlZCwgMTAwIGluc2VydGlvbnMoKyksIDQxIGRlbGV0
+aW9ucygtKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL0tjb25m
+aWcgKDk1JSkNCj4gICByZW5hbWUgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9NYWtl
+ZmlsZSAoOTMlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2Fs
+aWVud2FyZS13bWktYmFzZS5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4
+ODYgPT4gfS9kZWxsL2FsaWVud2FyZS13bWktbGVnYWN5LmMgKDEwMCUpDQo+ICAgcmVuYW1lIGRy
+aXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvYWxpZW53YXJlLXdtaS13bWF4LmMgKDEwMCUp
+DQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvYWxpZW53YXJlLXdt
+aS5oICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2Rj
+ZGJhcy5jICg5NyUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwv
+ZGNkYmFzLmggKDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2Rl
+bGwvZGVsbC1kdzU4MjZlLXJlc2V0LmMgKDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZv
+cm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1sYXB0b3AuYyAoOTklKQ0KPiAgIHJlbmFtZSBkcml2ZXJz
+L3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtbGlzM2x2MDJkLmMgKDEwMCUpDQo+ICAgcmVu
+YW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1wYy5jICg5OSUpDQo+ICAg
+cmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1yYnRuLmMgKDEwMCUp
+DQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1yYnRuLmgg
+KDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1z
+bWJpb3MtYmFzZS5jICg5NyUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9
+L2RlbGwvZGVsbC1zbWJpb3Mtc21tLmMgKDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZv
+cm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1zbWJpb3Mtd21pLmMgKDk5JSkNCj4gICByZW5hbWUgZHJp
+dmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXNtYmlvcy5oICg5OCUpDQo+ICAgcmVu
+YW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVsbC1zbW84ODAwLWlkcy5oICgx
+MDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtc21v
+ODgwMC5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxs
+L2RlbGwtdWFydC1iYWNrbGlnaHQuYyAoOTklKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3Jt
+L3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLWFpby5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJz
+L3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLWJhc2UuYyAoMTAwJSkNCj4gICByZW5h
+bWUgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1kZHYuYyAoMTAwJSkN
+Cj4gICByZW5hbWUgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1kZXNj
+cmlwdG9yLmMgKDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2Rl
+bGwvZGVsbC13bWktZGVzY3JpcHRvci5oICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRm
+b3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLWxlZC5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2
+ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLXByaXZhY3kuYyAoMTAwJSkNCj4g
+ICByZW5hbWUgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1wcml2YWN5
+LmggKDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZvcm0ve3g4NiA9PiB9L2RlbGwvZGVs
+bC13bWktc3lzbWFuL01ha2VmaWxlICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3Jt
+L3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLXN5c21hbi9iaW9zYXR0ci1pbnRlcmZhY2UuYyAoMTAw
+JSkNCj4gICByZW5hbWUgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1z
+eXNtYW4vZGVsbC13bWktc3lzbWFuLmggKDEwMCUpDQo+ICAgcmVuYW1lIGRyaXZlcnMvcGxhdGZv
+cm0ve3g4NiA9PiB9L2RlbGwvZGVsbC13bWktc3lzbWFuL2VudW0tYXR0cmlidXRlcy5jICgxMDAl
+KQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLXN5
+c21hbi9pbnQtYXR0cmlidXRlcy5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3Jt
+L3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLXN5c21hbi9wYXNzb2JqLWF0dHJpYnV0ZXMuYyAoMTAw
+JSkNCj4gICByZW5hbWUgZHJpdmVycy9wbGF0Zm9ybS97eDg2ID0+IH0vZGVsbC9kZWxsLXdtaS1z
+eXNtYW4vcGFzc3dvcmRhdHRyLWludGVyZmFjZS5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJz
+L3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2RlbGwtd21pLXN5c21hbi9zdHJpbmctYXR0cmlidXRl
+cy5jICgxMDAlKQ0KPiAgIHJlbmFtZSBkcml2ZXJzL3BsYXRmb3JtL3t4ODYgPT4gfS9kZWxsL2Rl
+bGwtd21pLXN5c21hbi9zeXNtYW4uYyAoMTAwJSkNCj4gICByZW5hbWUgZHJpdmVycy9wbGF0Zm9y
+bS97eDg2ID0+IH0vZGVsbC9kZWxsX3JidS5jICgxMDAlKQ0KPiANCj4gDQo+IGJhc2UtY29tbWl0
+OiBiNmE5ZmEzNGNlNDE4N2NiNjlkM2M1ODhhNGJiZmZjMzFjZTVkYjhmDQoNCkhleSBBcm1pbiBh
+bmQgUGFsaSwNCg0KSnVzdCBmb2xsb3dpbmcgdXAsIGRpZCB5b3UgdHdvIGhhdmUgYW55IG1vcmUg
+Y29tbWVudHMgb24gdjI/DQoNClRoYW5rcywNCkJyaWFuDQo=
