@@ -1,69 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796039476;
-	b=gL61SlGTjCKdecORIhPfSeUNjgKtyBct1GrlAGt+M98Fbq5Qs2VAl2Mhzh0/6X+AVtKY
-	 jAD5k0BlQoIatchpB2qFgbpgJsUV8mEENpaxYSW9iz21gRBVueDyDSEHXplp82GEbkKX1
-	 JMYZVmkd6g/hH27I2k6PlkIF+BV5b/SXQsATDpkkn0E59Xwp6aPeMf9Z9Pfcv9iFPXImn
-	 woQBLxqC3QLoN3hHowF2vRGtKGp42BxzxRuM/2hoh6ZJ+Lrw5KtKPHj5AQPnakCl9i2UT
-	 aMY0Myq6dZqaqUhol1ViGpiY6zwxSmxZ4GuNIltvW19jFgnhTgT+kX7MVT/NZERgI3g==
+	t=1796039514;
+	b=Ql98ji6nJb2OpEnegVkA1TslYqDTW4kcOHpdVSbl1PeQ7mjL+Hyhl9KxemjsZorhedI5
+	 mt9+z+41Ueb5Vvi4F+zw8DobkuT8AIfcWpBE9rpZftFiTuQ5W+WJT6M1HRGnnOtJ8P8cW
+	 RzpIZLsxVFdyxD7J+gnfvDbJmsDk3KbY6nDX7ureCdOJ1wbtlaQA1Tn49nVHptiq7rpdK
+	 54k+3fceVvI/MjRbIhMGfYfIEJHky9LJVI6qCcKdthfX7BUPfAgDn8CK74gPSIjrQtCQa
+	 M9+2jpOUTxsC+QamYOsG1k9K5QWDOq1Zh3oEVK9w4HtwrWvB/SZqfq23xrnC6WR9uVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039476;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9DyK6h6CJiWyKcEVoUZFipZfzZTHRYThVPvyONO977s=;
-	b=mYqgEcc44bJKfHS4IGsA/MUd2KPOt91kJdS86mt9caySzSsZinq15Mb92pRozm4z/X1r
-	 YMP1jHBvd7ZUjsSHvjgtO3XJy3XEAC6/PEXLPtSqtikgVUqk/lsR3189WsVR1V0JJB9OB
-	 /9zFu8PwCLfuf7WyM+wP76vWCECnCXmfw5aY/OQb9u/ggeSjtlcp7BOMcIYMYBxWLpv6e
-	 Hu8/THfXARaSRb+IhFflRr6tYJDRebARiaf8bVoEmIIXkx7rXAEjKlbjE2MMntwmfMCQu
-	 Yowc0R/IMq5hF5WI7VrqAAjIvqzA5TjvovbLNBXWmoBqu7KWDoks4CduIiX476atFyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796039514;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GjbMLNtoeOizo18gJ7PnvVa5ZODLhCGlatDRIWPfl8c=;
+	b=lC6dhBLC8M3kItaTmgNjji2SB7bLsHZQ2pWNMzPaj/OvMiOLq3TbrMkJBxBi45E6nZGP
+	 llpnBS5XtxkHM9TJhbq+sqHStmv29naPll/9UMftdFMfGuq4W2Hy5yMOFtMNS7JdywS/8
+	 NpWyOIqtWkdA92iGCJdrZGNit+PRhZzZyapkzb2qYjaee//qLW0KZy0PCo0NBOKelM1xc
+	 RoKC1C6uM5kPmhE8vOp8MuvwYmen8H838pwT30CsSRh7+Wqm137JTac1MzI2X24Z51M95
+	 pM3bAtzDJAbfXfteSWAwvb9HDQjkHQpWRas/DcebIaRBPTano9wZFSm2wPE65dfriyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAqOR7AW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223B5606A32E;
-	Mon, 30 Nov 2026 11:51:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAqOR7AW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D42D1F00926;
-	Mon, 30 Nov 2026 11:51:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039475;
-	bh=9DyK6h6CJiWyKcEVoUZFipZfzZTHRYThVPvyONO977s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nAqOR7AWOUFUrfCH9og+Zo00svz8Hz3jtzCi6ti8eZuCCGpkU608zW2htlDV/tlSC
-	 EPNJ316hqYQmdPFVq9Vv7H+Y2drkPeXZmb9K+dcwBlK0LvI2DnnHkAwD/qysTQK+tX
-	 0EIGfxTfGT2meEMNHQ62lTlnvXmJ8LABmMV3lmIL0UjpQHmdKE2pNek2N+y9m/ZNKm
-	 DkJOGVRLpzQqgnq6JkcCz3vL8lqSvI30l8se3dRQGnASS44xCuWtwwnbxTkEJi5+UY
-	 GDwI4xakjssSQ9BDR9nTEMDSy7lr9haQ/L3rImAeUKOrl/Muy0zb0Re/irH2S1zDTJ
-	 dCoRQM8nfjNSw==
-Date: Mon, 30 Nov 2026 11:51:02 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw1i4o4RrVpUg3L4@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A718C606A31C;
+	Mon, 30 Nov 2026 11:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A718C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 685d9d76ecb411f19a56ed5b684f684d-20261130
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_TXT, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
+	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT
+	HR_TO_DOMAIN_COUNT, HR_TO_NAME, HR_TO_NO_NAME, IP_UNTRUSTED, SRC_UNTRUSTED
+	IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_TRUSTED, SA_EXISTED, SN_TRUSTED
+	SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD
+	CIE_GOOD_SPF, CIE_UNKNOWN, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU
+	AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:13bc1193-3781-42b2-830a-73392b563251,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:13bc1193-3781-42b2-830a-73392b563251,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:96ac8d59b068f347da26239e95e6eb7f,BulkI
+	D:261130195144M6EPWPR7,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|136|153|841|850|865|898|915,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:
+	-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LE
+	S:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 685d9d76ecb411f19a56ed5b684f684d-20261130
+X-User: maguicai@kylinos.cn
+Received: from localhost.localdomain [(106.47.122.227)] by mailgw.kylinos.cn
+	(envelope-from <maguicai@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1540920968; Mon, 30 Nov 2026 19:51:41 +0800
+From: Guicai Ma <maguicai@kylinos.cn>
+To: Cai Xinchen <caixinchen1@huawei.com>,
+	nicolas.bouchinet@oss.cyber.gouv.fr,
+	xiujianfeng@huawei.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	shuah@kernel.org,
+	kalevi@kolttonen.fi
+Cc: Guicai Ma <maguicai@kylinos.cn>,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	bpf@vger.kernel.org,
+	lujialin4@huawei.com
+Subject: Re: [PATCH v4 8/8] selftests/lsm: add lockdown securityfs test
+Date: Mon, 30 Nov 2026 06:51:38 -0500
+Message-ID: <20261130115138.287449-1-maguicai@kylinos.cn>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130082914.129495-9-caixinchen1@huawei.com>
+References: <20261130082914.129495-1-caixinchen1@huawei.com> <20261130082914.129495-9-caixinchen1@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,53 +94,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> nr_node_ids describes the runtime node ID usage.
+On Mon, Nov 30, 2026 at 04:29:14PM +0800, Cai Xinchen wrote:
+> Use the shared file read helper from common.c instead of duplicating
+> it, and share the read checks between the tests through a fixture
+> setup.  The root and writability checks run in the tests that write,
+> so that the read-only tests also work when run unprivileged.
 >
-> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> actual number of nodes is typically smaller. All nodemask functions
-> currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> on every traversing operation.
->
-> This series switches the kernel to runtime length of nodemasks, which
-> also saves up to 8K of .text for minimal config, and accelerates basic
-> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
->
-> Yury Norov (11):
->   nodemask: add 'small' and 'large' compile-time sizes
->   nodemask: pass nodemask length to node search functions
->   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
->   mm/mempolicy: preserve full-width userspace nodemasks
->   mm: switch to runtime nodemask length
->   MIPS: IP27: switch nmi_dump to runtime nodemask length
->   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
->   mtip32xx: switch next_online_node() to runtime nodemask length
->   nodemask: add nodes_copy_and_extend()
->   sched/numa: bound cpuset trace masks by nr_node_ids
->   nodemask: add cpumask-style operation size bounds
->
->  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
->  drivers/acpi/numa/srat.c          |   2 +-
->  drivers/block/mtip32xx/mtip32xx.c |   2 +-
->  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
->  include/trace/events/sched.h      |   7 +-
->  mm/hugetlb_internal.h             |   2 +-
->  mm/mempolicy.c                    |  55 +++++++++-----
->  mm/mmzone.c                       |   2 +-
->  mm/vmscan.c                       |   2 +-
->  9 files changed, 123 insertions(+), 73 deletions(-)
+> Suggested-by: Guicai Ma <maguicai@kylinos.cn>
+> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
 
-Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-looking to take anything non-fixy further this cycle ([0]).
+Thanks for addressing the v3 comments.
 
-David, what do you reckon?
+I re-tested this on arm64/KVM (mainline 9437ee8b6cf6 with the series
+applied, KASAN and lockdep enabled). As uid 65534, read_format and
+unprivileged_open_eacces pass while the four write tests skip. As root,
+none -> integrity (5 pass, 1 skip), integrity -> confidentiality
+(5 pass, 1 skip), and already-confidentiality (4 pass, 2 skip) all
+behave as expected. On a build without CONFIG_SECURITY_LOCKDOWN_LSM_EARLY
+booted with lsm=yama, all 6 tests skip on ENOENT. No KASAN or lockdep
+warnings.
 
---
-Cheers, Lorenzo
-
-[0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
