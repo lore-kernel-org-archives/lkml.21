@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075803;
-	b=IfvZOUylkTVbBBr1zQ14BnrPm/WbQw8LnWOpX4wqiMWfpZjCPD29NTmIP064GfVuM9iM
-	 d71V8klqCovt0c6O/a/wP05IKYzDwNtabHHYT/cOcf06STI8kS+jSU2RCK9w8npYrT2LG
-	 zMnsUWcM1KPaNONw1f62A9xdn9mZo0+LSAO7K6/UdL4xpxzH2C0cDInOX4U9cx2ZrcGro
-	 LZd/nEDfIR8RAqmlhRa0D5xoNXBfKzaFH2oCLXkNHDQh+1WwISbSSBqXQC1QscdULjVlD
-	 vyvZ1oWaHAZWn5M+u2iswfBWhr3L0cKf5gdtynOghqCrzvhs8J62ZJoQb3UANOzj1ng==
+	t=1796075860;
+	b=wBBkDEYve9apJUDBh8GgRPSDXOeUFAXq2I//lm/Cgt8m7N6b9qtnxRC6f69ROamvJmai
+	 NFz80KGsXGjjopvSlzzLb3rHhhcFcyq9RM4CNnrVMXLDpQjhXu8+xwEmVgiStpK8/H1Il
+	 67iG392pUGmszvvMpfhGn2/ibm4l9Yr4miaOPKg1JF6FcUeXJ1MvmWqK5OAQunQd3iZBc
+	 vnvxZL+VYcVSbAIbXAPsoYQ485zYC0eTVfdRkDIIMT1qG8i1i+t5dfZVU691I/3FTKq74
+	 seU7+dnrqWGF+RsUIGZaTrtqm9g+xEDN4CwpqJyR71V4ntcZnlBzsYGIFKboG/RzFfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075803;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1IdK2/NqE9dHFLbXBQ7hy8KUCJ1kyPj6tzB4eMo7VIM=;
-	b=ffTREXd0FOVCl8/vgkTpU8W5kjgr9Wpo/jc+VttQqPHs+cyWjSl+zwBBqwEN5Au1S/Bu
-	 fZXHzYdRxsP3y6Av/d/YrRcZoVrPU+LD6Bqp8i1WIODJUYpsK8T4NZ4LR7ksAcazUB0pb
-	 eRhWMM/Ycq5+Yi7McipsHKUeDLDtzb82N4/GTfxvrpwiXcWioB4UFH4MUjnnewkP1vcNU
-	 3zs2IRLo8Q5dZuFK0rkAJEsy+ZAk7UBVekAegmaBY5HeDhp3qi3+5EzK03fMk42Lqd6TG
-	 ZweoYkOJtsFi21zprKcScrdH9luvlwqhOjTNJ5vb9qWnQS/Pp25wSziatxQ5VmEvI0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075860;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=1fsoqyTqkdOS+km3aOy/9GNcpwNfeUbWabefmBSRDv0=;
+	b=scPggO5ACGbOJk4Boeheu45d9v3v7cf8EYrlaMPzhPxAo9dfgepxgX7HuDBpZcmZD20f
+	 xfNCHc4UhAxWZJ/yehhZ+lgqMVgmOgTixf8xlD/mulVHqp9bSuWhIkGF1joJMnWVx8Zmd
+	 Evw4q2r2AFDm1ypTTc8bYWe0O3kJmVltyo5E1hbLdSRbHzv5S7sttqSrA6hLgaZTwIB1b
+	 z4WmgkTa89PrrAQt7WyMNJuJ14EMojTlS0A0nnMNG4NLtjwram0LpUoOxNS9WBB5mvsXP
+	 wUR/itKaSsYNfhVx36kalWLz8eo6xXk22SlZVaQBwNfRkloHRZZetVR/rsOuQuDzJgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFYAiokh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0DD606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:56:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFYAiokh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C6571F000C1
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:56:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075803;
-	bh=1IdK2/NqE9dHFLbXBQ7hy8KUCJ1kyPj6tzB4eMo7VIM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cFYAiokh9Xi0ZPjvLnL1SuemkdDXl30MDrlcb1T7JqUkSr3Ol3V1lTuBmounhLb78
-	 5V5KmWRRRrJ2adyMgnReA+6d4rQg8d+7wN9MnD/qZ4nOw5NKPNGJ8leUSFE/rN7eY6
-	 mvsQ0ml/l2r7Th1vYp4kbnOdlmSq8PYUQy1NiqocTT9vHL0Uj376WkT51RVZXEuwvU
-	 6nSyfmE4H6Hni5Z1kkJbQFU3i6nuOusU2lDvQ/PSk+iuY/7AdwrV78/gtXe2om2Cuh
-	 txSAr6ER9f23DTnxWHgGToL0Zo3dRtJd9XcJVE83QF+xPM+UIQijEf/H0yc64VNa9C
-	 11bD598UCZgtw==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso92204051fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:56:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF1Z5GZ7Rqfb+aIh1G7jBX25vT1pq1lObat1mKC6kPbN5kthqxpqsXzzTPCMOzw/jFQK9XfXuR4Ap26Hko=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hTWHZ720uW3K7EFfpYupFy7UeJuR3+hRF2aAstKgMvmWmrZnm
-	7k+GPVMH4wVB+Mx8hhdHxpOnbKkPro57WLmylOKqA251T9k98oPVp3cnJrcXcJY55YQpR5AasbS
-	j/rxaznp1/km8hYlPU41rYTbdoYsfUwc=
-X-Received: by 2002:a05:6512:3988:b0:5c3:360f:2970 with SMTP id
- 2adb3069b0e04-5c3360f2c71mr5206763e87.54.1796075802420; Mon, 30 Nov 2026
- 13:56:42 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E4C606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:57:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7E4C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-55bf11583d9so10801659b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:57:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075858; x=1796680658;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1fsoqyTqkdOS+km3aOy/9GNcpwNfeUbWabefmBSRDv0=;
+        b=1eWz4hoOiBmJNE7460lpitYQopjzg7ryyz4qr+1I/FxScZCQkdaqinhUVAi1yOoBhx
+         /KFeaB89MR5biiuOYlJkTM8TjarnEA6RNIgFHhAmbWDEoOMrWHXx+7ZkAh+BQAA1s383
+         SfQdOT7VLDRsEycQFY2rgziYosBYukT2qGIftni3tS2uX7rSqSWO3b3ApqO/srhbv0sQ
+         +rC5wdHitk6QppFL/q3wLCky6Sz+aIYFCJtm9wtGnwXncqXkjbjdCMPPHUGPcNvjYnkc
+         Kmv/Tx9rYxXLpxnK3v4V4hrgNWsyG5gCJUvh81VFl2RqFe6j+iR5r84EITBeIcLsZnSL
+         TMTw==
+X-Forwarded-Encrypted: i=1; AL+hErEKAGw9lJpj85Bnnb+5bAD6ryU24EsaLaKTaF34qLfInAc44C2zRg43GrfWWbk03ZJxla2wixICWZfW2Jc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QyTWgmshQt9J14fSqcS2gXQFkDJzvcxi3cGxQLkAvQr+o4orK
+	s66kea7X06jCvWGicvwCJUwl8Zg4OrgZQs7XcOw3gwxFzKEagIsRuWtZerZIP6hdr/lY3I5sLcy
+	CrP/zhDRLpJ7dimObGduiLbirKxQeNyzg7r+JEjwCRz+RZR+dTkoIc7UzAIQ=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,59 +58,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123142203.3860616-1-hjf3108@gmail.com> <20261123142203.3860616-2-hjf3108@gmail.com>
-In-Reply-To: <20261123142203.3860616-2-hjf3108@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:56:29 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnGjXffxDd=ziBD4Rsg7+Ryg7KS=6BRoP_KdR=LSufrFQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rqdGuwmezEMooqIM3-hMawy3lRhAkaS6R0W5bN7e4nHd6IdWwU9R25KhY
-Message-ID: <CAD++jLnGjXffxDd=ziBD4Rsg7+Ryg7KS=6BRoP_KdR=LSufrFQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: arm: cpus: Require cpu-release-addr on
- bca-smp secondaries
-To: Ho Jie Feng <hjf3108@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, William Zhang <william.zhang@broadcom.com>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Received: by 2002:a05:6808:c123:b0:4ec:1bf1:fa82 with SMTP id
+ 5614622812f47-5797e19453bmr24829769b6e.46.1796075858763; Mon, 30 Nov 2026
+ 13:57:38 -0800 (PST)
+Date: Mon, 30 Nov 2026 13:57:38 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0df152.8e3793c5.1bab8b.1352.GAE@google.com>
+Subject: [syzbot] [gfs2?] INFO: trying to register non-static key in gfs2_release_folio
+From: syzbot <syzbot+fdf698d264f79d100307@syzkaller.appspotmail.com>
+To: agruenba@redhat.com, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Ho Jie,
+Hello,
 
-On Mon, Nov 23, 2026 at 3:22=E2=80=AFPM Ho Jie Feng <hjf3108@gmail.com> wro=
-te:
+syzbot found the following issue on:
 
-> diff --git a/Documentation/devicetree/bindings/arm/cpus.yaml b/Documentat=
-ion/devicetree/bindings/arm/cpus.yaml
-> index b83c7785f6..0b7dbc75ae 100644
-> --- a/Documentation/devicetree/bindings/arm/cpus.yaml
-> +++ b/Documentation/devicetree/bindings/arm/cpus.yaml
-> @@ -492,15 +492,15 @@ allOf:
->            $ref: /schemas/types.yaml#/definitions/uint32
->            description:
->              Physical address of the 32-bit MMIO mailbox read by CFE afte=
-r
-> -            a wakeup interrupt. Required on CPU1, which CFE leaves in
-> -            a holding pen. The kernel writes the ARM-state entry address
-> +            a wakeup interrupt. Required on secondary CPUs, which CFE le=
-aves
-> +            in a holding pen. The kernel writes the ARM-state entry addr=
-ess
+HEAD commit:    e5aad2bdbbee Add linux-next specific files for 20261127
+git tree:       linux-next
+console output: https://syzkaller.appspot.com/x/log.txt?x=152dffed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=235638d4599b6687
+dashboard link: https://syzkaller.appspot.com/bug?extid=fdf698d264f79d100307
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-It doesn't really use a holding pen I suspect, that is a Linux construct.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-I think the CPUs are in WFI and woken up with an IPI.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/6bdcd1f8d9f8/disk-e5aad2bd.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/515f8db93468/vmlinux-e5aad2bd.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/7953d2395d69/bzImage-e5aad2bd.xz
 
->              before sending the interrupt. CPU0 is already running.
->        if:
->          properties:
->            reg:
->              items:
->                - items:
-> -                  - const: 1
-> +                  - minimum: 1
+The issue was bisected by AI to:
 
-This is fine!
+commit b886e0e5de6e7b15ddb302d824ba6a6bb3622c5b
+Author: Andreas Gruenbacher <agruenba@redhat.com>
+Date:   Thu Nov 12 18:58:36 2026 +0000
 
-Yours,
-Linus Walleij
+    gfs2: keep glocks alive while they have active buffers
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=be745086-4b45-4a9d-a980-22ed4dc1b6f8
+
+AI-generated root cause summary:
+In gfs2_fill_super() (fs/gfs2/ops_fstype.c), the mount-failure error path frees
+the superblock private structure via free_sbd(sdp) without waiting for glock
+disposal (gfs2_wait_glocks(sdp)), flushing deferred delete work
+(gfs2_flush_delete_work(sdp)), or calling rcu_barrier(), and calls
+gfs2_lm_unmount(sdp) before destroying sdp->sd_glock_wq. Consequently,
+GLOF_ASPACE glocks (struct gfs2_glock_aspace, whose embedded mapping uses
+gfs2_meta_aops) can outlive free_sbd(sdp) with cached metadata folios still on
+the LRU and a dangling gla->glock.gl_name.ln_sbd pointer. When memory reclaim
+later invokes shrink_folio_list() -> filemap_release_folio() ->
+gfs2_release_folio(), gfs2_mapping2sbd(folio->mapping) returns the freed and
+reallocated sdp pointer, and spin_lock(&sdp->sd_log_lock) operates on arbitrary
+reallocated heap memory, triggering the Lockdep non-static key error and the
+UBSAN out-of-bounds tail-CPU index in decode_tail().
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=fdf698d264f79d100307
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+fdf698d264f79d100307@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: b886e0e5de6e ("gfs2: keep glocks alive while they have active buffers")
+
+INFO: trying to register non-static key.
+The code is fine but needs lockdep annotation, or maybe
+you didn't initialize this object before use?
+turning off the locking correctness validator.
+CPU: 0 UID: 0 PID: 28098 Comm: syz.6.4686 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ assign_lock_key+0x133/0x150 kernel/locking/lockdep.c:1028
+ register_lock_class+0xcc/0x2e0 kernel/locking/lockdep.c:1343
+ __lock_acquire+0x10c/0x2de0 kernel/locking/lockdep.c:5162
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __raw_spin_lock include/linux/spinlock_api_smp.h:190 [inline]
+ _raw_spin_lock+0x2e/0x40 kernel/locking/spinlock.c:173
+ spin_lock include/linux/spinlock.h:347 [inline]
+ gfs2_release_folio+0x10c/0x570 fs/gfs2/aops.c:671
+ shrink_folio_list+0x2361/0x5110 mm/vmscan.c:1456
+ evict_folios mm/vmscan.c:5024 [inline]
+ evict_folio_lists+0x2bf4/0x3e80 mm/vmscan.c:5199
+ try_to_shrink_lruvec+0x186e/0x2ac0 mm/vmscan.c:5254
+ lru_gen_shrink_lruvec mm/vmscan.c:5423 [inline]
+ shrink_lruvec mm/vmscan.c:6201 [inline]
+ shrink_node_memcgs mm/vmscan.c:6450 [inline]
+ shrink_node+0xe26/0x6ae0 mm/vmscan.c:6494
+ shrink_zones mm/vmscan.c:6712 [inline]
+ do_try_to_free_pages+0x50e/0x1880 mm/vmscan.c:6774
+ try_to_free_mem_cgroup_pages+0x2f2/0x7f0 mm/vmscan.c:7057
+ mem_cgroup_resize_max+0x23c/0x510 mm/memcontrol-v1.c:1466
+ mem_cgroup_write+0x1a6/0x230 mm/memcontrol-v1.c:-1
+ cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4427
+ kernfs_fop_write_iter+0x3a4/0x540 fs/kernfs/file.c:345
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:672
+ ksys_write+0x150/0x270 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007fb0c67a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fb0c7739028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007fb0c6a35fa0 RCX: 00007fb0c67a9b59
+RDX: 0000000000000020 RSI: 0000200000000480 RDI: 0000000000000004
+RBP: 00007fb0c683a18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fb0c6a36038 R14: 00007fb0c6a35fa0 R15: 00007ffcead31648
+ </TASK>
+------------[ cut here ]------------
+UBSAN: array-index-out-of-bounds in kernel/locking/qspinlock.h:68:9
+index 2460 is out of range for type 'unsigned long[8]'
+CPU: 0 UID: 0 PID: 28098 Comm: syz.6.4686 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ ubsan_epilogue+0xa/0x30 lib/ubsan.c:233
+ __ubsan_handle_out_of_bounds+0xe8/0xf0 lib/ubsan.c:455
+ decode_tail kernel/locking/qspinlock.h:68 [inline]
+ __pv_queued_spin_lock_slowpath+0xaf3/0xbc0 kernel/locking/qspinlock.c:307
+ pv_queued_spin_lock_slowpath arch/x86/include/asm/paravirt-spinlock.h:37 [inline]
+ queued_spin_lock_slowpath arch/x86/include/asm/paravirt-spinlock.h:71 [inline]
+ queued_spin_lock include/asm-generic/qspinlock.h:115 [inline]
+ do_raw_spin_lock+0x26c/0x2f0 kernel/locking/spinlock_debug.c:116
+ spin_lock include/linux/spinlock.h:347 [inline]
+ gfs2_release_folio+0x10c/0x570 fs/gfs2/aops.c:671
+ shrink_folio_list+0x2361/0x5110 mm/vmscan.c:1456
+ evict_folios mm/vmscan.c:5024 [inline]
+ evict_folio_lists+0x2bf4/0x3e80 mm/vmscan.c:5199
+ try_to_shrink_lruvec+0x186e/0x2ac0 mm/vmscan.c:5254
+ lru_gen_shrink_lruvec mm/vmscan.c:5423 [inline]
+ shrink_lruvec mm/vmscan.c:6201 [inline]
+ shrink_node_memcgs mm/vmscan.c:6450 [inline]
+ shrink_node+0xe26/0x6ae0 mm/vmscan.c:6494
+ shrink_zones mm/vmscan.c:6712 [inline]
+ do_try_to_free_pages+0x50e/0x1880 mm/vmscan.c:6774
+ try_to_free_mem_cgroup_pages+0x2f2/0x7f0 mm/vmscan.c:7057
+ mem_cgroup_resize_max+0x23c/0x510 mm/memcontrol-v1.c:1466
+ mem_cgroup_write+0x1a6/0x230 mm/memcontrol-v1.c:-1
+ cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4427
+ kernfs_fop_write_iter+0x3a4/0x540 fs/kernfs/file.c:345
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x612/0xba0 fs/read_write.c:672
+ ksys_write+0x150/0x270 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007fb0c67a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fb0c7739028 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+RAX: ffffffffffffffda RBX: 00007fb0c6a35fa0 RCX: 00007fb0c67a9b59
+RDX: 0000000000000020 RSI: 0000200000000480 RDI: 0000000000000004
+RBP: 00007fb0c683a18b R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fb0c6a36038 R14: 00007fb0c6a35fa0 R15: 00007ffcead31648
+ </TASK>
+---[ end trace ]---
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
