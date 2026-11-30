@@ -1,54 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014673;
-	b=lOPgGbV/2iEHaQ+PVcb5j1OR+0d4BmHrkAe2FbQWQwymb/RTXL9u1mDilOh03+luRB4F
-	 ik/0Zgb2Qfk1jj7LH4L0hA+b/gSq3w1wteUgBpHFvFwBkSbIU6i1YZ7BYh0SMaogXpUap
-	 aFGcJ5bSBMVe9TXxPbrsGxYy+1jmo+Zpf7l/ZSbFXQUr/7A21021OCNtiKcVVCqA661Gv
-	 EKJmzlZaQ97D5GAgxFQ1ygXAUBFO1S28o8bL84Q8h+bCMsL9qdGerRbP53NQqaYgavOlT
-	 0YFIhqi+6Jnmxn6Wd+6uAv1gwEfe4YpxgDH3rVAn8/rV7pFMw+gaInoJVs6Y1iWA/qg==
+	t=1796014821;
+	b=gPrgdcjTVmiZ8fj8IZ1DHdFV/b3KL4XUK9X4aHjF5KR+qEjRFXb8W5561UBeuMtAnkDa
+	 K05WRcUcodOOZ5s4DCGUzWwck3e41fq7tgLTBlLAKlvvaauj8f6dUjuZ28DBOIl5Vx6+P
+	 fsYx3c+Kp6OJvJql3Mo4SZ90abjaBezYKIgpD9PCvPVVfv05cOatSFCuCbZu9XkiDA5yL
+	 Ou2DgcmaSRTdB9JnxKKwsVYtFSbiEX/xmze+UNZTZPV/BF16XPmnzURIDoNfkDjXjusiv
+	 jTlfMPR7MNy7sMimL69g/83vU+jAd7KGyHQXaZLwLdmEiDTjzaEjvdokdh2IxYg0D2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014673;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WSBK5V6j9623ofPoVkZYBNKFl7tOOp1bheCsQRQkhRQ=;
-	b=ndN1p+9IiELOVbX0rqv+b8T0OQl9UaVmdlkeuQ/jBkySz8NyuSbWUB07eUrPY901WH6i
-	 R0BfqoKQ45R9Z60tAh4mFW9HLkfyGDaJV8IzLFQpHy1KUemVM0enCx7a3DW/rrIM06TR/
-	 JQMIASn+1O3pa6Ldlwn4kWA+mLXSOpgAFaA0di4/qSwB/S3g4IUPCM6yAwRmpUe67qlKT
-	 WFZI/ZsDJs6j25oI++LASph4Iik+TJgNlA7tT3mD+RMz3LlItemJc6a2wB4YgyXFoXGFC
-	 7uiI+VdRPJwFTogTu5YnGltBG4slmaD7HrAd/2s+w9j+PiTsuBpcFtGZQ1JoqEO1Y4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014821;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=jeSxFRWiWbzoQiC120znWbwGm8hM/aZvogZMw8bJ9ig=;
+	b=1Nh6BcMQCqO2qsyMEyAySDtZS6H30kWeMgQ0lY2xxJTdMGcsANXAAYNBc9Reh22767dn
+	 fgoIH7lD2mGMGnHV8ryCyLMC9nvzZ/Tu3OTE7SmfiqJmNyMOK9jJ9omRITNzAq71YrD7Q
+	 CY4pFXVKMliYcmSx6vCSEw92dfiyoHzJdTK/ZDMi3LkEv3ved6Fpw0VBZpbUPgarA+ydu
+	 dIp50l86/9CWKbtTCD0SfTE9dtaQPc6AhugVgfw6VM5zIu4RoKo9Nj4l7SQ3Swa3iUC/C
+	 BNxfrc8g+LMO72bP5QqGMz9k/Y7ITkkH12KiInrYPfattLvz7zSBYuz+10VXJ28MJ+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kcg48fw5;
-	arc=none smtp.remote-ip=95.215.58.56
-Received: from mta1.migadu.com (out-56.mta1.migadu.com [95.215.58.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41949606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:57:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41949606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kcg48fw5
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ai5ju2bU7TBGfBmVesCn4XNd32w1GaXW0arT2zu47yk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796014670; v=1; x=1796619470;
- b=kcg48fw5+88tbn44euucaegT/fkzuH2irJL59t/+nQTpt7+gpnWpVimDU+jv0AvIuHi0u2Mr
- /FXJQX7Ki0DAARL1Z0Mbi7GDO81sxAppSO4eBytwCNeHCCIrERoYvxHY9IU/r6Cr9n1Usz43SXw
- saTSWQH3RbBZhf58cMBJOCKk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 71783d9b24d91a7d;
-	Mon, 30 Nov 2026 04:57:50 +0000
-X-Mizu-Trace-ID: 71783d9b24d91a7d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <920a6176-c633-4e10-97aa-cde8103e94b5@linux.dev>
-Date: Sun, 29 Nov 2026 20:57:43 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFAB606A327;
+	Mon, 30 Nov 2026 05:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFAB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: esmtpsz18t1796014795tddeef5f4
+X-QQ-Originating-IP: mvpDRfbwewUhpfBPSFoJdmxlsCrBq4UU/zYBmjTCiNc=
+Received: from kylinsec-189.localdomain ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 12:59:53 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1358183070594685500
+From: Hu Xinyao <huxinyao@kylinsec.com.cn>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless] wifi: mac80211: Avoid out-of-bounds read in
+ ieee80211_rx_mesh_data()
+Date: Mon, 30 Nov 2026 13:59:50 +0900
+Message-ID: <A94592C570CAD61F+1796014790.205263-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,65 +56,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
- pages
-To: Andrew Stellman <bugs@stellman-greene.com>,
- Zhu Yanjun <zyjzyj2000@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261128140840.59003-1-bugs@stellman-greene.com>
- <cc328545-3721-45c9-bcca-fa4d851bc6c6@linux.dev>
- <20261129001904.79077-1-bugs@stellman-greene.com>
- <77aba02e-64a7-4987-80f8-46c5301ac106@linux.dev>
- <20261129135306.80838-1-bugs@stellman-greene.com>
- <87a40abe-30e3-414c-ac13-ed166c91239d@linux.dev>
- <20261130041003.16909-1-bugs@stellman-greene.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261130041003.16909-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Mailer: git-send-email-compatible/1.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: OJaSdNvGbayWa1j9yuw/xsY835rA3GlfUvEqYN1McD6jed/5+tbzX9Sm
+	446eAbz+IxKpPtUdFHpfUvWR2m+THbUbcA7ptv3lSiMGjUUZGA/w9beDgQM7s96anaLLNbX
+	vTqBdl3pHPA8KMpTpx+C7Vncf5Pkr0uQz1jZ2Upf9c6iq3F/cMKiDmIXqLjFY14tjB1mLiS
+	iuqhVr9r3VuENOlwDeIlfsBzjqCl1eTksiTJD4cyIzvx47k0Avv46tDr6t1Iiyof8ItDZku
+	3xWkTceVswCnpVONv94Y2CcePOhfoX/ea/iBN0j/xS2bmENrR+Mvj7eCK4CFiLEv3IsJ+9X
+	ijHA4/Se9mT0aD/N+J3cwfOSN1/5AmW1IobDFWZ10kj+tgSyazNmGuMxFEXPxyTVBZIWW69
+	Z8RraIQYB4yg84N25S8nz+XGf3lNYANFXeDeOKn/R4vQxI5tlDrUyy83naanqZunOz7z4X8
+	L2HokTKWFKtx3puLhE9dLI88FfTbeX7heWd71mNBfBv1UEvy97J+tXR0uFc6ZPY9V5ITbDL
+	4O9uNsPqFEV9Og/gnegaLuEL3GgD3kwpsEFz+66b4Ki2tOSTCdV3cSw3tTktdAmNzkLR4Lc
+	0Oy8ZPgPbchZqf/zo/+2mr446dLdBoPXE1pVvrz/cGCaCU3bvZEcB0uqRec/hTwerUlFvuB
+	jQNt9tgu/dWX2A0xMDv+Z7sA7xdounJ6LSZ9sAU+wfjRv4OsDJYWnoD7xuv6pjDdOSzb62j
+	0DZBHDJ0xgSSffccP7O/u4UkeJPynwRTNYz8PC0TIhZ3/rWJEh+2aMC2ZTRL3o2JSAZ+D6C
+	/wzqWRlkyeISPmtg0vwdGq90GTCoxNTwwgv5P6fbKfztD9yowzfvHNcSg5XL+1Cgmak54A6
+	Ay8t6GBy/NTSjqccxb0rmL/OVyAz1FQu1RRYgko5ux7KzNM0By2xdXkC0cmp/H0EzJGrD7Z
+	dolq8cOEu70fR4SulX5L/2fj2YVA+eEpwnkqQ/T90LCTvB2nqtPSu+0Ip3K3B7wF94sX472
+	Pf65t3fzjC9pfrDfVBdgKYwkXNOf4=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
+ieee80211_rx_mesh_data() only pulls sizeof(*eth) + mesh_hdrlen bytes on
+entry, allowing forwarded mesh data frames with fewer than 8 payload
+bytes.
 
-在 2026/11/29 20:10, Andrew Stellman 写道:
-> On Sun, Nov 29, 2026 at 11:16:37AM -0800, Zhu Yanjun wrote:
->> Can you find anywhere else where mr->ibmr.page_size is assigned a
->> different value?
-> Yes. ib_map_mr_sg() in drivers/infiniband/core/verbs.c sets the
-> ib_mr's page_size to its caller's page_size argument before it calls
-> the driver's map_mr_sg. For rxe that's mr->ibmr.page_size, and
-> rxe_map_mr_sg() reads it back with mr_page_size(). rxe_map_mr_sg()
-> accepts a page size smaller than PAGE_SIZE when PAGE_SIZE is a
-> multiple of it.
+After pushing the 802.11 header onto the linearized fwd_skb and adding
+mesh_hdrlen to hdrlen, ieee80211_get_8023_tunnel_proto() reads 8 bytes
+at fwd_skb->data + hdrlen without checking the remaining frame length,
+reading past fwd_skb->tail when the payload is shorter than 8 bytes
+(unlike ieee80211_strip_8023_mesh_hdr(), which checks hdrlen + 8).
 
-In rxe, mr_page_size() always returns PAGE_SIZE and never changes.
+Check skb_headlen(fwd_skb) >= hdrlen + 8 before calling
+ieee80211_get_8023_tunnel_proto().
 
-As a result, these commits only add implementation complexity without
+Found during a GLM-5.4-assisted code audit and verified manually against
+mainline; compile-tested only (not triggered at runtime).
 
-bringing any practical benefit to rxe. If you intend to support 
-different page_size
+Fixes: 986e43b19ae9 ("wifi: mac80211: fix receiving A-MSDU frames on mesh interfaces")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
+---
+ net/mac80211/rx.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-values in rxe, patches implementing that feature would be very welcome.
-
- From my perspective, however, the current patch does not yet actually 
-deliver that capability.
-
-Thanks,
-
-Yanjun Zhu
-
->
-> One in-tree caller that passes 4 KiB is nvme_rdma_map_sg_fr() in
-> drivers/nvme/host/rdma.c, which calls ib_map_mr_sg(..., SZ_4K). On a
-> 64 KiB-page kernel that's a fast-reg MR with 4 KiB MR pages.
->
-> This is from reading current mainline. I haven't run NVMe over RDMA
-> on rxe; in my tests the 4 KiB MR page size was set by the test-only
-> hook.
-
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index 64352e4..f4bb98b 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -2925,7 +2925,8 @@ ieee80211_rx_mesh_data(struct ieee80211_sub_if_data *sdata, struct sta_info *sta
+ 
+ 	skb_reset_mac_header(fwd_skb);
+ 	hdrlen += mesh_hdrlen;
+-	if (ieee80211_get_8023_tunnel_proto(fwd_skb->data + hdrlen,
++	if (skb_headlen(fwd_skb) >= hdrlen + 8 &&
++	    ieee80211_get_8023_tunnel_proto(fwd_skb->data + hdrlen,
+ 					    &fwd_skb->protocol))
+ 		hdrlen += ETH_ALEN;
+ 	else
 -- 
-Best Regards,
-Yanjun.Zhu
+2.43.0
 
