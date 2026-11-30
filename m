@@ -1,101 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059343;
-	b=tKEIq1Zstq8smhnbn3WGxW12PItzHpdY8i4HdL3VKd5epchPtam2ehg8eetYywlfClc4
-	 By9sdPT6V0810aK6xHIOwiK3jEJveRQFplcV8FYuHB86r6rO5YisggjNKNm4CzJlQI3Ze
-	 932KQ1n6rAqOiwRpExC8/0kF6Vqa8bt99P27u0uYtrSINwLm6XSnKlr3lP0l1fJj8D8lI
-	 Iazjcts7AH7qOgbGkCHUAlJr+cvjj+dzRrOufUFJEXOoFCE5NDi/V7QKN3shLwG2EMkw8
-	 mWUcy2P4lmaVGRRn+DLIpiSeGlGmjK9udRiGv1pc5RX0rW0fS5xewyRGdWuwUnSeA/Q==
+	t=1796059349;
+	b=yuyGIrB3b5HtQdMpNZTB7hgVLRaRTjvO41yko+dngElPPX6QcdBG+hRvBV4cEyj8Mqr1
+	 vNoQXaiV0NO/7EzcKpO9c5OKxKXcS06jQlxckzsIGJRjyKZrEWqRdvKhQQ/g0dOotQDAD
+	 lmm3NdIHZgP0SohvUlGOCc3XR70WkCJVDjQVfqf0Ru2shEuq7/+U7saJM89gPn//yu6j6
+	 KvH8GVBgw+fFJBMMB5rmi+moYVdNNbjm6hx4W/SMG4qQ5EixgngeVqWwBCtxitIRjTEfT
+	 K2uPXrGmv9gCXdh2pu6GOu6RWkbMIS+2rm5eRmp+/SwEUxAZHcjsgPcftTpJQdnE9yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b+SOk29iP/aRestSPJUi7YUG+85lA0MjUrFfbdVp/ns=;
-	b=FnvCaJ6tc26EABRDvHIDMQGpVIANFdHJeh99k9axWfggzZPvyOihTL6A5UJ2F7SYbsuL
-	 ukOhee3Y9iFvZ8k9E4R6RGp7SYMmsLlsee4eAzsIvL1ER3Kth4vmG5eJMP7ShauqIQLj5
-	 1CSZscYcn3D67UJcLAAknLZQ+9qCIXvQw+0Orn7iERE8/ZsKmu5gKQnJzAO9XcxYNOYwZ
-	 im/LVn5SmBZqNFl9Q96Ovy8x4SYQ3zJyyDgpiHYNuKURHxXMv+6qS7vuue4SDHCoIaFaa
-	 096I2LNtSKPZYbEM3f7qurq6czB6HDEXZVyo6u1vKaY06Yyzf4XX1AGCIHRkpxwFkDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059349;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=9Ysg6MEwVS7VKLwJjiHL7ib19j0E2bn6/f5G51dOAL0=;
+	b=AO6L+ygpzBzsZ6xc8e1VvCr9tgc8gU61tyWzDEJ62UKfo3TjVdqGVPQLsbxulqMWNPnB
+	 fwp8UGmf0Nirix4SaybOXxiM1OD43lll8ctD6dsEnVP70VcDOD2vtQVUM65Ndh4BtFV6L
+	 ejUdotWgHWmwUVgLkAXyYOunvZ/Ry3z/cEqUW7e8HGJQWcefOMsWgVbwsCnOh5dbPyA/e
+	 fbEAUlYzmSsWZFVFpmqkH9IiSjr5tEsHXYI0jOV0XLELk5wGJhDoMmQuja5g1gD7hLAqQ
+	 iEvuuVTvWRVYGIyVGGYVv2rMcLCcTs/OcmzIm5xqhhSQiMBAdPr8+n+UMpG/dWqbfQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gvraGtva;
-	arc=none smtp.remote-ip=209.85.222.175
-Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710D160A2601
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710D160A2601
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=frfeyiil;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6B62606A69A;
+	Mon, 30 Nov 2026 17:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B62606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gvraGtva
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-93f20b304c0so967709985a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:22:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796059342; x=1796664142; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b+SOk29iP/aRestSPJUi7YUG+85lA0MjUrFfbdVp/ns=;
-        b=gvraGtva6WHlQkk+s16jQaTX4yeYIvoG2L/R8RarCRSjNFTbMpUph2121Q6hqXxpUC
-         ZD7NuQiOBiGaD13IRfOC9+WN1yngEUKZ9CECg3GN1UUibqA3H0bI8PD6FF9nsP0Plvq7
-         wEYJ//r5wshtsFO+3u0q401pjtE3U72la1S1sVccgU/bUi75sIzKkP0iEPof8nYrvIbF
-         ZJcRwPcr3tw8EVT95JURHi6EnZJ5DUURt32cDJFmCbuYVb7Xhl/0etA+t80kayzcRNE0
-         P7lZTYr7qLSqbv/UPk5uZdewOmEPpSqtdcckqougCUyPiXO9iWxGEUPPZ5AKzwm/Y5IK
-         /0sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059342; x=1796664142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b+SOk29iP/aRestSPJUi7YUG+85lA0MjUrFfbdVp/ns=;
-        b=y/aES6k1bqFj0fQiWx6H+KM/JckEKvO7CNM1xJuZPwyBja6pe18le3fa6Bh0kVK5TJ
-         Hp8l1p/w3Wed+LYIkMePATrQnEpkSwwk3WgCRGd7T2m/jRUKLUkCmO5Hx+BpZ6LLAgef
-         9bOL3LrQNHgGjhqfjqkC57E8GvtrkUn6Iz9+eYH+a4UPH7wn4KGO5AeY+2O48VxlzPmO
-         gUH5a60KzYFPgT2Ov2sS3uTGC2aYSf/teuERcW5gqJiXfl7KUXeNjxDEsBrzjbis74u2
-         pU6jU8bf6qXWz2YbM3WqAVlgEFOd6RwCH4KY5K7s5cc55opgHbtL6jwirG8CpaNDNn4h
-         n2eA==
-X-Forwarded-Encrypted: i=1; AL+hErEUUxVr+nmVPmrW9ytkdfNOR+FcyDVi+UT9IpHb5NBSZYPatgtUQ4emSlemnbcWOwTyWmxyw1IwAE5BAk4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z88qEfk/M46r1Ev8hSFxOHc7iqbQgVV/4V+72pPbVxfH8K/WltE
-	VS5gBVveIspuXFXlqiIojJvIWtd7XqPJfAhRb8IhdlWo/HPD52c0eITv012Ka9BrGMQ=
-X-Gm-Gg: AZFdTZdzfhNnTCsDdKklprf+bqTDjTdNgao4ddOJfcrFT+tLx1xe8KbaCfqR5+nsiAW
-	9ddVylrwzi3LkIwmbyouK5AoHSn2RkYdprijVREBfCqK1TRss3lepupC1xe9kRThktsqNMFvwFX
-	qdHyPWNxRcdr23nn5KHJNC0rR9lxsW2HVK6nJcNqy83F0Uu6Y+NuYZl83Qn+r7gAr1zJju7P2UU
-	TwxvfwlNSr58HtFJLaEGfueTrac0LOW4v7zwQRihCh/DzMt/S+aK2LiwfB8RzHWDxUOlGIXP9Xg
-	M4BGze+0ZTh1UMgJ6T54qLxCvAOFecaJG3OIt8/vdEMLfzo8pfVbwb8c0j5v9uL+4Tx51EX4ioD
-	FvCfS/9HqxI/dy8Grezlri2NOh5YImVjrk8ih583rdoHnecwA+HKGrNf7OTaTLA5mcp43SZ56zh
-	xL1B0hdImRH9jlok6H1S1HiHhfl7obMX1WcYfNarBEvhSEnIhyvkB/T52QyfmS50xaT8NjL12rm
-	iOwromoUAvoIK+Rf/SntkN4h0uo8i1kgZwYMuPOM2pjdBj3B9Ov0NOQu9dS29Vj3PjB4Az8GA3W
-	K26ZjDhzUutqX8KXcpJYklH2j/ZWWGb2/A15oxOOBftcZimEkoFwbQrDrihOXnyMHm1Uc2uFMsL
-	IMQ==
-X-Received: by 2002:a05:620a:40c2:b0:949:5db7:b32a with SMTP id af79cd13be357-949ba9be85fmr6140842685a.43.1796059340863;
-        Mon, 30 Nov 2026 09:22:20 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:c430:30ff:570a:a90e])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb031601sm2587695485a.6.2026.11.30.09.22.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 09:22:20 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	tipc-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Jon Maloy <jmaloy@redhat.com>
-Subject: Re: [PATCH net] tipc: don't set SYN on multicast from connection-oriented sockets
-Date: Mon, 30 Nov 2026 12:22:19 -0500
-Message-ID: <20261130172219.69694-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <AM7P189MB11375DA66F9F1585FC19B774C64E2@AM7P189MB1137.EURP189.PROD.OUTLOOK.COM>
-References: <20261129144901.90934-1-bugs@stellman-greene.com> <AM7P189MB11375DA66F9F1585FC19B774C64E2@AM7P189MB1137.EURP189.PROD.OUTLOOK.COM>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=frfeyiil
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 78FC81655;
+	Mon, 30 Nov 2026 09:22:24 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D0C8D3F86F;
+	Mon, 30 Nov 2026 09:22:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796059346; bh=iiExwLtobXiDRkDzhCd4KbgedHi6eyqTW5J2A3p/GoY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=frfeyiilUgOjiOSnKx5kO6WVytJfhok2z+1gNw1kmRbBUFBHtGgNmGK3/zwa0Uivd
+	 UsH2HIRS6o1sX1ziIx1mmB52rCcm0l24Mp5DjbOkHcrgc7Vm0P6OLZ5MWOviCfgTbY
+	 8kfdKeARdoTIAmqNV5somcvHy7g7Edsp/C4CTBpM=
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+Date: Mon, 30 Nov 2026 17:18:53 +0000
+Subject: [PATCH v3 20/20] Documentation: mm: clarify behaviour of
+ compile-time folded page tables
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +56,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-dummy_ptxp3-v3-20-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+To: Russell King <linux@armlinux.org.uk>, 
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+ David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
+ Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
+ Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+ Jonas Bonn <jonas@southpole.se>, 
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ linux-openrisc@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5250; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=we33pLaWTEXUzxN2eli55cmCuITu+4r4z0c6wIrOlvY=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa//HRzqzgBKYI3BA3FHFrivGoiwrzhLx4E5d
+ YoKz/bIjuuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v/wAKCRBt1cPRWsUx
+ M14XC/wIuYGXE9On0UDBkS4ecQsru8eEavEpxzawDSDz9zgVy4mAun3mHwiQ6pTp9EalVxKWrkm
+ eAM2h45WMudipgLQfJ3jRtKWjEikzlyUteUp/x5bwOOvEKA2AKgc9XJQV/u8jPhVBl3KQLbPfx3
+ j6q+H8vLqwxJOprMe+q87VmGf9sLUo52FXO66RJFnoazluDySroIhUgDbxhd5w2bOQy4i5Yvs8M
+ +Pwq113ByoKRzJJ0PIQ1uO50F7tSRKMR5nCR1hBnRSeETGkDBbCP1rFYplxsDdyrRUHNtVwjrWf
+ 6eejbpISNjRsiLgWDi0e/jSDLq86AqyAZXsZQkZq/2+tOMkK/r/4kiNUQDX24ZHxN8vBWoaCuu3
+ 7fE7vhePBz/AOjEg0O9mY8YqGp/XM00IDjh+Lzhw12+OZ5jwWUyjXrbiaS6qIk1mgEsvRfGvqxi
+ FkfwA8QS+oEfIoqfMVBpG+QDORJKjzF03qOBQj35ue06XqkzaGfr9o2Q3N0oqHZbsMW40=
+X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
+ fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-On Mon, Nov 30, 2026 at 04:01:57PM +0000, Tung Quang Nguyen wrote:
-> I do not understand above writing.
-> Can you demonstrate by using current code (what functions, what lines) ?
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Sure, this is on net-next f89726ffabef. A SEQPACKET or STREAM socket
-that isn't connected sends through __tipc_sendmsg() (for STREAM, via
-tipc_sendstream()). For a connection-oriented socket, __tipc_sendmsg()
-sets SYN in the socket's header at net/tipc/socket.c:1463,
-msg_set_syn(hdr, 1), before it looks at the address type. For a
-TIPC_SERVICE_RANGE destination it then calls tipc_sendmcast(), so the
-multicast goes out with SYN set. A range send doesn't connect the
-socket, so every later range send from it sets SYN again.
+Compile-time folded page tables are not necessarily easy to understand, and even
+people the were once familiar with the concept might need to refresh their memory.
 
-On the receiving node, tipc_sk_filter_rcv() hands the message to
-tipc_mcast_filter_msg(), which puts a SYN message it can't match to a
-sync message on mc_method.deferredq instead of the receive queue. In
-my test the first range send from each socket got through, because
-tipc_mcast_xmit() also sent a sync message (tipc_mcast_send_sync())
-when it chose the multicast method. The second one had no matching
-sync message and never reached the receiver.
+Add proper documentation, including a nice diagram, for the current design.
+Mention details about dummy functions, including the recently changed pXdp_get()
+helpers.
 
-> Can you demonstrate by using current code (what functions, what lines) ?
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+---
+ Documentation/mm/page_tables.rst | 84 +++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 75 insertions(+), 9 deletions(-)
 
-The patch changes that one line to
-msg_set_syn(hdr, atype != TIPC_SERVICE_RANGE), so a range send no
-longer sets SYN. TIPC_SERVICE_ADDR and TIPC_SOCKET_ADDR destinations
-still set it, so connection setup doesn't change.
+diff --git a/Documentation/mm/page_tables.rst b/Documentation/mm/page_tables.rst
+index 126c876282509..d4f3e2e343ca2 100644
+--- a/Documentation/mm/page_tables.rst
++++ b/Documentation/mm/page_tables.rst
+@@ -143,15 +143,81 @@ pointers on each level is architecture-defined.::
+ Page Table Folding
+ ==================
+ 
+-If the architecture does not use all the page table levels, they can be *folded*
+-which means skipped, and all operations performed on page tables will be
+-compile-time augmented to just skip a level when accessing the next lower
+-level.
+-
+-Page table handling code that wishes to be architecture-neutral, such as the
+-virtual memory manager, will need to be written so that it traverses all of the
+-currently five levels. This style should also be preferred for
+-architecture-specific code, so as to be robust to future changes.
++Not all architectures support 5-level page tables; while for some of them
++the exact number of supported page table levels is known at compile time,
++others can determine the number of page table levels at runtime based on
++hardware support and address space sizes.
++
++Generic page table walking code always assumes that 5 levels of page table
++exist. To make page table walking code not have to worry about that,
++`compile-time folding` and `runtime folding` of page tables are used.
++Compile-time folding is mostly handled in common code, whereas runtime folding
++is exclusively handled in architecture code.
++
++This description focuses on generic compile-time folded page tables; for
++architecture-specific variants, some details can vary, however, without
++affecting common page table walkers.
++
++When walking folded page tables, all upper page table levels up to the supported
++level are skipped in page table walkers: this is achieved by (a) treating
++entries in upper page table levels as present and pointing at a page table; and
++(b) having page table walkers cast the entry pointer to the next-level entry
++instead of dereferencing that table. From the perspective of a page table
++walker, the entry points at itself.
++
++Assuming compile-time folded 4-level page tables, to achieve (a), pgd_present()
++and pgd_leaf() are hard-coded to indicate a present page table entry that
++points at a page table, and to achieve (b) p4d_offset() and
++p4d_offset_lockless() simply cast the page table entry pointer to the next
++lower level.
++
++In the current design, this is further modeled by having the P4D have a
++single page table entry::
++
++        PGD
++  --> +------+          NOP4D
++      | ptr0 |-------> +------+           PUD
++      | ptr1 |-        | ptr0 |-------> +-----+
++      | ptr2 | \       +------+         | ptr |-------> ...
++      | ptr3 |  \                       | ptr |
++        ...      \                        ..
++                  \        NOP4D
++                   +----> +------+           PUD
++                          | ptr1 |-------> +-----+
++                          +------+         | ptr |-------> ...
++                                           | ptr |
++                                             ...
++
++Note that the arrows from PGD to NOP4D represent page-table-walker
++transitions, not pointers stored in the pgd entries.
++
++Using p4d as an example, `nop4d`/`p4d folded` translates to the following:
++
++- p4d is considered folded into pgd; both are operating on the same page
++  table.
++
++- Most pgd_* helpers are hard-coded dummy functions that ignore the passed
++  pgd_t values entirely. Exceptions are pgd_val() and low-level helpers
++  set_pgd() + pgd_page_vaddr(), which effectively translate to set_p4d()/
++  p4d_pgtable() to keep existing arch code working.
++
++  Architectures must provide p4d_* helpers (unless further common
++  compile-time folding applies).
++
++- PTRS_PER_P4D is hard-coded to 1. Architectures must define PTRS_PER_PGD.
++
++To avoid reading a value that will never be used but cannot be entirely
++optimized out, compile-time folded page table code also makes pXdp_get()
++return a constant dummy value.
++
++In common code, this only affects pXd_val() when used for printing page
++table entries for debugging purposes. As we don't want architecture code
++that uses set_pXd(), pgd_page_vaddr() or pXd_pgtable() to accidentally
++operate on dummy values, the compiler will error out if it detects that the
++helpers are used with dummy values. For a folded level, pXd_page() must not
++be used and unconditionally triggers a compiler error. Architecture code must
++instead call the helpers on the proper first page table level: e.g., set_p4d()
++instead of set_pgd().
+ 
+ 
+ MMU, TLB, and Page Faults
 
-> Please show me what KASAN reported ?
+-- 
+2.43.0
 
-Nothing. KASAN was enabled in the test kernel and didn't report
-anything, with or without the patch. The problem isn't a memory error;
-the second range send just never arrives at the remote receiver.
-
-> Definitely. I need your reproducer to understand the problem.
-
-I'll send it to you off-list.
-
-Andrew
