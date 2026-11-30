@@ -1,75 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077244;
-	b=iWJ5XApuRUqiCHkT/iNbmLm3S1szaJvrfYqGYiHgIRN6LSrC2PCUPSKPSjtcJhWQ7DMs
-	 Jmps5U0sawNTWbEMwZLyS38j8AV2qoIAiY2ejIc2ddhpqQ3H/VG91KkqVRzcZrUsEx67r
-	 pLcXPL0hjhjqL/Eh8LRdfh0bDNWNnxrtonlsAjUPSXutyQze91Ts0lXAHfcAMs9UeR02X
-	 tMHV0YhAKcn3Ec23sk+S7GQnBr5tdXoAOyE5tRDDQA7fBXrmYKiDzNbKIF6/SCyzQUKBs
-	 DhTIOqF7Mb0X34MIW0jOWjhtK3m+dGX60tBN27xCNatsNkAY8b8Of5a035UruiuPlpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077244;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=f/PGScdsOH6eLpoPcpS2CVZfkyLym7i4IOerERvxpUE=;
-	b=stIBqE8sCCM9+36MYT8QDT34qNL/aCMJ/XxCai0qObLk/Lp80/aTzvn+eKqdTrfLFLJd
-	 tqYxfqe+9csIbkcHNE7bIZN7T7VYZZoD5dhsn5H96bCd1IpdSRKZt/Ve0xc/1Qlpao9xw
-	 S1V6DXPuXwWvmok4vx/mHXfflaR3iiL9SFeK1KgXxdEStlBbnE5SaDfj85J7wSPr8/C7d
-	 PRpV2Mcgup8SEuatNJkqIuL1RCSFOaePo00CQtbYqjEmNoJX3QFrkKNEldMY917KXeKN7
-	 xLBD7tOPPeLOJNUWQj+Sl62E8M5I3d/1DtH2Xp8n9SRPitzLuZxzjC0UCAipiArGYuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Y7/T5PYu";
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796077255;
+	b=uBquf8Dg48ttTS9sWxR/L5Fwx7qHP/WlN3fuoSiUMK8oVOmLtc/UEuHE/h07zwWZ9b4l
+	 0z/rYVKjRXYklYke8TqPKRCvcl+EPpvEqXGFeEtmTWe16sgHomiOWczNyHqtZSzudzSpa
+	 ajpKR6060LjOWoFhowK26p+BPRA84CH5k9+JuonR5bsB49a/Zvhn9WmlZvCZBGCRyHB5J
+	 C00IBT437SaSU6x7HLkC/t+GwD9X9mVtDVMXOcl/I4HO5BkNBR1NyyWXUTyX+wUMRnqLm
+	 rZVu3KOjkx83rIYPHTxSB77V+EIzfhjD6QZJcr4ZEtEGZPb9FLvMd0sgu9nIY+Yee6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077255;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jbEtHbsecvgAZkpYmc4dolBe3b5DHrq/tIweZ710eZM=;
+	b=wno+6IlaXYM97l87GbOaArVzfXPUGYjzeZqYmwD/eDsBJzl4ZNxyRgwPATNEYod96TYm
+	 wzwXlC241dWUuCilArEFQBTZgxMRzsDvxYfMaSUqsh197RFG40QKDcMMRFQR6xiB3JZPr
+	 qxmmpgFZ1ci6xzfDSfpFyx8LvPF/ETEkfsUKbYfxkr54L77/oFw05sq7FpzYlqzTBYi7u
+	 id4tD8/0wH9ZXqxXROwO/ekQzVNeDD6CwvcJALR5ziEhnTgWuCgKJkEWRwZWQ96JLgRbT
+	 CqD/MkWf57D2FBUchEGDlxiFaQC0vh5TTYBdnDnseyXAFvZY0nKhwIxK/yS4u5Tlpdg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=K4fkLILr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.31
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010031.outbound.protection.outlook.com [52.101.56.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48D4606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48D4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4329E606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4329E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y7/T5PYu
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso12945300eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:20:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796077243; x=1796682043; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=f/PGScdsOH6eLpoPcpS2CVZfkyLym7i4IOerERvxpUE=;
-        b=Y7/T5PYuAKjPnXgHHb/AlpXxXui1zi9ewRiM8CJAzHEC7zFP5ZUcGxPxDO9a+HofbJ
-         0xCcteeo8JoUGGaN9L5qtru81UA+6wma3Ph5qcZdVKamO3Fn5DgrjfcOhrZshHeI+uBD
-         mo0d4tXguul8oHTYIJFJc1QfEcXr4uh29LOwaK6wrTfZLOZvWME3IdzGyU/6786UM7fB
-         O1WY62BfRtQewM6BMbe8chG9vMzfTEC7iP1DZc6p++uS/2ufrbbMrZd3axKGthUYpRNE
-         bJVwupgPQUDUJS4i7yyqdbt0zg+yEPwYW+AS+kDZvKw/pDOGrpbEPmbmrJlcQfSNogx8
-         sECA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077243; x=1796682043;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f/PGScdsOH6eLpoPcpS2CVZfkyLym7i4IOerERvxpUE=;
-        b=oW1qODxNgD6G8CwBBoR/kp7fZdtueftYD1k3SUiW1GMNiadom4FO5CTTf6Cyzujrdy
-         SCGF+vWRlByDlzBry8141dJngJ5NmxVPQS/deSQDK3I3aAYaBEAzUoR06Ml2jRn3xCmc
-         QkNVa0Wd9yhmS0RLPlPtaqJ7PCkJsFf4BxziWPI6nr/dpzpL4KOYAi5ixFw4IQNRUEOL
-         vP3GCTj9wUaxo6ZQEge+Qb8xeYzyK5WZvYZ7NdWaEAH22TplW3mAy9Rm7vq5dM4+R5Ya
-         kJM1HCyGlQG9RZKFxFIamd7fMhqO4W74mjSBVd/6HW2UJIjy3grZvjuGhRVmFRnnoLLv
-         MPhw==
-X-Forwarded-Encrypted: i=1; AL+hErEnuggVvsMV6sdYU8uKoI4x9aoACePxwKGVAFOfjBK2/uxFJkc6AGgrnlw2SLv88qmEh8+pQYhsQFMcYsA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+JhUKsZ1fVV9sPg8CYsVy7b6Fuja9EUSQv7rnr4aiuQrRR++DR
-	0TKv8b3rjkLrGD/MNvXDtAUk03PzAwhyh4fId+J9gW42WgOeo/JbKjL8V86glsVtyD7sAPf26Pn
-	cuj7zUl0CAA==
-X-Received: from dyjk39.prod.google.com ([2002:a05:7300:2727:b0:386:f19c:18bb])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:69dc:b0:386:aff0:6109
- with SMTP id 5a478bee46e88-386aff061f8mr25883693eec.2.1796077242591; Mon, 30
- Nov 2026 14:20:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:20:08 -0800
-In-Reply-To: <20261130222008.4189072-1-irogers@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=K4fkLILr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ONxg0mBRG/qqzAM8D+Onloi7v8PBUcvCpAPewaER6OO/Q+Va9rVReBbH9joNAYZm4FXQzgHTPD3V/CVharBv7LDWjGtRm25ikBxN09DdXVFojoiQHtit+EWbMUQ+bZ6iEwVvxQCUV9JIW8AoPa0Im1gnxjij2xa0PD2Bmw/+DVnEHZ7CPd4HzCMUJqruz3RIv0zoMptOojUiMO+NU609h7r6sfb+vzd2LZV6EupJWpiLguXfrzrJKnYZ9JxTSHcKW/wPILtmQDamMr22IiqkDqpAW5s9Cbv8Ow5T4J2Q2V0PvCOp/oAsalpzJUag+TXe4nWnQr1m/1lKnCVxJhM18w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jbEtHbsecvgAZkpYmc4dolBe3b5DHrq/tIweZ710eZM=;
+ b=p5/dRZbmX9AidL93rctAZTke6cznJ6oHDOg+QXeODOgpyCXHpzuQknfPiqwmQuyd6afG3iFdtCvdqRX608pybJ0LkQm53zrAA7fzRP9Hs3879CrJJxOsXpTd5mnmUXF/C6WvWhHt7OLrnoKnY+/hORt731RZ31BjSZ7HkTKCECf+n9QUfsiYtplf5TRyf5GS+RvMezDTvukagiBiVv+LZLZDOl3qSoqMLoUIKYQ1sXGgTQEUqa8WjIiPjpr7hkfoH3RN3e0tMmH5TIlczQ92C8IbOWgtj5Ey8qmWR49HMQM7660T56e96vs3wwf+wFHRXDwxIikXOCDQ8e/E4EXe4Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=126.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jbEtHbsecvgAZkpYmc4dolBe3b5DHrq/tIweZ710eZM=;
+ b=K4fkLILrCfl9Oodjb4kObPfkFXXkOYbneOZjNyRYA7e2gMZSf0pHJUfqeEEappEek0LlARFSfO5/e1TDF777dwEPbW9kgobMOVP7OsfCF1k243n8oDajYeOPVtqrnNoexN37k108koleg8hpSTaIqaMkKZQGdJ0QB/cUE3Xrh3w=
+Received: from BL1PR13CA0228.namprd13.prod.outlook.com (2603:10b6:208:2bf::23)
+ by LV2PR12MB5944.namprd12.prod.outlook.com (2603:10b6:408:14f::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 22:20:50 +0000
+Received: from BN3PEPF00022BCC.namprd03.prod.outlook.com
+ (2603:10b6:208:2bf:cafe::53) by BL1PR13CA0228.outlook.office365.com
+ (2603:10b6:208:2bf::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Mon,
+ 30 Nov 2026 22:20:50 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN3PEPF00022BCC.mail.protection.outlook.com (10.167.248.164) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 22:20:49 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 16:20:48 -0600
+Received: from [172.19.71.207] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 16:20:48 -0600
+Message-ID: <c8160bac-bd77-a532-3b48-f51cd9277910@amd.com>
+Date: Mon, 30 Nov 2026 14:20:48 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,165 +100,206 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130222008.4189072-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130222008.4189072-12-irogers@google.com>
-Subject: [PATCH v3 11/11] perf build: Default JEVENTS_ARCH to all
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Athira Rajeev <atrajeev@linux.ibm.com>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.11.0
+Subject: Re: [PATCH] accel/amdxdna: Validate command BO size and payload in
+ amdxdna_ctx
+Content-Language: en-US
+To: Bilal Hashim <AeeSec@126.com>, Min Ma <mamin506@gmail.com>, Oded Gabbay
+	<ogabbay@kernel.org>
+CC: <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+References: <20261128140537.1325-1-AeeSec@126.com>
+ <20261128140537.1325-2-AeeSec@126.com>
+From: Lizhi Hou <lizhi.hou@amd.com>
+In-Reply-To: <20261128140537.1325-2-AeeSec@126.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BCC:EE_|LV2PR12MB5944:EE_
+X-MS-Office365-Filtering-Correlation-Id: 60853c49-c546-49e3-ec20-08df4f30300f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|4143699003|22082099003|18002099003|261021123027099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	mGQiApdm9gpFm2i2AWmIFqZBFr9cbowmq9KFnn98mCVjrOGyG43ZsGzMnEbkfQ2eSyi02SlPNkn2LWIKvTBgCxDcjW2e5nmpvTAOKVqW94d2l3KmqGBjddDJHb1eGzp9H06z7eJ+em/aH83AAwKjvlBzEz9JPOfT97DxiIugZPhzMhA3L8KRToPPOGVkVq1C03SRfx+PT1NiJ/e+AQqHeTi7EJcHF1wkxS2IAZFlZmSt70cx5mEhdnMGRgOaxWNVcVuXsNe2sAgpGb4r71UyZE1gekZhNyabTCOHsM5EPqV9IV2BnrBwJiNY1LSFrL/wl7ozTPRU8UaQvczwzrkHvjqgeySfzzMiVJRgAyMhf6jtzbpgB5lV5PF4PF9s/rQxaljmn7zY/HdGWe37cuUpmK33fsvTuzFJJvVcMIYI8dRw1RUtva5JzKCFB9GUNVutBt/AT+Elk64YDl0nVOepS4PVIkCTC+J7GqchZ6cRYeBzTLL0IejFhSW6FkodvYPXcs8fkH7qSWIEK7lrBhqxfZsDd+JMuQQQLpEpnsmXx9ngNlYYoFfxRP7I1cojOeO+EK/3jwQDioNkY+2p2RG3pTi8jjcv88T0uAqxatLunXAfsbKm8grpWrxZAg8jXZhPTcphBrkFOy6I2UsSFRFnuaPv8M70tXDZJ0rvYF2P66SwLylJe1hakGaG7sqMVPQ00pqsX+1dxDBKTNNgaxfsIw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(4143699003)(22082099003)(18002099003)(261021123027099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	eFjdHiLsYOwPY0qyhJBRq+tTbqenOtFicAiumG3jjP2Bo0BLJaM/ZQIJ9pu0+KncNx9R1Fylo6JZa0FIC69qOrbe+8HTMMQdZoY6SuHInI5lcLb1wg6b72QyXkPW2BvN2rXjgVwKR8zmbH542cdT0X827fy0UAmIINWnczKuQyUewlcSAMHZFBUVtdV9uEGJZ6UUX4QfGw+cIQhPU9rQDKjHcL02XFwJ76Br4RUAEm2Y/R2xd4OKAz4Xn1sFglDz3YbyHXeBZ/j3JhMYGcBHr1EjHo4zKxqm/YdguvFfHLRVPR/7n3xeeLSv7kuoDKBpMJXsh2F4LZqTLfwa1HtLqIJ0w98zzHLuhLzN40pZ9ArvO/GccHlGpQOQXiVJm4Sd3Jc7vju8ztWq068M/WH7GEFeJaA1LnP63IsW5CS3mDWr+xqHXa22HDBN8eybJrYN
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:20:49.2835
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 60853c49-c546-49e3-ec20-08df4f30300f
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BCC.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5944
 
-Because block-indexed string compression packs PMU event and metric
-strings into independently compressed ~8 KiB blocks decompressed on
-demand via (block_id << 16) | sub_offset, bundling non-host
-architectures' compressed blocks in .rodata incurs zero runtime
-decompression CPU or heap memory unless those architectures are queried.
-With zstd enabled, bundling PMU event and metric tables for all
-architectures (JEVENTS_ARCH=all) is 5.77 MiB smaller overall than an
-uncompressed x86-only build (JEVENTS_ARCH=x86 JEVENTS_COMPRESS=none),
-cutting the stripped perf binary nearly in half (-45.4%) while enabling
-cross-architecture perf.data analysis out of the box:
 
-  Component                   x86 + none      all + zstd      Delta
-  -----------------------------------------------------------------
-  pmu-events-string.o (dec)   6,901,987 B      794,032 B    -88.5%
-  pmu-events.o (dec)            257,987 B      314,940 B    +22.1%
-  pmu-events-in.o (dec)       7,160,005 B    1,109,002 B    -84.5%
-  perf stripped (file size)  13,321,832 B    7,276,200 B    -45.4%
-  perf unstripped (file)     24,526,816 B   18,494,088 B    -24.6%
+On 11/28/26 06:05, Bilal Hashim wrote:
+> Command BOs (`AMDXDNA_BO_SHARE`) are mapped into userspace and their
+> contents can be modified by userspace at any time before or during
+> command execution. Three helpers in `amdxdna_ctx.c` access `struct
+> amdxdna_cmd` fields in the mapped BO without complete bounds checks:
+>
+> 1. `amdxdna_cmd_get_cu_idx()` computes `num_masks = 1 +
+>     FIELD_GET(AMDXDNA_CMD_EXTRA_CU_MASK, cmd->header)` (up to 4 `u32`
+>     words) and reads `cmd->data[0..num_masks - 1]` without verifying that
+>     `struct_size(cmd, data, num_masks) <= abo->mem.size`.
+AMDXDNA_CMD_EXTRA_CU_MASK is GENMASK(11, 10), so num_masks <= 4 and the loop
+reads cmd->data[0..3]
+> 2. `amdxdna_cmd_set_error()` calls `amdxdna_cmd_get_payload(abo, NULL)`
+>     when `amdxdna_cmd_get_op(abo) == ERT_CMD_CHAIN`. Passing `size = NULL`
+>     bypasses the payload length validation in `amdxdna_cmd_get_payload()`,
+>     and `amdxdna_cmd_set_error()` then writes `cc->error_index` and reads
+>     `cc->data[0]` without verifying that the payload is large enough to
+>     hold a `struct amdxdna_cmd_chain` with at least one `data` entry.
+>     Furthermore, `memset(cmd->data, 0xff, abo->mem.size - sizeof(*cmd))`
+>     assumes `abo->mem.size >= sizeof(*cmd)`.
+It is true that the payload *length* is not validated on this path. That is
+not the same as an out-of-bounds access, which is what matters here.
 
-Adding every non-x86 architecture (arm64, powerpc, riscv, s390, nds32)
-only adds +55.6 KiB of compact tables in pmu-events.o and +194.6 KiB of
-compressed string blocks in pmu-events-string.o (785,912 B .text for all
-vs 586,654 B for x86).
+For ERT_CMD_CHAIN, num_masks is 0, so cc == &cmd->data[0], at offset 4.
+struct amdxdna_cmd_chain is 24 bytes plus a u64 flex array, so 
+cc->error_index
+is a write at offset 12 and cc->data[0] is an 8-byte read at offset 28 --
+both comfortably inside a >= 4096-byte mapping. There is no OOB read and 
+no OOB write.
 
-Runtime decompression overhead is minimal. Measured on a hybrid Intel
-Core i7-14700 (cpu_core + cpu_atom) across 100 interleaved rounds of
-'perf stat true' (which parses default events and Default/TopdownL1
-metrics across both core PMUs plus common):
+sizeof(*cmd) is 4 and mem.size is page-aligned and non-zero at that point.
+No underflow is reachable.
 
-  Build mode    Wall med   Delta wall   User med   Sys med   MinFlt
-  -----------------------------------------------------------------
-  none (x86)    27.10 ms           --   12.01 ms  16.52 ms    4,036
-  zstd (x86)    29.93 ms     +2.83 ms   12.65 ms  17.92 ms    4,583
-  zlib (x86)    31.13 ms     +4.03 ms   13.96 ms  17.65 ms    4,548
-  lzma (x86)    35.05 ms     +7.95 ms   19.25 ms  17.87 ms    4,555
-  all + zstd    30.25 ms     +3.15 ms   14.05 ms  18.04 ms    4,652
+> 3. `amdxdna_cmd_get_payload()` only validates `count` against
+>     `abo->mem.size` when `size != NULL`. If called with `size == NULL`,
+>     it returns `&cmd->data[num_masks]` without checking that the offset
+>     lies within `abo->mem.size`.
+The returned offset is offsetof(struct amdxdna_cmd, data[0]) + num_masks 
+* 4,
 
-Where the ~2.8-3.1 ms in 'perf stat true' (zstd) goes:
-1. Pure decompression CPU (+0.64 ms user time on x86, +2.04 ms on all):
-   Digesting the 64 KiB ZSTD_DDict once and decompressing the touched
-   8 KiB blocks takes ~640 us in user space on x86 (compared to +1.95 ms
-   with zlib and +7.24 ms with lzma).
-2. Anonymous heap page faults (~1.4 ms sys time, +547 to +616 minor
-   faults): In a warm-cache benchmark, uncompressed mode faults
-   pre-populated page-cache pages from .rodata, whereas compressed mode
-   allocates malloc() buffers (~2.1 MiB across ~265 decompressed 8 KiB
-   blocks), incurring kernel zero-page minor faults. On a cold-disk
-   invocation, reading ~6 MB less .rodata from disk offsets this.
-3. Why ~265 blocks are touched on 'perf stat true': Resolving Default
-   metricgroups (TopdownL1, Default2, Default3, Default4) calls
-   pmu_metrics_table__for_each_metric() across both cpu_core and
-   cpu_atom (alderlake) plus common, linearly scanning every metric in
-   those tables (~190 metric blocks) before binary-searching the ~30
-   referenced events (~75 event blocks).
+which is at most 20. It is always within mem.size.
 
-On 'perf list' (100 interleaved rounds), user CPU time only increases
-from 32.10 ms (none) to 34.09 ms (zstd, +2.00 ms) and is unchanged at
-32.08 ms for all+zstd, negligible next to the ~850 ms spent scanning
-sysfs PMUs and tracepoints.
 
-Default JEVENTS_ARCH to all in Makefile.config and pmu-events/Build,
-allow single-architecture builds via JEVENTS_ARCH=<arch> (falling back
-to NO_JEVENTS=1 if that architecture lacks mapfile.csv), and update
-tools/perf/tests/make to exercise JEVENTS_ARCH=$(SRCARCH) alongside the
-new default.
+Lizhi
 
-Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/Makefile.config  | 9 +++++++--
- tools/perf/Makefile.perf    | 3 +++
- tools/perf/pmu-events/Build | 2 +-
- tools/perf/tests/make       | 4 ++--
- 4 files changed, 13 insertions(+), 5 deletions(-)
+>
+> Harden `amdxdna_cmd_get_payload()`, `amdxdna_cmd_get_cu_idx()`, and
+> `amdxdna_cmd_set_error()` by validating the command BO size and payload
+> length before reading or writing `cmd->data` and `amdxdna_cmd_chain`.
 
-diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
-index aed2e952c8f3..4a0012aa88b0 100644
---- a/tools/perf/Makefile.config
-+++ b/tools/perf/Makefile.config
-@@ -928,9 +928,14 @@ else
-   endif
- endif
- 
-+ifeq ($(JEVENTS_ARCH),)
-+  JEVENTS_ARCH := all
-+endif
- ifneq ($(NO_JEVENTS),1)
--  ifeq ($(wildcard pmu-events/arch/$(SRCARCH)/mapfile.csv),)
--    NO_JEVENTS := 1
-+  ifneq ($(JEVENTS_ARCH),all)
-+    ifeq ($(wildcard pmu-events/arch/$(JEVENTS_ARCH)/mapfile.csv),)
-+      NO_JEVENTS := 1
-+    endif
-   endif
- endif
- ifneq ($(NO_JEVENTS),1)
-diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
-index 8dc67c55020c..012babab64f5 100644
---- a/tools/perf/Makefile.perf
-+++ b/tools/perf/Makefile.perf
-@@ -133,6 +133,9 @@ include ../scripts/utilities.mak
- #
- # Define NO_PYLINT if you do not want to run pylint during build
- #
-+# Define JEVENTS_ARCH=<arch|all> to select which architecture(s) PMU event and
-+# metric tables are generated for (defaults to all).
-+#
- # Define JEVENTS_COMPRESS=<zstd|zlib|lzma|none> to select or disable
- # block-indexed compression of generated PMU event and metric strings, where
- # strings are packed into ~8 KiB blocks compressed independently and
-diff --git a/tools/perf/pmu-events/Build b/tools/perf/pmu-events/Build
-index 88b6b47951e0..32fc1378ef3a 100644
---- a/tools/perf/pmu-events/Build
-+++ b/tools/perf/pmu-events/Build
-@@ -36,7 +36,7 @@ else
- 
- # Setup the JEVENTS_ARCH, JEVENTS_MODEL and JEVENTS_COMPRESS
- ifeq ($(JEVENTS_ARCH),)
--JEVENTS_ARCH=$(SRCARCH)
-+JEVENTS_ARCH=all
- endif
- ifeq ($(JEVENTS_MODEL),)
- JEVENTS_MODEL=all
-diff --git a/tools/perf/tests/make b/tools/perf/tests/make
-index c38eb8909b84..491a0813b630 100644
---- a/tools/perf/tests/make
-+++ b/tools/perf/tests/make
-@@ -78,7 +78,7 @@ make_clang          := CC=clang
- make_clang_nondistro := CC=clang BUILD_NONDISTRO=1
- make_extra_tests    := EXTRA_TESTS=1
- make_no_jevents     := NO_JEVENTS=1
--make_jevents_all    := JEVENTS_ARCH=all
-+make_jevents_arch   := JEVENTS_ARCH=$(SRCARCH)
- make_jevents_compress_none := JEVENTS_COMPRESS=none
- make_no_bpf_skel    := BUILD_BPF_SKEL=0
- make_bpf_skel_clang := CLANG=$(CLANG) BPF_GCC=
-@@ -209,7 +209,7 @@ endif
- endif
- run += make_extra_tests
- run += make_no_jevents
--run += make_jevents_all
-+run += make_jevents_arch
- run += make_jevents_compress_none
- run += make_no_bpf_skel
- ifeq ($(have_clang_bpf),1)
--- 
-2.56.1.839.g22a8290db9-goog
 
+Lizhi
+
+>
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
+> ---
+>   drivers/accel/amdxdna/amdxdna_ctx.c | 25 ++++++++++++++++++-------
+>   1 file changed, 18 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/accel/amdxdna/amdxdna_ctx.c b/drivers/accel/amdxdna/amdxdna_ctx.c
+> index 123456789abc..23456789abcd 100644
+> --- a/drivers/accel/amdxdna/amdxdna_ctx.c
+> +++ b/drivers/accel/amdxdna/amdxdna_ctx.c
+> @@ -117,74 +117,82 @@ void *amdxdna_cmd_get_payload(struct amdxdna_gem_obj *abo, u32 *size)
+>   	struct amdxdna_cmd *cmd = amdxdna_gem_vmap(abo);
+>   	u32 num_masks, count;
+>   
+> -	if (!cmd)
+> +	if (!cmd || abo->mem.size < sizeof(*cmd))
+>   		return NULL;
+>   
+>   	if (amdxdna_cmd_get_op(abo) == ERT_CMD_CHAIN)
+>   		num_masks = 0;
+>   	else
+>   		num_masks = 1 + FIELD_GET(AMDXDNA_CMD_EXTRA_CU_MASK, cmd->header);
+>   
+> -	if (size) {
+> -		count = FIELD_GET(AMDXDNA_CMD_COUNT, cmd->header);
+> -		if (unlikely(count <= num_masks ||
+> -			     count * sizeof(u32) +
+> -			     offsetof(struct amdxdna_cmd, data[0]) >
+> -			     abo->mem.size)) {
+> +	count = FIELD_GET(AMDXDNA_CMD_COUNT, cmd->header);
+> +	if (unlikely(count <= num_masks ||
+> +		     struct_size(cmd, data, count) > abo->mem.size)) {
+> +		if (size)
+>   			*size = 0;
+> -			return NULL;
+> -		}
+> -		*size = (count - num_masks) * sizeof(u32);
+> +		return NULL;
+>   	}
+> +
+> +	if (size)
+> +		*size = (count - num_masks) * sizeof(u32);
+> +
+>   	return &cmd->data[num_masks];
+>   }
+>   
+>   u32 amdxdna_cmd_get_cu_idx(struct amdxdna_gem_obj *abo)
+>   {
+>   	struct amdxdna_cmd *cmd = amdxdna_gem_vmap(abo);
+>   	u32 num_masks, i;
+>   	u32 *cu_mask;
+>   
+> -	if (!cmd)
+> +	if (!cmd || abo->mem.size < sizeof(*cmd))
+>   		return INVALID_CU_IDX;
+>   
+>   	if (amdxdna_cmd_get_op(abo) == ERT_CMD_CHAIN)
+>   		return INVALID_CU_IDX;
+>   
+>   	num_masks = 1 + FIELD_GET(AMDXDNA_CMD_EXTRA_CU_MASK, cmd->header);
+> +	if (unlikely(struct_size(cmd, data, num_masks) > abo->mem.size))
+> +		return INVALID_CU_IDX;
+> +
+>   	cu_mask = cmd->data;
+>   	for (i = 0; i < num_masks; i++) {
+>   		if (cu_mask[i])
+>   			return ffs(cu_mask[i]) - 1;
+>   	}
+>   
+>   	return INVALID_CU_IDX;
+>   }
+>   
+>   int amdxdna_cmd_set_error(struct amdxdna_gem_obj *abo,
+>   			  struct amdxdna_sched_job *job, u32 cmd_idx,
+>   			  enum ert_cmd_state error_state,
+>   			  void *err_data, size_t size)
+>   {
+>   	struct amdxdna_client *client = job->hwctx->client;
+>   	struct amdxdna_cmd *cmd = amdxdna_gem_vmap(abo);
+>   	struct amdxdna_cmd_chain *cc = NULL;
+> +	u32 payload_len;
+>   
+> -	if (!cmd)
+> +	if (!cmd || abo->mem.size < sizeof(*cmd))
+>   		return -ENOMEM;
+>   
+>   	cmd->header &= ~AMDXDNA_CMD_STATE;
+>   	cmd->header |= FIELD_PREP(AMDXDNA_CMD_STATE, error_state);
+>   
+>   	if (amdxdna_cmd_get_op(abo) == ERT_CMD_CHAIN) {
+> -		cc = amdxdna_cmd_get_payload(abo, NULL);
+> +		cc = amdxdna_cmd_get_payload(abo, &payload_len);
+> +		if (!cc || !cc->command_count ||
+> +		    payload_len < struct_size(cc, data, cc->command_count))
+> +			return -EINVAL;
+> +
+>   		cc->error_index = (cmd_idx < cc->command_count) ? cmd_idx : 0;
+>   		abo = amdxdna_gem_get_obj(client, cc->data[0], AMDXDNA_BO_SHARE);
+>   		if (!abo)
+>   			return -EINVAL;
+>   		cmd = amdxdna_gem_vmap(abo);
+> -		if (!cmd) {
+> +		if (!cmd || abo->mem.size < sizeof(*cmd)) {
+>   			amdxdna_gem_put_obj(abo);
+>   			return -ENOMEM;
+>   		}
+>   	}
