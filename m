@@ -1,133 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796068726;
-	b=dol03/g6dsE2pM+qFkUmSmJO3s5XNqsVedyr690g/QxCJ+Wi8mu+MsoV69estFq/6kGS
-	 /RUo8l5o78g+W7yoc/6GkUicpbqgds1wQtsaVtLV1gBs34nuQJxV0zdhp7QgTK5QgVdWz
-	 A6ORZ8N6C9yqK5uzRqhXhYFV9hI+8I6xaYjxfy9ZMThWJCSMCHakxppbWi3c0KrABR9vd
-	 XHrNZiiyhGy66vxGenarbG3Q5vCKUcOik//vJk87g5zomcTOqUWCeAJ+OOJY/GyR4wyl8
-	 YcFEIQWcxHQ8ON4ZRt0GzlBgXvZ4VqamQvU/yK5DYXJgbnUu8rm6opiMHkVym/GORxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068726;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=BT2ds08kq9b1jPpIxh7InflTlWqlQx3qbQBFtzmpFkc=;
-	b=2aI7BOd8xLT9Qevb39qARBeKKBrNC+qG6L3r2VsbNwq+c/rKwaSOteMU6lz89qiMEwzR
-	 EB1xqnd0RuniaZEZpm20qHuApo8LiKxr3bsN5ymW2UWRIn5mG9Xg1qqyuVP8FV14Ulgw0
-	 MwRBSaiG5pVGuHOMyPjZznIkTK4dheZFrf9bRRn7MVbaqpaAcDR3S6YqcSGn5LZsorIfe
-	 XOFws0MCREONKDa/wrsCIh3goDV3iSr5KVGer62dUmTB8Ztc+rW3+sB/E8vkeo5yckiPj
-	 WkjkUP8zBZSSyc9R2XSgmUkpcV7BG2DhG4foE9tw4Ry2Cqq3GkueSAIXOK5e26rkW7Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tq7UU43p;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796068754;
+	b=rhw6ojZI/ipic2e+dtYkYfojOxhd+O31bxGjxHx5+SYZcPbOiwJ0mAqX15a2ofiWa0am
+	 foBbpwlGwrwHgmkbHA+/1EWrUgwbLl58Hg0eEAQNnHXibxcnIbk1sWP3EVrEkqiaoM0QY
+	 +3E4nZGztNQ3O6aOCjrtPxKR1v7AB0OioU3x4OoGiN2JUQqvwcmjXLIV0HGi2Wu1JHVVA
+	 saCccUHr4EYpVUfYAX70211udjy2spHzijF9peO0eFv+bDiwSGePOQ87yTRNrMZ1Q0Jd8
+	 agAbtxbB11Cz/lZIIQC2D89WQEUj7/PeDB5FnIaTpRvOsFiW55dvc3yPrVkdRq2yghQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068754;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t2Ql2PqMLV0ms2ReRobTZouwp2hnWTX/9ZkgrMseJaM=;
+	b=1iJkeKRMpi+CzvJ3LCnxiqkOZRzu0a+10G72OWllbHMR1UgS+U4YbfKU/PEPfbCQB4e1
+	 JJGs7QNnBKa8aMi5sMnMWlF9q/eY2eKF+Yr488qoLiyj1DMOGfYDvvSI7oxLh7l1Xm1kM
+	 Yig4KWUCPfukiX0VYfGUFTaL5i1CiV6mTs3ZXUPccmqFcti/jcak85AZ+vYWZ+8HSNyO5
+	 f+tcVXcRi60zVkL1mMbQ+g1a2emjGnvbi1WodujLu44hOqmedNdi4K/l8Z/6D6pqRF9se
+	 fK/V4TIsu+OJlz3vN0mz0sJityBAuJu2LRwmCrnBcZT7AixlqQuCgW9IB6hgE6LPzgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIn7Xm6a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D16606A327;
-	Mon, 30 Nov 2026 19:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D16606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0394C606A320;
+	Mon, 30 Nov 2026 19:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tq7UU43p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796068726; x=1827604726;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=BT2ds08kq9b1jPpIxh7InflTlWqlQx3qbQBFtzmpFkc=;
-  b=Tq7UU43pUPPgX/Sqd1lSQ4Y8BjDY3mL47zptdUQkYii5/eAtE1Zk6zmp
-   6Lp7LySI3+mL4L2yX/izXjWfFqjX/xjJOGEwiv6FHpgmV+3mk1h0jyign
-   /l9ppaJSbZZczl6HOicLnIWcQD3nPbEQpiklxfJIVrwhGgeXnN3YzqmgR
-   zKkuhCFiXfmOI/L7g0+U3z9yr6FeppCLK67LAHAVuOLkdEWRsGJ5jRsI/
-   4mkYQ3enAYThQQFagyd73DyafWQjTL5nEKRMNzpr8fydFc8Vcmqiu+2FM
-   FBeQndjNTI0qDSwOnr4wuMRn975jgQIhGsaBXt2d6k5vFgard9Nucc5rc
-   g==;
-X-CSE-ConnectionGUID: m4SyTZ33SiaI7ihisoIRcA==
-X-CSE-MsgGUID: CNew/hAgQG+LiWvLKOWrQQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4823656"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4823656"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:58:45 -0800
-X-CSE-ConnectionGUID: X4uzq+OGTbqX4PvVa+g1Ig==
-X-CSE-MsgGUID: k1fsjjImQGmDhl7s+aVpLQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12860627"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:58:45 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 11:58:44 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 11:58:44 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.25) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 11:58:44 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wEjaSyseOdVWns/yYGlDvXI2dvIqtfFOkzSKgFfes/VyYHKplybaCJytCshIGCeKk/ikJ3k+0HYgqSR6eMS1myUbkmXBQ1WTE8J8VuUYw4MH8bVHSQXS0KO1mBqKQCNy1usmaKEWTiEDx+aH0VEho5LlQsdI+HRLBm3aWwB/Gwz0SFRJJOiKxVvqlAy/J99Z/wMCqbwN5zEjiHYQaItyfRP2+sWLeqXgt194PiBcQYuzz2SacghPz2jNCih2bjnRE3JOby56H8u2sj2pYCb4ZTsfgvVNOeLESUNLW7Ei1LX6zuoE96QYR1fni87x1W/ReX+jVADSrsXivyIL17/gdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BT2ds08kq9b1jPpIxh7InflTlWqlQx3qbQBFtzmpFkc=;
- b=LCTAbg40BJQb+zHkv45uM5MhWxBR9gCLs/hxX2lGV8tNei2xFn/PSwwIwQMPZclziR+XlNxwNXHumKIU6Rq02WPS4ayIBnCyKdDkz9DSHM5AlSjTMruDWap6dt7uvwPKHGhNLLT+IlVv3kztspTGA1HJVjLYfE57sjyiGQANdaZtCsOyHf0eNp7y6vws+8dpgDgK9/35piUWMSZ0pdYYLfJ5rTXurEGt8H5KNg+Peak2lm1oXJlLqllfpMnBsRYtd57th0zG8pjzVv15JxxvlfBQFNpZDZc0FuTVO1UmpBopLwRHy5XMIMELR2jQSU5G7SULYDFJ+aAajcS4fDuZ5g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by IA3PR11MB547882.namprd11.prod.outlook.com (2603:10b6:208:53e::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 19:58:42 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 19:58:41 +0000
-Date: Mon, 30 Nov 2026 11:58:37 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Anisa Su <anisa.su887@gmail.com>
-CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
- Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
-	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
-	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
-	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
-	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
-Subject: Re: [PATCH v1 07/14] cxl/mem: Drop misaligned DCD extent groups
-Message-ID: <aw3VbRx9lB6kHsNA@aschofie-mobl2.lan>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-8-anisa.su@samsung.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261104230445.66625-8-anisa.su@samsung.com>
-X-ClientProxiedBy: MW3PR05CA0004.namprd05.prod.outlook.com
- (2603:10b6:303:2b::9) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIn7Xm6a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BFE1F000C1;
+	Mon, 30 Nov 2026 19:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796068753;
+	bh=t2Ql2PqMLV0ms2ReRobTZouwp2hnWTX/9ZkgrMseJaM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=VIn7Xm6anJNxcjzt8pqbvmgA6jEPF+lLqkv2oBTE4OU6UvmWo3sXxi0h/ja6rIes3
+	 d+994YramwtHtKR93pNOqMIq611bwKB7NxrVQvLaYjjryGL7iVhUGLYdT48KvPh20+
+	 Rs43fRnPPUuFca7E8jyNbRmaANYZoVBRkoDsIE6I0mtpZcvIx26toIkqgHJrIhyAUY
+	 4YJm5UciBfAUlCDKTSeJi3OiDB1WHNd4XSLd1LbQ9U5KaLpOSv580NO1jrdp8yXETM
+	 FUoClQwVjmVeNzI32ISXf2M1wR+N2cW904HhN7fjs1ALg2KcpPkDhEWkzfavpHec0W
+	 vz6R9C/XeeEzA==
+Date: Mon, 30 Nov 2026 13:59:11 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Anton Protopopov <a.s.protopopov@gmail.com>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org,
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>,
+	Ye Zhang <ye.zhang@rock-chips.com>
+Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
+Message-ID: <20261130195911.GA249424@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,96 +63,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|IA3PR11MB547882:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6014773d-b19c-4714-9da9-08df4f1c54a0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006;
-X-Microsoft-Antispam-Message-Info: HSdHMFk3oOqmRKVH7cG1+cian9JeLLt9PQ4xygjARD/aOewhNyJziJ30141BXO0TzAP/SSQ37MV55R+zYW+xXGBYwHtTdIt/JCljxnv3r/VLkmy1LxwNPMULWqACuIE9JvneorCFwgZPLnlq/bdDqTueina1djoRtgbQD/sXTr0lIXQIAMIHTrTUUStDX80dG+HxvKht3wpHSLP8ElO4dpfw4RMb4iuHFVZ7W/Hw+fFhJUzihMhYEFb5R8IQFyAuFiLhugfh+CryWO/90nj9h1cyp5BS5IrBxxR03liX2PKfVy3SrFS0gu6J3xggSFE5n2qWNs/JeZ4IxPQ8yyx7iQi9feyfkjZjMgiojBLijuaenP02gUmtwt8u7ExItyjpd3cjTfnbOs7ltylC18JIFB9YvMlkJQE6LYGCDj9JqT+jLOu0Z0tX+qKDvE9tDzgrL17ndYh1bH3sTBYW4TZjrR7a+T1a9IunNLXXo1iT6gMWvF/Lrpbz2A0G219kq6f0eaEBV9Rub/Nn4nqnAuvKiuCzvJk80TWDxg8L09d+k1NR/GWSsAU63U0tricsIjBa7+1JyqD9dlxjAJ5WqrnOHdqnobR83+I4VymfETiH7UcVzHOiF9wR//ZI+5+OiG4yy6xkHNwWHeQKd35Q0BOJdDikqMQtiqK5u0E65lGt+QY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0OwOP7Tbrq5W/RIwQ/vniJmnlFPzevxa2Xgs/Xqu5Bdh+rKxgw8h0RgFIBMe?=
- =?us-ascii?Q?fLDWCX2Ob88GjsvYe6iDFWV6lr2AXmjhnTeGTgcols6qyeRGuK6I2gNH9QW6?=
- =?us-ascii?Q?m7TssTdmQ16tuf5pBihksLTkY/P4DEUrKztX1nKsHMmBVAgCE5/V4Q4rMdlx?=
- =?us-ascii?Q?MYAC3keperKkQdy/2As33z1U1KOwE03wFIwdWyw6nK6GjOegX78M3yj4cvE2?=
- =?us-ascii?Q?h6EYLuU6j8GSuYmehv7VJLiSuqlzyUNkKSGUww6lBlsdAc/Pu3n47dPx/JQr?=
- =?us-ascii?Q?S2ffQrt0vc8Cg4mtSa+p8zZym6zSfrzYxZPoOwng2UYg1xU826URBE74czCQ?=
- =?us-ascii?Q?d0qIczCcETuzcM8pagagRA5k1QOY5c2BcyfPxQEwrK7fuPWRIGwfApDH+tX7?=
- =?us-ascii?Q?+Qgeu3rABSyZ5j9+MpT7l+YYZ6mMuqnF+HYlTwFAmUWoTmIs8D3C7n4DWq6J?=
- =?us-ascii?Q?yKfsSit4LFdEMLeFvfsSnVcroyKcRRyX/uQgblr7x4mf7P+4naorFPC4suAc?=
- =?us-ascii?Q?4OFMmaAdNC35RoKIDEdSMlpuUXSNFqrQXmVOgXNOH+iquNNmgkKL9NacLa94?=
- =?us-ascii?Q?S0AunuhrpJFgTbdt/U4GdLZsmEnoR+iXG9wxwcolSfCYT4lSJAZ8W68jbvJD?=
- =?us-ascii?Q?ileghtSCC6GbaJZ3aB38YwzDX3Eyzzvr47rPJKMBr2R5sG9PdrzOsmenABcu?=
- =?us-ascii?Q?94H7DrsTnnMD0/XQROryuLy/Pl9mMOihPMYdWrUJJSGeqgcFn6WYCAVHBywj?=
- =?us-ascii?Q?Af9jhfIrx2a05WzIfJME0LhqR/ECNsvZ5+OsugydNK88npvVBU49gPK198pV?=
- =?us-ascii?Q?jwK4JBIeO9svo2Ve4QqK/AeVyuz1Kx6kvx+YMTcHMk/JQv3M+8WwBvRZqHtE?=
- =?us-ascii?Q?ewArD9s81odCZyeIOfJ7Rjw0aBmV4DYZhhqk5yZpNRBivzod2gFuIgxxxcVp?=
- =?us-ascii?Q?WPTFdcqnasY3Dz899Vq1HlLGzG/SO7cDBqoE0EQmURJTdjRP/FbdFrbMORGS?=
- =?us-ascii?Q?twKDRAZilZUgMAPtjVYy7skEyY9Nwa+Uo1WmSqdZsHjT41xEiFtdlZz15BDz?=
- =?us-ascii?Q?Cc+vTVnp6hIPznpwdUSeH1MzE+iSicNJtHlnq6fhjyq3qUPrhby5q+30dFin?=
- =?us-ascii?Q?JjhAxKeWeX+yeKc2epZpmBOCRnDuzt7mEVyypivcgVM2HNhp6oEJCnatw2c+?=
- =?us-ascii?Q?lLTnfxS5tgImVWGFp+E7RT+WTaLwz7Lh+O56xs9xYF7La2K3bEsW9FHPQl3W?=
- =?us-ascii?Q?7v4wgVPppivBA5tnI4H4CI91rZjMVyrzddCw+WFSKwAF7KR8qCpjrQYFaDN3?=
- =?us-ascii?Q?N4FJo8z8xS/d0Y0PjygZmobkp+KbyV/1+8M4zMb+yNUrMR0yJ2pFA7iymLQy?=
- =?us-ascii?Q?tKcvVXy5ZhoK0mcAL0+rm0/HKJp+Q4UWRrNyb+KZTpLnzt4AEb2/iMjUhjZK?=
- =?us-ascii?Q?9iEcsoPpcZkDUeLJdHnqJaSu2uEeNFv8qdQ3MphRivYgQdAmmly7Nk5pqNL+?=
- =?us-ascii?Q?2DXVt2Pr9163ukoqrzaCLBXfL6Jij1mmLsRproQ2SP4sIf43xxbgRCsdgLE0?=
- =?us-ascii?Q?1i9dUDwN5CvkoG0vwrCg+1pKz2fcAdzCV34pLarH6jcTUu0w3OoZweVKuP5j?=
- =?us-ascii?Q?MiLm9jUbKdmYd8y4EFxMcgr+1bTEyT1cE4uxbkFvqIQYyG2SWPjCVyKcIqBP?=
- =?us-ascii?Q?qdxuINQhO4bV38MMIIKDAPm/j/Pb9NwIE2483HTkpwFMgzanOzBKqpMZdrDP?=
- =?us-ascii?Q?FldPH+V+04IncK/N/JAozLYyo8WOt9w=3D?=
-X-Exchange-RoutingPolicyChecked: FwjcH1wA/B7PPDkcqvmaxQuo3elCwVa7ybwrdnAdkfkJO5UxJRW/HS0Mo0+RfsViuSC6ZxjGaiRWXCaMdNtZ32+b7r9WfJcug7a9z5oazjnEz1mK0w+OukhiR2RdYbebX6ZrSsBpkvHHFj+GzHa0W+9bYROaa7WAXnHoOyh6BCECsXdcHQhXc6obwxVtI8oAbq8FelZoRGKxxShyqlLBfgpPMXVNFFJfFbyrqmUt3vGyDT/Sui3W0qhsvC4qcuPWd09PQwq0v7mXQLsnZkO0ebC8cIpbW6PLB++hVcXBYJh7rRtPjSfqXqGzKzhk91htvQnv5ZxnikmE1TZngTXZGw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6014773d-b19c-4714-9da9-08df4f1c54a0
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:58:41.1409
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dPbeSl25Jo4EE0nrFEY09PycZc9JiMpIBigDKINKX/UQY1/V0geKVgxFAjl0477RdULkHD3k2+L6IOeyEg/pG7Uk1/lZsuqjlTyvBJTOSUM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB547882
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127101915.1348807-1-a.s.protopopov@gmail.com>
 
-On Thu, Nov 05, 2026 at 08:02:31AM +0900, Anisa Su wrote:
-> From: Ira Weiny <iweiny@kernel.org>
-> 
-> Add an alignment gate, cxl_validate_group(), that cxl_add_pending() runs
-> before realizing a tag group: every extent in the group must have its
-> start_dpa and length aligned to the dax region's mapping granularity.
-> A misaligned extent makes the resulting dax device unusable, so drop
-> the whole group rather than accept a partial allocation that would
-> surface a broken dax_resource.
-> 
-> Based on patches by John Groves.
+[+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
 
-With one tiny cleanup below,
+On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
+> The syscon_regmap_lookup_by_phandle_optional() function returns NULL
+> only when the property is missing (-ENODEV). On other errors it returns
+> an error pointer. The j721e_pcie_ctrl_init() function checks only for
+> NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
+> which uses it as a regmap. Propagate the error instead.
 
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+"Properly" in the subject is a noise word that takes up space without
+adding much value.
 
+IIUC this avoids issues like a kernel oops when using an error pointer
+(-EINVAL, etc) as a regmap pointer.
 
-> 
-> Signed-off-by: Ira Weiny <iweiny@kernel.org>
-> Co-developed-by: John Groves <John@Groves.net>
-> Signed-off-by: John Groves <John@Groves.net>
-> Co-developed-by: Anisa Su <anisa.su@samsung.com>
-> Signed-off-by: Anisa Su <anisa.su@samsung.com>
-> Tested-by: Wonjae Lee <wj28.lee@samsung.com>
-> Tested-by: Junhee Park <jh9934.park@samsung.com>
-> Tested-by: Heesoo Kim <habil.kim@samsung.com>
+There are only five callers of syscon_regmap_lookup_by_phandle_optional()
+in the tree.  wpcm_fiu_probe() looks right, and you're fixing this one.
+
+The other three are in drivers/pinctrl/pinctrl-rockchip.c, which looks
+kind of suspicious, or at least too complicated to verify at a glance.
+These were added by:
+
+  63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
+  dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
+
+> Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
+> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 > ---
->  drivers/cxl/core/mbox.c | 46 +++++++++++++++++++++++++++++++++++++++++
-
-snip
-
-> @@ -1395,6 +1397,19 @@ static int stage_pending_extent(struct list_head *pending,
->  	return 0;
->  }
+> 
+> (Accidentally bumped into this while working on BPF stuff.)
+> 
+>  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
+> index 822602836b12..fdae51e368e0 100644
+> --- a/drivers/pci/controller/cadence/pci-j721e.c
+> +++ b/drivers/pci/controller/cadence/pci-j721e.c
+> @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
+>  						"ti,syscon-acspcie-proxy-ctrl");
+>  	if (!syscon)
+>  		return 0;
+> +	if (IS_ERR(syscon))
+> +		return PTR_ERR(syscon);
 >  
-> +/*
-> + * Extents need to be aligned to dax region's mapping granularity.
-> + * Use PMD_SIZE, since cxl_dax_region_probe() calls alloc_dax_region with
-
-s/alloc_dax_region with/alloc_dax_region()
-
+>  	return j721e_enable_acspcie_refclk(pcie, syscon);
+>  }
