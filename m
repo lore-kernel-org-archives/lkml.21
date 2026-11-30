@@ -1,53 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057957;
-	b=0l9vs+TtGU9Yv5fswFJKwmM1OV7z3SYJ3EuMsPyzeufDYlf3JzX3kRQJXBfTZaN85/uo
-	 sQQqmZlDdyaXb8cLHms8sthvNs8B3hYL/EE47dhOk3Z9BHBoituikmUblEnSDJCMcBw1P
-	 UWECTExkUlcFP8Nnp6mR+1ZMcKE4dzDAAEO9kHRaqkTxjhLseGDoCvmkP5t6ZvJkWCq7P
-	 wVVOMrRXL/qprvqY51fKUyoJFQmAusuupORRz67LCw530U2KKoZTv2d7izjM0l83IwxmM
-	 qcC/pnh6V437aDIxU9Cj9l+HKdjejXQJN1I1RIzyv6X3/gu4927eVxUuzJlePb1H0CA==
+	t=1796058008;
+	b=3M5/3Xxdi9VFIs97ny8CzKLrBddJj4QWmlaBAVPfNPn5w9OymKlBXb3bmH9ZaRHyng7q
+	 kwTihjlZHnAhE6yZEwTqY3Se6OuCfOBBunoM400d0L9BpLUCYyibk9bYKaJaPk8GFYOik
+	 d/xrldHgefdxPMsvwcCmP1e0tW01A74VqVoTFOCEfbPWz4c2fFVpDfiXxg4NKAy0n9SzA
+	 F2AtmrKv8EceaByMosO2E3dLgJFBaE2qQS2oKioKCqdyxqdV8hY15f+Ls6umDgtl1F4fi
+	 TaRuAFekcuzH+Ob14slFWxtBspcYJGe9nntCux1aQCEuhKAVC6EF+dhX6bkNjouUGGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057957;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4yxSRtrI95aIHul9JFCkriuvirrQh9O0Gu9mZho++lk=;
-	b=lp2gA2PUEI6MBSdPSucQqpSGM5irJhjUzoYYYZGC6JyOXXmNsum3zyUrG5a4eOMeusNL
-	 fDwYtFWYwZOn88zizzW//S7mZevv2Gni9liFvqM0C8QyCUVwisYPmrcr32UUP2XFUv5bM
-	 5AX8qilsangQhPmNO+jlcECYbjks/bAPdACV2wrVXqtiZ5EBSJt3uLVLO/gSa1FoPxf6n
-	 IiLWpWjV9q7wkCPptnNZjBtwu4AgI6z6H+LSifsKYO57mbDrI8QzldI50aHXKjpGKFgUf
-	 8nYyc1b02FC+L0wIIlYMFDbR7l2J+0lcnmu5WSL7Q3A7Q8FSQZ8o/aXMNY7ELnUbPsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058008;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=BxOfD0cU2AX9pu44qV7Hnki5RHvGZP4t4eCWp5zVTuo=;
+	b=eCZxcpoaak6v/yltvjVsYmQmnoutC5Zzl9gD6pzY7WHZJXKSxZGqSG8IAQGw/jXCh8Eo
+	 xaW0VHoBDnnO6xlN0Fnec90+rjsrKNu0iieCgZoHlf65cFKu/vnQyjQsRoKI2utDH8GM0
+	 pwmeU0vz7BHDduyHdd1EqT87ECyTtYHU7TzkpxoIznBYLhZts+t20VY2W2A64KdpwoHhQ
+	 oouBGy6H/c06hG0zpmRyfR5sJsTRP44fbBBCDwBUym3O5OIrPLWFWwKzv40XGPrQYbn6Z
+	 6oUL+15UqkZ9yA13XV92PqoOaBMAlrf/4jpgk8uvyQj4nm5G6JAl97FF26tmXbKNYvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKIW0z9j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSdj7u1S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3746606A320;
-	Mon, 30 Nov 2026 16:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B23606A325;
+	Mon, 30 Nov 2026 17:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PKIW0z9j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239351F0089C;
-	Mon, 30 Nov 2026 16:59:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSdj7u1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49D011F0089A;
+	Mon, 30 Nov 2026 17:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057957;
-	bh=4yxSRtrI95aIHul9JFCkriuvirrQh9O0Gu9mZho++lk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PKIW0z9jxWckhgdQ3tXrqZyPBxycsGKRe772ihhAtCf56xQjmzVyx6bFEaWJzuWkx
-	 0aZru+u8lXoA8ufyHrnYuPWfonT9G5nzgg93HDvJentqoeL+F/EFPAWN72WN8YrRFK
-	 lnPouxeNvJYfrhf9pp4fcxv1uZw1ZmFD5F/TE9EPsDPTPBJZUuMGA8LwsYL8RamDP1
-	 Y5rBB91ewK3AJzLQv2CtZ+Yt2WhDgzMarskR9tdUCr2pZCqb2FQVBuzhx+f3eVDpSo
-	 +oDFVRe1Lnd+TdI2tLnooInJ0hEUwznDvECJq6miXl8mNRa6NEiw0/yltGeohZhku8
-	 U6zJY6Docgy4A==
-Date: Mon, 30 Nov 2026 06:59:16 -1000
-Message-ID: <a42d3cd8429def15460dfdfc6f456d9a@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Kuba Piecuch <jpiecuch@google.com>
-Cc: David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCHSET sched_ext/for-7.4-fixes] sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
-In-Reply-To: <20261130155148.2948874-1-jpiecuch@google.com>
-References: <20261130155148.2948874-1-jpiecuch@google.com>
+	s=k20260515; t=1796058007;
+	bh=BxOfD0cU2AX9pu44qV7Hnki5RHvGZP4t4eCWp5zVTuo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QSdj7u1S9Pc2+0KjvenzJbmHmZXK0YaQXjX0IFy4Ks/iiuGaIX2qEI8fssKPCYF/q
+	 xynGZmNuB3iFYmGvfxZGUo9MNlHc+oQQsQx/FSy2Bs3/btT5vNli5V/6olIx2GTWBK
+	 TiV3XN8uJsJAk4Xu5w/ylF4kIJIMgAYFGbtx77FV6F4vSiWs9W8i9bqJp7SVwjnLJ/
+	 BNd6n9zBML6ZAMLPfy3/cl9ux+ack5sNAevzzJhcL2XLfRHD5NDtz4NuoMBNRGHNJu
+	 Loi/hV5Y/D3DHESh98qQSJa6H6zqH2ck3LqYbSR4HV43i1l1t3UwfvrGinU2KmctdZ
+	 7mST/I5Zdo1fA==
+Date: Mon, 30 Nov 2026 16:59:58 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Marc Zyngier <maz@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Shuah Khan <shuah@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Peter Maydell <peter.maydell@linaro.org>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yao Yuan <yaoyuan@linux.alibaba.com>,
+	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+	kvmarm@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v22 03/16] KVM: arm64: Manage GCS access and registers
+ for guests
+Message-ID: <08d60b3f-e2d7-4f55-826e-c6bff6d01552@sirena.org.uk>
+References: <20261130-arm64-gcs-v22-0-80454edf47ea@kernel.org>
+ <20261130-arm64-gcs-v22-3-80454edf47ea@kernel.org>
+ <aw2pE1a1aIPOD4RY@LeoBrasDK>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,16 +70,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4efnste/3EAePJzl"
+Content-Disposition: inline
+In-Reply-To: <aw2pE1a1aIPOD4RY@LeoBrasDK>
+X-Cookie: The Moral Majority is neither.
+
+
+--4efnste/3EAePJzl
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-> Kuba Piecuch (2):
->   sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
->   selftests/sched_ext: Add sub_caps_kfunc test
+On Mon, Nov 30, 2026 at 04:49:24PM +0000, Leonardo Bras wrote:
+> On Mon, Nov 30, 2026 at 04:35:44PM +0000, Mark Brown wrote:
 
-Applied 1-2 to sched_ext/for-7.4-fixes.
+> > GCS introduces a number of system registers, on systems with GCS we need
+> > to context switch them and expose them to VMMs to allow guests to use
+> > GCS, including forwarding of traps for the EL2 registers with nested
+> > guests.
 
-Thanks.
+> As per [1], feel free to add my R-b.
 
---
-tejun
+Thanks, I felt like I'd changed the patch enough to want confirmation
+that you were still OK with it.
+
+--4efnste/3EAePJzl
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNq44ACgkQJNaLcl1U
+h9D9wAf/bnimoLkib/MahQjO9MxHqUku+ia2gNik+WiMK0o+npSX6yYlJ3sV1J0c
+Su3+fiGe1Y+6MjqSfCSg61lSzuR1dnttlcsDp2wwB4uxKfhvmdBFiCafOSz450Kx
+oiqADiWL4uiHH3XbULecHOMQLxscRdAjxCE83iMdAIaOKaXdwk5jEFevKIwEKqeI
+oqqnQ73lJ77xs7lg30WgKunBIUEjDoSc6LCXhLSOR+dgnK9tOJ/IsKKD8yv/l4dE
+6yyZ9JTzSaGUYaLphPBuAcbDRCBoboDy1aGpnPwkm84HLbhfROHBC5chxgap/3Q7
+7Uc+JyFO9BTJnp0SjvcrLjBJi5FIMg==
+=jZ97
+-----END PGP SIGNATURE-----
+
+--4efnste/3EAePJzl--
