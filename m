@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057107;
-	b=msVvx4rLHBEhomsXq9f2AflPeYLd/I7zYx6I5n6+zLMubc8fmdCpNTJ6jCCy1mQClT/t
-	 V4w75lYSnEfRO6cEoU/1QfXyKX+M6bgmNoR3oLN5yr4Qu90QwH9m/VoZU769E9mb8P9VD
-	 d3/uUEEDqQI1sbGQhVPoxpS4k70zyi/+f4p3F4ixn/SyMaqMabTy/GLTfiH9Ml/Ty/zeM
-	 13aDB6rVczwAiUNTZUIgoKnRQZtpDuQLnUS4zA2R+d5aLo8Jn/1XHZcFPXl5uGeN6khxW
-	 q1JhOqHf9N1dnypGHM7v2E3yCUz/7locL+Ml/GvlpI7l08gaMvS7ymMgwgnbS+XO50g==
+	t=1796057108;
+	b=q+HJo+oM+VPmU6rRKt0iZM8dZhk60xI3AcC3Qt7FDTt1NoyYCR+4xRpCZm8m/05cl9Na
+	 qkinKN6E7LVfdn6kimbCJ/frjOXSgmbEvT/59OATqqL9ddXlKRDBPVlLlDDWCptdADbvV
+	 +LjHLOuIuosMj5ajWkeLJqT1yIjqMRDlmT9pNYbXoMWbYGJRdesOTZlSgt4bWXwwCm0TO
+	 RujPLyDCWjKw3Dg19P92VYnDsq3J+758Mh2Wuk5hZ3W5xsk016ZctBAH7dUjFnN+59UiU
+	 9iicHlbys82jMtGpkSs7mbICEDpDS6JIgxCpl/iT9OAIUL3ODbc5BUZjBjWR0UYvsUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057108;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JVqtB5kIfbp02/iNJxaS6L+f6DC3mqcpQbwlX/gvQDA=;
-	b=Auvqf0wI1aONpgmzYI1jlHkPVCu54rnBI+zv/ywiUyDHsqF0ns/e3dkL9tW0bOcFZhjM
-	 qxD1mkiQLgkMXLNGmAiAJdbposYpG2BQcXrbbn98sU2E297MzHs3Fyukkij5XU4QOVZlb
-	 fmWMFDjpzsnqLJCdFC8iTrruc72rXObH9TpFOg38GyN2ZEC2iJCfYlC7pfkn/SSzYrUcW
-	 IJBHk0JAd/hzAMi1P/+YuB55cAH8yce4KpnhMxwznj3C6um2h4VwXqkkwhGQaoIwGfHS1
-	 kgos9WPsA6xRhpqT1++fcv915BQhOUR3gBoG+0L+gf/aPBeq9/tJoBqN/+I62B4946A==
+	bh=HuKA4+MUg/iAkwAOBUhT7Wx2zM7T8Ap9pe4rx/P3ouE=;
+	b=DQnqujOawehMxnnTLRFPoZ8+VAX5W9eyuEz4QtwvR2yMGGwGj7RaMuqyJAxtoTFm3GjS
+	 4F1nrFEoneqDksAesZUrH5phNsLXNZUrzllJUmvoKRdYhNN3CJ4GfI5p/LLjmwSNpTz7f
+	 /UKkVEgiM1kia68tPCb57GVw64Qh0SuHRkiKoYFCaZ/p9KGAE57ltE/7AZp2PpU9YwnwL
+	 I57W1z7gKlm39KQdRF0Ni6LokMLVLLRZt90N2c7boiEFt4b9jb6s0N9c72Mre5HoUVP46
+	 8NOwYvHtbXm1HtaWvijV7Ho9s5Wj3mXgUNpoS6ukz/1OMnsUPtPiKGYtiPgpzherObQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZztsi1H;
-	arc=none smtp.remote-ip=209.85.160.48
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mK/Vn3tw";
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD03606A32F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD03606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248CE606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 248CE606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZztsi1H
-Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4a76f0cce5fso4738610fac.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:45:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mK/Vn3tw
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-847ac7ccd85so5947911a34.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:45:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057106; x=1796661906; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796057107; x=1796661907; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JVqtB5kIfbp02/iNJxaS6L+f6DC3mqcpQbwlX/gvQDA=;
-        b=BZztsi1HVe74z5vV827aw2zCXwqs8XCYpTIm/LVSfVNbpNvHwtxu6MknKrel2M97ZI
-         Zt9BEE5gSGtdQ9dP2JkZ0k4Az4kvjtxmBj3hq9lOfBujUeylWyP7OjtzX7AnGzdtO15h
-         +4kfrKTBcXtjmKDI5F05LntM7jihdd0lnomwrdmUsOkYkwieFKI13xXFGOWpKKeQhyuX
-         lCOin8WJSpFKzcsYWp/TX0O09QB4ZFz7kGfGmNQ/Yp9pT9M5jHhNZCt2Q47znJx/mH9W
-         cqw4T2y7bQwoxUgrFqZpX5hOahIc/W/2G8S+3Rp2u8YMRq0wKZp5uP4hnFD1zXSrc9Eg
-         Mveg==
+        bh=HuKA4+MUg/iAkwAOBUhT7Wx2zM7T8Ap9pe4rx/P3ouE=;
+        b=mK/Vn3twCZb2b6N1JOrXpVWBL9DbxNzdw5tJpXcqwg2ajLxEVDZZIrGmCPAEfyTH6p
+         ZqxEIdATeF6lnp8k+R8nhZwAJoNOTk94KLFdapALK900BjwcMEo9Cq9pbaSYPn6JBLN7
+         wBH547hh/d2p07Bj6Vr3wlaSXACdk6TmmmLGQKwkR79e00awS0b8qUjwRS88XumxhzvC
+         0sVwTJcBTLWGimqu1uLPcWMbo3sjLhjcmRYZWuTgzeNFsNQUkYwB1CIY6VQTSoPTB09c
+         mV+lSeez/jxMDMnZRsPyQt+p456Sn1MEuSlEIz2nc6DWG585ITSvAIQ25i+7jhKtYY5K
+         SsBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057106; x=1796661906;
+        d=1e100.net; s=20260707; t=1796057107; x=1796661907;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JVqtB5kIfbp02/iNJxaS6L+f6DC3mqcpQbwlX/gvQDA=;
-        b=Z2EOX8BVaPt48wCgc9fzxRyv9EdnmZ2m/WFZ/u2AX57+uS0gIZtgUtPT8yERNmEy4X
-         QSFHO1OecWDhGO2L2a9m51tC9PBQkPgsTL7gUwFkMpxF+2QKfjD6DAcOCcEImFchRMJP
-         hkFdeAsMQsIQ2+xoSz9/FSP8NH2mPmAmupaBvw4WPVwMIfGezQy6/3YdYCX6Zl72w1+B
-         DjpKgZK1unD3iwp0GabCDLPC6ts2EuhI70BaRk8v9ZP8f/vrIrUGpd/RKQRXVj4D0OAF
-         PfqybcXilCtnyWRJgfwB/dMjWclUg9tH7fsmYSVqpCFjcO1p21+byu8Ww686Um+rIJiF
-         mRoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFpfhW0sR0Z6D44ewM1AEAfHdNEnPy/BoZyA6BZRQU+O0nF4TM2I732J9elTswBIb+qun537tnIjL5m3vY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LJhBSvKDnyONXjE79/eAoTWwx4LBVAS+lZUFbcShTCeoNwa35
-	17equOa6VKE3EHG0sIXP6pKXvLh0mzlAXrZx4/O5kOSMLdq8QYFCdDm2
-X-Gm-Gg: AZFdTZesC877K8tiZUibik92Bi8LV0nVAFlfrBi8s23uM6saoufzU9BJt64mPRCGBIx
-	ySShR9b0WS/J+hLI2gz51cNGvkYYMjaDlxhRF+xT3sBsuaZ3bigpitmb5sehlqXgC9iB/bl67hT
-	0kZvO/GlwRWAyqJwkkbJK9oQk4BFc08Y6JTmWzTblf2+8NnO9QDvt5E4K2/+0FzS5RYEPnlU0hJ
-	gOpoi1Y72YjCUpDBQFIQnymeFYevCNAppUv9R2ZoUQIma+PtBHK62y8qGUKOlFKgH5Vt1tl/OZt
-	oBZme27ERYtjSgn0nvFyQG9lE5/zYBhpGHgLvOzn1Dp7KO3HsdZA5mZ4jpofteGMSNlT0gEzneX
-	uV2kUm7gHGLcSfGdynglu4wcSAvhP06Sw8AH0IpTSf5be9xqUxazauR+KbWK8REJtS0Eg6WS44a
-	n33AE9QCDIOt2wdMSoceq+ICkGgPWk78Uf9FsX0fFgoIRJYjl7Y/EsilYKsRoMqmyR2pER+bnSu
-	pHzT8xGOfAaSXAsa0oRpiYdJyWsG9O5EFWTQLMQgYqbH8W2ahXW9DHqVqUcQs4srsz+lj63AEW/
-	rkxWzj5/DaWqEw8Ie2ZG6/ssNPcIiJBcyJytLA5SyqKKuw==
-X-Received: by 2002:a05:6870:7207:b0:4b7:1343:cf37 with SMTP id 586e51a60fabf-4bc81aa23fbmr34682666fac.18.1796057106096;
-        Mon, 30 Nov 2026 08:45:06 -0800 (PST)
+        bh=HuKA4+MUg/iAkwAOBUhT7Wx2zM7T8Ap9pe4rx/P3ouE=;
+        b=SiXiLrHF0qa8tjUtX7K5oynYYGhi/+h/FBS82gA4R3BGU2r8i0GY81X0w9JCY2TVIw
+         vak/a0E+eXt+0LadxkEZAvvL0HWllKSQ5UcmtGaM5F5LqYB7Ly5GwFwOPveW+Z8JksTU
+         a3cwB1Cuz72g6Sqk9q5posJ1BZHmztgXNmFfSAARu+nhUzq2cNd+Yf6rtVl8Du3sdwsC
+         618d5GiuRSRPYDayhCStn9u60tSustwWKy5ycuyd/uHSKFjkJ3Nmd+LXgVjeiNpQlIoe
+         2PrspV9ldps1WZyFN6+kpbjKDtU3mNj4E26wwAqJCS1SbyLxWHQWppMQ20ISt/N7Jgtj
+         EExA==
+X-Forwarded-Encrypted: i=1; AL+hErGxXwki7z6s0NTJE1D3Ac/Dd+IrqR9uTWRxUm7Lllb2d1QRBCRegfhsCt5n4QCL7SRcIK0MxXMG5TVGURM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95rxVgWuQVKbMqRZQnboykW3c5VlPLACITRLsyMCWLmKETJAQy
+	70P8RC8EWZR8i0HCfL+owzHaE3/Gja1A5TOZdJ8tbAdJUhsRFTPlqSS6
+X-Gm-Gg: AZFdTZfpztTKMZEG4YL259n6igQMKFbx6OFrfkX6mnkj+7g0/+J8ZWZ7jDuwXoHA/75
+	NkqOLRtD+6njzZpQ1PCea7M1xiyEEK7LFWQduJstHeFU9olAjlRiPOFdwrFfWvTVQv/9t9yXzOq
+	4kxpX97i/Uqup8ncXZ0Ycpl5Ml/4I5xEAYbcVZvs/FqNbeR7p0HgGFF0YhBX9ClSUJQNZmlDrNv
+	Xk7ag10en1wvCdEZo4Lk4gVgDpQ8/88bsSPqtdnlO3Xg5bdyHR7ckQgqmZ5du9o2sRc6ros2DKf
+	3rFwdq2GHjh3krCICcg6gkjFHJLKJkc5oRwVpB2IEpjviRPvcJFwQjBQA24RJeFcUSK5xCQ8RCw
+	X1XsCjrDim5OsJ9m1oPc6lk7cOiWpXxjGS8nrriWZ8jGiMtdwF6sthW5AB3DNJ2Y3NCGWf8h0eQ
+	gAG2dGV5TyzFPaFMKMQZBjL036T/JsHOCvYV7wz6BafiM4EqF8ApgwH2vkwKriUTSpvpGzjpf5m
+	io/zDH/OR21y7A4BSyluduzZxdAJkWHuk7E1jTQoMS3XiDSS3j6/2IoZH4BVEU6ve3P0WvmlHkV
+	Q+wQN+OcsnGKjEG6GRCBJCQjV17RALlzzxihroxRKf9Naw==
+X-Received: by 2002:a05:6820:f012:b0:71b:3f10:c4ce with SMTP id 006d021491bc7-71b3f10c7f4mr28100413eaf.41.1796057107011;
+        Mon, 30 Nov 2026 08:45:07 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm28002053fac.8.2026.11.30.08.45.04
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm28002053fac.8.2026.11.30.08.45.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:45:04 -0800 (PST)
+        Mon, 30 Nov 2026 08:45:06 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -86,9 +86,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	linux-kernel@vger.kernel.org,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>
-Subject: [PATCH v2 03/21] ALSA: mixer_evo: Add tlv for mixer channels
-Date: Mon, 30 Nov 2026 10:44:10 -0600
-Message-ID: <20261130164428.2930348-4-mrwillporter@gmail.com>
+Subject: [PATCH v2 04/21] ALSA: mixer_evo: Add missing snd_usb_lock calls
+Date: Mon, 30 Nov 2026 10:44:11 -0600
+Message-ID: <20261130164428.2930348-5-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130164428.2930348-1-mrwillporter@gmail.com>
 References: <20261130164428.2930348-1-mrwillporter@gmail.com>
@@ -105,85 +105,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Ruppert <arc@gmx.li>
 
-mixer_evo didn't declare tlv for the recording mixer matrix which seems to
-confuse some userland programs. Add tlv definitions to fix this.
-
-We still do not add tlv for the crossfader (generally labelled "mixer")
-because there doesn't seem to be a way to declare this so that userland
-programs just keep it as linear as it is and should be.
+Bugfix: Add missing snd_usb_lock_shutdown calls to mixer_evo.c.
 
 Signed-off-by: Christian Ruppert <arc@gmx.li>
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_evo.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ sound/usb/mixer_evo.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/sound/usb/mixer_evo.c b/sound/usb/mixer_evo.c
-index dc1bec71779ca..29b41c9ce1c4f 100644
+index 29b41c9ce1c4f..c1e0332232f2d 100644
 --- a/sound/usb/mixer_evo.c
 +++ b/sound/usb/mixer_evo.c
-@@ -14,6 +14,7 @@
- #include <linux/slab.h>
- #include <sound/core.h>
- #include <sound/control.h>
-+#include <sound/tlv.h>
+@@ -282,6 +282,10 @@ static int snd_ctl_evo_boolean_get(struct snd_kcontrol *kctl,
  
- #include "usbaudio.h"
- #include "mixer.h"
-@@ -31,6 +32,9 @@ enum snd_evo_type {
- 	SND_EVO_TYPE_NCTYPES
- };
+ 	int i;
  
-+/* Mixer matrix: -128dB (mute) to +6dB */
-+static const DECLARE_TLV_DB_MINMAX_MUTE(snd_evo_tlv_mixer, -12800, 600);
++	CLASS(snd_usb_lock, pm)(mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
 +
- static const struct snd_evo_ctrl_type {
- 	snd_ctl_elem_type_t type;
- 	bool invert;
-@@ -40,6 +44,7 @@ static const struct snd_evo_ctrl_type {
- 	union {
- 		int integer;
- 	} max;
-+	const unsigned int *tlv;
- 	u16 wValue;
- 	u16 wIndex;
- } snd_evo_ctypes[SND_EVO_TYPE_NCTYPES] = {
-@@ -49,6 +54,7 @@ static const struct snd_evo_ctrl_type {
- 		.max.integer = 127,
- 		.wValue = 0x0000,
- 		.wIndex = 0x3800,
-+		/* no TLV here because we can't describe the cross-fader */
- 	},
- 	[SND_EVO_TYPE_PHANTOM] = {
- 		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,
-@@ -80,6 +86,7 @@ static const struct snd_evo_ctrl_type {
- 		.max.integer = 6 * 256,
- 		.wValue = 0x0100,
- 		.wIndex = 0x3C00,
-+		.tlv = snd_evo_tlv_mixer,
- 	},
- };
+ 	for (i = 0; i < hwchan; i++) {
+ 		u32 buf;
+ 		int ret;
+@@ -319,6 +323,10 @@ static int snd_ctl_evo_boolean_set(struct snd_kcontrol *kctl,
+ 	int changed = 0;
+ 	int i;
  
-@@ -415,8 +422,6 @@ static int snd_ctl_evo_info(struct snd_kcontrol *kctl,
- 	const struct snd_evo_ctrl_type *const ctype = snd_evo_kctl_type(kctl);
++	CLASS(snd_usb_lock, pm)(mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++
+ 	for (i = 0; i < hwchan; i++) {
+ 		u32 rbuf;
+ 		u32 buf = cpu_to_le32(ctl_val->value.integer.value[i] ? 1 : 0);
+@@ -359,6 +367,10 @@ static int snd_ctl_evo_integer_get(struct snd_kcontrol *kctl,
  
- 	uinfo->type = ctype->type;
--	uinfo->access = SNDRV_CTL_ELEM_ACCESS_READWRITE
--			| SNDRV_CTL_ELEM_ACCESS_VOLATILE;
- 	uinfo->count = snd_evo_kctl_channels(kctl);
- 	uinfo->value.integer.min = ctype->min.integer;
- 	uinfo->value.integer.max = ctype->max.integer;
-@@ -438,6 +443,10 @@ static int snd_evo_add_ctrl(struct usb_mixer_interface *mixer,
- 	knew.info = snd_ctl_evo_info;
- 	knew.private_value = snd_evo_kctl_priv(ctrl->type, ctrl->val_offs,
- 					       ctrl->hwchannels);
-+	knew.tlv.p = ctype->tlv;
-+	knew.access = SNDRV_CTL_ELEM_ACCESS_READWRITE
-+			| SNDRV_CTL_ELEM_ACCESS_VOLATILE
-+			| (ctype->tlv ? SNDRV_CTL_ELEM_ACCESS_TLV_READ : 0);
+ 	int i;
  
- 	switch (ctype->type) {
- 	case SNDRV_CTL_ELEM_TYPE_INTEGER:
++	CLASS(snd_usb_lock, pm)(mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++
+ 	for (i = 0; i < hwchan; i++) {
+ 		u16 buf;
+ 		s16 val;
+@@ -393,6 +405,10 @@ static int snd_ctl_evo_integer_set(struct snd_kcontrol *kctl,
+ 	int changed = 0;
+ 	int i;
+ 
++	CLASS(snd_usb_lock, pm)(mixer->chip);
++	if (pm.err < 0)
++		return pm.err;
++
+ 	for (i = 0; i < hwchan; i++) {
+ 		s16 rbuf;
+ 		s16 buf = cpu_to_le16(ctl_val->value.integer.value[i]);
 -- 
 2.47.3
 
