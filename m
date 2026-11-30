@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020865;
-	b=ozvCog5rdOPS7qOxHodOuWZcnQEZmbslw0dvadUhP8vIXVl+A+UtRn/lx4aK9ZfN8SMS
-	 VKEA1byyUFQ12w4d3JsoGgbyYmdkphEUjYCmdOAUovlpM4vd78wwTX4m8v1T1fken1gf0
-	 CTTFoQOtnqELs7XktseZ60ySAUCjv48ki6aCf7U+tlk3UGNhAsuS3cJWDlrMkd87xkSzi
-	 YReiKsJK+bfPje4Or03wP7yRNy8V2+PSa9pcSKLjtZQV/JbNVi6tMFmzjgzX3obsxSWcL
-	 xK2XB55z85MdugW3FWzoenpGvzxIEqr8H/C1OHZP0pE6cO588ppnRYnwm5duRlkA/5w==
+	t=1796020870;
+	b=ZWO5yuLeYRUJVY5CCnBugYbtnXv3u9GVs/TNHg9Q+sTm5v7ze1WBSvndTS+/VvqYvFa0
+	 MMsw/5z5vvAXuVVI5VXERsjd1CeyUeZT/9msyhFnSYP/bU93FbFlvJq+D53q8zv33mtDC
+	 JtoPs62Dcg8jIyzADth9mkUtr2CC5XfkVSVVG3JrPX/FtoEwLRqm+Ue2Ae0FyYj1oZ1r4
+	 Dxi/Pj8bzyoAntJFakRjUUcFwikaifDjUeacegCqcTcC/iZSEWAVY3cBSC85ovMaByjwO
+	 GmD3m773nRaFZ6drMEym24IY6AIBmnQzvBfDKYgU2WyiIV97kglvwtNzUclnixIKLUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020870;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ln7+I01XDCbIwuTno9y44ZBG0wYcRzyohoMRIqNf3Hg=;
-	b=se4NCVkMqMAfLrKdCVACt4CU+EKyAGL/Ok9HWICU57zKCLTj6J6ZSsSGEeW8NNTqgob1
-	 l6TfZ8b/vGtlzxhvT757BONreTTpfJz9ybEtItS+10daTDe0gQrH6AIndm2zZxhTVHluU
-	 XgamR39JxXl4fggJH0p1sDBkmVwGpCZ3ZpZxglyqbj6YAmyUOJoxGtnJQdm42A5Kv4Pnu
-	 zKbrBzfCokuJir38IcwNhk4wly/WG5fCBURbha5d14PE8iJ/bNZBpz1741ow07xqvvxcE
-	 fDo72cE4Yw2Fx8+mR1FBRuS35ed7dfA7uxCZPGFBmC/DXnLsy3VZh00B7imgg6i3elA==
+	bh=wnaVV5l8sh1KdUIE4jA781/6pQceAAvQyelhXtpEJ+Q=;
+	b=k4u8tchSNBafZ5fmmsJMfU12mDaX8+74ayoUbhaq4e9vBbeTYhcScJ4YJ+tAv1vUeoR+
+	 pyaAzGjswHAPSYTm4zPcxnhW7A3OiEATmL9F5CGxnYh6vmPur08weaDxyCXjhhJJi3V9h
+	 gYTuoyhf88NDhUBahFN6yRCvjYpq4jX7IAhwlrUZ+wwWDZc6qY92mzQj3teLd2qR2QVlh
+	 LFCK1ZnrfrpXZ9FZz2sp8UvftuKSS+DHQFvlIzr8NZU8zPU7fcmOXuywlBwAZ5YF1ebp2
+	 b9RnaYVvyNV9ZpKkSGlxmjF4h7NRUgPu2G4Erkuim+sPCMwd2Cf1ETbMd8xKHSFAttA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=tsvmWmfJ;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=CQJnU5YN;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3D8606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3D8606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3160606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:41:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3160606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=tsvmWmfJ
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b3ada81853so10101329c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:41:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=CQJnU5YN
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1ae58d17cd9so11552362c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:41:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796020864; x=1796625664; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1796020869; x=1796625669; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ln7+I01XDCbIwuTno9y44ZBG0wYcRzyohoMRIqNf3Hg=;
-        b=tsvmWmfJiKsu+iQkk9D2/lVoFPYuTzPnfOGQLF1xFfiRtJmfJRjbVOXoKiv2lH8v9J
-         USTIkb5bGE6J+mg49N8j3L3jrksFb4WFRH2JSdtrNoOZAfxxIGA9bxy5/BwaMpBMHx23
-         tsZe1YjlO9bs3bX9VyiPtua8wOmxP52WezVxboWqusX+56mZ2EN5nh3kh39+Lqxv+O5X
-         hKsniVEBpoUhxoibbsByfh7ur7++sVIM3zvo9jkpeoV9dExloi79uTsmULclDUZ1rcpc
-         LgU3May2ivByEX/AI336wbeqGJkWslQ0JePNJSEE9AI+QUcnp76Y4BcE9lL58nxbTE5e
-         1Gfw==
+        bh=wnaVV5l8sh1KdUIE4jA781/6pQceAAvQyelhXtpEJ+Q=;
+        b=CQJnU5YNfEGjE6Czhobe3A63Q/3toF0n4Z75YC0RNwRNNU/3GuGdTlGFOWSbv2VoYw
+         aVkMfLtz9uEg7Nu2vN2NJAJpn1Mw/eOLOqDqBmbZm7wvEK7msl7W4SdRhqhcYVIgmfzW
+         sUHMGvrNOXLvyLom4J36OcoRV7GXdmZ/CM2ejZt/jQIa55osSRwGgcwF6zNO6glMLtPe
+         W5wXa8W+evL79Mgy17p4jtkYG66/5ZlhjS5T3b3D2n5DT56u66AE5+O8KEfp6WOm7LMo
+         4LjVXx0e65/xwfqlslMsi57xbxgbtn+SmnGDgscINC+PWaxegALniArv6PmW1UWFw50o
+         MjIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020864; x=1796625664;
+        d=1e100.net; s=20260707; t=1796020869; x=1796625669;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ln7+I01XDCbIwuTno9y44ZBG0wYcRzyohoMRIqNf3Hg=;
-        b=jZ6gIDWG1Gfv7+TTMd0VtxNmfmKZT3OqC+JHvY4uC2Aczyl1as48q60P5BhkYZjEYE
-         ZQAKokHODj/FgUzHPEWaxJNllWD8O8pEGJIPrBZ22lNTD2hABhNbVgbr4BII4H3pBhiL
-         7QFt9apOq0ksYryBbl+9sghGwokEcWdcpdND9yBuBxXa2iT3/5T+MEYrA+tbg/uMaR1A
-         ObWa1xKqOD4gtqjcIlM+7RVf18j1Yuqag9Hb4dmU/iKzDtTm/rOTkb1KoNqPj3oEbYfU
-         UmWt/w8gnWvuIgeVcup9wnUGv1VoattfpAoNP0IU9BbrAokbBajOjaLgmrgl9AT28I5L
-         EnYQ==
-X-Forwarded-Encrypted: i=1; AL+hErG5cvC0t0knHwxBijsUt09Wo7G0XRXRJtUbceEMbQyZgB2Ubs40zvKqzPNQysLe2VrlnmIhu9pIZv+xGyE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+iximRc1Ylspo2wp22j+B1Q7zufBRoZ6kU5J8HngkN+TVfM99
-	nlkA2I+8oHtEbAVgzFXBXtshp/FQw0TvvbY8Y5y/RkSl5nn5ORCqt/b8zq4w0RN+NXU=
-X-Gm-Gg: AZFdTZfDAzfYDuls51HROm/qxUFQT2zXvIKE3PRHKJLtRHhFafn1YdcYcITJ+smLXKu
-	q7jdhMwsSqwd4YfLm4KC32YbUp78ah1hXdoB4YZtpHGtWxp7NDXV/jZ0tamt/uerSzGHxMfnxRk
-	9PVyZeCgfJZpxePZYNil2RXhs9AAztX6eOI3vx8rj5p4ulGNMbZcyDU5yjq5rGzQDDPKVFlYz3Q
-	hU7SvbFVBxxt9DyDmE3SzHvlI7m8idyFnIMc8Iou5zHClBxPaWQyGqsD9eO8HD6V7ShiYGXB0U/
-	XcT8y0NYBNO5n7LgUD8kwBjh5X/PHPmbdN0b1DnQcXg9s9PauW/BkRF3b8nnMVSjK0VeyuhqMsu
-	LIcdKgbqy48THwC0Xmn70TRcJNETVcejnGxozS90x7Rh/PSiz1bNyA6p0JOH9HqqXHJfWIXF9u2
-	0HqoyZneblcp3e7LP1mOT/fysrggRZXR8FFwOy/mbBA0NbuWh5zbPbfIgIObs98xUKLzR/ndZUO
-	uwqElLZpoExRjBxxq7viMumscb543uQYQW68eRE1XIjkzKJRE9PHMChFDl2+DnBM2zlcxxgLWbv
-	57ih4ontOAj4xGhdTcRDquGVYTuB+AccFQO6vvO8IG5tOsXJ7oOWdSB2ZyHVfGd9pQiE0hd5deb
-	8RSfoUll/1OyHPW2uvxx12tV8hz4duFCz0plT6PlJj7KV6+0s
-X-Received: by 2002:a05:7022:28a:b0:18d:5988:8d3 with SMTP id a92af1059eb24-1b5567c1243mr32144773c88.3.1796020864369;
-        Sun, 29 Nov 2026 22:41:04 -0800 (PST)
+        bh=wnaVV5l8sh1KdUIE4jA781/6pQceAAvQyelhXtpEJ+Q=;
+        b=vfTgtMlNId1TEsocmNLNhIi2rO42clIE4BTmewocGurZXxsxa0pMiNC+TO1JSETDJp
+         VJZlaYx2xp5H8y8XbUCyDOurdqO/o7ejg+RnL1g3FtMq5IIBK3V4CCiHp5UfBEfxvYlk
+         lzi71xATxcU42FD/ZtTDrP6yeRi9HWSPudOg4Sxnpo81joThTKHW00HfQU1ZAwttQUQr
+         GRQTyuVAPf0E39M2cbxVyVc5i52xESuf+k+IusqgTGMFvyUldhVv/a03oDku+oyqauxd
+         0v7uBPzXQ98UVVhB1Zay/roTldCuA36W0PKHalbaHxPv02xvl5qeC6AHUtPW8KE+7QYr
+         8F9g==
+X-Forwarded-Encrypted: i=1; AL+hErFMxKNW1b7ZFi+IEWGWGfqXH7/HqBoNpYMUswWaUYkc6B+Xb8iRrqG2UjX+P0gqpp0Rv4oJlKRc0TwNhNM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7CIiL8qnGptSSgSx6iAQa1/Z+0sflzsG5pLmFAIgbPBEtwsGU
+	fykiGO17UrNMzm8gro+uUaCiqtoHY9zbioFiNhvXzCaNTJ2vDL6f10+RiUUR7A3SUbs=
+X-Gm-Gg: AZFdTZeVDC74DZc+RVjJdelR2ma9q82hZWGMdS/TWHOk0s2KexHHPH0cipraUfNXGUo
+	SKceZ48J7gATm7ji0t6Mm+FlHz3zJxvzqVo1rJ7NqvUKwzb6cdaBrrAxQGyE8rRUxDx33jH9guo
+	RFtIsbmPNfNHTmrEkp7QOelhY3js/iXhfM7+TBc6OnGOxXYusJ8ixgbTTYNjP6lPrk3ho5DefVy
+	fqvtJtJ1OoLvF4xGk0ZFWWPbEq9sX6oiuaDFSva2gk7+uhVBkoJ7TJ4BzDttVFnCc/TUV2hLkY2
+	OpTBwG3uYS1oW1wThv7DwY7BsAaYZZkrcpp9uefAhEbaWo6PRRPLbVYvxZN4JXwpN9shhtNWfa7
+	d8oWx+HuzLIVobRyjjPQRiL3weQ0JBQNlCFt99M27gdyhGLdOYwk2JNPJYQXsgVgAQNlLbu3cz0
+	hW1Q0ua1usV60I7nLJsW+sKessVqrF/cnoKcNboCeksdP51bQ6SCaJspuqugdJu0f+mz89Sn1XZ
+	ONix2iRcEV+Re519iKm7Q+8Df1tB5xqjmyWnBig76RRwp8/goef1rY/Z70Frbn68bmkGuoJ23se
+	VbdEsfCLzcG1WMnIvO3CIrOZBCn2+IzRPcIKBlqtfphJ9IQ23C639HOI/qxSTGnWuEXJdVjQn8p
+	LSRxqQLDZ/q/nfaOLhYGIt8pTBWY=
+X-Received: by 2002:a05:701a:815a:20b0:1b2:4e29:92f4 with SMTP id a92af1059eb24-1b5568eaf10mr28067244c88.39.1796020869028;
+        Sun, 29 Nov 2026 22:41:09 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm75477207c88.8.2026.11.29.22.41.03
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm74177855c88.1.2026.11.29.22.41.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:41:03 -0800 (PST)
+        Sun, 29 Nov 2026 22:41:08 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: netdev-bot+sashiko@kernel.org
 Cc: ap420073@gmail.com,
@@ -93,12 +93,12 @@ Cc: ap420073@gmail.com,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	willemb@google.com
-Subject: Re: [PATCH net-next v4 02/12] amt: send the Relay Advertisement over IPv6
-Date: Mon, 30 Nov 2026 06:41:00 +0000
-Message-ID: <20261130064101.1857363-1-omar@blockcast.net>
+Subject: Re: [PATCH net-next v4 05/12] amt: forward multicast data over IPv6
+Date: Mon, 30 Nov 2026 06:41:04 +0000
+Message-ID: <20261130064106.1857938-1-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179601051051.3146.13369414407667117379@kernel.org>
-References: <20261129034652.1853485-3-omar@blockcast.net> <179601051051.3146.13369414407667117379@kernel.org>
+In-Reply-To: <179601051244.3146.8134195674516208005@kernel.org>
+References: <20261129034652.1853485-6-omar@blockcast.net> <179601051244.3146.8134195674516208005@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,38 +110,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 03:48:30 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Will a Discovery whose outer IPv6 source is one of the relay's own
-> addresses still be answered here?
+On Mon, 30 Nov 2026 03:48:32 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Does the saved th_off actually account for extension headers on the
+> relay's usual input path, IPv6 multicast forwarded by ip6mr?
 
-Yes, and that is a real gap. IPv6 input drops only a loopback or a
-multicast source (ip6_rcv_core()), while IPv4 refuses a source that is
-one of the host's own addresses as a martian when it comes in from the
-wire, since accept_local is 0. A Discovery from one of the relay's
-addresses to another of them gets an Advertisement sent to that address
-over lo, with the sender's nonce and port, so the IPv4 path never
-answers itself that way.
+Only for a Hop-by-Hop header, and you are right about the rest.
+ip6_rcv_core() sets the transport header to the network header plus 40,
+ipv6_parse_hopopts() moves it past a Hop-by-Hop header, and nothing on
+the forwarding path moves it past a Destination Options or Routing
+header. For those the restored offset is the end of the fixed header.
 
-> Would it make sense to drop a Discovery whose outer source is a local
-> address, for example with ipv6_chk_addr()? At minimum, could a
-> Discovery with saddr equal to daddr be dropped?
+> Can this under-count each segment by the length of the extension
+> headers, so that segments up to that many bytes over the tunnel MTU
+> pass the check?
 
-v5 drops it, in amt_rcv() of 8/12 rather than in the Discovery handler:
-a relay drops any packet whose outer source is an address that
-ipv6_chk_addr() finds on a device of the namespace, before it parses the
-message. That also covers a Request, whose Membership Query goes to the
-same kind of source, and an Update. An address on a VRF slave or a
-tentative one is not found. A packet that arrives over lo is not
-dropped, because it comes from the host itself and IPv4 accepts it too,
-so a gateway on the relay's host still reaches its relay. The Discovery
-handler's own checks are unchanged. 11/12 sends such a Discovery in from
-the wire, from a namespace that holds the relay's address on its lo
-only, and fails unless the relay counts it in rx_dropped and nothing
-answers on lo; the same Discovery over lo is answered.
+Yes, for such a packet, by the length of those headers. I did not change
+it, because it is not specific to the relay: ip6_forward() and
+ip6_finish_output_gso(), where ip6mr forwarding ends, validate a GSO skb
+with skb_gso_validate_network_len() from the same offset, so the same
+skb is counted the same way when it is forwarded. The patch puts back
+the offset the skb had on entry, which is no worse than the rest of the
+IPv6 forwarding path. Making the offset exact for every extension header
+means walking them with ipv6_skip_exthdr() on this path, or changing the
+receive path, and I would rather not put that in this series. The inner
+header offsets are copied from this one, so the outer check inherits the
+same count: segments up to the length of those headers over the route
+MTU can leave the relay and be dropped at the link. I have not made that
+exact either.
 
-I will send v5.
-
-pw-bot: cr
+v5 says this in the message and in the comment. v4's comment said that
+the restore makes the per-segment length count extension headers, which
+was too strong.
 
 -- 
 Omar
