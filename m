@@ -1,119 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053493;
-	b=By8MZSqMSrw+0/7vBtblJminGgb0Q6K5dUT2FZ8K7n0v9G9nvBWtr7d9UZgVqGIOs/jM
-	 kQvFlEPio0hn5dox0XwTfC8lFgY4SsxPJDq75IskNSiC4KuGBMvN4RNFf07lPjAAlyf3p
-	 tw1F4RQ/JSlZb85V40yvRYvvaFZSQfz9Hvhn9HmT+zrWiX4uHU8bv+QozDiLUSmwTDXKU
-	 VL3/PUAN6WXkfw5Zmw5LgOJ5lMtGFHYtvcFOojyvDw5S0K/Wmb33NL+J+VXlba0E1uoPe
-	 Ui7rFcjlNlRM+QEzVEBOL9jHZRCoy99XxGwtvdsJZh2p+aij0oeK3DxptOaJc1vN6Ag==
+	t=1796053524;
+	b=ob68qDJB2W/f7xJeS2Zq48pd7JbLAYMNS3xgMIKT02hBdxwDgWbe5YVQJukpm+B28nQF
+	 d2o7LBVr2ERuqmuXusQoC58mbuXYHPKjoGvB64D/p7mc7DHxkh14R8hyt4yn2iWsW45Lk
+	 SjQ1pHPjojEndDmiunyPph0lkhuVCW/P/oa5oJ51H+rrYKaoh1AwhALRJBWKCI/BsgvXk
+	 7dK/+Xb6ZEoBhmFmYHBd+zS+gXOnsJDY3Aiw5bFUAaRTy76GnwsBVeTG5GcsAC3cJdpKM
+	 NXD2apjQA3osWCy3K7m2NJcgtjiYuwT3q+el0CxSCtqjukPW7SpPVLfHmWVhietoGDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053493;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JoJncn7RqoqngmwQ6WEWvntiruqwbD7Aqb5xsCfI0sQ=;
-	b=oLYPRGDKceZ0M2pGOffyj+XU6k38kbWSM4ZALHqqFY8Nfxf8OLltCMDMNipczI08AR9c
-	 dvz0HiMtcI1TmR2s8HZhF6DPzptcHQxRR7PakKEATcgse/uFWoZMYekSkf550skFuTeMp
-	 uxxki1F/92o4KEu3c+m77zkmopEjdQpX343mAi+3tUTZjWsRkU7I74cpz6j/RAJBmzCpb
-	 gSA2bmxd9YMeacD/2IIw+hhE9w/0jCbdkYmjKYmf13kSo95ArLyf2NoLG5Fk8JFehgetx
-	 bR/VLizVEkMtd2RMZDxMOTQrWO5Gm6XvnxLqsmJ000dL7Vj31rle4TlgC8RQK6mFj7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053524;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=drDdiSNXSjsXPeyR5MqHfO3OvYIdpxYNQ6WK86e3dd0=;
+	b=xHObjvmnoPpUwSOFK2MjlvbiyHg0HdNOJU/ZfJzR/ofu1gCrdo5z8HbSLV+IKsuDjZ/O
+	 AQ35vIFmoZT2aixoqpSA9XV5h2V4fZXAgrE5kwU5eWVrsWr1HAyHDIwaY37TApw84+WOo
+	 sw8dJmuXzDQeQjDHA/3ucHmN+7XKknopLWSht4Ms7/Sb7mXWyzf2LPctinfPtS3CObbUi
+	 04BMWGHSLfgVxnxl+IUD01tnMF+DOAJ5HEYnphra09Q5wbDXUn5eNld4y1+BgqcMovVjT
+	 BfGd1ch5rqUh7yBTQBWieb7+yIzo7rlKLAh86qP1B0Yan2fFTyOEpwQc1eJXxGYo2/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HjbJihrt;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="g3/34fEM";
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YrjUilg7;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4218B606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:44:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4218B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB183606A325;
+	Mon, 30 Nov 2026 15:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB183606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HjbJihrt;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=g3/34fEM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796053492;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=JoJncn7RqoqngmwQ6WEWvntiruqwbD7Aqb5xsCfI0sQ=;
-	b=HjbJihrt7wfZht4eTTd8fba734OeX78Pr83bBDQqh3XrHu1ScRGpH+N94+x6T9xMmEqpPk
-	pv6/KOeh8JaduWrKgftLu99qAmUSCfGefW3+zs12yzSKvI9rIcW7qrWIrKtxY0/cD8wCZI
-	X+eY1EdaeBGQr+Dd6wBshnvL4j7nEMQ=
-Received: from mail-vk1-f197.google.com (mail-vk1-f197.google.com
- [209.85.221.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-393-S5FfXpQyMvGR8DlDAgMFCw-1; Mon, 30 Nov 2026 15:44:50 +0000
-X-MC-Unique: S5FfXpQyMvGR8DlDAgMFCw-1
-X-Mimecast-MFC-AGG-ID: S5FfXpQyMvGR8DlDAgMFCw_1796053489
-Received: by mail-vk1-f197.google.com with SMTP id 71dfb90a1353d-5eacd2f2229so8350080e0c.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:44:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796053489; x=1796658289; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JoJncn7RqoqngmwQ6WEWvntiruqwbD7Aqb5xsCfI0sQ=;
-        b=g3/34fEMOhEoSpi+6kzvED9jh3k3ysjg9PweJbN/6Nv/uwc39uUo3AYF4MBkW6IH1S
-         r2CkkR42uinP06aPtYi3VMwtP0kynyxyUPjKXm6z9HWbxq/VV3UQ5UTOUfRoF8tr88ZI
-         LNeLpQGmpBIKmfkLopi00BR0fe128aZ9o06ggvaMUS6Ut4A19qr5CAdXBntVPqVN9asJ
-         OsUykDMOI2xEnViEZvB+Qf0IqifhN143s2fZ8f3WLIf0FOCitT7nAhOe0Sui6KPGqCOQ
-         4nH1M9WvbIEQQdHSd215pfcLZJjKjMBP2mns6kvDRh72iRbTE75rmrfSaEvhZ2gekxkZ
-         13jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053489; x=1796658289;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JoJncn7RqoqngmwQ6WEWvntiruqwbD7Aqb5xsCfI0sQ=;
-        b=fEPyll5bnaCI2rLbutmezG0YEdb8BGQ08A2zfj3cu92lO3Z42qLDsU7zGA5sXw4lDH
-         WtOb3PhwCGkVfD3ELnfPjYPWps9CWwgkOzsanEV1xtFxJe1UFHrkBumdEco1SNZRHyPF
-         iLW/ZKroNMaLP7i6K+LM+eDRGlIkftzSUHe6/CMVLjwA6m43sEjL4jscOYGMhkyMyeUV
-         DIUBfjgeBxqRZ8chHnkeDCm2q5j0Loi17xu3uFqs8ay8I1vgOX/HhBh/88C+mwXvaKvZ
-         axcmpNWj0ttKUeMj7BPAWYt1qukzLY/d+D7NEsNKxjW/36wBDep7uRKYbxxNsxW87Jql
-         PueA==
-X-Forwarded-Encrypted: i=1; AL+hErH+h6BOcAbyKIJr+v5fusmOXM32mT5laWIjUIJlevSX0PaUrj9lpO7osjGutWue1TpkjjBFkTXKHFI55ls=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9G/LrqRsXts9i4gqW76fT5jcj4WaunkF+QLTfbEo9vkg2sGmHa
-	E5CPBRAWwl4aoKnJv2WlpaaV0uZcuf1RfdPgbIDp3DZTpIkkrE4yJVgl+iaeUYGvloYSkEu8EJt
-	MAO81BD2BXQQNJBynGiGKIW24R0UUTxr4GIPcy4kCMtdceBJR7Gon2vvo+3AXji3LWA==
-X-Gm-Gg: AZFdTZf1ovj6AWZI33vA9ffQ0uOZf0HtEJNH4/exK04ybIbbL03jJE11nJafYbLg20U
-	JHgk5VUEJhtifLaVZk+8rII3FL6qYgzQB5lx4XIqksRwFK59RUs2IMOz/HW38urVC9A1VT3arGR
-	jxtBIbL+OEa/uecddpLQIH7ng/sOn9nCM7hghzVKzyo6Ika8gSo7z/CSqld3DKk3reS/xdb1NMI
-	41ohGWkL0DWzmSzfDMDw4b9afRh629utZbDSX7kboJUFJd1k6C05Dbyhgndup4RQpnwSjHDReRg
-	mjpSWt1kNd2DGrwVwj4mU0t+tDCzhrcdrLxnbISaUFTah2bMznTKkYVs029Mei2KrT3gIKwrGRo
-	HkWlEx8J55TY++bmRZ7tkHyujHxGSy58mJ7HL+hikjeqWt1ObzBn4bAaROStlmMJe9GFGuD4BOy
-	ifrix7JDukDH/nje6IPNs5JUHhizZfLpNtbRerUZI+qyptFT1TtNP9k9m0utDIdrZbe36KhReU2
-	1SjP5nYJCmc
-X-Received: by 2002:a05:6122:1354:b0:5ee:3f2e:714c with SMTP id 71dfb90a1353d-5ee8ae8eb51mr22397167e0c.4.1796053489436;
-        Mon, 30 Nov 2026 07:44:49 -0800 (PST)
-X-Received: by 2002:a05:6122:1354:b0:5ee:3f2e:714c with SMTP id 71dfb90a1353d-5ee8ae8eb51mr22397112e0c.4.1796053488975;
-        Mon, 30 Nov 2026 07:44:48 -0800 (PST)
-Received: from cluster.. ([13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b0b10sm301079356d6.10.2026.11.30.07.44.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:44:48 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Kaho Jiang <kj2864@nyu.edu>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	co+408fcc361565713f@bugs.sh
-Subject: Re: [PATCH v4] ceph: Use unsigned types for snapshot split counts
-Date: Mon, 30 Nov 2026 15:44:41 +0000
-Message-Id: <20261130154441.33052-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261126032756.265377-2-kj2864@nyu.edu>
-References: <20261126032756.265377-2-kj2864@nyu.edu>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=YrjUilg7
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYVeg1645025;
+	Mon, 30 Nov 2026 15:45:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=drDdiS
+	NXSjsXPeyR5MqHfO3OvYIdpxYNQ6WK86e3dd0=; b=YrjUilg7BGpinsfHvNydvm
+	ghMFweChVHmJ+WHCUc5EswxKhDoGK6keRFNi60P+MfrS1c2ku8CgsSmO9LqiFvA0
+	dvdYR9XxakXC0dG1VmxmcfNe/LZRfWfimP1vMHqA+caa4WFXC3Zcm4OWyW2coAIf
+	P72WvyXasdD6Le9AmMaAO41nD38UcZ3FU8OWZVFnffBiNcgi9jraw52D91OgQ5xh
+	Opcl7z2bbCy+sHFVm9yDG0VoT733JKoEyXHnPAI6C+vTwn17CUUEVDYjosSNtK/T
+	6r9XU5kR8Iw3IHL9owIflaLftc2EiXY/WPtSMyUv/IdjGKTTZftYirHlJ/43eXRw
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt0hj2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 15:45:07 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJFR91148430;
+	Mon, 30 Nov 2026 15:45:06 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgncg8-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 15:45:06 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUFj4Fh24904234
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 15:45:04 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CADA75805A;
+	Mon, 30 Nov 2026 15:45:04 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7E01158054;
+	Mon, 30 Nov 2026 15:44:59 +0000 (GMT)
+Received: from [9.124.210.21] (unknown [9.124.210.21])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 15:44:59 +0000 (GMT)
+Message-ID: <da6ea2bb-7226-4b4c-81a4-88ffc3a98f91@linux.ibm.com>
+Date: Mon, 30 Nov 2026 21:14:57 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,19 +85,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net v4 0/8] net/iucv: serialize the HiperSockets
+ receive path with the socket lock
+From: Hidayath Khan <hidayath@linux.ibm.com>
+To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
+        Alexandra Winter <wintera@linux.ibm.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>
+Cc: Thorsten Winkler <twinkler@linux.ibm.com>,
+        Simon Horman
+ <horms@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, Nagamani PV <nagamani@linux.ibm.com>,
+        linux-s390@vger.kernel.org
+References: <20261114-b4-disp-fc0634a3-v4-0-f96c506447ce@proton.me>
+ <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
+Content-Language: en-GB
+In-Reply-To: <38c4aaed-3cf6-43d7-a6b8-845f809a4ec6@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: FwhNuBqLUM0NJ5fQpiM6Y6fApB28VPX3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX/PFZtV8z7MdX
+ jRQtYDQDUrD2IJdDjZaqYQOFUAv4JgRzDEDNABvmrMZrSIPGVv1cpUoG4ngcre65lh37zADjEab
+ 4vjDv35k7Rb/THBcNd2r+DFLAoWSDWHwYssmo1etI81xqidZBxutyeNw+y+XmAIvdjCDf3m8Of7
+ BXZc/bFKppsbsjbJjEmXYrfWhK/L9ehUnPs0mFB+qLQ7B3hKwBqc1DT+fy+7fgv+BjDYJgNkKiv
+ Ovt+j+RCY4AGIhZLeY1Up/fHCHNddEF8zpDC5r7LB5TUAnn0lq5rA8nnunFfCn/sBcPqBDNHqKP
+ mUlmqEAnDxeNt0WPxngWOD/wdqwOReN6BhyW9W0YgV9OF9ZAZmLf9l5Zln+z+eQjUIFduRiLzz/
+ RRyzubKgZGQRo1HQPLeRc9E5b4zkmw410Xoh2BUDrTZ6kSr3kfieig7cg85jwj8PdQScMqgSwvC
+ p/hekDco4NKgU5hJOgQ==
+X-Proofpoint-GUID: FwhNuBqLUM0NJ5fQpiM6Y6fApB28VPX3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MiBTYWx0ZWRfX71xr+g8o0gCl
+ +ddFErAS/Ldcoe9ql0eLNadkZ1asMURr3u4CHcyoK98fsA7/HJHHRpeNYcg8GDItZHyUEqpXuHO
+ KEe5X+6SM0GCZwvqI4STuTGfzMxYDW0=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d9a03 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=AdUxwWreVLD3XBN1YcEA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300062
 
-Hi Kaho,
 
-Please send the unsigned split counts and array bounds checks as a
-standalone fix for stable. Check both the SPLIT and non-SPLIT paths
-without changing the existing snapshot error handling.
+On 30/11/26 2:04 pm, Hidayath Khan wrote:
+> Hi Bryam,
+>
+> Here are the Stage 1 v4 patch series results from the z/VM machine.
+>
+> One z/VM guest with two HiperSockets, 7.4.0-rc4+, 4 CPUs, 
+> afiucv_test_locking_hs.
+> Baselines in brackets are my v1 run on net-next.
+>
+>   sk_shutdown      0 misses / 97678 cycles     (565 / 7281)
+>   shut_rd          0 misses / 148 cycles       (32 / 212)
+>   recvrecv         0 backwards / 4.2M words    (3917 backwards)
+>   rxclose          0 of 127 races              (51 / 906)
+>   fin_wake         32086 EOF, 0 ENOTCONN       (ENOTCONN 13627 / 13627)
+>   msglimit_bound   0 lost / 16470 cycles       (1 lost / 6297)
+>   backlog          0 lost over 312602 windows  (guard)
+>
+> msglimit_bound also ran three times for 300 s: 41234, 41393 and 41226 
+> cycles,
+> no data lost in any of them.
+>
+> KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP: no report from any 
+> scenario. That
+> is the control I expected rather than a result, since stage 1's 
+> defects are
+> missing locks and show up as lost data or a wrong errno, not as bad 
+> memory.
+>
+> KCSAN: no af_iucv report left that this series owns. In a v3 run I did 
+> not
+> post I had 19 reports between afiucv_hs_dispatch and iucv_send_ctrl, 
+> and they
+> are gone, so 2/8 does what it says on the z/VM machine too.
+>
+> Note: KCSAN has one af_iucv pair left, 22 reports: __iucv_sock_close 
+> against
+> afiucv_hs_rcv on hs_dev, read from the NAPI receive path and written from
+> close(). 1/2 of the two net fixes covers it, as your cover letter says.
+>
+> I went through the series as well. Two questions on 6/8, neither of which
+> should change behaviour.
+>
+> In afiucv_hs_backlog_rcv(), on a data, SHT or WIN frame dev stays NULL 
+> and
+> tracker is never set, and the netdev_put() at the end still runs. 
+> Harmless,
+> since netdev_put() tests dev first, but should it be under if (dev) 
+> rather
+> than passing the address of an uninitialised local? The rest of that 
+> function
+> looks right to me, including copying dev and the tracker out before the
+> dispatch consumes the skb.
+>
+> afiucv_hs_backlog_add() reads sk->sk_max_ack_backlog plainly in 
+> softirq, while
+> iucv_sock_listen() writes it plainly under lock_sock(). 
+> sk_acceptq_is_full()
+> uses READ_ONCE(), and v2 had a WRITE_ONCE() in listen() that v3 dropped.
+> Should both be marked again? KCSAN did not report it here and a stale 
+> read
+> costs one frame of budget, so this looks like annotation rather than a 
+> bug.
+>
+> On your question about 2/8, and on the stable tags and which tree the 
+> later
+> patches belong in: Alexandra and I will come back to you on those 
+> together.
+2/8 stays a patch of its own.
 
-Please keep the fencing changes separate. As Xiubo noted, when snap trace
-decoding fails during a cap IMPORT, v4 drops the blocklist attempt but
-still closes sessions from the messenger worker. The new fence worker
-also runs unmount cleanup that can free snapid mappings still held by
-live snapshot inodes.
-
-Thanks,
-Alex
+The series should go to stable as a unit. Could you say in each 
+changelog why
+the patch is needed in stable ? Is 5/8 included as a prerequisite ?
+>
+> Thanks,
+> Hidayath
