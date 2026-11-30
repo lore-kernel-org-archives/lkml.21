@@ -1,86 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032600;
-	b=318VYFaCoz0EiQ0CfvMegA+A7hH1P1BIl3Ofs1kaVqmDrO8Vth9n0OnZ0d2M3hqnltH2
-	 mCfzPOSFl4+FLxBhQ4ygrA5VRziFtAUbb6iuM+9JYjrLwo0hPlY+T2nqBnPdwhYjxmTst
-	 FzkgptfwB/qLTpYo4g/+T+/YtehR+bY7cIWbkp8X8y1asL/WxceJR9Ei2FopgQM3Kgxas
-	 16o8LVoDYSIiPRMuI5RcfC+dEn0kKN5XKZRJmb2raddiD5iBc6o4AqJ/RYFuEwm5ruLZE
-	 PQJQKSbq/8yl3H69FPAjNBuNDds9WY/+o+j97i/QYNcB3QFY9h4O9IkeYfJFhI2zW/Q==
+	t=1796032639;
+	b=HV7kmC9oHeeQYxWr/VSLZTncIN4t2aaOS7MjAxaSAZnzoXDQMUJBNbYIHwk7zyA9Bu56
+	 y6fGOPDBEqzN2iRSlHM0xjZeukJgMnXQgXAkXoxJIZR3YuQ7ktRGcQLT1NU7+TLENU3cZ
+	 hicxTgEM8ckn3D0tVFzEyvx+jWR76c6rQLPI3xpQpJ+stNfuHptXFG60KupS1zPgjEW0j
+	 m/OkjG+1OITdUGIRk5hHk9bizVnfbOXLOQW4mAoz4rxYBwm0Tb928ALeInyhMv3ls9dml
+	 Hv5Aydk6xeM970Q7pUQJYOEHGi8HOuWwwrnSY7BoI2mt01aJXPO3lQ+e2kTfL8HAR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032600;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=FAGuZ0jEfIJlhK/pSPHjeggQfKgtdqInC7urfqwcDn8=;
-	b=ArDV4NqS4oGJ/itdnuQ8GN8fQZQPfvvcy5CuP5SHEhtao1RnYOxCWqsNlgFjkdZicgxM
-	 CmTW64pke5odspvann2wLlrQUudTfR4549dAXBOxfHDdXQdleO+R0xENOyE53vtMbIuFS
-	 LrrgsnnHqU0W9jYveWE9JDQ+MdVyiLDae0NI9B4bipSo0fx8u6wO6ukprT2bjWEI0lbrN
-	 V/QEgSk8WTacGemTpLJGI9TMwCgQYjAhg5FRZ72nv0RowNO2bXSe0P4hExR6nhA7GXm+u
-	 AXlv/byCJmvdXfg0L0hSJh4BJeBzZ6OQQ//Py6lakE0znDb45rAsfz9jvxl1rpLRgfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=iK60ocFjEAVHc6Rin0QYxQpkGro4UYmt60daqH/xH9k=;
+	b=jtZc3401a4d99lpkwa+6g2VMmMTA4WfG3U10mbAmORmGw8v4DU0Yo46Mt8gVQgpBvPgI
+	 2jnLt0r45xJlZ9rvf4SGAXsamZ7o1teVtMbEIYGSgPGtZ5Qv+gTEPxOanXG92uIlFaR/Z
+	 hxQFSBRwvXVvWc+qHUMkhsOl+Uo9rgMOf7uy3Slxci7VmGKrfXzDJWzEZRjyvIAKEHvuT
+	 Fi9LCVDLgO0vgDDydJI9834joEY4VUoFtYCPvVgrYvZ6CsRYynzGufaYqKJ72cJkjLSa+
+	 E4vecLM2XdUJTuqgNGqHvAfMokWtw9FLzuhNtIHj9p5CXC+sU74LnOneMg0GhkHTgCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kyaibpoi;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FlvEDxRQ;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059EC606A320;
-	Mon, 30 Nov 2026 09:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059EC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9772606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:57:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9772606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kyaibpoi
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FlvEDxRQ
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so7200433f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:57:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796032601; x=1827568601;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=FAGuZ0jEfIJlhK/pSPHjeggQfKgtdqInC7urfqwcDn8=;
-  b=kyaibpoiwdvgZ0AnSkMajPcTv8YPLlDpZaoZNabGpbvWqkBxMTQvOhZY
-   kzem4P9lv+EeLRfBB0J2UxABg9lutMf+5izjKHzxNiHhCGAkHW9AFkOqo
-   N+bOszQTMkJCpLEToyZPOXOQmTknSOBBQl/eie4El1SroO/vm0gpQ/Ujm
-   CNPeU1jiFrLw1zTqVP/DUo3Tt65BuQDgx4+3XYf/sIukTYrk4KjEGWWF9
-   hg6tyTd2TEqnm+BiXQ4iE8gl8myHqyr0994W3xBZaiZ7xNcECBJD80OS+
-   3+t8rV5tO+Gx+C/Dg696111oGgU2LygFflHMIHvDvVIg+E3LcVTwAhh3n
-   w==;
-X-CSE-ConnectionGUID: r3PVpUuUSwmRmG/bodQ3uQ==
-X-CSE-MsgGUID: oZWkq+NBQ9KzGXka6N8b3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4819534"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4819534"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:56:39 -0800
-X-CSE-ConnectionGUID: hwpniLVsRm6+fwDmsffP6A==
-X-CSE-MsgGUID: nlEyfsN/QgG/kmL81UNasg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13201581"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.112])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:56:33 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Mon, 30 Nov 2026 11:56:30 +0200 (EET)
-To: Nick Dowsett <nick42d@gmail.com>
-cc: Hans de Goede <hansg@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
-    Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-    =?ISO-8859-15?Q?Bj=F6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-    Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-    Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-    Danilo Krummrich <dakr@kernel.org>, 
-    Daniel Almeida <daniel.almeida@collabora.com>, 
-    Tamir Duberstein <tamird@kernel.org>, 
-    Alexandre Courbot <acourbot@nvidia.com>, 
-    =?ISO-8859-15?Q?Onur_=D6zkan?= <work@onurozkan.dev>, 
-    Armin Wolf <W_Armin@gmx.de>, Werner Sembach <wse@tuxedocomputers.com>, 
-    LKML <linux-kernel@vger.kernel.org>, platform-driver-x86@vger.kernel.org, 
-    rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH 1/4] platform/x86: clevo-laptop: add minimal WMI driver
- skeleton and Kbuild plumbing
-In-Reply-To: <20261122-clevo-laptop-v1-1-881debf4d4b0@gmail.com>
-Message-ID: <96a85228-50fc-1670-63f4-4234c7bf9177@linux.intel.com>
-References: <20261122-clevo-laptop-v1-0-881debf4d4b0@gmail.com> <20261122-clevo-laptop-v1-1-881debf4d4b0@gmail.com>
+        d=linaro.org; s=google; t=1796032637; x=1796637437; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=iK60ocFjEAVHc6Rin0QYxQpkGro4UYmt60daqH/xH9k=;
+        b=FlvEDxRQvSnxStMmR90EdAFWTGggowORGm5tIGMwPaSm2ieHAJeHBWDx7zXEr8WCqn
+         3/VihOM9FOd2kv0/BVHD7IPtVTaZZkXNfYzjdOq3F1+ExyzRTy+ct8CyZPODbfE5WQtw
+         ae/sZY59qzfezO7vfXrOE4Bo1S4zcNUB1N8TZh3Vy3ThcyU3F3qsIqSaf+MiUoyvwtNj
+         W01WixuRQ9T6htOeRdV1ru59VCq/kpPqgFQeGXrbBmi8SCGhqPiO8QRYn7d47fZXdwv1
+         mWJH+q/HHMYZaZQqLwAYZfFbX8pb/8sajA3DlxYmMoK3yeRN9ndf0fNrAtzgDLxxVSiP
+         CcSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796032637; x=1796637437;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iK60ocFjEAVHc6Rin0QYxQpkGro4UYmt60daqH/xH9k=;
+        b=Oq5KK7jGYGkR5xVMN8q+BRjcVWADGyZxDjK8ji/nbkWg1LU4UA9zcdXQtkVE9a2mrb
+         Zg3eQkOW497VWElz7P7O/Tf+YKtf558HcgTBTaJeulBKCd4RSO3zmBqcu5DaE3xqecbN
+         MkRl6LIjZnbnEr9b/v0NvGTRlumdt4pNQX2oTnvbqRRYhsfvx6yGkGIDe8jdPSsDxDTx
+         8wFigapIFn6s0R7i4Qhr54hdfCWcJMIr5Kb/VaOK/O3Z75EpAw2KEKOZ/7gPPAOzV9Ja
+         FdKaHGxyKHIbc/9emA6mtndhOOLXoquuQqyHPqVbZFNc+1jOEal0sdyms8FdDVIK+LEz
+         fKNA==
+X-Forwarded-Encrypted: i=1; AL+hErFc+X1ASCtG1k3qwNiiJxeMF6zcuI7f/3ygwDz0j6b/ZpA4P7AAS4+byC+md16zrzG69Tp+/JyI4/3ZZEs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++4ynR3ZiUFssGQi+1/zWq2FsOMTE878dXib8UMHYEZcPO/ybE
+	JoryM0JLR+l23vs+cLymB9YabE73RFyAfaeusywNCYKp0A04K9IZayNJdIxGuSTWNM0=
+X-Gm-Gg: AZFdTZdQSSQsWeNOn/uWj3FIXLsJlPsK9YMnM04VdU2xK8pnU3sjkXznj8FiTkbqKwv
+	txIU7YOXPbb9lZs7Rj1/D72/07FhrfwqVEBS8IEYqEgkM/ObODe33Q9nig2WiPbe6UbviryxWNw
+	MDZZLnXd6Ec9c+S4DHzbvOQUj3OwvTrf7gVXJdYq5hPP3ooQppbHfI24JMA1mSw9+OPj8or9IVp
+	JQrdoDBWTAv8TvS6PRxhCSCMlz88HSvK5flhsovoN66J/UoepgsA7vTttNJi8ZbeF9nBNlEVAQO
+	6qUN2b2P3GIv3uzPRruf2bTnstkVEgH8fMKZv4DIcZAceCLbHfTKFeGJBe1dthIM38yQV9rCZY4
+	CR+Og2w50WK+eFM8vnEY/57vfrmKD32IJ9gZ7e7quKIC8sRzfEmDrz2CR+CO1wc6u9mbh9LJj0i
+	NOKm7YO9gez0oPZHJaNeQE6OvLrvoLUE/iTaY0VXWgvr8iYBZHu7FvjJYPnC4M3T4nfQJp1R3G9
+	6g8Ztf1VRKrLhQHAKpEXWEt56vQtwUytCi9Gn0ISeXQq17V153j15259hF2onjCvX4IgorHHd/1
+	OJXB3c+TGXrIujewWoYfcWgfeazRB21Hbrk=
+X-Received: by 2002:a05:600c:638f:b0:4aa:2339:a375 with SMTP id 5b1f17b1804b1-4bb8880607cmr628677485e9.13.1796032637155;
+        Mon, 30 Nov 2026 01:57:17 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm781540715e9.2.2026.11.30.01.57.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:57:16 -0800 (PST)
+Message-ID: <ff91db46fb6a98d3f600f1e7553d544416318554.camel@linaro.org>
+Subject: Re: [PATCH v2 2/7] Input: s6sy761 - split into core and I2C modules
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Lukas Timmermann <foss@timmermann.space>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+ Peter Griffin	 <peter.griffin@linaro.org>, Tudor Ambarus
+ <tudor.ambarus@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>,
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, Dmitry Torokhov
+ <dmitry.torokhov@gmail.com>
+Date: Mon, 30 Nov 2026 09:57:33 +0000
+In-Reply-To: <awz3XATT4k0l4T0Z@google.com>
+References: 
+	<20261128-lat3st-google-raven-touch-upstream-v2-0-1be5c1029087@timmermann.space>
+	 <20261128-lat3st-google-raven-touch-upstream-v2-2-1be5c1029087@timmermann.space>
+	 <awz3XATT4k0l4T0Z@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,176 +109,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 22 Nov 2026, Nick Dowsett via B4 Relay wrote:
+Hi Lukas,
 
-> From: Nick Dowsett <nick42d@gmail.com>
-> 
-> - Add `drivers/platform/x86/clevo-laptop.rs` with module implementation,
->   DMI board check, and Driver registration.
+Thank you for your patch! Great to see others working on Pixel :-)
 
-Mostly, don't use bullet lists to describe kernel changes. Only if there's 
-a small part of the change that clearly is a list bullets may be 
-warranted. LLMs in particular tend to overuse bullet lists for things 
-that clearly aren't lists so don't fall into that trap.
+On Sun, 2026-11-29 at 20:12 -0800, Dmitry Torokhov wrote:
+> Hi Lukas,
+>=20
+> On Sat, Nov 28, 2026 at 02:51:29PM +0100, Lukas Timmermann wrote:
+> > =C2=A0struct s6sy761_data {
+> > -	struct i2c_client *client;
+> > +	struct device *dev;
+> > +	const struct s6sy761_bus_ops *bus_ops;
+>=20
+> Would the driver benefit from using regmap instead of
+> hand-rolled transport accessors?
 
-And definitely do not to describe algoritms using bullets like you do 
-in the subsequent patches.
+For an example (there are others of course), commits 5338709089b7 680ef5791=
+5db
+did a similar split into transport and common code.
 
-> - Add Kconfig and MAINTAINERS entries and Makefile wiring.
-
-You're expected to add Kconfig and MAINTAINERS so mentioning those seems 
-useless detail for experienced kernel developers. We can see that you do 
-from the diff so stating the same adds zero value.
-
---
- i.
-
-> Signed-off-by: Nick Dowsett <nick42d@gmail.com>
-> ---
->  MAINTAINERS                          |  6 +++
->  drivers/platform/x86/Kconfig         | 17 +++++++++
->  drivers/platform/x86/Makefile        |  3 ++
->  drivers/platform/x86/clevo-laptop.rs | 72 ++++++++++++++++++++++++++++++++++++
->  4 files changed, 98 insertions(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 44540a1eb2b8..1130c293e84d 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -6566,6 +6566,12 @@ F:	scripts/Makefile.clang
->  F:	scripts/clang-tools/
->  K:	\b(?i:clang|llvm)\b
->  
-> +CLEVO LAPTOP DRIVER
-> +M:	Nick Dowsett <nick42d@gmail.com>
-> +L:	platform-driver-x86@vger.kernel.org
-> +S:	Maintained
-> +F:	drivers/platform/x86/clevo-laptop.rs
-> +
->  CLK API
->  M:	Russell King <linux@armlinux.org.uk>
->  L:	linux-clk@vger.kernel.org
-> diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-> index 9ce384e0475e..18aa4550c9f4 100644
-> --- a/drivers/platform/x86/Kconfig
-> +++ b/drivers/platform/x86/Kconfig
-> @@ -1059,6 +1059,23 @@ config OXP_EC
->  
->  source "drivers/platform/x86/tuxedo/Kconfig"
->  
-> +config CLEVO_LAPTOP
-> +	tristate "Clevo Laptop Platform Driver"
-> +	depends on RUST
-> +	depends on ACPI_WMI=y
-> +	depends on DMI
-> +	depends on LEDS_CLASS
-> +	help
-> +	  This driver provides platform support for Clevo barebones and
-> +	  rebranded laptops (Tuxedo, Metabox, Sager, XMG, etc.).
-> +	  Currently only Clevo NLx0AU boards (e.g. Metabox Edge NL57AU)
-> +	  with a 5-step white keyboard backlight are supported over WMI.
-> +	  It is intended to be extended with additional Clevo models and
-> +	  EC features over time.
-> +
-> +	  To compile this driver as a module, choose M here: the module
-> +	  will be called clevo-laptop.
-> +
->  endif # X86_PLATFORM_DEVICES
->  
->  config P2SB
-> diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-> index 229057234d00..070af05a2064 100644
-> --- a/drivers/platform/x86/Makefile
-> +++ b/drivers/platform/x86/Makefile
-> @@ -158,6 +158,9 @@ obj-$(CONFIG_SILICOM_PLATFORM)		+= silicom-platform.o
->  # TUXEDO
->  obj-y					+= tuxedo/
->  
-> +# Clevo
-> +obj-$(CONFIG_CLEVO_LAPTOP)		+= clevo-laptop.o
-> +
->  # Winmate
->  obj-$(CONFIG_WINMATE_FM07_KEYS)		+= winmate-fm07-keys.o
->  
-> diff --git a/drivers/platform/x86/clevo-laptop.rs b/drivers/platform/x86/clevo-laptop.rs
-> new file mode 100644
-> index 000000000000..1d862c57b3fe
-> --- /dev/null
-> +++ b/drivers/platform/x86/clevo-laptop.rs
-> @@ -0,0 +1,72 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +//! Clevo Laptop Driver.
-> +//!
-> +//! Currently supports only the 5-step white keyboard backlight on Clevo
-> +//! NLx0AU boards (e.g., Metabox Edge NL57AU).
-> +//!
-> +//! Copyright (C) 2026 Nick Dowsett <nick42d@gmail.com>.
-> +//!
-> +//! Inspired by Tuxedo Computers' drivers.
-> +
-> +use kernel::{
-> +    device,
-> +    dmi,
-> +    prelude::*,
-> +    wmi, //
-> +};
-> +
-> +/// # Note
-> +///
-> +/// This GUID is non-unique (shared by Uniwill for example) and cannot be trusted
-> +/// to uniquely identify a Clevo device.
-> +const CLEVO_WMI_METHOD_GUID: &CStr = c"ABBC0F6D-8EA1-11D1-00A0-C90629100000";
-> +/// DMI board name allowlist, restricted to tested boards since the WMI GUID is not
-> +/// unique.
-> +const SUPPORTED_BOARDS: &[&CStr] = &[c"NLx0AU"];
-> +
-> +module! {
-> +    type: ClevoLaptopModule,
-> +    name: "clevo-laptop",
-> +    authors: ["Nick Dowsett <nick42d@gmail.com>"],
-> +    description: "Clevo Laptop Driver (Keyboard Backlight)",
-> +    license: "GPL",
-> +}
-> +
-> +/// RAII guard for Clevo Laptop Module holding all subsystem drivers e.g WMI.
-> +#[pin_data]
-> +struct ClevoLaptopModule {
-> +    #[pin]
-> +    _wmi_driver: wmi::Registration<WmiDriver>,
-> +}
-> +
-> +impl kernel::InPlaceModule for ClevoLaptopModule {
-> +    fn init(module: &'static ThisModule) -> impl PinInit<Self, Error> {
-> +        pin_init::pin_init_scope(move || {
-> +            if dmi::get_system_info(dmi::Field::BoardName)
-> +                .is_none_or(|board| !SUPPORTED_BOARDS.contains(&board))
-> +            {
-> +                return Err(ENODEV);
-> +            }
-> +            Ok(try_pin_init!(Self {
-> +                _wmi_driver <- wmi::Registration::new(c"clevo-laptop", module),
-> +            }))
-> +        })
-> +    }
-> +}
-> +
-> +/// RAII guard for Clevo WMI driver holding all subsystem devices e.g LED device.
-> +#[pin_data]
-> +struct WmiDriver {}
-> +
-> +kernel::wmi_device_table!(WMI_TABLE, [wmi::DeviceId::new(CLEVO_WMI_METHOD_GUID)]);
-> +
-> +impl wmi::Driver for WmiDriver {
-> +    type Data<'bound> = WmiDriver;
-> +    const ID_TABLE: wmi::IdTable = &WMI_TABLE;
-> +    fn probe<'bound>(
-> +        _dev: &'bound wmi::Device<device::Core<'_>>,
-> +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-> +        try_pin_init!(WmiDriver {})
-> +    }
-> +}
-> 
-> 
+Cheers,
+Andre'
