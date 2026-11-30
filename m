@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032267;
-	b=DSARzA6CK29k2dBsTPXE6HCJOjn3k7H2hNmwbhGm8ySUNJi6Avcw+HSD8t2N7E19bbE5
-	 yi62IwdHQx1vvka++gxsbHNB4zWgzkoplXwIHErQIgYd/b/LAH2I7xkJnOyI88C3lLdz5
-	 3jbMwMKFieAPDYut9PeBjardoCsMQyh32RbV37+8/W4ndeL/hV2C0pl7E0Scz4J9THOet
-	 ZgQXyH0h1XHAAKHCb6lMvN5CBqPe5o1EWutXoggVJjfWbxMqkEmkh+VFG9EFtkc1s2hLX
-	 D8fSidQqkyDOC0x62iM7411Syuv93UoFjktl6qSQHy1lP/rzjxKmZEt+2XvlPbmWUZA==
+	t=1796032272;
+	b=hMyW24eg8oi3Yyev/S9UJgqNaHbvsEmh8ZjxKbuodWS4lhx6/zveUbMmnKTfVizwH4Qc
+	 CR6DH1g/LyYrNanqcLRpJWT7UTpqkaWyaeIR6XmJuHWX1QNgMDrj+hsODsPDOs9OKVHhF
+	 3ysbpmz7wYFTm5+ZRQ1/ZPUBK1z7aYvmhXAGpPhXJMpf75NI3Rbgbp19SFWUujz8MlIWu
+	 phoZRnf3BQMV1B/TDoS14t+UgD9CYgHk9sPTN/p78ggRlxiHTOte1S55s3ewU1W/nYrqO
+	 AScft949l6PpI6IOcNtxKlLE1wxikG3d0n7+gxAEwnNGl1YkT03mII8/T5fKFhy0TIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032267;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qa7i3jXDme+tEl1awPkES3SmjRoKGUPmaWIkbbf3xNw=;
-	b=wyaE0gd7TUhmKNHztk/C86KvUQEqD18SgVOLhpLG/GGRwPy1CHz1694FWpLR0HhRBQGS
-	 e5DS7AS3vP8WU+E5P2c3vuOhoKGyXqTL4Xz9O3dkNrU/w7rSa5fBsAbKRHhqslUSySjYG
-	 dPaMqU3iV+NR3lgVFwTAbUbaJTBm+a2KpDrWRcbfDka3VuXW0DhWgVLfzt8K6tVJI43fn
-	 7NJD5HE/8Im+J4V9ZUzq55y4G2CCh6YsPLxtmQfGyq2iFnW9uYX89T+BlRk6jRjxxKIxA
-	 nGdaBe2pBSzpsmVb2qPViYfu8eNs1PmyHyxdD9E2V0DBnvbxe2Eyu3OSxoUh1nvx2Bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032272;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xhcFdNz8G1+w4yScJeb7cVqHvVwiBHyEIy8v4TRSi3I=;
+	b=J4hwUNZrHcZOadIEOzhb8ZBv7Mnrt8B0LUasE04268r/rwTDDOOTP/HUH2XYuVeCcnrI
+	 ATOESI0yZg2l0/2n+lALx+eJyu6D2p6/8e7/DbFNY7Ob0Ch9ym3p8FtEjWN2q1oAKKepP
+	 KwcJ/1n/P6hqDWpNblCsqmlDKqNcWRQ3hDmmBDPFb6enLIh+5c6iX2Ujuj82Wsh/E5Uoi
+	 wAH2JVwYPhAvZD1TCOTJbbD4bBPmQttVwgknx28hT8OY3NFw3Hjt4j5Pwa5hTBSylO3fK
+	 Payc5MM76W3W+RWvDJnWhMpwScVhHrN3pfLKFIbcI1qw29JKm5925pzQ8eRXg1wIa3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blockcast.net;
-	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=NHSfbM4W;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FmRYOpZo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="NIOI/8JV";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB7960A380E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB7960A380E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E97A60A262A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:51:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E97A60A262A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=NHSfbM4W
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a3c08d6928so15414999c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:51:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FmRYOpZo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NIOI/8JV
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9V6HE1866208
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:51:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	xhcFdNz8G1+w4yScJeb7cVqHvVwiBHyEIy8v4TRSi3I=; b=FmRYOpZoiputgYnq
+	E37JSbJ0uRFf4xdYKBpZFWprTB+OuyQYwCsb5U/eMznUB5JL7JyBmPEL3k/a1gzx
+	l9wV4N53Z8017+3ZmM7JcJEfJ+1sGwh9n2vD4YsuImnoDO4f6e63DVONVCqB85x0
+	kI/gTszZkvmFVs24SySLOnpnoezZeNWBlJkDUK4Z7CpdKNgZ4VsUsVD/xM0M9jri
+	FvficSUU2jBq8muWK9AJcaDFZ09evE9PyNh1op2axpjg8/gEgSpUNi05ExnAL3Dv
+	4NXmQ2OPdfUQNuZUuFndFO8P7PLHd1P9iGi0eSzLfEgz4oCUzvhLoQyJ3+kiYdiq
+	uDtTcQ==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7dqkb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:51:09 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55cbd8c22b1so16792351cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:51:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796032266; x=1796637066; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qa7i3jXDme+tEl1awPkES3SmjRoKGUPmaWIkbbf3xNw=;
-        b=NHSfbM4WJxyfaF7vk4W+CbreLaeQprAaakXQG3fj09fJeK5HevfPlnNGtM8dsTHvnx
-         LJHwZMpqlhzhjT8lKBBUhJRMTBzjTXLV4jV8XWMeQsCRLmMgf8pkNw5JJ/GzMPgPffWp
-         R/zu8WK+gy6zbH/LDHDH2yIOQYx+5NBwa36qboFLM10dqjpBrjFDzcAvHyEjCy1Ice5C
-         g1jxa0Yx/dPLX4x8oaMnB0vSAuUOVAk/bHc319U6PIUvgWLtOBYzEwuhrvd2rxbUH/8i
-         sjyyG6/+9Vex1wxw7OkjWJjWyNOcTaGmM94iXGWVYR9AWWww5VeuMJmlMaz3gimk+R7w
-         afFA==
+        d=oss.qualcomm.com; s=google; t=1796032269; x=1796637069; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xhcFdNz8G1+w4yScJeb7cVqHvVwiBHyEIy8v4TRSi3I=;
+        b=NIOI/8JVqDUM8suy6LniZ7r3cwPT9dd5PYolvQ/2JRRWgr7iS/aYgadTmjeAsuDWBz
+         Jm8sLfSWLyhANOwwspPty8cWvlf96hkNxEhfTITrcOVbF/b9Bgy3unEmHgD0cHJIMxup
+         e48QEGlb9rLvtkPMC+ZZYlaKpo5kQG4LVXVKuiEMkuEgNvqK/LcuYgfJBrgh2LYPxLsn
+         4g1z30KirZatQCyft4CAIq61A2OttawCfQFQaL7ssZ3A2kLK9pKWWugx/uvsf6i2/vQ/
+         srOSJ1DWi5LSCMsugT3QNjJxcKhKDikNeJ3uH51BxOzDYUdW1cdUkz65lUqf+BpKWbzi
+         fNog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032266; x=1796637066;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qa7i3jXDme+tEl1awPkES3SmjRoKGUPmaWIkbbf3xNw=;
-        b=sYd0bUI3Wk4/jHivLQlWiwwRgOGy4TpRb+OdI5etDIdA+fNsQ+Wddd3+9s5uwUZ/I3
-         QvI/9CxbPC09kV8EIvPSZ8WXw06Ndk4Vg/BEeFLWv/44qrWubqdYsRomB8akR7JLt9QC
-         mn8V5QL3RPBCzbkqCaN2xL/zwEKWF4POuc0U+kUbsf8HcKZJ93la0HWP0V388ZGkzQP5
-         RY5qV6w4BQIKWscv5yT2IedHJJE2CfYLV5ZGnt7O38vOZeu+YhfXx5Yq7dzY1xYz8HZo
-         r3Aqvnkxvnv51w9hDzrb4tgw1HLtRa6aAWNxlUaiXXiWTJ750W+EiwHCK+pR5zDiQm/2
-         dKBA==
-X-Forwarded-Encrypted: i=1; AL+hErFQKUEuHO5WTqyX0/vffzCB7xAdDSBpefMZSF8kBXITadUU6LEPmQxht9zwgoD6fAq72X26o3A9E/AzcUs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gio7F4ZBKkJYS2Q0INH0O/ZMYyb394NOSNRA4M8+AvF6ssPdO
-	pV66RTs5cV1+APN8JvmqB34kZtlNIjcDShYSbGVUjPBcrwIgbJjP+SYzoRF4nZ+2cboryZ2KQcl
-	qmRcuqDM=
-X-Gm-Gg: AZFdTZdBR82Arz1ZVIojYItqzh1kQH4lpSfyCO535cfvZFbF9F79qPKDnmXKqYMDExG
-	GnexG86GXZPRvu7E8XNVy7yR+bHmWoDMeIktEl290sDSPDlSrCSNuYqFXAsd1ncRFEyIRGQRCjY
-	1CKWbCsdmWoz3RPHH6U+yqTQZUu5IMCk+QkuaXf77AaZSSU3Eo5Vkz8UYzjzIeLAu8bEV2Iq2A8
-	VDJi+S+h+akZyBCqcpVQCEeyhMJjRIQ0MrUQmKCY1vq8tGSZC7GmWMirforQ3AquAp6iJQOWN9e
-	KP7Iby7XgWNwxK88RlVpWIr9kcK4Kgwhjisu17V98AT2utEGEL9yGVrTGTvzCKbkFJ6DFAYI89o
-	BGdXX2++WEifG0KC8f43yMVcoBqaZ8SIcAFpnSYSvD1YAbEx/wHnzd1pPTqkWjXDnQSA2Ijrkfp
-	UI33BMvQUNOyIP3D4/n8Pc3rmBt+cCdFLU/2UAbZc3qx5FZhgtnC6lnXjJvbTGXVkvSe0F0Y2Sx
-	kNhNFzVSZNFGcYebqKR/F9X8kyl981LaGmG1ed6lwgDcKMamAZ1CwVDrmrn1fuGm2MZZuEnF0ur
-	ZJ1Hg4G3ErbRpPHWU9jevrDNmfThRPvHivVPgCWSZinDBc7lrdF2o7hzMqEqbmhqeIfVHuhJB7x
-	bVp1l+uH/kN4JCrp3l+83rnLBjYM=
-X-Received: by 2002:a05:701b:428a:10b0:190:da74:2c89 with SMTP id a92af1059eb24-1b5568a287cmr33817487c88.21.1796032266137;
-        Mon, 30 Nov 2026 01:51:06 -0800 (PST)
-Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm93595422c88.5.2026.11.30.01.51.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:51:05 -0800 (PST)
-From: Omar Ramadan <omar@blockcast.net>
-To: Taehee Yoo <ap420073@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH net-next v5 3/3] amt: make the per-tunnel group and source limits configurable
-Date: Mon, 30 Nov 2026 09:50:59 +0000
-Message-ID: <20261130095059.1301582-4-omar@blockcast.net>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130095059.1301582-1-omar@blockcast.net>
-References: <20261130095059.1301582-1-omar@blockcast.net>
+        d=1e100.net; s=20260707; t=1796032269; x=1796637069;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xhcFdNz8G1+w4yScJeb7cVqHvVwiBHyEIy8v4TRSi3I=;
+        b=c7IEXYxRGGve3yng5zPH1bgSNzN61MpsGFmHELlbl73r+qzVwrd/QUsSbMNNu/sYUg
+         7QH6k1VhVVHhiAeEE0PJYYpXh95U2qtVBlngBdy6MJkpV3B8qMYy/HpqeguZKRHYVR6w
+         aVJViUpsaLVk93I0VH4K14mxBS8fSqEAt8TG8kxdUUC02g144+BRkAqWHbgIk6ct8TQj
+         +KI3SWFnY3a8//c27mwb8yaHYE4bYCKNUqVUacgCkZChq3iKzoDZXGtqMXApwq3chRDb
+         SGwWK7Xa9Lumby8HP+8yjW66Or8rYJDxjWEcbyo/kf1pneSTKTXSa5I530Q2YNAGAV71
+         AEfw==
+X-Forwarded-Encrypted: i=1; AL+hErGepBSZdsaVNCnL5gVG70YRpfudhGFdBJO49OY7YOiRGwRZe3mTsjkbl0w9hgfboEuGJa8FogQd2gSS0kI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WfI/+z4pwrsz3UeTzZugyr7ceGbumGMWqgCCZ+rxaXjqOjjdA
+	DAC1h6ZS3xMRd/aJEzMJrxaxCMXW7RDgcgt7BthwEvShduQT0GNp76UfjiVi5BmZJ1B3iOWtIal
+	XWegunnocQsthsaVWEvOTF9TSOo9sf/kDw/nzN+XA2XPCUIvPeMqImPMIYFlw7zLhFRI=
+X-Gm-Gg: AZFdTZdxfkbeAe2vJW8ZE7epM5jmP6mByloUD0CVB9/xIV2fP+R2ufcOKu5LV/EvZID
+	MbL4fINe/Hb5VVI27bEQvDdZWEjfAMFQWiFEnpz9Wst0PxXntS71MNx3Z0h38WG7bt8OzDBH0A7
+	BpRPF3IKE8DvwgAlWZqlRry7nHQdrfwAXFD6luj0hNflRNzl3kpfw/qhvd2Z4JO6uFDbC//ohj5
+	LolKRrplTzXQpDJpcxuFSJL9Zr5fbiX/8B2k0qiu7eAyAhSY7mv0VmBMM6MrajrAFAyntINRXzm
+	SoC1JdxV3qMbLtUwmQt+eWSXVdELJ74voepe977e8COhIsfdx3c+eCifYgsCT+3MpRc1kHVABUX
+	3GMASjRbu+1A/KCVhkB85v0TLvensLODbIMr5a1/FX/vS+6UjVaXXlnZEztV6DdQ1axYk3x0=
+X-Received: by 2002:a05:622a:ea04:20b0:55d:3211:e2e5 with SMTP id d75a77b69052e-55d76740b19mr583465731cf.0.1796032269488;
+        Mon, 30 Nov 2026 01:51:09 -0800 (PST)
+X-Received: by 2002:a05:622a:ea04:20b0:55d:3211:e2e5 with SMTP id d75a77b69052e-55d76740b19mr583465381cf.0.1796032269073;
+        Mon, 30 Nov 2026 01:51:09 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8db37sm1133720266b.35.2026.11.30.01.51.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 01:51:08 -0800 (PST)
+Message-ID: <b24e9e38-e54a-417e-895d-2db5c101b444@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 10:51:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,220 +115,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v4 14/20] arm64: dts: qcom: sm8650: Add GEM_NOC
+ interconnect for adreno SMMU
+To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org
+References: <20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com>
+ <20261120-smmu_interconnect_addition-v4-14-be30526391d9@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261120-smmu_interconnect_addition-v4-14-be30526391d9@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: BENJM38WImc2QabovFLDPZW3ZCrD-6po
+X-Proofpoint-GUID: BENJM38WImc2QabovFLDPZW3ZCrD-6po
+X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0d470e cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=-6LNK2qfndYdNMV3lHIA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX/9fh8AFEXB7b
+ D2+ws5Z6VUWZaEIJvNRlJDgquj9uxAU2w/wSyzCB79fSEdk7j9ecphNthpF5XJ+g2fYLbh5OXoD
+ qnedghdDYnuDjHnwFt3L+G7jFYFmxJ0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOSBTYWx0ZWRfX+9oxA4UxzvHB
+ Sn2hVHxGjeLfJlZABjoOGawdCCVdneXDMWA6JSALZOdyJ2iNWtn3XBrhoy1j4OUs8UCnQQmArL8
+ ZRHIsoiimskMfCITTJZn7wOMXYOp8nqSXT/51ZqBdD9z872edn95ApPexwsfF1QpxqmBLdVLHaZ
+ /IOT4Nz5OHvxmMtvOEOEZWNmlZGq/KCgJtlAsPSYBOZdk6jBKfVjr+5Z6eFFfLfNSK7dcHpoKRr
+ SZCvKGGqgkX2y79uWh1xPVyvLSeE/nofzXNcg5zi6s8tDXWoaOCs/wpdo0Oqn3jJGw/BZsPdtlX
+ qlVKQWF5tOYbb/l0+j6CuX6G7PUENoKblxLNyqmazScpRiNAtI1DjLUi28Vl/meIIWr4RWfkp0c
+ K0eTF4Ykg/i1ZsJQ9abWvbnbt6+mh9+EDhXgq7fSHYEqC3aVgwdpPsPq4T3gP3kbojtjweMbdQZ
+ ElBLsFeJTkI33t+IxWA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300039
 
-A relay caps the state one gateway tunnel can hold at AMT_MAX_GROUP (32)
-group records and AMT_MAX_SOURCE (128) source records, counted across
-all of the tunnel's groups. Both are compile-time constants. An SSM
-receiver uses a source record for every (S,G) it joins, so a gateway that
-needs more than 32 groups or 128 channels through one tunnel has the
-excess joins dropped, and the relay operator cannot raise either limit.
+On 11/20/26 2:41 PM, Bibek Kumar Patro wrote:
+> On SM8650 the Adreno SMMU GPU TCU is a separate hardware block with a
+> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
+> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
+> unvoted during sleep/wakeup transitions, causing intermittent SMMU
+> register access failures.
+> 
+> Add the required interconnect to ensure reliable register access.
+> 
+> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
+> ---
 
-Add IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES, read when the link is
-created, like IFLA_AMT_MAX_TUNNELS. Zero or an absent attribute keeps the
-current defaults. Gateways drive these allocations, so the policy caps
-them at 512 groups and 4096 sources per tunnel, and strict_start_type
-has it validate them, and any attribute added after them, strictly.
-Report both limits in amt_fill_info().
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-The group and source hashes keep their AMT_HSIZE (256) buckets. Sizing
-them from max_sources would push every group node and tunnel node into
-kmalloc-8k once max_sources passed 2048, doubling per-group memory; at
-4096 sources in one group a chain averages 16 entries, which only makes
-a lookup longer.
-
-Raising the limits also raises the previous patch's bound on the work of
-one Membership Update, twice what refreshing every group the tunnel may
-hold costs. A lookup that misses walks the whole chain of its bucket,
-which averages max_sources / hash_buckets entries, so the cost now
-counts each lookup for that many visits: one at the defaults, 16 at 4096
-sources. The bound is then about 3.0 million bucket, source and chain
-visits at 512 groups and 4096 sources, 25 times the default 120,320. Cap
-it at what one legitimate report can cost. A host splits its report to
-the MTU, so a report names at most mtu / 8 groups, IGMPv3 records being
-the smallest, and at most mtu / 4 sources, which caps the lookups it may
-charge. On a 1500-byte stream link that caps one Update at about 440,000
-visits at the ceilings, 3.7 times the default, above the roughly 357,000
-that the largest legitimate report costs. A gateway sizes its reports to
-its own MTU, not to the relay's, so the cap assumes at least an Ethernet
-link so a relay whose own MTU was lowered does not truncate a legitimate
-refresh. At the defaults that covers all 32 groups: the previous bound
-stays unless that MTU is below 528, which lowers it to no less than the
-60,160 that refreshing 32 groups costs. A report larger than the relay's
-own MTU, from a gateway on a jumbo link to a relay on a standard one,
-has the records past the bound ignored at high limits, as an over-budget
-report already does.
-
-Assisted-by: LLM
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
----
- drivers/net/amt.c        | 68 +++++++++++++++++++++++++++++++++-------
- include/net/amt.h        |  9 ++++++
- include/uapi/linux/amt.h |  8 +++++
- 3 files changed, 73 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 125db76e0..b3e43fc1e 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -2157,6 +2157,15 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
- 		amt_del_group(amt, gnode);
- }
- 
-+/* What one source lookup can cost: a miss walks the whole chain of its
-+ * bucket, which holds max_sources / hash_buckets entries on average once
-+ * the tunnel may hold more sources than the group has buckets.
-+ */
-+static u32 amt_lookup_cost(const struct amt_dev *amt)
-+{
-+	return DIV_ROUND_UP(amt->max_sources, amt->hash_buckets);
-+}
-+
- /* The source-state work one group record can cause: AMT_REC_WALKS passes
-  * over the group's buckets and sources, which add_srcs may grow by nsrcs,
-  * plus AMT_REC_LOOKUPS hash lookups per record source.
-@@ -2164,21 +2173,45 @@ static void amt_igmpv2_leave_handler(struct amt_dev *amt, struct sk_buff *skb,
- static u64 amt_rec_cost(const struct amt_dev *amt, u32 nr_sources, u16 nsrcs)
- {
- 	return (u64)AMT_REC_WALKS * (amt->hash_buckets + nr_sources + nsrcs) +
--	       (u64)AMT_REC_LOOKUPS * nsrcs;
-+	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * nsrcs;
-+}
-+
-+/* The work of a report naming @recs groups, each walked in full, plus two
-+ * passes over every source the tunnel may hold and @lookups source lookups.
-+ */
-+static u64 amt_report_cost(const struct amt_dev *amt, u64 recs, u64 lookups)
-+{
-+	return (u64)AMT_REC_WALKS *
-+	       (recs * amt->hash_buckets + 2 * (u64)amt->max_sources) +
-+	       (u64)AMT_REC_LOOKUPS * amt_lookup_cost(amt) * lookups;
- }
- 
--/* The most work one Membership Update may cause: twice what refreshing
-- * every group the tunnel may hold, with every source, costs.  The packet
-- * length used to be the only bound, and a report that names one full
-- * group many times costs far more than one that refreshes the whole
-- * tunnel.
-+/* The most work one Membership Update may cause.  The packet length used
-+ * to be the only bound, and a report that names one full group many times
-+ * costs far more than one that refreshes the whole tunnel.
-+ *
-+ * Twice what refreshing every group the tunnel may hold costs, but never
-+ * more than a report as large as this device's MTU can legitimately cost:
-+ * a host splits its report to the MTU (RFC 3376 s4.2.16, RFC 3810
-+ * s5.2.15), so one report names at most mtu / 8 groups, IGMPv3 records
-+ * being the smallest, or mtu / 4 sources.  The second bound is what limits
-+ * the work at high IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES; at the
-+ * defaults the first is the smaller, unless the device's MTU is below 528.
-+ * A gateway sizes its reports to its own MTU, not to this device's, so the
-+ * second bound assumes at least an Ethernet link: it never covers fewer
-+ * than min(max_groups, 187) groups.
-  */
- static u64 amt_report_budget(const struct amt_dev *amt)
- {
--	return 2 * ((u64)AMT_REC_WALKS *
--		    ((u64)amt->max_groups * amt->hash_buckets +
--		     2 * amt->max_sources) +
--		    (u64)AMT_REC_LOOKUPS * amt->max_sources);
-+	u64 mtu = max_t(u64, READ_ONCE(amt->dev->mtu), ETH_DATA_LEN);
-+	u64 recs = max_t(u64, READ_ONCE(amt->dev->mtu) /
-+			      sizeof(struct igmpv3_grec),
-+			 min_t(u32, amt->max_groups,
-+			       ETH_DATA_LEN / sizeof(struct igmpv3_grec)));
-+	u64 srcs = min_t(u64, amt->max_sources, mtu / sizeof(__be32));
-+
-+	return min(2 * amt_report_cost(amt, amt->max_groups, amt->max_sources),
-+		   amt_report_cost(amt, recs, srcs));
- }
- 
- static void amt_igmpv3_report_handler(struct amt_dev *amt, struct sk_buff *skb,
-@@ -3599,6 +3632,7 @@ static void amt_link_setup(struct net_device *dev)
- }
- 
- static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
-+	[IFLA_AMT_UNSPEC]	= { .strict_start_type = IFLA_AMT_MAX_GROUPS },
- 	[IFLA_AMT_MODE]		= { .type = NLA_U32 },
- 	[IFLA_AMT_RELAY_PORT]	= { .type = NLA_U16 },
- 	[IFLA_AMT_GATEWAY_PORT]	= { .type = NLA_U16 },
-@@ -3607,6 +3641,8 @@ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
- 	[IFLA_AMT_REMOTE_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
- 	[IFLA_AMT_DISCOVERY_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
- 	[IFLA_AMT_MAX_TUNNELS]	= { .type = NLA_U32 },
-+	[IFLA_AMT_MAX_GROUPS]	= NLA_POLICY_MAX(NLA_U32, AMT_MAX_GROUP_LIMIT),
-+	[IFLA_AMT_MAX_SOURCES]	= NLA_POLICY_MAX(NLA_U32, AMT_MAX_SOURCE_LIMIT),
- };
- 
- static int amt_validate(struct nlattr *tb[], struct nlattr *data[],
-@@ -3673,8 +3709,10 @@ static int amt_newlink(struct net_device *dev,
- 
- 	spin_lock_init(&amt->lock);
- 	seqcount_spinlock_init(&amt->key_seq, &amt->lock);
--	amt->max_groups = AMT_MAX_GROUP;
--	amt->max_sources = AMT_MAX_SOURCE;
-+	amt->max_groups = nla_get_u32_default(data[IFLA_AMT_MAX_GROUPS], 0) ?:
-+			  AMT_MAX_GROUP;
-+	amt->max_sources = nla_get_u32_default(data[IFLA_AMT_MAX_SOURCES], 0) ?:
-+			   AMT_MAX_SOURCE;
- 	amt->hash_buckets = AMT_HSIZE;
- 	amt->nr_tunnels = 0;
- 	get_random_bytes(&amt->hash_seed, sizeof(amt->hash_seed));
-@@ -3790,6 +3828,8 @@ static size_t amt_get_size(const struct net_device *dev)
- 	       nla_total_size(sizeof(__u16)) + /* IFLA_AMT_GATEWAY_PORT */
- 	       nla_total_size(sizeof(__u32)) + /* IFLA_AMT_LINK */
- 	       nla_total_size(sizeof(__u32)) + /* IFLA_MAX_TUNNELS */
-+	       nla_total_size(sizeof(__u32)) + /* IFLA_AMT_MAX_GROUPS */
-+	       nla_total_size(sizeof(__u32)) + /* IFLA_AMT_MAX_SOURCES */
- 	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_DISCOVERY_IP */
- 	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_REMOTE_IP */
- 	       nla_total_size(sizeof(__be32)); /* IFLA_AMT_LOCAL_IP */
-@@ -3820,6 +3860,10 @@ static int amt_fill_info(struct sk_buff *skb, const struct net_device *dev)
- 			goto nla_put_failure;
- 	if (nla_put_u32(skb, IFLA_AMT_MAX_TUNNELS, amt->max_tunnels))
- 		goto nla_put_failure;
-+	if (nla_put_u32(skb, IFLA_AMT_MAX_GROUPS, amt->max_groups))
-+		goto nla_put_failure;
-+	if (nla_put_u32(skb, IFLA_AMT_MAX_SOURCES, amt->max_sources))
-+		goto nla_put_failure;
- 
- 	rcu_read_unlock();
- 	return 0;
-diff --git a/include/net/amt.h b/include/net/amt.h
-index f4ccc871c..f1a2293bf 100644
---- a/include/net/amt.h
-+++ b/include/net/amt.h
-@@ -392,6 +392,15 @@ struct amt_dev {
- #define AMT_GC_KICK		2048
- #define AMT_MAX_GROUP		32
- #define AMT_MAX_SOURCE		128
-+/* Upper bounds for IFLA_AMT_MAX_GROUPS and IFLA_AMT_MAX_SOURCES. Gateways
-+ * drive these allocations: at the bounds one tunnel holds about 2 MiB of
-+ * group nodes (each a kmalloc-4k object with AMT_HSIZE bucket heads) and
-+ * under 1 MiB of source nodes, and max_tunnels multiplies that.  The work
-+ * one Membership Update may cause is bounded separately, by
-+ * amt_report_budget().
-+ */
-+#define AMT_MAX_GROUP_LIMIT	512
-+#define AMT_MAX_SOURCE_LIMIT	4096
- /* Per group record, an upper bound on the passes the mode handlers plus
-  * amt_cleanup_srcs() make over a group's buckets and sources, and on the
-  * hash lookups they make per record source.  The handlers need at most 5
-diff --git a/include/uapi/linux/amt.h b/include/uapi/linux/amt.h
-index 2dccff417..a106d7a07 100644
---- a/include/uapi/linux/amt.h
-+++ b/include/uapi/linux/amt.h
-@@ -54,6 +54,14 @@ enum {
- 	IFLA_AMT_DISCOVERY_IP,
- 	/* This attribute specify number of maximum tunnel. */
- 	IFLA_AMT_MAX_TUNNELS,
-+	/* Maximum number of group records one tunnel may hold.
-+	 * Zero or absent means the default of 32.
-+	 */
-+	IFLA_AMT_MAX_GROUPS,
-+	/* Maximum number of source records one tunnel may hold, counted
-+	 * across all of its groups. Zero or absent means the default of 128.
-+	 */
-+	IFLA_AMT_MAX_SOURCES,
- 	__IFLA_AMT_MAX,
- };
- 
+Konrad
