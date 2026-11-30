@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050700;
-	b=fz3AjSYuNaYRgEq1ey46aM/biG4UubEaaEJic2ozszKLf2yds9IO4F8gdBEVf6La4ML3
-	 dGcl/kmOEGRiHzcDaFI9Y7XV1VOLcuwYI3GZCGGPQWiTQoK4rXVIAsf/JAGES6M18C7R7
-	 rxrmlz4v+FitVgaRW8uAzdlz5tm03D5B8/xduRzGbKmc9y9wPG3WsZiyv+XoEMmJbRzAx
-	 cALci5QCcnCQ/i3n9/bwtNscjDJ5y9reELNOi91lcb/r50fQtW4XPY8QWuPqDu46rpQKS
-	 88RTxAGsdcNwviQOKmd/4ub4eOEnRmcqJuKREJm1XZ36IohJ+g2ypL8bIYCebD0H4Gw==
+	t=1796050703;
+	b=y6PZCVBiB04XOK5WwxzkjaoYKo97js2K9YFQiv3jHKz19epIUnVxC9JXi8pCzvgrp98g
+	 nZ0zbIEB9R9j/LFCAi63RyUSUd/VUY7Er2YJkaeHNhI1EQBSgsZDatN0jJQoVcZQ3WPsh
+	 dKqOFofl7eX0om/a3jeoUWeCiJmh4raB7I9NMKXO07vJYLKplwSkCroIJb2g4rpivkwv4
+	 mzNGACUsp6Lq89ytlYWU4qBpzsOnkpaOkpGiCurw3U7fcLsZHFlVkFQJrEnlzyRAhY/Uh
+	 B/GL966Vl2dnH7dUFV9y/4Zm8MXGOtObbpbJPUIitlmpdGVa6MUlWzMb657fcr2WN+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050700;
-	h=Received:DKIM-Signature:Message-ID:Date:From:To:Subject:In-Reply-To:
-	 References:Cc:Content-Transfer-Encoding;
-	bh=nj72uDZtGr48bdIHCB4RuLlrK6fYA8XX9ElDRBzZ3j0=;
-	b=bt8G8LMGkoJE9BRRodurnMz2xUKkylknby+3OamYtXfgyH8ItHugwDSf7r3FGNaUvK5q
-	 1xfO0UJIWZdQPH1W7IBjCfw1U9q8NAGYjEG4GF9uIotLXBZZm/Vrb1hfffoiXMprTlxxO
-	 Ld0kdpY87HqN1sEoKLeq0TcJMlZ1SzTFQHJ6dtTSXptXjR1IND8QYSTC7icxCn4+r/VxA
-	 7igtlC7WR9qCxwc1hpD9Pnr+eFgaGMi8AIfqrqKx664lztjnZ+/BQdBD3ideNotjRzBg6
-	 q7ZA0emgHVlbqa8hsihX9l5f37K8Z9BYg+y41RtA401KWKgGZHp+yKhQuQZltleQthQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050703;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q7wo853ldcRjtuE10cOilFu+8lA4kjNHA/mmh+uFsmI=;
+	b=JwbqGTVYax7uXOnit81dYlikio3Im8kSQZWJ1jSLmKF4sT2iCNuidG3ZJo8lI1M2h8Gi
+	 APUhwDtYoTL4oLlIJ+H6ZOnxVBP9MD4nTxG0PmXP98+C0UcmPzOmtokPjWK20QxKesZNn
+	 DfxxeAFeGEQdJt2POqdhd+jjdK2ePLA47Z5qOJ7F6fDY2lJTNQeMuA800aKPibJMcozTh
+	 WtswCIzMPN85qOUDgg5DeePfAItK5AnWkSYm4/lhXvYlIX1d7YFlsPv00lwLKtm23S/vY
+	 WFcuPbh8m/KzIGCpGD9PlCc6eG1xPTHItBlVBy+cf3Go0TCVlH6HIRGO1NGmo25VHjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LA5Xy5s/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmLCKwtE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F6A606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:58:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763C0606A339;
+	Mon, 30 Nov 2026 14:58:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LA5Xy5s/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75731F00896;
-	Mon, 30 Nov 2026 14:58:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmLCKwtE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BF31F00897;
+	Mon, 30 Nov 2026 14:58:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050700;
-	bh=nj72uDZtGr48bdIHCB4RuLlrK6fYA8XX9ElDRBzZ3j0=;
-	h=Date:From:To:Subject:In-Reply-To:References:Cc;
-	b=LA5Xy5s/mlQfYzLYLgoNp1qkb7686uh6R89DaDMcxZfRahxNztjVE7kWqobexn6o/
-	 7dX6G2YNDtcflMAuFDpZ+zPY1Pgu4FJNGsL6/P+UmQWTSeooKRjDhHt6rJAgk35oxj
-	 Ltrl1ojWjY9RMYFwOsIyjAJrreVDixajblS8Zy6UUz0pITVR0eY1Io4Kz8tMzkzg1u
-	 hqFf+Ky6K0khl+uFJS6Jcr13V+B1LWG5axr4/TJftPiIMpZhUQPDp9c/sCDot4GAMK
-	 viEP4XJkWylmsfRYImMphB9ARVafDYNYOpPm9pxeFX7JUgSiJLLW1DC3/XeNx+1/VC
-	 NNNwV9Et1G8ag==
-Message-ID: <9c7cc2f32a96a91c6a8484f4f8bcfd3c@kernel.org>
-Date: Mon, 30 Nov 2026 14:58:17 +0000
-From: "Maxime Ripard" <mripard@kernel.org>
-To: =?utf-8?b?SmFuIENsYXXDn2Vu?= <jan.claussen10@web.de>
-Subject: Re: [PATCH v6 4/8] drm/bridge-connector: Pass supported colorspaces
- to the HDMI helpers
-In-Reply-To: <20261121160725.6344-5-jan.claussen10@web.de>
-References: <20261121160725.6344-5-jan.claussen10@web.de>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, "Andrzej
- Hajda" <andrzej.hajda@intel.com>, "David Airlie" <airlied@gmail.com>, "Javier
- Martinez Canillas" <javierm@redhat.com>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Jonas
- Karlman" <jonas@kwiboo.se>, "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime
- Ripard" <mripard@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Robert
- Foss" <rfoss@kernel.org>, "Simona Vetter" <simona@ffwll.ch>, "Thomas
- Zimmermann" <tzimmermann@suse.de>
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796050702;
+	bh=q7wo853ldcRjtuE10cOilFu+8lA4kjNHA/mmh+uFsmI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VmLCKwtE3JMQevmwo20lknkKZRvbqh7rlQpLpnJKWvb24dZ5dLvRpCgA6ud42yAVz
+	 maHRzrJBgmaxXrLWg59doeSNrUOmMPOOQJxlsgYQRaVJs/fYWAuCJGjZGK2Euh30PP
+	 QM7T86vtcmQPuU5LvP+UUk1zJX3XGo2OD/ijjX9kcOFeir+ufYE41htjSBh5j+DvVC
+	 qFL1LMshn3ZEJTnV8HiW3Jj6nPgyFeL/C2xtTlTCPT5TmagsXsaAoB3xU5NYzQO/sm
+	 hrkwr5QduWpGyaBP+i1rLq780RIqmZ9nCHBXC4sgLZTRTnSb/ikzBfkocYEOP69MtF
+	 Sl6/yK3Wqdsww==
+Date: Mon, 30 Nov 2026 14:58:20 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 2/4] mm/slab: handle __GFP_NOFAIL better with prefilled
+ sheaves
+Message-ID: <aw2HygPvtVAnjRZ3@thinkstation>
+References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
+ <20261127-slab-ai-fixes-v1-2-cf13b6be6692@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,17 +59,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-slab-ai-fixes-v1-2-cf13b6be6692@kernel.org>
 
-On Sat, 21 Nov 2026 17:06:56 +0100, Jan Clau=C3=9Fen wrote:
-> Add a supported_colorspaces field to struct drm_bridge so HDMI bridges
-> can declare the colorimetries they support, and pass it on to
-> drmm_connector_hdmi_init() so the colorspace property gets created.
->=20
-> Suggested-by: Javier Martinez Canillas <javierm@redhat.com>
->=20
-> [ ... ]
+On Fri, Nov 27, 2026 at 09:12:31PM +0100, Vlastimil Babka (SUSE) wrote:
+> If a prefilled sheaf is requested with __GFP_NOFAIL in a
+> gfp_pfmemalloc_allowed() context, the following can happen in the
+> initial __GFP_NOMEMALOC attempt.
+> 
+>     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
+>       new_slab()
+>         __alloc_pages_may_oom()
+>           if (gfp_mask & __GFP_NOFAIL)
+>             ALLOC_NO_WATERMARKS   the slab is pfmemalloc
+>       alloc_from_new_slab()       its objects go into the sheaf
+> 
+> So the sheaf should be marked pfmemalloc, but isn't. Fix this by
+> removing __GFP_NOFAIL from the __GFP_NOMEMALLOC attempt.
 
-Acked-by: Maxime Ripard <mripard@kernel.org>
+Hmm the underlying problem here is that slab can't tell if it might be
+allocated from memory reserves or not just by looking at the GFP
+flags?
 
-Thanks!
-Maxime
+We should probably set sheaf->pfmemalloc to true in refill_objects()
+when it ended up allocating a pfmemalloc slab and refilled objects from
+it.
+
+> For consistency, also adjust kmem_cache_return_sheaf() in case somebody
+> would hypothetically call it with __GFP_NOFAIL. Just drop it
+> unconditionally and also add __GFP_NORETRY there to make returns
+> cheaper - in a low memory situation, keeping the sheaf from being
+> flushed isn't a priority.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
+> Cc: <stable@vger.kernel.orG>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
+>  mm/slub.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 5fd148f11efd..20570e4f1795 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -5204,8 +5204,10 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
+>  		return 0;
+>  
+>  	gfp_nomemalloc = gfp | __GFP_NOMEMALLOC;
+> -	if (gfp_pfmemalloc_allowed(gfp))
+> +	if (gfp_pfmemalloc_allowed(gfp)) {
+
+As pointed out by Sashiko gfp_pfmemalloc_allowed could still
+return false with __GFP_NOFAIL. __GFP_NOFAIL is not included in
+__gfp_pfmemalloc_flags() but it _may_ end up setting
+ALLOC_NO_WATERMARKS.
+
+> +		gfp_nomemalloc &= ~__GFP_NOFAIL;
+>  		gfp_nomemalloc |= __GFP_NOWARN;
+> +	}
+>  
+>  	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
+>  
+> @@ -5345,12 +5347,18 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
+>  
+>  	stat(s, SHEAF_RETURN_SLOW);
+>  
+> +	/*
+> +	 * If we end up refilling the sheaf, don't try too hard.
+> +	 */
+> +	gfp &= ~__GFP_NOFAIL;
+> +	gfp |= __GFP_NOMEMALLOC | __GFP_NORETRY | __GFP_NOWARN;
+> +
+>  	/*
+>  	 * If the barn has too many full sheaves or we fail to refill the sheaf,
+>  	 * simply flush and free it.
+>  	 */
+>  	if (!barn || data_race(barn->nr_full) >= MAX_FULL_SHEAVES ||
+> -	    refill_sheaf(s, sheaf, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
+> +	    refill_sheaf(s, sheaf, gfp)) {
+>  		sheaf_flush_unused(s, sheaf);
+>  		free_empty_sheaf(s, sheaf);
+>  		return;
+> 
+> -- 
+> 2.56.1
+> 
+
+-- 
+Cheers,
+Harry / Hyeonggon
