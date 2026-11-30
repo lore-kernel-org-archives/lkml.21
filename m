@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060103;
-	b=OxhK7UkynyzQUR8joCljFA/GKHtSBO1nz0nA/bKQ4z1i5dml09HcdLLvnRMYwZtZIkzi
-	 eOFw91WdcoOsDhZmKNtkl1C6oGYNi2UPyP4bmUjE5mFVK9GYQAgH2XFKOkizWkYTb1hWK
-	 oWUqS1ShS+Gu4Rm1COAGcZjbHPB/Aykp5t6Y2BdBN+GUPqPHLM/cC+Ga7wNUFSiA0uxzg
-	 du4uPttfCno0t6GBBHMfyJMLRPyIla2197eRUhqL4+BlNZyuGMZf3oMHtNG7bdgodFOX5
-	 rfEzN5OWOxASTU/xflRrO/Ajo5eQVmXVPoehsocko9MDqtxHY+MkCaZGakLUPHnwAuA==
+	t=1796060106;
+	b=E/yTvjpbIFBUGd1WFU0AJ3D3hsOsZ8cb57Vjb7gYrFMoCXfQItmYWm1FuOT20swgj9dR
+	 MUT7lPD1gltTcJelA4h2+EiA2Id0eKGis9hqo7Jo3RVMcKX+r5IWHt8GOwTY89iXn0O4R
+	 nPPifo4FR24To6vQLvHZrP1BoYFpDXKytF/b8wl6UHcyiACcTTF+SKJgCPwG4iC6EO1W+
+	 yMVjvR5QTZHbLVqbX3GY9Tebu1fAZ2HLNlSL2rDiVHyuVq8eYb2TBsMGq6ktA9Ad3Uvvp
+	 LLSCJXF+Od0zndEvrF4hsPqxyQUhf7B+oqfHNe46EmWG2XhHrPNX7K8dHKJkXuA9eMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060106;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=q6xsCXh3Edo3yHP608x4QQK5aJkHu1gEW/cnYWfUH0Y=;
-	b=nsmZx87ZprO/xkEB8YMcxarwCkW6QFoIiWP4CTbQiswKiTmMDg85sJ6SMQGk3myITzn9
-	 duHVGUDy+dLzZLob3ViIXry5CQxiooOFG+dIldXuBk56DfZO6oH3qi+eP/Fci2FRNoq6/
-	 odWdQNdoe/DzaDuJyvoaz1QuE4njeD2bwJkaObME78CE4bkc2HIDSV0umDjRRM6mq/jYw
-	 9kAbuOEIUkyNobmGP9jS1W+4oLWpzbxv+k3I9c8MQyxdqIopzznEVFe/TurdPt6nSCelf
-	 DRQIp44RDRU55+XiWbS6r1iJL5rPhreGlZzlltUow9e+qyZ3iy8vg+z+HjS+aF/cYLA==
+	bh=IjHamXUboZwDKftzxIS2pZp9J/noWX2TVerpuxqN8X4=;
+	b=C/DLFI4qaTFhRyZA7BPEI00aK5LGaifJWHVyCSNlAYp4oavfZwZ1SU0gpjbNQjWE54NS
+	 XSI2d7HCwn7vCEuw/7EoMfxYdksDctieDLkwrZdL5wyP2r3MUYadYTZ8coviC56BR8AJA
+	 4eimw9LnIoFbND6wDiCd1Mb0NHeh02dtn++A+/Qv0UDdGqiILtZjvoeQ1XgoF8MrZMExZ
+	 WqauBqJj44AKk9i5mHKclyGaLe45V4vWciDO6dBCe+KXoMt+kNlq2qv+HdJZs3kVaJuhK
+	 H+ajd25Sfqi4RxakQXiU8210mB9Wkl9BfA4x+XpW9WaOK4fKVw8MKXaIXfHSDElrMlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AwD2eHFy;
-	arc=none smtp.remote-ip=91.218.175.1
-Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LQNsRlHJ;
+	arc=none smtp.remote-ip=95.215.58.141
+Received: from mta1.migadu.com (out-141.mta1.migadu.com [95.215.58.141])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A01606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21A01606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8B2606A689
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B8B2606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AwD2eHFy
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LQNsRlHJ
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Xf6FwqTBTwzDWq80cX8utrMecRH7Qvzoi6uT3XIvuKQ=;
+DKIM-Signature: a=rsa-sha256; bh=VLuinDXpBBj99zDJp/SXXhm65yECQlMeElq1t5OeGb0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796060100; v=1; x=1796664900;
- b=AwD2eHFycuVFTfDMDiyd46jBvIh+YTUOnXroXcvsXPznnQKtfp7tqZmZRAlWmSD+WLqGs+Jq
- R7o6cZm1ZmI6yPRiQqtOv99SkEz2KEjgxoFyOLUXQeT21QtPBtU5QveVsYAMFVsW6ppsSRRMCkJ
- kW6XODZ39GDnE544Iq/hKuHA=
+ t=1796060103; v=1; x=1796664903;
+ b=LQNsRlHJxCDjWbblcnSeK9zhC/ZyU7fjdnLS/wm/6nVNxz2L+G6RGStNlxQXdaB68V3EFdDa
+ 4MM9G1OMSXkEfkfw7ubPJiuJ0BMwQvayYDYVlhvW8vvfxKqg+Vt/OLaG/jt/gLm9uv2yj1aLSOQ
+ 7VlL9g/MMIccUG4rQPnpFvIo=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5b1c4136f0b55a03;
-	Mon, 30 Nov 2026 17:34:59 +0000
-X-Mizu-Trace-ID: 5b1c4136f0b55a03
+Received: by smtp.migadu.com with ESMTPS id fdf6257cfc0e6658;
+	Mon, 30 Nov 2026 17:35:02 +0000
+X-Mizu-Trace-ID: fdf6257cfc0e6658
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -64,11 +64,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	Qingye Zhao <zhaoqingye@honor.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 01/11] cgroup: don't lose a task in css_task_iter when a migration fails
-Date: Mon, 30 Nov 2026 09:34:15 -0800
-Message-ID: <20261130173425.4117363-2-shakeel.butt@linux.dev>
+Subject: [PATCH v2 02/11] cgroup: kill a child forked while cgroup.kill runs
+Date: Mon, 30 Nov 2026 09:34:16 -0800
+Message-ID: <20261130173425.4117363-3-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
@@ -83,90 +82,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A cgroup.procs reader can miss a process that never left the cgroup.
-With processes 148, 150 and 151 in src:
+A process forked while cgroup.kill is walking its parent's cgroup can
+survive the kill:
 
-  read one byte of src/cgroup.procs
-  echo 151 > empty/cgroup.procs        fails with ENOSPC
-  read the rest                        "148 150", 151 is missing
+  kill                               fork
+  ----                               ----
+  kill_seq++
+                                     cgroup_can_fork() reads kill_seq
+  iterator returns the parent
+  and moves on
+                                     copy_process() sees no SIGKILL yet
+                                     and commits to the fork
+  send SIGKILL to the parent
+                                     cgroup_post_fork() links the child
+                                     behind the iterator; kill_seq is
+                                     unchanged, so the child lives
 
-Since commit 5ee01f1a7343 ("cgroup: fix race between task migration and
-iteration"), cgroup_migrate_add_task() skips an iterator past a task
-before it moves the task to mg_tasks. If the task was the last one on
-->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks
-next. If the migration then fails, out_release_tset splices mg_tasks
-back onto the tail of ->tasks. The iterator finds mg_tasks empty and
-moves on to the next css_set, so it never returns the task.
+The fork read kill_seq after the kill started, so the check from commit
+b69bb476dee9 ("cgroup: fix race between fork and cgroup.kill") misses it.
+The window is the gap between the iterator step and send_sig(), and
+preemption can stretch it.
 
-Any task walk that doesn't hold cgroup_mutex can miss a task this way.
-cgroup.procs reads are the easiest case, because they keep the iterator
-between reads. A ->can_attach() callback can fail the migration, for
-example cpuset's for a cgroup without CPUs.
+Make kill_seq odd while __cgroup_kill() walks the tasks. Kill the child if
+kill_seq was odd when the fork read it, or if it changed since. A walk that
+ended before the read has already sent SIGKILL to the parent, so the fork
+fails. A walk that starts after the child is linked finds the child.
+CLONE_INTO_CGROUP forks hold cgroup_mutex across both reads, so they always
+see an even, unchanged kill_seq.
 
-Point such an iterator at the first task that is moved back. The
-iterator can then return a task twice, which a migration to a css_set
-it hasn't walked yet can already cause.
+Reproduced in a VM with a sleep between the iterator and send_sig(): the
+child survived in 5 of 5 runs, and in 0 of 5 with this patch.
 
-The selftest added later in this series fails without this patch.
-
-Fixes: 5ee01f1a7343 ("cgroup: fix race between task migration and iteration")
-Reported-by: Tejun Heo <tj@kernel.org>
-Closes: https://lore.kernel.org/r/a6553d7921f3f47b7b890bfd232de644@kernel.org
-Cc: Qingye Zhao <zhaoqingye@honor.com>
-Cc: stable@vger.kernel.org
+Fixes: b69bb476dee9 ("cgroup: fix race between fork and cgroup.kill")
+Cc: stable@vger.kernel.org # v5.14+
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- kernel/cgroup/cgroup.c | 31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ include/linux/cgroup-defs.h |  5 +++--
+ kernel/cgroup/cgroup.c      | 15 ++++++++++++++-
+ 2 files changed, 17 insertions(+), 3 deletions(-)
 
+diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
+index cbfe8937647c..0dae54b033e9 100644
+--- a/include/linux/cgroup-defs.h
++++ b/include/linux/cgroup-defs.h
+@@ -528,8 +528,9 @@ struct cgroup {
+ 	int nr_threaded_children;	/* # of live threaded child cgroups */
+ 
+ 	/*
+-	 * Sequence number for cgroup.kill. Incremented with both cgroup_mutex
+-	 * and css_set_lock held. Readers hold either one.
++	 * Sequence number for cgroup.kill, odd while a kill is walking the
++	 * cgroup's tasks. Incremented with both cgroup_mutex and css_set_lock
++	 * held. Readers hold either one.
+ 	 */
+ 	unsigned int kill_seq;
+ 
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index f6df19241772..a5a7395dc5b8 100644
+index a5a7395dc5b8..0fcd2c1b0da9 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -865,6 +865,35 @@ static void css_set_skip_task_iters(struct css_set *cset,
- 		css_task_iter_skip(it, task);
+@@ -4329,6 +4329,14 @@ static void __cgroup_kill(struct cgroup *cgrp)
+ 
+ 	lockdep_assert_held(&cgroup_mutex);
+ 
++	/*
++	 * kill_seq is odd while this walk is in progress.  The walk can signal
++	 * a forking parent after copy_process() passed its
++	 * fatal_signal_pending() check, and can pass the parent before the
++	 * child is linked.  cgroup_post_fork() therefore kills the child if
++	 * kill_seq was odd when cgroup_css_set_fork() sampled it, or if it
++	 * changed since.
++	 */
+ 	spin_lock_irq(&css_set_lock);
+ 	cgrp->kill_seq++;
+ 	spin_unlock_irq(&css_set_lock);
+@@ -4346,6 +4354,10 @@ static void __cgroup_kill(struct cgroup *cgrp)
+ 		send_sig(SIGKILL, task, 0);
+ 	}
+ 	css_task_iter_end(&it);
++
++	spin_lock_irq(&css_set_lock);
++	cgrp->kill_seq++;
++	spin_unlock_irq(&css_set_lock);
  }
  
-+/**
-+ * css_set_splice_mg_tasks - move the tasks on a css_set's mg_tasks to its tasks
-+ * @cset: css_set of interest
-+ *
-+ * The tasks go to the tail of @cset->tasks.  An iterator that is done with
-+ * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
-+ * This happens when cgroup_migrate_add_task() skipped the iterator past the
-+ * last task on @cset->tasks and the migration then failed.  Point such an
-+ * iterator at the first task that is moved.  It may return tasks that it
-+ * returned before, as it may when a task migrates to a css_set it hasn't
-+ * walked yet.
-+ */
-+static void css_set_splice_mg_tasks(struct css_set *cset)
-+{
-+	struct css_task_iter *it;
-+
-+	lockdep_assert_held(&css_set_lock);
-+
-+	if (list_empty(&cset->mg_tasks))
-+		return;
-+
-+	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
-+	list_for_each_entry(it, &cset->task_iters, iters_node)
-+		if (it->task_pos == &cset->tasks)
-+			it->task_pos = cset->mg_tasks.next;
-+
-+	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
-+}
-+
- /**
-  * css_set_move_task - move a task from one css_set to another
-  * @task: task being moved
-@@ -2851,7 +2880,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
- 	spin_lock_irq(&css_set_lock);
- 	list_splice_init(&tset->dst_csets, &tset->src_csets);
- 	list_for_each_entry_safe(cset, tmp_cset, &tset->src_csets, mg_node) {
--		list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
-+		css_set_splice_mg_tasks(cset);
- 		list_del_init(&cset->mg_node);
+ static void cgroup_kill(struct cgroup *cgrp)
+@@ -7208,7 +7220,8 @@ void cgroup_post_fork(struct task_struct *child,
+ 		 * child down right after we finished preparing it for
+ 		 * userspace.
+ 		 */
+-		kill = kargs->kill_seq != cgrp_kill_seq;
++		kill = kargs->kill_seq != cgrp_kill_seq ||
++		       (kargs->kill_seq & 1);
  	}
+ 
  	spin_unlock_irq(&css_set_lock);
 -- 
 2.53.1-Meta
