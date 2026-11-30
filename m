@@ -1,64 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020788;
-	b=zeaDq+kQZkkPEQaf4EbrjQ3Mcz0UXTXBAqjeJKEgTbmxRPqPUXniOvPoRBjuzYzDs7oz
-	 FF9f8HAvJnnGCv2fwfEfOmRnvT0l+zBDgDwnB8o6wnf6LrqMwJYUHVtDczzc3OG3y6Af3
-	 b9LjrQ81lePLHH4HunbNcq91R2YbTJhRbZjPLluDvxKLIw1v8AOVB1WrCSUkg7cNcHOMC
-	 aLxmK9Vja1hkgveYS1QkgiM69nGuVHm/SZk33nXWJchrtfIGrhhC2LQBNv7TedaeqK8ja
-	 TYikGToHGwUJVFKd6ljgE4e/GgZFBEgUIzeRXFzF+ENxzdL8SK6btbx+4sqUER+WZ8w==
+	t=1796020865;
+	b=ozvCog5rdOPS7qOxHodOuWZcnQEZmbslw0dvadUhP8vIXVl+A+UtRn/lx4aK9ZfN8SMS
+	 VKEA1byyUFQ12w4d3JsoGgbyYmdkphEUjYCmdOAUovlpM4vd78wwTX4m8v1T1fken1gf0
+	 CTTFoQOtnqELs7XktseZ60ySAUCjv48ki6aCf7U+tlk3UGNhAsuS3cJWDlrMkd87xkSzi
+	 YReiKsJK+bfPje4Or03wP7yRNy8V2+PSa9pcSKLjtZQV/JbNVi6tMFmzjgzX3obsxSWcL
+	 xK2XB55z85MdugW3FWzoenpGvzxIEqr8H/C1OHZP0pE6cO588ppnRYnwm5duRlkA/5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020788;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vM1wTjSZMGkLE+IssdfDk20671X/HlMB13nzXF9dK0Q=;
-	b=JlJsjXgFZKgFQSx2/owqzip+Clog9xgDmsgBt3aDLgjVvGaRh+H2P92c578ZASDnAi+I
-	 DSWcNsxo+aBGsgiiAr0VFKaEDLRbjf9x6qVP9R/GEiDwK7bSzN+7oZW6UsR0YctB6E8vm
-	 PL7L+gjdXZ/Dua6Xadruy2OErjvMaRiTDW8fQbaxrEKupiqvorTgli3RPGNWfnjQhws8V
-	 bxpU83C9sBevMuhlLEr2bef/+vAjWpr1RODHpkEddPgWr84ap0TsR5sVH3q1iJNzo+Zt/
-	 ptQbseLo9aSBUPl84URQvgMp/8SEVtcFtPhAXYqWbtJ4nuGSxU1u8yv5K3eQrO+UtEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ln7+I01XDCbIwuTno9y44ZBG0wYcRzyohoMRIqNf3Hg=;
+	b=se4NCVkMqMAfLrKdCVACt4CU+EKyAGL/Ok9HWICU57zKCLTj6J6ZSsSGEeW8NNTqgob1
+	 l6TfZ8b/vGtlzxhvT757BONreTTpfJz9ybEtItS+10daTDe0gQrH6AIndm2zZxhTVHluU
+	 XgamR39JxXl4fggJH0p1sDBkmVwGpCZ3ZpZxglyqbj6YAmyUOJoxGtnJQdm42A5Kv4Pnu
+	 zKbrBzfCokuJir38IcwNhk4wly/WG5fCBURbha5d14PE8iJ/bNZBpz1741ow07xqvvxcE
+	 fDo72cE4Yw2Fx8+mR1FBRuS35ed7dfA7uxCZPGFBmC/DXnLsy3VZh00B7imgg6i3elA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=tlUsNheG;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=blockcast.net;
+	spf=pass smtp.mailfrom=blockcast.net;
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=tsvmWmfJ;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96D1606A32D;
-	Mon, 30 Nov 2026 06:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96D1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3D8606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F3D8606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=tlUsNheG
-Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 292234DC;
-	Mon, 30 Nov 2026 07:37:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796020628;
-	bh=I155gyXR1iXamCaFDUPUu6yFBAmsMJ0GAIjl8Vq+58k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=tlUsNheG6XL//vNcuh/UNJE7oYVDL8xskuHdqQu64vW0uj5SGM9BpfHgOfeRo7zal
-	 2g8326zi+cmCDwTxN8hXckErF/IMBU7O5ay4Slzoav2K0CbVVrBs5A/4fFXD/88rRd
-	 Ji+Yt9JcJZ172govDwf4r/lzrO6xG+F9l4zzZWZE=
-Date: Mon, 30 Nov 2026 15:39:40 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Bui Duc Phuc <phucduc.bui@gmail.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when
- LCDC is stopped
-Message-ID: <20261130063940.GC24781@killaraus.ideasonboard.com>
-References: <20260707093004.987846-1-phucduc.bui@gmail.com>
- <avRbEGoPh3bqR93f@ninjato>
- <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=tsvmWmfJ
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b3ada81853so10101329c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:41:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blockcast.net; s=google; t=1796020864; x=1796625664; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ln7+I01XDCbIwuTno9y44ZBG0wYcRzyohoMRIqNf3Hg=;
+        b=tsvmWmfJiKsu+iQkk9D2/lVoFPYuTzPnfOGQLF1xFfiRtJmfJRjbVOXoKiv2lH8v9J
+         USTIkb5bGE6J+mg49N8j3L3jrksFb4WFRH2JSdtrNoOZAfxxIGA9bxy5/BwaMpBMHx23
+         tsZe1YjlO9bs3bX9VyiPtua8wOmxP52WezVxboWqusX+56mZ2EN5nh3kh39+Lqxv+O5X
+         hKsniVEBpoUhxoibbsByfh7ur7++sVIM3zvo9jkpeoV9dExloi79uTsmULclDUZ1rcpc
+         LgU3May2ivByEX/AI336wbeqGJkWslQ0JePNJSEE9AI+QUcnp76Y4BcE9lL58nxbTE5e
+         1Gfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796020864; x=1796625664;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ln7+I01XDCbIwuTno9y44ZBG0wYcRzyohoMRIqNf3Hg=;
+        b=jZ6gIDWG1Gfv7+TTMd0VtxNmfmKZT3OqC+JHvY4uC2Aczyl1as48q60P5BhkYZjEYE
+         ZQAKokHODj/FgUzHPEWaxJNllWD8O8pEGJIPrBZ22lNTD2hABhNbVgbr4BII4H3pBhiL
+         7QFt9apOq0ksYryBbl+9sghGwokEcWdcpdND9yBuBxXa2iT3/5T+MEYrA+tbg/uMaR1A
+         ObWa1xKqOD4gtqjcIlM+7RVf18j1Yuqag9Hb4dmU/iKzDtTm/rOTkb1KoNqPj3oEbYfU
+         UmWt/w8gnWvuIgeVcup9wnUGv1VoattfpAoNP0IU9BbrAokbBajOjaLgmrgl9AT28I5L
+         EnYQ==
+X-Forwarded-Encrypted: i=1; AL+hErG5cvC0t0knHwxBijsUt09Wo7G0XRXRJtUbceEMbQyZgB2Ubs40zvKqzPNQysLe2VrlnmIhu9pIZv+xGyE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+iximRc1Ylspo2wp22j+B1Q7zufBRoZ6kU5J8HngkN+TVfM99
+	nlkA2I+8oHtEbAVgzFXBXtshp/FQw0TvvbY8Y5y/RkSl5nn5ORCqt/b8zq4w0RN+NXU=
+X-Gm-Gg: AZFdTZfDAzfYDuls51HROm/qxUFQT2zXvIKE3PRHKJLtRHhFafn1YdcYcITJ+smLXKu
+	q7jdhMwsSqwd4YfLm4KC32YbUp78ah1hXdoB4YZtpHGtWxp7NDXV/jZ0tamt/uerSzGHxMfnxRk
+	9PVyZeCgfJZpxePZYNil2RXhs9AAztX6eOI3vx8rj5p4ulGNMbZcyDU5yjq5rGzQDDPKVFlYz3Q
+	hU7SvbFVBxxt9DyDmE3SzHvlI7m8idyFnIMc8Iou5zHClBxPaWQyGqsD9eO8HD6V7ShiYGXB0U/
+	XcT8y0NYBNO5n7LgUD8kwBjh5X/PHPmbdN0b1DnQcXg9s9PauW/BkRF3b8nnMVSjK0VeyuhqMsu
+	LIcdKgbqy48THwC0Xmn70TRcJNETVcejnGxozS90x7Rh/PSiz1bNyA6p0JOH9HqqXHJfWIXF9u2
+	0HqoyZneblcp3e7LP1mOT/fysrggRZXR8FFwOy/mbBA0NbuWh5zbPbfIgIObs98xUKLzR/ndZUO
+	uwqElLZpoExRjBxxq7viMumscb543uQYQW68eRE1XIjkzKJRE9PHMChFDl2+DnBM2zlcxxgLWbv
+	57ih4ontOAj4xGhdTcRDquGVYTuB+AccFQO6vvO8IG5tOsXJ7oOWdSB2ZyHVfGd9pQiE0hd5deb
+	8RSfoUll/1OyHPW2uvxx12tV8hz4duFCz0plT6PlJj7KV6+0s
+X-Received: by 2002:a05:7022:28a:b0:18d:5988:8d3 with SMTP id a92af1059eb24-1b5567c1243mr32144773c88.3.1796020864369;
+        Sun, 29 Nov 2026 22:41:04 -0800 (PST)
+Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm75477207c88.8.2026.11.29.22.41.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:41:03 -0800 (PST)
+From: Omar Ramadan <omar@blockcast.net>
+To: netdev-bot+sashiko@kernel.org
+Cc: ap420073@gmail.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	willemb@google.com
+Subject: Re: [PATCH net-next v4 02/12] amt: send the Relay Advertisement over IPv6
+Date: Mon, 30 Nov 2026 06:41:00 +0000
+Message-ID: <20261130064101.1857363-1-omar@blockcast.net>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179601051051.3146.13369414407667117379@kernel.org>
+References: <20261129034652.1853485-3-omar@blockcast.net> <179601051051.3146.13369414407667117379@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,64 +108,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
 
-On Sat, Nov 28, 2026 at 10:27:05AM +0700, Bui Duc Phuc wrote:
-> On Wed, Nov 11, 2026 at 7:09 PM Wolfram Sang wrote:
-> > On Tue, Jul 07, 2026 at 04:30:04PM +0700, phucduc.bui@gmail.com wrote:
-> > > From: bui duc phuc <phucduc.bui@gmail.com>
-> > >
-> > > The LCDC on R8A7740 may show a completely white screen after resuming
-> > > from suspend (s2idle or s2ram).
-> > >
-> > > After resume, both Set A and Set B registers are reset to 0. As the
-> > > Frame End interrupt is not generated while the controller is stopped
-> > > (DO=0), the hardware register switching mechanism is not triggered.
-> > > Consequently, Set A remains at 0x00000000 even though a valid Start
-> > > Address is written to Set B, resulting in a white screen.
-> > >
-> > > This is a timing-dependent race condition. In some configurations,
-> > > debug options slow down the resume path enough for a Frame End
-> > > interrupt to occur, which can mask the issue.
-> > >
-> > > Fix this by priming both register sets with the Start Address while the
-> > > controller is stopped, ensuring a valid base address is available
-> > > immediately after resume.
-> > >
-> > > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> > > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> > > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-> > > ---
-> > >
-> > > Note:
-> > > It was originally posted in March and has already received both
-> > > Reviewed-by and Tested-by tags. I'm resending it to bring it back
-> > > to attention in case it was overlooked.
-> > >
-> > > Changes in v4:
-> > >  - No functional changes.
-> > >  - Resend.
-> >
-> > Still not upstream? Who is the person to pick this up? This is a
-> > valuable fix we surely want to have.
-> 
-> This issue had been around for over 10 years, and it took me two
-> weeks to track it down and fix it. It's also been about eight months
-> since I sent the v1 patch in March.
-> Hopefully, the relevant maintainer will consider picking it up.
+On Mon, 30 Nov 2026 03:48:30 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Will a Discovery whose outer IPv6 source is one of the relay's own
+> addresses still be answered here?
 
-Geert, I've assumed you would push the patch, was that an incorrect
-assumption ?
+Yes, and that is a real gap. IPv6 input drops only a loopback or a
+multicast source (ip6_rcv_core()), while IPv4 refuses a source that is
+one of the host's own addresses as a martian when it comes in from the
+wire, since accept_local is 0. A Discovery from one of the relay's
+addresses to another of them gets an Advertisement sent to that address
+over lo, with the sender's nonce and port, so the IPv4 path never
+answers itself that way.
 
-I've just noticed I'm still listed as maintainer for the shmobile-lcdc
-driver. As I haven't worked on it for a long while (and I'm not even
-sure if I have functional hardware to test it), I'd like to retire and
-leave you as sole maintainer. Would that be OK ?
+> Would it make sense to drop a Discovery whose outer source is a local
+> address, for example with ipv6_chk_addr()? At minimum, could a
+> Discovery with saddr equal to daddr be dropped?
+
+v5 drops it, in amt_rcv() of 8/12 rather than in the Discovery handler:
+a relay drops any packet whose outer source is an address that
+ipv6_chk_addr() finds on a device of the namespace, before it parses the
+message. That also covers a Request, whose Membership Query goes to the
+same kind of source, and an Update. An address on a VRF slave or a
+tentative one is not found. A packet that arrives over lo is not
+dropped, because it comes from the host itself and IPv4 accepts it too,
+so a gateway on the relay's host still reaches its relay. The Discovery
+handler's own checks are unchanged. 11/12 sends such a Discovery in from
+the wire, from a namespace that holds the relay's address on its lo
+only, and fails unless the relay counts it in rx_dropped and nothing
+answers on lo; the same Discovery over lo is answered.
+
+I will send v5.
+
+pw-bot: cr
 
 -- 
-Regards,
-
-Laurent Pinchart
+Omar
