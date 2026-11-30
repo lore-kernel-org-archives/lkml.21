@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079376;
-	b=XMDd/8S8nru7IRbJaxjUmOWNNirABg9mbBVMYo+4SycCVuEuY3OwQdxnXz3f+LBwuVOa
-	 x1aXah6EqNEnO7WvvedKPxg8qlENlos+WvORdwAtGJp7kWekMiTa1tpRdZlWxNRWMlOt2
-	 zboXAcTchpoxQnAfQgyqEmSsWlX4maw9PHgzRNXpz16fqNtiWdLSt9TzsQUyj52uAswMP
-	 HdeWcal3R9yTMFlJdRxg2y75WsvDoFwW6SVuyPbIYQYz0Q0f3iRP6VtISJshov8KMHYcj
-	 /4Cy+hZxzLVkqIOOp7l3+u6nm2cyjKBNlkK13MHv5MJspLDPwIKQ/8lSalUSW22saXw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-	b=PxGfStTUjFrN1l7gOBJlSY+Ghfvwt3TfYlqZGEFgzMncC3lL3ClbEqbxIO3oighH7DX2
-	 4YWOnyncQBgTuqg6xMbty/x2HnfHBXioZV71jikLyWZ30Go1SO2oNzleB5ZIJF93cJ50o
-	 lYw7chz5PU0ho7COozX28U9CLWOKzTTX2ilIjMyS1Zq7tBPDfdRVtbOC4sGSfAyLJhxEu
-	 Ir4W7QxEWcN09mMdPWKAYn6nGKO7BMC4n2J6oFQu32RCjMkkR7j9BXiX/dlz0I7OD6mTN
-	 mdK8xpBhFcblpkhTSkX+tTPI3emIY03q25Aq0Th+W/LYmEcaC23H5BRYDfkTk29OVDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ASl7w6wF;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796079451;
+	b=qXrIFq8F67+n+ILc6H6MTBuRIfvcJOKcjmV/vFaoo+IqongDWoreIfM9zsI43EYF1QGb
+	 BJ3rwf9Nn5SRpKmlGatbFX2TPzfR5GYeV+6qtWnI2lRt7GXaXqWB4QOmlNe4/ikf57dOj
+	 T8HFa7+dKSB8YNeBmD2EoickEZfMTWG7mTC1Kz8xrokBoNvra3+DdI+/3MmYcxwdU1HT+
+	 m4MSQ72euP0ahxqUumaS/ccsckpmUKd93WFxmIsgOWCOK055bIu7k6ZV7XfG53QweRCHx
+	 hhdU0clAFWXAZwgxn8/G0vmFAMZ+VrKk6WmX8qx4+h/YhIMIt61+cIzG610RyYb2vFw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079451;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=C2RAOGgHAk4JtYMmKT5AYbtzU96S69COfO2OaEMpmX4=;
+	b=qbqE9hyykNTsl3odj6trJ/Bqlo9hEt/FRkKtjNeZDZzNMgbBn7VBEcp2DPGbARtRc41N
+	 zQ7LbFFjx1a2HRLQHppYOnubEJNOIq3L5fcO1DqPTWHfjoB8lG+3I3S/YqzacPTFSKFzg
+	 vLWDnJQZ5go+EeqQ06isR+OXyp+pHHcTmZyYXKouCN9QVwZyXdpjtGZRymRMXyvDaNL1l
+	 tk2nm3WlOt6Qu4RWh81A3b0ahszVOYIP9CZp53dZPfVTCnHbo+Fui14/M1d/8ZoI+jTLR
+	 OXp9231cgVPeem8hITSC5I5EZlS0ARlbw+Esjqv6cvedMyY12/qgE+85IDv9hwTr3Sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ich1Pvr2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1DA606A329;
+	Mon, 30 Nov 2026 22:57:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ich1Pvr2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796079451;
+	b=q4KIEWCAHJr9LV5JuG+wX3ACEeoesO81Cd5Jza/ojiJV4KcXfbl41wgCvlZ9kwrS5Hnu
+	 dk6OHr6hRRed83VzJzMg3vJrxvd9n1SPBCNotI4MgEN/uf/2s9gUcW2tylLyvr6Xwhylp
+	 Cg5ggnV3q+hAU0Zqq4W4cqRPUpvebrLqcw2i5btMcJ4NcMSNeGoKuleOVg9AwznNQ3UhZ
+	 iMgqe+3zE/U72ohnpT4a9nT6GaINnIDvIelGLaoHqz4QL+JpOTJKBusrmqCW5j+e6rciJ
+	 94NKyIfwbc25tdUnhm98SXzqY2LpOy5nieiCOmkh+e5dNo9nJDO0xd3XtIvr12uohmQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796079451;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=C2RAOGgHAk4JtYMmKT5AYbtzU96S69COfO2OaEMpmX4=;
+	b=KCXqrPSa1E4YyONciFRHctSScE8LgUqB/tldXJ0u5BtgXxfhrAHEv4KCndk7VDSIL9tK
+	 oFS3EgEW5btKQlhLgypEIuhg+m5I5zGDu/lXpgF8QO8wDTnJCLArQmJ8JKxflgQO3D8ls
+	 LzT9xMg6XH3N5siVmYh6E+5eZ5x3+5jrWgt9C5epc5CRuSVdhBfludtvqM88nCexoBrFg
+	 9b/4Rof/SITFlBIA5nHcgKwPP5BbCvdlNAPaJBaqYubBi7ZOgtNeGj9AX6myDa3oljQYs
+	 6GLc1eQUfcswmbHdbIXaKsO3zfzjO26a7CZDxHNdp/La9zwn8+XOrfkl77E8Xx26g3w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474A4606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ASl7w6wF
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be4fea434bso10380187e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:56:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796079374; x=1796684174; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-        b=ASl7w6wFO970a3mBcNv0wfKcnTe/FnbBLqptUWvqxLXaphnajtjs8h4pVden/+LPL2
-         1ntjM96oqf8KQcxQ1EDsIhUzOqSCFWGJuHgmqjvxkduqn59DaPK19hN48dYMgb8GiJFa
-         wkraHCF5wrIIDjc6sKomVNS7hyTOtRsCfdgSs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079374; x=1796684174;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cvFFBw9NUma12KRsntRKDApMgb7jme1dvWgXG2E1sUQ=;
-        b=tBjlWcLZ8Of4ttUbsHWRv3dMKXnixe2STBGoCpV5BGQO7ie5Owqw6h8drvREhulXrG
-         int4458QKb9r26q/YiSKFsgNREw147hoHg+HrLlyCrW3lY0IZwL+7+wJaY0rRBAMvkpB
-         V2tqbTa4dqPtQh6gTFokR7r8Wu0/fHSaoH1mITIxsAj/ngGuftr+9a7HpnrTntKJNhjz
-         Re3sb+XhZXPgSmF/wMdy2XV5Lw5lzuxesiOsI0yU+XNCufFXWwDfHYuePRLRNIWV0wVu
-         F3gzUSheT6CW8RIlqkM8wwq+1rpf/J3vx0us8u2sTVFv16GfbGdX9XCYAu5ZDvFwToYv
-         JtYA==
-X-Forwarded-Encrypted: i=1; AL+hErFAVkAJqjOb94l6M8ieEo4gI8EzJi0Ta/J+zwX6hDKCRH8DukRiT82EFQO5uvodF0U2XUVOoZ1B4dIrZ/c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xl4/gDg7TfBf6/5tAwTezqSfWd5PhH4WdMG7CRvLXlW3zSvOY
-	FZjT9EOeGT/CtD2wTL+H+qBWsrxQRGh0CfW/3kknKiW3m2GdonM0k/MBNlWz4paShMIfqm4GpRZ
-	ImVHwm2ra
-X-Gm-Gg: AZFdTZfTaN+Qq71xeX9JkFVKsWB5Cm9kBZsyM6te2VDl0kz6Z8nLTgqKUA37OzuUsf+
-	cT1UTAu7rlppuxg43J2uC4qoOVUTYl+Cloi4mQhVFvDsDvvcyXn0NXrIvYpeU6XyXCnF3ZAsf6O
-	4iwvGeHvPvRMacCZthDuX4CZtyc1cXCQTh9FDPpq0JhIYzLWvmv8uPaF0vu1bDcONpq9m3v8KpH
-	os3Gu9D00x+fvkAnK3BSykXYLVryvNb53QaOslZqJKZLIWm07MezSVb8SPjoVWZQ90h196qIV4x
-	RZ18KR8yzf0PQEdZ6b42m+s0tb+SdRjxbo/NN74dhcms9N1M8MjFTe7Sm5cA/Y0fA9NTO5aRXiM
-	zXOOH7NzY4Y6GFPfKan4TLn/xApPTMnWZkJi1am0ixGziO/609aWJrd2BiVr2sx1/E+GJAkMKrT
-	EuKiybRTd7QVr6oMdxM2LUokiVj9MOZMgxEqL3FBrLPEMwt8HYYR6iDITU+w2TnH1cOs6CjXPM+
-	YxE6lPDpL6JQ2LCevgAGUvfY8IwGm6ShoTZP8ydfbXgboXbitxQGegjveXAoZkfKfV8jK9xuFAH
-	BuUiMsrIZYW+7gVHMvLoQ6q7xU9I2Ij3yDSBbj7OpeUiRY1PLqqar2sXkzBA5oMVFk6f
-X-Received: by 2002:a05:6512:2522:b0:5bf:c94d:4b49 with SMTP id 2adb3069b0e04-5c1b7bcaf55mr9303496e87.12.1796079374553;
-        Mon, 30 Nov 2026 14:56:14 -0800 (PST)
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com. [209.85.167.48])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd04327bsm8727226e87.51.2026.11.30.14.56.14
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:56:14 -0800 (PST)
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be4fea434bso10380183e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:56:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHBwk2EKGS0tj+tP9Q/BZPJgE6xBHOZFwibM/qE25Y6BM8Zf2gjHcm8cJEZWoitMC4k9dgY2lQdHtlGG3Q=@vger.kernel.org
-X-Received: by 2002:a05:6000:3113:b0:499:527f:ce55 with SMTP id
- ffacd0b85a97d-4aa5ab78750mr87878471f8f.27.1796078911753; Mon, 30 Nov 2026
- 14:48:31 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id C38931F00923;
+	Mon, 30 Nov 2026 22:57:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079451;
+	bh=C2RAOGgHAk4JtYMmKT5AYbtzU96S69COfO2OaEMpmX4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ich1Pvr2HFyHIgP34Lee4otBmmcQVOKNDv2/swac8WKaCChnpgsxK/4Ntd/+NesLP
+	 xU1JMHn1IMeJstTpa62J+vD8UGL5xaVybyuJxZMuK01WY4Bz5VbhQ/uYNEw7FO7NUp
+	 4LTT/ycEaoSeuxU6P5E9pZvxryfJEUnbOjvxpQ3XAH3xZOLr6nD3R6A0T6UbWFXeAr
+	 93T8OSTZfXEjmLjiSBq6R7IjOwU8hQTeBQ7IGol0lFIwBnU8KidGfkUs+iwUFEEkMa
+	 KCyIz6oNoVzdYlUWZaVLO5RHinDEz2/s3kkMfYrc957OOdFvRrOQuK3tJJbaJ3trRW
+	 sqvehN5Zol49Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4B4AE4EAE6;
+	Mon, 30 Nov 2026 22:57:20 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:57:17 +0400
+Subject: [PATCH 1/2] serial: pic32_uart: do not free an IRQ that failed to
+ be requested
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,76 +83,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261113210918.356261-1-dianders@chromium.org>
- <20261113130858.RFC.v2.5.I1683fb18dd1cb29680af5efb2c2d3c3f539af0f4@changeid> <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
-In-Reply-To: <c3ebad86-3421-4941-bf64-e400dc8f14eb@oss.qualcomm.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 30 Nov 2026 14:48:20 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-X-Gm-Features: Aa3M54oVtwFpV1BjmhnosWdZKgkOLNAKOr7D5qThX-H3WY7nrZl05pl_ud2TjQU
-Message-ID: <CAD=FV=WJ_JxYQzG9xheoUdfOV80fC=AcWsu3CTAN-FTfc_YFPA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 5/5] arm64: dts: qcom: sc7180: Add
- sc7180-trogdor.fitconfig FIT config file
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Michal Simek <michal.simek@amd.com>
-Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Julius Werner <jwerner@chromium.org>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
-	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
-	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
-	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	cros-qcom-dts-watchers@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-v02-v1-1-3d50322ceb25@mbzuai.ac.ae>
+References: <20261201-s2p-v02-v1-0-3d50322ceb25@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-v02-v1-0-3d50322ceb25@mbzuai.ac.ae>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Alan Cox <alan@linux.intel.com>, 
+ Joshua Henderson <joshua.henderson@microchip.com>, 
+ Ralf Baechle <ralf@linux-mips.org>, 
+ Andrei Pistirica <andrei.pistirica@microchip.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079439; l=1870;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=yG4erdoRW+uompUnGP01KJtFw8Ymx1HfL0tKStlh7qI=;
+ b=SJo9ZtxL2d8P18AJy3LKbloyUtNXbISU4f+rFDC6XngSQr+Efsa4WyPxFUv6W9x7zhVKkIwC8
+ 7dooTYcXv1rDmDqCOMwaKP3UY8NiWjWS93UmfMFoDpf9PY0vkHE0K5U
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Konrad,
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-On Fri, Nov 27, 2026 at 4:13=E2=80=AFAM Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com> wrote:
->
-> On 11/13/26 10:09 PM, Douglas Anderson wrote:
-> > Add a FIT configuration file (`sc7180-trogdor.fitconfig`) listing the
-> > SC7180 Trogdor family board DTBs, allowing the LZ4-compressed Trogdor
-> > FIT image to be built with:
-> >
-> >   make \
-> >     FIT_CONFIG=3Dqcom/sc7180-trogdor.fitconfig \
-> >     FIT_COMPRESSION=3Dlz4 \
-> >     FIT_FACTOR_DTBS=3D1 \
-> >     image.fit
-> >
-> > Having an in-tree `.fitconfig` configuration file for Trogdor produces =
-a
-> > FIT image matching what downstream ChromeOS build scripts
-> > programmatically generate, makes it easy to use `fdtfactor` on the
-> > Trogdor kernel image, serves as a template for future Chromebooks (whic=
-h
-> > could encode board/SKU matching metadata in configuration match subnode=
-s
-> > rather than combinatorial `compatible` strings), and helps community
-> > users building upstream kernels for `sc7180-trogdor` devices.
-> >
-> > Signed-off-by: Douglas Anderson <dianders@chromium.org>
-> > ---
->
-> Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+When one of the three request_irq() calls in pic32_uart_startup()
+fails, the error path jumps to the label that frees that same IRQ:
+out_f after the fault IRQ, out_r after the RX IRQ and out_t after the
+TX IRQ. free_irq() then finds no action for the port and warns
+"Trying to free already-free IRQ".
 
-Thanks for the Ack! One thing I just realized is that I messed up and
-totally disregarded Michal's feedback from v1 [1], where he said:
+Jump past the free_irq() of the IRQ that was not requested and only
+free its name.
 
-> I would consider in this case to put it to any folder. There are a lot of
-> dts/dtsi/dtso files in qcom folder. That having subfolder would be IMHO b=
-etter
-> structure.
+Fixes: 157b9394709e ("serial: pic32_uart: Add PIC32 UART driver")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+ drivers/tty/serial/pic32_uart.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-I don't have a strong opinion either way. Do you? If I put it in a
-sub-folder, do you have an opinion of what you'd like it called?
+diff --git a/drivers/tty/serial/pic32_uart.c b/drivers/tty/serial/pic32_uart.c
+index a645b646bf8d..6c8874e50fa4 100644
+--- a/drivers/tty/serial/pic32_uart.c
++++ b/drivers/tty/serial/pic32_uart.c
+@@ -498,7 +498,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_fault, ret,
+ 			pic32_uart_type(port));
+-		goto out_f;
++		goto out_f_name;
+ 	}
+ 
+ 	sport->irq_rx_name = kasprintf(GFP_KERNEL, "%s%d-rx",
+@@ -516,7 +516,7 @@ static int pic32_uart_startup(struct uart_port *port)
+ 		dev_err(port->dev, "%s: request irq(%d) err! ret:%d name:%s\n",
+ 			__func__, sport->irq_rx, ret,
+ 			pic32_uart_type(port));
+-		goto out_r;
++		goto out_r_name;
+ 	}
+ 
+ 	sport->irq_tx_name = kasprintf(GFP_KERNEL, "%s%d-tx",
+@@ -557,13 +557,14 @@ static int pic32_uart_startup(struct uart_port *port)
+ 	return 0;
+ 
+ out_t:
+-	free_irq(sport->irq_tx, port);
+ 	kfree(sport->irq_tx_name);
+ out_r:
+ 	free_irq(sport->irq_rx, port);
++out_r_name:
+ 	kfree(sport->irq_rx_name);
+ out_f:
+ 	free_irq(sport->irq_fault, port);
++out_f_name:
+ 	kfree(sport->irq_fault_name);
+ out_disable_clk:
+ 	clk_disable_unprepare(sport->clk);
 
-Thanks!
+-- 
+Git-157)
 
 
-[1] https://lore.kernel.org/r/fed9a5f3-8da5-4755-b75f-5f9ef22b4388@amd.com/
