@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070990;
-	b=oWGgRkZNJA1ev/kqBCRzQgKTYWWWsV2qJVQK3J/TY3OYDR2FDGA/KJd/zOZW0gbnywlb
-	 mMD6yi3y64poLkAnTWXPBNrpKm88fd8UbZ6+ScBg771BpVQbw97aeSVXRMsxiLLIZOfNS
-	 thRrVYcsoANeh0ZgPmjxOoc4r9GBwkWT0qaqGW1DdHjnrH+RsF+PfgTssJa27VKkDYq19
-	 jyM5J+deWyfdm+XPsPCej9k7frljgqkKnI6Veqvy3d8c+BBGc3wYfbT3qAIeQfW0C6bd9
-	 Ys+Er9WjQFUTUZHxW8OpuyxAevoRzwSZ1BAMwAUT59qchZxZp9fc/pgqy0btqFLkKbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070990;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=l0ppK51QsdPMLcvcyxeZp7LY3tfo599W2VQ9Y51kK1U=;
-	b=4/4aLQhWeLJmNh9Pqq6wGkhvRSucHppjdIk+y93KRFt3rhmFJyR0lbg3r9n00CA0l7c2
-	 +Vk5QW2JXsPDj61XuPVfj4BCyGkSI+cMKwOJvf5XpE8Yammf8klGuFKHJOW9n06xvN2/k
-	 D8JdJkHVNCmvWYXi180Ec6Oc9lCkdbF58oHmiJDW/x7CgiqE2N0LXKRJwlxUjpYQg8h6z
-	 76n8cU9oUsxeYGKDqeMp5Gsnc5lNYw8hXcD77FUGFLbi5hHgVpBdMxv2FPjKmpqAK+JVN
-	 UX74BSnlzYQkZmVcKZOJmmjHn7dDSfPuQs1pU8QXH2xXoALFSdU3nqHgxdsvHunAKjQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="BGg/rJWI";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796070997;
+	b=RnXfM8kjT0xad0Zm36pwvDo60GeLC9Sh2nkULovWIDP89nUvFYRStgBNIBli4pLwLvJN
+	 OBV4+JU6fetpp3N6/RN7ui/F/GePtRd4WImSIFlEuAtDifpwF+wiSwmL9txIPwSqnpa3L
+	 WEX0Y0toZWQLjwXxr0zO/VB5S/Tzn7SOtKTM61LvkdSxWg46xeKtnfqmh8rpwj/B2BL/8
+	 0YEO+spQG0KfEuloEUhL/KjkDQxZBwquBkI8Gdk6e82/HThIHgMtRHagkBaaB6uob4jS7
+	 5vj4oJ5+R3y7aRpQj/FLttlTD5lBskpHTydfChbwO/CbanMQydCYKoWwY7R0eCChOmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070997;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
+	b=13StjfE23TtDleejJ9oR0SH9oqG+ATEi6xslnVhI5zVpWp7+EQ+VapajNCRnlYyeeLQy
+	 FZV3tLro4OHRb1/7vwHxHJOvT/n33tNXRqyHTLmb/pw2Rva3XhmDntFMMpD7Q4r0m5Jcr
+	 lsJvKcMpVCR1EZB0YaY+w2V5HbK7klEbrcY3WWZMuqSgJrwanEJ+rjPrfoUGguSIccezX
+	 LegcIl1HGy7HKkyW3iHbpLoiPeGIgiaUQ1itSTAiIv/u/iRMmG/q+4dR7CfZmPEbXh0FG
+	 9bxQ6GpeSeD/qwPOv5lUHjrS8dTRmsD/E5lJT42bEjho7KK+b3RuaOlwTSNeWJylu/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1420606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1420606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEA8606A325;
+	Mon, 30 Nov 2026 20:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BGg/rJWI
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6993130f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:36:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796070988; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k3t2zY2U+kjivKeQFtrl0BIBeK65RAjQWhHg2EbH1Pqq/2M+mXsLvz0NBUh/vIgQv+
-         aRoDOvQAeWSAMjYzaJ/oay5ii+PoLWAYqRB1BWhS0eVdE9HXq/twNPQMAqTApgVmJmGH
-         iJrr47lekyLFdHO8ZM8EO2Uv31LmEez8TStuFZY4YD3NtB6IWmTYFLBa95YW4v/r/+gP
-         dLIBCuD5n5y0sHH53hGK7b8UmPlJY1wc7OqS9jpqhRj6ew/i72dHTgSPTXVaW390YzNf
-         btWsB/+fu7gWJ/NpBhPCi1QFGCwWHD89gKai4iw6DM1Zwvvahm1goSkXc2DE3hoi0wvr
-         Uv/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=l0ppK51QsdPMLcvcyxeZp7LY3tfo599W2VQ9Y51kK1U=;
-        fh=H0Uc9YdNJToURESstQizPRDg7elzx0SXMyz6gzBPN7g=;
-        b=JE3BboTt7iwdz2l9aghFWaUZqHqP+J9ob6vpgQKW0OTmpBGcPZI4LLMM67Zx8GAjNK
-         Qm3D/zpSm0MTCxsgC1o+NnngFZniRtLVoNd9ZdKJFVR8NFzjr5FaFEIJPBSP/3Agvb0Z
-         esHZUxpLZQJY6QFATB2VALV0VtNUODzWZprayHn4tvgGPOM76oNVyjU2KVp2/Ff9dP9T
-         USquRLHNhpadNGGTV7zp8OaA5xBZwRrLvUZ75LIfpogQ7ZaFtjx7wo4qxH9BMYWoj+/o
-         rJK6ulGDs0vNak6CKXzkykIfzvKfKgo1maLhIU/GvtLO14QCnp4/9Dtt+fS4FkzSO6qh
-         N5dA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796070988; x=1796675788; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l0ppK51QsdPMLcvcyxeZp7LY3tfo599W2VQ9Y51kK1U=;
-        b=BGg/rJWISvFtzJhPJ1ozBCoV8zE9Ay8OIJAhFnkxP/qugYuBbhRJ13H6eRxHxz1nxX
-         k2BlQB6grhGXRNX7LkFU5EWRrVke7iKTRNhZVacfoqS2GrJzOFoK9reyV4T+Lw/ZbzTJ
-         /8qiFDUXQeFCIO9r65C/kyomOUDKf52VUjHBSBQlPimAdDNdnXGqXEhDLOLH6HwLsrXr
-         XIzzPLOFYZdg5a/9lTEUltGWlMCYBKQ7noVwChPjHxT/SMwIKHgMUkXJnumwr8LOq7io
-         uiNIXwzTOgfIJ5dQe9oJbWR0R6cqjSQD+jhE3rqscnAn0WrTZdDK2Msfukt63hhTM+LJ
-         cMUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796070988; x=1796675788;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l0ppK51QsdPMLcvcyxeZp7LY3tfo599W2VQ9Y51kK1U=;
-        b=DgUqx90KX2KUdzmuzarEE/oFTMnTDFHomiYIQddyi682X4ItplTIA346nNHAKNPFnH
-         fEH1twakscETI8USrDcw11dFkt0IfmqAJjNPIiK32OdY9nhHToDtN5JObK/RgbgNNDux
-         1U9T+DqVjokQ3s26LJ7QKNCIiTPSaxDVINWvKcodI0InfFclIaXPyCHlqa5ESWS2u662
-         i3xfdy73pltV17LpR2jeCECPSRGSb42eKOi/n3cmqNJLGRdQh4YHW3uuMgYg9eRKR4UO
-         v7QjBccH3QmiSB4es33/oiMRN7Mw/XQMUTwFvHBfmNTvsxPi0OwVghSo1LlUdmid8iVL
-         +m9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGGv3g4rVV3l7H8SafSw4s5QgBMHc2duBRPY+Qi+jEjACj9la8hVWTj2TDeullh32+gkupqGrr241hcfUw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z953CEw6qzdCfftHEIrrRD1YTLHhgu7Yxy3Yt4v/B85jQSiuz1L
-	J+aoVPZ/zK1KWxu7jq5x7QmbHznjJxyYb52JJnkaa83Es9rdeSm2zAT8rGWndKcmpC9owzLV7aR
-	gkmLrR9P8utFSvH/x0IN8I9C8wREVToQyBJOVgvU=
-X-Gm-Gg: AZFdTZcL4/zbglv3Siw9w0nit9ZtGlzx23syQIxXyszD0Per9U8PPRZuZv/InPhenPc
-	/0EFDPT7SCFqf50uPXkbqoIjUw/JQCgJ73YfBSQdrwOzJS+PCYLvkBqREVjFgNXuqjNXHizFlSe
-	vBWw6K6wpyiWyfWwLQocjMiLA9kPU38dhVf33YgV9SzeX1gmZOwj5H0asVkohkIq1g0KD7QVfK5
-	z8Lw+73uEGsZUPieirkLbTA+5MKXcNKRyG6UFLSwwAEahlrp/EjYjvg4XWsNinWo2G5d6NJ8tAt
-	07fuvTB9wwELBmA3RqAtG2KGx0faxUE2ssJitbGVnamyxOjze62NSnoBKA6dWrj8+mpoG+TslKD
-	dUi0QH0+SIyaclcRjayi2UkPR2UtTMYnG78XnkZkU+HiW2sq7CNHj8vqooiZaIsnYY4bvHMINmd
-	bkNIKxzc9spo7s15M8/9ndA5BTRKUq4B+VYzxPvicXEgzlewZYiWtNCPM9nyu/XC/xRIPvnOjbE
-	+8MTinMklGj8A3poLEvAPy4eE1eez0vAc1k+DfikmiU3CdiGWvqcnModugbI33U0wAmkV0AVw==
-X-Received: by 2002:a05:6000:4304:b0:4b7:6d41:f12d with SMTP id
- ffacd0b85a97d-4b76d608a13mr44712290f8f.27.1796070987429; Mon, 30 Nov 2026
- 12:36:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mt8n8RA8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968111F000C1;
+	Mon, 30 Nov 2026 20:36:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070997;
+	bh=jUFDczjhIG78DJqAFUdUgdLkDZnLFycIVi7lHVnvr9M=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Mt8n8RA8ih9PkFiJASq6adaGp1uaKCuPJoisRv+JU1Wy0M2FMM72V53GSV7MoteUg
+	 lz/Ucaskp0obaEeKjiIRwgLM+q1K/7P/mkhFo/GumeSkzIZb/cHjKIaHERRXqIICa7
+	 UaX3aRCCivj5oxoP0afFk1feJzPM7TV6hDuRqu+r3cqAsiVZlg59i4VnSmTZXSXh6g
+	 bYpzF39cdtSaEdoFv6nY0o0v/GPc6n6KNy96gReJxTfXhZltZ1L8Asxx72NStBSMQ8
+	 yL8dpvwkBTtIc2WSQ8vVSHy0lMPM3FcInu2bNz+F4bYJ4Rffv38DQaSWyE/2Q28Atn
+	 Z9I8IdslHXaHA==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Karl Mehltretter
+ <kmehltretter@gmail.com>
+Cc: peterz@infradead.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ paulmck@kernel.org, boqun@kernel.org, shuah@kernel.org, kees@kernel.org,
+ viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
+ oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu,
+ xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org,
+ linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org, Dominik
+ Maier <dmnk@google.com>
+Subject: Re: [PATCH 00/17] sched/mmcid: fixes for execve, mode switches and
+ affinity
+In-Reply-To: <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
+References: <cover.1794932121.git.mathieu.desnoyers@efficios.com>
+ <87bj79s11m.ffs@fw13> <20261128192202.93895-1-kmehltretter@gmail.com>
+ <875wxgshou.ffs@fw13> <8733sjs408.ffs@fw13> <awyrCYBrJS-CuBE8@gmail.com>
+ <87ecc2qs9i.ffs@fw13> <bd662cfb-4594-4868-9a7e-0393259b98e0@efficios.com>
+Date: Mon, 30 Nov 2026 21:36:33 +0100
+Message-ID: <87bj76qcoe.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,36 +70,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-timekeeping-conditionals-v3-0-3f95edbfec4d@linutronix.de>
- <20261130-timekeeping-conditionals-v3-1-3f95edbfec4d@linutronix.de>
-In-Reply-To: <20261130-timekeeping-conditionals-v3-1-3f95edbfec4d@linutronix.de>
-From: John Stultz <jstultz@google.com>
-Date: Mon, 30 Nov 2026 12:36:15 -0800
-X-Gm-Features: Aa3M54oqTFiZbEAEFzp8UMS5CCFWwaKQAZ-lT6FA0GgkU4wDXk7fZp-BR2kJemY
-Message-ID: <CANDhNCq8cV441r_ervwsfC211hQ=YFmeD-iRc-5yx1j+46ViDg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/4] timekeeping: Move timekeeper_is_core_tk() up in
- the file
-To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-Cc: Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Miroslav Lichvar <mlichvar@redhat.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Mon, Nov 30, 2026 at 8:50=E2=80=AFAM Thomas Wei=C3=9Fschuh (Schneider El=
-ectric)
-<thomas.weissschuh@linutronix.de> wrote:
+On Mon, Nov 30 2026 at 13:59, Mathieu Desnoyers wrote:
+> Two small things:
 >
-> New users are about to be introduced which require the definition
-> earlier in the file.
+>   - In the affinity patch, the !CONFIG_SCHED_MM_CID stub of
+>     mm_update_cpus_allowed() has no body: "{ }" is missing. I added it
+>     in my split.
 >
-> Move it.
->
-> Signed-off-by: Thomas Wei=C3=9Fschuh (Schneider Electric) <thomas.weisssc=
-huh@linutronix.de>
+>   - In this patch, the new comment in the last user branch of
+>     sched_mm_cid_exit() says that sched_mm_cid_after_execve() handles
+>     a stale transit. That function has no such code in this version.
+>     It does not need it: with the hooks in exec_mmap(), a task never
+>     rejoins the old mm. So the last sentence of the comment can go.
 
-Looks reasonable to me.
-For the whole series here:
-Acked-by: John Stultz <jstultz@google.com>
+Correct. I missed that one.
 
-thanks
--john
+> I also checked your two patches with the Spin model I mentioned in the
+> cover letter. It runs up to 3 tasks on 2 or 3 CPUs, with up to 6
+> possible CPUs. No run found a violation of these:
+>
+>   - The CIDs stay unique and below the number of possible CPUs.
+>   - mm_get_cid() never waits.
+>   - No affinity change is lost.
+>   - The affinity update never reads a freed mm.
+>
+> Without your patches, the model finds the known bugs, the 0x80000000
+> CID among them.
+>
+> The model found one new case with your affinity patch. It needs 4
+> possible CPUs or more. The mm starts in per CPU mode, and pcpu_thrs
+> was computed for the allowed CPUs of its threads. Then:
+>
+>   - A new child gets more allowed CPUs before sched_post_fork().
+>     Another task can do this with sched_setaffinity() on the new pid.
+>     With CLONE_INTO_CGROUP, cpuset_fork() does it with the CPUs of the
+>     target cpuset.
+>   - mm_update_cpus_allowed() skips the child, which is not active yet.
+>   - sched_mm_cid_add_user() adds the child's CPUs to the mm. It drops
+>     the return value of __mm_update_cpus_allowed(), so pcpu_thrs is not
+>     recomputed.
+
+> pcpu_thrs keeps the value of the smaller mask. So the mm stays in per
+> CPU mode when its user count drops below the threshold of the new
+> mask. Only an affinity change which adds a CPU to the mm recomputes
+> pcpu_thrs later. For example, a process left with 2 threads allowed on
+> 6 CPUs would use CIDs up to 5 instead of 0 and 1. The CIDs stay unique
+> and in bounds.
+
+Indeed.
+
+> This change on top of your affinity patch passes in the model. The
+> selftests give the same results with it:
+>
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -11007,8 +11007,12 @@ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
+>  	/*
+>  	 * Update allowed CPUs to take any affinity change, which happened
+>  	 * before sched_mm_cid_fork() acquired the locks, into account.
+> +	 * Adjust the threshold to a wider set, as mm_update_cpus_allowed()
+> +	 * does.
+>  	 */
+> -	__mm_update_cpus_allowed(mm, &t->cpus_mask);
+> +	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
+> +	    cid_on_cpu(mm->mm_cid.mode))
+> +		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
+>  
+>  	t->mm_cid.active = 1;
+>  	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
+>
+> How do you want to route your patches? You can take them yourself.
+> Or I can carry them in the next version of this series, if you give me
+> your Signed-off-by for them. The selftests would come on top.
+
+Sure, pick them up and fold the fixes in. Just add a Suggested-by: tglx
+tag. That's good enough.
+
+Thanks,
+
+        tglx
+
