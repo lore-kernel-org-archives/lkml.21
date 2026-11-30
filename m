@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055980;
-	b=Tnua2/kCBg3JzuVinl8y6UL51d0plmJIsDhy1PxzLF1XkPfAHDx39YZxNFIjuxQGc+n/
-	 6SjjJtGrdM/cCVm+3jD+Ut3QxNojhu8y4Kl9uUB/GZAMOco2DsXvcUZh0jSERNwScOL8e
-	 J9+ZiVPvZ2HGX/fdRmCZ0DLlxVF6lYX+SlWfYWVJuFpWkFRRRQ006hfZk1xOgIXGTyMMj
-	 0wPDfxghANQfwMi9H01EOMxvy2cAC8xSIQ09q/Phomp0O7sApjN3IK9+Ebg0HJfURxGWd
-	 BKbETtIJ7CJtR3XLbBKenkvwdMFdbQtMQaMZeFvpiuWk0UiOzRcHyMaPB0cTLFMqhmA==
+	t=1796056033;
+	b=1gNBoDSEwJivB95n5bi+EA/v1UqPW2++fvy3DMmDa4/agFozTNUfpf5WgmfjEUnfPvl7
+	 lb7DyLfGSe73mzr3wZhnk5aQIRjPWgt7WNAzV1oqc4OGhuo5cq1djzo0ZvH/CgDHLgUvF
+	 sVN+wGxR/qyRpY8OFYg9QDCcKOUz5cujR5X8fLs7sZJy9fm7Bqfr5W2q7b9VFT+gR2Iop
+	 2qN9Ipo4ZoT3QKWs7/ljiyVLJiMHmegm+bipGtWgkMThCDmGvXNfW5A6wFBFOsVQ+JENO
+	 hTpem/cvn/Gnsf5kIjmxx3kTnMYtaq1/azdrpXyN+nDF823fZDdNeVXX5rGvQoJVl0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055980;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nEyjzLaVwQdc0UnXptUUxCEypQTqVUAC58jidGR8RM4=;
-	b=UsR/lsf3sjMKS+AQ22kfQqDKiogEtP8L/QNAZv8b9+4uDcXoJSeN/XcD4AdMfVHc1Qz1
-	 ZOGtwyIU+FO4QvgPFb03ClTi+QooYDyKF9j1ePLGS17GCTgOIUcLJuaAG97SS9GXQYdPq
-	 igOIljqEpofvC960/wLhDGYXYzzyqeC3D5Gzb2IKK5Fdv90sGKOyqwGaZsT2x5E2FqBXY
-	 xTSzP2D34VDXGABHTwQGYlaRSiMOYfhD4VF5aCbKjy1SvHUKDByBJeWOlQRMwv4wERPqU
-	 R0tTI4gn4CP8LrwFTPf3xpVplCBFL0ht+BYrCNTSMzthD7AIBCFqR5zl5OUQi3iEs7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
+	b=vI6NGb6FMIQGfP1Ko94DBdlqsoRzMScBVByYg6kRzB9+lj0M3PZHuU38L9zaSYKx/BxN
+	 Ig9I3xH/PN6b/QhCtyJwVQF3ZgED0hdr7bCZqLhlesiYq8ynF5YAcuMX+rFrJcgFsZk1F
+	 tbd+0pGXx4od8pRRzc5Be2so3l01PFNWmB6oCEXQvzfKKGjy7AJyqcXgccY0DP9NewOJH
+	 eehTWpqAAqfUp3XaWiG50hT9bmKXP7foLZI1hyaAgJ5mU2Gzg8JPj3bJnFBm8I+zk6Qux
+	 cdIXftB+0mIa5+ZRKK33ceM+s2R/7IK6KeBRijYHIEIMjxbslesTYrg/gmQv5aUboYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Muycqba2;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A652606A31C;
-	Mon, 30 Nov 2026 16:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A652606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgUA9ug+;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41577606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:27:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41577606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Muycqba2
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DDF5114BF;
-	Mon, 30 Nov 2026 08:26:15 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 166423F7D8;
-	Mon, 30 Nov 2026 08:26:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796055978; bh=NLRb1B4slCiMBDUylhq+nyaT8xD+a7zztKKlUmjtbXg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Muycqba24Sa7Xcr+0kZ+23BDEfd7bjS2Opfc8/lumvj1p0B5RbdCPjtjwu9OW95ZR
-	 v3GfOjf/7Hvw1Oa56GRn7oAkPJ7jAUtCiEG1YJpCv2nvBevq45c4U+UX2oiUZxN26g
-	 BzzmePAeVrX2vnvo9KnTXWGzQ8Wy0+8FnHO+r9DE=
-Message-ID: <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
-Date: Mon, 30 Nov 2026 17:26:15 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XgUA9ug+
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ab4354db11so105504221fa.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:27:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796056031; x=1796660831; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
+        b=XgUA9ug+Oebn1BWTwrJKf/t1tAD+C97yIUEIMKB9LPV5iGvwnbSdSLmyMAa4QoSsr8
+         TJv9VuHWdGuAft5rl3S+aZ7EJRlSYuNbmtjKBTcGQyZ16/zsMnNvhML0EQ2/28iK3Cdb
+         KGe/iK2A6SXQETWtNvOYlL5GRH9dgIPhg9BL12krGQ34RlTbg8cYaXfT29Exqrtc5Aj+
+         XH3IDdlTX9ZRZ1F68KrulI+jWKVB8K8RaFOp5XMtfXQs1F/vpvw2RuHanw9oKQXrwzb7
+         qWnKk7Hp38QUJDDyt3xu2AbGzUNJ1or4SUMhh5Rq40sIROhOsLzkO7zyDhjHJHFUZ10c
+         yymg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056031; x=1796660831;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9n9xW+OUl6Vplkd2T5WbzFUPf9QPwP4jREz2h1xomgo=;
+        b=oRKpEfwYtofMVFbwOBqmZXwVBIp3IX5OALVVokK30t4OXI33gYO9dE4hWIDNGBsFxa
+         UAkeYdZdZm6p2P7xpAI1DeiLtBcDVgh/eXpnJHYlcnTqGjpjTltcZpXA0p8k5c+JeUC9
+         xBD0cLvIjnvUqAQmoWpedXJtlYLePHGN8lJX9J8u1R5bSCDZjImqBp6rOUN8azyOBSZy
+         SmwpJVCV+JdxKTQ1BxSzSsqThHQ2oWjbNcKLRbDFgg4s91SOQwvroKsL9dSjlsuGrRn+
+         1T8UqMePjxe/7rte1qQyt7mU5FTfsFLxmCITGS3pB9ujJOqHjdAzbc9E5UHP7d+2z+Ed
+         nvFw==
+X-Forwarded-Encrypted: i=1; AL+hErFvazbggljwV2XMcaFY+vaqEiY5498laXP2x204bSye5bMmuNH/w4NnpWxABxgsUIAHUDBd1ixUPkGiJh0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9qqrSB4JFKZGScTEZTASN1Q7eDekPCI8oqo3BO3WyDyhr5SjCe
+	8S6jbJqhT54DhSJKLgHIgbAz5jZ9mwmEdIvkGUgjgs97dWOIzg0leYwN
+X-Gm-Gg: AZFdTZdwO3y+MAR0JOm0Gbkf+/GFKximhahL7DI6jiEztRDunE9+Xq68YQ+Gzx7GLki
+	pPUT3AIpZM+fGy9gEH0Kq+oljmgQJG+HNRE3hXHx0yuL6+m+a+A8aNwRPVy8gN3YRbbbYmHJvZa
+	TgvfFfx3Qgc3wnLQvImKpwhtYI3RI2AwkaPdxTcB4CBvYu+mqhmEtwiarKQEAZL5CHl/P8lv0Cs
+	aLXQzg3wkKTbzxL/7/meeE0UYCeet8/RWqBEdgmOedYkTnID5UhUfhTDxvn2vnHFax53wstCdcl
+	Z0pBcssfEMHfxvoeuqaqxLCzYTzlNhkUANem7EUIOhb8hZ65clZ2GPC257H8lFZOb3ASuJCsIAf
+	19uBErTbPhtgeRMiu4+U0fLjCFJb5RD36SXw3d6Xg3aSn9DySrSj9cHdkXnyNRvJN0uZdc8JM2F
+	xUHIBIc5jFv/HA/ek2XxwCO3/QpYcws71UrGJEkes08aaDUStkWmYo812RwZdAsi6WKZ8TpxzJN
+	ZWIU7iLszUOZPPvy3mOf/xbH8tXDM6ovl0ksTNmhgbN6FTa5hpXOsxC7h/vhG6bszM+ViPmu2QP
+	7rzcynW8c5qR3EK+d6qC6wm0dTEaDgzy0hyi3kB2zsa89svvKhtZsIEfgQ0CsZq44lXRcU5ispF
+	EAGTOeAlYGZlUSB0TTj4uCnrvr4U/LC9Smq6fQzTiJBUq5SIQ6Y1zjX3Ha1zj2A+rXhpXxGiwft
+	PQin1jSyos6D/opG6RiqRW1Kc4regsv18=
+X-Received: by 2002:a05:651c:a1ab:b0:3ab:2a19:8624 with SMTP id 38308e7fff4ca-3ae7f9b1f9emr83820031fa.5.1796056031334;
+        Mon, 30 Nov 2026 08:27:11 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8050fdeasm90175201fa.15.2026.11.30.08.27.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:27:11 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: Fenglin Wu <fenglin.wu@oss.qualcomm.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>,
+	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
+	Casey Connolly <casey@connolly.tech>,
+	linux-arm-msm@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v8 3/9] Input: qcom-pmi8998-haptics - Add Qualcomm PMI8998 haptics driver
+Date: Mon, 30 Nov 2026 18:26:56 +0200
+Message-ID: <20261130162656.1178045-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130161634.1162156-1-gabin278@gmail.com>
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz> <20261130-qcom-pmi8998-haptics-v8-3-a64ecd72d3bb@ixit.cz> <20261130152157.1120287-1-gabin278@gmail.com> <527f2976-fdd2-41bd-8fa1-f6f155520d51@ixit.cz> <20261130161634.1162156-1-gabin278@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,43 +116,8 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
-References: <20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com>
- <20261119191607.GC70182@joneslee-macbookpro.roam.internal>
- <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Broonie, Lee,
-
-On 11/19/26 20:27, Mark Brown wrote:
-> On Thu, Nov 19, 2026 at 07:16:07PM +0000, Lee Jones wrote:
->>> This patch series adds support for the X-Powers AXP318W PMIC, which is
->>> used recently on new boards with Allwinner SoCs (the A733).
->>
->> Okay, this looks good enough.
->>
->> Mark, do you need a PR?
-> 
-> Please.
-
-Is there anything we can help with to push this series forward?
-This seems to be the sole remaining blocker for the basic Allwinner 
-A733+first boards DT series, and we need the PMIC bindings ( + driver 
-support) for that to merge.
-
-Cheers,
-Andre
-
+Same on a second PM660 (Xiaomi Mi 9 SE, stock Android kernel). The
+vendor driver sets this register to 1 (800 mA). Writing 2 reads back
+0, writing 3 reads back 1.
