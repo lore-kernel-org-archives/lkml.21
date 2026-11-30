@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043902;
-	b=UA1SrjpgaHl3V3ykZGkKPLD4DhdWdauJaXZIK41HwmyszzhWuCc++WqcYok1lFvWsiG4
-	 o3RmkNkBaMeD2buRc8NIS/GuTSMTfW+unefg9h1+ROzfIHh1cqqgiK3DNx57w8Gd+zDRL
-	 aOqBbQ2V4E6YHOAC/voT2AOBLqfy/EmhmapFdDVfJoA33ZZPMxxkUXbPzHaFeD9Ve5nBa
-	 UeHKoAPb11Hw+WoE0yvQSygamthgtHZEHGU/dW/5WcVbl99HwhMqFJbbFGf7EoZZ0PWuh
-	 hP0BjMShbVbOgJecho7HqtsI+OLrlRKHrIKI6M1g1utkBzFfiuqrVsEEWnyTCmVlMWw==
+	t=1796043917;
+	b=Obfmunq3y4nRxQvaRKeMzCW86BbNIU03BAJiylbTnh9wPV12L0dFFT/cdcXqHUCxjKgw
+	 i36zOntlOoUhFwLqHSKKEdZx2JW4fAvShrPW4O+grOk1Jx6DuCBQOrn1m8ZbUQ3DggoUq
+	 H2ZIgixBx1NoViC6F+ilAk2rqagwOl2dJps+jqTK7Q8j/WBHvPgMA2fjVQNacL3pTpLBx
+	 qsuQbMMehCspcYTn6IIIwdN6vn01D23tGY8IHItv0jgEJiRmVzC7msrfFcE3zSqx9Wv97
+	 M0D9kK2e12X2f56UK8WbnIg1mQ0kDTC3f29yyFVM+eMZO2qv3IfpEf6+zHeW7Zf67+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043902;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:Cc:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:DKIM-Signature;
-	bh=UL5KJiyU8CU/xC4qNqdgx9dey/Q7vrha1Ox+tpVHGzU=;
-	b=HIIzFFmQAqNoMRL5A9ODBoY0Q5QKENq5iScF1g1zzctATu2r7XUxu9mRAoHdq2uk/h4a
-	 ClL5TdNrLq4IbJACZZyzJPEn7+NRbCUEn2rCpWBnvkRRUWdA1wCg2AR4gEK7ogvCDhh0D
-	 1VaguGQsRiG5uBZzQoCkmxh8ZWGA8IhycBIcSjkJEponrzEGTfX/AnnLXdc2Nam3B6Ito
-	 BBmYSzlWd4N3vZSTOy02YU8PTs/kubcrScrFgQp8bGHHF9f7zhclK/D5cLYKDF6RM+FM0
-	 J8D9EECgioMEYhIXVa4tkDyOWd7D8xYlP0Y41VbocM5tPqCaLJK2h0mTBeu/V1uv3FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043917;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=rFOk2NO81h9z12jBwaY9GIv4DGEBE2050EhuHksjOf0=;
+	b=sXY5uMirDJOAsEC589M7+wPFr5eHxs9h2phDwfDnGOCTNVASwRswT9hXfGdWf4yHyXzd
+	 V/K3NMepFToTYhnpdmBt/XNwzR1JYNtX7Z00SsWqrAv+loZxDJa16OX3CjnNl/JAEBoVy
+	 qs4UvK8B0KNw5QYlrahvVzZ4erzNrN78+K7+kI3Sgq7UCA3DYn7QfVdKsgFYml9EMQkth
+	 rEPafWErKgHvL/enNLn0SDaTmdIg6ulYIz3+Po78dPIV7U9PHNDGt0KlY93JiKY4/qE8Y
+	 sroZURSoedTPnlsmGV4wPZ4lJI9g7y9tDz075KVTFOhbQhEwRgIErFrXf3NrOAU0ojg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=qu9+vVoF;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="juiezc/C";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38C6606A336;
-	Mon, 30 Nov 2026 13:05:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E38C6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F29F606A327;
+	Mon, 30 Nov 2026 13:05:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F29F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=qu9+vVoF
-Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 2D13D4C2C37D4B;
-	Mon, 30 Nov 2026 14:04:12 +0100 (CET)
-Message-ID: <abcc474a-bd58-45da-8551-d7925ca18d52@molgen.mpg.de>
-Date: Mon, 30 Nov 2026 14:04:11 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=juiezc/C
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YkYn2932488;
+	Mon, 30 Nov 2026 13:04:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=rFOk2N
+	O81h9z12jBwaY9GIv4DGEBE2050EhuHksjOf0=; b=juiezc/CWOKpW9V/zQvKcJ
+	8Gz2vLDGZdP1LuqfjusZq5A1SLFLdXceWkoH8TAwCQMYoUjylNohocfJoBVua8Ld
+	yemSIYEiJkxKKUr93HX9d9ETowNTFg7+rjgjSPtpUh9UIu0kzRdDkuUGaenis5M2
+	lxj8tvqV0lrzQ/jEE7jDtF/H5PRoc5vkReXI4CAycPvjdfpryhYhBmXHocmmCSXC
+	wy80HWqE5YBAAnKMdAwg4tGUNtNinTueRORD82Kc7J8lZUewQ4jLVjgXEZQ4wbZ9
+	gHi0S03Z2ljKhVI5poClpYFR7pRgVCLSdbcqVmnydpMv6Y7wM7q+P83NdkCsmDEw
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3qvkh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:04:46 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YQ7C2857288;
+	Mon, 30 Nov 2026 13:04:45 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggcscy-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:04:45 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUD4hXF28180840
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 13:04:43 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B39DA20049;
+	Mon, 30 Nov 2026 13:04:43 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C9B8220040;
+	Mon, 30 Nov 2026 13:04:40 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.124.208.233])
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 13:04:40 +0000 (GMT)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,245 +84,421 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
- Antti Laakso <antti.laakso@linux.intel.com>
-Cc: Sarang Sapre <sarang.sapre@intel.com>,
- Divyamani Tripathi <divyamani.tripathi@intel.com>,
- Manik Bajpai <manik.bajpai@intel.com>, Hans Verkuil <hverkuil@kernel.org>,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [BUG] media: ipu6: use-after-free in v4l2_release() after unbinding
- intel_ipu6_isys
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1796043852; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=UL5KJiyU8CU/xC4qNqdgx9dey/Q7vrha1Ox+tpVHGzU=; 
-	b=qu9+vVoFfcmAlKQ5HHhQ+PyTkw6lEYkg4NofuHDI0mqVz4GdgvmJZnPhLFaIDLE7BwvyX6VfPtQm
-	xnPkJdErP/42/EipEx2KCVlsATCjv0YA7HXGeUyvsPcsLnSxISWK5gc5dyM+RxhNYXmhlsDzaAfs0D
-	KM38L4n7xckuV+0f4+9v5uZDy+VhPvH6MqMhucH8DmzPzK4JMcLfzxUQIGwG+naXn+Mc0hCypdY0W6
-	dO4Y/gZGA/PIi1n703/IhDPUt7sx6v2pfgj8Fmah0OQUpzfu9ivyxp8SJc/hy0Ke1IRvtCHPm1UmZ0
-	b/sZJ3rx+5yiGY7Z8z+c6URKq/9GOYQw==
-
-Dear Sakari, dear Antti,
-
-
-On a Dell XPS 9315 (Alder Lake, IPU6 8086:465d, BIOS 1.26.0), unbinding
-intel_ipu6_isys while a video or subdevice node is open and then closing
-that node accesses freed memory. With Debian’s 7.3.5 this hung the
-laptop: WirePlumber still had the nodes open, and its close() at reboot
-hit list corruption, followed by a hard lockup in udev’s v4l_id:
-
-     [  222.050787] list_del corruption. prev->next should be 
-ffff89dbc4d87f00, but was ffff89dbf9428328. (prev=ffff89dbf9428328)
-     [  222.050850] kernel BUG at lib/list_debug.c:62!
-     [  222.081991] CPU: 6 UID: 1000 PID: 3005 Comm: CameraManager Not 
-tainted 7.3.5+deb14-amd64 #1 PREEMPT(lazy)  Debian 7.3.5-1
-     [  222.085043]  v4l2_fh_del+0x2e/0x80 [videodev]
-     [  222.085048]  v4l2_fh_release+0x1e/0x50 [videodev]
-     [  222.085064]  v4l2_release+0xa0/0xe0 [videodev]
-     [  222.085076]  __x64_sys_close+0x47/0xa0
-     [  243.073203] watchdog: CPU1: Watchdog detected hard LOCKUP on cpu 
-1 
-
-     [  243.073502] CPU: 1 UID: 0 PID: 3661 Comm: v4l_id Tainted: G 
-D             7.3.5+deb14-amd64 #1 
-
-     [  243.102780]  v4l2_fh_add+0x3c/0xa0 [videodev] 
-  
-
-  
-  
-
-To confirm it, I passed the IPU6 through to a QEMU guest (vfio-pci) and 
-  
-
-ran v7.4-rc5 with KASAN there. The reproducer, as root: 
-  
-
-  
-  
-
-     exec 3</dev/video0                  # or /dev/v4l-subdev0 
-  
-
-     echo intel_ipu6.isys.40 > 
-/sys/bus/auxiliary/drivers/intel_ipu6_isys.isys/unbind 
-  
-
-     exec 3<&- 
-  
-
-  
-  
-
-Closing /dev/video0:
-
-     BUG: KASAN: use-after-free in v4l2_release+0x349/0x3c0
-     Read of size 8 at addr ffff888110260870 by task sh/113
-
-     CPU: 0 UID: 0 PID: 113 Comm: sh Not tainted 7.4.0-rc5-ipu6-kasan #2 
-PREEMPT(lazy)
-     Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 
-1.17.0-debian-1.17.0-1 04/01/2014
-     Call Trace:
-      <TASK>
-      dump_stack_lvl+0x53/0x70
-      print_report+0xce/0x630
-      kasan_report+0xce/0x100
-      v4l2_release+0x349/0x3c0
-      __fput+0x2f8/0x9e0
-      fput_close_sync+0xe2/0x190
-      __x64_sys_close+0x78/0xd0
-      do_syscall_64+0xea/0x4f0
-      entry_SYSCALL_64_after_hwframe+0x77/0x7f
-      </TASK>
-
-     The buggy address belongs to the physical page:
-     page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 
-pfn:0x110260
-     page_type: f0(buddy)
-     page_owner tracks the page as freed
-     page last allocated via order 4, migratetype Unmovable, gfp_mask 
-0x40dc0(GFP_KERNEL|__GFP_ZERO|__GFP_COMP), pid 104, tgid 104 (insmod), 
-ts 941781474
-      prep_new_page+0xac/0x140
-      get_page_from_freelist+0xef3/0x3b10
-      __alloc_frozen_pages_noprof+0x30a/0x2d40
-      alloc_pages_mpol+0xc1/0x2d0
-      ___kmalloc_large_node+0xe7/0x140
-      __kmalloc_large_node_noprof+0x1a/0xa0
-      __kmalloc_node_track_caller_noprof+0x370/0x490
-      devm_kmalloc+0x70/0x240
-      isys_probe+0x249/0x17f0 [intel_ipu6_isys]
-      really_probe+0x1c3/0x690
-     page last free pid 113 tgid 113 ts 1030318437 stack trace:
-      __free_pages_ok+0x4bf/0xae0
-      release_nodes+0xb9/0x110
-      devres_release_all+0x100/0x170
-      device_unbind_cleanup+0x71/0x250
-      device_release_driver_internal+0x393/0x520
-      unbind_store+0xd1/0xf0
-      kernfs_fop_write_iter+0x30a/0x4f0
-      vfs_write+0x5c7/0xd40
-
-Closing /dev/v4l-subdev0:
-
-     BUG: KASAN: slab-use-after-free in v4l2_release+0x33c/0x3c0
-     Read of size 8 at addr ffff8881099842d8 by task sh/113
-     […]
-     Allocated by task 104:
-      kasan_save_stack+0x33/0x60
-      kasan_save_track+0x14/0x40
-      __kasan_kmalloc+0x8f/0xa0
-      __kmalloc_node_track_caller_noprof+0x1ab/0x490
-      devm_kmalloc+0x70/0x240
-      isys_probe+0x8e/0x17f0 [intel_ipu6_isys]
-      really_probe+0x1c3/0x690
-     […]
-     Freed by task 113:
-      kasan_save_stack+0x33/0x60
-      kasan_save_track+0x14/0x40
-      kasan_save_free_info+0x3b/0x60
-      __kasan_slab_free+0x57/0x80
-      kfree+0x186/0x3b0
-      release_nodes+0xb9/0x110
-      devres_release_all+0x100/0x170
-      device_unbind_cleanup+0x71/0x250
-      device_release_driver_internal+0x393/0x520
-      unbind_store+0xd1/0xf0
-
-     The buggy address belongs to the object at ffff888109984000
-      which belongs to the cache kmalloc-2k of size 2048
-     The buggy address is located 728 bytes inside of
-      freed 2048-byte region [ffff888109984000, ffff888109984800)
-
-Closing /dev/media0 the same way reports nothing.
-
-Decoded with faddr2line, both reads are in v4l2-dev.c:466,
-`v4l2_device_supports_requests(vdev->v4l2_dev)`:
-
-- video node: the struct video_device itself is freed. It is
-   isys->csi2[i].av[j].vdev, and isys->csi2 comes from
-   devm_kzalloc_objs() (ipu6-isys.c:1001, the order-4 allocation above),
-   while ipu6_isys_video_init() sets
-   av->vdev.release = video_device_release_empty.
-- subdevice node: the video_device is the core’s refcounted one, but
-   vdev->v4l2_dev points into struct ipu6_isys, from devm_kzalloc_obj()
-   (ipu6-isys.c:990), which also embeds media_dev. That memory is freed
-   when devres runs after isys_remove().
-
-So every structure an open file handle can reach (isys, the CSI2
-subdevices, the video devices, v4l2_dev, media_dev) is devm-allocated
-and gone after unbind, while nothing ties its lifetime to the last
-close(). I guess the usual fix is to kzalloc() these, free them from
-a v4l2_device.release() callback (video_register_device() already takes
-a v4l2_device reference per node), and move media_device_cleanup() there
-too, as v4l2_release() uses mdev->req_queue_mutex. But you know better
-whether you want that, or prefer a different approach (or whether it is
-already being worked on; I didn’t find anything on lore). Note that
-isys_probe() is also used for IPU7 and IPU8, which I couldn’t test.
-
-Only root can unbind, so I don’t see a security issue. But anything
-that removes the device while user space holds the nodes (the camera
-stack does by default) ends like this.
-
-The test harness (busybox initramfs, vfio-pci, KASAN config) and the 
-full logs are available if useful.
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+In-Reply-To: <awxey0an0NZxalnu@phoenix2>
+Date: Mon, 30 Nov 2026 18:34:28 +0530
+Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+        James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+        Ian Rogers <irogers@google.com>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org,
+        Arnaldo Carvalho de Melo <acme@redhat.com>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <89EB6A5F-10E5-4F7C-8932-3125063480D8@linux.ibm.com>
+References: <20261125192312.34134-1-acme@kernel.org>
+ <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
+ <awxey0an0NZxalnu@phoenix2>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MiBTYWx0ZWRfX4k0K+ARP/ktD
+ yWho/ddaGYiO8Q1RJuN3UAIXto/TPYsx4CmIeI2+96obZtSYypECyXezHrgwBWC+WlM2n3dbRJq
+ SclbLVvf4Gao0QpyLX9nsb4r5ni30pk=
+X-Proofpoint-ORIG-GUID: fznL8d39wQREPoBakn62q5x8R186TDab
+X-Proofpoint-GUID: nu_AJg7d4mdiBTIcpoupvJ_2yZSYc_4j
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0d746e cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=63LwDZubLAaB3QMsVBsA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MiBTYWx0ZWRfXwTqPTMGqJ3T1
+ QRjl5teoF3wgJD/vzQPBTFu+cTF/haEXYxEt7uJUCMQJaguMgXtSqKogVQcwXqTG/6hduKJI22T
+ koIl1w3Id3X8/RBGClXYx3tQ4GqgacDJcGh0cjWfriawG6p8qrc6dTm6OycMzlQJ7Q16pqCBGWa
+ glOXkTQav1hB/YIf+sLFBT+hMXB+httCYvLycs93NDEBp55533q0zoZx+9DKeJeQp3jrU33lnmf
+ 6aDS9RVtOliQzc6/abvTv9ZbJdVWZKr7ttqgSc1uVaU5G5gHzSATsOFeD7L9ZsDOPIt9jmrvIl8
+ 2wWbcjV7PoQFeo3lO0EeK69lCT5IO+7KESwrI4O5xFcNQlHfGjOFnbXaN3L9ePjleHZ/PuAIvwh
+ rAJdATGZ78o2Sxyl8bB+TQ3kRamleoZDk76DcyMHrDrezKSd8+4KPUoBsmXulSO9NPikYceWiYi
+ eD5OmHLyJJh6J4pijgQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300052
 
 
-Kind regards,
 
-Paul
+> On 29 Nov 2026, at 10:50=E2=80=AFPM, Arnaldo Carvalho de Melo =
+<acme@kernel.org> wrote:
+>=20
+> On Sun, Nov 29, 2026 at 04:32:33PM +0530, Athira Rajeev wrote:
+>>> On 26 Nov 2026, at 12:52=E2=80=AFAM, Arnaldo Carvalho de Melo =
+<acme@kernel.org> wrote:
+>>> On aarch64 (Raspberry Pi 4, Cortex-A72, clang 19), the full suite as
+>>> root, run sequentially, measured 101119 of 232961 lines (43.41%), =
+75800
+>>> of 171070 in tools/perf/ (44.31%), 142 passed, 133 subtests, 47 =
+skipped,
+>>> two timed out and one failed (130, the stat test; 17 now selects an
+>>> absent CPU instead of an online one).  The parallel test mode starts
+>>> every test at once and times out on the four cores, hence =
+--sequential
+>>> and --timeout (18).
+>=20
+>> Hi Arnaldo,
+>=20
+> Hi Athira,
+>=20
+>> Thanks for adding coverage support to perf. I tried this on powerpc =
+and it
+>> helps to see where the coverage gaps are.
+>=20
+> Excellent!
+>=20
+>> Steps and adding just snippet:
+>=20
+>> $ make -C tools/perf coverage-prep
+>> $ make -C tools/perf coverage
+>> $ make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+>=20
+>> Output of 'make -C tools/perf coverage':
+>=20
+>> warning: some tests failed, coverage is still collected
+>> =3D=3D> Merging 1930 profile files (3.7G)
+>> =3D=3D> Generating report
+>> warning: 2 functions have mismatched data
+>=20
+>> Total: 93762 of 212725 lines covered (44.08%)
+>> perf: 72088 of 152293 lines covered (47.34%)
+>=20
+>> Baseline saved: /root/perf-tools-next/tools/perf/cov/baseline.txt
+>=20
+>> tools/perf (no tests/ or bench/), 100+ executable lines:
+>> the 20 biggest uncovered gaps, start here when adding coverage tests.
+>> --all for every file: make -C tools/perf coverage-table =
+COVERAGE_ARGS=3D"=E2=80=94all=E2=80=9D
+>>=20
+>> =
+=E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=90
+>> =E2=94=82 File                                     =E2=94=82         =
+Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=94=82=
+         Coverage          =E2=94=82
+>> =
+=E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=A4
+>> =E2=94=82 util/intel-pt.c                          =E2=94=82        =
+0/3244 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   0.0% =E2=94=82         0/143 =E2=94=82 =
+=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91   0.0% =E2=94=82
+>> =E2=94=82 util/intel-pt-decoder/intel-pt-decoder.c =E2=94=82        =
+0/3208 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   0.0% =E2=94=82         0/119 =E2=94=82 =
+=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91   0.0% =E2=94=82
+>> =E2=94=82 builtin-script.c                         =E2=94=82      =
+988/3221 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  30.7% =E2=94=82        40/124 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  32.3% =E2=94=82
+>> =E2=94=82 builtin-sched.c                          =E2=94=82     =
+1539/3737 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  41.2% =E2=94=82        61/141 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  43.3% =E2=94=82
+>> =E2=94=82 util/auxtrace.c                          =E2=94=82       =
+90/2035 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   4.4% =E2=94=82        14/128 =E2=94=82 =
+=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  10.9% =E2=94=82
+>> =E2=94=82 util/annotate.c                          =E2=94=82      =
+592/2348 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  25.2% =E2=94=82        49/125 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  39.2% =E2=94=82
+>> =E2=94=82 builtin-trace.c                          =E2=94=82     =
+1942/3659 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  53.1% =E2=94=82       135/198 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  68.2% =E2=94=82
+>> =E2=94=82 util/sort.c                              =E2=94=82      =
+749/2427 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  30.9% =E2=94=82        70/246 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  28.5% =E2=94=82
+>> =E2=94=82 util/session.c                           =E2=94=82     =
+1038/2690 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  38.6% =E2=94=82        60/125 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  48.0% =E2=94=82
+>> =E2=94=82 util/header.c                            =E2=94=82     =
+2467/3941 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  62.6% =E2=94=82       150/180 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  83.3% =E2=94=82
+>=20
+>> For coverage =E2=80=9Call=E2=80=9D
+>=20
+>> make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+>> make: Entering directory '/root/perf-tools-next/tools/perf'
+>> every tools/perf file, tests and benches included, most covered =
+first.
+>>=20
+>> =
+=E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=90
+>> =E2=94=82 File                                          =E2=94=82     =
+    Lines =E2=94=82         Coverage          =E2=94=82         Funcs =
+=E2=94=82         Coverage          =E2=94=82
+>> =
+=E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=A4
+>> =E2=94=82 builtin-version.c                             =E2=94=82     =
+    12/12 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/bitmap.c                                =E2=94=82     =
+    33/33 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           3/3 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/event_update.c                          =E2=94=82     =
+    63/63 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           5/5 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/kmod-path.c                             =E2=94=82     =
+  112/112 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           3/3 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/mem.c                                   =E2=94=82     =
+    34/34 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/pe-file-parsing.c                       =E2=94=82     =
+      4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/pfm.c                                   =E2=94=82     =
+      6/6 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/sdt.c                                   =E2=94=82     =
+      4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/subcmd-help.c                           =E2=94=82     =
+    79/79 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/thread-map.c                            =E2=94=82     =
+    86/86 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/thread-maps-share.c                     =E2=94=82     =
+    47/47 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           1/1 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/util.c                                  =E2=94=82     =
+    49/49 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/workloads/datasym.c                     =E2=94=82     =
+    19/19 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           2/2 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 tests/workloads/inlineloop.c                  =E2=94=82     =
+    26/26 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           5/5 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>> =E2=94=82 trace/beauty/fs_at_flags.c                    =E2=94=82     =
+    22/22 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82           4/4 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88 100.0% =E2=94=82
+>>=20
+>>=20
+>> Notes:
+>> - The default table is ordered by uncovered lines, so on powerpc the
+>> x86/arm-only files (intel-pt*, arm-spe, kvm) rank first at 0%. They
+>> can't be exercised on this arch, so the useful targets here are
+>=20
+> I think we can have in the codebase simple perf.data files with Intel
+> pt, coresight records, sometimes we find problems that are relevant to
+> the most plausible use case for those encodings when doing cross
+> analysis.
 
+Sure
 
-PS: I used claude-opus-5.5 to build the QEMU/vfio-pci
-harness, run the tests and draft this report; I checked the result.
+>=20
+>> builtin-script.c, builtin-sched.c, util/annotate.c and util/sort.c.
+>> - --all sorts the other way (most covered first) and includes tests/
+>> and bench/.
+>>=20
+>> Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+>=20
+> Thanks a lot!
+>=20
+> there's another series posted that add more perf test tests, new ones
+> and additions to existing ones eggs will most likely bump the code
+> that's tested/covered in ppc64.
 
-PPS: The commands for the record:
+Sure Arnaldo, I am trying this series next "perf tests: Add coverage for =
+the untested perf subcommands=E2=80=9D, and will share the feedback soon
 
-     timeout 600 qemu-system-x86_64 \
-             -machine q35,accel=kvm -cpu host -smp 4 -m 4G \
-             -nodefaults -vga none -display none -no-reboot \
-             -serial file:guest-kasan-video.log \
-             -kernel kasan/bzImage -initrd initrd-kasan.cpio \
-             -append "console=ttyS0 panic=-1 loglevel=7 log_buf_len=16M 
-page_owner=on repro.nodes=video" \
-             -device vfio-pci,host=0000:00:05.0,addr=05.0
+Thanks
+Athira
+>=20
+> - Arnaldo
 
-- Other runs: the subdevice and media runs only change 
-repro.nodes=subdev or repro.nodes=media and the log file name. The first 
-run used kasan_multi_shot and had no page_owner=on.
-- addr=05.0: keeps the guest at the same PCI address as the host (devfn 
-0x28). The auxiliary device is then called intel_ipu6.isys.40 in the 
-guest as on the host, so the same unbind line works in both.
-- No MSI options: the ISYS on IPU6EP uses legacy INTx interrupts, and 
-plain vfio-pci handles that.
-
-Before QEMU starts, `run.sh` hands the device to vfio-pci:
-
-     modprobe vfio-pci
-     echo vfio-pci > /sys/bus/pci/devices/0000:00:05.0/driver_override
-     echo 0000:00:05.0 > /sys/bus/pci/devices/0000:00:05.0/driver/unbind
-     echo 0000:00:05.0 > /sys/bus/pci/drivers_probe
-
-Afterwards, an exit trap gives it back: it clears driver_override, 
-unbinds from vfio-pci and runs drivers_probe again, which rebinds 
-intel-ipu6.
-
-WirePlumber has to be stopped first. Unbinding intel-ipu6 on the host 
-while WirePlumber holds the nodes open triggers the bug itself, on the 
-host. The loop around the call was:
-
-     for n in video subdev media; do
-             systemctl --user stop wireplumber.service; sleep 3
-             sudo ./qemu/run.sh kasan/bzImage initrd-kasan.cpio 
-guest-kasan-$n.log page_owner=on repro.nodes=$n
-     done
-
-To keep the libcamera hook from restarting WirePlumber in between, it 
-was also masked with systemctl --user mask --runtime during the runs.
