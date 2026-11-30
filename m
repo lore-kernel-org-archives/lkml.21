@@ -1,71 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079249;
-	b=IPMpqsR0VplbZiUPAyNDc5Z22gGA6J6yJ4onq23uNWrfTy4Rg+WrRLDyVNnNd7x7Xg8V
-	 47NerADkmnWoeBnPviuRBdnaGABSTQZPU7VsmZU7k9E+Hq9q/PMag6etipg6KwiMuBl3m
-	 QJK2IyTsy4PJPzeYo1pRU+eWjMLybgoYwHWtuyK4HEiYsOI53Bqo7EOJqi0UuncpjTMqc
-	 O5lgQoBfQMrE3+y07seGbXI0ld5W/eBwm6Phd57rHmJP/ONUU8TqLZyk59R4qA4TJYNiB
-	 FpBCgvAwhvn7U92CY54gx/XEU15TCakLXc9UZ4p3P/z6zpAVSSQONcLRJimi8RT677w==
+	t=1796079256;
+	b=vQFhVmxLE7Vp+qx89MV3kdU0zq34y5DklpDdmmHEiVvDIw5tvqNXGFoLmppr/mnze9D9
+	 DpcY97mtzmT+YZNZEpvEUg+ESl2rqvIeeYr47wW85D5FNz8G3xsxX2PHFLejzfElmb0Ec
+	 0f+/87+MvCrEK+O3Ce9WqOSJlIeRoUG6aLKh3uKsJBDLG/NSITn8YDV/PZIPbJD7OZFGJ
+	 t8zQ34+d0D3NcqV1PL68tnQVEN8jLmZcVbBFUTPUpr3lW8coGTnfaHVHikj2P334ysYdi
+	 dL8yawmZspQw4dD28vn6jdvExtQxsYv3YpOGBR1eTB3l+c7Z2abddIZTHE0DzlDYSTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079256;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=CD3qhSLrtgvbKgSeTOWRF1HLmWps73uytG0S/j325x4=;
-	b=loTuyhCWdpgGIpeZowVp1fA44CgxyVk24gEbmj29CWL8nNUQeLO8YUcf7bGkbwigMOQt
-	 589wqujLuVmAhfr7C2UzAkUetp50fcYL6cadG2Lcclk/8ZkfOSCULtAgA+aZrFSCUX+Ga
-	 ipQ41DKAP8Td/w7NlnHh3DYzrJTe3f9HDZaNpDVdEf872Kmt6usRXmQtS55YbWlhYSmMc
-	 qLg0NLUV/ybpIseU5tCwz9lKg0Hu0J8JCZccHmOlv3rZIihJ13IbxzhJ+ZiqMEpI+v2YI
-	 7RLnhydDyxFcoH713NAL9PKocSPQjij2Z493tNnIfM5XeShwrUfe10zdmjUfjBJKxpg==
+	bh=UCxs/5jF6p5kf2V4cs1Rh46C25rKLVM1ALIu40YuKiI=;
+	b=b71jAEET3XJ8alpl4dH4mWay+mxDNUpr/DK5qck3lddyY2PwivkLHhqefUJ/QUWnjZrs
+	 8Wi+418Y3fXwbRzcBVp4+c2VRpDzLlIbufVAnUvuc1kd79Kz1Au3tgGQXGE9CwIYE2AOq
+	 DAK9cS4P5accqs2Ia7LN42UHqnBMdywt8PkZOmJHMhhtrOS+jdtgHLtym2C9NGMqsk/C+
+	 2qEltJD8qng28hRy0LCm+sE/WEr9l4Ck3EHJB7+Pm/41KhPpshW03zqjMS9knQyD5TVYC
+	 Um4X2pUcAjWd6VJcwWeA9J3PB6Ehv5sfP8AlQ61Zl10ZiFYy+XZgvV2QZBhjhXim86Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fszCg4KT;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="RZ/anhKk";
+	arc=none smtp.remote-ip=209.85.161.70
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCF3606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BCF3606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1F1606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1F1606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fszCg4KT
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-3425098ae4bso10909001eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RZ/anhKk
+Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71ad06319caso10229721eaf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:54:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079249; x=1796684049; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796079255; x=1796684055; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CD3qhSLrtgvbKgSeTOWRF1HLmWps73uytG0S/j325x4=;
-        b=fszCg4KTBmQtVft1aSO4rIDSl3PaMgv//6t+j0+D4Xt9y06eTWLrqrfFtLG1So1D+b
-         HX3viiU0pMKFEGyVWdoC3UY5YXhOqfmo/k/6KvGdnYIYb+pYrgvWu/wo/fzy8d4VBygw
-         HBWEcccTEB/lvC0gxAf5JAHEYW3Fb93BhS7D/O3VrtdPxR9UEWv1Y8nCB0KEqocRKAoz
-         24xniXaurYM8hUX1uYVyZElArRHvXPogojsuWpUBGbmSNw72+r/v7XEQI7OfKvH9Lhlr
-         MK+RZX5dD4FOL8GscF4oHWJd7ETjMu8T45DISH8n55A/adLvbfFlhUi2k8RFORPCgrRg
-         3hbA==
+        bh=UCxs/5jF6p5kf2V4cs1Rh46C25rKLVM1ALIu40YuKiI=;
+        b=RZ/anhKkJHaMevL24r9RNh7fz3rGRKkG4CO3qmqcuN3SRBPOcDguJIElbem7StLifD
+         hOgWhb+afvE0yWaDdvBTkjyZfdmUM4LbVtkPBcTSTYvqz7w/Kp2nVk7f769ZOhQcBbMf
+         W+PkpRNbJzjoGjE8MR41Z3A7riIPFc9UZGk0LOWBCKtj5O0v1VBkMgaRgeapC9mP3J8T
+         IhS+ZRebpGMJaxkg/tp2IiWVaq3o4BJ1fha/OCssDQWnPFQlmiEIRs12HmpYsRgoEKXk
+         14KHkICmkBNE9jv/M4AabcP5b6So8vMoo4ltsEMoF3ZmIPONcEig/maHmFcLLvLs/Gtx
+         f4gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079249; x=1796684049;
+        d=1e100.net; s=20260707; t=1796079255; x=1796684055;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CD3qhSLrtgvbKgSeTOWRF1HLmWps73uytG0S/j325x4=;
-        b=Y6ECSs2P26oMIBprtDIvJr7miVSZkkbwfDco5+475ajMoYbGMfMBSRWe31NHOWc0qZ
-         OJnqA+05yfa8r1sDCyRoK94Csf0LY8rHC1eD92veortqQ/btNwzhrEO+2RoQsl2bVRvp
-         tTlekPVjMNAoLZJMCJK+0t92MeF9yBNCjOTDIKvI+p/t25wGtQPGdFSiAqI8o9R150Q8
-         xqse2Ix/hctnT8DPpbjhH5i+5XWagLqF/OXP9bHIBffM+4mOGNERlVPywAFvHJdUTXOe
-         c4OWH5wJJ6lmdGIjK60Kz2AvZ4NIdonuNZ6r69LiWWZ8wapwg0jlPzdoPmwYQLrYQ5De
-         XhxA==
-X-Forwarded-Encrypted: i=1; AL+hErEZhHbRxyaeO9VvCJnzjiuaPisyA1HBPbGOmUAJY1aKxtJRuklz80HvqASLmoO/e+XzIkqL6SqGumTO1tE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vOWmo2v7rOHEoyMqQrV1ZPTjfEMMJERtYwxn2M2oSFPDUzGEN
-	G2zga01AznL6OdH/swEVKtCpdzgPCL+T1p9CbE1/PnUbMr3tpXeiPcRGlqIGDCYPTxMHMzjdtxC
-	q9ugQBvgH4w==
-X-Received: from dlam9-n1.prod.google.com ([2002:a05:701b:2089:10b0:1b5:9c3c:fdc7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc86:10b0:1b5:a8b5:37e
- with SMTP id a92af1059eb24-1b5a8b50562mr6995178c88.11.1796079248392; Mon, 30
- Nov 2026 14:54:08 -0800 (PST)
+        bh=UCxs/5jF6p5kf2V4cs1Rh46C25rKLVM1ALIu40YuKiI=;
+        b=BrcmS51EUM/9KP/YAX3n5nCiIwqbxnnP0YLcGsY4uG/7u+H7IXrw88w6qI+8c4PnvZ
+         i28Ij9yH9ecrGQXXysgl/UGabqglcrKzL1cAYYgSFe1vdZKp1He2+cALAZj47Kug8VGK
+         qhQdMzdt60b/cFXpQ1l0ko9cL0JccBtmuZnJxMIGdaJxvd46n5GWhHu+rhc/KFRoDwbx
+         k2MvbjUyQ8nkXIP5qdoMIzUbdf/Bg700kjRi0VdK4n5feHJxOkSX8Ql3fW52wWIdipHb
+         8skQJHDC9ZEDnouGsO7NbCIxrFHof3sp6MF+/+yJUnUO3tq62w8NlhTrvWVY7+7noBhO
+         eYJA==
+X-Forwarded-Encrypted: i=1; AL+hErFyNy4HT/ZXtyNVuSR0beB7TGuQOpIGrcWfkSC7Me7+X/WVFgB2MKiP3oOxzpT7e9n68e2OrQBWUcnwmv0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+36LjeyyAOvwTKyHd8MwHqOKL++6n1IyCCwHkW82LLtIrirsfq
+	/FXCOW8uE2fy/EWyL6+oe89LsSgq9spuKBLdEWv2RYzUTti73trpCee6JzVsll7bj0QNPJ+50vO
+	prZNgfv/kpQ==
+X-Received: from oobep8.prod.google.com ([2002:a05:6820:f48:b0:71a:e5ef:129])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:418c:b0:71b:36d:65b4
+ with SMTP id 006d021491bc7-71b395cbaa7mr26188606eaf.54.1796079254678; Mon, 30
+ Nov 2026 14:54:14 -0800 (PST)
 Date: Mon, 30 Nov 2026 14:54:04 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -77,66 +77,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225404.97988-1-irogers@google.com>
-Subject: [PATCH] pps: clients: ldisc: Fix uninitialized info.echo in pps_tty_open()
+Message-ID: <20261130225410.98349-1-irogers@google.com>
+Subject: [PATCH 0/5] watchdog: Set missing .owner = THIS_MODULE in watchdog_ops
 From: Ian Rogers <irogers@google.com>
-To: Rodolfo Giometti <giometti@enneenne.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
-	linux-serial@vger.kernel.org, llvm@lists.linux.dev, 
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-pps_tty_open() declares struct pps_source_info info on the stack without
-an initializer and never initializes info.echo before calling
-pps_register_source(&info, ...). pps_register_source() copies the entire
-struct via pps->info = *info, leaving pps->info.echo with uninitialized
-stack contents that are read by echo_show() when /sys/class/pps/ppsX/echo
-is read.
+watchdog_open() calls try_module_get(wdd->ops->owner) so a modular
+watchdog driver cannot be unloaded while /dev/watchdog is open. Five
+modular watchdog drivers omit .owner = THIS_MODULE in their const struct
+watchdog_ops definitions, leaving wdd->ops->owner NULL.
 
-Initialize info using a designated initializer so info.echo and any
-remaining fields are zero-initialized, found with Clang's
-require_explicit_initialization attribute.
+Split per driver to simplify review and stable backporting.
 
-Fixes: a0880df0ccde ("pps: serial clients support")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Note: Found using Clang's require_explicit_initialization attribute;
-an AI coding assistant helped audit call sites, verify Fixes commits,
-and draft the changelog.
+Tooling note: Found using Clang's require_explicit_initialization
+attribute; an AI coding assistant helped audit call sites, verify Fixes
+commits, and draft the changelogs. All five drivers were build-tested as
+modules (-DMODULE) with LLVM=1.
 
- drivers/pps/clients/pps-ldisc.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Ian Rogers (5):
+  watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: max77620: Set .owner = THIS_MODULE in watchdog_ops
+  watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
 
-diff --git a/drivers/pps/clients/pps-ldisc.c b/drivers/pps/clients/pps-ldisc.c
-index fa5660f3c4b7..dc24b2a32236 100644
---- a/drivers/pps/clients/pps-ldisc.c
-+++ b/drivers/pps/clients/pps-ldisc.c
-@@ -40,19 +40,19 @@ static int (*alias_n_tty_open)(struct tty_struct *tty);
- 
- static int pps_tty_open(struct tty_struct *tty)
- {
--	struct pps_source_info info;
-+	struct pps_source_info info = {
-+		.owner = THIS_MODULE,
-+		.mode = PPS_CAPTUREBOTH |
-+			PPS_OFFSETASSERT | PPS_OFFSETCLEAR |
-+			PPS_CANWAIT | PPS_TSFMT_TSPEC,
-+	};
- 	struct tty_driver *drv = tty->driver;
- 	int index = tty->index + drv->name_base;
- 	struct pps_device *pps;
- 	int ret;
- 
--	info.owner = THIS_MODULE;
--	info.dev = NULL;
- 	snprintf(info.name, PPS_MAX_NAME_LEN, "%s%d", drv->driver_name, index);
- 	snprintf(info.path, PPS_MAX_NAME_LEN, "/dev/%s%d", drv->name, index);
--	info.mode = PPS_CAPTUREBOTH | \
--			PPS_OFFSETASSERT | PPS_OFFSETCLEAR | \
--			PPS_CANWAIT | PPS_TSFMT_TSPEC;
- 
- 	pps = pps_register_source(&info, PPS_CAPTUREBOTH | \
- 				PPS_OFFSETASSERT | PPS_OFFSETCLEAR);
+ drivers/watchdog/arm_smc_wdt.c    | 2 ++
+ drivers/watchdog/bd96801_wdt.c    | 1 +
+ drivers/watchdog/ebc-c384_wdt.c   | 1 +
+ drivers/watchdog/max77620_wdt.c   | 1 +
+ drivers/watchdog/meson_gxbb_wdt.c | 1 +
+ 5 files changed, 6 insertions(+)
+
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
