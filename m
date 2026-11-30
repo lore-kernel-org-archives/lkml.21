@@ -1,110 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043418;
-	b=23lEGLaLFpuWdtKBjnffjJPZLkm0QeDhNWJMKmCAHX1SmirfThzdRfqzyBs+9kM/jf3L
-	 uX96z/wsRJ5DW0SIPXvpG13vTDs9KrNPEuGvimtkdQb/lzLpgMwXCVpcgba+fRBNnlt2r
-	 eyolY+vyIiSx7LaOSEX2AiEc8GHHzjvyqmL8a99dvPxgXF768MbfjdyqCpujl/cTsdgcT
-	 bwXd/JTcSyizyipSVd6bH30k+sMBDGEpw7JOl7V8APf9pcEoo8fTUY0KzyliyUiCIgN95
-	 x6eaQmNcqzsS8Mgi86sw+28hI8uEt9qiwKMMLQ87XvkdOkYrcujEoLMiWtCPi1D7djw==
+	t=1796043429;
+	b=jI8qDGBXldTkubMCVELUH6p/EgtZd9t0wkhH0esfyUi6c4cS7P0iQrCZfw9/Yb0Bb9my
+	 PA5LE4EiREwnckiavjQeGHXmqM8QLkrJd2xxiIYlCyQZ+OFqCroFsK4NAx0ucx/CRGkyo
+	 z27jqoxYTDnhhmKKbA0rs8/XpIdx8PAPudBwRGWUFwjFkJMBOQNYz3Wk2dDxK4rSKF3p/
+	 YVpdzNcxaDAHRrCxYdJtYRdIpnBmHrKU5PRA9atC7yNYXyMFuqvsyxrBpW+acppQLniBU
+	 zfx0FH3lrenDdkqrTP8V49WYvt5GoRv4w50qK0wSXF+EfkwlkcstYVEKT+eXTbi6l3g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043429;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lZDSaylbNmwUtp/nauqhDPTtlyEAsXU3fkWSURDCaiQ=;
-	b=yEnHuasOIz6AOO6avbdBOHMwFCRcjRsNMdIcyRGD1oFpexuu9jqooFTneoyxJ2a2IiZ0
-	 IIKgvP1rEGaJqjeVMZvzvEk1ZS3KvksrfZlbCDA++h3j557I4yCRJ//FbB3QYiFrVbVTx
-	 5/oWf0Gzv7s8TfdsnFRrdzpSl1MvLcuUOo1PplTtA0/yH9nFwsTCwd492RlyFL8W4664E
-	 +oQc0Ul+hvxkDWjFnsWvkDP0nIxj55/ixkBE/wj4z2MUNKmK4zc7GmTYrS3oDfR7kZGTM
-	 rvTuwtNBM3ohuJ3pbe+JMANLVCNEweeQQEHkSuFa9ExkZAHCcZQx95p6qBn1moqUTFg==
+	bh=9ZxaCtcss/W7aqfuH31dHZKnp//v0/V/cdFmsJ1P9bo=;
+	b=KStZo6mgP5BHBLjCKkXGmvlldIHSBjJlLFXuCe8ETSPCIHvp6fUgEojeisJ+pq+3qzdb
+	 D6sF7u1OgiY6xhtsRKHuq1B/uxd1C0+8bJWKxqb1LmjkhKquJXZeCKdMWGp/Hsj3fd0YX
+	 bzE9Brm760SqAqSGbiVPDw2r2ju3RsRyHWj2fy7ZcQ1mLOrUv5xvNCMY1rHJJQ0Q/ml0W
+	 E3QekjUNru5wZyhCZs8rlTaLjd/ijvwDpXbjLTPboyyvXchrzniNqU7s3chkOnJ6QTxzT
+	 PH08p9Gx1qz6pZw161dvbj9Ss+aYRf0di1Li4wVDNT1hmzt9czNUUfitjXbfiomwHXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kAcm9W2J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.7
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013007.outbound.protection.outlook.com [40.107.201.7])
+	dmarc=pass header.from=nokia-bell-labs.com;
+	spf=fail smtp.mailfrom=nokia-bell-labs.com;
+	dkim=pass header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=iBLhU4Ic;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.4
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011004.outbound.protection.outlook.com [52.101.65.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CF606A330;
-	Mon, 30 Nov 2026 12:56:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30CF606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49665606A336;
+	Mon, 30 Nov 2026 12:57:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49665606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia-bell-labs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia-bell-labs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=kAcm9W2J
+	dkim=pass (2048-bit key, unprotected) header.d=nokia-bell-labs.com header.i=@nokia-bell-labs.com header.a=rsa-sha256 header.s=selector1 header.b=iBLhU4Ic
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xzhFoMzVYEUHi0uHCKYiZ6KavSSAIsM7dTnCW8Kuqgb1bR3jIwKypYGTEw96TE7UfGeb4ZkcbgZvZtLsw8AHZsSOA1C2lcs8fXBHGuAee7aECmACZzbJmb/P8Qcc31q4xk/YQ1e6z79YdECbL7JWO1ui1MevvmF2dVTELhZtldlhH12XxoZ+KRpPBFzhNfyFE8w8yrx2xDltMe6T5jjMc3/bic1HmU/ONc/Llni2ofKofQo2WpCogOwypBwe4aW/inRAertYgdw09R0JVXhkoUT2guDmOkW5dTVjW+pxAQk8LvxutvdBbuVs18bspyKWVccaWFv4V7uXWErTWfQIvQ==
+ b=HovD8Yj9M9uanj8Qujm7gEEIog/Gl+z63jguBg2IqiJ57JWgt8zlOlEbN0QK5qNkjRYCIFK+FDcdzwNl90LxX1vaxOiYxUbRdOFCdS0CXV2XwKUkbq4ICoKpHWMWZwqiaJz5/HDzUqULasJjaCj/HNZGaMH38fpWGDeTz5y/hWiIF6beD7ElQn9GIraXxUe0O1GmdQ59j8Gk5Qoe+SHgmPKtSNDekszIzdFv3FzXLz67tpkXTQp7YkS3R/IRbQukyt9JrRq0I4OLX3zxI/T6yIAk/w2jJTmIICa6dU4N7PArXYX30EuwunPm8d0RG2cWR5FJjSPwOJDDKhIcDKHzFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lZDSaylbNmwUtp/nauqhDPTtlyEAsXU3fkWSURDCaiQ=;
- b=I0gLtt33BUCTNRrLFUyk76CNY0eRQeH/q4nAJig86zYr8XXDf/GT5VjSYs13bCJgFeWTQqq9JxgQc873df0yx7rpp9RQPGK2ChjnQANo6fewn6MhWjidNR3fQ2rxwn9Ay8UCm1Tgag2amjcj1dSsOE7chlrXY+iUdR3GOlAhvivBVKyVzOC68tSid6IwEVv/Q/N/a9qrb4Iw6+luTfq6FTtWdtKfpGOnYT5eP+DaM9kw3+QohAp6naULz1lEjXzPOfz0njjWGvk44eAaqV71jwEWw8a+q3KiGCdkaeKCc00qFjUJ4/pjub6d0ITOV0Id62TRQdr6Uz4wMW7a917ifg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ bh=9ZxaCtcss/W7aqfuH31dHZKnp//v0/V/cdFmsJ1P9bo=;
+ b=lXptsqaHJA2AtmFaPAD7w4MN9VfIVEXf6ubiXLtdawE2xlApssYSeSYshBVBmzMeI6GAFzesqT8LYJn2L/L3p8pq1eyHemUtvgdML4oI8Tv4GWQxdY4MgrQea706CEcy51FohOi1M3SOzh8wAKpr7JIWbjxfr73BsqwTjGV3q3XHO/F/AZAmkQWNq7E9uswMDYTydjYz8LxixW9XQjrEwuntXoelHDRi/AWvM60ZmPBsWyIoBNu8tuHjzyRbjQyb1O5so2hMToeuGdPXXR1Jn+O5KWYnn+4cB037MLmzYraDvN3b7YeqUBzDJghCia5LVe8A8O3h3+i+AEzDhABYMA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 131.228.2.29) smtp.rcpttodomain=apple.com smtp.mailfrom=nokia-bell-labs.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=nokia-bell-labs.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia-bell-labs.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lZDSaylbNmwUtp/nauqhDPTtlyEAsXU3fkWSURDCaiQ=;
- b=kAcm9W2JJbfFeicUqcBOlawPicmFsmEIDRAsoajbEv5q6G9Khy3qObOI35nrBScS3schSVzjc6zSuJM5sgzfF/qnG549rEQmUB0grxP1TDvXSqL/afAX8b1JQNqNcC39Kjea4i7TAzmgwcT0Au62xRCo9n7ci4k0gczvh/F0mX5jyEc0qFqXrEKJu/iTJFizumyGgHLGfqLHPDsaMaY3c7LPyNMW3/b2VQd6SQCtV4UTFRj0PMku0hy6ozZCTDN9qv+t7cKSSMN4T7vuZpkmPdpG8XtZjVlWWMLEgaicT5WY/gxbhxgddb3oF8xP/2nJ3uRAeh8c/dR6ycGxvut8RA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
- MN0PR12MB6080.namprd12.prod.outlook.com (2603:10b6:208:3c8::10) with
+ bh=9ZxaCtcss/W7aqfuH31dHZKnp//v0/V/cdFmsJ1P9bo=;
+ b=iBLhU4IcUEhur19RH/pcGqCQw+1r4WNVOiNtdmQDqyYm4M/2OPprHjLll5rn89ZNuQHPH/ZF+035/w/qLubLxjy4M0csknS0Z105DyVPhE9bg14JiXor1VvXOV84MN1u09orDUoJ+I1kPqJgPK0kHfQQhRg1iHFZZDUW4WqgQBeiQF2cXZeNOvgVN81JUvFzyfn0nCeSSAGPxSY4ttfCGYiLvrSzvdu9s+0SOj5a5vwB89iy82GHRabkea57RnC+DKaxvDMcP7hqcuXf45fIQVKH/ht20V9ob5QsFDkWm9/nYBYCb/XjZiaFCWEoGtXRiVOh8nCwQlSdAtwxsD+B/w==
+Received: from AS9PR06CA0054.eurprd06.prod.outlook.com (2603:10a6:20b:463::14)
+ by BR2PR07MB997887.eurprd07.prod.outlook.com (2603:10a6:2c8:1d::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 12:56:49 +0000
-Received: from DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
- ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 12:56:49 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 21:56:45 +0900
-Message-Id: <DN8K91YXUP2V.136JUVBOS6BPL@nvidia.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
- "Eliot Courtney" <ecourtney@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>,
- <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-pci@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH 1/3] rust: bitfield: add missing doccomments for
- associated constants
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Yury Norov"
- <yury.norov@gmail.com>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Bjorn Helgaas"
- <bhelgaas@google.com>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, "Alistair Popple" <apopple@nvidia.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261127-nova-gsp-dbd-v1-0-0fb5f7c2ce63@nvidia.com>
- <20261127-nova-gsp-dbd-v1-1-0fb5f7c2ce63@nvidia.com>
-In-Reply-To: <20261127-nova-gsp-dbd-v1-1-0fb5f7c2ce63@nvidia.com>
-X-ClientProxiedBy: TYCPR01CA0205.jpnprd01.prod.outlook.com
- (2603:1096:405:7a::6) To DS0PR12MB6413.namprd12.prod.outlook.com
- (2603:10b6:8:ce::10)
+ 2026 12:57:05 +0000
+Received: from CPH1EPF00000528.eurprd05.prod.outlook.com
+ (2603:10a6:20b:463:cafe::23) by AS9PR06CA0054.outlook.office365.com
+ (2603:10a6:20b:463::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 12:57:05 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 131.228.2.29) smtp.mailfrom=nokia-bell-labs.com; dkim=none (message not
+ signed) header.d=none;dmarc=pass action=none header.from=nokia-bell-labs.com;
+Received-SPF: Pass (protection.outlook.com: domain of nokia-bell-labs.com
+ designates 131.228.2.29 as permitted sender) receiver=protection.outlook.com;
+ client-ip=131.228.2.29; helo=fihe3nok0735.emea.nsn-net.net; pr=C
+Received: from fihe3nok0735.emea.nsn-net.net (131.228.2.29) by
+ CPH1EPF00000528.mail.protection.outlook.com (10.167.241.139) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
+ via Frontend Transport; Mon, 30 Nov 2026 12:57:04 +0000
+Received: from sarah.nbl.nsn-rdnet.net (sarah.nbl.nsn-rdnet.net [10.0.73.150])
+	by fihe3nok0735.emea.nsn-net.net (Postfix) with ESMTP id 63A5F211C4;
+	Mon, 30 Nov 2026 14:57:03 +0200 (EET)
+From: chia-yu.chang@nokia-bell-labs.com
+To: emil@etsalapatis.com,
+	martin.lau@kernel.org,
+	ast@kernel.org,
+	kafai.wan@linux.dev,
+	bpf@vger.kernel.org,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuniyu@google.com,
+	ij@kernel.org,
+	ncardwell@google.com,
+	koen0607@gmail.com,
+	g.white@cablelabs.com,
+	ingemar.s.johansson@ericsson.com,
+	mirja.kuehlewind@ericsson.com,
+	cheshire@apple.com,
+	rs.ietf@gmx.at,
+	Jason_Livingood@comcast.com,
+	vidhi_goel@apple.com,
+	Mike_Rudolph@comcast.com,
+	Jeff_Howe@comcast.com,
+	srichard@netapp.com
+Cc: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
+Subject: [PATCH net-next v5 3/4] tcp: add TCP_ECN_SEND_ECT_1 flag for congestion control
+Date: Mon, 30 Nov 2026 13:56:57 +0100
+Message-Id: <20261130125658.20292-4-chia-yu.chang@nokia-bell-labs.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
+References: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,80 +130,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|MN0PR12MB6080:EE_
-X-MS-Office365-Filtering-Correlation-Id: a6a35be1-60eb-409c-ce65-08df4ee165a8
+X-MS-TrafficTypeDiagnostic: CPH1EPF00000528:EE_|BR2PR07MB997887:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 6da75cf1-a744-4270-8593-08df4ee16f22
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|376014|7416014|23010399003|366016|1800799024|921020|10067099003|56012099006|11063799006|261021121427099003|261026121527099003|261102123227099003|18002099003|22082099003|4143699003|6133799003;
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|5023799004|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|921020|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	LdFLUIeGWiy/hUFD+EvlHoszSJyBzrWQ0ffrLsl1pU5e6LgUOPzcEHwdahUDskraOxjIDbpiFah1Vwl+OLGId3j+80/2pZy8km2JST/oOn16F9LDmrYu/lYvNFr7ISS/1di542KwBQ96CjWQSdvMtVcPwT0ana1CddO+IOG2nLTGECYrVdZ+LGLMNDbeqfcEseYUIOs9xYDs28fzRDcXGFU5fhxio8/Tt3V6hwvtRYnKk4fvXf++jfiLEkrb4Qu2erMQk5cz9tFFQf5XdShSHweXvxYBNev3RTEfBueBc38pUDfVwrncL8Tlu4L+h15+JmJAIFyd2xQ2rYcsaH20n5U63Y5Q6s3FDnhnfHK/2b0RvRzyQEogbPCc2Zw/rn2T7Ufh2s9lb1NKbZ88P3ZX1s5UBW23rsNJ4rbh5pcDM7dVx2b4G5EpMzHDR2p4IzZQyAAHIYRcLDu+7blLgUGghxFSPubktSubu+1vwOw5ycwzhl3ov9/YvQaojdbO/8CD0FRHyHR67lff0bcx/MmUyjq0ox/MQ1TN5j9431llBR+AsehwGus1sSyrd+6Q88IiZBXQCQJH8pvd2ulAoNruNdfOQGh49A6IWfRx+we9GurJEKICv63ujbA07GfmZ7bzULYcZvWeqxVRc2Fh7iHe/zGZPtWwu6Q3UHTPWB/q1EsAv8xmWGofIyvd1uqLT6t3/CCzWAtUVcsp8d+5py+mUQ==
+	XsAcp72codpp7FM3wEQrIWI+RbtlKHqkTH9Xkz3jXROByQTT+RfNSf0EqqfxdFXNguSIUoYwYR4Go86oKuAsRlDdbqkeHE5PI7TUA3gYCvt4zQbdCCGOWror0vA+aES3cknCp14lG5K2z1oyC6FarW0eKr1icObuOW1G57x0tT8jTAzDJZBaiqn30Oxjhdyfea5S5R7GTdsIR2eAiJ9FfVasUvnbkq/xfftK0IKIUh46SYDvp3M0PEPAjNQVPO34dNdovD7F1se8k2BT79RvHhilg9MNzLw9iSEEAZ9QrEI68YPPL36MS4QQpCDSpj687a5axc+NTGIlOx1pPhwUWhK8Mdg2KvJxz9xK3Mgo+e4rCFqjuKmoKnDM6TClR+zzB+/MQwS7Mao7fCXLFqKpOlFOB4aS8Lfv5ty1J53tCcvitcUP9OulUHfcSGc1KZN+cV9yoMPyQUJzwslAusl7XfuWmITnrEYja0ryXGJPOOq6xAvGnq6quRplrk/5mP34UPrYvV6SrhfPTGYbMFbpNA4wqecY/IyfZf6d2VqUR6JqlMjJKrXRDe7TPQios6SGIXBTPx1WcAex64J+QTNXwzGdPC+H2LXt2Owqb/nRMZcDtQk4lXYqNuOmWeWTjNvkOQcvhV//FGQR2HV/9Lhx48FCjzWOPvXu3GakG7/i8Cw6yIDCdyH/CdgI8UY1UpC0xy/VH1MEvj7BmQazboObxYLUTvCzXaSdlcOwMt7/gTEIbAKj7eoSHSR2ZOTh5a1J
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(23010399003)(366016)(1800799024)(921020)(10067099003)(56012099006)(11063799006)(261021121427099003)(261026121527099003)(261102123227099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+	CIP:131.228.2.29;CTRY:FI;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:fihe3nok0735.emea.nsn-net.net;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(921020)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SVBNNklhdkFJalA3SzByZ2NoUDBWMDNzMFBSdXk1NE4xT2IwZjNNeklhaW1L?=
- =?utf-8?B?azZidk9Nd3JBSmFITEJzd1pSL2QzNndBckVmcWFITFBqTlJ1aURMM1RNV1dF?=
- =?utf-8?B?dW5ESlhCZi9ITDlRcVdTNW95aEdJL0xhbmxJeFA1RWV0UEU1aWUxZFJwMDBq?=
- =?utf-8?B?OW1CTjlRcHBaN3VzVGUzNFhJN2o1ajBnSzk2Y0JLblhDaDQwaEpIcEJWOWJV?=
- =?utf-8?B?SW5HN2ZGczlDYjQ1MjA1NVVCTFpMY0FHNTc3SDhyZUtRK05kV0xvWVRScXpP?=
- =?utf-8?B?anVxbUo2VW0vSGxPT1d0eExVUjBPbDZaUnhBd3R2alRqQWt5QWxkakhiNVpI?=
- =?utf-8?B?MnYyUHJPNDZ1MTU0M1FZc1FaMEsxcytNQTFVZ2ptcXJpb204WHZ2ZlpUVFZZ?=
- =?utf-8?B?Q3oyc3d0NUhDSjY0MWhjbW5IbHB3c2Z2amF3TUZ0eWZGMUNmQzF5blBraDg5?=
- =?utf-8?B?WmpGKzNYaFFTQW5wNGlqdEZRdXUzYUxBYWpoK0JEOW81WHVxNS9neWQrTmdP?=
- =?utf-8?B?SnRaYXpTRCtScklLd3hwZGh1RHdVZ3BoTWRRTmZJcTFTdTVna25NUjlmbUNZ?=
- =?utf-8?B?Vm9laHN1Mmo4NU5uTHFQaXFsRjN1U3BueGlqRm1tM2VTSHBBVWlkVmR1QStO?=
- =?utf-8?B?RmphNTNKNUJtVFU0RTZ1K0JWSzVxa0wycWRBS1Z1VGtNTHI2OE80WDBCWE1U?=
- =?utf-8?B?R1ppRkd1YnBHeTkvVU12SE1TTmRsbDR1N3pzays3bUllV3NOZzVBcHljcjdz?=
- =?utf-8?B?WG4vQjFhZjVhUndVbm5rQVdIQldIOS9KSTNhemJ1UlhrV3VwRlJHcjVieEYy?=
- =?utf-8?B?NEVzM3JWWnBxRjA5MHdMZGtSWXd2MXk5RHN0VEQ5VURrQkl2VEMzSDQ4MEVw?=
- =?utf-8?B?V0NWQUlYVUxDUForSzVDMURnSFRleXJvTERMdTJrZjMxN3d4TzBUOFljcWtR?=
- =?utf-8?B?ZTVwL3ZwZ2wwWE9jdi9Yb1QxWUE4VG52aC9oR1NiVVJRSHM0cHZOY0lOd1o1?=
- =?utf-8?B?OGVCcGtualJoMS8vNUVCNTVBYkoxRHNmNDI1blQ4dDdubmtsVmJUZFJCQUY0?=
- =?utf-8?B?amxBbFVsVTQvNnhsNXJlN0xLOFUyRTM3QVhUU1pqV0JVQlJmVWlIZjFZeUkx?=
- =?utf-8?B?YVBRTTgrQXBHZEdTVWN1M3dBMzdSSFdyY1dXbUs1N2lCU2NRQXowSDZ6OHIx?=
- =?utf-8?B?dnY1SUNBSXlsUlZrMlVsQ0NxdGJKTTJYb0NOcTM5N0pUVlFDZ1BZNUVPYWx6?=
- =?utf-8?B?WnVhbzFyUUVVMUlUejRidGRtT29ncUY5SUZUTnVpeXZoRWNsbXk2N0QvSW1J?=
- =?utf-8?B?ZExzcGppOGhHNlhaWEIrS3hTdWpjSjFMZlhGdzFXYUVkV1FFbDVrYjVtMHNW?=
- =?utf-8?B?MFRwRWZGc3Bmc3FtWDJJczlPQjZld2JFUnJrcHl6VzN3RFZJU3BsMkNuRVZt?=
- =?utf-8?B?RVF1OE1NRmtiUnkzQ1hOQXRhWHAzRVRiRzZJMEg3YlVBUlJyL3Q0Tlo1WFli?=
- =?utf-8?B?ZVdZQ2JjMllRZklpT2owaEhxZ056bFVwOUVtTGR5aytWL25ONE9FdTZJVnZL?=
- =?utf-8?B?VWFrQXRkSGR1S2w3WnUxSXhMTHliNVdKbVB4eWdmYUNORW1CL0pnckh6UXV3?=
- =?utf-8?B?d3JVdDRtVjB2d1lHeWNzUzJsbW5UaGF5UkYvL2NTS3JHUFlBZU1CcTd3R0Q4?=
- =?utf-8?B?NkxDQmxaUkpmQUxoZEc2MS90YnQxdVRXUG4xMzhVZnFxR2wyV3YvK1IzTnNz?=
- =?utf-8?B?cWNkVysrZUhoS0F4MWRTSFVLTEZqeTJEdnBUWHFFbFluNGczSG91MVBNTUpu?=
- =?utf-8?B?aCtZaElvQ0h6ZyttU2tTU0FEZzNORkV0WS90Ukh5d3pyUFN3eUFIRys3akta?=
- =?utf-8?B?NFIwdXBwaXBkdHQvVnkwN1dURFZQME9tbk5qOUViRmdJM2grMmEwY0xQSUVH?=
- =?utf-8?B?ejdrMXpiN0FveE1YOHROaG0xdlAxZXlLZGphdUs2WUVxeHp1T3VUSXRlRUp5?=
- =?utf-8?B?eE8wKzlHWHFzbCtQeUs3UGZBWEk1Vkg5ZnlUMHUwcGYzMldETHA3cTFBV2pT?=
- =?utf-8?B?b2M3czF0SjhwckFKdE1Jay9HUm9yT1N5eEhwaGphOTJ5THVBaU9vZHovejJo?=
- =?utf-8?B?eDU2WTdkaFByVlpiam8vR0plb2xJLzFtNjEyZkk4L0hya0UzSGpacTF4OU02?=
- =?utf-8?B?Z3JQUUpBdHd3bkkwVm51UXlSTWR1dzhCMG1Dc3ZtMmh1MUN1SE9BekU0TkQ4?=
- =?utf-8?B?L3JVUmhKY2h0ODBQQU9TNCtWdGlTbXp3dk1XKzE3bis2dlR1L3N5dUs0UlNH?=
- =?utf-8?B?UE0wT1cvMFA2YllsY1BGVGcyUTJOeWxuek5nYnBnUjRWdlprajZrU3pkYnpI?=
- =?utf-8?Q?1+B6m+VA4SFgo97GxuPoahaQLQQuTyTKGGb/g7JmdO/YA?=
-X-MS-Exchange-AntiSpam-MessageData-1: hmhwFtLibD973A==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a6a35be1-60eb-409c-ce65-08df4ee165a8
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:56:49.5476
+	EXLetC8D4fdu3cfliWP9epR218+zcQozekdEY7lYkqD7v3a0TFy+BSXa67puR+LcJfDjRq1oYvBDeMGF7ZgLlsbauJVwi34awp7VsE6u3Vrk8rPHFmopHTw+J5Tiy8WFGwEaPb5mmOYyXbJoAiEwqrqvxpYmsWEBKM0R0v1mSeQpXzeXJH+oWhNZlduJXW4Tl+kC2n1H/8GwaI37RZ+Nw1ytPtfsmUNhOjFzrq2wkRRo24R5KWQjkvarwZTRisOFd+uuNxSR95JuGdEPmK/v1Qt4MxnwDL+P55N7NAQNqTD+LdIQbpkmAuCahXK0jz82FRMQBuGkIlsG/i7LWWT9pyWkLJOTUxzKSn+rFu79s9pd+JNY+xqweHIqtZAWbVfirnbJj6WKtQIAqMmA1cSZY6bgbJUDl5OwpPxOkPeW3QRDvq2DUUSr2Fcwl4PXIu5s
+X-OriginatorOrg: nokia-bell-labs.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:57:04.7800
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: IKALrcamrmkgVIJxp9gzi2+1We4wo0q7JU8rcpB2MFWkYvucNs78LVS2iGkF1/AeOv7JNqrDNNL4NCadkKgi0A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB6080
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6da75cf1-a744-4270-8593-08df4ee16f22
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=5d471751-9675-428d-917b-70f44f9630b0;Ip=[131.228.2.29];Helo=[fihe3nok0735.emea.nsn-net.net]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-CPH1EPF00000528.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2PR07MB997887
 
-On Fri Nov 27, 2026 at 8:46 PM JST, Alexandre Courbot wrote:
-> The associated constants describing the range, mask and shift of each
-> field do not carry any doccomment. This triggers the `missing_docs` lint
-> on bitfields declared with `pub` visibility.
->
-> Add a simple doccomment to get rid of that warning.
->
-> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-> ---
+From: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
 
-Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+This patch introduces the new TCP_ECN_SEND_ECT_1 bit, which enables
+a congestion control module to control whether the connection
+transmits using ECT(1) (if the bit is set) or ECT(0) (otherwise),
+when congestion control is initialized after ECN negotiation.
+
+A congestion control module, such as the upcoming TCP Prague
+using L4S ECN, can set this new TCP_ECN_SEND_ECT_1 bit if it
+wants to send the ECT(1) code point in outgoing IP headers.
+
+Signed-off-by: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
+
+---
+v5:
+- Document detailed comments for INET_ECN_xmit_established_ect()
+- Clear ECT(1) selection from prior CC in tcp_reinit_congestion_control()
+
+v3:
+- Update commit message
+- Update flag name and helper function name to eliminate confusion
+---
+ include/net/tcp.h     |  1 +
+ include/net/tcp_ecn.h | 22 ++++++++++++++++++++++
+ net/ipv4/tcp_cong.c   | 12 +++++++++++-
+ net/ipv4/tcp_output.c |  2 +-
+ 4 files changed, 35 insertions(+), 2 deletions(-)
+
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index 12129ae8b06b..1cc3f60da8d6 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -435,6 +435,7 @@ static inline void tcp_dec_quickack_mode(struct sock *sk)
+ #define	TCP_ECN_DEMAND_CWR	BIT(2)
+ #define	TCP_ECN_SEEN		BIT(3)
+ #define	TCP_ECN_MODE_ACCECN	BIT(4)
++#define	TCP_ECN_SEND_ECT_1	BIT(5)
+ 
+ #define	TCP_ECN_DISABLED	0
+ #define	TCP_ECN_MODE_PENDING	(TCP_ECN_MODE_RFC3168 | TCP_ECN_MODE_ACCECN)
+diff --git a/include/net/tcp_ecn.h b/include/net/tcp_ecn.h
+index 3bb0b2f692f4..a8a64be25c1e 100644
+--- a/include/net/tcp_ecn.h
++++ b/include/net/tcp_ecn.h
+@@ -55,6 +55,28 @@ static inline void INET_ECN_xmit_negotiation_ect(struct sock *sk)
+ 	__INET_ECN_xmit(sk, tcp_ca_ect_1_negotiation(sk));
+ }
+ 
++/**
++ * INET_ECN_xmit_established_ect - set the ECT codepoint after CA init
++ * @sk: TCP socket
++ *
++ * Unlike INET_ECN_xmit_negotiation_ect(), which selects the codepoint
++ * used during ECN negotiation (SYN/SYN-ACK), this helper selects the
++ * ECN codepoint used by the established flow.
++ *
++ * The codepoint is chosen according to TCP_ECN_SEND_ECT_1:
++ * ECT(1) when the bit is set, ECT(0) otherwise.
++ *
++ * This helper does not determine whether ECN should be enabled.
++ * Callers invoke it only after congestion control initialization,
++ * with the congestion control module selecting the codepoint to use.
++ *
++ * This changes the socket TOS/tclass rather than a single packet.
++ */
++static inline void INET_ECN_xmit_established_ect(struct sock *sk)
++{
++	__INET_ECN_xmit(sk, tcp_sk(sk)->ecn_flags & TCP_ECN_SEND_ECT_1);
++}
++
+ static inline void tcp_ecn_queue_cwr(struct tcp_sock *tp)
+ {
+ 	/* Do not set CWR if in AccECN mode! */
+diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
+index 3331679c81d7..34617106f5e5 100644
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -240,7 +240,14 @@ void tcp_init_congestion_control(struct sock *sk)
+ 	tcp_sk(sk)->prior_ssthresh = 0;
+ 	if (icsk->icsk_ca_ops->init)
+ 		icsk->icsk_ca_ops->init(sk);
+-	if (tcp_ca_needs_ecn(sk))
++	/*
++	 * Select the initial ECN codepoint based on the congestion
++	 * control module flag, while each module is responsible for
++	 * handling fallback cases when negotiation did not succeed.
++	 */
++	if (tcp_ca_needs_accecn(sk))
++		INET_ECN_xmit_established_ect(sk);
++	else if (tcp_ca_needs_ecn(sk))
+ 		INET_ECN_xmit(sk);
+ 	else
+ 		INET_ECN_dontxmit(sk);
+@@ -251,12 +258,15 @@ static void tcp_reinit_congestion_control(struct sock *sk,
+ 					  const struct tcp_congestion_ops *ca)
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
++	struct tcp_sock *tp = tcp_sk(sk);
+ 
+ 	tcp_cleanup_congestion_control(sk);
+ 	WRITE_ONCE(icsk->icsk_ca_ops, ca);
+ 	icsk->icsk_ca_setsockopt = 1;
+ 	memset(icsk->icsk_ca_priv, 0, sizeof(icsk->icsk_ca_priv));
+ 
++	/* Reset ECT(1) selection before initializing a new CC */
++	tp->ecn_flags &= ~TCP_ECN_SEND_ECT_1;
+ 	if (ca->flags & TCP_CONG_NEEDS_ECN)
+ 		INET_ECN_xmit_negotiation_ect(sk);
+ 	else
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index 08d0d4a639fe..7b694479095e 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -350,7 +350,7 @@ static void tcp_ecn_send(struct sock *sk, struct sk_buff *skb,
+ 	if (tcp_ecn_mode_accecn(tp)) {
+ 		if (!tcp_accecn_ace_fail_recv(tp) &&
+ 		    !tcp_accecn_ace_fail_send(tp))
+-			INET_ECN_xmit(sk);
++			INET_ECN_xmit_established_ect(sk);
+ 		else
+ 			INET_ECN_dontxmit(sk);
+ 		tcp_accecn_set_ace(tp, skb, th);
+-- 
+2.34.1
+
