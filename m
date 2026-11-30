@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796000502;
-	b=rSeMQTcwlNQObnOe8iMt4uuk0T47Me53YW0j1dQ7sIGmM6ZDjrNzbCkpaj6woBUTluoL
-	 6uNYCY8IiPEuc7cxgFDkugW+GU0r+mxuaFHZjcZRG9p80zB1qXMFg2CCDSvnCAIO0ZKsy
-	 6+3quf52OozlaPHVXQ8h4uOnUwrnDPm1/BcpS84uCC/aribVAgwF3gjXSmU4LVNPSbvqY
-	 gb2ZnOASHk+vQSseoHkoMH5n8A/hNBQRVmBYPdTuJTDHzFenqef4voMbaG9RWGsYKZKw1
-	 4HF0idQe1eGcxFnTZbC3QbQqh77SRqVrYeNa4LrIw53axcpGtil+Y3X4wkh/fdVB94Q==
+	t=1796000643;
+	b=P87vJzQMJ1sfOpcZpbqR5Nok6oYM2M5shCnFnd6qkjxF3we3esOZYYn45zpJkeim6n9r
+	 /BSI2H8Btbc6CAgfyfDNlB+VxZ3jKu3E0Z6Tjsup99f7zuLx7PXl2f9i/TlPNZtRcjCOE
+	 XkE7IKDz0L16+eNV2ImEZJ9fJx/1u466Q0jmFs2YhluGZrO23+75MjWsSQ4ymJ03Idnzp
+	 gIRh/nAb1ZBHLlcOSNuZ6gbW2Se9sar45y7kvwT7b/vfY+jePFyKAiR5vEYb0sZz2jx4V
+	 eZdTXg8rcGhRj+39M1ZNYTFl0T1wTtPHT3H0GqG/yCk/zkUOpnWnbvyimi3caeXX1Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796000502;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8xBpJVynfr9h8UMOrrifxBxxsWcjECvQxticNF4AX9Q=;
-	b=eWEVGvjLOhLNereIGc/qou4QzC4W/uu/9N4ZdWVUfRN+D18nf1CS4KMJmfERDb4/tyji
-	 n+3FzhPATPH3R8HmrjP89VWJuo6Z5g283CO/2vcpwwNCnrPd2S2p3c27+CAapZU9Kb3I3
-	 WIl5yK3j9agzD+B1WtU6f7xsOYGAiCAFJiqIdbRMPCIR8y3atWakp2SdGDTqsfSD5zc5Z
-	 VZwRMGXsiPJJrWn0AgRTwBSMeU1/53UZSWHCVAPMFRQYsEiaSifYNbV3Jxlhl65Vm7UDR
-	 +fzjn285QBgrHkhsWNAZsom79OLCdUDOCcQDwaK2Evq1mQDP1M2S9ujq44GdMTE9/8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796000643;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0ya7kc41mYThpDE6kGtF+qwtq82R5LEiViPzvnvls0Y=;
+	b=t8+jjqvl5XxVhMfRUlPByD67AG19/W+KALlFZAufekxVGolZoAwncTiOfAPak/0nTcpL
+	 5lcmf/EAmOoX9IAzpnZcxS8tiiTiZxZSBQLE7Ccq6qGV9QizJLf0MCZQnl6dwvcDvwBty
+	 ZdHy0hfOY526YWuB3vBFWK1/jjMqlm2GhhzDY/KXJmSSeaGmf39Tm3C5PLFOTMwHsw6K6
+	 RMuNmDELSDW8lxwo0KdBUw390iHfvY68N6GcVECKdu/wiiyeL54x1CBxBtDdQLhzlJVSs
+	 ttv52gRcE7G3xy5jYrr6FrJ32H0RTQIW6I7UPnwlxdK52nSIVuifAYQvUInojlLF0OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QwEAeLVQ;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBF07NGP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA5C3606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA5C3606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 091C4606A31C;
+	Mon, 30 Nov 2026 01:04:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QwEAeLVQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796000502; x=1827536502;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=hPOavsqkUGbmLxktW8DZk5ii92DIqy/qwFYgGd7fLAg=;
-  b=QwEAeLVQJSAEFGUFX5wXsjGmsGpxIH3CWUDAcc8LkmL+gGGXWgcSeFED
-   O+B4Iiq7jEDHVm8WJkbXRH4+v/alzMg5yRkE9gBKMmfUkgmUHZ2LwhWFh
-   HwzC89LlGnRkeMV7NvqB3XdVN5bzQRi7EWBtWyEJPKI3nzOFxqK50ZAPe
-   iEb95LC/rQhes8xzVcAKQ9y3gH0V8HoxRHB1726eI2yocElweG1dIzOKL
-   zxB8CzKH7uuI2hP9cOLqWlQefm8lDfmM3ji/limhvLq1ikVTHC3V/emvY
-   J4UwXC3QuISUx73MpWFFdncuN3FZ776JCg782wqwRe2maBbC6rsn7iRks
-   g==;
-X-CSE-ConnectionGUID: Q4PTkRsURcW0leIxsapVBA==
-X-CSE-MsgGUID: tA0ycKPeSJ2nzAMNZp4Ohg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4725513"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4725513"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 17:01:41 -0800
-X-CSE-ConnectionGUID: mp59KRoXRruv/dlgqaa9yg==
-X-CSE-MsgGUID: Hk1E5G4zSEeCAe8+lbwvbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="12930651"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 17:01:39 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXplw-000000001D0-2uxr;
-	Mon, 30 Nov 2026 01:01:36 +0000
-Date: Mon, 30 Nov 2026 02:01:14 +0100
-From: kernel test robot <lkp@intel.com>
-To: Edward Adam Davis <eadavis@sina.com>,
-	syzbot+97fde463a8ffb9e839d2@syzkaller.appspotmail.com
-Cc: oe-kbuild-all@lists.linux.dev, tj@kernel.org, jiangshanlai@gmail.com,
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Subject: Re: [PATCH] workqueue: Avoid noise generated by real-time tasks
-Message-ID: <20261130015819.Pex762qN-lkp@intel.com>
-References: <20261126102530.37205-1-eadavis@sina.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KBF07NGP
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E90341F00896;
+	Mon, 30 Nov 2026 01:04:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796000642;
+	bh=0ya7kc41mYThpDE6kGtF+qwtq82R5LEiViPzvnvls0Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KBF07NGPghm3ewubjUSnkeDxM6BOHLO3Wu1iLpl+LGEbr6OVo9eR6xDbql6x2j/u0
+	 A1as3uwHmA8eFpKap/SqNSn7eGCoJDJ7IpvT3lZb9w2XAGw3d6YDiRxaNvnjxEAilc
+	 o0ieC3opEl/3DD9uJEY8mHEoj/LQzlJdykH0sRtEXX1j0DsZ8glApH1559vDTTME3r
+	 LuwFZPNGwd8/pedLvSaqYtBZEGb697tKvjc/8HLo8N2/oykaIlDm89DlklvfE3uOGb
+	 UFdvTc4w77hy+XVBmHWKnSyKcsZQc9mBZ5sti7kG72ybJNdNgC2A/fGWG7WqsmhRGg
+	 131RQMWPpk/+g==
+Date: Mon, 30 Nov 2026 03:03:58 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v6 00/18] KEYS: trusted: asymmetric keys
+Message-ID: <awzLfoBjOrymaUmx@kernel.org>
+References: <20261128215621.2253928-1-jarkko@kernel.org>
+ <20261129232320.GC2118@sol>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,49 +87,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126102530.37205-1-eadavis@sina.com>
+In-Reply-To: <20261129232320.GC2118@sol>
 
-Hi Edward,
+On Sun, Nov 29, 2026 at 03:23:20PM -0800, Eric Biggers wrote:
+> On Sat, Nov 28, 2026 at 11:56:02PM +0200, Jarkko Sakkinen wrote:
+> > OVERVIEW
+> > ========
+> > 
+> > Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> > (OID_TPMLoadableKey, 2.23.133.10.1.3) for RSA (2048/3072/4096) and ECC
+> > (NIST P-256/P-384/P-521), and expose keyctl pkey-operations directly on
+> > key_type_trusted. In addition, extend TPMKey support to derive a
+> > transient TCG H-2 NIST P-256 primary key on the fly for 0x40 permanent
+> > hierarchy handles (such as TPM2_RH_OWNER).
+> > 
+> > This allows provisioning an asymmetric key whose private portion stays
+> > sealed to the TPM rather than sitting in plaintext on disk or in kernel
+> > memory, while letting privileged setup load the blob into a keyring and
+> > grant signing or decryption access via KEYCTL_PKEY_* without exposing
+> > /dev/tpm0, /dev/tpmrm0, or a userspace PKCS#11 stack. For example, a
+> > UEFI Secure Boot Machine Owner Key (MOK) used for local module signing
+> > can have its X.509 certificate enrolled into MokList while its private
+> > key is wrapped into an OID_TPMLoadableKey blob and shredded from disk;
+> > network daemons such as iwd can similarly authenticate with TPM-bound
+> > client keys.
+> 
+> Though patch 2 is nice, the feature patches 8-18 seem to add a lot of
+> unprivileged attack surface.  Unprivileged processes will be able to do
+> add_key("trusted", ...), then KEYCTL_PKEY_* to do expensive TPM
+> operations or attack the new ASN.1 and TPMT_PUBLIC parsers.
 
-kernel test robot noticed the following build errors:
+I don't mind restricting these. It's just that I neither found any cap
+check from the pre-existing trusted keys either. Except in pcrlock().
 
-[auto build test ERROR on tj-wq/for-next]
-[also build test ERROR on linus/master v7.4-rc5 next-20261127]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+> 
+> At the very least CONFIG_TRUSTED_KEYS_ASYMMETRIC needs to be default n,
+> just like CONFIG_ASYMMETRIC_KEY_PKEY.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Edward-Adam-Davis/workqueue-Avoid-noise-generated-by-real-time-tasks/20261126-182530
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/tj/wq.git for-next
-patch link:    https://lore.kernel.org/r/20261126102530.37205-1-eadavis%40sina.com
-patch subject: [PATCH] workqueue: Avoid noise generated by real-time tasks
-config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261130/20261130015819.Pex762qN-lkp@intel.com/config)
-compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130015819.Pex762qN-lkp@intel.com/reproduce)
+I'm open to that but I don't think that the wider problem is just
+asymmetric keys.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130015819.Pex762qN-lkp@intel.com/
+> 
+> But the motivation (over using the existing /dev/tpm*) seems suspect.
+> Is anyone actually planning to use this, and if so, why?  And why does
+> the entire flow including add_key() need to be usable by an unprivileged
+> user, and even support things like public key operations that do not
+> need the TPM at all?
 
-All errors (new ones prefixed by >>):
+I do see benefits for daemons that use keyring for certificate logins
+and MOK keys. Remains to be seen and however it is, it is fine by me.
+This is still very reusable code.
 
->> kernel/workqueue.c:56:10: fatal error: sched/sched.h: No such file or directory
-      56 | #include <sched/sched.h>
-         |          ^~~~~~~~~~~~~~~
-   compilation terminated.
+Uninvestigated and possibly wrong but it is at least within odds that
+tpm2-sessions and lockdown-hibernate could be bended also to use trusted
+key instances instead of ad-hoc protocol code.
+
+Patch 1 and 2 can be applied regardless of how this goes.
+
+> 
+> - Eric
 
 
-vim +56 kernel/workqueue.c
-
-  > 56	#include <sched/sched.h>
-    57	#include <linux/nmi.h>
-    58	#include <linux/kvm_para.h>
-    59	#include <linux/delay.h>
-    60	#include <linux/irq_work.h>
-    61	#include <linux/math64.h>
-    62	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Br, Jarkko
