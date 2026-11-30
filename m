@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019218;
-	b=G9pYpzcP7ixp3pjXHg6jRpFFjW4+XDq4I7s1pj6wb+80M52baIIQAp3Db6ozwbnSFRaf
-	 OX/iZ40kAUvzCQplfagN3K5FPabPcCu7gUcZgxGvn1xYC1b1vmzEjreaILX2CMD1utb/R
-	 XGSHT4P6zB1N7pN/lr38AkuJt50Eb0S6IZJRY5bS12qLrxUodbFXZLrjzBLX3qkVbtoGa
-	 +Z5fCp3MI+YUQpP3/1R668Kv0hrv8fktIID5XTNNkyroJmswQPmOuA8+E0vMb/SLdQwMu
-	 BTLSvOvuFu7gWR3ua6Ol3usuzeBdVdJ/7czYSiSheFl8HmbMr+BO9T1GNaTQVSHsQiw==
+	t=1796019221;
+	b=jitc/zMByQckWubC80I5JivcWdF8tniRnboEyQRnYZRjzdcUskLYe97B3eddvnBvVWJ5
+	 GT/YK8ei7KHiGtcppc2bqpzUiN+dXSbNvzdoRRtkLbfP+skEM3/KS6yDqKIQgZjuVbdFW
+	 yAuFu/qt8sF+DuOc/b524ruvWcMbyUjE4f9uDO+hMt0q0fkEPSRAnTmcXC/JxIyMlJbMc
+	 jtsv/fgAyhf2/fwpPHzSyR26jegZMBbhmgHSYmKPl4DzwTBybKrBxfj/LiQyNJMvZMCBR
+	 nvYU1vtlt+A6ysmP9mlhm7TgGd+xa8lrLiu28JeYUAuzWgH3FQJh1wlI1mWypVGtNgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pQvNekDyyTpnxSw7BDEveN/eFnmwM9iY7GVQ0pzpt+k=;
-	b=jLWFAfKGG7JbsYEoHXa2+1G1MAJCGx7+9dckJaenu9tnm4AwhPt+Y+6XcECvRYreOSbz
-	 oiZ4aYUy/T8wTfgRig8UBGY+uVh7VF0HPNON1VjuQyacTcrJcCJtQ879B6PUMtMrH7Av4
-	 r27HAf7McT4vmO5oJ1+ZfMZtZZHkG1c83/5nGmj5IL9LT7cCIQzgeVdGsTGvgK+9bvUt6
-	 +E2R5HXq9edsFXyWx10LU+Hkg01doI3kP9iJs6jC4cgeWSbyHWxymoQ1KgGw6VgszBt/U
-	 TaNMhn/vOrioNtTI8aNtH/9LtkoErKd24VDxsFCHsmQAr5xMsjVKvN4OLuoYXaP/tSw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bsm/Jiu0mJAjcsxImOCE1OUUGzn/bJctn4Yvzo9Pzs0=;
+	b=etjZzrVrPMDCVW/XZGGouD1zZTQQWH/EfXu5FXFqzC33OI7hAuQxoSxXLPSIBDsatPaW
+	 3jOCn3YZW0RKeW6CXLVkEtbkfnrfZUJg19oXUDY2iwnDfOob8kNOPM87jHUznnPVsk1uK
+	 fcy11AzPlMM+GWfSoGIpp+HLTcE43h5G8kGeD48mHTATpFxszwpdDi+Q8TAn3/dfLAgeO
+	 8ikNwFrEjceNvpQHCWyTm5DfxnNN2QvI931mRbAaK5PEI9uO8EhS2Gded6ZnDbA2pB9TK
+	 DIkGFH89tVKHEf8TKjO4/BlcU0a4wIB1lCKDLG2AwfPMpDyWVHDFVAxGE15nGyCC5qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9M5WiuP;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asrkqIee;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD55D606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:13:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD55D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3BE606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB3BE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9M5WiuP
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so3205472a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:13:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asrkqIee
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so875423a91.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:13:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796019217; x=1796624017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pQvNekDyyTpnxSw7BDEveN/eFnmwM9iY7GVQ0pzpt+k=;
-        b=K9M5WiuPlrePdvHS5WzCVOV8EKEPwpNamVnolZLG97OCaPH3I5+9NOUl6ThqirbrGA
-         0J7gS9aQ0qJo9ox+FdVXgFcp+zsRaVhwDBynMBwi3NX8QkPp9L3kV7Jjy98qhbxrM9RP
-         riAb1SWwEWUfX+UUXhvdUIGY3FcQSWl5m4+0CFcSsWnXbKd8kUQ7M1B6Kca3TBzBknQO
-         z0H81sDLN/N/4/v5ZaWPTWzCFT3vAc+FMnir5mk2RDt0X1jpmRrbSvYfDaKdZicfxuw0
-         I2gh6VUJjAvEKH6GENfvRcU27+AkEbEVPEDuTq3/g9Ai8oO7zO+dHlScdLg9Nbm3ZAQA
-         zHuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019217; x=1796624017;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796019220; x=1796624020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pQvNekDyyTpnxSw7BDEveN/eFnmwM9iY7GVQ0pzpt+k=;
-        b=YIR2Ml8VhCXsW4pfFx7V6yxbzLmKVQ3AnOa5NYv7QBIlXspLmXtRrN/bSCHWLgqv8u
-         0n45XyLF0kKSpmz9447vLQy+4mLhw92/qADJOTkeCxe/VWJNN5p5zkDmNnEK5BQTBizd
-         yAOpXuU0TUVcrses15cCNEuJkwNOHSmYmEUylJrodIzELqFO/+nWffozU5kG1UwxNBDS
-         Ff8RhK/wNHSTG/GXVW3SF2ivBtY9pgQThuUPW8l7K/m62w2t358noHToFUT+iXuoJrRo
-         qL0+IdKjZyqZHW5vubG6wi9liHe9SbPYzHJFy195nFIN7U/HX1jRWH2bTlNJ7kl+KoGo
-         FBbA==
-X-Forwarded-Encrypted: i=1; AL+hErGHFl25/bh3xIG8INjXjpBxwSqbV5DEFvy8vhV0g3ygGHsOEegTQf4oWXuVivE5gSlRAWH3soQuCnkdccg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/psaVKWXnjrbVh3gPVE+wl5U3G1klRyh3ys0YRH9efmGoE+IVC
-	3ou8atia3tO58PsXet9Qci76/AJNDUM4ALoddxAW+gOeoP7x1w+2i3r8
-X-Gm-Gg: AZFdTZc3bMYW8NLh+cIfQQZ+4XHHMMjMLoJaa47d2ewRIpBvqXUexHySz16+878i5If
-	gdNnGFdy2hYHQOyRalfCULdsM6KeKKKNQDYaiq5zjaiEVo1lGBkkjjwrzov80Fpcx/jTwyj6Tej
-	IkuRp0mfixxCVGS464cCzPpVGM3VRy68x42H7bonCVVPMeFwEMV4GYyvGvvJ1BV+HOsDBKqDmDN
-	1fmmSAomLoJGQxFNIdTnddtuYzkE9yh8RDoauVkFRpQcghpkO2C3i6dfjoUeEo49IATrBveyM9h
-	SCAxG9iyOkeN43ZxK5DewTh6eolRJspqxSfip6meGmSMAREQVnecS8gDXmD6WKxjZKU8L9Ta13R
-	AC8o/BXB0SsJtx0S44kAitfzdkHRtbbFPIMr5FmuXkg9EOh0A4ulqjRnAHbpMLNmAPD4y0FNFIs
-	3LWL4WHlVb1KNO8SRRYigHvLH0WgbxK9ck6rqHsmAtLxFAZFdlL0wIw6pflReOXTMaOaVzBd9HI
-	32r5shPQ3nj+pxYRHml4oijpcebW78J2IH9PeZ3uu9BUzFJC2nY1opO+GOZvL84LJFd1pGrpibv
-	L2RvT0WTT0HONwhWhZGgjyGr8t/C9I47Pw==
-X-Received: by 2002:a17:90b:3b49:b0:3ac:b048:fa13 with SMTP id 98e67ed59e1d1-3b41c9beaefmr33572838a91.67.1796019217019;
-        Sun, 29 Nov 2026 22:13:37 -0800 (PST)
+        bh=bsm/Jiu0mJAjcsxImOCE1OUUGzn/bJctn4Yvzo9Pzs0=;
+        b=asrkqIeecZ2t95insIg4qgpB9gBOPakM7WwnGYgWrHcG4XmjQnjzrXwNQuqIfJ5g3S
+         oUCtr1HSQ3Y3Z5ZPdkfzzAiMsOYWfQ2iLYBXW/80rsG0bCtUiBH/VbB5p2qMjkIZc7wp
+         qMlv/nWk8mfg0DPxlvQZswSXts3eVyQloijST/zic0u5vjOFYO7uAUvr18ccyUbVG4MI
+         ZTrJmaDLno889FYJx6nqRgqeRMDB7SM0uCcRsyh0B+doG4bgd2gAw7dcUazZXhoP9qAG
+         tt6S1tUTXtV7Udt7IFEtRO0HDEZcHn1J81+1BBzzzzj92ZPTALA+OyCUXs/vZpylSryN
+         scNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796019220; x=1796624020;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bsm/Jiu0mJAjcsxImOCE1OUUGzn/bJctn4Yvzo9Pzs0=;
+        b=O3+ZwZCjXeIuvY+XrNMsn1opsNMuJBq+2i5VDgjLOVAWVHZAvBzO5YkDlYLI8Kmhyj
+         SMHhYtl3GeB6PTo8qbsHs23X1+HG0+1uN27oCtOPwUgIXlK3VVu2pIddOKpcDw7Yr8+3
+         kvfD9/ul4bCpHOC1DveBMKtkV8ZknSW8Chfh1HnnElTwGKczbWaID6Ci6QrfV6K7En2Q
+         lHdal4NItvguwHMXzLqhQLbR0OXVr6DwB4YOsSeGjU6XtBPfpN3BdJX6VITpau7IrjGZ
+         gcXcRfiooA3dKnYEu8mvNOT0DT2Q1waDyMw/kdYwX1B8r/wWMNlyfPIMwBQklra/LT7Y
+         pzeg==
+X-Forwarded-Encrypted: i=1; AL+hErFO/fniGkd+UEVb4oLEcY7QNmRqWZDWuTnC2AUxEGqiui3H6fBbafzntZxgwGtSMOKWr5rdjXIW9RiA1NM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HVmgr+jutg7wKA5simZtChiBHlMRPK8hvGMYJVB6Ph9wTcdVK
+	vlNYZePq3pm59LcHzInYOH1u6MTIfP8lbtWWpryapZkQHATpdndAwWiw
+X-Gm-Gg: AZFdTZcN9H45RDqH/UzWqVZo3wR3y42prazpgVieDg7oQ1PuFXdMZaECE7naWekn3Pe
+	DZsvl5zGB1jP2rAkiy8jUJ4dIQH86wyLv5sE1VLlUlTqD6XbT4Mg3EVv11RzsaNkX4yYkWsfCGb
+	dHpHr+asvq47lTl9a/0qKohv6ubQNTkolgI+DsG6WPF9wA1sS/3kUuJZuXnM8xEENujqsTci342
+	VSL2muxgvyvucjBH/kOu2NhMsopI9E2An7ltw6iaScXaYL4bEQPnoIOzVPpsHsaDEIa/zoEMt9H
+	M6WwdBvgW48ZzK4GCt+DrCSGBsIfHFUC9u61873iQyxblOMjJv4a2bka7QLEML0Z7Fd6vFPxjnc
+	WvAv+f5d3RS6m+bWWT3MfSu2KYneK4VP8KBgUPSt8RAcZAmMDSt+NCbon99LcnP0F+zXbIiFnnr
+	7HWHgR7Q/U4qdYnl8N8K56J7veSz9ovIwrQ8GgtWVjhc9Q/KT5GAjbNMbvFP404gx0unYTvkgP4
+	LvBQs4+TIFuAUDpZ4lbXogMlwlvP6AfKXYt9ERIX5dD+IbMibT7aw94HdQk1Xsz361tuvTMHA4Z
+	Xmdd9p7YKwFnAXojFisihfStyKxZAR1qug==
+X-Received: by 2002:a17:90b:50:b0:3b0:9e2c:9b5f with SMTP id 98e67ed59e1d1-3b41c7b6044mr32993716a91.2.1796019220271;
+        Sun, 29 Nov 2026 22:13:40 -0800 (PST)
 Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b704cfesm19935389a91.1.2026.11.29.22.13.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b704cfesm19935389a91.1.2026.11.29.22.13.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 22:13:36 -0800 (PST)
+        Sun, 29 Nov 2026 22:13:39 -0800 (PST)
 From: Ping Li <leeonion.muyu@gmail.com>
 To: will@kernel.org,
 	mark.rutland@arm.com
@@ -87,10 +88,12 @@ Cc: robh@kernel.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v2 0/2] perf: arm_spe: Validate the filter configs per-bit
-Date: Mon, 30 Nov 2026 14:13:29 +0800
-Message-Id: <20261130061331.90095-1-leeonion.muyu@gmail.com>
+Subject: [PATCH v2 1/2] perf: arm_spe: Validate the inverse event filter against PMSNEVFR_EL1
+Date: Mon, 30 Nov 2026 14:13:30 +0800
+Message-Id: <20261130061331.90095-2-leeonion.muyu@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130061331.90095-1-leeonion.muyu@gmail.com>
+References: <20261130061331.90095-1-leeonion.muyu@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,40 +105,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Probe the supported filter bits of PMSNEVFR_EL1 and PMSDSFR_EL1
-separately instead of reusing the mask probed from PMSEVFR_EL1, and
-validate the inverse event filter and the data source filter against
-their own masks.
+config3 is validated against the mask probed from PMSEVFR_EL1, even
+though it is written verbatim to PMSNEVFR_EL1. Implementations are
+expected to use the same bit positions for the two registers, but the
+borrowed mask also lets an invalid config pass the early check when
+FEAT_INV_FILT_EVT is absent, deferring the error to the later
+PMSFCR_EL1.FnE feature check.
 
-Runtime-tested on Cortex-A78AE (SPEv1.0, which implements neither
-FnE nor FDS) and on Cortex-A720AE (SPEv1.2, which implements FnE
-but not FDS): the PMU probes cleanly with the per-register
-discovery in place, event filter configs are validated per-bit
-against the probed masks with unimplemented bits rejected using
--EOPNOTSUPP, and sampling is unaffected. Only the FDS path lacks
-coverage on hardware implementing the feature.
+Probe the supported filter bits of PMSNEVFR_EL1 separately and
+validate config3 against its own mask. Keep a full mask when the
+feature is not implemented so that any attempt to use the inverse
+event filter is rejected at the earliest opportunity.
 
-Changes in v2:
-- Split into two patches so each fix can be backported
-  independently (Leo Yan).
-- Reword the PMSNEVFR_EL1 motivation: implementations are expected
-  to use the same bit positions, the practical benefit of the early
-  mask check is reporting the error at the first opportunity when
-  FEAT_INV_FILT_EVT is absent (Leo Yan).
-- Group the data source filter check with the FDS presence check so
-  that config4 is only validated when the filter is in use (Leo
-  Yan).
-- Drop the Tested-by tag (Leo Yan).
+Fixes: 8d9190f00a975 ("perf: arm_spe: Add support for SPEv1.2 inverted event filtering")
+Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+---
+ drivers/perf/arm_spe_pmu.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Ping Li (2):
-  perf: arm_spe: Validate the inverse event filter against PMSNEVFR_EL1
-  perf: arm_spe: Validate the data source filter per-bit
-
- drivers/perf/arm_spe_pmu.c | 34 ++++++++++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 4 deletions(-)
-
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
+index 707778c67dab..0b1a088bb7c7 100644
+--- a/drivers/perf/arm_spe_pmu.c
++++ b/drivers/perf/arm_spe_pmu.c
+@@ -92,6 +92,7 @@ struct arm_spe_pmu {
+ 	u64					features;
+ 
+ 	u64					pmsevfr_res0;
++	u64					pmsnevfr_res0;
+ 	u16					max_record_sz;
+ 	u16					align;
+ 	struct perf_output_handle __percpu	*handle;
+@@ -818,7 +819,7 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
+ 	if (arm_spe_event_to_pmsevfr(event) & spe_pmu->pmsevfr_res0)
+ 		return -EOPNOTSUPP;
+ 
+-	if (arm_spe_event_to_pmsnevfr(event) & spe_pmu->pmsevfr_res0)
++	if (arm_spe_event_to_pmsnevfr(event) & spe_pmu->pmsnevfr_res0)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (arm_spe_event_to_pmsdsfr(event) != U64_MAX &&
+@@ -1228,6 +1229,13 @@ static void __arm_spe_pmu_dev_probe(void *info)
+ 	write_sysreg_s(U64_MAX, SYS_PMSEVFR_EL1);
+ 	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1);
+ 
++	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
++		write_sysreg_s(U64_MAX, SYS_PMSNEVFR_EL1);
++		spe_pmu->pmsnevfr_res0 = ~read_sysreg_s(SYS_PMSNEVFR_EL1);
++	} else {
++		spe_pmu->pmsnevfr_res0 = U64_MAX;
++	}
++
+ 	dev_info(dev,
+ 		 "probed SPEv1.%d for CPUs %*pbl [max_record_sz %u, align %u, features 0x%llx]\n",
+ 		 spe_pmu->pmsver - 1, cpumask_pr_args(&spe_pmu->supported_cpus),
 -- 
 2.34.1
 
