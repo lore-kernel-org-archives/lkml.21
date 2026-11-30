@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796029724;
-	b=KjzXq6iwP9heQSBnXZk3K8S5KZ3QmFZDEFHPFalaTxM5t9aiRgvvA3FxEg8rxkF617cC
-	 4tiUUx0hriQ1/dktA8dgIEEj5pZGKAD8CEeF1I0/tjIA6mz6FrzDxgOFpj1krQ6TUiCyU
-	 CjxXdaqf65cKIBR7eqRzJqwvFWKO3bNQMwpyhCdiMvKBNYnhNoskrv4wP8HRAwATmJafd
-	 ot6tvT0yoEJspRKcbE7EGCtfUU3+SNnvn8/8YBQrYCB+2Jgoy9fx3QaM8jeCzQziTpqZi
-	 W+0cX9+GNidJWB+K+F5oHWsPDl/+IVJhtoGUA8ne2py06HxGEmo/1EGzKVdaNeH/s6Q==
+	b=4LFARIy8y5bvhRIvmbGIblfeS8hL7eI4ArQMurs0MlYYDOonBCraZAcaOUZIXczzQ4f4
+	 g+pejfveCmP7h+KsAOhxCQmpBHrSv8uJrK2MoEJvlEaWLtq0aqKKnPNXx1UWrkCb7i7VB
+	 jQ39KdPJbOjKNcLFDseOXCv3tAr/unc6zO9V261+FcaTFXOPj8KCY9Dkr5R5J5eCfKRb3
+	 9gOlDCw5JUhJkS3/9Tj/yvkQzNP2NgdlUlEKENSvHPIpf8BSrYqRRFi4lVtxyrSYaXKNY
+	 NJFNI1vVuqSimJJYlK5b0XFxN9eURfAOZmDVh1qsNqMWttCPWznPk6eZDCQ6lrBy2Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796029724;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
 	 X-CM-SenderInfo;
-	bh=iv3badRAocQpakzETdspqivRFV5ebVByK5aEfKo+tKM=;
-	b=KflyahzcNC8Esg8Vxmr4bi9Lc6gOkSobV/NnZDHTRZaatZSRPVsfLdb6EFUlxGUSmlp5
-	 HgPC2VfzArcL6TSpaBN5xXlfYfpKlFVXdq+SQzklVqMwI81hgYRzAsihVEDS/+AiZjU0B
-	 gxyMD5s9OuCnyHkxUdS2ptZlTtq7pToVzlURyIArANseQhw/9zVeJ5bvCQ9QEdT9aiKzq
-	 0CmT3xkjpCVcpnr4bgZ1Vlv4cXjvTSJxuMtWg1j/IkQ2YJaUQNNwa3J/sBrvHN4O2xMRX
-	 7FvcS7uj1tF+8+NBD1mlmz4zTpXoFmmzBL0jsjeGrG/pRz2jUOcmnyblULri00nMdjQ==
+	bh=75RMN/HrizH6Po0OKmsxU5anZRINsAZUX/yXtEaE+/s=;
+	b=d4mkEOlqVBhUSt+FvQ6moOCFQ8TYJ1hLwCYR+IWEbDVszTEXJTWibsyHgAAysrBbhIf2
+	 ufe+PSl7KFLepOnr0xGfMs/a7AvKrsMhn32Qn6McS2lSEXBQRkpIVtpmBT0HemJkiFEk/
+	 G4UzCxTE6ALMoOY1skhT78DEmMSwq+fSjKlKNnJEatpKzTxNpEhJvoKDzDncbTfjf9qOm
+	 I3l+w4x4O54JlJ1Zlq/AJGBtBMkNBDNvFGYCbI/85646p4mDO7CvBN/PBed+3OEWV1CLI
+	 2DWNkjPyJDAdfsQ8Dr4465T0XUhmSg5tSoDmKgTRiKa+fuibBW4I2r2peIS1JPX+1hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,18 +26,18 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1309606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14AC606A32D;
 	Mon, 30 Nov 2026 09:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1309606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F14AC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from edelgard.fodlan.icenowy.me (unknown [112.94.102.207])
-	by APP-03 (Coremail) with SMTP id rQCowAAnMZL+PA1r5QcaAg--.2969S3;
-	Mon, 30 Nov 2026 17:08:17 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowAAnMZL+PA1r5QcaAg--.2969S2;
+	Mon, 30 Nov 2026 17:08:16 +0800 (CST)
 From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Mon, 30 Nov 2026 17:07:47 +0800
-Subject: [PATCH v5 1/2] dt-bindings: phy: add binding for T-Head TH1520 USB
- PHY
+Subject: [PATCH v5 0/2] phy: add support for TH1520 USB PHY
+Date: Mon, 30 Nov 2026 17:07:46 +0800
+Message-Id: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,9 +49,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-b4-th1520-usb-phy-v5-1-230a05b7e5bf@iscas.ac.cn>
-References: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
-In-Reply-To: <20261130-b4-th1520-usb-phy-v5-0-230a05b7e5bf@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw6CMBBFf8V0bUmnDwRX/odhUcpIx0UhLRCQ8
+ O8CujzJueeuLGEkTOx+WVnEiRJ1YQdzvTDnbWiRU7Mzk0LmADLnteaDByMFH1PNe79w5dCovDT
+ gjGX7ro/4ovlsPqsfp7F+oxuO0GF4SkMXl/N00of37wslCtBaZ1AWStyAA/94DO1MoW3sg5KzK
+ bMuc4FV27Z9AREM+sy+AAAA
+X-Change-ID: 20261126-b4-th1520-usb-phy-3ce536951c5a
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -62,121 +64,83 @@ To: Vinod Koul <vkoul@kernel.org>,
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
  Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
- Conor Dooley <conor.dooley@microchip.com>
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Drew Fustini <fustini@kernel.org>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.15.0
-X-CM-TRANSID:rQCowAAnMZL+PA1r5QcaAg--.2969S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4UXFW5tw13AF4UXw4Dtwb_yoW8trWrpa
-	93CryfJFnagrn3uw4SqF10yF1ftrZ5ZF1Fqr17Ww10gws0gF1Fq3sIkF1UZF48Jr48XFW7
-	uF4Y9Fy7KF12k3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmY14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j6F4UJw
-	A2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1l
-	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
-	jcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2Y2ka0x
-	kIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
-	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
-	AY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
-	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
-	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
-	Ja73UjIFyTuYvjfU8XdbUUUUU
+X-CM-TRANSID:rQCowAAnMZL+PA1r5QcaAg--.2969S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uryDuw1rAFy8Ar1DZFyDGFg_yoW8ur15pa
+	yfGr4Fyr1DtF9Ika1fGr18Ca4Sk3Z3Zry3JryxGw15Za1UCFy8Z3s0kFn8Zr1DGrW8Z3yU
+	Ka98WFy3uF1IyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9F14x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4U
+	JVWxJr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
+	8cxan2IY04v7MxkF7I0En4kS14v26r4a6rW5MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
+	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
+	x4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
+	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcS
+	sGvfC2KfnxnUUI43ZEXa7sRidbbtUUUUU==
 X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-The TH1520 SoC features a Synopsys USB 3.0 FemtoPHY with some custom
-glue logic configuring PHY parameters.
+This patchset is split from the "Add TH1520 USB support" patchset,
+with only the PHY binding/driver part.
 
-Add a binding for it.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 ---
- .../bindings/phy/thead,th1520-usb-phy.yaml         | 75 ++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+Changes in v5:
+- Removed the platform device pointer in the PHY data struct as it's
+  never used.
+- Added Drew's and Manivannan's R-b to the driver.
+- Link to v4: https://patch.msgid.link/20261103081444.1983071-1-zhengxingda@iscas.ac.cn
 
-diff --git a/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
-new file mode 100644
-index 0000000000000..0d2494a71b2bd
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/thead,th1520-usb-phy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: T-Head TH1520 USB PHY
-+
-+description: |
-+  The T-HEAD TH1520 USB PHY is a Synopsys USB 3.0 FemtoPHY glued with some
-+  custom logic to configure PHY parameters.
-+
-+maintainers:
-+  - Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+  - Wei Fu <wefu@redhat.com>
-+  - Drew Fustini <dfustini@tenstorrent.com>
-+
-+properties:
-+  compatible:
-+    const: thead,th1520-usb-phy
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#phy-cells":
-+    const: 0
-+
-+  clocks:
-+    items:
-+      - description: PHY bus clock
-+      - description: PHY reference clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: ref
-+
-+  resets:
-+    items:
-+      - description: PHY bus reset
-+      - description: PHY reset
-+
-+  reset-names:
-+    items:
-+      - const: bus
-+      - const: phy
-+
-+  avdd33-usb3-supply:
-+    description: |
-+      3.3V power supply for the PHY, named AVDD33_USB3 in the SoC pin list.
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#phy-cells"
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - avdd33-usb3-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    phy@ec030000 {
-+      compatible = "thead,th1520-usb-phy";
-+      reg = <0xec030000 0x10000>;
-+      #phy-cells = <0>;
-+      clocks = <&clk_misc 1>, <&clk_misc 3>;
-+      clock-names = "bus", "ref";
-+      resets = <&rst_misc 6>, <&rst_misc 7>;
-+      reset-names = "bus", "phy";
-+      avdd33-usb3-supply = <&avdd33_usb3>;
-+    };
+Changes in v4:
+- Added Conor's R-b to the binding.
+- Make exit callback always success to prevent PHY state machine desync
+  with clk/rst state as suggested by Sashiko.
+- Re-wrap some comments targetting full 80 columns.
+- Use dev_err_probe for PHY creation error handling, to prevent spamming
+  the kernel log with -EPROBE_DEFER.
 
--- 
-2.56.0
+Changes in v3:
+- Re-add avdd33-usb3-supply to the required DT properties list.
+- Add reg to the required DT properties list, as this is a MMIO
+  peripheral.
+- Use fsleep() to replace udelay(), and add proper inclusion of
+  linux/delay.h for this function. (fsleep() suggested by Drew and
+  inclusion suggested by Sashiko)
+- Adapt Drew's suggestion on the wording of the commit message's 2nd
+  paragraph.
+
+Changes in v2:
+- Lifted avdd33-usb3-supply from required DT properties list.
+- Removed unreferenced register names.
+- Changed the behavior to leaving bus clock on instead of binding it to
+  the regmap.
+- Removed early return for reset deassert failure in phy exit callback.
+- Tweaked the Kconfig item (removed default value and added "select
+  REGMAP_MMIO).
+
+---
+Icenowy Zheng (2):
+      dt-bindings: phy: add binding for T-Head TH1520 USB PHY
+      phy: add a driver for T-Head TH1520 USB PHY
+
+ .../bindings/phy/thead,th1520-usb-phy.yaml         |  75 +++++++++
+ drivers/phy/Kconfig                                |   1 +
+ drivers/phy/Makefile                               |   1 +
+ drivers/phy/thead/Kconfig                          |  12 ++
+ drivers/phy/thead/Makefile                         |   2 +
+ drivers/phy/thead/phy-th1520-usb.c                 | 176 +++++++++++++++++++++
+ 6 files changed, 267 insertions(+)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261126-b4-th1520-usb-phy-3ce536951c5a
+
+Best regards,
+--  
+Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
