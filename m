@@ -1,108 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796007004;
-	b=hLNc9oUHahY3lFi+cBAYYk9b7gumJAQHwIXV3+9W3yVqw9oppYNEtxfYFo8RayiYx4cf
-	 64HIYATTeCIee1niyt239rEQSHl+nO9G/omoN5xwfyzYrLbvuaCX0U1Z5sHPhb0wSnefI
-	 CFxZK9VzrfTIPRw/bJB26lg3SHjWA6NTs5hA+IIroQ3Iu1m1m2NTPJPCHP37ua236cZMP
-	 xyg+clhW3cme1RfIWcxC+49qI6pw9ZQ8fkJsePYHT3j4Sp41EA3p1rzjbVJOQZHyOEjhb
-	 za4xX6K72pnBwBAHHr5ZHq1z2dEIiYBGDGRH5uvz3anM9mNIWNpP8iK/zZxOn9dI5fw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007004;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
-	b=fbV53XKLdBPkFsOL4TYqxvEb9eEBYQhqmDopnGQAjNGa9uKIZbFhN+9HZRc5NIozHm1e
-	 lILsX2C9c46WWtWcu//VUys0fPXK6bFVrT6+pvOfG6Bzt5abcG3XaZwgX7ka8f51uz/i2
-	 rT6wCKbygduFjXEfuXxTuvf0/fCSRTqEUN/Z4XuHB+1eyK/cNtA03Pv6fZ+FI6LAmnKZ6
-	 MykuNpQcik1Pc0O536UO8+QLtSnBOtPxYBHJL9L3THpvg0PuZMWgm/7+PUyOD0C7PhNu2
-	 wOl7cgcjP1GdArQ/d8weF0cyBQtvykh+s7sNwprDlRPIoHJ6JSrjwUY1L89AwfhhdaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sVwWwsI+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010053.outbound.protection.outlook.com [52.101.56.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3858606A31C;
-	Mon, 30 Nov 2026 02:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3858606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sVwWwsI+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qnJGhq7XlzCrLpuu+TkVRZdXG+TQLUvqO/a4bxHg8a51durSbou6pXoCBLZ5immezt63lDEE7AnyXOk6i5qMwrMMBqU/ECJWG7w29Yro7SMlBl+ZIOPEcVvFSOgTPcOrtMltYNVdagb4Ou8C/cUaMt3JnyTWViTKuNHTKo/sPytsaOB3O2Vir/eAHsu+sSS8RHYFO7lvo5r1i/g29NXLB2sCt1Tvhjh6CW5l1Ggx7vvBDjJSxGBZVdN68Ifw2uR0/m0F8sbV5/UApK7D8Y0vzf7g7I+K2pm+1cFOexVUdgpZeD7u3DYu/P/Ur/l6Y0t8ER2x9LuHIRiM5jqw4tagrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
- b=NcTzHS9PZKKsiERHBtX/2UxEUHegU8oklOAyySdKzXS7SJzcZpWLqn5pjYcQrWICl4lJXjtfwlxAbP8cYpsCPPBJutMNvOqL6/zUoo2UgPo3xD/KC6VmEUg4k5uSpH4nO5h0kn5rk8s7BsiJsdg+9sZ3NdpDiaX5bjYi79wZwBpdKVOHcOfCWgkPPgYEyTwryNRqNCnWTSt66NCI93rqaOl9BNCcqfbiWKW3PJB/tRRVp1YQoWEfs81TqLOpdGNbFAawpyrz0yl9Na1sYaMqTovnhws63fsxxmJTFO7qvq0+x+p88wTDkM9y6r+SscPB3caf3FxETCNaYD12S27q7g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
- b=sVwWwsI+8SQe3Q6zTFgGkuFa8fjhRXgwbRLQ5SX78NBXZLKptcSKhhVvyf5phf2d8YQsZEDkWm2/fq90Q0VXM0N+JkEL/76nrv0diWoT/Tq4ayyeBbAFEv5OIWwkF7T2PkFeCZdMM9yfmXy0Gn/42EpXYUO2m6cM0zEIeK2XgucQYmS+lisbHXvgSyxX8RNBEV5zr7oBPUjShuonpxjq1ZK+G62jPXHVtwCA5tdhoGcUm1kaaAgK8K+bF4kRwg0Z7vbOO4ubkp8WI13T+ZRGpFO61f4FJhJleTiMUjdE6J0MuNF//GDsegKQd/n4fVhYHJh/7VEQGezVjN9C2hNzjg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by MN0PR12MB5762.namprd12.prod.outlook.com (2603:10b6:208:375::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Mon, 30 Nov
- 2026 02:49:55 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 02:49:55 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: devicetree@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Subject:
- Re: [PATCH v8 10/12] drm/tegra: rgb: Parameterize configuration based on bus
- flags
-Date: Mon, 30 Nov 2026 11:49:52 +0900
-Message-ID: <svX-C4n9Q4q1h2CWE2nggA@nvidia.com>
-In-Reply-To:
- <CAPVz0n2S=LVqgXdQsFX-A3q92YNpEu-S_NWm5Sf1uYJexEEkhQ@mail.gmail.com>
-References:
- <20261122081820.53199-1-clamor95@gmail.com>
- <kaWzD58LSXePk8E_XcD28g@nvidia.com>
- <CAPVz0n2S=LVqgXdQsFX-A3q92YNpEu-S_NWm5Sf1uYJexEEkhQ@mail.gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TYCP286CA0233.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c7::19) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796007024;
+	b=obLKhPEzRPtpw6uscIm5h/BZG88SRJTsguh9uXAI9/A8Zq2MrERdQtM1MyJI5gA8vmuS
+	 DzGP4GbIjaBLrqcTwDlIpzHjfuFsypQ56XCZVLEFvuvO/FqGHD3VPPcoXrpiVf4T8VN1x
+	 kEsu9O5CRbw/jSw0YOqvLiA4nNSJ/ov9bzClOvEciLRXA1HZsCwzYuWOFGi7HOAlTLl2C
+	 3i7tM7uPtqLRmPgvFsEQbNByfXyGmBptJY/kkLLWRigZVNndbtc0GTkfu/g7hBugC3ocL
+	 lZzGh6qML4TsEw6rHvRkYhwQy0WEdicG+lRJpXCS8P/IL72aBwY3yOIUql0YkqB/FYg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007024;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=xht9/GjRz7JPcKxF9hJT9Bdt76+3oyQXSxsjvkrzTgU=;
+	b=ZPObkQDAcUn2HJxlNrj9PjdqRtTZQ9woW4hT42DZJ7XTM3XNcjxMr3hHvJW8FT1Cto7a
+	 dkhs1GiwvDsXUFELo05jDt9Ll2h5RbHWxGGdGplq66Y3dN6VnG5P5wm6bcvGWhWPhe2C1
+	 0i/TAz2W5ZQp3HrHhr/Xa+gtyWEa77a4Nlqj+A9TNSf3s/g9fcuBz5akmIITiNymy8+7o
+	 v46MLBOi3z3einPznGmhcVzWD35oyRrOl4WUDWchNEUK8PDb7EmORyssYZZHVwo2Ptq+8
+	 mGH4+5LLzpYFcPT0jFPwJQw7RXDBPCZaqI1r1tcgwKXPmW2yFriNhI0P34A+eEcuSxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9638D606A31D;
+	Mon, 30 Nov 2026 02:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9638D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.102])
+	by gateway (Coremail) with SMTP id _____8CxPtNs5AxruyIkAA--.36369S3;
+	Mon, 30 Nov 2026 10:50:20 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxNs1l5AxrPyo4AA--.31482S2;
+	Mon, 30 Nov 2026 10:50:15 +0800 (CST)
+Message-ID: <cc592bb7-75fb-4b1d-8c83-6af643896ebd@loongson.cn>
+Date: Mon, 30 Nov 2026 10:47:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,167 +45,247 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|MN0PR12MB5762:EE_
-X-MS-Office365-Filtering-Correlation-Id: e856cfbc-65ae-4385-359f-08df4e8c9d66
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|7416014|376014|366016|6133799003|22082099003|18002099003|4143699003|56012099006|11063799006|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	sOvVXeQZzI1/FYBFhDpv/ZSh6Ds2u+0NXXyMyJtlQtVaY7Mtc7GilONaeqCCokSewzvnX+EjHhLJTn3LrIyhzaNRGc+EXirG2APdEskNjdAKhZYv1WIxqJ3WW0b9aIwT4YguTIOXoeOj0bw5+W43yxOjSLy5Fq2H07ns/ZF49kBQYDEfc+5IE0C4osdpExMLEU1SJBxmbh0qYmmvnaiPJPimwNTQrlMIZOdy6oq/bfYe4GWqaHdsxK8GcanpYaYbchl91Yge9eoJ9Lh6swiH38IEhN8DGiTUbVnDIiB3izbZ8etq+meGUS9ODPd3h2nNFwkjtP3L0628N5jN4oYdrTpqDmA7w5j2xUrz72IliMgoBVA0weO13QjW5QObRIurWIXtSuRtHWr5zBHWY8MXjidXVeP1KQWiRGg4kWPmj6Y/+RT1mgaZ4jXrMkos08C60YHsMaXTTmiltOuRuHZN99FWo7g07UHbmmzvvQDBUg6zZikUKqALzQzjGmUAmoqhYGMcb7cbgGfkBuo1x0a3Dt3ozvvWN8zzFlugKn+NdsVyLGvmQK6oIGCoJm4YUIM6jKtq+qIp89ocJzydjeSQRuUD2O5dWVj2QwDFi/v79sme4BQYgBJbZB4nhbAN42mcVQqXGEc5E9iUoJx2nmIi8XUp7nauYoO8ypuhNBJQBFE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(7416014)(376014)(366016)(6133799003)(22082099003)(18002099003)(4143699003)(56012099006)(11063799006)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RXY3bnBBWWptZTZ0eXVxTVYzMURtSmZQemo1cEc3dk94RW5YVGZOSFEvZkRY?=
- =?utf-8?B?aDVHQlR4YjNwa0hldnNXaHgxM0hCaUxFSHlpTHdVV1Bsb05zamFEMGY4Q0ZK?=
- =?utf-8?B?T1lvbDFOOXd0ZWVrWlJ0RWN4NDkwUGxaektzZ1dMRWMxR2VoRElsWUszRG1M?=
- =?utf-8?B?YVQzQWMyaW5aY056ODZIQjJsN1FjMDNidkI3TGdmeGtOemNlVmZrc2w4elAr?=
- =?utf-8?B?TS9TdjN2Y2FIY2RQMG92ajNaSlo5bmVTOThuVmcxenpTYnJuRm02Q1pqWmoy?=
- =?utf-8?B?QnRMdmlFbHREQm5KNnVEbUJlMFZ4MmdYdXNSV3Q1VVZVZmU5R3p2c2FzTm0w?=
- =?utf-8?B?QmtxaVUvcHJQOUVsREFOUm45MDZyTFo4RVMzWTBkYlFOOFRBNkdWa0dZSTRR?=
- =?utf-8?B?VzJaLzl0cHh0eEdLY0xMRTRSVjBzc2lycml0aVdzKzBXWE5RbGN1RlQ4SGRu?=
- =?utf-8?B?YjM2L0JnS0wvYWw5cjhBOWpyQXN3MkVZVFh1bU80MGNjWkRkK05OdzBHNnVl?=
- =?utf-8?B?VFBpYWRsY3hEUldESHdLaThZdXJyT2gwVGNWaEJqZVlDaXZKWURIYmN3c01X?=
- =?utf-8?B?UEF0RXljRmFDMFRaSWdLMEQ4aEoyVEJBbmtGWW5CaVViMmhZbW9ZRVNDM1FY?=
- =?utf-8?B?S2RMcHJlYUN2MVp3Zm1vU0lOZWlIZlpldnI2LzZZQUxJaG5TZ0ZMbWZwS2NU?=
- =?utf-8?B?TlNDbW9sdG45cWFjU0hkUHhVZHM4NFBtblJaVnB4ZDNOKzZWd1Jpb1hETHN2?=
- =?utf-8?B?dUMxVk1COHlSTjQyeURqNGZzWXFuYWE0MzZCaWpobVl4TUVXc3N1UmxrdDRG?=
- =?utf-8?B?NXJXWlFWcVJGU3liTjV4TFVQZDNnUjJEdS9HWXJFL0tsVGk0by82NlBzaTMz?=
- =?utf-8?B?ZXpPQjQrWThrcGFhdXZNUVp0WFVuZDNRcFJtdGFWRUFOdHoydUg0RXhZSHIv?=
- =?utf-8?B?TXpPdlFNcWt5aDdzVm1ueVJWRDVBZ240QVd2L1gvWFI5bGZ4R0dWTXowajRE?=
- =?utf-8?B?V0NBMUVQYUJ3cW1IYlhQd3VuMzNnSlIyemppckRtSno2czd0UGZUQXM1bzY1?=
- =?utf-8?B?OXVGU29TQWFwR2RIcndUdDRFNW9aN1FQelhuUnYrdDBjeFdxQ00yZngxeHdB?=
- =?utf-8?B?MnF6WmFRT2pTeFpvNHIranBycGFaQmlKUDNBR1gxdkhqd1VZTkpFcUFjbStF?=
- =?utf-8?B?QkJoZEI4NTlJSFVMcUxDaXRpd3lxU2xlYWVBTnJncm5OWGxEUGd2UTcxWllp?=
- =?utf-8?B?MWFOOUl2UThQSnZmSE9tQjlQRVlwcCtqMVBURFloajZUREJjVnlOU0ZJMC9v?=
- =?utf-8?B?MHdwRFJWVDNGUEZlekV3OWs0WERxOWNKeC9INkpTbmo4bkpJd3FwUDlkYVBa?=
- =?utf-8?B?WHFCUUVEZXlvY3BJSFRYdFVuZk9jYVR0ZmVRb0RGYnV6QWhxdlRqS3ErMEJn?=
- =?utf-8?B?YjM4RW5lc1E3ZmMwWlZyakx3dmtnR3FPbVJvV3dZNjB0RHFyV2d5cVdhQndo?=
- =?utf-8?B?cHlFWENIMEYySUNkVk9EN3pxY1Z6MEg1QitTNjR5TlhkN0tKZW5CbVJtNWlS?=
- =?utf-8?B?VnEvb2FEOWFlOHVHbjB3cHgrUEpSbzk2M3BOYVVZWWU5bjhMdlRuTzhWNmto?=
- =?utf-8?B?UHJMdkc0YWd3aUFXMU4yeU9JUnNCZ1BMUE9reEVkaUpiWlVPdnNSZi82eVM2?=
- =?utf-8?B?MnpaTHRDVVRHLzNWY3FBMGpOQTZHVVRTdXJVanoxQm1KMFYyT2YvT3Z6Vk8y?=
- =?utf-8?B?WWEwNDluM295R3F3dUxleXNyY2k3NVNGS20xZEtldzJuTDdzUGgrQUIvZGlm?=
- =?utf-8?B?QVB1eDhDbk1hb2tkcUhxUnBlTnozL0Q5d1lLWGZvd0hIdStoYU5CK3lBR28r?=
- =?utf-8?B?SHlKSVB1ZUw1SWluRHp6TUF1NElmQ3RiSGZLRUdQbkt3OStWV0dSekRyUkFr?=
- =?utf-8?B?T1l4MmFPUjhNOHE1ZmZ3Z3pOb0ZZZ1pVeEFjanVyZkl6YlBIZFVJNzdMak1F?=
- =?utf-8?B?RkpqMEUrOTQ0aFlMTTdmaDFXOEI3ak5nRXVXWEorYlhzWjBGY1RHZm1UU0xT?=
- =?utf-8?B?VFhtaUFudVN5dXlBMWY4b3prK1VVaDJycGdudWwzcjlhc2JqaDlKZDZVOUpj?=
- =?utf-8?B?bTR6ZnJEbHcvQ01LZzdDNkJaWEl6aStCU3k4cDhtNFViYlg4TlRKQUY5cSsz?=
- =?utf-8?B?WjhvOVlDdXp5WEZpdDhyaGlVU2gyMFdEU1g4NFBnZzRBRERkZEh4eGZHS2kw?=
- =?utf-8?B?OXZRYkpsZTJjYVFuY0d0OXZXdStkQ1NYc2xWR3FQVkQ0ajJBcVhabFZTTC96?=
- =?utf-8?B?Znk4cEFIKzcvNG1tbU9RVDdoRUNva0o5SGZRTEcreWJPc01kSkdNYzJlMTFz?=
- =?utf-8?Q?7VVzdfhDN8udMVbIDhjutjvjx4fMHNz3zk6K1D4cQGHtT?=
-X-MS-Exchange-AntiSpam-MessageData-1: PvT7GF6eY5wVLQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e856cfbc-65ae-4385-359f-08df4e8c9d66
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:49:55.5548
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bi60e87WMjfOumGVmNihIiiXtRHiGW2D8V58W3r81mFk9vhqLsLaL2WSx2zFKNtnqaLrHbuZaNTUE6hQTZSyoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5762
-
-On Saturday, November 28, 2026 4:55=E2=80=AFPM Svyatoslav Ryhel wrote:
-> =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 14=
-:26 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> >
-> > On Friday, November 27, 2026 6:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> > > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
-=BE 11:21 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > > >
-> > > > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
-=BE 08:22 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > > > >
-> > > > > On Sunday, November 22, 2026 5:18=E2=80=AFPM Svyatoslav Ryhel wro=
-te:
-> > > > > > Parameterize configuration based on bus flags passed from the b=
-ridge or
-> > > > > > panel. The list of supported flags includes now pixel clock pol=
-arity,
-> > > > > > display enable (DE) polarity, and data alignment.
-> > > > > >
-> > > > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > > > ---
-> > > ...
-> > > > > > +     /* configure DATA order and alignment */
-> > > > > > +     value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ORDER_RED_BLUE;
-> > > > > > +
-> > > > > > +     if (bus_flags & DRM_BUS_FLAG_DATA_LSB_TO_MSB)
-> > > > > > +             value |=3D DISP_ALIGNMENT_LSB;
-> > > > > > +     else
-> > > > > > +             value &=3D ~DISP_ALIGNMENT_LSB;
-> > > > >
-> > > > > DRM_BUS_FLAG_DATA_LSB_TO_MSB does not seem the correct thing to c=
-heck
-> > > > > here. According to the TRM, DISP_ALIGNMENT doesn't swap between L=
-SB/MSB
-> > > > > bit ordering in a classical way, instead:
-> > > > >
-> > > > >   // DISP_DATA_ALIGNMENT =3D 0 (MSB)
-> > > > >   LD[23:0] =3D {R[1:0], G[1:0], B[1:0],
-> > > > >               R[7:2], G[7:2], B[7:2]};
-> > > > >
-> > > > >   // DISP_DATA_ALIGNMENT =3D 1 (LSB)
-> > > > >   LD[23:0] =3D {R[7:0], G[7:0], B[7:0]};
-> > > > >
-> > > > > I suppose MSB is more natural for 18-bit panels and LSB for 24-bi=
-t
-> > > > > panels depending on the layout. So the correct value depends on h=
-ow the
-> > > > > panel is wired to the SoC on the board. Hence, I think we should
-> > > > > describe this with a new property in device tree under rgb/dbi or
-> > > > > endpoint node. Something like 'nvidia,rgb888-wiring' for LSB? And
-> > > > > document that this means the above kind of wiring - not all RGB88=
-8
-> > > > > panels use it.
-> > > > >
-> > > >
-> > > > Ugh, why is this so confusing...
-> > > >
-> > >
-> > > Using 'nvidia,rgb888-wiring' may be confusing since as you mentioned
-> > > not all RGB888 panels use it. I can add 'nvidia,data-alignment' to rg=
-b
-> > > properties and set 0 to msb (default) and 1 to lsb, or directly set
-> > > boolean `nvidia,data-alignment-lsb`. Let me know which is preferred.
-> >
-> > data-alignment is a very ambiguous name if one isn't deeply familiar
-> > with the hardware, hence I was thinking something a bit clearer would b=
-e
-> > better.
-> >
-> > I agree nvidia,rgb888-wiring isn't the best either, but I'm not sure
-> > what would be the best choice here, off-hand.
-> >
->=20
-> 'nvidia,disp-data-alignment' to match exact field name it refers to?
-> 'nvidia,rgb888-wiring' is too ambiguous as well.
-
-How about nvidia,contiguous-rgb-pins? Or, we could go with an=20
-nvidia,rgb-pin-layout enum property with values "r8g8b8" and=20
-"r2g2b2r6g6b6".
-
->=20
-> > >
-> > > > > > +
-> > > > > >       tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CO=
-NTROL);
-> > > > > >
-> > > > > >       tegra_dc_commit(rgb->dc);
-> > > > > > --
-> > > > > > 2.53.0
-> > > > > >
-> >
-> >
-> >
-> >
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 3/4] EDAC/loongson: Get DIMM size from ACPI _DSM method
+To: Borislav Petkov <bp@alien8.de>, Qunqin Zhao <zhaoqunqin@163.com>
+Cc: tony.luck@intel.com, linux-edac@vger.kernel.org, chenhuacai@kernel.org,
+ linux-kernel@vger.kernel.org, Wang Jinwei <wangjinwei@loongson.cn>,
+ Dongyan Qian <qiandongyan@loongson.cn>, Chao Li <lichao@loongson.cn>,
+ Huacai Chen <chenhuacai@loongson.cn>
+References: <20261118030330.25779-1-zhaoqunqin@163.com>
+ <20261118030330.25779-4-zhaoqunqin@163.com>
+ <20261127232310.GQawoQ3plxyLGp8raz@fat_crate.local>
+Content-Language: en-US
+From: Qunqin Zhao <zhaoqunqin@loongson.cn>
+In-Reply-To: <20261127232310.GQawoQ3plxyLGp8raz@fat_crate.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxNs1l5AxrPyo4AA--.31482S2
+X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
+X-Coremail-Antispam: 1Uk129KBj93XoW3Xr1rKw13Aw4ktryfXr1DurX_yoWxWFW7pF
+	43ua4Skr4UtrnF9wsavr98ZFy3Z395JF9rGFWxt3yjk3WDX34UXFW5Kr43CFZ8Ar1rKa42
+	vFZ8K34kuF1DCFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUvKb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
+	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y
+	6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr4
+	1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_
+	JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU
+	0xZFpf9x07jepB-UUUUU=
 
 
+在 2026/11/28 07:23, Borislav Petkov 写道:
+> On Wed, Nov 18, 2026 at 11:03:29AM +0800, Qunqin Zhao wrote:
+>> From: Wang Jinwei <wangjinwei@loongson.cn>
+>>
+>> Add support to retrieve DIMM size from ACPI _DSM method instead
+>> of using hardcoded values.
+>>
+>> 1. Add loongson_get_dimm_size_acpi() to call ACPI _DSM method
+>>    to Get DIMM size in MB.
+>>
+>> 2. Update dimm_config_init() to use the size from ACPI, with
+>>    fallback to default 1 MB if ACPI method fails.
+>>
+>> 3. Add ACPI UUID and DSM function definitions for EDAC.
+>>
+>> The DIMM size is passed from UEFI through ACPI OperationRegion
+>> and _DSM method, enabling correct display of memory size in
+>> /sys/devices/system/edac/mc/mc*/size_mb.
+> Please, do not talk about *what* the patch is doing in the commit message
+> - that should be obvious from the diff itself. Rather, concentrate on the
+> *why* it needs to be done and why your patch exists.
+>
+> It is perfectly fine to explain non-trivial aspects of the code the patch is
+> touching but do not regurgitate what it does.
+>
+> See also https://docs.kernel.org/process/submitting-patches.html for
+> additional inspiration.
+Understood, thanks.
+>  
+>> Cc: Dongyan Qian <qiandongyan@loongson.cn>
+>> Cc: Chao Li <lichao@loongson.cn>
+>> Signed-off-by: Wang Jinwei <wangjinwei@loongson.cn>
+>> Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+>> Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+>> ---
+>>  drivers/edac/loongson_edac.c | 32 ++++++++++++++++++++++++++++++--
+>>  1 file changed, 30 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/edac/loongson_edac.c b/drivers/edac/loongson_edac.c
+>> index 4ee9dcb3d5..413ca654b4 100644
+>> --- a/drivers/edac/loongson_edac.c
+>> +++ b/drivers/edac/loongson_edac.c
+>> @@ -13,6 +13,8 @@
+>>  #include "edac_module.h"
+>>  
+>>  #define ECC_CS_COUNT_REG	0x18
+>> +#define LOONGSON_EDAC_DSM_UUID "65d0431b-7eb8-46df-b914-b7d568553140"
+>> +#define LOONGSON_EDAC_DSM_FUNC_GET_DIMM_SIZE   1
+> Are you serious? Can you make that define longer?!?
+DSM_UUID looks better. That's a nice cleanup.
+> Didn't I already told you to zap all those "loongson" prefixes from static
+> objects?
+Sorry. Will keep that in mind.
+>>  
+>>  /* Memory controller index invalid due to inability to read it from ACPI, etc */
+>>  #define MC_IDX_INVALID		BIT(16)
+>> @@ -68,13 +70,39 @@ static void loongson_check(struct mem_ctl_info *mci)
+>>  			     0, 0, 0, 0, 0, -1, "error", other_detail);
+>>  }
+>>  static void dimm_config_init(struct mem_ctl_info *mci)
+>>  {
+>>  	struct dimm_info *dimm;
+>> +	struct device *dev = mci->pdev;
+>>  	u32 size, npages;
+> This tree's preferred ordering of variable declarations at the beginning of
+> a function is reverse fir tree order::
+>
+> 	struct long_struct_name *descriptive_name;
+> 	unsigned long foo, bar;
+> 	unsigned int tmp;
+> 	int ret;
+>
+> The above is faster to parse than the reverse ordering::
+>
+> 	int ret;
+> 	unsigned int tmp;
+> 	unsigned long foo, bar;
+> 	struct long_struct_name *descriptive_name;
+>
+> And even more so than random ordering::
+>
+> 	unsigned long foo, bar;
+> 	int ret;
+> 	struct long_struct_name *descriptive_name;
+> 	unsigned int tmp;
+>
+> I went and did it for you ontop again.
+>
+> Please make sure you go over the changes I did and keep them in mind next time
+> you send patches.
 
+Thanks. I've gone through your changes already and will keep them in mind for future patches.
+
+[PATCH 1/4]:
+
+1.  Drop text explaining what the patch does in the commit message
+
+[PATCH 2/4]:
+
+1.  Drop text explaining what the patch does in the commit message
+
+2. Reorder the variable declarations
+
++ struct device *dev = &pdev->dev; struct edac_mc_layer layers[2];
+
+[PATCH 3/4]: 
+
+1.  Drop text explaining what the patch does in the commit message
+
+2. Drop LOONGSON_EDAC_DSM_FUNC_GET_DIMM_SIZE macro
+
+3. LOONGSON_EDAC_DSM_UUID -> DSM_UUID
+
+4. loongson_get_dimm_size_acpi -> get_dimm_size_acpi
+
+5. Reorder the variable declarations
+
++	struct device *dev = mci->pdev;
+ 	struct dimm_info *dimm;
+
+Qunqin,
+Thanks.
+
+>
+> ---
+> From: Wang Jinwei <wangjinwei@loongson.cn>
+> Date: Wed, 18 Nov 2026 11:03:29 +0800
+> Subject: [PATCH] EDAC/loongson: Get DIMM size from ACPI _DSM method
+>
+> Retrieve DIMM size from the ACPI _DSM method instead of using hardcoded
+> values.
+>
+> The DIMM size is passed from UEFI through ACPI OperationRegion and _DSM
+> method, enabling correct display of memory size in:
+>
+>   /sys/devices/system/edac/mc/mc*/size_mb
+>
+>   [ bp:
+>    - Massage commit message, drop text explaining what the patch does
+>    - Zap insanely long define
+>    - Zap loongson prefix from more static objects
+>    ]
+>
+> Signed-off-by: Wang Jinwei <wangjinwei@loongson.cn>
+> Signed-off-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+> Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+> Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
+> Link: https://patch.msgid.link/20261118030330.25779-4-zhaoqunqin@163.com
+> ---
+>  drivers/edac/loongson_edac.c | 32 ++++++++++++++++++++++++++++++--
+>  1 file changed, 30 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/edac/loongson_edac.c b/drivers/edac/loongson_edac.c
+> index d9c86d7e721b..250eba136655 100644
+> --- a/drivers/edac/loongson_edac.c
+> +++ b/drivers/edac/loongson_edac.c
+> @@ -13,6 +13,7 @@
+>  #include "edac_module.h"
+>  
+>  #define ECC_CS_COUNT_REG	0x18
+> +#define DSM_UUID		"65d0431b-7eb8-46df-b914-b7d568553140"
+>  
+>  /* Memory controller index invalid due to inability to read it from ACPI, etc */
+>  #define MC_IDX_INVALID		BIT(16)
+> @@ -68,13 +69,40 @@ static void loongson_check(struct mem_ctl_info *mci)
+>  			     0, 0, 0, 0, 0, -1, "error", other_detail);
+>  }
+>  
+> +static u32 get_dimm_size_acpi(struct device *dev)
+> +{
+> +	acpi_handle handle = ACPI_HANDLE(dev);
+> +	union acpi_object *obj;
+> +	u32 size_mb = 1;
+> +	guid_t guid;
+> +
+> +	if (!handle)
+> +		return size_mb;
+> +
+> +	if (guid_parse(DSM_UUID, &guid))
+> +		return size_mb;
+> +
+> +	/* 1 = DSM get DIMM size */
+> +	obj = acpi_evaluate_dsm(handle, &guid, 0, 1, NULL);
+> +	if (!obj)
+> +		return size_mb;
+> +
+> +	if (obj->type == ACPI_TYPE_INTEGER)
+> +		size_mb = (u32)obj->integer.value;
+> +
+> +	ACPI_FREE(obj);
+> +
+> +	return size_mb;
+> +}
+> +
+>  static void dimm_config_init(struct mem_ctl_info *mci)
+>  {
+> +	struct device *dev = mci->pdev;
+>  	struct dimm_info *dimm;
+>  	u32 size, npages;
+>  
+> -	/* size not used */
+> -	size = -1;
+> +	size = get_dimm_size_acpi(dev);
+> +
+>  	npages = MiB_TO_PAGES(size);
+>  
+>  	dimm = edac_get_dimm(mci, 0, 0, 0);
 
