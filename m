@@ -1,85 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027226;
-	b=KFkvvPP3R/yLon1SJIu4vX6foDaTbbFpkXkVPCq9LrVZPU9zOjjAjClQ/8M1Z7svEsS0
-	 VvoIAI2hC5N0w/ApKt9MT7uHTLErUaC9f82FXFUVLYtyNhrigcu40Uk9BIlGpvgf6rown
-	 o+mbeBJNyp552+JRJMZ1pAoWlghHJ+6tqdjk0hsvzxlJVbnPup+zmnTTXW9JReFs26jg9
-	 RYtjcxph60Gnvc1H1G96qA7ULg4XkYXh0JTrbNVJCZBpsLVPLNMT9gc1m5kGPB6HVggJF
-	 2/TJVF/NxmKixQL1eayjXgh1LOaPRUa29m2QRtMFYw2gmj84a9GpHY+A2v97THs252w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027226;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=guWOb7yR5xDB8kwOzwouhhaUEmoJkc1WOLdHGJmNrAU=;
-	b=20683XybJQhXiG6FFFbkKXPQNnG1zkYNS3MTFAmXQMfhnBb4/xkzcK5NokGyB7j7bFCJ
-	 hxOQCHfCcyuYVYSLdd7UKzAC9a4TJZ5iOlS5OTGKyS3fJD6xC9qA1jY5RsLYqxJfGkQfh
-	 jAhX8hrK0CW8W1QNlfI2XRV+r/vtdOho7Xze2ZHKWreX43/vJYbo00BmNuw8vQc5/VJVS
-	 8lxDJSUKukOXCiqQr8JNm4EmPneGuhdZ7B/Qg9oD5uyNFjCyPp4jqQKOVuZeQjEyxXois
-	 oJZF4lxl4uuCOhGUeO49MSSGORA4QX2883aYsl7y8DuN/JvxzC14K4FdO142bJVBSZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BWZOrK2A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027237;
+	b=KxxXh9QoE9JCMId9aU/oILxR/M3DccGz4XLvoDSVes7/L0tn8EuymwyQhN4ryG2Q1uWW
+	 2O2PZRprQgJfWjh4D54hQ+MZ5LwxtcfLBpWPkTz71odr/U126yHMmYV2mwYTVikf0lmPB
+	 S6lIw4xBPft4fiZ3vsZynKknSob1MWiAvw1kvsPpJdyYu3BmhYSbf8so27iu5TbdlvkTw
+	 OojhMkvI8aL8eG/fvtSlE6syfFyf0quLLh0/ByUhz90jPY8I6TzN/sTBqPpic8Zw4TXjH
+	 hMBwkXY6cNlIGGdWT+BOcgxOjqzUkd1LHHJEVL44oTbiHvg/8hHxc1UGo/XXWEQ4f8g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027237;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=5OS0QebJdK5PaqymgDB0LMpk+V0Gj4aRzJbPA4wcyP0=;
+	b=xveShvFLYvcCQfIWqjb0D6IbWAP7pbOcwHzWvngguGXnv0QzE4z+7zK1UQlZsBkaYAWY
+	 HIM47TXVYpJMGM1Ii1rgOaPY6EYyW0toKVOM+ou+m4r3ge9L9lTg+i2nOIB36x28aiIr6
+	 sTwAQyPkShk8czRGwLSDKKR2MH5k8HMR0DI0GbD0Si6yRFn0Cqe47Mt7wDqa/W+xWcAcG
+	 oBELwF0t8HAv6Pt7ZPXOOoXXEOas7/hz0dK8/edPPsZgfRFgM48xQeV3M5PPCRb3KH3UE
+	 J4mBAox3Lpjri6t+gkkvBUDrv5QyUHO6GuMllp2c1dBD5yPnelhYnfKLv/dxId3VhuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PBxTalQZ;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBBA606A32A;
-	Mon, 30 Nov 2026 08:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BBBA606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 018F5606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:27:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 018F5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BWZOrK2A
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EB131200037;
-	Mon, 30 Nov 2026 09:27:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796027223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=guWOb7yR5xDB8kwOzwouhhaUEmoJkc1WOLdHGJmNrAU=;
-	b=BWZOrK2AuysNYbEzIHbcks9vsPW9xj5zbr4eTqoeQeJji8JRiHdBar0lTHQx86q5yHMqYz
-	SMWzyUVPHiZdsHg+yEkyuaH0ti4Zvb36/Jj3rt7UNbDeYujfUaPyy1kg8Yzd22Alkpxyk8
-	qdYAxiVFARONO+M5mUpbnGgNYiNqELFxfJY+NbppWUafgGWI7pOFYeHUXwEDbgGwoGzARz
-	LLbWJMSIxh1AxirWjZwiG4M7aok/wuuoVNH4TZHbyxVlB3KAjpRkUlomreUyFjglxGMD9n
-	LQdJLWV4nKxh2XB+NgCeAVoQ9s5NwAZuY1CuyxiXD3M47Rce/8TbpAY1kpIc7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796027223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=guWOb7yR5xDB8kwOzwouhhaUEmoJkc1WOLdHGJmNrAU=;
-	b=FmSSklN7aYsSLPCXCHvhoAoBIgCXoiCp79qKJYmGNUyVMNso2jzXZBnIhOLRJzX1VGHRbZ
-	R5tQetkmfzsZ8J4v+Psw0FgKpPoQJp5E/TeEUnSadtnzPJuJLLFR2DEfmqaprgXKG8dGCr
-	ih0f6m5vVKpEX/YE5oZlqMFgH1H0tecxjzzhkoD3mtoYhJuvCpdbiVD2poE4aO6IuIRKWZ
-	7xAzmaUN0L0U3W15bo+/s2B6K5v7B+QmCJ2HX9l5c1+eeMDPKTjGd7Q7L7xhU7pR0P7Q5d
-	9IjMSDO+kDj1Aa3/MVqWN/QvCNOWgNqL8C1mrkAljzLx4Qkz82MG4SDx8QhIEw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796027223; a=rsa-sha256;
-	cv=none;
-	b=M+LcWlrvhgzWZqt7dk6lJOFMx00gw8stOv4PlULf+pFuZ4GW1g1p701Jti7JuQeAtjkeBf
-	yS9xwdrFEIfKOIQnGtQzvkwPXUEK9PLF/5G1YGETSaDjHDq3T2OV0humFxaKX4My+gNhQK
-	AmUnaiw8K6aNcbciOXxxWvm0GOG1Yt8LM/WZPdmG12KSAUk7jj6nmdmXy2ntdW41ZJux4d
-	5VuRA5BbWyxPAoUzgVGWvXx9FK/o0DL0Ix+fO7Po95BPC7UBF1EMX59anulLmM1UYawmU1
-	obxda8zneTEQDxBsGG0TYW7gvuR8b9mf+G7L/IRyBA+mth8YIxWLxAAqleIh8A==
-Date: Mon, 30 Nov 2026 09:27:02 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0
- controller
-Message-ID: <20261130-witty-casual-mastiff-6e73a5-mkl@pengutronix.de>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PBxTalQZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796027237; x=1827563237;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=5OS0QebJdK5PaqymgDB0LMpk+V0Gj4aRzJbPA4wcyP0=;
+  b=PBxTalQZhvERNg5PznG/YhvI7wt3aIu7mWMuDbQ88oTmmmr1aAy4vz8P
+   fzElv1wXkIcO86CJ/gvXh5qpij8cbMnkgA9Ir0614Jt+moXfc76UXJd7C
+   Wae7AKJQVLrI3Ayr/mLwiIlTDurRjEuPjYl0UqqqjhTtcGvv4bTpxl7fn
+   jBhEXGAx7vm9Wg83fhOatKOvhbdOexU0cO3JDvXM14xiDE87nYzxffllY
+   FlSO5yWkarvXh0TjR9zzD2N2RX9EJPcD0dHXxyZER9XJ8dpdC7tMIm90q
+   Qx+TyFqHVEC5BIB9163N3AsKcuVQnYrNG/Jk2psY+YulDjtVSleE8mMoC
+   w==;
+X-CSE-ConnectionGUID: jlZIXALTTKSVNksnU5Z13w==
+X-CSE-MsgGUID: nSQ9ckB2Qxi8eDLHRGXaQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4697776"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4697776"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:27:16 -0800
+X-CSE-ConnectionGUID: nh2KexnxTWqyCqPg36FoFA==
+X-CSE-MsgGUID: T8lkjqOfR1i1qMOjV/Eqxg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13477825"
+Received: from chenyu-dev.sh.intel.com ([10.239.62.184])
+  by fmviesa010.fm.intel.com with ESMTP; 30 Nov 2026 00:27:14 -0800
+From: Chen Yu <yu.c.chen@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	James Buck <jbuck2005.linux@outlook.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Tim Chen <tim.c.chen@intel.com>,
+	linux-kernel@vger.kernel.org,
+	Chen Yu <yu.c.chen@intel.com>
+Subject: [PATCH] sched/fair: Expand SIS_UTIL scan depth for small LLC system
+Date: Mon, 30 Nov 2026 16:16:07 +0800
+Message-Id: <20261130081607.3814336-1-yu.c.chen@intel.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,53 +85,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4geqfytrsvpdzchq"
-Content-Disposition: inline
-In-Reply-To: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+Content-Transfer-Encoding: 8bit
 
+It was reported that scanning more CPUs on a system with a small LLC
+benefits the workload more than limiting the scan depth, because
+scanning more CPUs does not cost much and work conservation is
+preferred. After commit 61ea17a63719 ("sched/fair: Add SIS_UTIL support
+to select_idle_capacity()"), James reported that one CPU-bound
+multi-threaded work on his big.LITTLE arm64 board Orange Pi 6 was
+impacted a little bit.
 
---4geqfytrsvpdzchq
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0
- controller
-MIME-Version: 1.0
+Expand the scan depth so that systems with fewer than 32 CPUs per LLC
+behave like a 32-CPU system. This way, the scan number can be scaled up
+for such small systems.
 
-On 29.11.2026 21:53:58, Liu Changjie wrote:
-> This series adds the interrupt-driven application processor CAN0 on
-> SpacemiT K1. The binding describes its clocks and reset. The driver
-> initializes the ECC RAM with 32-bit writes and uses FlexCAN's existing
-> CAN FD mailbox and interrupt paths. The SoC DTS change is separate.
->
-> An earlier version of the CAN0 path on Orange Pi RV2 received
-> 4,617,536 of 4,617,536 frames from a ZLG USBCANFD-200U during a
-> 900-second run at 1 Mbit/s arbitration and 5 Mbit/s data rate with
-> 64-byte BRS frames. This measurement predates the present can-next
-> rebase and the change making reset acquisition mandatory for K1.
+The effect is as below:
+nr_idle_scan before -> after the patch
+(LLC = 8, 12 and 16 CPUs for example)
+Cell format: util_sum : nr_scan before -> after
+Util% = util_sum / (llc_weight * 1024)
 
-Can you also update the "FLEXCAN hardware feature flags" table in
-flexcan.h in a separate patch?
+  Util% | LLC=8            | LLC=12           | LLC=16
+  ------+------------------+------------------+------------------
+   10%  |   819 :  7 ->  8 |  1228 : 11 -> 12 |  1638 : 15 -> 16
+   20%  |  1638 :  7 ->  8 |  2457 : 11 -> 12 |  3276 : 15 -> 16
+   30%  |  2457 :  7 ->  8 |  3686 : 10 -> 12 |  4915 : 14 -> 16
+   40%  |  3276 :  6 ->  8 |  4915 :  9 -> 12 |  6553 : 12 -> 16
+   50%  |  4096 :  5 ->  8 |  6144 :  7 -> 12 |  8192 : 10 -> 16
+   55%  |  4505 :  4 ->  8 |  6758 :  7 -> 12 |  9011 :  9 -> 16
+   60%  |  4915 :  4 ->  8 |  7372 :  6 -> 12 |  9830 :  8 -> 16
+   65%  |  5324 :  3 ->  8 |  7987 :  5 -> 12 | 10649 :  6 -> 13
+   70%  |  5734 :  2 ->  8 |  8601 :  3 -> 10 | 11468 :  5 -> 10
+   75%  |  6144 :  1 ->  7 |  9216 :  2 ->  7 | 12288 :  3 ->  7
+   80%  |  6553 :  1 ->  4 |  9830 :  1 ->  4 | 13107 :  2 ->  4
+   82%  |  6717 :  0 ->  2 | 10076 :  0 ->  2 | 13434 :  1 ->  2
+   84%  |  6881 :  0 ->  1 | 10321 :  0 ->  1 | 13762 :  0 ->  1
+   85%  |  6963 :  0 ->  0 | 10444 :  0 ->  0 | 13926 :  0 ->  0
+   86%  |  7045 :  0 ->  0 | 10567 :  0 ->  0 | 14090 :  0 ->  0
 
-regards,
-Marc
+With this change, the regression was gone on Orange Pi 6 and Radxa O6.
+However, this change can not deal with the performance regression on
+Usama's 72-CPU NVIDIA Grace arm64 server. More investigation needs to
+be carried out for the large asymmetric CPU system [1], considering the
+number of idle CPUs besides the utilization in SIS_UTIL, e.g.
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+Since Intel servers usually have >= 32 CPUs per LLC, this change does
+not impact Intel servers much. AMD servers have 16 CPUs per CCX, testing
+on AMD Milan showed no significant difference on redis/mysql, and a slight
+improvement on hackbench/schbench:
 
---4geqfytrsvpdzchq
-Content-Type: application/pgp-signature; name="signature.asc"
+  =========================================
+  hackbench threads+pipe
+    num_runs:      5
+    host:          AMD-Milan
+    kernel:        7.4.0-rc4-sis-patched+
+  =========================================
+  G   FD  | baseline s/se% | patched s/se%  | SPEEDUP | RESULT
+  ------------------------------------------------------------------
+  1   1   |   6.352/ 7.57% |   5.680/ 5.74% |   1.12x | noise
+  1   2   |   6.225/ 8.75% |   5.624/ 7.27% |   1.11x | noise
+  1   4   |   8.834/10.23% |   8.799/10.24% |   1.00x | noise
+  1   8   |   4.833/ 1.70% |   5.060/ 1.72% |   0.96x | noise
+  1   16  |   5.471/ 1.61% |   5.551/ 0.60% |   0.99x | noise
+  1   20  |   5.220/ 1.17% |   5.298/ 0.82% |   0.99x | noise
+  2   1   |   5.558/ 6.23% |   6.114/ 8.63% |   0.91x | noise
+  2   2   |   8.056/10.44% |   8.029/12.53% |   1.00x | noise
+  2   4   |   5.292/ 1.26% |   5.152/ 1.89% |   1.03x | noise
+  2   8   |   5.493/ 2.15% |   5.403/ 3.38% |   1.02x | noise
+  2   16  |   5.557/ 1.68% |   5.407/ 0.88% |   1.03x | noise
+  2   20  |   5.224/ 0.68% |   5.341/ 1.19% |   0.98x | noise
+  4   1   |   6.047/ 2.89% |   5.797/ 4.41% |   1.04x | noise
+  4   2   |   5.597/ 2.19% |   5.791/ 1.77% |   0.97x | noise
+  4   4   |   5.397/ 1.62% |   5.501/ 1.18% |   0.98x | noise
+  4   8   |   5.468/ 2.67% |   5.155/ 0.95% |   1.06x | IMPROVED
+  4   16  |   5.989/ 3.31% |   5.507/ 1.36% |   1.09x | IMPROVED
+  4   20  |   5.267/ 0.79% |   5.101/ 0.60% |   1.03x | IMPROVED
+  8   1   |   5.322/ 3.12% |   5.273/ 1.96% |   1.01x | noise
+  8   2   |   5.531/ 2.38% |   5.367/ 1.64% |   1.03x | noise
+  8   4   |   5.672/ 0.70% |   5.814/ 2.60% |   0.98x | noise
+  8   8   |   5.037/ 0.93% |   5.100/ 0.97% |   0.99x | noise
+  8   16  |   5.455/ 0.45% |   5.290/ 0.39% |   1.03x | IMPROVED
+  8   20  |   5.388/ 0.36% |   5.285/ 0.18% |   1.02x | IMPROVED
+  16  1   |   5.519/ 2.49% |   5.296/ 2.10% |   1.04x | noise
+  16  2   |   5.398/ 0.77% |   5.503/ 3.05% |   0.98x | noise
+  16  4   |   5.274/ 1.72% |   5.363/ 1.72% |   0.98x | noise
+  16  8   |   5.416/ 0.37% |   5.185/ 0.20% |   1.04x | IMPROVED
+  16  16  |   5.596/ 0.41% |   5.337/ 0.24% |   1.05x | IMPROVED
+  16  20  |   5.292/ 0.88% |   5.076/ 0.55% |   1.04x | IMPROVED
 
------BEGIN PGP SIGNATURE-----
+  redis (redis-benchmark -t set)
+  =========================================
+  THR | baseline rps/se% | patched rps/se% | SPEEDUP | p99 ms b/p  | RESULT
+  -----------------------------------------------------------------------
+  4   |  1492165/ 0.76% |  1480823/ 0.00% |  0.992x | 0.541 0.546 | noise
+  8   |  1665556/ 0.01% |  1665501/ 0.00% |  1.000x | 0.490 0.489 | noise
+  16  |   984279/ 0.60% |   974545/ 0.00% |  0.990x | 1.124 1.109 | noise
+  32  |   887091/ 0.01% |   883212/ 0.44% |  0.996x | 1.713 1.721 | noise
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw0zUwAKCRDMOmT6rpmt
-0swlAQD2Ly2xnK+uoKLUrdYzbIzvxvEBZeyhyRJlTQTh4dJTrQD/WIs2KMDiWrau
-P6Z9og+FAtB2gbtwvkUmaj7qI5dMNAo=
-=GfqO
------END PGP SIGNATURE-----
+  mysql
+  =========================================
+  THR  | baseline tps/se% | patched tps/se% | SPEEDUP | p95 ms b/p | RESULT
+  -----------------------------------------------------------------------
+  8    |   151897/ 0.76% |   152428/ 0.54% |  1.003x | 0.07 0.08 | noise
+  16   |   294014/ 0.59% |   296699/ 0.28% |  1.009x | 0.07 0.07 | noise
+  32   |   386817/ 2.18% |   377835/ 0.31% |  0.977x | 0.09 0.09 | noise
+  64   |   560950/16.97% |   481494/ 5.68% |  0.858x | 0.19 0.23 | noise
+  128  |   752079/ 4.92% |   729685/ 3.89% |  0.970x | 0.36 0.38 | noise
+  256  |   772771/ 0.62% |   771630/ 0.21% |  0.999x | 0.79 0.78 | noise
 
---4geqfytrsvpdzchq--
+  schbench
+  =========================================
+  T   WRK  METRIC   | baseline/se%   | patched/se%    | SPEEDUP | RESULT
+  -----------------------------------------------------------------------
+  2   8    rps      |  1683.8/ 0.04% |  1681.3/ 0.10% |  0.999x | noise
+  2   8    wake_p99 |    10.2/ 1.96% |     9.8/ 3.82% |  1.041x | noise
+  2   8    req_p99  |  4904.0/ 0.00% |  4904.0/ 0.00% |  1.000x | noise
+  4   16   rps      |  3369.0/ 0.03% |  3353.9/ 0.44% |  0.996x | noise
+  4   16   wake_p99 |    10.0/ 0.00% |    10.0/ 0.00% |  1.000x | noise
+  4   16   req_p99  |  4904.0/ 0.00% |  4904.0/ 0.00% |  1.000x | noise
+  8   32   rps      |  6724.6/ 0.04% |  6722.0/ 0.16% |  1.000x | noise
+  8   32   wake_p99 |     9.8/ 2.04% |    10.0/ 0.00% |  0.980x | noise
+  8   32   req_p99  |  4904.0/ 0.00% |  4904.0/ 0.00% |  1.000x | noise
+  16  64   rps      | 10933.0/ 4.10% | 11179.8/ 1.80% |  1.023x | noise
+  16  64   wake_p99 |    12.0/ 0.00% |    12.0/ 0.00% |  1.000x | noise
+  16  64   req_p99  | 10051.2/ 0.13% | 10051.2/ 0.08% |  1.000x | noise
+  24  96   rps      | 12970.1/ 0.22% | 12971.0/ 0.48% |  1.000x | noise
+  24  96   wake_p99 |    13.4/ 3.81% |    12.4/ 1.98% |  1.081x | noise
+  24  96   req_p99  | 10179.2/ 0.21% | 10185.6/ 0.21% |  0.999x | noise
+  32  128  rps      | 12613.1/ 0.09% | 12667.2/ 0.11% |  1.004x | IMPROVED
+  32  128  wake_p99 |    37.2/ 3.55% |    34.2/ 1.43% |  1.088x | IMPROVED
+  32  128  req_p99  | 10467.2/ 0.59% | 10358.4/ 0.06% |  1.011x | noise
+
+Link: https://lore.kernel.org/all/20261113153157.2495664-1-usama.arif@linux.dev/ #1
+
+Fixes: 61ea17a63719 ("sched/fair: Add SIS_UTIL support to select_idle_capacity()")
+Reported-by: James Buck <jbuck2005.linux@outlook.com>
+Closes: https://lore.kernel.org/lkml/CY5P221MB09262B7D6A68954CC1B3199FBD442@CY5P221MB0926.NAMP221.PROD.OUTLOOK.COM/
+Signed-off-by: Chen Yu <yu.c.chen@intel.com>
+Tested-by: James Buck <jbuck2005.linux@outlook.com>
+Tested-by: Vincent Guittot <vincent.guittot@linaro.org>
+Tested-by: Christian Loehle <christian.loehle@arm.com>
+Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
+---
+ kernel/sched/fair.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index da0d9e19c457..15ddfce49cb7 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -12936,9 +12936,16 @@ static void update_idle_cpu_scan(struct lb_env *env,
+ 	tmp = min_t(long, tmp, SCHED_CAPACITY_SCALE);
+ 	y = SCHED_CAPACITY_SCALE - tmp;
+ 
+-	/* equation [2] */
+-	y *= llc_weight;
++	/*
++	 * equation [2]
++	 * Scanning a small LLC is cheap, work conservation is
++	 * preferred over limiting the scan depth. Treat a small
++	 * LLC as if it had 32 CPUs, then the number of CPUs suggested
++	 * by SIS_UTIL is scaled up for small LLCs.
++	 */
++	y *= max(llc_weight, 32);
+ 	do_div(y, SCHED_CAPACITY_SCALE);
++	y = min_t(u64, y, llc_weight);
+ 	if ((int)y != sd_share->nr_idle_scan)
+ 		WRITE_ONCE(sd_share->nr_idle_scan, (int)y);
+ }
+-- 
+2.25.1
+
