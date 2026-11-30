@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028755;
-	b=0O6u+Ku7cNm/5Zr6DZd6cpKBU1uZFyJosw9x16TtkwYagiuCBgr13nI+WVwAJqD2wObx
-	 Rbav5zX+NB2u8HYyIoBwBo3Kvq7BHq3IuPzcttQY20Segbaz7e2YdgkcZ7f9OtShenJbJ
-	 k+eSt+0JGzvM+UFDTOWb/iwEHj/pdoiapE4UEA/ZMFOFQFggN9K5WXIBaR2lhzGQID4eH
-	 Ks9SDv0dfrIGfqSGH2OWu+TR0nVeInyGmYZVAKIN05Lp6klel6/Xma5Q4n3WRqro6QdGn
-	 DymVywiuDqn88ZLFXP7EuVmoMyqeab+Rsa1D9qfs633jhsX2Ub9MOjhJVWE0eFZeTXQ==
+	t=1796028779;
+	b=NSA+8wQPQNMgoDSOi47uOvD3fxXNyT9epd3Z5k0MnGJIRXmldHqqFyyvC3zTkrBpTZAZ
+	 ko7+v/O60hVJ/P63QbJpAQJWFLUm2EuysqlTlSVkgv3qQy0UHgmJtFofL6QtFc+d9g7U7
+	 q2nZu2AJlLcdU35uJxGyNBBlrRArLr5FKnr8AMZykx/Zuej3QYWlGIiBOmP29Nq0KmlwA
+	 TMmFnF1DPoG5zZH9TJ3I/S9eLRBQoJpV21/lP8x1BwrU0PUzQ19WiR8nLdvDaVyycRwng
+	 FndXQ2P8ZKycdehGOSeay8vjQU6daEMWIDliUjUGOF/NecbAhlCwuMGQfNB5BSVKM1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028755;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=KNrnj4+ZROXjstopjHZbpT1F+ndyD9fa/vEbvTY8ntw=;
-	b=jt/irYD0Ew96J2hJL1XWt7PS+16k5ZADZ0a2VIYS141Ur0rF28YIrTqrrbIzaJCktuV7
-	 LY36ApDKQLWJMPyuhBU1Vur5zq2+bNpI+2Vg1l7/G96VQWjT7Z7/LHhG6ejXxAg+PjLT7
-	 lVgJSziNkJfNAdCm4X8uSgM551EK7/XqhsZRQb527CLmL5iafgF2/8csnfujvCNXvkx0k
-	 m0L1dx28inMar4ajjGn1z1ReWhzQD/o+wfMXUdQV6Oaxkw6/NvTzzq58kjGnXAqFqwBlO
-	 8sKisSpJMeMVWJeBJ6TO2Kj6/oPuHBA29i5DJstzACriy/CxtlD6zpykKXtAqxZ/5GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+	b=t3p8Gy/81+XNNrI6I3IuT9lYeBV8n5Qs4EEBBZax7C8FA1wLGfxznaey0E3gJuLeRNS4
+	 e/9UixZd3LKZ4+UwcYfsmXwzvZm90WyDTv9+mjNVZj9RQ5ElQyKQG0ZGOEdSuEQRM+aam
+	 x3rHQk6cnh76bIEAgfohRuBZzep27eXN/+MtXjNuJmZAoG5uf2gJ6zXnUGBL/ixPRqelh
+	 X/B3ymJDwYTowGb2/v+io3kCAHmSG4akEG/t9mejSXHu7GVbEYisYzsvEi03/TkEl54wg
+	 ppeotMUbc+LAM+B4AEHFi7bV9VtItpePTqc8Fr2PdrFkO2bgf+6/ekTTFn/dOkaiFlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=mkTLrbEn;
-	arc=none smtp.remote-ip=117.135.210.8
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvD93+D9;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98339606A33D;
-	Mon, 30 Nov 2026 08:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98339606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85694606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85694606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=mkTLrbEn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=KNrnj4+ZROXjstopjHZbpT1F+ndyD9fa/vEbvTY8ntw=;
-	b=mkTLrbEn2LgO+8+oNaWuTMKhnUyw6v7XqlblTCQ4nJlwRFa+hq+I3isp7VYkdX
-	+f3prKE5u/Ldx8NIDsbv/TOYUZEQvYSvttZ9XVeJdtutlm/tzAd69LSbRALhFwra
-	npgOKPK9TNkqxVie1AnZj6GS8sW/Yv10i9ZIsn+j/vkhQ=
-From: Bilal Hashim <AeeSec@126.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- "Eugenio Perez" <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] vhost/vsock: wait for RCU grace period before rehashing CID
-Date: Mon, 30 Nov 2026 16:52:07 +0800
-Message-ID: <179602872770.13688.17108715679213800277@126.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvD93+D9
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38699cf08dfso13770347eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:52:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796028779; x=1796633579; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=AvD93+D9RCRwLpEoMejLpFu6aNZN/ssnijPXZNByRVlGvLmCuR4g6ABgVr+9j/F7Iv
+         M5rH61VZzklsjTvUzS1BjT5GgAZark3xRyFKCyZuofpFIiitqxDBavozxhsq0iChY6WG
+         TZ8+hbo7oRTbhbRcMoigS8TCc4/wTy0V8/0RxV+q2K/AD/qSX5QvhowKu2ni4SGlc1hS
+         6/2Vp6FXEsvHhZE8cqy7zYa5pfiBLmd7bloimkdlyv+3irBksLYOzpR5PpJ+WWNHdUmU
+         vZjoLe+nO1odFOZh2LfYvxmEDoQCsdeKCETtN+0Km/9PjYZAMX9KaGFj+JnUj6y9dZKP
+         VibQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028779; x=1796633579;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=JSVRRDmXs/64gJns/2vuCR23wA7IqaIhnLrvqvRuI3TCcyCYO+u982Ng8peX+1NL2C
+         CIzawz0LqbaKCA4eMIfTIoY9tkKDH0aEkz/pQxfPAnowwUw009BweOcHKjblv52/SE1I
+         8KonGpqG9wKLxzkyrcLxuHTxsoZGQ3x+rQKtAg02ZrwOwvCB+DceN47yrxf/VQN7gjvg
+         hVRvvAIyi9X51i+gZrP2F+AOOfL9uMDpMIz46zgeuEN40rkSIpsNy7ZN4afnj/+VjJjl
+         JYJk9FHB8A8ca3c/ECRX7GjR2WkEnFKV78zobE2GjHcGL5PwEOB0i409gcH3nBuSaGMN
+         9GEw==
+X-Forwarded-Encrypted: i=1; AL+hErGDJ8YMjtlJ/Qn6q4cfub67PTM9c09u/7vRpLwp3q0eHFWNFsyKmr3UpwAa3yh385J/wrnGqLVC0exJM0Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9dHsCFuJqnCIAuEZy0zMJtzQdWbBw0QjJV2wKQdm0bDOGJJwIu
+	XY5PFHtdPKhVWtMH3RHtfSwtvsy0ssvPfwJQbbVSIAp8FO6n+sSaPd9uPNYoboA=
+X-Gm-Gg: AZFdTZcBhGSCQrhMn1niL0w91ARCOnzeNuW6DNUEAQEtWCq9c9Vk4d4XclQofrlcY9d
+	vADomC8nRWtOPIX1EHhaYgAdzcj/c3Go6ZlDhHVqBSV6+e760RWdfDkSpQCx3/eDryPTDOvGeZG
+	F15ejNmk046iKbISnwHMFFJVnpZzPw5HpZrv3yvh4eaxtV0EWwv4RYWJC18KBxyzwERAANNKiSW
+	GNMzrgcNbNDj3A5oKHGmk8eZWZee5xP7yGmjZWwcApdfeTppPtLzcvHc7Q3JCxWyQ/xuP2aXMCk
+	7VRHyE2w8/bDSungFul53TWb290XwaFtub36iGqFNhpuzf8Lr+x/qiUnyTH4vjb30axcOral0T0
+	5BZNgoJN3oWzlqtLejFWaLL/p8gm1WpXcJ7VjS5uN28rgdzI7jL93TIc9voCZpe92m2Z/Xkne26
+	UoPOW7r1DJP3VcYqTvvDPVjf6LKdfpX0rLhIRIibmN5vDaWAcxjDW0WVW0UcM7gC7CMZ0Snqk65
+	xB6xBieWTefA6vn0wtCIXDCzxRSQjFClL+7QFC4z2jz6aKFli/gvJ6pN5ORPtW4vUAmDBfDVIA+
+	5zWRcvLs0dx1z/N4qaoBKdXv1uX4oYB4sgn3qGfBDQNUEYyLmCwZZq3I7v/cHf+g
+X-Received: by 2002:a05:7300:f403:b0:386:fbc1:95ca with SMTP id 5a478bee46e88-386fbc1a083mr5697241eec.33.1796028778596;
+        Mon, 30 Nov 2026 00:52:58 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.64.11])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm58093977eec.17.2026.11.30.00.52.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:52:58 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: atharvatiwarilinuxdev@gmail.com
+Cc: lenb@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rafael@kernel.org,
+	sidemantoine@gmail.com
+Subject: Re: [PATCH v3] ACPI: processor: Use Apple-specific methods for P/C-states
+Date: Mon, 30 Nov 2026 03:52:51 -0500
+Message-ID: <20261130085251.1268-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261121215841.1286-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261121215841.1286-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,83 +100,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:QCkvCgAHGAo3OQ1reA+OEQ--.58894S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGw15ZF13tr4kWF48WFyUJrb_yoW5WFW3pr
-	yYk3s3tw47JF1j93WfAr47JF1UGwn5Ary7Xr97W3Zayr48Kr1j9rZFga4FkFnrtFZ7XFyr
-	JrsrKF15C34jyaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UGeHDUUUUU=
-X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBrBh6FWsNOTjiGQAA3H
+Content-Transfer-Encoding: 8bit
 
-In vhost_vsock_set_cid(), when a vhost_vsock instance already has a CID
-assigned, hash_del_rcu(&vsock->hash) is immediately followed by
-hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid) without
-waiting for an RCU grace period.
+Hi,
 
-Reusing an hlist_node that was just removed with hash_del_rcu() overwrites
-its next pointer while concurrent RCU readers in vhost_vsock_get()
-(called from vhost_transport_send_pkt(), vhost_transport_cancel_pkt(),
-vhost_vsock_reset_orphans(), etc.) may still be traversing that bucket.
-This can cause RCU readers to:
-- jump to another hash bucket or terminate early, missing unrelated active
-  vhost_vsock instances (for example causing vhost_vsock_reset_orphans()
-  to reset healthy connections or vhost_transport_send_pkt() to return
-  -ENODEV); or
-- loop indefinitely inside an RCU read-side critical section (RCU stall /
-  soft lockup) when two instances in the same bucket are repeatedly
-  rehashed via VHOST_VSOCK_SET_GUEST_CID.
+Can I get an update on this, please?
 
-Fix this by returning early when the CID is unchanged, calling
-synchronize_rcu() after hash_del_rcu() before modifying vsock->guest_cid
-and re-inserting into vhost_vsock_hash, and annotating concurrent accesses
-to vsock->guest_cid with WRITE_ONCE()/READ_ONCE().
-
-Found by manual code inspection.
-
-Fixes: 433fc58e6bf2 ("VSOCK: Introduce vhost_vsock.ko")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Hashim <AeeSec@126.com>
----
- drivers/vhost/vsock.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
---- a/drivers/vhost/vsock.c
-+++ b/drivers/vhost/vsock.c
-@@ -78,7 +78,7 @@ static struct vhost_vsock *vhost_vsock_g
- 
- 	hash_for_each_possible_rcu(vhost_vsock_hash, vsock, hash, guest_cid,
- 				   lockdep_is_held(&vhost_vsock_mutex)) {
--		u32 other_cid = vsock->guest_cid;
-+		u32 other_cid = READ_ONCE(vsock->guest_cid);
- 
- 		/* Skip instances that have no CID yet */
- 		if (other_cid == 0)
-@@ -572,7 +572,7 @@ static void vhost_vsock_handle_tx_kick(s
- 		hdr = virtio_vsock_hdr(skb);
- 
- 		/* Only accept correctly addressed packets */
--		if (le64_to_cpu(hdr->src_cid) == vsock->guest_cid &&
-+		if (le64_to_cpu(hdr->src_cid) == READ_ONCE(vsock->guest_cid) &&
- 		    le64_to_cpu(hdr->dst_cid) ==
- 		    vhost_transport_get_local_cid())
- 			virtio_transport_recv_pkt(&vhost_transport, skb,
-@@ -856,10 +856,17 @@ static int vhost_vsock_set_cid(struct vh
- 		return -EADDRINUSE;
- 	}
- 
--	if (vsock->guest_cid)
-+	if (vsock->guest_cid == guest_cid) {
-+		mutex_unlock(&vhost_vsock_mutex);
-+		return 0;
-+	}
-+
-+	if (vsock->guest_cid) {
- 		hash_del_rcu(&vsock->hash);
-+		synchronize_rcu();
-+	}
- 
--	vsock->guest_cid = guest_cid;
-+	WRITE_ONCE(vsock->guest_cid, guest_cid);
- 	hash_add_rcu(vhost_vsock_hash, &vsock->hash, vsock->guest_cid);
- 	mutex_unlock(&vhost_vsock_mutex);
- 
-
+Thanks,
+Atharva
