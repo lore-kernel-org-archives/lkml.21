@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034081;
-	b=BgLVjutY7rBFbyqc8OdPc2hl/3363dAVzdsk4GPkCi7TtubBDvX/NIUmMk5cWK8quPzI
-	 ZtHR3/Ex6mDNz46vnyawqDKjSqYMkffUWzCuIhKIR0HBMJ8ScJwgye2fDq62l8+pP5J7y
-	 6xW5PHpI8ml4Y+NdVtTrckWdnt6Lp5VXYQKLAh1lnCxGyAWPlKi89Ww/Wx+cpHLelhk/D
-	 1Du6Ub4goaN8ZhtusjrF/CNzys0rA2VOlBVfQn95IfgU+/08gFrhlQW6LU6QeXaRgnpwO
-	 r73fxOBU5jctVgkaSweKGcRv1EupkoXyMzBDOEy8OxtY9SpwO+HtmUQBwPorOc2zstg==
+	t=1796034309;
+	b=d9SWiiFvDb2NCP9t2rji0W+SS69JIxc4AmeZyqB05poiET//rCbUgudeB4NZP40kRdTF
+	 pedirKNJ106eDlWAtEMwoA0UNiqL00Xfy9parP8waaBfhUpfQ260kpmcE110xnTjPOesF
+	 yNjXRpAoUhvIDvoKpjifQjAm3NrTTQacKE2Z8181504y+1C7iJ/jcOHIAMuubn9YdELHo
+	 fIaYzCUxwTTU+mghzkagxPGSHbhxZAMEFVZuqwQnxQk6B202Bx7g9HDWVZMM/l0ZeaGp+
+	 93vvITMyv25RWjwGuY7160pROwyzsEN6y43mu9weOjN+e44WhQJjsv3rXgrulPkFVnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034081;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Ph/xQRoZcvkcvr3UBzwVHKHF1XKU6wsA8/iw5nnSAjs=;
-	b=4jyBmomX2HhgDy5DxHDdk9xdDkt/l34dbpXjjVhRSHkAk36XsskIJ88yD5JbfY+4JA9P
-	 WyLvIEL9YfTjph/NzR4dzOtwHkcyhaiVmSVFD0QgVKDx8bkA7Ldg0fAOW0kkjYb/3YjmH
-	 1AW5tNrWUUxYbz4zCYZVHnfqO/puivhrKKYXNWljZg2VHw7CamQJBUkaFipMONmI8SZT3
-	 P4ZGyA2RLFpun+yIW9xOMRL7hzmZOgUwzAlmrK8sJo9NOMU3oOTQRyeBTTx1QTS6eF3XZ
-	 0bwtpTS01F2oHYWmnEQU2Dvu4124PLQeKEMYXeYjCs85T5uN6huLBkn1wN0kAGvLn3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034309;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=tehBptJgSjhN6IqqgQrLTsoWypkVnrvjNeB/aRamPYw=;
+	b=HaQV9EHFBToJbHtw1C9Q77eMJEemIFGWd9IyPXNVz+isV2qI7ZpgAFxfpEDVwmWRmwmg
+	 jxwWaEHffwoq2Lew6FGborlCISxTgBH4pxBeqtfu0HlSOU4yFJksOo/Cq4eW6GOEQ75KT
+	 us0vlZMj2xcKvPf79kTfHoyri5nTti30rVnWwG5Qq5YoxQP6/ItjLK6cWn2Fu/Dg8gGOg
+	 eqAkeRtElV45b632THjU4rXBGRIwY2+XwcyVxJEGOvyPgUWuVcvpELMEqV6u80gmBwzOM
+	 bYP6evcpKYEqbwy04qqm5j/N0WGf/J/IScB9B4D3awdwTyd71BdYutabTmEhU4/WZyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="WZ/wf/bu";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pXHShYCy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810FC606A31C;
-	Mon, 30 Nov 2026 10:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 810FC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8277F606A329;
+	Mon, 30 Nov 2026 10:25:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8277F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WZ/wf/bu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ph
-	/xQRoZcvkcvr3UBzwVHKHF1XKU6wsA8/iw5nnSAjs=; b=WZ/wf/bu4nMSF/hBxJ
-	iMjqxbrtQHJpoPMaMeruYapevAUBMJCD9Gnit2HY1znwJYrxXIQ+oKJJRF3sgF7J
-	LcmCw0Btyc0bV9w8LCKY0MsjjN6BXvxLZG3+vP06F4ygnyRom4X2TUDUr+Ht7eEA
-	FHX9rVj/c1FzxrOdh3DE5pbH8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H_QDTg1riGDQMA--.2650S2;
-	Mon, 30 Nov 2026 18:20:52 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Sathya Prakash <sathya.prakash@broadcom.com>,
-	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
-	Suganath Prabu Subramani <suganath-prabu.subramani@broadcom.com>,
-	Ranjan Kumar <ranjan.kumar@broadcom.com>
-Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	MPT-FusionLinux.pdl@broadcom.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: message: fusion: use fc_lsc_work in mptfc_link_status_change()
-Date: Mon, 30 Nov 2026 18:20:51 +0800
-Message-ID: <20261130102051.1380754-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pXHShYCy
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YYns2931603;
+	Mon, 30 Nov 2026 10:24:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=tehBpt
+	JgSjhN6IqqgQrLTsoWypkVnrvjNeB/aRamPYw=; b=pXHShYCysxvDazUj09udEM
+	BR4+zEa90R4gth713GObC/Xk+xaFyQ7I60T9sLffDAr3h5F0x5N3Qy+NMqt+RV6g
+	eABMm7GM2SnIsv3TnahJvF0rl7GVbAMUySSUzZ/8XMOPfAy6hRfUWpkJQc6MoydR
+	O/HXqYjOEB9301ikQFYNAsZ4YaGSV0FoziIthZHbuRgn4EeuuqoSmHPJcp+j2X9e
+	dpvJs4UUqsgb6hEAjai1wJTENyDzx94xg511c0eS1EhbB+knAZNK5jhvf4C4lx0m
+	2lII3VNgaCJdh4ZeNqGgUy8eqoKHJ62YyCod1JvGtajT5yoTYY8pzROBSzv2Yc+A
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3qag3-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 10:24:46 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YQQl3289256;
+	Mon, 30 Nov 2026 10:24:46 GMT
+Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvckk3-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 10:24:45 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
+	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUAOgsj49545622
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 10:24:42 GMT
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C8532004D;
+	Mon, 30 Nov 2026 10:24:42 +0000 (GMT)
+Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B739C2004B;
+	Mon, 30 Nov 2026 10:24:41 +0000 (GMT)
+Received: from [9.68.25.8] (unknown [9.68.25.8])
+	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 10:24:41 +0000 (GMT)
+Message-ID: <25c88570-8cd6-4058-b82e-cde76dd6cac8@linux.ibm.com>
+Date: Mon, 30 Nov 2026 11:24:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,49 +85,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H_QDTg1riGDQMA--.2650S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF4rKrWrur4xZw1DZw43Wrg_yoW8Xr45pF
-	s3Cw1Ykrs7XFW3AFyDKFyS9F13Wa4xKFWqvFy5W3WxuF1xJF4jy3Z0qF909FyDKF47Aa4Y
-	vFs7tryxW3yYqF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j9Ma8UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gSyA2sNTgQR7QAA3L
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v3 2/2] net/smc: do not reuse the DMB of a nocopy
+ device
+To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        "David S. Miller" <davem@davemloft.net>,
+        Sidraya Jayagond <sidraya@linux.ibm.com>,
+        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
+        Dust Li <dust.li@linux.alibaba.com>
+Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>,
+        Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org,
+        linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
+        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
+References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
+ <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
+Content-Language: en-US
+From: Alexandra Winter <wintera@linux.ibm.com>
+In-Reply-To: <20261128-b4-disp-2c190c90-v3-2-c566f64196c8@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MCBTYWx0ZWRfX6/mKzSuEVHOU
+ bYIh+4GF10oPIrxrtkneNGuqGBEhY0IMkfbBYOGJ8K/W76NdxeIanZjv+1D5dBkRBeh1aJNJrf/
+ fC8OzBnPRWmz3fuBrnNk2eRUdJFd6lA=
+X-Proofpoint-ORIG-GUID: xNMxhg-zxQcaGi_xyv71W3xUswOla3Iu
+X-Proofpoint-GUID: 2zbAeDO4SCpAo3nUyNOhMyTq7lg5JERC
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0d4eef cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=LUNE6GlwEK1ry7LBa5AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MCBTYWx0ZWRfXxlWep+fm8KVW
+ Rua47r2Vh8UarecsfgUhHc/S4p7ePVGK3MwyJVkBaFd8t5znfvbzG0YjqogZlttXAHY/2eXw5Jz
+ yRVIfGK93UgWJw/mDkK7fC8MO4kQhN14nDFExKX7h7o2oYV+Y35sIN3L1qGtZIu+4bkumjebxVU
+ t/jwnTfXr+gyzE/i1g/ktKFBrvXaaRX8pNGnW0PdvatdJQKV60jPvQvG+sJE5P1QbnZcqHSd+ay
+ Ygiw0PFNxW58HaFU5w6K2kJN5CW36QpSyA9R10dqN7aiahYx9WUw0r2IAqdv9xhEqP/mhHPTROT
+ auh8vd+aIjAusOgQXhJQaslwmCERg939Ck3qTCMVV/jQ2jFu6gWesEbVRmKOMdl0rNDGuRdRlrN
+ 5pXCk4r8bYqzErNiVwnE0Tq96CEvCe6rmeiSNOU9dgnMglBqxmsZjl/xg8GeCIhuJ+JWILs3Ybr
+ mC50aQ3NSXcvWz3CrCA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300040
 
-mptfc_probe() initializes ioc->fc_lsc_work with mptfc_link_status_change()
-and queues it on MPI_EVENT_LINK_STATUS_CHANGE events, but
-mptfc_link_status_change() recovers ioc using
-container_of(work, MPT_ADAPTER, fc_rescan_work) instead of fc_lsc_work.
 
-When a link status change event fires, the shifted ioc pointer causes
-out-of-bounds reads before the MPT_ADAPTER object (e.g., ioc->name in
-mptfc_GetFcPortPage0()) and corrupts the ioc->facts.NumberOfPorts bound.
 
-Use fc_lsc_work in container_of().
+On 28.11.26 16:05, Bryam Vargas via B4 Relay wrote:
+> From: Bryam Vargas <hexlabsecurity@proton.me>
+> 
+> With DMB nocopy (the dibs loopback device) the peer writes into the RMB
+> through its own attachment, and it can attach late. smc_buf_unuse() puts
+> the DMB back in the link group's pool with its token still registered
+> while the old peer can still write to it: the next connection that takes
+> it gets the old peer's CDCs, and a peer that attaches after the other
+> end gave up lands in another connection's DMB.
+> 
 
-Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
-(slab-out-of-bounds before the fix; 0 KASAN findings after).
+I think the same concept applies when the smcd device does not support
+nocopy (ISM devices). When the dmb is in link group's unused pool, while
+it is still registered with the dibs device, the peer can write into the
+dmb.
 
-Fixes: eb5329f40c13 ("[SCSI] mpt fusion: Link speed change display support")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/message/fusion/mptfc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/message/fusion/mptfc.c b/drivers/message/fusion/mptfc.c
-index bca050997..4665e010a 100644
---- a/drivers/message/fusion/mptfc.c
-+++ b/drivers/message/fusion/mptfc.c
-@@ -1105,7 +1105,7 @@ static void
- mptfc_link_status_change(struct work_struct *work)
- {
- 	MPT_ADAPTER             *ioc =
--		container_of(work, MPT_ADAPTER, fc_rescan_work);
-+		container_of(work, MPT_ADAPTER, fc_lsc_work);
- 	int ii;
- 
- 	for (ii=0; ii < ioc->facts.NumberOfPorts; ii++)
+> Unregister a nocopy DMB when the connection ends instead of pooling it:
+> the next connection gets a new DMB and token, a peer still attached
+> keeps the old one until it detaches, and a later attach fails. When the
+> link group is off its list smc_conn_free() skips smc_buf_unuse() and the
+> link group's free unregisters the DMB: clear conn->rmb_desc there, or a
+> retried connect() that cannot allocate its RMB unlinks and frees the
+> stale descriptor. Devices without nocopy keep their pool.
+> 
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+This idea seems to defeat the whole concept of a reuse pool. If that is
+necessary, you may as well remove the whole pool concept for SMC-D (not
+sure about SMC-R).
 
+Isn't there some mechanism in SMC that makes sure old date can never be
+read in a re-used dmb?
+I don't understand all the observed issues in v3 0/2, but maybe some of
+them can be solved in __smc_buf_create() instead of smc_buf_unuse() ?
+Some of the issues (link group fee or link group terminate) may allpy to
+loopback only.
+
+Would it make sense to postpone 2/2 and proceed with 1/2?
+
+smc maintainers please chime in, maybe I misunderstood something here.
+
+
+> Fixes: ae2be35cbed2 ("net/smc: {at|de}tach sndbuf to peer DMB if supported")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+> ---
