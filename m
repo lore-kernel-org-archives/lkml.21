@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796075594;
-	b=4jJFUJNTcQGNmrfEhCXSaQsenzuZWiKHLiVVMMEMGXS/yjCubbZBmCSKSXVXZ9nW3hhm
-	 eqvtFjabkeDZ2MBawIg3CfeS6eOgWNw5791eDs9+t7dxz4f1JQPpAfj4Bk91ryeceUV0r
-	 SWRT+SaPw4P0zr9rJQmQAMSvGhAEBQ/X540ftMnVXiJjOD4g/zii7GrGU77w9IN6UoFxm
-	 bTy597pAouKRICgXnms1rrIeWPU1r+stQ0Ay6HkMjpmTGo2/E7aMfooJZC1l7mF/twnAO
-	 62IICNVXABuyrfwkoUD1O0H5CSEWVdB+6Onv5Luvs07LW7EDfMzFix5IRLKrPSOUavw==
+	t=1796075616;
+	b=eE2ukNTJBQIIN6JvVKNklCIlTeMJYgAVN8DrdJYtWqhI5Mm2/4LtsTfwcXTlonxTkza3
+	 AoW2POHp1NGzE6jq2Ff235CL9Qu+xTa70njdJR6wMVwBDyTynb8vgGhOiSrcgSAZSWOJ/
+	 i9WV/juLKXYcNqDQanZw8M8QT7yWkipkXF1s2eGrWiQLA0lZ+tYuJxeBKYUtzd7KSLmiB
+	 Y1tskDlhd8BOfxYJxLRA9Wm6/4Z+vloEZYzd67b9+T+9aVW5ktMW/xb3Ad49HQfZlw8G7
+	 O49O2TxhaGknl9VdQ//qCwjZ3xxp8iSUR6Qlv76aWVtIqbtxju/XJUpiOffdclSIcSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075616;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ifNX5tfB18+0g8IsBO1OnjyZGXe4gTUt1fxr4lBWLnA=;
-	b=R9lg6MfWFrfP64PN7U50lZGrwgADpPeOj69I3jF4FPwkw3wMpy2AmLE0e8gz9Bsx7EPK
-	 osDyeCcXZm0RDcZpHKdbNGg0O9EWLbzg0uLdTT02NR+Ycj8Bvw6gfGj3KWOkrAgQJUjdZ
-	 UFkq49u9Jk+EQXm9IwXisPO8atMzeVZBXos57B9gZ/U8cdRJcheTRDFxp+O7u5zun9uot
-	 gKJ7QRKCm8LZ4GsXbQiKFmRBXr9tTW7F7QP5E7TIHXkJqcLq4DKxV6f2zELK0Yb9YZCBB
-	 xm5YcK/dm7Nwis5gnN52BlJI6NrAJo9URRH1yKdD4rnKU8qV5vgAzWGM0EWbbdpRjQg==
+	bh=AsBJ0luJ60ofbxCO49OhT0H1pYosSFbOotiPpZ1TbII=;
+	b=s1EeOUNTAjAwz11tclT42W3eZfZjwiVm3nwN0Gmd1M3rLsiAASOZusY1zDu36DBAJX7H
+	 +o3aZKbWH0TN3JB/u57RtEC4Z/iY1Zyb6WCjoLIko5blFgmYjy6llBGruhjqs11pJHQc1
+	 98bTj4LKsK3VExdb4f4gA2dQqPm1+vyM/Ttdoga8CdnPZdMcGq8sV2Ucs9toKFX5lyuLU
+	 ykpy2gw/7jZ4SiqRRHtNNYqbOx/7D2j15Vxpl1Ta8rbzUsmMS8MOoZf2Je9WeGasTvYPE
+	 OZxmoOFw04cGGr32qya0hDcCW6t9cKpLDc8Ad6T0ukV9GkwmW1lvgKwOUW1lndETpHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpDpU6KH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbMdLzYs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B14606A325;
-	Mon, 30 Nov 2026 21:53:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6564606A332;
+	Mon, 30 Nov 2026 21:53:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpDpU6KH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbMdLzYs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796075594;
-	b=RdUW6R/9sZk88IPoqPJUNWSfBN6vqsF51sGfpBONXV2dta9G/J/DEFEvOmwNJnQozycl
-	 d7zYTqQQKRKM+YV0Yl/ksKd0LS9jHNHuVHROQERkBA3DiSWAq9+tIH+YNg8ZOdKnc2C70
-	 941/oYwTs92nKhGr7xw9jh3VDgiC9yebI6yXCxQi5Al0eaQXz+5M1n7m45tXmSUWLK4LG
-	 QKuHjQkQ6s3KTg7Z+zMhV7UjpqzZe2rvGk+OAXCSxYENfB0C+iIV2GRlpMwEP8+vlYpN+
-	 WfPy4rO1JX0pAz0dVgRA7C+NOIcz6qaM8IaQuXBO/jrscmA9rt0dCcvveJNpvjcQaWg==
+	t=1796075616;
+	b=cVMDEWe1AbwTY69bFtx1FCWvKFZ9k8EY4431sP7M7dlbTN2UYgyAxlMLZ75fEzuQyrZz
+	 Vnt2+TQqOCwzXSf7tOhx2kuum+SA7dzqx3Vo4mQWcjoUSwrJZbJF1WqD515CMBSIP2ted
+	 4kd9rm2Ay1eXgRD3mMJhkYUfOiCYNKiSJP9ns0PyG05cxDw25mHdQQuCD/90+z0CpDMXP
+	 RoIkC9q/9rEx2//9CiYsLw1XPltXg1k8kY3h+UyfEOgBQ/eDRUCQ8WIc8NoZYJeGN+9jm
+	 zWxIqFn5QjidelE3Ur2s9FGOlDbsbNuDcqfoobOfL+ABlTLiYDx06cRQjy8SGesEh6Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796075594;
+	c=relaxed/relaxed; t=1796075616;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ifNX5tfB18+0g8IsBO1OnjyZGXe4gTUt1fxr4lBWLnA=;
-	b=xjhs/vtSvwxzzaeJAG1d0X2UkZAeQ9Oobfj0Lcu3DGtZw8IuGsZt3Dke1tYUjHAkjIqj
-	 YRD53u0i4EFHGlEX7XB5aZclO5+wnxpYtajbyp+7r1ggF59ymn4dEew8huT+ivbDZmuTA
-	 uaIsaI6VFA05qzjhmKGNr+L+dinp0PlWCf7sKDVmJl+i+jjbB2PNDZ971TvJ7ARiylAnw
-	 5XVoJ4gXBBv8y8Nv8mAVzMIHUATJJojdn3Uc0F9qLz3SWKN9h8SaAPg3ALYvk4KsVkJbT
-	 jEeBgg+FHJTX6sV6a4yPWzUmHasRuZ+tlDo2UJilfALRpph9Yebk232NvUUNT0LAqkQ==
+	bh=AsBJ0luJ60ofbxCO49OhT0H1pYosSFbOotiPpZ1TbII=;
+	b=N9olc2ujtmhy3vo4+jFzqLhqY3xsOF7TNcfmTUXXnt9DgYG3U+XP5R2rnH/Epf5M0dBc
+	 iEXja7ahIRa7t0kIkuiQSh3tr5tsFcsBPAuO+mm9nPLfoMoJtwMjTj2gmS7J8rzpdkqOR
+	 UsAvT5hx4gsyYteM9aBVcTAElo3mzmxFdE5e5yuz617OEZvy5U7ffXVaBtfwPBcolFR5B
+	 9BjttmJVyea/gNaOJfmk9OGpB6PM/a6h+l+fg0KyhwD0lha5FFMIFsWc4SIKgU/o/P8Bq
+	 /swtMe2dJ129BKWhcRZ5yk2wdreEjmWpa3wWnq1AxyqfJSkf2GNduvh1Ln5yzSa/KJQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5152D1F00919;
-	Mon, 30 Nov 2026 21:53:04 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FDAB1F00935;
+	Mon, 30 Nov 2026 21:53:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075594;
-	bh=ifNX5tfB18+0g8IsBO1OnjyZGXe4gTUt1fxr4lBWLnA=;
+	s=k20260515; t=1796075616;
+	bh=AsBJ0luJ60ofbxCO49OhT0H1pYosSFbOotiPpZ1TbII=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DpDpU6KHbON+VeO5m2QFkmH63vIGNRLBVsSfNGQSfgWxpXMnCPa0VH3M69Lw1UvN8
-	 LhT5cx2MIfTuvyBrj6ycIKbsizl+mqBjvW09b8wdcl4IToDLPLhU6uEb5LrsEVvF95
-	 +R/6yCqWFNV/5rJ8EhxF2tLv7cGxTzZLkiNGZUpoQ1MUnwMd7ZHyjeUd0nV4s++hYa
-	 uv5WVCAPw2yrGc/Geg70mycuHZIFrObd1h3b3NrPxyyt191NPLHkHBS9yiAdwRuuUd
-	 jEaBrDLvxjhqHW+vamo3J6gG/MXlxt7aXCfdGb6IeG74q1QaCwKuBslKQZ5EPh2ulW
-	 OLFI6B8zzkUPQ==
+	b=LbMdLzYsa18ZnQI3a+mlTXGyhs0TUbmk6gANIYvHzqHii7G72Zj+TViJ0qns9y7eJ
+	 jzi0moQx+KuvhvDyjhPMdx9JGNc3YnOBzxtP15YkGr3m3Dou3v0GsuCx4GTG3f4CyB
+	 6pZxyTDAdoZM9Kxp6/ujqtf4CwvmWQfDsLCNSuDPc7TAbsgouvgjGw5myXnudIGopT
+	 23WKuTDwIoWdRYvSNGSLxNa0g/fMukpKxwAk+T6Qhm9ILUWOzPuFLAnzr6Q+DQugGn
+	 BqvgD4yQK9G7h2vhr7jvnNVrYdrgt4TQaHdu2BJeNaxPy5oeiO6kirU7HNy5JKnBjR
+	 FXX2rucqE9yCA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBCC04EA0E;
-	Mon, 30 Nov 2026 21:53:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 39EA14EA35;
+	Mon, 30 Nov 2026 21:53:04 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 21:53:02 +0000
-Subject: [PATCH v3 1/5] media: verisilicon: Size the VP8 segment map for
- the largest frame
+Date: Mon, 30 Nov 2026 21:53:04 +0000
+Subject: [PATCH v3 3/5] media: verisilicon: Size reference frames by the
+ stream bit depth
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
+Message-Id: <20261130-hantro-fixes-v3-3-5324f239c22e@gmail.com>
 References: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
 In-Reply-To: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
 To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -99,11 +99,11 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075583; l=1244;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075583; l=1210;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=jhIjKz1M8/YCrd0xprl/cX9blsCjlQoYFwPm6x3MKEw=;
- b=NZBDc346ppQRr8bPCj8rZ8sqGEJaIeN22cNF5rLAsXcBEQsu+UoC4MmwavX38ikaPLKw44hqC
- /zmOrqXsoHnAyxBdaa3vTI7wc4q8XN6yJJGT+FnfavgY7mubKkBHqpm
+ bh=bPkJrTEXY1a6wMgz+Ze6RWJhGrht5F+GUKGnlOutmIA=;
+ b=n068vJo7iSd98wiQKxqDqAURVA3E7tbBe4aKIfmAWO+BblvRybLiYFOhijrFecAKZKXi/rVGx
+ /y1XuSFm9CgAVkiwAd6+At8tnJHMxXlmlnZkCTiROs5tAQfe/7bqr/5
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -114,33 +114,33 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The segment map is sized at STREAMON, but the CAPTURE format can grow
-while streaming and overrun it. Size it for the largest frame, as VP9
-does.
+The reference format takes its depth from the CAPTURE format. With an
+8-bit post-processed CAPTURE format (NV12) on a 10-bit stream, the
+reference buffers are sized for 8 bits and the decoder overruns them.
+Use ctx->bit_depth instead.
 
-Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution while streaming")
+Fixes: db300ab0e9d3 ("media: verisilicon: Store reference frames pixels format")
 Cc: stable@vger.kernel.org
-Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/media/platform/verisilicon/hantro_vp8.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/verisilicon/hantro_vp8.c b/drivers/media/platform/verisilicon/hantro_vp8.c
-index 65648c017e76..19a89722bf05 100644
---- a/drivers/media/platform/verisilicon/hantro_vp8.c
-+++ b/drivers/media/platform/verisilicon/hantro_vp8.c
-@@ -150,8 +150,8 @@ int hantro_vp8_dec_init(struct hantro_ctx *ctx)
- 	int ret;
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index bf5f608bdbe8..315954e090f9 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -131,9 +131,8 @@ static int
+ hantro_set_reference_frames_format(struct hantro_ctx *ctx)
+ {
+ 	const struct hantro_fmt *fmt;
+-	int dst_bit_depth = hantro_get_format_depth(ctx->vpu_dst_fmt->fourcc);
  
- 	/* segment map table size calculation */
--	mb_width = DIV_ROUND_UP(ctx->dst_fmt.width, 16);
--	mb_height = DIV_ROUND_UP(ctx->dst_fmt.height, 16);
-+	mb_width = DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_width, 16);
-+	mb_height = DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_height, 16);
- 	segment_map_size = round_up(DIV_ROUND_UP(mb_width * mb_height, 4), 64);
+-	fmt = hantro_get_default_fmt(ctx, false, dst_bit_depth, HANTRO_AUTO_POSTPROC);
++	fmt = hantro_get_default_fmt(ctx, false, ctx->bit_depth, HANTRO_AUTO_POSTPROC);
+ 	if (!fmt)
+ 		return -EINVAL;
  
- 	/*
 
 -- 
 2.55.0
