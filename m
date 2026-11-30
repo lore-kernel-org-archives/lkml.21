@@ -1,71 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052752;
-	b=qdfFAWqJterYZfLtwdzkQSxYCccRZjH+R4lI+/y8MeIpzdjMTLD/bTYQ5T6+mXJ8CkTq
-	 J+zw1T0SDQJxHQHYm7x+MBKQEf1ashD9GnTv47pSSStmxv5MaUSKLSA2wZ6IblxYmcS4v
-	 jTnCNu6yUWFQ5TyPcEOS+g1PWLA5GD7ksTkdwhrK34YSk1ItrZaW/m+HzgxpokE/QVg08
-	 kpDKDQvL1QSR5WBe/8tQretVq55UKVgAtdD85qbx8IVFAEnZDpeGH8aGRzeLIyKivA0Gg
-	 3IzukzNm40S349xrb4QgWNbJH3VEB+ctijclqGNTZdH43r5k7r93Oocfx23TILnfcFA==
+	t=1796052762;
+	b=wOZX4YVJHUPo1w+WDqDiOSjUypPDQJTzsnK7yVi5HGWqexll8DK7J0TfFoFM89W2xpuM
+	 7ISko5AUHblNBlkqWys0qtfudReIfwqgqGoqfZDSk1f+MP010eWl7J0JY1vVQGMiX87dw
+	 kHhkcNc24qYuBZ7rmU9s5C/QPJ/4hibXKL4yphLN1Lyc9xV7q/LBLu6FHp0k/HWesru8S
+	 6cBjs+bPQCzAkTgToFEO39tGacSBsJQAutBl1elaSjWG8iThuGJzfHU7+B4L3ZoISD1VK
+	 57NZaML4PS3ztJ2W5BiSkCf3dAcNPXkafcj7ufHCuqpHQ3iJSI90hds1fe/62vgLWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052752;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L2llieYhukYxqdicy+dqijCKnqloisp5NkMw0VyYt08=;
-	b=gA3Wkw3TzSK+NWCQAA/fb2HR0p8okhZVnh8zyc2rWG7iYirA5m5G1it6wCBQhHZq8nIR
-	 EWcfsQJPUWTrNeCFjekz+ku1cWwPIK5Au56P2WExk8EpxmDQ4vu3SiUwdpv7pj8GZG5PO
-	 71nLkDMicQMPsoaSRN9wQTRyF5cg0XmYgbJiJh90STtdU+8OLT4wTkhKlNzTXFzJJEtgv
-	 PqeUFflGf5b8NYL1Z6eUVEfSG/JUNzXoRTvS4TVc/J7lV1SPgJRV1yCheV43kOoDyhpPL
-	 i8suettc+viN9FwvVmk3xJUldr9qHx1/u8jaXZbDod+tCvIsUzeIaGzZgEeE4booYHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052762;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Vk2im9/rATrDoe+oSwxIQzpVvXpsCVMH1E2gxq32DtI=;
+	b=zttiC/iEaJnCYDABH4PzN3+oG9SxlRqdK0nfzcZ3LQo4Mk+5gUi8z+fIUk/hyOJAO7qb
+	 5KaAEUK4CKDdt9T6bae2XyHeEg34T54FwWTVqc7o6aAjPmSZ3C8jD2yr65kBT/Wa2tI8x
+	 VcamF2djQCTfjDs87/v7V0BMtk1W5WQXrrpIr0GWXOMFgoobEF/e5NhF4KxWu6+pVrGc4
+	 pNTTvKF+w428Ej4mz3avBrmEcZ+GE7aCALzHTYWlu8dgT/99jJR+gRVLSEEfePWo921gk
+	 cPk+sjIVUbkxo5rdWZLnOuIITzfNLLSUTaMb2+mw8fLGPuuw+2yhHBj56Nw0dr0KUVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiRGMKsu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68916606A325;
-	Mon, 30 Nov 2026 15:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5217B606A695;
+	Mon, 30 Nov 2026 15:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5217B606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YiRGMKsu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544341F0089F;
-	Mon, 30 Nov 2026 15:32:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052751;
-	bh=L2llieYhukYxqdicy+dqijCKnqloisp5NkMw0VyYt08=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YiRGMKsuuCu+96H7Fgq6O/ee1hQmLFSrKWpLBqzQ1vkIg3AvILK/DRaIITjgOlZ3i
-	 NYcAlNwmRYL1+0XJCcjh5xVvMOwxilm/mBRa/QCNeJAkde+yLWAexyoqROmLieTaT3
-	 yKvpVGlBdXM25uWhd22WAWwQp0InYz9TQXue6D6pSQGyPWJVVr7kpVxcskea9xBBT6
-	 a3FiRw2/nFyl13C+GM6LW60CtOdR2YYctJ39H2bwHa1dqcByRNPxzijh1B9PlJelIG
-	 eNCMXXF2FTeF6upq9xMEaWVGF35qk6z0XjT7mGr1JJQKoiyuNRetnFPDQvoPFBV5zT
-	 AsafYGB9Vyvrw==
-Date: Mon, 30 Nov 2026 15:32:22 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Mark Brown <broonie@kernel.org>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Marc Zyngier <maz@kernel.org>, 
-	Eric Dumazet <edumazet@google.com>, Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Theodore Ts'o <tytso@mit.edu>, 
-	Security Officers <security@kernel.org>, workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2WsBotfSWlrkvd@gremlin>
-References: <20261127143124.1039470-1-sashal@kernel.org>
- <awmU4L01OH9kWEVv@gremlin>
- <20261127153902.1320179-1-sashal@kernel.org>
- <awmrvCPm6ZI7Yd7_@gremlin>
- <20261127165951.1741013-1-sashal@kernel.org>
- <aw1q05t0GOw_v9kt@gremlin>
- <aw2Kb9LzRwYzTn4N@laps>
- <20261130145245.GC31440@unreal>
- <aw2OIXylx-udNiyl@gremlin>
- <20261130150418.GD31440@unreal>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ZJtjhAMj
+Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E0D7A4B0;
+	Mon, 30 Nov 2026 16:30:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796052601;
+	bh=KGz/hsFqtS7vjLTNx3y87emkiVvYNer2mJzt6axhG1g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=ZJtjhAMj7erWctF55cW2J5oa/PaG+XuKLWRvKkTuoamKl0bL+Jil6pEtSaSfwTvJF
+	 R2vRT9ArpaeVIgIrQoDAsBoeaBQFqNps2oKTHw4gfOu49cWwvJ6Wt3/3zm7NZaymfR
+	 28W3SIhEoQam8HBRgGpWKZwQOVzfJz6QNCqiFGJ0=
+Date: Tue, 1 Dec 2026 00:32:34 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v5 10/11] media: imx8-isi: Add i.MX952 ISI support
+Message-ID: <20261130153234.GD57763@killaraus.ideasonboard.com>
+References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
+ <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,54 +69,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130150418.GD31440@unreal>
+In-Reply-To: <20261116-isi_imx952-v5-10-46de1d24efd4@oss.nxp.com>
 
-On Mon, Nov 30, 2026 at 05:04:18PM +0200, Leon Romanovsky wrote:
-> On Mon, Nov 30, 2026 at 02:55:31PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > On Mon, Nov 30, 2026 at 04:52:45PM +0200, Leon Romanovsky wrote:
-> > > On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
-> > > > On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > > > (Sigh, I guess I got dragged back into this... maybe I'll regret it :)
-> > >
-> > > <...>
-> > >
-> > > > > You're adding more work by doing that, also where we want cover letters for >1
-> > > > > patch, you're now making the _key_ means of getting a gist of the series
-> > > > > actively worse.
-> > > > >
-> > > > > So again, please, don't do that.
-> > > >
-> > > > Cool, if there's a strong objection to the cover letter approach, let's figure
-> > > > out some other way to make it better.
-> > >
-> > > Somehow, we survived the pre-AI era without long cover letters for
-> > > individual patches or even entire series. I wonder why that should
-> > > be different in the AI era.
-> > >
-> > > I think we can all agree on the following:
-> > > 1. Less text is better.
-> > > 2. No to AI prose, but yes to a function ladder.
-> > > 3. Don't hide basic information.
-> > >
-> > > Even these three items will significantly improve our lives. We can tailor
-> > > additional guidelines later.
-> >
-> > It's funny that you are the cited counter-example
->
-> It is probably my fault, I tried to ride on Sasha's work in this area to
-> solve my issues (item 3). He tried to help me.
+On Mon, Nov 16, 2026 at 11:28:28AM +0800, Guoniu Zhou wrote:
+> The i.MX952 ISI is reused from the i.MX95 ISI with a minor silicon
+> revision. It can process up to 8 image sources simultaneously and
+> obtain image data from up to 4 pixel link sources.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+> Changes in v3:
+> - Extend mask globally instead of per-platform (Laurent)
+> - Add Reviewed-by tag from Frank
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c | 13 +++++++++++++
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h |  2 +-
+>  3 files changed, 15 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> index f2a8eb82fbfd..bedf8515b1e7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.c
+> @@ -384,6 +384,18 @@ static const struct mxc_isi_plat_data mxc_imx95_data = {
+>  	.has_36bit_dma		= true,
+>  };
+>  
+> +static const struct mxc_isi_plat_data mxc_imx952_data = {
+> +	.model			= MXC_ISI_IMX952,
+> +	.num_ports		= 4,
+> +	.num_channels		= 8,
+> +	.num_vc			= 8,
+> +	.reg_offset		= 0x10000,
+> +	.ier_reg		= &mxc_imx8_isi_ier_v2,
+> +	.set_thd		= &mxc_imx8_isi_thd_v1,
+> +	.buf_active_reverse	= true,
+> +	.has_36bit_dma		= true,
+> +};
+> +
+>  /* -----------------------------------------------------------------------------
+>   * Power management
+>   */
+> @@ -574,6 +586,7 @@ static const struct of_device_id mxc_isi_of_match[] = {
+>  	{ .compatible = "fsl,imx91-isi", .data = &mxc_imx91_data },
+>  	{ .compatible = "fsl,imx93-isi", .data = &mxc_imx93_data },
+>  	{ .compatible = "fsl,imx95-isi", .data = &mxc_imx95_data },
+> +	{ .compatible = "fsl,imx952-isi", .data = &mxc_imx952_data },
+>  	{ /* sentinel */ },
+>  };
+>  MODULE_DEVICE_TABLE(of, mxc_isi_of_match);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> index ba0d6df98fd4..64e6961a4ea4 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
+> @@ -164,6 +164,7 @@ enum model {
+>  	MXC_ISI_IMX91,
+>  	MXC_ISI_IMX93,
+>  	MXC_ISI_IMX95,
+> +	MXC_ISI_IMX952,
+>  };
+>  
+>  struct mxc_isi_plat_data {
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index b83a25a58ebe..d2b8a26b7c21 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -23,7 +23,7 @@
+>  #define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
+>  /*
+>   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
+> - * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
+> + * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX{95,952} only
 
-I completely get that need, and I agree if there's a way we could improve this
-I'm all for it.
+You should also update the comments for CHNL_CTRL_RAW_IN_MSB_ALIGN and
+CHNL_IMG_CTRL_FORMAT_RAW14. With that,
 
-But I'd prefer this stuff in the commit message, and separate.
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 
-This patch is conflating a number of things all at once, and I don't think
-succinctness and correctness need to be distinct things.
+>   */
+>  #define CHNL_CTRL_BLANK_PXL(n)					FIELD_PREP(GENMASK(23, 16), (n))
+>  #define CHNL_CTRL_VC_ID_1(n)					FIELD_PREP(BIT(16), (n))
 
-As you say this has been the requirement for all of the kernel's recent history.
+-- 
+Regards,
 
---
-Cheers, Lorenzo
+Laurent Pinchart
