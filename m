@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005473;
-	b=qR9LowOb2YMbTk/Izktc3mGZ9aWM2mcTvEybEduF3e6sYboB94TgIYHkfffydar8NY4j
-	 5jgbuxipXGp6QNz3zUsrEU3uQMTJt1SmWGDcLyNpESjCXCmZ1rkVyolRd9hlTOL2C5LF2
-	 uAPyplZ3Y/qvi4UVfma1ytnaTDn4LaMFuj1xmlul5IHi6AlzXLTdEIZ7SuT3+JLeNSmwE
-	 YZ7rSYYwPP6sH0dz7SRuaQWe7H2qH0CpWX4b3NBD1qCOBZWSznG+pIWUxD78DN4BkKqOf
-	 80u3KCCvaC+zAgg6UtEuKcGZWS3yi8Gs/sWdMNDdZ9BFsEY8D4pzWsScEzMhi3SvElw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005473;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DLIVIvyOVTYtiNN3o7C4fxpie77nc7uIm/Uc+9VVQx0=;
-	b=zFeVx+mUXgeBIfI3EmpKOObNCmAqcP+5s+CxrrQ+C0OR55j6/ErA/SO1ZbUhDlzPyKc4
-	 gCh1jbpG4KiZKzwASj6//qpuP2jVEBl5H2ChT8ek4sRJ0Iy4ATCyb6j82TeC/bkeW8iAt
-	 UxzBfZb4BpX01meQupMcwub8+fN950yRRYSVtrUej4U1ekc5oB2GoFkQkrlHohemaBXBK
-	 z0VfgWEF66LL5UzAw67SxCFslSlCZVAnCHE/kbfC0D7NC98SeVNHDPY7k43xnQIfjKbpl
-	 hU+d4HvrtFUQVVDuPYLNamQAbMzCPSM7VCRR0hfw0YKQwjXTneOz6H+vJAv5Ti1bXWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeBBfy7r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796005559;
+	b=0jLAKsvftWUHTwV632n2VhXHjeQc76iUB20alfnQMuqBSmUPu/hCMSg8TVrRJDmrN9l1
+	 X/xkVnSYLvZLOWc6VlZ+9eD3Or/zhuBb/T48A2+BE3eZESSVPpj6/QZ9qWMnadz/Aq8sC
+	 ivmm4mczctLxg/0h6L0TdN9h6LyGh9Rqbv7pT54SSpB7a+6FoB5QgHluQyLCZw0TsHO3Y
+	 W8t6zlTJbSBugSo7tSJC05z62Lrug2UCoQlqx5MXTBugBVAZh/NK+lLm3V4r3E/nC+3In
+	 1/QQsZ/cOBNurOuHbK0jN5JUbEYbkT24dH7AqbDyrwU7p490DXtgKAOv7F+iQ8J1IAQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796005559;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
+	b=4L52JTY0VPa60BckxrAGmJ/nhpDHxGSulvuTlphc/aaoH5CH4pCp+ge+TKHCdR9Y77BE
+	 98IyfcOhX0+gVyvB59Hi/ke6ZdCyhZ9BjT/mqQr4pSj3GZGDe5fqLx7yUP0TDlQMmFLOT
+	 nZF9nGC/Kk/E00a053vWyCT4B1d1uuFjzWLJPma5lPS5NXGFtyWPNFOAADZWOOgtOuW3g
+	 i3dzOngLrGhNMsl/dse0AqK8O/JZ8NtVAeOOl1lKfgWV+FCsmatEcLW/r4UnKhCVmQfC0
+	 h+Jp2oY73YtXTs6NFQXlVoUFcpSLYWC/7mhDPnEZhNfGS3cq3A3SQmTPQP4YsSpDvbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mqahIGbz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149F6606A31C;
-	Mon, 30 Nov 2026 02:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B574606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:25:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B574606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeBBfy7r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889631F000C1;
-	Mon, 30 Nov 2026 02:24:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796005472;
-	bh=DLIVIvyOVTYtiNN3o7C4fxpie77nc7uIm/Uc+9VVQx0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IeBBfy7rqCmGQU6YTY5PoP8tlYs8tSoD1fmV9UgadrG6MmZlHpNfaKrwqe2whLUFZ
-	 4rBytue3YerPwJmOvD9eAYkx57HrXEmDXIGeTiJM6h8gdy5CnLLbZZvXb4YmexGU2Z
-	 YQNF+r2jiT3tOZ/AKVjMeAN/r6ACbTv81P1p9dgHpCXTfXJUOBz7JCNEZCGqBbesV/
-	 ctcXbCRqYHH4uJIoO+1TwoEBxb/+Cht8sSaDK1KKWtjBdxiqUdt2cnID1sIa+Ha4Bm
-	 8qI9pMxHE+Yi/VWirRzIuEBeiZfAk/CsOnXXZAowL39nIYrUGV6nkG/utWim5BhHAy
-	 B60+WR+VtTc5g==
-Message-ID: <692f18d2-11c8-439e-b89d-c77fc1b129fa@kernel.org>
-Date: Mon, 30 Nov 2026 03:24:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mqahIGbz
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c516a574bffso635475366b.3
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 18:25:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796005556; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K9Dl5Eox78gFTGfU0yVCpjK920TnHR6RGIMj/t9PtGZakpPv+sqgjeljAAykf29YQK
+         VRnYbr40uXz8J0TNsAsYBtIY76aVk54K90jIAWF5zZv/xZZbVNTPlHHB81KjY1QaMad0
+         5ZAFhESaSZZ3zf6jQuURFxEWdaAzsXyx9xQ6z85p7TKoIYRfSIdoM9NsHhUuqEA57PAS
+         uW68iRYBob/xieRNxz1QiHwBqtfW9uP8gqz6tTNtZ3Q66APfGSzdtiYBQf1rUi6cerit
+         rtqyuFnhx9n+MeFy0PJZSRtXZf1OLDn53CiwAWgi6HbdK/YnIF6dA8vn5oEXH/gD0V7J
+         bOXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
+        fh=QXH+tKmtSP+pRTqfAMBcWg00S4d0WCsTxuKwjuML6nw=;
+        b=qpjQAtBS7LWNkElSWicxwNfrqJYNv+xSJxTZACEw0zrYhdcdFUvgrPAwyaqhjT/QOA
+         9KBybG+qyAwKeT2yGMn3D9V5Gcuw3AVZcVV4lbJwz9IsKSjTJYRt6zrSO3jlZFhYd1zf
+         AT4jmipJ5os8EZJI4m9iRMJHQ2XkpJzCQJSqIdn2UrFFfruIufzY4S2/flk7Ik6AVMpb
+         BoYAwOhi3Ago77glRz2gLi9p7Q6zY0C0EufLJ05tVd4+Kd29OiF/g4lXX9kekeSLRJaE
+         zBrSnN5tk7ZovW7DwqrZDNB2YRuUDOb5/rsXRMvOwjTT5ENaIApuhPobJv4L9EjEbS8q
+         yDZw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1796005556; x=1796610356; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
+        b=mqahIGbzA/bSxoy1VCismpMHxELxWDsWcx4+LC4WBxXr+qAqq9iBgqYn53hUVxsV+E
+         i0pJyqyBnfHcxYiMpzOtOIXC5oryLnPXzs5cl1xdmTdfFkRq4Q17vwB/0K5zitPAe1ij
+         cksSZBoRmZ2ejs1FaCrhxj1/fXVPUF68ZZWVuV1dMv/kMf7WzdGYaxSjbrnUCa/+tDnC
+         C26r6M/HL7xLzLngzfWfHZLh3tNX8ZEz/hWBMMOvwB4GwXVuSEjchBPqHGG46g+Kmnbi
+         eWNZUrfkq3ulFsU3oiTC7DI1mdyT0pMeWnwuWzpp3XGrQr7S7N8FDn4wqAJ7RJhZWxeg
+         gjXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796005556; x=1796610356;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
+        b=LI4rHIFna2zlGB+KCGMZDVti6lpo/8HpjLgbhp1WxPfhP+EiSoMXS/JZJO2a0KaDL0
+         6uUXGKMWOtxVtKOjwS6k/zJCd+012wFo+5FGssgzF6tsAz0zDY6uUNsYih8E6yS6mMik
+         f2lTz/tMCKv2QRl3I/gKNSHUtcSxLSjAUNDvx4Gnghzfid0oIJtldCTd2IwBYjOmF5xl
+         MtuhlnzBX+44DHK91KpPwzTzGlA3dFYMk6zVyveMR7AQ0PETxsT2vEYlAFKWlJJyzTRj
+         KDRvLu+JXYhBmLHwNS6L5+uoduTariYL3E678kS6FHxuZ+kE6kNeeXos/QX/siRLov18
+         JBvA==
+X-Forwarded-Encrypted: i=1; AL+hErGgdazKDSwOMeDJ92G+hocN83CgA7Pka5OXIH8SCbHL6WMLZTkjNBzW2WMFiF1pAql2Uzs0UQtKzgmuzM8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aWgKW64WO8rSguR0AE2IxrQre8zVdCB690eAChi4R9la4ZCar
+	uBuaradd1OyMzrd6wvPVGOxYREtfjfT0VaDaA4VbNPHpvu1BD3rxOhOpmTBKBhmWUVpK5nuZnvc
+	LFgTQ1Tw2aFICsgjOCkcTF8dtYSowTZAlYPMuiseeVg==
+X-Gm-Gg: AZFdTZcxuyLIWLHCpy8ACZRtSoL+iQXa5SReKKwQCxlOgH1+EpKTTC+IJNNC99eFXr3
+	ikxZ5fY4qOx6IYI6zH0um9BW3Uqzv5Dp4Z3dPfH9t7OCnrmn/T/0C8VyWMHIV8SArlhzvOM1HIK
+	tXjOd9O2Lum7rTjOFxS1Ymiqa75QtRaEzsq5KnyW6oakM0YWywR+OERMETq9O4kxrwm752CA8s/
+	3P9YRLUEqRr9jkgcXoGdUntc4ElZ7HKarZrD4Vgn9gSB3q5IoyugeoQnRm3ti0zOCaLWzLpPGf0
+	EbAsni57SH2j2VQpEX8nLoRXr0e0FE1sp0vun1CtoBGnCrotI5fbsZ4r/YOnxAmVaoH0gR/PKmP
+	g/o+w8pGEgnA3CUFfWNHlpwuPMzLhFjJjF8w90FqbqmtEymGV3C2vnB/C6FiwxMpPHMZ+a2omMS
+	XwbvgTk9BWWlz2h+BQt3CNFQwWsXs=
+X-Received: by 2002:a05:6402:42d6:b0:6bb:3e3f:2cc5 with SMTP id
+ 4fb4d7f45d1cf-6bb3e3f2f7dmr10946830a12.3.1796005556271; Sun, 29 Nov 2026
+ 18:25:56 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,85 +104,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: phy: Add CIX Sky1 USB3 PHY
-To: Hongliang Yang <hongliang.yang@cixtech.com>, Vinod Koul
- <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Gary Yang <Gary.Yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>
-Cc: linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- cix-kernel-upstream@cixtech.com
-References: <20261130013200.2967788-1-hongliang.yang@cixtech.com>
- <20261130013200.2967788-2-hongliang.yang@cixtech.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261130013200.2967788-2-hongliang.yang@cixtech.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261116103502.20414-1-hdthky0@gmail.com>
+In-Reply-To: <20261116103502.20414-1-hdthky0@gmail.com>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Mon, 30 Nov 2026 04:25:44 +0200
+X-Gm-Features: Aa3M54rNff4sG84v2XAhUZYf2J8_A_oIVcRcWwKYBiDfQltfXeLOdeXjPQlIk7g
+Message-ID: <CAOJNxRLf0xqppMtGhmnzp+SdZSAV5w7fsTq8EURuuk_H19rjkA@mail.gmail.com>
+Subject: Re: [PATCH] libceph: don't reuse a middle buffer that is too small
+To: Xingyuan Mo <hdthky0@gmail.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, 
+	"open list:CEPH COMMON CODE (LIBCEPH)" <ceph-devel@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 30/11/2026 02:31, Hongliang Yang wrote:
-> Add device tree binding for the CIX Sky1 USB3 PHY, the SuperSpeedPlus
-> PHY of the two USB3 Type-A ports of the SoC.
-> 
-> The two lanes are not separate devices: they live in one register
-> block, share the same clocks and resets, and are brought up by the
-> same initialization sequence. The node is therefore a single PHY
-> provider with #phy-cells = <0>, referenced by both controllers, and the
-> driver reference counts phy_init() and phy_exit() so that the block is
-> set up once for all of them.
-> 
-> Signed-off-by: Hongliang Yang <hongliang.yang@cixtech.com>
-> ---
-> Changes in v7:
+> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
+> index cc7db8c61db37..754d051fe771b 100644
+> --- a/net/ceph/messenger.c
+> +++ b/net/ceph/messenger.c
+> @@ -2098,7 +2098,11 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
+>         }
+>         memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
+>
+> -       if (middle_len && !con->in_msg->middle) {
+> +       if (middle_len &&
+> +           (!con->in_msg->middle || middle_len > con->in_msg->middle->alloc_len)) {
+> +               ceph_buffer_put(con->in_msg->middle);
+> +               con->in_msg->middle = NULL;
+> +
 
-So we had some talks, some reviews, invested time and now you just
-ignore it. OK, we shall ignore your patches as well.
+Hi Xingyuan,
 
-Best regards,
-Krzysztof
+Thanks for the report and the detailed analysis.
+
+The same fix is already queued in the ceph-client testing branch:
+
+  5d2e1e3b4ae8 ("libceph: refresh middle buffers for incoming messages")
+
+It makes exactly the same change to ceph_con_in_msg_alloc() (the
+condition is only written as "alloc_len < middle_len"), with the same
+Fixes: tag and Cc: stable, so I think this one can be dropped.
+
+For the record, I tested both versions against a fake monitor on a
+KASAN kernel (7.4.0-rc2), with libceph built from testing with
+5d2e1e3b4ae8 reverted ("base"), base + your patch, and testing as is:
+
+ - msgr1 (ms_mode=legacy), two AUTH_REPLY messages with middle 64 then
+   2048 and 8 then 256 bytes: base hits slab-out-of-bounds writes in
+   _copy_to_iter() (Write of size 2048 / 256), same as your report;
+   clean with either fix.
+ - msgr2 (ms_mode=crc), MON_SUBSCRIBE_ACK messages (m_subscribe_ack
+   singleton) with middle 64,2048 / 8,256 / 2048,64,4096 / 4096,0,8192:
+   base triggers the WARN_ON() at messenger_v2.c:3089 in
+   __handle_control() and then the same out-of-bounds write (sizes
+   2048/256/4096/8192); with either fix there is no warning, no KASAN
+   report and no crc error, including the shrink-then-grow sequences.
+
+So your description of the v2 side is right too.
+
+Thanks,
+Xiubo
