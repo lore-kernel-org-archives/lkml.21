@@ -1,60 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007183;
-	b=rorZZXeHJYEskPEI5Xn+9jX/9lFvQdhWMeHKwfXN8zwzC4qhQsZH61SfOIMIsAnspLYQ
-	 ZPvB6xBpqKB21wqBJHS6Pt8n1Tls16Wfs2TxHQFdFbDvoygojepgc7rqlYW8iYiZmFuLU
-	 qYYMGluXQPn71Voidz8vVsXkIV26fDeBCbQVchdwg6h3HYWgmGE+iFnXQWjB7Y/uYnhKM
-	 m+QBnY2Te0XidfetRfCUoKm64oHXRUwrSOQ/qFIWO62pVSLOqwj/wNh4tCvI130YN/EiQ
-	 ulIHN7aiTvZ0PcboV6CfUWnFX+zs5Ef25tHaT5XtEfvw37OS+4NIXKP4O7bup/+4vbw==
+	t=1796007212;
+	b=2JsU5UwsmZhKcb4NxcifXRGe12vy6Hb4b87VMbhCg38q7vJS1o/JGcE24/NLmKmRzeIV
+	 iOR+Qw13S3srx7mVzJ8RbwgAK0Zwc2a8eNS7QIHafv7abmtZOdINV/vsTKVc6lhuE7wq5
+	 IpWpbNc9s1AsrF8RH9hAVlXmMC1RpL0DeqYBwI5k60/b/JqDBn3sZayy3WPWwYbgrU8vK
+	 JUfcMoNFmrptxp3+Xq0Odt0rco/ecj+527xKXnSUd5ClBSlaTE8khgJx2ZnYCIT+XytZJ
+	 2aSB1ccqUpkOxsVSvUo12jA6sXRWFww5VqWbl1kwTO4blSvZPekNWvoj9ROe24fH0TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007183;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=Ut6hL5nuEoTyRT0XpAVQy5g8zQbmNK13aS+5H49uzRs=;
-	b=K1D+91cpmnKkCM8rH4SEZvwvveFsCehxEYm103unEwVADZxnaCGl/JDn9xFklDX8+MK0
-	 T3JzkDmbqyQZjKkF641MfamOQ6G04MULdsQf53L7HY+8uwKT4OqxXn+FLfI+TXH6K+Xap
-	 ZxAN9GlODD+8N9tZUpBGFPb295i/XfxCmnNHt2WTy9nTYxM0ky1exHBV+Ftv0q2z3UF1Y
-	 cUxzpxu5HD/1vMwqZ510Ty6A1lVyBajLUscO4L9d1hVX6v7tazo7ECLy7Ff/agQWUV4G5
-	 I3CcNg3D/d19ZvwawbsvDiMI7OvN/+xjdpHKDm/339OGScm8Bwv8+BsZ3YbhNGAcCjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007212;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MIME-Autoconverted;
+	bh=OTv44gWY0C6fC7m5MBWDSMHZT3PNenk6nVSAD+dpQt4=;
+	b=d1DCZ9ZxzclRzfWssvtgjeTf67N6ZpqZ/ye/WbJio5ToHxlLOKF9gEtM9Bn8UACIKpgY
+	 vzsOie9b78vsUWFuoTHPLRFBsB7CnBHzXdlTIE46fEzjgwB/zCUXR/VrLgt+8Vteq51+1
+	 sgexfwv5RcL8fXynoNwKWOjAFfU1WA7x2g0SJFyWjrTKYbv00IuQEtgY4acCgZmAU9eqT
+	 4Eyqf+C4aQhFEPAYXssls7HdjnHQeVeTS3WnJGqt22ILF8mqSzCYfq4TvmW0+ZIUCBFCG
+	 soMoZ8AcPeIIQqyRgyhh4PYjEeDkmeFEGcqdczuooHWP8z0QaqyB/06mqFU5t0ZOORw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B253606A31C;
-	Mon, 30 Nov 2026 02:52:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B253606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: esmtpgz15t1796007163t6922b31d
-X-QQ-Originating-IP: MjVfQU8j18S87NpgdtNnHUoVGq+bZJ/AqyJYXCMXAq8=
-Received: from kylinsec-189.localdomain ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 10:52:41 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 7170389541724438144
-From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4658F606A31D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:53:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4658F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=1DoYybgq;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=EY1Lz4im
+DKIM-Signature: a=rsa-sha256; b=1DoYybgqPWyGJEgBcGDPDF5PwRyuuDzBpHxeFgGqAuuyD3rP3TVWJslLBF50kjKPUheZXK4wJ+xytxo7oUDMTDVzAsIAoRgk/adYpzGolf26dJTtCNnW3AxHWs9KkPJjNg5p2VpQEI9DSIxjIkZjkAL2RDdoMtaFLcmwe4vSxxovhFs0rpPfYq4hBlR3CWn43yAC1DR1c3a0sz9yYUmQk3dtuPN7OkBU6IrZcA1y0Y1e+9mHCq9fjK4ZyHleNbtiMe/03Hsbwn2/6Q+ttX8Zw5ZKxizXPqrMctT5XVC4sSygbeJywMJh2BaMAyNoi1F28hoBvCYb5k1cEf0vUDxUaQ==; s=purelymail3; d=atomlin.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=EY1Lz4imYM0cJUCA0cdxGngSysH9TNiyHda5eMO5Ot0cSMYJGW91jaM37MRJ8mJQ0k4FxBPPho1tpGdj7yyV0Vahco+sPHvz6inno9DhyVNlsJ+qrB6Aj43CoO7MXfn4MPxIBt27heIyklm/xZRyXjknEBVerDqwH0jm5zNg9mnyU6N7QMHI/2zdyLkKHtFXme8wi5Knp/IFyeRJBtvKskja8R21BGu5m9GFFqCIU2nr064wy9BCsC4JKojpj2n9PPCQAsyg0kynEpeKFRgWR6JHXTIYmLk82jmq0Bk0Xa5JQQyRYhXcnLXKtSYHI2Yara2eX91PfAGJJKDlAXiqMQ==; s=purelymail3; d=purelymail.com; v=1; bh=vtsw4mJ/x965YgYMo3C7qZ7q5ei0iWWTlrjoR1T6naY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 187923064;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 02:52:17 +0000 (UTC)
+Date: Sun, 29 Nov 2026 21:52:16 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Frederic Weisbecker <frederic@kernel.org>
+Cc: axboe@kernel.dk, tglx@kernel.org, aacraid@microsemi.com, 
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org, bigeasy@linutronix.de, gmaglione@redhat.com, 
+	vgoyal@redhat.com, stefanha@redhat.com, miklos@szeredi.hu, dwagner@suse.de, 
+	eperezma@redhat.com, tom.leiming@gmail.com, ionut.nechita@windriver.com, 
+	corbet@lwn.net, vincent.guittot@linaro.org, mingo@redhat.com, 
+	peterz@infradead.org, radu@rendec.net, akpm@linux-foundation.org, steve@abita.co, 
+	sean@ashe.io, chjohnst@gmail.com, neelx@suse.com, mproche@gmail.com, 
+	nick.lange@gmail.com, marco.crivellari@suse.com, rishil1999@outlook.com, 
+	linux-doc@vger.kernel.org, linux-block@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org, fuse-devel@lists.linux.dev, 
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf/core: Drop css reference on error in
- perf_cgroup_connect()
-Date: Mon, 30 Nov 2026 11:52:38 +0900
-Message-ID: <AE58C99DB2691EBB+1796007158.199052-1-huxinyao@kylinsec.com.cn>
+Subject: Re: [PATCH v17 00/10] blk: honor isolcpus configuration
+Message-ID: <cwley3vulqpkw6fkukv3dgxs7dhhfzfcorsn4mcf5csygksde4@6ns64rongjge>
+References: <20261129045436.255364-1-atomlin@atomlin.com>
+ <awykFNkhWy57QU3Y@pavilion.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,61 +71,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Mailer: git-send-email-compatible/1.0
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: MhOKvsv6t0fk/AeSzEQhGER4k9WVj+FB0fX85wi75gRvtNvzwAbj/7QK
-	ia8E6VOIHZikEH64JZhEgxeO1a1DYREuOW3Td2L0Hxgrh/GuR/kakiy6L85Hr+cIDs0uuct
-	Fev7o9dO8/w+y+btcMnepBBPLGsc4RHq3M1DMdhMxUOyUrPqwVuxbo9+YXb7IufWLCM4GHN
-	xsmMESb0muWmyXpVJ2yxUeS7/UALYiyRlKlUgQlASsjcSoJ5ocN8q6CeDydBLIlQgF6wdM/
-	E8uVElwhXs78lzAIju8SLyE170NLvY8q8dZ8WNEFlOfUttLBEPJE6uVNLuKvYK1lxnNMLv1
-	KzMZQfnGFO46ZKQlJMVvD/O1Zjd92/0RNnYaIC1PPTwKkCfDugFrk60UDeTQ7vOg7NshpUc
-	FtwUOf4sbhXqpXAytewQi0Dz2qLS4F/3ZyVXhipyRvZOuOJIltEF9RGL6NalM8PCI942Vhs
-	QVB6QtAHCImV657FBXrnPniWHcNRkutLaoLxrORCq1E1Am4Ik4OXlcKNMD1CxYTpLbiDZZb
-	TfF+7goVOH7Bvjf3In6pzga+dnH0nytFHwhdoXlonCDbnN+f90gEESS61zlUohAn/AMopkE
-	GwpenWl++ddrO8Dl8CKxw6z9desia2kfK/cfP2DQnvfG+GGTShzRjVb0FybDxwFteZqc3Hr
-	91TDSHQAkKDs3zIFlokD8Y4jpACHiF6MVE23U4sEMZlNKwvYrZxwDfqAn0wM+5mYTp4tjNM
-	q9lQHTfNmT8l/78Zk6K4wjaojFR5n+QK1l5VQGaOoVn4yPxJao43pChnkL2v1QfJG3RIiCF
-	QxTaBsrDNaFGbFNVhzxyV7t9OHthJz/7OJHc9TVKDO/zs/hqHY9bswErSE3W1ZU6ch1hAs+
-	TjsSTiTn9qtqx6kXGaFJMfdrlcvfQH03nvfp1IJo76xZmKbAYehhB5s5V2d4y3in4pVjV5u
-	zW30BFnU6ydkFeBXnBzGzSsksg6zsV6vBTsOyEPpE2MfA3YIRaTyJx3YapDm/+Kp9KMDpGA
-	ZT42tuaORZJQBgyg+WQsmiSe1N/SMyprUHVzOUPnk1m0hRdlxKmYvaqfu7wJmeRDj5mG3dG
-	DQFitQ+mCaK
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <awykFNkhWy57QU3Y@pavilion.home>
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
 
-perf_cgroup_connect() acquires a reference to css via
-css_tryget_online_from_dir(), then calls perf_cgroup_ensure_storage().
-If storage allocation fails, it returns early without dropping the
-reference before event->cgrp is assigned, leaking the css refcount.
+On Sun, Nov 29, 2026 at 11:15:48PM +0100, Frederic Weisbecker wrote:
+> Le Sat, Nov 28, 2026 at 11:54:24PM -0500, Aaron Tomlin a =C3=A9crit :
+> > Hi Thomas, Jens, Sebastian, Frederic,
+> >=20
+> > This is version 17 of the series enabling multiqueue devices and manage=
+d
+> > interrupts to adhere to CPU isolation constraints. The series has been
+> > rebased on v7.4-rc1-3893-g946d9ed1aa02.
+> >=20
+> > Background and Problem
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >=20
+> > Modern multiqueue storage controllers (e.g. NVMe devices) typically
+> > allocate one hardware queue and interrupt vector per possible CPU. When
+> > CPU isolation is requested via "isolcpus=3Dmanaged_irq", vector spreadi=
+ng in
+> > irq_create_affinity_masks() still distributes vectors across all possib=
+le
+> > CPUs, relying on irq_do_set_affinity() to strip isolated CPUs afterward=
+s.
+> > However, that filtering only works when a vector's affinity mask contai=
+ns
+> > both housekeeping and isolated CPUs. When per-CPU queues are allocated,
+> > isolated CPUs receive dedicated vectors whose masks contain no housekee=
+ping
+> > CPUs; irq_do_set_affinity() then falls back to the unfiltered mask, lea=
+ving
+> > completion interrupts for I/O submitted on isolated CPUs targeted direc=
+tly
+> > at those isolated cores.
+> >=20
+> > Proposed solution and architecture
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >=20
+> > Rather than introducing a separate "isolcpus=3D" sub-parameter as explo=
+red in
+> > earlier iterations, this series fixes "isolcpus=3Dmanaged_irq"
+> > (HK_TYPE_MANAGED_IRQ) directly in place across the CPU grouping library=
+,
+> > generic IRQ affinity allocator, block layer, and virtio-fs:
+> >=20
+> >         1.  Bounded topological CPU grouping
+> >=20
+> >             lib/group_cpus introduces group_mask_cpus_evenly(), a bound=
+ed
+> >             counterpart to group_cpus_evenly() that confines NUMA and C=
+PU
+> >             locality grouping strictly to a caller-supplied cpumask whi=
+le
+> >             preserving two-stage (present-first, non-present second)
+> >             spreading for CPU hotplug safety.
+> >=20
+> >         2.  Managed and reserved IRQ affinity confinement
+> >=20
+> >             The genirq/affinity subsystem queries
+> >             housekeeping_cpumask(HK_TYPE_MANAGED_IRQ) directly and pass=
+es
+> >             it to group_mask_cpus_evenly(), restricting managed interru=
+pt
+> >             vector calculation and distribution exclusively to housekee=
+ping
+> >             CPUs. Unmanaged pre and post vectors (e.g. NVMe admin or de=
+vice
+> >             configuration queues) are also confined to housekeeping CPU=
+s by
+> >             default via irq_set_reserved_mask(), while remaining unmana=
+ged
+> >             so user space can adjust their affinity after probe.
+> >=20
+> >         3.  Block layer and virtio-fs queue mapping
+> >=20
+> >             Both blk-mq and virtio-fs bound their queue counts to the
+> >             HK_TYPE_MANAGED_IRQ housekeeping CPU mask and map housekeep=
+ing
+> >             CPUs to hardware/request queues first. Any remaining possib=
+le
+> >             CPUs (including isolated CPUs) are then distributed evenly
+> >             across the active housekeeping-backed queues, allowing task=
+s on
+> >             isolated CPUs to submit I/O while completion interrupts fir=
+e
+> >             exclusively on housekeeping cores.
+> >=20
+> >         4.  CPU hotplug protection
+> >=20
+> >             To prevent I/O stalls, the block layer rejects hotplug requ=
+ests
+> >             that attempt to offline the last online housekeeping CPU
+> >             serving a hardware context (hctx) while any isolated CPU ma=
+pped
+> >             to that hctx remains online (with system suspend and
+> >             hibernation exempted via cpuhp_tasks_frozen).
+> >=20
+> > Please let me know your thoughts.
+>=20
+> I don't get all the details but I like the idea. Also I like that
+> this is enhancing managed_irq instead of introducing yet another flag.
+>=20
+> Acked-by: Frederic Weisbecker <frederic@kernel.org>
+>=20
+> Thanks!
 
-Call css_put(css) on the error path.
+Hi Frederic,
 
-Fixes: c2283c9368d4 ("perf/cgroup: Grow per perf_cpu_context heap storage")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
----
- kernel/events/core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Thank you.
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4ab3919..f8bf014 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -1148,8 +1148,10 @@ static inline int perf_cgroup_connect(int fd, struct perf_event *event,
- 		return PTR_ERR(css);
- 
- 	ret = perf_cgroup_ensure_storage(event, css);
--	if (ret)
-+	if (ret) {
-+		css_put(css);
- 		return ret;
-+	}
- 
- 	cgrp = container_of(css, struct perf_cgroup, css);
- 	event->cgrp = cgrp;
--- 
-2.43.0
+Please note that the next iteration will include a few localised
+corner-case fixes in blk-mq and genirq (i.e. patches 5, 6, 8, and 10)
+caught by Sashiko AI review, with no changes to the overall
+isolcpus=3Dmanaged_irq design.
 
+Kind regards,
+--=20
+Aaron Tomlin
