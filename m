@@ -1,95 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796057482;
-	b=lZGYb4YY4zsLvOHNMJE5QJNy5OVs8EB+HHJfsxRqk7qZPd/AsgRpubaO4YKn0QIJCTJB
-	 8JWIuoZOqtgNxVwUcVR3Pz0Nlo2K/zRNYEyOt+htufkETqkjtaG78NatMBovRH61S2Jv8
-	 0v/T2a5nWuG1biW+OXNR9q5KEnHtHP64PeSUGCVwW52Fcao2asZygpVrTdm/aMq3znSsQ
-	 cTjAimEDj6XbhCDEN1mco7HD/JYkTVE48QD89PYhcmE+Bf21kSrnEwHgn+GqhFGRWvqie
-	 Kp5vIkSG5yvd6G5+mTawU17Bl/elk6+KvT2BRFsbTTtcN4GhYTdrQDVsrU7sjZyXeXg==
+	b=dGMTz2TQAWsnzBYr0eV4X8rcWtZHa7VkpxoKbKfRdukAQzyBkZtn76aLN74yOJtG2OFN
+	 RuyybUkqHRhwuKRfbACqt0l6JPGsoReXoZ+qh5kHnnfNBnJsZSNfxOpmvnZcwYKmxYpqD
+	 VAmNF5h/OPhcZxylDWJUS7xhHBsgfchXk6ekEmEIDHneDJRYTyYUag3LjiTjcuuNSEOHs
+	 hWtOcBnydPDhrooe6v0BmvL+zFKVwLJl5MKhMsToRRhmyZJ6bj8IyHWecFqgo9q6gGDs2
+	 F+MAt/aMM2xFeXGtt8A98oZ8HT/AjyEHdG9vR1EzBvG0t7TTMGv3JbS/Vj9RqG7tcnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796057482;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TiXSl/P4RyUKEGDllmLTTRH00i1DHsSbmfJ1se3M5Qo=;
-	b=q6kcu5719NFCXG8fnj+jZ0+1+EjR+YfeE6d4OHLBfxAFthgF0x/ZxurZKS/SKvDfRhCs
-	 Hr+nJN0zTUs1V1/4Hw6Gf6qYPmCY+jCq8JGo8Jmtg79+ftC4H0X8XZ1L+kXqc8c+icCms
-	 SZd4+lY7x8fBleXMq3zXa2MswrLS/Hu+fkTQQtQsLewDi6OOzna6Ny7oH81gamHgUUXeF
-	 wDDwqhcENdfpfq7D8T/xeQtaPg5eEjFS1gwCh4eA1T0eglLdaC+/hLGdV7AR9nzUZU+l2
-	 SybcnEazVxcAxM0Ni5WeU57vmVn+PyRTR7vYlehYPjT399pnjv3x7/DQKX3I/E+RlOw==
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=6QFs1pkmzlO4En1S/WCsEIRhxCbPkWIUfNikZc16lXE=;
+	b=jcEfbxg/zUp9LZONpg07ZhIlznTVqDups072aPK/abOvyBMAv8+7qL94bZn8xluKfhI0
+	 ydCnYqr02VCYytL/mhYyDjbjkNgutgYLfVUXZ282tAN1v25lBmXAJwRjHy3XxazsUpB96
+	 +1lYPqKOuNSwjuESvqAWafj3EHQmZ4BpaUzxGvZBHoF4ab6oJQIqYnspOLe2/NXcEBiSs
+	 2YG3jmjyivvI6iJ/2MMnTdxtd1pEdh1IpkzNG0OCUSNzQ8Lzb0n4GAXa9yr6SCZyc0Kpt
+	 q8Z/5qyuoBTQdmfZllX7TplBXEEYwt5VMfRkLXrenJqqotRQ+SHkDGexXYarzxPxHYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lbxAgWfi;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=a7dAKuj8;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0E7606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B0E7606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE36606A320;
+	Mon, 30 Nov 2026 16:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE36606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lbxAgWfi
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04b676219so57667865ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:51:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796057481; x=1796662281; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TiXSl/P4RyUKEGDllmLTTRH00i1DHsSbmfJ1se3M5Qo=;
-        b=lbxAgWfiQrW4NqyvO2oR/pmtW0esEMp2tu4TcDKvYCI++fqx4+KK2YataeUhBDzdOu
-         txwPDyi3vJgqVlL9uB1JKwHPrmx3LrB8cU3EIMvQE+dcDA/jJmFjVky4uSGDSTY9+wKU
-         dIUn3PZPLtRVyeDqFc2v6RHYXFeuwCe6AZWQRv7aZdcS39za2X8d1Kn+LnbwyAbh66PJ
-         +Pz7W/19n51z6Nbb+78ZrOLiEuKMG8HGHNDyw0tJHoySNkjKXOnUpdDN4X78w+ayCHmr
-         WLnpjBpd1dYYb9PfqSzxh8oN0M1Nw+i9HQIltbKkW1WIzPqSbXbuSDk9dyydxh48Hdor
-         vy/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057481; x=1796662281;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TiXSl/P4RyUKEGDllmLTTRH00i1DHsSbmfJ1se3M5Qo=;
-        b=dy33dpEaBJeT3fJroMBMTaCzjvpFwRCeUKgi4i4EE8sl+rY707rYti9qitqExYRkTf
-         sWbARRR6rthV3wZftg86cyKyQGM4kcxhy6evRZjLgcPJ2m90h+atxRMOlvmbFe5uAnM3
-         AfCUGCNrRdxT38QPl4eIMQ/czLV8Zfl3QjXdIKoSk/2AF+HHA7U+A4O4BvrfL5FSSYCB
-         vVs01aiK5JWKc7ztKJ2oEqXZoBUUo/c2BdQWhIqcaJwSbXCT4xeHe71xYfB1V17ZSPNq
-         6VwIC6BkL1KkgnWN+jtIerrjIrI95gYH6FKGOekbw4ur/zMn+5Wr8ZRKK3KL0LbZF8tx
-         NFEQ==
-X-Forwarded-Encrypted: i=1; AL+hErFq9skeR0Up/jZR+RXUcwbXSFWswG6OcAjISwOsBehSBeSconsvt63daCPrYJ1fKg4UKuY56udNpZhVmEE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ryYvRz/CEjgdT0+I+zJxSDFmIMecRAX8/NeVA1W1vxFWdQ1gR
-	Sd8Z5E/oU4GOjTYKL/7SifY110OooSwZ24I0QO+id44x9nPLbe8PDlvVHIgDj//GrQE=
-X-Gm-Gg: AZFdTZfqy1qJAPEDFP+LSKU6/L/TSyn6poRwyhuUmIAHufE5P1KEdw8d4bfryZv5vx2
-	DFzUbYpcRTKap6PSdvc/qdFf7NS30o+zegxXd39wXy9cPUFgMrsYuiebLDfVSYDnVBOR4F9hORj
-	8fR0kuZhQLYTOK2C2sKCWfGSfsqT99a4fDyTGF1V8broyp6nhHbbWnbnwEdmpe0+cEq9hs6EHLw
-	P2VE3p0U2zVS5WIs98Vt1zxUVo1oH1tHGNsRgntLrRelySiyD5pL0MlgQDrPgtwmltPqAXiknkH
-	vaMmeLeW6j+qk9weResy4F3d7Dw60l/CV9MhztZB10WgQg++iq8pJ1G5+lt7nRTbHlpMYiV6U5C
-	KTFIEBMuG3Hqql8FVWo4ToBGG+bh92UM20G9L1bRUoyljB1MG3n1lxwh84FkxzR6fONHNg/dbfr
-	x7fNCWbnJRG0YT6T65VQkiGdZGWHPDhg7TAQi187SG3VcGSP1QHVm/iAUBhYALoXaMVgBGa5fes
-	w3Sgeg6eTAg9T+aZ1aD+QG/ifc4VB0pGQDZF5oNQhsZYTYdwPwqIyq3WiNsq52JcQPyb6ByUDcE
-	iuM+UNO/CiKfw/lprBnMxYuetaC7Z7bM
-X-Received: by 2002:a17:903:1c9:b0:2e9:6352:6c61 with SMTP id d9443c01a7336-2f03f15511fmr363269075ad.19.1796057481321;
-        Mon, 30 Nov 2026 08:51:21 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:c67b:8f68:1819:dc4b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee844acsm173391795ad.2.2026.11.30.08.51.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:51:20 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:51:18 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Francesco Valla <francesco@valla.it>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>,
-	Joakim Zhang <joakim.zhang@cixtech.com>,
-	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/4] remoteproc: virtio: Fixes and cleanups in the
- vdev<->pdev relationship
-Message-ID: <aw2phs78Tbrq_m5L@p14s>
-References: <20261127-remoteproc_pdev_decouple-v3-0-28f245622129@valla.it>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=a7dAKuj8
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jdVQk3sdtz3wYl;
+	Mon, 30 Nov 2026 17:51:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796057470;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6QFs1pkmzlO4En1S/WCsEIRhxCbPkWIUfNikZc16lXE=;
+	b=a7dAKuj8fgZJY7xgPx1y4vDpZV41XiVEKwOVEZ9vaUC1ivonq73zcgH5rMLPxq7F+EjCq6
+	CHIJ0bhsUXqe2xyqutheqOnIvZ1mR6Y7yoC3rBHaICohPMlyqx3TbaAIZZovq58+TfUt3P
+	HPq+Ul+gBi+Ph7esjGS/JTIxKcygmL07LZ+53Wu5UuaXQhoPUhA7fyIMHbOKyyWh3laJ86
+	r/4C3+JVcXusQyEHxsKT8fDdYhB+4LF3TGJB5tycFIDMuKG5jhihW0Rbd+la5stnGq2mmK
+	9IO5XX6QJCA6VAH+nN/zpmebqwowYgDQozmS1k2MenGokamcjLoJF73s3y7oUQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: nicolas.dichtel@6wind.com
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec v2 1/2] xfrm: advance the route generation when policies are removed
+Date: Mon, 30 Nov 2026 17:51:02 +0100
+Message-ID: <20261130165103.526794-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2027ff78-c342-4ab2-a289-c343f0c4a457@6wind.com>
+References: <cover.1795797791.git.ralf@mandelbit.com> <3c91d1fc49e074fea1e87a7fdb8d4157fc42b342.1795797791.git.ralf@mandelbit.com> <2027ff78-c342-4ab2-a289-c343f0c4a457@6wind.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,56 +84,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-remoteproc_pdev_decouple-v3-0-28f245622129@valla.it>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jdVQk3sdtz3wYl
 
-On Fri, Nov 27, 2026 at 10:48:49PM +0100, Francesco Valla wrote:
-> Hello,
-> 
-> third revision of the series that introduces fixes and cleanups in the
-> relationship between a remoteproc-provided virtio device and its backing
-> platform device.
-> 
-> Thank you!
-> 
-> Regards,
-> Francesco
-> 
-> Signed-off-by: Francesco Valla <francesco@valla.it>
-> ---
-> Changes in v3:
-> - Added comments and expanded commit message on pdev de-registration.
-> - Rebased on rproc-next.
-> - Link to v2: https://patch.msgid.link/20261114-remoteproc_pdev_decouple-v2-0-95235dd056aa@valla.it
+On Mon, 30 Nov 2026 11:08:21 +0100, Nicolas Dichtel <nicolas.dichtel@6wind.com> wrote:
+> Le 27/11/2026 à 17:48, Ralf Lici a écrit :> Only xfrm_policy_insert and
+> xfrm_set_default advance the IPv4 and IPv6
+> > route generations. Deleting, flushing or expiring a policy does not, so
+> > a route that a socket cached while an allow policy without templates
+> > matched its flow keeps validating after that policy is removed, and the
+> > socket keeps sending in plaintext although a policy requiring IPsec now
+> > matches. xfrm_policy_insert also advances the generation before
+> > unlinking the policy that the new one replaces, which can still be
+> > matched until then, since the new policy can be linked behind it.
+> > 
+> > Advance the generation once a policy is unlinked by a delete or by its
+> > expiry, once after all policies are unlinked by a flush, and after the
+> > replaced policy is unlinked by an insert. Socket policies only apply to
+> > their own socket and are left out.
+> > 
+> > Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> > Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+>
+> Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 >
 
-Applied.
+Thanks Nicolas.
 
-Thanks,
-Mathieu
- 
-> Changes in v2:
-> - Rebased on rproc-next, solving conflicts.
-> - Link to v1: https://patch.msgid.link/20261108-remoteproc_pdev_decouple-v1-0-3dc2fad4951d@valla.it
-> 
-> ---
-> Francesco Valla (4):
->       remoteproc: virtio: Decouple vdev from the parent pdev
->       remoteproc: virtio: Rework memory release
->       remoteproc: virtio: Drop rvdevs list and associated functions
->       remoteproc: virtio: Stop de-referencing pdev from its children
-> 
->  drivers/remoteproc/remoteproc_core.c     | 48 ++++++++++++++++++++-----------
->  drivers/remoteproc/remoteproc_internal.h |  4 +--
->  drivers/remoteproc/remoteproc_virtio.c   | 49 ++++++++++++++------------------
->  include/linux/remoteproc.h               | 10 ++-----
->  4 files changed, 57 insertions(+), 54 deletions(-)
-> ---
-> base-commit: baa1eef26d2378e403e113f3217114704e5d621e
-> change-id: 20261107-remoteproc_pdev_decouple-9933eb3a5998
-> 
-> Best regards,
-> --  
-> Francesco Valla <francesco@valla.it>
-> 
+Sashiko raised three points on this patch [1]:
+
+- The IPv6 cookie is still read after the policy lookup, so a lookup
+  that matched the allow policy before the unlink can store the new
+  serial. That is the late cookie sampling race in general, which the
+  writer side cannot close. "ipv6: validate cached dsts against the
+  netns route generation" [2] closes it by sampling the generation
+  before the lookup.
+
+- rt_genid_bump_ipv4 is a plain atomic_inc, so the unlink is not
+  ordered before it on weakly ordered architectures. I'll add
+  smp_mb__before_atomic in v3.
+
+- xfrm_policy_delete also runs from the policy timer, in softirq
+  context, and for IPv6 the bump is fib6_flush_trees, a walk of every
+  route. Policies that expire together would walk the FIB once each in a
+  single softirq, and both policies and routes only need CAP_NET_ADMIN
+  in the netns. [2] turns the IPv6 bump into a counter increment, but
+  that is net-next.
+
+For the last one I see three options for net:
+
+a) defer the bump in xfrm_policy_delete to a per-netns work item, like
+   policy_hash_work, so that expiries coalesce into one walk in process
+   context;
+b) keep the bump synchronous, as in this version; or
+c) leave expiry out of this fix.
+
+The first option seems the right fix to me but let me know if you prefer
+a more "minimalistic" approach for a bugfix commit.
+
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1795797791.git.ralf%40mandelbit.com
+[2] https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
+
+-- 
+Ralf Lici
+Mandelbit Srl
