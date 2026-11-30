@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055015;
-	b=mOfInNCmZNHYGAuextlNozycdbwl/QlZK3EggPrAEJGFme4FLPukBETnDdjheMk4wQCC
-	 XqG0FVgpQtlIS2C1WXm9suRuv8s/S8+aAUTqmXuHGHASp9ipOKry1ENLuNpbynH6ovWrW
-	 QSnbSbh2xlqWoUyqpv/2rTXFrCIdyqFS0ai4GXqjLNjdEZF4yl+FjQd+9SFr2Zmq59IYC
-	 Fm0rHc8CiB20UZg8+tjmsNd09obuMDEA375QVeP9vZlBtcBlpjoX5eO57TF1vb+xuio4a
-	 Eu8dAvbg2iwsfjk0zcpxct6uGgXihbD2bvL/VH8Bo3Q249YmuAJXWGoAW466oTnTclA==
+	t=1796055012;
+	b=bsGpd/OuEnN2A6yjAmrqqu6bLI9ijiquCNQcdkLO1pIwMsoZaTC9nhUYfmomT/bCx8/f
+	 eTbA/PNmvrjZd3gJuXqY9mGbJcPoLJgBPa2ecE5hCqNH18ydBCjPhj1Yld6TuDTmBRrHR
+	 5746VolojGX89l5eBXV4grwDiAykjJiiyflWL7X2X1dWaGwNMzxSNlkd1oeEy/UF4rSTy
+	 nYxJuPR7Whc4yy+6gTSXeT61rEUuE9iV3HcRkHL6hhoP5lLLyMuaSQHGejtj4L3Dk5w4H
+	 CgSU49IMAAo8Be1fGNkOO60Sin1/NX4zuFBfyKWnGW6vHj/EzchkFPZ1b+fsqQk9exA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055012;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=PXccZAJ+Wt/OMIInyayag8YEE2SXzKFLPLgAMvvmDBE=;
-	b=d4AqWeyA7rqkA7pjhq8ZxcaLLUChAFPRQVhnTzAAjQPA2fsOmg/5HZA8zHgbTozwEuYM
-	 YHhIRy31ZzIB/3Kl2wVd0gMCyFVIeXCi+PjpIISgjYmkp04ODtLOfNJykz2CciuvhcErm
-	 FLbvw4MNMoIdsIHelC0h6OtmerL6K5myBzbAiDq1o6dzuGEeLNJmExGemr7sHBh0HATFR
-	 Ok89j/YEs5QmW2wSgXUhWqPbM3SdV2YQqc2rX1fgBWxThQavq9Qz22WewY2umZveONRwU
-	 wBbQS2ZmSMUnNgnNQZVyrd02U1EQqs0jfOobr1zVjWlDEuAuP8VNFf4VXUc2WfZmnNw==
+	bh=/1e0E6aSBicFaRedOC/890wtvH20xmSW4KrTxaWfY9w=;
+	b=R5eRpkVLgy1NLKZ3jtqGwrmFGruLqZZFICCL6RifaNZnCD1FBh/ghtgLkUyzJMdRy5Tv
+	 gccft6SQeg6pkRjT+jA8oZfcsN+7u1gu0gMPFNQ91yS6l2W+0Qg4E1zRwZpIQ69LALPt/
+	 7+VOzP/iN2S2dMECIzUcf/iQG2OiF3qdyPpI7DErAwG8t+8nzqQpXxulLUEeIe4obn5n4
+	 nWfKJphAx3cDDEF/ZlUF9WJo5duxmbPi64IauXgZlvKgGUr0tc8NmMwav3GYVlLk3RRsx
+	 gMsEcDKbC23hnp1TUQCCp7ezUI4RGjTCQOVx7v90DwfV+5Gxqm6NIGBQ6Xmi9kIbl9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzWG2ZVT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgQzCvHj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAEE0606A33D;
-	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD33606A32E;
+	Mon, 30 Nov 2026 16:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzWG2ZVT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4F91F0089B;
-	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgQzCvHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A9F41F00929;
+	Mon, 30 Nov 2026 16:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055015;
-	bh=PXccZAJ+Wt/OMIInyayag8YEE2SXzKFLPLgAMvvmDBE=;
+	s=k20260515; t=1796055012;
+	bh=/1e0E6aSBicFaRedOC/890wtvH20xmSW4KrTxaWfY9w=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kzWG2ZVTKeB5Ni8w/QoWdP/aLqTBHRrYx1FnVHN71BHlT89s+4GsXgDFvt03yOeJ/
-	 3WIDUrBNrqNmkpef0O8YAQZdWKZ8zHh0B0xvZJjmvplYUnDM4akOYe5iPvIeNwtFfv
-	 nq2iObLP4q7XB3DZUMx8HkqL8Y79qjROakoq7VxEMAuvNS44NYtuxstPBoWrizrAgW
-	 s1wsIZ6LXNa0ZrXV/DuzDt0kFsw7I5vNkLrCY9APr09gazr5KlcKtdJ3R2HRGCkIo6
-	 p7LzRMGVzKDTEQ5Y92EgESVP1B0R0ggn9/sOkOdghMetAY392u9UZBcFq8enppz8Af
-	 3TeJU6ZLH1jdg==
+	b=lgQzCvHjKghAeKmz9FbEVeEhqoCG7fF2L01zFTCdc5Ki9KcNKfjJpBKjaE0IKMVqW
+	 N944regY6tU2LGNBJjuV171csZ9TxArHjacNCmmNtxxey3PtxxkTE3tNi8sgjiRTtq
+	 JV16XLSwxiFvMohlJHj1tTf97Uec2Lg3cbx4hygfFs+91AN8yWFNWabL58RxqHM+14
+	 qSzmDD8wFPDkeUB2o3lyvJhcJiIsCD8fP9hE32kQKq8y7Lh7QAXOHETA8gTmB6gUFW
+	 UcviR2KgAplLeMwLAE1ZMYAogZiBfw68oi9RkpDJ/mnIJnQdrF3DXIIS1Ll9L5/doH
+	 8s2LqCdPQfXoQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 717CB39E4DAB;
-	Mon, 30 Nov 2026 16:10:15 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7194E39E4DAB;
+	Mon, 30 Nov 2026 16:10:12 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,41 +54,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: reuseport: honour SO_LOCK_FILTER in
- SO_DETACH_REUSEPORT_BPF
+Subject: Re: [PATCH net v2] net/mlx5: fix a stack over-read in the QP debugfs
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179605501400.3403811.14566651768406430340.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 16:10:14 +0000
-References: <20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com>
-In-Reply-To: <20261122-reuseport-lock-filter-v1-1-a3e5324c8d55@gmail.com>
-To: Wong Steve <shyckless@gmail.com>
-Cc: pabeni@redhat.com, edumazet@kernel.org, davem@davemloft.net,
- kuba@kernel.org, kuniyu@google.com, willemb@google.com,
- netdev@vger.kernel.org, bpf@vger.kernel.org, martin.lau@linux.dev,
- linux-kernel@vger.kernel.org, horms@kernel.org
+ <179605501099.3403811.17721994765648267154.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 16:10:10 +0000
+References: <20261122145152.1473-1-chenaibing@cmss.chinamobile.com>
+In-Reply-To: <20261122145152.1473-1-chenaibing@cmss.chinamobile.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Sun, 22 Nov 2026 08:17:26 +0000 you wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> SO_LOCK_FILTER lets a process lock the filters on a socket before
-> handing it to a less privileged one. Once it is set, the existing attach
-> and detach paths reject changes to the socket's BPF filters with -EPERM,
-> but SO_DETACH_REUSEPORT_BPF does not check SOCK_FILTER_LOCKED. So an
-> unprivileged process that receives a locked socket can still remove the
-> reuseport program, which then changes how packets and connections are
-> spread over the whole reuseport group.
+On Sun, 22 Nov 2026 22:51:52 +0800 you wrote:
+> dbg_read() formats the field into char tbuf[18] and passes the return
+> value of snprintf() to simple_read_from_buffer() as the number of
+> available bytes.  snprintf() returns the length the output would have
+> had, not the number of bytes written, so when the string does not fit
+> that value is larger than the buffer: the longest QP transport string is
+> "Invalid transport type" (22 characters), so with the trailing newline
+> the function returns 23 while only 18 bytes were written.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
-    https://git.kernel.org/netdev/net/c/2b63c96c723c
+  - [net,v2] net/mlx5: fix a stack over-read in the QP debugfs
+    https://git.kernel.org/netdev/net/c/622f31147e57
 
 You are awesome, thank you!
 -- 
