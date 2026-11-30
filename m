@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043080;
-	b=BbcmeixzHEZVYM2Tl5qj/Jr6+Etjw5UTjYnYpaV54cASRAs//9nAm6DZDm+IUsonEnqG
-	 JnqJYgaf54yEOBiulQA8V5MsUrcl++txnw4F7Wmge/3q/0GVd+0reG1GDJlYVBMqxqPe+
-	 mq5hSckk6yP6v6D16qjV9mRng5nUJupDunuLHgDdAhrk5mMomGz8utswNu2p7Xu9LHDAG
-	 plN0zUzFDJow35OioqAwhazOBumLKFDaAVaPmRS2ilWanJZ5dadtV6MWcfkHTfflc1yb7
-	 Q6e7IYGVkG2mQRJ4spS1CeclDngperWfP++M6t5wJH1nHdMTMScM17oUWOUYw+UCpiw==
+	t=1796043104;
+	b=3k2FIDMdnKUCX71QucDhaTxlJB7vGHhTICDeCFO6aatIYuNw3706yk1YeKEGHw/aDJlx
+	 rkDi8SJlLz0/cLgNitzkHtBR+6lTpRYbp8xbnaHDe0cN5RR2y6Ep8hP5pjrwR0VHWs+Sc
+	 jI/e8vsmcHw9Ag3yXJAVHiu40fp035vjtKecI6EFKweLd4H0H9qY66HItrGP29BsQhxJy
+	 11czthevLHw4YK20leiYWjIw7cnA+0MDvjZylKVcU/D5aBNrNokjPUYx3D56yte02UdR0
+	 LCozhIUEGLZvXhcPyFtWTrreNrIVZXW7fhisRZYWQCO+yVje13rO52S926ebTqokidg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043080;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=uJzmylCwW0wWYv5d7KHgvqq7dqCI3Bzu0PMmnc9Shx0=;
-	b=vWNpe/sBLLDPQjh0+8deUjrmS2JNTe2pRU+dojIxOHAlQr/Hb0JRixAVlJwUtiTaIEMH
-	 r+O+OP8h43sUMApcQHSgfoSsNPgHPnW2j9Z4CInWs5oWbtVqQ3rgYvleHgxo0XS1sNbQ7
-	 e3GzQ7/XKG+we1Aj0zgstue1FV6+cV/ilmcHhbr4Gc3rb+mtZDoL7lNpFuYAXNfgmQIRJ
-	 PsofJqJka5AHtEH/b+SYiaaAinoIvsHQ6KKmI6Vh93nw5OwjUEnatalP6oSCXeU5hQkrs
-	 uvybk22Pkep894D0u4lfBYnn75cSLFaeNfK32i6V/dB35nDEu0Un6Ca8QMxlT8zQCgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043104;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-Amp-Result:X-Amp-File-Uploaded:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=KHh2YS8GHYJJDyhCGrUh+QdmQdE1h95AIYfygU+2l7o=;
+	b=ml+O57yezUnG3tj4f1oKQbZbyRZzSl8dNKE0CtY1ln7T0qli5ID8QeeY8qIsX6C6vF3P
+	 vy6tdw1RIi4cdfR/PNxdbWmzi6QN89L+Slc8PX5xbKTDRWd62wmyYP2M7xmej4l1qm5kZ
+	 +vVG2fkKiJgjstkNEld+J7Ja+MNrDxLY0Yb5p4ZAKYOJtlycVz+xoGkSO9tNFFXYn2avu
+	 dgVxwzWftveI8vTT6DyoVXWX6p1SsTsE3+fIcUJJdYAmHnXPCBTC2kWAcDKR9Ytrs+xk7
+	 9TDf7Gznr9DKuNnGDnAtrhr4tu7/RiomgZ647rsRNqJiuQcNHKDDfrovpLtOeXpkmOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ALKKl1rO;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32FB606A31C;
-	Mon, 30 Nov 2026 12:51:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F32FB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ALKKl1rO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=uJzmylCwW0wWYv5d7KHgvqq7dqCI3Bzu0PMmnc9Shx0=; b=ALKKl1rONx5i0cScU8A+V0I5lm
-	M0Bj0tgWEvxceXZ15ZHkrFkV61VsZebYGWJhfMtrFefYUosjdu17//Dp4Wfs5xhkOD7hkL+Yk1EIR
-	yMvGtSn/G49PNCfHrPVaDkFYPiWm4dic9XV/lvvwifec5NeW8awJqeXj7n8GU9kQn502tvMg7rG/0
-	cctkUNesXvvgmBoLl3GxsEQeLzM/0zzsEYqouQoI/asSB/ziydKJvwt/N78nuB3IQozqyGkUiDahe
-	AXBR8eVaeE3oKOFJSltClYXwshbwUbYrOQzW6QauGaCFivlSkWlAj7p3GWX1qHS4RixqUu7vjKFzn
-	Vj6jlGlA==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0qS-00000004Xj0-3tc1;
-	Mon, 30 Nov 2026 12:51:17 +0000
-Date: Mon, 30 Nov 2026 04:51:00 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: zhangshida2026@163.com
-Cc: Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Shida Zhang <zhangshida@kylinos.cn>
-Subject: Re: [PATCH v2 2/2] xfs: optimize getfsmap by reusing and advancing
- the refcount cursor
-Message-ID: <aw1xNOd0BCbxmGC-@infradead.org>
-References: <20261123075048.3658960-1-zhangshida@kylinos.cn>
- <20261126013009.533557-1-zhangshida2026@163.com>
- <20261126013009.533557-3-zhangshida2026@163.com>
+	dmarc=pass header.from=mobileye.com;
+	spf=pass smtp.mailfrom=mobileye.com;
+	arc=none smtp.remote-ip=207.54.77.50
+Received: from esa3.hc555-34.eu.iphmx.com (esa3.hc555-34.eu.iphmx.com [207.54.77.50])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE83A606A31C;
+	Mon, 30 Nov 2026 12:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE83A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
+  t=1796043101; x=1827579101;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=+SuKYt8//Rj8x61dxg5PU1mDFpHnFBXXwQReFWLHnhU=;
+  b=HHnBG+FyPXNACJgTjtneXdEkf/lyJE1TX/B4Hk/ObHpjAM9GUKnfVlkz
+   tk8iAM90OMpY+YpS8FnfEvhAwkp732zfpaaF2+QoqfgXvrgzqNd575ANw
+   iOcO333daJqBXZgPC60PD0Cy1ss9VyjXSsaHI5lQP+PIjJfdk8q76pHZ5
+   2ydTSBsLElu6eIrxL4cIbkHIGdPo7/G6HCyiaJyzupR8sPBRPDdTC0h7v
+   EcfZXDXomwB4onrLrlmgemBxf1/N2vuJnKJhBNkdtwfW/MVTDJaOus/TG
+   znZNIWhrpnD+KUNVpik7iKpoBRBWMkJ9nKXe31GLL8b5dxTD/LXsjnqtp
+   A==;
+X-CSE-ConnectionGUID: QSybJNKtRomZoJA3Paq+WA==
+X-CSE-MsgGUID: EbSqSVSeTl+hikXU9pmMrQ==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from unknown (HELO ces04_data.me-crop.lan) ([146.255.191.134])
+  by esa3.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:32 +0200
+X-CSE-ConnectionGUID: 8mo3wV4cRgKcrzIgvOhAaA==
+X-CSE-MsgGUID: SMcMtal2SaebO88pthyZMA==
+Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.3])
+  by ces04_data.me-crop.lan with SMTP; 30 Nov 2026 15:00:00 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:31 +0200
+From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Subject: [PATCH 0/6] perf: PMU for Arteris FlexNoC
+Date: Mon, 30 Nov 2026 14:51:08 +0200
+Message-Id: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,100 +66,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126013009.533557-3-zhangshida2026@163.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAD1xDWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNj3bSc1Iq8/GTdgtxS3SSLRLOUVNM0o5RUEyWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgAJe+tnbwAAAA==
+X-Change-ID: 20261123-flexnoc-pmu-b8a6de5f2de4
+To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-mips@vger.kernel.org, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+X-Mailer: b4 0.16.0
 
-On Thu, Nov 26, 2026 at 09:30:09AM +0800, zhangshida2026@163.com wrote:
-> Suggested-by: Christoph Hellwig <hch@infradead.org>
+Arteris FlexNoC interconnects include packet probe units with statistics
+counters for observing NoC traffic. Counters are one-shot (no wrap-around
+or interrupt) and saturate at all ones (-1), with optional pairing to chain
+two counters for double width.
 
-Not really, this was all your own idea.  I just did a round of feedback.
+Patch 1 adds the "arteris" Device Tree vendor prefix.
+Patch 2 adds the Device Tree binding for Arteris FlexNoC interconnects.
+Patch 3 adds the packet probe perf PMU driver and admin-guide
+  documentation covering the perf interface, events, and packet filters.
+Patch 4 adds a MAINTAINERS entry for the binding, driver, and docs.
+Patch 5 adds FlexNoC interconnect nodes for the Mobileye EyeQ6H SoC.
+Patch 6 enables CONFIG_PERF_EVENTS and builds CONFIG_ARTERIS_FLEXNOC_PMU
+  as a module in eyeq6_defconfig.
 
-> +	struct xfs_btree_cur	*refcount_cur;	/* cached refcountbt cursor */
-> +	struct xfs_refcount_irec rc_cur;	/* current refcount record */
-> +	bool			rc_eof;		/* refcount cursor past end */
+Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+---
+Vladimir Kondratiev (6):
+      dt-bindings: vendor-prefixes: Add arteris
+      dt-bindings: perf: Add Arteris FlexNoC interconnect
+      perf: Add Arteris FlexNoC packet probe PMU driver
+      MAINTAINERS: Add entry for Arteris FlexNoC PMU
+      mips: dts: eyeq6h: Add FlexNoC interconnects
+      MIPS: eyeq6_defconfig: Enable Arteris FlexNoC PMU
 
-I should have pointed that out before, but the name for the flag is a
-bit odd.  eof stands for end of file, so it doesn't really apply here.
-Maybe call this rc_done
+ .../admin-guide/perf/arteris_flexnoc_pmu.rst       |  209 +++
+ Documentation/admin-guide/perf/index.rst           |    1 +
+ .../devicetree/bindings/perf/arteris,flexnoc.yaml  |   74 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |    2 +
+ MAINTAINERS                                        |    7 +
+ arch/mips/boot/dts/mobileye/eyeq6h.dtsi            |   12 +
+ arch/mips/configs/eyeq6_defconfig                  |    2 +
+ drivers/perf/Kconfig                               |   13 +
+ drivers/perf/Makefile                              |    1 +
+ drivers/perf/arteris_flexnoc_pmu.c                 | 1486 ++++++++++++++++++++
+ 10 files changed, 1807 insertions(+)
+---
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+change-id: 20261123-flexnoc-pmu-b8a6de5f2de4
 
->  	struct xfs_group	*group;		/* group info, if applicable */
->  	xfs_daddr_t		next_daddr;	/* next daddr we expect */
->  	/* daddr of low fsmap key when we're using the rtbitmap */
-> @@ -205,15 +210,79 @@ xfs_getfsmap_dev_compare(
->  /* Delete the btree cursors used by a getfsmap group walk. */
->  static void
->  xfs_getfsmap_del_cursors(
-> -	struct xfs_btree_cur	*bt_cur,
-> -	int			error)
-> +	struct xfs_getfsmap_info	*info,
-> +	struct xfs_btree_cur		*bt_cur,
-> +	int				error)
-
-Next time just adjust to the final alignment in the firstr patch.
-
->  {
-> +	if (info->refcount_cur) {
-> +		xfs_btree_del_cursor(info->refcount_cur, error < 0 ?
-> +				XFS_BTREE_ERROR : XFS_BTREE_NOERROR);
-> +		info->refcount_cur = NULL;
-> +		info->rc_eof = false;
-> +	}
->  	if (bt_cur)
->  		xfs_btree_del_cursor(bt_cur, error < 0 ?
->  				XFS_BTREE_ERROR : XFS_BTREE_NOERROR);
-
-And maybe keep a local variable for XFS_BTREE_ERROR vs
-XFS_BTREE_NOERROR.
-
-(and we should probably turn XFS_BTREE_NOERROR/XFS_BTREE_ERROR into an
-enum pass that to xfs_btree_del_cursor, but that's a separate project).
-
->  }
->  
-> -/* Decide if this mapping is shared. */
-> +/*
-> + * Allocate the refcount cursor for this group and position it at the last
-> + * record at or before agbno, or the first record if there is none.  Set
-> + * rc_eof if the btree has no records at or after agbno.
-
-This is just a summar of what the code does and not really adds any
-additional information.  Please don't bother with such comments.
-Comments are useful to explain why something is done, or if something
-done is really non-obvious.
-
-> @@ -223,31 +292,55 @@ xfs_getfsmap_is_shared(
->  {
->  	struct xfs_mount		*mp = tp->t_mountp;
->  	struct xfs_btree_cur		*cur;
-> -	xfs_agblock_t			fbno;
-> -	xfs_extlen_t			flen = 0;
-> -	int				error;
-> +	struct xfs_refcount_irec *rc = &info->rc_cur;
-
-	struct xfs_refcount_irec	*rc = &info->rc_cur;
-
-> +	xfs_agblock_t			agbno = frec->rec_key;
-> +	xfs_extlen_t		aglen = XFS_BB_TO_FSBT(mp, frec->len_daddr);
->
-	xfs_extlen_t			aglen =
-		XFS_BB_TO_FSBT(mp, frec->len_daddr);
-
-.. or just do away with the variable as it just has a single user.
-
-> +	}
-> +	cur = info->refcount_cur;
-
-I'd probably do away with this variable.  Given that the function deals
-with two different cursors, having the local variable isn't super
-helpful.
-
->  
-> +	/* Advance to the first SHARED record that ends after agbno. */
-> +	while (rc->rc_domain != XFS_REFC_DOMAIN_SHARED ||
-> +	       rc->rc_startblock + rc->rc_blockcount <= agbno) {
-
-Sashiko complains that this iterators over XFS_REFC_DOMAIN_COW
-unintentionally and I think it is right.
+Best regards,
+--  
+Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 
