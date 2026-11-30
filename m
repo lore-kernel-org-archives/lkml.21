@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024309;
-	b=0bF24o1m8Rpwe1tF6EF+41+tQRmnmLazLJf3GZC2ckT8utszuKxzX8trOk+OU5BYcgHV
-	 Q+awuQaUPMlQ5WZUakzkNuSKFcKlOJV7AIpIUrQSpC4+WTsbeWshbJ37VDT1zi6w8x8pt
-	 bLr0dHL0AkAHqVT08XS3KFhJBkABAD52NzltNSbTLdSz8csJgi0yFjwSggJWRuVdt8DcW
-	 BZRmVenkHLp8YF3yZMtoCLfbrg0UIPqI7Ll/PzZUqbbQOBa21Xx33+OEKVWx01uy0Uklu
-	 pn+d20Sd11J/9PmP5vVYnib6+DXtbi0sNOaXc4zIDE2WvD0PGnMYywSfj9xl1IFC6nA==
+	t=1796024327;
+	b=t9tlzUH9zMi21P2Gn+5raJ6oRK/wO0+yV9wEKUfhLWd7C+FavKYJOw0t2D7sc+EBhk07
+	 eurrKpBdyCHvpcpRC6RpauOJ8XPQH6lWWCE5w889Sc1100h8LGIRHjAQOJme1UndH7skD
+	 pFlx9ZP4A5Q1062t4PM+PMR1SUImZJ6s3Jb1zw/LxC/N9s+LPmaJ1YtbINMyAeKgXVdeL
+	 fAyl+oHtMZBiqJSJPxz3nVsxIuvPsOiflTwKHP4NbhCU0sKycoBKl3vC0ApxC+hQCnmod
+	 7oqqkNOZhMRuU3pjq4sXZr9I/ZHid5tne+84pZmzxsnmcVzduVL6UmIvvD6yJiNqZAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024327;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type;
-	bh=d0nVKt187Fk3nxPa644tOys2T8lIkAsFnQ4+JWVEh9Y=;
-	b=WkpopW5qwGJy9ayiM5bvulGcDzE1jyrfSAqbwsSgtnKX0lCeZNiQIBAQ7huj4cU66tTi
-	 azOPVd/SMb0DvzNwFasufRPMhfaXWHboodOhdBUHahvOajyJDdoI0D1lUEtCiX8SXwbew
-	 apLgWzexdEwuOCc/ypUknDwuwniCO3wajDiQtPkfplsZplxdTX+22p/flXKz8jZXAWJsY
-	 nIPfLEWqzLK/RWXu8MtY0rjt5lDOns7PeLfh/oUGeANjn1jTisXTlKkkZ2cZ8zOwaLlHB
-	 OejYHyU79Xjx9n2p1N1YhbdJb9s18EOO4iITBMrgvuwWKhgvaF3pCxzBkrl616p+PBQ==
+	bh=n6Kp4LmzkNXRLSaa70Jb7HJ9aV7doQis58zFWmevkPw=;
+	b=z3L9yfqQurABbHHtvvH/thWZGuhAVh7G3cPem4SFzT79Woehgdh20G1jEC4qw9t0ePb8
+	 OLNxCX+N2nRVvCm8KrgGK2uZ9uilA4DN/b5+hab7oV3na+pdPLZyymDwAthu+uMo3zyB8
+	 xuOY6DwvcKaMGPUorRMQiKEnzHm0UfdhtZdSk19LOjlRMAsmJY5FLkmaFjddahZr1IAjS
+	 5wdX1d+KWmPp9QM3+LZsLach/4AlqAhzzqJNwJFNrXhFfxw6vFkBJ4K3LO8GTEaQmpLg0
+	 jzwdygaJp9y+3c1iGzGAkhKbU8Q75igm983yUjcFhOUhOT4Hw4OZmMYru7Rl7inEYIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HP+9fwRz;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="h/wxnTIh";
 	arc=none smtp.remote-ip=68.232.154.123
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8588606A320;
-	Mon, 30 Nov 2026 07:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8588606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B1E606A31C;
+	Mon, 30 Nov 2026 07:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B1E606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=HP+9fwRz
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=h/wxnTIh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796024309; x=1827560309;
+  t=1796024334; x=1827560334;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=PVE1brV9ww7cD9+aKZdAnQlGzR+tyLt70zrQ1z23I7c=;
-  b=HP+9fwRzKqV1NtcR/kqp6vQT+0uCYrTdTjfF63760S7KwUbIM0aX6DsB
-   1IIiChWwDmPoGqNHerVKdKEeXzaL8+y1WMI8qb+/e1A/v1jvC3RH67cbg
-   rDxWa1e0xDTYeZp/V+Nqxk2THd+P+ZGbYAJDIJap8q+h1tTV/cooWegYk
-   eaVwHoxaZlDHRg/j+ZCDP8kldWS3mNG6LDrSGdPL4kAslC4GL5VdCu4ez
-   dReooUUW3XOf52JEsEv3JSwLrBzfMUfTxLa8lcPRr9J4exLMMOWQZFuQJ
-   wMhR0SgR4RWHfLdqBMjK0gbr5izEaH9Ne3zZQGHna5OxveO2YzJOqlLyU
+  bh=5Yg4GkEn6VMFIzI7P9SYJHjE2H9c4OVV9A8+wPImonU=;
+  b=h/wxnTIhlKGsUMm35CBYJnppFz+ubGaTalxoNBapVDNY0HzW6q1ZPuV4
+   AcFx4zR6auKUGdEeMXSkh+cIja/R8Z+pFJOLQhhwynyI/uh+mlQXTsSTQ
+   mnRUNDmcv7sM0xDR3fDTiqBGT7aK/W2tET38TUWTecJwCOMyP15UUr98J
+   W4DGr156NznyCnaFi5hKL6bbRxMtuMYPabK9MxVAJEKA1LnaQbr3Dd/Y/
+   XyMO2CnmKZNvDVGXQpNRClV1ZY9scOms9o29iryVyZigy6smKUA9CkDsa
+   qZoUAQ1ZMcL7u2ZHsd9yaNvXQ01gk2LhG1AbHkItyPOoObSgEXQAUlt0Y
    A==;
-X-CSE-ConnectionGUID: olVmLwrCTYW9k7D8rLZIqg==
-X-CSE-MsgGUID: O3p3q0BaTSSMrHNYbkZAvQ==
+X-CSE-ConnectionGUID: oR0F2fMxQD+Px5gddDfI5g==
+X-CSE-MsgGUID: UArafsLpQAGlsFhfQ4KjBA==
 X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="234244524"
+   d="scan'208";a="66225587"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:38:28 -0700
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:38:53 -0700
 Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
- chn-vm-ex4.mchp-main.com (10.10.87.33) with Microsoft SMTP Server
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:38:27 -0700
+ 15.2.2562.57; Mon, 30 Nov 2026 00:38:44 -0700
 Received: from che-ll-i67131.microchip.com (10.10.85.11) by
  chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:38:15 -0700
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:38:28 -0700
 From: Manikandan Muralidharan <manikandan.m@microchip.com>
 To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
@@ -75,9 +75,9 @@ To: <pratyush@kernel.org>, <mwalle@kernel.org>,
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<netdev@vger.kernel.org>
 CC: <manikandan.m@microchip.com>
-Subject: [PATCH v11 3/8] nvmem: core: take a reference on dev.of_node in nvmem_register()
-Date: Mon, 30 Nov 2026 13:07:26 +0530
-Message-ID: <d4c87ff31e043ce76b304f3f482d75821a3190b1.1796023049.git.manikandan.m@microchip.com>
+Subject: [PATCH v11 4/8] mtd: spi-nor: sfdp: expose the SFDP as a read-only NVMEM device
+Date: Mon, 30 Nov 2026 13:07:27 +0530
+Message-ID: <e0845e36812abd68ce04e3fb65019ed532040198.1796023049.git.manikandan.m@microchip.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
 References: <cover.1796023049.git.manikandan.m@microchip.com>
@@ -93,51 +93,123 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-nvmem_register() stores config->of_node (or config->dev->of_node)
-into nvmem->dev.of_node without taking its own reference. Callers
-that get the node via of_get_compatible_child() etc. and drop their
-reference right after registering leave nvmem->dev.of_node backed by
-no reference at all.
+The SPI NOR core already reads the SFDP tables during enumeration and
+caches them in nor->sfdp->dwords (see spi_nor_parse_sfdp()). Re-expose
+that cached data as a read-only NVMEM device, in on-flash byte order,
+rooted at the flash's SFDP child node (compatible "jedec,sfdp").
 
-Take an of_node_get() when assigning nvmem->dev.of_node and release
-it in nvmem_release(). Existing callers that hold their own get/put
-pair around the registration call need no changes, since get/put on
-a device_node is per-holder and independent of core now also holding
-one.
+This lets NVMEM cells reference any SFDP data: a fixed-layout for
+parameters at a known offset, or an nvmem-layout parser for vendor data
+whose location must be discovered at runtime.
 
-Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Reviewed-by: Michael Walle <mwalle@kernel.org>
-Suggested-by: Michael Walle <mwalle@kernel.org>
 Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
 ---
- drivers/nvmem/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/mtd/spi-nor/core.c | 76 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index d976c0d6603b..a755cc4318dc 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -570,6 +570,7 @@ static void nvmem_release(struct device *dev)
- 	nvmem_device_remove_all_cells(nvmem);
- 	ida_free(&nvmem_ida, nvmem->id);
- 	cleanup_srcu_struct(&nvmem->srcu);
-+	of_node_put(nvmem->dev.of_node);
- 	kfree(nvmem);
+diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
+index a04d22d2e2e1..99584ee0ecb3 100644
+--- a/drivers/mtd/spi-nor/core.c
++++ b/drivers/mtd/spi-nor/core.c
+@@ -17,6 +17,7 @@
+ #include <linux/mtd/mtd.h>
+ #include <linux/mtd/spi-nor.h>
+ #include <linux/mutex.h>
++#include <linux/nvmem-provider.h>
+ #include <linux/of.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/sched/task_stack.h>
+@@ -2816,6 +2817,73 @@ static void spi_nor_init_fixup_flags(struct spi_nor *nor)
+ 	}
  }
  
-@@ -972,9 +973,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	nvmem->keepout = config->keepout;
- 	nvmem->nkeepout = config->nkeepout;
- 	if (config->of_node)
--		nvmem->dev.of_node = config->of_node;
-+		nvmem->dev.of_node = of_node_get(config->of_node);
- 	else
--		nvmem->dev.of_node = config->dev->of_node;
-+		nvmem->dev.of_node = of_node_get(config->dev->of_node);
++static int spi_nor_sfdp_reg_read(void *priv, unsigned int offset,
++				 void *val, size_t bytes)
++{
++	struct spi_nor *nor = priv;
++	struct sfdp *sfdp = nor->sfdp;
++	size_t sfdp_size = sfdp->num_dwords * sizeof(*sfdp->dwords);
++
++	if (offset >= sfdp_size || bytes > sfdp_size - offset)
++		return -EINVAL;
++
++	/* The cached SFDP is kept in on-flash (little-endian) byte order. */
++	memcpy(val, (u8 *)sfdp->dwords + offset, bytes);
++
++	return 0;
++}
++
++/**
++ * spi_nor_register_sfdp_nvmem() - expose the SFDP as a read-only NVMEM device
++ * @nor:	pointer to a 'struct spi_nor'
++ *
++ * Expose the whole SFDP, in on-flash byte order, as a read-only NVMEM device
++ * rooted at the flash's SFDP child node (compatible "jedec,sfdp"), if any.
++ * This lets generic (fixed-layout) or vendor (nvmem-layout) cells reference
++ * any SFDP data.
++ *
++ * Return: 0 on success or if there is nothing to do, -errno otherwise.
++ */
++static int spi_nor_register_sfdp_nvmem(struct spi_nor *nor)
++{
++	struct device *dev = nor->dev;
++	struct nvmem_config config = { };
++	struct nvmem_device *nvmem;
++	struct device_node *np;
++
++	if (!nor->sfdp)
++		return 0;
++
++	np = of_get_compatible_child(spi_nor_get_flash_node(nor), "jedec,sfdp");
++
++	config.dev = dev;
++	config.of_node = np;
++	config.name = "sfdp";
++	config.id = NVMEM_DEVID_AUTO;
++	config.owner = THIS_MODULE;
++	config.read_only = true;
++	config.ignore_wp = true;
++	config.word_size = 1;
++	config.stride = 1;
++	config.size = (int)(nor->sfdp->num_dwords * sizeof(*nor->sfdp->dwords));
++	config.reg_read = spi_nor_sfdp_reg_read;
++	config.priv = nor;
++
++	nvmem = devm_nvmem_register(dev, &config);
++	of_node_put(np);
++	if (IS_ERR(nvmem)) {
++		/* NVMEM support is optional. */
++		if (PTR_ERR(nvmem) == -EOPNOTSUPP)
++			return 0;
++		return dev_err_probe(dev, PTR_ERR(nvmem),
++				     "failed to register SFDP NVMEM device\n");
++	}
++
++	dev_dbg(dev, "exposed %d-byte SFDP as an NVMEM device\n", config.size);
++
++	return 0;
++}
++
+ /**
+  * spi_nor_late_init_params() - Late initialization of default flash parameters.
+  * @nor:	pointer to a 'struct spi_nor'
+@@ -2980,6 +3048,14 @@ static int spi_nor_init_params(struct spi_nor *nor)
+ 		return ret;
+ 	}
  
- 	switch (config->id) {
- 	case NVMEM_DEVID_NONE:
++	/*
++	 * Expose the SFDP table as an NVMEM device only when
++	 * the flash actually provides one
++	 */
++	ret = spi_nor_register_sfdp_nvmem(nor);
++	if (ret)
++		return ret;
++
+ 	ret = spi_nor_late_init_params(nor);
+ 	if (ret)
+ 		return ret;
 -- 
 2.43.0
 
