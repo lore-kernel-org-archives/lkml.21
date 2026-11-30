@@ -1,41 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023784;
-	b=mtoQcE8lAW0PpP0gR1Td39BvY2LhokDr+W00epsEdn3BPo0UbFTQcAfd/6rxmuz1+WIm
-	 MlYvTBN2QYgXfJzQuFRGexua/ga+BKV3UO7PUK0xNahnjBkXUp0Gn832UeKyhaKdqFjMp
-	 +UextML8vgimBoopLHF7zpbYpzpNa3u12MH0KRPVdNWN6cLw52IPW4KJEXQjgjI87qgQF
-	 48o4GmCOyZbeU8+QLkOs2OdrE8yqZDT6g72QR8n3HM8iFdl/pVMQjaQ/6ivmb8DbuKkSi
-	 6l6tn5ad967LYLBH79zHBHkvICGyx5H0/aY60p02dbgf000j050uzyGgZFopJHkB5wQ==
+	t=1796024004;
+	b=v0JH1PwI93cmfnKKDcNkiAA4v7hdtcODupHheLI9Vx6Li8bBre91ccE/xTt26v6Az/da
+	 8Kzwd6ik5QwB1WLkc48gT/Kt3BZM9ezOBjI35v71+9QURtZyuz7lvjvUX6eHV7/I2B6Cc
+	 MbX8j9cZUh7NanXSruPJ3dgaaNVHsOHH0CdRM90Ile8Bgi7iyac4BFDWGdNyn2ivRnsOE
+	 Oqqcad7NZs4Pe3XkY3zbx4uSHgd8PYq3UJ3NQkQHhYzavIeMnNA7Hq5gMNm4kVOGaCerj
+	 NDOqCCfHlpIujkIwuLCSwZNWrP8qfORQO0k69NoYoRsNJ+SBpzInXs86b0+euswSPpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023784;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AH/oynIohE/4JAzUbhMHZMGbxqZlzK+eCbAwPta+83c=;
-	b=1kTOiQwJAA6O0TMoL2t2NAIRIFO0Dn3ikIpzJVCM6w7RYIIxETL98mMLguHdax+lJTMt
-	 SweXgTsIGPCL1/exTR1ZqLdlxMRgy77NEyb2PAXxxh0TyT+7h/uon26pOhXD/j3XoaKAt
-	 9PvzrFqjVHVa51ZOj0Ru9RHhauq+vCPsSNMlR51otS1ccbb1LewydaMt5/Q65GOS8OzNr
-	 NuaVimp6PqFgOb7itBHS7LTKrk7cyc+vodqQEJgFxIvtc4JmOfYhrMrx6QnUVRcM7ZKOp
-	 rJCmAG4A623/YfF+92lh8CEv0xhVu9zdLjx4wr9lAKR4vYhnARtmZy8mWWKv53xI6FQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024004;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=nWD/fGcTKSZUUM+h81qNGGFPC7YSveixBa9mtNWzUd5vqdA4lDazpUuQYARMFmeCmqMf
+	 4nhincoISmVF2TnJZudwDVr15LhJmswBK3dOj9F42NJ4SnXn7ZmB6sKLR4GFCzXyln+OJ
+	 tP8SVBpRySQDBf1gZib2fJ4OXwrGO1sAllhMvkCM6gJWoLwAHIJUVlSPiUbaAmj+ajYMc
+	 FZK+QOIs+wCEpNmSUJg6FApoz8NJ77V/aIdIOckBaXFm7fFrG5R/2v62Jv7vuhI6/66sZ
+	 lzvGjYgRpQGM6FBv5oywMHJxafZ7YJIXF4mwgOd2izlgFkd0vpOhzLgPi2hxzoZNQOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.149
-Received: from out28-149.mail.aliyun.com (out28-149.mail.aliyun.com [115.124.28.149])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gQo5/U9H";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626F9606A325;
-	Mon, 30 Nov 2026 07:29:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626F9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07479435|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00388137-0.00037932-0.995739;FP=16455952277949650614|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kD9ojkH_1796023772;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kD9ojkH_1796023772 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 15:29:34 +0800
-Message-ID: <f0d10fd5-ece5-46ad-9791-99ac818f38cb@motor-comm.com>
-Date: Mon, 30 Nov 2026 15:29:32 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5578F606A31C;
+	Mon, 30 Nov 2026 07:33:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQo5/U9H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907E61F00896;
+	Mon, 30 Nov 2026 07:33:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796024004;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gQo5/U9Hps28mhpo5puT8Hp6+T1jf3QyEfibSGXLOKWZFX/5OwHxgDbdAyGYbHLsz
+	 PZCH2ZBqtYssGqhsNcPlkiRl6sJ7z/JJG+53GWazvyOshHwUPWPDW8Ys6enmgc36fG
+	 Mc/mlUE0eDfdbQ+bc5hNX1xACu7ol5BxSySRLBKuOOluNtUbOtMA7O56Q3PhdNhXBj
+	 zOPpfV9GQTQhF7YmZP/XKOjq5mULyr0CEgQGttldyBX88IBoHv871LbtGDQA5e8Fvr
+	 IM0f/mKPC40TUkJjHRj0GklHndAfFwOcZPasi5B7o98PJrvW3pZi51kqNfGaFk0lRu
+	 EJV1BL2V+3kcQ==
+From: netdev-bot+sinfo@kernel.org
+To: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
+Cc: paul@pbarker.dev, niklas.soderlund@ragnatech.se, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, upstream+netdev@sigma-star.at
+Subject: 
+ Re: [PATCH] net: ravb: Honor the promsicuous mode state on device re-init
+Date: Mon, 30 Nov 2026 07:33:23 +0000
+Message-ID: <179602400313.3305.8034427961133358606@kernel.org>
+In-Reply-To: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,123 +64,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v17 1/5] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
- wei.zhang@gl-inet.com, sijia.huang@gl-inet.com
-References: <20261105031442.4164960-2-kyle.switch@motor-comm.com>
- <20261110232650.2437095-1-kuba@kernel.org>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <20261110232650.2437095-1-kuba@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Hi!
 
-On 11/11/26 07:26, Jakub Kicinski wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
-> ---
->> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
->> --- a/drivers/net/dsa/motorcomm/chip.c
->> +++ b/drivers/net/dsa/motorcomm/chip.c
->> @@ -2574,6 +2574,67 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
->>   	.setup			= yt921x_dsa_setup,
->>   };
->>   
->> +static const struct yt92xx_series yt92xx_series_table[] = {
->> +	[YT92XX_MODE_YT921X] = {
->> +		.name = "YT921x",
->> +		.max_ports = YT921X_PORT_NUM,
->> +		.num_lag_ids = YT921X_LAG_NUM,
->> +		.ageing_time_min = 1 * 5000,
->> +		.ageing_time_max = U16_MAX * 5000,
->> +		.dscp_prio_mapping_is_global = true,
->> +		.assisted_learning_on_cpu_port = true,
->> +		.switch_ops = &yt921x_dsa_switch_ops,
->> +		.mac_ops = &yt921x_phylink_mac_ops
->> +	},
->> +};
->> +
->> +static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
->> +{
->> +	if (major == YT9215_MAJOR || major == YT9218_MAJOR)
->> +		return &yt92xx_series_table[YT92XX_MODE_YT921X];
->> +	else
->> +		return NULL;
->> +}
->> +
->> +static int yt92xx_register_switch(struct dsa_switch *ds)
->> +{
->> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
->> +	struct device *dev = yt921x_priv_to_device(priv);
->> +	const struct yt92xx_series *series;
->> +	u32 chipid;
->> +	u32 major;
->> +	int res;
->> +
->> +	mutex_lock(&priv->reg_lock);
->> +	res = yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
->> +	mutex_unlock(&priv->reg_lock);
->> +	if (res) {
->> +		dev_err(dev, "Unexpected chipid 0x%x\n", chipid);
->> +		return res;
->> +	}
->> +
->> +	major = FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
->> +	series = yt92xx_series_lookup(major);
->> +	if (!series) {
->> +		dev_err(dev, "Undefined series info for the corresponding major\n");
->> +		return -ENODEV;
->> +	}
->> +	priv->series = series;
->> +
->> +	ds->assisted_learning_on_cpu_port =
->> +		priv->series->assisted_learning_on_cpu_port;
->> +	ds->dscp_prio_mapping_is_global =
->> +		priv->series->dscp_prio_mapping_is_global;
->> +	ds->ageing_time_min = priv->series->ageing_time_min;
->> +	ds->ageing_time_max = priv->series->ageing_time_max;
->> +	ds->num_lag_ids = priv->series->num_lag_ids;
->> +	ds->num_ports = priv->series->max_ports;
->> +	ds->ops = priv->series->switch_ops;
->> +	ds->phylink_mac_ops = priv->series->mac_ops;
->> +
->> +	return 0;
->> +}
->> +
->>   static void yt921x_mdio_shutdown(struct mdio_device *mdiodev)
->>   {
->>   	struct yt921x_priv *priv = mdiodev_get_drvdata(mdiodev);
-> [Severity: Medium]
-> If yt921x_reg_read() fails, yt921x_reg_mdio_read() returns before
-> it writes *valp. That leaves chipid as uninitialized stack data when
-> it is passed to dev_err() here.
->
-> The message is also misleading. On this path the read failed and the
-> chip ID was never obtained, so "Unexpected chipid" followed by a
-> random value is no help to someone debugging a broken MDIO bus. KMSAN
-> would also report it as an uninit-value use.
->
-> Could you print the error code from res here instead? The chip ID can
-> be reported in the !series branch, where it has actually been read
-> and is the value that is unexpected.
->
-> The YT922x patch later in the series already moves the message there.
-> Please fold that change into this patch so each commit stands on its
-> own and the series stays bisectable.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Thanks for your review, and sorry for late response. you're right,
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-it printed the error code from res on the failure path and move
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-the chip ID message into the !series branch. I will fix it in next
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-version.
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
