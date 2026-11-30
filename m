@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997400;
-	b=pDt3sucKUkoNzXbvc337IqQ9xJuJW2ZqX1y9clt7YC7lydYaCla95exP+VigPm3ur+dM
-	 /lAqWya2YFy4cOXfc4AiYIw+p9LnMLmXzwyHtUpUpKIuEGISYqUTDHUiRGI4X98O+6qTl
-	 pc/F03XRnja+3tKwo4NzVK8GZxLvY/MauaIZJqeOY/5B/sI/JgeoldYnWasHVFqSnSjMF
-	 RXF72vP1UAa9qKsjgg+zzZ8FCuietx5MDeXkGVQrnNdiA5CsyoCMx+TPTDbhj6MhU3QZY
-	 YC7V/tGGcS8dwA3b94UPf9fLmvtTTG70E3WiIyvlERmX9+cy4ZHxb1MDZy6fy6wpKzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997400;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4GWhJY/PxIamlI1HZ3Arip3kLsDzMJpo15xqNozbozQ=;
-	b=c/R0gh+BV4jGhIf/MPVOvs0enH+HLPNWgMoZq2XgS2bz6dBKlFcipeN0bQcyH5OZHSl1
-	 vVBwV0lOWtnk9Jg4BPfRayXVYDjYK9keiex2NfphxO5DaLs5+wIK/CX3vUhrpg++eTa8z
-	 gSajOdvMtwm7EB2boBihHaYFg5P3j2htrcADOps6CPzh7RH1M0TT4mt6tmo23dueM5nyC
-	 A58c7HaPYuW+tf9wCATcf0ingV9Yb260k8QrQKuPwA8Dst4qpHoTDVqdiM0Vk60h25Nvo
-	 G95Gz/jlis9/7hAosFghmPqIG0rAKXd9CGnshBO9Uqb/Duftlo7f4gYwdD1fnhZbj0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/YySyl2";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795997649;
+	b=H/bpZh1gSwToWpUOKYqqaGQ7Guq1g337QLeS7/7SwcJbwxTfoWQ5Il2GrPlTond268zq
+	 4WsKYiBKiKOhu2fBQP59ALH7pmqkSIoaTbhr2iN6LOZdnevE7GNA7jlbleq2/TOkG+FjO
+	 yYV0GcBoYlcCQya4PyCgyjSzULRbrDGSQ72QrMsewS8ywvD+EGste3DkZa2o5Qv1S9Tay
+	 Yn6u8G+MoltXLnejptIMiCV/tUN3NR4mTdpFJQEzM3Xrw7zST2bo6ssl17AXGWVwg02cj
+	 1wrs1j9A0qfzftdWTaNEY4P+IZGut+TTIp+bf3qqyZNs9cy9GknHB2qb12hJ5vo/kIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997649;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=s+9Na8WDLoIQ4RZjOx1L6fmbvtPYZC1NN4QuH1QUgLo=;
+	b=1YfkvBU2ApM50CmzfRtWEMxeJT9UX79wGz61RYyLERoiUYnahKvQU/hEIahTpSZeTyxr
+	 JQiqbomyh9iqxQtoftpNP/AgVseI4rtvnqANDXNk/3EPo6VBHo3oxmlTyT6wvD486WPMJ
+	 FLm1UwpUjo4iv9LuEh5+ac0kCC4aQQkPs6IZweFK8Lihc1UlO6O5Vczud1MzMaHnoUy2B
+	 DzLwioErBIjUytPpiEj9r7FY3r6dSO/hoMkTf2mpI+uoIjlfRaLKJOer+JnZzDQlI4kEU
+	 H1DW8OdZxr9hKLGMXgKlryySd96v3pK6NHVW7Vcvh7kD3iVl9Qkmw3MuztaQfdLtvWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjc7IDWl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72243606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A9F606A327;
+	Mon, 30 Nov 2026 00:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/YySyl2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14ED41F0089C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:10:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjc7IDWl
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795997649;
+	b=IpkpsM2ZYpkGDMHMsM8sZA48nNhS/UBES4ZUin8kJBff3/RndiqQkieL76/UWQonaZ8n
+	 weOepBGFiFoT3XjhXVQJocy6F0Q9PFMCJJ757xr4Id+io3mDwIwdhTwUO0Kgb1luxt+In
+	 pWaj4a3E44/E6hzJ3khiIMxXs1qGZnhkjHrIjYOtNVpraYWEkC1OsuxvHQktyyUdWbhuw
+	 BQQ9XaWtXn409HkKfI5YDd+KcjbLAIZ06qe7lCD41r3/dCY4CrlL3jTlU/xfWj+UvIyFT
+	 YJnj3/wXJEnS9uFIntBjYreZULvnuYN+JITqsD0AjSEzwg1lF97Zm0nAh0FTsbyPnng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795997649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=s+9Na8WDLoIQ4RZjOx1L6fmbvtPYZC1NN4QuH1QUgLo=;
+	b=Q7bkMqh2UMIirPbPPo3EjPGqoV3NI9NM7Xn4YFgcHVP25JJ2E5/yMhGE0bCnUUWA0Ivf
+	 ISE5AD/NOaS2lsQVjIvRKVTqquFdnUlyZC9BVV9Siypjgy/VTYNumjrQAroSNx6LjD23V
+	 ScGyXnSPSxjChpRP91iK5GiYj+rP9zPBWSKZfATPoCVcuuRlOYOcwYklWf1BAvD/5Oji2
+	 KyN6CDnweNOrgXUdoW3cP5njE11gnqGARZnDefktd+XmlkjeDguR3/DkS6Ne6KmSvEn4L
+	 8pXPutccdk5mnrrXhUlIH/0dXlqSaumsIkvhDUWHtLaGJEkeeMFm5KC4jgQaiXw+kqA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 139E51F00919;
+	Mon, 30 Nov 2026 00:14:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997400;
-	bh=4GWhJY/PxIamlI1HZ3Arip3kLsDzMJpo15xqNozbozQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W/YySyl2Jwzr3McK4+uUzGNWIEKPZZyG5yzKn5cPNPcDXVSu3hGIFp1PLaLAv81Fg
-	 SCP8WicUGvdkE56wz1AoknUx7ttdnF0lUTDiMNWPO5Bxb6jrX84/CHrzWJAhaLit18
-	 yUoiRk4ZsN7fIF0hMVYWrqf6xqEte+c58FHryT8LHUf5UHtf43DlqxHKsrxD1jDlrF
-	 KBYHhCdYmkdzAsCu8OY2/K5t5jKySTg1fFwJTf7c/z3LwTGtxL2RfWtwlJXyKqRe0X
-	 4MEKwTC33uOdZEpsaml5tdzPZFTENQxeX0pL6SP3Lp32yxB6+Eikz4m4hYY0hB4x7C
-	 T9QC1N2ogYgAw==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c31cdbeec9so3937283e87.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:09:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFRZ1Z1YrRCERzK53Q7pVGBo75K1VPeI1jdysKPuVoTNsOBrLbXBmsfuGaiKDQW6OBkLkZZAiMjGXA75pM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8s3KdjnwQ/nVZ3iaHE/ZJp/1keuSvcfPHJ14C2aLBvHPCZaCeX
-	kGE/WsAv2HtHIgc0GxEnIDrHyPAGBpcK4y8Z3/amoZFJC0KagkKBbCDn0VN2+34+/qydFaWUgdB
-	IRnq/+uBhwnzCv87hcOHjN12Ky3sXyz4=
-X-Received: by 2002:a05:6512:2312:b0:5c1:4fda:a97a with SMTP id
- 2adb3069b0e04-5c1bc7cf9d7mr8534574e87.24.1795997398733; Sun, 29 Nov 2026
- 16:09:58 -0800 (PST)
+	s=k20260515; t=1795997649;
+	bh=s+9Na8WDLoIQ4RZjOx1L6fmbvtPYZC1NN4QuH1QUgLo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hjc7IDWl99b8jOb1G2tYNzGDad2p2dMX5grhlq4F2Z/9SLF8S6rVMWc5SehWEiYl+
+	 vVXm72INC+/H0QOJ7e48QBFBxK22rWXUa6T7o7PCudm7M/RcKIvTEOXhCeqNrRk6Y6
+	 vv10QrUkpMsPqdR1lCT9Rd97YT+bqheumTTjfcPoN4ilF/BiQTWJkja34tsyJqesFh
+	 Bdk+fCROnqxHeph8RQnpc9JnqvIuHiwRbY2bRTK5cBgu7YRblvV0YU2WLpzQi+kDyb
+	 qFMBsijwmNSmHaXlpR3dvK1uBzXwXR2xLBWGbR9J5TRdk8ZgK5aUIQDqn+rr9twfTL
+	 nU8hADlvmdU2w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 971864E5FA;
+	Mon, 30 Nov 2026 00:13:59 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Mon, 30 Nov 2026 01:13:49 +0100
+Subject: [PATCH v8 2/9] dt-bindings: mfd: qcom,spmi-pmic: Allow the PMI8998
+ haptics child node
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,44 +83,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117214141.3826637-1-orgads@gmail.com>
-In-Reply-To: <20261117214141.3826637-1-orgads@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 01:09:46 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
-X-Gm-Features: Aa3M54pAkBBNJFhqi4D392X6gKmfc5E-NNPr0K8s288KqTJNnYYr-hVGvNeHCz4
-Message-ID: <CAD++jLm9jg80-W+OFZwEwzG289mS+s-_MbVy+DqBFDqCwWbibg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/4] mtd: point() for cfi_cmdset_0002, on simple maps only
-To: Orgad Shaneh <orgads@gmail.com>
-Cc: miquel.raynal@bootlin.com, richard@nod.at, vigneshr@ti.com, 
-	tsbogend@alpha.franken.de, linux-mtd@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, kaloz@kernel.org, 
-	ulli.kroll@googlemail.com, john@phrozen.org, nico@fluxnic.net, 
-	dwmw2@infradead.org, corbet@lwn.net, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-qcom-pmi8998-haptics-v8-2-a64ecd72d3bb@ixit.cz>
+References: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+In-Reply-To: <20261130-qcom-pmi8998-haptics-v8-0-a64ecd72d3bb@ixit.cz>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ David Heidelberg <david@ixit.cz>
+Cc: David Collins <david.collins@oss.qualcomm.com>, 
+ Subbaraman Narayanamurthy <subbaraman.narayanamurthy@oss.qualcomm.com>, 
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
+ Fenglin Wu <fenglin.wu@oss.qualcomm.com>, 
+ Casey Connolly <casey@connolly.tech>, linux-arm-msm@vger.kernel.org, 
+ linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev, 
+ phone-devel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1348; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=iHpDHn7lPwampnx4gsZVhykCCDefIKrxqc/WqJwAP6M=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrDL/FvbfO41rH/dmsLzX933Ky3OwFqi5haTOJB
+ 5unpaphvg+JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCawy/xQAKCRBgAj/E00kg
+ cpTiD/0dr2YKcrfXioP8i8ozojsQcDJjRxW0LBNzFMaMdR/8crg7B14AZjybyoBisFs3ZsfHo7m
+ 8jujIJOccVNqg/VK/3yw7qkcl6/9XggjVSE3JE2GJ6d4l/0N3SaV2rMAc28QyQ9i95Ktnu//USP
+ EhOAAtA4h0aPdacphte+p6hLs3WVoVrY6jg+pxxFqwaubPL6kVsFC9H1EP98PEDuGFEg+vgrorM
+ XlWKGj47H1HT3GrPoaV7bzdrhQN1GZzjnEl0N5aUBC8lzdaHyQLZlrxS39MNUvFSR6x0EbP/3O/
+ zwZMISma+ZWl0H8J1/vyw7izQ2VWlc3Bgw5RfD3G/d7lGCZGX3Eus/CgqajymjoLlQIfzhqt3s9
+ lba7q/uZDuMDFsWVkNNFqLnbQuO0QmSJU7StOg8bY4950t3YXxfUxpq/J3g05GvmT8vPdC22mAk
+ O6bt3rUErBqL5V0jaIpTGdeuh97VyUnto5z3Y+zOZK9rDiTGDeX7mG68RgB3FxFFQOvCN6GlHYX
+ uZSi+lhW0zrCfQlf36GSpenv7xHD1wS0QWHtF5yGbemOmHuhoc+12tUWZSAgLY+RuvKY7YBRdxC
+ TRXvczUt+x6ofib+aaZIjJaAgIOnRlaIZN1xrLE80dQUjcej9GqzdkqVVZV7mNR83f9mW4zQ1/N
+ OCVTTKIEvkKjrsQ==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
+Content-Transfer-Encoding: 7bit
 
-On Tue, Nov 17, 2026 at 10:41=E2=80=AFPM Orgad Shaneh <orgads@gmail.com> wr=
-ote:
+From: David Heidelberg <david@ixit.cz>
 
-> jffs2 scans a flash in place through mtd_point() when the chip driver
-> offers it, and copies every used eraseblock otherwise. cfi_cmdset_0002
-> has no point(), so an Octeon CN6635 board with a 100 MB jffs2
-> partition on an 8-bit M29EW spends 15-30 s mounting it at every boot.
->
-> 1/4 lets point() through only for maps read through the simple
-> accessors; cfi_cmdset_0001, lpddr, map_ram and map_rom point today at
-> maps whose own accessors swap bytes, switch pins or lock the bus.
-> 2/4 adds point() to cfi_cmdset_0002 behind that gate.
-> 3/4 gives each Octeon flash device its own map.
-> 4/4 lets that map use the simple accessors when no eMMC shares the
-> boot bus. 3/4 and 4/4 build alone, but 4/4 only pays off with 1/4 and
-> 2/4, so taking all four through mtd with an ack from Thomas seems
-> simplest.
+The haptics child node currently validates only against the
+qcom,spmi-haptics schema. Let it also match qcom,pmi8998-haptics.yaml,
+which describes the older haptics module in PMI8998 with a different
+register layout.
 
-I guess I should test this on the ixp4xx but don't have time right
-now, the patches seem sound so:
-Acked-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Yours,
-Linus Walleij
+diff --git a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+index 7a889d8883835..3ed0e69e43ad2 100644
+--- a/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
++++ b/Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml
+@@ -166,17 +166,19 @@ patternProperties:
+       - $ref: /schemas/power/supply/qcom,pmi8998-charger.yaml#
+ 
+   "gpio@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/pinctrl/qcom,pmic-gpio.yaml#
+ 
+   "^haptics@[0-9a-f]+$":
+     type: object
+-    $ref: /schemas/input/qcom,spmi-haptics.yaml#
++    oneOf:
++      - $ref: /schemas/input/qcom,pmi8998-haptics.yaml#
++      - $ref: /schemas/input/qcom,spmi-haptics.yaml#
+ 
+   "^led-controller@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/leds/qcom,spmi-flash-led.yaml#
+ 
+   "^nvram@[0-9a-f]+$":
+     type: object
+     $ref: /schemas/nvmem/qcom,spmi-sdam.yaml#
+
+-- 
+2.55.0
+
+
