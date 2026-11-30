@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069144;
-	b=beTxX8yoAk4Ztpp2jX2NVs1OxS/ifEZCnVJZm4I/k4vX7POeMt/4DjAqSohmESJUAxq9
-	 XTE5AdX+VePUHdZd1/reJ8ezoAj3N5DFDHK6wcbTKo9kHz9AhEIb5y2zZcACxgJ13NXQ6
-	 46CfRdJwNqCcWtYB9FEWmadcrfqHp8ociuZXH5Kiyg+lM25Qvyxk7gJEM/R+62wgvKCtF
-	 9cR89tck2tP7J1gVlW/RiQJMagcZHxe6u+QgB6Ef1AbZrwWAHzYeOhZIo7qAHOICk5Oj8
-	 KS5WN6aqgEFbaE2EUtx3expXR4eqUiUqr7kZn8ZhfiD+/4jXsdTIQGrcmo1ldWTxZMg==
+	t=1796069147;
+	b=5CQUkXKvUDze2bIQfoSFykVaaek9QY44sv2rpwcdDbN0q7mZU18GFmYI6YiOllRoD5do
+	 eTSf9W/8RAechbjBrjiwpcDnx5PMiy5U1Gzqfs/ZcccF1+cLtlpozijZY+papSjgK9FRL
+	 KsFE9sClo3ZYuPbJzyLQ9OMiv6RhbC6oO1Y9Tp2NGtetnHd+ejfKgsX7XrZVaIifHQ3Cc
+	 ZuKx1+Xy/sdwNchzTYi27TiNACESb5OA9Po6yTLPJ3+MKvrPDO19GvI8MsQL5m7Yd4Ly6
+	 Mb0h347EuLL8onNzIDCFvERTIbv5jxl7Jf1R78RKyrpdFp5DakL3EWVjiUxuw1cpgPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069144;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jMB+m3DDrnNthyn5KkDikAG8QnaIax1ytkSmr/UdZzE=;
-	b=w2KKBIlvqmOTPhWFhjzyKPRYoT7LuVCiAv+85FBk8EvPfbF6JN3AtrGmq/d6KNrSwbEm
-	 GJ2UgxBOLUdgd7zl7KqtQ/xHu4hmFhUhZWOrw0wAnB8qaAbtzJJtNN0cTj1jNfunRsn+2
-	 eZbdLzbDATv1xacUl+qzQR8YeL9xxS2BZsRQk1LoR0KPHKSd6EGaoqwsgezXBqTpgf2xZ
-	 NoDCfrR7w5DAwqEdCwizzUtgDKTN3vIZdKzyV8lmyLEzsZf7vkWwt+HcwYvQu3iVxbfRW
-	 i1Ko6Y7STA/0SuCxQlprfwyaAnPGdD5J6e3KGIktlivY0hjhhpbk8feacD4mwkyGpuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069147;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
+	b=YBD9Wn34APTWRTswVBXp2ibetEgYMMFrp3WLXmbBup1OHlv2FpZd5IoDDbJp/zEKTB4B
+	 6gPd4L4WwJUQ/SlwV2KZt0YebCkpxb7LktXXdqOwj/0Ie+ItWdIMH481LBDy7v369Ri5t
+	 AFGIkvwbBGs4hBnWyzJVlfS39TIJ0d3Y/6Z27Po1H3scvWHoj2gemBqQCLs2q3Y9WUnQL
+	 0RtgCB0MNf5zDlyjUqp5BjkYK4VViFE4Q/U5nj0RiR/o8Ix6AfEp7ttxoXnf3uoYZKagZ
+	 gE/GqB4MigHBbzJn33pcKtaO8CVtTD/Ee4x2VF/DBm5wb1emzPDxIsmZCOd0lbWA73Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fYFKqbpL;
-	arc=none smtp.remote-ip=95.215.58.60
-Received: from mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OraGCdNK;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB6E606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAB6E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6FB606A33B
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6FB606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fYFKqbpL
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cWEnYVSHbvdmQu86yvcwqqPsPiR/WIJmhDne9jebVPE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796069140; v=1; x=1796673940;
- b=fYFKqbpLgpeaJXxJzlEU4HbKuGpeDAtXofeRMNTxycdT69Ah6kQVExOwbk58I8I9H9r6rRl5
- VdqF3YCGLaErFvLknqCW8AG6u4Oq5FJZW0+0fuXtU2KLFS8WmWP831jgtxwBTVscNfaV1Z3mZzp
- 9eVb24tQ38R+P1beyWzhkU6g=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3475e92e0927e5d4;
-	Mon, 30 Nov 2026 20:05:33 +0000
-X-Mizu-Trace-ID: 3475e92e0927e5d4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev>
-Date: Mon, 30 Nov 2026 20:05:32 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OraGCdNK
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so100379a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:05:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796069146; x=1796673946; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
+        b=OraGCdNKGoY+/FKseQ4nMrr2Z/wp9o2Z15HbocobNHzckx2OlUGmvtYhEFURanpQUh
+         pkdi77t40ZzTQvfSqXJlOs4qItIrGcDnlWL1E+2/T0fYRPS4k8hgf1lVsE5OUz6Q3pYQ
+         awoSIOARt2GFFMWQVUjodRNkB1QlZ2haMwEKVRYJ6S+LdmzN4ln86lnBylhSQwWANKgo
+         E6GKMLjK2UR5eimWT0Yc8Au0TCc5eZZEsPIIYRm4xsPp3lFBJf47dZFG3jfEYzpqn4VA
+         9mygUHH6WS1HcSo3dgJ8WigLS3Qy52OI8n8mzZ0G4EMs2hUsSf67924b7jDeVjtHZgkC
+         brJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796069146; x=1796673946;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c3Bkkc5v2+XRPQRqNJmKCgoeNP2qKFd/67oN+wsQOEM=;
+        b=D/NcUAtBChXD0u+b7PUHkqx0YGSSePNNGriwGZ3iiOqcJv88JUKt980dXTxtaQnW7z
+         +Oi2QGjrldPoTnUG9tWVyqeKDo9pvOhKmZNA4DjENViDrQDyrA8Q9ifcIqA5g0OxiB63
+         4UTuYO1zXItZ0w3uibmx0HgsvCmecCuaNNHa+ajWxL7LnfFbUz3avO4Jastn5qJPAMtD
+         nYaQkPGb+5tND/WaPpj4zU0QAVQPMzaOuX5z29dmsUn8RZDskv5G/nDw23Xs2YSr6gyR
+         3/NQDnYqFW7bO6RsK9julxxZctdpHMmgGfvCzl3mR2RmyG/xbcjXRKHq1QEDVB2wIdOC
+         +iwA==
+X-Forwarded-Encrypted: i=1; AL+hErHyENx71pHAyWLsNzS0mSJav0JqOOkNY4wIlkxlYF47XqpD4nBEbajZFCKQdulH0g1o/4bCTVniZcS36Gs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81RRBbRIYLOwHOTPEZqroK2LV6b6POEXZyJgcfdwUOyvI/6WdA
+	bPIGlwBdoCAI5zPIfj3AN40Z6tjVuwlazxCoFD5DeK4ZmVREZmDPBpWb
+X-Gm-Gg: AZFdTZcMm/LB2rRlURAZxiFZmDcG791kZ79I8bLu2gjXzlltqm4GAZhZiQCpVM5u20t
+	JidlMhyJazoQMrWJ53llEfrtGyImb7ZzXGaDaaeE5gaJxaOfPIGj4HKuJxnG/KuXKhV1Yy0fQHu
+	Cm3uHOkDiX3tmrp1+VPMru9WavN9vpkJcAi+vGb5Lh4uGsq4IFHX8F4Yf4bjTSy8n+IlO7AOfro
+	fz+FXF9QnPUfIm9kT3j/xNeGFe7NenPqqQ+LsiwUURhJIWZ3DEvj6+7eQTwu/ZYcLdrXO+rOdI+
+	GoBts8PCXN99QukuOI9Uee535ZAbaqBkE8JV5yhS+NqXZ9829Se1/FnZIfEkxlfh+TU32a1aWdz
+	b4Io3LW7NBPZUkommEaAVq7tlNyuqUCjDQ+8P3JpelN3Nw/TeGY5UqqbIwlE7VTySLfa435/V56
+	4J4HYCEUOWiP0m5iWqoHTbmcLpaI7NB+Rokdsw14uY0kOUELuBH5XTkA9V+Rbx2dBhnS8dMY1YZ
+	Vf1mGd26VeaEAJ7E2547xzy03I0JBBG++PF6uqTKE9+H5YfEJu3Crk2fuRR0tHEn0FAmc1DSh3h
+	PwjGTYzbx6aTDlUvDrh9Z0OH/GXawLa8+dR00/qes/98/vGUnnJODKDzm3iUYtVmOBBGOg==
+X-Received: by 2002:a17:90b:3d92:b0:3ad:7f4d:2839 with SMTP id 98e67ed59e1d1-3b41c8e0602mr21267116a91.14.1796069146222;
+        Mon, 30 Nov 2026 12:05:46 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40578dca0sm57150845a91.2.2026.11.30.12.05.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:05:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 12:05:41 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: wyibo6109@gmail.com, linux-input@vger.kernel.org, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 1/2] dt-bindings: input: add OnePlus pogo-pin keyboard
+Message-ID: <aw3Wy0B5m1J0Fje7@google.com>
+References: <20261128081835.366128-1-wyibo6109@gmail.com>
+ <20261128081835.366128-2-wyibo6109@gmail.com>
+ <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,306 +99,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from
- kvm_mmu_cache_min_pages()
-To: Leonardo Bras <leo.bras@arm.com>
-Cc: ljs@kernel.org, maz@kernel.org, oupton@kernel.org, fuad.tabba@linux.dev,
- joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com,
- yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org,
- mark.rutland@arm.com, kvmarm@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com,
- rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
-References: <20261130143039.867874-1-usama.arif@linux.dev>
- <aw2VqAAs4yhdeqY7@LeoBrasDK> <73b7f0a4-9cee-4fad-ae61-667dafd035f9@linux.dev>
- <aw3AnC5-mg-do28R@LeoBrasDK>
-Content-Language: en-US
-From: Usama Arif <usama.arif@linux.dev>
-In-Reply-To: <aw3AnC5-mg-do28R@LeoBrasDK>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-labradoodle-of-absolute-glee-d93f8c@quoll>
 
-
-
-On 30/11/2026 10:29, Leonardo Bras wrote:
-> On Mon, Nov 30, 2026 at 05:31:19PM +0000, Usama Arif wrote:
->>
->>
->> On 30/11/2026 07:26, Leonardo Bras wrote:
->>> On Mon, Nov 30, 2026 at 06:30:39AM -0800, Usama Arif wrote:
->>>> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
->>>> fault that may need new tables refills the vCPU's memcache to
->>>> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
->>>> one table per level below the preallocated root, which is
->>>> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
->>>> frees the memcache, so whatever a refill leaves unused stays allocated:
->>>> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
->>>> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
->>>> 25 MiB of stage-2 tables in use.
->>>>
->>>> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
->>>> VM's stage-2s instead,
->>>
->>> Why 2? New heuristic to replace the current one? :P
->>>
->>> But really, do you have any performance numbers for 1, 2 and 4+ worst-case 
->>> block split maps? That would be good to have as a reason for picking a 
->>> multiplier.
->>>
->>
->> 2 is the smallest multiple that does what Marc asked for on v1, a
->> capacity that covers more than one mapping per top-up [1].
->>
->> I put numbers in the commit message below and in [2] for using 
->> a fixed value of 40 vs 2 x kvm_mmu_cache_min_pages() and didnt see a
->> regression so didnt see a reason to test other multipliers, as that would
->> just be wasting memory without any performance benefits?
+On Sun, Nov 29, 2026 at 11:57:37AM +0100, Krzysztof Kozlowski wrote:
+> On Sat, Nov 28, 2026 at 02:18:34AM -0600, wyibo6109@gmail.com wrote:
+> > From: Yibo Wang <wyibo6109@gmail.com>
+> > 
+> > Binding for the OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin
+> > smart keyboards, built around a Tinno keyboard MCU and attached to a
+> > tablet UART.  Describes the supply, TX-gate and wake GPIOs, with a
+> > MAINTAINERS entry.
+> > 
+> > The compatible names the tablet project the pogo port belongs to
+> > (caihong, erhai or iceland), which pins the keyboard generation and
+> > with it the protocol extensions the host may use: the 0x3A general
+> > sub-commands grew over time, from the caihong (sm8650 era) keyboards
+> > with neither wake notification nor backlight, through erhai (sm8750
+> > era, wake notification) to iceland (sm8850 era, keyboard backlight).
+> > 
+> > The keyboard is a fixed physical device, so the touchpad geometry and
+> > the product names are per-project constants and live in the driver.
+> > 
+> > The binding documentation was prepared with the assistance of an LLM;
+> > the technical content was reviewed, adjusted and validated by the
+> > author.
 > 
-> You tested for 2x, I asked if you also tested 1x, 2x, 4x, and so on.
-
-Ah sorry, maybe I am confused.
-
-So the reason I am saying I only did 2x is because Marc asked for a capacity
-that covers more than one map per top-up (so that ruled out 1x),
-and using 2x didnt show any regression for block splitting and faults,
-so I didnt see a reason to test for 4x as thats just allocating more memory
-without any benefits.
-
+> This goes to the changelog
 > 
-> I am not 100% sure Marc asked for a multiple like that, but even if it was, 
-
-Ah no not at all, Marc just said he wants more than one map per top-up.
-
-2x was something I did. I asked if 2x made sense in [1].
-
-
-> he seems to be worried about performance on block splitting and re-faulting 
-> (as you tested). Having 1x, 2x and 4x at least would help us better 
-> understand the kind of impact that would have.
 > 
-
-Sure! I have attached it below.
-
->>
->>>> so that each refill covers at least two
->>>> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
->>>> stage-2s, and a memcache's capacity can't change once used, so record
->>>> the largest value as each stage-2 is initialised. The VM's stage-2 is
->>>> set up at VM creation and the first shadow stage-2s by the first
->>>> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
->>>> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
->>>> the same capacity, so arm64 no longer uses the value of
->>>> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
->>>>
->>>> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
->>>> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
->>>> host above and on a production host also running 101 VMs with 4 vCPUs
->>>> each, both with 64 KiB pages and 48-bit IPA VMs:
->>>>
->>>>                      memcaches                saved
->>>>                      before      after
->>>>   host above         986 MiB     81 MiB       905 MiB
->>>>   production host    869 MiB     <= 101 MiB   >= 768 MiB
->>>>
->>>> A memcache now refills at most once every two tables, as a capacity of
->>>> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
->>>> for the median vCPU, one VM at a time:	
->>>>
->>>>                                         40           4
->>>>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
->>>>   1G block split, then refaulted        2.7-2.8 us   2.8 us
->>>>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
->>>>
->>>
->>> Would be nice to have numbers for 16k and 64k as well, as longer tables 
->>> may just in case longer tables have different impact. If you run them, 
->>> please share the numbers for the whole operation, instead of a per-fault 
->>> version, as well as which code you used to test this, so people can 
->>> reproduce if they want. 
->>>
->>
->> I tested above with 4K, 16K and 64K base pages and the numbers are
->> similar, i.e. no regression found.
->>
->> Full disclosure, the benchmark was generated by LLM and I didn't
->> want to put LLM crap in reply, but I can share the raw results and
->> benchmark if you would like.
+> > 
+> > Assisted-by: Z.ai:GLM-5.3
 > 
-> I think it's now even more important that we see the tests, as the 
-> LLM-generated one could be measuring stuff wrong.
+> Drop
 > 
-> Also, the results are important, mainly if they are composed with the 
-> multiplier in the previous comment.  
+> > Signed-off-by: Yibo Wang <wyibo6109@gmail.com>
+> > ---
+> >  .../bindings/input/oneplus,pogo-keyboard.yaml | 70 +++++++++++++++++++
+> >  MAINTAINERS                                   |  6 ++
+> >  2 files changed, 76 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+> > 
+> > diff --git a/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+> > new file mode 100644
+> > index 0000000000..e76e82ea6a
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/input/oneplus,pogo-keyboard.yaml
+> > @@ -0,0 +1,70 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +# Copyright (c) 2026 Yibo Wang <wyibo6109@gmail.com>
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/input/oneplus,pogo-keyboard.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: OnePlus / OPPO Pad pogo-pin smart keyboard
+> > +
+> > +maintainers:
+> > +  - Yibo Wang <wyibo6109@gmail.com>
+> > +
+> > +description:
+> > +  The OnePlus Pad 3 Pro / Pad 4 and OPPO Pad 5 Pro pogo-pin smart
+> > +  keyboards, built around a Tinno keyboard MCU.  The keyboard is
+> > +  attached to a tablet UART and speaks a framed half-duplex protocol
+> > +  over a shared single wire; host transmission is gated onto the wire
+> > +  by a PMIC GPIO for the duration of a frame.  It provides a keyboard
+> > +  matrix, a touchpad and a keyboard backlight.
+> > +
+> > +allOf:
+> > +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
+> > +
+> > +properties:
+> > +  compatible:
+> > +    description: |
 > 
-
-Sure, the tests are at [2] and [3]. You need [4] if you want to iterate
-quickly.
-
-I ran them on one Grace host (72 CPU). The minimum is the 3 pages with
-4K and 2 with 16K and 64K, so the capacities are:
-
-               40    4x    2x    1x
-  4K           40    12     6     3
-  16K, 64K     40     8     4     2
-
-Each run creates 16 VMs with 4 vCPUs, one VM at a time. Each vCPU times
-its KVM_RUN with CLOCK_MONOTONIC until the guest exits through MMIO at
-the end of the phase, and the programs check that every store landed.
-Each cell is the median of the 16 VMs, given as the range over 3 rounds.
-
-  split   kvmsplit. Each vCPU writes one page of every huge page in its
-          1 GiB share, so stage-2 maps them as blocks. Then dirty
-          logging is enabled (no eager splitting) and each vCPU writes
-          another page of every block, so each write splits a block and
-          allocates a table: 512 2M blocks per vCPU with 4K, 32 32M
-          blocks with 16K, 2 512M blocks with 64K. Time per VM: the
-          slowest vCPU's split.
-  sparse  kvmsparse. 8000 one-page memslots per vCPU, one last-level
-          table span apart, so every fault takes a table and the
-          memcache refills as often as it can. Time per VM: from the
-          first KVM_RUN to the last vCPU's exit.
-
-  ms per VM          40           4x           2x           1x
-  4K   split         2.59-2.82    2.60-2.68    2.60-2.66    2.65-2.68
-       sparse        31.4-32.5    30.4-31.5    30.2-31.9    30.3-32.1
-  16K  split         0.157-0.184  0.197-0.205  0.198-0.206  0.197-0.205
-       sparse        36.1-37.4    36.0-36.6    35.6-37.9    35.6-36.5
-  64K  split         0.025-0.026  0.026        0.026-0.027  0.028-0.029
-       sparse        51.9-52.3    50.2-51.6    49.8-50.8    50.4-52.4
-
-The capacity makes no difference beyond the noise, down to 1x.
-
-
->>
->>>> Suggested-by: Marc Zyngier <maz@kernel.org>
->>>> Signed-off-by: Usama Arif <usama.arif@linux.dev>
->>>> ---
->>>>  arch/arm64/include/asm/kvm_host.h |  2 ++
->>>>  arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
->>>>  2 files changed, 17 insertions(+), 4 deletions(-)
->>>>
->>>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
->>>> index 97332ffcb1300e..e96c6208686240 100644
->>>> --- a/arch/arm64/include/asm/kvm_host.h
->>>> +++ b/arch/arm64/include/asm/kvm_host.h
->>>> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
->>>>  
->>>>  struct kvm_arch {
->>>>  	struct kvm_s2_mmu mmu;
->>>> +	/* Capacity of the vCPU stage-2 memcaches */
->>>> +	int mmu_page_cache_capacity;
->>>
->>> Why add a new struct member here, if you could instead use your 
->>> (MULTIPLIER * kvm_mmu_cache_min_pages(mmu) when you need it?
->>>
->>> You are already calculating kvm_mmu_cache_min_pages() anyway, so it's just 
->>> one extra operation, see below...
->>
->> Because a memcache has to be topped up with the same capacity every
->> time, and with NV the vCPU's memcache is topped up for more than one
->> stage-2.
+> Do not need '|' unless you need to preserve formatting.
 > 
-> Ah, I see, the cache is the same based on a vcpu, and the S2_mmu depend on 
-> it being either the canonical mmu or a nested one. I had previously misread 
-> and thought that you were saving the capacity at the s2_mmu instead of 
-> kvm_arch.
+> > +      Names the tablet project the pogo port belongs to, which pins the
+> > +      keyboard generation and the protocol extensions the host may
+> > +      use: caihong (sm8650 era) supports neither the wake notification
+> > +      nor a backlight, erhai (sm8750 era) adds the wake notification,
+> > +      iceland (sm8850 era) adds the keyboard backlight.
+> > +    enum:
+> > +      - oneplus,caihong-pogo-keyboard
+> > +      - oneplus,erhai-pogo-keyboard
+> > +      - oneplus,iceland-pogo-keyboard
+> > +
+> > +  power-gpios:
+> > +    description:
+> > +      GPIO enabling the keyboard supply, held high while attached.
 > 
-> I still think there is a better way of doing this, maybe calculating the 
-> maximum levels a current pagesize could have.
-> 
-> Somethink like:
-> 	capacity = VTCR_EL2_SL0_TO_LVLS(0b10);
-> 
-> Since a guest never have a smaller pagesize, this could be safe, and ends 
-> up being compile-time as well.
-> 
+> powerdown-gpios, I guess
 
-Agree that a host-wide value would be nicer: it drops the struct member
-and the reasoning about when the shadow stage-2s are initialised, and
-it can be compile-time. SL0 = 0b10 isn't the deepest stage-2 with 16K
-pages, though: with LPA2 and a 52-bit IPA it has 4 levels (SL0 =
-0b11).
+Should it be a supply instead of GPIO? And then use "regulator-gpio".
 
-How about we size the cache for the deepest stage-2 KVM can
-create, the one for a 52-bit IPA? No stage-2 can be deeper: neither a
-VM's IPA nor the shadow stage-2s' can exceed kvm_ipa_limit, and
-kvm_ipa_limit is at most 52 bits.
+Thanks.
 
-Something like below maybe?
-
-diff -urN a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
---- a/arch/arm64/kvm/mmu.c	2026-11-17 16:28:54.000000000 -0800
-+++ b/arch/arm64/kvm/mmu.c	2026-11-30 11:39:13.490652336 -0800
-@@ -1289,6 +1289,9 @@
- 				    kvm_host_pa, mc);
- }
- 
-+/* Two maps on the deepest stage-2, which has a 52-bit IPA */
-+#define KVM_MMU_CACHE_CAPACITY	(2 * (stage2_pgtable_levels(52) - 1))
-+
- /**
-  * kvm_phys_addr_ioremap - map a device range to guest IPA
-  *
-@@ -1317,8 +1320,8 @@
- 	guest_ipa &= PAGE_MASK;
- 
- 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
--		ret = kvm_mmu_topup_memory_cache(&cache,
--						 kvm_mmu_cache_min_pages(mmu));
-+		ret = __kvm_mmu_topup_memory_cache(&cache, KVM_MMU_CACHE_CAPACITY,
-+						   kvm_mmu_cache_min_pages(mmu));
- 		if (ret)
- 			break;
- 
-@@ -1672,7 +1675,7 @@
- 	int min_pages = kvm_mmu_cache_min_pages(mmu);
- 
- 	if (!is_protected_kvm_enabled())
--		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-+		return __kvm_mmu_topup_memory_cache(memcache, KVM_MMU_CACHE_CAPACITY, min_pages);
- 
- 	return topup_hyp_memcache(memcache, min_pages);
- }
-
-That's 6 with 4K and 16K pages and 4 with 64K. VMs whose stage-2 has
-fewer levels keep a few more pages per vCPU than this current revision
-though.
-
-
-> [...]
->>
->> I tried your MULTIPLIER * min_pages version under QEMU with
->> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
->> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
->> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
->> fails with EIO.
-> 
-> Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
-> 4k-pagesize host?
-
-
-QEMU emulates the host. I don't have hardware with FEAT_NV2, so L0 is a
-4K kernel booted with kvm-arm.mode=nested in qemu-system-aarch64 with
-TCG (-cpu max, virtualization=on). Only the NV tests ran that way,
-the numbers above are from the Grace host.
-
-> 
-> Is it hitting with which value for MULTIPLIER?
-> Ah, you mean based in the version that multiplies  
-> kvm_mmu_cache_min_pages(), yeah, as I mentioned above, you were right in 
-> not using the min for that.
-
-Any multiplier hits it, because the VM's stage-2 and the
-shadow ones have different kvm_mmu_cache_min_pages(), 2 and 3 there.
-
-> 
-> Thanks!
-> Leo
-
-
-[1] https://lore.kernel.org/all/d2b6e735-a685-4e79-bb39-2fb75ebecd09@linux.dev/
-[2] https://gist.github.com/uarif1/8c52fd4c1fc6f82e8fb5eb1a1ff25411
-[3] https://gist.github.com/uarif1/43164a1c3767aefff38ab5ed558919e6
-[4] https://gist.github.com/uarif1/ca0edf254a28ca1b246a6054c40016e6
-
+-- 
+Dmitry
