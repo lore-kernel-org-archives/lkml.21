@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999404;
-	b=vUrz2GyrntuzV6jp6RDbra9EBD5d6vHDeDDiUtQkPzepUWNju0Jl++S4p66FDn0Uijrj
-	 5gMLJQR9idStxoNLLgwHyoKm7IbxDpz0PANOQcE5pc7XwFhcNYIgnpOyiGPXURyHLtvAJ
-	 G2SmPXctYLzPABPK5r94APk2tyvA8xw7Ksl15GxcrpddnU95UutO4g/4CZ73UjgzoBQpA
-	 BbXrI9QsUId654cSYKqL54jXg1NIKuSSKwDeD5wYmisybdaHIY6Cw2M784QnVplz0gc9p
-	 awTHP2I8BKu+wtaCZFebJRr+LTmz1STFcK8BaC8jne0tBX2xo3V0bOiqMSdQQVs7Ypg==
+	t=1795999507;
+	b=gG6BdobeofGedxs0WOq1c0YWCXuvqsB4dZ+j9psWMwuoakl48/CzqAgDbsWgGsmfR8uR
+	 NMjVhg5VCxcy2Evtbrzq4m83jr1HYufIwSlmmxiw1d5hIyMz3xMqdD3L0oasxioBmn1Zt
+	 PqbX5Ycd8/H3ly8j1jvZ5xh/WrjtHCTzXVL2QgUC3hHSz0kZikq5afYBghujyjzM61Czc
+	 uA3NQYxIdcK1gHZIDycy2has2OX3ca+SGqrTQhQBTKtfhJzllvyLAf4rMUcX9ysWO8kgR
+	 wgFBHv7uSE+Ob6YZmsTAUJFObrm9xkIUlk1G72hoZMGdMTDd22xg1vk6IWFt5yBaa3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999404;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AcMoryYGvEVyjFMCGb7YQdY6GGLPYVu5PnNVavKGtcE=;
-	b=m8Brb525vYmiiL8CdP692k0OQsfpitTpXyi/56MnGmpgMaG5nl2WyZJWiJg+ZU/YI6rP
-	 Ud/IJ0cB59F3UV5upmTjv77/JX+6brqxFxfeIfkYICs2TPrDRTEVi2lxcmKH8imTS40uG
-	 G1f+A1j7guMrX+bkbw0fgOyC4LRFX1qGvd9V96Q5hDrTS4PZCspQnCpj5Ghf8WqSckwrC
-	 0GAidKR1kQOKAJYb6DV8tm7+N7CYDsUIySR5wtURcgZd7f9KkbxIkQo/wp8NExiX8NRaJ
-	 6W0DSPCNHPHxTJ3WcntLBiRoWEDZT3aRjQm53i3YuKXWFBNM/EsxRLF0mfCjjcWE5RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999507;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7ZfUOQNC4z1S8dxXHuDGJDVSbgImipVZer5gxnPGdZY=;
+	b=5jSMDgqnJIDXA9hGyk87bCN6K1nUcGlEEZrfNdSi1F56jdX4I7ar6IowuQP3IyeWbOs5
+	 rniHzEFfKIc22QrovXiAxc8pxPreGr2PS4daXP7SBwalznc07D9RUh08HOJhCWi65gHvL
+	 VBGffG8eFl4OE4JToR43RFJR9tqBsbOhsl7ijY7ZvXXUbaifrzcMRH8yXe8OL7Gwf5Xg7
+	 vcyUDhTYHWRGfh7LqfMAFqR35QsKSza7l2vx3TmiG9VkAnkIF9XSR+fVga1ljq3P9qyO1
+	 O3rvPGDlNqDPAapGASW9yhXno8Vc095MVOt8lmAUXOr64jm+mnCwOONzjlx+DlafiQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rxPBtIs2;
-	arc=none smtp.remote-ip=95.215.58.178
-Received: from mta1.migadu.com (out-178.mta1.migadu.com [95.215.58.178])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfV31+4D;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36536606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:43:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36536606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF2F606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AF2F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rxPBtIs2
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hOVuh+qkizzRy+rRaI/b90rElEWu6+c5TvsCoUaxxWM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795999400; v=1; x=1796604200;
- b=rxPBtIs2wFFCmPkcHiycQyAImCWLM0kKW0LUbYMFmAPEBBvt8QXVB0tAeXDGe5NOneG4b249
- pjH/KuwjRlAL1fw+QdiWEKZrO2+bMT7qH4ktTrFXPqIH+dVZI75uH3M1fbkss9WABe1lZ1o9fZf
- mvp5I40dUuUQ1pSiJK7l60Ng=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0e8d0ca8adc11d5e;
-	Mon, 30 Nov 2026 00:43:19 +0000
-X-Mizu-Trace-ID: 0e8d0ca8adc11d5e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <bf549398-4d4b-4944-8cb5-8f62c9939c85@linux.dev>
-Date: Mon, 30 Nov 2026 08:43:03 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IfV31+4D
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38190551625so18720391eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:45:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795999506; x=1796604306; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=7ZfUOQNC4z1S8dxXHuDGJDVSbgImipVZer5gxnPGdZY=;
+        b=IfV31+4DgqE6p10SXhpbyMXW5GkJQtAuLWJtqdZep2hZDHucdS62g+5m3JZ50P5yY1
+         psnOFP6w2D9qgf4GSFTyo2XFZNF5Ma7MXMoWSpCwsT7M5drgtL+IVI4OF4Ii3UAZ5ZRk
+         mXnaeKRT9i625EWm4T4zg3gCtrsYd89Goh0RzK/uBF/c6rhKm95KzigIbEHuHYiuen1K
+         5AK4CpbFxzg0hZ2fGjMCIoM9FWivTd2OPRMe9mpGJi1utDyDtN0vNM7hK+7CODZHrCJc
+         ToLDItLthpt8dGUQ51BLSr3N2NenYGRs3eMArRqePopslJpLnq1x5UBqxlVVrHsQ527n
+         UTbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795999506; x=1796604306;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7ZfUOQNC4z1S8dxXHuDGJDVSbgImipVZer5gxnPGdZY=;
+        b=BceZXiM1T2IiCf3dCjTR19yX7ZJ35tnszTWCDIBhAx8BF5nXNgxKduFNluZvT1a9B/
+         ei7p+PZnSCgp1cy0sDAriSCkP+jQ76NyqnDRdf4hRoUAnP3LhejNPC1v/B+/hslvWndq
+         x8RyRfeMkm/bqgrTPFdoyJ0ljYDCXvbrkP5LUwjVTJjwbWQmtCwjaTnAlX4mbktyTVg2
+         iTV2slUrYSLbzWZjgM/4yBY12+UcaSgThAAIPHRA/A18o28dy6K0hMBjcCSai1a1Q7aQ
+         Qo2+VZ3QKoaoYvgh2DFDLfmP78qa8zDh4q+gfLcXnhoX1ys1SAwJqm0c6rj7wEBA5ANA
+         bubA==
+X-Forwarded-Encrypted: i=1; AL+hErGbTIpiYUL3EheUiWMgYHlgZYK7k4yQ3qxawxqobmF/Sf6uWsQtQT9ViXPVOzr/kzjcgQSMvvB6VDV9ZfA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xjOKVc0WoDCvSKfO/lE/ipDGkrh9IaTzg2KL28W/0hGugboDw
+	tdsFvz7UyQ5t/urcHdPorcp1tVVQNDgOHEpLO4DxwY204n/vGwA4T9aB
+X-Gm-Gg: AZFdTZfXNHTPGFY9J6OyXaT4I5UEyieQO/6arN102tEuFg99zPVNGoYapDT/IMk4LTH
+	u3YrziyvswSBJ2+6ilJtsDr9l44EJSJsZ4aYY2avvqvyY2uUo9Olx6tb+IT76cPcsORlNfx6NqT
+	F+/T6bVOEtSd2JWhsCXNQYq5uOSXdQN3B7M1YV17RO03quLRk8GG9xFebvAG22VH6DMKBB0M/he
+	eXgfap2Ab8cn/FSaXhOoZD1FnePcoMiNKH3lMdzOtoTlMMrtSJn5GcsbeEK+uRoGqtNVgieOerr
+	qaHPMiPep1Ty5v45lL70xb0TS+WGtBEHhwxAv1mMf8WP+Q49o5x3AcllqdqZ490eEmoFkASaJ9Y
+	H2YqgiAHmmKjUsg10g87dXx0XyJkEooajgtXJWPPCSSktEGJjJT0ZHPneDn95POfHUk9H5VwWE+
+	gMZAE0y7NynCTJmvIg6ejlzcP73WeoTdg9l9r+HUZWcTaPU003g4wNegWcvgEu522kN+ACmFzy+
+	fxbEBnZm7ERORKuy1ngcLCawWawoTTjZxPMW+wZp+uFB4er7EEHdi3ZFgl/3oZs9GvYKBvs9GQc
+	Ds3yvmrxkL+jrPi+UU7RMsvMTC3sMukFJf11klGtjYebY84BoweZhIzrStUT1ToGLk0=
+X-Received: by 2002:a05:693c:415c:20b0:386:f868:8caf with SMTP id 5a478bee46e88-386f8688d11mr6671143eec.8.1795999506423;
+        Sun, 29 Nov 2026 16:45:06 -0800 (PST)
+Received: from ehlo.thunderbird.net ([2804:2bf0:60e7:ae00:d35b:3044:ebeb:7d0c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm61951743eec.18.2026.11.29.16.45.04
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 16:45:05 -0800 (PST)
+Date: Sun, 29 Nov 2026 21:45:00 -0300
+From: Arnaldo Melo <arnaldo.melo@gmail.com>
+To: Namhyung Kim <namhyung@kernel.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>
+CC: Athira Rajeev <atrajeev@linux.ibm.com>, Ingo Molnar <mingo@kernel.org>,
+ Thomas Gleixner <tglx@linutronix.de>, James Clark <james.clark@linaro.org>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v13_00/19=5D_perf_coverage=3A_A_?=
+ =?US-ASCII?Q?harness_for_perf=2C_and_the_fixes_it_found?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <awyyY4BlXb8lOrWX@google.com>
+References: <20261125192312.34134-1-acme@kernel.org> <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com> <awxey0an0NZxalnu@phoenix2> <awyyY4BlXb8lOrWX@google.com>
+Message-ID: <E26EB089-ECC5-404F-99C7-47A6A60A781C@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,57 +104,358 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@linux.dev, Shawn Lin <shawn.lin@rock-chips.com>,
- Ulf Hansson <ulfh@kernel.org>, Jaehoon Chung <jh80.chung@samsung.com>,
- Marek Szyprowski <m.szyprowski@samsung.com>, linux-mmc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [PATCH 1/4] mmc: dw_mmc: add central watchdog and convert CTO
- onto it
-To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-References: <1787817486-137277-1-git-send-email-shawn.lin@rock-chips.com>
- <1787817486-137277-2-git-send-email-shawn.lin@rock-chips.com>
- <awRdY6Xw5scc5V7-@venus> <5b7318ff-b41e-45f6-8127-d42eab0dcb67@linux.dev>
- <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
-From: Shawn Lin <shawn.lin@linux.dev>
-In-Reply-To: <80B31457-E1F0-4FED-B0A6-AF331889D274@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Francesco,
 
-在 2026/11/29 星期日 17:41, Francesco Saverio Pavone 写道:
-> Hi Shawn,
-> 
-> Same warning here on a ROCK 5B+ (RK3588, fe2c0000.mmc, SDR104 at
-> 198 MHz), once or twice per boot, with plain v7.4-rc4 too.
-> 
-> The rest is from a tree with Collabora's rockchip-devel and local
-> patches on top; dw_mmc.c there is the mainline file.
-> 
-> I had a trace on one of these, in case the detail is useful. In the
-> one boot I traced, the CRC error comes 10 ms after the command, the
-> watchdog is re-armed and fires 15 ms later with MINTSTS empty, and
-> data-over shows up a few microseconds after the driver stops the DMA.
-> So it looks held back until the teardown, not lost.
-> 
-> As a local experiment I sent CMD19 through PIO instead of IDMAC, tuning
-> only. In two boots data-over arrived for all 284 tuning commands,
-> including the four that failed, and the watchdog never fired. PIO
-> changes the order of events too, so I would not read a cause into it.
-> 
-> I can test a patch if you send one.
-> 
 
-The CRC error case may come from the abort command which didn't
-disarm the watchdog. Could you help test the patch below:
+On November 29, 2026 8:16:51 PM GMT-03:00, Namhyung Kim <namhyung@kernel=
+=2Eorg> wrote:
+>On Sun, Nov 29, 2026 at 02:20:11PM -0300, Arnaldo Carvalho de Melo wrote:
+>> On Sun, Nov 29, 2026 at 04:32:33PM +0530, Athira Rajeev wrote:
+>> > > On 26 Nov 2026, at 12:52=E2=80=AFAM, Arnaldo Carvalho de Melo <acme=
+@kernel=2Eorg> wrote:
+>> > > On aarch64 (Raspberry Pi 4, Cortex-A72, clang 19), the full suite a=
+s
+>> > > root, run sequentially, measured 101119 of 232961 lines (43=2E41%),=
+ 75800
+>> > > of 171070 in tools/perf/ (44=2E31%), 142 passed, 133 subtests, 47 s=
+kipped,
+>> > > two timed out and one failed (130, the stat test; 17 now selects an
+>> > > absent CPU instead of an online one)=2E  The parallel test mode sta=
+rts
+>> > > every test at once and times out on the four cores, hence --sequent=
+ial
+>> > > and --timeout (18)=2E
+>>=20
+>> > Hi Arnaldo,
+>>=20
+>> Hi Athira,
+>> =20
+>> > Thanks for adding coverage support to perf=2E I tried this on powerpc=
+ and it
+>> > helps to see where the coverage gaps are=2E
+>>=20
+>> Excellent!
+>>=20
+>> > Steps and adding just snippet:
+>> =20
+>> > $ make -C tools/perf coverage-prep
+>> > $ make -C tools/perf coverage
+>> > $ make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+>> =20
+>> > Output of 'make -C tools/perf coverage':
+>> =20
+>> > warning: some tests failed, coverage is still collected
+>> > =3D=3D> Merging 1930 profile files (3=2E7G)
+>> > =3D=3D> Generating report
+>> > warning: 2 functions have mismatched data
+>> =20
+>> > Total: 93762 of 212725 lines covered (44=2E08%)
+>> > perf: 72088 of 152293 lines covered (47=2E34%)
+>> =20
+>> > Baseline saved: /root/perf-tools-next/tools/perf/cov/baseline=2Etxt
+>> =20
+>> > tools/perf (no tests/ or bench/), 100+ executable lines:
+>> > the 20 biggest uncovered gaps, start here when adding coverage tests=
+=2E
+>> > --all for every file: make -C tools/perf coverage-table COVERAGE_ARGS=
+=3D"=E2=80=94all=E2=80=9D
+>> >=20
+>> > =E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=90
+>> > =E2=94=82 File                                     =E2=94=82         =
+Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=94=82=
+         Coverage          =E2=94=82
+>> > =E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=A4
+>> > =E2=94=82 util/intel-pt=2Ec                          =E2=94=82       =
+ 0/3244 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   0=2E0% =E2=94=82         0/143 =E2=94=82 =
+=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91   0=2E0% =E2=94=82
+>> > =E2=94=82 util/intel-pt-decoder/intel-pt-decoder=2Ec =E2=94=82       =
+ 0/3208 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   0=2E0% =E2=94=82         0/119 =E2=94=82 =
+=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91   0=2E0% =E2=94=82
+>> > =E2=94=82 builtin-script=2Ec                         =E2=94=82      9=
+88/3221 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  30=2E7% =E2=94=82        40/124 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  32=2E3% =E2=94=82
+>> > =E2=94=82 builtin-sched=2Ec                          =E2=94=82     15=
+39/3737 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  41=2E2% =E2=94=82        61/141 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  43=2E3% =E2=94=82
+>> > =E2=94=82 util/auxtrace=2Ec                          =E2=94=82       =
+90/2035 =E2=94=82 =E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91   4=2E4% =E2=94=82        14/128 =E2=94=82 =
+=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  10=2E9% =E2=94=82
+>> > =E2=94=82 util/annotate=2Ec                          =E2=94=82      5=
+92/2348 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  25=2E2% =E2=94=82        49/125 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  39=2E2% =E2=94=82
+>> > =E2=94=82 builtin-trace=2Ec                          =E2=94=82     19=
+42/3659 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  53=2E1% =E2=94=82       135/198 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  68=2E2% =E2=94=82
+>> > =E2=94=82 util/sort=2Ec                              =E2=94=82      7=
+49/2427 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  30=2E9% =E2=94=82        70/246 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  28=2E5% =E2=94=82
+>> > =E2=94=82 util/session=2Ec                           =E2=94=82     10=
+38/2690 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  38=2E6% =E2=94=82        60/125 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  48=2E0% =E2=94=82
+>> > =E2=94=82 util/header=2Ec                            =E2=94=82     24=
+67/3941 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91=E2=96=91=E2=96=91  62=2E6% =E2=94=82       150/180 =E2=94=82 =
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=91=E2=96=91=E2=96=
+=91=E2=96=91  83=2E3% =E2=94=82
+>> =20
+>> > For coverage =E2=80=9Call=E2=80=9D
+>> =20
+>> > make -C tools/perf coverage-table COVERAGE_ARGS=3D"--all"
+>> > make: Entering directory '/root/perf-tools-next/tools/perf'
+>> > every tools/perf file, tests and benches included, most covered first=
+=2E
+>> >=20
+>> > =E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=AC=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=AC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=90
+>> > =E2=94=82 File                                          =E2=94=82    =
+     Lines =E2=94=82         Coverage          =E2=94=82         Funcs =E2=
+=94=82         Coverage          =E2=94=82
+>> > =E2=94=9C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=BC=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=BC=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
+=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
+=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
+=80=E2=94=80=E2=94=80=E2=94=80=E2=94=A4
+>> > =E2=94=82 builtin-version=2Ec                             =E2=94=82  =
+       12/12 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           2/2 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/bitmap=2Ec                                =E2=94=82  =
+       33/33 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           3/3 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/event_update=2Ec                          =E2=94=82  =
+       63/63 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           5/5 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/kmod-path=2Ec                             =E2=94=82  =
+     112/112 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           3/3 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/mem=2Ec                                   =E2=94=82  =
+       34/34 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           2/2 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/pe-file-parsing=2Ec                       =E2=94=82  =
+         4/4 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           1/1 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/pfm=2Ec                                   =E2=94=82  =
+         6/6 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           2/2 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/sdt=2Ec                                   =E2=94=82  =
+         4/4 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           1/1 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/subcmd-help=2Ec                           =E2=94=82  =
+       79/79 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           4/4 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/thread-map=2Ec                            =E2=94=82  =
+       86/86 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           4/4 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/thread-maps-share=2Ec                     =E2=94=82  =
+       47/47 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           1/1 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/util=2Ec                                  =E2=94=82  =
+       49/49 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           4/4 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/workloads/datasym=2Ec                     =E2=94=82  =
+       19/19 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           2/2 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 tests/workloads/inlineloop=2Ec                  =E2=94=82  =
+       26/26 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           5/5 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> > =E2=94=82 trace/beauty/fs_at_flags=2Ec                    =E2=94=82  =
+       22/22 =E2=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=
+=E2=96=88=E2=96=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82           4/4 =E2=
+=94=82 =E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=
+=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=88=E2=96=
+=88=E2=96=88=E2=96=88 100=2E0% =E2=94=82
+>> >=20
+>> >=20
+>> > Notes:
+>> > - The default table is ordered by uncovered lines, so on powerpc the
+>> > x86/arm-only files (intel-pt*, arm-spe, kvm) rank first at 0%=2E They
+>> > can't be exercised on this arch, so the useful targets here are
+>>=20
+>> I think we can have in the codebase simple perf=2Edata files with Intel
+>> pt, coresight records, sometimes we find problems that are relevant to
+>> the most plausible use case for those encodings when doing cross
+>> analysis=2E
+>>=20
+>> > builtin-script=2Ec, builtin-sched=2Ec, util/annotate=2Ec and util/sor=
+t=2Ec=2E
+>> > - --all sorts the other way (most covered first) and includes tests/
+>> > and bench/=2E
+>> >=20
+>> > Tested-by: Athira Rajeev <atrajeev@linux=2Eibm=2Ecom>
+>
+>Thanks for testing this=2E
+>
+>>=20
+>> there's another series posted that add more perf test tests, new ones
+>> and additions to existing ones eggs will most likely bump the code
+>> that's tested/covered in ppc64=2E
+>
+>Arnaldo, how do you want to process the series?  I'm not sure if they
+>are independent or not=2E
 
-https://lore.kernel.org/linux-mmc/20261123191703.179283-12-lee@kernel.org/
+The two series are independent, but I think we should merge the tested one=
+ first, this series that Athira tested and provided his tested-by tag=2E
 
-> LLM agents (OpenAI Codex and Hermes) wrote the trace code and ran the
-> boots on my board, and Claude helped write this mail. I checked the
-> numbers against the logs.
-> 
-> Francesco
+I hope the other one gets tested next, but IIRC there's some Sashiko comme=
+nts I need to address that I'm waiting a while to respond to=2E
 
+I have one more than depends on this coverage infrastructure that I'll sub=
+mit after this one is merged=2E
+
+Thanks,
+
+- Arnaldo 
