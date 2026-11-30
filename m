@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014049;
-	b=kRdtmg6yBSY8eqfrvL2W7RElDg57VZ2/PQ0Z33q8yBXnJpczBl4/hVczFFFi/imhd6Qn
-	 PNjrLc5Ovb1Lmp79GNe+ZKdjKiPgpWT9pj8qDkwBF95upVMySyOHk7DRj/m4/HASEOlj8
-	 PP6wNQqNE/Aonb8Xndd603br4DcYaVBAj+rZyMjRnVwqk1SyaHqGwkpV5RcypFborxvYz
-	 g6GXAjvHtq02cYUEX3uhWeTimJ0fDYzn+nQ9JYzPQxFYm8SoE7tBmhOdu1tAqt4M57Eak
-	 DC2WfmIiVq2PTkWeQE+j8IlvvwJox/0qh8vyqoDKZ1O1keYTeFNsgK+5JEw6/qUm2ww==
+	t=1796014156;
+	b=dL/NlfEiuoh+rBkx3J8KTWv6VkSJZFn4mV5lUtof644+DvSqpaLEWsHu+0eb/qE2XrIp
+	 dVvQFdGgZGELvFyxyghEF8NZmQol9SJ7Y6frAjm9Y9idiycEI7YEUStFz8zotkOrT4/eu
+	 zmqAz8OIH7fTpQ46kakwS5tV5mwdmGkH8NCK2J1NneFNUf6dzYI1AApAh2zxwYSuzbfL+
+	 O+86bLtT+oIZHNFfhwvUiXi8B26wiCVIU1j8r8fIatH/SyJr7A7eJyOFy93FbQtmRgPuI
+	 GSvIJ+zVlFddLngK9skRV2YWC2yP6DP+fTqjHHKB9WPGdukMC6JBmBzsQX7IVXEteeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014049;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=92vjNxn7OyQVpDLRUdycOOF5FPWIfmDBPZb49eJSwh0=;
-	b=A//OHbUIaITlJQisQmi7y7/ve2CNyuhC+FzzpFV41g51zYLOI8i9fBl093VOEub8F16z
-	 lPw9oCB/WGLqzWz2j5TTsCGB/FT5GkdOozIV9xlruv0iBNMaOb2xgdmUNFxff1cB1ho5z
-	 Z9Cc72Vt9Pf3NaRTtZ9KMnnLqlDt2rx/keHMKQCipkdPh29FyJPlWf9jZe3cUQo8Img24
-	 V1B2bJFChFBHjK9Z2HJ7K6XH7yTWr5NkGr6+Gb93Zk7YFk2RpfIcFB7SiioiXkW1wrRLH
-	 Z6AxHRXt0Dfw0Dvx9YKbJ9TPPtFl1DJig+pKwWKWcwr25JS6rQpIGQloVIygLq5amcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014156;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=tNCmmk/w/o+9V7fMvstgAguZqzpS+Cw95F9Yb6964LE=;
+	b=UVvhgk8WUenb7LMcIazFn3fXJ60fuLVqTbdZuP08Vd7olO1ioJsRLBXu0rlr9WFF7v0I
+	 x1VKh1+OMmXKvVrDYJ/fkmsXbOVZfOSxMAw4dYW1D/Ij5ACsuBpZrWsJzzj6HV83a5JfT
+	 dHPySmxjYrIsa8rHlwgIlJJD6WQq2AdW8R1WexPa4TGaWGxPDn+DqqfIHfqlrjqCVTJXF
+	 GtdDdzK8Lcy0WqGNmf+g9wOAlTgeMlR3P9JIcNXae3v63AVbLuP+GkzyTowN8dnITIuse
+	 CViF7znDxRfN/Mxq6EwCLfgpBDoAc9nYaLqNWkyVKS0e39AfB3sGEPn4oNmx+wDFqYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="n/SYjuI/";
-	arc=none smtp.remote-ip=91.218.175.91
-Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEr+okc7;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E891606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E891606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F6F606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:49:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3F6F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n/SYjuI/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XmRwlfhapukD3zXVNJpE1nLZ3UORTZ6T7R4Eo+bojSY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796014045; v=1; x=1796618845;
- b=n/SYjuI/2TuHDrIHWo/as6gNvhPU0ZT0Nm+zjVGxgElQmxip7Gop3t0PyU27tRvJa29JaV7+
- fHdUx5Jbprpb8Q2kEDS+76VDmEhjkJ7v/QowrW/F6tAKVjzmWWx+dMV0WNdjXmPl96hrygCbXs4
- sh+lKPyNzpNqU9jaFYRBe/Ao=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3d7f987855c6879b;
-	Mon, 30 Nov 2026 04:47:25 +0000
-X-Mizu-Trace-ID: 3d7f987855c6879b
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Mon, 30 Nov 2026 12:47:09 +0800
-Subject: [PATCH net-next v3] bonding: check XDP support before enslaving
- changes state
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aEr+okc7
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a9f9473029so7529809b3a.2
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:49:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796014155; x=1796618955; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tNCmmk/w/o+9V7fMvstgAguZqzpS+Cw95F9Yb6964LE=;
+        b=aEr+okc7WQW4/fX1knlQiZ59caeT9eqw8BUGj50ljE0bp2VHOnHj1++UgazAmswIbG
+         fy/dtoZ5jK8tSNILzYJR0zZRDvyVVGS2/VdU4BUgdVugxLei68+z4CICG6txIKPQwXpv
+         2H15jK7+ErUc7adJqqEtxccH9N1nNRUP05wuNTYiYnq/WOvlRLsD23vg4CBxDmgYhBW+
+         3V3GD6WEVhjGEcVZ+1/VMPCdkV9arNizYHWqwD0FpuZaoM9mtp0GF9ErgstsHKcMrxOP
+         k3VxS10pszr1XN4WtOc+ld3h4KxQieUPlOJ1p8hDRM+FRFDSP6hS0IH/QTPJ4A3ug8Z2
+         eyWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796014155; x=1796618955;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tNCmmk/w/o+9V7fMvstgAguZqzpS+Cw95F9Yb6964LE=;
+        b=ZdGCV0pKKAMN8PEj0LoctG3NbBU95NB0ApOjA8tHQNobsstBC+BPkpUSxKUwZRM1Nb
+         /BvG8S8sMkGKdpebnsWTanIKaMJ6Kl4dEyg1TmEabzbTDoUQ+aO+R9bIgcmJFVc768f/
+         9ifkPY3QlfG4KKhOClbN7ogeMfTmokp3rwia1QGChlD5u9gDtHftviW01T5MFFkWpxdr
+         HBG+FP0AMb4Z0GCLf37hzzYDavQsjsreS5ni0o3rapCnzmx6KHa95cMh5Y2NWbcz9r9G
+         tCFA/8mIExcm5vzz1lfudQHt1RhYN43ZRZT+rYssovlThGwxNj/7JFlyAPZaCsyCMKcE
+         sfIQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/if+uT5kofOfMJeunTjj7gqrSyGfAr5nYY+hMshcuUajFMHniq6xmUyoRwIDOodAFk75N1VHHp9sR8yw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pLugwSWPMygEGefKoeJU2vl5Q4yhEtHZfv/1fhAydIbnJaGCE
+	b68jr+8+zNLBifWgIxUeexDcvZgEOW5hklonI9rokh9QmBhXFVOyTzVg
+X-Gm-Gg: AZFdTZd1WrQbBYKm1yCUjm+yy7vXI2+vV9Vlxs4JPQOhog08IL4Em5My7fWUdFP0AtL
+	xr0pbNmdK7vPV6WBjkczarDs1xozuxfVt0iHzzUFmfjULxt6FJoulY5Lh4YLWgKTgEcdV++HzzR
+	Jj6OzewloCx+X3a4lWkzt0kgt9SXb3VUMaH2nrKy0+laTsmBsANOMWjEsdtZb/YbD/PspbVJBSY
+	X+KB9nzV7ijhzg00IofUSV5LVy33oZPcG6jyd3E+S6GEl1vTpDzYIJy7lMeDXiA4EsfknS4j7rQ
+	JKlaMuxIIV1u7hv6iOWXeQi4CXgeJMuivlw84gK89iV9oHdJ9GcSog1uSsMNogXnyDJ2fbvckwX
+	tG9ulgO6hHfolQ6z07lJE/0k9ENEoGhXuvUi3udjyoC9qh39WSEoNIAGw9kJToUfHbXQft/P7vj
+	tcqJJHIfYR0HewPAAx1mbHBIejX2zsqc3vx0cLjY2ArPPBjZi7IFBb8gzy7bh8iomwyoawnayMs
+	gDGtEdy8GDvD3P9tvYXQq38ae5uW6bJha6ZbdKlDkvxGDznXVXcDOxNg4kZp7x0nRMpfO36ihRL
+	UBr9WJQZgTWrLw1OKrnRJVdyvl6KTUIdzmlOv8fnTZ54LNfF
+X-Received: by 2002:a05:6a00:17a3:b0:8bb:1b05:dd39 with SMTP id d2e1a72fcca58-8c87bdb43aemr31657588b3a.11.1796014155089;
+        Sun, 29 Nov 2026 20:49:15 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm16981498b3a.18.2026.11.29.20.49.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:49:14 -0800 (PST)
+Date: Mon, 30 Nov 2026 12:49:02 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Guo Ren <guoren@kernel.org>, Inochi Amaoto <inochiama@gmail.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Inochi Amaoto <inochiama@outlook.com>, Samuel Holland <samuel.holland@sifive.com>, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, Chen Wang <chen.wang@linux.dev>, linux-riscv@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-csky@vger.kernel.org
+Subject: Re: [PATCH 2/3] dt-bindings: interrupt-controller: Add
+ csky,c900-aclint-sswi compatible
+Message-ID: <awz_5OWxt6tiblE7@inochi.infowork>
+References: <20261129-sswi-v1-0-003d9b8b9588@kernel.org>
+ <20261129-sswi-v1-2-003d9b8b9588@kernel.org>
+ <awujpqBwzap2_nF4@inochi.infowork>
+ <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,169 +106,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22Nyw7CIBBFf8WwFtMB+nLlfxjT9DG1qIEGkLRp+
- u9S3KhxNbkzc85diEUj0ZLjbiEGvbRSqxD4fkfaoVZXpLILmbCEZQBM0Earrpq6serlRHmfYpO
- lPMyEBGQ0GNZRdyYKHVU4OXJ5X+yzuWHrNtv2O0jrtJljs4dI/C/xQIFilpcFL5ngTJzu80Mqb
- Q+tim7PPun8h2aBBkzSAopaAPZf9LquLycBeLkDAQAA
-X-Change-ID: 20261124-bond_xdp_fix-3f5eb6533f50
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, 
- Nikolay Aleksandrov <razor@blackwall.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJF2gTQLnAkxB5nGn+69ZqqphCVgnRdofa99agonKWdkVs6nRw@mail.gmail.com>
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+On Mon, Nov 30, 2026 at 09:26:37AM +0800, Guo Ren wrote:
+> On Sun, Nov 29, 2026 at 12:03 PM Inochi Amaoto <inochiama@gmail.com> wrote:
+> >
+> > On Sun, Nov 29, 2026 at 03:25:21AM +0000, GUO Ren (XuanTie) wrote:
+> > > Add the "csky,c900-aclint-sswi" compatible for the XuanTie C9XX SSWI
+> > > device. The "thead,c900-aclint-sswi" compatible is deprecated.
+> > >
+> > > Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+> > > ---
+> > >  .../bindings/interrupt-controller/thead,c900-aclint-sswi.yaml         | 4 +++-
+> > >  1 file changed, 3 insertions(+), 1 deletion(-)
+> > >
+> > > diff --git a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
+> > > index 0b34ed5b4639..edaf3af49912 100644
+> > > --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
+> > > +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
+> > > @@ -18,13 +18,15 @@ description:
+> > >
+> > >    Following variants of the SSWI ACLINT supported, using dedicated
+> > >    compatible string
+> > > -  - THEAD C900
+> > > +  - THEAD C900 (deprecated)
+> > >    - MIPS P8700
+> > > +  - C-SKY C900
+> > >
+> > >  properties:
+> > >    compatible:
+> > >      oneOf:
+> > >        - enum:
+> > > +          - csky,c900-aclint-sswi
+> > >            - mips,p8700-aclint-sswi
+> > >            - spacemit,k3-aclint-sswi
+> > >        - items:
+> > >
+> > > --
+> > > 2.43.0
+> > >
+> >
+> > Hi Guo,
+> >
+> > Since T-HEAD C900 is marked as deprecated, is it better to also mark the
+> > compatible thead,c900-aclint-sswi as deprecated.
+> Yes, I would put below in the next version:
+> 
+> --- a/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
+> +++ b/Documentation/devicetree/bindings/interrupt-controller/thead,c900-aclint-sswi.yaml
+> @@ -18,8 +18,9 @@ description:
+> 
+>    Following variants of the SSWI ACLINT supported, using dedicated
+>    compatible string
+> -  - THEAD C900
+> +  - THEAD C900 (deprecated)
+>    - MIPS P8700
+> +  - C-SKY C900
+> 
+>  properties:
+>    compatible:
+> @@ -27,10 +28,15 @@ properties:
+>        - enum:
+>            - mips,p8700-aclint-sswi
+>            - spacemit,k3-aclint-sswi
+> +      - items:
+> +          - enum:
+> +              - sophgo,sg2044-aclint-sswi
+> +          - const: csky,c900-aclint-sswi
+>        - items:
+>            - enum:
+>                - sophgo,sg2044-aclint-sswi
+>            - const: thead,c900-aclint-sswi
+> +        deprecated: true
+>        - items:
+>            - enum:
+>                - anlogic,dr1v90-aclint-sswi
+> @@ -82,7 +88,7 @@ examples:
+>    - |
+>      //Example 1
+>      interrupt-controller@94000000 {
+> -      compatible = "sophgo,sg2044-aclint-sswi", "thead,c900-aclint-sswi";
+> +      compatible = "sophgo,sg2044-aclint-sswi", "csky,c900-aclint-sswi";
+>        reg = <0x94000000 0x00004000>;
+>        #interrupt-cells = <0>;
+>        interrupt-controller;
+> 
+> -- 
+> Best Regards
+>  Guo Ren
 
-The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-presence and whether the slave already runs an XDP program - run only
-after the slave has been opened, linked and published to the
-datapath. On failure the slave may already be bond->curr_active_slave
-or reachable through bond->slave_cnt and the upper device list, so a
-lot of state has to be undone, and bond_xdp_xmit() can observe the
-slave before its capability was ever verified.
+That's good for me. Just a reminder: please put the devicetree change
+as a separated patch.
 
-Move both checks into the validation section at the top of
-bond_enslave(), before the first state change, so a rejected slave
-returns directly with nothing mutated. bond_xdp_set() repeats the
-same two checks for every slave, so factor them into a common
-bond_slave_xdp_check() helper used by both paths.
+For these two separated patch in the next version:
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
-For Sashiko:
+Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
 
-Please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
-when xdp setup failed. It will be addressed in another patch.
-
-Please ignore the no unwind for bond_3ad_bind_slave if
-dev_xdp_propagate failed. It will be addressed in another patch.
----
-Changes in v3:
-- rebase to latest net-next, no code change
-- Link to v2: https://patch.msgid.link/20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn
-
-Changes in v2:
-- move the duplicate checking in bond_xdp_set to the new check function.
-- Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
-- Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
----
- drivers/net/bonding/bond_main.c | 58 ++++++++++++++++++++---------------------
- 1 file changed, 29 insertions(+), 29 deletions(-)
-
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 754048ef4835..23f78f0f80fc 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1866,6 +1866,26 @@ static void bond_ether_setup(struct net_device *bond_dev)
- 	bond_dev->priv_flags &= ~IFF_TX_SKB_SHARING;
- }
- 
-+static int bond_slave_xdp_check(struct net_device *bond_dev,
-+				struct net_device *slave_dev,
-+				struct netlink_ext_ack *extack)
-+{
-+	if (!slave_dev->netdev_ops->ndo_bpf ||
-+	    !slave_dev->netdev_ops->ndo_xdp_xmit) {
-+		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
-+			     "Slave does not support XDP");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (dev_xdp_has_own_prog(slave_dev)) {
-+		SLAVE_NL_ERR(bond_dev, slave_dev, extack,
-+			     "Slave has XDP program loaded, please unload before enslaving");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
- void bond_xdp_set_features(struct net_device *bond_dev)
- {
- 	struct bonding *bond = netdev_priv(bond_dev);
-@@ -1962,6 +1982,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		return -EINVAL;
- 	}
- 
-+	if (bond->xdp_prog) {
-+		res = bond_slave_xdp_check(bond_dev, slave_dev, extack);
-+		if (res)
-+			return res;
-+	}
-+
- 	/* set bonding device ether type by slave - bonding netdevices are
- 	 * created with ether_setup, so when the slave type is not ARPHRD_ETHER
- 	 * there is a need to override some of the type dependent attribs/funcs.
-@@ -2319,15 +2345,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 		unblock_netpoll_tx();
- 	}
- 
--	if (!slave_dev->netdev_ops->ndo_bpf ||
--	    !slave_dev->netdev_ops->ndo_xdp_xmit) {
--		if (bond->xdp_prog) {
--			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
--				     "Slave does not support XDP");
--			res = -EOPNOTSUPP;
--			goto err_dec_slave_cnt;
--		}
--	} else if (bond->xdp_prog) {
-+	if (bond->xdp_prog) {
- 		struct netdev_bpf xdp = {
- 			.command = XDP_SETUP_PROG,
- 			.flags   = 0,
-@@ -2335,13 +2353,6 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 			.extack  = extack,
- 		};
- 
--		if (dev_xdp_has_own_prog(slave_dev)) {
--			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
--				     "Slave has XDP program loaded, please unload before enslaving");
--			res = -EOPNOTSUPP;
--			goto err_dec_slave_cnt;
--		}
--
- 		res = dev_xdp_propagate(slave_dev, &xdp);
- 		if (res < 0) {
- 			/* ndo_bpf() sets extack error message */
-@@ -5740,20 +5751,9 @@ static int bond_xdp_set(struct net_device *dev, struct bpf_prog *prog,
- 	bond_for_each_slave(bond, slave, iter) {
- 		struct net_device *slave_dev = slave->dev;
- 
--		if (!slave_dev->netdev_ops->ndo_bpf ||
--		    !slave_dev->netdev_ops->ndo_xdp_xmit) {
--			SLAVE_NL_ERR(dev, slave_dev, extack,
--				     "Slave device does not support XDP");
--			err = -EOPNOTSUPP;
-+		err = bond_slave_xdp_check(dev, slave_dev, extack);
-+		if (err)
- 			goto err;
--		}
--
--		if (dev_xdp_has_own_prog(slave_dev)) {
--			SLAVE_NL_ERR(dev, slave_dev, extack,
--				     "Slave has XDP program loaded, please unload before enslaving");
--			err = -EOPNOTSUPP;
--			goto err;
--		}
- 
- 		err = dev_xdp_propagate(slave_dev, &xdp);
- 		if (err < 0) {
-
----
-base-commit: 81159a672c331993566a12ad8e07532b38355cba
-change-id: 20261124-bond_xdp_fix-3f5eb6533f50
-
-Best regards,
---  
-Hangbin Liu <liuhangbin@kylinos.cn>
-
+Regards,
+Inochi
