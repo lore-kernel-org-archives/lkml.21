@@ -1,79 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796014455;
-	b=WaNxUslGHtleLOM0s4TtGZYLu/OYrygqLde0Ka6iTx3/lcsRideAsnQR9QO1keGyqRMF
-	 D0E+IxWChSIpEGan756wMJLosqk2Acs4gdHUkRKIhRbfejNFUUjb4u4ObgR5kUUguPzFT
-	 V37Pscsl/8d23qZw/FPWOqI3Vauk3u8HUoatEMskVP495QiqQ0lTHMfHVFBDYQ/3AI1ea
-	 wvqfQ0A8Dwqtq6Zn/mF5J8KsoZ1Py5WSDNv1z3m0DEnSCHnuGqjFTN9gfBGMr01hd7Coz
-	 j64sNxTaWTR3PypydpzAyY0/5AviHLwDPhzUd9+74ZkcE1955pqsEcYglrynHKAaZDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014455;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
-	b=lQHaFkR6Muya0FmrQeVCI5AUFjVaOkYxUk4nBiVd+n6JtIgCbcxzo00kU13k9Aixge6k
-	 lGGJRyNv2LuDAebgcMlX31bTjR++CTZjSkATI9v5VBvii9TPXswoK6bFpnjJ+AnO5BdHO
-	 RBEmefAw+BnBVNItSeZZNnirXjyF9jBFpuuCjWfpbE2YH2d5sOuIxzreYMEXVgWK+hpXG
-	 fVDAxVH1VYqJfl/BqI4yc36aJWqvwKw/fV+8ihl16gXHN7xU62er+m2Bikz2aKp5bY/LK
-	 z2R29XQDxepvg4XTllI5+PtNuuQflshOTEPo4HjlspyP2f9FSOo3ulYIiFABvfa9qiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyoGlInX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6009606A325;
-	Mon, 30 Nov 2026 04:54:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyoGlInX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796014455;
-	b=LIsXg2oyYnnVWoFgQhf6w6B4I4gOw4oE8L9cWKav9UuAa4wxamhF8YPmXJSBv/rpk4Ix
-	 fiqLCVyInHKEdLkO5k5K+8b3phc5zZRj3jw17X1y7ZvaJXMl4vPI8bMA/ZM9Opbp7PdeE
-	 vwvz/T6VZbpvmuLJdDuNi4ohrIpd7YP0EWNapU0vEPgHStMHeMvPnhHsYyIrYUah9/Qcu
-	 fm8yaKD7fjUWHPa2xSTWjTCV0aZRA97S8nFp4PYRGn9Z8En1K+JsEifodcC0UnauUIaWg
-	 6V5/ENbOOGmn1VFtOH+lQRv2GdomCbEcfDQfEZASGthVYxgm2bfNeCC/5dxQtVsWo/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796014455;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
-	b=nvqkOVH9WEr/aXtNLofe96pYyO7SPajnJ7nrlYerBk8F6wxnLQX0QT0rw1fsfC6LgCPl
-	 BrQ+6epkLp6YiwgG/HWGnZvXeDN1naRebNYqqsXrH4HeeGYa4LFrUuIi+1ON2zbQTXNtt
-	 qoY0Tx2X1+qdKBsnx2vZeb9VTEkrScBkRP+B7NPow29cL9Qkdt5f2lDua0TgzUorfqr8c
-	 +ABT3C9Q41zHEbUvIPy8WWQkKQ6JGQ1YSeMyLWpaMv7YFOfvit5bAzisfmje6yWr1o4wo
-	 4bS9I1Wv1Act3vHZAIrH4n4gVeQdEk0XOLw0LqIsAj8PJ/yIBqZcICv/hFQgbLecCfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796014464;
+	b=iXh3/EnhKml7egJsbHoO7gBgBB4S2fnHreoT7cLFjurBf6WMQQELyYwPpcX+3t8B/yRA
+	 o2MgZAhNZf+gYh9j98S3H9pMfJaQZZV1+si/vjvDIGAPiKoOVfZ8M6nYlRnJvJDdJDOnz
+	 3lft43CA23xB5vnHvMwoukBjtOHbFw6y4nZT8GY7VHADnVg9+7yiDX7dSslLtm7gsSNYW
+	 pPLd7MvYYy3ydO0lUj25fexcZewfl5ShrpsGjh31gkMV7K2uzX8+BmRCE0qDOHr1ZzM9V
+	 gNF8jdswg+kv6FVdd2yeNdLf3rMiveMoCMvPEgmbC/qp0EeoV7vJ3CaRwaC2K4IWYRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0SYXHKtI8woGBZOOCcdAveGX6UMDZVbXsqTmZDSYLD4=;
+	b=G+FojNncpErgGW9wYEnctePi9zrsO0xRe02TtcVeJ7rOzkmphE3B6/cQoL5aD4Bt44BI
+	 NtBZm0xFqVYJOHS9JRxFLu8ymYo+os4HsGqFfqXeMM2G6s2MLQWYBgolqweKOrhCcMEPW
+	 QuwywM4zrESb1UVF3J1i6qXw25LAul7GkeyvxMQRSq96qJgB3PxzAxfl9lfU8SHL4Ek3U
+	 Q9gL5KT/Kk1DKpZh+IXBMj+afd7BXDBM0ldzkAsEyfwSO9kJCOaGrjT2j72//lRIxzZBT
+	 C05EE3qf/ZELq/Bh1zEUELgniKK7oXsFJqJjx9w8+vCYAEp4kUeUbj9YTyOnayvkRYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Tu4dq3tR;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41A2F1F00896;
-	Mon, 30 Nov 2026 04:54:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796014455;
-	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KyoGlInXtWJW4mw8cjG7llE1a/5OWV2o+Gu/PCkTz2cRk4LIOHmXyi64xJHQse0o0
-	 776sxp7uJ1TjvR/YAVkwkoH2bKCCfCj0cRVUNoqeywlO/oEGPOk49MR5AugKNqZaSA
-	 RswyaBq7a6wpGLUEa8zQjDcflIFTLUEORWqmycREDhFJNgQ5OZbTmwJ9G8g6+bINhK
-	 BroD6gbaU8NRvUimF4JNJepC7RzCcaqX5rglNrSBOvmvbv/+acN7GNhUO/SlHmGptz
-	 /oPPMkb+1t52RKozMySkzXLWuwL5MTrd2QjG6HeMr4wcYG4g5DCb9tzmGChrBzOQVT
-	 4ArnBkUHMXrow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1B164E6A6;
-	Mon, 30 Nov 2026 04:54:02 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 22:54:03 -0600
-Subject: [PATCH ath-next] wifi: ath11k: don't send the probe request OUI to
- IPQ6018
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CE5606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21CE5606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Tu4dq3tR
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3ac78f4c10bso4387251a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:54:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796014462; x=1796619262; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0SYXHKtI8woGBZOOCcdAveGX6UMDZVbXsqTmZDSYLD4=;
+        b=Tu4dq3tRoEdhp2GeyHeXG7WvN7AkJv88PP9e8ZMEyG6upinysQBGsH9TH95HEPqcxL
+         outcibRtbXD37ymMmwPvUbHRnWrIAzArPseqP3bCZiP5dmxUZrEmycRu7esugosuxpGq
+         GqAd/B/zTb8AAsE/QNWaUU3u8XfQKAHiDvils=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796014462; x=1796619262;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0SYXHKtI8woGBZOOCcdAveGX6UMDZVbXsqTmZDSYLD4=;
+        b=wWXEfNk+TekXLIuFRuRkIwSw8iUjbBLN2kFNPqFmMLuLkgkFO5Kk3ZgnTwd6CrzUXM
+         TtFgc8K9gOtMeIcmERz11zNDGmxFUrpnXR385qACE1ZepzOKmaYOYOav3JkCfnB9oHRI
+         fNajGsBF8r9qkuvpjbWB0707dp4JEwpJ6O3LDNXCbTxNRb8fCm5kJgD8VXmaV9MumDrj
+         h06Nccjhwk3CW0wmLt22UsQA94ffoI5wtJXEQwwD/WiBbcnhuoDF+6441eqRSCYCYRlo
+         jUwBnwDD2KrJH2u8zkZP1odVnpMcJQvqw+bt87bHSdlBS3mj6wP3WmlD3a3fXbz/hGQr
+         DdgQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDmgO0d3ijSzrxbRsWsRK5eJ7hWGXSW9IMJ1031B8Aodnt9KYlbQpRbI8DpwMdfD7ooZbPR3mxTIKwMzo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9uLM99loMzp0DJ6rBYe4yefKKmKAD8FG+G4dEEaR3DIg5vabZK
+	dUDXgG/VEOCqbSAWu8+7GMsZnVuc/yN67sPQjGD1MqOCd2gZ8h811KztP1lCe8C2sQ==
+X-Gm-Gg: AZFdTZcGO7uNhQBf11lOGLoduyLdPnG4Ubi2N+6U5ZRN+fGk5ELQq+sBVEGo+Eysz+x
+	NwrVDQ9DZoWbf24fzOCm3b4g0Ma1KYJ/gySJZu8HK36vTYueTCYdnGirwNTkcbYwanD6u/xbenO
+	OghGwc2MO/oqhPRRJnWeAOSe+WWOXvmjd1R7PVXFFhWd3kKg0uWNxXfyzlYuruOFngzXzEwz7yH
+	xGLog7adS1LJPhJmfHqdSVLmAwUmrxpnMn0ixjo0xjXD3U/2JDmI6Y8+ot7Jc4fZBvrwALuZkl8
+	EZmyfRA+eKOA3+dvc5f0oL4wAxr4FQXG4aGKzUZYyzEJwZZStp8t+J69uLaVrKpwyi8jcuAPKNm
+	SNab+JeRrekoAwViqXMiX03t+QlDKcc2xjFmJvNUSpDmrD2CIvsU5+agJFrYXiFOoeSa5HueHdK
+	LITob8BBEImHbNXhSqF7aGNMPSjvNRLvAveuqBReDnlPMwchB692Z745MaCSZ6fA5rS0GBi1Iv7
+	mMt5HDM/8tmM0y+dsXbXoQk5DupIDSE8t6yiscHLL52lNvy+T9W+Eeuo5aOCiKACOudUFf39yLR
+	0KIjivL0JmKAubtkFZE8KWc3098b1GH5/Hxetuia1cN3io3G7eC4Tg/anPaC3099ndgY5RvD0Zp
+	vi6r8Vps5yoRGE6oUQ2NJ5gk+ruF/qKwT1p9S/wY=
+X-Received: by 2002:a17:90b:2f0e:b0:3b4:fd89:5f97 with SMTP id 98e67ed59e1d1-3b4fd8969ffmr15992795a91.33.1796014462473;
+        Sun, 29 Nov 2026 20:54:22 -0800 (PST)
+Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e1cb:bd66:877f:94c4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53558632a91.7.2026.11.29.20.54.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 20:54:22 -0800 (PST)
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Suren Baghdasaryan <surenb@google.com>,
+	Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: [PATCH 0/2] zram: fix pCPU stream access vs CPU-hotplug races
+Date: Mon, 30 Nov 2026 13:43:37 +0900
+Message-ID: <20261130045410.68479-1-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,138 +98,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-b4-ath11k-ipq6018-prob-req-oui-v1-1-95dd9cb03a7b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAGoBDWsC/yWNQQ6CMBBFr0Jm7SRMRSxehbigdZTRpC1tISSEu
- 1N1+fLy398gcRROcKs2iLxIEu8K0KkCOw7uxSiPwqBq1RKpDk2DQx6JPihhamvSGKI3GHlCPwv
- q7sqWWJ9Vc4ESCZGfsv4OeihDdLxmuP9Nms2bbf72Yd8P2bhycowAAAA=
-X-Change-ID: 20261129-b4-ath11k-ipq6018-prob-req-oui-897ec1e83245
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796014442; l=4461;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=f79M9IB8RX4xODFQepyFMslWviz373zQRLfMdp1I27s=;
- b=YyoSghdYxfB6q7LFN+v4lxhYsjvukeYykxkf0scS0HL2g/q4NNY5408/0FIfM8JqJQ3OkCbfd
- iWDSs12xihkDvm90JAHlGOEXwF4g2qAuwNQw2mj5dzscOeZx/feL3bX
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Suren Baghdasaryan ran an internal model on zram and found a couple
+of pre-existing issues with per-CPU stream access in zram.  Both
+are very low risk, related to preemption and CPU-hotplug races,
+and have existed since v6.15.  Because zcomp has been redesigned
+since v6.15 (split into separate R/W streams), these patches do
+not apply to stable trees as-is, thus stable+noautosel tag.
 
-IPQ6018 firmware WLAN.HK.2.7.0.1-02409, the build in linux-firmware,
-asserts when an AP vdev is deleted after the chip's other radio was
-started while that vdev existed. Every Wi-Fi reload does both, so with
-this firmware a reload can take the radios down. The q6 reports a
-fatal error in the thread of the radio being torn down, always at
-the same PC, and recovery asserts again:
+Sergey Senozhatsky (2):
+  zram: avoid rollback UAF in zcomp_cpu_up_prepare()
+  zram: publish streams under lock in zcomp_cpu_up_prepare()
 
-  qcom-wcss-secure-pil cd00000.remoteproc: fatal error received:
-  Thread ID      : 0x00000069  Thread name    : WLAN RT0  Process ID     : 0
-  PC : 0x4acdd5cc
+ drivers/block/zram/zcomp.c | 109 ++++++++++++++++++++++++++-----------
+ drivers/block/zram/zcomp.h |   4 +-
+ 2 files changed, 80 insertions(+), 33 deletions(-)
 
-On an Arista W-318 it asserted at 8 of 11 AP teardowns, with the
-board's own board data and with Qualcomm's, and on an Arista C-200 at
-the first one.
-
-It does not happen when the driver leaves out the
-WMI_SCAN_PROB_REQ_OUI command it sends at every radio start. Without
-that command the same firmware went through 17 AP teardowns on the
-W-318 with no assert, 11 of them in the condition above, and with this
-change 10 each on a W-318 and a C-200, 7 of them in that condition.
-WLAN.HK.2.5.0.1-03982 takes the command without trouble.
-
-The command sets the OUI of probe requests sent from a random address,
-which only a station's scans use. Don't send it to IPQ6018, and don't
-advertise random address scans there.
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.7.0.1-02409-QCAHKSWPL_SILICONZ-1
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-Found on Arista W-318 and C-200 APs (IPQ6018) running OpenWrt, when
-moving them from WLAN.HK.2.5.0.1-03982 to 2.7.0.1-02409. Tested on
-both boards with Linux 6.18 and ath11k from backports 7.2 carrying the
-same change; the W-318 and C-200 have run it on 02409 since. On
-ath-next the patch is compile-tested only.
-
-A question for Qualcomm: is this assert known, and is it fixed in a
-later IPQ6018 build? If it is, the flag can go once linux-firmware
-carries that build.
----
- drivers/net/wireless/ath/ath11k/core.c | 1 +
- drivers/net/wireless/ath/ath11k/hw.h   | 2 ++
- drivers/net/wireless/ath/ath11k/mac.c  | 6 ++++--
- 3 files changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f43..0511b559ea201 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -214,6 +214,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 		.cfr_support = false,
- 		.cfr_num_stream_bufs = 0,
- 		.cfr_stream_buf_size = 0,
-+		.scan_prob_req_oui_broken = true,
- 	},
- 	{
- 		.name = "qca6390 hw2.0",
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..f52b3808b494d 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -231,6 +231,8 @@ struct ath11k_hw_params {
- 	bool cfr_support;
- 	u32 cfr_num_stream_bufs;
- 	u32 cfr_stream_buf_size;
-+	/* the firmware mishandles WMI_SCAN_PROB_REQ_OUI: don't send it */
-+	bool scan_prob_req_oui_broken;
- };
- 
- struct ath11k_hw_ops {
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 04acd526a3ab9..2c227a155dab7 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6671,7 +6671,8 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 		goto err;
- 	}
- 
--	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map)) {
-+	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map) &&
-+	    !ab->hw_params.scan_prob_req_oui_broken) {
- 		ret = ath11k_wmi_scan_prob_req_oui(ar, ar->mac_addr);
- 		if (ret) {
- 			ath11k_err(ab, "failed to set prob req oui: %i\n", ret);
-@@ -10568,7 +10569,8 @@ static int __ath11k_mac_register(struct ath11k *ar)
- 
- 	ar->hw->wiphy->max_ap_assoc_sta = ar->max_num_stations;
- 
--	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map)) {
-+	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map) &&
-+	    !ar->ab->hw_params.scan_prob_req_oui_broken) {
- 		ar->hw->wiphy->features |=
- 			NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
- 	}
-
----
-base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
-change-id: 20261129-b4-ath11k-ipq6018-prob-req-oui-897ec1e83245
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+-- 
+2.56.1.839.g22a8290db9-goog
 
