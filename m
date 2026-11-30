@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032876;
-	b=I8Og8SWIJenOlGDPm2/gUS9qPVzVEBGaFjg1lmCfqhdbskgb9VQK9/+i6Yzlh7VARZue
-	 5LAlGITE/qLsUZzHoToPk2sVI8Q0KxWZ0jSVFSqkQiiMm/l08YkUQmepbiIN4yFe/FjZS
-	 kxFuZabo5rdWjLGCXPiofWTrT72HywUNEZGPd/lMSO/OGnRqcd+G8+AmHIgyiMwSSmezV
-	 hGsrqeiG4QE6Bqg0aHMQW0HwwtOF6jgK4xSHf4SGm3hYLpcUKVtlvxOtyxO8iJCFPKMK+
-	 VSr4NsGqxPCo8U/Kta88S4T194ULt/cGqzDfkhuXJ6rxI2mZHn9DJXsMDxIj15ijiog==
+	t=1796032940;
+	b=d3UP27SPrbKZaCFf+MIC1Itkc/B/JKNuCPhhg6nG5uhtiRH6VkBnUZrwaaGhjMEPJTjN
+	 2YDB+TpfVxRepzs/4XSi58TJjH0c2sV+mcC8LbXXg/VA53YrkH3pKKk1rXnY2MWL5ZmPq
+	 siR0ykpP5CP909UhyVYOQOEYjtDX1nVnYNsUnCng+6ttIfcA2zCtWOKpM8WQ5QlfOMO6x
+	 7+yZcKi+DJlIXPILFzb2aFgcxGzZKjYWPfBc3Bos+3WpHVnj1M4lrzAq/gh47JkvdTtdN
+	 N6pNN6he0reCG1Yp4H7BCtRF8a+wsUf7a6OHZRN1mxmg8GrXrwLco+Qa6ZC1Eaky4HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032876;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=HYu1D4fLCAjoPwT+7g0p6ODY6Gm0YWH9LK6FP6NaTQk=;
-	b=qECKG6z/gsVcPbIgwLZzrWIiKsnbEexj3+1HugJhZ3xFRhbrRveWnqGP1KRDiL2uuiL3
-	 kNqwrdO8PTxHy5WLxJnFFWRFwutr7iZOfnmOCBE+yRDE7c5vPq6SOB4Aemb83X6bcPk+K
-	 ZcxJRLT5odBVIoYJ6ONbdIrNS4lnWRT3exuPu1t7SntC0ntHn8NUhQ1V7D42j5/ECCe/z
-	 UIXWFgwsD48xlki+e8uhNjHjBxqCu2aSS8z+KWOOT33bticKK0hlelRugPTBcxZYPO3z4
-	 mIBa6GZqr7NhWgKVr8R9omrXL8HvhsWWjzL6a/EfOt6P6n0H8RKvSvGQVrplbiA1fDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032940;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P7YvyYmUFdrBT7eoNWL5U6Ya/4mjovQ/ElFC5aU+Z7U=;
+	b=oWNm7XP5BuXO2eIzR7/ISoW/nT+kX4HBWcyKOH+tyJaM0QUjz4rCItqClC0eEpuzXWfj
+	 ltxZECYl4Cx9A/9mpe5LouQH/K8I+p6sNLc1rG9ul0WlNnva55VsNSQ5MFGRH1d344ofP
+	 eUgNxCVvlLoeWPayCz1jO+YgZ43u8klwely1rIOjziN0RvNdLTnEmOruuGhsPDXkJJ+sy
+	 7VOTmdP3KvXg+n+qyHc6+WxT+k48T/FG9bevRUeL00Fcl2W5GeHbTdioJTHCC0JP03avi
+	 5VTmE3fMe6cx52XS7YeoeYGIedDHmFktbwHlpkUKalOAYyBo5VyiUbBqGMKKqvTFOQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=EKHv+DCO;
-	arc=none smtp.remote-ip=95.215.58.19
-Received: from mta1.migadu.com (out-19.mta1.migadu.com [95.215.58.19])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NeLLiO+v;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFD4606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BFD4606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FC8606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:02:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7FC8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=EKHv+DCO
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wQbPsuCEPjp1+eeyoQ6xVMCY/DWzDIdMA3nuRFqcC58=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796032869; v=1; x=1796637669;
- b=EKHv+DCOXzYyugKoGIzd/HL3v4ji90JVSfU8DgolIMvKnKv8ofYlS/28sYNPEXkQXvmnkRtH
- IeaS27oxyBUaBIXNa+/YY7yz2klIWyqp8VaKCqpHWOz4tx+Bd5H2PPphwb4Z9qjflcUp0ozCkCR
- YZ81AG2F2xsevsksxTwqDp7vyw/1zmDTffDItG08dAJ2TXSlolb8DTMo6Qsa3K8tFnnZFw3k+S9
- DOxX3qijSfdiBCcOk9smMymWEbTzh2CY9Y24pijJPRGxxhE6ptncORZSf9dscbD4CCEui0ToojL
- dXN/Oy20AQ+NijyBnlGlDl25JwOrzBD9SDnhiv1ufck6A==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 522c810ac56b2fef;
-	Mon, 30 Nov 2026 10:01:08 +0000
-X-Mizu-Trace-ID: 522c810ac56b2fef
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 18:01:03 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Dongliang Mu <dzm91@hust.edu.cn>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 0/2] docs/zh_CN: cleanup headers
-Message-ID: <20261130092246.922704000@wyuan.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NeLLiO+v
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796032935; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=P7YvyYmUFdrBT7eoNWL5U6Ya/4mjovQ/ElFC5aU+Z7U=;
+	b=NeLLiO+vctzEmpkkO/KmbXjnxvQWxi9DCvRohCNuBb6bMNMmhgM4IQsJzfmqvkGg9+i592EjJq1+QHONn4v65i13u/OJjMRhCetIcID59JG5YEQSU3GfdsdcQgowqjP66tOrzIW92cbiVIlJleFeFVfjJfP7vlTn9vwbVp5F+RY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XFjd6Zp_1796032934;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFjd6Zp_1796032934 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 18:02:14 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Heming Zhao <heming.zhao@suse.com>,
+	hch@lst.de
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: [RFC PATCH v13 00/10] migrate ocfs2 DIO from buffer_head to iomap
+Date: Mon, 30 Nov 2026 18:01:53 +0800
+Message-Id: <20261130100203.383093-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,388 +64,235 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: quilt/0.69
+Content-Transfer-Encoding: 8bit
 
-As discussed in [*], the Translator field (and related ones) is
-repetitive, redundant and difficult to maintain.
+This patch set migrates ocfs2 Direct I/O (DIO) from the legacy buffer_head
+path to iomap, so ocfs2 stops being a user of __blockdev_direct_IO() and
+LEGACY_DIRECT_IO can be dropped.
 
-Let's remove them to make our source clean.
+Reads are served by ocfs2_iomap_begin() over ocfs2_map_blocks().  Writes
+get a mapping of as many clusters as one struct iomap can describe,
+allocate their whole contiguous range with a single ocfs2_add_inode_data()
+call, and convert the unwritten extents at completion.  The kiocb is the
+identity of the I/O across ->iomap_begin() and ->end_io(), so the unwritten
+records and the append-DIO orphan entry belong to a specific write instead
+of to a buffer_head.
 
-[*] https://lore.kernel.org/linux-doc/87o6cvrs27.fsf@trenco.lwn.net/
+It is based on commit a9c48428cbd8 (next-20261126).
 
- [1/2] docs/zh_CN: remove translator-related headers
- [2/2] docs/zh_CN: remove Translator field in header template
+v13 changelog:
 
-Changes in v4:
-- Rebase onto commit b8372eaeae0b ("docs/zh_CN: add clang-format guide
-  translation"). 
-  [ It is possible that not applying these changes on this specific
-  commit is likely to result in failure or conflicts. ]
-- Still remove "Copyright Chucheng Luo 2020" thanks to the ack from him.
-- Remove newly added ones in recent commits.
+The write conversion is split so it can be reviewed in pieces.  v12.1's
+three patches become ten: 1-2 are unchanged, 3-5 are preparation split out
+of the write patch, 6 reworks the write context while still on buffer_head,
+7 is the iomap switch, and 8-10 are three design changes kept separate.
 
-Changes in v3:
-- Add the content that should have been deleted. (thanks, Dongliang)
-- Add Reviewed-by trailer for [2/2] from Dongliang.
+patch 1/10, 2/10: no change
 
-Changes in v2:
-- Do not touch top-level labels, maybe deal with them later. (Dongliang)
-- Still miss SPDX-Identifiers in some files by checkpatch, because we
-  generally want our translation aligned with English version unless
-  direct ack/instruction from original translators.
+patch 3/10, 4/10, 5/10: split out of v12.1's patch 3/3, no functional
+change.  ocfs2_get_clusters_uncached(), the ocfs2_lock_allocators()
+refactor, and recording the fsync transaction when CoW makes clusters
+writable.
 
- .../zh_CN/accounting/delay-accounting.rst          |    2 --
- .../translations/zh_CN/accounting/index.rst        |    1 -
- .../translations/zh_CN/accounting/psi.rst          |    1 -
- .../translations/zh_CN/accounting/taskstats.rst    |    2 --
- .../translations/zh_CN/admin-guide/bootconfig.rst  |    2 --
- .../translations/zh_CN/admin-guide/bug-bisect.rst  |    4 ----
- .../translations/zh_CN/admin-guide/bug-hunting.rst |    4 ----
- .../translations/zh_CN/admin-guide/cputopology.rst |    4 ----
- .../translations/zh_CN/admin-guide/index.rst       |    8 --------
- .../translations/zh_CN/admin-guide/init.rst        |    4 ----
- .../zh_CN/admin-guide/lockup-watchdogs.rst         |    1 -
- .../zh_CN/admin-guide/media/omap3isp.rst           |    8 --------
- .../zh_CN/admin-guide/mm/damon/index.rst           |    6 ------
- .../zh_CN/admin-guide/mm/damon/lru_sort.rst        |    6 ------
- .../zh_CN/admin-guide/mm/damon/reclaim.rst         |    6 ------
- .../zh_CN/admin-guide/mm/damon/start.rst           |    6 ------
- .../zh_CN/admin-guide/mm/damon/stat.rst            |    4 ----
- .../zh_CN/admin-guide/mm/damon/usage.rst           |    6 ------
- .../translations/zh_CN/admin-guide/mm/index.rst    |    5 -----
- .../translations/zh_CN/admin-guide/mm/ksm.rst      |    5 -----
- .../zh_CN/admin-guide/module-signing.rst           |    3 ---
- .../translations/zh_CN/admin-guide/numastat.rst    |    2 --
- .../translations/zh_CN/admin-guide/README.rst      |    5 -----
- .../zh_CN/admin-guide/reporting-issues.rst         |    5 -----
- .../zh_CN/admin-guide/reporting-regressions.rst    |    5 -----
- .../translations/zh_CN/admin-guide/sysrq.rst       |    8 --------
- .../zh_CN/admin-guide/tainted-kernels.rst          |    4 ----
- .../translations/zh_CN/admin-guide/unicode.rst     |    4 ----
- Documentation/translations/zh_CN/arch/arm/Booting  |    2 --
- .../zh_CN/arch/arm/kernel_user_helpers.txt         |    3 ---
- .../translations/zh_CN/arch/arm64/amu.rst          |    2 --
- .../translations/zh_CN/arch/arm64/booting.txt      |    2 --
- .../translations/zh_CN/arch/arm64/elf_hwcaps.rst   |    2 --
- .../translations/zh_CN/arch/arm64/hugetlbpage.rst  |    2 --
- .../translations/zh_CN/arch/arm64/index.rst        |    1 -
- .../zh_CN/arch/arm64/legacy_instructions.txt       |    2 --
- .../translations/zh_CN/arch/arm64/memory.txt       |    2 --
- .../translations/zh_CN/arch/arm64/perf.rst         |    2 --
- .../zh_CN/arch/arm64/silicon-errata.txt            |    2 --
- .../zh_CN/arch/arm64/tagged-pointers.txt           |    2 --
- .../translations/zh_CN/arch/loongarch/booting.rst  |    4 ----
- .../translations/zh_CN/arch/loongarch/features.rst |    1 -
- .../translations/zh_CN/arch/loongarch/index.rst    |    1 -
- .../zh_CN/arch/loongarch/introduction.rst          |    1 -
- .../zh_CN/arch/loongarch/irq-chip-model.rst        |    1 -
- .../translations/zh_CN/arch/mips/booting.rst       |    4 ----
- .../translations/zh_CN/arch/mips/features.rst      |    4 ----
- .../translations/zh_CN/arch/mips/index.rst         |    4 ----
- .../translations/zh_CN/arch/mips/ingenic-tcu.rst   |    4 ----
- .../translations/zh_CN/arch/openrisc/index.rst     |    4 ----
- .../zh_CN/arch/openrisc/openrisc_port.rst          |    4 ----
- .../translations/zh_CN/arch/openrisc/todo.rst      |    4 ----
- .../translations/zh_CN/arch/parisc/debugging.rst   |    4 ----
- .../translations/zh_CN/arch/parisc/index.rst       |    4 ----
- .../translations/zh_CN/arch/parisc/registers.rst   |    4 ----
- .../zh_CN/arch/riscv/boot-image-header.rst         |    4 ----
- .../translations/zh_CN/arch/riscv/boot.rst         |    4 ----
- .../translations/zh_CN/arch/riscv/index.rst        |    4 ----
- .../zh_CN/arch/riscv/patch-acceptance.rst          |    4 ----
- .../translations/zh_CN/arch/riscv/vm-layout.rst    |    5 -----
- Documentation/translations/zh_CN/block/blk-mq.rst  |    8 --------
- .../translations/zh_CN/block/data-integrity.rst    |    6 ------
- Documentation/translations/zh_CN/block/index.rst   |    6 ------
- .../translations/zh_CN/core-api/assoc_array.rst    |    8 --------
- .../translations/zh_CN/core-api/boot-time-mm.rst   |    8 --------
- .../translations/zh_CN/core-api/cachetlb.rst       |    9 ---------
- .../zh_CN/core-api/circular-buffers.rst            |   10 ----------
- .../translations/zh_CN/core-api/cpu_hotplug.rst    |    8 --------
- .../translations/zh_CN/core-api/errseq.rst         |    8 --------
- .../translations/zh_CN/core-api/genalloc.rst       |    8 --------
- .../zh_CN/core-api/generic-radix-tree.rst          |    4 ----
- .../translations/zh_CN/core-api/genericirq.rst     |    8 --------
- .../zh_CN/core-api/gfp_mask-from-fs-io.rst         |    8 --------
- Documentation/translations/zh_CN/core-api/idr.rst  |   10 ----------
- .../translations/zh_CN/core-api/index.rst          |    4 ----
- .../translations/zh_CN/core-api/irq/concepts.rst   |    4 ----
- .../translations/zh_CN/core-api/irq/index.rst      |    4 ----
- .../zh_CN/core-api/irq/irq-affinity.rst            |    4 ----
- .../translations/zh_CN/core-api/irq/irq-domain.rst |    5 -----
- .../zh_CN/core-api/irq/irqflags-tracing.rst        |    4 ----
- .../translations/zh_CN/core-api/kernel-api.rst     |    5 -----
- .../translations/zh_CN/core-api/kobject.rst        |    4 ----
- Documentation/translations/zh_CN/core-api/kref.rst |    8 --------
- .../translations/zh_CN/core-api/local_ops.rst      |    4 ----
- .../zh_CN/core-api/memory-allocation.rst           |    8 --------
- .../translations/zh_CN/core-api/memory-hotplug.rst |    8 --------
- .../translations/zh_CN/core-api/mm-api.rst         |    9 ---------
- .../translations/zh_CN/core-api/packing.rst        |   10 ----------
- .../translations/zh_CN/core-api/padata.rst         |    4 ----
- .../translations/zh_CN/core-api/printk-basics.rst  |    5 -----
- .../translations/zh_CN/core-api/printk-formats.rst |    5 -----
- .../zh_CN/core-api/protection-keys.rst             |    8 --------
- .../translations/zh_CN/core-api/rbtree.rst         |    4 ----
- .../zh_CN/core-api/refcount-vs-atomic.rst          |    4 ----
- .../zh_CN/core-api/symbol-namespaces.rst           |    4 ----
- .../translations/zh_CN/core-api/this_cpu_ops.rst   |    8 --------
- .../zh_CN/core-api/unaligned-memory-access.rst     |    8 --------
- .../translations/zh_CN/core-api/watch_queue.rst    |   10 ----------
- .../translations/zh_CN/core-api/workqueue.rst      |    6 ------
- .../translations/zh_CN/core-api/xarray.rst         |    9 ---------
- Documentation/translations/zh_CN/cpu-freq/core.rst |    8 --------
- .../translations/zh_CN/cpu-freq/cpu-drivers.rst    |    8 --------
- .../translations/zh_CN/cpu-freq/cpufreq-stats.rst  |    8 --------
- .../translations/zh_CN/cpu-freq/index.rst          |    4 ----
- .../translations/zh_CN/dev-tools/gcov.rst          |    1 -
- .../translations/zh_CN/dev-tools/index.rst         |    2 --
- .../translations/zh_CN/dev-tools/kasan.rst         |    1 -
- .../translations/zh_CN/dev-tools/kcov.rst          |    1 -
- .../translations/zh_CN/dev-tools/kcsan.rst         |    1 -
- .../translations/zh_CN/dev-tools/kmemleak.rst      |    1 -
- .../translations/zh_CN/dev-tools/kmsan.rst         |    1 -
- .../translations/zh_CN/dev-tools/sparse.rst        |    8 --------
- .../zh_CN/dev-tools/testing-overview.rst           |    1 -
- .../translations/zh_CN/dev-tools/ubsan.rst         |    8 --------
- .../translations/zh_CN/devicetree/changesets.rst   |    7 -------
- .../zh_CN/devicetree/dynamic-resolution-notes.rst  |    6 ------
- .../translations/zh_CN/devicetree/index.rst        |    7 -------
- .../translations/zh_CN/devicetree/kernel-api.rst   |    7 -------
- .../translations/zh_CN/devicetree/of_unittest.rst  |    6 ------
- .../zh_CN/devicetree/overlay-notes.rst             |    6 ------
- .../translations/zh_CN/devicetree/usage-model.rst  |    7 -------
- .../zh_CN/doc-guide/checktransupdate.rst           |    2 --
- .../translations/zh_CN/doc-guide/contributing.rst  |    2 --
- .../translations/zh_CN/doc-guide/index.rst         |    2 --
- .../translations/zh_CN/doc-guide/kernel-doc.rst    |    2 --
- .../zh_CN/doc-guide/maintainer-profile.rst         |    2 --
- .../translations/zh_CN/doc-guide/parse-headers.rst |    2 --
- .../translations/zh_CN/doc-guide/sphinx.rst        |    4 ----
- .../translations/zh_CN/driver-api/gpio/index.rst   |    6 ------
- .../translations/zh_CN/driver-api/index.rst        |    6 ------
- .../translations/zh_CN/driver-api/io_ordering.rst  |    7 -------
- .../zh_CN/driver-api/media/v4l2-dev.rst            |    8 --------
- .../zh_CN/driver-api/media/v4l2-device.rst         |    8 --------
- .../zh_CN/driver-api/media/v4l2-event.rst          |    8 --------
- .../zh_CN/driver-api/media/v4l2-fh.rst             |    8 --------
- .../zh_CN/driver-api/media/v4l2-intro.rst          |    8 --------
- .../zh_CN/driver-api/media/v4l2-subdev.rst         |    8 --------
- .../translations/zh_CN/driver-api/phy/phy.rst      |    4 ----
- .../translations/zh_CN/filesystems/debugfs.rst     |   11 -----------
- .../translations/zh_CN/filesystems/dnotify.rst     |    4 ----
- .../translations/zh_CN/filesystems/gfs2/glocks.rst |    8 --------
- .../translations/zh_CN/filesystems/gfs2/index.rst  |    8 --------
- .../zh_CN/filesystems/gfs2/uevents.rst             |    8 --------
- .../translations/zh_CN/filesystems/index.rst       |    2 --
- .../translations/zh_CN/filesystems/inotify.rst     |    4 ----
- .../translations/zh_CN/filesystems/sysfs.txt       |    2 --
- .../translations/zh_CN/filesystems/tmpfs.rst       |    2 --
- .../zh_CN/filesystems/ubifs-authentication.rst     |    8 --------
- .../translations/zh_CN/filesystems/ubifs.rst       |    8 --------
- .../translations/zh_CN/filesystems/virtiofs.rst    |    7 -------
- .../translations/zh_CN/iio/ep93xx_adc.rst          |    4 ----
- .../translations/zh_CN/iio/iio_configfs.rst        |    4 ----
- Documentation/translations/zh_CN/iio/index.rst     |    4 ----
- .../translations/zh_CN/infiniband/core_locking.rst |    9 ---------
- .../translations/zh_CN/infiniband/index.rst        |    9 ---------
- .../translations/zh_CN/infiniband/ipoib.rst        |    9 ---------
- .../translations/zh_CN/infiniband/sysfs.rst        |    9 ---------
- .../translations/zh_CN/infiniband/tag_matching.rst |    9 ---------
- .../translations/zh_CN/infiniband/user_mad.rst     |    9 ---------
- .../translations/zh_CN/infiniband/user_verbs.rst   |    9 ---------
- .../translations/zh_CN/kbuild/gcc-plugins.rst      |    1 -
- .../translations/zh_CN/kbuild/headers_install.rst  |    1 -
- Documentation/translations/zh_CN/kbuild/index.rst  |    1 -
- Documentation/translations/zh_CN/kbuild/kbuild.rst |    1 -
- .../translations/zh_CN/kbuild/kconfig.rst          |    1 -
- Documentation/translations/zh_CN/kbuild/llvm.rst   |    1 -
- .../zh_CN/kbuild/reproducible-builds.rst           |    2 --
- .../translations/zh_CN/kernel-hacking/hacking.rst  |    4 ----
- .../translations/zh_CN/kernel-hacking/index.rst    |    4 ----
- Documentation/translations/zh_CN/locking/index.rst |    4 ----
- .../translations/zh_CN/locking/mutex-design.rst    |    4 ----
- .../translations/zh_CN/locking/spinlocks.rst       |    4 ----
- .../zh_CN/maintainer/configure-git.rst             |    5 -----
- .../zh_CN/maintainer/maintainer-entry-profile.rst  |    4 ----
- .../zh_CN/maintainer/modifying-patches.rst         |    4 ----
- .../zh_CN/maintainer/pull-requests.rst             |    5 -----
- .../zh_CN/maintainer/rebasing-and-merging.rst      |    4 ----
- Documentation/translations/zh_CN/mm/active_mm.rst  |    7 -------
- Documentation/translations/zh_CN/mm/balance.rst    |    7 -------
- Documentation/translations/zh_CN/mm/damon/api.rst  |    7 -------
- .../translations/zh_CN/mm/damon/design.rst         |    7 -------
- Documentation/translations/zh_CN/mm/damon/faq.rst  |    7 -------
- .../translations/zh_CN/mm/damon/index.rst          |    7 -------
- .../translations/zh_CN/mm/free_page_reporting.rst  |    6 ------
- Documentation/translations/zh_CN/mm/highmem.rst    |    6 ------
- Documentation/translations/zh_CN/mm/hmm.rst        |    6 ------
- .../translations/zh_CN/mm/hugetlbfs_reserv.rst     |    6 ------
- Documentation/translations/zh_CN/mm/hwpoison.rst   |    7 -------
- Documentation/translations/zh_CN/mm/index.rst      |    6 ------
- Documentation/translations/zh_CN/mm/ksm.rst        |    4 ----
- .../translations/zh_CN/mm/memory-model.rst         |    7 -------
- .../translations/zh_CN/mm/mmu_notifier.rst         |    8 --------
- Documentation/translations/zh_CN/mm/numa.rst       |    7 -------
- .../zh_CN/mm/overcommit-accounting.rst             |    8 --------
- Documentation/translations/zh_CN/mm/page_frags.rst |    7 -------
- .../translations/zh_CN/mm/page_migration.rst       |    6 ------
- Documentation/translations/zh_CN/mm/page_owner.rst |    7 -------
- .../translations/zh_CN/mm/page_table_check.rst     |    7 -------
- .../translations/zh_CN/mm/page_tables.rst          |    6 ------
- .../translations/zh_CN/mm/physical_memory.rst      |    4 ----
- .../translations/zh_CN/mm/remap_file_pages.rst     |    7 -------
- .../zh_CN/mm/split_page_table_lock.rst             |    7 -------
- .../zh_CN/mm/vmalloced-kernel-stacks.rst           |    6 ------
- Documentation/translations/zh_CN/mm/zsmalloc.rst   |    6 ------
- .../translations/zh_CN/networking/alias.rst        |    6 ------
- .../translations/zh_CN/networking/driver.rst       |    4 ----
- .../translations/zh_CN/networking/generic-hdlc.rst |    4 ----
- .../translations/zh_CN/networking/index.rst        |    6 ------
- .../translations/zh_CN/networking/ipv6.rst         |    4 ----
- .../translations/zh_CN/networking/mptcp-sysctl.rst |    4 ----
- .../translations/zh_CN/networking/msg_zerocopy.rst |    9 ---------
- .../translations/zh_CN/networking/napi.rst         |    4 ----
- .../translations/zh_CN/networking/netif-msg.rst    |    4 ----
- .../translations/zh_CN/networking/netmem.rst       |    4 ----
- .../translations/zh_CN/networking/secid.rst        |    4 ----
- .../translations/zh_CN/networking/sriov.rst        |    4 ----
- .../translations/zh_CN/networking/team.rst         |    4 ----
- .../translations/zh_CN/networking/timestamping.rst |    4 ----
- .../translations/zh_CN/networking/vxlan.rst        |    9 ---------
- .../zh_CN/networking/xfrm/xfrm_proc.rst            |    4 ----
- Documentation/translations/zh_CN/PCI/acpi-info.rst |    7 -------
- Documentation/translations/zh_CN/PCI/index.rst     |    7 -------
- Documentation/translations/zh_CN/PCI/msi-howto.rst |    8 --------
- .../translations/zh_CN/PCI/pci-iov-howto.rst       |    8 --------
- Documentation/translations/zh_CN/PCI/pci.rst       |    8 --------
- .../translations/zh_CN/PCI/pciebus-howto.rst       |    8 --------
- Documentation/translations/zh_CN/PCI/sysfs-pci.rst |    8 --------
- Documentation/translations/zh_CN/peci/index.rst    |    6 ------
- Documentation/translations/zh_CN/peci/peci.rst     |    6 ------
- .../translations/zh_CN/power/energy-model.rst      |    4 ----
- Documentation/translations/zh_CN/power/index.rst   |    4 ----
- Documentation/translations/zh_CN/power/opp.rst     |    4 ----
- .../translations/zh_CN/process/1.Intro.rst         |    8 --------
- .../translations/zh_CN/process/2.Process.rst       |    8 --------
- .../translations/zh_CN/process/3.Early-stage.rst   |    8 --------
- .../translations/zh_CN/process/4.Coding.rst        |    8 --------
- .../translations/zh_CN/process/5.Posting.rst       |    8 --------
- .../translations/zh_CN/process/6.Followthrough.rst |    8 --------
- .../zh_CN/process/7.AdvancedTopics.rst             |    8 --------
- .../translations/zh_CN/process/8.Conclusion.rst    |    7 -------
- .../zh_CN/process/applying-patches.rst             |    4 ----
- .../translations/zh_CN/process/changes.rst         |    2 --
- .../process/code-of-conduct-interpretation.rst     |    1 -
- .../translations/zh_CN/process/code-of-conduct.rst |    1 -
- .../zh_CN/process/coding-assistants.rst            |    3 ---
- .../translations/zh_CN/process/coding-style.rst    |   12 ------------
- Documentation/translations/zh_CN/process/cve.rst   |    1 -
- .../process/debugging/gdb-kernel-debugging.rst     |    2 --
- .../zh_CN/process/development-process.rst          |    1 -
- .../translations/zh_CN/process/email-clients.rst   |   10 ----------
- .../zh_CN/process/embargoed-hardware-issues.rst    |    1 -
- .../zh_CN/process/generated-content.rst            |    3 ---
- Documentation/translations/zh_CN/process/howto.rst |   11 -----------
- Documentation/translations/zh_CN/process/index.rst |    4 ----
- .../zh_CN/process/kernel-driver-statement.rst      |    1 -
- .../zh_CN/process/kernel-enforcement-statement.rst |    1 -
- .../translations/zh_CN/process/license-rules.rst   |    1 -
- .../zh_CN/process/maintainer-pgp-guide.rst         |    4 ----
- .../zh_CN/process/management-style.rst             |    1 -
- .../zh_CN/process/programming-language.rst         |    1 -
- .../zh_CN/process/researcher-guidelines.rst        |    3 ---
- .../translations/zh_CN/process/security-bugs.rst   |    5 -----
- .../zh_CN/process/stable-api-nonsense.rst          |    6 ------
- .../zh_CN/process/stable-kernel-rules.rst          |   10 ----------
- .../zh_CN/process/submit-checklist.rst             |    3 ---
- .../zh_CN/process/submitting-patches.rst           |   10 ----------
- .../translations/zh_CN/process/threat-model.rst    |    3 ---
- .../zh_CN/process/volatile-considered-harmful.rst  |   11 -----------
- .../translations/zh_CN/rust/arch-support.rst       |    4 ----
- .../translations/zh_CN/rust/coding-guidelines.rst  |    4 ----
- .../zh_CN/rust/general-information.rst             |    5 -----
- Documentation/translations/zh_CN/rust/index.rst    |    4 ----
- .../translations/zh_CN/rust/quick-start.rst        |    5 -----
- Documentation/translations/zh_CN/rust/testing.rst  |    4 ----
- .../translations/zh_CN/scheduler/completion.rst    |    8 --------
- .../translations/zh_CN/scheduler/index.rst         |    9 ---------
- .../translations/zh_CN/scheduler/sched-arch.rst    |    8 --------
- .../translations/zh_CN/scheduler/sched-bwc.rst     |    8 --------
- .../zh_CN/scheduler/sched-capacity.rst             |    8 --------
- .../translations/zh_CN/scheduler/sched-debug.rst   |    4 ----
- .../zh_CN/scheduler/sched-design-CFS.rst           |    4 ----
- .../translations/zh_CN/scheduler/sched-domains.rst |    8 --------
- .../translations/zh_CN/scheduler/sched-energy.rst  |    4 ----
- .../zh_CN/scheduler/sched-nice-design.rst          |    4 ----
- .../translations/zh_CN/scheduler/sched-stats.rst   |    4 ----
- .../translations/zh_CN/scheduler/schedutil.rst     |    4 ----
- Documentation/translations/zh_CN/scsi/index.rst    |    8 --------
- Documentation/translations/zh_CN/scsi/libsas.rst   |    6 ------
- .../zh_CN/scsi/link_power_management_policy.rst    |    8 --------
- Documentation/translations/zh_CN/scsi/scsi_eh.rst  |    7 -------
- .../translations/zh_CN/scsi/scsi_mid_low_api.rst   |    8 --------
- .../translations/zh_CN/scsi/scsi-parameters.rst    |    8 --------
- Documentation/translations/zh_CN/scsi/scsi.rst     |    8 --------
- .../translations/zh_CN/scsi/sd-parameters.rst      |    8 --------
- Documentation/translations/zh_CN/scsi/wd719x.rst   |    6 ------
- .../translations/zh_CN/security/credentials.rst    |    3 ---
- .../translations/zh_CN/security/digsig.rst         |    3 ---
- .../translations/zh_CN/security/IMA-templates.rst  |    3 ---
- .../translations/zh_CN/security/index.rst          |    4 ----
- Documentation/translations/zh_CN/security/ipe.rst  |    3 ---
- .../translations/zh_CN/security/keys/index.rst     |    3 ---
- .../translations/zh_CN/security/landlock.rst       |    4 ----
- .../zh_CN/security/lsm-development.rst             |    3 ---
- Documentation/translations/zh_CN/security/lsm.rst  |    4 ----
- Documentation/translations/zh_CN/security/sak.rst  |    4 ----
- Documentation/translations/zh_CN/security/SCTP.rst |    3 ---
- .../translations/zh_CN/security/secrets/coco.rst   |    4 ----
- .../translations/zh_CN/security/secrets/index.rst  |    2 --
- .../zh_CN/security/self-protection.rst             |    4 ----
- .../translations/zh_CN/security/siphash.rst        |    4 ----
- .../zh_CN/security/snp-tdx-threat-model.rst        |    4 ----
- .../translations/zh_CN/security/tpm/index.rst      |    3 ---
- .../zh_CN/security/tpm/tpm_event_log.rst           |    3 ---
- .../zh_CN/security/tpm/tpm_ftpm_tee.rst            |    3 ---
- .../translations/zh_CN/security/tpm/tpm_tis.rst    |    3 ---
- .../zh_CN/security/tpm/tpm_vtpm_proxy.rst          |    3 ---
- .../zh_CN/security/tpm/tpm-security.rst            |    3 ---
- .../zh_CN/security/tpm/xen-tpmfront.rst            |    3 ---
- .../translations/zh_CN/sound/hd-audio/controls.rst |    2 --
- .../translations/zh_CN/sound/hd-audio/index.rst    |    2 --
- Documentation/translations/zh_CN/sound/index.rst   |    2 --
- Documentation/translations/zh_CN/staging/index.rst |    4 ----
- .../translations/zh_CN/staging/magic-number.rst    |    8 --------
- .../translations/zh_CN/staging/speculation.rst     |    4 ----
- Documentation/translations/zh_CN/staging/xz.rst    |    4 ----
- .../translations/zh_CN/subsystem-apis.rst          |    4 ----
- Documentation/translations/zh_CN/usb/acm.rst       |    7 -------
- .../translations/zh_CN/usb/authorization.rst       |    7 -------
- Documentation/translations/zh_CN/usb/chipidea.rst  |    7 -------
- Documentation/translations/zh_CN/usb/CREDITS       |    7 -------
- Documentation/translations/zh_CN/usb/dwc3.rst      |    7 -------
- Documentation/translations/zh_CN/usb/ehci.rst      |    7 -------
- Documentation/translations/zh_CN/usb/index.rst     |    7 -------
- Documentation/translations/zh_CN/usb/usbmon.rst    |    7 -------
- .../zh_CN/userspace-api/accelerators/ocxl.rst      |    4 ----
- .../zh_CN/userspace-api/ebpf/index.rst             |    4 ----
- .../zh_CN/userspace-api/ebpf/syscall.rst           |    4 ----
- .../translations/zh_CN/userspace-api/futex2.rst    |    4 ----
- .../translations/zh_CN/userspace-api/index.rst     |    4 ----
- .../zh_CN/userspace-api/no_new_privs.rst           |    4 ----
- .../zh_CN/userspace-api/seccomp_filter.rst         |    4 ----
- .../zh_CN/userspace-api/sysfs-platform_profile.rst |    4 ----
- .../translations/zh_CN/virt/acrn/cpuid.rst         |    8 --------
- .../translations/zh_CN/virt/acrn/index.rst         |    8 --------
- .../translations/zh_CN/virt/acrn/introduction.rst  |    8 --------
- .../translations/zh_CN/virt/acrn/io-request.rst    |    8 --------
- .../translations/zh_CN/virt/guest-halt-polling.rst |    8 --------
- Documentation/translations/zh_CN/virt/index.rst    |    8 --------
- .../translations/zh_CN/virt/ne_overview.rst        |    8 --------
- .../translations/zh_CN/virt/paravirt_ops.rst       |    9 ---------
- Documentation/translations/zh_CN/how-to.rst        |    4 ----
- 351 files changed, 1802 deletions(-)
+patch 6/10: new.  Rework the write context, the folio preparation and the
+unwritten extent tracking for multi-cluster mappings.  Unwritten extents
+become a range with an owner instead of one entry per cluster carrying a
+physical address; the physical cluster is looked up at conversion time
+with ocfs2_get_clusters_uncached().  The buffer_head path is ported onto
+this and still maps one cluster per call, so behaviour is unchanged.
+
+The buffer_head path keeps its own concurrency behaviour here.  The
+unwritten check still just defers to whichever write recorded the cluster,
+without distinguishing an owner, because the wait for foreign records
+arrives with the iomap mapping in patch 7.  And the orphan entry
+get_block() adds is removed in ocfs2_dio_bh_end_io(), as the old
+ocfs2_dio_end_io_write() did.  Both halves have to be in the same patch:
+leaving the entry set makes the next extending write recover it by
+truncating to i_size, which frees clusters another write has just
+allocated, and warning about a foreign record that nothing waits for
+fires under concurrent DIO.
+
+patch 7/10: new.  Switch the write path to iomap.
+ocfs2_dio_wr_map_blocks() replaces ocfs2_dio_wr_get_block() and hands out
+a mapping of as many clusters as one struct iomap can describe, up to
+16MB, stopped at the first cluster of a different kind.  Completion
+converts the recorded ranges and updates i_size.  The orphan add and
+remove and the EOF gap zeroing move to ocfs2_file_write_iter(), where
+inode_lock() serializes the writers and IOMAP_DIO_FORCE_WAIT makes an
+extending write complete before the function returns.  The kiocb passed in
+iomap_iter.private is the identity of the I/O, so the unwritten records
+belong to a specific write.  ocfs2 no longer needs LEGACY_DIRECT_IO.
+
+The mapping waits for unwritten records belonging to another dio before it
+takes the re-write fast path, and the unwritten check distinguishes its own
+records from a foreign one.  Those two arrive together: a completion that
+fails part way has already converted clusters and dropped the locks but
+still owns the records and is about to write the zeroed head/tail buffers
+over them, so the fast path must not hand them out first.
+
+Every path that falls back to generic_perform_write() upgrades the rw lock
+to EX, including the -ENOTBLK / zero-length bounce inside the direct
+branch.  Under coherency=buffered a PR lock lets another node write the
+same range directly while this node does a read-modify-write in the page
+cache.  This reinstates ocfs2_dio_upgrade_rw_lock(), which v12.1 removed
+over the stale inode state after the lock drop.  The drop is deliberate:
+PR is released and EX taken as two requests, because a single upgrade can
+deadlock in the cluster lock manager when two nodes upgrade at once, and
+no state is validated across the drop - the buffered write re-checks under
+the inode cluster lock in ocfs2_write_begin().
+
+A write that errors after completing a prefix converts that prefix and
+returns the byte count, as the buffer_head path did, instead of returning
+only an errno; the zeroed folios are only dropped when nothing is
+converted.  ip_dio_orphan_pid is reset in ocfs2_alloc_inode(), so a reused
+slab object plus a reused pid cannot make an unrelated write delete a
+crash-left orphan entry without the truncate recovery.  IOCB_NOWAIT skips
+ocfs2_dio_clear_orphan(), which takes a blocking cluster lock, and leaves
+the marker for a later write.  ocfs2_free_write_ctxt() runs the cached
+deallocs after unlocking the folios, so the error paths do not lose
+extents queued for deletion.
+
+patch 8/10: new.  Sub-page O_DIRECT overwrites of already-written blocks
+stay direct.  v12.1 demoted every non-page-aligned write when
+i_blocksize(inode) < PAGE_SIZE, which on 16K and 64K page kernels is every
+ocfs2 volume, so all sub-page overwrites took an exclusive rw lock and
+failed IOCB_NOWAIT.  Probe the partial blocks at both ends with a no-create
+lookup and demote only for a hole, an unwritten extent, or an extending
+write.  The probe runs at a second ocfs2_should_use_dio() call site, after
+generic_write_checks() has resolved O_APPEND and clamped the length and
+ocfs2_prepare_inode_for_write() has refreshed the inode.
+
+patch 9/10: new.  Write the zeroed head/tail buffers out at mapping time.
+They can be wholly beyond i_size until completion, and
+__block_write_full_folio() clears their dirty bit without submitting them,
+so the zeroes never reach the disk and the converted cluster exposes stale
+blocks.  Flushing at completion is too late: the buffers may already have
+been cleaned or the folio reclaimed.  Submit every buffer first and wait
+in a second pass, so a cluster spanning many folios does not cost one round
+trip per folio.
+
+patch 10/10: new.  Buffered writes wait for in-flight direct writes before
+deferring zeroing and unwritten conversion to them.  A dio that fails or
+ends short leaves the cluster unwritten while the buffered data sits in a
+dirty folio, and it reads back as zeroes once that folio is evicted.
+
+Two windows are left open deliberately:
+
+ - ocfs2_page_mkwrite() still defers zeroing and unwritten conversion to an
+   in-flight dio without waiting for it.  It holds no i_rwsem, and it is
+   reachable through get_user_pages() from bio_iov_iter_get_pages() when
+   the dio source buffer is an mmap of the same file, so a plain wait there
+   would match the dio's own records and deadlock against itself.  Closing
+   it needs a way to exclude the current task's own in-flight dio first.
+ - a failed extending dio still leaves its orphan entry and the clusters it
+   allocated beyond i_size for recovery.  The in-memory marker is kept so
+   the next extending write recovers them, but an unlink before that still
+   strands the inode until an unclean recovery.
+
+--------------
+# test report
+
+Tested on next-20261126, single node, o2cb cluster stack.
+
+## ocfs2 testsuite
+
+single_run-WIP.sh -d /dev/vdb (40G), mkfs -b 4k -C 16k -N 4
+--fs-features=usrquota,grpquota
+
+80 PASSED, 2 FAILED, total runtime 7706 seconds.  Identical to the
+pre-series baseline (80 PASSED, 2 FAILED, 7707 seconds).  The two failures
+are buildkernel data=writeback and data=ordered, both failing in 0 seconds
+on a missing buildkernel log file, unrelated to the filesystem.
+
+## xfstests
+
+./check -E ocfs2.exclude <90 generic DIO tests>
+mkfs -b 4k -C 16k -N 4 --fs-features=usrquota,grpquota
+
+52 pass, 10 fail, 28 not run.  Per-test verdicts identical to the
+pre-conversion baseline.  Failures: generic/091 generic/094 generic/219
+generic/263 generic/326 generic/328 generic/521 generic/587 generic/617
+generic/733 - all pre-existing.
+
+Also run on a 1M cluster volume, so clustersize > PAGE_SIZE and the
+head/tail folio paths actually execute: sub-cluster O_DIRECT zeroing reads
+back from disk correctly, and four concurrent O_DIRECT writers over a
+shared region complete without corruption.
+
+No WARNING, BUG or hung task in any run.  One lockdep report is seen during
+generic/113, a sb_writers -> i_rwsem -> ocfs2 rw lock chain against
+aio_write() in io_submit_one().  It does not fail the test and is not yet
+attributed; it is reported here rather than left out.
+
+The intermediate commit 6/10 was verified separately, since it is a live
+buffer_head path on the reworked write context: the ocfs2 directio_test
+basic, append and fill-hole modes each with four concurrent processes, the
+1M cluster test above, and a 24 test DIO xfstests subset.  All match the
+final revision on the same tests; the only failure is the pre-existing
+generic/263.
+
+All of the above was run on this revision.
+
+-------------
+patchset history
+
+v1 patch set:
+https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
+v2 patch set:
+https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
+v3 patch set:
+https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
+v4 patch set:
+https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
+v5 patch set:
+https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
+v6 patch set:
+https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
+v7 patch set:
+https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
+v8 patch set:
+https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
+v9 patch set:
+https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
+v10 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
+v11 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
+v12 patch set:
+https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
+v12.1 patch set:
+https://lore.kernel.org/ocfs2-devel/20261127033313.9169-1-heming.zhao@suse.com/
+
+-------------------
+Heming Zhao (7):
+  ocfs2: Add new ocfs2_map_blocks() to introduce iomap feature
+  ocfs2: switch DIO read path from buffer_head to iomap
+  ocfs2: add ocfs2_get_clusters_uncached()
+  ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
+  ocfs2: record the fsync transaction when CoW makes clusters writable
+  ocfs2: rework the direct write context for multi-cluster mappings
+  ocfs2: switch dio write path from buffer_head to iomap
+
+Joseph Qi (3):
+  ocfs2: keep sub-page overwrites of written blocks on direct I/O
+  ocfs2: write the dio zeroed head/tail buffers out before completion
+  ocfs2: make buffered writes wait for in-flight direct writes
+
+ fs/ocfs2/Kconfig        |    2 +-
+ fs/ocfs2/aops.c         | 2183 ++++++++++++++++++++++++++++++++-------
+ fs/ocfs2/aops.h         |   45 +-
+ fs/ocfs2/extent_map.c   |   34 +-
+ fs/ocfs2/extent_map.h   |    3 +
+ fs/ocfs2/file.c         |  348 ++++++-
+ fs/ocfs2/inode.h        |    8 +
+ fs/ocfs2/mmap.c         |    3 +-
+ fs/ocfs2/ocfs2.h        |   25 +-
+ fs/ocfs2/refcounttree.c |    2 +
+ fs/ocfs2/suballoc.c     |   50 +-
+ fs/ocfs2/suballoc.h     |    5 +
+ fs/ocfs2/super.c        |    3 +
+ 13 files changed, 2260 insertions(+), 451 deletions(-)
+
+-- 
+2.39.3
 
