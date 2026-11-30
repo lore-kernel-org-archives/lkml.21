@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022225;
-	b=LGc8iGPHCnc6Xh+LZU2eVcsSpTbwZLsihb1XPi8hWcHZaIs3rZeWPpdNM31YFDN8kuur
-	 cMykk+GJuUFHnk87Zc052/83ZXVrkTa4Bxf9/hrTn8wgREmYfr3G8KIeQpyfED2stoZ/k
-	 p/KP9DWR6jIAb4xUlSqCx5TS+Ggpj6M796XfGspHcUqiA1UYZG6MbiWxedEqLOVsXYthw
-	 4yy4uP78fV+4GMdfWuWUgB4bjxTPiElTCAuZX/tKnddk6GsMKqvRBR8Yk4ivpDdCR6BN4
-	 kCrafPcKT5Sv4GF3J6ZyU99BwQPD2bOcGSxtpSL4djYXo9Uf/TnsZqPkea18I9IbKXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022225;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
-	b=314H1TmqllyGrgq/NlZN4KdqUYFHMjpDQbfLFMaj7538/LvKCyO/kYp1wGZeXdXGd4LP
-	 p+gs6j4l/WqWYulj2pDzoeowpmrgy5HsrjMEMHdD6iznjROWeGTzBvfGgiO6iC7mNvNPJ
-	 p4pelDKYCWeJuxQ30HTRalJ1gp0PYRKo9JU8JKy+7G9uxTKhp3x9mIKkwuUeOlN/Ze5J4
-	 Gjlob2WLdr33mwWDiZ0JVZ5eoC7AC9SPOIxN5MPBJZ+CgQ1rp7ABgJ4au4pyWoOVonjw+
-	 7poOyJryifTxyJaRNdEMX4Xmdh1GRGKzNMJeAWONfOsZUhKUWur6Og79fOMNbxqZTCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796022288;
+	b=tM1NB8TwyAfl29MKMGbQpmcFKZXCJceApDr10ZwWbS3d6nTaGH2KJMxkZTRST3WZWQjs
+	 uJhxkHmoZRTt8fFRcbkoEvNl5orZrPEkgLZjApRfQuuBJkGhFiX9dbJ1nPGz4wAM7ED0k
+	 5mORZvfkrYIVv19WfYB6Cvznp0Z55XzQk2Gtjb5eaYLX979tanA6E4ICQjSvFWB3y6P0Y
+	 nga/ougOzZ9lfCvBEmwL9Z6V8AgtTtDzDmMW0yNbABdZ8izlBsaLHKoDkdjlnWkJklDDg
+	 l5ekhG9uyU5X52Ykf+rlWPHnJENbtf53tiEupFJ5xIjR9nnwp7AG3N854JYcZOTDI8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022288;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=cAFkNljzKdYtMrfwvagcYPANfS9KOoD1wXP1Osb3An98D5PkvrdKQ+CkFjWbh3zDyXUf
+	 i2Z8xItYd48UVtyRaTxe/lwglAVVfi7rA5fcjFiYtYWGopus35XIISdi9XhmM2kBd6wA7
+	 CxmcVtbjHCZ+M6d8K/EV8nyS+9nnKF4/bEkWToHEQ+cCtfHlBozcWRi31XD3qANKEbBIZ
+	 6KgmV+i4EPRcX8c/mVVGitOg2aZqeTnpEde9HRqGjtJ1H7sAzQNLAkBF2AKcFR3l3Pp1N
+	 5uqlqf2Fvw6UpE4mMyi9Qk0nsJtuNLsLEkvXn7bS/j5ZHRo32ZphDhj+GTsDmrS4pbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lYHtH/Yb";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D400606A335;
-	Mon, 30 Nov 2026 07:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D400606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF27606A31C;
+	Mon, 30 Nov 2026 07:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MzA5hiVZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796022224; x=1827558224;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=5EFrsday66WdfAupEkAl1GJxLxmWNltRCgFoK6P/mfo=;
-  b=MzA5hiVZlsXu5fR/syvCzXQ7xl6SgHQtxOBbLGs2zQfd4NgSwBBkINxu
-   qR1uRtYUOAXytNe+6lx52elk+4mgeJS9s7axalytGkXdANMhGbAbaURB8
-   tQ2bS1XrCH4A6OFJ7GoD6r1njBN2gXcKFW4VY7IbFoerFbYjD5x7qIefj
-   2IS1cwu3TfT4v7+eo0WiNzs2PPL1oEt/6Qa9t8vQ5PoVD9eBXQb2+GROq
-   bzz/aZz0ij13qJrSr8kpMf6JwDF0ZJ7S+yNSawT+ks/cUVgd8txGP52A1
-   w1aHzS03k6TmMLZEY3Po0k7yGlaiwnqZvnJYzD+I9VEtDnm3Fjw8FmDam
-   A==;
-X-CSE-ConnectionGUID: rKaXgl6JSqiY8R7E/Ay/Cg==
-X-CSE-MsgGUID: 7XtEn17TQIqUieoZiUS+AA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4889410"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4889410"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:03:44 -0800
-X-CSE-ConnectionGUID: E/VuOe47QiWj1tP7VtZu8w==
-X-CSE-MsgGUID: TfGlecjeRPOvDTbk6TDeDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12645220"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 29 Nov 2026 23:03:41 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xXvQH-00000001aBB-39N1;
-	Mon, 30 Nov 2026 07:03:37 +0000
-Date: Mon, 30 Nov 2026 15:03:15 +0800
-From: kernel test robot <lkp@intel.com>
-To: Gabriele Monaco <gmonaco@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Nam Cao <namcao@linutronix.de>, Wen Yang <wen.yang@linux.dev>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>,
-	Viktor Malik <vmalik@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	John Ogness <john.ogness@linutronix.de>
-Subject: Re: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and
- BPF kfuncs
-Message-ID: <20261130145356.NslWEbDE-lkp@intel.com>
-References: <20261126130004.127155-6-gmonaco@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYHtH/Yb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796022288;
+	b=1wzNXgO/2/jCOtMwRyZe1+sXwun4IdIZjKxKv9xF8WuGSEFEZqhq6GQvGC9a2SXUU1Mj
+	 DjaW6OzMl2ze4YomZrqUHdo+eT1aF9pi705b1IVomVWtdcFk1JNX58HNZ0Rkk+TcUBMSH
+	 Kp1Whiu4ZKcM9ya6VBXX3U3LlStuewy8JzBk9Xi8wXrk2u2tKxLGbqJnKmhZ+F5eX37/b
+	 89QRcc1/pb5gN2FiP7oCfyYIgcVgYKQsiEryzUwNZi5cga/g2GYRA3cvF+j4qcUwmqetB
+	 2RvmdYRyfZ2PYCnrHPeiMyJd17wtBDnRoiIIAc69aWt1y7CK/KnsCbnzarkVMcaXJFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796022288;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	b=papIOjJsu9YQFh+2yZ754aazud1zoyj0ZLmKg2DqtVvJ1qSLjbblNi3j6wjPJvweG5St
+	 zuTXP/gT4ll6HRCK2OpBxkT/3d+BXqSfxJj4rxQigl8AgODwN8R6hryj9panOXhAVwpQ9
+	 9cK5JUEjOWE8TNfLqmj6wsYvlZG91yAuyjpOZVGnkXDmLI+mEy3txixKcGPJEwne+tcC/
+	 0GVBeYZI4+M/3LWpqfyJz9GdiYBj/SZypGRymAxCWqRwPV3l8sCvg/T8sQ1beLQI3HLcL
+	 IcKLQ52qIP61HEUsq9e9C/DLCEOkjA1vlq1JVTlkEQkD+vJoNqDH4lDqb0YM7pO/Vsw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3C1411F00896;
+	Mon, 30 Nov 2026 07:04:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796022287;
+	bh=ZUkxj060fNSRzkGNIQMGtir7UuqMH4GvHsp5MU4Rvxc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=lYHtH/YbzKfMowgHohcU+2d1Js6h3z6hHEPQCxVBzsNt40Hb21GfpCA78yBkGy59u
+	 cYw8vrF39tUZ2Dxk5ePXVDPLkSgOc1COwECEskyCxIl+weN8kd+tPDqxBpqLth6Zrl
+	 PLPK3Jed+cOAr1FUQf693KoJUssda4+/9K3KYslsBNfWj1XqoBHGnfWLBJRDW1ylq4
+	 bvgkKPFSBCTt7E1DQHVUPy+2HakA/nsnjFyGQ/t/97dvLiDeZ8+xXojP9nK57uJcHV
+	 at9/rVPxvx9F32MLqREtY1fQj6BIzQ+m1snwaIo7K6eu1X9OXVjl9VlhqWt3tqvNfg
+	 HTMGjBLcnJu3Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BA6094E736;
+	Mon, 30 Nov 2026 07:04:44 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 30 Nov 2026 07:04:35 +0000
+Subject: [PATCH net v9 1/5] net: phy: move irq_suspended and irq_rerun out
+ of the bitfield
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,42 +83,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126130004.127155-6-gmonaco@redhat.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-b4-phylib-mac-pm-irq-v3-v9-1-7b9c3c9ac9f7@iav.lv>
+References: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
+In-Reply-To: <20261130-b4-phylib-mac-pm-irq-v3-v9-0-7b9c3c9ac9f7@iav.lv>
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Russell King <linux@armlinux.org.uk>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Lukas Wunner <lukas@wunner.de>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, 
+ Wei Fang <wei.fang@nxp.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Paul Barker <paul@pbarker.dev>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Doug Berger <opendmb@gmail.com>, 
+ Thangaraj Samynathan <Thangaraj.S@microchip.com>, 
+ Shenwei Wang <shenwei.wang@nxp.com>, 
+ Haoning Cheng <Haoning.CHENG@cn.bosch.com>, 
+ Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3402; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=1XHRI0Nw53btbb+MtVePkDjlCIGcBTaEMAyG/nk44DY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNm8Cpz3rmZ/qRa0Sv15OD3+17fVPeU/9i77aOl7JPcrw
+ +vOPW+ndpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJnBJiZJgsk+b8V8vrT4R6
+ tJJSoXljAZfHX5+H3cuPrFU/c8bh5XuGf+pTmR4eK2d4v+uA2wPpRZwSOvZemwStZKtv/DbSbw1
+ N5gYA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-Hi Gabriele,
+From: Igor Velkov <iav@iav.lv>
 
-kernel test robot noticed the following build errors:
+irq_suspended and irq_rerun share a word with link, autoneg_complete
+and interrupts. phy_interrupt() sets irq_rerun from the IRQ thread
+without phydev->lock, while the state machine writes link and
+autoneg_complete under it and phy_request_interrupt()/
+phy_free_interrupt() write interrupts, so one read-modify-write can
+undo another. A lost irq_rerun leaves the PHY interrupt disabled after
+resume, as phy_interrupt() has already disabled the line.
 
-[auto build test ERROR on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
+The last patch of this series sets irq_suspended for PHYs whose MAC
+driver manages PHY PM; with stmmac that happens before the MAC stops
+the PHY, which widens the window.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriele-Monaco/sched-Add-task-enqueue-dequeue-trace-points/20261126-135947
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261126130004.127155-6-gmonaco%40redhat.com
-patch subject: [PATCH v3 05/18] rv: Add generic monitor event tracepoints and BPF kfuncs
-config: x86_64-randconfig-008-20250618 (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130145356.NslWEbDE-lkp@intel.com/reproduce)
+Taking phydev->lock in phy_interrupt() alone does not close it:
+phy_suspend() stores suspended in the same word and cannot hold the
+lock across phy_may_wakeup(), which may take it, and phy_init_hw() and
+mdio_bus_phy_suspend() write the word unlocked too. Locking every
+writer, MAC drivers included, is a wide audit, and one missed now or
+added later reopens the race.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261130145356.NslWEbDE-lkp@intel.com/
+Make both flags bools.
 
-All errors (new ones prefixed by >>):
+Fixes: 1758bde2e4aa ("net: phy: Don't trigger state machine while in suspend")
+Tested-by: Haoning Cheng <Haoning.CHENG@cn.bosch.com>
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+ drivers/net/phy/phy.c        | 2 +-
+ drivers/net/phy/phy_device.c | 6 +++---
+ include/linux/phy.h          | 7 +++++--
+ 3 files changed, 9 insertions(+), 6 deletions(-)
 
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_event_monitor':
-   kernel/trace/rv/rv_trace.h:324:(.text+0xc6): undefined reference to `__tracepoint_event_monitor'
-   ld: kernel/trace/rv/rv_trace.h:324:(.text+0xde): undefined reference to `__SCT__tp_func_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o: in function `__do_trace_error_monitor':
-   kernel/trace/rv/rv_trace.h:328:(.text+0x266): undefined reference to `__tracepoint_error_monitor'
-   ld: kernel/trace/rv/rv_trace.h:328:(.text+0x27e): undefined reference to `__SCT__tp_func_error_monitor'
-   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x8): undefined reference to `__tracepoint_event_monitor'
-   ld: kernel/trace/rv/rv_bpf.o:(__jump_table+0x18): undefined reference to `__tracepoint_error_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x4): undefined reference to `__SCK__tp_func_event_monitor'
->> ld: kernel/trace/rv/rv_bpf.o:(.static_call_sites+0x14): undefined reference to `__SCK__tp_func_error_monitor'
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index fce9bc7be330..9af303d60bd6 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -1430,7 +1430,7 @@ static irqreturn_t phy_interrupt(int irq, void *phy_dat)
+ 				pm_wakeup_dev_event(parent, 0, true);
+ 		}
+ 
+-		phydev->irq_rerun = 1;
++		phydev->irq_rerun = true;
+ 		disable_irq_nosync(irq);
+ 		return IRQ_HANDLED;
+ 	}
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index b39e945cebd7..1791d578f4dd 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -344,7 +344,7 @@ static __maybe_unused int mdio_bus_phy_suspend(struct device *dev)
+ 	 * has resumed. Wait for concurrent interrupt handler to complete.
+ 	 */
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 1;
++		phydev->irq_suspended = true;
+ 		synchronize_irq(phydev->irq);
+ 	}
+ 
+@@ -394,14 +394,14 @@ static __maybe_unused int mdio_bus_phy_resume(struct device *dev)
+ 		return ret;
+ no_resume:
+ 	if (phy_interrupt_is_valid(phydev)) {
+-		phydev->irq_suspended = 0;
++		phydev->irq_suspended = false;
+ 		synchronize_irq(phydev->irq);
+ 
+ 		/* Rerun interrupts which were postponed by phy_interrupt()
+ 		 * because they occurred during the system sleep transition.
+ 		 */
+ 		if (phydev->irq_rerun) {
+-			phydev->irq_rerun = 0;
++			phydev->irq_rerun = false;
+ 			enable_irq(phydev->irq);
+ 			irq_wake_thread(phydev->irq, phydev);
+ 		}
+diff --git a/include/linux/phy.h b/include/linux/phy.h
+index 21afc2082b17..23539e90c987 100644
+--- a/include/linux/phy.h
++++ b/include/linux/phy.h
+@@ -726,8 +726,11 @@ struct phy_device {
+ 
+ 	/* Interrupts are enabled */
+ 	unsigned interrupts:1;
+-	unsigned irq_suspended:1;
+-	unsigned irq_rerun:1;
++	/* Not bitfields: a bitfield store rewrites the whole word and can undo
++	 * a concurrent store to another of its bits
++	 */
++	bool irq_suspended;
++	bool irq_rerun;
+ 
+ 	unsigned default_timestamp:1;
+ 
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
+
