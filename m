@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796039990;
-	b=jhex5WvjtC0SelxQfmbILgv9m2RLOupfKj4gzEbTMYPzw19bCBchocPJbdFKtDMibAGq
-	 c19YvNu/uuQhrnjOYYC6H68SPmV1elN/+eKFoyivOlw0L/NpSMVv/v9LUSWqjh2mrG6D8
-	 oBo5fhxpE5U0wMpDkk1cDUkKdO9M6JGnaBIlPW6J6LfT+WIn5tfc59AIX0FhMWdEa42M3
-	 ndZ2043++9KNWaKFcs8tTiyptkIWzkwiF2kIHdQH0QUzIQlY+9owPmoPsLqFpbCbEQ6GM
-	 kY5xur31Mz5sYBxeVtuaFsCydYjKgX4fCkGRVpuu/8qxdEB0E7as4aXjaOoBNvoQHDg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796039990;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=B4C7ZkbZDRZ4zV/UrSOS8CTyfTCwH/ShQ1uugtFBiyg=;
-	b=Kcfioh56GW6amIXTYVyz3DFI4vjBTs+DUOMO8lBbhDM95g35liUzmUL3Dva8FyM7P42O
-	 9LV0i7maDRocTpzxZjnGrz3JIUoHA5Z/zYNJeYslWWdM//Kiu3wrGujtmoPmmv14yFVMV
-	 IaUOasf0Tr2KXIKoeKR66aaDNz3r4QJGguHf2D+kLFmOWEKQlsXBa21RvuN2HHC1WIyJe
-	 Ojp1oP8JNrkY+SvY7eC08P/sgvRuuSlBHjfJECzTGab0BXUex9yvGTGa9eRQegZKy+DCU
-	 yV9XQNMk0K5B3FKI3ioAfveG54E08YXsJPHkE7/naohbvLtrXU5RSHNoxXccY3Wp/+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Catoztrl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E84A606A334;
-	Mon, 30 Nov 2026 11:59:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Catoztrl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796039990;
-	b=wsfNsb8y3eiN+0xjgM0uniYWoZoxtIjo7utXXeP9FSATUeB00ohB90DqQ5kjO42zX4zP
-	 AijERGc4RitIZAp62ZUFBlWhUlNUGRmIQj7vSvZfpBm9hOsc6/VRaVWgbIBuu/DBXGu5W
-	 n8v/9CXZbWOUjwZrr1AgAQB/edzbuqVPHO77n1NPs4Ef278gnSK6h8sS1BNmKDp7L0y/F
-	 D+7h33tLZCcEEZsjloDh/pX3FRhovhTOetraZIW1UsYmjJgeNAgrgChxNdniMANyeZrJ3
-	 RHWh1H8M4iAElb6aYWPWMioIUb4Ypi/6iJmJhwI+wO4oGqCnKGRi0KaU7eHyo8z5bwA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796039990;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=B4C7ZkbZDRZ4zV/UrSOS8CTyfTCwH/ShQ1uugtFBiyg=;
-	b=BwHXZbyuzzy226AQyJBdZWkBowztduox+/gqiQDj81oCQJysG4cQBfLIyqF2p1cNjWGN
-	 /t5GMlcUYz7ietDyEcIWAHI5Z64wVJXvFuFF5y4NrhA6i2Y0r92StRbouv0zR/rqCQXdr
-	 v/cdY6QyD1upWUPWfVA4fUNXsGUukUaLp5v/JZDno5+gRgIfwDIzQioCnqK0/WIpRnv6l
-	 HTTXkB7Bef1wJ5c8emcUBHEia5QoBbwDSXN8iEF7QmXgyibY8mlpCmM4O7DgCUFx5Ggr8
-	 HdISSXEM+fGOciO8GZ2wh5xN1E0piWz32nEIPX6iugjfd5QjvHtoW5dCg05P2FSb1GQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796040012;
+	b=bjwMJk1gRk02PHQ5saFUkn+IDAT74e6z29+SchTMaVWlhc8vlgn7u+1RjhcqLabqcFR5
+	 O3SlbmZ0WzK89K6aj03sx117gnfSKsgoWno7ZXu65hGSz921p4/SVh6gXfCxVOBheFvEn
+	 b8+iQd4R3UfQUqVx8QDhnOIGof7pwncenrfa1z4F1XywxNLYmwXhhB3j3P9U16VUbQPRO
+	 mlxkG9gRR1Ta2VRFsLgu1D/A5NDcukMhucgk8OZYSIUdRYDocLyCTF+7myqrmCCUdf4bx
+	 o5GxqUYy6Clfn9yJzLcIV70O9XkIUwTwxQn27mjmu52WDbzAM4STTu0IPqD7Q8wZTGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040012;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6snv9V/YlAwpwE12/M4Lqx5KazkUg5csblHroHkt3jw=;
+	b=O2x7qFyViGDxW/NfSm8EykHOPZQrIpCfztlGefFnFEYqdL3I9f5wuK9I/dECr+iXVIlF
+	 4X1jTnlSzyNfw61mfV2G9L/8jZIPk+XYEtUba+hzIHDhLulH/2X8Br3PyoLUbbkUOxQIY
+	 BJHOJFUyxCp9LI6HXGYw/DM1PZJXzduXoUx2J6dawB1qS74WL18B8SigX7K9345Ro4Mg2
+	 j78MNsWbgcSNADIXnT8t/ZJW4SHRtOHyRcDyGG4qu790BFIBYSyVrGsTrnG3pJ2vR+2Um
+	 xdBxjnad4p0gZOnWCwv6CM7UXphx6bWi6tYrGFEgs1b8SMrquGNJhtAa8jevDuneOWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xdompmie;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5972D1F00899;
-	Mon, 30 Nov 2026 11:59:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039990;
-	bh=B4C7ZkbZDRZ4zV/UrSOS8CTyfTCwH/ShQ1uugtFBiyg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CatoztrlhV4rEWm200sQVixN37KsH4GE8gr/kHeekU6nDEKph/xRYgngNar9C3siW
-	 xeysBLY89yRkdiWUX2Vl+Y+/Ll/t7+utdfMCMz5t12rMM+zkKtHtfmfaJVlNU6t0xF
-	 y5F5E/OCwJIMKDII98Q6hlf8IKFbbS0MKDTYxGVpQ43QBtCua/DBDuEzZOGeRz+0l1
-	 8cZF3DXBNYm+bn5leMHkr6DnafKP/h6I5jECq2LwYN8PH/4kr88HKg1+fFXJ5J9z3S
-	 6+d3svv1JODog6Bs9KDjY6xBAT1ksrQZ1yYpwxcNpwXsGvQ3QZWkjlw5vXtwDtA43O
-	 ZOeQGbbc9gAvw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D6ACE4E819;
-	Mon, 30 Nov 2026 11:59:40 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Mon, 30 Nov 2026 11:59:22 +0000
-Subject: [PATCH v5 2/3] pwm: meson: add the PWM count driver data
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB06D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:00:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB06D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xdompmie
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796040005; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=6snv9V/YlAwpwE12/M4Lqx5KazkUg5csblHroHkt3jw=;
+	b=xdompmien/M+4nGcz/GtPeg79HmgRra21y7ZN5czflydcYJLXWuOAha8AiSsIC+1P8FeRxVqcR9wEr+X4BQNZ4idDbMX7PNpjMEW3meng87OsxB9b7bSp/UqjT5JVqWgQSPp26OZjZNU9QlEQuTb6+e3UZBbYbCfHvN2ex08GMs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R641e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032089153;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XFlQIyD_1796040004;
+Received: from 30.221.130.26(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFlQIyD_1796040004 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 20:00:04 +0800
+Message-ID: <15805f4a-7a23-4538-a7af-4e2c1111afe3@linux.alibaba.com>
+Date: Mon, 30 Nov 2026 20:00:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,165 +53,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-s6-s7-pwm-v5-2-396935d2987d@amlogic.com>
-References: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
-In-Reply-To: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Alexandre Mergnat <amergnat@baylibre.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796039978; l=4336;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=UFA+4HIieRGY66BIlfpQHgfnmS5eqVMOMPEuesWlAHE=;
- b=kLHA4FnsqTi3ClsKmVu/bHFlk7llh/61quHWxZ0itw/NY0VykYZWgwzfFy/Y5t5t1hkfaPXMW
- PzI5+QPqKNfBI10uMo1CM1PGIvo8etgAXrhlkcpNtBB+dJWuim6Aqgg
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Reply-To: xianwei.zhao@amlogic.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v13 06/10] ocfs2: rework the direct write context for
+ multi-cluster mappings
+To: sashiko-reviews@lists.linux.dev, Heming Zhao <heming.zhao@suse.com>,
+ Christoph Hellwig <hch@lst.de>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261130100203.383093-1-joseph.qi@linux.alibaba.com>
+ <20261130100203.383093-7-joseph.qi@linux.alibaba.com>
+ <sashiko-outbox-240858@kernel.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-240858@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-
-To prepare adding support for XYZ which doesn't have 2 but 1
-PWM outputs, make the various loops iterater using chip->npwm
-instead of the constant MESON_NUM_PWMS.
-
-Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- drivers/pwm/pwm-meson.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
-index 3a28c853089f..422aa8bb20b4 100644
---- a/drivers/pwm/pwm-meson.c
-+++ b/drivers/pwm/pwm-meson.c
-@@ -108,6 +108,7 @@ struct meson_pwm_data {
- 	int (*channels_init)(struct pwm_chip *chip);
- 	bool has_constant;
- 	bool has_polarity;
-+	u8 npwm;
- };
- 
- struct meson_pwm {
-@@ -440,7 +441,7 @@ static int meson_pwm_init_clocks_meson8b(struct pwm_chip *chip,
- 	char name[255];
- 	int err;
- 
--	for (i = 0; i < MESON_NUM_PWMS; i++) {
-+	for (i = 0; i < chip->npwm; i++) {
- 		struct meson_pwm_channel *channel = &meson->channels[i];
- 		struct clk_parent_data div_parent = {}, gate_parent = {};
- 		struct clk_init_data init = {};
-@@ -580,6 +581,7 @@ static int meson_pwm_init_channels_per_channel_clk(struct pwm_chip *chip)
- static const struct meson_pwm_data pwm_meson8b_data = {
- 	.parent_names = { "xtal", NULL, "fclk_div4", "fclk_div3" },
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
-+	.npwm = 2,
- };
- 
- /*
-@@ -589,6 +591,7 @@ static const struct meson_pwm_data pwm_meson8b_data = {
- static const struct meson_pwm_data pwm_gxbb_ao_data = {
- 	.parent_names = { "xtal", "clk81", NULL, NULL },
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_axg_ee_data = {
-@@ -596,6 +599,7 @@ static const struct meson_pwm_data pwm_axg_ee_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_axg_ao_data = {
-@@ -603,6 +607,7 @@ static const struct meson_pwm_data pwm_axg_ao_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_g12a_ee_data = {
-@@ -610,6 +615,7 @@ static const struct meson_pwm_data pwm_g12a_ee_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
-@@ -617,6 +623,7 @@ static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
-@@ -624,22 +631,26 @@ static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_meson8_v2_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_v2,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_meson_axg_v2_data = {
- 	.channels_init = meson_pwm_init_channels_meson8b_v2,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct meson_pwm_data pwm_s4_data = {
- 	.channels_init = meson_pwm_init_channels_per_channel_clk,
- 	.has_constant = true,
- 	.has_polarity = true,
-+	.npwm = 2,
- };
- 
- static const struct of_device_id meson_pwm_matches[] = {
-@@ -699,9 +710,10 @@ static int meson_pwm_probe(struct platform_device *pdev)
- {
- 	struct pwm_chip *chip;
- 	struct meson_pwm *meson;
-+	const struct meson_pwm_data *pdata = of_device_get_match_data(&pdev->dev);
- 	int err;
- 
--	chip = devm_pwmchip_alloc(&pdev->dev, MESON_NUM_PWMS, sizeof(*meson));
-+	chip = devm_pwmchip_alloc(&pdev->dev, pdata->npwm, sizeof(*meson));
- 	if (IS_ERR(chip))
- 		return PTR_ERR(chip);
- 	meson = to_meson_pwm(chip);
-@@ -713,7 +725,7 @@ static int meson_pwm_probe(struct platform_device *pdev)
- 	spin_lock_init(&meson->lock);
- 	chip->ops = &meson_pwm_ops;
- 
--	meson->data = of_device_get_match_data(&pdev->dev);
-+	meson->data = pdata;
- 
- 	err = meson->data->channels_init(chip);
- 	if (err < 0)
-
--- 
-2.52.0
 
 
+On 11/30/26 6:28 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] ocfs2: short direct write marks unzeroed partial cluster
+>   written in ocfs2_dio_end_io_write()
+> --
+> 
+> commit 25ecce6352ba3b041ae3cd99d8a7842789bba66e
+> Author: Heming Zhao <heming.zhao@suse.com>
+> 
+> ocfs2: rework the direct write context for multi-cluster mappings
+> 
+> This commit reworks ocfs2_write_ctxt and unwritten extent tracking to
+> handle multi-cluster ranges for direct writes instead of mapping one
+> cluster at a time.
+> 
+>> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+>> index 21cdc5c29331d..e3e28584e7410 100644
+>> --- a/fs/ocfs2/aops.c
+>> +++ b/fs/ocfs2/aops.c
+> [ ... ]
+>> @@ -1084,7 +1182,85 @@ static int ocfs2_prepare_folio_for_write(struct inode *inode, u64 *p_blkno,
+> [ ... ]
+>> +static int ocfs2_grab_folios_direct(struct address_space *mapping,
+>> +		struct ocfs2_write_ctxt *wc, loff_t user_pos, unsigned user_len)
+>> +{
+> [ ... ]
+>> +		for (i = 0; i < ppc; i++) {
+>> +			unsigned long index = start + i;
+>> +			struct folio *folio;
+>> +
+>> +			if (index >= last_index)
+>> +				break;
+>> +
+>> +			/* Track the slots in use, for the unlock/commit loops. */
+>> +			wc->w_num_folios = max_t(unsigned int, wc->w_num_folios,
+>> +						 win * ppc + i + 1);
+>> +
+>> +			/* The direct io target has no page cache page here. */
+>> +			if (index >= target_index && index <= end_index)
+>> +				continue;
+> [ ... ]
+>> @@ -2151,9 +2747,222 @@ static int ocfs2_write_end(const struct kiocb *iocb,
+>>  	return ret;
+>>  }
+>>  
+>> +/*
+>> + * Convert the unwritten extents of a direct write, which is finished,
+>> + * and change the file size if it has been extended.
+>> + *
+>> + * @head are the clusters the write has zeroed or allocated, recorded by
+>> + * ocfs2_dio_wr_map_blocks(). Those which are not covered by the data
+>> + * written, [offset, offset + bytes), are left unwritten.
+>> + */
+>> +static int ocfs2_dio_end_io_write(struct inode *inode,
+>> +				  loff_t offset,
+>> +				  ssize_t bytes,
+>> +				  struct list_head *head)
+>> +{
+>> +	struct ocfs2_cached_dealloc_ctxt dealloc;
+>> +	struct ocfs2_extent_tree et;
+>> +	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+>> +	struct ocfs2_inode_info *oi = OCFS2_I(inode);
+>> +	struct ocfs2_unwritten_extent *ue;
+>> +	struct buffer_head *di_bh = NULL;
+>> +	struct ocfs2_dinode *di;
+>> +	struct ocfs2_alloc_context *data_ac = NULL;
+>> +	struct ocfs2_alloc_context *meta_ac = NULL;
+>> +	handle_t *handle = NULL;
+>> +	loff_t end = offset + bytes;
+>> +	int ret = 0, credits = 0, batch = 0, pass;
+>> +	u32 first_cpos, last_cpos;
+>> +	u32 extents_to_split = 0;
+>> +
+>> +	first_cpos = offset >> osb->s_clustersize_bits;
+>> +	last_cpos = ocfs2_clusters_for_bytes(inode->i_sb, end);
+> 
+> [Severity: High]
+> Can a short direct write to a hole or unwritten extent within i_size cause
+> ocfs2_dio_end_io_write() to mark an unzeroed partial cluster as written,
+> exposing stale disk blocks?
+> 
+> When s_clustersize > PAGE_SIZE, ocfs2_grab_folios_direct() skips zeroing
+> all pages in [target_index, end_index] and all middle clusters, assuming
+> direct I/O will overwrite the entire mapped range [user_pos, user_pos +
+> user_len).  If the write stops short (for example, pwritev() faults on a
+> later iovec after submitting the first page of a cluster), the remaining
+> blocks of that cluster in [end, user_pos + user_len) are neither written
+> by direct I/O nor zeroed through the page cache.  Rounding end up with
+> ocfs2_clusters_for_bytes() into last_cpos then converts the entire cluster
+> containing end - 1 from OCFS2_EXT_UNWRITTEN to written.
+> 
+
+This seems a false postive finding.
+In this patch the direct write path is still the buffer_head one:
+ocfs2_direct_IO() calls __blockdev_direct_IO(), and that core already
+zeroes the outstanding mapped blocks when a write faults partway through
+a mapping.
+
+Thanks,
+Joseph
