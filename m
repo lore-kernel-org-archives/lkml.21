@@ -1,75 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054653;
-	b=YMYp0wsMCkJDCw1wwVQx9yND4CbWxFe5vqewzd3cD9P06ciLciw3bQVvlATZLC2vGz+H
-	 gQYmBQZkOaFRdB/619Cakxz+r7r150H2/SxyKt8znaLNrneVGfphP9QgEcZELOmH/KSoB
-	 jzM2t0voZLTjZ2nGS6/eIN/g3ARFoSfotlaosQJULUu3hgWjzv+D9e3VrPbFWP087gd3Y
-	 AcPAwDeG9A3SOoGiYb9vTp5/eHa3VnDaUsEwpzfQJmQ0wF7ffrfq8vlMO+fbfHfHULo0d
-	 X3FOxjvMbo3ysDNlLiXLZ9+o9Og8iHL3qB3O5cfgsWQtTM2XZvlryW31kizpoUYZZ2g==
+	t=1796054665;
+	b=E6gBKRUejEiuTF7XVnPandOZhZ1VzJsc02qVM/qMlz4u7HibjUqtHzrN9oCQX715GOl0
+	 4pquABFAwv5XOaLu8RhG9BpsZWeEEO5mPDwd8hiulo12HprcZFAAcI0a96xse/2b2r7jl
+	 W8EpQCq95a7JgvBlBolbzDbrVz87dJQk7Kb6Dy9p8yRgDcsXDVByHlrSZLcUNNozbhIw2
+	 R/W2y8VzQgItaAC+SJ3jqnJ0SCpwfQApkal2h+1Ys/k+k98OjSgkn3UmPiQr/gXKwOHqg
+	 /tK8dIL4tkI4pm0dSa/u/+U/7TOlqE9TlrHJkjQ9J8OU4KhwjEUgP59cEaLvgg1M9ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054653;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bH4zdW1Q0oc1nKF8sCbANjZ6w9t1BZKnu2hQDEmcLWo=;
-	b=Jjb1hK6P8fgOBjaI5CCCOio+1AY38Xnl7b4qJRF/4HQdXB6fDjLcjSKEHCQ4ijGPBano
-	 EDSx3tXt05q9ERv0BYAtQHs7+sokvOQvEcV7V4RSqcYNe0JwyX6FedVXEMgu0S44rQzwQ
-	 O7pmh5lNjSSUwJzsOxVcyvn2Xcg9NjxDyqGH0Gp5Id/+70qHYNrUEQzDYc6DEmesA533j
-	 vpcqXqcjhtLZxGonZL/jaNPrOaDbfLesFMC1HPgIOLylS+fEm6LAkn8yRaA2eI8yU4nht
-	 1NddMWSymy2fb1yf5WSIgGXbJ44FJmQXXmgWf4aUxH+CGnRYH6pITJbS6LqHxTWKikA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054665;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=C5WYNl0EDHOJg29mXEUT2KlGz9WDOH7fadVaqmqBRb4=;
+	b=V3jy/0slXRveIYXi6u5unWDi5c8Pm3XRlOnDPSofo9cbJvya0zCZoq9xD2b8QetjvK18
+	 i5wzgh0gdv4Gjn0WPCs9Dx9L8MnAnkj3/CKg7E+8UEDTxGXz6aZMLE+1u/xmi+TkkmWee
+	 k+kxNHYEqzWxKP2IvwmJU77Ftjo6eto0uABgwCI1kE/Dwmp7/MQpUj6buLZCndl+M2gzj
+	 iSDN2ILXgw36Xj9dYirSpCU/69OyOFcTLpkYY+3S6pDHJXG2kPZ4mXMrvfTlS7NdH+HWs
+	 QIvT04UflcbkOXPARrVfi7HIJ33Thi4AE3IKEL9HmCi10o/grRJINreLl3oDMmisOsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz2eCXZE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLDSVISK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E42606A329;
-	Mon, 30 Nov 2026 16:04:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 096F3606A33F;
+	Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz2eCXZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35591F000C1;
-	Mon, 30 Nov 2026 16:04:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLDSVISK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1BBA01F000C1;
+	Mon, 30 Nov 2026 16:04:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054653;
-	bh=bH4zdW1Q0oc1nKF8sCbANjZ6w9t1BZKnu2hQDEmcLWo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gz2eCXZEYAuEPvF4dIldxiyg5pyPN4l1HS71h45IOJ5cSQRH7yU7hVT/c/IuX3Kd6
-	 202FLbDYp/ZZ0wrFhv0tTEJkLe5e9E2KjDIwV3MGpPr/UL7HOt3OmB7LaglxS+tyXf
-	 xFe0Ye2Elx0d2kt+KxP9RRgkbhTodD36VH2kozTd0Yibvz6RJSVBdjxf9qthT7rVfG
-	 pm5Gur+5+ZNRrPFr2wi69Ckb/xx66v0GO3lrH8t5V8fdnXQjSU/PaU4kU23LCKlF61
-	 2hSnmIAQjNm+FFUuJb1E8oxxW/L5JglbDSDD1EWfHOE0BYPaeAo1u3ejMXElLwGSaB
-	 I2MEIWif0OZvw==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 7F0E9198003A;
-	Mon, 30 Nov 2026 11:04:10 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:04:10 -0500
-X-ME-Sender: <xms:ep4Na6owCnkUVneNk1HUGAxGw1S0kv9QLEVc1lw4SONW3F0Q3jnx_Q>
-    <xme:ep4Na-KTZkTVvmrZuFa829tWg9PvBEtJ4xvZo07mPGlXPw6mzPhOUog0G-O7C0yQm
-    vjcWxn8Jg-Q3cVzqEYMB6Wv7bKe8RiAp8NS-2GqbuY4nwIpSWPnB8k>
-X-ME-Received: <xmr:ep4Na3ia_PqZ9J6Vi31q9wKm1iTHX4AFS351dBxfp0vnjy_eDNqGs4uu6pWyhslPE8qP>
-X-ME-Proxy-Cause: dmFkZTFtZbVKawsmWIXjC2mBScwa1noOYCyok/DosJXf/2U/JD437MdKBDlc+Cqr2e2osV
-    EfOlYYO0qrWyzu+df2vjciCABKBuBzJbVuD6LXn1RC4zz5pbmIlelgNrJg6SZP+uSE4jyO
-    8ZipJRbSjOtbq5jPnKD+pklhaZcRsR1LZoXP6kBr7S+8/zlsqdXnUgr7iZvgDTP2ZuK+Qp
-    WxqVNVOcuioSwgFr0WMnkqYd+v2eUZOVDnCloTweMroCS/g9fOjv24J+UmIWkNkn+ZZzzJ
-    Q8rV/miVZRG02Fxz5elbXA7oeZsq7n3bHqeMnQYwOTLJcyLdUV9d0j4loehgCpxufb8FIG
-    hFt8Ydt3iSNkH2QTCpz+lDReAp420sfXWIOjAhe35vF3S6a8O7UPvDLkX3cC3Z6dh4hABI
-    bymuFk0+eVYfGdBzfCH+YmtAmIaEYe12s1OX+hNun9C6giWzb0PzWbZfGJ9w/RH7YbRI5j
-    CKbKEOpkHgOtmIYITOEiuNyU8vz2ywosR1WvEdMQNKnkVV4MGBkg9vSB1XhJKnPz3NB1VM
-    rBXb0KwDTBej/my6sfeXl4QlRx8HOdBGCCqByzBqtClLiX+tCBV5MCRxbSfThvfRvyKhi7
-    KpEeyyUzXW9j8GZdjxN9bI5jxJiNziMAUnV5YD3gdBNpjz4xI7mNuWvF2Xyg
-X-ME-Proxy: <xmx:ep4Na39UrOKgjSLOD_RNFemD-4shzKHrmfFfFykGHfQC-2MB2rvX6g>
-    <xmx:ep4Na7rKVGJUKM1DrMUG0ui_QJHo3_Z1gjsWNJlppprTuI6jxotWdQ>
-    <xmx:ep4Na8N2W1GQFVh5IbhV3KXtQAfx_oQxhB9nWpBN0tuXLWpe9dDW3g>
-    <xmx:ep4Na54gTHvT8c7o5hsWAYgnu4QDuHENrvJtilfj1DGiCXtxS-8c8g>
-    <xmx:ep4Na4UpT6yYNnRE-c_i2ZMzZrWKb8MoAaryQZhcMvKe0N90DOwfviWy>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 11:04:06 -0500 (EST)
-Message-ID: <f907a15f-0c88-4c5a-80e8-c11ee90557ac@kernel.org>
-Date: Mon, 30 Nov 2026 17:04:06 +0100
+	s=k20260515; t=1796054664;
+	bh=C5WYNl0EDHOJg29mXEUT2KlGz9WDOH7fadVaqmqBRb4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QLDSVISK5GGvHKJUz4IboaoNHBudMz+8NmnfCk+b2MuLqkDBmg4TEJrAwbPe3zWqu
+	 0UlMgN1eAq+dTcanZzNLYhIwhLTdY4JRElO4bEMT5kzbBjqccFOtSHI52Tpk6Lb41b
+	 pdl0hv7fizyNOh4IdwH6PMiQL42EBD47oRNoexY3ujn7PEXlwkOAQj1YspPY8Mr01w
+	 UDkLruGbgF2nWAtLlbGMRfPgz6N5hWLUQRnlc2r5Fv9/cz4qLHaQzoGKQAW27jrwMQ
+	 le9jRYywc/ycWHJSgfu8VVECjEA3Xl7hm9t6aU+F8RMYAtbEuFKZYTn9Kk8gurJl9D
+	 a9t30arojL/Ow==
+Date: Mon, 30 Nov 2026 17:04:22 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: keguang.zhang@gmail.com
+Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
+ validation
+Message-ID: <aw2eaS0sHEKINIhJ@monoceros>
+References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
+ <20260920-pwm-loongson-fix-v4-3-41b36b3c6497@gmail.com>
+ <aw2cpsSG3p0uCsL4@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,47 +59,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
- handlers
-To: Gary Guo <gary@garyguo.net>
-Cc: Janne Grunau <j@jannau.net>, Alice Ryhl <aliceryhl@google.com>,
- Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
- Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, nova-gpu@lists.linux.dev,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- rust-for-linux@vger.kernel.org
-References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
- <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
- <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
- <CAH5fLgjSH9nB7G-90HW97K-J0KuwSa6XpP0tVq67czNbYeCQnQ@mail.gmail.com>
- <20261130141927.GC41778@robin.jannau.net>
- <DN8NMBGU6CQC.2YBONZV859BTY@garyguo.net>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <DN8NMBGU6CQC.2YBONZV859BTY@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7lbsuym24kghje4o"
+Content-Disposition: inline
+In-Reply-To: <aw2cpsSG3p0uCsL4@monoceros>
 
-On 11/30/26 4:35 PM, Gary Guo wrote:
-> I asked a clanker to search for the codebase (and I verified), and there're a
-> few ioctls that return non-zero on success:
-> 
-> - DRM_IOCTL_I915_PERF_OPEN -- returning a file descriptor
-> - DRM_IOCTL_I915_PERF_ADD_CONFIG -- returning a OA config ID
-> - DRM_IOCTL_XE_OBSERVATION -- returning FD or OA config ID
-> - DRM_IOCTL_MSM_PERFCNTR_CONFIG -- returning a FD
-> 
-> All of them are driver-specific ioctls and according to the clanker none of the
-> core ioctls return non-zero on success (unverified). 
-> 
-> I think we can define a trait for allowed return values perhaps? Initially just
-> implement it for () which converts to 0, and we can add more when it's needed in
-> the future.
-I think we should keep it simple and just return Result for now; it seems unlikely
-we ever need something else.
+
+--7lbsuym24kghje4o
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
+ validation
+MIME-Version: 1.0
+
+On Mon, Nov 30, 2026 at 05:03:38PM +0100, Uwe Kleine-K=F6nig wrote:
+> Also I wonder if the RST bit should be used when modifying the period
+> (or how the hardware behaves if the internal counter is already higher
+> than the newly configured period).
+
+Ah, that's patch 2, never mind.
+
+Best regards
+Uwe
+
+--7lbsuym24kghje4o
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnoQACgkQj4D7WH0S
+/k7kzQgAtKvbdunUyRlo9FOPT+h+d1kS6k1Cs1EU+CkbUwz5Z9QSsk1V5r7cWXrq
+p3tJOvIw62Zte7vrOazrhEZUqB2uS2OzuvT1r2/rc1czwyYOnNvtnIlZCxFHF5IE
+zjrVxjQis/tGS9OhNxzHlZQOYWnAjnm3y9aJUKKrGNDaqmuQlMvA4aTS7LDjKtGj
+2/cXyyqD4WyuKBBYGZbeObaYbjxJCN2CM+xq9pSB7fefVchur0D6e3qFwgH7gosI
+IhVedIU7UNF+wRQBB7HLjQwzldPrtAL+ADbj53Fh/4mJxXuu+aEEQCNf3EW/4Z3M
+hLYwOO8e4Sv++BjTd1Mmzu4ho9KZJA==
+=8dl9
+-----END PGP SIGNATURE-----
+
+--7lbsuym24kghje4o--
