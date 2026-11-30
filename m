@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796080874;
-	b=lSPYMXv7wKc6spzlx3Ou9/bu5LRxbn5dUEwb+LExba2rBEIR4IiikKessi0YdXgc42ns
-	 hyESN/2uOwQDKaGmueY2Z7CLMTpwrzz/99V2Ne9PJ4VqVciIzoDWWn6WEKhMi8zAqgx2N
-	 PJOekv3gwRzN9d6AicXNpOZ1phvRUXMS1pxmwJztFbH0KcBIBDLcwH1aaHLtGXvkZCVSS
-	 YLCROK77D/fGoU/4MWcwPfc7U3+Ms/2Z7y9FOj97L1WK43yESFlJE3zVHQ05EVQzVZw7P
-	 bCmxlPqPirkeuWVluuifxFPMoqxB0dn/8OfQm3d1qlX6OBsyeT2X7KuOC6pwEqf/vWA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080874;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zTkSGIezKsFnx5ungu5E+1x9ME7vZIpk9PqN/4DH0uk=;
-	b=acR4Eg9KyO6oVs7gvH2oJfm2QynvyI0HxxZcffn5qRv8Q275X1M0gsYyE0sxIZgtEkMW
-	 80WImagkrjD8Jc1q6Vh4VrJN7kQ4If2nlBfoBW6SB3YfTNUM1A+oGoKTk3PTf8xngTk6h
-	 MvWrbvE9/luBakavj3ZZsdveceaOYjxyQSykJrJwD3uHbn77oSHLk378xUJXsZlJW58BU
-	 Zg5TbA/1t2eZwaP5UoshYNdYXTZbAuCRLSqhpI/DGj65XUHNQCU3TK9cz5eOSOuVvUryP
-	 GiSsiKKrzC1wrQcg2rANgQgeaiep0l+BnnH/WUSg7wppGcLhEbqA/LxHXxjIU1jNF3w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDdAxxsi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.10
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010010.outbound.protection.outlook.com [40.93.198.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796080949;
+	b=xnirZtRB5KDpLa1MYtSlgdtRY2wKoSHkOk4CB4JzpEUqfIQlwAV4/YSxmRvIQ4xrH4KS
+	 z1bRsnyINtW5ISBoUwC2IDu8jvpemNMOLRDNSmwgCnyGuUi1bdQQxe20bP/uRUerGkwey
+	 qGm4J1LeyPBrY1fYubrfnFPufUh1hXIf7xoJ/pKEV0v/YBiUqx66iAS8w3a8L33a0eTZs
+	 wOv/8W77z3F/JmNx1mutrvS1ymC+q78UnzxaPZ7uB6nbdDCxhy09lbvDnF7tDNYc4b3U2
+	 TmUmcDUXs098ylnVmGo6sNyWsNFFvUUnYSafVt1Gc2hw7GVrajn+H/VmHAv4jtWYfkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080949;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=MVvHd96zDIGPBll45puxntrsxHDWx6HaqCRYXxM4hV8=;
+	b=fvmUlpJeWf1ZxcMHHuJOWpeVr/rzz/raAXGI6OJZ3LdBo4gikp81eQ+LC4DjZ/dH4qym
+	 AB0gYv+zVuTWrdAfMStN3yk8Ytao2s7jbmlp2fWjsSxyVt2qdXFBeF6PulEt70SlWT/8n
+	 qfWZpkiYR3fheQie63XXly3K30baMUL+ZsNVsN8Nfyt7cd2Z+wH0YogQmpONTkoMQ6iZO
+	 9zqKw0ypfw7pYwh1l14l2i2Aly3FTBKHkfnp3xCUwVOtHeugqenhQLnl1E1ZyBlDrTt+1
+	 KCF/Xmxby9WJ/hOmE/UIsOhqToWOJYPnifiI8D/SJ21gBam42UqHjRrEl94K3u0LHug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="CGKMw/Ub";
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B644606A31A;
-	Mon, 30 Nov 2026 23:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B644606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80FD9606A31A;
+	Mon, 30 Nov 2026 23:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80FD9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDdAxxsi
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zG/Zb0mv19m1W3jbZ0ilWlnR3o4e8FyNwTr10Q0L5Yy+FCuQMJvf0a6wB8rzGhaSMbExUYgIcyC7blxdUQCnk3dlI8Fexi7t1YNhNXEaz4IZOlawH2ZcgoffokydT8Dj22GAcWqkuizZ20urfbysEczkmI6SsFBKTVTD7HH+EiinQz0iIo6vF4o+S/xDw9qKYHARh6Mziq+11W0Qi/QPx/iuNwQtEbg0lPMFEbqP05Tl+xTRr+35Emm80gJZhgBF1TC/Gjle1ljbtNqnd0GFzkBteE5CUEjEK9UEdeoqy16jArG808BF8em7uot7wvO0jbQVp+ij7loIkC5U3deT5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zTkSGIezKsFnx5ungu5E+1x9ME7vZIpk9PqN/4DH0uk=;
- b=DUg3DBd35fJoOvhU+cxa8JbcfXQsVtetepczYK9mgMwWve5OtX2Phj31/+JOjFvK35dwr+1aX6WYblS/shcyLf93gZ5icD7zNF0UG9/nVRsb5XmuKHZsYv9rwhrTix1Ss/saA1byRniDnRhDJX9AfNtZNbqW9ZxrWSeRpYHaTKqm1CefXI2ioxZIRnc4n2+zH4Co7qI63nOV4OUccQi0cYCYucjXnX2GA9e3UkrHQMeiZbjwanrIGL681n2vf0IgAcMiVOwOJn4zKM9KWctXWj87hiEhqX88RrozwOvR88Xr31GPShJYFimLuCmg3GeQM1HL+cuehQoM0DWVMA2o0A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zTkSGIezKsFnx5ungu5E+1x9ME7vZIpk9PqN/4DH0uk=;
- b=VDdAxxsiaw1PfoD8VHKq7pTorTk6CxhMazMil9P3zBLZbZyq0M2oWAMCpfQmlAA+hUqhWs92vjtAgW17Wkc1VOjOZfUXdYmLoD07tHbn96CU5i2v6uxy+eqr9s32wTO2VxhjbQ9kHqA+ISdwctHlW7IjjBjmIls4sdFn3ifO3JE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CHAPR12MB999249.namprd12.prod.outlook.com
- (2603:10b6:610:300::24) by IA1PR12MB8466.namprd12.prod.outlook.com
- (2603:10b6:208:44b::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 23:21:06 +0000
-Received: from CHAPR12MB999249.namprd12.prod.outlook.com
- ([fe80::1cfd:535b:cec6:5077]) by CHAPR12MB999249.namprd12.prod.outlook.com
- ([fe80::1cfd:535b:cec6:5077%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 23:21:06 +0000
-Message-ID: <7913b752-ab8b-474c-8841-69674de2ff8f@amd.com>
-Date: Mon, 30 Nov 2026 17:21:03 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/25] dmaengine: Smart Data Accelerator Interface
- (SDXI) basic support
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, David Rientjes <rientjes@google.com>,
- John.Kariuki@amd.com, Jonathan Cameron <jic23@kernel.org>,
- Kinsey Ho <kinseyho@google.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
- Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
- Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
- dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-pci@vger.kernel.org
-References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
- <20261130182942.82006-1-ravis.opensrc@gmail.com>
-Content-Language: en-US
-From: "Lynch, Nathan" <nathan.lynch@amd.com>
-In-Reply-To: <20261130182942.82006-1-ravis.opensrc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SN6P244CA0001.NAMP244.PROD.OUTLOOK.COM
- (2603:10b6:805:106::24) To CHAPR12MB999249.namprd12.prod.outlook.com
- (2603:10b6:610:300::24)
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=CGKMw/Ub
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id B73244015C;
+	Tue,  1 Dec 2026 10:22:23 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796080943;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=MVvHd96zDIGPBll45puxntrsxHDWx6HaqCRYXxM4hV8=;
+	b=CGKMw/UbfTl/C4PH4mGZ9KpkSCtdH+nRxXjyTprnnRWyFhhG7pl8+c30aZY9ZvxyhBXdZD
+	9gGMFfMbzLRk1szkH9U0RIHPeRhgaSO9BR2swpnu3jQR+4UptMeNFA/ZHyrfKDRsMYsvcX
+	KGLS0upbmIkTzWzzt2J0ecCkKgDfoFoOqXRa/6ZS1HzBzCv+3eg6f5QBKRTfP7QElZAsnf
+	Z1Vx9x8Sy/l7kAzaz+UmtwO80GnjioZ4G7ScTYvMxNI3z+YCdFf9f0JQMdapb2LC9Eloy8
+	J3k/Vxdzy80Fwhv47fJLVeBIPnIK2X/1HXsMK8Whc4KSdb5j8NCrVo1BMq59Ew==
+Message-ID: <be3b18bffdbeff56ea98da7927316b98f4dd2079.camel@d-silva.org>
+Subject: Re: [PATCH v2 2/2] phy: sun4i-usb: clear SIDDQ before the PHY reset
+ on A733
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Vinod Koul
+	 <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam	
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski	
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai	
+ <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel
+ Holland	 <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, Xu
+ Rao	 <raoxu@uniontech.com>, linux-phy@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:22:23 +1100
+In-Reply-To: <20261116105544.669029-3-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com>
+	 <20261116105544.669029-3-vinicius.eduardo.pedrosa@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,97 +100,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999249:EE_|IA1PR12MB8466:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9f237ac8-fd38-42d6-5806-08df4f389bc9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	TI5ZHxbpOltFIaL27rhTDjq3dqX3GepBHYzMnt0u167mQK0bvKR7y+i9AiJTRiufss/uSvOWXA88SIogT8oJGJtHvuxsk9S36/1Q/nSiBfbkibtT1ETxU/1HiMSgAZZbXwyEkwRpOWkly2n9cdpSbj3VXDRLvLgN6NVAJ3cb5Wzd9erYu1351gYfIECK3MXb64TulGpQghu9s+UwvB5yymEBfbAKO0gSeyrumJOl2aYOHcX1zUeX/BvKbBW1BVSphpiex7x5dIHj3pQhtG3BqpcC3WawoDGKkd9Cfwq3WLwxYqCUYP/B3VhK6Bl0WQaX2+sfK+cMWMnOZ/MxjcXd/ZZPq7ADdXo00fQonDQkT+iiAVGJfvotcbeNb4OXC0+z90W9qVVZRGpccoA7sGeaeYC2jeiUB+TDlKDej8H7uzNjU/jJWmF25shT0MrsYE1kCuUy91AObUX8RA+IAF4dCVhzjNqFaXbtlwzkNRERfe12ymhUID0yAShXueuR/ZTDYZCc6gMUZ6iV1I31dWPyxvczfNWqHbtU6G9g6129C4nElObp5QZfuHbA1BGLhvTtVC/Phr6NUHy2XgdhbTXBHbsZfCqO0JYYU3zn8dhdXoXNc5H21Y7MudRDBsfGeoZgQ/XKp2U2gDahOaDikIxN7uf31sau4U75XE1xqMFxbIk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999249.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZXNZNjRWaVNvUDBCdlRsTHNxU2ZadGlnYWNiM0xaSERZeE5QQUdQbUpRV3hw?=
- =?utf-8?B?RDhiYmR6R2hLZFlvTnB5VjlOWk9YYmpxbXVKK2NEQS9ZWTdEU2hUWDV3Q1lH?=
- =?utf-8?B?MVI2Y1d1M3VOL0padUlJYXhlZFdMNW5zZWMxazI3elQ0dEw2Y0hjSk9md1hX?=
- =?utf-8?B?R0JLbTE2YVJNMi9iZnVPOWphdlBPVTdTL0o4VlgvbWl1WmFsZmNjOUZYZnNO?=
- =?utf-8?B?MXNGZzBZRkpwTTQwM0g3RklHY3lMU3VSSEpmQTEyMkx3a2x5eXZHU3dlYVdS?=
- =?utf-8?B?c0dYY0h4VkRveW5jOWtyVkR0cFlmMFdLbGRhOElyS3QzNmJRUm8xQ0VxdG51?=
- =?utf-8?B?RS9iQ3BtZ01YQ25haTNUM29meXB4cXFySStiUldwUFlqNzZydWEvRkplYTlQ?=
- =?utf-8?B?eXZKWnhiTzVRZHdnTU5halNCVGdWWkpxcHFTOWlaaVh1dEdhRTNCV2pmOEps?=
- =?utf-8?B?U1FmTk8ySUM5ck1VTFVpcndlem1iNjlWeWJPNjNRaWJsMnhhakU4V2FxLzRS?=
- =?utf-8?B?OGpyVEM2Mlg4dWRrK3hPdFowNC81TGVVLzZ2amhlTnZ1cERDaG4xZS9TREMx?=
- =?utf-8?B?Zi81YXBKZDh0NGRxTXhoQ0tBRnhjWVlPczVUSm9IbzFrazZmNDlHR1pkM29x?=
- =?utf-8?B?VFVETnFUVHlLaGFnOE9CblZ1QVdnNHNUdEhMdVZTM3pRa3duSWxoNFpZY3JD?=
- =?utf-8?B?ZHV3V0l3UTZCeHlWTzVRYytQYmx3UmhaRkgrUDY3K290ZWhlM3VUL1JLN1J2?=
- =?utf-8?B?NDZBQnZiL0VFZUs5ZHE0VTNaWkorWEo5eVRJazROKzBJRDhFNUdwUnNVdzRR?=
- =?utf-8?B?VXJFL0xlM2htL1lyVEtRVU4wTS91L0J0OXlBZFJEV1ZjMFVoaS9aY3RNNmUv?=
- =?utf-8?B?VlZNYWNKVWlmY0FITk9RZHUwZjJzeHdLQXBjZ1JKK1hCVE9LcVBDZDF6UmRq?=
- =?utf-8?B?RGMxSmhaZlFUVTI1Q2VseVYrVTk3VUJnSjlCU0YyTUhPUm81cWIwbTlYSlA3?=
- =?utf-8?B?bHNMU3pmT1ZsS1Z0WnY4TnZPcWxRU2RjQldjVGY1NkdMdUZZdUh4MkFJRVVR?=
- =?utf-8?B?dzQwR1RFeFNJSkN1ZmNnaFYzaUhCM21zaUZZekhUWkZLQ1dFZE1yeG9WSjVS?=
- =?utf-8?B?YVB5STNuWlJhcXFxL1FyL2lKeUV1b3JoRWN5NjdlcWFTNUdHRW03SmtLcVVl?=
- =?utf-8?B?V1FscXBENGJMRE9ETjk2R256VWxXekV1Z1BkdVppS04xekYwdTFaS0lObWow?=
- =?utf-8?B?QzVFQkExV3laS2VXcmZ1T01MTnE2M3IxM29ydDkvcHVFTjNjVFM1MGw4cng0?=
- =?utf-8?B?UWttR2ptUElYaTRlb25BeTJaNUZoYUI4ZzdFanlwd1loN1FBVnJoTnc0bFhx?=
- =?utf-8?B?blI1ck9ZZXAxK2tlbWhoM1VpZVUwTHRWZXFyaVEwRjl1NW5JYS9FTS9WQlBB?=
- =?utf-8?B?dmFTQjRnVDFNYkl1ZytXL0NLM0gxbGJESFZaN3VSVjdkb0xqclR3bzFSZEI4?=
- =?utf-8?B?NldkRU5XRjlFQjg0NnVRV2NmUVhxVElBbnpIYU92SzhDaVRWUnNrcHUyaVNp?=
- =?utf-8?B?YkI5SktzWFBIUVIzejNVaEJUTERaZ21naVVuSGE4ck1weFBkNUJMNTdLa2RR?=
- =?utf-8?B?ZENsK05uTW9aU3BpdU9ucXJsdklHQ1dKYlBYa3B4bFAwcmdYUHF2dFljTXFN?=
- =?utf-8?B?Z0IwVFhKcWVoL2xuUWRlRUxRZkJGOURwUE9VVXJ4ZzFOcVE1Z3REZ25zbm0y?=
- =?utf-8?B?T2hXV1dEWFBXT0liM1c0Ukwvai9zU1BtWG9rM1ljZzdoRVlacEFOVXJJMUpT?=
- =?utf-8?B?bThwS3E1K1V6ZHJOMmgwYXdXM2U1bE5kWlkvN1R2bUZwLzBRRWk2SVFxS05q?=
- =?utf-8?B?R0ZTei9tSko3RDRFc2hqOENtZE9JSlZ4NEE2Z3M3eWFkQmRtb1c4QnpwZ3lE?=
- =?utf-8?B?WkZiSUI1Sm1acEpJZFJDeWJ4REtkc2gvWlhickR6UjFhamUxbm9lMXVFR3E2?=
- =?utf-8?B?Y2VRQ3F6ZW1DMXFmVFpvZXcwRXBJeUF4N09IZmdZUG9SVmhIUGN5dDAxNk1i?=
- =?utf-8?B?dTZ1OHV2b1FZSHNSdXFkYktNSGR5YmFBZGUxN0RWS3VsTk5oUEJ0NERpVW0z?=
- =?utf-8?B?Q09VZEdyYnZFRHdERmxZMzhHM0xEbnJNaFd2SzJVMGlwcllLcG1YTjVDaFYx?=
- =?utf-8?B?L2tIU1p3WUlQVzloenNxRm1GVlc1Yzc0c0tJSVN4RnBoUy9ETytGMTN5RUdv?=
- =?utf-8?B?UmZ5a1dMK2Rnd05wVmc5NnhiSVlMTjVvOXRJWHRzN2hZK2dJOGhadnhQOFp1?=
- =?utf-8?B?eVF6LzdWOUdwcWpVL2dGTEJHNThvbEZ2WjdiWm5TcDBjTXo4ZURsZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9f237ac8-fd38-42d6-5806-08df4f389bc9
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999249.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 23:21:06.1429
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: letKjekcpSMaaFH0WLiSn+CPxz2+urU4CoRNY3ZJpmwKqFSKRX+2fk8GbLzNymCpi1qQTe9NFvc4vpPYDr6nxQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8466
 
-On 11/30/2026 12:29 PM, Ravi Jonnalagadda wrote:
-> - Both functions probe with max_buffer 11, max_cxt 63, 140 MSI-X
->   entries and 64 vectors allocated.
-> - dmatest: 37.8 M tests, 0 failures.
-> - Placement test: 16.2 M copies, 0 errors, 0 mismatches.
-> - Stream test: 6.8 M and 7.0 M copies, no DMA error.
-> - Placement test throughput, streaming, on the first function: GB/s
->   = total bytes / wall time from the first submit to the last
->   completion over all channels, median of 3 runs:
-> 
->   size   | channels | DRAM->DRAM | DRAM->CXL | CXL->DRAM
->   -------+----------+------------+-----------+----------
->   4 KiB  | 1        |        0.6 |       0.6 |       0.6
->   4 KiB  | 4        |        2.1 |       2.3 |       2.3
->   4 KiB  | 16       |        5.8 |       5.9 |       5.8
->   64 KiB | 1        |        7.5 |       8.7 |       8.4
->   64 KiB | 4        |       16.0 |      23.2 |      22.8
->   64 KiB | 16       |       23.0 |      41.9 |      36.8
->   2 MiB  | 1        |       23.0 |      40.6 |      40.9
->   2 MiB  | 4        |       24.1 |      47.7 |      47.9
->   2 MiB  | 16       |       24.4 |      47.7 |      46.5
-> 
->   * At 2 MiB, from 4 channels on, both CXL directions reach about
->     48 GB/s and DRAM to DRAM about 24 GB/s. More channels share that
->     rate evenly.
+On Mon, 2026-11-16 at 07:55 -0300, Vinicius Pedrosa wrote:
+> sun4i_usb_phy_init() deasserts the PHY reset first and clears SIDDQ in
+> the PMU HCI_PHY_CTL register afterwards. The order comes from the H3
+> support and the reason for it isn't documented.
+>=20
+> On a Cubie A7Z (A733), the Wi-Fi module on USB1 sometimes came up
+> at full speed on the OHCI companion and failed enumeration with -62.
+> This happened in 3 of 40 warm boots with a separate local PHY tuning
+> change applied.
+>=20
+> With that tuning disabled, the current order failed once in 31 warm
+> boots. Clearing SIDDQ before releasing reset had no failures in 60
+> warm boots in the same interleaved run, or in 10 cold boots.
+> Why the order matters is not understood.
+>=20
+> The vendor BSP clears SIDDQ while the PHY is still in reset, in its
+> common host path.
+>=20
+> Add a config flag for the early clear and set it only for the A733,
+> whose config is otherwise the D1 one. The other SoCs keep the current
+> order: the manuals don't specify one and they weren't tested.
+>=20
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> ---
+> =C2=A0drivers/phy/allwinner/phy-sun4i-usb.c | 35 +++++++++++++++++++++++-=
+---
+> =C2=A01 file changed, 30 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinne=
+r/phy-sun4i-usb.c
+> index e2fbf8ccf99e..c918085a9281 100644
+> --- a/drivers/phy/allwinner/phy-sun4i-usb.c
+> +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+> @@ -105,6 +105,7 @@ struct sun4i_usb_phy_cfg {
+> =C2=A0 bool phy0_dual_route;
+> =C2=A0 bool needs_phy2_siddq;
+> =C2=A0 bool siddq_in_base;
+> + bool siddq_before_reset;
+> =C2=A0 bool poll_vbusen;
+> =C2=A0 int missing_phys;
+> =C2=A0};
+> @@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_ph=
+y *phy, int enable)
+> =C2=A0 writel(reg_value, phy->pmu);
+> =C2=A0}
+> =C2=A0
+> +static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
+> +{
+> + struct sun4i_usb_phy_data *data =3D to_sun4i_usb_phy_data(phy);
+> + u32 val;
+> +
+> + if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
+> + return;
+> +
+> + val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
+> + val &=3D ~data->cfg->hci_phy_ctl_clear;
+> + writel(val, phy->pmu + REG_HCI_PHY_CTL);
+> +}
+> +
+> =C2=A0static int sun4i_usb_phy_init(struct phy *_phy)
+> =C2=A0{
+> =C2=A0 struct sun4i_usb_phy *phy =3D phy_get_drvdata(_phy);
+> @@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+> =C2=A0 return ret;
+> =C2=A0 }
+> =C2=A0
+> + /* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
+> + if (data->cfg->siddq_before_reset)
+> + sun4i_usb_phy_clear_hci_phy_ctl(phy);
+> +
+> =C2=A0 ret =3D reset_control_deassert(phy->reset);
+> =C2=A0 if (ret) {
+> =C2=A0 clk_disable_unprepare(phy->clk2);
+> @@ -321,11 +339,8 @@ static int sun4i_usb_phy_init(struct phy *_phy)
+> =C2=A0 clk_disable_unprepare(phy->clk2);
+> =C2=A0 }
+> =C2=A0
+> - if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
+> - val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
+> - val &=3D ~data->cfg->hci_phy_ctl_clear;
+> - writel(val, phy->pmu + REG_HCI_PHY_CTL);
+> - }
+> + if (!data->cfg->siddq_before_reset)
+> + sun4i_usb_phy_clear_hci_phy_ctl(phy);
+> =C2=A0
+> =C2=A0 if (data->cfg->siddq_in_base) {
+> =C2=A0 if (phy->index =3D=3D 0) {
+> @@ -1013,6 +1028,15 @@ static const struct sun4i_usb_phy_cfg sun50i_h616_=
+cfg =3D {
+> =C2=A0 .siddq_in_base =3D true,
+> =C2=A0};
+> =C2=A0
+> +static const struct sun4i_usb_phy_cfg sun60i_a733_cfg =3D {
+> + .phyctl_offset =3D REG_PHYCTL_A33,
+> + .dedicated_clocks =3D true,
+> + .hci_phy_ctl_clear =3D PHY_CTL_SIDDQ,
+> + .phy0_dual_route =3D true,
+> + .siddq_in_base =3D true,
+> + .siddq_before_reset =3D true,
+> +};
+> +
+> =C2=A0static const struct of_device_id sun4i_usb_phy_of_match[] =3D {
+> =C2=A0 { .compatible =3D "allwinner,sun4i-a10-usb-phy", .data =3D &sun4i_=
+a10_cfg },
+> =C2=A0 { .compatible =3D "allwinner,sun5i-a13-usb-phy", .data =3D &sun5i_=
+a13_cfg },
+> @@ -1029,6 +1053,7 @@ static const struct of_device_id sun4i_usb_phy_of_m=
+atch[] =3D {
+> =C2=A0 =C2=A0 .data =3D &sun50i_a64_cfg},
+> =C2=A0 { .compatible =3D "allwinner,sun50i-h6-usb-phy", .data =3D &sun50i=
+_h6_cfg },
+> =C2=A0 { .compatible =3D "allwinner,sun50i-h616-usb-phy", .data =3D &sun5=
+0i_h616_cfg },
+> + { .compatible =3D "allwinner,sun60i-a733-usb-phy", .data =3D &sun60i_a7=
+33_cfg },
+> =C2=A0 { .compatible =3D "allwinner,suniv-f1c100s-usb-phy",
+> =C2=A0 =C2=A0 .data =3D &suniv_f1c100s_cfg },
+> =C2=A0 { },
 
-Thanks for sharing these results Ravi. Can you share the code for this
-workload, or at least give us more detail about how the transactions are
-submitted to the engine?
+Tested on an Orange Pi 4 Pro enumerating the onboard USB 2.0 hub, a USB dri=
+ve chained
+off one of the ports, and confirmed the partition table was read by the ker=
+nel.
 
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Tested-by: Alastair D'Silva <alastair@d-silva.org>
+
+--=20
+Alastair D'Silva
