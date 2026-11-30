@@ -1,61 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050304;
-	b=Iw/ZdGHR6Q7Tqmqtfp+CAIwiw+92LKF2w/czuv1bJXbHKpE2tZ8Wwzz6A9GN7sMQq+9G
-	 xBmqnv4lVIuZGoK/kEgzqk25zfg3HMAsIEHFppuUDo48oMe1zGa3RrFcfMCEvmHWVojPR
-	 wkMbKav+Xj2xd7UGgeV/OiqQ8hAWz9Or89X+qkjOntk5ujX7sTj5uODM3p+CnVY4269c4
-	 RY9zC4o1tQeMMGI3RaNArfA1ViO/PUNZrQvgN11M5lJFrY2ESn+juP790lKTtdwieZ29O
-	 oyaTDi2bBmPLVr0dijwkj1jSXmgeZKUu3DhnE74pTVz0zcUNWTc1KNaryShVDw7BQhw==
+	t=1796050369;
+	b=W6ykiNVxOPkKoLRHNTllR/I4agGT5Ax13yiStzD6lZ7CocOheexfujgJM2cfCDhseLeI
+	 bqjyDWpcJs3kUPfVgBhP1wu60c2y+mfdIFwIy5QoNRvh16OVvLSlExgL3awkPwBplgH7s
+	 Xf29MRJFdN1RbmJ+ZEOLmRoguk1yfwBspSGOFsElYt3nFTN0ADjD5CPvhbECRV14YXrZE
+	 8mJ/RgNP3o14c//SJKB4bwp5Kte9TDSLweMXcZotJX4EfrAal7DgYTb6laf9WgMd6+qMm
+	 C1y0dETgCHNawOvlmo0NlwDs5QQO1LnRuCAsHB9CeTbyuE3nVMCN7qODNYegq8j/Ppg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050369;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
-	b=O6DGfzTPH65VH088ZJAAaOlwM5rBN1zJdTwAhgfKA19U9WeuYMoWNsewxPiRCalo+jp4
-	 xBzt3Wckud1C9oPlQYS2RQGvzeo0YqJVP3mZ4jl1GKJ9IP3KTBUlDCJx3ZBb6ZhG55Nez
-	 O3EegATD+9EmpBy9nzO6Qrb3jbeDFh7kXOt1BCAVsTKiArlFyKlC4/5FnBpJHOTpPgIZG
-	 9rJFOBtFegEM3FVbgqCJOp9kd+Leps4jA7lN5k9Jj4mQxKIPrU50ELJUMzaXUZX9vJKn+
-	 ggFmg1mdkGG0LVi9HmpC+rFaCG/yBLGPTa07E5Bf8cgN6W6okuCVXVMvpmZCUX3Lw/Q==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=K3/JvP08CCJG2TgA7zdkeolMxFXvxrf36VLWcc9x/R0=;
+	b=GrTiqXtLtr/pvNvaVOBmBxUN+4vTkgQsmxY90VUInBSndW10PSQAcfWw5xgcI2BapOvC
+	 Xv1A/zbydRtfjLLcofWIGHvJ5DUKAHT+hhULpGUfzI3I3RxHqK5nqE8cYUgLJk5Sz8xQC
+	 EYfNFxthHGLFcglVmE9DRqhzIxJ+IyMe/N3U77FarR1AUpuCLY0NM747xTqR9wCWq/gdH
+	 ViEWUlo5dVULirhiDnQACh/tJVLdzXVY0rtADe1JG7r0AQ2KG9qyEk3Vz5C/ROgwuYInM
+	 +y/zQNoOzxfiVnYfzAgFlpzLv8cO6rp0a7lLVmZCU2fYq6Ekue8ixKr3FwwClPQJlIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWAfj3v2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B22606A31C;
-	Mon, 30 Nov 2026 14:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD74B606A31C;
+	Mon, 30 Nov 2026 14:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFK+z7hZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7455B1F00897;
-	Mon, 30 Nov 2026 14:51:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWAfj3v2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D816C1F00896;
+	Mon, 30 Nov 2026 14:52:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050303;
-	bh=F/lVVLrHq3a6APRKGLIj3oq5cHKCdB9c++rVnl7Cp9s=;
+	s=k20260515; t=1796050369;
+	bh=K3/JvP08CCJG2TgA7zdkeolMxFXvxrf36VLWcc9x/R0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RFK+z7hZuMt0nxMTWMaqWfpSz7oazcA6ScUWrpF75PmZwslpoYQ3CPYLPaU2VsfKH
-	 Hxv1P/ljSw7N/btsW++TKQ34+hralfh9kq7k2a3eIZwkY4F+uoqXRgMGq49e4hkocs
-	 IOQbYebgPY8keMyaMJo6R3+5PaAc3HGYqJTpZUF+9sAIe8fq8YG+M4C+e4TwOuzEYm
-	 OYgvWqaC67IffIeDmm8UPLVFW1elqCcM3xo/Nf42h7Fo/MEsNvwQSbjL9QxA7CwQ/N
-	 WmxLdcQ3nchBxGOCE86/G+8NgZPECYswjdXGCyObrMJTf54NtmMirjbtSkDq2W8Adm
-	 uiZxBAQ33q7vg==
-Date: Mon, 30 Nov 2026 14:51:38 +0000
-From: Lee Jones <lee@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thomas Abraham <thomas.ab@samsung.com>,
-	Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
- registering notifier
-Message-ID: <20261130145138.GB90630@joneslee-mac.roam.internal>
-References: <20261127192620.3443537-1-lee@kernel.org>
- <20261127192620.3443537-6-lee@kernel.org>
- <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+	b=UWAfj3v2QTThRMZkgAzec6nL4X3mLV8o44MkbnC1EBJ/lFqpt+obLgKtlvd/wjzKY
+	 RDeuU/dlaJSftKIYjbT/3oM67yyEvtIrg7aijlt8Xz030KGraQCDEwC8VgVGYfeLzl
+	 7n6zGbjbkuwldZPFK/ql7WqrA9dkcvw+yMBttgXQhh7sF3dE0/KMAnA9Z3mltw00RB
+	 Z56Jb5qFpWTVFy7aFpUzCRJhDf/zjjuN6uPW3sAF81+ZXKQ5kD7mHlBx5S8gyO3JCv
+	 GvjWqB71qH195dSnUhIE73n0lwk4RSmdYuSMGCTqSaOaJfWCq07eCBWF6tKiUmV1dk
+	 jHmjkbpOx5WqA==
+Date: Mon, 30 Nov 2026 16:52:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Mark Brown <broonie@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>,
+	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Theodore Ts'o <tytso@mit.edu>,
+	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
+ and a cover letter
+Message-ID: <20261130145245.GC31440@unreal>
+References: <awlR9pQUjodcLjZK@gremlin>
+ <20261127133756.455469-1-sashal@kernel.org>
+ <awmJ2c87NSDjtSwp@gremlin>
+ <20261127143124.1039470-1-sashal@kernel.org>
+ <awmU4L01OH9kWEVv@gremlin>
+ <20261127153902.1320179-1-sashal@kernel.org>
+ <awmrvCPm6ZI7Yd7_@gremlin>
+ <20261127165951.1741013-1-sashal@kernel.org>
+ <aw1q05t0GOw_v9kt@gremlin>
+ <aw2Kb9LzRwYzTn4N@laps>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,83 +83,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+In-Reply-To: <aw2Kb9LzRwYzTn4N@laps>
 
-On Sun, 29 Nov 2026, Heiko Stuebner wrote:
+On Mon, Nov 30, 2026 at 09:38:39AM -0500, Sasha Levin wrote:
+> On Mon, Nov 30, 2026 at 12:40:31PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > (Sigh, I guess I got dragged back into this... maybe I'll regret it :)
 
-> Am Freitag, 27. November 2026, 20:25:29 Mitteleuropäische Normalzeit schrieb Lee Jones:
-> > rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
-> > allocating cpuclk->rate_table, and on clk_register() failure frees
-> > cpuclk->rate_table before unregistering the notifier.  A concurrent
-> > parent rate change can therefore observe a NULL rate_table while
-> > rate_count is already non-zero, or dereference the freed rate_table
-> > before clk_notifier_unregister() completes.
+<...>
+
+> > You're adding more work by doing that, also where we want cover letters for >1
+> > patch, you're now making the _key_ means of getting a gist of the series
+> > actively worse.
 > > 
-> > Allocate and populate cpuclk->rate_table before calling
-> > clk_notifier_register(), and reverse the error-path teardown so the
-> > notifier is unregistered before cpuclk->rate_table is freed.
-> > 
-> > Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
-> > Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245ccd06
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
-> >  1 file changed, 13 insertions(+), 13 deletions(-)
-> > 
-> > diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cpu.c
-> > index eb6b8b878e4d..27d5b6f6987d 100644
-> > --- a/drivers/clk/rockchip/clk-cpu.c
-> > +++ b/drivers/clk/rockchip/clk-cpu.c
-> > @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char *name,
-> >  		goto free_alt_parent;
-> >  	}
-> >  
-> > -	ret = clk_notifier_register(clk, &cpuclk->clk_nb);
-> > -	if (ret) {
-> > -		pr_err("%s: failed to register clock notifier for %s\n",
-> > -				__func__, name);
-> > -		goto free_alt_parent;
-> > -	}
-> > -
-> >  	if (nrates > 0) {
-> > -		cpuclk->rate_count = nrates;
-> >  		cpuclk->rate_table = kmemdup_array(rates, nrates, sizeof(*rates),
-> >  						   GFP_KERNEL);
-> >  		if (!cpuclk->rate_table) {
-> >  			ret = -ENOMEM;
-> > -			goto unregister_notifier;
-> > +			goto free_alt_parent;
-> >  		}
-> > +		cpuclk->rate_count = nrates;
-> > +	}
-> > +
-> > +	ret = clk_notifier_register(clk, &cpuclk->clk_nb);
-> > +	if (ret) {
-> > +		pr_err("%s: failed to register clock notifier for %s\n",
-> > +		       __func__, name);
-> > +		goto free_rate_table;
-> >  	}
-> >  
-> >  	cclk = clk_register(NULL, &cpuclk->hw);
-> >  	if (IS_ERR(cclk)) {
-> > -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
-> > +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
-> >  		ret = PTR_ERR(cclk);
-> > -		goto free_rate_table;
-> > +		goto unregister_notifier;
-> >  	}
-> >  
-> >  	return cclk;
+> > So again, please, don't do that.
 > 
-> nothing against this patch, but it's interesting that sashiko did not
-> notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
-> pattern?
+> Cool, if there's a strong objection to the cover letter approach, let's figure
+> out some other way to make it better.
 
-I have 59 clk fixes to work my way through.  Perhaps it's one of those?
+Somehow, we survived the pre-AI era without long cover letters for
+individual patches or even entire series. I wonder why that should
+be different in the AI era.
 
--- 
-Lee Jones
+I think we can all agree on the following:
+1. Less text is better.
+2. No to AI prose, but yes to a function ladder.
+3. Don't hide basic information.
+
+Even these three items will significantly improve our lives. We can tailor
+additional guidelines later.
+
+Thanks
+
+> 
+> -- 
+> Thanks,
+> Sasha
+> 
