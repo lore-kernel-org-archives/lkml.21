@@ -1,97 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796034549;
-	b=0PcMMfki64Zy6CUR9shZuQ1lvs16DO1VUuVsVb3BJempyv9NiHex8aM6TpTCYNrUe6vv
-	 xSWTg9eUyk1AZaQb3FYNhGPH+Bz5be3jhSdr7SLO4Te+1nzepMzZtDBmrpHSmcXuZK3Id
-	 xZnw4YMihvle97BhotABZBaw1fs1DavKYe87nGP6ZPA+Z3gGGDaZq7GvE4Hj1far8b8Bt
-	 w8ToBwSQ/eW8GELUY6nzqRLdqjT5pTHkQy/2TUV23fHlF4s6dULcZEm0JWDDHNTl6iMhP
-	 YIETM1Ez9Oaiyxalcw8k9MnPP6ongCHCpWnvpDdf1vFlperHEsJXNVLg8sJbKpgFnIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=AGDjNuUK2XeIK2HUovCpwWRg5OV4ebOrN4daHXIMV1/G3c4aclHrCjlKJafNdpSVJCE2
+	 gsL1KKP+TsL0v+idaptBQVJ1bEzKYLZ9PJq3xUjEOujIEK5bvKQdRqEkagCLeROjn1+BZ
+	 yPZq9W26U0Bf2SFp7T8p0jjLoc/hMIghM7UJ16b5FR8jrYHFZ+Rc5sAgZJ2wFPvMk7jB5
+	 iJn6gf4NvQd5yTjKunxFDdUVKmcx57UMhWfBTE1KK5UqWSbe2vHbjq79/bUfDubhonWxF
+	 nhfsQloPKgo02+ELG7MX35+wC+xkoDKN02lq6P0u6/ruMWBBrNprPZRi02Rz2IHtAcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796034549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OEGaleW0TMPadt6xeFoWROt1mtZnV9JlKnFqwv/+oI0=;
-	b=qKmpefK0hBd5CdyWiUOXMUv3Zfkmm8l1DBhExIeb4oIP+Q+yphMRDyNxjxrIjf/uFfcE
-	 G3ABAT3zArkJVl/NUpfePzGPbLIVwiyU70R+JPfIOYlFpHPBMVAySJF72fA8kxDEy1g5J
-	 3b6pffSmCIQx7pDmCGcqYm75xQk9K6TywI5L0H3gwm0bKd5egUc0jlNb0OcbQlB+7UdWV
-	 mh+5cb3CmmRMDTEnP7VtAYa9z3mEpTc7a0biy2KT00Ifc8k1HgUot8PYWbhdoeBdt+Bj8
-	 l8YRAxb3jh7GPwWICwBceuqLPTsWq0lV0g9KLuMss6sdjsFGw72sCCxKNlmNeAQxl4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RKJdu3FD;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=iTjHg+5tsCIHIDWLyVPcQQ/yQfKuWkRg0/pYJwAtPcs=;
+	b=24C5ZH7phATl+lRCZpZHHapWAsBrujrmGft8BdLwLm0PiYowm39SdtjO3tKGAkkIOtFf
+	 VeznFk7835a9/cyy9pUV0Uc6YaigxKlTJp7RJhUKd95h+u56s2LixG2tDH8T1bVujNDsf
+	 vzDz+3EnSBU2kx5+HGnKGtUwmU9Lpy8RmLkPJ9GU0reaxh2ELM9V2KSi3193kxzj+Znvy
+	 bySPHy0FewieTgDizMdggti/SpkSsWvYDFv10Fa7hKwF0yTEPVRvDh6l+qtppA2+4unkB
+	 29B8jEAx61sV/MBP1SE9wggbwdmwtfEmFlIzGrqPVNNV8qNbyMBmWJkUNHO7+IvefXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rAcXiwxV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.57
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010057.outbound.protection.outlook.com [52.101.69.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A168C606A33E
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A168C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF770606A689;
+	Mon, 30 Nov 2026 10:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF770606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RKJdu3FD
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdadf7e248aso4567438a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:29:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796034548; x=1796639348; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OEGaleW0TMPadt6xeFoWROt1mtZnV9JlKnFqwv/+oI0=;
-        b=RKJdu3FDhNGGNWSnrQOnXArMee1i41V+lt3a5enooQBFF71bP0cbOecxRwgHm+z5hz
-         OUEg0U4Oj2SznEyapKlaSXcEh8aeFvbezN8PI3TgmBLhD6Is24a6j40h6S+nayULo1gw
-         gKd4S8D+bRgjQL4IWSrV+qrxMsEAQrpKHjoQp/pL8orshlJveSi21SiTC4K8KSIT1XgI
-         2vgHEm0xXcS42d+8KXHa4BZdW8ide5srVLJBWr3/Jo/o7wYIWtt57Gw3VFbJhtARRh2D
-         ADgqYwPWsTgNuL7+OKKJ5z7bHPkD7mdYxZggC76Ddf6w/D8BRIiJZomha4gc6tapSSMo
-         g6tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796034548; x=1796639348;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OEGaleW0TMPadt6xeFoWROt1mtZnV9JlKnFqwv/+oI0=;
-        b=Y7dIT+M9YFoklpA3q4jb0dj7earraZ49TLep00SxsW8ohigvvOR42hEUfKDU54sUAB
-         PP83fjZRS9nUXY92SW5ieFhpwENrsqAi7bIpYDHiGBHt5ha5eNqz6m0DUjroaHAM2Inb
-         cxV8P0/bF5j1p3hwW1/FTDQrbmQoVx5CwmbVi3XEH3tHPdNZP/yLWuRQYXGTb+v+B5dY
-         xILPd1ZWfTYYSE+WX04bio0jRr9wLPztm9FFQv4q13f+iNO0Lx+OtwwvO0/kH/oZuGzk
-         3D49ff1HiA2QsS63nWebdh4j1/N6hqrYC0tkqAv4s0+W5rSws7Hy1Vkz5KCLFFVsFCpQ
-         IMuA==
-X-Forwarded-Encrypted: i=1; AL+hErHmatTxVP6RbyrER25u4BGKyQT56AQV9thgwKTx6ObdW61nRNxC4CTAjcVsQqmsuDCVmYnq/ufxuVHCt6s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Ophi6ot5m2ZW+l3VYRuuyq03nTMfzqUhqganc097JI+6F3ZzV
-	FQwE4shiNDk1hylPrpPKFPgEEHRWmxfMJEB2G6X+uhIsBRpI+O6PfYlu
-X-Gm-Gg: AZFdTZeWzu+VtcFqE98xUauavqHs+X7eb68EFGjvduKSN4yjHGohdNa7aV9FKxJoO1a
-	xVbQkLwXDS3K3yY4Ph3GrEv3ZGmFcqzfjF7433NrJ+T6lKpf0/IgH1siTz56DDV+rzcyqHEtu0r
-	n4b4aHtkjSk3I0JpnRLJj3Ypwdf8pZmYZMQpuRYA6Hiuv4EPICL6/AcLcjRBZLDx/+TO3wp/oXK
-	5aDXi+Nlw9epecD+rnsowlP526z0JYf+kCo9BJmfOSp5XiNPd50fZgAfTwJFu2+Lyxs0dns4mOA
-	Q/JPPubPx7i5mfN6LbE2iUpiFwAlPBBoiWnozGb1eDQJkBiC5ge9IjbRKv2tc4ACCQXloTliYsn
-	nETNQZICXcMm2myzbdDMAdOi87Ii8Pjx3FU0KzQHZq+5//r+bWhkBIF5ZDhI3ZniFbmUWH0LWYA
-	pia1H3Uw4klR7rxtDZVYrIOLPl0HXyV1rq+oAbMMJi/UkJxtw09+DVGmx+AebAOd9RrDlPIiEl5
-	nCpF6tjjOLfpPcplOk9uyiDgtDJxw2io+t8mx+dYtT3iKQMZeG8ZAKCpg7wxsGM+C5Jc4Kn4lF8
-	/O5e0gzmzM2Q6rtO3FeEGjNk2L3ZujDksKc4ZRdBjkujwEAMQuqSO282ombojt1tQVQF2288b0M
-	A8cHnI5L49d5NwjEtOBeDMBwLT8EF/PxUwNyi/s5CaQL3p994/Ns1sUXcUp0zKWF0j6p0WUy41I
-	7QQg18zvISOqD6HLOdZyG8db7fHmfYxECqhIlNa7Yb2w/RH8S6IuZJw6mE+Zw=
-X-Received: by 2002:a17:90b:53c6:b0:3b5:834a:e1d6 with SMTP id 98e67ed59e1d1-3b5834ae2eemr2545227a91.63.1796034548007;
-        Mon, 30 Nov 2026 02:29:08 -0800 (PST)
-Received: from LAPTOP-3B99V33A (ec2-3-35-77-228.ap-northeast-2.compute.amazonaws.com. [3.35.77.228])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm54614843a91.4.2026.11.30.02.29.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:29:07 -0800 (PST)
-From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-To: marcel@holtmann.org,
-	luiz.dentz@gmail.com
-Cc: linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] Bluetooth: 6lowpan: unlink closing device and protect RCU lookups
-Date: Mon, 30 Nov 2026 18:28:54 +0800
-Message-ID: <20261130102854.1553-3-luob87709@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.1
-In-Reply-To: <20261130102854.1553-1-luob87709@gmail.com>
-References: <20261130102854.1553-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=rAcXiwxV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fQRoxL2zrzu/jL+Ii34GmOrN3lsFmms5g/+uSXO3oi/rbET1QJXUsmXISzm9IwU18M9KntiJpaAIU4nebbVd3CkC/bxVhza79zB1e5sMBSXm13OG0UCvSHBdhMomMFtgxbfrP4QxeCcVyFm5BU5066XkP4TAJnka8SaDWso3FZTN6n33OtsG+BmrBsBP1vSo38tMUQ9SvCP/aVOCI7CLplKPBH1uchJVgsEFrhp12ZrTX+s05BsJQxGbHEH5gHvR1iZ+66G6STBblruElA/NbrDje4htkq2kCIC1tWbctSNI2Vly7izHfZrmhPrlhVDZh6xfMKlpplWjzyGY3lQHGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iTjHg+5tsCIHIDWLyVPcQQ/yQfKuWkRg0/pYJwAtPcs=;
+ b=KuOUpVvHN9UnD7WC6iozcES0WM9UOAZDt9b+OcnSxs3rbLZ/ZAccgvyNrVdpov+jTZxsvjslOEkUQ/czlFG/7dQ/NlhecTEDS8QAW3/Ux1XNhDHieB2OQCr2oYIN4sfjzJV5XWUmSz5MbMjMX7CKHUKhGqRT4XB2ykeKb30196+4fh1qYWApyAH54Yvzig10CiOGF+u6SHnJyM9Nkv3GtvYDnhYoisV/9v89FSDGzoYu349indh8Kq227iXZzifc744jNT+FDoSdHAz69xqwJNKyOpyjaBrgM5RNKy3j7CPZUuPjOE4G2wVuK1AgCLGLU3RxdOMLGnLD3hMDYlbGfQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=iTjHg+5tsCIHIDWLyVPcQQ/yQfKuWkRg0/pYJwAtPcs=;
+ b=rAcXiwxVeUVjaYAESGrUvHNatpXxKB7CY/OOuJUvzLdmqr/q8Fkec5Uk8SX6bK8JQWEV9GJ/NqZp4/F+HmO1prip7c+Dec9KCEtPWS0qUfHZffxNbG076Fzis2kvUuHSa9LzvIERcPP1iWTiOUcrIV2PKbwiruSqt4kHCkFcbseNwKlHrsfet2xScavSjpelbtOr3rE26QQad6qw4ENdVm5AoeBq0nRE9MNK6kSyvhjabbVaFJq6R9koiO5j2IgUQDCLKyPxMU+DC5fjntgHQej3CHtqB0PUIkQyzj1GQbhBAJshvwFoVtZae4LKxv2csBhSlDSEFPCY4BxuFF92KQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22) by AS8PR04MB9510.eurprd04.prod.outlook.com
+ (2603:10a6:20b:44a::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.592.10; Mon, 30 Nov
+ 2026 10:28:49 +0000
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:28:47 +0000
+Date: Mon, 30 Nov 2026 18:33:55 +0800
+From: Bough Chen <haibo.chen@oss.nxp.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Mark Brown <broonie@kernel.org>, Liang Yang <liang.yang@amlogic.com>,
+	Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 05/35] spi: spi-mem: Sanitize mixed buswidth
+Message-ID: <20261130103355.upbagyc5ejfs3uwt@shlinux89>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-5-5c93f5e5d630@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-macronix-upstreaming-spi-mem-cycles-v2-5-5c93f5e5d630@bootlin.com>
+X-ClientProxiedBy: SI1PR02CA0057.apcprd02.prod.outlook.com
+ (2603:1096:4:1f5::10) To PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,328 +132,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|AS8PR04MB9510:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6285bf62-d36b-44ab-f418-08df4eccb782
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|7416014|376014|1800799024|19092799006|23010399003|4143699003|5023799004|261022075727099003|261028144727099003|261021121427099003|261009223027099003|261026121527099003|261022105027099003|261102123227099003|261026140227099003|56012099006|11063799006|18002099003|22082099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	3UkkkJHAuh9Uwhg4xFhXJQkOGAr6rAhDnUNv1MDt/AfGTQbqVU3moG2mJd7gOPw0oiZWjLKljzjDmXJCRbZCMW7hB41iM+CSHzu13j7gIuJNTsmDrolcU3HKGniLB1gj1Y6saYGRtdAfdmQ8Wx7EnWrMCV1YnnaWhLqwp+hIFB/kMiODEAHRIUkr1HxKtg81+or+xFEgWH0FkZ/92KeEwuDLH4hWR8bS2faYGOM1MUnolVpe3hohOV4IFY7ujoDawSJH5UexLFWVf0x1ceSpMFbg32PqhY1Kq4w+kcStdZO9ZeFJadyRcNWGNYf/Yi4YDYCzHR4rT9gc6G3Vo3wkse6oMBUcsk0ip4eBcm2FfiySZZw+HqInmYW8DUJEmwuMoQhfLz8lvmE3TJq48Qf1OrjgnHfA2wGG2b4en6WRW8vaZOTn1pkiZOUYQD8Zfx3v7+A/KtzOCyvgeQUSsFeqv6FFmSgxQpNSjuGh4i7U2B5tlCEBdsUDh3SjFbCN9UYeYFpwHNF1oHW4eJ4ulQYtIo8+vfYlQtEFYM4KYVq9bU/vxStXnvLF6pnih1SXuq9u5PapHYm0RVffIDUQR5T/daCPTU/e6tvs5s+1nP1GZt5DRDniIjai44YNmVPpivohKz3OAclTfMkrNny8WzyLue2okGVTGLvaw6FPJmWLju0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(19092799006)(23010399003)(4143699003)(5023799004)(261022075727099003)(261028144727099003)(261021121427099003)(261009223027099003)(261026121527099003)(261022105027099003)(261102123227099003)(261026140227099003)(56012099006)(11063799006)(18002099003)(22082099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Cd8EencNWPdMUYlkURkS4JPWJ3D/79OwIu0cKBNVueucWFxCnBloAnnhSkFW?=
+ =?us-ascii?Q?NsVAPOiHCILEtorAsV9aiOB9iIoac9irw7pewvYtliF499toJxc/7Og2oGBA?=
+ =?us-ascii?Q?XfTd0YQYHETPEPssqb0pfD8TnrHyLM1PZscnpjiBhP7zLlEdT97cpuMTEwKU?=
+ =?us-ascii?Q?U4r8fE9CVw+HYcyRFVPhLRUWi2XomCUi8brrjBjBl1YIk+GhfXUsAwwloM05?=
+ =?us-ascii?Q?JOc3s9VSidIJrCQVCgRStIZnjajJ+gDi1c4RUFsgUbwwJU0dOTKqBuk7dXBn?=
+ =?us-ascii?Q?xs8Dg1rKfQHnGlDYZTEhf57uM3Jl4T89/GKyImxzv+3SI7KDzdoANo0tl3jO?=
+ =?us-ascii?Q?kxxnjsn2g2HHxRUjM+5TcgPfN3qvwMGaUT+ezoTyTIFiGwSsHxIFfViM5EtJ?=
+ =?us-ascii?Q?L2zj9xj86Acc0BtbTVuNtIgG7/lc3sDyat0gxmAwr8wD/vkyxsEoUdCsMOvh?=
+ =?us-ascii?Q?3EDGxBL8siechI/IMZBrDC/EA/cZIbw+VzD1cmDiaJtQx+4+kT2+SHWHylLJ?=
+ =?us-ascii?Q?sTUZ9VsH5Vb/k0UdCyFbrnr6R8Fv2ZJA0Za4U0f1Gt4EyYRN1taIVCJ2pq4A?=
+ =?us-ascii?Q?+RT6AE+Ar1Jfuw5DjVwe73SVZVzGE1UYSvme1LFElTWsQCkvHRU6aMLbN1M4?=
+ =?us-ascii?Q?9owlaYwbd/ypANDt3XnUye+ArMDtx/euv4+P6nZtNOQy+PvJ6F5QK1xmvaam?=
+ =?us-ascii?Q?Nz+gAqIOP+rtnB8I/0OVyXEUK3qvHXf6SGr4SuDWPa83vO67iZoP3UfDKoK5?=
+ =?us-ascii?Q?EoX27fjbFoI25p+HT/8O9GXjvVvawzwxZuvX1IHtqJzRL3zCwqKTE4Vja4O3?=
+ =?us-ascii?Q?OS5hFmThphCtqPGBuUtwp2Ok90n4PG9akHj1l3WUgfjEg6dmytVrTKDgvC+P?=
+ =?us-ascii?Q?52L5Dhz17CqYVM/5mqAIX/yE7NsCcPMC1CVK7SAax3yoIuLu52knsEBPHpyC?=
+ =?us-ascii?Q?mrcf8RnN6BuQXcd1HJ+JOiF/blK++r4S/DGx2wdiWy79Cck0RMDIHtIqVeMn?=
+ =?us-ascii?Q?ujxCPZLw3619kPXnib5Th9m90If8NINiSG/MXzhTMcHuZ8i0nrOCLs1G48wk?=
+ =?us-ascii?Q?imWEz3VR07cEfLjhe6/526PQKgtYeFnLYhf0FiYATTHliOXnhmGscp+xDeTD?=
+ =?us-ascii?Q?iudvfFMIiS+vXI1z+T7gQww7RKlGo4e37RR1CVbuv2ZlqMh725PgCYf7f2Yr?=
+ =?us-ascii?Q?pqsjfthZU8922K9eJEswAbutefeEc8IVMJTa0s4knwdU9YLnNwhkKI2qxjaw?=
+ =?us-ascii?Q?c37VcsPCBq34FJKYOWMw6TTpT2Cl5Asy5RNdxpLf9ICuLevOnA1XyRHykoNm?=
+ =?us-ascii?Q?dNrPqswiGk/lOjt/fNZ9j6ovZqoG9O9hphOcGicp6E7bN1EgPzdDns/HZ/JA?=
+ =?us-ascii?Q?40Abwn+Xbu8tjzyJBm94/K+znIFIIyC3byYGOqzyXmPSYIduA9CR1G8UYZJh?=
+ =?us-ascii?Q?KPM97heR+OVaDfiOE0OiPgbyczqQSU6o/m4xcsJMiMsZKNbsQL+FIt/JTeyB?=
+ =?us-ascii?Q?Rs/B7iBxys6311219q7+WfQplNDr8BYLPx4l0x9o7W7CIF4bfubXabAIK/hn?=
+ =?us-ascii?Q?9t9684NF4IWm5cSXa3+3dKzzuaq2NNH8M3m3iyc3dbicX3MVPGiNOwvl5fKX?=
+ =?us-ascii?Q?007goH9OcQiFDwyKA9F+kbIGr/NcICfsDgQV+MlTPskFN7qZtZZY0P7vhnq9?=
+ =?us-ascii?Q?KzgG7h+Hs/xZrzYQLfy29SNMxPR00TCCDVTHwbmwObX4LoipcKd3h1bQ+SKQ?=
+ =?us-ascii?Q?e6JpREwS0Bs15c+G+DO/20WfjGX478CAUza4y2DqrdBU6Zei9DBT?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6285bf62-d36b-44ab-f418-08df4eccb782
+X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:28:47.0455
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SfcJ3Fu/oYw5WzC6S+B8Z5f54DGUCMaj+Y7OPjmZoig9570o77+5lyPtFW3zYseYEGoFMD6wvuYuBlG0SbAW6xGfEzd8+5bv++SOe62ICv2Dz4VKWdy3evdwxxzPqdUW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9510
 
-When the last peer disconnects, chan_close_cb() unlocks devices_lock
-without removing the lowpan_btle_dev entry from bt_6lowpan_devices,
-then cancels dev->notify_peers, brings the interface down, and
-re-initializes and schedules entry->delete_netdev.
+On Fri, Nov 27, 2026 at 03:22:27PM +0100, Miquel Raynal wrote:
+> Buswidth is allowed to evolve over phases. Many controllers strictly
+> apply the settings passed by the core. In practice for an X-Y-Z
+> operation where X, Y and Z represent the buswidth of the command,
+> address and data phase, respectively. We do not support:
+> - Y < X
+> - Z < Y
+> - Z < X
+> 
+> Make sure those conditions are sanitized early by the core, to avoid the
+> feeling that these needs to be checked in controller drivers. The
+> implementation also covers the dummy.nbytes case with the same logic.
+> 
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
-Because entry remains visible on bt_6lowpan_devices until delete_netdev()
-eventually runs lowpan_unregister_netdev() -> device_event(), a
-concurrent chan_ready_cb() for a new L2CAP IPSP channel on the same
-hci_dev can look up the dying entry via lookup_dev(), add a peer, and
-re-arm dev->notify_peers (100 ms delayed_work) after
-cancel_delayed_work_sync() has already returned. delete_netdev() then
-frees the net_device (and embedded lowpan_btle_dev) while
-dev->notify_peers.timer is still armed, causing a slab-use-after-free
-write in __run_timer_base().
+Reviewed-by: Haibo Chen <haibo.chen@nxp.com>
 
-In addition, lookup_dev() drops rcu_read_unlock() before returning the
-borrowed lowpan_btle_dev pointer, leaving chan_ready_cb(),
-chan_recv_cb(), chan_suspend_cb(), and chan_resume_cb() dereferencing
-dev and dev->netdev outside RCU protection without a net_device
-reference.
-
-Fix both issues:
-- Initialize notify_peers and delete_netdev once in setup_netdev().
-- Add a closing flag to struct lowpan_btle_dev and mark entry->closing
-  and unlink entry with list_del_rcu() under devices_lock in
-  chan_close_cb() (and device_event()) before unlocking and scheduling
-  delete_netdev.
-- Check dev->closing and schedule dev->notify_peers under devices_lock
-  in add_peer_chan() so notify_peers can never be re-armed once
-  teardown starts; retry with a new netdev in chan_ready_cb() if the
-  looked-up device is closing.
-- Hold a net_device reference via dev_hold()/dev_put() across
-  chan_ready_cb() (safe under rcu_read_lock() because list_del_rcu()
-  always precedes lowpan_unregister_netdev() -> synchronize_net() ->
-  netdev_run_todo()) and guard dev_open() with reg_state ==
-  NETREG_REGISTERED.
-- Keep rcu_read_lock() across atomic device and peer accesses in
-  chan_recv_cb(), chan_suspend_cb(), and chan_resume_cb().
-
-Found by static call-chain audit and reproduced under QEMU/KASAN with
-hci_vhci.
-
-Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
----
- net/bluetooth/6lowpan.c | 131 ++++++++++++++++++++++++++++------------
- 1 file changed, 91 insertions(+), 40 deletions(-)
-
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 96cb652..31c336d 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -80,6 +80,7 @@ struct lowpan_btle_dev {
- 
- 	struct work_struct delete_netdev;
- 	struct delayed_work notify_peers;
-+	bool closing;
- };
- 
- static inline struct lowpan_btle_dev *
-@@ -221,20 +222,26 @@ static struct lowpan_peer *lookup_peer(struct l2cap_conn *conn)
- 	return peer;
- }
- 
--static struct lowpan_btle_dev *lookup_dev(struct l2cap_conn *conn)
-+static struct lowpan_btle_dev *__lookup_dev(struct l2cap_conn *conn)
- {
- 	struct lowpan_btle_dev *entry;
--	struct lowpan_btle_dev *dev = NULL;
--
--	rcu_read_lock();
- 
- 	list_for_each_entry_rcu(entry, &bt_6lowpan_devices, list) {
--		if (conn->hcon->hdev == entry->hdev) {
--			dev = entry;
--			break;
--		}
-+		if (conn->hcon->hdev == entry->hdev)
-+			return entry;
- 	}
- 
-+	return NULL;
-+}
-+
-+static struct lowpan_btle_dev *lookup_dev_get(struct l2cap_conn *conn)
-+{
-+	struct lowpan_btle_dev *dev;
-+
-+	rcu_read_lock();
-+	dev = __lookup_dev(conn);
-+	if (dev)
-+		dev_hold(dev->netdev);
- 	rcu_read_unlock();
- 
- 	return dev;
-@@ -360,15 +367,21 @@ static int chan_recv_cb(struct l2cap_chan *chan, struct sk_buff *skb)
- 	/* The skb is always consumed, so never return an error that would
- 	 * make the caller free it again.
- 	 */
--	peer = lookup_peer(chan->conn);
--	if (!peer)
-+	rcu_read_lock();
-+	dev = __lookup_dev(chan->conn);
-+	if (!dev || !dev->netdev) {
-+		rcu_read_unlock();
- 		goto drop;
-+	}
- 
--	dev = lookup_dev(chan->conn);
--	if (!dev || !dev->netdev)
-+	peer = __peer_lookup_conn(dev, chan->conn);
-+	if (!peer) {
-+		rcu_read_unlock();
- 		goto drop;
-+	}
- 
- 	err = recv_pkt(skb, dev->netdev, peer);
-+	rcu_read_unlock();
- 	if (err)
- 		BT_DBG("recv pkt %d", err);
- 
-@@ -598,9 +611,12 @@ static void ifup(struct net_device *netdev)
- 	int err;
- 
- 	rtnl_lock();
--	err = dev_open(netdev, NULL);
--	if (err < 0)
--		BT_INFO("iface %s cannot be opened (%d)", netdev->name, err);
-+	if (netdev->reg_state == NETREG_REGISTERED) {
-+		err = dev_open(netdev, NULL);
-+		if (err < 0)
-+			BT_INFO("iface %s cannot be opened (%d)",
-+				netdev->name, err);
-+	}
- 	rtnl_unlock();
- }
- 
-@@ -647,15 +663,14 @@ static struct l2cap_chan *chan_create(void)
- 	return chan;
- }
- 
--static struct l2cap_chan *add_peer_chan(struct l2cap_chan *chan,
--					struct lowpan_btle_dev *dev,
--					bool new_netdev)
-+static int add_peer_chan(struct l2cap_chan *chan,
-+			 struct lowpan_btle_dev *dev)
- {
- 	struct lowpan_peer *peer;
- 
- 	peer = kzalloc_obj(*peer, GFP_ATOMIC);
- 	if (!peer)
--		return NULL;
-+		return -ENOMEM;
- 
- 	peer->chan = chan;
- 
-@@ -664,18 +679,22 @@ static struct l2cap_chan *add_peer_chan(struct l2cap_chan *chan,
- 	lowpan_iphc_uncompress_eui48_lladdr(&peer->peer_addr, peer->lladdr);
- 
- 	spin_lock(&devices_lock);
-+	if (dev->closing) {
-+		spin_unlock(&devices_lock);
-+		kfree(peer);
-+		return -ENODEV;
-+	}
- 	INIT_LIST_HEAD(&peer->list);
- 	peer_add(dev, peer);
--	spin_unlock(&devices_lock);
--
- 	/* Notifying peers about us needs to be done without locks held */
--	if (new_netdev)
--		INIT_DELAYED_WORK(&dev->notify_peers, do_notify_peers);
- 	schedule_delayed_work(&dev->notify_peers, msecs_to_jiffies(100));
-+	spin_unlock(&devices_lock);
- 
--	return peer->chan;
-+	return 0;
- }
- 
-+static void delete_netdev(struct work_struct *work);
-+
- static int setup_netdev(struct l2cap_chan *chan, struct lowpan_btle_dev **dev)
- {
- 	struct net_device *netdev;
-@@ -700,8 +719,9 @@ static int setup_netdev(struct l2cap_chan *chan, struct lowpan_btle_dev **dev)
- 	(*dev)->netdev = netdev;
- 	(*dev)->hdev = chan->conn->hcon->hdev;
- 	INIT_LIST_HEAD(&(*dev)->peers);
--
- 	INIT_LIST_HEAD(&(*dev)->list);
-+	INIT_DELAYED_WORK(&(*dev)->notify_peers, do_notify_peers);
-+	INIT_WORK(&(*dev)->delete_netdev, delete_netdev);
- 
- 	err = lowpan_register_netdev(netdev, LOWPAN_LLTYPE_BTLE);
- 	if (err < 0) {
-@@ -710,6 +730,8 @@ static int setup_netdev(struct l2cap_chan *chan, struct lowpan_btle_dev **dev)
- 		goto out;
- 	}
- 
-+	dev_hold(netdev);
-+
- 	spin_lock(&devices_lock);
- 	list_add_rcu(&(*dev)->list, &bt_6lowpan_devices);
- 	spin_unlock(&devices_lock);
-@@ -730,25 +752,52 @@ static inline void chan_ready_cb(struct l2cap_chan *chan)
- 	__must_hold(&chan->conn->lock)
- {
- 	struct lowpan_btle_dev *dev;
--	bool new_netdev = false;
-+	bool new_netdev;
-+	int err;
-+
-+	if (!try_module_get(THIS_MODULE))
-+		return;
- 
--	dev = lookup_dev(chan->conn);
-+retry:
-+	new_netdev = false;
-+	dev = lookup_dev_get(chan->conn);
- 
- 	BT_DBG("chan %p conn %p dev %p", chan, chan->conn, dev);
- 
- 	if (!dev) {
- 		if (setup_netdev(chan, &dev) < 0) {
-+			module_put(THIS_MODULE);
- 			l2cap_chan_del(chan, -ENOENT);
- 			return;
- 		}
- 		new_netdev = true;
- 	}
- 
--	if (!try_module_get(THIS_MODULE))
-+	err = add_peer_chan(chan, dev);
-+	if (err == -ENODEV) {
-+		dev_put(dev->netdev);
-+		goto retry;
-+	}
-+	if (err) {
-+		if (new_netdev) {
-+			spin_lock(&devices_lock);
-+			if (!dev->closing && !atomic_read(&dev->peer_count)) {
-+				dev->closing = true;
-+				list_del_rcu(&dev->list);
-+				spin_unlock(&devices_lock);
-+				schedule_work(&dev->delete_netdev);
-+			} else {
-+				spin_unlock(&devices_lock);
-+			}
-+		}
-+		dev_put(dev->netdev);
-+		module_put(THIS_MODULE);
-+		l2cap_chan_del(chan, err);
- 		return;
-+	}
- 
--	add_peer_chan(chan, dev, new_netdev);
- 	ifup(dev->netdev);
-+	dev_put(dev->netdev);
- }
- 
- static void unregister_dev(struct lowpan_btle_dev *dev)
-@@ -812,13 +861,14 @@ static void chan_close_cb(struct l2cap_chan *chan)
- 	}
- 
- 	if (!err && last && dev && !atomic_read(&dev->peer_count)) {
-+		entry->closing = true;
-+		list_del_rcu(&entry->list);
- 		spin_unlock(&devices_lock);
- 
- 		cancel_delayed_work_sync(&dev->notify_peers);
- 
- 		ifdown(dev->netdev);
- 
--		INIT_WORK(&entry->delete_netdev, delete_netdev);
- 		schedule_work(&entry->delete_netdev);
- 	} else {
- 		spin_unlock(&devices_lock);
-@@ -853,11 +903,11 @@ static void chan_suspend_cb(struct l2cap_chan *chan)
- 
- 	BT_DBG("chan %p suspend", chan);
- 
--	dev = lookup_dev(chan->conn);
--	if (!dev || !dev->netdev)
--		return;
--
--	netif_stop_queue(dev->netdev);
-+	rcu_read_lock();
-+	dev = __lookup_dev(chan->conn);
-+	if (dev && dev->netdev)
-+		netif_stop_queue(dev->netdev);
-+	rcu_read_unlock();
- }
- 
- static void chan_resume_cb(struct l2cap_chan *chan)
-@@ -866,11 +916,11 @@ static void chan_resume_cb(struct l2cap_chan *chan)
- 
- 	BT_DBG("chan %p resume", chan);
- 
--	dev = lookup_dev(chan->conn);
--	if (!dev || !dev->netdev)
--		return;
--
--	netif_wake_queue(dev->netdev);
-+	rcu_read_lock();
-+	dev = __lookup_dev(chan->conn);
-+	if (dev && dev->netdev)
-+		netif_wake_queue(dev->netdev);
-+	rcu_read_unlock();
- }
- 
- static long chan_get_sndtimeo_cb(struct l2cap_chan *chan)
-@@ -1279,6 +1329,7 @@ static int device_event(struct notifier_block *unused,
- 			if (entry->netdev == netdev) {
- 				BT_DBG("Unregistered netdev %s %p",
- 				       netdev->name, netdev);
-+				entry->closing = true;
- 				list_del_rcu(&entry->list);
- 				break;
- 			}
--- 
-2.51.0.windows.1
-
+Regards
+Haibo Chen
+> ---
+>  drivers/spi/spi-mem.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+> index 25f795d5e9ba..a1f129c47698 100644
+> --- a/drivers/spi/spi-mem.c
+> +++ b/drivers/spi/spi-mem.c
+> @@ -216,6 +216,15 @@ bool spi_mem_default_supports_op(struct spi_mem *mem,
+>  			return false;
+>  	}
+>  
+> +	/* Bus width can only grow across phases, ie. 1-4-1, or 1-8-4 are not allowed */
+> +	if ((op->addr.nbytes && op->addr.buswidth < op->cmd.buswidth) ||
+> +	    (op->dummy.nbytes && op->dummy.buswidth < op->cmd.buswidth) ||
+> +	    (op->data.nbytes && op->data.buswidth < op->cmd.buswidth) ||
+> +	    (op->addr.nbytes && op->dummy.nbytes && op->dummy.buswidth < op->addr.buswidth) ||
+> +	    (op->addr.nbytes && op->data.nbytes && op->data.buswidth < op->addr.buswidth) ||
+> +	    (op->dummy.nbytes && op->data.nbytes && op->data.buswidth < op->dummy.buswidth))
+> +		return false;
+> +
+>  	if (op->data.ecc) {
+>  		if (!spi_mem_controller_is_capable(ctlr, ecc))
+>  			return false;
+> 
+> -- 
+> 2.56.0
+> 
