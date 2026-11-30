@@ -1,78 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.242.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004811;
-	b=aDgfclkCWfBKnnz+qsLiTkYJbMI83KSdUPt0KFIrl2uJDTXh/aZuCcSpnzTWxzlE/h+B
-	 zohEnwTGqTU07sgRvulTLDrMclzpvPSsCLfR3XP6sqx+Ev4V83WTNlbofgjEauIeq5kIG
-	 eam3gcV+KRGDjjYwca4LNfiQSlmT9FbJccjOoadgRM2bMefMGM7FMQGAKAfNEAodi+ODu
-	 azkdujezK5LhOS5n5Gu8rnmYLncsbo2xD89v2XqeOEXJwz+0RhzLnqtDKch4sHdLiXnns
-	 pwmhtgMvBnY5pLpeBl4yvSMfkpPL8ci5MmG+PI6yT9FNLmugRjmQhliYjx6xCFxtHwA==
+	t=1796004865;
+	b=X6cxZzoF+3BYvy0+U5Brbs9HM7PzyQhB4uaeHkVeWKazxzptb21ycAHLGflE2W+TmdsW
+	 Zfv7RSnr+tsVqx/bbqgZK5nbSyHKkukCLdOy2fWbjNw8mxsn7HVDACpZwN8V5fvMb0+Fy
+	 5i/EOmJzSn40tTjzmRSCegPDgOhG9zxiwE/midOQ9+FuBmhc4J4ZUKRjv9wW6+9QjyqRI
+	 NF19uLTYQR/tTuHrU2HdoXAUOI6xcDIOFbLG4Vfh+FB1X9/CQzr3AEcM73Kjwjh8n0U6R
+	 T+PP2h7B70hyY+qRXh81V2NNu+nwPdFrixXuK/I9pfNXt6cgsIBrdklv/Kh8tpKUwvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004811;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=b8c8tybzxWMZXFyg3hQmCvfbHM1DjKYrt0dt4BA0i/w=;
-	b=AFbu5wdSTe7qD6zzBOd7VuRDG+SoHvp7cjWX4pVxvGH7SIZGH3I+HLDMkeahnqav4VMb
-	 77yQdFQM1NH8iy576I7zj9IC7bfnxkCG/yc1VXVpye+n0gXdfFWCAku0GXHLOLxvU7wuz
-	 tMqZ1sDR2cE+2al6DwjPqnZRmtsSEMYsn6MiEYaJ4m9kz2LKXWeZGidTM5pJWaiqZFvp0
-	 nSmOkce25l7A8b3Vu0wxQFJSr6LHE5r/9bQN43B56DgV0Ccwqrup4JNuCOdTe3tldoSkI
-	 1ipdMFelBJSX2RCEwTwIf4pP6ZOx2BzleeGi2P+VxUPX9kwb0+OrzZ7t4LwuwJ4X8eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004865;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=orgqrgchu2JLCTTXnh28YUxPzm55J+VHJ97RzneTqM4=;
+	b=R/cjjpBFk3XamJdTZE0dDYAA+tF197CLYzQCupgZK58rRTc8u+mt+RdH27s0KpcPwnhV
+	 MdqKt/qLbGc6Jkli0L2fr+BcV9RP2sn0R94M9jBk8sEOo9jfmupjx+MpfpDA7ZSBNr/jj
+	 Fh3HzSsbmJMHTzv/FBrwI91+rpEIe3dtbaZIWqkYMvsuTLr3hEYkEMyXPdjC+jvV/+XkF
+	 meIeDdukokLzYud5hkpfmmkBAhspHWPb0I1/4SKm8GGRzAtkhZupN8h4Z2Xp3SE0YdaDO
+	 KttLJUSvMVl4RKv3vqTb1/zchIXenqktczK9O06KQXO8MVZ0/GZT/F1gFCJ3cLqJmxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=davidgow.net;
-	spf=pass smtp.mailfrom=davidgow.net;
-	dkim=pass header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=RS83sxXK;
-	dkim=pass header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=g9G1GyLr;
-	arc=none smtp.remote-ip=203.29.242.92
-Received: from sphereful.davidgow.net (sphereful.davidgow.net [203.29.242.92])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=QAwXOd2a;
+	arc=none smtp.remote-ip=103.209.128.245
+Received: from mail-m128245.netease.com (mail-m128245.netease.com [103.209.128.245])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38563606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 02:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38563606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=davidgow.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=davidgow.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1B3606A31C;
+	Mon, 30 Nov 2026 02:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1B3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=RS83sxXK;
-	dkim=pass (4096-bit key) header.d=davidgow.net header.i=@davidgow.net header.a=rsa-sha256 header.s=201606 header.b=g9G1GyLr
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=davidgow.net;
-	s=201606; t=1796004808;
-	bh=jz8FCW1WlgLiFdVtW+zLJHOXCsaxw7H+mqB2qtLM8jk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date:From;
-	b=RS83sxXKoA/88cCbxnH5sWquMu4oHpaY7XR1kPjL8XKtFbKq/OGVzPKbxCz5ZflV8
-	 e9nEUVz8RoaaTUhAbo3CHIb3BlCmAyGdKBAaR6orE6Q0bDHh4mPBThJP+tlJMiendc
-	 1em3ZjDqO/2LcyiKIi1hFzDwc0zI1+pOIQG4BgYDGl+wH5G2taoqEf3G6LUzwz8GtZ
-	 lEME7fDRYMBM9cnIthKhDT/54QgOiqly4zAME/NOz8IM4QgKRPPBnoe3jXBHm0Mqz7
-	 A6aSnyvkoOQNHbmNkg6M34FXKIxtqBJLAJbCvGWPddV0P95EKZJw/n/f8QORmVwqYd
-	 /9j+7v3vNMulMskF9i7MQoZKgyZcEp+FACdUtx94YknqhA963lp/O+wK4AiPjhi59G
-	 lftW+eDiif31Fzr9jwbdS2cTQk+tRdp5iPssCIhqDwKE6mpaW0tRd/JmCAXxZS1v/t
-	 mEfpT4Hl69bscOvLu4CfxEvzfY1OzvWuDWcGYlAmbBcOfVICC689mwHr0pLdYb+6SM
-	 VxoAg9A1cStgtcW7eL8cy+60WKyBGYhpXIPlonkM5XUVzzYW57J9vA5Ox5a8CU2gBt
-	 q0ex3lr2PX52s9qyYxQT3tqIx0+n7wZBOQ5f/S9pp25O743XZ8jClK2SqY3l5eH9Oy
-	 Ek+YHsf9DNGYr8NbNkU1nyRU=
-Received: by sphereful.davidgow.net (Postfix, from userid 119)
-	id F0039200D36; Mon, 30 Nov 2026 10:13:28 +0800 (AWST)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=davidgow.net;
-	s=201606; t=1796004806;
-	bh=jz8FCW1WlgLiFdVtW+zLJHOXCsaxw7H+mqB2qtLM8jk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date:From;
-	b=g9G1GyLrNTL77+0KMdBjdi7R3AgK4NHTk3P6LEpciddDgzI/k+7csbd88cbJgUth7
-	 rZhfQ5smgqNVEDKhNtJkTkyw3ffDOsl3m/LIT0cMJQwKi19ARjC9cN2YjrmfVKe1nV
-	 LcZo7UAl9/6TOkFy2NF8d0/vTxkL/sOsl9XMi+mdJKn4FBQaxg0PPI6fly/FeuYBIz
-	 O0G2IzE91A2NBMfX2vUMpCPJnzwE+kKbUTLVyw3Ny/eXRcjCT3RKPx6vUfr5TbXjIY
-	 q1N8bED57EcBkOcPURmRsc3iKgL0QI1X3XmN28MnkJpnGhLtaXx17sOGzUoj3O8MXN
-	 8w7gWeA/bGtFiCiq1mxHJNEw7/mL8mB3SKGh6Mtv0G/BZmpVUuZoE6NGhqVwPgkCbK
-	 oj97DTfpy9B6iPcDQDkI0MfdBNUe7twK8oSThB+mIrxgqs/G4tCXD8yZoLJRrxee3J
-	 iyqiBtfM9maCIomYdiWps6YXvfOmDGiECZvOPu/GX8/GMUsA9lRRot1XU3ouKymRbP
-	 YthmCfMEgabPqscYY9ZsTTc8a0ozXaFOWs5/FN5pCiisxDrbAMWC4nbKD4ZOuziwHG
-	 pyPdQci6ABTKy36CwKLavgyaEf+8374cFImwWH4aaLYJOgG3y5XP3f6b9HZY7SB5cl
-	 gMfLQSPApb4gz/7tQwholiWE=
-Received: from shelley.lan (unknown [IPv6:2001:8003:8802:7000::41b])
-	by sphereful.davidgow.net (Postfix) with ESMTPSA id C5A3D200D2F;
-	Mon, 30 Nov 2026 10:13:26 +0800 (AWST)
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=QAwXOd2a
+Received: from [192.168.31.31] (gyproxy-mailtls3-entmail-gy2-virt38.gy.ntes [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566da19f6;
+	Mon, 30 Nov 2026 10:14:09 +0800 (GMT+08:00)
+Message-ID: <f517f442-801d-405a-a92a-80f9ec5e368c@rock-chips.com>
+Date: Mon, 30 Nov 2026 10:14:09 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,48 +48,234 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/2] list: add KUnit test for list_cut_before()
- empty list case
-From: David Gow <david@davidgow.net>
-To: Ziran Zhang <zhangcoder@yeah.net>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- "Paul E . McKenney" <paulmck@kernel.org>, 
- David Howells <dhowells@redhat.com>, Jonathan Corbet <corbet@lwn.net>, 
- Jordan R Abrahams-Whitehead <ajordanr@google.com>, 
- Marco Elver <elver@google.com>, Nilay Shroff <nilay@linux.ibm.com>, 
- Edward Cree <ecree@solarflare.com>, Simona Vetter <simona.vetter@ffwll.ch>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20260918081026.8050-3-zhangcoder@yeah.net>
-References: <20260918081026.8050-1-zhangcoder@yeah.net>
- <20260918081026.8050-3-zhangcoder@yeah.net>
-Date: Mon, 30 Nov 2026 10:13:11 +0800
-Message-Id: <179600479137.2769493.6644856306954867914.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=331; i=david@davidgow.net;
- h=from:subject:message-id; bh=jz8FCW1WlgLiFdVtW+zLJHOXCsaxw7H+mqB2qtLM8jk=;
- b=owEBiQJ2/ZANAwAIAcYipzoZDNtCAcsmYgBrDNvDGLBW6H5mrty4EL+sdfrK+8VR4B16ssD1i
- JJOM47Pn0+JAk8EAAEIADkWIQSmmTCaqhqZOsxDGC7GIqc6GQzbQgUCawzbwxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQxiKnOhkM20KmBxAAmj59kt76r2Fl5OT84wIlrvSGs6+AUSL
- wkWH4LEtDYNc2I/8qVtQSxUyjBDM7wwEOQz8L840sfpowWQ7B8ELCI2vEWPbE1mJBXGpGw2kFAJ
- K7OcZ2lpA0HkRzmf6gfZu6DUl2kcxXhobZ2UuLhPA/Y+zfpPtEmVjzRAEZb0Ez8agyH/CYzCmx0
- IC4cXl1AkfxLhMof96HsV/2o2++1FRfZGCFlQXybps2MxV5jnal9lG6ufX+OXKkOeBfhphET0rj
- 6diUTLY26CPgKpp0waVDrbGS0TTvdGAlhhnn8Dyvo5UjtyMv7Tys476xcCwC7BUsJXMjOz6kVId
- Xifnwst5amUVkdesEmIAeDoTCIIABq9AM1mkrFQUw8KXklJ/Yf/gj6HtHc/OpnXZ0Z7MzpIzWAr
- UYwc3ln3yIaL+OxvUsri8UaoTYjyfreDVqkXsGUVR0YLP/6iFRtVcffFxc/D5c/WuRAk0xjfsfI
- HPcXyQli1vzVBvgHA2ec63PsZU0wryFBUuVXgErYJY8q2RFM7T99fS+rZqygQjrstovqJD7ZK4Z
- 1aqw/VSPZsL/kA0nh8aY36ek4R5llQlzK+fOs80zS9CMc78glP2P0bLlFrEllRHn4Ap/recbCGI
- B0o9GiLibq1c2GR1vcz0a6N5qkpyjZqMhUngOcEcv34uVRkkh7Lc=
-X-Developer-Key: i=david@davidgow.net; a=openpgp;
- fpr=3B0A53B1D9DF6AAC59C230322A821C5AD66AB03F
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu/rockchip: do not walk the page tables of a disabled
+ MMU
+To: Heiko Stuebner <heiko@sntech.de>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>,
+ "open list:IOMMU SUBSYSTEM" <iommu@lists.linux.dev>,
+ "moderated list:ARM/Rockchip SoC support"
+ <linux-arm-kernel@lists.infradead.org>,
+ "open list:ARM/Rockchip SoC support" <linux-rockchip@lists.infradead.org>,
+ open list <linux-kernel@vger.kernel.org>, Lucas Tanure <tanure@linux.com>,
+ Robin Murphy <robin.murphy@arm.com>
+Cc: stable@vger.kernel.org
+References: <20261114133738.52817-1-tanure@linux.com>
+ <OBTNjpvQTq66l8fhGByoEw@sntech.de>
+From: Simon Xue <xxm@rock-chips.com>
+In-Reply-To: <OBTNjpvQTq66l8fhGByoEw@sntech.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa22a3b25f009d3kunm486adc2da01ff3
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQ0JJVktLSUJCQklLSEpNH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=QAwXOd2a8lPapGOrdk+m6oFARPS/tm9OzqTx8RXqNGBQzeb1bsqpdXuzad1YWVE7CtbSJGQn1EfZTrHAIBNWHr4akDJ38s4K9eAoQiH1LjoBrTCque54jvIKxNxbUf/zx678VO17Vdl6O00Rm2J+LbgS8FdJ/2rOIbHHInUWNrI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=orgqrgchu2JLCTTXnh28YUxPzm55J+VHJ97RzneTqM4=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 18 Sep 2026 16:10:26 +0800, Ziran Zhang <zhangcoder@yeah.net> wrote:
-> Add a test case covering list_cut_before() with an empty head
-> and an entry not on the list.  Without the empty list guard,
-> the call would corrupt the head list.
 
-Acked-by: David Gow <david@davidgow.net>
+在 2026/11/30 1:04, Heiko Stuebner 写道:
+> Am Samstag, 14. November 2026, 14:37:37 Mitteleuropäische Normalzeit schrieb Lucas Tanure:
+>> A page fault handler running while another CPU detaches the same IOMMU
+>> can read a cleared RK_MMU_DTE_ADDR, turn it into a linear-map pointer
+>> and dereference it, which panics the machine. A dummy or firmware-left
+>> address is as unsafe.
+> Adding Simon Xue from Rockchip who has worked on the iommu before, because
+> my iommu-foo is definitly not enough ;-) .
+>
+>
+> Heiko
+>
+>
+>
+>> Seen on PX30 at reboot: the display controller still fetched an
+>> unmapped framebuffer, its IOMMU sat in a page fault, ignored the stall
+>> and paging-disable commands, and had RK_MMU_DTE_ADDR cleared during
+>> the handler's second run.
+>>
+>> No wait works: the master shares the line, the RK3588 NPU driver
+>> detaches from its interrupt thread, where synchronize_irq() deadlocks,
+>> and synchronize_hardirq() skips a force-threaded handler. A spinlock
+>> orders the walk against the register clear.
+>>
+>> 6.1 vendor kernel log, rk_pagefault_done is the walk, per CPU:
+>>
+>>    CPU 1, init, reboot path:
+>>    [ 1069.789374][    T1] rk_iommu ff460f00.iommu: Enable stall request timed out, retry_count = 0, status: 0x0002cb
+>>    [ 1069.791314][    T1] rk_iommu ff460f00.iommu: Disable paging request timed out, retry_count = 0, status: 0x0002cb
+>>    [ 1069.830197][    T1] Call trace:
+>>    [ 1069.830922][    T1]  iommu_detach_device+0xd0/0xdc
+>>    [ 1069.831483][    T1]  rockchip_drm_dma_detach_device+0x1c/0x34
+>>    [ 1069.832033][    T1]  vop_crtc_atomic_disable+0xb0c/0xc44
+>>    [ 1069.832751][    T1]  drm_atomic_helper_commit_modeset_disables+0x348/0x690
+>>    ...
+>>    [ 1069.836601][    T1]  drm_atomic_helper_shutdown+0xa0/0x158
+>>    [ 1069.837152][    T1]  rockchip_drm_platform_shutdown+0x18/0x2c
+>>    [ 1069.837870][    T1]  platform_shutdown+0x3c/0x54
+>>    [ 1069.838599][    T1]  device_shutdown+0x194/0x260
+>>    [ 1069.839160][    T1]  kernel_restart+0x40/0x128
+>>
+>>    CPU 0, page fault handler:
+>>    [ 1069.790364][    C0] rk_iommu ff460f00.iommu: Page fault at 0x00000000ffee0000 of type read
+>>    [ 1069.792129][    C0] rk_iommu ff460f00.iommu: Page fault while iommu not attached to domain?
+>>    [ 1069.792184][    C0] rk_iommu ff460f00.iommu: Page fault at 0x00000000ffee0280 of type read
+>>    [ 1069.794604][    C0] Unable to handle kernel paging request at virtual address ffffff8000000ffc
+>>    [ 1069.805998][    C0] Internal error: Oops: 0000000096000006 [#1] PREEMPT SMP
+>>    [ 1069.809484][    C0] pc : rk_pagefault_done+0x1b4/0x3c8
+>>    [ 1069.810548][    C0] lr : rk_pagefault_done+0x19c/0x3c8
+>>    [ 1069.832390][    C0] Call trace:
+>>    [ 1069.833116][    C0]  rk_pagefault_done+0x1b4/0x3c8
+>>    [ 1069.833844][    C0]  rk_iommu_irq+0x64/0xc8
+>>    [ 1069.834395][    C0]  __handle_irq_event_percpu+0xe8/0x2ac
+>>    [ 1069.834945][    C0]  handle_irq_event+0x40/0xbc
+>>    [ 1069.835675][    C0]  handle_fasteoi_irq+0x118/0x28c
+>>    [ 1069.836404][    C0]  generic_handle_domain_irq+0x44/0x6c
+>>    [ 1069.836954][    C0]  gic_handle_irq+0x60/0xf0
+>>    [ 1069.837505][    C0]  call_on_irq_stack+0x3c/0x5c
+>>    [ 1069.838235][    C0]  do_interrupt_handler+0x4c/0x94
+>>    [ 1069.838963][    C0]  el1_interrupt+0x44/0xa8
+>>    [ 1069.839446][    C0]  el1h_64_irq_handler+0x18/0x2c
+>>    [ 1069.839997][    C0]  el1h_64_irq+0x78/0x7c
+>>    [ 1071.215224][    C0] Kernel panic - not syncing: Oops: Fatal exception in interrupt
+>>
+>> Fixes: c68a292152d3 ("iommu/rockchip: rk3288 iommu driver")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Lucas Tanure <tanure@linux.com>
+>> ---
+>>   drivers/iommu/rockchip-iommu.c | 28 ++++++++++++++++++++++------
+>>   1 file changed, 22 insertions(+), 6 deletions(-)
+>>
+>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+>> index 1fa3110b142a..0f40d9678344 100644
+>> --- a/drivers/iommu/rockchip-iommu.c
+>> +++ b/drivers/iommu/rockchip-iommu.c
+>> @@ -115,6 +115,7 @@ struct rk_iommu {
+>>   	struct iommu_device iommu;
+>>   	struct list_head node; /* entry in rk_iommu_domain.iommus */
+>>   	struct iommu_domain *domain; /* domain to which iommu is attached */
+>> +	spinlock_t lock;
+>>   	const struct rk_iommu_ops *rk_ops;
+>>   };
+>>   
+>> @@ -543,7 +544,8 @@ static int rk_iommu_force_reset(struct rk_iommu *iommu)
+>>   	return 0;
+>>   }
+>>   
+>> -static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova)
+>> +static void log_iova(struct rk_iommu *iommu, struct iommu_domain *domain,
+>> +		     int index, dma_addr_t iova)
+>>   {
+>>   	void __iomem *base = iommu->bases[index];
+>>   	u32 dte_index, pte_index, page_offset;
+>> @@ -563,6 +565,12 @@ static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova)
+>>   
+>>   	mmu_dte_addr = rk_iommu_read(base, RK_MMU_DTE_ADDR);
+>>   	mmu_dte_addr_phys = iommu->rk_ops->pt_address(mmu_dte_addr);
+>> +	if (domain == &rk_identity_domain ||
+>> +	    mmu_dte_addr_phys != to_rk_domain(domain)->dt_dma) {
+>> +		dev_err(iommu->dev, "iova = %pad: page directory %#x is not the attached domain's, not walked\n",
+>> +			&iova, mmu_dte_addr);
+>> +		return;
+>> +	}
+>>   
+>>   	dte_addr_phys = mmu_dte_addr_phys + (4 * dte_index);
+>>   	dte_addr = phys_to_virt(dte_addr_phys);
+>> @@ -593,6 +601,7 @@ static void log_iova(struct rk_iommu *iommu, int index, dma_addr_t iova)
+>>   static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+>>   {
+>>   	struct rk_iommu *iommu = dev_id;
+>> +	struct iommu_domain *domain;
+>>   	u32 status;
+>>   	u32 int_status;
+>>   	dma_addr_t iova;
+>> @@ -606,6 +615,8 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+>>   	if (WARN_ON(clk_bulk_enable(iommu->num_clocks, iommu->clocks)))
+>>   		goto out;
+>>   
+>> +	spin_lock(&iommu->lock);
+>> +	domain = READ_ONCE(iommu->domain);
+>>   	for (i = 0; i < iommu->num_mmu; i++) {
+>>   		int_status = rk_iommu_read(iommu->bases[i], RK_MMU_INT_STATUS);
+>>   		if (int_status == 0)
+>> @@ -625,15 +636,15 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+>>   				&iova,
+>>   				str_write_read(flags == IOMMU_FAULT_WRITE));
+>>   
+>> -			log_iova(iommu, i, iova);
+>> +			log_iova(iommu, domain, i, iova);
+>>   
+>>   			/*
+>>   			 * Report page fault to any installed handlers.
+>>   			 * Ignore the return code, though, since we always zap cache
+>>   			 * and clear the page fault anyway.
+>>   			 */
+>> -			if (iommu->domain != &rk_identity_domain)
+>> -				report_iommu_fault(iommu->domain, iommu->dev, iova,
+>> +			if (domain != &rk_identity_domain)
+>> +				report_iommu_fault(domain, iommu->dev, iova,
+>>   						   flags);
+>>   			else
+>>   				dev_err(iommu->dev, "Page fault while iommu not attached to domain?\n");
+>> @@ -651,6 +662,7 @@ static irqreturn_t rk_iommu_irq(int irq, void *dev_id)
+>>   
+>>   		rk_iommu_write(iommu->bases[i], RK_MMU_INT_CLEAR, int_status);
+>>   	}
+>> +	spin_unlock(&iommu->lock);
+>>   
+>>   	clk_bulk_disable(iommu->num_clocks, iommu->clocks);
+>>   
+>> @@ -921,16 +933,19 @@ static struct rk_iommu *rk_iommu_from_dev(struct device *dev)
+>>   /* Must be called with iommu powered on and attached */
+>>   static void rk_iommu_disable(struct rk_iommu *iommu)
+>>   {
+>> +	unsigned long flags;
+>>   	int i;
+>>   
+>>   	/* Ignore error while disabling, just keep going */
+>>   	WARN_ON(clk_bulk_enable(iommu->num_clocks, iommu->clocks));
+>>   	rk_iommu_enable_stall(iommu);
+>>   	rk_iommu_disable_paging(iommu);
+>> +	spin_lock_irqsave(&iommu->lock, flags);
+>>   	for (i = 0; i < iommu->num_mmu; i++) {
+>>   		rk_iommu_write(iommu->bases[i], RK_MMU_INT_MASK, 0);
+>>   		rk_iommu_write(iommu->bases[i], RK_MMU_DTE_ADDR, 0);
+>>   	}
+>> +	spin_unlock_irqrestore(&iommu->lock, flags);
+>>   	rk_iommu_disable_stall(iommu);
+>>   	clk_bulk_disable(iommu->num_clocks, iommu->clocks);
+>>   }
+>> @@ -997,7 +1012,7 @@ static int rk_iommu_identity_attach(struct iommu_domain *identity_domain,
+>>   	if (iommu->domain == identity_domain)
+>>   		return 0;
+>>   
+>> -	iommu->domain = identity_domain;
+>> +	WRITE_ONCE(iommu->domain, identity_domain);
+>>   
+>>   	spin_lock_irqsave(&rk_domain->iommus_lock, flags);
+>>   	list_del_init(&iommu->node);
+>> @@ -1051,7 +1066,7 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
+>>   	if (ret)
+>>   		return ret;
+>>   
+>> -	iommu->domain = domain;
+>> +	WRITE_ONCE(iommu->domain, domain);
+>>   
+>>   	spin_lock_irqsave(&rk_domain->iommus_lock, flags);
+>>   	list_add_tail(&iommu->node, &rk_domain->iommus);
+>> @@ -1227,6 +1242,7 @@ static int rk_iommu_probe(struct platform_device *pdev)
+>>   		return -ENOMEM;
+>>   
+>>   	iommu->domain = &rk_identity_domain;
+>> +	spin_lock_init(&iommu->lock);
+>>   
+>>   	platform_set_drvdata(pdev, iommu);
+>>   	iommu->dev = dev;
+>>
+Looks good to me, Thanks.
 
--- 
-David Gow <david@davidgow.net>
+Reviewed-by: Simon Xue <xxm@rock-chips.com>
+
