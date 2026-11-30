@@ -1,129 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796066294;
-	b=ZQ9SsTfuuA44qpdcOm/8LA/h7yPAvygUVlYBBsdUG1A52KCPclSBy9GG/vTifA7YHMvm
-	 I5Wy1Eu+igNxm+992secq4Z457o/9+HYAi08m2cU2SW4vH43S27/rGok0YLoC51mb48JD
-	 kFOnXr4DHjGd9jBvCVKmc8412y6tEr5KLMtMnV/oMJq7Elj1060SKqzQGLvznSVXV7zva
-	 VvxDcQWRKlu/mRpLYPtfut7eaVr+a8kUXtsxKMxulYNfRCHHYryLJbvA78kpFnCBw24Bu
-	 INfKeQuP5+XV3cdMIyGRQ9dzlFvfa0HX5VlUHok00qnHunBzFqE5RJGDYS6G8b1Jwyg==
+	t=1796066331;
+	b=NhTxLoEY1tUlBm88Q/q9yO1g5+RySOKj6MVbwF2KWxWnrJXaTxnF/7REwl3neo7fc5g6
+	 FzoJ+sgquHsOthZJ0+14w0GxA+GK4KN+g37pRJ2AF+NEgA6M0Qc+bAdzIgHWDH9qSdvvo
+	 jiA4xxOdc5rzEHB+wS5CoIrvZdaIDJJ93/+1MHAYh8lvfEMpO9RiTaGuqu+27jYEvP5GY
+	 FIeskRg3Xq82KO6iEBSwLTdXw1l1gyGDs2Cb1lrD2BI8ybRNi30KbD9g7qDZBw1bINvuI
+	 4q45kYighn82WSnkL9iNn0qjcglxtAl2vGkeSSts5MBfXjfEOji3PhtoAsxseleBPiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066294;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
-	b=vPcB+wKV+2RHK1KwTvcUladO2+DIo8sEhLa3I6Aeo81heNMmTCT2FmxHGUHtpgTEB7gw
-	 3SfGUfxysQGxep1ACCiHsIMIHzMNMbGsHVQtdFGc/K1NpBkykuQDgsru1qA2rO5ga9y1g
-	 xZdjJKIRKYglNRnqGUnekPal+NpaCfn4JqPHNwjnRZMjcjl1p70ehhT1m51l6QgrL2+We
-	 u9zMApa5FfvZTuyConMrHgmQ5/Fszviq2Sph/mhG1z9hfUEMpiXr7jow7fGqBMeeXzpux
-	 gi4Z09iNFML5fmkG8a1joZ2KRmrPv+IgNOCRfZsZbfOdifxoCsJ9jdlL/UbL07Xq/pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066331;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=g0qUiTVokUZsolzfWkNS8FQqt91f2JHxnRkhAPUWDUs=;
+	b=euZBfzyOWXSNhfD0Cckp8UBNUw8q5lyXeANdl7J8l/nYYYJ+Tv1eiJRIjMKpAf2NK07V
+	 3w+fTDTfSHpXl8NbfhFJXDrMhLEybOgrgEQ2LF3DrM0YwXp+6HbwntZtijqJFbSZunAGY
+	 Sa/xj4q+ljOhn/a5NpZygdH4SawgRm/KNl7eyWF90bK+TpvKFY9Za9ws/OLJEs1hm3vS5
+	 ogDv+SfUp0NFHyNYrda1QB2FxdJqw5+4LPut475h329yr+tMJ+OQf07tCMJkYN/6VfLYJ
+	 lX1ruyu7XZwU42321ngVzpCJMqJEWec58Ct8J1cpyPQ1ANNl5rE9wAvz7Q5YuYHVjfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urQoJ4gq;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzT9aM3A;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A63606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:18:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89A63606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81499606A31C;
+	Mon, 30 Nov 2026 19:18:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=urQoJ4gq
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-844a8bf7e25so6054754a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:18:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796066292; x=1796671092; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
-        b=urQoJ4gqhD63nOmumzC/OciKJSOynvG3kPFnEPWsJaBBm2vTwN92Qu3SQzpCSMGeAj
-         LWPS4FkF7I1wIazKdejwj6cCFffSIaxe3Q9IcKq5rWezPKu1xULesjAZdFywTnQx9s+f
-         LQeyUmYVH28GkmbogKkuu7dSXOLPUQbxc+O8PYoplt3Iuy7BqnwOyL51+I1xdCxs6sDZ
-         06ikKDp4TvBVY2HxAjc+Q/0bq2WU9XHXFVD7+czsGjkGBNJpMvtFaswjCNbpvbsah+bv
-         GffedDXG/fKK+2jM5bGhnYPEw7yIXTO+GFYX9Yy4JWG45d7+CnFTMe3wJN9z8awo5Hsc
-         PKHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796066292; x=1796671092;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e0jMNnS2iXl0w9BU16JEmjAAAZM73DmVU0PBiZOx3c4=;
-        b=Io+ADOs3yY5RFnIXEm9i3PVbLNhFE53Kp3XsGtM8IfohaIL9fkLWeYHj94QPPbAvH+
-         cTNYr1TcsFZ1FzrSa3lnKqexCwvzd3Umhil8jNQIYvLoFVlmDq87YcMAuapuzbSlfJ7u
-         mDPrFvfFj8nzQObzmA1eZN71UO6FpfKa2mjikMOEju0NQWiHUTX83jJF+z9cYiuFRqxO
-         u2DkvadtObWpb+7lzb1e1QLJwyrSw817zUw8E4zGk9i1IjMRyWnkvvFgHfVXIpEYL7Bw
-         yhXJzTg6f1etRJOglsYGmRnh/gQk46hy38mYN+izj73A/JkYjgOsp8V+q9aeAd6GTs7y
-         tcPg==
-X-Forwarded-Encrypted: i=1; AL+hErHHPZXEE5EXtjGXR5aQOLJlHmiaD8h7Mo05m5fEwLFaUlrEgiZJ4BPcUXl/h80k4nCtI5hCe9eZg8afjY0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZsDLqNozLqRuGuP39J36423FivLeejxxa5IL2XTpCayx0v4k2
-	vyElxAZaIuB6PfUYd4KxND5hO/MZderPxfaeN030Wb+es/g/lMCv8b6s
-X-Gm-Gg: AZFdTZervlU41qZHGxMhGsCUPR6Chh4hSWolpwPuZgdFPu6n+V2HS33bUx6yxKk+KbT
-	ToV91id0jfB3tYufCLvsAFqYAHMMAedJSUt2X69o6R1EREei0xdF4UPnJOpQEPGASU/Sit85E0R
-	qARlNWwnaVHFvhCkCqVptCGc+fYjoo3ODAJVhWVvJvHMEwZu5jsrLYtv3j3Y5FbuN4Fm6lBCAA2
-	cqc+gvfINgnEtclcNwnw5cHU+38uUyhD6izaYdLBsbCYeWExKPRCJTBv3CNF7l8bTPL49b8Yy1/
-	enXo2YfyvTar14elJZPGrrqQbC8/9v4020L/oCZIL0qvj11Btw7h3UWrfSaHgbdELtQ0tV2hOrQ
-	2k9ZjEY61hcZMyWv5e9jp+Kqwg9hMZ9pkkbwaTIL7OywqjSsaIHVroc/RnP0W0SgJXRlGew91GU
-	pRTg72oEqvlyA24Ys7ndmwhZ6kDskzCETCp6TQRthvv8nsiuowZH9tJxRjQIPmYq1AwHsELtX3G
-	iGeG9QcKU8ZC1Rcw+uhh3t1A3xeY43yxdYABy9yXRgqhMgfgPdseP+xPnCYdf6HumjX8d/dFrLE
-	cFqGqTj/R6CpPVDHyEzleCDcGiQMh/Ngd0A2shGPZxjAr+Ic+yn0LEx84z/o9qfCO5x8/BL1aEl
-	H4cr3
-X-Received: by 2002:a05:6830:82f6:b0:862:bc33:da95 with SMTP id 46e09a7af769-86315995c28mr35880490a34.20.1796066292301;
-        Mon, 30 Nov 2026 11:18:12 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:a::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316910337sm23287210a34.23.2026.11.30.11.18.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 11:18:11 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:18:11 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw3LaAMBnwKKz_Um@devbig011.atn3.facebook.com>
-Mail-Followup-To: Yury Norov <ynorov@nvidia.com>, 
-	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzT9aM3A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3B11F000C1;
+	Mon, 30 Nov 2026 19:18:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796066331;
+	bh=g0qUiTVokUZsolzfWkNS8FQqt91f2JHxnRkhAPUWDUs=;
+	h=Date:From:To:Cc:Subject;
+	b=BzT9aM3A81d6JsBVsTq9+ORfRFTaPzZetbdh9BorwUBs1u1lLmBVCLq+P3ugqw9Sj
+	 7jaJUkGLYT6Fna8zzgbjTQFPHjjjYzweWd8XIi3/B6p5VIgH94bLMyMlj2X7+G7sTX
+	 VlGKjbr8Icny/4uZn3REGtrW7HdpB/I6FULDlCL8cT6/gwfxLl+Pbb71Jfd+zkivWv
+	 DHpXaCnzel2VAEas1ew4B6TeXZgs2XsSsg3tdLU9D0aGNLic2qIXcjN/vRP3tkvtU2
+	 YB/g6Jpz6Hmu/KYF+INaf7iq7URDbSdN1KcwVkoX3W9rcBMmbXT+tlzPjrNnV4f1+m
+	 FwaOgWuHQ3kNQ==
+Date: Mon, 30 Nov 2026 19:18:47 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Linux Next Mailing List <linux-next@vger.kernel.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+Subject: linux-next: Tree for Nov 30
+Message-ID: <aw3MF2zt9u4HS2-6@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,87 +54,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="l3njKWQ0IJTbORVB"
+Content-Disposition: inline
+
+
+--l3njKWQ0IJTbORVB
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
 
-On Mon, Nov 30, 2026 at 08:48:24AM -0800, Joshua Hahn wrote:
-> On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > nr_node_ids describes the runtime node ID usage.
-> > 
-> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > actual number of nodes is typically smaller. All nodemask functions
-> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > on every traversing operation.
-> > 
-> > This series switches the kernel to runtime length of nodemasks, which
-> > also saves up to 8K of .text for minimal config, and accelerates basic
-> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
-> 
-> Hi Yury,
-> 
-> Thanks for the series. I think it looks good and a 4x speedup on the
-> nodemask operations is pretty awesome. I had a question that was a bit
-> orthogonal to this series, I wanted your opinion on right-sizing
-> MAX_NUMNODES.
-> 
-> Something that's been bugging me is how much memory is wasted by
-> statically allocating MAX_NUMNODES sized arrays, e.g:
-> 
-> - mm/page_alloc.c: node_load[MAX_NUMNODES]
-> - mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
-> - mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
->                     hugetlb_cma_size_in_node[MAX_NUMNODES]
-> 		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
-> ... etc ...
-> 
-> In addition to the script to build the configs to match the local
-> configs... I was wondering if you've thought about this side of the
-> problem too. To be honest I'm not sure if there is much we can do, but
-> I thought I would just bring it up : -)
+Hi all,
 
-On reflecting on this over lunch...
+Changes since 20261127:
 
-I did a quick check and it turns out that the static overhead associated
-with wastage coming from MAX_NUMNODES >> nr_node_ids isn't really that
-big. I do believe the real cost comes in the nodemask iterations, which
-you handle here.
+The vfs-brauner tree acquired a conflict with the vfs-brauner-fixes tree.
 
-Sorry for the noise, I should have checked before commenting!
+The vfs-brauner tree acquired a conflict with the mm tree.
 
-> Thanks, Yury. As for the series I agree with Lorenzo, I think some
-> additional context for the cover letter would help me think about these
-> changes.
-> 
-> Have a great day!
-> Joshua
-> 
-> > Yury Norov (11):
-> >   nodemask: add 'small' and 'large' compile-time sizes
-> >   nodemask: pass nodemask length to node search functions
-> >   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
-> >   mm/mempolicy: preserve full-width userspace nodemasks
-> >   mm: switch to runtime nodemask length
-> >   MIPS: IP27: switch nmi_dump to runtime nodemask length
-> >   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
-> >   mtip32xx: switch next_online_node() to runtime nodemask length
-> >   nodemask: add nodes_copy_and_extend()
-> >   sched/numa: bound cpuset trace masks by nr_node_ids
-> >   nodemask: add cpumask-style operation size bounds
-> > 
-> >  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
-> >  drivers/acpi/numa/srat.c          |   2 +-
-> >  drivers/block/mtip32xx/mtip32xx.c |   2 +-
-> >  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
-> >  include/trace/events/sched.h      |   7 +-
-> >  mm/hugetlb_internal.h             |   2 +-
-> >  mm/mempolicy.c                    |  55 +++++++++-----
-> >  mm/mmzone.c                       |   2 +-
-> >  mm/vmscan.c                       |   2 +-
-> >  9 files changed, 123 insertions(+), 73 deletions(-)
-> > 
-> > -- 
-> > 2.53.0
-> > 
-> > 
+The arm64 tree acquired a build failure, I used the version from
+next-20261127 instead.
+
+The hid tree lost it's build failure.
+
+The hwmon-staging tree acquired a conflict with the clk tree.
+
+The v4l-dvb tree acquired a conflict with the origin tree.
+
+The rdma tree acquired a conflict with the origin tree.
+
+The net-next tree acquired a conflict with the rdma tree.
+
+The drm tree acquired conflicts with the amd-drm-fixes, amd-drm-next,
+drm-intel-fixes, drm-intel-next, drm-misc-next, drm-xe-fixes,
+drm-xe-next,net-next, and riscv-dt trees.
+
+The amdgpu tree acquired a conflict with the origin tree.
+
+The drm-msm tree acquired a conflict with the origin tree.
+
+The liveupdate tree acquired a conflict with the kexec tree.
+
+The fastrpc tree acquired a conflict with the char-misc.current tree.
+
+The pagemap-headers tree acquired a conflict with the mmc tree.
+
+Non-merge commits (relative to Linus' tree): 11681
+
+
+----------------------------------------------------------------------------
+
+I have created today's linux-next tree at
+https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
+are tracking the linux-next tree using git, you should not use "git pull"
+to do so as that will try to merge the new linux-next release with the
+old one.  You should use "git fetch" and checkout or reset to the new
+master.
+
+You can see which trees have been included by looking in the Next/Trees
+file in the source.  There is also the merge.log file in the Next
+directory.  Between each merge, the tree was built with a defconfig
+for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
+an arm64 build of various kselftests, a KUnit build and run on arm64,
+and a native build of tools/perf.  After the final fixups (if any), I do
+an x86_64 modules_install followed by builds for x86_64 allnoconfig,
+arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
+ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
+sparc64 defconfig and htmldocs.
+
+Below is a summary of the state of the merge.
+
+I am currently merging 438 trees (counting Linus' and 135 trees of bug
+fix patches pending for the current release).
+
+Stats about the size of the tree over time can be seen at
+http://neuling.org/linux-next-size.html .
+
+Thanks to Paul Gortmaker for triage and bug fixes.
+
+--l3njKWQ0IJTbORVB
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNzBYACgkQJNaLcl1U
+h9DI2Af/XXvqaxs+mMrY9Y+zlakfmNSbUS0oizKMVqLJOZ44u3qjjqLTTiGfBGKs
+A+syMYaVL/8w+pWA1C2zv1zFwqE9xUP16v4jPNV9clJznq03s807Hti0oK3Obv30
+zrawzhS9iXm1uu5pclXgyNhfffzbaos5ZmfZBdiWvNTgTQ4svTKzkBnE/zFgfwjn
+B7bRNfd7TomE2i0fLRs1OW4TtHdAkIxffevMN5Fb3q/5MMyBf3/x2QICpaS1m8EY
+z9UTLDg01lZsMaWAVvzQdPm/9I7QzYHpowe06z4LcqlTyoTYgsey9T7EvOjrBoFT
+XuFSH+MTDsfo29UvKytyOQHWTSmpYg==
+=7AKz
+-----END PGP SIGNATURE-----
+
+--l3njKWQ0IJTbORVB--
