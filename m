@@ -1,51 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065835;
-	b=Xp8raP2CYqq9A0qLD/6hFWOc5Av4dskOhcqCe6gOBeDEOUJm215gNQ2wR2OT32ctkA8Z
-	 8832N6lGNXkIJKz4hmUPP9PJlF62t/5lwYvDBTlHvCHQ5sAWQFv1u/CHQhVUOgM/lmNh7
-	 oY60EJyPrtiwYl+5pWktyIYxXLictVN1LO0y1VI8boNBur52Nq4Fme3WIRs2BksSRqDwH
-	 XGATPEF3mKL3kxJ2NBdP5urx0IVlms+gNhizi8bqMIzCrTa9yWiXMeiqZ+LOUBJnwfjf5
-	 WXyEs/Edrs+Q5GXjEVJ86DWegyNJC89qj20sf9LRo69J4chb04x6LNkg7Xe1w08nO6g==
+	t=1796065888;
+	b=ittljzvt47xl/S2ouiyAj3gTWb5UmFfkeGcjsrAZcwEMYjgXgAFB58JCvafXasRd7NlY
+	 CmrtUNNSSQxbH9iSZW5EIoJq1ovT7kL4u1vVz8tgclM6H40grcg4Kqlg2XY9vh4+H8Pwk
+	 Ph+z9/L1yG7iiWPJ93tFWCsnSkz9vg/XyXtNWpkCFvpwYTcDROGd/HEaT/XQ15hxbM64H
+	 VIkDy7hqjfGUNWt1a1o8tEXUWyf7PJoV9GYSrhfdgNwblkOwUuUq+6jPLDzKYZtPUsaTS
+	 OdHT2hFDFvlUXWKCVGkUiZpmUL2JyFVEX6uaDUack62Vm995HHZ9Z1oOO/YLKTEndfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065835;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Rspamd-Server:
-	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=h5M9SDOQGA9Ehx6TEyeHOUxhhRKEDnXaeY4VY4Tnh5E=;
-	b=0rJaZO2A0TJo5hsIDLrNr4ItwU0e+1x2hlV0zzw2nLy1awwVZT/gDk9epEyZqosuCe2d
-	 gL1k6i4QQGqi3kFIL/+YLVp5dQZQOpym59TWP9iyd7rsyko/ht6DoLJvHzei1i4eFM+SB
-	 65Awr+tHHhVQ2WPKvBoz1WjacwQ3dbLXDRzg8SkS3T0dHH9l8yFrzc+ErLAmJcP/vaHUI
-	 wThczgdTHK58Qz1a6VweD0B6M3Eipdp7kY8iKbUtcsNVZ0v1f51rPJEUGTBW8OQlj2BIb
-	 qmirCoofzGYjYCYR97GPvtZA/i0Ovxnxov8excl+ejSX013kaNF6SA26VOadGbFHbTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065888;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=kU7YeMuXUrpg5e9pszobEqUqr/6foh3/v7LXuaREzng=;
+	b=ddMjQCrYlpRd4gThrRMZ9Cw8gIvpaEVZU/wP+XoRE8cuiyfz4W4BxEV+8DxxBWm8aNSu
+	 Q6xNuEWen3Yt1/f2C9twEcCt8HA8ewnZ3J0Epj+iEljenTFQaIH0QFbEfrUydgrFVJBT9
+	 LcfD23JsHr5N1mFSyQu/Mt9uha1N6k6+qp7UmvsTRU6NCKq3SR0hpTOr2KHN7ye7VmsKs
+	 sP12rmPVXtLWMuyM24ivSSkCBoINPp49KMMVpscpY/GW2QRVzcwL0ehPRxStm0y2Xd+Kl
+	 lIZz1mjch7aRdTGFn5nm3YxgzRx81/kfZ9nzUCKG5BrfaDqexjRP0pocQKBclmmKStQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=e+SiohkE;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=oVH1eu6D;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B50F606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B50F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2106B606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:11:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2106B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=e+SiohkE
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id E84741C4435;
-	Mon, 30 Nov 2026 19:10:32 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 7BA9420025;
-	Mon, 30 Nov 2026 19:10:31 +0000 (UTC)
-Date: Mon, 30 Nov 2026 14:10:30 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: LKML <linux-kernel@vger.kernel.org>
-Cc: John 'Warthog9' Hawley <warthog9@kernel.org>
-Subject: [PATCH] ktest.pl: Add total run time to email
-Message-ID: <20261130141030.0d955a5b@gandalf.local.home>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=oVH1eu6D
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3869f03af6aso10172497eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:11:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796065887; x=1796670687; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kU7YeMuXUrpg5e9pszobEqUqr/6foh3/v7LXuaREzng=;
+        b=oVH1eu6DcRhQpo32s9vtB6WVrQniI2+/AMq3DDUGQ0VgXIMwZjHSZIWE0s7kL6qeTP
+         EbpthCAEP1jW9vUq5jsWxnd4Tp6IOyGTkpp2sh5th0jo7+RDOrnIl781ZQzf818Hlbfj
+         AEq3nENWu/Aul8TLyRbhUeFSgASuSqn3wn/u4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796065887; x=1796670687;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kU7YeMuXUrpg5e9pszobEqUqr/6foh3/v7LXuaREzng=;
+        b=FcRVgSj5W6wK5fNZy1gRUN9CA4fWAQ9aKRMeQAiZZwGPCdpq+pzlm9BkLrKMXr518o
+         2Yv1OHtY2NnY1x9EWgjDvHv5O9cAkKcVidb+d4qoUFCE51jBE0oIBQVTgI2WoOGSly3l
+         GXN6uIP8FfpCX2d7wxVvyKMdQRmLI9kMIPU4+NLSFRh8K29ID/vWZub9SQtnj2gfQFIh
+         /2y7WC5jWJ3lvH2NUovdBa7falN2YMQV4wCtTDJFQXIhQ4WrLRKIR35wCG3cLDdyVqjR
+         q3sLI+6JLepQxkKqXAjCs78zzWU/+rgEk4QfhpD8of9TDS/OyN03Y3jdw2yW+GmLrylz
+         YDjA==
+X-Forwarded-Encrypted: i=1; AL+hErHTjiTAdEhyfVnbjBLvZAMnpupOso3Ai0W5FLE4kJ1JuBZbd1fVWdqowGuHdnFvPFN6DdtPHUw28dYkw5c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ZW3qBfz6RBBcKbbiz5KcfCYv6uQuuV33qncBy5t4HKrHMsl2V
+	G97SUJ8hUL7P+TBE8rp0BNL7ULeIvSDWvupgyBPPeMDdfDd2cmo1FU6WAGyXj2xbAA==
+X-Gm-Gg: AZFdTZd4umw2Y0eRprRFOy1FZ2CPEGVIEav5VEzX6RCP3BIzNagYfu4Hu7uCSAcqfog
+	q172FAs8bpaRv6FVlEhQYfytnl+iLUgJB7evMgzG5C00pLlyrhWMG9qBXL53jQ/aZsVllt5kxhk
+	3e0PqweCKZ5w7rZfDCdyidO0uOh8DMztsqbLAoR3MxDTP29Hd97HacT9Z2/56NF517DYicuINsA
+	N9uhNNGU4bxd1+puVCYPbMfmaJHDqNLHmxPVVg8sj7jDBXGnKH1uXByEuhwxLmBFiv1+NOdv/jG
+	qDy1Z7Pbs6FFKydLKS4trjHmwD3ppFh6iKaBIdyHJ8eM1qsqCg3DF/A8ebmGWTTpRk1C0Fyg469
+	xnBxJQrs9LdAEuX68TxWZQ9ngfrwcQpLRLkqRcupkg29tJmNa95C0ScVgk3xCyVfdNcQKh7CuQb
+	Lh26MeUmJaACmGVeco6YkvaSYp+ZeGU9hnoBKdaBPEFE4jeHazWZseZy0k0vYjGGrZUzzOkmBM8
+	asCBgkHbLztGagD+c3isVty6KDkaszcLsmUUOExQlhYmeXhntfkmp1RFfDngs+5NDysfVe0a0LV
+	IfWlQpwfoFe5bFISY5jZ0JvLiPynoBxAuvC4zU9H0E1RYzP/ic7ezGjDO10sXjFZLKBDZw==
+X-Received: by 2002:a05:7300:50fa:b0:383:9f52:e54d with SMTP id 5a478bee46e88-3856ff52e83mr35869140eec.8.1796065887099;
+        Mon, 30 Nov 2026 11:11:27 -0800 (PST)
+Received: from localhost ([2a00:79e0:2e7c:8:d64c:d468:46b8:64da])
+        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-386c7c62a91sm62585168eec.17.2026.11.30.11.11.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 11:11:26 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:11:24 -0800
+From: Brian Norris <briannorris@chromium.org>
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Cc: tglx@kernel.org, radu@rendec.net, linux@roeck-us.net,
+	davidgow@google.com, linux-kernel@vger.kernel.org,
+	geert@linux-m68k.org, kunit-dev@googlegroups.com
+Subject: Re: [PATCH] genirq/test: Release fake irq descriptors after KUnit
+ tests
+Message-ID: <aw3KXMRSbEIWOrYN@google.com>
+References: <20261130104426.1384855-1-wangxiaolei01@kaihong.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,130 +95,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 7BA9420025
-X-Stat-Signature: si1j7aqmhjxnqfqxbr1zgtmzjbuc4two
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/pBEe3QWSD36HkgJ4RSAChWM4kMyAh2ss=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=h5M9SDOQGA9Ehx6TEyeHOUxhhRKEDnXaeY4VY4Tnh5E=; b=e+SiohkEmPr6Xby2xOugWYnDjrEs9mRSuGOidv1++fQcmPBYKjJy+VaoQtnocRssvraTOPwTwYGWB2ZznwBizVhYHejWFFpVUNkUQqRs6lt2l4P9PJk4/Pj5R2udvy85ezKf5skLaanwNfF51HTsoUVKocHgny+i9Ho7POui5oE=
-X-HE-Tag: 1796065831-997992
-X-HE-Meta: U2FsdGVkX1++ImPMrWOTNCfa9bDB0phZ7Nr9ZNKTnrCinxqJ3R2oERBb56jX82bFhDcHab6HEqfvmDL1QaFkbEGaJa0XU44b2EGVHEhByOtzDFxf5KecfjU5eRTMTjbY+qGj7SD2k3a8fFihqX/AnESiMTjPXG3fLrpV3ZANli+//KQQigOvhQXKwIuhiDWYIwIx9drbB2Nn+KT1hOydI0TGxG1LnEbB6Nz+V6yCJp1pxnk63aTD0lB5uyiK71IwbxKXKADyuQiC+fqGRf4DMxO19sgGw2vki3sLcJfIscWD+2/MEIqYNm0Y7FkojcZZE59TeWIlYhzZJfV7lwrRAezHQM6kNM8tD/bZOv0gl8xLGVGfdEQxXxSSXmi8yA+7
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130104426.1384855-1-wangxiaolei01@kaihong.com>
 
-From: Steven Rostedt <rostedt@goodmis.org>
+On Mon, Nov 30, 2026 at 10:44:26AM +0000, Xiaolei Wang wrote:
+> Each of the four irq_test_cases cases allocates a virtual interrupt via
+> irq_domain_alloc_descs() in irq_test_setup_fake_irq(), but only calls
+> free_irq() at the end. free_irq() releases the irqaction, not the
+> descriptor, so every run of the suite leaves 4 fake irq descriptors behind.
+> Each leaked descriptor keeps its debugfs node alive at
+> /sys/kernel/debug/irq/irqs/<N> ("chip: fake"), and the nodes accumulate
+> across repeated runs.
+> 
+> kmemleak does not report this because irq descriptors have a kobject/rcu
+> lifetime, but the descriptors are never returned to the irq_desc radix
+> tree and the debugfs entries are never removed.
+> 
+> Register a cleanup callback with kunit_add_action_or_reset() immediately
+> after the descriptor is allocated. On test exit, including an early abort
+> on a failed assertion, it frees any still-registered action and then
+> calls irq_free_descs() to release the descriptor. The _or_reset() variant
+> also cleans up when registering the action itself fails.
+> 
+> Fixes: 66067c3c8a1e ("genirq: Add kunit tests for depth counts")
+> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 
-When ktest finishes, it outputs the total test time. This is useful
-information to include in the email so that it is recorded.
+Thanks for the fix. Looks fine to me:
 
-Move the "stop time" to just before sending the email (where it currently
-is just after) and have the email show the total time as well as
-outputting it to the screen.
+Reviewed-by: Brian Norris <briannorris@chromium.org>
 
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
----
- tools/testing/ktest/ktest.pl | 44 ++++++++++++++++++++++++++----------
- 1 file changed, 32 insertions(+), 12 deletions(-)
+> ---
+>  kernel/irq/irq_test.c | 17 ++++++++++++++++-
+>  1 file changed, 16 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
+> index e2d31914b3c4..283fe32bf39a 100644
+> --- a/kernel/irq/irq_test.c
+> +++ b/kernel/irq/irq_test.c
+> @@ -41,14 +41,29 @@ static struct irq_chip fake_irq_chip = {
+>  	.flags          = IRQCHIP_SKIP_SET_WAKE,
+>  };
+>  
+> +static void irq_test_free_fake_irq(void *data)
+> +{
+> +	unsigned int virq = (unsigned long)data;
+> +	struct irq_desc *desc = irq_to_desc(virq);
+> +
+> +	if (desc->action)
+> +		free_irq(virq, NULL);
 
-diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
-index 66fd98b6b04b..982bf067a721 100755
---- a/tools/testing/ktest/ktest.pl
-+++ b/tools/testing/ktest/ktest.pl
-@@ -687,9 +687,11 @@ sub get_mandatory_config {
-     }
- }
- 
--sub show_time {
-+sub make_time {
-     my ($time) = @_;
- 
-+    my $t = "";
-+
-     my $hours = 0;
-     my $minutes = 0;
- 
-@@ -703,19 +705,29 @@ sub show_time {
-     }
- 
-     if ($hours > 0) {
--	doprint "$hours hour";
--	doprint "s" if ($hours > 1);
--	doprint " ";
-+	$t .= "$hours hour";
-+	$t .= "s" if ($hours > 1);
-+	$t .= " ";
-     }
- 
-     if ($minutes > 0) {
--	doprint "$minutes minute";
--	doprint "s" if ($minutes > 1);
--	doprint " ";
-+	$t .= "$minutes minute";
-+	$t .= "s" if ($minutes > 1);
-+	$t .= " ";
-     }
- 
--    doprint "$time second";
--    doprint "s" if ($time != 1);
-+    $t .= "$time second";
-+    $t .= "s" if ($time != 1);
-+
-+    return $t;
-+}
-+
-+sub show_time {
-+    my ($time) = @_;
-+
-+    my $this_time = make_time $time;
-+
-+    doprint $this_time;
- }
- 
- sub print_times {
-@@ -1610,11 +1622,14 @@ sub run_post_ktest {
-     $post_ktest_done = 1;
- }
- 
-+my $total_run_time;
-+
- sub show_run_time {
-     return if (!$start_run_time);
-     my $end_run_time = time;
-+    $total_run_time = $end_run_time - $start_run_time;
-     doprint "\n   Total run time: ";
--    show_time($end_run_time - $start_run_time);
-+    show_time($total_run_time);
-     doprint "\n";
- }
- 
-@@ -4355,6 +4370,11 @@ sub do_send_mail {
-     print HEAD "To: $mailto\n";
-     print HEAD "Subject: $subject\n\n";
-     print HEAD "$message\n";
-+    if (defined($total_run_time)) {
-+	print HEAD "\n   Total run time: ";
-+	my $t = make_time $total_run_time;
-+	print HEAD "$t\n";
-+    }
-     close HEAD;
- 
-     if (!defined($mail_command)) {
-@@ -4774,13 +4794,13 @@ if ($opt{"POWEROFF_ON_SUCCESS"}) {
- 
- doprint "\n    $successes of $opt{NUM_TESTS} tests were successful\n\n";
- 
-+show_run_time();
-+
- if ($email_when_finished) {
-     send_email("KTEST: Your test has finished!",
- 	"$successes of $opt{NUM_TESTS} tests started at $script_start_time were successful!");
- }
- 
--show_run_time();
--
- if (defined($opt{"LOG_FILE"})) {
-     print "\n See $opt{LOG_FILE} for the record of results.\n\n";
-     close LOG;
--- 
-2.53.0
+I wondered whether we should remove free_irq() from the tail of each
+test, but I suppose it's not really logically the right responsibility
+-- irq_test_setup_fake_irq() isn't really about assigning IRQ actions,
+so its cleanup here is just done for safety, not because it's really the
+best place to do it.
 
+Regards,
+Brian
+
+> +
+> +	irq_free_descs(virq, 1);
+> +}
+> +
+>  static int irq_test_setup_fake_irq(struct kunit *test, struct irq_affinity_desc *affd)
+>  {
+>  	struct irq_desc *desc;
+> -	int virq;
+> +	int virq, ret;
+>  
+>  	virq = irq_domain_alloc_descs(-1, 1, 0, NUMA_NO_NODE, affd);
+>  	KUNIT_ASSERT_GE(test, virq, 0);
+>  
+> +	ret = kunit_add_action_or_reset(test, irq_test_free_fake_irq,
+> +					(void *)(unsigned long)virq);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+>  	irq_set_chip_and_handler(virq, &fake_irq_chip, handle_simple_irq);
+>  
+>  	desc = irq_to_desc(virq);
+> -- 
+> 2.34.1
+> 
