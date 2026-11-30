@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.241
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049053;
-	b=zSwxVami0gH4KQkHr6DNUAiNwJ9Yd0eU0qIgEqsi8vLWp+cUu+pbLT5l2RVPdhm5Dncr
-	 LfAFVrKkInnkClSuC9wCGU6g6tEyNow1VoNkvOnigTuWHRqayNIGCFYCrWHQhD8l6Acv0
-	 LdKskV1eSVyyk2R+Ic9t3hr1czChlwH8GluyFzSXEqL+9bZDHQjETrOyBW0+87mBHVq30
-	 qcxJwiaAE5ikVVu/Rz8drcoWRkDtKlxj5geZt979pZhXm3jCFINncJCfC2K4pCsWjR+lk
-	 OCYdJRb2uDcymSE99X3rv+cafkhE5YtoH3ih5AZESCb3BhLlmSuWZORzFquTmlKao2Q==
+	t=1796049065;
+	b=J3F5J1/cvAbxoT/ktLKXTMZpQwbETDbAPJijXFyVwLTTWhYyaokSXFSM3+5U4eO/+LzI
+	 8GGe27FvnNInmra+tZfKHKWKbi5Gu623ls05r8l3CKRrYDt9SSYe8zbHrwgnc2mp9X1XA
+	 TH3MLsM1l81DjTxqRJn6B/gDk6DqHl0ZaTzHJpv83u261+6ThCLT6HYas6e6beCXp01HA
+	 dgQS6Gz4X5YVu9v4ey67SE2CtzQabBPVivQydwYHHiIhkm+9cRzwlU7Dp+Ib8SMCJchb4
+	 G0MNGT68Ct6sTS9k6AzG04zoechJrT3I0CS+5LUN7yB7wg6YQXkkiJePGumNZe9OBhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049065;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+TfIaXXstIp3AqBvE34fYtIJZylPoWuxLaBq6CWofpw=;
-	b=vmfsWvRIwWilPz3O8Rboi4uxK3p9tdgFj1RYxUIZXoAwnphxSXnGquE62fhHzEvKgvjg
-	 tCBXckurxILeo21Tt7sYhqYxp07WGZbHGE/cgbIGr/h2Dvs/4xgrbJSm7OUaD57rwRWlR
-	 g10na78exfWhP2UkF7H9AnMsbB4/LAqBi+9QGX+8NEoaLy0sesTiMAX6oV14tt4m9KRT3
-	 qLREM1XpH6hk8ZsYUXEq4jiVYXJrFVFzMy9mFSBrip4RHn5Hpete1ywRf2mHhmWY4TD07
-	 VKTsx+vkzV1JtrHHqGx1YZwt1EOaLhzezyOrIBggLM8AJnhpSTSKqUak2BdQ+/Q2zeA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vxB8a+LLL4d4sEW16qAQcwfj7aamQ98DJAikDwpQGxw=;
+	b=oQ9USt2kSGofCw5PdMCCRP3BlL3yilEvwR/t5+t6THX+IYm7jAlVHsV7URx8INUd9jUb
+	 buv6dQcxgdItxYIjRvM/+MIpxEGCMQ/LeqtRf3i3bXY5a9LN5tAtBC0jMRuUuhzDe6/nO
+	 xjIUxxFppUaGb9rXNpm79I63qbVtDuwt2pc+49ggFt+SMrnd9A9Gfgpv///JYvXxnpXKq
+	 yTBLlVrYUKflpQOJCLfbgYPmhRSS/xSdtzQrlhy032cT98adr2TmftcF745IOs+LxmC+y
+	 twm2maFffUyfjKVyho7Hn0E7F8Rnf/nDsVVR9W9Pi5pyQz+Roks6tAK9idTVyj4hc+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="e/R1BGWH";
-	arc=none smtp.remote-ip=91.218.175.154
-Received: from mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHG6ntFz;
+	arc=none smtp.remote-ip=95.215.58.241
+Received: from mta1.migadu.com (out-241.mta1.migadu.com [95.215.58.241])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40962606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40962606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C02606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:31:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C02606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e/R1BGWH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHG6ntFz
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6WMgm9aAfDPZtJF9dJpctELJ5VdIiIiDkLePYxTUmi0=;
+DKIM-Signature: a=rsa-sha256; bh=NWEir44RqA84HZzGHlQJhTWNBHnoJVtZ7tgmt6aI+0w=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796049051; v=1; x=1796653851;
- b=e/R1BGWHt9q0+bGbRHbW9mbsDAeUAkfKdGoHyl7fr9jVdgPwG+1+KyYaIEh2tAGciXiNRsMw
- iPhKEBFqmJHjWdBD/Bogxb1gkI6C16ZiMkMKU1j9bp5jIIYU9wZR/NmpZ4/yAUOST/QuAAyQjkQ
- taAU4HqJFR6aryb6T6l3RENM=
+ t=1796049062; v=1; x=1796653862;
+ b=oHG6ntFzXpooihAOIzqXoZCI1BQ+s+l7/xMa2q+1jep9kI5wshbADLtpuso8JDMkmQeeptNG
+ gBYEDsgxPasr0TIGbM/VTSOJOYMdP4xjjrjSnKjiF6ATpZ53mdbx8WsTwvYYvjwjN4bKHZ5qq45
+ B8E2cmlfRQYi+abMzeebAPdo=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id f03428641b39d119;
-	Mon, 30 Nov 2026 14:30:47 +0000
-X-Mizu-Trace-ID: f03428641b39d119
+Received: by smtp.migadu.com with ESMTPS id d217cbfad32df1f1;
+	Mon, 30 Nov 2026 14:31:02 +0000
+X-Mizu-Trace-ID: d217cbfad32df1f1
 X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: ljs@kernel.org,
-	leo.bras@arm.com,
-	maz@kernel.org,
-	oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com,
-	rkeilty@meta.com,
-	atish.patra@linux.dev,
-	dgreid@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
-Date: Mon, 30 Nov 2026 06:30:39 -0800
-Message-ID: <20261130143039.867874-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+Message-ID: <61ee2317-bbf0-42cd-a43c-b1374cb69c25@linux.dev>
+Date: Mon, 30 Nov 2026 15:16:50 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,122 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] soundwire: Suspend and resume asynchronously
+To: Richard Fitzgerald <rf@opensource.cirrus.com>,
+ Paul Menzel <pmenzel@molgen.mpg.de>, Vinod Koul <vkoul@kernel.org>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ patches@opensource.cirrus.com
+References: <20261127150101.48880-1-pmenzel@molgen.mpg.de>
+ <04ea4610-91ba-48ad-8b70-37d2fcc81df1@opensource.cirrus.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <04ea4610-91ba-48ad-8b70-37d2fcc81df1@opensource.cirrus.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
-fault that may need new tables refills the vCPU's memcache to
-KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
-one table per level below the preallocated root, which is
-kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
-frees the memcache, so whatever a refill leaves unused stays allocated:
-up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
-VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
-25 MiB of stage-2 tables in use.
 
-Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
-VM's stage-2s instead, so that each refill covers at least two
-worst-case maps. With NV, the vCPU's memcache also feeds the shadow
-stage-2s, and a memcache's capacity can't change once used, so record
-the largest value as each stage-2 is initialised. The VM's stage-2 is
-set up at VM creation and the first shadow stage-2s by the first
-KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
-have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
-the same capacity, so arm64 no longer uses the value of
-KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
+> 1. HEAD: arm and SYNCGO are not atomic across links (main concern)
+> 
+> • Where: intel_start_bus() arms at intel_bus_common.c:30 and issues
+> SYNCGO at :41; intel_start_bus_after_reset() does the same at :108
+> and :135. Arm and SYNCGO take shim_lock separately, and one SYNCGO
+> clears the arm bit (CMDSYNC) for every link (intel.c:525).
+> • Who is affected: with async links, intel_resume() starts every link
+> concurrently on every resume. multi_link is on by default
+> (intel_auxdevice.c:407-417), so this covers every Intel system with two
+> or more links, on both cAVS and ACE2.x.
+> • Bad ordering: link B arms, link A's SYNCGO clears B's arm, then B
+> writes the CONFIG_UPDATE that applies its sdw_cdns_init() settings,
+> which turn on multi-master (MMASTER) mode (cadence_master.c:1481),
+> without being armed.
+> • Unarmed CONFIG_UPDATEs are routine once a link is already in MMASTER
+> mode: exit_reset (cadence_master.c:1182), clock stop (:1737) and clock
+> restart (:1812).
+> • The update that first enters MMASTER mode is the one the comment
+> "follow recommended programming flows to avoid timeouts when gsync is
+> enabled" protects.
+> • The commit message says such an update is "applied right away", but
+> its 50-cycle trace never produced this ordering.
+> • If it fails: you get "cannot start bus during resume"
+> (intel_auxdevice.c:754). The link is powered down and runtime PM stays
+> disabled, because intel_suspend() disabled it (:653) and the re-enable
+> at :765 is skipped. Every codec on that link then times out until the
+> driver is rebound.
+> • Runtime resume: the commit message notes runtime resume isn't
+> serialized either. That's true, but it needs runtime resumes on two
+> links to coincide. HEAD makes this concurrency happen on every system
+> resume.
+> • Suggested fix: hold a mutex shared by all links of the controller from
+> arm to SYNCGO in both start_bus variants. Alternatives are to get Intel
+> to confirm the hardware behaviour, or to drop HEAD; only the combined
+> gain of both patches was measured.
 
-With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
-and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
-host above and on a production host also running 101 VMs with 4 vCPUs
-each, both with 64 KiB pages and 48-bit IPA VMs:
+Both models found the same problem, that's impressive.
 
-                     memcaches                saved
-                     before      after
-  host above         986 MiB     81 MiB       905 MiB
-  production host    869 MiB     <= 101 MiB   >= 768 MiB
-
-A memcache now refills at most once every two tables, as a capacity of
-4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
-for the median vCPU, one VM at a time:
-
-                                        40           4
-  2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
-  1G block split, then refaulted        2.7-2.8 us   2.8 us
-  every fault allocating a table        4.0-4.1 us   3.7-4.1 us
-
-Suggested-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- arch/arm64/include/asm/kvm_host.h |  2 ++
- arch/arm64/kvm/mmu.c              | 19 +++++++++++++++----
- 2 files changed, 17 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-index 97332ffcb1300e..e96c6208686240 100644
---- a/arch/arm64/include/asm/kvm_host.h
-+++ b/arch/arm64/include/asm/kvm_host.h
-@@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
- 
- struct kvm_arch {
- 	struct kvm_s2_mmu mmu;
-+	/* Capacity of the vCPU stage-2 memcaches */
-+	int mmu_page_cache_capacity;
- 	const struct kvm_vm_s2_ops *vm_s2_ops;
- 
- 	enum kvm_arm_vm_flavor vm_flavor;
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 042dc53267cb36..cd0605cce45d2a 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
-  */
- int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
- {
--	int cpu, err;
-+	int cpu, err, capacity;
- 	struct kvm_pgtable *pgt;
- 
- 	/* Initialize the VM ops for the VM instance for the first time */
-@@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
- 		goto out_free_pgtable;
- 
- 	mmu->pgt = pgt;
-+
-+	/*
-+	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
-+	 * resized once used, so make them cover two maps on the deepest one.
-+	 */
-+	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
-+	if (capacity > kvm->arch.mmu_page_cache_capacity)
-+		kvm->arch.mmu_page_cache_capacity = capacity;
-+
- 	if (is_protected_kvm_enabled())
- 		return 0;
- 
-@@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
- 	guest_ipa &= PAGE_MASK;
- 
- 	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
--		ret = kvm_mmu_topup_memory_cache(&cache,
--						 kvm_mmu_cache_min_pages(mmu));
-+		ret = __kvm_mmu_topup_memory_cache(&cache,
-+						   kvm->arch.mmu_page_cache_capacity,
-+						   kvm_mmu_cache_min_pages(mmu));
- 		if (ret)
- 			break;
- 
-@@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
- 
- static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
- {
-+	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
- 	int min_pages = kvm_mmu_cache_min_pages(mmu);
- 
- 	if (!is_protected_kvm_enabled())
--		return kvm_mmu_topup_memory_cache(memcache, min_pages);
-+		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
- 
- 	return topup_hyp_memcache(memcache, min_pages);
- }
--- 
-2.53.1-Meta
+I think it's enough to use shim_lock between sync_arm and the end of the
+CONFIG_UPDATE. sync_go only happens on a 4kHz basis, no reason to wait
+that long.
 
