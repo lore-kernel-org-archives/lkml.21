@@ -1,138 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796079888;
-	b=rHj9iWZNBSAmx0UZhWV3T/JSWpbF3vrYHNPRJMm49tuKJQLzyyh3t2OlUWmfBTlFHHo3
-	 ai1muqjVZJ8cO1Bp1ZTXqSVfHG+cdjfqBG2r8WGE7hbVs7QlqDVxICznBrsAA+hvv5eS1
-	 KZWBHjnXAku8J3aYyPVIKyWnXCTIsV9BNS2ON09EW7Zqu0+0A3b7Mlx6SWMMzqk2y8+hL
-	 swfFHzS/PqwZ6+3gIi7AExyoTjN5Mo+mAWMY++VjAE2Xr/n2+hy7RsIaSKpTQmTfU0acQ
-	 yeu7M1DIMnEqwSHTQ79QdLKD45WxLQOeN7lbh5OQfgyASN7k4epX2h+zIWSr1bxrldA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079888;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=iwnDeC2//cyI+XpnOD/UengS3wd3pNUVE0x04HFXFfY=;
-	b=3lAIW2rLaulNc5inrS/fWZ0UHfsptZm+FAi7+LzrskdpYwRn+RGiMFLZft+mVPMgXv1q
-	 NBSCSIlM2GLm54zgQj6iKjanGgwBkpejdqnpccfvDvJacQLBHqgpwvkvpzg90i0g31e4h
-	 Aes7Hl57oBwymBo6HP8sFjItDG9+ReODuhO61+vQwOUp4bcNA/eI1tgVmQzgRSfrEYGab
-	 YJXA8URVKkpHew3/XYNrmK+j8rKU0wOWbuzkcU7AJmjeq/oA98CtOvcMX0C4KATAb7i++
-	 p+17vqy83MgY3GyJumD40t11qGq8ZmUsEY/XqEmhZebx0LiMOXvyGDzsBXFGuQ2t06A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Wu/d3nUO";
-	arc=fail smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796079911;
+	b=45F3qkLyatheRWtmDH8MAGbwLB3so+cqZxghts4qHQeFS5OvkjtYojgM3/RGO0OdX0hM
+	 ZbA0A/VYcJpwXT2BGlzJd83xGQMCiBPj1j3ofrOlyRTO80o/P7BBRU0qmMiPC+ejzZ1Ye
+	 Quk9KV7fEUWsxB+5Mf7VpEp8yzQsr4otlK/KKXVqx4hMbz43nPQ087FN9sjZUPYRkxnMZ
+	 nkrJ81P9XzbnXTZicPhDoefAcNM+znehdJHZMzuZP6rnhJkucMQusLuUtSAIpU0WXF6Um
+	 WU9xFIXlWMCm2f+VLz2MEXu1EEw4LP+WvV5H3IDhPGxFmLYHzf0SWoXX8dhk1S58k0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079911;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=KGRu3c0kvhIgcqvl/KWJ91Xv/tbQx0OgtEJXcHDRQp0=;
+	b=hy04y35agOHzr1eOfp3N9MW+vifQvyKun0k80JT5F6Gc+5xSxx2EC+VA/ub9JcYbykyq
+	 eBFRYCvPmEx8CUEqG9iBlc0v7+dKXRri73UlcnLUFLXNavHLW0bBzrobqUsqTKOXJhqgm
+	 BShANt0xZgFRoCO7fdl9cewl7C1wQzJsFqrbIOBBqlkUUJWoU+qU8LzOm8Pw+EV/Lk8MC
+	 IRuQbinNKHqhtq4Yi+A55vYwCz3uTt2kpQLpkFyqzzyysa1R0ZgncJNZ7anIyTEUXX+54
+	 3qhjgN74y+vYZNwlb506flbeJ/yCHuwwuuihiCOs7TJBBaLlZ/hTBNsmawENPcZlwaw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=U2gXLbKf;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=zXBDw45Q;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBC7606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBC7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46926606A331
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:05:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46926606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wu/d3nUO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796079888; x=1827615888;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=iwnDeC2//cyI+XpnOD/UengS3wd3pNUVE0x04HFXFfY=;
-  b=Wu/d3nUO+FuZkbdDeFXCgzC0y/TApILIqwiVvt87BavK0qPoZVP/zuzL
-   DHAdmimGHk1KbNYxDE6sK6p30Uu4lCYJEokE9EzaW3hwb86ZqapPhWijU
-   5j+H9nTusVFw3KP9cFTEXxGBJJOIGU7BuCRz0LWvGEmuEA9T1kmILe7j1
-   uz/reVEt1gTh65mW8YJWccrkwa8TA7IwumRy21IPICRqIp7WPrkkXNBTc
-   5S03C/VQ5EI7WfuDawF8w5Ayul7gd6IvI4q/qQkPEHr47sIB4Oe6qcxot
-   z9TK9iMYlqwninsKHnFV+WNVw78MrIZUnX0MLwShBiGk2iW7yQxmSipX8
-   g==;
-X-CSE-ConnectionGUID: sDiXy2mNQjS4/rTD90sBOg==
-X-CSE-MsgGUID: 7HAJ5UAMQripYFjVEgX4Sw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4938855"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4938855"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:04:47 -0800
-X-CSE-ConnectionGUID: AkYXYzfjRG6b0VyLzcbKxA==
-X-CSE-MsgGUID: D6itanrARtGiU73KfMw+eQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="14823440"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:04:47 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 15:04:46 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 15:04:46 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.38)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 15:04:45 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g9oFJJJpe9XtaZ6ydwdAc2JO9AmErnHtqipzxEPXi+1COeZ49Kb2R0y9d6Rbk1B4vaogKP6R3TfTblizIkLY0nGohYrazqkhbt2I3JtTkrVHspyG4Ab8SYatHPCQ5RH7rdz71XePw85CbjUR5BHAJSb2OsC2ykOUDpAY9sHA0xIUHnjk0/lHtZ6SY0t6w6wr70ky8Eo/6b4ln+FVu0qx9H0Y3CK5Dahx5sIpxvr7yX8EQLeJ/d/HVN2dsgMlhCVjK0BGH7m/fQ3Vr+iFbKA10DfAy+UFtstOdksaWTn5GHxQnJg4Ib1gsXzTX9ZrULvj1d2JPK/6K5VFA6QrzqQqpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kk2PdA2nvl8bWJVX7FEOj3e8Mqcv0nQqZaj7dAy+eUM=;
- b=zM3vY1jfQ/HgH2HSFGt15Y18A1VtSdkhOsk1KvtaZumd2fB7oS2+NSGMDJb5U5gldCnDumtxOu3r595Z8trvdpBXU5Xm1URl5Xq/xzvHsRZOtmAOaqUjqfeQ7LEHTqlAkXfMF3iBamm+390MCAC/GAFZNgY7Bm+iX/44B/5QG5Avm2U+NMrMqZUgNkZPKj/PzeB0vBB2nn4iq0RkyGFazIFl+eCmrIP9t7w9r8e72u+zHyPADVy2VB7WmIFTcWjZak4JYrqlu1JqrKBtpgiC1H6nHd3jtmJBNhPUSYGQtzKb6kYyzeZOJ3HVKly12vZvaah8ldaesA3+Pkl9g5Bpug==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by SJ5PPFD25B21260.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::856) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 23:04:41 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 23:04:41 +0000
-Date: Mon, 30 Nov 2026 15:04:38 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
-	Christian Koenig <christian.koenig@amd.com>, Huang Rui <ray.huang@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, <linux-kernel@vger.kernel.org>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v3 21/33] drm/xe: Add defrag GT stats
-Message-ID: <aw4BBgcdNWyWJs8q@gsse-cloud1.jf.intel.com>
-References: <20260711025619.2540575-1-matthew.brost@intel.com>
- <20260711025619.2540575-22-matthew.brost@intel.com>
- <avEdhk66ta4lHZlj@nvishwa1-desk>
- <awXv6i0XOixBYI5l@gsse-cloud1.jf.intel.com>
- <aw4AhQDXtdDJU4PS@nvishwa1-desk>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw4AhQDXtdDJU4PS@nvishwa1-desk>
-X-ClientProxiedBy: BYAPR05CA0059.namprd05.prod.outlook.com
- (2603:10b6:a03:c0::19) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=U2gXLbKf;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=zXBDw45Q
+DKIM-Signature: a=rsa-sha256; b=U2gXLbKf5c2km6uGaYU2eaTGO0kC2WwTglC+r14akiao3UtaKJZUsp1nua+qlHxR3vuF8GjJdavOSzXL/BYYKll/x/Ads4bE+iGrgwvl9SRweqlkI0Z2/wMemgltmEgqzx/yOuopRRZuo7IT+B0K0CkOn8o4RCL58J2QGBvLCqt9sbspu4mELF3VT6PM0KowPPPnCFZvbPiGVFOd3FqLahH61zvjLL7m6CpqYXjdcGBLxhaRzl0tsQzc3wRpZmgR5fBm5Zk6tUa7lp8YJ6nJIWmsgSrYXaViE2Jx11NdNVtNi9XlLWATUfNs1erx2pc4C6j/yDqu0DEOcSFvfu9Ohg==; s=purelymail3; d=atomlin.com; v=1; bh=Om4jD0k3MlXecCF4lFKs3lhggb3R0aaHmQ9mAw28Qs0=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=zXBDw45QEfEdYXlIg/dfZ6embl/c5eJ0sUEud1y6iusrc2UL0v5WmxqBpKZKXViitP4RrMN5Pq6LZTUkJ3CAO6VPg7K/n13APiL+UHONnIF1a44a5GPQUOZNtew4SRnJgHHdPwIr0KJIJVR9nJOJiAynvXAs3N0ghLgjZ0xAMeOpSGetDR5DcdCGWZhuWCc6ucAMKCy5eALWlozxfmVrR946eAJlH1mFlu7kEwHym3ukfSE/gYYqjFDLH6LNXg0qiUqKgWXLuefGnrgvzcj0lYk5BD7JWu0JNhVLWppvzfCxsQFqQOGWJerE1+T+0l0D71tdyXJdv1w2a/BsCgRRwg==; s=purelymail3; d=purelymail.com; v=1; bh=Om4jD0k3MlXecCF4lFKs3lhggb3R0aaHmQ9mAw28Qs0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1698212880;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Mon, 30 Nov 2026 23:03:46 +0000 (UTC)
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: axboe@kernel.dk,
+	tglx@kernel.org,
+	aacraid@microsemi.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	frederic@kernel.org,
+	bigeasy@linutronix.de,
+	gmaglione@redhat.com,
+	vgoyal@redhat.com,
+	stefanha@redhat.com,
+	miklos@szeredi.hu
+Cc: atomlin@atomlin.com,
+	dwagner@suse.de,
+	eperezma@redhat.com,
+	tom.leiming@gmail.com,
+	ionut.nechita@windriver.com,
+	corbet@lwn.net,
+	vincent.guittot@linaro.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	radu@rendec.net,
+	akpm@linux-foundation.org,
+	steve@abita.co,
+	sean@ashe.io,
+	chjohnst@gmail.com,
+	neelx@suse.com,
+	mproche@gmail.com,
+	nick.lange@gmail.com,
+	marco.crivellari@suse.com,
+	rishil1999@outlook.com,
+	linux-doc@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	fuse-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v18 9/9] genirq/affinity: Confine pre and post vectors to housekeeping CPUs
+Date: Mon, 30 Nov 2026 18:03:40 -0500
+Message-ID: <20261130230343.377682-4-atomlin@atomlin.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
+References: <20261130212830.373057-1-atomlin@atomlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -142,282 +97,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ5PPFD25B21260:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0374ee70-3e18-4b28-180b-08df4f365099
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|22082099003|18002099003|261009223027099003|56012099006|10067099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261021135927099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: BI1iozKXV9WWuPdeDh+LACFPB5OZ0/ctiOf7QMOllk8+PTp7uOCi4Af2uU1ylwSUT/aRm3M0c7nKpX3dm28xOWk71zX4TfuYLsYzRMQ2xvbMAOb8IUcVxJNZcXIipXrypnKnptxOgTUy/Hl5AiU80y56q1ukRDKFIVN53515bT7Ir4Pls6dzdGskP9S5njXwE3ESZ71lSJAnpDy/MOXp5rkyh267ZEO7Yk4Fkg/T7Ks5r9MRbzKvobo1Lw82S1LZCExa5R9UGDOhkuVrtD1kqfufwsOG1GHgLU5AmZlSpYTgVETck4evllJYDhHAxnZ99C9hg3n8TGmOdlS79tzjA7A03pNYEQSH/nO7W9GNCd4oAkCrMdciCqUe700M3G9prQUbIJnrTlJlhnu5a/YYRo8w9a4H7z/sOKVmIs8DYSxWtiCCidcQaSwO8BDlm0gpDkWt8+EVcgvJW/IRg0hcHZ0xG5U9j7Sm+RDy5WnkY95U4DCPqtAoTzZgkBcFJjVWMw1/5ROkDvT8B9V8ZHhbiIItdRH2qDgmATJ8YZsBmisMcuoZFDWS/uOObfnIe7A9HDLXktDT5WuYb2Kh81iArmc9thu59dwxtukOeHGZJsVUXCBmC9OALCoRkWnkxKsssL0jej6xmVp5msKUMHk2ksChG+NZdGppBsXgwt3WoNA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(261009223027099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021135927099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?HVrw18dYt0Pmrr2covojha7tBFR+vB/6CKVPpPoCvDcjyYrukJYSeMcC76?=
- =?iso-8859-1?Q?v3X2e/tUBdVXfIJqxf1zHj/4axMyRRglmfmxR8tp9gQDzEwHMgVbN4Clde?=
- =?iso-8859-1?Q?ddlDrlk9IfrMEJWXd+Rg414oBZemBjLF1tzZGhb49PX5WBJg9xi9V2B7kK?=
- =?iso-8859-1?Q?ztcS7fIF5tV5LIgBRY8sH2/w9faRQahc5vrPoK4hdqAvuRV7fj2JFzxgVu?=
- =?iso-8859-1?Q?Jy/oNrifipTHwnYh0wNgNgX34jRBo1WSoqegB5KWRC5GAtGhHMFhBVzb+h?=
- =?iso-8859-1?Q?fYyQPULnLbYiYoNDfI/BSv9VrXUYJamK6WK8uHmNUDD0RFFRcXwx8z4tlq?=
- =?iso-8859-1?Q?OwIryTn1FVj4Qd8jKr01bSa9/9BRGYWW19T0da72ZR3QMzjb0/X87H48uh?=
- =?iso-8859-1?Q?mjqk4bNx6eJ9juOuiEtyQxdYBk/pznmFWSEbIqAJPQeFiAif0eRI2djPd+?=
- =?iso-8859-1?Q?5PrNw5ujyEyO4yTVg/JtQXYyOcOTMAxy6cgi+aayn+RmInwFchEcOE+fw/?=
- =?iso-8859-1?Q?z9XBIOVJRcUecQBcaa9SWMCe7edgMXwuCWjTeBmKtDxzHzJ2NU6eekkmef?=
- =?iso-8859-1?Q?Tb6HDmrfO6fRhzyFyhuxQ+QF/6YYqbsRLxv1pJXcPqoiu0Wh2+5fhErWld?=
- =?iso-8859-1?Q?GzSUPR0BBYd5pU6CyNk9Sh1JH12bEWcMDf7luTB4sIkTWHguBJ7vrWs1pr?=
- =?iso-8859-1?Q?CrE2y0iBqVXTpO7JQlXcvw5vTmAMJ1V/WfewlwMUjza78kKsSC9v/oRQig?=
- =?iso-8859-1?Q?EH2TvImiM/bYug1/ixMOjthOpUEn+4KY1xgYacS9nkq4kGuKsGkE6tFFzs?=
- =?iso-8859-1?Q?P2ieVy5/BrVL/ybwg4sOkvRtmaHAai4dnvj249K/h1HRIqg9XW4FVKaEMe?=
- =?iso-8859-1?Q?FW4RmkXBQSo9CwakMHHxIherCFd+LmQtgnO/4d815d7m0lvZI2J54CBU9t?=
- =?iso-8859-1?Q?OdYhULURdn5stAyesxf7wTFZgAMrY2yZee2y0iF3WFA1JB63H9zPcpPEym?=
- =?iso-8859-1?Q?quXSO7scgeZU2dZGgCgpI0CTojemoT57k+XhnxhYSLUwiPkRpCbZuyLOH2?=
- =?iso-8859-1?Q?UMOnH85nHENUhT2EnRHrgHJVQoPuzUyenlnEA9A4i9PkVkZ/rtPQlTmc9u?=
- =?iso-8859-1?Q?yLP/hC3k+xTIFXjtOAWmvkS2ha2siI5HAfzbaFDbRilRzABv0VThcv8gzB?=
- =?iso-8859-1?Q?QxrI9MSOmLQnrcdinM2XPEdlUMqRt1fabFyA+kHg4Bn/l8F3DLDBJTKgL6?=
- =?iso-8859-1?Q?s4JET/Ansn83B59YrHhtr6mZWqVI334EyiqeK00+btP7dCXIT1TeOymfNP?=
- =?iso-8859-1?Q?jg+uMHzofllurSVZ0vyBgGnRqLSs2Dp5YG3lIc5CoUiHXvP5XSH35D+bU1?=
- =?iso-8859-1?Q?QUR2jwyN2Fob/8vpekKsoQ7sLSITavH2S4HiiIEBSnEzabdRTWViasBHrQ?=
- =?iso-8859-1?Q?oMMJ89tYVWuYxOCTl6mL7R3gfjzkFNOdyK7zJfBULY0t2jJppPh5q0Iinh?=
- =?iso-8859-1?Q?zmJElidjvxLjQejIuCNepBxahLLCUA+FVgg6e6o6Sg9PyqkeWnagsAPQyk?=
- =?iso-8859-1?Q?iosYAc1VHvdhyaWhKDWh43CNOBWdid7wKxAM7G0ZjzlovbNojUU8mPy1DB?=
- =?iso-8859-1?Q?ZvEEGny9iL2Jv6jgBHRh8MjA9oGUHejENxmB5uZ3FgQOLjbLpg+TZR1oWz?=
- =?iso-8859-1?Q?jvdEXUeDuqK5QJVSvUTxBazG/rmFtbV0CBfeuIrIXWZiSuzrEw5tQxz0Hi?=
- =?iso-8859-1?Q?ZtH26qBB6j9evval27h79s6MjWM7AGhgUvwQIxn28BKy5SLabHUSAc/jkD?=
- =?iso-8859-1?Q?bdCpEanp9A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: CpXTMGyKmoH3ipJgPxslFmyVlYhDYMd7jqFqVGesS+vrG7YQkVviZGLpDeSq1LzJmlKoA+bG5wJkaPc+9atkB0QaPYo53ffptivAlaZYiVTelfJ5NpvFRXaqB8V7s4ocuQF2YkTTUhEgX++kP23yvyMEnyURxwtZS/DDT7NkHJAUTOPIHUVIG83FhgQxH/CgbYem8lpuHQHU9SrjV13zwPGaWqH3B7yoflE16920QhBAUvv+1sdNcTR03VookoiOB94FOX8a3QZEydxxZG+OvrFN2xn5Ydowdxasf2rW5HtgZYqikke9JofWtDlHPCrvxgs/TKk+XQH4kVWkYBjgtw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0374ee70-3e18-4b28-180b-08df4f365099
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 23:04:41.0694
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /HEl8094RJD96IncyYxomgSISVx9vJIitj6hbMNk/DKQdHgckjJO6q0zB3WaAuKboFNExutI6bPdemQvZxCqGg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFD25B21260
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-On Mon, Nov 30, 2026 at 03:02:29PM -0800, Niranjana Vishwanathapura wrote:
-> On Tue, Nov 24, 2026 at 12:13:30PM -0800, Matthew Brost wrote:
-> > On Sun, Nov 08, 2026 at 05:10:30PM -0800, Niranjana Vishwanathapura wrote:
-> > > On Fri, Jul 10, 2026 at 07:56:07PM -0700, Matthew Brost wrote:
-> > > > Add observability for the page defragmentation worker.
-> > > >
-> > > > Introduce four primary-GT statistics counters: defrag_added_count
-> > > > (BOs queued onto the defrag list after being backed at a sub-optimal
-> > > > page order), defrag_success_count (BOs fully re-backed at the beneficial
-> > > > order), defrag_partial_success_count (BOs only partially re-backed at the
-> > > > beneficial order) defrag_failed_count (attempts that failed and left the
-> > > > BO on its original backing) and defrag_mb_moved. The
-> > > > ineligible/already-removed fast path is intentionally not counted as
-> > > > either success or failure.
-> > > >
-> > > > Cc: Carlos Santa <carlos.santa@intel.com>
-> > > > Cc: Ryan Neph <ryanneph@google.com>
-> > > > Cc: Christian Koenig <christian.koenig@amd.com>
-> > > > Cc: Huang Rui <ray.huang@amd.com>
-> > > > Cc: Matthew Auld <matthew.auld@intel.com>
-> > > > Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-> > > > Cc: Maxime Ripard <mripard@kernel.org>
-> > > > Cc: Thomas Zimmermann <tzimmermann@suse.de>
-> > > > Cc: David Airlie <airlied@gmail.com>
-> > > > Cc: Simona Vetter <simona@ffwll.ch>
-> > > > Cc: dri-devel@lists.freedesktop.org
-> > > > Cc: linux-kernel@vger.kernel.org
-> > > > Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> > > > Assisted-by: GitHub_Copilot:claude-opus-4.8
-> > > > Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-> > > > ---
-> > > > drivers/gpu/drm/xe/xe_bo.c             | 18 +++++++++++++++++-
-> > > > drivers/gpu/drm/xe/xe_gt_stats.c       |  5 +++++
-> > > > drivers/gpu/drm/xe/xe_gt_stats_types.h | 17 +++++++++++++++++
-> > > > 3 files changed, 39 insertions(+), 1 deletion(-)
-> > > >
-> > > > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > > > index 907cfa57481f..073d926ef9ac 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > > > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> > > > @@ -26,6 +26,7 @@
-> > > > #include "xe_dma_buf.h"
-> > > > #include "xe_drm_client.h"
-> > > > #include "xe_ggtt.h"
-> > > > +#include "xe_gt_stats.h"
-> > > > #include "xe_map.h"
-> > > > #include "xe_migrate.h"
-> > > > #include "xe_pat.h"
-> > > > @@ -1160,6 +1161,8 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
-> > > > 				xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
-> > > > 			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-> > > > 			atomic_inc(&xe->mem.defrag.count);
-> > > > +			xe_gt_stats_incr(xe_root_mmio_gt(xe),
-> > > > +					 XE_GT_STATS_ID_DEFRAG_ADDED_COUNT, 1);
-> > > 
-> > > Assisted-by: LLM
-> > > 
-> > 
-> > Yes.
-> > 
-> > > I am not sure if ADDED_COUNT is much helpful here. But BOs added here can get silently
-> > > dropped. Also, a silently dropped BO can get re-added.
-> > > 
-> > 
-> > That is in fact true and if you run the xe_defrag IGT this happens a
-> > lot. I personally find this one useful and so has the ALOS team.
-> > 
-> > > Perhaps a better count would be a 'defrag_pending byte guage'? Also, probably make it
-> > > not-resettable so that it gives the current state of fragmentation.
-> > > 
-> > 
-> > I think for something like that debugfs would be the better choice
-> > rather than GT stats - e.g., Take spin_lock walk the defrag list and
-> > which shows the current state. This is a different patch though but
-> > probably worth adding.
-> > 
-> > > > 		}
-> > > > 	}
-> > > >
-> > > > @@ -1274,8 +1277,21 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
-> > > > 	xe_dbg(xe, "Defrag attempt on BO size=%zu: ret=%pe consumed=%llu\n",
-> > > > 	       xe_bo_size(bo), ERR_PTR(ret), *consumed);
-> > > >
-> > > > -	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm))
-> > > > +	if (!ret && ttm_tt_is_beneficial_order_failed(bo->ttm.ttm)) {
-> > > > 		*needs_more = true;
-> > > > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-> > > > +				 XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-> > > > +				 1);
-> > > > +	} else {
-> > > > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-> > > > +				 ret ? XE_GT_STATS_ID_DEFRAG_FAILED_COUNT :
-> > > > +				       XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT, 1);
-> > > > +	}
-> > > > +
-> > > > +	if (!ret)
-> > > > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
-> > > > +				 XE_GT_STATS_ID_DEFRAG_MB_MOVED,
-> > > > +				 *consumed >> 20);
-> > > 
-> > > This will truncate the size which can accumulate over multiple BOs and the size
-> > > here will be significantly off from real size that is moved.
-> > > 
-> > 
-> > I'm not following. Consumed is the number of newly pruned bytes, thus
-> > the total number of bytes copied on the migrate queue. A single BO can
-> > prune in anywhere from 2M to DRM_XE_BO_DEFRAG_SIZE_LIMIT per
-> > xe_bo_defrag_one call when !ret is true.
-> > 
-> > I use these stats all the time and they seem accurate.
-> > 
-> 
-> The concern is that we do the MB truncation (>> 20) per-call, before
+From: Ionut Nechita <ionut.nechita@windriver.com>
 
+The managed IRQ affinity spreading for isolcpus=3Dmanaged_irq restricts the
+affinity of managed interrupt vectors to housekeeping CPUs. However, the
+reserved vectors that do not participate in managed affinity spreading,
+namely affd->pre_vectors (such as the NVMe admin completion queue) and
+trailing affd->post_vectors, are still initialised unconditionally from
+irq_default_affinity, which by default spans all CPUs including isolated
+ones.
 
-consumed is also 2M aligned.
+Although these reserved vectors are not marked managed, on a freshly
+probed device an admin queue interrupt can still be delivered to an
+isolated CPU before user space has a chance to re-steer it. On PREEMPT_RT
+this stray threaded interrupt wakeup on an isolated core directly
+perturbs latency-critical workloads.
 
-Matt
+When HK_TYPE_MANAGED_IRQ is enabled, confine these reserved pre/post
+vectors to the intersection of irq_default_affinity and the housekeeping
+mask (falling back to the housekeeping mask if that intersection contains
+no online CPUs). This keeps unmanaged device queues off isolated CPUs
+from the moment of allocation while still honouring irqaffinity=3D when
+configured, and leaves behaviour unchanged when managed_irq isolation is
+disabled.
 
-> adding to the running counter, rather than accumulating raw bytes and
-> truncating once at report time. Each successful call can lose up to
-> just under 1MB to truncation (e.g. consumed=2.4M becomes 2, not 2.4),
-> and since xe_gt_stats_incr() only stores the already-truncated int,
-> that lost remainder is gone for good. Over many defrag calls these
-> per-call losses add up, so the counter can drift further from the real
-> total the longer the system runs - not a one-time rounding fuzz.
-> 
-> Would tracking the running total in bytes (u64) internally, and only
-> right-shifting to MB at the point of the stats increment (or report
-> time), avoid this?
-> 
-> Niranjana
-> 
-> > > >
-> > > > unlock:
-> > > > 	xe_bo_unlock(bo);
-> > > > diff --git a/drivers/gpu/drm/xe/xe_gt_stats.c b/drivers/gpu/drm/xe/xe_gt_stats.c
-> > > > index 789397514f3e..68e60d9500c8 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_gt_stats.c
-> > > > +++ b/drivers/gpu/drm/xe/xe_gt_stats.c
-> > > > @@ -154,6 +154,11 @@ static const char *const stat_description[__XE_GT_STATS_NUM_IDS] = {
-> > > > 	DEF_STAT_STR(PRL_2M_ENTRY_COUNT, "prl_2m_entry_count"),
-> > > > 	DEF_STAT_STR(PRL_ISSUED_COUNT, "prl_issued_count"),
-> > > > 	DEF_STAT_STR(PRL_ABORTED_COUNT, "prl_aborted_count"),
-> > > > +	DEF_STAT_STR(DEFRAG_ADDED_COUNT, "defrag_added_count"),
-> > > > +	DEF_STAT_STR(DEFRAG_SUCCESS_COUNT, "defrag_success_count"),
-> > > > +	DEF_STAT_STR(DEFRAG_PARTIAL_SUCCESS_COUNT, "defrag_partial_success_count"),
-> > > > +	DEF_STAT_STR(DEFRAG_FAILED_COUNT, "defrag_failed_count"),
-> > > > +	DEF_STAT_STR(DEFRAG_MB_MOVED, "defrag_mb_moved"),
-> > > > };
-> > > >
-> > > > /**
-> > > > diff --git a/drivers/gpu/drm/xe/xe_gt_stats_types.h b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-> > > > index 425491bed6c4..c42b494390f8 100644
-> > > > --- a/drivers/gpu/drm/xe/xe_gt_stats_types.h
-> > > > +++ b/drivers/gpu/drm/xe/xe_gt_stats_types.h
-> > > > @@ -122,6 +122,18 @@
-> > > >  * @XE_GT_STATS_ID_PRL_ABORTED_COUNT: Times the page reclaim process was
-> > > >  *   aborted.
-> > > >  *
-> > > > + * @XE_GT_STATS_ID_DEFRAG_ADDED_COUNT: Times a buffer object was added to the
-> > > > + *   page defragmentation list after being backed at a sub-optimal page order.
-> > > > + * @XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT: Times the defrag worker successfully
-> > > > + *   re-backed a buffer object at the beneficial page order.
-> > > > + * @XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT: Times the defrag worker
-> > > > + *   partially re-backed a buffer object at the beneficial page order.
-> > > > + * @XE_GT_STATS_ID_DEFRAG_FAILED_COUNT: Times the defrag worker failed to
-> > > > + *   re-back a buffer object at the beneficial page order.
-> > > > + * @XE_GT_STATS_ID_DEFRAG_MB_MOVED: Data (MiB) actually (re)allocated while
-> > > > + *   re-backing buffer objects at the beneficial page order. Chunks borrowed
-> > > > + *   from the old backing for free are not counted.
-> > > > + *
-> > > 
-> > > NIT...all GTs applied to root GT, which is fine, but probably update stats documentation?
-> > > 
-> > 
-> > Yes, let me add that.
-> > 
-> > > >  * @__XE_GT_STATS_NUM_IDS: Number of valid IDs; not a real counter.
-> > > >  *
-> > > >  * See Documentation/gpu/xe/xe_gt_stats.rst.
-> > > > @@ -181,6 +193,11 @@ enum xe_gt_stats_id {
-> > > > 	XE_GT_STATS_ID_PRL_2M_ENTRY_COUNT,
-> > > > 	XE_GT_STATS_ID_PRL_ISSUED_COUNT,
-> > > > 	XE_GT_STATS_ID_PRL_ABORTED_COUNT,
-> > > > +	XE_GT_STATS_ID_DEFRAG_ADDED_COUNT,
-> > > > +	XE_GT_STATS_ID_DEFRAG_SUCCESS_COUNT,
-> > > > +	XE_GT_STATS_ID_DEFRAG_PARTIAL_SUCCESS_COUNT,
-> > > > +	XE_GT_STATS_ID_DEFRAG_FAILED_COUNT,
-> > > > +	XE_GT_STATS_ID_DEFRAG_MB_MOVED,
-> > > 
-> > > NIT...Few other counts that might be helpful are,
-> > > - defrag failure reason (DEFRAG_FAILED_BUSY/ENOMEM)
-> > 
-> > I practice ENOMEM is really the way it can fail (e.g., we ask the core
-> > for 2M page with aggresive reclaim flags and it fails). So not sure if
-> > this is really useful.
-> > 
-> > > - time cost of defrag (DEFRAG_US)
-> > 
-> > This is tricky one. What would DEFRAG_US measure here? The time to
-> > allocate memory (e.g., reclaim time), the time to prune in memory under
-> > dma-resv, or the copy job time?
-> > 
-> > You can figure out all the above via ftrace and that how I profiled /
-> > tuned the implementation + how I believe the ALOS team if proving this
-> > works / tuning Kconfig options so we don't miss page flips on a defrag.
-> > 
-> > > - 'removed_without_defrag' so that 'MB_MOVED + removed_without_defrag + defrag_pending'
-> > >   is the total suboptimal size added to defrag list.
-> > 
-> > Removed without a defrag is probably useful and perhaps a total of
-> > suboptimal bytes added could be helpful too. Let me add those.
-> > 
-> > Matt
-> > 
-> > > 
-> > > Niranjana
-> > > 
-> > > > 	/* must be the last entry */
-> > > > 	__XE_GT_STATS_NUM_IDS,
-> > > > };
-> > > > --
-> > > > 2.34.1
-> > > >
+Also mark IRQD_AFFINITY_SET in irq_update_affinity_desc() to match
+alloc_descs() so that irq_setup_affinity() preserves the confined mask
+for unmanaged pre/post vectors configured via the platform IRQ path.
+Update the managed_irq documentation to reflect this behaviour.
+
+Signed-off-by: Ionut Nechita <ionut.nechita@windriver.com>
+Acked-by: Frederic Weisbecker <frederic@kernel.org>
+Acked-by: Marco Crivellari <marco.crivellari@suse.com>
+Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
+Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
+---
+ .../admin-guide/kernel-parameters.txt         |  3 +-
+ Documentation/core-api/irq/managed_irq.rst    |  9 ++++--
+ kernel/irq/affinity.c                         | 28 +++++++++++++++++--
+ kernel/irq/manage.c                           |  1 +
+ 4 files changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentatio=
+n/admin-guide/kernel-parameters.txt
+index 5f62ee5ddaf1..c6c8130859a8 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -2827,7 +2827,8 @@ Kernel parameters
+ =09=09=09  In the block layer (blk-mq), device queue allocation
+ =09=09=09  and CPU-to-queue mappings are restricted to
+ =09=09=09  housekeeping CPUs. For devices using managed
+-=09=09=09  interrupts, hardware completion interrupts are routed
++=09=09=09  interrupts, hardware completion interrupts and any
++=09=09=09  associated reserved pre/post vectors are routed
+ =09=09=09  exclusively to housekeeping cores, shielding isolated
+ =09=09=09  CPUs from I/O interruptions even if they initiated the
+ =09=09=09  request.
+diff --git a/Documentation/core-api/irq/managed_irq.rst b/Documentation/cor=
+e-api/irq/managed_irq.rst
+index a9781446fba1..98a6bfd20c98 100644
+--- a/Documentation/core-api/irq/managed_irq.rst
++++ b/Documentation/core-api/irq/managed_irq.rst
+@@ -56,7 +56,9 @@ queue allocation and managed interrupt affinity strictly =
+to housekeeping CPUs
+ (the CPUs outside the specified isolated mask).
+=20
+ Isolated CPUs are excluded when computing the managed interrupt affinity m=
+asks
+-and vector limits. In the block layer (blk-mq), isolated CPUs share hardwa=
+re
++and vector limits, and any unmanaged pre/post reserved vectors allocated
++alongside them are confined to housekeeping CPUs (intersected with irqaffi=
+nity=3D
++when configured). In the block layer (blk-mq), isolated CPUs share hardwar=
+e
+ queues owned by housekeeping CPUs so that completion interrupts never targ=
+et
+ isolated cores, and offlining the last housekeeping CPU serving an active
+ isolated CPU is rejected.
+@@ -94,8 +96,9 @@ The following examples assume a system with 8 CPUs.
+   and the kernel command line includes:
+   "irqaffinity=3D0,1 isolcpus=3Ddomain,2-7 isolcpus=3Dmanaged_irq,1-3,5-7"=
+.
+   The MSI-X device exposes 5 interrupts: 3 management interrupts and 2 que=
+ue
+-  interrupts. The management interrupts follow the irqaffinity=3D setting.=
+ The
+-  queue interrupts are spread strictly across the housekeeping CPUs (0 and=
+ 4)::
++  interrupts. The management interrupts are confined to the intersection o=
+f
++  irqaffinity=3D and the housekeeping mask (CPU0). The queue interrupts ar=
+e
++  spread strictly across the housekeeping CPUs (0 and 4)::
+=20
+     /proc/irq/47/effective_affinity_list:0
+     /proc/irq/47/smp_affinity_list:0
+diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
+index 27d86b837f9d..4910e24e73e8 100644
+--- a/kernel/irq/affinity.c
++++ b/kernel/irq/affinity.c
+@@ -16,6 +16,30 @@ static void default_calc_sets(struct irq_affinity *affd,=
+ unsigned int affvecs)
+ =09affd->set_size[0] =3D affvecs;
+ }
+=20
++/**
++ * irq_set_reserved_mask - Populate affinity mask for reserved pre/post ve=
+ctors
++ * @dst:=09Destination cpumask to populate
++ * @hk_mask:=09Housekeeping cpumask for HK_TYPE_MANAGED_IRQ
++ * @hk_enabled:=09True when HK_TYPE_MANAGED_IRQ isolation is active
++ *
++ * Confine unmanaged pre/post vectors (e.g. the NVMe admin queue) to
++ * housekeeping CPUs while still honouring irq_default_affinity when the
++ * intersection contains at least one online CPU.
++ */
++static void irq_set_reserved_mask(struct cpumask *dst,
++=09=09=09=09  const struct cpumask *hk_mask,
++=09=09=09=09  bool hk_enabled)
++{
++=09if (!hk_enabled) {
++=09=09cpumask_copy(dst, irq_default_affinity);
++=09=09return;
++=09}
++
++=09if (!cpumask_and(dst, irq_default_affinity, hk_mask) ||
++=09    !cpumask_intersects(dst, cpu_online_mask))
++=09=09cpumask_copy(dst, hk_mask);
++}
++
+ /**
+  * irq_create_affinity_masks - Create affinity masks for multiqueue spread=
+ing
+  * @nvecs:=09The total number of vectors
+@@ -65,7 +89,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_=
+affinity *affd)
+=20
+ =09/* Fill out vectors at the beginning that don't need affinity */
+ =09for (curvec =3D 0; curvec < affd->pre_vectors; curvec++)
+-=09=09cpumask_copy(&masks[curvec].mask, irq_default_affinity);
++=09=09irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
+=20
+ =09/*
+ =09 * Spread on present CPUs starting from affd->pre_vectors. If we
+@@ -103,7 +127,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct ir=
+q_affinity *affd)
+ =09else
+ =09=09curvec =3D affd->pre_vectors + usedvecs;
+ =09for (; curvec < nvecs; curvec++)
+-=09=09cpumask_copy(&masks[curvec].mask, irq_default_affinity);
++=09=09irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
+=20
+ =09/* Mark the managed interrupts */
+ =09for (i =3D affd->pre_vectors; i < nvecs - affd->post_vectors; i++)
+diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+index ec3ecb0e48ce..48beb7f92b36 100644
+--- a/kernel/irq/manage.c
++++ b/kernel/irq/manage.c
+@@ -452,6 +452,7 @@ int irq_update_affinity_desc(unsigned int irq, struct i=
+rq_affinity_desc *affinit
+ =09=09}
+=20
+ =09=09cpumask_copy(desc->irq_common_data.affinity, &affinity->mask);
++=09=09irqd_set(&desc->irq_data, IRQD_AFFINITY_SET);
+=20
+ =09=09/* Restore the activation state */
+ =09=09if (activated)
+--=20
+2.55.0
+
