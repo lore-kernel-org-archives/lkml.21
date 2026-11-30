@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055144;
-	b=4N4JlyXoXQKbLHHCvwlQcJVWuQ3YDKU0WndTic6skunlawhNkq5RtDYdGjzoNQA/+Hdb
-	 lA+e0IO1SUVCTksXazdbhArj8fwOSxFBFip9WIQi6KSYhbUVDsmCX6p3byH+VUHaXlJUM
-	 qo4KvARStEhZoXDUl9fNkd+KpC4vEYIJI4BXgrtB2Ctj8X9NCOGzd5sA9bUyhgltA34vZ
-	 yipUBZYiukFWNm7ZbWHTNxvHvUf0i5zgh4tswJH0C/dJMRejjYIlQxc75vc5RGsR3+3Od
-	 Oqoeemq36WZ5RE5aaPBhmH0EpG0WchJJYHjEY61aTZsssXZzUoVPRhFoR0vqsdWHsDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055144;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
-	b=k4aYScI7GxWhGUwwLI2FCgDXJqo2TlReqmM79wEmcuwyOqcgTJCATBytMGn40N1okE35
-	 D2a31FDFA+0IUuj84Rz4foEEfD0Seu2sgwO8arXQXZrLZJ6AWdnjelqHtBVrzWdjAPPEQ
-	 PdlJkc7+qmBcYuPI9+HqcHKuutOYj2GW1DvVAu3KBJTMQW31+/ZYG1K2F6UVtNn2XIB1L
-	 36P9qdgTYY55M7UoY7OBb94PhAtaFR4pEH3DgxNiTZ7foybhl/wdO8KcUl/CMu5gEWLcR
-	 Uk7DMpLtHkbHZqhGsP8xJUcqzs0a67mMJuzy65OTNXmEoQgRsqCLhOi0VRMTXNxv1sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796055159;
+	b=mIMWoCtIyDhJSbihXmijXbWF6uQhFdQG6jwXEk3vll4CBpk2Mcozrm1pHSrfKfVWzog1
+	 F8Bi+nGitLirj7WF9792T+VpMmjYilsBe7qzTVGgldCs7H1qh4fVcwX4dbzVB0TiLM8sp
+	 Z6J2iOTfxp7TMMA83WY3/XMG0mnOgrkqTC170DTzaJg2X9sEHdhEWiGHZ06NXsD7moCjt
+	 dNohl9G2X+pUNrdVNlyI8PFnOLYMm0H1WW+ISFiKeb4XluslNaEP4qjGXFdpSufejxHkX
+	 IRtfiyYwQU0AmiYc4TFrfXy0EgL6ClS4ahjBZNhdQ+6Lyxs9PJYb4+8rLbXYhwnVIHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055159;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
+	b=U3aH050AgYHDVfuupcIHOp1zCAHIEl3b49a7jwi24gVFgPYS5/mcGyJDCIeO9YmDpUdj
+	 +Krgn0jNTQTF9g/K6xJB2264g+bXthbw65npHQfz5XvSKmNtsp3830orFqZocNdbgkc0q
+	 OhpfySezo7ZmpX1CCm4GWqns5hjS8abDTF5zCZmHlpDhiqWS8mRUHTxuxXBvTPCmQ1MX/
+	 Lw5/wxt9fnjpMFnN06uWSD2Y+NPcAbUa2lS4/hgNqMWonbfXvCQDyv06TYlaVB97abO+D
+	 ALQNHBGtxCtW7LZ8aSqB24C0q+K4uwIULO1pTnWc3l+XtwTIPTzWBbOHIaqPexDsGOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YXIFJeax;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.55
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011055.outbound.protection.outlook.com [52.101.62.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5880606A32C;
-	Mon, 30 Nov 2026 16:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5880606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C4C606A31C;
+	Mon, 30 Nov 2026 16:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C4C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdTYq3K6Mz8vHS;
-	Mon, 30 Nov 2026 17:12:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796055135; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
-	b=h8LnaNkG9LRaYxZww5v/P1BFvnCve7n02/+ul6Yl7zPROE1MhaeNlDptV8F2uMxJkpmdGU
-	T/hFUP3Spr93a31LtC4eA72udfSKNbPbhH0LHYDzLoE8ALuaMVvjohxFjWc4o4hqGYNT75
-	LKMksATl6d/zP6B83IZ7AYN3oFc6vCyn7vDbj/IHQ7RmXdqkLv0+ydBs3NkFMRv+M6XaCi
-	oESkatGpukZR679Ee6eSCofwIEvsrsbM/WdcUFClkhQ7Gq+rTA5acqJCZb7JvUbmLZEv+P
-	089iMb9HNAN2DEhyJE2GePih/ZKAQFhM9mGSlSysBqb3+RVbQIiu5yUaSXoknw==
-Message-ID: <fa66908a9fd571a6d59a1bc4a782705c9b14f861.camel@mailbox.org>
-Subject: Re: [PATCH 0/2] rust: dma_buf: add dma-fence signalling sections
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Daniel Almeida <daniel.almeida@collabora.com>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Danilo
- Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
- Ojeda <ojeda@kernel.org>,  Boqun Feng <boqun@kernel.org>, Gary Guo
- <gary@garyguo.net>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg	 <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Tamir
- Duberstein	 <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
- Onur =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>
-Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:12:12 +0100
-In-Reply-To: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
-References: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YXIFJeax
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y3Mf4TSGb29UV18EU1uepKSSlWpd6HaZjfC4MbfHN9sQO7r3zAuGPS8tdwhxCzep6FXUyNK4ievaKccIAH59MYRihCnKixxKNLSkkPXtrQV2CZln0n+0gEj3AyIugpIkFywF0jyToGdAqBB/PWrLCCVEUmOxCpPpFBmIoEXC5vVbHM2erd84NA+guCDE8GvRIU3OamVm5leDLqidwP7NM5sI4nSeJHt27eVNkGAzbYCJ+TwNWnBzRntaOoQFTYLK0G7nUsxoyh1XMDlTw3tBTf7c2HX9rpiYzCui12mFQms7wiRl/XhJhqIt5umRuQB/bMzPF6SO8PU96mJBxcTv4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
+ b=JHZYux3VI4DbeZEkNKOGPAlQtL/c61Vdvo+4isf6yCLvU3nQYDSEK7YqeZa/ocMkUGwG0vwyTAKPs8cVYcrnd0xPSfCTo2ZRSJLU8X6jr1e7OGu/OTA8jcbA29KB6haYz21slHb3GBYMEEWYM34ir3gXzGEdj5g5MfHRBorAaa4MPmFL6iVttlIWIolMH2icTpMaAi6DiWd4Sc9vj+Q4RaYuTgd+5zYst9bOndwnsXvc4+mgjqxdCsOCpz5STZw6hGrzGnZJTIlLOiKacUexFgax2/zR7IOQb7hM8kZE3doh+y8a5UvXoQY+3ObaQ4qVgfP/V3+ZGKNXnrGwYod8Tw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YVNQQ9bOF8fpXBvxgk4seuu+O6wzOMc2VOQdu9iczAI=;
+ b=YXIFJeaxKSWFejJ/vFMvjuBV+/5Kev99ymcJj0ftMucJox2YvP+lisqhXX1IgtLrsyMSVr7fVulq9JhvZ0Fohar0SOSkGgU1wxHV58ssDFnrejmJc1I2TIvayboTpUj8E6OXBLcqy0OqQTorznQglNX6eHu/UJwOlak8CLR2Q8o=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com (2603:10b6:510:2ed::9)
+ by DM4PR12MB5770.namprd12.prod.outlook.com (2603:10b6:8:61::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 16:11:24 +0000
+Received: from PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc]) by PH7PR12MB9174.namprd12.prod.outlook.com
+ ([fe80::eaaa:b430:ba9:5dc%7]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:11:24 +0000
+Message-ID: <1fb3be35-376a-4485-aee8-30c8d481c081@amd.com>
+Date: Mon, 30 Nov 2026 10:11:21 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
+Content-Language: en-US
+To: Moncef Mechri <moncef.mechri@gmail.com>, irenic.rajneesh@gmail.com,
+ xi.pardee@linux.intel.com
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+References: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
+ <5a9fa09a-47b5-4891-8f4a-9b9a1a9027ce@amd.com>
+ <CAJAFLDG+yVw-mEotMH6SLx0Ca4+oheXVg4N2qqNWTWF1JGhbOA@mail.gmail.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <CAJAFLDG+yVw-mEotMH6SLx0Ca4+oheXVg4N2qqNWTWF1JGhbOA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SN7PR04CA0031.namprd04.prod.outlook.com
+ (2603:10b6:806:120::6) To PH7PR12MB9174.namprd12.prod.outlook.com
+ (2603:10b6:510:2ed::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,26 +101,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 45d77f21210a434612d
-X-MBO-RS-META: 6kqmgp8rt9wkafabesyhaw8weak4yf3s
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB9174:EE_|DM4PR12MB5770:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4ab73c3c-2005-4862-80cc-08df4efc943b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	4lXV/LWF/CbxCRJn1Aven51IK4ptbYWLwA5ySjsTLTCjUVK9DC/GbEvgQLAVldr6AZylIMxSoNNKNQfYwQJPXwCluygApjFbMzxYetgHv6wvDAadPpRKUao83XLOJA+TvSY2IYKxN47kX9DTQN1oVMl1Z2mmyEnqzXT2zvh2BdsocnKHMrc8X6dVSJMeJzFSPbhE6DKJAILt9uoesK7xLsKm/4n8YSbipPY1m+pjiQR4IJ/ckJ2EsB8fvKGfNecN+78jIt7eRSa7hr9l419b2YlesH6rxPiNyGxmwdjp0+8Soi9/EvsTGh4oq5PluLf7Au2FH5EHF0DNrTc2tS+0cwZtuj7V6R6s+0CaqbuWL23JwYMgIeMbPxnPvQIo0SnvG2s0mFuC4+lwK9cSj/m03mx5iSraQk7IZeisJVoj7LJC+zSzEN7I9ztYVG+s7fQijjXLYSV/0u9Ou5pUNNqfUi9vpfKICeWILrLAefhqcHidpN0v3JlYpp+cZcJO2Oq1lVKqY8dviIdRLZU/eAev1CtYWFoGWfHFggtPfs6XOOGUuWVXDIGRqFl4Ti/Z4B1fwzVDTnWzp6Qx7oMpNZgqUUjgezUfgCeStr3RHrMhoQM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB9174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?elJiOXFhVzBCOFF3NU1JelljaklGSi84TDRpQnhKYkRNQXZXL0F0b0VuVzU4?=
+ =?utf-8?B?YnVPNkxnd1ZqT0Q0U1MyMHJ4K2M1c0RrNjJodVo2dmE0MmRoZHNHNHR4d0dW?=
+ =?utf-8?B?RzRLMjNuUklEOTFSajE5MUtuYjZtbUFxOWY5Q1Yyc1lXLysxVDdaampBTENE?=
+ =?utf-8?B?MlFlU1dzVDRTRCtzaVpPV1hUbi9GakZwK2V6a2RLWUhkTGVaTEdJL0VYNndC?=
+ =?utf-8?B?ZHJMWlp5VmcwbUFzcWRBaEFBMnNUN2NZb2xjaWIwVG56WmV3WDE0dkhrekFH?=
+ =?utf-8?B?aEpJdFp5NFFwN3UzeW9nRXlPSk5IMHpNV1lNVzFUbkZQeC9FRGJQOFlUSzRW?=
+ =?utf-8?B?Q0sybGdtREFIeHUzT0JURlJuOVhmR1VuWjlEdEJneHFxS0U2dVNQTEpWdlZP?=
+ =?utf-8?B?SDkvYTk0c0ZXTUlldVN0NHMxTk1PZVZPTk1qdmt3STN4aGRQQ0pJMzFMSm9D?=
+ =?utf-8?B?N1F2aklvOGQ0NnBlcXhlR1ZsR1NLVGMvUG84eGlLYzBWUlpTWmFDRC9zallr?=
+ =?utf-8?B?OWltNlh5eS9WblVRTWJwOXNKM05zbUdteTAraXE4Y05QbzZxV2pFd05aL3Ny?=
+ =?utf-8?B?ZUx1RnFFYWZxNnJzUVdGRStHMi9NTkZ0L3hMWkpnR25NcnBMZDhqVzBmTDVR?=
+ =?utf-8?B?dnpqb25oOFpUNlROMXpwU1M0UFZhSEJCYURLYkZtZ3IxUnAvT0h6UnZUVXZQ?=
+ =?utf-8?B?RVJSQUx2eFh0Zm1XdGYyVnJzd3h1TVYvTkhXcitENy81QXVzVkMxYjc3VE9D?=
+ =?utf-8?B?T1p4VnU5UzBzaUNwQmZIbjlYU0V3ZHNVL3BML0tZbUZQRmJyOXhJRDVTQm1U?=
+ =?utf-8?B?Ty9vcldvNlNzSUpWTXVkK2EyYzZsSS9qK1IvZWV1NExwWG0xV1JPYjVNa1Iz?=
+ =?utf-8?B?NVYrZ2hxTFQzVVRleWUxZFp4NFNwRGNZbXRKS3g5dlYwQUduaDBMelh6N3lk?=
+ =?utf-8?B?Q1Z3RzdWY0FNZFAzb0EvWmpZTTk4ak9RQmtmTE9EK3JGY2ZtcVZKRStMN0Uy?=
+ =?utf-8?B?ek9HZEJwQ2Y1ZUNHOFh1bktQTjJRR1VvR3NrTmVjNXo3a2VSSWJ3TVJ2Z2Qy?=
+ =?utf-8?B?YmpHcjltWTlPejl0WXJGdk5POVdmQ3FvQ2l5NTErUkliTWhXeFErL2JXRE5F?=
+ =?utf-8?B?TjZkeVVWY0pJUHF1WFdGYWhHc3k1RWRwYXUyQ0IrUHNIbmg3UUIvMWIwenZq?=
+ =?utf-8?B?dXZVWFhTWDNYZE90OUJrdWhNNmRqVjBjcVdWdE5YZGx3L2tkTDZvZE13aXZD?=
+ =?utf-8?B?NWVPcDNJNWJ0em01a2wyQWhBWXRSQ3F1YmtwbkRnUFZEakpIcDREVzU5Skcy?=
+ =?utf-8?B?dmsyamdwT0RXNnlseW1HdWZhYzZ0NXhBdFVWMUxLTzQ2djhoU3NEM1ppb2J4?=
+ =?utf-8?B?UGd0RDVvUHNTZXdIVnd6SW5qSVZvVHVzR0Y0K0hYRXZvcGxFalJPVUZNb1k3?=
+ =?utf-8?B?eVVWcm5MeDlFUit3WkNHZVRva3BkVHFVQjh4V2ZhVndibTdFYkQ3SnBDaE9n?=
+ =?utf-8?B?aXFuajVlN2N5LzNDc0xSR0svQ24veXRVeHJNaU90a21KRHBJNldzcEVsT0lP?=
+ =?utf-8?B?cW51MEU0TElKY2tnby90RGVOcExkQ3dZS0VMeWltNGs2UTlTUFVud1V2Rnlt?=
+ =?utf-8?B?TkVhK2JRSWJHeXczSm82NktOYWpkN2IxL3BUeVNiMStzVzMrc1Y4MTdRRkM3?=
+ =?utf-8?B?aGNLa05RS1JadDZ3MWJJU3BUdmwvQXBGYzNUOHVQQ0lQUC9DcmxPUUd1K0FG?=
+ =?utf-8?B?MUpaWkNKRzNFZGJqSmRwWTJXb2FncVkzbUtFaWtqclhOZUZVZ1c2SjMvVDNS?=
+ =?utf-8?B?NUc2U2JwVDFnREVVL1ZQVlJSRVliSWE4aTFiT3RXaUgveTlSeE1JVi8wK3dO?=
+ =?utf-8?B?OXdmdDBLTGpySTVjQWxwNngrUi9kc1F6R0ptQ0FzS1BCeExEVnZjbkxmVTFu?=
+ =?utf-8?B?UjJVR3NGa2FsSjg2c2d2N1pSdTMzRmNXeW01ZVlVMlE1aGhLRW50OVZ6SWdG?=
+ =?utf-8?B?cnk4VjRaa2xtSFVSVHM0WmhoYmpnb3Q3OFMwQnNRbTZMbjdlMno5a0NVc1Bp?=
+ =?utf-8?B?VjN2R3BrR2tyOE1oVFV2a2VKNFRYbzlPUmpJSm52eEJrVGdvMkRRUEowclcv?=
+ =?utf-8?B?UURyZ2FKSmpPTU1BY1VkNXdsNk5Kb1ZLc0FwUmNSWUkvRStWNUxLc3FTV2tM?=
+ =?utf-8?B?Nm5uV1AvOTIxVWJpWHExbHBpaGtTWE1kUVdQY1NxL1JHMlV4WlBJc0M4SWRj?=
+ =?utf-8?B?T2pvazRHSllnMVhVL096bDJ6UG1MamphK2RKV3FtTnVhTHU4bUl1NXBXSG1S?=
+ =?utf-8?Q?U3BzRTJ8SAQlop+vdn?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4ab73c3c-2005-4862-80cc-08df4efc943b
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB9174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:11:23.9542
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yi+r9As29NuCU6mA8YLL1vjJuRVmFn+R3YCzNWYrYhbELu8P16rsef16yo1cNsD3Ktxn48JZq15w9XnO19mrSQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5770
 
-On Fri, 2026-11-27 at 15:30 -0300, Daniel Almeida wrote:
-> dma_fence_begin_signalling() and dma_fence_end_signalling() mark the
-> code that the completion of a dma-fence depends on, so that lockdep can
-> check it against the dma-fence rules. However, up until now, it was not
-> possible to use the signalling tokens from Rust. Thus, add support for
-> it.
->=20
-> Patch 1 adds SignallingSection, a guard that begins a section when it
-> is created and ends it when it is dropped. Patch 2 makes
-> DriverFence::signal() take a &SignallingSection, so that its callers
-> have to be in one.
->=20
-> Patch 5 of the JobQueue series [1] changes the same signature to
-> signal(&self, res). I will rebase on top of it once it lands and add
-> the section to its callers then.
->=20
-> A follow-up series adds a workqueue whose work items run in a
-> signalling section. Tyr will use both.
 
-Can you ellaborate a bit on what that workqueue will do?
+
+On 11/30/26 10:02, Moncef Mechri wrote:
+> I only have access to the affected Dell system, so I cannot establish 
+> whether this is a SoC/PCH-wide issue or specific to Dell’s platform 
+> implementation.
+> 
+> Given that StorageD3Enable is a firmware-provided property, I would be 
+> reluctant to override it on other platforms without evidence that they 
+> are affected as well.
+> 
+> Is there a known SoC/PCH limitation that would suggest a broader match 
+> is appropriate here?
+> 
+> 
+
+I've looped in the guys on "INTEL PMC CORE DRIVER" from MAINTAINERS for 
+comments.
+
+> 
+> On Mon 30 Nov 2026 at 11:29, Mario Limonciello 
+> <mario.limonciello@amd.com <mailto:mario.limonciello@amd.com>> wrote:
+> 
+> 
+> 
+>     On 11/30/26 08:21, Moncef Mechri via B4 Relay wrote:
+>      > From: Moncef Mechri <moncef.mechri@gmail.com
+>     <mailto:moncef.mechri@gmail.com>>
+>      >
+>      > The Dell XPS 13 7390 firmware sets StorageD3Enable for the internal
+>      > NVMe slot. With an Intel 760p in that slot, honoring the hint selects
+>      > simple suspend and puts the controller in D3hot during s2idle. The
+>      > CPU package reaches C10, but the PCH SLP_S0 residency counter does
+>      > not move. The laptop draws roughly 0.8 W in this state.
+>      >
+>      > Booting with nvme.noacpi=1 restores 556.8 s of S0ix residency over a
+>      > 596.7 s suspend. An Intel 760p-specific override measured 556.5 s of
+>      > S0ix over a 596.5 s suspend and roughly 0.2 W over a 5.8 h suspend.
+>      > These measurements are from a 7390 with BIOS 1.29.0 and an Intel
+>      > SSDPEMKF512G8 (firmware 7002) on Linux 7.3.6.
+>      >
+>      > The firmware exposes the same StorageD3Enable value for the internal
+>      > NVMe endpoint regardless of which SSD is installed. Set
+>      > NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND based on the exact Dell system
+>     vendor
+>      > and product name. This reuses the existing probe check that skips the
+>      > ACPI hint.
+>      >
+>      > With this change, the same laptop resumed successfully on Linux
+>     7.3.6.
+>      > The PCH spent 556.6 s in S0ix during 596.6 s of timekeeping
+>     suspension.
+>      >
+>      > Fixes: df4f9bc4fb9c ("nvme-pci: add support for ACPI
+>     StorageD3Enable property")
+>      > Suggested-by: Christoph Hellwig <hch@lst.de <mailto:hch@lst.de>>
+>      > Cc: stable@vger.kernel.org <mailto:stable@vger.kernel.org>
+>      > Assisted-by: Claude:claude-opus-5-5
+>      > Assisted-by: Codex:gpt-6.2-sol
+>      > Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com
+>     <mailto:moncef.mechri@gmail.com>>
+>      > ---
+>      > Changes in v2:
+>      > - Match the Dell XPS 13 7390 by DMI, regardless of SSD PCI ID.
+>      > - Reuse NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND to skip the firmware hint.
+>      > - Add Mario Limonciello and linux-pci to the recipients.
+>      > - Link to v1: https://lore.kernel.org/r/20261130-nvme-xps13-7390-
+>     quirk-v1-1-b065e0a1033d@gmail.com <https://lore.kernel.org/
+>     r/20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com>
+>      > ---
+>      >   drivers/nvme/host/pci.c | 8 ++++++++
+>      >   1 file changed, 8 insertions(+)
+>      >
+>      > diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+>      > index 076603df0..3c1fc555f 100644
+>      > --- a/drivers/nvme/host/pci.c
+>      > +++ b/drivers/nvme/host/pci.c
+>      > @@ -3876,6 +3876,14 @@ static unsigned long
+>     check_vendor_combination_bug(struct pci_dev *pdev)
+>      >                       return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+>      >       }
+>      >
+>      > +     /*
+>      > +      * The Dell XPS 13 7390 advertises StorageD3Enable for its
+>     internal
+>      > +      * NVMe slot. Following the hint can prevent S0ix during
+>     s2idle.
+>      > +      */
+>      > +     if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
+>      > +         dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
+>      > +             return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
+>      > +
+> 
+>     Is this really going to be tied to that specific OEM's DMI data?  Or is
+>     it really better to be tied to the SOC+PCH?
+> 
+>      >       /*
+>      >        * NVMe SSD drops off the PCIe bus after system idle
+>      >        * for 10 hours on a Lenovo N60z board.
+>      >
+>      > ---
+>      > base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+>      > change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
+>      >
+>      > Best regards,
+> 
+
