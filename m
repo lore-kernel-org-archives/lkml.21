@@ -1,51 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053066;
-	b=of1eqhpsWkRshFuK6zsP7DPMpRYob7xXq4DgolwR0Yw3dXh5FBNqIfUpeCJP/f9fgv0l
-	 DjadqVAxof7Ix1WOjSOgb8B7cgFQxerfvX3MMdHk47qsGKEd+KQ3JYduxFBqIttQpafEv
-	 1XAv7XuiGvPp0BURWgBkgz9v+fTYjcpj3s5njDHYAXRhqMCO2O2Q5R/aaHvUwf8aaafXd
-	 DS047/mG3hs76QjyHGuSpJX7p7ckKNj3LugsN8h6owTchuzOf2aCTY6R3pXs0i1UEKwrd
-	 Tdr4tIptjjwqsCafdPJw/e5bydLuiPRed3oTBQBGP6WTGx40nJX4nSNtljo7TmJvjRg==
+	t=1796053090;
+	b=lDYJYg3Fb/sJKbWvGKbRFEDwMiP1EX/R+oanO8BVW6jZ4MsYyxBYensLGiFpo1204eyI
+	 pzpl4Burea0RsKyGqmW+IjZTc/HNVORf8gBfOKMMi1gjKIUmD3yn2sfSPcZsilW/K/80f
+	 OgaLln2gfstAYPwr+jg1eGauyZjZdGVHsw/nS9jMou33p/hoce7bgwX6M7wGgCHKMXDSo
+	 6JXAcNcQO8et9OYqgcSAmm3VMzPaotWoc+Q6haA/+KLCpdwIIZBsoqGBHOQuof5BkMClr
+	 YI+eTxuk04XuYQ0OT82h7C4k/+lm1ie6alptWnE4Wuy4zzwXA8kbtOQttXk7uj7baOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053066;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PLOv28RbrZGzf0kEBaS6TflTHC/Zmvuv6BvqLS3NT8A=;
-	b=b7nOQbigCsGbnY+Ndd1QOdho1zclcUOXUn2C9tXoA1Vq4wCtMMopbDgz1T0p1ijoKC9h
-	 YAWEjr4HvbFeLBOsDXoFRtsy6GvyJ1YlySGyTXJ2FH/h+eoeJMVWz174DuJ585gcGnx09
-	 EjtlMm3vTp1UrD03ZcCgKdBZnGy8+a+F1E866YnHED+tfwymCUmyIsA1Em22Ro8yg7x2s
-	 rZYopKRW+6vgWxq6PVVYY80mLelaX0Qs16qGlSxbXD1bXuGGIRAIpYuoHNHaP9uy2PTWz
-	 Tfajnwfy5Kjmxo/i0eEjnZeqd4X5Or/q933B3XSpqu9RtYBh7YMFlePhhxuhCk0JgVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053090;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=VI6WNojqI97ndNPE8T47a/IRB8kHwKhKKkY/F8It+rs=;
+	b=Vdt8yQXAu93NLWimGKc2GqxGZxAcAP1JpZyv315PrIoC/rxcFk1EQqHD+o77TwzwCv92
+	 Ynvu8LbTkvmEv8BgW0s7lBgX3bySnMwBOEMzFQHouPLq4CFJLpONjLNSJKXP7hwI9h6aV
+	 zMKmteEoXyw0LQEHLphnmBct8n+k6zYu4Nu4IsrxQhoggvQpjFG+E0Dq9U4c0qQ1phr8M
+	 yka5NTzij42zqcxWFat6QyzGJPLXYT2rdCpL7UvTkGHVzzR9TIKZrnY2UajwpUStigphW
+	 eNB8I2kQC26ZhrU1oFNCdm7vyTnOP5Nz4fxL7OmYzEIwBHRwHD9to1Ww1wQ5qRxw7ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QuawFH5r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=gnV8V5Ak;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=1pDvXE9w;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C25606A329;
-	Mon, 30 Nov 2026 15:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72818606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:38:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72818606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QuawFH5r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503661F00932;
-	Mon, 30 Nov 2026 15:37:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796053065;
-	bh=PLOv28RbrZGzf0kEBaS6TflTHC/Zmvuv6BvqLS3NT8A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QuawFH5rp09FFodxuidRQhs+BcH50jfzC8pKaOzf3QfRPwVbsvv6YXBbWWz80qZ8B
-	 LBeY6p3LZvuMJ+bvLGNE5F4LH/Ln+iTkPaQiYWwXypmdVE3hHN4bZ8PXFXP2Kn0ysW
-	 oxz4K9lXC1MARKIo222XGeZ2UQJyobTOxU0pqs0I=
-Date: Mon, 30 Nov 2026 16:37:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Cc: Jiri Slaby <jirislaby@kernel.org>, Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
-	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: Re: [PATCH] tty: port: fix hangup of a reopened tty
-Message-ID: <2026113039-untangled-headsman-e0cf@gregkh>
-References: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=gnV8V5Ak;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=1pDvXE9w
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 8E8D1EC67DA
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:38:08 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Mon, 30 Nov 2026 10:38:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796053088;
+	 x=1796139488; bh=VI6WNojqI97ndNPE8T47a/IRB8kHwKhKKkY/F8It+rs=; b=
+	gnV8V5AkWpVeSIo/ijIeK49BrkJ0K0T75rU6VuA2Xx+T55d77QCHOqpcNmYBWzu3
+	/LTz4bH2WkO3fzPPGcFfyzf0SAd6JwtGJjyky/XJfUf5wA6C3ncGWdFf13GFm4/W
+	xmq4HAWKPHGrkSmXbDF/Q6gB9k+byUhHzY+7G15U2lEkwoWQ47xwqOmmasQ2XAVj
+	r+UYicBx9JCwTQ/qpRP6Z5D71IWX/ZOhoffDm8Ap7UJehdaR9ruQGefkL6eqSk7w
+	blGGO07UKZBwX4UVp5T59t9csTA65RJNHNz1nsc0H7nFP0h2oAHSp9oaBSKuvF+i
+	H8++HesvZGIHUC8aVGh8BQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796053088; x=
+	1796139488; bh=VI6WNojqI97ndNPE8T47a/IRB8kHwKhKKkY/F8It+rs=; b=1
+	pDvXE9wBcCotY6YkYGsoPRBdzhz/kB4+qSKG1wXIf+F32lbXl7zqbZnVCLhe/L2m
+	iJqIUQho8yiUJzoycubs76w1BRiAavtQnyZP3z2WfUmCUFS1uwElRf6UCz7rFirn
+	yNCA7NrqyEd9TXADahxDLG5+R7XNSYPQmvFiTRdLzqCKdqpxfYG3ve6wJA+0oELx
+	OAyid2HJXLR6IJfgL59GD7vxx+Qfn0eqNC/yAO8qHFHqBwFiPoC9M6mNSMjYATEm
+	ZyJYlXf8QMn1Lp4lO1Bl0IAyAzrLmjdC3U8/P3IKK1v9dOh/BGR0yexIgDUOukBU
+	F4i/tbQVGbhdcPjYgDMjw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796053088; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:zKnRPvdWQnrEQV8pwqsCSuzUl7yGbKdYu5UVSp5TARIV71X
+	swsjrOmPHQ45iiBLNytQR1ugHFnbIaf7RwQg/olZae7/toeIU0sXPcsy4CB7nxjz
+	Dq5DdMtiuQLjYzEq8OZnRPsOBFlt+GrqElBY81qMFWg+sEDQFK4pGM9um2mwVc6Z
+	vgN4UBxXSdMQOl3IuJR2FdLvrqMTN8fmmzAEnd1fKOklaRUsum+ClG3G5R5L81Gv
+	ua25zcJE5s3Zeb4TnY+Q8QyOqpHTzWF4g/2IZRIKTwIo4Ar5X8AHr3ma5HjToVs+
+	MDjDGOBQBjMhoP26cdau45GewxefG1t8a0CHyog==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:AczA9clpAwqUv9nIIB9WPFW9V3tDLYGI9LJ6tJjvjmw=:SmUbqjXoM6zy0fRLukjHAmtOO+jdDNhxSCtTByHuC2A=;
+X-ME-Sender: <xms:YJgNa3nZJ32W17FcMKV8BotSJtPuUWZAwB2qCU_K5MUe6Tkg22r-5A>
+    <xme:YJgNa2q5Fz7pX41qh2-E7g76o73n8yKnAffFhpc9yPqA0mrM5ZurKvclIv0TxYPsQ
+    4_H3FvZOudSbmG4ngC0w7nZBzLXlXAEAlDT1cyDeHg6zOsqpFzu7mD->
+X-ME-Received: <xmr:YJgNa5BnuGLylDLvCKm5IqjgOS7IfHzXaSzjJMw0Y9cHgp_qZLz-mwr-DXYKWvisaLqjSlMh9srXYpnJe1H9OOIbdeS-1m4>
+X-ME-Proxy-Cause: dmFkZTGdc2i+xqqRFL+D9JuVqepvj+FY9L/R2hWCzFR0C664EkHag346VE0tyygXkpJOtb
+    3boFCR9y5DagzkgvdIyE/mIL9pwTYt7ZlhLwOz3jWvhYPudUnJ8g3eoQpcGULCZpWO4f4P
+    x/SqURAoeeRtFQo/WCFB+ZfnwL6l417y4ZeYAlBeGlvx8UaxzjSxQ+eXpcYO6EshVehOps
+    gAP8ejfHds27VfGOvv/wRXkg6osqB27oe9icQQZvz4ObvwPTspQnj6VR/4JM9nzBVZdhye
+    2vXc75z4PjZizspk6VthSngVjYvIWuLaACOvelvxMUhyBSdsj7E/AKJYEVI1+/Z7EYemaw
+    CxaCvaAJCrmxRZCB6aHMBBvMm3hrH5plmBIXmenn5gxZxPrrTxxT+rPDEltIZ4sw7rB1s2
+    UKw9QVaRnS4tzDw//uIzyoUK6BlJU5SAsXa9gSAwXmj1Fw4hLRGuk8u+NAQdOJopL7kO7a
+    xogkATB7+2i0KyZLTKMuTHd3T4i/ZxMphE7gNMEg0szCmhdhaG3Xn3xtW2ujYkGRFL+M+7
+    fLgHG9yZTKUgHrF8MfpJF/91s+XFhQwSEoPSSNP4gXNhXjz/6ylpHi/gdn7U9OqFw3/9L0
+    4VGDMIUTH7sNAZ9nHz3LqaYhGRXL/VTQ+353RSbRQLN4txM+/4l42/lMX11g
+X-ME-Proxy: <xmx:YJgNa5G1_UAJIat4DRCszRGTLs-O7kgWdPVKSl3ChvCshFhUS3v73w>
+    <xmx:YJgNaz0rXQNO37EWlSW4mFmMJg_xgIDe2C_2BBHGl-HpCpQWio9EnA>
+    <xmx:YJgNa6MIvxATidhbgmRxAiyvY7vuTUzwenzX23m1BB2lPkQckycGcg>
+    <xmx:YJgNazYt9tzI_NNLPjDE_S0MaQrvc4auxbi6V4qSxTzBcledT0vyHQ>
+    <xmx:YJgNaxL6WJFnGmqDFQHNGJvN5ykDHdU68nGTqoAw8cfq9-Z6AJar2hij>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 10:38:07 -0500 (EST)
+Date: Mon, 30 Nov 2026 16:38:01 +0100
+From: "niklas.soderlund" <niklas.soderlund@ragnatech.se>
+To: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: Jiawen Liu <1298662399@qq.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	"magnus.damm" <magnus.damm@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] thermal: rcar: handle runtime resume failures during
+ probe
+Message-ID: <20261130153801.GP3898744@ragnatech.se>
+References: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com>
+ <TYYPR01MB660309318BFFA01D4A4BA8F6864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,49 +133,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <TYYPR01MB660309318BFFA01D4A4BA8F6864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 
-On Mon, Nov 30, 2026 at 10:14:13PM +0800, YuanZhe Liu wrote:
-> Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
-> port before releasing port resources at deregistration (e.g. on physical
-> disconnect).
-> 
-> tty_vhangup() does nothing if the tty has already been hung up.  If the
-> tty is reopened while still being referenced by another process, the new
-> open may reactivate the port, but TTY_HUPPED is only cleared once the
-> open has completed.  A hangup request during that window is therefore
-> dropped and the port remains initialised while the driver tears down its
-> port data.
-> 
-> A blocking open then ends up calling into the driver (e.g. dtr_rts() or
-> carrier_raised()) with the port data already gone.
-> 
-> Make sure the port is shut down after tty_vhangup() also when the tty has
-> already been hung up.
-> 
-> This was found while analysing a NULL-pointer dereference in
-> pl2303_dtr_rts() on disconnect.
-> 
-> Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-> ---
->  drivers/tty/tty_port.c | 21 +++++++++++++++++----
->  1 file changed, 17 insertions(+), 4 deletions(-)
+Hello,
 
-How was this found and tested?  And are you sure this isn't fixed in
-newer kernel releases?  Johan did some work on the hangup path here, so
-verifying if that fixed this or not would be good.
+On 2026-11-30 06:46:16 +0000, Biju Das wrote:
+> Hi Jiawen Liu,
+> 
+> Thanks for the patch.
+> 
+> > -----Original Message-----
+> > From: Jiawen Liu <1298662399@qq.com>
+> > Sent: 29 November 2026 13:03
+> > Subject: [PATCH] thermal: rcar: handle runtime resume failures during probe
+> > 
+> > rcar_thermal_probe() ignores the synchronous runtime resume result and continues to sensor MMIO and
+> > thermal-zone registration after the PM core reports failure.
+> > 
+> > Use pm_runtime_resume_and_get(), which retains a usage reference only after a successful resume. On
+> > failure, disable runtime PM and return the original error before hardware initialization.
+> > 
+> > Fixes: 51d45d25948b ("thermal: rcar: add pm_runtime_xxx() support")
+> > Signed-off-by: Jiawen Liu <1298662399@qq.com>
+> > ---
+> >  drivers/thermal/renesas/rcar_thermal.c | 6 +++++-
+> >  1 file changed, 5 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> > index af6d09a75bb61..c6535b9cdd0fe 100644
+> > --- a/drivers/thermal/renesas/rcar_thermal.c
+> > +++ b/drivers/thermal/renesas/rcar_thermal.c
+> > @@ -414,7 +414,11 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+> >  	common->dev = dev;
+> > 
+> >  	pm_runtime_enable(dev);
+> > -	pm_runtime_get_sync(dev);
+> > +	ret = pm_runtime_resume_and_get(dev);
+> > +	if (ret) {
+> > +		pm_runtime_disable(dev);
+> 
+> If you use devm_pm_runtime_enable() then you can drop the 
+> above.
 
-Also note that the pl2303 driver might have different issues than all
-tty drivers due to them being on the usb bus...
+I think I would prefer that, and the commit message update suggested by 
+Geert.
 
-thanks,
+> 
+> Cheers,
+> Biju
+> 
+> > +		return ret;
+> > +	}
+> > 
+> >  	for (i = 0; i < chip->nirqs; i++) {
+> >  		int irq;
+> > --
+> > 2.34.1
+> > 
+> 
 
-greg k-h
+-- 
+Kind Regards,
+Niklas Söderlund
