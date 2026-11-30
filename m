@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045302;
-	b=a365JFoBvj/LkHtoj6xOOo9/A+mZI9lmd2w4xKLa3GNsIlkDozPilXXMiJQHz9I0/lBx
-	 lx1Y5CKj6LsmqaBrbR/Z2vfJmRY/1VcrkK7p6/iOqBcNnOF2C59rBY+2nfd8mOx+agv25
-	 YNZ+QGZ/gx9nJUe8ewYuBeZVCo3+rElCOFNwujZF0YdEYfgbNJATPXN9nPqC/SI3i36bu
-	 IVx2tvCINsjm56oChqzxjOdTnAxoojFevYlxVvww2rElbHmpYhHs9AM5ccxen1EQdD3N6
-	 sy4TmbwCNqv6wJiiuHx6BJFwXfvJkxApGxj7QcSugCU6jc4fqGR3PCw3PPDVzf9EoZA==
+	t=1796045316;
+	b=h42Sp6ZzP0KTfEmSKS8lINEUAFmgTtxp4yUZCQ7GDjjDdxasg8tLxO6Hzx5qG76hX/Ew
+	 zRHMbY8TJnmAWBWSKl0O1Lz98qnsKlT79tpsvIkV91xnzJfGHD/2gy5lPsyWJwWwO7FDw
+	 LCX8K9Cern6waKTVNBjba7/BCcZLqyuuop11mPmsWXS5yvKyK0vqkA+zoObMhUB8SCuMt
+	 d6f+cBq1IRz3Os8gKbqvY7NpMm2+nQQTcnHVHOjsMmYMkfNC+K2luExztZGjcVnFJfZ78
+	 2TT+7h5of0x6sly0bNcidVldtBu4Q5iF6sccPOuZfg8utYFu+OFy0LZ92tzFz7PwGtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045302;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=Nm5FHNIF5HlNKzwARIVwELVR1OjnJhCI0XnvQ51wr4c=;
-	b=N5xSnm2MtGi0U0wd5WCYfPQnjWTd1j8W8ixYHignaw8uvi1t2S5sQ+9UC7nPMdIRnmmn
-	 qg8yIVu9ENvWYtOPPSJa7myysmBc23wYCu2O0puo+QU3W6BTvO61ngf1nnuy1d5Rhj/79
-	 0pEMD741qithgZZwEqhof5jjDtbMWf7h3qmSWnXksxRMl0XmCd3/mBKKiXE0DV0xv6vrS
-	 rAaTyXs9gyR6Qja9ZopJJ39KkIWbXBJcUhpM6QIF3cYvSsrQ0G6EnaAOqDmSZsGX8zybx
-	 2PiXZ3bXGcp+e00Fbd6pmQnT4KmFeCDCMInalyl2Ft2f6tCD3UWlrvadSDi0nx7HniA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045316;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=L2aTWh/yZ9amG3aMB25AMGmbah+D53mJCPXE7NntLT4=;
+	b=L6GbH36fADlruKDCPw5jSvJ36VziMaPObYUxuZJ1S2qfy79Z/5Ncvbt5F0YJ2sGivpmO
+	 k1T7dStVGxiR2nI3Y/NI8lOsErFr8gsA2bb64pmRjnxvAxJFNjEgvzStV7w3qgVByrvrT
+	 IkpsFE0SWx6zo4AThpjOMBlgyrlSZAe7poKTDEsTwMeHIU/wY4RjR/MAiM30PQSocqfSQ
+	 Na8kboLuF/eqpepn751ht3kjQe5Ihhlx5KrTUa6bVGeHRloELA5zzU9bCEw3OFmazBCih
+	 Kc/9WzqMAcZ/0ab4g4XT9mqsmk2vVj9RR8Kn/cg4DpkjVgJgq4YjVl8ra/B6YHD20Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mI6dbpeR;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IT0D54hS;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE81A606A325;
-	Mon, 30 Nov 2026 13:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE81A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB0606A325;
+	Mon, 30 Nov 2026 13:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0FB0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mI6dbpeR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Nm5FHNIF5HlNKzwARIVwELVR1OjnJhCI0XnvQ51wr4c=; b=mI6dbpeRV1GCSEwLzt+K+MzpH+
-	eNptXxQN1hDaM85yWKl0MfbqQfMnETFLGBubEeXl3a+/gso2AB5QBPXHuA9vBny9zVl6HqXJDaNUx
-	zKtbyHvyvzr2phxHvlWBKv9YQlHb8fYcWRih3nIhAVWHMke1zj8tezmxFdVHjnOGEbYu1EGB+H59/
-	WlKZRDQqT0FBZyQ6oNxnGR/BHcCy6s7e4ayqvOPH7uylxQGp+JaQbYEDXIOPoRQSv1etmPCrGx+uu
-	tzjJJY/7UqSJvrrKhLJ0PaJzHVBybAi6T+xIoO/J0twTy+PAWASEUjJXvhu8Liep6MJdLy1OkD097
-	kCuAcdeQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY1QZ-00000004i4o-3rJX;
-	Mon, 30 Nov 2026 13:28:19 +0000
-Date: Mon, 30 Nov 2026 05:28:19 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: jianyungao89@gmail.com
-Cc: linux-xfs@vger.kernel.org, cem@kernel.org, djwong@kernel.org,
-	sandeen@redhat.com, bfoster@redhat.com, ast@kernel.org,
-	ishiyama@hpc.is.uec.ac.jp, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xfs: remove redundant ASSERT in __xfs_bunmapi
-Message-ID: <aw158wxijBtl9zL6@infradead.org>
-References: <20261127084016.18418-1-jianyungao89@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IT0D54hS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=L2
+	aTWh/yZ9amG3aMB25AMGmbah+D53mJCPXE7NntLT4=; b=IT0D54hSrKtJ5+jr4/
+	uzgK8p4dSbsUToLgfeXTtDGJRXximOnivfhn8OZqB7rEsBbKvd3AScN/k9XK5TB7
+	0yzIrbEhfc78pp/Me80fHpWSZQgFyqZR29KXm2SLjmFBd4Op/WkJDkmsoH/9O9Zm
+	LZzEub9Pnp0QBQOd8qd7dBVFk=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnf33OeQ1rL8gSLg--.21796S2;
+	Mon, 30 Nov 2026 21:27:43 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: rafael@kernel.org
+Cc: daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	anarsoul@gmail.com,
+	tiny.windzz@gmail.com,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] thermal: sun8i: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:27:41 +0800
+Message-ID: <20261130132741.84221-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,30 +70,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127084016.18418-1-jianyungao89@gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnf33OeQ1rL8gSLg--.21796S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr4rtw45CF48trWrJw15twb_yoWkuwbE9a
+	9Yvr17Ja18ury2kF17ZFW8uwn2yan5ZF1fAa18t3s3A347ZF92gr4DuFyFq3y7Ja1UGF1q
+	qrn3KF4Ivw17XjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUY0P5UUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RCweWsNedBQdwAA3c
 
-On Fri, Nov 27, 2026 at 04:40:16PM +0800, jianyungao89@gmail.com wrote:
-> From: Jianyun Gao <jianyungao89@gmail.com>
-> 
-> In __xfs_bunmapi(), the code checks if the fork is in btree format and
-> then immediately asserts the same condition:
-> 
->     if (ifp->if_format == XFS_DINODE_FMT_BTREE) {
->         ASSERT(ifp->if_format == XFS_DINODE_FMT_BTREE);
->         cur = xfs_bmbt_init_cursor(mp, tp, ip, whichfork);
-> 
-> The ASSERT was originally meaningful when the if-condition tested a
-> different property (the XFS_IFBROOT flag), serving as a cross-check
-> that IFBROOT implies BTREE format.  commit ac1e067211d14 ("xfs: remove
-> XFS_IFBROOT") replaced the flag check with a direct format comparison,
-> making the ASSERT tautological.  Remove it.
-> 
-> Fixes: ac1e067211d14 ("xfs: remove XFS_IFBROOT")
+sun8i_thermal.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SUN8I_THERMAL does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-The change looks good, but this is a lot of text for a trivial fix.
-And the Fixes tag does not belong here - nothing is fixed here, this
-just removed a little bit of redundant code.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
+
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: dccc5c3b6f30 ("thermal/drivers/sun8i: Add thermal driver for H6/H5/H3/A64/A83T/R40")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ drivers/thermal/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/thermal/Kconfig b/drivers/thermal/Kconfig
+index 810eecc..10c9d70 100644
+--- a/drivers/thermal/Kconfig
++++ b/drivers/thermal/Kconfig
+@@ -362,6 +362,7 @@ config SUN8I_THERMAL
+ 	depends on NVMEM
+ 	depends on OF
+ 	depends on RESET_CONTROLLER
++	select REGMAP_MMIO
+ 	help
+ 	  Support for the sun8i thermal sensor driver into the Linux thermal
+ 	  framework.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
