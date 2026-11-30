@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050900;
-	b=ahSBARyDsmaskIBc2VfV99vbrNWio0SxkV/EbCS3LL23XtbJL5R+CYKg0NJrHJiKZzUj
-	 wMyudxmUyU1gB/vwRTu3/q7zhVpYoTsYspP3NN/BstoAQ4Q47q0EUFjlHKckzJfngFDAd
-	 9zZkdJNlfmvdxHGsbGA73HTfb/jB1ODCJ1Fu4cPB1DDnTiEKf/GOYR+kr8svlLuCugPNX
-	 nVHKmCWBeVRwmWF+H9CejzBSS/gYQfCHOsVmSb91z+5DpyKVkxE7YpKHzDXd5BdBBJNlK
-	 Jzo2OYw/JqdP3B8p5+IvKWodXUdUadFmEa7hOdBRnhGrDRhjkX55yURYQKypUZWg/3g==
+	t=1796050913;
+	b=O0nGeWFdAxQEwtMjcPWnWIZxiIXIkEL/5IsOGdwE6V3lMPA2LbqjENDjbv+h4CaC9sHI
+	 hbw78SNcyNhnzDhS+XfnMXF5GkVvjO2bNrR/C9m/wvgMmo9eO7qPabS0irXaJMRbUYn2h
+	 8jxrGJ9algpW3qKo2HXBXzJGCjbmdm9ehoxHudV7Y/Vp+XAXp2fHVTfNDw3LL5jNqtY92
+	 EvzXvecI+YymB/LEv1TM+U0RQcjCcnpw1gUq7bRpGBBWMfauzFaW+KlgyKUsER0W7G6wP
+	 0CeYlxt7xhvWnHC27AHwl3TfTVC2PTBVV+K7RL03WDZXN6p54pD8TAwR/dE3hV2nPtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050900;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=m/83qnj3FdKLLOkd0fJ+McIEgtLvuHeGV0uXLQueG1g=;
-	b=vSYBGRyeLMBSwQ9gL4p0Ao0Egnkod+v+y/FjEe7a2790gk6obja293DavXg8fBh6dRz6
-	 RnO0YaLuV30k1mFxLerlmNDTSqRu/jg63SedJPCZ9pfGdZ3IpgQFeeOUiXY3D3u9/bRCg
-	 AFfC+awVr9YTepHhMmrw9++nhpBwIPqG6mYXx3FgDyX+0+GaYpCiu44r8GKnuBI/Z/lrc
-	 6ZE5VJo6k4Dj3MTLIDpzs2Du2BX3a8cmzxensjQh7b7JZOJf63dbvZj+BqYnX723FzmYn
-	 IOVk8z9eJTNHDgxk1pQwE9KczNYfYPdA4x/C/Q6EqvLWloEryiLTSx1QU+FeEAK0SNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050913;
+	h=Received:DKIM-Signature:Date:From:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=CVMcM3ee+fQLLq6+hFtYwzcrT+8X1L2f2wkCspP52pg=;
+	b=QkNx5rQT16QowK5gNvJwzs2bLPO7d+yilZaO3iFZ1qJejC0gZjKCQdJoRVP2dWeH78BE
+	 U6N2OANjyFOWY+JCwapn1Gce0e7Awy2tmeNfzuD+BBibYCfB9qmn6rM1XvwBhUDqJNrW6
+	 /xJjw5Xm3NJLpNBlaHw1WiRwY1YTxuk/DYURUa4KuJAhimC8KmkZB2/2L4/RUz9k9pqXo
+	 3/55MxZEUlK6x2HqAJXAig0wMrtSsOyo3OfVH6savh5gkbQcXSLoXi/Xj4ywU1vFe2OW8
+	 EnaYjSFWtecOgTk/DM1jLqNWaBjCg05Yej4SUpVdC7cZdkt+IE+DpQNGOr7ewYDlqrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRMENTw0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWsxqhj9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AC2606A32A;
-	Mon, 30 Nov 2026 15:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B53C1606A320;
+	Mon, 30 Nov 2026 15:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRMENTw0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C964D1F000C1;
-	Mon, 30 Nov 2026 15:01:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XWsxqhj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DE531F00898;
+	Mon, 30 Nov 2026 15:01:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050900;
-	bh=m/83qnj3FdKLLOkd0fJ+McIEgtLvuHeGV0uXLQueG1g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gRMENTw0WDgD/klnEnmW9vsFMLv4I0ZHjBo37XxLbahX5xu1Yic1DoIKhjaEMg7a0
-	 p1poGcdCbwCENsLtVqJEhnWvaLP6UXwk71XSnjRBp72TYHhk2yEZkwbQ5O8GIioTfZ
-	 HuMCiGx6E+TNAZ+DbjiU+hn0o0JQZIIXtRpcNN/Es3jwRZrO9huYq5pKDohcI2y0di
-	 KRmhUmnJO60lQoz6hSLx44DqyDn0SmRJU0aWSlINVE7OHdelJuSKFF12giSQfvZKB3
-	 vGQ3dpyjsMLho92Nk3CFEUrYxnJtKKAxd05r77TE1bk+X1m6XXaHSsbmMoMTPRGQdf
-	 TluUypYsQpigw==
-Date: Mon, 30 Nov 2026 15:01:33 +0000
+	s=k20260515; t=1796050913;
+	bh=CVMcM3ee+fQLLq6+hFtYwzcrT+8X1L2f2wkCspP52pg=;
+	h=Date:From:Cc:Subject;
+	b=XWsxqhj9zd3CRQ4V69I9W1f3MiuZ4H75+9+DziBgfx/FEDNwhpcvJ1vAWJjLRQs7W
+	 oRW2GndrBm1FIrRI4/IiPfHSmHp3z//x3FZXH43jaUv3hkRBe0jxOdEkb1y+eHvFkM
+	 neQ1SxYPN24Yjxdit91B09bK3O1kJW6PMMvupTYaPBvGn22up9PpXORkmc/kZHeg/C
+	 X/ZJfOE6sVwKaYiDhMW/Nofh1UqFhq7+4w9qDumpuPnywvLYHgPC71VEjexo+sdVWM
+	 u3HdYvf72DkcEQoqsktSDlRgUPSq2q9hl0/v2d8NAtIeuX9VG8wywdUXaXTXbN8mr1
+	 7m94TIJDC41GA==
+Date: Mon, 30 Nov 2026 15:01:49 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Willy Tarreau <w@1wt.eu>, Leon Romanovsky <leon@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Borislav Petkov <bp@alien8.de>, Marc Zyngier <maz@kernel.org>,
-	Eric Dumazet <edumazet@google.com>,
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-	Jonathan Cameron <jic23@kernel.org>,
+Cc: Amir Goldstein <amir73il@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Theodore Ts'o <tytso@mit.edu>, David Hildenbrand <david@kernel.org>,
-	Security Officers <security@kernel.org>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <407ae03d-a0eb-427c-97d4-35889c3b79fe@sirena.org.uk>
-References: <20261126171926.2766137-1-sashal@kernel.org>
- <20261126171926.2766137-2-sashal@kernel.org>
+	Christian Brauner <brauner@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Subject: linux-next: manual merge of the fs-next tree with the mm tree
+Message-ID: <aw2P3X3XuwTCitGf@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,78 +62,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lPa/q5snEEi8AxtO"
+	protocol="application/pgp-signature"; boundary="zKjhc7X29yQfmLOV"
 Content-Disposition: inline
-In-Reply-To: <20261126171926.2766137-2-sashal@kernel.org>
-X-Cookie: The Moral Majority is neither.
 
 
---lPa/q5snEEi8AxtO
+--zKjhc7X29yQfmLOV
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:19:24PM -0500, Sasha Levin wrote:
-> Commit messages written by AI coding assistants are too long.
-> Maintainers keep asking for them to be cut down [1][2][3][4]: they read
-> like a copy of the assistant's analysis and bury what a reader needs.
+Hi all,
 
-> +Cover letter
-> +============
-> +
-> +Every patch or series prepared with an AI assistant **MUST** come with a cover
-> +letter, the "[PATCH 0/N]" mail that the patches are sent as replies to. This
-> +includes a single patch; tool use that
-> +Documentation/process/generated-content.rst puts out of scope does not count.
-> +The cover letter holds the evidence that reviewers need to check the work. It
-> +is posted with the patches and stays in the list archive.
+Today's linux-next merge of the fs-next tree got a conflict in:
 
-Just echoing something Lorenzo said, please don't add this - if it's
-just a single patch anything that needs to be said should be either in
-the actual commit log or for administrative stuff that shouldn't make it
-in there after the ---.
+  mm/filemap.c
 
-> +The cover letter **MUST** contain the following items, in this order. Do not
-> +drop an item: if there is nothing to say, write that. For a series, say which
-> +patch each item is about.
-> +
-> +1. The commit ID the work was done on, the architecture and configuration, and
-> +   everything that was added to that tree to trigger or observe the problem:
-> +   other patches, out-of-tree modules, fault injection, debugging code.
+between commit:
 
-This can go at the bottom of the mail like b4 does.
+  caa76be2dac5a ("mm: report all-zero cachestat for DAX mappings")
 
-> +2. How the problem was found: a report (give the link), a test, a tool, or
-> +   reading the code. Name the tools that were used, as
-> +   Documentation/process/generated-content.rst asks.
-> +3. Whether the problem was seen to happen: on the unmodified tree, only with
-> +   the additions from item 1, or never (found by analysis only).
-> +4. The reproducer, or the exact steps that trigger the problem. See below for a
-> +   bug that is or may be a vulnerability.
-> +5. How the change was tested: the commands, and the results without and with
-> +   the change. Leave out the output of successful builds.
-> +6. The complete output that shows the problem. For a runtime failure this is
-> +   the kernel log from boot up to and including the failure; for a build
-> +   failure, a failing test or a tool report it is all the output of that
-> +   command.
+=66rom the mm tree and commit:
 
-I don't desparately want people sending me the full output of an
-allmodconfig even if there is an error message somewhere in there, like
-people have been saying this is going way too far to the other extreme
-and will just annoy everyone.
+  f9b088d910e88 ("fs: add ->f_real() file operation")
 
---lPa/q5snEEi8AxtO
+=66rom the fs-next tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc mm/filemap.c
+index 5f0c52939805d,beb15d48c5dfd..0000000000000
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@@ -4826,11 -4841,8 +4834,11 @@@ SYSCALL_DEFINE4(cachestat, unsigned int
+  	last_index =3D
+  		csr.len =3D=3D 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
+  	memset(&cs, 0, sizeof(struct cachestat));
+- 	mapping =3D fd_file(f)->f_mapping;
++ 	mapping =3D real_file->f_mapping;
+ -	filemap_cachestat(mapping, first_index, last_index, &cs);
+ +
+ +	/* DAX mappings have no page cache; report all zeros. */
+ +	if (!dax_mapping(mapping))
+ +		filemap_cachestat(mapping, first_index, last_index, &cs);
+ =20
+  	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
+  		return -EFAULT;
+
+--zKjhc7X29yQfmLOV
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNj8wACgkQJNaLcl1U
-h9BcpQf/c4PY+VzUA6v2c+DrDfm/VSkSCP6eLN+3rSROs97V6spZNsqiz8uMzdNY
-aso88tOcfk5C1DSayJE6Ku2LH+SHV3OB+8npUILZvtrnNRzQO2Qtf0SG+vaVvsj+
-RVTOaFnFGYTwFDjQrj0OxBgjtxbnfYPQxGbsHHZIdfSKmMNLGpj/DKxNjXi3sNC8
-BZiBldSlXf5dTsSXlpLpmudydcEFEtThv/kbM9VgW+D4nPNnuPUcEr3NJ8AkEGg3
-/lb8e1YW9Zhrb8ydLtMZHVf5Y4qXitdp7Gs8NGGONk0dIsEJizy8pPgheEHCqJNW
-7k5E6FLW8q44y6BvLwWisjkC7aPDZA==
-=EL4G
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNj9wACgkQJNaLcl1U
+h9BfHwf/ZjRajUPFsP8DtPMovXhFVHAg0aFxK/J0eEdli9czysiXYBCqQSGIBX1n
+udut2E88CuVA2zo/sBHX9Wj1tEYy3RkaQHNjZ8sOf38VbXNH14yQfsGKMoCvzUHd
+getQ8n71PLY21icisln8h6im9vgvbbwa4RAmILMYhpuWN4Vh71oCiuz4KBMC27CK
+caH2Vq9fJ7T4Zb+gHR5JWZBFxrqIwC2zW+VhSL/SWK6wC5BP19DoHrzals6ABWM4
+SI87tm8vUTHAoErG6yFGoMkNGgvRM8k/fgteYqmoGgUo6C9syUiAADSoT+RItSgc
+cKlcqSeeX0M/g5WfWuyPxDC0MD0Osg==
+=nsBk
 -----END PGP SIGNATURE-----
 
---lPa/q5snEEi8AxtO--
+--zKjhc7X29yQfmLOV--
