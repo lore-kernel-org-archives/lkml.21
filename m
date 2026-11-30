@@ -1,109 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049778;
-	b=MVMphF/8v/maB/Q542Mh4iNtoTgu4XsOYOQ5VfcJkIH88ubD/qHpPaycg0mh/VwaX2Sv
-	 +EZdbwZ783Mhw0EAYglr98Hyqu/FO7TIs97qlo7SZJ0inyivFbFOlWiGUM/8H05qa+kXn
-	 1h+IWoiN/Rk3SK+C7dG7ik91z5hNGYYsd5vVKyRBLxgV0MqySets9QtOMHgfOZvjlW3DY
-	 MnadV5oVQpUIwzoxtkAEUmgDYP7hIpL7foC0qzGpjnPRuVNIVmOytv+4yVuTuTFzhC1+x
-	 3l/aUlTkft2e3DAcXUHJDTUbm2G/ViMju3Oja0K2/mvBBOMk/urk1wVGXyJ6hcFSvcg==
+	t=1796049801;
+	b=jQZ/H04WoUdNszCHPIDjesXx4KdeT0rMfQ0Pym7PxHslgdxiHH41YIJsK7H+hYxba9Cp
+	 bgE/jiz1ixevzIxzyDq/l7cMtBqHxDQuashBuR+nurZrq4MQWadjVn4qO+O3dG7+Coi/V
+	 6k7WEbGeAzYhGe0Rr4OVxCVsCo1TKjq4LP6hehxnodl0/HhVoOlUIhCXlE8K7SwCeF3Iz
+	 EJwteZKA8SOP93ZEr/0RpbaNPMRrDyaKdsF29ujBRD9YgkYOecocr/ZIr18TdbFKy6zaV
+	 l30gv+i7CnEq8C8Ousql6UIpp/8LZqZD0tEYRkwRQ/1o2HZuPeXovUUvZBpZqPDNYEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049778;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ln6UMekFmYUSbIaEnVx0fH1X3GstT1MwWiQcz+q98E4=;
-	b=m8JQ/39AemgYBwMGfX0ZHkVFOnlastNcZBV5jKJqdGNN0iY0AsTya9RkF3WcEzW7cEju
-	 lVHn7m+0OrYNwGgCWGKNQf22jGaB3YuCCioU5KaaXbQj53LZgwAb3AChimI/mTmckr2Fj
-	 JtO1LWxQxygTK2Lc/ucS4gjuTqQeJ3eTXcZ3qQtFRhg3xJYx53rdhSxcytYgySQHxlucz
-	 xrVzHmTRycmqcOPldJFA7pGmY9lY54r/Ty6RZffCthHaX4Oe6CLOU0e+MMvm6AThuGk83
-	 VrMc/u019huteM9PG2B7YoMJi0tf+KShcenjZV0AG3SpXfqXMw7n5SdIIgkQKI8a00w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=7SC7umqrVVgDk/XLEXpKi4KJQFV8bcdSVHuLve0PVVg=;
+	b=SkdT+4fmBQ1MfSIajJT4aWeFgD+0GcApteHBlMFyHy26TFOnUed0vhs4CQCg+ga6qjI+
+	 p+dubTpiz6youBOz61A/GyzSPcfKkFVp5c+WjJaAH4sxJ2FW55Y4cbnGD+1fjT8jXqHWu
+	 Ra9j1Pj6U4z9tI4E3ubtLWpeWW6TT9ANgz2TNxZ2KjZBYqF2Zh2C74ONtTtJH/9tYgwhL
+	 O/KE+COvJUBypK6yqlVHRtkqB0OkUZUS6D2r1RtjDl4+vamvWIuLJIvWvjSUjwoVWhyI4
+	 AAa4dvMtKS7rGbeT1a83pzEvoudy6Ua6Tlwzpl4KsL0ySWJ9jTMc5zDgT1yhyMXJQcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ke1x5DPw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=US35DEUx;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pD0wJMSz;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12FD4606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:42:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12FD4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CD7606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26CD7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ke1x5DPw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=US35DEUx
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD9aon220630
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:42:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Ln6UMekFmYUSbIaEnVx0fH1X3GstT1MwWiQcz+q98E4=; b=ke1x5DPw/IaFUkW1
-	AHxSAqxmARcaBUPWXTb7RFT0YmN1C8KLZfvsEOyYj3O51Amr7PZyyyPuh91Teu5y
-	R8mtlc3AVLBG8eMa84LYNG1or1nk1s07VTrYX4hjCWNNGvvGuCOgE0aeKRwTgnva
-	gFQnXduoLdZ64xauJI5RDBjJFsen5HFHBLTn9hN4ONZdogtMi0qzYvntRNgfe96J
-	Ny0BcpytTPrkeA6hTyr1pbPGA+OF805I1f1vyx4okZS6QppXZSaq2/jK1NV5G373
-	ddrt/nAFxD73WxXBVph+lbX6kFCIjdq6+HHGPiiUcdi9gHibIs7Tys6DisGBJVDh
-	HD05Ig==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skykb30-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:42:55 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5ec3e192929so2431884e0c.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:42:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pD0wJMSz
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso4164431b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:43:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796049775; x=1796654575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ln6UMekFmYUSbIaEnVx0fH1X3GstT1MwWiQcz+q98E4=;
-        b=US35DEUxpubC1vnEPNmNOpSwcRrJuGENEgjM5nng3EmtCPPiB0nRgLKRDIe9D0cRVN
-         SbZXrL6NbVYRfVm6juSd+pi7U5gIybpljnkqvmzsEOSuHM023WTt3JOD/4y+QA6ulgvV
-         /pQz4NHJUGQEKvhPCB/Q6bKAqwN08QxMgBuMT7Oj0mwUOXVsmk9r/A2xnI+a+xwL6O4x
-         zLUYOVk6+ImFrkoKHHFw260LuoKgqPTFAhyByPTpLyJF5iCaXdq2nj6EwYx82YPcFvAG
-         CkNbbPJlOJUpGZCHr9mF/LoCyaOq3imts9cDTrAVeGk68/IJCu6taudkToLWm4NGwJbV
-         jpPQ==
+        d=gmail.com; s=20260707; t=1796049800; x=1796654600; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7SC7umqrVVgDk/XLEXpKi4KJQFV8bcdSVHuLve0PVVg=;
+        b=pD0wJMSzauKFbXg7Dp3BKHWZZAMxMOQIlseCMJV9Qy3d6OlxVb4bQfAZPaT44MsyG1
+         MiYA+UUf7xyCzHoeA/wjiVnowRCgajhBrBvZsz9QKLHPqgVKYrvfElb0u4InUS28V158
+         KAsB+1Wedu7RvESS/kjmS9ft8B2i6zDXGCfcDzrqLnoYD/5LJ6GXqzk/BdjalurzV5LK
+         P7resjEQfDxovEz0Rax5RzRwLcTNT8PLetGeiGyM9R37GLN9BW0a9xoWE2prxcDzBkcM
+         BWHM+I1EyiTE2XvGwDWuSnprl233BVs9aIaql3q4w6tWnj7NVDg5g+daM3O3nAedcabE
+         SFMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049775; x=1796654575;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ln6UMekFmYUSbIaEnVx0fH1X3GstT1MwWiQcz+q98E4=;
-        b=kTVdj/e75S7U/fOXdCKoVQf36/16rCcCLWJiU7I57pS2HR9hUV1kBtACd9XFywoLM3
-         lR3EUatkeUtxDXMrO0zVJN0Ovyh1LkWR3Oj4A71wcPKSsLreeu9T1NOyJcqw/kh/dad6
-         7cgR+bYg485o6t/0OdOSnyOL2jFTqmyyUjx1jXi66MI5DxsCqN9T+u1B478bPsSsumLu
-         KEOHwQdHU6pXm7ZlFCWV2R4fNR03JnvKUU1uMPOqfys3eGw9gCGnlVmoBBt/1tmzhJJ9
-         QqkfGaZ2P2Qlb37iMYbgxjYb+6drYIonMR6wbd2gye2FGta7AhR553QhWfGu99fA/CDb
-         dDOA==
-X-Forwarded-Encrypted: i=1; AL+hErGTBy+g12ogR3qh3tXwr8z8faRQbyqJxRdtc3G5lRTHMgSBOqoYOAYH6VTZUXzEZMhvlCFVtdzoUo/ICEY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9c4mjsmrQ9QX56xSr88bwDublBXAOUR7Z7eIa7rN7Fz8ueaGcd
-	PsHW7UDjRbgFarf+7fNtPgvWy2q5U9jzIwOwycdXUlD8W+QjDTiqxvdy5Lf5VVlrCtUXsF4hYA4
-	AFttdSEU7wto0foLl1KJuN+nkekmB9s+DbaV6bqAl0sYxgYkHZMIS4GHVEEU9EYXj7vk=
-X-Gm-Gg: AZFdTZer4G0Y/q/WbT97SHQJNY+STM+W5WbTM5N1C5xkwjOml1H3UqCg2hbOtN11ypn
-	RcVYfXLpnlsVHAd7MYv/FhmJgnvZviFLATLorYNqREvGOVgT/xdTfCoIjaaxxg1vRey5ie7hDEc
-	ox4yjadqcHj+pdsPEa26RL2TFRdqa18SOz/iWB1hFkMnMBOoWOmJ1ceMIpLKDACi6NQ+K8D2Yqc
-	4QutTxAfAWpNaTcEPqa8QwWRQbLJDBhLkWywjUr0jmELAYp0JRwr/OI7hZ7+AePThxBxuSGrVOV
-	GmT7a7trKglCbQG0a7reml1REsMOJEFtGjLVkNrDihPp/3OcwOBKwQwieCXqvHWKYjQ2+mGHfVo
-	CY3ejkaSw7SJHNcpwHfaucTsKD1+8xxyHTtC2L5zlrQPAFw5mUAIJ/RSfwDQeh/HGo7EKFXY=
-X-Received: by 2002:a05:6122:c1c8:b0:5ef:cbcb:3e68 with SMTP id 71dfb90a1353d-5efcbcb4582mr9766623e0c.23.1796049774921;
-        Mon, 30 Nov 2026 06:42:54 -0800 (PST)
-X-Received: by 2002:a05:6122:c1c8:b0:5ef:cbcb:3e68 with SMTP id 71dfb90a1353d-5efcbcb4582mr9766556e0c.23.1796049774096;
-        Mon, 30 Nov 2026 06:42:54 -0800 (PST)
-Received: from [10.40.99.77] ([78.108.130.194])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb11ff543fsm7126500a12.2.2026.11.30.06.42.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 06:42:52 -0800 (PST)
-Message-ID: <462ca475-5b95-4804-83b9-15e7040a9997@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 15:42:51 +0100
+        d=1e100.net; s=20260707; t=1796049800; x=1796654600;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7SC7umqrVVgDk/XLEXpKi4KJQFV8bcdSVHuLve0PVVg=;
+        b=fcfQPiCWQhkCb7T4twmdOTeKZvw2cAMg4t64ACzUZAF47bnr8hTzw1uNtwiG6xCFkj
+         pzOUsMsvZFbZ0S0r8PJmckjYJKF4GsmSn0e/UUiJpbKdXjxpogD2UbNSSzPizYntOUBK
+         paI123SYKV9mZfx2wr8SiKzNnt5nhrhKTUT/Sdu+HcUOkRK3jT0UyU179PPmKRQQSYtc
+         CdEjJbtne53OoD3pf7NwNkA0EAXzTDQePQhd0EuWm375Dx96azS+rQvm92BKzup1Omnr
+         7dB8scN6cT1Ve22Fcxw4CLrbEW/JVwEkpfuiWEA8Au2AjGRE8nQ5wK/LAQzs+dzljir8
+         nupA==
+X-Forwarded-Encrypted: i=1; AL+hErEE515q9Oy6r6Kr+uCJe2ZhuNng0sDZov5aD5jXXLEI7wi6u7KjrOEomgqFj5TLM3F/Uqkdic06LDCawBM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/phV/0ftsh4qWFxyUjkeimEAs3Ui98e5MmzuDi7BWQF/ytIe6W
+	lKgaOvqbUv4e5mLNvmgwsyTQmYFVU6emCpStOZJ9mCRfFXY+A6HEFfe4
+X-Gm-Gg: AZFdTZcZ0D1zOQy+wGtS3u5UL8prxnIs+2Uxj6R50DDCU1uNSpGlsAFUv8GRNwMiYtk
+	4OgENvFJCPeZ2pHQUwJmEyTBR0/lPRKl4rH6wrKRdJqtXcOX8Xr+BSFoUVA9ZWmUl0l/LtWCyY6
+	CmNwxDaWTN+7FnqJa3xJjljciEauPH/X47zzSyDtK7iFfc37ojXIj5pgcEuVf7S9S8kqVl6ZX23
+	QRXnRAvSJRoTj79lj65TOT9qup64RBlyUJVv0p0J7iEjKSPlS9tyVOYFaEMMaN+lXOY353UB3YB
+	0WDqBLyxmerh7cxLMp1CSyJsMd3IzW66GHcwAyvcu7exyOjR1ynns6qijffdmTwcdnxc8kOmr7I
+	brm/jFXTdqkYekhR3XGablmZInkUC9nC5H9qlh8cguYXPYhf8k/Tss3PcqxOvvJ7oH6Uxh+79xC
+	v+syj4hTm7vNhU9g/+Yls+boCbWdgngmttBaOEOhpyX7EyyVIHsZLqG8QJS/9dsGGVn8uO/PG+H
+	GJqW1pHoGPYnNwY4P827lVoIu+PdLG2x9HiFKYKvlCqZiSf9lSM8nzuUEOePVcGB5VTA6ybLjsi
+	Bd9W3Nb8adtB/JSzV+SHLJHnrdtOyB7smk6r6oRylD3CHA==
+X-Received: by 2002:a05:6a00:23d6:b0:89e:8242:f35f with SMTP id d2e1a72fcca58-8c87bdb52cemr36411718b3a.13.1796049800278;
+        Mon, 30 Nov 2026 06:43:20 -0800 (PST)
+Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1cfafsm18222438b3a.50.2026.11.30.06.43.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:43:19 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:42:54 +0800
+From: Vernon Yang <vernon2gm@gmail.com>
+To: kasong@tencent.com
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
+	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
+	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
+	damon@lists.linux.dev, linux-doc@vger.kernel.org, Tianyi Chen <hi@tychen.cc>, 
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v6 07/18] mm/mglru: frequency guided workingset promotion
+ (MGLRU-FG)
+Message-ID: <04b1403e-8c34-4045-a75f-6c40df113af3@gmail.com>
+References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
+ <20261124-mglru-fg-v6-7-8ffea39934a6@tencent.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,199 +119,247 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: v4l2-async: link ancillary device runtime PM to
- the sensor's
-To: =?UTF-8?Q?C=C3=A9dric_Bellegarde?= <cedric.bellegarde@adishatz.org>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        kieran.bingham@ideasonboard.com
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        phone-devel@vger.kernel.org,
-        libcamera devel <libcamera-devel@lists.libcamera.org>
-References: <20260922-sensors_pm-v1-1-05adf2098b5e@adishatz.org>
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Content-Language: en-US, nl
-In-Reply-To: <20260922-sensors_pm-v1-1-05adf2098b5e@adishatz.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1OCBTYWx0ZWRfX/WcIoosEhqQF
- 7Y1wm6EJ3q341EVwvDHRrkudqgCSGHr9cw6BKdkQHvjxgThm5YEtm1zhRFTRHJHBtQ0WHV6ZvXA
- aI8NHUyGY9G0h0yuTx7nLKv2erahEnO9n3u21zmzUBvj77GLs/5bzDaFwn2uENHM/IBr2rz5qXq
- qbKqzn0B+hEQxwf+O/NoQO7wKS8OqImFoG3d/lRNlUJo5rS8Y5qRP61KXwCJHZDyMB2v3syt9oQ
- y2h+85me2ibYmEEOE5iYkLeRrPOjr6WCaPFQH2RbgF9sYNQ7iRIeQG38ciCa11ImD9WnqdgsQ01
- cUMLjIT6zuK1UxpQklNSJXlZ9iWeaX0Wz19wWEjIVI7c6oXGw0xqNczCGmASAC6muwDSx9UnBsl
- U2s414uaTBplcFGwbLYAnzuG71t5mnlJp6878cS9Rv9KfAAfKPcpbfI58hgG7gF6NfmHTumClup
- +1YzyboV8riFWhnGOvQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1OCBTYWx0ZWRfXxUrd9nR3lK4m
- xHgOxDxrpPfVt30JDIp2hWz9JzlOHchugvcCA5AjiVQfSaAB5vpMDTuKxfbqh/TGamRme8GKaFL
- oNJsQuStUHYHhe7pHQbORf0ku35xqTg=
-X-Proofpoint-ORIG-GUID: uMNcipklpSXdPUCedqu3-yv3BgU3zoSr
-X-Proofpoint-GUID: uMNcipklpSXdPUCedqu3-yv3BgU3zoSr
-X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d8b6f cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=rrvG0T/C2D967D07Ol03YQ==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=p0WdMEafAAAA:8 a=LCWlJkpBAAAA:8 a=aCi4MdHnMIqXM8Acie8A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22 a=z1lahxahPt366DkPXCx7:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
- suspectscore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300058
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-mglru-fg-v6-7-8ffea39934a6@tencent.com>
 
-Hi,
+On Tue, Nov 24, 2026 at 02:52:59AM +0800, Kairui Song via B4 Relay wrote:
+> From: Kairui Song <kasong@tencent.com>
+>
+> [...]
+>
+> diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+> index 4e85bb520f76..27ba7fa6ddd6 100644
+> --- a/include/linux/mmzone.h
+> +++ b/include/linux/mmzone.h
+> @@ -453,57 +453,103 @@ enum lruvec_flags {
+>  #define MAX_NR_GENS		4U
+>
+>  /*
+> - * Each generation is divided into multiple tiers. A folio accessed N times
+> - * through file descriptors is in tier order_base_2(N). A folio in the first
+> - * tier (N=0,1) is marked by PG_referenced unless it was faulted in through page
+> - * tables or read ahead. A folio in the last tier (MAX_NR_TIERS-1) is marked by
+> - * PG_workingset. A folio in any other tier (1<N<5) between the first and last
+> - * is marked by additional bits of LRU_REFS_WIDTH in folio->flags.
+> + * Each generation is divided into multiple tiers. A folio's referenced
+> + * count maps to a tier as shown below (with one extra refs bit):
+>   *
+> - * In contrast to moving across generations which requires the LRU lock, moving
+> - * across tiers only involves atomic operations on folio->flags and therefore
+> - * has a negligible cost in the buffered access path. In the eviction path,
+> - * comparisons of refaulted/(evicted+protected) from the first tier and the rest
+> - * infer whether folios accessed multiple times through file descriptors are
+> - * statistically hot and thus worth protecting.
+> + * MGLRU (frequency guidance)
+> + *  Refs  Tier  |- Refs: observed accesses, capped on promotion.
+> + *   0      0   |- Mostly cold pages, readahead, etc. [1]
+> + *   1      0   |= LRU_REFS_REFERENCED: Used at least once. [2]
+> + * -WORKINGSET-+|- Workingset floor, unless explicitly reset. [3]
+> + *   2      1<-+|= LRU_REFS_WORKINGSET: Classical workingset, accessed twice, protected. [4]
+> + *   3      2   |- LRU_REFS_PROTECTED: Protected workingset, promoted pages capped at here. [5]
+> + *   4      2   |
+> + *   5      3   |- The tier here is MAX_NR_TIERS - 1
+> + *   6      3   |
+> + *   7      3   |= LRU_REFS_MAX: Promotion candidate. [6]
+> + * -PROMOTION->-/
+>   *
 
-On 22-Sep-26 21:39, Cédric Bellegarde wrote:
-> When a sensor's fwnode references an ancillary lens or flash device
-> (e.g. via the "lens-focus" or "flash-leds" properties),
-> v4l2_async_create_ancillary_links() already creates a media controller
-> link between the two entities, but their runtime PM states remain
-> independent.
-> 
-> This is a problem for devices such as VCM lens actuators, which are
-> typically spring-loaded: holding a position away from the spring's
-> rest point requires continuous power, and the position is not retained
-> once power is cut. If such an actuator is allowed to runtime-suspend
-> independently of the sensor, the lens can drift back to its rest
-> position during an otherwise active capture session.
+Excellent design! Unifying the scattered PG_referenced and PG_workingset
+bits. Thank you very much for your hard work.
 
-In my experience at the moment we actually mostly have the reverse problem,
-on x86_64 devices a runtime-pm link is created from the VCM device
-to the sensor device, because they are both powered on through the ACPI
-power-on sequences from the sensor.
-
-And VCM drivers power-on the VCM as soon as the /dev/v4l-subdev# device
-for the VCM is opened, which now also powers the sensor on leading to
-undesirable power-consumption especially since libcamera typically opens
-all v4l-subdev# devices as soon as a libcamera context is created which
-e.g. pipewire does.
-
-I do like this patch though since I think it can solve all of the above
-problems in one go.
-
-What we are seeing on x86 at least is that camera-modules are designed
-with regulators, but also e.g. power-down / reset pins shared between
-sensor and VCM, assuming that the sensor + vcm are always powered on/off
-together.
-
-And sensors are already powered-on only when streaming (vs the VCM
-drivers powering them on as soon as the /dev/v4l-subdev# device is open).
-
-So what I think we should do is:
-
-1. Add this patch to always automatically power-up the VCM when a sensor
-   powers up (so when streaming for proper sensor drivers)
-
-2. Drop the runtime_pm_get() and put() calls from the open()/close()
-   v4l2_subdev_internal_ops for VCM devices so that they no longer are
-   always on as soon as userspace has the /dev/v4l-subdev# VCM node open.
-
-   This also requires no longer probing / powering up during probe() as
-   this will fail when patch 3 is added into the mix.
-
-3. Drop the runtime-pm link added by drivers/media/pci/intel/ipu-bridge.c,
-   removing:
-
-        device_link_add(&vcm_client->dev, data->sensor, DL_FLAG_PM_RUNTIME);
-
-   which is in essence the same link from this patch in the other direction.
-   Note:
-
-   3a) This needs to be last to avoid regressions.
-   3b) Maybe we should not drop this, avoiding the need for changes to
-       probe() in VCM drivers. Although IMHO just delaying the VCM detect
-       code till first power-on would be better.
-
-Assuming we can all agree as the way forward to solve the power-management
-issues surrounding VCM devices then a series implementing this would be very
-welcome!
-
-Regards,
-
-Hans
-
-
-
-
-
-> Add V4L2_SUBDEV_FL_PM_LINK to allow an ancillary subdevice to request
-> that its runtime PM state be linked to the associated sensor.
-> 
-> Signed-off-by: Cédric Bellegarde <cedric.bellegarde@adishatz.org>
-> ---
-> Link runtime PM of ancillary devices such as lens actuators to their associated sensor,
-> while allowing actuators to autosuspend when idle.
-> 
-> Example usage:
-> https://gitlab.com/gnumdk/linux/-/commit/82b2d71415a1d95b2170e19ce025afc8bbdcf145
-> ---
->  drivers/media/v4l2-core/v4l2-async.c | 18 ++++++++++++++----
->  include/media/v4l2-subdev.h          |  7 +++++++
->  2 files changed, 21 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/v4l2-core/v4l2-async.c b/drivers/media/v4l2-core/v4l2-async.c
-> index 460bf3dbbb88..22df627153b8 100644
-> --- a/drivers/media/v4l2-core/v4l2-async.c
-> +++ b/drivers/media/v4l2-core/v4l2-async.c
-> @@ -318,6 +318,7 @@ static int v4l2_async_create_ancillary_links(struct v4l2_async_notifier *n,
->  {
->  #if IS_ENABLED(CONFIG_MEDIA_CONTROLLER)
->  	struct media_link *link;
-> +	struct device_link *devlink;
->  
->  	if (sd->entity.function != MEDIA_ENT_F_LENS &&
->  	    sd->entity.function != MEDIA_ENT_F_FLASH)
-> @@ -331,11 +332,20 @@ static int v4l2_async_create_ancillary_links(struct v4l2_async_notifier *n,
->  	}
->  
->  	link = media_create_ancillary_link(&n->sd->entity, &sd->entity);
-> -
-> -	return IS_ERR(link) ? PTR_ERR(link) : 0;
-> -#else
-> -	return 0;
-> +	if (IS_ERR(link))
-> +		return PTR_ERR(link);
-> +
-> +	if (sd->flags & V4L2_SUBDEV_FL_PM_LINK) {
-> +		devlink = device_link_add(n->sd->dev, sd->dev,
-> +					  DL_FLAG_PM_RUNTIME |
-> +					  DL_FLAG_AUTOREMOVE_CONSUMER);
-> +		if (!devlink)
-> +			dev_warn(notifier_dev(n),
-> +				 "failed to link power management of %s to %s\n",
-> +				 dev_name(sd->dev), dev_name(n->sd->dev));
-> +	}
->  #endif
-> +	return 0;
->  }
->  
->  static int v4l2_async_match_notify(struct v4l2_async_notifier *notifier,
-> diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-> index d256b7ec8f84..9f64b10afd10 100644
-> --- a/include/media/v4l2-subdev.h
-> +++ b/include/media/v4l2-subdev.h
-> @@ -972,6 +972,13 @@ struct v4l2_subdev_internal_ops {
->   * - Multiple streams per pad are supported
->   */
->  #define V4L2_SUBDEV_FL_STREAMS			(1U << 4)
-> +/*
-> + * Set this flag to keep the subdevice active while its associated sensor is active.
+>
+> [...]
+>
+> +/**
+> + * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote it.
+> + * @folio: The folio being accessed.
+> + * @flags: The type of ref: FD access, or mapped access optionally with
+> + * executable access.
 > + *
-> + * This is intended for ancillary devices, such as lens actuators, whose
-> + * hardware state or physical position cannot be retained while powered off.
+> + * Used by both cache access (flags == 0) and page table access (flags ==
+> + * LRU_REF_MAPPED, optionally with LRU_REF_EXEC).
+> + * Context: The caller must keep the folio alive by a reference or the page
+> + * table lock of a mapped folio.
 > + */
-> +#define V4L2_SUBDEV_FL_PM_LINK          (1U << 5)
->  
->  struct regulator_bulk_data;
->  
-> 
-> ---
-> base-commit: df2908090cda368b01ff43709f51890076c56157
-> change-id: 20260911-sensors_pm-787eac01aa18
-> 
-> Best regards,
+> +void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+> +{
+> +	int max_gen;
+> +	int type, refs, old_gen, gen;
+> +	unsigned long new_flags, old_flags, max_seq;
+> +	struct lru_gen_folio *lrugen;
+> +	struct lruvec *lruvec = NULL;
+> +
+> +	type = folio_is_file_lru(folio);
+> +	old_flags = READ_ONCE(*folio_flags(folio, 0));
+> +	do {
+> +		new_flags = old_flags;
+> +		old_gen = lru_get_gen_flags(old_flags);
+> +		refs = lru_get_refs_flags(old_flags) + 1;
+> +		gen = old_gen;
+> +		if (old_gen < 0)
+> +			goto out;
+> +		/*
+> +		 * Lock the lruvec if the folio is on-list. We are already
+> +		 * doing lazy promotion so in theory we don't need this,
+> +		 * but for now, concurrent aging would still corrupt the
+> +		 * size counters.  This is a temporary limitation and
+> +		 * will be lifted very soon, so the lock here is not a
+> +		 * performance concern.
+> +		 */
+> +		if (!lruvec) {
+> +			lruvec = lruvec_live_lock_irq(folio_lruvec(folio));
+> +			lrugen = &lruvec->lrugen;
+>  		}
+> +		max_seq = READ_ONCE(lrugen->max_seq);
+> +		max_gen = lru_gen_from_seq(max_seq);
+> +		if (old_gen == max_gen)
+> +			goto out;
+>
+> -		folio_set_lru_refs(folio, 1);
+> -		return false;
+> -	}
+> +		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
+> +			/* Promote second page table access or executable */
+> +			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
+> +				gen = max_gen;
+> +			/* First access only defers eviction of an old generation */
+> +			else if (lru_gen_is_old(lruvec, type, old_gen))
+> +				gen = (old_gen + 1) % MAX_NR_GENS;
+> +			refs = min(refs, LRU_REFS_PROTECTED);
+> +		} else if (refs > LRU_REFS_MAX) {
+> +			/* LRU refs counting overflow, bump the gen */
+> +			gen = (old_gen + 1) % MAX_NR_GENS;
+> +			refs = LRU_REFS_PROTECTED;
+> +		} else if (lru_gen_is_old(lruvec, type, old_gen) &&
+> +			   lru_refs_is_workingset(refs)) {
+> +			/* Defer eviction of just accessed workingset */
+> +			gen = (old_gen + 1) % MAX_NR_GENS;
+> +			refs = min(refs, LRU_REFS_PROTECTED);
+> +		}
+> +out:
+> +		refs = min(refs, LRU_REFS_MAX);
+> +		lru_set_refs_flags(&new_flags, refs);
+> +		if (gen != old_gen)
+> +			lru_set_gen_flags(&new_flags, gen);
+> +		if (new_flags == old_flags)
+> +			break;
+> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+>
+> -	/* Promote on second access */
+> -	if (folio_lru_refs(folio) > 1) {
+> -		folio_set_workingset(folio);
+> -		folio_set_lru_refs(folio, 0);
+> -	} else {
+> -		folio_mark_accessed(folio);
+> -	}
+> -	return true;
+> +	if (gen != old_gen)
+> +		lru_gen_update_size(lruvec, folio, old_gen, gen);
+> +	if (lruvec)
+> +		lruvec_unlock_irq(lruvec);
+> +}
+> +
+> +/**
+> + * folio_inc_lru_refs_walk - Update the folio's LRU refs and lazily promote it.
+> + * @folio: The folio.
+> + * @lruvec: The lruvec the folio belongs to.
+> + * @vma_flags: The flags of the VMA being walked.
+> + * @new_gen: The gen the folio is moved to; may be unchanged.
+> + * @type: Returns the folio's type: file or anon.
+> + *
+> + * Similar to folio_inc_lru_refs(), but for the page table walker and the
+> + * look-around. The LRU size accounting is batched by the caller for
+> + * better performance.
+> + *
+> + * Return: The old generation the folio belongs to if the folio is still
+> + * on the LRU and not in the newest generation, or -1 otherwise. -1 means
+> + * the folio should not be promoted and @new_gen is not set.
+> + */
+> +static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
+> +				   const vma_flags_t *vma_flags,
+> +				   int *new_gen, int *type)
+> +{
+> +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> +	int refs, gen, max_gen, ret;
+> +	unsigned long max_seq;
+> +
+> +	do {
+> +		max_seq = READ_ONCE(lruvec->lrugen.max_seq);
+> +		max_gen = lru_gen_from_seq(max_seq);
+> +		gen = lru_get_gen_flags(old_flags);
+> +		refs = lru_get_refs_flags(old_flags) + 1;
+> +		*type = folio_flags_is_file_lru(&old_flags);
+> +		new_flags = old_flags;
+> +
+> +		if (gen >= 0 && gen != max_gen) {
+> +			ret = gen;
+> +			/* Promote second page table access or executable */
+> +			if (lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags))
+> +				*new_gen = max_gen;
+> +			/* First access only defers eviction of an old generation */
+> +			else if (lru_gen_is_old(lruvec, *type, gen))
+> +				*new_gen = (gen + 1) % MAX_NR_GENS;
+> +			else
+> +				*new_gen = gen;
+> +			lru_set_gen_flags(&new_flags, *new_gen);
 
+I see that when folio_inc_lru_refs() sets gen, it checks
+`if (gen != old_gen)`, a similar check may be needed here as well.
+
+> +			lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
+
+The old refs may also already be equal to LRU_REFS_PROTECTED, do we need
+to check that as well?
+
+But I also looked at the implementation code for
+lru_set_gen_flags()/lru_set_refs_flags(), which are simple clear/set
+operations, so I'm wondering whether the check is really necessary?
+
+> +		} else {
+> +			ret = -1;
+> +			lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_MAX));
+> +		}
+> +		if (new_flags == old_flags)
+> +			break;
+> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> +
+> +	return ret;
+> +}
+> +
+> +/**
+> + * folio_inc_lru_refs_isolated - Update the folio's LRU refs
+> + * @folio: The folio.
+> + * @vma_flags: The flags of all the VMAs that referenced the folio.
+> + *
+> + * Similar to folio_inc_lru_refs(), but the folio is isolated.  Only used
+> + * on mapped folios upon the final eviction RMAP walk. Since the folio is
+> + * isolated, folio promotion needs to be done by the caller.
+> + *
+> + * Return: true if the caller should activate the folio, false to put it
+> + * back in an older gen and wait for a second chance.
+> + */
+> +static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
+> +{
+> +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> +	unsigned int refs;
+> +
+> +	do {
+> +		new_flags = old_flags;
+> +		refs = lru_get_refs_flags(old_flags) + 1;
+> +		lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
+
+When the old refs already be equal to LRU_REFS_PROTECTED, the following
+checks may also be needed.
+
+		if (new_flags == old_flags)
+			break;
+
+> +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> +	/* Promote second page table access or executable */
+> +	return lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags);
+>  }
+
+--
+Cheers,
+Vernon
