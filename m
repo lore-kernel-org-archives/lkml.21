@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796082466;
-	b=QZ4BD/lujNFmGNJG4IWb7Uu4oFkMYfB0PNvKWtlSzCsjhkrN2KSqsYzkY8qP2N2PZsUI
-	 3LSjek56wleRVhJtzRUhkaSU+WWvy0oOq9y0YhB33edyiWUeZj69srtQPAzf9Y+XH/zTG
-	 GrGgDdGbRDNb6TzEfTOaQpW+7QYU8A1SziJnxditmJ6GIXsS5IssjaU9uKkPudHZh73G3
-	 2dO12wU90CweEntWYcVNfi6+98X36n5Otp2xpD+A4B6Ikb87zzlQ7II/DVCcFbHawN0I2
-	 SVObY1OKv08nPtyxjKNFeFzo6G6MQ525ZndfVrXn9PwzZp0/vuLpPuQ9EK/qBHZwW7Q==
+	t=1796082461;
+	b=s1JoCP7T5oZHLYwhBnAgSgJBUZaq7SVJkY6HpvbmAo2LfDbzVZ8KnsGtyEs3q0SKR+Ae
+	 uT07ZjETj6Za0C8Sr9Lag8vTsY9qmR3BpAzuqtK296L7tUr0/HzPQj20Sc51nd28QR1qT
+	 ovExgfST9CzHDUMbjPTybYC2gIwDk8ITk0aBD3p+ajmHt6leB020QYKU2ipwU5BhxP/le
+	 1/EL5n1PxFKU6ZUx0RpK8+efwdBN4QWO7EMUxtjn6MwovzYo1XE7+dWz1PXHcuoQkuIV4
+	 1N4qYXJcR5lZ8TugtqmKexTSVf6oQ0uZmidvzVIJvnfgA7O+mlaUhqWcbhH1iPQdCJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796082466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082461;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/WvmnCByCv1C4yL+BFhS2LMig2WFt6p3YwVu2gMwJxc=;
-	b=xiW0iYYkSxFGTjuTMq7d6BZSjuFPeW3jNVfYIgnOQAgvJ7PetmORW3w1qQodvXXb1F92
-	 xRDIGl1B9cCRWt0vCVm8urxbGS5/Ex9C2YfMBgDtEc+e5uOYPl7GwKCle7DsEzWYRt1/s
-	 jN+h/iQ1duznBbIyrL1kE+lmtwVw8lEH/2U2F3I6hJo6C7ntACF3HMt5rZJLM1ToEMgVt
-	 HmqOoze4qate9BMSmWwGcwE8OPxeSO7wGt9QlriXeD/zUIEpi847LmNhOMt5Jw0kGN6aN
-	 ckPO6GEu7mI5YRDB/FACqHNdgEAUHPUXHuJNzBDtfNIEyBIRc9MoPLqEbPcEoffrswA==
+	bh=9dbP14HBKDMReAZmTrF6eKOw0Xbv9NZ+wff2J9b/9pM=;
+	b=WT/eSWTxu7xe4jfq/PvadRT4eX20mert2K8Ez1dDnDi+B3bK5JmYD6y862zsOcJGjOXJ
+	 /OwnF7yd5ibf4l7mAVWqeTcqIXHFd1JsQ/5d3nApoLgmpMEG337Q1DIZhty5/3JKBRoIz
+	 nnWbpb48evkZ5wERkTlLa9iMxgEbIxsY4c2tLag6qqYTo4me+BTVNfdMx8QlNhVWnfomN
+	 Lnc4JRtwaQAPCWygeackLOfd+xLl3WfXvmfs0O6vwcvQvOQ/+WzCy0aO/U3watqHkbvUS
+	 ROSt705sLMjdZZm6DTISsJlrRuzd8mkQaz2E9jU0TSVdmWt70XLigYikGekvkywhW5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am7cVxMI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDzuo9Ms;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6595D606A33A;
-	Mon, 30 Nov 2026 23:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3F3606A32A;
+	Mon, 30 Nov 2026 23:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Am7cVxMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B64B1F00924;
-	Mon, 30 Nov 2026 23:47:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDzuo9Ms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E421F00898;
+	Mon, 30 Nov 2026 23:47:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796082466;
-	bh=/WvmnCByCv1C4yL+BFhS2LMig2WFt6p3YwVu2gMwJxc=;
+	s=k20260515; t=1796082461;
+	bh=9dbP14HBKDMReAZmTrF6eKOw0Xbv9NZ+wff2J9b/9pM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Am7cVxMIBWFXzbcSqmxeZdoaLZZ6iyhCw31Dee/1DIA8ImPCCjlnAzFWClDOX0DbV
-	 dwtzOPMHvXI7nXgzA/Ns3NZuOkix4MYJ53amG7STK4wlhX6A7o7ubiEuk69x+ImeSz
-	 acD/zTyzqC5LCFLn73AaGf3n01LhZ2pUilwTWMMQsCr2cOvKHdKNP21ifAQr1BUNwU
-	 fs4yUlM7ChLHUgsT63n/Wqby3Udc+OV2Y/fm6l9lpb4Npbk12JeLAgGmfBHYdAd8dU
-	 gTasKaP7o8wcIKTZrsTxoQY0I1xkJm8N9jYWGYd4RFuXxCS9KzhpenY6uQjYYFwFpq
-	 8P/6/S7zECegQ==
-Subject:
- Re: [PATCH net-next v23 07/15] net: sfp: support deferred module insertion
+	b=GDzuo9MsMeiUwwxdBn/sInZ3CCJlXexdQy2zC+iQFc8Mgrdz5GByqgX9aahMdp3tl
+	 evvQWy9Pbq7MSpPxn83poWOkMZ2uFOboFdICujBFP97fy9dQjFk7Z2QW3vIhBZwat+
+	 pxgAhU3yaURzhqW4Se/7V+WtkSTdINfeA144vK2JZFOSCpi7becuiflFtGJ2BcntoH
+	 lSPTnzl5ygXrfbqH02ss9nYNQnbpyyegWjk/L6KqB5s7bc4rDq6jcScjQkLcDrg+Ai
+	 IdRKMaA9GdG7ikze06lAM1vF6IkEHXndyFwGk/vVa2LBhfAbjjgqT+3erY9zNKrduZ
+	 C3wdHuY3Sr50A==
+Subject: Re: [PATCH net-next v23 05/15] net: phylink: make phylink_validate
+ state locked
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -55,11 +55,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, llvm@lists.linux.dev,
  zhengping.zhang@airoha.com
-Date: Mon, 30 Nov 2026 23:47:43 +0000
-Message-ID: <179608246397.3146.5781345525320123745@kernel.org>
-In-Reply-To: <20261129230558.612526-8-ansuelsmth@gmail.com>
-References: <20261129230558.612526-8-ansuelsmth@gmail.com>
-X-sashiko-severity: Medium
+Date: Mon, 30 Nov 2026 23:47:39 +0000
+Message-ID: <179608245900.3146.7642205996688289734@kernel.org>
+In-Reply-To: <20261129230558.612526-6-ansuelsmth@gmail.com>
+References: <20261129230558.612526-6-ansuelsmth@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -72,137 +72,81 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The new deferral only covers a PCS dependency that is missing
-  when module_insert() runs.
+- [Low] This patch removes the last in-tree caller of the exported
+  phy_get_rate_matching(), but leaves the export in place.
 
 --
 
-net: sfp: support deferred module insertion
+net: phylink: make phylink_validate state locked
 
-This lets an upstream device defer SFP module insertion. If its
-module_insert() callback returns -EAGAIN, the module stays in
-SFP_MOD_WAITDEV. A new sfp_upstream_retry_module() helper lets the
-upstream retry the insertion once the missing dependency (e.g. a PCS
-provider) has registered.
+This commit makes the phylink validation helpers run under
+pl->state_mutex. It adds __phylink_validate(), __phylink_validate_mask()
+and __phylink_validate_phy() for callers that already hold the mutex.
+It also adds an internal __phy_get_rate_matching() helper in
+phy-internal.h for callers that already hold phydev->lock.
 
-> diff --git a/drivers/net/phy/sfp.c b/drivers/net/phy/sfp.c
-> index 915156743701b..e5ddd62318bf9 100644
-> --- a/drivers/net/phy/sfp.c
-> +++ b/drivers/net/phy/sfp.c
-
-[ ... ]
-
-> @@ -2830,6 +2836,8 @@ static void sfp_sm_module(struct sfp *sfp, unsigned int event)
->  		/* Report the module insertion to the upstream device */
->  		err = sfp_module_insert(sfp->sfp_bus, &sfp->id,
->  					sfp->quirk);
-> +		if (err == -EAGAIN)
-> +			break;
->  		if (err < 0) {
->  			sfp_sm_mod_next(sfp, SFP_MOD_ERROR, 0);
->  			break;
+> diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+> index 079c53516f424..a6d6a7c1a96dd 100644
+> --- a/drivers/net/phy/phy.c
+> +++ b/drivers/net/phy/phy.c
 
 [ ... ]
 
-> @@ -3091,6 +3099,14 @@ static void sfp_stop(struct sfp *sfp)
->  	sfp_sm_event(sfp, SFP_E_DEV_DOWN);
+> @@ -146,13 +147,11 @@ EXPORT_SYMBOL(phy_print_status);
+>  int phy_get_rate_matching(struct phy_device *phydev,
+>  			  phy_interface_t iface)
+>  {
+> -	int ret = RATE_MATCH_NONE;
+> +	int ret;
+>  
+> -	if (phydev->drv->get_rate_matching) {
+> -		mutex_lock(&phydev->lock);
+> -		ret = phydev->drv->get_rate_matching(phydev, iface);
+> -		mutex_unlock(&phydev->lock);
+> -	}
+> +	mutex_lock(&phydev->lock);
+> +	ret = __phy_get_rate_matching(phydev, iface);
+> +	mutex_unlock(&phydev->lock);
+>  
+>  	return ret;
 >  }
->
-> +static void sfp_retry_module(struct sfp *sfp)
-> +{
-> +	mutex_lock(&sfp->sm_mutex);
-> +	if (sfp->sm_mod_state == SFP_MOD_WAITDEV)
-> +		__sfp_sm_event(sfp, SFP_E_UPSTREAM_RETRY);
-> +	mutex_unlock(&sfp->sm_mutex);
-> +}
 
-[Severity: Medium]
-Does this retry cover modules that have may_have_phy set?
+[Severity: Low]
+Does phy_get_rate_matching() still have any in-tree users after this
+change?
 
-sfp_retry_module() only acts while sm_mod_state is SFP_MOD_WAITDEV. The
-only way to stay in that state is for sfp_module_insert() in
-sfp_sm_module() to return -EAGAIN.
+phylink was its only caller. This patch moves both phylink call sites
+to the new internal helper:
 
-Copper modules have may_have_phy set. These are e1000_base_t modules, or
-modules with the 10G/5G/2.5GBASE-T extended compliance codes that
-sfp_module_parse_may_have_phy() checks for. For them,
-phylink_sfp_module_insert() returns before any PCS-dependent
-configuration:
+  phylink_validate_one():
+      tmp_state.rate_matching = __phy_get_rate_matching(phy, interface);
 
-drivers/net/phy/phylink.c:phylink_sfp_module_insert() {
-    ...
-	/* If this module may have a PHY connecting later, defer until later */
-	if (pl->sfp_may_have_phy)
-		return 0;
-    ...
-}
+  __phylink_validate_phy():
+      state->rate_matching = __phy_get_rate_matching(phy, state->interface);
 
-So the module moves to SFP_MOD_PRESENT, and the PCS dependency is only
-checked later in sfp_sm_main().
+After this patch, grepping for phy_get_rate_matching finds only these:
 
-If the PCS provider has not registered yet, both paths there seem to end
-in SFP_S_FAIL.
+  - the definition and kernel-doc in drivers/net/phy/phy.c
+  - EXPORT_SYMBOL_GPL(phy_get_rate_matching)
+  - the prototype in include/linux/phy.h
+  - the two __phy_get_rate_matching() calls in phylink.c
 
-When a PHY is found:
+This stays the same at the end of the series.
 
-  sfp_sm_probe_for_phy()->sfp_add_phy()->phylink_sfp_connect_phy()
-    ->phylink_sfp_config_phy()
+The same patch also changes the exported function's locking. It now
+always takes phydev->lock, where before it only took the lock when
+phydev->drv->get_rate_matching was set. The commit message does not
+mention that the export is left with no callers.
 
-This fails because the host interface (e.g. SGMII) is not yet in
-pl->supported_interfaces.
-
-When no PHY is found:
-
-  sfp_module_start()->phylink_sfp_module_start()
-    ->phylink_sfp_config_optical()
-
-This returns -EINVAL with "no common interface modes".
-
-Both failures lead here:
-
-drivers/net/phy/sfp.c:sfp_sm_main() {
-    ...
-		} else if (ret) {
-			sfp_sm_next(sfp, SFP_S_FAIL, 0);
-			break;
-		}
-		if (sfp_module_start(sfp->sfp_bus)) {
-			sfp_sm_next(sfp, SFP_S_FAIL, 0);
-			break;
-		}
-    ...
-}
-
-Later, when the provider registers, this chain runs:
-
-  phylink_update_pcs()->phylink_sfp_retry_module()
-    ->sfp_upstream_retry_module()->sfp_retry_module()
-
-sfp_retry_module() then sees sm_mod_state == SFP_MOD_PRESENT and does
-nothing.
-
-Would the link then stay down until the module is re-plugged, or the
-interface is cycled with ifdown/ifup?
-
-The later patch in this series, "net: phylink: support late PCS provider
-attach", only returns -EAGAIN when !caps->may_have_phy. So the rest of
-the series doesn't seem to cover this case either.
-
-The commit message starts with a general description ("when the
-upstream device needs a dependency that is not yet available"). Only the
-last sentence narrows it to optical SFPs. If leaving out copper and
-may_have_phy modules is intended, could the commit message say so?
+Should phy_get_rate_matching(), its export and its prototype be removed
+in this patch? If it is being kept on purpose, could the commit message
+say why?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129230558.612526-1-ansuelsmth%40gmail.com
