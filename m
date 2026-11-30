@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053915;
-	b=g48UtMPqcjzLYoc4pSfWzfh5LG/Q6NdGpipm20MIMYmUsCn6OWTwsv+1MUlYs+t3qg8r
-	 l6IMiQ7Nokew3aJp3CQRNGTtTzi+pWjOzHvBNI6W3wPcKiPGxRVZj3rNE/0x20LjLbpwv
-	 Bzjx5v3jNR1Q5djrN+DhuGdgSHcpoY6l4aVFLDRV/dCt99+ztGVe9Risr0opBHAiseQl5
-	 Rx8vNvQKJUuhsVztBUIrtsR0cWewNFj7hZYWhMgtwr4KbvfOrFk6OpIANtiJC6YtY00C8
-	 ddWr1VS0gWkuX+wIy5HCPKT2ARD4kCDOPifmpGHCRLGH3ppEzFY6yBFNm1IaiIcYWBg==
+	t=1796053927;
+	b=Y0oO1FjKQWI1H6045TKeDCtPkVSnyYD9YV8hRHjLMJCN61E4qNAII1stgkawsPYD5d/z
+	 buLU9FUMgWZLRhfgLECkA7W0kWYP1rcLuAv4w7C9RkUIG0wNiY5pROLkuYYiECIbeif6Z
+	 wmweSod22D019zRWEhc5LUY0Zi7qEPCvpj8qIqc5G+HADejNyPym37iT1BQV74OXVkSZk
+	 X67yZoZLq8SIH4FXV2sLUbzsoJWkcmEPxE1yKp0h+XejLQkIeKEKR0OzNVpw132QkAaup
+	 R2JKgjTrktM/HtmP/FrxaPcPUloX8r16bM7VZjVb0M0m34UaYqCnwag8xyLqALUpTNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053915;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8jrihXcDVOCzexP0oTMBPwUP2nut+QtLfLZJFa0HJes=;
-	b=N6eFgHRwfyGeL6vbSLZjoCwiJ6TcgIbPJp3oQ2HP3CwgbYgUIJrTmcFhbof791BxF9ZZ
-	 lpCeodo047+qun6MTAGjwHEirL3M01RSwVW4gn1/BB4/gnJRX6J2RGzi6Rt3jv+eZVfJ1
-	 Lk47+7eH8vzEVrYzuEDukwuBtHu2Y5cbKpGCpvDV7aApfXoib6yYMIJDa0v7VACgRk6OE
-	 MyLeNCKEw8wAXDffezMg4Ki9roJwUeNH6DNmPcXTPjuSvT92KOThkerzqX/4Ec53UXB2n
-	 DOuTxBTu0JtitXIX/+CGD8yASwcAGmPZtGYskIxUbO2Uv0UwmF/3oVf5ZdHKn2kmn0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053927;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Slm1N16Ie74I8jGhyo17zm3Q/n4sqAsWLSdJrKg81DA=;
+	b=13JgrIytQb1tDl3heVBRfU0UM+Mi1dC+ghpccvC++H8kmKSYd1jqe+8fRH43MgtrscVA
+	 fIYR6jvlSzDBy/Gqk2YW5pZYjiiWN6fs2BW4XeRouZ4M6tW6yOcr8vF0tR0BpvFBWLAXn
+	 jN0R/4Of5VdP66IEA1Lk5ODCHtPtL/6q/drdkM7YeH1Ptk7yAR9PircjBl2kwDyycHaaX
+	 ANuRdDyM9r4ReZofw6wmeYJCQvUn5Jg27bjUT8/g+mejtMB6YSsdfrVoET8GD+/oA52/3
+	 jQrampt0oma93KvGifQKHFdH8uIlRUm8X5IEFs44yZUicGLxN97/EvP2QgRU3O8UadA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F4F2606A31C;
-	Mon, 30 Nov 2026 15:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4F2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtLEDN57;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954DE606A32C;
+	Mon, 30 Nov 2026 15:52:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fbEvmeJ9
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2580C1595;
-	Mon, 30 Nov 2026 07:51:51 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 85B3C3F86F;
-	Mon, 30 Nov 2026 07:51:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796053914; bh=5UTm91gIUApYbdWmAQ8KOVzlcRZScddCvW9pwh1h5TQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fbEvmeJ9tt10GMAOqN5fXdGet2XONTdUy++YIwGUHBLrq87PhI3Z8Azpr2tu0yJX0
-	 pogn0y7orlSs0sZ85g6awgc1zv8nPZrbUT9XmzN6aRPNUHT2rHWaF8WHp1vNI4tnAk
-	 lSUudPtPkwqJwIxQOYqdijlumcjwf4miY8Hykh/M=
-Date: Mon, 30 Nov 2026 15:51:51 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Amir Ayupov <aaupov@fb.com>
-Cc: James Clark <james.clark@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Daniel Pereira <danielmaraboo@gmail.com>,
-	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/4] coresight: etm4x: Skip features requiring
- unavailable events
-Message-ID: <20261130155151.GM861809@e132581.arm.com>
-References: <cover.1795196854.git.aaupov@fb.com>
- <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CtLEDN57
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3904F1F00929;
+	Mon, 30 Nov 2026 15:52:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053927;
+	bh=Slm1N16Ie74I8jGhyo17zm3Q/n4sqAsWLSdJrKg81DA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=CtLEDN575YO1Ehf0PZNHQa8YxxSLSTCrHJ8gXdFYYQ2ajursLxc5MNh8Fgy/746pA
+	 lb8FPLtsVnRlll/FL8f7bH9HsoR0iHTROFwRf0V6T2Vml0IcMF9sFBkEUVIbdBqx9j
+	 Wg8ht+YX3T2BkvzLE2kgdyQ374HMLA9FtFFF3qmiAr5vKeYpNjwgRudBblRKXMQgZn
+	 b+fkFhVRqSAvkXrmaPxazujztM5idIRckL6dxfc1X6vij2nwsg2tyEjagYTVvVrkWa
+	 YZ5ICI+qAWC8YEw9XeRsPXtRjkaH80HXBapbUV2XCEm5e370j0sarqb3wAbzNsTaAn
+	 +AkGXe251vcSw==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 30 Nov 2026 16:51:38 +0100
+Subject: [PATCH 2/4] xattr: let listxattrat() and removexattrat() handle
+ AT_FDCWD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,89 +53,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <af7838ccf521e6317dbc3ef706dd4b8c979740fa.1795196854.git.aaupov@fb.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-work-xattr-at_fdcwd-misc-v1-2-ab8a1727f992@kernel.org>
+References: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+In-Reply-To: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Andreas Gruenbacher <agruenba@redhat.com>, Jan Kara <jack@suse.cz>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ =?utf-8?q?Christian_G=C3=B6ttsche?= <cgzones@googlemail.com>, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>
+X-Mailer: b4 0.17-dev-04696
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=+3aEbmDIZWRZDWMIzJXYmlG+TRNxpIkM4FGRekyQuWc=;
+ b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzzp759bhQnXnz2iN/FRbJt00s3KTakRAl92pCO4fsA
+ 9evgbfZOkpZGMS4GGTFFFkc2k3C5ZbzVGw2ytSAmcPKBDKEgYtTACaS3sTwzyb11SVuPo283y5h
+ IQ2n/nj33+VM9mAW75ppvifJZrvwT0aGiVXnH62QaKnrjf5bPt3l8Z1mo1UTNl8PlV7UPNFmzVc
+ NPgA=
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-On Fri, Nov 20, 2026 at 10:54:32AM -0800, Amir Ayupov wrote:
+Commit f520bed25d17 ("fs/xattr: Fix handling of AT_FDCWD in
+setxattrat(2) and getxattrat(2)") made setxattrat() and getxattrat()
+operate on the current working directory when called with AT_FDCWD, an
+empty path and AT_EMPTY_PATH, the same way fstatat() does. listxattrat()
+and removexattrat() didn't get the same fix and still fail with EBADF.
+Do what setxattrat() and getxattrat() do.
 
-[...]
+Fixes: 6140be90ec70 ("fs/xattr: add *at family syscalls")
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/xattr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> +static int etm4_cfg_check_eventctl0_support(const struct cscfg_regval_desc *reg_desc,
-> +					    unsigned int nr_event)
-> +{
-> +	u32 requested;
-> +
-> +	if (reg_desc->offset != TRCEVENTCTL0R)
-> +		return 0;
-> +
-> +	/* Parameters can change after loading, so check all writable fields. */
-> +	if (reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM)
-> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
-> +			    reg_desc->mask32 : U32_MAX;
-> +	else
-> +		requested = reg_desc->type & CS_CFG_REG_TYPE_VAL_MASK ?
-> +			    reg_desc->val32 & reg_desc->mask32 : reg_desc->val32;
-> +
-> +	/* Four events use the full register: do not shift a u32 by 32. */
-> +	if (nr_event < 4 && (requested >> (8 * nr_event)))
-> +		return -EOPNOTSUPP;
-> +	return 0;
-> +}
-> +
->  /**
->   * etm4_cfg_load_feature - load a feature into a device instance.
->   *
-> @@ -149,6 +171,7 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
->  	struct device *dev = csdev->dev.parent;
->  	struct etmv4_drvdata *drvdata = dev_get_drvdata(dev);
->  	const struct cscfg_feature_desc *feat_desc = feat_csdev->feat_desc;
-> +	const struct cscfg_regval_desc *reg_desc;
->  	u32 offset;
->  	int i = 0, err = 0;
->  
-> @@ -162,12 +185,28 @@ static int etm4_cfg_load_feature(struct coresight_device *csdev,
->  	 */
->  	feat_csdev->drv_spinlock = NULL;
->  
-> -	/* process the register descriptions */
-> -	for (i = 0; i < feat_csdev->nr_regs && !err; i++) {
-> -		offset = feat_desc->regs_desc[i].offset;
-> +	/* Validate every description before deciding whether to skip a device. */
-> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
-> +		reg_desc = &feat_desc->regs_desc[i];
-> +		offset = reg_desc->offset;
-> +		if ((reg_desc->type & CS_CFG_REG_TYPE_VAL_PARAM) &&
-> +		    reg_desc->param_idx >= (u32)feat_csdev->nr_params)
-> +			return -EINVAL;
-> +		if (offset == TRCEVENTCTL0R &&
-> +		    (reg_desc->type & CS_CFG_REG_TYPE_VAL_64BIT))
-> +			return -EINVAL;
->  		err = etm4_cfg_map_reg_offset(drvdata, &feat_csdev->regs_csdev[i], offset);
-> +		if (err)
-> +			return err;
->  	}
-> -	return err;
-> +
-> +	for (i = 0; i < feat_csdev->nr_regs; i++) {
-> +		err = etm4_cfg_check_eventctl0_support(&feat_desc->regs_desc[i],
-> +						       drvdata->caps.nr_event);
-> +		if (err)
-> +			return err;
-> +	}
-> +	return 0;
->  }
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 8e7cceeb0d23c..0c59dfcbe6958 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -1026,7 +1026,7 @@ static ssize_t path_listxattrat(int dfd, const char __user *pathname,
+ 		return -EINVAL;
+ 
+ 	CLASS(filename_maybe_null, filename)(pathname, at_flags);
+-	if (!filename) {
++	if (!filename && dfd >= 0) {
+ 		CLASS(fd, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
+@@ -1127,7 +1127,7 @@ static int path_removexattrat(int dfd, const char __user *pathname,
+ 		return error;
+ 
+ 	CLASS(filename_maybe_null, filename)(pathname, at_flags);
+-	if (!filename) {
++	if (!filename && dfd >= 0) {
+ 		CLASS(fd, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
 
-Validating EVENTCTL0 here seems redundant, as built-in configs use
-fixed values.
+-- 
+2.53.0
 
-For dynamically loaded configs, I still think the ETMv4 driver should
-handle resource allocation, validation and register programming in
-dedicated functions, such as etm4_pulse_config(). This would avoid the
-need for the validation above, which checks EVENTCTL0 alone and is
-insufficient for other configs.
-
-Since this patch should not depend on refactoring, I'm happy for it to
-be merged:
-
-Reviewed-by: Leo Yan <leo.yan@arm.com>
