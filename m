@@ -1,74 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040216;
-	b=RZcuhnAPReflKzwEc51NtN/UKHTvhVI7AVcQVLYaz9HRH+2N2nHe87o+ps6Ku1pY4F0g
-	 PEZBCGML6jRbiK//ACbi2LGb8u5sNwYvv/Ih0BaC3EAAzPqfpuVtcPzYs5k48Yct2Z67C
-	 PtTiDWkkyud5wDX0o0Uim9xgxEWQcicEGHRtVcqQBLULenXfsgOUavgdy2jlQZU86Yilq
-	 55cH/BRgba1rCT2LoBiF1G5Op827dIX05OdM2if4yBIo1rNjPPb0MFmVzXyu7nUe8nYkh
-	 thwWJy0s30obJu0dxGV7354xdMqBk7vQE02QSrem9bsuSIOu5LZ1ePFStNnkrhnQItA==
+	t=1796040252;
+	b=Ee05+RW9oX6k+mtzgWqXXl6/Hh//7AieZCzTTTGRVK1gSkCUjRxizGKU4EPqWPdSsQ5b
+	 nhntQw5uzkketryvUJyqVXkayliN80UU0eQ7XLpchhNOMAlk4TkapPFO7YMgC6mLwjyXQ
+	 /qoi9MO9S7EQ3OW6oWXSyDI2wi3WZYkR9TzOnVwbtIzbv+WlcmmOjNFCG8GUyW+RUOia4
+	 gK8bmtmA7GkZC1BYTsmpW10NAfkW34w4ar2opAoKIYSYc1q4HdZT4w9PrMaG4B54W9+S3
+	 QrtRg+pR9Uo/jkYvWfDCYcR1L5GAR8QAa1W6fXve2mph90Hoh/h12jC2VocQ/QGdmHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040216;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=kpLJIfTlpz4wBxLCaRDy0nbTDCDBKZxN7TI1WZryTeo=;
-	b=GN/MD/reRV9TmHaApf0QZ5Eb/ZYaaq3Pm9FWInhZ56r/97SSCAZYojGZdYmURNJXXgnA
-	 tA32yEIjeqZ+4jtKz0Rjyo2Qck/NoP6/YJIJc3iPzuqkiVsgibx4UJbdQFZapkql5taqu
-	 cxhr7BvlehkqnLbvL9FLE6bC/qJXlorJChh/gwLeBEsAN753vwiOmRbQK1R1gNA58NRKS
-	 76Y0l83L0eGBpDzxCRagFPJ4g+AnOzJkDeS+U+hW94SAbQ7LZEjZltYN8O0kyG5/IXrws
-	 AfxJAW9aOSd1KBYGSKByGuTFu9k373ehfgG0ikci/QK2ATYZ36TYBcaQE28uIDyb1zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040252;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1op+hQTq9CCm6PnSc8fZyq/0A0yvbWqkc/2uDInu3GM=;
+	b=xvnrJ/cF3B2lLZneQ2VEREyIfmoGi6Mo+FAiT/TiNm/tYoMcaIcRlOsHtVrQxEaYL2VJ
+	 udkU5PZhnaSxgTWXQNDWmyRGDto/db5/Gy/oxBQScxbhyEw5mmXrs3GtoUzKMJTELgJ2I
+	 C7H4GZtzacD9tLHnPgYaBRTsVhIWoZ3BztmWH3pa3+a96wBVFp5puZK/SN5eUxIFRA+4+
+	 hQui8O1sh5NFH5YnxHZcUNGJJuZtV5Pj2XxsXz4U1q2x872s9B4z7R6oMFkQEIYEvqeA8
+	 JnYUfviMK+9PHiy3jSqzg1k1tq99rdc1eaKS+uo+nRIqbungd0Td93682DUI4jbyxuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mhjih6Sl;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5CEE606A320;
-	Mon, 30 Nov 2026 12:03:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5CEE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dh3ajVOb;
+	arc=none smtp.remote-ip=95.215.58.145
+Received: from mta1.migadu.com (out-145.mta1.migadu.com [95.215.58.145])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023B4606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023B4606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mhjih6Sl
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9FE9D1650;
-	Mon, 30 Nov 2026 04:03:31 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 68AB13F7D8;
-	Mon, 30 Nov 2026 04:03:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796040214; bh=lbsanBmOFMTCV/luC08vrWE8KIhLhLmRM26Bo/lX9BQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Mhjih6SlRrOUipgy24rCZV2UFvGcfsob9Opls0ILm9yiMlDI3so8k5SAo+WXKgQ82
-	 TezWTxA+BxrBMOYDss5SPfdvHquhEMU5VQRN0/YYsPfbpPhkshBmgEqEOPzwORvQoB
-	 WCTTKjKkuVlbCFzaW2CHHYZtT+1L/FvEFyMZh4Bw=
-From: Leonardo Bras <leo.bras@arm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
-Date: Mon, 30 Nov 2026 12:03:25 +0000
-Message-ID: <aw1mDe8J1w3C6EE2@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <awl76RV-OOU7i0xm@gremlin>
-References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dh3ajVOb
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QKL1ICgAofQbVeysANafnUnctPpVlCRJy+Nu7rlhkOw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796040248; v=1; x=1796645048;
+ b=Dh3ajVObxbv0zUOKqGfy7VgZNtie0Jq3JbHAHCN4q7DVrjjSo84cJdc3WbLDEbpKBAX6zd/a
+ Os4EkG+POIrjrkqREHjwrd7bTi/sScI3jXE3jlPaRAzugY70pXZpHQl1Ilj62NuJpoJZ0MTa0Pj
+ CiWCFXTH6g1rOPEF/gL7iFbY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ad41fe9010971c73;
+	Mon, 30 Nov 2026 12:04:08 +0000
+X-Mizu-Trace-ID: ad41fe9010971c73
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 12:03:56 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Chris Down <chris@chrisdown.name>, 
+	Kees Cook <kees@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] mm/slab: add own entry points for
+ kmem_buckets_alloc() family
+Message-ID: <aw1ciiXYI06gegvd@fedora>
+References: <20261124-kmalloc-entry-rework-v1-0-37b1631a67b5@kernel.org>
+ <20261124-kmalloc-entry-rework-v1-2-37b1631a67b5@kernel.org>
+ <awzs9-yvJGGPHQwO@fedora>
+ <ed04e064-2f64-4b5f-a69b-0edd699838f1@kernel.org>
+ <6f13cfd3-29a5-473e-af36-8f7b8ea635f3@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,73 +72,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <6f13cfd3-29a5-473e-af36-8f7b8ea635f3@kernel.org>
 
-On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
-> > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > The S2 user fault path tops up the MMU memcache (used for page table
-> > > pre-allocation as the point at which page tables are installed may not
-> > > allocate) except when:
-> > >
-> > > * It's a permission fault AND
-> > > * dirty page logging is disabled AND
-> > > * pKVM is disabled
-> > >
-> > > At which point it is assumed no page table will be allocated.
-> > >
-> > > However nested virtualisation adds another edge case - the mapping size of
-> > > a shadow S2 is clamped to that of the guest's own S2. If the guest
-> > > hypervisor replaces a block mapping with a table, a permission fault on the
-> > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
-> > > collapse the block into.
-> >
-> > Can you please expand on how would that happen?
-> >
-> > IIUC when a guest hypervisor replaces a block mapping with a table, it
-> > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
-> > then next access shouldn't be a permission but a translation fault.
-> >
-> > What am I missing?
+On Mon, Nov 30, 2026 at 09:38:03AM +0100, Vlastimil Babka (SUSE) wrote:
+> On 11/30/26 09:31, Vlastimil Babka (SUSE) wrote:
+> > On 11/30/26 04:34, Hao Li wrote:
+> >> On Tue, Nov 24, 2026 at 05:30:03PM +0100, Vlastimil Babka (SUSE) wrote:
+> >>>  
+> >>> +void *__kmem_buckets_valloc_noprof(kmem_buckets *b, size_t size,
+> >>> +		unsigned long align, gfp_t flags, int node)
+> >>> +{
+> >>> +	void *ret;
+> >>> +	const struct slab_alloc_context ac = {
+> >>> +		.caller_addr = _RET_IP_,
+> >>> +		.orig_size = size,
+> >>> +		.alloc_flags = SLAB_ALLOC_DEFAULT,
+> >>> +	};
+> >>> +
+> >>> +	if (!IS_ENABLED(CONFIG_SLAB_BUCKETS))
+> >>> +		b = NULL;
+> >>> +
+> >>> +	/*
+> >>> +	 * It doesn't really make sense to fallback to vmalloc for sub page
+> >>> +	 * requests
+> >>> +	 */
+> >>> +	ret = __do_kmalloc_node(b, kmalloc_gfp_adjust(flags, size),
+> >>> +				node, (kmalloc_token_t){}, &ac);
+> >>> +	if (ret || size <= PAGE_SIZE)
+> >>> +		return ret;
+> >>> +
+> >>> +	return __kvmalloc_fallback(size, align, flags, node,
+> >>> +				__builtin_return_address(0));
+> >>> +}
+> >> 
+> >> It looks like __kmalloc_node_noprof, __kmalloc_node_track_caller_noprof, and
+> >> __kvmalloc_node_noprof are exported without any module users.
+> >> 
+> >> Could we unexport them, or do we need to export their counterparts as well for
+> >> consistency?
+> > 
+> > We must unexport them before hch notices.
 > 
-> That's a great point, actually :)
-> 
-> But nothing really enforces that L1 does that for sure, even a bug could produce
-> that, and you really want to avoid the host getting in bother in that case.
-> 
-> (The host kernel has to behave properly no matter what guests do).
-
-Oh right, there can be malfunctioning guests :)
-
-> 
-> I was able to (get claude to) repro this easily.
-> 
-> But actually I think there's another case too, even assuming everything's
-> well-behaved:
-> 
-> * vCPU B: Writes to a read-only shadow block -> permission fault, exits
->   to the host.
-> 
-> * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
->   the block with writable pages. The TLBI clears the shadow block.
-> 
-> * vCPU B: Now handles the fault. It's still a permission fault as far as
->   the ESR is concerned so we skip the top-up, but the L1 S2 now says
->   page rather than block, so we go to map a page and have to allocate
->   page table(s) for it.
-> 
-> This needs the mapping size to have changed (otherwise we just try to relax
-> permissions, which doesn't allocate) which can happen when splitting,
-> replacing pages with a THP page, etc.
-> 
-> In general I think just topping up regardless is the better route, but for
-> a backport this is the least big change to fix this.
+> But seriously, also we should be careful. How confident are you e.g. in the
+> case of __kmalloc_node_noprof? It can end up called by anything doing
+> kmalloc_node() if the size isn't constant, or the compiler fails to
+> recognize it as such. But I think there are actually many callers that are
+> not constant?
 > 
 
-Ok, fair enough.
+Ah, you're right. My brain blanked and I only checked direct calls...
 
-FWIW:
-Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+That said, kmem_buckets_create() is also exported while the new
+__kmem_buckets_*_noprof() functions aren't exported, so a module could create
+buckets but no longer allocate from them. Since no modules use
+kmem_buckets_create (I'm more confident about this one :P), do we need to
+unexport kmem_buckets_create() before hch notices? ;)
 
-Thanks!
-Leo
+-- 
+Thanks,
+Hao
