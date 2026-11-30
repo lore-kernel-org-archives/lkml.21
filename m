@@ -1,45 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001062;
-	b=i96r7ZC0NOnpJFPLaNwmLLSYcnx8HUEEhDStgtHCZHCqICJ3DVGDednS9o3+8z57cc/Y
-	 F/lKO71XqUgH7nWvYms5Dq2Fm7E7viPoje+J8DvV86UwlWp6VYp+mKcJtsLF2n1rusljn
-	 GE/wqNKq8K1cHltzx2F/0iMsn0estKsKsEhscCpxJNWr1pCG8e3arN5REvOTMkfiM13oz
-	 kUdIvOSXc+jZIGwPUihRn+6yNTkgWahACslPiSZ0WdnlAoIHIOf5YUh7XSe5a93hIn/1n
-	 Upc/Aa7JSxEaN5Dhs/5poCws9VR0OjaktzbAUCNGwKeppYUDzbc0k//Zt+VMyiQp1sw==
+	t=1796001113;
+	b=E1/QAB/8Zw8kQpOSJ14Ay/pYI9A5bBdi8zvQi7SyEFkrH4xNw01DNVN0olLmxPJZwxaD
+	 hcxG3DYBRM8XG/GhHmw3lcFbZEAgcxrLLk+Jx/AZ1TNnqyi4FixAy/RFQC3+16hyqJeCV
+	 VsyOBPlDSe0PYWMES6mBHS93A7JXeFzSSCl7ZZfYZUxRnrhfcCO+qGvp0JYn2J9mqRNrs
+	 WdJHU8doPIsx60uqA62fMxIXMCi/sRUPRcUJHbBaDWz+Hcd0g402D5shW+LmbeOJ3a7TL
+	 NKQrqGsojEYZv2yOjqlalKnGzBHQo1b18HlTkoysLddLs1ePzJ+5/INMjsSRwfOdlgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001062;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZEZuee6/AK/2boW9g/SEJ/OKbYPz4AYzCSZjSQ0i9s4=;
-	b=bo36af5dGIP6XXZRfYkxJgHqv4NlC4AARKOCLhUN/vGFj9fZIiZD+fhJ1qCtlTIrUHjV
-	 1Gka6BpJKIDMZOvyMID7QTB7NkbbaOY/MK7mVQNgvvMLWIZnYsp4NVr056EgCA1N2QEGi
-	 Vua7B3xw2WecfjkOYPXupa9B5Y3y0Bg6Ym1h7Z3lG3iZVlJK8PykaF9QJxnHsZymZjA75
-	 tJs3/SOivjRw8kDfzDg3o2E7l6+e6zrGPCIW6WMDNJ3T9RFnk4oLU2EDnfgoemJ5t+b0j
-	 wsqjP5qDS76AVjxEHa8m3lW+LQjW4mWapZiCk/EtZxGIJDoyDy5C0p+wgum1IyMWeIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001113;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/h5P1TVsLFB4iU0Dh6O25zBVXz8yRMzW3S2juMPOANw=;
+	b=HdjjqqAreTCgmgHRnKgG93vxrCVm9PDIK5KPK8j+Mg/2QAclH+GouOpDj9JeJQ4UrLIB
+	 5qNZnh95N1cEeBHzh/FVTq02bHr/ds2jyFsOJs3yDBsZh/CGLbA5X5KN/s3bkGKviH5sU
+	 zxbl4EMmG5q/9cVWuK+SFo6+NGbYq4GMz5krwXMWXQTUNaHbv785ZlzNkzaMEM08PtRux
+	 o4r7/RPEMzMkb94/ZffCyYCgQSpIBJ9Iyl+q0t6QJZEvzoIdkJ/SlabYgrnZbUrKjolzC
+	 an9oxYYBk2XxYJ3MU5MYTNn5vmYkRAHUiG7IxsVx4OZGpqPaxcWY9ordcM2HuDVgvWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OK3ZFdNy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qbbBNe8b;
+	arc=none smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853DA606A31C;
-	Mon, 30 Nov 2026 01:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FFA606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:11:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FFA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OK3ZFdNy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 838791F000C1;
-	Mon, 30 Nov 2026 01:10:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001062;
-	bh=ZEZuee6/AK/2boW9g/SEJ/OKbYPz4AYzCSZjSQ0i9s4=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=OK3ZFdNypq7Mbfyphz3n+1WoBNlDwNhdgH98UabqvGLzKBHPsKEb4ilW+eND8qHkI
-	 y623Th+19909CZEalYq0jiz9NSwpdWcvC2OIjlAHb8M/e7rAxnkDHXlZVgTRrdl+UF
-	 MRRlc9Y81T4kBAGD2izMP8JmJ7XiystpsUnNLBVEupi6RM8za88NFRbZvog9d3PdyN
-	 nyrURh6g3iIeUlfVg0BE+gw13s48IOBzgawmchGOLlnEinvk7oIA+ipAXfW2U97kRX
-	 tLKc7Ba8+HJDjH0ipo8vah0050O02xT2S1M3eiN6dJ/WUlEp1TdcfHEN5mlr40Dhgz
-	 1SuEa4YpO4Fgg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qbbBNe8b
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-6767d92cde6so10587891d50.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 17:11:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796001111; x=1796605911; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/h5P1TVsLFB4iU0Dh6O25zBVXz8yRMzW3S2juMPOANw=;
+        b=qbbBNe8bv36NBL5tDYGT+V8nkUf/B5EekXy+1BRv4cYrKTJKG1Otq55HnmzLkNO36R
+         oMUmaw3a3c4fsVgWj/yX+p2sWM6tsfp/IoSsPwrfaiNTnpZM2+/oAik+4Jkyde/RxIGX
+         l1g/BDz5kKM7iidpbPCbasS8ubwbmDLIJn/w6erpbbszugfl0+ShCCL/DlefW0nnOmTE
+         cbf06Hb/GlJ4Vaa/KJ2XRtMERhLG/rAgT9SnpQdVeWtlcL4HmM8SRY3vb5CyKqlodr37
+         ObmEO28h8jUWDr8MxGhdpz+K1nJF1sqaWxm9SPSbasLgZhmXROziyLgXs9AqEelwYHwb
+         z5JQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796001111; x=1796605911;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/h5P1TVsLFB4iU0Dh6O25zBVXz8yRMzW3S2juMPOANw=;
+        b=SkZ/y5xCLQ7pLdP3rk+jDebekKMSfWJph4a2JTtLlgn0nnhnR+2YebrNVopvvMrZlQ
+         8eqRlF4FhJUQbTi4v4cy83kxM5MKtrQcX1HefsKs5Mzln6BuMuuB/MKwE1/CMyKwjaQI
+         3o96b/WQBm9+byGQEnNwO8SPOu+afooYPU6YIITsiDk2KmpEufymtX5xAxpuZuqUx7fG
+         OvUqAO+LECQK6IUQ0qfQFWuDzYPxC0r/DEX4cQqeb2XECdRZpoyUydEOzJ61Ae8y2ins
+         HYESh36MPrZ+6+/HoXHmmqZeVcxZSm6rGfzpj9XaCzDyaCfj02WTSggQhy/sGJ3EfIn7
+         8Vag==
+X-Forwarded-Encrypted: i=1; AL+hErGL5hxsWWZf8L+lz/zrVH/Ht6rqlRGFlk7LEHP4hBMJut+/52WAcJXRBXOqvRoy0ig7ZCjfm3X9lRu7ldo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NKiLss2qKmB5RbFE5RhD96W+4mk+Tv91v8S0WFzSppXbHcOOx
+	60g2/aBt9lv8HQBiLRgfQ4JryDM62hMsgMmS11Wns9G1i/T+BT+fOYrr
+X-Gm-Gg: AZFdTZdkjfngvJjL4snpXd0QuZta0LfhWcmMtVE4DXgXEgwxgqSxXrRj1lmJk5cNAVh
+	z3xYKuO/VIx0osbiG/kn0Dib3gD2epE+a3Ag4ImAOB5K8xkP9SDVOAJoEW7gIwHLXUKXJsKoUEC
+	c5u59KH+7h6fnjUF8POkHlWi3WFbG29Lx0B3Q7n0FTfOZZVXlxC09jmi3URlR2hKoCdqlL0Dklz
+	IpllUQkgH6ydDsuFk4uU0rxe5b0arHSHVecNkZSdW6wZNU2mSHsGITNffIYkaEj+GAXdI1z3LTW
+	6DvmAG4nUMYMII23BckTE2k4UeClxCPSKEaNt0EXoDbgtFfI6b6E6BRKcVxEbPLn8rfTmKWiAoj
+	rna3lfMdiglJkXGBa2l7DGv8Kzqs7FSRnZcyhsw8ZCZRKckeeHSxPba6VxP9Jrhf+FPOV3jzeCl
+	kl6p77BqC/WTgzVAhDcBYeg6uDp8W5g/ZW9UBgOrU+AZAkHgExsBjPbag1OS6MG4p2lbJpdYDdf
+	1PMuL5CvDKTN4XPFW8T0GpQYUl9XSrDm6OfZLV1auabUjj6p6XMA3u6hshi2WOXg9GCz5ofawsB
+	knkPs5K+1EwfJUiSPB3mJy0hmGB9Yj1O1LCzcv7A3BnpK/KL2k8nVgMztaKeQe1hKAsaDe4vbQ4
+	sAuq4yQt9cU3yfTPmmVHPoVTW0HP0Kn0hJ/LEkDh3UQ7P0jW7WMBNSzcwVNgPRT7Cw3HTW1yZ8B
+	bk4gEBUtO9lJiedOArdADr5QksDESdsswgpZp2Uuk9d9E/jq7hbiinGo0CbIHLl27FWsB1WR0=
+X-Received: by 2002:a05:690e:4807:b0:67d:c255:9c0e with SMTP id 956f58d0204a3-67df43f8305mr7446984d50.44.1796001111444;
+        Sun, 29 Nov 2026 17:11:51 -0800 (PST)
+Received: from localhost.localdomain (104-12-105-135.lightspeed.miamfl.sbcglobal.net. [104.12.105.135])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3353258sm14881888d50.9.2026.11.29.17.11.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 17:11:50 -0800 (PST)
+From: Jason Perlow <jperlow@gmail.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Yedidya Benshimol <yedidya.ben.shimol@intel.com>
+Cc: Li Chen <me@linux.beauty>,
+	Emil Williams <emil@chud.cyou>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] wifi: iwlwifi: pcie: support shutdown operation
+Date: Sun, 29 Nov 2026 20:11:48 -0500
+Message-ID: <20261130011148.92938-1-jperlow@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20260121113940.113145-1-me@linux.beauty>
+References: <20260121113940.113145-1-me@linux.beauty>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,70 +104,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] media: iris: Retain firmware confirmed video_format
- across GOP restarts
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20260905-read_video_format_from_firmware-v2-1-21a606cdd288@oss.qualcomm.com>
-References: <20260905-read_video_format_from_firmware-v2-1-21a606cdd288@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 01:10:53 +0000
-Message-Id: <179600105373.1329975.14673638231861129526.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1558; i=bod@kernel.org;
- h=from:subject:message-id; bh=RNpUNNmjvRlLClKCalRyAPvadbjuYnpuVs6PA4sI5jg=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDM0d/YRXvdOarspLGPIxQbNKAD2xX6vZ59o1l
- rifnlaO6rGJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCawzNHQAKCRAicTuzoY3I
- OtLtD/491msH4ScvBLik2L/HR6BjQzbHwjpaE97o/rUxh4+iTZJv67xqwUETF0w6RKHohYBcP2Q
- rXl5ocoYuSjLhdytIlswymRqCb2+F27iRB6jFFXmAI4PNFCkD8xeViVzwauu8QwtblXSXonwkQo
- 3ru3xACsKXmsRunfIBtz3L/EXb4Ng+5EFyC6kJD0xZUwosQER/IEBLyEkx3oKoEyjORQN3EJ0Rz
- I5q2FsX2D+YoTSsoVdXvjIbusTSPJSX3vJ/PRu9uFC0yYCrGCVvl3eXaxEVdhXC0ZWX5TSExP5t
- A224as23Ho3NSnNoJ2bvu96fBpqWMm7T/0Iewrd4xwTJKWUd3xWV/gLN4XbAzvBEvbErigdw4KT
- jDgy9hFJj5SV79blFOxZX+L1y5i1FfL0XciNnsR1exJd5hC9Tg+oDGqAdx1Vh9R7mrwRLxOdoXs
- 2gXuGZzx7gas7Fd2gp/JbG3v+v8GSA1ZBU6GVKnVTe+CYG0Xsfw5em/i56ok2Xw/4DULVq3a0y6
- 64SAmIdFAspnsJPrLQa4WJtq9gEE7VGnI/LCfT4e6m59dgPtcWwf5mzF7BAh5u63tpjVfj9yBXh
- 37huMk1dPbUkgx4VQpNNk6DkS2FawJD4dcySe2qbTkn3MnPws4hzP4lezOnaeduZMB6cGlVGbEG
- AJPUxWMgTwCXRdA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On 2026-09-05 19:27 +0530, Vishnu Reddy wrote:
-> During speed-based rewind, the client restarts the decoder queues once per
-> group of pictures (GOP). This is because playing a GOP-based stream in
-> reverse requires decoding each group forward first and then showing its
-> frames in reverse order. Each restart makes the driver resend the colour
-> info property on the bitstream port, which firmware always treats as a
-> sign that the stream's properties may have changed. The driver never
-> stored the video_format value that firmware had last confirmed, so it
-> resent colour info with a fixed unspecified value instead of the real one,
-> and the value firmware received kept differing from what it already had.
-> 
-> On every restart during rewind, this looked to firmware like a real change
-> on the bitstream port, so firmware sent a settings-change notification,
-> and the driver treated it as a dynamic resolution change and paused the
-> port. The client then removed its buffers and built new ones for a
-> resolution that had not actually changed, stalling playback once per GOP.
-> 
-> Store and send back the same video_format value firmware already confirmed
-> so both sides stay in agreement across every restart, avoiding the false
-> settings-change notification.
-> 
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+From: Li Chen <me@linux.beauty>
 
-This patch wasn't assinged to me automagically in patchwork so I missed it
-in the last kernel cycle, fixed now.
+Kexec reboot does not reset PCI devices. If iwlwifi is left running,
+the next kernel can time out during probe, breaking networking after
+kexec:
+kernel: iwlwifi 0000:06:00.0: Host monitor block 0x22 vector 0x0
+kernel: iwlwifi 0000:06:00.0: value [iter 0]: 0x00000000
+kernel: iwlwifi 0000:06:00.0: probe with driver iwlwifi failed with error -110
 
-That said; this feels like a Fixes: to me. Please add.
+Register a dedicated PCI shutdown callback:
+run the normal teardown path and then disable the PCI function and
+transition it to D3hot so the next kernel can re-initialize it reliably.
 
+Signed-off-by: Li Chen <me@linux.beauty>
+[jperlow: rebased onto wireless-next; the teardown is now iwl_pci_remove()]
+Tested-by: Jason Perlow <jperlow@gmail.com>
+Signed-off-by: Jason Perlow <jperlow@gmail.com>
 ---
-bod
----
-bod
+Changes since v2 (posted 2026-01-21, no replies that I could find):
+- rebased onto wireless-next; the teardown is now iwl_pci_remove()
+  instead of the removed iwl_pcie_gen1_2_remove()
+
+I am sending this on behalf of Li Chen, whose v1 and v2 I found no
+reply to. Li Chen, please say if you would rather resend it yourself.
+
+Testing: ASUS GU502LV, Intel AX201 (8086:06f0), v7.4-rc5, where
+pcie/drv.c is identical to wireless-next. The module was loaded into
+the running kernel so the shutdown callback ran on the way out.
+
+Without the callback, kexec lost the device: either probe failed with
+-110 ("CSR_RESET = 0x10" and the host monitor dump), or an error
+interrupt arrived before an op mode was attached and hit the
+WARN_ON_ONCE(!trans->op_mode) in iwl_trans_fw_error(). A plain reboot
+did not recover it, only a power cycle did. A control run with the
+stock module lost the device on the first kexec.
+
+With this patch, associated to an AP with sustained ping traffic, 3
+kexec and 2 reboot cycles were all clean: no iwlwifi errors, and no
+warnings or traces in the log of the kernel being shut down. The v1
+form (.shutdown = iwl_pci_remove) passed the same tests, plus 5 kexec
+cycles with the interface down, so I could not tell the two forms apart
+on this device. Only this one chip was tested.
+
+The same failure was reported on an AX211 (8086:7a70) on 14 Oct:
+<87a4og34vi.fsf@chud.cyou>.
+ drivers/net/wireless/intel/iwlwifi/pcie/drv.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
+index 2401200..e07d0c6 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
+@@ -1206,6 +1206,21 @@ static void iwl_pci_remove(struct pci_dev *pdev)
+ 	iwl_trans_pcie_free(trans);
+ }
+ 
++static void iwl_pci_shutdown(struct pci_dev *pdev)
++{
++	struct iwl_trans *trans = pci_get_drvdata(pdev);
++
++	if (trans) {
++		iwl_pci_remove(pdev);
++		pci_set_drvdata(pdev, NULL);
++	}
++
++	pci_save_state(pdev);
++	pci_clear_master(pdev);
++	pci_disable_device(pdev);
++	pci_set_power_state(pdev, PCI_D3hot);
++}
++
+ #ifdef CONFIG_PM_SLEEP
+ 
+ static int iwl_pci_suspend(struct device *device)
+@@ -1347,6 +1362,7 @@ static struct pci_driver iwl_pci_driver = {
+ 	.id_table = iwl_hw_card_ids,
+ 	.probe = iwl_pci_probe,
+ 	.remove = iwl_pci_remove,
++	.shutdown = iwl_pci_shutdown,
+ 	.driver.pm = IWL_PM_OPS,
+ 	.driver.coredump = iwl_pci_dump,
+ };
+-- 
+2.39.5
 
