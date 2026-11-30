@@ -1,89 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064810;
-	b=nl0NBLi/DF0oxi7HxkAaOIf5gvYvlpKZkLwgU0VwPAODn0I1dfImMxwEfLLfH1ayS3OA
-	 4nCkTX2Gz42fENgHmi5bl2Z1yYbEItmUNvZHvVJc5MicZtigc/l29vlzUCpfKbdD3xAxX
-	 94lT2oOo1Ir/HSuiy89Kfgo6aAZHLSJm/euuvUFzFJ7LUJ1mgifyxgaursHTD9HC77o+O
-	 HHPXWlP4bNhPu5uYsv9EtsARHG6rsp0KqK+RYazL5EihgRCpiCVef9GXSBG9GNb/WQ/lR
-	 NIcXSlscYRK3rNgo5PszL2l/bhFD/dOENsz3BvYogMxKq0Dvj6bb9m9WZ9MqGv6di5g==
+	t=1796064864;
+	b=0mnrx254Xrb8FzbyfBarLoj33T8dar7BskvnL/g+lsWsdkqOhmqnMCDiwcSu76vHtxU/
+	 Ecq9DXXcn7pv9sjWMdmmJFAGP/IqQ5KoT0b5nTyuLqSGvy9gVPq9Y5nB4mFvtX7gsWvw7
+	 4rdMmyuQZOmNowCdGS3e4UxjFU5NhkDdf18qPS/tfoprZPfrCogKsV/Y2tg+IiFceyGQw
+	 FA+zVyi7bfDZom23vRHHx4Idoprx/Tz4FcJDNjvf2BDn8/T4ZVoDzAaPLed/CQSt1U8OZ
+	 OO3QZVC2x9zm3TUOjM3w4u+s4CYaJ/xWKEsgeg+JHMaDq50sFKhZ6noVl0uy/a+VTTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064864;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IV27GTuAPW8Gj60L26V2w/BQQNo0LEsBXRhmrswEAMI=;
-	b=IR8D8xbpM/tumDwm83NJoMoaCoDCJPRRxnH8CYnWB81P+pIDaxGkaFoLoNQJ6TkEfuzS
-	 mpN8v+ZII+2Y3g64Txt6GSv2QSJtoGwMR8ns4vmMiUso5nf9utGb+eY+C/ieI9ERSFO8F
-	 Xj7r6fYQxqg34+xtBeVu0qjSA0g6YMCLjhTKqbEbneESWioocPo8ZfXHX+x2W3KHA6Bul
-	 aT8LS3BA5l5D+GeLVtCTxdvBUra+j1XLadK/Sr3NYSH9VJCqbuouWWAcBP+MsMqFRzkrW
-	 CSzMx//T6SFttANi5vBKqCRwaplCz46TDuxA31xoKpTdvptVJCiuRnT9sujfwq1OF7A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S+rvVhyuKPq7dRYAcEjitWJ13CyqOZSPfYg31Brtivk=;
+	b=QYpRmcpkuv7/1fWZc3CTjA7Z/8dma3Xt8iorykP4vrUrxv8X9qO/2qAxxICWaEQMfhfj
+	 p3LOa6wdsgbFZhcVlvbypLkUyW6UOX654hVerO9Rsc5DbP9k7sXWh1dUNl+2ojlC6V8dm
+	 54uSSbn6fOIbh4Wf8yhpvluoeCqMnLKDhJQJ3+bCBgPyofebdibGdQXX46mwaieqWkup+
+	 3/e1lU6Mmk56MwUQRk8xpFrlXYXgqCoSnQ11ZC4swTm0FKahmNo6NugeTQU1sBAIdsEV+
+	 CxKqoWx+dXoPV+0eWO+yFryR2tuB9jLkj+K0bogcTUUlZvq6//p2uh5p+FGEUjF0a7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=csQa6zRw;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ezvJgRGV;
 	arc=none smtp.remote-ip=209.85.221.47
 Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD02606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD02606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F8D4606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8D4606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=csQa6zRw
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491971ac844so9430774f8f.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:53:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ezvJgRGV
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so10383644f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:54:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796064809; x=1796669609; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IV27GTuAPW8Gj60L26V2w/BQQNo0LEsBXRhmrswEAMI=;
-        b=csQa6zRwhH5s5jNnwfGb+KUq++EpBEHLXQ/fL+4oyXt8RX1QkxmtTnNeoc5NuiLZct
-         5H6JZjs0rQw6vZHqCPDzKtY6MhFgtxwD9NtRMX3qIgSRr32RQVyHyLDdVQgI1E5Swbvg
-         NP+49AI1mKc2lnPBNhxJLzCmaKnvevLVXgxiZc6kVRL/bBPgZvhlhjs+s8N/jiOjromi
-         AxvCopj/d5x4qGQ4QjuZ1Z2zuuVLKOOX6/KMvNbO1zyNsA1UKnZtZIjIZi+B6I+qRJtp
-         IiZ2LFB+QYeBliXEB5HcV31E9Wfutq2L0Wc36HP+j8anwJ2VWz/lJo+zd0dKDsVEgCcv
-         MrCw==
+        d=gmail.com; s=20260707; t=1796064863; x=1796669663; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S+rvVhyuKPq7dRYAcEjitWJ13CyqOZSPfYg31Brtivk=;
+        b=ezvJgRGVhUTDpxQpvOt1PhuFCP1OyRMIGyIWjC6BAJZPfkHZ9/TmBJhhJMRNrRadL9
+         QM8LT2INqJVYI3T09+70UolRWKnQfKSFM5JGPR1pF8wMYCEyE2zEMGcbfNkF3vBG704J
+         JlxEzxfugSOLlpv8hH6uLPaF9Kshz2BJWvSXpNbLO4VEAe6XYAoPwDDnHlyP9rMHwPK0
+         ibc8s5493QE0VTiX8sL/NHYQDUYF1fyYI7qPd+p9z8g2TGRwK+z0gz2sXIUjr+5aXsoQ
+         9fqUNCYEzbkHVL0YjHahToYNSoSYFMx/9Uiuu/aYI+TphXl8tIyDrZkP3ICkqIqCBuUx
+         KKmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064809; x=1796669609;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IV27GTuAPW8Gj60L26V2w/BQQNo0LEsBXRhmrswEAMI=;
-        b=U1Xre8uFypYKdVDvdHgcCdR+tgx84CehksPIQWctLWYDQqPN5o70l702+ag7jVIJ1b
-         obp2zCUnDMg/gFmuzwYa71tj51m0wlXq1DvjC2+Yyji1CiHl80Rx/0DP0U5O3BAob4c/
-         kYim7oix15EbN4jCP7NmVh+hbNafbuTcEf/uVhAUCdd1oagYql96VgH/NIlQVL+QxtT2
-         1iAznWjvo+sqnaFMwMiG8eP8eeyJzCi05NvisKghMfdBCfkJKdhkqKO/GKqpUoKJGPNb
-         WTnMjzNziZkoLL/s7L7hsb3nk7lcSdseUVvfTaiGOboeXyWnjm67wXBlWeGxT8ZmjHgH
-         tAJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmOIRNrfsEnSRuvDOa4Ve7qhrqlxBYgDuEBbxD0EXdE7/iSnxsSRWKeRcm/+p4wLQeagBoRVq2e6tMWKs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sR1II/CO3629Rlj0ZKwNTaStaP0NV0kP56DZk+i7S3tfe7teY
-	XRaGIoUCs2EKikm4TcQ6oxvru8iyVAr2hp0MZtG0hdttDQKaGAysAzyx
-X-Gm-Gg: AZFdTZd71bUfucnP0yKDWa4KoZFiUiq1ZU+zzp7EkpXSl/XhGwaLm8e5V8xUYtJiMax
-	Q+sCAtNU3lrWLC7Iqbvau5NbifhAqixUrNTAo/iZoDjXEb0ysS2nubbBQ9H5o2UDt/T3QgJj93/
-	cExh3xtJCYirH5ha1RmylSNEmbAjK6vyuhOwDRPqgtiEQsdqxr2lPuHwh7p2olduJ5ZZTfavDoz
-	HkbxXbBGz3ejxMVe0SXpuhdQ5H78RfLdt5KT5rBsfncLCv1Xh+Vt2mvhCWanK7f1PD99JLRrWTX
-	zoAEfvQ6tgx5yWtLUH6ebDjU2wFQLOP2FvicKZ56poTZVeBtI3x0jY4dZB6R6CEZKaIPf+qkV1G
-	rBC4i74A0J+e/Sk3uTdQ7YX59A+anPHM4AJKl8aTj6RQyoTbvxkuvmY3cjH7wqrBksrAeaszkoq
-	7JqU6StNfzWHY9NW5ObPyNAhZSbUmYKj/XcYsVJYR5jMiKXmic0O3gXYHMiruWF3I5qYBNnK0/i
-	wo0XPezAMYzKcj68nv05gXa44Se4HVQQiS9xpeQFhDq2GcxZTRB/EqAKKzZiotv6nBvbFqkf/gC
-	2ueX7MrFplSf8upGEUak33UmF77DInR0rZlEZA4Y+hP4aeGqI/Rku81bK1c4rbdgPcJT/Uo618i
-	9a/q0MzP0aQlP7uVH+xx6z95LDbVCn5UsvaJidicjos0dA+9aCWOHJUiKQpzWKkvxzgYwxCw=
-X-Received: by 2002:a05:6000:402c:b0:4a3:41e1:9d16 with SMTP id ffacd0b85a97d-4abb19c05d0mr67160973f8f.25.1796064808425;
-        Mon, 30 Nov 2026 10:53:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796064863; x=1796669663;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S+rvVhyuKPq7dRYAcEjitWJ13CyqOZSPfYg31Brtivk=;
+        b=gAuY82zrzkvEN91lxnzX9/DxPmZmGiuC67e+HHjdgXxIUDEGyNUJgqBjWw+OklPoTf
+         1n15IF5V27FrcM/XOLmzx8AwCuNm39+UG7cZGsHV+pP5Pe1llCIEpPkHif90rpmk/NdG
+         oejccanhkBgNHs46u5SZJfxSPZc9Kw3DtLi0sBB+V5HHE/UhLQRx9pa2HMnMASQcrGHA
+         qbw2ovx6FMPIqDXce0ZiicVm5SCiCGxST6iL4AzH72oPMXCkPBip2OjODO7FMXrj3KxY
+         EO9OyI2+ZbpqHG7KcWd/P2Fi0bWfqytqfn3JuhiKDAVpHN7IOkgzqCttbQxgS6T6Zgln
+         5+AQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXzEDIOfK/GLqGHCX3uQFXhV3Bis7uJR70tgraRHt5v4LzKL1IB9RuyV1YnKUgCMzOIM9cu0w8v1ibhKQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8eruhNQcOE1ygKnJYnwnsjutCSIUqq14LRrXhj5CWI8XncGXTz
+	2BWlR6b6e0hxFNEaF4K3ZFGCHM7+w/SFxwxUsYSQnL4KZu8ZEAAmV8go
+X-Gm-Gg: AZFdTZdiTWMD1hCGFDxazpZoMRHjjPM3eJjo4QngDmxemmjB3axTimgM94s97dQKJKA
+	kM0O16JyHjJzWfFBQxyFErY8YA/u3caNSWSIJyq1Tn/BhKTt3DnTl32qsVBXs5cLdaDLcZOTiRt
+	ELLInfhmCFKj8h/K4Xjvno55YNbhWpzb5/fT3/GgGRz9Vvn/Es+YoWv5YWpT11Wl1HBiylhKSkF
+	c9nNdLEHgo0mFwOvNFC3gFHgt/OQv8ig9byYCX3EhpCs6oaYfaUM7968ymiPirVtj5vSRY+snde
+	ICpmb4d/sTGZAR7G/hWe01AGgO4MgkYdhLteR56Cc0aiQe1xjzd/RFmIhMf+dv6PCdz0Hkx2pmP
+	E8wfamV+DGnq9IxZuhVe3bMWBBjL11KcbrtZCiipu9ipde0XaO2laTjh6jNCCV0r4IpNmm5bHif
+	xdStAp3M6dLr0skHC6WiXlSVMEo50CUD1MQ+MBC1WzwPlYfTnC0l2Za6kPlZy75u8f/DiKoAzBe
+	cW9TgKJOVejZeKIFzHDYypkzkJb4otS9uF43n9cV74iHmpeNKErQvbtPKSWftlHRPqPCs0dUhWn
+	EpVh6MVPSMPCfWAYe1wGAUTrIzMMeNMLi8DyTzowiozWNmdttax2QUA4HpdYQ2igSqcdo0WwOIS
+	TC8uqH4RK/ay3856uMYduIsHOcIFOjJADu0UGEoiiGVB4LGsWLOdwuZbI9GK4UpPUR4WEXPo=
+X-Received: by 2002:a05:6000:4617:b0:48b:9d2:1a6a with SMTP id ffacd0b85a97d-4abab5ea335mr68489629f8f.1.1796064862657;
+        Mon, 30 Nov 2026 10:54:22 -0800 (PST)
 Received: from fedora-portable.home (2a01cb0082e4ed0003fef01df0cf8b0e.ipv6.abo.wanadoo.fr. [2a01:cb00:82e4:ed00:3fe:f01d:f0cf:8b0e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm75881553f8f.14.2026.11.30.10.53.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b8e564e39asm30254567f8f.57.2026.11.30.10.54.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:53:27 -0800 (PST)
+        Mon, 30 Nov 2026 10:54:21 -0800 (PST)
 From: Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
 X-Google-Original-From: Ilan Bonneau-Zamon <ilan.bonneauzamon@gmail.com>
-To: Yazen Ghannam <yazen.ghannam@amd.com>
+To: Borislav Petkov <bp@alien8.de>
 Cc: Mario Limonciello <mario.limonciello@amd.com>,
-	Borislav Petkov <bp@alien8.de>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
@@ -92,11 +94,11 @@ Cc: Mario Limonciello <mario.limonciello@amd.com>,
 	linux-kernel@vger.kernel.org,
 	Ilan Bonneau-Zamon <yolezz.secret@gmail.com>
 Subject: Re: [PATCH v9] x86/amd_node: Continue initialization even if SMN reservation fails
-Date: Mon, 30 Nov 2026 19:53:25 +0100
-Message-ID: <20261130185326.101511-1-ilan.bonneauzamon@gmail.com>
+Date: Mon, 30 Nov 2026 19:53:48 +0100
+Message-ID: <20261130185419.101774-1-ilan.bonneauzamon@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130181207.GB212336@yaz-khff2.amd.com>
-References: <20261130181207.GB212336@yaz-khff2.amd.com>
+In-Reply-To: <20261130183410.GBaw3BopZC5xce-C0j@fat_crate.local>
+References: <20261130183410.GBaw3BopZC5xce-C0j@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,16 +108,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Yazen,
+Hi Boris,
 
-Sorry for not addressing the logic change directly earlier. Following
-Mario's point about the case where all roots fail, I kept a failure
-counter so individual root reservation failures still log a warning and
-allow other roots to be initialized, while returning -EEXIST if
-reserving config space fails for all discovered roots (since no SMN
-protection would be active at all).
+That was poor phrasing on my part—there is no homegrown workaround or
+out-of-tree setup involved here. My point was simply that if one root's
+config space cannot be reserved exclusively, failing the entire init
+skips setting up protection on the remaining roots, whereas failing
+with -EEXIST when all roots fail avoids reporting success with zero
+protection.
 
 Thanks,
 Ilan
