@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051680;
-	b=WawUe/IrCaZ38QdVNWuGrwz3LLusuDa67IrOxBXUyghhq+jyqq5lrF9/RyfBfwIZKBYk
-	 Ari8a10eTbeewTnW0iVkC5eSnghmHoAB9xXdv/BRnlqjzXflM7KPtGt+wg6IM+ZSmBEv1
-	 IHkGnLqMUgYK/WOcND5m6Td2dSNuu9tYNfESukLVGI5y0t3zUt/sIKCCLu1jwqFCh2unR
-	 Yr3tlkQQWxIkP+9KbOs5VnZOgMT+UP8NSXInvoJnJHsdJSs/74Vz/FD7g6opF4kgTZVAl
-	 Gq/yJjFwlkJFlmGJSx0H4yVHBNQ+Ua8dDJLbDVLPXfJYeq0J/2QIzRa0SSQlWG7t/rQ==
+	t=1796051785;
+	b=G3dN5Ar3xLI3zp82l14cpCjiAA5C9b6XttT40Ruldh0wQXgDaPbPgA11grcRLzgwUIkm
+	 6GER742rl0whi7EElcszQ74unA0YiYqTrDIq7dJPqNahip7QU0MwkgHG8CKRxHfKoioVN
+	 9CUMZI94AnZVpWRCdGt+OAgYRsk9uxH9K2ET99idT4bS5FmXUrvhS84uysgbkSAKQAaIZ
+	 EHDK61rpG2UzlbT8tEu1OOLRUdGV1m8+skiuCvCJ5E83F3BWilRvHT6dDP+wwxm1rAh23
+	 HtBh9K1crpfpsVrDxZgbQEeIhyVAVFe9NH2ZfsQchbEYLufGMNKJx9kzTU8Cy21TvSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051680;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kz+8dGmAHx0N8xMIzrGUkuqEnVBhsJyGM6Fp5sCABaM=;
-	b=UPwrqbmA/eTZ9abqQVw//Sw95pUTNB1Hj1guz9FfpJ6NZokozXDvYym0Cqw2oFbicoHA
-	 FgZ9ibD+QeVN4ePHTAP1kCMHhzoIUpap6xESBfvtUm9PEp0W5zh6f1wwfz3qGwI0wbJpH
-	 8cqM6Uil+tBdqyO/HrWYzmdeH4k0lAqjpwTajWLqI50fHfage1oVYlmTQsKZrNhz/Hcn1
-	 6u/iE4MmjA96v4wT1DDA1Q/2O4yZnuewe51cSt7KmZ4UkHsgynHT0AVLdLsYbdmEBEG5Q
-	 0MmyVW/FctLOu0b7zlN55OVQONSOLuUwzEEe0B0mdMKBjT+8hGF+6NIMlwE7iJ5KzPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051785;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=TfQc2uDH+cpa7pjUqps6f0xDOwhZ0+LxzkuktyValuo=;
+	b=rJzzrsSuttgPLTcZ/jMIicrSqyNQTm82eB30rKn5jn3R01xS2KjLvSYfXUipMuSJ9ZKG
+	 KlUlcgEsUjjv+ObJL52TTI6n9A3/Y9XOBjrarqFigB4FxI/+2vHhH/ijIo0Con6Zk4MeQ
+	 kwMs0QpZlxzvrEX8jhaLZH9A8NJ9kHIOHfj4gnN2WJcvtOMzj/bVeEqVvkK5FkRVtMB7C
+	 TE693exFR7FzGEQ6AJM0pExSvA5LreH1B8IB5VurhZmUr2JMJCdKn9bUIs7f+qj2HpBN9
+	 kezoJyzv50XdZX6Rr+2x2twkv5sm0OmAVXW5wq4TtVZtjMss420vm/P4hIRs1kPYQCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSTK6lIh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gvYPLq1G;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE7A606A325;
-	Mon, 30 Nov 2026 15:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361C7606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 361C7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSTK6lIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5069A1F0089A;
-	Mon, 30 Nov 2026 15:14:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796051679;
-	bh=kz+8dGmAHx0N8xMIzrGUkuqEnVBhsJyGM6Fp5sCABaM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oSTK6lIhD6gdWu8EajLB++GRWQzoyxdApCHtSxyyL7hg7nC4GFK2yh0d9sgd1QHGu
-	 emXkCDYTUVvQs+ppgdfpRMUSOHC0CCFRs7F8mVRsSuSWBF00ILuQEK7DSs51eitToS
-	 puHaOkcOcqinOJwVrW2DK7AnfTcuyghADXZg8RubupA4xfPdteUCATLuG/5NkLjUPH
-	 lBDhpaObv+kzWJGdm06MatkQMB61XIE2apS6/wh58IncxtH3NU4sEDJu83giWvTj5F
-	 Sxkojg3H+Y5sgUpdX3Y5yYpEj4RM9RHeuylpln09qM+6RmsV34o/46vjAcO7iwjKAA
-	 W9LJeuiq/XtYQ==
-Date: Mon, 30 Nov 2026 15:14:37 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 3/4] mm/slab: keep caches that drop debug flags
- unmergeable
-Message-ID: <aw2SILdLhNrtW5_D@thinkstation>
-References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
- <20261127-slab-ai-fixes-v1-3-cf13b6be6692@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gvYPLq1G
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id Y04DxpyQ0yb4YY37Axml8M; Mon, 30 Nov 2026 15:16:24 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id Y375xzzYF3nNNY375xPc1o; Mon, 30 Nov 2026 15:16:20 +0000
+X-Authority-Analysis: v=2.4 cv=TuLmhCXh c=1 sm=1 tr=0 ts=6b0d9348
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=M0FbrtG7MMAA:10 a=Byx-y9mGAAAA:8
+ a=Yhi1oHZ5zbdxLsb3pL0A:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=TfQc2uDH+cpa7pjUqps6f0xDOwhZ0+LxzkuktyValuo=; b=gvYPLq1GwOlMILK+sYvNJwfI+g
+	LrCjCEDWrvL0gLc/MPkP37Ejg8W8PxJbKwE/RBF7aSBcfjWN4wSMqxULPwx/83JC//z15uiPCn77B
+	LshUYGUNBmqlDnq+OUxsXRoSiHkH9VF/zoZCc/i1EiZe9T28wZABJwkaN5U2IJCtse1jvM31J0mVI
+	ozpmTHmq71yp5k9uK9W66X3XX62/9iN1s1T8ak5wHdUPlXgATusAfYiHnyJq9O6/6di/A2pcQRiQ2
+	3sjIj6SzHqfUud2G8ZnaiiAGry3Ryxk3ncoXKLajvuAAyFulO3Q9yb3+7GVurmWd3VPrYW4fswWPj
+	72h5yhGA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60122 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xY375-000000026cv-1C1X;
+	Mon, 30 Nov 2026 20:46:19 +0530
+Date: Mon, 30 Nov 2026 07:16:18 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: wim@linux-watchdog.org, cl634@andestech.com,
+	linux-watchdog@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] watchdog: atcwdt200: select REGMAP_MMIO
+Message-ID: <daed29af-01e4-4b82-9bc3-2f9b2b918c89@roeck-us.net>
+References: <20261130130243.78456-1-hppiscas@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,56 +83,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-slab-ai-fixes-v1-3-cf13b6be6692@kernel.org>
+In-Reply-To: <20261130130243.78456-1-hppiscas@163.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xY375-000000026cv-1C1X
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:60122
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOqIiLyIZ7niDJ6XKWT1opO3e2HVoDLf0Kr97gEvLRmye4ysP0XY/IUNT4J1teGaNB5m7ZXsQwiH6ufbfuH//s6FGhSS1kRLcjD7A6pL+uqpEqVjBCdA
+ 7Qj4IglPdRiTItLdVpWqBbcLQuLUB/5CIo0yyJcj2f21O6DTbCndfvAzQUdt1cIqWl4cX3JxuWpRpZl1gAAsc4ZBPJ3lTqKe8QpCmyv5SXMGBv1cOBprMXgE
 
-On Fri, Nov 27, 2026 at 09:12:32PM +0100, Vlastimil Babka (SUSE) wrote:
-> From: Chris Mason <mason@kernel.org>
+On Mon, Nov 30, 2026 at 09:02:43PM +0800, Pengpeng Hou wrote:
+> atcwdt200_wdt.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but ATCWDT200_WATCHDOG does not select
+> REGMAP_MMIO. The driver can therefore be enabled without the
+> required register-transport implementation and fail to build.
 > 
-> When slab_debug boot parameter contains the O flag and a list of caches,
-> two caches can get the same id in /sys/kernel/slab, so sysfs warns about
-> a duplicate filename and one of them is missing there as a result.
+> Select REGMAP_MMIO so the backend is enabled at the linkage level
+> required by this consumer, rather than relying on another driver to
+> pull it in.
 > 
-> create_unique_id() builds the id of a mergeable cache from its size and
-> flags, so caches that are mergeable and result in the same unique id
-> must get merged - otherwise a duplicate id would try to be created.
+> The issue was found by our static-analysis tool and manually reviewed.
 > 
-> But find_mergeable() doesn't merge a new cache that has (at that point)
-> debug flags, and with O do_kmem_cache_create() later drops the flags
-> that store metadata if they raise the minimum slab order, and the cache
-> can become mergeable again, but too late. An example with the id:
-> 
->     slab_debug=OU,sgpool-128
-> 
->     biovec-max   mergeable                              :0004096
->     sgpool-128   has U, so not merged into biovec-max
->                  later U dropped, so mergeable          :0004096
-> 
-> sysfs_slab_add() has a check for such caches since commit 11066386efa6
-> ("slub: fix sysfs duplicate filename creation when slub_debug=O") but it
-> tests only the global slub_debug, and flags given for a list of caches
-> don't end up there.
-> 
-> The fix used here is to mark the cache unmergeable when its debug flags
-> are dropped. With that, we can also effectively revert commit
-> 11066386efa6 since the global slub_debug is covered by this fix too.
-> 
-> Ideally we would evaluate mergeability with the O flag precisely
-> (dropping the U soon enough to merge) but that would be a more involved
-> change and probably not worth the effort.
-> 
-> [vbabka: revert 11066386efa6, tweak commit message]
-> 
-> Fixes: e17f1dfba37b ("mm, slub: extend slub_debug syntax for multiple blocks")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> Co-developed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
+> Fixes: e4e0848ad046 ("watchdog: atcwdt200: Add driver for Andes ATCWDT200")
+> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Applied.
 
--- 
-Cheers,
-Harry / Hyeonggon
+Thanks,
+Guenter
