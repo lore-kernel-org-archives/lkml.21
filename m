@@ -1,98 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019212;
-	b=Lfx4EBcEeamUXDBUd2sfxp7iJjVtpUZ6h9aKvg+HzIQQ87COw3ZyIFGeLqxZM3/1FLY4
-	 Xo9G7U8UwtWoDx1n9nl5E3IWSPOKMq8Sy77fJBoGiYPyxqEWNTMkO+SgFVOvY15KgFNR2
-	 QcQxZyCMtGUwfJ7MpJeIrER69vfm8vDZ7nSpQ48fZFGNSoKtaKR7ZuCFFl6RqRmxXGdqE
-	 aZpg9n8P5MN3Yo+Hg8WAjDgQT+Q7oA5WaQzA+62BKppU7kWq1keRIODxUfB90o7zc4W7j
-	 5ErOvsUnyAJt62XRXPMhgZx9ZSO6/CjeAn4jgmlFafZ7UKDqZsSTOOCL3k99mkfOfzQ==
+	t=1796019218;
+	b=G9pYpzcP7ixp3pjXHg6jRpFFjW4+XDq4I7s1pj6wb+80M52baIIQAp3Db6ozwbnSFRaf
+	 OX/iZ40kAUvzCQplfagN3K5FPabPcCu7gUcZgxGvn1xYC1b1vmzEjreaILX2CMD1utb/R
+	 XGSHT4P6zB1N7pN/lr38AkuJt50Eb0S6IZJRY5bS12qLrxUodbFXZLrjzBLX3qkVbtoGa
+	 +Z5fCp3MI+YUQpP3/1R668Kv0hrv8fktIID5XTNNkyroJmswQPmOuA8+E0vMb/SLdQwMu
+	 BTLSvOvuFu7gWR3ua6Ol3usuzeBdVdJ/7czYSiSheFl8HmbMr+BO9T1GNaTQVSHsQiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019218;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UpJBm+DdLFF7yk/z/T98+1ohmfrE7XNFdv6ONm9EWjY=;
-	b=nFBV8T5zwVEnZ3nj/NQs/PWSP/sckxSXxsfFlEA48BIqJgPkAJWUPgzY4GVoqwbTqAX7
-	 rjutmTpH9Chzx2NJJ9gAYHrDnPDK8HJyFu4MHpQeqjCho2R0EjXfJ6WZ6MjKc+8TEBg5/
-	 oS6OJaoByXs8M5MHLJ7tUdEmbY++Le64FDP3AqO9ldJlsizh7bQTDgz4FuxwB0Zw03/uk
-	 3z/IC3VRYXMqnceQEfL24kTZz5bl8qJ59LN1B4Y4BHqjsTy1SHdZd9sR38uLCQhbuY6f8
-	 vODspDCz4KHkHOzf+vCm9aAyT+xu+VpEMMnSSQYwgNHEe85wX8uzLQt3G+B9Ab2eJog==
+	bh=pQvNekDyyTpnxSw7BDEveN/eFnmwM9iY7GVQ0pzpt+k=;
+	b=jLWFAfKGG7JbsYEoHXa2+1G1MAJCGx7+9dckJaenu9tnm4AwhPt+Y+6XcECvRYreOSbz
+	 oiZ4aYUy/T8wTfgRig8UBGY+uVh7VF0HPNON1VjuQyacTcrJcCJtQ879B6PUMtMrH7Av4
+	 r27HAf7McT4vmO5oJ1+ZfMZtZZHkG1c83/5nGmj5IL9LT7cCIQzgeVdGsTGvgK+9bvUt6
+	 +E2R5HXq9edsFXyWx10LU+Hkg01doI3kP9iJs6jC4cgeWSbyHWxymoQ1KgGw6VgszBt/U
+	 TaNMhn/vOrioNtTI8aNtH/9LtkoErKd24VDxsFCHsmQAr5xMsjVKvN4OLuoYXaP/tSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=trailofbits.com;
-	spf=pass smtp.mailfrom=trailofbits.com;
-	dkim=pass header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=NMSUJtCV;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9M5WiuP;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837C9606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837C9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=trailofbits.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trailofbits.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD55D606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:13:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD55D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=NMSUJtCV
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso9046327eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:13:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9M5WiuP
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so3205472a91.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 22:13:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=trailofbits.com; s=google; t=1796019212; x=1796624012; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UpJBm+DdLFF7yk/z/T98+1ohmfrE7XNFdv6ONm9EWjY=;
-        b=NMSUJtCVyKd5036cEzW37BUABsvj/zAkDjITbPo5RxDm6+IOFuCT+/u4L4lpioDn/r
-         /U0tYwMSyhVvu9VjN5Wk/e08Wvd8DWhKo8JFB1GX8vJWvZwZciEx7lDzqVoqbkHoGqp7
-         AQG35SP/EsPF8nqejOWTXYJjIu7Ch5sGxumVhRrJA7KrDlSiuj3qBhFvPH9rPG3+0/bF
-         71crYa/vg4tpWJ5UkYRfKQIWd6KUEZw/KdUipEYz3LG1Ih1h+MeXb1TXfuRfe1jUr/Sr
-         yDYDLqS4Xz8lBDfmJQzomvnbSpZJiAV0oHjK6URu/iOLl6El8bdA7434uivc/NifLS3w
-         DO7A==
+        d=gmail.com; s=20260707; t=1796019217; x=1796624017; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pQvNekDyyTpnxSw7BDEveN/eFnmwM9iY7GVQ0pzpt+k=;
+        b=K9M5WiuPlrePdvHS5WzCVOV8EKEPwpNamVnolZLG97OCaPH3I5+9NOUl6ThqirbrGA
+         0J7gS9aQ0qJo9ox+FdVXgFcp+zsRaVhwDBynMBwi3NX8QkPp9L3kV7Jjy98qhbxrM9RP
+         riAb1SWwEWUfX+UUXhvdUIGY3FcQSWl5m4+0CFcSsWnXbKd8kUQ7M1B6Kca3TBzBknQO
+         z0H81sDLN/N/4/v5ZaWPTWzCFT3vAc+FMnir5mk2RDt0X1jpmRrbSvYfDaKdZicfxuw0
+         I2gh6VUJjAvEKH6GENfvRcU27+AkEbEVPEDuTq3/g9Ai8oO7zO+dHlScdLg9Nbm3ZAQA
+         zHuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019212; x=1796624012;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UpJBm+DdLFF7yk/z/T98+1ohmfrE7XNFdv6ONm9EWjY=;
-        b=bzYKO3P53p8XMM4ob5t6863lPml8movIP7G5aQH5wWg4Bd8Zk3CJgaLJsvTgHBIMzq
-         4mDufADUGDoQ9gszOFso3UaG+ajR0Jm4WLFk64tF3zcLszWisMiKwuJqS57ZtdJ5qlz4
-         nIKIpPFska6z/Wju+PQMh2JUUpeQkc0wQrX/pV2qxjlrPEDLSFx+eGh6F/Ga4dDmgOu3
-         dgVx9pvmcvhrbbsdgH04SG9JegszQe5RIwnwit4zfWA7KjUTTuc9raHtgmlG9We8MBCz
-         tXT+eXBbX5Mf1x9aY/FVlJZxC7MYN+c3aGnuA/f29L8x5vdsY015roH/cjPZViDlraZb
-         hYsQ==
-X-Forwarded-Encrypted: i=1; AL+hErHby80b79BI1jxC/2wiJl2W0jXAURhYCUH8jsPj+pRDjIowye+FfZUsoPIkdBltdzt3aIrZY2A0daBzQe4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cs6s9Fy9+vMxEcA4YtTyVBjk1YGhbm1mb0vf+OKOOz0UrV4Si
-	Nji7aYfumzG1C5m2LK15FbUv/81Rj00GOJ9rDGYe3I/0CketKpz1tYieUR4KdN4HRW4=
-X-Gm-Gg: AZFdTZeNmkEu4DYz5lNyleBruaZ8h5xgABL4ZCOQ2NEkCYNJa0z46R3nKEkJKFJR6Vy
-	aCrT5TybqKPFnASRNGp9IEi6b3OsvuIxQefYj2pzYBBnJvOH1S+TJ3JcH0iuWPtXnVxqfhsPwmD
-	Kqrel2lZRlfiWj7E7fx8GsGXEIWm8QWvD8UZ78DhplEkhUUvahDqEGVocrb6RcuVGEErjmu+UIc
-	qd2rrUOKmQ6qxymnQCX3K3oNo28SXTKLq8x0qsQFrJeyrx8D4WEA/T+aZH3sq8829PnO2pvdnE4
-	bdYVQukgMzo3sHUt73dAUygMizjalUhQFp0UtbWYDqQ6AWdC9HyX8NHHnkScCJmFwXiqOReLTZr
-	bSCtjDdG8Fc2f3+My2y+aSLI+yOhgR6EcEu/8j1MknxxlRrtdkzReJeLEVKVnt3DKK9O2w43gMj
-	da9NMs92GhlDBRHfAQqBZdy+Q9vMtkmMT+xsS8WH7zI5Q6sJQLKvnxIRVSCgKnkdHNq/dUB7hbL
-	CQsfuryvaXuxIvAYNy1tlerVr2q2DNzYRi0rCuEGRKdJo93s5xj+5XxRrfRToaFbrLz50xgh7tP
-	Anf0whddQkV5fSRxENCt4o9ISwhFfnTzWtAPuovFCUd64FfBaQPcWtxuFAAXKCeWrZojCaLiZ/R
-	5EatILW3fkpy96YDxjQGliUiqNts=
-X-Received: by 2002:a05:693c:8850:b0:386:b351:d5eb with SMTP id 5a478bee46e88-386b351dcddmr20808166eec.7.1796019211453;
-        Sun, 29 Nov 2026 22:13:31 -0800 (PST)
-Received: from localhost.localdomain ([2603:8003:6d40:6669:69ad:25af:f892:8dbd])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm107546065eec.21.2026.11.29.22.13.30
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 22:13:30 -0800 (PST)
-From: Artem Dinaburg <artem@trailofbits.com>
-To: stable@vger.kernel.org
-Cc: andrealmeid@igalia.com,
-	dave@stgolabs.net,
-	dvhart@infradead.org,
+        d=1e100.net; s=20260707; t=1796019217; x=1796624017;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pQvNekDyyTpnxSw7BDEveN/eFnmwM9iY7GVQ0pzpt+k=;
+        b=YIR2Ml8VhCXsW4pfFx7V6yxbzLmKVQ3AnOa5NYv7QBIlXspLmXtRrN/bSCHWLgqv8u
+         0n45XyLF0kKSpmz9447vLQy+4mLhw92/qADJOTkeCxe/VWJNN5p5zkDmNnEK5BQTBizd
+         yAOpXuU0TUVcrses15cCNEuJkwNOHSmYmEUylJrodIzELqFO/+nWffozU5kG1UwxNBDS
+         Ff8RhK/wNHSTG/GXVW3SF2ivBtY9pgQThuUPW8l7K/m62w2t358noHToFUT+iXuoJrRo
+         qL0+IdKjZyqZHW5vubG6wi9liHe9SbPYzHJFy195nFIN7U/HX1jRWH2bTlNJ7kl+KoGo
+         FBbA==
+X-Forwarded-Encrypted: i=1; AL+hErGHFl25/bh3xIG8INjXjpBxwSqbV5DEFvy8vhV0g3ygGHsOEegTQf4oWXuVivE5gSlRAWH3soQuCnkdccg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/psaVKWXnjrbVh3gPVE+wl5U3G1klRyh3ys0YRH9efmGoE+IVC
+	3ou8atia3tO58PsXet9Qci76/AJNDUM4ALoddxAW+gOeoP7x1w+2i3r8
+X-Gm-Gg: AZFdTZc3bMYW8NLh+cIfQQZ+4XHHMMjMLoJaa47d2ewRIpBvqXUexHySz16+878i5If
+	gdNnGFdy2hYHQOyRalfCULdsM6KeKKKNQDYaiq5zjaiEVo1lGBkkjjwrzov80Fpcx/jTwyj6Tej
+	IkuRp0mfixxCVGS464cCzPpVGM3VRy68x42H7bonCVVPMeFwEMV4GYyvGvvJ1BV+HOsDBKqDmDN
+	1fmmSAomLoJGQxFNIdTnddtuYzkE9yh8RDoauVkFRpQcghpkO2C3i6dfjoUeEo49IATrBveyM9h
+	SCAxG9iyOkeN43ZxK5DewTh6eolRJspqxSfip6meGmSMAREQVnecS8gDXmD6WKxjZKU8L9Ta13R
+	AC8o/BXB0SsJtx0S44kAitfzdkHRtbbFPIMr5FmuXkg9EOh0A4ulqjRnAHbpMLNmAPD4y0FNFIs
+	3LWL4WHlVb1KNO8SRRYigHvLH0WgbxK9ck6rqHsmAtLxFAZFdlL0wIw6pflReOXTMaOaVzBd9HI
+	32r5shPQ3nj+pxYRHml4oijpcebW78J2IH9PeZ3uu9BUzFJC2nY1opO+GOZvL84LJFd1pGrpibv
+	L2RvT0WTT0HONwhWhZGgjyGr8t/C9I47Pw==
+X-Received: by 2002:a17:90b:3b49:b0:3ac:b048:fa13 with SMTP id 98e67ed59e1d1-3b41c9beaefmr33572838a91.67.1796019217019;
+        Sun, 29 Nov 2026 22:13:37 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b704cfesm19935389a91.1.2026.11.29.22.13.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 22:13:36 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: will@kernel.org,
+	mark.rutland@arm.com
+Cc: robh@kernel.org,
+	leo.yan@arm.com,
+	james.clark@linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	mason@kernel.org,
-	mingo@redhat.com,
-	paulmck@kernel.org,
-	peterz@infradead.org,
-	tglx@kernel.org
-Subject: [PATCH 6.18.y] futex: Fix private hash use-after-free on resize
-Date: Mon, 30 Nov 2026 01:13:23 -0500
-Message-ID: <20261130061323.13637-1-artem@trailofbits.com>
+	Ping Li <leeonion.muyu@gmail.com>
+Subject: [PATCH v2 0/2] perf: arm_spe: Validate the filter configs per-bit
+Date: Mon, 30 Nov 2026 14:13:29 +0800
+Message-Id: <20261130061331.90095-1-leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,96 +100,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
-Date: Thu, 1 Oct 2026 13:50:22 +0000
+Probe the supported filter bits of PMSNEVFR_EL1 and PMSDSFR_EL1
+separately instead of reusing the mask probed from PMSEVFR_EL1, and
+validate the inverse event filter and the data source filter against
+their own masks.
 
-[ Upstream commit f35e3b5784221654f9cdbd6222275a7fa203f6c3 ]
+Runtime-tested on Cortex-A78AE (SPEv1.0, which implements neither
+FnE nor FDS) and on Cortex-A720AE (SPEv1.2, which implements FnE
+but not FDS): the PMU probes cleanly with the per-register
+discovery in place, event filter configs are validated per-bit
+against the probed masks with unimplemented bits rejected using
+-EOPNOTSUPP, and sampling is unaffected. Only the FDS path lacks
+coverage on hardware implementing the feature.
 
-poll_state_synchronize_rcu(mm->futex.phash.batches) is used by
-futex_ref_drop() to check that a grace period has passed since the
-current hash was published. This relies on batches referencing a grace
-period which started after the hash pointer was assigned.
+Changes in v2:
+- Split into two patches so each fix can be backported
+  independently (Leo Yan).
+- Reword the PMSNEVFR_EL1 motivation: implementations are expected
+  to use the same bit positions, the practical benefit of the early
+  mask check is reporting the error at the first opportunity when
+  FEAT_INV_FILT_EVT is absent (Leo Yan).
+- Group the data source filter check with the FDS presence check so
+  that config4 is only validated when the filter is in use (Leo
+  Yan).
+- Drop the Tested-by tag (Leo Yan).
 
-__futex_pivot_hash() sets mmph->batches before it replaces mmph->hash:
+Ping Li (2):
+  perf: arm_spe: Validate the inverse event filter against PMSNEVFR_EL1
+  perf: arm_spe: Validate the data source filter per-bit
 
-    scoped_guard(rcu) {
-            mmph->batches = get_state_synchronize_rcu();
-            rcu_assign_pointer(mmph->hash, new);
-    }
+ drivers/perf/arm_spe_pmu.c | 34 ++++++++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
-The scoped_guard(rcu) doesn't stop new grace periods from starting, and
-if one starts between those two assignments, futex_ref_drop() can move
-forward while a reader still holds a pointer to the old hash.
 
-Fix things by setting mmph->batches after assigning mmph->hash.  The
-scoped_guard(rcu) isn't needed, so let's drop that as well.
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.34.1
 
-Fixes: 56180dd20c19 ("futex: Use RCU-based per-CPU reference counting instead of rcuref_t")
-Assisted-by: kres
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-Link: https://patch.msgid.link/20261001135022.2220288-1-mason@kernel.org
-[ Backport to 6.18.y: 6.18 predates commit 1f7f4816b9b0 ("futex: Move
-  futex related mm_struct data into a struct"), so use mm->futex_phash
-  and mm->futex_batches instead of mmph->hash and mmph->batches. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
----
-Hi,
-
-Please apply this to 6.18.y. It fixes CVE-2026-98788.
-
-The upstream commit does not apply as-is because 6.18 still uses the
-old mm_struct futex field names. The backport only renames those
-fields; the code change is otherwise identical.
-
-The fix has been in mainline since 7.3-rc6 and was backported to 7.2.y
-in 7.2.10. Kernels 6.12.y and older do not contain 56180dd20c19 and
-are not affected.
-
-6.18.y already has the related futex fixes from 6.18.46 and 6.18.47:
-
-  futex: Fix race in futex_pivot_pending() during private hash resize
-  futex: Fix might_sleep() warning in futex_pivot_pending()
-  futex: Avoid private hash use-after-free on final put
-  futex: Fix race on the initial mm->futex.phash.ref allocation
-
-None of them changes the ordering in __futex_pivot_hash(), so 6.18.y
-still samples the RCU grace-period state before publishing the new
-hash.
-
-Compile-tested on 6.18.65 with CONFIG_FUTEX_PRIVATE_HASH=y.
-
-I used an LLM to help adapt the patch and draft this email, and
-reviewed the result myself.
-
-Thanks,
-Artem Dinaburg
-
- kernel/futex/core.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/futex/core.c b/kernel/futex/core.c
-index e6fbeb2ac19014e08e636623d6cf2ba3a67c85f5..cb8cfa81d71ac4dc1cd4697624871e8d3bbd50dd 100644
---- a/kernel/futex/core.c
-+++ b/kernel/futex/core.c
-@@ -214,10 +214,12 @@ static bool __futex_pivot_hash(struct mm_struct *mm,
- 		futex_rehash_private(fph, new);
- 	}
- 	new->state = FR_PERCPU;
--	scoped_guard(rcu) {
--		mm->futex_batches = get_state_synchronize_rcu();
--		rcu_assign_pointer(mm->futex_phash, new);
--	}
-+	rcu_assign_pointer(mm->futex_phash, new);
-+	/*
-+	 * mm->futex_batches must reference a grace period which started after
-+	 * mm->futex_phash was assigned. See futex_ref_drop().
-+	 */
-+	mm->futex_batches = get_state_synchronize_rcu();
- 	kvfree_rcu(fph, rcu);
- 	return true;
- }
