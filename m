@@ -1,111 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059927;
-	b=0v4HofShKcynLuJOLdy8P8LjIc/rmEuEWSlNOxj7xylVXcTGr5tRZrXx5/t/BUzJrm1p
-	 rmfE8Mblqg05D4qHcX6lZ1bB3YZovVQZJR7mZ0VAm+YOr63ZCWKtNsQEb2XjRhGkKj11K
-	 5GjbJWlTRruPLsH0IgQfwQacnjUpB5h+1zkojOK4034EzwsETIG+32sIJbVmohMMOYxBy
-	 9ZFGojzRMk2e2zWfK+U4iWF+UIUO89/9GP7dNKQK02jHMEWI9kYyE5HVx2OoY2Z0jXxba
-	 Stfl+6T67Jzi99kTH4/b0Thp90jcbZ320+anblF7Rlm5MyH6SRJKrKhUG7QzkNnyXiQ==
+	t=1796059930;
+	b=nxaDwk6NEL5wSJZWa4LN51cROMQa+EMRfZvZE5Q/zryYi4iVkNJGE2SRY9hDZHrimpcO
+	 Z9VLT1DT03dMHyrBX/nBCx3UMIwDq3j6rIHb0sL4Q8wu7sdPQtO7vX+4kMUc4cP/T4SV3
+	 6ZArasH4Tn1ufWJdXJDrmUUEm3lL+yEB/P7BetqGGGYji2gYJKwQO0Eg/3d+Q9L7vX4aa
+	 EdXPsty96lfxkM6iNc+IjOSnNbB7vU9Zb/+5POuQQteRWfsQ57A+gCt7Ip6nNgR2VLzZe
+	 uR6wjJuDnusawcYLLHobtTVMVOrY95SfGOnAhx7MWARxEVK/w/yLsVMzbZ1+sw+LTzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nTK+pv4kgiz19HANioQHjs6XXo3BrFTlLZJjBHBoN6Y=;
-	b=g1D38nKshU+TbqrL2+uY1gJyzrQFEi6WapKLv3wPSgdQbYNH/HsGhyGP5j0x37ShSONx
-	 no8O1woC9c4/FcEqQB9saMMOW8pXx7/zo9rYC6mTYWwMV7tyFwyeimv1CJ2EdnVu3enmH
-	 mTTPrPaR7DWClgd34JtPOdhs/RjJZa3/oZD0BYnEH4oI138YVrlpfR9N2fWo8EgsmmkqV
-	 FZMb659HpQrfmiCG43kMKyeiDX03ejUfusOoy2pTzssyRCgJF5dVf19BgnZ0qhf+biuPV
-	 1DXYSDO/58zAUtUunjKZu2UHTpJP9lL9l6QlxCpXkSlMmA3HL+FDauKBzYBxJ0qJuBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059930;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Scanned-By;
+	bh=HR/vHNPADUaxEggWIOJ6cweEcMewwNA6D0o2H0rXH3c=;
+	b=h1okJLzwsnJW4o6gz3cNYr4aGR0ugc9yYJBPMFppC5cn/AG4MACXopebAZAnQ3RyDCDx
+	 cVCsDd7nZ9SGLx+UWSbR2KATDvWI1GWMGvI9qjeH3p1F+b4yJ5mKnURBqI1i00tmaFHpk
+	 GJaGigPCkVHW7Pvp306AYW9X5IjStcRAIVOipFTq1vqxa0LxykEdGBo/Oa8vAP9hFkud1
+	 p325KfyvdDfvLdcsowvAjRETwnPZI4LJyKXGOnvdfTkmNZhM4qNopKNo5foWS0ZOlpokP
+	 j8fT0WjEzDdE2twmWv1YAE9o+dJ9Q3Jjx1NYAH86kcmWt+FngU6SpHmzsusXQSSnR5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVdE7hjm;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KQicTYRV;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37A7606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37A7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BDE606A333
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BDE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVdE7hjm
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-862b9c2e78aso5830159a34.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:32:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796059925; x=1796664725; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nTK+pv4kgiz19HANioQHjs6XXo3BrFTlLZJjBHBoN6Y=;
-        b=KVdE7hjmH/SWisRd1tcfGCTbmg82YeUfWAI1siYwmTrgno79OryjCwl6BIuTRg4K7s
-         woHa/FmLkUNwGCB0kPE9x7tL4eETMm9MxqOxmDePG9ZYcO7WCQ4JztuT/F6cisylyKQt
-         CrfZYmPp1iSqFI53PsUER22EW0ZMfKmjJsbVnPW0I/d/7MEs8UjyZMIipvhucdE11gLx
-         Hs6tz6lMoOGogU9VwEOT26nVIDS4JSITzPl2Kbuysv3KPjkDA5gLqFXefgIWGely3ckf
-         w4CHpJUx7b2nxX28Mv68cl/aULgCb3PqqcVLElwqZP07mnDwZnDZUSGJZrLn1fUPA/cL
-         49Yg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059925; x=1796664725;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nTK+pv4kgiz19HANioQHjs6XXo3BrFTlLZJjBHBoN6Y=;
-        b=vORWCuEhz06W3viGp2fD4rNT+mPDy1G0pD3NelPdM0AePVv3lbeLNv51uOfYMsXd5P
-         Y5I++dvk48Tp/w2FAMHbHnxNvalj0fzgxQsr8y+XVFNQcspT5YVVmK1kp9YQGisSTIPq
-         i5EuVHmxEWEtSBTY+qfEb81h6kN3W9oJrqAbcGFd6SU5ewGljTfYABSbHCnlwU5otRkc
-         Nd2XHcbukMRKkh2JHrvbeoQl/XEry5T+f/b52lH7cdzOpE7yh+x1XBk07NyrgAZ6TALz
-         VJorJPqs5MvDBpAAGKLYZS+F18xLNUwguC8Ojc5q7OiPJhyyx6f3mKDG7Uk3HPwY8ivx
-         O40g==
-X-Forwarded-Encrypted: i=1; AL+hErHlo8+WmCAb+vReU3GqvbWaotU+Irz1jvfJnSl/IZj6fwdUfeQy5jKg/Fj5BVK/WkeC+hx1F9za8NIsjcM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/iehFx9zYPaz0hrwLl40FGC6/vP9ZFyjZMgFaP4IRZR8S8P5I/
-	Q4Lt+4hJmlx3rcielRjh/IrWt8CwH46uuzGDD0s2G/S2gJEoZxJaP1Bb
-X-Gm-Gg: AZFdTZcnnXNuFkN8nzYhlYCJ1ve/e94rD2lIUCDPciXMYWRVtuOyFeIfNFR+3HbAsu/
-	P6vD/+d4dY83zuDiEEta5fR53X987QQxCYlXEHv7Jbf9efTjyjpLGd+C59K+GOFiMJKQPvjBdTb
-	P82sm99fIoHVgiu15hmN+KliF1wWzdf5q6lg9ziXwXtlPfG4bUQiha0qEbt+CLcVbk8uZxfSsEz
-	sK9qrjxdHTVBa6EKu0KmOWf7iQs77CiqVIKRtjLa8tjGT8QPmupwWg16fyyJUshEkWWWISyiX/c
-	2wZueEU7BhFmwNyUVWbfCVB56E8cv25SEe3BVMLbkgSkhu9KhE7UO87F+EmxZ4nCYjcyLudtUUp
-	VMyXUErxfmLSrNk1O3TBo6phLOJ9SJ9a7FjHn3aduvZAXkRtuNbyDFmFi4kUF99+JZoPis9gksv
-	S4iK54QL0NpKWQ4VJ+TH6yqrKSS7N5YgUblqPi9X30cI342gFu9eSG1L9mz1iXkA0r3wpnhh29S
-	LrngT+Z9lXmAlhBTZql8H8KRNMpHE3cd2RrVxWEywU99UnApUxMcM5Wpq0BperpjE/qA0nwmK8P
-	SjVBzSuHoOgdmVNB5dJ+rfyQDmExKAu2Zhgk2qEbFW95ueDC33f8YAkhvtrrgSNtAvPJrREQngV
-	zKAaeGu3QWHHGJyUwB0xweoTl4AdGlNoOpZT7E7VyvqD93k2GjNGxCwtcRn40bY7yFOtqsdJY9c
-	ouW/EkE+lZmkWm8UjmW1fzLUhVsnrqwXK2hTjIynncUugVm4urviwKBzSmZld6MfqxtsXpzYr0I
-	oSuHE7/H18J00YhaFNAa35AMB9pCY4hV3LDzlw8EL45
-X-Received: by 2002:a05:6808:23c2:b0:53c:8f0e:ee3e with SMTP id 5614622812f47-57a0b34690bmr36084939b6e.36.1796059924721;
-        Mon, 30 Nov 2026 09:32:04 -0800 (PST)
-Received: from LRMS.tailf8556c.ts.net ([2600:4041:5046:1a00:5f0:920a:34f6:405b])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b0b10sm303355526d6.10.2026.11.30.09.32.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 09:32:04 -0800 (PST)
-From: Jesse Casco <jesse.casco@gmail.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Thara Gopinath <thara.gopinath@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Stanimir Varbanov <svarbanov@mm-sol.com>,
-	Eneas U de Queiroz <cotequeiroz@gmail.com>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Demi Marie Obenour <demiobenour@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Abel Vesa <abelvesa@kernel.org>,
-	linux-crypto@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	brgl@kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v13] crypto: qce - split the crypto driver into core and crypto parts
-Date: Mon, 30 Nov 2026 12:32:03 -0500
-Message-ID: <20261130173203.84058-1-jesse.casco@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261127-qce-fix-self-tests-v13-1-80b601792901@oss.qualcomm.com>
-References: <20261127-qce-fix-self-tests-v13-1-80b601792901@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KQicTYRV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796059928;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HR/vHNPADUaxEggWIOJ6cweEcMewwNA6D0o2H0rXH3c=;
+	b=KQicTYRV26ca/NJH9FLvUw0izTGNN8Oky17amhqt8TVfN6Xy4ne/gT0fVvTkfvBZ+FgUwQ
+	5Bi43+fEm2P/gcXOxS+SYGJGFhHEblOItx6nEW8HHnWF+r1SRXXD0pW+AWu0rK76DY6Fjf
+	OcOGQsggokZM65aub9P+MAD1/JcBYME=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-115-S0HeVWKDOyq-GgJehMUH9A-1; Mon,
+ 30 Nov 2026 17:32:04 +0000
+X-MC-Unique: S0HeVWKDOyq-GgJehMUH9A-1
+X-Mimecast-MFC-AGG-ID: S0HeVWKDOyq-GgJehMUH9A_1796059923
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B89321955F2F;
+	Mon, 30 Nov 2026 17:32:02 +0000 (UTC)
+Received: from [100.91.18.181] (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 8111A195604C;
+	Mon, 30 Nov 2026 17:32:01 +0000 (UTC)
+Message-ID: <60a1d3b0-f45c-436f-922c-ed6dd3e440ac@redhat.com>
+Date: Mon, 30 Nov 2026 12:32:00 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,10 +71,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/4] cgroup/cpuset: Skip the sched domain attribute
+ allocation on v2
+To: Chuyi Zhou <zhouchuyi@bytedance.com>, tj@kernel.org, hannes@cmpxchg.org,
+ mkoutny@suse.com, ridong.chen@linux.dev
+Cc: linux-kernel@vger.kernel.org
+References: <cover.1796039668.git.zhouchuyi@bytedance.com>
+ <5033dad1379435bbc1aa1610245df178b264a278.1796039668.git.zhouchuyi@bytedance.com>
+Content-Language: en-US
+From: Waiman Long <longman@redhat.com>
+In-Reply-To: <5033dad1379435bbc1aa1610245df178b264a278.1796039668.git.zhouchuyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Tested on an ASUS Zenbook A16 (Glymur), backported to 7.3.6, with
-CRYPTO_DEV_QCE off: qce-core binds, the interconnect sync_state
-completes, and s2idle still reaches full CX/DDR collapse.
+On 11/30/26 7:04 AM, Chuyi Zhou wrote:
+> Cgroup v2 cpusets use the default scheduling domain attributes for every
+> partition. The scheduler treats a NULL attribute pointer as the default
+> both when matching existing domains and when building new ones.
+>
+> generate_sched_domains() allocates an attribute array for v2 and fills
+> each entry with SD_ATTR_INIT, even in the single-partition case.
+>
+> Return NULL for the v2 attributes. For N > 0 partitions, this saves one
+> memory allocation and N attribute initializations per rebuild.
+>
+> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+> ---
+>   kernel/cgroup/cpuset.c | 21 +++++++--------------
+>   1 file changed, 7 insertions(+), 14 deletions(-)
+>
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 45c6a2c99f20..23348b6b40f6 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+> @@ -868,7 +868,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
+>   	struct cpuset **csa;	/* array of all cpuset ptrs */
+>   	int i, j;		/* indices for partition finding loops */
+>   	cpumask_var_t *doms;	/* resulting partition; i.e. sched domains */
+> -	struct sched_domain_attr *dattr;  /* attributes for custom domains */
+>   	int ndoms = 0;		/* number of sched domains in result */
+>   	struct cgroup_subsys_state *pos_css;
+>   
+> @@ -876,7 +875,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
+>   		return cpuset1_generate_sched_domains(domains, attributes);
+>   
+>   	doms = NULL;
+> -	dattr = NULL;
+>   	csa = NULL;
+>   
+>   	/* Special case for the 99% of systems with one, full, sched domain */
+> @@ -927,15 +925,8 @@ static int generate_sched_domains(cpumask_var_t **domains,
+>   		goto done;
+>   
+>   	/*
+> -	 * The rest of the code, including the scheduler, can deal with
+> -	 * dattr==NULL case. No need to abort if alloc fails.
+> -	 */
+> -	dattr = kmalloc_objs(struct sched_domain_attr, ndoms);
+> -
+> -	/*
+> -	 * Cgroup v2 doesn't support domain attributes, just set all of them
+> -	 * to SD_ATTR_INIT. Also non-isolating partition root CPUs are a
+> -	 * subset of HK_TYPE_DOMAIN_BOOT housekeeping CPUs.
+> +	 * Non-isolating child partition root CPUs are a subset of
+> +	 * HK_TYPE_DOMAIN_BOOT housekeeping CPUs.
+>   	 */
+>   	for (i = 0; i < ndoms; i++) {
+>   		/*
+> @@ -947,8 +938,6 @@ static int generate_sched_domains(cpumask_var_t **domains,
+>   				    housekeeping_cpumask(HK_TYPE_DOMAIN_BOOT));
+>   		else
+>   			cpumask_copy(doms[i], csa[i]->effective_cpus);
+> -		if (dattr)
+> -			dattr[i] = SD_ATTR_INIT;
+>   	}
+>   
+>   done:
+> @@ -961,8 +950,12 @@ static int generate_sched_domains(cpumask_var_t **domains,
+>   	if (doms == NULL)
+>   		ndoms = 1;
+>   
+> +	/*
+> +	 * Cgroup v2 uses the default domain attributes. The scheduler treats
+> +	 * a NULL attribute array as SD_ATTR_INIT for every partition.
+> +	 */
+>   	*domains    = doms;
+> -	*attributes = dattr;
+> +	*attributes = NULL;
+>   	return ndoms;
+>   }
+>   
 
-Tested-by: Jesse Casco <jesse.casco@gmail.com> # ASUS Zenbook A16 (UX3607OA)
+The cpuset code is usually considered a slow path and so we don't pay 
+too much attention on performance. It looks like we will have to pay a 
+bit more attention going forward.
+
+The code looks good to me.
+
+Reviewed-by: Waiman Long <longman@redhat.com>
+
