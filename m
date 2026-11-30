@@ -1,109 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068823;
-	b=S285TigrSrzC3eoWYtqREWOrjl/+RFFJ47wB/8wUeaqF7VrZxBrnpDpRlcaoFhcUsSM3
-	 u1aW3LQx9EtQNOi/OiP9/KJhRMH5lgnIoRn4T6iSxZiDOyovWoDZVW++QR6iHw/NL51MU
-	 BL5cEhmzZoVSMrNgohZle8z+/p/c9hBmCL2xZeSxbRWY0XDGPhfSp3F9NrdZ2G3ICqbW+
-	 1PpwSBoN7NeSiHCSTriV4llvqV7tI0pekn9F0enjBzPLUeIlFviKKG518Yr7st/hCw2tr
-	 n+9rj2H+egO3x215lQ71jkE73lqlBjqBzM0dH3cZyFbvkCGr04lP7BT+wPEBqlgdC7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=x/2jyYaRj+IB7Olc3HMooLDmYcBI6yiZNNi3XjXMobw=;
-	b=UOYursYSiCqRsF+jKkWKFG6LHV5xccqpBFWwVquHjDXkbLTS7JvCi1hZmS7B1SlZZXgx
-	 Q95qda28BZO5SVtLLEWDa3UXbbdsqaJLcuUhiJKIDSIFczcsB/S5Brwct7IGqPFAF3Gpf
-	 XU94Yq1PBPo+vpKsEi0B53Eojl7G2BmlqGWG0bvRkZDVuCGawJGXVap5MtV7oWOIt2q/J
-	 MslijshI2Ei7pRzD9JufzNT7LQGK3CZT1NMGZG7GqbUzovc9aSH2qqPmAT8v6fRCZ8MUh
-	 ssF+NUyE85LXN5B39XmkBToo46YUxL3jqKBXr4gpterANOvLRH3QbBTAKdcZLrq6vVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N8dWykv3;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796068830;
+	b=qtPY/xJ2wGbTJgalgc4JKumFMa9X5hQgvMfVyBKjTqbtcoyVwFzLxsWE/oQqjkAQqb9N
+	 qP8uHS/Tfa5qPs6gnI0DyZxWTqYh+88SqB/rTKr/JBtOvfV2Y1C9FL67pGnfPnX5Jyv/q
+	 Sncm1iNKE+4TTRXJKdPnE8m7zAtpNysKCqRPvi6EjePRf0XzD1VMeHmOtVsLliF0EIpcu
+	 qSxF+KWiE8b+UXis3LpLvHXtslYPBwIFyG7I6F2ijaroyxWjCoDDLocF3miXSqPb6s6ly
+	 pubx07JbXR/FKuvwdtCFdSQCWJwHiB3+y8sD+expV10SY9qLtpAhZ/sH0cb9SkWxjwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068830;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hXTQgqDns7jifSHgUulnMayudkBhuXbJHvTESTYO4KI=;
+	b=OffRKbPhW5Jdfy4YJXz0BBsDTdJnTlYNDl9L3NatpkXIKnG/PqEYkpySfUJcOxEb/vru
+	 PN1SH5zdmGm6b0YgWLOS+4CqlpmkuzqAQ2GWEkWxncTcMgdhVkJetEvivlOD0Z+Wr34rD
+	 voLPHY2tf5aSRUsw4R7olZjlcTrnjg6XTDrjx/lRkfzTdxwY5miW9lzrK9+SMelwj23lF
+	 miwCMIP77ADtArPXPjTdq2Z/MaRf8A9THYDu8jRWSLtIOh3X7mDWl8PtekPD5FzE505s2
+	 Tsuo4z9FE3E/1URR5/TY6V/wjRsbYCcAHKIUDKKDb1z1nWcGK+2c/lssNIZ6HeF8VhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="OywEWQr/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.48
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012048.outbound.protection.outlook.com [52.101.48.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC03606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC03606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C7A606A320;
+	Mon, 30 Nov 2026 20:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C7A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N8dWykv3
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a3c08d6928so16571728c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:00:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796068822; x=1796673622; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x/2jyYaRj+IB7Olc3HMooLDmYcBI6yiZNNi3XjXMobw=;
-        b=N8dWykv3ODq3o6t/ZNYoRyB8Xeq/eZiBr+cHlCp4cMEJqjFsu0BgjobKWjry0wipbH
-         Pwu0QKtfnQnE3aQ/He6OpEEBiLKqkYjfV/gHFDM5nyDJX6of/5OC/3jyKdquGmcrG7K2
-         ocnryMFNXzqVe5I+t1dto6daxIGMlp1UXmZKo9jj7pUVjDcI/0rwJ/+Pvt1rLaVCWAbG
-         ukCFZgE/MzqOEivCI50Rj7XPy6NznV622CWTSOMfYK12cjUX4lVzb1pBumqcofcPMCK+
-         W5d+n9UZBS/VKHH0K8JTNKhEkDDSlf2677TbVEG2YQ6tun4wve3tLr56cH7Owg16eN6j
-         W0Jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796068822; x=1796673622;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x/2jyYaRj+IB7Olc3HMooLDmYcBI6yiZNNi3XjXMobw=;
-        b=HektcqgU1A0ATkHg4HMv8YKIRO4kk+2RtF6GoVdmO+jzbQm5h8ePPJhPcn+r2MR3r2
-         Q33fibRoMZe+opTGdFn8i6i+Wte4x8ioQFGWPWX1AJ9x78MYTODW8YdabnfCdyHnvQVH
-         BWeKMGKfxiYIYiaegbxKDxDyyZNP2baYb7uzM+GWLVLhXxR0m3CcBOgu8HBzUkulAcwg
-         SppkUth6q3e5dfuNZot3JtuLdwL++0L79BknaFFDUtP5p+tTgtT0Q+DvS9fAaLbRuDTE
-         t2An3O3cKHR7efaIvwXokr7F0XWDYOhU8e7+oHMfTCvt6iHjUIBNtGkmMBQXDsuCJyC6
-         5uZA==
-X-Forwarded-Encrypted: i=1; AL+hErF5P2pG8YoUc6td7Z2HP7LhvqOP09QGLYEi/I4qac+2Ju/BPqM7Y7b81Cxmv9wGNyzmPL22f+7Djo6bAh4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Y8sskxYfDKDDsnypq29dJrm6FQ20o+umYN1x/xmU8oY+Uty+X
-	LDOlmOSLk2gPIbPew+OTuiPjx56j/U9Rv9UCnn6xSzwCTrzqTLUcA4Od
-X-Gm-Gg: AZFdTZfuzkNH9AxKs9NEDTNqNT8N4mu4FymsHnKqVuSi9NVi+H14+ffF5s57+uY18gn
-	5ked46lJ4PETt0RmZp/yBQq3eYBO/5eQ7qi4zH5vvDSp26cVbfu/iTjbmgLFKFD8BITUkk5G0pX
-	Mjeq7xQPHyBY1bo1Do6/9hyc+w8vOfIEZ/A3j4MxGlEw5/x3IC5IoUNvqh8+FiKP5YYQwhvEs0O
-	19fdjnDQQjr3tFQc/6LIq4x/zmKLs03tA0Z2zLBQ74xiw8OZTl4eNJoOgB3/4T4k5MEMCAZTxFl
-	svWmawoQ2GliH2U4bM0Rx3ggL1b1obcitDrTZ69YyH6smQLZ6mkSsfKKXMk3cXhKzvuYlFAgxqV
-	oU3SOvAXc5QCuFxJoMkSQw/h+zRbyzlWNjgDl4mAKwYTVb0G5rTQvT1pY9kp1kqAdCmjUrNhQxg
-	8/OsJjAJopRQZHtZr+6lODBq1NqAL1uwXC4ANRbbWM1I/+CFMLob0iSUCHAuFtHFK3TJzt3H/6m
-	sH6stcngFvAkSbtL/8QOw2naZ7FBodpZQzmSYlH+BFIMKqxmGx+YT6HtBQ+Wt+43UCUlAg+oCdG
-	9xE+eHdwgWtcW1u/FBaV2ZlsJcp867mOfFQ=
-X-Received: by 2002:a05:701b:450f:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b56f87ae7cmr25753341c88.16.1796068821479;
-        Mon, 30 Nov 2026 12:00:21 -0800 (PST)
-Received: from localhost ([2409:4071:4e9b:468:fff3:802a:1894:6274])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5569bffd2sm74666009c88.0.2026.11.30.12.00.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 12:00:20 -0800 (PST)
-Date: Tue, 1 Dec 2026 01:30:16 +0530
-From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dan Williams <djbw@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Breno Leitao <leitao@debian.org>, Ira Weiny <iweiny@kernel.org>,
-	Li Ming <ming.li@zohomail.com>, Richard Cheng <icheng@nvidia.com>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
-	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org, David Hildenbrand <david@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Kiryl Shutsemau <kas@kernel.org>, Harry Yoo <harry@kernel.org>
-Subject: Re: [RFC PATCH 0/5] cxl, mm: Keep device-reported poison out of the
- page allocator
-Message-ID: <aw3V0ComgMyGq61F@acer-nitro-anv15-41>
-References: <20261010162017.62506-1-shaikhkamal2012@gmail.com>
- <20261016214206.1dc8484a@jic23-hlaptop>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=OywEWQr/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g/tjEYRWiORuoU4l+k1wjIBQV7yij4XVow+UKMvRY73UPgzUNXYSu9VFIfo+8nWvOlevndHBFhgj9QywcdBtB0TQH2Fcsi2hK65xwaX851BMokrxxwthRv53urZ4rOeIgqCXJqRfaKhIq2lY4RUOsO/BdbecstvxavQVZ6yB5oLmSDQZ4Ke3QMcnGfNK3Xsgjf1Cull76e0igrhtC+vyaT7kdLYvs0w1CIl28r9Vkymi1pfZp1v0g3ZusMpV26KYtiUYcellXeoacMGc6cMnISX4jkgqqXSOIuXajMO+C97JiCC1YnngsnxGFfHyMYyzzxlwyddsfqGSWmnlp4xj4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hXTQgqDns7jifSHgUulnMayudkBhuXbJHvTESTYO4KI=;
+ b=L4ugIz8V87TIoEyzztaus2U6KvYPzywoYR0Jh1eIF3d2vHOVNJ6FhD+pzbejsuujQqhsfmc4GAXBDmVbx7vXrws918ol7dPi5cRnj/dXAU3Lx1gMlfzlrJat6KA3/D/oWEyXhSWEts7gZINtdmTgarUhcNuca3ytnIvlfx3F16GbwQgkSSr2TLP1cV2vsUawMsH1+dUwiCXKt2r+smSkmpmrP2/ch3LegN7RIXtZnxR67pHkgpg3bVLIdjiLlpfT2Tvw5KUzg7rkI+A5jV0Ykv5XTzdH4Bqe03UOMlDdlakXAj/xMRGyE0EfKTPXXNVMbYD1bM/I37hDhNl64/Wqrw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hXTQgqDns7jifSHgUulnMayudkBhuXbJHvTESTYO4KI=;
+ b=OywEWQr/QgPIVVlG45MjI1+AgGaSwQhT5lIoJmvXkyl2Hi2Xh0FbNr3dusicFk2aUVrKHBxL1qsMFCI1PFlTNlhYubJ9yAAomw8iXfWiRycxzjifCJKDnNNF5i1DJb9G9xtF6pXprmBu4t7/siF4oMBGTTAEjHElNa8SOAYelzV09vyLYqdwJJGNxw3yJWbN0e76rQAUoqDD1SWdYbgDMQoNZRIwV7bTFJEmWP/CRZqt2kCRBeyAydJbYX48w/qIRsKzk/CAc6nMc9v30PCIQDRqoJhE0pmfw/QmysCVZDAZKBgNNtqBCFuvC+nZCTAydfj+8h+T7Wb3WMdQ/Kkr1w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by DS4PR12MB9636.namprd12.prod.outlook.com
+ (2603:10b6:8:27f::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 20:00:24 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 20:00:23 +0000
+Date: Mon, 30 Nov 2026 16:00:22 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Pranjal Shrivastava <praan@google.com>
+Cc: Danny Gonzalez <digonzal@google.com>,
+	Bjorn Helgaas <bhelgaas@google.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Kevin Tian <kevin.tian@intel.com>, decot@google.com,
+	sheenamo@google.com, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, skhawaja@google.com,
+	dmatlack@google.com
+Subject: Re: [PATCH v3 0/2] PCI/ATS: Disable ATS when ACS TB is set upstream
+Message-ID: <20261130200022.GX114472@nvidia.com>
+References: <20261120002311.394649-1-digonzal@google.com>
+ <aw2I5deMbjmUbs2G@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw2I5deMbjmUbs2G@google.com>
+X-ClientProxiedBy: YT3PR01CA0023.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:86::28) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,176 +105,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261016214206.1dc8484a@jic23-hlaptop>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS4PR12MB9636:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4b8b6418-edd4-4b6f-ed7b-08df4f1c9205
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|5023799004|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261022105027099003|261028144727099003|261021135927099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	VaY/55ZQYm7jMqiOrVVCgQWz3/yKCEmeW0K23FoziRPQp7CdgioPuXNBvWXVJlmYhJWb1qAmEltHf7o2uYqdUFtFhDFSh4FdqZe+Lgm5RGNsyxx2lzMdb8WD5Y2hni7GBbSQM4V8hk5pvpQt1XZqyKLBdy+Zwto2pyoIcWDGV5l8M8/dn72J+JGNh0WptywnWubdhdLAMUu/xUs6oA0esOYScFIDpLfldLsFWrdw3GDZICQZCQU/EQzWJYbf9Q2HjksF3BQLHkDv3SFAD/PeP95VShsZ1sOSUXr1LaRDAnjMN8it5Z7q7qMOlmitEK7BdGUlNPBXdIK9kR5ZKnN9XR/6a61ljHQoxT1NEC6MA6xHji5tp+F5ivaN60qgxArn7iIIs+TnC2xhRuxr8xO9xsfevSXOpGEAt4UaJ5t+68EAtQpBzRbSixYNurtahk+xJxARuxY9J0V7nhY9X/C5mZCyBMRu4dTelzfjeMMI6HEq7z6gzHY6Oo6Z/Pho2uaUqlr7ysfIsqKC0rNXQYjHANm59hA2PKnMuyYLL7JBbxogEyQMbLWDegiZxwX8IPBDrigRHpeZ6woGPYFe4htpQMHlbgYA5lfXwI2Z0yAOpXCrE/67T5A7xdgd7usyZ4JMd7/1KFkglI3AtR5bMEPMk+ZoqBRc4eUmA+dk6x+1QOk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021135927099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hYQc3qgugLeGqVKNTt/jjqN8oVXM9sL/n+K0oJlCwd6Z2Ju/pUpbs8MO5t9V?=
+ =?us-ascii?Q?4hI5MmnbvP39ipWqnk0qcF9L1jM76/x2dHIO11/mwoaB9TkyRCjnMLVzNCES?=
+ =?us-ascii?Q?EZ8IkKYlYLK6vzfySO5spgs8DJn9KE8zEV4FPzZdyDGHI8p9t8AlCjAgwvBI?=
+ =?us-ascii?Q?2IbCXu1nnPCkretyC7R3FxNId9ooE0W8gNB0SfwD8XyVLynlOKmKMkZ8Ag80?=
+ =?us-ascii?Q?/tMMQd8+WoBge3cb9pLk9c4RLpSqRfgEGZPHxajpRjEB50GBglUyEbEyszro?=
+ =?us-ascii?Q?qlRC2pybkxJFgsuGxhvsc5ZPtQf2/ASyxWS7MYe+qzPrWVJiHAiXOb4K4MFp?=
+ =?us-ascii?Q?5T3g+W46C1J3U0uVF7Hrr2o35iqIKH4Zk2sKa/x66sRE9zO06Cern/yQf5JL?=
+ =?us-ascii?Q?aTRN8kdSQ41Bv5iqvxJatRXm7XVpTDPvQbvXHXICrZMzys59jdkQth6QdVvU?=
+ =?us-ascii?Q?hdriPgzUqszup4kQmuRcnP+5jhOTTxYFrb9M8MJqAmQ5PrrG/rJvLf13Z4mh?=
+ =?us-ascii?Q?xU81aswlRF0YYch48/6sIw7nT7B2hmYpCHt0jR4+0W7XGzdn8Dq9gI6CNmlO?=
+ =?us-ascii?Q?su78eIbrStR1Dprt33CqEt8rqj98L5t7LA2U7m/45GVzWK9cqGKy6Yc1mdG7?=
+ =?us-ascii?Q?/aPxI1FCVIY+jopuBZTgLKD1dgdQ11kLJCmOqMauEhXu5gnyyFUz3XUIZ8MR?=
+ =?us-ascii?Q?KlblxfZIe/8QJJdC01KKWrYHqZUA0W+1nlUeKmM/8Vs4Y/y3E6drYNaBV+6w?=
+ =?us-ascii?Q?sRzDE46yXOIfzC0WN/+w02xfZkvjxX+DDz9feKLsl1qkpfMW/0IUwJMDwMaA?=
+ =?us-ascii?Q?VXaR2KJrCPQlxJK5Qz1UQYW75NQKviTBZCrx52AfFD3cQYW/RXSkJw7LDQgb?=
+ =?us-ascii?Q?6EuIXPtP3g2HgXsAXIFzIAQf7IiJU3f2L8TnI0FGOML6raNsvvwhkwLl8kCX?=
+ =?us-ascii?Q?mtFU8tVBf0z4Vum5YTd1jQl6Lsfse/vBtHlU8boPGfmZ1+vtBkLUjbncBovk?=
+ =?us-ascii?Q?gOmwQuzX3JJ4VgTMVLDLpw3NAXs4HPz7WUdrtdKzzQUXG+xz66Dt4t6JOMkt?=
+ =?us-ascii?Q?CPFA2smgbqdp3ECepRYxDoRHSKUX4MhIOby85gpYWsQ0kR/XEsB1o9hjdc0z?=
+ =?us-ascii?Q?K9vW0qBuEcY2cqnd3zazHOxR5RYr5MpMcU4tLgQe/ocNZhgFbRsu0+0onxat?=
+ =?us-ascii?Q?FOQ7tpIXXGLau3FpiRYve5IkEGdazRcfYx4syj77S4/vUWLwohBElduUgcEy?=
+ =?us-ascii?Q?3j68lv3g35MpqRbYZsuAMgbBs4+cD+5EXXEfz+/vbN0d0DrRnZpg5h0GnDcQ?=
+ =?us-ascii?Q?tyWpc2SnUmL7TZZdsXbrdTC6MDpWRIbIfm5iarnJCShK3RdBnWGFs4hKkoP2?=
+ =?us-ascii?Q?hmH2A6S4JgpE6hNwpDTwPoyYNSmouP0898d5KWbN15dx6C80oABkijMUrqns?=
+ =?us-ascii?Q?VJARjbF+hZWe8mVMsDyIcVGsxKkQ4K3aBSSxrLRjKUx48OzJACrxVGuzhf96?=
+ =?us-ascii?Q?BHM4xJU0IjbKzPCIJic/rTbrDCOB1EhG+/pPbkIxlAFAFqop/YSw09V1lMYj?=
+ =?us-ascii?Q?Hz1wbXSaupwmINOfTKWkjY1+CPhla0sJsaTSWP2VdVLSECWiXi9QPOKvRJXD?=
+ =?us-ascii?Q?TY2bUpZdLUQRp51J7JGH7nZhGVb5pLv7jmJgO50fSg7nsBsLvLgRRW+JR4i0?=
+ =?us-ascii?Q?e5DMNzqUktQkPrfw+aOXOInKfx7gwmnBl8H7Znu8yPfniKbd?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4b8b6418-edd4-4b6f-ed7b-08df4f1c9205
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:00:23.8388
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: H3CpZ3pCxDSPHmZ6o77V8kdLN5eElwRb3074Ql7IUn07F4Kptilyh3xmTNGCmG8Z
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9636
 
-On Fri, Oct 16, 2026 at 09:42:06PM +0100, Jonathan Cameron wrote:
-> On Sat, 10 Oct 2026 21:50:08 +0530
-> Shaikh Kamaluddin <shaikhkamal2012@gmail.com> wrote:
+On Mon, Nov 30, 2026 at 02:32:05PM +0000, Pranjal Shrivastava wrote:
+> On Fri, Nov 20, 2026 at 12:23:09AM +0000, Danny Gonzalez wrote:
 > 
-> > A CXL memory device keeps its own poison list: the DPAs it knows to be
-> > bad. The list lives on the device, so it survives a host reboot, a power
-> > cycle, and moving the device to another host.
+> Hi Danny,
 > 
-> That is a bit too general + needs backing with specific spec references.
-> I'm not sure for instance if there are any guarantees around poison
-> lists for volatile as some errors detected by local ECC will be intermittent
-> anyway.
+> > This series disables ATS on endpoints when an upstream bridge has ACS
+> > Translation Blocking (PCI_ACS_TB) enabled, preventing ACS Violations on
+> > translated DMA requests.
+> > 
 > 
-> I may have forgotten it but I don't recall the CXL spec talking at all
-> about any long term tracking of errors in volatile memory across power
-> cycles.  There are interfaces to test memory to detect stuck bits but
-> I don't think there is any requirement to run them at device boot (and
-> we haven't enabled them in linux yet as on demand things).
->
-
-Hi Jonathan,
-
-
-Agreed; I conflated the device's poison list with persistence of its
-records. CXL 4.0 Section 8.2.10.9.4.1 requires Get Poison List to return
-currently known poisoned locations. Its reference to volatile and
-persistent partitions concerns the DPA range being queried; it does
-not guarantee that poison records survive a power cycle.
-
-For v2, I will say that the series queries each participating decoder
-at region probe and withholds pages covered by records returned then.
-I will remove the claims about survival across power cycles and device
-migration.
-
+> +David, Sami
 > 
-> > 
-> > Linux reads that list only when user space writes trigger_poison_list.
-> > Nothing reads it when a region is assembled, so with a device that
-> > already has poison:
-> > 
-> >   1. the RAM region is assembled and dax/kmem onlines it;
-> >   2. every frame enters the buddy allocator, including the ones the
-> >      device would have named had anyone asked;
-> >   3. a task is handed one and reads it: machine check, memory_failure(),
-> >      SIGBUS.
-> > 
-> > This series reads the poison list at region probe, before the range is
-> > onlined, and keeps the frames it covers out of the allocator. Nothing is
-> > unmapped or signalled, and no runtime path changes: the frames never
-> > enter the allocator, so this is not forwarding latent poison to
-> > memory_failure().
-> > 
-> > Dependency
-> > ==========
-> > 
-> > This is built on Breno Leitao's hwpoison series [1], which keeps frames
-> > poisoned before a kexec out of the next kernel's allocator. The approach
-> > here, withholding frames as they are onlined rather than taking them
-> > back out later, follows [1]. [1] hooks __free_pages_core(), splits a
-> > block around its bad frames, and marks them with hwpoison_boot_page().
-> > Patch 4 adds a second source to that hook.
-> > 
-> > The two cover different cases. [1] records frames in a bitmap spanning
-> > the RAM the EFI memory map describes. Memory hot-added after boot sits
-> > outside it, and CXL region memory is hot-added after boot. [1] also
-> > carries its record across kexec only, while the device's list survives
-> > reboot and migration.
+> I'd like to discuss a tangential problem here.
 > 
-> The CXL region - may be hot added after boot.  Whilst I like that model,
-> on many existing systems the CXL subsystem is just identifying what
-> was already there.
->
-
-Agreed. If firmware marks the range EFI_MEMORY_SP, the CXL driver
-assembles the region and dax/kmem adds it, so it goes through this path.
-If firmware hands it over as normal RAM, it is already online before the
-driver can read the list, and this series doesn't cover that. v2 will say
-so.
-
-> > 
-> > Applies on next-20260908 plus [1] v5. The num_poisoned_pages_inc()
-> > change agreed for v6 [2] does not touch these patches. Patches 1, 2 and
-> > 5 touch only drivers/cxl; patches 3 and 4 touch mm.
-> > 
-> > Design
-> > ======
-> > 
-> > Which records are withheld. A corrected error never reaches the poison
-> > list, so every record is uncorrectable. Only records with source
-> > Internal, a failure of the device's own media, are withheld. External
-> > poison was written by the host into healthy media and a rewrite recovers
-> > it; Injected poison comes from the Inject Poison test command. Withholding
-> > either would make a recoverable state permanent.
+> AFAIU, today nothing checks the upstream ports' TB before enabling ATS,
+> so once TB is set, every Translation Request and Translated TLP from the
+> endpoint is blocked as an ACS Violation. TB can legitimately be set by
+> firmware or by "pci=config_acs=" in the current kernel, hence ATS
+> enablement has to respect it regardless, and I agree with checking it.
 > 
-> At best a detection of an ECC error in local media is a hint that it
-> might not be cleared by a suitable full cache line write.
+> However, a case where we kexec (not Live Update) into a new kernel looks
+> like a separate problem though: the previous kernel set TB (e.g. it 
+> booted with pci=noats, which makes pci_std_enable_acs() set it), 
+> and since pci_enable_acs() keeps existing bits, the next kernel inherits
+> it and can't tell it apart from a firmware setting. I don't think a 
+> plain (non Live Update) kexec should hand its ACS policy to the next 
+> kernel. 
 > 
+> I'm wondering it the outgoing kernel should restore the ACS control it
+> found at boot when shutting down for kexec? That might need
+> pci_enable_acs() to remember the value it found, but then the next
+> kernel would start from the firmware's settings, as on a cold boot.
 
-Agreed. I overstated what Source=Internal means: it identifies the
-origin of the poison, not a permanently failed location. This RFC
-withholds a currently reported poisoned page before onlining, but
-does not test whether a full cache-line write can recover it.
+I think kexec without live update is fine to consider the predecessor
+kernel "firwmare" and inherent the ACS settings.. This seems so niche
+I wouldn't invest any code in trying to do anything about it at least.
 
-I will correct that description in v2. Recovering such a frame (write a
-full cache line, read it back, and if the data is intact give the frame
-to the allocator again) would be a separate follow-up, not part of this
-series. Is that acceptable, or do you want it in this series?
-
-> > 
-> > No host-side storage. The device is the source of truth and is re-read
-> > on every probe. When a location is repaired (sPPR, sparing, hPPR) the
-> 
-> It might well be repaired just fine by a host write assuming the CPU
-> arch supports clearing poison that way. Ideally we'd poke it some to 
-> find out whether it is recoverable.
-> 
-
-Agreed. A full cache-line write may also repair the location, if the CPU
-architecture supports clearing poison that way. The cover letter lists
-only sPPR, sparing and hPPR as ways a location gets repaired, so I will
-correct that in v2.
-
-This RFC does not do that write or check whether the location recovers.
-Trying the write and reading the location back is the follow-up I
-mentioned in my reply above.
-
-> > device drops it from the list, and the next probe onlines the frame
-> > again. A record persisted by the host could not learn about the repair.
-> > 
-> > Volatile ranges. CXL r3.2 8.2.9.8.4.1:
-> > 
-> >   If the device does not support poison list for volatile ranges and any
-> >   location in the requested list maps to volatile, the device shall
-> >   return Invalid Physical Address.
-> > 
-> > A device that returns it, or that has no Get Poison List at all, is
-> > onlined as today with nothing withheld. This is also the reason for the
-> > RAM -EFAULT tolerance poison_by_decoder() has carried, without a comment,
-> > since f0832a586396 ("cxl/region: Provide region info to the cxl_poison
-> > trace event").
-> > 
-> > Incomplete lists. If the device reports overflow, the host stops at
-> > max_errors with more records pending, or a media scan is in progress,
-> > region probe fails rather than onlining on a partial list.
-> 
-> This bit needs shout more about as you just stopped region probe
-> on regions that previously probed (but would potentially return poison
-> on some memory).  I'd put a Note: Will stop regions probing if poison list
-> has overflowed. right at the top of this cover letter. 
-> 
-> I'm not necessarily against this. I need to think a bit more on the impacts.
-> 
-> Certainly an interesting patch set.
->
-
-Agreed. This changes probe behavior for regions that probed before, and
-I buried it in the Design section. v2 will have this note near the top of
-the cover letter:
-
-    Note: A RAM region that previously probed may now fail to probe
-    if Get Poison List reports overflow or the records cannot be
-    retrieved in full.
-
-Thanks for the review.
-
-
-> > prerequisite-patch-id: a23fe88ab4529b6a6669a991e15cf1631311391c
-> > prerequisite-patch-id: 111c69880ed0e148cdda285896c006e8d1fc98a8
-> 
+Jason
