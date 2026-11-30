@@ -1,44 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796028049;
-	b=hamC6AFL2yZGgXBkh/Dm6iTBCmEV3Bn5Yckiif2Qrumjs0B4p5LBT0rr7wWBnydwC21B
-	 IJepBgTe7k6ON82jb1uVBvfmT3VOhR4iR17O9yVpTYOVlum5k0MGcGoMmXR8LT3x46sIf
-	 oX+Y95yJfVb/O1/9ngVWr+lfBwfKO3PNamDU9LiPL8330Kre7cql3VH8/iGc3HrcL2QlI
-	 gFANakGoy2XHTYZ99rGEEPlo4Ic/l4gWPljSCshts6vAbe4bqN2LI/SR2Bl1ozVdiO9oY
-	 hZlAdpO+/6hKTYd68bRWN7lvOYuVnk+Tcf0Ku6Zq2zamJSUoJBOXytP1vR0kOef8ELQ==
+	t=1796028059;
+	b=A1FKo8bcIb/PK84lnU+2nEP+9e05q+Nm7mbsK5dTHH8ZizC588Sa+Tm0ns+NlNJTTHz6
+	 +2+0jjVkpJabI6eUVFK2/zx3PTKs7mESaMHlECiJ6B9MlfK/GbXXilH1vXHzl/VQ5AI3N
+	 tjjaEynyT/d/+tcG4HNZTNzVJOzg1q+Y8rODZ5bKPCltbvAXaniu781oLGFstHLs/3da5
+	 8M0uSM77AT4NXFAjlJrp8v58ef2pv9KDYkGtC+nonPNKQ48xE795NehLQPFxszi4YsbM6
+	 v1rdSCGEhoi0ayJRm8eXz14QxHzd4ahfWPrv0ql93Ptp5LqSiMQ3LAwN5uo+PehrrkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796028049;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=RFgcZYh9+xSxFVbvcjNtpbZMe4mhIjp4IFjC6haEipg=;
-	b=m7kTrZc9LehseKmNpvS0BgIsmi/6Hrhiyw0F4WbZzR0jAUZCjjiNEB+PcG9sMJsmFiwE
-	 qv9gfvyzTncVf3ejkWsMKW8ONUuCd15hlQZIKjY5HvAzCIqu6VqFfWYa5QqMkG0jngyh5
-	 UpXXEf8y5zpmG1qPJgC52aSTJc4DPOqjswPOR6aUvV4sRHMSNoNTmlJ4/XgxY4vLTKui0
-	 W7zMVr9qRi5oOSHq31wGsHvfXMj+eC7vhmJ1eA/AM1bySKYk9UsMGSDBtQK7Ornr/V46i
-	 40K+HEiAGqA2gVKkZDLGxEmwLSeremh0zqXVxTQlfCwLScg5ptRAp3PnGbVvgT50v2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028059;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PpFPyguzGX7KJ0VmEsVnF41G0UvlYed/BZQ5A3QWsA0=;
+	b=wizPCxULMWBJfXwatiuPMQHajPNM5MBH7XHbftzUHGVhIe0RSCyiiJFQHOpP+kub9v11
+	 VsQwetht+OrnMeoADEBmGeJ1jNlTUfr8vmfOgNJQ4L1QWPx6psv6VitWBkR3r97YUy7kY
+	 iJnKwhC8DZp+YrnRNCX4BDMXAHFZQU5n16Na82cKSMBEHd+UqE/p0iMsu20xHRKe2R28Z
+	 MI8cDS+GfTOUOZrWT7A/94VxbCvNxbM7dYu8100Zvef0Ioy1ocqr1pK5ieTAX+f+16Mam
+	 dSjcRG8CEanMc3YPmN+6CUr1ssOVDVxdQ2MwVQ/akWsCTMiIHMCifPu+3phOxZjvpRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fHenqE8u;
-	arc=none smtp.remote-ip=210.79.60.123
-Received: from mail-m60123.netease.com (mail-m60123.netease.com [210.79.60.123])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=g4sSHI1K;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC18606A32A;
-	Mon, 30 Nov 2026 08:40:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC18606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80922606A685;
+	Mon, 30 Nov 2026 08:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80922606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fHenqE8u
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 567d522fd;
-	Mon, 30 Nov 2026 16:40:29 +0800 (GMT+08:00)
-Message-ID: <5b757016-3926-4123-a02b-d7348448b535@rock-chips.com>
-Date: Mon, 30 Nov 2026 16:40:28 +0800
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=g4sSHI1K
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=PpFPyguzGX7KJ0VmEsVnF41G0UvlYed/BZQ5A3QWsA0=;
+	b=g4sSHI1KoVv0DIATCxzeMMy34H8kF2w1/A4ULndHWJ+bPGC4cZxK812AHtHoIR
+	X7s8KwDVfbeb8SPuqc/ALoa3Zql783oyoVi6vPK2cheRMfQsW0oLa/QZTK5FkRJY
+	m/L3KsbS4HaazAqjR97rv3R97IJXnvHLfsQtqusiZe7Yg=
+From: Bilal Hashim <AeeSec@126.com>
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: linux-pm@vger.kernel.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] cpufreq: rcpufreq_dt: avoid dangling policy->freq_table
+ on init error
+In-Reply-To: <e3b35f70-bfee-4308-8794-6f23a1a2f460@oss.qualcomm.com>
+References: <e3b35f70-bfee-4308-8794-6f23a1a2f460@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 16:39:34 +0800
+Message-ID: <179602797471.14920.3454902195203749810@126.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,76 +62,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, =?UTF-8?Q?Enrique_Hern=C3=A1ndez_Bello?=
- <ehbello@gmail.com>, lpieralisi@kernel.org, kwilczynski@kernel.org,
- bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, heiko@sntech.de, dlemoal@kernel.org,
- devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] PCI: rockchip-host: Make the PERST# inactive delay
- configurable
-To: Manivannan Sadhasivam <mani@kernel.org>, Igor Velkov <iav@iav.lv>
-References: <20261104215848.2087944-1-ehbello@gmail.com>
- <20261104215848.2087944-3-ehbello@gmail.com>
- <179596114526.2288.5995800864070065544.b4-reply@b4>
- <20261129-rockchip-pcie-ltssm-order-1@iav.lv> <aw0rinzOKMPaQlPU@debian>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <aw0rinzOKMPaQlPU@debian>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa22b9cda8303a4kunma8d2a1caede644
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ0JJVktJTRkeTExKHksZTlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=fHenqE8u+/69Nw9D1tVbSFL7QNQ4NoKL4gdM+RI/hp80VqX0ZI7sXt1ZLZp14yIAFnCUGNrzf8qg4AhIHg1jKXymvPoCjY5+z8e8+JrxfpyxTInAoRchMjEFlPul29O1seBkzRM0gKUDNPyCtIHAhhk4oGQ4rwiTWZ+Yf1bW+zs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=RFgcZYh9+xSxFVbvcjNtpbZMe4mhIjp4IFjC6haEipg=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID:_____wD3V45GNg1rL9gvEQ--.60537S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUj18BUUUUU
+X-CM-SenderInfo: 5dhh2vbf6rjloofrz/xtbBnwq9WGsNNkos8QAA33
 
-在 2026/11/30 星期一 15:57, Manivannan Sadhasivam 写道:
-> On Sun, Nov 29, 2026 at 08:20:36PM +0200, Igor Velkov wrote:
->> On 2026-11-29 19:35 +0530, Manivannan Sadhasivam wrote:
->>> Basically, I just moved the LTSSM start after PERST# deassert and increased the
->>> status check to 1s as per the spec.
->>
->> The diff does not move the start of training: rockchip_pcie_init_port()
->> already sets PCIE_CLIENT_LINK_TRAIN_ENABLE for the RC, in the
->> PCIE_CLIENT_CONFIG write before the core resets are released. The moved
->> write only sets the bit again, so the 1 s timeout is the only change.
-> 
-> Ah, I didn't look into the implementation of rockchip_pcie_init_port(). But it
-> feels super weird to start the LTSSM in two successive places without a comment
-> in the code.
-> 
+Hi Zhongqiu,
 
-Looking back through the git history, this appears to be a leftover from
-the rework that added EP support. In practice, rockchip_pcie_init_port()
-should not enable LTSSM, that call can simply be removed. The LTSSM
-enable in rockchip_pcie_host_init_port() could then be moved to after
-#PERST is deasserted.
+Thank you for reviewing and pointing this out! Indeed, cpufreq_online()
+frees the policy on ->init() failure rather than reusing it, so there is
+no real dangling pointer bug here.
 
->> To start training after PERST#, init_port() would have to clear the bit
->> for the RC (PCIE_CLIENT_LINK_TRAIN_DISABLE).
->>
->> Enrique, a test on the ROCK Pi 4C that needs no register change:
->> move msleep(PCIE_T_PVPERL_MS) to before rockchip_pcie_init_port().
->> The pulse stays ~100 ms, but training starts only just before PERST#
->> is released.
->>
-> 
-> That reduces the delay window, which can help. But ideally, LTSSM should be
-> started after PERST# deassert. But doing so would require some code reorg and
-> need to ensure that the sequence mentioned in the hardware manual is not
-> disturbed.
-> 
-> Perhaps, Rockchip folks should make such a change?
-> 
-> Shawn, comments?
-> 
-> - Mani
-> 
+I will drop this patch. Thanks again for your time!
+
+Best regards,
+Bilal
 
