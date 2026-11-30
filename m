@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048905;
-	b=HcuwR9Ztt7DlWVIPtJ9TeLom2dpA30Pn8wik4W14sJLbQvswhr6+cOO15nfYO08iegf0
-	 +bZrXnTbwxgBjcGxZY0SU969XjI1gLaqQQvyh0P6g0VHaH+AgB0pW8z4heNaZvwWjePRB
-	 +34ChWnm5fyxGwxyCQ+vEm/Zfif+ZPSLr52/9/vjVSnGKYY4wrD9sQFN1TEBEkj/kePUi
-	 PLBsGo/E65OQVrBB4S8oefMi2OZ+cR3qPLxntJ//LNSBKm5Weku2Fpdq2dOQhcYk9zgBf
-	 T5qXlhVklN7KgKl9G7ARW/kVAmhyrjgNL3aIwAVehnzUx0yYzmzLTkgz7lvC3SaK+Mw==
+	t=1796048907;
+	b=W5Rznfuy5lGrr3yLmxkeQmRFNxcJWjp7d/KSVvBWg+uR8tRUGIBXb/NtHrVz6lk1G0Kg
+	 VnClOkyaCJf1xa7loUjGxyRif15xhWA3ofDRes9GteZAiMBSRDmmkeYHzKI6nr7N8JHYP
+	 pB04/jADQwRKNIHYdbmOE7MxfhqBOFgIWmJTT5psAfVde4yzmmT+j6xV03xuGGtAgJH3W
+	 Jhm+CN+wy9uMvhZ3pZoFiA13tLGz21ipY6gaLdzeUZgFGZIQ/Qh8qoU/Eg5n72MzvJq3A
+	 IxUyqu7FuKHgLa0KxuoY0EUT44AhTty2DJKwyWn8SlhsKGRH2r46XT0WPFEGlfUju0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048907;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=Z5tNyvrsvWQDj36l9ZXx0fUEovQVfoABaDt4gVc+4AI=;
-	b=UqxFsKfIOGaspALUDEgyT7s12hbZOPwvs+lRQ3KvygwsvWaX2gn+UacByOlhRknhTlai
-	 EdF9J1ImWfMKNXIBWZBJQ6WRI2yvcpVfwowN+PIJu5DwW7NOk0+v/GTNvRkYNcRDrBSEp
-	 /Y0OjopLtOJ6nVQ3VOGd3kt7VY3uKexsbVwe2yZBHAd8uA0IznQsPlChUi049Bwa5mfmg
-	 C1Abg10fIqVMAOREY4Y8dynr89U/fNqrCzDHlgSqj59nmzY/EeUNSy/D9gOLXQ15ydZFR
-	 /7GZZNESbRcyKvH/wIHSjVrsdKHghZhU9JwBA7VxQCz1S/H39gPeo/SfTRJQo+Q9l2w==
+	bh=AT8jCkieV89SScQUsNrXmDOXu9xAfYk+SvljhVm6qhE=;
+	b=hddE15Qau+5IgLd2cLtyCQSlJSEvliE5NUNi/s47hTb+tafocTAUZkK9KjdStNaUOk9f
+	 777hQvsUV6QDqGVR8tnDfJX8H2nB15lgNyXe+EKObbDITDBJy1UjlriF8VzLFI9/F/+5L
+	 eMGTUXFEPoy7yATtGql5v9TPg8UGrCFVWDntT0ZwXIIPM6o5l9MwgoJRQxpvBVfBqw/oD
+	 FxcRrFOQ0wMlqcAseIXW8VFnslfwlOA5KuWBCRNch8d0X30nKZ8AvQMdoEDRJSH3ODJNi
+	 kFzTxu4W1MqWecTuuc3Sjs0j5NYvTZZDF0W02xhJTATPQyAurgT0Fvx6CMtnwTJXRcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wOvMn4td;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eo4Pfg+z;
 	arc=none smtp.remote-ip=185.246.84.56
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE02E606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:28:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE02E606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B69606A690
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:28:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71B69606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wOvMn4td
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eo4Pfg+z
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9B1461A1889;
-	Mon, 30 Nov 2026 14:28:23 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 21A721A188D;
+	Mon, 30 Nov 2026 14:28:25 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6FB2F6007C;
-	Mon, 30 Nov 2026 14:28:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8167C11EA03F7;
-	Mon, 30 Nov 2026 15:28:21 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EBCAA6007C;
+	Mon, 30 Nov 2026 14:28:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D6B0D11EA02C9;
+	Mon, 30 Nov 2026 15:28:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796048902; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796048904; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Z5tNyvrsvWQDj36l9ZXx0fUEovQVfoABaDt4gVc+4AI=;
-	b=wOvMn4tdt4MnNWzgNV8h3TIqGmOItOE6voMSrU//KVRNI7806dP/HAxsKg31RmvY6fprpp
-	o2itgd/BzLRBHYgcFCssOz+vynP2YZwzAdSDZMg3gdYJTkuS42naUDWSeO+FxASMqmihpo
-	sFtrcusH+71VBtUFGBu97OlX1xZk7ImAnkd467+2Rub1tRdysdSMlx+UGupU9/ijwxQ1YL
-	/3lmpaol/ygdkSmaWzQvJdRIanYU4VqR7LyYTuXABcxpn2a1ibhZQD4kUqER4JUIIj1DYs
-	IYiDTChwBv3tPAptzPiT31vQ0sfpWZrbAvMf7cqjDZuODdQubeEak+oNTJ4g+A==
+	bh=AT8jCkieV89SScQUsNrXmDOXu9xAfYk+SvljhVm6qhE=;
+	b=eo4Pfg+z35g937GZxwFeyScWawTvujf90IuIBjFN8IFaVN+btq3o9OtQjQpUmCskWXP9gj
+	yCfj0zbPHf9UdP2ZE7jaEttPzXQxhRTQ/mvh8XyZv6xP8RwjIZefKGAj6KN0CRIApBZCrk
+	PzCXrJ5mJ+eKwy5gxH9r5c4uGXUJY+Ku84sjsiRDQJ5wJiDmFs7yDB6l8tuzd+8DOqFGDl
+	TEWi2cdq6ynNbMo39Ohp71yDlUo3y9txwsXeuiYO/kLHBcDHXPB3xDDJejXo38kmJ4Lhb1
+	e4KysCDTlSsW0DbQuh++AxMKoqtgG0c/sa6wWJH2y3eKDwFvglBS7zDw3sKk2w==
 From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Date: Mon, 30 Nov 2026 15:28:11 +0100
-Subject: [PATCH v8 03/11] i2c: cgbc: Use real I2C bus names
+Date: Mon, 30 Nov 2026 15:28:12 +0100
+Subject: [PATCH v8 04/11] mfd: cgbc: Add I2C platform data
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-3-83734a668a98@bootlin.com>
+Message-Id: <20261130-cgbc-i2c-storage-devices-support-v8-4-83734a668a98@bootlin.com>
 References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 To: Lee Jones <lee@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
@@ -76,41 +76,92 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-The adapter names described the expected purpose of the buses ("General
-Purpose I2C adapter", "Power Management I2C adapter") on conga-sa7 board
-rather than their actual names on the Board Controller.
+Define I2C platform data for each I2C bus in the cgbc MFD driver. Platform
+data passes per-bus parameters to the I2C driver, rather than being defined
+inside the i2c-cgbc driver itself. This makes the i2c-cgbc driver more
+generic.
 
-Rename them to the real bus names "cgbc-i2c0" and "cgbc-ddc0", matching
-the naming used by Congatec.
-
-Acked-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
 ---
- drivers/i2c/busses/i2c-cgbc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mfd/cgbc-core.c  | 38 +++++++++++++++++++++++++++++---------
+ include/linux/mfd/cgbc.h | 10 ++++++++++
+ 2 files changed, 39 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-cgbc.c b/drivers/i2c/busses/i2c-cgbc.c
-index dfdb9ffc6447..baf02bfe090c 100644
---- a/drivers/i2c/busses/i2c-cgbc.c
-+++ b/drivers/i2c/busses/i2c-cgbc.c
-@@ -358,7 +358,7 @@ static struct i2c_algo_cgbc_data cgbc_i2c_algo_data[] = {
- static const struct i2c_adapter cgbc_i2c_adapter[] = {
- 	{
- 		.owner		= THIS_MODULE,
--		.name		= "Congatec General Purpose I2C adapter",
-+		.name		= "cgbc-i2c0",
- 		.class		= I2C_CLASS_DEPRECATED,
- 		.algo		= &cgbc_i2c_algorithm,
- 		.algo_data	= &cgbc_i2c_algo_data[0],
-@@ -366,7 +366,7 @@ static const struct i2c_adapter cgbc_i2c_adapter[] = {
- 	},
- 	{
- 		.owner		= THIS_MODULE,
--		.name		= "Congatec Power Management I2C adapter",
-+		.name		= "cgbc-ddc0",
- 		.class		= I2C_CLASS_DEPRECATED,
- 		.algo		= &cgbc_i2c_algorithm,
- 		.algo_data	= &cgbc_i2c_algo_data[1],
+diff --git a/drivers/mfd/cgbc-core.c b/drivers/mfd/cgbc-core.c
+index 1d5c99a38e85..6c1fbff323e6 100644
+--- a/drivers/mfd/cgbc-core.c
++++ b/drivers/mfd/cgbc-core.c
+@@ -55,6 +55,35 @@
+ 
+ static struct platform_device *cgbc_pdev;
+ 
++static const struct cgbc_i2c_platform_data cgbc_i2c_i2c0_pdata = {
++	.name = "cgbc-i2c0",
++	.cgbc_bus_id = 0,
++};
++
++static const struct cgbc_i2c_platform_data cgbc_i2c_ddc0_pdata = {
++	.name  = "cgbc-ddc0",
++	.cgbc_bus_id = 4,
++};
++
++static const struct mfd_cell cgbc_devs[] = {
++	MFD_CELL_NAME("cgbc-backlight"),
++	MFD_CELL_NAME("cgbc-gpio"),
++	MFD_CELL_NAME("cgbc-hwmon"),
++	{
++		.name = "cgbc-i2c",
++		.id = 1,
++		.platform_data = &cgbc_i2c_i2c0_pdata,
++		.pdata_size = sizeof(cgbc_i2c_i2c0_pdata),
++	},
++	{
++		.name = "cgbc-i2c",
++		.id = 2,
++		.platform_data = &cgbc_i2c_ddc0_pdata,
++		.pdata_size = sizeof(cgbc_i2c_ddc0_pdata),
++	},
++	MFD_CELL_NAME("cgbc-wdt"),
++};
++
+ /* Wait the Board Controller is ready to receive some session commands */
+ static int cgbc_wait_device(struct cgbc_device_data *cgbc)
+ {
+@@ -236,15 +265,6 @@ int cgbc_command(struct cgbc_device_data *cgbc, void *cmd, unsigned int cmd_size
+ }
+ EXPORT_SYMBOL_GPL(cgbc_command);
+ 
+-static const struct mfd_cell cgbc_devs[] = {
+-	{ .name = "cgbc-wdt"	},
+-	{ .name = "cgbc-gpio"	},
+-	{ .name = "cgbc-i2c", .id = 1 },
+-	{ .name = "cgbc-i2c", .id = 2 },
+-	{ .name = "cgbc-hwmon"	},
+-	{ .name = "cgbc-backlight" },
+-};
+-
+ static int cgbc_map(struct cgbc_device_data *cgbc)
+ {
+ 	struct device *dev = cgbc->dev;
+diff --git a/include/linux/mfd/cgbc.h b/include/linux/mfd/cgbc.h
+index 91f501e76c8f..4b6e41b9ca4a 100644
+--- a/include/linux/mfd/cgbc.h
++++ b/include/linux/mfd/cgbc.h
+@@ -41,4 +41,14 @@ struct cgbc_device_data {
+ int cgbc_command(struct cgbc_device_data *cgbc, void *cmd, unsigned int cmd_size,
+ 		 void *data, unsigned int data_size, u8 *status);
+ 
++/**
++ * struct cgbc_i2c_platform_data - Platform data of the CGBC I2C driver
++ * @name:		I2C adapter name
++ * @cgbc_bus_id:	I2C bus ID (from Board Controller point of view)
++ */
++struct cgbc_i2c_platform_data {
++	const char *name;
++	int cgbc_bus_id;
++};
++
+ #endif /*_LINUX_MFD_CGBC_H_*/
 
 -- 
 2.53.0
