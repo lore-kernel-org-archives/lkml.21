@@ -1,103 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044471;
-	b=vtaIkYwfkvQfDmMwnx6Gf7O2ZMDIMfy/GRs3oJe+OuIJl1bcfry+ZkE7Ut73iiSiRyTH
-	 Kb9Ia5cyCery7Vmvbeq1knox0E/6bS0KkAJRe68vLsC5UVmXnsAuDE8vqNF4vUy/iJ3Mg
-	 rt70KzsOB8s/LbRI0MZiOWJPvaLZIzB6YBWyjaVV51g+gHkuopSEDdyVp4pxnRFW7Vo7L
-	 z/d9QlVkKVLhX0o/5wkSZna/DwbJjKczzf9zKeFIdMWoRc0KWUTeL9oCkk/oy9T2EIYd9
-	 BBjGKPUGrfn8d45FhH+oaDhHt2UxzLi2AnUwZVhJM+PynuEdO5e1MoOqagIkySa8nLA==
+	t=1796044487;
+	b=0HI8KxDPgyNirXo+lYxaBBIO6sdISWCPOcJc64kgNeQNRcw9pnv3fR8nXvGtEuhpPllK
+	 4evOHta/CretiavTFrQWPQzcRG3jXA1tbFoHTeQy1fhzzD64wQunUuyMNN8wjJqzcAKjA
+	 CqU9n3U0cam9SMXW3LBkto0mIVU8N7KCHslz62TfOT4jFfZg06L6nlZZ+iS6CNsCQt05s
+	 deLVeN7ZNZ6P6CwasvqXWtexRYE731y0sue+J+nZsTwEPQlVOHJuOIB8hBZjJjWHQhbpS
+	 id4WYmbp1Z6W+AF7mEQrO+ZxlDybBJG6CfxkyMX3yCprE10g91ZXNUjX2o9hCvDLTJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044471;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2gwLtw3nH5g8LkxvbuOEvErCyd/iNvS6KmoPzH6BL2o=;
-	b=USDis2619znH9Hif/0EjbOKF+0vgnGiAM9kzWUYBdFRWZJhwP1ZYQM8w/XDc5i7EuJMb
-	 8GEAyyRUFnPVN4Xp2Cqofd9EdiFUgY0pvd34URQSwAcYhc7bJnewAzavEUg6i/IPhuWgK
-	 DHBbp5uTmWMe9pkiUo46o4R+9tcYJOkhrc+W7o84H+cJiFlQT8HEiSef/bZGjqjK6AxQs
-	 ttNxbjThwP3EIOE0bOtUg2r7NoH0NeeETCtXztmDRSuc0Iirn/x4mNZc/LFNe+pADNi4p
-	 atBRmQYVBQzy8urOWsyncoPIZJ+m5mkqRo7iu1LbMn4cQqXvKE997BUEk696yBei9Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044487;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Uv/jHOQ3u93DN2WpUYFli7+MD4nNIY7DLqJx2GSwqW4=;
+	b=5D6z0aqIbPXbdbU1HVIC7JQPsILiiWcXOs4ahmegLxnn01cwEOwjEKl9lkjNsyqIg/X8
+	 7fDLZWbNLJVlFQh1XrUSIRX9ckhypD6DpI5upDQ/rnVKdfonEqN2l2vQ/huqXzW/ttchw
+	 q8ulRupt0ZAezh7/pYcKIy7gS24Z/4X3UCqCly4CG1zsZpzoTTb5+BZSbsI57/HJNUHTd
+	 PmN8XDGdzK77wHoT6iIyhWlCC+Rd10ychaHL4StQnT5pHXC+NSMal7W1L1sJh6atx166/
+	 hP6Z3wrPxncmRA+SiRWDYtRMpRzcaIn21tuvHPmyS6h3L0pIRDJIcmmqcKVj7uAyl5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QE65MX9l;
-	arc=none smtp.remote-ip=74.125.82.195
-Received: from mail-dy1-f195.google.com (mail-dy1-f195.google.com [74.125.82.195])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E3ZIWqis;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD6E606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD6E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539E0606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 539E0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QE65MX9l
-Received: by mail-dy1-f195.google.com with SMTP id 5a478bee46e88-386c336eab8so7573788eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:14:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044470; x=1796649270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2gwLtw3nH5g8LkxvbuOEvErCyd/iNvS6KmoPzH6BL2o=;
-        b=QE65MX9lPWIctE8oGwWe2Q2USPPf+UW06EAwSKjglyu+J1DXPgQ60upl9HXyVEOYlC
-         CvLlR9sVqv6cq5++XeqCBDU+7B+Vv/lPslj2f2siGLCKGKMBYZ8Bq8tTTiN1NJ3gGfIO
-         2XMMu0J5njj7ilpMBZtBDYCEy2UoJ3khwxe9o+piiK+rLk9QH0zk6hTbdZ8SRW8oJYoc
-         +pLcxTyS8/Sq3IQaI9Rx4h+U1nk+WIdQuGkoKXNQd8QSzsvIJbN6RmNkuYIHhtJym3Kx
-         MS9+4NFGRrh3Uyy0L7YzlkuLRwXu4A3A/wmf67cINF3QTqGPQCN3efC+SQPlsqaFzAkk
-         7jtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044470; x=1796649270;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2gwLtw3nH5g8LkxvbuOEvErCyd/iNvS6KmoPzH6BL2o=;
-        b=tlqozQtX67lkHFcwteQZWcpIgXAAHSCe+asFzOl+Y6PlDRhkL1WzqeWgveElKyNKDA
-         qFRvZxFrrjLRZ+55fMP9aVBuoJKyyItX5BQzFsvEAKECti9khfPEQrM6lJQp2jtn5oBB
-         eaW191Vt0JIo9JmTyjMXRKu+t6FzFRWEc32aFvMhYoMzgo6JkpkP73aNpLF4dybR8pod
-         sX7U49OJmXOo2y01jyKXOz283o/kkxJbFQX8tgJ7SK3cwCroJ+CuEoJtddEfM/PhCkOM
-         w2fD+4JqU0g/UaCk+Q5gEC4xyniZ2bqKIgQILbAZvu5DHvjXpik5fI5UpvYtJbwHvF+h
-         J6/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGrECMhkR/kw0l8toszNCItIKWfwqnWE3Ey6SL7k/zhClSQKiPQqQtGTgqkuK8jag7CF0Rn/Nzt6oZqE6Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/95RNhu059umfCZPqp/ZGnB1tTfGjNR/ULRi4PhI7Jx2KgZ9JL
-	nBe8V2jxqdC0IjFKoEq63brEbY1qy6Ezh0VrWv3akkftpeHQEM8Gpg1x
-X-Gm-Gg: AZFdTZdP5wHJ/JZ30JCz/rXqF1fgY9qawSfGyxbXj6PQtk4H/L4wB6SLaO184yM38xA
-	TA5C0mjJhx1KSdfHwFRv8RbtcpxCD++TGeSRaEolD1Vh63qHu/iZYTv/BUKQgqwOZu9DGdCaZ6i
-	KoU/n/VY0tpCIRPQ4Df/iWCYdth1/m6arRt9Ft9Mmc5DBpuoPJAnSCijDMEYXls+uh83EP22PtH
-	42bFuv6Wib/bBi2D0LSe5XXBKUPfwX3e2FBBvBqASU7hynodswYo9lKyb/DvzL9Gwus4axieDfM
-	13T/V3WAPGXK2N6gen+99WsKww1UBCKMldYmTvWbqCscmeh6yTnOoWHFEC6Lf2xUX7HIpQTR9k0
-	c3uif7FnjHJFftIx81Mvp7Tyd0u8Uspbs2ayuO0xqlpDhnZkj1Gnj84FSOzaRLtAZ/bm5+owGSG
-	y9tm8z0DInuo79qht2eU1Ng0bSEhxIxlb8qjlg/wktYryPiRRwgvqnb+XNe4wcxc5ZcpckNvPMK
-	DoDFubfc98m0PG0zYkF9SffAEhmkAh5JUeX7hJpMqFTxXZIusMZmz+ohxQxF86xL2/c1Dx2tZU+
-	wDa2KSLx9+5HfxqwjPipFc0nLy4L
-X-Received: by 2002:a05:7301:d804:b0:386:b076:a940 with SMTP id 5a478bee46e88-386b076a9e4mr24061757eec.26.1796044470174;
-        Mon, 30 Nov 2026 05:14:30 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm84150401eec.1.2026.11.30.05.14.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:14:29 -0800 (PST)
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>
-Cc: platform-driver-x86@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=E3ZIWqis
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Uv
+	/jHOQ3u93DN2WpUYFli7+MD4nNIY7DLqJx2GSwqW4=; b=E3ZIWqiseN9paDjoEG
+	BnTjt9AJLzSk13yWe4bINnlzHcPupP10iPyYQ69a61BoKSXWyJvdrUSrMAVuKWTv
+	1i3Un1ZLqJtNv7wtBSs+477Z/dhekUDD84g34FGnmKxzE5Oew3w+sxyV4fIcGerz
+	QJ3p/Dq8e1ML3EgBM7O0ZFDNM=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBXNxOcdg1r9yBqLQ--.3880S2;
+	Mon, 30 Nov 2026 21:14:05 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: vkoul@kernel.org
+Cc: neil.armstrong@linaro.org,
+	mani@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org,
-	vishnuocv@gmail.com,
-	vsankar@lenovo.com,
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: [PATCH v5 0/6] platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
-Date: Mon, 30 Nov 2026 21:12:46 +0800
-Message-ID: <20261130131252.80436-1-kmatzkaczor244@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	hppiscas@163.com
+Subject: [PATCH] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:14:02 +0800
+Message-ID: <20261130131402.81012-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,57 +66,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBXNxOcdg1r9yBqLQ--.3880S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrKF48Kw48ZFWDGr13Kw1fCrg_yoW8JF1rpF
+	Zaka4DJrn7KrWUXF4qyFyrCFWFqws2qrW2yr4ft3Wa9F9rCF9a9as29FZrXF9rtrs7Ar43
+	K3s5Ka4xAFWUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZYFPUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R3iq2sNdp3N7gAA3X
 
-Hi all,
+phy-rockchip-samsung-dcphy.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but PHY_ROCKCHIP_SAMSUNG_DCPHY does not
+select REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-On supported ThinkPads, Fn+Space can select automatic keyboard
-backlight control.  This series exposes that mode through the private
-LED trigger "tpacpi-kbd-auto".  The first patch fixes an out-of-range
-brightness value that was reported to make UPower stop tracking hotkey
-changes on a ThinkPad X9-14 Gen 1.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-This is v5 of the series.  Thank you, Rong and Mark, for reviewing v4.
-The changes are small: the code at the end of the series is the same as
-in v4 apart from one comment dropped in 5/6, and what moved is in the
-patch boundaries and the commit messages.  For reference, v4 is here:
+The issue was found by our static-analysis tool and manually reviewed.
 
-  https://lore.kernel.org/r/20261125084644.137506-1-kmatzkaczor244@gmail.com/
+Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
 
-Changes since v4:
+ drivers/phy/rockchip/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-- 2/6 now contains the two changes that 4/6 used to make to the notify
-  helpers, which let them work in EC levels, as Rong suggested while
-  reviewing 4/6.  The commit message describes how this differs from
-  the original inline code: a change between off and the auto mode is
-  reported through brightness_hw_changed when the cached value holds
-  the EC level, and a failed read of the level sends no notification.
+diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
+index 39759bb..0b9be5a 100644
+--- a/drivers/phy/rockchip/Kconfig
++++ b/drivers/phy/rockchip/Kconfig
+@@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
+ 	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
+ 	select GENERIC_PHY
+ 	select GENERIC_PHY_MIPI_DPHY
++	select REGMAP_MMIO
+ 	help
+ 	  Enable this to support the Rockchip MIPI DCPHY with
+ 	  Samsung IP block.
 
-- 4/6 is smaller accordingly and no longer touches the helpers; its
-  commit message is adjusted to match.
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
-- 5/6 drops the comment that repeated the one above
-  TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT, as Rong suggested.
-
-- 1/6, 3/6 and 6/6 are unchanged in code.
-
-On the Reviewed-by tags: I have added the tags that Rong and Mark gave
-on v4 and on earlier versions to the patches they reviewed, and kept
-them where a patch changed a little afterwards.  My understanding is
-that small changes do not invalidate a tag.  If a tag does not fit the
-patch it is on now, please tell me and I will remove it.
-
-As the end result is unchanged, I have not repeated the hardware tests
-from v4: they cover s2idle and S4 on a ThinkPad X1 Carbon Gen 14, from
-manual levels and from auto mode.  S3-capable models and other models
-are still untested, and testing there would be very welcome.  Each
-commit of this version builds without warnings.
-
-The checkpatch.pl --strict warnings I see are for three commit IDs that
-are missing from my shallow clone.
-
-This series was developed with LLM assistance; I reviewed every design
-decision against the framework sources and validated the behavior on
-real hardware myself.
-
-Regards,
-Qiling Zhu
