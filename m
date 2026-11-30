@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026159;
-	b=QmT4ylU/u/EcrAIrvDN0FVTVtht/qVKRw5Pgpf18XmXL/GjUCm2SMlPjPMt5JV/1xv45
-	 +H8LUosp2uni+g/0PL+lLqmGp7PXRcStX6c2mN2NiZd2Drin4Xor24x8qBtg2IM3Ay/bj
-	 Atj7GjmAS+nf45NReSlHzztGh3tlTeQf2gZA8k7P7DGWt+8C+9f3YOC5/sPNnbp0tdiih
-	 vLRuQPXXPd0Hx40cPKSefp3XqnTyv1ezPp3CtZquLNGClGdXR4oE63TfhAa+BN9nKDVVh
-	 4417BxPYiMEfNkeR3dKxsXyCrBnStxfRf1awd9fySHsrQ2oLTudvz7F4OmmgYwWtMLg==
+	t=1796026179;
+	b=oFuwNFzbuDKvOI+xMmHqYog17bH+37UFR0u7DXYbUZ8jXQjD6id/wR2wG+bZgmgyrKq0
+	 WMqhnF3fzDfhDbaR4v/dWw6dqgscgv1cU+qOJp33FlDczrheL8QsOwcOILgni88WgRSvJ
+	 YMaE16N9bJWRRX/KjxsQ6e8lnRIrC6mGgBPG2+PDrTgCbn+xFGjb6Yw2Myj9JHPEkGRF8
+	 6SszXJ1rfGUskTCyvmZD6c+ho2lBHnbbEITcgQjpycn9RD8zOi76HybhEooA5ZeFqIKFC
+	 m8xuNTcI6O0RJXEahplwe25ryo5nLDncQaUjsvt16+q5WbfGlmFHb7u3ey3vCMby7Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026179;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6Q7TAyaAr3/dlMkiDPUBe/4eOkTLvQMHWuDb3cZCbo4=;
-	b=XdFFJjDkYq6RFlR/MiOBByIUYtI2d/YNwo2I7oqVvYtjRUUba44gXxZOBa40XVGuPKyS
-	 3FaH45JsU52xXkhl4btEaPa+HEU9zL5hyV7EEFpxPm3tTlwtz2c7BOBh3OUWgo2iYkb2k
-	 44w1xh0Hr9VN6OSR04IwWUQOwcvyqSMyCwa/Ns1wONsDsxA1AeTWxa8QS9xhY8R82cjSM
-	 6CtjbcYz2mfllWtLWfXiyexqNck6wlUglDeku/J/3YJBV9/4QR4wv3PwYOG28txdtso8J
-	 p9fERo2HyAPbcjAaanHd9mauFkLj2LCA2WcFBu6ufSog0Wpen9lTXiGPTn9ZzW8dQ7Q==
+	bh=JkRFy1i4vhiZVRvGjTT4Ni8Vn8D+hJ416NgGkfqa7jM=;
+	b=eybWnRlkY0Ik++9gVBD0YWnWuTi4FS4Auj5CYaoDN/1w0CTMS3hE2Y/Gu0hHayvbRP4a
+	 EtZkgiFOkP2tGxrlx5iRSd7Zxunwzk5flacwTTdQwXw3YvfmQI2ti57xdixFIujVOTQPe
+	 hvxWdJErTeCNtlbfdL+x8RdX99H2z5/TGU6zHPXvgVlqf9sC2dhtBI9CSZhVM8Y2N7uYR
+	 upIkPTnumZkrB4mE2YFThKXelJ/MsLV3VHvrl/O19sMos8aVekWNa7pqgJ874AoyExpEt
+	 WzT4gGRBytWvlhVToT1ekvL44Omu0+a5pgehU6K7CVG88S3KMWb0e6twpAqf7V+YMUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i9XL0O4F;
-	arc=none smtp.remote-ip=95.215.58.36
-Received: from mta1.migadu.com (out-36.mta1.migadu.com [95.215.58.36])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TC94hM5P;
+	arc=none smtp.remote-ip=91.218.175.197
+Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C743D606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C743D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F339606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F339606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=i9XL0O4F
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TC94hM5P
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3jqbQqxQK1lzq2M44KmXAvoUVBNaC6jl4FMYD7MS224=;
+DKIM-Signature: a=rsa-sha256; bh=XlDRvy74yFFv8Q4BX0SuLW6eLTmYQVV57LgbkdQv8oI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796026156; v=1; x=1796630956;
- b=i9XL0O4FUh3DK9Vay4MwlGx0phm5xmQkQU/Uk1N3du+xSLB1exhtQkaLojoWQ21Ng0cBDNam
- GztdS4iOV2Z13NV24gzgSX8t4GBNgq3MnPzoxiPP4w6V4iegsaPvCDIHldztTHoFcUhVf+VDBaH
- FQSPlLUE5GSAivR3BxCv7aZ4=
+ t=1796026176; v=1; x=1796630976;
+ b=TC94hM5PfZsGbtdgoRvjmzMTFmBEggBJiEJqcGf5DxacjhlewSNud6A0i3k72VSPbwomIItR
+ wCR4yqAza1Nf91WJDckuRkmugM4HNJXqkLb999J2zHXyYv+Hy144zPM6uD1dAMfKi5dBNJv2pUR
+ XB8Ea+W/C3ATCSSj7s3PVvoY=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9c0ffe5826bc53b9;
-	Mon, 30 Nov 2026 08:09:16 +0000
-X-Mizu-Trace-ID: 9c0ffe5826bc53b9
+Received: by smtp.migadu.com with ESMTPS id d8211244d12b7419;
+	Mon, 30 Nov 2026 08:09:36 +0000
+X-Mizu-Trace-ID: d8211244d12b7419
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -60,9 +60,9 @@ Cc: Radu Rendec <radu@rendec.net>,
 	Fuad Tabba <tabba@google.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/5] irqchip/gic-v3-its: Zero ITTs reused from the ITT pool
-Date: Mon, 30 Nov 2026 08:08:55 +0000
-Message-ID: <20261130080856.636755-5-fuad.tabba@linux.dev>
+Subject: [PATCH v4 5/5] irqchip/gic-v3-its: Free the page when gen_pool_add() fails
+Date: Mon, 30 Nov 2026 08:08:56 +0000
+Message-ID: <20261130080856.636755-6-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130080856.636755-1-fuad.tabba@linux.dev>
 References: <20261130080856.636755-1-fuad.tabba@linux.dev>
@@ -77,15 +77,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit b08e2f42e86b5 ("irqchip/gic-v3-its: Share ITS tables with a
-non-trusted hypervisor") moved sub-page ITTs from kzalloc_node() to a
-genpool. An ITT freed back to the pool goes to the next device as the
-previous one left it. MAPD is then UNPREDICTABLE: "When V == 1, the
-specified ITT does not contain all zeros" (IHI 0069H.b, 5.3.10).
+When the ITT pool has no room, itt_alloc_pool() grows it by a page and
+retries. gen_pool_add() fails when it cannot allocate its chunk
+descriptor, but its return is ignored, so the page is leaked and the
+retry allocates another page to leak, until an add succeeds or a page
+allocation fails.
 
-Zero every ITT that comes from the pool. The ITS then no longer needs
-the pages added to the pool zeroed, so drop __GFP_ZERO from their
-allocation.
+Free the page and fail the allocation instead.
 
 Fixes: b08e2f42e86b5 ("irqchip/gic-v3-its: Share ITS tables with a non-trusted hypervisor")
 Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
@@ -93,28 +91,25 @@ Reviewed-by: Zenghui Yu <yuzenghui@huawei.com>
 Reviewed-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
- drivers/irqchip/irq-gic-v3-its.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/irqchip/irq-gic-v3-its.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index 5756ffe4ec13e..6eb2dbec5f0ed 100644
+index 6eb2dbec5f0ed..cb352ce69147d 100644
 --- a/drivers/irqchip/irq-gic-v3-its.c
 +++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -270,10 +270,12 @@ static void *itt_alloc_pool(int node, int size)
- 
- 	do {
- 		addr = gen_pool_alloc(itt_pool, size);
--		if (addr)
-+		if (addr) {
-+			memset((void *)addr, 0, size);
- 			break;
-+		}
- 
--		page = its_alloc_pages_node(node, GFP_KERNEL | __GFP_ZERO, 0);
-+		page = its_alloc_pages_node(node, GFP_KERNEL, 0);
+@@ -279,7 +279,10 @@ static void *itt_alloc_pool(int node, int size)
  		if (!page)
  			break;
  
+-		gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node);
++		if (gen_pool_add(itt_pool, (unsigned long)page_address(page), PAGE_SIZE, node)) {
++			its_free_pages(page_address(page), 0);
++			break;
++		}
+ 	} while (!addr);
+ 
+ 	return (void *)addr;
 -- 
 2.47.3
 
