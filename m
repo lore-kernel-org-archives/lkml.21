@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796033666;
-	b=T8n67Nxyl1eIElWGqB5AWPrXylPNZXsbk3UdB8lu2EbXrET/cgvsVKOAiURxvJHfqOgo
-	 nH1YZ9v5AOWasYX8CxDLR2L53/tSlARAzRJWYobQNIiG4Gpk6EGTvawi59pxrIbEssnSx
-	 Aqltr1j14MikFGQfuHK/e4mj8qmsSeSUkutHdSI4phgT3+sUjqD4VHTXv8fmOwzfnguJy
-	 wRF7j+BAULT0sua8m5u+dQxd1SaBkZVX+M9obeoAGICBJiNQeij7DOHoXJ17htg7vXIfF
-	 zlwKc7+C+xo7RMXGiW3FGp2D6YTsimxY2jyxjJnAuoNv8bq9qmf2GmKubLKs5amD9sg==
+	t=1796033667;
+	b=r0BZclZim4l/jQGd3aTdve5RnxkOh++s1JUtNTLr+6E13wWifsikygxbV913BXzst8tY
+	 oE62qVHA9OVOiPHbhtG7GWjqA4jBk2onyMdgh2lqERXzRMGJJQ10NMnQf3x9Ra4Rn2uwA
+	 kdLiyQVILHCE+Dl32tJU1om5wO+aiDE0rHvh6aD79yZetF/s36X9VHPZvOmSE9oy05AIC
+	 X8OKZIL23KntxCEY2PpHyFCQpVfXktRiXo7VTE6gvu8LwZnNUtMg877CagP0RvPK0T/ze
+	 ejfB/zkleBiFq1nVj28UYk27maCP/YgPffdH1PxuDtx5jZcbOZe70TvjmaqG6GFWHng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796033666;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VHwuzlq/M0RF51rfR5KqGxYDBJmyzZGKf9hkwHp+Tzc=;
-	b=yv20/Nq+hbZUjaRO7D64Hk24st8SJp1738kXo+UzM5D92rdtbRSWZkK3QPzU8Uj9jM2M
-	 NQzZB6Fn0quBIv76Zgc/ktsN7OmQ0rr+YYEIn6CZQR85k/LNGgO6j7Zf6+kmf5bBURd+e
-	 pU+/gsrS3JMb57nlEEro7E8MswaT63oG2b7GRJ1RjEU+kP38k5GNtMPSScR4OJhZy4L59
-	 Up6lhudEDRS1txJZntd1VDXXk7XCYnG9mqGnqy0/DlTmzqJabw99Dou8BMSbBhptccah0
-	 C/XRceoLnyfrpHxbwZOxm5xcEVg80MrRMxqGL84ucjSLQ/fQbgKW8OUbnYjvx8UPZtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033667;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
+	b=g0UMhgUi9ZBLsJ12XiiOetPZ7vqMZGCHlR11NogKckSbUhLxUz8Xmeoq0LVS6+6Ppm9T
+	 L4Lc6DHslaOwBAEmYKySVRX+r0eNYwQqcNhx7GvZD1dKfYOaTGdRtYnVX6e+3pnRW5o3C
+	 Nq0ZGdGz+Uzda4VR9rNawp24r3PRvxfk+bIKqQBu1dYzc4GcJ9EugfxfH0Px4Wp+6+CYf
+	 5FiDTPOF8qFslbpeHW3UvdOU7k64wEOAjJZ6FD7vy7qKrajLrQbnMygDQMxfxmD80bo7x
+	 TlA3o0wEMpb/5Vdn4tFiQaXSAaDj+11N6P1tyd1STwwKxiQRpo0rKqP0orqXgejlUag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cs84kDTx;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57938606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57938606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1154606A327;
+	Mon, 30 Nov 2026 10:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cs84kDTx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=VH
-	wuzlq/M0RF51rfR5KqGxYDBJmyzZGKf9hkwHp+Tzc=; b=cs84kDTxwReGgn7RzI
-	7+J0P8HOQbNPPGWC0S8jT+eUfnOfxorUPU6fhLTyhqW9sSFRfYu6gaRLAiXzPaU6
-	hhU5+B78+C3d5i04eHLJj/wO1poEkmr8BRHsEx24eQoL+ClplGKhBj+s7HfAntIE
-	RfYPBGu3vQcRM5yd/R1S/iaDA=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDXP_NeTA1reerOMA--.64535S2;
-	Mon, 30 Nov 2026 18:13:51 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Hans de Goede <hansg@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] virt: vboxguest: fix out-of-bounds access and invalid kfree in vbg_hgcm_call32()
-Date: Mon, 30 Nov 2026 18:13:49 +0800
-Message-ID: <20261130101349.1379461-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLGO2vQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191B61F00896;
+	Mon, 30 Nov 2026 10:14:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796033667;
+	bh=uhM1UTWuc4g7yfe725dymwVdxVySHHcDwAeuexSN2yc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jLGO2vQZEcU6q1K9v0ULLSg6eRkfMkzaDDph+//Yiz8qdPrBA08Ryyp/MF5F0z+T0
+	 2Dk80OQk3RFFSBhmGkt6T8eCXjw6bLu7J3ffDeJric7rq7/Y211g0OcH7GmhHVVZTc
+	 dXRJJ+ieHdTOvrUhyuEbDAbdYitJmNe2r10imyj6wPokdEXHwExL1DyNo0Pq7TIMH4
+	 I8URcZaySlkBAiFgwEFk3Tw4+5+thUu7ACPFkBfZVtvGXtFasHXsSivLlPLcbdXgwa
+	 6iXSgXqsn9n9Ylb318JpVpaPygrQsBviF8v55r1KaoUQuJJcgdnLF2kkTNs2plLWmA
+	 MlNa+oAvzjW+w==
+Date: Mon, 30 Nov 2026 11:14:16 +0100
+From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-afs@lists.infradead.org, 
+	linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-nfs@vger.kernel.org, linux-s390@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, samba-technical@lists.samba.org, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Anna Schumaker <anna@kernel.org>, 
+	Bharath SM <bharathsm@microsoft.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
+	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Heiko Carstens <hca@linux.ibm.com>, 
+	Jakub Kicinski <kuba@kernel.org>, James Bottomley <James.Bottomley@HansenPartnership.com>, 
+	James Morris <jmorris@namei.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Marc Dionne <marc.dionne@auristor.com>, Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, 
+	Mimi Zohar <zohar@linux.ibm.com>, Namjae Jeon <linkinjeon@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Paul Moore <paul@paul-moore.com>, 
+	Paulo Alcantara <pc@manguebit.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Shyam Prasad N <sprasad@microsoft.com>, 
+	Simon Horman <horms@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Sven Schnelle <svens@linux.ibm.com>, Tom Talpey <tom@talpey.com>, 
+	Trond Myklebust <trondmy@kernel.org>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Willem de Bruijn <willemb@google.com>
+Subject: Re: [PATCH v7 11/14] platform/cznic: turris-signing-key: Flush key
+ GC on key release
+Message-ID: <aw1Ma5ClhwzpuGep@solitude>
+References: <20261129170543.2915157-1-jarkko@kernel.org>
+ <20261129170543.2915157-12-jarkko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,58 +77,9 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXP_NeTA1reerOMA--.64535S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW8uFW7Kry3Cw43XFy5Arb_yoW8ZFyrpr
-	Wfta4Iy3yrXa4Yvr1Sqwn7ZFW0934rZF9Fgr4rG345ZF1DA3yqyF4Ykr45KFZ0va1rtr10
-	vw1fWr1DCF98Gw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jp0PfUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7h9ImGsNTF-MBAAA3c
+In-Reply-To: <20261129170543.2915157-12-jarkko@kernel.org>
 
-The copy-back loop in vbg_hgcm_call32() advances parm32 and parm64 in
-the for-loop increment while also indexing both arrays with [i]:
-
-  for (i = 0; i < parm_count; i++, parm32++, parm64++)
-      parm32[i]... = parm64[i]...
-
-Because each iteration advances the pointers and also adds [i], iteration
-i accesses element 2*i. This goes out of bounds once 2*i >= parm_count
-(for parm_count >= 2) and leaves parm64 pointing past the start of the
-kzalloc() buffer when out_free passes it to kfree() for any parm_count > 0.
-On user space reaching VBG_IOCTL_HGCM_CALL_32 via /dev/vboxuser (root-only
-0600 by default after VBG_IOCTL_HGCM_CONNECT), this causes invalid frees
-and out-of-bounds copy-back accesses.
-
-Remove the pointer increments from the loop header so indexing uses [i]
-against the original base pointers, matching the copy-in loop above.
-
-Found by LLM-assisted static analysis. Compile-tested on x86_64 with
-CONFIG_COMPAT=y and CONFIG_VBOXGUEST=m, and runtime-tested in QEMU+KASAN
-via a kernel module harness exercising vbg_hgcm_call32() for
-parm_count=0..4 (invalid-free and slab-out-of-bounds before the fix;
-0 KASAN findings after).
-
-Fixes: 579db9d45cb4 ("virt: Add vboxguest VMMDEV communication code")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/virt/vboxguest/vboxguest_utils.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/virt/vboxguest/vboxguest_utils.c b/drivers/virt/vboxguest/vboxguest_utils.c
-index 1c02b3c0d..f9e1d1fea 100644
---- a/drivers/virt/vboxguest/vboxguest_utils.c
-+++ b/drivers/virt/vboxguest/vboxguest_utils.c
-@@ -717,7 +717,7 @@ int vbg_hgcm_call32(
- 		goto out_free;
- 
- 	/* Copy back. */
--	for (i = 0; i < parm_count; i++, parm32++, parm64++) {
-+	for (i = 0; i < parm_count; i++) {
- 		switch (parm64[i].type) {
- 		case VMMDEV_HGCM_PARM_TYPE_32BIT:
- 			parm32[i].u.value32 = parm64[i].u.value32;
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+Acked-by: Marek Behún <kabel@kernel.org>
