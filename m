@@ -1,158 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.111
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796002208;
-	b=ydctsvGaipyJnG5UDFhRsosSS/XVv5tD+mW3zctSUrFS/xOyulwTx7djph+qK007TuYd
-	 vUwgk6OsTQ8fvSlsxidhBH8CAP/LQ54n7yTCWGzEJl2BSXCSxDhiGZYcnzJrlkpHn0pKQ
-	 sLdKeZUCSWbhq8cm+baGmscCV8KsBkhG7/rx36W+vluHqOOXcnuHQvKuQexU1plXzO+zG
-	 by4jw8djksPPsIOvwf3dcII23CDuJwDU0SvefhwxRaSTc+vEfwQmnqPuNtoDI/pGcXBIB
-	 PSPkTni7JpgNRJGnmcImjVAurtCUlRe8pOh8gUtHBa9z4UzokKDf47nHjZJk0pWIAvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002208;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lrg85YHcX84BwPGrYY2fbw9RJ9TDyonZHk3k57uOWsM=;
-	b=DOjh6fJkLjTaPC7tp5tGzkuAGt93abyxvzFDH4EInuDE0SjlkPJewx5gyNX6MuHLiBCI
-	 CIZgmE5/hFgVqesjPWzOyh6CoN5A05ZAvkvp8e4hGHn7yWdAWUjJJz2ORZU2x0nTVZwIG
-	 GMH+UmlhqVcvu6nkHJd6Y+78VZBBvtRQRihNOwogFSizM9CefYnNzJN8dxkDNHmbH7ax6
-	 JzrGP2xlSVX9eZOKX+xAOVI9jJSpsL/6ccqCiAA8myWODKphBET7QaZeXmmmJacqnwgwO
-	 11TME+0Sp/kmNtEDYwNbhwkkXJg/1fIWmEqU81aV/d7VPB8buy1tjBxM4h0ehtqMiJw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chipsnmedia.com;
-	spf=fail smtp.mailfrom=chipsnmedia.com;
-	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=ZlncScBP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.111
-Received: from SEVP216CU002.outbound.protection.outlook.com (mail-koreacentralazon11022111.outbound.protection.outlook.com [40.107.43.111])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796002251;
+	b=oVEZl46UthnN2gfvVcCaFNEq9pb4Fg8dUMFijpAtEvMXYizVOuBwaKdfUBuaTKmoww0T
+	 iLOM+q/UToOiTublF6XMpKdHN0u9b3/8lwCSywyDiBnsCYUUKKZ9Cpt5TvVap11owYJaY
+	 J0W5Mp3PGwtrvbJTEgYCqokxfpTutgwoRGmDjYVCTIpJuEMcNI1t9rCRr/3CTZ8EiOT5/
+	 WQbWrlcRQ1yfBkXz4DolMJNeRksT+XQzx9SX9QOl6r3JIZtjcgczHzWXAiPWvkW4qVkEh
+	 eITjav/g0IrHDm44oU5s914KPKAOxv2Is5DL3DctPUlDOQu/HoB1hDwh6gIiXH47j5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002251;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2YMKhbopZh7n7WwK2MNeOf0woTplbSLD0Z2jnOe3XJc=;
+	b=veEBucOcFFpxqtRVaCCHb/dB6NEM9uZlumg1vM7KuHBtTUY0RpQiK8eaplrJr+53yJLE
+	 kM5ayaBEIy6vgKMo23DvI1UddRL6yd63pgL8j64GcfI0Hwboand5nMkmfgPALRCYcktCt
+	 i5EZ578wejZjMSsJe7kqzEmlHIlUR2Heh1R18sKQYqeD5gSiTUJqN8BmAznCjLxQFoR8V
+	 us2qqMECPgbr8CqDXBzHAt260YM+eIlax0uNbFAd27xMtJHLFUEh4gLcLnBC6WTuTvB9m
+	 uuRHj7MaPIkxgiABQmGQCGI1l97JZSLlUt/mBHCmm9O18WsU1L3PMjqa18B/w+eCPKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6A9606A32C;
-	Mon, 30 Nov 2026 01:30:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6A9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=ZlncScBP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aOMd9y+cfg6ufRdVpxujrYZn+fNPklyfzGC+P3ACRho3Ff+0LYQNjsebe3xGZc2BOZdzHG6ADg3410ANNlBWZnuKtoo9hEJe8oObtI4zHtvruHZTXo4i5iBczPSrx0PzjnFsvPw5hYTA4U19rXrJWH1/kjGcOhXUJwGvx3PntoBM8jz4iQR0EWm7qnBCm/kGMXfr5LTQl+ufEzH4vY7URv0otLEFaVO+/I0irTCzBg8TJhJIGJpArhDJ8HTtt1XOT0ZcPyB5MrRef17qLy4VAeOuBEwF7TSWiNms5MqCfrECG+vswLqLsfg+AdXYxtJyd7rLzBM3ayjMVy+6qFrFHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lrg85YHcX84BwPGrYY2fbw9RJ9TDyonZHk3k57uOWsM=;
- b=ICxgljkSJyg/QDE/Rol91Ss4PS0/DeW45/L8kN7NZ2LLYuYPXCt08teVa7v7DyLLbfyXKYno+vmoLiqI8p7NMJ1r+rl3up/wkBX/vKwTm5ZoR/hnTmwUBG28i1nfHg+udBIvXux+N3vUqLFVe+/p0JE2A9QDfsWe/jRZeP/jtK8nDOoFRP7szhclewHkK2GMowGnGKBkxmF0upMD/4FrLqC45DIx2aCR7qgi2IKDKBilRgWnEYa6T+ruPQmBFAetaYuGoJwrHuplDVV1+dwGkpEufyTMlSSd+Wz/tFclWWajuXoGXaSBQpno5QtsRUasWFqY3QRz7gLwCPEsrUOA4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
- header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lrg85YHcX84BwPGrYY2fbw9RJ9TDyonZHk3k57uOWsM=;
- b=ZlncScBPsAH4zWQ2siRNZJsrYbWNOyu0DM6MPfkG/74yM6z5CqcL+LrshMM5VZE40ViY8crZwOmnHR8ZYFU9THvOukHnUZIrw2vjIdyk/n8ntpLFHTpkBWE6hN+g1ekthwJP+8R/yUlIiVuY3euwcQpen/5vG/zvs9Y1P5hwmU33zwrIq7r20z9+Pefx2bZ0FALxiFFqrScYPnZx+0YKSdjU0rqMwnP8QtfQjY8KIKUOpbSYYuvTm2qs8yT0AiDkFevQNF8JzFYyOiFdAJK+mqeAiMdPb6uXvNVT/nosGMfCK7AD/gYWz/K3c3XICeDN+Y5dXVj5v3YEutT+QttX8Q==
-Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM (2603:1096:101:f::14) by
- SEWP216MB988813.KORP216.PROD.OUTLOOK.COM (2603:1096:101:309::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 01:30:03 +0000
-Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
- ([fe80::8f6c:834c:6cef:7be]) by SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
- ([fe80::8f6c:834c:6cef:7be%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 01:30:03 +0000
-From: "jackson.lee" <jackson.lee@chipsnmedia.com>
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, "mchehab@kernel.org"
-	<mchehab@kernel.org>, "hverkuil-cisco@xs4all.nl" <hverkuil-cisco@xs4all.nl>,
-	"bob.beckett@collabora.com" <bob.beckett@collabora.com>
-CC: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "lafley.kim"
-	<lafley.kim@chipsnmedia.com>, "b-brnich@ti.com" <b-brnich@ti.com>,
-	"hverkuil@xs4all.nl" <hverkuil@xs4all.nl>, Nas Chung
-	<nas.chung@chipsnmedia.com>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: RE: [PATCH v2 8/9] media: chips-media: wave5: restore the display
- flags after a flush
-Thread-Topic: [PATCH v2 8/9] media: chips-media: wave5: restore the display
- flags after a flush
-Thread-Index: AQHdcAs9rjB2xkUX30q8/VQJ8JlRYLdBPNcAgAS3lXA=
-Date: Mon, 30 Nov 2026 01:30:03 +0000
-Message-ID:
- <SLXP216MB11485745D3154429AC1E4E95ED4E2@SLXP216MB1148.KORP216.PROD.OUTLOOK.COM>
-References: <20261109052853.110-1-jackson.lee@chipsnmedia.com>
-	 <20261109052853.110-9-jackson.lee@chipsnmedia.com>
- <af92d9c302242d8470ee86ed5ede787b8a45f092.camel@collabora.com>
-In-Reply-To: <af92d9c302242d8470ee86ed5ede787b8a45f092.camel@collabora.com>
-Accept-Language: ko-KR, en-US
-Content-Language: ko-KR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SLXP216MB1148:EE_|SEWP216MB988813:EE_
-x-ms-office365-filtering-correlation-id: 19546d6a-309e-4a01-845b-08df4e817529
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|4143699003|18002099003|22082099003|10067099003|56012099006|261026140227099003|261021135927099003|261022105027099003|261028144727099003|38070700021;
-x-microsoft-antispam-message-info:
- lKtww5pMMPzwLDAGUSCQ+1fLoN2NOQcfBlV55Ar2JKr/dsvgjGmQb98PTbt+i+i39aIoxh0JIts/5LA0UjqK+6m55RR5d7wx0TD98dfr+fG5+fnG89NPIeiYCF/YAJOFjK3gMmC0kj9cHjJ8ZViOUpdOKcgJo2+5BFfoeZigNgzl3cdj1nee+oLgV8DUddzSXeViBtqYHodR2/KpI4w1hO0mI4etlL30mq9db2w3M55xbyGsK3IlCAJksylltGE47Hv5ckFqKmkj93r5CzN26bkuREW4gibVBAF/tk70rblNm0ej1hkK+VvS3+mG7gw23/9gAdUtKfebxYPIge4ROBU3uDNQSK8LJv4cP6Wsz5kDSpqvD992lDLwN0bPuVnoeZ3KZhZvRlP9rcthb4h/DdztTuArIf8dcIDq6xAacNDwDNGDdl1qivjWI9lV+ks9T6p755QT3+c85oDy5xAhQnI7R0RzUZ4lRNzGoKFtSFTGOjvoaoRO8dVlMeJr6BUIEkDGlYNdLQ3fhPgiPDtLLBWyVkvtHepGO8JGOHEmVLfiHsDKQihJpBS4tQj3UX7vOGpOThGa/cZyaEt9YQ7DLHCJZ9RxhAknOQpI8DBbWf8/oyfEqX+NPOLtz+aCDZ5fJnA/ftcxcDw/a5Uoqu2rBfINx/JagyDGmoOkhscLf9DfTOG+EsKfNiJCAQiOilQi/8bi8r00Z3Phuy8RMFPaOB2mzaUY0D5xk79XqjSXwvc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:ko;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SLXP216MB1148.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261021135927099003)(261022105027099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?Rko2MDhoWXhHMnJ5cDNJN2ljTzhkZHZRSFgrc0FGMVZGZVAzOU5JcjdRazY1?=
- =?utf-8?B?OVpKekpoWTAreDlkdk5zWExvd01yZTY5K3czdzd4MFNjaDhXOGsvbHp0TEtl?=
- =?utf-8?B?RU9ncUpSa1FsYWZKcHM1NGNYRkpweGtWbExMZjg5K083aHVxa0R0UXc4OTZu?=
- =?utf-8?B?WmNFQ2cvZlVRQThpVUdXZTNRYmhmc1hBSWFCT3diQ2NCa3dLVUprUW4vR1Bm?=
- =?utf-8?B?bjZVVEFEUnRNV0NQT3FiT0pFV1A4Y091VUFKNkxONDd0dTBhakgwenlZZVZF?=
- =?utf-8?B?Y05lQnAvaCtDbTBha1EzYU5rQ2VvMjNHc2Q0OFZ0MHRNeFI5d3R0RDF4V09B?=
- =?utf-8?B?NlFPVkw5eVg3citPVmtYejFyOUd5N0lmaERFb0ZJV0pNaXZsNjNRZkxVbWVN?=
- =?utf-8?B?MmJFNFQ4dm9NaHFkRTJQdUVzaDZQQmY2eS8zWmVNWmJRMm0ydUVYSDhjbnNh?=
- =?utf-8?B?QTliblNlQ0xUYzNjNHVpWE5lVWI5aFl3emFXNVpBUnlkUkNxRDRjR291a1hl?=
- =?utf-8?B?S1ZOSFBnRmdHenNObXo0R2JReExRMmlqRnE1S3pwNVhoMVFrTjhRQWxKNUor?=
- =?utf-8?B?TkVGRFM0WEpwR3NVVHZBS0xGVktUQzVINzBOK0RWR2VnVVVmWk8wTDNJcFdt?=
- =?utf-8?B?T05NQU1Yb3Bzd0h0RXVtbVlZYS9BWjcxQm43SWQ2aGtLZ0dpdmxuMjR1dnBH?=
- =?utf-8?B?akl1dEF4QXpUWDJQT1BHNGJiQTRmVDBGM2p0TVRtL3dRVTVTNFI1c3ptUFp1?=
- =?utf-8?B?akNQS1lNOTBuUlpsNE9MRUFmVEQ0bTh6SktydFZsRytkVk1BRGlFak9ZejNE?=
- =?utf-8?B?WjE4SE9EdVpHQkcyTlBQb00wc1dxMzZtSkx6VVdQbzIyanJCUDRxYnVnbkhS?=
- =?utf-8?B?Z3dVYWpCbXpQUlNFQU83L3lneVpxenpqWWFHVG1GOFFXSm42K1J0T3BKd0V3?=
- =?utf-8?B?OTcvVldEeHFGQUtacnowZnd0Q2I0cEtTbFVsVGZRTlRjY1p4d3FwL2kwdXRU?=
- =?utf-8?B?L3Byd2kxbVFQZzFTMUpURWdoYlh2ZWdOZm5VM0hGclJFWjBKcTZIaEpaUFpx?=
- =?utf-8?B?L2xVSmpPTE1ZM24xUHhsRW9ZUEp2YUx3blo5NFI5RW1sZmV4bTFUWDNMSUp4?=
- =?utf-8?B?UzVycHI3UzRhclhCOFZ3cHNKOFFPaVhYV0JaOXpHNllYOE4vSGk1OWQvQnFQ?=
- =?utf-8?B?TGNsZ1B6aDV5ek9RcEZQaHgrVEVhamo5TW1EQm04RkpDWnV4OS9xTUVPaHBq?=
- =?utf-8?B?OGNXTUNyOE4xaHdUVldMKzdua1VoMGFFM3NrdlRpQzB5VGNyckRWNVJTbVRB?=
- =?utf-8?B?ZTZnaUhyR05FbTRaYmhmQUtaZmU4RGtFakFEL0ZTVmhCTGxORlVuTjViUkdl?=
- =?utf-8?B?Sm1VcEZDYkdGaXFjaHFKcXVxczgyeVcrZC9ZeExoYnRyN1RrWFVQd2J1ZG5v?=
- =?utf-8?B?bXpGVlU1YVE5RjNuejNkOVROTmUzbGF2LzFIajVLNURENmszWWRuNm5pSW05?=
- =?utf-8?B?N1MzN3lZU0V4Rklwc0gvNENOL3U5NVkxanJrUmxtdGV3MnpQY3BqT01mUzdD?=
- =?utf-8?B?bWN6NnBRKzNvSnFDaGIwMDc4cXZBRjN5QlZtdzlvdjlWeFlGdUMzNmQrUVlG?=
- =?utf-8?B?Ni9BL3ZPUStNQURRMmprK1BaaXBUN1FQM0swZ0EvTERrQVA3Zm5xZ013VXF6?=
- =?utf-8?B?djNFQm1XSm14amZJR2xNdXplNnBNSVFTQzR2aSthbWkwUmp2UHBkMnJzZmsw?=
- =?utf-8?B?Y2hxSEJDck5YV09OWDBTZlMwUE56aStRMEpqNFl1TGJIT1JwSkZFeGFhTks4?=
- =?utf-8?B?R2hjdEVPaEhJL281RGx0a00vMmFYSzBLenVoNC9IMUoxY3JnMkxGNlN4OG9X?=
- =?utf-8?B?TDkrMklMcWdVK0tRNnZIYVZOcEhhMTlKRzI4UFlMMXl0KzNSZ2pQOUNoODVv?=
- =?utf-8?B?YitKbDFocXZZUEJ2dzV0UHEza05oWS91RlorcmRpWjVDT1dyVVpsMTdYNEdj?=
- =?utf-8?B?QjRMRG51VTRQNEV0dUxSL3N4RTF3NDJyQnM2OUZlZFYvMFM1ZjZzN3dTYm1Y?=
- =?utf-8?B?VitydllVQnZ1Yk1UWFN6OEp6ODRjcUN0SHlJZGU2RWJKbEVOcmtyTzFYVDZH?=
- =?utf-8?B?Y3VxOURIUzZVa2QrYjhDSHI5TDcxdEZYQW53Zll1WDUxaVQvV0w2TEFpMFh0?=
- =?utf-8?B?bUU1eWpzT21VbUEydVZSNy9NQUhHalp2dTUxZVlwS0cxMEc2bUhRNE5qOVk4?=
- =?utf-8?B?Y1NYL1BSbEU3VExBc0lNVWJlNG1vQ2hFcnkrWmpPVUJ0djN6dThUWXA1RCtC?=
- =?utf-8?B?R2Z1MTNFRCtPY2ordCtkK3FUYUdBTHprT2Z4MnU2dnNyUnpSY0duZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C30606A32C;
+	Mon, 30 Nov 2026 01:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80C30606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: a6f6c014ec5d11f19a56ed5b684f684d-20261130
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:84aebe1c-81f5-4294-9583-0209b948909b,IP:15,
+	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:84aebe1c-81f5-4294-9583-0209b948909b,IP:15,UR
+	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:b22c4ee27a05f304a8702f45fd57d523,BulkI
+	D:261117093439WEV58BDC,BulkQuantity:6,SF:10|38|64|66|78|80|81|82|83|102|12
+	7|136|153|841|865|898|915,TC:nil,Content:0|15|52|99,EDM:-3|-100,IP:-2,URL:
+	1,File:nil,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:
+	NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a6f6c014ec5d11f19a56ed5b684f684d-20261130
+X-User: hehuiwen@kylinos.cn
+Received: from [192.168.3.165] [(116.128.244.171)] by mailgw.kylinos.cn
+	(envelope-from <hehuiwen@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 131103156; Mon, 30 Nov 2026 09:30:40 +0800
+Message-ID: <7779c69b-3611-46b4-abc2-8b365278f69f@kylinos.cn>
+Date: Mon, 30 Nov 2026 09:30:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -162,43 +66,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: chipsnmedia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 19546d6a-309e-4a01-845b-08df4e817529
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 01:30:03.3116
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: WEqrNBOdKKlFpaOouXisz4nzWZXjnC4ye763qpiutpRmJz1Tcfgxw12vEPyx4vob47T9STEOvepujjTqWxm5aFrrTHk6EZfTrI+XRntj75o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEWP216MB988813
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v1] ksmbd: add use_unbound_wq module parameter for the
+ ksmbd-io workqueue
+To: ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+ Stefan Chulski <stefan.chulski@broadcom.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>,
+ linux-cifs@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Ilya Lifshits <ilya.lifshits@broadcom.com>,
+ Gil Benamar <gil.benamar@broadcom.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ bcm-kernel-feedback-list@broadcom.com
+References: <20261116074849.475815-1-stefan.chulski@broadcom.com>
+ <CAKYAXd9KT=1vLYsnRKxmiM6pLJQNACXuodD8wNQzb8S5apiuRQ@mail.gmail.com>
+ <CA+Fu+LPL7xqpV_vjjjehedOFtuuBqgZHZTSqJ+FgweUpYo2uBw@mail.gmail.com>
+ <CAKYAXd--x9UajLQwzRUwxRZ7PFW5T02xyHdSAnThAo326p_kxw@mail.gmail.com>
+ <CA+Fu+LPnXMd9rMtywkZL77XzLq8n+8AiBW2T8Cau10YnVbofiQ@mail.gmail.com>
+ <CAKYAXd-xM=gmpjz7g0+n+ZBA4Vb0Sz2i7B89Cs7XdHUY7U6WdA@mail.gmail.com>
+ <1840b905-479a-46e3-97a9-b2f40cd50c29@kylinos.cn>
+ <CA+Fu+LNry=dgUdEpULq6vZhnLRdVX39syn4E0Qafia36dHTn8w@mail.gmail.com>
+ <CA+Fu+LO0zw-pnZuBUeYg1eKsNqMVzG+e+HkPdVtFr-11QgTnsA@mail.gmail.com>
+ <57b455c3-337f-4708-9048-bb53c4171889@chenxiaosong.com>
+Content-Language: en-US
+From: Huiwen He <hehuiwen@kylinos.cn>
+In-Reply-To: <57b455c3-337f-4708-9048-bb53c4171889@chenxiaosong.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-SGkgTmljb2xhcywNCg0KDQoNCj4gKwkJZHJpdmVyX293bnMgPSAhbWFya19hbGwgJiYNCj4gKwkJ
-CSAgICAgICh2Yi0+c3RhdGUgPT0gVkIyX0JVRl9TVEFURV9RVUVVRUQgfHwNCj4gKwkJCSAgICAg
-ICB2Yi0+c3RhdGUgPT0gVkIyX0JVRl9TVEFURV9BQ1RJVkUpOw0KPg0KPiBJdHMgdW5jbGVhciwg
-aW5zaWRlIHRoZSBmcmFtZXdvcmsgdGhlIGRyaXZlciBvbmx5IG93bnMgdGhlIEFDVElWRQ0KPiBi
-dWZmZXIsIGFyZSB5b3Ugc3VyZSB5b3Ugd2FudGVkIHRvIGNhbGwgdGhpcyBvd25lZD8NCg0KWW91
-IGFyZSByaWdodC4gQSBRVUVVRUQgYnVmZmVyIGlzIHN0aWxsIGhlbGQgYnkgdmIyIGFuZCBoYXMg
-bm90IGJlZW4NCnBhc3NlZCB0byBidWZfcXVldWUoKSB5ZXQsIHNvIGNhbGxpbmcgaXQgZHJpdmVy
-LW93bmVkIGlzIHdyb25nLg0KDQpJbiB0aGUgbmV4dCB2ZXJzaW9uIHRoZSBjaGVjayBpcyBvbiBW
-QjJfQlVGX1NUQVRFX0FDVElWRSBvbmx5LCBhbmQgdGhlDQp2YXJpYWJsZSBhbmQgdGhlIGNvbW1l
-bnRzIHNheSAicXVldWVkIGluIHRoZSBkcml2ZXIiIGluc3RlYWQgb2YNCiJvd25lZCIuDQoNCj4g
-KwkvKg0KPiArCSAqIFRoZSBmbHVzaCBjbGVhcnMgdGhlIGRpc3BsYXkgZmxhZ3MsIHNvIGV2ZXJ5
-IGZyYW1lIGJ1ZmZlciBub3cgbG9va3MNCj4gKwkgKiBmcmVlIC0tIGluY2x1ZGluZyB0aGUgb25l
-cyB1c2Vyc3BhY2UgaXMgc3RpbGwgaG9sZGluZy4gT25seSB0aGUNCj4gKwkgKiBidWZmZXJzIHRo
-YXQgaGFwcGVuZWQgdG8gYmUgcXVldWVkIHdoZW4gdGhlIGZsdXNoIHJhbiB3ZXJlIG1hcmtlZA0K
-PiArCSAqIGFnYWluLCBhbmQgdXNlcnNwYWNlIGNsZWFycyB0aG9zZSBhcyBpdCByZS1xdWV1ZXMg
-dGhlbSwgd2hpY2ggbGVhdmVzDQo+ICsJICogdGhlIG9uZXMgaXQga2VwdCB1bm1hcmtlZDogdGhl
-IG5leHQgcGljdHVyZXMgYXJlIGRlY29kZWQgc3RyYWlnaHQNCj4gKwkgKiBpbnRvIGJ1ZmZlcnMg
-dGhlIGFwcGxpY2F0aW9uIG93bnMgYW5kIGZpbmlzaF9kZWNvZGUoKSBjYW5ub3QgZmluZA0KPiAr
-CSAqIHRoZW0gaW4gdGhlIHF1ZXVlIGFueSBtb3JlLg0KPiArCSAqDQo+ICsJICogTWFyayBldmVy
-eXRoaW5nLCB0aGVuIGhhbmQgYmFjayBqdXN0IHdoYXQgaXMgcXVldWVkLCB0aGUgc2FtZSB3YXkN
-Cj4gKwkgKiB3YXZlNV9wcmVwYXJlX2ZiKCkgZXN0YWJsaXNoZXMgdGhlIGZsYWdzIGluIHRoZSBm
-aXJzdCBwbGFjZS4NCj4gKwkgKi8NCj4NCj4gVGhpcyBpcyB2ZXJ5IGxvbmcgYW5kIHVuc3VhbCwg
-Y2FuIHlvdSBmaW5kIGEgd2F5IHRvIHNpbXBseSBzYXkgd2hhdA0KPiB5b3Ugd2FudCB0byBhY2hp
-ZXZlPyBTb21lb25lIHdpbGwgcmFmYWN0b3IgdGhlIGNvZGUgc29tZWRheQ0KPiAoaG9wZWZ1bGx5
-KSBhbmQgdGhpcyB3aWxsIGV2ZW50dWFsbHkgYmUgb3V0ZGF0ZWQuDQoNCkFncmVlZCwgdGhlIGhp
-c3RvcnkgYmVsb25ncyBpbiB0aGUgY29tbWl0IG1lc3NhZ2UuIEluIHRoZSBuZXh0IHZlcnNpb24N
-Cml0IGlzIGp1c3Q6DQoNCgkvKiBUaGUgZmx1c2ggY2xlYXJzIHRoZSBkaXNwbGF5IGZsYWdzLCBz
-byBzZXQgdGhlbSBhZ2Fpbi4gKi8NCg0KVGhhbmtzLA0KSmFja3Nvbg0K
+Hi Stefan,
+
+This series only contains the read performance optimizations and does
+not include the workqueue-related updates yet. I will send out a related
+RFC today without the adaptive selection scheme for now.That part is
+quite complex, so I am still refining it and there is still some work
+left to finish.
+
+Thanks,
+Huiwen
+
+在 2026/11/30 09:05, ChenXiaoSong 写道:
+> Please see the email below:
+> 
+> https://lore.kernel.org/linux-cifs/ec609ac9-c250-4e38- 
+> a0d1-9f7ff5252436@linux.dev/
+> 
+> On 11/29/26 16:20, Stefan Chulski wrote:
+>> Hi Huiwen,
+>>
+>> Any update on this?
+>>
+>> Regards, Stefan.
+> 
+
