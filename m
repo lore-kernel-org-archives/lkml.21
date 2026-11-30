@@ -1,77 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063451;
-	b=pWEsjhDLf2X2sZz6DFg8xkOd6GKxEnsSgOob+nC0KcEL2OCEUFnSDUL5uU1ebbDS3U79
-	 W77Mm4V+1p7d1+npkfTZr561OSBqBa90ebPpDkPfKBz3Z6gCvgGDIav3fSer4Cr3OpjAl
-	 IgU518JTlw2/5mxDZnC5RcXQmLwXFQDm8B/yzxieu2795EMJK+XWu6tKPq1lGygZ5TSft
-	 iTzzl/4BC6KIEA2rlK9hWsg29lrfe6f3ooGL0JiyPQG8OWP7r/kZPeKPSgBQ7fATcbypb
-	 R4eCFIXA5BAlFxo36y5EGodzUaVw5yXjTGEw+ou/KXbM1uDrtA6F93DpZ/xWdkVwy3g==
+	t=1796063446;
+	b=gRAnKC2s7Prx7tdUUyycu4AxdqtLn89DcOMvcocZrZpygI8RwCtBTNt3YXoFrGiUvxIU
+	 7Xq8vbI2SvT4wvc0FU16CiTiIA9mS1r2EbTjFa/zQD7raHO5BNtzMh/DX7mhJUaFcxm0p
+	 37SJzGBt1lHY/dClx06Z5yN5io1E/Xj13Ga4BH3proG6qsZz2jWN3JaBO8b73tBIzwNlP
+	 9VxuOgGFZxNNSAZXm7Kya1Rm+4fZuk0itAChqrUdJ47VtDMqYXAj5luPKcYCQwlpMY8E8
+	 uRjoMGXG48tEm6TO7JAP+xpAPWkBLpvDIfAML5MPluvgyAhJYVlWMU2Ff7G0qim6uQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063446;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=0pD/PF7w2aczt0K4X5vQx8RWa38p3rtKkSLkCwjHXlM=;
-	b=O+PEvbRr+Vl14vB2LRqXV/9jNCoW8XH8Rkvw63StdXGQ9k/VBRUi7x2edKLcMdn9SGNw
-	 Y5q7H+V+ntWpFYlR1nvveczDAuMbzYB561147aD5MwGJjT/jsG4+2zs6BAgDRAnV4rkEK
-	 nBuR4ftUVEm7q5FJvPqKIq0k/h6EzroGgeZJ/4JkUvnq0ao7zvgy4+6GOx5K2Uj4FIk0R
-	 OWYEZcM27fd1ly+1vbjkOMbn66Ht/qWOaDbJAuM5v+EtJ057NGYnoHlWMu3sagbNpIw+d
-	 moxw6Z+sZ+eabaMKNcoTMVH4xi/1KYN00okPKlws+3NF5FZY5sLAAHyiNMU5b0V8HIg==
+	bh=J7L1nbeG1z4wDvElMBWGkHxse1riDe9L0LezscsN9u8=;
+	b=i3t7NlQCS7jU1JR+tx7KxHXJeebpiHvMyw9l8Kq3qCzmlACrBZu+jP9xCoc1ODgmTge8
+	 GmpGO2grv2V42uy8pMcixhNGSl8BmLBV7cx6ljXVSWO+szPdvtL+QsPLkfPnB/PYFNd7a
+	 zw+BEHoHOp638YIvpL0KcPprjvtsFi8UlNkOb3IMdPdYBHOuNzddmcTvr2hDTOFlXFDd9
+	 r8PxGGbfcuTzVkzBBOytcNZQv5KViIpyNNfsTZSeDl4vOfwmTT0r7vivQPC6zBa86TZKT
+	 lKgF2MOSJWujQ3EDaab5lzQevKYD4cK+rlM5qp82grMmXA3oqJ5GkuX+2I8Nl8OZj7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EjdngttV;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF66760A2609;
-	Mon, 30 Nov 2026 18:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF66760A2609
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF21606A6B6;
+	Mon, 30 Nov 2026 18:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF21606A6B6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EjdngttV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063449;
-	bh=OrORXCAESSNybHGqkc0JvK40bHsTrwpOl88CDJg2wN8=;
+	s=mail; t=1796063444;
+	bh=WBUGpdZH5bkgva/e6QcG39EaE0tQJ+LhBvz64HUfCys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=diL0wXvAxYnpxTDaO+YVPecnfEd+T2RQZxEO0lywr2BvBaDpf//4Q7E88gBfZfm2m
-	 jEBoZ+WiW2n2GS19YLK2zL8MLDWYYypRCOOmObkgb2QKRkXfK9X1AEHqDH6Q5hWeCF
-	 yJRzYlSzwDd4I0lX1D4Hjt6eBd2sg8WNpBp0wLBiphQ61wV5qLxhEXgFTJBVlO5Wzu
-	 1FhAk3juePHJehXrb6iaBu8SX2UU0DippAj6+OtP94XuVbKB4CDf3d5+pVbXJxpthH
-	 J5y7MWB2qmt1fLvR68VjcErcXBb+ikr/LlykLD/636b9m7Qpfp0JTWEy9OG74Pt+X6
-	 O/cTxrC8wokCg==
+	b=EjdngttVcYOw1c3XnnOJikgZLa1xIYmjr7j/29TjHS2Sz/sBFfSaU9afzWI5FOybj
+	 TGbXa172cFav/aHJw+dogjrWmwrG3Pv9M7H1NciIz7dJ7OzQ1wuCPvuSQ0o5WJCPMr
+	 ELoGX5KRwaAJIt9J5X3HWjUQhsOCRoBQLbouQ9GdEf5ixGoCqAleMU6nhabmPeP5Vk
+	 9YC3W/rTPRf6pkvtQ7JTV92c5Nuon9Xq+D813uSDJSwZ8oSyzu/z96htHTJtjgEvW4
+	 LLh/rJKXivXFrdq6tMkr52yLwUBqHxlt04p3hnLeNtbVBJI0CPXVrT3jrxLMTl441Q
+	 Ua0R+AjRvUFPw==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 062E317E12EB;
-	Mon, 30 Nov 2026 19:30:46 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 852EF17E0E01;
+	Mon, 30 Nov 2026 19:30:43 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Detlev Casanova <detlev.casanova@collabora.com>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Igor Velkov <iav@iav.lv>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	hyunjungg <hj351016@gmail.com>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Diederik de Haas <diederik@cknow-tech.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
 	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from probe
-Date: Mon, 30 Nov 2026 13:29:38 -0500
-Message-ID: <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] media: coda: fix out-of-bounds read when parsing H.264 SPS profile
+Date: Mon, 30 Nov 2026 13:29:36 -0500
+Message-ID: <179606297702.348956.5894457718234239605.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
+In-Reply-To: <20261106125455.2612376-1-hj351016@gmail.com>
+References: <20261106125455.2612376-1-hj351016@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,26 +76,24 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 30 Oct 2026 18:02:04 +0000, Igor Velkov wrote:
-> Since commit 6a846f7d72c7 ("media: rkvdec: Enable all clocks without
-> naming them") the clocks are fetched with devm_clk_bulk_get_all_enabled(),
-> which keeps them enabled from probe until unbind. rkvdec_runtime_suspend()
-> disables them on top of that, so their enable count never drops to zero
-> and the clock gates stay open while the decoder is idle.
+On Fri, 06 Nov 2026 21:54:55 +0900, hyunjungg wrote:
+> coda_sps_parse_profile() scans the compressed OUTPUT-plane buffer
+> supplied by userspace via VIDIOC_QBUF for an SPS NAL unit and then reads
+> the profile_idc (buf[0]) and level_idc (buf[2]) that follow the NAL unit
+> header byte. Neither the NAL scanning helper nor the final dereferences
+> are bounded against the end of the payload:
 > 
-> On RK3399 this also breaks restore from hibernation when the boot kernel
-> has not enabled these clocks, for example with rkvdec built as a module:
-> the gates are closed when the restored kernel takes over, while it still
-> counts the clocks as enabled. Powering on the vdu power domain then finds
-> the count at 1 and leaves the gates closed, and the first QoS register
-> write of the domain never returns.
+>   - coda_find_nal_header() dereferences *buf++ before checking buf
+>     against end, so it reads one byte past the payload when it is
+>     entered with buf == end (e.g. a zero-length or start-code-terminated
+>     buffer).
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: rkvdec: Do not keep the clocks enabled from probe
-      commit: 3c51e909f29f03ef409e2a914f75da87938062ab
+[1/1] media: coda: fix out-of-bounds read when parsing H.264 SPS profile
+      commit: ec7f6a3a88b57e7c97b0d6ae06c0fbdffc8e30a0
 
 Best regards,
 -- 
