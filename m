@@ -1,49 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042230;
-	b=XaRt9HP/s5DttuxJRFOO9dg2LYtAmok5g2eJaLrJbObgF8t5u87HYgZIlBUKUQ1oqNZY
-	 euqz5fYYzGfBKLxRICvMwckz5q0j2BJwx7Dxg8aQHag7Ae4OOK437Uwi/WfuLTmuaF3ry
-	 LxsyKyETmlAYnkQ7/u3BTIhrsNUeRallEjDWBI82DX75jTt8vLpYjN5AFmPJDgE3SKWZ5
-	 rGctxA4XYuM4SKZDo6m5Egeogjqrxc245PrnYPjzgX0A6uAIGTUiX7jJbBTeqJdQbXyi1
-	 HojbOvKY/NUAynkc+U1L/tTCKKrwawF2g7OO3fEqY1RuSZVzCQHNm+KcT7buScPR+6w==
+	t=1796042236;
+	b=zZNeEy9u9uxMXj9ABRFrUzZTkAGkMWgTdKQOHpCHxkdgZ1s4m1hVcDY1AYyRwIRFg/dd
+	 KSaoK8/W2DwYZv4LNxwLUNoMyeURSdYZm+uNY7ggg83zGo9LyfE5Ortn9n8jwmbTv08Z6
+	 uh4TXJsrqI5Rr5XgWniyVilIUR0e46MiCp2kS/j/5UwFvAJ+byNgFs5UuQ1aq5Lo4Xc8W
+	 1MPwnKHOwec75nGBeKApK1suTEbxeIw7bBO5zkq5oVvsYqr42015E95Eh4LlKbxJTpkJO
+	 sXOUAXUJ6Ye8GwH2fTPky2nplx6hs1/ZHwtFyqNKSsuaxCpszGPrh68Q/FmZeTXsw9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042230;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=PyqAPm/g2QHQ3Cyu+JxXhFDrdizu8aNd+F5D8uAc604=;
-	b=5VwqlIZdkLFopsj+biKJfXaOwe5u6VYqm90QeBUUra8SwQsBI73aeEHHn/L30cBahAPu
-	 brqMoMck49g9lfEUg3oTS6Njr2oaUNZ5LVTE6xYObToS5utJ/KSR8hnVwObDST9zY+e4F
-	 DnNwMSfMUc9S0oiMX43nGZbom2+orpLnRNQ0HQAUx8yMlK1BgubbMJp+jhP94xkhmKcip
-	 QuZ9pHP1Rznu5a2RnMCiV/w/R3J/Q+0U8wLnAIwKJ/10qyvJ1shIdSRn60VBdOBywWqLq
-	 i0HBl9djO3/z6uRfy5WqpRfdk8v6H6zsAP4dnGaDFPhr0EkA+cIz8dTdxfsbEwhDkRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042236;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=meJZdhAL9RaftHZen0n2sNYAWJjVQVrWPKYzHDJHIbM=;
+	b=Ua/Yb0GaBBPhx1rtvHP7d1bt13kbtcWNOVP4QfgVr3lQdBiA4Jx8FEVTbVUPQM7gRnOi
+	 iiVFb1zpPnsjvLt7fU9Ry9U4vZ9m0J54x9g0g/LtI5f0Q+0PHvdVmwNsLHIZsCtUKFqHS
+	 O8FMwOOsi62Bi9123RiTtrDQELerc1lIOs4Q/KLBD/Y4Ske7DYDxlOXg+/sdZ0Jfvpw+c
+	 WpLKqwbScWxEaHZFXXU1wAEzg5zC6SZLOxCIvsXjAiG8+cQcJTliNdGYhydtzPTIndKgl
+	 7ZIBczuWnfdx9db+ZSeEhFgF9CcZXvkbqW1mDTlvfp/S7XGBIde1jtuMXOcLyUw8Gfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HGL1BNH0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFF19606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:37:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF19606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R5CgdA0W;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RTFfWp0+;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0902606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0902606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HGL1BNH0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2DAEC152B;
-	Mon, 30 Nov 2026 04:37:06 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 299603F7D8;
-	Mon, 30 Nov 2026 04:37:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796042229; bh=L9tAtROYSTJjZvhxUIC62hG0d3gQrP8QYggugsGhy0Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=HGL1BNH0Kj31JLc7DbwLaPsyquF+d6ujXfSgUzvk1OPX7rLY5SxDgJ7TjXjI4DPQV
-	 A8dN0wO8X73EfWGH1+P/mChAQR7h6neU94yr7qEPSingbrRuU4ZXD/9bPCgz8cPa/h
-	 pxBBOxxGfsKKEbfIJhA7cCKN/O4N5k44gJipZzmg=
-Message-ID: <b44bb19f-6202-43fd-8b22-8df33fba6a1d@arm.com>
-Date: Mon, 30 Nov 2026 12:37:04 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=R5CgdA0W;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RTFfWp0+
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9VA7J367304
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:37:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	meJZdhAL9RaftHZen0n2sNYAWJjVQVrWPKYzHDJHIbM=; b=R5CgdA0WZyOE09LJ
+	Mup126kE+JsY2tVUsx1EGF02l6vp6AeN5c8SdDvzUgF/9dKtKnJ1O16Ng6ebCvkX
+	MfTQ/obFfdOApM0Nv0VbRreKwPXaN7xmEl+VP1fiAOyO2bH6LdUr3oeVgduKdavH
+	9UEiayQwHH6FaQ7phq2eXfBhO0fYM23qIqNB66tU+YRDb0wdzn7MurNiZUwdwjDr
+	dlNQi+uwC+IIHEGiPRA99ScWyKNPzpKFnkhoBZfHXj9hmIkZk6KcA6HU/V+QOlA6
+	Q3qK9NpzINvtRdbNuO5ZPaxvGswdX/i/q10hk/qq/NTOwZhrvYDUzTjjgsh7rOu2
+	LX2cfw==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j90c1t4dv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:37:14 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5ecf0967947so451514e0c.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:37:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796042234; x=1796647034; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=meJZdhAL9RaftHZen0n2sNYAWJjVQVrWPKYzHDJHIbM=;
+        b=RTFfWp0+boaLQ1CTkb8+UpMsm4MzcR4fuNVQqLw/7u1YtG/4fc/DczJDZWRgZhyQDQ
+         Osa+Suukur8hAOFSCw9vraC5gBTzXzTTr4g5QkNzXqOF1v5vU4l0mCGY52dHH+3Qf2OB
+         v5cLEfG1ehocS4JkSI46PMG1zfQQODgk4YKPDXb3giNzfLlG9tieW4XWttjIkV8F1DGx
+         RfkpO25kg2jXdFfZNBtGL97CxbSFeY+7m8TG4trXyzwyZguz0tU/VSqlzYNUo8w8XzG+
+         WxR/smujILIqINvB4HYiZI4NYlHy5uRjmdK1py4P3ez4mHjxIdMpRvF8grzG8FN5CF0U
+         gOuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796042234; x=1796647034;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=meJZdhAL9RaftHZen0n2sNYAWJjVQVrWPKYzHDJHIbM=;
+        b=hBHV0SRUyvFHJNogBgIaMzJpCDw1X9XnMCbOVb+eJUEsn3qAAhFKq91AOhBqN+tRJx
+         F/mvOKIx+z+eXbl4zlYt6nwcXD3XvPntrHoAmhe0UgzlVB/cdJ3QruNixyHUCjJNXfZh
+         vb8dm9Qgp8tcykivg4EK4u89JkdZQ9dRtVanM+2hIu1Gn15/dZvQuvZqJpIQ2OdR3kCU
+         4y2C4/pApBkW+SbGfAualcXaQQs16PIXmEz460rRUd1vjVg20dRbEZFLenxwDxmMqV2U
+         X+oPFcEUBLFTrHzSab2UmyCIj/rIXBIdgnzcA9xzDyjZ6qVak0HiqA0HtkmOiVv+D+wG
+         RdVA==
+X-Forwarded-Encrypted: i=1; AL+hErH1mGXs9Ut+lFWeVHxNI1gFlUtiktsE9nVdQAe8oVFyT66fvQOmGpBMSZ+DUn/E0iwIs8Z2KYenN++rHzo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VFyocfyWOFPdfEGqkM9MkvmIfnLuQkx51kzJJ45TLX/eWx97s
+	J2xb2z0l0lEbTc0QK/N0Dxi3DDOJQGEWcWTnipVBCSQPMV827Zx2qAaptviBF6Z5aoNeXmvjAxJ
+	jJMYIeMUdik+E5am9mBz54TkE9prKRZOUkjTSoomHONpUWbTpsUAHO6zrPTy3zLXEUeINezKcEf
+	8=
+X-Gm-Gg: AZFdTZe1gHqZA/aP++0EsCF42Hyh5abPkLeUXT3uDMmzAtnGSOrVyjKR17KBhADDKGg
+	Q9dZ1P6Tl8oCIRvgnmRevx9jLHiY5RZHOOAuoszlm5U2cig8UYJ+47HZcDi7QK4Gbt8Klj/xBdb
+	fBCGTYEl+Xs07Ngx+eYiDxn8IJwxokhD+9D1vpgJgCWQpikhnMQHr1eo5zpADpN9E3oYNKuFnT0
+	uniDFe3pMeC8hFufW7khOOov9dxGh8Qim7GgZ3cNQ7Hf3LsYiCWcdRO93ILBD3nyJAMckfhwWsq
+	YLJSHzWE1BNXxd2Jpq3JDpUqgYgIckaHK5oeTUVx5x+tOIH5u7QjQpQ+qwkDRMKYH+kxzrk3Xdf
+	LCThbvM+DHhH+reV1l23sQktUNuGkoWlYjHGiVgduHokcO09ARe5U9kp75lNduVQ7TEz2rCQ=
+X-Received: by 2002:a05:6122:464b:20b0:5e9:397d:b197 with SMTP id 71dfb90a1353d-5ee8af551bfmr24362599e0c.3.1796042233824;
+        Mon, 30 Nov 2026 04:37:13 -0800 (PST)
+X-Received: by 2002:a05:6122:464b:20b0:5e9:397d:b197 with SMTP id 71dfb90a1353d-5ee8af551bfmr24362529e0c.3.1796042233261;
+        Mon, 30 Nov 2026 04:37:13 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0419b7sm8213328e87.55.2026.11.30.04.37.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 04:37:12 -0800 (PST)
+Message-ID: <de0ccfef-ccff-4a8a-83e3-a36822fc3d9a@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 13:37:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,165 +117,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC v3] arm,x86,fs/resctrl: Generic schema description Proof of
- Concept
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Tony Luck <tony.luck@intel.com>, James Morse <james.morse@arm.com>,
- Dave Martin <Dave.Martin@arm.com>, Babu Moger <babu.moger@amd.com>,
- Drew Fustini <fustini@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
- Chen Yu <yu.c.chen@intel.com>, Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@linutronix.de>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Peter Newman <peternewman@google.com>, "x86@kernel.org" <x86@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+Subject: Re: [PATCH V2 2/3] arm64: dts: qcom: lemans: Add CQE register region
+ for SDHC
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>, andersson@kernel.org,
+        dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org,
+        robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+        mani@kernel.org
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
+        pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
+        shiraz.hashim@oss.qualcomm.com
+References: <20261125082055.488583-1-monish.chunara@oss.qualcomm.com>
+ <20261125082055.488583-3-monish.chunara@oss.qualcomm.com>
 Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261125082055.488583-3-monish.chunara@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=R7+WitRX c=1 sm=1 tr=0 ts=6b0d6dfa cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=x4N_RB_AA9w6VKicjzwA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
+X-Proofpoint-ORIG-GUID: sm5BnZVW2C9pVKdAvAOT-F0kcYPPXXk6
+X-Proofpoint-GUID: sm5BnZVW2C9pVKdAvAOT-F0kcYPPXXk6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MCBTYWx0ZWRfXy5aDold9XZ4e
+ AUHkJRx8Ga2gimZrfMnHGdpsVKKTBy/r419bkgmgXb9ESaIE8SJyuJWron924cKnon6e5gk63Fv
+ ysTgKAgGPcagFdcdhO4t7TyZd+X3h8xGfo8y/BaXqyTsVCkYEaY7Nf9uaVPDVXg6P6JVA9XsAgI
+ E7huB0H20cFKwuMKV7td6Fjd9fYp7Qb8cbulGHnABKlIMCy85noommZ+lk4se1Rvz2YL4RZTbyY
+ xEDTcWlzpCB3/UkMVRSQ9tmXfayAj4MsChb3eZgd/MgAQd9vPm2T5/ukB6YoukMy1Hs2ZB8KDb/
+ 73YKdA0HZxS36qmRx6HyL0Fp2ujY5ZRBFclVDiyfbbM4paOL0245G6fLhRlXeLbQ8TII3q+P34z
+ ARO1dVuLWKiLdEyujr8Q55KmH6sha33HbHBK8rGkOs65JOhuqpeSiY35GqKsTg/WCBKwhQ52DA2
+ kiGte5D7vSu8aIqjecw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MCBTYWx0ZWRfXzdvBLT82yGcA
+ d9cM1kLwo6VYRX+9Hx5monZhYUpvIEoXw8mr0v305KQfSOKhMZLiGNVxzM38hKS5iUgi7eWNV2E
+ nIhSIIVWKQiX6xBP5veFCpA2T08Yy1I=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 malwarescore=0 spamscore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300050
 
-Hi Reinette,
-
-I still need to go through this in detail. I compiled and booted a model and didn't spot any
-problems. I've replied to your questions below and added a comment on the control relationships.
-
-On 20/11/2026 05:04, Reinette Chatre wrote:
-> Hi Everybody,
+On 11/25/26 9:20 AM, Monish Chunara wrote:
+> The SDHC controller on Lemans has a Command Queue Engine (CQE) whose 
+> registers sit in a separate region after the host controller
+> registers. Describe this region in the sdhc node, along with matching
+> reg-names, so the sdhci-msm driver can map it and enable command
+> queuing support for eMMC.
 > 
-> I believe that discussions around resctrl's upcoming support for multiple
-> controls are starting to settle. This RFC aims to capture all the remaining
-> items in implementation as well as documentation. Please point out to me if
-> there is anything I missed.
-> 
-> RFC v3 of this PoC can be found at:
-> git://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git branch resctrl/controls_rfc_v3
-> 
-> Please refer to the documentation patch for an overview of the planned interface
-> changes as well as user space contracts/expectations:
-> 
-> https://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git/commit/?h=resctrl/controls_rfc_v3&id=95ff9ff7430095cb7264946c944c750315db73d9
-> 
-> Remaining opens:
-> ---------------
-> - Ben: I do have a question about the formula used to determine the size of
->   a scalar cache control. Please see patch changelog of:
->   https://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git/commit/?h=resctrl/controls_rfc_v3&id=8695aab0997d5aa60e104374fae9701f51156c18
+> The controller also needs the XO clock as a reference for its internal
+> logic. Add RPMH_CXO_CLK as the "xo" clock for this purpose.
 
+These are two disjoint issues, which could be fixed together, if
+the commit subject was 'add missing resources' rather than the very
+specific current one.
 
-
-Questions for Ben: [Copied from patch]
-- The scalar size calculation divides by resolution before multiplying by
-  scale and the control value, so precision is lost when resolution does
-  not divide the cache size evenly. Is that intended?
-
-No, just a mistake.
-
-- What does "scale" represent for a cache control?
-
-Hmmm, my patch only really works if it's 1 which obviously isn't the most helpful thing.
-
-The scalar cache controls that I have been considering are CMAX and CMIN. These are programmed with
-a proportion of the cache.
-
-'scale' needs to keep a consistent meaning. And the 'size' of the control should be the same as for
-any other scalar, that is '(ctrl_val * scale)' units.
-
-If we have non-proportional unit, e.g. bytes, the architecture should fill in the scale based on the
-cache size and not leave this up to resctrl. In that way the same helper could be used for the size
-of all scalars if we can make sure the units are correct. Although, we are now back to the same loss
-of precision problem.
-
-If we have the special proportional unit, RESCTRL_CTRL_UNIT_ALL, then scale can always be 1 and then
-resctrl can calculate the size based on the resolution and cache size. The loss of precision can be
-avoided here and looks to be the best option, at least, for the MPAM controls. Here we could use:
-
-size = (ctrl * cache_size) / resolution
-
-Does that make sense?
-
-
-> - MPAM only compile tested.
-> - The same x86 "SAMPLE" code as RFC v2 to demonstrate emulated controls.
-> - Add relationships between controls. For example, cannot set "MIN" control
->   value to be larger than "MAX. Unclear how to do this in resctrl fs when
->   considering that the relationship may span between emulated and backing
->   controls. This is potentially something that needs to be managed by architecture
->   and thus potentially without a consistent failure to user space.
-
-The MPAM hardware configuration is still well-defined if MIN is greater than MAX. However, if MIN is
-greater than MAX then only the MIN is relevant and so we don't gain any extra configurations. Hence,
-from an MPAM point of view, the controls relationships aren't necessary but if they are there they
-don't cause a problem.
-
-Thanks,
-
-Ben
-
-> 
-> Changes since RFC v2:
-> --------------------
-> RFC v2: https://lore.kernel.org/lkml/d258a32f-12d5-464d-abe9-4720fb3e44b3@intel.com/
->         git://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git branch resctrl/controls_rfc_v2
-> 
-> User visible changes:
-> - Make scope a property of the control again, now in addition to a separate
->   allocation scope of the resource. Expose the control scope via a new
->   per-control "scope" file (L2, L3, or NODE) that tells user space what a
->   domain ID in the schemata file represents. Needed to support AMD's GLBE
->   and CPU-less memory bandwidth allocation. (Ben and Babu)
-> - Name controls according to the scheme agreed during RFC v2 discussions:
->   <resource>_<resource_scope><control_scope>_<control>, with the control
->   scope dropped when it matches the resource scope. MB and SMBA carry their
->   L3 scope only implicitly, so their new controls show it explicitly, for
->   example MB_L3_MAX, or MB_L3NODE for a default control at NODE scope.
->   https://lore.kernel.org/all/bccb1249-e722-451a-9c75-8aa846713045@intel.com/
-> - Report "max" per domain in preparation for systems with resource
->   instances of different capacity. A bitmap's "max" no longer has a "0x"
->   prefix. (Drew and Tony)
-> - Drop the "min_bits" file. The "min" file of a bitmap control now reports
->   the minimum number of consecutive bits.
-> - Only offer, and only allow switching to, "native" control mode when the
->   resource has emulated controls. (Ben)
-> - Only allow cache pseudo-locking via the default cache control.
-> - Display the "size" of scalar cache controls. (Ben)
-> - Stop reporting scalar control parsing errors as being about "MB". (Ben)
-> - Document the control naming, the "scope" file, that control values may be
->   reset on a control mode switch, that legacy info files return no content
->   in "native" mode, and that non-legacy resources need not have a default
->   control.
-> 
-> Other changes:
-> - Require a control and the controls it is emulated by to have the same
->   scope.
-> - Require only legacy resources to start in legacy control mode.
-> - Generate control schema suffix once during initialization.
-> - Fix initialization of the list of emulating controls (Ben), clearing of
->   staged configurations of backing controls (Chenyu), and Haswell control
->   initialization (Chenyu).
-> - Reword changelogs about CDP, allocation size and the bitmap control so
->   they no longer suggest resctrl will only ever support one cache control.
-> - Fix checkpatch.pl issues, subject prefixes and changelog typos.
-> 
-> Series structure:
-> - Rebase on:
->   - x86/cache branch of tip that is based on v7.4-rc1 with the queued
->     resctrl cleanups
->   - MPAM domain separation that was extracted from RFC v2 and submitted
->     separately:
->     https://lore.kernel.org/lkml/cover.1794283825.git.reinette.chatre@intel.com/
-> - Squash four patches into the patches they support:
->   - "fs/resctrl: Provide control to cache allocation"
->   - "x86,fs/rectrl: Provide control when requesting arch to update a single
->     domain", which also keeps MPAM building at every patch in the series.
->   - "fs/resctrl: Expose bitmap properties via new files in schemata folder"
->   - "fs/resctrl: Include emulated controls when determining control field
->     width"
-> - New patch from Ben: "fs/resctrl: Display size for scalar cache controls".
-> - Move IO allocation control selection, and the helpers that display the
->   new control properties, earlier in the series.
-> 
-> Any feedback is appreciated.
-> 
-> Reinette
-
+Konrad
