@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076622;
-	b=fjPhyamjecNMAvlwqObw9R6YmzZb1BV5zRvIVaLbg1XbMdcor3Wg4Hd50o8sAJX9WZkU
-	 pTzyVQmu1fsYeDNwu5oWI3Zwg0Db8L/MGwwzZ6UHCtXT/Q1SAkzOGYqiet5V6hvx+oLUi
-	 80h7m/GsSoiIpAX1is5Cbbnme9+PDyPu/SFZ8J5//Y+sGCsmnc9Ns/qkj83zqr++Tux/D
-	 FQXYm3yq8/BuXAZjkLkrcDPEVquIcS2Kd4aD/ZTRLNsmsZsZb8v00nxh9sGm2PYAhy0WF
-	 r7xziSEJn/xPltJL7jk4nfLnXgtg00R1FVW9TbdFj/S23vjAB4g6GrkMQ+LiWKgNjbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076622;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qmfUgeXWE/6aiQ71Q1AKQ/T3LcxHBy/8GTkrHD+QPMw=;
-	b=ChO5OSI0q1Lvx250bHaxqZCTfhdiSTmbvDc1/nHI1s0QfGPVGez14nPseP+mW7bwEUNc
-	 WRYr0qaBOFJYZ9BG3rqPyW9uxIeU1ZgECP4MVf2HtLTbMpENJd2x40BAAvCuZHbx1Ru4a
-	 5+Zmb0Q6nHqZzJFSLuSTkWbJdnc4A4JH6LcCSZxPTHOkUbWCj+fnGNe+L7Ly/E10Lx0gt
-	 rjUSSXXO94kQeFO1wTkw59NEH7ddVOIJKCrxlL/lZatlrJnPL8RRJYkRHRZrcUZOusTRw
-	 X29iu/TPZmeSeBNLP12GA7uijK5voV40vAbc19Qu6MRdkleUPm7OTRoCn5UPSWAVZLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=CDIckmsj;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796076752;
+	b=ozbr7jgIaiFSG+8phodXBIEvK8+OQd293n3wNG9clBGiA+8iqLyc1WUUk41Ox97IAzkC
+	 o3joU5YsMA2mC2YWn6bA+M3WIEicLNewfCOkvy2LZYPoPiiFK3Mw6/YpMjtKjnduYnSnq
+	 1ES6vK9OS1LZhTMUN6sROp/W5X3zrFcwjX7q8Z+UmU1OB8srg7DxFsDC7BIluBnIp5EZo
+	 qI3xOH510bLfbeYy8HL55oBNpn3pYxWfBpUpnW6K1UFu6O+H7gBN+mFVFVHqTxiuzLJcS
+	 laGW6BwrDXDwsT9vf9xDhS70WKIyNahcIH/JCLbXUFz1lEgXtUBv4vSNP8ECr/Ja0cA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076752;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=clOqkFHUDl8NE+q9WvSrH3jQvB8oWOL6lnk0ckoNLbQ=;
+	b=zw62ELXVWzVf6f/o79uw7IxW0xsiwuonIARyhjdSvw+NGo1f0vli4sYanH3wd5HXINnE
+	 YbwLp8+7/Tn5jEpvWPODXnnz+eRu3Mv8fOuNVWhJjcf++loixkOzJa0xl7mnR/Mt4VmzY
+	 QBiEkp4S1YjlmqxCB94M9zsmFsCSZtplQDsUHlTgiN0LsIp6X4GcI85hVcuFRh5DP9cpG
+	 ScN1Ccb5LeeTrCULSfME0kx+Kyp0guBgJUsfcA0Cbg2D5MgxFCynRW/JYD/DgD4pcYHj1
+	 5Ffx7PxE+LDqjIW1c0Q4jmteGMrLjwnGUpQQMSpKmjO5+lrPfHUgJ44ZkakzlGqdE1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sJHIYT20;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.39
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011039.outbound.protection.outlook.com [52.101.52.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50243606A330;
-	Mon, 30 Nov 2026 22:10:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50243606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6E6606A31A;
+	Mon, 30 Nov 2026 22:12:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF6E6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=CDIckmsj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=qmfUgeXWE/6aiQ71Q1AKQ/T3LcxHBy/8GTkrHD+QPMw=; b=CDIckmsjsbpVw8o0RngDYD5ZJq
-	O/5x+5yDKg3JzV2exIu2QlbZC/l4R9o0kT16r6LGalothMAFCH8eakuADKrUEBXPCSpJZpipRb8zl
-	/s2CPkkmatfuitHAxU768n0BwsZlDBk1+N4514vRewNm/DudoSxrvdPm70ZC3yLIXLlch3d9QCfWw
-	Z/qpjeSp+HwBSneFn+ATXs2bGCR1k6+Rf9goUVzhU+vNmuLJ53moJosKZwG55HZNjtvCrR+nNDBcr
-	0XBccftbY7lGC1Vd/3/ruJMj31hxHKTfvH+OOEEJ8xgOJGCrJFijCLKSbUJSFt+cVe3D2WbvK7pic
-	mFKpNS2AzLZXceuHzJXJYGmNzrNczQ2rCWlWJw5DtD4DBoMd9027on0Ztca/AAVQhtXoIjWS2ecwh
-	6cqXCol4SRC3fSy7cDjnTO8XCgUx4aRAdAgHTsk4mudsNYzncLmC21+Q/Y9Br22OM5Evd00x3FuYV
-	sPdxLXu23zYq+V3yqNza5aQN;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xY9Zg-000000005hG-1Msd;
-	Mon, 30 Nov 2026 22:10:17 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: netdev@vger.kernel.org
-Cc: metze@samba.org,
-	Potnuri Bharat Teja <bharat@chelsio.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	linux-doc@vger.kernel.org
-Subject: [PATCH net-next 1/3] cxgb4: support the enable_rdma devlink param in runtime cmode
-Date: Mon, 30 Nov 2026 23:09:58 +0100
-Message-ID: <2532e7d175c698b77b7a733641608eed83d07f90.1796076486.git.metze@samba.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sJHIYT20
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=m9R1Zaw3pyaatx79IjKqkaBqyye9TZ/mA+MtBz6rviuTYrAqvC7RMLIvxLBp2CyBx377tAnF1z9ALCX4z8l5JBouozrq95TYSaaaU8/JJMYhBuUFPD35ClA7PD4ELNPcLGHZgTB7kRSJXw4d8565V+CATCxVlmtKKPXzdMfLaFPx1J2zCfWLUh5IGdI1PvuF3Ak4lTYHgAAkEUu+I4cimPqilhLePG1umetSximCO7mWvL4wsfSMBkUrAr6mpLtPTz+/LQXcNGV+Ff7TdaWdDQpNGjXDTUdVtSgY8TGcQBB7wgjhk4JxEwmtYXlDRy0/XJ8mjK6FM0ZElmCwBthiJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=clOqkFHUDl8NE+q9WvSrH3jQvB8oWOL6lnk0ckoNLbQ=;
+ b=az8uRN2aPmwkSPN68QvSYlVHAvhEjGrO3KPDeE95QTMJW4z4mpzPd9ThuujpjPFld+8CqtyZ/D4unJNe4yF/7sVBSUc/Eg1g0/pjUvR/XB2zFADAv+CnMmRgnEUAygv+5PmcczITaPgjYAsxsapSBW00eIBnT3xcoWdD//fWSrmg5aTNG4EKAVSesG9vkvKIKG6DahSKNQX94DIrvrhHQkZgSqjXsszm0zHPf7Jd98/L4h3AuSOy5iCJf5bH3nU5DhHjZoGfazULsFublLWfQ8Rzr/80J13WmbwrZg/OMVKIkwjxcMRkHZ7Ag2k003HbOCQavNgp0n4v2LvhfdUB3g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=clOqkFHUDl8NE+q9WvSrH3jQvB8oWOL6lnk0ckoNLbQ=;
+ b=sJHIYT20Yh+JFkQM2DvEFFUjRqmoac8nulQC94o/vXH7TrVaq2ayGItFeYK5Qtn+cjQMV7Y5Usu0dCeMkeh6jrGctpFlCmw9ZVl8vUfi+U5PJUw22qwe3peDNAX6brikyZAMG4kzDDATD4c40TzjUEw68aSHb7MoStwo6T2WkWk=
+Received: from MN0P220CA0025.NAMP220.PROD.OUTLOOK.COM (2603:10b6:208:52e::33)
+ by DS7PR12MB6117.namprd12.prod.outlook.com (2603:10b6:8:9b::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.12; Mon, 30 Nov 2026 22:12:26 +0000
+Received: from BN2PEPF0000A98F.namprd04.prod.outlook.com
+ (2603:10b6:208:52e:cafe::99) by MN0P220CA0025.outlook.office365.com
+ (2603:10b6:208:52e::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 22:12:26 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN2PEPF0000A98F.mail.protection.outlook.com (10.167.248.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 22:12:25 +0000
+Received: from nigeria-2635-os.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 16:12:24 -0600
+From: Ashish Kalra <Ashish.Kalra@amd.com>
+To: <tglx@kernel.org>, <mingo@redhat.com>, <bp@alien8.de>,
+	<dave.hansen@linux.intel.com>, <x86@kernel.org>, <hpa@zytor.com>,
+	<thomas.lendacky@amd.com>, <nikunj@amd.com>, <Srikanth.Aithal@amd.com>
+CC: <kvm@vger.kernel.org>, <linux-coco@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH v3] x86/sev: Handle DR7 accesses in the #VC handler after GHCB teardown
+Date: Mon, 30 Nov 2026 22:12:06 +0000
+Message-ID: <55e961099c4169dc8b3853d4b05a330c572e8b21.1796075019.git.ashish.kalra@amd.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796076486.git.metze@samba.org>
-References: <cover.1796076486.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,420 +106,157 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN2PEPF0000A98F:EE_|DS7PR12MB6117:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6fac1d0e-d1ed-4ac6-23f8-08df4f2f03ea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	kyENMmNSa2cXNlapD5880HL9BbBAHoISw746R+CDutzCPiU51aaijwf24u4QjfKm76C3IShisbr0F4OSgHSL2I/EINl4og6qF/E442g5CAdEqVP0amWXVwQfEqd4IF31VqFONvD1Qbj3Q+SDceE4LYpxP13XXisp6GmhfzUQp6bW11uCYtZ5ktmyAAHuXggJug7AE5bvbLNdUpxulrzUDE0uzsNnoUe81gha/TY6phGogEJulbG8XWrrn+0IRcava1GJM6S3/z9NTJ7XRdYEHv4S9RBx9uuRPAj51hi2XwclRrt82VLUU7jcRGY6okO3jECLOjL+36PC3nuOCnGWtjkGOQRK+8mpWgm9JKiGHa2OFpsUcFt9jj1+3tseBkgdPEvNXdYVXMgyjPBbFYfOHasT8rX4lK2jOycNU/p8kNi2JMX0IEWPDQtWe5ZhBIhJLAfEtAQZ5I4uFLh6lGDVFhuXca47j7/Bo29blzg5xlKOMW/ZscLB2u8+v1Kct2u3unK4LD8TBeJCvrHVptVTBCrMci1Ou+SihaOHGcdG1blJRq/y9KOHoKvi6WolQcSH+QXnFTROTGF1H6FXmTBwGvWih6tsGHdiy5q+8lEtTV4Kbo3RSpK5cu/n01l2/5Kr2kZbs11gVkwlMPXTJMdc1eCaqPGlexoxjgpYYmkgMm1/j8q7+OY2w6hfyU6J9/l6f4oKto7C9j4VF3xmJsNHnA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	lRmmUMjRg/jspMhO+ObE8zj2N7h7Xl7234eaiD/CpoKRh252s3KJI98hGXZyp00gp4d9dy0ct1svUqdBJe8XfFe6X/5Ra7gSeSMeWAICzEPeyGU5obQ8CAx/MKjHxduD+qRY9JlmcjCiEA5aMIoS0Bfdw9+2JSqSjH+z64lum+/9+oDqbE+qMEvZ94hZHiemvb15qDf8cKVC90C5+/+s/UUcI1fF+c45NC7lNdScBUtvjbHj2UahyP1HPCv6nLAts3sfLFneNOSzmXmIQiOCPiJ4fQKFV0Ra+ZYfB8uGSbaNPIaQ3aZCkpTzhVPAhjSBWlB+TN97Le9iP1N3Th50CxlD4C8W7i/7bm6oTLqadCBxsEQ0jUpMhicdmDTVikZMh4sNDxGIyeLB0LoDEUJ2Lc53SD/UFMQBb8O8Ldz2JtGF32Xs/8aE+C+h8A8GB910
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:12:25.7195
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6fac1d0e-d1ed-4ac6-23f8-08df4f2f03ea
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN2PEPF0000A98F.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6117
 
-The RDMA upper layer driver (iw_cxgb4) can only be detached from an
-adapter by unloading iw_cxgb4, which affects all adapters. This is
-needed e.g. to use siw on the ports of the adapter instead.
+From: Ashish Kalra <ashish.kalra@amd.com>
 
-Register a devlink instance for adapters with offload support, with
-the generic enable_rdma param in runtime cmode:
+machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
+SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
+intercepted and delivered to the guest as a #VC exception, which is
+normally serviced through the GHCB.
 
-  devlink dev param set pci/0000:08:00.4 name enable_rdma \
-          value false cmode runtime
+By the time machine_kexec() runs, snp_kexec_finish() (called from
+native_machine_shutdown()) has already converted the per-CPU GHCBs and
+the boot GHCB back to private, set boot_ghcb to NULL and cleared
+sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
+dereferences a NULL GHCB pointer and the kexec fails.
 
-This detaches the RDMA ULD from this adapter, like unloading
-iw_cxgb4, but only for this adapter, the netdevs and their
-configuration stay. While disabled, loading iw_cxgb4 doesn't attach it
-to this adapter. Enabling it attaches the RDMA ULD again if iw_cxgb4
-is loaded, otherwise iw_cxgb4 attaches once it's loaded. If attaching
-fails, -EIO is returned and the param stays false.
+Before commit 3645eb7e3915 ("x86/fred: Fix early boot failures on
+SEV-ES/SNP guests"), __sev_get_ghcb() returned the per-CPU GHCB in this
+window. That page had already been converted back to private, so the
+hypervisor could not read the request nor write a response, and the
+guest treated its own stale GHCB contents as a successful reply. The DR7
+write was silently dropped and the kexec only worked by accident. Since
+that commit, __sev_get_ghcb() returns the now NULL boot_ghcb instead.
 
-iw_cxgb4 can't disassociate user contexts, so ib_unregister_device()
-would wait until all user space applications closed the RDMA device,
-while holding uld_mutex, which blocks all adapters. So disabling is
-refused with -EBUSY while iw_cxgb4 is in use, like unloading it. For
-that iw_cxgb4 sets the new owner field of struct cxgb4_uld_info. The
-module refcount covers the RDMA devices of all adapters, so an
-application using the RDMA device of another adapter also makes
-disabling fail.
+The GHCB MSR protocol cannot help here: apart from CPUID, it has no
+request that corresponds to an intercepted instruction, so a DR7 access
+cannot be forwarded to the hypervisor without a GHCB.
 
-Without "RDMA/cxgb4: reuse the uld context when attached to an adapter
-again", sent separately to linux-rdma, every disable/enable cycle leaks
-a uld context of iw_cxgb4 until iw_cxgb4 is unloaded.
+Instead, once the GHCBs have been torn down, handle the #VC without a
+GHCB: decode the DR7 access and complete it locally, returning the reset
+value for reads and dropping writes. This is safe because, without
+DebugSwap, the hypervisor only tracks the DR7 value and cannot load it
+into the encrypted VMSA, and the kexec'ed kernel writes DR7 again in
+cpu_init(). Only DR7 accesses are currently handled this way; any
+other #VC in that window terminates the guest with a new, specific
+reason code instead of dereferencing a NULL GHCB.
 
-There's one RDMA device for all ports of an adapter, so it can't be
-done per port.
-
-Cc: Potnuri Bharat Teja <bharat@chelsio.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: netdev@vger.kernel.org
-Cc: linux-rdma@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Jiri Pirko <jiri@resnulli.us>
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>
-Cc: Willem de Bruijn <willemb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: linux-doc@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
 ---
- Documentation/networking/devlink/cxgb4.rst    | 31 +++++++
- Documentation/networking/devlink/index.rst    |  1 +
- drivers/infiniband/hw/cxgb4/device.c          |  1 +
- drivers/net/ethernet/chelsio/Kconfig          |  1 +
- drivers/net/ethernet/chelsio/cxgb4/Makefile   |  2 +-
- drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  7 ++
- .../ethernet/chelsio/cxgb4/cxgb4_devlink.c    | 93 +++++++++++++++++++
- .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  6 ++
- .../net/ethernet/chelsio/cxgb4/cxgb4_uld.c    | 74 +++++++++++++++
- .../net/ethernet/chelsio/cxgb4/cxgb4_uld.h    |  2 +
- 10 files changed, 217 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/networking/devlink/cxgb4.rst
- create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_devlink.c
+v3:
+ - Handle the DR7 access in the #VC handler once the GHCBs have been
+   torn down (decode it and complete it locally) instead of skipping
+   the DR7 write at the hw_breakpoint_disable() call site. Any other
+   #VC in that window terminates the guest with a new reason code,
+   GHCB_TERM_NO_GHCB. (Boris, Nikunj)
+ - Drop the Suggested-by/Reported-by/Tested-by tags since the fix was
+   reworked.
 
-diff --git a/Documentation/networking/devlink/cxgb4.rst b/Documentation/networking/devlink/cxgb4.rst
-new file mode 100644
-index 000000000000..13323b45f1a2
---- /dev/null
-+++ b/Documentation/networking/devlink/cxgb4.rst
-@@ -0,0 +1,31 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+=====================
-+cxgb4 devlink support
-+=====================
-+
-+This document describes the devlink features implemented by the ``cxgb4``
-+device driver.
-+
-+Parameters
-+==========
-+
-+.. list-table:: Generic parameters implemented
-+   :widths: 5 5 90
-+
-+   * - Name
-+     - Mode
-+     - Notes
-+   * - ``enable_rdma``
-+     - runtime
-+     - Controls whether the RDMA upper layer driver (iw_cxgb4) is attached
-+       to the adapter. Disabling it has the same effect as unloading
-+       iw_cxgb4, but only for this adapter, the netdevs and their
-+       configuration stay. There's one RDMA device for all ports of the
-+       adapter. If iw_cxgb4 isn't loaded, enabling it lets iw_cxgb4 attach
-+       once it's loaded. Disabling it is refused while user space
-+       applications use an RDMA device of iw_cxgb4, as iw_cxgb4 can't detach
-+       them, also if they use the RDMA device of another adapter; an
-+       application opening the device during the detach makes it wait until
-+       the device is closed. Only available for adapters with offload
-+       support.
-diff --git a/Documentation/networking/devlink/index.rst b/Documentation/networking/devlink/index.rst
-index be0d59cbaa3c..9e8e45e94f60 100644
---- a/Documentation/networking/devlink/index.rst
-+++ b/Documentation/networking/devlink/index.rst
-@@ -81,6 +81,7 @@ parameters, info versions, and other features it supports.
- 
-    am65-nuss-cpsw-switch
-    bnxt
-+   cxgb4
-    etas_es58x
-    hns3
-    i40e
-diff --git a/drivers/infiniband/hw/cxgb4/device.c b/drivers/infiniband/hw/cxgb4/device.c
-index 24ac9871ce67..43d1c76a43f7 100644
---- a/drivers/infiniband/hw/cxgb4/device.c
-+++ b/drivers/infiniband/hw/cxgb4/device.c
-@@ -1503,6 +1503,7 @@ static int c4iw_uld_control(void *handle, enum cxgb4_control control, ...)
- 
- static struct cxgb4_uld_info c4iw_uld_info = {
- 	.name = DRV_NAME,
-+	.owner = THIS_MODULE,
- 	.nrxq = MAX_ULD_QSETS,
- 	.ntxq = MAX_ULD_QSETS,
- 	.rxq_size = 511,
-diff --git a/drivers/net/ethernet/chelsio/Kconfig b/drivers/net/ethernet/chelsio/Kconfig
-index 96d7779cd2f0..1e2927ec25b3 100644
---- a/drivers/net/ethernet/chelsio/Kconfig
-+++ b/drivers/net/ethernet/chelsio/Kconfig
-@@ -72,6 +72,7 @@ config CHELSIO_T4
- 	depends on PTP_1588_CLOCK_OPTIONAL
- 	select FW_LOADER
- 	select MDIO
-+	select NET_DEVLINK
- 	select ZLIB_DEFLATE
- 	help
- 	  This driver supports Chelsio T4, T5 & T6 based gigabit, 10Gb Ethernet
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/Makefile b/drivers/net/ethernet/chelsio/cxgb4/Makefile
-index a4b4d475abf8..3b73ada29ce7 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/Makefile
-+++ b/drivers/net/ethernet/chelsio/cxgb4/Makefile
-@@ -9,7 +9,7 @@ cxgb4-objs := cxgb4_main.o l2t.o smt.o t4_hw.o sge.o clip_tbl.o cxgb4_ethtool.o
- 	      cxgb4_uld.o srq.o sched.o cxgb4_filter.o cxgb4_tc_u32.o \
- 	      cxgb4_ptp.o cxgb4_tc_flower.o cxgb4_cudbg.o cxgb4_mps.o \
- 	      cudbg_common.o cudbg_lib.o cudbg_zlib.o cxgb4_tc_mqprio.o \
--	      cxgb4_tc_matchall.o
-+	      cxgb4_tc_matchall.o cxgb4_devlink.o
- cxgb4-$(CONFIG_CHELSIO_T4_DCB) +=  cxgb4_dcb.o
- cxgb4-$(CONFIG_CHELSIO_T4_FCOE) +=  cxgb4_fcoe.o
- cxgb4-$(CONFIG_DEBUG_FS) += cxgb4_debugfs.o
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-index f20f4bc58492..c1115a6330ee 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4.h
-@@ -1018,6 +1018,7 @@ struct sge {
- #define for_each_ofldtxq(sge, i) for (i = 0; i < (sge)->ofldqsets; i++)
- 
- struct l2t_data;
-+struct devlink;
- 
- #ifdef CONFIG_PCI_IOV
- 
-@@ -1151,6 +1152,9 @@ struct adapter {
- 	unsigned int num_uld;
- 	unsigned int num_ofld_uld;
- 	struct list_head list_node;
-+	struct devlink *devlink;
-+	/* the RDMA ULD is detached, see cxgb4_uld_set_rdma() */
-+	bool rdma_disabled;
- 	struct list_head rcu_node;
- 	struct list_head mac_hlist; /* list of MAC addresses in MPS Hash */
- 	struct list_head mps_ref;
-@@ -2088,6 +2092,9 @@ void t4_tp_mib_read(struct adapter *adap, u32 *buff, u32 nregs,
- void t4_uld_mem_free(struct adapter *adap);
- int t4_uld_mem_alloc(struct adapter *adap);
- void t4_uld_clean_up(struct adapter *adap);
-+int cxgb4_uld_set_rdma(struct adapter *adap, bool enable);
-+int cxgb4_devlink_register(struct adapter *adap);
-+void cxgb4_devlink_unregister(struct adapter *adap);
- void t4_register_netevent_notifier(void);
- int t4_i2c_rd(struct adapter *adap, unsigned int mbox, int port,
- 	      unsigned int devid, unsigned int offset,
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_devlink.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_devlink.c
-new file mode 100644
-index 000000000000..e0d0500cac4f
---- /dev/null
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_devlink.c
-@@ -0,0 +1,93 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * devlink support for cxgb4
-+ */
-+
-+#include <net/devlink.h>
-+
-+#include "cxgb4.h"
-+
-+struct cxgb4_devlink {
-+	struct adapter *adap;
-+};
-+
-+static const struct devlink_ops cxgb4_devlink_ops = {
-+};
-+
-+static int cxgb4_devlink_enable_rdma_get(struct devlink *devlink, u32 id,
-+					 struct devlink_param_gset_ctx *ctx,
-+					 struct netlink_ext_ack *extack)
-+{
-+	struct cxgb4_devlink *priv = devlink_priv(devlink);
-+
-+	ctx->val.vbool = !priv->adap->rdma_disabled;
-+
-+	return 0;
-+}
-+
-+/*
-+ * The RDMA ULD (iw_cxgb4) is detached or attached again for this
-+ * adapter, which has the same effect as unloading or loading iw_cxgb4,
-+ * but the other adapters and the netdevs stay. There's one RDMA device
-+ * for all ports of the adapter.
-+ */
-+static int cxgb4_devlink_enable_rdma_set(struct devlink *devlink, u32 id,
-+					 struct devlink_param_gset_ctx *ctx,
-+					 struct netlink_ext_ack *extack)
-+{
-+	struct cxgb4_devlink *priv = devlink_priv(devlink);
-+	int ret;
-+
-+	ret = cxgb4_uld_set_rdma(priv->adap, ctx->val.vbool);
-+	if (ret == -EBUSY)
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "The RDMA device is in use by user space applications");
-+	return ret;
-+}
-+
-+static const struct devlink_param cxgb4_devlink_params[] = {
-+	DEVLINK_PARAM_GENERIC(ENABLE_RDMA, BIT(DEVLINK_PARAM_CMODE_RUNTIME),
-+			      cxgb4_devlink_enable_rdma_get,
-+			      cxgb4_devlink_enable_rdma_set, NULL),
-+};
-+
-+int cxgb4_devlink_register(struct adapter *adap)
-+{
-+	struct cxgb4_devlink *priv;
-+	struct devlink *devlink;
-+	int ret;
-+
-+	devlink = devlink_alloc(&cxgb4_devlink_ops, sizeof(*priv),
-+				adap->pdev_dev);
-+	if (!devlink)
-+		return -ENOMEM;
-+
-+	priv = devlink_priv(devlink);
-+	priv->adap = adap;
-+
-+	ret = devlink_params_register(devlink, cxgb4_devlink_params,
-+				      ARRAY_SIZE(cxgb4_devlink_params));
-+	if (ret) {
-+		devlink_free(devlink);
-+		return ret;
-+	}
-+
-+	devlink_register(devlink);
-+	adap->devlink = devlink;
-+
-+	return 0;
-+}
-+
-+void cxgb4_devlink_unregister(struct adapter *adap)
-+{
-+	struct devlink *devlink = adap->devlink;
-+
-+	if (!devlink)
-+		return;
-+
-+	devlink_unregister(devlink);
-+	devlink_params_unregister(devlink, cxgb4_devlink_params,
-+				  ARRAY_SIZE(cxgb4_devlink_params));
-+	devlink_free(devlink);
-+	adap->devlink = NULL;
-+}
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-index e21162a86f38..d4fdd5fbeb34 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c
-@@ -7033,6 +7033,9 @@ static int init_one(struct pci_dev *pdev, const struct pci_device_id *ent)
- 	if (is_uld(adapter))
- 		cxgb4_uld_enable(adapter);
- 
-+	if (is_offload(adapter) && cxgb4_devlink_register(adapter))
-+		dev_warn(&pdev->dev, "could not register devlink\n");
-+
- 	if (!is_t4(adapter->params.chip))
- 		cxgb4_ptp_init(adapter);
- 
-@@ -7088,6 +7091,9 @@ static void remove_one(struct pci_dev *pdev)
- 	if (adapter->pf == 4) {
- 		int i;
- 
-+		/* no more changes of enable_rdma */
-+		cxgb4_devlink_unregister(adapter);
-+
- 		/* Tear down per-adapter Work Queue first since it can contain
- 		 * references to our adapter data structure.
- 		 */
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c
-index 23244cdfc1bc..f66899b4f932 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.c
-@@ -732,6 +732,8 @@ static void cxgb4_uld_alloc_resources(struct adapter *adap,
- 		return;
- 	if (type == CXGB4_ULD_ISCSIT && is_t4(adap->params.chip))
- 		return;
-+	if (type == CXGB4_ULD_RDMA && adap->rdma_disabled)
-+		return;
- 	ret = cfg_queues_uld(adap, type, p);
- 	if (ret)
- 		goto out;
-@@ -771,6 +773,78 @@ static void cxgb4_uld_alloc_resources(struct adapter *adap,
- 		 "ULD registration failed for uld type %d\n", type);
+v2:
+ - Move the check into hw_breakpoint_disable() through a new
+   snp_hw_breakpoint_disable() helper.
+ - Drop CC_ATTR_GUEST_DEBUG_VIRT and read DebugSwap from sev_status.
+
+ arch/x86/coco/sev/vc-handle.c     | 35 +++++++++++++++++++++++++++++++
+ arch/x86/include/asm/sev-common.h |  1 +
+ 2 files changed, 36 insertions(+)
+
+diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
+index 954df836ac65..f13c6c6769ab 100644
+--- a/arch/x86/coco/sev/vc-handle.c
++++ b/arch/x86/coco/sev/vc-handle.c
+@@ -873,6 +873,32 @@ static __always_inline bool vc_from_invalid_context(struct pt_regs *regs)
+ 	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
  }
  
-+/**
-+ * cxgb4_uld_set_rdma - detach or attach the RDMA ULD of an adapter
-+ * @adap: the adapter
-+ * @enable: attach (true) or detach (false) the RDMA ULD
-+ *
-+ * Detaching has the same effect as unloading iw_cxgb4, but only for
-+ * this adapter, the netdevs stay. While detached, loading iw_cxgb4
-+ * doesn't attach it to this adapter. If iw_cxgb4 isn't loaded,
-+ * attaching only allows it to attach once it's loaded. Used for the
-+ * enable_rdma devlink param.
-+ *
-+ * iw_cxgb4 doesn't support disassociating user contexts, so detaching
-+ * waits in ib_unregister_device() until all user space applications
-+ * closed the RDMA device, while holding uld_mutex. So detaching is
-+ * refused with -EBUSY while iw_cxgb4 is in use, like unloading it. The
-+ * module refcount covers the RDMA devices of all adapters, so an
-+ * application using the RDMA device of another adapter also makes
-+ * detaching fail. An application opening the device right after that
-+ * check still makes detaching wait until it's closed.
-+ */
-+int cxgb4_uld_set_rdma(struct adapter *adap, bool enable)
++/* Without a GHCB, only DR7 accesses are currently handled */
++static void vc_handle_exception_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
 +{
-+	struct cxgb4_uld_list *uld_entry;
-+	int ret = 0;
++	struct es_em_ctxt ctxt;
++	long *reg;
 +
-+	if (!is_offload(adap))
-+		return -EOPNOTSUPP;
++	if (exit_code != SVM_EXIT_READ_DR7 && exit_code != SVM_EXIT_WRITE_DR7)
++		goto fail;
 +
-+	mutex_lock(&uld_mutex);
-+	if (adap->flags & CXGB4_SHUTTING_DOWN) {
-+		ret = -ESHUTDOWN;
-+		goto out;
-+	}
-+	if (adap->rdma_disabled == !enable)
-+		goto out;
++	if (vc_init_em_ctxt(&ctxt, regs, exit_code) != ES_OK)
++		goto fail;
 +
-+	if (!enable && adap->uld[CXGB4_ULD_RDMA].handle) {
-+		list_for_each_entry(uld_entry, &uld_list, list_node) {
-+			struct module *owner = uld_entry->uld_info.owner;
++	reg = vc_insn_get_rm(&ctxt);
++	if (!reg)
++		goto fail;
 +
-+			if (uld_entry->uld_type == CXGB4_ULD_RDMA &&
-+			    owner && module_refcount(owner) > 0) {
-+				ret = -EBUSY;
-+				goto out;
-+			}
-+		}
-+	}
-+	adap->rdma_disabled = !enable;
++	if (exit_code == SVM_EXIT_READ_DR7)
++		*reg = DR7_RESET_VALUE;
 +
-+	if (!enable) {
-+		if (adap->uld[CXGB4_ULD_RDMA].handle)
-+			adap->uld[CXGB4_ULD_RDMA].state_change(adap->uld[CXGB4_ULD_RDMA].handle,
-+							       CXGB4_STATE_DETACH);
-+		cxgb4_shutdown_uld_adapter(adap, CXGB4_ULD_RDMA);
-+		goto out;
-+	}
++	vc_finish_insn(&ctxt);
++	return;
 +
-+	list_for_each_entry(uld_entry, &uld_list, list_node) {
-+		if (uld_entry->uld_type != CXGB4_ULD_RDMA)
-+			continue;
-+		cxgb4_uld_alloc_resources(adap, CXGB4_ULD_RDMA,
-+					  &uld_entry->uld_info);
-+		if (!adap->uld[CXGB4_ULD_RDMA].handle) {
-+			adap->rdma_disabled = true;
-+			ret = -EIO;
-+		}
-+	}
-+out:
-+	mutex_unlock(&uld_mutex);
-+	return ret;
++fail:
++	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_NO_GHCB);
 +}
 +
- void cxgb4_uld_enable(struct adapter *adap)
+ static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_code)
  {
- 	struct cxgb4_uld_list *uld_entry;
-diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.h b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.h
-index d7713038386c..0ec0f6c515ad 100644
---- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.h
-+++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_uld.h
-@@ -472,6 +472,8 @@ struct cxgb4_lld_info {
+ 	struct ghcb_state state;
+@@ -881,6 +907,15 @@ static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long error_co
+ 	struct ghcb *ghcb;
+ 	bool ret = true;
  
- struct cxgb4_uld_info {
- 	char name[IFNAMSIZ];
-+	/* for the enable_rdma devlink param, see cxgb4_uld_set_rdma() */
-+	struct module *owner;
- 	void *handle;
- 	unsigned int nrxq;
- 	unsigned int rxq_size;
++	/*
++	 * The GHCBs have been torn down (kexec). Check here rather than in
++	 * __sev_get_ghcb(), whose callers may fall back to the MSR protocol.
++	 */
++	if (unlikely(!sev_cfg.ghcbs_initialized && !boot_ghcb)) {
++		vc_handle_exception_no_ghcb(regs, error_code);
++		return true;
++	}
++
+ 	ghcb = __sev_get_ghcb(&state);
+ 
+ 	vc_ghcb_invalidate(ghcb);
+diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-common.h
+index 01a6e4dbe423..197f31cd0b98 100644
+--- a/arch/x86/include/asm/sev-common.h
++++ b/arch/x86/include/asm/sev-common.h
+@@ -209,6 +209,7 @@ struct snp_psc_desc {
+ #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
+ #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not be remapped */
+ #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
++#define GHCB_TERM_NO_GHCB		13	/* #VC that can't be handled without a GHCB */
+ 
+ #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
+ 
 -- 
 2.43.0
 
