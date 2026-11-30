@@ -1,133 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796027653;
-	b=X9lgDjB9YMruuhxD5295Tvr8VGeWUvlzsTMDAW+aklmn8Vb6a/WBcYR11Us8JBEySPQG
-	 LhX9Fd0pyHeOrY0OonI5AMZ5RBAb+XTmrH4WZMMUl1wfu7BCX88CdgqUYw559C2DSVGI3
-	 JhMgEcfU/jvaVOCryM+VZ/nQUkx/AqNkn0DW4adjxef5afneaIKLBbiZ1Tuen+hZOZjQo
-	 kewd1DHc+yXPNdXDtE3+Ui0OBah0R2zxM5jfSv2Ql3VYORP+R5joN90LizgJTNnAFDF1J
-	 GplO7RsqwkbcGMDKrpNAYKkpj7u6t57tUA6fvtiTSl2R4gW4m7gmWA5Pr6JII6mrGJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027653;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Ty7Z8zVXy+Fu4QOLa2vDiTGyLGj4WLgJRcaloGyA4Q8=;
-	b=kExzZacOO4LaNMZ9seNF9u4v2TjbkkMGLowgZWUYYo5g3T3dwibdpqUfVim3ZM/4bA+1
-	 spFulnGVRmQdlO3iaGmXpCHOGiT+yJh0xTRoyjIuv54uDX0mMiBeZXq13pvDoUl0NFr7u
-	 x+8DjwgIS1gZCrqJXc1K6qvcmXeB0EB1HboGsRFSRl9UXQgCIzpRhPY3BnBNJLnOZOnY9
-	 whZXWFXkM7b+MwH19v5vZTQRwQddzBpbL0WwZiA39k3m2pfpn4rfGKKftedwKhHMfTIsR
-	 cQRlo1FXChXfr3i4wEKjCSoE2gNcQUHGclFKzNWkPrsv5dM7blkWvy1q1b5WmRBih0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OAYCS4AO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796027668;
+	b=X0c8WZGcux0CRtavaiv+QYT0XFqjYZuhxPrA4+D1maTI4tieKv1AmqKnlb9I1JICz4RI
+	 cO6MXPWfyDW1tjM6igxitmskeWOC/i2NHyT56iml8Z9rK6YaTNsJ5blgEiZIIv4+UaOoh
+	 6F4lTUrokMMQb1XiP+FCALlwxwym0NM8WYgY26P20V7StWQW9X8lGWpH54ZTWtYdZzOTU
+	 54rvv9G+0iGi63EhFmDdSSBySGPJKByKF9Itb8Bd8T6MbHYJcw8KyzcvYSOpqIqM+HlWA
+	 HbOtqXXRGEea2wR6/iZLA0Pufb2psMJAoiQqo+Dzo0srKrNk3sk9THtSKg8LeDxLwig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027668;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DrbJMvdQtjLSpKpdBOF2Lcz3M14NWUTbn9ZPcPrbLxw=;
+	b=TEOMGixeWJrLOQNnTqoVLpVSvgAMvDTjKgUtXjlqeSWgtgKrU4kWxouWnq0/+F4izja8
+	 FDzFmhJG6BpuzkElEzrVkpV5JCU6AeQeMZfT5FetKLduA/j09vQ5gEmlM0JDIDghT2sAV
+	 gOJhg02M97M8qEqjYDuAVigCuLJ+YSk/f7CbjHP2X/XH7UK+H0JmCxOiZsNolqaphMOld
+	 LpK4O7izTD/yGkv061657vzFj4//C7hl56rspiJwn1JYwTv5oxvZsRuzURxhOxdIGwZUe
+	 cJtUR6m7tUFj5GaPGF9H7BS8+8xkuRRadtwL8XjKzxNq1GP5wAaOkNdaBZKqFur3bMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=stillhq.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 271C8606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 271C8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OAYCS4AO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796027652; x=1827563652;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Ty7Z8zVXy+Fu4QOLa2vDiTGyLGj4WLgJRcaloGyA4Q8=;
-  b=OAYCS4AOjDxdOC59gJ4kaCSA/wYRBIiHSpt2K6i4MHe7ZZIGIOMHQm7v
-   6GM7vPWjgK5SXBa7wCCh/FlA7nhNjH5TlQHDR5fOMFhJGI2kgJ7aMm5CN
-   zU2Hh1DQ9OiQPvflAli7zx3xmglI/3RttkP0p4Q3K8VdSrhJd4hC8k/EB
-   I5f1x1Zc2kMORDNJ/2mx0QZ4MrRZZnpEYXkuzAmiQ4z8tbbWbBP8Zb0ok
-   DYGuqPT7vU3cwyRhqBZLJDDpfbuhkYT0HQ7+PCL78gY5gcyhvUomQ9KAw
-   DdP4aQWS+s+0xcmeMbit7c0gplnud7RS6hGSFSSJW2IY4zGTDHaPpYOxJ
-   w==;
-X-CSE-ConnectionGUID: LOTeBz6ISAm6FtnjDkMPkg==
-X-CSE-MsgGUID: NuJmhBsaTBCOYDEQfIVi9A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4897434"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4897434"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:33:48 -0800
-X-CSE-ConnectionGUID: snZ5dgkQQQmP1iz2a3EUEg==
-X-CSE-MsgGUID: 7AmHYKlpRT2iAuqQLBgN+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12910437"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:33:48 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:33:47 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 00:33:47 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.18) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 00:33:47 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eL6Y2Kyc0GYg5/1zhNyv45wJs2Dgmy5mPOgL934UY68fd30D8AwIw7jnu0K7A/bd2hXVzX++R2w6Ou+IsQfdCdGH8iuvI1ZorYUpHI/AyL8gO26WCDdX6ZTxZwTZQmtWZ1Dkb2uaWYmHZCaPUtDqSxDvn8fEwuVAtE5L4RyXGizvkVfpoobATosAoFTGqeqJjDbdjmmPuEywsIidFZj5Z2Jkky0NPW7NQ7F/r0tlfDRQqyda4rmmobMqMXA7eFreDmYZa0pAq1g0F17fnXcQ9l4wyjPtXo5yig9xkPl3QOPrbPknIFQK6soJcy6RHPT37/2pzqcovgo9JbSujkHEyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ty7Z8zVXy+Fu4QOLa2vDiTGyLGj4WLgJRcaloGyA4Q8=;
- b=IRpHkbCi8L3oq6A+i23awKZunmye3hq1RnKmqPzHfOdh8UfYVpjD+eGwPgc7iSgOS9POFbB+eFOQVozFt8OPSFQlmIXtbL0d5hqwHk5/ZDjeONWsm/+mevyrse29KO9REVyijVCHQHhIVnBPTZOB8EgRmK1D1JrSV9SwzYIdvCc9NvqIxQXvgB12ekLb/7xDcWfqITptrVPkgyo6boQ6zNmke/+QOBXgcKIYE3EoLym//v3kw+Ei7mQD7yHCMxbJoUWbnH/VaA2+AngoG63mc1JFBfKOd76YYWvq0WWm9S8W1pFYomEOpvlVFwW823SQaoAOt6FgM2klSRHkj4G3gA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
- CO1PR11MB4995.namprd11.prod.outlook.com (2603:10b6:303:9f::22) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Mon, 30 Nov 2026 08:33:39 +0000
-Received: from DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
- ([fe80::3058:1480:e4ac:5765%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 08:33:39 +0000
-Date: Mon, 30 Nov 2026 16:22:37 +0800
-From: Chen Yu <yu.c.chen@intel.com>
-To: James Buck <jbuck2005.linux@outlook.com>
-CC: Peter Zijlstra <peterz@infradead.org>, Vincent Guittot
-	<vincent.guittot@linaro.org>, K Prateek Nayak <kprateek.nayak@amd.com>, "Ingo
- Molnar" <mingo@redhat.com>, Andrea Righi <arighi@nvidia.com>, Juri Lelli
-	<juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, "Steven
- Rostedt" <rostedt@goodmis.org>, Valentin Schneider <vschneid@redhat.com>,
-	Usama Arif <usama.arif@linux.dev>, Tim Chen <tim.c.chen@intel.com>, Yi Lai
-	<yi1.lai@intel.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "chen.yu@linux.dev" <chen.yu@linux.dev>
-Subject: Re: [RFC PATCH] sched/fair: Expand SIS_UTIL scan depth for small LLC
- system
-Message-ID: <aw0yTWSYRAprFRJF@chenyu-dev>
-References: <20261127094038.3422499-1-yu.c.chen@intel.com>
- <CY5P221MB0926FCB31B205A45024736C2BD412@CY5P221MB0926.NAMP221.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CY5P221MB0926FCB31B205A45024736C2BD412@CY5P221MB0926.NAMP221.PROD.OUTLOOK.COM>
-X-ClientProxiedBy: SG2P153CA0022.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::9)
- To DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4F8606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4F8606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=stillhq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-385d8a00598so17523195eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:34:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027667; x=1796632467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DrbJMvdQtjLSpKpdBOF2Lcz3M14NWUTbn9ZPcPrbLxw=;
+        b=yhjzj6oTrTesddHuIC9ZiGaMUpt0JwAoZMGaijxQevAtX/Xf/xGXyHj2wI48BVP0dk
+         XF6LaNBQaD0VpbYQA0IJYYBDa9wwznbNSOT+e/9mc2Go7fuWskbjH8g1y56ezBXg/MZY
+         OvvGjuJyyLR0CYoj5ordki7O7wmrTd/Nt9OEe9b2nrGdZW6HBoMAA66gFz4lO2GWx/tk
+         uJ69KkNNFB4OuLggAC+wcNsOBGEAB5d0OrU039yNiJeJspLSu9E8i76lm2Zh/yydC08C
+         MJudByqfAY60TQUzlStvjHElLocCADwVtVt0xwIwYVtJ2M9sCNR7BsYwxaQEcoTw/gkn
+         mQEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwXXIH7mkdCCh0qcYRvBBHqftov+3/qVtZcZzBz03vmndSSwDLoWgDNgqiOfGP58XUq/Yfq0aobVcpvFo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hbis9/kweHxHISt/FbwCwtY4kIRKbneRLAeISaHBzS+HASbd1
+	JIHmdOL5mrqWzsmiqHW4FzFoARJtquzuO3OSrPlDKiYoi02j/cCHaSeA
+X-Gm-Gg: AZFdTZcvlNMXNzdYCdwux4RP42tO/LMJMqT9+pioKe2snE4HANYRlCoxtZffYWxirWy
+	QVlJaRuRi7a4SeXiK2uda3vN7+lhzpCDlZrHtNdPmFVCmdIBq5iscFHOPBmSQMniCiRSzhqbbaY
+	WOPHAY2M7SMY5+BemxVd8YiQyAU24SFGXGyZrb5MDPejgFivtxtaMO+f58hE4bHIkcyXzYG4sHo
+	mB0bn+tq06TQGtDrjB/9ufh6UnABtEhRI4Hi5e5ygmfQFhdi27zhZvKR1tNCKI1Cb3AYQ3SVSyL
+	puKkPo3OfPdqEQOTgpbXzgU65brq3yiJtLVJNMHvYYM1WY+4p3oKAvDgR2rqHILom/7UPiVLd2T
+	UKnBVEnMGKAOBon64ezEQv2Viy8tA0cqOMtkjXhPDsAbb5x9T+MLhQCoiVcj5yEi2evJKBMyXFc
+	9HzRzHhpJcT9VprVLW03yI0kwuWShtxq0UFvlEEqnAeuHHftKGTlDP1SJZNt79/SMegfA/GsLOx
+	bSN0rl//u/8cyAtpnwhKO8mELf7POglti6RFzlVeut49uDdzcldlxKL+VtXydL4OcdS6X/LikR9
+	iZ3aXNFJF9bRxy13Rcn8agr9l6mzySETEVTvXjx8/iHLv2D9Fo/kWtPwSVs+59JB1zUgYQ==
+X-Received: by 2002:a05:7301:42a:b0:387:1643:3897 with SMTP id 5a478bee46e88-3871643391dmr424695eec.21.1796027667072;
+        Mon, 30 Nov 2026 00:34:27 -0800 (PST)
+Received: from kasm.home.stillhq.com (87.121.72.133.v4.dyn.launtel.au. [87.121.72.133])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm109468819eec.24.2026.11.30.00.34.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:34:26 -0800 (PST)
+From: Michael Still <mikal@stillhq.com>
+To: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	javierm@redhat.com,
+	zack.rusin@broadcom.com,
+	Michael Still <mikal@stillhq.com>
+Subject: [PATCH] drm/atomic-state-helper: Clear ignore_damage_clips on state duplication
+Date: Mon, 30 Nov 2026 19:34:06 +1100
+Message-ID: <20261130083406.3214314-1-mikal@stillhq.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,85 +86,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|CO1PR11MB4995:EE_
-X-MS-Office365-Filtering-Correlation-Id: 94ccd95f-bd0e-474f-58b0-08df4ebca253
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|22082099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: 3iVfeBE59yg5jd3VGL7qpDwciCrFtk3yWGnon6KAGPFDYTC+pGSnsul4U9Ahf0dXTAZYStvf/lboEC9JXkqWN7QKloR+71nS5q0La0qMbNnbQwqHSJVJLPkZkn5cixmdSle//zX5i15jFljEZHnU4mAW/nJQ1d48je6iL9LYd9hLEt7q+AqFDfz0LhAyXu2qK6TOMtwKCmkZyzZbve438omp5600deMQmRem25mwkJyz7wUsZUVodHthqfbMTAWnhzwCEDAnkzHhY74kVZ2JnpAMMTWrnKd+QjnHiclMws5IdwbQHQ3zItoGwPKjzkMHTQJbkpZg8HU0lf9pXfUoSFRKgPAK1vgH3HEyPcVwSdszNyaCk1L3fCCXn55pkQqRJwQwQvmWBoHkIaIDzJuqPvbpG7pnVGG5ojkowXp1IXzZWymehcRc64IQnz0s0bGj9hWuKOQ4uJTPH8UvNZ0zySJY7Ofa1TChvYwLORXTBiw7QOlmu0ZKh+XVncvROIrb4XYhMW19ScLcc1HX3WLJeV+L0jWvBPGyZOpHjFX6X2HKEPp1KM6IOeexiUjcP1Md8G5BzuJ2cbrP75EaSEcPYT3AwPmI8j20exymfJ5j2aevzpPMFN5TXBdOWiiHzRw7iGDxkxDjUgH0MXmForEBtbLx0FT60W4jvQNQw/rnqEE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?maJS4CeUvSLQQF1WVFC1+OfWKQiYk0lmPILFm6Ksdby7FaSOHdZ7IlV3CqU/?=
- =?us-ascii?Q?vUimhlgxmS/1BSSr+MTPgZPy1zZ5jC3xEFIleztr6E9cdx+PyJ7n03nnkmVe?=
- =?us-ascii?Q?H6nMHinpy9lJD/9zWzR+YmlKKLKeE28PMzFQYwW3eTWKX168lGw6exbHvX9/?=
- =?us-ascii?Q?qRPaEwHrLdSb6lfOcTGDrNs8xNYX34Ifbz9DvvNplzRRY0OGyFAq4UUaJ6Xl?=
- =?us-ascii?Q?9WDSgwtO2U7qCu7KUx/lZ5GWjav/LEJg2kHAEMbe7zToJOo3x5JmsPO2ckK4?=
- =?us-ascii?Q?e+yusW5EGQJR5dQCev9gq7o5fDnLslXubOzxUxco1m/PFis9G3FpmQG8trgQ?=
- =?us-ascii?Q?BRdw0ugkuGInC0GroInoG2xgRvzS4FVNZR6NbK1ELji/xx8DeP+bFl/usOpe?=
- =?us-ascii?Q?3rdFquT/gfrBwAkFRDyy3c8RFjTwpwBIs7hMSg2RIMaCiaZCSReEtatsncgY?=
- =?us-ascii?Q?HANI9EU2z7S4NAUwFL3AmnCa4A7WZrXrw+S03Ku0vj0bicmy1FlP8QICpTTT?=
- =?us-ascii?Q?CoSN/bl4eDKgGlRquYSTzRpiUZlqDgiZHsgwOaL/L6UpyxWH4je73Z1Oy8Bn?=
- =?us-ascii?Q?zCJXbIeZyoZQNRbXFFeU6E3DyUGN/gM13i+X2rBKj8xaqpWclZZTBOwM10a3?=
- =?us-ascii?Q?o5/83rogP/XrAydsgOv2aXAj1W3Z0wThcCPiKOQPZQet0RoGJYGY49ixvz5b?=
- =?us-ascii?Q?yB+21ICBBHx7Nw0OQF0V4yuvTi4kcmvqLZbgwcEfOeYgGwPYJO9oKvMlpVh5?=
- =?us-ascii?Q?FHxRh7rPV+0IBivs3bD5j6utdx+JRa95FbMUaXSRJRFX9r0kTl6AtdHBo6/4?=
- =?us-ascii?Q?ZjeFGFVCXomN3CK5p26fFWBVAozZ0yv9XlaUVVDBJiBtCBGjvaZvdYBltTRe?=
- =?us-ascii?Q?lRPjQ7HXD4DUIC2IVieOpPRezr4m7Yf/b7Il9CojVQE7OpKRgOhC392GzIu+?=
- =?us-ascii?Q?tqmOvK0kOI44mB/aeQg4FSweUXEV9WUvZ8dHt3YOwMAA8E72t+3jKkrtP5aY?=
- =?us-ascii?Q?2NarUDEDOQl09yw1iLZ5i/F2PtlX3oYb0iSQKrgIHhux45v6Y5tAJSvbIwMl?=
- =?us-ascii?Q?OkSpTwKQU/zl3tvJGnS9nGXNSOYKCXvxEM5yIwJwmDpwm0Ap7INLj3D/9UZP?=
- =?us-ascii?Q?NoDRz1FtxqQJXNzESQM80+rUsYAcifHQormEhqgz6jwJEaAPHJAKuOWFr+nS?=
- =?us-ascii?Q?Rj8cpaDx+BRgmvONViF9gMDldqkq5x7pdmxoZzbqg96NuOCwcci2KzkyDXfr?=
- =?us-ascii?Q?wZi2mSuEzTnb4sIRWdF//CvpiM80ciAt8obyG5xkS+kfi0A4tmfy+1HcK8s2?=
- =?us-ascii?Q?3LkCRiqmf3EQjqHTbUdEbfpnEgWLJ70AipZeekZvp7mcgYm4b4mo9vM325cl?=
- =?us-ascii?Q?NzVa2jDW8VgXH4nPz0jQ4oIUQmab6vylF06ppIa0inegOE8s6N2W5Z8kOV2Z?=
- =?us-ascii?Q?Up8m2BTm7ybPBSmrT2pg/38q8rr0Rachc1YOBeB25GkMdMlAxjTq3riKsRvP?=
- =?us-ascii?Q?TxdLx540D9w6Qv0u6irrlgDNNasWaMDbp0+y9GNZm5rCGR1fnx9Kx59hVRB0?=
- =?us-ascii?Q?sek6mCZ2WpF/0aejqUv4Sl4xI6lp16nKqvGqj4VbhCc9yVTxipRTJ3/g1kFg?=
- =?us-ascii?Q?cl4jCJMiQ2PEjVDDC1oR8vuxRvF5KTqPbShGU2LIU5xzcoXI3bvtSJAB/dFK?=
- =?us-ascii?Q?wdR1uctkLlaUvpBCLVQmt5MvTYa/YzbAAg6Ep6/RNZIrG6KxpZ88co76PLqp?=
- =?us-ascii?Q?NxeOPl8Xyw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: UufLjIP+2NGDZvpDnCALL0TlM5JsvzgZp1LkDsje6AxQpKBhW5+yjjiTVO69q13nNcQwdXb3UWvo6eY2brnupjZcz9flGqLiGZ0DPwVF68inLwgw0HflDsJDwO3inQmq/z9sGePugmqAEkB0924tTZL5u/RoNPaNOYyDVizk9IhdWVs3wtgcGBWhxjWV1KZ9uXM29prr9gLEOkCBV92EMMFx66L0lJTMC30aprsmg/V8st3lSmcaq86e+LyaorxfgRxE1VELWC+LO9xk5i1rzxheIVYHzDm7oL9tq5VRm7Ed7PoZZpSpdLcOwmgyjyChD3oVY5/gmIW2jfowEn8HQA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 94ccd95f-bd0e-474f-58b0-08df4ebca253
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 08:33:39.6130
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hW1tk7iRlqgtzEuLrOGwLZcDn4gt9a+J+gBvmvq9+TIdysgfadO8nEcaH3m4lksZoCGTjDDz8UVCaEaZxOAZGw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1PR11MB4995
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-Hi James,
+__drm_atomic_helper_plane_duplicate_state() clears the plane state
+fields that describe one commit only, such as fb_damage_clips, but not
+ignore_damage_clips, which was added beside it as another per-commit
+hint. Once a driver sets the flag, every state later duplicated from
+that one inherits it.
 
-On Fri, Nov 27, 2026 at 03:37:28PM +0000, James Buck wrote:
-> Hi Chen,
-> 
-> Tested the formal patch on the same board (CIX P1: 8x Cortex-A720 at capacities 
-> 1024/984/905/866, 4x Cortex-A520 at 279, one 12-CPU LLC), on v7.3.5 with my local
-> select_idle_capacity() workaround removed. llama.cpp on the CPU, Qwen2.5-1.5B Q4_K_M,
-> 8 threads, llama-bench pp512 / tg128 in tok/s:
-> 
->   v6.18                                                                 123.5 / 36.5
->   v7.3.5                                                                109.2 / 30.0
->   v7.3.5, NO_SIS_UTIL                                          121.5 / 35.5
->   v7.3.5 + this patch                                            121.7 / 35.8
->   v7.3.5 + this patch, NO_SIS_UTIL                      121.8 / 35.7
->   v7.3.5 + this patch + idle floor                         121.6 / 35.8
->   v7.3.5 + this patch + idle floor, NO_SIS_UTIL   121.1 / 35.8
-> 
-> The patch fixes the regression here: with it, SIS_UTIL on and off are within noise, 
-> and both match v7.3.5 with SIS_UTIL off. Your idle-CPU floor follow-up makes no further
-> difference on this 12-CPU LLC, as expected, since the scan depth is already full there.
->
+vmwgfx, and virtio-gpu in stable kernels, set it only when the plane's
+framebuffer changes, which on most systems is first the initial
+modeset. From then on every commit ignores its damage clips and
+drm_atomic_helper_damage_iter_init() reports the whole plane as
+damaged. On virtio-gpu that makes every DRM_IOCTL_MODE_DIRTYFB on a
+dumb buffer a full-plane transfer and RESOURCE_FLUSH: a client dirtying
+a 480x360 region of a 1280x800 buffer each frame has QEMU flush
+1280x800 every time.
 
-Thanks James, for the test. The idle-CPU floor is supposed to have more impact on large
-LLC systems. I'm curious about the impact of this idle-CPU floor change on Usama's NVIDIA
-72-CPU/LLC server. I can do some basic testing locally on Intel large LLC servers to see
-if it becomes more work conservative. 
+Clear it on duplication, like the other per-commit fields, so it
+applies only to the commit whose atomic_check set it. Every current
+user assigns it on each check where it should apply, so none relies on
+it persisting. Document that in the kernel-doc for the field.
 
-thanks,
-Chenyu 
+virtio-gpu has recomputed the flag itself since v7.4, but vmwgfx has
+not been fixed anywhere and no stable branch has taken the virtio-gpu
+change, so the helper is the one place that covers vmwgfx, every stable
+branch and the next user of the flag at once.
+
+Fixes: 35ed38d58257 ("drm: Allow drivers to indicate the damage helpers to ignore damage clips")
+Cc: stable@vger.kernel.org # v6.6+
+Signed-off-by: Michael Still <mikal@stillhq.com>
+---
+Notes:
+
+Based on drm-misc-next (479e381e77dc). It also applies cleanly, with no
+fuzz, to drm-misc-fixes (1c986bc5918c), mainline (4dce97c6c265, v7.4-rc4+)
+and stable v6.12.119. Built on drm-misc-next with allmodconfig on x86-64:
+drivers/gpu/drm/ builds without a new warning, and scripts/kernel-doc
+reports none for include/drm/drm_plane.h.
+
+Tested on virtio-gpu with a Debian 6.12.101 guest kernel whose
+virtgpu_plane.c still sets the flag only on fb change: rebuilding
+drm_kms_helper.ko with this change and leaving virtio-gpu.ko stock,
+a static test program drawing into a 1280x800 dumb buffer and calling
+DRM_IOCTL_MODE_DIRTYFB on a 480x360 region at 30 fps (plus an 80x28
+region once a second) gives these QEMU virtio_gpu_cmd_res_flush traces
+over ~12 seconds:
+
+  unpatched: 380 flushes, all 1280x800+0+0
+  patched:   381 flushes, 362 x 480x360+437+241, 13 x 80x28+24+740,
+             5 x 1280x800+0+0 (modeset and initial full dirty),
+             1 x 8x16
+
+That measurement would show no difference on v7.4 or later, where
+virtio-gpu recomputes the flag itself; it still holds for every stable
+branch that has the flag, all of which carry the conditional
+assignment: 6.6.y (where 35ed38d58257 arrived in v6.6.15, hence v6.6+
+above), 6.12.y, 6.18.y, 7.2.y and 7.3.y, checked on 2026-11-28. 6.1.y
+and older predate the flag. vmwgfx was build-tested only.
+
+a9cc9905ddb7 ("drm/virtio: Recalculate ignore_damage_clips on every
+update") fixed this for virtio-gpu alone, in v7.4. It has no Fixes: or
+stable tag and depends on 730f8554f35c, so no stable kernel carries it
+and every stable branch with the flag still has it sticky. vmwgfx has
+not been fixed anywhere. The other setters of the flag are unaffected
+either way: gud sets it from a per-device flag on every check, and the
+drm/ms91xx driver currently on the list assigns it unconditionally. The
+alternative to this patch is the same "flag = condition" change in
+vmwgfx_kms.c, but that leaves the next user of the flag open to the same
+mistake, and still asks stable for the two virtio-gpu commits rather
+than one line.
+
+Per Documentation/process/generated-content.rst: this change and the
+first draft of this changelog were written with Claude Code (Anthropic's
+Claude Opus models), asked to find why virtio-gpu guests report
+full-plane damage for small DIRTYFB regions and to fix it in the DRM
+core. It also built and ran the virtio-gpu test rig quoted above. I
+reviewed the change and the measurement and am responsible for both.
+
+ drivers/gpu/drm/drm_atomic_state_helper.c | 1 +
+ include/drm/drm_plane.h                   | 4 ++++
+ 2 files changed, 5 insertions(+)
+
+diff --git a/drivers/gpu/drm/drm_atomic_state_helper.c b/drivers/gpu/drm/drm_atomic_state_helper.c
+index 406157a3660f..fa92eb93cc60 100644
+--- a/drivers/gpu/drm/drm_atomic_state_helper.c
++++ b/drivers/gpu/drm/drm_atomic_state_helper.c
+@@ -330,6 +330,7 @@ void __drm_atomic_helper_plane_duplicate_state(struct drm_plane *plane,
+ 	state->fence = NULL;
+ 	state->commit = NULL;
+ 	state->fb_damage_clips = NULL;
++	state->ignore_damage_clips = false;
+ 	state->color_mgmt_changed = false;
+ }
+ EXPORT_SYMBOL(__drm_atomic_helper_plane_duplicate_state);
+diff --git a/include/drm/drm_plane.h b/include/drm/drm_plane.h
+index 410d7b02b77a..431535dc108c 100644
+--- a/include/drm/drm_plane.h
++++ b/include/drm/drm_plane.h
+@@ -203,6 +203,10 @@ struct drm_plane_state {
+ 	 *
+ 	 * Set by drivers to indicate the drm_atomic_helper_damage_iter_init()
+ 	 * helper that the @fb_damage_clips blob property should be ignored.
++	 * Like @fb_damage_clips, this only applies to the commit it is set
++	 * in: __drm_atomic_helper_plane_duplicate_state() clears it, so
++	 * drivers must set it again in each &drm_plane_helper_funcs.atomic_check
++	 * where damage clips should be ignored.
+ 	 *
+ 	 * See :ref:`damage_tracking_properties` for more information.
+ 	 */
+-- 
+2.47.3
+
