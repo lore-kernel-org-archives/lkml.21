@@ -1,41 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024058;
-	b=LnJMBtxcIhZ1uIdvziVoZCcLZJfjahWhiONpWAQm1IpjGQhmsZvqT6qHwYRw4MU0I6Pl
-	 lHy8r/5HcTaBzjQrLiyDrN38ljS8cAw+Vle663VtT3oMThpivlzvhOTZ9mJ5pVNfLTSMr
-	 Wi/uX4kDift20fpZa2jfrkQdi5I9p5JnwILcxb9gcNuJKSfIT6/A3s/BGGEcPJRoweqLn
-	 Zk/04m60xlzG9YVaVHvUUmK7fFmnB0Hxweom5/rhbpjAiCAgRQektkXry2A6OaLGRZqZ9
-	 s/HQRxdWJ9BtBTuNWrbY9ym/YUvpNWM8IPVIDUKLDrCczMM7/vkEOQx1w+CeXLC3bFg==
+	t=1796024082;
+	b=R9x70M8Gc9jwDI8854MxbqcLtAAz++8RD6v3tZ20ntg9iXmFDY+p4JQwQPRb3pcm4yxW
+	 QO77dlkKzXIajhHNYTCCKvJWTyZuIsuiSuvya+MSJHOFN50D5onRKsiivOqLhDOCuH7ro
+	 ZYgyQzIeHRG/RhXi35mKsejUHc+A4a2KdB2ZAjti8BYNP3dO51MWInZt9ljQjQYPku/UF
+	 hsH4D5V5TywNp6J7hTAJIL4fj9fDuYSK7ouYaduxlnkH0AgXCoZ/baftnQahzMRJIIhkD
+	 vUS/+RigCYjx4WBGyqZUIP/LM+ntWoNaWuM5j9J2FCuDQfIscA7XYTzAv+8T6V4i1Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024058;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=REC+UEiVRDYSZxAKbuajAjaEyagTihol/wqC9lR0OXE=;
-	b=kUqU/k/Zbiwe4/2jXwrhYesOwN8XxkgeK3VkB1qdL/PvKy9pt5w3vN55P4VdFc76Lrow
-	 xQmpQ/zJTAnBFf+wRt2au/NOB11LuElWan69SYHH6LzzECsY7uSVoW7YC8wAszBgNKOzT
-	 UyzpACKs/1IZQKUifuR5LOOnw67qFo9XeyiAOdkFr/D+EofqJqDl+xArAEUgS6Oeu9RsG
-	 vR+vKMGgQgTBYP9OcIi0s1ynS0U6KVgtE4hoj42Z3hlaGsT3MIrpUe9OojOjqzFzMrFBl
-	 bwma24fsiwjly7tQ5z9x3BiiqhQ2fpj84db7+r/RqOTvlLBjhDgBNqGnzs1NsYC/t4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024082;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=OayHqxfpl1ENHJaYgcff+3vE3sWao36/sOvZ+OzFoVE=;
+	b=C3ljYk3O6HosNadsNT8xwciRLQfnXghUxUxkIHqlOKISREjl3Ye7U/8QDxFVoiS2GkqU
+	 GGyU54jl5bQS8tCw8FDCF+17Vm6Ci1YuQnUx4VRi9CjuIAXbSnqAHxTch9AFEaFjKpEuO
+	 /PllmUUDVoxFK9yWLeDtVGH4QpwQ4MWcMymJaGWy1j3As6wPzO4YscpBMrzTq1O46KLUr
+	 5ahzfqS/+gi7q+gkH4DjIwiR3ZLYX79TSe1hon9v9TXcnW+Rfj5aCIoyOSWJavuG2BI9Y
+	 wPKU4eonZorWbC96g/HTryETSGqr3KJ9gEqCk/MREEyWHQxAXfiyiU88g6QXt351oZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.97
-Received: from out28-97.mail.aliyun.com (out28-97.mail.aliyun.com [115.124.28.97])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ShNis86N;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A7B606A31C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70E61606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70E61606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ShNis86N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796024080;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OayHqxfpl1ENHJaYgcff+3vE3sWao36/sOvZ+OzFoVE=;
+	b=ShNis86NgdCoo+d1wY9shSb/6Tvm3MQ+cX14Wu7fn3rSpE8SBJKdCYE/gjjeawy/ahEIlU
+	XDuEE25IBCEKG2UmgfQGcgaBi2pnpc7z6rDLMdYqIFzJeJ3FC14s4UMkxlxdseXMF1vr+/
+	lg4RgL3bLwVJOEzJd5keKtpbdjrZaHE=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-624-4E-_uC2VNc2i3BRaD7VEeg-1; Mon,
+ 30 Nov 2026 07:34:21 +0000
+X-MC-Unique: 4E-_uC2VNc2i3BRaD7VEeg-1
+X-Mimecast-MFC-AGG-ID: 4E-_uC2VNc2i3BRaD7VEeg_1796024060
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8FEA31800495;
+	Mon, 30 Nov 2026 07:34:19 +0000 (UTC)
+Received: from snishika-thinkpadp16vgen1.tokyo.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D9CAA1956042;
 	Mon, 30 Nov 2026 07:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A7B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1088535|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0805844-0.00125161-0.918164;FP=11868129548141629312|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083012053;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=16;RT=16;SR=0;TI=SMTPD_---.kD55EGT_1796024042;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kD55EGT_1796024042 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 15:34:05 +0800
-Message-ID: <e230528b-924e-4a31-b6d0-adccd1bf78e5@motor-comm.com>
-Date: Mon, 30 Nov 2026 15:34:02 +0800
+From: Seiji Nishikawa <snishika@redhat.com>
+To: Justin Tee <justin.tee@broadcom.com>,
+	Paul Ely <paul.ely@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Seiji Nishikawa <snishika@redhat.com>
+Subject: [PATCH] scsi: lpfc: Put Fabric Controller ndlp initial kref only in UNUSED state
+Date: Mon, 30 Nov 2026 16:34:09 +0900
+Message-ID: <20261130073409.232816-1-snishika@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,91 +78,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v17 3/5] net: dsa: motorcomm: use fixed-width
- GENMASK_U*() helpers
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
- edumazet@google.com, pabeni@redhat.com, mmyangfl@gmail.com,
- horms@kernel.org, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, ming.xu@motor-comm.com,
- xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com,
- wei.zhang@gl-inet.com, sijia.huang@gl-inet.com
-References: <20261105031442.4164960-4-kyle.switch@motor-comm.com>
- <20261110232652.2437155-1-kuba@kernel.org>
-Content-Language: en-US
-From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <20261110232652.2437155-1-kuba@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
+lpfc_dev_loss_tmo_callbk() crashes with a NULL pointer dereference on
+the Fabric Controller ndlp (DID xfffffd) when dev_loss_tmo expires 30
+seconds after a link down. The ndlp was already freed right after the
+link down:
 
-On 11/11/26 07:26, Jakub Kicinski wrote:
-> This is an AI-generated review of your patch. The human sending this
-> email has considered the AI review valid, or at least plausible.
-> ---
-> net: dsa: motorcomm: use fixed-width GENMASK_U*() helpers
->
-> This patch replaces two GENMASK() uses in the motorcomm DSA driver with
-> GENMASK_U32(). One is in yt921x_chip_setup_dsa() in chip.c and the other
-> is in yt921x_mbus_int_init() in mdio_bus.c. It is described as a type
-> cleanup with no functional change.
->
->> Some masks assigned to u16 and u32 fields are defined with
->> GENMASK(),which is an unsigned long constant and wider than
->> the field type on 64-bit builds. Convert the YT921X_MBUS_CTRL_*
->> masks used by mdio_bus.c to fixed-width helpers.
->>
->> This is a type cleanup only, with no functional change. Other
->> GENMASK() uses in the driver are intentionally left untouched.
-> [Severity: Medium]
-> Does this description match the diff? The patch doesn't seem to touch
-> the YT921X_MBUS_CTRL_* masks at all. After this patch they are still
-> plain GENMASK() in drivers/net/dsa/motorcomm/mdio_bus.h:
->
-> #define  YT921X_MBUS_CTRL_PORT_M		GENMASK(25, 21)
-> #define  YT921X_MBUS_CTRL_REG_M			GENMASK(20, 16)
-> #define  YT921X_MBUS_CTRL_TYPE_M		GENMASK(11, 8)  /* wild guess */
-> #define  YT921X_MBUS_CTRL_OP_M			GENMASK(3, 2)  /* wild guess */
->
-> They still feed the u32 mask variables in yt921x_intif_read(),
-> yt921x_intif_write(), yt921x_extif_read() and yt921x_extif_write(),
-> for example:
->
-> 	mask = YT921X_MBUS_CTRL_PORT_M | YT921X_MBUS_CTRL_REG_M |
-> 	       YT921X_MBUS_CTRL_OP_M;
->
-> No later patch in the series converts them either.
->
-> The two lines the patch does change are not MBUS_CTRL masks. In
-> yt921x_chip_setup_dsa(), the mask written to YT921X_FILTER_UNK_UCAST
-> and YT921X_FILTER_UNK_MCAST is changed:
->
-> 	ctrl = GENMASK_U32(10, 0);
->
-> That seems to contradict "Other GENMASK() uses in the driver are
-> intentionally left untouched".
->
-> The other change is the phy_mask calculation in yt921x_mbus_int_init():
->
-> 	mbus->phy_mask = ~GENMASK_U32(max_ports - 1, 0);
->
-> Also, the message refers to "masks assigned to u16 and u32 fields",
-> but none of the changed lines involve a u16 field.
->
-> Both changed lines give the same values as before, so runtime behaviour
-> does not change. Only the description is off.
->
-> Could the message be reworded to describe the FILTER_UNK and phy_mask
-> changes, with the "left untouched" sentence dropped? The other option
-> is to convert the YT921X_MBUS_CTRL_* masks in mdio_bus.h as the
-> message says.
+0279 lpfc_nlp_release: ndlp: xXXXXXXXXXXXXXXXX did fffffd refcnt:0 rpi:3
+**** lpfc_rport_invalid: Null vport on ndlp xXXXXXXXXXXXXXXXX, DID xfffffd rport xXXXXXXXXXXXXXXXX SID xffffffff
+BUG: kernel NULL pointer dereference, address: 0000000000000000
+...
+RIP: 0010:lpfc_dev_loss_tmo_callbk+0x54/0x5c0 [lpfc]
 
-Okay, You're right, the description doesn't match the actual changes. I'll
+The ndlp is freed early because it has one reference less than it
+should before the link goes down. On a port that does not crash, the
+Fabric Controller ndlp has nlp_flag x80000000 and refcnt 3 at rport
+unregister:
 
-reword the commit message to describe the FILTER_UNK and phy_mask
+0211 DSM in event xc on NPort xfffffd in state 6 rpi x3 Data: x80000000 x5
+3184 rport unregister xfffffd, rport xXXXXXXXXXXXXXXXX xptflg x2 refcnt 3
 
-changes and drop the "left untouched" sentence and the u16/u32 wording.
+On the port that crashes, it has nlp_flag x80010000 and refcnt 2. Bit
+x10000 is NLP_DROPPED, which means the initial reference was put:
 
-Runtime behaviour is unchanged, so no code change is needed.
+0211 DSM in event xc on NPort xfffffd in state 6 rpi x3 Data: x80010000 x5
+3184 rport unregister xfffffd, rport xXXXXXXXXXXXXXXXX xptflg x2 refcnt 2
+
+Commit 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric
+Controller ndlps") added a put of the initial reference of the Fabric
+Controller ndlp in lpfc_cmpl_els_disc_cmd():
+
+        if ((cmd == ELS_CMD_SCR || cmd == ELS_CMD_RDF) &&
+            !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
+            !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+                lpfc_nlp_put(ndlp);
+
+Its commit message says this is for an ndlp that remains in UNUSED
+state, but the code does not check the ndlp state. It runs when an ELS
+discovery cmd completes with an error and SCSI_XPT_REGD is not set. But
+SCSI_XPT_REGD is not set while the REG_LOGIN issued by
+lpfc_reg_fab_ctrl_node() has not finished. If the ELS discovery cmd
+fails during that time, the initial reference is put on an ndlp that is
+in use.
+
+This is not the problem fixed by commit 8dbdaf88f4b9 ("scsi: lpfc:
+Update correct ndlp refcnt when rejecting an unsolicited PLOGI"). The
+crash happens with and without that commit.
+
+Put the initial reference only when the ndlp is in UNUSED state.
+
+Fixes: 0b8b15a0b74d ("scsi: lpfc: Modify kref handling for Fabric Controller ndlps")
+Assisted-by: LLM
+Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
+---
+ drivers/scsi/lpfc/lpfc_els.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/lpfc/lpfc_els.c b/drivers/scsi/lpfc/lpfc_els.c
+index 804aa7509b69..b1c0e23e6271 100644
+--- a/drivers/scsi/lpfc/lpfc_els.c
++++ b/drivers/scsi/lpfc/lpfc_els.c
+@@ -3491,10 +3491,12 @@ lpfc_cmpl_els_disc_cmd(struct lpfc_hba *phba, struct lpfc_iocbq *cmdiocb,
+ 				 ulp_status, ulp_word4);
+ 
+ 		/* In the case where the ELS cmd completes with an error and
+-		 * the node does not have RPI registered, the node is
+-		 * outstanding and should put its initial reference.
++		 * the node is in UNUSED state and not registered with the
++		 * SCSI transport, the node is not in use, so put its initial
++		 * reference.
+ 		 */
+ 		if ((cmd == ELS_CMD_SCR || cmd == ELS_CMD_RDF) &&
++		    ndlp->nlp_state == NLP_STE_UNUSED_NODE &&
+ 		    !(ndlp->fc4_xpt_flags & SCSI_XPT_REGD) &&
+ 		    !test_and_set_bit(NLP_DROPPED, &ndlp->nlp_flag))
+ 			lpfc_nlp_put(ndlp);
+-- 
+2.56.1
 
