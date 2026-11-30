@@ -1,122 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.92
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067089;
-	b=KTVKzIMEoCjL0qromAg6yUAiQgU0SGrplMrWc9U/t3H24i1yhMGPCp4tkMUB8E+V8i9U
-	 bV07Qj8wR6nJKNnE8Xvccnjl/Lzg+u+5oWP1h+WxyIhilGdKF6RX9qga/mcEeeeaDqznl
-	 tnMBED7SZeYb8Rfl0jG45dut5HwzYkmzcPAOmilWUCXGGqjgO3cTWCTvfgIw3aYM0Kh5z
-	 N3VnlznOUbDnB7PRhLwQkhD0b6tHQXcNqbxbczftJbQYtT3xc8YXC/kcXnEyiS2Lfj+jR
-	 hJig6LwL4yEz/OdIS/3VHAkhk2QAEPUs6W4flgArXvVZ/T+W2qalHr3nhKPjKY4jzEg==
+	t=1796067097;
+	b=vB2GH0cJakhidt7IuttZ1xc/VKrLqvrbekZjFUMjT6b50KbjksPjrc97yhyvp/LQzUwo
+	 OikgqpwhY+CnbbygVtJz3QeprH5YLXooLco4mApjjVTHou0EbV+RucTF5YjX5QRqg/WbM
+	 9BJB3mhJkAlQeggHXIasK4tUqhRsS6E6NKINWENHIBnaWcmT2cxPZSWVDQgrBKDobvGAF
+	 rEx5UUlkyeazNrEncEUYVOyUlrHSVm5z3nuz1oLRsQVoUIspyg4fHWwjHZgxeEnnYoud/
+	 JGDxr8ZXy8qMDFfxwLFrG60ZYXdCI8UXnCk9ctokZCwgZa13L0RsLU7dsVru/JRMXkg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067089;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Zf3xVZQ6YoNiys9HcvFKVUWjPHIrhVxiTee18NoXZGM=;
-	b=alXV0turLXZlS+OJWshgq5R5lcRO9bWgxIgmfH4VvAVBcBGCK/LXQsrNXXE/WwYeh/Jr
-	 vfsTLeKiibl6uWNffae0XbF23XzLQSZT46OaoaUOL4lk21klAtO3G7oXZB8kLQU2zcnnl
-	 nzB5Mo03tar9BUN4NYJKU9d5UDCMo/CJX26x6+gjQawlQpfSD4Bu/Z6kMxjYLWlNYCDdE
-	 omsV8Igvo2as4mPIu4lKRGa6DVLIkPUcLgPU0ChsPlUucb5usGv5TYDFt01mTV6LV2cef
-	 rFyd1RANJz32QLm54PwHLMSFKlb8+YDDIIMld2y1rt4moNFIFsPsWmyuFOCCvCuEyRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+	b=p91GzRrYTar/+vBq7o+kkGUcwQN6t2ongEYzJ2Ad4AMQ26ifjei1Jo3uX4HTuR3NhP1d
+	 KZHDpdpRV822hDFOaATThMWOODzVyMyvJT/dMBWkexyBc3lgQV5RLI5jb7ViogK+u5Dso
+	 +qCJrxWeDnBo5BBq7cDmYfkrhFTv8i/dOfdG+auWHCvUhe6KtG+ZRwGGb6w+UiAO8Wdim
+	 9l6ojXMtE204NaLqGmDFVD2zKrx1l0W8v4Av1XO5X1W6F5A7ZUTV0H/Gjr3exAzLbXyWR
+	 sUoZU3Ho4+3QWCof+6vOiUFkDWYOgrjyk5qp6RV5RT8IrRgnSdc//IBoe3hH+VDcYDg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GsRk2KQ+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.92
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020092.outbound.protection.outlook.com [52.101.189.92])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745D6606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 745D6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B6C606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B6C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=GsRk2KQ+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n67k8Zk0YZ/9jAD+bjzV69YBNTviHK6gJwvGW0GxigexzPM+ltAHEJjl3euQiA++EwdJOnKHDmFePtjP+JS+HJ37NekoWMs4ET7nhyFIhsdFTz2dgi/zwH9Qvec45qC61Cddg/gd/e0imI7+f45VNvHr7TNW6vdFI/9nAuv1U4F/VwruMl2imEOPezqgm0AOi82cL+gaONFf3P/BYVhcv3QC7l8bnU926bN6l2D8/WlYemvB9sHH9GnKu89k3tFe5gcNUef2kYjsJJtZerV4kA1mYdEAHz94wUpTZRfsNOxdpIPJVDwQFxePLjC8E6vdBBkuw4MOA0nnT+Yffkrw2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Zf3xVZQ6YoNiys9HcvFKVUWjPHIrhVxiTee18NoXZGM=;
- b=Xtqphx/6E0G/l1qo4gWMc0BjByHVmKMVhWn85T6ih/eJt2zek3yDb8jIio9PAOcC8Fx6crUoomzZGpPvyO0HOLhE1kLGiySLCXtx47bQP1tqj3O0cCca9aorCZR9S67WPL2HYwYCs6f6ERT+F1GomeFoR8hgHBjgkfaCWkHtltmV8uvDnFvLhHrK8tVetQzlwsMQKjB3Yzmq5cXL+471FPeGU3rFGLBOaqVJ5iOnXgDl2mjZTzwDTUmQT4ctygdNGFWZtzmu2kkvblg4YRSCjFYM7a0tB2WFEq+eeJtxlPL6fUq1n2Tal6d1Qz1DNKg57K5rcnlGOC/Q8Pe6n2Gsrw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Zf3xVZQ6YoNiys9HcvFKVUWjPHIrhVxiTee18NoXZGM=;
- b=GsRk2KQ+B89+iNTWv7QkEjSG8X9zjLn6PkimPYvjEcy4LycKu/ZNT1FarnAErwCpvfVlogznrFyMSFkj9fW53gKOrElytwmt7CcrmiZkUdFF3YIGQyn9TeB/jUaHOHuRIc4VvdyXwxCLivEL8GfXSxKciIb404n/16195FRjPZ2Lds5iIV/oh9jstF21FX3RT6nxOEccg3UIvS/MzTDbo+87aRDK7eKwxHD2r6J3G09DijpRc4ePdRA7IGINiZOjy9iN3smiXl/Qvbe9gHm4Xz6b5RAzwpcOy6q/Ur/BC8SBOvZlyn1zdQRs1bM8Y6uVhjn4gcMu3UF1t1iAQxlFAw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT3PR01MB9122.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:7f::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 19:31:20 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 19:31:20 +0000
-Message-ID: <cb598f55-5140-4ebc-a14c-aedb5a808b15@efficios.com>
-Date: Mon, 30 Nov 2026 14:31:18 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
-To: Steven Rostedt <rostedt@goodmis.org>, Dave Hansen <dave.hansen@intel.com>
-Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
- linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Josh Poimboeuf <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
- Arnd Bergmann <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>,
- "Paul E. McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>,
- Ard Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
- "David S. Miller" <davem@davemloft.net>,
- Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
- Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett
- <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
- Uladzislau Rezki <urezki@gmail.com>, Mel Gorman <mgorman@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Masahiro Yamada <masahiroy@kernel.org>, Han Shen <shenhan@google.com>,
- Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>,
- Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov <oleg@redhat.com>,
- Juri Lelli <juri.lelli@redhat.com>, Clark Williams <williams@redhat.com>,
- Tomas Glozar <tglozar@redhat.com>, Yair Podemsky <ypodemsk@redhat.com>,
- Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner <dwagner@suse.de>,
- Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
- Dan Beimborn <Dan.Beimborn@qube-rt.com>,
- Pak Hung Vincent Chiu <pak-hung.chiu@qube-rt.com>
-References: <20261127201221.434876-1-vschneid@redhat.com>
- <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
- <20261130124446.72136a89@gandalf.local.home>
- <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
- <20261130135027.364e6272@gandalf.local.home>
- <85c2ea19-a274-4a64-b8bb-b30ba3b7ef55@intel.com>
- <20261130141551.48e2a4a2@gandalf.local.home>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <20261130141551.48e2a4a2@gandalf.local.home>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0239.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:66::22) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PEuEelGy
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso12919282d50.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:31:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796067096; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lZRLRijXH00sOWnBxnfGh5/WYMfy0q9EJ0sazqDrKFOE9N6olw7TxR/WuNCZBENZUF
+         fOqytvr2lx6tKuvuoApjTBGyBTHR5ddcQoJBCRhvaZ3HR+gWzQ5D3BDRnXKfiQ5r6eOR
+         Mm4ejXruEp6TcyVtJwA1hsqnLSJIU++vB0JTxBsYdXOvvC4H/7ajv5fNHCAL6iEmJmme
+         Vc7JBAWsJ8X7tvXl7bkZZ8f+U0fXTNYBUhP366RtxnOPlDtAh+1tEDz2kXWMoRWDfEXy
+         aOxtExwoDoZoVFpuBtzNqXptqmmi3GkwvK974qUGtCmvBpNYbATr9GI6GkKjV0BSz8s+
+         xx1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+        fh=olxlFqKqPX+YEtHhvjmS5/r9yc7YIp2mOPIj/2jat0w=;
+        b=nadEArgze8BKPsMIBC83OXyCdK4Ipijg2D/ikcenBhh69yfEWIp5cwZZKAC1LX4bdZ
+         u7NyqHlt/uorg2zwgjljOK4JpLmm+1Jt8lWiHwl2G83IKdDYNqqjORp+ZgO2KJvFWieW
+         +UBArVGxXY5j6ggquLxsEQ6Y4aOPMENGkEEpL1XuY2zDnkXLLCi+x4FrNiOtBFTAni9H
+         ZGDa+Uqh/ortuP0xNg9eKZrAlwcbiWeLQ52e2s4Ydne2k3tk+CKzOPHoxkho4RHOZwUE
+         FCXePoN8UIVsyFGTbwLK9z0tpjwG/G2ta4R6dakSJ2oxzUexo4godupIK5kXMHSWgtYP
+         XJ9A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796067096; x=1796671896; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+        b=PEuEelGyXhdRAar8PDfzmPiPpttUiLyIHdESDupTaUaL5FSCegYgYm2BXuecJnMctm
+         19aIV3rP4VzftmgFgClKDsH4WZUzlmNdQgdj4xR8ehwuNNAhdIoEBES162etW3e8+N8f
+         X75z/JYcBT6QlRW+LcSjPkKatHc+u8TYj7dqjZ9A/1llGxLN/9jzDbxb2ttnvIpDQxc3
+         DyAnJKlxFjB4tk+NtX+j8ayDn+nSSjLA1SDTRfcUA0Pqz8NdjKrvBxKeCtsp4S0YXcKF
+         D4q3rkRrj8mLH2ph3PSjS++d0ANH8jzgBRxF5+Tj5uNGlMZUiXOBHxHxRI7yR9MfunPG
+         KRMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796067096; x=1796671896;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pok4aZtiqMkroXERo3yq4Hchelj4HliucfIAG1w+DUo=;
+        b=1K4gFsb1HsRN6AJ4/DxKsMCTWh8tOo72g8G1ND1/SMUR8KkZQntem8EkqVvdg19HNz
+         btVcSAq1mbOUb0ZGrrx0tup8oslUwqk9K4o0tKy5jS3SIHGnykeaFowG9DyaHSnCJOGU
+         spcwnSC5ay8x5QYkKSaXmanOJwtWX1ysrdSqcrRXvJOEtYU6y49XJN4XErYgArYdJ0QG
+         CGEEyYKilWKS9AzgYoSaJ3X3lrRg7f8o0qNBkeEeuXs3AtUi/licCuvnpyMqxZ6VrF1Y
+         7ZRMc4oolPaUI1rAMGhsDlNuID3/5qSlhIU8NFP3vfXKluTeqPnj1hXhgpa1SYLBdRAB
+         j3rA==
+X-Forwarded-Encrypted: i=1; AL+hErF1dhyUi/OI2g4xHZa3BDiFIN0w7pPhof7iR5ODmdfH0VU4PxR0+vs5Sogfve/Qndwx8GlxG+eE2EUDxvw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1yDNHvnwTpVGPx0xzEz+I4m9TOxvZKR9QE6hAm1rHg/kppoR0
+	YZ+sgVc5xxLg8z07sksHkoRLrYDfOP2q+Xsn66VWwR2wyxEVk3XYHR7mcGLdp8oNtXQ/Cdjghd2
+	/Gve7w3OduJ5hhpxOOcSA8/uxEoBKuuOFGcBZTA5R
+X-Gm-Gg: AZFdTZeCjT11R6Y4V2yisf3+QPc/LELbinF3dXRZtrcAp0lL0Syc/IGxSP6uq//jVe7
+	GAqc7WWNV6QLhxkZqBuMKc1QsOPobno8NFKrk4VrhGS4D/NevoC1ul1zdqBnRuzab9Qz11dHlfl
+	rCjMSsT56EzlALa/hrFS6ODHwZpy0EQ8bqjBdIzHLraDS4/ltOkSrKng0xkDmsPeMIAOU9MM9XK
+	5tGHUlsp2Jf0fki0FUnK0UPiW2J2NMmaCU+A99IEkSTq0zWW1Yt6H4eLb3+rSi2ObklVmxwtr2Q
+	x6cbpZ6heyA+r1MUiaOtbH1dbYLI0XXLgZGsXAr6QJ1B97n/3ozdDJKW4PadGNf30hH2FNuOplT
+	YCk2pr+LnOGcP8pSNfJpMGI7XtekCbhlpjlKO
+X-Received: by 2002:a05:690e:1444:b0:67d:b8a9:2575 with SMTP id
+ 956f58d0204a3-67df43f279cmr12117246d50.30.1796067096469; Mon, 30 Nov 2026
+ 11:31:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,130 +103,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT3PR01MB9122:EE_
-X-MS-Office365-Filtering-Correlation-Id: d76c1fec-768b-4209-db98-08df4f1882d4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|4143699003|22082099003|20046099003|18002099003|3023799007|261022105027099003|10067099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261021135927099003|261022075727099003|261021121427099003|261021123027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	G1W/05k+54DADfbqW0lLVT9g8TUoehmRJrxwaMquNRCZi0oI7XiPGlaYznNFHUi1hg+qLxE+CHtYsR4Y39/u+cUIG8pz5/Av7Zxh1nxbJqrnP9mJtXhigMmVvirwTLBY1n05kOelbts466TS1qmrfSMELbM+WfYXqS7WeA52+dp0BOHDBMYKuoS2IEnc2w6PasmYhyAR8AXUmklnFHUh2Lc4ODZxp9p4GN26yaLSCPStBU2SJTgua+dOcYXRmRo5cWX/gUCAsJ/E+UQKNWq9mi+HklPCy78PCGrblRMfTWeMoDb17IKCqJpDdolaCY8pko5UqKn1ZTk+qHLF1KR9MjEoGoKuJfPopIPon9GgD/kabe+J61f4O0yYByXTIpr9A0L0SBg6sXCyIcfSryc+wgwQGi7+Kdq+j8sFr4Yi62la6MNwtxmWtHn6y4lTJbMFeR9umZZnkVahn5bV1WHspLH25bWePQY0vbGkev6l1CbMJNNAytNQYVkhaW7TtW7ULFh4IERHvaVDgTDK43VYjDO/60ttIQR33+30BhDYnEE9ROTt9+zcVvmpums6qvQrt8UecN7ictk9och50JoNny6Ur3rj0rax+mN+dCPiN8A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(4143699003)(22082099003)(20046099003)(18002099003)(3023799007)(261022105027099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261021135927099003)(261022075727099003)(261021121427099003)(261021123027099003)(261028144727099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TWZ3SDdOdWEzZzdoOFJadDN5TnMwQzdvakx3Skd6bjdhLzdHdHFsMkZBbkN2?=
- =?utf-8?B?NkdHM3FQemd2VVVubk14c1FPeVc0c0JhNzhJbjU1YUwwdndzRGNjYlNmaDVI?=
- =?utf-8?B?SkdTMHJtTlFUS0d4T2dHMVA5ckFvL2lsaUwwR2RPWFpBbk5oVTg4eER5TEpQ?=
- =?utf-8?B?dFhEdTJoT2dseTV6Wkg5ZkVMait1RkozdU9zZ3VzbFFoclo1Mm9tbVBiWG8z?=
- =?utf-8?B?dXh2SkxYN0dhZVF0SVc2R0kwY001dS9qdEYzL3ZaN2ZYalkwckxrVEozL0sv?=
- =?utf-8?B?MWtVK1doa2V3QkdVakUxck1pTWRxRWtZQk5yQlVxNDRoL0wvclZxVWdXRkVz?=
- =?utf-8?B?QmtUbUpYUzUrVkI1ZVBoejlYYkVuYUdnR2EwbytNYTJ4V2I4MHRQenBIVmpt?=
- =?utf-8?B?ODJYdkFuKzlaZW8xeGhiakN4V002SVM4dkEvMGZSbDcySnJwdFpvVDIrdXI3?=
- =?utf-8?B?ZXlDVUNqaVFqUm9VTjM4ZkxVRElZR3dUT2V4SXRyMTJiZDR6UDlGRFkzaWZR?=
- =?utf-8?B?L09iMm5KMkMvYW1QZEpiUGlZWXo0azNEaTk5d1lYcFArSjJUakJTWXE1elhq?=
- =?utf-8?B?Z0hDRmsvTjFTcGNiYnFWU0VaSXRGTDBJMjQ2dnJsaGZoMnhwYUNlZVlWVzVh?=
- =?utf-8?B?endjZ2t1ZGF6dDNSOEgzS0xia1F1U1RIYkZ1K2E1NTJFcVd2NXAzZGNUSFBv?=
- =?utf-8?B?cDZyUlI4WHZuT3hwSXdBMTM5U0MwSDR6U3RnUXhRMGxjcW44RnZmWXR3a0o2?=
- =?utf-8?B?bFVDS3E3SndXejFYa0ljdEpSTkdPenhtSFQxZ2o4Q3orcGZrbUxXajZPcnpS?=
- =?utf-8?B?MXZHWDFuNDNXNi81VE83NXlpNWttSzJUMzJnQU9MeXBjMS81QUxiVFBWMEVm?=
- =?utf-8?B?elpEQ1dvZ09tSXE0Z1IweEF5U212K3hucUtma3dBeWJzVk1NU2FDS2RudHcr?=
- =?utf-8?B?b1hwMEhFNW1CUmdsTVdsRXYrWTVQak5CRFJ0ckdJSE9ZS0ZiTlFpQ3dVVkVm?=
- =?utf-8?B?dVl5REpwaXZ0aDZLRjZGOS9QK2g1bHdjNEVkR0lac3RrM3JJZkRJdWpFSGdU?=
- =?utf-8?B?UHBKbkNtTjRFaE9LK2M0QW05Y0ZNUGNubWl2bXVPL2o2OHNIbzU3alptcDNz?=
- =?utf-8?B?UDQ1RUNicHg3UkNxQzA1OWFScHY4U050SmxpSWJyeFRDdGFjUzNLSlN2SUpi?=
- =?utf-8?B?V3FuN0RyWjJKNUY5OVJ0NUJET29taDBJZ2Nic3RpclRTWnA0bDV5RXptNmdN?=
- =?utf-8?B?U1hJZXNkaFlzS0NadGNyeXh1bTVkM25XOXM2bFZjVmFqUFF1M1lLZndZM0Nt?=
- =?utf-8?B?YlFVZWhFb3poZjhOZGRsb3hpNkNHT1lZNHZCRzZXYk9BTDlyR0l4czcydnpp?=
- =?utf-8?B?eHhlcldPN2xGaG05RVZQQ1Y0c3BrWVM3c1dTaXYxbXhNaitCNFRXZW5lRkdL?=
- =?utf-8?B?dHFVM1ZwUDBSTEFvbVlJL0dRdWdqbUVNRFRZS1Z6cnUycmwvUHdwekdPOWc5?=
- =?utf-8?B?UHVwTTJMaG0xdVc1WndnVk9aQm1OS1hXT2Y0aUFlR21wOUNHZTBFQzJ5K2xR?=
- =?utf-8?B?RVd4Ums0YzJSZmxDRmttOXp6c2R4UkdNWkZKUzdEbTJEdEpYOG1QazlBQXVw?=
- =?utf-8?B?bmkzSmNoVjVqa2lTL05HdlVPSEMzWE5HcWtPaTJEdXlwK3VTT1lzL0tEUS8z?=
- =?utf-8?B?K2F3V0xKMWVPQ1YrUzZZR01qOERSZG05ZzdxWnBRQkFwTzlYMlo4amFYOGsr?=
- =?utf-8?B?ckVsYXBTNzlwM2lLeHhzKytyQ2ZUdk83bHY0ZVVITFBEL3cvaGxheUpSUFYv?=
- =?utf-8?B?OGI2OUtHaURJbEt6WU5xZHJacVBXZU1vQTVoVWtQNTlKb000aTBFS0RQU2FQ?=
- =?utf-8?B?T013ODFNOHJsakcrd0VEMkVReExuZjhxa1JDR2ViZTVmRDV2TndhaGMzVGRM?=
- =?utf-8?B?L1ZqZWRJNWx5VWxLSEEvTGhWbFFjRHdHeHdPVGw3MVVyUVRSVWorNFVwWU5B?=
- =?utf-8?B?blVsVUwxYXRUSzJZZGlGQlh6Q1hpb0ZxajRHOTY2RFlkRHd6cGQ5Y3prVlpQ?=
- =?utf-8?B?cmFlS1c5ZDNYMCtQbCtNbVNLRmx4ZkJvQzdWZnRDQVlaWkJTUER6bVVDUCt2?=
- =?utf-8?B?OHQ4SytrSXorZVhINkV2SVJ4cVFway9ReUpuOXJXbUc2UzZrUndKWGdnLzU1?=
- =?utf-8?B?bnJ4RHkvcWRjM2RQUVFLK2cvR3RVaEo0NzREaldOL0tBc09iRlVldTMyQko5?=
- =?utf-8?B?Y1pPQng3L3cvcWE1NUZnNVdEdWxNOVcxdGFoSXMyRFBXSmJkNWI0KzZHcytP?=
- =?utf-8?B?YUVmRkZyVkNPc2ozWTJVUWI5Rko1SXJadGdHU20wRWgzcUZaMnBSemhQQytk?=
- =?utf-8?Q?H6q/uzAwTG6awkDU=3D?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d76c1fec-768b-4209-db98-08df4f1882d4
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:31:20.3589
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /YxQMqvxfiljg6HUgJlAoLFEBl96MJsjRQnwonqgVoTV9ZVMz+od3IxbxjS2ShiPSnzfcCiwUN4VXNueuRmatAFRZsXoNEMnLMTXbaYuXdA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT3PR01MB9122
+From: Andy Lutomirski <luto@amacapital.net>
+Date: Mon, 30 Nov 2026 11:31:23 -0800
+X-Gm-Features: Aa3M54rj6RGojO49SgiXSP_2-zkb2g5ubFsZHJUbtaW9Pa2HF2zEsbJU30zucG0
+Message-ID: <CALCETrVHsA8uW3sPiR2x6oucq-be9eqB_QZSvK3=s8qUF2MiLg@mail.gmail.com>
+Subject: CLONE_CLEAR_NNP (Re: [PATCH v2 1/4] userns: introduce capability
+ bounding set for user namespaces)
+To: Christian Brauner <brauner@kernel.org>, selinux@vger.kernel.org, apparmor@lists.ubuntu.com
+Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
+	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
+	LSM List <linux-security-module@vger.kernel.org>, 
+	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
+	keyrings@vger.kernel.org, 
+	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, 
+	"open list:KERNEL SELFTEST FRAMEWORK" <linux-kselftest@vger.kernel.org>, LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-30 14:15, Steven Rostedt wrote:
-> On Mon, 30 Nov 2026 11:04:24 -0800
-> Dave Hansen <dave.hansen@intel.com> wrote:
-> 
->> On 11/30/26 10:50, Steven Rostedt wrote:
->>>> A. Get a Meltdown-free CPU.
->>>>    Pro: Simpler kernel maintenance forever
->>>>    Con: Lots of otherwise-fine CPUs can't avoid the IPIs  
->>> I guess my question is why does a Meltdown-free CPU not need the IPIs?  
->>
->> Oh, that is a good question. I was forgetting how this thing actually works.
->>
->> I was wrong: meltdown-free CPUs don't get to skip the IPIs. They just
->> don't have to worry about the per-cpu data structures being unmapped
->> when they come back in to the kernel.
->>
->> But there did end up being some substantial complexity with the per-cpu
->> variables to make PTI work correctly. That's the part I was reacting to.
->>
->> My overall reaction is still the same, though: too much pain for too
->> little gain. There has to be a simpler way to do this.
-> 
-> I will say that there's a big demand for this in my new industry where we
-> run most our work in user space under NO_HZ mode where people get really
-> upset when their applications get interrupted by the kernel.
-> 
-> Without this, just enabling tracing (including perf) on any CPU causes a
-> big disruption to the system.
-> 
-> Maybe there's a simpler way to do this, but this isn't a niche market. It's
-> pretty much all of the financial industry and likely other use cases as well.
+On Mon, Nov 30, 2026 at 5:39=E2=80=AFAM Christian Brauner <brauner@kernel.o=
+rg> wrote:
+>
+> But I really really want to merge CLONE_NO_NNP. But please call it
+> CLONE_CLEAR_NNP from the other thread. I merged CLONE_NNP for v7.1 and
+> it sets no_new_privs on the child, so CLONE_NO_NNP right next to it is
+> going to be confusing.
 
-My understanding of the high level dilemma here is as follows:
+I agree on the name.
 
-1- the kernel needs to learn about quiescence of all CPUs (e.g. context
-   synchronizing instructions) when it does code patching.
+I looked at the code.  I think that the core functionality would be
+quite straightforward (like ten minutes total writing the patch and
+some more to test it a bit).  But there are two messes:
 
-2- currently IPIs are sent to each non-idle CPU to achieve this.
+- apparmor has this thing:
 
-3- NO_HZ userspace is allergic to IPI delays.
+commit 9fcf78cca198600b27c44b4e50f00f8af3927f17
+Author: John Johansen <john.johansen@canonical.com>
+Date:   Sun Oct 8 18:26:19 2017 -0700
+
+    apparmor: update domain transitions that are subsets of confinement at =
+nnp
+
+    Domain transition so far have been largely blocked by no new privs,
+    unless the transition has been provably a subset of the previous
+    confinement. There was a couple problems with the previous
+    implementations,
+
+I'm concerned that the whole mechanism is unsound with CLONE_CLEAR_NNP:
+
+1. ctx->nnp is a single label, but in a CLONE_CLEAR_NNP world it's
+possible for a task to set nnp more than once and to have labels that
+are not logically subsets of each other at the times of both
+enablements.
+
+2. As noted by the comments in the code, it fails to actually capture
+the enablement of nnp -- it captures the first exec after enabling
+nnp.  But one could set nnp, then set a malicious seccomp policy, then
+CLONE_CLEAR_NNP, and then exec and change labels, thus compromising
+the new label (but only scoped to a new userns).
+
+I'm honestly not convinced that #1 is an actual problem.  #2 is,
+although it's arguably a fixable bug in the code.
+
+One solution to both would be to disallow CLONE_CLEAR_NNP by an
+apparmor-confined task.  Maybe this is a good enough solution to make
+CLONE_CLEAR_NNP useful.
 
 
-How about the following idea:
+selinux: The logic seems to all be in check_nnp_nosuid and its call
+sites in selinux_bprm_creds_for_exec.  This has a similar issue to
+apparmor's but without the exec complication.  A malicious confined
+task can set nnp, set a malicious seccomp policy, unshare and clear
+nnp, and then compromise a label where the policy did not intend to
+grant permission to transition to that label under nnp conditions.
 
-Introduce a new vDSO which can be called periodically from NO_HZ userspace
-to note kernel quiescence for that CPU. It would do so by incrementing a
-counter in the rseq per-thread area from userspace. Observing this counter
-increment would allow the kernel to detect that this CPU was running in
-userspace at some point between the two loads of that field from the kernel.
-Those loads from the kernel would happen from remote CPUs. The running thread
-on the NO_HZ CPU would be guaranteed stable by the rq lock.
 
-Let me know if this may work, or if I'm missing the point entirely.
+The problem is that my proposed apparmor solution doesn't apply
+cleanly to selinux, as there is no kernel-level concept of an
+"unconfined" domain as far as I know.  There is a "permissive" domain,
+but I don't think existing policies use it for the unconfined domain.
 
-Thanks!
 
-Mathieu
+Anyway, here's a concrete proposal:
 
--- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+We add a new LSM hook clear_nnp.  The logic that one may only use it
+when unsharing userns goes outside LSM (because there is nothing in
+the hook that indicates that userns is being unshared, so it can't go
+in commoncap).  Apparmor implements it by only allowing unconfined
+tasks to do it (and apparmor devs are welcome to change this policy if
+it becomes useful).  selinux adds an actual new policy
+PROCESS2__CLEAR_NNP.
+
+Open question for selinux experts: does this need a policycap at all
+or is the handle_unknown mechanism adequate? Should the existing
+selinux_policycap_nnp_nosuid_transition be checked?
+
+--Andy
