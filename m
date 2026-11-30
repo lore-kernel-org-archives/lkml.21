@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042388;
-	b=3XZ4F5cfoFReWGF/pfo1C5qjUgtNju7oKrTX4+1zVN9Bfuex0rev/dXe4tpPRulPntZC
-	 o/jEipH/LmmggxpA77puGWyIpOyPuPDJByoKMB1HylPyzKz6f2xZupe2cpa4aMWkUwS8e
-	 u/qVgJO4dy9aQwxOMiA/3DAYaAOIz0cwdJx1eMQTwz2TB9ysRKlRd9NxXlNkwr1gffAi7
-	 soUH9wOp0RboKxDw1BGaZlrp37LLGfvoWzwr+5zgOAvHenfDQfBETL6Hc71/bPQiUE7Yc
-	 Y7EKD2gwHbVYQClOMOwOT+Zct/2Antgf6gdaNaMhIUAiF4Mjp0qGGVyBi0UJXHFQwSw==
+	t=1796042409;
+	b=WUgeuZFpa9xUd5gWQ1jFzgvHhfMHAip7spWfz1vfSVmUdCr1ZyfoqBU+Gb+aEOc7xlXE
+	 crq6wbF78VbC/WB3MSESXLpFbpCnH6xWwWJfXKl0lvrd4mIQyJuiHmu/CknT0tz4PoBCD
+	 fakSP96DiThxcxeY//HAAdSuVUMRhy/ZNiJ5pk6LbbOIGjazU6gXYrd12lPBpCmKaXAO/
+	 BYOkC0yf1qfVqo49Abv//jjJTeTxgmQzaZky0Srv0fJBGi55Ubggcer117wAHmmttsCmt
+	 78QDvQ/AufCB+rvGB2eK+uquB0ntsFiPRhQG6HYgAqSUmXDgKPQBxku0OUUCz6Yadiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042388;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=OsiJb1EXy8vfKfk5dMJXmGwMgkz1iaTKSCEN8VM3xQFI+mbmw+SqRNtFY96ADiRBrfYz
-	 GEMhMHQZcIEJ0z50qhs2TdW4+6WzdhQtmo3MKxB+h7cufR5XXJRNaK9HbfpI8uwvvs8xy
-	 OHfVFI9nSg9ujwGvaJb28NC7ET+x/TJPrNNI1J5u0YY0sJMEOM71eVkmZpatXfrMiZqSG
-	 KXfPHJDzyA5oWRNJ6V/q9hltPvaW4uZ7O9mWgcLZtvJWqt0Ua9jOH46Xfqkk/GWmSh0i/
-	 UMSAntu12MLUQ5F2cF+OOVH9BWYBmkWqWQaLXhSYZpqJ1E083AVwPqEk/FZC6RRRP2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042409;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gUgzBAKoYPq+rpTyjLn3APBhYtn0hWamorQuUhMirrU=;
+	b=sSEI5O9BDMT+6w/0ln0QdGDzZSr/110aGsIEgV+iYB2WcBayoe5LhEizSMggdRxt5avv
+	 NdVbk3nm+G/HgzufA794y0eW0WqYwd/bAhvIVjKaeLyArfbTMZM8HJd0aRR8ZHh+FJFHA
+	 zIwJ7lDiS5znAXW/8Hg6BZXvkCb4Ikycv5vFq+fMz2q3pI3T1PstmJN+dEee1ciVwMTSi
+	 327ThKk3QGXdvHnFm5Ddn6g73bUsWb2Ge6DRPVOE7fJ/P8Eo+Cuh87t44Y+nNk7OdUp93
+	 cMYPWEjv2m5qHUHPHM79YfkbSzwWPQ/nKrjSCRp/LM1JSkx9TW5n+hkmCR9BMFtbTPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnHBwWRc;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HRkOB2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18D1606A31C;
-	Mon, 30 Nov 2026 12:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18D1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD2B606A31C;
+	Mon, 30 Nov 2026 12:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnHBwWRc
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=nnHBwWRcECK/XAjLQDOe77+gCB
-	d11x1aQUk8xtHLyC/kPBK0ZYcRh89OJPGLkN4WTnCZKyVQ/Cc0XJMAfH17DTT4/+8aQ//rRHbWcQN
-	tyzB84LmkB8HLt07WBEVNIAtjxWT0zkAqiQUBpZhErtwBUdiOEJ1k+j/0Vr+HJ770LFMdzSiRuR5q
-	flnD8pdkCAr7LHDN6MFazVJvUrfnS34bf8KGBIM9Ft0Jknp0yVltGtNeRDJzooR7ZDEi94jBRQNS5
-	WpiZjwduuD1ZN5riQ5RB7+vHsvXqEyvUMnbsgYDi3ug5OnF9CFfhxlv15fr5mxIQvy2uOBdB6LnFu
-	qAJ3N8aQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY0fY-00000004W6X-3Mw5;
-	Mon, 30 Nov 2026 12:39:44 +0000
-Date: Mon, 30 Nov 2026 04:39:44 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: zhangshida2026@163.com
-Cc: Carlos Maiolino <cem@kernel.org>,
-	"Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Shida Zhang <zhangshida@kylinos.cn>
-Subject: Re: [PATCH v2 1/2] xfs: factor out a xfs_getfsmap_del_cursors helper
-Message-ID: <aw1ukE9nW0whLRQW@infradead.org>
-References: <20261123075048.3658960-1-zhangshida@kylinos.cn>
- <20261126013009.533557-1-zhangshida2026@163.com>
- <20261126013009.533557-2-zhangshida2026@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+HRkOB2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C8301F00896;
+	Mon, 30 Nov 2026 12:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796042408;
+	bh=gUgzBAKoYPq+rpTyjLn3APBhYtn0hWamorQuUhMirrU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=A+HRkOB2llkqge5m0V1JBthYFix7/3+bf28FlzCPWyc95dOJzJ22MqQcnsD9LUwfc
+	 3tKwKZuMsgLUv4KUX05TXr/n9r/3qqqfrERymW/xOLCUe6nTNWeU4B4dIJnjV2MF1E
+	 6wMhAjuRqtZZnv3V1QcgsDH8RA6HZkwpP53Sm/PS3GyGNmmRhHQhyiFMVLyrtoUOua
+	 cgiXZiDif1vsEPHgXCBTuGq2Uojz2WVNGEyyTnX0urTqzMESzlJm74i6+gIIMGpAY5
+	 eTUamHwWCZs7PLVWz9n7Vs3CCSxbSMI3FWK5sodtvOdHnXAFdJOHP1PH0TWT36DRcW
+	 l+RUMbUJIL3ow==
+Date: Mon, 30 Nov 2026 13:40:04 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Anand Moon <linux.amoon@gmail.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Sebastian Reichel <sre@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <rkrcmar@ventanamicro.com>, Aurelien Jarno <aurelien@aurel32.net>, 
+	"open list:RISC-V ARCHITECTURE" <linux-riscv@lists.infradead.org>, open list <linux-kernel@vger.kernel.org>, 
+	"open list:I2C SUBSYSTEM HOST DRIVERS" <linux-i2c@vger.kernel.org>, 
+	"open list:SYSTEM RESET/SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
+	"open list:RISC-V SPACEMIT SoC Support" <spacemit@lists.linux.dev>, Alex Elder <elder@riscstar.com>
+Subject: Re: [PATCH v2 1/3] i2c: spacemit: Avoid sleeping during bus reset in
+ atomic context
+Message-ID: <aw1uf5q9qpJBRbuC@zenone.zhora.eu>
+References: <20261118104935.1716-1-linux.amoon@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,9 +65,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261126013009.533557-2-zhangshida2026@163.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <20261118104935.1716-1-linux.amoon@gmail.com>
 
-Looks good:
+Hi Anand,
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+On Wed, Nov 18, 2026 at 04:19:13PM +0530, Anand Moon wrote:
+> The spacemit_i2c_conditionally_reset_bus() function uses usleep_range()
+> to wait after triggering a bus reset request. However, this function can
+> be invoked during atomic I2C transfers (such as power-off or restart
+> handlers running in atomic notifier chains), where sleeping is illegal.
+> 
+> Replace the sleep operation with the driver's internal helper,
+> spacemit_i2c_delay(), which conditionally uses udelay() when running in
+> an atomic context, avoiding "scheduling while atomic" bugs.
+> 
+> Fixes: 5dd75dac1b35 ("i2c: spacemit: introduce pio for k1")
+> Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> Cc: Alex Elder <elder@riscstar.com>
+> Reviewed-by: Alex Elder <elder@riscstar.com>
+> Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
+> Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+> Signed-off-by: Anand Moon <linux.amoon@gmail.com>
+
+I just took this patch 1 into i2c/i2c-fixes.
+
+Thanks,
+Andi
