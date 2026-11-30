@@ -1,127 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008958;
-	b=fRq4rQkXg1p3b1avoWZPAvZ4u1yRWzoeWDJ/fqKwoDOMhpgNoF8iv1QWEUdJWXcvRTUh
-	 /DW9VSocHn7MFHmkqzmCDIg+r8m9ev2nBnwUivceKm6BTDhmD74gg05v4/7LSAmxpMAvc
-	 b+jArkh2oeBqGnajcPdp0LhBk+Rq8RAbgV4YmM2iGa+/+nnZ74SK1SsKj8KPW8cms21Xy
-	 u/QXkc2HTsLq/ZhqKjrXYx3AcWSl3MFBR1IlO/53whbY1Qiv9GhRTQfWOhQxqS2aXUpOG
-	 Riue+Oq+xVW3jlOyiRMghuwdfeMKqbXwTCGo1fZpJnF2eEf9GJbBlNX4K2fUVD8fNgw==
+	t=1796009045;
+	b=MXfkExY66himNkBjoSp938OAOuFaP/S9BUj6bG6qbWsUywJXKmmicF7ApViT8obtGXXY
+	 At6r3u1m40OeVbUhmAmhAdO7keBAOodw0dEkk8T7dqgTfUC9NIjBAGGBJ7bl85v6/BN6D
+	 +MgCAnhl1Wbuu0YgQKVijaIsHNFEeBdLKcGofQmRll7qeB2meSBBJb0njkKpFg0d4Vqn4
+	 0tuYweLx+F/736noJgz8F4l/rDfAPheUwsZ7WAxXrICVTXrHbW3koJF7ZBQKSVKGpOe6X
+	 UYRBSC/kboBEwUcxJVqA8LDKDuCi6aTRMyoEvQWJ1suAPuEotHS/u1HdTrYlxLyhpNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-	b=DnJ52bfpr5PUE20Ia4LOl39rkiMQ2jq8ARX8sQ5zVALtm3TbyWpg09RrIVa4OiEYzSjr
-	 LDbnnBONxbHSETlOPdmWkEITveh4Em2yf3XZaTYI3gTlEnh8HaapcK/aUjOcaZqUec4yV
-	 ZT7WqMYvsWa68myQMHVgS3inUu5wFpihxbc7EIa/BWyfy4sjfrk84gBArwfc8eUsA1QKA
-	 OpBW38XRpNzaXKs0kEtoQJYliVJfg45gA5W0GYEV65Qpv6joIp7NGLTJUrFJ4Z+pPo2YJ
-	 xeJAvsbfZKf45gfD7sQMigD0hIKBQbXRSUHWoO9UOwIP8Qt1fqaa4lSUtXeI4Uduqlw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6KuAacuQ3TofdjXUjO0odKsMeoKMHrjeoapAwfXqd0E=;
+	b=qjjhLYx3T+QmY22X4XuspzfDq/avMFH8qRx4JXMwusBZPQYs7dd9QDhca4w9I4wzSFxG
+	 f3oMR3RMCakP4l2pefSq84f9NvEjVAFNHn0i5glGqm1hLg7Aj+H/MOfiBuczhmd+cW/6F
+	 9kvWDthXGg8s5qMjA1bSz2de0/MwIgbBYObUXBb8vKYQs2xZPECZsCwFp7RNQaPzWVxFX
+	 eerUuPpHxP9fAw4W67V3oRV/pvEEiEA9Azcy4BeFitF4nAS7GJL4WeAVXjP3PZUaPQIPd
+	 7d4VYCDDUbjM6c+cgsuGK8P9Mja63OXhxYe2vmcuCpRR9N85tKPRF3hf3MIbYh0y2Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jPhxjq7p;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A257606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A257606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C493606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C493606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrKttf7x
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so48394865e9.3
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:22:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jPhxjq7p
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdece95eca4so1020833a12.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:24:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796008957; x=1796613757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=jrKttf7x7cV9JNzjDfywxC/Rxt+m+NNhjdiX212Q/Col9lgWHqnjZftI/BG45OeT42
-         5gZpip5kpTiDaxFwLSo4spHDdCIKd6vFqHjTw4Ggg10+3GQGfJkPk63zBjgfjMvTZoA5
-         tsYGoldVCvE1PrWCX5vzDHVorvXPJc/7C7L994PExWlG/5CuLyshfG4CPnXa0YaD3PN2
-         UhaJFfZ81dfe1PRmd4SsWRomrbnX68ucaZsdFRFmaSqZ2Q3p+cj//6ZSUoxlbZm5rDKv
-         r1qQnRzBcFEhI2YdoO6sOqHJ2CxwKu5sRlBqfvLtVX5YEwUaDxQ8xMjogFJNYUMVoips
-         YpuQ==
+        d=gmail.com; s=20260707; t=1796009044; x=1796613844; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6KuAacuQ3TofdjXUjO0odKsMeoKMHrjeoapAwfXqd0E=;
+        b=jPhxjq7pOinJWl57YwX8s+JhRCGx13ySC7IcMHOT2Wx/O/4R8QLyH4TYp+vPUuq6Mg
+         fFVUCJV9dyKabGHqk4TSyol+X1/vGWPMGNvfdQ8jaiaHAqqTwF31CNstVa0vh/z7ufg+
+         0qUCBl/YGsm4tm+q3LoxXrUnpRgeuzXZrq5oeAgR1d+YpcRWKe9IMdKKarza6MeNfo5B
+         DKJNRUQ0sDVuaYwCDyzbBLajywEKdVdTjXok610tS8b5LLXVlrRi3yvIGzOyxGyMrBUR
+         qyx6ZJRZ9PEdptVSpSZ+gN/t0lo87t7GQylJwCxNJEhlb3B5i8rx0iUOoIZoxTQ/oW6E
+         Rt2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796008957; x=1796613757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T0Uw5W+/AUzsrAmfEWBpLxIBGUpj+OGtVEd7PFCON5o=;
-        b=ILkVPwxwudZakmW7TI1d9ImkzbOoCC69pbC6s3k9ufKh7VNwNs9G7QcpNB/KwDPGZa
-         XXbnXNHF8xDcDghFrj0bpEH2w6tdMaNacUPxas7Z0qLpB2ZpPe6XnyMt3PyzCLXB0k3V
-         tKwEpyE7VQm4yE+8lTM1Xham3bnzJ7m8vr00ASOHL+ykN9MwitGZS2e4ggJzf3BmB5MO
-         yPGF/1gm2rbw9kcsVpoz6/1m/O+YNwHuKB6i4xLmchZIBU6rAWtgexBoSP7caPcG0uLs
-         fUsYTRfoQlNM+mk3SkDh74vj3C5goa/xLzf25QBL5xUdoa++YwZfnNAdF3UBRMmMIAh4
-         MPFw==
-X-Forwarded-Encrypted: i=1; AL+hErHnnvrnHJn1ClcGI2r+2v14xh7bjWJA64vNp606pqarVfpHgdhRWrnrUc9P0e19RU5+bathhUCJWwZltxs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Qs2Jq1scHfO0JjhS7Lff/TU7JGhEyzCUgZhRrGoaY+/EEG5+d
-	UkKjGA2/11cdv1cGa98Qa/Jtx9KHA3pnVehznnSiotBHDAS7iW+iRr5R
-X-Gm-Gg: AZFdTZcuo3Z/Mx59lQ2hkAutGwbgE1qoVDjZF8AvHB2tur78vShRBNgtKocVyDh1TFF
-	SRErigNr4jeTeJXlhzfgugv9aln6Z/48wbfv8mpSxVnVKwwQQzO5ol7IedA5cz8JbsnN2+9DPWn
-	iMScOqZwXK+2+TjKOsD6izTCjt680NuKshYUg4auKSHkB39bfj177LzOBITj8TCws16spgaekOA
-	szDlOFnmIFAkk2yqQfnydMD1Qepc7Bmh+YPCFhBn1f7jim04y4RjMxrfXRsKigpdWQG2IKjCgAh
-	blwUIjY3otUQaHlDdMeauGUpBzx8prSBC3BCYPF4uzuDPhDA3t1d9tL62XGm9UMPuM4ZZ0+Gy01
-	2O/hQVn1sX8YYZ27jAHDufYalq1XEIacKd4+5Er8fHhZhPt3yIXz1PHLHD88P0DiVcoHH6dh89D
-	gn/rIH4gIEu3wcvozGbEaOM/h9lEeWWhPclhPyL5ZPDSpxgJsUNhByQLROPFBkcKgss450znObO
-	DNqSkbm+Q6YGF/KpXBkTTA/D9UtqOREwRtVOyapoCVbV8wLMmd/srrFn1c6Atf4yAg5zmioQIX6
-	XfDlHrgjxu0eZKGesvthDMhjsQ==
-X-Received: by 2002:a05:600c:4f10:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bb88807909mr712482085e9.5.1796008956584;
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-Received: from localhost ([212.73.77.104])
-        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb884911e3sm1102537545e9.6.2026.11.29.19.22.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 19:22:36 -0800 (PST)
-From: Askar Safin <safinaskar@gmail.com>
-To: jarkko@kernel.org
-Cc: aleksa@amutable.com,
-	alex@amutable.com,
-	alexei.starovoitov@gmail.com,
-	arnd@arndb.de,
-	bpf@vger.kernel.org,
-	brauner@kernel.org,
-	containers@lists.linux.dev,
-	corbet@lwn.net,
-	dhowells@redhat.com,
-	ebiggers@kernel.org,
-	giuseppe@scrivano.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jlayton@kernel.org,
-	josef@toxicpanda.com,
-	kees@kernel.org,
-	kpsingh@kernel.org,
-	lennart@poettering.net,
-	linux-api@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	luto@amacapital.net,
-	neal@gompa.dev,
-	oleg@redhat.com,
-	paul@paul-moore.com,
-	ptikhomirov@virtuozzo.com,
-	safinaskar@gmail.com,
-	sergeh@kernel.org,
-	skhan@linuxfoundation.org,
-	viro@zeniv.linux.org.uk,
-	zygmunt.krynicki@canonical.com
-Subject: Re: [RFC PATCH v7 00/26] userland: Userland containers
-Date: Mon, 30 Nov 2026 06:22:22 +0300
-Message-ID: <20261130032222.3688140-1-safinaskar@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <awqkft-e6Tbj7dbJ@kernel.org>
-References: <awqkft-e6Tbj7dbJ@kernel.org>
+        d=1e100.net; s=20260707; t=1796009044; x=1796613844;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6KuAacuQ3TofdjXUjO0odKsMeoKMHrjeoapAwfXqd0E=;
+        b=AzlY4PaReQXXMSroPbd5VGmwDbXI0zCOVVX3ldxJI6v66sN/sGZ9aALOunDKCndRJP
+         L+4SXOCyKOKl3DjTL8JA5Yp4SPXb8jm6msthLWWF5A/zu0dGNUGH9aKtvCzQTP6k7uCt
+         NN02JN7ew5ulzGEfKO+4Q2E6kE0MZiiy7DMBP1VMssW5bDJ8cJSxmBDF3hV4ktYzSPrx
+         g3pZaDIq6pEFQH1iFyBVmFfOUUzrVZ4CqZ+cEIyKteGLUfuiAGfA4LJYfnXBX0izWVlM
+         KidKgvbvPyB+EoDE+9HDfd6utIb9ylXYsNjWDTutrCIGSsDQNZO4K2ymH9r/jo0wH7mq
+         w5Pw==
+X-Forwarded-Encrypted: i=1; AL+hErEXuX5s/o3XU0Z5EWFot0mivjQe7VKV1HycuTwrqpUu67QGaLprPOMw3+k6mUMKQWkzuIdarQ1WZlo5EQg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+nXOa18dx/+YBhn1uwRzBByYbZF7OGMKDVKytLTD/MS0iDI1Ca
+	XmzNp+9eXYlFeijMx3pdMCxOTuigCg0ELoE6vQIPg8kUWvfWHrOnjjUu
+X-Gm-Gg: AZFdTZeG0Uia5z/LF6JiH4xd5UObIdI7CRBuY6JSmGZl/lLY0CUkP5mbLH8WRM4wm6D
+	AJH1akvw0h/5C0/W4qUzwWZHDxLoB5SuzugHp/Mu9/L7WBb/7l6SArixGMILL4msvXsCHBtfPX2
+	dHYsOcxFAuVubFaSk97aHA8gOlEAlOWxfcZD8iZziojO5w00AsRdJ8CMaGNs2Aa1RmyopgfDkUs
+	LnXDFsQkVz/1YPueiO5DqOE8kJSmv8BSmjO4PELVvO5lIfSIGWVwESOLaca7GV/tWKduMrsWMny
+	/aJ/HAoUtkLC84RWU0ACBpydT5miatip0pEvmaujH9cwU/XcvD1sPmiBkwFyZIr4TIDDrOOAFJ/
+	kKiTiLv2IRlTAI6oFOWo+mpjQEnVE0bOC3wLfwBv4NETIFUt1/imXvYLCnA+WzuB0lHDSb1iLjt
+	TvhETDFK561RfGX91Xt+36D9LUBq+A6jH4GSjhl6C2o6e2MJHO0Mh20XozVg2n7iy+VAQIjGi5A
+	DbwbUqK9x4eg8wTpC+cDW6Sn/KITBtrPOBNd0D6P5Vqhp+bdJV9LLFnu0Frs0ydMvQIbHoCjSds
+	YL3e3KRczogPBfRmRr6FmTD8nb7olpbScbEvMLw0Eke+KTrwNLHogKhrV3UgOuR025/22UvyeQW
+	Mcw3K//pDu/0yqtBPhqHZurS6+9bF6uIi
+X-Received: by 2002:a17:90b:17cd:b0:3ac:9599:a689 with SMTP id 98e67ed59e1d1-3b41c9d3111mr27576241a91.34.1796009043920;
+        Sun, 29 Nov 2026 19:24:03 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm53207150a91.7.2026.11.29.19.24.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:24:03 -0800 (PST)
+From: Zi-Yu Chen <zychennvt@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Zi-Yu Chen <zychennvt@gmail.com>
+Subject: [PATCH RESEND v12 0/3] i2c: ma35d1: Add support for MA35D1 I2C controller
+Date: Mon, 30 Nov 2026 11:23:43 +0800
+Message-Id: <20261130032346.1720769-1-zychennvt@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,148 +107,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Jarkko Sakkinen <jarkko@kernel.org>:
-> We all have things that I like but let's talk about facts instead.
+Resending the v12 series for review.
+No changes since the previous submission.
+The Sashiko AI findings were addressed in the previous discussion.
 
-Let me clarify: I don't mean that we necessary need to have
-embyotic state. I meant that we should not have time window, when
-we execute code of container manager and in the same time we are
-already inside container. This can be achieved by different ways, such
-as embryotic state or (somehow) by atomic fork+exec.
+This series adds support for the I2C controller found in the Nuvoton
+MA35D1 SoC. The driver supports controller and optional target mode
+and runtime power management.
 
-Every time I say I like embryotic state I really mean that I want
-any kind of mechanism, which prevents that window.
+The implementation has been tested on the Nuvoton MA35D1 SOM board.
 
-When I first learned about fork+exec in UNIX, I thought that this is
-very ugly design. Later I learned that this is needed to adjust
-state before exec, for example, opening and closing descriptors, etc.
+Signed-off-by: Zi-Yu Chen <zychennvt@gmail.com>
+---
+Changes in v12:
+	- Synchronize IRQs while initializing transfer state and issuing START.
+	- Clear wake-up control if enabling IRQ wake fails.
+	v11: https://lore.kernel.org/r/20261001075101.489660-1-zychennvt@gmail.com/
 
-So I started to believe that fork+exec is clever design.
+Changes in v11:
+	According to Andi's comments:
+	- Prefix the remaining timeout macros with `MA35_`.
+	- Handle errors returned by `i2c_slave_event()` by sending NACK when the
+		target driver rejects a request.
+	- Use `dev_err_probe()` consistently in probe error paths.
+	v10: https://lore.kernel.org/r/20260921083753.1109826-1-zychennvt@gmail.com/
 
-But then I have read "A fork() in the road"
-( https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf )
-(disclaimer: this article comes from Microsoft)
-and I changed my opinion.
+Changes in v10:
+	- Handle enable_irq_wake() return value in suspend.
+	- Correct clock divider mask and maximum limit to 10-bit.
+	v9: https://lore.kernel.org/r/20260807060400.2047517-1-zychennvt@gmail.com/
 
-Now I again believe that fork+exec is bad design. This is UNIX legacy.
+Changes in v9:
+	- Centralize SI handling in the interrupt handler.
+	- Fix target mode comments.
+	- Initialize the target transmit byte.
+	- Add reset_control_deassert() during probe.
+	v8: https://lore.kernel.org/r/20260804084806.1846570-1-zychennvt@gmail.com/
 
-Proper design should be what authors of this article proposing. Here is
-text from that article:
+Changes in v8:
+	- Remove rpm_put avoid duplicate processing.
+	- Add synchronize_irq wait for interrupt to finish before i2c->target = NULL.
+	- Add ma35d1_i2c_restore_idle() to handle bus errors or spurious interrupts.
+	- Change return types of TRX helper functions to irqreturn_t, returning
+		IRQ_NONE for unhandled status codes.
+	v7: https://lore.kernel.org/r/20260727081859.1737223-1-zychennvt@gmail.com/
 
-> While a spawnlike API is preferred for most instances of starting a new
-> program, for full generality it requires a flag, parameter, or
-> helper function controlling every possible aspect of process
-> state. It is infeasible for a single OS API to give complete
-> control over the initial state of a new process. In Unix today,
-> the only fallback for advanced use-cases remains code executed after fork, but clean-slate designs [e.g., 40, 43] have
-> demonstrated an alternative model where system calls that
-> modify per-process state are not constrained to merely the
-> current process, but rather can manipulate any process to
-> which the caller has access. This yields the flexibility and
-> orthogonality of the fork/exec model, without most of its
-> drawbacks: a new process starts as an empty address space,
-> and an advanced user may manipulate it in a piecemeal fashion, populating its address-space and kernel context prior to
-> execution, without needing to clone the parent nor run code
-> in the context of the child. ExOS [43] implemented fork in
-> user-mode atop such a primitive. Retrofitting cross-process
-> APIs into Unix seems at first glance challenging, but may
-> also be productive for future research.
+Changes in v7:
+	- Disable IRQ before clearing i2c->msg.
+	- Support	CONFIG_PM=n, and simplify runtime PM setup accordingly.
+	- Remove redundant register access in runtime suspend/resume callbacks.
+	- Defer clearing i2c->target until after pm_runtime_put_sync() in ma35d1_unreg_target().
+	- Enable interrupts alongside I2C enable in ma35d1_i2c_reset().
+  v6: https://lore.kernel.org/r/20260720030616.1067660-1-zychennvt@gmail.com/
 
-I totally agree with this. And this is exactly what Bacik proposes.
+Changes in v6:
+  - Patch 2 (driver):
+		- Removed dynamic IRQ toggling helpers for simpler interrupt management.
+		Based on Sashiko AI Feedback:
+		- Added zero-length read quirk.
+		- Set i2c->msg to NULL on timeout to avoid use-after-free.
+		- Cleared hardware registers on target unregistration to release the bus.
+		- Protected suspend-path register writes with a spinlock.
+		- Validated clock-frequency to prevent division-by-zero.
+		- Removed incorrect I2C_M_IGNORE_NAK handling.
+		- Corrected a comment typo in the receive data path.		
+  - Patch 3 (dts):
+    - use a generic functional name audio-codec@1a
+  v5: https://lore.kernel.org/r/20260630012106.3616821-1-zychennvt@gmail.com/
 
-Note: I don't mean that I agree with Bacik's design fully.
-I just want to point out that I agree with his embryo design.
-I also have a lot of objections to his patchset, you can see my answers to
-his patchset.
+Changes in v5:
+  - Patch 2 (driver):
+    - Add spinlock protection for MA35_CTL0 register access.
+    - Add NULL pointer check for i2c->msg in the ISR.
+    - Use devres-managed cleanup (devm_add_action_or_reset) for runtime PM.
+    - Use pm_runtime_force_suspend/resume() for Controller mode 
+      system sleep.
+    - Control I2CEN bit enabling/disabling via runtime PM.
+    - Refactor arbitration lost handling in state machines.
+    - Remove unsupported I2C_FUNC_PROTOCOL_MANGLING flag.
+    - Clean up readl_poll_timeout() parameters, retry loop, and
+      unused macros.
+  v4: https://lore.kernel.org/r/20260610030208.2020275-1-zychennvt@gmail.com/
 
-Bacik wrote in cover letter (about existing containers):
-> and a task can be half way between two sets of
-> namespaces at any given moment, which is where a depressing number of
-> our bugs come from.
+Changes in v4:
+  - Patch 1 (dt-bindings):
+    - Update example interrupt number.
+  - Patch 2 (driver):
+    - Remove redundant spinlocks and fix 'irq' type to signed.
+    - Fix target address recovery in ma35d1_i2c_reset().
+    - Refactor IRQ handler for multi-msg reads and NACK/IGNORE_NAK.
+    - Fix timeout UAF via explicit IRQ disabling during recovery.
+    - Drop IRQF_SHARED and fix PM paths in probe/unregistration.
+    - Limit suspend/resume wakeup logic to target mode only.
+  - Patch 3 (dts):
+    - Add missing i2c0 node to dtsi.
+    - Switch SoM configuration from i2c1 to i2c2 with updated pinctrl.
+    - Add nau8822 audio codec node under i2c2 on the SoM board.
+    - Drop redundant i2c0 alias and clean up dtsi property ordering.
+  v3: https://lore.kernel.org/r/20260512073953.564323-1-zychennvt@gmail.com/
 
-He meant here set of namespaces of container manager and set of namespaces
-of container itself.
+Changes in v3:
+  - Fix minor DTS formatting issues (whitespace, missing newline)  
+  v2: https://lore.kernel.org/r/20260316063726.41048-1-zychennvt@gmail.com
 
-And I agree. We should not have that half-state. And this is why
-we should have embryotic state.
+Changes in v2:
+  - Overall:
+    - Rebase on linux-i2c/i2c-next
+    - Switched terminology from "master/slave" to "controller/target".  
+  - Patch 1 (dt-bindings):
+    - Simplified description and fixed 'reg' size in example.
+  - Patch 2 (driver):
+    - Modernized using devm_*, generic device properties, and FIELD_PREP/GENMASK.
+    - Optimized power management by moving clock control to runtime PM.
+    - Simplified code by removing redundant .remove(), .owner, and inlines.
+    - Added dev_err_probe() and default bus frequency handling.
+  - Patch 3 (dts):
+    - Moved i2c aliases to board dts and reordered nodes alphabetically.
+  v1: https://lore.kernel.org/r/20260302020822.13936-1-zychennvt@gmail.com
 
-There already were a lot of attempts to finally fix fork+exec. Namely:
-- https://lwn.net/Articles/908268/ (Introducing io_uring_spawn)
-- https://lore.kernel.org/all/20241209234316.4132786-1-krisman@suse.de/
-- https://lore.kernel.org/all/20260528095235.2491226-1-me@linux.beauty/
-- https://lore.kernel.org/all/cover.1784204592.git.me@linux.beauty/
+Zi-Yu Chen (3):
+  dt-bindings: i2c: nuvoton,ma35d1-i2c: Add MA35D1 I2C controller
+  i2c: ma35d1: Add Nuvoton MA35D1 I2C driver support
+  arm64: dts: nuvoton: Add I2C nodes for MA35D1 SoC
 
-> CVE-2019-5736 was also not a sibling process racing the pre-execve
-> window: it happened inside execve() itself via binfmt_script resolving
-> container-controlled #!/proc/self/exe.
-
-Okay, my mistake here.
-
-> CLONE_INTO_USERLAND rejects CLONE_VM, CLONE_FILES, CLONE_FS, and
-> CLONE_SIGHAND, keeps exec_state->user_ns in the caller's outer user
-> namespace, and resets exec_state->dumpable to suid_dumpable (0) when
-> installing userland->user_ns. Until execve(), ptrace_may_access() checks
-> CAP_SYS_PTRACE against the outer user_ns, so processes inside the
-> userland cannot ptrace the child or access /proc/<pid>/{exe,mem,fd}.
-
-All this sounds like kludges, instead of proper design, i. e. embryos.
-
-> I mean just saying but wwanting an embryonic task state in Linux is
-> backwards architecturally for any possible topic.
-
-We should break free from UNIX legacy.
-
-Please, read this: https://prog21.dadgum.com/74.html .
-Especially this part:
-
-> Enough time has passed since the silly days of crazed Linux advocacy
-> that I'm comfortable pointing out the three reasons Unix makes sense:
->
-> 1. It works.
-> 2. It's reliable.
-> 3. It stays constant.
->
-> But don't--do not--ever, make the mistake of those benefits being a reason
-> to use Unix as a basis for your technical or design aesthetic. <...>
-> Use Unix-like systems because of the three benefits above, and
-> simultaneously realize that it's a crusty old system from a bygone era.
-> If you put it up on a pedestal as a thing of beauty, you lose all hope
-> of breaking away from a sadly outdated programmer aesthetic.
-
-Next.
-
-> The build phase on struct userland (USERLAND_INIT, before any task
-> exists) lets clone3(CLONE_INTO_USERLAND) stay an atomic copy_process()
-> step and execve() stay as it is.
->
-> It fully lives in the *pre-existing syscall paths*".
-
-Did you actually read Bacik's patchset? Know your enemy! :)
-
-His changes to clone and exec codepaths are susprisiongly small, too.
-"copy_process" stays. Changes to "copy_process" are minimal.
-
-In his patchset we first do full-blown kernel_clone. The most
-significant change is that new process has no (userspace) MM.
-But it has kernel stack and can execute kernel code.
-New task immediately starts executing kernel code (just as kernel
-threads usually do). Then it calls kernel_execve and executes userspace
-binary. Everything is very similar to user-mode-helpers.
-
-So effectively (in Bacik's patchset) we keep usual fork and exec code paths. We just do not
-execute parent userspace code between fork and exec.
-
-Also, "It fully lives in the *pre-existing syscall paths*" is not
-necessary something good. We should not be afraid of making big changes.
-
-Also, I just asked Claude about your fork and exec implementation,
-and it found a bug in your exec design:
-
-> One exception: if the process has no read permission on the binary,
-> would_dump() [during execve] moves bprm->user_ns up through parent namespaces
-> until it reaches one that is privileged over the file.
-> In that case exec_state->user_ns after exec can still be an outer namespace,
-> and dumpable stays at suid_dumpable.
+ .../bindings/i2c/nuvoton,ma35d1-i2c.yaml      |  63 ++
+ .../boot/dts/nuvoton/ma35d1-som-256m.dts      |  20 +
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi       |  72 ++
+ drivers/i2c/busses/Kconfig                    |  13 +
+ drivers/i2c/busses/Makefile                   |   1 +
+ drivers/i2c/busses/i2c-ma35d1.c               | 800 ++++++++++++++++++
+ 6 files changed, 969 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/i2c/nuvoton,ma35d1-i2c.yaml
+ create mode 100644 drivers/i2c/busses/i2c-ma35d1.c
 
 -- 
-Askar Safin
+2.34.1
+
