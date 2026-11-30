@@ -1,107 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796007634;
-	b=lH7owjwiPqeGOk5q4L+tk/ayus1ORJ2umJ32x9ifFAnzAAut20NS/pHwW98jGEBacGKa
-	 XipFqv7+68Zj6C5zFMYte2FSvZFMZNyLi4E2M4DoV3juREwTKFdRbjhJM/Mvn8i0WW6Ac
-	 E+zoDR53TZRHc2P0GgV8uCfH9EQ50qrtM8gD8jrgA3UJMXbugoQRorWwtIQJCkrkHlYFI
-	 6rOiErf23IdJcb0ZYqWlAN0RFlPKlohQDn+Ia9G2BweKEv4tXNFClf0RVaQG+bKSRm7GD
-	 w7fdtXv2GRZvRZsfu2VJ2KvZgqZZcrSD+E1OCNxDB1f81RuPrEJcWcyuDctCys33mlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007634;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5EtSkY/1QZ4SBVh0CogwSAaMEAQ5g7pDfieSUrEwb9s=;
-	b=JgTffkwR5+qdCozv3VybPj5SJkmwpbjKerGciA1yhW/pkrH+G7mNqFld476je27Vi2KD
-	 8mX2+kvv4cvLyapPZ4+nkkIYmCb1S9o9sed5p2ttbZcsxjD134VihZZ5SZ7fHKOt6F6aq
-	 ocK3GnvfcOoVewAKKuV1X6/uub6+GjhP2lQ706sbPMAdYZ0nsZwoWaJTHqfLNqSE/fUqN
-	 CXGvUxqfBx8uOCq38PHSr5nCZR+CQMd+CnEbB5qt+EXOaq6KCDRaI6M/2D/+Ifv514o7p
-	 9613H/QHjhIu8XRXjDeREA6FFwYna5Fhfu+T2c0smEWwu9C9KvaCVRzY0Sx/FXsEuBg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="p/WkoQl2";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010015.outbound.protection.outlook.com [52.101.201.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796007694;
+	b=FJZtYqRmxp72J3eNlSHlqN91KhiJUMsGL4AM1xVxEdyfAKmT+hkx6ASlJWUIVqHKIaz4
+	 LrlE17rssfbAUENCW/YwzmMReIaxN8Gn4f726KSsf7qcalbufua4bq4qYY/nmY8gN+jSb
+	 UxaAVTz/0oQeHbsF6i4fBDkdVsaNy4kab2tkn11ThFbK+oLYGxtv+YdMCcsL9QHhN7aLE
+	 1CFnpMszYz+ZWtHDYx8mStuxC0xqDvVIvECzU+Eg2uzPi/+yOOeeo6d0Ev2j8xaEwT+hk
+	 eHlgjXkqjVr6ROHjvr9yvJAQkgFonEfhsUximJm+iRVStshj4Zrj4r06jrEJis8+wbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007694;
+	h=DMARC-Filter:DKIM-Signature:To:Date:Message-Id:Mime-Version:
+	 In-Reply-To:From:User-Agent:Content-Type:References:Cc:
+	 X-Lms-Return-Path:X-Original-From:Subject:Content-Transfer-Encoding;
+	bh=UeoCFKC6EeP3qCaeIC4sfYbO7xqB85kio3P0BDW2pBY=;
+	b=fy7dq4HpI1xIAlpV3Gnq8hshU/nh1efpTnr+sJ0KsFQ/g52hlLM2/Ikg91x3VFiBALQX
+	 AO/SkusAR4mgPkxPCUG0HuYFO07NaqXgiZ2jmdDK1KCZREHduMRJq9NkFXquIQePtEanj
+	 w83Uls8NWbLaPYk4qA80wvhVmmmpCqqm2KYF1sqTjUI21mTRw43OyaMxHm6O1ztI4qOqu
+	 0Y9u9dJKLBLyptAfI/gCXzFL4CgmrXW4UPPiV35gTtIf+0Tnd1m24JM8pGg7qqT5APJBP
+	 +lFPDzQA7VEa5UKQoy6Q5cHIqKcxRjZFu1goRjgB71aW6Yvqj3WANEjCCOyWdT7QGqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XE0ykABo;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4DD7606A31D;
-	Mon, 30 Nov 2026 03:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4DD7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E11606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E11606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p/WkoQl2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ugJqy8sw6IHi2cSu8q7tKUleLIX9qSqX8pso3dNdLxA5JRL0yw4gpxX2/8DjAODBilKkIlrtpgcNuSRMpgie8e4OJWcVCs142vJAIVwKyIH4U0+NhQLS0015h2BtyV3ebae/8T0W0yqsuglsDHjQfmgh8cZoMJov5ZJa5Vnh35cGOD1Go5MEiyOC/3U/ltXeBva4xBsVpEQxhleO9vPmSIDlLBX9xKm998dI4T3Ucar4DAJG9/UY5F16L6NFgJm/C8jb5pGmn0JZwHd2QqHh+rHtwyHKke6bUFkkKwK4URY+M8OZgllmWCJvxLkK0uBUegnKQtW0moGdYqRU1CAhUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5EtSkY/1QZ4SBVh0CogwSAaMEAQ5g7pDfieSUrEwb9s=;
- b=fCGy6JyQ4IiJxIBIR46FJEzsZmQKYb1qQNkb/yZdcmNmeTc+/z/oPnfOW701yQ2spoJF3wa0aQ23jDWotUMjrIFc2Gm3wieBuokmtFoJjScSQvaMHPAaiJI8iwbJrF3XBIUnjI1BfhTFdDTv/r94pH6LnYNcwmSou/kFmW35xEULR3q0SPgj3g4HE8PgBQdkTcMMYjDy5/zObDoeZJPd3Nlgg8Krh8NH8y31qJts/TXhShaTrUMwC5xBKs8C4ltbEEQdnrdOC8sG/kPa8TQURp1g3kziQYjo2pTeJ0i8Hln66ZX/dRi9XKTEFN7obD0oHhLb1biVjkcjnAZ9WH44AA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5EtSkY/1QZ4SBVh0CogwSAaMEAQ5g7pDfieSUrEwb9s=;
- b=p/WkoQl20CimDb9sU0sIDdfwl6ozdckTCSiGQ/gecPzgZL2nfH2FIbbec6MSk8jUsaqSct3McameirZ1Qc7TsNFrws5mv7Ae2gLfuW5DVUmuopQGUBQd7RY/rFNumqoAe/jYZV7Ov/Non6nI+ozUoc0/WMpBM2IGfejQrrsZRohCG5blIXZ6zu4oCyYfqme+SIf9yaaqB7E26IX1IyTSZC8VHa+AXU1y6PTZypAerRd2v9DX/d6g+mQlkGwx1NCdFaRadfZMLNvckHvsEEBeM8bvsZWvTyWrxmPCkhToTZ3kpIBxLwcQSZxbXHCClbOaXd16z5SMTe5qTW0H832Avg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by DS6PR12MB176549.namprd12.prod.outlook.com (2603:10b6:8:468::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 03:00:29 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 03:00:29 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: devicetree@vger.kernel.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org, Svyatoslav Ryhel <clamor95@gmail.com>
-Subject:
- Re: [PATCH v8 09/12] drm/tegra: Convert to use atomic versions of
- drm_encoder_helper_funcs
-Date: Mon, 30 Nov 2026 12:00:26 +0900
-Message-ID: <7MvGXNT0TAGXvBavVSuwWQ@nvidia.com>
-In-Reply-To:
- <CAPVz0n1Q85nGx3Aa1Vc8sxsX7cVdMqzk_G5R+5XMaMrLotQC-w@mail.gmail.com>
-References:
- <20261122081820.53199-1-clamor95@gmail.com>
- <CAPVz0n1ZoMfPWKXSbLENDh9f8qxZbdbnvLxbiLxo8fZS-u5Etw@mail.gmail.com>
- <CAPVz0n1Q85nGx3Aa1Vc8sxsX7cVdMqzk_G5R+5XMaMrLotQC-w@mail.gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TYCP286CA0011.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:26c::17) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XE0ykABo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796007689; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=UeoCFKC6EeP3qCaeIC4sfYbO7xqB85kio3P0BDW2pBY=;
+ b=XE0ykABozopug6nd/d32fbvOL4mKBu3ijjIWbHgsEpBnuMso5615QvJkxUHS3/EgI8MRcY
+ Nkb5J4DlTVT+RDIjjkbrhLBdcgWUKcE+eg755VIDJU25bzW5JgtiJDClslnTymOKeq7yac
+ BJQHcqUoSjC96CyR35wRNMaDNndhx6783T6C2PjObwYF0myY7TdI13Tknkw7JvgWUKBaZT
+ AbZj0BBiqoEe339KXNl0eOpgxsiX/9GO293WL3nMBVggRw1Mzfw5ruANMqPS8TsUGW4K2X
+ FrX98ZqeTkqyvGROipotpcbc6XyMSLwOYYPsasGmvu20PPz4GAWYLn2TD3wzwg==
+To: "Ridong Chen" <ridong.chen@linux.dev>, <longman@redhat.com>, 
+	<tj@kernel.org>, <hannes@cmpxchg.org>, <mkoutny@suse.com>
+Date: Mon, 30 Nov 2026 11:01:05 +0800
+Message-Id: <5731a51e-973c-4135-9d83-cd9a41028299@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,398 +55,259 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS6PR12MB176549:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7f2ac785-9430-4753-57e6-08df4e8e174c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10063799003|3023799007|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	jVhm+HAuTxAsl/hnV6Mmdjqvbk9Kl72H10zBN8+AzslGLdn40iJJc1kE9hrS+tIFpr9/lJsEmd99sjU86aLIBV6OpBRUg8euAvitvM1IXFeF6+3HejvGh4heca47bu1gkIgfxk1eVW8/6WCTRz2Psy5V387XVwmIF3r4sQ27neJgnwnJmVnrceIeTVYHWQCRz+j8pBF1xSXwTdm+UhyQMfXFVDxUfkIpG5yMz4IiEOUxaLBveonRVV1qyXZcDr25lE33cB9oymDZ7zkkVsSR0XlQvCUKZNUPgyJ3uyOSzruBSPwRKnUhHOWrvK6PFv1Md+JzKf/9pGXLg+hjUnd4rJAPE7ZycA/M929ddqE3kct+ip2siNTdu1dfHSE2rVTx/HaBOcZbdLuZRNKFIjcn6btqxpBLHdG5OZXLbtbsQty3naoTxhAqYxibiHIywtUN+pr7BgTPr9mPWC2m9z9rqWPWRXUO0G/WY6aq0qq4Hn/jF4ffLzj8MG/ZTADXuI2WsSofTfcnYJXTCzybScExBIhImS+ID0CEU1J56ef/dpuzmYjSLQuJyqX8oDNOWS/1HLNQDPczP5yl8EgjZ4hHRmg+8SUK92f35B8Y1/xqOEKnFZ90TK90QYcOm2pi3BvQjZMRfU0dY0eRMnVUkMLs/YWhA18XyzRglrJiRUj2DRc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10063799003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZGpkRUJpUFFXQUpNblZ0My9vWFZmTk1LcWhSS040NmFubUZFN2dSZXpmYm5U?=
- =?utf-8?B?TlVIeDgwY0praHRXamYxMFNhY3NkbXcvdWxDV1I3azNoR3ExbnMvY05Bc2hz?=
- =?utf-8?B?RUxqUkd5QVgxOTZwNy9yaUNvY0NGc0xRY3hXT005cDZvOGxLeEw2dTF4d0xo?=
- =?utf-8?B?YkFWdTU0amgrYk9WdG8wV1gyR0dVRjFuVmltTU44djRyeEtHQm5aOW90MUQv?=
- =?utf-8?B?S3Q3VHl6ZHg2MXd4S1dFRXdVaVYwTVpKb1pQM1g1ZXU2VUt4SVdsTUhrNldn?=
- =?utf-8?B?QU16ODhQdG40SFFhSXVrYkJsUTFzYUp1ZUUrWkpjZngyNCtHMk9mNnd0YkUr?=
- =?utf-8?B?QjI4eUlUVUtTM2dQZERvMFBjYmxiTTBNeDhGNyt2a1NJL2k2UmNydG1vRGJh?=
- =?utf-8?B?eGJxV0tXM0FnaDRyMkVJd0pjQ3drZUpwK0lTY2MxRXZpdzJ0YXlrTzNZSm5K?=
- =?utf-8?B?SjZHSE4zcW94RXRvU2FybW5RZHRNQnJ2S3JVVHkvaldzVTFSTVNMY0ZsOE04?=
- =?utf-8?B?ekVkbFMybzNPbTRncU1uRnZmTTcvOXhjSnA4bnBjZE5mTXJNRGs3a2U2NkZn?=
- =?utf-8?B?SFpOdjFnaGxYNGYzdWQvS0hkZkRqZmhpUXNEaHRjUWhWVW0zR2l1YUhXVXps?=
- =?utf-8?B?WUovNGlwdHB0TGVaa2tyR0RZeTBUSVVzV2dDWXNkUEp4clZHRHRUTjR6NmIv?=
- =?utf-8?B?YkxWUHJkUkE5aXU1RkFlYkdJUWplWEFCcUJZS1ZCMVZ3VndlUURTOE16R0ND?=
- =?utf-8?B?dUZzcnpXSnVpUVhTa2V3Mk9RZGl4cVA4eUtlKzJ1em84U1RDbVNOV0dXOXRH?=
- =?utf-8?B?cnRlK3RaSm1PR0dXdVZ0T3dCdWNTL3EyYjhuVFBRUDZSemNOUm5iVnc4bFNi?=
- =?utf-8?B?aFJrV3NmZzdiZElXWStOZEE2ZnhZdnVwekhENHU2ZVpVdzduQW5PQ2ZzZDli?=
- =?utf-8?B?cUMvZDJveFBQRzViOUw1RVd4bFJGT0VqMmhUaC9WTXJSSkVyN2MwbS8wQllG?=
- =?utf-8?B?WjVyWmYxMVpGSGJYc1RtbUxsQW0vUUJrN2psWkVkaEplcXAwNW1iMm5CQW1x?=
- =?utf-8?B?SkJ2UTJLeXJlczZCdDBXY1JiYjBjT0RFcjRuWks5N1NWUHEzNWJLNnRpS2Rx?=
- =?utf-8?B?Z2FQOFVyVlBpRUhrWFE0V2pRMG5IcW16ZEtTUEZUMHUyN29iNExoeXByTWkz?=
- =?utf-8?B?V0toWDZ1VHU1ZDNnTG02bXVYY2orZGdhREN1T2Q2UnB0V0VLZHNZdldwd0Ri?=
- =?utf-8?B?dlV6SUhmUTBMdU5FSmloNlFBQXp0ME5IQzRJVW90RHJqUStLZTA3UG1NUlJ0?=
- =?utf-8?B?VExaSDVZREVzdDl3VHhiUnB2Y21mSzhQK084NXM0MXVzd3c1QlVXKzRDb25j?=
- =?utf-8?B?UGRNQTc3V2hFRDlpTHBKVGl3QUlZQ3dELzFHK0hxSlRiSFBXQ0o4RFl3OHNH?=
- =?utf-8?B?UVJFeVpZMEhqVFVFc21qT05yN05SOThSQlY1Ky9NSVJLd2F4UmIweG5lUWtF?=
- =?utf-8?B?OGoydmt6eWREY1hvU3J5YzByR2d3eWhVS3dDb1lIZElYY1o1dExxVllmMWlH?=
- =?utf-8?B?aGpSSkxkcXQxSGg4ZXgzOHNJYlYvZm5WcjRRWUJaZDJ6QmtNcEpOdnNab2NY?=
- =?utf-8?B?UzRqdEJ2dGVEM29sK1RKTlJiZTlDTXFKNDVRZ3ZEeTI3OWZxUUUxRHZsT2pB?=
- =?utf-8?B?VXpudjlwdjRuSUVEVHNqdm1EWVVjWjBiUmZSREdsRW5tOHlud3pMajk4RUw0?=
- =?utf-8?B?cGttUHFGSGI4cVNiTVBtYU5TOS9LeVpOZUFUZTNTdVQ1dmpTcHhWbnhtNENo?=
- =?utf-8?B?eDlkZlJGblZUVXhCMWZoM0phdEZrMDdTTzlmVlJaUTN6RE9CTWhRSFN1TExB?=
- =?utf-8?B?SzRWSE03aWIyUzVRNmNkMW5RY1hiQVNFQ3VtUHRPZ3VKMnpTR0VxUFAvbTYx?=
- =?utf-8?B?WUZ5UFJQczhYbCtHeVFIZVRZOFc2blpuRXp6T2g0QnpaVitBTVVITGluZ2FJ?=
- =?utf-8?B?WnY4UCtrYjEzMUZDNS9oQWJkN1IrN3pTWEhRckhSN1NOWDRRTjFVRGlLc0Jv?=
- =?utf-8?B?blBxVklDVUlSamovZFlneU9kVnNQRWx0d1dMT255a2xwUHBMNUxBKy90dHhL?=
- =?utf-8?B?NHZtWHpxT2NXdE1YeXVRaVlYeEpabldUaEpyRkJJYXd1S1lKZ3BxMXpPSDdS?=
- =?utf-8?B?L0lWR0hRODd5bEluSllOWWdyMnVwUlYrTVdJWXBJaFFDQTZQZTZEWnBYR0Mr?=
- =?utf-8?B?Vmt3R2lnMjZzLzREbk9rQmxGc3kyeWxSSG92ZTR3WTRKWU1xUnlJWU8yWTJF?=
- =?utf-8?B?UkNteW53SmlTSE9EVVJCbXJ4NFVwMmtsOHhac0RVVE4xVzBody9SM0NxRlEy?=
- =?utf-8?Q?CdcuoVzgEt0672VaJL0XY9Kf6RJMGt5pyZQUN8poeTO6/?=
-X-MS-Exchange-AntiSpam-MessageData-1: OrbdU3qhPIfbJA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7f2ac785-9430-4753-57e6-08df4e8e174c
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:00:29.4306
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1XykYtK/A2TnBeDv3Ws9WxeSEP4yf3scOhmF1oTamUx8Jgt3G6yskIjS3xoJZIt29n+XjrvJLH235HYTrmpiTQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB176549
+Mime-Version: 1.0
+In-Reply-To: <628e83e6-fc30-4c02-a067-ee6ad9b74666@linux.dev>
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+User-Agent: Mozilla Thunderbird
+Content-Type: text/plain; charset=UTF-8
+References: <cover.1795436486.git.zhouchuyi@bytedance.com> <95bc3ba0a481b2ef09ce8e3258c78b58b6a42a02.1795436486.git.zhouchuyi@bytedance.com> <628e83e6-fc30-4c02-a067-ee6ad9b74666@linux.dev>
+Cc: <linux-kernel@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b0ce700+a95ff3+vger.kernel.org+zhouchuyi@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+Subject: Re: [PATCH 2/3] cgroup/cpuset: Check v2 partition overlap in a single pass
+Content-Transfer-Encoding: quoted-printable
 
-On Friday, November 27, 2026 10:47=E2=80=AFPM Svyatoslav Ryhel wrote:
-> =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 11=
-:17 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> >
-> > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
-07:24 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > >
-> > > On Sunday, November 22, 2026 5:18=E2=80=AFPM Svyatoslav Ryhel wrote:
-> > > > Switch to using the atomic versions of the enable() and disable()
-> > > > operations.
-> > > >
-> > > > This is required for acquiring the next bridge state without causin=
-g
-> > > > crashes, in order to properly set up the encoder.
-> > >
-> > > This is a bit vague. I'd make an explicit reference to RGB needing
-> > > access to the bridge state, which is not possible with the non-atomic
-> > > functions, and then explaining that DSI / HDMI / SOR are converted fo=
-r
-> > > consistency.
-> > >
-> >
-> > Noted
-> >
-> > > >
-> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > ---
-> > > >  drivers/gpu/drm/tegra/dsi.c  | 20 +++++++++++++++-----
-> > > >  drivers/gpu/drm/tegra/hdmi.c | 20 +++++++++++++++-----
-> > > >  drivers/gpu/drm/tegra/rgb.c  | 23 +++++++++++++++++------
-> > > >  drivers/gpu/drm/tegra/sor.c  | 18 +++++++++++++-----
-> > > >  4 files changed, 60 insertions(+), 21 deletions(-)
-> > > >
-> > > > diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/ds=
-i.c
-> > > > index 6d6adc485e51e..cd61070072beb 100644
-> > > > --- a/drivers/gpu/drm/tegra/dsi.c
-> > > > +++ b/drivers/gpu/drm/tegra/dsi.c
-> > > > @@ -855,7 +855,8 @@ static void tegra_dsi_unprepare(struct tegra_ds=
-i *dsi)
-> > > >               dev_err(dsi->dev, "failed to suspend: %d\n", err);
-> > > >  }
-> > > >
-> > > > -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
-> > > > +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
-> > > > +                                   struct drm_atomic_commit *comm_=
-state)
-> > > >  {
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
-> > > > @@ -919,16 +920,25 @@ static int tegra_dsi_prepare(struct tegra_dsi=
- *dsi)
-> > > >       return 0;
-> > > >  }
-> > > >
-> > > > -static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
-> > > > +static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
-> > > > +                                  struct drm_atomic_commit *comm_s=
-tate)
-> > > >  {
-> > > > -     struct drm_display_mode *mode =3D &encoder->crtc->state->adju=
-sted_mode;
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
-> > > > +     struct drm_connector_state *conn_state;
-> > > >       struct tegra_dsi *dsi =3D to_dsi(output);
-> > > > +     struct drm_crtc_state *crtc_state;
-> > > > +     struct drm_connector *connector;
-> > > >       struct tegra_dsi_state *state;
-> > > > +     struct drm_display_mode *mode;
-> > > >       u32 value;
-> > > >       int err;
-> > > >
-> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(comm_s=
-tate, encoder);
-> > > > +     conn_state =3D drm_atomic_get_new_connector_state(comm_state,=
- connector);
-> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn=
-_state->crtc);
-> > > > +     mode =3D &crtc_state->adjusted_mode;
-> > > > +
-> > > >       err =3D tegra_dsi_prepare(dsi);
-> > > >       if (err < 0) {
-> > > >               dev_err(dsi->dev, "failed to prepare: %d\n", err);
-> > >
-> > > The function also uses encoder->crtc and tegra_dsi_get_state. Should
-> > > these be changed to conn_state->crtc and to_dsi_state(conn_state)?
-> > >
-> > > Similarly for HDMI / SOR.
-> > >
-> >
-> > I must have missed that. Good catch
-> >
+On 2026-11-28 9:46 a.m., Ridong Chen wrote:
 >=20
-> encoder->crtc into conn_state->crtc is pretty straight forward, but
-> tegra_dsi_get_state() is more obscure to me, how should I approach it?
+>=20
+> On 11/23/2026 8:45 PM, Chuyi Zhou wrote:
+>> generate_sched_domains() checks that the effective CPU masks of cgroup
+>> v2 root partitions with load balancing enabled are disjoint. It compares
+>> every pair of nonempty masks and warns on overlap. For P masks, this
+>> takes P * (P - 1) / 2 intersection tests.
+>>
+>> Copy the first mask into a scratch mask. Check each remaining mask for
+>> overlap with the scratch mask before adding its CPUs. This takes one
+>> intersection test and one union per remaining partition.
+>>
+>> Reuse the scratch mask allocated at boot for task attachment. Both
+>> users hold cpuset_mutex and overwrite the mask before reading it, so
+>> the check needs no additional allocation.
+>>
+>> On a dual-socket Xeon Platinum 8582C with 240 online CPUs, changing a
+>> child partition's cpuset.cpus triggered a domain rebuild. The table
+>> shows median time in generate_sched_domains() in microseconds. The
+>> partition count includes the top partition.
+>>
+>> =C2=A0=C2=A0=C2=A0=C2=A0 Partitions=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Before=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 After
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 2=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0.524=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 0.520
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 8=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 0.775=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 0.657
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+ 32=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 3.734=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 1.222
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+ 64=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 11.875=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 1.797
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 128=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 42.936=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 3.138
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 192=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 93.781=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 4.700
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 238=
+=C2=A0=C2=A0=C2=A0=C2=A0 142.305=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0 5.424
+>>
+>> Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+>=20
+> The numbers look nice. I'm not sure how often this is a bottleneck in
+> practice, but it's a simple change and a clear win, so I'm all for it.
+>=20
 
-tegra_dsi_get_state() just calls to_dsi_state() which converts a struct=20
-drm_connector_state * into a struct tegra_dsi_state *; we have a struct=20
-drm_connector_state * from calling drm_atomic_get_new_connector_state(),=20
-so I think we can just call to_dsi_state() on that.
+In production, we have hosts with many root partitions. We use CPU PSI=20
+from the workloads in each partition to adjust its CPU allocation at=20
+runtime. Those adjustments can trigger scheduling domain rebuilds, which=20
+is why we started looking at the rebuild cost.
 
-We should also pass the struct tegra_dsi_state * into dsi_configure() so=20
-it doesn't need to call tegra_dsi_get_state() either.
+
+>> ---
+>> =C2=A0 kernel/cgroup/cpuset-internal.h |=C2=A0 1 -
+>> =C2=A0 kernel/cgroup/cpuset.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 41 +++++++++++++++++----------------
+>> =C2=A0 2 files changed, 21 insertions(+), 21 deletions(-)
+>>
+>> diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-=20
+>> internal.h
+>> index 1ba94ffaff9d..42abe241a251 100644
+>> --- a/kernel/cgroup/cpuset-internal.h
+>> +++ b/kernel/cgroup/cpuset-internal.h
+>> @@ -257,7 +257,6 @@ static inline int is_spread_slab(const struct=20
+>> cpuset *cs)
+>> =C2=A0 }
+>> =C2=A0 /*
+>> - * Helper routine for generate_sched_domains().
+>> =C2=A0=C2=A0 * Do cpusets a, b have overlapping effective cpus_allowed m=
+asks?
+>> =C2=A0=C2=A0 */
+>=20
+> cpuset1_generate_sched_domains() still uses it, so maybe say that
+> instead of dropping the line.
+>=20
+> With this change, cpusets_overlap() is only used by
+> cpuset1_generate_sched_domains(), and the rest of cpuset-v1.c already
+> calls cpumask_intersects() directly. Maybe just open-code it there and
+> remove the helper from cpuset-internal.h, either in this patch or as a
+> separate cleanup.
+
+Agreed. I'll add a separate cleanup patch to use cpumask_intersects()=20
+directly in the v1 code and remove cpusets_overlap().
+
+Thanks.
+
 
 >=20
-> > > > @@ -1059,8 +1069,8 @@ static const struct drm_encoder_funcs tegra_d=
-si_encoder_funcs =3D {
-> > > >  };
-> > > >
-> > > >  static const struct drm_encoder_helper_funcs tegra_dsi_encoder_hel=
-per_funcs =3D {
-> > > > -     .disable =3D tegra_dsi_encoder_disable,
-> > > > -     .enable =3D tegra_dsi_encoder_enable,
-> > > > +     .atomic_disable =3D tegra_dsi_encoder_disable,
-> > > > +     .atomic_enable =3D tegra_dsi_encoder_enable,
-> > > >       .atomic_check =3D tegra_dsi_encoder_atomic_check,
-> > > >  };
-> > > >
-> > > > diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/h=
-dmi.c
-> > > > index e8c4347f09e69..a78279810dd82 100644
-> > > > --- a/drivers/gpu/drm/tegra/hdmi.c
-> > > > +++ b/drivers/gpu/drm/tegra/hdmi.c
-> > > > @@ -1166,7 +1166,8 @@ tegra_hdmi_connector_helper_funcs =3D {
-> > > >       .mode_valid =3D tegra_hdmi_connector_mode_valid,
-> > > >  };
-> > > >
-> > > > -static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder=
-)
-> > > > +static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder=
-,
-> > > > +                                    struct drm_atomic_commit *comm=
-_state)
-> > > >  {
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
-> > > > @@ -1209,18 +1210,27 @@ static void tegra_hdmi_encoder_disable(stru=
-ct drm_encoder *encoder)
-> > > >               dev_err(hdmi->dev, "failed to suspend: %d\n", err);
-> > > >  }
-> > > >
-> > > > -static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder)
-> > > > +static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder,
-> > > > +                                   struct drm_atomic_commit *comm_=
-state)
-> > > >  {
-> > > > -     struct drm_display_mode *mode =3D &encoder->crtc->state->adju=
-sted_mode;
-> > > >       unsigned int h_sync_width, h_front_porch, h_back_porch, i, re=
-key;
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
-> > > >       struct tegra_hdmi *hdmi =3D to_hdmi(output);
-> > > > +     struct drm_connector_state *conn_state;
-> > > > +     struct drm_crtc_state *crtc_state;
-> > > >       unsigned int pulse_start, div82;
-> > > > +     struct drm_connector *connector;
-> > > > +     struct drm_display_mode *mode;
-> > > >       int retries =3D 1000;
-> > > >       u32 value;
-> > > >       int err;
-> > > >
-> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(comm_s=
-tate, encoder);
-> > > > +     conn_state =3D drm_atomic_get_new_connector_state(comm_state,=
- connector);
-> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn=
-_state->crtc);
-> > > > +     mode =3D &crtc_state->adjusted_mode;
-> > > > +
-> > > >       err =3D host1x_client_resume(&hdmi->client);
-> > > >       if (err < 0) {
-> > > >               dev_err(hdmi->dev, "failed to resume: %d\n", err);
-> > > > @@ -1460,8 +1470,8 @@ tegra_hdmi_encoder_atomic_check(struct drm_en=
-coder *encoder,
-> > > >  }
-> > > >
-> > > >  static const struct drm_encoder_helper_funcs tegra_hdmi_encoder_he=
-lper_funcs =3D {
-> > > > -     .disable =3D tegra_hdmi_encoder_disable,
-> > > > -     .enable =3D tegra_hdmi_encoder_enable,
-> > > > +     .atomic_disable =3D tegra_hdmi_encoder_disable,
-> > > > +     .atomic_enable =3D tegra_hdmi_encoder_enable,
-> > > >       .atomic_check =3D tegra_hdmi_encoder_atomic_check,
-> > > >  };
-> > > >
-> > > > diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rg=
-b.c
-> > > > index 227a178f761bd..d48d498068ac8 100644
-> > > > --- a/drivers/gpu/drm/tegra/rgb.c
-> > > > +++ b/drivers/gpu/drm/tegra/rgb.c
-> > > > @@ -90,7 +90,8 @@ static void tegra_dc_write_regs(struct tegra_dc *=
-dc,
-> > > >               tegra_dc_writel(dc, table[i].value, table[i].offset);
-> > > >  }
-> > > >
-> > > > -static void tegra_rgb_encoder_disable(struct drm_encoder *encoder)
-> > > > +static void tegra_rgb_encoder_disable(struct drm_encoder *encoder,
-> > > > +                                   struct drm_atomic_commit *state=
-)
-> > > >  {
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_rgb *rgb =3D to_rgb(output);
-> > > > @@ -99,12 +100,22 @@ static void tegra_rgb_encoder_disable(struct d=
-rm_encoder *encoder)
-> > > >       tegra_dc_commit(rgb->dc);
-> > > >  }
-> > > >
-> > > > -static void tegra_rgb_encoder_enable(struct drm_encoder *encoder)
-> > > > +static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
-> > > > +                                  struct drm_atomic_commit *state)
-> > > >  {
-> > > > -     struct drm_display_mode *mode =3D &encoder->crtc->state->adju=
-sted_mode;
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_rgb *rgb =3D to_rgb(output);
-> > > > -     u32 value;
-> > > > +     struct drm_connector_state *conn_state;
-> > > > +     struct drm_crtc_state *crtc_state;
-> > > > +     struct drm_connector *connector;
-> > > > +     struct drm_display_mode *mode;
-> > > > +     u32 bus_flags, value;
-> > > > +
-> > > > +     /* Get mode flags */
-> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(state,=
- encoder);
-> > > > +     conn_state =3D drm_atomic_get_new_connector_state(state, conn=
-ector);
-> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_stat=
-e->crtc);
-> > > > +     mode =3D &crtc_state->adjusted_mode;
-> > > >
-> > > >       tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enabl=
-e));
-> > > >
-> > > > @@ -201,8 +212,8 @@ static const struct drm_encoder_funcs tegra_rgb=
-_encoder_funcs =3D {
-> > > >  };
-> > > >
-> > > >  static const struct drm_encoder_helper_funcs tegra_rgb_encoder_hel=
-per_funcs =3D {
-> > > > -     .disable =3D tegra_rgb_encoder_disable,
-> > > > -     .enable =3D tegra_rgb_encoder_enable,
-> > > > +     .atomic_disable =3D tegra_rgb_encoder_disable,
-> > > > +     .atomic_enable =3D tegra_rgb_encoder_enable,
-> > > >       .atomic_check =3D tegra_rgb_encoder_atomic_check,
-> > > >  };
-> > > >
-> > > > diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/so=
-r.c
-> > > > index ebac9068b670f..45a9ea94c4355 100644
-> > > > --- a/drivers/gpu/drm/tegra/sor.c
-> > > > +++ b/drivers/gpu/drm/tegra/sor.c
-> > > > @@ -2203,7 +2203,8 @@ static void tegra_sor_hdmi_scdc_start(struct =
-tegra_sor *sor)
-> > > >       }
-> > > >  }
-> > > >
-> > > > -static void tegra_sor_hdmi_disable(struct drm_encoder *encoder)
-> > > > +static void tegra_sor_hdmi_disable(struct drm_encoder *encoder,
-> > > > +                                struct drm_atomic_commit *comm_sta=
-te)
-> > > >  {
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
-> > > > @@ -2244,13 +2245,17 @@ static void tegra_sor_hdmi_disable(struct d=
-rm_encoder *encoder)
-> > > >       host1x_client_suspend(&sor->client);
-> > > >  }
-> > > >
-> > > > -static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
-> > > > +static void tegra_sor_hdmi_enable(struct drm_encoder *encoder,
-> > > > +                               struct drm_atomic_commit *comm_stat=
-e)
-> > > >  {
-> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
-> > > >       unsigned int h_ref_to_sync =3D 1, pulse_start, max_ac;
-> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
-> > > >       struct tegra_sor_hdmi_settings *settings;
-> > > > +     struct drm_connector_state *conn_state;
-> > > >       struct tegra_sor *sor =3D to_sor(output);
-> > > > +     struct drm_crtc_state *crtc_state;
-> > > > +     struct drm_connector *connector;
-> > > >       struct tegra_sor_state *state;
-> > > >       struct drm_display_mode *mode;
-> > > >       unsigned long rate, pclk;
-> > > > @@ -2259,7 +2264,10 @@ static void tegra_sor_hdmi_enable(struct drm=
-_encoder *encoder)
-> > > >       int err;
-> > > >
-> > > >       state =3D to_sor_state(output->connector.state);
-> > > > -     mode =3D &encoder->crtc->state->adjusted_mode;
-> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(comm_s=
-tate, encoder);
-> > > > +     conn_state =3D drm_atomic_get_new_connector_state(comm_state,=
- connector);
-> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn=
-_state->crtc);
-> > > > +     mode =3D &crtc_state->adjusted_mode;
-> > > >       pclk =3D mode->clock * 1000;
-> > > >
-> > > >       err =3D host1x_client_resume(&sor->client);
-> > > > @@ -2657,8 +2665,8 @@ static void tegra_sor_hdmi_enable(struct drm_=
-encoder *encoder)
-> > > >  }
-> > > >
-> > > >  static const struct drm_encoder_helper_funcs tegra_sor_hdmi_helper=
-s =3D {
-> > > > -     .disable =3D tegra_sor_hdmi_disable,
-> > > > -     .enable =3D tegra_sor_hdmi_enable,
-> > > > +     .atomic_disable =3D tegra_sor_hdmi_disable,
-> > > > +     .atomic_enable =3D tegra_sor_hdmi_enable,
-> > > >       .atomic_check =3D tegra_sor_encoder_atomic_check,
-> > > >  };
-> > > >
-> > > > --
-> > > > 2.53.0
-> > > >
-> > > >
-> > >
-> > >
-> > >
-> > >
-
-
-
-
+>> =C2=A0 static inline int cpusets_overlap(struct cpuset *a, struct cpuset=
+ *b)
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 633fd05f513e..2e09abb9e864 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -119,6 +119,12 @@ static const char * const perr_strings[] =3D {
+>> =C2=A0 static DEFINE_MUTEX(cpuset_top_mutex);
+>> =C2=A0 static DEFINE_MUTEX(cpuset_mutex);
+>> +/*
+>> + * Scratch mask for task attachment and sched domain generation. Each=
+=20
+>> user
+>> + * must initialize the mask and hold cpuset_mutex for its entire use.
+>> + */
+>> +static cpumask_var_t cpuset_scratch_mask;
+>> +
+>> =C2=A0 /*
+>> =C2=A0=C2=A0 * File level internal variables below follow one of the fol=
+lowing=20
+>> exclusion
+>> =C2=A0=C2=A0 * rules.
+>> @@ -865,10 +871,10 @@ static int generate_sched_domains(cpumask_var_t=20
+>> **domains,
+>> =C2=A0 {
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct cpuset *cp;=C2=A0=C2=A0=C2=A0 /* t=
+op-down scan of cpusets */
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct cpuset **csa;=C2=A0=C2=A0=C2=A0 /*=
+ array of all cpuset ptrs */
+>> -=C2=A0=C2=A0=C2=A0 int i, j;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =
+/* indices for partition finding loops */
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpumask_var_t *doms;=C2=A0=C2=A0=C2=A0 /*=
+ resulting partition; i.e. sched=20
+>> domains */
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 int ndoms =3D 0;=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 /* number of sched domains in result */
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct cgroup_subsys_state *pos_css;
+>> +=C2=A0=C2=A0=C2=A0 int i;
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (!cpuset_v2())
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return cpuset1_ge=
+nerate_sched_domains(domains, attributes);
+>> @@ -907,14 +913,16 @@ static int generate_sched_domains(cpumask_var_t=20
+>> **domains,
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 rcu_read_unlock();
+>> -=C2=A0=C2=A0=C2=A0 for (i =3D 0; i < ndoms; i++) {
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 for (j =3D i + 1; j < ndoms;=
+ j++) {
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (=
+cpusets_overlap(csa[i], csa[j]))
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 /*
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 * Cgroup v2 shouldn't pass down overlapping
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 * partition root cpusets.
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 WARN_ON_ONCE(1);
+>> +=C2=A0=C2=A0=C2=A0 /* Each CPU can belong to only one load-balancing pa=
+rtition. */
+>> +=C2=A0=C2=A0=C2=A0 if (ndoms > 1) {
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct cpumask *seen =3D cpu=
+set_scratch_mask;
+>> +
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpumask_copy(seen, csa[0]->e=
+ffective_cpus);
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 for (i =3D 1; i < ndoms; i++=
+) {
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cons=
+t struct cpumask *cpus =3D csa[i]->effective_cpus;
+>> +
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 WARN=
+_ON_ONCE(cpumask_intersects(seen, cpus));
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpum=
+ask_or(seen, seen, cpus);
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+>=20
+> A pair of masks overlaps iff some mask intersects the union of the
+> ones before it, so this is equivalent, and there was only one
+> WARN_ON_ONCE() before as well. Sharing the scratch mask with
+> cpuset_attach_task() is fine: both run under cpuset_mutex, overwrite
+> the mask before reading it, and don't nest.
+>=20
+>=20
+>> @@ -3307,13 +3315,6 @@ static void cpuset_cancel_attach(struct=20
+>> cgroup_taskset *tset)
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 mutex_unlock(&cpuset_mutex);
+>> =C2=A0 }
+>> -/*
+>> - * Protected by cpuset_mutex. cpus_attach is used only by=20
+>> cpuset_attach_task()
+>> - * but we can't allocate it dynamically there.=C2=A0 Define it global a=
+nd
+>> - * allocate from cpuset_init().
+>> - */
+>> -static cpumask_var_t cpus_attach;
+>> -
+>> =C2=A0 static void cpuset_attach_task(struct cpuset *cs, struct task_str=
+uct=20
+>> *task)
+>> =C2=A0 {
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 struct mm_struct *mm;
+>> @@ -3321,15 +3322,15 @@ static void cpuset_attach_task(struct cpuset=20
+>> *cs, struct task_struct *task)
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 lockdep_assert_cpuset_lock_held();
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (cs !=3D &top_cpuset)
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 guarantee_active_cpus(task, =
+cpus_attach);
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 guarantee_active_cpus(task, =
+cpuset_scratch_mask);
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 else
+>> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpumask_andnot(cpus_attach, =
+task_cpu_possible_mask(task),
+>> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpumask_andnot(cpuset_scratc=
+h_mask,=20
+>> task_cpu_possible_mask(task),
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 subpartitions_cpus);
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 /*
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * can_attach beforehand should guar=
+antee that this doesn't
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 * fail.=C2=A0 TODO: have a better w=
+ay to handle failure here
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 */
+>> -=C2=A0=C2=A0=C2=A0 WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpus_attach)=
+);
+>> +=C2=A0=C2=A0=C2=A0 WARN_ON_ONCE(set_cpus_allowed_ptr(task, cpuset_scrat=
+ch_mask));
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (cpuset_v2() && !attach_ctx.mems_updat=
+ed)
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 return;
+>> @@ -3915,7 +3916,7 @@ int __init cpuset_init(void)
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpuset1_init(&top_cpuset);
+>> -=C2=A0=C2=A0=C2=A0 BUG_ON(!alloc_cpumask_var(&cpus_attach, GFP_KERNEL))=
+;
+>> +=C2=A0=C2=A0=C2=A0 BUG_ON(!alloc_cpumask_var(&cpuset_scratch_mask, GFP_=
+KERNEL));
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (housekeeping_enabled(HK_TYPE_DOMAIN_B=
+OOT))
+>> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 cpumask_andnot(is=
+olated_cpus, cpu_possible_mask,
+>=20
+> Overall, it looks good to me.
+>=20
+> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+> Thanks.
+>
