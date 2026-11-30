@@ -1,49 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056263;
-	b=IfMmQOVxp8TH9Ghr4C+biTRQEmUJk0pt/mBK1MhHFf8zjGAb18VBVGz2+uf7sI/Io95Y
-	 EzoQnKruN09bi3JI3H42z5yNhAgArvyeKo3L6fANy7DQvS2czoT1D+hzOaEo/OmrykC5D
-	 8qpOKJyK/8eKlHc08wbOqQU4/o910ErPfJVzWXK245wveDaYoqpYQHwbOMlj1TiZUpMgt
-	 mVcfVXMW+1D0ERJwXirP0N+QRTb0a+6D3R/d9ozpz5ACzkAOlaqAENtpW6zD0kxfX9aIw
-	 WnA5ZBn6Bg56m1c8wo5qmlBwQVmwfGm4zmDeXmsWr8mT9O+5FLdz1vcnlGPTPMQp+qw==
+	t=1796056267;
+	b=HHbDxlN8Ep56PuS1TMOb/ZCSRMIbbp+VorBteVmwxjokmVSIbT7xfslGMF1eGnRozXNG
+	 K6/JY9Fdpd99fFV191UUOiaKj7oqrHuZf55G4LkIwR5oUlME1JLo8tmQfPnv7zaGz6nyU
+	 /lKzcTGcEobNpowuzjMrbOi9BQJzvhUfrOd9LDYrNGFYL5E04GqbtwvCuN41KExIzFVa2
+	 kg4zTYC7aU4vtWs2o/0HkC5YJ1UBQNd6yxG9P9SNfa3IT+5C0snjTFV1N1no1cdnjZ8Su
+	 +PaLr4JEmaqGT2T2T76Wcp+vC+kKDUdSyvMrD1lrWztkYnJhgRIhjYBUlI4Aa92Gpig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056263;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=efmc/dzz1trM8GmVw3j2zraLXKwRFNz0duBOBRE3Yis=;
-	b=i51+tUzRK2+DhSt8fVS3yYMHPUWc+4g4LfnFTH1NHu83wuNkfoXVHPYyrxiVAVHBAAGp
-	 t3LF+f/Cfq0nvChvZqWfk1r8ZTIpuWt8btnv20jX38g9NObiivp+PHTZQ3nH7dRlvH7zN
-	 G0ZTGJE9K1Dscjlj9ZQYGrOFiHSctSzMA7uHXt2miDEifymNX65PudJH1z1zL2t2eb9Df
-	 gImwEoF7PNvGLei023bokklj1y0LntanDMFonnice99ekd4kYE0ZlQT9c5O+yhCwkPCVR
-	 HkiLXUdzU8UcUwmaLb0ZjvcqtqYIOeEtURw6eiLU9N/I0Zue17meMpLlRBiA2jR5B+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=FhSlRCOGus4Q21B0hzIsfpkO88jfrRqvD3RWW4TgwEI=;
+	b=HSOfIq10iIDnGzZ90k7gJHZCq7YycwqMIfuTEwuHCjQ3X2NnhwCzdZ4xk9YotWKu5v95
+	 BSAZvXsR7SVZx1ZQq6hf1XEwcyG+9UfS3HEeh36BrW8xVZweFuT4P5ZJ5Wf5ec3AFXLFY
+	 IhznCEnbvpeCgmgOyTRHCh+UJFFoRt0Bpw3dBBw747F39IAGYidG7HIxh/I1FFk05c8OS
+	 PKfRsC5DhiM5CZ1HuUz5a7vD58pnAMbA0tR8ZfX80H4jOG/LOKpSJ7xTrP7dW43jUn6UR
+	 KQQZif2YnQu/yRSIfDxfQMKJ1IoOeHQYF0pacHmUDi/DiXg1yQ9U16UOhyK2es2T4vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E105606A31C;
-	Mon, 30 Nov 2026 16:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E105606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V28UFObY;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D316606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D316606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 137931516;
-	Mon, 30 Nov 2026 08:30:59 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0309E3F7D8;
-	Mon, 30 Nov 2026 08:30:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796056261; bh=GWDjVxi9DQjwxv7A4B1l4VQ7wjB2wxKZtnPAD3X5Yzc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=skgNX5LtP8maIMUBwArBhHhmPngvE2Auxg96iym53/greHeEHWoxWnUPjHcdVgjOB
-	 LWwxsLuxW7gZpPTBTBsnKV8SWAcNXrmmb/zi+iirDpBg7A7Zh2pUu4cSj/itocpdZb
-	 Eh9OZxLS+ngLGiyO5QM+AA93E4VQtk/d+y6UBxxg=
-Message-ID: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
-Date: Mon, 30 Nov 2026 17:30:58 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V28UFObY
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb61185057so67953255e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:31:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796056265; x=1796661065; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FhSlRCOGus4Q21B0hzIsfpkO88jfrRqvD3RWW4TgwEI=;
+        b=V28UFObYGTTzrDQhl8pUjgxJemIi09rEaBwFqtJqlbzbuJFcn9cAXFhEsqdzmwulA2
+         lu1wmzUmjYstr68xUb3t3pqkWQQ1Fkrcs7OZFXVGysyp4rbFVWdp9fYRhGFHXrOnyew0
+         1qMds71GpOLXP232MfUkP2Q1QafaQslVJRm0Wetgy2TiYLKcFLSCJy/oxYu6jI9ZAPfp
+         RR/2+wsVh11hMFSub2GQfAsZ1mWPdHsdptd7zti6vB2NxX6rnNF02DIKzoxMQlMQAhAq
+         sXBZvVkepVBjofboO5D5GLnkqU0TfNtFL6fhbkOwW3wu+U4ej2cLUXWS9iylprsqgYJx
+         mGpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056265; x=1796661065;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FhSlRCOGus4Q21B0hzIsfpkO88jfrRqvD3RWW4TgwEI=;
+        b=HoZL2EY8ClEg0ds0Pb/GGvBCtcbNpfjvxmwwLSfE+ZijALJGLlK26WnJ+imoVASHus
+         11+0ZO4FBiFN/rSJzDAwqv0XAqcnrBLhWomUpogrBsTazfnGKJ7wHTFEMPfPfGxvBcf6
+         Ov9j8O8aceb8UTQAxFwn7qxpWFOSoDHgHOSFkFrymImpE+Jue+zweEBDAIxGwR9bexSj
+         9W1CBLt+vn55HaMjX5VNXVNYPGy3iDQXXMdvpIHREwziUmj49aVbdO8CFTx0OqD78SIn
+         bQkgq3gg5UylXNZTvQRZO6E7d7xsRtSW6Wzm1lPcevhw9JENxbZUIdHDvW5yMWDu7I0d
+         aQ9g==
+X-Forwarded-Encrypted: i=1; AL+hErGmUs7XjnhztPJzCaMlWMd78vb92CQEIed8xQzyUhiiI5Dmke64GiLUzWMDLgzZN6ZFCZchrIV4yl8jyvw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oF/yUjktnJ/7y1n6+M/iYN7gfSN+0X9wto0XIinFWSC0H5k2u
+	/n1NAP2iGisr74JhTbysipHlzQ6oDZ3HiEvP5a2g5UlwLr1l3hcudOLpcMNljJ/2OQ==
+X-Gm-Gg: AZFdTZeQm9fHPQxOJsuLt5l6HA2XNsI0TmC32ezeH13T/BPn+vinlxDTHr1Q7OAdjg7
+	prtD1ptAQyNEqLQRjIHm3/blSOp3hOGfjS1EeHcHExO55RiM3ifSLxW9TpeuEwfuszrCMkn4zVF
+	M5GKOMQQLVozOq34LPngwgzAxrpfBaS1oMTQsMNoctQlWbNT6c1HIsEUoPfyhLsRfTeCmOB4Pbw
+	siAG+lt0oTKg5RtcMiD4dF4ex/Ew0VxE+iPW657tPr2jI0U3lvZ9CcB28uLzRai8GEXfR0TBepB
+	xeq0ASWrRfe2Ru77xExJT5A8Nm55jntTpIu+zBAkQ1L8DR7qw/mGNA5Mjm4XRA5UjdGC7TKCCsb
+	KfWwNsERHjAvMDQj9RCyAXpepppjr0PPFEb4+hkvflFP0vIpFYwWmxXeIXQR3DWuaEq87RuUbur
+	7F4tkn79GgtCHc0xOB312I3CeH7Nd2gIQNEFCW4EpfvSEH5yhIur1QzAXfunMHchRF1x0x00vJe
+	C6ROgFXzm/2pQ+VMlrNK58zsyuq6p/JisxE+sO3DjQrtAhSSTpiGrwCoEjxUsmbBWEAE1Qq0oiV
+	ffyQEqKZitHyBwSgnu2eaILEa2yTp9gHfchoHyB6aP26jKUV12BFcPZtQiCu+OM+QX2mhMt1xU/
+	27x7keY1Rluy9yDV4BWaoKw==
+X-Received: by 2002:a05:600c:8b5c:b0:4bb:741d:ea0 with SMTP id 5b1f17b1804b1-4bb8880f621mr747388925e9.17.1796056265113;
+        Mon, 30 Nov 2026 08:31:05 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm631028485e9.2.2026.11.30.08.31.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:31:04 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:31:00 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: catalin.marinas@arm.com, will@kernel.org, rafael@kernel.org,
+	mark.rutland@arm.com, lenb@kernel.org, pavel@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, thierry.reding@kernel.org
+Subject: Re: [PATCH v1 1/4] PM: hibernate: Add arch specific hooks for
+ hibernate_map/unmap_page
+Message-ID: <aw2kxK1sy1uoO2HS@google.com>
+References: <20260918131656.3710047-1-vdonnefort@google.com>
+ <20260918131656.3710047-2-vdonnefort@google.com>
+ <arIYNzM7kiKlr21r@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,128 +102,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
- Allwinner A733
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: linux-serial@vger.kernel.org, gregkh@linuxfoundation.org,
- jirislaby@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Conor Dooley <conor.dooley@microchip.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- ilpo.jarvinen@linux.intel.com, Enzo Adriano <enzo.adriano.code@gmail.com>
-References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com>
- <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <arIYNzM7kiKlr21r@kernel.org>
 
-Hi,
+On Tue, Sep 22, 2026 at 08:55:03AM +0300, Mike Rapoport wrote:
+> Hi Vincent,
+> 
+> On Fri, Sep 18, 2026 at 02:16:53PM +0100, Vincent Donnefort wrote:
+> > hibernate_map_page() is called from an atomic context. This is
+> > problematic for Arm BBML3 systems where the linear map may contain
+> > blocks and is allowed to split as splitting is a sleepable operation.
+> > 
+> > Add arch hook so arm64 can define its own implementation without relying
+> > on the direct map.
+> 
+> I posted patches that remove set_direct_map usage from hibernation:
+> 
+> https://lore.kernel.org/all/20260917-hibernation-v1-0-7f7dfae3dbe0@kernel.org
+>  
+> So I really hope this patch won't be needed :)
 
-On 10/21/26 19:58, Vinicius Pedrosa wrote:
-> Hi Andre,
-> 
-> On Wed, 21 Oct 2026, Andre Przywara wrote:
-> 
->> So if I understand correctly, this compatible is really there for the
->> clock gating issue, right? As the DLF part is now somewhat correctly
->> auto-detected?
-> 
-> Yes, the compatible is only for the clock issue (SKIP_SET_RATE). The
-> false DLF detection is handled generically by patch 2.
-> 
->> Can you share what your termios test looks like? Because I assume this
->> affects more Allwinner SoCs (the DLF change definitely does).
->> Then we should add more compatible strings here. If there is a simple
->> test, I am happy to run this on a bunch of boards, to give you a list.
-> 
-> I reduced the termios test to a small standalone reproducer and retested
-> it on the A733. While the serial console is continuously transmitting,
-> this program toggles CLOCAL and restores it:
+I see this was queued. So I will drop the first two commits of this series.
 
-Thanks for that, looks simple enough. Now I'd just be interested what's 
-your use case here? Are you driving something through the serial port 
-that needs some runtime adjustment? Because normally I'd expect the 
-serial setup to be done first, while no transfers occur, and then never 
-change later again?
+-- 
+Vincent
 
-Just want to assess the urgency of those fixes.
-
-Once AI driven people stop spamming my inbox, I might find some time to 
-give this one a try on older boards.
-
-And for the records: the validity of this fix does not affect the 
-requirement to have a specific compatible string: we should do this anyway.
-
-Cheers,
-Andre.
-
-> 
->      #include <fcntl.h>
->      #include <stdio.h>
->      #include <termios.h>
->      #include <unistd.h>
-> 
->      int main(int argc, char **argv)
->      {
->              const char *dev = argc > 1 ? argv[1] : "/dev/console";
->              struct termios orig, changed;
->              int fd = open(dev, O_RDWR | O_NOCTTY | O_NONBLOCK);
-> 
->              if (fd < 0 || tcgetattr(fd, &orig)) {
->                      perror(dev);
->                      return 1;
->              }
-> 
->              changed = orig;
->              changed.c_cflag ^= CLOCAL;
-> 
->              if (tcsetattr(fd, TCSANOW, &changed) ||
->                  tcsetattr(fd, TCSANOW, &orig)) {
->                      perror("tcsetattr");
->                      return 1;
->              }
-> 
->              return 0;
->      }
-> 
-> I compile it with:
-> 
->      cc -O2 -o clocal-toggle clocal-toggle.c
-> 
-> and run 300 iterations from a shell on the serial console, keeping the
-> console busy:
-> 
->      dmesg -n 1
->      (while :; do seq 1 1000; done) &
->      gen=$!
->      i=0
->      while [ "$i" -lt 300 ]; do
->              ./clocal-toggle || break
->              i=$((i + 1))
->      done
->      kill $gen
-> 
-> CLOCAL doesn't change the framing, so the output should stay a clean
-> 1..1000 sequence. A bad run shows garbage characters and missing lines.
-> 
-> On the A733 I ran this test five times without SKIP_SET_RATE and all
-> five runs were corrupted. With the A733 compatible selecting
-> SKIP_SET_RATE, all five were clean.
-> 
-> Running the same test on your other Allwinner boards would be very
-> useful. I also have a small script that checks the capture, if that
-> helps.
-
-
-> 
-> Thanks,
-> Vinicius
-
+[...]
