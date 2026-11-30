@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010618;
-	b=cynnG2BmAT4QblzG4WjYF9cOoRB1idUrFoDwH7dj347khbf5Og4eh6CojNiHRAOhzrn7
-	 DQRX993z1gWOt3DevQJSSjnvKYCr5r8uYZHn9LHAnuUcZ8yIaJLvn0kIZBcMOW0mR4Qj9
-	 J0feSbLZIt8oAwTg8lhpXgXPkWr/2HkqK6o72Z5gRjrO9x3Znw41Kou/qiFe5FGbbJcVH
-	 c8TWjIgaOluBWxLpvR/UnKLgyJ1Qelfa2SZZjFKQ54dnRtSrFH7zyTPsWIa7iAnZEbfXz
-	 WjvI9voYuEUwL5e0TgRfokAcH69gMkX+KwpkgFMqdAaszYX+4gGnN2g/6RdQnl7w7aQ==
+	t=1796010614;
+	b=ZY9LTchkTNJBmlw15eG6bw7Ec/b0BxaO/BFaxzT/cLMwt6MIu1mijtu9xV+aP1Dv1qtT
+	 aNju4RL/6pEdWMWfCCU0cDIJu+ftCrbsFzCxDUw1CEC7XWDsB+DRsiRmV5Nw4DqKna6Mp
+	 TeX0zJyjxzaVt5t9VMuqGZEKPHI7QitbW8fOBbfSd02WQuXQR6UQclKUTAVFXCXGHCk+y
+	 b9QIDG3pDfZ9UJhO7J8n0cZEWOYqVWunI0hp0RlFdDQPceh2iJjtAN/IxO8T2hFsJ8p81
+	 qA+M1da0vS5n3N73sqD0pxN1IDgnc2Ih5mJiDWLrCkbhStFb3wn1jWacGWIQiSCIhWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010614;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=AIbiRjeSNjm2oeEhpDKTx0JfGi4h3C97MgbqRAgkQkI=;
-	b=eghlosnO1YGIMNLzrTlWq0vXZViUE1z7JYoAatXwl/EX+2I3eWlSgBxSvJCFEtX3EGh9
-	 fkxDfAjrR4tjfiX5XQ6MdZQHz8sjaSPuke6h241ye5tt4CajYAsR1OQEDbAg7PZSNHFSu
-	 f0YyahgmRyXNGEHj/KZoBd8g90cBCD26rVmwfEOPvkO2lOBks2CgyeRS+Uqy/iLySEARi
-	 pMO8I/8XW4X60EtYzSo7VzQXUAtu9p0uE5amV9lKEKJir+BaXyl7ZNhM/ryKwAvQ4V3LA
-	 E6S44ipNb+i4NyVRQ+a61HneOPc2DEfcqVahvaq40jjnAANBwBQ+UjvSiRZEYb/OO3w==
+	bh=1kK5uc4SvADfMbCdm/dFEy+G59PfzrQa6H1v3nNw/KQ=;
+	b=NVm0d4+FU4EAc8nO3Lcq882KaNXuw5Vp5AA/XPJQAN3Ax3oJis6E20Ch8T3TTDul4Ubc
+	 fwztED06OO6rzpp/o8qu7H8KtlUf5aa15qvo2SNCwQPhBkoRtfeZ7F8kLe7p+Z/8K5dFD
+	 oNNaDt6JiBZtvvYtiK5iRuer69JvTgpXXUxqCV9fc6GnmN+mLGD7SgXqQZuzHYSpTFPIo
+	 KVa8SPD1wm2ZuF1L17V86NKiLBIuNJ2HQQzRLVc+SI0lAxRaM7UAPM4ANQwfIrm0ammGC
+	 nGS/YcbvfHbIhvyxDx6vuqHyemkPx+5gnYxDg757ApGRbtkccLk33CWqOK9s4Vl///A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bh5OzGbD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJsLSz7q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE467606A680;
-	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57184606A682;
+	Mon, 30 Nov 2026 03:50:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bh5OzGbD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC571F00898;
-	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJsLSz7q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65041F00898;
+	Mon, 30 Nov 2026 03:50:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010618;
-	bh=AIbiRjeSNjm2oeEhpDKTx0JfGi4h3C97MgbqRAgkQkI=;
+	s=k20260515; t=1796010613;
+	bh=1kK5uc4SvADfMbCdm/dFEy+G59PfzrQa6H1v3nNw/KQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Bh5OzGbDuDEqOCmxTRYHdZ1TlVpFQD+O81vy0BZoeP4z1xlsO56eCzPk5Fh8efUr3
-	 c86XW9Rfh9ZFU3iPhkCzWKuzbnTjTiX1rJnTJQdrAUM7PG1b30QdDO5bfkUnyrVodW
-	 Zm5xdnsqA0ZyXTcNX6FIJuwbvgdqiIyR3Kghs7gEeTHPwRUp6uMLRSwXAdsi8pVzJu
-	 y23d5uEOhmdrhS0IGp7TQD2BYWODwMzBnjhmj0zeUgFhz8hcJeILqUgeiVLBAuwpm1
-	 kPRC4dE9mTHoRCf0rCSzaQ1fckyGKVAvvdRfS/BOlbQzJF8LqAi43Izevxc2qFopKN
-	 QArSYYWqX1Erg==
+	b=KJsLSz7qgh0MGbeEpvGL/GZzUg3zkDKa9lnvxXnc2VXa4k5F9O2bEuISmGx7kB0Df
+	 I0G2/reSnZEo4gbv1XMKzTAoQNm0SUORViP8HHBDoP0z9Wgmyx3ymSnUF5BgyEJzy2
+	 zkeACewLNEahAf+skWt2ISb9YPqN249D9BNssZ0Ai207cng/qOke1PU9MbU1d4JaoV
+	 7CjtVu6o/8+lkBlrpDTxBUJ6OSX2i1n1u6QRqjNjULxiHCc/tO+AkNgL2zL9jbmN5u
+	 npzYrfiGrLiFMIJnNpHyTpr3DAbkL2/LQpUA3S14Q9w0huyRmuFydmKKA0CmInHAi6
+	 OngYw+7P0Tzuw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 345FE392EA7F;
-	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE756392EA7F;
+	Mon, 30 Nov 2026 03:50:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,39 +54,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: stmmac: fix uninitialized axi_blen array
+Subject: Re: [PATCH net v2] net: pse-pd: tps23881: Fix reported power class
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601061674.3033121.1069362771615195273.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:16 +0000
-References: <20261124150144.7505-1-jszhang@kernel.org>
-In-Reply-To: <20261124150144.7505-1-jszhang@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- rmk+kernel@armlinux.org.uk, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+ <179601061224.3033121.12642207634131929954.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:12 +0000
+References: <20261123133420.708557-1-kory.maincent@bootlin.com>
+In-Reply-To: <20261123133420.708557-1-kory.maincent@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+Cc: pabeni@redhat.com, o.rempel@pengutronix.de, kuba@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ thomas.petazzoni@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 23:01:44 +0800 you wrote:
-> If platform doesn't provide "snps,blen" property, the axi_blen[] array
-> will contain random value from stack, then the array will be converted
-> to mask which will be written to DMA_AXI_BUS_MODE reg later. Fix it by
-> initializing the array.
+On Mon, 23 Nov 2026 14:34:16 +0100 you wrote:
+> The driver reports an incorrect class for values above 4.
 > 
-> Fixes: efd3c8cc52bb ("net: stmmac: remove axi_blen array")
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> The power class read from the classification register is not 1:1
+> aligned with the IEEE 802.3 class value. Add a lookup table to report
+> the correct class.
+> 
+> Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
+> Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net: stmmac: fix uninitialized axi_blen array
-    https://git.kernel.org/netdev/net/c/771beab0f220
+  - [net,v2] net: pse-pd: tps23881: Fix reported power class
+    https://git.kernel.org/netdev/net/c/239610a7f309
 
 You are awesome, thank you!
 -- 
