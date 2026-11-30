@@ -1,100 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796080821;
-	b=zL8febn9ASClKilYcWMn/1WqBB3udXy8TB0BEH38Bf36jr6QSw6NRoMTvn9eP6dS7f70
-	 /GSUnGcsb5gRKwVTz7dB/y/2bTbUwUvkjnita7qZ0D+0wS87428k4LvnHMcM38wkV3mYJ
-	 W8JOXXmBqpZr8B0+x0odDGoOlYRExTkFhyVeGVE8iRRSf5QMRUJtI04mMUbJ9aNPU1s/s
-	 OB4UOOeiwS50eQZ9EECuwTLmkTe8ssYy2uaIjwVW3GUVZY0PfCx4LK7GO8727HtaO5ABL
-	 ZI+BnLGGn93bpNLWlvcQ3mNtVf3UFaxw3wHuYIf3SiKuQyNZ32Vl0D4SRpzvngqCtLA==
+	t=1796080874;
+	b=lSPYMXv7wKc6spzlx3Ou9/bu5LRxbn5dUEwb+LExba2rBEIR4IiikKessi0YdXgc42ns
+	 hyESN/2uOwQDKaGmueY2Z7CLMTpwrzz/99V2Ne9PJ4VqVciIzoDWWn6WEKhMi8zAqgx2N
+	 PJOekv3gwRzN9d6AicXNpOZ1phvRUXMS1pxmwJztFbH0KcBIBDLcwH1aaHLtGXvkZCVSS
+	 YLCROK77D/fGoU/4MWcwPfc7U3+Ms/2Z7y9FOj97L1WK43yESFlJE3zVHQ05EVQzVZw7P
+	 bCmxlPqPirkeuWVluuifxFPMoqxB0dn/8OfQm3d1qlX6OBsyeT2X7KuOC6pwEqf/vWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080821;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8aXdrwCg81ot+hmsUMJ1mVJGAs6ErEV7E5Oegk18Wpo=;
-	b=A10m3/qxh3BjquC5qWkHw2p05fg7dn75HvDxyZ5q/EkF5N9e0K41aekFKzGEnehsjG4S
-	 oo5zR4aHemZ1t+SyPFqA1s60VcGgIYN+puFldimDJJKzjshh0DLLB6Lv4ivnxdHh++tCV
-	 hqjpNyJrNvSkkSOBEAS0OmFyp3DG9fej0zzvp09IE+V9R9zJpvZV3Rok3XgS2mylK49mO
-	 lStlyYrfKMtzUmLjlGgLOBKsQbfPuSA1Ya99bco2gezhaq0XGqK82C3m8qvgV8m24CxHI
-	 IzkZYWN/pCqanOCpMmRk0fhC5KvofrGCceHCJHzuTBzXofQxATVJMdbNSNQdTvGV7Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080874;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zTkSGIezKsFnx5ungu5E+1x9ME7vZIpk9PqN/4DH0uk=;
+	b=acR4Eg9KyO6oVs7gvH2oJfm2QynvyI0HxxZcffn5qRv8Q275X1M0gsYyE0sxIZgtEkMW
+	 80WImagkrjD8Jc1q6Vh4VrJN7kQ4If2nlBfoBW6SB3YfTNUM1A+oGoKTk3PTf8xngTk6h
+	 MvWrbvE9/luBakavj3ZZsdveceaOYjxyQSykJrJwD3uHbn77oSHLk378xUJXsZlJW58BU
+	 Zg5TbA/1t2eZwaP5UoshYNdYXTZbAuCRLSqhpI/DGj65XUHNQCU3TK9cz5eOSOuVvUryP
+	 GiSsiKKrzC1wrQcg2rANgQgeaiep0l+BnnH/WUSg7wppGcLhEbqA/LxHXxjIU1jNF3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfH1j6Us;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDdAxxsi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.10
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010010.outbound.protection.outlook.com [40.93.198.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427A0606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:20:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 427A0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B644606A31A;
+	Mon, 30 Nov 2026 23:21:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B644606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bfH1j6Us
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92123971d1bso82624166d6.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:20:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796080819; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WWI91c6Sw5UuoQ+8/J/D4uidxkyll5ZoaRK5hYjvDqc2+ylOMkD4zhS3OxmFkQ7O5U
-         SEHala5yqXTc8LZK3lVTD1tSjA8gZyg4lz+XNB770wjF1yYcbsxI1sLNmMad+Ug3iX6l
-         GvWnlBy+ovnYlFqCa4QD3U2co/FpYbrMPN4M+6AKomOsC1RK9WqcuAlwoqPht9/0Huv7
-         utmMT30u8ZDI+nUJvP0FcqTBlD8BCyohQXwmD0lgL93xqvReBn8e0HGlhmzte5QHKCXZ
-         fay8f8OIpcLaRo+Md0BFXBGZB2157vDBH7WDmMsblC3HjiwBx+A0VGrRG83Z6lJoeHVW
-         DwmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=8aXdrwCg81ot+hmsUMJ1mVJGAs6ErEV7E5Oegk18Wpo=;
-        fh=pesh0Ya09SS2rfKIdRrK9OmXdhqz4QOuX7DOZ30lm28=;
-        b=by2jHmL0SlButYdxNfWo4c2tnCAA+GPfrTCY6pEtBPh9XSjJgXqigEERwu+9vQ/edj
-         phJqPjFfX3mKoogm0LlbA8GY2GkPk+WH4sGDwLkiSEns70P/KMDKNo1ehlPTN/xJP5JZ
-         2Y2aMVCM0rHmEFiB3oqsh25cE2kKLOoVFYne1eQeYrz8V7u0KHK3sO124HXcZnIozsmR
-         Rl46QD2i13b+1F6hWuayQx93MSrHpuPrJWCHuncAHr1CuQDyRypaH5SNqVoEAt3qQtxZ
-         ou+ipYiPlzepG6DT5q7s0Imi/fuWtgjb75ZoIoB/oWrSyCh3x0wUPynDiGOus/S5iiMj
-         M1PQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796080819; x=1796685619; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8aXdrwCg81ot+hmsUMJ1mVJGAs6ErEV7E5Oegk18Wpo=;
-        b=bfH1j6UsmS77plU9enQGa3/G3p7AgyoG1+DJx/6eFZ17c2qh75vjpgg2QJno89+5ZN
-         4kU3ij8z1KsRiBHbzqZWLKq9pR8I/rVtkl+O3TQaHYUoa2amSLwz2akS7N0YpYwm4TeR
-         G0esCOFM5llBI7X/g+N2Exeq8WTMCkNRFl4hDS4Gp+bzQFII1JfGOx5+9wgGSjHzhnTb
-         R/nrNdb+64lceOz28If5T+n1+PLYARloqNZIiAW6yG9vI5PcgB0mk9Cm9mSbrebF0qRF
-         CgahGlfJu7gEsINbqDjhWn9TydSFL9bKODiuwvge1ko1cIjISrza1Jpjl8gwUrC9CC5U
-         gKlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796080819; x=1796685619;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8aXdrwCg81ot+hmsUMJ1mVJGAs6ErEV7E5Oegk18Wpo=;
-        b=IEe6sE4parKB7efUy3+w4kMn7G/CoWa6WdSnoHOKV2CJV4vUkbes4FdwhLcYUE7d5N
-         wiOeIPE8vzkknDv1O1ojC8js/LPm6pMFCeiOmoALrzxEI5GjPN/0Lrjy2fIlOMyUBqfX
-         jz9rXmc/dqshBSguLZ5gmz9ctNg0r8ZhcEpAwHxTeKAPsRKkBEVHzBLOT/3b+IjCuDl+
-         Rksox1X+9hypAqwQQARop71aK5chybalYiwWpnjS6LqS768oMmBwkDEFf/q0ZqqaUOfR
-         cn7DgeuupDJuwAH8OiCQsiSPVR8oT5T3paHKBXAnI7/nYI8/GwLg+tVATiXZqeOnqk8j
-         oqWw==
-X-Forwarded-Encrypted: i=1; AL+hErE/o0BzxMTsK3N0qB0N+0gWIimi7u1zE01OSymHxo0kLa5ZFNhK22Zkli1pweKLA1qV5iBke270HLN+X3o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Zw6eg8h9CcijNhcHUIHGjEtfC/Si6OFpa0s4fj75xcLekD83X
-	6BNXEuFVOCAyXTPK4o1gAKfaFxs68VvoRgZqm+2mvCVoRUwSSFtXOaaBz9aNr+AZoMALHXlhT10
-	gGmEacs4YGx2Q1snqxfTlS3kHTTDQYm8=
-X-Gm-Gg: AZFdTZe0MR/WWfbAEQmJK5YlAdLbAzB3toBBCV3ths6TokOXbGKFmoSlVD6tj1v6r9Q
-	YO5mThv+G30fONxpmLsejtgBjV/sxY2A+hmECTSKg0D6IKHUhyO7qzgURQ/v+d7CjDwIDuCCAEt
-	mHslmacms95PKUdxViH+0LWi0N+Nnf0xDZCp3BtDPpZa6/jfRIPhxiT/3FvOrtj22m/Ff4h4RTx
-	o3mWXoSFqgJXSWMqCMoWJWGXxd9YxJi7oEIldcQy0bS/X+QBu46tfmaA0w/ojfKddOvVr9Sdbcz
-	OPzfKNhpPsP0aL/Kv8KozMDQegZ/rL97PZNJ4cZG54xgBuc5loFU9QWfnsgZFBTYUGKDZgEiNGe
-	IRLF7SYchF9ipnz88z7GQ/avcwTYpEzTfiSsM
-X-Received: by 2002:a05:6214:ca6:b0:921:a569:5349 with SMTP id
- 6a1803df08f44-921a56953camr138057146d6.20.1796080819032; Mon, 30 Nov 2026
- 15:20:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDdAxxsi
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zG/Zb0mv19m1W3jbZ0ilWlnR3o4e8FyNwTr10Q0L5Yy+FCuQMJvf0a6wB8rzGhaSMbExUYgIcyC7blxdUQCnk3dlI8Fexi7t1YNhNXEaz4IZOlawH2ZcgoffokydT8Dj22GAcWqkuizZ20urfbysEczkmI6SsFBKTVTD7HH+EiinQz0iIo6vF4o+S/xDw9qKYHARh6Mziq+11W0Qi/QPx/iuNwQtEbg0lPMFEbqP05Tl+xTRr+35Emm80gJZhgBF1TC/Gjle1ljbtNqnd0GFzkBteE5CUEjEK9UEdeoqy16jArG808BF8em7uot7wvO0jbQVp+ij7loIkC5U3deT5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zTkSGIezKsFnx5ungu5E+1x9ME7vZIpk9PqN/4DH0uk=;
+ b=DUg3DBd35fJoOvhU+cxa8JbcfXQsVtetepczYK9mgMwWve5OtX2Phj31/+JOjFvK35dwr+1aX6WYblS/shcyLf93gZ5icD7zNF0UG9/nVRsb5XmuKHZsYv9rwhrTix1Ss/saA1byRniDnRhDJX9AfNtZNbqW9ZxrWSeRpYHaTKqm1CefXI2ioxZIRnc4n2+zH4Co7qI63nOV4OUccQi0cYCYucjXnX2GA9e3UkrHQMeiZbjwanrIGL681n2vf0IgAcMiVOwOJn4zKM9KWctXWj87hiEhqX88RrozwOvR88Xr31GPShJYFimLuCmg3GeQM1HL+cuehQoM0DWVMA2o0A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zTkSGIezKsFnx5ungu5E+1x9ME7vZIpk9PqN/4DH0uk=;
+ b=VDdAxxsiaw1PfoD8VHKq7pTorTk6CxhMazMil9P3zBLZbZyq0M2oWAMCpfQmlAA+hUqhWs92vjtAgW17Wkc1VOjOZfUXdYmLoD07tHbn96CU5i2v6uxy+eqr9s32wTO2VxhjbQ9kHqA+ISdwctHlW7IjjBjmIls4sdFn3ifO3JE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CHAPR12MB999249.namprd12.prod.outlook.com
+ (2603:10b6:610:300::24) by IA1PR12MB8466.namprd12.prod.outlook.com
+ (2603:10b6:208:44b::7) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 23:21:06 +0000
+Received: from CHAPR12MB999249.namprd12.prod.outlook.com
+ ([fe80::1cfd:535b:cec6:5077]) by CHAPR12MB999249.namprd12.prod.outlook.com
+ ([fe80::1cfd:535b:cec6:5077%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 23:21:06 +0000
+Message-ID: <7913b752-ab8b-474c-8841-69674de2ff8f@amd.com>
+Date: Mon, 30 Nov 2026 17:21:03 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/25] dmaengine: Smart Data Accelerator Interface
+ (SDXI) basic support
+To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Bjorn Helgaas <bhelgaas@google.com>, David Rientjes <rientjes@google.com>,
+ John.Kariuki@amd.com, Jonathan Cameron <jic23@kernel.org>,
+ Kinsey Ho <kinseyho@google.com>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
+ Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
+ Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+ <20261130182942.82006-1-ravis.opensrc@gmail.com>
+Content-Language: en-US
+From: "Lynch, Nathan" <nathan.lynch@amd.com>
+In-Reply-To: <20261130182942.82006-1-ravis.opensrc@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SN6P244CA0001.NAMP244.PROD.OUTLOOK.COM
+ (2603:10b6:805:106::24) To CHAPR12MB999249.namprd12.prod.outlook.com
+ (2603:10b6:610:300::24)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,299 +106,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126024337.4168845-1-svv@google.com> <20261126024337.4168845-4-svv@google.com>
-In-Reply-To: <20261126024337.4168845-4-svv@google.com>
-From: Jason Gerecke <killertofu@gmail.com>
-Date: Mon, 30 Nov 2026 15:20:07 -0800
-X-Gm-Features: Aa3M54rfXQANU2KjyWQH5fPp5VHxg3saJMBM3BHYVtoW-KIBbEeMez27CrXOVh8
-Message-ID: <CANRwn3Q3D3h2KaNWE7AVnhA-jw=iLwqaVQCp-awVgQFXOgNJ8w@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] HID: wacom: report ABS_TWIST alongside ABS_Z for
- pen twist
-To: Siarhei Vishniakou <svv@google.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
-	Jason Gerecke <jason.gerecke@wacom.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Henrik Rydberg <rydberg@bitmath.org>, linux-input@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999249:EE_|IA1PR12MB8466:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9f237ac8-fd38-42d6-5806-08df4f389bc9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	TI5ZHxbpOltFIaL27rhTDjq3dqX3GepBHYzMnt0u167mQK0bvKR7y+i9AiJTRiufss/uSvOWXA88SIogT8oJGJtHvuxsk9S36/1Q/nSiBfbkibtT1ETxU/1HiMSgAZZbXwyEkwRpOWkly2n9cdpSbj3VXDRLvLgN6NVAJ3cb5Wzd9erYu1351gYfIECK3MXb64TulGpQghu9s+UwvB5yymEBfbAKO0gSeyrumJOl2aYOHcX1zUeX/BvKbBW1BVSphpiex7x5dIHj3pQhtG3BqpcC3WawoDGKkd9Cfwq3WLwxYqCUYP/B3VhK6Bl0WQaX2+sfK+cMWMnOZ/MxjcXd/ZZPq7ADdXo00fQonDQkT+iiAVGJfvotcbeNb4OXC0+z90W9qVVZRGpccoA7sGeaeYC2jeiUB+TDlKDej8H7uzNjU/jJWmF25shT0MrsYE1kCuUy91AObUX8RA+IAF4dCVhzjNqFaXbtlwzkNRERfe12ymhUID0yAShXueuR/ZTDYZCc6gMUZ6iV1I31dWPyxvczfNWqHbtU6G9g6129C4nElObp5QZfuHbA1BGLhvTtVC/Phr6NUHy2XgdhbTXBHbsZfCqO0JYYU3zn8dhdXoXNc5H21Y7MudRDBsfGeoZgQ/XKp2U2gDahOaDikIxN7uf31sau4U75XE1xqMFxbIk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999249.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZXNZNjRWaVNvUDBCdlRsTHNxU2ZadGlnYWNiM0xaSERZeE5QQUdQbUpRV3hw?=
+ =?utf-8?B?RDhiYmR6R2hLZFlvTnB5VjlOWk9YYmpxbXVKK2NEQS9ZWTdEU2hUWDV3Q1lH?=
+ =?utf-8?B?MVI2Y1d1M3VOL0padUlJYXhlZFdMNW5zZWMxazI3elQ0dEw2Y0hjSk9md1hX?=
+ =?utf-8?B?R0JLbTE2YVJNMi9iZnVPOWphdlBPVTdTL0o4VlgvbWl1WmFsZmNjOUZYZnNO?=
+ =?utf-8?B?MXNGZzBZRkpwTTQwM0g3RklHY3lMU3VSSEpmQTEyMkx3a2x5eXZHU3dlYVdS?=
+ =?utf-8?B?c0dYY0h4VkRveW5jOWtyVkR0cFlmMFdLbGRhOElyS3QzNmJRUm8xQ0VxdG51?=
+ =?utf-8?B?RS9iQ3BtZ01YQ25haTNUM29meXB4cXFySStiUldwUFlqNzZydWEvRkplYTlQ?=
+ =?utf-8?B?eXZKWnhiTzVRZHdnTU5halNCVGdWWkpxcHFTOWlaaVh1dEdhRTNCV2pmOEps?=
+ =?utf-8?B?U1FmTk8ySUM5ck1VTFVpcndlem1iNjlWeWJPNjNRaWJsMnhhakU4V2FxLzRS?=
+ =?utf-8?B?OGpyVEM2Mlg4dWRrK3hPdFowNC81TGVVLzZ2amhlTnZ1cERDaG4xZS9TREMx?=
+ =?utf-8?B?Zi81YXBKZDh0NGRxTXhoQ0tBRnhjWVlPczVUSm9IbzFrazZmNDlHR1pkM29x?=
+ =?utf-8?B?VFVETnFUVHlLaGFnOE9CblZ1QVdnNHNUdEhMdVZTM3pRa3duSWxoNFpZY3JD?=
+ =?utf-8?B?ZHV3V0l3UTZCeHlWTzVRYytQYmx3UmhaRkgrUDY3K290ZWhlM3VUL1JLN1J2?=
+ =?utf-8?B?NDZBQnZiL0VFZUs5ZHE0VTNaWkorWEo5eVRJazROKzBJRDhFNUdwUnNVdzRR?=
+ =?utf-8?B?VXJFL0xlM2htL1lyVEtRVU4wTS91L0J0OXlBZFJEV1ZjMFVoaS9aY3RNNmUv?=
+ =?utf-8?B?VlZNYWNKVWlmY0FITk9RZHUwZjJzeHdLQXBjZ1JKK1hCVE9LcVBDZDF6UmRq?=
+ =?utf-8?B?RGMxSmhaZlFUVTI1Q2VseVYrVTk3VUJnSjlCU0YyTUhPUm81cWIwbTlYSlA3?=
+ =?utf-8?B?bHNMU3pmT1ZsS1Z0WnY4TnZPcWxRU2RjQldjVGY1NkdMdUZZdUh4MkFJRVVR?=
+ =?utf-8?B?dzQwR1RFeFNJSkN1ZmNnaFYzaUhCM21zaUZZekhUWkZLQ1dFZE1yeG9WSjVS?=
+ =?utf-8?B?YVB5STNuWlJhcXFxL1FyL2lKeUV1b3JoRWN5NjdlcWFTNUdHRW03SmtLcVVl?=
+ =?utf-8?B?V1FscXBENGJMRE9ETjk2R256VWxXekV1Z1BkdVppS04xekYwdTFaS0lObWow?=
+ =?utf-8?B?QzVFQkExV3laS2VXcmZ1T01MTnE2M3IxM29ydDkvcHVFTjNjVFM1MGw4cng0?=
+ =?utf-8?B?UWttR2ptUElYaTRlb25BeTJaNUZoYUI4ZzdFanlwd1loN1FBVnJoTnc0bFhx?=
+ =?utf-8?B?blI1ck9ZZXAxK2tlbWhoM1VpZVUwTHRWZXFyaVEwRjl1NW5JYS9FTS9WQlBB?=
+ =?utf-8?B?dmFTQjRnVDFNYkl1ZytXL0NLM0gxbGJESFZaN3VSVjdkb0xqclR3bzFSZEI4?=
+ =?utf-8?B?NldkRU5XRjlFQjg0NnVRV2NmUVhxVElBbnpIYU92SzhDaVRWUnNrcHUyaVNp?=
+ =?utf-8?B?YkI5SktzWFBIUVIzejNVaEJUTERaZ21naVVuSGE4ck1weFBkNUJMNTdLa2RR?=
+ =?utf-8?B?ZENsK05uTW9aU3BpdU9ucXJsdklHQ1dKYlBYa3B4bFAwcmdYUHF2dFljTXFN?=
+ =?utf-8?B?Z0IwVFhKcWVoL2xuUWRlRUxRZkJGOURwUE9VVXJ4ZzFOcVE1Z3REZ25zbm0y?=
+ =?utf-8?B?T2hXV1dEWFBXT0liM1c0Ukwvai9zU1BtWG9rM1ljZzdoRVlacEFOVXJJMUpT?=
+ =?utf-8?B?bThwS3E1K1V6ZHJOMmgwYXdXM2U1bE5kWlkvN1R2bUZwLzBRRWk2SVFxS05q?=
+ =?utf-8?B?R0ZTei9tSko3RDRFc2hqOENtZE9JSlZ4NEE2Z3M3eWFkQmRtb1c4QnpwZ3lE?=
+ =?utf-8?B?WkZiSUI1Sm1acEpJZFJDeWJ4REtkc2gvWlhickR6UjFhamUxbm9lMXVFR3E2?=
+ =?utf-8?B?Y2VRQ3F6ZW1DMXFmVFpvZXcwRXBJeUF4N09IZmdZUG9SVmhIUGN5dDAxNk1i?=
+ =?utf-8?B?dTZ1OHV2b1FZSHNSdXFkYktNSGR5YmFBZGUxN0RWS3VsTk5oUEJ0NERpVW0z?=
+ =?utf-8?B?Q09VZEdyYnZFRHdERmxZMzhHM0xEbnJNaFd2SzJVMGlwcllLcG1YTjVDaFYx?=
+ =?utf-8?B?L2tIU1p3WUlQVzloenNxRm1GVlc1Yzc0c0tJSVN4RnBoUy9ETytGMTN5RUdv?=
+ =?utf-8?B?UmZ5a1dMK2Rnd05wVmc5NnhiSVlMTjVvOXRJWHRzN2hZK2dJOGhadnhQOFp1?=
+ =?utf-8?B?eVF6LzdWOUdwcWpVL2dGTEJHNThvbEZ2WjdiWm5TcDBjTXo4ZURsZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f237ac8-fd38-42d6-5806-08df4f389bc9
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999249.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 23:21:06.1429
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: letKjekcpSMaaFH0WLiSn+CPxz2+urU4CoRNY3ZJpmwKqFSKRX+2fk8GbLzNymCpi1qQTe9NFvc4vpPYDr6nxQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8466
 
-On Wed, Nov 25, 2026 at 6:43=E2=80=AFPM Siarhei Vishniakou <svv@google.com>=
- wrote:
->
-> Historically, Wacom tablets reported stylus barrel rotation (twist) via
-> ABS_Z because a dedicated evdev axis did not exist, with the zero point
-> offset by +1/4 revolution so that 0 aligns with the tablet's left (-X)
-> edge for compatibility with legacy userspace.
->
-> Now that ABS_TWIST is defined, report pen twist on ABS_TWIST using the
-> standard HID coordinate system (zero at the top/-Y edge, increasing
-> clockwise), while keeping the shifted ABS_Z axis for backwards
-> compatibility with existing applications.
->
-> Signed-off-by: Siarhei Vishniakou <svv@google.com>
-> ---
-> Changes since v1:
-> - Added comments explaining the forced angular resolution_code in
->   wacom_map_usage(), the order-dependent double-mapping in
->   wacom_wac_pen_usage_mapping(), and explicit ABS_Z emission in
->   wacom_wac_pen_event() (Jason).
-> - Emit un-offset twist (zero at top/-Y, matching ABS_TWIST
->   documentation and HID_DG_TWIST) on ABS_TWIST across all three pen
->   rotation paths (wacom_intuos_general, wacom_intuos_pro2_bt_pen,
->   wacom_wac_pen_event), while preserving the +1/4 revolution offset
->   (zero at left/-X) on ABS_Z for backwards compatibility.
->
+On 11/30/2026 12:29 PM, Ravi Jonnalagadda wrote:
+> - Both functions probe with max_buffer 11, max_cxt 63, 140 MSI-X
+>   entries and 64 vectors allocated.
+> - dmatest: 37.8 M tests, 0 failures.
+> - Placement test: 16.2 M copies, 0 errors, 0 mismatches.
+> - Stream test: 6.8 M and 7.0 M copies, no DMA error.
+> - Placement test throughput, streaming, on the first function: GB/s
+>   = total bytes / wall time from the first submit to the last
+>   completion over all channels, median of 3 runs:
+> 
+>   size   | channels | DRAM->DRAM | DRAM->CXL | CXL->DRAM
+>   -------+----------+------------+-----------+----------
+>   4 KiB  | 1        |        0.6 |       0.6 |       0.6
+>   4 KiB  | 4        |        2.1 |       2.3 |       2.3
+>   4 KiB  | 16       |        5.8 |       5.9 |       5.8
+>   64 KiB | 1        |        7.5 |       8.7 |       8.4
+>   64 KiB | 4        |       16.0 |      23.2 |      22.8
+>   64 KiB | 16       |       23.0 |      41.9 |      36.8
+>   2 MiB  | 1        |       23.0 |      40.6 |      40.9
+>   2 MiB  | 4        |       24.1 |      47.7 |      47.9
+>   2 MiB  | 16       |       24.4 |      47.7 |      46.5
+> 
+>   * At 2 MiB, from 4 channels on, both CXL directions reach about
+>     48 GB/s and DRAM to DRAM about 24 GB/s. More channels share that
+>     rate evenly.
 
-Thanks for the revision, and glad you caught that ABS_Z is offset from
-ABS_TWIST. It all looks good to me!
+Thanks for sharing these results Ravi. Can you share the code for this
+workload, or at least give us more detail about how the transactions are
+submitted to the engine?
 
-Reviewed-by: Jason Gerecke <jason.gerecke@wacom.com>
-
-Jason (she/they)
----
-Now instead of four in the eights place /
-you=E2=80=99ve got three, =E2=80=98Cause you added one  /
-(That is to say, eight) to the two,     /
-But you can=E2=80=99t take seven from three,    /
-So you look at the sixty-fours....
-
->  drivers/hid/wacom_wac.c | 94 +++++++++++++++++++++++++++++++----------
->  1 file changed, 72 insertions(+), 22 deletions(-)
->
-> diff --git a/drivers/hid/wacom_wac.c b/drivers/hid/wacom_wac.c
-> index ab89a11d6740..a57aa95b2d80 100644
-> --- a/drivers/hid/wacom_wac.c
-> +++ b/drivers/hid/wacom_wac.c
-> @@ -769,8 +769,10 @@ static void wacom_exit_report(struct wacom_wac *waco=
-m)
->                 input_report_key(input, BTN_STYLUS2, 0);
->                 input_report_key(input, BTN_TOUCH, 0);
->                 input_report_abs(input, ABS_WHEEL, 0);
-> -               if (features->type >=3D INTUOS3S)
-> +               if (features->type >=3D INTUOS3S) {
->                         input_report_abs(input, ABS_Z, 0);
-> +                       input_report_abs(input, ABS_TWIST, 0);
-> +               }
->         }
->         input_report_key(input, wacom->tool[idx], 0);
->         input_report_abs(input, ABS_MISC, 0); /* reset tool id */
-> @@ -943,11 +945,22 @@ static int wacom_intuos_general(struct wacom_wac *w=
-acom)
->         case 0x05:
->                 /* Rotation packet */
->                 if (features->type >=3D INTUOS3S) {
-> +                       int twist, rot;
-> +
->                         /* I3 marker pen rotation */
->                         t =3D (data[6] << 3) | ((data[7] >> 5) & 7);
-> -                       t =3D (data[7] & 0x20) ? ((t > 900) ? ((t-1) / 2 =
-- 1350) :
-> -                               ((t-1) / 2 + 450)) : (450 - t / 2) ;
-> -                       input_report_abs(input, ABS_Z, t);
-> +                       twist =3D (data[7] & 0x20) ? (int)((t - 1) / 2) :
-> +                               -(int)(t / 2);
-> +                       input_report_abs(input, ABS_TWIST, twist);
-> +
-> +                       /*
-> +                        * Shift zero point from top (-Y) to left (-X) fo=
-r
-> +                        * legacy ABS_Z compatibility.
-> +                        */
-> +                       rot =3D twist + 450;
-> +                       if (rot > 899)
-> +                               rot -=3D 1800;
-> +                       input_report_abs(input, ABS_Z, rot);
->                 } else {
->                         /* 4D mouse 2nd packet */
->                         t =3D (data[6] << 3) | ((data[7] >> 5) & 7);
-> @@ -1365,10 +1378,12 @@ static void wacom_intuos_pro2_bt_pen(struct wacom=
-_wac *wacom)
->
->                         if (wacom->features.type =3D=3D INTUOSP2_BT ||
->                             wacom->features.type =3D=3D INTUOSP2S_BT) {
-> -                               /* Fix rotation alignment: userspace expe=
-cts zero at left */
-> -                               int16_t rotation =3D
-> -                                       (int16_t)get_unaligned_le16(&fram=
-e[9]);
-> -                               rotation +=3D 1800/4;
-> +                               s16 twist =3D (s16)get_unaligned_le16(&fr=
-ame[9]);
-> +                               /*
-> +                                * Legacy ABS_Z expects zero at left (-X)=
-, while
-> +                                * hardware and ABS_TWIST use zero at top=
- (-Y).
-> +                                */
-> +                               int rotation =3D twist + 1800 / 4;
->
->                                 if (rotation > 899)
->                                         rotation -=3D 1800;
-> @@ -1377,6 +1392,7 @@ static void wacom_intuos_pro2_bt_pen(struct wacom_w=
-ac *wacom)
->                                                  (signed char)frame[7]);
->                                 input_report_abs(pen_input, ABS_TILT_Y,
->                                                  (signed char)frame[8]);
-> +                               input_report_abs(pen_input, ABS_TWIST, tw=
-ist);
->                                 input_report_abs(pen_input, ABS_Z, rotati=
-on);
->                                 input_report_abs(pen_input, ABS_WHEEL,
->                                                  get_unaligned_le16(&fram=
-e[11]));
-> @@ -1914,9 +1930,14 @@ static void wacom_map_usage(struct input_dev *inpu=
-t, struct hid_usage *usage,
->         int resolution_code =3D code;
->         int resolution;
->
-> -       if (equivalent_usage =3D=3D HID_DG_TWIST) {
-> -               resolution_code =3D ABS_RZ;
-> -       }
-> +       /*
-> +        * HID_DG_TWIST is double-mapped to both ABS_Z (for backwards
-> +        * compatibility) and ABS_TWIST. Force a radial axis code here so
-> +        * hidinput_calc_abs_res() computes angular resolution (units/rad=
-ian)
-> +        * even when configuring ABS_Z, which it otherwise treats as line=
-ar.
-> +        */
-> +       if (equivalent_usage =3D=3D HID_DG_TWIST)
-> +               resolution_code =3D ABS_TWIST;
->
->         resolution =3D hidinput_calc_abs_res(field, resolution_code);
->
-> @@ -2385,7 +2406,16 @@ static void wacom_wac_pen_usage_mapping(struct hid=
-_device *hdev,
->                 wacom_map_usage(input, usage, field, EV_ABS, ABS_TILT_Y, =
-0);
->                 break;
->         case HID_DG_TWIST:
-> +               /*
-> +                * Map HID_DG_TWIST twice for backwards compatibility wit=
-h
-> +                * legacy userspace that expects pen twist on ABS_Z. The =
-order
-> +                * matters: the latter call overwrites usage->type and
-> +                * usage->code to point to ABS_TWIST, which prevents
-> +                * wacom_wac_pen_event() from automatically emitting ABS_=
-Z;
-> +                * ABS_Z is emitted explicitly there instead.
-> +                */
->                 wacom_map_usage(input, usage, field, EV_ABS, ABS_Z, 0);
-> +               wacom_map_usage(input, usage, field, EV_ABS, ABS_TWIST, 0=
-);
->                 break;
->         case HID_DG_ERASER:
->                 input_set_capability(input, EV_KEY, BTN_TOOL_RUBBER);
-> @@ -2492,15 +2522,9 @@ static void wacom_wac_pen_event(struct hid_device =
-*hdev, struct hid_field *field
->                 }
->                 return;
->         case HID_DG_TWIST:
-> -               /* don't modify the value if the pen doesn't support the =
-feature */
-> -               if (!wacom_is_art_pen(wacom_wac->id[0])) return;
-> -
-> -               /*
-> -                * Userspace expects pen twist to have its zero point whe=
-n
-> -                * the buttons/finger is on the tablet's left. HID values
-> -                * are zero when buttons are toward the top.
-> -                */
-> -               value =3D wacom_offset_rotation(input, usage, value, 1, 4=
-);
-> +               /* don't report twist if the pen doesn't support the feat=
-ure */
-> +               if (!wacom_is_art_pen(wacom_wac->id[0]))
-> +                       return;
->                 break;
->         case WACOM_HID_WD_SENSE:
->                 wacom_wac->hid_data.sense_state =3D value;
-> @@ -2588,10 +2612,29 @@ static void wacom_wac_pen_event(struct hid_device=
- *hdev, struct hid_field *field
->                 return;
->
->         /* send pen events only when the pen is in range */
-> -       if (wacom_wac->hid_data.inrange_state)
-> +       if (wacom_wac->hid_data.inrange_state) {
->                 input_event(input, usage->type, usage->code, value);
-> -       else if (wacom_wac->shared->stylus_in_proximity && !wacom_wac->hi=
-d_data.sense_state)
-> +               if (equivalent_usage =3D=3D HID_DG_TWIST) {
-> +                       /*
-> +                        * wacom_wac_pen_usage_mapping() double-maps
-> +                        * HID_DG_TWIST to both ABS_Z and ABS_TWIST, but
-> +                        * usage->type and usage->code can only hold one
-> +                        * mapping (ABS_TWIST). The input_event() above e=
-mits
-> +                        * ABS_TWIST using the un-offset HID value (zero =
-when
-> +                        * buttons are toward the top, -Y). Also report o=
-n
-> +                        * ABS_Z for backwards compatibility, shifted so =
-its
-> +                        * zero point is on the tablet's left (-X) as leg=
-acy
-> +                        * userspace expects.
-> +                        */
-> +                       value =3D wacom_offset_rotation(input, usage, val=
-ue, 1, 4);
-> +                       input_report_abs(input, ABS_Z, value);
-> +               }
-> +       } else if (wacom_wac->shared->stylus_in_proximity &&
-> +                  !wacom_wac->hid_data.sense_state) {
->                 input_event(input, usage->type, usage->code, 0);
-> +               if (equivalent_usage =3D=3D HID_DG_TWIST)
-> +                       input_report_abs(input, ABS_Z, 0);
-> +       }
->  }
->
->  static void wacom_wac_pen_pre_report(struct hid_device *hdev,
-> @@ -3807,6 +3850,7 @@ void wacom_setup_device_quirks(struct wacom *wacom)
->                 __clear_bit(BTN_TOOL_PENCIL, wacom_wac->pen_input->keybit=
-);
->                 __clear_bit(BTN_TOOL_AIRBRUSH, wacom_wac->pen_input->keyb=
-it);
->                 __clear_bit(ABS_Z, wacom_wac->pen_input->absbit);
-> +               __clear_bit(ABS_TWIST, wacom_wac->pen_input->absbit);
->                 __clear_bit(ABS_DISTANCE, wacom_wac->pen_input->absbit);
->                 __clear_bit(ABS_TILT_X, wacom_wac->pen_input->absbit);
->                 __clear_bit(ABS_TILT_Y, wacom_wac->pen_input->absbit);
-> @@ -3889,6 +3933,8 @@ int wacom_setup_pen_input_capabilities(struct input=
-_dev *input_dev,
->         case CINTIQ_COMPANION_2:
->                 input_set_abs_params(input_dev, ABS_Z, -900, 899, 0, 0);
->                 input_abs_set_res(input_dev, ABS_Z, 287);
-> +               input_set_abs_params(input_dev, ABS_TWIST, -900, 899, 0, =
-0);
-> +               input_abs_set_res(input_dev, ABS_TWIST, 287);
->                 wacom_setup_cintiq(wacom_wac);
->                 break;
->
-> @@ -3901,6 +3947,8 @@ int wacom_setup_pen_input_capabilities(struct input=
-_dev *input_dev,
->         case INTUOS4S:
->                 input_set_abs_params(input_dev, ABS_Z, -900, 899, 0, 0);
->                 input_abs_set_res(input_dev, ABS_Z, 287);
-> +               input_set_abs_params(input_dev, ABS_TWIST, -900, 899, 0, =
-0);
-> +               input_abs_set_res(input_dev, ABS_TWIST, 287);
->                 fallthrough;
->
->         case INTUOS:
-> @@ -3921,6 +3969,8 @@ int wacom_setup_pen_input_capabilities(struct input=
-_dev *input_dev,
->
->                 input_set_abs_params(input_dev, ABS_Z, -900, 899, 0, 0);
->                 input_abs_set_res(input_dev, ABS_Z, 287);
-> +               input_set_abs_params(input_dev, ABS_TWIST, -900, 899, 0, =
-0);
-> +               input_abs_set_res(input_dev, ABS_TWIST, 287);
->
->                 wacom_setup_intuos(wacom_wac);
->                 break;
-> --
-> 2.56.1.911.g883d8bcb20-goog
->
