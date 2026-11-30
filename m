@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048756;
-	b=bA8P7Bxop+fJnqztn8EBeYjwfsQ4HIJNAbza2OTI9eprzCKFpZ4l0sNjb4EOl+9dFMJp
-	 R41WB5djQJ4AckTgBVMwqQx3uYRX9m3zoT74UHfFOFXcqcWkjQxNS8nC8cqKutBVbqCM5
-	 zwvhb4/GFicTfmS7/xKz5YB5bz0mAojpQ9feM5+7CrKEUw4fWdQ1O4h3qBLzy8Cjr8ag+
-	 xUooBbbTQHdrQsclppzc1S6Rili9HSb+KyA9/jX12fikDVfWhv0BLJoR1GFyq+yc9DTUW
-	 FH6TjPN/+hr5oFsLaAkWHVTsO5DBMOKO1IoVFBxqG5rNFAcRhfkAdAjhfJcQ2YeIkBA==
+	t=1796048769;
+	b=2UliV2avFUfgpR++411JmbPLhxLUkMCICBQLcnTJC2khLk5JONqL7f6+tgYlSz+oSb7Y
+	 pK5afK4XezcGWAEF8YYLeFwo61/CPWgp0rdhSIYFp8WNy131FOsCOlyEGLk8qVr4CfmDI
+	 ojDE9lyHm0C7z52MWYI1E+IR4xJlEsQ/2Z4Q+90Gnl8dMgh8cnt3wKFdV+AYClQpM9RRj
+	 ALcHaAUD21BpH5ik9KzW/9Dzs1Tndxa1ZVFztT5/pczfMGEekE2IN1GqM/a1k80FPnIeV
+	 aDlPrz0xug2KrGT/IhiT5mtY8o3RY64JNoEL37FGezE26ACV5NZLoLybutTifm4PAng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048769;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=itEt2+enuA61rTVezm8Ipt7FQlKdHA7QzwuyAetvBWM=;
-	b=VZICWPWYSImGFX4e00MbNH5kqEPIM4SSSWF3RB52g34L8ssAkh2PCOZz+U5a+UxY6Ck4
-	 YMcwCclDj5kbiXuJNvVkpFxo9QnkH3E+/pcQOUpwUhbMADsa3SEXS8aZKFDXVrYrTuZ1t
-	 lFX2XSkhRXM2exJgzP3OQVs+iIHhD3CpjFcnRf7K6slDQvjlnwcxGuLn27Lo+tTOzfwvS
-	 2Bg8vGbi5f+aQKQlNDXbCgnng5dEFbwVZHjMB663P10YRGxTW9MFMgk9d8UVI8+wMF0T8
-	 AKozcYTDpP5xjA3bwSnTKszgjgYCp2SsQLf+p9Ukhx9t3m5/x6wu60EQfGFBj8BiWuw==
+	bh=CB0eUFA2nAMzWP0CiLGTNNPEPlbN1wMPME3IgAk8wKE=;
+	b=m01N2dORrGJnX5z15HIdtDhE7mO+jdbvE/OkEEm8w5YgnKMQxsxUEP69SxnD4nkdjHq1
+	 XtMNWi/6KuehHLRvvBDMxzW2Lzh+uWtv6pfAvlfhGZ+PiIC7dqQ731U6O3EC78+LaJoOF
+	 luJBb4SB3w36GPz17jzORG8dwaW/reEERLeRInuVTLXc7o+EMts1Pg8an48IcKh8eHDh6
+	 H6C2ggbqJtuw0z2jsBl0u2eRqYdbeq1EJIsQXOUpWZVrsCTXEqhZ+71JNx0Lv2Ait+jGX
+	 xqgZEmAZTM0tlQEUmuDoUK2Nw3BkaY4sLrCGN+fea2Lp9zPkHEHztkyOCG5AmMREX4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vk5K41na;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Xuy/WyC5";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE944606A329;
-	Mon, 30 Nov 2026 14:25:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE944606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB1A6606A332;
+	Mon, 30 Nov 2026 14:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1A6606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vk5K41na
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Xuy/WyC5
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7EB451650;
-	Mon, 30 Nov 2026 06:25:52 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8FB1E1655;
+	Mon, 30 Nov 2026 06:26:05 -0800 (PST)
 Received: from e122027.arm.com (unknown [10.57.63.145])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A57503F7D8;
-	Mon, 30 Nov 2026 06:25:49 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 53C753F7D8;
+	Mon, 30 Nov 2026 06:26:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796048755; bh=brK+22tLl+zKGJrFnL0cZr7+Ckej2cRNJgK7CFTtQT8=;
+	t=1796048768; bh=AtrJG2iBc4Kqj2rUFOyn+3ANFjF1OxSofoMZFptjJRM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vk5K41naHNNCvHZin7xHTqt7WZKn74Na67JAIpzjB5wG7AiPId5Cpz1HT6p0gubTl
-	 7FzXhLoBrmXABhdMre7vfxeU3W81ZExPo2qnBPZdOnQuCA2+5B0PMozp6wNujk+m1e
-	 esoVLoL6fA7I5YM3Ddz6n9RG+Kf9WGg4o7VSj/Fc=
+	b=Xuy/WyC5g5flhhn0RzX4zMhq+v3VNPJJUwXRSQiEPF7UmLz6edrqh9X+B4lWfogrZ
+	 2zl8xaaXeQLKtccFsBKcbxrMxsjCQ/BysNb0DsX/dMpfyMgjGWn7EX2+zJmCRCHiQr
+	 4fLvs0EUYYyIXzcSbn2DlUlFquh9vBNafcejWIyo=
 From: Steven Price <steven.price@arm.com>
 To: kvm@vger.kernel.org,
 	kvmarm@lists.linux.dev
-Cc: Steven Price <steven.price@arm.com>,
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Marc Zyngier <maz@kernel.org>,
 	Will Deacon <will@kernel.org>,
 	James Morse <james.morse@arm.com>,
 	Oliver Upton <oliver.upton@linux.dev>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Zenghui Yu <yuzenghui@huawei.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
@@ -70,10 +69,11 @@ Cc: Steven Price <steven.price@arm.com>,
 	WeiLin.Chang@arm.com,
 	Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	Kohei Enju <enju.kohei@fujitsu.com>,
-	Ackerley Tng <ackerleytng@google.com>
-Subject: [PATCH v5 01/11] KVM: arm64: guest_memfd: Drop mmap requirement for memslots
-Date: Mon, 30 Nov 2026 14:25:22 +0000
-Message-ID: <20261130142534.219108-2-steven.price@arm.com>
+	Steven Price <steven.price@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Subject: [PATCH v5 03/11] KVM: arm64: Pass range filter to stage2_unmap_range
+Date: Mon, 30 Nov 2026 14:25:24 +0000
+Message-ID: <20261130142534.219108-4-steven.price@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130142534.219108-1-steven.price@arm.com>
 References: <20261130142534.219108-1-steven.price@arm.com>
@@ -88,47 +88,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Arm64 rejects guest_memfd-backed memslots unless generic KVM marks
-them KVM_MEMSLOT_GMEM_ONLY. Without in-place conversion, that flag is
-set for mmap-capable guest_memfd files, reflecting the original arm64
-requirement for userspace-mappable backing.
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Realm VMs also need to bind private-only guest_memfd files, which do
-not support mmap. Their fault path obtains PFNs directly from
-guest_memfd through kvm_gmem_get_pfn(), without a userspace mapping.
-Remove the memslot restriction so these files can be used by Realms.
-Userspace remains responsible for supplying backing for shared IPAs.
+With the introduction of private memory support, we need to
+handle invalidation requests with filters for a given type.
+Pass the range filter down to the stage-2 unmap operation.
 
-Suggested-by: Ackerley Tng <ackerleytng@google.com>
-Fixes: 32e200bd6e44 ("KVM: arm64: Enable support for guest_memfd backed memory")
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Steven Price <steven.price@arm.com>
-
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
-Changes since v4:
-- Remove the arm64 memslot check that requires mmap-capable guest_memfd;
-  Realms can use private-only guest_memfd backing.
----
- arch/arm64/kvm/mmu.c | 7 -------
- 1 file changed, 7 deletions(-)
+ arch/arm64/include/asm/kvm_host.h |  4 +++-
+ arch/arm64/kvm/mmu.c              | 31 +++++++++++++++++++++++--------
+ 2 files changed, 26 insertions(+), 9 deletions(-)
 
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 8438251e1d1b..9d6258b213d1 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -233,6 +233,7 @@ struct kvm_vcpu_ops {
+ };
+ 
+ struct kvm_gfn_range;
++enum kvm_gfn_range_filter;
+ struct kvm_s2_fault_desc;
+ 
+ struct kvm_vm_s2_ops {
+@@ -243,7 +244,8 @@ struct kvm_vm_s2_ops {
+ 					  u64 nr_pages);
+ 	void (*vm_stage2_unmap_range)(struct kvm_s2_mmu *mmu,
+ 				      phys_addr_t start, u64 size,
+-				      bool may_block);
++				      bool may_block,
++				      enum kvm_gfn_range_filter filter);
+ 	int (*vm_mem_abort)(const struct kvm_s2_fault_desc *s2fd);
+ };
+ 
 diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..40e6159f4aed 100644
+index 2b57f8b1b21d..ea6d70fc8846 100644
 --- a/arch/arm64/kvm/mmu.c
 +++ b/arch/arm64/kvm/mmu.c
-@@ -2838,13 +2838,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
- 	if ((new->base_gfn + new->npages) > (kvm_phys_size(&kvm->arch.mmu) >> PAGE_SHIFT))
- 		return -EFAULT;
+@@ -324,7 +324,8 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt,
  
--	/*
--	 * Only support guest_memfd backed memslots with mappable memory, since
--	 * there aren't any CoCo VMs that support only private memory on arm64.
--	 */
--	if (kvm_slot_has_gmem(new) && !kvm_memslot_is_gmem_only(new))
--		return -EINVAL;
--
- 	/* guest_memfd is incompatible with MTE. */
- 	if (kvm_slot_has_gmem(new) && kvm_has_mte(kvm))
- 		return -EINVAL;
+ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 				      phys_addr_t start,
+-				      u64 size, bool may_block)
++				      u64 size, bool may_block,
++				      enum kvm_gfn_range_filter filter)
+ {
+ 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 	int (*fn)(struct kvm_pgtable *, u64, u64);
+@@ -339,14 +340,16 @@ static void kvm_vm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 
+ static void pkvm_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+ 				    phys_addr_t start,
+-				    u64 size, bool may_block)
++				    u64 size, bool may_block,
++				    enum kvm_gfn_range_filter filter)
+ {
+ 	WARN_ON(stage2_apply_range(mmu, start, start + size,
+ 				   pkvm_pgtable_stage2_unmap, may_block));
+ }
+ 
+ static void no_stage2_unmap_range(struct kvm_s2_mmu *mmu,
+-				  phys_addr_t start, u64 size, bool may_block)
++				  phys_addr_t start, u64 size, bool may_block,
++				  enum kvm_gfn_range_filter filter)
+ {
+ }
+ 
+@@ -388,25 +391,36 @@ static int kvm_pgtable_stage2_unmap_tracked(struct kvm_pgtable *pgt, u64 addr, u
+ }
+ 
+ /**
+- * kvm_stage2_unmap_range -- Clear stage2 page table entries to unmap a range
++ * kvm_stage2_unmap_range_filter -- Clear stage2 page table entries to unmap a
++ * range
+  * @mmu:   The KVM stage-2 MMU pointer
+  * @start: The intermediate physical base address of the range to unmap
+  * @size:  The size of the area to unmap
+  * @may_block: Whether or not we are permitted to block
++ * @filter: Filter for the ipa range (private and/or shared)
+  *
+  * Clear a range of stage-2 mappings, lowering the various ref-counts.  Must
+  * be called while holding mmu_lock otherwise another faulting VCPU may
+  * come in and mess with things behind our backs.
+  */
+-void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
+-			    u64 size, bool may_block)
++static void kvm_stage2_unmap_range_filter(struct kvm_s2_mmu *mmu, phys_addr_t start,
++					  u64 size, bool may_block,
++					  enum kvm_gfn_range_filter filter)
+ {
+ 	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+ 
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 	WARN_ON(size & ~PAGE_MASK);
+ 
+-	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size, may_block);
++	kvm->arch.vm_s2_ops->vm_stage2_unmap_range(mmu, start, size,
++						   may_block, filter);
++}
++
++void kvm_stage2_unmap_range(struct kvm_s2_mmu *mmu, phys_addr_t start,
++			    u64 size, bool may_block)
++{
++	kvm_stage2_unmap_range_filter(mmu, start, size, may_block,
++				      KVM_FILTER_PRIVATE | KVM_FILTER_SHARED);
+ }
+ 
+ void kvm_stage2_flush_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t end)
+@@ -2597,7 +2611,8 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	if (!kvm->arch.mmu.pgt)
+ 		return false;
+ 
+-	kvm_stage2_unmap_range(&kvm->arch.mmu, gpa, size, may_block);
++	kvm_stage2_unmap_range_filter(&kvm->arch.mmu, gpa, size, may_block,
++				      range->attr_filter);
+ 	kvm_nested_unmap_cipa_range(kvm, gpa, size, may_block);
+ 
+ 	return false;
 -- 
 2.43.0
 
