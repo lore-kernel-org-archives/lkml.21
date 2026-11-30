@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056869;
-	b=sNvb4akcHJvX0WCHaAjNHPPqomjw2YxGDApP62lu0Cg1tfWT1TklaHagtvY9zduj5c1f
-	 /jhWMsKh3c/VC4ensL00Gj5fTyMhi/Y7eb2GK2ix7o9VtlaMfCqI95/f5eSLOHinIt7us
-	 PXDnwAKOLDdz+y+NGPysHSS8M0TupYo8LyWMh9Sn5PFgwP2xGqASQ3NXcxgRrgIUDaMiO
-	 3DdhZPVFnlAM8HOh8/IA7bnBHqesOjy5DbLQmp1QE91tSeXGlgHMwjbiGi5AFtdurlcRa
-	 +ZwOLSiWLpoOM6RkGA/EDS+ugv0aEVN3ud0aitPcfD4mTnYAzzhYzUQbnmhcnHu4LMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056869;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
-	b=auaVLF0abdhYwViPbY7vHzoBStJWcj9vbWhagGE1R1rbSvtDkZigcrBd497/YwwlfbAR
-	 FHwZZhKVxPnLW77rxwjiiM0MSD3KjAMy286MXPDgmGAxCJY+Bk/O6CjVdGbGiB5LHGiFZ
-	 s9+gsnWyuGBD4tmEbmMRcCDyFFehzO+64ztdiOSotx0IvHobVJNHvDSihzqWC951CxTg9
-	 h/hAcOcejpRu6GTQVfufRxJ/gfLbH1O5X2+gBjf0fQ26/3idX49n1jL56fgpzHi3U999Q
-	 PIouHELfd8rOSR5NjR9n+8pZRBPkuFf63ST6B8awQhO7QSLrfkFWS0T+Ov0LiqIUxDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796056886;
+	b=PGF+JUafGYHtQ9cQT3FVftu4noQbKipnwKSLNVtSESEQENqNm7BSfKWN/fXsKjgwRv0D
+	 /BQRM+0OZJgdPyjEiTIHE/oPNUl9RyNaEFiCfq1S9i8ukHMRv1XJfguE/vZ7Ra7m5hs1H
+	 ETg9gG2K4VhuA9A2k57lv+GE1685hUQPuMJslDtOXKyagDix6rg+87VupWMtdXLd/UyiA
+	 cMzXLqcP7BLQ90Su+yD9bEqK0xmQf57iir6yJa2xX1qESrxG1ymEhRaK4LhfPtnKK4hhN
+	 rhBQC4PZdnhVeQJaGrxNkRt7MucpsTeYEHVEcSXo5AqYTpY3qlFXyZBDr7UhIZ93HFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056886;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
+	b=ROymxzimB00QxbCYfaA+ta0L6q870nQazCxTnUv67xQm9W5+N6g7YtZYuFD2j92KVwMZ
+	 LH+Yr4jNX0DJciiYdqe6RUdJ6BQx0LdK2Yfbqy7hcdSATzQ0ZeQghVfrn9xAQobSvmCes
+	 fjQNcR7qS0dud6evRfrepJxv6bV/7Rj9ffxFOgGSeNa12fy6BqcNfidyMVFBc1EELZcUV
+	 w8uEQlA1ezxnQXZd0q6HOj/Cd89nmTkBWdQLOJxvgjbCxPN2XTYdRiHcJbTshlnlAD8CU
+	 fEIupgo7fED4e2hDAgG1BJso7+UP+ohxtt+T8x7dMzGTJSHHa8WJijxZRaopv3zAjPg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6yXbiTA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23E3606A31C;
-	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19DA606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:41:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19DA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGi4r1R3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD6A1F00896;
-	Mon, 30 Nov 2026 16:41:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056869;
-	bh=wQ7o0B80xooN6itfLJpHeS+2PRk1o7F321ACdLFLueY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MGi4r1R3HWwQ+gipP3de2O/per2xFFbhCCZklrw55xuEiF7UgcuHCsu150JnNCwwN
-	 yXrYKhz/TA6d1a6PIWGDtvf5ecKXSmFjvd3H4dR4G3fHiI9icLtdcHw5+umJCxvyxz
-	 cc4qTALYvddLnvPw4FDhYy1D0S6vsIOXKA9jwBi1xfkzV8wFJgttHiUnQNND3D36zj
-	 b/W4ENUFtlFBR8RfYKIoAhyrMHFsU6+x76SLrJIninBfFmYChQcriL/FFYN50ul+5W
-	 KEFSzuR+Bw9yjQ+jKR8N1txNEd5vsV0By8RTj6OuTflym6FxConpuqN5GjzhUAxCXk
-	 TaLVZGCodLxsw==
-Date: Mon, 30 Nov 2026 10:41:06 -0600
-From: Rob Herring <robh@kernel.org>
-To: Prakriti Sharma <Prakriti.Sharma@synopsys.com>
-Cc: Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org,
-	Siddhant Kumar <Siddhant.Kumar@synopsys.com>,
-	Jose Abreu <Jose.Abreu@synopsys.com>,
-	Nelson Costa <Nelson.Costa@synopsys.com>
-Subject: Re: [PATCH v2 1/5] spi: dt-bindings: snps,dwc-ssi-2.02a: Add DWC SSI
- v2.02a controller binding
-Message-ID: <20261130164106.GA872464-robh@kernel.org>
-References: <cover.1795683279.git.prakriti@synopsys.com>
- <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6yXbiTA
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6ddea4b8ec9so242016eaf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:41:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796056885; cv=none;
+        d=google.com; s=arc-20260327;
+        b=j5UndJzESxu2pccFCF+55a6XJS9C3GbIot8Lv3W86QQg9GmpLXMYF9+e4iyPhcMJco
+         zSucvqZe7i5N4RV1jx94IHfAwrK/gNv7pjk4UBUla3OnROO8ILGt3gaBL9B+g6vx1Mwx
+         vJ+grE91Ms19cdpnx1vQemDCaC5L8OzW+lP7CEbWttk+yU+/aIrbozhaaRzz3WlwH+la
+         90DwW0vOkQ5cvCh2e/XkKJNK4cuJ38HThnmhgtOA/47nDnu8WURna1IKbb/YsdtfIeil
+         KEDlC58JPNfOIE5qh/K6J4hTXZ2pMeNI71rtin1uJ9Weynd0sR43Bl+4xYur5CvvVlSu
+         4WBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
+        fh=s29UVXCFKHCFaewLiImkWyN1bmruEKI5k/rupBZcrMM=;
+        b=jju2I8+kM8EFly4QDlhcTZ1mNSlXOrqjeu7kRXc1mt1SwQWTCuBU8sxSyeFzZJflG8
+         32MCa6ZbIXc7kaih/tvihfq3jHNmf5EKC1y8kuF7pGlGbSfoKrJIxGLvpA+2n1YeuGsU
+         0ytXMtKe/1Lo2SKrXJ/ER4765UTanLvckTtE8GNb7CQQlrVYTkSU/kd8dM3/y4hPMxxO
+         hLoauPbwkj1HFAEJltG3sSGC2/yrlbT97Wp71Pwl3783FmECo42Fpv5bUuKB921vJ4eo
+         9WllJVGk5itKM+eJkSJwQ1wtFfeip6w9r239ztHhj5E/Hb78ZqvWWmB+J+2t4UBL4YtR
+         MaJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796056885; x=1796661685; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
+        b=u6yXbiTAvjUNz7qyQaBaJx7dMOz+oXZdnTJX2nHJj/jGJWL8EjPUm7VM5bs0fcoz21
+         tC2nuKqqq+lN0jgSo0sTPLmx5U4MTGq3ZQOG25B5px3FJRdWBMkQzvJaEzr16sfuugfH
+         RxUQNc2uxV+fj6THtqNsJ16tM1fQA5q5wf1FQ2nd9DbnVyDV0MShFTgr6A67/uL4cOGr
+         56OLShanOtPW2p63ecWKxtksPr+a+6vL7pBpHxa2vMDf2XPyMYPqqOuBSzNL8ZCfC7dB
+         CmL9wsLJHxWkBvk1aVjlgWiyS0BrFn4zMyeQp/BT0wI4y/1bRwWie2LVi7DuTiHXWQtn
+         XcAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056885; x=1796661685;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
+        b=EFHvPWCSTANYn0nUAaYSyP1kyCUGgya9mciDC0c+XFwR10e2irbHAxRqrzbuRtYJSh
+         O7oGbJuAUwNeRIxqsGqU1dhmBzaAQZtCRHw3EwT1pG6u2Z1xLXm34kzwlYIystSt4Emo
+         6Zjav251D9/AjcskLkrE1iDJ30bj5xFONWIu0W47JNLDbg7QlhyUTSqkmwfbrx4kNXJo
+         LPF5fwtO4m0oHwn8EY16+lrn5MnN8uxwrhdZ2kgZSuFh1Ac1547R/DQr8hb+GTyVxmPo
+         9gDNt0gu82r0My+c387H7iR+MfCd/xYdpeGti35LRdfKs+sTHQCCjPRc8uHfCCdoaZpM
+         LI7g==
+X-Forwarded-Encrypted: i=1; AL+hErEKOov5ITpfrmnWk1RvY8qTO+zL9kad93mNcFWHf+Ov/no1KJFw/wSCa+DsWAbEtlVOoczDF19WJ9S7lQQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9sKD+0IBJCtx4Fm8peBzq5x02duSm1SYBHIvI2dTiYgeguMZNe
+	9hTrnU/2QhAKFuZS8sQSbnUdorn3esqUea1X/4duy9kyrSMuDRXyrWtMyN1hi/ZNthDpopsuWCL
+	o8TJLW+/Vd9mIFaoNfSR2Ud7I1ImspD8=
+X-Gm-Gg: AZFdTZc62x/T/f30CLMYdnxopPNcSIQl3iKcnNhNEtdZTrP4SMSoYcNlBdsv9o1pMjs
+	zTF9yLRJ326joSy6ceZ2iVIPcQmshmLx3x7fvOF914SmJIIWI6DAhu89FoGlbzQ6dAWb/LJAtJU
+	5gqOoiOc17FdmzfvnKu2OiZtjnbc/ekaKMy37IQatmj0znhJAcsfzcI7X06BT88fP7s0Q9XNQCD
+	+ncJhuXCJFt/l13B6y2YK3kT2fp8lLpWsSJEaJzX1UGq5NVdvkHEM8nehiFfJiDYWVjqRYVvVZ4
+	dhrZGvY/ySa5qvrPwrC5FpE7sXsn2TaKutCB5uJwmz70Yr/Am7TAGXTmiwnrgDzuObPJi5cfPKf
+	z3yfmG1TKRgoDQsg0ddYclxxz2GFBldpIbJvfLhUrZ2bXrlanWpFLP/AJn68YKAnOlzNrrSWGgH
+	9mfyJVhTBdupEzxwFymYlj2o9LwWFHvRuP0ZF2zfABnh3Fz+t25Xt8NBCu6Zw=
+X-Received: by 2002:a05:6820:a781:20b0:71a:ed80:f0 with SMTP id
+ 006d021491bc7-71b393836f1mr29988570eaf.2.1796056884521; Mon, 30 Nov 2026
+ 08:41:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,221 +105,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ba68924289d632fd49c4e1a42459e3a426edfd2b.1795683279.git.prakriti@synopsys.com>
+References: <e6531502-2a60-48bb-b15c-a442b083fa62@gmail.com>
+In-Reply-To: <e6531502-2a60-48bb-b15c-a442b083fa62@gmail.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Mon, 30 Nov 2026 11:41:12 -0500
+X-Gm-Features: Aa3M54p5G28oDqw1NG66NwtK_A8BZ5LR3Tyc0fK4ltN7MmSDEiZwVPozJEUab2k
+Message-ID: <CADnq5_NPt_0zPPvDcp4xzTojc7CF2cz263hHbaZg1UMdwC6Gkw@mail.gmail.com>
+Subject: Re: [PATCH v5 2/3] drm/amd/display: unlock secondary tile on Apple
+ 4K/5K iMac panels
+To: Richard Lane <richardlanedev@gmail.com>
+Cc: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+	Rodrigo Siqueira <siqueira@igalia.com>, Mario Limonciello <mario.limonciello@amd.com>, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 08:09:35AM +0530, Prakriti Sharma wrote:
-> From: Siddhant Kumar <sidkumar@synopsys.com>
-> 
-> Add the Device Tree binding for the Synopsys DesignWare SSI Gen2
-> (DWC_ssi v2.02a) SPI controller to enable support for this hardware.
-> Describe the MMIO register region, the optional XIP memory-mapped region,
-> interrupt topology, and properties for XIP, continuous read, and prefetch
-> modes to guide SoC integrators and driver authors in describing hardware
-> properly in Device Tree.
-> 
-> This binding is required to support systems integrating the DWC SSI v2.02a
-> controller, which features per-chip-select register banks and advanced SPI
-> modes.
-> 
-> Signed-off-by: Prakriti Sharma <prakriti@synopsys.com>
-> Signed-off-by: Siddhant Kumar <sidkumar@synopsys.com>
+Acked and applied.  Thanks!
+
+Alex
+
+On Mon, Nov 30, 2026 at 8:44=E2=80=AFAM Richard Lane <richardlanedev@gmail.=
+com> wrote:
+>
+> Apple 21.5" 4K (iMac18,2, iMac19,2) and 27" 5K (iMac15,1, iMac17,1,
+> iMac18,3, Polaris-based iMac19,1) Retina iMacs expose their internal
+> panel as a 2x1 tiled display over an eDP root link and a secondary DP
+> link. At boot, the panel TCON operates in single-pipe mode and holds the
+> secondary DP link's HPD line low until unlocked via DPCD registers.
+>
+> Enable native tiled detection and link training for DCE < 12 Apple 4K/5K
+> Retina iMac panels:
+> - Latch the root eDP link via DPCD 0x4F1 prior to reading its EDID in
+>   dm_helpers_read_local_edid() on Apple hardware (DCE < 12) so the
+>   TCON exposes its full DisplayID tile properties even when Apple and
+>   OpenCore Legacy Patcher (OCLP) EFI folders are absent.
+> - Point the secondary DP dc_link to the root eDP dc_link
+>   (apple_imac_peer) during EDID quirk matching on DCE < 12 iMac15,1
+>   (AE01/02), iMac17,1 (AE05/06), iMac18,3 (AE11/12), iMac18,2/19,2
+>   (AE19/1A), and Polaris-based iMac19,1 (AE25/26). Match both single
+>   and tiled IDs while checking connector_signal =3D=3D SIGNAL_TYPE_EDP so
+>   only the root link sets the peer. DCE >=3D 12 support for Vega-based
+>   iMac19,1/19,2, iMacPro1,1, and iMac20,x is documented as TODO.
+> - Latch the secondary tile via DPCD 0x4F1  on the root eDP link when
+>   probing the secondary link, allowing the secondary link to read its
+>   EDID and populate DRM's DisplayID tile properties (has_tile,
+>   tile_group, and tile_is_single_monitor).
+> - Write the 3-byte Boot Camp source table (0x04, 0x1d, 0x03) to DPCD
+>   0x310 in dpcd_set_source_specific_data() to unlock the secondary tile.
+> - Unlatch both tiles (0x4F1) and clear DP_SOURCE_TABLE_REVISION (0x310)
+>   and DP_EDP_CONFIGURATION_SET (0x10A) in amdgpu_dm_apple_imac_unlatch()
+>   during dm_suspend() so the TCON returns to single-pipe mode for the
+>   EFI boot screen across reboots.
+>
+> Signed-off-by: Richard Lane <richardlanedev@gmail.com>
 > ---
->  .../bindings/spi/snps,dwc-ssi-2.02a.yaml      | 191 ++++++++++++++++++
->  MAINTAINERS                                   |   7 +
->  2 files changed, 198 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-> new file mode 100644
-> index 000000000000..7294c9b2694b
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/spi/snps,dwc-ssi-2.02a.yaml
-> @@ -0,0 +1,191 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/spi/snps,dwc-ssi-2.02a.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 19 ++++++++++
+>  .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 35 +++++++++++++++++++
+>  drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
+>  .../drm/amd/display/dc/link/link_detection.c  |  5 +++
+>  .../dc/link/protocols/link_dp_capability.c    |  4 +++
+>  5 files changed, 64 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index 3d2201285888..6275a585593c 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> @@ -1610,6 +1610,23 @@ STATIC_IFN_KUNIT void dm_destroy_cached_state(stru=
+ct amdgpu_device *adev)
+>  }
+>  EXPORT_IF_KUNIT(dm_destroy_cached_state);
+>
+> +static void amdgpu_dm_apple_imac_unlatch(struct dc *dc)
+> +{
+> +       const u8 zeros[3] =3D { 0 };
 > +
-> +title: Synopsys DesignWare SSI Gen2 SPI Controller
+> +       for (int i =3D 0; i < dc->link_count; i++) {
+> +               struct dc_link *link =3D dc->links[i];
 > +
-> +maintainers:
-> +  - Siddhant Kumar <sidkumar@synopsys.com>
-> +  - Prakriti Sharma <prakriti@synopsys.com>
+> +               if (link->apple_imac_peer) {
+> +                       core_link_write_dpcd(link, DP_SOURCE_TABLE_REVISI=
+ON, zeros, 3);
+> +                       core_link_write_dpcd(link, DP_EDP_CONFIGURATION_S=
+ET, zeros, 1);
+> +                       core_link_write_dpcd(link, 0x4F1, zeros, 1);
+> +                       core_link_write_dpcd(link->apple_imac_peer, 0x4F1=
+, zeros, 1);
+> +                       break;
+> +               }
+> +       }
+> +}
 > +
-> +description: |
-
-No need for '|' here.
-
-> +  The Synopsys DesignWare SSI Gen2 (DWC_ssi v2.02a) is an enhanced SPI
-> +  controller featuring per-chip-select register banks, dedicated CS control,
-> +  and support for Standard/Dual/Quad/Octal SPI modes with DDR capability.
+>  static int dm_suspend(struct amdgpu_ip_block *ip_block)
+>  {
+>         struct amdgpu_device *adev =3D ip_block->adev;
+> @@ -1677,6 +1694,8 @@ static int dm_suspend(struct amdgpu_ip_block *ip_bl=
+ock)
+>
+>         amdgpu_dm_hpd_rx_irq_work_suspend(dm);
+>
+> +       amdgpu_dm_apple_imac_unlatch(dm->dc);
 > +
-> +properties:
-> +  compatible:
-> +    const: snps,dwc-ssi-2.02a
-
-Is that the only version of the IP?
-
-We generally don't allow only a IP compatible because there are 
-typically SoC specific quirks. If there's no SoC (or some FPGA 
-validation platform?) yet, you can do something like:
-
-compatible:
-  items:
-    - not: {}
-    - const: snps,dwc-ssi-2.02a
-
+>         dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D3);
+>
+>         if (dm->dc->caps.ips_support && adev->in_s0ix)
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/=
+drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+> index 6192c0f6086d..0863628c9d67 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+> @@ -29,6 +29,7 @@
+>  #include <linux/string.h>
+>  #include <linux/acpi.h>
+>  #include <linux/i2c.h>
+> +#include <linux/dmi.h>
+>
+>  #include <drm/drm_atomic.h>
+>  #include <drm/drm_probe_helper.h>
+> @@ -173,6 +174,31 @@ STATIC_IFN_KUNIT void apply_edid_quirks(struct dc_li=
+nk *link, struct edid *edid,
+>                 drm_dbg_driver(dev, "Force FreeSync min to 60 Hz on panel=
+ id %X\n", panel_id);
+>                 edid_caps->panel_patch.force_freesync_min_hz =3D 60;
+>                 break;
+> +       /*
+> +        * Workaround for Apple 21.5" 4K and 27" 5K iMac 2x1 tiled panels
+> +        * (eDP root + secondary DP). Point secondary->apple_imac_peer to=
+ root
+> +        * so detection/suspend can latch/unlatch the TCON via DPCD; matc=
+h both
+> +        * single/tiled IDs and gate on eDP so only root sets the peer.
+> +        * IDs (Single/Tiled): iMac15,1 (AE01/02), iMac17,1 (AE05/06),
+> +        * iMac18,3 (AE11/12), iMac18,2/19,2 (AE19/1A), iMac19,1 (AE25/26=
+);
+> +        * TODO (DCE >=3D 12): iMac19,1/19,2 Vega, iMacPro1,1 (AE1D/1E),
+> +        * iMac20,x (AE31/32, AE35/36).
+> +        */
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE01):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE02):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE05):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE06):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE11):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE12):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE19):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE1A):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE25):
+> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE26):
+> +               if (link->connector_signal =3D=3D SIGNAL_TYPE_EDP &&
+> +                   link->ctx->dce_version < DCE_VERSION_12_0 &&
+> +                   (link->link_index ^ 1) < link->dc->link_count)
+> +                       link->dc->links[link->link_index ^ 1]->apple_imac=
+_peer =3D link;
+> +               break;
+>         default:
+>                 return;
+>         }
+> @@ -1299,6 +1325,15 @@ enum dc_edid_status dm_helpers_read_local_edid(
+>         if (link->dc->hwss.prepare_ddc)
+>                 link->dc->hwss.prepare_ddc(link);
+>
+> +       if (link->connector_signal =3D=3D SIGNAL_TYPE_EDP &&
+> +           link->ctx->dce_version < DCE_VERSION_12_0 &&
+> +           dmi_match(DMI_SYS_VENDOR, "Apple Inc.")) {
+> +               const char *product =3D dmi_get_system_info(DMI_PRODUCT_N=
+AME);
 > +
-> +  reg:
-> +    minItems: 1
-> +    items:
-> +      - description: SSI controller register space
-> +      - description: XIP memory-mapped window for direct flash access
+> +               if (product && str_has_prefix(product, "iMac"))
+> +                       dm_helpers_dp_write_dpcd(ctx, link, 0x4F1, &(cons=
+t uint8_t){1}, 1);
+> +       }
 > +
-> +  reg-names:
-> +    minItems: 1
-> +    items:
-> +      - const: ssi_base
-> +      - const: xip_mem
+>         dm_helpers_wait_for_edid_ready(link, ddc);
+>
+>         /* some dongles read edid incorrectly the first time,
+> diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/di=
+splay/dc/dc.h
+> index 8471dcfe24fd..bd3857267331 100644
+> --- a/drivers/gpu/drm/amd/display/dc/dc.h
+> +++ b/drivers/gpu/drm/amd/display/dc/dc.h
+> @@ -2018,6 +2018,7 @@ struct dc_scratch_space {
+>         bool skip_implict_edp_power_control;
+>         bool forced_psr_active;
+>         enum backlight_control_type backlight_control_type;
+> +       struct dc_link *apple_imac_peer;
+>  };
+>
+>  struct dc {
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drive=
+rs/gpu/drm/amd/display/dc/link/link_detection.c
+> index 5b257f003f13..e89664b97419 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+> @@ -1651,6 +1651,11 @@ bool link_detect_connection_type(struct dc_link *l=
+ink, enum dc_connection_type *
+>                 }
+>         }
+>
+> +       if (*type =3D=3D dc_connection_none && link->apple_imac_peer) {
+> +               core_link_write_dpcd(link->apple_imac_peer, 0x4F1, &(cons=
+t uint8_t){1}, 1);
+> +               *type =3D dc_connection_single;
+> +       }
 > +
-> +  interrupts:
-> +    description: |
-
-Don't need '|'.
-
-> +      The DWC SSI Gen2 IP exposes per-source interrupt outputs alongside a
-> +      combined ssi_intr. SoC integrators may route either the combined line,
-> +      the individual lines, or any subset. Provide either a single combined
-> +      IRQ, or one entry per declared name in interrupt-names (matching order).
-> +    minItems: 1
-> +    maxItems: 4
+>         return true;
+>  }
+>
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capabi=
+lity.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
+> index c487c5b87dfd..74954702c5a9 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
+> @@ -1496,6 +1496,10 @@ void dpcd_set_source_specific_data(struct dc_link =
+*link)
+>                                 link->dc->vendor_signature.data.raw,
+>                                 sizeof(link->dc->vendor_signature.data.ra=
+w));
+>         }
 > +
-> +  interrupt-names:
-> +    description: |
-> +      Optional. Naming for each physical IRQ line when the SoC breaks the
-> +      controller's interrupt output into multiple wires. Each name is gated
-> +      by its corresponding ISR bit in the controller:
-> +        "rxf"  - RX FIFO threshold  (SSI_RXF_INTR, ISR.RXFI)
-> +        "txe"  - TX FIFO threshold  (SSI_TXE_INTR, ISR.TXEI)
-> +        "txaf" - TX FIFO almost full (ssi_txaf_intr, ISR.TXAFI)
-> +        "wsf"  - Write status fail   (spi_wr_status_fail_intr, ISR.SPIWSFI)
-> +      Omit this property if the SoC combines all sources onto one wire.
-> +    minItems: 1
-> +    maxItems: 4
-> +    items:
-> +      enum: [rxf, txe, txaf, wsf]
-
-I would assume it's either 1 combined or all 4 interrupts, so define the 
-order.
-
-items:
-  - const: rxf
-  - const: txe
-  - const: txaf
-  - const: wsf
-
-And drop minItems/maxItems.
-
-> +
-> +  clocks:
-> +    minItems: 1
-> +    items:
-> +      - description: SSI controller reference clock
-> +      - description: APB interface clock
-> +
-> +  clock-names:
-> +    minItems: 1
-> +    items:
-> +      - const: ssi_clk
-> +      - const: pclk
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  num-cs:
-> +    minimum: 1
-> +    maximum: 4
-> +    description:
-> +      Number of chip selects supported by the controller.
-> +
-> +  dmas:
-> +    items:
-> +      - description: TX DMA Channel
-> +      - description: RX DMA Channel
-> +
-> +  dma-names:
-> +    items:
-> +      - const: tx
-> +      - const: rx
-> +
-> +  rx-sample-delay-ns:
-> +    default: 0
-> +    description: |
-> +      Default value of the rx-sample-delay-ns property.
-> +      This value will be used if the property is not explicitly defined
-> +      for a SPI slave device.
-> +
-> +      SPI Rx sample delay offset, unit is nanoseconds.
-> +      The delay from the default sample time before the actual sample of the
-> +      rxd input signal occurs. The "rx_sample_delay" is an optional feature
-> +      of the designware controller, and the upper limit is also subject to
-> +      controller configuration.
-
-Drop. If this is needed, then it goes in the child nodes.
-
-> +
-> +  snps,xip-enabled:
-> +    type: boolean
-> +    description: |
-> +      Enable the controller XIP engine for memory-mapped flash access through
-> +      the second reg window (xip_mem). Requires that window to be described.
-
-This should be dropped. OS policy as sashiko points out. And you can 
-determine XIP capable by presence of the 2nd reg entry.
-
-> +
-> +  snps,xip-continuous-mode:
-> +    type: boolean
-> +    description: |
-> +      Set XIP_CTRL continuous-transfer mode so the controller omits the
-> +      command byte on subsequent sequential reads while CS stays asserted.
-> +      The attached flash must support continuous read (for example Fast Read
-> +      Quad I/O with mode bits). Requires snps,xip-enabled.
-
-That's a property of the flash, not the controller.
-
-> +
-> +  snps,xip-prefetch-mode:
-> +    type: boolean
-> +    description: |
-> +      Set XIP_CTRL hardware prefetch so the controller may fetch the next
-> +      line after a completed XIP access. Requires snps,xip-enabled.
-
-Why would you not want this always?
-
-> +
-> +patternProperties:
-> +  "^.*@[0-9a-f]+$":
-> +    type: object
-> +    $ref: spi-peripheral-props.yaml
-
-This is not how this schema is used. Drop.
-
-> +    additionalProperties: true
-> +
-> +    properties:
-> +      reg:
-> +        minimum: 0
-> +        maximum: 3
-> +
-> +      rx-sample-delay-ns:
-> +        description:
-> +          Per-device Rx sample delay override, in nanoseconds.
-
-This property is already supported in spi-peripheral-props.yaml, so no 
-need to define it again here.
-
-Rob
+> +       if (link->apple_imac_peer)
+> +               core_link_write_dpcd(link, DP_SOURCE_TABLE_REVISION,
+> +                                    (const uint8_t[]){0x04, 0x1d, 0x03},=
+ 3);
+>  }
+>
+>  void dpcd_write_cable_id_to_dprx(struct dc_link *link)
+> --
+> 2.55.0
