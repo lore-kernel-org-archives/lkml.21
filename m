@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030875;
-	b=KzwEOnoAcJLaduA+pbfQNzwnKfBY2rEpVgxWiBxaBy6hItqv/H9RmiWBxGp1wfiZupUV
-	 UrtgPl0y7tt7/syIA7lOU6023CZxUuLk/xsHs41lpiJD3EgiIFh0uPQYOrIEV1jP1tDtZ
-	 G8IK262XDoPhmMEkqL9KrrK04gpBFiASVXao5teBraycvUVK1TvGCrOMnXTpg/pUs+ItH
-	 F1v6wjcqxcCM2cuJk3cukKIP3j0LerhmHI9AehzAz7XQ6JrsV09j5JAZJ+rRXFi+RBjaO
-	 m97fBXyZsI7BD5roG15JNMm4ypqKJau0F9K1Pz7QH3Z6Qf/GBBQCXB+EXEjYsuWz6UQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030875;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=geXK8Gy7hjAVGNCvZIhquGkomN5djzEM6EhdRVSjs8Q=;
-	b=ovgwvv0sA+YEYf5dc9wjshLi4w0HY6ti+z0n9Ukhgblxcr153fM7LnlfpM4evjyddPM6
-	 kEPepy+Hx7Q0yRxMLMo/ZieiAIdrug7INbGRF2FwjKC5dBG9z6/8G6ylGB1/PDzZGny2K
-	 c9JrLYK6XqvHavptoX9Q2aHkZl8Spj7SjQgBgJCxcYSDbsNdjgSHHiT7Gl5Lr/VISGw53
-	 RR4xllpLJaPEFtmcwhI0HTxI6rPD4/q7baQqmPVnZ87x5e+Ve2E+qXJ2Dk8gSt/g2HdiR
-	 EY6A39uJRtQ4V2D4jgZXwPOpvGPCC8o1x2V+8a1VlfzFy0ICYeP9yxzFBW1ktGIDXag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G32CTR1F;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796030923;
+	b=wsZ/RhgwyWxJM2eQCI40VVK97iPB88EjA9jDh5ihfd8YrwJoohTvj6U3/mYcCjnxl0O1
+	 J62/3tKddGSxEe/xOtzXFbNnn5X5Z4VtKE91Iu4GQyA+xd+Gr7DKQuIYh9/PK5M5tUzeV
+	 WkWQYPvgf+HMY0W+ePdhLlnouoYd4saD9IXDDlG45uS1tCZYN+SR1pqXYKfj5F6c4FIfi
+	 mvYDrLUluMS7vUNBejE1IY7HNQ3uY3VuOzqgB7VEZyRxYVKBL2Rsq6zj0PkuPTSjN/y7a
+	 fFPJl3qgJY0WK50MfPFbywoq3VcJr9aHI6ExkAtxwSzYK5wtVgqcrgY7JdF6RuRO6CQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030923;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Subject:Date:
+	 Message-Id:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NW9Ip5CAzdd6veExdZ6/DZljhAv6lA8flGLJfQBkseY=;
+	b=nNl+x6uIj0qecp6mRPOwe+8/X5B8DnkEGfgKtn9ntVLTPHtEeO+QqMSG04G1dAf5sCCa
+	 LIZoOIHE0qsyonoelxs0S61W32OfJpWwLFoKgHGNkjsDIN9VeWGKdGJu2ZEjnuPDZCC5y
+	 DvlBP/rON0SFPNCjUGr1aULqafNWtIzGpBci2ZZZJEGturBDgqQb0e3/0insoltoRuxrD
+	 lzvVbp4h2bKvR755zW7Ef7cMNwPCUA+A9TDrAtd9N/ihD6rB4cRk/NCedtghtcf/bp2TY
+	 W8Ssq6WNlShQxmCDjCDSKNA2bOxk+I7x1lZPCPBAYo0ENbb457OW+5jdoDHwyd1Eqcg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AgReIvTv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.53
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012053.outbound.protection.outlook.com [52.101.43.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AF4606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:27:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88AF4606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2078F606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2078F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G32CTR1F
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so1354388a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:27:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796030874; x=1796635674; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=geXK8Gy7hjAVGNCvZIhquGkomN5djzEM6EhdRVSjs8Q=;
-        b=G32CTR1Fg9B5/fsECleiwvYyqubd+hlC/sme+hbkVXvp7809nP5UTo4YvLqzhFHYou
-         2X4WJbBNlRir2ja6S/GCDAH0KRyuPSXRu8fRpypDHVtAXR1o2gdZKfwocHgbz8auDuOi
-         ik3KBx55k/bxH86hU6zbn0XIctvJnZKoGR/N1V3l0wBZ9kUBnUSub1EOAy9rBymFXJEP
-         lq/fQzn2bZNU9asmVoqpazEa+xTVUuM58nZwqrcMlTlpT7duDLZWCfjCsIMzowSFPPPs
-         7wPyZRxG6rUg1pJX5uAdV6xNWpv/jD5PM+0M74BWOoeA9MKyqxgoJm3AbhgUDwYzC2gM
-         /6uA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030874; x=1796635674;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=geXK8Gy7hjAVGNCvZIhquGkomN5djzEM6EhdRVSjs8Q=;
-        b=sfNKAmOlbjJxspm0OVItzlGQS5NaV3Tvb7cX/2MXZJ/3lObrTKJiG1g5Y5ywz3IudV
-         Mm2gYyWRvcqnXBkHSWtLYdCTWSLZYCQ16qzQM3NjXVUMwD+LFo01ZqT66nnUkUciTWi5
-         IS8dS8aaGjPvgRrjq1fvg9pdfPic2qL5wiosfhfqpJJrjpaGoxJkcScqQzPbTqpcsUBj
-         OZhlReS5+fVJus6TI1PmbtC9nLj9dF9eFLhecqhnsZdZTY0Giixpgx1DN7JkmCrprA2r
-         M1Zu6eDRLEnd57SUfyvoz2grONo7Eper3AUa9XN8Wm2TsX5VpZziOPmDUPEK6OjpDG3g
-         t8Kg==
-X-Forwarded-Encrypted: i=1; AL+hErG+igchQxBCP4rTSjq/swDhZZ7p7PKBVMvF2Pk9DpAga0CnaP8GMpKy7GAOgGBDInl9OLkjWfmxYB2tTSo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UoDg926m94/vAja1s1VOYzlJsjMgrknNoy9FBelVDcsi+szPI
-	AJrHcSJcTePK9XVoXS1scO4T1hGGARZRzavdQW6ILwoAZcf/zb4pfqF6
-X-Gm-Gg: AZFdTZcb6Q3qO7tn7ONw6Ssd6pKK1WcwVBhqDG4fijzlpgOlX7+VzI8ZCq39tCksW7x
-	GBTIDQbVEKrjL2oJ3hoMfoNpmqvLVMPGHMa18CYKZyh+5N0oOPcN2y1v4HZOmTh8J3yTMbLan8g
-	wiyl+gueiPKHBsccMAl1q5hVDQInw+v7gMbH3LkLdIsFdafcPanLtXHHzIxW7w3AtxQ/WKTTqBC
-	9Gnyu5lHFa7xITz9qVDOArgB8sJQS2pWAJXTylbNdJ4sWMaEy2ZF2pz1e7/S89j+REM6AoSbWVZ
-	A4b5Tsc7p3a/qlKo1AGXl3YjebTpoVLSazo7Le+ffyWcf8kvpJvdUrT19+jt/CfcWFoLXMhUFEm
-	7zhFjXeXf1gIYchcWC27u+/7zeEA+W05yYLqqndE3TYHEP9iuFD/A89iSoWM8KnyofUfO/QIAFw
-	xKu23ULEuMZ+ez3qg4p5Zn4TDDdYys9q7kmhGatR52vilNVhlyAuICA+177Y2bDu7z4BIY9mRK0
-	lmcYrbPckLMq9Ab5LPxtlOJqLEalcOJ+HA0r9hpQQKO+/HDzTyjPjOIZM4mwyoMkBNPcHolRnQD
-	RzLjX9zlz0Q6b6wlZZeM3m1VUsNKFwU5pU5hPnF0
-X-Received: by 2002:a17:90b:2e47:b0:3a6:e61f:749d with SMTP id 98e67ed59e1d1-3b41c7d65c2mr52964557a91.1.1796030873643;
-        Mon, 30 Nov 2026 01:27:53 -0800 (PST)
-Received: from gmail.com ([36.112.185.199])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4afeaaa84sm35970480a91.10.2026.11.30.01.27.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 01:27:53 -0800 (PST)
-From: Ziyu Zhang <ziyuzhang201@gmail.com>
-To: Adaptec OEM Raid Solutions <aacraid@microsemi.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	ziyuzhang201@gmail.com
-Subject: [RFC PATCH] scsi: aacraid: Fix reset_host deadlock behind a pending ioctl
-Date: Mon, 30 Nov 2026 17:27:42 +0800
-Message-Id: <20261130092742.61003-1-ziyuzhang201@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AgReIvTv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=t2a38shDv46q9/dx1hI26+ze+iqXKRAOdCOBWKcVK6DNDExy7Z/+SSGs7ZXkNht10XLMyabbLHog7hVduKdhO3dkCPZArHM0dGhXqzTjEGLNbXYRUPKX2BnU1STYQAZujRioxysZK/2LbQ0Cjb5Sb2JQF6M23I2O4lVWlAoPPQiYoiiu1MuuFHL3roYtqXg4HZ6SQhFTPotEFbDeOg8hFEtPrqoLLochzFcib5AeWxleOQpz5TTzEHTu6RlbEH8r80lVYpyNVBD7fPXMvcXFfvNIN56mzVoKZQsSNMhQoYT3z3xcZ2agURsXX7PUtxZdK1GTW9jgCeHX6M48ZMDOAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NW9Ip5CAzdd6veExdZ6/DZljhAv6lA8flGLJfQBkseY=;
+ b=Ad8b07Q9DyKe39Oa3crTpOJjcPNRow963XtBsxp/5KHXtlhgj04GKU4/kWKLc+3j4j3MP2Hr3c674/xjLXVvgszjIpU8ppJtg218aqQVOYCW7BnkJxu/OTjogBO4GScwLjMBLgSVmzn6cWpNuC4nGVNuDXIUUaQe/T0iO+jjUPP2ML1KAcxrb0G4MtFJwnriQeQxWkPfpeZCnMmZB0rW5ewciy0oW5OofMpoPWTPKV23yixh42wQNz/Fv+tU46WbGu7t+1UHBo2xJIt9/nX8y3JW37sP82yrGr2nT/jodMiLldpeP6Gel/cz7clnZy9yvoOhVbOrq7CslXYepUWBkQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NW9Ip5CAzdd6veExdZ6/DZljhAv6lA8flGLJfQBkseY=;
+ b=AgReIvTvYm4k4ELB225WfY9bk6k9CAAcwcfNYdjk5PoSAi6Y6e4K7XwZtHWha1Rt2+P1l1OmmhEPgOv6UJ5pFL6lP9On81YOpnDSXjHL/t25iOSbeETLABwpj2nX7uCEbWVEjQDpP42MeohB0EGS7CXPesO/b/j3ZSPxErBh4FjswmAmouDqFx4R1NKeL22x3oaICB7+mns8L7yWi/fd8E/QHi3nH3SDKnyEiElVj1Gp2orJrJlknJtaAlxw5x5YYXhJVy6c8DUcJF4Gud/oSWIgmf2U38c6Kr4dSXjMAaQVYNhE2m9dZExbUEGjHI8VlSjFXNMIGoNYTtWnbzmCBA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ PH0PR12MB999113.namprd12.prod.outlook.com (2603:10b6:510:38f::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 09:28:40 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 09:28:40 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Subject: [PATCH 00/14] gpu: nova-core: merge `load` and `boot` for falcons,
+ add load+exec handlers
+Date: Mon, 30 Nov 2026 18:28:24 +0900
+Message-Id: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQ2MD3bTEnOT8PN3ElGQTo2RjC3MjS0MloOKCotS0zAqwQdGxEH5xaVJ
+ WanIJSLdSbS0AWFnvo2oAAAA=
+X-Change-ID: 20261130-falcon-adc42c387291
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TYCP286CA0086.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b3::12) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,99 +105,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH0PR12MB999113:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3485e3a3-506f-4597-f803-08df4ec45180
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022115727099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	UVt0W1d9p5hOmVjEWouQ8dlRagrMcjpd65+NGNHVQ+EcYx5mP9YKzmjnPMaNLGPjy9xlVO8qMVxlRNPanEXRw6KMtqeyMwoV3IOP84PqGaa6K7oa6Va02D9bR4jHmZeN0VkUFnqPPGIwaIh3oZpydAxMVP25tn5tDfinQmo0TuGsR+ReL455Vw1S8GsyH601GD7THSjNitpAgMVgfCS0ehBgoYxaXvF3B8/zxi0BUo4pFcmqWrzqoUplEzUi3Fip/6oITExJiEqiLo3Z3Mgb8uecbRvR+biNMGCYz6S++vsbCA90npt+dH05F6OmzNDDbSUAizTUZc8L1vauHGEsvPLVo+AvG0/Ur6qt7X/m7ru3WHHBhIQZ/DaaqbNg9sheGP4bC5KfZxojVnvssR9oTKg+UsmaWyR3nLs0fSFQMbXqrrl40zwBJ4g530PbHuM2B7nDGUiOUyiUprpgzxOaayVwWAyLsEYTLzyZ9hrpfFHFjqEiA38lo40HK4FJaMzvI0G/7TZM9nSNVeo34+rCivKrEoOfAA7C5p+zP7RkFx4xXypLjaNisaetRxJ9gYpNBtosj+KAvrtGRpOQ84IH1puxYvR3/P4z0WlRyBTzCVKIxx64kxzRkDMeCi8qelirZGQQ/Zt36ja8c+n84RPbCqH3zuBD4C1YCNg4+wScbh0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022115727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N0NwOWpPWit0eUkxNTZ1Q2cxS3o5U25OejZoRXBvZk9ncVdYVmVHeXB6Z0Z3?=
+ =?utf-8?B?Z0NQTXdWMDkrSldpTis0TUFLSzNvREh5NFpKY3NzUDFOSTlmQ2pxbmVZYmlW?=
+ =?utf-8?B?RE5vNTh0SGw5eU1QMU12MVlJTWxzZ2lJWWViWDMxYmtMeCtMb1R1aTNZZ0JN?=
+ =?utf-8?B?NFpxYjRmb3JHMmpnb1RvZVZSWDgvUEpvL2JlOXFSaFZBWjR1SDA4MGp2UExs?=
+ =?utf-8?B?alB2NFZHdFJhVWJ6LzR5dXRFajVGaDlFd1F0Y285K0J6Rjg0WUpaZ1hNVGRG?=
+ =?utf-8?B?bVFuQTlZOGVDVk92KytPbzRoMElhbjdPVTRIOU5iNFFlZXZHZ1N4aWlaQkps?=
+ =?utf-8?B?RmltYndhU0NnV201MEZBWng3dDJzNUZtUzdxcTlhb1d6cDRiT2JDTlRmNURi?=
+ =?utf-8?B?WUNCWFo5aDRBNWFHTW00Y011aS81ckgzTlZrRk1hTktsWEFhSjZtOXBqOUFp?=
+ =?utf-8?B?UFN4NjZMc292Rnp0RWtZZTEzYnh3dTNZVFBHUElwTkpRMHpFMDdGR1FxdjhM?=
+ =?utf-8?B?S3AvblRqQ0dyTGd6ZmNZREdtZUhMUjlBcGhtc2xOTGVEc3NmTTBHbjFMY0hX?=
+ =?utf-8?B?OWlUeWxtb1NDMytta09YWm1CN3d6L0piaHdzeEpCY2FjZVBoVkE0WGlEZ09Y?=
+ =?utf-8?B?LzJIOTJLR05ucWxvUUllTGdjTGNIeXNzQWZkNFdwU0dtQWkwVlREaVlHK3N4?=
+ =?utf-8?B?bWtqMU0wRzRPRWVGT2J3eDk5eEtSZU9QU0J1TVdTVloxN0x5dVgwM0xIcDlT?=
+ =?utf-8?B?WWFwQ0haVHM1eVBmUDhvanZSeTYrRS9SczllZlpvRC9nSU1PRktVdGlpL3o2?=
+ =?utf-8?B?QjZQcEloMHRGUkFIOStYeVpESWIxS2djRnFBaStUYldpSDRuMjIrYk9pRHZQ?=
+ =?utf-8?B?N2xTU1JPbDVYUU5oQlBDRXFLWFFGbEN5cUhnUURPQWdtL2NLZ1I0Qlc2bk45?=
+ =?utf-8?B?T0YwWlptRUFkNXdrY2ZiTy9VYkQxczIwbDJlcCtlQzNMNVNhTGQyajE2eElD?=
+ =?utf-8?B?dVgxaTFlVFNyRHJqVWZqNVI1em9uVDg0S24zeks4QXkrT0FYbHdYTUdHaVAr?=
+ =?utf-8?B?MGFHY3RncEg2S2g1YnNYTlZVWlBzS25wN3d4bG1WZ24zeitWVk9tMDVNemhB?=
+ =?utf-8?B?RVltYWtGWG43NWpqTDh3Z2ZBZWtnSFI5OXFodzl4T1l0WVdJQm1vMFBYR0RS?=
+ =?utf-8?B?SzV2Q1RMWStoNjFrTVo5OWlaR243L3E1T2xpWGJyN2lrbXMxQ2RkQ3U4aU41?=
+ =?utf-8?B?QnFBazhnbzNuanZtUFlDbTRxZnkyOERhVWswR21ZY3k4b0F0dUpOWUpHeHJm?=
+ =?utf-8?B?SVU2bUhFV2NpS2piTE1VdVVWRlhBYjhSdFdSWDFhQ1lXb1BqUWRkYU5aTGJz?=
+ =?utf-8?B?eVpSNStjbEEwQ0FQSm9mdlY2Mlg5a1NOZUhGOWtTS2lCc1V4YUVUN3orTHV1?=
+ =?utf-8?B?M3UweDFlcXhIN3lyTW4wSVdqU2s0OVQwaUxNQVBXbXNWeUtzbVBCd2MyVjhD?=
+ =?utf-8?B?MFN6REhRTGkxTTJDcGw1cC9LcEMxRnZML0ZRU0VuMUttMjRiZ09RYlVyQ3or?=
+ =?utf-8?B?WmlKckZzNkNYRlpuclMzclNqY1pGNkVjNzhUQlVhK3Z3UjU0VEZOVTJaaEFF?=
+ =?utf-8?B?UmFqZ24yRU44UW5wam13ZWZyOW1aZHNGS0FFQTVDd3BoY0NLdS9oYmFmTjAy?=
+ =?utf-8?B?OUEzQ3RlMFdmRTdHT3MxdUFpRDhMVlJoTHNadDNGMDZ2WUN5b3FlaTNrZ3J5?=
+ =?utf-8?B?QnNGeFIwcDc2WDlTK3ZHVlJpemR5eFZMdHFBR0JMUExNeHNvNFZnYkF6Nldj?=
+ =?utf-8?B?RnZxQ0xzaEJrUGlSZ0dUbGp2OTFVMWVBMHBrTWwrQlNkaldaSFdRZ2YwTVN6?=
+ =?utf-8?B?WGEzUGZVa0l5VS96Sk5LUlRQVGp3TmNwUjNNeWg3YzdCYXFYZVpRZGJQanV6?=
+ =?utf-8?B?ZVZVeHRqbTRpS3RaaHFIYnVCZmM3eVpGamhGUXBOREV4RUlHWU1UcEFOOC85?=
+ =?utf-8?B?YXlmU0xobGtUckd0M05NZzdjdW94VjgwL0F3VE1jRnhOa3h4Tit2WjJOVFhn?=
+ =?utf-8?B?R2hZTGNEYXQyblhiZXIwNGd0aHlidm4vU1VGaUcyVVBBS0N5d0JkczFXYWFJ?=
+ =?utf-8?B?ZE9DZXE0aW1hRzFDZnppNml1QmgvNzhUaWZMRHZ3VnNPNGFJRnZ0UXdRU29j?=
+ =?utf-8?B?Ync5bC9PYjJycjUrY1BNaHJQVkhYU2lHa1U5MUNJZVFDMEN1ckthZ1c4YXZO?=
+ =?utf-8?B?eE1OMlVvQ1lwNDNKdGgrSVhKcXVyTDQrOUlWWm5lYis3L0lLQUFpZ05yM1cv?=
+ =?utf-8?B?ZVJxUHZvN1NhamxOcG9CUDE0d01GcmtSQ1dRY0Qvc3lycmpyRCt5eWJoWG9m?=
+ =?utf-8?Q?ziS+dbK+1+nWWf/+tb6+GHvDxKanTe1u1iE2rm6n3/DGH?=
+X-MS-Exchange-AntiSpam-MessageData-1: Oh+T/SsDo9Kcqg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3485e3a3-506f-4597-f803-08df4ec45180
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:28:40.2866
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: g7nJrkLtzOjj8Wxk3ujyhjvD5pxChsl0ri1AVmseVjhyTurNPXIcIsW5WdHlKCKmzgRYKcV1olQZxhKIQRP72g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999113
 
-aac_do_ioctl() holds ioctl_mutex for the whole command.  FSACTL_SENDFIB,
-FSACTL_SEND_LARGE_FIB and FSACTL_SEND_RAW_SRB hand a FIB to the adapter
-with wait=1 and sleep on fib->event_wait without a timeout.  When the
-firmware stops answering, the only thing that can complete that wait is
-the FIB flush in _aac_reset_adapter(), which completes every FIB that
-expects a response or carries FIB_CONTEXT_FLAG_WAIT.
+This combines my falcon `load`/`boot` rework (patches 1-6) with John's
+r000 load+exec handlers [1] (patches 8-14). Patch 7 is a small prep
+patch for John's patches.
 
-A reset through the reset_host sysfs attribute calls aac_reset_adapter()
-with forced 0 or 1.  It sets in_reset, blocks the host and calls
-aac_send_shutdown(), which takes ioctl_mutex to set adapter_shutdown.
-The reset then waits for the ioctl, and the ioctl waits for the reset to
-reach the flush:
+Currently, loading the firmware and booting it is split into two
+separate steps. Load is always called in combination with boot. Rewrite
+the process to basically look like:
 
-  ioctl                            reset_host
-  -----                            ----------
-  aac_do_ioctl()
-    mutex_lock(ioctl_mutex)
-    aac_fib_send(..., wait=1)
-      wait_for_completion_*()
-                                   aac_reset_adapter()
-                                     in_reset = 1
-                                     scsi_host_block()
-                                     aac_send_shutdown()
-                                       mutex_lock(ioctl_mutex)
-                                     _aac_reset_adapter() /* never */
-                                       complete(&fib->event_wait)
+falcon.boot(<the firmware you want>, ...)
 
-The sysfs writer then sleeps uninterruptibly on the mutex, and the host
-stays blocked with in_reset set, so I/O and SCSI EH resets stop until
-the ioctl task is killed.  aac_send_shutdown() takes the mutex only
-while adapter_shutdown is clear, and skips it when the adapter fails its
-health check, so the hang needs firmware that still looks healthy but
-has stopped answering FIBs.  That is the case a reset is meant to
-recover from.
+Additionally, add a segment source for firmware already in the
+framebuffer (this is for HS binaries).
 
-FSACTL_RESET_IOP does not hang this way: aac_send_reset_adapter() sets
-adapter_shutdown, drops ioctl_mutex and calls aac_reset_adapter(), so
-aac_send_shutdown() finds the flag already set and never takes the
-mutex.  Do the same for the reset_host path: set the flag in
-aac_reset_adapter() before aac_send_shutdown().  New ioctls are still
-refused for the duration of the reset, and the ioctl that is already
-inside no longer delays it.  aac_init_adapter() clears the flag once
-the reset brings the adapter back, so nothing else has to; a reset that
-fails before it gets that far leaves the flag set, and ioctls keep
-failing with -EACCES until a reset or a resume clears it.
+This simplifies running HS binaries in the r000 load+exec boot process
+[1], because they can be treated as falcon firmware binaries directly,
+without having to call into the guts of the boot process code + make fns
+like `dma_wr` public.
 
-This only breaks the wait chain.  An ioctl that has passed the
-adapter_shutdown check but not submitted its FIB yet can still reach
-the adapter during the reset, and the flush wakes the pending ioctl
-without settling what it may do with the FIB before the communication
-area is freed two seconds later.  On an adapter in sync mode the reset
-can still hang in aac_send_shutdown(): VM_CloseAll is queued behind the
-FIB the firmware stopped answering on the single-FIB sync channel, and
-that wait has no bound where the normal path has the three minute "time
-out silently" loop.
+This is not a pure refactor, with this `dma_load` uses two `Coherent`s
+(one for imem, one for dmem) instead of one. The extra `Coherent` is a
+consequence of splitting the storage vs transfer method more
+orthogonally. I don't think it's consequential but jfyi.
 
-Closing those needs a completion the waiter can tell apart from a
-firmware response, a rule for when an aborted FIB returns to the pool,
-and a submission gate that exempts the reset itself.  That is not a
-small change and is left out here on purpose.
+Tested boot on TU104, GA104, AD106 and GB205.
 
-Fixes: fbd185986eba ("aacraid: Fix AIF triggered IOP_RESET")
-Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+This is based on drm-rust-next.
+
+[1]: https://lore.kernel.org/20261120044704.165223-1-jhubbard@nvidia.com
+
+John's cover letter for patches 8-14, trimmed to what still applies:
+
+> This series adds the code that runs a falcon binary on behalf of the
+> r000 GSP-RM during boot. It is the next part of the r000 GSP firmware
+> series [2], which moves nova-core onto the GSP firmware of the r615 and
+> later releases. The patches do not depend on the switch to r000, so they
+> are posted on their own, in order to make the rest of that series
+> smaller. With these applied, the driver still boots the r570 firmware.
+>
+> Some background (perhaps a refresher for some readers): the GSP falcon
+> has two cores, a falcon core and a RISC-V core, and only one of the two
+> is active at a time. GSP-RM runs on the RISC-V core.
+>
+> During boot, the r000 GSP-RM requires a binary to run on the falcon
+> core. GSP-RM raises a load-and-execute event and suspends the RISC-V
+> core. The driver then resets the GSP falcon, loads and runs the binary,
+> and resumes GSP-RM. There are two such events:
+>
+> * On GA102 and later, the binary is a Heavy-Secured (HS) binary that
+>   GSP-RM has placed in the framebuffer.
+>
+> * On Turing and GA100, the binary is an image that the generic falcon
+>   bootloader loads. The event carries a descriptor of the image.
+>
+> The series adds a handler for each of the two events, and a dispatcher
+> that selects the handler from the command ID of an event. The handlers
+> share steps with code that the driver already has, so the series first
+> factors those steps out:
+>
+> * the wait for the GSP suspend, out of the shutdown path
+> * the core resume, out of the CPU sequencer
+>
+> The only change in what the driver does with the r570 firmware is a
+> slight change in the appearance of two error messages (mentioned below).
+>
+> Changes since v3 of the r000 series. The two handlers and the dispatcher
+> come from v3 patches 15, 17 and 18:
+>
+> * GSP-RM is now resumed with the core resume of the CPU sequencer.
+>
+> * Typesafe handler code: a handler receives its decoded parameters, and
+>   the dispatcher decodes the payload of the event, instead of using two
+>   raw byte slices to describe the payload.
+>
+> * The selection of the BAR2 engine ID is now introduced in a separate,
+>   small patch.
+>
+> * Fixed two error messages in GSP-RM resume.
+>
+> An LLM coding assistant (Claude Code) helped write every patch, and
+> drafted the commit messages and this letter, all of which I've edited by
+> hand afterwards.
+>
+> [2] https://lore.kernel.org/all/20260918010719.1176945-1-jhubbard@nvidia.com/
+
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
 ---
- drivers/scsi/aacraid/commsup.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Changes since boot-rework2 v2 and John's v1 [1]:
+- Merge the two series into one (Alex)
+- Add a comment on V2-only bootloader-loaded FWSEC in patch #3 (Alex)
+- Add patch #7, which derives the `zerocopy` traits for
+  `BootloaderDmemDescV2`
+- Drop John's 1/9 (in drm-rust-next as 002b9422b314) and 3/9 (patch #1
+  programs BROM and BOOTVEC in `boot`)
+- Rework John's patches on top of patches #1-#6
+- Link to boot-rework2 v2: https://patch.msgid.link/20261129-boot-rework2-v2-0-622f3560e18a@nvidia.com
 
-diff --git a/drivers/scsi/aacraid/commsup.c b/drivers/scsi/aacraid/commsup.c
-index 0dba44064..9faf883f1 100644
---- a/drivers/scsi/aacraid/commsup.c
-+++ b/drivers/scsi/aacraid/commsup.c
-@@ -1644,9 +1644,17 @@ int aac_reset_adapter(struct aac_dev *aac, int forced, u8 reset_type)
- 	 */
- 	scsi_host_block(host);
- 
--	/* Quiesce build, flush cache, write through mode */
--	if (forced < 2)
-+	/*
-+	 * Quiesce build, flush cache, write through mode.  An ioctl may be
-+	 * holding ioctl_mutex while it waits for a FIB that only
-+	 * _aac_reset_adapter() completes, so publish the shutdown flag here
-+	 * instead of letting aac_send_shutdown() take the mutex, the same
-+	 * way FSACTL_RESET_IOP does.
-+	 */
-+	if (forced < 2) {
-+		aac->adapter_shutdown = 1;
- 		aac_send_shutdown(aac);
-+	}
- 	spin_lock_irqsave(&host->host_lock, flagv);
- 	bled = forced ? forced :
- 			(aac_check_reset != 0 && aac_check_reset != 1);
--- 
-2.34.1
+---
+Eliot Courtney (7):
+      gpu: nova-core: falcon: program BROM and BOOTVEC in `boot`
+      gpu: nova-core: use correct offset for imem in `BooterFirmware`
+      gpu: nova-core: remove some dependencies on FalconDmaLoadTarget
+      gpu: nova-core: falcon: separate staging data for DMA from its location
+      gpu: nova-core: falcon: add `FalconImage` for `FalconFirmware` trait
+      gpu: nova-core: falcon: load the firmware image in Falcon::boot
+      gpu: nova-core: firmware: use `zerocopy` for `BootloaderDmemDescV2`
+
+John Hubbard (7):
+      gpu: nova-core: falcon: factor out the wait for the GSP suspend
+      gpu: nova-core: gsp: factor out the core resume
+      gpu: nova-core: gsp: fix resume_gsp_rm()'s error messages
+      gpu: nova-core: falcon: select the BAR2 engine ID for framebuffer DMA
+      gpu: nova-core: gsp: add the r000 load-and-execute HS binary handler
+      gpu: nova-core: gsp: add the r000 load-and-execute bootloader handler
+      gpu: nova-core: gsp: add the load-and-execute event dispatcher
+
+ drivers/gpu/nova-core/falcon.rs                    | 451 ++++++++----------
+ drivers/gpu/nova-core/falcon/gsp.rs                |  15 +
+ drivers/gpu/nova-core/firmware.rs                  |  74 +--
+ drivers/gpu/nova-core/firmware/booter.rs           | 120 ++---
+ drivers/gpu/nova-core/firmware/fwsec.rs            |  57 ++-
+ drivers/gpu/nova-core/firmware/fwsec/bootloader.rs |  50 +-
+ drivers/gpu/nova-core/firmware/gen_bootloader.rs   | 112 ++---
+ drivers/gpu/nova-core/gsp.rs                       |   1 +
+ drivers/gpu/nova-core/gsp/boot.rs                  |   8 +-
+ drivers/gpu/nova-core/gsp/hal/tu102.rs             |   9 +-
+ drivers/gpu/nova-core/gsp/load_exec.rs             | 511 +++++++++++++++++++++
+ drivers/gpu/nova-core/gsp/sequencer.rs             |  42 +-
+ drivers/gpu/nova-core/regs.rs                      |   2 +
+ drivers/gpu/nova-core/sbuffer.rs                   |   1 -
+ 14 files changed, 906 insertions(+), 547 deletions(-)
+---
+base-commit: abfb640b2374e26de8ff81d488c39d8254db538e
+change-id: 20261130-falcon-adc42c387291
+
+Best regards,
+--  
+Eliot Courtney <ecourtney@nvidia.com>
 
