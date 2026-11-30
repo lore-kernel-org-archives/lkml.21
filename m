@@ -1,81 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796024397;
-	b=oNkH6rJJKmqJdfG8gzl7giemjUdVM+g+NA3wnkxNsc57QM0FmCJRQcH9WV6OED2ZzdPZ
-	 wLo1/bRxbdmVaxfVX3vdl4MK2yFavcXrrAIjlGccEkLdCttu6Sg8ZhYDp3cGwYhFrR2yJ
-	 xpiFy6OEgOXm3kJjSHFF9ImeMaSgiOelbdQkO7ttBm5NTax9V/r5Rr5mDX9SGDhYW6uYi
-	 8LwbqgO7V0UlGADaEz7iB7ebvLtpu0b2bZJqLtCq/S+KvtoDuL3P1fZ2sUUc/YzUPqfrm
-	 pN4YFGW49L7SUwXaFgvndXAgKIfvfbMoq4m+V+X5EIIpkrxYGA1Om0Gg19a8P9H/9DA==
+	b=34bkCrZTgG9mzm8mEysqIE/dEJjb5FZVYmqZf9EKyHqvhd15oAS16kRALSfhjRpywd0I
+	 HXUhCsMZEZ62LDGMgjDVOrfsBsl/QfPWnzgLzYj4aXqwu+LCRDTz8lzx0rzC9VLvHgqV1
+	 OVtFZY6Mj/Vu6Ho4wxr4S828BwbVSb3LDkxcIcrtvMyqe1lkOWcbU94iZGD1nc05OhFR/
+	 Dv3/eI6fg5Mp807wx6sVHuHC4JIVqcuRuZke4mh7eUE9PR56i0y5pr+E93IbwN2vVs/5M
+	 745EBwHdfKoUvGQzFQX8SQmMmkqUBT4Afvv4VwZxVpQZMRWGvt5ukZtxw4WnYdotiJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796024397;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
-	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=RFem4KEdJoxfqrkkQQnS+CZkug/0miEZlrjw35Sttog=;
-	b=WOapk8Y/1ULePupxKSTX1TVQV4VURkdALmm49EH5iHyjGRtEc7tnShRplTSCJjPMybX7
-	 UIlrPpfyIG5TqSHd5CPylONhffy/dMtwPGFuOou3OG+yrSNX8yPHgEfthefer54m5a963
-	 I8cIYqNotbT+hZS2XRPXePxQSHsP+UBQIjMOK2y/PS0tBlBMGQNHFJ2V4JCps14mZ1tfm
-	 Y+lVpUTxrqRis8p6vxex9JoIgFLdRQFBHNIYSjIZtgmTd3ZE46vVL3cdDqw9bWNm7mOnu
-	 q2L0/g9lwnKTR5NAGkjJ9PAkB/1bB1ejbzrKp8Miclblkqpk7avlWkLUCW3jivpH44A==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=LY2SWOxsJqbOxznpwl/qTBJZaImhznfIoKMaO+d3rnA=;
+	b=UzlMJ1+X1c8pvsRnf6xXACiMKk0byOn8asuW7vjVMJ+/u4mawoS85ShtleyJFYg6QIiw
+	 Uc/0jvtLauDcLWofrlM/KFN4dg8AktkJ3Se2EXwgbarvtMDegp8NRxA674rAh2Q7UxEbW
+	 5flnAIXsYR3scB42dT5avwS9bGQ3y1Cvgamz8pOpvNUUkbcKXV4UKf/k1vRNLgCTSaz54
+	 OaBbCWuFu2u3qcPugTAvdd1ffJdpVq+48kJauoIOJRLoq+C3YkiwwnT9mjQMv2zIjKucb
+	 dyuXMbqlk208T6B6ZcOV7ujlOR1NPVtqvitJt3CICeKQVSTJ4xzSBX5CTGfXN8SV5cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MZRwdPrd;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SFp5kgGX;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAF5606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAF5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C749606A325;
+	Mon, 30 Nov 2026 07:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C749606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MZRwdPrd
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5YuQp2323644;
-	Mon, 30 Nov 2026 07:39:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=RFem4K
-	EdJoxfqrkkQQnS+CZkug/0miEZlrjw35Sttog=; b=MZRwdPrdLb+NLcH/sjTuLr
-	5/SCuzg8ZRYuK4NGHg6dLgF3AgczjONkexeZawHsnplAh8vEXYkGjY6IOu8C4bjq
-	XzFSCy2a+tPTkVNGy/MlHNTvruywHN7Y+jBAq4uNj8GzWVFHAxpVPpvrwlmteJQa
-	XqRP7ISzdbjoqEpOSomf3hnWRXsoHI3z2B6s/cBr4N4hh2iMBWiX2R0N6YxajWlc
-	0Rwxl531yRX8zKg6kfDasT59kgS1PZGe6Jxfwm/QcRj8K4X7zSAnBYxiP+a7NRd+
-	foSMXgLMFavaSFk+s3OzwyPjCCbliY6dSK+50ViWxolITpNaiOofSIMRljNpgyvQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pktxbpk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 07:39:27 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JV5J3016767;
-	Mon, 30 Nov 2026 07:39:27 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvc4b0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 07:39:27 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU7dQXp26411528
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 07:39:26 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 254B95805A;
-	Mon, 30 Nov 2026 07:39:26 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 729E058054;
-	Mon, 30 Nov 2026 07:39:23 +0000 (GMT)
-Received: from smtpclient.apple (unknown [9.61.252.130])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 30 Nov 2026 07:39:23 +0000 (GMT)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=SFp5kgGX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796024405; x=1827560405;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=AP1aVJcfWeQCRbRFuJA0bQ52dwt1E9dh4XOxNt6hqek=;
+  b=SFp5kgGXbt0JZGknD7xrvEi8ptEleMTCeLIU+jxoRItLZN2WnAEPKs7D
+   SAwhw+jmWBJ+VSl7jI4VUr3O67ELcg4qP3qoBOGxMEeeGzUPm/nsIP8Im
+   lmRYHA7cJ5OMDzNEoMX9hDysxtBWzqMawNmNy9qznt/87ErtSdXscPxls
+   p4XjGftqczmCxjnkOcihemxZvcj6u6V1doc/YTKywbVi4UAorEbn7fGF5
+   579T0ytR6E3FCnlMfC4sxtrWDINJecMZOW3LOZS6wJ7MAwslN3ikbkAmM
+   wWMMNMIcLdFEWPMsrwxyToXN2lDjxSIRyY80dBeKV4yJRu014uGHCPE+O
+   A==;
+X-CSE-ConnectionGUID: 1E5NOvkxSnKP7LELhxQ76A==
+X-CSE-MsgGUID: RoMoGX/nTW6jaIZQcJfxsw==
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="66225672"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:40:04 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Mon, 30 Nov 2026 00:39:55 -0700
+Received: from che-ll-i67131.microchip.com (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 00:39:34 -0700
+From: Manikandan Muralidharan <manikandan.m@microchip.com>
+To: <pratyush@kernel.org>, <mwalle@kernel.org>,
+	<takahiro.kuwano@infineon.com>, <miquel.raynal@bootlin.com>,
+	<richard@nod.at>, <vigneshr@ti.com>, <robh@kernel.org>, <krzk+dt@kernel.org>,
+	<conor+dt@kernel.org>, <srini@kernel.org>, <nicolas.ferre@microchip.com>,
+	<alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+	<linux@armlinux.org.uk>, <richardcochran@gmail.com>, <arnd@arndb.de>,
+	<linusw@kernel.org>, <aaro.koskinen@iki.fi>, <enelsonmoore@gmail.com>,
+	<pengpeng@iscas.ac.cn>, <mathieu.dubois-briand@bootlin.com>,
+	<gregkh@linuxfoundation.org>, <michael@walle.cc>,
+	<linux-mtd@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<netdev@vger.kernel.org>
+CC: <manikandan.m@microchip.com>
+Subject: [PATCH v11 8/8] ARM: configs: sama5: enable Microchip/SST SFDP EUI NVMEM layout
+Date: Mon, 30 Nov 2026 13:07:31 +0530
+Message-ID: <581c40e042fca3408b21f3b6fad591188aa7158f.1796023049.git.manikandan.m@microchip.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796023049.git.manikandan.m@microchip.com>
+References: <cover.1796023049.git.manikandan.m@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,178 +89,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCHv3 00/19] powerpc/mm, pseries, powernv: Enable clang
- context analysis
-From: Venkat <venkat88@linux.ibm.com>
-In-Reply-To: <cover.1795147055.git.ritesh.list@gmail.com>
-Date: Mon, 30 Nov 2026 13:09:10 +0530
-Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>,
-        linux-kernel@vger.kernel.org, chleroy@kernel.org,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F094A537-FEBD-4CAC-AB51-16FA07422A19@linux.ibm.com>
-References: <cover.1795147055.git.ritesh.list@gmail.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0d2830 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=pGLkceISAAAA:8 a=CSdmRbZznwUpNf599NMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzMCBTYWx0ZWRfXwnFlUrKzOcfY
- Bc/FSFTjD4vNbEPr2JVy951CJPQxBxzFvOoNavxIOxXksl1XKTdb53OLuUuadQTp7VKFZj427/b
- cfJhwjnhDEneEnx7T6dFbhFRkj8KhOpE9dDINiG+KA47MiOiiEB5PJM1JMz7TvZC/2hVYyFe/kO
- Nn6E9OtCu8QqCisD5TjSY0lpIAjbaqhSCoxc7bjVHtDrQvBMjl27f2nXKTdPNQPaR17Bv9IjNiT
- 5rWCc8NPO0UG9t0UiKQ9ucvU+Lvy2tSeGhdNtc75A37vdkOmgZUM1xq/c4KUjydD6m63H3EybO5
- qToxEjQFLvYC15jBLwiQaNNwPr3UpM9yCY41R7CZmM3YnAqLrwiMKntQKkoUlsuElKpK0wdQuUz
- vGnnDmT3xOdoP3iJ5dd8vaJ7lAdwx2CrK0ZxgHiHiEWj5ktgHeElA1uVlz8hh6J8mNdFGoRoVIm
- Ql3tMoalwCUu02fjl/A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzMCBTYWx0ZWRfX+hLXdjVz17Br
- Ap/rRsCswZYXxdpOFuLrq1kJFkrumVwosQ4MfjUT01p1oJpSd0/XFgUlOi2EA5dyHwg5KsyiHG6
- dIgwohVx3QJOm8bEbd3XgwRvA6BbFQs=
-X-Proofpoint-ORIG-GUID: DajiGL_QYe0g8p0eNd2Uv94TVp_8Dq22
-X-Proofpoint-GUID: WX6feAaI1Tvx-MQ5z3owiE4NhgPzYjEf
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300030
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Hello Ritesh,
+Enable CONFIG_NVMEM_LAYOUT_SST26VF_SFDP_EUI so the factory EUI-48 stored
+in the SST26VF QSPI flash SFDP can be used as a MAC address on boards
+such as the sama5d27_wlsom1.
 
-I have tested this series on both pseries LPAR and Baremetal machine.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
+---
+ arch/arm/configs/sama5_defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-Toolchain: Clang 24.0.0git (39103f5c4c73), =
-CONFIG_WARN_CONTEXT_ANALYSIS=3Dy.
-The only extra flag was KCFLAGS=3D-Wno-unsequenced-volatile, to work =
-around
-an unrelated Clang 24 error on 'jiffies' in kernel/sched/topology.c.
-
-
-Build (both machines): no -Wthread-safety warnings or errors.
-
-On pseries LPAR:
-
-  - Radix: powerpc/mm selftests 14/14 pass. papr_vpd selftest 8/8 pass.
-  - CMM booted with cmm.simulate=3D1: sysfs and cmmthread present.=20
-  - Hash (disable_radix, CONFIG_PPC_SUBPAGE_PROT=3Dy): powerpc/mm =
-selftests
-    14/14 pass plus stress-ng with no errors.
-
-PowerNV bare metal (9006-22C POWER9, skiboot-v6.8, ppc64le, 64K pages):
-  - Radix: powerpc/mm selftests pass, stress-ng mmap/vm/mprotect/fork/
-    pthread (60s each) pass.
-  - Hash (disable_radix, CONFIG_PPC_SUBPAGE_PROT=3Dy): powerpc/mm =
-selftests
-    14/14 pass. The same stress-ng workloads pass.
-  - No BUG/WARNING/lockdep/stall messages in dmesg in any run.
-
-If it makes sense, then please add below tag.
-
-Tested-by: Venkat Rao Bagalkote <venkat88@linux.ibm.com>
-
-Regards,
-Venkat.
-
-> On 20 Nov 2026, at 9:32=E2=80=AFAM, Ritesh Harjani (IBM) =
-<ritesh.list@gmail.com> wrote:
->=20
-> Enable Clang context analysis checking for most of powerpc/mm, pseries =
-& powernv
-> platforms.
->=20
-> Lock acquire and release checking used to be done with Sparse. That =
-support was
-> removed [1] and replaced with Clang context analysis [2].
->=20
-> Note that enabling this caught a real locking rcu bug in =
-arch/powerpc/mm
-> (Patch-1). Note, more invasive checkers to check what each lock =
-protects
-> is deferred for later enablement.
->=20
-> The series was build tested with LLVM/Clang 23.x
->=20
-> [1] 5b63d0ae94cc ("compiler-context-analysis: Remove Sparse support")
-> [2] 3269701cb256 ("compiler-context-analysis: Add infrastructure for =
-Context Analysis with Clang")
->=20
->=20
-> v2 -> v3:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D
-> 1. Added patch-3 to remove -Wunused-but-set-variable on 4K with Hash =
-(reported
->   by Sashiko).
->=20
-> v1 -> v2:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> 1. Dropped RFC tag, since this series is looking in shape to be =
-included for
->   v7.5
-> 2. Clubbed both RFC series {pseries|powernv} and mm into one.
-> 2. Patch-3 changed the type of i from "unsigned long i" to "int i"
-> 3. Fixed commit msg for patch-14 - as pointed by Sashiko
->=20
->=20
-> Ritesh Harjani (IBM) (19):
->  powerpc/mm/book3s64: unlock RCU before returning from =
-mm_iommu_is_devmem()
->  powerpc/mm/book3s64: Rework tlbie() to remove conditional locking
->  powerpc/64s/hash: Reference all arguments in the 4K =
-pte_iterate_hashed_subpages()
->  powerpc/mm/book3s64: Rework native_flush_hash_range() to remove =
-conditional locking
->  powerpc/mm/book3s64: Annotate the subpage-protection PTE lock
->  powerpc/mm: Rework nohash TLB broadcast locking
->  powerpc/mm: Enable context analysis
->  powerpc/pseries: Drop inline from hugepage invalidate
->  powerpc/pseries: Rework hugepage invalidate to remove conditional =
-locking
->  powerpc/pseries: Rework hash flush to remove conditional locking
->  powerpc/pseries: Add context annotations for the DTL worker lock
->  powerpc/pseries: Annotate the VPD sequence lock context
->  powerpc/pseries: Annotate the RTAS indices sequence lock context
->  powerpc/pseries: Annotate the RTAS physical-attestation sequence lock =
-context
->  powerpc/pseries: Annotate the DTL debugfs read lock context
->  powerpc/pseries: Disable context analysis for the CMM hotplug =
-notifier
->  powerpc/pseries: Enable context analysis
->  powerpc/powernv: Rework OPAL console write to remove conditional =
-locking
->  powerpc/powernv: Enable context analysis
->=20
-> arch/powerpc/include/asm/book3s/64/hash-4k.h  |   4 +
-> arch/powerpc/mm/Makefile                      |   2 +
-> arch/powerpc/mm/book3s32/Makefile             |   2 +
-> arch/powerpc/mm/book3s64/Makefile             |   2 +
-> arch/powerpc/mm/book3s64/hash_native.c        | 122 +++++++++++-------
-> arch/powerpc/mm/book3s64/iommu_api.c          |   6 +-
-> arch/powerpc/mm/book3s64/subpage_prot.c       |   2 +
-> arch/powerpc/mm/nohash/Makefile               |   2 +
-> arch/powerpc/mm/nohash/mmu_context.c          |   1 +
-> arch/powerpc/mm/nohash/tlb.c                  |   8 +-
-> arch/powerpc/platforms/powernv/Makefile       |   2 +
-> arch/powerpc/platforms/powernv/opal.c         |  30 +++--
-> arch/powerpc/platforms/pseries/Makefile       |   3 +
-> arch/powerpc/platforms/pseries/cmm.c          |   1 +
-> arch/powerpc/platforms/pseries/dtl.c          |   8 ++
-> arch/powerpc/platforms/pseries/lpar.c         |  59 +++++----
-> arch/powerpc/platforms/pseries/papr-indices.c |   3 +
-> .../platforms/pseries/papr-phy-attest.c       |   4 +
-> arch/powerpc/platforms/pseries/papr-vpd.c     |   3 +
-> 19 files changed, 183 insertions(+), 81 deletions(-)
->=20
-> --
-> 2.39.5
->=20
+diff --git a/arch/arm/configs/sama5_defconfig b/arch/arm/configs/sama5_defconfig
+index 6e5f845e95db..4eb3238af5b7 100644
+--- a/arch/arm/configs/sama5_defconfig
++++ b/arch/arm/configs/sama5_defconfig
+@@ -219,6 +219,7 @@ CONFIG_PWM=y
+ CONFIG_PWM_ATMEL=y
+ CONFIG_PWM_ATMEL_HLCDC_PWM=y
+ CONFIG_PWM_ATMEL_TCB=y
++CONFIG_NVMEM_LAYOUT_SST26VF_SFDP_EUI=y
+ CONFIG_EXT4_FS=y
+ CONFIG_FANOTIFY=y
+ CONFIG_AUTOFS_FS=m
+-- 
+2.43.0
 
