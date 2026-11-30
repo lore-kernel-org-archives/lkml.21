@@ -1,76 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043861;
-	b=NeqKRxPjV0FaebpMc2Wzr/WU/caEGZXKlLlT3OFeStSZbOnrpmLzKBt3+BCfSimgt7pz
-	 ljFz29mjCEYOpuhuejuxwldl6l/59++kjVp41qVdRwRQQi/ZOSO0TTATvCeYNp4mO7QfI
-	 alPTz2celZSBiWY2twjHE2dV1uUglMCLjnzapO5JHhz5ppkvymN0qh3NDj8ss7tDPlPil
-	 Ipp3eslDkJDQ8rc26OE8KDJuOOgKgmZtwOHt6ZW30kpH6wrRuUL9wuME5SYj4ZWBb3cJq
-	 UYRQegLldC76HukBNAT/0yriVzFEktk5B4OOYTW9l59GHwPd1lPxM8ZxsNosk83abhQ==
+	t=1796043876;
+	b=mZ5F/KPD80aN4lbhL+sm6y9qLM05TOxPwxIbkuA0wkm+uMlwk3cOdt/9rMn2K5ED2Lsh
+	 s6Jb5BUGKJqLeV+U8xpQHVOGS/HPUHPHqOc1OeHQKUsxzdkXinPjW9iRhWrpEYIcS1PHF
+	 5pRYNLpC5dwRbhTEs5eAwec3s43H861+v2iTdOOpmzNPvDacqduJTPoHgDQO7RnJ4ApZB
+	 dWdLQmqy+XUaRVK4dR63Fut/OJFpLuZrYL9UMsK6vA7IeD70w60PI6Z/FZ72yXRLlzNzR
+	 E0AuvOvZ2n69PcrVca/jVXJcGM28otrsnF+FoTQV2nH1vjc524yxNXEsesT5cS2k/YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043861;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/9cbAbroiOzCCrzJpGQx/9KL9LGa+aBNtcyEtANe1uw=;
-	b=ota/o+DS6/L7Xj2qRihkRpwrzi9/ISnFxqhu9W2GqjYbVwYzEz5gOwHX3yC9EXcYt3Jh
-	 e20Nyhb5Sl2GvHOTU4UKw761YDypoelHDei80LzR7z6hIJBKIt50wocoJ5p/TetXehEyg
-	 IN7Z7UIR7TRfVKJ0l8dXdbAgncEToHvCN1jZhMrolL22KHO+X+S1K5iTAXrNEhsbP3Ez8
-	 cRLEMXd6izojzaw6wvqWkKTEwZ0GNZJl+01TZn/ZP977q4QJmeR+/mBWoFc3o0ayV3EAK
-	 4u+1aiot92ZWb7rieyNHUYEjeGKEIZGKAPo6bCpcMrLyADafw72YBGmzQpuSPQmohYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043876;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=iyec6ql+EFg3z/i+X5IBAa0rZHm1dzxEBZ7Va1CwLmZfMoHIwFnjGCKYFXNkEdCTKzub
+	 K1JWghoLwka3e3ePQyL8ju1ghwfnoxsmj8+2tLtBm4WNID3ibLJOoPc0VjBnjGb3Bmo1L
+	 G6JRlVB1Xo/7k8MgvUBYbFW4rUgfds3zSjwQcER33yPFkmJBsMKilAobfrh7Z0cXT4/wZ
+	 msC5QyMtMcQc3dmSijiCsWEBj8XUfzfXlR/S+seD0OX8bka7dInnekV7UifhyVPsz4PBR
+	 ns8rjhdcILYiJg2Hv6N4l6lKRFDhSktKLBj7Sy650mqd41d5wgLYMwdW0gezRPGFE7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LcdyVkSR;
-	arc=none smtp.remote-ip=203.205.221.245
-Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1C9606A31C;
-	Mon, 30 Nov 2026 13:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF1C9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8BE606A320;
+	Mon, 30 Nov 2026 13:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8BE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LcdyVkSR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796043850; bh=/9cbAbroiOzCCrzJpGQx/9KL9LGa+aBNtcyEtANe1uw=;
-	h=From:To:Cc:Subject:Date;
-	b=LcdyVkSRQHrxT7f7sfrZRPEKKj5XqpBNUZG019mVKoPxyf1aHdZEkMrW5WpNiriur
-	 DHON9Fa7DGyuAKjmAUdq3k6KhsPayjeSwprwG6UBiJfiyEhs4PjSPT2SnJsTs47lV4
-	 rgbH+zcUlJyC2Y812nyu8XThYO/HBSj40BUG107E=
-Received: from Liujunyuan.. ([183.94.22.46])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id F62D8A2; Mon, 30 Nov 2026 21:03:54 +0800
-X-QQ-mid: xmsmtpt1796043834tf6x1lvzg
-Message-ID: <tencent_A0751604ACAD2E3AE803C9A9CE8FB0E1BC06@qq.com>
-X-QQ-XMAILINFO: Nr8YfRCXK4tZheA1jJrNPq60hfjWU5+6sHWQ1DCPDc9oaIL57Pi1uP48p5YSlv
-	 RFPR2PWvxjB/GeXBFOQxBfLxMH+GSQrjzrDMGBY8MMRs82uRUuhfUpCqzEpzZTsUj37TKHSKCkOL
-	 /d3naepmdaNOLKtsMZJ4dbHP/3F1cD24sA0ZC5WaOle645Y0yzEPo5TwluoW9O3VS/qH7J0xsSpA
-	 KmZ9B8lgd6RR7zUOTA5J78+GrhLRJdIzg8BXJO9MCDV/eq+PyjpoqdVP5vi/7yQXJN8AAT/QBgNG
-	 h/smss8Ulz53MnGkQv4EBYQ0M18/XB6O9hVkQLOsQcYIzHIB8l/MWf1byan71DzrLXXt6pVGr0kG
-	 r+fO1zzP9KGHHkEAsX95Zh8JGl4L2vM2jUq6+741/aKXHe33XnG7iQdcVzChNlXOQUXR3He9HvBc
-	 sAAlXqIkHwrxwco6SVeUdib33kCxc2BnYf6V6C2o4piAE8ik135wYpZl+vOPoRQCFmcN0jDoGq54
-	 gVqkkV838wkvpXQPCiAz2FIaXhT8lblmSr84RzeROaC3ntykndks6I/+6GQfmY7/wvUYXiQEY9uj
-	 iTs+N4qSMZvobzY+oCAZgrp+0MehgAKyMq5u6zk5aKRjqy98Lsih3D/geZqFEkkW0bi5Oop3n9Iz
-	 dC56DkI84ScwPpJ9op5BGMdqmukb5q480ANg3y1rqIFkF3xTaQcpHvH1s65sFvZyQ25QOmNsfA1r
-	 JU/lom0AK2VuPs03/qbG3grdM9sn/mIuJvV0Ucx7gRrfDtMS0JyUc2IsU84k05mm9WQ5K+yZg9ZL
-	 sAdITZsN7/LTNesyoM6s5STtvx42hJAHv2eV5OnYuQASyJtw7+Hxy7KusofqYUGFCR0oL+fuEMxR
-	 ow/a3dY8dVBIALH3qULZ5VDMPLjDbU3Vv4VdsTd49mrZYcCpEvrs85po1FguCUGSzI1o86FRm3WJ
-	 b24Z2F3Ejw1cKT+pnH42GcUrz84b8+IHz3gsgXsleYdMpr7d9eTl7vklkUWeGNvBkkY6YP3hrOUj
-	 fsDq9nXC95rN4cU+U6TQBA9WjajRsdcPjdiXQ6gWtw+CL1i57CzrIMtzh36itObN4wD/fPGbLz2p
-	 v+PGF/
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Liu Junyuan <2058432396@qq.com>
-To: nkapron@google.com
-Cc: gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com,
-	Liu Junyuan <2058432396@qq.com>
-Subject: [PATCH v2] usb: gadget: udc: handle NULL request in tracepoint
-Date: Mon, 30 Nov 2026 20:59:53 +0800
-X-OQ-MSGID: <20261130125953.15606-1-2058432396@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PutVLLKy;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmOD54rE
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 0C3CE1F78E;
+	Mon, 30 Nov 2026 13:04:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796043874; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=PutVLLKyJMfd7HaBL2Z4EQ21ZC5lDJ+ZNu5MkT8sXcGoU3EDKN0JbI0uUiq9YAvkCfD35N
+	QC8EXrL6Yb7yI9mVovgRmUqThwx2a6LvcV7I2FqdjpJ5Gt+cB1FfizQxpPKwgKV+pHSQuK
+	pjQ14G4MvKpRMVLxzzHqI0h8lmscKBs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796043874;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=LmOD54rEA4drKO9KOSe5zeSMUsaCDQTmQG/fdZDg9zDOUFDTYMGYiE6XGBRY2aALLzGEv9
+	05OTAj608d2iqJDg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796043874; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=PutVLLKyJMfd7HaBL2Z4EQ21ZC5lDJ+ZNu5MkT8sXcGoU3EDKN0JbI0uUiq9YAvkCfD35N
+	QC8EXrL6Yb7yI9mVovgRmUqThwx2a6LvcV7I2FqdjpJ5Gt+cB1FfizQxpPKwgKV+pHSQuK
+	pjQ14G4MvKpRMVLxzzHqI0h8lmscKBs=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796043874;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0CTwDL92CZrHYE3x/rpEJfew28P+yxbgrJucTcv3CNI=;
+	b=LmOD54rEA4drKO9KOSe5zeSMUsaCDQTmQG/fdZDg9zDOUFDTYMGYiE6XGBRY2aALLzGEv9
+	05OTAj608d2iqJDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7E7BF13326;
+	Mon, 30 Nov 2026 13:04:33 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id PkHYFmF0DWsPOQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:04:33 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id A112A51364; Mon, 30 Nov 2026 14:04:32 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:04:32 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] nstree: reject a non-zero spare2 in the listns()
+ request
+Message-ID: <mmyuy4iex3dclthazjkgfrsyodo6qai2gmac6a6323xsnk7wzr@ot23bi3f2dy5>
+References: <20261128140623.19-1-ndokutovich@gmail.com>
+ <20261128140623.19-2-ndokutovich@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,70 +112,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128140623.19-2-ndokutovich@gmail.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_COUNT_THREE(0.00)[3];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.com:email]
+X-Spam-Score: -12.80
 
-usb_ep_alloc_request() passes a NULL request to
-trace_usb_ep_alloc_request() when ep->ops->alloc_request() fails.
-The udc_log_req tracepoint assumes req is non-NULL and dereferences
-req->length, causing a NULL pointer dereference.
+On Sat 28-11-26 17:06:22, Nikolai Dokutovich wrote:
+> struct ns_id_req documents @spare2 as reserved, and copy_ns_id_req()
+> already rejects a non-zero @spare.  Reject a non-zero @spare2 the same
+> way so that both reserved fields are validated consistently and the
+> field can be given a meaning later without having to keep accepting
+> callers that filled it with arbitrary bits.
+> 
+> This makes kernels that already have listns() reject a value they used
+> to accept; no valid caller has a reason to set the field.
+> 
+> Fixes: 76b6f5dfb3fd ("nstree: add listns()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 
-Make the tracepoint handle req == NULL so allocation failures can still
-be recorded safely.
+Looks good. Feel free to add:
 
-Reported-by: syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2a7ce560c30c4ca3bc22
-Fixes: 5e42d710a108 ("usb: gadget: add tracepoints to the gadget API")
-Signed-off-by: Liu Junyuan <2058432396@qq.com>
----
-Changes in v2:
-- Use a space-separated full name in From and Signed-off-by.
-- Keep tracing allocation failures and make the tracepoint NULL-safe
-  instead of returning early from usb_ep_alloc_request().
+Reviewed-by: Jan Kara <jack@suse.cz>
 
- drivers/usb/gadget/udc/trace.h | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+								Honza
 
-diff --git a/drivers/usb/gadget/udc/trace.h b/drivers/usb/gadget/udc/trace.h
-index fa3e6ddf0a12..bcf89b5693db 100644
---- a/drivers/usb/gadget/udc/trace.h
-+++ b/drivers/usb/gadget/udc/trace.h
-@@ -239,15 +239,27 @@ DECLARE_EVENT_CLASS(udc_log_req,
- 	),
- 	TP_fast_assign(
- 		__assign_str(name);
--		__entry->length = req->length;
--		__entry->actual = req->actual;
--		__entry->num_sgs = req->num_sgs;
--		__entry->num_mapped_sgs = req->num_mapped_sgs;
--		__entry->stream_id = req->stream_id;
--		__entry->no_interrupt = req->no_interrupt;
--		__entry->zero = req->zero;
--		__entry->short_not_ok = req->short_not_ok;
--		__entry->status = req->status;
-+		if (req) {
-+			__entry->length = req->length;
-+			__entry->actual = req->actual;
-+			__entry->num_sgs = req->num_sgs;
-+			__entry->num_mapped_sgs = req->num_mapped_sgs;
-+			__entry->stream_id = req->stream_id;
-+			__entry->no_interrupt = req->no_interrupt;
-+			__entry->zero = req->zero;
-+			__entry->short_not_ok = req->short_not_ok;
-+			__entry->status = req->status;
-+		} else {
-+			__entry->length = 0;
-+			__entry->actual = 0;
-+			__entry->num_sgs = 0;
-+			__entry->num_mapped_sgs = 0;
-+			__entry->stream_id = 0;
-+			__entry->no_interrupt = 0;
-+			__entry->zero = 0;
-+			__entry->short_not_ok = 0;
-+			__entry->status = 0;
-+		}
- 		__entry->ret = ret;
- 		__entry->req = req;
- 	),
+> ---
+>  kernel/nstree.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/kernel/nstree.c b/kernel/nstree.c
+> index 44e07d0fa8e5..ba5743dd4f17 100644
+> --- a/kernel/nstree.c
+> +++ b/kernel/nstree.c
+> @@ -437,7 +437,7 @@ static int copy_ns_id_req(const struct ns_id_req __user *req,
+>  	ret = copy_struct_from_user(kreq, sizeof(*kreq), req, usize);
+>  	if (ret)
+>  		return ret;
+> -	if (kreq->spare != 0)
+> +	if (kreq->spare != 0 || kreq->spare2 != 0)
+>  		return -EINVAL;
+>  	if (kreq->ns_type & ~NS_ALL)
+>  		return -EOPNOTSUPP;
+> -- 
+> 2.43.0
+> 
 -- 
-2.43.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
