@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057126;
-	b=z/9Zkf6N8Lwz2OAy27vHQNB4Bo2WA72BgJC4me7efgG7u+xOIYSq6Y380zcW8bGSsUi4
-	 EJJuMgIOj+g+ELsrHInZqtKS0XgW088mvSJ8Kw/nCdu9RUkvZ7zrNuxn04gvO1wA5wJbF
-	 V2+DORm7eaj0US/O1v6QMDlh+GgvN0ywBpK5SEhOUshB9O1bqp26t5J+Oa75eGPllo90p
-	 0Ei5N1dmoRrhcNr652Ilsi6BU5z7bE/gxvdKerRyrHEZkqVKyInACNjrG+UcBpv8lTSgl
-	 0Cs+5NASK+sLleNCEgxLY146XexsAZxOvV4NrIUFwu5UINCpfd8IK0CTvAueLLOSbDg==
+	t=1796057127;
+	b=4TiMsXoAIfmQn96sJcIL3yqSLekkto/dpKd4UPBnIe9I6INeNYS7BP/V6zJVuvxJi5f5
+	 TxYmtTv/GaPl4A2/mch6/ADkdpEbPB8Z3SvAs0sgdOMSdYv3vDtNtROZmXqEdjiPrg377
+	 TalYUjJ4nP6gsNnKM6D/RDZmDudrdGzc7r1tkVTPwH1g6XVNlj4+nWzykVu6jI6yTsBEe
+	 Ew75MQJpw4KbntdQ2kU0R4LIp776Qi81fu44z//5Op2Hxd9w4hpbc7a6jhEoxEycLtq7d
+	 3PqgZdVKWrmOpCwky1phpi0TH7lipiclFl45n07C6Tvu4FnVVVQraWmG3IR2kN89NDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057127;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/13jWHe1C90Hf2exECrNqRbZ8mBsv2EFj6Bcx8Cznss=;
-	b=WdcV+VQ5oQOZnW3DPUv+jDcSW6Yz/NY3z1D0bx/ZxOnPbsNduXwvcHkr4+q0gjIYh0/s
-	 UvDZKFKmm2Z6LGK1qfX6AzjxmBjVGooUCuSNWRMgvP5z1395gs7nyk2d42zpMi1VxY2dO
-	 svEFDJAz2ciVTBzryoxEQJgaMtgQcLhiDCKll2jKlzA40Zu/d6c3WPJ1aaQbZLQswFmFs
-	 gzvr7CpAZBjv5IyfQB4rEzgF0PXpCYzd6I8KlAGU7ItCIPTcBMdR1mJOrI0G/qHBgaUhP
-	 yaJSYkBXtzeJkIXvYWSe0ZbyqkNrMUILl6EV6UsCZsydSVtBr1SPjB8fy1YPG3inkhQ==
+	bh=8eLgNuslzjJN4/te/K0TVTCtAX6hL8KT5JMW9RllMR8=;
+	b=J7cw6d+HmQic9HB+DV6arZuQoaRMebdbO+rsRUOoPFeC7gLXWJNmRixQA8iBY998JP3L
+	 ZTCRv5McMul7Rm19oPQkSqJ1ySpveJbIkk2XPdM0XvDN7PxvdlFDFA/Q4ZGfHrVEEu9GX
+	 mfDglEu+ytK+nauIqDeK8VLrEyWQMDLw1Ug/NdXeSOBcxNscMqBo49KZT9gnHdOJBFgc5
+	 gYe4e8w2FXInIOgMD6ykEIbCBG8DL3PjTfH9v+FeEH3Ql1xtak7Y4oI8oaRlypHf8I9Bn
+	 hR0uWMBWL2y9ewA8Yi/hf0plQbOCUCmmhXW+mI8sBTgW72u+KQdiLws3vzSKUc1x7lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=meuLjHCc;
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bSe4dZ0U;
+	arc=none smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E1CB60A2621
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E1CB60A2621
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4563E60A3803
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4563E60A3803
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=meuLjHCc
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71b7b706946so2461299eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:45:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bSe4dZ0U
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-702fd86d674so6914605eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:45:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057124; x=1796661924; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796057126; x=1796661926; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/13jWHe1C90Hf2exECrNqRbZ8mBsv2EFj6Bcx8Cznss=;
-        b=meuLjHCcQ+u2W1MrDYPzsB6YumkfMPYmBQ/A8oCjcpi/mGPzeP5WQFpczQSPYihhoc
-         Ffu7YNkBEfnqZYOAYJIlsUZlKbrGdifGR5dIzzaMpjNoGcpMDTWTt2WlprqDcCVjmyGc
-         AOic9fVvKZS2gc5d5rEMCPRg+2vN4eDE77bV08rmupJA6wrEtRjZw2pWPDHWWI+9MB1f
-         emC6gQnNzalDTzIRISBkHWJlUOTEXU2mIt/ed2LaZ1Rdnl+A/t4zzKe47nq3SPeCuzx3
-         5+N0c+gXxCVdVa2yUkku418ZyaZzMMIq1xDgKjsyIR/Kk07ObINdeoTKiJMSAq+uiIaN
-         8kMQ==
+        bh=8eLgNuslzjJN4/te/K0TVTCtAX6hL8KT5JMW9RllMR8=;
+        b=bSe4dZ0UItIyRU7VBqL78K4wPCY07/3aihsSY9NooMxB2CXNaLxM0+Y3lX89cspk4U
+         lU0N5dGo0mWJ/yY+lZzAmsBSX0qU136IHdICTTup71x2gTMLDSFT7hXI2xRmSr48BSBz
+         e1o9PdVqczUeylAw/r9hxyV2ILyYnxTabAq6Z3FiuJ/uLUPWluY3/vEdeRPVQychXT8/
+         iDmle6uPtPcd2nr0tRtswaEwmbOgzTRJgy92X/SgxBTR/4yZ4WbCnZ1gpN7I2aN6ERos
+         UhImnpQCtd5Ax11RXBMTJnRP03phVhKLMdZ59A7aLT3wFxBMUdAcvpXOlxoxVxV7rl0O
+         FqfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057124; x=1796661924;
+        d=1e100.net; s=20260707; t=1796057126; x=1796661926;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/13jWHe1C90Hf2exECrNqRbZ8mBsv2EFj6Bcx8Cznss=;
-        b=mqHP9W2VXu2jz+WHj5Klln8/upN9TH81APwWx4f8v2OOhHKqaunZHEVlLs7UifOjUl
-         UugqLKVjnF+r+LHWQAmXohH6+9zjnPQ06o5X8WDag6rnHe03ww10jXXyHUij0rB0uAAE
-         50LZl8vIj1VOsdvzdw5QIPuCwxec+I0gh18rxngAVYypIswk1qAAzNFxbRHzm4PiEx3Q
-         0kzX1VYAHpcxdHsDnVaZKaVoK21ea+Ji9K3qvgtKU50wGs4TIOfoHNquBnH2vQQ2RJzb
-         S5k94/rCQ7liasL4GpDJifxWwSs8J6dlc7uzLwptbqtEejAQp+Lp2/HQ+trcs6rSKUeT
-         EIMw==
-X-Forwarded-Encrypted: i=1; AL+hErHxsyM0l7993d2EVN/y2e24jNojnXi1cV0rV0Na1jdyZskyeeMhhn2JXPjVZX3PbXhuZ3fmcWivJRRPPB8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mykWMEtK7Q10LqNBTsnYyKc2qxp6lJ5/Q0tU3Lk6hL7oIdosk
-	gI88HPkMxRQs1iwnwCbfy7eP45lb93Q1IX3Y4jJyUvRqrY97qlDmCUEG
-X-Gm-Gg: AZFdTZd/NET9ntmPFSeJznNuZBGJEGtLX6Lialp5bfKHtKI2isrojU3I2sXSSh9BFvU
-	64/fHsmCTnI9K7xRZCTKpHNDUSH+KrZMiXtZeKENYS8wBaKiTkBtWcJdpvRx6bJgynOXi8mfkuz
-	l8jQWH8Jz0HqQPuSgNyuwqGVEITU2r9Lfj9ADMrCNOJR4PE4J6d/q6joHmZmARtjhzt1I9QZ2jE
-	3beudvZH5bDmW8TkPa1LEBgDuLrLQDUVwGAIW+9i5Rzfs9L3B2q2pxMwAz092njzbs1w7NHx1X/
-	5rnwachzm6c3uegYOO24mWVl7iKGTTLixpEjFmqoUmQJ67Dznn2UDqmXaN5za/ZhlhenJEFB32+
-	LyAIZMoh25f+RkM3lF0HcgeaflOL49TcnNASoGa9/lIWiKCJ7e8Tg6xL43Iej192J2WG5NKv3U8
-	1bgOmGjZuew9IKWAnj3xaw+0uKyaHL3c9uc+xu19jD2WdVtpqfqrwbjQRXkRSFxeAaygY1oYW93
-	QhXYHs8VITLkkZFY3lfBKD3JAYtJE2s3UT/9ZY7sNWx7YbxODHI4iBKgBJtIgcp1mEHH00EiaYL
-	b95XpAg2BRC5FVjlSBL1WdYUp2Fbzak78JEulAto15rQjQ==
-X-Received: by 2002:a05:6820:a511:10b0:71b:3b7:f5c0 with SMTP id 006d021491bc7-71b3955ed62mr18245906eaf.66.1796057124071;
-        Mon, 30 Nov 2026 08:45:24 -0800 (PST)
+        bh=8eLgNuslzjJN4/te/K0TVTCtAX6hL8KT5JMW9RllMR8=;
+        b=0sIacCGTJaRu8HU1VrGvA0+C7VZFBNwuPeUZZW39uNgJ3p+w0VAdj5Z3zI8nrmCn04
+         RqsSvN5zrXIFoYAYhPtljD/km2Z1/zgNf0Ae3kgAUX8uTHYynoEVR1ELP069N6Hfi3kG
+         jrZN9Kr6jxL3M8/QPIcucbpvuyFbm4Fo4FH5PYBusn5DYTOk7OuBZ4zvrrTioSWT81bG
+         mDVPpyFsgdCOvOWYfv/zvkTFp+LbYKf4AGBAH1TjW+llIYSVBpzQ2T+Bih+gsvNraqnx
+         uaKzC1jE6mbb6+vgiFoIVxKIb48KrSQ6Tp1v2xTnv7ZmbYiY/+boOJHI3tH7TwmBwycB
+         6b6Q==
+X-Forwarded-Encrypted: i=1; AL+hErFcP4/C04U2o0MTzRRS8DAqptOKCOfPxCur49cGvUaVZm7HtS2T9sNNz/UUT23VinbA1vzB6OUwUmutL2A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9by9rBpNWZhMDevxQJTPrhgjA86LPLzLHCZ1OuQhg2cdtWkx3H
+	S8zRe90GXrIqJ0HEqvK9LrAzdafIal/UytBXFMkFMEMBW7c0HCyWa4SYj/gbbu8z
+X-Gm-Gg: AZFdTZcqEYWsGcrhFLIG4jjg81STu0gxEtjEJCkQhVU1odQ3w5yY4Ck4MrSOHRYCSf8
+	97BAXzQplaVgLCOkGX4CwVK7he70cHMjLEYXuJe9cSnE30AWAyHrJQzy+E4osIkMmaHU1NdIZIo
+	LuiADuz4qvkp0BdXaanvjE8RfHy91twiLZsihzbLLYaXIupw6mWEAp55GxSoEAvU2a9pUsay2gp
+	oAFOraXAbYRDbFPlmbak4vkJ4z73Os8R26hh6LE/skPvEUaNy1bbyj13s0zfxlBINir7VyAJhPA
+	FBiUY2TSICiRpmdUF+HUGrjSZm4XpPrkp0a/WgrqsScV+s7cyuNzKogrWmctKxfFq35EF9Kh/0J
+	014EbfbOFBmsnfuTwSHEBNqeYg+wvGZ2fMzJHzIxHkejqDqmhtX2lwxF4RF3/xsCfIYOfVPbbuj
+	RC6GdX56cmy7PEn1u8eppT4iykhDKMyxV0ppQhLajWQhMUUa86BngIwMHgP5WuChEz3GnYdZq3d
+	GVoPxNXOwDrXUGx41IZB4rG0jbEWU6FBEuDYbl0VTHTDUSr9gA+Vw412Yyfp9ibxY579cQKMg5j
+	YHMZJeYql4vj6BRA5NOOvFaLMzCNjEaCexfmJYAB7jacAA==
+X-Received: by 2002:a05:6820:162b:b0:71b:911f:ae01 with SMTP id 006d021491bc7-71b911fae90mr11480986eaf.55.1796057126033;
+        Mon, 30 Nov 2026 08:45:26 -0800 (PST)
 Received: from localhost.localdomain ([2600:1702:4ff0:baa0:5054:ff:fe3d:4ddb])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm28002053fac.8.2026.11.30.08.45.23
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5f7ae7dcsm28002053fac.8.2026.11.30.08.45.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:45:23 -0800 (PST)
+        Mon, 30 Nov 2026 08:45:25 -0800 (PST)
 From: Will Porter <mrwillporter@gmail.com>
 To: Takashi Iwai <tiwai@suse.com>,
 	Jaroslav Kysela <perex@perex.cz>
@@ -86,9 +86,9 @@ Cc: Christian Ruppert <arc@gmx.li>,
 	linux-kernel@vger.kernel.org,
 	Neil Andrews <neil@androos.io>,
 	Nikita Tarasov <nik@tarasov.top>
-Subject: [PATCH v2 19/21] ALSA: mixer_audient: Add Audient iD14 MkI controls
-Date: Mon, 30 Nov 2026 10:44:26 -0600
-Message-ID: <20261130164428.2930348-20-mrwillporter@gmail.com>
+Subject: [PATCH v2 21/21] ALSA: mixer_audient: Replace the Audient iD14 MkI FU 12 control
+Date: Mon, 30 Nov 2026 10:44:28 -0600
+Message-ID: <20261130164428.2930348-22-mrwillporter@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130164428.2930348-1-mrwillporter@gmail.com>
 References: <20261130164428.2930348-1-mrwillporter@gmail.com>
@@ -103,488 +103,300 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The iD14 MkI (2708:0002) has its monitor controller on extension unit
-54 and its output routing on extension unit 51. The headphone level is
-on feature unit 10 (CN 3-4, which the descriptor does not declare).
-The mixer is mixer unit 60. The generic driver cannot find the vendor
-controls and creates wrong controls for mixer unit 60 and feature unit
-11. Add the MkI as a device with these tables. Apart from the tables
-and their macros, the patch adds the device ID, its case in
-mixer_quirks.c and the map entries that hide the generic controls.
+Feature unit 12 sets the level of the mixer outputs: channels 1-2 Main,
+3-4 Cue. Two firmware faults make the generic control wrong on the
+MkI:
 
-Monitor and routing controls: speaker volume, cut, dim, dim level,
-mono, mono mode, polarity, talkback, headphone volume and mute, and
-one routing selector per output channel. All of them read the device
-on every get: the front panel knob changes the volumes and the cut and
-mute states.
+- GET CUR does not return the FU 12 value. It returns a reply buffer
+  that the device shares with FU 10, MU 60 and XU 51. The buffer holds
+  the data of the last GET or SET to any of them. So the generic
+  sticky-GET check passes, because GET echoes the SET just sent. The
+  check then writes the stale value that it read first to channel 1.
+- Main L ignores its level, but Main R applies it. So any Main value
+  other than 0 dB unbalances the main outputs. audient_id14_map already
+  records this asymmetry. A loopback cable measured it: Main R at
+  -20 dB and -40 dB changes its output by -20.0 and -40.9 dB. Main L
+  at the same values changes nothing. Cue L and Cue R both work: Cue L
+  follows the set value within about 1 dB down to at least -70 dB; the
+  headphone residual hides lower levels.
 
-The volumes are s16 values in 1/256 dB from -128 to 0 dB, in the 1 dB
-steps of the knob. -128 dB does not mute the headphones, so the TLV
-does not declare a mute.
+Replace the generic control with one of the same name, count and range.
+It is "Monitor Mix Playback Volume", with four values from 0 to 127 in
+1 dB steps. 127 is 0 dB. For Cue, value 0 writes 0x8000 (-128 dB, one
+step below the GET RANGE minimum of -127 dB), and the TLV declares it as
+mute. On Cue L, value 0 gives no output above the fixed headphone
+residual, about 76 dB below 0 dB. The four values keep the Main L/R,
+Cue L/R layout of existing saved ALSA states.
 
-DAW Thru plays the USB stream past the monitor controller, so the main
-output selectors name it "DAW Thru (full scale)". The headphone volume
-and mute still act on every headphone source, so the headphone
-selectors name it "DAW Thru".
+The control holds Main at 0 dB: Main L does not apply a level, so 0 dB
+on Main R keeps the main outputs balanced. A put always sends 0 dB to
+channels 1-2, whatever Main values it asks for. After a successful
+write, get reports 127 (0 dB) for them. For Cue the control shows the
+last value the device accepted. At probe the driver writes Main 0 dB and
+Cue muted, once per channel. A channel whose probe write fails reads as
+mute until a put succeeds.
 
-Mixer matrix: mixer unit 60 mixes 14 inputs (Mic 1-2, Digi 1-8, DAW
-1-4) into four outputs (Main L/R, Cue L/R), CN = input * 4 + output.
-GET RANGE reports -127 to 0 dB in 1 dB steps, so the generic driver
-creates four "Analogue 4 Volume" controls with values from 0 to 127.
-The crosspoints take -128 dB (mute) to +6 dB in 1/256 dB steps, as on
-the EVO4, so they use the same control type. Add one stereo control
-per input and output pair: "Mix Main <input> Playback Volume" and "Mix
-Cue <input> Playback Volume". Hide the generic controls in the MkI
-map. The driver reads each crosspoint at probe and writes nothing to
-the mixer.
+The iD14 MkI profile in alsa-ucm-conf writes 127,127,127,127 to this
+control at boot and when its HiFi verb starts. The new control accepts
+that write: Main stays at 0 dB and Cue goes to 0 dB, the same result as
+with the generic control.
 
-Write-only controls: some MkI controls cannot be read back:
-- GET stalls for the input gain boost and polarity (feature unit 11),
-  the iD key function and the digital input mode.
-- GET of the talkback source answers 0, whatever value a SET wrote.
+Differences from the generic control:
+- Value 0 is now mute. It was -127 dB.
+- The control holds Main at 0 dB. A Main R attenuation stored with the
+  generic control (for example 107, -20 dB) now restores as 0 dB, which
+  raises Main R by 20 dB. Main L never applied that attenuation, so
+  Main R comes up to the level that Main L already had. FU 12 comes
+  before the monitor controller (XU 54) and the headphone level
+  (FU 10), so the volume knob still sets the listening level.
+- Cue starts muted at every probe. An output routed to the Cue Mix
+  keeps that routing across a module reload or a rebind. On mains
+  power it also keeps it across a replug. If the probe writes succeed,
+  that output is then muted until user space sets the Cue level
+  (alsactl restore or the UCM boot write). On bus power the MkI returns
+  to DAW Thru when it enumerates, so no output is on the Cue Mix at
+  probe.
 
-For FU 11 the generic driver creates "Input Gain Control" and "Phase
-Inverter Control" and logs "cannot get min/max values". Add:
-- Mic 1/2 Boost Capture Switch (+10 dB)
-- Mic 1/2 and Digi 1/2 Polarity Invert Capture Switch
-- iD Key Function Playback Enum (ScrollControl, Mono, Mono + Polarity,
-  Dim, Talkback)
-- Talkback Source Capture Enum (None, Mic 1-2, Digi 1-8)
-- Digital In Mode Capture Enum (ADAT, S/PDIF)
+The control is a new type in the device table, with the INIT_HW, CACHE
+and GET_BROKEN flags. GET_BROKEN, because of the shared reply buffer:
+the driver sends no GET to FU 12. The unified get and put convert
+between the control value and the device value, and hold Main at 0 dB.
 
-and hide the generic FU 11 controls in the MkI map. The device refuses
-polarity on Digi 3-8 with EPIPE, in ADAT and in S/PDIF mode, so Digi
-3-8 have no polarity control.
-
-These controls use the cache, init and force-set flags: they show the
-last value written, every put sends its value, and the probe writes
-each one once so that the value shown is true:
-- boost and polarity off, iD key ScrollControl, talkback source None
-- S/PDIF: the MkI's measured power-on mode
-
-If a probe write fails, the card still registers and the kernel log
-names the control. Until a put succeeds, the control reads its probe
-value, which the device may not hold.
-
-The probe write replaces any value the device kept. On mains power the
-device keeps its values across a replug, so the controls return to the
-probe values until alsactl restore runs.
-
+Co-developed-by: Christian Ruppert <arc@gmx.li>
+Signed-off-by: Christian Ruppert <arc@gmx.li>
 Signed-off-by: Will Porter <mrwillporter@gmail.com>
 ---
- sound/usb/mixer_audient.c | 316 ++++++++++++++++++++++++++++++++++++++
- sound/usb/mixer_audient.h |   1 +
- sound/usb/mixer_maps.c    |   2 +
- sound/usb/mixer_quirks.c  |   1 +
- 4 files changed, 320 insertions(+)
+ sound/usb/mixer_audient.c | 124 +++++++++++++++++++++++++++++++++++---
+ sound/usb/mixer_maps.c    |   2 +-
+ 2 files changed, 115 insertions(+), 11 deletions(-)
 
 diff --git a/sound/usb/mixer_audient.c b/sound/usb/mixer_audient.c
-index 77f48d9a74917..62f87283485d0 100644
+index cc33ccf83c1c2..93fad4b74e18d 100644
 --- a/sound/usb/mixer_audient.c
 +++ b/sound/usb/mixer_audient.c
-@@ -3,6 +3,10 @@
-  * Audient driver for ALSA
-  * Copyright (C) 2026 Christian Ruppert <arc@gmx.li>
-  *
-+ * Supported models: EVO4 (2708:0006), iD14 MkI (2708:0002).
-+ * The iD14 MkII and other iD models keep the generic driver: their units
-+ * may differ.
-+ *
-  * EVO4 support is based on the work of Ivan Hazucha for audient-evo-py.
-  * https://github.com/vanzaho/audient-evo-py/
-  */
-@@ -10,6 +14,7 @@
- 
- #include <asm/byteorder.h>
- #include <linux/usb.h>
-+#include <linux/usb/audio.h>
- #include <linux/usb/audio-v2.h>
- #include <linux/slab.h>
- #include <linux/types.h>
-@@ -31,6 +36,25 @@ enum snd_audient_type {
- 	SND_AUDIENT_TYPE_MUTE,
- 	SND_AUDIENT_TYPE_MUTE_OUT,
- 	SND_AUDIENT_TYPE_MIXER,
-+	SND_AUDIENT_TYPE_ID14_MON_VOLUME,
-+	SND_AUDIENT_TYPE_ID14_MON_CUT,
-+	SND_AUDIENT_TYPE_ID14_MON_DIM,
-+	SND_AUDIENT_TYPE_ID14_MON_DIM_LEVEL,
-+	SND_AUDIENT_TYPE_ID14_MON_MONO,
-+	SND_AUDIENT_TYPE_ID14_MON_MONO_MODE,
-+	SND_AUDIENT_TYPE_ID14_MON_POLARITY,
-+	SND_AUDIENT_TYPE_ID14_MON_TALKBACK,
-+	SND_AUDIENT_TYPE_ID14_HP_VOLUME,
-+	SND_AUDIENT_TYPE_ID14_HP_MUTE,
-+	SND_AUDIENT_TYPE_ID14_ROUTE_MAIN_L,
-+	SND_AUDIENT_TYPE_ID14_ROUTE_MAIN_R,
-+	SND_AUDIENT_TYPE_ID14_ROUTE_HP_L,
-+	SND_AUDIENT_TYPE_ID14_ROUTE_HP_R,
-+	SND_AUDIENT_TYPE_ID14_IN_BOOST,
-+	SND_AUDIENT_TYPE_ID14_IN_POLARITY,
-+	SND_AUDIENT_TYPE_ID14_MON_ID_KEY,
-+	SND_AUDIENT_TYPE_ID14_MON_TALKBACK_SRC,
-+	SND_AUDIENT_TYPE_ID14_OPTICAL_MODE,
+@@ -55,17 +55,45 @@ enum snd_audient_type {
+ 	SND_AUDIENT_TYPE_ID14_MON_ID_KEY,
+ 	SND_AUDIENT_TYPE_ID14_MON_TALKBACK_SRC,
+ 	SND_AUDIENT_TYPE_ID14_OPTICAL_MODE,
++	SND_AUDIENT_TYPE_ID14_FU12,
  	SND_AUDIENT_TYPE_NCTYPES
  };
  
-@@ -61,6 +85,154 @@ struct snd_audient_enum {
- 	};								\
- 	static_assert(ARRAY_SIZE(texts_) == ARRAY_SIZE(name##_values))
+ /* Mixer matrix: -128dB (mute) to +6dB */
+ static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_mixer, -12800, 600);
  
 +/*
-+ * iD14 MkI units. The monitor controller, output routing, headphone level,
-+ * input options and the mixer sit on extension units and on feature units
-+ * whose descriptors declare no controls; the generic driver cannot find them.
++ * iD14 MkI FU 12, the mixer output level: CN 1-2 Main, 3-4 Cue. GET RANGE
++ * works (-127 ... 0 dB, 1 dB steps), but GET CUR returns a reply buffer the
++ * device shares with other units, not the FU 12 value. So the generic
++ * control shows stale data, and its sticky-GET check passes and then writes
++ * that stale value to Main L.
++ *
++ * The firmware ignores Main L (CN 1) but applies Main R (CN 2), so any Main
++ * level other than 0 dB unbalances the main outputs (Cue L and Cue R both
++ * work). This control holds Main at 0 dB: a put sends 0 dB to CN 1-2
++ * whatever it asks for, and get reports it.
++ *
++ * It keeps the generic control's name and format: four values, 0 ... 127
++ * in 1 dB steps, 127 = 0 dB, 0 = mute (0x8000). It shows the last value the
++ * device accepted, and every put sends all four channels.
 + */
-+#define ID14_IT_DIGITAL		0x01	/* input terminal: optical and coaxial */
-+#define ID14_FU_OUT		0x0a	/* before the outputs: CN 3-4 headphones */
-+#define ID14_FU_IN		0x0b	/* inputs: CN 1-2 Mic, 3-10 Digi */
-+#define ID14_FU_MIX		0x0c	/* after the mixer: CN 1-2 Main, 3-4 Cue */
-+#define ID14_ROUTE		0x33	/* routing XU: CN = destination */
-+#define ID14_MON		0x36	/* monitor controller XU */
++#define ID14_FU12_MAIN_CHANNELS	2	/* CN 1-2, held at 0 dB */
++#define ID14_FU12_MAX		127
++#define ID14_FU12_MUTE		0
++#define ID14_FU12_HW_MUTE	(-128 * 256)
 +
-+/* Monitor controller selectors */
-+#define ID14_MON_MONO		0x00
-+#define ID14_MON_MONO_MODE	0x01
-+#define ID14_MON_POLARITY	0x03
-+#define ID14_MON_CUT		0x04
-+#define ID14_MON_DIM		0x05
-+#define ID14_MON_DIM_LEVEL	0x06	/* s16, 1/256 dB */
-+#define ID14_MON_TALKBACK	0x07
-+#define ID14_MON_TALKBACK_SRC	0x08	/* GET always returns 0 */
-+#define ID14_MON_ID_KEY		0x10	/* u16: the selector the iD key toggles */
-+#define ID14_MON_VOLUME		0x12	/* s16, 1/256 dB; the knob also sets it */
++static const DECLARE_TLV_DB_MINMAX_MUTE(snd_audient_tlv_id14_fu12, -12700, 0);
 +
-+#define ID14_IN_BOOST		0x0b	/* s16: 0x0a00 = +10 dB, 0 = off */
-+#define ID14_IN_POLARITY	0x0d
-+#define ID14_IT_OPTICAL_MODE	0x00	/* u32: 0 ADAT, 1 S/PDIF */
++/* control type flags */
+ #define SND_AUDIENT_CTYPE_FLAGS_SIGNED		BIT(0)
+ #define SND_AUDIENT_CTYPE_FLAGS_INIT_HW		BIT(1)
+ #define SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN	BIT(2)
+ #define SND_AUDIENT_CTYPE_FLAGS_CACHE		BIT(3)
+ 
++/* Private control element types for quirky controls */
++#define SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12	(SNDRV_CTL_ELEM_TYPE_LAST + 1)
 +
-+#define ID14_ROUTE_SOURCE	0x06	/* u8: source of the destination */
-+
-+/*
-+ * iD14 volumes: s16 in 1/256 dB, -128 ... 0 dB, in the 1 dB steps of the
-+ * front panel knob. Control value 0 is -128 dB, 128 is 0 dB. -128 dB is not
-+ * a mute: on the headphones the level stops falling at a small residual.
-+ */
-+static const DECLARE_TLV_DB_SCALE(snd_audient_tlv_id14_vol, -12800, 100, 0);
-+
-+/* Mono mode: one-speaker sum (Left, Right) or phantom centre */
-+static const char *const snd_audient_id14_mono_mode_texts[] = {
-+	"Left", "Centre", "Right",
-+};
-+SND_AUDIENT_ENUM(snd_audient_id14_mono_mode,
-+		 snd_audient_id14_mono_mode_texts, 1, 0, 2);
-+
-+/*
-+ * Output routing. Main Mix is 0x14/0x15 on the main outputs and 0x18/0x19
-+ * on the headphones; DAW Thru on destination n plays DAW n + 1. DAW Thru
-+ * bypasses the monitor controller (speaker volume, cut and dim), so the
-+ * main outputs play the USB stream at full scale. The headphone volume and
-+ * mute still act on every headphone source.
-+ */
-+static const char *const snd_audient_id14_route_main_texts[] = {
-+	"Main Mix", "Cue Mix", "DAW Thru (full scale)",
-+};
-+static const char *const snd_audient_id14_route_hp_texts[] = {
-+	"Main Mix", "Cue Mix", "DAW Thru",
-+};
-+SND_AUDIENT_ENUM(snd_audient_id14_route_main_l,
-+		 snd_audient_id14_route_main_texts, 0x14, 0x10, 0x00);
-+SND_AUDIENT_ENUM(snd_audient_id14_route_main_r,
-+		 snd_audient_id14_route_main_texts, 0x15, 0x11, 0x01);
-+SND_AUDIENT_ENUM(snd_audient_id14_route_hp_l,
-+		 snd_audient_id14_route_hp_texts, 0x18, 0x10, 0x02);
-+SND_AUDIENT_ENUM(snd_audient_id14_route_hp_r,
-+		 snd_audient_id14_route_hp_texts, 0x19, 0x11, 0x03);
-+
-+/*
-+ * iD key function: the value is the monitor controller selector the key
-+ * toggles. ScrollControl (0xffff) toggles nothing: the knob then scrolls
-+ * through the HID interface.
-+ */
-+static const char *const snd_audient_id14_id_key_texts[] = {
-+	"ScrollControl", "Mono", "Mono + Polarity", "Dim", "Talkback",
-+};
-+SND_AUDIENT_ENUM(snd_audient_id14_id_key, snd_audient_id14_id_key_texts,
-+		 0xffff, ID14_MON_MONO, ID14_MON_POLARITY, ID14_MON_DIM,
-+		 ID14_MON_TALKBACK);
-+
-+/* Talkback source: the routing source number of the input; none = 0xff */
-+static const char *const snd_audient_id14_talkback_texts[] = {
-+	"None", "Mic 1", "Mic 2", "Digi 1", "Digi 2", "Digi 3", "Digi 4",
-+	"Digi 5", "Digi 6", "Digi 7", "Digi 8",
-+};
-+SND_AUDIENT_ENUM(snd_audient_id14_talkback, snd_audient_id14_talkback_texts,
-+		 0xff, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13);
-+
-+static const char *const snd_audient_id14_optical_texts[] = {
-+	"ADAT", "S/PDIF",
-+};
-+SND_AUDIENT_ENUM(snd_audient_id14_optical, snd_audient_id14_optical_texts,
-+		 0, 1);
-+
-+/*
-+ * Write-only: GET stalls or does not report writes. Show the last value
-+ * written, write the init value at probe, and send every put.
-+ */
-+#define ID14_WO	(SND_AUDIENT_CTYPE_FLAGS_CACHE		\
-+		 | SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN	\
-+		 | SND_AUDIENT_CTYPE_FLAGS_INIT_HW)
-+
-+#define ID14_BOOL(unit_, sel_)				\
-+	{						\
-+		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,	\
-+		.len = 1,				\
-+		.min.integer = 0,			\
-+		.max.integer = 1,			\
-+		.unit = (unit_),			\
-+		.sel = (sel_),				\
-+	}
-+
-+/* 1 = cut or mute: shown as a switch that is off */
-+#define ID14_BOOL_INV(unit_, sel_)			\
-+	{						\
-+		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,	\
-+		.len = 1,				\
-+		.min.integer = 1,			\
-+		.max.integer = 0,			\
-+		.unit = (unit_),			\
-+		.sel = (sel_),				\
-+	}
-+
-+#define ID14_VOLUME(unit_, sel_)			\
-+	{						\
-+		.type = SNDRV_CTL_ELEM_TYPE_INTEGER,	\
-+		.flags = SND_AUDIENT_CTYPE_FLAGS_SIGNED,	\
-+		.len = 2,				\
-+		.min.integer = -128 * 256,		\
-+		.max.integer = 0,			\
-+		.res = 256,				\
-+		.tlv = snd_audient_tlv_id14_vol,	\
-+		.unit = (unit_),			\
-+		.sel = (sel_),				\
-+	}
-+
-+/*
-+ * A readable enum. It has no cache entry, so a get always reads the device
-+ * and never uses init. Write-only enums set .init and .flags without this
-+ * macro.
-+ */
-+#define ID14_ENUM(unit_, sel_, len_, enum_)		\
-+	{						\
-+		.type = SNDRV_CTL_ELEM_TYPE_ENUMERATED,	\
-+		.len = (len_),				\
-+		.enumeration = &(enum_),		\
-+		.unit = (unit_),			\
-+		.sel = (sel_),				\
-+	}
-+
- static const struct snd_audient_ctrl_type {
- 	snd_ctl_elem_type_t type;
- 	unsigned long flags;
-@@ -122,6 +294,88 @@ static const struct snd_audient_ctrl_type {
- 		.sel = 0x01,
- 		.tlv = snd_audient_tlv_mixer,
+ /*
+  * An enumerated control: item i sends values[i]. A get of a device value
+  * outside the list returns -EIO; it does not show a wrong item.
+@@ -376,6 +404,21 @@ static const struct snd_audient_ctrl_type {
+ 		.unit = ID14_IT_DIGITAL,
+ 		.sel = ID14_IT_OPTICAL_MODE,
  	},
-+	[SND_AUDIENT_TYPE_ID14_MON_VOLUME] =
-+		ID14_VOLUME(ID14_MON, ID14_MON_VOLUME),
-+	[SND_AUDIENT_TYPE_ID14_MON_CUT] =
-+		ID14_BOOL_INV(ID14_MON, ID14_MON_CUT),
-+	[SND_AUDIENT_TYPE_ID14_MON_DIM] =
-+		ID14_BOOL(ID14_MON, ID14_MON_DIM),
-+	[SND_AUDIENT_TYPE_ID14_MON_DIM_LEVEL] =
-+		ID14_VOLUME(ID14_MON, ID14_MON_DIM_LEVEL),
-+	[SND_AUDIENT_TYPE_ID14_MON_MONO] =
-+		ID14_BOOL(ID14_MON, ID14_MON_MONO),
-+	[SND_AUDIENT_TYPE_ID14_MON_MONO_MODE] =
-+		ID14_ENUM(ID14_MON, ID14_MON_MONO_MODE, 1,
-+			  snd_audient_id14_mono_mode),
-+	[SND_AUDIENT_TYPE_ID14_MON_POLARITY] =
-+		ID14_BOOL(ID14_MON, ID14_MON_POLARITY),
-+	[SND_AUDIENT_TYPE_ID14_MON_TALKBACK] =
-+		ID14_BOOL(ID14_MON, ID14_MON_TALKBACK),
-+	[SND_AUDIENT_TYPE_ID14_HP_VOLUME] =
-+		ID14_VOLUME(ID14_FU_OUT, UAC_FU_VOLUME),
-+	[SND_AUDIENT_TYPE_ID14_HP_MUTE] =
-+		ID14_BOOL_INV(ID14_FU_OUT, UAC_FU_MUTE),
-+	[SND_AUDIENT_TYPE_ID14_ROUTE_MAIN_L] =
-+		ID14_ENUM(ID14_ROUTE, ID14_ROUTE_SOURCE, 1,
-+			  snd_audient_id14_route_main_l),
-+	[SND_AUDIENT_TYPE_ID14_ROUTE_MAIN_R] =
-+		ID14_ENUM(ID14_ROUTE, ID14_ROUTE_SOURCE, 1,
-+			  snd_audient_id14_route_main_r),
-+	[SND_AUDIENT_TYPE_ID14_ROUTE_HP_L] =
-+		ID14_ENUM(ID14_ROUTE, ID14_ROUTE_SOURCE, 1,
-+			  snd_audient_id14_route_hp_l),
-+	[SND_AUDIENT_TYPE_ID14_ROUTE_HP_R] =
-+		ID14_ENUM(ID14_ROUTE, ID14_ROUTE_SOURCE, 1,
-+			  snd_audient_id14_route_hp_r),
-+	/* the documented boost is a fixed +10 dB */
-+	[SND_AUDIENT_TYPE_ID14_IN_BOOST] = {
-+		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,
-+		.flags = ID14_WO,
++	[SND_AUDIENT_TYPE_ID14_FU12] = {
++		.type = SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12,
++		.flags = SND_AUDIENT_CTYPE_FLAGS_SIGNED
++			 | SND_AUDIENT_CTYPE_FLAGS_INIT_HW
++			 | SND_AUDIENT_CTYPE_FLAGS_GET_BROKEN
++			 | SND_AUDIENT_CTYPE_FLAGS_CACHE,
 +		.len = 2,
-+		.min.integer = 0,
-+		.max.integer = 10 * 256,
-+		.init = 0,
-+		.unit = ID14_FU_IN,
-+		.sel = ID14_IN_BOOST,
-+	},
-+	[SND_AUDIENT_TYPE_ID14_IN_POLARITY] = {
-+		.type = SNDRV_CTL_ELEM_TYPE_BOOLEAN,
-+		.flags = ID14_WO,
-+		.len = 1,
-+		.min.integer = 0,
-+		.max.integer = 1,
-+		.init = 0,
-+		.unit = ID14_FU_IN,
-+		.sel = ID14_IN_POLARITY,
-+	},
-+	[SND_AUDIENT_TYPE_ID14_MON_ID_KEY] = {
-+		.type = SNDRV_CTL_ELEM_TYPE_ENUMERATED,
-+		.flags = ID14_WO,
-+		.len = 2,
-+		.init = 0xffff,		/* ScrollControl */
-+		.enumeration = &snd_audient_id14_id_key,
-+		.unit = ID14_MON,
-+		.sel = ID14_MON_ID_KEY,
-+	},
-+	[SND_AUDIENT_TYPE_ID14_MON_TALKBACK_SRC] = {
-+		.type = SNDRV_CTL_ELEM_TYPE_ENUMERATED,
-+		.flags = ID14_WO,
-+		.len = 1,
-+		.init = 0xff,		/* None */
-+		.enumeration = &snd_audient_id14_talkback,
-+		.unit = ID14_MON,
-+		.sel = ID14_MON_TALKBACK_SRC,
-+	},
-+	/* the power-on mode is S/PDIF */
-+	[SND_AUDIENT_TYPE_ID14_OPTICAL_MODE] = {
-+		.type = SNDRV_CTL_ELEM_TYPE_ENUMERATED,
-+		.flags = ID14_WO,
-+		.len = 4,
-+		.init = 1,		/* S/PDIF */
-+		.enumeration = &snd_audient_id14_optical,
-+		.unit = ID14_IT_DIGITAL,
-+		.sel = ID14_IT_OPTICAL_MODE,
++		.min.integer = -127 * 256,
++		.max.integer = 0,
++		.init = ID14_FU12_HW_MUTE,
++		.res = 256,
++		.unit = ID14_FU_MIX,
++		.sel = UAC_FU_VOLUME,
++		.tlv = snd_audient_tlv_id14_fu12,
 +	},
  };
  
  
-@@ -182,6 +436,62 @@ static const char *const snd_audient_evo4_matrix[] = {
- 	NULL
+@@ -470,6 +513,7 @@ static const struct snd_audient_ctrl snd_audient_id14_mk1_controls[] = {
+ 	ID14_CTRL("iD Key Function Playback Enum", MON_ID_KEY, 0, 1),
+ 	ID14_CTRL("Talkback Source Capture Enum", MON_TALKBACK_SRC, 0, 1),
+ 	ID14_CTRL("Digital In Mode Capture Enum", OPTICAL_MODE, 0, 1),
++	ID14_CTRL("Monitor Mix Playback Volume", FU12, 1, 4),
+ 	{ 0 }, /* sentinel */
  };
  
-+#define ID14_CTRL(name_, type_, offs_, chans_)		\
-+	{						\
-+		.name = (name_),			\
-+		.type = SND_AUDIENT_TYPE_ID14_##type_,	\
-+		.channels = (chans_),			\
-+		.hwchannels = (chans_),			\
-+		.val_offs = (offs_),			\
-+	}
-+
-+static const struct snd_audient_ctrl snd_audient_id14_mk1_controls[] = {
-+	ID14_CTRL("Monitor Speaker Playback Volume", MON_VOLUME, 0, 1),
-+	ID14_CTRL("Monitor Speaker Playback Switch", MON_CUT, 0, 1),
-+	ID14_CTRL("Monitor Dim Playback Switch", MON_DIM, 0, 1),
-+	ID14_CTRL("Monitor Dim Level Playback Volume", MON_DIM_LEVEL, 0, 1),
-+	ID14_CTRL("Monitor Mono Playback Switch", MON_MONO, 0, 1),
-+	ID14_CTRL("Monitor Mono Mode Playback Enum", MON_MONO_MODE, 0, 1),
-+	ID14_CTRL("Monitor Polarity Invert Playback Switch", MON_POLARITY, 0, 1),
-+	ID14_CTRL("Monitor Headphone Playback Volume", HP_VOLUME, 3, 2),
-+	ID14_CTRL("Monitor Headphone Playback Switch", HP_MUTE, 3, 2),
-+	ID14_CTRL("Talkback Playback Switch", MON_TALKBACK, 0, 1),
-+	ID14_CTRL("Main Out L Source Playback Enum", ROUTE_MAIN_L, 0, 1),
-+	ID14_CTRL("Main Out R Source Playback Enum", ROUTE_MAIN_R, 1, 1),
-+	ID14_CTRL("Headphone L Source Playback Enum", ROUTE_HP_L, 2, 1),
-+	ID14_CTRL("Headphone R Source Playback Enum", ROUTE_HP_R, 3, 1),
-+	ID14_CTRL("Mic 1 Boost Capture Switch", IN_BOOST, 1, 1),
-+	ID14_CTRL("Mic 2 Boost Capture Switch", IN_BOOST, 2, 1),
-+	ID14_CTRL("Mic 1 Polarity Invert Capture Switch", IN_POLARITY, 1, 1),
-+	ID14_CTRL("Mic 2 Polarity Invert Capture Switch", IN_POLARITY, 2, 1),
-+	/* Digi 3-8 refuse polarity (CN 5-10 stall) */
-+	ID14_CTRL("Digi 1 Polarity Invert Capture Switch", IN_POLARITY, 3, 1),
-+	ID14_CTRL("Digi 2 Polarity Invert Capture Switch", IN_POLARITY, 4, 1),
-+	ID14_CTRL("iD Key Function Playback Enum", MON_ID_KEY, 0, 1),
-+	ID14_CTRL("Talkback Source Capture Enum", MON_TALKBACK_SRC, 0, 1),
-+	ID14_CTRL("Digital In Mode Capture Enum", OPTICAL_MODE, 0, 1),
-+	{ 0 }, /* sentinel */
-+};
-+
-+/*
-+ * iD14 MkI mixer: unit 60, 14 inputs x 4 outputs, CN = input * 4 + output
-+ * (outputs Main L, Main R, Cue L, Cue R). Each input has a Main and a Cue
-+ * pair, so with 2 channels per element, element n starts at CN 2 * n.
-+ */
-+#define ID14_MIX(in) "Mix Main " in " Playback Volume",	\
-+		     "Mix Cue " in " Playback Volume"
-+
-+static const char *const snd_audient_id14_mk1_matrix[] = {
-+	ID14_MIX("Mic 1"), ID14_MIX("Mic 2"),
-+	ID14_MIX("Digi 1"), ID14_MIX("Digi 2"),
-+	ID14_MIX("Digi 3"), ID14_MIX("Digi 4"),
-+	ID14_MIX("Digi 5"), ID14_MIX("Digi 6"),
-+	ID14_MIX("Digi 7"), ID14_MIX("Digi 8"),
-+	ID14_MIX("DAW 1"), ID14_MIX("DAW 2"),
-+	ID14_MIX("DAW 3"), ID14_MIX("DAW 4"),
-+	NULL
-+};
-+
- static const struct audient_devinfo {
- 	u32 usb_id;
- 	const struct snd_audient_ctrl *controls;
-@@ -194,6 +504,12 @@ static const struct audient_devinfo {
- 		.matrix_names = snd_audient_evo4_matrix,
- 		.matrix_channels = 2,
- 	},
-+	{
-+		.usb_id = USB_ID(USB_AUDIENT_VID, USB_ID14_MK1_PID),
-+		.controls = snd_audient_id14_mk1_controls,
-+		.matrix_names = snd_audient_id14_mk1_matrix,
-+		.matrix_channels = 2,
-+	},
- 	{ 0 } /* sentinel */
- };
+@@ -734,6 +778,31 @@ static int snd_audient_enum_item(const struct snd_audient_enum *e, u32 value)
+ 	return -EIO;
+ }
  
-diff --git a/sound/usb/mixer_audient.h b/sound/usb/mixer_audient.h
-index db4f31e02b5e1..5d705ffe2cfa1 100644
---- a/sound/usb/mixer_audient.h
-+++ b/sound/usb/mixer_audient.h
-@@ -6,6 +6,7 @@
++static inline u32
++snd_audient_fu12_from_ctl(const struct snd_audient_ctrl_type *ctype, long val)
++{
++	s32 ret;
++
++	if (val == ID14_FU12_MUTE)
++		ret = ID14_FU12_HW_MUTE;
++	else
++		ret = ctype->min.integer + val * ctype->res;
++
++	return (u32)ret;
++}
++
++static inline long
++snd_audient_fu12_to_ctl(const struct snd_audient_ctrl_type *ctype, u32 buf)
++{
++	s32 val = (s32)buf;
++
++	if (val == ID14_FU12_HW_MUTE)
++		return ID14_FU12_MUTE;
++	else
++		return min(DIV_ROUND_CLOSEST(val - ctype->min.integer,
++					     (long)ctype->res),
++			   snd_audient_int_max(ctype));
++}
  
- #define USB_AUDIENT_VID (0x2708)
- #define USB_EVO4_PID (0x0006)
-+#define USB_ID14_MK1_PID (0x0002)
+ static int snd_ctl_audient_get(struct snd_kcontrol *kctl,
+ 				       struct snd_ctl_elem_value *ctl_val)
+@@ -798,6 +867,10 @@ static int snd_ctl_audient_get(struct snd_kcontrol *kctl,
+ 				ctl_val->value.enumerated.item[i] = ret;
+ 			}
+ 			break;
++		case SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12:
++			ctl_val->value.integer.value[i] =
++					snd_audient_fu12_to_ctl(ctype, buf);
++			break;
+ 		}
+ 	}
  
- int snd_audient_controls_create(struct usb_mixer_interface *mixer);
+@@ -833,6 +906,11 @@ static int snd_ctl_audient_set(struct snd_kcontrol *kctl,
+ 			if (v->enumerated.item[i] >= e->items)
+ 				return -EINVAL;
+ 			break;
++		case SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12:
++			if (v->integer.value[i] < 0
++			    || v->integer.value[i] > ID14_FU12_MAX)
++				return -EINVAL;
++			break;
+ 		}
+ 	}
  
+@@ -858,6 +936,14 @@ static int snd_ctl_audient_set(struct snd_kcontrol *kctl,
+ 		case SNDRV_CTL_ELEM_TYPE_ENUMERATED:
+ 			val = e->values[v->enumerated.item[i]];
+ 			break;
++		case SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12:
++			if (i < ID14_FU12_MAIN_CHANNELS) {
++				val = ctype->max.integer;
++			} else {
++				val = snd_audient_fu12_from_ctl(ctype,
++							v->integer.value[i]);
++			}
++			break;
+ 		}
+ 
+ 		ret = snd_audient_raw_set_one(elem, ctype, base + i, val,
+@@ -878,25 +964,30 @@ static int snd_ctl_audient_info(struct snd_kcontrol *kctl,
+ 	const struct snd_audient_ctrl_type *const ctype
+ 						= snd_audient_kctl_type(kctl);
+ 
++	uinfo->type = ctype->type;
++	uinfo->count = snd_audient_kctl_channels(kctl);
++
+ 	switch (ctype->type) {
+-	case SNDRV_CTL_ELEM_TYPE_ENUMERATED:
+-		return snd_ctl_enum_info(uinfo,
+-					 snd_audient_kctl_channels(kctl),
+-					 ctype->enumeration->items,
+-					 ctype->enumeration->texts);
+ 	case SNDRV_CTL_ELEM_TYPE_BOOLEAN:
+ 		uinfo->value.integer.min = 0;
+ 		uinfo->value.integer.max = 1;
+ 		break;
+-	default:
++	case SNDRV_CTL_ELEM_TYPE_INTEGER:
+ 		uinfo->value.integer.min = snd_audient_int_min(ctype);
+ 		uinfo->value.integer.max = snd_audient_int_max(ctype);
+ 		break;
++	case SNDRV_CTL_ELEM_TYPE_ENUMERATED:
++		return snd_ctl_enum_info(uinfo,
++					 snd_audient_kctl_channels(kctl),
++					 ctype->enumeration->items,
++					 ctype->enumeration->texts);
++	case SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12:
++		uinfo->value.integer.min = 0;
++		uinfo->value.integer.max = ID14_FU12_MAX;
++		uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
++		break;
+ 	}
+ 
+-	uinfo->type = ctype->type;
+-	uinfo->count = snd_audient_kctl_channels(kctl);
+-
+ 	return 0;
+ }
+ 
+@@ -948,9 +1039,22 @@ static int snd_audient_add_ctrl(struct usb_mixer_interface *mixer,
+ 		int i;
+ 
+ 		for (i = 0; i < ctrl->hwchannels; i++) {
++			u32 init;
++
++			switch (ctype->type) {
++			case SNDRV_AUDIENT_CTL_ELEM_TYPE_ID14_FU12:
++				if (i < ID14_FU12_MAIN_CHANNELS)
++					init = ctype->max.integer;
++				else
++					init = ctype->init;
++				break;
++			default:
++				init = ctype->init;
++				break;
++			}
+ 			ret = snd_audient_raw_set_one(elem, ctype,
+ 						      ctrl->val_offs + i,
+-						      ctype->init, true);
++						      init, true);
+ 			if (ret < 0)
+ 				usb_audio_warn(mixer->chip,
+ 					       "%s: cannot set channel %d (%d)\n",
 diff --git a/sound/usb/mixer_maps.c b/sound/usb/mixer_maps.c
-index 31f8d02534373..b88244b12a98a 100644
+index b88244b12a98a..0ff180e450b5b 100644
 --- a/sound/usb/mixer_maps.c
 +++ b/sound/usb/mixer_maps.c
-@@ -542,7 +542,9 @@ static const struct usbmix_name_map audient_id14_map[] = {
- 
+@@ -543,7 +543,7 @@ static const struct usbmix_name_map audient_id14_map[] = {
  /* Audient iD14 MkI: model-specific control map. */
  static const struct usbmix_name_map audient_id14_mk1_map[] = {
-+	{ 11, NULL },			/* FU, see mixer_audient.c */
- 	{ 12, "Monitor Mix Playback" },	/* FU, partial coverage */
-+	{ 60, NULL },			/* MU, see mixer_audient.c */
+ 	{ 11, NULL },			/* FU, see mixer_audient.c */
+-	{ 12, "Monitor Mix Playback" },	/* FU, partial coverage */
++	{ 12, NULL },			/* FU, see mixer_audient.c */
+ 	{ 60, NULL },			/* MU, see mixer_audient.c */
  	{}
  };
- 
-diff --git a/sound/usb/mixer_quirks.c b/sound/usb/mixer_quirks.c
-index c250ebea5af51..c68aa6f17e454 100644
---- a/sound/usb/mixer_quirks.c
-+++ b/sound/usb/mixer_quirks.c
-@@ -4781,6 +4781,7 @@ int snd_usb_mixer_apply_create_quirk(struct usb_mixer_interface *mixer)
- 		break;
- 
- 	case USB_ID(USB_AUDIENT_VID, USB_EVO4_PID): /* Audient EVO 4 */
-+	case USB_ID(USB_AUDIENT_VID, USB_ID14_MK1_PID): /* Audient iD14 MkI */
- 		err = snd_audient_controls_create(mixer);
- 		break;
- 
 -- 
 2.47.3
 
