@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004713;
-	b=dO8igXeRLfJ73Oe+AhQNpen0waEJ/uIa9Uq6QftRuCP8a51JdoEAwSeHXeGHevFjnC6a
-	 0z9ZvtsvkHn4db4d5yeYpudCF7mGtlO7TjBfvZgmgwcMPH5aoa7yyhTLdvRX4WKUUCj+X
-	 afVmaXspHY+cinEEBZYqF/y5SsjMBB8PkzW3Mb1sYqnVTtsbM7u7t4wn8oFayJobCuihi
-	 2Mr+fR8WioX3KT5bM7scsjqzT5Y+/daiUDt/pJnN82XUOfNNuNjS1OuzQTZX4TdeyHQwo
-	 FL+2ElX8lCrbl6jhWo4cJz5ggdP3O6W00ubxQCWY/BDRuCQPn+p73P4NrCvWAPzEjVQ==
+	t=1796004712;
+	b=VUXG/A9wYKoL9sBSKM2TuDJFaQD2ZjkyBR6Y67nLsbpjOSu8gmEZoq5rB0rsVuAZ/erI
+	 +exXuL7F9DzkDOLX7m47Z6M/O48oTNLOkDzfbLdUQE8Lydn5tnMB0iK5xRuNrmixKHyM4
+	 arLzNGHnaBk3cbGQlgdxyda1bzfta3ylFl40UVMDJYMc0I3H606Wk52Ue1G5dQMYUnJxg
+	 lLrYE6PUeXyblsbl/vWSBjv0mXEdrHNivLeCBi0LwCt/o8irxgWbyQ6LXk3piPQhSL5A2
+	 nmCNny/RSX+KF/6wkAfY+6j6NboraB7bzM9I3U51RvVlqf3d2LwH+lxHKw2J4BrA88A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mqPFleq+WkgcykBfCvIn1CHsSzzl3xeMt9RsBFEWtes=;
-	b=CDavOYTgKSokmsCedSZ5Oxb/5y9vNaxb0b+ArQjb2gzq8AHDkGWv3OeN5qjEGZe4rNVd
-	 eHUpRPwe/kJxIIzDUrXzuTPfRyYg4BGE4Ix8r3SFc15VK4EnbWRJGBEMFOj/2OAJywBtI
-	 Fp6givXax4ekPo96OBJsrhVhtVC0eN/xArI41TaJPjFsG+X6jTu5qWEWzGKQpTsyvQp6P
-	 wXNsNg6Q9NgZBRYibG/QDcje/0BhW8NeUeRtnJX4KPtOTkGc2mkrG6tmQekFTv77OB0aA
-	 7y40+MRDCNPvlW/8wh5BtmGvM6LKopyGhObniKoE/14gEjCqg4TLriVYcicTaMz7HPA==
+	bh=0MSw+lqQ8SSU7CpGg1CIEnIty6vFWW3xHFB7uHkPUEs=;
+	b=AdJgiD2ahc4MTO1e9pQ3Rt4ba0pMKkfA3IjfKw1k11q0AwSS86zUTzgZ22LCLXsVlY6f
+	 zovQQyqLbt7uf51oAzPOiXHdHd6vcwStg98BgwP2P34CWnsCMPLslktiw6FDOVeaexKDI
+	 2Q5dglqBSN9Y1X7wRSCQ80aGETxCjyh6eGwJo1UM2H0xd2FqeC5Cjkh5s1Ox+35yvAsu7
+	 B5iAWGR9IS1R/dbShXaJCrgh14YQrUt6v1oe3JlfqfpbWXGmu9YA46ZZExv4Nqy3g9dSM
+	 pwjiQzSMPCttsmPW+KxCH/n8vo4AGuDHDV7I8DMpd54lIwl4Fo2bmv0WKm9WmvJE56A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCshM2E8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6SZcwno;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B7F606A68B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EEB606A327;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCshM2E8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CF41F00926;
-	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e6SZcwno
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E111F00899;
+	Mon, 30 Nov 2026 02:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796004712;
-	bh=mqPFleq+WkgcykBfCvIn1CHsSzzl3xeMt9RsBFEWtes=;
+	s=k20260515; t=1796004711;
+	bh=0MSw+lqQ8SSU7CpGg1CIEnIty6vFWW3xHFB7uHkPUEs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dCshM2E8qlFLhu01X3LedsT6I3omrm4SG/ih16arSi2E6oDUJMjWnG3vw/f59bL3V
-	 y4lwYWt42WpLWBKxQrXVPbBr8vAWAXCP5vZyGJieSOAXK/rf/TWURJX6SkTJH7pJ5l
-	 vRKFidt8uMTm2vTzh7Qjjz0CIVF+ACup4ixW5FqFpivy1mVqjqM0lnm9ndJAzR3Onk
-	 juPmzK+aWcE/gzmmbGUGWeHNKdxs3FQ2wrR/dS2e+pmXjdjra8MozorwFm5D0j7Rcs
-	 SlhB+AaiFAr0lfcGBAQm64oXnoVbhQo/Hq0QpeUCUs7pdl7lkR+XK78lHbNl0igmEJ
-	 UsNziLITNz1wg==
-Date: Mon, 30 Nov 2026 03:11:49 +0100
+	b=e6SZcwnop1eVezzwMPAdLp1wPrA9ocYPRFREa/9np8/AaadM9sFzIIDB6MkXSP7Do
+	 eYUN1TcasPZjKhOOkrf/T8yu/QiCi+G+Ic7XjHgvFdmFE15GUNDAO6B9J0IoKvc9BB
+	 RdIDaHXiAETH5O80ZXKBVV0flt6UfRtOhPrziJRkqQu2le5z9MN2CejpdozpcKppLE
+	 fMmBYv5HmoVKQh4xxfqH5VvVeanYhn1Y9yNGoQIOXYY4BjA7DuWDSkiHXr5hMnBUv4
+	 kmgx7lymj/RRN9rITlmRqoGhkahJOq8I2SzoINUZCYBc4TiMnJG40cIdA8G5hn48m6
+	 qZ/W5gtvKaXlg==
+Date: Mon, 30 Nov 2026 03:11:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Ulf Hansson <ulfh@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>
-Subject: Re: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable
- errors
-Message-ID: <20261130-glorious-lemur-of-resistance-2eabd1@quoll>
-References: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
+Cc: linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Alim Akhtar <alim.akhtar@samsung.com>
+Subject: Re: [PATCH] serial: samsung: Handle clock enable errors in noirq
+ resume
+Message-ID: <20261130-dazzling-owl-of-chaos-2a5ca9@quoll>
+References: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,33 +61,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
+In-Reply-To: <179598034086.2.8243056622030752053.pattern-ext-118.18@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> The MT8196 variant can fail to prepare the EB clock if its provider is
-> removed after lookup and no managed device link serializes removal
-> with probe. mtk_mfg_mt8196_init() ignores the error and reads the
-> revision register without acquiring a clock reference. If the read
-> returns, the unmatched release can trigger the clock framework's
-> already-disabled and already-unprepared warnings when the respective
-> counts are zero. Variant initialization then reports success.
+> On Exynos5433 TM2 and TM2e, the audio UART gets its controller clock
+> from the audio CMU. If the CMU is runtime-suspended and runtime PM is
+> still disabled during noirq resume, preparing the clock can fail with
+> -EACCES. The S3C6400 resume callback ignores the error, attempts to
+> write the interrupt mask without acquiring the controller clock, and
+> releases an unacquired clock reference. The clock framework warns
+> when the enable or prepare count is zero.
 > 
-> Return the clock error before reading the revision register. The
-> existing dev_err_probe() path reports and propagates the error. After
-> a successful clock enable, release the temporary clock reference after the
-> read.
+> Return the clock error before writing the interrupt mask. If enabling
+> a present baud clock fails, release the controller clock before
+> returning the error. The PM core reports the error and continues
+> system resume.
 > 
-> Static review verified the error
-> and success paths, and the driver object built with arm64 defconfig.
-> git diff --check and checkpatch.pl passed. Runtime and hardware
-> reproduction were not performed.
+> The drafting input was the source
+> review of the noirq clock failure. Verification included source
+> inspection of the clock paths, an ARM64 Exynos driver object build
+> with CONFIG_PM_SLEEP=y, checkpatch, and git diff --check. No runtime
+> or hardware reproduction was performed.
 > 
-> Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
+> Fixes: a8a1781b8726 ("serial: samsung: enable clock before accessing interrupt mask resister")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  drivers/tty/serial/samsung_tty.c | 16 +++++++++++++---
+>  1 file changed, 13 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
