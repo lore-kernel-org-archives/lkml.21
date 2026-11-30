@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045828;
-	b=ApGkZmZKUDnjVPQ0wA1b+kBZblg/TTzYRaOoEJ5Uns7u2HJ7YsVrt4t2QM32o6dUTTEp
-	 DitWmYXYr54NORk1EzRLM6t2ElXOAB51WaE30mViewrDunqZOenX6PRebeeOEKZaL4aVQ
-	 WCg7lMifl3aVeIGbDnazOIGx/xii2iVjdwDqNHi2PJT/iMAyObi96I6m9PcpWHCJGH+cp
-	 fSfrohZVi9XN5TianCEEtBIDYUEzD2OR9GTVkDdxtX+JFtgQXaA84rLOthAZSBzbXOWA8
-	 UlktVR0/MNI2V3cjLafUlJSV4Z9Tol2Bq+cCqtYexOKvMZukEI/IKIQgpU/ESWKUYbg==
+	t=1796045865;
+	b=ugrC9xzMRTZZUkLOO7c+MJNS9eVRstX9Ipq/HTBdZQSJYQOqpzpr4XUZiNjzhgA8fgOF
+	 CObyG01NsHB4Y6vH1h9B/l1dXfkqMAO/sIXmaFxSjgqMyIKQIk0FyYJlvzbubaicIq/CF
+	 Fzvlub7SLuxFjetG7gOQDYHpkEBNQwb2EJ0CBAU/OQutZE2Hk6GJneWAUEDulwJ+qklfj
+	 ppvayKl27jpu0/wsiccPigPnGEQK7hgF0qMmtZbdSHbhBezqxVp04ZbBaQVTbBdDZpdml
+	 FFLedhp+GmJ6h3wx3ERpGJDUdOyfTfFpXEpO7iqrEvCahBngjI9xBvC/EHvXFCPXI8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045828;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=wReU/aVl2ZXJNA1HF99lyekPT/3AChWk7jPqxxfeXDI=;
-	b=cJGQXW3QGEc9sY8mDZgXta537y1Jo36SKjoldqdBnSdz9cbUdeLIKpR8d4nHGm/c02CN
-	 /fLP6WNWNDu7fWKGcxLsvSP6iPTbTdEdou/GMg2Hyv/Sho6IwHpe6BakxYNubvmw1OcgO
-	 y43Jcq0QlkCkEYMTy2111Gul6xWeXgz9sMsT9ZVbcZOKm0HnqAM2XzuZlRdGN5LO7bCut
-	 xuoI83P/Ec8yVsn2WXY+wpfoZXxpenr0Xtt0knEFJtAS9GN0ejbFtstqJxg3Cnm6A6KXX
-	 gCaUU7ei2DMH1wekyzsvael/VJ5TAfd4xxfOtrsSoyFIuPqNHoSRFKtAVcx22IxsRSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045865;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=xMSgv20iyGsPNWGnSYabuIyEUyZC0zLyTPulrDEPK5I=;
+	b=jany8hVHVCeiutMendjj5Ak3JNkPjLmbzX3K2uEdtuuKq8Nf04EZlwCzKEhErmIsyFSG
+	 Lg2xG1UuctxkMCKta65J13CVm+fiXNvSnWx+BumpZpsmG1rdbwnbG0WkK1Njq7cv40KzW
+	 RMrPRmRC93Y+EWUwngUjStAnjIrGUsw9YGkqAXoLlqdtUKw93CEysaFW/cLVwvff8+t6d
+	 nL4MactNCzC3prnKSoybeBfNokpVQqBDjv2vmMeg5B1SSDuwboOApIOPGQRjAwsGi+XP6
+	 HpstGOGBTyzX3PD1/OKVi0tQm3yaFWhL0eEIV+ObxwfGp+JtsCCwqiSHcvUgCs5AeCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK0AVPaT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvVVr9d+;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473F8606A31C;
-	Mon, 30 Nov 2026 13:37:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF77606A31C;
+	Mon, 30 Nov 2026 13:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF77606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hK0AVPaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45A771F000C1;
-	Mon, 30 Nov 2026 13:37:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045827;
-	bh=wReU/aVl2ZXJNA1HF99lyekPT/3AChWk7jPqxxfeXDI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hK0AVPaT43NeICvUlOztze53eJNIbL7uqxdGfbStRiWsb2BeZbTiXhWb7Lf6LmsEm
-	 57kYO6adNzdXZoPTDDXHlJOpbZFsaMjRfqVdOHRDuRz1wNKFzYY/sjZqR3PH+j2Nnb
-	 +Ts3FPxdMjOeBvDsgI8/GaxQhpoZ9ifULZ6JGCsl7kPS/Q1UB8Kn1DZYsiDQIoXlcl
-	 Zn9AGlZR/7cNmhoxd8D5ygJyJpcIKjQGUc30j+xabss4FAygvX9iYA2Q7ReNqIy5kJ
-	 /OGA6zm+QYtSxfuMoH7nZS0/NzdPmptenwvJS8C0sRL7OQKDsfUSxyjQNOPD+Hf2dx
-	 UKexObM5s/zVQ==
-Date: Mon, 30 Nov 2026 14:37:01 +0100
-From: Carlos Maiolino <cem@kernel.org>
-To: Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: Christoph Hellwig <hch@lst.de>, dgc@kernel.org, djwong@kernel.org,
-	linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org,
-	yangerkun@huawei.com, chengzhihao1@huawei.com, wozizhi@huawei.com
-Subject: Re: [PATCH V2] xfs: remove duplicated lines
-Message-ID: <aw17_c76NSFnUD1A@cronus.toxiclabs.cc>
-References: <20261126135947.2820748-1-wozizhi@huaweicloud.com>
- <20261130125256.GA27971@lst.de>
- <86f04f98-36b4-48d3-9ee9-f4545c53bfd1@huaweicloud.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvVVr9d+
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYmKS2018973;
+	Mon, 30 Nov 2026 13:36:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=xMSgv20iyGsPNWGnSYabuIyEUyZC0z
+	LyTPulrDEPK5I=; b=HvVVr9d+zZEpWmpN+ua/Mb0wxZZ7oMa/zn2YWRaerp1wVm
+	eZqUPp8+FsnW6gdlpQulqGNxvzMEms7iQGFcOLoKc85KlLaAT+o3oSZ8+9Z8uz6c
+	CanMosJkZ5ymweSQMTukppyyw0UU5G2kOhsldKA4PZeKNNv2KfYfPidnbhw2uuow
+	6t0BmzaoaI9Zi3N+WujsWJ3iYdrAF7W3Rp61Hpi4vuu17ydkShBLRn3HfNgslapU
+	mY60LJOXXsyj6qBdVHwGu7kEm01hCrfHr71V0zLrOe0Aj6GW+fOcrLvf/prtmi1u
+	bjwfesFXrblVeppAjIqqaS8lJq7auJzZf9RP/uxQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchfq5d-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:36:56 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJXUh3530555;
+	Mon, 30 Nov 2026 13:36:55 GMT
+Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvd5ac-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:36:55 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUDareC45154596
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 13:36:53 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 489BF2004B;
+	Mon, 30 Nov 2026 13:36:53 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8683A20040;
+	Mon, 30 Nov 2026 13:36:52 +0000 (GMT)
+Received: from osiris (unknown [9.111.45.38])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 13:36:52 +0000 (GMT)
+Date: Mon, 30 Nov 2026 14:36:51 +0100
+From: Steffen Eiden <seiden@linux.ibm.com>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Rusty Russell <rusty@rustcorp.com.au>,
+        Marcelo Tosatti <mtosatti@redhat.com>,
+        James Morse <james.morse@arm.com>, Sebastian Ott <sebott@redhat.com>,
+        Eric Auger <eric.auger@redhat.com>,
+        Paolo Bonzini <pbonzini@redhat.com>,
+        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
+        Karthik Bhargavan <karthik@pereq.eu>,
+        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
+ when resetting a vcpu
+Message-ID: <20261130133651.20600-A-seiden@linux.ibm.com>
+References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
+ <20261130-double_exception_v3-v3-3-864856664b26@pereq.eu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,75 +107,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <86f04f98-36b4-48d3-9ee9-f4545c53bfd1@huaweicloud.com>
+In-Reply-To: <20261130-double_exception_v3-v3-3-864856664b26@pereq.eu>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX80MUzUowDjHe
+ LZ71+CEEcemlR9I3y/VjqHQpAIM1YGAdZncDArmQPWya2qpaXbTFaWJtcug05mAcYQCDv4QIYxh
+ 3BiFS9nz5/U31h0KnkAlRQMpkdtXPzXnO4Xk+RUHMg9mqEnbETww5x0lBMuS6Qp7Wpfv0Lvqs+b
+ V1S606Gkjg+AMw0PrWY8QoPZZ5J0krYvujoNBJd98F4l6aSf6t7+rKar+s9Gz+zbolP1bNXq4XA
+ rwKa0xIrDY2F+budK5yJARcWZk08+rW7m77S8wCndxzhCGlGNiqVw5HYnoeu0ZoxElqb48yZHjQ
+ ZKDeaTZVJoJUZ4WI+stNwEAkxjYaYOCBWlFPNmqkWcTb20cKtmI7ic5n3BlfwJs96YWIMOo2CTs
+ T50kfXmofWyJsWumhhCtCje3O7Wvn6p2M3y0tUbp7g+KF72h4v69S7D0AsKnLHA8f+PzdBCIBmz
+ rVy3sqLDg+ECtetbbbg==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d7bf8 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=Y_BKMlB-fZUQ_cezbhMA:9 a=CjuIK1q_8ugA:10
+ a=PONNgiUjRR_v8ZwuZ4b9:22
+X-Proofpoint-ORIG-GUID: zFp-XZuYBSfCNuuNdSlYbtMfeLuGdjZD
+X-Proofpoint-GUID: Z3zduYZApmYDD_96lR0stCW29YHQgZaz
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX7oOkvGhNl6NW
+ +kyqX5nJGgpJzBP7yGOXJT0xZGPJ3GaU0ioJfG4dYZtcZQ1npvzcvum6olLuPlA54RBOX1fjpvU
+ zL45cTF8GhFAYGE9AcSYL07HLdE74ns=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300054
 
-On Mon, Nov 30, 2026 at 09:19:34PM +0800, Zizhi Wo wrote:
-> Hi,
+On Mon, Nov 30, 2026 at 11:48:15AM +0300, Dan Carpenter wrote:
+> Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
+> Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> changed the reset to only clear the general purpose registers, SP, PC
+> and PSTATE, and later commits moved these three registers to the system
+> register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
+> Fully zero the vcpu state on reset") fixed the FP registers and the
+> 32-bit SPSRs the same commit missed, but not these three.
 > 
-> 在 2026/11/30 20:52, Christoph Hellwig 写道:
-> > On Thu, Nov 26, 2026 at 09:59:47PM +0800, Zizhi Wo wrote:
-> > > From: Zizhi Wo <wozizhi@huawei.com>
-> > > 
-> > > Remove duplicated lines:
-> > > - xfs_ondisk.h checks the size of struct xfs_attrlist twice.
-> > > - xfs_rtgroup.h declares xfs_rtginode_irele() twice.
-> > 
-> > These look entirely unrelated, why combine them into a patch?
+> The impact is that the guest that boots next can read the previous
+> kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
+> also returns the old values to userspace, and a rebooted VM doesn't
+> start in the same state as a new one.
 > 
-> I squashed them together because when I sent a similar dead-code cleanup
-> series earlier this year [1], Carlos suggested that trivial removals
-> like these don't really need to be split per-file and could live in one
-> patch. I took that as the preferred style for this kind of change.
+> Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
+> when a protected vcpu is turned on with PSCI CPU_ON.
 > 
-> Carlos, do you still feel the same way here, or would you rather I split
-> this into two patches in v3? I'm fine either way.
-> 
-> [1] https://lore.kernel.org/all/aprh7OnJPCL-iIIK@andromeda.toxiclabs.cc/
+> Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
+> Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Dan Carpenter <dan@pereq.eu>
 
-Yes, that's on me. I don't see the point of removing dead code in
-different patches unless there is a very good reason to do so.
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+> ---
+> v3: Suzuki K Poulose pointed out this should be done in
+>     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
+> v2: new patch
+> ---
+>  arch/arm64/include/asm/kvm_emulate.h | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+> index 2d7c82cfb8a4..a40f434b64f0 100644
+> --- a/arch/arm64/include/asm/kvm_emulate.h
+> +++ b/arch/arm64/include/asm/kvm_emulate.h
+> @@ -777,6 +777,9 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
+>  /* Reset a vcpu's core registers. */
+>  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+>  {
+> +	/* NULL on s390 */
 
-This patch though has a slightly different goal than the series you
-mentioned before though.  This is not removing dead code but duplicated
-code added by mistake.  Which is not really dead codes as it's code
-executed by the cpu (well, one hunk)...
+You can drop this comment. This will be wrong in the near future.
 
-But again, I particularly don't see a reason to split those in different
-patches, unless Christoph thinks otherwise.
+> +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
+> +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
+>  	u32 pstate;
+>  
+>  	if (vcpu_el1_is_32bit(vcpu))
+> @@ -790,6 +793,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
+>  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
+>  	*vcpu_pc(vcpu) = 0;
+>  	*vcpu_sp_el0(vcpu) = 0;
+> +	*vcpu_sp_el1(vcpu) = 0;
+> +	if (elr_el1)
+> +		*elr_el1 = 0;
+> +	if (spsr_el1)
+> +		*spsr_el1 = 0;
+>  	kvm_reset_fpsimd(vcpu);
+>  	vcpu->arch.ctxt.spsr_abt = 0;
+>  	vcpu->arch.ctxt.spsr_und = 0;
+> 
+> -- 
+> 2.53.0
+>
+	Steffen
 
-> 
-> > 
-> > > Fixes: 650b774cf944 ("xfs: add static size checks for ioctl UABI")
-> > > Fixes: 6b08901a6e8f ("xfs: add realtime reverse map inode to metadata directory")
-> > 
-> > and no, removing dead lines is not a fix in the Fixes: tag sense.
-> 
-> Understood. I didn't add any fixtags in v1 since I considered this a
-> pure cleanup, but Carlos asked me to add them during the v1 review [2],
-> which is why they showed up in v2.
-> 
-> Carlos, could you clarify how you'd like this handled going forward? I'm
-> fine either way too...
-> 
-> [2] https://lore.kernel.org/all/awgy2d_SbrvHtvkI@cronus.toxiclabs.cc/
-
-Yes, that's on me too. I consider the duplicated lines a bug during the
-implementation, but, perhaps my understanding of the Fixes: tag was
-too literal, so leave it out as Christoph suggested.
-
-If Christoph doesn't bother with both changes belonging to a single
-patch, I can remove the Fixes: tag at the time I pull the patch. If he
-prefers you to split it into two patches, then on next version you send
-them without the Fixes:.
-
-Cheers.
-
-> 
-> 
-> Thanks,
-> Zizhi Wo
-> 
-> 
