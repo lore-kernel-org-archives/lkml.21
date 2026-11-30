@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055964;
-	b=GdwV8Hm18XdZe1ByiDdjQVcqydeRlvtdFgFjCmsjVICjIFh4uSS4UKAX3sDIfHKJRuEY
-	 nWyhURMDYrMSDuy7Zqh7MEGs38YtkoIM1x70BceBElzxGPU9DGKObNxxs610txC3x9MB5
-	 B1HftEPCIG4uVzMPSoS0F0+y1txLsNmzyhQZ43iB+UtSydnEQSYROtmQASH+SacGf6dZ2
-	 A4YyOT/nn7RiS5nA+m9ZfmXtKe2e22EpDocTmAhlTffeVUlFYfwuCaDaD+3ZC/LMTdkz0
-	 MENpp8EuIhzcW1d4ShWIsy2dOE7VDsGaUBiph/r2Wo5nX93/t35tVuFNspn6W4aiQHQ==
+	t=1796055973;
+	b=kYx2lm7uOGR9IuwuniccOzZDs2d9IwyeawgKUT0wXbKf47Uj3xCDyS5v0p7dP2fGXbUq
+	 +yMjgcsTGOjOK7nQSJDy/F6zbOGo5n0ByQhr9K5foBYlW5f1SvMWpmEpjDDzYoUoH0Fzp
+	 KiRfdKi8FevlhDHRq56UPvOwNiXW8OQI2723Ho6snbEut5IQKh7CwprIM/rQghjxfft2x
+	 ehXRPLDvpOUSEB24bjrnrC38iGmonhg5MPVC6xbPQg8Dc/Y/v8RQHP57Y1OtiCpRFvPVh
+	 n2YxoTcURbJM3rGSD5Oa0J5pxTvlOsKVVDrwNDAbqvoEejL9gDqD9Lw4hfhn02DvzSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055964;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:In-Reply-To:References:Subject:From:Cc:To:
-	 Date:Message-ID:User-Agent;
-	bh=zg1+KQHyE9E9gAg3FnEzdq28tYsrMuZ1Sfu3jLvtADQ=;
-	b=oRyZ+AzTY4MpbrlT+5SW12zQBw+Ek4Me907sAVjZjvtNIf/tPihcatP34a3qS2z/YR6u
-	 dxCKlXj8s4UhpHeSfDmHCT+V9NYtxsWMpKVvPA9u3stimkfrlZI721YEwBWDd8xhuNBHN
-	 n/B63utkFVPEToHDjBq9yxbhv54a+aT1qWvDegGhEzAHxF+nBAw+9E2KyFQJKfEIjMN5+
-	 +6WLeJWea1JCVD4VCGMVNrqeaL92dBID++AyFHvR8O7yguds7UWFPSDedBpvNPu/APNzS
-	 ZXxpNZIeI1GTT8qRNHhMUFF5azXJtEiDkpdwIkKFC+ARkRUYVz85An7/37KkQ3/Bn9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055973;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=dKUwnWnpzGb+NNyQ7Cu/0QULtfofcdyrmzqBQRvxd40=;
+	b=js0EM1ir1EmE0rIvXCp6DAgocgMtZ3D91ttKxqx7X49Kfchzz9nyuMiANWDr0aPiuQc6
+	 +zGA2N8QrIURObMVUODeJNJgSWoaQ/YPuaB9ez883hAsnS3TYbMu9yFK1Cqjg9nUveH/k
+	 zzyl4QOh6SCfOl4HtUpZGJmnjgvX8koOeaLyCwgMv68SunwagdFHAeE9D4z86g1yv3UQk
+	 pJzutuCi1vnqjgpXll1+CeeGoozyunP3jdMiDuCot/2YdgGbeXFImzX1aDN+FGMGiRr1V
+	 /+6egPEgUD/z+YbG/ak5oVPhU/jN1oobvOoFGbL0qUjeG2xLMsO4JsZqOpwHTEDz6Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GcGylSJo;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BHEdMkZi;
+	arc=none smtp.remote-ip=209.85.208.70
+Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com [209.85.208.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4434C606A31C;
-	Mon, 30 Nov 2026 16:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4434C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215B0606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 215B0606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GcGylSJo
-Received: from mail.ideasonboard.com (unknown [IPv6:2401:4900:1c67:cdf:7464:6c04:36e4:ee87])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 864684B0;
-	Mon, 30 Nov 2026 17:23:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796055804;
-	bh=JU0dYqVSBOl0w/FuMaY00lmvRAqEo7lxjI+z/a1hbhE=;
-	h=In-Reply-To:References:Subject:From:Cc:To:Date:From;
-	b=GcGylSJoGIFgcVPIHCgAZMigXlmFNXhUW6J1So9Q2bT2bLHRPEX2PyoYFsjjQXxUc
-	 Wi+8vYGoih4t+doIzrQ7bt0bu9Xr0J/WMrZuhMWhQjaIRmU/k2xm1ptygXuMZ6iMD+
-	 T6JgwXW8HYnx6777EUR/ztD1xndOyvUUDrfdOYzs=
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BHEdMkZi
+Received: by mail-ed1-f70.google.com with SMTP id 4fb4d7f45d1cf-6ba4be5f951so7674566a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:26:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796055971; x=1796660771; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dKUwnWnpzGb+NNyQ7Cu/0QULtfofcdyrmzqBQRvxd40=;
+        b=BHEdMkZiPJvYG3MJQV6mWU+3kJAAXFoae2xOBW703rrb6q7A6WhGBX8A95KdS5fqpU
+         7OCVbBYf1IjZdCKFUXJL64PUpFynt64Pk7LpV/r8a4nmpd1JFOTXuGpDZJTtwh0IuiWp
+         hIUNfyoxO2hVNw0wDRmLHpvYF+LEPbQmN+NBX6xQjEvYqJsE2Z/aZa5icK40PpRvI1s0
+         E5D7ldnf9+QoQfMmDutcvP0Pt57RxRgYtPqdv18X39oXYfMkQFG34Gc4ESXOs6B7rHOH
+         J45L9EcgYUfp/XVlBsSZi5JWxdjQXj24geHD+GSiYivdLHWwE4exFb7MCXw60mv0ly63
+         szcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796055971; x=1796660771;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dKUwnWnpzGb+NNyQ7Cu/0QULtfofcdyrmzqBQRvxd40=;
+        b=ks9w97ycF8PRQPSTAhZf2duI6NpXBwob16LMyDHjTTMmimgIl9aRuaNvBNzXtPtHXF
+         KFfcqmow3vbAGd/eY+bw3s7mzjBN6MMcmLFbtEvfOfRAXWDSFb4fDtIqDBUgQsAAZ4GP
+         4uHKsGiZs+6X2Kn1DmZlguU+jE0F2pgTndSqezo4M7pQGZD2J5cPqGyWMP4LIIDkwDN3
+         EZbyc3qd+8IPTLyXAh2wjLXuJD8Yp7runAb1MSsFUxruZerSqZSk+E+hYIipHeE472SB
+         63+9oKzBYTSejwdwydd9FTozk3SGlboLXVLRMv5RF77iKR+bCBh4HJ7ycqxMj3Ef9so1
+         rNkQ==
+X-Forwarded-Encrypted: i=1; AL+hErE51dI9T9oLAsJx5O/cv8X+ylMw+GeciF+jP7AlansPnDfbvUgcflq7Xh1iP8qD1edLoFgIGf2N/KQtr+A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FYgvDpjQ9QZEB1qIDc0AYnd9S/1iyj2X7mper35O1RrMcMd8q
+	zYEAWo8tSasgRXKjBh04fYJdL9sQ8TCpgv6c1GXZ17KnfSp3tuHJ92seS2DA9EvxWSrZ+CXHPbh
+	HOVGvDQupPYvKZA==
+X-Received: from edb21.prod.google.com ([2002:a05:6402:2395:b0:6bb:6fc1:476f])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:280e:b0:6b7:d55:87d3 with SMTP id 4fb4d7f45d1cf-6ba37ea7696mr21361437a12.36.1796055970981;
+ Mon, 30 Nov 2026 08:26:10 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:26:10 +0000
+In-Reply-To: <2c4bde68cd5b1ad1bbb7a3cc7d3e3139@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,300 +78,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
-References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com> <20261029-media-starvis2-v7-11-b33a1332fdfc@raspberrypi.com> <20261130040811.GF4286@killaraus.ideasonboard.com> <CAPY8ntC+qNamsweAGYt5kuzCik3f571htdo8=BF9nQ9A+2AWmg@mail.gmail.com>
-Subject: Re: [PATCH v7 11/18] media: sony-starvis2: Add support for IMX662
-From: Jai Luthra <jai.luthra@ideasonboard.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-To: Dave Stevenson <dave.stevenson@raspberrypi.com>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Date: Mon, 30 Nov 2026 21:55:53 +0530
-Message-ID: <179605595333.15503.5537212855160862455@freya>
-User-Agent: alot/0.13.dev36+g0928cd14e
+Mime-Version: 1.0
+References: <20261125114932.3198836-1-jpiecuch@google.com> <20261125114932.3198836-2-jpiecuch@google.com>
+ <df1075443b0ae279117917df4bf50425@kernel.org> <20261130111711.2673199-1-jpiecuch@google.com>
+ <2c4bde68cd5b1ad1bbb7a3cc7d3e3139@kernel.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130162540.3997064-1-jpiecuch@google.com>
+Subject: Re: [RFC PATCH 1/2] sched_ext: Reenqueue IMMED tasks when a higher
+ class wins the pick
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Tejun Heo <tj@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Laurent, Dave,
+Hi Tejun,
 
-Quoting Dave Stevenson (2026-11-30 21:13:12)
-> Hi Laurent
->=20
-> On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart
-> <laurent.pinchart@ideasonboard.com> wrote:
-> >
-> > On Thu, Oct 29, 2026 at 02:18:32PM +0000, Dave Stevenson wrote:
-> > > IMX662 is a 1080p Starvis 2 sensor that follows the same programming
-> > > pattern as IMX678, so add it to the newly parameterised common
-> > > driver.
-> > >
-> > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
-> > > ---
-> > >  drivers/media/i2c/sony-starvis2.c | 155 ++++++++++++++++++++++++++++=
-++++++++++
-> > >  1 file changed, 155 insertions(+)
-> > >
-> > > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/so=
-ny-starvis2.c
-> > > index 27357cc293be..2db9ac28308a 100644
-> > > --- a/drivers/media/i2c/sony-starvis2.c
-> > > +++ b/drivers/media/i2c/sony-starvis2.c
-> > > @@ -8,6 +8,8 @@
-> > >   * Currently supported are:
-> > >   * IMX678: Diagonal 8.86 mm (Type 1/1.8) CMOS image sensor with 8.40=
- M effective
-> > >   *         pixels.
-> > > + * IMX662: Diagonal 6.45mm (Type 1/2.8) CMOS image sensor with 2.12 =
-M effective
-> > > + *         pixels.
-> >
-> > Let's sort entries alphabetically, here and everywhere below.
-> >
-> > >   *
-> > >   * Copyright (C) 2026 Ideas On Board Oy.
-> > >   * Copyright (C) 2026 Raspberry Pi
-> > > @@ -663,6 +665,136 @@ static const struct starvis2_variant imx678_var=
-iant_def =3D {
-> > >       .hmax_min_pixel_array =3D 550,
-> > >  };
-> > >
-> > > +static const struct cci_reg_sequence imx662_common_regs[] =3D {
-> > > +     { CCI_REG8(0x3444), 0xac },
-> > > +     { CCI_REG8(0x3492), 0x08 },
-> > > +     { CCI_REG8(0x3b00), 0x39 },
-> > > +     { CCI_REG8(0x3b23), 0x2d },
-> > > +     { CCI_REG8(0x3b45), 0x04 },
-> > > +     { CCI_REG8(0x3c0a), 0x1f },
-> > > +     { CCI_REG8(0x3c0b), 0x1e },
-> > > +     { CCI_REG8(0x3c38), 0x21 },
-> > > +     { CCI_REG8(0x3c44), 0x00 },
-> > > +     { CCI_REG8(0x3cb6), 0xd8 },
-> > > +     { CCI_REG8(0x3cc4), 0xda },
-> > > +     { CCI_REG8(0x3e24), 0x79 },
-> > > +     { CCI_REG8(0x3e2c), 0x15 },
-> > > +     { CCI_REG8(0x3edc), 0x2d },
-> > > +     { CCI_REG8(0x4498), 0x05 },
-> > > +     { CCI_REG8(0x449c), 0x19 },
-> > > +     { CCI_REG8(0x449d), 0x00 },
-> > > +     { CCI_REG8(0x449e), 0x32 },
-> > > +     { CCI_REG8(0x449f), 0x01 },
-> > > +     { CCI_REG8(0x44a0), 0x92 },
-> > > +     { CCI_REG8(0x44a2), 0x91 },
-> > > +     { CCI_REG8(0x44a4), 0x8c },
-> > > +     { CCI_REG8(0x44a6), 0x87 },
-> > > +     { CCI_REG8(0x44a8), 0x82 },
-> > > +     { CCI_REG8(0x44aa), 0x78 },
-> > > +     { CCI_REG8(0x44ac), 0x6e },
-> > > +     { CCI_REG8(0x44ae), 0x69 },
-> > > +     { CCI_REG8(0x44b0), 0x92 },
-> > > +     { CCI_REG8(0x44b2), 0x91 },
-> > > +     { CCI_REG8(0x44b4), 0x8c },
-> > > +     { CCI_REG8(0x44b6), 0x87 },
-> > > +     { CCI_REG8(0x44b8), 0x82 },
-> > > +     { CCI_REG8(0x44ba), 0x78 },
-> > > +     { CCI_REG8(0x44bc), 0x6e },
-> > > +     { CCI_REG8(0x44be), 0x69 },
-> > > +     { CCI_REG8(0x44c0), 0x7f },
-> > > +     { CCI_REG8(0x44c1), 0x01 },
-> > > +     { CCI_REG8(0x44c2), 0x7f },
-> > > +     { CCI_REG8(0x44c3), 0x01 },
-> > > +     { CCI_REG8(0x44c4), 0x7a },
-> > > +     { CCI_REG8(0x44c5), 0x01 },
-> > > +     { CCI_REG8(0x44c6), 0x7a },
-> > > +     { CCI_REG8(0x44c7), 0x01 },
-> > > +     { CCI_REG8(0x44c8), 0x70 },
-> > > +     { CCI_REG8(0x44c9), 0x01 },
-> > > +     { CCI_REG8(0x44ca), 0x6b },
-> > > +     { CCI_REG8(0x44cb), 0x01 },
-> > > +     { CCI_REG8(0x44cc), 0x6b },
-> > > +     { CCI_REG8(0x44cd), 0x01 },
-> > > +     { CCI_REG8(0x44ce), 0x5c },
-> > > +     { CCI_REG8(0x44cf), 0x01 },
-> > > +     { CCI_REG8(0x44d0), 0x7f },
-> > > +     { CCI_REG8(0x44d1), 0x01 },
-> > > +     { CCI_REG8(0x44d2), 0x7f },
-> > > +     { CCI_REG8(0x44d3), 0x01 },
-> > > +     { CCI_REG8(0x44d4), 0x7a },
-> > > +     { CCI_REG8(0x44d5), 0x01 },
-> > > +     { CCI_REG8(0x44d6), 0x7a },
-> > > +     { CCI_REG8(0x44d7), 0x01 },
-> > > +     { CCI_REG8(0x44d8), 0x70 },
-> > > +     { CCI_REG8(0x44d9), 0x01 },
-> > > +     { CCI_REG8(0x44da), 0x6b },
-> > > +     { CCI_REG8(0x44db), 0x01 },
-> > > +     { CCI_REG8(0x44dc), 0x6b },
-> > > +     { CCI_REG8(0x44dd), 0x01 },
-> > > +     { CCI_REG8(0x44de), 0x5c },
-> > > +     { CCI_REG8(0x44df), 0x01 },
-> > > +     { CCI_REG8(0x4534), 0x1c },
-> > > +     { CCI_REG8(0x4535), 0x03 },
-> > > +     { CCI_REG8(0x4538), 0x1c },
-> > > +     { CCI_REG8(0x4539), 0x1c },
-> > > +     { CCI_REG8(0x453a), 0x1c },
-> > > +     { CCI_REG8(0x453b), 0x1c },
-> > > +     { CCI_REG8(0x453c), 0x1c },
-> > > +     { CCI_REG8(0x453d), 0x1c },
-> > > +     { CCI_REG8(0x453e), 0x1c },
-> > > +     { CCI_REG8(0x453f), 0x1c },
-> > > +     { CCI_REG8(0x4540), 0x1c },
-> > > +     { CCI_REG8(0x4541), 0x03 },
-> > > +     { CCI_REG8(0x4542), 0x03 },
-> > > +     { CCI_REG8(0x4543), 0x03 },
-> > > +     { CCI_REG8(0x4544), 0x03 },
-> > > +     { CCI_REG8(0x4545), 0x03 },
-> > > +     { CCI_REG8(0x4546), 0x03 },
-> > > +     { CCI_REG8(0x4547), 0x03 },
-> > > +     { CCI_REG8(0x4548), 0x03 },
-> > > +     { CCI_REG8(0x4549), 0x03 },
-> > > +     { STARVIS2_REG_WDMODE, 0x00 },
-> > > +     { STARVIS2_REG_MDBIT, 0x01 },
-> > > +     { STARVIS2_REG_XXS_DRV, 0x00 },
-> > > +};
-> > > +
-> > > +static const u16 imx662_min_hmax_2lane[] =3D {
-> > > +     [STARVIS2_LINK_FREQ_297MHZ] =3D 1980,
-> > > +     [STARVIS2_LINK_FREQ_360MHZ] =3D 1980,
-> > > +     [STARVIS2_LINK_FREQ_445MHZ] =3D 1188,
-> > > +     [STARVIS2_LINK_FREQ_594MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_720MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_891MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_1039MHZ] =3D 990,
-> > > +     [STARVIS2_LINK_FREQ_1188MHZ] =3D 990,
-> > > +};
-> > > +
-> > > +static const struct starvis2_variant imx662_variant_def =3D {
-> >
-> > There are no variants other than this one, so you can call it
-> > imx662_variant (or starvis2_variant_imx662). Same for all other models.
-> >
-> > > +     .name =3D "imx662",
-> > > +     .id_reg =3D CCI_REG16_LE(0x4d1c),
-> > > +     .id_mask =3D 0x3ff,
-> > > +     .id_value =3D 0x296,
-> > > +     .native_area =3D {
-> > > +             .top =3D 0,
-> > > +             .left =3D 0,
-> > > +             .width =3D 1937,
-> > > +             .height =3D 1101,
-> > > +     },
-> > > +     .active_area =3D {
-> > > +             .top =3D 0,
-> > > +             .left =3D 0,
-> > > +             .width =3D 1936,
-> > > +             .height =3D 1096,
-> > > +     },
-> > > +     .pixel_rate =3D 222750000,
-> > > +     .pix_per_clk =3D 3,
-> >
-> > 3 is a fairly strange value. Where does it come from ?
->=20
-> See your request to reinstate the comment
-> -/*
-> - * The internal readout clock runs at 74.25 MHz. In one cycle the AD rea=
-ds 8
-> - * pixels, thus giving us a rate of 74.25 * 8 =3D 594 MPix/s
-> - */
-> It's the number of pixels per 74.25MHz clock that the sensor reads out.
-> IMX678 reads out 8. IMX662 reads out 3. HMAX is programmed in units of
-> 74.25MHz clock.
->=20
-> Same on IMX908 where it reads 16 pixels per 74.25MHz clock cycle.
->=20
+On Mon, 30 Nov 2026 15:11, Tejun Heo wrote:
+> This is just from reading the code and I could be wrong, but AFAICS there
+> are three cases where wakeup_preempt_scx() finds an IMMED task on the
+> local DSQ which doesn't already have a reenqueue scheduled:
+>
+> 1. The CPU is idle and hasn't picked the task which was just inserted.
+>
+> 2. The CPU is in dispatch.
+>
+> 3. The task was inserted with SCX_ENQ_PREEMPT or SCX_ENQ_PREEMPT_LAZY and
+>    curr hasn't scheduled out yet.
+>
+> In the first two, the CPU looks to be already on its way to the pick, so
+> I don't think there's much difference. In the last one, triggering from
+> wakeup_preempt_scx() may be a bit sooner, but that doesn't seem that
+> significant to me, especially given that the task was already waiting for
+> curr to schedule out, which is the latency the preempt path already
+> accepts. Am I missing something?
 
-I think for both IMX908 and Starvis 2 sensors, this multiplication factor
-can be mapped quite cleanly to the `num_of_vt_lanes` defined in the CCS
-specification (I know these sensors are no where close to that model, but
-still)
+I think you're right. Put as an invariant: an IMMED task on a local DSQ
+either has a reenqueue scheduled, or its CPU is in the pick or has a
+resched pending. rq_is_open() only keeps a lone IMMED task in your three
+cases, and rq_owned_post_enq() provides the resched for them: through
+wakeup_preempt() when next_class is below ext, and through the slice
+reset and resched_curr() for PREEMPT. So when a higher class task wakes
+up, the CPU is going through __schedule() anyway, and scx_settle_pick()
+catches the IMMED tasks there if the pick lands above ext. If the pick
+lands on ext (the ext dl_server still has budget, or the woken task got
+pushed away), the IMMED task can run right after the pick.
 
-"line_length_pck shall be based on vt_pix_clk_freq_mhz * num_of_vt_lanes."
+There are two exceptions I know of:
 
-Which does make me think 3 is a bit odd (in both senses of the word), and a
-value of 4 might make more sense. We'll need input from Sony to be sure.
+- A forced idle pick consumes the resched and leaves the IMMED task
+  queued with next_class at idle. That's intended (AFAIK), and a higher
+  class wakeup goes through wakeup_preempt_idle() there anyway, so we
+  don't lose anything by removing the reenqueue from
+  wakeup_preempt_scx().
 
-> (More likely there's a PLL multiplying by that factor rather than it
-> actually actioning multiple pixels per clock cycle, but that's
-> semantics)
->=20
+- Under core scheduling, the core-wide pick can dispatch on a sibling
+  that has an RT task current. It gets to do_pick_task_scx() on the
+  sibling through the ext dl_server, which lowers the sibling's
+  next_class to ext and runs dispatch with SCX_RQ_IN_DISPATCH set, so
+  rq_owned_post_enq() skips the resched. If the core pick then hands the
+  sibling its current task, nothing reschedules it, and the IMMED task
+  stays behind the RT task with next_class stuck at ext. That's the case
+  Sashiko reported, and I'll fix it in v2.
 
-But yes, for now I think 3 is fine. Practical implication of getting this
-wrong is reporting negative values for the HBLANK. IIRC you mentioned
-testing the sensor with various link frequencies and lanes to find the
-value of 3, so it should be alright.
+  Dropping the reenqueue from wakeup_preempt_scx() doesn't make this case
+  worse. That reenqueue only runs when a task of a class above ext wakes
+  up on the sibling: because of the stale next_class, wakeup_preempt()
+  calls wakeup_preempt_scx(), and then resched_curr(). The sibling then
+  goes through __schedule(), which resets next_class from its pick, and
+  scx_settle_pick() reenqueues the IMMED task if that pick lands above
+  ext. All that's lost is the time until the sibling reschedules.
+
+So I'll drop the reenqueue from wakeup_preempt_scx() in v2, so that
+scx_settle_pick() is the only place.
 
 Thanks,
-Jai
-
-> > > +     .common_regs =3D imx662_common_regs,
-> > > +     .num_common_regs =3D ARRAY_SIZE(imx662_common_regs),
-> > > +     .vmax_default =3D 1136,
-> > > +     .hmax_min_link_freq =3D imx662_min_hmax_2lane,
-> > > +     .hmax_min_pixel_array =3D 990,
-> > > +};
-> > > +
-> > >  struct starvis2_model_info {
-> > >       enum starvis2_type type;
-> > >       const u32 *codes;
-> > > @@ -693,6 +825,26 @@ static const struct starvis2_model_info imx678_a=
-utodetect_info =3D {
-> > >       .auto_detect_mono =3D &imx678_aamr_info,
-> > >  };
-> > >
-> > > +static const struct starvis2_model_info imx662_aaqr_info =3D {
-> > > +     .type =3D STARVIS2_COLOR,
-> > > +     .codes =3D codes_bayer,
-> > > +     .num_codes =3D ARRAY_SIZE(codes_bayer),
-> > > +     .variant =3D &imx662_variant_def,
-> > > +};
-> > > +
-> > > +static const struct starvis2_model_info imx662_aamr_info =3D {
-> > > +     .type =3D STARVIS2_MONOCHROME,
-> > > +     .codes =3D codes_monochrome,
-> > > +     .num_codes =3D ARRAY_SIZE(codes_monochrome),
-> > > +     .variant =3D &imx662_variant_def,
-> > > +};
-> >
-> > Given that the media bus codes are the same across all variants, it
-> > could be nice not to store them in starvis2_model_info structure.
->=20
-> Agreed, and I've just made the same comment on 4/12.
-> It was keeping the code in the same style as the original imx678,
-> although it was largely redundant there too.
->=20
->   Dave
->=20
-> > > +
-> > > +static const struct starvis2_model_info imx662_autodetect_info =3D {
-> > > +     .variant =3D &imx662_variant_def,
-> > > +     .auto_detect_colour =3D &imx662_aaqr_info,
-> > > +     .auto_detect_mono =3D &imx662_aamr_info,
-> > > +};
-> > > +
-> > >  static const char * const starvis2_supply_name[] =3D {
-> > >       "avdd",  /* Analog (3.3V) supply */
-> > >       "dvdd",  /* Digital Core (1.1V) supply */
-> > > @@ -1528,9 +1680,12 @@ static const struct dev_pm_ops starvis2_pm_ops=
- =3D {
-> > >  };
-> > >
-> > >  static const struct of_device_id starvis2_of_match[] =3D {
-> > > +     { .compatible =3D "sony,imx662-aamr", .data =3D &imx662_aamr_in=
-fo },
-> > > +     { .compatible =3D "sony,imx662-aaqr", .data =3D &imx662_aaqr_in=
-fo },
-> > >       { .compatible =3D "sony,imx678-aamr", .data =3D &imx678_aamr_in=
-fo },
-> > >       { .compatible =3D "sony,imx678-aaqr", .data =3D &imx678_aaqr_in=
-fo },
-> > >       /* for non-conforming DTs that rely on runtime check */
-> > > +     { .compatible =3D "sony,imx662", .data =3D &imx662_autodetect_i=
-nfo },
-> >
-> > See my comment in 04/18.
-> >
-> > >       { .compatible =3D "sony,imx678", .data =3D &imx678_autodetect_i=
-nfo },
-> > >       { /* sentinel */ }
-> > >  };
-> >
-> > --
-> > Regards,
-> >
-> > Laurent Pinchart
+Kuba
