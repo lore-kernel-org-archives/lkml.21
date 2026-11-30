@@ -1,97 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053776;
-	b=DL0Iu3GrRfMO8TzYbtTnttFtSvvfcLLvOR3rtyOSAISHDXzHTKgSmb2f41jnAwoDss1D
-	 mpQS3z/q6gWLelUU05e4IrNf2dmeC/jPq75mwWcA2N6xIOdNfZPifyzIIgKKHHLryaStR
-	 lOywoyqG+ubeAjlHKpYlnZRB8aE2hdNjiGhGXeCWAewh3zKW5vKe5ss8BQbK6Bj6NAqOY
-	 lJkmNN+U/kL7EDcCS/8IcesG2CteEwWCnh4R5AR7angP5CokP4mSDIXnsYgqz0RFN/ELm
-	 HAPM8wNgk6j2BfdJPfa6KsPAQtIqf82X7LHka/Qi0k4AEYbCY5JzIH66eFKM7Wi4P9w==
+	t=1796053818;
+	b=SDg5M2wi55//hafbzTO0NdAxoZAVHXdN8Os1onIwEOwa/dgKCpshqa19ZVvWMkKDkI07
+	 Z/pOvbE0kJ+KwD1mmr2ktUp+Q9G543+2/epOVisK4NyusFPyTDtSiSwV+m3zBjfBHfnBC
+	 kCRHh+NZ0qVQaFYFUoPYkHr8MftiLbxbkMxMTQoUsbjRRYgshH+GzCdQkQDy/lqrsI2Ik
+	 hFXvVBQwh4QqCjDuupGMW6Idl1t3myoBXqOcFO7wbLO3UbuSp1fGWWagj2ThKFLPlJhQ7
+	 3pHkT7b/gxHEPxiDgtTo5F1Qhaa/R6hH7HCQdn7wCsgUWRhS+hzgYfUFuUOdz+SHB1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yOQ+Vq8qq4XaYw+BSQ2DLVpCp3Epv9YY1Fw1ZQRjFGE=;
-	b=UjWSlDDpGaRSKBGog2jkCaWcSQsVtTlzqUILrzjZGU2J3P99DJAy3LxVq4olImPYW0W0
-	 eViTKnLuN+d03XFArJv10IQvIm62BhW/zGnUrYfdmYY7Sm7BorNxBR3MlIbUgVhNFYi46
-	 d+Zbs5WJfZ0s9L1vrQbSn/s7a3DnBJX4XXbfrVlrHuGf737kZwH/yPwOyKrCF+7/W7KWY
-	 a5Im2FnwBq+K+2pk0boevhr4OOpDtazShB0gV+DqKvFzrnKZUPv4wnXz3P2l8m7CKe9Io
-	 a4Wesq4F187hpCBzo3ls58Du3EgvNDbtk1Nq1sBdv6nfYYT/v+2VtOhXIfsFY6FQzZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053818;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 X-Mutt-Fcc;
+	bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
+	b=D1Tw0kv8X5Rkjh9Y6GRYlxP+PRblR8TDRwS+fU67L45sF7M6P3Jc7vrp0lsfM4iY22QW
+	 nf+fNV3d20d5Oyn/PSlc9xv1Bm3Kx1Sxq1eWhKA8RTQxlcNQsQtDFP+rTgcl4Q1FzhKMg
+	 PmqW1ReXvCTB08Zc/Ko7zp7JGfdPtFUqJdHre5qNAoihnwqA4urlZRauXEcrIt90nKzf6
+	 P7d77qIcjAss6v6Wi8Yv+sL2DWOYZi7MSSNJS8xM0FJHtixs19NHi9EtGML4OnQnMNtvz
+	 K3sYzRj636eNDWSX8sqh8ikhGpdari/mn5y5+QCSv41+qN60+nlc9K0+zN1+k/vQs3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o3DVqvRC;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P3q1PI+z;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="d7/F+J+t";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEDF606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FEDF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9A7606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E9A7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o3DVqvRC
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a32576da88so6209474f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:49:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P3q1PI+z;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=d7/F+J+t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796053816;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
+	b=P3q1PI+zyls1nW3id8DcM5ZT0n/7dPS1dFkZVEEUszA1s2rwViNu8+bYTYPyXH0UTZ1dZN
+	YBWVwWuLDq87rPjvO/DWTzKXnb06unn2AD/bJrqkCpPidfiqENJ6lf9MKDicvXpyNuEkO8
+	rFbhm/poK2h2vglkQ2X/zweuMsZZx9g=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-695-kw8vw4E3P_6WkSeinG945A-1; Mon, 30 Nov 2026 15:50:14 +0000
+X-MC-Unique: kw8vw4E3P_6WkSeinG945A-1
+X-Mimecast-MFC-AGG-ID: kw8vw4E3P_6WkSeinG945A_1796053813
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4aa0500c979so6506283f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:50:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796053773; x=1796658573; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=redhat.com; s=google; t=1796053813; x=1796658613; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yOQ+Vq8qq4XaYw+BSQ2DLVpCp3Epv9YY1Fw1ZQRjFGE=;
-        b=o3DVqvRCUJZeuY2SYmrf/tep2xDvmhwZdW066Rb/Hi8zU/PD1uvsftBcJ0yIApV+iS
-         ArbWbb/fJu9HciMglFZga6OGkQnDOsgUnotXFviJnY/6r8PrrlbUO98Uxurva+/0BTm4
-         MyJ3Up8utiI4ssIBTSFGm2dKlJcli2ZD9IIYkLf2XP8U4b2aobvzsFEuvZoHzB7zqEno
-         7ioX754cczR2vi7ZwjMsTXN6InJ6+FD+jdWMOyyJ4Z0oFUMv3V0A92aPMPehKhUuOHBu
-         /4XXliaBGLclyjXUkMzZGrJLbeyfOEOZtAgmEzMPHLcjS9wgmSQz5dKKsZzuG04QbpHq
-         08Ug==
+        bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
+        b=d7/F+J+tLjPQWJEOg4NNCudjTMzE+DCxVpiwOlLUk9n6oJPNhtrGLsE9LKfsYdeaob
+         fS4UjtGebOo5PN6ynCeeGLc6/fFRdZLDO8lpYgiJYMhEoMMhiXn7NPk+HFT7Z+T74c+W
+         NuzQhPPuzFvO3Rb4+f7NCXiX4LMQ7ppPo6BQaofH9EOGVVEjS3ru3FGl0TSPvClzs5+R
+         RYkUIUeljRegvBYh31OK/s+fPBbpULDiMfJYPoUQ0y63RXRXUGYzaFpp38uFS/3Tl2IO
+         jqc+Fip6sn0RsfyUbH4xbUe2XX2aTteC7zoX78kpxfVWkFErLOZYsIKL208ByjdAwzKR
+         eQog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796053773; x=1796658573;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796053813; x=1796658613;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yOQ+Vq8qq4XaYw+BSQ2DLVpCp3Epv9YY1Fw1ZQRjFGE=;
-        b=ISZOzi9BY78J0u6sKRrmOuB6TIBVikhOVLZUTq/sOiJU8WX6LdMHTUQHVT4UNQDQyO
-         VrwCvFWP+8HZ5tJ1x625enbPe6mET26dfs3JNnQhSN7xgYOtRBsoHo/MsanHm+0msa5X
-         ipKPRmN3RoFf6/NiKk9GI/JCbmtbm0PNYVr+ESJlqIez9ZNUZCm+0H/vjF8lnrCi9Mmt
-         7NQGHURJD+8Jb3V/AfBkmgv4wt/Gu7Z4U7ejAATXbXFk/kY3RoHAj3ZDnx4OKMX3Mazq
-         1+paeX8a1wOa1IaVYAbKMb8JmTOiauO8DUHc1ngB5vSSfCW/1Mqkm/epqcUPl4fOvDxt
-         Crjw==
-X-Forwarded-Encrypted: i=1; AL+hErHtv81lF0U/sG88b+B4ZPLO62mZmy55IY1HB49+hlbRtiEsVipOocvz8QEdmm9KVTMnyVUni8ameqUfj1Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RPLn1GRFkoE46j8P1iq4ZBpsURBKVo+rjlji5z7AXstkaotOV
-	o4/7b8FbE1R/YYCELF5LtdhOSHBL/2w52PvEojHUiJPpIc60vT79viHKOWrGqZQBeQ==
-X-Gm-Gg: AZFdTZehxndsn5y8SRthm+BP/8izbXUaQkdEnIXDl1/BImpe0it9Bn/Fa8XRGlyt+T3
-	KvmcPtoHJP1f5iPQSSyi0Vpc5tc58BUV3H4UrrsTDUytx80vv3kiqCbmv0lCgQXE4fcg+9UVfUA
-	FBSRtHV4Y3ML/06Ru3K/9OprZyZa1QSKMgCkOZim0SPj/pwSJqzyG0smlBQoyKUSDCirxiE2Gza
-	cBUqi1lC2lNqnRjAV+BoNai5az7ZF5OJF7bEEgahXZESGu3yIWolcMhdT/3sSAVBnRVbG7HliAh
-	uZJID/r2FHykP9Xa4XBssW7yYVaLi5TGOwC0UIG6CMXDG++QeAaLU/tpPJBjYT14hq591Mc9S2D
-	7BL4qkIyWxz1LGt9Psq6NgBYIh3ec2uBwHq0YKvr0ELmFgAsb3jdgqjCIrWyS7nWzTp30SyOGCi
-	r/gXAPdkfbkae22vuMlKglUBtoo2v01EM7D5nyxJnKcjXhYAlrrm52s8O/E2JsU8dDblCS4qjo6
-	kEY15u5b16JI49OhQ/ynG65cZ9QBuatRgUotF502t8ZQnYBwhxO5A+yz/oSP92NUEtRDuJLaRaj
-	P6c1oUCWQV1jbi5Fo3d1ETu8s2v9STgDd6C8kvtSY94JTHk20iqqh3FfDl/QzR0JbPbGmaY8K2Z
-	gloogONIL6fIplwb2A3W8wg==
-X-Received: by 2002:a05:6000:26d0:b0:4a6:8012:197 with SMTP id ffacd0b85a97d-4ad5d5f9320mr68304118f8f.2.1796053772925;
-        Mon, 30 Nov 2026 07:49:32 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110ba3sm54262445f8f.35.2026.11.30.07.49.32
+        bh=dqrqCGk5v+VnyxqainEEu6RtDylvWONsesJs1tTV5WE=;
+        b=UzoP582peL/DO5FzsXX7BROna4VAXA1SxKFH3U6jcPqmgo5T3TaTV2hPQ7TW2NvGrD
+         m7/vftF2x+44dfQUtIiHTRcZJBkZbky4dxIlk0BZ+cC5k9bCA1XTdDzjqnomLRv7X34t
+         c98FA2Z0UWFkyutwgze9qoqru5pmeFBEZ2qfucV9qhLBgbXJil2lq5dwaF7OWyFodeaz
+         tpiN6upugjfwaJFHh9wQCc7JnMHWdeUXU/jGrpE/uCF0AdoG++1s/1YNJKnIZ6NpT3fg
+         aaQ1Ztu6gpTtErPkvHcKsWgwVcuhi2ld8FuwJSXWBWXJ/n9ea2qcr8qo8poHftObQ2d/
+         nWVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNwnyn6BHBbhgGspM5XG7eWEyBeY/KPh4o9OgV40szwQdt71azTWSXZSUFXxxrWcDE1Ja427w3RuXVhcI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lXlUHmEb6i6hK3zuyqBl11iKLv7KIqPA9UM8gT3yQT5VkwCXm
+	TEtMRkZGoimkOJzW42GN9i5bL5JmUS/ZcUgpPI7TEPaCPFQIzI/i1K3KMIodQ2ZoFXmkan/Xl6v
+	cFd1h/Z9K2zHF+U8YG37R0owceOxHtDbEDuZsfOstXRXl06yua4dFIc57W/v/J4mdkQ==
+X-Gm-Gg: AZFdTZfeQBHEWxsKstcZR9ExubN5XSvy8ya9gHNK/9teNIOR77hH/CYw6WFM4mBZQxy
+	ry3tkKP6Aeec4kJkIgknuKyPLwUDdg0MtHQqqXZ4APmxGh6PwToptF3bNE0pK5n095QneTWQmsg
+	9p1wAa9EQCCpFfW5roGc+s2tabStGV6Unz0erHbT993ryel9dYqwmFVxv6awHrNobvRc4ySTZHd
+	9yt5PHz8qpwH2JF1vIxCtwSg62BGjbdGNI2HFSSL9Z85XylLo9p/W7RH4Hqqjn2Fg7Du33xvqhM
+	+7OLmaJvpHHOpXftDJdqxSm8vUGSP5i0iMHHO8sTViAEKb1/18uiEjTM5P15IuFlsOIKqeD94Ku
+	Q+Uq9lYIj0A+FkYauKxMClaTN6rxH2NEddV87LQTkwIc=
+X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bb88810991mr721179675e9.21.1796053812641;
+        Mon, 30 Nov 2026 07:50:12 -0800 (PST)
+X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bb88810991mr721178925e9.21.1796053811930;
+        Mon, 30 Nov 2026 07:50:11 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm642178935e9.0.2026.11.30.07.50.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:49:32 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:49:28 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Shuai Liu <847807867@qq.com>
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+008851bf625629489e75@syzkaller.appspotmail.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] ring-buffer: Reset per-CPU buffer state in
- ring_buffer_subbuf_order_set()
-Message-ID: <aw2bCCgXptaVW-fi@google.com>
-References: <tencent_CEA7FC52933C6E9D98CB44A9FBB9F40D0B06@qq.com>
+        Mon, 30 Nov 2026 07:50:11 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:50:08 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	david@kernel.org, elb12345@hotmail.co.uk, eperezma@redhat.com,
+	francesco@valla.it, gubin@cmss.chinamobile.com,
+	jasowangio@gmail.com, jhubbard@nvidia.com,
+	karthiproffesional@gmail.com, michael.christie@oracle.com,
+	mst@redhat.com, oss.patchbox@gmail.com, sashiko-bot@kernel.org,
+	shakeel.butt@linux.dev, shunsheng1218@gmail.com,
+	stjepan.poljak@gmail.com,
+	syzbot+0f659760bac1ecb01812@syzkaller.appspotmail.com,
+	u.kleine-koenig@baylibre.com, virtualization@lists.linux.dev,
+	yigejiang86@gmail.com, zhaimingbing@cmss.chinamobile.com,
+	zhaoguohan@kylinos.cn
+Subject: [GIT PULL] vhost,virtio: fixes, tests
+Message-ID: <20261130105008-mutt-send-email-mst@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,81 +125,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <tencent_CEA7FC52933C6E9D98CB44A9FBB9F40D0B06@qq.com>
+Content-Transfer-Encoding: 8bit
+X-Mutt-Fcc: =sent
 
-On Mon, Nov 09, 2026 at 05:12:22PM +0800, Shuai Liu wrote:
-> ring_buffer_subbuf_order_set() replaces every page of a ring buffer
-> with newly allocated empty pages when the sub-buffer order changes.
-> However, it does not reset the per-CPU accounting of the discarded
-> pages. The stale counters (pages_read, pages_touched, pages_lost,
-> entries, ...) continue to describe pages that no longer exist.
-> 
-> A full waiter (e.g. poll on per_cpu/*/trace_pipe_raw with
-> buffer_percent set) then causes ring_buffer_nr_dirty_pages() to read
-> the stale accounting, and the invariant pages_read <= pages_touched -
-> pages_lost + 1 can be violated, which trips the WARN_ON_ONCE() there:
-> 
->   WARNING: kernel/trace/ring_buffer.c:866 at ring_buffer_nr_dirty_pages
-> 
-> Since the old pages are gone, the buffer state after swapping in the
-> new pages is equivalent to a freshly allocated buffer. Replace the
-> manual head/tail/commit page assignment and the rb_head_page_activate()
-> call with rb_reset_cpu(), which performs the same page setup and also
-> resets all per-CPU accounting.
-> 
-> Verified on QEMU (x86_64, v7.4-rc2): enable sched_switch events,
-> partially consume trace_pipe, set buffer_subbuf_size_kb to 32, then
-> poll trace_pipe_raw with buffer_percent=50 while writing events. The
-> unpatched kernel triggers the WARN above, while the patched kernel
-> does not, and the per-CPU stats report a clean buffer after the order
-> change.
-> 
-> Fixes: 8e7b58c27b3c ("ring-buffer: Just update the subbuffers when changing their allocation order")
-> Reported-by: syzbot+008851bf625629489e75@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=008851bf625629489e75
-> Link: https://lore.kernel.org/linux-trace-kernel/6af009ed.4dd4714a.f8d02.000d.GAE@google.com/
-> Signed-off-by: Shuai Liu <847807867@qq.com>
+Sadly, a bunch of issues still left. Working on testing and merging.
+Notably vduse is still borken, and v3 of a fix just landed in my
+inbox today (/facepalm). Doesn't seem prudent to rush it in, though.
 
-Reviewed-by: Vincent Donnefort
 
-> ---
-> Changes in v2:
->   - Fix the Fixes tag: the stale per-CPU accounting was introduced by
->     8e7b58c27b3c, not 2808e31ec12e5 which only added the interface stub
->     (Sashiko)
-> 
-> Changes in v3:
->   - Drop unnecessary comment above rb_reset_cpu() (Vincent Donnefort)
-> 
->  kernel/trace/ring_buffer.c | 6 +-----
->  1 file changed, 1 insertion(+), 5 deletions(-)
-> 
-> diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-> index 75cd8df23c1b9..4437b8b926c11 100644
-> --- a/kernel/trace/ring_buffer.c
-> +++ b/kernel/trace/ring_buffer.c
-> @@ -7548,10 +7548,6 @@ int ring_buffer_subbuf_order_set(struct trace_buffer *buffer, int order)
->  		list_del_init(&cpu_buffer->new_pages);
->  		cpu_buffer->cnt++;
->  
-> -		cpu_buffer->head_page
-> -			= list_entry(cpu_buffer->pages, struct buffer_page, list);
-> -		cpu_buffer->tail_page = cpu_buffer->commit_page = cpu_buffer->head_page;
-> -
->  		cpu_buffer->nr_pages = cpu_buffer->nr_pages_to_update;
->  		cpu_buffer->nr_pages_to_update = 0;
->  
-> @@ -7560,7 +7556,7 @@ int ring_buffer_subbuf_order_set(struct trace_buffer *buffer, int order)
->  		cpu_buffer->free_page.data = NULL;
->  		arch_spin_unlock(&cpu_buffer->lock);
->  
-> -		rb_head_page_activate(cpu_buffer);
-> +		rb_reset_cpu(cpu_buffer);
->  
->  		raw_spin_unlock_irqrestore(&cpu_buffer->reader_lock, flags);
->  
-> -- 
-> 2.43.0
-> 
+The following changes since commit 5570a998b884c988dbe105430d7e2d8e9411e37e:
+
+  vhost: split out-of-order used ring batches at every wrap (2026-11-12 07:44:36 -0500)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/mst/vhost.git tags/for_linus
+
+for you to fetch changes up to b31ad78b6fc87209556621f615020fc02390f005:
+
+  virtio: Release the OF node when unregistering the device (2026-11-30 10:39:43 -0500)
+
+----------------------------------------------------------------
+vhost,virtio: fixes, tests
+
+Just a bunch of small fixes all over the place.  Nothing stands out
+much.
+
+A new test in tools - given we had a bunch of issues around logging
+discovered recently, seems prudent to just include it.
+
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+
+----------------------------------------------------------------
+Aamir Ahmed (1):
+      vhost: Run TIF_NOTIFY_RESUME work in the vhost_task loop
+
+Gu Bin (2):
+      tools/virtio/virtio-trace: fix swapped read/write label in path error
+      tools/virtio/virtio_test: advance next_reset by reset_n, not completed
+
+Karthikeyan KS (1):
+      vhost-scsi: use FOLL_PIN for DMA page pinning
+
+Khan Zhao (1):
+      tools/virtio: add a vhost dirty log test
+
+Michael S. Tsirkin (1):
+      vhost: set dirty log bits without pinning pages on x86
+
+Mingbing Zhai (1):
+      virtio_balloon: drain update works on probe error paths
+
+Stjepan Poljak (3):
+      virtio_ring: return an error pointer from vring_create_virtqueue()
+      virtio_ring: reject a split ring size that is not a power of two again
+      tools/virtio: vringh_test: check that a split ring must be a power of two
+
+Uwe Kleine-König (The Capable Hub) (1):
+      virtio-pci: Drop inclusion of <linux/mod_devicetable.h>
+
+Yaohan Li (2):
+      virtio_console: defer HVC polling out of the virtqueue callback
+      vhost: synchronize worker freeing on vhost-net teardown
+
+Yige Jiang (1):
+      virtio: Release the OF node when unregistering the device
+
+Yuho Choi (2):
+      virtio-mem: only mark the device ready in kdump mode with vmcore support
+      vdpa/mlx5: Don't free QP buffers if destroying the QP fails
+
+ arch/um/drivers/virtio_uml.c            |   4 +-
+ arch/x86/include/asm/uaccess.h          |  23 ++
+ drivers/char/virtio_console.c           |   9 +-
+ drivers/s390/virtio/virtio_ccw.c        |   5 +-
+ drivers/vdpa/mlx5/net/mlx5_vnet.c       |  10 +-
+ drivers/vhost/net.c                     |   4 +-
+ drivers/vhost/scsi.c                    |  50 ++--
+ drivers/vhost/vhost.c                   |   7 +
+ drivers/virtio/virtio.c                 |   4 +-
+ drivers/virtio/virtio_balloon.c         |  22 +-
+ drivers/virtio/virtio_mem.c             |   2 +-
+ drivers/virtio/virtio_mmio.c            |   4 +-
+ drivers/virtio/virtio_pci_legacy.c      |   4 +-
+ drivers/virtio/virtio_pci_modern.c      |   4 +-
+ drivers/virtio/virtio_ring.c            |  19 +-
+ drivers/virtio/virtio_vdpa.c            |   4 +-
+ include/linux/virtio_pci_legacy.h       |   2 +-
+ include/linux/virtio_ring.h             |   6 +-
+ kernel/vhost_task.c                     |   9 +
+ tools/virtio/.gitignore                 |   1 +
+ tools/virtio/Makefile                   |   7 +-
+ tools/virtio/vhost_log_test.c           | 432 ++++++++++++++++++++++++++++++++
+ tools/virtio/vhost_log_test.rst         |  61 +++++
+ tools/virtio/virtio-trace/trace-agent.c |   2 +-
+ tools/virtio/virtio_test.c              |   2 +-
+ tools/virtio/vringh_test.c              |  11 +
+ 26 files changed, 657 insertions(+), 51 deletions(-)
+ create mode 100644 tools/virtio/vhost_log_test.c
+ create mode 100644 tools/virtio/vhost_log_test.rst
