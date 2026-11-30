@@ -1,124 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054111;
-	b=qo7cBWfcHPGmaUR6T1M0R7Y/QIjQT1jQyD3qsOUJ/oPaETnctiSYgtIMTpGWDIQnhIkw
-	 2SBCUAENO5l3/LJd1mXGcZUosxhhpjs2Yjxo/Mpvc71lS7skxh8xZ15Q14FkxQghFVewc
-	 GWL84Gh2vhwhy5RqMBN3I1H4hM6WvWcVOWM/ViSAsaDq4VmmquZ8Asnp8rKhsZnJ85N1T
-	 vJTl+HqeDVcHDIq2BzueiYd79/8t9X0/5lrgR7+pHeBZs1+jNRQcSnXlIRL6rjGYVVupu
-	 3yOFCT0D7tDYRL4t8PGeVREJ3Dm8Tk8fDIjTGDIGvgfuLY0FcxsHwDOpu/2GpB3SCeQ==
+	t=1796054126;
+	b=tFYZQOX5xCULkJCSkW2V7fOsWnLgAdlNfp3rEWfAKkADTShKsTO21bv0quw08LAYo46G
+	 j1Karkduplm7/rFvqPEWWFXMxzkwwyaek0R6kGn0LWn79EKGjv+vMF999+7d8GBzra4Vc
+	 FFQNSyEyT9ZKVh2bfM2WjFPVhyQxX8Pp0GTRwY5on7QZRfmr3GTMT6YD+QD94M6FyT24x
+	 xwZJn9lLa0I9dDvTcI3wYD8gUXe2SemAN5Pg+Ve9aP3JO583GIKZz46e4IXiDT11WfTiW
+	 kevn/xic/8+hCwis+N2i4N+zDzQcDOg0iEmA7cyVFrQnm+gh95Dyp65Sfu1a4wwD8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054111;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=a9uKI485KDvGY+noptE3CLRCJPd5RmXVFdf/v5gkzq8=;
-	b=zN6SV3/FDXE44qTUKHOZbkOoZtol5sATGJyqIcdXrNTttmrjwWJmx5zYBJhoC0G/PDmV
-	 osIIOHVWCDJnO4z0L7erwvYfIm5fWaZ0du5HC/MUHLFa0mkTY3bjP3vFjf9gLMZlevcTb
-	 4xKg3BbrxT2DcO0fscO4TfR5cajEekXVLhjmVpgUfqDBl1vCKGBPIVgOZpL9YAS5AmyV9
-	 TW6Z5Qxa7G4E2RvBqOEjVs+SyPiLNpeJQxRk8SWn0tzJFbNqeHCE1EQR3A2zWs3gv2zoM
-	 Go+0i29W9J3RlXXYkI1TTLIm2L2RvxJBDSQXCU9/hIdVyOq9eNHvdJdJKZ82xNgJb/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+	b=az2Cn6cTwiWO64C/JRjYQOkuopoAogHQs2bTllJlnHWGnAZDfSCyWrps2AwUuqSjnBEh
+	 CyX3dT4HqeL3oQJRpedxl/4mSU9sPwS57Jn1uv7eFRzGBROvnipbGu4q0fdEFbYCtPmeH
+	 GXiEYZX5/CpxrnQucJFIpNLrmCKxz3i3Pat6XxSQmmxrdsqX0AnR2K37c+9BIz3EvIE3o
+	 l5aEnkYEbP1FmNSafEXD548OZKc57cTg64CEsrHYtyiu1v+QH54m+q9CCNhSGhnYu6emr
+	 SQ3pj/QcuaW7M5qRZ5q2TLeHi37ge4xAlBbKwOPVDyjrDB4Mex6CkxI9UGuK997ZopA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=dGO8yvC2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w87QzxvB;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Af1GyG/v";
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E3D606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:55:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E3D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BCB606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99BCB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=dGO8yvC2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w87QzxvB
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 2102C140093A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:55:09 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Mon, 30 Nov 2026 10:55:09 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796054109;
-	 x=1796140509; bh=a9uKI485KDvGY+noptE3CLRCJPd5RmXVFdf/v5gkzq8=; b=
-	dGO8yvC2+LQ0ZPOAd4/XySVhUtFUZn7Y67AbxIy6KXmchbjHcXWX84rgNmVjPaaZ
-	ZPHLnSXymFk2jEC1RHfw9HDjJGLIpoQYXAhXvmKVws1eqd8R9tVX6lvDK1Vg14k9
-	HWZFIzW9tq7prqQ28DOPCWb8dW1kiSdp6d7n4WRCFFMazoYrzFosQ04pbsv21xDs
-	/CFkxkILiGtj9PQCpwPusQQpEANA/oYP6+HwoxrDtTxAMqaNugYuYVH0qViQ5/Yt
-	/ov7AOpYf31NN7eczOPnPewVxSN++84hvofo5To6h8jqZDIxSWbY20LwyxoMQTb+
-	scsBLn355CX6lzQvflztGg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796054109; x=
-	1796140509; bh=a9uKI485KDvGY+noptE3CLRCJPd5RmXVFdf/v5gkzq8=; b=w
-	87QzxvBsHNVIZ0ERWbdWqlSBH/fSLNsTvvM84JpKYi86mhoLusfEjATgfWIA2lvI
-	88sPI0OAaII0Tbwghq/CW0tSx7nUMrlbUGAFEFqmc+b62qDcFODk2/zgpg/FiyFd
-	Fr08G0NwpERp9ZPAQD21bLznrM61hISJSF4qgHq7AqJwx4V7RyVVfINzJXwQwo82
-	E1p0aVinv0oEP9/4gR2BFlTfO6DygoqcLWxQGa4Hro/c/5zBOP0dHLawI82OieZM
-	/HqXRY8M2mmerNHAWi3uH+Yf8IzrYAAGHe7JQrvXhoUKpP7t8KgTjMefvKyuyMvU
-	Aw+QJ3NvDRvj+1tAQ++eg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796054109; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:Vh8J+/ICwIXG8Lm+m8rWb/+hTVtlz/LDVoDVYF9SDab/t3J
-	Q2w3MxpoE8S8Qp12etTqFzKibXQgSkIBy3QNs3YBcAS4bUE6+TVLVCjicxWqFcvD
-	lxcCOkN5NDsMTcIiQMoMV8bVVrY67Ph3XBtMUzJE7C3Yo4Xo/pSjYBtvBw+xrP2o
-	KDJGp+JA6Tkdqjo9pKNAZeoXT7vcpJRYjbB+uVAGl0UmxPqOOEzl0g80CsZsN6Rt
-	asz27JN+XvPwNPNCNBxaio0wjOas3pBQDTIQo9CJ8ZfE1sxmIJX1raf30S72mYbO
-	40pE6nI6BhC6LvTxDn8qtEkmBQvIBuqGYrfJS2g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Pa4VMr+1qXDU6aA/M2dxKEiyAB9lTPqx6kFl52p1WiQ=:U1xNMIAB2UY0LbHwtl0Mx87x0mI81upA5fuop/OiSro=;
-X-ME-Sender: <xms:XJwNa3mlSnzxbiwP9A9w9Xak2yMutE7M41MjLapbz-0uSKa6nRgW2A>
-    <xme:XJwNa2v942x037aW0YhoVIw0_6xAbxVKuOqB8lrGrugLzZtNdpwIbjOtvk2pNYoKm
-    d5V0c1_VGDjKFZL5tGD_L9z-MqzDFqhxmuSGpwAvTStpnEa6s9zgftY>
-X-ME-Received: <xmr:XJwNa6ojMGv1CHY3A_D_TKKwxDiKq4wmSGa1neNSkcPAmq1j_sYRR5u4cx8xD5vg0ucvNDBWy8AU-VVx5BripZyy6R_tmBM>
-X-ME-Proxy-Cause: dmFkZTGEOqfJhgWrh3tzu8TlYotNP1MC3Vs7zJlfxcE78d0NcrG+D+Zhcka27eFTYZc/xO
-    lhuu26hNMk1qcHOjrhZEYc2nilsim7rQpQTPo7OqsIA06lrWQdbpPqrkBExYM3pkKzSEoI
-    BrrdHFPlFWglelxiuNhSgWwHxTcqhOp5oZDjRmvAuuiGAh0/DXDPKuQQPh0S77tj6oz3j2
-    tzbmDG/SgEn7zrZ0G8lVPDak1fHz43R/aaDOVbkvual0gbNDXhl3EQt0fMPy8B9NsXaInB
-    pSGfHWg3sGE5bX+mvoDDOQo9hUYrxOhg/3Rg+WprAPuMIrT+xQ0Gae0lm1Pvy4ov0ujGMC
-    8D/KStBhC5ITczvwQaYj+yt0s0tXkykq9zOqNjCzeuXAeGujBniBWRw+uArzszhtZk/iGZ
-    FXWZI9Ch5dnUXRtoWAFEjac0+zsocSa7kcyNwiHIZ35UBXQUFcfWthofSxSvcWwQm1s5q0
-    ETF0AG1Ox/KfZ9rbJlicCJK8rnzqcsC/UYxjZJpnJcs7Bw6qlzFO65AqSACfOZ05ghYprx
-    9JS7xzJXoRrOGuzj5m2CylKTXFvQJOp4U/GyZovtH4kqkcXKjsfCC5bTPmkX+DKWu1tgtn
-    jXc7vTxKyKC/L3sYB7HSwAW9wGOWbeZ5GW7wFokTs2XudbF+Hc6gNyu+iUmg
-X-ME-Proxy: <xmx:XJwNa0dWc-3fvdInMnDhQDJ9APOW0DclvSKNSLO5c0UOciYNNXc1cQ>
-    <xmx:XJwNa6m_ZJ0HLtXV0zEpsRs5i0Z3pY4so42_6gNZae4iiDi9JeG_PQ>
-    <xmx:XJwNazaukfiKsUhl3YFrT-DiKLuZfV5MlXXWeaJ4QN4afpMORcqNCQ>
-    <xmx:XJwNa35H3mzAf4g5zJa9oEvRC0bI_hvkqOQwTrAL93oHFoCk7cQ9pA>
-    <xmx:XZwNax5iocO2GpRg-V4FnJ_1urMiXT_qmWKYJlPceuRkpe9LY3ZFoPqz>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 10:55:07 -0500 (EST)
-Date: Mon, 30 Nov 2026 16:55:06 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Cc: paul@pbarker.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, upstream+netdev@sigma-star.at
-Subject: Re: [PATCH] net: ravb: Honor the promsicuous mode state on device
- re-init
-Message-ID: <20261130155506.GA3157946@ragnatech.se>
-References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Af1GyG/v
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-70bf1671c21so6056759eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:55:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796054124; x=1796658924; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+        b=Af1GyG/v1xn/UaIaGPx7yxAiVymkEMryb2quf/bO0AddcsUizyJJ5vTSwfE7PdbTMW
+         DJu4u53lQUrax32RkXkneRLosNlVrcz3d/Aw0CmEVmj2OAV8XHt2Xm8ozXiX2Ao6f+0p
+         fndCIAz0on9ji6SP4GEoZ+nixYXT6+VjUrqFEW8gbSYH2UQtZQMUvMVjt9eDai9XGsYm
+         Y2yV0KtXIsdxDih+mpmNiju2ExACscs3RmBG6I9t4Tz2EjP7BXaU/whyRYCSYSwKG2M8
+         7COq7EFekNMv4Eov1vsR0j0Dz2wqNW/NrXLFVsC+oYH7TiNKQJosr8GeU0c0fPzvbLXu
+         TqAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054124; x=1796658924;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
+        b=nLKLPVQ5kjae7cVAdalhrATJEPHTEHMu9bTogbNAHEG1V6BNbdQ/Sy+g0TNCDGXfUG
+         37IBFTR8eSKu6lUwPK72aNcaLs+CWTRZCdvpWUpsiOHrtU2WC3hYiGlfZbJRKD1XDHgp
+         Iqv8maxzDRRfTpi1J9qadpvDvyTHTUrLEkOFpHwxaGS5JEpzCiOO/Eugdb8okVOpJMDV
+         WtqFrFJF11e4QOS0aI3ZBawgxVI2ju1aQSo9rlxXMTihv2nWDbpvTVQ3I+EhDg0emy5H
+         b7mFp82Ne4lBXcuVfqJYbLOWBXdTBWoxJURMo99v/tWED6oM1oadZy1W+prvCF5DRxU0
+         tMqw==
+X-Forwarded-Encrypted: i=1; AL+hErGlgX4RO/sOq4Rk39BlLuHwfAw8dwuTQgwleb5f4mn/Eg8hDcq3XtsSW9lzyatS9O0nzcZ2PYMkATAsZDg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95OKeKOMhaUOCYzXsYQ6W3c8H1eIBRzhoCVq+MLcRSNiJeOacY
+	6SBci4R/CwUNevxOm0ljWBd83hr3Kq7Bh4cMHe2rQ/4iHsgTmR28m/W8
+X-Gm-Gg: AZFdTZfDhjPzDB1kIjC3HQ6qOzSQZT1Wvhrf8f2bV0gg7oTd/VddueZdoghgeP5HWog
+	S7BkpCiRxEn7Yx/wSmlvo41uNPlARJXxGOU0337utr/t6J7qO0X8y/tAkWMFsf9JPJDDSQ5Okkf
+	lSbN/Q1cHGM4R8Kyzh/EzlerPCnEIvmN/++Fv1derg56e+Sr+gzlulmxrZbHKGu53PB5uLtPDJX
+	whygxNh5PYLlNRnDoDW9UKdzoVd6eJe+eFRVy3k4hrIg6McQJ6sYZs0Fr/WtQdDzrVHFbyhNmTO
+	f4/bAyOvZSaM/bhyO/12xDe5pnmA7GlE3XQOqHQ39YogjZHHpxDhAbF3lqTHkkDoV9xAgKxEHb+
+	40BObIsbYxMLkbRbvKL0HnL4z57cPaa9Hq83SXSDIX+SqFgu76gXs1Gzl+Ko+d5bAy+vuk3cQeq
+	xBeuDv4MJVN6MG3sdXvK+lHmx5H7dVOqrg3cHdDvm+QL219YjvNu4L/VUkSqVH7aiswOxOf+/Tu
+	tux8FWoHAk0Zyzsysq2qN0NaIR4T0J+rxvWMFOYNjsH1hyA7mB2erjM6Nw6gQAIZjcvjygDqlU/
+	bqEswqUk5gC58C+hQrUqXFTFJz1JbZaTjtuZPN0A9d08iF1Ya57DLh+Bb7OL
+X-Received: by 2002:a05:6820:441a:b0:6da:9dae:a2a with SMTP id 006d021491bc7-71b39571fdbmr26894275eaf.55.1796054124419;
+        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:44::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380c6815sm22645860eaf.12.2026.11.30.07.55.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:55:23 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+Message-ID: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
+Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,73 +167,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
 
-Hi David,
+On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
+> kmalloc_nolock() must not wait for locks, including seqlocks.
+> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> spinning is not allowed.
+> 
+> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> mempolicy_slab_node() calls interleave_nodes() or
+> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> functions with tsk->mems_allowed_seq"). The same applies to
+> apply_strict_numa_policy() with slab_strict_numa.
+> 
+> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> the write section of that seqcount, for example in
+> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> the seqcount can then even sleep in atomic context.
+> 
+> Let's fix it by passing whether spinning is allowed to
+> mempolicy_slab_node(), simply using the local node for interleave
+> policies if disallowed.
+> 
+> While not perfect, it shouldn't matter in practice, is in line with
+> !in_task() handling, and slab interleaving is best-effort either way,
+> unless slab_strict_numa is set.
 
-Thanks for your patch.
+In general this one looks good to me but I just want to note that below,
+we turn the strict slab_strict_numa into a best-effort case when
+spinning is not allowed. Maybe something that is worth documenting?
 
-On 2026-11-30 08:28:55 +0100, David Oberhollenzer wrote:
-> When the device is initialized via ravb_emac_init, called from
-> the ndo_open implementation, the ECMR register is initialized
-> with a configuration that has the promiscuous mode bit cleared.
+Otherwise, LGTM:
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+
+> This has low urgency, as it requires a BPF program to allocate with
+> kmalloc_nolock() while the task's mems_allowed are being updated.
 > 
-> While this may be desireable for the default case, this device
-> (re-)initialization is also performed e.g. when changing the MTU
-> on a running device. An interface that has been set into
-> promiscuous mode (e.g because it has previously been attached to a
-> bridge), now silently drops out of promiscuous mode, but with the
-> IFF_PROMISC flag still set (leaving the bridge to no longer forward
-> frames correctly).
-> 
-> Make sure we honor the state of the IFF_PROMISC flag from the netdev
-> when initializing the ECMR.
-> 
-> Signed-off-by: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  drivers/net/ethernet/renesas/ravb_main.c | 2 ++
->  1 file changed, 2 insertions(+)
+>  include/linux/mempolicy.h |  2 +-
+>  mm/mempolicy.c            |  8 +++++++-
+>  mm/slub.c                 | 15 +++++++++------
+>  3 files changed, 17 insertions(+), 8 deletions(-)
 > 
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 641ad4054df4..d57230492e04 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -533,6 +533,7 @@ static void ravb_emac_init_gbeth(struct net_device *ndev)
+> diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
+> index 828e7de6dee73..93ad83fe25a81 100644
+> --- a/include/linux/mempolicy.h
+> +++ b/include/linux/mempolicy.h
+> @@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
+>  extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
+>  extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
+>  				const nodemask_t *mask);
+> -extern unsigned int mempolicy_slab_node(void);
+> +extern unsigned int mempolicy_slab_node(bool allow_spin);
 >  
->  	/* EMAC Mode: PAUSE prohibition; Duplex; TX; RX; CRC Pass Through */
->  	ravb_write(ndev, ECMR_ZPF | ((priv->duplex > 0) ? ECMR_DM : 0) |
-> +			 (ndev->flags & IFF_PROMISC ? ECMR_PRM : 0) |
->  			 ECMR_TE | ECMR_RE | ECMR_RCPT |
->  			 ECMR_TXF | ECMR_RXF, ECMR);
+>  extern enum zone_type policy_zone;
 >  
-> @@ -569,6 +570,7 @@ static void ravb_emac_init_rcar(struct net_device *ndev)
->  	/* EMAC Mode: PAUSE prohibition; Duplex; RX Checksum; TX; RX */
->  	ravb_write(ndev, ECMR_ZPF | ECMR_DM |
->  		   (ndev->features & NETIF_F_RXCSUM ? ECMR_RCSC : 0) |
-> +		   (ndev->flags & IFF_PROMISC ? ECMR_PRM : 0) |
->  		   ECMR_TE | ECMR_RE, ECMR);
-
-I wonder if it would make more sens to add a call to ravb_set_rx_mode() 
-in ravb_emac_init()?
-
-It would align with how the promiscuous mode is preserved when resuming 
-from suspend. If it's added there the direct call to ravb_set_rx_mode() 
-could even be dropped from ravb_resume() as it already calls ravb_open() 
-which in turn call ravb_emac_init().
-
-That way we have a single point for this and don't need to spread code 
-in the gbeth and rcar codepaths, something I'm slowly working to join 
-back into one.
-
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 746fd0a137515..c93a278d840b3 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
+>   * Depending on the memory policy provide a node from which to allocate the
+>   * next slab entry.
+>   */
+> -unsigned int mempolicy_slab_node(void)
+> +unsigned int mempolicy_slab_node(bool allow_spin)
+>  {
+>  	struct mempolicy *policy;
+>  	int node = numa_mem_id();
+> @@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
+>  		return first_node(policy->nodes);
 >  
->  	ravb_set_rate_rcar(ndev);
+>  	case MPOL_INTERLEAVE:
+> +		/* We'd have to spin on tsk->mems_allowed_seq. */
+> +		if (!allow_spin)
+> +			return node;
+>  		return interleave_nodes(policy);
+>  
+>  	case MPOL_WEIGHTED_INTERLEAVE:
+> +		/* We'd have to spin on tsk->mems_allowed_seq. */
+> +		if (!allow_spin)
+> +			return node;
+>  		return weighted_interleave_nodes(policy);
+>  
+>  	case MPOL_BIND:
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 5c33d12470601..f970f1e5a9e6a 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
+>  		if (allow_spin)
+>  			cpuset_mems_cookie = read_mems_allowed_begin();
+>  
+> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
+> +		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
+> +					 gfp_flags);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+>  
+> @@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
+>  	return object;
+>  }
+>  
+> -static __always_inline int apply_strict_numa_policy(int node)
+> +static __always_inline int apply_strict_numa_policy(int node,
+> +		unsigned int alloc_flags)
+>  {
+>  #ifdef CONFIG_NUMA
+>  	if (static_branch_unlikely(&strict_numa) &&
+>  			node == NUMA_NO_NODE) {
+>  
+> +		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
+>  		struct mempolicy *mpol = current->mempolicy;
+>  
+>  		if (mpol) {
+> @@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
+>  			 */
+>  			if (mpol->mode != MPOL_BIND ||
+>  					!node_isset(numa_mem_id(), mpol->nodes))
+> -				node = mempolicy_slab_node();
+> +				node = mempolicy_slab_node(allow_spin);
+>  		}
+>  	}
+>  #endif
+> @@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
+>  	if (unlikely(object))
+>  		goto out;
+>  
+> -	node = apply_strict_numa_policy(node);
+> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
+>  
+>  	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
+>  
+> @@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
+>  	if (!can_spin_trylock())
+>  		return NULL;
+>  
+> -	node = apply_strict_numa_policy(node);
+> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
+>  
+>  retry:
+>  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
+> @@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
+>  
+>  	do {
+>  		cpuset_mems_cookie = read_mems_allowed_begin();
+> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
+> +		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+>  			unsigned int r;
+> 
 > -- 
-> 2.51.0
+> 2.56.1
 > 
-
--- 
-Kind Regards,
-Niklas Söderlund
