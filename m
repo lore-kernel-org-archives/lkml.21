@@ -1,44 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040124;
-	b=X3ztKAdX93LBu7Hcu33Nln0wJu0b8f+WHgidSv6MZFleaIREtIUwUbfR6nk2aWKfaSbC
-	 JIuw0Rka+yZU43VhIiAiILh9TZQah3bd7q7kPf/xeiCMZu6P7CgmM9qEwoDrFbSgFHErl
-	 +85CDgASTWM95S2y66XQe6pvVQ2J6Coyl761tbJs3Tqfx37ukokYYqaOUIxFzmdRY+IRs
-	 da1zxGFAc3DJENSY/jOtQTZ6dhInq11FCp2NNGO6B4rTKeQWe0RsHRZK2JVPbkkpZfC+Q
-	 2PoykrneE2uvfe9xW/pk0wtqyT3GELwHdflnHT664L9dtdadORDORTDG3BZNp5y/QBg==
+	t=1796040216;
+	b=RZcuhnAPReflKzwEc51NtN/UKHTvhVI7AVcQVLYaz9HRH+2N2nHe87o+ps6Ku1pY4F0g
+	 PEZBCGML6jRbiK//ACbi2LGb8u5sNwYvv/Ih0BaC3EAAzPqfpuVtcPzYs5k48Yct2Z67C
+	 PtTiDWkkyud5wDX0o0Uim9xgxEWQcicEGHRtVcqQBLULenXfsgOUavgdy2jlQZU86Yilq
+	 55cH/BRgba1rCT2LoBiF1G5Op827dIX05OdM2if4yBIo1rNjPPb0MFmVzXyu7nUe8nYkh
+	 thwWJy0s30obJu0dxGV7354xdMqBk7vQE02QSrem9bsuSIOu5LZ1ePFStNnkrhnQItA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040124;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=hrxj5gpb1hR+16VdnhZ9iyammZd2xmRM1ufIT3bZkE8=;
-	b=5ZL5BOh83cW9Th05z4L8H7h2038lQWQDVv7zukxEha7Hqid96CeWbjrtLDKSSgV2itND
-	 K81Bvj2terAlXiTRqXGm7R9vgFlE5nrC8tQoKAw0lEFJHDv9XNvpLyCKexLj3U2ESB0eX
-	 O977ShgxYJQJd6YUQZCd+A8RoPd5uA1b0VL0JD+Puk/FqfbRF3np6iLwAVbGGa1nWVdoE
-	 xlFpoapbHS8rZWzQKVDM4JzyYyeFX1L3kKGrg8ddc9NxFQZqAjS69w+dKnxV8tGo0G+XC
-	 mOFu0sH+uemOAy5gf3+j06pxc+xvbdD4mWDUOukRZLHMONy792bnUh76ARYtHFkDGKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040216;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=kpLJIfTlpz4wBxLCaRDy0nbTDCDBKZxN7TI1WZryTeo=;
+	b=GN/MD/reRV9TmHaApf0QZ5Eb/ZYaaq3Pm9FWInhZ56r/97SSCAZYojGZdYmURNJXXgnA
+	 tA32yEIjeqZ+4jtKz0Rjyo2Qck/NoP6/YJIJc3iPzuqkiVsgibx4UJbdQFZapkql5taqu
+	 cxhr7BvlehkqnLbvL9FLE6bC/qJXlorJChh/gwLeBEsAN753vwiOmRbQK1R1gNA58NRKS
+	 76Y0l83L0eGBpDzxCRagFPJ4g+AnOzJkDeS+U+hW94SAbQ7LZEjZltYN8O0kyG5/IXrws
+	 AfxJAW9aOSd1KBYGSKByGuTFu9k373ehfgG0ikci/QK2ATYZ36TYBcaQE28uIDyb1zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCKhEzpn;
-	arc=none smtp.remote-ip=160.236.52.111
-Received: from mail-m16023652111.xmail.ntesmail.com (mail-m16023652111.xmail.ntesmail.com [160.236.52.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4CB606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4CB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mhjih6Sl;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A5CEE606A320;
+	Mon, 30 Nov 2026 12:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5CEE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=LCKhEzpn
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56847d904;
-	Mon, 30 Nov 2026 20:01:51 +0800 (GMT+08:00)
-Message-ID: <9a7d86ea-6e55-4a06-be4c-12e3a731b880@rock-chips.com>
-Date: Mon, 30 Nov 2026 20:01:51 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Mhjih6Sl
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9FE9D1650;
+	Mon, 30 Nov 2026 04:03:31 -0800 (PST)
+Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 68AB13F7D8;
+	Mon, 30 Nov 2026 04:03:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796040214; bh=lbsanBmOFMTCV/luC08vrWE8KIhLhLmRM26Bo/lX9BQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Mhjih6SlRrOUipgy24rCZV2UFvGcfsob9Opls0ILm9yiMlDI3so8k5SAo+WXKgQ82
+	 TezWTxA+BxrBMOYDss5SPfdvHquhEMU5VQRN0/YYsPfbpPhkshBmgEqEOPzwORvQoB
+	 WCTTKjKkuVlbCFzaW2CHHYZtT+1L/FvEFyMZh4Bw=
+From: Leonardo Bras <leo.bras@arm.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Leonardo Bras <leo.bras@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
+Date: Mon, 30 Nov 2026 12:03:25 +0000
+Message-ID: <aw1mDe8J1w3C6EE2@LeoBrasDK>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <awl76RV-OOU7i0xm@gremlin>
+References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,91 +78,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] drm/rockchip: analogix_dp: Disable pclk if setting
- eDP mode fails
-To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Alexandre Marquet <tb@a-marquet.fr>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- lvc-project@linuxtesting.org
-References: <20261125153958.1349811-1-n.zhandarovich@fintech.ru>
- <20261125153958.1349811-3-n.zhandarovich@fintech.ru>
-Content-Language: en-US
-From: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261125153958.1349811-3-n.zhandarovich@fintech.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa22c5534fc03a8kunme7a2d619a5266b
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGE0dVhlKSk1NSBpJTkgZGlYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQkxVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=LCKhEzpnX02Kbdb3KiIuKicbF9mx+VaG0mJf/FCzZUX8yCr6MtvIF1oyQO9Uqb4ZZkojdpwNpdx6ggFDF1zhDQg72R1T/jR4t8YK4VYuMTVXubeLJYzXoB8iYldhvJaQIoOinynnlOiw0HfrXFLNxS54MPoPJY7aeabTCNYcaZo=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=hrxj5gpb1hR+16VdnhZ9iyammZd2xmRM1ufIT3bZkE8=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-On 11/25/2026 11:39 PM, Nikita Zhandarovich wrote:
-> The eDP-mode register write via rockchip_grf_field_write() call can
-> fail after pclk has been enabled. To prevent this, disable pclk before
-> returning that error so the platform power_on callback, in turn,
-> releases the clock reference it acquired on failure.
+On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
+> On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
+> > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > The S2 user fault path tops up the MMU memcache (used for page table
+> > > pre-allocation as the point at which page tables are installed may not
+> > > allocate) except when:
+> > >
+> > > * It's a permission fault AND
+> > > * dirty page logging is disabled AND
+> > > * pKVM is disabled
+> > >
+> > > At which point it is assumed no page table will be allocated.
+> > >
+> > > However nested virtualisation adds another edge case - the mapping size of
+> > > a shadow S2 is clamped to that of the guest's own S2. If the guest
+> > > hypervisor replaces a block mapping with a table, a permission fault on the
+> > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
+> > > collapse the block into.
+> >
+> > Can you please expand on how would that happen?
+> >
+> > IIUC when a guest hypervisor replaces a block mapping with a table, it
+> > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
+> > then next access shouldn't be a permission but a translation fault.
+> >
+> > What am I missing?
 > 
-> Fixes: 729f8eefdcad ("drm/rockchip: analogix_dp: Add support for RK3588")
-> Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
-> ---
-> v1 -> v2: Use goto label to avoid repeating calls to
-> clk_disable_unprepare() per Damon Ding's <damon.ding@rock-chips.com>
-> suggestion.
+> That's a great point, actually :)
 > 
->   drivers/gpu/drm/rockchip/analogix_dp-rockchip.c | 11 ++++++++---
->   1 file changed, 8 insertions(+), 3 deletions(-)
+> But nothing really enforces that L1 does that for sure, even a bug could produce
+> that, and you really want to avoid the host getting in bother in that case.
 > 
-> diff --git a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> index 3a80600eece1..8b24918cea64 100644
-> --- a/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> +++ b/drivers/gpu/drm/rockchip/analogix_dp-rockchip.c
-> @@ -140,14 +140,19 @@ static int rockchip_dp_poweron(struct analogix_dp_plat_data *plat_data)
->   	ret = rockchip_dp_pre_init(dp);
->   	if (ret < 0) {
->   		DRM_DEV_ERROR(dp->dev, "failed to dp pre init %d\n", ret);
-> -		clk_disable_unprepare(dp->pclk);
-> -		return ret;
-> +		goto err_disable_pclk;
->   	}
->   
->   	ret = rockchip_grf_field_write(dp->grf, &dp->data->edp_mode, 1);
-> -	if (ret != 0)
-> +	if (ret != 0) {
->   		DRM_DEV_ERROR(dp->dev, "failed to set edp mode %d\n", ret);
-> +		goto err_disable_pclk;
-> +	}
->   
-> +	return 0;
-> +
-> +err_disable_pclk:
-> +	clk_disable_unprepare(dp->pclk);
->   	return ret;
->   }
->   
+> (The host kernel has to behave properly no matter what guests do).
 
-Tested-by: Damon Ding <damon.ding@rock-chips.com>
-Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
+Oh right, there can be malfunctioning guests :)
 
-Best regards,
-Damon
+> 
+> I was able to (get claude to) repro this easily.
+> 
+> But actually I think there's another case too, even assuming everything's
+> well-behaved:
+> 
+> * vCPU B: Writes to a read-only shadow block -> permission fault, exits
+>   to the host.
+> 
+> * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
+>   the block with writable pages. The TLBI clears the shadow block.
+> 
+> * vCPU B: Now handles the fault. It's still a permission fault as far as
+>   the ESR is concerned so we skip the top-up, but the L1 S2 now says
+>   page rather than block, so we go to map a page and have to allocate
+>   page table(s) for it.
+> 
+> This needs the mapping size to have changed (otherwise we just try to relax
+> permissions, which doesn't allocate) which can happen when splitting,
+> replacing pages with a THP page, etc.
+> 
+> In general I think just topping up regardless is the better route, but for
+> a backport this is the least big change to fix this.
+> 
 
+Ok, fair enough.
+
+FWIW:
+Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+
+Thanks!
+Leo
