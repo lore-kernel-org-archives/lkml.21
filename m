@@ -1,67 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058246;
-	b=WrDQkLHS6Tump1UNidwvPhpq6hwp4km3itJcoDbqOy+pyPaalNNFwp168nHzA82zdFHo
-	 AEW/QbvTT2hrzEHgSsVjC4YlzgOJjvlt4r7Jhc/F+TzMYQTk8PKFj3FGgFdRs3Vw8eS03
-	 YBzxEvMmAFfEQMK1GZ/9OfK277yFX6Vy6ll1Wg2wDZWHN/msu2Xw1KhePpcYbc2XRrfZk
-	 kj+0VJ+FtGl+BTOMjNSzroR4/BmTnkqMuMw2ZpYKircc7NCn2xGCJRqjRDxHkX9FeOH6w
-	 9EUNy37cA9hKZE5e9wRfMpGZg09AcgcbkjerpILGXkD/dnkjYPEAZyGyEvh5BUi2s7w==
+	t=1796058264;
+	b=BrH4uG62QbDQNCLJJVsTrWt0BKv0zXEEf71a6JYjBX+npUd8HtzlQ1W15ECaCG/nvCeI
+	 jGM3G/XwN+u/bFyc2J7TFMdyWxZJ57N7qYaJ69L0BlLoJdmoRJTFS5vbg1b7yQ/1UTnjW
+	 WEFpUc1+as9U0GmvnBCm0l/yHkqZJN1m3hs9IeLuPe1hwm5V972CjKewuWhiLcvu3ATa3
+	 jKLs2o52dizr/+2K4nZ1tq1oA8hrMv4byTMOJFJ15iiJ7P/TaFLJ41gP4Lola+novuy7f
+	 UJ33h4G5Pj/MSP6pyn181SGZgaoIaUF6YxCd7FLIsfwVllWdhjZhc5Dxy/JpGiAfzpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058246;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=E7iHHBLi0X4NtJquKgp6wHCC4DcyIs7JTT3jPkI0xO0=;
-	b=5PmXZQKweIuMlw9LwerZKCqSRoJTjE6NNBRvdpXAbMX/XvYcQKtdn84XsXHczSEY4vB1
-	 R0NzEg6C3NmMYV8x1XO01LHiw3P7tcxHaWONwRd3XjCRKZK4ApYr8ZYWzQ2norRALnGuC
-	 q/FkdUbxh2y2vWXY0p2dcKCeFs1Cg0WEouFCziRmtrj7VfpbzCtYa6XC/c6qjTrXcBXsb
-	 csdXML2Ozodzx2tYsHYHq4wapOuhaoOOxjYGsXctvLvVKmbgc7Hj1MZYyIMNzGNZWvuiv
-	 /PJxvPyyK8BvHkKGJElKQJRrZ9n4tooOezCHU8YA0wX3HdbMQ4pR/gGVN7yZOG01zqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058264;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=oeJ/qwzbSCixQYB0bjijPguB8ue5KztJa1gaxbLRiGQ=;
+	b=C6b5yRr0xCv/doLVu8GSvztYErCfMZKRSRQZpc386AkyjElHGNN0a8a1bPhZTn4OBp+a
+	 9a303Va6KeX43J29E+3msS5pYtFppbK/O6IXvtgmcn7sj2OenERf4HybiCJ6EG9V718cH
+	 Q4+5iYeqECRDKIUH0BgBD3PC84z1CUDOlOlLrlMWxu72RFntZpm9NI/LWq1ViBvPcVhyU
+	 hckRaJYpQ0rfdDDhWtS/Dndf8OyMxGUleVFkDWJ+i8CxdpUFhY6+/oN/PsQjLvgy2Ba9Q
+	 F+EF0XEZ56D4XVi6NjANzMvAx/DfjtA/xejoqzI6deRwopdOz1OlM9scSBugyL/5Rlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=En0+82LW;
-	arc=none smtp.remote-ip=91.218.175.203
-Received: from mta0.migadu.com (out-203.mta0.migadu.com [91.218.175.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J22GB0uK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 979A6606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 979A6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3D6D606A327;
+	Mon, 30 Nov 2026 17:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=En0+82LW
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aotvP3sJVyajPlHFcO/7iO4QcdEbpQQ+0Nqu0Ep+3AY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796058243; v=1; x=1796663043;
- b=En0+82LW667MJQkdjyRDSaoJoKzFCN54Mbi8GsXo40bkZs0wn76wkUDbN4MnUaBECwKJlFWz
- lhDbnYfJ6Q6x2DzJQJ4cLEznRzsTUTE+xlRU9790vm36tmHEO68gBkbAN/0pxi7PjX3hc7pne8+
- kvlZLVaFnsmkWbbxHC8Y0vdo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8c2adcc0e1a51ddd;
-	Mon, 30 Nov 2026 17:04:03 +0000
-X-Mizu-Trace-ID: 8c2adcc0e1a51ddd
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 09:04:01 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/9] cgroup: don't hold cgroup_mutex for cgroup.kill and
- cgroup.freeze
-Message-ID: <aw2hPgwq5Dl-JBMQ@linux.dev>
-References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
- <a6553d7921f3f47b7b890bfd232de644@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J22GB0uK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3829F1F00923;
+	Mon, 30 Nov 2026 17:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796058264;
+	bh=oeJ/qwzbSCixQYB0bjijPguB8ue5KztJa1gaxbLRiGQ=;
+	h=Date:From:To:Cc:Subject;
+	b=J22GB0uK9mPm6DLhRg/+PF0Ee9cQWULHS51ua5znk5g9U+32ONRBwYpAetgN+ta0v
+	 zZrRRAYr8K/WL4V9pr3vFDdDlxIZx5UkuI6I0ECrq2FCVzW5d6zH8orDgtnAPKdxQR
+	 Ousyl/BccoHf0k4zuRJbD5zrH2ZrUtsUXsKiYkzFEG/sne+WUEQlfXPhzovuR3/0FX
+	 8PhqrgAx2/benS9Pggbx0cr5FyL0DlSxjRNPnE1gA/DihLrR/JJZ4esfA/9ZW7cXHk
+	 5PGNGH36NHPq237vmVv3J9oPjN6TQ7qAvKGr2RThvNn3O3a0gTSXw+39kpoM375HhV
+	 8bahxAoz1fruA==
+Date: Mon, 30 Nov 2026 17:04:20 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Lee Jones <lee@kernel.org>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: build failure after merge of the mfd tree
+Message-ID: <aw2slK54CQgbSUcL@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,64 +56,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="dlU2fA3idNYvVGJr"
+Content-Disposition: inline
+
+
+--dlU2fA3idNYvVGJr
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a6553d7921f3f47b7b890bfd232de644@kernel.org>
 
-On Sun, Nov 29, 2026 at 06:25:21PM -1000, Tejun Heo wrote:
-> Hello, Shakeel.
-> 
-> The following is a Claude-generated review.
-> 
-> Two problems were found, in 8/9 and 9/9. Both were reproduced in a VM
-> with delays added to widen the windows. The debug patch and the
-> reproducer are attached.
+Hi all,
 
-Thanks a lot for taking a look.
+After merging the mfd tree, today's linux-next build (x86_64 allmodconfig)
+failed like this:
 
-> 
-> 1. A migration that fails before it commits makes the task walk skip a
->    task (8/9 and 9/9).
-> 
->    cgroup_migrate_add_task() calls css_set_skip_task_iters() and moves
->    the task to cset->mg_tasks. When ->can_attach() then fails,
->    out_release_tset in cgroup_migrate_execute() splices mg_tasks back
->    onto cset->tasks. An iterator whose next task was that one has
->    already moved past the end of cset->tasks and never returns it. The
->    task didn't change css_set, so neither the kill in
->    cgroup_migrate_execute() nor cgroup_freezer_migrate_task() runs for
->    it. cgroup_mutex used to keep migrations out of the walks.
-> 
->    The task has to be the last one on its css_set that the iterator
->    hasn't returned, so a cgroup with one task is enough. With the failed
->    attach between css_task_iter_start() and the first
->    css_task_iter_next():
-> 
->    - cgroup.kill returns success and the task survives.
->    - A freeze leaves cgroup.freeze at 1 with the task running, and the
->      cgroup never reports frozen.
->    - A thaw leaves cgroup.freeze at 0 and "frozen 0" in cgroup.events
->      with the task still frozen.
+/tmp/next/build/drivers/mfd/cs42l43.c:546:2: error: call to undeclared function 'sdw_slave_signal_unattach'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  546 |         sdw_slave_signal_unattach(cs42l43->sdw);
+      |         ^
+1 error generated.
 
-I think this failed migration issue is in css_task_iter and has been present
-since the commit 5ee01f1a7343. Will fix as a separate patch in v2.
+Caused by commit
 
-> 
-> 2. The SIGKILL sent from cgroup_migrate_execute() isn't forced (8/9).
-> 
->    send_sig(SIGKILL, task, 0) sends SEND_SIG_NOINFO, which
->    send_signal_locked() forces only when current is outside the target's
->    pid namespace. current is the migrator there, not the cgroup.kill
->    writer. A pid namespace init which writes its own pid to cgroup.procs
->    of a cgroup that the walk has already passed ignores the signal and
->    survives a kill written from the host. The same move made from the
->    host kills it.
-> 
->    The other direction follows from the code and wasn't run: a host
->    migration during a kill written inside the container kills an init
->    which that kill would have left alone.
+   54b3632c8ec08 (mfd: cs42l43: Move to core detach helper)
 
-Here I think we need to remember the writer and for the migration path, if the
-writer is outside the target's pid namespace, only then force the kill.
+I have used the tree from next-20261127 instead.
 
-I will address the remaining points as well in v2.
+--dlU2fA3idNYvVGJr
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsNrJMACgkQJNaLcl1U
+h9AStwf/eLLSo9oOEX05iakqCO5CKY1L5q6VpVobL9lcEYNb7fnb14gz8Mpac9Yw
+8zup0txnX24ZxYdVZcYqcvuwFDMllr9tmpeWJTcm3vGNOKfOIP7/94KN7YvVb94B
+/XM87cdHgjAFDAGL+f5aqYMFIFlo+ORs0H1yhfZmctygLVjUAyKvtZMhj4p9qx54
+c9JXadNvubhcKSqBjvIohc4WxAjBsnG3a3vpNGNr+6LQLuVNwBv5cfoVjDC165Oc
+KArImx+H2LMLUMPVVyfLJ37nHoUrVnFEmNBblUS3bIQpnjLfa/PoSVOubOPw5axo
+AO4tiGtT5a4yth7N81DeYU5IYx8WlQ==
+=JDRU
+-----END PGP SIGNATURE-----
+
+--dlU2fA3idNYvVGJr--
