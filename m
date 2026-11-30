@@ -1,99 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796056126;
-	b=Zr6K3yn5qpOpozpXmf8YJHqVbps2xUIuUb2/N/4mtd7SM5wa8xELtdjpqaAKS98FbpDM
-	 lVpyPsrDuDNjC4RxaXiz8FTlgxL8pYoaygyqXBnNNF7crzdo7oeL66fcNwq/9lRz6V9pK
-	 jRH8s7XwgsKl6t/NTYCUC+nR+xgUQv8m5GZlleoZiEVcqdXA/J6Bgd0Nbf6hrEGT7M6hJ
-	 jm5hUpd8HcEfPGeAEpKV6x8d24ac5C/k116cPqroAQ8w5B0Uie12cR+N3x8gOA8KdaymN
-	 xN6Z7bqz52F+VqCkiV3x9yHE1crHAxqVdn7IQgkqXxdP1mfaZP8fGUPtejIj1LxXCKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056126;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tblvRn1FBX716nvoHdbyF5bnMlhSUUCnqUSWkzrsQrQ=;
-	b=y3rBmwSIfE5oAA7jn1jbuNT9rJlrrXLssLT+ukIwTXSymjxbLg/a6kWmhh5+2YEH0krB
-	 81mY/XSvk67TyrSuL8FU5YNt4WOxqTdVyX0okkdKiVrYZP9IVVlrbpF+lYTsQkLbLUYzC
-	 zWClnuSYTKmopS4CJLKzewIJU/1woaM1+w/PShT0nipzAnsojAs7M0kW9LUayTmmWprOw
-	 2QE/J55tIy+6YGtH8bDhIAFW7ZEJDulj8O7ouC3XWB6v4+oTeowqozJBpUINRI4VUToR4
-	 GyiCRBn7kPaV46d5Uj2NgUl2ZfZkVFMWKUz9RieLc1RviK4o2tmOGMnR2Rz7Ihhe/kQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bHISCiPL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.2
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011002.outbound.protection.outlook.com [40.93.194.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796056176;
+	b=wMr9nxdaF6/+oPy5kHm0KbCEm/hlvYGIb5D0rtlnuvrXkaGDNBMqs9XTSZtArdBL86R/
+	 +lcIaax6nAIC2K5UeCc4EIUlBrzztCRbnDQ/cDr6Acf8wi9DcS4cEM5jqPcDIHqJ6DXdQ
+	 qaxrgp4tRkcpOXsXu6WV16E8lSOPDBLqOssB40m8KwCKCIiuv04bQRNi7bkRalF1eHU6d
+	 odU7+F+adB+rmpEenMhrqglW+UIEFM47ye5WX2Y1nnAkfUbBlqIcYJHRwfKYjlQcuscnW
+	 h+bSw92xj0v9qAc+YYEWZc0XdpTTUVwnR6hFpEG22kpjjEPTXxQAbhNF07V5QAoWSWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056176;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=;
+	b=Eb4zWYNvA/9/IYfsar6g+TUCr9kCo8QXCeM1scsiVeLjvalclgBPlbn7Ge+dqFQV7kq3
+	 lbJrBXku89lN2ltPg5vEKE4NYvk0jhKXEel/JmADV56MkGMPk0MgDlAGyK284WTNE44Ip
+	 TEWLozmDkpwmcvzSlh5opfWM1PmfVD8La5eA6I94QoCcvJgygitCiLuDLb/fDds4FMsjN
+	 lxbJvXbg3FDRieSHjFcc1GLYW1Bt9r/lNkKIZpktdQE5YwPBpWunjx+P+3Hr8JugpJM7k
+	 6Yo9et7IkUxMHc1DjCRsoz/oX/w4qmzapLG7mWzw5Gmk4/e9OgvpcNlX/pi7aJEAF+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904E7606A31C;
-	Mon, 30 Nov 2026 16:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904E7606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C9E9606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C9E9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bHISCiPL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UuBYLjeMSjYctqVAhxwj2P5pHaCDfGlk+r8v4+1G2ME1pgVN9fyfVGqF96DO1ImvM/9PaktAiuaaWChmiE4cSTTNZrG43D1HDw+rke57zlzHxyDhkuKvnRjP95Xe8Cq9gB/48aQfAReIQNQHBHRf3IUXiSWPubV8iKWDXQYodNoyMx4eTpCqWgMIaN3bezuzjzhozdrMhVSJsP6EV8AUPzxh+WhF5Oty8SaaBMkvidGUcHbWiYOZkZ5v4EIg7JcF1JR+lvrMM7mpRV6YbJL6lB8rZGOvlLBtLqs2ZDHYJPqv/uBJJil3QF0NNCVj9Y4wYTDGCuT5dy5QvYPXDNZy9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tblvRn1FBX716nvoHdbyF5bnMlhSUUCnqUSWkzrsQrQ=;
- b=hlBO8VZyyN9fJ6AbR5gx8I4210I9crrlxtc5aguD3OYfn+bpzms8WIgN068GqBjWm9qoscD4JEVLYYmeOeVoMSaQQl0IE4YhtVeoK4yHmy8mSrvohnzX0nHFC7sEDmMJPPJw1hBYHFyNWOZiq/y8B9oweAsapgW9/NV+mIXLqqw7bT070fU/nfLwueR2Lq7M+a1HnWntRNl/tKSr9RwTxyuqw8XGr7HWv6KOB5QNyqNGH53udiYRndN56kqLuglqLACVBmFIdbPddVGdvPgo4sGfrl/5doQwTaY6WCz1z+e/c+XmOGF6D6cqt+zoIZi/ff67yPAZvYcOUstwS2yU3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tblvRn1FBX716nvoHdbyF5bnMlhSUUCnqUSWkzrsQrQ=;
- b=bHISCiPLng8SbcttrbOwa511SNAiYbCjRfmbdE2/YsbHsA+6g2J+Mv5BC7FyNuQYXZWJ8oBWE0h7yG59xzEmcsYuaHyg5M5N4FbqfnWPX3GubWDQM5/23nMaUJsPaOAQclBy4Gdradjq9yCAEJFQ7PjedKal03JAA6RaHEOwzpto7rEaok3f95i6061PIXTOiWvhL3GrOUk2S+Q2ZtdQalxhUz3svEpAtIkGQVJ7I/sKxRq5veRQiu3RPOZPXilvbQtzX/ssNE/d9Ucwpp1WArMQCkjAEYNy+cNC8ii5MkN9QN9bJohVTbG2Ki1tT9Zo65XKYu+T8EncuMCXB+YOuw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by IA1PR12MB161209.namprd12.prod.outlook.com
- (2603:10b6:208:5ac::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 16:28:42 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:28:42 +0000
-Date: Mon, 30 Nov 2026 12:28:40 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Networking <netdev@vger.kernel.org>,
-	Arun Kumar Prakash <ArunKumar.Prakash@amd.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Leon Romanovsky <leonro@nvidia.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	"Nikhil P. Rao" <nikhil.rao@amd.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: Re: linux-next: manual merge of the net-next tree with the rdma tree
-Message-ID: <20261130162840.GS114472@nvidia.com>
-References: <aw2ZzMlBrkJvRd-G@sirena.org.uk>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2ZzMlBrkJvRd-G@sirena.org.uk>
-X-ClientProxiedBy: YT4P288CA0036.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d3::13) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 511F81400937
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:29:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 11:29:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796056174;
+	 x=1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=
+	ivH6b8JmgUX1kcEgZ6QGBI+VbQp4BgK1Qv/tAmdTD+MX5kfyZKQGg9DumaXTwNoN
+	4nNOWYWj1JQTI7wHjXeucToG/jQt6vDtptwydvVUdMEBo9lkwQtFb58v8R0NC/8T
+	BRq7kFX37htlTiK147zts4uYOvZls1Bu+yE08rqbY7wo0BVBPdgBP4cQfrYv793B
+	4ed+zNJMpJnwVSIahzjXc++KwoRE1qvycnM0f9zW9KBLhmfQ6/P88KhH9j7Juojl
+	QSOe4Tt+n1Z700trzC4s9/AWp5l0VK5um2TQ8tVyb78Y+y17ztGPhjTrZ3K0Qf3S
+	SDCb+Zh/N3UMdE2wwGYSKg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796056174; x=
+	1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=Y
+	DZ6L2zmWuhDd/k7wikZs2lD+pXGyteyppGAKYozNXLzzvOEb44K2+BJJRC8BCf2A
+	D5r5HrPa/hh3DrtHcgWHrsFT5eHGVcBzU2GBGeCLtfuiA0uE4kfY786ZefM1yO+h
+	tHxDkxea93KWxo0613lA8W4HK0Tm6wvnEb/A2FOwC3Aqg77AN5DU14v7Ydi3I57F
+	Ul3rUDhMflTBzqZknZfogDjp/l2WEbYxD02tDxVba6RW74+WDd9wp+DDJTnZrGQ6
+	tgsEhGeF3tI+7IY4WOX80pL8EeOPrsYUK+5VkvbAza+xm0L6xg1IVFD6nJ8FFmNp
+	1V+CAUlCMbTth7bKj/WSQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796056174; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:KgTZZG/5Zld42tfcbQDjtO6tfUiY8J/6NePJs4LXCnqZgwQ
+	12v+dmQ5rl1sOri8mTixjIbbZEs/vYsmo1LbG38Obcft9A/yUNokMEkEGyrsCJUI
+	jiow1zALd/vioZYz0QN8axiHCwkzAkHySzDtIUh+v7qhJJXi+hSHJhvh5snd8cGP
+	fsxf395RJkdda9wG7UbIEqkVPYWDCEIouiy8jWX7VTU9DlqGrN8Eikl0B2Z77RoM
+	QiSB4LinL9ZWzhUfOB6e6DHLqiRsqjOxhtJbttC1WkJU6/tCMdruIpiLCSUB6zdI
+	2bl4nl6vqrH5hQnXnT5HJ06WHyfYwZlE9zORvrg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:A07fBUsqQUHUEnPja3No6QS1f3jCaSaoSA1U7K7Dh0c=:m6xH5cuccPYlB47oQC07XPwPieiVifABWqJRjdOinS8=;
+X-ME-Sender: <xms:bqQNawGMH1XJ0obNEvBAki6MCj7IG1VZqsKbPY25XP5Qmh-LZnX2VA>
+    <xme:bqQNa15p7_wIRTTohndDesxFJGJSJJKMMoC3ARBCwlDPrqtTMy-XL55nFkUGuwQ9X
+    qXM6ZzsCCIP1tkvCRqaBLLR9oKcjBOq16MLHCMgMrzXeD3-5AQ21ME>
+X-ME-Received: <xmr:bqQNa-mJ6OTeHBxcesTC9uzPRcZg_8LIUD8z5TQF4Cdv8kMiFJqt7oWNRwtgYCKiJg30t5aujV4I3LmCPOg1Q1Ic6KLC_EQ>
+X-ME-Proxy-Cause: dmFkZTGaKie21/XPxha+Ai7cTevwvZ+wpmT8utUe7SMeck7ShXlS5OVPNGnke+mMYu0LQm
+    3SwceN78rT+Sg2TO0S20i2rNNI+5cN6nTOc9lmZa/QJIeHnQNwsJXIsMuI0TOCQo/gWE6k
+    lX+rPC9qaR5k/FKsjLswlcHgGytsjwKwUw0KuTGL1rzIcPiNtVUY7ApvWyPQpTHOLb/eDz
+    zgZ7PGSqcpKSKAKnehqSTLKv6KK0921IX85M4onasgYh5bIVxfPFGdC7BpCme687HCLYtU
+    Z4BX5f/LnQ3NoSOlhxh3YjMeTBMBe3Ym4hyCuuOMZ16tusIHD1QxdueuAtbSLgGHizifIq
+    jQeW43UHhrk4H4xP+HwUdxYCnAkeqr1zUr2EAyyBEZTHGLzywRFtfRU9/NmQF0btGajjOH
+    8qGo3NUM71N3IHtkJRcoZFEgTmAhzBDe+vGRfBsOQWxWoYknj0nialpjTrX5vCfrnRR8bb
+    7rqUiU0/7Cmdnzejk3B0c0CaMOVFXJW7pKRGI5x7qHyd0F7y9/uRnKihZOg8c2fKgpsTp5
+    JXY06vh2MqnbL9+v8Hf58uoQR4K3DqtsEWlRTYEL1+t0WnlFEPYuffJkBJ4DMtCPgYvyR6
+    MI6fNiCkXA5YT6jqX760OsxK2106codjZet7Foc7TP/ECws5YKCwuPvKBFPQ
+X-ME-Proxy: <xmx:bqQNa44PK8T_qccj_G2nJTEeIJ6Y8xQonpXfAquG_183kebSB6K3rg>
+    <xmx:bqQNa3QLVQ08vAV72FyExNAnb2kSiMep6SKFd--Bw6XD03Uh3brrlQ>
+    <xmx:bqQNa-yPchUPsl80g96ry_YMY_Anxscl-_5p0BHaYM1S_ResoL39JQ>
+    <xmx:bqQNa3q4ZfhAkjU56E6U2rNUoO93TAcdyST29xVW8bR9lugob5Eofg>
+    <xmx:bqQNa5mdkdcMXW3zp16CwleKd7cgAG_Ap320IDKGPK4FhD3luBGH-m7g>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 11:29:33 -0500 (EST)
+Date: Mon, 30 Nov 2026 17:29:17 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: =?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1] media: rcar-vin: Use V4L2_COLORSPACE_RAW for raw
+ formats
+Message-ID: <20261130162818.GD3157946@ragnatech.se>
+References: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,102 +131,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA1PR12MB161209:EE_
-X-MS-Office365-Filtering-Correlation-Id: bad41313-82e9-4fab-5aa6-08df4efeff34
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021135927099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	f1IeCPZ1BY3BnlE8Sadwmbzd0p4cOPgyPI+nTT95fshAcROE/wJxWFxrbEXSD1mIh1W5csMWFcQqGOo5dCZnseS08FvyKFVDKCPHsgw+xDRst22bDPfiZxMceOIRbGjQI2SEXR8drcF4CJ7AoRcqWFNPShv1h+EcU0BsWoyJPVm78Jeo5KTww1Jzap1sTcZ+mVvltTa5AYu54vMnb/Ni/ZcRZWyIiJos5rRQJS83fozPQ6VCu3j6vgJN2QmNXX6LO2c/bxFKK0MH/7yGYR5Gin87CQiXWlD+2PTxumBc4kQJrhYQmmKo0qmQPXWkeD9o5r4fLEkrwSozXLr7dwADgNkPqqzvWf3DG2SHUFv6w6iWBppxiVYp7tp4NA6n+A2jZ0mcQV2mC3E2TMpUXj8sAqLwBmkkfkSc9yR1naNx/rxoTXUZSttdvNwqKOFaX1/P0N6yAglCip7ooCJ3rWob4xhXb3jn8YMLdecWD0ZyGUQLwGuFuTUmk6KD1hl7nKkGZF/rNpmKxqWV25WZ2ares54fGruwF9S5UbSwbi0f4wXrlKLPa1OEwnkJbLFPMNuOiso13p8ePl7naeXq/a4rCBf65tsK8d5/DGqNN65+sOn6KvDBYdLj7aCzdULWGz3A1X4DOHZHvL9EuqE2CBLW9iUosd/6BtvMYqMbuhd8bHU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021135927099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?lQB8GQAKo5wsjif4o3P7ycHRon+8ZnS73oDJhvSDCAg5X3iH9A+xh/XwTUtm?=
- =?us-ascii?Q?wFQhzOMOMmqBpUcY/pmfwmngrcmXPTEVAxqPF46htVg1hZufkbHLOaIhwRfC?=
- =?us-ascii?Q?Aa8Bj5cfGC0SKRxc2OGCK/ApdflKwKK5gKBwNwMm60BHNVtPSQ+gUbjMoSgS?=
- =?us-ascii?Q?ATtTeVfQwCAIG2KCcCLFhcIlC/Wlmf4ZxW3eSnDH+erMKNg31X8S5gxXifnw?=
- =?us-ascii?Q?7c5VJXj8QEhtBpB0zD22elkLkIJdEq0Bq9fn3cWHraaReOANBA3SwNW+dQsg?=
- =?us-ascii?Q?GJdU3/pM2f6jqLF3eMLNdKi6lJyjtHUEQtcglPHG3+3ORMm127BRF4yIZh8J?=
- =?us-ascii?Q?AAG30y5+PvtTxIlYvi/XtERUoqzYP08vgkXewOsqf7iA6o7ev4Gk4P7p2T8J?=
- =?us-ascii?Q?bhIRCTS4uEvboThRJwsankS2qUY0gEjCwAy3THzbR8klDHgrDF1ruYkeJ6AC?=
- =?us-ascii?Q?ruLo6MLd/C2mDmeTDqQbq7Yg42XwfHY2AU11NUd3KVmK27TXY1HZM+mf9A4Q?=
- =?us-ascii?Q?qc2hstd3B0vdJXGapKRfcNU8RVW/cNlvnermyI60T1Zgog0tokhhE8pocb7w?=
- =?us-ascii?Q?P5m1+C0+yZpxck2IQGSRy7DaqramIbAPzrpZ6qZ+HI6cwT4tKxzArg+OOESo?=
- =?us-ascii?Q?CyZPpeI6pGWaTCmEYVZyvspZsaVRSs0Kr6k2LZN6MQo8+cW2NVmQF/fyA+Mj?=
- =?us-ascii?Q?2QsrLrFHNEuBJiLnTsM/y/EjaDcALP2myJkfHcHsa97A2JwvIpgRp+1BH/uT?=
- =?us-ascii?Q?IwfpIvZKTwTJ4T8u+TPmYsKJBSGBiA7bN+QKsKj/Y9ANKsYdifIGUfJiOmsE?=
- =?us-ascii?Q?E+5LpZzi8cf+s+MnUawIiQL2N28ENlVegn9hEwc9f/WTGpsoqe9EmwYGneRd?=
- =?us-ascii?Q?lcds5hbHu4VzwsylmlLSNwcI0YPDxxQKZg4SaeA+LJuF84sGppR1ZZx9PqWc?=
- =?us-ascii?Q?brMTYjxG5ZoKQ4qTU7QoNHsMKBNx8TqOKGdP3R862Y+fyL4D3mk63mRRh8Uk?=
- =?us-ascii?Q?kzogmZ4cV8y6y2LsSZaom8EKbDbk19vYoqX2S3u12gJcqP4IP+0YdeUh/utv?=
- =?us-ascii?Q?0UDGD7JV0ugVX77bh3hNHMuQexotZfD3qQ9IXthPd5RUidEutS1XkcqZIrz7?=
- =?us-ascii?Q?R/tTKdv0IxhkQTqEGVwPitW8xok+ZIxyXcJEPORIa8b+U/FhhpGeGCMtXFkb?=
- =?us-ascii?Q?RBIXlH2IgLQ7yzieI8gwc2KBXqZSSB6sbCadLHwMiH9hdBpIsOPHFp3JDwn/?=
- =?us-ascii?Q?SSOwaog+JUXN1ocTpMufR+BhOimGo5RBxjEeJR9EhmleBPvJMlatECAIbk+r?=
- =?us-ascii?Q?h5SF0scprESiZ2Wmg8uK/NBtWr1aibwECUuCIOmqc13zHxhPB53W+CLLt06t?=
- =?us-ascii?Q?QMPNgxzA+i8RRGSmWDsW+IauB2ViOZ7f3Zdnh4HIEkEfsC9BagGmvMMhbY1R?=
- =?us-ascii?Q?8GW9LGdP6xoM9kXSAbu1xKaFzmXH47RTnbflb9SgVThWKMSFcxZDXcTF1S2O?=
- =?us-ascii?Q?Eq8D0gPzfeYWAuT2ZLjsphyOhcInNUd0rl9ddmHS4lzRfwJfZLmvduu9AuNY?=
- =?us-ascii?Q?uXU4jmtZk6I94YBMgtHHNIMfXa4/7rC6WIGQ6Tr0hBCXmiUifdYbBRaAbH/6?=
- =?us-ascii?Q?oSISrxLekdoo/vLbFWphuwLds+BZklsC72xsLWoEJCj1lwmvFQE9qNNOgPWY?=
- =?us-ascii?Q?2JhuqAxriOqOJJIbpaQloDpYl+84FxL894fnNVxGqVecmD+A?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bad41313-82e9-4fab-5aa6-08df4efeff34
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:28:42.1620
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: duXCAobzuujwAaZBxiCm+d+LDZQKY0I9K3/9uAEHoyYGoVBojR4bfFcKoHh6Q7g2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB161209
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
 
-On Mon, Nov 30, 2026 at 03:44:12PM +0000, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the net-next tree got a conflict in:
-> 
->   drivers/infiniband/hw/ionic/ionic_admin.c
-> 
-> between commit:
-> 
->   f3085f053e5e6 ("RDMA/ionic: Wait the device command timeout for admin queue commands")
-> 
-> from the rdma tree and commit:
-> 
->   54b7ae13fea95 ("RDMA/ionic: Use the ionic command timeout for the admin queue")
-> 
-> from the net-next tree.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
-> 
-> diff --combined drivers/infiniband/hw/ionic/ionic_admin.c
-> index 859893568538b,b463ad8b4e804..0000000000000
-> --- a/drivers/infiniband/hw/ionic/ionic_admin.c
-> +++ b/drivers/infiniband/hw/ionic/ionic_admin.c
-> @@@ -18,8 -18,6 +18,6 @@@
->   #define IONIC_ADMIN_BUSY_RETRY_COUNT	2000
->   #define IONIC_ADMIN_BUSY_RETRY_MS	1
->   
-> - /* admin queue will be considered failed if a command takes longer */
-> - #define IONIC_ADMIN_TIMEOUT	(HZ * 5)
->   #define IONIC_ADMIN_WARN	(HZ / 8)
+Hi Barnabás,
 
-Hey AMD guys, what are you doing?
+Thanks for your work.
 
-You sent a patch to net that removes this constant and a patch to rdma
-that changes it? This is exactly the un-coordinated stuff that makes
-Linus angry.
+On 2026-11-27 11:29:42 +0100, Barnabás Pőcze wrote:
+> In `rvin_mc_try_format()`, `RVIN_DEFAULT_COLORSPACE` is used unconditionally.
+> That corresponds to the SRGB color space. However, this is reported even for
+> raw formats, where `V4L2_COLORSPACE_RAW` would be a better fit.
+> 
+> So check if the adjusted pixel format has bayer encoding and if so, report
+> the raw color space, otherwise fall back to `RVIN_DEFAULT_COLORSPACE`.
+> 
+> Fixes: e87c1a81f158d ("media: rcar-vin: Add support for MEDIA_BUS_FMT_SRGGB8_1X8 format")
+> Signed-off-by: Barnabás Pőcze <barnabas.pocze+renesas@ideasonboard.com>
+> ---
+> 
+> This is an RFC because this approach feels a bit ad-hoc, and while it solves the
+> issue at hand, maybe there is a better solution.
 
-I think we should revert f3085f053e5e6 from the RDMA tree??
+I thin this works and it solves the issue,
 
-Jason
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+
+> 
+> ---
+>  drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> index 4961d28f42c78..28573c0bde863 100644
+> --- a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> +++ b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> @@ -543,19 +543,23 @@ static int rvin_subscribe_event(struct v4l2_fh *fh,
+>  static void rvin_mc_try_format(struct rvin_dev *vin,
+>  			       struct v4l2_pix_format *pix)
+>  {
+> +	rvin_format_align(vin, pix);
+> +
+>  	/*
+>  	 * The V4L2 specification clearly documents the colorspace fields
+>  	 * as being set by drivers for capture devices. Using the values
+>  	 * supplied by userspace thus wouldn't comply with the API. Until
+>  	 * the API is updated force fixed values.
+>  	 */
+> -	pix->colorspace = RVIN_DEFAULT_COLORSPACE;
+> +	if (v4l2_is_format_bayer(v4l2_format_info(pix->pixelformat)))
+> +		pix->colorspace = V4L2_COLORSPACE_RAW;
+> +	else
+> +		pix->colorspace = RVIN_DEFAULT_COLORSPACE;
+> +
+>  	pix->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(pix->colorspace);
+>  	pix->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(pix->colorspace);
+>  	pix->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(true, pix->colorspace,
+>  							  pix->ycbcr_enc);
+> -
+> -	rvin_format_align(vin, pix);
+>  }
+>  
+>  static int rvin_mc_try_fmt_vid_cap(struct file *file, void *priv,
+> -- 
+> 2.56.1
+> 
+
+-- 
+Kind Regards,
+Niklas Söderlund
