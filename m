@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014821;
-	b=BCUJikjNB0aVnEpXIGnU2jQrcGrtembWJy/OfRa9s151yBMA9W/tFMC21qo5SI1OGbV1
-	 L66oQkWzuo+CGPn+bOJWdvGbcvPGmcfYd8hjQbrrQy7VKGrycxgSkOuvKlMDDCVa7e8X3
-	 HnQGOTkgneX6AU8vNP6n9ns2lwhid0CF/8k2KEQbC25zmDu3yXXWaIotupWPaIEG35Iio
-	 8pb6ILRcYZRNKKUD5larwtheAlwaVhGD80BMfCVVlyDLO2EXAX2dZsHnmn6vgXy2Srnio
-	 Ra6UiA8xSl13fqiLebDVFyxPDF6akuS9vfWCxpPX6+K/3Rp3DD6VGwgQa/9tTvRLZgA==
+	t=1796014913;
+	b=gSmtGRrD3ZgDh/uMITxpoLOCPagccHFnhlCTm31s8u7tOAEFzV5QAB4Wuj9eGrVtZhg7
+	 bo134sXeNJefPJjx6CsVkFDXissrw4tkSNJZCcMqgmqusQTfmIC/+etfVhAHvW+HP6VRC
+	 cG1RdiyVJTGdShP0StcUJsS15LpKFUIU3JTgUBNvW0ic06OKjfhxrN7Cp++jVcg6LJjNz
+	 FjBlbrk7mpVIeHFeQBDx7YJcZwUXC13X/VZjzxCIviih/jfJlTwp1lN0bohTNLA8iP93c
+	 eny+kLz/koyN4aUS378p1ILPHvWKia2/84qgYixCvVtsGpGmgPS/cLiv+GF6xMXf8Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014913;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=cpLoyrBdlwc3YCYCJ4J5K3zTliek5BPH3WGs3eNR7Ak=;
-	b=LjrcpBxW3VBiVH+nxihnOTELFpDkDZcajdNanG/ms2yecyW3MOExzfguFiqInmsfRrwv
-	 nDtY6D8BB1YsFJIMG+kIHc9AifLrWntLrty77e+eF8m1IgKnw1RX4E+TlrtySY44+PATj
-	 iVr8MHTmCfm+8aTkq6XXLb2lQgkMpXSL/1QVQd8eJ7sWDZnsfIkhnZNIVRLgLmcQZ22Eb
-	 ja4asunDIN66JZ8Cnhs5uFIIcUlhirMVyjK7GkMYJhJmCW/MRzGEx2t3Vw57oy29UVE+F
-	 9Hq0mdXt70w/U+quZvKRZAH3K/fHy3KggowDIoBSyTs695QBcifMpUO60z6FHPI2QbA==
+	bh=Mn4EsASTGNrINynZWda3+WqX59/pQnwl1F3/TSM2YLY=;
+	b=Ix6o3GD+i9sGL1ZtGViTvnn9ngBHsZT5+JSMgM7Mgx1zZWQ05Dehzs8abBPvk/sreGY3
+	 BCvg8NLvOz/2nESl8I04FkOCnKkULkOw2V55UGN2jjE53rXGV9n0Sk0O4VonN0lN/ATKr
+	 3XTfVD6NRyWVImkijzgoYn6iwGbzQHO3SYL8vOJ6QgNm02RZPaA29o82XfLKVmxCmb1L1
+	 VZeq91zFl0G6Zxvq45p1IGFuL8MHK74iYtPRK/1Gy7VG1EL/OqTWx9MAKbSWe4rgL/cCT
+	 AMavJvvLS9vtCgXsErygxqDxAuxmS+HDXdI1z3kJJLFYrRrRTRJ6Ze32MYwjKUsDfDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinsec.com.cn;
 	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D76F606A31C;
-	Mon, 30 Nov 2026 05:00:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D76F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B59606A31C;
+	Mon, 30 Nov 2026 05:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80B59606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpgz9t1796014805t1503eb51
-X-QQ-Originating-IP: e0XPuOiEJQRBVxbZh3LtIf+Bv0v7+0woxmAu4DaFBfM=
+X-QQ-mid: esmtpsz18t1796014786td5f7c71a
+X-QQ-Originating-IP: NyIisHVX/PY09TgIt9BhMuLfk1wss8oEA5pTAPAlWgE=
 Received: from kylinsec-189.localdomain ( [175.0.188.152])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 13:00:02 +0800 (CST)
+	id ; Mon, 30 Nov 2026 12:59:44 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12600412298096727925
+X-BIZMAIL-ID: 2374094818102076476
 From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Willem de Bruijn <willemb@google.com>,
-	Chris Mason <mason@kernel.org>,
-	bpf@vger.kernel.org,
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
+	Michael S. Tsirkin <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Eugenio Perez <eperezma@redhat.com>,
+	David S. Miller <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	virtualization@lists.linux.dev,
+	kvm@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf] bpf: Handle unset mac_header in bpf_skb_adjust_room() and
- bpf_skb_change_proto()
-Date: Mon, 30 Nov 2026 14:00:02 +0900
-Message-ID: <7917559651CE563A+1796014802.205272-1-huxinyao@kylinsec.com.cn>
+Subject: [PATCH net] vsock/virtio: Fix sock leak on close_timeout race with
+ peer close
+Date: Mon, 30 Nov 2026 13:59:42 +0900
+Message-ID: <580BB20747AD7900+1796014782.205252-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,124 +70,72 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailer: git-send-email-compatible/1.0
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: NCjYbQ0FTrEVOpy6qNNJRH1XbX6/6Ejdw6+9Kls7ZYB+FYO5B1coJTRW
-	x7E8iTCTjKj0EgKkvNSBzT1F69zllivPcwh3qmSDcaA6bvZOsJYK2PwJ/j2pCccVfQLd4MQ
-	xkTmAwwRpeJoxC2pHhN4JecV+pnOlN6M0CflXLeKjOKJewFRbQs5Q7TZ5LMvb6OuTPNv2tx
-	/Nq89QoN/d30jWpAdNE4AQLOR/M7XP2lxFbPhYW11zXqHoKE7JPH00catd6NPTxEKnNOybz
-	0jFJmUJBEhy/iPpsj6CCkYxAeoY4kLDT3CMTIcLwgHKN7FfXEDxMwkjsBw6sborcj8yokX4
-	X2WOlSKzZth6r49MyIo8MxZ9s0WLGSoc5t2ubwRphUbA7AM0lJSfW3VW4j7QyLTlnAHhRzL
-	WubyXANeHxznpE4JHjNl9ABF6JQmAgsqvQmZLgSJj+04CRehBLOKxqez6RlPQCbRG3rmtaF
-	rZHUpwo2eOoJLpgml333cJ1KQ8Rp5r+H8WpLdUXkXiemuuI6HfnVp6T1UkvNjnFkPFXEpV4
-	qy/BQWft6SAipCiSyAKnbD4Zqs0GMFsLCoe0mxLYcY1nE5yTdQcQl7WziGdYy5754gJgaYy
-	6Zd8LNyVgWSAQIkWpMiT2CA42wPSz/6wh1v4yHyTQZK1ZzTnehvEWuXvwQ2drN6qSpIcLC7
-	JTNgkce4FQ6mVvnk3XM8058pjkpNNfs7y17J7qNf7LZZdF3bCZyIcT9AQgfu9bJuLFwJbr9
-	i44Mc+Gx06kzcAxdkcYlzRZZ8IxfwX4kWVujmPzxmUFuiY8CvUHOCNYtFl52qtVYIVH23JC
-	P7GB7jee7eD1rWsrxFHw7qj74BJI7ipknLLaom6eMEo2DI+KrgYZXcM8NFLq6/6VNtXzMT2
-	WiMwozxzEmo72HigrBb3XUZGb28fxEDk8GbKeu/Kx32dzdtxU2BTWuY7YFRjy76fuKlJGOW
-	E0mEpZ2XilKmTLnI0mDxcc/HtFswjT1wsReY2e8HD1vw32q04HDdkNIGW67cwR3ZjrBQO/S
-	Tkikqdp3rUjPJCkYuk+RRnggnz8BeqGmpVN+xQkeLtV3I4F5+8
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: MIOIR13r2QjGGaMuohr7Baf+lfbjpYAJC8H+AyKMl4Bto7O+Wl+NcW8V
+	qALS4h2aTxkJUiFb/GrpeAIsIToQ347ps1BZvBXais1QhmG79UVrqSlOOPqk3CZxPy2WCB5
+	EqKCFpZ38AVvM6soVNOHiJfoUPwFL8UE9No00dGTPtfBAEiDe3c9yzsCB2zW78d5A2YRNNg
+	eDZEvy6hXQNwfHKv3E1iyqZ4wyRkAqDB3HNtcK1mX2ugePYROBMmqjE5H1zyxfnq8AglIPN
+	j9PggbKI+rWRpZPaPvGGTdixSnd0vHBKzjEbWZfZ+CRB3pFkPXELmfijSu4tdR4vWg0IIbw
+	DvUoVr+5xvjw9Gv03qFuBk6iVXczsUCQlOeSIIV1CMJ7rpC3qcv+idXw1d1gs5DI5QjXKvB
+	al4Z7P3IyNVj+mz2UigQqtE/binUZo3ko3Ri/KaVkCRbIZi2h6BzkaJHt6NZCIvEdZT0XLQ
+	6mT33RZe5FWJQI0yV0YIGaB+njT1/1miIo29mx922E7FFBVPHx+z50B2m10nOeh57cWE6IR
+	bqn9igW9RWX09nfFFXWJ4WgM4VC+7d9vlbeK2im8Q2bWdQOFNh724fZpCUVT2KQ+SFwPNdF
+	iqTtuHQbA4rslNlXv9ZEvvaLSzyn0vGQXYT6+axpkemn9qFYhl+FYysUJmdsSMxueU2AiwQ
+	nYJFQWvFGx/x1LV/faknnWhpDyQ5fD77Zu48Gg4vsoFcOaqvhMfU3f8To43EoXnmHxJHRRM
+	yEdECV6YtxXV6ym86ZGy+VNcVWgDEGS+m9LjVL7Ifr1C19NMJ5CKDndIJOEKG5Hh7yRZHEW
+	pJdqhuGFywhl/G25FI2BY7T7DMI/Yi3Qy+Fvyz5SO1fBMCRu8B5mkWlDlSeiGFJqL/1bLpY
+	sfI9TiroU/5y6U7j/yy5DrnaMczwmWi5tVD2nx5LH7ziR07fyRtIDCsQTwg1o1+ZvYXmOJV
+	MuHefH72B7ojOMfbB27kC4eusDRLbk2XkEFC9qOzBvR6hhIjY3s4zKKm0ulZshgf158YhRZ
+	YLGZKwLt4evD8ywz0PyfwujiYdtTQ=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 
-On L3 interfaces such as IFF_TUN and wireguard, ingress packets enter TC
-BPF programs with skb->mac_header unset (~0U) and skb->data at the
-network header.
+virtio_transport_close() takes a socket reference and schedules
+vsk->close_work with vsk->close_work_scheduled set.
 
-bpf_skb_adjust_room() and bpf_skb_change_proto() call
-skb_mac_header_len() unconditionally, triggering DEBUG_NET_WARN_ON_ONCE()
-and wrapping the u32 offset to ~4GiB (which causes
-bpf_skb_generic_{push,pop}() to fail with -ENOMEM since commit
-ee36c9aa44ef ("bpf: Check the offset in bpf_skb_generic_{push,pop}()")).
-In addition, bpf_skb_net_hdr_{push,pop}() adjust skb->mac_header even
-when it is unset, and bpf_skb_net_grow() computes mac_len from the unset
-header during encapsulation.
+Once a worker dequeues close_work, WORK_STRUCT_PENDING_BIT is cleared
+before virtio_transport_close_timeout() acquires lock_sock(sk). If a
+peer RST or SHUTDOWN arrives while close_timeout is waiting for the
+socket lock, virtio_transport_do_close(vsk, true) sets SOCK_DONE and
+calls virtio_transport_cancel_close_work(vsk, true), where
+cancel_delayed_work() returns false and skips releasing the close_work
+socket reference and removing the socket.
 
-Use a helper that returns 0 when !skb_mac_header_was_set(skb) and only
-update skb->mac_header in bpf_skb_net_hdr_{push,pop}() when it is set.
+When virtio_transport_close_timeout() then acquires lock_sock(sk), it
+sees SOCK_DONE already set, skips virtio_transport_do_close(vsk, false),
+and clears vsk->close_work_scheduled, permanently leaking the socket
+reference (and on OP_RST, leaving the socket in the connected table).
+
+Call virtio_transport_cancel_close_work(vsk, false) when SOCK_DONE is
+already set so whichever side runs last completes the cleanup.
 
 Found during a GLM-5.4-assisted code audit and verified manually against
 mainline; compile-tested only (not triggered at runtime).
 
-Fixes: 6578171a7ff0 ("bpf: add bpf_skb_change_proto helper")
-Fixes: 2be7e212d541 ("bpf: add bpf_skb_adjust_room helper")
+Fixes: 06a8fc78367d ("VSOCK: Introduce virtio_vsock_common.ko")
+Cc: stable@vger.kernel.org
 Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
 ---
- net/core/filter.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ net/vmw_vsock/virtio_transport_common.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index ea20fd2..978f4c0 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -3419,6 +3419,11 @@ static bool bpf_skb_trans_hdr_moves(const struct sk_buff *skb, u32 off)
- 	       (u32)skb_transport_offset(skb) < off;
+diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+index 1e762a4..9dade6e 100644
+--- a/net/vmw_vsock/virtio_transport_common.c
++++ b/net/vmw_vsock/virtio_transport_common.c
+@@ -1411,10 +1411,10 @@ static void virtio_transport_close_timeout(struct work_struct *work)
+ 		(void)virtio_transport_reset(vsk, NULL);
+ 
+ 		virtio_transport_do_close(vsk, false);
++	} else {
++		virtio_transport_cancel_close_work(vsk, false);
+ 	}
+ 
+-	vsk->close_work_scheduled = false;
+-
+ 	release_sock(sk);
+ 	sock_put(sk);
  }
- 
-+static u32 bpf_skb_mac_header_len(const struct sk_buff *skb)
-+{
-+	return skb_mac_header_was_set(skb) ? skb_mac_header_len(skb) : 0;
-+}
-+
- static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
- {
- 	bool trans_moves = bpf_skb_trans_hdr_moves(skb, off);
-@@ -3430,7 +3435,8 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
- 	 */
- 	ret = bpf_skb_generic_push(skb, off, len);
- 	if (likely(!ret)) {
--		skb->mac_header -= len;
-+		if (skb_mac_header_was_set(skb))
-+			skb->mac_header -= len;
- 		skb->network_header -= len;
- 		if (trans_moves)
- 			skb->transport_header -= len;
-@@ -3447,7 +3453,8 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
- 	/* Same here, __skb_push()/__skb_pull() pair not needed. */
- 	ret = bpf_skb_generic_pop(skb, off, len);
- 	if (likely(!ret)) {
--		skb->mac_header += len;
-+		if (skb_mac_header_was_set(skb))
-+			skb->mac_header += len;
- 		skb->network_header += len;
- 		if (trans_moves) {
- 			skb->transport_header += len;
-@@ -3469,7 +3476,7 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
- {
- 	const u32 len_diff = sizeof(struct ipv6hdr) - sizeof(struct iphdr);
- 	const u8 meta_len = skb_metadata_len(skb);
--	u32 off = skb_mac_header_len(skb);
-+	u32 off = bpf_skb_mac_header_len(skb);
- 	int ret;
- 
- 	ret = skb_cow(skb, meta_len + len_diff);
-@@ -3500,7 +3507,7 @@ static int bpf_skb_proto_4_to_6(struct sk_buff *skb)
- static int bpf_skb_proto_6_to_4(struct sk_buff *skb)
- {
- 	const u32 len_diff = sizeof(struct ipv6hdr) - sizeof(struct iphdr);
--	u32 off = skb_mac_header_len(skb);
-+	u32 off = bpf_skb_mac_header_len(skb);
- 	int ret;
- 
- 	ret = skb_unclone(skb, GFP_ATOMIC);
-@@ -3696,7 +3703,7 @@ static int bpf_skb_net_grow(struct sk_buff *skb, u32 off, u32 len_diff,
- 		if (skb->encapsulation)
- 			return -EALREADY;
- 
--		mac_len = skb->network_header - skb->mac_header;
-+		mac_len = bpf_skb_mac_header_len(skb);
- 		inner_net = skb->network_header;
- 		if (inner_mac_len > len_diff)
- 			return -EINVAL;
-@@ -3948,7 +3955,7 @@ BPF_CALL_4(bpf_skb_adjust_room, struct sk_buff *, skb, s32, len_diff,
- 		     proto != htons(ETH_P_IPV6)))
- 		return -ENOTSUPP;
- 
--	off = skb_mac_header_len(skb);
-+	off = bpf_skb_mac_header_len(skb);
- 	switch (mode) {
- 	case BPF_ADJ_ROOM_NET:
- 		off += bpf_skb_net_base_len(skb);
 -- 
 2.43.0
 
