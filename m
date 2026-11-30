@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075164;
-	b=oaV5XOcuSC6yoGiM5Iuay7V9SXy0zG5AiYcjEw45Qsk0AJ/qpRzvO+Dxb2JX7jSWmfCF
-	 Mnf9ALfHBLCKnnCkPto0cbIELahk3+opall+PqU6mLiVr+An49zM0XjX/VhRIup0DWm1V
-	 peOdrVQxv3P7+vTnXb9WAd2zgwdi6SSPeM0MCgnpgTQmiyBnSxzVX2Kdbv1+gvggSALIl
-	 4kxKMyNQCtBbJ99qdSKHf/XU6rVAWexMsrf6pk3+LFlrRh8Uhm87BBrNA6EM/glHq3+JK
-	 sG2QuTtsHu7mLc7XV0KIK6dayK8rL5e/MbirlKtTWbHkJKVxtjA+3hAvBfUamzoycvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075164;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
-	b=fHz1gb/v+wr9YnfubBmi9L2UYHoGS2+QHmmrIDJgppupfLbUzQPfuKtd0bPk4IXQsZXH
-	 w6b6KG4bOcojqRVTDeZUb1b3ymTN56RyiI5LViutEg+i60tyzVHPeKbbe0DUWyBjsXZet
-	 lvYKKkG/Ko6vHoORV5cGhdzdx3+ZbccIrAhguThdHjGaIN46lejH17uziWzsVDUcJfRE0
-	 LVSXJv9rGURgSj3sTolnpej9kJQ2cj0hs/pQD4Zo/7zRoWKAIVBbNDVlX11I4uK17srqq
-	 OzPnsFQ7yAUH9AxkGqosUPYntCAFi8MvarDIUd9RG6LeEymYfEj92B07I0+Ji7tLkew==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796075177;
+	b=pY1++mWm2JYqfRRyQsVRx9hvUZT8t0tSc600KY9Q0K9dfzrhsmC68avH2SEWuY8N2gQX
+	 Rz3LxS2u2FqqxyYtkYDQCV8JYqsib0TbKfqvK5SRzIPvmbLXMJY+h1b791oU/SQ17UUBs
+	 ftQ64CAKf8W7z8yzXzkksHv61bUG9yjyd/jyCtZNhFsVXHk2felDlyegkfPEx29XyeWnT
+	 yyHRVRApfoVMgDBE0nICAqtBNZtlDFNgkk78vAXS0DOCUILgZc1gIEp7mBHjoGl0EiFhk
+	 I34Y54PUonEfUQoeRyrhfUYndOR0wf2Pb/tPXI6aLhEXEMsQHt6Wmkt18+E3e5iGEvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075177;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=;
+	b=c9oNobMOovKb2Dr8h7sdlKijlNylv3kYCgU/mIFRHoqjOVHEYKUCgKBp6bg7BGgkHW3e
+	 euPcsW4TcP9OdEIKZQKbo1MWLtVoEVrz0oa26Gizqxw72eSHLeVjkSu4tMRE9zpN6t0u4
+	 GW9O8eV9YQx8br6H5FLeqUMY4wqVj7WU+Mb+aoT7gySMs3nTwKlVU71BSpOq4J35KopCM
+	 tBBv8bLtq7LztTo+/zAYv7Id6Asvna5SseT+ToDFg65P+c5FtH/6hjzT77pCcY7l9ucb+
+	 ga3I/BsMZyuA0u/MhIk8/pQuDZ97xP74NDRjnMlEvlHsTTL4s6nLMegFjykBNGrnexA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dD9h7Qsn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E567F606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3EB606A31A;
+	Mon, 30 Nov 2026 21:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A3EB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP7GjmRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7B41F00898
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:46:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075163;
-	bh=5MaYo2x4qBWuVvlI+YFAcY6Tjh/4heIfXzQmvgo8Wgc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hP7GjmRwxcJ89BgV9XfAKbnVqOOA6b6vP0VENWhrLUkMn6eOsP+LuNgAOf33XAlSD
-	 joVbdKTAnhGTC8cMu29J0rhwQGUWY5JBAn4/LYrt7dOXgK8+A3dsaB2FYbgbw3Bbv+
-	 w/zphtFv6sEaLYiWhYAopFd5y8ma1D7KlkPFyWBBQ2UBwH5GfCDH+pAJmN+OkZUzYj
-	 TYaEMxRlyBnOg/0KNgrdq8E0XPDshmEOpm8cOsai60HJSSMnPJOdvOrAjAYsXMmKnf
-	 QsDjoQIZmYHSiK9AY65OsPZCAsA9I8X8KUUCp9ZpBlPgtnSXf+rA0DwY/MP56bQxeL
-	 rqMko4Rb5Y0DQ==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ae2ab35d82so91052501fa.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:46:03 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFg2nn9uVzKdfDIGwouyDItKC4L8XPlypJz2DjmUmDZRA+KN+voEMcx7qN/F2+rqdMy05de7gAbX6anB3A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9WNiwDBgt8mcTrCRjLL+bzxy8vr7wOcXkLfzxq54sxInGIkxyT
-	3065CwgU8n9LhrrkWBJMrsju3q5PdB9Q8BknC4Rmy8uOHq1U5XUA50wL4mATEHrNa/2pMAb+3gi
-	VjxF8xVQf0lY2UG3wKlxOUsa9e1AxhKw=
-X-Received: by 2002:a05:6512:31d3:b0:5c3:3e18:a7c2 with SMTP id
- 2adb3069b0e04-5c33e18ada6mr3674903e87.37.1796075162540; Mon, 30 Nov 2026
- 13:46:02 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dD9h7Qsn
+ARC-Seal: i=1; a=rsa-sha256; t=1796075143; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=I2iI2MvAPjPq7ECi9QLtQYGRwcWVONGUshZBRS/YI8rCU5XFKuznluU1TcDdW9Ugc0axMxxuxDmNd15k9iPVMXZHGd/6B4ib1nd0FuJ6YXFoQ6cCs1z6o7haJidLnO1wFEjlSk64Rd6+Fk0NsnlhiVm4MUIv1kZzBh8nPH+xJus=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796075143; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=; 
+	b=Y9R5/UxbrAlhp+JSP3UpX4djrmKCFPSvVK22+jgRE355MAv4A5jEfO70v1bwy0Cf7nxMSFMwfeiAa/rAOVhkzhjDgU+Tlq/Eag79z1K1PIzwWcywUtk/m28wkkWHCS0D9mjSK4+o4Be/VKZz2Jir7KppTR97djiX4Lr90icbezQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
+	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=dD9h7QsnrLvrHU5SE7fQXULbJ11mpuPXmUVqubHVSQfN+MSo+wtdpwavuT3sI6FoaxOgGc0WdBrjJHni0VDNsZ9/IcByYcKoBomuUMIo8Y7Wb9BBx1Yo58K1MxYvfFVddnzXec+EtnctaBokaxOjt2IQTRBpqve/HaQ570/ppGY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796075140293898.9524497885377;
+	Mon, 30 Nov 2026 13:45:40 -0800 (PST)
+Message-ID: <a620e44b-a6a8-4cff-92e9-3595d0a870ec@collabora.com>
+Date: Tue, 1 Dec 2026 00:45:36 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,68 +58,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com> <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
-In-Reply-To: <20261121-at550-rfc-v1-v2-6-b0309d0789b2@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:45:47 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o_4SzMuiBCn1VJh3lIa0PKaz0unaLNTLM4Y4JrpF99D0ZgFe0OVL6dTqw
-Message-ID: <CAD++jLmN1XJXPYSXCdGUKv9Nw2N5zEgX0kE=DHPfeBri2mJZhQ@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 06/13] clocksource/drivers/timer-at550: add SiRF
- AT550 counter and match timer
-To: yogo.0917.sabu@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Ulf Hansson <ulfh@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Drew Fustini <fustini@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-mmc@vger.kernel.org, 
-	linux-doc@vger.kernel.org, soc@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: synopsys: hdmirx: move the reset bulk data out of
+ the driver data
+To: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
+ kernel@collabora.com, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261116-hdmirx-resets-uaf-v1-1-1903146a3118@pengutronix.de>
+ <b79882a0-d438-4798-9a28-5019ae3be4c0@collabora.com>
+ <4c7ef880-0de6-4cc3-96fd-e1d4fd5fde6d@pengutronix.de>
+Content-Language: en-US
+From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+In-Reply-To: <4c7ef880-0de6-4cc3-96fd-e1d4fd5fde6d@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-Hi Yuugo,
+On 11/30/26 13:58, Sascha Hauer wrote:
+> Hi Dmitry,
+> 
+> On 2026-11-26 19:18, Dmitry Osipenko wrote:
+>> On 11/16/26 18:06, Sascha Hauer wrote:
+>>> devm_reset_control_bulk_get_exclusive() keeps a pointer to the bulk data
+>>> it is handed and releases the controls through it when devres is torn
+>>> down. Since the driver data is freed from the v4l2_device release
+>>> callback, remove() and the probe error paths may free it before that
+>>> happens: on every unbind without an open file descriptor, and on every
+>>> probe that fails after hdmirx_parse_dt(), in practice a deferral.
+>>> devm_reset_control_bulk_release() then reads the controls from freed
+>>> memory. KASAN reports the use-after-free, the controls stay claimed, and
+>>> the deferred probe fails for good with -EBUSY on the exclusive get.
+>>>
+>>> Give the array an allocation of its own with devm_kcalloc(), so it lives
+>>> exactly as long as devres needs it.
+>>>
+>>> Fixes: 03ec4aa9817b ("media: synopsys: hdmirx: free the driver data when the last user is gone")
+>>> Cc: stable@vger.kernel.org
+>>> Signed-off-by: Sascha Hauer <s.hauer@pengutronix.de>
+>>> ---
+>>> Hans, this fixes the patch you applied from v3 of the hdmirx bridge
+>>> series. Sashiko pointed out the use-after-free on v3, and the fix was
+>>> meant to go into v4 of that patch. If you can still replace 03ec4aa9817b
+>>> in your tree, please squash this into it; otherwise it applies on top.
+>>>
+>>> The remaining patches of the series will follow as v4, rebased onto this
+>>> and with the v4l2-compliance output you asked for.
+>>>
+>>> The fix was developed with the help of an AI coding assistant (Claude),
+>>> which also drafted this message.
+>>> ---
+>>>    drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c | 9 ++++++++-
+>>>    1 file changed, 8 insertions(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
+>>> index a241761b1bcd9..8a5304603c00d 100644
+>>> --- a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
+>>> +++ b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
+>>> @@ -144,7 +144,8 @@ struct snps_hdmirx_dev {
+>>>    	struct mutex phy_rw_lock; /* to protect phy r/w configuration */
+>>>    	struct mutex stream_lock; /* to lock video stream capture */
+>>>    	struct mutex work_lock; /* to lock the critical section of hotplug event */
+>>> -	struct reset_control_bulk_data resets[HDMIRX_NUM_RST];
+>>> +	/* devres may release these after the driver data is freed */
+>>> +	struct reset_control_bulk_data *resets;
+>>>    	struct clk_bulk_data *clks;
+>>>    	struct regmap *grf;
+>>>    	struct regmap *vo1_grf;
+>>> @@ -2296,6 +2297,12 @@ static int hdmirx_parse_dt(struct snps_hdmirx_dev *hdmirx_dev)
+>>>    		}
+>>>    	}
+>>>    
+>>> +	hdmirx_dev->resets = devm_kcalloc(dev, HDMIRX_NUM_RST,
+>>> +					  sizeof(*hdmirx_dev->resets),
+>>> +					  GFP_KERNEL);
+>>> +	if (!hdmirx_dev->resets)
+>>> +		return -ENOMEM;
+>>
+>> hdmirx_dev->resets array is a part of hdmirx_dev struct, the hdmirx_dev
+>> is used by hdmirx_v4l2_release(). This looks like a slop, what am I missing?
+> 
+> hdmirx_v4l2_release() frees hdmirx_dev and the reset array with it. The
+> last thing hdmirx_remove() does is to call v4l2_device_put(). With no
+> open filedescriptor hdmirx_v4l2_release() will be called immediately as
+> a result, freeing the resets array. After hdmirx_remove() then the devres
+> machinery runs and devm_reset_control_bulk_release() accesses the freed
+> array. This patch avoids this by making the reset array a separate devm
+> managed allocation.
+Thanks, see now
 
-thanks for your patch!
+Reviewed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
 
-On Sat, Nov 21, 2026 at 1:43=E2=80=AFPM Yuugo Yoneda via B4 Relay
-<devnull+yogo.0917.sabu.gmail.com@kernel.org> wrote:
-
-> +static int at550_next_event(unsigned long delta,
-> +                           struct clock_event_device *event)
-> +{
-> +       u32 target;
-> +
-> +       writel(0, at550_timer + AT550_ENABLE);
-> +       target =3D readl(at550_timer) + delta;
-> +       writel(target, at550_timer + AT550_MATCH0);
-> +       writel(1, at550_timer + AT550_STATUS);
-> +       writel(1, at550_timer + AT550_ENABLE);
-> +       if ((s32)(target - readl(at550_timer)) <=3D 0) {
-
-When would this happen? If this ever happens then
-minimum time should be bumped.
-
-I think this is overzealous. Do other drivers do this?
-
-> +static irqreturn_t at550_timer_interrupt(int irq, void *data)
-> +{
-> +       struct clock_event_device *event =3D data;
-> +
-> +       if (!(readl(at550_timer + AT550_STATUS) & 1))
-
-Define bits in the header such as:
-
-#include <linus/bits.h>
-
-#define AT550_STATUS_IRQ_RAISED BIT(0)
-
-if (!(readl(at550_timer + AT550_STATUS) & IRQ_RAISED))
-...
-
-Yours,
-Linus Walleij
+-- 
+Best regards,
+Dmitry
