@@ -1,69 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070163;
-	b=TOmjyq8oj6kdd3voO+ZST88xfpPGXPDz1L1/OBQHhCHXBxW93znCvWfO7eRS5oVywlJL
-	 ZRWH4WXlrXJNsVkRVdnJzJsCwCbZayTLNpQOWxfMtWzujVG7R9O7m1dPXwCp/g1W502Nt
-	 o2Xz3NVoDFU4vRtR9Xrpvoa1brQwlTJtRwtWG5J6RQitFyDxzQKRg3RpF5jl7IRf5E6yL
-	 hYVUtjfu1jtCuPvK8E/GWQEYNYjvhiEOYjNUxh3X/oaaJpQCVu/VQug24TiWCVH7cVC42
-	 RIxB/717fjEIIpW6A7n+4cv/jZIn+ID6UqJ5m+VMFMOoDNrGNd/WUIu2n+HkA1xGObw==
+	t=1796070185;
+	b=mYb57DmlrRGMIqQ7XZihqmUks2iaA52L6xPai0c8vmbJpD3oekivS03xcgT9Ll9GbsCo
+	 KzcMBgtKeWsXbCuEDbVrMhu/SAwbks91r1uMkhjbgTf+a/mrobAHo7CZ+IPUJow7DK79c
+	 mUYaD0idyD7u9fmTRyGkxHNAr+LX2D02yUDaCvJjbuZIR8kfM6vjAEMJqlNIvJQyQsrsd
+	 t4c/iw9myP1iw2ivXvWz+RSdFX2oXQVDdPzBx6SV7z0ftOmaVp7gv3O1KNksbe0iZRPwE
+	 TUqDtxVl1aiP52r0HhaUEl0PVTrj7nHpgSJ3iGMw+lnBsylwavqjpsyKOoskk8XCHRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070163;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Last-TLS-Session-Version;
-	bh=zFIQCNT+HwBJA9n24wEldQK5QmzlQpjECLq4xzLpGdY=;
-	b=u3jOFbRxdzPSyljk3R0tZjpYzM/nsSM+sU1D8JRYVeHPJRAWlXqBSQg0hDzYxy0HGa3w
-	 qc9E1dndbbUCIajAaCq8Hz3s9c/zGLI2ntcpYiRrKURLdOK8zOi2MFdbhMxNmDMe5YeFh
-	 YVXAviCXfKL5WFGaoJpN4ZDFBfRkniR/+RyXTSdgUJOg5Wy3wc9s4augCQH3VOv3hjoyD
-	 enad+rIDH6f60/7lKtP7/wx0rOEDRgywriAF6dFBWGQAqaghjtYvx23zIhVPbwIBBalGK
-	 BHA+pRVCrBX85ggp1NB60C7GXjnMKdDxXw7LAlbN7KXjdQTB1aoiHNLNRnImZGGtwLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070185;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=vEc02ursxtqhhcMn3EhKFnXNk6Py0wSNKucpS2WHPCg=;
+	b=bhWREvOu2V/T7OngIQQNCBcA+myotFukgH7uszBUf/4UDMvM+djUEg7vs8s4XsbnAsLp
+	 j3/v4yKftZ6SkYejj7vL7w4CFKUx+xZyDJCp14vq1fXyXVRgp44cBzFgLaeynKvLnHPzs
+	 xVtVahORKf0WVsrrTPiJuYxBN/Yv6/gs0KT6Ya5eRaWBc5mjilDGAPo+SjmhTYooAdZs7
+	 msZ7fA3fhKh7SqSkoxws76SR/giI1yJlcr2M3oHDV9B6aYzUMyJP7UrH6piT22XPONO7e
+	 ASjNKr/Rnjpre2UT+Tz147iKb+bS4UQYL8fw6jZ39/uEcDfk4y5D9QzDw8S5VpJe8Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rNziFPFi;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nZzH+Pgv;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBD7606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBD7606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B152606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:23:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B152606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rNziFPFi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1E651C2AC72;
-	Mon, 30 Nov 2026 20:22:50 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id AEAE96007C;
-	Mon, 30 Nov 2026 20:22:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0EF2C11EA05DD;
-	Mon, 30 Nov 2026 21:22:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796070154; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=zFIQCNT+HwBJA9n24wEldQK5QmzlQpjECLq4xzLpGdY=;
-	b=rNziFPFiHwkoPZ/Q7dXhI9A+dB7q4pg7nqN0qIplkL5NOqxUraB4Z08tN86FhBmBahshzh
-	kt12ZG/302Vos0GIsrX9RhIORRBnY7MSsqwGbBM29zFce78DDRYAMjQImfAcAgZSYlk64I
-	VxvOEGHOJ99wKBR+it0IMlTt1RcFsLJh97BM8iGAf1p5ajypYbCyT1X9QDck4vR0RWdj/G
-	6zHS7cyv3DfQPh0mADYJPV/AaYxwO+LCRgEEfTKMuTwxWKYcKEjhA/QWNYSADBtrx6kIzb
-	k0LTPf2eFFBjbQ4LTnn8vMTo4fqtmDco/FRNYtLnEeMkP+38jDXBvKsuQaAGCg==
-Date: Mon, 30 Nov 2026 21:22:32 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Miroslav Lichvar <mlichvar@redhat.com>,
-	Cassio Neri <cassio.neri@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org
-Subject: Re: [PATCH v3 3/4] rtc: lib: Implement rtc_time64_to_tm() in terms
- of time64_to_tm()
-Message-ID: <20261130202232ce193cec@mail.local>
-References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
- <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nZzH+Pgv
+Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id CACF640B9B;
+	Mon, 30 Nov 2026 20:22:52 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 1DBC819;
+	Mon, 30 Nov 2026 20:22:41 +0000 (UTC)
+Date: Mon, 30 Nov 2026 15:22:39 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Valentin Schneider
+ <vschneid@redhat.com>, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, Andy
+ Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>, Josh Poimboeuf
+ <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>, Arnd Bergmann
+ <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>, "Paul E.
+ McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>, Ard
+ Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Neeraj Upadhyay
+ <neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
+ Triplett <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Uladzislau Rezki <urezki@gmail.com>, Mel Gorman <mgorman@suse.de>, Andrew
+ Morton <akpm@linux-foundation.org>, Masahiro Yamada <masahiroy@kernel.org>,
+ Han Shen <shenhan@google.com>, Rik van Riel <riel@surriel.com>, Jann Horn
+ <jannh@google.com>, Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov
+ <oleg@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, Clark Williams
+ <williams@redhat.com>, Tomas Glozar <tglozar@redhat.com>, Yair Podemsky
+ <ypodemsk@redhat.com>, Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner
+ <dwagner@suse.de>, Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde
+ <sshegde@linux.ibm.com>, Dan Beimborn <Dan.Beimborn@qube-rt.com>, Pak Hung
+ Vincent Chiu <pak-hung.chiu@qube-rt.com>
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+Message-ID: <20261130152239.154d8f0f@gandalf.local.home>
+In-Reply-To: <08791bec-73d8-497b-8bd9-4787d5325421@intel.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+	<bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
+	<20261130124446.72136a89@gandalf.local.home>
+	<75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
+	<20261130135027.364e6272@gandalf.local.home>
+	<85c2ea19-a274-4a64-b8bb-b30ba3b7ef55@intel.com>
+	<20261130141551.48e2a4a2@gandalf.local.home>
+	<cb598f55-5140-4ebc-a14c-aedb5a808b15@efficios.com>
+	<08791bec-73d8-497b-8bd9-4787d5325421@intel.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,168 +89,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: 1txzdhu8hkrbfa9c6zzhrumphydgmqtw
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: 1DBC819
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+oSAaOd2+c41tuGoJCVyXgje24/2OzivQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=vEc02ursxtqhhcMn3EhKFnXNk6Py0wSNKucpS2WHPCg=; b=nZzH+PgvABRd+dLiBzktoZH5qmL0BeO7yqxUkSb8qVFjn1SXEUb4+PILV2qJ7UPU/6UaVzMPnfqbwkJg/dH3cxv9b3u9++etS6OvATHvJ3CjPUGSUfovefxGVb2SpJSN365Qc4CmwqJhQwDhgZk+42Bw9jYZVaczj8d2QQJs7AI=
+X-HE-Tag: 1796070161-420794
+X-HE-Meta: U2FsdGVkX18q+B10flcqSRYKEADR7phEWy5yuPV+WMLgdIYsVHsT5Di8jVkNCJIy0eGDbScAK11H34sAODo8jzxbOB2voQXxp5Z/N0u1BtlAzdVp124+89/br9+rvpcwJIT/JrJ6jf5aq7ZYN3uGKz6zyMZAxEeTadfdBPn+1RWWiS19xtOV2tpiR+pHnwMJ8YX6bb9mDrXwhYNQrEZRa5N79kEYEs4ygYCQMyiGdkQCj5t/dWL9wtiMD1ZOCQ6tTW5mSvCdAIX4bmih3teaOyw+AM+lwm+cuuweI830Iyh7vaQWne0jf/+3GFjw6/vvv6Ke7T9fvt3nbaxe4pxab0H/oRKeSfurNB2RMu2AR0nPHg5BPW4b69uLmriadH1s2xSWumo/btU=
 
-On 30/11/2026 15:20:49+0100, Thomas Weiﬂschuh (Schneider Electric) wrote:
-> The core timekeeping code already provides a function to convert seconds
-> since the epoch to a 'struct tm'. This can be reused for a the
-> 'struct rtc_time' conversion.
-> 
-> time64_to_tm() can handle a larger range of dates. It is also
-> 20% slower, but this function is not a hot-path anyways.
-> On the other hand this saves ~600 bytes of .text.
-> 
+On Mon, 30 Nov 2026 11:40:40 -0800
+Dave Hansen <dave.hansen@intel.com> wrote:
 
-While not in the hot path, this is actually time sensitive which is why
-I always hesitated doing this change. I guess I'll apply both RTC
-patches in my tree.
+> On 11/30/26 11:31, Mathieu Desnoyers wrote:
+> > 1- the kernel needs to learn about quiescence of all CPUs (e.g. context
+> >    synchronizing instructions) when it does code patching.  
+> 
+> There was also an attempt to "quiesce" the TLB invalidation IPIs. That
+> one means that the TLB needs to be flushed on the way back in to the
+> kernel as well.
+> 
+> There are a whole lot of moving parts on this one. :)
 
-> Signed-off-by: Thomas Weiﬂschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
-> Reviewed-by: Cassio Neri <cassio.neri@gmail.com>
-> ---
->  drivers/rtc/lib.c | 117 +++++++-----------------------------------------------
->  1 file changed, 15 insertions(+), 102 deletions(-)
-> 
-> diff --git a/drivers/rtc/lib.c b/drivers/rtc/lib.c
-> index f7051592a6e3..ce7dec160bd9 100644
-> --- a/drivers/rtc/lib.c
-> +++ b/drivers/rtc/lib.c
-> @@ -46,110 +46,23 @@ EXPORT_SYMBOL(rtc_year_days);
->   * rtc_time64_to_tm - converts time64_t to rtc_time.
->   *
->   * @time:	The number of seconds since 01-01-1970 00:00:00.
-> - *		Works for values since at least 1900
-> - * @tm:		Pointer to the struct rtc_time.
-> + * @rtc_tm:	Pointer to the struct rtc_time.
->   */
-> -void rtc_time64_to_tm(time64_t time, struct rtc_time *tm)
-> +void rtc_time64_to_tm(time64_t time, struct rtc_time *rtc_tm)
->  {
-> -	int secs;
-> -
-> -	u64 u64tmp;
-> -	u32 u32tmp, udays, century, day_of_century, year_of_century, year,
-> -		day_of_year, month, day;
-> -	bool is_Jan_or_Feb, is_leap_year;
-> -
-> -	/*
-> -	 * The time represented by `time` is given in seconds since 1970-01-01
-> -	 * (UTC). As the division done below might misbehave for negative
-> -	 * values, we convert it to seconds since 0000-03-01 and then assume it
-> -	 * will be non-negative.
-> -	 * Below we do 4 * udays + 3 which should fit into a 32 bit unsigned
-> -	 * variable. So the latest date this algorithm works for is 1073741823
-> -	 * days after 0000-03-01 which is in the year 2939805.
-> -	 */
-> -	time += (u64)719468 * 86400;
-> -
-> -	udays = div_s64_rem(time, 86400, &secs);
-> -
-> -	/*
-> -	 * day of the week, 0000-03-01 was a Wednesday (in the proleptic
-> -	 * Gregorian calendar)
-> -	 */
-> -	tm->tm_wday = (udays + 3) % 7;
-> -
-> -	/*
-> -	 * The following algorithm is, basically, Figure 12 of Neri
-> -	 * and Schneider [1]. In a few words: it works on the computational
-> -	 * (fictitious) calendar where the year starts in March, month = 2
-> -	 * (*), and finishes in February, month = 13. This calendar is
-> -	 * mathematically convenient because the day of the year does not
-> -	 * depend on whether the year is leap or not. For instance:
-> -	 *
-> -	 * March 1st		0-th day of the year;
-> -	 * ...
-> -	 * April 1st		31-st day of the year;
-> -	 * ...
-> -	 * January 1st		306-th day of the year; (Important!)
-> -	 * ...
-> -	 * February 28th	364-th day of the year;
-> -	 * February 29th	365-th day of the year (if it exists).
-> -	 *
-> -	 * After having worked out the date in the computational calendar
-> -	 * (using just arithmetics) it's easy to convert it to the
-> -	 * corresponding date in the Gregorian calendar.
-> -	 *
-> -	 * [1] Neri C, Schneider L. Euclidean affine functions and their
-> -	 *     application to calendar algorithms. Softw Pract Exper.
-> -	 *     2023;53(4):937-970. doi: 10.1002/spe.3172
-> -	 *     https://doi.org/10.1002/spe.3172
-> -	 *
-> -	 * (*) The numbering of months follows rtc_time more closely and
-> -	 * thus, is slightly different from [1].
-> -	 */
-> -
-> -	u32tmp		= 4 * udays + 3;
-> -	century		= u32tmp / 146097;
-> -	day_of_century	= u32tmp % 146097 / 4;
-> -
-> -	u32tmp		= 4 * day_of_century + 3;
-> -	u64tmp		= 2939745ULL * u32tmp;
-> -	year_of_century	= upper_32_bits(u64tmp);
-> -	day_of_year	= lower_32_bits(u64tmp) / 2939745 / 4;
-> -
-> -	year		= 100 * century + year_of_century;
-> -	is_leap_year	= year_of_century != 0 ?
-> -		year_of_century % 4 == 0 : century % 4 == 0;
-> -
-> -	u32tmp		= 2141 * day_of_year + 132377;
-> -	month		= u32tmp >> 16;
-> -	day		= ((u16) u32tmp) / 2141;
-> -
-> -	/*
-> -	 * Recall that January 01 is the 306-th day of the year in the
-> -	 * computational (not Gregorian) calendar.
-> -	 */
-> -	is_Jan_or_Feb	= day_of_year >= 306;
-> -
-> -	/* Converts to the Gregorian calendar. */
-> -	year		= year + is_Jan_or_Feb;
-> -	month		= is_Jan_or_Feb ? month - 12 : month;
-> -	day		= day + 1;
-> -
-> -	day_of_year	= is_Jan_or_Feb ?
-> -		day_of_year - 306 : day_of_year + 31 + 28 + is_leap_year;
-> -
-> -	/* Converts to rtc_time's format. */
-> -	tm->tm_year	= (int) (year - 1900);
-> -	tm->tm_mon	= (int) month;
-> -	tm->tm_mday	= (int) day;
-> -	tm->tm_yday	= (int) day_of_year + 1;
-> -
-> -	tm->tm_hour = secs / 3600;
-> -	secs -= tm->tm_hour * 3600;
-> -	tm->tm_min = secs / 60;
-> -	tm->tm_sec = secs - tm->tm_min * 60;
-> -
-> -	tm->tm_isdst = 0;
-> +	struct tm tm;
-> +
-> +	time64_to_tm(time, 0, &tm);
-> +
-> +	rtc_tm->tm_wday		= tm.tm_wday;
-> +	rtc_tm->tm_year		= tm.tm_year;
-> +	rtc_tm->tm_mon		= tm.tm_mon;
-> +	rtc_tm->tm_mday		= tm.tm_mday;
-> +	rtc_tm->tm_yday		= tm.tm_yday + 1;
-> +	rtc_tm->tm_hour		= tm.tm_hour;
-> +	rtc_tm->tm_min		= tm.tm_min;
-> +	rtc_tm->tm_sec		= tm.tm_sec;
-> +	rtc_tm->tm_isdst	= 0;
->  }
->  EXPORT_SYMBOL(rtc_time64_to_tm);
->  
-> 
-> -- 
-> 2.56.1
-> 
+Yes, and we have an awful hack to get around that one. As vkfree will
+eventually trigger a TLB for all the virtual addresses it needs to clean
+up, and reading the proc file system causes a lot of vmalloc and vkfree's
+to be called, monitoring the proc file system from the house keeping CPUs
+will eventually trigger a TLB shootdown on all CPUS! The nasty hack is to
+delay that until *after* trading hours have finished! :-p
 
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Yes, we really rather have what Valentin is proposing!
+
+-- Steve
