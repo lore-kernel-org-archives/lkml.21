@@ -1,102 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061932;
-	b=AHJfXCWUYVnXibLDod+UTwtrT8gzcx2zRJRZi5WfkwGbEjA+z0KbPA8BevfbsIdEoijI
-	 kpDHi3tMDhGm7pzM1G9ih/A+doNqcVJsjDqMpwdgfZoNJ9snEV5cA69HcHK7Apd6xDOEu
-	 1plxn6YlBo8bfbGYDwNeIvegDkxortsRHKi4wSoARBZk6nFY0zRO+jlt04o0eQcVtI+k9
-	 hnnSK0Hs7i+NFAc2N3UxP1QGAzVcfc8GwYjXG2xMRrABHKn55wvcPZEiSggm3zWHpenwt
-	 frDYaxNj5V0gxdArDrsBHVD++6TBXy/76hY3R82I6JKqQGk8zuOg6RL7xKywYfcRtsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
-	b=l+ZHjtiHkGdEvXMu8JdGJi4Y6xFrKR2TWEfGmVAXE2soXxAEGai2BsVNmbIWu7zyZHD4
-	 by8+bC0XZQLCcwev51B3Oc4IXpt23uiHHDGSMRgLVJYmBA+GkEXF8+0J5yxS0dYEoJmmC
-	 N0vQ+uW7OwWNuBQlaQXwKp5V9x97cSGHbVzOdNKaHuH50I5SzbRS8vKNMXwAfYfiNQQsJ
-	 ATTPTHSYbwf4UYTzKGmPk1FeacpQv8CTVpqgbJySHLY0RE6wleJAduYgIxUBD6z0USfP5
-	 I9g7aOVPDeKju4dHTm7NFLIRqd5Q0BlygBGf8Xg8lBrFH8Uj3JjxOwk0YRftRsgNamw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUCBjhjC;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796061957;
+	b=Nt5mCQsAmhrwVU3I/aR+mMLLb4PHIpAPqMjIIhYNafTLgHweRUOdlLaLaUMOPb6/oL1i
+	 fiVwl89vaDhAeEuJXBQaAAlBd5TL8HJIf9oyQ2esTsaf9c3Yh6auzgsOCNgUCsIhVnQfL
+	 r/l5NbkkOA8ZsaG5lb2feFgMBluyjYD4mbkqdPaR2K/KkxIxZCqAZ9SXqr0Wul/gZyAwK
+	 JcF1pXgfE+iu+2RNc1zpji1+0xgAHVXi8F0b+EpAG6r1yaKVIg+3Mea+bG/uHGfpLK2Ne
+	 3mbqeocWIVvIiCydkLF8H2x4JRRnq1E9LvY4ZgpWlvd1LzfRtYEQAdfTigQ+oF/3KMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061957;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
+	b=l0QRyBLJZJKOxzqDb7D97WEExPXy/CDorAF6RoXkPgtQSLuBzJN3w3fWSEZqcU1uBBMX
+	 JMHFT64PjzqXy8E6G0nJ9n7cU1o041MAfwlKlxp7aH4O9cjLATn++hIeB0x1nUCf+GcT5
+	 fr73z6mG8SPB0AyxENPXl1k1ORsH2aHaHlK4f+zuGSGe6jiaLxK2o+jvTm3jZd7GsmYKU
+	 QDMY1nTA7AZXk1O2vnin8VqAlPG4sKZITAgrDtIcaGoxoyA35y+71MJ9UJZEfQOsC7L4t
+	 7cvj7O8sbT6KJKtpp0cWYNtcNcbnmM0xRrjlLb/ZqKbqajg2gdGLsUUgyT9hT/WkSEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F+brs+B9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m63FF19E;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EF8606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78EF8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF095606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF095606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jUCBjhjC
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7358722f8f.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:05:32 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F+brs+B9;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m63FF19E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796061956;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
+	b=F+brs+B9tSnpn88NA68qzPTEMUlkMM3Rz+SdFTQhpvz3MRCR92910o4L+ah+2XrVwBi59F
+	qexpn8QLVvBIzB6lbkxSFx+r2reaeOjrFoHxaH7P0ZIrZ/jKxTdIYQqjtWR64cWcEPmWBi
+	KB3Yb8M3cbbWnqeqYZLrHK2vMde87Qg=
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-644-eUNC3fqQN4uU_trYyNoQcw-1; Mon, 30 Nov 2026 18:05:53 +0000
+X-MC-Unique: eUNC3fqQN4uU_trYyNoQcw-1
+X-Mimecast-MFC-AGG-ID: eUNC3fqQN4uU_trYyNoQcw_1796061953
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4fc2d32caso150208867b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:05:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796061953; cv=none;
+        d=google.com; s=arc-20260327;
+        b=a/Wca+pJ1U3WQh9V06XqGZp7sLNpNPQUOGbcpQLsjTNDm7MeCt3g8tm5+4Hn9iek9F
+         oLzOSN37YEWsow4Ntd7/LNbt0SDSUvNlqoox9hrLoEkT5EqgoXzHh2SZECCY2llSBuze
+         Gt96dTGvZCVhChmBCxhzESZPjH1ZcLNxP3+pT/TjAhqYacamK4ShmRkev0WLUPGjxcot
+         HfEfkoy/l1DvpiRaeDB44V9ElQCxM0oCpon4Wswbfk4xuiEP0//k37zqQlIXidpQSt+F
+         NM2AvDdFx6y8RGqRB2NcEwWJPJeddFOQ2DRLQwrVH1sPtB6fsR58XCdVprcKsy/CyK4a
+         BnhQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
+        fh=SNtyoQpQG/7wbFj3R6R345fZzNHC6gOKfcspHVqvGr8=;
+        b=F4+kC6WlF8ZO9xzHyugqbIe3A5N4MAjIgh6MPXC5tDI47RgthSwbgBB9X15jWeDNCq
+         +QE7ppQh4TkGWypw4NlwjAACh3bajTkftDRKtKGb+80HJLgvrrFQpyFzdwpdL+zfY6Ys
+         AeRkb0xuCOyIENva9pG2vGlkEzOcd17rIVItVXpyta0XlI+63bb2aXkwwd0mP8CbsQYj
+         QNSXUgTrfYiiwjWQWv75bJBMQbs4RuUdamvAGuCtn4Si+a5u0cvTYHl7fM2neXoXa7Zz
+         NIlynvs2K7UR8r0Tdwuh30XzcRkTqmCFPI5ei5T9GtnrqpySH+a8OiwSXtKvciy4wQZ6
+         q6Fg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796061931; x=1796666731; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
-        b=jUCBjhjCzM+oMfs/Q/zg3eb1kSnOiOttQN0qMvwVZZnHm6LF+H9RVSP2ZKqSo99aiC
-         FwM4EHTbxCzOaf0ZGFfgDAfi3RzFv/pVyAnbb8BWFfGXDJcxazoUfrEjUNr91Z/y/9LO
-         o1IAKeTZ7avtZFm9F4CyYOiBEOWaLf3Ea5wX8Mp5coF+1cKXzqYFR668pAyXKQJq64Lk
-         ghQ3fYVDRs+MoeKIaKPu60NW3TUTuMqG0or1dFbNicuSPJCqxXIUkw6n8heUxazNyTxA
-         5koCVM+QVSuD9C3biHso+J1Je8oV2kB7O5+360aIxfViaGTNXURmLRszYK7nx8QdyGJ8
-         05dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061931; x=1796666731;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796061953; x=1796666753; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+XbaaJGvsWcj4Zmz2rhDDNRFKDL2Pgu/C1YiixtK8Ws=;
-        b=LDpEqbHGXSLB7cbhrCzHjBwUmuvyR0v9Au3AmIidkSfIg7tZ9c6ZUY/6gv9kT3fzv+
-         MUZbssICHLtQzFw16b0PRrMqSm7oXi0Z1VcMJKhHkVasCmw1UUOaF+4pT2dGvFUXWbDJ
-         fN5cQ7l8iQUew7VCWcIxcCd3lVIfVRQPic4CW5iqj5UkGc+J5fxLIdxBpm69VPQZ5ZKe
-         kCAArvLwUAFrhlOtKd3aUNNmax4CL9gfjf263HjpDD+opBy7ZYk+LgcDnmouCca+45AU
-         GxvNgGeEEJ+SeJ3RngQoslLVMYiTE2bHgx+eYtiSojJHx20AgHZ4XVW4jYqQK/OYyCKA
-         e1ig==
-X-Forwarded-Encrypted: i=1; AL+hErFkYuPHc6UzwUpRCuN9oxyf1HHo8+/A6h2BYlbovGHIah5+MRcsLBT/VMWJFVbx7VC08weIzm7ztpNP07o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8LPElYus3GtVpHXSLJEq0WDU/wAyZT8SM/BpPrfvCRVExX99a
-	tAMU/+/DPd3BS0ZRYJgYRdDaBMouduD/ghtdnqwwiqgRcJH8uyeJNp1i
-X-Gm-Gg: AZFdTZdzTyBy9KLNjBUxNekJKCb469pWlWB3hBpN9ocCTH9A8Gi58WTD7ICl4g1d6c5
-	/NztjpQWO35PbkFKA8f7qr31jUHotccIIn8dfyY/ukSM2cZb+Ekumyayn4tgP6e3MKKJir4QDA4
-	Sa8U5gb8aNw9kyZInqXKh6m9/2pbApXvLHgOToL6ylWjh7LB0uq/IrACVsisEHP0Sq0wIleoaAz
-	5EB9D5+fhK8XioyOKbQqTQ5/2KIrieESI/de/eShr0KElhndzN9bXn8hmgouAuVnVyruQExly34
-	gyKTfhD3SkOK/+QYmaJ7mk2umHfWkEMTXvWq3PAFDFLrAbY0l5a5zmJBKiCCyhePf7TSJmrj0Cj
-	EAHqGBXfs3nl7px56AQHjpLBqbuG9gaPdOsYnvPgJMnAkcjJX/wWi4LoN78GjfYcKYV50tM/CcJ
-	Svkis/X3j63/ps48tnc8K5GZVnXvUy/F0ewLHtwlOaTfhSfDQI0GxglZQlr2FoSTy3VTj+aujWQ
-	hGxAfKCNbRbBbyEmeqN//DCkiel+vFLL65zz861oRhAPXKF52JcR3Ggztc2gEYmvevt3jjreJAf
-	FemoFrLS/r3HDbKyJyt8FEhAmM3BCLNVRvus0lPGWTFOpefSpxvd4uNJ7rdnONfMN63NNu1ytak
-	s+xsGn3bYUmPmYzHU
-X-Received: by 2002:a05:6000:2990:20b0:4aa:2afc:e63b with SMTP id ffacd0b85a97d-4abb400bb25mr51069272f8f.36.1796061930718;
-        Mon, 30 Nov 2026 10:05:30 -0800 (PST)
-Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b8e564e39asm30082997f8f.57.2026.11.30.10.05.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:05:30 -0800 (PST)
-Message-ID: <6b0dbaea.5aca4ead.21b531.be65@mx.google.com>
-X-Google-Original-Message-ID: <aw265iqLmnig_6Uu@Ansuel-XPS.>
-Date: Mon, 30 Nov 2026 19:05:26 +0100
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Brian Masney <masneyb@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Felix Fietkau <nbd@nbd.name>, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 8/8] clk: en7523: add support for Airoha AN7583 clock
-References: <20261130012507.660547-1-ansuelsmth@gmail.com>
- <20261130012507.660547-9-ansuelsmth@gmail.com>
- <179606185862.326272.7277880566063492121.b4-review@b4>
+        bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
+        b=m63FF19EgNBhDX2sAzX1u7V/+xbF0TvaQCQ64qmlyhdrhXpI9nS1P3SLchyLdvODGw
+         tVZfghIhzzj6V+DUNqsNb+kQ/qjrdr49ILPABID2WMkkj9Y39ovUAFo7J/ZqTdw7qem7
+         pR7FQbdCdN2UhHI2mVtMD/0ZG48dCLkjy/fpeEl0yjNbeYI3w3b9FLc9/J6aXQnWDjUR
+         CYVorF3x+mzV5EzstiTbJOgd/AdxKpQgArrT4PGzPzVMG1HIsfNTCsQYBedAky2kk+Fe
+         Tll7IZQygY/0v3MaZAEb9zcePCJQXbu1pE0U74Fb+oKgeWVswMun92XTyDguPX/s3bpC
+         KiBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796061953; x=1796666753;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
+        b=rMWL+JmiyyeAlzHu3e66cEUgXS9q3JiBXWfvhh9oVyGd1BNZcoGq8b5SNPGMnIRfNV
+         8IEpSYuY/nByFq7wtVXVU4odY7cu/ubBSJJjmKY1yR7glcCZfJWWevFyjZiER4JP6gTJ
+         KiogmZ8bbs6lxEbdzZNAdkm6cdT4o1hRKwDbRdRMMzLnkE0s64R6HxuPMluBVZHdSXKs
+         9doE58de7Fg2H/hXtZiqCZxY07aJwTrchCnC0aoYUnbvTj4PmnS05r3hMJXPEooR8q2k
+         fn9ev9/iEk0XzwiRzqaQUCg/qiG4SRZtMCc1RHY8D+QwJMOpN5VTJVFH3YPEb/ZYxd/n
+         02DQ==
+X-Forwarded-Encrypted: i=1; AL+hErEloXJ1pjuJi1llJCb09TEXLnS43j8c85po34KA3CfYLBVIlieTnul5goy+GBJv8KsD19XROqJtXhdNpMA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+W+Vc9478lH3Ilixcl6VDLEOIDaLZnAWaSDHF+/PiJbH79QFl9
+	9TK+ppcUMFQyYkQ5niEqwUcAqxizozqDsLBCcgjoYrMxthNxcEf15NxVhCtvu1ZmuKG4+ogjvdD
+	ew30OI4MUhJy/98A5wxcBLx2Y9h2uDD5gPkoZL5r1z0o2QbA6PnxLo29dyFC6mXKNu/nkUcbiTF
+	p8DWRx623j809AqEZcvfVYbv46tgt2T8Txn/dPQp5i
+X-Gm-Gg: AZFdTZeCWZXHi7zJpzblFmfOi+z0Ikw0tEwNxLjJ0L4i8l/rvQx/rKWQ85Z8WgpPShX
+	mflGOZNbsr4RWx+lDoT7rT7im5mnova3IWlh4c47bWbDTJSBBPAywoeX3Ctco85ZyNAF8+6rF1O
+	nhj2bxNZvT+0NbEswoBdfdmX7jguN4xugI881RgujzUwjvqYeTz7bkZBxx/2J+on/ZA8DCim9xn
+	GymC9PsygoDB9n9fyuS3dK7VsLOPzmw0CAxighXYn3D0g==
+X-Received: by 2002:a05:690c:4b8b:b0:8b5:6873:52d0 with SMTP id 00721157ae682-8b5687359bbmr80397097b3.78.1796061953027;
+        Mon, 30 Nov 2026 10:05:53 -0800 (PST)
+X-Received: by 2002:a05:690c:4b8b:b0:8b5:6873:52d0 with SMTP id
+ 00721157ae682-8b5687359bbmr80396687b3.78.1796061952601; Mon, 30 Nov 2026
+ 10:05:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,49 +122,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179606185862.326272.7277880566063492121.b4-review@b4>
+References: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+In-Reply-To: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Mon, 30 Nov 2026 19:05:41 +0100
+X-Gm-Features: Aa3M54pD_ONIs742EzqzjnMyazCNAMqauYh3xnkIvZVjoiDK7Pv54Clt0bzAksg
+Message-ID: <CAHc6FU4Fyg5qaNg6W_Hw53mq0-UfbZVrNg4t+2YokTbvjrFOSw@mail.gmail.com>
+Subject: Re: [PATCH 0/4] xattr: fix AT_FDCWD handling
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, =?UTF-8?Q?Christian_G=C3=B6ttsche?= <cgzones@googlemail.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 01:04:18PM -0500, Brian Masney wrote:
-> Hi Christian,
-> 
-> > Add support for Airoha AN7583 clock and reset.
-> > 
-> > Airoha AN7583 SoC have the same register address of EN7581 but implement
-> > different bits and additional base clocks. Also reset are different with
-> > the introduction of 2 dedicated MDIO line and drop of some reset lines.
-> > 
-> > Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
-> > ---
-> > +static int an7583_clk_hw_init(struct platform_device *pdev,
-> > +			      struct clk_hw_onecell_data *clk_data)
-> > +{
-> > +	struct en_clk_priv *priv = platform_get_drvdata(pdev);
-> > +	struct device *dev = &pdev->dev;
-> > +	struct regmap *map;
-> > +	void __iomem *base;
-> > +	u32 val;
-> > +	int ret;
-> > +
-> > +	map = syscon_regmap_lookup_by_phandle(dev->of_node, "airoha,chip-scu");
-> > +	if (IS_ERR(map))
-> > +		return PTR_ERR(map);
-> > +
-> > +	base = devm_platform_ioremap_resource(pdev, 0);
-> > +	if (IS_ERR(base))
-> > +		return PTR_ERR(base);
-> > +
-> > +	priv->base = base;
-> > +
-> > +	en7581_register_clocks(dev, clk_data, map, base);
-> 
-> The feedback from Sashiko is valid about the missing return check here.
-> I looked through the other commits and everything else looks good.
-> 
+On Mon, 30 Nov 2026 at 16:52, Christian Brauner <brauner@kernel.org> wrote:
+> Two bugs in the AT_FDCWD handling of the xattr system calls while
+> reviewing Andreas' patch that lets *xattrat() accept O_PATH file
+> descriptors (cf. [1]) surfaced. Both predate that patch:
+>
+> * fsetxattr() and fgetxattr() operate on the current working directory
+>   when passed AT_FDCWD instead of failing with EBADF. They're
+>   implemented on top of the *xattrat() helpers and since commit
+>   f520bed25d17 ("fs/xattr: Fix handling of AT_FDCWD in setxattrat(2) and
+>   getxattrat(2)") those resolve AT_FDCWD with an empty path to the
+>   current working directory. That's a regression since v6.15.
+>
+> * listxattrat() and removexattrat() fail with EBADF when called with
+>   AT_FDCWD, an empty path and AT_EMPTY_PATH while setxattrat() and
+>   getxattrat() operate on the current working directory. They never got
+>   the same fix.
+>
+> The f*xattr() system calls now resolve the file descriptor themselves
+> like fchmod() and fchown() do instead of going through the *xattrat()
+> helpers. That fixes the first bug and leaves the helpers to the path
+> based system calls. With this Andreas' patch doesn't need the
+> fd_maybe_raw class anymore as the helpers can simply use CLASS(fd_raw).
+> I've reworked it accordingly and it's the last patch in this series.
+>
+> The new selftest covers both bugs.
 
-Thanks for the quick feedback. I was waiting just that so send the last
-revision. I'm already on it and I will push in the next few minutes.
+Thanks, this is all looking good.
 
--- 
-	Ansuel
+Andreas
+
+> [1]: https://lore.kernel.org/20260722151023.1308069-1-agruenba@redhat.com
+>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+> Andreas Gruenbacher (1):
+>       xattrat: accept empty O_PATH file descriptors
+>
+> Christian Brauner (3):
+>       xattr: don't route f*xattr() through the *xattrat() helpers
+>       xattr: let listxattrat() and removexattrat() handle AT_FDCWD
+>       selftests/xattr: add AT_FDCWD tests
+>
+>  fs/xattr.c                                         |  73 +++++-
+>  .../testing/selftests/filesystems/xattr/.gitignore |   1 +
+>  tools/testing/selftests/filesystems/xattr/Makefile |   3 +-
+>  .../selftests/filesystems/xattr/xattr_fdcwd_test.c | 265 +++++++++++++++++++++
+>  4 files changed, 330 insertions(+), 12 deletions(-)
+> ---
+> base-commit: 4a3b05a191ed84099d4ffaff7d29f73f08d27408
+> change-id: 20261130-work-xattr-at_fdcwd-misc-7b6ba7c0bc79
+>
