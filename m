@@ -1,68 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053341;
-	b=2bAxGUvTRTkGcYmKboDWv3LMJvRFk0LkMWB/FpXMNDA0K89EDSkvJm2b5CR0A+9LT4do
-	 p9NcmTIc5YxOjI7EJRRplOhJq5fFgFAfBRfMTFh8uVDMgwNsehqPlNQ7A/oseqS4Qlkdb
-	 4y79kGoL3f+48aH/rve7qOTRB9qO2UWywmziPf0InnfVbUAOmDGZHo2baYlTxdHFMZMu7
-	 va3RayFfgVykCdXVjn/K1fFQL2wb4deEZCta2fo3o2bxgzfLpT7j+GcpCdMRkjmPaEq7E
-	 XMfNw3ofzy3xNJij49SMglJ8FRcJ9z9ywrpdEnF8XmogTGSa7Jx3bO2gkFP6BqFvJrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053341;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=qQFbDa8HJ7KZ7YR0o+mXv/Ij47FcI8iCp2qRvxzJbYU=;
-	b=yogv+lfD3/8Z6hnp4ZQ77OZknz1oIiHQ+Krq91kUrlUuque1dFnVDAEbUvglTT6XV4N9
-	 RwgS4BPF0C2rqL2cIs+rqKKQJFDnwx0hf+VGJ3jOD0neZHWqcjl9RU4/vaf2SaZrJNWtA
-	 Y9JptMhmUOxGzzMnblB+gE8p9FnPnt84x6x//57IJSc+rcZSBOBPVn6W7Ucrmx/VbjfCG
-	 w33TwsRElWAgQhIeWy+ZEbpvYwt6qOY0Ls9R6KWslvvUJ+ZFac3QUOhf8qB07sxS439/c
-	 W1fg6zq/3AfkMEcq/9DTsew+Y+SnuJaCLfgvVJqqzxNgGhkMcO4gcNa9DNdd1l9QDlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4AY4UeS;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053397;
+	b=epYZGu4Mtd9f8w1cCFC2nZ+oXDvgE0kxYWYyl1o74hEUpmK2aMsfym1IGH3gGlXfL3/8
+	 8JOzTgm7A4G5+oAKZkTZXk8Pfw6K9KVKWM1OLnifxyhIkiEPdyYNrVzm1slMpyPWMalZV
+	 MrgosD4wsxxpSn5O3K0uWfLC20k5XE3cpYBmbQZj/qjDsi94ZmIjBMg/Z3n15768PlxZl
+	 w36aIhWXS7JuaYtKxarSBJIqFK6yRm5MQETOAaVrfgZj/oo6Ouo8S4SA6q5vqz3XelJMA
+	 w+51i0O8ALHXnk01cFGeSL2MJOyZgcVFMdvtLOb0AJJiQxpHNquvAqhfS1TPJ7ydJeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053397;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
+	b=yHpu+6rHwZl9qI98umTeY/2zDcQU60A0iBiQKKAwlZ4xmZBKpyXJ0SufeureYF+D4uOt
+	 +j3BJ846iEx0DnsSJ9/sRu7ajceyM+pxPtTrC8Cd8oo+mtbbXqV0AcuiNebUe/00KvVyI
+	 6ibPRj1t6FkIPHZe2aaXQSgjU8GDqhEnEKou0SO3BLOaLsFChB/2pk3qG+Z1R9n+R9dXA
+	 N7i3kgYf/I/ur3Wd5qAGD031N25qygRj4vy5F8MLrsp4kf0uc43wU6H3RHSVLxAUkXDAJ
+	 2pu77hd2oz7mSHEgyZToWilgz4VsbfRMj61n+GQuhtbbBZaqU4I9oeSi3aUHzFZoBgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudfQ1iZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCA5606A320;
-	Mon, 30 Nov 2026 15:42:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBCA5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99944606A31C;
+	Mon, 30 Nov 2026 15:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b4AY4UeS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796053341; x=1827589341;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qQFbDa8HJ7KZ7YR0o+mXv/Ij47FcI8iCp2qRvxzJbYU=;
-  b=b4AY4UeSPd+apFxFAC+OnkZJDNvbnGbGsE//crKH14cpbZ78S2T2Dxif
-   hS35fu/fL2I9u9zpztND2V+yWBlV0gKABGpIBJXgFZ6/sqeDqJGLBsaiI
-   hnLi235BnqKqukCAikSuJslRXw2HeMkhv71BlzfuJYEeEdPkPjYhDNS4U
-   vHKhuBkTtttdSTJeo6L9uE8v8GBooTg+AD28nlvvPxqyLNSVaOzzrmQx+
-   sMyDGevDjRmPuDGLz+v+fWW7NV4FAN85gbyb5ySBj6934rXU9ZpBihlRW
-   JxOeALlRvZ6yqPEkC5l2X8ce8HhFEKOd+UVVBcOOhyJtoThRWUbaS1MAf
-   w==;
-X-CSE-ConnectionGUID: dMmvRsf/RameoYL/Fot0Fg==
-X-CSE-MsgGUID: 4cMevH9lR6iYQp/HtPGYfg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4803843"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4803843"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:42:20 -0800
-X-CSE-ConnectionGUID: Df2mQwxERH6rDNMqpbXOgw==
-X-CSE-MsgGUID: AzG2k+TPTtqb1GKYO5pErg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13268721"
-Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 07:42:20 -0800
-Message-ID: <1cc6e6dc-cef6-45bd-b53f-25e1bd282925@linux.intel.com>
-Date: Mon, 30 Nov 2026 07:42:19 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TudfQ1iZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796053397;
+	b=efg5lSwjvPxzUUV4tKjvut3IwgVmNIeiAo1kn7yO62dFjdFbkRFNzKLyTrwXmBqEZahh
+	 UDKPHubNa/JbHHzviHmnr13iyP7EzMqxVeFoDqfn7toH1AFfFMGK4aMLzR3g07hz0WDSq
+	 Mzm2rzeAb61IKEXIXoOz42HP4ntdtnxQc27DQNGdob9QxSk/3H2ZnWqI99LP5XrYY4R3Z
+	 RIiF3bX17KpDL9gm2PENErjeDK7RJ3qIs4l98HhL5v+v1JhYeqePJQfyky7Ajp08hSaHk
+	 UrVrBIidcp/K2Ku9yN4yFaQT+jjdiD1Rt+piI6Aknd7kNJd9pVpIc371uIzs13YEeEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796053397;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
+	b=DjQ7uhxJWzyq55z/pme+TyFe0fCSPr75nERtKreE/meB6FtOMBwpjYak9uoqsjLoHI9W
+	 e+M2FmaU/EWMjqFeGNfcjxrguBrjhgpJ8AExf15gaMbe+Yvma9yd4ckrwYSU989372jAa
+	 kqGjbGEzniHXUisQafveVHvcO1gha+nB/9ezk3wAsQOFwVzDVL4oULQaTjDSN05VQuguv
+	 WzLvDbgxHNsBSSl/dODuHOjXbxjfVTUnzZsdFQW9ZMRpypfz+/AfAnqytpYlGAKewoD6x
+	 0g7z9SEymoYKcEJOeVN6lkWaRM6OWjQ+Po+giZafTJu2pZYXgFD/mKiT5ttzp9GFVzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8389C1F00923;
+	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796053397;
+	bh=vMxuEiS8ztFqBiWiWyCLeSXOHLKcsIr0gALOZSgJ98w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=TudfQ1iZurgdFBSDTNFx4aGWirDIqkzp/1+bwL+9sR3nt2e5oGoMlTMAZLMPlACmz
+	 1rwCjwHuLSNVMHdqWMwXCK2W4qJJHWak8T3EX0c2hfFzrOqsVCcfA74We+ELOtf6ta
+	 NiWR8l9MOA4Rz6NqNEFG+AlQJxbmr1hIwN3RDfQWryq4oiG5n7ZSUCJlwcpQg2mKQl
+	 94aX3w5kBepLYEvCJiwoH8pGyw7h58lArGsZIcI7TxXIK94sv2wLXffXMTlY5tCCIE
+	 heVj9no0FKnfBd3bsbh1NPQddJ143PVa7Rrlbw8UDxXIg6biAF7NRLe6Kws5hv4zdq
+	 jbqX+tOokzGYQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1432C4E934;
+	Mon, 30 Nov 2026 15:43:06 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org
+Cc: hdegoede@redhat.com, sven@kernel.org, j@jannau.net, 
+ Thinh.Nguyen@synopsys.com, asahi@lists.linux.dev, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: [PATCH v3 2/2] usb: roles: serialize registered checks and
+ unregister under sw->lock
+Date: Mon, 30 Nov 2026 15:43:06 +0000
+Message-Id: <20261130154304.90482-3-iasnezhkov@gmail.com>
+In-Reply-To: <20261130154304.90482-1-iasnezhkov@gmail.com>
+References: <20261130154304.90482-1-iasnezhkov@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,113 +90,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "powercap: intel_rapl: Expose all package CPUs in
- PMU cpumask"
-To: Dennis Chen <dechen@redhat.com>, "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261106203115.237269-1-dechen@redhat.com>
-Content-Language: en-US
-From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-In-Reply-To: <20261106203115.237269-1-dechen@redhat.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796053384; l=3149;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=qXzjBP76llt9RP0PtElyV4OoBYbjVPNqnTxyLr5UEE0=;
+ b=AvrsZ9lSpDiEDOmnAmtoIOVGx1S6aFPX3m7nH+bg/+thjmi7C6tQsA6vR3FlnIxx5xtC9vjX+
+ Xpy+hEkyuBQBE8IUmylLHXd4wAtoasoOiR/5NrXpK5PsHNrm/Xi4Ge/
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+Reply-To: iasnezhkov@gmail.com
 Content-Transfer-Encoding: 7bit
 
+From: Ilia Snezhkov <iasnezhkov@gmail.com>
 
+usb_role_switch_set_role() and usb_role_switch_get_role() check
+sw->registered outside sw->lock, while usb_role_switch_unregister()
+clears sw->registered without acquiring sw->lock.
 
-On 11/6/26 12:31, Dennis Chen wrote:
-> Commit 525e0064f3d8 ("powercap: intel_rapl: Expose all package CPUs in
-> PMU cpumask") expanded cpumask to include all CPUs in the package.
-> Since perf opens an event for every CPU in cpumask, the value returned
-> for power/energy-pkg/ is roughly scaled by the number of CPUs.
-> 
-> On a single-socket 72-core DMR machine the reported value is roughly
-> 72x higher than when perf is restricted to reading from a single CPU:
-> 
-> $ perf stat -e power/energy-pkg/ -- sleep 1
->  Performance counter stats for 'system wide':
-> 
->           8,052.48 Joules power/energy-pkg/
-> 
->        1.010483558 seconds time elapsed
-> 
-> $ perf stat -C 5 -e power/energy-pkg/ -- sleep 1
-> 
->  Performance counter stats for 'CPU(s) 5':
-> 
->             112.15 Joules power/energy-pkg/
-> 
->        1.009685587 seconds time elapsed
-> 
-> Reverting this commit restores the expected behavior for perf.
-> 
-> Fixes: 525e0064f3d8 ("powercap: intel_rapl: Expose all package CPUs in PMU cpumask")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dennis Chen <dechen@redhat.com>
-> ---
+A consumer can observe sw->registered == true, be preempted before
+acquiring sw->lock, and still invoke sw->set() or sw->get() after
+usb_role_switch_unregister() has returned and the provider driver has
+torn down its state. Likewise, an in-flight callback already holding
+sw->lock is not drained before usb_role_switch_unregister() returns.
 
-Reviewed-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+Move the sw->registered check inside sw->lock in both
+usb_role_switch_set_role() and usb_role_switch_get_role(), clear
+sw->registered under sw->lock in usb_role_switch_unregister() so new
+callbacks are rejected and in-flight callbacks finish before teardown
+proceeds, and document the lock-ordering contract on
+usb_role_switch_unregister().
 
-> Changes in v2:
-> - Simply revert 525e0064f3d8 and don't add associated_cpus sysfs attr
-> 
->  drivers/powercap/intel_rapl_common.c | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/powercap/intel_rapl_common.c b/drivers/powercap/intel_rapl_common.c
-> index 70cab5f08bc6..f58649ff4f53 100644
-> --- a/drivers/powercap/intel_rapl_common.c
-> +++ b/drivers/powercap/intel_rapl_common.c
-> @@ -1139,21 +1139,23 @@ static struct rapl_pmu rapl_pmu;
->  
->  /* PMU helpers */
->  
-> -static void set_pmu_cpumask(struct rapl_package *rp, cpumask_var_t mask)
-> +static int get_pmu_cpu(struct rapl_package *rp)
->  {
->  	int cpu;
->  
->  	if (!rp->has_pmu)
-> -		return;
-> +		return nr_cpu_ids;
->  
->  	/* Only TPMI & MSR RAPL are supported for now */
->  	if (rp->priv->type != RAPL_IF_TPMI && rp->priv->type != RAPL_IF_MSR)
-> -		return;
-> +		return nr_cpu_ids;
->  
->  	/* TPMI/MSR RAPL uses any CPU in the package for PMU */
->  	for_each_online_cpu(cpu)
->  		if (topology_physical_package_id(cpu) == rp->id)
-> -			cpumask_set_cpu(cpu, mask);
-> +			return cpu;
-> +
-> +	return nr_cpu_ids;
->  }
->  
->  static bool is_rp_pmu_cpu(struct rapl_package *rp, int cpu)
-> @@ -1435,6 +1437,7 @@ static ssize_t cpumask_show(struct device *dev,
->  {
->  	struct rapl_package *rp;
->  	cpumask_var_t cpu_mask;
-> +	int cpu;
->  	int ret;
->  
->  	if (!alloc_cpumask_var(&cpu_mask, GFP_KERNEL))
-> @@ -1446,7 +1449,9 @@ static ssize_t cpumask_show(struct device *dev,
->  
->  	/* Choose a cpu for each RAPL Package */
->  	list_for_each_entry(rp, &rapl_packages, plist) {
-> -		set_pmu_cpumask(rp, cpu_mask);
-> +		cpu = get_pmu_cpu(rp);
-> +		if (cpu < nr_cpu_ids)
-> +			cpumask_set_cpu(cpu, cpu_mask);
->  	}
->  	cpus_read_unlock();
->  
+Fixes: b787a3e78175 ("usb: roles: don't get/set_role() when usb_role_switch is unregistered")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
+---
+Changes in v3:
+- Add Cc: stable@vger.kernel.org (per Heikki Krogerus).
+- Move the AI coding assistant note below ---.
 
+Found and drafted with an AI coding assistant.
+
+ drivers/usb/roles/class.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
+index edec139..ce23e95 100644
+--- a/drivers/usb/roles/class.c
++++ b/drivers/usb/roles/class.c
+@@ -79,10 +79,11 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+ 	if (IS_ERR_OR_NULL(sw))
+ 		return 0;
+ 
+-	if (!sw->registered)
+-		return -EOPNOTSUPP;
+-
+ 	mutex_lock(&sw->lock);
++	if (!sw->registered) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
+ 
+ 	ret = sw->set(sw, role);
+ 	if (!ret) {
+@@ -90,6 +91,7 @@ int usb_role_switch_set_role(struct usb_role_switch *sw, enum usb_role role)
+ 		kobject_uevent(&sw->dev.kobj, KOBJ_CHANGE);
+ 	}
+ 
++out:
+ 	mutex_unlock(&sw->lock);
+ 
+ 	return ret;
+@@ -105,18 +107,21 @@ EXPORT_SYMBOL_GPL(usb_role_switch_set_role);
+  */
+ enum usb_role usb_role_switch_get_role(struct usb_role_switch *sw)
+ {
+-	enum usb_role role;
++	enum usb_role role = USB_ROLE_NONE;
+ 
+-	if (IS_ERR_OR_NULL(sw) || !sw->registered)
++	if (IS_ERR_OR_NULL(sw))
+ 		return USB_ROLE_NONE;
+ 
+ 	mutex_lock(&sw->lock);
++	if (!sw->registered)
++		goto out;
+ 
+ 	if (sw->get)
+ 		role = sw->get(sw);
+ 	else
+ 		role = sw->role;
+ 
++out:
+ 	mutex_unlock(&sw->lock);
+ 
+ 	return role;
+@@ -418,12 +423,16 @@ EXPORT_SYMBOL_GPL(usb_role_switch_register);
+  * @sw: USB Role Switch
+  *
+  * Unregister switch that was registered with usb_role_switch_register().
++ * Callers must not hold locks acquired by the switch's ->set() or ->get()
++ * callbacks.
+  */
+ void usb_role_switch_unregister(struct usb_role_switch *sw)
+ {
+ 	if (IS_ERR_OR_NULL(sw))
+ 		return;
++	mutex_lock(&sw->lock);
+ 	sw->registered = false;
++	mutex_unlock(&sw->lock);
+ 	if (dev_fwnode(&sw->dev))
+ 		component_del(&sw->dev, &connector_ops);
+ 	device_unregister(&sw->dev);
 -- 
-Sathyanarayanan Kuppuswamy
-Linux Kernel Developer
+2.54.0 (Apple Git-157)
+
+
 
