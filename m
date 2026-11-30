@@ -1,101 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796056886;
-	b=PGF+JUafGYHtQ9cQT3FVftu4noQbKipnwKSLNVtSESEQENqNm7BSfKWN/fXsKjgwRv0D
-	 /BQRM+0OZJgdPyjEiTIHE/oPNUl9RyNaEFiCfq1S9i8ukHMRv1XJfguE/vZ7Ra7m5hs1H
-	 ETg9gG2K4VhuA9A2k57lv+GE1685hUQPuMJslDtOXKyagDix6rg+87VupWMtdXLd/UyiA
-	 cMzXLqcP7BLQ90Su+yD9bEqK0xmQf57iir6yJa2xX1qESrxG1ymEhRaK4LhfPtnKK4hhN
-	 rhBQC4PZdnhVeQJaGrxNkRt7MucpsTeYEHVEcSXo5AqYTpY3qlFXyZBDr7UhIZ93HFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
-	b=ROymxzimB00QxbCYfaA+ta0L6q870nQazCxTnUv67xQm9W5+N6g7YtZYuFD2j92KVwMZ
-	 LH+Yr4jNX0DJciiYdqe6RUdJ6BQx0LdK2Yfbqy7hcdSATzQ0ZeQghVfrn9xAQobSvmCes
-	 fjQNcR7qS0dud6evRfrepJxv6bV/7Rj9ffxFOgGSeNa12fy6BqcNfidyMVFBc1EELZcUV
-	 w8uEQlA1ezxnQXZd0q6HOj/Cd89nmTkBWdQLOJxvgjbCxPN2XTYdRiHcJbTshlnlAD8CU
-	 fEIupgo7fED4e2hDAgG1BJso7+UP+ohxtt+T8x7dMzGTJSHHa8WJijxZRaopv3zAjPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6yXbiTA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796056935;
+	b=I33gjza9hSZWXQYjiNQyiXjqJLebR+Hmwub/Q/rGwG6s0l6zl7TiEj2KISgPBuImXJD5
+	 0K2WCi0CP4Cg3U8K6YB5vv5HXrkIFMuTe6ujVboYRXKeSy56vx5QazkPjGGxJ58Vpqvpb
+	 QrRIkAL7owLGmiEHK8Uo4O7n+xab84izE+d08oojX7dDI9dWsba6SosJ6P8ViOq65MKxu
+	 +fzV9NUL3SKIa+DFJHIsPXJYJN1O83fwnZ2BY7uVW67wfGOdneCiZOtsoG2IfSK2A3v86
+	 ghvAR68kcEwisvPSou6hn/tFZ8PXdpHEsP5XSVz210fbgLaNnOjkkIr3hMeGLoRaacw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056935;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=T9cHGP4zV2ateAS3Poh1HCpzIAsL55WcbHb9FhQv4NA=;
+	b=HE0BA3JGK9cymgBlBPoFKrj/8+I/HjypAL+s0uM6ljOwcdlRYgksGCjRLD3oZrp0IpAM
+	 yTsgAEEtVBVvf4n+rBsZkh+blt8xCRxN5ARs0VNndtO7sgvG1jV37STgVJOnPbXtXVCYf
+	 9pAimWjA2RIxiGSDJDUhnPBXunUqkHloDCcw1jYWcmQWzOx92Bh2LKt6W2xRLN+gP/x8C
+	 4kJ2b9VRokqcf70y2djC7GapFq1cN2TA5lwmzcpJyDq6bpVjzFecx5hAEGdHmJoLx7dg/
+	 iFVbCiSiI6P6/G3hu7KIlW2lkulqdQzij8zM4HMuAvt/BRRLEgs6tpNjgzgUebZUQvw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=ctkPOKH6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tHpOb9N+;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19DA606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19DA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FEC606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FEC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u6yXbiTA
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6ddea4b8ec9so242016eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:41:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796056885; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j5UndJzESxu2pccFCF+55a6XJS9C3GbIot8Lv3W86QQg9GmpLXMYF9+e4iyPhcMJco
-         zSucvqZe7i5N4RV1jx94IHfAwrK/gNv7pjk4UBUla3OnROO8ILGt3gaBL9B+g6vx1Mwx
-         vJ+grE91Ms19cdpnx1vQemDCaC5L8OzW+lP7CEbWttk+yU+/aIrbozhaaRzz3WlwH+la
-         90DwW0vOkQ5cvCh2e/XkKJNK4cuJ38HThnmhgtOA/47nDnu8WURna1IKbb/YsdtfIeil
-         KEDlC58JPNfOIE5qh/K6J4hTXZ2pMeNI71rtin1uJ9Weynd0sR43Bl+4xYur5CvvVlSu
-         4WBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
-        fh=s29UVXCFKHCFaewLiImkWyN1bmruEKI5k/rupBZcrMM=;
-        b=jju2I8+kM8EFly4QDlhcTZ1mNSlXOrqjeu7kRXc1mt1SwQWTCuBU8sxSyeFzZJflG8
-         32MCa6ZbIXc7kaih/tvihfq3jHNmf5EKC1y8kuF7pGlGbSfoKrJIxGLvpA+2n1YeuGsU
-         0ytXMtKe/1Lo2SKrXJ/ER4765UTanLvckTtE8GNb7CQQlrVYTkSU/kd8dM3/y4hPMxxO
-         hLoauPbwkj1HFAEJltG3sSGC2/yrlbT97Wp71Pwl3783FmECo42Fpv5bUuKB921vJ4eo
-         9WllJVGk5itKM+eJkSJwQ1wtFfeip6w9r239ztHhj5E/Hb78ZqvWWmB+J+2t4UBL4YtR
-         MaJQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056885; x=1796661685; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
-        b=u6yXbiTAvjUNz7qyQaBaJx7dMOz+oXZdnTJX2nHJj/jGJWL8EjPUm7VM5bs0fcoz21
-         tC2nuKqqq+lN0jgSo0sTPLmx5U4MTGq3ZQOG25B5px3FJRdWBMkQzvJaEzr16sfuugfH
-         RxUQNc2uxV+fj6THtqNsJ16tM1fQA5q5wf1FQ2nd9DbnVyDV0MShFTgr6A67/uL4cOGr
-         56OLShanOtPW2p63ecWKxtksPr+a+6vL7pBpHxa2vMDf2XPyMYPqqOuBSzNL8ZCfC7dB
-         CmL9wsLJHxWkBvk1aVjlgWiyS0BrFn4zMyeQp/BT0wI4y/1bRwWie2LVi7DuTiHXWQtn
-         XcAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056885; x=1796661685;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mAYaU4LlNxNJFJvwypCiJcV8Ecps0yNI+S/NO3m2YRE=;
-        b=EFHvPWCSTANYn0nUAaYSyP1kyCUGgya9mciDC0c+XFwR10e2irbHAxRqrzbuRtYJSh
-         O7oGbJuAUwNeRIxqsGqU1dhmBzaAQZtCRHw3EwT1pG6u2Z1xLXm34kzwlYIystSt4Emo
-         6Zjav251D9/AjcskLkrE1iDJ30bj5xFONWIu0W47JNLDbg7QlhyUTSqkmwfbrx4kNXJo
-         LPF5fwtO4m0oHwn8EY16+lrn5MnN8uxwrhdZ2kgZSuFh1Ac1547R/DQr8hb+GTyVxmPo
-         9gDNt0gu82r0My+c387H7iR+MfCd/xYdpeGti35LRdfKs+sTHQCCjPRc8uHfCCdoaZpM
-         LI7g==
-X-Forwarded-Encrypted: i=1; AL+hErEKOov5ITpfrmnWk1RvY8qTO+zL9kad93mNcFWHf+Ov/no1KJFw/wSCa+DsWAbEtlVOoczDF19WJ9S7lQQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9sKD+0IBJCtx4Fm8peBzq5x02duSm1SYBHIvI2dTiYgeguMZNe
-	9hTrnU/2QhAKFuZS8sQSbnUdorn3esqUea1X/4duy9kyrSMuDRXyrWtMyN1hi/ZNthDpopsuWCL
-	o8TJLW+/Vd9mIFaoNfSR2Ud7I1ImspD8=
-X-Gm-Gg: AZFdTZc62x/T/f30CLMYdnxopPNcSIQl3iKcnNhNEtdZTrP4SMSoYcNlBdsv9o1pMjs
-	zTF9yLRJ326joSy6ceZ2iVIPcQmshmLx3x7fvOF914SmJIIWI6DAhu89FoGlbzQ6dAWb/LJAtJU
-	5gqOoiOc17FdmzfvnKu2OiZtjnbc/ekaKMy37IQatmj0znhJAcsfzcI7X06BT88fP7s0Q9XNQCD
-	+ncJhuXCJFt/l13B6y2YK3kT2fp8lLpWsSJEaJzX1UGq5NVdvkHEM8nehiFfJiDYWVjqRYVvVZ4
-	dhrZGvY/ySa5qvrPwrC5FpE7sXsn2TaKutCB5uJwmz70Yr/Am7TAGXTmiwnrgDzuObPJi5cfPKf
-	z3yfmG1TKRgoDQsg0ddYclxxz2GFBldpIbJvfLhUrZ2bXrlanWpFLP/AJn68YKAnOlzNrrSWGgH
-	9mfyJVhTBdupEzxwFymYlj2o9LwWFHvRuP0ZF2zfABnh3Fz+t25Xt8NBCu6Zw=
-X-Received: by 2002:a05:6820:a781:20b0:71a:ed80:f0 with SMTP id
- 006d021491bc7-71b393836f1mr29988570eaf.2.1796056884521; Mon, 30 Nov 2026
- 08:41:24 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=ctkPOKH6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=tHpOb9N+
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 297D07A02BC
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:42:14 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Mon, 30 Nov 2026 11:42:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796056933; x=1796143333; bh=T9cHGP4zV2ateAS3Poh1H
+	CpzIAsL55WcbHb9FhQv4NA=; b=ctkPOKH6pTFLnuuVMxN3Q9TbfiCGiGN4XH4X7
+	pmrBw2rgCw+r9RCg3yQqv/4rsPmnapNXGXZdm6sGGwdjxUHxMOgAZvMD8b68ouVn
+	Y/5XPS3kxRXKcPP8YVvP3cBXPFEl2lwuh5mInU9DgIkEpdOJfTa3cJokn6TVq0he
+	TxNz3vLEQnvTWz+DAjTwXjwQwLKWm0CRtoR5LQgJTBGj1zyt/vKWkEVUN9A/zKM9
+	ORkg75IMUYZCNoqtzsTPzrL9ylr0OG1AqCHvloInjYJsDg/ALhdGu8ykDcd4EZs9
+	E4sreEJk16w/4Lhewim9/gAL5ddP6zh7zHsdo3C9znZLO1teA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796056933; x=1796143333; bh=T9cHGP4zV2ateAS3Poh1HCpzIAsL55WcbHb
+	9FhQv4NA=; b=tHpOb9N+BiwopnCJ/RrX3YDl2cXlPFPCOYeNfqqGSiLlLe5BkTt
+	s5mk8HigMoHoJ8tOrhXlbdsSxnr8/nUqVoEFZuBTd2TMLNggy2/zfMf5t+jCJfJH
+	nG4XblLy1Jo5W4fYc/Cic24XB6Kc6pbrPn4faPz4HNwd2uF9yn1gSgJ6matbOLCr
+	KmZgXeXDRUlWhk+DpACjbTxsckSfWr/LnFFdqpEKxJuH2fzP6xQPacI4dyIRgycs
+	F31eOfXzI1VF/gIE2XHq2NppRIK2Hn1cbWhep8pg5ohsu5eq2f87VX4u2ehA7VB9
+	tfH2175FGint+q6DGis2jFWLCqtaZS3awqg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796056933; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:rOqWnPYRivw+GWqp1hIadXiHbLnjgI00qH5cW4ZSTsIqnFF
+	3cUdJRQIBSEPfokTaC9VYIPM1mDxzcBVnaD3BKVaIy+EmaloUJhQ6ZTxQ5K/t9Mz
+	RoqEcJO+HmT8DSbsDuqbJwRoyLlKPnKa4ntTTqIgehzF1waGX+VQP0dTM5xRF+nu
+	CBfw9572i0ESKTBWRzJTl3Ik4AB81/cRp3LT+Y6T63QawGkJv/rr8izPYV3q5ZYe
+	Bhq6ZNz4CftuKYQBVJwoL3mQuHDEaBnW6Vx9LCCuZkmE8uL4U2iVki9zMEn+zmZK
+	sYvOJib1JywAolCoj5CZ1gJU+EVuLwV+RAEI+mA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:G+068OU+YeZm2dW5p7MAYGMADz6rx1AjZ2AnOu60b/Q=:Ew9sXi0I1MPBi3LDGAtc7/5WF5e6IY64CoSSfsM8Jdk=;
+X-ME-Sender: <xms:ZKcNa39MKBHkXpo1l4x57rq8LiHNu0PYpbPTtL3TJz2R-6zefM-PvA>
+    <xme:ZKcNa0YaprhnZS2oAIri-B_XQGxntC27U9Gg9i_X0q515wK1b1Md8LTqGvgiXwDuk
+    v23VZEtNveokM4QHAjXPV9yi_6j8TkOuTC-XQvM_-nNx-JZgZ-Z5p9t>
+X-ME-Received: <xmr:ZKcNazPokA6R3aIJ7ZZ5zGwfuarkhacI5ueejjNE2K3Au4Ixt3GeDXknn8dQN2Ta>
+X-ME-Proxy-Cause: dmFkZTEALIrgoNKTY5MCYOWGGQPRtUXNH8Igb5ybK5pdMDTBVJgdWr/GKDSjK1vAO2BkZ4
+    EGrZTCGNUMC0b3poPrKNgW5eEphUHLFdhzNBr0i/5I8KU5pjl9OhFm8qULw8dLjuHqwNuO
+    PBRJCmQuQZW33q0nFtlHx7EWDl8d82rcDo8huAXNM7fIT7qCbmc96D1LOD28QfH1n3j7N1
+    xZiDPMpzWlz5TrXzbbJCp3jeIupySPcmA+R2Iw2pEk+oqmabgtTF0FfVa/T4kunSlgD9dY
+    TNBAzmnrgUpDfZ2H8QYh47grQ0oER1TeWMmq9cc71StJIKJsitT9O0/MlwJsC8e1HEgjMI
+    uJCOASDdKFlkz8hsYs50lSraCv1Ks8p4lP6U31L9wGbZoUWDFyxSq6EBjq2/ZfhfLUL82r
+    ezPUZhTSUposSk8srJnMpGWhQ2+6fs5/3XpfN28jNq41IIZiYslynYnjsUXMhCUJGZG/cE
+    62FkrLtXev6MEJ7BkBIlfDEFEl5O7N2y5WpTLhqnldN24BMkiHQLIQ0EWCFipTKffzcN9s
+    Xzpa6O4sQqCnBhVvebCZkwsWsqYgoY2Hw/bJFtGuOGPahK+dGGb4z+fJEqWGrVqSmHy6Nc
+    gt6amuzbz5wIP175bTgbkwGeYq5vsTYeh+HxohJQFGX6r2QiNTeu4ZFmRuQA
+X-ME-Proxy: <xmx:ZKcNa4APov8kQmUvczkAKYl9_G-u4TAffNzVHyyeyvWzELYnrrpebQ>
+    <xmx:ZKcNayL1xy_DUb9AAXSeAYBaN-2uQ7wkuDfNjRknpem-0OIqeW3jkQ>
+    <xmx:ZKcNa5PmIAQkJCQtUrEMAVbVq1PgbauT_zCTqqYpifQtq7RURtD-rQ>
+    <xmx:ZKcNa478Ou711VbKdZrRo7mMKciaIUZ7eLwN38gCAQ5rdtgkI1YB_Q>
+    <xmx:ZacNa-SHFfDX_--apTUz13-o98BBb1dtiV6XMfLIGuY2T-UxrNAp0Mf8>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 11:42:11 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: [PATCH] ksmbd: fail a rename that replaces a directory or a read-only file
+Date: Mon, 30 Nov 2026 10:42:04 -0600
+Message-ID: <20261130164204.2102440-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,232 +125,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <e6531502-2a60-48bb-b15c-a442b083fa62@gmail.com>
-In-Reply-To: <e6531502-2a60-48bb-b15c-a442b083fa62@gmail.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Mon, 30 Nov 2026 11:41:12 -0500
-X-Gm-Features: Aa3M54p5G28oDqw1NG66NwtK_A8BZ5LR3Tyc0fK4ltN7MmSDEiZwVPozJEUab2k
-Message-ID: <CADnq5_NPt_0zPPvDcp4xzTojc7CF2cz263hHbaZg1UMdwC6Gkw@mail.gmail.com>
-Subject: Re: [PATCH v5 2/3] drm/amd/display: unlock secondary tile on Apple
- 4K/5K iMac panels
-To: Richard Lane <richardlanedev@gmail.com>
-Cc: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, Alex Deucher <alexander.deucher@amd.com>, 
-	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
-	Rodrigo Siqueira <siqueira@igalia.com>, Mario Limonciello <mario.limonciello@amd.com>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Acked and applied.  Thanks!
+A rename with ReplaceIfExists onto an existing read-only file
+succeeds, and the read-only file is replaced. A rename of a directory
+onto an existing empty directory also succeeds, and the directory is
+replaced.
 
-Alex
+Fail a rename that would replace a directory or a file with the stored
+read-only attribute with STATUS_ACCESS_DENIED, as MS-FSA does. A rename
+of a file onto a directory, which failed with STATUS_INVALID_INFO_CLASS,
+and a rename onto a non-empty directory, which failed with
+STATUS_DIRECTORY_NOT_EMPTY, now also fail with STATUS_ACCESS_DENIED.
 
-On Mon, Nov 30, 2026 at 8:44=E2=80=AFAM Richard Lane <richardlanedev@gmail.=
-com> wrote:
->
-> Apple 21.5" 4K (iMac18,2, iMac19,2) and 27" 5K (iMac15,1, iMac17,1,
-> iMac18,3, Polaris-based iMac19,1) Retina iMacs expose their internal
-> panel as a 2x1 tiled display over an eDP root link and a secondary DP
-> link. At boot, the panel TCON operates in single-pipe mode and holds the
-> secondary DP link's HPD line low until unlocked via DPCD registers.
->
-> Enable native tiled detection and link training for DCE < 12 Apple 4K/5K
-> Retina iMac panels:
-> - Latch the root eDP link via DPCD 0x4F1 prior to reading its EDID in
->   dm_helpers_read_local_edid() on Apple hardware (DCE < 12) so the
->   TCON exposes its full DisplayID tile properties even when Apple and
->   OpenCore Legacy Patcher (OCLP) EFI folders are absent.
-> - Point the secondary DP dc_link to the root eDP dc_link
->   (apple_imac_peer) during EDID quirk matching on DCE < 12 iMac15,1
->   (AE01/02), iMac17,1 (AE05/06), iMac18,3 (AE11/12), iMac18,2/19,2
->   (AE19/1A), and Polaris-based iMac19,1 (AE25/26). Match both single
->   and tiled IDs while checking connector_signal =3D=3D SIGNAL_TYPE_EDP so
->   only the root link sets the peer. DCE >=3D 12 support for Vega-based
->   iMac19,1/19,2, iMacPro1,1, and iMac20,x is documented as TODO.
-> - Latch the secondary tile via DPCD 0x4F1  on the root eDP link when
->   probing the secondary link, allowing the secondary link to read its
->   EDID and populate DRM's DisplayID tile properties (has_tile,
->   tile_group, and tile_is_single_monitor).
-> - Write the 3-byte Boot Camp source table (0x04, 0x1d, 0x03) to DPCD
->   0x310 in dpcd_set_source_specific_data() to unlock the secondary tile.
-> - Unlatch both tiles (0x4F1) and clear DP_SOURCE_TABLE_REVISION (0x310)
->   and DP_EDP_CONFIGURATION_SET (0x10A) in amdgpu_dm_apple_imac_unlatch()
->   during dm_suspend() so the TCON returns to single-pipe mode for the
->   EFI boot screen across reboots.
->
-> Signed-off-by: Richard Lane <richardlanedev@gmail.com>
-> ---
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 19 ++++++++++
->  .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 35 +++++++++++++++++++
->  drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
->  .../drm/amd/display/dc/link/link_detection.c  |  5 +++
->  .../dc/link/protocols/link_dp_capability.c    |  4 +++
->  5 files changed, 64 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index 3d2201285888..6275a585593c 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> @@ -1610,6 +1610,23 @@ STATIC_IFN_KUNIT void dm_destroy_cached_state(stru=
-ct amdgpu_device *adev)
->  }
->  EXPORT_IF_KUNIT(dm_destroy_cached_state);
->
-> +static void amdgpu_dm_apple_imac_unlatch(struct dc *dc)
-> +{
-> +       const u8 zeros[3] =3D { 0 };
-> +
-> +       for (int i =3D 0; i < dc->link_count; i++) {
-> +               struct dc_link *link =3D dc->links[i];
-> +
-> +               if (link->apple_imac_peer) {
-> +                       core_link_write_dpcd(link, DP_SOURCE_TABLE_REVISI=
-ON, zeros, 3);
-> +                       core_link_write_dpcd(link, DP_EDP_CONFIGURATION_S=
-ET, zeros, 1);
-> +                       core_link_write_dpcd(link, 0x4F1, zeros, 1);
-> +                       core_link_write_dpcd(link->apple_imac_peer, 0x4F1=
-, zeros, 1);
-> +                       break;
-> +               }
-> +       }
-> +}
-> +
->  static int dm_suspend(struct amdgpu_ip_block *ip_block)
->  {
->         struct amdgpu_device *adev =3D ip_block->adev;
-> @@ -1677,6 +1694,8 @@ static int dm_suspend(struct amdgpu_ip_block *ip_bl=
-ock)
->
->         amdgpu_dm_hpd_rx_irq_work_suspend(dm);
->
-> +       amdgpu_dm_apple_imac_unlatch(dm->dc);
-> +
->         dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D3);
->
->         if (dm->dc->caps.ips_support && adev->in_s0ix)
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> index 6192c0f6086d..0863628c9d67 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> @@ -29,6 +29,7 @@
->  #include <linux/string.h>
->  #include <linux/acpi.h>
->  #include <linux/i2c.h>
-> +#include <linux/dmi.h>
->
->  #include <drm/drm_atomic.h>
->  #include <drm/drm_probe_helper.h>
-> @@ -173,6 +174,31 @@ STATIC_IFN_KUNIT void apply_edid_quirks(struct dc_li=
-nk *link, struct edid *edid,
->                 drm_dbg_driver(dev, "Force FreeSync min to 60 Hz on panel=
- id %X\n", panel_id);
->                 edid_caps->panel_patch.force_freesync_min_hz =3D 60;
->                 break;
-> +       /*
-> +        * Workaround for Apple 21.5" 4K and 27" 5K iMac 2x1 tiled panels
-> +        * (eDP root + secondary DP). Point secondary->apple_imac_peer to=
- root
-> +        * so detection/suspend can latch/unlatch the TCON via DPCD; matc=
-h both
-> +        * single/tiled IDs and gate on eDP so only root sets the peer.
-> +        * IDs (Single/Tiled): iMac15,1 (AE01/02), iMac17,1 (AE05/06),
-> +        * iMac18,3 (AE11/12), iMac18,2/19,2 (AE19/1A), iMac19,1 (AE25/26=
-);
-> +        * TODO (DCE >=3D 12): iMac19,1/19,2 Vega, iMacPro1,1 (AE1D/1E),
-> +        * iMac20,x (AE31/32, AE35/36).
-> +        */
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE01):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE02):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE05):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE06):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE11):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE12):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE19):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE1A):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE25):
-> +       case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE26):
-> +               if (link->connector_signal =3D=3D SIGNAL_TYPE_EDP &&
-> +                   link->ctx->dce_version < DCE_VERSION_12_0 &&
-> +                   (link->link_index ^ 1) < link->dc->link_count)
-> +                       link->dc->links[link->link_index ^ 1]->apple_imac=
-_peer =3D link;
-> +               break;
->         default:
->                 return;
->         }
-> @@ -1299,6 +1325,15 @@ enum dc_edid_status dm_helpers_read_local_edid(
->         if (link->dc->hwss.prepare_ddc)
->                 link->dc->hwss.prepare_ddc(link);
->
-> +       if (link->connector_signal =3D=3D SIGNAL_TYPE_EDP &&
-> +           link->ctx->dce_version < DCE_VERSION_12_0 &&
-> +           dmi_match(DMI_SYS_VENDOR, "Apple Inc.")) {
-> +               const char *product =3D dmi_get_system_info(DMI_PRODUCT_N=
-AME);
-> +
-> +               if (product && str_has_prefix(product, "iMac"))
-> +                       dm_helpers_dp_write_dpcd(ctx, link, 0x4F1, &(cons=
-t uint8_t){1}, 1);
-> +       }
-> +
->         dm_helpers_wait_for_edid_ready(link, ddc);
->
->         /* some dongles read edid incorrectly the first time,
-> diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/di=
-splay/dc/dc.h
-> index 8471dcfe24fd..bd3857267331 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dc.h
-> +++ b/drivers/gpu/drm/amd/display/dc/dc.h
-> @@ -2018,6 +2018,7 @@ struct dc_scratch_space {
->         bool skip_implict_edp_power_control;
->         bool forced_psr_active;
->         enum backlight_control_type backlight_control_type;
-> +       struct dc_link *apple_imac_peer;
->  };
->
->  struct dc {
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drive=
-rs/gpu/drm/amd/display/dc/link/link_detection.c
-> index 5b257f003f13..e89664b97419 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-> @@ -1651,6 +1651,11 @@ bool link_detect_connection_type(struct dc_link *l=
-ink, enum dc_connection_type *
->                 }
->         }
->
-> +       if (*type =3D=3D dc_connection_none && link->apple_imac_peer) {
-> +               core_link_write_dpcd(link->apple_imac_peer, 0x4F1, &(cons=
-t uint8_t){1}, 1);
-> +               *type =3D dc_connection_single;
-> +       }
-> +
->         return true;
->  }
->
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capabi=
-lity.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-> index c487c5b87dfd..74954702c5a9 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-> @@ -1496,6 +1496,10 @@ void dpcd_set_source_specific_data(struct dc_link =
-*link)
->                                 link->dc->vendor_signature.data.raw,
->                                 sizeof(link->dc->vendor_signature.data.ra=
-w));
->         }
-> +
-> +       if (link->apple_imac_peer)
-> +               core_link_write_dpcd(link, DP_SOURCE_TABLE_REVISION,
-> +                                    (const uint8_t[]){0x04, 0x1d, 0x03},=
- 3);
->  }
->
->  void dpcd_write_cable_id_to_dprx(struct dc_link *link)
-> --
-> 2.55.0
+A POSIX rename keeps the POSIX behavior. On a share that does not store
+DOS attributes, the read-only attribute is not checked.
+
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
+sent each changed rename and the ones that are not meant to change,
+POSIX renames among them, to the base and to the patched server. Each
+changed rename got STATUS_ACCESS_DENIED and left both names as they
+were. The others gave the same results as on the base. smbtorture gives
+the same results as on the base, and KASAN reported nothing.
+
+The check reads the stored attributes of the target with the caller's
+credentials. If the caller cannot read the target file, that read fails
+and the read-only attribute is not checked. The rename then replaces
+the target, as on the base. ksmbd also reports such a file to that
+caller without the read-only attribute.
+
+This patch was developed with LLM assistance.
+
+ fs/smb/server/vfs.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/fs/smb/server/vfs.c b/fs/smb/server/vfs.c
+index 35d449ee3dae..bcabb6515f0f 100644
+--- a/fs/smb/server/vfs.c
++++ b/fs/smb/server/vfs.c
+@@ -762,6 +762,19 @@ int ksmbd_vfs_check_rename_share(struct ksmbd_work *work,
+ 	return err;
+ }
+ 
++/* Whether the DOS attributes stored for a file include read-only */
++static bool ksmbd_vfs_is_readonly(struct ksmbd_work *work,
++				  const struct mnt_idmap *idmap,
++				  struct dentry *dentry)
++{
++	struct xattr_dos_attrib da;
++
++	return test_share_config_flag(work->tcon->share_conf,
++				      KSMBD_SHARE_FLAG_STORE_DOS_ATTRS) &&
++	       ksmbd_vfs_get_dos_attrib_xattr(idmap, dentry, &da) > 0 &&
++	       da.attr & FILE_ATTRIBUTE_READONLY;
++}
++
+ int ksmbd_vfs_rename(struct ksmbd_work *work, struct ksmbd_file *old_fp,
+ 			     char *newname, int flags)
+ {
+@@ -820,6 +833,20 @@ int ksmbd_vfs_rename(struct ksmbd_work *work, struct ksmbd_file *old_fp,
+ 		goto out3;
+ 	}
+ 
++	/*
++	 * An overwrite rename does not replace a directory or a read-only
++	 * file. A POSIX rename follows the POSIX rules instead.
++	 */
++	if (!old_fp->is_posix_ctxt &&
++	    !(flags & (RENAME_NOREPLACE | RENAME_EXCHANGE)) &&
++	    d_inode(rd.new_dentry) &&
++	    d_inode(rd.new_dentry) != d_inode(old_child) &&
++	    (d_is_dir(rd.new_dentry) ||
++	     ksmbd_vfs_is_readonly(work, rd.mnt_idmap, rd.new_dentry))) {
++		err = -EACCES;
++		goto out3;
++	}
++
+ 	err = ksmbd_vfs_check_rename_share(work, old_path);
+ 	if (err)
+ 		goto out3;
+
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+-- 
+2.47.3
+
