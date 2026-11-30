@@ -1,84 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007127;
-	b=X8X8AQwPx1ydLbB9VqfDfiNkk5PSwylnfhEYNIxsSUC7uSgfihqM8L0r2HPym5MMgMnE
-	 JkbtEU2QeMtSLUvUFCkrzc5tiybQPl2zgVuylLQXxJaSgmx0z0cYq46GrKxTQPZYSg620
-	 h9BsqifGfuFyYgjeCxvk4pS9UK82G76UQO7i6QiQACbkB7WdtBQgSlRk2KuKNuBOsn4oc
-	 +iUM92w1FdcNQdowWS+8C7darDjNYK5h5pDs4rodQHlwPAZwO27qtuYKMCWOAgXDTSwvT
-	 iRPeaVmMOeavVzt9ha71o/m4b/gHNorRqqfxhzW0cx2JiHZMZ6alxMKON1IHKUWa+AQ==
+	t=1796007183;
+	b=rorZZXeHJYEskPEI5Xn+9jX/9lFvQdhWMeHKwfXN8zwzC4qhQsZH61SfOIMIsAnspLYQ
+	 ZPvB6xBpqKB21wqBJHS6Pt8n1Tls16Wfs2TxHQFdFbDvoygojepgc7rqlYW8iYiZmFuLU
+	 qYYMGluXQPn71Voidz8vVsXkIV26fDeBCbQVchdwg6h3HYWgmGE+iFnXQWjB7Y/uYnhKM
+	 m+QBnY2Te0XidfetRfCUoKm64oHXRUwrSOQ/qFIWO62pVSLOqwj/wNh4tCvI130YN/EiQ
+	 ulIHN7aiTvZ0PcboV6CfUWnFX+zs5Ef25tHaT5XtEfvw37OS+4NIXKP4O7bup/+4vbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007127;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LCYwV2UZY94fogJKsEGUwRYwzPHHcWizjMco9U4N2JA=;
-	b=oVBM2Yl87sKpvpoixwtHXt82t6ZHyOA6mY3kQkBvh1ozRk7qYv4b+QdatqNZsanF9mCh
-	 j2GniDSbHNqgx+HgFAIIZJO7cqGPH2iLN473Yv+7U+a+AkAtYGWZ6BA8erc5VBhFZm3fo
-	 SMCGGyUBRKtTqGgc0P5PgVgesi/T8gKpo7R37szKR5JV9tziITtDLun9z9knbDehpNOuC
-	 onL1Z231qqYtBi7o8Ffu9qzBKqLYwUWD8L/+Cout6THO32yEyXWw3uWIRffKxVupnlNq9
-	 XC7qOsSeu74/CPq9m09qxmpYj1rqVAxRzPRPJ7PR+8AcShq3SyZXzWXJDRgXdJZxgeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007183;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=Ut6hL5nuEoTyRT0XpAVQy5g8zQbmNK13aS+5H49uzRs=;
+	b=K1D+91cpmnKkCM8rH4SEZvwvveFsCehxEYm103unEwVADZxnaCGl/JDn9xFklDX8+MK0
+	 T3JzkDmbqyQZjKkF641MfamOQ6G04MULdsQf53L7HY+8uwKT4OqxXn+FLfI+TXH6K+Xap
+	 ZxAN9GlODD+8N9tZUpBGFPb295i/XfxCmnNHt2WTy9nTYxM0ky1exHBV+Ftv0q2z3UF1Y
+	 cUxzpxu5HD/1vMwqZ510Ty6A1lVyBajLUscO4L9d1hVX6v7tazo7ECLy7Ff/agQWUV4G5
+	 I3CcNg3D/d19ZvwawbsvDiMI7OvN/+xjdpHKDm/339OGScm8Bwv8+BsZ3YbhNGAcCjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NaderJnT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE098606A327;
-	Mon, 30 Nov 2026 02:52:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NaderJnT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04A3B1F0089A;
-	Mon, 30 Nov 2026 02:52:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007127;
-	bh=LCYwV2UZY94fogJKsEGUwRYwzPHHcWizjMco9U4N2JA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=NaderJnT+1r8YxsOLT+tIXmHVGbp4tykE9eGBZqSHjzPtNTuDl3SL8rVejtwjHsF/
-	 KdCHqeGX3Q2XxarV2NnfFHVHkGJLBMr3syaUtSGGhCEhx8tJN2EMwkLqTSTwT5v9/9
-	 +kRP2IhnV6bz+XWW1k2JoBP+YbEy0DpQm9p5B2y8=
-Date: Sun, 29 Nov 2026 18:52:04 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz
- <mike.kravetz@oracle.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh
- Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Dave Airlie <airlied@redhat.com>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, Mike
- Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, Dave McCracken
- <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke
- <agl@us.ibm.com>, Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel
- <riel@surriel.com>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn
- <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, James Houghton
- <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan
- <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato
- <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan
- <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim
- <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, Matthew
- Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Wanpeng Li
- <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, Kenneth W
- Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal
- Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>, Joern Engel
- <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Michal
- Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V"
- <aneesh.kumar@linux.vnet.ibm.com>, KAMEZAWA Hiroyuki
- <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov"
- <kirill@shutemov.name>, Sasha Levin <sasha.levin@oracle.com>, Guillaume
- Morin <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
- linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton
- <akpm@osdl.org>, linux-doc@vger.kernel.org, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
-Message-Id: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B253606A31C;
+	Mon, 30 Nov 2026 02:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B253606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: esmtpgz15t1796007163t6922b31d
+X-QQ-Originating-IP: MjVfQU8j18S87NpgdtNnHUoVGq+bZJ/AqyJYXCMXAq8=
+Received: from kylinsec-189.localdomain ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 10:52:41 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 7170389541724438144
+From: Hu Xinyao <huxinyao@kylinsec.com.cn>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf/core: Drop css reference on error in
+ perf_cgroup_connect()
+Date: Mon, 30 Nov 2026 11:52:38 +0900
+Message-ID: <AE58C99DB2691EBB+1796007158.199052-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,43 +63,62 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: git-send-email-compatible/1.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: MhOKvsv6t0fk/AeSzEQhGER4k9WVj+FB0fX85wi75gRvtNvzwAbj/7QK
+	ia8E6VOIHZikEH64JZhEgxeO1a1DYREuOW3Td2L0Hxgrh/GuR/kakiy6L85Hr+cIDs0uuct
+	Fev7o9dO8/w+y+btcMnepBBPLGsc4RHq3M1DMdhMxUOyUrPqwVuxbo9+YXb7IufWLCM4GHN
+	xsmMESb0muWmyXpVJ2yxUeS7/UALYiyRlKlUgQlASsjcSoJ5ocN8q6CeDydBLIlQgF6wdM/
+	E8uVElwhXs78lzAIju8SLyE170NLvY8q8dZ8WNEFlOfUttLBEPJE6uVNLuKvYK1lxnNMLv1
+	KzMZQfnGFO46ZKQlJMVvD/O1Zjd92/0RNnYaIC1PPTwKkCfDugFrk60UDeTQ7vOg7NshpUc
+	FtwUOf4sbhXqpXAytewQi0Dz2qLS4F/3ZyVXhipyRvZOuOJIltEF9RGL6NalM8PCI942Vhs
+	QVB6QtAHCImV657FBXrnPniWHcNRkutLaoLxrORCq1E1Am4Ik4OXlcKNMD1CxYTpLbiDZZb
+	TfF+7goVOH7Bvjf3In6pzga+dnH0nytFHwhdoXlonCDbnN+f90gEESS61zlUohAn/AMopkE
+	GwpenWl++ddrO8Dl8CKxw6z9desia2kfK/cfP2DQnvfG+GGTShzRjVb0FybDxwFteZqc3Hr
+	91TDSHQAkKDs3zIFlokD8Y4jpACHiF6MVE23U4sEMZlNKwvYrZxwDfqAn0wM+5mYTp4tjNM
+	q9lQHTfNmT8l/78Zk6K4wjaojFR5n+QK1l5VQGaOoVn4yPxJao43pChnkL2v1QfJG3RIiCF
+	QxTaBsrDNaFGbFNVhzxyV7t9OHthJz/7OJHc9TVKDO/zs/hqHY9bswErSE3W1ZU6ch1hAs+
+	TjsSTiTn9qtqx6kXGaFJMfdrlcvfQH03nvfp1IJo76xZmKbAYehhB5s5V2d4y3in4pVjV5u
+	zW30BFnU6ydkFeBXnBzGzSsksg6zsV6vBTsOyEPpE2MfA3YIRaTyJx3YapDm/+Kp9KMDpGA
+	ZT42tuaORZJQBgyg+WQsmiSe1N/SMyprUHVzOUPnk1m0hRdlxKmYvaqfu7wJmeRDj5mG3dG
+	DQFitQ+mCaK
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
+perf_cgroup_connect() acquires a reference to css via
+css_tryget_online_from_dir(), then calls perf_cgroup_ensure_storage().
+If storage allocation fails, it returns early without dropping the
+reference before event->cgrp is assigned, leaking the css refcount.
 
-> Hi,
-> 
-> some more hugetlb fixes,
+Call css_put(css) on the error path.
 
-What's a "fix"?
+Fixes: c2283c9368d4 ("perf/cgroup: Grow per perf_cpu_context heap storage")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
+---
+ kernel/events/core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> this time not as horrible and confusing stuff as
-> last time:
-> 
->  - Patch #1: a hotfix for v7.4
->  - Patch #2 - #18: a bunch of non-urgent fixes
->  - Patch #19 - #20: two related improvements
->  - Patch #21: an RFC for a hugetlb cgroup fix
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919..f8bf014 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -1148,8 +1148,10 @@ static inline int perf_cgroup_connect(int fd, struct perf_event *event,
+ 		return PTR_ERR(css);
+ 
+ 	ret = perf_cgroup_ensure_storage(event, css);
+-	if (ret)
++	if (ret) {
++		css_put(css);
+ 		return ret;
++	}
+ 
+ 	cgrp = container_of(css, struct perf_cgroup, css);
+ 	event->cgrp = cgrp;
+-- 
+2.43.0
 
-I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
-next-merge-window thing.
-
-> I think patch #21 is the right thing to do, but I am not really a cgroup
-> expert.
-
-I added a note-to-self to ping cgroup peeps.
-
-> Patch #19 deserves a closer look from our VMA locking experts :)
-
-you know who you are.  Added a note for this also.
-
-> Patch #1 should go into v7.4, the rest can wait for the next merge
-> window.
-> 
-> Tested with hugetlb selftests and some targeted tests that reproduce
-> some of these issues.
-
-Slurped, thanks.  I suppressed the 1200 emails this would have
-produced!
