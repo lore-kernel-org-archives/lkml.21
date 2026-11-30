@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007345;
-	b=I11yXqrG1xQmxe2Z0+1dZgywI8l2wS9lXN8jvK/qABmuca4zGc3+mnC2VOl4JNdJZtZf
-	 lnLftkaD4ny2esdP/tFNpzCQneEUEW+ZHuuVQBofVk+YwVKXHVkMHLydJdwd60mcHDf8k
-	 O8OgcEm/PPBtFgQwwW5AuEZhAzPw04mzELdid+wcjnlILAR9tNAmg5MyLZAAs4nYrw2ga
-	 l/O4v7A4ov8gI8vSIpY0c60DJNsDTtaaj4h6A7mOCwROAEYrQKvcCI07uIRMxu9EOYAPO
-	 xKeJSmtMBfnyEpBgFrMuGj0Huae3atDRRe/qIPT/OLzNQEEDd2AtWHL6Hk5cXWbSCOw==
+	t=1796007375;
+	b=KQ+EVDT634o8P2NgHYXmbu8jiuxg0DkzYbDXSTPpu9OM9ds3YNhumj+Pnws73NeT+2SN
+	 RoRIzd/IX7sgYOW/3Xgo++Zu2ZQr06kzNvs6DZX+A+a6Jc1i/y4HeXpfABEjyqEfH+LCU
+	 GLozFMuYqbuJwuDAxWcWIH8WcWzQfJz2npCXJVI5p6kOl+YNYLfAxhE+Q2bn8KDIYm7J4
+	 etjjqOAhjjEfHj7wHuB77QuxUyH2jXRigpavvoZnwwFei2OB0Igjj6nHJNJipWd+lPcXj
+	 1+sCMEhFtpmSV3/a+6lWcnwjIvddHmSoPGgraH3yUuYHI1+a/YTeReEz/Q8ZvHOFiUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007375;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=ly7nqmRso0G1xi2JW39KrU/A2VdPDbqA2xrGrMdMEZ0=;
-	b=OhJY4h9AtH2Yl2UjcXBlL4vlUE8JKC3t2bdAkQ5rK5I3aoWqHYjoYj8yuOXJlKaBLorn
-	 mnHr7+Fxd4x8wvw9KmjmvJNoQKedwe3ygvRciuXdPQhKm/PQR9cWz0DExrPyUH6SdrGYB
-	 U7AV2EtUuFrMNY7ehOny4yo+rQ4/jyLMoBBaXzFNM9jDZXUwH99w/UqDH/Azn8X4dMZQL
-	 bbw/pXjcVhn2wono8oDuBTjveSHtbRgImAWf1EzQ8nUKwRjCSaeiOxoA3dhTa6J5Ql/iG
-	 YXSXdQblRA+R/ZdfJhQS1MuuxFAbU+AyGLUfhCOKfUA6ibYBU2Qlrum1MhZHmoWJW2Q==
+	bh=Fym/No24JiFgH8QbSs+98eU+NJfbNau7TRdHkftkvzA=;
+	b=we/FUetZkibQiInXDku+auKO2fkf34MMK69ilvSzc6A+Ky5mhPuQS9NCHBFBFQtoj/gO
+	 yzIoqix5hnP+7km36hp7v3vRWTNCTl5Hckyoyte/NR2r0JssUPtYiFI0b6oN9F41ndLEI
+	 elvtJEZ17X0/Knao/HuHjsqY2WsT+88BI8Vswi12935inSS/rPF07SgN0/ewZ4f+E3MLZ
+	 8JWCBVGMsNFTmKZim/FWcWzWiGSVpkdn1tUSWHWBeI9Clt2SDr85qGWzyv+0/e+m+ifF6
+	 CnenqF676iOwKe0Fatuafk46M1cGdtUTfjDLRojIld8fL8jsxUO9ObUrCOzLQn5pm5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinsec.com.cn;
 	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CD0606A31C;
-	Mon, 30 Nov 2026 02:55:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CD0606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A26B606A31C;
+	Mon, 30 Nov 2026 02:56:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A26B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpsz7t1796007336tba33a015
-X-QQ-Originating-IP: 2U4ULgQP06xuUUSt5ZT55cy0zK+i/XzvDIeYJZIf/YM=
+X-QQ-mid: esmtpgz13t1796007362tdade6d67
+X-QQ-Originating-IP: SnQFhlXZiEN4mSNuPdHXjepfzdmTN4nhmHnXUHPFAqQ=
 Received: from kylinsec-189.localdomain ( [175.0.188.152])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 30 Nov 2026 10:55:34 +0800 (CST)
+	id ; Mon, 30 Nov 2026 10:55:59 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1848598217170501387
+X-BIZMAIL-ID: 5396362912099497669
 From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Cc: Stanislav Fomichev <sdf@fomichev.me>,
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
 	David S. Miller <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
 	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] xsk: Fix locked_vm leak on partial pin in
- xdp_umem_pin_pages()
-Date: Mon, 30 Nov 2026 11:55:32 +0900
-Message-ID: <7E0188A1F2D2B61B+1796007332.199083-1-huxinyao@kylinsec.com.cn>
+Subject: [PATCH] netfilter: nft_set_rbtree: clear stale rbe_end on unexpired
+ start element
+Date: Mon, 30 Nov 2026 11:55:58 +0900
+Message-ID: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,71 +69,61 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailer: git-send-email-compatible/1.0
 X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: OPZaYMzr2GThUey17AX9Q9cNjMGPlpGhQIqySvryzwoDv6UMcPSGPWA6
-	FL12fIV1mUg0oDYp+3ZcbbuzXCPHNWoVDZJzrFpvI1aysrcJw2ulYEYj6tZKDO+iNlcsh/F
-	sApjt49RG7D6N7Wz5coCFC8kKXeWAMrM5rgM8uDP99QaFijTgnhFnVSOs2Hct2Mo/+mgRp6
-	wn4vdeDvZB6m3y1NxIAkKmIBctul6N2wK4HOTm46mjxnxfwycjVsTrQbuDXa+yn0+8E+miB
-	1iRda3PDuRRBmM4lfLBotGfcybUImmLtBGT1Mv57tO/SzgVv/qzq3uqu9KeTJNPQcTDqd+K
-	ZnrZI8okl2DY1frweqS0CrncAGc9s7+GhM66cdASQrwVxt3Cnu0zv2iGTgSZHP+7sev7Nwt
-	1iW6jb//w8HRFe6nbB+bx2Y/fx9pcmnAULUXNzIVgJKmWv7xezaGk3gGd+ajgM2Q5t3hppP
-	1hHmOL4eVzjs4/SjPUAEk5uKZEdhfzYXXGaOw1ABbMs7cigVofWyNZeBv8SX48Zu8ze2eSq
-	+1GkAU0ZI9OvmR+s9BWmn/efiO8Hj7fI1JHB136fDUZ+r+c1OjJjMrs+kr8EnSn8llBLXDf
-	1N684sRAFe8fpMTMtJReBYep8MDMz0ha3qDLxG6Edtfqz2AyMvbXojLB/JbpmSbHjMB+dch
-	UG/PXwq+nf4pBMY/+WtKwnvXeZpzEsgziTTQkbImzUJXwgv2InvYPS8hz+XR9hx7hWbcHKy
-	GrQE1q+PZDxL0GEw/qhIBRVGfKshUZusLTkkNJdEF4D7s7DlNJcoTvsqZdbYPMxnAojVYRG
-	x2O7xLM8E5iPcqIwkFTxq52fdRQdQbfFpLwV85gLuWuJIa0oF2xOmRkGSga1ApHFyZulwfJ
-	zlXZwteyfPV19jOdFyLLyaTeJ7O53Ggx77L1VPDrQpf+HwRL8m5pxqV9eEz2X7vHE2I6Be2
-	k8EtuWcLa0u7xfrH1iB8EUzkRX+giBlUS1JuXecI0S6ascpLOyGEjLD1VCxjX6qv/0CQl9N
-	5HVjZ2G1JNDSQt4n3uBLiiTm9ytwuZKxfG1cEm3lHBQk6dGfVXudZGxgMdF30=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+Feedback-ID: esmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: M8nXb4FaEokkAoKM++eZUUoJDziUIX8rFo2oGY2gVJK0l0OFnFBZ+pUB
+	TAJIq5eEU4z03fNWyE2qM4h3tu6X5CfTMki6W/V9XrFTq1gmPYwEYsIf0Ex9S7iZRWcpmqY
+	F4JyVjekQ313RdMUCcGOcSkTqmF6llDoPivLkUPuQ7x6xfa7Mr0dF5Co7swUReP0JNK7pgI
+	GjLyE+zuUkf8eMPSZjz5/ICb6vTmSCwBWvv6evuNPYA3TJ96RI91ZMjXYFwinS7bzi2jR6L
+	BlWM31szWdK0ho8AtgkVXA8s+VRPmu4exoD9ncB09cleu9Mzyu2gPJ9eCBFdAiD4mzA/Irx
+	JU1vnENkq1CJ6oZLS2dlHGE9Q3R4aKY09XBqVTyqKVrFulTee9LqEReN19eP64FzkbzOl0U
+	dWYG3GK1wECHIiimpxedgLvyMosMTy/1cLvYQZbBRXk/gVGaU9i2Nlm0eVkwLRZ+SWIZPBQ
+	WE2GY9RSR8VTGF4VTtesCN/2BjJG9Yz5CxyvYylWRRceBAuVnNisoiUWJNqOEpXd7jW/k/M
+	ZGy4VQoJRWfC3evXzhdBEzo/1KMH7Q7PcmMZo7Ib2jbzjjV7B61dNTNv015iXBaMObtTean
+	BeT6EIRuLi1Rqv64OuOgO0DikDKD/LJDNnEjVavUnwOBQypfyUuqvQ9Hmswu7ymUJXzwEHz
+	KpR/Z+zO9h5xKxBXr7xCFK7iQsar5JmpUm/s+J2jXrtRFx0cCFuCneli9ob1DFn7AJETZiV
+	YaFWAHD3YdZoZ0LQFWfM0hGQxwA+WbHvIYG6yVU9iDHAoWo0DcNIRwKuS4dCsiwUDcqygvS
+	25mwtJmLjJqIgpf/Dp0zOx4KIwf/TgH9BEkPH0O6wGPFFKpfKEIbGSWRiZeykWlPtANYI+D
+	m+9gFi7ekOlrgqWx9fQMp+NuGBWGuZErhQYpyjFU9sppDuE5zuwCUuJzjVhWcddOrV9Trle
+	xzOcfflqYOxaN12PzqdYXKnPtVmO4eaCj5IIWsG9/17dsOcfByGb4cClxV5V5GTW9QHqQrB
+	+9eyv6BeTFvrHTwIrxpD+8bNeD6OY=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 X-QQ-RECHKSPAM: 0
 
-xdp_umem_reg() accounts umem->npgs pages against user->locked_vm via
-xdp_umem_account_pages() before calling xdp_umem_pin_pages().
+nft_rbtree_gc_scan() iterates the rbtree from highest to lowest key and
+records each active NFT_SET_ELEM_INTERVAL_END node in rbe_end so it can
+be removed alongside its matching start element.
 
-When pin_user_pages() pins fewer pages than requested (0 <= npgs <
-umem->npgs), xdp_umem_pin_pages() overwrites umem->npgs with npgs before
-returning -ENOMEM. xdp_umem_unaccount_pages() on the error path in
-xdp_umem_reg() then subtracts the reduced count, leaving the remaining
-pages permanently charged to user->locked_vm.
+When the start element is not expired, the loop skips it without
+clearing rbe_end. If a subsequent lower-valued expired start element is
+not preceded by its own active end node (for instance, after its end
+marker was separately removed via NFT_MSG_DELSETELEM), gc_scan()
+deactivates and erases the stale rbe_end belonging to the live interval.
 
-Unpin the pinned pages directly without modifying umem->npgs and drop
-the now unused out_pin label.
+Reset rbe_end to NULL when skipping an unexpired start element.
 
-Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
+Fixes: 8d8540c4f5e0 ("netfilter: nft_set_rbtree: add timeout support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
 ---
- net/xdp/xdp_umem.c | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ net/netfilter/nft_set_rbtree.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-index cd86433..2477746 100644
---- a/net/xdp/xdp_umem.c
-+++ b/net/xdp/xdp_umem.c
-@@ -108,18 +108,13 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
- 	mmap_read_unlock(current->mm);
+diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
+index 9d68589..2f7887e 100644
+--- a/net/netfilter/nft_set_rbtree.c
++++ b/net/netfilter/nft_set_rbtree.c
+@@ -911,8 +911,10 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
+ 			rbe_end = rbe;
+ 			continue;
+ 		}
+-		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
++		if (!__nft_set_elem_expired(&rbe->ext, tstamp)) {
++			rbe_end = NULL;
+ 			continue;
++		}
  
- 	if (npgs != umem->npgs) {
--		if (npgs >= 0) {
--			umem->npgs = npgs;
--			err = -ENOMEM;
--			goto out_pin;
--		}
--		err = npgs;
-+		if (npgs > 0)
-+			unpin_user_pages_dirty_lock(umem->pgs, npgs, true);
-+		err = npgs >= 0 ? -ENOMEM : npgs;
- 		goto out_pgs;
- 	}
- 	return 0;
- 
--out_pin:
--	xdp_umem_unpin_pages(umem);
- out_pgs:
- 	kvfree(umem->pgs);
- 	umem->pgs = NULL;
+ 		/* end element needs to be removed first, it has
+ 		 * no timeout extension.
 -- 
 2.43.0
 
