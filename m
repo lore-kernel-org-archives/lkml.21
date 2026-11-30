@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065754;
-	b=ZwAboVtG/T0TciXvAMwnBJ2Koc2VxNJS0CJzMitsmTVWHB61EyHYR86HZ4lQS57CZOLR
-	 6BUbkvitVB5DZ7d9NAuKTgulmse9q6vLKsoaOK1NbpgM1C/h7USrclCVvLQ2QGxa/uta/
-	 i54jkTzCu9zJPKtsko3Wmuu32A5DNDxB39quprLDcIkI55iehUnj2bn5ZZk8G3nXcHr8C
-	 UrYySeGRzV9GZ4NaGuzuM2XY4AbPrcb8IwYN5+FsoInvRi+JBexIp7R7Z5GM7akup7m0P
-	 sZ3YVC3rNUpNsktmqIGvFx07UcpofB2W3fua/VeDcDpiMS7YuoFRbuOOaA4+PF7kdkA==
+	t=1796065835;
+	b=Xp8raP2CYqq9A0qLD/6hFWOc5Av4dskOhcqCe6gOBeDEOUJm215gNQ2wR2OT32ctkA8Z
+	 8832N6lGNXkIJKz4hmUPP9PJlF62t/5lwYvDBTlHvCHQ5sAWQFv1u/CHQhVUOgM/lmNh7
+	 oY60EJyPrtiwYl+5pWktyIYxXLictVN1LO0y1VI8boNBur52Nq4Fme3WIRs2BksSRqDwH
+	 XGATPEF3mKL3kxJ2NBdP5urx0IVlms+gNhizi8bqMIzCrTa9yWiXMeiqZ+LOUBJnwfjf5
+	 WXyEs/Edrs+Q5GXjEVJ86DWegyNJC89qj20sf9LRo69J4chb04x6LNkg7Xe1w08nO6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065754;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=;
-	b=aANoJKv77RLNsZj62ZA52T9DOcyncTrpGAeU6tlNtKawCu9O5HpxhQjrJognlTKRTnIQ
-	 bM8SRCBeiQhqtMlfy+TS7DQQZWCcwsWgoQ2TcY/q3hUQ80qsZwRYbVPXIjcU89XgeO9u+
-	 oclMs/BRW46+p/wBR0LSMFx7cfOB/RKCc2sq2aJc20HG51Kv7wgzoPq41kbAkMwFkJdnf
-	 W5EMrsGAgPQQH7F9hmTRy/i51OMJHRBKHJ/DRtU98HUKms64MEr+Y8SKq2+0MyeXV71cH
-	 TBbVQxdfojNrjekp48l1eKN9htx/TJrtcwza0mjXADo6nDpsvkHQ2Th7R3AZKTPdOfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065835;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Rspamd-Server:
+	 X-Session-Marker:X-Session-ID:DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=h5M9SDOQGA9Ehx6TEyeHOUxhhRKEDnXaeY4VY4Tnh5E=;
+	b=0rJaZO2A0TJo5hsIDLrNr4ItwU0e+1x2hlV0zzw2nLy1awwVZT/gDk9epEyZqosuCe2d
+	 gL1k6i4QQGqi3kFIL/+YLVp5dQZQOpym59TWP9iyd7rsyko/ht6DoLJvHzei1i4eFM+SB
+	 65Awr+tHHhVQ2WPKvBoz1WjacwQ3dbLXDRzg8SkS3T0dHH9l8yFrzc+ErLAmJcP/vaHUI
+	 wThczgdTHK58Qz1a6VweD0B6M3Eipdp7kY8iKbUtcsNVZ0v1f51rPJEUGTBW8OQlj2BIb
+	 qmirCoofzGYjYCYR97GPvtZA/i0Ovxnxov8excl+ejSX013kaNF6SA26VOadGbFHbTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=oHSDuDbl;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=e+SiohkE;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDDC606A696;
-	Mon, 30 Nov 2026 19:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDDC606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B50F606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B50F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=oHSDuDbl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=uZEk0F3W1xs36PeUe+Eg/I+tB2jW5kRot58KtaVO5Pk=; t=1796065754; x=1797275354; 
-	b=oHSDuDbldTE5gdEAtzBcb/J3GsBxKH4HvSBkDwFM57Lc8Z6cEXGn25olSRYeulR1PS3nle+DJWN
-	mk9z3LXRsskQxksHIa7tgVR1eVBW0D/k3sVi+A3IEyQlEdv4/jIPYpr/AF+f9g17q6Z3hnxsTYtJ1
-	sw6NPSRupz2hFOwdans8CkgMiKv4VSH295qO1DgTiWCpp0CBqEFT9knFdPa3iUA2UjfQ4IWzDgJO6
-	eaASbl0gr8cPKS9nMcy2P8O4Et1WTOlKxvciKBfkCSSl40HUGT0Ef88Hgf4RQ56dfUWzsI5ic0Gig
-	YUCB8QjkYSC6pXHEjdSeiCjO2gNiSTKgWl0g==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 30 Nov 2026 20:08:09 +0100
-Subject: [PATCH 3/4] ARM: dts: imx: Add backlight for Kobo Clara 2e
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=e+SiohkE
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id E84741C4435;
+	Mon, 30 Nov 2026 19:10:32 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 7BA9420025;
+	Mon, 30 Nov 2026 19:10:31 +0000 (UTC)
+Date: Mon, 30 Nov 2026 14:10:30 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: LKML <linux-kernel@vger.kernel.org>
+Cc: John 'Warthog9' Hawley <warthog9@kernel.org>
+Subject: [PATCH] ktest.pl: Add total run time to email
+Message-ID: <20261130141030.0d955a5b@gandalf.local.home>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,110 +55,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bl-aw99703-upstr-v1-3-986a15505ad7@kemnade.info>
-References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
-In-Reply-To: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1979; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=J2eTPek+XZSVt5xH6C0Fpkf2b7GTYSl6MLt4R1eLb4U=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrDcm0SYbwfRIwgm/1QjKkE8yEg7MV02QqGyVUC
- 5dIw8Vha6eJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaw3JtAAKCRCEYUX6QCjc
- 8SkYD/4vC14FnBJl4DdNs+Lq1HvwTfiEKcbPuUYFDhcxQvCIT2I8ogYB7FS2qPZjKfeQ5MEZJHc
- 9/c1Ur4VhttEgzREFEDMlo+J/jFbN6TyvsdUGH7Y7o1p9LAG/qMnE9pdlo/QId+oK2aMKgMsN4R
- L8yGboTvkkAuw9YIfERWjcbFrO5kwhOxNdXi9dAdoAIeO1B49VU0nrMJVOAMfm0Trc0bCh3HFYP
- A9U8z76YaXp53k2ZFVz4EJZekmBSJEdDgu149jjPpb+N99RMH2X9LCNDZGV4Cd6MK6J01oe6olc
- SJgCtwKUdYBa+GyN2EIs68IJk+EfPASzMWNOa4Kek+NiZde6xlVJw7iwqGqAt51g2P/Cmi4lehg
- EYiyvzmX2emsjuW62XyqSwPZJRXn74AnCdirJmqJxRSpXPM1DYb4rVg4jeNmJvahd+cQJNKxBxX
- kIVSikbp1ZdRFo8gHukJEwR7VkR1VnRm3M5TqcWe0bRZioR6RCA2Fa7mJs7SKdwEX0QkjBWpIGf
- mAPV9fZP23xTq8i9UUGtRFClTkmWnyGLuhdqQOVm0Q/e4q7JStjKEuKQatf37AxGCJs0cID/2Sp
- GrUUpAIM4HFxg7F0MtvaGzwFxFcMqki5a9fZ0r6aweChSKaftonKPWptxpUu6boppSzRX+3/P1t
- IQRwVr3EHw2/D8Q==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
+X-Rspamd-Queue-Id: 7BA9420025
+X-Stat-Signature: si1j7aqmhjxnqfqxbr1zgtmzjbuc4two
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/pBEe3QWSD36HkgJ4RSAChWM4kMyAh2ss=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=h5M9SDOQGA9Ehx6TEyeHOUxhhRKEDnXaeY4VY4Tnh5E=; b=e+SiohkEmPr6Xby2xOugWYnDjrEs9mRSuGOidv1++fQcmPBYKjJy+VaoQtnocRssvraTOPwTwYGWB2ZznwBizVhYHejWFFpVUNkUQqRs6lt2l4P9PJk4/Pj5R2udvy85ezKf5skLaanwNfF51HTsoUVKocHgny+i9Ho7POui5oE=
+X-HE-Tag: 1796065831-997992
+X-HE-Meta: U2FsdGVkX1++ImPMrWOTNCfa9bDB0phZ7Nr9ZNKTnrCinxqJ3R2oERBb56jX82bFhDcHab6HEqfvmDL1QaFkbEGaJa0XU44b2EGVHEhByOtzDFxf5KecfjU5eRTMTjbY+qGj7SD2k3a8fFihqX/AnESiMTjPXG3fLrpV3ZANli+//KQQigOvhQXKwIuhiDWYIwIx9drbB2Nn+KT1hOydI0TGxG1LnEbB6Nz+V6yCJp1pxnk63aTD0lB5uyiK71IwbxKXKADyuQiC+fqGRf4DMxO19sgGw2vki3sLcJfIscWD+2/MEIqYNm0Y7FkojcZZE59TeWIlYhzZJfV7lwrRAezHQM6kNM8tD/bZOv0gl8xLGVGfdEQxXxSSXmi8yA+7
 
-Describe the backlights for Kobo Clara 2e. The device has two backlights
-with different color temperature.
+From: Steven Rostedt <rostedt@goodmis.org>
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+When ktest finishes, it outputs the total test time. This is useful
+information to include in the email so that it is recorded.
+
+Move the "stop time" to just before sending the email (where it currently
+is just after) and have the email show the total time as well as
+outputting it to the screen.
+
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- .../dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi   | 34 ++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ tools/testing/ktest/ktest.pl | 44 ++++++++++++++++++++++++++----------
+ 1 file changed, 32 insertions(+), 12 deletions(-)
 
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-index 6f2deb366e029..6b60c94e21579 100644
---- a/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-+++ b/arch/arm/boot/dts/nxp/imx/imx6sll-kobo-clara2e-common.dtsi
-@@ -53,6 +53,14 @@ memory@80000000 {
- 		reg = <0x80000000 0x20000000>;
- 	};
+diff --git a/tools/testing/ktest/ktest.pl b/tools/testing/ktest/ktest.pl
+index 66fd98b6b04b..982bf067a721 100755
+--- a/tools/testing/ktest/ktest.pl
++++ b/tools/testing/ktest/ktest.pl
+@@ -687,9 +687,11 @@ sub get_mandatory_config {
+     }
+ }
  
-+	reg_bl: regulator-backlight {
-+		compatible = "regulator-fixed";
-+		regulator-name = "bl_power";
-+		gpio = <&gpio5 13 GPIO_ACTIVE_HIGH>;
-+		startup-delay-us = <20000>;
-+		enable-active-high;
-+	};
+-sub show_time {
++sub make_time {
+     my ($time) = @_;
+ 
++    my $t = "";
 +
- 	reg_wifi: regulator-wifi {
- 		compatible = "regulator-fixed";
- 		regulator-name = "SD3_SPWR";
-@@ -80,7 +88,18 @@ &i2c1 {
- 	clock-frequency = <100000>;
- 	status = "okay";
+     my $hours = 0;
+     my $minutes = 0;
  
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "cold";
+@@ -703,19 +705,29 @@ sub show_time {
+     }
+ 
+     if ($hours > 0) {
+-	doprint "$hours hour";
+-	doprint "s" if ($hours > 1);
+-	doprint " ";
++	$t .= "$hours hour";
++	$t .= "s" if ($hours > 1);
++	$t .= " ";
+     }
+ 
+     if ($minutes > 0) {
+-	doprint "$minutes minute";
+-	doprint "s" if ($minutes > 1);
+-	doprint " ";
++	$t .= "$minutes minute";
++	$t .= "s" if ($minutes > 1);
++	$t .= " ";
+     }
+ 
+-    doprint "$time second";
+-    doprint "s" if ($time != 1);
++    $t .= "$time second";
++    $t .= "s" if ($time != 1);
 +
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
- };
- 
- &i2c2 {
-@@ -90,7 +109,18 @@ &i2c2 {
- 	clock-frequency = <100000>;
- 	status = "okay";
- 
--	/* backlight aw99703 at 0x36 */
-+	backlight@36 {
-+		compatible = "awinic,aw99703";
-+		reg = <0x36>;
-+		vin-supply = <&reg_bl>;
-+		enable-gpios = <&gpio2 10 GPIO_ACTIVE_HIGH>;
-+		label = "warm";
++    return $t;
++}
 +
-+		awinic,ovp-microvolt = <24000000>;
-+		awinic,ocp-microamp = <900000>;
-+		awinic,channel-mask = <1>;
-+		awinic,inductor-nanohenry = <10000>;
-+	};
++sub show_time {
++    my ($time) = @_;
++
++    my $this_time = make_time $time;
++
++    doprint $this_time;
+ }
  
- 	touchscreen@38 {
- 		compatible = "focaltech,ft5426";
-
+ sub print_times {
+@@ -1610,11 +1622,14 @@ sub run_post_ktest {
+     $post_ktest_done = 1;
+ }
+ 
++my $total_run_time;
++
+ sub show_run_time {
+     return if (!$start_run_time);
+     my $end_run_time = time;
++    $total_run_time = $end_run_time - $start_run_time;
+     doprint "\n   Total run time: ";
+-    show_time($end_run_time - $start_run_time);
++    show_time($total_run_time);
+     doprint "\n";
+ }
+ 
+@@ -4355,6 +4370,11 @@ sub do_send_mail {
+     print HEAD "To: $mailto\n";
+     print HEAD "Subject: $subject\n\n";
+     print HEAD "$message\n";
++    if (defined($total_run_time)) {
++	print HEAD "\n   Total run time: ";
++	my $t = make_time $total_run_time;
++	print HEAD "$t\n";
++    }
+     close HEAD;
+ 
+     if (!defined($mail_command)) {
+@@ -4774,13 +4794,13 @@ if ($opt{"POWEROFF_ON_SUCCESS"}) {
+ 
+ doprint "\n    $successes of $opt{NUM_TESTS} tests were successful\n\n";
+ 
++show_run_time();
++
+ if ($email_when_finished) {
+     send_email("KTEST: Your test has finished!",
+ 	"$successes of $opt{NUM_TESTS} tests started at $script_start_time were successful!");
+ }
+ 
+-show_run_time();
+-
+ if (defined($opt{"LOG_FILE"})) {
+     print "\n See $opt{LOG_FILE} for the record of results.\n\n";
+     close LOG;
 -- 
-2.47.3
+2.53.0
 
