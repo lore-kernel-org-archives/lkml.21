@@ -1,102 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063569;
-	b=fTygvIMK4BwSV/O8SToKFZ0tesccJcTD5Hg7rxLIuBrZjRtOzt41AzeordhgHCm5SlWk
-	 f4CxDzfvYA9cpJWjxsIej6p7ocsFRWJCd/gYzt11bRQ+kwQAfXtwBu8O5fQaxW87JwnDU
-	 A+MalB2P2iA8nrsSt+CGJsrjRetJpvVUTPcWpFrn28pilE/m5hghP64UepBH24ZzBdI5B
-	 0daGl3FuiZgaOax9JJplCWgA/7g+r4sTF8L63lqKi2OXc3/3FcposeLePQX3foCF209NT
-	 fVrmYB0fcpGqWaf3MQ0ndKE2V4K3gU+PlnrNhKJRWBOr6Bk5/xqA4beAiZt6UYPkWUw==
+	t=1796063573;
+	b=aj7X74G/rd2bnu0jXPa68S5ubGD4aNmbzLe1r/Vq5EGDMDOnSMwHTA2maJ57CRKI4Ey8
+	 fz2ptQePG1s8Fqlmw6XIsrh1oHrPr+++ZlIObLOqFspvSpcWYHVed1tn9lAslE7KTX9o7
+	 JHCk0Afhh21wnGYuqJYWGFzhWxw5WdqIxCUn+86OBSf/JvRiBth3V/vZfIzXt5jkbsOJb
+	 tP2pKVS2dRcq6fhzA4JJxHgu4jYwfD1Nfz736Q9fmQXYeedicTKSJ2yVnkMc9azcaGuQS
+	 DsHVsPZQbYDtcf9fTbQpJJAzLJMmrlhcs0IvKhQIarBIu0Zo2hKrI44rk00mPk1NsoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063569;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=Ep7P4Iiy0IxPblmqTpt/WvWfcQPs2vFodiU6tPhFaxk=;
-	b=Slxs0WMdQiDlNZw64pzbTCDDvjHP9mk1M5eKY8Gl5sfBycbFlGzAj7X8objt5Za+c1Uq
-	 +evdlEeTfrJrfAmR3+ApXs6csuuOWalTpkNbLY8SZLGeyXcj4r6I9QSEg+oY9P6CVwp+n
-	 hPz2yrtf2pnrnekO/uASbMhnwgB/I9obIJI1ElHDVZedvVdbiVDTOXdlFSR+7VSL49RU3
-	 AxtVomLQ8iEjhn6z1U5866tyvL3DG2ewBCACQbnHzXCxm5vwAAcLIeKoEB4xdB858/f78
-	 v0qUqLuSRfKuhKxGLstglhk3yrcq/dP01TkNZr5MAtiAW9nmt4ubMMqh4A7mtncXxZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063573;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+	b=mCSXcXkv26JHuxO+5i8QBOFTMbXD+aiBllYjYaOlVYHbk6rz3qUKWThER+2+uKtxXn84
+	 7iQmizkFh9i5b48mZFt5Hi2LAz5LXEGet9u9xu1uOxX1qfj/g48e+TaFA3z0tNGVlZJCE
+	 siRCstKx2NJGY48GmQvQOgOsq5HxkMHA3/gw/pdqFUlT9lfoYL8Bo4cKULz5LM3am82ZG
+	 K8JzyOk/x+tkjuKgcgRcGajy015/xe2OKGreG29QA9nEHxN+fyxadVJsGqUX2zUXno3ws
+	 jTBdjejD/Q/cM1cxWSQgH5/0oISrv1iyTpBtxX6Elz7GQyyKzWMvSfTzBB+K7nhtMZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WoYNrzDT;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KAKQxssu;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oDM1i+c7;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD14606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAD14606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0F6606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B0F6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=WoYNrzDT
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b413997581so7495532a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063568; x=1796668368;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Ep7P4Iiy0IxPblmqTpt/WvWfcQPs2vFodiU6tPhFaxk=;
-        b=gYE7AWroENT5NvypYtH3PJndVdX4Wzvg+4/3XlbKRSlzKGVijZjhfCnjCA5yHL9N9/
-         TWwKn5yCaziKlUM/hro4MZgLTT2p67LgqVZGSdOneF6t6T8aQzhr0y39nmJ2Olh9bXp/
-         NuXjlv6ct4Cc+FTmXw/DPLQY3WtdJIdXEO8lfD28EQAPms+pzVuNu69ZoXZSIZF1QRby
-         uXP3Lh4+hWsz7VUq3mwpxnHDQsr3oa6M7uMzo0zofGkSVDa0TsJYG+p8fQA42TEDxuK8
-         R34lpDMoMeol7p2STvh3Itl+KOlIh3IWBsYw9l7gETKL3HizFbRGSwLtXj/AGKAB4bIA
-         Dh0g==
-X-Forwarded-Encrypted: i=1; AL+hErF2JPkFCVUMMJN2846DzkFc82kCL2XYEYZubbdIGvL8mpOe4IlnlZ1I8TvjB5aTVcQfo27Pu2j9LfZ5pDw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Vk782ij32N4ncUOOTuRIC45L29b/64K/I6sR2TQjfD/lhlJFd
-	c8307wMPmFviNcCWlja8z0OkWQXpkH8MxOFv/keUBzcPX2BwtfJzxjiO8TNk2cyArNPMCpmll+c
-	A/Y7B5rH3N1RECrrWFcVpq1HGKonZlVqgx1Ym/L4NBE0IV706s5SoeSShEX1Cm6H56ZRGB+X3FZ
-	tacYwFO+w9nNHQh04UU8SKU9HDnb6HL1GkR30rClXvsbWUBBTrA50M//mhoI5WHCWc3bGJp0Btt
-	Y93WP2TUJVuRGkMUg409aKK
-X-Gm-Gg: AZFdTZecouJHLp6QLZXvXmiUIwINm3lJv3wjY+mxv8YR3uEp7+CpyuLswyi2z5OT8CM
-	mvh+udXB/20hCaAdhqZufiHtoPc+mLJW9mvAdDr2CbEn9YyVpm8iPpGunBxiIIGVKE6TACeMphU
-	q0pS5vZjNQOl2Fkb6LStG3xhpkJYhKN7qO33eYVYEvLY7L3eR+lZpiYdEonvLud/c6X/Ag4wYoN
-	Dtx0ZLPZd1mdWnvF7GBpxBFIVlmwuFYRStZOmsVpOWlODIamJ0fTvVE0qEwM0XhcRVIExWdAeFo
-	4Akyl0zbycjbzm9rzstD4R5aD8VEuYVbO9mu56u0oJgGj4NY+CmMlHTzpfgD9AZUb2mpEIEcvIC
-	ML1X+JRpzMqUusNN9JXVuQ3+9psLjE5NUb7kWIon8ebpqVrimZlUfBBqkZ105QkpbEl5AaMCWhZ
-	POVaUE6FNfb5SzhWeEmVE7U5fT2bA2ju1VQ6q4z+HaR4Y=
-X-Received: by 2002:a17:90b:3f0f:b0:3b4:393:452a with SMTP id 98e67ed59e1d1-3b41c9120c3mr37070889a91.23.1796063568084;
-        Mon, 30 Nov 2026 10:32:48 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b58e943653sm1175067a91.7.2026.11.30.10.32.47
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:32:48 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so8904728a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:47 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=KAKQxssu;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=oDM1i+c7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796063572;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+	b=KAKQxssuBmRcLef479Y6LGIY30D5AvlanCk/9Ld+6nm/dK4caovgGNg+Qu6ITvlJQaGDbU
+	3uUnmFVn4PhiZGqP/ZOjwaHDFPAsMZNEJJocO3uzCBOZGiLqLNhIz0uuaXfrgDicDh0PCB
+	WpRRw2nURKZGOv6tiGGIxYmMsLRmKE0=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-637-FM-XNw0TNLGSC9z-eTzsaw-1; Mon, 30 Nov 2026 18:32:50 +0000
+X-MC-Unique: FM-XNw0TNLGSC9z-eTzsaw-1
+X-Mimecast-MFC-AGG-ID: FM-XNw0TNLGSC9z-eTzsaw_1796063570
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso78736005e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:32:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796063566; x=1796668366; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+        d=redhat.com; s=google; t=1796063569; x=1796668369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Ep7P4Iiy0IxPblmqTpt/WvWfcQPs2vFodiU6tPhFaxk=;
-        b=WoYNrzDTRBN/i3aZmF+r4vrgQp9HwTAN4q2Ats4ytp06agoDBY9nHKEV9z9m7tNTNB
-         Ps5x8aSTNODpM6dQovkm7gIFy3ehE1hXq+o5zt0djLnF+ACi4XBF5Z+cqLIqHwUOVgY0
-         CoxGdSIV3kd6Dkh4xs1x6kk/6R4UzuoZ/dIg4=
-X-Forwarded-Encrypted: i=1; AL+hErEDtS3h7RdPRxj99jgvmm3bat9m5zzrRVMav2/lDrO9su8rcAVnUVHHTrVlTPGu0e0bWzGusUXnuE9H854=@vger.kernel.org
-X-Received: by 2002:a17:90b:2c87:b0:3b0:a37a:230a with SMTP id 98e67ed59e1d1-3b41c911819mr32601462a91.25.1796063565939;
-        Mon, 30 Nov 2026 10:32:45 -0800 (PST)
-X-Received: by 2002:a17:90b:2c87:b0:3b0:a37a:230a with SMTP id 98e67ed59e1d1-3b41c911819mr32601431a91.25.1796063565293;
-        Mon, 30 Nov 2026 10:32:45 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4efb59622sm14867012a91.4.2026.11.30.10.32.43
+        bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+        b=oDM1i+c7J3fsLaJB8c4e6eO2ZoaFgGKS0btuerP2yihInGLrTnJwxxCKfH2lFmYYoX
+         UKQYCaACKXLadPjutVHxEbi+NvT7hK4kYA6b3uOJ1cvnWE89GbYWcFQlNnguaSPbtTQe
+         O4Qj+IxrK+vdRCpPqmgy9YbQUMygir8xxxLr/vNJu/5xYfASkx5bvxFD02frsBvovVtH
+         0KCP9tlGdHoT21ie/eUv1sukDbkVcy2NZslpx/wpjwMDA1wPM+WLA3mhSwDxwdseJe0B
+         zqVxkYgbXirbqW8YkuWahYQsj9XSPdLgsIYD9KMbm3Wl2615/ZpAnIC8iPldbq/ycV6E
+         vQ9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796063569; x=1796668369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fRzLt2NOucwQu7VLQwgCYuCBqDO8UW202aoLD5/0unE=;
+        b=WeUHd73n4DFpwKZnO2yUitIb/Ly6UlO7B6aFVLCL9q0W6vu98DEYdpOBcuB0iq/pSf
+         Ld4FHjjS1yg1MBFbM+BVLQtBul90cPMZs5JL+98WdYbgEI4dX92bcb7H/VTMAiOX02XH
+         nPNmVSs1PNzUsUK387O3T/e/NprYRr48HbALiFePsfL24cM07EG4irtDfOfJ+7hANmIR
+         pzdyTcKrLrBb4aZPnT4kiRUfHzHKakluOYlfJeuC8Pokt21tAtPpXfIX7JDYyInZrcsR
+         NAomdmZGBXqO0bqJdSmwVJl4treyf7aY2frqxSP9lv5CySqQ7V8mI5QRQJtknT1eidxD
+         k0ow==
+X-Forwarded-Encrypted: i=1; AL+hErFP5foAKtc2j2GcvLxaQSNPSM51zFF0JxGvUsQ6g+1MLfruqIJc3mJ/4AgZm5m49XY8uQMyrfz5j/HyrOI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hQxoxpQ5gpr6s2neDeFbyexoHWZ5gJEYxmKZ71JizZXzQKRNx
+	Bfjsq+pmZHlzOftOEJMI1Qsms5WbpUeRPH28fYBQPCnpijVflUqRmDj3NxBUd1/fa2SpY4QH3Wm
+	uOche0MmrUQ9GuFRjFKWzMqYC4FynTYb6xiRTSSQ2Gz2nPdug/n7YCrfxaaJsI0xkwA==
+X-Gm-Gg: AZFdTZdyvLpftK0/C2RVSEF6BoeGsHgldjdquzh+1bSqD5w7clN9zOf3W3asxquHhcq
+	Icw0aeoIjx9yxTeOBb1a33ps9T4E7D0SeAm7Ksp2klKv3lKwRIpZnhCYr7/Hzbq1qoINJRAfK1N
+	L1Pxey+v+hWRm38lzwNFpk60UoZm0f7kUVlbl5dT4Ax5Q+xpNfBdgy9qhITfF/gLQ8cZOD9AC7d
+	bne4wgeYWfcN5xIWVUggbEQFK4XdNmzQAwGz2mjufnYA0WwmtUzUEWqbViHGT5AvnAM4FqGjrE4
+	iXRSQhTgOnExilzjzry06/OHQE3IF6qk4WIpNKfR0/mpA7HG9fPBSOQy9CmMRZz7PqOSv9eyV6W
+	gxjZdv+i5E4+W4Ab3L8nf+6J76e5GpMAG/NTQF+JpTW8of5k3dVXxpM6Igd4WBAvmp5FLK0D8tl
+	iXBgFtmsR6UgTjLlXJ5skC2dLw5pbBKz1E7GDmvY3TK5L+
+X-Received: by 2002:a05:600c:840d:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bb88820cedmr720173695e9.22.1796063569590;
+        Mon, 30 Nov 2026 10:32:49 -0800 (PST)
+X-Received: by 2002:a05:600c:840d:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bb88820cedmr720173145e9.22.1796063569102;
+        Mon, 30 Nov 2026 10:32:49 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf685asm68210150f8f.20.2026.11.30.10.32.48
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:32:44 -0800 (PST)
-Message-ID: <6bd219a7-72c2-423c-9e73-b2a6980c0995@broadcom.com>
-Date: Mon, 30 Nov 2026 10:32:43 -0800
+        Mon, 30 Nov 2026 10:32:48 -0800 (PST)
+Message-ID: <d15641c5-ec1f-4f71-b7d0-16cc367f2d1e@redhat.com>
+Date: Mon, 30 Nov 2026 19:32:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,89 +113,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: bgmac: unregister the fixed PHY on probe failure
- and removal
-To: Simon Horman <horms@kernel.org>, netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, rosenp@gmail.com, rafal@milecki.pl,
- bcm-kernel-feedback-list@broadcom.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, linux-kernel@vger.kernel.org
-References: <20261120003044.2366432-1-florian.fainelli@broadcom.com>
- <179548085846.3135.4498796165187686052@kernel.org>
- <20261128150858.GI31322@horms.kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261128150858.GI31322@horms.kernel.org>
+Subject: Re: [PATCH net v3] net/sched: act_ife: return -EAGAIN after dropping
+ rtnl_lock in load_metaops_and_vet()
+To: YanXin Li <fadouse@pm.me>, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>
+Cc: Simon Horman <horms@kernel.org>,
+ Stephen Hemminger <stephen@networkplumber.org>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261123-b4-02-act-ife-rtnl-uaf-v3-3e43796c4fc1-v3-1-93fa0f782cf4@pm.me>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261123-b4-02-act-ife-rtnl-uaf-v3-3e43796c4fc1-v3-1-93fa0f782cf4@pm.me>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Transfer-Encoding: 7bit
 
-On 11/28/26 07:08, Simon Horman wrote:
-> On Tue, Nov 24, 2026 at 12:40:58AM +0000, netdev-bot+sashiko@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 2 potential
->> issue(s) to consider.
->>
->> Critical: 0 · High: 1 · Medium: 1 (1) · Low: 0
->>
->> If you believe none of the issues are legitimate, please reply to each
->> issue of Medium severity or higher and explain why the AI is wrong.
->> If any of them are legitimate and you plan to respin, please let patchwork
->> know by including "pw-bot: cr" as a separate line at the end of your reply
->> (one such reply per series is enough).
->>
->> - [High] The new bgmac_phy_disconnect() reads phydev after
->>    phy_disconnect() may have freed it, which is a use-after-free on the…
->> - [Medium] bgmac_phy_disconnect() picks the release method from the
->>    device tree, not from how the connected PHY was registered.
+On 11/23/26 14:31, YanXin Li wrote:
+> load_metaops_and_vet() unlocks rtnl_lock() to invoke request_module()
+> when an IFE metadata provider module (such as act_meta_mark) is not
+> yet loaded, re-acquires rtnl_lock(), validates the metadata attribute,
+> and returns 0.
 > 
-> Hi Florian,
+> Returning 0 after dropping rtnl_lock() breaks the RTNL serialization
+> relied on by filter-replacement paths in classifiers such as cls_basic,
+> cls_flow, cls_fw, cls_route, and cls_u32 (the existing-filter branch
+> in u32_change()), which hold an unrefcounted filter pointer across
+> tcf_exts_validate() -> tcf_ife_init().  In cls_basic, a concurrent
+> RTM_DELTFILTER can delete and RCU-free fold during the unlocked
+> request_module() window, after which basic_change() executes
+> list_replace_rcu(&fold->link, &fnew->link) and queues a second
+> deletion on the freed filter.  Generic KASAN reports:
 > 
-> I'm suspecting that neither of the above two issues manifest
-> with in-tree DT. And if so, I'm thinking they are more theoretical
-> bugs than manifesting ones.
+>    BUG: KASAN: slab-use-after-free in basic_change+0xf4c/0x1220
+>    Read of size 8 at addr ffff88800e043c58 by task test_act_ife_rt/101
+>    ...
+>    Allocated by task 101:
+>     basic_change+0x1e0/0x1220
+>    Freed by task 57:
+>     ...
+>    Oops: general protection fault, probably for non-canonical address
+>    KASAN: maybe wild-memory-access in range [0xdead000000000120-0xdead000000000127]
 > 
-> But none the less, maybe it would be nice to make things a bit more robust
-> at some point. Either by prohibiting configurations that lead to the
-> conditions described at setup-time. Or making the tear-down more symmetric
-> with setup.
+> Other TC module autoloaders that drop rtnl_lock() during filter
+> updates (tc_action_load_ops(), tcf_em_validate(), and em_text_change())
+> return -EAGAIN so tc_new_tfilter() and tcf_action_add() unwind and
+> replay under a fresh RTNL critical section.  (In cls_u32's new-key
+> path, the error unwind in u32_change() still accesses an unpinned
+> non-root hash table in idr_remove(&ht->handle_idr, handle); that is a
+> separate pre-existing cls_u32 issue also reachable via
+> tc_action_load_ops() and is not fixed here.)
 > 
-> Nonetheless, I agree this patch fixes a bug in a minimal way appropriate
-> for net.
+> Manipulating TC filters requires CAP_NET_ADMIN in the target network
+> namespace, which is reachable by an unprivileged local user inside a
+> user and network namespace when CONFIG_USER_NS=y, CONFIG_MODULES=y,
+> CONFIG_NET_ACT_IFE is enabled, and an IFE metadata module is not yet
+> loaded.
+> 
+> When load_metaops_and_vet() drops rtnl_lock() and loads the requested
+> metadata module, drop the module reference and return -EAGAIN so the
+> caller unwinds instead of continuing on the success path with stale
+> pointers.  With this change, the same concurrent RTM_NEWTFILTER and
+> RTM_DELTFILTER sequence on cls_basic cleanly loads act_meta_mark,
+> replays without touching the deleted filter, and completes with rc=0
+> and no KASAN or lockdep reports.  A finite two-thread state-space
+> interleaving model of the cls_basic filter-replacement scenario found
+> the old use-after-free and no use-after-free, double-free, or deadlock
+> in its reachable states after the change.
+> 
+> The vulnerable code is present in upstream mainline v7.4-rc3.
+> Runtime verification and fix validation were performed in an x86-64
+> QEMU/KVM guest running mainline after v7.4-rc3 with Generic KASAN,
+> UBSAN, and lockdep.
+> 
+> This issue was discovered through LLM-assisted code audit and manual
+> code inspection of net/sched/act_ife.c.
+> 
+> Fixes: ef6980b6becb ("introduce IFE action")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: YanXin Li <fadouse@pm.me>
+Broken since the beginning. Most distros don't even build IFE, even less
+load it.
+Redirecting to net-next and dropping stable.
 
-Thanks, yes, this is mostly defensive at this point, but it helps keep 
-the noise floor level down with Sashiko such that subsequent changes are 
-more meaningful when reviewed.
--- 
-Florian
+/P
