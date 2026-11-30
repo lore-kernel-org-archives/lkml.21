@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041348;
-	b=QmtOkmyq23IyH04TgR3w25i+JLSwdP1/sYuovStD3Td1dD8zBP38Q0uZCD0OreKtD0yo
-	 3/wBCbjMglHAvXOkEr7RfFNwfn2RSUMMgGRor2KeODihguOU6s1Me+g6zAbtJvvbbM8Wq
-	 i7zU06Pyy83tw1E0QxeOTg/QSWHYFbC6SFO/wOHTwSoVT0R6rJXRiUwSPVD3loTAFSjjt
-	 8ja4y40HDFlLJ1PhcB8aenAInCeSIdS6dEEtYiMJe7ZVErDVtJIA4PswBMXhBYAWk+vi4
-	 FP/MffoNjZU9ZtmmD+83IAtr2LKBRt298mlexnHFU9M1agnlAhiSWfSKCEK61PmtwuA==
+	t=1796041419;
+	b=wqnzTY6Mar8mwHVED/iCeZdmX77ihlo5jw7BteyaYboxfyh/QX3auGEM8+NxwRc0yoJ9
+	 VgGQn0gYgPyc9uDe+/73YA9HoRnu1xaKrKEJNKVdt7yIIzbxtgF1EByhRvOPtDrFlMvjJ
+	 sr+4PgxunfXm7l1zj8+y1SZC//lNtLlLcsZtirhNnmm+//1rI0MLDDDSvfDJyW7IUPFOr
+	 GeLtT5rbzjwtY/XmyHvE+HVWCfUPvNVYA6imQ3+gCW1s+B/uZ1oh+eO5QWQZManyDjv/i
+	 KiHWjk34lj6YD3+xSrQgLiaS97CIvToP3BWlQ47BbnAtVcFYsMxyPM3cJVv6xzMEh5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041348;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=SjLxnGfirGJlI7O7qgvUKJ+FILt9SPmf/toacNCXn24=;
-	b=gqhFqsPeLbVO10ChOH+ZB9f+AceNacKpwQ/lMII6bb3efCF9klHfiqfwja4WTrIPPUXx
-	 Nf9HoSc5nalkg60WDYtOGoXgAJfTFQ4SViRIkSDuoAUnn9gZhH5g5dBP8JxXCecbLfDK8
-	 DgRmU0M/JHnLWtpv2dbJ9t6+1p8p1GxosHWx8pm0D7UM+Va6+yIofL+QdthUqCYxbkx2L
-	 X6k3Nx8inytsnJRNMQ2JK0Xeh/lmmfHoftW8Gw1OOPjDvXZje7g1f3N0jY7xP313L6z96
-	 XzksNtOJcvKu4S3c5Qm8m9Mf0gZF54Q9ENpjItU7n5E8XS0DI1S9zS8+xoVdPiPEiZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041419;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uhTkP8Y0xwEDf9aWFIQ6RHiQRvp4I+XwgzD10ZIg1bs=;
+	b=xxInZm/0wwFgQREYTzgTVVG9UtNzHNIl8NpsHa3oY3Q3PXQuzRQ+D6C3mq7kGsXARbOq
+	 MhkdDGvv03RXqiWxe9Qldwtsn0+QKoz2mntlRpIdHjh6pzNtTfYGU6SKHLh3dUtiEUn3M
+	 VziyWEB4H1fkBHMSQOj5Ay6iRb2Lk9es8/E9xmG7XZCZXZ3GewwsjaHY1iiBZBHWHuJBK
+	 mGcRnlTMUzuabl5aZgADaUPp4RvGRsFsIJF2ZuGJ1JKO6DIYYPsa7HorVk0bYRwfnDjRO
+	 5GqkFyRvyBskO4OGYt+SxWctzY9QujwgWGvzXdAZupKgmaFHGnWRY6Qg8EczyRmrHgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 282D5606A31C;
-	Mon, 30 Nov 2026 12:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282D5606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgA4lbo4;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56823606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:23:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56823606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zgA4lbo4
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso95750825e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:23:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=SjLxnGfirG
-	JlI7O7qgvUKJ+FILt9SPmf/toacNCXn24=; b=r+vHRUfpmQlxVcG+u/CHBPEvJU
-	DcFiWvafOhGur/DODSJzJd89UblQQE10z2Xwm9MXghz3A4oVu3kk7bqCWh74uCNV
-	+2m6kM/ZfFHv4gqBvkV++NzCRMcsAjWPYYZSwS/2UbtkTXwu4HEfedFDmSWYkxE6
-	6iBwuQbE8Z+u8rmms=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGagB2ag1r8jJpAg--.54497S2;
-	Mon, 30 Nov 2026 20:22:15 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796041417; x=1796646217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uhTkP8Y0xwEDf9aWFIQ6RHiQRvp4I+XwgzD10ZIg1bs=;
+        b=zgA4lbo4ONYbaV69FNP24L9+PMPCmo2Uadz9cfK5/dhRDMXIlxGVqYZduV2UFQw+xl
+         5b0AkS6Hq2gAHPpOS9sdUAVbSEd2rq+Qv7sJVAEAut1l6B99+SRnUawGwWdnSuVvIYhL
+         ILPpVu3wql6O19eB07V/ut/YjRLbH8xISku7e6Q4c0Cbf2DUwugMzRLTjPFyCZ9rOOQB
+         GbxLJgi2RajuZ4SHwk/HqXY9qduyP3JK7naSx7xpP1Tm5X2euu+9IxeMgw9pSCnnLaek
+         b5m6vm94ZqH+7Q1g4z7QzwNqq6PETrik9XwfrC9WkV0f8rpNKIWWnEALgSdkANmlHwhc
+         UhOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796041417; x=1796646217;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uhTkP8Y0xwEDf9aWFIQ6RHiQRvp4I+XwgzD10ZIg1bs=;
+        b=cKIizqEhqTfdnYzOYhgyj2RYs9kw5zn86j1LMPbO6P/GfEp1PjmHKwBZQRF6LQfOgl
+         SUiR7kdlKaciGnGfVKFYPBtelFx8I8/oC8+OVDLG8Cg/5kD6WLB+sTZUKD0dxxySNeEi
+         0r6RMyCcn+K4ujeB0bKbzURRneWvTU4IfcbCSJW9WZhUTDM7ydFni4R+hHvNchCexi1+
+         lz+vlG8TrR9Fq0nr9Ywd+0wVgIKRgLDHfX946hL7oIcRXzqlrxSxSr1jp64Xy6Ieh9/3
+         hwEDU7QrGoriF01CGG0+WQ+uWOmEAS/9z1Cssb+sa0iTNUoUhDXpEFxxdwEHg93eBH4X
+         czhw==
+X-Forwarded-Encrypted: i=1; AL+hErE7CFVB2BlVPdZIlLUa5khtFg+biMaPHUBQ4JEZ/uKU1m3D3cmHTp9e79UTeoG9xe5zq3/QJ9i2yPETe70=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+7YQO4gr+ilgcs75iePmtRsivkbQ9F6dG/LH0Ez9FzNaddWAui
+	2b134qOqTHkPv01tsmkL6eoZ4Gs91sAJB2gnv0fnW1EwDdzIiZtjJciQ
+X-Gm-Gg: AZFdTZc+wsTS1/goXznasM+LrqfP77osYfkSFrHPBtXHiW+CGwm0q9BmOSYb5govyDP
+	u3U6tb0d7aMThF8RmNqLb37aNV2kYQ5G7AMCEpinQIbFecfsqrLeA7GGaHuRSpRL5nkASp7zLgy
+	2IVR4WSEdcnwG/8jr1XqMaujxYI3FZEZ2VoV3HQd0wPxY4BuMExRTyP637cQyfqqtR69FStgfwf
+	lVzghw5DO0+XSLPuBCvG0020YAxhuEawWtQoNHs2d3YlvRda8haBSJYW5KDvIF166gK/ahCdp5C
+	DZ0q7FegT3Hh5e/K3faumglVUODDQb7Q6s27LWi31XQX3wND2f2Fxycj6gxs9KU3ZHwvpI5s5KB
+	xzj2yI+6W0MXy5ig4FgTiBijyGiLa/yZB+PsBmy37HA3fpIVcjjrzJRSI3mjILC6ZjCuveConKv
+	pKj5nVB+CEJWgqqCp1CXUfdeaWolMHbUzGbTk6wXmdVReK58MyJZ7y+zMC5/UeovGcvmmk8S93R
+	7aeJGdCS0g16Q0Eje5CavzuACwqK3FNh/kIRNq4y/VxmXt3q3hVmw8ib6AmIhylYQvqUcuTcngl
+	YnCJC60GMD+i/FzTmg+br6dykcNW1hhbp4o65cPcukuT0FKLSQ7X3wrPJlFjafGohWiE+a4hsf4
+	pFQKHAb8=
+X-Received: by 2002:a05:600c:848a:b0:4bb:6626:5a25 with SMTP id 5b1f17b1804b1-4bb88813462mr563480835e9.20.1796041416278;
+        Mon, 30 Nov 2026 04:23:36 -0800 (PST)
+Received: from localhost (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm968877905e9.3.2026.11.30.04.23.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 04:23:35 -0800 (PST)
+From: =?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>
+To: linux-riscv@lists.infradead.org
+Cc: linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] USB: serial: opticon: fix use-after-free in write completion
-Date: Mon, 30 Nov 2026 20:22:13 +0800
-Message-Id: <20261130122213.11578-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	kees@kernel.org,
+	david@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	=?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>
+Subject: [PATCH RFC v3] riscv: Synchronize instructions written to ESP32-P4 PSRAM
+Date: Mon, 30 Nov 2026 12:23:28 +0000
+Message-ID: <20261130122328.280061-1-vitorhg20080@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261127221346.197911-1-vitorhg20080@gmail.com>
+References: <20261127221346.197911-1-vitorhg20080@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,89 +111,631 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBGagB2ag1r8jJpAg--.54497S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tF1xJFyfZryDGr17CrWxJFb_yoW8KFW7pF
-	W3KFWqkFyDtr1ak3Z8Aw4fZF1ruwsrJFy7Cr92g34Yvr1aqw1FyFy0q3s0kFZ8GF92yFZI
-	qw1qq3yUGa45KFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0bzstUUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9q2nwAAst
 
-The write URBs are anchored in a per-port anchor that is embedded in
-the driver's private data, but the anchor is never drained when the
-port is removed.
+On ESP32-P4, loads can observe updated instruction bytes in the data
+cache while instruction fetch still sees stale bytes. During boot,
+runtime constant patching can then use an invalid address.
 
-The close callback does kill the anchored URBs, but it runs before the
-line discipline is released: tty_release() calls ->close() before
-tty_ldisc_release(), and some line disciplines (e.g. ppp) call
-tty->ops->write() directly from their transmit path.  A write
-submitted after the close callback has drained the anchor will
-therefore remain in flight until the port is removed, where the
-deferred giveback of the URB accesses the already freed private data:
+Write back L1D and L2 for the affected PSRAM range, invalidate L1I
+and issue fence.i. Use 32 KiB chunks so interrupts can run between
+chunks. Bound polling per command and stop issuing commands after a
+timeout. Treat failure to synchronize patched kernel text as fatal
+and exclude the synchronization helpers from kprobes.
 
-    BUG: KASAN: slab-use-after-free in usb_anchor_suspend_wakeups
-    Write of size 4 at addr ...
-    ...
-    usb_anchor_suspend_wakeups
-    __usb_hcd_giveback_urb
-    ...
-    Freed by task 11:
-    ...
-    usb_serial_device_remove
-    ...
-    kfree
+Use checked synchronization for executable loading, signal return
+trampolines, the first executable NOMMU mapping of a region and
+growth of the NOMMU program break. A failed mmap synchronization
+discards the new mapping. A failed brk synchronization returns the
+current break.
 
-Fix this by killing any anchored URBs in port_remove() before freeing
-the private data, as is already done by the garmin_gps driver.  The
-completion handler also queues the port work, which
-usb_serial_disconnect() cancelled before removing the port, so cancel
-the work again before returning.
+On ESP32-P4, honor nonempty intervals in riscv_flush_icache(). Check
+that the requested interval is covered by the calling process's
+mappings under mmap_lock. Return -EINVAL for reversed intervals and
+-EFAULT for gaps. Propagate cache synchronization errors. Keep the
+existing whole-cache flush for empty intervals.
 
-Fixes: e6421583953f ("USB: serial: opticon: stop all I/O on close()")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+An earlier board test reproduced stale instructions after fence.i
+alone. On the Waveshare ESP32-P4-Module-DEV-KIT, a userspace probe
+received SIGILL at the first instruction written to an executable
+mapping with the published v1 patch. With v2, the same probe executes
+modified instructions after riscv_flush_icache() with flags 0 and
+LOCAL. It also checks return values for unmapped, reversed and empty
+ranges and invalid flags. The board boots to a shell, runs bFLT
+programs and delivers SIGUSR1 to the shell.
+
+The syscall also builds with ESP32-P4 support disabled in an RV32
+NOMMU configuration.
+
+Detect the ESP32-P4 from the root Device Tree compatible before jump
+label initialization. Use that result to gate access to the cache
+controller and ESP32-P4 range handling in riscv_flush_icache().
+
+Perform PSRAM synchronization in flush_icache_range() so callers such
+as KGDB and the module loader get the required cache maintenance.
+Synchronize the two instructions of an RV32 runtime constant together.
+Keep checked error handling for userspace.
+
+AI assisted with the cache paths and the test preparation.
+
+Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
+Signed-off-by: Vítor Hugo Silva <vitorhg20080@gmail.com>
 ---
-v2:
-- Cancel the port work queued by the completion handler: it is
-  queued after usb_serial_disconnect() cancelled it and could
-  otherwise outlive the port.
+Changes in v3:
+- Detect the running SoC before enabling ESP32-P4 cache synchronization
+  and syscall range handling.
+- Synchronize PSRAM from flush_icache_range() and batch the RV32
+  runtime constant instruction pair.
+- Boot-tested v3 on the Waveshare ESP32-P4-Module-DEV-KIT. The shell
+  handled SIGUSR1 and the same userspace icache probe passed.
 
- drivers/usb/serial/opticon.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+v2: https://lore.kernel.org/r/20261127221346.197911-1-vitorhg20080@gmail.com
 
-diff --git a/drivers/usb/serial/opticon.c b/drivers/usb/serial/opticon.c
-index 152dfc901cd8..3477faff1e24 100644
---- a/drivers/usb/serial/opticon.c
-+++ b/drivers/usb/serial/opticon.c
-@@ -368,6 +368,12 @@ static void opticon_port_remove(struct usb_serial_port *port)
- {
- 	struct opticon_private *priv = usb_get_serial_port_data(port);
+ arch/riscv/include/asm/cacheflush.h    |  13 ++-
+ arch/riscv/include/asm/runtime-const.h |  17 ++-
+ arch/riscv/kernel/patch.c              |  22 +++-
+ arch/riscv/kernel/setup.c              |   5 +
+ arch/riscv/kernel/signal.c             |   6 +-
+ arch/riscv/kernel/sys_riscv.c          |  43 +++++++-
+ arch/riscv/mm/cacheflush.c             | 137 +++++++++++++++++++++++++
+ fs/binfmt_flat.c                       |   6 +-
+ fs/exec.c                              |  10 +-
+ include/linux/cacheflush.h             |   7 ++
+ mm/nommu.c                             |  31 +++---
+ 11 files changed, 265 insertions(+), 32 deletions(-)
+
+diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
+index c2b0a2928f06..b87b06292606 100644
+--- a/arch/riscv/include/asm/cacheflush.h
++++ b/arch/riscv/include/asm/cacheflush.h
+@@ -75,15 +75,26 @@ void flush_icache_mm(struct mm_struct *mm, bool local);
  
-+	usb_kill_anchored_urbs(&priv->anchor);
-+	/*
-+	 * Killing the anchored URBs may have run the completion handler,
-+	 * which queues the port work after usb_serial_disconnect() cancelled it.
-+	 */
-+	cancel_work_sync(&port->work);
- 	kfree(priv);
+ #endif /* CONFIG_SMP */
+ 
++#define flush_icache_range flush_icache_range
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++extern bool riscv_esp32p4_cache_enabled;
++
++void flush_icache_range(unsigned long start, unsigned long end);
++int esp32p4_sync_user_text(unsigned long start, unsigned long end);
++
++#define flush_icache_user_range_checked esp32p4_sync_user_text
++#else
++#define riscv_esp32p4_cache_enabled false
++
+ /*
+  * RISC-V doesn't have an instruction to flush parts of the instruction cache,
+  * so instead we just flush the whole thing.
+  */
+-#define flush_icache_range flush_icache_range
+ static inline void flush_icache_range(unsigned long start, unsigned long end)
+ {
+ 	flush_icache_all();
+ }
++#endif
+ 
+ extern unsigned int riscv_cbom_block_size;
+ extern unsigned int riscv_cboz_block_size;
+diff --git a/arch/riscv/include/asm/runtime-const.h b/arch/riscv/include/asm/runtime-const.h
+index ce2008bb5227..7000ced5d758 100644
+--- a/arch/riscv/include/asm/runtime-const.h
++++ b/arch/riscv/include/asm/runtime-const.h
+@@ -190,8 +190,7 @@
+ 
+ static inline void __runtime_fixup_caches(void *where, unsigned int insns)
+ {
+-	/* On riscv there are currently only cache-wide flushes so va is ignored. */
+-	__always_unused uintptr_t va = (uintptr_t)where;
++	uintptr_t va = (uintptr_t)where;
+ 
+ 	flush_icache_range(va, va + 4 * insns);
+ }
+@@ -243,8 +242,15 @@ static inline void __runtime_fixup_32(__le16 *lui_parcel, __le16 *addi_parcel, u
+ 	addi_res = cpu_to_le32(addi_insn);
+ 	lui_res = cpu_to_le32(lui_insn);
+ 	mutex_lock(&text_mutex);
+-	patch_insn_write(addi_parcel, &addi_res, sizeof(addi_res));
+-	patch_insn_write(lui_parcel, &lui_res, sizeof(lui_res));
++	if (IS_ENABLED(CONFIG_32BIT) && riscv_esp32p4_cache_enabled) {
++		/* The RV32 pair is contiguous and can share one cache sync. */
++		__le32 insns[] = { lui_res, addi_res };
++
++		patch_text_nosync(lui_parcel, insns, sizeof(insns));
++	} else {
++		patch_insn_write(addi_parcel, &addi_res, sizeof(addi_res));
++		patch_insn_write(lui_parcel, &lui_res, sizeof(lui_res));
++	}
+ 	mutex_unlock(&text_mutex);
  }
  
+@@ -252,7 +258,8 @@ static inline void __runtime_fixup_ptr(void *where, unsigned long val)
+ {
+ #ifdef CONFIG_32BIT
+ 		__runtime_fixup_32(where, where + 4, val);
+-		__runtime_fixup_caches(where, 2);
++			if (!riscv_esp32p4_cache_enabled)
++				__runtime_fixup_caches(where, 2);
+ #else
+ 		__runtime_fixup_32(where, where + 8, val);
+ 		__runtime_fixup_32(where + 4, where + 12, val >> 32);
+diff --git a/arch/riscv/kernel/patch.c b/arch/riscv/kernel/patch.c
+index 2b5adf01c550..a10b91a445c9 100644
+--- a/arch/riscv/kernel/patch.c
++++ b/arch/riscv/kernel/patch.c
+@@ -208,14 +208,15 @@ int patch_text_set_nosync(void *addr, u8 c, size_t len)
+ 	int ret;
+ 
+ 	ret = patch_insn_set(addr, c, len);
+-	if (!ret)
+-		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	return 0;
+ }
+ NOKPROBE_SYMBOL(patch_text_set_nosync);
+ 
+-int patch_insn_write(void *addr, const void *insn, size_t len)
++static int patch_insn_copy(void *addr, const void *insn, size_t len)
+ {
+ 	size_t size;
+ 	int ret;
+@@ -237,13 +238,24 @@ int patch_insn_write(void *addr, const void *insn, size_t len)
+ 
+ 	return 0;
+ }
++NOKPROBE_SYMBOL(patch_insn_copy);
++
++int patch_insn_write(void *addr, const void *insn, size_t len)
++{
++	int ret = patch_insn_copy(addr, insn, len);
++
++	if (!ret && riscv_esp32p4_cache_enabled)
++		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++
++	return ret;
++}
+ NOKPROBE_SYMBOL(patch_insn_write);
+ 
+ int patch_text_nosync(void *addr, const void *insns, size_t len)
+ {
+ 	int ret;
+ 
+-	ret = patch_insn_write(addr, insns, len);
++	ret = patch_insn_copy(addr, insns, len);
+ 	if (!ret)
+ 		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
+ 
+diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
+index d79f99b86033..f99c8dc33601 100644
+--- a/arch/riscv/kernel/setup.c
++++ b/arch/riscv/kernel/setup.c
+@@ -258,6 +258,11 @@ static void __init parse_dtb(void)
+ 	if (early_init_dt_scan(dtb_early_va, dtb_early_pa)) {
+ 		const char *name = of_flat_dt_get_machine_name();
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++		/* Identify the cache hardware before jump label patching. */
++		riscv_esp32p4_cache_enabled =
++			of_flat_dt_is_compatible(of_get_flat_dt_root(), "esp,esp32p4");
++#endif
+ 		if (name) {
+ 			pr_info("Machine model: %s\n", name);
+ 			dump_stack_set_arch_desc("%s (DT)", name);
+diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
+index 59784dc117e4..05266d7c1466 100644
+--- a/arch/riscv/kernel/signal.c
++++ b/arch/riscv/kernel/signal.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/compat.h>
++#include <linux/cacheflush.h>
+ #include <linux/signal.h>
+ #include <linux/uaccess.h>
+ #include <linux/syscalls.h>
+@@ -21,7 +22,6 @@
+ #include <asm/switch_to.h>
+ #include <asm/vector.h>
+ #include <asm/csr.h>
+-#include <asm/cacheflush.h>
+ #include <asm/usercfi.h>
+ 
+ unsigned long signal_minsigstksz __ro_after_init;
+@@ -453,7 +453,9 @@ static int setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ 
+ 	addr = (unsigned long)&frame->sigreturn_code;
+ 	/* Make sure the two instructions are pushed to icache. */
+-	flush_icache_range(addr, addr + sizeof(frame->sigreturn_code));
++	err = flush_icache_user_range_checked(addr, addr + sizeof(frame->sigreturn_code));
++	if (err)
++		return err;
+ 
+ 	regs->ra = addr;
+ #endif /* CONFIG_MMU */
+diff --git a/arch/riscv/kernel/sys_riscv.c b/arch/riscv/kernel/sys_riscv.c
+index 22fc9b3268be..36bdfdedf116 100644
+--- a/arch/riscv/kernel/sys_riscv.c
++++ b/arch/riscv/kernel/sys_riscv.c
+@@ -5,8 +5,9 @@
+  * Copyright (C) 2017 SiFive
+  */
+ 
++#include <linux/cacheflush.h>
++#include <linux/mm.h>
+ #include <linux/syscalls.h>
+-#include <asm/cacheflush.h>
+ #include <asm-generic/mman-common.h>
+ 
+ static long riscv_sys_mmap(unsigned long addr, unsigned long len,
+@@ -52,6 +53,33 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len,
+ }
+ #endif
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++static int esp32p4_flush_icache_mapped_range(unsigned long start,
++					   unsigned long end)
++{
++	struct mm_struct *mm = current->mm;
++	struct vm_area_struct *vma;
++	unsigned long covered = start;
++	int ret = -EFAULT;
++
++	VMA_ITERATOR(vmi, mm, start);
++
++	mmap_read_lock(mm);
++	for_each_vma_range(vmi, vma, end) {
++		if (vma->vm_start > covered)
++			break;
++		covered = vma->vm_end;
++		if (covered >= end) {
++			ret = flush_icache_user_range_checked(start, end);
++			break;
++		}
++	}
++	mmap_read_unlock(mm);
++
++	return ret;
++}
++#endif
++
+ /*
+  * Allows the instruction cache to be flushed from userspace.  Despite RISC-V
+  * having a direct 'fence.i' instruction available to userspace (which we
+@@ -63,8 +91,8 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len,
+  *
+  * sys_riscv_flush_icache() is defined to flush the instruction cache over an
+  * address range, with the flush applying to either all threads or just the
+- * caller.  We don't currently do anything with the address range, that's just
+- * in there for forwards compatibility.
++ * caller. The generic implementation uses a whole-cache flush. ESP32-P4
++ * also synchronizes mapped PSRAM in the requested range.
+  */
+ SYSCALL_DEFINE3(riscv_flush_icache, uintptr_t, start, uintptr_t, end,
+ 	uintptr_t, flags)
+@@ -73,6 +101,15 @@ SYSCALL_DEFINE3(riscv_flush_icache, uintptr_t, start, uintptr_t, end,
+ 	if (unlikely(flags & ~SYS_RISCV_FLUSH_ICACHE_ALL))
+ 		return -EINVAL;
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++	if (riscv_esp32p4_cache_enabled) {
++		if (end < start)
++			return -EINVAL;
++		if (end > start)
++			return esp32p4_flush_icache_mapped_range(start, end);
++	}
++#endif
++
+ 	flush_icache_mm(current->mm, flags & SYS_RISCV_FLUSH_ICACHE_LOCAL);
+ 
+ 	return 0;
+diff --git a/arch/riscv/mm/cacheflush.c b/arch/riscv/mm/cacheflush.c
+index f8ead7cb7c7d..b8cebf188210 100644
+--- a/arch/riscv/mm/cacheflush.c
++++ b/arch/riscv/mm/cacheflush.c
+@@ -4,10 +4,147 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/align.h>
++#include <linux/export.h>
++#include <linux/io.h>
++#include <linux/irqflags.h>
+ #include <linux/of.h>
++#include <linux/panic.h>
+ #include <linux/prctl.h>
++#include <linux/sizes.h>
+ #include <asm/acpi.h>
+ #include <asm/cacheflush.h>
++#include <asm/kprobes.h>
++
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++bool riscv_esp32p4_cache_enabled __ro_after_init;
++
++#define ESP32P4_CACHE_BASE		0x3ff10000
++#define ESP32P4_CACHE_SYNC_CTRL		0x98
++#define ESP32P4_CACHE_SYNC_MAP		0x9c
++#define ESP32P4_CACHE_SYNC_ADDR		0xa0
++#define ESP32P4_CACHE_SYNC_SIZE		0xa4
++
++#define ESP32P4_CACHE_INVALIDATE	BIT(0)
++#define ESP32P4_CACHE_WRITEBACK		BIT(2)
++#define ESP32P4_CACHE_SYNC_DONE		BIT(4)
++#define ESP32P4_CACHE_SYNC_MAX_POLLS	1000000
++
++#define ESP32P4_CACHE_L1_I0		BIT(0)
++#define ESP32P4_CACHE_L1_D		BIT(4)
++#define ESP32P4_CACHE_L2		BIT(5)
++
++#define ESP32P4_PSRAM_START		0x48000000UL
++#define ESP32P4_PSRAM_END		0x4c000000UL
++#define ESP32P4_CACHE_MAX_LINE		128
++
++static int esp32p4_cache_sync(u32 map, u32 start, u32 size, u32 op,
++			       unsigned int count)
++{
++	/* The caller holds local IRQs disabled on the single supported hart. */
++	static bool sync_failed;
++	void __iomem *base = (void __iomem *)ESP32P4_CACHE_BASE;
++	unsigned int polls;
++
++	if (sync_failed)
++		return -EIO;
++
++	writel(map, base + ESP32P4_CACHE_SYNC_MAP);
++	writel(start, base + ESP32P4_CACHE_SYNC_ADDR);
++	writel(size, base + ESP32P4_CACHE_SYNC_SIZE);
++
++	while (count--) {
++		writel(op, base + ESP32P4_CACHE_SYNC_CTRL);
++		/* Order the sync command before reading its completion status. */
++		mb();
++		for (polls = 0; polls < ESP32P4_CACHE_SYNC_MAX_POLLS; polls++) {
++			if (readl(base + ESP32P4_CACHE_SYNC_CTRL) & ESP32P4_CACHE_SYNC_DONE)
++				break;
++			cpu_relax();
++		}
++		if (polls == ESP32P4_CACHE_SYNC_MAX_POLLS) {
++			sync_failed = true;
++			return -ETIMEDOUT;
++		}
++	}
++
++	return 0;
++}
++NOKPROBE_SYMBOL(esp32p4_cache_sync);
++
++static int esp32p4_cache_writeback(u32 start, u32 size)
++{
++	int ret;
++
++	/* Repeat writeback to avoid losing a sync with conflicting writes. */
++	ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_D, start, size, ESP32P4_CACHE_WRITEBACK, 2);
++	if (ret)
++		return ret;
++
++	return esp32p4_cache_sync(ESP32P4_CACHE_L2, start, size, ESP32P4_CACHE_WRITEBACK, 2);
++}
++NOKPROBE_SYMBOL(esp32p4_cache_writeback);
++
++static int esp32p4_sync_text(unsigned long start, unsigned long end, bool fatal)
++{
++	unsigned long flags;
++
++	if (!riscv_esp32p4_cache_enabled)
++		return 0;
++
++	start = max(start, ESP32P4_PSRAM_START);
++	end = min(end, ESP32P4_PSRAM_END);
++	if (start >= end)
++		return 0;
++
++	start = ALIGN_DOWN(start, ESP32P4_CACHE_MAX_LINE);
++	end = ALIGN(end, ESP32P4_CACHE_MAX_LINE);
++
++	/* Allow interrupts between chunks if they were enabled on entry. */
++	while (start < end) {
++		u32 size = min_t(u32, end - start, SZ_32K);
++		int ret;
++
++		local_irq_save(flags);
++		ret = esp32p4_cache_writeback(start, size);
++		if (!ret)
++			ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_I0, start, size,
++						 ESP32P4_CACHE_INVALIDATE, 1);
++		if (ret) {
++			if (fatal)
++				panic("ESP32-P4 text cache sync failed: %d\n", ret);
++			local_irq_restore(flags);
++			return ret;
++		}
++
++		local_flush_icache_all();
++		local_irq_restore(flags);
++		start += size;
++	}
++
++	return 0;
++}
++NOKPROBE_SYMBOL(esp32p4_sync_text);
++
++void flush_icache_range(unsigned long start, unsigned long end)
++{
++	esp32p4_sync_text(start, end, true);
++	flush_icache_all();
++}
++EXPORT_SYMBOL(flush_icache_range);
++NOKPROBE_SYMBOL(flush_icache_range);
++
++int esp32p4_sync_user_text(unsigned long start, unsigned long end)
++{
++	int ret = esp32p4_sync_text(start, end, false);
++
++	if (!ret)
++		flush_icache_all();
++
++	return ret;
++}
++NOKPROBE_SYMBOL(esp32p4_sync_user_text);
++#endif
+ 
+ #ifdef CONFIG_SMP
+ 
+diff --git a/fs/binfmt_flat.c b/fs/binfmt_flat.c
+index b5b5ca1a44f7..890a81d805dc 100644
+--- a/fs/binfmt_flat.c
++++ b/fs/binfmt_flat.c
+@@ -32,6 +32,7 @@
+ #include <linux/user.h>
+ #include <linux/slab.h>
+ #include <linux/binfmts.h>
++#include <linux/cacheflush.h>
+ #include <linux/personality.h>
+ #include <linux/init.h>
+ #include <linux/flat.h>
+@@ -40,7 +41,6 @@
+ 
+ #include <asm/byteorder.h>
+ #include <linux/unaligned.h>
+-#include <asm/cacheflush.h>
+ #include <asm/page.h>
+ #include <asm/flat.h>
+ 
+@@ -830,7 +830,9 @@ static int load_flat_file(struct linux_binprm *bprm,
+ #endif /* CONFIG_BINFMT_FLAT_OLD */
+ 	}
+ 
+-	flush_icache_user_range(start_code, end_code);
++	ret = flush_icache_user_range_checked(start_code, end_code);
++	if (ret)
++		return ret;
+ 
+ 	/* zero the BSS,  BRK and stack areas */
+ 	if (clear_user((void __user *)(datapos + data_len), bss_len +
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..9066d2bebd1a 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -23,6 +23,7 @@
+  * formats.
+  */
+ 
++#include <linux/cacheflush.h>
+ #include <linux/kernel_read_file.h>
+ #include <linux/slab.h>
+ #include <linux/file.h>
+@@ -827,8 +828,13 @@ EXPORT_SYMBOL(open_exec);
+ ssize_t read_code(struct file *file, unsigned long addr, loff_t pos, size_t len)
+ {
+ 	ssize_t res = vfs_read(file, (void __user *)addr, len, &pos);
+-	if (res > 0)
+-		flush_icache_user_range(addr, addr + len);
++
++	if (res > 0) {
++		int ret = flush_icache_user_range_checked(addr, addr + len);
++
++		if (ret)
++			return ret;
++	}
+ 	return res;
+ }
+ EXPORT_SYMBOL(read_code);
+diff --git a/include/linux/cacheflush.h b/include/linux/cacheflush.h
+index 55f297b2c23f..6a7d6f425737 100644
+--- a/include/linux/cacheflush.h
++++ b/include/linux/cacheflush.h
+@@ -26,4 +26,11 @@ static inline void flush_icache_pages(struct vm_area_struct *vma,
+ 
+ #define flush_icache_page(vma, page)	flush_icache_pages(vma, page, 1)
+ 
++#ifndef flush_icache_user_range_checked
++#define flush_icache_user_range_checked(start, end) ({	\
++	flush_icache_user_range((start), (end));		\
++	0;						\
++})
++#endif
++
+ #endif /* _LINUX_CACHEFLUSH_H */
+diff --git a/mm/nommu.c b/mm/nommu.c
+index 6c6f95329674..f310d1e29f09 100644
+--- a/mm/nommu.c
++++ b/mm/nommu.c
+@@ -16,6 +16,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/cacheflush.h>
+ #include <linux/export.h>
+ #include <linux/mm.h>
+ #include <linux/sched/mm.h>
+@@ -395,10 +396,9 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
+ 		return brk;
+ 	}
+ 
+-	/*
+-	 * Ok, looks good - let it rip.
+-	 */
+-	flush_icache_user_range(mm->brk, brk);
++	if (flush_icache_user_range_checked(mm->brk, brk))
++		return mm->brk;
++
+ 	return mm->brk = brk;
+ }
+ 
+@@ -1193,7 +1193,7 @@ unsigned long do_mmap(struct file *file,
+ 	/* okay... we have a mapping; now we have to register it */
+ 	result = vma->vm_start;
+ 
+-	current->mm->total_vm += len >> PAGE_SHIFT;
++
+ 
+ share:
+ 	BUG_ON(!vma->vm_region);
+@@ -1201,6 +1201,19 @@ unsigned long do_mmap(struct file *file,
+ 	if (vma_iter_prealloc(&vmi, vma))
+ 		goto error_vma_iter_prealloc;
+ 
++	/* Flush the region before publishing its first executable mapping. */
++	if (vma->vm_flags & VM_EXEC && !region->vm_icache_flushed) {
++		ret = flush_icache_user_range_checked(region->vm_start,
++						      region->vm_end);
++		if (ret)
++			goto error_free_mapped;
++
++		region->vm_icache_flushed = true;
++	}
++
++	if (region->vm_usage == 1)
++		current->mm->total_vm += len >> PAGE_SHIFT;
++
+ 	add_nommu_region(region);
+ 
+ 	setup_vma_to_mm(vma, current->mm);
+@@ -1208,13 +1221,6 @@ unsigned long do_mmap(struct file *file,
+ 	/* add the VMA to the tree */
+ 	vma_iter_store_new(&vmi, vma);
+ 
+-	/* we flush the region from the icache only when the first executable
+-	 * mapping of it is made  */
+-	if (vma->vm_flags & VM_EXEC && !region->vm_icache_flushed) {
+-		flush_icache_user_range(region->vm_start, region->vm_end);
+-		region->vm_icache_flushed = true;
+-	}
+-
+ 	up_write(&nommu_region_sem);
+ 
+ 	return result;
+@@ -1250,6 +1256,7 @@ unsigned long do_mmap(struct file *file,
+ 	show_mem();
+ 	ret = -ENOMEM;
+ 
++error_free_mapped:
+ 	/* in case that the region is allocated via do_mmap_private() */
+ 	if ((region->vm_usage == 1) && (region->vm_flags & VM_MAPPED_COPY))
+ 		free_page_series(region->vm_start, region->vm_top);
 -- 
-2.34.1
+2.56.1
 
