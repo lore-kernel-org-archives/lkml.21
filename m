@@ -1,69 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080201;
-	b=ZcHsF+cD2MBBoXacGJJBCwR/tKqTJFi0zP51ydywPEmtaq1Zk2TxQkIQW3YdSxduTh6f
-	 3wKjdlrg0+KAeQed7qQNBtLyWruBUoWK+Jt+NLnLAZN9O6b4VzeFILv1IkPAhjZsvjFLa
-	 bTMXEqADFBMcFcl+AaAb7W1WRslIP2qg7GmM7BgxLpV6PEvqRlMk6YlxdqK+3j5Yvh6s9
-	 OpjPTlQ6EWN0HyLHAI38sysIRQMLK22k2nuQrVA1OkbW9ViVgkVQzm6JbkvfggF9z4amU
-	 VeoJ0rzC/5ZUtHHjqWN+jcyb/4SFsvIu+SlwK33w+zDh8ak2RXNmShAzp5EuX4m7QiQ==
+	t=1796080215;
+	b=oLrh+KLQBSwmGBobYYfqwNb7kt4B0XaYHZvdhoAG44ykhKFjzQWKnZVTf0ifWk3DtD+V
+	 3mixlK+eajIwAKLrgtKwrkOU7+G5bJqN0uK/uZKeM8HOMlU4riUCDEhfT770NKjTll9Nd
+	 g4QhjdBfR1KfPFkptbte+tEp9WIrw/WcxNEzGNFfDcGztatNmZFAmG/gtIaK7+Ef4VkMQ
+	 1lsLW3tkS6+sDAXD27lTfu8MwyvnYam35URy0ZXk9uGSP4W8eqf8sPuTAB3xL3MCbONTD
+	 1HuP7+iuXfbrENWB+6wx8p1KyqW5MAeUOc+wqAZ2/KNSBIoQX63BbEBp0p+HN04V7AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080201;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oUN4c2/BYMpOEu9ZS55OMEf3zsv7HaOjoRpBfD4r7ac=;
-	b=goNXYX/F9aOyuxaPQoHBvRnjvHAmiPBZvCBr/it+ch1e1rTyuvO0cwWuQ2GSitc4DX3b
-	 AJUP5MRdgFxyEGufjTCoViUINnxFIzSgrPnVXFau56fnzueHfxq5SgKhpohwCHAkKQn2D
-	 qN5UACeUUJxe4230CsyIisNAhHmN2+0P7UOaK5ozq86ho3uyH3l0d6BZOEGY9/N4pGjYa
-	 6l6gEjWdWwGngFr0zan6oOYGrrezcOcmCw9n2TGBPzO0eTznT2By1VxzOFyJSvYZ9UcRX
-	 17v/Nzv8PWNj/bWjhLUOSyP2fQVH6QW2aRYV4zIFZvOGdNfI3x1AnlGK6Sw2FEglExg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080215;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=ZGhTNS5EPvXsZi4sFxyctGKzUSBvQIivlML+E14pl8w=;
+	b=hbZNyZ+9sgBNIbtTSjZtYXGn8eIGVeBmPbOYoIggylxRI2+AtZY3FKMOqHAqqdO55PAa
+	 oj99fO8G+a9rPIieEOja3BzNZrlGSHEJ6B6TuXWqRDneHmgTfBvKlKGtlVWu+AXK70SrV
+	 X3WSP4HKYqc29kKeOFkgTyksSnWAwwAdl4qw4w2KYelrevZWbqADQbbP4Zzj8XkwesP1C
+	 50Ej4a1zplN+Nfjptk1adon8W9a9jlZY59IRhGc0brsN0/eq3P26GC0WD0IWhG7aE9QrW
+	 uW4fOJzJDKPuMSo04oMbP+rOcIhSAuKdig6tRX91lf8TaSR6t7BGMVa+pOuSuGMnOXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUrRckJN;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="n/M/8kqR";
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11CE606A32E;
-	Mon, 30 Nov 2026 23:10:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11CE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDFF606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 23:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DDFF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VUrRckJN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796080201; x=1827616201;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=oUN4c2/BYMpOEu9ZS55OMEf3zsv7HaOjoRpBfD4r7ac=;
-  b=VUrRckJN1y3MHIlren1QMHMznoq7/p8uvh4QpBfOilp10JbQ0LUSS7lI
-   4KymqsBIKSBkuocVWGDehEER1xuAWdZ2kUCbtIT+mfIgZR6LCflWljDtv
-   VBvUEvpmjnI0oyqYVWB732LdlKFxvFa0fPp21E4pS7Mztleaq+SEVpyD/
-   owJO0MWHgZKqIUplPs+xlEbURE8f1B8t+5/ihDVx7hHymB0QHlWAIoWsH
-   pb/bZnP5Dih/fCziU6WkNBPvQUZEQTLX6+lPdrQh495StFJY2QVdc/Tuc
-   GUEHnx+enSgcnZJzzIytwDu8iVfBCQGMS0JJl5To/IWF86diPkvsmiZOo
-   Q==;
-X-CSE-ConnectionGUID: MS5cAMTiQiK8bpSMeMydxA==
-X-CSE-MsgGUID: 9amYTPJ2QJuJSa1WYjD+Qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4939200"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4939200"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:10:01 -0800
-X-CSE-ConnectionGUID: doZo3kvKSFCiDIvRxssAhg==
-X-CSE-MsgGUID: qJNDCK4ARBeV35XYFfXljQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="14823833"
-Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:10:00 -0800
-Message-ID: <1c79db97-6951-4ba0-b76b-2d232a735f6c@intel.com>
-Date: Mon, 30 Nov 2026 15:09:57 -0800
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=n/M/8kqR
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id Y93bxslO0yb4YYAVixrNHZ; Mon, 30 Nov 2026 23:10:14 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YAVixI7cs8cn4YAVixlk2C; Mon, 30 Nov 2026 23:10:14 +0000
+X-Authority-Analysis: v=2.4 cv=Qrde3Uyd c=1 sm=1 tr=0 ts=6b0e0256
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=22Ak0VDkhMhQidxQytcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=ZGhTNS5EPvXsZi4sFxyctGKzUSBvQIivlML+E14pl8w=; b=n/M/8kqR43AR
+	HC+teP6A+EQhxx5/XeHSaoUUlrRhg4eytFnzT3fpCaDOJhcWbvoOi9P6AaDcIZ010nhfj0BdYKTby
+	BXjPTCB9oubYUccUcSNkvaGa3VWpJkxiS8obXmALkVr2zJQkaLd02snKmKsKTlS6m4IJ920jIbvXf
+	veKWMq/eW278jP7oCgUBW6FDTrUl/Z45J4iT8p3feS8QAufDWFN/SCrJrgoLQ6nRdtLZBN5+RnwSQ
+	DPwQFu/Y7WLMbiRvf0K2PPEvGT2Knii8gu2UuJLrUdKk365LVOxC1mZbAIQlhXieXiBgLqJFqpM4s
+	aFwtMOypn4udknBnWAqgPw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59746)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYAVh-00000000zU0-3TA8;
+	Tue, 01 Dec 2026 04:40:13 +0530
+Message-ID: <e76b08e2-9fb3-4517-b7a5-4751b83ee8c2@roeck-us.net>
+Date: Mon, 30 Nov 2026 15:10:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,87 +76,106 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 1/2] arch/x86: handle ARCH_SHSTK_ENABLE
- explicitly
-To: Bill Roberts <bill.roberts@arm.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- Ingo Molnar <mingo@redhat.com>, rick.p.edgecombe@intel.com,
- Shuah Khan <shuah@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- x86@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-References: <20261102181708.29178-1-bill.roberts@arm.com>
-From: Dave Hansen <dave.hansen@intel.com>
+Subject: Re: [PATCH 0/5] watchdog: Set missing .owner = THIS_MODULE in
+ watchdog_ops
+To: Ian Rogers <irogers@google.com>, Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261130225410.98349-1-irogers@google.com>
 Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261102181708.29178-1-bill.roberts@arm.com>
-Content-Type: text/plain; charset=UTF-8
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261130225410.98349-1-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYAVh-00000000zU0-3TA8
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:59746
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 7
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfDBAWAonp+UaSAN7MdUpvDzStgsvr7taErAJjR30F9MTP8YMM8UF34mdkYEdYYnnkWjRdK9/uc6pZXvPe/niKnWWx5Mv29GE4ayM1obV7sc0l9bdLNPb
+ ptJ/KUJM3D3HCyMQ5lV6ikIhU3NE4ZyQ+B43yKqt6j67+ON/uo/TH3OGGtidIOI6G2dvFHU9Enm2FxwtwHsyG5VXjZHfXN+PbkDuo9J7zH6HfHNULCtGBqFP
 
-While I applaud the restraint in just having an LLM write the changelog,
-I had a really hard time reading this. How does this (LLM-assisted)
-version look? It feels more readable to me.
+Hi Ian,
 
---
+On 11/30/26 14:54, Ian Rogers wrote:
+> watchdog_open() calls try_module_get(wdd->ops->owner) so a modular
+> watchdog driver cannot be unloaded while /dev/watchdog is open. Five
+> modular watchdog drivers omit .owner = THIS_MODULE in their const struct
+> watchdog_ops definitions, leaving wdd->ops->owner NULL.
+> 
+> Split per driver to simplify review and stable backporting.
+> 
+> Tooling note: Found using Clang's require_explicit_initialization
+> attribute; an AI coding assistant helped audit call sites, verify Fixes
+> commits, and draft the changelogs. All five drivers were build-tested as
+> modules (-DMODULE) with LLVM=1.
+> 
+> Ian Rogers (5):
+>    watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
+>    watchdog: bd96801_wdt: Set .owner = THIS_MODULE in watchdog_ops
+>    watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
+>    watchdog: max77620: Set .owner = THIS_MODULE in watchdog_ops
+>    watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
 
-x86/shstk: Don't treat ARCH_SHSTK_UNLOCK as ARCH_SHSTK_ENABLE
+Series applied. Note that I dropped the second Fixes: tag from the first
+patch as suggested by Sashiko.
 
-On x86, normal arch_prctl() syscalls and ptrace() callers share
-shstk_prctl() to control user shadow stack. It identifies ptrace()
-callers by 'task != current'.
+Thanks,
+Guenter
 
-ARCH_SHSTK_UNLOCK is only meant for ptrace() callers. Normal syscall
-callers should never use it. If they do, they accidentally get
-ARCH_SHSTK_ENABLE behavior.
-
-This happens because ARCH_SHSTK_UNLOCK is handled only in the ptrace
-case. In the 'task == current' case, shstk_prctl() handles the other
-options and assumes that any remaining one is ARCH_SHSTK_ENABLE, so
-ARCH_SHSTK_UNLOCK falls through to the enable path.
-
-This is surprising behavior, but does not give userspace any control
-that it doesn't already have.
-
-Check for ARCH_SHSTK_ENABLE explicitly and return -EINVAL for any
-unhandled option.
