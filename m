@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796015134;
-	b=jG7JpxYZXD/+NNes07Hyk52maH2NtdnfXi2h+3iXhBMMc1bsfo6OnnyH6FaMZ19c8b04
-	 y435Hn1lvE25IlPv8AgB9i9Ct1PIzcr2VWNH9X6hGXvDvUOTwCx6whtStAigxzTh+jWul
-	 /hLAXms9diXQAUqpUxRz9p6q5spsF7I4/T33cA82dYeMKyDG9xCk9Yo0g4Ed0X4mBjxQK
-	 G601pI/WBkcBdfVyCGWOlgMiA9I2fyvDhEmDFXUNcItWURijSpLH4upXP7ZeDuxM8gQmA
-	 DQwAQJ2GdTt985qh30MkQj/tabkL5bui9smRsmAGm4W9S3u7HjVgonWM20bcrI1VS/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796015134;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=VYbY5NNp7WYXmYvtxoAWPKZVTV/x9U7RgtUMuI30qNo=;
-	b=d7ODp2WwF8pAtzDHtanx15ppYRsY5FNT7u+bY6SSSHhWHbqphzHEerh3BfByRQV7qvOU
-	 UvBfXJgEElzx0vyNZAUAZ0+AB47KVHI0xTHfH5eXc3vkPhcTIIlojb2n/tkGtly1TYDKK
-	 USSgBR1hevhDApgYDcPNEYFwioxmtBqlLy+Q4muRUp4nh4pGcXISiomPH1gIGVG5eRsrK
-	 SXxSRdei6tnIXm0CyORHI+5wMJYEFH9lFKgALnl5CH0QtWsllVczc3cQVuuYFNkYm0/Tq
-	 8OIyS58B1/lBbn3BMHLK87AT1EXUqSLVyovMZLo0qsQwbddm7kAim3QHkVW8WyXPx1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 51B33606A327;
-	Mon, 30 Nov 2026 05:05:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B33606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxdvAbBA1rVykkAA--.35884S3;
-	Mon, 30 Nov 2026 13:05:31 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxxMwZBA1rri44AA--.18425S3;
-	Mon, 30 Nov 2026 13:05:30 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH bpf-next v3 1/2] selftests/bpf: Fix uprobe_autoattach test
-Date: Mon, 30 Nov 2026 13:05:27 +0800
-Message-ID: <20261130050528.21781-2-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261130050528.21781-1-yangtiezhu@loongson.cn>
-References: <20261130050528.21781-1-yangtiezhu@loongson.cn>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796015173;
+	b=1FTE0IHE+utoIb5pGvr0MnzWQVEjCrDI6I+q7CITLRfN0qzga2XbI2317wLOJcoIK1iN
+	 07Pfx3T65IU9qGjvDx8Q3pAKA7cdfSkUSwEEY1UC0ekjmlbd3h+HHfN77QHtYuLfeYCXn
+	 n2RnUtDl3NzYV2s2m7rj+PQZtIJoUeiPkxwlS8ofs4GM5i4GT4uGbcTjU1OVfdBG+jIMF
+	 cGEIJiAcIqrvTxJw93SIctz+6271U3FbMn5S567TVaHxZNT7F8Xl4XL2/qcEzWW29rbwp
+	 FCqelMmJXzcKSgpKB7+7WcEm77Qo4PU9hmzNmSXj0RBlq5Neuc8mCwqXk3o/LhVd7xA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796015173;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UApgKpg4FbecB4fTrhCfjCVVw1iPcVodojdMjuiIYIM=;
+	b=Q/PSP7iv8TmnRmkxfA9TaThjQxBNBGZEgAcjZFzAm4C/6CzqOoSYH21u9G7kR7b5requ
+	 E98olLqWPUANrgWvVzhEz99Cznlzy/38Y2uWPizuv7xAFEzpVr1zWMOeLNvFAA4qyHFkf
+	 FJ1ozJ9CGnCVlwCGnO6jWW4Fuj8Lo5MAP5VNiqHHCkjjXkA+YjUQdXlU159R78AKU2Yrp
+	 puXPt6/VNWqZ8xMzgT76CiEBMN4ZMa/W146tsre669lig/l+0+pfSufkS3OCAa8mFuky6
+	 Jg8yhF/E04i0u5CNSdd7M3PPiR7r5qmB1ZWxhbBhoeqg0kIVf6MRdQGYd1aNCyHSCcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wifvddb0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A39606A31C;
+	Mon, 30 Nov 2026 05:06:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wifvddb0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796015172;
+	b=Upy2eGELAjKINGRlrkkj5qUDyk7BFYDPyMLp+A9dqhoHeyvC7Ht53/hwkIS+q0PQ9iwv
+	 d2bBqA5QmgSZYMGUocGntJQrkxMWCMqwXXrUEb7KdbaVIopj+TKw2UJh88PPr92Mpw3yD
+	 8KtdPdbMYw45f9rQECOBz/jSiVbcXuhyxWTiLaiWa++lTeDoHt1qHKpgJEceZ4Aq4yXFz
+	 STe5iC+bdWmcBaYP3qpen0UdwXtfKmXP2TDqO0+w7+/lEfptfZZTGpDlcKJpHpVfR1dne
+	 Rjr/p6i8QwyOH++2dAPCHtCvDCJ+9Sco/0dwACah2TUXWMXmn7NJkyeG10m9Jx4soWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796015172;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UApgKpg4FbecB4fTrhCfjCVVw1iPcVodojdMjuiIYIM=;
+	b=2uMposHAeLVirz/qhrQU4Ff/LRYjMtv4LAQRp6QrJPkIGtxWSo8ZWOugbjrQ74Tj2ibV
+	 C4pkQ794Wz5j64TqC2rEK1ZFRat1H9SW3t/eZ98t6aFQ8IgZCaYiGQuFfcM47kBDi1FfD
+	 cL7Rzre536bSM0QjUn+mRG5YhDe5JBPuzzt4GY8BDb1xdutaXvwQahk0kq4SHE1phtp5v
+	 /BUjE9n5qtgv7bFRrMgXvk8xTjyrfh57Hq66Kk1y1jAUR4lp7+YAZND92OjTKwHbYh0xo
+	 qRTaUSlZjTfYIluRKV8zsXygBgxQbt5FYKNx3Ib5MZnwOHobEWH6W/iccgSLtZEwpJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B51071F000C1;
+	Mon, 30 Nov 2026 05:06:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796015172;
+	bh=UApgKpg4FbecB4fTrhCfjCVVw1iPcVodojdMjuiIYIM=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Wifvddb0/Ariqa1aMo9tih7hIUpXata6BNA9cx3J3b31Q/6ypy6bXLtoMQGnxdVs3
+	 omwSZlzqUhexd1saGvREpN07NJ7IDEv9sujyy+A/rfXQCdRnW8aEB5X6bcaUvRH/Cr
+	 h6MWVEePzfs4O8vIS5q85+LvgEx2aL+fFqMP7crTp3r/HEYWkyKf1iSivdp2ZUQl/v
+	 64UMSnVlL+oVAV7847X6vuHQVBIBHsQeVFHoMJvFkRIxeDSEisna2aK6Mo5XYK/v61
+	 TwMiZawHw3AKvhWztiVa0G59olLAtAW/KLf9axzO0spCc58ROy+eLPGg+DAT55/GYj
+	 96RF8aTw8iFQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4483A4E69B;
+	Mon, 30 Nov 2026 05:06:08 +0000 (UTC)
+From: Moncef Mechri via B4 Relay <devnull+moncef.mechri.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 02:06:05 -0300
+Subject: [PATCH] ACPI: LPIT: Avoid u64 multiplication overflow in residency
+ counters
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,127 +83,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxxMwZBA1rri44AA--.18425S3
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxAFyxury5ury7Xw18Ar43urX_yoWrWr1rpa
-	97urW7KF9aqw43ZFyUGayUWF4Fqr4qvr15Jrn7t34fZr17Gr4kJw17KF4Ut3Z8GrZavw15
-	Zw47trWrXFWxZFgCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE
-	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU82g43UUUUU==
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-acpi-lpit-residency-overflow-v1-1-baa9d8b085ce@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqEMAwAwK+EnA3YCrr2K4sHaVMNSFtS0V3Ev
+ wvOA+bCyipc0cGFyodUyQkdmAbQr3NamCSgA7St7Y2xI82+CG1FdlKuEjj5P+WDNW75pN527dg
+ Nn8BDxAawKEf5vf13uu8H5bmC+m4AAAA=
+X-Change-ID: 20261129-acpi-lpit-residency-overflow-62309378de7f
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
+Cc: linux-acpi@vger.kernel.org, 
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
+ linux-kernel@vger.kernel.org, Moncef Mechri <moncef.mechri@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796015167; l=4509;
+ i=moncef.mechri@gmail.com; s=20261130; h=from:subject:message-id;
+ bh=/1ly5peAEJDuqD3JMt8KfYhT4WHsL06ys+TP/PJfR4s=;
+ b=2HSBSAmz3Ii3ioWUAJ+Jt8aeE9xycHHgbVxx0fFUrbSTmDIcAG2nwjmv9g+THpdVXbVoFGEFZ
+ rtwzeXziCwXBIOf5TMfhX90EsL9IMlx9g9z5HRCraB4Hxc5nUCiDxoO
+X-Developer-Key: i=moncef.mechri@gmail.com; a=ed25519;
+ pk=JBiV0QQIDgdWrPavu3mnOMkgdVrKnei/lJ8j9BxANVM=
+X-Endpoint-Received: by B4 Relay for moncef.mechri@gmail.com/20261130 with
+ auth_id=1692
+X-Original-From: Moncef Mechri <moncef.mechri@gmail.com>
+Reply-To: moncef.mechri@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Commit bc72742bebec ("selftests/bpf: Validate arch-specific argument
-registers limits") originally included the header "progs/bpf_misc.h"
-in prog_tests/uprobe_autoattach.c so that FUNC_REG_ARG_CNT is defined
-when checking argument assertions (arg4 through arg8).
+From: Moncef Mechri <moncef.mechri@gmail.com>
 
-Commit 8c2b5e90505e ("selftests/bpf: add bpf_for_each(), bpf_for(),
-and bpf_repeat() macros") removed this include, causing the macro
-FUNC_REG_ARG_CNT to evaluate to 0 in the preprocessor and silently
-skipping all assertions beyond arg3 on every architecture.
+lpit_read_residency_counter_us() converts a raw residency counter to
+microseconds as div64_u64(counter * 1000000ULL, frequency). The
+multiplication overflows u64 once the counter exceeds U64_MAX / 1000000,
+about 1.8e13 ticks, so a wide counter can wrap in the conversion long
+before the hardware counter rolls over.
 
-Define a[FUNC_REG_ARG_CNT] in progs/test_uprobe_autoattach.c so the
-skeleton takes the size of a[] from BTF, and iterate over the array
-size of skel->bss->a in prog_tests/uprobe_autoattach.c rather than
-relying on user-space preprocessor macros. Also use snprintf() to
-keep the original "arg1".."arg8" subtest names in verbose output.
+On a Dell XPS 13 7390 (i7-10710U), the LPIT CPU residency counter is
+MSR 0x632, 64 bits wide, with a counter frequency of 0, so
+lpit_update_residency() uses tsc_khz (1,599,960 kHz at that point). The
+exported low_power_idle_cpu_residency_us therefore wraps after about
+11,529 s (3.2 hours) of total residency. On that laptop, MSR 0x632 read
+36462035739024 while the sysfs file showed 11259838786 us, which is
+exactly ((36462035739024 * 1000000) mod 2^64) / 1599960000. The
+correct value is 22789342070 us. Across a 20,995 s suspend-to-idle the
+sysfs value went up by only 9,464 s, which made the package look as if
+it had been in C10 for less than half of the suspend.
 
-Here are the test results on LoongArch (default FUNC_REG_ARG_CNT
-is 5).
+The memory-mapped system residency counter on this laptop is 32 bits
+wide at 9580 Hz, so its conversion cannot overflow there.
 
-Before:
-  $ sudo ./test_progs -v -t uprobe_autoattach
-  ...
-  test_uprobe_autoattach:PASS:arg1 0 nsec
-  test_uprobe_autoattach:PASS:arg2 0 nsec
-  test_uprobe_autoattach:PASS:arg3 0 nsec
-  #659     uprobe_autoattach:OK
+Convert whole seconds and the remainder separately. The remainder is
+smaller than the frequency, so mul_u64_u64_div_u64() can scale it
+without overflowing, and its quotient always fits in u64. Applied to
+the full counter instead, that helper would raise #DE on x86-64 when the
+quotient does not fit, which the frequency = 1 fallback in
+lpit_update_residency() could cause. Use the new helper for both the
+FFH and the memory-mapped counters.
 
-After:
-  $ sudo ./test_progs -v -t uprobe_autoattach
-  ...
-  test_uprobe_autoattach:PASS:arg1 0 nsec
-  test_uprobe_autoattach:PASS:arg2 0 nsec
-  test_uprobe_autoattach:PASS:arg3 0 nsec
-  test_uprobe_autoattach:PASS:arg4 0 nsec
-  test_uprobe_autoattach:PASS:arg5 0 nsec
-  #659     uprobe_autoattach:OK
+The result is now exact whenever it fits in u64. One that does not,
+which takes a frequency below 1 MHz, still wraps modulo 2^64.
 
-Fixes: 8c2b5e90505e ("selftests/bpf: add bpf_for_each(), bpf_for(), and bpf_repeat() macros")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Checked in userspace against an exact 128-bit computation, including
+frequencies up to U64_MAX and 2 million pseudorandom inputs. On the
+same laptop, a test module containing the same helper ran it in kernel
+context on boundary inputs and on the live MSR value, and matched the
+expected u64 results, including the wrap when the quotient exceeded
+U64_MAX. The patched file was compile-tested with W=1 against
+Fedora 7.3.6 x86-64 headers; a kernel with this patch has not been
+booted.
+
+Fixes: eeb2d80d502a ("ACPI / LPIT: Add Low Power Idle Table (LPIT) support")
+Assisted-by: Claude:claude-opus-5-5
+Assisted-by: Codex:gpt-6.2-sol
+Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
 ---
- .../bpf/prog_tests/uprobe_autoattach.c        | 25 +++++--------------
- .../bpf/progs/test_uprobe_autoattach.c        |  2 +-
- 2 files changed, 7 insertions(+), 20 deletions(-)
+ drivers/acpi/acpi_lpit.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c b/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
-index d5b3377aa33c..f8f486a443b6 100644
---- a/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
-+++ b/tools/testing/selftests/bpf/prog_tests/uprobe_autoattach.c
-@@ -17,7 +17,8 @@ void test_uprobe_autoattach(void)
+diff --git a/drivers/acpi/acpi_lpit.c b/drivers/acpi/acpi_lpit.c
+index b8d98b1b4..cab51d8dd 100644
+--- a/drivers/acpi/acpi_lpit.c
++++ b/drivers/acpi/acpi_lpit.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/cpu.h>
+ #include <linux/acpi.h>
++#include <linux/math64.h>
+ #include <asm/msr.h>
+ #include <asm/tsc.h>
+ #include "internal.h"
+@@ -22,6 +23,21 @@ struct lpit_residency_info {
+ static struct lpit_residency_info residency_info_mem;
+ static struct lpit_residency_info residency_info_ffh;
+ 
++/*
++ * Convert a residency counter value to microseconds. Multiplying the full
++ * counter by 1000000 overflows u64 once it exceeds about 1.8e13 ticks
++ * (about 3.2 hours at 1.6 GHz), so convert whole seconds and the
++ * remainder separately. The remainder is below the frequency, so its
++ * scaled quotient is below 1000000 and cannot overflow.
++ */
++static u64 lpit_residency_us(u64 count, u64 frequency)
++{
++	u64 rem, sec;
++
++	sec = div64_u64_rem(count, frequency, &rem);
++	return sec * 1000000ULL + mul_u64_u64_div_u64(rem, 1000000ULL, frequency);
++}
++
+ static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
  {
- 	const char *devnull_str = "/dev/null";
- 	struct test_uprobe_autoattach *skel;
--	int trigger_ret;
-+	char buf[8];
-+	int trigger_ret, i;
- 	FILE *devnull;
+ 	int err;
+@@ -35,7 +51,7 @@ static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
+ 		if (error)
+ 			return error;
  
- 	skel = test_uprobe_autoattach__open_and_load();
-@@ -49,24 +50,10 @@ void test_uprobe_autoattach(void)
- 		  "check_uretprobe_byname2_rc");
- 	ASSERT_EQ(skel->bss->uretprobe_byname2_ran, 4, "check_uretprobe_byname2_ran");
+-		*counter = div64_u64(count * 1000000ULL, residency_info_mem.frequency);
++		*counter = lpit_residency_us(count, residency_info_mem.frequency);
+ 		return 0;
+ 	}
  
--	ASSERT_EQ(skel->bss->a[0], 1, "arg1");
--	ASSERT_EQ(skel->bss->a[1], 2, "arg2");
--	ASSERT_EQ(skel->bss->a[2], 3, "arg3");
--#if FUNC_REG_ARG_CNT > 3
--	ASSERT_EQ(skel->bss->a[3], 4, "arg4");
--#endif
--#if FUNC_REG_ARG_CNT > 4
--	ASSERT_EQ(skel->bss->a[4], 5, "arg5");
--#endif
--#if FUNC_REG_ARG_CNT > 5
--	ASSERT_EQ(skel->bss->a[5], 6, "arg6");
--#endif
--#if FUNC_REG_ARG_CNT > 6
--	ASSERT_EQ(skel->bss->a[6], 7, "arg7");
--#endif
--#if FUNC_REG_ARG_CNT > 7
--	ASSERT_EQ(skel->bss->a[7], 8, "arg8");
--#endif
-+	for (i = 0; i < ARRAY_SIZE(skel->bss->a); i++) {
-+		snprintf(buf, sizeof(buf), "arg%d", i + 1);
-+		ASSERT_EQ(skel->bss->a[i], i + 1, buf);
-+	}
+@@ -47,7 +63,7 @@ static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
  
- 	fclose(devnull);
- cleanup:
-diff --git a/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c b/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
-index da4bf89d004c..e59a4b8d1891 100644
---- a/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
-+++ b/tools/testing/selftests/bpf/progs/test_uprobe_autoattach.c
-@@ -20,7 +20,7 @@ int uretprobe_byname2_ran = 0;
+ 		*counter &= mask;
+ 		*counter >>= residency_info_ffh.gaddr.bit_offset;
+-		*counter = div64_u64(*counter * 1000000ULL, residency_info_ffh.frequency);
++		*counter = lpit_residency_us(*counter, residency_info_ffh.frequency);
+ 		return 0;
+ 	}
  
- int test_pid;
- 
--int a[8];
-+int a[FUNC_REG_ARG_CNT];
- 
- /* This program cannot auto-attach, but that should not stop other
-  * programs from attaching.
+
+---
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+change-id: 20261129-acpi-lpit-residency-overflow-62309378de7f
+
+Best regards,
 -- 
-2.42.0
+Moncef Mechri <moncef.mechri@gmail.com>
+
 
