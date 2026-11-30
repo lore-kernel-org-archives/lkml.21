@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074489;
-	b=2+MAy4VpxngD/5C2cWK4CuVIdsesWDF0Ptz3aTRyeWmenNPpcmTZh6EfNnVLRAlO2LXe
-	 te63u247aWVpRKc1CBc6/YCVP/JLuf/HPt06rk4wvBiF3BL+F8UvR6iUDDknAiWtxQMYd
-	 hzVIAWDcJnQb60sTYzDol/ABAcPqEhjMIwPmIyz7hsd1g13pRrdHzPZU8opyrzwQaDGD7
-	 XV71yr3Z9Xm4w/6FrOG+VHbSaLHJPf907Wn68lkkV6SN6U2dUeffysg/PWNvgjsyw1kiX
-	 VYeoFvbUUtUbKPrks8GdvAn9QeO/9iadl3IXBYS6uQvfHQPg5xbvyBUvokBINpADqwA==
+	t=1796074494;
+	b=OrOft+ha1LmQHEoCJ15B+d5ixlTCWfFg/ea8GlZCGscW+yhPYxpHjJgVMCTwYJlSoUAR
+	 k2QZpRGjU0rgpzx4+p6sRCM1lMngppyiy0NlsVzyi3ig3V41g3tzlJQ/0h9I8y7Q/TKQw
+	 scP85RXk2NF01RuX+XzNihj7anizeH41cNWUCl1/WUWcFwh09pfyY68qcY6yAydN9DNqa
+	 uRwOCGN0776Ck6y4kpCn9b5ralHEZG41kYDrkpLHL8ia1GGztsJiUf6loY3Me6qwm+CxJ
+	 QH7t6jyxSBg2qFNUpxh1GR1VH2ayGo9T4RYRsJ0vwSx/mRS1v66Q63HsGpBNBLZVggw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074494;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0+9ZQmc/OL0bZVXJehw1Zof4zx+L/bcbSTU36DKfA5c=;
-	b=0+kkCVjopLDJhCq00FEdsDv06gmKNM/rS+8u5p29c5dbr8XoLaGZcbbd67VxHoBRTc+4
-	 0x6DqZ61KctFdZurmJUb4yllOZ7LZHk1CZfWgkKZWwn0L4u7dQ4sI0c9POkKf45BwQ7Su
-	 Tu+RaA9QCV1T4/x+yuB1hGP7UtJ0/77XrIUeONL2yXUxjJRa7uj85TxK7zqOQR0MYlUik
-	 +pFGbNidej1j5oKxA5Xuok75kvtFvii+HS4DTLCnI3zNbGg0AEsdjCQElXUWc4uv1dclV
-	 4FLN6kzn8vAXogckp9jwYlYLOc3KCihlAS1JoJv+LQH1Wvk6+3WBInXnCuWbS8TExkQ==
+	bh=EH53JB1cX5B3+ne4OuDZ+2Qds0wKl59Rb5kRM9MBfTw=;
+	b=Ij0YCqi3cVTxUezfsXx7ri0jEwDxL+VziDX1Da1RSGZcVdIbDlJzTHbxQcaXd+qVVQ+g
+	 1QRqlYV8Qv0PAvdlZ6x830C2LwvQbS/AIpq4uL4rSqGu/iFQgG8Hn+kmY7D1EGuIILiW2
+	 Zh+3h+RWDCCRCKoKyFQ9DqBucivfS8KcfXfY4c44XqCHlWrcjJybku0/dSpdBGpbLdrDr
+	 0EiSNA6/u2gHqPThshrgyhabQxV6qEkxGG1vEP5FJhUFBmAK2XnWMrP+RfEVZ2Hcmu06x
+	 qlnM1RLr6s+Fwh4BMu98fNCvpIsH11dT5SQlxB4umCZrPB6mWkuQ2gVENlyY/MApHvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ayttPTeX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VkRsC2MX;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jjochuK0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UGiazP8t;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE014606A33D
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE014606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418DE606A33A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 418DE606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ayttPTeX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VkRsC2MX
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQJLR289694
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:47 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jjochuK0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UGiazP8t
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUKQZ0H1193338
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0+9ZQmc/OL0bZVXJehw1Zof4zx+L/bcbSTU36DKfA5c=; b=ayttPTeXd0YH6QRw
-	mknFIIhxzCqRHq7R/x+z7rHeWTLiVBmg8JsH0AoSmWgSktR/kvjOxiFZciGf42+z
-	x6jOPuH2oymFEufr7VJa6uIR8zNtyvmD3gNdVMxRJqrqyjXpvXE/LflvS8J4cBab
-	V41Ii/ndgw/6LjNZdQzZnH0AApxMjIsiQA/FLxULvnFX2t2RCEcBLTuAw8n1c2Gn
-	iJzuKQUW7tHL449xzTPezBK77FpHL7B9GMTjI00gHNe+Ml+CdTtPQm825BHs26Q/
-	Wk50GdNNL/fRPcW4t1V1+tFrnq+OVcWJPm4yCZbk4D78A5BAAQklp18CWDsMtwCt
-	WpTA4Q==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpkvs8-1
+	EH53JB1cX5B3+ne4OuDZ+2Qds0wKl59Rb5kRM9MBfTw=; b=jjochuK06Ss2w3Au
+	NPymXpsbAX6gfX4BQdLiHGZ/z1cJ+8zyi+/muyQmM36VQYl9Ulj7mUljDJv9Ni3P
+	fKziPQ8K6txJ30VuOpcs+xEPpOTTFibnqH1cSlTjpSpJ1DhQsAfKsY+k7fLJBenx
+	gw8CdSE4HOqy4Lszq+YY+BCJuMDIlLRGIcctjI9vJj/t3myXedYvfjUVUJ8gj8oW
+	M6AhUPlJzno2smwAi9cO7AVXMgGycmmQgIAYX5J0P7u1FVeQZX/YOdJl8SnEJVQJ
+	u9k5BPsNOPZtNgU4tcdSSacocHf6mxgmDcdTH2L08wG7vfoOZqQ1WSLaxg1lj5gf
+	R1qV3w==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cphs6ba-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:47 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-154e9d2d94fso548630c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:34:47 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:34:53 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386b8624cf7so5181606eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:34:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796074486; x=1796679286; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796074492; x=1796679292; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0+9ZQmc/OL0bZVXJehw1Zof4zx+L/bcbSTU36DKfA5c=;
-        b=VkRsC2MXpAyK+sSfDJoYdQ3YGn3OItCLtJLZUlHptRZQyaeXPGDnk7mlY7Zl3MeGmT
-         twFq2djTw4TNfMOVC1xX9O0CRkQ4+wyx+WszZEMO6zRMC0aeqNpgMo/H+wkq10jSZQ3I
-         7jRvxOloAFnPh1zzrBOK81Ay1Y2OBpOlpijgV4QsvFwVTi7NM9DoKXv4Ff2EVQhH4lJ7
-         82TWBWHK4StFPCgCi7yeSOOTGmN5tyu9J7hUo0Hg3Pjnh6DxyJXQ7RpJ4eUBWukMj55g
-         HJtvMOUNx1MBbgt6dhLAb8YLxx8FSbqVbi6IVMj8whv8KLhd5ZliM15qzlvO3iICMgg7
-         Uerg==
+        bh=EH53JB1cX5B3+ne4OuDZ+2Qds0wKl59Rb5kRM9MBfTw=;
+        b=UGiazP8tJlC+Cb8rmGtXo7OitNo4gUYpNP0zsp0/m0Q3XzOVtexUS1k0JxFe/7mSM8
+         0PWNxBq1r+2Z1Ovybq55bL5ngXtL6jsby6z46HZHg9UyY5o55P4oyrxrfvSAVaEJ6vlC
+         8BBcnvSvIJBYYiUB1UTiMIENsNvV0IsqK2MauZY3JUX+dZZ8aySLzJFQQe6xAhEYw9GF
+         anE8cRK7svJCTwX4pLClicev5zioC0wCwePbKfv3Na5+51HdHXv9is+3VdHgu5rOtcuE
+         C70vM3cvJJxuVqSLJMOCr9AOK9evNJeoCsmKKvz5aNfBd+mDxZqfpkN1DymCtW1HPAHG
+         0McA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796074486; x=1796679286;
+        d=1e100.net; s=20260707; t=1796074492; x=1796679292;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0+9ZQmc/OL0bZVXJehw1Zof4zx+L/bcbSTU36DKfA5c=;
-        b=uPDhSBsdGfW1t/eswD7RtGCAG/G7FxR7MVHdl2lcyoVEkHJYC5gap8w123YMZI2BDH
-         aa9iShDyJw/4ayd5tJngeA5DJl+od0x3YFiqPn1vwao/3z1n0VcKGnSqYrrSSarEifEu
-         4jwiMa8rJMfJ/PEeoW+MdE7fmzzxgyh2Waa+cibrLQ6SyIqtmCX0vUwFSxRQeErjLGEq
-         80MLweLq9N6ZRt3elj+dVHMU36qHHScPYc4/78onaM4q66yQeQJjmeM2K91XE4jKVTx6
-         1OtFlBXoplL94WNaJyNtMdIsP6BDlr19aBFgZbv41CkBC5w+sa735n9iiMflovF25A8O
-         /2Ww==
-X-Forwarded-Encrypted: i=1; AL+hErHW+fM1ZuymEIiIwIE6inQyNeol8GKku2d6CybsucuruAq0Dz41f7hwQRiCkJQp3FxD3GMNO14XtvySCRA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9uVLIqrSfmAMbZyrMUY5xFVo2yy1q6X4Kyh+ZBi4ioOziAq3cY
-	QsSIME16Oj4hK2UQWSfqVM596UlLkHo/1hBx3y9/iRk6EU0HCwCYuNVpHeOu10VSpNHk2Q/GSSV
-	b1W4obQ1GitCcxuZ3iFrpEde/N2/8W6k9RcSAGWf3dDIsMAttgxccEBJbv39EQM9mcUo=
-X-Gm-Gg: AZFdTZc34daIHIlH56JgrhcLh8pt1JYXHrnD0vS2VPQhXkyI7amwX9j26dTcWgu3sEC
-	6ekU5YaQ3KPRzZm3bUcP+dcIlzUSWgRLb5KWLWG/nmvQuBd1k4INQOhv1hv22HNLFn8ecsXfUbU
-	8TjUlIyI96u7UdOi15q1yolFaWspkvv97Usvf3IVKPD/rIDvZL8x8S0AQ3aqPzNYt8xzPwoLOba
-	NVwzHJDCJKDQiQWOPLw7TlojGMJBFO4OIf9/eYdmJjptdqA/kZK/1M7JBgDRoQi7zMI5INNPDbw
-	7hKX2oUMtybhEyyZDuRhAd69cEU+zJqmlnoV11vyj7WjeWueuLYjl8qBQ6od41pIuPo8RgmMkmN
-	szq1RgI5R7rDiOigetX4euskXqyiKyEC0xmwo/LQDtfQzGW7WRke/HWqw26K3fnNp7zwIklHRbP
-	3LhHG5EesjKw==
-X-Received: by 2002:a05:7023:a41:b0:184:5f2e:aa52 with SMTP id a92af1059eb24-1b556894f1fmr35462796c88.16.1796074486284;
-        Mon, 30 Nov 2026 13:34:46 -0800 (PST)
-X-Received: by 2002:a05:7023:a41:b0:184:5f2e:aa52 with SMTP id a92af1059eb24-1b556894f1fmr35462764c88.16.1796074485675;
-        Mon, 30 Nov 2026 13:34:45 -0800 (PST)
+        bh=EH53JB1cX5B3+ne4OuDZ+2Qds0wKl59Rb5kRM9MBfTw=;
+        b=BIk8Ozg5yer82eeNDGvVcixetxkRScCLQpaXTkqyNYhU7Oscc2CoWBqDRWahymUJTz
+         v9FAqUak+HmL040KZdWPCiVDMtJV1bKFgJt1ajhsRJMsJioEh6AewERfydvESMAgYJkj
+         WOmnCk0N78BD426xWbPDk64tsgBYUFlC0mZDE0c6CXQQLLGS+8TXBOK0D9WhHa+R0y8V
+         8gNP37hypCtImr7Q0lbz3+/X6xT4c9W70GaxPdTni91hcxdMW5Gy/SOk9RoB7bEAnSXT
+         e9E95pR7vwC9juoFAOWnRqrAfa85xLm/ekVNu9ZDou3zAV+RXAbOATLE7ZxzH/Z7w7e6
+         uR7Q==
+X-Forwarded-Encrypted: i=1; AL+hErGmnUvIC0yOZjFqi06bGmEk8pIBeMxUwf2l6Pp78x6zG/6E6u269Y3yGDcXJq+I/szj7281azx7YdgUIzM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8iOVWSjiBk/ZBrrPRBGazX0zV3I+GPbPwDHJ9ZiUOKLX+ignxY
+	8QfNSD6cPyOZhMyGZvuksOMlpIMy/UOpTbAcMFIOU6OHJwpksHFvboDecdZIZovc1OOOcRDQkER
+	cJ0y8DfpcQLcXC2oKW5vEDSjBGqIrKzhpGcK6zdwPOwSnNXYaRonTtcoHthqnr22/OMA=
+X-Gm-Gg: AZFdTZeee4IqN704UJfIukmNGgUOziHfBGJ1DUTyKhSqxi2nPkfHSrhD7n03YCILSId
+	rV/q3Id3LiWPAdxJBrh3OKanjwPba812pVOsAIRh/lJcVKWo1ESULtppHlnMDvZP/Z4B9qPfKQ2
+	8K1/iaAlqUJILEUoLoQbXkR3gYr2L6Zi/QQwVBJv5NAuP4beUBuJLXv0PbNfAtgljEfuZpabT7H
+	Dm7ABTKzIDucHgVQp5I6paTF5qVBhzXOTKa6dG326rtbq3rH34Tr2Z4y27VD/T8O/UTshHwaXG0
+	Y2iqhJHHjzLQFBS+7rnLGFXhPuTUCqpXNuJqkF95R7+PLX+5+RrjX065HuF9klTIb3hKUkQygvT
+	zdv3fyWeJA+b+Ph/EYlNJeGYy9yTNsLRIUlNcykfXl9nyCyOj2x9zT1QNm5thgGZweZOMR1kdR3
+	qfnc4e3Menuw==
+X-Received: by 2002:a05:7301:618f:20b0:386:ad3b:a48a with SMTP id 5a478bee46e88-386ad3ba7cfmr26368856eec.5.1796074491833;
+        Mon, 30 Nov 2026 13:34:51 -0800 (PST)
+X-Received: by 2002:a05:7301:618f:20b0:386:ad3b:a48a with SMTP id 5a478bee46e88-386ad3ba7cfmr26368839eec.5.1796074491293;
+        Mon, 30 Nov 2026 13:34:51 -0800 (PST)
 Received: from hu-mohs-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm26852218eec.12.2026.11.30.13.34.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:34:45 -0800 (PST)
+        Mon, 30 Nov 2026 13:34:50 -0800 (PST)
 From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 03:03:59 +0530
-Subject: [PATCH v8 4/9] ASoC: qcom: lpass-va-macro: Add shikra compatible
+Date: Tue, 01 Dec 2026 03:04:00 +0530
+Subject: [PATCH v8 5/9] ASoC: qcom: lpass-va-macro: Add SoundWire
+ microphone support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-add_shikra_support-v8-4-5e56d0ad3810@oss.qualcomm.com>
+Message-Id: <20261201-add_shikra_support-v8-5-5e56d0ad3810@oss.qualcomm.com>
 References: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
 In-Reply-To: <20261201-add_shikra_support-v8-0-5e56d0ad3810@oss.qualcomm.com>
 To: Srinivas Kandagatla <srini@kernel.org>,
@@ -132,453 +133,394 @@ Cc: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=15646;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796074455; l=14054;
  i=mohammad.rafi.shaik@oss.qualcomm.com; s=20260424;
- h=from:subject:message-id; bh=khTLjztIgD6GqpNhS2FKO8Ne5n5ZxIR4yMfRNUbmoN4=;
- b=1uIB+UUJ4Y4QSx4U0bk0QrnWF4ImllbMkIpQFyNlk/8mjKQqrOPGU8ZOPaUZBhQhYf7W8hhiR
- RPQ3XTjrzBrC1wdT4DVIQnEvu4J/2/FNd1ylzd1gbV1wXHZNMG67M0t
+ h=from:subject:message-id; bh=ZZI0dO5gffKJPui+lu1w5dUaYMbui+2ylldXLIyOMTA=;
+ b=Ypb39PMwm6GNGyBmf4YezcVFy/RJISdoVgEKvkQ5MjOIKZKba+76LGJPme6OKDlyiFuF8V4sh
+ iIYfCiNLyrrA7llAsGDm5ffC6Ee6IhiZX5adxBIBl9WxJDMmnPPchT5
 X-Developer-Key: i=mohammad.rafi.shaik@oss.qualcomm.com; a=ed25519;
  pk=KZedmYgMGYOzuTpLGv56tdrL+pTLDP8pdmfQ91xemiA=
-X-Proofpoint-ORIG-GUID: RZpC5yuLYq_Xq-9W25Aq6VOeh9L195wr
-X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0debf7 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=Op/aWC/t c=1 sm=1 tr=0 ts=6b0debfd cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=h1ge19E7uGdfSa27wvMA:9 a=QEXdDO2ut3YA:10
- a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX6JWCyUxhwMGV
- 7scDuNfheB8t31dB7GqaLCl3JRDNDhv3hmPfEpueC+GQX3EczZb45cI04K11SSDQ3L2DBlcb0vl
- CpZLVKsmzCfp+uFnvdaOCJan7sndtmk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX+hfzzEgf+FBC
- O1fR2xrSybA5xEpALv3GOfuFqi6wA37PT8HNJnIEuseFH0o0oeCe6dzSqM05+xFpQgS+q8IcA28
- OZnBj9XTT4NgO/W9aDk4crmAGWgEJNZw80eAjAEzZf2CCH4lS0NpLewfihJ3q58OtnrsikEvoS+
- EBBuzESB6JqOpAXm3rDTvYGFA/ioAoZ6mPxOwtaq3gnTiwPjqArkXN8jJHNniWJ3yVsGtgNAg68
- +AZORHoB50JDqIY3nyg/RLPYSIBusAfAlTy2hyvgl4G5lptocMpxKzzmnv4u58JWncx4JXYR9e/
- MtMcGrEEvZLzf7Wz1gU+WsZ1EIJCZas/Pwk+9voXU04Va+oIoKWBANw83mOBR9vS4JIC8Mg5Wtj
- w38ydE5t6exn4ZkcWKiIozm/agBdnlTlNMKFoT0mpIw1iFnIRwYgj/lrDKn+wOFEBGxs+6/lldn
- sLALO8KLs74QluAX91A==
-X-Proofpoint-GUID: RZpC5yuLYq_Xq-9W25Aq6VOeh9L195wr
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=R9GPjjj4uKppFleOu5EA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: O8e6rrdYTMQuIHAOenK4tSxDREKf-G2D
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX5snYOQBsSUdZ
+ e4qFGfuvUDKwZKo4BTtsJ88d5wR8sfS0jDhDPwLoDZC3txVe9aDyhN0QBE+vRHxD3XMYgGqY6Tx
+ 802NwAuxHOxGvkoZ+YlDa278FOuTrFA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4NiBTYWx0ZWRfX3VA+ZvComacJ
+ OAalPCikAZjSt2WMDF/d/jZgSyU98c8uFb1SKhybcaqmXBRz3wDp0rmjeiPLwaMvgnkFw9TxKsj
+ zo8dCF5DxpkJ/EBZgEdvNmez5UuPIHR4ITyO0rT67dpZAYLuBP13wYGXdmuORXBrzDslSilnIFE
+ y/N7rhesDQr0DU+8H7baL7Wj1iIH3BbhZqzUG41mORzhDpWz1/5SaAH+wL3nvSDnyyoSI0ZZJZ/
+ ehXmxWG7at1xoMkQtbA9l0iRSMeZ0kfaoSTrGpr4DVYyVJLMF3KfvFyaJ9BiHjqkait8X/gzOUV
+ es/uu/dLMyEcDQwHhEsfxOdtm/+bypHYJqAzetwW84LQo06MH1p8l6nKt2RbNZW39g9YbjfOs2l
+ 4xO2aExmiQ7V7ySIHfmS1HLazny8kEqXGZMpjMF6siq3dDdqkSAfqV9Vf6DktA8T69pm3I4yexp
+ FPoHnd5dbQeL1I05E8A==
+X-Proofpoint-ORIG-GUID: O8e6rrdYTMQuIHAOenK4tSxDREKf-G2D
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300086
+ phishscore=0 suspectscore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300086
 
-Add shikra specific VA macro data and register programming needed by
-the LPASS codec v4.0 implementation.
+The VA decimators can currently capture audio only from DMIC inputs.
+Add support for routing audio from SoundWire microphone (SMIC) inputs
+as well.
 
-LPASS codec v4.0 extends the VA macro with four adaptive filter (ADPT)
-blocks at 0x0800..0x09a4 and for shikra FS counter to be bypassed
-before it is enabled.
+Update the decimator source selection logic to switch between DMIC and
+SMIC sources based on the active input path.
 
-Add the ADPT registers as a separate reg_default array and merge it with
-the common va_defaults[] in probe(), the same way lpass-rx-macro and
-lpass-tx-macro build their version specific register defaults, so that
-the registers shared with the older layout are only listed once.
+The ADC_DMIC_SEL bit of CDC_VA_TXn_TX_PATH_CFG0 is shared by the DMIC and
+the SoundWire mic mux, so a mixer write to the mux that is not part of the
+active path can leave it stale. Program it from the resolved mux state
+when the decimator is enabled, so capture does not depend on the order in
+which userspace restores the two controls.
 
-The ADPT register layout has to be chosen before the regmap exists, i.e.
-before CDC_VA_TOP_CSR_CORE_ID_* can be read, so it comes from match data.
-va_macro_set_lpass_codec_version() then checks that selection against the
-version reported by the hardware and fails probe if the ADPT layout was
-picked for a macro older than v4.0. A v4.0 macro without ADPT blocks
-remains a valid configuration.
+The VA DECn MUX controls select which of the two sub muxes feeds the
+decimator, so ADC_DMIC_SEL has to follow them as well. Give them a put
+callback that programs it: switching between VA_DMIC and SWR_MIC while
+both sub muxes have an input selected leaves the decimator powered, so
+va_macro_enable_dec() does not run and ADC_DMIC_SEL would otherwise stay
+on the previous input domain.
 
-While here, sync the decimator input muxes a second time on MCLK enable.
-regcache_mark_dirty() makes the following regcache_sync_region() skip
-registers that still hold their reg_default value, which leaves the mux
-registers unwritten after the macro has been power collapsed. The second
-call, issued once the first has cleared that state, restores them. This
-applies to every VA macro platform, not just shikra.
+Add a helper to detect whether a decimator is using a SoundWire microphone
+input. Use this information to skip DMIC-specific HPF programming sequences
+when the decimator is configured for an SMIC source.
 
+This enables VA decimators to capture audio from either DMIC or SoundWire
+microphone inputs.
+
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
 ---
- sound/soc/codecs/lpass-va-macro.c | 226 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 220 insertions(+), 6 deletions(-)
+ sound/soc/codecs/lpass-va-macro.c | 222 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 207 insertions(+), 15 deletions(-)
 
 diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-va-macro.c
-index eb8c07be92bb..399468ebea0b 100644
+index 399468ebea0b..87532e4da5d2 100644
 --- a/sound/soc/codecs/lpass-va-macro.c
 +++ b/sound/soc/codecs/lpass-va-macro.c
-@@ -4,6 +4,7 @@
- #include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/clk-provider.h>
-+#include <linux/cleanup.h>
- #include <linux/init.h>
- #include <linux/io.h>
- #include <linux/module.h>
-@@ -13,6 +14,7 @@
- #include <linux/pm_runtime.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/slab.h>
- #include <sound/soc.h>
- #include <sound/soc-dapm.h>
- #include <sound/tlv.h>
-@@ -25,6 +27,7 @@
- #define CDC_VA_CLK_RST_CTRL_FS_CNT_CONTROL	(0x0004)
- #define CDC_VA_FS_CONTROL_EN			BIT(0)
- #define CDC_VA_FS_COUNTER_CLR			BIT(1)
-+#define CDC_VA_FS_CNT_BYPASS			BIT(7)
- #define CDC_VA_CLK_RST_CTRL_SWR_CONTROL		(0x0008)
- #define CDC_VA_SWR_RESET_MASK		BIT(1)
- #define CDC_VA_SWR_RESET_ENABLE		BIT(1)
-@@ -155,7 +158,54 @@
- #define CDC_VA_TX3_TX_PATH_SEC5			(0x05A4)
- #define CDC_VA_TX3_TX_PATH_SEC6			(0x05A8)
+@@ -724,6 +724,16 @@ static int va_macro_mclk_event(struct snd_soc_dapm_widget *w,
+ 	return 0;
+ }
  
-+/* LPASS codec v4.0 adaptive filter (ADPT) blocks */
-+#define CDC_VA_CDC_ADPT0_ADPT_CTRL		0x0800
-+#define CDC_VA_ADPT_CTRL_EN_MASK		GENMASK(6, 0)
-+#define CDC_VA_CDC_ADPT0_ADPT_GAIN_0		0x0804
-+#define CDC_VA_CDC_ADPT0_ADPT_GAIN_1		0x0808
-+#define CDC_VA_CDC_ADPT0_DH_FSM_CTRL		0x080c
-+#define CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_0	0x0810
-+#define CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_1	0x0814
-+#define CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_2	0x0818
-+#define CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_3	0x081c
-+#define CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_4	0x0820
-+#define CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_5	0x0824
++static bool is_amic_enabled(struct snd_soc_component *comp, int decimator)
++{
++	u16 adc_mux_reg;
 +
-+#define CDC_VA_CDC_ADPT1_ADPT_CTRL		0x0880
-+#define CDC_VA_CDC_ADPT1_ADPT_GAIN_0		0x0884
-+#define CDC_VA_CDC_ADPT1_ADPT_GAIN_1		0x0888
-+#define CDC_VA_CDC_ADPT1_DH_FSM_CTRL		0x088c
-+#define CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_0	0x0890
-+#define CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_1	0x0894
-+#define CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_2	0x0898
-+#define CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_3	0x089c
-+#define CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_4	0x08a0
-+#define CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_5	0x08a4
++	adc_mux_reg = CDC_VA_INP_MUX_ADC_MUX0_CFG1 +
++		      VA_MACRO_ADC_MUX_CFG_OFFSET * decimator;
 +
-+#define CDC_VA_CDC_ADPT2_ADPT_CTRL		0x0900
-+#define CDC_VA_CDC_ADPT2_ADPT_GAIN_0		0x0904
-+#define CDC_VA_CDC_ADPT2_ADPT_GAIN_1		0x0908
-+#define CDC_VA_CDC_ADPT2_DH_FSM_CTRL		0x090c
-+#define CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_0	0x0910
-+#define CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_1	0x0914
-+#define CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_2	0x0918
-+#define CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_3	0x091c
-+#define CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_4	0x0920
-+#define CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_5	0x0924
++	return snd_soc_component_read(comp, adc_mux_reg) & BIT(0);
++}
 +
-+#define CDC_VA_CDC_ADPT3_ADPT_CTRL		0x0980
-+#define CDC_VA_CDC_ADPT3_ADPT_GAIN_0		0x0984
-+#define CDC_VA_CDC_ADPT3_ADPT_GAIN_1		0x0988
-+#define CDC_VA_CDC_ADPT3_DH_FSM_CTRL		0x098c
-+#define CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_0	0x0990
-+#define CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_1	0x0994
-+#define CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_2	0x0998
-+#define CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_3	0x099c
-+#define CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_4	0x09a0
-+#define CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_5	0x09a4
-+
- #define VA_MAX_OFFSET				(0x07A8)
-+#define VA_4_0_MAX_OFFSET			0x09a4
- 
- #define VA_MACRO_NUM_DECIMATORS 4
- #define VA_MACRO_RATES (SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
-@@ -209,7 +259,8 @@ struct va_macro {
- 	u16 dmic_clk_div;
- 	bool has_swr_master;
- 	bool has_npl_clk;
--
-+	bool fs_cnt_bypass;
-+	bool has_adpt;
- 	int dec_mode[VA_MACRO_NUM_DECIMATORS];
- 	struct regmap *regmap;
- 	struct clk *mclk;
-@@ -235,6 +286,8 @@ struct va_macro {
- struct va_macro_data {
- 	bool has_swr_master;
- 	bool has_npl_clk;
-+	bool fs_cnt_bypass;
-+	bool has_adpt;
- 	int version;
- };
- 
-@@ -396,6 +449,53 @@ static const struct reg_default va_defaults[] = {
- 	{ CDC_VA_TX3_TX_PATH_SEC6, 0x00},
- };
- 
-+/*
-+ * LPASS codec v4.0 adds the ADPT blocks on top of the common VA macro
-+ * registers; probe() merges this table with va_defaults[].
-+ */
-+static const struct reg_default va_4_0_adpt_defaults[] = {
-+	{ CDC_VA_CDC_ADPT0_ADPT_CTRL, 0x51},
-+	{ CDC_VA_CDC_ADPT0_ADPT_GAIN_0, 0x11},
-+	{ CDC_VA_CDC_ADPT0_ADPT_GAIN_1, 0x01},
-+	{ CDC_VA_CDC_ADPT0_DH_FSM_CTRL, 0x02},
-+	{ CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_0, 0x77},
-+	{ CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_1, 0x64},
-+	{ CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_2, 0x00},
-+	{ CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_3, 0x41},
-+	{ CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_4, 0x04},
-+	{ CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_5, 0x01},
-+	{ CDC_VA_CDC_ADPT1_ADPT_CTRL, 0x51},
-+	{ CDC_VA_CDC_ADPT1_ADPT_GAIN_0, 0x11},
-+	{ CDC_VA_CDC_ADPT1_ADPT_GAIN_1, 0x01},
-+	{ CDC_VA_CDC_ADPT1_DH_FSM_CTRL, 0x02},
-+	{ CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_0, 0x77},
-+	{ CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_1, 0x64},
-+	{ CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_2, 0x00},
-+	{ CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_3, 0x41},
-+	{ CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_4, 0x04},
-+	{ CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_5, 0x01},
-+	{ CDC_VA_CDC_ADPT2_ADPT_CTRL, 0x51},
-+	{ CDC_VA_CDC_ADPT2_ADPT_GAIN_0, 0x11},
-+	{ CDC_VA_CDC_ADPT2_ADPT_GAIN_1, 0x01},
-+	{ CDC_VA_CDC_ADPT2_DH_FSM_CTRL, 0x02},
-+	{ CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_0, 0x77},
-+	{ CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_1, 0x64},
-+	{ CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_2, 0x00},
-+	{ CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_3, 0x41},
-+	{ CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_4, 0x04},
-+	{ CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_5, 0x01},
-+	{ CDC_VA_CDC_ADPT3_ADPT_CTRL, 0x51},
-+	{ CDC_VA_CDC_ADPT3_ADPT_GAIN_0, 0x11},
-+	{ CDC_VA_CDC_ADPT3_ADPT_GAIN_1, 0x01},
-+	{ CDC_VA_CDC_ADPT3_DH_FSM_CTRL, 0x02},
-+	{ CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_0, 0x77},
-+	{ CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_1, 0x64},
-+	{ CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_2, 0x00},
-+	{ CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_3, 0x41},
-+	{ CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_4, 0x04},
-+	{ CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_5, 0x01},
-+};
-+
- static bool va_is_rw_register(struct device *dev, unsigned int reg)
+ static int va_macro_put_dec_enum(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
  {
- 	switch (reg) {
-@@ -469,6 +569,46 @@ static bool va_is_rw_register(struct device *dev, unsigned int reg)
- 	case CDC_VA_TX3_TX_PATH_SEC4:
- 	case CDC_VA_TX3_TX_PATH_SEC5:
- 	case CDC_VA_TX3_TX_PATH_SEC6:
-+	case CDC_VA_CDC_ADPT0_ADPT_CTRL:
-+	case CDC_VA_CDC_ADPT0_ADPT_GAIN_0:
-+	case CDC_VA_CDC_ADPT0_ADPT_GAIN_1:
-+	case CDC_VA_CDC_ADPT0_DH_FSM_CTRL:
-+	case CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_0:
-+	case CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_1:
-+	case CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_2:
-+	case CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_3:
-+	case CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_4:
-+	case CDC_VA_CDC_ADPT0_CUTOFF_FSM_CTRL_5:
-+	case CDC_VA_CDC_ADPT1_ADPT_CTRL:
-+	case CDC_VA_CDC_ADPT1_ADPT_GAIN_0:
-+	case CDC_VA_CDC_ADPT1_ADPT_GAIN_1:
-+	case CDC_VA_CDC_ADPT1_DH_FSM_CTRL:
-+	case CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_0:
-+	case CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_1:
-+	case CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_2:
-+	case CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_3:
-+	case CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_4:
-+	case CDC_VA_CDC_ADPT1_CUTOFF_FSM_CTRL_5:
-+	case CDC_VA_CDC_ADPT2_ADPT_CTRL:
-+	case CDC_VA_CDC_ADPT2_ADPT_GAIN_0:
-+	case CDC_VA_CDC_ADPT2_ADPT_GAIN_1:
-+	case CDC_VA_CDC_ADPT2_DH_FSM_CTRL:
-+	case CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_0:
-+	case CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_1:
-+	case CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_2:
-+	case CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_3:
-+	case CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_4:
-+	case CDC_VA_CDC_ADPT2_CUTOFF_FSM_CTRL_5:
-+	case CDC_VA_CDC_ADPT3_ADPT_CTRL:
-+	case CDC_VA_CDC_ADPT3_ADPT_GAIN_0:
-+	case CDC_VA_CDC_ADPT3_ADPT_GAIN_1:
-+	case CDC_VA_CDC_ADPT3_DH_FSM_CTRL:
-+	case CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_0:
-+	case CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_1:
-+	case CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_2:
-+	case CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_3:
-+	case CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_4:
-+	case CDC_VA_CDC_ADPT3_CUTOFF_FSM_CTRL_5:
- 		return true;
+@@ -733,20 +743,26 @@ static int va_macro_put_dec_enum(struct snd_kcontrol *kcontrol,
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+ 	unsigned int val;
+ 	u16 mic_sel_reg;
++	int decimator;
++	bool smic_mux;
+ 
+ 	val = ucontrol->value.enumerated.item[0];
+ 
+ 	switch (e->reg) {
+ 	case CDC_VA_INP_MUX_ADC_MUX0_CFG0:
++		decimator = 0;
+ 		mic_sel_reg = CDC_VA_TX0_TX_PATH_CFG0;
+ 		break;
+ 	case CDC_VA_INP_MUX_ADC_MUX1_CFG0:
++		decimator = 1;
+ 		mic_sel_reg = CDC_VA_TX1_TX_PATH_CFG0;
+ 		break;
+ 	case CDC_VA_INP_MUX_ADC_MUX2_CFG0:
++		decimator = 2;
+ 		mic_sel_reg = CDC_VA_TX2_TX_PATH_CFG0;
+ 		break;
+ 	case CDC_VA_INP_MUX_ADC_MUX3_CFG0:
++		decimator = 3;
+ 		mic_sel_reg = CDC_VA_TX3_TX_PATH_CFG0;
+ 		break;
+ 	default:
+@@ -755,10 +771,69 @@ static int va_macro_put_dec_enum(struct snd_kcontrol *kcontrol,
+ 		return -EINVAL;
  	}
  
-@@ -502,6 +642,13 @@ static const struct regmap_config va_regmap_config = {
- 	.writeable_reg = va_is_rw_register,
- };
+-	if (val != 0)
++	/*
++	 * SMIC enums use shift 0 (lower nibble of CFG0), DMIC enums use
++	 * shift 4 (upper nibble of CFG0). Use e->shift_l to distinguish them
++	 * without relying on widget name comparisons.
++	 */
++	smic_mux = (e->shift_l == 0);
++
++	/*
++	 * Both muxes feed the same decimator and share ADC_DMIC_SEL, so only
++	 * the one the decimator is routed through may program it. A write to
++	 * the mux that is not part of the active path would otherwise switch
++	 * the input domain of a running capture.
++	 */
++	if (val != 0 && smic_mux == is_amic_enabled(component, decimator))
+ 		snd_soc_component_update_bits(component, mic_sel_reg,
+ 					      CDC_VA_TX_PATH_ADC_DMIC_SEL_MASK,
+-					      CDC_VA_TX_PATH_ADC_DMIC_SEL_DMIC);
++					      smic_mux ? CDC_VA_TX_PATH_ADC_DMIC_SEL_ADC :
++							 CDC_VA_TX_PATH_ADC_DMIC_SEL_DMIC);
++
++	return snd_soc_dapm_put_enum_double(kcontrol, ucontrol);
++}
++
++static int va_macro_put_dec_mux(struct snd_kcontrol *kcontrol,
++				struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_soc_dapm_widget *widget = snd_soc_dapm_kcontrol_to_widget(kcontrol);
++	struct snd_soc_component *component =
++		snd_soc_dapm_to_component(widget->dapm);
++	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
++	unsigned int val;
++	u16 mic_sel_reg;
++
++	val = ucontrol->value.enumerated.item[0];
++
++	switch (e->reg) {
++	case CDC_VA_INP_MUX_ADC_MUX0_CFG1:
++		mic_sel_reg = CDC_VA_TX0_TX_PATH_CFG0;
++		break;
++	case CDC_VA_INP_MUX_ADC_MUX1_CFG1:
++		mic_sel_reg = CDC_VA_TX1_TX_PATH_CFG0;
++		break;
++	case CDC_VA_INP_MUX_ADC_MUX2_CFG1:
++		mic_sel_reg = CDC_VA_TX2_TX_PATH_CFG0;
++		break;
++	case CDC_VA_INP_MUX_ADC_MUX3_CFG1:
++		mic_sel_reg = CDC_VA_TX3_TX_PATH_CFG0;
++		break;
++	default:
++		dev_err(component->dev, "%s: e->reg: 0x%x not expected\n",
++			__func__, e->reg);
++		return -EINVAL;
++	}
++
++	/*
++	 * This mux selects the input domain of the decimator, so ADC_DMIC_SEL
++	 * has to follow it. When both sub muxes have an input selected the
++	 * decimator stays powered across the switch, so va_macro_enable_dec()
++	 * does not run and would leave ADC_DMIC_SEL on the previous domain.
++	 */
++	snd_soc_component_update_bits(component, mic_sel_reg,
++				      CDC_VA_TX_PATH_ADC_DMIC_SEL_MASK,
++				      val ? CDC_VA_TX_PATH_ADC_DMIC_SEL_ADC :
++					    CDC_VA_TX_PATH_ADC_DMIC_SEL_DMIC);
  
-+static const struct va_macro_data shikra_va_data = {
-+	.has_swr_master = true,
-+	.has_npl_clk = true,
-+	.fs_cnt_bypass = true,
-+	.has_adpt = true,
-+};
-+
- static int va_clk_rsc_fs_gen_request(struct va_macro *va, bool enable)
- {
- 	struct regmap *regmap = va->regmap;
-@@ -514,6 +661,11 @@ static int va_clk_rsc_fs_gen_request(struct va_macro *va, bool enable)
- 		regmap_update_bits(regmap, CDC_VA_CLK_RST_CTRL_FS_CNT_CONTROL,
- 				   CDC_VA_FS_CONTROL_EN | CDC_VA_FS_COUNTER_CLR,
- 				   CDC_VA_FS_CONTROL_EN | CDC_VA_FS_COUNTER_CLR);
-+
-+		if (va->fs_cnt_bypass)
-+			regmap_set_bits(regmap, CDC_VA_CLK_RST_CTRL_FS_CNT_CONTROL,
-+					CDC_VA_FS_CNT_BYPASS);
-+
- 		regmap_update_bits(regmap, CDC_VA_CLK_RST_CTRL_FS_CNT_CONTROL,
- 				   CDC_VA_FS_CONTROL_EN | CDC_VA_FS_COUNTER_CLR,
- 				   CDC_VA_FS_CONTROL_EN);
-@@ -542,7 +694,13 @@ static int va_macro_mclk_enable(struct va_macro *va, bool mclk_enable)
- 	if (mclk_enable) {
- 		va_clk_rsc_fs_gen_request(va, true);
- 		regcache_mark_dirty(regmap);
--		regcache_sync_region(regmap, 0x0, VA_MAX_OFFSET);
-+		regcache_sync_region(regmap, 0x0, regmap_get_max_register(regmap));
-+		/*
-+		 * Sync the decimator input muxes again to restore registers
-+		 * skipped by no_sync_defaults when they hold reset values.
-+		 */
-+		regcache_sync_region(regmap, CDC_VA_INP_MUX_ADC_MUX0_CFG0,
-+				     CDC_VA_INP_MUX_ADC_MUX3_CFG1);
- 	} else {
- 		va_clk_rsc_fs_gen_request(va, false);
- 	}
-@@ -788,6 +946,7 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
- 	unsigned int decimator;
- 	u16 tx_vol_ctl_reg, dec_cfg_reg, hpf_gate_reg;
+ 	return snd_soc_dapm_put_enum_double(kcontrol, ucontrol);
+ }
+@@ -948,7 +1023,6 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
  	u16 tx_gain_ctl_reg;
-+	u16 adpt_ctrl_reg;
+ 	u16 adpt_ctrl_reg;
  	u8 hpf_cut_off_freq;
- 
+-
  	struct va_macro *va = snd_soc_component_get_drvdata(comp);
-@@ -802,6 +961,7 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
- 				VA_MACRO_TX_PATH_OFFSET * decimator;
- 	tx_gain_ctl_reg = CDC_VA_TX0_TX_VOL_CTL +
- 				VA_MACRO_TX_PATH_OFFSET * decimator;
-+	adpt_ctrl_reg = CDC_VA_CDC_ADPT0_ADPT_CTRL + decimator * VA_MACRO_TX_PATH_OFFSET;
+ 
+ 	decimator = w->shift;
+@@ -965,6 +1039,18 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
  
  	switch (event) {
  	case SND_SOC_DAPM_PRE_PMU:
-@@ -811,6 +971,10 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
- 		/* Enable TX PGA Mute */
- 		break;
- 	case SND_SOC_DAPM_POST_PMU:
-+		if (va->has_adpt)
-+			snd_soc_component_update_bits(comp, adpt_ctrl_reg,
-+						      CDC_VA_ADPT_CTRL_EN_MASK, 0x00);
-+
- 		/* Enable TX CLK */
++		/*
++		 * ADC_DMIC_SEL is shared by the DMIC and the SoundWire mic
++		 * mux, so its value depends on the order in which userspace
++		 * restores the two controls. Program it from the resolved
++		 * mux state of this decimator, which is what selects the
++		 * input domain.
++		 */
++		snd_soc_component_update_bits(comp, dec_cfg_reg,
++					      CDC_VA_TX_PATH_ADC_DMIC_SEL_MASK,
++					      is_amic_enabled(comp, decimator) ?
++					      CDC_VA_TX_PATH_ADC_DMIC_SEL_ADC :
++					      CDC_VA_TX_PATH_ADC_DMIC_SEL_DMIC);
+ 		snd_soc_component_update_bits(comp,
+ 			dec_cfg_reg, CDC_VA_ADC_MODE_MASK,
+ 			va->dec_mode[decimator] << CDC_VA_ADC_MODE_SHIFT);
+@@ -979,9 +1065,15 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
  		snd_soc_component_update_bits(comp, tx_vol_ctl_reg,
  					      CDC_VA_TX_PATH_CLK_EN_MASK,
-@@ -1558,6 +1722,14 @@ static int va_macro_set_lpass_codec_version(struct va_macro *va)
- 		default:
- 			break;
+ 					      CDC_VA_TX_PATH_CLK_EN);
+-		snd_soc_component_update_bits(comp, hpf_gate_reg,
+-					      CDC_VA_TX_HPF_ZERO_GATE_MASK,
+-					      CDC_VA_TX_HPF_ZERO_GATE);
++		/*
++		 * Only the HPF zero gate assertion is specific to the DMIC
++		 * path; the cutoff programming and the gate release below
++		 * apply to both input domains.
++		 */
++		if (!is_amic_enabled(comp, decimator))
++			snd_soc_component_update_bits(comp, hpf_gate_reg,
++						      CDC_VA_TX_HPF_ZERO_GATE_MASK,
++						      CDC_VA_TX_HPF_ZERO_GATE);
+ 
+ 		usleep_range(1000, 1010);
+ 		hpf_cut_off_freq = (snd_soc_component_read(comp, dec_cfg_reg) &
+@@ -1007,7 +1099,6 @@ static int va_macro_enable_dec(struct snd_soc_dapm_widget *w,
+ 				0x0);
  		}
-+	} else if (maj == 4) {
-+		switch (min) {
-+		case 0:
-+			version = LPASS_CODEC_VERSION_4_0;
-+			break;
-+		default:
-+			break;
-+		}
- 	}
  
- 	if (version == LPASS_CODEC_VERSION_UNKNOWN) {
-@@ -1566,6 +1738,18 @@ static int va_macro_set_lpass_codec_version(struct va_macro *va)
- 		return -EOPNOTSUPP;
- 	}
- 
-+	/*
-+	 * The ADPT register layout was picked from match data before the regmap
-+	 * existed, so check it against what the hardware reports. v4.0 without
-+	 * ADPT blocks is a valid configuration, the reverse is not.
-+	 */
-+	if (va->has_adpt && version != LPASS_CODEC_VERSION_4_0) {
-+		dev_err(va->dev,
-+			"ADPT blocks are not available on VA Macro v%u.%u.%u\n",
-+			maj, min, step);
-+		return -ENODEV;
-+	}
-+
- 	lpass_macro_set_codec_version(version);
- 
- 	dev_dbg(va->dev, "LPASS Codec Version %s\n", lpass_macro_get_codec_version_string(version));
-@@ -1577,9 +1761,12 @@ static int va_macro_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	const struct va_macro_data *data;
-+	struct reg_default *reg_defaults __free(kfree) = NULL;
-+	struct regmap_config *reg_config __free(kfree) = NULL;
- 	struct va_macro *va;
- 	void __iomem *base;
- 	u32 sample_rate = 0;
-+	size_t def_count;
- 	int ret;
- 	int rpm_ret;
- 
-@@ -1588,6 +1775,7 @@ static int va_macro_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	va->dev = dev;
-+	data = of_device_get_match_data(dev);
- 
- 	va->macro = devm_clk_get_optional(dev, "macro");
- 	if (IS_ERR(va->macro))
-@@ -1624,17 +1812,42 @@ static int va_macro_probe(struct platform_device *pdev)
- 		goto err;
- 	}
- 
--	va->regmap = devm_regmap_init_mmio(dev, base,  &va_regmap_config);
--	if (IS_ERR(va->regmap)) {
--		ret = -EINVAL;
-+	reg_config = kmemdup(&va_regmap_config, sizeof(*reg_config), GFP_KERNEL);
-+	if (!reg_config) {
-+		ret = -ENOMEM;
- 		goto err;
- 	}
- 
-+	if (data->has_adpt) {
-+		def_count = ARRAY_SIZE(va_defaults) + ARRAY_SIZE(va_4_0_adpt_defaults);
-+		reg_defaults = kmalloc_objs(*reg_defaults, def_count);
-+		if (!reg_defaults) {
-+			ret = -ENOMEM;
-+			goto err;
-+		}
-+
-+		memcpy(&reg_defaults[0], va_defaults, sizeof(va_defaults));
-+		memcpy(&reg_defaults[ARRAY_SIZE(va_defaults)],
-+		       va_4_0_adpt_defaults, sizeof(va_4_0_adpt_defaults));
-+		regcache_sort_defaults(reg_defaults, def_count);
-+
-+		reg_config->max_register = VA_4_0_MAX_OFFSET;
-+		reg_config->reg_defaults = reg_defaults;
-+		reg_config->num_reg_defaults = def_count;
-+	}
-+
- 	dev_set_drvdata(dev, va);
- 
--	data = of_device_get_match_data(dev);
-+	va->regmap = devm_regmap_init_mmio(dev, base, reg_config);
-+	if (IS_ERR(va->regmap)) {
-+		ret = -EINVAL;
-+		goto err;
-+	}
-+
- 	va->has_swr_master = data->has_swr_master;
- 	va->has_npl_clk = data->has_npl_clk;
-+	va->fs_cnt_bypass = data->fs_cnt_bypass;
-+	va->has_adpt = data->has_adpt;
- 
- 	/* mclk rate */
- 	ret = clk_set_rate(va->mclk, 2 * VA_MACRO_MCLK_FREQ);
-@@ -1784,6 +1997,7 @@ static const struct of_device_id va_macro_dt_match[] = {
- 	{ .compatible = "qcom,sm8450-lpass-va-macro", .data = &sm8450_va_data },
- 	{ .compatible = "qcom,sm8550-lpass-va-macro", .data = &sm8550_va_data },
- 	{ .compatible = "qcom,sc8280xp-lpass-va-macro", .data = &sm8450_va_data },
-+	{ .compatible = "qcom,shikra-lpass-va-macro", .data = &shikra_va_data },
- 	{}
+-
+ 		usleep_range(1000, 1010);
+ 		snd_soc_component_update_bits(comp, hpf_gate_reg,
+ 					      CDC_VA_TX_HPF_ZERO_GATE_MASK,
+@@ -1207,6 +1298,39 @@ static const char * const adc_mux_text[] = {
+ 	"VA_DMIC", "SWR_MIC"
  };
- MODULE_DEVICE_TABLE(of, va_macro_dt_match);
+ 
++static const char * const smic_mux_text[] = {
++	"ZERO", "ADC0", "ADC1", "ADC2", "ADC3", "SWR_MIC0", "SWR_MIC1",
++	"SWR_MIC2", "SWR_MIC3", "SWR_MIC4", "SWR_MIC5", "SWR_MIC6", "SWR_MIC7"
++};
++
++static SOC_ENUM_SINGLE_DECL(va_smic0_enum, CDC_VA_INP_MUX_ADC_MUX0_CFG0,
++			0, smic_mux_text);
++
++static SOC_ENUM_SINGLE_DECL(va_smic1_enum, CDC_VA_INP_MUX_ADC_MUX1_CFG0,
++			0, smic_mux_text);
++
++static SOC_ENUM_SINGLE_DECL(va_smic2_enum, CDC_VA_INP_MUX_ADC_MUX2_CFG0,
++			0, smic_mux_text);
++
++static SOC_ENUM_SINGLE_DECL(va_smic3_enum, CDC_VA_INP_MUX_ADC_MUX3_CFG0,
++			0, smic_mux_text);
++
++static const struct snd_kcontrol_new va_smic0_mux = SOC_DAPM_ENUM_EXT("va_smic0",
++			 va_smic0_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_enum);
++
++static const struct snd_kcontrol_new va_smic1_mux = SOC_DAPM_ENUM_EXT("va_smic1",
++			 va_smic1_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_enum);
++
++static const struct snd_kcontrol_new va_smic2_mux = SOC_DAPM_ENUM_EXT("va_smic2",
++			 va_smic2_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_enum);
++
++static const struct snd_kcontrol_new va_smic3_mux = SOC_DAPM_ENUM_EXT("va_smic3",
++			 va_smic3_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_enum);
++
+ static SOC_ENUM_SINGLE_DECL(va_dec0_enum, CDC_VA_INP_MUX_ADC_MUX0_CFG1,
+ 		   0, adc_mux_text);
+ static SOC_ENUM_SINGLE_DECL(va_dec1_enum, CDC_VA_INP_MUX_ADC_MUX1_CFG1,
+@@ -1216,14 +1340,21 @@ static SOC_ENUM_SINGLE_DECL(va_dec2_enum, CDC_VA_INP_MUX_ADC_MUX2_CFG1,
+ static SOC_ENUM_SINGLE_DECL(va_dec3_enum, CDC_VA_INP_MUX_ADC_MUX3_CFG1,
+ 		   0, adc_mux_text);
+ 
+-static const struct snd_kcontrol_new va_dec0_mux = SOC_DAPM_ENUM("va_dec0",
+-								 va_dec0_enum);
+-static const struct snd_kcontrol_new va_dec1_mux = SOC_DAPM_ENUM("va_dec1",
+-								 va_dec1_enum);
+-static const struct snd_kcontrol_new va_dec2_mux = SOC_DAPM_ENUM("va_dec2",
+-								 va_dec2_enum);
+-static const struct snd_kcontrol_new va_dec3_mux = SOC_DAPM_ENUM("va_dec3",
+-								 va_dec3_enum);
++static const struct snd_kcontrol_new va_dec0_mux = SOC_DAPM_ENUM_EXT("va_dec0",
++			 va_dec0_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_mux);
++
++static const struct snd_kcontrol_new va_dec1_mux = SOC_DAPM_ENUM_EXT("va_dec1",
++			 va_dec1_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_mux);
++
++static const struct snd_kcontrol_new va_dec2_mux = SOC_DAPM_ENUM_EXT("va_dec2",
++			 va_dec2_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_mux);
++
++static const struct snd_kcontrol_new va_dec3_mux = SOC_DAPM_ENUM_EXT("va_dec3",
++			 va_dec3_enum, snd_soc_dapm_get_enum_double,
++			 va_macro_put_dec_mux);
+ 
+ static const char * const dmic_mux_text[] = {
+ 	"ZERO", "DMIC0", "DMIC1", "DMIC2", "DMIC3",
+@@ -1342,6 +1473,11 @@ static const struct snd_soc_dapm_widget va_macro_dapm_widgets[] = {
+ 	SND_SOC_DAPM_MUX("VA DMIC MUX2", SND_SOC_NOPM, 0, 0, &va_dmic2_mux),
+ 	SND_SOC_DAPM_MUX("VA DMIC MUX3", SND_SOC_NOPM, 0, 0, &va_dmic3_mux),
+ 
++	SND_SOC_DAPM_MUX("VA SMIC MUX0", SND_SOC_NOPM, 0, 0, &va_smic0_mux),
++	SND_SOC_DAPM_MUX("VA SMIC MUX1", SND_SOC_NOPM, 0, 0, &va_smic1_mux),
++	SND_SOC_DAPM_MUX("VA SMIC MUX2", SND_SOC_NOPM, 0, 0, &va_smic2_mux),
++	SND_SOC_DAPM_MUX("VA SMIC MUX3", SND_SOC_NOPM, 0, 0, &va_smic3_mux),
++
+ 	SND_SOC_DAPM_REGULATOR_SUPPLY("vdd-micb", 0, 0),
+ 	SND_SOC_DAPM_INPUT("DMIC0 Pin"),
+ 	SND_SOC_DAPM_INPUT("DMIC1 Pin"),
+@@ -1486,6 +1622,62 @@ static const struct snd_soc_dapm_route va_audio_map[] = {
+ 	{"VA DMIC MUX3", "DMIC6", "VA DMIC6"},
+ 	{"VA DMIC MUX3", "DMIC7", "VA DMIC7"},
+ 
++	{"VA DEC0 MUX", "SWR_MIC", "VA SMIC MUX0"},
++	{"VA SMIC MUX0", "ADC0", "VA SWR_ADC0"},
++	{"VA SMIC MUX0", "ADC1", "VA SWR_ADC1"},
++	{"VA SMIC MUX0", "ADC2", "VA SWR_ADC2"},
++	{"VA SMIC MUX0", "ADC3", "VA SWR_ADC3"},
++	{"VA SMIC MUX0", "SWR_MIC0", "VA SWR_MIC0"},
++	{"VA SMIC MUX0", "SWR_MIC1", "VA SWR_MIC1"},
++	{"VA SMIC MUX0", "SWR_MIC2", "VA SWR_MIC2"},
++	{"VA SMIC MUX0", "SWR_MIC3", "VA SWR_MIC3"},
++	{"VA SMIC MUX0", "SWR_MIC4", "VA SWR_MIC4"},
++	{"VA SMIC MUX0", "SWR_MIC5", "VA SWR_MIC5"},
++	{"VA SMIC MUX0", "SWR_MIC6", "VA SWR_MIC6"},
++	{"VA SMIC MUX0", "SWR_MIC7", "VA SWR_MIC7"},
++
++	{"VA DEC1 MUX", "SWR_MIC", "VA SMIC MUX1"},
++	{"VA SMIC MUX1", "ADC0", "VA SWR_ADC0"},
++	{"VA SMIC MUX1", "ADC1", "VA SWR_ADC1"},
++	{"VA SMIC MUX1", "ADC2", "VA SWR_ADC2"},
++	{"VA SMIC MUX1", "ADC3", "VA SWR_ADC3"},
++	{"VA SMIC MUX1", "SWR_MIC0", "VA SWR_MIC0"},
++	{"VA SMIC MUX1", "SWR_MIC1", "VA SWR_MIC1"},
++	{"VA SMIC MUX1", "SWR_MIC2", "VA SWR_MIC2"},
++	{"VA SMIC MUX1", "SWR_MIC3", "VA SWR_MIC3"},
++	{"VA SMIC MUX1", "SWR_MIC4", "VA SWR_MIC4"},
++	{"VA SMIC MUX1", "SWR_MIC5", "VA SWR_MIC5"},
++	{"VA SMIC MUX1", "SWR_MIC6", "VA SWR_MIC6"},
++	{"VA SMIC MUX1", "SWR_MIC7", "VA SWR_MIC7"},
++
++	{"VA DEC2 MUX", "SWR_MIC", "VA SMIC MUX2"},
++	{"VA SMIC MUX2", "ADC0", "VA SWR_ADC0"},
++	{"VA SMIC MUX2", "ADC1", "VA SWR_ADC1"},
++	{"VA SMIC MUX2", "ADC2", "VA SWR_ADC2"},
++	{"VA SMIC MUX2", "ADC3", "VA SWR_ADC3"},
++	{"VA SMIC MUX2", "SWR_MIC0", "VA SWR_MIC0"},
++	{"VA SMIC MUX2", "SWR_MIC1", "VA SWR_MIC1"},
++	{"VA SMIC MUX2", "SWR_MIC2", "VA SWR_MIC2"},
++	{"VA SMIC MUX2", "SWR_MIC3", "VA SWR_MIC3"},
++	{"VA SMIC MUX2", "SWR_MIC4", "VA SWR_MIC4"},
++	{"VA SMIC MUX2", "SWR_MIC5", "VA SWR_MIC5"},
++	{"VA SMIC MUX2", "SWR_MIC6", "VA SWR_MIC6"},
++	{"VA SMIC MUX2", "SWR_MIC7", "VA SWR_MIC7"},
++
++	{"VA DEC3 MUX", "SWR_MIC", "VA SMIC MUX3"},
++	{"VA SMIC MUX3", "ADC0", "VA SWR_ADC0"},
++	{"VA SMIC MUX3", "ADC1", "VA SWR_ADC1"},
++	{"VA SMIC MUX3", "ADC2", "VA SWR_ADC2"},
++	{"VA SMIC MUX3", "ADC3", "VA SWR_ADC3"},
++	{"VA SMIC MUX3", "SWR_MIC0", "VA SWR_MIC0"},
++	{"VA SMIC MUX3", "SWR_MIC1", "VA SWR_MIC1"},
++	{"VA SMIC MUX3", "SWR_MIC2", "VA SWR_MIC2"},
++	{"VA SMIC MUX3", "SWR_MIC3", "VA SWR_MIC3"},
++	{"VA SMIC MUX3", "SWR_MIC4", "VA SWR_MIC4"},
++	{"VA SMIC MUX3", "SWR_MIC5", "VA SWR_MIC5"},
++	{"VA SMIC MUX3", "SWR_MIC6", "VA SWR_MIC6"},
++	{"VA SMIC MUX3", "SWR_MIC7", "VA SWR_MIC7"},
++
+ 	{ "VA DMIC0", NULL, "DMIC0 Pin" },
+ 	{ "VA DMIC1", NULL, "DMIC1 Pin" },
+ 	{ "VA DMIC2", NULL, "DMIC2 Pin" },
 
 -- 
 2.34.1
