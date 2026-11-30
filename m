@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796071617;
-	b=dOmxFxpoTkof1iRVThbyM1rWPVAJ9FD6K4Qs712ovmAs71haaSOxvvcZ0ebS0C0hcMcb
-	 KuptVgoifT1nZEumB/kEpUruQq5RfjqkU9z/oX97QReshAU+sov9q0Hfa22TVdHHd3jiP
-	 Z8qvnG4MWZzvCiMvg4SCeDXjbjOqb1tCitdMTA9ogtrM3qLGVC7oYFDjJmnwVIbTNwkEO
-	 1f0uGKIdhgZEGQTRsgoNzQL7kZ2QfTsbiFpEqywlW58dDDtSVZASxM9kdQPMAFMFgdD41
-	 51uT5N/Nm8S8rSxiW+Lu9Fkeqx9yGE23zEjF6Tev3pdntuxsPue/2idsnjD/tuGPvJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071617;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796071629;
+	b=2mUgR0Rs3Bs2+hcGkRlBiuBmcyfPNVmmn3ruirbUvTQklr+GUJTn+syAItWNCc2yZ+sK
+	 vYPpSw6twHSvqTaJ8LkAJceZrP6UwydSvSSRVLKAyhl3NnYk8S2To9gj0mwLFgm6t/GD8
+	 RZaL8iF4mF7PVixYfykktfSI+akKnt77iIdRZGf07msEXlhKSWhNPjPeK7QgisV2UDZzM
+	 eIDRLpNonI/XQShii+9GK0oQunl54g9LODHzbJ+HC5KbfHDVZhesq8C0eMoaMFMgPtFD+
+	 vZHSnNIejslZhtCUqnigGe8YvkonTKtDZuedmjefnYofLx/Ei3oLX0lWw0T94H0W48Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=J34UZwSY8MGo6YZvD2+Mi6TCibDeTLDB6hFioApGqT0=;
-	b=KZEOHd8DsOpj0W+mGD8wMYfswzvel+s8p2NM7QgZdCLW7QwqBYTWm0ryfYXG7Mb8R76E
-	 Gb3rxQO1BjVjLP8NiBYva18+4dqEPTjm8p2cXUNMDRCxMsLZkeAoDS2jenRyj6CF2/rHc
-	 aVHiHGaqZ7OOo3QoRJYg66fzRilZSQVjO8OOqqQ1QLiuoy469O32gx3mHwESdvg92PlM+
-	 RFN5dyZqAMDvp3jWCL6wN4bw1cSVGtj6/JAGkHwv/tGGPeI0EGFkIhJbYyYLTPzRM+urh
-	 YW+qf1EIYaxa4s5LW7faCY4EO0zFw7AzFfDpLy+L9/dkddqkL7J/xNvFPPRP4YHVPOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
+	b=cHQ+UUn1BDUWWFJnBDXmXWJQqvIUPnRLAimbzC66WpAeOGdLTJH+KdAed/FM9pVknFqU
+	 xyB23A/AqTXecSDoqE2enNRohXjxmZeqb8/1MyB7Sz4//bJsEYFkYQFdurheNB6VJm8c/
+	 G5J4O7IM2LWFcMiQKDWcPh3irLmzzrb/bDuCPCq6bBD+6VuvYHjcyg+2Cxke+dPAJJFQc
+	 ZLw+RgMuYh3bcj5p8nInNlsyENLMVTgfxuZRJIeHRFREPm+3xHin4EU3xtx0FzjqTM3tn
+	 eA8XWYMN8U2pSULgV3c3pXwlzbtOFJ+FCa4THB/VKwX9R8elrrIeY1bbDof/mVZxe+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c4Heqj58;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGFHcCx;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C520606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C520606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBA9606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CBA9606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c4Heqj58
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b5981c4834so32039867b3.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:46:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796071616; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hGq9EGcz2oIPgAI43iug1Z/KGJ5p8LDPi+DisVTivgnqHb6xXzIlhR7I7sM1snNLmd
-         FOZEjL0Gpd7Vy2DLMXpEbHM1f3ILu04VnO/VlJfd4LuR1B1U/XbkT8OWhiq2/Wsfzy4z
-         /QO8WBUKCIFQ34RkI189jn901xfVnZHsoIwi6srE6AK9EufeBcQ8ldsHD2jaG7W1TSN4
-         i+DzYV9PK35SnZ6bTK0yoJMPXGHzcwvwUE0a7G4hkNkjGhLcde9SyNi6oNkAzG/LQ4Ny
-         8USNmD/5sTHbOegJkG5dd+qjFUO6I4w+lb6qcJfgwt0Bs+19gSkEAapyDUjrgoHiBIj4
-         ys7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=J34UZwSY8MGo6YZvD2+Mi6TCibDeTLDB6hFioApGqT0=;
-        fh=k5mLURcJKsGgeV37pjXenIz6Ae9xuROVJPGUyveMkro=;
-        b=S9JbBZuenaPiGUbaIRoFcTCnWxrUW5ibjGCnO9KIRE8Efqd0bcvrh4vS4rCLXE+uUu
-         0cNG/PfKDr8I9Lg5+uXDWA8gQaanqNr3vvczZKLwaNuofa/RPkkgAgyIkJbF0bX5v1Mg
-         Hne6cJzm+xrJB/I4Lkkzwy/HiSlJ9GZQpVbTINpWPXgoEyIOzYR2BfM+4gEnOkcta2Xh
-         TMTksBg1o6rhZU6KWwHUa25zfz2Z7KkG5PLvDzaLZZuy0lIRIj8PlPbVyklvCaYW3K+N
-         OdRifu3tO7M2KB6WlSE+r8h9P2sHRiJITZDJXvq7lPWDzV2X/WaA0Dc1HjCxvEAgWTnx
-         uZYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wOGFHcCx
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-49d05d51553so75898775e9.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:47:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796071616; x=1796676416; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J34UZwSY8MGo6YZvD2+Mi6TCibDeTLDB6hFioApGqT0=;
-        b=c4Heqj58OLOWnnWvQLlRVslGPnmbbjyptgbmNHPIACWf5shRJxgw/fToE2TRjLF5My
-         n6xafyBSfWJthEjGjtvIT7tGzrc8cPM5/gigUcw+pyh9zDA2MDJvglt4U+JQeL4kdV/w
-         6TZPwoi9PZFKa0wVRqAM/vDkSWOyOPwoUKu+5srYFPJ5vqAHXBaDkZQlbUfixUm9p2Hx
-         wNB5/7BPomAfIfAPl539w3LccgzPaAx/Tnf0IrglYMW9aRbBVutnsTmsVlZYjL/4X5CG
-         7HEOk6e5GVkkFCu3bQNqlOh1KGriSW4vbu5Yet01viu/RiBtbIJuUGxQFgf0+gAWxZSv
-         cFZQ==
+        d=gmail.com; s=20260707; t=1796071627; x=1796676427; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
+        b=wOGFHcCx77EdHBTeRjmNP6hSRKrVayXErZC+RaFWtp8PooqQhKF7bjJG+G7zcCdkej
+         0uFICZZqWDtMeuh19yBGf4V/QeeX3ib48iFR7rAM4m1SMaA8hXLG2gliG+AK/TL9D25g
+         e48mvo6e/YGAe3Lg48/XL4FWWKR9F5RoGLqLmjq9sNao2XT8J70sMrvBokxcyV5FXl4P
+         RirL6RPoaG2La7p3YSWhqdN3G++qenjIhjvcuLgHh4AALIc7pRUd5f0nrBg7FK3UEzg0
+         gpWZuINYiNnw3LfDOIPF4IAfpqfm+mzmP8cxiqSaa9Ky4m8IOcmNo2GaAXHOJbg1nRdN
+         uP4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796071616; x=1796676416;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J34UZwSY8MGo6YZvD2+Mi6TCibDeTLDB6hFioApGqT0=;
-        b=IOPDtQ3qLRURTvqUsp1hPQUaA4UxPspQQmL3BBUyJ3pydkNl/8tn9xugPH6IGWk+q8
-         0Rw6D/RlecNzikat+26yHcfkoQo/HgruHbcrqD8W/jobrofoIoVwAhoTEe5Mn4hEcU5W
-         dHxBcBwqSUdag821auxLeA0peFXEzYc6PVIyUMCBzpTMdzq+c/Ch7gpHIG38FUIbg+eM
-         fjKFMV8K4dw8c2QB6x3Uca2p35Aj0z8QIoPlEQYb3XoQpTn81FKiJDGnroa7z4YgCncL
-         OdNboKcvWzMHYcknsQFRU9EzH/KQBehI1ukaEwhgV/pURM42GOzzBM5HXVdHnBQt+KLI
-         QeOA==
-X-Forwarded-Encrypted: i=1; AL+hErGIJyhH/TNIFg7xug3mr3UxfeIHjFJ0rzEKh+rLWV8PH1bRGmlX+3VpSLWvhqdbt/M1uztcSQdq9bDRGwA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jiKTG91vPZqHrlcNXuo82xrPgKSA8454IXe/Texza8YsTHfKl
-	lQG7DWxgUnFqH6PLjYVGU6fJaLXLmnoChZFQhtoGRv4PDJIN/WHRv5k3I3A5k0bPz2/f/D2sNfn
-	rrfKAcnC838hNdoDXeuHHTccQMPMDf14=
-X-Gm-Gg: AZFdTZfhf73pDkFX3tzawhndZd3/Tqs26SZ4rGA5TQrIzOwgT1m+0QUP8XzuwPRj0jM
-	ZSKm+gWxUG2cfl//R6YvElF5TgXi0eGPZnHtuIT3JFHjktenOiOTYxCcG/hMwUbtXD0vHvbLpri
-	qcwJZ5tecqk/0rOoeGXJ+K7YdRqRzTxvzUqZkTlENcXNV779OAyhn/GpjznHRFFBTQyBqjsMVL8
-	LHNLx7T4ubYy+hSrNX+P39Ax+9TM2wunDJwU2VH+uxhbO0mExRqJiyfhLRz7YqLki9cWCjsrcXj
-	Cul+8K8Uq85ranSOz2glaEZe84Y6miGvuHgOLW+9Zxs80dK7yK4GV3LCmvE4LgauPiIVH76sD56
-	XrmDpeiTLNO3gcUGa2EMyyIBXVoQGKXAFkfDYaSp5iGQ9YhN5JD1v6KaNp+ikxa8Nme4dwz6m/w
-	mcpKkhC1yQO+Zd
-X-Received: by 2002:a05:690e:134b:b0:67d:a6b9:dff with SMTP id
- 956f58d0204a3-67df43faa4bmr17312138d50.43.1796071616380; Mon, 30 Nov 2026
- 12:46:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796071627; x=1796676427;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5GM2WnqPBDQH/ZObcrSF8KD+tNtucq1OkbnOtDcoEY0=;
+        b=J0WbiJ0FQXWuWX336M0390fXrftaU2jeWX4UheufgLfx+7Rv51ztYL67zjxw6L4Zxa
+         qSOu8NNMWJYYK7rBZ6hYuQSRNThy1vaSfM2ddkLzhRxdetLefMSiOu+QcAUPOBM7Agst
+         MWeTWiBGLNoMcSB+t0scBfNxx6EyE05a3+boA2LlYMeFC/fziVAVb2EwZnurrtKxeU7V
+         uOpRImvAiFKRZfsc21ekKrxEQiwhmJhzKbHQhjRkas5XL1T68TaYNa+Vi266/gHjLWIf
+         Q7Wt1GTm8POZdCV4D4qbj4bCZ82vIFSylKwHsUIB4irBmfmWrhq1eg4ZsClOl91FLcvN
+         DRkg==
+X-Forwarded-Encrypted: i=1; AL+hErEtDgws6/xq9YJaaRXeXaukYrqXCaBTlaZk+YHQfOTA6Cc+Pxx+iBNMqWT7Cu+8ejmZh3FszzZa/LovXgo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z92d0weGXsA8H+8Ay6oEPI9/2/8yflDvZh0aZP0aGAZ+r2uM11v
+	m3aO5Qdwt+6ai0DOm/gmGfflKKVTREbFgLVwLPZHMwNLUSt/XvP84Bhx
+X-Gm-Gg: AZFdTZeHghqIWdEpPrb7e/FOk6Dndp3iS4WvOt83FVz61TJsVbhCzxOVKP9d5GTxAAp
+	8WJisSFZZpSXtWMSgbR6q9dEAXrt8P/pSOPfEC66uJHJFVyX6bfIjjoZxUWifE51WZsatlxaFBn
+	K6zcO+zFg7sY8nc6Qaymd/6UAJLTSGvl6SHkYnOkUkBwT91Rew8I6UmeDFqQJO0J6z2nj8xLrkW
+	Rf4dVY9lsQpXx2eL09SPUGtV1H05YSInLKLSmWoJsPWnvsXVzipZgKcR+jjFom6VS6txX8PJvJF
+	xkqhu8Idw/dW7rWXi8NunnrsYOBlNEhBSxOrFyw4Jo4PpqYlKc4kz5D1CdL1eDPbKiewFOrBJo5
+	SI4/kH/Kqn9MfGmMGXKCAPbN0WOCzLDz1znobUIAyENQsGkN7QWbN1+4rGsj2zVRbkqghlhraS0
+	k7oh/V+Mb8zgs4xogCJAt/JC/H6bFL+bxLkaqMXhdzX5bopB0jUrhSGzXwnv7SVMtahzWy+x4xG
+	gsH3Q24RjMmbYVF4mkAFZrcc1Gg/cO35qwjnhl8SEb2TfO1r16ikUNwbpNLw8NtEwK8CPYejqjU
+	bZYEZp6Whn/r4uVw05BZb7s64X9sK+s45fvUowOtA1dJlIxtGw==
+X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr751771175e9.24.1796071626806;
+        Mon, 30 Nov 2026 12:47:06 -0800 (PST)
+Received: from m2.. ([37.142.159.181])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm890252395e9.12.2026.11.30.12.47.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:47:06 -0800 (PST)
+From: Michael Zaidman <michael.zaidman@gmail.com>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Michael Zaidman <michael.zaidman@gmail.com>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Raman Varabets <kernel-linux-20260610-80b7ab08@raman.v1.sg>,
+	Germain Hebert <germain.hebert@ca.abb.com>,
+	Christina Quast <contact@christina-quast.de>,
+	Rio Liu <rio@r26.me>,
+	Bruno Giacomazzi <brunoceg1@gmail.com>,
+	linux-input@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
+Date: Mon, 30 Nov 2026 22:46:55 +0200
+Message-ID: <20261130204656.8744-1-michael.zaidman@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
+References: <CAD++jLm3C1VZU5OSQ8OV03B-L=f=MjMnH5Sr9DF00cZ-jXKuGQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,117 +111,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAGn_itz0tqcGeSwLE_4QnH1WcgPwXACzjucSG774j9p+tpZ0mA@mail.gmail.com>
- <20261130204048.GA368348@bhelgaas>
-In-Reply-To: <20261130204048.GA368348@bhelgaas>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Mon, 30 Nov 2026 21:46:45 +0100
-X-Gm-Features: Aa3M54quOGZJ4pTcZEy_93GT1JprsJ5PFTwyhNEdnEyKsursgFioMXnmYUBnC9c
-Message-ID: <CAGn_itwO87x6L-eQ_9v-1PvXmf9ncQTOB1BJApNqdD1SMJ08pQ@mail.gmail.com>
-Subject: Re: [PATCH] PCI: j721e: Properly check the error of a syscon lookup
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, Siddharth Vadapalli <s-vadapalli@ti.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Rob Herring <robh@kernel.org>, Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Simon Glass <sjg@chromium.org>, 
-	Ye Zhang <ye.zhang@rock-chips.com>, =?UTF-8?Q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 9:40=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org> =
-wrote:
->
-> [+cc Jonathan for wpcm_fiu_probe()]
->
-> On Mon, Nov 30, 2026 at 09:34:00PM +0100, Anton Protopopov wrote:
-> > On Mon, Nov 30, 2026 at 8:59=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.o=
-rg> wrote:
-> > >
-> > > [+cc Simon, Ye for possible similar problems in pinctrl-rockchip.c]
-> > >
-> > > On Fri, Nov 27, 2026 at 10:19:13AM +0000, Anton Protopopov wrote:
-> > > > The syscon_regmap_lookup_by_phandle_optional() function returns NUL=
-L
-> > > > only when the property is missing (-ENODEV). On other errors it ret=
-urns
-> > > > an error pointer. The j721e_pcie_ctrl_init() function checks only f=
-or
-> > > > NULL and passes an error pointer to j721e_enable_acspcie_refclk(),
-> > > > which uses it as a regmap. Propagate the error instead.
-> > >
-> > > "Properly" in the subject is a noise word that takes up space without
-> > > adding much value.
-> >
-> > Yes, thanks, not needed.
-> >
-> > > IIUC this avoids issues like a kernel oops when using an error pointe=
-r
-> > > (-EINVAL, etc) as a regmap pointer.
-> >
-> > I will add this to the commit description.
-> >
-> > > There are only five callers of syscon_regmap_lookup_by_phandle_option=
-al()
-> > > in the tree.  wpcm_fiu_probe() looks right
-> >
-> > Actually, I think it also stores an error and later dereferences it in
-> > similar way. Probably should be something like
-> >
-> > fiu->shm_regmap =3D
-> > syscon_regmap_lookup_by_phandle_optional(dev->of_node, "nuvoton,shm");
-> > +          if (IS_ERR(fiu->shm_regmap))
-> > +                  return dev_err_probe(dev, PTR_ERR(fiu->shm_regmap),
-> > +                                       "Failed to look up the SHM sysc=
-on\n");
->
-> Yeah, you're right.  wpcm_fiu at least checks fiu->shm_regmap for NULL
-> before using it, but obviously the error pointers are non-NULL, so
-> checking for NULL isn't enough.
->
-> > > and you're fixing this one.
-> > >
-> > > The other three are in drivers/pinctrl/pinctrl-rockchip.c, which look=
-s
-> > > kind of suspicious, or at least too complicated to verify at a glance=
-.
-> >
-> > Yes, 2 of 3 look buggy. Should I send fixes for all of them?
->
-> Somebody should :)
+Hi Linus,
 
-Ok, I will send (tomorrow). Thanks for brief replies!
-
+On Mon, Nov 30, 2026 at 12:15:36AM +0100, Linus Walleij wrote:
+> > +/* Multi-function pin functions */
+> > +enum {
+> > +       FT260_MFPIN_GPIO                = 0x00,
+> > +       FT260_MFPIN_SUSPOUT             = 0x01,
+> [...]
 >
-> > > These were added by:
-> > >
-> > >   63113d4fce6c ("pinctrl: rockchip: Add RV1106 pinctrl support")
-> > >   dbd2317d7b9f ("pinctrl: rockchip: Add rk3506 pinctrl support")
-> > >
-> > > > Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,sysc=
-on-acspcie-proxy-ctrl" exists")
-> > > > Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> > > > ---
-> > > >
-> > > > (Accidentally bumped into this while working on BPF stuff.)
-> > > >
-> > > >  drivers/pci/controller/cadence/pci-j721e.c | 2 ++
-> > > >  1 file changed, 2 insertions(+)
-> > > >
-> > > > diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/p=
-ci/controller/cadence/pci-j721e.c
-> > > > index 822602836b12..fdae51e368e0 100644
-> > > > --- a/drivers/pci/controller/cadence/pci-j721e.c
-> > > > +++ b/drivers/pci/controller/cadence/pci-j721e.c
-> > > > @@ -334,6 +334,8 @@ static int j721e_pcie_ctrl_init(struct j721e_pc=
-ie *pcie)
-> > > >                                               "ti,syscon-acspcie-pr=
-oxy-ctrl");
-> > > >       if (!syscon)
-> > > >               return 0;
-> > > > +     if (IS_ERR(syscon))
-> > > > +             return PTR_ERR(syscon);
-> > > >
-> > > >       return j721e_enable_acspcie_refclk(pcie, syscon);
-> > > >  }
+> This is clearly pin multiplexing, by the textbook.
+
+Yes. These are the values of the FT260 HID reports that select the
+function of the pins GPIO2, GPIOA and GPIOG.
+
+> > +FT260_SSTAT_ATTR_SHOW(gpio2_func);
+> > +FT260_BYTE_ATTR_STORE(gpio2_func, ft260_set_gpio2_func_report,
+> > +                     FT260_SELECT_GPIO2_FUNC, ft260_gpio_en_update);
+> > +static DEVICE_ATTR_RW(gpio2_func);
+> [...]
+>
+> Is this a custom sysfs to expose and set pin multiplexing?
+
+Yes, for four files. gpio2_func, gpioa_func and gpiog_func select the
+function of these three pins. uart_dcd_ri switches GPIO4 and GPIO5
+between GPIO and the UART DCD and RI lines.
+
+The other files in the hunk, i2c_enable, uart_mode, clock_ctl and
+clock, are in mainline since v5.13. The patch only adds a callback
+argument to their store macro. For i2c_enable and uart_mode, the
+callback updates the mask of the GPIO lines.
+
+> I think this hacking needs to stop.
+>
+> This driver needs to be using proper pin control.
+>
+> If I was doing this I would spawn a new platform device,
+> figure out some transport mechanism and create a new
+> combined pin control and GPIO driver in drivers/pinctrl/* for this.
+
+This fits the MFD split that we discussed in the v1 thread, with the
+pin control and GPIO driver as one child device. There I wrote that I
+would land the current driver first, and do the MFD split as its own
+series once this one is in the tree [1]. I keep that plan.
+
+> 1. Do what I did in
+>   commit 200e6c6e94fa786e36e4fe33eebf16b822181b99
+>   "HID: mcp2221: Add module parameter to enfoce GPIO mode"
+>   and control the mode with a module parameters instead
+>   of custom sysfs files.
+
+For the FT260 this removes functions that the files have now:
+
+- A parameter like gpio_mode_enforce has one value for all FT260
+  chips in the system. The sysfs files set each chip on its own.
+- It can only switch a pin to GPIO. The three pins have more
+  functions: GPIOA can be TX_ACTIVE or TX_LED, GPIO2 can be
+  SUSPOUT_N, SUSPOUT or PWREN_N, and GPIOG can be BCD_DET, RX_LED or
+  PWREN_N. To select one of these, the user would have to program
+  the eFUSE or an EEPROM with the FTDI tool FT_PROG.
+
+The out-of-tree driver has had the three *_func files since December
+2022, and uart_dcd_ri since March 2024.
+
+> 2. Bite the bullet and implement some standardized
+>   sysfs ABI for pin control for selected groups and functions
+>   of a pin controller from userspace. No custom stuff.
+>   This to be done after moving the driver over to
+>   drivers/pinctrl.
+
+Documentation/driver-api/pin-control.rst describes no such interface.
+For userspace it has only the debugfs file pinmux-select. As you say,
+this work comes after the move to drivers/pinctrl, so it belongs to
+the MFD series.
+
+For v5 I propose this:
+
+- Patch 3 adds the gpiochip without the four files. The gpiochip uses
+  the pin functions that the chip reports at probe.
+- The four files move to a separate patch at the end of the series,
+  with an entry in Documentation/ABI/testing/. No other patch
+  depends on it.
+
+Without that patch the driver loses functions that users of the
+out-of-tree driver have today. With the chip defaults, GPIO2, GPIOA
+and GPIOG are not GPIO lines, and the driver gives no other way to
+make them GPIO lines. For example, in [2] a user writes 0 to
+gpio2_func to get GPIO2 as a GPIO line.
+
+Jiri, Benjamin, the separate patch lets you decide on it apart from
+the rest of the series. When the MFD series moves the pins to a pin
+control driver, the files go to Documentation/ABI/obsolete/.
+
+[1] https://lore.kernel.org/all/20260926183136.25146-1-michael.zaidman@gmail.com/
+[2] https://github.com/MichaelZaidman/hid-ft260/issues/9
+
+Thanks,
+Michael
