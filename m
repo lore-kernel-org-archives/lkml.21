@@ -1,103 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045865;
-	b=ugrC9xzMRTZZUkLOO7c+MJNS9eVRstX9Ipq/HTBdZQSJYQOqpzpr4XUZiNjzhgA8fgOF
-	 CObyG01NsHB4Y6vH1h9B/l1dXfkqMAO/sIXmaFxSjgqMyIKQIk0FyYJlvzbubaicIq/CF
-	 Fzvlub7SLuxFjetG7gOQDYHpkEBNQwb2EJ0CBAU/OQutZE2Hk6GJneWAUEDulwJ+qklfj
-	 ppvayKl27jpu0/wsiccPigPnGEQK7hgF0qMmtZbdSHbhBezqxVp04ZbBaQVTbBdDZpdml
-	 FFLedhp+GmJ6h3wx3ERpGJDUdOyfTfFpXEpO7iqrEvCahBngjI9xBvC/EHvXFCPXI8g==
+	t=1796045870;
+	b=xTieXeBbw+++SJvwFidH1wEb2Ga34W74VvP5M0UkfEBZU3MJTBYk8nu1Q1Foj9SrGzIo
+	 Jl92tEAry/5oBzDsl83Ncnpd2/rtlCzxyyboSnYNQqEw7Evx/TLcMLAFCdKTTl92q27za
+	 0YgD1yNusDrVbUCm4OtkrJYV7tMm+3yrmeXW559hLYSeGXsKd5UVyui85FbXheLODUrWQ
+	 cRkA0MXiRovbYFupFkgPrEZgwv19SWu7myeICojYefLODn7ns6wcnbVPU99F2wMwdKxuT
+	 1I3Fm6TrRcp500PC+9FxRHuF5qp7zQMWwhZk1voJhcCm0fU/datgcY2hQW1i1rtt/dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045865;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xMSgv20iyGsPNWGnSYabuIyEUyZC0zLyTPulrDEPK5I=;
-	b=jany8hVHVCeiutMendjj5Ak3JNkPjLmbzX3K2uEdtuuKq8Nf04EZlwCzKEhErmIsyFSG
-	 Lg2xG1UuctxkMCKta65J13CVm+fiXNvSnWx+BumpZpsmG1rdbwnbG0WkK1Njq7cv40KzW
-	 RMrPRmRC93Y+EWUwngUjStAnjIrGUsw9YGkqAXoLlqdtUKw93CEysaFW/cLVwvff8+t6d
-	 nL4MactNCzC3prnKSoybeBfNokpVQqBDjv2vmMeg5B1SSDuwboOApIOPGQRjAwsGi+XP6
-	 HpstGOGBTyzX3PD1/OKVi0tQm3yaFWhL0eEIV+ObxwfGp+JtsCCwqiSHcvUgCs5AeCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045870;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=j0aX29xX1PQyqZBB71phKjVBS1n6ZhjtnP+Jgb+gi7A=;
+	b=KDoqyeTOCe/LW9bE0m4x+LRVSB89PYPsGaauyXXlRoJClGED6Z9+i6p5lUrquRrWTfNh
+	 1Ic0bER+t4JnKZ/CcmGNV03oeUqrWC8o7Aa4i2U7TK0ud6PNehNSx3/WOqCGbAijpD3+e
+	 bcHSR5LnQgW5B89fKxpfQ4WV2522f2f/Qb1TWGi03xNW55PgECRR92HyMrIzwm7PQHxVh
+	 ftsyl3Dzvio+UDr8/x9fdFtL5RkosbEOeTHXqJhOkJX/tlLZwDMXMaSeHrCpE3dK2yixE
+	 w+L/1iksPDZuOWd3V5D4opmrUWJbrHkjyR3o9Khtb+jlJOxz/5ibj50FsQorJpdLHJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvVVr9d+;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k53aD6ao;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF77606A31C;
-	Mon, 30 Nov 2026 13:37:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF77606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50FB606A335;
+	Mon, 30 Nov 2026 13:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B50FB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=HvVVr9d+
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYmKS2018973;
-	Mon, 30 Nov 2026 13:36:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=xMSgv20iyGsPNWGnSYabuIyEUyZC0z
-	LyTPulrDEPK5I=; b=HvVVr9d+zZEpWmpN+ua/Mb0wxZZ7oMa/zn2YWRaerp1wVm
-	eZqUPp8+FsnW6gdlpQulqGNxvzMEms7iQGFcOLoKc85KlLaAT+o3oSZ8+9Z8uz6c
-	CanMosJkZ5ymweSQMTukppyyw0UU5G2kOhsldKA4PZeKNNv2KfYfPidnbhw2uuow
-	6t0BmzaoaI9Zi3N+WujsWJ3iYdrAF7W3Rp61Hpi4vuu17ydkShBLRn3HfNgslapU
-	mY60LJOXXsyj6qBdVHwGu7kEm01hCrfHr71V0zLrOe0Aj6GW+fOcrLvf/prtmi1u
-	bjwfesFXrblVeppAjIqqaS8lJq7auJzZf9RP/uxQ==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchfq5d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 13:36:56 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJXUh3530555;
-	Mon, 30 Nov 2026 13:36:55 GMT
-Received: from smtprelay07.fra02v.mail.ibm.com ([9.218.2.229])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvd5ac-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 13:36:55 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay07.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUDareC45154596
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 13:36:53 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 489BF2004B;
-	Mon, 30 Nov 2026 13:36:53 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8683A20040;
-	Mon, 30 Nov 2026 13:36:52 +0000 (GMT)
-Received: from osiris (unknown [9.111.45.38])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 30 Nov 2026 13:36:52 +0000 (GMT)
-Date: Mon, 30 Nov 2026 14:36:51 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Zenghui Yu <yuzenghui@huawei.com>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-        Rusty Russell <rusty@rustcorp.com.au>,
-        Marcelo Tosatti <mtosatti@redhat.com>,
-        James Morse <james.morse@arm.com>, Sebastian Ott <sebott@redhat.com>,
-        Eric Auger <eric.auger@redhat.com>,
-        Paolo Bonzini <pbonzini@redhat.com>,
-        Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>,
-        Karthik Bhargavan <karthik@pereq.eu>,
-        =?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-        linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
-        linux-kselftest@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 3/9] KVM: arm64: Reset SP_EL1, ELR_EL1 and SPSR_EL1
- when resetting a vcpu
-Message-ID: <20261130133651.20600-A-seiden@linux.ibm.com>
-References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
- <20261130-double_exception_v3-v3-3-864856664b26@pereq.eu>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=k53aD6ao
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=j0
+	aX29xX1PQyqZBB71phKjVBS1n6ZhjtnP+Jgb+gi7A=; b=k53aD6ao4032p4DTxB
+	Yk52E/dXDZYk3asK7ASFPHEU6nO4tU4WZb00h0Sb4IrHwNBPq4w8oQ1vUU/mUIV0
+	daXenGM43hfxuRuvovD1cF03XREeM4QkpxfJIpocnbxZFBojWh6lm/gFoQL6uhGU
+	uCWIEX0GTjg8LyDcVisn2rADY=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXX8_tew1rHTdrLA--.45525S2;
+	Mon, 30 Nov 2026 21:36:46 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: broonie@kernel.org
+Cc: andrew@codeconstruct.com.au,
+	avifishman70@gmail.com,
+	tmaimon77@gmail.com,
+	tali.perry1@gmail.com,
+	venture@google.com,
+	yuenn@google.com,
+	benjaminfair@google.com,
+	linux-spi@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] spi: npcm-fiu: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:36:43 +0800
+Message-ID: <20261130133643.86108-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,102 +68,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-double_exception_v3-v3-3-864856664b26@pereq.eu>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX80MUzUowDjHe
- LZ71+CEEcemlR9I3y/VjqHQpAIM1YGAdZncDArmQPWya2qpaXbTFaWJtcug05mAcYQCDv4QIYxh
- 3BiFS9nz5/U31h0KnkAlRQMpkdtXPzXnO4Xk+RUHMg9mqEnbETww5x0lBMuS6Qp7Wpfv0Lvqs+b
- V1S606Gkjg+AMw0PrWY8QoPZZ5J0krYvujoNBJd98F4l6aSf6t7+rKar+s9Gz+zbolP1bNXq4XA
- rwKa0xIrDY2F+budK5yJARcWZk08+rW7m77S8wCndxzhCGlGNiqVw5HYnoeu0ZoxElqb48yZHjQ
- ZKDeaTZVJoJUZ4WI+stNwEAkxjYaYOCBWlFPNmqkWcTb20cKtmI7ic5n3BlfwJs96YWIMOo2CTs
- T50kfXmofWyJsWumhhCtCje3O7Wvn6p2M3y0tUbp7g+KF72h4v69S7D0AsKnLHA8f+PzdBCIBmz
- rVy3sqLDg+ECtetbbbg==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b0d7bf8 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=9T-HPDOZAAAA:8 a=VnNF1IyMAAAA:8 a=Y_BKMlB-fZUQ_cezbhMA:9 a=CjuIK1q_8ugA:10
- a=PONNgiUjRR_v8ZwuZ4b9:22
-X-Proofpoint-ORIG-GUID: zFp-XZuYBSfCNuuNdSlYbtMfeLuGdjZD
-X-Proofpoint-GUID: Z3zduYZApmYDD_96lR0stCW29YHQgZaz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NCBTYWx0ZWRfX7oOkvGhNl6NW
- +kyqX5nJGgpJzBP7yGOXJT0xZGPJ3GaU0ioJfG4dYZtcZQ1npvzcvum6olLuPlA54RBOX1fjpvU
- zL45cTF8GhFAYGE9AcSYL07HLdE74ns=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300054
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCXX8_tew1rHTdrLA--.45525S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr4DJF18Xr47XFW7KF48Zwb_yoWkuFX_ua
+	9Ygr47Jan09rZFkFnFgF4fZryS9as8Wr1xA3Z5K3s3Zw1SvF9agws0kF9Yvw17GayUJF1q
+	qwnYy3Wq9r13tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUgdjtUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7g44AWsNe+6NNgAA3R
 
-On Mon, Nov 30, 2026 at 11:48:15AM +0300, Dan Carpenter wrote:
-> Resetting a vcpu keeps the old values of SP_EL1, ELR_EL1 and SPSR_EL1.
-> Commit e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
-> changed the reset to only clear the general purpose registers, SP, PC
-> and PSTATE, and later commits moved these three registers to the system
-> register array without a reset value.  Commit 85d703746154 ("KVM: arm64:
-> Fully zero the vcpu state on reset") fixed the FP registers and the
-> 32-bit SPSRs the same commit missed, but not these three.
-> 
-> The impact is that the guest that boots next can read the previous
-> kernel's stack pointer and exception return address.  KVM_GET_ONE_REG
-> also returns the old values to userspace, and a rebooted VM doesn't
-> start in the same state as a new one.
-> 
-> Zero them in kvm_reset_vcpu_core(), which pkvm_reset_vcpu() also uses
-> when a protected vcpu is turned on with PSCI CPU_ON.
-> 
-> Fixes: e47c2055c68e ("KVM: arm64: Make struct kvm_regs userspace-only")
-> Fixes: 9d4ec80be2eb ("KVM: arm64: Handle PSCI calls for protected VMs at EL2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
+spi-npcm-fiu.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SPI_NPCM_FIU does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-> ---
-> v3: Suzuki K Poulose pointed out this should be done in
->     kvm_reset_vcpu_core() instead of kvm_reset_vcpu().
-> v2: new patch
-> ---
->  arch/arm64/include/asm/kvm_emulate.h | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-> index 2d7c82cfb8a4..a40f434b64f0 100644
-> --- a/arch/arm64/include/asm/kvm_emulate.h
-> +++ b/arch/arm64/include/asm/kvm_emulate.h
-> @@ -777,6 +777,9 @@ static inline void kvm_reset_fpsimd(struct kvm_vcpu *vcpu)
->  /* Reset a vcpu's core registers. */
->  static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
->  {
-> +	/* NULL on s390 */
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-You can drop this comment. This will be wrong in the near future.
+The issue was found by our static-analysis tool and manually reviewed.
 
-> +	u64 *elr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, ELR_EL1);
-> +	u64 *spsr_el1 = __ctxt_sys_reg(&vcpu->arch.ctxt, SPSR_EL1);
->  	u32 pstate;
->  
->  	if (vcpu_el1_is_32bit(vcpu))
-> @@ -790,6 +793,11 @@ static inline void kvm_reset_vcpu_core(struct kvm_vcpu *vcpu)
->  	memset(vcpu_gp_regs(vcpu), 0, sizeof(vcpu_gp_regs(vcpu)));
->  	*vcpu_pc(vcpu) = 0;
->  	*vcpu_sp_el0(vcpu) = 0;
-> +	*vcpu_sp_el1(vcpu) = 0;
-> +	if (elr_el1)
-> +		*elr_el1 = 0;
-> +	if (spsr_el1)
-> +		*spsr_el1 = 0;
->  	kvm_reset_fpsimd(vcpu);
->  	vcpu->arch.ctxt.spsr_abt = 0;
->  	vcpu->arch.ctxt.spsr_und = 0;
-> 
-> -- 
-> 2.53.0
->
-	Steffen
+Fixes: ace55c411b11 ("spi: npcm-fiu: add NPCM FIU controller driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ drivers/spi/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
+index 49088e5..0e29ce6 100644
+--- a/drivers/spi/Kconfig
++++ b/drivers/spi/Kconfig
+@@ -804,6 +804,7 @@ config SPI_NPCM_FIU
+ 	tristate "Nuvoton NPCM FLASH Interface Unit"
+ 	depends on ARCH_NPCM || COMPILE_TEST
+ 	depends on OF && HAS_IOMEM
++	select REGMAP_MMIO
+ 	help
+ 	  This enables support for the Flash Interface Unit SPI controller
+ 	  in master mode.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
