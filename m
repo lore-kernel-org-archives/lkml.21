@@ -1,111 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032217;
-	b=do0HOdb/xR40s0yDx176jvxM0cA3Qla79RmF4RUhET2qH3kA4QSPYZ0TbemleSSowsMc
-	 QrXFubnP0PeYb0vAKl5sue2TCb/gS3RgnYa6oUOQkOn3KHYrItDScfONkpAOniTgwFclX
-	 Obg7uDK9Rfw7vFHs/su1P5bVgwaBoMFKpRHQkcUOXWcekx0kh6i/lZJjgelfNzZHNZGLq
-	 47DQgDWYdxqcyE+YkKj2DNpHiNkL97D73ygY4QUvUtqYp5RIhusxBgSLYOYcaACANsD/2
-	 DblO45SKzZCbDv5hYHGOHGVY1MPK9fDW1t3rcrL4wRTELzjWJDVtsecHsd+hHkcaWOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032217;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qR7MP+f6fWz9xJCrsgzDyoCBoLWvdz+nuayap1+WnBg=;
-	b=tg2BOazoLmdLg7PzpLYB6lp32ZmCUSvxASHQ9kOqXPpqTzMqmqq+SohPSIxKZQj5aV1g
-	 FiTJSTxDbDnwcXDMHfyLLLQ9X1a0eLSv7rD7pRTJYJSseEywx6iyXmQtlu9MAKbSsP2Hs
-	 9mtIWqArMEXb6DlH2WScp0X3ao1A0IMVNRaFAV8J0Fv3OWpWVOcg34a/j/IRHIQqzmm9M
-	 HLFu2Mnnf4kvvwVnM7syTK7VC8yrHGXHIk/nDcSZz8aSkA5P9N6RfgVlWawugRtuuG+re
-	 sbxQc/p6IpAL+3EhjDiILrGmHra5M0G8csz1um3CVb2Sp79u7cl8FApKNDylwOdzJRg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q4R8wtGI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CL+AJn3+;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.200
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796032235;
+	b=2vdY8G+oCt01tKPIMKP77pMvttjWj24rfmz1EzIsebPqwcnPeehqHELVl69Ja/w3ZkyS
+	 Dd+NkgFAeMIfzzJ+oosObnaPyXqgAcGYBiR8iVFEdShUMQymKw/YoCFFbexjCv3l9MPpv
+	 1zr8JjzRGI0NDL99b6Qn2YlDoNjJL219a4axTjdkF3rAP/p2RUABXKci+y5FvZW8MFeyN
+	 XXqh7gb2YJp0LS4cHLIsu1h0BGM6Aq5FBP64S+dJ+t77fIRxMUeaj44QzQnMrKHEKro87
+	 Xs7aUC8Ea7C7PGKcVSttA2RhluEfxobZLmLw97j+PssQqkVhHOT7z29o8LuJaBHcyiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=9I53MDKvJKAo+UEa327cwfftE7RnRORqlh/8WRVxF+g=;
+	b=SmIU3bkkxkxWdO4Je8iaKDBnKpiZ5e+cyjG3Lcs8goNZRt90arO9+n2Q0/qz4+n/8ze3
+	 NVAwpdSzyvWQJ4aRyKrrIdbPK3++j0d/BCk4xjJGU2Zm9OYLqP+bNCLImOh3kMz8uKndn
+	 1jt6FutlbmlwRikq5Z+dMaixdzmuntVUbYXRVF0cZSStgS+bwHl4bF57jTjj8uv/Zrr5D
+	 qmWtwr5nrfETxXD6DH1r3SIqlThCFZ/+7ydzyHRJT+o2xsFfaoOu5KhMC0Vwe3m9PVFVS
+	 noUxIufy076MzbUwhfQ1PpMIC2iy7PRJ53XAFGQIob9tsVdlCI4G2HUguqfX0urx7SQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gfiaxx+J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.200
+Received: from mail-qk2-f8.google.com (mail-qk2-f8.google.com [74.125.230.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41FB606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D41FB606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6F6606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:50:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE6F6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q4R8wtGI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CL+AJn3+
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Usnf1721304
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:50:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qR7MP+f6fWz9xJCrsgzDyoCBoLWvdz+nuayap1+WnBg=; b=Q4R8wtGIt1qYrtZd
-	IUw1BXcWLZXz9XixFaLeNoXZQCjq68171H8wZD0hTyoEYywAgKFWKVshd1s5J/+J
-	3vZD4JJhAF4phIAuqJU4HnsocgNqeloA5uNWorbqzHld3BPCtf66dUkJFRof57Ap
-	xG5BSQ4KTZjpT1LW7jxesCJ/KFb5miMC01LX06T4KMpNH41002ilbW0D0YdbuW4C
-	llL+boznebQ0j8P1MC2s6xhzC1wgL31SlGFi4xNm2Z/+oviunGgUS3w7ZWgrC3Ti
-	WHjkn4CZ6qAvme6HLdsN8uqiNRDFoMgE2W+sr3ZjMqe5CDzZKeJyg2+DkPDP5ROj
-	DUiPOg==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94wfrj70-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:50:16 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-91f2e2c3482so11090486d6.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:50:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gfiaxx+J
+Received: by mail-qk2-f8.google.com with SMTP id d75a77b69052e-55d2b7d9b17so85195311cf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 01:50:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796032234; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FJC2IlyAk0S+xOpIb/1EL7h7SrOtw03n/FlhcAH2uNKKP36q1UJtipTBphrVvQqS4B
+         kj2APwHwVnNpJe+Iv8796d/9MzupUNgZkfWlCxqrnIbC2/P1I/l+AccCR1lKLVZ6DFoZ
+         I0qCq24JTmLrP29IXzrKwbippfG/uPFFIDgfSFwwCyTt29kk+Vl4/ucLS8qloqnAr58Y
+         F40PZOZ5pOr73/+VDJBRA7hwOrh9mvSrxnWhexfVtCdxtIaYf/1GQRvdLuhajTEE7JaH
+         0lgTSJONAwz+NwTe1dUHTh9qsiEhvJMmOB/kMHyuXPZLRVsBvui40rQk4ASjVzwjcnOf
+         Vkdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=9I53MDKvJKAo+UEa327cwfftE7RnRORqlh/8WRVxF+g=;
+        fh=V9AeBafJgTW96HdC48wsxGAfd7Fe9P2uAL8tLCjpUN4=;
+        b=nOTD+DLtDwFG4UANIFhODThnVKYvjB01Nx83Bm2IVCryPbZg3Ka2fpkOQ5D1JrO7pN
+         FQ7pTjCkKnQP5KN2ZXJ4LOyOtaryMWQOCUjtDAUPa1ehHPtXRZ85akdhODxUqOJObcd3
+         c243JR8sF1qZVUzZxfuKc3Efyz4c7As/f61WJZCGgvd+zrMukXgPFbPbl5Luxp5KWK65
+         XdwdT/d9aYGXyjCnbji/fB090ZrvfCe7qM6kfb3B7Gfx43cEqAHEj2l/oeVLo482OMXN
+         lfH93ySoupwB+iblbzZcG0m3ZjtHWpBp3fePXx8GpXgQ/lJZvW+fZAEUQ9LhuU3HVIUK
+         QRdA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796032215; x=1796637015; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qR7MP+f6fWz9xJCrsgzDyoCBoLWvdz+nuayap1+WnBg=;
-        b=CL+AJn3++6SwYpXhwuzOE/wpv0UtRFhr4GVQ08CvXDMDvIt0jSCXfDjhjF4aHYRyC5
-         KCkjzhKpi7QFXMF4uiRdiEy2AID6IFRsLEEKUR1X6yAko/jvEasY/SyloMMJusbuc0eP
-         agOA9yLZhk+ExOXxwUsyCQuv2oWiHTTB10e48LtaGJ5zRG2gcHOIbovybloHh+EgRKic
-         jfVEpFHCGpI2S12l+3GuqmA1EFqttcbEr+N1c1k0NqA2TgPpNivBx3Y56J/ywvipEi/D
-         9I3mjFXSH/PA/YwOWUaBbTCg18y8CxoP7El4RyxT+Y71Fx8bNY3G45402jQhJMjvWAk8
-         voEw==
+        d=gmail.com; s=20260707; t=1796032234; x=1796637034; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9I53MDKvJKAo+UEa327cwfftE7RnRORqlh/8WRVxF+g=;
+        b=Gfiaxx+JiM9Kz8QBcrtsrXPrjGEO6hq8hOHULxHqFfe5u1pFosGSx9OShUGqj6CgPy
+         H2jOZ2Ng8pyRVFUdlO2OrUD0uODaGKSl7MwIy4mS5fRoa2tl8fIqykz400jHaMQTkOaM
+         v08LJAeq/AGvY6plC1P2/4r8h8rOOv5bgxETXE+rQ2IX+di1wbyQ6SmdpFElND2FbeXg
+         nVXA4gt/8DmxazK7CrbJgpflUjVena47PWk3xNnZd3OaC/enpRBvsJD86gvT4tzs9N/w
+         uQXs13qh0Mx6fOBi8+9AXjPktWLmGzp3U4XhBA8o3jjPzmDitciQE8rUXxkLgIkYmePe
+         blJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032215; x=1796637015;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qR7MP+f6fWz9xJCrsgzDyoCBoLWvdz+nuayap1+WnBg=;
-        b=OWErD8PYFhoXBAP5SPavGVXLXwxAMEsx8tW8Z0J1I22C1wXcTZeGU3DfA5vr8NVpZR
-         ez+8Nec5RY0pbZgaaIIICFu73aBqKXR7O/BL+1iswbn9LKUX+xaBGaQ/5GkOX6hiuokC
-         adJx1Q6oywsfQkzon3fPGuVtQmmpKcIMP5Nvhew0yEEI0uyZCzAL86w1KpMq6qJMkV8M
-         U0yep/uJ65jBFyhzYRUVIwuCEb5QfsAbqUSU2vgwhU+mK4SuHwncdy1H91rRrdld60wY
-         nxpaaSViQ3QVYj3gmAaU1m6vhD4wMwqs4T3gcpTeWWlJQjlDNuExGJ2ewFYLT3PTw1CI
-         6iuA==
-X-Forwarded-Encrypted: i=1; AL+hErHW3aqGqwSDIhNp1UUqbVoFy/m47cdjLqEsM7VNvBE9hwDEktW8Qmp7VOQ4inaSMhDNNvy0G0bnB5ceUyY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/EydDOgP2WdrqmN2TQ37S17KrS3/1tIfgUUNS0JwzUktYP5Tgk
-	JLcAYcAq5a8GWhBm+CbFXlCTwIBGln4k0c+Zj8SJpRak3L9s68gm8vGwEHB2MWy/IZrVWLXLtIq
-	KkJTawRj9fM3Qto3jHuReZee8mnZ6FTslu1DnAQJ/WELy8VHFCZJNp7oqfahp+QyZlmE=
-X-Gm-Gg: AZFdTZfmGp84PHmXh45yXvifArA+bHTHO9jrcgMNJvQHnXWUutqjK6p3R7bYNCzDhvg
-	/Vk88koz3JTQY2Gtx7e3UNwHpRcLQWdu7AsgSftEmuXECMOEyEPVrvUoN4tZIZPfCn06GHrw6Dr
-	KslAQ5oH0EZYNq/1Rbdk5SXjqooqr4bUoLTTPRI5OZ2A6QcN5gyfUhS0uuiox/fPKGpuuFXK5fy
-	bSnCC0dsOzw/CCxp0J73JyUW4CnN8AIUGkeqYzeC8dvJtZk7J2K9HGBY/Wb6RKyyoQcp9a15SL7
-	mkDtCyVomMcm+xA1HypxJfwyFqhuc1ohENCesHrCB6gPf9JsjkURQxnLrYkZZmGwT+89/arJb1I
-	Bkx7fjqzLJjBvZoWSYPIOP62UeKwWMeR6jbFKujoTe1I75Z1OZTdml4BqznUmdl1KDnsz2EE=
-X-Received: by 2002:a05:6214:226b:b0:921:320c:bdf0 with SMTP id 6a1803df08f44-92134b88e8emr784986756d6.5.1796032215021;
-        Mon, 30 Nov 2026 01:50:15 -0800 (PST)
-X-Received: by 2002:a05:6214:226b:b0:921:320c:bdf0 with SMTP id 6a1803df08f44-92134b88e8emr784986346d6.5.1796032214589;
-        Mon, 30 Nov 2026 01:50:14 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba371072f6sm14317513a12.28.2026.11.30.01.50.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 01:50:13 -0800 (PST)
-Message-ID: <7cc58e6b-4628-48c4-a72d-845bbb272f18@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 10:50:11 +0100
+        d=1e100.net; s=20260707; t=1796032234; x=1796637034;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9I53MDKvJKAo+UEa327cwfftE7RnRORqlh/8WRVxF+g=;
+        b=ZhMLzi2G/t8C9GKflFbF88QpfjZzafnBucCNqRqxjwIX5T7x+0umWB+dUyhqKpkgeN
+         gkHNnnBURVo2Ac9N70cw/1Wf+XZhDmj41DeMCarpXkgl9R3MTpGOvcW7M4nPmd2lpq0i
+         wakMRW0hNXQrLZ/4+EEGbXIOm0ZJg7JAdm0jFRHc+0jKZBZPx20r7u9Rc749J7EGMkki
+         eQrsVCY9Rvp2O3pcJ3F44girO+Ql9TrBaLpFKev49RYigoREByOLXyfcp2CAjWHt9gO7
+         q11vL1aLUIAZr5md0TWd0aJL2YiTcxAaFqEWdpMHtee3y7DoRA1dHm5kydBqpei41wKa
+         Wijg==
+X-Gm-Message-State: APuU4Z+9BUQaNHqZDNcisFoYYJFAX4XVA+AU4LjVmcTSn4rjY9PKBf3L
+	0AP3lXjoCZmW4Dzj4JHA0NKOnjB6ObMhK9nm4BephrfGd5xBiUIv04Arc6AUAN9qG0ewTGlgSz6
+	NP7uSF9gV2wBP+vUrFAZARoiihvgD9UVQHuKPWYE=
+X-Gm-Gg: AZFdTZcx13Yj0uXLnV7zAY/fvf4vJXcuHScqZVanMcVC41asCbxtAFa7/9uaUDG6N7u
+	J7/KbvyrhoVA1sD7zg+/ybHypeC7nwfYwmwCEjL8TytSsrCBIdYR03RSkPx7uG6LELloWXunA6S
+	OiutYs3ZJx0bBmQZUZ06qIbapwPWvPM88/pkVaBYm115ZVBBEqnp7H8PCyttFzdj6U+5PuDS7Kj
+	6WZJj/ocTACYnj3QKb9YW3fZ5uiAOfMsHL33fEqVIMgrX1S/I4v1jzHsRZuk6fs/6x8Wb4SQq3C
+	mZWLCY4jLj7US1DYvh97WrK7/ScxAKZxFFPHaUI7dqdm1QHIZmdxH/8BXya9/iHrEcjljDt8nw1
+	0a3btNUYSoSksT/FX/x/1BNO20yyYfJo56oXqqnGZUEt8kpYD9pk8bMk1UkDBbgCT4YMSdxMvAa
+	orainXC+kDuPN8NNcX+YeXUKWojA==
+X-Received: by 2002:ac8:5cc3:0:b0:535:23ee:eb7f with SMTP id
+ d75a77b69052e-55d769940d3mr626186691cf.1.1796032233480; Mon, 30 Nov 2026
+ 01:50:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,69 +100,1536 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v4 12/20] arm64: dts: qcom: sm8450: Add GEM_NOC
- interconnect for adreno SMMU
-To: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org
-References: <20261120-smmu_interconnect_addition-v4-0-be30526391d9@oss.qualcomm.com>
- <20261120-smmu_interconnect_addition-v4-12-be30526391d9@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261120-smmu_interconnect_addition-v4-12-be30526391d9@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAzOCBTYWx0ZWRfX2I2hxjbdJPM3
- BTzMssrPwMyA0ZL0NhWrx20/jDOxY5PYPLqEe/z5UQrXCHsaR6ePWhfqaiTiViU8zhLlYTKQqRp
- fbGXmfUNfenWlIOZw111D2O4sblyhLg=
-X-Authority-Analysis: v=2.4 cv=BZ1NQbt2 c=1 sm=1 tr=0 ts=6b0d46d8 cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=tqgAClBdF32E8GTgv3IA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-ORIG-GUID: iCPvEjzpvnrr8sco7hqO24VDeG7ixt4i
-X-Proofpoint-GUID: iCPvEjzpvnrr8sco7hqO24VDeG7ixt4i
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAzOCBTYWx0ZWRfX5hSZLC9YIIut
- l4cmUcRJ7BGeGy3amsRWodM0qHiLnaZZFfWmJYt0U30jFgmUtkowJC7UUqTRHFdCPpapf/asNVG
- AmSEfZwNgXSjBM4Rco+cOGRl3g0xT3gXbh8W47zH4MCKjZ6u86y55sBBt1mpzJDTJ/DlX4ZZjOC
- HRJ60LXIXjqR2TthyuORPofjI1XmZ4KjInWGUlKz+/KpgG1ILoj9pHiZPP+MIJkaBdVb2uwaorv
- rJilYKyfVBCntNE0h8U6tBt18kMi6Q2I8vD2vw51tHYsWRs6UO8u1wiml5z34noDnEvp55CXevx
- Q8QXQJA21btTogYNjSntyggw7jbR4UoX72R5WjmA9ahzv2H8K9xcEYtYaUJCVdjFqPSeXDj4W84
- 4W2Qy7JhnT7hzCHkfsHEI8KwS61IbiQS0I5TMgsnWbSPcwgFYpHrgVJcqn6TgoVJppjZ9NYceqR
- Vt+StK4qKNENguBAn8Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 phishscore=0 bulkscore=0
- malwarescore=0 impostorscore=0 clxscore=1015 spamscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300038
+From: Amit Choudhary <amitchoudhary0523@gmail.com>
+Date: Mon, 30 Nov 2026 15:20:22 +0530
+X-Gm-Features: Aa3M54oh-IGo9yGTGZwGWqQaYeQoyiBdSKXPZ0w67BbD-Tagr5Tv6IBw0KEz4sg
+Message-ID: <CAFf+5zhNV+c53SOwT2nEM3O8kz9Pp-pTVu6PtGQo=buLAnKJDw@mail.gmail.com>
+Subject: All C++ data structures (except vector) in one C library (Six Files:
+ generic_doubly_linked_list_library.c, generic_doubly_linked_list_library.h,
+ test_generic_doubly_linked_list_library_as_map.c, test_generic_doubly_linked_list_library_as_list.c,
+ compile_all.sh, and ReadMe.txt).
+To: linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/20/26 2:41 PM, Bibek Kumar Patro wrote:
-> On SM8450 the Adreno SMMU GPU TCU is a separate hardware block with a
-> dedicated alm_gpu_tcu master port on GEM_NOC. Without an explicit
-> interconnect bandwidth vote, the GEM_NOC path to DDR can be left
-> unvoted during sleep/wakeup transitions, causing intermittent SMMU
-> register access failures.
-> 
-> Add the required interconnect to ensure reliable register access.
-> 
-> Signed-off-by: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>
-> ---
+All C++ data structures (except vector) in one C library (Six Files:
+generic_doubly_linked_list_library.c,
+generic_doubly_linked_list_library.h,
+test_generic_doubly_linked_list_library_as_map.c,
+test_generic_doubly_linked_list_library_as_list.c, compile_all.sh, and
+ReadMe.txt).
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+----
+"generic_doubly_linked_list_library.c" can be used as a C++ STL list,
+map, set, stack, queue, deque, multimap, multiset, unordered_map,
+unordered_set, unordered_multimap, and unordered_multiset (basically,
+as all C++ STL data structures except vector).
+----
 
-Konrad
+-------------------------------------
+generic_doubly_linked_list_library.c
+-------------------------------------
+
+/*
+ * License:
+ *
+ * This file has been released under "unlicense" license
+ * (https://unlicense.org).
+ *
+ * This is free and unencumbered software released into the public domain.
+ *
+ * Anyone is free to copy, modify, publish, use, compile, sell, or distribute
+ * this software, either in source code form or as a compiled binary, for any
+ * purpose, commercial or non-commercial, and by any means.
+ *
+ * For more information about this license, please visit - https://unlicense.org
+ */
+
+/*
+ * Author: Amit Choudhary
+ * Email: amitchoudhary0523 AT gmail DOT com
+ */
+
+#include "generic_doubly_linked_list_library.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+static struct element *gdlll_create_standalone_element(void *data_ptr,
+                                                       long data_size);
+static void gdlll_remove_element_from_list(struct gdll_container *gdllc_ptr,
+                                           struct element *elem_ptr);
+static void gdlll_insert_element_before_element(
+                            struct gdll_container *gdllc_ptr,
+                            struct element *elem_to_insert_ptr,
+                            struct element *elem_before_which_to_insert_ptr);
+
+struct gdll_container *gdlll_init_gdll_container(
+                            void *function_ptr_to_call_before_deleting_data)
+{
+
+    struct gdll_container *gdllc_ptr = calloc(1, sizeof(*gdllc_ptr));
+
+    if (!gdllc_ptr)
+        return NULL;
+
+    gdllc_ptr->first = NULL;
+    gdllc_ptr->last = NULL;
+    gdllc_ptr->total_number_of_elements = 0;
+    gdllc_ptr->call_function_before_deleting_data =
+                                    function_ptr_to_call_before_deleting_data;
+
+    return gdllc_ptr;
+
+} // end of gdlll_init_gdll_container() function
+
+long gdlll_get_total_number_of_elements_in_gdll_container(
+                                            struct gdll_container *gdllc_ptr)
+{
+
+    if (!gdllc_ptr) {
+        return 0;
+    }
+
+    return (gdllc_ptr->total_number_of_elements);
+
+} // end of gdlll_get_total_number_of_elements_in_gdll_container() function
+
+int gdlll_add_element_to_front(struct gdll_container *gdllc_ptr, void *data_ptr,
+                               long data_size)
+{
+
+    struct element *elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return GDLLL_GDLLC_PTR_IS_NULL;
+    }
+
+    if (!data_ptr) {
+        return GDLLL_DATA_PTR_IS_NULL;
+    }
+
+    if (data_size <= 0) {
+        return GDLLL_DATA_SIZE_IS_INVALID;
+    }
+
+    elem_ptr = gdlll_create_standalone_element(data_ptr, data_size);
+
+    if (!elem_ptr) {
+        return GDLLL_NO_MEMORY;
+    }
+
+    if (gdllc_ptr->first == NULL) {
+        gdllc_ptr->first = elem_ptr;
+        gdllc_ptr->last = elem_ptr;
+    } else {
+        elem_ptr->next = gdllc_ptr->first;
+        elem_ptr->next->prev = elem_ptr;
+        gdllc_ptr->first = elem_ptr;
+    }
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements + 1;
+
+    return GDLLL_SUCCESS;
+
+} // end of gdlll_add_element_to_front() function
+
+int gdlll_add_element_to_back(struct gdll_container *gdllc_ptr, void *data_ptr,
+                              long data_size)
+{
+
+    struct element *elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return GDLLL_GDLLC_PTR_IS_NULL;
+    }
+
+    if (!data_ptr) {
+        return GDLLL_DATA_PTR_IS_NULL;
+    }
+
+    if (data_size <= 0) {
+        return GDLLL_DATA_SIZE_IS_INVALID;
+    }
+
+    elem_ptr = gdlll_create_standalone_element(data_ptr, data_size);
+
+    if (!elem_ptr) {
+        return GDLLL_NO_MEMORY;
+    }
+
+    if (gdllc_ptr->first == NULL) {
+        gdllc_ptr->first = elem_ptr;
+        gdllc_ptr->last = elem_ptr;
+    } else {
+        gdllc_ptr->last->next = elem_ptr;
+        elem_ptr->prev = gdllc_ptr->last;
+        gdllc_ptr->last = elem_ptr;
+    }
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements + 1;
+
+    return GDLLL_SUCCESS;
+
+} // end of gdlll_add_element_to_back() function
+
+int gdlll_add_element_sorted_ascending(struct gdll_container *gdllc_ptr,
+                                       void *data_ptr, long data_size,
+                                       compare_elements_function comp_func)
+{
+
+    struct element *elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return GDLLL_GDLLC_PTR_IS_NULL;
+    }
+
+    if (!data_ptr) {
+        return GDLLL_DATA_PTR_IS_NULL;
+    }
+
+    if (data_size <= 0) {
+        return GDLLL_DATA_SIZE_IS_INVALID;
+    }
+
+    if (!comp_func) {
+        return GDLLL_COMPARE_ELEMENTS_FUNC_PTR_IS_NULL;
+    }
+
+    elem_ptr = gdlll_create_standalone_element(data_ptr, data_size);
+
+    if (!elem_ptr) {
+        return GDLLL_NO_MEMORY;
+    }
+
+    if (gdllc_ptr->first == NULL) {
+        gdllc_ptr->first = elem_ptr;
+        gdllc_ptr->last = elem_ptr;
+    } else {
+        struct element *temp = gdllc_ptr->first;
+        while ((temp) && (comp_func(elem_ptr, temp) > 0)) {
+            temp = temp->next;
+        }
+        // insert elem_ptr before temp
+        gdlll_insert_element_before_element(gdllc_ptr, elem_ptr, temp);
+    }
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements + 1;
+
+    return GDLLL_SUCCESS;
+
+} // end of gdlll_add_element_sorted_ascending() function
+
+int gdlll_add_element_sorted_descending(struct gdll_container *gdllc_ptr,
+                                        void *data_ptr, long data_size,
+                                        compare_elements_function comp_func)
+{
+
+    struct element *elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return GDLLL_GDLLC_PTR_IS_NULL;
+    }
+
+    if (!data_ptr) {
+        return GDLLL_DATA_PTR_IS_NULL;
+    }
+
+    if (data_size <= 0) {
+        return GDLLL_DATA_SIZE_IS_INVALID;
+    }
+
+    if (!comp_func) {
+        return GDLLL_COMPARE_ELEMENTS_FUNC_PTR_IS_NULL;
+    }
+
+    elem_ptr = gdlll_create_standalone_element(data_ptr, data_size);
+
+    if (!elem_ptr) {
+        return GDLLL_NO_MEMORY;
+    }
+
+    if (gdllc_ptr->first == NULL) {
+        gdllc_ptr->first = elem_ptr;
+        gdllc_ptr->last = elem_ptr;
+    } else {
+        struct element *temp = gdllc_ptr->first;
+        while ((temp) && (comp_func(elem_ptr, temp) < 0)) {
+            temp = temp->next;
+        }
+        // insert elem_ptr before temp
+        gdlll_insert_element_before_element(gdllc_ptr, elem_ptr, temp);
+    }
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements + 1;
+
+    return GDLLL_SUCCESS;
+
+} // end of gdlll_add_element_sorted_descending() function
+
+struct element *gdlll_get_front_element(struct gdll_container *gdllc_ptr)
+{
+
+    struct element *temp = NULL;
+
+    if (!gdllc_ptr) {
+        return NULL;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return NULL;
+    }
+
+    temp = gdllc_ptr->first;
+
+    gdlll_remove_element_from_list(gdllc_ptr, gdllc_ptr->first);
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements - 1;
+
+    return temp;
+
+} // end of gdlll_get_front_element() function
+
+struct element *gdlll_get_last_element(struct gdll_container *gdllc_ptr)
+{
+
+    struct element *temp = NULL;
+
+    if (!gdllc_ptr) {
+        return NULL;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return NULL;
+    }
+
+    temp = gdllc_ptr->last;
+
+    gdlll_remove_element_from_list(gdllc_ptr, gdllc_ptr->last);
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements - 1;
+
+    return temp;
+
+} // end of gdlll_get_last_element() function
+
+struct element *gdlll_get_matching_element(struct gdll_container *gdllc_ptr,
+                                           void *data_ptr, long data_size,
+                                           compare_elements_function comp_func)
+{
+
+    struct element *matching_elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return NULL;
+    }
+
+    if (!data_ptr) {
+        return NULL;
+    }
+
+    if (data_size <= 0) {
+        return NULL;
+    }
+
+    if (!comp_func) {
+        return NULL;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return NULL;
+    }
+
+    matching_elem_ptr = gdlll_find_matching_element(gdllc_ptr, data_ptr,
+                                                    data_size, comp_func);
+
+    if (matching_elem_ptr == NULL) {
+        return NULL;
+    }
+
+    gdlll_remove_element_from_list(gdllc_ptr, matching_elem_ptr);
+
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements - 1;
+
+    return matching_elem_ptr;
+
+} // end of gdlll_get_matching_element() function
+
+// This function doesn't check the validity of its arguments. It is the
+// responsibility of the calling function to check the arguments it is passing
+// to this function.
+static struct element *gdlll_create_standalone_element(void *data_ptr,
+                                                       long data_size)
+{
+    struct element *elem_ptr = NULL;
+
+    elem_ptr = calloc(1, sizeof(*elem_ptr));
+    if (!elem_ptr) {
+        return NULL;
+    }
+
+    elem_ptr->data_ptr = calloc(1, (size_t)(data_size));
+    if (!(elem_ptr->data_ptr)) {
+        free(elem_ptr);
+        return NULL;
+    }
+
+    memmove(elem_ptr->data_ptr, data_ptr, (size_t)(data_size));
+    elem_ptr->data_size = data_size;
+
+    elem_ptr->prev = NULL;
+    elem_ptr->next = NULL;
+
+    return elem_ptr;
+
+} // end of gdlll_create_standalone_element() function
+
+// This function doesn't check the validity of its arguments. It is the
+// responsibility of the calling function to check the arguments it is passing
+// to this function. This function just removes the element from the list,
+// it doesn't decrement total_number_of_elements by 1. Decrementing has to be
+// done in the calling function. This function should not be called if the
+// number of elements in the container is 0. The calling function should first
+// check whether the number of elements in the container is 0 or not.
+static void gdlll_remove_element_from_list(struct gdll_container *gdllc_ptr,
+                                           struct element *elem_ptr)
+{
+
+    if (elem_ptr == gdllc_ptr->first) {
+        gdllc_ptr->first = elem_ptr->next;
+        if (gdllc_ptr->first == NULL) {
+            gdllc_ptr->last = NULL;
+        } else {
+            gdllc_ptr->first->prev = NULL;
+        }
+    } else if (elem_ptr == gdllc_ptr->last) {
+        gdllc_ptr->last = elem_ptr->prev;
+        if (gdllc_ptr->last == NULL) {
+            gdllc_ptr->first = NULL;
+        } else {
+            gdllc_ptr->last->next = NULL;
+        }
+    } else {
+        elem_ptr->prev->next = elem_ptr->next;
+        elem_ptr->next->prev = elem_ptr->prev;
+    }
+
+    elem_ptr->prev = NULL;
+    elem_ptr->next = NULL;
+
+} // end of gdlll_remove_element_from_list() function
+
+// This function doesn't check the validity of its arguments. It is the
+// responsibility of the calling function to check the arguments it is passing
+// to this function. This function just inserts the element in the list at the
+// appropriate place, it doesn't increment total_number_of_elements by 1.
+// Incrementing has to be done in the calling function. This function should not
+// be called if the number of elements in the container is 0. The calling
+// function should first check whether the number of elements in the container
+// is 0 or not.
+static void gdlll_insert_element_before_element(
+                                            struct gdll_container *gdllc_ptr,
+                                          struct element *elem_to_insert_ptr,
+                             struct element *elem_before_which_to_insert_ptr)
+{
+
+    if (elem_before_which_to_insert_ptr == NULL) {
+
+        // add elem_to_insert_ptr to back
+        gdllc_ptr->last->next = elem_to_insert_ptr;
+        elem_to_insert_ptr->prev = gdllc_ptr->last;
+        gdllc_ptr->last = elem_to_insert_ptr;
+
+    } else if (elem_before_which_to_insert_ptr == gdllc_ptr->first) {
+
+        // add elem_to_insert_ptr to front
+        elem_to_insert_ptr->next = gdllc_ptr->first;
+        elem_to_insert_ptr->next->prev = elem_to_insert_ptr;
+        gdllc_ptr->first = elem_to_insert_ptr;
+
+    } else {
+
+        // insert elem_to_insert_ptr before elem_before_which_to_insert_ptr
+        elem_to_insert_ptr->next = elem_before_which_to_insert_ptr;
+        elem_to_insert_ptr->prev = elem_before_which_to_insert_ptr->prev;
+        elem_before_which_to_insert_ptr->prev = elem_to_insert_ptr;
+        elem_to_insert_ptr->prev->next = elem_to_insert_ptr;
+
+    }
+
+} // end of gdlll_insert_element_before_element() function
+
+struct element *gdlll_find_matching_element(struct gdll_container *gdllc_ptr,
+                                            void *data_ptr, long data_size,
+                                            compare_elements_function comp_func)
+{
+
+    struct element *elem_ptr = NULL;
+    struct element *temp = NULL;
+
+    if (!gdllc_ptr) {
+        return NULL;
+    }
+
+    if (!data_ptr) {
+        return NULL;
+    }
+
+    if (data_size <= 0) {
+        return NULL;
+    }
+
+    if (!comp_func) {
+        return NULL;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return NULL;
+    }
+
+    elem_ptr = gdlll_create_standalone_element(data_ptr, data_size);
+
+    if (!elem_ptr) {
+        return NULL;
+    }
+
+    temp = gdllc_ptr->first;
+
+    while ((temp) && (comp_func(elem_ptr, temp) != 0)) {
+        temp = temp->next;
+    }
+
+    // free the memory allocated in gdlll_create_standalone_element()
+    free(elem_ptr->data_ptr);
+    free(elem_ptr);
+
+    return temp;
+
+} // end of gdlll_find_matching_element() function
+
+int gdlll_replace_data_in_matching_element(struct gdll_container *gdllc_ptr,
+                                         void *old_data_ptr, long old_data_size,
+                                         void *new_data_ptr, long new_data_size,
+                                         compare_elements_function comp_func)
+{
+
+    struct element *matching_elem_ptr = NULL;
+    void *temp_data_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return GDLLL_GDLLC_PTR_IS_NULL;
+    }
+
+    if (!old_data_ptr) {
+        return GDLLL_DATA_PTR_IS_NULL;
+    }
+
+    if (old_data_size <= 0) {
+        return GDLLL_DATA_SIZE_IS_INVALID;
+    }
+
+    if (!new_data_ptr) {
+        return GDLLL_DATA_PTR_IS_NULL;
+    }
+
+    if (new_data_size <= 0) {
+        return GDLLL_DATA_SIZE_IS_INVALID;
+    }
+
+    if (!comp_func) {
+        return GDLLL_COMPARE_ELEMENTS_FUNC_PTR_IS_NULL;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return GDLLL_CONTAINER_IS_EMPTY;
+    }
+
+    matching_elem_ptr = gdlll_find_matching_element(gdllc_ptr, old_data_ptr,
+                                                    old_data_size, comp_func);
+
+    if (matching_elem_ptr == NULL) {
+        return GDLLL_MATCHING_ELEMENT_NOT_FOUND;
+    }
+
+    temp_data_ptr = calloc(1, (size_t)(new_data_size));
+    if (!temp_data_ptr) {
+        return GDLLL_NO_MEMORY;
+    }
+
+    // Now, call the call_function_before_deleting_data() for 'data_ptr' of the
+    // matching element and then free the 'data_ptr' of the matching element
+    if (gdllc_ptr->call_function_before_deleting_data) {
+        gdllc_ptr->call_function_before_deleting_data(
+                                                matching_elem_ptr->data_ptr);
+    }
+    free(matching_elem_ptr->data_ptr);
+
+    matching_elem_ptr->data_ptr = temp_data_ptr;
+    memmove(matching_elem_ptr->data_ptr, new_data_ptr, (size_t)(new_data_size));
+    matching_elem_ptr->data_size = new_data_size;
+
+    return GDLLL_SUCCESS;
+
+} // end of gdlll_replace_data_in_matching_element() function
+
+void gdlll_delete_front_element(struct gdll_container *gdllc_ptr)
+{
+
+    struct element *temp_elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return;
+    }
+
+    temp_elem_ptr = gdllc_ptr->first;
+
+    if (temp_elem_ptr) {
+        gdlll_remove_element_from_list(gdllc_ptr, temp_elem_ptr);
+        gdlll_delete_standalone_element(gdllc_ptr, temp_elem_ptr);
+        gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements - 1;
+    }
+
+    return;
+
+} // end of gdlll_delete_front_element() function
+
+void gdlll_delete_last_element(struct gdll_container *gdllc_ptr)
+{
+
+    struct element *temp_elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return;
+    }
+
+    temp_elem_ptr = gdllc_ptr->last;
+
+    if (temp_elem_ptr) {
+        gdlll_remove_element_from_list(gdllc_ptr, temp_elem_ptr);
+        gdlll_delete_standalone_element(gdllc_ptr, temp_elem_ptr);
+        gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements - 1;
+    }
+
+    return;
+
+} // end of gdlll_delete_last_element() function
+
+void gdlll_delete_matching_element(struct gdll_container *gdllc_ptr,
+                                   void *data_ptr, long data_size,
+                                   compare_elements_function comp_func)
+{
+
+    struct element *matching_elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return;
+    }
+
+    if (!data_ptr) {
+        return;
+    }
+
+    if (data_size <= 0) {
+        return;
+    }
+
+    if (!comp_func) {
+        return;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return;
+    }
+
+    matching_elem_ptr = gdlll_find_matching_element(gdllc_ptr, data_ptr,
+                                                    data_size, comp_func);
+
+    if (matching_elem_ptr == NULL) {
+        return;
+    }
+
+    gdlll_remove_element_from_list(gdllc_ptr, matching_elem_ptr);
+    gdlll_delete_standalone_element(gdllc_ptr, matching_elem_ptr);
+    gdllc_ptr->total_number_of_elements =
+                                    gdllc_ptr->total_number_of_elements - 1;
+
+    return;
+
+} // end of gdlll_delete_matching_element() function
+
+void gdlll_delete_standalone_element(struct gdll_container *gdllc_ptr,
+                                     struct element *element_to_delete)
+{
+
+    if (!gdllc_ptr) {
+        return;
+    }
+
+    if (!element_to_delete) {
+        return;
+    }
+
+    // Call the call_function_before_deleting_data() for 'data_ptr' of
+    // 'element_to_delete' and then free the 'data_ptr' of 'element_to_delete'.
+    // Then free the 'element_to_delete'.
+    if (gdllc_ptr->call_function_before_deleting_data) {
+        gdllc_ptr->call_function_before_deleting_data(
+                                                element_to_delete->data_ptr);
+    }
+
+    free(element_to_delete->data_ptr);
+
+    free(element_to_delete);
+
+    return;
+
+} // end of gdlll_delete_standalone_element() function
+
+void gdlll_delete_all_elements_in_gdll_container(
+                                            struct gdll_container *gdllc_ptr)
+{
+
+    struct element *temp_elem_ptr = NULL;
+
+    if (!gdllc_ptr) {
+        return;
+    }
+
+    if (gdllc_ptr->total_number_of_elements == 0) {
+        return;
+    }
+
+    temp_elem_ptr = gdllc_ptr->first;
+
+    while (temp_elem_ptr) {
+        gdlll_delete_front_element(gdllc_ptr);
+        temp_elem_ptr = gdllc_ptr->first;
+    }
+
+    return;
+
+} // end of gdlll_delete_all_elements_in_gdll_container() function
+
+void gdlll_delete_gdll_container(struct gdll_container *gdllc_ptr)
+{
+
+    if (!gdllc_ptr) {
+        return;
+    }
+
+    gdlll_delete_all_elements_in_gdll_container(gdllc_ptr);
+
+    free(gdllc_ptr);
+
+    return;
+
+} // end of gdlll_delete_gdll_container() function
+
+-------------------------------------
+generic_doubly_linked_list_library.h
+-------------------------------------
+
+/*
+ * License:
+ *
+ * This file has been released under "unlicense" license
+ * (https://unlicense.org).
+ *
+ * This is free and unencumbered software released into the public domain.
+ *
+ * Anyone is free to copy, modify, publish, use, compile, sell, or distribute
+ * this software, either in source code form or as a compiled binary, for any
+ * purpose, commercial or non-commercial, and by any means.
+ *
+ * For more information about this license, please visit - https://unlicense.org
+ */
+
+/*
+ * Author: Amit Choudhary
+ * Email: amitchoudhary0523 AT gmail DOT com
+ */
+
+#ifndef _GENERIC_DOUBLY_LINKED_LIST_LIBRARY_H_
+#define _GENERIC_DOUBLY_LINKED_LIST_LIBRARY_H_
+
+// gdlll means generic doubly linked list library.
+// gdllc means generic doubly linked list container.
+// gdll means generic doubly linked list.
+
+// Everything happened successfully.
+#define GDLLL_SUCCESS 0
+
+// 'gdllc_ptr' argument is NULL.
+#define GDLLL_GDLLC_PTR_IS_NULL -1
+
+// 'data_ptr' argument is NULL.
+#define GDLLL_DATA_PTR_IS_NULL -2
+
+// 'data_size' argument is <= 0.
+#define GDLLL_DATA_SIZE_IS_INVALID -3
+
+// There are no elements in the container.
+#define GDLLL_CONTAINER_IS_EMPTY -4
+
+// No memory available.
+#define GDLLL_NO_MEMORY -5
+
+// Matching element was not found in the list.
+#define GDLLL_MATCHING_ELEMENT_NOT_FOUND -6
+
+// The function pointer given by the user for comparing elements is NULL.
+#define GDLLL_COMPARE_ELEMENTS_FUNC_PTR_IS_NULL -7
+
+// This is used only for initializing error variables.
+#define GDLLL_ERROR_INIT_VALUE -99
+
+struct element
+{
+    void *data_ptr;
+    long data_size;
+    struct element *prev;
+    struct element *next;
+};
+
+/*
+ * The user needs to give a function pointer to compare elements in some
+ * functions of this library. Below is the signature of the elements comparator
+ * function.
+ *
+ * The return value of this function should be -1 if 'first' is less than the
+ * 'second', 0 if 'first' is equal to the 'second', and 1 if 'first' is greater
+ * than the 'second'.
+ */
+typedef int (*compare_elements_function)(struct element *first,
+                                         struct element *second);
+
+struct gdll_container
+{
+    struct element *first;
+    struct element *last;
+    long total_number_of_elements;
+    // This function pointer will be called before freeing 'data_ptr' member of
+    // the element structure. This will be needed if the user has allocated some
+    // memory in 'data_ptr' and the user wants to free it before the 'data_ptr'
+    // member is freed by this library. So, if the user has a need for it then
+    // the user can give a valid function pointer to call when initializing this
+    // library (by calling the function 'gdlll_init_gdll_container'). The user
+    // may also give NULL function pointer if the user doesn't need this
+    // functionality.
+    void (*call_function_before_deleting_data)(void *data_ptr);
+};
+
+struct gdll_container *gdlll_init_gdll_container(
+                            void *function_ptr_to_call_before_deleting_data);
+
+// If gdllc_ptr is NULL, then this function returns 0
+long gdlll_get_total_number_of_elements_in_gdll_container(
+                                            struct gdll_container *gdllc_ptr);
+
+int gdlll_add_element_to_front(struct gdll_container *gdllc_ptr, void *data_ptr,
+                               long data_size);
+
+int gdlll_add_element_to_back(struct gdll_container *gdllc_ptr, void *data_ptr,
+                              long data_size);
+
+int gdlll_add_element_sorted_ascending(struct gdll_container *gdllc_ptr,
+                                       void *data_ptr, long data_size,
+                                       compare_elements_function comp_func);
+
+int gdlll_add_element_sorted_descending(struct gdll_container *gdllc_ptr,
+                                        void *data_ptr, long data_size,
+                                        compare_elements_function comp_func);
+
+// All gdlll_get_* functions remove the element from the list and then return
+// the element. If there are no elements in the container then NULL is returned.
+struct element *gdlll_get_front_element(struct gdll_container *gdllc_ptr);
+
+struct element *gdlll_get_last_element(struct gdll_container *gdllc_ptr);
+
+struct element *gdlll_get_matching_element(struct gdll_container *gdllc_ptr,
+                                           void *data_ptr, long data_size,
+                                           compare_elements_function comp_func);
+
+// Function gdlll_find_matching_element() returns the element without removing
+// it from the list. If there are no elements in the container then NULL is
+// returned.
+struct element *gdlll_find_matching_element(struct gdll_container *gdllc_ptr,
+                                            void *data_ptr, long data_size,
+                                           compare_elements_function comp_func);
+
+int gdlll_replace_data_in_matching_element(struct gdll_container *gdllc_ptr,
+                                         void *old_data_ptr, long old_data_size,
+                                         void *new_data_ptr, long new_data_size,
+                                         compare_elements_function comp_func);
+
+void gdlll_delete_front_element(struct gdll_container *gdllc_ptr);
+
+void gdlll_delete_last_element(struct gdll_container *gdllc_ptr);
+
+void gdlll_delete_matching_element(struct gdll_container *gdllc_ptr,
+                                   void *data_ptr, long data_size,
+                                   compare_elements_function comp_func);
+
+void gdlll_delete_standalone_element(struct gdll_container *gdllc_ptr,
+                                     struct element *element_to_delete);
+
+void gdlll_delete_all_elements_in_gdll_container(
+                                            struct gdll_container *gdllc_ptr);
+
+void gdlll_delete_gdll_container(struct gdll_container *gdllc_ptr);
+
+#endif
+
+--------------------------------------------------
+test_generic_doubly_linked_list_library_as_list.c
+--------------------------------------------------
+
+/*
+ * License:
+ *
+ * This file has been released under "unlicense" license
+ * (https://unlicense.org).
+ *
+ * This is free and unencumbered software released into the public domain.
+ *
+ * Anyone is free to copy, modify, publish, use, compile, sell, or distribute
+ * this software, either in source code form or as a compiled binary, for any
+ * purpose, commercial or non-commercial, and by any means.
+ *
+ * For more information about this license, please visit - https://unlicense.org
+ */
+
+/*
+ * Author: Amit Choudhary
+ * Email: amitchoudhary0523 AT gmail DOT com
+ */
+
+#include "generic_doubly_linked_list_library.h"
+
+#include <stdio.h>
+
+// function prototype for gcc flag -Werror-implicit-function-declaration
+static int compare(struct element *first, struct element *second);
+
+static int compare(struct element *first, struct element *second)
+{
+    long i = *(long *)(first->data_ptr);
+    long j = *(long *)(second->data_ptr);
+
+    if (i < j) {
+        return -1;
+    } else if (i == j) {
+        return 0;
+    } else {
+        return 1;
+    }
+
+} // end of function compare()
+
+int main (void)
+{
+
+    int c = 0;
+    long i = 0;
+    long count = 5;
+    struct element *elem = NULL;
+
+    struct gdll_container * gc = gdlll_init_gdll_container(NULL);
+
+    printf("\n");
+
+    printf("---------------------------------------------------\n");
+    printf("Please input the data.\n");
+    printf("You will be asked to input the data for %ld elements.\n", count);
+    printf("The list elements will be stored in \"DESCENDING\" order.\n");
+    printf("---------------------------------------------------\n");
+
+    while (count-- > 0) {
+        i = -1;
+        printf("\n");
+        printf("Please enter a valid integer (input is not checked): ");
+        scanf("%ld", &i);
+        // discard extra characters from stdin
+        while ((c = getchar()) && (c != '\n') && (c != EOF));
+        gdlll_add_element_sorted_descending(gc, &i, sizeof(i), compare);
+    }
+
+    printf("\n\n");
+
+    printf("Total number of elements in the list = %ld\n\n",
+                gdlll_get_total_number_of_elements_in_gdll_container(gc));
+
+    printf("------------------------------\n");
+    printf("Printing values from the list:\n");
+    printf("------------------------------\n");
+
+    elem = gdlll_get_front_element(gc);
+    while (elem != NULL) {
+        printf("%ld\n", *(long *)(elem->data_ptr));
+        gdlll_delete_standalone_element(gc, elem);
+        elem = gdlll_get_front_element(gc);
+    }
+
+    printf("\n");
+
+    gdlll_delete_gdll_container(gc);
+
+    return 0;
+
+} // end of function main()
+
+-------------------------------------------------
+test_generic_doubly_linked_list_library_as_map.c
+-------------------------------------------------
+
+/*
+ * License:
+ *
+ * This file has been released under "unlicense" license
+ * (https://unlicense.org).
+ *
+ * This is free and unencumbered software released into the public domain.
+ *
+ * Anyone is free to copy, modify, publish, use, compile, sell, or distribute
+ * this software, either in source code form or as a compiled binary, for any
+ * purpose, commercial or non-commercial, and by any means.
+ *
+ * For more information about this license, please visit - https://unlicense.org
+ */
+
+/*
+ * Author: Amit Choudhary
+ * Email: amitchoudhary0523 AT gmail DOT com
+ */
+
+#include "generic_doubly_linked_list_library.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_STR_SIZE 256
+#define NUM_ELEMENTS 5
+
+#define ASC  1 // ascending order.
+#define DESC 2 // descending order. Any value other than 1 (ASC).
+
+struct mymap {
+    char *key_str;
+    long val;
+};
+
+// function prototypes for gcc flag -Werror-implicit-function-declaration
+static char *get_input_from_stdin_and_discard_extra_characters(char *str,
+                                                               long size);
+static int compare_elems(struct element *first, struct element *second);
+static void free_key_str(struct mymap *mm);
+static void populate_map(struct gdll_container *gc, struct mymap *mm,
+                         long count, int sorting_order);
+static void print_key_and_value_without_removing_elements(
+                                                    struct gdll_container *gc);
+static void print_key_and_value_by_removing_elements(struct gdll_container *gc);
+static void populate_and_print_map(struct gdll_container *gc, struct mymap *mm,
+                                   long count, int sorting_order);
+
+static char *get_input_from_stdin_and_discard_extra_characters(char *str,
+                                                               long size)
+{
+
+    int c = 0;
+    long i = 0;
+
+    // If 'size' is 0 then this function will discard all input and return NULL.
+    // No need to check 'str' if 'size' is 0.
+    if (size == 0) {
+        // discard all input
+        while ((c = getchar()) && (c != '\n') && (c != EOF));
+        return NULL;
+    }
+
+    if (str == NULL)
+        return NULL;
+
+    if (size < 0)
+        return NULL;
+
+    for (i = 0; i < (size - 1); i = i + 1) {
+
+        c = getchar();
+
+        if ((c == '\n') || (c == EOF)) {
+            str[i] = 0;
+            return str;
+        }
+
+        str[i] = (char)(c);
+
+    } // end of for loop
+
+    str[i] = 0;
+
+    // discard rest of input
+    while ((c = getchar()) && (c != '\n') && (c != EOF));
+
+    return str;
+
+} // end of function get_input_from_stdin_and_discard_extra_characters()
+
+static int compare_elems(struct element *first, struct element *second)
+{
+
+    if ((first == NULL) || (second == NULL)) {
+        printf("Error: %s(): One or more arguments are NULL. Exiting..\n\n",
+               __FUNCTION__);
+        exit(1);
+    }
+
+    char *i = ((struct mymap *)(first->data_ptr))->key_str;
+    char *j = ((struct mymap *)(second->data_ptr))->key_str;
+
+    return strcmp(i, j);
+
+} // end of function compare_elems()
+
+static void free_key_str(struct mymap *mm)
+{
+
+    if (mm == NULL) {
+        printf("Error: %s(): Argument 'mm' is NULL.\n", __FUNCTION__);
+        return;
+    }
+
+    //printf("DEBUG: Freeing key_str.\n");
+
+    free(mm->key_str);
+
+    return;
+
+} // end of function free_key_str()
+
+// populate the map
+static void populate_map(struct gdll_container *gc, struct mymap *mm,
+                         long count, int sorting_order)
+{
+
+    struct element *dup_elem = NULL;
+
+    if ((gc == NULL) || (mm == NULL) || (count <= 0)) {
+        printf("Error: %s(): One or more arguments are invalid.\n",
+               __FUNCTION__);
+        return;
+    }
+
+    printf("\n");
+
+    printf("---------------------------------------------------\n");
+    printf("Please input the data.\n");
+    printf("You will be asked to input the data for %ld elements.\n", count);
+    printf("The map elements will be stored in \"%s\" order of keys.\n",
+            (sorting_order == ASC) ? "ASCENDING" : "DESCENDING");
+    printf("---------------------------------------------------\n");
+
+    while (count-- > 0) {
+
+        printf("\n");
+
+        // Don't free mm->key_str. It will be freed by your callback function
+        // when the element will be deleted.
+        mm->key_str = calloc(MAX_STR_SIZE, 1);
+        if ((mm->key_str) == NULL) {
+            printf("No memory..Exiting..\n\n");
+            free(mm); // free it here as this one isn't in the library yet
+            gdlll_delete_gdll_container(gc);
+            exit(1);
+        }
+
+        mm->val = -1;
+
+        printf("Please enter a valid string (key) (input is not checked): ");
+        get_input_from_stdin_and_discard_extra_characters(mm->key_str,
+                                                          MAX_STR_SIZE);
+        printf("Please enter a valid integer (input is not checked): ");
+        scanf("%ld", &(mm->val));
+        get_input_from_stdin_and_discard_extra_characters(NULL, 0);
+        dup_elem = gdlll_find_matching_element(gc, mm, sizeof(*mm),
+                                               compare_elems);
+        if (dup_elem == NULL) {
+            if (sorting_order == ASC) {
+                gdlll_add_element_sorted_ascending(gc, mm, sizeof(*mm),
+                                                   compare_elems);
+            } else {
+                gdlll_add_element_sorted_descending(gc, mm, sizeof(*mm),
+                                                    compare_elems);
+            }
+        } else { // if you want to replace the exisiting value of the key
+            gdlll_replace_data_in_matching_element(gc, dup_elem->data_ptr,
+                                 sizeof (*(struct mymap *)(dup_elem->data_ptr)),
+                                 mm, sizeof(*mm), compare_elems);
+        }
+
+    } // end of while loop
+
+    return;
+
+} // end of function populate_map()
+
+static void print_key_and_value_without_removing_elements(
+                                                    struct gdll_container *gc)
+{
+
+    struct element *elem = NULL;
+    struct mymap *elem_mm = NULL;
+
+    if (gc == NULL) {
+        printf("%s(): Argument 'gc' is NULL.\n", __FUNCTION__);
+        return;
+    }
+
+    printf("\n");
+
+    printf("--------------------------------------\n");
+    printf("Printing keys and values from the map without removing the elements"
+           " from the map.\n");
+    printf("--------------------------------------\n");
+
+    for (elem = gc->first; elem != NULL; elem=elem->next) {
+        elem_mm = (struct mymap *)(elem->data_ptr);
+        printf("key:%s, value:%ld\n", elem_mm->key_str, elem_mm->val);
+    }
+
+} // end of function print_key_and_value_without_removing_elements()
+
+static void print_key_and_value_by_removing_elements(struct gdll_container *gc)
+{
+
+    struct element *elem = NULL;
+    struct mymap *elem_mm = NULL;
+
+    if (gc == NULL) {
+        printf("%s(): Argument 'gc' is NULL.\n", __FUNCTION__);
+        return;
+    }
+
+    printf("\n");
+
+    printf("--------------------------------------\n");
+    printf("Printing keys and values from the map by removing the elements"
+           " from the map.\n");
+    printf("--------------------------------------\n");
+
+    elem = gdlll_get_front_element(gc);
+    while (elem != NULL) {
+        elem_mm = (struct mymap *)(elem->data_ptr);
+        printf("key:%s, value:%ld\n", elem_mm->key_str, elem_mm->val);
+        gdlll_delete_standalone_element(gc, elem);
+        elem = gdlll_get_front_element(gc);
+    }
+
+} // end of function print_key_and_value_by_removing_elements()
+
+static void populate_and_print_map(struct gdll_container *gc, struct mymap *mm,
+                                   long count, int sorting_order)
+{
+
+    if ((gc == NULL) || (mm == NULL) || (count <= 0)) {
+        printf("Error: %s(): One or more arguments are invalid.\n",
+               __FUNCTION__);
+        return;
+    }
+
+    // populate the map
+    populate_map(gc, mm, count, sorting_order);
+
+    printf("\n\n");
+
+    printf("-------------------------------------------\n");
+    printf("Total number of elements in the map = %ld\n",
+            gdlll_get_total_number_of_elements_in_gdll_container(gc));
+    printf("-------------------------------------------\n");
+
+    // print all keys and values from the map without removing the elements
+    // from the map
+    print_key_and_value_without_removing_elements(gc);
+
+    // print all keys and values from the map by removing the elements
+    // from the map
+    print_key_and_value_by_removing_elements(gc);
+
+} // end of function populate_and_print_map()
+
+int main (void)
+{
+
+    struct gdll_container *gc = NULL;
+    struct mymap *mm = {0};
+    long count = NUM_ELEMENTS;
+
+    gc = gdlll_init_gdll_container(free_key_str);
+    if (gc == NULL) {
+        printf("No memory..Exiting..\n\n");
+        exit(1);
+    }
+
+    // free 'mm' before exiting the program.
+    mm = calloc(1, sizeof(*mm));
+    if (mm == NULL) {
+        printf("No memory..Exiting..\n\n");
+        gdlll_delete_gdll_container(gc);
+        exit(1);
+    }
+
+    // populate and print the map (in ascending order of keys)
+    populate_and_print_map(gc, mm, count, ASC);
+
+    printf("\n\n\n");
+
+    // populate and print the map (in descending order of keys)
+    populate_and_print_map(gc, mm, count, DESC);
+
+    printf("\n");
+
+    free(mm);
+
+    gdlll_delete_gdll_container(gc);
+
+    return 0;
+
+} // end of function main()
+
+---------------
+compile_all.sh
+---------------
+
+#!/bin/bash
+
+set -x
+
+rm -f generic_doubly_linked_list_library.o
+rm -f test_generic_doubly_linked_list_library_as_list.out
+rm -f test_generic_doubly_linked_list_library_as_map.out
+
+gcc -c -Wall -Werror -Wextra -Wundef -Wunreachable-code -Winit-self
+-Wparentheses -Wconversion -Wsign-conversion -Wsign-compare
+-Werror-implicit-function-declaration -Wmissing-prototypes
+-Wmissing-declarations -Wformat-security
+generic_doubly_linked_list_library.c
+
+{ set +x; } 2>/dev/null
+
+if [ "$?" -ne "0" ]; then
+    exit;
+fi
+
+set -x
+
+gcc -Wall -Werror -Wextra -Wundef -Wunreachable-code -Winit-self
+-Wparentheses -Wconversion -Wsign-conversion -Wsign-compare
+-Werror-implicit-function-declaration -Wmissing-prototypes
+-Wmissing-declarations -Wformat-security
+generic_doubly_linked_list_library.c
+test_generic_doubly_linked_list_library_as_list.c -o
+test_generic_doubly_linked_list_library_as_list.out
+
+{ set +x; } 2>/dev/null
+
+if [ "$?" -ne "0" ]; then
+    exit;
+fi
+
+set -x
+
+gcc -Wall -Werror -Wextra -Wundef -Wunreachable-code -Winit-self
+-Wparentheses -Wconversion -Wsign-conversion -Wsign-compare
+-Werror-implicit-function-declaration -Wmissing-prototypes
+-Wmissing-declarations -Wformat-security
+generic_doubly_linked_list_library.c
+test_generic_doubly_linked_list_library_as_map.c -o
+test_generic_doubly_linked_list_library_as_map.out
+
+-----------
+ReadMe.txt
+-----------
+
+"generic_doubly_linked_list_library.c" can be used as a C++ STL list, map, set,
+stack, queue, deque, multimap, multiset, unordered_map, unordered_set,
+unordered_multimap, and unordered_multiset (basically, as all C++ STL data
+structures except vector).
+
+For using this library as different C++ STL data structures you have to use
+different combinations of functions provided in this library. This library has
+only 20 functions (including 3 static functions).
+
+So, now the developers don't need to write code for implementing data
+structure(s) (like list, etc.), they can simply use this library and speed up
+their development.
+
+Another unique feature of this library is that it copies user's data into its
+elements, so the user doesn't have to keep his/her copy of data around. User's
+data safely resides in the elements. However, the library can't do deep copy
+because it doesn't know whether the user data has pointers. So, the user can
+free its top level data but the user should not free embedded pointers. These
+embedded pointers will be freed by the user's callback function when an element
+is getting deleted.
+
+Example:
+
+Let's say that you have a structure (as shown below) that you are storing in the
+element.
+
+struct mydata {
+  char *str;
+  int val;
+}
+
+struct mydata *md = malloc(sizeof(*md));
+md->str = malloc(10);
+gdlll_add_element_to_front(..., md, ...);
+free(md);
+
+Now, you can free 'md' but you should not free 'md->str'. 'md->str' will be
+freed by calling your free function (function_ptr_to_call_before_deleting_data)
+when the element is getting deleted. This function was provided by you when you
+initialized the container:
+gdlll_init_gdll_container(void *function_ptr_to_call_before_deleting_data).
+
+I have uploaded the code of the C library (generic_doubly_linked_list_library.c)
+and also the code of the test programs that show how to use this library as a
+'sorted list' and as a 'map'.
+
+
+----------------------------------------
+The source files in this repository are:
+
+generic_doubly_linked_list_library.c
+generic_doubly_linked_list_library.h
+test_generic_doubly_linked_list_library_as_list.c
+test_generic_doubly_linked_list_library_as_map.c
+
+The functions available in this library are:
+
+gdlll_init_gdll_container()
+gdlll_get_total_number_of_elements_in_gdll_container()
+gdlll_add_element_to_front()
+gdlll_add_element_to_back()
+gdlll_add_element_sorted_ascending()
+gdlll_add_element_sorted_descending()
+gdlll_get_front_element()
+gdlll_get_last_element()
+gdlll_get_matching_element()
+gdlll_find_matching_element()
+gdlll_replace_data_in_matching_element()
+gdlll_delete_front_element()
+gdlll_delete_last_element()
+gdlll_delete_matching_element()
+gdlll_delete_standalone_element()
+gdlll_delete_all_elements_in_gdll_container()
+gdlll_delete_gdll_container()
+
+/* static functions */
+gdlll_create_standalone_element()
+gdlll_remove_element_from_list()
+gdlll_insert_element_before_element()
+----------------------------------------
+
+
+----------------------------------------
+Some pseudocode for using this library as a 'list' is:
+
+gdlll_add_element_to_front(...);
+or,
+gdlll_add_element_to_back(...);
+...
+...
+elem = gdlll_get_front_element(...);
+or,
+elem = gdlll_get_last_element(...);
+or,
+elem = gdlll_get_matching_element(...);
+----------------------------------------
+
+
+----------------------------------------
+Some pseudocode for using this library as a 'sorted list' is:
+
+gdlll_add_element_sorted_ascending(...);
+or,
+gdlll_add_element_sorted_descending(...);
+...
+...
+elem = gdlll_get_front_element(...);
+or,
+elem = gdlll_get_last_element(...);
+or,
+elem = gdlll_get_matching_element(...);
+----------------------------------------
+
+
+----------------------------------------
+Some pseudocode for using this library as a 'set' is:
+
+
+if (gdlll_find_matching_element(...) == NULL) {
+    gdlll_add_element_sorted_ascending(...);
+    or,
+    gdlll_add_element_sorted_descending(...);
+}
+----------------------------------------
+
+
+----------------------------------------
+Some pseudocode for using this library as an 'unordered_set' is:
+
+
+if (gdlll_find_matching_element(...) == NULL) {
+    gdlll_add_element_to_front(...);
+    or,
+    gdlll_add_element_to_back(...);
+}
+----------------------------------------
+
+
+----------------------------------------
+Some pseudocode for using this library as a 'map' is:
+
+For using this library as a 'map', etc, your 'data_ptr' must point to a
+structure that has a 'key' member and a 'value' member.
+
+struct mymap
+{
+    char *key;
+    int value;
+};
+
+struct mymap *mm;
+mm = malloc(sizeof(*mm));
+mm->key = malloc(10);
+strncpy(mm->key, "abcd", 10);
+mm->key[4] = 0;
+mm->value = 20;
+
+dup_elem = gdlll_find_matching_element(gc, mm, sizeof(*mm), compare_elems);
+if (dup_elem == NULL) {
+    gdlll_add_element_sorted_ascending(gc, mm, sizeof(*mm), compare_elems);
+} else { // if you want to replace exisiting value of the key
+    gdlll_replace_data_in_matching_element(gc, dup_elem->data_ptr,
+                               sizeof (*(struct mymap *)(dup_elem->data_ptr)),
+                               mm, sizeof(*mm), compare_elems);
+}
+...
+...
+elem = gdlll_get_front_element(...);
+or,
+elem = gdlll_get_last_element(...);
+or,
+elem = gdlll_get_matching_element(...);
+----------------------------------------
+
+---- End of ReadMe ----
