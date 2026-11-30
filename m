@@ -1,74 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065371;
-	b=MJvtQH6hz1UjvbxJr2MgqcegvzlN1C+DN8OaVEsxoonxWuDYRp2KyUinjrOYj6ccBlvE
-	 kyXwEl+umejNy220PFob8OyfZUn6ghBwdxpJSfoT3fEPNRCRUW8vmRV7rbodij/WT9OAF
-	 e77wKO7poPrIeQJHRx+0Qvz9ryzUyZBpLUnNeFQ2Q370WXqjIQ3Ta1eIugsQWVmB/0y33
-	 9HYuGcLxyiQpAVFuUhLgogMSfVE0ntb1MPu9V7QHuYSoOrThiPICUjiPYhl9+ESoGEMp4
-	 BtMFgnAQy7US6knLEJgAvWv2fpbQ9tz96GOXrtgzJOfqtSFP0eiRvFcZI070fceMTzA==
+	t=1796065469;
+	b=BLRaGXT8zrJzV6Lk/jORFmrtYdVDrxkN5l+k+IkpfXCZ3vLbTryB0ERGmk+eGzVweZBW
+	 lcEKUipzLqLv9WPqRgi8bAwP/Rd1i6wu8FdktaGTkB09L0DXclXvRthz8WOg4wLjhdxJH
+	 aFijk1X63FUZq3bL5+6ltWx4Y3SPhhjP8aS79L/SrLzeC9lxOu7+/SL1/lYrp6Q2V2Oo3
+	 2CM+Mu8CBw39F1qPZoY8P0IdBWLd31jaYz6MMMOyS5YKYU2mgELpwaEQRsOnIHezUJ2dK
+	 xs359lD8+V6tRlyUFZwTeCsmvgc/pJ3gzLarsUyN4D2O6A3OKnQhs0cNJbNhX6VKzyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065371;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065469;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vR3hwIYcYkurpG1I1E1YPmc2Ds8rt3y+t+eo+Ye5szc=;
-	b=iUhUoPQh+hs4uPZJHGeuRXNsLmO+v1TEK4LMOOlEeqUMzv99Hlq+QrbRxSk3pDrRwGm7
-	 TErEhvsuxVIJgi3od3fZDN1DVt0GLjbqQIhKVqfwNv/0fDTMB1m2sXSLePo3uyiaeNUNZ
-	 JuZdsfGMjVsGhc4QcEBHVRkZGIFMRN1B2ROiswSqS1GEBX+uxHPEesRrkb2zHQNzMH7K0
-	 Pvn99yEU00PnG7Zz9m1digzbvgsvQWSxiFTtIh4PLFpQR3yYUIpATg6YdQT/37RjM6AiW
-	 GQbWCq4nMLxahxQytWW8duom6mPeZedOfLmw8LvtK56RtDb+HkstMX2j00tfre1PL+Q==
+	bh=Qo0YNwkiP8XI6rFYoqiPJPjBMF11yGzPaht+ktNA/bQ=;
+	b=ReXjULEehgX+1NIo/eiOSNpyvSnWtmbsdJmekfvEAklHDqzRAWGm9JPonmtvfu8k1iVY
+	 PupX/OYdjyM5HJC6BelRabhTorJo2Utz7rq2qGfx+n9VgdlJ7S2DebViQdmSdkO/tb/s8
+	 joE51C/0SMXhVl+q/o8AY9emW5TJ/8ZoqrNinqPsuNi/csFvK2b8zLdmR0WFvlJtdIuui
+	 RhPoYqAoWK0sFhdApXcBUyQnu0zOzVDF7DG6G5yRghHpuO0q2DpUwFWTAuLo+1tqMFOj8
+	 9N8vDL8qxVsiFLH0QuoBrmJcNOaTJqCcIjs2zlREIoTdubFz3i2ahH5CVnH9AURgN6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WhfJQFdV;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPTpTFNO;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBFF606A31C;
-	Mon, 30 Nov 2026 19:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BBFF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D566606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:04:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D566606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WhfJQFdV
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jdYLf3PqgzlfvqR;
-	Mon, 30 Nov 2026 19:02:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:x-mailer:message-id:date
-	:date:subject:subject:from:from:received:received; s=mr01; t=
-	1796065365; x=1798657366; bh=vR3hwIYcYkurpG1I1E1YPmc2Ds8rt3y+t+e
-	o+Ye5szc=; b=WhfJQFdV9gdyrcPE9IDNgKpJUfZ2PmcYxRMkOOBcJt2lV8HlyBj
-	FdaXyLCoMeI87tQmasuMKJauIuSkhLSYsrPrS4V3sIdsHXdrNL2hCBBRcNCXmAmj
-	kuOW/uSHpXSD5VLBKAvPw+26/rMQ7zkIkKhdDz9u3w4ojI6sKyDZngTrYwYRDqOR
-	9JfRQS9a6uuG6ivLHnJJmPWE7jBMMD7TQ/kxltFRDLghJCK18mzm7wR/MoOsR57v
-	6UNRKLyejw0GmqdTRThr2J9ZjHwIyxdO2mimv+ofaxx/XLfA7uAiH/RI1i9xcrB2
-	9o9GwD5oY9HaT+v1/2VZmVvnrEuABPKjM0A==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id uBfHFA-PP0Lz; Mon, 30 Nov 2026 19:02:45 +0000 (UTC)
-Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jdYLY3Ys4zlfvqJ;
-	Mon, 30 Nov 2026 19:02:45 +0000 (UTC)
-From: Bart Van Assche <bvanassche@acm.org>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	=?UTF-8?q?Christian=20L=C3=B6hle?= <CLoehle@hyperstone.com>,
-	linux-kernel@vger.kernel.org,
-	Bart Van Assche <bvanassche@acm.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] mmc: block: Wait for idle before switching partitions
-Date: Mon, 30 Nov 2026 11:02:38 -0800
-Message-ID: <fab32f0412c96a10668e9c116abc19abc86710fc.1796065294.git.bvanassche@acm.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPTpTFNO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796065468; x=1827601468;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Qo0YNwkiP8XI6rFYoqiPJPjBMF11yGzPaht+ktNA/bQ=;
+  b=jPTpTFNOca+m4QHjdX+feNc1Pz9Xpjg35SMPcHWhisoEYWeQvuvQaCoq
+   kS7pALQFly7RYYK1eWROpjNbulgnh6gJeJoeuZ2tdHzkQ+EIA2W1xTcCh
+   xTsERsY+6AKOppPOqvLTGG60A/JoFy9ZwFjU0TLyuqYg693mXymtRdvLg
+   hvZAZSNCoX2Zsr+E9qxMfxQRPPZbpjg5Dv5AMagIRQTsK76cPvLADFKqF
+   NdA/XYr2+pJ5yAcfyPhmmeLUVqav/IqpwtmoIblEcfniltF5GY3PeRwlm
+   5KCNEGQNV9CzUB4bXrK1/kMunvsnTjimCNfv1Pu7TWLMKv5Nl6TI4QYau
+   A==;
+X-CSE-ConnectionGUID: ehVezD+sQDiipC1odJ3HBg==
+X-CSE-MsgGUID: LqPQ/kgBQQqna/rBISwlOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="5010070"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="5010070"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:04:27 -0800
+X-CSE-ConnectionGUID: sV+CidtBRLm8GSotZP74Hw==
+X-CSE-MsgGUID: H/UGmDnmSV2W3cTX+3EoUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13185838"
+Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:04:26 -0800
+Message-ID: <85c2ea19-a274-4a64-b8bb-b30ba3b7ef55@intel.com>
+Date: Mon, 30 Nov 2026 11:04:24 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,166 +73,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 00/10] x86: Quiesce text_poke() IPIs
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Valentin Schneider <vschneid@redhat.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, x86@kernel.org, Thomas Gleixner <tglx@linutronix.de>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Josh Poimboeuf <jpoimboe@kernel.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ Arnd Bergmann <arnd@arndb.de>, Frederic Weisbecker <frederic@kernel.org>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Jason Baron <jbaron@akamai.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Sami Tolvanen <samitolvanen@google.com>,
+ "David S. Miller" <davem@davemloft.net>,
+ Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+ Joel Fernandes <joelagnelf@nvidia.com>, Josh Triplett
+ <josh@joshtriplett.org>, Boqun Feng <boqun.feng@gmail.com>,
+ Uladzislau Rezki <urezki@gmail.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Mel Gorman <mgorman@suse.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Masahiro Yamada <masahiroy@kernel.org>, Han Shen <shenhan@google.com>,
+ Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>,
+ Dan Carpenter <dan.carpenter@linaro.org>, Oleg Nesterov <oleg@redhat.com>,
+ Juri Lelli <juri.lelli@redhat.com>, Clark Williams <williams@redhat.com>,
+ Tomas Glozar <tglozar@redhat.com>, Yair Podemsky <ypodemsk@redhat.com>,
+ Marcelo Tosatti <mtosatti@redhat.com>, Daniel Wagner <dwagner@suse.de>,
+ Petr Tesarik <ptesarik@suse.com>, Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Dan Beimborn <Dan.Beimborn@qube-rt.com>,
+ Pak Hung Vincent Chiu <pak-hung.chiu@qube-rt.com>
+References: <20261127201221.434876-1-vschneid@redhat.com>
+ <bd44c11f-6f2f-4b72-ad3f-a8a9af23c4c2@intel.com>
+ <20261130124446.72136a89@gandalf.local.home>
+ <75c1f916-5696-4ac2-8c47-5d44fa567e98@intel.com>
+ <20261130135027.364e6272@gandalf.local.home>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261130135027.364e6272@gandalf.local.home>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-mmc_blk_mq_issue_rq() calls mmc_blk_part_switch() before it waits for
-the previous request. That is safe as long as part_curr matches the
-partition of the request queue since no command is sent in that case.
+On 11/30/26 10:50, Steven Rostedt wrote:
+>> A. Get a Meltdown-free CPU.
+>>    Pro: Simpler kernel maintenance forever
+>>    Con: Lots of otherwise-fine CPUs can't avoid the IPIs
+> I guess my question is why does a Meltdown-free CPU not need the IPIs?
 
-Since commit 406e14808ee6 ("mmc: block: Remove error check of hw_reset
-on reset") mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if
-resetting the card failed. From then on every request submitted to the
-same queue sends CMD6 from mmc_blk_part_switch() while the previous
-request may still be in flight or while the mmc_complete work is still
-running error recovery for it. Two contexts then use the host at the
-same time, sdhci_send_command() overwrites host->cmd, the completion of
-the overwritten command is lost and its submitter sleeps forever in
-mmc_wait_for_req_done(). This has been observed with kernel v5.15.167:
+Oh, that is a good question. I was forgetting how this thing actually works.
 
-  WARNING: drivers/mmc/host/sdhci.c:1612 sdhci_send_command+0x7b0/0xf0c
-  Workqueue: kblockd blk_mq_run_work_fn
-   sdhci_send_command
-   sdhci_send_command_retry
-   sdhci_request
-   mmc_start_request
-   mmc_wait_for_req
-   mmc_wait_for_cmd
-   __mmc_switch
-   mmc_switch
-   mmc_blk_mq_issue_rq
-   mmc_mq_queue_rq
-  [ ... ]
-  INFO: task kworker/0:2H:8115 blocked for more than 122 seconds.
-  Workqueue: mmc_complete mmc_blk_mq_complete_work
-   wait_for_completion
-   mmc_wait_for_req_done
-   mmc_wait_for_cmd
-   mmc_blk_fix_state
-   mmc_blk_mq_rw_recovery
-   mmc_blk_mq_poll_completion
-   mmc_blk_mq_complete_work
-  Kernel panic - not syncing: hung_task: blocked tasks
+I was wrong: meltdown-free CPUs don't get to skip the IPIs. They just
+don't have to worry about the per-cpu data structures being unmapped
+when they come back in to the kernel.
 
-mmc_blk_reset() also modifies part_curr if resetting the card succeeded:
-it sets part_curr to the main partition before switching back to the
-partition of the request queue. Hence the same race can happen briefly
-for request queues of other partitions, e.g. boot partitions. That
-variant has existed since commit 81196976ed94 ("mmc: block: Add blk-mq
-support").
+But there did end up being some substantial complexity with the per-cpu
+variables to make PTI work correctly. That's the part I was reacting to.
 
-In addition, if a pipelined or synchronous request passes the initial
-part_curr check while the previous request is still in flight and that
-previous request's error recovery subsequently calls mmc_blk_reset()
-and fails during the wait, mmc_blk_rw_wait() still returns 0 and the
-waiting request is issued without switching back to the requested
-partition.
-
-Fix both issues by:
-- Waiting for idle before calling mmc_blk_part_switch() inside the
-  part_curr !=3D part_type check in mmc_blk_mq_issue_rq(), so CMD6 is
-  never sent concurrently with an in-flight request or error recovery
-  and the hot path is unaffected.
-- Calling mmc_blk_part_switch() again after mmc_blk_wait_for_idle() in
-  the MMC_ISSUE_SYNC path and after mmc_blk_rw_wait() in
-  mmc_blk_mq_issue_rw_rq(), so a partition change from the previous
-  request's error recovery is handled before issuing the new request.
-- Annotating concurrent accesses to part_curr with READ_ONCE() and
-  WRITE_ONCE().
-
-Fixes: 406e14808ee6 ("mmc: block: Remove error check of hw_reset on reset=
-")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
----
-
-Changes compared to v1: fixed Sashiko findings.
-
- drivers/mmc/core/block.c | 42 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 37 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
-index a02bb2fee874..e9d355819961 100644
---- a/drivers/mmc/core/block.c
-+++ b/drivers/mmc/core/block.c
-@@ -947,7 +947,7 @@ static inline int mmc_blk_part_switch(struct mmc_card=
- *card,
- 		ret =3D mmc_blk_part_switch_post(card, main_md->part_curr);
- 	}
-=20
--	main_md->part_curr =3D part_type;
-+	WRITE_ONCE(main_md->part_curr, part_type);
- 	return ret;
- }
-=20
-@@ -1062,7 +1062,8 @@ static int mmc_blk_reset(struct mmc_blk_data *md, s=
-truct mmc_host *host,
- 	 * upon failure it might not be, so set it to MMC_BLK_PART_INVALID
- 	 * in that case.
- 	 */
--	main_md->part_curr =3D err ? MMC_BLK_PART_INVALID : main_md->part_type;
-+	WRITE_ONCE(main_md->part_curr,
-+		   err ? MMC_BLK_PART_INVALID : main_md->part_type);
- 	if (err)
- 		return err;
- 	/* Ensure we switch back to the correct partition */
-@@ -2319,6 +2320,19 @@ static int mmc_blk_mq_issue_rw_rq(struct mmc_queue=
- *mq,
- 	if (err)
- 		goto out_post_req;
-=20
-+	/*
-+	 * Recovery of the previous request may have reset the card and
-+	 * changed part_curr while we were waiting.
-+	 */
-+	err =3D mmc_blk_part_switch(mq->card, mq->blkdata->part_type);
-+	if (err) {
-+		if (prev_req)
-+			mmc_blk_mq_post_req(mq, prev_req, true);
-+		if (err =3D=3D -EBUSY)
-+			err =3D -EIO;
-+		goto out_post_req;
-+	}
-+
- 	mq->rw_wait =3D true;
-=20
- 	err =3D mmc_start_request(host, &mqrq->brq.mrq);
-@@ -2353,17 +2367,35 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_qu=
-eue *mq, struct request *req)
- 	struct mmc_blk_data *md =3D mq->blkdata;
- 	struct mmc_card *card =3D md->queue.card;
- 	struct mmc_host *host =3D card->host;
-+	struct mmc_blk_data *main_md =3D dev_get_drvdata(&card->dev);
- 	int ret;
-=20
--	ret =3D mmc_blk_part_switch(card, md->part_type);
--	if (ret)
--		return MMC_REQ_FAILED_TO_START;
-+	/*
-+	 * mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if resetting
-+	 * the card failed and to the main partition if resetting the card
-+	 * succeeded. In both cases part_curr may differ from the partition of
-+	 * this queue and the partition switch below sends CMD6 to the card.
-+	 * Wait until the previous request has completed and its error recovery
-+	 * has finished before doing so, since the host can only process one
-+	 * request at a time.
-+	 */
-+	if (unlikely(READ_ONCE(main_md->part_curr) !=3D md->part_type)) {
-+		ret =3D mmc_blk_wait_for_idle(mq, host);
-+		if (ret)
-+			return MMC_REQ_BUSY;
-+		ret =3D mmc_blk_part_switch(card, md->part_type);
-+		if (ret)
-+			return MMC_REQ_FAILED_TO_START;
-+	}
-=20
- 	switch (mmc_issue_type(mq, req)) {
- 	case MMC_ISSUE_SYNC:
- 		ret =3D mmc_blk_wait_for_idle(mq, host);
- 		if (ret)
- 			return MMC_REQ_BUSY;
-+		ret =3D mmc_blk_part_switch(card, md->part_type);
-+		if (ret)
-+			return MMC_REQ_FAILED_TO_START;
- 		switch (req_op(req)) {
- 		case REQ_OP_DRV_IN:
- 		case REQ_OP_DRV_OUT:
+My overall reaction is still the same, though: too much pain for too
+little gain. There has to be a simpler way to do this.
