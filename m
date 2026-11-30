@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796048483;
-	b=Jd3KNzCf05leAzNFJ2/yQcy45/nAWPlg+gKhz2WuxBF9h/aQAubsLBkmr2EYLbDQP6JY
-	 vrC6P9RMyv3oVObUzknnlw/xepgSxTY+x8ewaoT3z9KlS5pRek8/BqaHR6Y7d4ui8L+kZ
-	 s3LsI2TBFJpht3ax0QdskVQa8F1wXOrjCmpkIQH/eWhRSNTsRvfxvVBFOFI6mBFipUH+T
-	 7Ys0fRiQN4F4FQR2NkiIcOTIMaf7g8Epg68TKPypQMtTRhgxrsC0xYbok5liio5dOecYq
-	 lA5pliUkgxKaVXVmzH8NCVvJrMk25yXuRwA8y8s0Nu+xESC57e3qFrW5v89uiVFvwzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048483;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pTZ+UyxyhVTR9w8WfpKsAWClkMIVsn6xxFl6ZIZ174Y=;
-	b=SGDEmWFH9yfmwcgt5APQw2uMSdJr8+2KYNGpyJI0PBcUBJjBsznf66W+pIKtdd59jjvf
-	 ka8NdeDlzXofbeuyWzXqvhRq48vglvweadFoYY10NF34Iqhmd8UIaQA8ZyrYWMbY9mWBm
-	 vEqqY+SFatqKy4UCtpinuUA0vO0CM1AzMTwozFfWJHTn0L0dIIG9Tgu6HhvLlVF3EE/Cm
-	 BeBrjmNu0uvVvs3vIzlyaRZr+eCyEl8fppH3ZfKWbhQe8AJ7wBXMzCNYmspCdLDgEK6/r
-	 YBuLYedai3CglfeQkTcqgzfXqxeaiRSe6nuy/uZ+QvDhlsx9vDg6wDel1cII1anc+ew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=caeBmI+B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D621606A31C;
-	Mon, 30 Nov 2026 14:21:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=caeBmI+B
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796048482;
-	b=ZS3+ZI1rejtqVrgD/KSctIo1fhQN60zCtyV1Q1XGpXbl8PPoR1N2uGwNPHBwrhmC1Onj
-	 DJmHgaDdjdYGX0KLMU4vFBdlMjrW4QflMzRrQ0R8giqHZ37wVm3ivKMEAhES+9g9SvTnj
-	 NRWtE0c3EyhMqrABtdnOVmHjz4mZbqVg5jDCkeZGZwhJolZ6ASJODc2Vw6H0if0VjmJuN
-	 h399Wi30HKW+WgpLq8gUdwr0vhAQNXUNY4QpuH4SO+s5cG+ztSGc8FgNpKegwdh864wra
-	 0Symvc2G/62gtDtiYK2wQtwyGJeM4J8hsqkgOM9ru9q7n19AlYU5dO5qUCWEqbVTJhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796048482;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pTZ+UyxyhVTR9w8WfpKsAWClkMIVsn6xxFl6ZIZ174Y=;
-	b=T3sY9BonjNhUPmfXXyB8Smnu8FNpibqIHOvTjzfLc95+FVivo6z8rsBxa3F9yuiZdeFp
-	 vshwowfHmEzv8kJAUsc81pF9rNzL5sooPNRa+rBkaxUFg0iYEyYfqNVYKkKz6+LMGu8ka
-	 1EfGMUy2bwHLTWoK6CGzlEOUkjC2R26GMQtae6oFWjjlY7EQhtv6qohjZ8XNSYv6DZ7qc
-	 ApU0MOks4Gv3cIAQkJshEkhPtN18g5HwxK6VuqqSghTx6nlPjnoH86uDsuV/M2mQx0xF6
-	 KUtjeLHBvgRgKo7rKuuBwPyVv5zZ7oDGQ5g5MtWfjqR+vIQlSbIUFcTXinS02QdiXUw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.228
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796048512;
+	b=LBZ/PZLo/cKRkYId8d20biNlQEK3ZKbS7+UHn33dMZgteW+a2QJS54OX2Sl5MrMa80oU
+	 WxwTnJxSNZIku/YAsMSbTFP9U/rbZH8SFizE0PW67luTY0tQbQrUV7JAuen5F7A66kPKJ
+	 /EYPC/uACiDfMIkiOVuPmdmtCLJ3+zpmoibCrPPJEkBWXzXHgyf/44KfxfjvVdv5TQ958
+	 e+bHSDkcemHaWo/zEBRyNyRlJVWBv5k2HwfKSD5PDvZotBi4FZsPSHxATScvL9Y7xalMP
+	 +T14uJdq3RYzDuZR+oiFros51U0sLkDT+ZBn/XX9/Bw0bSk0+56akYJPn+TBnYmVvqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048512;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hW1z4L47PO0DfSLTXdqfipqR2lR7UCj7K3VH8W4X2o0=;
+	b=EQPEaMLiBHNkqRI34su4IFhQIZl448+PB4S7ZhfMWXZTgJ5mf/+LJ+LapeKyPMGdfnPT
+	 PtD7NoGOzBClwPcgPvTbA9xc4kZcov7+tUTi0if9xHtKaE1PS65mfDk9G+uIvAgDGt9dI
+	 6R3t0ETcuOcBJzCp0jwi0XwT+hdCoiArveLBkBzHf1Ky/3rh9pxLOX68AY+Uvg4BV90IF
+	 Cx1T5FNw+g6Hln8f1doZuXVridSsHIx8/x/sgDvdC/FNH1PknhQBG/rE3yXkMjslugr/H
+	 mdjW9GUgKkWohTgZuUkKTgh6pH89gvSDc5obQ1oil/BcazRPXw9bztIGdIC0XMVbS3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FdfrwtYf;
+	arc=none smtp.remote-ip=91.218.175.228
+Received: from mta0.migadu.com (out-228.mta0.migadu.com [91.218.175.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BD9B31F00896;
-	Mon, 30 Nov 2026 14:21:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048482;
-	bh=pTZ+UyxyhVTR9w8WfpKsAWClkMIVsn6xxFl6ZIZ174Y=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=caeBmI+Bc+d41podCO8KgcdZSqi9S/c6Y8mITjERu7iuKHvuGH6nEGpy++ik5hhgB
-	 de95sRV7Ws4Tqw57u/SwKqWxfOev4fjGCsW+TN0juh4AGxkDQ6j81UC0dFr6YwnVDs
-	 SV2/4pI2fGCllJeg7Y1Lu9Vura4pdSFr3LOi5cwOVU758L0G9ytxXonxGbWORSnWPD
-	 E5cAE5gknXodcyEjt6Vd8HnWozc36TXNCejMbXS6AgWFz/yDFRICBhBQpRAwHknYJN
-	 QdTp03FrP9dz04TkZmTZ60vPQsXJW3j/ONJSYvEYziVD7g7S7NCuIjNDKlJF49o+DB
-	 I9bcKMvyw+U+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DEEB4E89F;
-	Mon, 30 Nov 2026 14:21:11 +0000 (UTC)
-From: Moncef Mechri via B4 Relay <devnull+moncef.mechri.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 11:21:03 -0300
-Subject: [PATCH v2] nvme-pci: Ignore StorageD3Enable on Dell XPS 13 7390
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B9A606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B9A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FdfrwtYf
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4DesUca42Svh+9bRcmVt/qvOAVO86EEzKqADyUSNI+Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796048509; v=1; x=1796653309;
+ b=FdfrwtYf5ZSZ5KlZIeRXwkZ2y20/IG5hsj+m4M/IXd2T+0EjxYCyy3qpY5osuA/cpnC2590B
+ aYo8b1CqHhuscOTFQBbcDyHrNXVuo3y3/JlwTtTwcZAfO26KiYjLdPRQLpCu5OGjf+ZU0ozcBky
+ Jn+e/sHEupdqk5tIRCV8bWi8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id e733805e3097b1d1;
+	Mon, 30 Nov 2026 14:21:48 +0000
+X-Mizu-Trace-ID: e733805e3097b1d1
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH] KVM: arm64: Reduce the stage-2 page cache on 64 KiB hosts
+Date: Mon, 30 Nov 2026 06:21:44 -0800
+Message-ID: <20261130142146.3827951-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <d2b6e735-a685-4e79-bb39-2fb75ebecd09@linux.dev>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,97 +85,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-nvme-xps13-7390-quirk-v2-1-fe966855ee42@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/3XNyw6CMBBA0V9pZs2YTisorPwPw4LHFCbKw1YbD
- OHfjcSt27s4d4XAXjhAoVbwHCXINEKhTKKg6auxY5QWCgVGm4zI5DjGgXGZA1k82Vzj4yX+hql
- 2OZ+Prm4cQaJg9uxk2d1rmSjoJTwn/943kb71J1r9R4yEhLXOUtYVaWvbSzdUcj800wDltm0fN
- NNNmroAAAA=
-X-Change-ID: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
-To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Mario Limonciello <mario.limonciello@amd.com>, linux-pci@vger.kernel.org, 
- Moncef Mechri <moncef.mechri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796048469; l=2667;
- i=moncef.mechri@gmail.com; s=20261130; h=from:subject:message-id;
- bh=gCYJGw4E7l3syzKkZ71NC8JBYBdEUiCbbc8dGuhqYT4=;
- b=2JqaftKqnJdPeWNv33Cdyhyb9c2NwgLA+IEYzuxLxXGOOvmBhqPqHQY2rSZUGFTFCIMhFFJDc
- p6gNqvNJTWUDFZgz/Z12zEJVeQOVhk9qei4+RkuXXS+rInokFFIR+lM
-X-Developer-Key: i=moncef.mechri@gmail.com; a=ed25519;
- pk=JBiV0QQIDgdWrPavu3mnOMkgdVrKnei/lJ8j9BxANVM=
-X-Endpoint-Received: by B4 Relay for moncef.mechri@gmail.com/20261130 with
- auth_id=1692
-X-Original-From: Moncef Mechri <moncef.mechri@gmail.com>
-Reply-To: moncef.mechri@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Moncef Mechri <moncef.mechri@gmail.com>
+On Fri, 27 Nov 2026 14:28:32 +0000 Usama Arif <usama.arif@linux.dev> wrote:
 
-The Dell XPS 13 7390 firmware sets StorageD3Enable for the internal
-NVMe slot. With an Intel 760p in that slot, honoring the hint selects
-simple suspend and puts the controller in D3hot during s2idle. The
-CPU package reaches C10, but the PCH SLP_S0 residency counter does
-not move. The laptop draws roughly 0.8 W in this state.
-
-Booting with nvme.noacpi=1 restores 556.8 s of S0ix residency over a
-596.7 s suspend. An Intel 760p-specific override measured 556.5 s of
-S0ix over a 596.5 s suspend and roughly 0.2 W over a 5.8 h suspend.
-These measurements are from a 7390 with BIOS 1.29.0 and an Intel
-SSDPEMKF512G8 (firmware 7002) on Linux 7.3.6.
-
-The firmware exposes the same StorageD3Enable value for the internal
-NVMe endpoint regardless of which SSD is installed. Set
-NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND based on the exact Dell system vendor
-and product name. This reuses the existing probe check that skips the
-ACPI hint.
-
-With this change, the same laptop resumed successfully on Linux 7.3.6.
-The PCH spent 556.6 s in S0ix during 596.6 s of timekeeping suspension.
-
-Fixes: df4f9bc4fb9c ("nvme-pci: add support for ACPI StorageD3Enable property")
-Suggested-by: Christoph Hellwig <hch@lst.de>
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Assisted-by: Codex:gpt-6.2-sol
-Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
----
-Changes in v2:
-- Match the Dell XPS 13 7390 by DMI, regardless of SSD PCI ID.
-- Reuse NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND to skip the firmware hint.
-- Add Mario Limonciello and linux-pci to the recipients.
-- Link to v1: https://lore.kernel.org/r/20261130-nvme-xps13-7390-quirk-v1-1-b065e0a1033d@gmail.com
----
- drivers/nvme/host/pci.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 076603df0..3c1fc555f 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -3876,6 +3876,14 @@ static unsigned long check_vendor_combination_bug(struct pci_dev *pdev)
- 			return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
- 	}
  
-+	/*
-+	 * The Dell XPS 13 7390 advertises StorageD3Enable for its internal
-+	 * NVMe slot. Following the hint can prevent S0ix during s2idle.
-+	 */
-+	if (dmi_match(DMI_SYS_VENDOR, "Dell Inc.") &&
-+	    dmi_match(DMI_PRODUCT_NAME, "XPS 13 7390"))
-+		return NVME_QUIRK_FORCE_NO_SIMPLE_SUSPEND;
-+
- 	/*
- 	 * NVMe SSD drops off the PCIe bus after system idle
- 	 * for 10 hours on a Lenovo N60z board.
+> With twice the minimum, each refill covers at least two worst-case
+> maps. I asked a LLM to comeup with a way to time for block splitting and pagefaults
+> and I found it reasonable, I have attached the results in the commit message.
+> 
+> Does a factor of 2 sound reasonable to everyone?
+> 
+> If this looks ok, happy to send as v2.
+> 
 
----
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-change-id: 20261129-nvme-xps13-7390-quirk-50f9e84fbcf1
+I will send the below as v2 now, hopefully thats ok with everyone!
 
-Best regards,
--- 
-Moncef Mechri <moncef.mechri@gmail.com>
+Thanks,
+Usama
 
-
+> 
+> >From dad1d43f1c2dcb8ffbc8084ec19467731e8548f4 Mon Sep 17 00:00:00 2001
+> From: Usama Arif <usama.arif@linux.dev>
+> Date: Fri, 27 Nov 2026 06:07:35 -0800
+> Subject: [PATCH] KVM: arm64: Size the stage-2 memcache from
+>  kvm_mmu_cache_min_pages()
+> 
+> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+> fault that may need new tables refills the vCPU's memcache to
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64. A map allocates at most
+> one table per level below the preallocated root, which is
+> kvm_mmu_cache_min_pages() and at most 3 pages. Only vCPU destruction
+> frees the memcache, so whatever a refill leaves unused stays allocated:
+> up to 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101
+> VMs with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against
+> 25 MiB of stage-2 tables in use.
+> 
+> Size the memcache at twice the largest kvm_mmu_cache_min_pages() of the
+> VM's stage-2s instead, so that each refill covers at least two
+> worst-case maps. With NV, the vCPU's memcache also feeds the shadow
+> stage-2s, and a memcache's capacity can't change once used, so record
+> the largest value as each stage-2 is initialised. The VM's stage-2 is
+> set up at VM creation and the first shadow stage-2s by the first
+> KVM_ARM_VCPU_INIT, before any vCPU can fault, and later shadow stage-2s
+> have the same size. kvm_phys_addr_ioremap()'s temporary memcache uses
+> the same capacity, so arm64 no longer uses the value of
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE.
+> 
+> With a 48-bit IPA, the capacity is 4 pages with 16 KiB and 64 KiB pages
+> and 6 with 4 KiB pages; with the default 40-bit IPA, 2 and 4. On the
+> host above and on a production host also running 101 VMs with 4 vCPUs
+> each, both with 64 KiB pages and 48-bit IPA VMs:
+> 
+>                      memcaches                saved
+>                      before      after
+>   host above         986 MiB     81 MiB       905 MiB
+>   production host    869 MiB     <= 101 MiB   >= 768 MiB
+> 
+> A memcache now refills at most once every two tables, as a capacity of
+> 4 does with 4 KiB pages and a 48-bit IPA. Measured that way, per fault
+> for the median vCPU, one VM at a time:
+> 
+>                                         40           4
+>   2M blocks split under dirty logging   4.9-5.1 us   4.9-5.0 us
+>   1G block split, then refaulted        2.7-2.8 us   2.8 us
+>   every fault allocating a table        4.0-4.1 us   3.7-4.1 us
+> 
+> Suggested-by: Marc Zyngier <maz@kernel.org>
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  arch/arm64/include/asm/kvm_host.h  |  2 ++
+>  arch/arm64/include/asm/kvm_types.h |  1 +
+>  arch/arm64/kvm/mmu.c               | 19 +++++++++++++++----
+>  3 files changed, 18 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+> index 97332ffcb1300e..515869c190c66a 100644
+> --- a/arch/arm64/include/asm/kvm_host.h
+> +++ b/arch/arm64/include/asm/kvm_host.h
+> @@ -413,6 +413,8 @@ enum kvm_arm_vm_flavor {
+>  
+>  struct kvm_arch {
+>  	struct kvm_s2_mmu mmu;
+> +	/* Capacity of the vCPU stage-2 memcaches, see kvm_init_stage2_mmu() */
+> +	int mmu_page_cache_capacity;
+>  	const struct kvm_vm_s2_ops *vm_s2_ops;
+>  
+>  	enum kvm_arm_vm_flavor vm_flavor;
+> diff --git a/arch/arm64/include/asm/kvm_types.h b/arch/arm64/include/asm/kvm_types.h
+> index 9a126b9e2d7c99..68472a593578f3 100644
+> --- a/arch/arm64/include/asm/kvm_types.h
+> +++ b/arch/arm64/include/asm/kvm_types.h
+> @@ -2,6 +2,7 @@
+>  #ifndef _ASM_ARM64_KVM_TYPES_H
+>  #define _ASM_ARM64_KVM_TYPES_H
+>  
+> +/* Enables the generic MMU memory caches; arm64 passes its own capacity. */
+>  #define KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE 40
+>  
+>  #endif /* _ASM_ARM64_KVM_TYPES_H */
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 042dc53267cb36..cd0605cce45d2a 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1045,7 +1045,7 @@ static void kvm_stage2_destroy(struct kvm_pgtable *pgt)
+>   */
+>  int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type)
+>  {
+> -	int cpu, err;
+> +	int cpu, err, capacity;
+>  	struct kvm_pgtable *pgt;
+>  
+>  	/* Initialize the VM ops for the VM instance for the first time */
+> @@ -1086,6 +1086,15 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+>  		goto out_free_pgtable;
+>  
+>  	mmu->pgt = pgt;
+> +
+> +	/*
+> +	 * The vCPU memcaches serve all of the VM's stage-2s and can't be
+> +	 * resized once used, so make them cover two maps on the deepest one.
+> +	 */
+> +	capacity = 2 * kvm_mmu_cache_min_pages(mmu);
+> +	if (capacity > kvm->arch.mmu_page_cache_capacity)
+> +		kvm->arch.mmu_page_cache_capacity = capacity;
+> +
+>  	if (is_protected_kvm_enabled())
+>  		return 0;
+>  
+> @@ -1317,8 +1326,9 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+>  	guest_ipa &= PAGE_MASK;
+>  
+>  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+> -		ret = kvm_mmu_topup_memory_cache(&cache,
+> -						 kvm_mmu_cache_min_pages(mmu));
+> +		ret = __kvm_mmu_topup_memory_cache(&cache,
+> +						   kvm->arch.mmu_page_cache_capacity,
+> +						   kvm_mmu_cache_min_pages(mmu));
+>  		if (ret)
+>  			break;
+>  
+> @@ -1669,10 +1679,11 @@ static void *get_mmu_memcache(struct kvm_vcpu *vcpu)
+>  
+>  static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+>  {
+> +	int capacity = kvm_s2_mmu_to_kvm(mmu)->arch.mmu_page_cache_capacity;
+>  	int min_pages = kvm_mmu_cache_min_pages(mmu);
+>  
+>  	if (!is_protected_kvm_enabled())
+> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
+> +		return __kvm_mmu_topup_memory_cache(memcache, capacity, min_pages);
+>  
+>  	return topup_hyp_memcache(memcache, min_pages);
+>  }
+> -- 
+> 2.53.1-Meta
+> 
+> 
+> 
