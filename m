@@ -1,54 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054618;
-	b=oHFeXbBg+2DJ/kkvN8jH6rYwIxXs3+Dc/77rBlk26j/AoK+Pjqbg4zsj+6hGCspE2SPg
-	 Oya5/S5QTkc2RVDxrcRrfmN5QFkbLpqv4gdpldupKF5DyEgESdiC8TnV0F3RPI+Z74xWa
-	 ItKKx+syUKlIxqI9n7gr0s7BihGTKug6U0BqYztojIUdhbkHDizvKNKRyVgB9L0DCWuIA
-	 91BrkzsEjVGWduIXg1z0Q8CbfTSQy4FefxHVBMRAqnPr1YvqYg+Pr7MK6R0XDn5UbvrAi
-	 0OoM6Q3VC9Mt+yExCvX9fXuWSMZCw6qR0EXM5Z+jsOJ9LA1Xuq8Kx0CfmJhTrfvD9Ow==
+	t=1796054653;
+	b=YMYp0wsMCkJDCw1wwVQx9yND4CbWxFe5vqewzd3cD9P06ciLciw3bQVvlATZLC2vGz+H
+	 gQYmBQZkOaFRdB/619Cakxz+r7r150H2/SxyKt8znaLNrneVGfphP9QgEcZELOmH/KSoB
+	 jzM2t0voZLTjZ2nGS6/eIN/g3ARFoSfotlaosQJULUu3hgWjzv+D9e3VrPbFWP087gd3Y
+	 AcPAwDeG9A3SOoGiYb9vTp5/eHa3VnDaUsEwpzfQJmQ0wF7ffrfq8vlMO+fbfHfHULo0d
+	 X3FOxjvMbo3ysDNlLiXLZ9+o9Og8iHL3qB3O5cfgsWQtTM2XZvlryW31kizpoUYZZ2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054618;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LrWRZklbPuE4+zNz4AhYPe/RAk20HoJ6PTAWdSV7huE=;
-	b=aEk4Jbw+YTiDx7WyJTbHmw4G+YoA0sGn773I71foS6mjmYEjvlYRJukhnrfJaNknn+s5
-	 uEs9VOEnUkTgCYQJr1rrEg2Cr8WuhPYt+hC/3Omx58MVqegLQ3DTncWz8CZAipmTDYebH
-	 k4TVuKIc8yo8ldiF9t8MKLGACbCXjvVpcm3lKvFIF6BV5990R87guLQzkivjHT5yKmiv9
-	 6Tdkm7juVcev8P7u7ZxrWm2dmuez6swaHQr3wsoLzfUmYRH6Uu0D6xbZ7rP/Nvq57m3Nl
-	 q3/A6bMTVtUTAe0TirslIlivFylkmhHzIsSpE/UcsWJWYRve+GiovOJqMlOOJVwL1jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054653;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bH4zdW1Q0oc1nKF8sCbANjZ6w9t1BZKnu2hQDEmcLWo=;
+	b=Jjb1hK6P8fgOBjaI5CCCOio+1AY38Xnl7b4qJRF/4HQdXB6fDjLcjSKEHCQ4ijGPBano
+	 EDSx3tXt05q9ERv0BYAtQHs7+sokvOQvEcV7V4RSqcYNe0JwyX6FedVXEMgu0S44rQzwQ
+	 O7pmh5lNjSSUwJzsOxVcyvn2Xcg9NjxDyqGH0Gp5Id/+70qHYNrUEQzDYc6DEmesA533j
+	 vpcqXqcjhtLZxGonZL/jaNPrOaDbfLesFMC1HPgIOLylS+fEm6LAkn8yRaA2eI8yU4nht
+	 1NddMWSymy2fb1yf5WSIgGXbJ44FJmQXXmgWf4aUxH+CGnRYH6pITJbS6LqHxTWKikA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIpYX4IM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz2eCXZE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3A991606A325;
-	Mon, 30 Nov 2026 16:03:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E42606A329;
+	Mon, 30 Nov 2026 16:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gIpYX4IM
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 822E21F008A0;
-	Mon, 30 Nov 2026 16:03:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gz2eCXZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35591F000C1;
+	Mon, 30 Nov 2026 16:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054618;
-	bh=LrWRZklbPuE4+zNz4AhYPe/RAk20HoJ6PTAWdSV7huE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gIpYX4IMIJO2L3YaV398UAaA2hTDABM4OLocvVtLIN7TmRbaxrMyNXciZj1prOjgb
-	 tj2HTgtj9qmxgtldafffRgGADyPTHpG+dOu1aic3Hj2k4E1rOlrLv34eNi0w5qFKSM
-	 EQ6nRdTLY5MXLC4TaUYugq1B1VZ4zNdoqUovr44D1xXypDI+QolTSiCrfI7uMfjjSD
-	 +GNcTMchP6+bndWqA+t1xq5lW2BuZA6bkMi86hAYg1mjs34ILcJsko2cQ/05fMqjyP
-	 RHIer2tHAwXKtxFxrOiOGsl9yDp1ZyYN7DG3TbAHDdgWT2A3bFIZGa8UlYVRCJ1IJz
-	 CIf60bRvo5Ywg==
-Date: Mon, 30 Nov 2026 17:03:35 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: keguang.zhang@gmail.com
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
- validation
-Message-ID: <aw2cpsSG3p0uCsL4@monoceros>
-References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
- <20260920-pwm-loongson-fix-v4-3-41b36b3c6497@gmail.com>
+	s=k20260515; t=1796054653;
+	bh=bH4zdW1Q0oc1nKF8sCbANjZ6w9t1BZKnu2hQDEmcLWo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gz2eCXZEYAuEPvF4dIldxiyg5pyPN4l1HS71h45IOJ5cSQRH7yU7hVT/c/IuX3Kd6
+	 202FLbDYp/ZZ0wrFhv0tTEJkLe5e9E2KjDIwV3MGpPr/UL7HOt3OmB7LaglxS+tyXf
+	 xFe0Ye2Elx0d2kt+KxP9RRgkbhTodD36VH2kozTd0Yibvz6RJSVBdjxf9qthT7rVfG
+	 pm5Gur+5+ZNRrPFr2wi69Ckb/xx66v0GO3lrH8t5V8fdnXQjSU/PaU4kU23LCKlF61
+	 2hSnmIAQjNm+FFUuJb1E8oxxW/L5JglbDSDD1EWfHOE0BYPaeAo1u3ejMXElLwGSaB
+	 I2MEIWif0OZvw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7F0E9198003A;
+	Mon, 30 Nov 2026 11:04:10 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:04:10 -0500
+X-ME-Sender: <xms:ep4Na6owCnkUVneNk1HUGAxGw1S0kv9QLEVc1lw4SONW3F0Q3jnx_Q>
+    <xme:ep4Na-KTZkTVvmrZuFa829tWg9PvBEtJ4xvZo07mPGlXPw6mzPhOUog0G-O7C0yQm
+    vjcWxn8Jg-Q3cVzqEYMB6Wv7bKe8RiAp8NS-2GqbuY4nwIpSWPnB8k>
+X-ME-Received: <xmr:ep4Na3ia_PqZ9J6Vi31q9wKm1iTHX4AFS351dBxfp0vnjy_eDNqGs4uu6pWyhslPE8qP>
+X-ME-Proxy-Cause: dmFkZTFtZbVKawsmWIXjC2mBScwa1noOYCyok/DosJXf/2U/JD437MdKBDlc+Cqr2e2osV
+    EfOlYYO0qrWyzu+df2vjciCABKBuBzJbVuD6LXn1RC4zz5pbmIlelgNrJg6SZP+uSE4jyO
+    8ZipJRbSjOtbq5jPnKD+pklhaZcRsR1LZoXP6kBr7S+8/zlsqdXnUgr7iZvgDTP2ZuK+Qp
+    WxqVNVOcuioSwgFr0WMnkqYd+v2eUZOVDnCloTweMroCS/g9fOjv24J+UmIWkNkn+ZZzzJ
+    Q8rV/miVZRG02Fxz5elbXA7oeZsq7n3bHqeMnQYwOTLJcyLdUV9d0j4loehgCpxufb8FIG
+    hFt8Ydt3iSNkH2QTCpz+lDReAp420sfXWIOjAhe35vF3S6a8O7UPvDLkX3cC3Z6dh4hABI
+    bymuFk0+eVYfGdBzfCH+YmtAmIaEYe12s1OX+hNun9C6giWzb0PzWbZfGJ9w/RH7YbRI5j
+    CKbKEOpkHgOtmIYITOEiuNyU8vz2ywosR1WvEdMQNKnkVV4MGBkg9vSB1XhJKnPz3NB1VM
+    rBXb0KwDTBej/my6sfeXl4QlRx8HOdBGCCqByzBqtClLiX+tCBV5MCRxbSfThvfRvyKhi7
+    KpEeyyUzXW9j8GZdjxN9bI5jxJiNziMAUnV5YD3gdBNpjz4xI7mNuWvF2Xyg
+X-ME-Proxy: <xmx:ep4Na39UrOKgjSLOD_RNFemD-4shzKHrmfFfFykGHfQC-2MB2rvX6g>
+    <xmx:ep4Na7rKVGJUKM1DrMUG0ui_QJHo3_Z1gjsWNJlppprTuI6jxotWdQ>
+    <xmx:ep4Na8N2W1GQFVh5IbhV3KXtQAfx_oQxhB9nWpBN0tuXLWpe9dDW3g>
+    <xmx:ep4Na54gTHvT8c7o5hsWAYgnu4QDuHENrvJtilfj1DGiCXtxS-8c8g>
+    <xmx:ep4Na4UpT6yYNnRE-c_i2ZMzZrWKb8MoAaryQZhcMvKe0N90DOwfviWy>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 11:04:06 -0500 (EST)
+Message-ID: <f907a15f-0c88-4c5a-80e8-c11ee90557ac@kernel.org>
+Date: Mon, 30 Nov 2026 17:04:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,93 +79,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4vbqcpxfbunbemtj"
-Content-Disposition: inline
-In-Reply-To: <20260920-pwm-loongson-fix-v4-3-41b36b3c6497@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] rust: drm: ioctl: return Result<i32> from ioctl
+ handlers
+To: Gary Guo <gary@garyguo.net>
+Cc: Janne Grunau <j@jannau.net>, Alice Ryhl <aliceryhl@google.com>,
+ Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>,
+ Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, nova-gpu@lists.linux.dev,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org
+References: <20261130-drm-ioctl-return-i32-v1-0-2134e8274300@google.com>
+ <20261130-drm-ioctl-return-i32-v1-1-2134e8274300@google.com>
+ <CANiq72nJPNHpvJtYXHdiRnNRF_NE0hVOcfwyyP7W1UhwHdhh7w@mail.gmail.com>
+ <CAH5fLgjSH9nB7G-90HW97K-J0KuwSa6XpP0tVq67czNbYeCQnQ@mail.gmail.com>
+ <20261130141927.GC41778@robin.jannau.net>
+ <DN8NMBGU6CQC.2YBONZV859BTY@garyguo.net>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <DN8NMBGU6CQC.2YBONZV859BTY@garyguo.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
---4vbqcpxfbunbemtj
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 3/3] pwm: loongson: Use field helpers for period
- validation
-MIME-Version: 1.0
-
-On Sun, Sep 20, 2026 at 08:02:08PM +0800, Keguang Zhang via B4 Relay wrote:
-> From: Keguang Zhang <keguang.zhang@gmail.com>
->=20
-> Use FIELD_FIT() to validate the calculated period value and FIELD_MAX()
-> to get the maximum value allowed by the 32-bit period field.
->=20
-> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
-> ---
->  drivers/pwm/pwm-loongson.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
-> index 977d867bdb8a..178a7a69a11c 100644
-> --- a/drivers/pwm/pwm-loongson.c
-> +++ b/drivers/pwm/pwm-loongson.c
-> @@ -22,6 +22,7 @@
->   */
-> =20
->  #include <linux/acpi.h>
-> +#include <linux/bitfield.h>
->  #include <linux/clk.h>
->  #include <linux/device.h>
->  #include <linux/init.h>
-> @@ -37,6 +38,8 @@
->  #define LOONGSON_PWM_REG_PERIOD		0x8 /* Pulse Period Buffer Register */
->  #define LOONGSON_PWM_REG_CTRL		0xc /* Control Register */
-> =20
-> +#define LOONGSON_PWM_PERIOD_MASK	GENMASK(31, 0)
-> +
->  /* Control register bits */
->  #define LOONGSON_PWM_CTRL_REG_EN	BIT(0)  /* Counter Enable Bit */
->  #define LOONGSON_PWM_CTRL_REG_OE	BIT(3)  /* Pulse Output Enable Control =
-Bit, Valid Low */
-> @@ -133,8 +136,8 @@ static int pwm_loongson_config(struct pwm_chip *chip,=
- struct pwm_device *pwm,
-> =20
->  	/* period =3D period_ns * ddata->clk_rate / NSEC_PER_SEC */
->  	period =3D mul_u64_u64_div_u64(period_ns, ddata->clk_rate, NSEC_PER_SEC=
-);
-> -	if (period > U32_MAX)
-> -		period =3D U32_MAX;
-> +	if (!FIELD_FIT(LOONGSON_PWM_PERIOD_MASK, period))
-> +		period =3D FIELD_MAX(LOONGSON_PWM_PERIOD_MASK);
-
-I'm not sure I consider that an improvement. If only a part of
-LOONGSON_PWM_REG_PERIOD was available for the period, I'd agree (and
-request to rename LOONGSON_PWM_PERIOD_MASK to
-LOONGSON_PWM_REG_PERIOD_PERIOD or similar).
-
-While studying the reference manual I also found "Before writing a new
-number to the pulse width register, you should clear the EN bit in the
-control register and then set the EN bit to 1 after writing the new
-number." which the driver doesn't honor. Also I wonder if the RST bit
-should be used when modifying the period (or how the hardware behaves if
-the internal counter is already higher than the newly configured
-period).
-
-Best regards
-Uwe
-
---4vbqcpxfbunbemtj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnlUACgkQj4D7WH0S
-/k6MjggAmMHGbGmW+Wq9tA74d/X53ON4F2QGfovCiRW9xKYT5dss8SxRpX1PuLSe
-hePKjRHki5PQSB3IQs2RYUNncpv9ASWjfVAwj9fmy+0rSIX4tun86+Sa869GI8mJ
-gQykgTNXy0iKEM7sO3XttqKLqGRAyWilsCeBcx5vADNsDuDn+J58wLgrWHxphPhM
-TrbHQ9mpmJDlBBF9nvMJQMH7XDgMfxPpV3O0gglF4TElS7m/ITjxk61C5iC2PHLW
-dafWd7q77p+WGEa8WNVCoD22gIZI19i0zOIl8UxFTkdT8v0/tVjCQGhtV6bQEsnv
-7yWJNGfPxZl8Zf6mLqh918azPsrU0Q==
-=8mV/
------END PGP SIGNATURE-----
-
---4vbqcpxfbunbemtj--
+On 11/30/26 4:35 PM, Gary Guo wrote:
+> I asked a clanker to search for the codebase (and I verified), and there're a
+> few ioctls that return non-zero on success:
+> 
+> - DRM_IOCTL_I915_PERF_OPEN -- returning a file descriptor
+> - DRM_IOCTL_I915_PERF_ADD_CONFIG -- returning a OA config ID
+> - DRM_IOCTL_XE_OBSERVATION -- returning FD or OA config ID
+> - DRM_IOCTL_MSM_PERFCNTR_CONFIG -- returning a FD
+> 
+> All of them are driver-specific ioctls and according to the clanker none of the
+> core ioctls return non-zero on success (unverified). 
+> 
+> I think we can define a trait for allowed return values perhaps? Initially just
+> implement it for () which converts to 0, and we can add more when it's needed in
+> the future.
+I think we should keep it simple and just return Result for now; it seems unlikely
+we ever need something else.
