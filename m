@@ -1,95 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796076575;
-	b=GXgle4zSWAr66ffUBtXZaxiuPYzKR24Y6TyX/c1JGGd4DFRWwu7fSiOmf2hy2IqaPIVi
-	 thQiZexzB2RdZeKvQMqq/XrvDyzWNGFDpi6xJ7v7yIybARJtSgwxfdecmfdD7r+v9TYMt
-	 IkgOzBOg/QZed4r9f2qh+s3gr9LN09rHMzIAC2KdOiiDpNxegm37NrpGjXlXJlLt8wY90
-	 eP3oVkMmbg3rv1V18hKbFdw323/1jqy/Qd1zAdRb0DoXoQ7uYbxbY54PfuoWfug7XVAGQ
-	 4D+/L09FI+uh0/u8Fi+qjpEAWq824ieth8bhV/z56uVz4q4xcHXuaWyWZQLY8CPfmpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076575;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ii5WiwGspWCvS1EkFnWlSqbEgpChT39Cb00RHp75bu4=;
-	b=ztVuomWpOGMtEfxmrl1lixfA6pHr+iExrWkNlICIm4IzeVTF2IgOJO0erguF3YdTcZHi
-	 2aoBnlHLPX+hZ0y4OQnQh45Ii5+/nw3IqtKCHt9vDMgHLIZDryGk9tIEZU2Ze8qt4dl7L
-	 sZKUN4PDjnxNNE5JCo0TB9e+4NUv0m6sZKJ6ucNtUvd/ghxyYdoqnl4PfDnVgqN1IjHd4
-	 qrt8aMdVItfiWJhzyXou0JOmKI4J5t+uNU05PZjKXaauU1nU9+y/dz3tvDoYR0iK8hxU4
-	 sWEWXU5xKRQdwz9NhEXtSwTol0kGw+ZpmhB1U2uKscPjSrqgGAEtp7qhYi9VUZ1zqRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=a9eDXC50;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.49
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011049.outbound.protection.outlook.com [52.101.70.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796076620;
+	b=oZes4bdgpeSXWuN34JTcaBmO4+udvyaZVBdkgSVCo9/FfaSTyYvv98gwpSA+Dv4fiF3I
+	 iuwrHN3Hfm/l9wkZwy3xpL+NH+1YpNuLZDr5apDEmc6gphXZx7/wv/4KURRJ82TQ63i1z
+	 MhwyQyQgVbtec0Um6n5QeQR4OFoST5US8EAlY3WBlhvuerJM7aF3AsSbV0DOBU2OYZRPI
+	 b9AuRmNaKDoostFyS0x/iIg8ePb/LAFK/5zObp7YyzPCWuaWtcTtBFE4yDB+nH0jSwCA2
+	 lPUBM55BRLlf+IzA6mFBk9sqOsz5OH7km/sPzfpsKffqgIxZyRPt2TqSKJ3/ktsD3hA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076620;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rfW+Bqhs7KTzoe/uMUeysW3lcnk7Xtm16WMESyDV7UE=;
+	b=f/+Ifhc21/3tSFB3QX3kQi4eww8YCt9wNlLoyr0+F6X1pqBuUNsZE3EkyMPLdT+7Ganz
+	 tkVvWcmcs73bAJeODIRDhdX5WGVTZ7wW2QEE0grsClZdIB12qSx3JKA+vuR5Nem26oPou
+	 9dKymyY6h4UyYe99UWbBjr++r8pF/oJc4V6zPoA2zN41DS64qRMId8hEpiBpu7dEAjq9v
+	 sBCK2rt4NOyT4oB+XAchV4dsvTf6APrBjhNDvNzDX3c1GmpPqt9BKv1t4ISVdsB/n0irs
+	 p+BTQo7YkAd7n95CE3cESfPRjOg3JVuxZaLJNAFGRqVvEUptrU+2W/5EDAtGmCd3Ctg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=sxx2ibIG;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A57A6606A31A;
-	Mon, 30 Nov 2026 22:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A57A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0590606A31A;
+	Mon, 30 Nov 2026 22:10:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0590606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=a9eDXC50
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=liMA3ITbs9XX3AqD74SvpfEDaoB3ZDQhvg/jcTcPpfWGtuf3tq71nSRWhpLDm/5CZUcXthjMNF2hKSuSH5a3vnx3ToiaOMZgnMw4ag1Tk4ox8i2icyUmEsKaBIaS6TCGYSoBzYQygC4dT7UbwMPIzfYpKHkqrO9Q25cZiv0AsNG0eLXhuSTfdQDXgQ2apC7mvORkoPZsb9PZSSFUrOfkIV41BuuYaMIX9KbFSKav1fjIJiE+eRdCNCjY+h8o8I2enxii9Wh84MtSSoXkH5FduONg8oNKmCcH1w62mywT1d8gcsXtfPyHgpYeRzCe+n7NYHD2CFoJXgjMSkg4DdN+pA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ii5WiwGspWCvS1EkFnWlSqbEgpChT39Cb00RHp75bu4=;
- b=zMd1lPF4ybtkREcuJmqAeSag0YZuzjxbDSLMr49Tr6/WoEmAZavDeNdghfeNS/u987qkn8tBcg9IbA65HaYnBh85ADnPd8CvOfF0m6vAFkGawh3yZTxs6pDdgup7cok46TbaJ4yoQ3QHM9Rf5bpveKIUiwuppea/LG+1O5n6xRvl5dT2XJ/FDtgGK4qiLpRLbPP1zOoKPWuxH35oPMy73WmX1qfAFrKLnPlqdoBmkRQoKp97mhDv9ViUPF/49ElaxGyXyj74S6e7myfik1BFDUrH+Xu08q4VHtC33k/Qw4DA2dFNzbuLYL5sMUgZwB+qpd79Y0WhY5t4uvI68Acpww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ii5WiwGspWCvS1EkFnWlSqbEgpChT39Cb00RHp75bu4=;
- b=a9eDXC504CkDFtoaVYUuy0402d+kh+QP3uUAU6lNtmpxD5ZqH2sflFQRbuZgFfNk5/bm3EmCbzS+zSnwmLVej0NQM+sjjcq2ZwoH04TKnTqHPRUtdthFP3mihp2VtM8QsOP8+uyzRH9eJlPdU797Wi5IO8/T6jE1wp9Mh7G5hcmNZzc2qTO2koXkcT7f7fWBNi7hArkEZVnAdcSb93McvtvurVInDTTXGirm6qNd+VEsNGV6f7UQj9+4ZKGPODrgL+fChpSs2xwApSttBhrUTrIv71cvgwyMF7tfGmpFeljjLocFs4WxMRSsHvK+QK0Gwl79jcOK4CWVOck6pTZKfg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS8PR04MB8152.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 30 Nov
- 2026 22:09:32 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 22:09:31 +0000
-Date: Mon, 30 Nov 2026 16:09:22 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Daniel Byrne <daniel1.byrne@intel.com>
-Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
-	Dan Williams <djbw@kernel.org>, Ruoyu Wang <ruoyuw560@gmail.com>,
-	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
-	Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] dmaengine: rebalance a dynamically registered
- channel under dma_list_mutex
-Message-ID: <aw30EuN0a9N04z3b@SMW015318>
-References: <20261130195203.1901143-1-daniel1.byrne@intel.com>
- <20261130195203.1901143-5-daniel1.byrne@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130195203.1901143-5-daniel1.byrne@intel.com>
-X-ClientProxiedBy: PH8PR21CA0014.namprd21.prod.outlook.com
- (2603:10b6:510:2ce::28) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=sxx2ibIG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=rfW+Bqhs7KTzoe/uMUeysW3lcnk7Xtm16WMESyDV7UE=; b=sxx2ibIGrSJNJJsUb+PiMeq1BX
+	6T89sQXpGIgTghktooww+J2aqr4VtMQI06MUMAqWALIvocdiOW43dUzQf5/KVY8yQN9yZhfeDOC1h
+	SnLe5CNxDkaHMA9coww746/EFwBdZ0drSQu/5r3vyRSkKzRCiDOepi2HEJ78nL0QxSx26RXSg3/ps
+	rwiaiZKqcSqsd4ufdJoAIlqasUOwHa+LQDd2HbnGKGDHGNo0dd3GdIl5RDBX3Nf3pEqMDi8+6weGO
+	tjABxl15JAWu0xiCwat/oxKGxvKcBBcFsxSA888qrXMK8vynGnIziYs9gcAmxE7jJ56FcZRfaWpXF
+	UX/HqtkgXW3ecDzvR+gp7mNDDIoep8dRC7RdDM8JVdxJeZv3U5ooO7dUY3TIjEReBdjkjpVx41Y/O
+	M2uWIYSf0/zRu2hMG4mYwyUP5H+BaOm9X8OBAW0dcaSxkpyVJhgw8snBl7i3o7xLbgb93IZFBUASV
+	HAWYqBfIy9nZXcrNMeZTvMw1;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xY9ZY-000000005hA-460X;
+	Mon, 30 Nov 2026 22:10:09 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: netdev@vger.kernel.org
+Cc: metze@samba.org,
+	Jiri Pirko <jiri@resnulli.us>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Potnuri Bharat Teja <bharat@chelsio.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-rdma@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: [PATCH net-next 0/3] devlink: support the enable_rdma param in runtime cmode for cxgb4, mlx5 and ice
+Date: Mon, 30 Nov 2026 23:09:57 +0100
+Message-ID: <cover.1796076486.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,122 +88,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB8152:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b46489c4-6643-47e8-989b-b72407ea84bb
-request-id: 3895bf05-fb2e-4dff-e91d-08df4f2e9c0d
-X-MS-Office365-Filtering-Correlation-Id: 3895bf05-fb2e-4dff-e91d-08df4f2e9c0d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|10067099003|56012099006|261102130727099003|261102123227099003|261021121427099003|261026121527099003|261021123027099003|261009223027099003|18002099003|22082099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	oKQNVOVZGhZ8LJOQCaqp1YJxOF7CkCWTVk9dIx/c2j/AgSg3cBWww8hLb+dt6TxEfOCYwrz6sXKFYxUHSmbWLKQn+dAe8u+EkW0dC+ZcrKk1bPJXjdolJA2XlXUx0sQY4srVGam079sK9GCf4VJHYqWLq9FuiBroGGxRc7kyqOiRyrAOlOjxZgj0OfUut7QzPUCRc0LA2+/18lMc8o8YDfKBHbDKt9o2qVeNLG1fFXhMthvhSycCyc6htxTxaZQ/MoFAm8iQaw/sn+BYlt9Qoae9ajSVamYxCXOyagHITNGXlcSjrAikWhUfZHiOt+QsHuLyNwhbPS1YzHUSdSbDshSpEIrjjGb7LHnxFMVGtluFyFl3J1KlsVbKAbiLNwDY0oRQGz6dF4gbxeViK2eYVoj2QX0B7FkFeXkyHaJbpr5pI7gNkoAOxqrRxQuySXFIRcujmyDpM1ahnxm7kWEolcksuLLUstGcbrHylOTDuAHuJQs6NggtfU01tuDqJslZneOUG0OiC4sVEBUPiHlborHW6YlOU7v2azElaibHwjeRoOnaeUtXWtyGJED93SCfq7e+g46gC3WndEMQFfPyogWzfVIiuKL2NoQBOdHYFLfjgqN7M0F9Zq4sJXJPHQfGIt8AJ2bcg+zy1fHQdUhspM73ElP+dNKQdHrACjFvz6E=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tHl3XNZQbZkcL2lecsVljDrlDQof6MsELWiDNrvV490yuT6mF1XlriJl9tI+?=
- =?us-ascii?Q?ijvHhgxraAdFz6iAyqjDig0ZVdhrYXiDflWUOHI33BR3dv6KvO9t3QCsiBM1?=
- =?us-ascii?Q?s5tbyv83VPx8LkH8BaqGv9YG9lQ9Ls4b7za5oh7m0PY3gs4rbQZ8OZMBENn0?=
- =?us-ascii?Q?4Tqmxx6gOlqw5UtQpj7X2Sn2dTCPwvyag2kivqRE4EuN0SUvzcweWaL4kNda?=
- =?us-ascii?Q?6nKKyQxWcpAcFjP/2NzgVSUTi6PCZRVGJ0ysX3Ri/2EzF25l6NYicEQ4rbSZ?=
- =?us-ascii?Q?g3MYqmRDNX2ZzZLilRpe+zWh7+K+klm3KsWLs5WkbIsig/38PZUwqHpYlOuY?=
- =?us-ascii?Q?ynQBj38HpXBjjAS5dgvpsk77qX5kxpcwWn59o3W+CNuA2KYfjlsPLtM8vr1I?=
- =?us-ascii?Q?/xx/KqawhiiqR818B1t6bK81FGdZ01DhJ1nO1QSu7h4ZkIoL4hH4nQbM9eDv?=
- =?us-ascii?Q?CP7tKMGzcCzEGfee+028grtkPDZP6vBonGUxoPFrBIKffuLfM8X9MEw8DBHw?=
- =?us-ascii?Q?Z/djd2Vhx1rqdcaaNeJeBGTI+KGmgBpPOJ2/Baw8Yf/WbZtZZY0496O4UOJh?=
- =?us-ascii?Q?BKSu+LR4G+m0wiDXD6pWCAamJKv4TxC+Q7kfJEBoDeii330xzLQeaebHEVjW?=
- =?us-ascii?Q?ve44zMcK5m535Iz0TI/aOG9FrbzCZEfexyJQlmnhgn99EFGmaecENPG6cGmd?=
- =?us-ascii?Q?qdhIRJdncsk3GUKfS076/h+GOGyhpAKvMoRMwqk1eejZNv/QUPlzOFyumV29?=
- =?us-ascii?Q?NYjVeklOn2OXIQO5z0hSJRY5CMhJ83eoRkHKXfUlwf8Ytn0WXkwLQf3M5AwC?=
- =?us-ascii?Q?nIu3rAfSvGzH+F+Qhj7u5yVJapj2nLQTSy6XuVmic0uXdyXnqvTE/2fNoaD5?=
- =?us-ascii?Q?OuBk3x2oMP0mnvPWAsHZ8W/ijevAsTFU2na+gC7wGzmHW2d+uINTr2kySpqP?=
- =?us-ascii?Q?jpTmMJgPEnXXB1Blgl0+FhrL4FgJtePR+xCeQcl4N3/8quQlO7JMB+cEeE/u?=
- =?us-ascii?Q?vlgAhUFyhklGFAjYGy1D+zF7jlrtOp0iOgZWrhzFcc7ej8FeVD8aVtZQkjMR?=
- =?us-ascii?Q?3WLCphhIhCyilDpiw5pe29AEpo2HBGdhYcM2NyphVokG9GoEBzIGZA2yo6Qg?=
- =?us-ascii?Q?MUnjJ7J4ammHnXy8p1rzYnOyWR845WbzM2rViPfeAS6cteTSuMgYhTzVw1hg?=
- =?us-ascii?Q?2yit3kqiHxQtGYZm62h2uEkL5PBmu+Q/B+nn6td3u4Ryolw8iA8Hax5Maw6X?=
- =?us-ascii?Q?jPFnlqBDJmFAIEKcPDGCarZ5+QT1US6ezbX+QTXjlgjhaURbtZfLg7M/FJ6H?=
- =?us-ascii?Q?lYgaqkIpQDI3eHR3DrTQ+nWPp7hZ5fnCR/+8lL3N5uqCokz+GRJoBe4KtcHg?=
- =?us-ascii?Q?CLwOY7ZDGKLgMxdiliILICXW/kQkqQpSMgsZR6Fhi5mqaA5fVfRvFrzGM35u?=
- =?us-ascii?Q?cT+v7VS507EP1ZzEtPNBVxejLODt4QaRkJ1JrsF9mJcC1pYi5o/HnOdZQQDJ?=
- =?us-ascii?Q?b3dDWjJ/gWuD8hfj2eG15pVMbNtGa3dbKp9A3dHQOHm8VGuIoIXQN6EYMczg?=
- =?us-ascii?Q?B/K7dPs6IX9g6EiVD9lO1J9tYGaTYO1bIb7pDgQnkXsdJvIHBNNxw8oZZxQo?=
- =?us-ascii?Q?80ij51NhLozP1n/DoC1WkNdnqWh0J0nnX+TXhRvCBO4qUp5kM475HGVAuv3D?=
- =?us-ascii?Q?cXBn91OYUVJWo6RTfF4f9GU7SDliZjq5IFLJeHpdsarH82DQ50Opubiz1oGi?=
- =?us-ascii?Q?rny8VDmY8j7SUOnDflxPf5hWsP+nG3b4j3bNF0l4LVZf/tzkuvDY?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3895bf05-fb2e-4dff-e91d-08df4f2e9c0d
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:09:31.7958
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cthpR08uxeETYYdyLygXHhw1eS1pufrK3ikac1UhLosBp96NC2V5VVpbCOv0fbL+NpreiokfovoQZ69lnm+LXvet4dSDmi0ZJu0fmxoVn99dhPFSnxHih2X6wimW6OoP
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8152
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:52:03AM -0800, Daniel Byrne wrote:
-> dma_async_device_channel_register() and
-> dma_async_device_channel_unregister() call dma_channel_rebalance()
-> without dma_list_mutex, which the function requires. It clears every
-> slot of the channel table and repopulates it from a walk of the device
-> list, so a concurrent locked rebalance from dmaengine_get() or a device
-> registration interleaves with it. Public channels lose their table
-> entries until the next one, and a device release can delete the entry
-> the unlocked walk is on. The device's channel count is bumped without
-> the mutex on the same path and dropped under it on the other.
->
-> Take the mutex around the two rebalances and the count. Neither caller
-> holds it, and the helpers underneath take and drop it themselves.
->
-> Fixes: e81274cd6b52 ("dmaengine: add support to dynamic register/unregister of channels")
-> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
-> ---
+Hi,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+today the RDMA function of a NIC can only be detached by unloading
+the RDMA driver (iw_cxgb4, mlx5_ib, irdma), which affects all
+adapters, or with a devlink reload of enable_rdma in driverinit
+cmode, which also unregisters the netdev, so its addresses, routes
+and other configuration are lost.
 
-> New in v2.
->
->  drivers/dma/dmaengine.c | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
-> index 85a98aae6a97..49ecbdaf6dbb 100644
-> --- a/drivers/dma/dmaengine.c
-> +++ b/drivers/dma/dmaengine.c
-> @@ -1137,7 +1137,9 @@ static int __dma_async_device_channel_register(struct dma_device *device,
->  		goto err_free_local;
->  	}
->  	chan->client_count = 0;
-> +	mutex_lock(&dma_list_mutex);
->  	device->chancnt++;
-> +	mutex_unlock(&dma_list_mutex);
->
->  	return 0;
->
-> @@ -1159,7 +1161,9 @@ int dma_async_device_channel_register(struct dma_device *device,
->  	if (rc < 0)
->  		return rc;
->
-> +	mutex_lock(&dma_list_mutex);
->  	dma_channel_rebalance();
-> +	mutex_unlock(&dma_list_mutex);
->  	return 0;
->  }
->  EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
-> @@ -1227,7 +1231,9 @@ void dma_async_device_channel_unregister(struct dma_device *device,
->  					 struct dma_chan *chan)
->  {
->  	__dma_async_device_channel_unregister(device, chan);
-> +	mutex_lock(&dma_list_mutex);
->  	dma_channel_rebalance();
-> +	mutex_unlock(&dma_list_mutex);
->  }
->  EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
->
-> --
-> 2.43.0
->
+This series adds the runtime cmode of the generic enable_rdma devlink
+param to cxgb4, mlx5 and ice:
+
+  devlink dev param set pci/0000:03:00.0 name enable_rdma value false cmode runtime
+
+It only unplugs (or plugs again) the RDMA part of the function and
+leaves the netdev alone. This is useful e.g. to run a software RDMA
+provider (siw or rxe) on the same port, or to test how RDMA
+consumers handle a device going away and coming back.
+
+  - cxgb4 gets a devlink instance for adapters with offload support,
+    the param detaches/attaches the RDMA ULD of that adapter (there is
+    one RDMA device for all ports of an adapter). Disabling it is
+    refused while user space applications use the RDMA device, as
+    iw_cxgb4 can't disassociate them.
+
+  - mlx5 adds the runtime cmode next to the existing driverinit one,
+    it unplugs/plugs the RDMA auxiliary device of the function and
+    disables the RoCE state of the NIC vport again, so RoCEv2 packets
+    reach the netdev. It's refused in switchdev/multiport mode and
+    while LAG is active.
+
+  - ice adds the runtime cmode next to the existing driverinit one,
+    unlike setting enable_roce and enable_iwarp to false the selected
+    RDMA protocol is kept and the auxiliary device stays unplugged
+    across resets.
+
+For mlx5 and ice enabling it at runtime requires it to be enabled in
+driverinit cmode, and a reload resets it to the driverinit value.
+
+A related iw_cxgb4 change, which reuses the uld context when attached
+again, is sent separately to linux-rdma.
+
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Testing: the series is part of the kernel of our RDMA test setup since
+v7.4-rc1, currently v7.4-rc4 based, two hosts with Chelsio T520-BT
+(cxgb4/iw_cxgb4), ConnectX (mlx5) and Intel E810 (ice/irdma). Its
+setup scripts use the runtime cmode regularly to detach and attach the
+hardware RDMA of the cxgb4 and mlx5 ports, e.g. to use siw or rxe on
+the same port instead. For ice the off/on cycle was done on the
+v7.4-rc4 based kernel on both PFs, one in RoCEv2 and one in iWARP mode:
+the irdma device went away and came back, the netdev kept its addresses
+and routes, and the RDMA device was usable again (SMB over RDMA with
+RoCEv2, rping with iWARP). On netdev-next/main the series was only
+build tested.
+
+Base: netdev-next/main (02e8a63b4685)
+
+Stefan Metzmacher (3):
+  cxgb4: support the enable_rdma devlink param in runtime cmode
+  net/mlx5: support the enable_rdma devlink param in runtime cmode
+  ice: support the enable_rdma devlink param in runtime cmode
+
+ Documentation/networking/devlink/cxgb4.rst    | 31 +++++++
+ Documentation/networking/devlink/ice.rst      |  7 ++
+ Documentation/networking/devlink/index.rst    |  1 +
+ Documentation/networking/devlink/mlx5.rst     | 11 +++
+ drivers/infiniband/hw/cxgb4/device.c          |  1 +
+ drivers/net/ethernet/chelsio/Kconfig          |  1 +
+ drivers/net/ethernet/chelsio/cxgb4/Makefile   |  2 +-
+ drivers/net/ethernet/chelsio/cxgb4/cxgb4.h    |  7 ++
+ .../ethernet/chelsio/cxgb4/cxgb4_devlink.c    | 93 +++++++++++++++++++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  6 ++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.c    | 74 +++++++++++++++
+ .../net/ethernet/chelsio/cxgb4/cxgb4_uld.h    |  2 +
+ .../net/ethernet/intel/ice/devlink/devlink.c  | 66 ++++++++++++-
+ drivers/net/ethernet/intel/ice/ice.h          |  1 +
+ drivers/net/ethernet/intel/ice/ice_idc.c      |  5 +-
+ drivers/net/ethernet/mellanox/mlx5/core/dev.c | 10 +-
+ .../net/ethernet/mellanox/mlx5/core/devlink.c | 70 +++++++++++++-
+ .../ethernet/mellanox/mlx5/core/mlx5_core.h   |  1 +
+ include/linux/mlx5/driver.h                   |  2 +
+ 19 files changed, 383 insertions(+), 8 deletions(-)
+ create mode 100644 Documentation/networking/devlink/cxgb4.rst
+ create mode 100644 drivers/net/ethernet/chelsio/cxgb4/cxgb4_devlink.c
+
+-- 
+2.43.0
+
