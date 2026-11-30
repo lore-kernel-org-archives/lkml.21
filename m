@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.188.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069361;
-	b=4nG3Lz5ckFCzndsT1YKO4yp4CtLX0K8XYoFQCfUjTj1vSsq0xpsI3+R6qcQDNHgHDfm2
-	 GCS49UZNo5y8gve2szszI1RFB8KqqG/KwdPbhDGf9lP4zjhZdJ6sHJl9dvgnfvCEfv2ff
-	 ZTv0+I6eV4QAVONkBsA3uXG+jEBqNSTUWbOzu4gTctBmMw+Wxuw2XuevyhkuF8XzyDuK+
-	 2XmgjPdVZ7OK21FIYlCUzkQTT8WLsV9yz8cBNDAE+jq+Qsg5mgCnKHLf/8emJzH7sdlvV
-	 NtFI4NA+3YLNh862P7V4o5oajzSOHAZm0zQiPmuq1jBx9OlEY/kEsDmLXAaHzyJ5hIg==
+	t=1796069376;
+	b=v+ko3Eiz/Y3N4hNCaG2OxNJU9Jzmrb4GNU1QUFCLLzsuyuoAmUSNPETiqdqs+72cddmc
+	 96SRgAWAxSu/NnJ5qB47Vmw6wI8lR2S7rI9Zp/VYhaiQCFgvb1lMIGuFPZzT7+Io0VQmR
+	 Kovg+T+NNAhxiV3z5VGMKBmsY4BJm98wRFNzD8ex7DVdsFsJlCgX5xRLbIvawejpo4DMF
+	 oRkSSp49H+VInST2vIgYJVV3/nx9/5gF9+Lvn5/mHcVKfzBrB/o5mUEvuaiTSWQMtaKm6
+	 X+3hnPd/bLSg6q7i4bSIUzJDjmC2sAfOwzGhERZRLT1BjNX5b0lYVVEXrA65d/ZeBQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069376;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer;
-	bh=ALb/jG+qVCgMB8NrnWRonWHBRE5KXqa/tbIFS14gWIo=;
-	b=otWSGgeZ6OWCcSVzccw1YSlx6D6xBkBtJnoBeW0QdMDHoMxLuO8Qjpbuj6kDDzhAHXG3
-	 x8TroUQmg8uAq45CuckcUDP2yKG1U1b1cVqoY9TFw/Q/j1Q+58Tjbj4YUCyZKrV327P4l
-	 pVCSytI5CndT3LgC8CnngMz+s2IWDyLTHgdO/AOePs5uWNTjPoPsGcL3/svYXBOd0p7LK
-	 EVPhtIW+dlGPZ3ch1KtbXRQtFiPWND0Xy/HtOgKDKdo+evXfIlhk8tu+cXY21shSAC9pe
-	 /2N5Kut9nIL9nwlley8w1xfzOrREmXHCa259bn5oiyPLq1nWMaQmZX9rVgPl+YM+LZw==
+	bh=MVoM2bF8lUOmTgIFgx+kpwdJPzhhjYUO0w9bnk3TAhU=;
+	b=T0kVvL1OTlIgIedQvMVc6VkZ7l3GrbvOvAk4rJzuORtADi4OGsN3ixViROLD/LW1pP0k
+	 2wjMPpDiXwHreb69Acq2doqSAkFYQnt0NqAEv/vLMFXGTrrSH/bRgv+qNWDeb6V4FgegU
+	 oNhONz7Km5xjxwPX4W6hUkSx/6ut7LMdxxA5p/KRXj8Cg+Dc/5nh09j9BZe3DTFQVos7X
+	 hNdnyL0X5lxB5LzrQrmesOqxfS1/cx5um0AyNs4ka9CKFBOfDte85PhFja/5ctOj9eRQv
+	 yipv5gEY3r2lSlmVQ9X84324YwFp1ZUAOh9zSUPT14VOMy/k+qwi44R+8J1bgPXfwsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.com;
 	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ObB1VXbx;
-	arc=none smtp.remote-ip=66.163.188.148
-Received: from sonic303-22.consmr.mail.ne1.yahoo.com (sonic303-22.consmr.mail.ne1.yahoo.com [66.163.188.148])
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b="dBov+X6/";
+	arc=none smtp.remote-ip=66.163.187.32
+Received: from sonic308-9.consmr.mail.ne1.yahoo.com (sonic308-9.consmr.mail.ne1.yahoo.com [66.163.187.32])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6557D606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6557D606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C84606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:09:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19C84606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=ObB1VXbx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069359; bh=ALb/jG+qVCgMB8NrnWRonWHBRE5KXqa/tbIFS14gWIo=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=ObB1VXbxfSGA24JOQvGDEIPCU5xDdKsHk706IZS0uomqg/bOqLx48fp6hvpQqNeiUiMpFNQQEBRDyavLsn3lrwYxNuIkm2E+Hj6uRUhQL9AiPDRFvfTlzfhaTb9GvxyfBZOsWUafx7+unqvGKT4vMBXY41Wy3JcyJpfmskZiVcEOg0ZFTlNZai0WQfWJ9CDzjFVHsw57q0ctVKAQqW0N0dYv9i7QS1vCIdlYkjl8uzS3JvFLR3eh7MqypJ8iZR2Vp+FZ3iefeznF57T4COyFKfLpiIRBjngpfEirpEWPmeOHLwhhpyDbGD3huQkIIORMYKC2MNRW8zHAKgPS9wOPiw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069359; bh=h6ZqEnTMRjro3/+Ak/vTHkQR+kLBU/55Hb1HfiWt6/l=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=IoLM0nAMrnx+ysSaZVW8UZNx0eljoPTAd04gv0+haDsvCBTGx7PUxGkCzrArzv4F8snbbm8doHHjy9p0Su1/wBxUP9bres8ryRGWOSoFyY9hT0yDjUL8oPK3sfFKYM6E4Iw7st2XJDcK/VYvfqZhNhFsYLYL4eMpq9CIAbQvVKXP/8YoHW/psdj4y7Fkmk2OMVUgioV2AmBYjz1071LXihU+S7pOxocKfh/tGGsbo/uuNjxCggF4Nm5vJzGSgepz9p8ouiSryNU7pBsAOXZhwBSgMoWobOfuWd3SBg89AUMrVrjJMY/6D/EYxxgew3Zd7u8ovtC6ejULikqCoqznBA==
-X-YMail-OSG: noXshSQVM1lTDLaf_mEGtDN7xkDKagdKhwonvEc.cD2BeBcC4PfwvwMeeOEz8dE
- Hk85q6WOV5UrZMahcnfGeAyax5iEjDakvfOP6DP6xPK2o2Xow6CMFFb2dDkzBc6BUnuRSehRHoY0
- MqGLgUUfZZATWlIgo4_GW8zun8zv2t4.EQC6W1yvE6L.nHKBsPCc6FGaH9GNzr6eNvY0mdwz1gwk
- VDtQ.h6tLDPJBOWJhqhmkyZyz8Cm0DZd.DD46m8DX9KuCcLWhCYi72rXwrHrfQAFpJz3bsGuGqI4
- cnnIKvA.7V0uOk8niZPS7xWgE43YKPD3HOwYlzjThdCuC7jvjoyXTAAyJjpfPy2KekpOejG_VUSn
- .1gOdSROgmZHdVp3.FJLltLkZN9QeIW7Nb_97dYB7cIVb.K_iRRgI1Ilxtz0DFvPbb_HZe0FG0x9
- cHmv8nTHj1kVszvCdIHKimdMLsMQCoOQbILIM5AshlMtU9BYcBOAV3nIVob8.kVjQ7BSXbBCl.EZ
- UoaSIv6e83htn6FvRBkbu.YisEnf2AB57wpFAUlezEiUl5nPKES7yWakpDgK_Br7yNvwcdw37XBl
- BcZXrkqO90gKe99Di6VDG3WzFMpNLq9sJs8upxk4mdQawonI735cF0ZSK8MU2idrqCqqUQyCFov1
- K5KX32TPETPBf6odVdwjvGUdZ2ZRzm6Hh7HmxEOsU6jVTDbUOPu6uwMjGBzyQ5eyhXwfd8tqBxX9
- I2Pu1MhmHYym2Ke8wb6NEW5rhEOJK3aWKQJAKizW4XzFIkU75Fz4YhqGDQfU7v3khcEsw8xisHz2
- b9ieTSnEcNmc16I6Bqas_TCfBqJ9LuEZG4qrIMwb52w98ZQRMSdx1RbWfpgMCUCjOVzJUN7Q9V6q
- HK6AvsTYhCkTyGDEe9HGn6xHLnMRxL74m2IACzL1SVXLTdhrd50BWuHRUVWl1qUWD3NtSF_km1ht
- SpHWDhG9cTZWA9HMBSEjqWZX19iT96tpV0jsRQZadU1UT2aOk5BJ9UF9vBQbaCTBHw_LFyfqoYzQ
- ByWGiXBNUF3EZo28M1_ngCj33mF3PRUDft0GGY.ZzJr2pnhoIhho9iJz_z89Pc7_A325v5F6MQEZ
- 3GR7lsX8ViK.syZfbh56xCxjK0EUBQz2isJ_s8_CWLcyEaV24Uza.okxyOzDNeHjMfPNQESWeU4m
- ISh6wbiloSY79fl_NjQ8qOrrxp2Eq.FbX0Ps.xep24JiGd4skRVUstfmlzRt_askI369rmroHUPW
- ZjUNYCq_5GrJu2bZAVFZRWmmvza6SIZ8DmcVt96UY1nl8CL9kmQdEL0mvVcPUUBJV8TXdr9HQ.VD
- 5iis28LtYrltd0.ZC8cSVT2FZAx.5oJWU.XjulUhzq1Mt4wInUfucZgxz3NJk9.P.oGQFkxXNJTL
- 5DdkZgYWlV7Wh30i.gt5Vv8UJxe7B.6KfbkxHn6EsJ_FjlRHhqsoOcyKormlImUQ9FBbzW4kMUeU
- uQEJimoWmh2AX4ISrSC7Ofrzj0gtcldxpIQgt9LNNmyQRkJVKKRbFihtEzIoIdxQmI8qwij4JDfT
- S1AsmTSBTFpoBJEFnNN3hG8zrAmsz_aVhb13ZDoi_2CMiQ78r3ST5okvc2AGZLl7i7NZzPyAkZsW
- xTS_pmjQfvM5j7quphb813BnmZ5MnKCYaJ8QzS_1as_13nPyhgn3hWqHMar9pTlJD.lLrq7N9nBJ
- JaxawIIaaLk3SYFJIzq412Oe9WKmixvY8ZqnRunS5mFNaJmejAGLaozzgO1z3O4RU4kYWUbWSU6C
- rzFxpwvIny5byGEY33DjzFrCdQfJZ1MlCDIHotkvA284O5.hOLn2oy3jTZ0l0nT47HJyzO4vKlHf
- crEYON8UTvxxRgnvyW0MDFgOnRtQFcvUAeD4ouYvO95a61nKc3seA0wfQmc3AGSOHnKcBXUcrm.F
- _ASizYBYewvqPtBln65Wbq2kDvlFOHSx9HPtczAHU5AK38SOZ0z2p37k3aC17rEtsfsSwuL4GZiz
- 68aWLGOoYVMkZFOJNCksSm9wlM6zxbyLcbLCSQoBOqoJKAVYPa98ldKt1Lu4tFRkKwABtTtaDZuL
- 2fv.zmGxEb8TZtcSBmml1sfWW5XphPRnchpTCXfmLetiOQGPfiHezBCu4uHkheRHt7XH83BXtzrh
- P6hHdbKZMEjRfsfC4mRuLB3wKd4Lu9EfIwoREaLhdcpQK7fzBOdceYpolRbABsC2fdGG0YoHCJef
- 7Tgf33U0w3a0d5TTrLDzl5VxFEmj0Gq5kxgLEuhveJKRsPs6r8w1pATxsEOQSpap0aul2Z55PJDF
- Cr53uSvd4PyeRJcpDxkvmZt1Hq_WQvqHOR3RYSuMW18FuP3k-
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dBov+X6/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069375; bh=MVoM2bF8lUOmTgIFgx+kpwdJPzhhjYUO0w9bnk3TAhU=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=dBov+X6/aFcnjhaPLIq7G1UOBgJjarYb3hR40QQuLs+z7H5WzoBEV6r8fQQOKCBU4nc8R2AoZptN3vwrWkZwgJSBWs8Gg3f/F/tMyo/rs+CeqTiw5CrZWM5ZZdiYJu21hSMJfrXPZFs3SIc9oEiJg2nH1h59waib14+v6G8woDyReMefdxsoeikKDaCyn2cTzeJj72YsJN1BRLWF5gTZK5sSsiwwMb6taCNru5tZGvTGsN6Zr0qO46/4KLEaJ71qvfkNY2i5FfK8N3OrFLv9KFD9BKXiOzl90frLtQ4C3rGkyiBEs0Reglpt3QDO7KNWFVvQDEmsTCEtsPPzqlmIhg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796069375; bh=fRDzko2O4ehcoBo9F77M+QYoMFZMjAAIYCTmsz68CZg=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=RIfgpTnNB1I1e/6WnUiP1QTEuhkxX/3KopZyzjGm5srgs60vaLP+tQiVGlHjnWT95aUf27voI0XM5svS/1BDvlCQC/A7Jl4YlAF7hUMtzx361YdNHBgRTTnIaNhieeBThottnlERmVPT3MFc+QBdxBITb0P1ibMd55VKCp/jR17svdXg5mfqI7UjybqcOlXSqmW6/JBVZkqRnNp9VkajuLxwk8foCn4icZJ2x5ONS5Wdu+6wwd5iSC+lfoj2KvtSA117zTkIRGMbogzLcD4jrLECLnZSC+zPVwuLaRJyaB6J1eaNexIjvcn/arE7K4dGsYYCDhvFCAitbWAL+0PoBQ==
+X-YMail-OSG: bRHG2T8VM1m6iIgJN.2fpi1dilwpZUw.CTy3hVrimqo92Lunx7OwkuCPHqWByb.
+ HqoAIPtpc6gjQHWURn.HR6OEsvPk3UseL7u6_w4GeZZXE5xgnFX_UKddiKTzE2yB32CJOoXbVqOQ
+ yPioYw311pjNGwhEY.bTx3CaAjrncefxvp1ngJbKVkSgDy9XIB4B4_rNlmwTgWEwy0SSYF5wV3by
+ rwUkxjHT7F8krdfWOb4_XjXWHsc0ZKtopyPSiOJF_RUd7cZCtKYSA4TQiMekSgTqEQN5GNi0D3.w
+ 1Vo2wDvPwTF8W2GGdDRvGrKb0z0a9yp_EI6p9Al4nlIbgLaVA75FLid0n.13LhP0eEXrQNNLs8T6
+ jX3MCQF718PueMRMwKG472y2HIGoWg8fDkkP_ng68c6.BdUNUHMIx9OGMuBc3NaPkloviUQivyKx
+ yoJxUX3On60EmOjTJodGmXLd2VlM3UNaKKXxrc9MBYF4ObLWx66cSkFAdfAZwTM7YkrczrgEUJBt
+ OMPsV70Ol9OZxqg1PJndLHJjufzvbAXBChYuwpXI0xtVsqOWDtTWcfuxBERH3RAbtkIJIFqgwAtB
+ zbZ_8k2k6bjcZfzK3K2pNT_omQ8.H_sVaWkaDOnac404zc032UzNMgoe85LsrSilzOwoIny6DwAU
+ kGkf35xmHd9NfeMKXpQiJ_7XUQD7au4tB3HrfRz4wHtVIIh5IEugtRX0HPd.3COrKEd9woHAa7Qs
+ YY5CwThmYTdDn69qGEdv.MSH4ceXTNJ2eQMq5lMGeWDsVry6X1BIGmrtObqIsaJaS6vnTJV570Qd
+ ewGg_8cQyc3whCrchXhHymEylarlcXoEunT9J2WedWsSRXS.8pOy_kSqLegyn60IxHIPO9oLYa2a
+ rIObX_njo3MNzdyyVCEnCRdKDMTyY6Reyt7a6ALqMEtP6wMkUjBu4hPpH358eP1TTgZVFAWBn5b5
+ ZPsbWK1cnBVZ90f2C5YC7MnNbQCU12ctpgaiaQfFLvkD5l_11mQOS5ViQiK4ZvgZNyjRLnt06.o2
+ kiCg9Abg0itu0j2K1kzDHT5hW3g87jmkyWXRg_u6kNyjfXgYWJA1GjligDZMsWhoAT55M85RFUDF
+ 1ybKvAxfAStqEVKi0rU7qCayFlHvIehWsFY5EAnRva3Rsuu33eX8gkPqohqR8qa1Yg9YCKD4uWMa
+ SP2.fXiaL1t0I0FZRGH1PXeeUn4z2zVVLPCBDOPmcGExzvinxv5_X7zE03Ma8rp74fuDtdzp9Sur
+ I_G1tdY.Zxz4GwOWaCj3cNWL61ixJpFjtejumu5cO3sv_wLyuNSsG0XaqlG.STXo7i1TXC8PF8Ek
+ kLI1lcPONQsY.tt3GL0cyFwzh0Q1uO1cExSb_PRZP5CAogn0dRjpnVhUxpfm99JZE3HeWpOFezxj
+ x_ee_hIRFdlVe6SLlRXicKj75z6e.Pl_oj6jAB9wgPHEWKh2RW3wEK8T2rxcp6HRFeewdCglh70W
+ 1uh9Q8U5rN4T380pTfUgaO09.OZqbVRu.kokfdpv2q3IcImFWLpRb7uQQAnb6OYPyQ_7cdCduS7y
+ AXv.b.pv56z0vBrkZziztHuPWWSIaaSVns85Mb4uMjuJJtG14qR4Te1BbkW8naWIoQgvMT4JwnO9
+ n7KNQLQTPGjLXXmczKN9kCId.Iukzf6qII7sC47Lf0vd3EFzcOs7gZYRJ6mrIC88J70QsHCa5Ppc
+ oR3CYObmOUH4BYN_0.t5y8CU9B9Jok8ko0xGVpVAVMhgZxXiEepmOdAg4FkbR1JX.DprGAH6KCcM
+ RQR45eOS75fI7fzlO.rj58kCNMC_PD5NAuF0DMXUu.9Pbpdvxr7tfjqfn6Dy0wf458Bv6GgN2XH9
+ 7JxaTLm_NNIj322l5OKyPDxEMVGEaLL34B26sZSTRM0EAIroApSXJM_BHkHgK.afCiy2ufEDDHmh
+ uHiZnIeLEmQ4vnx3FUHGKoJHhKcZlAKvH6_WjTyTEzJAOymO9_9btax4hJbFarfCJ0iTJk119JQc
+ LqhumNNKjkPrxToIv2949E0Yp.grOc0Je4da8PKE5NIApeq0rqwBq7eDYjYkVSmki4u8H.8xw6.Z
+ PnuGtZbko2ZgrMl3vGtwdwwj8u.UnaWvQ5ZiBK8lMfUeuPiUtN8lSCGDyYs2U5CmvN_jZXKqEytd
+ dXeApHDsod2uWwCqQ3H0wl7m0AW6faLH2pcXJ8_nxtANT1lhRrl7hLn3d2RGLV4fUJT4zhYVhTpr
+ p7K0pMAiaU2yM1dpT.exNoD9Lkv0Cml35Q6GnKN22OkiLubua8CYIzXv8eYOCn8t9e3bp1RdLKzp
+ pfOO9iEiD_LLAFOklIVK0Kslxs.VCvVCm3ht6ENP2.AWWaww-
 X-Sonic-MF: <namiltd@yahoo.com>
-X-Sonic-ID: 71f04ae4-4ef9-4b0d-a02e-9bc2b020b3ab
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.ne1.yahoo.com with HTTP; Mon, 30 Nov 2026 20:09:19 +0000
-Received: by hermes--production-ir2-7c4859dc89-jz229 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID b4f406eaed6b96c4614484b120d769f7;
-          Mon, 30 Nov 2026 20:09:14 +0000 (UTC)
-Message-ID: <e7985915-3646-41af-923f-6de7b3f77457@yahoo.com>
-Date: Mon, 30 Nov 2026 21:09:10 +0100
+X-Sonic-ID: 1352e7a1-c01a-417c-991b-8ae3b527b988
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Mon, 30 Nov 2026 20:09:35 +0000
+Received: by hermes--production-ir2-7c4859dc89-nqpvs (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID c046bd705416f63e2328d0b455f1f25e;
+          Mon, 30 Nov 2026 20:09:33 +0000 (UTC)
+Message-ID: <b000f790-ef55-4bdf-9d8c-71b16f7f22fb@yahoo.com>
+Date: Mon, 30 Nov 2026 21:09:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,8 +85,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH net-next v17 04/15] net: dsa: realtek: rtl8365mb: set speed
- for family D
+Subject: [PATCH net-next v17 05/15] net: dsa: realtek: rtl8365mb: set RGMII
+ mode for family D
 To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
  linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
@@ -102,190 +102,188 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-On family C hardware, forcing a 2.5 Gbps link speed requires relying
-strictly on the HSGMII SerDes configuration block, while forcing a dummy
-1 Gbps value inside the standard digital interface register. Family D
-introduces a dedicated hardware link speed value (5) for 2500M. The speed
-bitfield width has been expanded to 3 bits, splitting the most significant
-bit into a new separate register field (FORCE_SPEED2), which maps directly
-to a distinct per-port digital interface force layout.
+On family D, RGMII on extension interface 1 needs additional pin drive
+and slew controls, the EXT1 RGMII TX clock delay field in EXT_TXC_DLY
+(0x13f9, bits [5:3]) must be cleared, the pin mux in the top-level
+configuration register must be set up, and SerDes 1, which shares the
+pins, must be disabled.
 
-On family D the forced-mode configuration (link, duplex, pause, speed)
-is written to a per-port register at 0x12c0 + port instead of the
-per-extint register. The bit positions of TXPAUSE, RXPAUSE, LINK, DUPLEX
-and the low two speed bits are the same as on family C; the upper speed
-bits go to bits 13:12 (FORCE_SPEED2), so FORCE_EN (bit 12 on family C)
-is not set. A second per-port register at 0x12c8 + port enables the
-forced mode: the vendor RTL8367D API writes 0xFFFF there when the MAC
-is forced and 0 otherwise. This driver always forces the MAC, as on
-family C, so it writes 0xFFFF on every call, including link down.
+Program the EXT1 pin controls explicitly when selecting RGMII instead of
+relying on reset, EEPROM, or bootloader defaults. Set the RG1 DN and DP
+fields to 7 and 5 respectively, as prescribed by the RTL8367D port API,
+while preserving unrelated register fields.
 
-Add the family D implementation as rtl8365mb_d_ext_config_forcemode().
-The shared code reaches it through the ext_config_forcemode pointer in
-struct rtl8365mb_family_info, so it needs no is_d() check.
+The vendor RGMII setup for EXT1 clears the RGMII field of EXT_TXC_DLY
+(0x13f9, bits [5:3]) in addition to programming TXDELAY in RGMXF.
+Do the same so that any non-zero reset or bootloader value in that field
+cannot add an extra TX delay on top of tx-internal-delay-ps, making
+tx-internal-delay-ps the only source of TX delay.
 
-Nothing points to it until the family D info is added together with the
-chip table entry in the last patch. Until then it is not static and is
-declared in rtl8365mb.h, so that the build does not warn about an unused
-function.
+If the internal MAC4 block occupies extension 1, do not advertise RGMII
+for port 7 in phylink_get_caps(), so the configuration is refused before
+any EXT1 register is touched. This mirrors the vendor RTL8367D API, which
+returns an error for RGMII on port 7 when UTP port 4 uses the RGMII
+interface. The driver logs an error naming the conflict. RGMII is the
+only interface of port 7 this driver implements, so port 7 then has no
+supported interface: phylink_create() fails for it, and if it is a CPU
+port the switch does not probe.
 
-Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
-Tested-by: Oleg Gavrilov <gabonpivovich@gmail.com>
+When MAC4 does not own the pins, bind the RGMII/MII pins to MAC7 and
+disable SerDes 1, which shares them. The TX delay field, the pin mux and
+the SerDes 1 disable are all programmed before RGMII is selected, so the
+shared pins are never driven by RGMII and SerDes 1 at the same time.
+
+The family D branch is not reachable until the chip table entry is
+added in the last patch.
+
 Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
 Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/net/dsa/realtek/rtl8365mb.h      |   4 +
- drivers/net/dsa/realtek/rtl8365mb_main.c | 108 +++++++++++++++++++++++
- 2 files changed, 112 insertions(+)
+ drivers/net/dsa/realtek/rtl8365mb_main.c | 103 ++++++++++++++++++++++-
+ 1 file changed, 101 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
-index 390ff0a..a9bf4f2 100644
---- a/drivers/net/dsa/realtek/rtl8365mb.h
-+++ b/drivers/net/dsa/realtek/rtl8365mb.h
-@@ -23,6 +23,10 @@ struct rtl8365mb_family_info {
- const struct rtl8365mb_family_info *
- rtl8365mb_get_family_info(struct realtek_priv *priv);
- 
-+int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+				     bool link, int speed, int duplex,
-+				     bool tx_pause, bool rx_pause);
-+
- static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
- {
- 	return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
 diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-index d124702..5c2e470 100644
+index 5c2e470..e239894 100644
 --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
-@@ -346,6 +346,8 @@
- #define RTL8365MB_PORT_SPEED_10M	0
- #define RTL8365MB_PORT_SPEED_100M	1
- #define RTL8365MB_PORT_SPEED_1000M	2
-+#define RTL8365MB_D_PORT_SPEED_2500M	5
-+#define RTL8365MB_D_PORT_SPEED_MSB_MASK	BIT(2)
+@@ -334,6 +334,12 @@
+ #define   RTL8365MB_SDS_OPTION_ARM_KEY		0x0249
+ #define RTL8365MB_SDS_OPTION_REG		0x13C1
  
- /* External interface force configuration registers 0~2 */
- #define RTL8365MB_C_DIGITAL_INTERFACE_FORCE_REG0		0x1310 /* EXT0 */
-@@ -364,6 +366,26 @@
- #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_DUPLEX_MASK		BIT(2)
- #define   RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK		GENMASK(1, 0)
- 
-+/* bits[13:12]; bit 13 reserved, no defined speed value uses it yet */
-+#define   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_SPEED2_MASK	GENMASK(13, 12)
-+
-+#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_BASE		0x12c0
-+#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG(_port) \
-+		(RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_BASE + (_port))
-+
-+#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_BASE		0x12c8
-+#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_EN(_port) \
-+		(RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_BASE + (_port))
-+
-+/* Per-port force-mode enable. The vendor RTL8367D API
-+ * (dal_rtl8367d_port_macForceLink_set()) treats it as an on/off switch for
-+ * the whole forced configuration: all bits set when the MAC is forced, zero
-+ * when it is not. The meaning of the individual bits is not documented.
-+ * This driver always forces the MAC, as on family C, so all bits are set
-+ * on every call, including link down.
++#define RTL8365MB_D_SDS_MISC_MODE_FIELD_MASK		GENMASK(4, 0)
++/* Shared "disable" encoding for both SDS_MISC's and SDS1_MISC0's
++ * 5-bit mode fields.
 + */
-+#define RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_ALL_MASK	GENMASK(15, 0)
++#define RTL8365MB_D_PORT_SDS_MODE_DISABLE		0x1f
 +
- /* CPU port mask register - controls which ports are treated as CPU ports */
- #define RTL8365MB_CPU_PORT_MASK_REG	0x1219
- #define   RTL8365MB_CPU_PORT_MASK_MASK	RTL8365MB_PORT_MASK
-@@ -1729,6 +1751,92 @@ static int rtl8365mb_c_ext_config_forcemode(struct realtek_priv *priv, int port,
- 	return 0;
- }
+ /* Embedded DW8051 microcontroller control registers. The microcontroller
+  * can run firmware to manage the SerDes link, but this driver keeps it in
+  * reset and disabled: phylink already performs the link management that
+@@ -466,6 +472,31 @@
+ #define   RTL8365MB_PORT_MISC_CFG_VLAN_EGRESS_MODE_MASK		GENMASK(5, 4)
+ #define   RTL8365MB_PORT_MISC_CFG_CONGESTION_SUSTAIN_TIME_MASK	GENMASK(3, 0)
  
-+int rtl8365mb_d_ext_config_forcemode(struct realtek_priv *priv, int port,
-+				     bool link, int speed, int duplex,
-+				     bool tx_pause, bool rx_pause)
-+{
-+	u32 r_tx_pause;
-+	u32 r_rx_pause;
-+	u32 r_duplex;
-+	u32 r_speed;
-+	u32 r_link;
-+	int val;
-+	int ret;
++/* EXT_TXC_DLY holds a 3-bit TX clock delay per external interface, for
++ * RGMII ([2:0] EXT0, [5:3] EXT1, [8:6] EXT2) and separately for GMII.
++ * Only the EXT1 RGMII field is used here, and it is cleared in RGMII
++ * mode so that tx-internal-delay-ps is the only TX delay applied.
++ */
++#define RTL8365MB_D_REG_EXT_TXC_DLY				0x13f9
++#define   RTL8365MB_D_EXT1_RGMII_TX_DLY_MASK			GENMASK(5, 3)
 +
-+	if (!rtl8365mb_get_port_extint(priv, port))
-+		return -ENODEV;
++/* EXT1 pad controls used by the vendor RGMII configuration sequence. */
++#define RTL8365MB_D_REG_CHIP_DEBUG0				0x1303
++#define   RTL8365MB_D_SEL33_EXT1_MASK				BIT(9)
++#define   RTL8365MB_D_DRI_EXT1_RG_MASK				BIT(6)
++#define   RTL8365MB_D_DRI_EXT1_MASK				BIT(4)
++#define   RTL8365MB_D_SLR_EXT1_MASK				BIT(1)
 +
-+	if (link) {
-+		/* Force the link up with the desired configuration */
-+		r_link = 1;
-+		r_rx_pause = rx_pause ? 1 : 0;
-+		r_tx_pause = tx_pause ? 1 : 0;
++#define RTL8365MB_D_REG_CHIP_DEBUG1				0x1304
++#define   RTL8365MB_D_RG1_DN_MASK				GENMASK(14, 12)
++#define   RTL8365MB_D_RG1_DP_MASK				GENMASK(10, 8)
 +
-+		if (speed == SPEED_2500) {
-+			r_speed = RTL8365MB_D_PORT_SPEED_2500M;
-+		} else if (speed == SPEED_1000) {
-+			r_speed = RTL8365MB_PORT_SPEED_1000M;
-+		} else if (speed == SPEED_100) {
-+			r_speed = RTL8365MB_PORT_SPEED_100M;
-+		} else if (speed == SPEED_10) {
-+			r_speed = RTL8365MB_PORT_SPEED_10M;
-+		} else {
-+			dev_err(priv->dev, "unsupported port speed %s\n",
-+				phy_speed_to_str(speed));
-+			return -EINVAL;
-+		}
++#define RTL8365MB_D_REG_TOP_CON0				0x1d70
++#define   RTL8365MB_D_MAC7_SEL_EXT1_MASK			BIT(13)
++#define   RTL8365MB_D_MAC4_SEL_EXT1_MASK			BIT(12)
 +
-+		if (duplex == DUPLEX_FULL) {
-+			r_duplex = 1;
-+		} else if (duplex == DUPLEX_HALF) {
-+			r_duplex = 0;
-+		} else {
-+			dev_err(priv->dev, "unsupported duplex %s\n",
-+				phy_duplex_to_str(duplex));
-+			return -EINVAL;
-+		}
-+	} else {
-+		/* Force the link down and reset any programmed configuration */
-+		r_link = 0;
-+		r_tx_pause = 0;
-+		r_rx_pause = 0;
-+		r_speed = 0;
-+		r_duplex = 0;
++#define RTL8365MB_D_REG_SDS1_MISC0				0x1d78
++
+ /**
+  * enum rtl8365mb_vlan_egress_mode - port VLAN egress mode
+  * @RTL8365MB_VLAN_EGRESS_MODE_ORIGINAL: follow untag mask in VLAN4k table entry
+@@ -1279,6 +1310,54 @@ static int rtl8365mb_ext_config_rgmii(struct realtek_priv *priv, int port,
+ 	if (ret)
+ 		return ret;
+ 
++	if (rtl8365mb_is_d(priv) && extint->id == 1) {
++		ret = regmap_update_bits(priv->map,
++					 RTL8365MB_D_REG_CHIP_DEBUG0,
++					 RTL8365MB_D_SEL33_EXT1_MASK |
++					 RTL8365MB_D_DRI_EXT1_RG_MASK |
++					 RTL8365MB_D_DRI_EXT1_MASK |
++					 RTL8365MB_D_SLR_EXT1_MASK,
++					 RTL8365MB_D_SEL33_EXT1_MASK |
++					 RTL8365MB_D_DRI_EXT1_RG_MASK |
++					 RTL8365MB_D_DRI_EXT1_MASK |
++					 RTL8365MB_D_SLR_EXT1_MASK);
++		if (ret)
++			return ret;
++
++		ret = regmap_update_bits(priv->map,
++					 RTL8365MB_D_REG_CHIP_DEBUG1,
++					 RTL8365MB_D_RG1_DN_MASK |
++					 RTL8365MB_D_RG1_DP_MASK,
++					 FIELD_PREP(RTL8365MB_D_RG1_DN_MASK, 7) |
++					 FIELD_PREP(RTL8365MB_D_RG1_DP_MASK, 5));
++		if (ret)
++			return ret;
++
++		ret = regmap_update_bits(priv->map,
++					 RTL8365MB_D_REG_EXT_TXC_DLY,
++					 RTL8365MB_D_EXT1_RGMII_TX_DLY_MASK, 0);
++		if (ret)
++			return ret;
++
++		/* Bind the RGMII/MII pins to MAC7. MAC4 does not own them:
++		 * RGMII is not advertised otherwise, see
++		 * rtl8365mb_phylink_get_caps().
++		 */
++		ret = regmap_update_bits(priv->map,
++					 RTL8365MB_D_REG_TOP_CON0,
++					 RTL8365MB_D_MAC7_SEL_EXT1_MASK,
++					 RTL8365MB_D_MAC7_SEL_EXT1_MASK);
++		if (ret)
++			return ret;
++
++		ret = regmap_update_bits(priv->map,
++					 RTL8365MB_D_REG_SDS1_MISC0,
++					 RTL8365MB_D_SDS_MISC_MODE_FIELD_MASK,
++					 RTL8365MB_D_PORT_SDS_MODE_DISABLE);
++		if (ret)
++			return ret;
 +	}
 +
-+	val = FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_TXPAUSE_MASK,
-+			 r_tx_pause) |
-+	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_RXPAUSE_MASK,
-+			 r_rx_pause) |
-+	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_LINK_MASK, r_link) |
-+	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_DUPLEX_MASK,
-+			 r_duplex) |
-+	      FIELD_PREP(RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK,
-+			 r_speed &
-+			 RTL8365MB_DIGITAL_INTERFACE_FORCE_SPEED_MASK);
-+
-+	/* Speed is 3 bits on family D: bits[1:0] go into FORCE_SPEED,
-+	 * bit[2] goes into FORCE_SPEED2 (register bit 12); only 2500M
-+	 * sets it. Register bit 13 is reserved.
-+	 */
-+	val |= FIELD_PREP(RTL8365MB_D_DIGITAL_INTERFACE_FORCE_SPEED2_MASK,
-+			  FIELD_GET(RTL8365MB_D_PORT_SPEED_MSB_MASK,
-+				    r_speed));
-+	ret = regmap_write(priv->map,
-+			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG(port),
-+			   val);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_write(priv->map,
-+			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_REG_EN(port),
-+			   RTL8365MB_D_DIGITAL_INTERFACE_FORCE_EN_ALL_MASK);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-+
- static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
- 				       struct phylink_config *config)
- {
+ 	ret = regmap_update_bits(
+ 		priv->map, RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(extint->id),
+ 		RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(extint->id),
+@@ -1844,6 +1923,8 @@ static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
+ 		rtl8365mb_get_port_extint(ds->priv, port);
+ 	struct realtek_priv *priv = ds->priv;
+ 	struct rtl8365mb *mb = priv->chip_data;
++	u32 data;
++	int ret;
+ 
+ 	config->mac_capabilities = MAC_SYM_PAUSE | MAC_ASYM_PAUSE |
+ 				   MAC_10 | MAC_100 | MAC_1000FD;
+@@ -1873,8 +1954,26 @@ static void rtl8365mb_phylink_get_caps(struct dsa_switch *ds, int port,
+ 	 * which remain unimplemented.
+ 	 */
+ 
+-	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_RGMII)
+-		phy_interface_set_rgmii(config->supported_interfaces);
++	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_RGMII) {
++		/* On family D the EXT1 pins are shared with MAC4 (UTP port 4).
++		 * If MAC4 owns them, RGMII on this port cannot work.
++		 */
++		if (rtl8365mb_is_d(priv) && extint->id == 1) {
++			ret = regmap_read(priv->map, RTL8365MB_D_REG_TOP_CON0, &data);
++			if (ret)
++				dev_err(priv->dev,
++					"failed to read TOP_CON0, RGMII on port %d disabled: %pe\n",
++					port, ERR_PTR(ret));
++			else if (data & RTL8365MB_D_MAC4_SEL_EXT1_MASK)
++				dev_err(priv->dev,
++					"port %d: EXT1 is owned by MAC4, RGMII cannot be used\n",
++					port);
++			else
++				phy_interface_set_rgmii(config->supported_interfaces);
++		} else {
++			phy_interface_set_rgmii(config->supported_interfaces);
++		}
++	}
+ 
+ 	if (extint->supported_interfaces & RTL8365MB_PHY_INTERFACE_MODE_SGMII &&
+ 	    mb->sds_supported)
 --
 2.53.0
 
