@@ -1,101 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796008357;
-	b=ZpgEw8JyiLcSEIMZA62g446Fs+mijtyYelb2mpET5lWpzplYkiadIi/0y4Alw4JGlpvy
-	 cFMAkgu4Y0DLDv//pEduW5upTPY+keigTL/LrQWIPZ2+jUHe/BZ28XAK61jkXkJLStisC
-	 Zg55VyXnmbho+ZpX/GY84NV4wJTIrwwNriosbA+cA3RimJzK8rzUr3D9ObdheMWgINdsQ
-	 /dNm8GXuIoxS/BYR1mQJOcYkgwKrYh3GJatFxb9U6aNygBwmtmRkW7zlE1hXlLW9Ol5OM
-	 E4dvIpPjlpPITrDwmlD5QMy4VhcXLaqfcyVptv/7Vud3tA2t4IbjFAA/gBtwICXh6rA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008357;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZprV+ODb7wODHOfFXDlaCYfVxgtoVjleclWnwrHwLqw=;
-	b=Qow0hZB49lfI41Zqn4GTp7URBKLQ9Y+OzuuGFgCf5VnXB7OFLAbRXMZQ5W76zU0fmjhv
-	 TP6Il4TKhVPYwWdX3LU7FQ2sQYjL548COfpzJOTOO79WbJ/WqKMVbeY+w/kFaZo8DAU6R
-	 QQrFYP6W0pw8f/F8Ov3X0UlzZGUPEkdBrI6rC/K5BySEnsdxS6J4S4N9vOqWasOqe+BSn
-	 gws3O/T4VRgDnUM6a1dgw142Umd0wywYF2VJzfs1lFiiWmS6YFddbZcyqcvF3BxD73DOK
-	 5wpTN1AmtD31MX4PEiBM1JPHNo5KuxA6jphXqg3D/58u5tJODhkVU2YhONZRbOjGPUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=c3u+5qmU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.48
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011048.outbound.protection.outlook.com [52.101.57.48])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796008444;
+	b=F4c98gDvP2CFybscVw1PZC4cyZ5JkXWxWMVYr9PpCK547bdrwet+jRNNxhx2E34+33S8
+	 EKgIyvfHims93LsGKcqxdwJinFYxD6V6HDv2jZCXd19aF+HM0fvxDV5w2yEiE0Yup7qFP
+	 eEDjHFYRgx/C+z8jgxWBYK5Nj7Cuek9Qkswn6+UHml3ivcVROPO/Uw1m/nhp4z5sjhA6o
+	 YU51vH7I4RWZpih5uB31Hufrhkxl11Z/pvIsGwHIdFt0QEIXCAyxEV4cTA35wA80zKvLe
+	 M7KruQVW4XuVwQV6EsZpy9EFGnEGJCYDO9mJPK+m9S9qmotnT94LS76MFJPIYIjkweg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008444;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=HiomXUIHLIgD5oc/oZTcKdDwZzCD3pZxBUqQ3H6i+Gk=;
+	b=GIZnM/prGhiO61IsasClAX2mDPzAyhpucqBuGLl8CqX6ZwCET01AvqshK/2Vw7C9DYKk
+	 ddByKDMFsprel2ZkRexI/AUD4gKk33tVibStketcoHfvKwDJMHy0IYKZLCT3LZl3RIB7X
+	 wLqn9mgfGREY0hPs/FHvJrwIWfXyW2lNNA7PFLVqt6KK04KSfQJS3vQaYcedNa3YK3NUi
+	 0k5VobozRvvAmqPgOd0Wlx8leW3Bz1SjJuwQXVP7Kq91ZsFN1yo+yQ9QqtONp/5XJH9Xg
+	 woQZWUX3Uzm5+jmrnAQRBuZ7PlB22TYpnqko3303TqTJUsBo0TBV2pGrrWw4XtLC8GQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Ah00LRgt;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86958606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:12:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86958606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A927606A329;
+	Mon, 30 Nov 2026 03:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A927606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=c3u+5qmU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qjWU9eJSvVZ+PazR9tAptxLfrwR0OIhj4xfItppDGiDrN4SBVoJw8a96yiHj+kgrwCBNfW4kDDFNcPootkWG97MViJ5cbQUZlcCtlGOcSLC4LuKbCMFwNXungFfd7SNeACV9rAsIWN5J4fHs8ynAF1e58bxcJBm8GCfBb923/oeFH5tTKJU3tOi2BMJtiXzfzfO49r+p/r2j02hIBGkq/aepxA62ciMVMMMdd68fQ/NWu0yXoDb4sBCJAqwHbMB1chtlh/clM5rY4Yi1s22jO06j92+S/cVtybHCC9TcxbAYYbF1szVfBQCqqMdqgwDtj3k6xmEwNzEIvcNqDLyqEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZprV+ODb7wODHOfFXDlaCYfVxgtoVjleclWnwrHwLqw=;
- b=HEdXb3jLNgU8VO+WT0mHlakfkLGrjWB8lZ3GLEESxkV0a9b0p87C7K0DSspwCVn/QNAnkxFnMehVdNv8jYloCMJm5ZpOTHeC9dYN75NwsxJC8TrdWryAVEFVOQiYk8fpHPPIB7IXQObqoF/KiwfRvzFxSRHaI7AWuIhwY18+fdC++9saLYsGbkgWERB5BocHQZJFpwsh3MIwZBM/FKVvjbPSxDdVewgU7KUF2vsWV81ivyJ5K89ET+qmv93L3TS8ouxV+1tym+OMl9cww641GHYx9iroIU2wjeExW1BlEzZ1mDGMBiijGpWJVKWRRleVH3ARwqTFg+53rSWEc/FsbQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZprV+ODb7wODHOfFXDlaCYfVxgtoVjleclWnwrHwLqw=;
- b=c3u+5qmUolLD/6sPs/qCAqYGQR2a9SR4a4WZKXDw5s31FM3+eSEi4JfGl/MUH7t3qj/yDxJc1EaC+jWqO3DEm60aWKXXUhSw425rL7LdpTvL4qM+mMMC6iu2CqvAMZk4jqAoTwsiYDG+iqh2qEuYbAKYq/NPIrtI6ZQ8Dt83Tbc=
-Received: from SJ0PR13CA0203.namprd13.prod.outlook.com (2603:10b6:a03:2c3::28)
- by DM4PR12MB6496.namprd12.prod.outlook.com (2603:10b6:8:bd::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 03:12:31 +0000
-Received: from SJ5PEPF000001CD.namprd05.prod.outlook.com
- (2603:10b6:a03:2c3:cafe::25) by SJ0PR13CA0203.outlook.office365.com
- (2603:10b6:a03:2c3::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.9 via Frontend Transport; Mon, 30
- Nov 2026 03:12:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF000001CD.mail.protection.outlook.com (10.167.242.42) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 03:12:30 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 21:12:30 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 29 Nov
- 2026 21:12:29 -0600
-Received: from [10.136.42.27] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Sun, 29 Nov 2026 21:12:26 -0600
-Message-ID: <b4a1de9e-0588-4081-83bd-4b374d284bfd@amd.com>
-Date: Mon, 30 Nov 2026 08:42:20 +0530
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Ah00LRgt
+Received: from killaraus.ideasonboard.com (sp49-96-232-4.msc.dcmisp.ne.jp [49.96.232.4])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CCD226DC;
+	Mon, 30 Nov 2026 04:11:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796008284;
+	bh=XzcyceOA0/q63KxQwY2cdZkFmm6yHzYCLDk9jjXl8f8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Ah00LRgt/ZNzKY/whbF/6qxan5dG7OGdeo8Mxf1LS59tyjTKwQxzrMJnj6Mp2+nV4
+	 wE2LrVy7IYpbeGurbicrzBNx5U1UYrmYFRV+tWbtgmOAYC1iTmWG2Wz7LS1vzuqPbk
+	 Aki/Mqv82i3YDRJjtcRiDgPsxYNcQQWzArbqkTKA=
+Date: Mon, 30 Nov 2026 12:13:52 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Alexander Shiyan <eagle.alexander923@gmail.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 04/18] media: sony-starvis2: Parameterise the
+ configuration to allow for other models
+Message-ID: <20261130031352.GE4286@killaraus.ideasonboard.com>
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-4-b33a1332fdfc@raspberrypi.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,98 +69,471 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/27] x86/shstk: More shadow stack enablement and
- path to IDT support
-To: Dave Hansen <dave.hansen@intel.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
-	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, the arch/x86 maintainers
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>
-CC: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Andrew Cooper
-	<andrew.cooper3@citrix.com>, Kees Cook <kees@kernel.org>, Pawan Gupta
-	<pawan.kumar.gupta@linux.intel.com>
-References: <20261129222953.9124-1-kprateek.nayak@amd.com>
- <15614368-0087-4177-9a1d-249c9f9cfcd1@intel.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <15614368-0087-4177-9a1d-249c9f9cfcd1@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001CD:EE_|DM4PR12MB6496:EE_
-X-MS-Office365-Filtering-Correlation-Id: ea1d8337-29a0-46ae-e425-08df4e8fc558
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|1800799024|23010399003|5023799004|4143699003|11063799006|6133799003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022075727099003|261102123227099003|261022105027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	1mhvq8XIH3/Hmm5xpdCmyv77sT+FjnfS+F6p303w9BeSU07rUtHT+YErFS6evGrACuDDUk5ukLTOX+hjM6V6tEEJxgDTu19hAF720hMKRh7v0OOZ/Y/NgFs9/PQtoUCGb/6MCQNTXDIcouYX3Pgk+IEU+bgz4+td6aoW/ZsJtC+ZpTpVC92pqmifKy9wG37oPQW49cEx0PIX9xfWc5CSH8WLG8V4JOv2Ph6JnInLOrMoOb/FDeKUghsC+25CgxfTU12Y2uo8w+tU3SuOVCJ5TCx/zRkOgQEC/CUPCRnjrKlTTnmf7cpTKRfs8xn9D3YXcqoWW2CMVEhDSg45P2L/vJWemJ18e1RVBEmeC1Y+CeQGqASSebnj6rvfcOQ++wloeAQjACEONq1dLKRumdiPHzOYa4jkPf54NQs4hikVUjAM+WBwSvfy12nFJivX9X8a8fOnN8PrFhvXdnnWUm3NIzaQks9HaG3QikK2Ds2u2T4q20Al7jje34Z8vHWauVTFc/2lnCD+zGvcCdb5HDJaE2EVQfCoTUoJmk+dXajg5dIoj/rEvvJGABJwg6JF2d1jQBBimsqO6SN6f6xUCiBhgM8c9lHxxD3DSsrY/fa4581MuruKUOGrScDCZz3u1hQ7D6gDHUVIhmI7Hfp1ASvT065Zc0Gb4a+4NCc3pOR6kphajZvHD9dG2MUvsMbrHrDHcJ8Hw076giuaAchsBleSTA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022075727099003)(261102123227099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	f1WINGe0BgNF+Gqg0dgeCmnIDv8Q3t//zmFo3HrWRhwkxlcB4iSu4kb0W7ARdyVDVykd7LYDY6AOZHMpSR5VTt3EJ3n8lrYWNp2RJtxL7YBZxB5ZI9LmFUmpfpt/mrVH663ssAymZ5BuCs0WP5FeNg6tVU5S+SfHJmnUWmGW3wa7VJ1mByFl3fN35n7DiGmZ0H0wQpUGwk4+KacaGlpgGEYFlOg+9hgFI2vTHvQvyaIu4fWuC7luGENVlmQpRyyZrn6k90FLX3hxSyq+cPK7AMfbYakF2YTnAZcHIWI5fZ+MSV9L7TakKYStL4ykECcfTK6fThzc4LWO3WLd4M7BU/b231PHYD05Y73QLCxMgMh76xhrg0WjdUzv+bccoCAEgYsvh/9p7MLlvLwpjGig9FW1CC1Bc4r8kiAGEtCKrQLj6PKPN52A8bYpXHtwtkBm
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:12:30.6840
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ea1d8337-29a0-46ae-e425-08df4e8fc558
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001CD.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6496
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261029-media-starvis2-v7-4-b33a1332fdfc@raspberrypi.com>
 
-Hello Dave,
+Hi Dave,
 
-On 11/30/2026 6:02 AM, Dave Hansen wrote:
-> On 11/29/26 14:29, K Prateek Nayak wrote:
->> Disclaimer: A large part of my understanding of shadow stack and some
->> parts of this series are from interactions with AI agents. Please
->> forgive any slop.
+It appears Sakari has merged this series without any reviews. Could you
+please address the comments below as follow-up patches ? Same for
+comments to the other patches in the series, if any.
+
+On Thu, Oct 29, 2026 at 02:18:25PM +0000, Dave Stevenson wrote:
+> Several of the Sony Starvis 2 sensors are identical in the
+> majority of their programming, but differ largely only in the
+> size of pixel array and some timing parameters.
 > 
-> Honestly, I don't think I can even look at a series that comes with a
-> disclaimer like this up front. This doesn't sound like code that you're
-> confident in and proud of putting *your* name on it.
+> Parameterise those parameters in preparation for supporting other
+> variants.
+> 
+> Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> ---
+>  drivers/media/i2c/sony-starvis2.c | 178 ++++++++++++++++++++++++--------------
+>  1 file changed, 114 insertions(+), 64 deletions(-)
+> 
+> diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> index 31aa1ec6ba40..b54e1c68afa0 100644
+> --- a/drivers/media/i2c/sony-starvis2.c
+> +++ b/drivers/media/i2c/sony-starvis2.c
+> @@ -52,17 +52,9 @@
+>  /* Lane Count */
+>  #define STARVIS2_REG_LANEMODE		CCI_REG8(0x3040)
+>  
+> -/*
+> - * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
+> - * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
 
-That disclaimer was carried on based on Boris' suggestion on an earlier
-version. I'm confident enough to sign off on this iteration of code
-which might have a bit of human slop from my side more than AIs - like
-me being unaware of FRED_CONFIG[3] for CALL emulation and how I've
-instead done a ftrace_regs_caller like handling at FRED_EXIT.
+This is an important comment, please restore it.
 
-> Instead of trying to add thousands of lines of potential slop on top of
-> basic functionality, how about we all focus our brainpower and token
-> budgets on getting _some_ kernel shadow stack support in the kernel first?
+> - */
+> -#define IMX678_PIXEL_RATE		594000000
+> -#define IMX678_PIX_PER_CLK		8
+> -
+>  /* VMAX - Frame Length in Lines */
+>  #define STARVIS2_REG_VMAX		CCI_REG24_LE(0x3028)
+>  #define STARVIS2_VMAX_MAX		0xfffff
+> -#define IMX678_VMAX_DEFAULT		2250
+>  
+>  /* HMAX - Line Length in Cycles */
+>  #define STARVIS2_REG_HMAX		CCI_REG16_LE(0x302c)
+> @@ -103,8 +95,6 @@
+>  /* Sensor Identification */
+>  #define STARVIS2_REG_MONOCHROME		CCI_REG8(0x4d18)
+>  #define STARVIS2_TYPE			BIT(0)
+> -#define IMX678_REG_MODULE_ID		CCI_REG16_LE(0x4d1c)
+> -#define IMX678_ID			0x02a6
+>  #define STARVIS2_MODULE_ID_DELAY	80000
+>  
+>  /* Common configuration registers */
+> @@ -137,7 +127,6 @@
+>  #define STARVIS2_TPG_COLORWIDTH_320PIX	2
+>  #define STARVIS2_TPG_COLORWIDTH_640PIX	3
+>  
+> -#define STARVIS2_REG_INTERFACE_SEL	CCI_REG8(0x4e3c)
+>  #define STARVIS2_INTERFACE_2L_4L	0x07
+>  #define STARVIS2_INTERFACE_8L_2x4L	0x7f
+>  
+> @@ -154,32 +143,11 @@
+>  /* Subdev pads */
+>  #define STARVIS2_SOURCE_PAD		0
+>  
+> -/* IMX678 native and active pixel array size. */
+> -static const struct v4l2_rect imx678_native_area = {
+> -	.top = 0,
+> -	.left = 0,
+> -	.width = 3857,
+> -	.height = 2201,
+> -};
+> -
+> -static const struct v4l2_rect imx678_active_area = {
+> -	.top = 20,
+> -	.left = 0,
+> -	.width = 3856,
+> -	.height = 2180,
+> -};
+> -
+>  enum starvis2_type {
+>  	STARVIS2_COLOR = 0,
+>  	STARVIS2_MONOCHROME = 1,
+>  };
+>  
+> -struct starvis2_model_info {
+> -	enum starvis2_type type;
+> -	const u32 *codes;
+> -	unsigned int num_codes;
+> -};
+> -
+>  enum starvis2_lanemode {
+>  	STARVIS2_LANEMODE_2L = 1,
+>  	STARVIS2_LANEMODE_4L = 3,
+> @@ -208,7 +176,7 @@ static const u64 link_freqs[] = {
+>  	[STARVIS2_LINK_FREQ_1188MHZ] = 1188000000,
+>  };
+>  
+> -static const u16 min_hmax_4lane[] = {
+> +static const u16 imx678_min_hmax_4lane[] = {
+>  	[STARVIS2_LINK_FREQ_297MHZ] = 1584,
+>  	[STARVIS2_LINK_FREQ_360MHZ] = 1320,
+>  	[STARVIS2_LINK_FREQ_445MHZ] = 1100,
+> @@ -268,7 +236,7 @@ static const int starvis2_tpg_val[] = {
+>  };
+>  
+>  /* Common configuration */
+> -static const struct cci_reg_sequence common_regs[] = {
+> +static const struct cci_reg_sequence imx678_common_regs[] = {
+>  	{ STARVIS2_REG_THIN_V_EN, 0x00 },
+>  	{ STARVIS2_REG_VCMODE, 0x01 },
+>  	{ CCI_REG8(0x306b), 0x00 },
+> @@ -651,16 +619,76 @@ static const u32 codes_monochrome[] = {
+>  	MEDIA_BUS_FMT_Y12_1X12,
+>  };
+>  
+> +struct starvis2_variant {
+> +	const char *name;
+> +	u32 id_reg;
+> +	u32 id_mask;
+> +	u32 id_value;
+> +	u32 interface_sel_reg;
 
-Ack! I'm all for it. This code came from an internal ask that required
-supervisor shadow stack on linux with a configuration closer to a
-distro config to confirm an observation. In the process, the implementation
-turned presentable enough to warrant a series hence this RFC.
+I suppose two per-variant register addresses are not too bad, as long as
+we don't introduce more later.
 
-If nothing, please consider a version for Patch 5 for your next iteration
-since there is no SERIALIZE on Zen6 and IRET-to-self will #CP.
+> +	struct v4l2_rect native_area;
+> +	struct v4l2_rect active_area;
+> +	u64 pixel_rate;
+> +	unsigned int pix_per_clk;
+> +	const struct cci_reg_sequence *common_regs;
+> +	unsigned int num_common_regs;
+> +	unsigned int vmax_default;
+> +	const u16 *hmax_min;
+> +};
+> +
+> +static const struct starvis2_variant imx678_variant_def = {
+> +	.name = "imx678",
+> +	.id_reg = CCI_REG16_LE(0x4d1c),
+> +	.id_mask = 0x3ff,
 
-Other than that, I'm sure your series will address the bit I've stumbled
-on. Please do keep me in Cc: and I'll be more than happy to test your
-iterations on a Zen6 machine and provide feedback if I run into something
-funny.
+There was no masking in the imx678 driver, why do you introduce one here
+? This should have been a separate commit.
 
-> For instance, should I be spending time on reviewing this? Or should I
-> go spend time on trying to get the FRED-only series in shape to be merged?
+> +	.id_value = 0x2a6,
+> +	.interface_sel_reg = CCI_REG8(0x4e3c),
+> +	.native_area = {
+> +		.top = 0,
+> +		.left = 0,
+> +		.width = 3857,
+> +		.height = 2201,
+> +	},
+> +	.active_area = {
+> +		.top = 20,
+> +		.left = 0,
+> +		.width = 3856,
+> +		.height = 2180,
+> +	},
+> +	.pixel_rate = 594000000,
+> +	.pix_per_clk = 8,
+> +	.common_regs = imx678_common_regs,
+> +	.num_common_regs = ARRAY_SIZE(imx678_common_regs),
+> +	.vmax_default = 2250,
+> +	.hmax_min = imx678_min_hmax_4lane,
+> +};
+> +
+> +struct starvis2_model_info {
+> +	enum starvis2_type type;
+> +	const u32 *codes;
+> +	unsigned int num_codes;
+> +	const struct starvis2_variant *variant;
+> +
+> +	const struct starvis2_model_info *auto_detect_colour;
+> +	const struct starvis2_model_info *auto_detect_mono;
 
-I would suggest glossing over the cover letter once for the account of
-all the sharp edges I stumbled on. If you feel anything is worth
-substance, maybe take a look but otherwise, you can just skip over -
-whatever gets the kernel shadow stack support mainline quicker, I'm
-all for it.
+I don't like this. There is a comment in the match table that states
 
-I did not mean to step over your work and I'm happy to be a fly on
-the wall on this, buzzing occasionally :-)
+ 	/* for non-conforming DTs that rely on runtime check */
+
+We shouldn't extend non-conforming behaviour to new sensors in the
+driver.
+
+> +};
+> +
+>  static const struct starvis2_model_info imx678_aaqr_info = {
+>  	.type = STARVIS2_COLOR,
+>  	.codes = codes_bayer,
+>  	.num_codes = ARRAY_SIZE(codes_bayer),
+> +	.variant = &imx678_variant_def,
+>  };
+>  
+>  static const struct starvis2_model_info imx678_aamr_info = {
+>  	.type = STARVIS2_MONOCHROME,
+>  	.codes = codes_monochrome,
+>  	.num_codes = ARRAY_SIZE(codes_monochrome),
+> +	.variant = &imx678_variant_def,
+> +};
+> +
+> +static const struct starvis2_model_info imx678_autodetect_info = {
+> +	.variant = &imx678_variant_def,
+> +	.auto_detect_colour = &imx678_aaqr_info,
+> +	.auto_detect_mono = &imx678_aamr_info,
+>  };
+>  
+>  static const char * const starvis2_supply_name[] = {
+> @@ -675,6 +703,7 @@ struct starvis2 {
+>  	struct regmap *cci;
+>  
+>  	const struct starvis2_model_info *info;
+> +	const struct starvis2_variant *variant;
+>  
+>  	struct clk *xclk;
+>  	u32 xclk_freq;
+> @@ -771,7 +800,8 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+>  		cci_write(starvis2->cci, STARVIS2_REG_GAIN, ctrl->val, &ret);
+>  		break;
+>  	case V4L2_CID_HBLANK: {
+> -		u32 hmax = (format->width + ctrl->val) / IMX678_PIX_PER_CLK;
+> +		u32 hmax = (format->width + ctrl->val) /
+> +						starvis2->variant->pix_per_clk;
+
+Wrong indentation.
+
+>  
+>  		cci_write(starvis2->cci, STARVIS2_REG_HMAX, hmax, &ret);
+>  		break;
+> @@ -852,18 +882,20 @@ static int starvis2_get_selection(struct v4l2_subdev *sd,
+>  				  struct v4l2_subdev_state *sd_state,
+>  				  struct v4l2_subdev_selection *sel)
+>  {
+> +	struct starvis2 *starvis2 = to_starvis2(sd);
+> +
+>  	switch (sel->target) {
+>  	case V4L2_SEL_TGT_CROP:
+>  		sel->r = *v4l2_subdev_state_get_crop(sd_state, sel->pad);
+>  		return 0;
+>  
+>  	case V4L2_SEL_TGT_NATIVE_SIZE:
+> -		sel->r = imx678_native_area;
+> +		sel->r = starvis2->variant->native_area;
+>  		return 0;
+>  
+>  	case V4L2_SEL_TGT_CROP_DEFAULT:
+>  	case V4L2_SEL_TGT_CROP_BOUNDS:
+> -		sel->r = imx678_active_area;
+> +		sel->r = starvis2->variant->active_area;
+>  		return 0;
+>  	}
+>  
+> @@ -878,12 +910,12 @@ static int starvis2_init_state(struct v4l2_subdev *sd,
+>  	struct v4l2_rect *crop;
+>  
+>  	crop = v4l2_subdev_state_get_crop(state, STARVIS2_SOURCE_PAD);
+> -	*crop = imx678_active_area;
+> +	*crop = starvis2->variant->active_area;
+>  
+>  	format = v4l2_subdev_state_get_format(state, STARVIS2_SOURCE_PAD);
+>  	format->code = starvis2_default_mbus_code(starvis2);
+> -	format->width = imx678_active_area.width;
+> -	format->height = imx678_active_area.height;
+> +	format->width = starvis2->variant->active_area.width;
+> +	format->height = starvis2->variant->active_area.height;
+>  	format->field = V4L2_FIELD_NONE;
+>  	format->colorspace = V4L2_COLORSPACE_RAW;
+>  	format->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+> @@ -897,8 +929,12 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+>  {
+>  	int ret = 0;
+>  
+> -	cci_multi_reg_write(starvis2->cci, common_regs, ARRAY_SIZE(common_regs),
+> -			    &ret);
+> +	if (!starvis2->variant)
+> +		/* Powered on during probe to do detection. Variant unknown. */
+> +		return 0;
+
+Is the common_regs_written logic introduced in patch 01/18 meant to go
+with this ? A separate patch would have been nice.
+
+> +
+> +	cci_multi_reg_write(starvis2->cci, starvis2->variant->common_regs,
+> +			    starvis2->variant->num_common_regs, &ret);
+>  
+>  	cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
+>  		  &ret);
+> @@ -908,8 +944,9 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+>  	cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
+>  		  &ret);
+>  
+> -	cci_write(starvis2->cci, STARVIS2_REG_INTERFACE_SEL,
+> -		  STARVIS2_INTERFACE_2L_4L, &ret);
+> +	if (starvis2->variant->interface_sel_reg)
+> +		cci_write(starvis2->cci, starvis2->variant->interface_sel_reg,
+> +			  STARVIS2_INTERFACE_2L_4L, &ret);
+>  
+>  	if (!ret)
+>  		starvis2->common_regs_written = true;
+> @@ -925,10 +962,10 @@ static int starvis2_program_window(struct starvis2 *starvis2,
+>  	cci_write(starvis2->cci, STARVIS2_REG_ADDMODE, 0x00, &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_WINMODE, 0x04, &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_PIX_HST,
+> -		  crop->left - imx678_active_area.left, &ret);
+> +		  crop->left - starvis2->variant->active_area.left, &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_PIX_HWIDTH, crop->width, &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_PIX_VST,
+> -		  crop->top - imx678_active_area.top, &ret);
+> +		  crop->top - starvis2->variant->active_area.top, &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_PIX_VWIDTH, crop->height, &ret);
+>  	cci_write(starvis2->cci, STARVIS2_REG_ADBIT, 0x01, &ret);
+>  
+> @@ -1082,11 +1119,16 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+>  {
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+>  	const struct starvis2_model_info *info;
+> +	const struct starvis2_variant *variant;
+>  	enum starvis2_type detected;
+>  	int ret = 0;
+>  	u64 val = 0;
+>  
+>  	info = device_get_match_data(&client->dev);
+> +	if (!info)
+> +		return -EINVAL;
+> +
+> +	variant = info->variant;
+>  
+>  	/*
+>  	 * This sensor's ID registers become accessible 80ms after coming out
+> @@ -1095,7 +1137,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+>  	cci_write(starvis2->cci, STARVIS2_REG_MODE_SELECT, 0, &ret);
+>  	fsleep(STARVIS2_MODULE_ID_DELAY);
+>  
+> -	cci_read(starvis2->cci, IMX678_REG_MODULE_ID, &val, &ret);
+> +	cci_read(starvis2->cci, variant->id_reg, &val, &ret);
+>  
+>  	if (ret) {
+>  		dev_err(&client->dev,
+> @@ -1103,9 +1145,10 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+>  		return ret;
+>  	}
+>  
+> -	if (val != IMX678_ID) {
+> -		dev_err(&client->dev,
+> -			"Chip ID mismatch: %x!=%llx\n", IMX678_ID, val);
+> +	val &= variant->id_mask;
+> +	if (val != variant->id_value) {
+> +		dev_err(&client->dev, "Chip ID mismatch: %x!=%llx\n",
+> +			variant->id_value, val);
+>  		return -ENXIO;
+>  	}
+>  
+> @@ -1120,7 +1163,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+>  	detected = val & STARVIS2_TYPE;
+>  
+>  	/* Prefer to use sensor type specified in device tree */
+> -	if (info) {
+> +	if (info->codes) {
+>  		starvis2->info = info;
+>  		if (detected != info->type)
+>  			dev_err(&client->dev,
+> @@ -1129,11 +1172,12 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+>  				info->type == STARVIS2_COLOR ? "color" : "mono");
+>  	} else {
+>  		starvis2->info = detected == STARVIS2_MONOCHROME ?
+> -			       &imx678_aamr_info : &imx678_aaqr_info;
+> +			    info->auto_detect_mono : info->auto_detect_colour;
+>  		dev_info(&client->dev,
+>  			 "sensor type missing in DT; detected %s sensor\n",
+>  			 detected == STARVIS2_MONOCHROME ? "mono" : "color");
+>  	}
+> +	starvis2->variant = starvis2->info->variant;
+
+If starvis2->variant is always equal to starvis2->info->variant you can
+drop the former.
+
+>  
+>  	return 0;
+>  }
+> @@ -1164,7 +1208,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  {
+>  	struct v4l2_ctrl_handler *ctrl_hdlr;
+>  	const u32 hmax_4lane =
+> -			min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
+> +		starvis2->variant->hmax_min[__fls(starvis2->link_freq_bitmap)];
+>  	const u32 lane_scale =
+>  			starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
+>  	struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> @@ -1183,13 +1227,14 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  	if (ret)
+>  		return ret;
+>  
+> -	starvis2->vmax = IMX678_VMAX_DEFAULT;
+> +	starvis2->vmax = starvis2->variant->vmax_default;
+>  	hmax = hmax_4lane * lane_scale;
+>  
+>  	/* PIXEL_RATE is fixed and read-only */
+>  	v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_PIXEL_RATE,
+> -			  IMX678_PIXEL_RATE, IMX678_PIXEL_RATE, 1,
+> -			  IMX678_PIXEL_RATE);
+> +			  starvis2->variant->pixel_rate,
+> +			  starvis2->variant->pixel_rate, 1,
+> +			  starvis2->variant->pixel_rate);
+>  
+>  	/* LINK_FREQ is also read only */
+>  	link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> @@ -1201,23 +1246,25 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+>  	if (link_freq)
+>  		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+>  
+> -	vblank = starvis2->vmax - imx678_active_area.height;
+> -	max_vblank = STARVIS2_VMAX_MAX - imx678_active_area.height;
+> +	vblank = starvis2->vmax - starvis2->variant->active_area.height;
+> +	max_vblank = STARVIS2_VMAX_MAX - starvis2->variant->active_area.height;
+>  	starvis2->vblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+>  					     V4L2_CID_VBLANK, vblank, max_vblank,
+>  					     2, vblank);
+>  
+> -	hblank = hmax * IMX678_PIX_PER_CLK - imx678_active_area.width;
+> -	max_hblank = STARVIS2_HMAX_MAX * IMX678_PIX_PER_CLK -
+> -		     imx678_active_area.width;
+> +	hblank = hmax * starvis2->variant->pix_per_clk -
+> +					starvis2->variant->active_area.width;
+
+Wrong indentation. I wonder where that comes from, as the next line is
+correct.
+
+> +	max_hblank = STARVIS2_HMAX_MAX * starvis2->variant->pix_per_clk -
+> +		     starvis2->variant->active_area.width;
+>  	starvis2->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+>  					     V4L2_CID_HBLANK, hblank, max_hblank,
+> -					     IMX678_PIX_PER_CLK, hblank);
+> +					     starvis2->variant->pix_per_clk,
+> +					     hblank);
+>  
+>  	starvis2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+>  					       V4L2_CID_EXPOSURE,
+>  					       STARVIS2_EXPOSURE_MIN,
+> -					       IMX678_VMAX_DEFAULT -
+> +					       starvis2->variant->vmax_default -
+>  					       STARVIS2_SHR_MIN,
+>  					       STARVIS2_EXPOSURE_STEP,
+>  					       STARVIS2_EXPOSURE_DEFAULT);
+> @@ -1358,6 +1405,9 @@ static int starvis2_probe(struct i2c_client *client)
+>  	if (ret)
+>  		goto error_power_off;
+>  
+> +	v4l2_i2c_subdev_set_name(&starvis2->sd, client, starvis2->variant->name,
+> +				 NULL);
+> +
+>  	pm_runtime_set_active(dev);
+>  	pm_runtime_enable(dev);
+>  
+> @@ -1438,7 +1488,7 @@ static const struct of_device_id starvis2_of_match[] = {
+>  	{ .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
+>  	{ .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
+>  	/* for non-conforming DTs that rely on runtime check */
+> -	{ .compatible = "sony,imx678" },
+> +	{ .compatible = "sony,imx678", .data = &imx678_autodetect_info },
+>  	{ /* sentinel */ }
+>  };
+>  
 
 -- 
-Thanks and Regards,
-Prateek
+Regards,
+
+Laurent Pinchart
