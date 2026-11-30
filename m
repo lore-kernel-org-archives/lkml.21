@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997048;
-	b=HLtUwiWDEF2xZnI66hQbAihkcmwUQtvgwTYTxaDrWolj2n8zjo0V0JRUdVhKMgAvnJns
-	 7rAHdbnuyVODR9DLsdu9MQaVxkJSUlwjxH2I+nxEqG08q/Se9E0qfWWW5YKC4wnxQBzgt
-	 3JhjdVOK/6+4GeDXDyrIzmLcIEbdqBiRk7sgnycqM0TnknV3jlP2u0+V9tGwBcX4G2VYW
-	 /+h0ZI7v3PfN9wHloiPM70rrbagJXZ1e3txJ1bEARI9t8JU3doGRyoCPyGTa1JIjP727W
-	 R8VECn+jCwGvbJ3/AKcDbqaKnm/x+LWui+Bh3QDprz/eLjiaHcO6jW3zcI/+yjOE5lg==
+	t=1795997163;
+	b=2hJmbqgGrovVN2OsE2lwjujvXkQ73Jmdd0ii5y+CUY6+s2WWZA3jGM31ehOwlc3LNkVx
+	 7hoPONUEtRG4n/O/HmYs1z083WBaaghQN1X00TxI+GX5pbQ73l49ulwgUntkBBRFnbMJi
+	 Mc/MN+CPYLuws1GAsnOpqE99Ri1EnbYOMMaTIzC/bX7N7OHydolUpBmJ3LDmoHX+a6a1A
+	 5elpey1tbRJNmKiAPvhsZDs/Srb/hKebduRjQ2Lkhx8WirL1/hafjz9ufEa/6CSkNIrK/
+	 Eo+GGYZmYqwEdY4DRFlSdWRNbppVMkW89HxVNJY53sFU4cOLBYwQGP1qUMdVzoUfTwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997048;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=R6/LTfNEt365bzxmKSd1LKdgy5XKAA6o0tEdfk8G4ZM=;
-	b=EJTL5gavgMVMQDNGuRLrbVD91jDd4VW2YKUPUFmYZglPfq+wcz4p6Ndlnv4uxqbiv15G
-	 M1Np9FGIAXKZ0avoEXxdKUDaHtKjN/cpgGMUmF9C6vH378Xx0UyMdSZoLeSOBEb4t1n0q
-	 7tMi6/OZXiXGZgonCuicwcx6FrjUf2aLrlPCuUNMnyCpUPgi//g/vGqNUE14CudhAvH0h
-	 IdiFjiF5oDOlZaHMBy0KScBfC/FHfnoDkBxNY01ssxHmxHZGJ7oQaYdaFhS2G8y8zRJ+6
-	 B35NDwZxoBuXdjEu1t82NJmiZ2s5kMLCrPm4xiU85hN4SKa4prNcNTI6GvO8DePoyOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997163;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wI/nphfChqFUfcgQe6yg9VfO7wQXOstkZz/X52582kw=;
+	b=FvVfO8HabMi06AmgcqXmTIJswfLwJmfjhUJlsFhQpQ1jJsfeyIjTRESe4he2x9JFNKVz
+	 f6dB2CQHYSz4gsQmo4ozQcoVGx+x3tE6QdPpwXO080cphoA3UEZjE4/2JFzTClnYcnXKK
+	 B2Vms0fgu22tTQ/BfyqvsrxrZDbM22svgIG+umLhXoxEqVBdUvJQvb6ArA65xr/F9nu7u
+	 5ZbvVjfQKvuCjECkfydzlpzTpV9pe+i/QGNdrBqF9CE2j4Yc5X4CKIMZ2Xvysr4BDjY1F
+	 qqRmzxy2itCpAo2IcYjAlYbk3Laz2osselKxJxxntqNcaV+51kRG2Oc27ff9k7oJ5fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hka1QWwA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=k4s2C99j;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269A6606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5725606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5725606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hka1QWwA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C06A71F00898
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 00:04:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997047;
-	bh=R6/LTfNEt365bzxmKSd1LKdgy5XKAA6o0tEdfk8G4ZM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hka1QWwANieKAN0tvy9llcHGSWJ6G5q/uCXIDLSPM4UkYF3H0YONAIgbNeydPlae2
-	 ZDGf0wjEGn+aHrXfs3QgTlDVsWfqbj+N5LtaTQkE/gVlphU4OsqC35Vzb3g08OdB4+
-	 uEHunSVZiiEMBTgF66PjxR6tc9gF2sVQcu84tEahfn1qajoEZ8d2gKHMob3OwL9xfP
-	 9+bem0uN8qyKRrHVr5JeddRl34aj0x8iLaA9S/FdHHSwE+tXuRKmEAaIPoWxCVJMt4
-	 vsFseJ1vOJdK9MWR8v5Z7eeibYOlkGUpAs3viElzP/v44rtPsTdbjPH7ioFQ3qRfJH
-	 gaAG3C76mPoxw==
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso11520527a12.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 16:04:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGW9vyhGJy0gryhy2Yo0CHLHrcxEqqHJaw3rFr2JRaQPFUk1MPc4h0K12QlFnlPbTspZyhaA2zzKsyxwDA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83GR1B8LoMTaWEXEHDgsv1yv4BwPbTomW37Fy6gWTn/c/9cl6a
-	m1uG0Z2mahTg6phOvBeczds2h8qwhZD2pQ4GkpBWWXNEhMjtGCaHc8w1zWwFGs8b5v1zNF33Rqn
-	+50uPKeHDXjPhntb1+VP+hg9LC3UAxwQ=
-X-Received: by 2002:aa7:c0d0:0:b0:6ba:144f:ae43 with SMTP id
- 4fb4d7f45d1cf-6ba37c7b138mr16990168a12.6.1795997046381; Sun, 29 Nov 2026
- 16:04:06 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=k4s2C99j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795997160; x=1796256360;
+	bh=wI/nphfChqFUfcgQe6yg9VfO7wQXOstkZz/X52582kw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=k4s2C99jeR0LclrTZ58AbZTwaMKDP8+dYpJBIj8XTltw0wkVk0KejF/pim4WiJgrb
+	 xzr/ea1lvdK1qGeF9NYUglpM5CAVA01feAfDj2+oyHrGJpBEXcoJr05PuvFfUdz1ol
+	 qUCyXYdr7/KlXoG6CJVP7GgQgy4fkDpdF5p+XxwIkD5FZn93es2HY+dldyBteYwIRC
+	 ay4err+1xgAu/4xGsAvQDJ9lCQPg5ifLzTgNN1ZQElv4P61nB+wmomnlcYSefk66sP
+	 eS9g+KHYKIcm/pd3mZZ4y5Fgn4eLXL4ZhA/yNyXa4IcLNZBdILZXciqnGY6jcZqcSm
+	 MQJS6ZrrEHCDQ==
+Date: Mon, 30 Nov 2026 00:05:55 +0000
+To: linux-bluetooth@vger.kernel.org
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: luiz.dentz@gmail.com, marcel@holtmann.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v15 1/2] Bluetooth: L2CAP: Restrict LE credits to connected CoCs
+Message-ID: <6aff9cb5ebb1f1512734d5ecdac876a2cc0c86bc.1795807576.git.github.filter194@slmail.me>
+In-Reply-To: <6aff9cb5ebb1f1512734d5ecdac876a2cc0c86bc.1795650070.git.github.filter194@slmail.me>
+References: <20261113030556.75484-1-cochcoder@proton.me> <4278a9caf4dc8e949092452c141a5be465ec77e1.1794550328.git.github.filter194@slmail.me> <4278a9caf4dc8e949092452c141a5be465ec77e1.1794617024.git.github.filter194@slmail.me> <9d9d37680044266dbd1d6919b08564026afcd87d.1795528595.git.github.filter194@slmail.me> <6aff9cb5ebb1f1512734d5ecdac876a2cc0c86bc.1795650070.git.github.filter194@slmail.me>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: e302355b56b7776a2b509177fbbfdb08b3b89e60
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,47 +64,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <kernel-exfat-dir-growth-error-v2-002dfcf028dd@gmail.com>
-In-Reply-To: <kernel-exfat-dir-growth-error-v2-002dfcf028dd@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 30 Nov 2026 09:03:54 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_QuFiN_pdLyPr=RPSzcv5p0eZhMjhXi0vRbnW9v+XcPA@mail.gmail.com>
-X-Gm-Features: Aa3M54pdzxodeZmOIJsK1AxmhnQF-PUEPaXruXSzeUE8W_r0jFDgEotLezWMRrY
-Message-ID: <CAKYAXd_QuFiN_pdLyPr=RPSzcv5p0eZhMjhXi0vRbnW9v+XcPA@mail.gmail.com>
-Subject: Re: [PATCH v2] exfat: free directory cluster when zeroing fails
-To: Wesley Atwell <atwellwea@gmail.com>
-Cc: Yuezhang Mo <yuezhang.mo@sony.com>, Sungjong Seo <sj1557.seo@samsung.com>, exfat@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 7:31=E2=80=AFAM Wesley Atwell <atwellwea@gmail.com>=
- wrote:
->
-> When a synchronous exFAT directory needs another cluster,
-> exfat_find_empty_entry() allocates one and zeroes it before linking it
-> into the directory. If the zeroing write fails, the function returns an
-> error but leaves the new cluster allocated. The directory has not grown,
-> so the cluster is unreachable and its space remains unavailable.
->
-> In a QEMU guest on the exFAT dev tree, a tar extraction to a dirsync
-> volume hit a targeted block write error while extending a directory.
-> Tar reported EIO and the new file was absent, but the allocation bitmap
-> showed one extra 4 KiB cluster in use after remount. The default
-> fsck.exfat check and repair both called the volume clean.
->
-> Free only the newly allocated cluster if zeroing fails. Allocation can
-> mark the temporary cluster as a FAT chain before it is linked to the
-> directory, so set its flag to ALLOC_NO_FAT_CHAIN before freeing it.
-> Return EIO as before. With the fix, the failed extraction still reports
-> EIO, but the bitmap returns to its original free-cluster count after
-> remount. The healthy extraction still grows the directory.
->
-> This contribution was developed with AI assistance.
->
-> Fixes: 5f2aa075070c ("exfat: add inode operations")
-> Link: https://lore.kernel.org/all/kernel-7be3083ed7a0fec5-v1.atwellwea@gm=
-ail.com/
-> Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
-Applied it to #dev.
-Thanks!
+Do not let credit indications change fixed channels or complete pending
+connection setup. Validate the channel state and mode before accounting
+credits, checking overflow or invoking its resume callback.
+
+AI assistance: Codex prepared this attribution revision and assisted
+with validation and commit text. Earlier revisions disclosed LLM
+assistance for the credit-state guard.
+
+Fixes: fad5fc89594d ("Bluetooth: Add LE flow control discipline")
+Signed-off-by: Kyle Pepper <cochcoder@proton.me>
+---
+Local validation at mail preparation:
+- GCC/Clang sanitizer models: 134 expected outcomes, plus two
+  preceding-source comparisons.
+- GCC/Clang/ECRED-off W=3D1 objects, sparse and strict CheckPatch pass.
+  Smatch retains two inherited v14 diagnostics.
+- KCSAN and KASAN guest reruns use a separate workqueue prerequisite:
+  work_static() reads work->data through atomic_long_read(). This fixes
+  the preserved strict KCSAN report against queue_work_on(). The
+  prerequisite is outside this two-patch Bluetooth series; the four
+  reviewed Bluetooth files match the submitted source hashes.
+- KCSAN focused: 16/16; no kernel alerts.
+- KCSAN full: 138/142; no kernel alerts. All remaining failures match prese=
+rved v14 failures. One prior timeout now passes.
+- KASAN focused: 16/16; no kernel alerts.
+- KASAN full: 137/142; no kernel alerts. All remaining failures match prese=
+rved v14 failures.
+The private tester waits for old-channel failure dispatch before requiring
+a new request to succeed. The earlier premature-admission test is preserved=
+.
+The isolated checks ran alongside a kernel package build while its
+exclusive trial lock excluded hardware capture; they did not acquire
+that lock or delay the package install handoff. Lock protection was
+checked throughout. The original exact-match comparison rejected the
+improved KCSAN case; its raw FAIL record remains preserved.
+Strict KCSAN, weak-memory checks, lockdep and panic-on-warning remain
+active. The unmodified base still has the preserved KCSAN failure.
+Full validation remains incomplete. No v15 remote CI or hardware/PTS
+result is claimed. Inherited suite failures and Smatch findings remain.
+
+Changes in v15:
+- Keep a security upgrade pending while SMP key distribution runs;
+  complete or fail it when pairing ends (new l2cap_security_recheck()).
+- Treat a latched SMP failure as failing every pending CoC upgrade
+  before the work item marks them.
+- Consume the ECONNREFUSED returned to a deferred reader so it is not
+  reported twice.
+- Reject BT_RCVMTU reconfiguration with EBUSY while a deferred ECRED
+  response is unsent.
+- Restore shared-link pending security and MIC requirements after the
+  last pending upgrade, preserving achieved and surviving requirements;
+  revisit restoration on encryption-only confirmations too.
+- Acquire every distinct sibling's nested lock before batch completion;
+  only the channel already locked by the caller skips acquisition (H1).
+- Consume the whole rejected batch before teardown callbacks can revisit
+  another member and send a duplicate response (H2).
+- Patch 1's code and commit message are unchanged; only its mail version
+  and series revision notes change.
+
+Previous v14 (no cover letter):
+https://lore.kernel.org/linux-bluetooth/6aff9cb5ebb1f1512734d5ecdac876a2cc0=
+c86bc.1795650070.git.github.filter194@slmail.me/
+Previous patch 2:
+https://lore.kernel.org/linux-bluetooth/fc7072a78de49b72d9034349512983d95be=
+4ba1a.1795650070.git.github.filter194@slmail.me/
+
+V15 remote CI has not been run or verified. Local validation and limits
+are recorded separately; these unsigned exports require human review
+and DCO certification before sending.
+
+ net/bluetooth/l2cap_core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 943effc867402e232d4d4c4a93d4b7ba5d376367..8229bddca5df761dd1359b88752=
+e3d5f6d6090cf 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -5469,6 +5469,11 @@ static inline int l2cap_le_credits(struct l2cap_conn=
+ *conn,
+=20
+ =09l2cap_chan_lock(chan);
+=20
++=09if (chan->state !=3D BT_CONNECTED ||
++=09    (chan->mode !=3D L2CAP_MODE_LE_FLOWCTL &&
++=09     chan->mode !=3D L2CAP_MODE_EXT_FLOWCTL))
++=09=09goto unlock;
++
+ =09max_credits =3D LE_FLOWCTL_MAX_CREDITS - chan->tx_credits;
+ =09if (credits > max_credits) {
+ =09=09BT_ERR("LE credits overflow");
+
+base-commit: f57f78086ab54f3b3122fbaeba2c842ba7bb6d00
+
