@@ -1,98 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010491;
-	b=QDLKrvXcH6eRODs8q9NEFwQ/LxVxj9jt/LhidfgzjG2ASsb5Ek1TvgcSU4EDqw12NJ2y
-	 kdYPp+niQUv+zLf/gre3w8XgvqUzR7N4PwjiVMpyQb/rr3NKW9l5s2rLj5+6spX/qD6Zz
-	 o9FqvsfBPPZH1E+u52l73MFGOpwIaRdTHgWJrSKSyKdOIHvg7RnxDt4yJJ8unYw6zW3oG
-	 I6mZqDDDYaBz7YvvG8KGynQaaJFXfWpYOSyWRcWPeHi3d1NXBzzBFEw0y+OETk6tlSk39
-	 GZyX2X6XazAR84iOXjP4KKwt6NTbmcdEelo6FPxNwCwpiXaLGaHa8w/8h30DMAd1T2Q==
+	t=1796010500;
+	b=qfM5KPO22f5Ol16r4Ze6Hbo8NZCtsEGT4K86466CPe/nocRwxX2opFEEL+vIwYLfZW3h
+	 aSp7q4/Op02UIgM6XwyaoFbaLQEfwIlPwSp3wLutW3fSpe8JnM7gpCL9o/FhKT6XAm7rP
+	 5qKxS72DQs/JfRikbvTf3PyKiwxugEx/A6LMLyJbIAy1VNOKHsYFaAucjn7RimC2hYHPp
+	 BbyNU+v3FPMQagfYBrjXYziFLSl9Ys55Fa+vMtousgNQnDDNkvrztQLmQFUEi+pXtnQbp
+	 SHcRbcc+yrOy/+i7odYJ7uU7MoBIL4AtBVlf4EC1BUKOCoocgwh79m7PrpTJVRFwzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010500;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GgI1qJM0gQu9lb6/SFF/sQm7kSnyZh/UVGfvKAr1AfY=;
-	b=iW16+xqg3sRjZsKaKAgG+FZyf8OWXvQwcws8aOQxazEduRwPCoFbbUPTd2T7i+s3MlKb
-	 L1aHHbBukYqQLv/4NZzuoSdKNMLa4fsKaO9/ga7ZQo4rJo+/rl1Yf0m+lOxis2VGnGb2r
-	 y8d0YgZEo80svTYXhtUIjV8ToZqSQb946ofp2rCTTugL7fV1/HVYtavA8/Z6zHC5qKO9L
-	 Luv4J4CKZStYFk+tTSIjyLEPXjkjfUPltDD1d/LzX8oAERl5UwKet21ct9xpQfmW7EH9h
-	 0kvqBLJDS/imIE0smZKp0dOhg/6vXJolZSAfQwCK9zcbxH2Id4eOnwBapSq+xdXJeQQ==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=LHVw51i2WE5jXW+U5dt960l/MiJtxpVtsnQjUtE+9ag=;
+	b=EYXpx69YuCEbMQ+jSkDCmYd/E6aFux78kBcAGCwjvMOEQGiQuVvtEIr+VBglCZu3GxY1
+	 r59+TpBavfsSpKDlfJiZKlHXhar1dF59UvEJz2Sx76Dzs4/2rfAJiCuKQImqxH1PQu3AZ
+	 845jGq10PgNQMACLyN5tZjwcFXU7BbugP0J2ZXjHsl2izZsxU6hC6Fuyln24Ny2VAhEby
+	 QkNUIP5nsuYXzVYHzv8uNtg9ty9PWiNS8mjbG7+gfW1AmpH1hmhjaY7o/7hNGERQC8yjX
+	 o/DzpWjrmu4kf2nIk0rsPgSeVTv7IYJFSZq05gwAqOnc0yTYrucBjGPNxMnlnBbFVcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TcDuhOBR;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jIOC346a;
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5137606A33B
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5137606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67534606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:48:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67534606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TcDuhOBR
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8d2d4cdb478so1130531b3a.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:48:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jIOC346a
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4d07494b0so103956557b3.0
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 19:48:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796010490; x=1796615290; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GgI1qJM0gQu9lb6/SFF/sQm7kSnyZh/UVGfvKAr1AfY=;
-        b=TcDuhOBRcFOscQ8HnFhPPw2PhEk2/alfVxoEEu6OrVmgzh/S+Ph9fWNdX7sJumxYoO
-         rLTwPQb24OU6O+gyspZ7Y7R7wzvonhA8KahZsYXII5y9kaoFWwtc1XMClrj0gWuyuuso
-         WdmVXWd7C+yI6obZPGvKl49Cet42jEvrdC1C0GjBSCph+TiBXzLtGhi2BiojlMVFLiwx
-         LzGMBbHayFH2w2yap647ssNC+/hPsgRydMPwVjUs2w9ZQAvx0m5isPhMQOvDWMtX+uGF
-         O1JE7CPU87X9gfwf7PDv2MQruEASBJvN4dxL1C4KgEcK7dGf/oVnnz1jMOuU6f4/mNq8
-         qeew==
+        d=chrisdown.name; s=google; t=1796010499; x=1796615299; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LHVw51i2WE5jXW+U5dt960l/MiJtxpVtsnQjUtE+9ag=;
+        b=jIOC346amwdeyxRq+cCBH4nHeHooJ3tPyW2MT4TotsNN3fsGwZLxr95xpo/x6TeljG
+         eP8YwofTm5dZFso2LHDcFi6P4wve3gOIjkmxawuNfBAQ6tNAAN5CfJu/TftmKqEveKcS
+         q9emYQIm3kUc2i0rM7Mb44Y+jhsAWNQ7o+lOI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796010490; x=1796615290;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GgI1qJM0gQu9lb6/SFF/sQm7kSnyZh/UVGfvKAr1AfY=;
-        b=Ud+X4IZvSGHZ8G33Ih0AnIOxBbZoDGnHvoJ8AJ0eb3pfS0SOODIe8xwsMyX22scAZ1
-         LMN78/bEFXzm1/pMgyHKQFFkGwUPX9wveGCWXECuULxHiVz0tQeXPvle02DQ+GnQGGEJ
-         L7iL/PojGLiEmJNeVp7GQkjnDgK7Re7oG3T/AzlPZkxpGEVGWaZumxFsYEPYt8OhaJku
-         FUQjCCPHK8QKVlJXzNkllAGk/5THn6KxdtV+u3Pw5i/VrFCHK8PsQ0WmHGgAG3ahJPoq
-         VPnpnkIBPlxAQzSMpzArcAxDEjQxLqxhX0v5Afs9dwydunF3Z4wov/VyQ0w4J4L5+chz
-         nj0A==
-X-Forwarded-Encrypted: i=1; AL+hErF8QAkMJuVwLLayTpTQeos/seQat+M2Qe46wl7iHIDMobK5VPp2WNeEzETgvwOVQbcvtH+2Sr93viZ5tEY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6lV3Yx06aKobteRDKuKEC+aVUciXbxt/ebDJcDS2jk8puQEAN
-	yRx5jOHFh9yDGUo0iHO/eE2FFKEPEtp5Qf5nAfnOmX+e++TFKFn7HIPH
-X-Gm-Gg: AZFdTZc/pAuz/k+Zagt0RNEbSSZU8e3Vrk5mByE3CljHQL0GO7UMcTxfcbuJX+oJBeM
-	dZ63QZHjpzlbOGWsHIwmctPyAiSI318q3S4QSP0rodbbHxCiqCDr5YT0oGEgzIMHnsi1yqyUiJM
-	JZViyehicdZMwkGOi4bWFatN/8i2/oxuSIqpQwLUYADVMElMd6FIpqsMCFPAup6DlFWqJejg1be
-	3bDD6/Rs9MyNHfBOxQVeKW6nCuOBB4RNUZEP0L9grdRn0QhkzLlbUB+B3+Mzu4vMSkIg2dsXS2U
-	9Cup3+9rpSwsULbZjzmvU5rd7vgIkcK3l1RTFvTa58QY3uFcnuNsH82TFpd80NFwjzMhCqYGaJD
-	XmvSNYV5imeFxVdMNKiQyUy+rDOhaGAirKX7Yu6YNz69wslqTeq7jgxGy7LHCTyIJ/nRtZVvy+J
-	C2EFX3eIFX8J3KeTMzuVYA/Mp8+AIspmJw3B8W3BQLuoTJ2yDkQdFkEC5oVgkUQZo8LNhT5mN/a
-	yNQsOCu66vX9mTAcFNV5YdxqsGtDMGZqdm5hIwSi2NsVL64aSsBVNdeR71UphjrD7ub0wB83MdR
-	iOKt2WgHIzIpqElSbM6rQ4p0ocGMJ0feid0wLW7EGQ8pBfFdg95vZTGeoB0DYOycapfaq9L5hPM
-	OG+5FV40=
-X-Received: by 2002:a05:6a00:9283:b0:8b0:5438:86a4 with SMTP id d2e1a72fcca58-8c87bdb534dmr31915268b3a.16.1796010490190;
-        Sun, 29 Nov 2026 19:48:10 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ca64ec4b9esm14602129b3a.24.2026.11.29.19.48.08
+        d=1e100.net; s=20260707; t=1796010499; x=1796615299;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LHVw51i2WE5jXW+U5dt960l/MiJtxpVtsnQjUtE+9ag=;
+        b=Fd7IVHssRSGqRgUtMYU7h5uytv+qwrU04qi6QdYbWvXMbHlPyn24L2x+DgRKnpFr3I
+         zBKeihpJhvTU6Zb4S2cOa/W1/y8X6QNoN+4zNUfUqzS6Gj/sEVYrUzUqaxswKaOvThuw
+         dxIs5w3tr9nXGp06mUNuZw3fhiO7QdVIEjjzkkJvTdJopwRMeNOc/BIgIuoHYKV2iail
+         XwwBcbrXW8D5xYS971Wb2ZKewgbWX995WDdBArPxPHgRN11r4qvniRknLFMJo3EDPFBL
+         vhN57iNUccdH3W0n8V+puprPnv5mKl8F8EFpEvbux57foJmMDQ/gnIc1EujHLiOKHZPj
+         JUOQ==
+X-Forwarded-Encrypted: i=1; AL+hErH8/PFwWWgGDth9M/wGnn8J9eKdw0W0EfeVt3CQ/X+HPPAGbxSX0e+Q6QEc2glOqRxuAW88OqG2tpduMMg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sz/gJxdKyxJsr8jipzoXwvexKL1Wxnq1V5eo0D5fIhlkRL++3
+	hQwakOx+sG+/aAwvlx8XXA5IW9G8/HvxaPsa80CzExizfMc3E/3u+8tpICMZyVb4Kwo=
+X-Gm-Gg: AZFdTZfdAqVeR281X3/7D/FqYL3sk85lyWE9Ba1hp4ljLS/h1+F5ptTPy/RoWraIiOw
+	XbGSUUhNIdIdS6orlTfl3sFmLckfXynQcLRUFtEnUyQi7OHE5NVu8yhQQ1VI+aCWxQzCWZt58xH
+	37DLm0vDEUBZMRl61bzfX4jkwAfxDZ14Y+IR/pby7iYMLu6mJmGFIA28hciT+I+cjLgdDby8tVO
+	4lFUrqUEVnI2paAuGntjqsUzHfHNRuvMCy8ef0XpV/subcIfABNpGRQLJ11qU7tMPDl9vfrFSYz
+	+uDWiB6RypcmlTzFYthUhS2+NDog4t+7kNAhL9s1p1T0I7jrW46g56GOwr/dCDethgiQY0UtVXd
+	BhlXBcNT2UPzDqW7i6rhodrXeKJ0mzmUpKCbAoGC+aRKJDaOQqL7HNXOCx4rSkBqw524buWdj/A
+	HFAlfquLf3wAT5H9iG+fZq0Ny9Nen7z3VhJuim3vldI8k+c2NhL+1xoguBgxMxB1pKSbex6BQLj
+	kIWNdKTBQ9OQZsUEXPcrZmTj4Mj9EGtFu4odOFLwV0zrXK6+ijaq4ZvyfIgbBzJ13wrQVW/JQYj
+	4FryvtH3X0wvoUdZid4DPyx2OQxTrr7oeqhIn2mKa4yO59OZho+yEx0IPFo+o7kXWc1FrgrxJEK
+	MRgmmJvBQE6arNIpuoDbOZuQof66EDw7elS6laZPgPCPsRbCRlRRVhYPMqXXpa0n/xPKH00dDRW
+	xroydetjhUsAvr4gZRH8nQ3FEMneKatJ4neyf2M8DCcVTfCEa1KIUpO7uU+XUKberKKtJjb3tDY
+	gsxvAH7BBu7YEq0+czzM24=
+X-Received: by 2002:a05:690c:3603:b0:8b4:dd8c:8549 with SMTP id 00721157ae682-8b5204ebdccmr100138607b3.28.1796010499402;
+        Sun, 29 Nov 2026 19:48:19 -0800 (PST)
+Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52030df7bsm126908427b3.31.2026.11.29.19.48.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:48:09 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] ASoC: hdmi-codec: Hold the lock while the ELD is updated or read
-Date: Mon, 30 Nov 2026 11:48:00 +0800
-Message-ID: <20261130034800.824934-3-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
-In-Reply-To: <20261130034800.824934-1-rongh7426@gmail.com>
-References: <20261130034800.824934-1-rongh7426@gmail.com>
+        Sun, 29 Nov 2026 19:48:17 -0800 (PST)
+Date: Sun, 29 Nov 2026 19:48:15 -0800
+Message-ID: <cover.1796009856.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH v3 0/3] kernfs: Build paths in linear time with respect to
+	depth
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+    Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+    =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+    Serge Hallyn <serge.hallyn@ubuntu.com>,
+    Ingo Molnar <mingo@redhat.com>,
+    Peter Zijlstra <peterz@infradead.org>,
+    Juri Lelli <juri.lelli@redhat.com>,
+    Vincent Guittot <vincent.guittot@linaro.org>,
+    Dietmar Eggemann <dietmar.eggemann@arm.com>,
+    Steven Rostedt <rostedt@goodmis.org>,
+    Ben Segall <bsegall@google.com>,
+    Mel Gorman <mgorman@suse.de>,
+    Valentin Schneider <vschneid@redhat.com>,
+    K Prateek Nayak <kprateek.nayak@amd.com>,
+    Yonghong Song <yonghong.song@linux.dev>,
+    Alexei Starovoitov <ast@kernel.org>,
+    Daniel Borkmann <daniel@iogearbox.net>,
+    Andrii Nakryiko <andrii@kernel.org>,
+    Eduard Zingerman <eddyz87@gmail.com>,
+    Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+    driver-core@lists.linux.dev,
+    cgroups@vger.kernel.org,
+    bpf@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    kernel-team@meta.com,
+    sashiko-bot@kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,93 +119,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-plugged_cb() rewrites hcp->eld and hcp->eld_parsed without taking
-hcp->lock, while the ELD control, the ELD proc file and hw_params read
-them without it too. Only startup() takes the lock. A reader that runs
-during a hotplug can see a half-copied or half-cleared ELD.
+kernfs_path_from_node() walks back up from the leaf for each name in the
+path, so the work grows with the square of the depth, and reading
+/proc/<pid>/cgroup does that with IRQs off and css_set_lock held.
+Patch 1 builds the path in a single walk instead. As Tejun suggested on
+v1, a path which doesn't fit now returns -E2BIG and keeps its end rather
+than its start, with "..." in front of it. Reads of /proc/<pid>/cgroup,
+and of /proc/<pid>/mountinfo with a cgroup mount rooted at such a path,
+fail again as they did before v6.8, when the name loop stopped reporting
+truncation. Patches 2 and 3 update sched/debug, which added its own
+"..." at the end, and cgroup_iter, which assumed that nothing would be
+left in the buffer.
 
-On a Raspberry Pi 5 (vc4) I toggled the connector between forced off
-and on while reading the ELD control in a loop. In 120 seconds 3 of
-about 266 million reads returned an ELD that was neither the monitor's
-nor all zero: the header copied and the rest still zero, or the first
-16 bytes cleared and the monitor name still there.
+Patches 2 and 3 depend on patch 1. Patch 2 will conflict with tip's
+sched/core, where acf8d1424c1a ("sched/fair: Use
+list_for_each_entry_rcu() in print_cfs_stats()") moves
+SEQ_printf_task_group_path() to kernel/sched/sched.h. The resolution is
+to make the same change to the macro there, since otherwise the path
+gets "..." at both ends.
 
-Take hcp->lock around the ELD update in plugged_cb() and around the
-readers. None of the drivers that call plugged_cb() take a lock that
-startup() also takes under hcp->lock, so this adds no lock inversion.
+v3:
 
-With this patch the same test gave no torn reads in about 255 million
-reads, and repeated playback during hotplug still worked with no hung
-tasks. Tested as an out-of-tree module on 6.18.39.
+- Put "..." at the start of a path which doesn't fit in
+  kernfs_path_from_node() itself, so sched/debug only drops its suffix
+  (Tejun)
+- Have pr_cont_kernfs_path() print what's in the buffer when the path
+  doesn't fit, instead of "(name too long)" (Tejun)
+- Put the opening /* of the comment in cgroup_iter on a line of its own
+  (Sashiko)
 
-The problem was found by the sashiko review bot, and the patch was
-written with the help of an AI coding assistant (Claude). I reproduced
-it, tested it on hardware and reviewed the change.
+v2:
 
-Fixes: 25ce4f2b3593 ("ASoC: hdmi-codec: Get ELD in before reporting plugged event")
-Fixes: 0ecd24a6d8b2 ("ASoC: hdmi-codec: dump ELD through procfs")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-v2: rebased on v2 of patch 1; the unplug path takes the lock only
-    around the memsets and reports the jack after dropping it. Build
-    tested; runtime testing above was on v1.
+- Keep the end of the path and return -E2BIG when it doesn't fit,
+  instead of wrapping around the buffer to keep the start (Tejun)
+- Say which reads now fail when the path doesn't fit
+- Stop walking as soon as the buffer is full
+- Update the kernel-doc for the kernfs_path*() functions to match
+- Add patches to move sched/debug's "..." to the start of a truncated
+  path, and to update the comment in cgroup_iter's fdinfo
+- Add numbers for more realistic depths, and for the effect on fork and
+  exit on other CPUs (Tejun)
+- Say that it's up to the parent to set cgroup.max.depth when delegating
+  a subtree (Tejun)
+- Drop Fixes: and Cc: stable, since this now changes behaviour as well as
+  speed
+- Rebase onto driver-core-next
 
- sound/soc/codecs/hdmi-codec.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+v2: https://lore.kernel.org/r/cover.1795930577.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/au_pnu4s141ylqHD@chrisdown.name
 
-diff --git a/sound/soc/codecs/hdmi-codec.c b/sound/soc/codecs/hdmi-codec.c
-index 7946f61..d3bbca2 100644
---- a/sound/soc/codecs/hdmi-codec.c
-+++ b/sound/soc/codecs/hdmi-codec.c
-@@ -318,6 +318,7 @@ static int hdmi_eld_ctl_get(struct snd_kcontrol *kcontrol,
- 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
- 	struct hdmi_codec_priv *hcp = snd_soc_component_get_drvdata(component);
- 
-+	guard(mutex)(&hcp->lock);
- 	memcpy(ucontrol->value.bytes.data, hcp->eld, sizeof(hcp->eld));
- 
- 	return 0;
-@@ -526,7 +527,8 @@ static int hdmi_codec_fill_codec_params(struct snd_soc_dai *dai,
- 
- 	if (pcm_audio) {
- 		/* Select a channel allocation that matches with ELD and pcm channels */
--		idx = hdmi_codec_get_ch_alloc_table_idx(hcp, channels);
-+		scoped_guard(mutex, &hcp->lock)
-+			idx = hdmi_codec_get_ch_alloc_table_idx(hcp, channels);
- 
- 		if (idx < 0) {
- 			dev_err(dai->dev, "Not able to map channels to speakers (%d)\n",
-@@ -841,6 +843,7 @@ static void print_eld_info(struct snd_info_entry *entry,
- {
- 	struct hdmi_codec_priv *hcp = entry->private_data;
- 
-+	guard(mutex)(&hcp->lock);
- 	snd_print_eld_info(&hcp->eld_parsed, buffer);
- }
- 
-@@ -960,6 +963,7 @@ static void plugged_cb(struct device *dev, bool plugged)
- 
- 	if (plugged) {
- 		if (hcp->hcd.ops->get_eld) {
-+			guard(mutex)(&hcp->lock);
- 			hcp->hcd.ops->get_eld(dev->parent, hcp->hcd.data,
- 					    hcp->eld, sizeof(hcp->eld));
- 			ret = snd_parse_eld(dev, &hcp->eld_parsed,
-@@ -971,8 +975,10 @@ static void plugged_cb(struct device *dev, bool plugged)
- 		}
- 		hdmi_codec_jack_report(hcp, SND_JACK_AVOUT);
- 	} else {
--		memset(hcp->eld, 0, sizeof(hcp->eld));
--		memset(&hcp->eld_parsed, 0, sizeof(hcp->eld_parsed));
-+		scoped_guard(mutex, &hcp->lock) {
-+			memset(hcp->eld, 0, sizeof(hcp->eld));
-+			memset(&hcp->eld_parsed, 0, sizeof(hcp->eld_parsed));
-+		}
- 		hdmi_codec_jack_report(hcp, 0);
- 	}
- }
+Chris Down (3):
+  kernfs: Build paths in linear time with respect to depth
+  sched/debug: Drop the "..." suffix from truncated group paths
+  bpf: Describe cgroup_iter's fdinfo path for paths which don't fit
+
+ fs/kernfs/dir.c          | 83 +++++++++++++++++++++++++---------------
+ include/linux/kernfs.h   |  7 ++--
+ kernel/bpf/cgroup_iter.c |  6 ++-
+ kernel/sched/debug.c     |  8 +---
+ 4 files changed, 63 insertions(+), 41 deletions(-)
+
+
+base-commit: f62fba71a846ebe59423bfd057af023b418935a0
 -- 
-2.51.1.windows.1
+2.56.1
 
