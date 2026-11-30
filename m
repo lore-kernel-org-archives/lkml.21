@@ -1,119 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014359;
-	b=nRyh5rYfTHdQetxIAX4uF4kIEj0jmsbJ0+SEfs3KMVjMouI2mYeCTmluFWtkvMY4ZCZR
-	 7AVlFwrUgZyJBy/WUgD5u+sykgdjJocAjlAuiqKTU4Efiwjs/4KwIFnEuMwk90bwrIIzi
-	 ppGZb9e+LCbZyvGV2yPiNf9s7nGel4lgUfURloXIt9nGm0pwkE5I/ZluXtFTrWPGbHvZ+
-	 doTLLP8uXnfuPJk6GNXJpZcmExy0Y0/26pBlCambBSfEvrXrA9D8ESi02Y1E4F93koR4r
-	 gaUTpq/YcyhNm7XHeR/ErwALGYpOm6aj2J7NV3GtjpfwKtMAdQPomnn/5RG6Phy7Lfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014359;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=C+A3yak9B29OZYy9QsNnokJ+NefW8bqswi1Tc2u5bXQ=;
-	b=n4kjS3fa5XNzKcB1P/4leFn7ZEWmPBq1/q7q/l/+U8TEi1Ibwb/druONQ7VHbggzCnCi
-	 KRAUzeE9IcSSRNB8I/MdQMYzhlXUNcD5/NH6fitOC9gdaP5xfiVxayrKn3KJovnTmPzGI
-	 J3ens6lmwqHcEqAvC1g82PkHRkcdOYuc9ZX199Z7RWqMEmHA43+MBRsJEB+Sb8LwVbm8p
-	 2rl6i9JImPS3uEKQJ5we6QXk7rQyCW2qvrePUpBeg9s16eo6M3WnvnSGGO0dq4U2Puk8O
-	 EvXL/Lp43ZKWMHGSfWR09gMuBlQGAWSaP/1VDuSn3/y4JeB8fgbTG0AXvPg2zOzO2eA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pNOuDLVu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EO0m1NJJ;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796014411;
+	b=u4X+GBSDBHO8C6rVejkuLQFB0r2tnTptNPjjU3x/4bZ+/rKCdtJN+GnmjToFAHnaEZPD
+	 mcjl5i+IVr8gT3Bbda62dmeRqOOxyHGwbBdYQDAaMj+fdB1PJcLnvxudLGNiaeGfobQBd
+	 Dcp0SUbeXpSHyqYqGqMPWM4wyA5AothEhPKghkGcQZewlZ7lML5htLAV3yGMPxO2KQd/G
+	 nD+IOeL4ANr+5+Uvh7EqNO+0SDDTq+Rmt/bme8VHctmHCJFmCdBxyVgnWmowsk0QfnCUI
+	 U80y/2sVFuQZtQgrk3t8BGwXIbxGHe3ANIYVQD+bE+9mWtT+4hJGOUZ2T1bg9qSiJUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014411;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zYoF+e7k2OYrFLvJ/zbp7Rh1yNz+751k+GvqVHQmG4A=;
+	b=2tn8pf0I7YK7GQwuQtybq1a5OGvkDsuAmkJCoKGL2QEiJHcEwzKx6woOmKmsROBVmLWU
+	 qy2lRqSQivL7EA4imkyM0Y79mFkIs7U1aLutMW4DePkcTXu1wPkA0Wwk414guu6e3Zau/
+	 yiSXSfiB2N+NHRgYdK/cT5msl99eDmrrkXkKckfkZ+nwKF6S8sKLQNRFZnZ22NlDdldnY
+	 T95x3i8v4ljBT1BxOwSklFj0FlT74T/LA92O2ZZ4dAbitSqr6wHrRYGUjd1Ym+PIXR9fs
+	 NvzsuQQiVrSdxE1WXCxIzM7ZV7tO04BuvPIo4Lfychbt+aVC04//+wV2frwV07hi6CQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhxf8BJb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F323606A31C;
+	Mon, 30 Nov 2026 04:53:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dhxf8BJb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796014411;
+	b=jrRE8a5VJpc4UXrYX/naLA+woz6DyznNBmhabWpMIpUogPZe9Y1kRQXXAJFII+LjtLca
+	 XJEiLAy8O5929b7SOquXlj+JGo/MhMoLzIBhJ6QrwYYBi4JaURW6bPYQdtgmzTssWYb68
+	 vQ71P1Sn0GdlM68B8n1ThDzYNmaPHnBdakdOeDc3mVF+HiDqKIFQ+dR+J17+esbmJf5MC
+	 oVx1+2qNFmJYveKrcuuTUoeYaZkyugxj3K/aXi7WbbZJpRLqf0zc8vNxt7IiWoxyIYAwL
+	 qNUAht9KdHxp1xCkeF6z9fmtyvMZ9X43baU/1+2z7eG36ZnpSKGfLPmA9L8UvIoG+HQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796014411;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zYoF+e7k2OYrFLvJ/zbp7Rh1yNz+751k+GvqVHQmG4A=;
+	b=vBYWD054ZnhhsyuvFItVCIBaM3l7wcBROE7DRLYvY9LgptlRylqfGnM2VIgn4RMVurpc
+	 4HP9sHeoMW1VHg3kOP45NtV2tfg3P9n5x8KzndvZIULL+SfQbPsWJWCDlspDXINu4wcPe
+	 /tTrnoC8wliGvNuqPmOX5HFz6S8duvsU5S1WK/vfK3OLv8zwUk3GN6/cxE+mhSHVjN5VA
+	 ocENrZX7vLWU05d0mRPuTvXwe22Q+hJkhugo2D74mlpHztBQDJg4uljd/kYI4iLesnySc
+	 ltZV9vOqkIKS8U/wQUjLR1DSRNxGt9nhThmFo8GAMWyagROMqxVf7VX3NMaLfBShaag==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22CB6606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22CB6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pNOuDLVu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EO0m1NJJ
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0kJYo576359
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:52:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=C+A3yak9B29OZYy9QsNnokJ+NefW8bqswi1
-	Tc2u5bXQ=; b=pNOuDLVuhfkmW1XFhQ2xfnQsptGB0c1gvRkOrYuYjcqPatfWC/J
-	vdCIyATQ8lfaC0SP7gR9siBHiuTK5TjRiIepi8LTf2zGxdnygkJ+6ioCfHL+mUZe
-	Fn9ClfEKtxbQ3KQMwzFlHZ0XRpkmI/9bJLCfaUJlTrHM5h1BdN7rgVrpR7lbGVWc
-	n+9NWCXpJBHrFk4OYq9U3XknDoNlwPsbPEf8Y5M5vkYHl0hcS5qT1WTln0LaSH9c
-	4/EjIuXLR96S3S17SFXlK6htlQvFCHTyI1v/pApIuX8EhizQvrME293W7Rfx0x4/
-	P2CYaSXghoOAhO76hyRjAEf7snkdQ8v4cow==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qqemmbh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:52:37 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so8116163a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:52:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796014356; x=1796619156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C+A3yak9B29OZYy9QsNnokJ+NefW8bqswi1Tc2u5bXQ=;
-        b=EO0m1NJJWy5fxZQrHOvWb54WgWSnr3B7O37GarZRT0SW+K+CJ7xJdP0kcSZD7pYaTg
-         aryur4x5PldlxflP88WWDZEuU5PtcYHSmzALE4OM7+MBfxAQWpuCr79bESsVypQRLMeB
-         Y7DSWrqty0U9qZS+YMQvc6GJJ2j0zZ94Z3TdjzjA8vvSnRi/3HQRVeMhBEifj3fVRnay
-         XxX3sKe+vvuXDyFh4TuUCXd/CkdNVB95LMgB5raK1y1P5HoPqJf7pACNb7IpBxhRKl1F
-         DPsmv2JWaqesgcvUcihlZ7F8riyfC7Vf4Pnfgf4pB4UEfKhOoWsaSQpuMmfzeEzv8IkU
-         AXAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796014356; x=1796619156;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C+A3yak9B29OZYy9QsNnokJ+NefW8bqswi1Tc2u5bXQ=;
-        b=kstDZi3A//gqag8ByK/3zTP23yxu5mtjG802L7pEiax5sFCVlN5AUNkgBKhlRHCLq6
-         GHuiAuDBTCI90nXCZycjO6g/KTjU8K/3alq1KBubi/8YdfzaaPMqHO6iw8BS7ES1mDlZ
-         sXy8KIwFcBx8Lx21YYWt3/ByZ67+0J5RnPsGs8JLQE/ggjDvFpo0f9+5tRi5ffHa4emQ
-         zciDuoZo1dCeu6lBJqQaLvRDUzzpwYuVvG/q+pCnNGEeOvbv1h3Va+SvqiGUdHMsv5ku
-         Gkuh+Q+K4kEEPeA9QOT+ZRJcgOXqf1MoKokDA8q3BOhx2OCTZJnUL62LB0+C8axrvLZF
-         gizw==
-X-Forwarded-Encrypted: i=1; AL+hErGHeoErqXm5KPm9YVbzbP6OvzJSpuGLWPtwU1gCBMJmGhcauOOkCye/RDZBo4I62OJqZJjpyltnQ9krQZ8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ztC7HnDhtPspHn43E0YToEebvGQf+5rEQoIOha6notwG7lUnR
-	UAFkIy3FHQdjGAmEnf3PfxUXqG9Z27VQ2hV71Vh7xcK8590JmrAFIav63v4ZJALq4J55Xiu82ps
-	EE7SmGYgz8ZQ181D9b9zMAQr5ersLTWMxcf2BO9iRvAmtbyLrW61F1cYQBzNjrh55wB8=
-X-Gm-Gg: AZFdTZcWT2JxcGUrSbZ4+tSFD8uaQsiqOQzDXAhMKkfG5nyJV39jv98vFIVmVbaW6tB
-	ZXNBspNHSV+XDbZPB35kefj/Mwe7anYEg4hyc5jnfj2k5MlZlEs+9ZafUfiWlEy62oZ41T9fJwV
-	nkVvJnfNmkHyzLqQfv+/warIssaIWmNtbCSNgFO3krZ97x0wVWjfhQz3XIXd8dGwNPg7psHSn9r
-	nYuzSglRoKUzW7guhT3zQu5nsKILcDlkYxCB6Z91BpndFwpWKmhiqkmidSr735ZqR286V6L4uAT
-	YukiMvQ68kJrA+yXaEwG5iXwKmTL75eIZbNx7f75OW4NMUGFE8QxVikKlMla+hTzzPXAcgM4o4Z
-	mziVyjKMHpaRwhwlwe17LAf4v0OfQgWTu9wwbCLntJFNUocHXp1bjngiE39yUl71+t4q3xXlDd8
-	XIfeiZO4E7MdAIfv2c+KQNxhHf0SsbrBYl5hug
-X-Received: by 2002:a17:90b:2e47:b0:3b4:a63:d56d with SMTP id 98e67ed59e1d1-3b41c7e119bmr32607389a91.1.1796014356399;
-        Sun, 29 Nov 2026 20:52:36 -0800 (PST)
-X-Received: by 2002:a17:90b:2e47:b0:3b4:a63:d56d with SMTP id 98e67ed59e1d1-3b41c7e119bmr32607368a91.1.1796014355894;
-        Sun, 29 Nov 2026 20:52:35 -0800 (PST)
-Received: from ap-kernel-sh04-lnx.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm49758276a91.7.2026.11.29.20.52.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:52:35 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>, stable@vger.kernel.org
-Subject: [PATCH] misc: fastrpc: fix use-after-free of fastrpc_user in dma-buf ops
-Date: Mon, 30 Nov 2026 12:52:27 +0800
-Message-ID: <20261130045227.4150363-1-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id D78C31F000C1;
+	Mon, 30 Nov 2026 04:53:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796014411;
+	bh=zYoF+e7k2OYrFLvJ/zbp7Rh1yNz+751k+GvqVHQmG4A=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Dhxf8BJbd4SNZJUVq6q/cZPySs2Wvdj6bnHzoPEMjS0b3Rflzkknu3HnKv43LOywx
+	 V+VsGuIObCHGMm/ul11jtpR8dC3t/epaEYkAd3S67c95Bd9UjFH/zRRPhGagajpleT
+	 yQWoxzDNf4FvJ0JBvWX007D8s+3ZmO7lFSqNSVyIeVGbfEC1MkL04r/gU3xp705iY2
+	 VsomN62UYiChimPAX0cksDQGgEqLQ8ZkbouMek+rmuX3PPrRqEXpcihDTJgSMc+hfh
+	 8ffmC27lPNH0MLXyMWIT9+9FDK0cwn+28LU60QwjqXB0SHt/1gY1H63WDNNGy4or53
+	 dwSTSW2eVTpHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 355954E69E;
+	Mon, 30 Nov 2026 04:53:27 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 22:53:27 -0600
+Subject: [PATCH ath-next] wifi: ath11k: limit number of channels per WMI
+ command
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,143 +83,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: bOC_OTdwH57ETA_D_QCuhj1bngXXEQNK
-X-Authority-Analysis: v=2.4 cv=Uv/2pOwB c=1 sm=1 tr=0 ts=6b0d0115 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=kF0whcv5XOhB4-z-mFgA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-ORIG-GUID: bOC_OTdwH57ETA_D_QCuhj1bngXXEQNK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxOSBTYWx0ZWRfX+pBEzaKXS9mE
- eSop99ThbHbOYs7D+Veksb9Vgl7uLvsq4IpqbcgCwXctEOVlEdNPIvUdDiIO1gOE0nuE2yD6YiL
- Z+2XvAggimCVUK3GE3b9fT5migrtT0+oBSS6iXL9EQS0C5uCxZY0XeFItwVcFevrKd67N4VwH2y
- 6SgblWZCwWX7WaS9CdfhJ0mTGpXe5pkc9FeTVYXIugzc8pdmbAYl5sPv6EvwMGcEslEZYBnOMQI
- 2Ph5d+yaZWjzIKxPzQcLVpMWxLZrjC/Gaj39Xluv6Fjbz9ZuGCl/uWNUVyclDaldagcor5guhhC
- /ENvhfiMawpZi8r4Q9ZIGYdSlRfWq33QrIEhpZJtf0/Tqk3xZO7r6B5PxedVKOMjJBB9yE+Sio5
- seSTCJQxM8muA0ZnYQX4uX0VXIu4+XBsNzSofyJ/roluRN3X6LtsmSqF6+sRdENMpEFJ+bAc8eO
- /aI5209hwJdp672I1DA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxOSBTYWx0ZWRfX7sHjtFTKLS4q
- cASdx4Ex1Nr3giHS8jNno6+wH7LUuse71YS8ibj64UUAFh4FeUCQEdKzUI+b0svFAkNNp8BlXM7
- UdF4PzO03EpA9p+mT3lByX4gYqVOfcQ=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- phishscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300019
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-b4-ath11k-scan-chan-list-limit-v1-1-1da66fe3d94a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAEYBDWsC/yWN2wrCMAyGX2Xk2oDpyqi+injR1ujioUpTZTD27
+ mZ688PHf5pBuQor7LsZKn9E5VkMaNNBHmO5MMrJGNzWDURuh8ljbCPRDTXHgmsI76LN5CENex9
+ SYI598APYyKvyWabfwQGsiIWnBse/o+905dzWfViWL1WOXYaMAAAA
+X-Change-ID: 20261129-b4-ath11k-scan-chan-list-limit-348b8eea3846
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Kalle Valo <kvalo@kernel.org>, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796014406; l=4337;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=Q6OYi3YiDTLObpFRUxlgDW4kDMimBhGXtX50lC+PTCI=;
+ b=KzIcMFVhDOfBzR6EnbhsfjiSq+A8pmGLTEUucjmSLrU2EFstI55Yd/dbhZRRCHmN5U4krScuG
+ J+t5qMNnYq9DHYCN12QO0IBbMBJpn7uJCS/YMX45rtGte2bQc3XB5/N
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-A buffer allocated with FASTRPC_IOCTL_ALLOC_DMA_BUFF is exported as a
-dma-buf that can outlive the fastrpc file it was allocated from, but
-it holds no reference on that file's fastrpc_user. The dma-buf
-release, attach and mmap ops nevertheless dereference buf->fl->cctx
-to strip the SID bits from the DSP address. If the fastrpc fd is
-closed first, e.g. when the remoteproc is stopped, the dma-buf release
-reads freed memory:
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-  Unable to handle kernel NULL pointer dereference at virtual address 00000000000005e9
-  ...
-  Workqueue: events delayed_fput
-  pc : fastrpc_release+0x34/0x70 [fastrpc]
-  lr : dma_buf_release+0x40/0xa0
-  Call trace:
-   fastrpc_release+0x34/0x70 [fastrpc] (P)
-   dma_buf_release+0x40/0xa0
-   dentry_kill+0xec/0x2d4
-   finish_dput+0x1c/0x90
-   dput+0x3c/0x40
-   __fput+0x110/0x2f0
-   delayed_fput+0x4c/0x68
+ath11k_wmi_send_scan_chan_list_cmd() splits the channel list over as
+many WMI_SCAN_CHAN_LIST_CMDID commands as it takes, and sizes them from
+the maximum message length the firmware reports for the WMI service at
+HTC connect. The host sets up the WMI command pipe with 2048-byte
+buffers (CE3 in ath11k_host_ce_config_qcn9074 and in the target CE
+configuration), but QCN9074 firmware can report more than that, and a
+long list then goes out as one command.
 
-Taking a reference on fastrpc_user from the dma-buf would create a
-cycle, as fl->maps can hold the same dma-buf and is only released when
-fastrpc_user is freed. Instead, save the handle returned by
-dma_alloc_coherent() in the buffer and use it in the DMA API calls, so
-that the dma-buf ops no longer need fastrpc_user. Remove
-fastrpc_ipa_to_dma_addr(), which has no users left.
+The list of a single-band radio is short enough for one 2048-byte
+command anyway. A QCN9074 radio whose board data enables 2.4, 5 and
+6 GHz at once has 99 channels in the US, and with the radio's vendor
+WLAN.HK.2.9 build the whole list goes out as one command of 2792 bytes:
 
-The crash was seen once on Nord Ride when stopping the ADSP remoteproc,
-among many test cycles. Whether it happens depends on the dma-buf being
-released after the fastrpc fd and on the freed fastrpc_user having been
-reused.
+  ath11k_pci 0000:01:00.0: wmi no.of chan = 99 len = 2792 pdev_id = 1 num_sends = 0
 
-Fixes: 1d94ce8996d7 ("misc: fastrpc: Add support for new DSP IOVA formatting")
-Cc: stable@vger.kernel.org # v7.0+
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+After that the firmware answers no WMI command again, and nothing can
+be started on the radio. With WLAN.HK.2.7.0.1-01744:
+
+  ath11k_pci 0000:01:00.0: failed to start hw scan: -110
+  ath11k_pci 0000:01:00.0: failed to request fw pdev stats: -110
+  ath11k_pci 0000:01:00.0: Timeout in receiving vdev delete response
+  ath11k_pci 0000:01:00.0: failed to delete vdev 0: -110
+
+The firmware does not crash and MHI stays in mission mode.
+WLAN.HK.2.9.0.1-02146 fails the same way; WLAN.HK.2.5.0.1-01208 runs
+the same radio.
+
+The firmware interface allows 58 channels in one command
+(WMI_MAX_NUM_CHAN_PER_WMI_CMD in fw-api), and ath12k has had that limit
+since commit d518b2d601ac ("wifi: ath12k: limit number of channels per
+WMI command"), for the same kind of hang. Add it to ath11k. The list
+above is then sent as 58 + 41 channels, and on WLAN.HK.2.9.0.1 the
+radio scans all three bands and runs a monitor interface.
+
+The change, this message and the test were written with Claude, an AI
+coding assistant.
+
+Tested-on: QCN9074 hw1.0 PCI WLAN.HK.2.9.0.1-02175-QCAHKSWPL_SILICONZ-2
+
+Fixes: bff621fd113f ("ath11k: Send multiple scan_chan_list messages if required")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/misc/fastrpc.c | 21 +++++++--------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+Found on an Arista C-460 (IPQ9574) running OpenWrt: its QCN9074 scan
+radio, which has 2.4, 5 and 6 GHz in its board data, went silent at
+its first interface start on WLAN.HK.2.7.0.1-01744 and
+WLAN.HK.2.9.0.1-02146, and worked on WLAN.HK.2.5.0.1-01208.
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index be183e55faa1..67a16b2368ba 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -230,6 +230,8 @@ struct fastrpc_buf {
- 	struct device *dev;
- 	void *virt;
- 	dma_addr_t dma_addr;
-+	/* Handle from dma_alloc_coherent(), without the SID bits */
-+	dma_addr_t dma_handle;
- 	u64 size;
- 	/* Lock for dma buf attachments */
- 	struct mutex lock;
-@@ -371,14 +373,6 @@ struct fastrpc_user {
- 	struct kref refcount;
- };
+Tested on that board with Linux 6.18 and ath11k from backports 7.2,
+carrying the same change, on WLAN.HK.2.9.0.1-02175 as published in
+networks on all three bands, and a monitor interface received on 2437,
+5180 and 6135 MHz. The function is the same in ath-next. On ath-next
+the patch is compile-tested only.
+
+linux-firmware: the list went out as 58 + 41 channels, scans found
+---
+ drivers/net/wireless/ath/ath11k/wmi.c | 6 ++----
+ drivers/net/wireless/ath/ath11k/wmi.h | 3 +++
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 82f85df481cbf..543e6b682c043 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -2584,10 +2584,8 @@ int ath11k_wmi_send_scan_chan_list_cmd(struct ath11k *ar,
+ 		max_chan_limit = (wmi->wmi_ab->max_msg_len[ar->pdev_idx] - len) /
+ 			sizeof(*chan_info);
  
--/* Extract SMMU PA from consolidated IOVA */
--static inline dma_addr_t fastrpc_ipa_to_dma_addr(struct fastrpc_channel_ctx *cctx, dma_addr_t iova)
--{
--	if (!cctx->soc_data->sid_pos)
--		return 0;
--	return iova & GENMASK_ULL(cctx->soc_data->sid_pos - 1, 0);
--}
--
+-		if (chan_list->nallchans > max_chan_limit)
+-			num_send_chans = max_chan_limit;
+-		else
+-			num_send_chans = chan_list->nallchans;
++		num_send_chans = min3(chan_list->nallchans, max_chan_limit,
++				      ATH11K_WMI_MAX_NUM_CHAN_PER_CMD);
+ 
+ 		chan_list->nallchans -= num_send_chans;
+ 		len += sizeof(*chan_info) * num_send_chans;
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.h b/drivers/net/wireless/ath/ath11k/wmi.h
+index b2dade0516ac7..b4bdd0cdee610 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.h
++++ b/drivers/net/wireless/ath/ath11k/wmi.h
+@@ -66,6 +66,9 @@ struct wmi_tlv {
+ 
+ #define WMI_APPEND_TO_EXISTING_CHAN_LIST_FLAG 1
+ 
++/* each WMI cmd can hold 58 channel entries at most */
++#define ATH11K_WMI_MAX_NUM_CHAN_PER_CMD	58
++
+ #define MAX_WMI_UTF_LEN 252
+ #define WMI_BA_MODE_BUFFER_SIZE_256  3
  /*
-  * Prepare the consolidated iova to send to DSP by prepending the SID
-  * to smmu PA at the appropriate position
-@@ -482,8 +476,7 @@ static void fastrpc_buf_free(struct fastrpc_buf *buf)
- 	if (!buf)
- 		return;
- 
--	dma_free_coherent(buf->dev, buf->size, buf->virt,
--			  fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr));
-+	dma_free_coherent(buf->dev, buf->size, buf->virt, buf->dma_handle);
- 	kfree(buf);
- }
- 
-@@ -515,6 +508,7 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
- 		return -ENOMEM;
- 	}
- 
-+	buf->dma_handle = buf->dma_addr;
- 	*obuf = buf;
- 
- 	return 0;
-@@ -896,8 +890,7 @@ static int fastrpc_dma_buf_attach(struct dma_buf *dmabuf,
- 		return -ENOMEM;
- 
- 	ret = dma_get_sgtable(buffer->dev, &a->sgt, buffer->virt,
--			      fastrpc_ipa_to_dma_addr(buffer->fl->cctx, buffer->dma_addr),
--			      buffer->size);
-+			      buffer->dma_handle, buffer->size);
- 	if (ret < 0) {
- 		dev_err(buffer->dev, "failed to get scatterlist from DMA API\n");
- 		kfree(a);
-@@ -945,8 +938,8 @@ static int fastrpc_mmap(struct dma_buf *dmabuf,
- 
- 	dma_resv_assert_held(dmabuf->resv);
- 
--	return dma_mmap_coherent(buf->dev, vma, buf->virt,
--				 fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr), size);
-+	return dma_mmap_coherent(buf->dev, vma, buf->virt, buf->dma_handle,
-+				 size);
- }
- 
- static const struct dma_buf_ops fastrpc_dma_buf_ops = {
--- 
-2.43.0
+
+---
+base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
+change-id: 20261129-b4-ath11k-scan-chan-list-limit-348b8eea3846
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
