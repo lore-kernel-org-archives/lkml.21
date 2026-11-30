@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073374;
-	b=Iey7jV3N59E/hEROIznWssBkDOWDovodyrzyBYkTXNq+yJ9ETwn4jxIK8Y57ZNSOAQu+
-	 SPll30F1IuU5nnhUydAxBlzoPzHkYfOZtSkLh2lOMGNx7WiuT8l2p5cUCigF12qn0EyQE
-	 GcLOh6jOdjGP8R2SX1vaS0wCcWhLmdsxr0nwqX9JiA913FwJi+QPY5rn69bNByPxrnF7+
-	 /esb2Rt0y08Pdmsu2jaDm/aPwZEZm0bH0Q4koTJTNp766kGWj32ENelmXN94stBUEp7/b
-	 LgWG+WEh3I2QVo3O/JeqQtXa44ggKtI8VnNM4LcQy1vhmvoOMVHOcS8I2A6Vi+wbESQ==
+	t=1796073531;
+	b=xtg4+5sUBqXVWHS2fIC3rR9bHQFSIFNJqI3prNSgxaMSMftGuRiJ9TYzyq+4NkUDzRDP
+	 GAw1yY3lV8atr/7ADPUzWaNqDAf3LFNNv8WBwgFFdlaDxDUWmB8L91wVl4JWODU6XxU8l
+	 iS28gjNAUdHGbEDjXjSH5riu6CAhSfkqMbBdX4FWXeHtDsApMPrPep5fKQjenoNwHH952
+	 GlYn5DAMtrpA0r/pez4M/3FGO6oAp/UhN2L9aGlRAV6+rsFVZRFz0VjF7W91o9jK+lSpg
+	 yWpUfHO5Ph1Qz3DGhlKkPGQa1q2Qp7uDeFnfGKtB3F0MKDV8hIRswRWv+GkekdBV7oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073374;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:User-Agent:Content-Type:MIME-Version:
-	 Content-Disposition:X-Virus-Scanned;
-	bh=RuFqwkG71bwGv2Os2cWCjyDQuWONOwTPVdAN7jnIcf4=;
-	b=oJitz76iMmmMImjFCopbx5zSRn3vnWsEdQnVuFLTLbyu/slNKXhUyRWgEn1tMH9ZfcKq
-	 +Fhq5D/w7tJ5PRzxnRmQjFkf05Lm46wftK1cEqsxAKUHpBu87hKuU1IYiB9PNc2LJnkS6
-	 7qlgxxavyBSDGJUxSrOA4lAQA3hEMeouv+ZYunzteu+VHmnkM0xYduv1xHIazF0SYQb4f
-	 r7WTuCv3xSi3U0e+4cXUEwoSX69XghYpM7IJVGbrqn2C6ZiBjRkotkUEnb5gAMh05z6BJ
-	 J0aCRw66zYsmVVzUxUyRjxYzxF5pH77LB6kesmaHKgn7lhbBFvzvNgcII44Ve6r105Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073531;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=3V5N9MY//Ghc+ZP1Ii6CKzxfqMjVjbYHULXMsLy3/xg=;
+	b=xPpKdU3ic4pd7GVFuLaLQp4nFRfwCzf0kbxhXESc7lWze3kWsf+P9My3FtA6t1cI/s3/
+	 K0a7n07K/yif41fWaAhZQOI1BR7XwiV8CFVCnVmRs30o/YAlpd1yJad5lKh6CMcnn4hAL
+	 ixOGx6Ml5EHWZN5rOW84wxUxZMrez+BPFmVuTLO9KFP/oZhPDuVOCWWceQaYBhe+TKjtQ
+	 1fw51IRAWrJirT7a1PrSHjUm4wH1CGc8y4tDXsuslCGX6nDs+8sYk5Mc5qDm6yD3btn4m
+	 cDbro+V2t2EgniXmd+yEch0XFSDJcDisZdjXQ44ySW5rStO82DGyKSpFoLuYhWasvFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=PwzOzOxX;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=QOuTrTpn;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1EA606A31A;
-	Mon, 30 Nov 2026 21:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1EA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53155606A320;
+	Mon, 30 Nov 2026 21:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53155606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=PwzOzOxX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:References;
-	bh=RuFqwkG71bwGv2Os2cWCjyDQuWONOwTPVdAN7jnIcf4=; b=PwzOzOxX84sC+0No5qyZKOgkv0
-	Swk3GyF4W30vbdRUbi/dH3WOUi2lhmtLluUGjpFXJRfF/dsZdrpL3qbnYw0GWd4d2yKxdCK4NbP4S
-	3cQvH74oNYfeqr1H4zPBo7rY0btKhHTm0pkbbtuzB9amZPAxdSDVu4m493hja89eH16SL+Hqc9tEE
-	62PXw/NN62EKnqNp2/lOJ9RsPd91UDPBvSIDTfOZP7dVyKwHQ2VIPrZci1PXmqhqVXXJR4RG4VViR
-	29CRi8jaOaiIYKRGCIh0+bbp4iKanUXUt+W6Sv3RTqhCCPMoQu1Qp9pkS/zXdmgCJ1Dn3SczAYldB
-	BgurnScA==;
-Received: from sslproxy02.your-server.de ([78.47.166.47])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xY8jL-000FbJ-0R;
-	Mon, 30 Nov 2026 22:16:11 +0100
-Received: from [192.168.0.31] (helo=mail.your-server.de)
-	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xY8jK-000P8w-16;
-	Mon, 30 Nov 2026 22:16:10 +0100
-Date: Mon, 30 Nov 2026 22:16:10 +0100
-Message-ID: <20261130221610.Horde.eFHjZseA5_cEXfOmVYWbspd@mail.your-server.de>
-From: martin@rfdeck.de
-To: niko3x@proton.me
-Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Luka
- Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 0/2] wifi: rtw88: honour rate, retries
- and bandwidth of injected frames
-In-Reply-To: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=QOuTrTpn
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id A61F54015C;
+	Tue,  1 Dec 2026 08:18:44 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796073524;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=3V5N9MY//Ghc+ZP1Ii6CKzxfqMjVjbYHULXMsLy3/xg=;
+	b=QOuTrTpnqjkl3bAZnQGBfF+UiyCAx/6v95W/YoFyi3CsH9g8GfkEgcrBi2JXHq8vqg5r6a
+	elHNsWEa2af2R3SIcBzvI9TGW++F1sgiqeMAtz4pT29vCIlQTkIfvi1YuW4MCb+557U+H8
+	vRQkB43MdxW7R1Q7DNv4fiTvkK3VURiZRGUXuSZn4BWiHFqoU5bO1vQoHqhagm+Z7KZavq
+	FhjfPBr8rVEqhCLNNro6dsxdiHDCbxJPH4JC586Ivhuk4OYq9eomhbOay2nf+Xbs2TfDqp
+	k9YxMGxZ10yq5MFXdsaCsSx1gAxAaBqEzUEgOMop+rquKN7BkQkqlc4D270aBw==
+Message-ID: <dc39a5fb6768ad667c79f004f3ff505ee12fa760.camel@d-silva.org>
+Subject: Re: [RFC PATCH 00/13] drm/sun4i: Add Allwinner A733 DE3.5 and
+ DW-HDMI 2.0 support
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Jernej =?UTF-8?Q?=C5=A0krabec?= <jernej.skrabec@gmail.com>, Chen-Yu Tsai
+	 <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, Maxime Ripard
+	 <mripard@kernel.org>, Daniel Golle <daniel@makrotopia.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Maarten Lankhorst	 <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,  Neil Armstrong
+ <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, Robert
+ Foss <rfoss@kernel.org>,  Laurent Pinchart
+ <Laurent.pinchart@ideasonboard.com>, Luca Ceresoli
+ <luca.ceresoli@bootlin.com>, 	dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 08:18:44 +1100
+In-Reply-To: <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
+References: <20261130020758.3593663-1-alastair@d-silva.org>
+	 <GqsRZPNfSYSCQ0c3lKWUbQ@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,41 +104,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.6/28197/Mon Nov 30 07:27:54 2026)
 
-Ahmet Zeren <niko3x@proton.me> wrote:
-> Testing the v3 changes on any rtw88 chip is welcome: injected VHT MCS8
-> and MCS9 frames, and the TX status of injected NO_ACK frames to an
-> absent station, which should now be reported as sent.
 
-Tested v3 on the RTL8812AU (rtw88_8812au, USB, firmware 52.14.0,
-Ubuntu 7.0.0-43), injecting unicast to an absent address on channel 36
-at 80 MHz, 50 frames per run, with an MT7921AU receiver. I did not try
-MCS9.
+On Mon, 2026-11-30 at 16:13 +0100, Jernej =C5=A0krabec wrote:
+> Dne ponedeljek, 30. november 2026 ob 03:07:45 Srednjeevropski standardni =
+=C4=8Das je Alastair D'Silva
+> napisal(a):
+> > This RFC series adds Allwinner A733 (sun60i-a733) HDMI display support:
+> > - DE3.5 RCQ DMA commit helper, planes, and mixer support
+> > - TCON TOP1 and TCON TV0 support with runtime PM
+> > - DW-HDMI 2.0 and TOP PHY support with system-control RESCAL calibratio=
+n
+> > - Device tree bindings, SoC pipeline, and board HDMI enablement for
+> > =C2=A0 Xunlong OrangePi 4 Pro, Radxa Cubie A7A, and Radxa Cubie A7Z
+> >=20
+> > I am posting this early as an RFC because Daniel Golle expressed
+> > interest in collaborating on A733 display support, and we want to do
+> > that work in the open. There is no rush for maintainer review while the
+> > existing A733 patch queue clears.
+>=20
+> Stop. Just stop for a moment. This is getting ridiculous, with all the
+> patches you sent in a few days. Some of them v2, with possibly no human
+> reviewer saying any word. This is a good way to become ignored.
+>=20
+> sun4i-drm driver for DE2 and onwards needs architecture fix in order to
+> clear up technical debt accumulated over the years, when we didn't know
+> better.
+>=20
+> Throwing AI task to add support for newer hardware only adds technical
+> debt. It just adds new code while keeping original as-is as much as
+> possible. Such approach just makes spaghetti code which is getting worse
+> and worse.
+>=20
+> I actually have patches prepared, but of course, wide testing needs a lot
+> of time. Every detail have to be checked, on DE2, DE3 and DE33 devices.
+> It's comming close to the end. And of course, it will be splitted into 4
+> series. Main fix is to program registers at the right time, avoiding all
+> glitches which can be triggered in some cases. With that in, you'll see
+> that RCQ support becomes just opmitization, not a requirement.
+>=20
+> When this series become relevant, e.g. when all prerequisite patches are
+> actually merged, my arch fix will be long posted. At that time, you will =
+have to
+> do just minor adjustments and new compatibles.
+>=20
+> Jernej
 
-Patch 1:
-- VHT MCS8 NSS1 now goes out. At 40 MHz every run, with or without a
-   radiotap retry count.
-- At 80 MHz only with a retry count: with --retries 3 the frames arrive
-   as VHT MCS8 NSS1 80 MHz, also with short GI, and most first attempts
-   are among them. Without a retry count, i.e. a retry limit of 0, no
-   frame reached the receiver, although the TX report says retry over
-   for each one.
-- VHT MCS7 NSS2 and MCS8 NSS2 were not seen by this receiver. With v2
-   only the RTL8814AU saw NSS2 frames, and I did not use it this time.
-- Legacy, HT MCS7, VHT MCS7 with short GI, --retries 3 and NO_ACK
-   behave as with v2.
+Ack, my apologies. I only posted (as RFC) because others expressed an inter=
+est
+in it, and I wanted to keep development on-list.
 
-Patch 2 (with a debug print of the CCX status in
-rtw_tx_report_handle()):
-- with NO_ACK: 50 of 50 reports "status 0x80", reported as
-   IEEE80211_TX_STAT_NOACK_TRANSMITTED
-- without NO_ACK: 50 of 50 "status 0x80", reported as failed
-- The TX status frames on the monitor interface still carry TX_FAIL
-   for NO_ACK frames; that is mac80211 without your patch.
+I'm happy to help with the testing, I have the boards with the following
+SoCs on hand:
 
-Tested-by: Martin <martin@rfdeck.de>
+Allwinner H3/DE2.0
+Allwinner H618/DE2.0
+Allwinner H5/DE3.3
+Allwinner A733/DE3.5
 
-Martin
+Cheers,
 
+--=20
+Alastair D'Silva
+>=20
