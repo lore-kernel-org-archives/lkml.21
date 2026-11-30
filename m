@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072905;
-	b=nMzhuwWPuKpqMlO/lzqm4QsED12mMeCzpKXm9TMXFAo0GODUCU0LJ7LCYCeSGA5qtBqD
-	 DHIpsmVYBFV1MXI8kD6njoV3vpyzZtHtM7EDadobHWw7lFEbad81D1ktltxWLwQGl4+3+
-	 sQRs4a+uvP9uWdhPsmK6x3Bjl5N41wBbeD9Ux1sYgjMzB6TdFfG6lcKCSCNpi3fYLRI+W
-	 6AZymxePq8L6quwr7ctC7sWIBcz7M4sFEPdFLbrY/2kK5zTA8f6jPa+5CkxaopLVE1W0h
-	 BkNL8lJebA0ACIY/Y8n+Zs5elju9igC9JAt4BXcywnDtbu+w5zy8s+Lagm0EPoltyQg==
+	t=1796072926;
+	b=Y6CbA0W9iLc1JldNKqUxo+OHyyztN8+vC0haXZHXOocBxuKnM+bKfpew4j9nZW1od3WS
+	 HU5Payiak7OCpTdNP1mzAGrkqI1sg9KJiQT0Vx1oGbnApISimA6fg0HAEdyMJxv7QXXPI
+	 +O4zx67rUQoCTFJe3Xpysqh0k0Wu9saIXQIXjMXUyUkzaoti/pH8DlWDIvsdFGNx7P74x
+	 VL/+obajvivgWn4XpgIvRaL7c+Kpifk7y1uxzAf5Bwyv3W0ACfk3EcdbNpWojWXMSwUme
+	 aT0AQSC5Gw2qNjoY12v61Dx8RU0f63aPUsLE9nb3WSBFDwNNp+yI1Lf3cenqb9nM5Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072905;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MaByMDG2oogxGufg6qT24za1ZlmeJbs1i8At/CrdIQI=;
-	b=XrGOle+gX5ziMgFsdnay3Grabj2gKj+TegashMqIy11W2lVBjm0Yau6xYJmHqxsamiA2
-	 s7Unia075cmzPX5CCZ9aXXNPOLt029/2fKlaQUnNEQ3N8mzDIBE7P3ox+DcROuT7bmdNT
-	 zD/J8BKlzQj26fRz7dCVUqwIzGVO5+g1hrcv/jAQa2NhLgJc2/9WlZEGSA6h0WNpOngzT
-	 iO+FniaRn3be5W6jxZce6XE9Xi94BBFWRavyJDAlUZTiHhDXD51JskcNZu6aM/AuKq0RZ
-	 4gjMG2L1gbfcQ4cwcCn0CEayn70cU1Ku3i2g6Q6/hKHJFjP9d+8y4iCZfKStS3Z7p3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796072926;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=iSaK6pRGQCSOG9W/qo4eQtSKm1iAoD3hxlrnHJrNiQM=;
+	b=BvCB5K+pxsW0225nKVfYfUa9fwIvICzR7MtOHK5KARM2GFQAuDJSrh/Zjonfd7Vzve+T
+	 WqlBsK0m7LG47+i4MJx9PYrbrduwdzjv1uD1X26DsL/sAIBuV3Ced2w6A+awOfMNRpNuQ
+	 0dbVXLHj0tp/oz79bQUpZyG8yYE7zkf8EspqtyodusuxJ4nQLNg7/jlNU7lD0yJp1RcJL
+	 3JQUsaRDmMAxI0/dwwtufzNLXZYogHnXf/8Kr65HhQyyPI+IH7ohZ6DVO3tmladzSVFuH
+	 b5skRPm5SlJqzylCbYzPDK5fxk6Z3vKcGpBwDrju+beLA1dJ6K0QeK4h2WbwSA1vrtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLAQwTZy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=2nWQUtMZ;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222FF606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2BEF606A31A;
+	Mon, 30 Nov 2026 21:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2BEF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NLAQwTZy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1FB1F000C1
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:08:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796072904;
-	bh=MaByMDG2oogxGufg6qT24za1ZlmeJbs1i8At/CrdIQI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NLAQwTZy91ZaTPBuXwD2fB6qLmoOapO7GJZ/mLD5c4fz4xi8kAgkxLxUJeEjQTbY9
-	 607Chl4uFZH1DgmugiYvapJtkW2Uz972ItEy6HTUuSD7ah/Vvh6fY0OgZyE/MELC9t
-	 LiCrOLKpTWSEQdT5gxpZszhM2XLGEHYsB5LyHuEw4+RMRpoLp5ObuW5pFs3eLFPGcW
-	 dD3T1/oBiffi5nfmNgY+94wzf8KHijgJ8sDk9CRPm6514hWzFpj6U9xZOnAmm4a8X2
-	 GXES8yvPt5BjRNiGyAsKFU370+684GsdzlifKkLzQwQ1tmyAulokDn6o+eNuJXANrY
-	 Biv1+Ra0y13xQ==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3adfed9a887so101450461fa.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:08:24 -0800 (PST)
-X-Gm-Message-State: APuU4Z+RHPmGyvgFo2yq8vJoaP6sr+zrDcCq8S4q3+HrgG2BGaEOoDeC
-	R4y4xJ5q6u0ES9aga8xApnOfN7RVI7gWG8fY/n2gK1noTa2LRna5/aeN7n3G8oxDmLUlJutA611
-	gplXIlOTW6mT9+ZPJH9QfOOWhdcZrmYo=
-X-Received: by 2002:a05:6512:a8d:b0:5c3:5f67:8971 with SMTP id
- 2adb3069b0e04-5c35f678a2emr491492e87.44.1796072903518; Mon, 30 Nov 2026
- 13:08:23 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=2nWQUtMZ
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 642351A0B50;
+	Mon, 30 Nov 2026 21:08:43 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id EEAB320015;
+	Mon, 30 Nov 2026 21:08:40 +0000 (UTC)
+Date: Mon, 30 Nov 2026 16:08:39 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Temitope obabi <obabitemitope765@gmail.com>
+Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, dhowells@redhat.com,
+ brauner@kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: Re: [PATCH] cachefiles: Remove unused cachefiles_prep_read
+ tracepoint
+Message-ID: <20261130160839.7a07359f@gandalf.local.home>
+In-Reply-To: <20261116154852.7765-1-obabitemitope765@gmail.com>
+References: <20261116154852.7765-1-obabitemitope765@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,48 +62,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127140602.2790001-1-lee@kernel.org>
-In-Reply-To: <20261127140602.2790001-1-lee@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:08:07 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=54Gmiq_Tyh7qcMJXPWDVTDPWtDMqpXXTQQeEGtA-5yA@mail.gmail.com>
-X-Gm-Features: Aa3M54qfiA08o3JNNf6kWjU4m8rK_5zmtgJTscydV7EifdHjeKeSMOG0b-4IiIA
-Message-ID: <CAD++jL=54Gmiq_Tyh7qcMJXPWDVTDPWtDMqpXXTQQeEGtA-5yA@mail.gmail.com>
-Subject: Re: [PATCH v3 00/12] pinctrl: Fix memory leaks, OOB writes, and
- resource handling bugs
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, =?UTF-8?Q?Andreas_F=C3=A4rber?= <afaerber@suse.com>, 
-	Andrew Gaylard <ag@ffroot.co.za>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, Avi Fishman <avifishman70@gmail.com>, 
-	Benjamin Fair <benjaminfair@google.com>, Dan Carpenter <error27@gmail.com>, 
-	Dvorkin Dmitry <dvorkin@tibbo.com>, Haojian Zhuang <haojian.zhuang@linaro.org>, 
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	James Tai <james.tai@realtek.com>, jordan_hargrave@dell.com, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-realtek-soc@lists.infradead.org, 
-	Maulik Shah <maulik.shah@oss.qualcomm.com>, Nancy Yuen <yuenn@google.com>, 
-	openbmc@lists.ozlabs.org, Patrick Venture <venture@google.com>, 
-	Shan-Chun Hung <schung@nuvoton.com>, Tali Perry <tali.perry1@gmail.com>, 
-	Tomer Maimon <tmaimon77@gmail.com>, tomer.maimon@nuvoton.com, 
-	Tony Lindgren <tony@atomide.com>, Tzuyi Chang <tychang@realtek.com>, Wells Lu <wellslutw@gmail.com>, 
-	Yang Yingliang <yangyingliang@huawei.com>, Yu-Chun Lin <eleanor.lin@realtek.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: EEAB320015
+X-Stat-Signature: dgttpfs851q4duppgcorz3fjdsxwagdr
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19d0CAD0TwQXKYVj4WfhhwzHI7L4go2HiY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=iSaK6pRGQCSOG9W/qo4eQtSKm1iAoD3hxlrnHJrNiQM=; b=2nWQUtMZF+9W0NwR4ZDnr3vMLbAHebbqwOabo5SAo0Pm7jrsuCoxFexg6NApkNcdDy8xYGWtUHMvm8DxQBVI9Fzk5YJ8cJkACWB9j6NegIXO98KHxr+ETeWOMo606bc7qxJlASMYwvfsK9DGN3na1tU43NlQjxfPC+nMVvv3MLo=
+X-HE-Tag: 1796072920-297524
+X-HE-Meta: U2FsdGVkX196IuJcP5ANqcfvl9yN1bQrY2F6KvSlhPZIW7xqncfMv55DTFRLi5QQEix5vs16jCZa5CV4GReIq7MM+6ev8GObOO443ch0YO7HA4zlbUqiFkfE9LyHXHPGaL+mmOrY4fQJPIeX3KNIK9EBRNA8P0gu+Rq/2CztG9ZaWY59Ucq3ciTY0ycdhMg1nl2x501Osh48y2gciNZlEyEMPfomADY4iQkvHTSAqReDj5NkvqoKCSBJbXzUt+W1sM6BzGWN0hpQQ33IbqjOnmr0Oc5zHR0EQ/TY3qv/Uxa6sXYERIP/mK2MxyrR7LTIvt6tp9Kf62OZi6mJzqc/PkNGulSgMscZxDGcuZDNz6m8NCwWEIX6C20MXPN6uJB51uruLyLyq7A+AxmPEhsJVg==
 
-Hi Lee,
+On Mon, 16 Nov 2026 17:48:52 +0200
+Temitope obabi <obabitemitope765@gmail.com> wrote:
 
-no point in holding these back because Greg has said
-we must fix these and so we should, so I just applied all except one:
+> Nothing calls trace_cachefiles_prep_read(), so the tracepoint is
+> unused. Remove it, along with the cachefiles_prepare_read_trace enum
+> and its name table, and the entry in the BPF raw tracepoint null-args
+> table, which exist only for this tracepoint.
+> 
+> Fixes: c990057233d1 ("cachefiles: Don't rely on backing fs storage map for most use cases")
 
-On Fri, Nov 27, 2026 at 3:06=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+So the above commit removed the use cases of this code?
 
->   pinctrl: single: Free pinconf settings array with
->     pinctrl_utils_free_map()
+If it's not used then it should be removed.
 
-This one has a nontrivial merge conflict and needs rebasing
-on my "devel" branch or linux-next
-whatever you prefer.
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-Thanks for your efforts!!
+-- Steve
 
-Linus Walleij
+
+> Signed-off-by: Temitope obabi <obabitemitope765@gmail.com>
+> ---
+>  include/trace/events/cachefiles.h | 64 -------------------------------
+>  kernel/bpf/btf.c                  |  1 -
+>  2 files changed, 65 deletions(-)
+> 
+> diff --git a/include/trace/events/cachefiles.h b/include/trace/events/cachefiles.h
+> index a19233e8ae78..8380a4156c4e 100644
+> --- a/include/trace/events/cachefiles.h
+> +++ b/include/trace/events/cachefiles.h
+> @@ -72,17 +72,6 @@ enum cachefiles_trunc_trace {
+>  	cachefiles_trunc_zap,
+>  };
+>  
+> -enum cachefiles_prepare_read_trace {
+> -	cachefiles_trace_read_after_eof,
+> -	cachefiles_trace_read_found_hole,
+> -	cachefiles_trace_read_found_part,
+> -	cachefiles_trace_read_have_data,
+> -	cachefiles_trace_read_no_data,
+> -	cachefiles_trace_read_no_file,
+> -	cachefiles_trace_read_seek_error,
+> -	cachefiles_trace_read_seek_nxio,
+> -};
+> -
+>  enum cachefiles_error_trace {
+>  	cachefiles_trace_alignment_error,
+>  	cachefiles_trace_create_nospace,
+> @@ -163,16 +152,6 @@ enum cachefiles_error_trace {
+>  	EM(cachefiles_trunc_shrink,		"SHRINK")		\
+>  	E_(cachefiles_trunc_zap,		"ZAP   ")
+>  
+> -#define cachefiles_prepare_read_traces					\
+> -	EM(cachefiles_trace_read_after_eof,	"after-eof ")		\
+> -	EM(cachefiles_trace_read_found_hole,	"found-hole")		\
+> -	EM(cachefiles_trace_read_found_part,	"found-part")		\
+> -	EM(cachefiles_trace_read_have_data,	"have-data ")		\
+> -	EM(cachefiles_trace_read_no_data,	"no-data   ")		\
+> -	EM(cachefiles_trace_read_no_file,	"no-file   ")		\
+> -	EM(cachefiles_trace_read_seek_error,	"seek-error")		\
+> -	E_(cachefiles_trace_read_seek_nxio,	"seek-enxio")
+> -
+>  #define cachefiles_error_traces						\
+>  	EM(cachefiles_trace_alignment_error,	"align")		\
+>  	EM(cachefiles_trace_create_nospace,	"create-nospace")	\
+> @@ -210,7 +189,6 @@ cachefiles_obj_kill_traces;
+>  cachefiles_obj_ref_traces;
+>  cachefiles_coherency_traces;
+>  cachefiles_trunc_traces;
+> -cachefiles_prepare_read_traces;
+>  cachefiles_error_traces;
+>  
+>  /*
+> @@ -468,48 +446,6 @@ TRACE_EVENT(cachefiles_vol_coherency,
+>  		      __entry->ino)
+>  	    );
+>  
+> -TRACE_EVENT(cachefiles_prep_read,
+> -	    TP_PROTO(struct cachefiles_object *obj,
+> -		     uoff_t start,
+> -		     size_t len,
+> -		     unsigned short flags,
+> -		     enum netfs_io_source source,
+> -		     enum cachefiles_prepare_read_trace why,
+> -		     ino_t cache_inode, ino_t netfs_inode),
+> -
+> -	    TP_ARGS(obj, start, len, flags, source, why, cache_inode, netfs_inode),
+> -
+> -	    TP_STRUCT__entry(
+> -		    __field(unsigned int,		obj)
+> -		    __field(unsigned short,		flags)
+> -		    __field(enum netfs_io_source,	source)
+> -		    __field(enum cachefiles_prepare_read_trace,	why)
+> -		    __field(size_t,			len)
+> -		    __field(uoff_t,			start)
+> -		    __field(unsigned int,		netfs_inode)
+> -		    __field(unsigned int,		cache_inode)
+> -			     ),
+> -
+> -	    TP_fast_assign(
+> -		    __entry->obj	= obj ? obj->debug_id : 0;
+> -		    __entry->flags	= flags;
+> -		    __entry->source	= source;
+> -		    __entry->why	= why;
+> -		    __entry->len	= len;
+> -		    __entry->start	= start;
+> -		    __entry->netfs_inode = netfs_inode;
+> -		    __entry->cache_inode = cache_inode;
+> -			   ),
+> -
+> -	    TP_printk("o=%08x %s %s f=%02x s=%llx %zx ni=%x B=%x",
+> -		      __entry->obj,
+> -		      __print_symbolic(__entry->source, netfs_sreq_sources),
+> -		      __print_symbolic(__entry->why, cachefiles_prepare_read_traces),
+> -		      __entry->flags,
+> -		      __entry->start, __entry->len,
+> -		      __entry->netfs_inode, __entry->cache_inode)
+> -	    );
+> -
+>  TRACE_EVENT(cachefiles_read,
+>  	    TP_PROTO(struct cachefiles_object *obj,
+>  		     struct inode *backer,
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 538129ed2418..c6403edf97a4 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -7264,7 +7264,6 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
+>  	{ "cachefiles_lookup", 0x1 | 0x200 },
+>  	{ "cachefiles_unlink", 0x1 },
+>  	{ "cachefiles_rename", 0x1 },
+> -	{ "cachefiles_prep_read", 0x1 },
+>  	{ "cachefiles_mark_active", 0x1 },
+>  	{ "cachefiles_mark_failed", 0x1 },
+>  	{ "cachefiles_mark_inactive", 0x1 },
+
