@@ -1,112 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.5
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796079565;
-	b=I56TOQDLx59Rjtx9v6tBKL5MZskdUckxW0H81SEvKEMlQkCXjgpo0c14KCiiOQbISK9M
-	 HU7RKBs5t+/cT1G1zldk9ADU/nvWes/UcHlcxfXujAjXGBbAaSSwUEPRx4q0XFLPClvYQ
-	 J2WFDcjvEyqxrVK2Qjz2X5KKKh4e98935op8uniEs7ha1vPYD7XJjC/BqWF1Ls4PmpaUk
-	 QcDTU9sNiI5d1cWzd49+pTsHvnLb9Q6QDM/Nh/TOs3Twg9dQww1kyBg8jyK1JXvN8Ua/g
-	 /vNnihIfembDoaHAXJlBsTLAerxuxyvPn7omb+VzLFAS3bvrrP26eGEMOreY4nFVzzg==
+	t=1796079574;
+	b=R2uYFMCZ+fH/HZj8p4w0Izv+Y0iGrFYCuJo0CDr1ndRTVEZR/APWyzvyYZ+7AbhwjN5c
+	 Jkzms//xSeYgtyMeGk2115pu9sRDWBKtWeATRLr9JMV76RSLx2+M+uDlTLvc9W8ciLghr
+	 rVMzS+erpaWbw/OgKRTSn1OspS+kAsBmIZXIy+DA7qdrRt5IiQcEx7Gs4P/mpXW6wdgc6
+	 S4fELGrFaTZqNM8p7tv6HTB/BXHm0/VHRf0WAqqlDCWxVeicirHl6F1Ys2JalW74zeUtn
+	 Nvm5JDyXJ/85+HT8aJdzYFpdbTS2QsaQCL9ENZJLLcTU0qJx+X57cbvx0PAlnFbccXg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079565;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079574;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=pWRmviR/IrL46jEggfNrCP9rkXtFNsgt/dD4R3OMiGg=;
-	b=eDV0kz5i4uDgGVqf51fhnFLdZcHUst0yxXG1sELBq2DVSXpxLSNdIAj1zdronIZ/OJ0n
-	 bhbkqg8HCNz+XrunjxPcYDv5rmru0JJW/yxyJ+wrLIZ3NGYSIhX8dCLrlJjuMAd8e3e9b
-	 mU2gtJVginKj6xR/M1ISzz/QUEEyzCwmte6qLp6jzBvcW6yDZDpDIy7LPi/KIGVv8f/pO
-	 YCwUZxJCchxvwtfRQo0wHZbYijZ3NJrVhrZY9LF6SdkOvyhyfaK0lOk7h2QUoSEGqruUA
-	 EujJLKlqbNGBTxbyZwMEQdjEdKbwDQatUSEjfCre3VWNxaJM4hg+Bfqi48kwoqDgZ+g==
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=o9BBzhsXG2HvDSQDebTXC7hj3+WLBiu75pV69UeDRf8=;
+	b=2tBWRzt/E2QyYE7x95FQ0qhlAGGNYeq8dqEVjtOOWVWU9xSizsdBRCSQ0d33usKyUWZE
+	 FzHpGRUTxEF5vFmrCXJePp9musX4hwv4cyiWkpJkNtejbjOAUGHwr4taLNl5jn/xO5juo
+	 hd4GOEG3hGC2rRqiEi+ItzI1GZTCdEzuaXmMUUhCQ+6fGTWp+xJNkgkTtHjhBkngaqmwq
+	 fuU9v/hwDwNyNxowC4bzZTELH8blCLnwZrXbekmtaOjQiOfEuu1nDOvMB9RVU1Eq/eH0K
+	 2BiaWw9qTitaFPHaC0Tm9bOSDaP8o4xEb1A3pdT4w0LkV4BuPb2aC7RIQkqVEnupTBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uoShV+EB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.5
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011005.outbound.protection.outlook.com [52.101.57.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RrX4sZ8Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4D8606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:59:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4D8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A91E606A333;
+	Mon, 30 Nov 2026 22:59:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A91E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uoShV+EB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RrX4sZ8Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796079573; x=1827615573;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=o9BBzhsXG2HvDSQDebTXC7hj3+WLBiu75pV69UeDRf8=;
+  b=RrX4sZ8ZTNOtcRl53ZY9sZf3m1fMbp/cxD84Fsh3ZXK3F8NYHLAHTZVr
+   BByd5B78/f+JPXdFy41r/0a7FqkApCy1+m/+a5NICxfZmTgNcYJt7fn+z
+   iapIBl1KQ5ftwNuVfm4rhtk3v3MvzjsqRiEty3Z+cqYMkjpK8HBUD9KEc
+   yJoWLWQrKL0CUUvV7hNDj5II8sl4fPpDfZ5Ot3uw80TkrbLIfovKzVzUk
+   pIPu/5s0vXzUSZ92xlYJoMwYTU+3SZYrGm5f48fyvQzmQ58KZ2+nGi2uA
+   sOrm6TTIPMg/DoLfrRLF+Q2CMcvgSCWAUE7YpDWQv/mwGZTLQ6TIV+tQD
+   w==;
+X-CSE-ConnectionGUID: jKNn/oXSQlyIbDnoAwbqBA==
+X-CSE-MsgGUID: hvWHVbMgSfWA04gN0P3w6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4839586"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4839586"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:59:32 -0800
+X-CSE-ConnectionGUID: BGGR7H/hSZG/FoKp94DRqw==
+X-CSE-MsgGUID: WMUqfCOeQ8mflHv0LrZDtw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="12947793"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:59:32 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 14:59:31 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 14:59:31 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.53) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 14:59:30 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZucrTO4wP8XZPDSzJLM2sKQlbTSgFyWmTQrbkSztrJg68dB0XJXEFFd6BojSBr8u7cMiTpRDrZA/Ogfe+0K/kESjHxsQVuwoTlUuOknkYio06W6ovhxy+gQikGicK974fgrbci6I4uzQjMnfUjdn3DT4Lg/AvHiwzCyI87eXnIAaSBSCY/z3RUDtkHPEcBog9qvvcLYDYZ8mLeHFLHxyfMjNzAEEvdlmDFbRgdVFMWkNcvSGmwE17OmBWNNJiVMWBLNTE8gb/UoZmJDoNK/7rGBf0lVnLc4WvvFS1E7nP82fKxcPsqQJF5u4Ra0gemsLGQgEtrKjh53M/2Y6xvEYug==
+ b=w1npW9a2KK/qcvoDO13IRE4eUNR1OgTEjj1bVjYoK2nGVIoLmXS49KPLI5431evj1QEKhy9DqorOxpLnL84R99ZeCR0ZP+b/oWSwBwT7MmHaSIGTgKbrBMnfC1wuPsANVlCD8bbMJ28EcIDIYUrsj2/BzCzMShnXVBQMXMEAPjBOHoxmp9es3PYU/LimraEWtH6OHR/sgJS9ILCIWK+yeqLrwWIV/+Xa9wCQR5emchJbayVXhXqGfAbuMveLo+dsZX1iSvrJzvQNk2eH+0ZqftWvwSeiQGhToPTqdy0mrwBO/FtwSs2s6RduBnemDgudKWLVcn8YESLbmZ/lfdzjIg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=pWRmviR/IrL46jEggfNrCP9rkXtFNsgt/dD4R3OMiGg=;
- b=R+DSurP3ymU5C1dy4sUUUq2v0v88H9UvVEmttvO6FO5JhgEl0QZn5GaE1l6zdT4770NbxnSn3+fD/Q7rzkajzOP2FiB+Pgs0u6oovoQdw+tJlv9yjCW0bWJ0dAfllocDw9bapPsj10LIghmTah9Os6ve6UmewVNRGd1P8yPoMh5F5nAGVcWutrSo0ev7p18WO/2JU+9K6F5Z4uLcxecVQa3vvb1Z3w+lrP4Xjec01bV2YgLwDC/m5ih//kAeeu+4n39ix2ARIv6pLFsyVjt/7RUGLNqykGJrsw6C+G0Zq3r4mVf63D8u6ER8RCuSya3ppuSFxfDlibEoaB7WUELTQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pWRmviR/IrL46jEggfNrCP9rkXtFNsgt/dD4R3OMiGg=;
- b=uoShV+EBX/3KNaX2cUtErQLcoofv0Sp/5NTVNk9SQGz4XEk2hfPAf7pNsSx4gzPgINLYQMxDlzEFuRdbXCK5Vg+n+QbktoqS1qHND6tPzvKl4OQi4reoebzC5ZuF2qnbprvGQ0YjoV26VMZ3CBShfciElHW7E00yZAMHDR6Q1Vc=
-Received: from BN9PR03CA0545.namprd03.prod.outlook.com (2603:10b6:408:138::10)
- by DM4PR12MB6231.namprd12.prod.outlook.com (2603:10b6:8:a6::18) with
+ bh=o9BBzhsXG2HvDSQDebTXC7hj3+WLBiu75pV69UeDRf8=;
+ b=Qi6Qe0obMNoQhBNgfwQL+8UoB+ghOFiyfyTofU1ZXubEkbnjNza1J8/tVtveIpBvfhA9ysktVub5OnNxJEPG8qPBB+BtJcKsht37eOMdmPYFLMaUPfgnr4MrLGiSAN/YPnXD1iQdzYPIrvVj5g++YedvnJqwnBjsLcfXkG+/mSqJEiiyjUhqgPSfivYrN20/+jMYXzLf8PjSZ6EVMEcCTMlCl9Ej8zDdRiLmdJWHpxAvRm2Dw0jRnZzb7TMQq5iYNp522zqA+j/4d+5ojUSutgqMLpDnqgOyVvUQp9VKNyILZCri8jupMjjmpOveg5rcfj3iTtqeTtbvH67Jkz7txw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
+ by EAYPR11MB668861.namprd11.prod.outlook.com (2603:10b6:303:2fd::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Mon, 30 Nov
- 2026 22:59:13 +0000
-Received: from MN1PEPF000793FA.namprd05.prod.outlook.com
- (2603:10b6:408:138:cafe::c) by BN9PR03CA0545.outlook.office365.com
- (2603:10b6:408:138::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 22:59:13 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- MN1PEPF000793FA.mail.protection.outlook.com (10.167.249.196) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 22:59:12 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 16:59:08 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 16:59:08 -0600
-Received: from xsjdavidzha51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 16:59:07 -0600
-From: David Zhang <yidong.zhang@amd.com>
-To: <quic_jhugo@quicinc.com>, <karol.wachowski@linux.intel.com>,
-	<max.zhen@amd.com>, <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-CC: David Zhang <yidong.zhang@amd.com>, <sonal.santan@amd.com>,
-	<mario.limonciello@amd.com>
-Subject: [PATCH V2 1/5] accel/amdxdna: Add AIE4 async event buffers
-Date: Mon, 30 Nov 2026 14:59:00 -0800
-Message-ID: <20261130225904.1103363-2-yidong.zhang@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130225904.1103363-1-yidong.zhang@amd.com>
-References: <yidong.zhang@amd.com>
- <20261130225904.1103363-1-yidong.zhang@amd.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 22:59:27 +0000
+Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
+ ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 22:59:27 +0000
+Date: Mon, 30 Nov 2026 14:59:14 -0800
+From: Alison Schofield <alison.schofield@intel.com>
+To: Anisa Su <anisa.su887@gmail.com>
+CC: <linux-cxl@vger.kernel.org>, <nvdimm@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, Dave Jiang <dave.jiang@intel.com>, "Jonathan
+ Cameron" <jic23@kernel.org>, Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny
+	<iweiny@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, Fan Ni
+	<nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>, Benjamin Cheatham
+	<benjamin.cheatham@amd.com>, Gregory Price <gourry@gourry.net>, Richard Cheng
+	<icheng@nvidia.com>, Anisa Su <anisa.su@samsung.com>
+Subject: Re: [PATCH v1 14/14] Documentation/cxl: Document DCD extent handling
+Message-ID: <aw3_wmEIKteDPJ5J@aschofie-mobl2.lan>
+References: <20261104230445.66625-1-anisa.su@samsung.com>
+ <20261104230445.66625-15-anisa.su@samsung.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261104230445.66625-15-anisa.su@samsung.com>
+X-ClientProxiedBy: MW3PR06CA0024.namprd06.prod.outlook.com
+ (2603:10b6:303:2a::29) To DS4PPF0BAC23327.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,924 +137,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF000793FA:EE_|DM4PR12MB6231:EE_
-X-MS-Office365-Filtering-Correlation-Id: ac3cd644-5c0a-41e9-bc70-08df4f358d1b
+X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|EAYPR11MB668861:EE_
+X-MS-Office365-Filtering-Correlation-Id: aac7dc2b-06f9-4ac4-bf4d-08df4f35957f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|4143699003|6133799003|22082099003|18002099003|10067099003|260925021911599003|260925021311599003|260925022911599003|11063799006|5023799004|56012099006|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261021123027099003|261021121427099003|261009223027099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	9ziQZa0KMPNZIH/RCX2VGvEyjbTMjdTVYNpgmce4xnREe353bhYeYFYFaCyFF900xRANgp1V7XxkJHJNXcOGDl2BxU41ddNkbmt3tsqZ836aKPxa3f3ljOEWjgUIzL7GTK+Qb9e8Lf3Xq4lkl1nOrmvl6CPeLTJGGqX8CAOSDA1+zLHP9UFs4mJSIfnDSbpYc1aaC6CRBT2nZGcgIVP6ZU1Kdjtge9R/SbAB5F0f3OYgBol3WHpBz9cvFvkR9mbrXzA1I9ZVgEGeyZ4kqHj84R10zwFByWBQ3aFf46tjg8uBZFV7vXGQUilJOFhTzCX/RuFzlGSI9BpXWPr19unqS68AGNpTEI2+uewo0GaWoebbqfqggJQwKAGoliiQVmng/HULV7UskZEixVePd8h7PFhlYEKJLSaYziuTqIn9WK+BgSf4w8A/TC/a4IRQe7ATYOCf5FcUASXAkJ8hh72XPb4LHnROYvG8uuaiaIpdEiYy6nRaWrgRvYOYixVsN0ILFMfPzM4cwqQO3uIGDrxYw5c71cyqNh0XxB2hyvabauqekzSoGgZR+TfT8tv/zuFaBpoKrtDpbBp53psMS+7Ksvg1E4VnsSM43g13OTrsA+qLa+Ng3OTl4IwJf4ciDIquOs3uaFw4gRSpeITwB+BEw+h965oyzrhIpw2CiT/gli9u937dCrxY3KG43Z78IzWCfKWLsr6jjVcAGPQzqRzy9w==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(11063799006)(5023799004)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021123027099003)(261021121427099003)(261009223027099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|23010399003|376014|366016|1800799024|5023799004|56012099006|11063799006|261021121427099003|261022075727099003|261021123027099003|261028144727099003|10067099003|261026140227099003|261022105027099003|261026121527099003|261102123227099003|261009223027099003|18002099003|22082099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: 5mZdmyWFu680T7bzWLkFjC2DySxY9erMAAZWi11Z+2I1ZXVtQMTgfq2VO8a1f3Gt6EJRR3kOZeCKclbsxYzB32baISeYHhuEQR6EPjEZFwFFEOK6Ism7CkjGBZNnJaO9sjmANVN3fTcLkfiQnKB6iIdHpnvnyPIdLySG0V+7oZrVbUVnjFpVkB+N9Ljmoz6PNIZk3BGWRjyCS8L/tEJPYXgaR49tDL6Suika5u3y4aZNToiDs7N8A7a3yiajtOIURsRvmZS3DE8tvopChRPkwuYKw7hyIjPV9mrG+IATlpRAsw+qHsoAXLW0eITI+FgqFXLCDH/H9oLM2B7W87mthMOgFylnZx/llLCSvmQ5+iTXooqiwMjKSpJfgYq4ECNcJFIp/4TkcfbiDrLLmqeoelcYvxR50j5yAbZGl34q+HHica9RYSegjKD4RxzlaeT3ABAtAnjMnw27I2cu1/Th6NnBB68x2SaG9gd7ovyOsLuDzPJONc7Cv7YoTAEpCZRL7BL0TQEJ2W8gqjx5DDcKVSiFQ9x42DJmoxD9t2ucLQIe5ybn7FEhLxtj5Sq11JmyCi0M4nCm60ZZlKbABQmj+363Uu2Xl91J8FNXcED5sincPWu9oo4BoMDScibNom1rDvNFGQ5x/+dND2alV/6VtFrrn7JsxYfTiPDXGcer0qg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(366016)(1800799024)(5023799004)(56012099006)(11063799006)(261021121427099003)(261022075727099003)(261021123027099003)(261028144727099003)(10067099003)(261026140227099003)(261022105027099003)(261026121527099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	6WmxOv/IRi/RRNTvZrxbB6WYj4/UzOpdMveoIUTm9gn2CvUaUFzC2bEJ1Uvvd8T0IOQ4O9xqbB2k5YKwrdjiCf3mFBcBHjH5kswXuMdC70uRNuUVCHr5eiFKxtX/yfZqGTcvhlQRxMLVYyLdl50cScEVqqRqrI8nxbjgXp8HwWCbp2BzmYsbIHTzeamcLTKFW3mrLl0MXXXutz/ZJtR+oTr2Em8hXj6j+dYhBIvB3RUgk5SCXjoHl980Gj4dH0pFRPZ/+JDXE3SjVLDaELPCJFrx03K5v8lGbtJFm9EcnkjDoTbRJsgd9s8SSTBBj4SzmNUvZWrLG4rG/drGu98fmX1YySx4GsyRWYDMzRCvbVQKa/0rcD3ADLJ//e6dzuLWwHly/qesJqjtURUeA3LrWPWhPVNnc/4WCZ+ke69GWFqbzVFHk5k+X9R7i3r0qpT3
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:59:12.8720
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?JXLlRthwoAQjWA1KwtjipjIdbPieARynoNG1PMaLv9aFy6Xkf8hyojImpRLO?=
+ =?us-ascii?Q?WouD8Fd4CRrYwVXvOVyWqqZmMKsiRYlbtxzP7To8V250zGz4R/W8+SIdA4+4?=
+ =?us-ascii?Q?dGJ4MCa5BXwX2rqrKzmUxA8cRYPM0DBWgrDzzjBKd597a2g++ueJedX8HrJD?=
+ =?us-ascii?Q?R1WWqumSS3sN0qGRv5HbhVyRIIQzMnc/TzEBobftfQ/TwbvtPUBtK3Srts2t?=
+ =?us-ascii?Q?LzGDrDmH7l1bTDxIdg8J0JsywfvGOcdI6FYX/58fdgQ/NuQNC/a9V3vAJh9p?=
+ =?us-ascii?Q?x7GGuNE7gXvyZPxLx41ksGgxTgJnQSgo67EpPTzxNBBEB1Wvji9KwJJDbYk/?=
+ =?us-ascii?Q?GUC63Lug+Q6b8dkSDxNgchFBmdquLO5+jn54of5lD8B1H5x2bMIi0ez/qzyn?=
+ =?us-ascii?Q?5XeaBaNmv+gXWyt0gwZYTip1uJ/3kTClkLl9coDzCdutwsEyP5hFkMZ5H8Vi?=
+ =?us-ascii?Q?u6IdRQHgRFydnoD/x+fRuKufSG2s5LqOH1t6sae9hodFP1WjhVv75XY6ALOZ?=
+ =?us-ascii?Q?vDTVmEa346e/wcy4TdnG7ESXN/UnLSLSh+sSM/BGh1JYsSp4IivztU+ClYt2?=
+ =?us-ascii?Q?E6Ts485uSnQGfWduN5sz6ghxOlbrY+Xp2i9Hqcq48sLU3ApnhP9mgD7ubiix?=
+ =?us-ascii?Q?3RQjfrU/rYy2adD0OfI2jjWotHhAv0XtrowEXcExoXNvhhMSELZfFuy/AHg4?=
+ =?us-ascii?Q?hJiBkLo8jTE0nD+jffJbkpcKUQBWTGEKBY1au3kl3mU+ifA2b9XmOeJbfc2H?=
+ =?us-ascii?Q?efT9claG534yVmuGWl8W+FhxS33f0HGGN5S3cjzAUSpHEPiyKQiwnCaxN0Rl?=
+ =?us-ascii?Q?FQ+6dy6KCANLYIw12pgf4rrhLqZuJsUjTXpkSKPTb47pFIKLejnFK2I5gEpK?=
+ =?us-ascii?Q?FHqUHB6Jx4c0IkHv1qNewHHAzHvmBG3SmPAk8kDAkcMt4Q/mRvQ7jcxY+q+D?=
+ =?us-ascii?Q?l0RTJrpx0pmrUqbLXi5899nUpyZrRvti9tntyhPmperXi0I2gxxNACEdplsO?=
+ =?us-ascii?Q?spbFU+MitG+Zm/2m7QnepsnrE+369I61lBLvUAtU4fBjwSOeHIGP3p0eJv7J?=
+ =?us-ascii?Q?RBdGZ+X3rv3hvUp0FXQ/NleaZKLIFGChKxmSHJJ3WEFzI0EOFDrwXR209HMG?=
+ =?us-ascii?Q?lzDTVUzGheuxYPVsFBV+fRPYPSk+v0PX8MPxuTAO3Q02iP99ZVkATQeLXi5I?=
+ =?us-ascii?Q?1ru0QpYphTR/4e7h28tmpIu5tmhWoQHAG/OWmEZwEtlUaxJ+qZBjtXEOVMlH?=
+ =?us-ascii?Q?ZOUBGV3qdYOO2o5dwW6EBKzBYfxA13u+ehWNNgPM4vT2USzyNJdZExEhTK8z?=
+ =?us-ascii?Q?OGx17EPM3M0btfr+5CufMB8JPqr/uK6MlvA7N+i1waUsr4A45dRZDs+vVwE7?=
+ =?us-ascii?Q?RuRhsR6o2WC1Le45dygqEagTAtrqzXi3iN9rizDZPmR8pk2ahj4c1mlMBKJ4?=
+ =?us-ascii?Q?JBrMftHCBc77htP0w+XGp6mVoCjf8lfL6aB8D9w3kUVvetEYLm+JofiI6v7v?=
+ =?us-ascii?Q?4xkW9yVOhNuZsmFz63fkHL8pr+9pN0SBM4WrZwhf3Nl3WOsDt2X3AQsQrfTe?=
+ =?us-ascii?Q?hkgdYl0bweDvqxl24h2pSAmye5hZl9VH6oLHmDqmmayL+lab9xdnTxRCnusL?=
+ =?us-ascii?Q?mPXftj0DwizYxCX5V5fwxE6SN5x5G4PfyP+UNaPoCVgimyskStJrAVMxXkuM?=
+ =?us-ascii?Q?o238Fe6d0WvuCPVzofj3GNZUM56LwYi8kfYbOi7XTbzwYdMRHdlth8GZvwgA?=
+ =?us-ascii?Q?CmqZjG4rzOmdcJoaug9pcmlvU3NzhN8=3D?=
+X-Exchange-RoutingPolicyChecked: b+XnTJaAOsGXDK0p87CBKOdLKXpCqHgk2N7Z/4F/zc5Wbn11g3Co8VGAQoGVLTKevl2k1dP9pVUze98e2Uagosk61PPEu6FBX8XEVxXWywO2dkD10kzkboeldu5uV3/mpoWQXdrCazJMZ6UQjLo/fpQrA8BI9w/MY5N1/kVGEhOrYHimCOp/zhQDelak2tApqwRYC5SE2ZYFSEVLh0Pu5oi9BrV0vuGwa0RNjY57bE7Dg1HFW2MkeWBqc3Ges81pTgXw1WTosUYiytJYj1D6jRqu/QdZ7v75HWVS01lSkXJI6/+3YGFHnXm+H0CBOQ5el0LH6M0APaIri0Uka/Gfeg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: aac7dc2b-06f9-4ac4-bf4d-08df4f35957f
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:59:27.2085
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ac3cd644-5c0a-41e9-bc70-08df4f358d1b
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MN1PEPF000793FA.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6231
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Go0Ksu+TJMWFmIukFfH9a70meMxpEn36wchL13J+xfx0EN3XPvtQjNnRYf5h8p2UeJcHHchQgiyDjloomLK9SjnQI+I7e8ybNpcQ7H1nzeM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR11MB668861
+X-OriginatorOrg: intel.com
 
-AIE4 firmware writes asynchronous event reports into buffers that the
-driver registers with it. Allocate these buffers at probe and register
-them at each hardware start.
-Each buffer shared with firmware has a CPU address, a DMA address and
-a size.
+On Thu, Nov 05, 2026 at 08:02:38AM +0900, Anisa Su wrote:
+> Add a "Dynamic Capacity Extents" section to cxl-driver.rst, describing
+> when CXL core accepts an offered extent and when a release request
+> is acknowledged.
+> 
+> Update maturity-map.rst to reflect initial support for "Extent add /
+> release event handling".  Overall DCD Support stays at [0] until the
+> DAX layer plumbing lands and extents become usable.
+> 
+> Signed-off-by: Anisa Su <anisa.su@samsung.com>
+> ---
+>  .../driver-api/cxl/linux/cxl-driver.rst       | 181 ++++++++++++++++++
+>  Documentation/driver-api/cxl/maturity-map.rst |   2 +-
+>  2 files changed, 182 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/driver-api/cxl/linux/cxl-driver.rst b/Documentation/driver-api/cxl/linux/cxl-driver.rst
+> index 212df4fb8d63..28f6c0530c8a 100644
+> --- a/Documentation/driver-api/cxl/linux/cxl-driver.rst
+> +++ b/Documentation/driver-api/cxl/linux/cxl-driver.rst
+> @@ -654,6 +654,187 @@ from HPA to DPA.  This is why they must be aware of the entire interleave set.
+>  Linux does not support unbalanced interleave configurations.  As a result, all
+>  endpoints in an interleave set must have the same ways and granularity.
+>  
+> +Dynamic Capacity Extents
+> +========================
+> +
+> +A `Dynamic Capacity Device (DCD)` advertises capacity in `DC Regions`
+> +and surfaces individual chunks of that capacity to the host as
+> +`extents` (CXL r4.0 Section 9.13.3 "Dynamic Capacity Device (DCD)").
+> +Linux calls a DC Region a `DC partition` (see "DPA Partitions" above)
+> +so that "region" keeps its software meaning: a :code:`cxl_region` is
+> +the host-side object that maps DPA into a host physical address range,
+> +whereas a DC Region is a device-defined slice of DPA space.
+> +
+> +Accepting Extents
+> +-----------------
+> +Extents are made available to the host through DC Add events: the
+> +device sends one or more Dynamic Capacity Event Records (CXL r4.0
+> +Section 8.2.10.2.1.6, Table 8-229) to the host.  Each record carries
+> +one extent, which the host may accept or reject.  A device offering
+> +several extents sends one record per extent, chained with `More`: each
+> +record has the `More` flag set to announce another incoming record,
+> +until the last record, which carries `More=0` to mark the end of the
+> +chain.
+> +
+> +For each record received, the host stages the offered extent on a
+> +pending list.  When the chain closes the host knows that every extent
+> +of this add event has arrived, and the whole pending list is validated
+> +before anything is accepted.  A chain whose closing record does not
 
-Signed-off-by: David Zhang <yidong.zhang@amd.com>
----
- drivers/accel/amdxdna/Makefile        |   1 +
- drivers/accel/amdxdna/aie4_error.c    | 333 ++++++++++++++++++++++++++
- drivers/accel/amdxdna/aie4_message.c  |  59 ++++-
- drivers/accel/amdxdna/aie4_msg_priv.h |  80 +++++++
- drivers/accel/amdxdna/aie4_pci.c      | 135 ++++++-----
- drivers/accel/amdxdna/aie4_pci.h      |  35 ++-
- 6 files changed, 564 insertions(+), 79 deletions(-)
- create mode 100644 drivers/accel/amdxdna/aie4_error.c
 
-diff --git a/drivers/accel/amdxdna/Makefile b/drivers/accel/amdxdna/Makefile
-index 05cce0a38692..3b43cbcf9dfb 100644
---- a/drivers/accel/amdxdna/Makefile
-+++ b/drivers/accel/amdxdna/Makefile
-@@ -11,6 +11,7 @@ amdxdna-y := \
- 	aie2_pm.o \
- 	aie2_solver.o \
- 	aie4_ctx.o \
-+	aie4_error.o \
- 	aie4_message.o \
- 	aie4_pci.o \
- 	amdxdna_cbuf.o \
-diff --git a/drivers/accel/amdxdna/aie4_error.c b/drivers/accel/amdxdna/aie4_error.c
-new file mode 100644
-index 000000000000..c1f4819d0107
---- /dev/null
-+++ b/drivers/accel/amdxdna/aie4_error.c
-@@ -0,0 +1,333 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026, Advanced Micro Devices, Inc.
-+ */
-+
-+#include <drm/drm_cache.h>
-+#include <drm/drm_print.h>
-+#include <linux/bitfield.h>
-+#include <linux/io.h>
-+#include <linux/minmax.h>
-+#include <linux/slab.h>
-+#include <linux/workqueue.h>
-+
-+#include "aie.h"
-+#include "aie4_msg_priv.h"
-+#include "aie4_pci.h"
-+#include "amdxdna_mailbox.h"
-+#include "amdxdna_pci_drv.h"
-+
-+/*
-+ * struct aie4_async_event - one async event report slice
-+ * @ndev: device handle
-+ * @events: owning pool
-+ * @work: worker that reports the event and registers the slice again
-+ * @buf: CPU address of the slice
-+ * @addr: DMA address of the slice
-+ * @resp: last response; status is MAX_AIE4_MSG_STATUS_CODE when none
-+ * @resp_gen: @gen when the last response arrived
-+ */
-+struct aie4_async_event {
-+	struct amdxdna_dev_hdl			*ndev;
-+	struct aie4_async_events		*events;
-+	struct work_struct			work;
-+	void					*buf;
-+	dma_addr_t				addr;
-+	struct aie4_msg_async_event_config_resp	resp;
-+	u32					resp_gen;
-+};
-+
-+/*
-+ * struct aie4_async_events - async event work and report buffers
-+ * @wq: ordered workqueue for async event work
-+ * @buf: one buffer holding AIE4_ASYNC_BUF_SIZE per event; empty without events
-+ * @gen: bumped when the mailbox channel stops
-+ * @event_cnt: number of slices, 0 when no buffer is allocated
-+ * @event: per slice state
-+ */
-+struct aie4_async_events {
-+	struct workqueue_struct		*wq;
-+	struct aie4_msg_buf		buf;
-+	u32				gen;
-+	u32				event_cnt;
-+	struct aie4_async_event		event[];
-+};
-+
-+static int aie4_async_event_cb(void *handle, void __iomem *data, size_t size)
-+{
-+	struct aie4_async_event *e = handle;
-+
-+	/* The channel calls back with data == NULL when it stops; skip it. */
-+	if (!data)
-+		return 0;
-+
-+	/* Tag the response with the channel it arrived on. */
-+	e->resp_gen = READ_ONCE(e->events->gen);
-+	e->resp.type = readl(data +
-+		offsetof(struct aie4_msg_async_event_config_resp, type));
-+	wmb(); /* Update status last; the worker reads it first */
-+	WRITE_ONCE(e->resp.status, readl(data +
-+		offsetof(struct aie4_msg_async_event_config_resp, status)));
-+	queue_work(e->events->wq, &e->work);
-+	return 0;
-+}
-+
-+static int aie4_async_event_send(struct aie4_async_event *e)
-+{
-+	/* Firmware may write a short report; do not leave an older one behind. */
-+	memset(e->buf, 0, AIE4_ASYNC_BUF_SIZE);
-+	drm_clflush_virt_range(e->buf, AIE4_ASYNC_BUF_SIZE); /* device can access */
-+	return aie4_register_async_event_msg(e->ndev, e->addr, AIE4_ASYNC_BUF_SIZE,
-+					     e, aie4_async_event_cb);
-+}
-+
-+static const char *aie4_ctx_error_str(u32 error_type)
-+{
-+	switch (error_type) {
-+	case AIE4_ASYNC_EVENT_CTX_ERR_HWSCH_FAILURE:
-+		return "HWSCH_FAILURE";
-+	case AIE4_ASYNC_EVENT_CTX_ERR_STOP_FAILURE:
-+		return "STOP_FAILURE";
-+	case AIE4_ASYNC_EVENT_CTX_ERR_AIE_FAILURE:
-+		return "AIE_FAILURE";
-+	case AIE4_ASYNC_EVENT_CTX_ERR_PREEMPTION_TIMEOUT:
-+		return "PREEMPTION_TIMEOUT";
-+	case AIE4_ASYNC_EVENT_CTX_ERR_NEW_PROCESS_FAILURE:
-+		return "NEW_PROCESS_FAILURE";
-+	case AIE4_ASYNC_EVENT_CTX_ERR_UC_CRITICAL_ERROR:
-+		return "UC_CRITICAL_ERROR";
-+	case AIE4_ASYNC_EVENT_CTX_ERR_UC_COMPLETION_TIMEOUT:
-+		return "UC_COMPLETION_TIMEOUT";
-+	default:
-+		return "UNKNOWN";
-+	}
-+}
-+
-+/* TDR: the context timed out rather than failed. */
-+static bool aie4_tdr_detected(u32 error_type)
-+{
-+	return error_type == AIE4_ASYNC_EVENT_CTX_ERR_UC_COMPLETION_TIMEOUT ||
-+	       error_type == AIE4_ASYNC_EVENT_CTX_ERR_PREEMPTION_TIMEOUT;
-+}
-+
-+static void aie4_log_health_report(struct amdxdna_dev *xdna,
-+				   struct aie4_msg_app_health_report *health)
-+{
-+	u32 num_uc, i;
-+
-+	if (!health->version) {
-+		XDNA_ERR(xdna, "No app health report from firmware");
-+		return;
-+	}
-+
-+	num_uc = FIELD_GET(AIE4_APP_HEALTH_NUM_UC, health->ctx_num_uc);
-+	XDNA_ERR(xdna, "App health report version %u.%u:",
-+		 (u32)FIELD_GET(AIE4_APP_HEALTH_MAJOR_VER, health->version),
-+		 (u32)FIELD_GET(AIE4_APP_HEALTH_MINOR_VER, health->version));
-+	XDNA_ERR(xdna, "\tContext status: %u",
-+		 (u32)FIELD_GET(AIE4_APP_HEALTH_CTX_STATUS, health->ctx_num_uc));
-+	XDNA_ERR(xdna, "\tActive uC count: %u", num_uc);
-+	XDNA_ERR(xdna, "\tCurrent run list index: %u", health->runlist_read_idx);
-+
-+	for (i = 0; i < min(num_uc, AIE4_MPNPUFW_MAX_UC_COUNT); i++) {
-+		struct aie4_uc_health_info *uc = &health->uc_info[i];
-+
-+		XDNA_ERR(xdna, "\tuC %u: fw_state %u idle 0x%x misc 0x%x page %u offset 0x%x",
-+			 uc->uc_idx, uc->fw_state, uc->uc_idle_status,
-+			 uc->misc_status, uc->page_idx, uc->offset);
-+		XDNA_ERR(xdna, "\t\tPC 0x%x EAR 0x%x ESR 0x%x",
-+			 uc->uc_pc, uc->uc_ear, uc->uc_esr);
-+	}
-+}
-+
-+static void aie4_async_ctx_error(struct aie4_async_event *e)
-+{
-+	struct aie4_async_ctx_error *ctx_err = e->buf;
-+	struct aie4_msg_app_health_report *health = &ctx_err->app_health_report;
-+	struct amdxdna_dev_hdl *ndev = e->ndev;
-+	struct amdxdna_dev *xdna = ndev->aie.xdna;
-+	u32 ctx_id = ctx_err->ctx_id;
-+
-+	if (aie4_tdr_detected(ctx_err->error_type))
-+		XDNA_ERR(xdna, "TDR on context %u: %s", ctx_id,
-+			 aie4_ctx_error_str(ctx_err->error_type));
-+	else
-+		XDNA_ERR(xdna, "Firmware reported context %u event: %s", ctx_id,
-+			 aie4_ctx_error_str(ctx_err->error_type));
-+	aie4_log_health_report(xdna, health);
-+}
-+
-+static void aie4_async_event_report(struct aie4_async_event *e)
-+{
-+	struct amdxdna_dev *xdna = e->ndev->aie.xdna;
-+
-+	switch (e->resp.type) {
-+	case AIE4_ASYNC_EVENT_TYPE_AIE_ERROR:
-+		XDNA_ERR(xdna, "Firmware reported an AIE event");
-+		break;
-+	case AIE4_ASYNC_EVENT_TYPE_CTX_ERROR:
-+		aie4_async_ctx_error(e);
-+		break;
-+	default:
-+		XDNA_WARN(xdna, "Unknown async event type %u", e->resp.type);
-+		break;
-+	}
-+}
-+
-+static void aie4_async_event_worker(struct work_struct *work)
-+{
-+	struct aie4_async_event *e = container_of(work, struct aie4_async_event, work);
-+	struct amdxdna_dev *xdna = e->ndev->aie.xdna;
-+	u32 status;
-+
-+	/*
-+	 * Stop and register also hold dev_lock, so the slice is not reused
-+	 * while read.
-+	 */
-+	guard(mutex)(&xdna->dev_lock);
-+
-+	status = READ_ONCE(e->resp.status);
-+	/* Nothing to report, or the slice was registered again. */
-+	if (status == MAX_AIE4_MSG_STATUS_CODE)
-+		return;
-+	smp_rmb(); /* Read type after status; pairs with wmb() in the callback */
-+	e->resp.status = MAX_AIE4_MSG_STATUS_CODE;
-+
-+	/* Skip an event left over from a previous channel. */
-+	if (e->resp_gen != e->events->gen)
-+		return;
-+
-+	/* Firmware rejected the buffer, so stop sending it. */
-+	if (status != AIE4_MSG_STATUS_SUCCESS) {
-+		if (status == AIE4_MSG_STATUS_ASYNC_EVENT_MSGS_FULL)
-+			XDNA_DBG(xdna, "Async event buffer not taken, firmware is full");
-+		else
-+			XDNA_WARN(xdna, "Firmware did not take async event buffer, status %u",
-+				  status);
-+		return;
-+	}
-+
-+	/* Read what firmware wrote, not cached data. */
-+	drm_clflush_virt_range(e->buf, AIE4_ASYNC_BUF_SIZE);
-+	print_hex_dump_debug("AIE4 async event: ", DUMP_PREFIX_OFFSET, 16, 4,
-+			     e->buf, 0x100, false);
-+	aie4_async_event_report(e);
-+
-+	if (aie4_async_event_send(e))
-+		XDNA_WARN(xdna, "Failed to register async event buffer again");
-+}
-+
-+/* Allocate at probe; register at each hardware start. */
-+int aie4_async_events_alloc(struct amdxdna_dev_hdl *ndev, u32 num_events)
-+{
-+	struct amdxdna_dev *xdna = ndev->aie.xdna;
-+	struct aie4_async_events *events;
-+	u32 i;
-+	int ret;
-+
-+	events = kzalloc_flex(*events, event, num_events);
-+	if (!events)
-+		return -ENOMEM;
-+	events->event_cnt = num_events;
-+
-+	events->wq = alloc_ordered_workqueue("aie4_async_wq", 0);
-+	if (!events->wq) {
-+		ret = -ENOMEM;
-+		goto free_events;
-+	}
-+
-+	/* A VF uses only the workqueue and registers no buffers. */
-+	if (!num_events)
-+		goto done;
-+
-+	ret = aie4_alloc_msg_buffer(xdna, &events->buf,
-+				    AIE4_ASYNC_BUF_SIZE * num_events);
-+	if (ret) {
-+		XDNA_ERR(xdna, "Failed to alloc async event buffers, ret %d", ret);
-+		goto destroy_wq;
-+	}
-+
-+	for (i = 0; i < num_events; i++) {
-+		struct aie4_async_event *e = &events->event[i];
-+		u32 offset = i * AIE4_ASYNC_BUF_SIZE;
-+
-+		e->ndev = ndev;
-+		e->events = events;
-+		e->buf = events->buf.vaddr + offset;
-+		e->addr = events->buf.dma_addr + offset;
-+		e->resp.status = MAX_AIE4_MSG_STATUS_CODE;
-+		INIT_WORK(&e->work, aie4_async_event_worker);
-+	}
-+
-+done:
-+	ndev->async_events = events;
-+	return 0;
-+
-+destroy_wq:
-+	destroy_workqueue(events->wq);
-+free_events:
-+	kfree(events);
-+	return ret;
-+}
-+
-+/* Called after hw stop, when firmware has released the buffers. */
-+void aie4_async_events_free(struct amdxdna_dev_hdl *ndev)
-+{
-+	struct amdxdna_dev *xdna = ndev->aie.xdna;
-+	struct aie4_async_events *events = ndev->async_events;
-+
-+	drm_WARN_ON(&xdna->ddev, !mutex_is_locked(&xdna->dev_lock));
-+
-+	if (!events)
-+		return;
-+
-+	ndev->async_events = NULL;
-+
-+	/* Workers take dev_lock; let them finish without it. */
-+	mutex_unlock(&xdna->dev_lock);
-+	destroy_workqueue(events->wq);
-+	mutex_lock(&xdna->dev_lock);
-+
-+	aie4_free_msg_buffer(xdna, &events->buf);
-+	kfree(events);
-+}
-+
-+/*
-+ * Register the slices on the current channel. If this does not succeed,
-+ * the caller stops the channel.
-+ */
-+int aie4_async_events_register(struct amdxdna_dev_hdl *ndev, u32 num_events)
-+{
-+	struct aie4_async_events *events = ndev->async_events;
-+	struct amdxdna_dev *xdna = ndev->aie.xdna;
-+	u32 i, cnt;
-+	int ret;
-+
-+	drm_WARN_ON(&xdna->ddev, !mutex_is_locked(&xdna->dev_lock));
-+
-+	cnt = min(num_events, events->event_cnt);
-+	for (i = 0; i < cnt; i++) {
-+		struct aie4_async_event *e = &events->event[i];
-+
-+		/* Clear any event the previous channel left. */
-+		e->resp.status = MAX_AIE4_MSG_STATUS_CODE;
-+		ret = aie4_async_event_send(e);
-+		if (ret) {
-+			XDNA_ERR(xdna, "Failed to register async event buffer %u, ret %d",
-+				 i, ret);
-+			return ret;
-+		}
-+	}
-+
-+	XDNA_DBG(xdna, "Registered %u async event buffers", cnt);
-+	return 0;
-+}
-+
-+/* Bump @gen so workers skip events from the destroyed channel. */
-+void aie4_async_events_stop(struct amdxdna_dev_hdl *ndev)
-+{
-+	struct aie4_async_events *events = ndev->async_events;
-+
-+	if (events)
-+		WRITE_ONCE(events->gen, events->gen + 1);
-+}
-diff --git a/drivers/accel/amdxdna/aie4_message.c b/drivers/accel/amdxdna/aie4_message.c
-index bc862cbe68f3..cb3135789398 100644
---- a/drivers/accel/amdxdna/aie4_message.c
-+++ b/drivers/accel/amdxdna/aie4_message.c
-@@ -25,6 +25,31 @@ u32 aie4_msg_pasid(struct amdxdna_client *client)
- 	       FIELD_PREP(AIE4_MSG_PASID_VLD, 1);
- }
- 
-+int aie4_alloc_msg_buffer(struct amdxdna_dev *xdna, struct aie4_msg_buf *buf, u32 size)
-+{
-+	void *vaddr;
-+
-+	vaddr = amdxdna_alloc_msg_buffer(xdna, &size, &buf->dma_addr);
-+	if (IS_ERR(vaddr)) {
-+		/* Leave the buffer empty, so aie4_free_msg_buffer() skips it. */
-+		buf->vaddr = NULL;
-+		return PTR_ERR(vaddr);
-+	}
-+
-+	buf->vaddr = vaddr;
-+	buf->size = size;
-+	return 0;
-+}
-+
-+void aie4_free_msg_buffer(struct amdxdna_dev *xdna, struct aie4_msg_buf *buf)
-+{
-+	if (!buf->vaddr)
-+		return;
-+
-+	amdxdna_free_msg_buffer(xdna, buf->size, buf->vaddr, buf->dma_addr);
-+	buf->vaddr = NULL;
-+}
-+
- int aie4_suspend_fw(struct amdxdna_dev_hdl *ndev)
- {
- 	DECLARE_AIE_MSG(aie4_msg_suspend, AIE4_MSG_OP_SUSPEND);
-@@ -235,7 +260,7 @@ int aie4_attach_work_buffer(struct amdxdna_dev_hdl *ndev)
- 	struct amdxdna_dev *xdna = ndev->aie.xdna;
- 	int ret;
- 
--	req.buff_addr = ndev->work_buf_addr;
-+	req.buff_addr = ndev->work_buf.dma_addr;
- 	req.buff_size = AIE4_WORK_BUFFER_MIN_SIZE;
- 
- 	ret = aie_send_mgmt_msg_wait(&ndev->aie, &msg);
-@@ -253,8 +278,8 @@ int aie4_start_fw_log(struct amdxdna_dev_hdl *ndev, u32 level)
- 	struct amdxdna_dev *xdna = ndev->aie.xdna;
- 	int ret;
- 
--	req.buff_addr = ndev->fw_log_buf_addr;
--	req.buff_size = ndev->fw_log_buf_size;
-+	req.buff_addr = ndev->fw_log_buf.dma_addr;
-+	req.buff_size = ndev->fw_log_buf.size;
- 	req.log_level = level;
- 
- 	ret = aie_send_mgmt_msg_wait(&ndev->aie, &msg);
-@@ -262,7 +287,7 @@ int aie4_start_fw_log(struct amdxdna_dev_hdl *ndev, u32 level)
- 		XDNA_WARN(xdna, "Failed to start fw log, ret %d", ret);
- 	else
- 		XDNA_DBG(xdna, "Started fw log, level %u size 0x%x",
--			 level, ndev->fw_log_buf_size);
-+			 level, ndev->fw_log_buf.size);
- 
- 	return ret;
- }
-@@ -346,3 +371,29 @@ int aie4_configure_hw_context_cert_log(struct amdxdna_dev_hdl *ndev,
- 
- 	return ret;
- }
-+
-+int aie4_register_async_event_msg(struct amdxdna_dev_hdl *ndev, dma_addr_t addr,
-+				  u32 size, void *handle,
-+				  int (*cb)(void *, void __iomem *, size_t))
-+{
-+	struct aie4_msg_async_event_config_req req = { 0 };
-+	struct xdna_mailbox_msg msg = {
-+		.send_data = (u8 *)&req,
-+		.send_size = sizeof(req),
-+		.handle = handle,
-+		.opcode = AIE4_MSG_OP_ASYNC_EVENT_REPORT,
-+		.notify_cb = cb,
-+	};
-+
-+	/* A mailbox timeout leaves no channel. */
-+	if (!ndev->aie.mgmt_chann)
-+		return -ENODEV;
-+
-+	/* Management buffers are in the default domain, so pasid stays 0. */
-+	req.buff_addr = addr;
-+	req.buff_size = size;
-+
-+	XDNA_DBG(ndev->aie.xdna, "Register async event buffer 0x%llx size 0x%x",
-+		 addr, size);
-+	return xdna_mailbox_send_msg(ndev->aie.mgmt_chann, &msg);
-+}
-diff --git a/drivers/accel/amdxdna/aie4_msg_priv.h b/drivers/accel/amdxdna/aie4_msg_priv.h
-index 977f7651341a..f8c94cf316fd 100644
---- a/drivers/accel/amdxdna/aie4_msg_priv.h
-+++ b/drivers/accel/amdxdna/aie4_msg_priv.h
-@@ -6,12 +6,14 @@
- #ifndef _AIE4_MSG_PRIV_H_
- #define _AIE4_MSG_PRIV_H_
- 
-+#include <linux/bits.h>
- #include <linux/sizes.h>
- #include <linux/types.h>
- 
- enum aie4_msg_opcode {
- 	AIE4_MSG_OP_IDENTIFY                         = 0x10002,
- 	AIE4_MSG_OP_SUSPEND                          = 0x10003,
-+	AIE4_MSG_OP_ASYNC_EVENT_REPORT               = 0x10004,
- 	AIE4_MSG_OP_SET_RUNTIME_CONFIG               = 0x10007,
- 	AIE4_MSG_OP_QUERY_CERT_FIRMWARE_VERSION      = 0x1000F,
- 
-@@ -37,6 +39,7 @@ enum aie4_msg_status {
- 	AIE4_MSG_STATUS_SUCCESS = 0x0,
- 	AIE4_MSG_STATUS_ERROR = 0x1,
- 	AIE4_MSG_STATUS_NOTSUPP = 0x2,
-+	AIE4_MSG_STATUS_ASYNC_EVENT_MSGS_FULL = 0x3,
- 	MAX_AIE4_MSG_STATUS_CODE = 0x4,
- };
- 
-@@ -322,4 +325,81 @@ struct aie4_msg_start_fw_log_resp {
- 	enum aie4_msg_status status;
- } __packed;
- 
-+#define AIE4_ASYNC_BUF_SIZE		SZ_8K
-+
-+/* AIE4_MSG_OP_ASYNC_EVENT_REPORT: register one async event report buffer. */
-+struct aie4_msg_async_event_config_req {
-+	__u64 buff_addr;
-+	__u32 pasid;
-+	__u32 buff_size;
-+} __packed;
-+
-+/* Sent by firmware once it has written an event into the buffer. */
-+struct aie4_msg_async_event_config_resp {
-+	enum aie4_msg_status status;
-+	__u32 type;
-+} __packed;
-+
-+enum aie4_msg_async_event_type {
-+	AIE4_ASYNC_EVENT_TYPE_AIE_ERROR,
-+	AIE4_ASYNC_EVENT_TYPE_RESERVED1,
-+	AIE4_ASYNC_EVENT_TYPE_CTX_ERROR,
-+	AIE4_ASYNC_EVENT_TYPE_RESERVED2,
-+	MAX_AIE4_ASYNC_EVENT_TYPE,
-+};
-+
-+/* Maximum number of uCs in an app health report. */
-+#define AIE4_MPNPUFW_MAX_UC_COUNT	6
-+
-+/* Field masks for the packed version and ctx_num_uc words. */
-+#define AIE4_APP_HEALTH_MAJOR_VER	GENMASK(15, 0)
-+#define AIE4_APP_HEALTH_MINOR_VER	GENMASK(31, 16)
-+#define AIE4_APP_HEALTH_CTX_STATUS	GENMASK(15, 0)
-+#define AIE4_APP_HEALTH_NUM_UC		GENMASK(31, 16)
-+
-+/* Context error types in struct aie4_async_ctx_error. */
-+enum aie4_msg_async_ctx_error_type {
-+	AIE4_ASYNC_EVENT_CTX_ERR_HWSCH_FAILURE,
-+	AIE4_ASYNC_EVENT_CTX_ERR_STOP_FAILURE,
-+	AIE4_ASYNC_EVENT_CTX_ERR_AIE_FAILURE,
-+	AIE4_ASYNC_EVENT_CTX_ERR_PREEMPTION_TIMEOUT,
-+	AIE4_ASYNC_EVENT_CTX_ERR_NEW_PROCESS_FAILURE,
-+	AIE4_ASYNC_EVENT_CTX_ERR_UC_CRITICAL_ERROR,
-+	AIE4_ASYNC_EVENT_CTX_ERR_UC_COMPLETION_TIMEOUT,
-+};
-+
-+struct aie4_uc_health_info {
-+	__u32 uc_idx;
-+	__u32 uc_idle_status;
-+	__u32 misc_status;
-+	__u32 fw_state;
-+	__u32 page_idx;
-+	__u32 offset;
-+	__u32 restore_page;
-+	__u32 restore_offset;
-+	__u32 uc_ear;
-+	__u32 uc_esr;
-+	__u32 uc_pc;
-+};
-+
-+/*
-+ * App health report written with a context error. version is 0 when firmware
-+ * could not collect one. runlist_read_idx is the index of the run list entry
-+ * that was running.
-+ */
-+struct aie4_msg_app_health_report {
-+	__u32 version;
-+	__u32 context_id;
-+	__u32 ctx_num_uc;
-+	__u32 runlist_read_idx;
-+	struct aie4_uc_health_info uc_info[AIE4_MPNPUFW_MAX_UC_COUNT];
-+};
-+
-+/* Report in the buffer for a context event. */
-+struct aie4_async_ctx_error {
-+	__u32 ctx_id;
-+	__u32 error_type;
-+	struct aie4_msg_app_health_report app_health_report;
-+};
-+
- #endif /* _AIE4_MSG_PRIV_H_ */
-diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
-index 7a7df655e5f8..5910563b6c1d 100644
---- a/drivers/accel/amdxdna/aie4_pci.c
-+++ b/drivers/accel/amdxdna/aie4_pci.c
-@@ -111,6 +111,11 @@ static void aie4_mailbox_fini(struct amdxdna_dev_hdl *ndev)
- 	struct amdxdna_dev *xdna = ndev->aie.xdna;
- 
- 	aie_destroy_chann(&ndev->aie, &ndev->aie.mgmt_chann);
-+	/*
-+	 * Ignore late events from this channel; the next hardware start
-+	 * registers the buffers again.
-+	 */
-+	aie4_async_events_stop(ndev);
- 	drmm_kfree(&xdna->ddev, ndev->mbox);
- 	ndev->mbox = NULL;
- }
-@@ -389,11 +394,9 @@ static int aie4_config_fw(struct amdxdna_dev_hdl *ndev)
- 	 * Give the firmware high performance DRAM to log into with less
- 	 * verbose level.
- 	 */
--	if (ndev->fw_log_buf) {
--		ret = aie4_start_fw_log(ndev, AIE4_FW_LOG_LEVEL_ERR);
--		if (ret == -ETIME)
--			return ret;
--	}
-+	ret = aie4_start_fw_log(ndev, AIE4_FW_LOG_LEVEL_ERR);
-+	if (ret == -ETIME)
-+		return ret;
- 
- 	return 0;
- }
-@@ -485,6 +488,11 @@ static int aie4_vf_hw_start(struct amdxdna_dev_hdl *ndev)
- 	if (ret)
- 		goto mbox_fini;
- 
-+	/*
-+	 * A VF registers no async event buffers, so firmware keeps none of
-+	 * its memory across a VF reset or driver reload.
-+	 */
-+
- 	ret = aie4_restore_power_mode(ndev);
- 	if (ret)
- 		goto partition_fini;
-@@ -532,6 +540,11 @@ static int aie4_classic_hw_start(struct amdxdna_dev_hdl *ndev)
- 	if (ret)
- 		goto mbox_fini;
- 
-+	/* One async event buffer per column. */
-+	ret = aie4_async_events_register(ndev, ndev->total_col);
-+	if (ret)
-+		goto partition_fini;
-+
- 	ret = aie4_restore_power_mode(ndev);
- 	if (ret)
- 		goto partition_fini;
-@@ -1029,70 +1042,33 @@ static int aie4_set_state(struct amdxdna_client *client,
- static int aie4_alloc_work_buffer(struct amdxdna_dev_hdl *ndev)
- {
- 	struct amdxdna_dev *xdna = ndev->aie.xdna;
--	u32 buf_size = AIE4_WORK_BUFFER_MIN_SIZE;
--
--	ndev->work_buf = amdxdna_alloc_msg_buffer(xdna, &buf_size,
--						  &ndev->work_buf_addr);
--	if (IS_ERR(ndev->work_buf)) {
--		int ret = PTR_ERR(ndev->work_buf);
-+	int ret;
- 
-+	ret = aie4_alloc_msg_buffer(xdna, &ndev->work_buf, AIE4_WORK_BUFFER_MIN_SIZE);
-+	if (ret) {
- 		XDNA_ERR(xdna, "Failed to alloc work buffer, size 0x%x",
- 			 AIE4_WORK_BUFFER_MIN_SIZE);
--		ndev->work_buf = NULL;
- 		return ret;
- 	}
- 
--	ndev->work_buf_size = buf_size;
--	XDNA_DBG(xdna, "Work buffer allocated: size 0x%x", buf_size);
--
-+	XDNA_DBG(xdna, "Work buffer allocated: size 0x%x", ndev->work_buf.size);
- 	return 0;
- }
- 
--static void aie4_free_work_buffer(struct amdxdna_dev_hdl *ndev)
-+static int aie4_alloc_fw_log_buffer(struct amdxdna_dev_hdl *ndev)
- {
- 	struct amdxdna_dev *xdna = ndev->aie.xdna;
-+	int ret;
- 
--	if (!ndev->work_buf)
--		return;
--
--	amdxdna_free_msg_buffer(xdna, ndev->work_buf_size, ndev->work_buf,
--				ndev->work_buf_addr);
--	ndev->work_buf = NULL;
--}
--
--/*
-- * Firmware logging is best effort: a device that cannot spare the buffer still
-- * runs, it just does not log. Never fail hw start or probe on this.
-- */
--static void aie4_alloc_fw_log_buffer(struct amdxdna_dev_hdl *ndev)
--{
--	struct amdxdna_dev *xdna = ndev->aie.xdna;
--	u32 buf_size = AIE4_FW_LOG_BUF_SIZE;
--
--	ndev->fw_log_buf = amdxdna_alloc_msg_buffer(xdna, &buf_size,
--						    &ndev->fw_log_buf_addr);
--	if (IS_ERR(ndev->fw_log_buf)) {
--		XDNA_WARN(xdna, "Failed to alloc fw log buffer, size 0x%x",
--			  AIE4_FW_LOG_BUF_SIZE);
--		ndev->fw_log_buf = NULL;
--		return;
-+	ret = aie4_alloc_msg_buffer(xdna, &ndev->fw_log_buf, AIE4_FW_LOG_BUF_SIZE);
-+	if (ret) {
-+		XDNA_ERR(xdna, "Failed to alloc fw log buffer, size 0x%x",
-+			 AIE4_FW_LOG_BUF_SIZE);
-+		return ret;
- 	}
- 
--	ndev->fw_log_buf_size = buf_size;
--	XDNA_DBG(xdna, "FW log buffer allocated: size 0x%x", buf_size);
--}
--
--/* Free logging buffer after firmware execution has stopped. */
--static void aie4_free_fw_log_buffer(struct amdxdna_dev_hdl *ndev)
--{
--	struct amdxdna_dev *xdna = ndev->aie.xdna;
--
--	if (!ndev->fw_log_buf)
--		return;
--
--	amdxdna_free_msg_buffer(xdna, ndev->fw_log_buf_size, ndev->fw_log_buf,
--				ndev->fw_log_buf_addr);
--	ndev->fw_log_buf = NULL;
-+	XDNA_DBG(xdna, "FW log buffer allocated: size 0x%x", ndev->fw_log_buf.size);
-+	return 0;
- }
- 
- static int aie4_pf_init(struct amdxdna_dev *xdna)
-@@ -1107,17 +1083,20 @@ static int aie4_pf_init(struct amdxdna_dev *xdna)
- 	if (ret)
- 		return ret;
- 
--	aie4_alloc_fw_log_buffer(xdna->dev_handle);
-+	ret = aie4_alloc_fw_log_buffer(xdna->dev_handle);
-+	if (ret)
-+		goto free_work_buf;
- 
- 	ret = aie4_pf_hw_start(xdna->dev_handle);
- 	if (ret)
--		goto free_work_buf;
-+		goto free_fw_log_buf;
- 
- 	return 0;
- 
-+free_fw_log_buf:
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->fw_log_buf);
- free_work_buf:
--	aie4_free_fw_log_buffer(xdna->dev_handle);
--	aie4_free_work_buffer(xdna->dev_handle);
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->work_buf);
- 	return ret;
- }
- 
-@@ -1129,7 +1108,16 @@ static int aie4_vf_init(struct amdxdna_dev *xdna)
- 	if (ret)
- 		return ret;
- 
--	return aie4_vf_hw_start(xdna->dev_handle);
-+	/* A VF registers no buffers with firmware; allocate only the workqueue. */
-+	ret = aie4_async_events_alloc(xdna->dev_handle, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = aie4_vf_hw_start(xdna->dev_handle);
-+	if (ret)
-+		aie4_async_events_free(xdna->dev_handle);
-+
-+	return ret;
- }
- 
- static int aie4_classic_init(struct amdxdna_dev *xdna)
-@@ -1144,18 +1132,27 @@ static int aie4_classic_init(struct amdxdna_dev *xdna)
- 	if (ret)
- 		return ret;
- 
--	aie4_alloc_fw_log_buffer(xdna->dev_handle);
-+	ret = aie4_alloc_fw_log_buffer(xdna->dev_handle);
-+	if (ret)
-+		goto free_work_buf;
-+
-+	ret = aie4_async_events_alloc(xdna->dev_handle, AMDXDNA_MAX_ASYNC_EVENT_BUFS);
-+	if (ret)
-+		goto free_fw_log_buf;
- 
- 	ret = aie4_classic_hw_start(xdna->dev_handle);
- 	if (ret)
--		goto free_work_buf;
-+		goto free_events_buffer;
- 
- 	amdxdna_pm_init(xdna);
- 	return 0;
- 
-+free_events_buffer:
-+	aie4_async_events_free(xdna->dev_handle);
-+free_fw_log_buf:
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->fw_log_buf);
- free_work_buf:
--	aie4_free_fw_log_buffer(xdna->dev_handle);
--	aie4_free_work_buffer(xdna->dev_handle);
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->work_buf);
- 	return ret;
- }
- 
-@@ -1163,21 +1160,23 @@ static void aie4_pf_fini(struct amdxdna_dev *xdna)
- {
- 	aie4_sriov_stop(xdna->dev_handle);
- 	aie4_pf_hw_stop(xdna->dev_handle);
--	aie4_free_fw_log_buffer(xdna->dev_handle);
--	aie4_free_work_buffer(xdna->dev_handle);
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->fw_log_buf);
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->work_buf);
- }
- 
- static void aie4_vf_fini(struct amdxdna_dev *xdna)
- {
- 	aie4_vf_hw_stop(xdna->dev_handle);
-+	aie4_async_events_free(xdna->dev_handle);
- }
- 
- static void aie4_classic_fini(struct amdxdna_dev *xdna)
- {
- 	amdxdna_pm_fini(xdna);
- 	aie4_classic_hw_stop(xdna->dev_handle);
--	aie4_free_fw_log_buffer(xdna->dev_handle);
--	aie4_free_work_buffer(xdna->dev_handle);
-+	aie4_async_events_free(xdna->dev_handle);
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->fw_log_buf);
-+	aie4_free_msg_buffer(xdna, &xdna->dev_handle->work_buf);
- }
- 
- static int aie4_ctx_hysteresis_get(void *data, u64 *val)
-diff --git a/drivers/accel/amdxdna/aie4_pci.h b/drivers/accel/amdxdna/aie4_pci.h
-index 158e68199952..9c37c78169bf 100644
---- a/drivers/accel/amdxdna/aie4_pci.h
-+++ b/drivers/accel/amdxdna/aie4_pci.h
-@@ -20,6 +20,8 @@
- /* Default context switch hysteresis timeout in microseconds. */
- #define AIE4_CTX_HYSTERESIS_US	1000
- 
-+struct aie4_async_events;
-+
- struct cert_comp {
- 	struct amdxdna_dev_hdl          *ndev;
- 	u32                             msix_idx;
-@@ -87,6 +89,18 @@ struct amdxdna_dev_priv {
- 	const struct aie_hw_ops		*hw_ops;
- };
- 
-+/*
-+ * struct aie4_msg_buf - DMA buffer shared with firmware
-+ * @vaddr: CPU address, NULL when not allocated
-+ * @dma_addr: device address
-+ * @size: allocated size, rounded up by aie4_alloc_msg_buffer()
-+ */
-+struct aie4_msg_buf {
-+	void		*vaddr;
-+	dma_addr_t	dma_addr;
-+	u32		size;
-+};
-+
- struct amdxdna_dev_hdl {
- 	struct aie_device		aie;
- 	const struct amdxdna_dev_priv	*priv;
-@@ -106,13 +120,9 @@ struct amdxdna_dev_hdl {
- 	struct xarray                   cert_comp_xa; /* device level indexed by msix id */
- 	struct mutex                    cert_comp_lock; /* protects cert_comp operations*/
- 
--	void				*work_buf;
--	dma_addr_t			work_buf_addr;
--	u32				work_buf_size;
--
--	void				*fw_log_buf;
--	dma_addr_t			fw_log_buf_addr;
--	u32				fw_log_buf_size;
-+	struct aie4_msg_buf		work_buf;
-+	struct aie4_msg_buf		fw_log_buf;
-+	struct aie4_async_events	*async_events;
- 
- 	u8				pw_mode;
- 
-@@ -127,6 +137,12 @@ enum aie4_fw_feature {
- 	AIE4_FEATURE_MAX
- };
- 
-+/* aie4_error.c */
-+int aie4_async_events_alloc(struct amdxdna_dev_hdl *ndev, u32 num_events);
-+void aie4_async_events_free(struct amdxdna_dev_hdl *ndev);
-+int aie4_async_events_register(struct amdxdna_dev_hdl *ndev, u32 num_events);
-+void aie4_async_events_stop(struct amdxdna_dev_hdl *ndev);
-+
- /* aie4_message.c */
- int aie4_query_aie_metadata(struct amdxdna_dev_hdl *ndev,
- 			    struct amdxdna_drm_query_aie_metadata *metadata);
-@@ -149,7 +165,12 @@ int aie4_set_ctx_hysteresis(struct amdxdna_dev_hdl *ndev, u32 timeout_us);
- int aie4_configure_hw_context_cert_log(struct amdxdna_dev_hdl *ndev,
- 				       u32 hw_context_id, u32 property,
- 				       const struct aie4_msg_context_config_cert_logging *cl);
-+int aie4_register_async_event_msg(struct amdxdna_dev_hdl *ndev, dma_addr_t addr,
-+				  u32 size, void *handle,
-+				  int (*cb)(void *, void __iomem *, size_t));
- u32 aie4_msg_pasid(struct amdxdna_client *client);
-+int aie4_alloc_msg_buffer(struct amdxdna_dev *xdna, struct aie4_msg_buf *buf, u32 size);
-+void aie4_free_msg_buffer(struct amdxdna_dev *xdna, struct aie4_msg_buf *buf);
- 
- /* aie4_ctx.c */
- enum aie4_hwctx_flags {
--- 
-2.34.1
+The code validates and onlines one tag group at a time. Only the Add
+response waits for the whole list. Should the doc say that?
+
+
+> +arrive within 20 seconds is refused as a whole: the watchdog answers
+> +with an empty Add Dynamic Capacity Response so the device can reclaim
+> +the offer, and the staged extents are discarded.
+> +
+> +From the pending list, extents that share a (non-null) tag are
+> +extracted into a tag group so that each group can be validated as a
+> +unit; a group that is accepted becomes a :code:`struct
+> +cxl_dc_tag_group`.  A tag group is one logical allocation.  An untagged
+> +extent is an allocation of its own and becomes a single-member group.
+> +
+> +Group-level validation (:code:`cxl_validate_group()`,
+> +:code:`drivers/cxl/core/mbox.c`) drops the whole group if any check
+> +fails:
+> +
+> +* `Host-wide tag uniqueness`: a non-null tag must not already
+> +  correspond to a live :code:`cxl_dc_tag_group` anywhere on this host.
+> +  The orchestrator / Fabric Manager owns tag assignment (CXL r4.0
+> +  Section 9.13.3.1 "DCD Management by FM" and Section 7.6.7.6 "DCD
+> +  Management Command Set for LD-FAM"); the list in
+> +  :code:`drivers/cxl/core/extent.c` (:code:`cxl_tag_register()` /
+> +  :code:`cxl_tag_already_committed()`) catches firmware bugs and
+
+
+The section names a lot of static helpers and file paths that can go
+stale. The rules themselves stay valid. Maybe describe the rules and
+keep only the user-visible names, such as tag_groupX.Y, extentX.Y and
+untagged?
+
+
+snip
+> +* The extent's DPA range must lie within a DC partition of the memdev
+> +  (:code:`cxl_extent_dc_partition()`).  On a sharable partition the
+> +  extent must carry a tag; on a non-sharable one its shared extent
+> +  sequence must be 0.
+> +* The extent's DPA range must resolve to a CXL region via
+> +  :code:`cxl_dpa_to_region()`.  An extent with no owning region is
+> +  dropped, as is one whose :code:`dax_region` has not finished its
+> +  probe-time scan or has no driver bound (see Recovery below).
+
+
+There isn't a 'Recovery' section.
+
+
+snip
+> +Releasing Extents
+> +-----------------
+> +
+> +A release may be initiated by the device (a Release Capacity event) or
+> +by the host, for example when tearing down a region.  A host may also
+> +issue a Release Dynamic Capacity Response not associated with any
+> +event, an "unsolicited release", at any time (CXL r4.0 Section 9.13.3).
+
+
+The spec calls opcode 4803h "Release Dynamic Capacity" (8.2.10.9.9.4).
+This section says "Release Dynamic Capacity Response" four times.
+Suggest using the spec name.
+
+
+> +The host-initiated path runs :code:`dc_tag_group_teardown()` for each
+> +tag group of the region: it invalidates the region's cached lines,
+> +returns the group with its own Release Dynamic Capacity Response and
+> +unregisters its extents.  The device-initiated path goes through the
+> +release chain in :code:`drivers/cxl/core/mbox.c`.
+
+
+This says teardown always invalidates, but teardown releases even when
+the invalidation fails (raised on patch 6), while the device-initiated
+path below keeps the group when it fails (patch 11). Whichever policy
+is chosen, update the doc to state it for both paths.
+
+snip
+
+> +
+> +* The extent is resolved by :code:`cxl_resolve_extent()` to its CXL
+> +  region and :code:`cxl_dc_tag_group`.
+> +* An extent the host does not own is acknowledged so the device knows
+> +  the host is not using it: its DPA range resolves to no region, to a
+> +  region whose :code:`cxlr_dax` is not set up, or to a range that
+> +  overlaps nothing the host owns (for example, an extent left over
+> +  from a host crash that has not yet been re-claimed, or a duplicate
+
+
+s/re-claimed/reclaimed
 
