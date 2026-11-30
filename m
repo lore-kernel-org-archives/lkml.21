@@ -1,71 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059688;
-	b=ZMYrq6NVThLevmQ1W5oeoUfFczgNMTODi91dKiPlgH1j9UxKa7ECaZkqg2QlnnFoUtmy
-	 6lA+NEOJhwpMO0XjqNoegzonuoAny/7ijSm9H8wCwdKBIH2AGUzYiR2fI04cn/bww3aGk
-	 p8aTK6HU0h5g9oqMW1C1irFgSk5IraXzXudh+/eYRmZ3nbTbLcNZsiJq4iJNGWeNJKS3R
-	 hOBGy73t8IdMEutXX7OnR+KwKZ3fnezadwV5pDll30oYW75G457qumMzT57vg2sVcwmHk
-	 Cp2T2WuZMRQsq9UXWLymWNfXSdXKVtSVrdbUChuSC+sa3AnKZF73+Fhs1f6XGH4YacQ==
+	t=1796059693;
+	b=zGuUHkAG8Jt32gFHuiaKHiNsWU0WSEW29n+J6Replbd+9AGp0KevrGDxbs/bUIk0wZoT
+	 9a9otfyrD4/NW++YeQmc0kv4KRZ8qGZai5NuhHAaCRMI9ucryWMd/2KaHybetYXlFzc4k
+	 8tNqLSpuKa0hcGfxxc/gQknjOMFsxND92IBhTGjqx2IbS4dpn1IMcoLmDoyPZtJjh07OG
+	 Ks/IiGeJ32SXkNPTb2YNqn7sl0qR5Qf5P6IY1P95KaKlefkYblKwh8krFIIyBpnmm8PMM
+	 otwrrFbrgm9WFweHRWdbSNGJAIclUzPX5be7FRNAACNrZvOO0CbMQAvVIjO7ATcxVww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059688;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Au69ACXKJQ7n05QQS+wLMslmY4WtRmhCY3bN81B5u9k=;
-	b=MpOtr0P/NwpSIbGBDHOUw0oKLR8AKsh1p84YnAoTnKjK5EhabxRa9ppQ6bIbtY1gVb1h
-	 A7G8QVGiQ1Gftyo89tzwf6k0MkJxzbL4r+5mRHZpBGkXEyq0sc4ScsSUL/D6u58uRp5ZX
-	 cpWrMdTGrDLfRpkoojfNrtZipjV6DlAuQWqKBk3h/xiyEWc7STpPZ0MizFXK2qhgv227O
-	 8bk2ixiNsaRTPdwZUhq1ohRe0mkZH4UlthyJ8VpU1UTXkeuZhXwgKPHUksp22EbySjAFh
-	 wRBvQ5uJbLWyi/zwG8wcIb7naZrsduhEKxMqJ78ULS+YDWQM3ug0SqT4LwJNnO6dOvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059693;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
+	b=nDGiCuXI9lS7FhfqgyPZBFrBC4uSgHQS7Wv4JorPSnhzkQY4i/63N88LmEwoKofAeFaE
+	 +vmo6VCVX+Ookui4RIjiSN2W9erkZtWscUs9Oda9/bLHs0oi+Q/ERw6g0GepQ4/TzPqux
+	 DIG41chJZLw5VewGUxwR2OESDJ5fzWSHmG2jPmE5Qs6+Zi7TxJ7XQ3oJdXIx/28AQePWP
+	 tPrBSiTTAouueRoQYYreyuZeH3HCb/KQHkmrbY+1iqgkCpclBiVe+NZ/CMq1XkzbagG9/
+	 PgC+1SJILiQVJfFcHffxF2Ws6juCzhDaaSl9715s+yQNFiWsrx82SeB/PDLXeIR4oXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3YZzB6FB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5su8iCLU;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzTgCqPI;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rJ3kDVeD;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9049C606A320;
-	Mon, 30 Nov 2026 17:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9049C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C722606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:28:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C722606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3YZzB6FB;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=5su8iCLU
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796059685;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EzTgCqPI;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rJ3kDVeD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796059693;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Au69ACXKJQ7n05QQS+wLMslmY4WtRmhCY3bN81B5u9k=;
-	b=3YZzB6FB0Mq64jzPs08mxLi2Yp8h18ie+j1cd3mkZq/s1rr+W2AbAqMEGTOFuef+fxc2QJ
-	0cVCdL1xCTZ5HbOq8dwsrxKvoASi0i5Hq1Tr1drg9Fm5TOWCc8cymNEKGBc5BtHVcFZcen
-	S0NQLgRO8QISaggyUGlyRXGDxm0VvExxoE2AOT7MgZtaKtxH0UePr7sjy8XfCDYWZ7iDC+
-	TblIjTSqlLNtB2bt9VyVoutTMx0EzkVA/v5KFtee7GnRHtk0djJoqpNvcVenQXu/5s7VF6
-	tCgesP2BJfLaRzV2eC0hWgndvRZHjokOKNLs80gZR/BShReBOU6Yo37kp+qpzg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796059685;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Au69ACXKJQ7n05QQS+wLMslmY4WtRmhCY3bN81B5u9k=;
-	b=5su8iCLUf9j+NoDWzWqZEegMdWUffbO6boeCXhH6osKAyLGIsySH0EpICYTyru1t10W57B
-	IRW3QjYjALrFcXDw==
-To: Eliav Farber <farbere@amazon.com>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
-Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
- Sergey Senozhatsky <senozhatsky@chromium.org>, printk@lists.linux.dev,
- linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, Eliav Farber
- <farbere@amazon.com>
-Subject: Re: [PATCH] serial: core: Don't spin for nbcon ownership with the
- port lock held
-In-Reply-To: <20261130155133.37435-1-farbere@amazon.com>
-References: <20261130155133.37435-1-farbere@amazon.com>
-Date: Mon, 30 Nov 2026 18:34:04 +0106
-Message-ID: <87zeuq1b6j.fsf@jogness.linutronix.de>
+	bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
+	b=EzTgCqPIN6dATujrJg+sDoR6Yzbj9w3IH7tWRNecVQfh6ia8abR9NdgLHqfdrN2Wqkqgf6
+	gguFwvWIIRbYRzF2y4LgL4SERnXzDYbmxx5JuiaZCTlfp9gAqMiBn15i5dSjjq2wcgIy4/
+	C/k4lPXLaG3VKjkNmJSQstHFVkiOTnA=
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-599-VLwT77E0OAileAKDIUg2vQ-1; Mon, 30 Nov 2026 17:28:09 +0000
+X-MC-Unique: VLwT77E0OAileAKDIUg2vQ-1
+X-Mimecast-MFC-AGG-ID: VLwT77E0OAileAKDIUg2vQ_1796059688
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c50547b4992so750069166b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:28:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796059688; x=1796664488; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
+        b=rJ3kDVeD4c77M17Vku2oWEMfN6fYcrOncrpnWfOX0nnjKYb9+5/oXPHXxeKszb/FPd
+         GuTm8Ix3wVcDE1THEWv6EMixgjchXSovG12w5PrAFpwG7WcwICuHxMdmiu/woxLL7ZxP
+         2niyDKCqDX2BOMT3m9QjBRwN7LiGMmL71IMIMBxxu0EkRuMkpQJ8xz6pSwRXW6uEEQ5g
+         P5M+HN121fSZEPE9LUKvu52HX5PBQdhEL2IveAzwAftHugk1CmJrMSR2gJcVZg+5k8jJ
+         2azhTkWyNuIyevF/a6g94TXRsH6LxN+FMUXPMJfr6tGOLpweCOwJyyYLhc/7xB1zWfBS
+         Td8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796059688; x=1796664488;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xsoiRur7zv5OrUVJlTqA2s+Vfph4ZnuuLJgoPdAYGdw=;
+        b=GPdRKau/JS5GUlDLSSqRH37RhspuEA5sB58rTLHdXyoJl0Jf3GeFR1GxW4MnD7qPQz
+         Pe5abiWfLX1lCFTYU4kJ0+BjyQK0MSjkUUiw+/DnppUqeakfu9MpQm5hR1uLDju7HTeF
+         SQ3lO2UKR4qpjSnlhcCI3iPr/hQ3lLV9D3jSkC9AZKTPSov9lvlcvkoGCNrp9ObG4tnr
+         G5PcYOgWIAVatJMscPyR5vL4vxNcRiVpcR6ycYcs3dvwAZxN/XEOciVngJ/vLJ18NsXR
+         j2qhBfKFR2AIrM5WHXOwMAjUM3+EJ+Mi6+O9OAjdhYul8g4/96HWLDqkU2/YFnN06cE5
+         TQwQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoXDR6dfA6SBSqOr5lubyH1Up3roApXdE4xHeJQgFjIQouFakLwUQzbuQVo2S2vYJwElM4V4Jl24KI8D8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wqIbR+cZB3nrh8lxNGLNQYZq+Pf5dLaKYydJ9jjQejYSS6Mv+
+	xTfulRW8vkM3xAuHMmsOqYWJS0BPRE76v+Y85elJ94DtYFGfDodG4fYhk5CsAOPQLdk8fKKhoEf
+	rY/17/fQBDOSB6WAlxGaMG33aGEbVW/jmAUIchPFHaoUi3izkClEV+tma0b38I1C5xw==
+X-Gm-Gg: AZFdTZfzIDSdMYxZVZQB45COnnI8OdxMWdnplCprtUxy6i4G1M3o2UlFmvVFRscd+++
+	K6YOI0DOr2ogfDVrycvBA4pbaN2ftD4/nG+hH8ZaS6ucmWqPahTlwr8G9DbLLvY40lwKhs9shPv
+	1/0k7m6OowZkUZZCuFwI3PUaDivn9/jeYMwMSS5vxiXUvuqjP2Z2pmOvF8CyHIpJiBYB3YSsYQT
+	ZUsjLm/3AUUqng1MpHYlEnTWUM2ea0lHvGN2FnMcE/xOCdtYDSFtlt7RbGW3auk/6iBqf09j5s0
+	mf/NBd5qmFVCx/fTbS75tb/J45J38SLvFppcfWT4lStmrBFiDST1CCWsO+dXVgyyrbV8LSDFyOi
+	33BALo9V9QSbaj4gCnIuNFZjLlJMVh6MgiaBYB+YoveWXPJoXe305ChjIyRmILOdJwNmnZL+1S7
+	Ki8ccTN0ocADwN9L4S/X5Z/HoDYg3GA3cyGTxPDdSM9pidsLBy029RBUXPjgFXl1epSpKsxvxqm
+	hDTS9Ix8kcwX2k7dXgPRHPMTBZ9f6PrP2icAOkmP9K+ZP2s+Inx
+X-Received: by 2002:a17:906:f885:b0:c4c:fd37:bb0c with SMTP id a640c23a62f3a-c513aaea94amr1905190266b.29.1796059688017;
+        Mon, 30 Nov 2026 09:28:08 -0800 (PST)
+X-Received: by 2002:a17:906:f885:b0:c4c:fd37:bb0c with SMTP id a640c23a62f3a-c513aaea94amr1905188866b.29.1796059687564;
+        Mon, 30 Nov 2026 09:28:07 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8f70fsm1173941066b.40.2026.11.30.09.28.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:28:07 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 0/5] ceph: reduce mdsc->mutex contention in the cephfs kclient
+Date: Mon, 30 Nov 2026 17:28:05 +0000
+Message-Id: <20261130172806.129767-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261126-ceph-mdsc-mutex-optimization-v8-0-5bb2299ef4ee@clyso.com>
+References: <20261126-ceph-mdsc-mutex-optimization-v8-0-5bb2299ef4ee@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,126 +120,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Hi Eliav,
+Hi Xiubo,
 
-On 2026-11-30, Eliav Farber <farbere@amazon.com> wrote:
-> uart_port_lock() and its variants take the port lock and then spin until
-> they own the nbcon console context, which synchronizes port->lock users
-> against the write_atomic() callback. The context is requested at
-> NBCON_PRIO_NORMAL, and while another CPU is in panic that request is
-> always refused, so the spin never ends.
+Thanks for fixing the replay wakeup and the async-create submitter
+self-wait from v7. There are still three issues to address:
 
-It is always refused because it is not a reacquire.
+Patch 4 drops mdsc->mutex before create_request_message() reads
+mdsc->mdsmap->m_epoch. A map update can free that map during the read.
+The ceph_monc_got_map() call also reads the epoch after unlocking.
+Please capture the epoch under the mutex for both paths.
 
-Commit 571c1ea91a73 ("printk: nbcon: Allow reacquire during panic") only
-considered the reacquire situation.
+In patch 5, a delayed forward handler can redispatch after the original
+sender has handled RESEND, even after a safe reply has unregistered the
+request but before GOT_RESULT is set. A delayed kick can also send a
+request that has since been put back on a session wait list, leaving its
+wait node linked. Please give each resend one dispatch owner, reject
+stale work at handoff, and unlink the wait node before sending.
 
-> The CPU is left holding the port lock, and in the _irq and _irqsave
-> cases it is left with interrupts disabled, so it stops answering the
-> stop IPI from panic().
+Once request encoding runs outside the mutex, it can pick up the zero
+that __unregister_request() stores in oldest_tid before publishing the
+next TID. An MDS that interprets zero as trim-all can then discard
+completion records the client still needs for retries. Please compute
+the replacement before publishing oldest_tid, so removal doesn't
+expose zero when another tracked request remains.
 
-Right, not good.
-
-> ---
->
-> Not for the commit log:
->
-> - The spin is in the shared wrapper, so every nbcon console with a
->   write_atomic() callback is exposed, not only 8250. Tested on 8250. My pl011
->   boards panic normally, and I have no hardware for the other four drivers.
->
-> - The IRQs-off caller named in the commit log is not hypothetical:
->   serial8250_handle_irq() takes the port lock through
->   guard(uart_port_lock_check_sysrq_irqsave), in hardirq context.
-
-Any foreign panic that occurs between the port-lock and ownership
-acquire can cause this.
-
-> - This may belong in printk instead. Letting a NORMAL requester give up, or
->   allowing direct acquires during panic, was discussed at
->   https://lore.kernel.org/all/84frgdcgug.fsf@jogness.linutronix.de/
->   Happy to drop this if you prefer that route.
-
-I do not think the reacquire fix should extend to general port
-locking. The idea with reacquire is that the ex-owner already has the
-port lock and just needs to reacquire in order to finish some important
-task (such as re-enabling interrupts).
-
-> diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-> index 4eeb8253752a..24d1e693d836 100644
-> --- a/include/linux/serial_core.h
-> +++ b/include/linux/serial_core.h
-> @@ -665,7 +665,15 @@ static inline bool __uart_port_using_nbcon(struct uart_port *up)
->  	return true;
->  }
->  
-> -/* Only for internal port lock wrapper usage. */
-> +/*
-> + * Only for internal port lock wrapper usage.
-> + *
-> + * The wrappers must not spin for ownership while holding the port lock. A
-> + * request at NBCON_PRIO_NORMAL is refused for as long as another CPU is in
-> + * panic, so the wait is unbounded. The wrappers drop the lock between
-> + * attempts, so re-test __uart_port_using_nbcon() each time. The console can
-> + * be unregistered while the lock is not held.
-> + */
->  static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
->  {
->  	if (!__uart_port_using_nbcon(up))
-> @@ -674,16 +682,6 @@ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
->  	return nbcon_device_try_acquire(up->cons);
->  }
->  
-> -/* Only for internal port lock wrapper usage. */
-> -static inline void __uart_port_nbcon_acquire(struct uart_port *up)
-> -{
-> -	if (!__uart_port_using_nbcon(up))
-> -		return;
-> -
-> -	while (!nbcon_device_try_acquire(up->cons))
-> -		cpu_relax();
-> -}
-> -
->  /* Only for internal port lock wrapper usage. */
->  static inline void __uart_port_nbcon_release(struct uart_port *up)
->  {
-> @@ -700,7 +698,11 @@ static inline void __uart_port_nbcon_release(struct uart_port *up)
->  static inline void uart_port_lock(struct uart_port *up)
->  {
->  	spin_lock(&up->lock);
-> -	__uart_port_nbcon_acquire(up);
-> +	while (!__uart_port_nbcon_try_acquire(up)) {
-> +		spin_unlock(&up->lock);
-> +		cpu_relax();
-> +		spin_lock(&up->lock);
-> +	}
-
-Should these instead reuse the trylock variants? For example:
-
-static inline void uart_port_lock(struct uart_port *up)
-{
-	while (!uart_port_trylock(up))
-		cpu_relax();
-}
-
-Or perhaps in order to allow non-nbcon drivers to remain minimally
-affected in behavior:
-
-static inline void uart_port_lock(struct uart_port *up)
-{
-	if (!__uart_port_using_nbcon(up)) {
-		spin_lock(&up->lock);
-		return;
-	}
-
-	while (!uart_port_trylock(up))
-		cpu_relax();
-}
-
-The same for the irq and irqsave variants.
-
-Thoughts?
-
-John Ogness
+Thanks,
+Alex
