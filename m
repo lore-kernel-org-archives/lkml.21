@@ -1,62 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053601;
-	b=U3ivsDAfdQuO90LGft1D10k9JdWFaarlCyed843XJEfT/p2T6L928vF33rRZZXPzDNxR
-	 ygonRk79uK9Ziux53s/+i75VSC3BSe4DF0wmNwEayHJgw2GFiumJI/JuAnYBavzgH41VO
-	 YGnlkpLUCAkOpYwj7XvXUJkP5mEHpD9hJxKTf6h83oBzz7vILQxyAsAJKj+hAlIBMY7H0
-	 yz95Dd81H2gdGmR0GgnuLEhd1o2/w6n95RRBihp4ebHWIrN5/9H5P/pc4a52e/EoWwB5N
-	 EkHGLn97eK0eCOhhajZxDu1A4XWH5f6TjfhRawnEbgh2xcS13bDxbyXAHM+v/FFLoMA==
+	t=1796053604;
+	b=dqnUJ/cmAMwryGRJKAKctceciLWKfPvpOGGRgnSKf+fOZ/touQwq6OaDezjKqppotpU5
+	 9NGID12Gy4p6Xx4Atln7YVFigQmbhKFwiQu4y12OZHftAlYctpJ3ijAYbu/t+4iSMZsk7
+	 OMejDUkljYYqS/4ohZOB5bwhV3IlpK88w+Rz7OOWmxzKrmXJ2hI6+4lyuoquqQSJwO77k
+	 96MR0Oo5zQIDbZMg8X8ZMa0GC5X4L492X8v8mnOt6po8vy4FAFvGYVbwdd3MR3eRATBQ8
+	 Dr0tEkT6yFI0eMYflUGdEvL7zJm0/PzvUxFZQyRJICvlysmtEIhT/LftgKViM6//x7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053601;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=tLHG0eZEuPkzhHm93XOPvVJN7Bh2EYuUN6e1YfEoRiU=;
-	b=5hN+pSx2UgRMk8CaehW3rzaI9vdmvfGXsJx0GhB6d30RyhV8vp9sPP5TYR7Ltei3qRL4
-	 RBaS/IxzDjS6w3v76JvUM4gO4kHO2ATKwg1oHbCnuDMs4isaZXa31lJM/JmiK93oaf5jb
-	 iHszlz2q2DXb8rAmMPJ1zxmdKvvr9EbVrAFlsY1/7PYoduxXvDB8olbGQFIYxy9c+Qe5a
-	 PfZY8tqxkLqIOYMhmvCZGaUYD5QjNFnUkaUnQvXk3dBJO5gKOW2143FvzaYrHdAVuTorO
-	 iA3A5D/ll5c2RQJ3e4/oiqZUMDIxUqvd4tXzeePsRKwlj0B8dADhoQQbFlrr6S8ZiqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053604;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ob3Oibo0VXohLyuh/Gwt7SYScMXtP/VlvpJiqod7hpg=;
+	b=ABHUOJIuMovyowbnCx1yoFtvP8ELAWePi/O8TEXktAtoR1EsafidNuvFFnCC4HSUY003
+	 agHWdJ9Dm5DMbtAjr4tCAPRaxvp4etBUi3zXMUIhsZpNr8h3BdMAbdXZXHV53dz1JeLD5
+	 /uLCtr6RoTT1HSU5lkOcYJjIbDHWJlv4b675y+MgsZ2dcn7W5z7Up58JnMoG/Xk8uCSyV
+	 4Sb4V0dnfdsBm4reQsufOUTij4qOM32yM+xTM3eWg/Y8Uz9PSG49L3cPAYCZhMJPfoz4r
+	 BtKbAyzqXl0vzebI8sr33hzYsRZdA8plKoXFcs3rySDX7AemMc1MmoUtBp+5xvA1erw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2VS6Bcj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkQh9wpt;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958F2606A333;
-	Mon, 30 Nov 2026 15:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C67606A68D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C67606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j2VS6Bcj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756231F00925;
-	Mon, 30 Nov 2026 15:46:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053601;
-	bh=tLHG0eZEuPkzhHm93XOPvVJN7Bh2EYuUN6e1YfEoRiU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=j2VS6BcjHV1XQbwlqtg94wRn+GqxbCl4udr375YIBa9WQDWVF1Zes4IfqXAYCzpsD
-	 sCDzERn9vgHff/ThoHw51RZpJMCO0RQ4jHfID1Zg1Z9rXVEqNqAqYaqNzxEow8FyVf
-	 NYl5ktgiURL7czci6knsyGUS1VSyCtLWiRbZZCRBovqYQ/WTZfv02tVzppLlfiG4eY
-	 63bdYtt7p7w14HPZHPOZmqxOZ+f1rSwGv3DvQ5xx42CEPfLIMYdM0X+zP5RuAC765l
-	 5/yunPeoznepqb7P1ihRTq31CZGK5Fga1zO5cx1AspZQmVfsHwv11s3H/IxdZ4j0or
-	 jURtWUUhJ72xA==
-Subject: Re: [PATCH net-next 3/3] selftests: net: ppp: send on PPPoE from
- every CPU at once
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- shuah@kernel.org, qingfang.deng@linux.dev, gnault@redhat.com,
- bigeasy@linutronix.de, 26031212468@stu.xidian.edu.cn,
- linux-ppp@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Mon, 30 Nov 2026 15:46:40 +0000
-Message-ID: <179605360002.3146.17617141315214171279@kernel.org>
-In-Reply-To: <20261129144319.1489366-4-julius@bairaktaris.de>
-References: <20261129144319.1489366-4-julius@bairaktaris.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xkQh9wpt
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-716c0217635so12645562eaf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:46:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796053603; x=1796658403; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ob3Oibo0VXohLyuh/Gwt7SYScMXtP/VlvpJiqod7hpg=;
+        b=xkQh9wptjMCny9iXyqYOKogdJkr5K75yOwmwptxWXh4ls6jSoe2CV1GHaWHXTSvnkD
+         VW7HwUO9vl4D6u4+hAzn/Xfc15ZEiV/Ak2qf7r/ejx7xMiXuMZMfM9rzHpIfYsTk+1W8
+         GfkWsg5bmWOO8QoltVNu/M5v1IMo0S+fpq2UheWe/lPtDpPPvovUAHdVAEy0TvYoR6+i
+         loWyHa2ak76b7e7K4Kn8g1uD+Umv24rXy8JvNkTgVING3wu0Ggpc+PE6UJu1pCHSc81k
+         2ziqcDsfd3dmRwxV5RgeeuZTBMAwB/kfIgqNwJ+lIOyzh+ohzzxnBlibSN8/5Xcmwj90
+         ShbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796053603; x=1796658403;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ob3Oibo0VXohLyuh/Gwt7SYScMXtP/VlvpJiqod7hpg=;
+        b=eflRLWpvDKOdm4CoeCx/OeFmyIDruAJSvRgi8QsPCaPLhNMnkAyvIg4Cns+g9so0AQ
+         fklcc18zVyuGd13yJ8me6maxekQFG+Jrm9Kvu2hWy+Inhgk9wt7aID3D/VNo2FMNNljE
+         sE2cTAXCUvYXvp0ghM8gkCc+/b/YvoMdSjIGMRxpMw3iFBQ8oM2c9iDksXJr4DRQorHU
+         NG9GWX2sk6JM8mBPibI56dahiI4dVpdKadIha0DEEdGNEfYHsgq3wGaHty449RUu/EuV
+         1PS38fFsGoTQYVd6oC63A+F1+rqtNXZxEu6DTwJZXDDQUDIXoONk6zxhNURw1GUfxfFn
+         4GHg==
+X-Forwarded-Encrypted: i=1; AL+hErGxWicz+k9WJELpIE5dglAMPKdAQNpqtdEdIojI6wQ5cN+p5uRE8FzyW+xY9aTxiRdttEkBzoTkmsbiM3Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AFbAVZ/Qs9ZPszX0bDHurY3D8cALIkCbslKN3HAlRxt+AD8CN
+	wvrk7VG589HxGAZKvEtA0jgJdtDWH1Tksey0oPR4RiWpG4ljV5pnXavf
+X-Gm-Gg: AZFdTZcBQdTTnsQCagxQq4BZ1mBmEgCZ8UCbCDeECQltIxj4gVtlVj6T+d10mzJARuM
+	tLwJc7/c1yYLv4b7f5oFeOe9mpIXJqgqsyqPLfKxELchrWRAZL1cMIG3aBaNVoUGdLoSG/XZ5zR
+	52Y59579DAKduQ010Pq1JvcmwKdqNKIkTyP2n5iT/NVcJ9iNnXOv4T7kciMz/hHV9zjd+ntUEyX
+	abMT/afCSGXo085aZFWE6V7GEX9mMxbemMhwHAE0JcGtzhjO0Vhht5A3fxxNjbBMSDBBdJj56qV
+	oKNRm6Py4QOFKGn7pWpl5R0iUuSqNA4OQtlA2zuxw+jKFcw2SuJPQBYvxj/H1tCu1W4XLu8LOqS
+	HlTGeJdWOecog76X8OGpnzUQk4pG0ZbpIVhwn/UZ16CUcmfR5P6zl0WEBy9ON/WiHDvNICdl/od
+	Atxx71IFVo3sd7fSsSXXSZbRRPgTksft4mkgoAt61eacMUDqOCzfkcRmax33V9Q/QZXkBLB3a/+
+	H10g9GbAtHY18Ydp5EQrzkFgRJSdZzu+wYVPm/UwhV/Is9NrbpXma/xm4/jZEuhxKDwF2zYEbPT
+	3tPofvqmJxJuCghHjgpDK9I+apmCTZEOEzGGgBslhG4vWesBmaIYWzBEzdeZCkR5v4GWKMaRUKs
+	R3zxFJQ==
+X-Received: by 2002:a05:6820:4dc2:b0:6f5:a844:b12 with SMTP id 006d021491bc7-71b327c8826mr24013192eaf.57.1796053602669;
+        Mon, 30 Nov 2026 07:46:42 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:13::])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc60491337sm28183537fac.12.2026.11.30.07.46.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 07:46:42 -0800 (PST)
+Date: Mon, 30 Nov 2026 07:46:41 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed nodes
+Message-ID: <aw2Z1UxMeHfx-BKb@devbig011.atn3.facebook.com>
+Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	stable@vger.kernel.org
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,196 +167,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Sun, Nov 29, 2026 at 11:06:55AM +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
+> by zero when racing with memory offlining. I managed to reproduce this
+> in a small VM with excessive set_mempolicy() calls while offlining
+> memory:
+> 
+>   Oops: divide error: 0000 [#1] SMP
+>   RIP: 0010:bitmap_fold+0x43/0x60
+>   Call Trace:
+>    ? mpol_relative_nodemask+0x26/0x40
+>    ? mpol_set_nodemask+0x43/0x90
+>    ? do_set_mempolicy+0x5e/0xe0
+>    ? __x64_sys_set_mempolicy+0x6c/0x80
+> 
+> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
+> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
+> the result.
+> 
+> If memory offlining just cleared the task's only allowed node in N_MEMORY,
+> but cpuset did not update mems_allowed yet, the intersection is empty and
+> nodes_fold() divides by zero.
+> 
+> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
+> well.
+> 
+> Let's fix it by failing with -EINVAL early if there is no allowed node
+> with memory, just like ->create() would later fail for an empty nodemask.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Hi David, LGTM!
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-- [Medium] ppp_test_parallel() sets ncpus=$(nproc), which is a count of
-  the CPUs in the process's affinity mask, and then pins clients with…
-- [Medium] In ppp_test_parallel(), the return codes of `tc qdisc add ...
-  clsact` and `tc filter add ... protocol ppp_ses flower ppp_proto ...…
-- [Low] The comment above client_tx_stats() in
-  tools/testing/selftests/net/ppp/pppoe.sh says "PPP control frames go…
-- [Low] The patch adds `RET=0` before ppp_test_parallel, after log_test
-  "PPPoE" has already used the connectivity result.
-
---
-
-selftests: net: ppp: send on PPPoE from every CPU at once
-
-This adds a PPPoE selftest that runs one iperf3 client per CPU, each
-pinned with taskset. It compares ppp0's transmit counters against flower
-filter counters for IPv4 and IPv6 session frames on the client veth,
-re-reading them until two reads 100 ms apart agree.
-
-> diff --git a/tools/testing/selftests/net/ppp/pppoe.sh b/tools/testing/selftests/net/ppp/pppoe.sh
-> index f67b51df74907..93c8dbb58818b 100755
-> --- a/tools/testing/selftests/net/ppp/pppoe.sh
-> +++ b/tools/testing/selftests/net/ppp/pppoe.sh
-
-[ ... ]
-
-> @@ -34,6 +36,82 @@ ip link set "$VETH_CLIENT" netns "$NS_CLIENT"
->  ip -netns "$NS_SERVER" link set "$VETH_SERVER" up
->  ip -netns "$NS_CLIENT" link set "$VETH_CLIENT" up
+> The same division by zero was originally reported by syzkaller for
+> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
+> identified this path in mpol_set_nodemask() [3], but only the rebind
+> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
+> to effective_mems, not mems_allowed").
+> 
+> This has low urgency, as it is extremely unlikely to hit in practice.
+> 
+> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
+> Cc: stable@vger.kernel.org
+> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
+> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
+> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: update description and comment; add reproduction details ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/mempolicy.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 1f68a463b3bc7..746fd0a137515 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -491,9 +491,13 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+>  	if (!pol || pol->mode == MPOL_LOCAL)
+>  		return 0;
 >  
-> +# Print the client's ppp0 transmit counters, then those of the IPv4 and
-> +# IPv6 PPPoE session frames leaving its veth. PPP control frames go to
-> +# the channel directly and are counted by neither.
-
-[Severity: Low]
-Does this hold for NCP frames? LCP and authentication frames go out on
-the channel fd. Frames written to the unit fd take the counted transmit
-path:
-
-drivers/net/ppp/ppp_generic.c:ppp_write() {
-    ...
-	case INTERFACE:
-		ppp_xmit_process(PF_TO_PPP(pf), skb);
-    ...
-}
-
-Frames with proto >= 0x8000 skip ppp_xmit_lockless() and reach
-ppp_prepare_tx_skb(). That function counts every protocol on ppp0:
-
-drivers/net/ppp/ppp_generic.c:ppp_prepare_tx_skb() {
-    ...
-	dev_sw_netstats_tx_add(dev, 1, skb->len - PPP_PROTO_LEN);
-    ...
-}
-
-pppd writes IPCP (0x8021), IPv6CP (0x8057) and CCP (0x80fd) frames to
-the unit fd, so ppp0's tx_packets and tx_bytes include them. The flower
-filters in ppp_test_parallel() only match ppp_proto 0x0021 and 0x0057.
-
-Suppose an NCP frame is sent between the before and after snapshots, for
-example during an NCP renegotiation or a late IPv6CP/CCP exchange. Would
-d[0] then differ from d[2], so the test reports "PPP and Ethernet packet
-counts differ" even though the kernel counted correctly?
-
-This is unlikely in a steady-state session during the 3 second window.
-Either way, the comment describes a counting model that doesn't fully
-hold.
-
-> +client_tx_stats() {
-> +	local stat
-> +
-> +	for stat in tx_packets tx_bytes; do
-> +		ip netns exec "$NS_CLIENT" \
-> +			cat "/sys/class/net/ppp0/statistics/$stat"
-> +	done
-> +	tc -n "$NS_CLIENT" -s -j filter show dev "$VETH_CLIENT" egress |
-> +		jq '[.[].options.actions[0].stats // empty] |
-> +		    (map(.packets) | add), (map(.bytes) | add)'
-> +}
-
-[ ... ]
-
-> +ppp_test_parallel() {
-> +	local ncpus cpu i pids=() before after d=() proto
-> +
-> +	# PPP protocol numbers of IPv4 and IPv6
-> +	tc -n "$NS_CLIENT" qdisc add dev "$VETH_CLIENT" clsact
-> +	for proto in 0x0021 0x0057; do
-> +		tc -n "$NS_CLIENT" filter add dev "$VETH_CLIENT" egress \
-> +			protocol ppp_ses flower ppp_proto "$proto" action pass
-> +	done
-
-[Severity: Medium]
-What happens if tc can't install these filters? The return codes of the
-qdisc and filter add commands aren't checked.
-
-Nothing checks that the installed iproute2 supports flower's ppp_proto
-key, which is a recent addition. Nothing checks that cls_flower,
-act_gact and sch_ingress are available either.
-
-Without the filters, the jq expression in client_tx_stats() prints null.
-If the filter show itself fails, it prints nothing. Bash arithmetic
-treats both as 0 in:
-
-	d[i]=$((after[i] - before[i]))
-
-d[2] and d[3] end up as 0, and the test fails with "PPP and Ethernet
-packet counts differ" when it should skip for a missing feature.
-
-Could the tc setup results be checked so that the test skips in this
-case?
-
-> +
-> +	ncpus=$(nproc)
-> +	[ "$ncpus" -gt 8 ] && ncpus=8
-> +	for ((cpu = 0; cpu < ncpus; cpu++)); do
-> +		ip netns exec "$NS_SERVER" iperf3 -s -1 -D -p $((5301 + cpu))
-> +		wait_local_port_listen "$NS_SERVER" $((5301 + cpu)) tcp
-> +	done
-> +
-> +	mapfile -t before < <(client_tx_stats_settled)
-> +	for ((cpu = 0; cpu < ncpus; cpu++)); do
-> +		ip netns exec "$NS_CLIENT" taskset -c "$cpu" \
-> +			iperf3 -c "$IP_SERVER" -p $((5301 + cpu)) -Z -t 3 \
-> +			> /dev/null &
-> +		pids+=($!)
-> +	done
-> +	for i in "${pids[@]}"; do
-> +		wait "$i"
-> +		check_err $? "iperf3 client failed"
-> +	done
-
-[Severity: Medium]
-nproc returns how many CPUs are in the affinity mask, but these loops use
-that count as CPU IDs 0..ncpus-1. Can taskset fail when the allowed CPUs
-don't start at 0, or when there are gaps?
-
-For example, under a cgroup cpuset of 4-7, nproc returns 4 and the loop
-runs taskset -c 0 through 3. __sched_setaffinity() ANDs the requested
-mask with cpuset_cpus_allowed(), which leaves an empty mask. The
-affinity call fails with EINVAL and taskset exits non-zero.
-
-wait then returns non-zero, and check_err records "iperf3 client
-failed". The matching iperf3 -s -1 -D server is left listening. Offline
-CPUs can cause the same thing.
-
-The subject and commit message say "from every CPU" and "one iperf3
-stream per CPU". The count is silently capped at 8, though.
-
-With nproc == 1 there is only one stream and no concurrency, but
-"PPPoE parallel transmit" still reports a pass. Should the test skip
-when fewer than 2 CPUs are available?
-
-[ ... ]
-
-> @@ -53,6 +131,11 @@ ppp_test_connectivity
+> -	/* Check N_MEMORY */
+> -	nodes_and(nsc->mask1,
+> -		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
+> +	/*
+> +	 * If we just offlined the last memory on a node, it might be gone from
+> +	 * N_MEMORY before cpuset updates mems_allowed. Just fail in that case.
+> +	 */
+> +	if (!nodes_and(nsc->mask1,
+> +		       cpuset_current_mems_allowed, node_states[N_MEMORY]))
+> +		return -EINVAL;
 >  
->  log_test "PPPoE"
+>  	VM_BUG_ON(!nodes);
 >  
-> +RET=0
-> +ppp_test_parallel
-> +
-> +log_test "PPPoE parallel transmit"
-> +
->  # Dump syslog messages if the test failed
->  if [ "$RET" -ne 0 ]; then
-
-[Severity: Low]
-Does resetting RET lose the syslog dump when the connectivity test
-fails? log_test() in net/lib.sh merges RET into EXIT_STATUS and leaves
-RET as it was. Before this change, this check reflected the result of
-ppp_test_connectivity.
-
-Now suppose ppp_test_connectivity fails and ppp_test_parallel passes.
-The run still fails through EXIT_STATUS, but this check is false, so the
-pppd/pppoe-server log is not printed.
-
-pppol2tp.sh in the same directory has the same two-test structure and
-keys its dump on EXIT_STATUS. Could this check use EXIT_STATUS too?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129144319.1489366-1-julius%40bairaktaris.de
+> 
+> -- 
+> 2.56.1
+> 
