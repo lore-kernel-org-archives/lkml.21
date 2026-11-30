@@ -1,54 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796075177;
-	b=pY1++mWm2JYqfRRyQsVRx9hvUZT8t0tSc600KY9Q0K9dfzrhsmC68avH2SEWuY8N2gQX
-	 Rz3LxS2u2FqqxyYtkYDQCV8JYqsib0TbKfqvK5SRzIPvmbLXMJY+h1b791oU/SQ17UUBs
-	 ftQ64CAKf8W7z8yzXzkksHv61bUG9yjyd/jyCtZNhFsVXHk2felDlyegkfPEx29XyeWnT
-	 yyHRVRApfoVMgDBE0nICAqtBNZtlDFNgkk78vAXS0DOCUILgZc1gIEp7mBHjoGl0EiFhk
-	 I34Y54PUonEfUQoeRyrhfUYndOR0wf2Pb/tPXI6aLhEXEMsQHt6Wmkt18+E3e5iGEvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075177;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=;
-	b=c9oNobMOovKb2Dr8h7sdlKijlNylv3kYCgU/mIFRHoqjOVHEYKUCgKBp6bg7BGgkHW3e
-	 euPcsW4TcP9OdEIKZQKbo1MWLtVoEVrz0oa26Gizqxw72eSHLeVjkSu4tMRE9zpN6t0u4
-	 GW9O8eV9YQx8br6H5FLeqUMY4wqVj7WU+Mb+aoT7gySMs3nTwKlVU71BSpOq4J35KopCM
-	 tBBv8bLtq7LztTo+/zAYv7Id6Asvna5SseT+ToDFg65P+c5FtH/6hjzT77pCcY7l9ucb+
-	 ga3I/BsMZyuA0u/MhIk8/pQuDZ97xP74NDRjnMlEvlHsTTL4s6nLMegFjykBNGrnexA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dD9h7Qsn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796075201;
+	b=LaBXcsUjlyutvkIlCHniSwVwgDrRLS+mo2n7AXLsvPJr3sGIrF6cT/Xw9uTv+k8YE3dQ
+	 Ff2l0++8si14PckUuLpvn9ZSXP3pPMF3jef3cqcZkERDOyf+xhdQLUi2UBy5ZH4suPHRu
+	 Sl81uHO2U94DpwmCYKzcpn9KIFqRJDHXblIvSlSHTAOoMcSEGc3YnLSI76m1ijTSbk1mX
+	 J56uPOAAJ2Jz5t6/LCa7ElJX9l47YdGKbJ/7ypbKjsZIAUNjlzOV/lxoqXshRMTK0i9+5
+	 Nx9YIB/a85p5oGNXHCfcFmwxl7mC0dQt0Mfn8b5NVSqC1D3yfPqxNpaDFKBnYiwM5GA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075201;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XhdBDzZJv8FFcvZmykBK9DO2hDphsKy7lDRJdD41CLM=;
+	b=HDT/88ONaDsQIrMUGbdk/HIH2kUBf0oEpzvJWjVBk5sHyEYSRTJfSpr7UQzfUKMSjLJY
+	 nEYINCfe8iBGD8XxKxooW2WBh4mc5Kwwcml7SfuhYxK5XWC2bhGH19faXAEu6O8UBFe8d
+	 6SnK1OAyOmfZ1FkLiGQC0pnWObLl/h+6goP9588bwMqlgEFI5+YpBS8g5c1jDGy4LbgRQ
+	 FX+XQ14kp850qPh/+yk768RVUmgh8ZbWs3chJacyQdfnqiDdBEAuMQD5ouVmZ3yE8GwvQ
+	 diCzut+8HutgBO54zYgbn3H4k6TWqB2yENPLnSfTt5B3Q+ULRDrnthDXEojVir+wfMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=wkennington.com;
+	spf=none smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KA+xtfTd;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3EB606A31A;
-	Mon, 30 Nov 2026 21:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A3EB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E60BA606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E60BA606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dD9h7Qsn
-ARC-Seal: i=1; a=rsa-sha256; t=1796075143; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=I2iI2MvAPjPq7ECi9QLtQYGRwcWVONGUshZBRS/YI8rCU5XFKuznluU1TcDdW9Ugc0axMxxuxDmNd15k9iPVMXZHGd/6B4ib1nd0FuJ6YXFoQ6cCs1z6o7haJidLnO1wFEjlSk64Rd6+Fk0NsnlhiVm4MUIv1kZzBh8nPH+xJus=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796075143; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=; 
-	b=Y9R5/UxbrAlhp+JSP3UpX4djrmKCFPSvVK22+jgRE355MAv4A5jEfO70v1bwy0Cf7nxMSFMwfeiAa/rAOVhkzhjDgU+Tlq/Eag79z1K1PIzwWcywUtk/m28wkkWHCS0D9mjSK4+o4Be/VKZz2Jir7KppTR97djiX4Lr90icbezQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
-	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=dD9h7QsnrLvrHU5SE7fQXULbJ11mpuPXmUVqubHVSQfN+MSo+wtdpwavuT3sI6FoaxOgGc0WdBrjJHni0VDNsZ9/IcByYcKoBomuUMIo8Y7Wb9BBx1Yo58K1MxYvfFVddnzXec+EtnctaBokaxOjt2IQTRBpqve/HaQ570/ppGY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796075140293898.9524497885377;
-	Mon, 30 Nov 2026 13:45:40 -0800 (PST)
-Message-ID: <a620e44b-a6a8-4cff-92e9-3595d0a870ec@collabora.com>
-Date: Tue, 1 Dec 2026 00:45:36 +0300
+	dkim=pass (2048-bit key, unprotected) header.d=wkennington-com.20260707.gappssmtp.com header.i=@wkennington-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KA+xtfTd
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so4991906a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:46:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington-com.20260707.gappssmtp.com; s=20260707; t=1796075195; x=1796679995; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XhdBDzZJv8FFcvZmykBK9DO2hDphsKy7lDRJdD41CLM=;
+        b=KA+xtfTdPj0x0qD7nFb754Z4PjpOOKy972yRgIjByZDPHZjSfMn2QyHNm3IvW9WcyU
+         TJUpwVZOYw7vyIBxDvFRu6pQiBoR94N7WsaZqwTyEOqLY7MRJHDzeu8VqQAUpWRTc1hf
+         7Ohd+WRK5SYSHNm9S4bWmDmEPJX10OJUlohwgL7WpOH+4cP3A959mi5z9h4p7vkKCBNt
+         ktABNmSJZS66zzTUd/QBZWFJ3UesGCeonsAIBtDm0fpTmCS0JDWwI8YiWVnuQE6eMhbn
+         jImAGJi9riHOipJb68thjsAQHaUlF+M25GqO+mjoonCMG0v6Yx46ZmIHTunJuut84zkC
+         e1DA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075195; x=1796679995;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XhdBDzZJv8FFcvZmykBK9DO2hDphsKy7lDRJdD41CLM=;
+        b=OHdJ5qLGBG+mFmbxH2jnbQNVZgVM4FtghjjnykCPcCX3JTGByjb27i+dDmAgXin3z+
+         IGC8t1DUYGY2deN7LhzhFx6MVMjWklJiTV1CWKpdty0HtaV4wDnVX/ykNNKWMxm2XAiU
+         sZiIQ4fGujaYEP2uerlf7QS7A0RjUkR0N1J+2vWTob1gRfhaukbf2iEbUGFx/Vt4F7Ma
+         QQU08Nnb53wVFBjO4Jc+OxunFf2BTvl+n2n9uwFVgNJEjvkuT7qxikghegZ9PL6jfgiX
+         cYoVsfT4Sm1INI8g3YHHoeBHDXYSV1nXcu8QEIONZNXAts0jCNi8UuOfc9g7axoDUZoP
+         pkHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGUYtgDtBRhouz8+1XYvmSyfmPRNrWMh7/aaU7o/t6kJdwhV1xC2diExmBVeHfDQw90WOYRzxdFv3sE2A8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jPxI6UmubTmOA0b08u50mAnIjROHZIsN+/FcKVhONVmU6+lZb
+	Qlftcv2aVQoe8KIN4ip9cvfWMn1hmJfSqtOeIKHgYzAkHxkFIjB/OY58bc83pAyIx90=
+X-Gm-Gg: AZFdTZcnKOhL+vRak7Rt0ZAg9i3MS6ms6u99c6CFuyElW1oujGagw7bPcpBMi49ygU3
+	gUmrXv1r+UFeHrUjDi+XyR0Cbr7p7Df5etQBUbEuL2jjkKGPlsQV8cnW4cMCZQDf8ugk3zXfktm
+	FdwKhm6D4sIJS03KJBydQdD/qjnT/RC44nT0ADkh5x7cM++fLEOSCUAfRX71s5C1kRd2Z68aUYI
+	WzAxgpph2slV4Q5+mQTb8azek8sGY3vfSjIfqkeTVSz1J2/CfjSJu9gGJVrOzcEwncTRxT6MFz0
+	YxeHYTAat4LmBi0vlRpmj1T3w7xR0/og9qZSL+JfbgITHheT2wZve+inphHHtntvu0XRwB9ysCA
+	fvGYoPz2Pikfaxe9Z5M6xmUBPIiMcefSj7ZzfrYrHBuPftDZN/WwCP+Lnnj2944Pnmd+Nt/TIuO
+	qaPqNKLkBigdlAq+JXqH+Irasn9V+VVatufiFqH0yrlHFns18Y/ySOeUsZpyTumxIKchnsizQ3C
+	T76dkGwv9BOK4vB0nvhSlnaz/3zATtL/rK84VG53iTVRckVYB3aEHyC1LoU1VehvwOa8JMV6ViS
+	MwlF8xeihx2PGL5vL8FCXkxQCynUzzXOZNNc2oMm88XgfbbqmDkP1Fy9OUZU7r/oTbVvhaIPlAG
+	Aa1fnq/YoK08Njg==
+X-Received: by 2002:a17:90b:2b46:b0:3ac:7f4c:a68c with SMTP id 98e67ed59e1d1-3b41cb0d0e2mr38097356a91.49.1796075195289;
+        Mon, 30 Nov 2026 13:46:35 -0800 (PST)
+Received: from wak.c.googlers.com.com (246.21.127.34.bc.googleusercontent.com. [34.127.21.246])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ecbd0bsm56994403a91.15.2026.11.30.13.46.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:46:34 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	linux-clk@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
+Date: Mon, 30 Nov 2026 21:46:33 +0000
+Message-ID: <20261130214633.4152707-1-william@wkennington.com>
+In-Reply-To: <179603344431.3767986.8615044740354238245.b4-reply@b4>
+References: <20261130090802.714600-1-william@wkennington.com> <179603344431.3767986.8615044740354238245.b4-reply@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,98 +108,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: synopsys: hdmirx: move the reset bulk data out of
- the driver data
-To: Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
- kernel@collabora.com, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261116-hdmirx-resets-uaf-v1-1-1903146a3118@pengutronix.de>
- <b79882a0-d438-4798-9a28-5019ae3be4c0@collabora.com>
- <4c7ef880-0de6-4cc3-96fd-e1d4fd5fde6d@pengutronix.de>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <4c7ef880-0de6-4cc3-96fd-e1d4fd5fde6d@pengutronix.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 13:58, Sascha Hauer wrote:
-> Hi Dmitry,
-> 
-> On 2026-11-26 19:18, Dmitry Osipenko wrote:
->> On 11/16/26 18:06, Sascha Hauer wrote:
->>> devm_reset_control_bulk_get_exclusive() keeps a pointer to the bulk data
->>> it is handed and releases the controls through it when devres is torn
->>> down. Since the driver data is freed from the v4l2_device release
->>> callback, remove() and the probe error paths may free it before that
->>> happens: on every unbind without an open file descriptor, and on every
->>> probe that fails after hdmirx_parse_dt(), in practice a deferral.
->>> devm_reset_control_bulk_release() then reads the controls from freed
->>> memory. KASAN reports the use-after-free, the controls stay claimed, and
->>> the deferred probe fails for good with -EBUSY on the exclusive get.
->>>
->>> Give the array an allocation of its own with devm_kcalloc(), so it lives
->>> exactly as long as devres needs it.
->>>
->>> Fixes: 03ec4aa9817b ("media: synopsys: hdmirx: free the driver data when the last user is gone")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Sascha Hauer <s.hauer@pengutronix.de>
->>> ---
->>> Hans, this fixes the patch you applied from v3 of the hdmirx bridge
->>> series. Sashiko pointed out the use-after-free on v3, and the fix was
->>> meant to go into v4 of that patch. If you can still replace 03ec4aa9817b
->>> in your tree, please squash this into it; otherwise it applies on top.
->>>
->>> The remaining patches of the series will follow as v4, rebased onto this
->>> and with the v4l2-compliance output you asked for.
->>>
->>> The fix was developed with the help of an AI coding assistant (Claude),
->>> which also drafted this message.
->>> ---
->>>    drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c | 9 ++++++++-
->>>    1 file changed, 8 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
->>> index a241761b1bcd9..8a5304603c00d 100644
->>> --- a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
->>> +++ b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
->>> @@ -144,7 +144,8 @@ struct snps_hdmirx_dev {
->>>    	struct mutex phy_rw_lock; /* to protect phy r/w configuration */
->>>    	struct mutex stream_lock; /* to lock video stream capture */
->>>    	struct mutex work_lock; /* to lock the critical section of hotplug event */
->>> -	struct reset_control_bulk_data resets[HDMIRX_NUM_RST];
->>> +	/* devres may release these after the driver data is freed */
->>> +	struct reset_control_bulk_data *resets;
->>>    	struct clk_bulk_data *clks;
->>>    	struct regmap *grf;
->>>    	struct regmap *vo1_grf;
->>> @@ -2296,6 +2297,12 @@ static int hdmirx_parse_dt(struct snps_hdmirx_dev *hdmirx_dev)
->>>    		}
->>>    	}
->>>    
->>> +	hdmirx_dev->resets = devm_kcalloc(dev, HDMIRX_NUM_RST,
->>> +					  sizeof(*hdmirx_dev->resets),
->>> +					  GFP_KERNEL);
->>> +	if (!hdmirx_dev->resets)
->>> +		return -ENOMEM;
->>
->> hdmirx_dev->resets array is a part of hdmirx_dev struct, the hdmirx_dev
->> is used by hdmirx_v4l2_release(). This looks like a slop, what am I missing?
-> 
-> hdmirx_v4l2_release() frees hdmirx_dev and the reset array with it. The
-> last thing hdmirx_remove() does is to call v4l2_device_put(). With no
-> open filedescriptor hdmirx_v4l2_release() will be called immediately as
-> a result, freeing the resets array. After hdmirx_remove() then the devres
-> machinery runs and devm_reset_control_bulk_release() accesses the freed
-> array. This patch avoids this by making the reset array a separate devm
-> managed allocation.
-Thanks, see now
+On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
+> You are explaining what you are doing, not really why you are doing it.
+> You've got a boot firmware that gives an initial state. This is fairly
+> usual and we don't lock all the clock controllers down based ont that.
+>
+> Why should the kernel be unable to to touch these clocks now ?
 
-Reviewed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+My bad, we have been carrying this a while and when I first glanced at it
+I thought it would be a good idea to just send as-is. You are right, I
+don't see a good reason to keep it.
 
--- 
-Best regards,
-Dmitry
+Unless Tomer knows of a hardware constraint I missed, let's drop this
+patch. Thanks for the review.
+
+William
