@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047252;
-	b=asl7QQnUt6cD7z9nAs+csya2iNx80qiL+6pMRwli2olJ9AU31NPE4NL9e9kFKvm1hUtl
-	 o2LNGAQd/GbuwpjE+ha5tqY2DLuGZwXKte9fAv+vb3qxor3Od4MLJIMttQoJ+02iQBjtW
-	 Clvh/VFiv1KzwELX6wx41gAH1FyfcYZBUr7SQiO36eNZmzBzUOIwEK5JQJo2DIYKT2vOk
-	 QIyImR3AHDF0oKMeC5DrqpOLyzQ4Bk5BwtG9hs3wyVAHEQGOl4D1RKgiQZVOPzcsPbABN
-	 r1RIwvBeIxkqokfK+NaaLkArJyFaNwMcORXOBuMqeeRtdGU3nWH3hiKkMa2Ky4nQIkQ==
+	t=1796047259;
+	b=K7Pfxly4XRnGOaZr3+a58jLgQPBlnClnvZAVxHzLsrQB3R1kNzwOGaVaceJyIcY7Kh2w
+	 ILBO4B/78ONy5X14uGNJdqSST82xuwLJJNVvPGUL2cXql2EQZpwERzL1iugYzJFEbul1c
+	 tMe+iljrmeMq7fOnn67enlzKZUlylUwH8f//6kuIiwvFQC7yCiFSC3qVLChhGnoRAfK4g
+	 nvadCK8j/MPuQ5IXta8qQ2O9gY9C84eWbIVXlOU/x9C26PLsOPV8lGLg39FgaFiHTlcT0
+	 n53wKcN6C25cOb9OXFa2NH/4AjyJGwmoyeG4X7peMrAOAnFGMt3h/PrqIXOYcRY0urw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
-	b=IP0lke9JzdnbpPwrvUogNJTU8iguIhEkFsmBSGLUiP86iWprS+dvy16MXeO5V6GgFRk2
-	 lJ/Ob1Wn15eHDKGeThcTia55iIdHJ8tnqk5tw+wa9caLm43Hv6zTa4ce1OTiPA079v27O
-	 2Rvh8gRipmlMbon9tbsIEDNWgKWXTAj8PqPLyOexLBwI1v2eIH7+IsvqzrY/E7k4CSFib
-	 iKDZiXJHeR1Sr+ohk/TvjU/1H3yv7MerUE/KfnFuSiaodZnzTS0tWj+Ipw4pJwuPQn1Zc
-	 x8aG67bhwOVzFDEb6SFYVsTIRLtsrttlPxbcxpk0kd99Pl+0VEALDmT8lw+qm9oM0jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047259;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hyEuEHhxo822qqbjauD5VocVs3FJhrIo0cUst0BxapU=;
+	b=HyizP9wr7a+Yyr4952LM0uGzLqu56SrHdp5Fp1PeIt673Cfc9GYUXGN+0TnLKyZTl//x
+	 JA/o8qz5K9Br+G+E0VZqBLrjdGnShJVW1KQbDmS338Rzb1kIPhuzokVT+I106ZY9M/Whl
+	 KiE5XvFi6Gm7zybPsi/cgjb9WFlZNAeW8aWH0NoCrUbbeVi8gZhTitBmkylN/r0m6llbW
+	 SIlgVyUAz2bSGyjEDkBf8ScTiWjcRsRo77TpUOLvrXx4aX8xg8ARgKm+EO74rzA4qdsNy
+	 1QTww4UoGPPdt9MLX3D1QZbO1EauRybzxZSM8GjpVO+o4nqb4ItWfTdw6ttvBReoDVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=orDRl8t5;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C5eGsrxE;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE07606A327
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE07606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091A3606A320;
+	Mon, 30 Nov 2026 14:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 091A3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=orDRl8t5
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c10dc41270so10775617e87.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:00:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=C5eGsrxE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796047245; x=1796652045; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
-        b=orDRl8t5PU2XlKt1yd6xW9ExBpV0vJH+X8cjNJOGoamKUNLFflyK9RT0sX9I9TdpQk
-         D88B+FwDN9U2G7K4JCDz+5N2txiBkc+uZpXyiacKuGLW46xnRRiqSWyBsF89W4Gj/JB+
-         yV1DUMxHkYPt6TK8IQiJK7M4PveFmc/hkR/Q6zQwWYdjSnL/HzI2tvAGzU7ln9/MtZ3P
-         dFJZ2LU/yZ/1AZAFSiHQZIaUUI1bWhtIAOtBzBji947nDsHnrubFjzenf57iO0KwJDMC
-         YyQGJ1olQYtM6j1EwjzRL6qY2Q8iYUJH7Hc7AYnGM3Gp/VlO3hwpW4WOWWAQ5ciC28uA
-         LHIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047245; x=1796652045;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hy4/oI3ySaB85XdRkuZNz/jATFZltjkt8o1uB0Hl8dU=;
-        b=Rn0IdKOIZsroJ0GVCohGz3T/64h+pKEG8RTCxtmhLK7fcs/b0638Ju7PGFfBjfNFwP
-         Au8AwDgqW4R3dLnmCgodQ+miz3s9EYOMVhfiNiDlUqaJ+fwJBZqMTR9JOCa2Xjhp1ryN
-         yxtsDTHKZlLAeUaWw8MhiFJ+vfRS+R9LZE5/GhTYetj7knHzAdptMEDep2kT/R4zGZvl
-         YdiA6COKhGElVC+k4dTuoV1xEfP0Ql5Ud1gn7C9Xj6R9WthUAkxHDpazZWX53jAKUuEl
-         cuOk9hlXb3Hzy30i7XpwPe5uhCzx0jPcA5oM/q2vF/HYtJYmhu//Gx/2Tk/cJ1ggEWLp
-         HmlA==
-X-Forwarded-Encrypted: i=1; AL+hErHv0FyTUg8B4hunshmK7/PpEMkS6uIIM9aFHhrVBJtr1btqUyDXU1xd+F9g5khZBNvmB67Z8yntmbpAXuQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9hopzlNvoPboUG0VJE5jnwuLiZSpUEPibJJC20SgtvZEtnBIqb
-	qRr9YDje+bpVD187UaAz6Cr1dNipRv0DvL5PgAarX/QJLJsT9at5iB9OUicWmDe7lEc=
-X-Gm-Gg: AZFdTZe87if6vprW8NFpsJvVoSlRi2erizB+KjsDQJo+6Yj2Zp6CSbgp9O7QUPMWvC6
-	mqCksxdzUcjeyFDyjBF4/VDFgKEiNvKypEeWPJJI6qMqaoLlEHI7l9orMxZh3kSf/dWvjrV0C3c
-	VG/H24eOuyQXPYe9lsi5P8IOjaIA9Wthf3EhNztvegPLDhey7qe+Wi88ebPLugp3R7BO6YXsWQY
-	7ck971mwOLowNBx3JL/1jpMzMupXQd5L5NrtNi/aOnsfZWmBIBx+eg+JG0TML41kxD81klE1ON4
-	kXtBXu+HgEKBq0J5HbPl6kV2ioKnp+zEZDkGokrE/0izOvvy23+qJcTkn1foUR59ABTdzoO4V5c
-	L+XKmX3t6RE/XlZ21LvRa9iAcbngUuNGNjIxZ9a0UHudbnM1rMW4fQnanw9El8hfP5XqU9K8qCe
-	+YLoHOW37wl7SkgDE9v8MH254IN+8EDVReuourIOfzPGOeaeU3ligZIlZKk2GubFetYehZ9Q8iY
-	gVLvPiDvKvghzp8knWYa/+M7w/IpsGLIiXiaNOFvRsl+Lj0lpKuxvR32Us7sEoXhm10KKZqpaRH
-	tsbrLBn6lD0m6SNK7VBw6p3thB47ta9pagSLw4XJ
-X-Received: by 2002:a05:6512:b91:b0:5bf:ce1f:674d with SMTP id 2adb3069b0e04-5c1bc7b5b0amr10194378e87.15.1796047244374;
-        Mon, 30 Nov 2026 06:00:44 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3afd7653359sm314311fa.16.2026.11.30.06.00.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:00:43 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:00:38 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	jgg@ziepe.ca, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <aw16t1hwXcT89wRd@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796047260; x=1827583260;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=hyEuEHhxo822qqbjauD5VocVs3FJhrIo0cUst0BxapU=;
+  b=C5eGsrxEf7OcYt4k86Bl+2MsbMZFhYe4tr120KnTgU4Zu3IvXeso5RXn
+   RIARmohIWAxerTxZ3xHuCSRh+nWJ+ndiA9Pl2HgCuj+HbmF6ZBadT+vpO
+   v3CGNlbj2rdPI0q0mrtMYHsa1czpZc8EZFyklwnU0IwlyeZJoVs8N80Ln
+   hVSEh65TgE0jHRGhPNAWUpjOHecVNsjyO+fPvIoHhVOdVhsxNCvSofZj/
+   W4c+bxfiGhUMaeVDOs1MHnmL2AvB5bD3sYynKw3iEZ3aSugLymv8qoszZ
+   nOVvVBUryxDNccEjsI9CtIv4OjGrqwpw7fcMypRvB4axh3u0osQHr1jCi
+   A==;
+X-CSE-ConnectionGUID: qRHNikwhSiyPojsWYwMUfA==
+X-CSE-MsgGUID: jDn1eWUVS6qEziA6AVFSXQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4843275"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4843275"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:00:59 -0800
+X-CSE-ConnectionGUID: apfsJwkwSsyo5FfHkqf72A==
+X-CSE-MsgGUID: W+Hr8v9tS3mNZnl0ZBal3g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13072811"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 06:00:57 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id AEB7799; Mon, 30 Nov 2026 15:00:55 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:00:55 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] usb: typec: tcpci_rt1711h: unmask alerts before
+ registering the port
+Message-ID: <aw2Bl7FBj0iViwTv@black.igk.intel.com>
+References: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,263 +85,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179573913907.519186.8407997114208887089.b4-review@b4>
+In-Reply-To: <20261126195059.1139494-1-vinicius.eduardo.pedrosa@gmail.com>
 
-Fri, Nov 27, 2026 at 01:25:39AM +0100, jgg@nvidia.com wrote:
+On Thu, Nov 26, 2026 at 04:50:59PM -0300, Vinicius Pedrosa wrote:
+> rt1711h_probe() masks all alerts before tcpci_register_port() and only
+> writes the real mask after devm_request_threaded_irq(). TCPM starts
+> looking for a partner several milliseconds after the registration
+> returns.
+> 
+> The ET7304 (RT1715 compatible) does not latch a CC status change in
+> TCPC_ALERT while its mask bit is clear, and setting the bit later does
+> not bring it back. If the partner shows up before the mask is written,
+> CC_STATUS has the Rd but no alert is pending. TCPM stays in
+> SRC_UNATTACHED and VBUS stays off until the cable is replugged.
+> 
+> On a Radxa Cubie A7Z (Allwinner A733) with PREEMPT_RT, a source-only
+> port and a sink attached at boot, 6 of 12 boots ended like that. In each
+> of them the mask write finished after TCPM started driving Rp, and in
+> each of the other six it finished before. With this change 0 of 12
+> failed.
+> 
+> Write the mask right before the registration, so the setup before it
+> still runs masked, and drop the write after the interrupt request. The
+> interrupt is still requested after the registration. It is level
+> triggered, so an alert raised in between is handled once it is requested.
+> 
+> Fixes: d6b82dafd17d ("usb: typec: tcpci_rt1711h: Unmask alert interrupts to fix functionality")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 
-[...]
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
->> +ops:
->> +  # What the device can do, and its family's fields.
->> +  device-get:
->> +    type: action
->> +    fd-access: read
->> +    reply:
->> +      # What the device supports, fixed for its life.
->> +      caps:
->> +        # Present when the device produces evidence.
->> +        evidence?:
->> +          # One per object evidence-get can produce.
->> +          objects[16]:
->> +            # The device's handle for the object in requests.
->> +            id: uint(..15)
->> +            # What the object is.
->> +            class: evidence-class
->> +            # The layouts a standard defines that the object may have. At
->> +            # least one of formats and vendor-formats is present.
->> +            formats[4]?: evidence-format
->> +            # The layouts its vendor defines that the object may have.
->> +            vendor-formats[4]?: evidence-vendor-format
->
->How do we want to fit AMD's unique GUID scheme into this?
->
->I'm not sure we should be passing a GUID from userspace to select an
->opaque blob. If not then the kernel could have the GUID list and
->report the correct evidence formats as options here?
->
->But then this is maybe a bit limiting because the format is supposed
->to be the basic envelope, but the AMD version uses almost the same
->format but they are still different. Though I suppose the difference
->in the nonce calculation warrants a second format.
->
->And then how does generic userspace even know which one to pick? List
->them all? Should kernel give some 'default signed evidence' ID ?
+> ---
+> I only had the ET7304 on a Cubie A7Z. RT1711H and RT1715 are untested.
+> 
+>  drivers/usb/typec/tcpm/tcpci_rt1711h.c | 14 +++++++++-----
+>  1 file changed, 9 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpci_rt1711h.c b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
+> index 0581659763a..635ea9aa8fc 100644
+> --- a/drivers/usb/typec/tcpm/tcpci_rt1711h.c
+> +++ b/drivers/usb/typec/tcpm/tcpci_rt1711h.c
+> @@ -337,6 +337,15 @@ static int rt1711h_probe(struct i2c_client *client)
+>  	chip->data.set_vbus = rt1711h_set_vbus;
+>  	chip->data.set_vconn = rt1711h_set_vconn;
+>  	chip->data.start_drp_toggling = rt1711h_start_drp_toggling;
+> +
+> +	/*
+> +	 * Unmask alerts before TCPM starts looking for a partner. The ET7304
+> +	 * does not latch CC changes in ALERT while its mask bit is clear.
+> +	 */
+> +	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
+> +	if (ret < 0)
+> +		return ret;
+> +
+>  	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
+>  	if (IS_ERR_OR_NULL(chip->tcpci))
+>  		return PTR_ERR(chip->tcpci);
+> @@ -352,11 +361,6 @@ static int rt1711h_probe(struct i2c_client *client)
+>  	if (ret < 0)
+>  		return ret;
+>  
+> -	/* Enable alert interrupts */
+> -	ret = rt1711h_write16(chip, TCPC_ALERT_MASK, alert_mask);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	enable_irq_wake(client->irq);
+>  
+>  	return 0;
+> -- 
+> 2.43.0
+> 
 
-Nothing in this series takes a GUID. The referenced github all_2
-branch does, for now: its evidence-get carries over configfs-tsm's three
-attributes as optional request fields,
-
-  service-provider?: string(1..128)
-  service-guid?: binary(16)
-  service-manifest-version?: uint(..u32-max)
-
-all three or none, taken only by a device whose evidence caps have
-the service flag. That is the GUID from userspace selecting an
-opaque blob that you doubt. Perhaps we can do this differently:
-
-As I understand the SVSM side, a guest under an SVSM has two
-reports. The PSP's has the challenge as REPORT_DATA. The SVSM's has
-SHA-512(challenge || manifest) there, the manifest being either the
-table of all services or one service's own, which is what the GUID
-selects. Same structure, different binding, so two formats, as you
-say.
-
-For a guest under an SVSM that has a vTPM, device-get would list:
-
-  id  class
-  0   signed      the PSP's report
-  1   signed      the SVSM's report over all services
-  2   auxiliary   the services manifest, which 1 binds
-  3   signed      the SVSM's report over the vTPM
-  4   auxiliary   the vTPM's manifest, its EK public area,
-                  which 3 binds
-  5   cert-chain  the certificate table
-
-each with its format; the last two classes are on the branch, not
-in this series. The caller names a report and its manifest by ID in
-one evidence-get. The kernel maps GUIDs to formats and learns which
-services are there from the services manifest, so no GUID crosses
-the uAPI and a new service is a line in the kernel's table.
-
-For the default I'd say the objects come in the provider's order of
-preference, so generic userspace takes the first signed one whose
-format it knows. Would that do, or do you want it explicit?
-
-
->
->So many questions :(
->
->> +            # The longest the object gets; a blob this long always holds it.
->> +            max-length: uint
->> +            # A signed object's challenge lengths: each entry is one length,
->> +            # or a range from min-length to max-length.
->> +            challenge-lengths[8]?:
->> +              # A single length.
->> +              length?: uint(1..4K, bytes)
->> +              # The shortest of a range.
->> +              min-length?: uint(1..4K, bytes)
->> +              # The longest of a range.
->> +              max-length?: uint(1..4K, bytes)
->
->The comments should be more prescriptive on how userspace has to
->handle this. I guess if length appears then that length must be used,
->otherwise within the range described by min/max length
->
->But I wonder if this is worth some additional schema support to define
->a tagged union?
-
-What if we just simply drop length and just have min-length and
-max-length? Then min-length==max-length is just a special case.
-
-
-
->
->> +        # Present when the device has MRs.
->> +        mr?:
->> +          # The MR operations the device provides.
->> +          flags: mr-device-caps
->> +      # The device's family's fields.
->> +      info: extension device-info
->> +
->> +  # Evidence objects, written into the caller's blobs. A signed object is made
->> +  # by the call, over the challenge, and never reused; the others are read as
->> +  # they stand at the call.
->> +  evidence-get:
->> +    type: action
->> +    fd-access: read-write
->> +    availability: dynamic
->> +    optional: true
->> +    request:
->> +      # Bound into each signed object named: pass a verifier's nonce, or a hash
->> +      # binding one to your context, never data a peer chose. Present exactly
->> +      # when a signed object is named, and of a length each of them takes.
->> +      challenge?: binary(1..4K)
->> +      # The objects to produce, each named once.
->> +      objects[16]:
->> +        # The object, by the ID device-get lists.
->> +        id: uint(..15)
->> +        # Where the object is written. One too short for it fails the op with
->> +        # EMSGSIZE, and error-info's required-length says how long it has to
->> +        # be.
->> +        data: blob(out, va)
->
->What will this be like when we add memfd later?
-
-The field lists more backings: blob(out, va memfd dma-buf).
-It's on github branch all_2.
-
-
->
->> +    reply:
->> +      # One per object, in request order.
->> +      results[16]:
->> +        # The layout it came in, where a standard defines it. Exactly one of
->> +        # format and vendor-format is present.
->> +        format?: evidence-format
->> +        # The layout it came in, where its vendor defines it.
->> +        vendor-format?: evidence-vendor-format
->> +        # The bytes written to its blob.
->> +        length: uint
->> +      # Present when the evidence depends on the MRs.
->> +      mr-generation?: record
->
->Later we will need to add 'tsm controlled challenge' meaning the challenge is
->an output not an input,
-
-That fits later without breaking anything: the request's challenge is
-optional already, a result would carry the challenge the TSM chose,
-and device-get would say per object which of the two it is.
-
-
->
->> +
->> +  # The MRs' IDs and descriptions, which do not change; mr-read returns
->> +  # values, which change with every extension and are read from the hardware.
->> +  mr-get:
->> +    type: query
->> +    fd-access: read
->> +    optional: true
->> +    suggested-reply-length: 4K
->> +    request:
->> +      # Only this MR; every MR without it.
->> +      id?: uint(..u32-max)
->> +    reply:
->> +      # One per MR, ordered by ID.
->> +      items[]:
->> +        # The device's handle for the MR in requests.
->> +        id: uint(..u32-max)
->> +        $include: mr-desc
->> +
->> +  # One MR's values, and the MR generation they belong to.
->> +  mr-read:
->> +    type: query
->> +    fd-access: read
->> +    optional: true
->> +    suggested-reply-length: 4K
->> +    request:
->> +      # The MR to read, by the ID mr-get lists.
->> +      id: uint(..u32-max)
->> +    reply:
->> +      mr-generation: record
->> +      mr-values: record
->
->Can we leave the generation for a followup with more understanding
->what it will be used for and how it is computed?
-
-Okay. Will move that to journal follow-up.
-
-
->
->> +
->> +  # Extends banks of the MR by digests, as TPM2_PCR_Extend.
->> +  mr-extend:
->> +    type: action
->> +    fd-access: read-write
->> +    optional: true
->> +    request:
->> +      # The MR to extend, by the ID mr-get lists.
->> +      id: uint(..u32-max)
->> +      # For the banks to extend, each once, in any order.
->> +      mr-values: record
->> +    reply:
->> +      mr-generation: record
->
->The comment should say that mr-values must include exactly every bank
->inside the MR, not more or less.
-
-A subset is meant. v1 wanted every bank, and review of it brought up
-DRTM, which may extend only one bank while several are active:
-
-https://lore.kernel.org/all/auOVbGYJjIQTN53z@MjU3Nj/
-
-So a bank that is not named is not extended, as with TPM2_PCR_Extend,
-and a bank the MR does not have is refused. The comment says neither,
-I'll fix it.
-
-
->
->If we want to later add something like a log entry as an option this
->is easy to extend for that, right?
-
-Yes, a request can gain optional fields. The all_2 branch does that:
-mr-extend takes the data to hash instead of digests, and what to record
-in the journal with it.
-
-
->
->This API eventually needs certificates. I expect that Intel is
->including the certificates embedded within the EAT returned here as
->signed evidence. AFAIK ARM does the same
->
->But AMD seems to pass them through 'auxblob' in tsm_report, so there
->should be a certificates API here to get them. SPDM also has them
->detached from the evidence.
-
-I'd not add an op for them. An evidence object has a class, and the
-full branch adds cert-chain beside signed and event-log, so certificates
-could be listed by device-get and read by evidence-get like the log is.
-
-
-Thanks for the review!
-
-
+-- 
+heikki
