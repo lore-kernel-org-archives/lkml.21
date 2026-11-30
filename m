@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796071374;
-	b=vB/R1pmqtC6aTzFsJc7BVrw49+wi0uv0RpWLqJSYCOHk72bmThc0QR1fzxMnozjgbmw8
-	 aD15Mt4zNlkEBlBMQ1RxCXARf03P1sp706fN8UCIfcd/qZXWsRTuK/hn2jyTBpk5Ktfbf
-	 iF/57fFoKd+6so7rYj+S61idMvLkYfCrhw4IZjXWlQWutjUO3fpYqIv4cO9NqXCp6qchp
-	 4SP8vdkaHo4F/ogoLi2mlLrdARbIh9wFnAyng6kDif9CC3eMU4iP5PIO1UQHzp3oLMY/B
-	 KOctdlLW6xFgACKHB+dJGsjxs2Bt01M9oDlrm0DAallSbZ24EhRKgNScT/kJdtAKblA==
+	t=1796071379;
+	b=qOv+ZZD+1yz941/iHZ/SJLYEKnDkNedrwQ2qWw0l1gqsrcid2xeiMUh1p93eORprSuVN
+	 YvYsWKHYjogPPdfnX8fNYzHBctv4dZtAJrHXAAM8APbQOPqAtHMRoSvwfUZsbot4cDD0g
+	 06g9LefC9lU3zqJia0D9gvYVGqK4zMC+PaJSoNhidTdcCnmlKdkijvXzZ1hLALy1pu7EK
+	 g5z6c/U0s8/Bkn8EWKhiL95yn9iTuiwAi/LmGAQln/Tmk8GbaLZgD2xsraO3AF6MySOLs
+	 yVUOaymi70+1rbphadZ2mT0jAFwgq93d/YNtxuj8sW0bxienJTXR5sFIHDJ8BtnmkPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796071374;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hM/N7OIzJy7W96t9t/k/UjxsnS+mGevYeMsTCou/8ss=;
-	b=Y84lcrmtGawFK6+W+fTaT/Fq84CeRiQBYr2nl2N82H3Q7GeX3/WWPquGySlAmz6ntnKl
-	 5e1qFYF91eActFiNdUMnjT3yhFA/mmGFcbr0ysS2ZQEQ4IwJPWFM6+QvvT2JhekzMAizA
-	 /nOHP4sn87q49vi3ctRtWSrcNqtG7F5UdNI1KK0cOgNLL5HqPT4FGb2d8STZiGey02e9/
-	 2Wnb6nI1F19rljKddw7HLtuwEjsSpnlaY96Q7Exa8XJWoPS0e1me6LBlaH5v8fXxTJZZX
-	 deqOPfloLweHK9oHXRYzR3tOMJKIcDOlkSJAvz9jOynU+SoX2V3aHXGgs1A9/8lQHDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071379;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1RVPc5QWnrKvAEINbx5pLbvRaOPIQzgrlW2aCZ/DQG8=;
+	b=qaxslRCX3fM5/YB+nQgqOyRWSYjaaeo5xs236eDJVcpo9eMkPxh3RT3U44yYi8XLRyjB
+	 fXuLI03q2d4aEYxvtH+hiGYTqfC1BGcn9a5IA52BX3tDkBZDlKqhQliC8jiM5tvoL7Lbq
+	 0Fqe8R8zOzSXzzSK/z4ohqRGV8c6otUD7k4DNKn0NWPYw4iSWpMBTwuagTjexQTPLK0OF
+	 eUrU5TWqNl+65MG1FOqMyBMQMRDI+w9wKldZUGa7uMsCsZcfMceaROnvlHcOoK0YL2uBP
+	 kd/D6Ce7kmkDbwLBzupRKpbH3kwqrFfLHEn5ebOG0sp7VMlOxetncdRELcIJ/a2xS+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hP4xxIj/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CK7K0ARM;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3C7606A329
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58A3606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58A3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hP4xxIj/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AC541F0089F
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:42:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796071374;
-	bh=hM/N7OIzJy7W96t9t/k/UjxsnS+mGevYeMsTCou/8ss=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hP4xxIj/jXDIvCcOdAhtiW8aDwUO8u1LOgbIY1YUAGT4rNf8TzvwUKOCUTULgJ2pM
-	 AXH+C6K+J1aBAGVw4fchryZfCQan059fPjNb/KWQlmXG+T8YkvhgH6mzO+mXWP2/oj
-	 kL7vGV0F67u4SOHbgd8BcSr4KnjU/Xhtujk1j5c/Va06ER8Ag8X5WouFSV9AjDy/R7
-	 Wxb2ZraKf7/4zTMJ9X2CIz+TNMKmx5uTMBSRfyPrdTet3aX2USNT4s+Gdgf34qEk8T
-	 WwB98t40GtxQ5QVM6UN2C+W8yhkZ/MssRQKJMBl682v3IGYtd+DrWfwvD5UsAP1+xh
-	 kONPQaSV1VPJQ==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5be4fea434bso10289884e87.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:42:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGRaeWMPo5QgVS9VSTyswfiJETGaD4mBv+MkgfkN5a17nH6ZWIxw8kj6gFt4hmBfFIbH4dCFO00H1KzHzs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4FswqBJaMEjW9ZiUjie+m67YuyCrVoaww1gakoL4W9aSumvWr
-	fzQjLQapgnHLQSRF5Y3A0F2jCS4oOluxK1OgUa40vCBbN96e5XS+avGmpOfTQewI8XTyRRtaq1I
-	7VW5VBNSJe2Ag4hn/zfjWYA1tGf9KlGA=
-X-Received: by 2002:a05:6512:114c:b0:5c1:4bb3:afbc with SMTP id
- 2adb3069b0e04-5c1b7c42d53mr9310510e87.26.1796071373067; Mon, 30 Nov 2026
- 12:42:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CK7K0ARM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796071379; x=1827607379;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=1RVPc5QWnrKvAEINbx5pLbvRaOPIQzgrlW2aCZ/DQG8=;
+  b=CK7K0ARMvOm5PXpHpX9Zw/BhFqPoDVb/b5YicLXki7xbEgSpTqei5iyh
+   SgIRf/GySHXDuUV357ZRngI/0ElTFwU3gK83l0KgM72f7QFbqcTC9VFFu
+   12zI6tTeOly81TK5sW70G9Acm7gSdgG8s7rG+M/pUpD+R6Y6mM9ShlJZm
+   vwOEP0VgCl3UqmZy6+dJFSin9xguCK4mYoZOGuM8cLBG9CYraq8ZF4iPZ
+   nrkwEhZbPSFYtXLSP6rFJqID4swvJyt4jb7bYe33B+nIgdjXTSq1Kim1G
+   sl3JDTLVMJokolMJeW4prDsjApo2dslD2qLIUv4kNYAXfE64/ZmCrWRCI
+   w==;
+X-CSE-ConnectionGUID: qkb2gg+fQSKlOhpmUS+4aA==
+X-CSE-MsgGUID: YrMss1TRQWGpVoGvINCF1g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4826633"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4826633"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:42:58 -0800
+X-CSE-ConnectionGUID: 2Sk1yHcKTESSDR/nteHnMQ==
+X-CSE-MsgGUID: gnc+lMcfRWyyIHgX/1atdg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13046742"
+Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:42:57 -0800
+Message-ID: <4f12ddd9-3a63-4028-af36-002a5c80d757@intel.com>
+Date: Mon, 30 Nov 2026 12:42:56 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,45 +72,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118-pinctrl-mt6895-v2-0-0728c4eddcac@gmail.com>
-In-Reply-To: <20261118-pinctrl-mt6895-v2-0-0728c4eddcac@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 21:42:37 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=XK=V2vVO=HN+TtAcyC+spXTsGFJWCAJ3o1D8x+OjBMA@mail.gmail.com>
-X-Gm-Features: Aa3M54qfsERzy2BsijqfDhWihIu67gF80I12Gtc7imuF9axRXafVJE0WuWfO0Ys
-Message-ID: <CAD++jL=XK=V2vVO=HN+TtAcyC+spXTsGFJWCAJ3o1D8x+OjBMA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] pinctrl: mediatek: Add MT6895 support
-To: Alexander Letuchiy <asalde.le1@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86/virt/tdx: Add command line param for DPAMT
+To: Nikolay Borisov <nik.borisov@suse.com>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, bp@alien8.de, hpa@zytor.com,
+ kas@kernel.org, linux-kernel@vger.kernel.org, mingo@redhat.com,
+ tglx@kernel.org, x86@kernel.org, chao.gao@intel.com, yan.y.zhao@intel.com,
+ yilun.xu@intel.com
+References: <20261126005417.976523-1-rick.p.edgecombe@intel.com>
+ <5e0136bc-43c9-4f7d-8689-b58515a55992@suse.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <5e0136bc-43c9-4f7d-8689-b58515a55992@suse.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 18, 2026 at 5:17=E2=80=AFPM Alexander Letuchiy <asalde.le1@gmai=
-l.com> wrote:
+On 11/26/26 02:48, Nikolay Borisov wrote:
+> To me all this seems like "DPAMT upstream was rushed because it is 
+> helpful for some few big players", and because 99% of the other
+> people aren't going to use it let's make it optional.
 
-> This series adds the pin controller of the MediaTek Dimensity 8000/8100
-> (MT6895) SoC: the binding and a driver on top of the common Paris code.
->
-> The pinmux macro header and the pio node are part of v2
-> of the MT6895 / Xiaomi Poco X4 GT initial support series [1].
->
-> The tables come from the MediaTek driver in the Xiaomi kernel source
-> release [2]. They were checked field by field against that driver and
-> against register dumps from the device running the vendor kernel.
->
-> Tested on a Xiaomi Poco X4 GT (xaga) on top of next-20261117: pinmux,
-> pin configuration, GPIO and EINT.
+I can see why it might look that way, but that is precisely zero of the
+motivation behind the idea.
 
-Same story here as for MT8163: no review and the driver looks
-OK so applied the patches so it gets rotation in linux-next.
+Approximately all of these TDX patch series are too big. They're too big
+to review effectively and too big to merge quickly. DPAMT support makes
+them even bigger. So, if we have the opportunity to split a series into
+two pieces: one ignoring DPAMT, and a later one not ignoring it, I'm all
+for it.
 
-If someone objects to the driver or has comments it can always
-be dropped or augmented with additional patches in-tree.
-
-Yours,
-Linus Walleij
+It has nothing to do with DPAMT being bad or good or rushed. It's just
+added complexity that isn't 100% needed to turn the lights on.
