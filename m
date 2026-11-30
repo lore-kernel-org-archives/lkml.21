@@ -1,81 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023422;
-	b=N1TI4FEbNgEl9/M/RSUL9z59mWbSec0XLvS0ZUa1+cCqD5tehFr3igIiWeuDCa5j1z/7
-	 qTTNuYagT0QqzRE2z7D7TANnMpWw/0bYF/5pFo4pq5wRzOEENniFlhBSRKuwdZftFNOn2
-	 q0dlqmF+ddc1stCmzxXxQvlrLJuIFigTuu79ZBmhs8RuV7kyc8IoCfcPfzKNxZnEAgi3c
-	 PnTttf4Oa6z1mux1KZQV7kZbKysyjFRxuw1mVpOUE5ZpN7sucwfegYTKmw2Grro06yFip
-	 5tbjXNNJRKd/eHMEp2OX32U03rg5lHZbQRtWBFrrIlKzQOKTKW6HO/G09eFYtUDuHXA==
+	t=1796023496;
+	b=CbfT25K1KK/NiXBG6n+zAY8sfOnLueIBULXpO5iBtljD2j+tlZPEu3bLPpFBpxBW5QK+
+	 sxn8pYR9XKgzrJePSMOuK/d5EdgEDdebCOCkB2hl5jGez/poQt9Svz1txNt/QcXxZcFHb
+	 KjuXVLczfgtgNP6ZEnI1SX6y2zQDXSdqDcZjuLVwgENS8bp0qXPspFoMwfTpG01E/tfPR
+	 zAuPiBzrnSwqdFAbcICvVc1OXO32v88/plhYarYCaUzcIXIrQrxQi5hjJLfLICGm4cyy1
+	 t/h0MY+VZCHigNcLh1c3zv6Z1Yi8rUzQrafdu8CPsZj7YjSkPGNEzjS2QYThlNc8+xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=4lmRTELMlpCy6+ZG9aGwdQz+OGJ2UOvXtN+KxObfFwM=;
-	b=agLK+L9K3gNIPanhJxlrOpQPeL8blZGi8gsXwRUKhvUzVZYVI3sDOCITfDVITprB9ZAL
-	 zwtFma2b9sNWyD3qBhEI9rmYXn0zNV4GCtCCVS7oAjNtAFCZi6V8gqLvM1TCUKmTyIjZZ
-	 3zRm6U09FIobEMlEBnGCTsWyLeQXcO4wwZtkRsaBZorOwsEzj5S7KKFiGznuueTvk+1VW
-	 xb6uEfTA6Hfe7oTtMGYuDpiiA2w/l8EqOGEtFmMyWjbntCPhLMWwzlN1z88SLc6GD/N+3
-	 u8Gw4anoB9xnDp6BTUrmc8I9eai+esA7YTcue/JMyt8rpQFwhHyohQ2vomycuEG5I2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023496;
+	h=DMARC-Filter:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=VmmSuSVYJSeh4adKz2fzzTEMgHZr9AJj3Ft+2doK8/Q=;
+	b=0H+n2ewEepPRjJZftIHPAi/1x70FZQZbzGjW07QMkDNYHbDQ5/WrwOylbFDYghANhFX5
+	 nnx/4vXaGoXS6fcxEVBrq6Gs/c/1v99O5yPMMr/oRcTCylDQOn+DVYimxauQDYgg8LKAU
+	 QeZchIuTWbP58A3RNQ1gaYYw71kjIzekGWzsp0Q2EPI6odUU5z6XXxYCqwd7uZW0TzjTj
+	 ma5Y08H2fOZewQs9y9JxP1yP39Rw5e+9FixsZn5CBUQAE0ALS7Fj7PGTZ581ggVSLUYXp
+	 cuZKFGSH/nupV8Y8EUYhlHd0OTG2h44ZPCLQ+S1yVSS8bJG1YJhZGx+31REZ4bmGCCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYPwWbwp;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	dmarc=pass header.from=aspeedtech.com;
+	spf=pass smtp.mailfrom=aspeedtech.com;
+	arc=none smtp.remote-ip=211.20.114.72
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F50606A320;
-	Mon, 30 Nov 2026 07:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F50606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HYPwWbwp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796023422; x=1827559422;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=4lmRTELMlpCy6+ZG9aGwdQz+OGJ2UOvXtN+KxObfFwM=;
-  b=HYPwWbwpZK8IhbR+4BR5VUWznd73vtY5zTppJFZpPs+pdxTZv5m1WYyp
-   CyuK9Cp4pRPLJ1IyVSvgVBM/ujxNUcupyIwkeXog6A4yXrWjLoHTXvjmt
-   MSvqX/udy3LTLChmre0YcUwn8JAxOVvG7tYdl9YJ/BIcpWTXidhQsfSnK
-   p7qNQBCFUf/Ugx8TlqRjba7zOKUDwOljiATY1Mg0GkC88BaCwgEpdzeRS
-   3TNpGyOg+0dYeuRZiEt61lBX36fDMUCOCqYOFPjiYJAy0fsHfXPjr7Kmx
-   NEblwvH5/ukN2foMUEJQGj8bZAFwp+LzI8bQ7TuUPHnoBtP4lqn4OW7Kg
-   g==;
-X-CSE-ConnectionGUID: Okt48itASjig3522oEqINw==
-X-CSE-MsgGUID: iY1W5tGDTja9ktQuRPSsJg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4746469"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4746469"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:23:41 -0800
-X-CSE-ConnectionGUID: /H3fuvB9TyWZ4NweqUYeHg==
-X-CSE-MsgGUID: TMI8hmWrR2ibk2EktL1TEw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12765285"
-Received: from guptapa-desk.jf.intel.com (HELO desk) ([10.165.239.46])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:23:41 -0800
-Date: Sun, 29 Nov 2026 23:23:34 -0800
-From: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
-To: Chengfeng Lin <lin2530632123@gmail.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, x86@kernel.org, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [linus:master] [x86/bugs] a3af84b0fa:
- stress-ng.seccomp.ops_per_sec 95.7% regression
-Message-ID: <nlywljnbg664edkfoju7gfajt5whnord7f7st2rr625gsqy6ap@lxppcspzvjj7>
-References: <202608191340.98574fe2-lkp@intel.com>
- <4h7zrdfpu3ailx5ajkyqohmcfuxgrk3tn7i7n3dkp3ksy5xehk@xqg5j6pqzocv>
- <179361623876.3.16264907931792312619.redis-ibpb-report@gmail.com>
- <99b9d530-d962-4739-8f6e-83ee5c0e18a2@intel.com>
- <CANGjgdkmNTRUNebXcUVnmXfx=ofCTmioGw10jZsGfbShG5e1mA@mail.gmail.com>
- <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E048606A31C;
+	Mon, 30 Nov 2026 07:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E048606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 30 Nov
+ 2026 15:24:46 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Mon, 30 Nov 2026 15:24:46 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: [PATCH v7 00/10] Add Aspeed AST2700 SDRAM EDAC support
+Date: Mon, 30 Nov 2026 15:24:27 +0800
+Message-ID: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,40 +49,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANGjgdmcVPwq0+1ch6wO4_j4iaiyQEp1p90yYg=i5LMyNS9k9g@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKskDWsC/23NTW7CMBCG4asgr3Flj/+76j2qLhzPmHgBQTGKW
+ qHcvQ6kBYksv5Gf11dWaSxU2fvuykaaSi3DqQ2337HUx9OBeMG2GQiwwoLhhDFxT8EKEkAuO9a
+ enkfK5fuW+fxquy/1Mow/t+okl+s94CXcA5PkggsVAhBShOA+Yj0T4YVS/5aGI1sqEzxJ0KuEJ
+ pNH33U2KOPtplQPGaRdpWoSFAVCyB3msCn1k1RilXr5E8iAzYrQbUvzL6UQbpWmSZOUzMlg1il
+ vSvuQUv5J22SE6LTrQiu8ynmefwH3/FtTvwEAAA==
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796023486; l=6752;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=MS/3asCk6/vYmiTQJazJ0B6bBGehIZYfvnpbkv3VUJA=;
+ b=8SVH4kTmQgx90iiMnOw7p8evng8RI2NeqyxTnooIaMI3RksURckL0/BLAH9HbkeY8+mH2gtgO
+ cOiwcr71RkVBSBrl1SwEVAgmQFhKuiZYb2RmFIQ9scNyn/aN9GGrwgg
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
 
-On Fri, Nov 13, 2026 at 12:09:28AM +0800, Chengfeng Lin wrote:
-> Hi Dave, Pawan,
->
-> Following up on the Redis result, libMicro 0.4.3 [1] provides a smaller
-> reproducer: single-threaded loopback TCP. In an unmodified
-> parent / a3af84b0fa00 / parent comparison, native time/op increased
-> 29.84% for 1 byte and 28.76% for 4 KiB. Each condition had nine
-> unprofiled runs per boot; the TCP baselines differed by less than 0.10%.
-> The pipe control was essentially unchanged.
+Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
+driver.
 
-Thanks for the smaller reproducer, it was helpful in narrowing it down to a
-TA-RET mitigation in microcode for CVE-2023-38575 (INTEL-SA-00982) [1].
-This microcode mitigation may disable alternate predictions for RET after
-IBPB is invoked.
+The AST2700 memory controller reports ECC errors much like the older
+Aspeed chips, but its registers are laid out differently, it has
+separate registers to read, clear and mask its interrupts, and it uses
+DDR4 or DDR5 memory.
 
-On server parts there is a knob available to keep RET alternate predictions
-enabled. On supported CPUs this can be done by setting bit 0 of
-IA32_PBOPT_OPT_CTRL as described in [2]. Also, these alternate predictions
-are re-enabled after the core enters C6 state (even on CPUs that don't
-support the knob).
+This series is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
+has v5 patches 1-5.
 
-I have shared your report with HW folks, and hopefully in near future we
-will have a microcode update that avoids disabling RET alternate
-predictions.
+Patches 1-3 prepare the driver: they drop the global variables and the
+regmap, and put the differences between chips in a table. Patch 4 stops
+unlocking the interrupt control register on the AST2600, which doesn't
+need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
+and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
+Stefan's step-down patch, changed to keep the entry with me as its
+reviewer.
 
-Thanks,
-Pawan
+Claude, an AI coding assistant, was used in developing patches 1-9. It
+drafted parts of the code and of the commit messages. I reviewed every
+change and tested the series on AST2600 and AST2700 hardware; the
+results are below the --- line in patches 4 and 9.
 
-[1] Intel® Processor Return Predictions Advisory
-    https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00982.html
-[2] CPUID Enumeration and Architectural MSRs
-    https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/cpuid-enumeration-and-architectural-msrs.html
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+---
+Changes in v7:
+- Split the three driver patches of v6 into nine, one change each.
+- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
+  table patch.
+- Patch 8 is new: v6 disabled the interrupts before requesting the
+  line as part of the chip table and AST2700 patches.
+- Rewrite the commit messages in plain English and give only the
+  reason for each change.
+- Move test results out of the commit messages to below the --- line.
+- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
+  aspeed_remove() keep theirs, like the probe and remove functions of
+  the other EDAC drivers.
+- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
+
+Changes in v6:
+- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
+  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
+  patches 1-4.
+- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
+  register lock, as regmap did; the interrupt handler is not
+  IRQF_NO_THREAD. Patches 2 and 3 follow.
+- Patch 1: drop the __guarded_by() annotations and the context analysis
+  opt-in, and assign the register base in probe without taking the
+  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
+  unwinding.
+- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
+
+Changes in v5:
+- v5 patch 2: register the ECC interrupt with request_irq() instead of
+  devm_request_irq() followed by an explicit free, and keep the
+  interrupt number alongside the driver's other state so
+  aspeed_remove() does not have to call platform_get_irq() again.
+- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
+
+Changes in v4:
+- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
+  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
+  patch 5 ahead of the AST2700 work.
+- Explain in v4 patch 1 where the grain value comes from, rather than
+  the warning it silences.
+- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
+  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
+- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
+  keeping the MAINTAINERS entry alive with a reviewer instead of
+  removing it.
+- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
+
+Changes in v3:
+- Establish the AST2700 interrupt mask in the driver rather than
+  deriving it from the register's contents: ast2700_set_irq() now
+  writes the mask outright, masking every source and unmasking only
+  the ECC ones, and the mask is established before the interrupt is
+  requested.
+- New patch: add myself as a reviewer for the driver in MAINTAINERS.
+- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
+  errors are reported from the interrupt handler with no lockdep reports.
+- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
+
+Changes in v2:
+- New patch (v5 patch 2, now applied): free the ECC interrupt before
+  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
+  devm_request_irq() and is only released after .remove() has returned,
+  so edac_mc_free() could free the handler's context while the handler
+  was still running on another CPU.
+- Acquire the register lock with the irqsave variant in init_csrows() and
+  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
+  context.
+- Move the dev_dbg() of the interrupt status register out of the
+  raw_spinlock critical section in the interrupt handler.
+- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
+  check is opt-in per object, so without it the __guarded_by() annotation
+  added by the same patch was never actually verified.
+- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
+  bit is set; the handler clears only the ECC bits, so unconditionally
+  claiming the interrupt could livelock the level-triggered line.
+- Tested v2 on both AST2600 and AST2700 by injecting a correctable
+  error with the memory controller's ECC error injection; each is
+  reported as a CE with the expected failure address.
+- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
+
+---
+Ryan Chen (9):
+      EDAC/aspeed: Stop keeping driver state in global variables
+      EDAC/aspeed: Replace regmap with direct register access
+      EDAC/aspeed: Put the differences between chips in a table
+      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
+      EDAC/aspeed: Let each chip provide its own interrupt handling
+      EDAC/aspeed: Allow reporting an error without an address
+      EDAC/aspeed: Allow error addresses above 4 GiB
+      EDAC/aspeed: Disable interrupts before requesting the interrupt line
+      EDAC/aspeed: Add AST2700 support
+
+Stefan M Schaeckeler (1):
+      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
+
+ CREDITS                                            |   8 +
+ .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/edac/aspeed_edac.c                         | 308 ++++++++++++++-------
+ 4 files changed, 224 insertions(+), 96 deletions(-)
+---
+base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
+-- 
+Ryan Chen <ryan_chen@aspeedtech.com>
+
