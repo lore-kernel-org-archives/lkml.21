@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796066288;
-	b=ocGe1eCSFTaeTz2BYiFkseCgLaZUom4TZEYIDO1u4sEoc7r9ZI2gw7XZ+LMIdlU6ziaV
-	 VlxH268UyPMD0rfffaT0mw7c6kuJDn0h+PVXMCbrwegkGLso26x102c+IJDctWAHE6sAY
-	 aE+mH5+EGkDkT2WbIE7HtdfIMdAQrzJkHvX91KFP/c+Xd1LVKThzVzjfqTuCvW/laSLIs
-	 otejL+K+93bqv5xT97qo3Ys1eaq7v7stluKQaUumQE9nPyM9PfrFE+k0HKwUHCvgCGmSd
-	 CPLxro9iKc0rvH+riDgSIrHytD7NL8hXszEm9hvFB15/Xgh+7ERFZnNIY2UBynUXPjA==
+	t=1796066286;
+	b=NRq5RP1V5sNNYk5fPlIKr9eBmp+FY1A/JEsJe/Adla+t00nOxl2NRZRfRVY8u9xLR00/
+	 DT1/qConrhQi9FuCjktArNtb7LIKZC5jI1J2DU46md6ihjNhErkCKug9oDcDahQqmHTer
+	 ArEK7C4YVQPSyhFk7eU9RhvTAM7GbpLkRfxnqJzCqxenxtRD9iJkxCgOwel0NegUUkIbt
+	 KlzkWn/RepvfEwkwLK04X+VrMdvflkDZVB3gG76etjSVdr5qhfB17vJi6pHRZIETOyk/I
+	 lGioNtGVKV/u6G0SzX6sNYALo/ZtoMC5jDDKTxavqBIwYrxy9HSPtBE/NEiV9FfyUFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KzzlNaMqO9Gh5Pne2smP24kuAmFVsvo0BXKDXXFRxoQ=;
-	b=hI2kNJ+FAtxn/b3pfSNTEe3fopDifjCoZBWtDsO2xmlqRB4CWBp7lFFt+IHYsRptAkrH
-	 VsPyT7OF1nKo3z+O+wDdLyMrTNjbnu8Vwj71c3AfclSgEMd0Dn8SeT9QsFFFNsbr3ZM+H
-	 IhNZw4FCayrZ5ENzAuXQA0SgfslUkede8HvnF1LzPN1TabAN1F7CwjNcxzP3sPLb9oqwq
-	 sOX/Jyk12w2egdqGh9ft7QUkRQInhvc0Jp8hsHEl9UPg6DZW4rei9y6L6wvmhiNeUZzeH
-	 ry0Q4chxcasMiEM+lMdpAP6cldxZ98OoqFmrzRO/2NSimog8kjxYdYCx7fdD1VW5aFA==
+	bh=+uuSsCM/i/bbvoWpw2S/2ANWoDdEzD1w0ee9BZBy2f4=;
+	b=Kb/sSm8o7M2uPjdRDZ38aaa9IuxsWikla3xADWXGKKQRSArWqqp+8Dt6and9r1G6pUlt
+	 ugBvZnWSZJy8Dvq1gMB1s9WrPUXDrTYa1zWw8IazSjNSfyqMORT4IQIZ4gk4s94DItgCY
+	 tLdFrBv0SJu/UULgIOyi67I/dOfMSwlBc7jgSPYrWukOosW6KkgJB7nOrb688V3e/seCs
+	 Ee4aJMnd0vk44cpKvR4MFJBlf4eOSp7TrU5fbFha5BXhbzALQP6bWlEmW9r+Cg3lDuv+q
+	 3A1CSsulROWRggRO76sorP4Vhyjm8u5508013PmG6TCaH5SxEFdgtIPV7oQFyzCvbtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XP82L/QW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzKrdl9Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38913606A68F;
-	Mon, 30 Nov 2026 19:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467E7606A32C;
+	Mon, 30 Nov 2026 19:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XP82L/QW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EAAB1F00933;
-	Mon, 30 Nov 2026 19:18:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dzKrdl9Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1951F0089B;
+	Mon, 30 Nov 2026 19:18:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796066288;
-	bh=KzzlNaMqO9Gh5Pne2smP24kuAmFVsvo0BXKDXXFRxoQ=;
+	s=k20260515; t=1796066286;
+	bh=+uuSsCM/i/bbvoWpw2S/2ANWoDdEzD1w0ee9BZBy2f4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XP82L/QWujA+jFjyEtk3FicNbkK0kwcfWbdojQXT9kcM5crwF9ENkJ8HAoVyFqdfq
-	 xMZ8EKTa4BGAxzZg16esi7hYucsU0T4GdOpvFDcbele4GCJ6qyKc/JX11/t3OgawfV
-	 3Tm0w/JZzu9D8i3GwAKtKcfeSlcXHjOPkUP1bEnOJvu8CNrWEZYBGwQJwsXcfU6RLQ
-	 az/i7dPDMB+Y1S33/dVmjRfuRksR2d0j+EtLswD/KIrbxvCT9wQTlQNc2Fjcsx3hRa
-	 UB8JtOTdg3mNxI9PGHiBZ1NwcDpGJCIypayQXeZt4CYKJhHoMqWaA5lovaOWYzS/mc
-	 h4f8hOs0Rf1GA==
+	b=dzKrdl9ZxxzsLPiEcK9aumMYKOWiwIyF2Annfb4CEh47KuYriNMtx0u7e5xxq+MAq
+	 pfL8ym/QN6cHlu7nXvBlicaL7JS0vxL1K35C90Ka19Z+OUrnQ+upxtn2Ha4sGi9NkL
+	 8nBbmcigTzakBUBoV0Q9gwRtTlAz5HoouuEOVNYL/20cQje1uD5/EM6MMqmFPe5WIt
+	 eg0hqEKGfny7oeAmE+rKMtMJQAhNwd/sC5VRiJuH96nRwR75saRPTkhGmS7iUXs/5s
+	 GdOYT6uKMefWl2ixh8Z8kdnD6vLkXcrzUbJxGLi8MCR0IN5JwqW69p6OsPReccYJlw
+	 E21WW8WJRfOCA==
 From: Dinh Nguyen <dinguyen@kernel.org>
 To: bp@alien8.de,
 	tony.luck@intel.com,
@@ -52,9 +52,9 @@ Cc: dinguyen@kernel.org,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCHv5 4/4] arm64: dts: socfpga: agilex5: add support for the ECC manager
-Date: Mon, 30 Nov 2026 13:17:54 -0600
-Message-ID: <20261130191754.3570042-5-dinguyen@kernel.org>
+Subject: [PATCHv5 2/4] EDAC/altera: use flag to differentiate 64-bit platforms
+Date: Mon, 30 Nov 2026 13:17:52 -0600
+Message-ID: <20261130191754.3570042-3-dinguyen@kernel.org>
 X-Mailer: git-send-email 2.42.0.411.g813d9a9188
 In-Reply-To: <20261130191754.3570042-1-dinguyen@kernel.org>
 References: <20261130191754.3570042-1-dinguyen@kernel.org>
@@ -69,108 +69,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the ECC manager to the base Agilex5 dtsi, along with OCRAM ECC and
-RX/TX ECC for EMAC0, EMAC1, and EMAC2.
+In commit (d4486fc3098e "EDAC/altera: Use ECC manager compatible to select
+A10/S10 IRQ layout"), it added a way to only differentiate Stratix10 from
+a 32-bit platform. In preparation to add support for Agilex5, it needs a
+way to make a further differentiation.
 
-The eccmgr node is an interrupt aggregator, not an MMIO device. Its
-INTMASK and INTSTAT registers live in the System Manager, and the
-driver reaches them through altr,sysmgr-syscon, so the node has no
-reg property and no unit address.
-
-The OCRAM and EMAC children are MMIO devices, each at its own ECC
-controller address. #address-cells, #size-cells, and ranges translate
-those addresses onto CPU physical addresses. ranges does not give the
-manager its own window.
-
-The children stay under eccmgr because they are clients of its irqchip.
-The Agilex5 manager binds to altr_edac_a10_probe(), which walks the
-child nodes and uses one IRQ domain for the per-RAM blocks.
+Make use of the driver match data to hold a flag for different platforms,
+specifically Stratix10 and Agilex5.
 
 Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
 ---
- .../arm64/boot/dts/intel/socfpga_agilex5.dtsi | 69 +++++++++++++++++++
- 1 file changed, 69 insertions(+)
+v5: remove SOCFPGA_AGILEX5
+    rename altr_platform_idx to altr_platform
+    change flag variable to platform
+    remove unnecessary cast
+v4: no changes
+v3: no changes
+v2: use enum for altr_platform_idx
+    use SOCFPGA_A10 for A10 platforms
+---
+ drivers/edac/altera_edac.c | 20 +++++++++++---------
+ drivers/edac/altera_edac.h |  8 +++++++-
+ 2 files changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi b/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi
-index f54767d1526e1..c2d1dbf93e6f1 100644
---- a/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi
-+++ b/arch/arm64/boot/dts/intel/socfpga_agilex5.dtsi
-@@ -149,6 +149,75 @@ qspi_clk: qspi-clk {
- 		};
- 	};
+diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
+index 12175d0cbc43c..5074ff9b5bbdb 100644
+--- a/drivers/edac/altera_edac.c
++++ b/drivers/edac/altera_edac.c
+@@ -1489,7 +1489,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ 	int edac_idx, rc;
+ 	struct device_node *np;
+ 	const struct edac_device_prv_data *prv = &a10_sdmmceccb_data;
+-	bool is_s10 = device->edac->is_s10;
++	unsigned long platform = device->edac->platform;
  
-+	eccmgr {
-+		compatible = "altr,socfpga-agilex5-ecc-manager",
-+			     "altr,socfpga-a10-ecc-manager";
-+		altr,sysmgr-syscon = <&sysmgr>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		interrupt-parent = <&intc>;
-+		interrupts = <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>,
-+			     <GIC_SPI 241 IRQ_TYPE_LEVEL_HIGH>,
-+			     <GIC_SPI 95 IRQ_TYPE_EDGE_RISING>,
-+			     <GIC_SPI 120 IRQ_TYPE_EDGE_RISING>,
-+			     <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>,
-+			     <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>,
-+			     <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
-+		interrupt-names = "global_sbe", "global_dbe", "io96b0" , "io96b1",
-+				  "sdm_qspi_sbe", "sdm_qspi_dbe", "sdm_seu";
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+		ranges = <0 0 0 0xffffffff>;
+ 	rc = altr_check_ecc_deps(device);
+ 	if (rc)
+@@ -1538,7 +1538,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ 	 */
+ 
+ 	/* Using compatibles to determine the IRQ Index */
+-	if (is_s10)
++	if (platform == SOCFPGA_S10)
+ 		altdev->sb_irq = irq_of_parse_and_map(np, 1);
+ 	else
+ 		altdev->sb_irq = irq_of_parse_and_map(np, 2);
+@@ -1556,7 +1556,7 @@ static int altr_portb_setup(struct altr_edac_device_dev *device)
+ 		goto err_release_group_1;
+ 	}
+ 
+-	if (is_s10) {
++	if (platform == SOCFPGA_S10) {
+ 		/* Use IRQ to determine SError origin instead of assigning IRQ */
+ 		rc = of_property_read_u32_index(np, "interrupts", 1, &altdev->db_irq);
+ 		if (rc) {
+@@ -1967,7 +1967,7 @@ static int altr_edac_a10_device_add(struct altr_arria10_edac *edac,
+ 		goto err_release_group1;
+ 	}
+ 
+-	if (edac->is_s10) {
++	if (edac->platform == SOCFPGA_S10) {
+ 		/* Use IRQ to determine SError origin instead of assigning IRQ */
+ 		rc = of_property_read_u32_index(np, "interrupts", 0, &altdev->db_irq);
+ 		if (rc) {
+@@ -2121,7 +2121,7 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, edac);
+ 	INIT_LIST_HEAD(&edac->a10_ecc_devices);
+ 
+-	edac->is_s10 = !!device_get_match_data(&pdev->dev);
++	edac->platform = (unsigned long)device_get_match_data(&pdev->dev);
+ 
+ 	edac->ecc_mgr_map =
+ 		altr_sysmgr_regmap_lookup_by_phandle(pdev->dev.of_node,
+@@ -2154,8 +2154,8 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
+ 	irq_set_chained_handler_and_data(edac->sb_irq,
+ 					 altr_edac_a10_irq_handler,
+ 					 edac);
+-	if (edac->is_s10)
+-	{
 +
-+		ocram-ecc@108cc000 {
-+			compatible = "altr,socfpga-a10-ocram-ecc";
-+			reg = <0x108cc000 0x100>;
-+			interrupts = <1 IRQ_TYPE_LEVEL_HIGH>, <33 IRQ_TYPE_LEVEL_HIGH>;
-+		};
++	if (edac->platform == SOCFPGA_S10) {
+ 		int dberror, err_addr;
+ 
+ 		edac->panic_notifier.notifier_call = s10_edac_dberr_handler;
+@@ -2205,8 +2205,10 @@ static int altr_edac_a10_probe(struct platform_device *pdev)
+ }
+ 
+ static const struct of_device_id altr_edac_a10_of_match[] = {
+-	{ .compatible = "altr,socfpga-a10-ecc-manager" },
+-	{ .compatible = "altr,socfpga-s10-ecc-manager", .data = (void *)1 },
++	{ .compatible = "altr,socfpga-a10-ecc-manager",
++	  .data = (void *)SOCFPGA_A10 },
++	{ .compatible = "altr,socfpga-s10-ecc-manager",
++	  .data = (void *)SOCFPGA_S10 },
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, altr_edac_a10_of_match);
+diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
+index 9387056fd65e3..32392685641ea 100644
+--- a/drivers/edac/altera_edac.h
++++ b/drivers/edac/altera_edac.h
+@@ -351,6 +351,11 @@ struct altr_sdram_mc_data {
+ #define ECC_READ_EOVR                     0x2
+ #define ECC_READ_EDOVR                    0x3
+ 
++enum altr_platform {
++	SOCFPGA_A10,
++	SOCFPGA_S10,
++};
 +
-+		emac0-rx-ecc@108c0000 {
-+			compatible = "altr,socfpga-eth-mac-ecc";
-+			reg = <0x108c0000 0x100>;
-+			altr,ecc-parent = <&gmac0>;
-+			interrupts = <4 IRQ_TYPE_LEVEL_HIGH>, <36 IRQ_TYPE_LEVEL_HIGH>;
-+		};
+ struct altr_edac_device_dev;
+ 
+ struct edac_device_prv_data {
+@@ -394,7 +399,8 @@ struct altr_arria10_edac {
+ 	struct irq_chip		irq_chip;
+ 	struct list_head	a10_ecc_devices;
+ 	struct notifier_block	panic_notifier;
+-	bool is_s10;
 +
-+		emac0-tx-ecc@108c0400 {
-+			compatible = "altr,socfpga-eth-mac-ecc";
-+			reg = <0x108c0400 0x100>;
-+			altr,ecc-parent = <&gmac0>;
-+			interrupts = <5 IRQ_TYPE_LEVEL_HIGH>, <37 IRQ_TYPE_LEVEL_HIGH>;
-+		};
-+
-+		emac1-rx-ecc@108c0800 {
-+			compatible = "altr,socfpga-eth-mac-ecc";
-+			reg = <0x108c0800 0x100>;
-+			altr,ecc-parent = <&gmac1>;
-+			interrupts = <6 IRQ_TYPE_LEVEL_HIGH>, <38 IRQ_TYPE_LEVEL_HIGH>;
-+		};
-+
-+		emac1-tx-ecc@108c0c00 {
-+			compatible = "altr,socfpga-eth-mac-ecc";
-+			reg = <0x108c0c00 0x100>;
-+			altr,ecc-parent = <&gmac1>;
-+			interrupts = <7 IRQ_TYPE_LEVEL_HIGH>, <39 IRQ_TYPE_LEVEL_HIGH>;
-+		};
-+
-+		emac2-rx-ecc@108c1000 {
-+			compatible = "altr,socfpga-eth-mac-ecc";
-+			reg = <0x108c1000 0x100>;
-+			altr,ecc-parent = <&gmac2>;
-+			interrupts = <8 IRQ_TYPE_LEVEL_HIGH>, <40 IRQ_TYPE_LEVEL_HIGH>;
-+		};
-+
-+		emac2-tx-ecc@108c1400 {
-+			compatible = "altr,socfpga-eth-mac-ecc";
-+			reg = <0x108c1400 0x100>;
-+			altr,ecc-parent = <&gmac2>;
-+			interrupts = <9 IRQ_TYPE_LEVEL_HIGH>, <41 IRQ_TYPE_LEVEL_HIGH>;
-+		};
-+	};
-+
- 	timer {
- 		compatible = "arm,armv8-timer";
- 		interrupt-parent = <&intc>;
++	enum altr_platform	platform;
+ };
+ 
+ #endif	/* #ifndef _ALTERA_EDAC_H */
 -- 
 2.42.0.411.g813d9a9188
 
