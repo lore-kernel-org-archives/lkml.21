@@ -1,150 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.30
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796054525;
-	b=NpbYvFZWrn4nmk6XubF19H/6pIo38DAR1l7rZiWfze8glydoZGceY7o+29rnDT6mDQM2
-	 g9GIFph4q3K/W01fgCUFSyoADxwXnLoYH/5NWDIb3+jIRGA/KSrmwelha7nPnCRfIXjNE
-	 lwpaZTMJtFczMVEZDs2TAUBHuxhWETBMF64GUklofh8mcIK2OBo+/+Yg/TQi1kBSWw74t
-	 wer0m72wMto9IJYCkBCZD9HKfIGkkIsk2TyymuH9uDCqHDTBFhJLoVrwk91JGe9Q/wweY
-	 xPhJQ88HFzXVQsHClewkyDkBgAMbjoOOR0/MNbhqeNDIg40o4EHxZOwIOLyNve4AcqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054525;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Fi/an6t/42VsnreZ1JhwWPYIq85NiWl6BB0jT32uaLs=;
-	b=vVn5iOOvMlnDnyvVvCIf89bELvGBoBa39yyPZO4Ta5ivQ/wPvNVhKiPohPyCgPDUSQ2D
-	 tbQa2WfCgjTcTGIhBgZn7j2pmN3iUGnQgLv/3V8xeggGMuymGuTuGri72G7oU+3JCxJ0L
-	 z02UOjHO5wxMcZc9KFh6Z5ManEYLIIl1bCgDui7nwdwXhrHz7FixL7Bf9UCFJrovivfVN
-	 ZIegtZtpAefaypmDZErr16SolIc+rAk8l0nmJKOg9hcWMF1B6FjWgGscPfTPmcT2OKpJO
-	 FNlLVZYUaoeINgp54UhAhdbon03sZTDen1LXsc7f1cf+NQ7UNGXxAUEgV+fxrJJJA9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=est.tech;
-	spf=pass smtp.mailfrom=est.tech;
-	dkim=pass header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=fUBYYVKy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.30
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013030.outbound.protection.outlook.com [52.101.83.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796054536;
+	b=B/azqNKziy8exB2HpDtGiPprBGRMG0LD8IDga7v5H3FpSE7ukrXOR84/NxchdpjQhRLS
+	 a7wsZZ9cPhfcarTWDX5pMdKRKyJI8waal6Ry4l+QwRIQtVsz6HToHwQd4CAp2OSJyfkzy
+	 EEntfkCQ2RWipZgrZ2wDTeDD4KWwU3QM8mY1m4P5pIpW27iOhuyv/ILDZGsntSTGjUuTm
+	 Xro2T/zXa8ZRgENbwG9QopQ3FjYxSHjVhHNw9rvvEGctdG9Z6EFh0YGTJ5ReWEGcZ1U7A
+	 PqGp9/LrRhbi5xVFDkzCSofGtliSDSNf9QO5+wRdiVQcAGJcaRTo/llgHEQfQw09+FA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+	b=2fOySw5E41w8Ptd7dJzsY1NBnQME3Yd8pfa30+gdUcSP6KrjfbP/oWjN9/b/T3Wxg2ul
+	 T46BVLGmC/TCJoqAPV1wiWS6tmjjEQqxn42/V2NQzEt6fMVLWXoJyuQ+2/Z5O3hIYOaS7
+	 yM/8Zr7S6R+F/upH5nMM9okQ9rFg66THmiQ9uthfhaMnsAWGPCdTF5diXWr5/GUEkh3vd
+	 MJU7jFkMUtTOJEXA17POjou1xx4uHgCYgqssGBO57Whx6qqdJUBLVLnj9iLPbEZshemid
+	 6OLMQKT+/VSw+ywK0lxpckcT+MhEdqRXuEmA8FHJVXw6DWeJiIWHpT7Ux89oDP8Xjnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5519C606A31C;
-	Mon, 30 Nov 2026 16:02:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5519C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=est.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=est.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0073606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0073606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=est.tech header.i=@est.tech header.a=rsa-sha256 header.s=selector1 header.b=fUBYYVKy
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oUtBb9dmTezfuUJ5lp2/FlY01QjSUf6x6H9+4kBrFOb1ukx3gEFI3z6bP3KvJrZ3ZPvOY69MK29+JEPb45UERKid9y6Nx/lXKoO5BDJDRT2zgbzzrxy7z7Liql2RStnatPxleOmCV01WERGgj0MpGF/Vdmt0RMDG/IH1Kp9RbJk8FfPVj+UAFubDfhmg8H55PJPqvCjDRrhSec7XoWn+3bCgdxUTXDrLvr6XC24oSWpj6IDAcTFtgYg59QoJ2j1vEKM/lZELJ+1uGhU/QqyPp7Rj9sXffXzC2By5SAWRFDsHohtwXhvrzy9kMQ2k/WQWxwQKzeDC0wTL5vfaJiNFyA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Fi/an6t/42VsnreZ1JhwWPYIq85NiWl6BB0jT32uaLs=;
- b=HRzql4Ud7OKPzVk7dvs4RN0IOdQBh4RA3g2OlyiPgl8mFtAxtMI1lC0zrmP4EDwTWNt5FStEoyYDcWrSsWfwaGnXnU/HYi9GVDmZy9gBUbQYwykZ6znZ/qBrounsm4yi33V/iGmCy83K5SLfhKOlfIN5w3JcmFReKjy1QiSy/N4311aVSOvKnyLF/5gw2SvsFMtpbjnBQL2tDHdv2XPCXd2bM5zFMguGMndb7BCIWK6W5U5Whnxkztdnt45tl/HjydwH78ecwq54XL4h5tG9SVbCdfFzaqsvFQCM1DwcS7PH4bKoFZhk/psKbyoSXjW4hC9IjUpCrqugbmbBEDbwsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Fi/an6t/42VsnreZ1JhwWPYIq85NiWl6BB0jT32uaLs=;
- b=fUBYYVKy7B+0qY4BqrTvZ+FkVsImds9GexvRL4jCXE7qsKL1VN8vg2OrrijuHGm9siJakj/joGqpq3Lgz9S85i6YTh3YFZQAnh/1YbSZh+psn0e3d1pvH/orLG4jq5gc1yzD4mC958uLRIvZ11xhb+iGvf//QMZs7+lHtr7cmAZfAEHfVXFy+2dP+wmLjqyvhTXQ/qj9waE4mQEeX96a9LGDBoLTyN9uUPG4yzicWFEQyRazsO5Yu69J+be6vuQFycrtBmSc8mIDAtxIvd3jw9MKGvX8TcBAuujjkmMfPJR7cgo9+UFUc+Pw2ghSTArpa2A3gaWP7GUg+EHkypFv4Q==
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:17e::23)
- by GV1P189MB2833.EURP189.PROD.OUTLOOK.COM (2603:10a6:150:1f1::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 16:01:58 +0000
-Received: from AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5]) by AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
- ([fe80::86f0:8ce1:a437:b2d5%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 16:01:57 +0000
-From: Tung Quang Nguyen <tung.quang.nguyen@est.tech>
-To: Andrew Stellman <bugs@stellman-greene.com>
-CC: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"tipc-discussion@lists.sourceforge.net"
-	<tipc-discussion@lists.sourceforge.net>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, Jon Maloy <jmaloy@redhat.com>
-Subject: Re: [PATCH net] tipc: don't set SYN on multicast from
- connection-oriented sockets
-Thread-Topic: [PATCH net] tipc: don't set SYN on multicast from
- connection-oriented sockets
-Thread-Index: AQHdgBDKDG+cdC+980K1PX22aG0Rq7dGxoIh
-Date: Mon, 30 Nov 2026 16:01:57 +0000
-Message-ID:
- <AM7P189MB11375DA66F9F1585FC19B774C64E2@AM7P189MB1137.EURP189.PROD.OUTLOOK.COM>
-References: <20261129144901.90934-1-bugs@stellman-greene.com>
-In-Reply-To: <20261129144901.90934-1-bugs@stellman-greene.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AM7P189MB1137:EE_|GV1P189MB2833:EE_
-x-ms-office365-filtering-correlation-id: fdd4b855-38f7-4b9d-5336-08df4efb4310
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|7416014|10070799003|23010399003|366016|6133799003|22082099003|18002099003|10067099003|5023799004|11063799006|56012099006|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261021135927099003|38070700021;
-x-microsoft-antispam-message-info:
- 7pJmDDfH6YtsnOgmY+a8gU+ehKTuyUL5/O6t3pbUqGQN7Ays7Q/r0+bAlKvL22xCo6bwVH1e3cR47H/nK5i3MZNKaqGqz53KRx9rshFLjzIEZTKXDUFHttlTh3owJJG5/wgtzy/zt1FKV9b/Wf0AmVICWUXOj/RSwrEMUQFpIMhaANwDuM4Hmn+dAwi6lr+edv4MIH/WkAONbUwTX6TCLBrh8fqLWGOkrLR1iKzWhvFkL5q69C0HRJuJln+MgNZDMlyQCJWFkp6Wa95O3BJfodIAfXV5DrgG6ZEJ42DvAEUXUqTx+1YTHaMHJBbpBdPZafZAwzmPg5ltAXhT7QWp7pAJQh0Vw011FzmZNZNThT5PiCJcNMSsmeSNZM2VcRbkoQw/bXLiF0flml7cuEHttGZc+TgsxVQEJB/hEbtfzMdtpyYRsX/nUoiH+MwwxRIWBFYmWOPOvN/AdB3X/w2yhlND7JOHRwqWsmFT0LHn1Im4A99KbVFcLixQOXNGm2muo6QbKPEtJ6A+hYurUU+0UAq6U24BXNI2y3F0JNubRm2B+Thj5niDVW8DHiRKU9RXaIMWhrOxT43i1BOci+VtXOPALLJ47EFqBJqqSac8uEhM+LZ6ti3YZUCJuUB+jl8eobtBaG0Iwop8+bgiXHMCREICMShDUCDrdUO1dbrjHzsy3DvuZvNeGv5Fju5K7yFh1GjFPjGeMjFvzF5sVK8DGPdtdIIYoaYoMTZKioJqN6I=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM7P189MB1137.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(10070799003)(23010399003)(366016)(6133799003)(22082099003)(18002099003)(10067099003)(5023799004)(11063799006)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021135927099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?2LGITfSlr8YEj3nCH6P+QnW5WzqxpsNyo1NSvVdRDzviXwIla9SalZILKG?=
- =?iso-8859-1?Q?q7qqWHFxLBRURLJQsOsdgQfAhoz7RqiSk6yZJZBfidbcKhE/oCRnpp6Wwx?=
- =?iso-8859-1?Q?7Kji0VQsaCC5WBM73Tqnnl/LaQu5Ds++jNOfS+6dmHvKBpAJG+dsx4KDpg?=
- =?iso-8859-1?Q?C7OHb9L6Z7gT9IumCmBniadcUd3kVCTgIak6jgcP2GYjWm5DJMRY10Fy/h?=
- =?iso-8859-1?Q?ZU1oEFGjXAcHzsB4tN7yEVhkOgc60bmuTb4yEl+ZDQ65BVA5M6wESw0BMh?=
- =?iso-8859-1?Q?F7/lIZiS0RwYW26eqwCPjo5LTlbhChA7P/NmeAFtam4nKfZdvg+e8isLLB?=
- =?iso-8859-1?Q?8j1Ez08dBY+s1/WFwCHAVfp1paEDMK9QL0upEjyTw197Ih4Hs9SCtuUp8d?=
- =?iso-8859-1?Q?Sg5X3EOH9iq6/VcDFWYQdZd6QrKGQj9/0XCD3TAIUCq4tcFsmsybo/vWrG?=
- =?iso-8859-1?Q?P2+g2z2K19I4hbNZ1dbeqhHkGbo28zMOuJbVBXsVcLc6Yla/VuLNzv7L2j?=
- =?iso-8859-1?Q?IGdApqifE98PsTVtjvlqLfjVLUbRLw3h0OQGY6ZhwObYxuI6IXRvr/zlc4?=
- =?iso-8859-1?Q?wrxZAbM1NenyR/pNAu7GyqWDBjz+1q1291LuFsM/9y0BVAOnNKl/3yIT1d?=
- =?iso-8859-1?Q?4IxKy0jCoqPcheQF3WkiufMsT77hylmxj2As+9f7o8XbbsqaQOAFDFAYgM?=
- =?iso-8859-1?Q?kyo3Y5ErkL3Qg5txUYnSaIrmnJxnD6qtqPtfs0fIEulMKQcoKnQzmwmBps?=
- =?iso-8859-1?Q?X0GvwvTk4ItyEbBlaiR9aoSSDZ/iRsh1PAM9eOjviepgwaERJTgY2GHYRz?=
- =?iso-8859-1?Q?gqfAcP2bZol3VaqDsJKolZomr7LCFvDls88hbtn4AKgjePg70xR7cAMxcA?=
- =?iso-8859-1?Q?kllAWOljn7atYQX2w1DQaCD8KauML6vkBtxRxDcIWgVbneexVVm33Cj4Si?=
- =?iso-8859-1?Q?3GquDIRh3fwCzJn76WMam+wZTq46+EN+Gf7oPifJcoQ89dvU67BUJjvKjW?=
- =?iso-8859-1?Q?x1qwEqY5dXSHDYqyZF+M6gRhpD8LSgQ/kHknFnD2vw+Ex2QNP47aF2dTFd?=
- =?iso-8859-1?Q?2RJV6lMwaxER3U99CUpyks1zDP9bIcaA8zrtR4+e+oQcjGw4Fa23gg96I1?=
- =?iso-8859-1?Q?tgFfrNxPreVklTgtEv1Fkmf7NpDXR+t+AijiVg6vufk2bDO6JtqJtk3aCO?=
- =?iso-8859-1?Q?o5ZF5FnVAi2TbbF8bZX7tUjp6MVl9BtkfKo7cXKpDp77Un28ds0p1+Ddqn?=
- =?iso-8859-1?Q?V0ZgwcHWVYs984cWZtu9SOrgM9sq3h/f9nS6iMii22gpxcqNkYdgsAhJcc?=
- =?iso-8859-1?Q?RBOzn5CJZ7vFWGdfWYUb1xCfnDklTmy1DTEq3MgGfoMrajRlWDtSXkK/rc?=
- =?iso-8859-1?Q?2zg/vipaxl4DVpWpr4zqpzx40YQxCmiqT0kNBdvWQ6FN2eUALSHr7cyTfq?=
- =?iso-8859-1?Q?Ac23ylR5PyYtQke/mO/CYPQEcyfr6yrFrB59/J7Z5XwesLWQ33Pg+msMkV?=
- =?iso-8859-1?Q?tMu/K4VD1BV1Hsb7resJsSGgPYSbS98Qh3QXvg0SNPJubY9qZs0Yvc9oX/?=
- =?iso-8859-1?Q?BjKKma6hmXMqF0HPGPwoR7NA6lkp9evFTtVTLslpYy4js/uVnxyrPs80h3?=
- =?iso-8859-1?Q?0ohgYOGWsoUyGinJ86HJBMXpwXfGwK5/lPUNHlvUjmVmOVCUsDRzGNgSi5?=
- =?iso-8859-1?Q?9WmFrmWK8D4+HUimhQwXfcIViZWezaKIUwjd4aEikOGbxT8jPq2+WLo+d7?=
- =?iso-8859-1?Q?FMZZJLsNTJ07GxXDbKApy28xJFpXlEr8Yl3qZnJJi1tYY7ks+8+Mxx0gOW?=
- =?iso-8859-1?Q?I6QGdGiU9XBzcTSvCECYNDxr+wne7j65LOhSUZNcol7cfysH4pKHgmo7xt?=
- =?iso-8859-1?Q?PW?=
-x-ms-exchange-antispam-messagedata-1: 27u3GAP+6OukWA==
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oWUUO35D
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c505ee610feso847414966b.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:02:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796054534; x=1796659334; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+        b=oWUUO35DFiChJsD6HVHeleOkNsfQBvsm7/vzLzg+EjzcGbSCI1hpaTaxuJB08wg3SC
+         nUjJ1QJj8AL0WMYNCbrR0GQQyWbvK95dbU9+LZ9aUIYZaSAAcpbzybrI8rudfN6uKQGu
+         m67RFx4tc3p+YrVKMaiDgtoE0eEnSDEQnI17vihHYM3Q3iLwaf0xNHSeRouMgvla6W6H
+         rXofIW75qciHyRmkyVK7FG2rDVE+e7C+HWD4Mon6h2hNiHhwttzQEeaMT6meGzAY8y95
+         HXfeQn5VeJ/mq8M/OJrDas3encL6+KauVwUIYxowru0ITd5sxXGPYTQZjzEx/V4odc4W
+         1Drg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054534; x=1796659334;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e6DVE/kl3ZO4rETH4bf9D1CwTexOPpZY5jEP3xbOXkw=;
+        b=x97I89YpndhVk//EOLOKifmDIHYsvgkVTUFkS/in3UcuNIEhXPKUERlM0HZ4yX4h17
+         UPp2rKRWqoaQeC3L1usnvPmDoDHK1fiOc3tgI656ZyZa77d9mE/TjEaoIB2LKfItERQ5
+         LB2Mt71xci4XjYYPlH/C1EqBAZSaeMKph3KrMCXqRSqGUymXKdcYne/S/8avDr2KyNMa
+         EHt7VR0UVUnhOwpHo9AwFRApniQ3QdAZMOrPjlSGnxLbHGp9nPPX645f9he7katJLOLL
+         jQfGKkIu5o9s+PEMWp/PlWtcFfMoEv3vfCozlxwolQPgqq9pqITcY8i6cSJvHt69R2FR
+         E1+A==
+X-Forwarded-Encrypted: i=1; AL+hErEfnkdVwzLYKwPOeP+culqg8fD/JGFWbNhQFB0gBzJBnaTspyn357/njAf26ue0dSxg8TjDCroTRtGsTa4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zJv1dgDnya7Mb5GvWAgQcw1Fa8dj5AcINrkubaOYXupWfLWlD
+	rxrOW1pDvJnDht2glFenu9TBWVgrybCKC/0sBWLRT4kJ5k19Rx202otPpGBPLkodrYi/R1abz6c
+	oE2YeVJjMds4j2yR23A==
+X-Received: from ejdf22.prod.google.com ([2002:a17:906:856:b0:c3f:75a:4837])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:907:c491:b0:c25:91bc:ff55 with SMTP id a640c23a62f3a-c513ab0c6b4mr2651944366b.23.1796054533462;
+ Mon, 30 Nov 2026 08:02:13 -0800 (PST)
+Date: Mon, 30 Nov 2026 16:02:12 +0000
+In-Reply-To: <2vxzo6bbwlqv.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -153,44 +77,477 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AM7P189MB1137.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: fdd4b855-38f7-4b9d-5336-08df4efb4310
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 16:01:57.8608
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: iticQNwPoiZOAka6gf+QjZGLXAhA0a3+HtWlNz+HmTwdyPKuViTPYs7T+Fg6UUXwFNx1kPdHIr2LUAVhcrSFeL1rc+Ab6SZux9qMQen0OaI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1P189MB2833
+Mime-Version: 1.0
+References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-6-tarunsahu@google.com>
+ <2vxzo6bbwlqv.fsf@kernel.org>
+Message-ID: <9huzse0imhob.fsf@tarunix.c.googlers.com>
+Subject: Re: [PATCH v4 05/19] kho: Add feature header for fine-grained ABI compatibility
+From: tarunsahu@google.com
+To: Pratyush Yadav <pratyush@kernel.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
+	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
+	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
+	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
+	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
+	gle.com@google.com, pbonzini@redhat.com, 
+	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
+	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
+	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-> __tipc_sendmsg() sets the SYN bit on every message sent from an=0A=
-> unconnected SEQPACKET or STREAM socket, including messages sent to a=0A=
-> service range, which go out as multicast. A range send doesn't connect=0A=
-> the socket, so every range send from it carries SYN.=0A=
-=0A=
-I do not understand above writing.=0A=
-Can you demonstrate by using current code (what functions, what lines) ?=0A=
-=0A=
-> Don't set SYN when the destination is a service range. Connection=0A=
-> setup to a service or socket address still sets it. =0A=
-=0A=
-Can you demonstrate by using current code (what functions, what lines) ?=0A=
-=0A=
-> Tested on net-next (f89726ffabef) in arm64 QEMU with KASAN, with two=0A=
-> TIPC nodes in network namespaces linked by veth, an unprivileged=0A=
-> sender and RDM receivers with a 3-second receive timeout. Each socket=0A=
-> made two range sends. Without this patch, in each of five runs, the=0A=
-> remote receiver got the first range send from the SEQPACKET socket=0A=
-> and the first from the STREAM socket, but not the second from either.=0A=
-> With it, in each of two runs, it got all four. RDM multicast and a=0A=
-> SEQPACKET unicast were received in every run, and KASAN reported=0A=
-> nothing.=0A=
-=0A=
-Please show me what KASAN reported ?=0A=
-=0A=
-> A reproducer is available on request.=0A=
-=0A=
-Definitely. I need your reproducer to understand the problem.=0A=
+Pratyush Yadav <pratyush@kernel.org> writes:
+
+> Hi,
+>
+> Other than the general discussion around how we should lay out the bits,
+> here's some quick code review.
+>
+> On Tue, Nov 10 2026, Tarun Sahu wrote:
+> [...]
+>> ---
+>>  include/linux/kho/abi/feature.h | 372 ++++++++++++++++++++++++++++++++
+>>  1 file changed, 372 insertions(+)
+>>  create mode 100644 include/linux/kho/abi/feature.h
+>>
+>> diff --git a/include/linux/kho/abi/feature.h b/include/linux/kho/abi/feature.h
+>> new file mode 100644
+>> index 000000000000..55ff1b9e9b73
+>> --- /dev/null
+>> +++ b/include/linux/kho/abi/feature.h
+>> @@ -0,0 +1,372 @@
+>> +/* SPDX-License-Identifier: GPL-2.0 */
+>> +
+>> +/**
+>> + * DOC: KHO Serialization Feature Header ABI
+>> + *
+>> + * Generic feature header for serialized binary data structures preserved
+>> + * across kexec via KHO or Live Update Orchestrator (LUO).
+>> + *
+>> + * Serialized structures start with an 8-byte base header (struct kho_ser_hdr)
+>> + * containing the total structure size (size, including header, flags, and
+>> + * payload) in bytes, the number of required features (nr_required), and the
+>> + * number of optional features (nr_optional). Following the header is a
+>> + * flexible array of 64-bit flags entries (flags[]) containing one bit per
+>> + * feature.
+>> + *
+>> + * Feature bits:
+>> + *   - Required feature N is at bit N of flags[].
+>> + *   - Optional feature N is at bit (nr_required + N) of flags[].
+>> + *   - The number of __u64 entries in flags[] is
+>> + *     DIV_ROUND_UP(nr_required + nr_optional, 64).
+>> + *   - When nr_required == 0 and nr_optional == 0, flags[] has zero entries
+>> + *     and the header is exactly 8 bytes.
+>> + *
+>> + * A set bit indicates that the feature is present in the payload.
+>> + *
+>> + * Deserialization truth table:
+>> + *
+>> + *   Source bit       Target            Action
+>> + *   ----------       ------            ------
+>> + *   Not set          -                 Accept: feature absent
+>> + *   Optional set     unknown or known  Accept: ignore or use the data
+>> + *   Required set     known             Accept: use the feature data
+>> + *   Required set     unknown           Reject: -EOPNOTSUPP
+>> + *
+>> + * Validation trusts the incoming header: only set required feature bits at or
+>> + * beyond the target's known required feature count are rejected (-EOPNOTSUPP).
+>> + * Optional feature bits are never validated.
+>
+> I don't understand what this paragraph is supposed to mean.
+>
+>> + *
+>> + * Defining features:
+>> + *
+>> + * A serialized structure defines its features using enums and registers with
+>> + * DECLARE_KHO_SER()::
+>> + *
+>> + *   enum foo_ser_required {
+>> + *           FOO_SER_REQ_BAR,
+>> + *           __FOO_SER_NR_REQUIRED,
+>> + *   };
+>> + *
+>> + *   enum foo_ser_optional {
+>> + *           FOO_SER_OPT_BAZ,
+>> + *           __FOO_SER_NR_OPTIONAL,
+>> + *   };
+>> + *
+>> + *   struct foo_ser {
+>> + *           __u64 base;     // base fields, always present
+>> + *           __u64 bar;      // FOO_SER_REQ_BAR
+>> + *           __u64 baz;      // FOO_SER_OPT_BAZ
+>> + *   };
+>> + *
+>> + *   DECLARE_KHO_SER(foo_ser, 24,
+>> + *                   __FOO_SER_NR_REQUIRED, __FOO_SER_NR_OPTIONAL);
+>> + *
+>> + *   // Serialize
+>> + *   kho_ser_init(fhdr, foo_ser);
+>> + *   ser = kho_ser_payload(fhdr, foo_ser);
+>> + *   ser->bar = ...;
+>> + *   kho_ser_set_required(fhdr, FOO_SER_REQ_BAR);
+>> + *   ser->baz = ...;
+>> + *   kho_ser_set_optional(fhdr, FOO_SER_OPT_BAZ);
+>> + *
+>> + *   // Restore
+>> + *   err = kho_ser_validate(fhdr, foo_ser);
+>> + *   ser = kho_ser_payload(fhdr, foo_ser);
+>> + *   if (kho_ser_has_required(fhdr, FOO_SER_REQ_BAR))
+>> + *           use ser->bar;
+>> + *   if (kho_ser_has_optional(fhdr, FOO_SER_OPT_BAZ))
+>> + *           use ser->baz;
+>> + *
+>> + * Rules:
+>> + *   - Required and optional features each have their own enum, numbered
+>> + *     independently from 0.
+>> + *   - New features are only appended at the end of their enum, never
+>> + *     reordered or reused.
+>> + *   - The last entry of each enum (e.g. __FOO_SER_NR_REQUIRED) is the
+>> + *     feature count passed to DECLARE_KHO_SER and stays last.
+>
+> Why are these rules? They read more like design patterns to me. Is there
+> a reason for only using enums, and only using them in this form?
+>
+>> + *   - The fields of a new feature are appended at the end of the payload.
+>> + *   - A reader accesses the fields of a feature only when its bit is set in
+>> + *     the incoming header (kho_ser_has_required() or
+>> + *     kho_ser_has_optional()), because an older source kernel does not
+>> + *     serialize them.
+>
+> Nit: newer source kernel might also not serialize them. No point in
+> saying that. It is enough to say that the field should not be used.
+
+Right, Will update it. Thanks
+
+>
+>> + *   - Use required for data the target must understand to restore
+>> + *     correctly, and optional for data it can safely ignore.
+>> + *   - Variable length data that follows the payload, such as an array of
+>> + *     entries, starts at fhdr->size, the size recorded by the source kernel,
+>> + *     so it stays correct when a later feature appends fields to the
+>> + *     payload.
+>
+> I don't understand this line.
+
+This is for the fields in the serialized structure like kho_vmalloc in
+memfd_luo_ser which also has feature header, So its length is variable.
+Hence it should be added as a pointer and should be allocated in the
+same area just after the parent ser structure which will be of
+fhdr->size size and this size is preserved across kexec which will be
+used during deserialization.
+
+
+
+>
+>> + *
+>> + * Writing and reading:
+>> + *
+>> + * kho_ser_size(), kho_ser_init(), kho_ser_set_required() and
+>> + * kho_ser_set_optional() (and the clear variants) use the values this
+>> + * kernel registered with DECLARE_KHO_SER(), so they describe this
+>> + * kernel's layout and are used when serializing.
+>> + *
+>> + * A reader of handed-over data uses only the incoming header:
+>> + * kho_ser_validate(), kho_ser_hdr_size(), kho_ser_payload(),
+>> + * kho_ser_has_required(), kho_ser_has_optional() and fhdr->size, so
+>> + * it follows the layout of the kernel that wrote the data. On data
+>> + * this kernel serialized, these give the same result.
+>> + *
+>> + * Use DECLARE_KHO_SER_HDR(name, *fhdr) (or const
+>> + * DECLARE_KHO_SER_HDR(name, *fhdr)) to document which registered
+>> + * structure a feature header pointer belongs to while verifying at
+>> + * compile time that the structure is registered with DECLARE_KHO_SER().
+>> + */
+>> +
+>> +#ifndef _LINUX_KHO_ABI_FEATURE_H
+>> +#define _LINUX_KHO_ABI_FEATURE_H
+>> +
+>> +#include <linux/build_bug.h>
+>> +#include <linux/err.h>
+>> +#include <linux/errno.h>
+>> +#include <linux/math.h>
+>> +#include <linux/string.h>
+>> +#include <linux/types.h>
+>> +
+>> +/**
+>> + * struct kho_ser_hdr - Header for serialized data structures in KHO.
+>> + * @size:        Total size in bytes (header + flags + payload).
+>> + * @nr_required: Number of required features known to the source kernel.
+>> + * @nr_optional: Number of optional features known to the source kernel.
+>> + * @flags:       Bitmask of present features (required, then optional).
+>> + */
+>> +struct kho_ser_hdr {
+>> +	__u32 size;
+>> +	__u16 nr_required;
+>> +	__u16 nr_optional;
+>> +	__aligned_u64 flags[];
+>> +};
+>
+> Nit: why __u32 and so on? This isn't a uAPI header.
+
+Yes, Received the same feedback by Pasha. I will update it. Thanks
+
+>
+>> +
+>> +static_assert(sizeof(struct kho_ser_hdr) == 8);
+>> +static_assert(__alignof__(struct kho_ser_hdr) == 8);
+>> +
+>> +#define KHO_SER_NR_FLAGS(nr_required, nr_optional) \
+>> +	DIV_ROUND_UP((__u32)(nr_required) + (__u32)(nr_optional), 64)
+>
+> That's not number of flags, that the number of bits in the bitmap.
+> Reading KHO_SER_NR_FLAGS() would make me think this is just nr_required
+> + nr_optional.
+
+I could think three name
+
+KHO_SER_FLAGS_SIZE
+KHO_SER_FLAGS_LEN
+KHO_SER_FLAGS_WORDS
+
+which one is more clearer?
+
+>
+>> +
+>> +/**
+>> + * kho_ser_hdr_size - Calculate header size in bytes including flags.
+>> + * @fhdr: Pointer to the serialization header.
+>> + *
+>> + * Return: Size of the header and flags array in bytes.
+>> + */
+>> +static inline size_t kho_ser_hdr_size(const struct kho_ser_hdr *fhdr)
+>> +{
+>> +	return sizeof(*fhdr) + sizeof(__u64) *
+>> +		KHO_SER_NR_FLAGS(fhdr->nr_required, fhdr->nr_optional);
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_set_required - Mark a required feature present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to set.
+>> + */
+>> +static inline void kho_ser_set_required(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_required)
+>> +		fhdr->flags[feat / 64] |= 1ULL << (feat % 64);
+>
+> fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
+>
+> Is way more readable.
+>
+> Also,
+>
+> using the below avoids repeating this incantation multiple times.
+>
+> static inline void __kho_ser_set_bit(struct kho_ser_hdr *fhdr, unsigned int bit)
+> {
+> 	fhdr->flags[BIT_ULL_WORD(bit)] |= BIT_ULL_MASK(bit);
+> }
+>
+> static inline bool __kho_ser_test_bit(const struct kho_ser_hdr *fhdr, unsigned int bit)
+> {
+> 	return fhdr->flags[BIT_ULL_WORD(bit)] & BIT_ULL_MASK(bit);
+> }
+>
+
+Yes it is more clean, Will update it thanks.
+
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_clear_required - Clear a required feature in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to clear.
+>> + */
+>> +static inline void kho_ser_clear_required(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_required)
+>> +		fhdr->flags[feat / 64] &= ~(1ULL << (feat % 64));
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_set_optional - Mark an optional feature present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to set.
+>> + */
+>> +static inline void kho_ser_set_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_optional) {
+>> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
+>> +
+>> +		fhdr->flags[bit / 64] |= 1ULL << (bit % 64);
+>> +	}
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_clear_optional - Clear an optional feature in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to clear.
+>> + */
+>> +static inline void kho_ser_clear_optional(struct kho_ser_hdr *fhdr, unsigned int feat)
+>> +{
+>> +	if (feat < fhdr->nr_optional) {
+>> +		unsigned int bit = (unsigned int)fhdr->nr_required + feat;
+>> +
+>> +		fhdr->flags[bit / 64] &= ~(1ULL << (bit % 64));
+>> +	}
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_has_required - Check if a required feature is present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Required feature index to check.
+>> + *
+>> + * Return: True if the feature is present, false otherwise or if the index
+>> + *         exceeds the header's known required feature count.
+>> + */
+>> +static inline bool kho_ser_has_required(const struct kho_ser_hdr *fhdr,
+>> +					unsigned int feat)
+>> +{
+>> +	if (feat >= fhdr->nr_required)
+>> +		return false;
+>> +	return !!(fhdr->flags[feat / 64] & (1ULL << (feat % 64)));
+>> +}
+>> +
+>> +/**
+>> + * kho_ser_has_optional - Check if an optional feature is present in the payload.
+>> + * @fhdr:  Pointer to the serialization header.
+>> + * @feat: Optional feature index to check.
+>> + *
+>> + * Return: True if the feature is present, false otherwise or if the index
+>> + *         exceeds the header's known optional feature count.
+>> + */
+>> +static inline bool kho_ser_has_optional(const struct kho_ser_hdr *fhdr,
+>> +					unsigned int feat)
+>> +{
+>> +	unsigned int bit;
+>> +
+>> +	if (feat >= fhdr->nr_optional)
+>> +		return false;
+>> +	bit = (unsigned int)fhdr->nr_required + feat;
+>> +	return !!(fhdr->flags[bit / 64] & (1ULL << (bit % 64)));
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_init - Initialize a serialization header and flags.
+>> + * @fhdr:          Pointer to the memory for the serialization header.
+>> + * @payload_size: Size of the payload structure in bytes.
+>> + * @nr_required:  Number of required features known by the caller.
+>> + * @nr_optional:  Number of optional features known by the caller.
+>> + */
+>> +static inline void __kho_ser_init(struct kho_ser_hdr *fhdr, __u32 payload_size,
+>> +				  __u16 nr_required, __u16 nr_optional)
+>
+> I really dislike all the __u32, __u16 and so on. This isn't uAPI code,
+> so should use plain u32, u16 and so on.
+
+Agreed and will update it.
+
+>
+>> +{
+>> +	__u32 nr_flags = KHO_SER_NR_FLAGS(nr_required, nr_optional);
+>
+> flags_size or something like that. nr_flags reads like number of
+> _actual_ flags.
+
+Yes, as mentioned above, I could think of flags_size, flags_len or
+flags_words.
+
+which one looks more clear?
+
+>
+>> +
+>> +	fhdr->size = sizeof(*fhdr) + sizeof(__u64) * nr_flags + payload_size;
+>> +	fhdr->nr_required = nr_required;
+>> +	fhdr->nr_optional = nr_optional;
+>> +	memset(fhdr->flags, 0, sizeof(__u64) * nr_flags);
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_payload - Return pointer to the payload following the header.
+>> + * @fhdr: Pointer to the serialization header.
+>> + *
+>> + * Return: Pointer to payload memory immediately after the flags array.
+>> + */
+>> +static inline void *__kho_ser_payload(const struct kho_ser_hdr *fhdr)
+>> +{
+>> +	return (void *)((const char *)fhdr + kho_ser_hdr_size(fhdr));
+>
+> return (void *)fhdr + kho_ser_hdr_size();
+>
+> does the same thing and is simpler.
+Yeah, Will update it.
+
+>
+>> +}
+>> +
+>> +/**
+>> + * __kho_ser_validate - Validate an incoming header against target capabilities.
+>> + * @fhdr:                Pointer to the serialization header.
+>> + * @target_nr_required: Number of required features supported by the target.
+>> + *
+>> + * Checks that the source did not set any required feature bits that the target
+>> + * kernel does not support (index >= @target_nr_required).
+>> + *
+>> + * Return: 0 if all required features are supported, or -EOPNOTSUPP on failure.
+>> + */
+>> +static inline int __kho_ser_validate(const struct kho_ser_hdr *fhdr,
+>> +				     __u16 target_nr_required)
+>> +{
+>> +	unsigned int i;
+>> +
+>> +	for (i = target_nr_required; i < fhdr->nr_required; i++) {
+>> +		if (fhdr->flags[i / 64] & (1ULL << (i % 64)))
+>
+> Same here, this incantation should go away.
+
+Yes, Agreed above. Thanks
+
+>
+>> +			return -EOPNOTSUPP;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/**
+>> + * DECLARE_KHO_SER - Register a serialized payload structure with KHO.
+>> + * @name:         Structure tag name (e.g. luo_ser).
+>> + * @payload_size: Compile-time expected size of struct @name in bytes.
+>> + * @nr_required:  Total number of defined required features.
+>> + * @nr_optional:  Total number of defined optional features.
+>> + *
+>> + * Size and 8-byte alignment are asserted under CONFIG_64BIT: KHO and LUO are
+>> + * 64-bit only, while !CONFIG_KEXEC_HANDOVER stubs pull ABI headers into
+>> + * 32-bit builds where u64 has 4-byte or 2-byte alignment.
+>> + */
+>> +#define DECLARE_KHO_SER(name, payload_size, nr_required, nr_optional)	\
+>> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
+>> +		      sizeof(struct name) == (payload_size),		\
+>> +		      "struct " #name " size mismatch");		\
+>> +	static_assert(!IS_ENABLED(CONFIG_64BIT) ||			\
+>> +		      __alignof__(struct name) == 8,			\
+>> +		      "struct " #name " must be 8-byte aligned");	\
+>> +	extern struct kho_ser_hdr __kho_ser_hdr_##name;			\
+>> +	enum {								\
+>> +		__KHO_SER_SIZE_##name = (payload_size),			\
+>> +		__KHO_SER_NR_REQUIRED_##name = (nr_required),		\
+>> +		__KHO_SER_NR_OPTIONAL_##name = (nr_optional),		\
+>> +	}
+>
+> Yeah, I agree with Pasha and Chris. Plain types are much better.
+>
+Yes, agreed. Will remove it and use a proper variable name with a
+comment instead.
+
+
+Thanks for reviewing it.
+~Tarun
+
+> [...]
+>
+> -- 
+> Regards,
+> Pratyush Yadav
