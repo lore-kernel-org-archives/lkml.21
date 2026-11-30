@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067463;
-	b=AySdB7djnmqYDyv7n5af3rOqaZWKiM4rK8bsaC2sV/WgumzKNTqcj2GDEzZU5SuLKgnZ
-	 rhL25cu8jaRehqlzPBqloXIb0B2W3CGNIqC5JcaM6llCpxb6i9bzUMiGdrI+bP9k/iNre
-	 uskpXXjsSvsIcBBrzq9FDQNDtmttRxBM2h9WqfGU7nBE7IYp8jHFfRO/2y/o4d2AAC6vN
-	 klicP/tZUbRLIoIUmrSjZ1oLA0OEYGqU1lFraxTo4s4gGVKLAtPctV9qnytnDnpLP07DX
-	 /iJw3Qw5TAGUrQA6zN1by4jtUnnLZZhyJexI9IUwZt/NIkTlYWi58ffAk3VR6aj7cCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067463;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=U4zeagXSzHBskXJcfVjzL4w1MhMvQVrTHYxjUaz/d8w=;
-	b=Xx+yxX8xRhVCRArbGJV1gaie5IuPQWQGKcQ+gCLLvgdmpIeIdwdct4MKoASFQ23W8qT7
-	 5vyqNPHPHumBeq/r5aoW0JkUAk9LhbtpMs9ygN9Rw9OUKr8zWsAOUW7IEu1ZpOl32EzW6
-	 V8HRwN4m3S6OfWTZAFkmeuY71TCEd2H+5zJS9rMNTOgO5w6mpXNtNc4IQN7DAxcuMzsA/
-	 wf2UXxRypJaa+wCFO6l3wXP3xjgEbh5KIe5tJ4o+8SjrRF0+j4+AT9tMvbVWofNu9rJon
-	 mn9t32B9tnAR1CknKyMD2RmwBvtfyY6tRC5J1BSUdIOkdS6j4q1sKLcU2LxwfesjY6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cjpnIbqC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.38
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012038.outbound.protection.outlook.com [52.101.53.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067531;
+	b=LcVRT6+jkjEXbdNL0jYiqefKITxeMJDgJfoyAf52WMkxokJFQKjoRKPMcqb50RWH3A7G
+	 sMVTSwA7+9gCbJTP4nNm7rS31Y1hk+2TIRq21olJlDOmWWGGm6Fuu+qP6DXU8svLL6Ytb
+	 qPy8J4Ce7Y2eFaquwGIvwahZBJ4trwo/xbLvZQs1RKwQKrqziuzPGHFFos8wQhljnGHKF
+	 bzFmt9snsK+k+LDv+HKXJRnkIhu3TIbPQ30H71MbHvFkJEMc0goX9UckMEWT/flond0/y
+	 TmiLImQws8Ny+YkBq4XHSD9mRiwF5gDUWJmASiM1a/CjxF6uZ6HqMD+3geWhox139pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067531;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=OgyKRdew/anBh22YiyV6T+R0i8x8rXm/Lcs3lpd7X20=;
+	b=p1nocvCZQZh5iPDZ+5MALSG3TvLU0m3zu8lDkYG8UeM2kAw5Yj4WxyZ2CJIqTt6eKBJS
+	 4RTE0Gvm9gecYwmGuoOtXJJxTeryp96J/eQTBMNdoFvhXYSkDzNqrNPWLEmxUBtf6rdx3
+	 qNE7PdjtWWLwMDytgRqum7AZWkI6A4kexMXuaTLQLxA5ISDZFiQ0APDNGDeaTbr9eRGR1
+	 P61861rhpruvFTrdKK2X36YQQCh7BHpoaR2tiy4s9oSwOJbSs7UUrF8ZdyyX1/7ggdnuO
+	 RiKXdq88SfC88GQFhYG/PbI+QM1VFDOPZA38jaYt22CKIHVqjJBET1xO5tPn72UDsQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mdrhfiDs;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D64C606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D64C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C97606A327
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C97606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cjpnIbqC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pklxR+wNljC0HSNmFSva4DJ1iVRGXGhhbZgmWwWTlmmBA8TGUjxKPTcY/GDnhPc0u/rbReW918gqdz8nutRGTgsT72L6mMKLqnwN1xIY8jOC44wP5BnYChJSX1AFImt0iwxZh0dMc7rrmaC77yJGOGoiQdv0zSBjAlcntrMzW4ISckD7SFl+q2HHyLxH7Z3l2A4+/HfsePfUb55ek7tI5OtXph4C2ashWzIOcYzEO2bZviCU4fU7JCK9vHJunudfEEJly9o7VXrhQLaqt3gQudH6RBUDXdP2vMepWp5SJQpbLN30TZlYi61+VuK5cPcm4l5keQnt/+LDnes4NyXe4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=U4zeagXSzHBskXJcfVjzL4w1MhMvQVrTHYxjUaz/d8w=;
- b=N9kgJQwo0Hwb0JVnaQ99QSSJmLegL1h8nOnWYZM3+v1Fee846tv9V8lzuhEsP4sB4HPaqZ7+QvzkJvV4rWLfcTj18H1zsIvnhliq9RsCSHdkYDfpQti3L7oa0zZmHYyNK9MYtsU1lQzbHcx2r1C+vfdLeIxQY6NygrZNWjXCFBBTR4kitwbCXa1ORAkc4KEmnpuDBC0X34MLbaTRu5VS1lQXTuYV3i/wCXPNPVNrjVd2z4hqSw5s5jGo7VHA2KwKsACSJrsgrqV/Mz/+j64FjW0jvzuEGaUEI2lZtK2h77qRE1dsm3OhK5wNsJIGVSpE/xsE8vRSVEjnG78uR3n2Ww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=empyreal.works smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=U4zeagXSzHBskXJcfVjzL4w1MhMvQVrTHYxjUaz/d8w=;
- b=cjpnIbqCVBQpjPnhEaqxTCghn1HV/xMR2HvplRpE/Z9lT3Z+JQ26YrC1XYOBDBG54GePy2No2vY3LZN8s1NdnIK2buSrD/UR6xsNia3w42vPRfQeamAL/P+WpIWYBUUZsHhQt1xfqHCr4aJyxdK2FlNiwkSRn8HfRz6M+u8OFTg=
-Received: from DM6PR04CA0015.namprd04.prod.outlook.com (2603:10b6:5:334::20)
- by LV3PR12MB9411.namprd12.prod.outlook.com (2603:10b6:408:215::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 19:37:38 +0000
-Received: from DS8PEPF000000E1.namprd05.prod.outlook.com
- (2603:10b6:5:334:cafe::65) by DM6PR04CA0015.outlook.office365.com
- (2603:10b6:5:334::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 19:37:37 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- DS8PEPF000000E1.mail.protection.outlook.com (10.167.23.197) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 19:37:36 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 13:37:36 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 13:37:36 -0600
-Received: from [172.19.71.207] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 13:37:35 -0600
-Message-ID: <de5658ab-a8e4-5ef3-26a0-b7e56058f785@amd.com>
-Date: Mon, 30 Nov 2026 11:37:35 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mdrhfiDs
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso12812134eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:38:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796067530; x=1796672330; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OgyKRdew/anBh22YiyV6T+R0i8x8rXm/Lcs3lpd7X20=;
+        b=mdrhfiDsE1G9li5sVJhqE1YJtD6QGuF1qwbdskHxQ35kpSaDl7XbwSIgQ8jGV6Sws4
+         b8k5YAK2NFBEIoUI2CVTfjmOce5CgLTGW60vFsw/Hj+ciwHm+FeRAA6+Yu6xEkvFHX6e
+         rYuaUqJKDQnt7csfm9+fYwwW1B9vbYp+NDMMgpSWGUX1Ykf4cFgZ/Dl/mh1jrO24c/1T
+         L7Q4oC+q9FoVTqpAKtGU+tQZfLHoUMwqBV+L3yO5uNx+ykq39veW5fcfNvDK8UqCOSIE
+         3oxTcRopurzQSOm5X+cdcRv1q++bgcMC50h7A6nVwH2DiAMCA9qrSspynhRytOB6mBhq
+         /XVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796067530; x=1796672330;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OgyKRdew/anBh22YiyV6T+R0i8x8rXm/Lcs3lpd7X20=;
+        b=FYh9NMt7zBuwCi4n9AlEj/EHDimmP9KxnOOBAJPt9CrYlM/L3NQb06qZpWZUIi9iib
+         YZ1+XCpnvAcQn0MkmPPAdY7dT9I3pSKY3ItYmJ9yIM6WNZaynqWQTDpGOHeOXItlDFhW
+         At4XoOESp8we96xQD/t2SIo/cunidVHwDuHVp6BD0q4PV/uaAufHW+s5n6QRyfADGyCO
+         Wi9ZFz27khs2MJ4XKm9BbPIF4vm4ocII30m/4kJBOkZBosF5tjIDaQWtiYc4+lg4/2E7
+         UnAsArHpGTmZ0l7/BoLTysUf76LjsGy/pH4z+JRGyukwGQaXLDHtZUwma0PvQYaEO5G+
+         7rxQ==
+X-Forwarded-Encrypted: i=1; AL+hErFD1cPpplmBtxA3P22Scx8iab1KLTmWMGZHEDQdR8kHbQj7nWgSG79k+aQxmiia9sx7pyngfl7xekxiRZk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94+ZbDqbCT6dCLgKbZ7uicAcCSxvEDx+u+VGeYVDCUQ48nCEwu
+	Yhr1jwpqnwk3aOAjZD2uL/ZdiDhYEh246fgTQu30TM78S0IT6E9FGQdXtzRaq5QLnDbsUMevVhE
+	2Bt/FbA87nw==
+X-Received: from dycmb10-n1.prod.google.com ([2002:a05:693c:20ca:10b0:386:c377:5335])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:6da7:b0:384:5885:2f81
+ with SMTP id 5a478bee46e88-3856c0c7c06mr22811180eec.5.1796067529563; Mon, 30
+ Nov 2026 11:38:49 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:38:46 -0800
+In-Reply-To: <awdW_Al_OhIVCimV@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,135 +78,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [BUG] accel/amdxdna: Phoenix NPU unusable after a TDR, and
- unbinding it then deadlocks on dev_lock
-Content-Language: en-US
-To: Andrei Rusu de Castro <arc@empyreal.works>, Min Ma <mamin506@gmail.com>
-CC: Oded Gabbay <ogabbay@kernel.org>, "Mario Limonciello (AMD)"
-	<superm1@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261125-amdxdna-tdr-dev-lock-report-3b8e51c2@empyreal.works>
-From: Lizhi Hou <lizhi.hou@amd.com>
-In-Reply-To: <20261125-amdxdna-tdr-dev-lock-report-3b8e51c2@empyreal.works>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000E1:EE_|LV3PR12MB9411:EE_
-X-MS-Office365-Filtering-Correlation-Id: 09c6e12c-d13c-40c3-c017-08df4f196361
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261009221727099003|261009220027099003|261009221227099003|261009223327099003|22082099003|18002099003|11063799006|5023799004|6133799003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	IeOOnEce9ZsO3WfdcNV8PwGmTCCw9keXwRQd/vFBXVptvQBt8ruo6n7TVnq221mvHXn7duq0V2xWQbKDK7KCZVwrIuOkGtmtaJXs8TT52gXrQi5V5VzJV6GCGtI/KiXnL1KK06t7nUljrRTlfxoADm9iuz5PUOrh/cs20sWoTDiA/6SCsuXF/bETEmO0i3rAZOwteQLXw6BkYmdDJrIueDfO9ZnMFG3W0B6SZn1EP7vs4S3vsGrSsDsOPCCyzMHaKpr944KQOf+tlqfxsz1rmhHW4PkaG4nMXfOCCywB2+ziv8mSFHEC6xHqRQxzfeUFOOTbsT8c1Gxk7Zfvr13EaPW4QAiH68Ga8DMHDFjI4DffZugKXp6bDCRiDxufyXCSi+WzgO52FIJ2b4qVC8SVJ/+n/8Xc0ClmfVL65XYW0s4UTMfPvIaEXGEcLMyzUAYHKvUasNDDKo1rV4ntAeWLmxA1FAsgqc3HUoM+tOr5kvYv+0/pRBnLPAraIFQFmTdY+x1ZOVMfOWNvAmQDbdfeYmjOTOvSO+0+XXhZnQphGEL33lYsH3aUHuK/Z4Tt2gK0/v20i4eVPWrdcNGQihkiCjVRI5MDSUm2UJDkDN6a9m4+sm5/oWHACsF/PGHo2VxHIg/g1skUgf2cirjH85R1BiX8CjtRZHJH7QqNwPZ1Ee+1XQ2m9j4Y7oT+ylJZdTfxOdhIA9vOPqE/KiUGaXnqWA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009221727099003)(261009220027099003)(261009221227099003)(261009223327099003)(22082099003)(18002099003)(11063799006)(5023799004)(6133799003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	SN7v4TpRIj/POe4uqi/3ui4LYtY6AILnt1iK7sxweL6wBIzmjVdQBwT7wVxN460i/rAzaxNEQdfSdWrxyMGX6dj+xcmhv52cd0vZ7Fs3PvbzfJhhO6XDsoJZts1e3lkaN7/+h3IC+JeobjSCjxj5rNTYBXem1DgT5kJ1OXJSB6dBdHtvxldfe+ElrEecW2MDCkHNI4/ffYW/28yXJPxyzkWsDEUzs0g/LTQ8s165vi867vDvFoDwl/Q8eIBILcr+gTHzdfp5YOep40IZ3qzUDt40vSWKZtYx49aSYRQ5QbTOB55C95CyENF+4VaBTlnlpWhHaONBjCuK5e64xtMfeC0qyBQRrXxXQz8f1IEOw2OJSUgXRd2Ebqra8iKwmt005lnEH7BrKxFZ2fHMdJb5CVlA3EEp2WpjG6j+7VzJm/GSKPYVsRDd7fHGcbqRriWt
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:37:36.9272
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09c6e12c-d13c-40c3-c017-08df4f196361
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS8PEPF000000E1.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9411
+Mime-Version: 1.0
+References: <20261125005108.1020003-1-irogers@google.com> <20261125005108.1020003-4-irogers@google.com>
+ <20261125132512.GB2668804@noisy.programming.kicks-ass.net> <awdW_Al_OhIVCimV@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130193846.3582553-1-irogers@google.com>
+Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to UAPI
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Namhyung Kim <namhyung@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Athira Rajeev <atrajeev@linux.ibm.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>, 
+	"Steinar H . Gunderson" <sesse@google.com>, Stephen Brennan <stephen.s.brennan@oracle.com>, 
+	Thomas Falcon <thomas.falcon@intel.com>, linux-perf-users@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Wed, Nov 25, 2026 at 01:45:32PM -0800, Namhyung Kim wrote:
+> On Wed, Nov 25, 2026 at 02:25:12PM +0100, Peter Zijlstra wrote:
+> > > 64-bit offsets whose top 8 bits encode the 1-based build ID index (or
+> > > 0x00 for unresolved user addresses and 0xff for kernel/context entries).
+> > > In common cases where multiple callchain frames belong to the same
+> > > binary, each unique build ID is encoded only once.
+> > 
+> > Why ?!? This is insane
+> 
+> This is basically to save space for callchains.  When multiple entries
+> fall into the same binary, it can have a table of binaries/build-ids
+> and use indices instead of repeating full build-id for each entry.
+> 
+> It'd be great if it could have a global (or per-session) table.  This is
+> a per-sample table.  Please let us know if you have a better idea.
 
-On 11/24/26 17:40, Andrei Rusu de Castro wrote:
-> Hi,
->
-> On 7.4-rc3 with a Ryzen 7 PRO 7840U (Phoenix NPU, 1022:1502, firmware
-> 1502_00/npu_7.sbin), one command that ran past the 2 s TDR left the NPU
-> unusable until reboot, and unbinding the driver afterwards deadlocked.
->
-> The command's shim DMA waited on a FIFO that never filled. At the
-> timeout:
->
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_tdr_detect: TDR timeout detected
->    amdxdna 0000:65:00.1: [drm] *ERROR* xdna_send_msg_wait: Wait for completion timeout
->    amdxdna 0000:65:00.1: [drm] aie2_destroy_context_req: Destroy context failed, ret -62
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hwctx_restart: Create hwctx failed, ret -19
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_set_runtime_cfg: Failed to set runtime config, ret -19
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_runtime_cfg: Set type 1 value 1 failed
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_suspend_fw: Failed to suspend fw, ret -19
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_mgmt_fw_fini: Suspend_fw failed
->    amdxdna 0000:65:00.1: [drm] *ERROR* smu cmd 4 failed, 0xff
->    amdxdna 0000:65:00.1: [drm] *ERROR* Power off failed, ret -22
+For context on how we arrived here: in v1/v2 each callchain frame was
+simply a fixed 32-byte { struct perf_build_id bid; u64 offset; } entry
+(4x larger than raw u64 IPs, ~4 KiB for a 127-frame stack). The
+per-sample table + 8-bit index in v3/v4 was an attempt to cut that size
+overhead while keeping each sample self-contained.
 
-We tried to resolve the similar issue on Phoenix recently. The fixes 
-were merged to drm-misc-next (Not in upstream linux yet).
+Fair enough if the bit-packing / per-sample table complexity is too
+ugly for UAPI. Before spinning v5, what direction would you prefer?
+Some alternatives:
 
-Could you get the latest drm-misc-next and see if it works?
+1. Simple fixed-size entries per frame (no table, no bit-packing):
+   back to { struct perf_build_id bid; u64 offset; } per entry, trading
+   extra ring-buffer bytes for a trivial UAPI and kernel path.
 
->
-> After that, every DRM_IOCTL_AMDXDNA_CREATE_HWCTX and GET_INFO fails in
-> the runtime resume:
->
->    amdxdna 0000:65:00.1: [drm] *ERROR* smu cmd 4 failed, 0xff
->    amdxdna 0000:65:00.1: [drm] *ERROR* Access power failed, ret -22
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hw_start: failed to init smu, ret -22
->    amdxdna 0000:65:00.1: [drm] *ERROR* aie2_hw_resume: Start hardware failed, -22
->    amdxdna 0000:65:00.1: [drm] *ERROR* amdxdna_pm_resume_get: Resume failed: -22
->
->  From the code, the destroy-context timeout makes aie_send_mgmt_msg_wait()
-> destroy the management channel, so SUSPEND_FW and every later message
-> fail with -ENODEV, and aie2_hw_stop() asks the SMU to power off with the
-> firmware still running. The SMU answers 0xff, and since every resume
-> starts with that same power-off in aie_smu_init(), the device stays
-> dead until a reboot. Is a power-off with the firmware still running
-> expected to be refused, and is there an intended way back short of a
-> reboot?
-If the driver does not handle the time out on Phoenix appropriately, it 
-may cause the firmware hangs. In this case, nothing works.
->
-> Then "modprobe -r amdxdna" hung in D state (over 40 minutes) with:
->
->    amdxdna_pm_resume+0x20/0x80 [amdxdna]
->    __rpm_callback+0x9b/0x330
->    rpm_resume+0x49b/0x680
->    pm_runtime_forbid+0x49/0x60
->    aie2_fini+0x12/0x30 [amdxdna]
->    amdxdna_remove+0xc4/0xf0 [amdxdna]
->    pci_device_remove+0x45/0xb0
->    device_release_driver_internal+0x18c/0x2e0
->    driver_detach+0x8f/0xd0
->    bus_remove_driver+0x102/0x190
->    pci_unregister_driver+0x1e/0xa0
->    __se_sys_delete_module+0x294/0x450
->
-> pci_device_remove() tries to resume the device before .remove(), which
-> fails as above and leaves it suspended. amdxdna_remove() then takes
-> dev_lock and reaches pm_runtime_forbid() through aie2_fini() and
-> amdxdna_pm_fini(); forbid resumes the suspended device synchronously,
-> and amdxdna_pm_resume() blocks on the dev_lock its own task holds. The
-> resume callback has taken dev_lock since commit 1aa82181a3c2
-> ("accel/amdxdna: Fix dead lock for suspend and resume"). Because the
-> task also holds the device lock, a reboot afterwards hung in
-> device_shutdown() and the machine needed a hard power-off.
+2. Per-sample table without bit-packing into offsets: e.g. fixed
+   struct perf_build_id build_ids[nr_build_ids] plus explicit
+   { u64 offset; u32 bid_idx; u32 reserved; } (or separate u8/u16
+   index array) so 64-bit offsets/addresses stay untouched.
 
-Yes, the driver remove locking issue is real. We will fix it later.
+3. A session/ring-buffer sideband record (e.g. assigning a monotonic
+   ID per build ID when first encountered, or emitting a build-ID table
+   record) so samples only carry { id, offset } instead of repeating
+   20-byte build IDs across samples.
 
+Which aspect is the main objection here -- the 8-bit/56-bit packing,
+the per-sample deduplication in the kernel, or repeating build IDs per
+sample instead of a sideband mapping?
 
 Thanks,
-
-Lizhi
-
->
-> The same lock order is in linux-next (20261120) and drm-misc-next,
-> where aie4_classic_fini() calls amdxdna_pm_fini() the same way. I
-> haven't tested whether commit 8e2afcd2b579 ("accel/amdxdna: Fix SMU
-> command execution on platforms without interrupt trigger") changes the
-> first part.
->
-> Thanks,
-> Andrei
->
+Ian
