@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025314;
-	b=Ji3Wl3Q4uuYrL0/+RAfOLIvSov9O57QxlQnPIDqQgXTZqaN1T3eAI0A4UCkWjcOU61lJ
-	 8KDz0HVzlbupkFUQPcjGhHh6vAqydeFwT3mKYxj+Yur/CPfdJGw1lmJ/ZWFOhb2Nb0vYl
-	 +DxqjbZ3iQmnvkXarlho+bqkwzUfjtzHV6uADej+YzZaIsnD22tioYo3dd327JJWSa5Hp
-	 eXAmPy2rfigGJEUkRksLMxRBZgap6t8w8J0gTrwGUNUDUYpv2IRfmBXVywQrR4rlWRbNp
-	 WsbooQ6ymy5ZJiUEmPptHzpuxh0DtU9562PGkqkj3OnR7F6BM3KUNR0M9bEQv0lij3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025314;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796025388;
+	b=e4iDe1903oO43oRJ9wPvt3JPSIRKrCVHfRguvJvFw5CCvQvkjB2BpfzLjEpWGqrL6sd6
+	 WnNQCHNuJYkp1sGLNLkDKp+LsryteFefFBFfFF1E9wwMZEXSLAfLb5QbNJkwri5EyDTcX
+	 bHmFpZ5SB9FS8BO/e6B76yngct0oREAIbj9BGzOc7QW00qKJsZnyjnZxZWiHMajfhh651
+	 A88zx7gYwLXLCq7e6DqqjPlovlIvg4D6/fPXdO/CR9nzc8O1AjU45i4dCiY0H/fK5j1qD
+	 +bcueVQfMbh6/0JmqwQwh1OikY9lRBRdxs1wPjEBXbpbvQb5AE6ukEdJUgBrK8I9a3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025388;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OfI17SllQacIVJYxV+j7ZwXMZsC16PRyEwpCQgFlGSg=;
-	b=iM3/GkHzWkS4Z804a4ffqgtGz0Yo8eT7yNIzhGOuuhh8IT1r7gmiEPWnpv0ECotgm2VA
-	 a+yQgSgnlqp+wyxxlZrSatDneg58oVgHIbEBS04GNBZdYic/kWKvQIxS8bNHiVuTylZYe
-	 izkHAGOeeBvNnbOq3vb2PWpDD7ohyIoIXOQMnADwU4LAJyvtXj4QK/6nbFiPXUivvQLsj
-	 AykDkLQcWDwn55H8qQQUwp0pGlodkKRBMMhO5ycQCpE06Q1a0WnH8rFQkAAQyzRfGVv59
-	 7qNxDwSCrpnEXIq6k9aMyRJ0QbnDT8F7knqqIuv87uBpudHD+0y2PG6i1CtSlTbhKow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sigma-star.at;
-	spf=pass smtp.mailfrom=sigma-star.at;
-	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=G0Mxn2EA;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
+	b=UBTX1E+6ibq+X0IMlWnXdhOu46rETBoIZDSAz5lS0nYOxbdkzLB5jr2Bnkd/61EqlXWP
+	 zhqBg9DDL8QwvTlv/CGuMsFym3oIZaZZB08ttGTrFVEXiZUZbBtZMekse1wOT76Qvb4io
+	 WD+sMi17tvjcaQf6yMiXgoNdwBpte0EOkxxCApvW0ULvOVeUg0C8PgMDk/tCc3keIYFe6
+	 jHkJH3zo4EytwzuKZt+ZgWHf149vJ0fA6VqafyVXB7xpQLNfOGC73UiLq7gv6iBaEi+iX
+	 TJzlVpTTBRvUpAEQ0GqnZh+ZO6WyewhavzilVZg2i/vnQwaK3x1t0Ow0/arGynKcN6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmteFG33;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2204A606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2204A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9611606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9611606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=G0Mxn2EA
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so103991275e9.2
-        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:55:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lmteFG33
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-70bf1671c21so5755948eaf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 23:56:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796025387; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cCVFFTV6dHnQ6jRF8O53jmgtSOj1NKatEZY355Z830q4jbOZ+1NH5myG0Mg1gsIOmS
+         RIpvxHQOvULvUjJzpRz0ahWhSr4iP1iKItmaMW4ebOkjeiTily54p8U2FHNUEXBPizh2
+         d9oN9f7N2kuBZ1K+9S1oL1S9xjUWjIPH5NwLphhbnX6zarEWLbgJr9PEb1V9hyJg3jEN
+         emgi6AW0JyT9OatXyFnqEgN808BzeKUz0+YREmC7UJmeyGOqLu9PhXkod/auEzLxOj9k
+         M8Q1pbQqi9ODsJFkU6l9T/ujnLIFy6dBofOi9qsk/awMIQv+iTrY2VrFAE2G3xUMmh+6
+         dGjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
+        fh=YSNVyLOx5fT637NcsfMU6w/3a6aVuQpPIiKFH9zDnwM=;
+        b=ImRoV55w9OmIbcedfCopLvOUo7gQjmcDJoAhaRzD4X/knLSWqkrhNw/2pCKD++N+XR
+         7K6FqVMRe4LkkThYab4MKs5G81TKkNEwnEcTQwKWczejSqxwu030p3PdIAhbXXqaMDWh
+         Ldc82/qfTa0cWw/CUAf5kQ8VdnRjFriztFVxwxu/6XC8IVPt6nB3LxgkWcnhY51Z02ys
+         3lPcghWheAi+Ge+ePliD7kJpoSXYJgO7VYrkQQ2I0OHpkClgwTkmsS/EPRO8E7dnOltN
+         oyQl0Cy8svYxhaeF+kOGjVp6c3zWp4aGcdMiIh6G0/ENFm49RJccftpyd+WtWUup8mMy
+         tFDg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sigma-star.at; s=google; t=1796025312; x=1796630112; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OfI17SllQacIVJYxV+j7ZwXMZsC16PRyEwpCQgFlGSg=;
-        b=G0Mxn2EAKUCwMcYRXeh/eWMixdSFkFzP5fo+SMNJvf0IROgCqR9owcbU6XZdinn5uE
-         DYO7lqjv6nCzZR/L5dlNFfki4ovhYb7XiU3Y3cYIDpA5PqfFHp6454QfCySrrtXS0QPX
-         Up9WfWBfi0hR5RdiWmP1wq5BC0VutLWBcvEEps7sYguZyjCYsttoHuArpY1U5PMfyDtI
-         yIdm3BEf1GjUZ59aTTALvXm6kGc6wTE+J9sivur6ytNDil/ib8OD9MWY811xnpAM59V3
-         6D33JFZtBfALWMMo61nkYDOt1J8FjrabOgUpm2EaHkRYhNutqcGjoS3PoS4UWr4SHboe
-         dS8Q==
+        d=gmail.com; s=20260707; t=1796025387; x=1796630187; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
+        b=lmteFG33Mp4wX85Kn9YwbZEMG5NKp5ct2t7WfXj8R7YGMOPEY6ThpQNhwcvjtPVP3N
+         3D3HH6TT0fpCfUezQb9rx8nXPofadTw5rYi4ksmeP1UebV/4fu+3ZBk4Em6SgFW9jdHf
+         1Cjdg/sOSdfiZolxsoyyD2zMAXc+uLzGr3K3OO2XjsJpQy1eeeCWyLrbpmGL51LP8yqd
+         kJeGhDy9yDARP6cUGuo44VPJucFyCsAwGpXLX5/Wi2MRJ06xzdHkyoKjrn6b5SFviSAv
+         djgzQ4nhKmXYHo7PYOCAQO77hFY669qHOCjJi4IdjtRBTENipAJvkBW2rtB+3+K15qeS
+         o8sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796025312; x=1796630112;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OfI17SllQacIVJYxV+j7ZwXMZsC16PRyEwpCQgFlGSg=;
-        b=F06MP1t7/oxSDPKR8x7K0jVjM+bB4kI26t7bj6E1vMK/edm353gM5+to2qvWEAHFVn
-         15KQzsC/LOTsxQHC0wYj+w2cANCff3QcaCXc+Q72xvI5B7JuofpLQSJbbjsalx/Zm3wP
-         uBwqJkTjXWcTiOFnl3iQBkdmYQXjpBD1m2ei7YAjW89ImwbBUbIJeXaUy6ZMmynUSkWR
-         PwuN15EYVCaLlskiVWWFr8UY9OXsAHIbsFS9dZlv+fgeXvrJHf6pWQVWlN+oeQebEzcM
-         B0blrQf/a+j6Fws83myZQAWfhCgYq+UNCvyUagaW26NVvB9JdyW3qPZaoLtgKcD/djGo
-         m00w==
-X-Forwarded-Encrypted: i=1; AL+hErGQf+Jc77sce1BGSrwqPp9W0+uLBN+CyvCGYuvGAYHaHy366uekE+1V/vJPvBMP7RWsdYnneV7ScV4HMBk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86oB5B33JIm4r0oJSV2EZf3Lex3+TpxksalPA5U/rr/uiKXv+9
-	eQpIKlE9r3o3WUlX0Yr4Ld99vbBvEa+306JekY4Hq4gwTaXcCZ8usqgNy3W2wQ4hwjg=
-X-Gm-Gg: AZFdTZcCfRDY8jqAZursZrl6+WaEte7jwPZzSPnYajXkQ4Zjx0gn+pZVVEhZm69ZaCL
-	UeOv7ETDTH3zM7pDA2KvNtKvn21nafC9JfDs/aNsIEtZv+h/tCX62YTtNRi3ta4G8TqCTT1kVJB
-	d8qLiInh7blpgXric9oyd96FyEuUjANWIt2P6KZ8A7fMy1jQjHDHx2e/sqVDwGm6pZGYC0UydT+
-	6p/UTTpfKfRqORrtKW4ApoCR0gR2KvCaPZ1sKg1AR2EsK27cImHSI93OFu/Rwg7duvsEbBM+h7v
-	1prUHkxX4qXprqHPhgQPr0zapvCSLZlkNQqrlBUpCIMBbPPHzSMnZtef411R82OoF9iHkYlQVNZ
-	Pfb2JzWZXFSnEspNBzMUVMqX337Wsz43R5nPtASdSCUSbEKfXo5n6Wb5DPmk0va15Vl9uRNyasd
-	NM+cmmM/vWHnWcfY6h3dPSOxImoyJVoe8SpyDndcOzjUJaArQ2FodRbjk59Hb5kRByeqskshArT
-	VnIp+/6LfuCgMsA2+KOgK8piAfGR28Zy0iZIgB//TWJ1i3iWYiN1uyEX+g5stlOWX9Cma24kw3T
-	r1xGFUNKM/RxJfW8tMO5Yy7bWPkmSf+UwkSim+6UmHouE6Swum0=
-X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bb88810991mr691485695e9.21.1796025312485;
-        Sun, 29 Nov 2026 23:55:12 -0800 (PST)
-Received: from [10.115.255.165] ([82.150.214.1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4abbd84e661sm58763585f8f.18.2026.11.29.23.55.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 23:55:12 -0800 (PST)
-Message-ID: <f2916171-019f-4e9d-87d0-52c76f788fff@sigma-star.at>
-Date: Mon, 30 Nov 2026 08:55:11 +0100
+        d=1e100.net; s=20260707; t=1796025387; x=1796630187;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZRiKpM4QuKcAmR9eNixwGwsy+EMSIV8jf/0l9jve0J4=;
+        b=sjTtqb/smRvNIu8uy7Ujf4p12khQxdJLiADoqTD1n9Lp+MgPYDsuexhO3CbglM5l9Y
+         ryxzURN53DC9UpI1YuJymkF8pXbHG5oFcMOVCUlouWXVgjJfN1KGdBjpdPdqNFfppUSJ
+         dfZDzeCMm1nAHNUQ+0vQyooQ88g32IlRCfBRIEQejHZ446zGvl9G5z3sEyQbxUc86yl9
+         EZ4+THPEEwG7w+sY0KLxttycwgUgmnsz+RY/vbcTl/QxfygRcw8S5/dPpOubJYlyFbCx
+         SDsFAMTLSiHXv/0f1VVd9C+Q5Mm9p72+KsIsGXcxJmymCGUTPd8RRs2G4YUMqPrNH0l4
+         ZHnw==
+X-Forwarded-Encrypted: i=1; AL+hErHHdlZGZNLt3E9y4bs3bioNA3V2M3BEjyKdV3oOfpGOEn+xIcasr0kPwADzkKWs7gpfUJ/Tpa1wAcROit0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+hvS1CP1Es6YYxHzyBeC19pfRCBT5obL2Xuv8NmCo6hkTUXzQ
+	b1LqArlNFq/xcRJkJRQrICQBDTkFOzAb08n5pENQTi7/Z8jeAzXfsqrdV4V/u1ZqsbSNUNufwxW
+	qG+5o2/D5kpnBxxLrsfEUptXEtMAnu/s=
+X-Gm-Gg: AZFdTZe1/lba+ppxHMmmhe0xe0U6U4DsVG2oYcKhsYP8rwbQzNX1lOp27S87S8ryoBs
+	OREVMh9rBHcUdL5EpkALAqa/cP9r9zYyAXyQIxbpON8AFhUrVpmDpK6j/7f/AH4V+P6MXlUx4uP
+	Mru0snpWmDB/0CS/KZgPe6E6zOW7bGVmfZST/WntR82PweB7T1wpF4Mc1akyYHcc8lJw+6V9JgI
+	fP3GvlL8uAVm8z68i8Xl3yLOVGMYi9j51irl2ejbnd2AVk2fjQxwgIo8oalYPa/oE1NxtGtCx51
+	pmNE02tXyRr4kCEwSc8Yd9XlvUKN8hHJcHYmGEgL7smNGaWhNFzKoL1iS7x8o6L4vzQiElQGHUV
+	+tYDpe2LEGUdxCld3Sbw89etr94ZGj6kcwrFh9XGEug31jIGu4fMGXfJcdbPTkd5tiyl1FJA32A
+	dYXyq+NLDm2knjyA==
+X-Received: by 2002:a05:6820:a74b:10b0:71a:fe9a:6e91 with SMTP id
+ 006d021491bc7-71b395fe3d3mr18415050eaf.84.1796025386763; Sun, 29 Nov 2026
+ 23:56:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,51 +102,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: ravb: Honor the promsicuous mode state on device
- re-init
-To: netdev-bot+sinfo@kernel.org
-Cc: paul@pbarker.dev, niklas.soderlund@ragnatech.se, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
- upstream+netdev@sigma-star.at
-References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
- <179602400313.3305.8034427961133358606@kernel.org>
-Content-Language: en-US
-From: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-In-Reply-To: <179602400313.3305.8034427961133358606@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Forest Huang <foresthuang3@gmail.com>
+Date: Mon, 30 Nov 2026 15:55:53 +0800
+X-Gm-Features: Aa3M54q01VSHemahL9z57mTLH0QIHMoIFAITaYBxzztjqgLjPjBnWmlkpORG78k
+Message-ID: <CA+_=DuRsVXZuvxJuGBmLX-9=p-K9wa0k+4EW9F_hOJU_ATbCQQ@mail.gmail.com>
+Subject: [PATCH] fs: require CAP_SYS_CHROOT for empty mount namespace reset
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/30/26 8:33 AM, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.
-> 
+Hello,
 
-The issue was hit during development of a new revision of an existing,
-production device, where an older SoC has been replaced.
+copy_mnt_ns()'s CLONE_EMPTY_MNTNS branch replaces the caller's
+fs_struct.root and .pwd with the new namespace root.  This is
+equivalent to chroot(), but the only privilege check on the path is
+CAP_SYS_ADMIN in the caller's user namespace.  A task rooted in failfs
+deliberately counts as chrooted: current_chrooted() is true and
+create_user_ns() refuses to create a new user namespace.  The empty
+mount namespace reset clears that state: after
+unshare(UNSHARE_EMPTY_MNTNS) with only CAP_SYS_ADMIN, current_chrooted()
+becomes false, unshare(CLONE_NEWUSER) succeeds, and the process regains
+the full capability set in the child user namespace.  The same reset
+also clears an ordinary chroot.
 
-Bridging between interfaces worked on the old revision. On the new
-revision, multi-/broadcast frames are forwarded, but unicast frames
-addressed to the device on the respective other side are dropped.
-The silently disabled promiscuous mode was considered to be the root
-cause, the issue no longer appears with this fix applied.
+The PoC runs as a user-namespace process with
+CAP_SETGID|CAP_SETUID|CAP_SYS_ADMIN|CAP_SETFCAP, no CAP_SYS_CHROOT and
+no CAP_SETPCAP, no_new_privs, and a private fs_struct.  It enters
+failfs with fchroot(FD_FAILFS_ROOT), then shows that
+unshare(CLONE_NEWUSER) fails while the failfs root is installed, that
+UNSHARE_EMPTY_MNTNS succeeds and clears the root (open("/") reports
+nullfs), and that a child user namespace then gets the full capability
+set and can install a tmpfs root.  No host pathname escape or kernel
+privilege escalation is claimed.
 
->   - What hardware the change was tested on. For driver fixes please
->     mention the device (and if relevant firmware version) used for
->     testing, or say that the change was not tested on real hardware.
-> 
+Require CAP_SYS_CHROOT in the user namespace that owns the new mount
+namespace when the caller is currently chrooted.  This mirrors
+mntns_install()/setns() and covers both unshare(UNSHARE_EMPTY_MNTNS)
+and clone3(CLONE_EMPTY_MNTNS).  A non-chrooted caller keeps the
+existing CAP_SYS_ADMIN-only behavior, and the devtmpfs boot caller is
+unaffected because it passes with init_cred.
 
-This was tested on a proprietary board with a Renesas R9A07G044L2 SoC.
 
-Greetings,
+HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+source version: Linux 7.4.0-rc4
+compiler:       gcc 11.4.0, GNU ld 2.38
+QEMU:           6.2.0, x86-64 TCG
 
-David
+Console output:
+https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/console-output.txt
+Kernel config:
+https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/kernel-config.txt
+PoC source:
+https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/poc.c
+Init harness:
+https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/init.c
+Fixed-kernel console:
+https://gist.githubusercontent.com/ForestHYS/bf96bdc7ca4b82b7634028a80ea5aa18/raw/810f10a97a53d7c5ff3a3dfa3761265cf8b28b88/fixed-console-output.txt
 
+Build the test kernel from the commit above with the attached config:
+
+    mkdir -p build
+    cp kernel-config.txt build/.config
+    make O=build olddefconfig
+    make O=build -j"$(nproc)" bzImage
+
+Compile the PoC and the init harness, then create an initramfs:
+
+    gcc -static -O2 -Wall -Wextra -o failfs-poc poc.c
+    gcc -static -O2 -Wall -Wextra -o init init.c
+    mkdir -p rootfs/proc rootfs/sys rootfs/dev rootfs/tmp
+    cp failfs-poc init rootfs/
+    chmod 0755 rootfs/init rootfs/failfs-poc
+    (cd rootfs && find . -print0 | cpio --null -o -H newc | \
+        gzip -9) > initramfs.cpio.gz
+
+Boot the guest:
+
+    qemu-system-x86_64 -m 512M -smp 2 \
+        -kernel build/arch/x86/boot/bzImage \
+        -initrd initramfs.cpio.gz \
+        -append 'console=ttyS0,115200 panic=-1 rdinit=/init loglevel=7
+selinux=0 lsm=capability' \
+        -nographic -no-reboot -monitor none
+
+On the unmodified kernel the PoC printed SUMMARY PASS and POC_EXIT=0,
+with unshare_empty=0 and open_root=allowed f_type=0x4e554c4c.
+
+With this patch every chrooted empty-mount-namespace transition returns
+EPERM, open_root stays denied, and the PoC prints SUMMARY FAIL /
+POC_EXIT=1 because its bypass scenario no longer succeeds.  The failfs
+confinement is held.
+
+Fixes: 9d4e752a24f7 ("namespace: allow creating empty mount namespaces")
+Signed-off-by: ForestHYS <foresthuang3@gmail.com>
+---
+
+Validation: scripts/checkpatch.pl --no-tree --strict reports no errors
+or warnings, and git apply --check succeeds.  The patched kernel was
+built and booted in QEMU; all chrooted empty-mntns transitions returned
+EPERM and the PoC reported SUMMARY FAIL, confirming that the
+confinement is held.
+
+diff --git a/fs/namespace.c b/fs/namespace.c
+index aecd05ac0..320b6e903 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -4420,6 +4420,17 @@ struct mnt_namespace *copy_mnt_ns(u64 flags,
+struct mnt_namespace *ns,
+  return ns;
+  }
+
++ /*
++ * Creating an empty mount namespace resets root and pwd to the new
++ * namespace root, like chroot().  A task that currently counts as
++ * chrooted must not lose that confinement: require CAP_SYS_CHROOT in
++ * the owning user namespace, mirroring mntns_install()/setns().
++ * Non-chrooted callers keep CAP_SYS_ADMIN-only behavior.
++ */
++ if ((flags & CLONE_EMPTY_MNTNS) && current_chrooted() &&
++    !ns_capable(user_ns, CAP_SYS_CHROOT))
++ return ERR_PTR(-EPERM);
++
+  old = ns->root;
+
+  new_ns = alloc_mnt_ns(user_ns, false);
+
+Thanks,
+
+Forest Huang
