@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043168;
-	b=B9NkItzfE5XcNONZJtxGz1fJLTeJWku6AB4bR+PCM5vKFxZ9LMYDpuxWV7f8s+iEJmg9
-	 t0ZWM/zWvQu2FEYtPpUYWo4DHX87bB3Tflo0489WqGycP2cxoFphaLqErJ1Q49bMlAAFB
-	 InoSEewcC4LQt3bJ0CLUilbJvlV3xCbhMiQnwUWNkSfrblkKNksYUEq5wGoovI05GRemI
-	 EPB54Wa8IqtI/2UK+N19SUsZ19M92GeLNqcYY9W4j1qZ+5hlaM3syjTA/f+d5sP6yVyi1
-	 8Y6+wIUWm3+zcmUqTkforM+MYIp9//z+Tg/wXG/nn+AVKK8wSO/arZRUnvzPitsZhbw==
+	t=1796043176;
+	b=A9pC3kue9bXqBO9sCEI7jCkwFY1JBsJhX5n54ppDrWBTYDDmtwiACgY2hLEcD5Hm/3pG
+	 hH2/aVHVCDLq/sqSNLeiLe4JjURI1BNfI7dGsi3P30PQ3ZpYCtzxFva6J8k17ptPJsGby
+	 pJL/mhPylUCGFZPR3yNqn1PT2v7CTyWjpeDuUxzb1JhMyKnfdvbZMef6V/TOHr3SIyM3W
+	 zLW3Ainb7KgUFcI8cUr2WE5GbGiDe0jZCoyPVhXl4CTSUby6fV+6KSKwCAY04mQp6y/iW
+	 zXo4lZUuBDt9P53uDQHe9JUqU6RLsqRZ1R3yrd5d3gDBFW8gKHzx9iPrpGUJtOGfRJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043168;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pq2lYi4U6pt2vl1rS2uolYspDBhl1EdlSQWMSEHwpUo=;
-	b=5n7nGBdfL1zOxOifFsdo2binfQSJgoZTkyGgyjW2zQ5LBWMM8iRbW4y81uexG7KFDfyI
-	 AnsaKmm7yA6pahI+7eUK0M79LcDBZ2Cl5V4yMqwR4ARD9MYqYIgwfyHhuPdSDMBpb1qRK
-	 vepkIA4kC0bi7NDDKvITls9VNfPD7TGBlyw62fEd12uyiAbZmRg4eCDLBXfEXTZw0hOqg
-	 TP3T6yL/gkyK6uuhrcbpdA1aULJ4cFy+hLgW2Rilqfw/MotgAfd30BJ03Bgee5nyVtJdd
-	 FBW7KILeubUViyWE8m/b8TXBs9hOZIJpGvanWt+IrwmaNSmBGgTgAONKMy0bPRuDpfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043176;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dPm0SCIqFNboUbsOL2HpisAyjDbaSudhpqBpvz2pIvo=;
+	b=w5W2BrVjThwyP/aeukBCYDO0nFqTBW3Bf8nAtJGqGibsEtSbbx0fPMPyQU4/vSnHsZ2P
+	 rRkKr0ZKLkdNWkyXwe1Vluz3eMPUv+lc249tJms8/NAx0PpupuzuCErMeiBIEZGCBQT3m
+	 rd0V1rQPZef39SCr17CFs46tuY24AfnU9LFWRfLbmDZ8LnYz+DLqehjvkncazYF7BofC2
+	 GO/gLNGv9zaejBjWLhXw/V2aC1JDY8xejZ7arTxelGiBmqiUk2FrMMnX1fPAOc1eaamfp
+	 44zfh41Ju3Is/kql60XmAyGePqWbKzOXRXhks5FvhW+Egi/NXCIHEqJOZ3sIVNhiEbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="F7q0Ee/c";
-	arc=none smtp.remote-ip=91.218.175.119
-Received: from mta0.migadu.com (out-119.mta0.migadu.com [91.218.175.119])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="c/HJts55";
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3E9606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F3E9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918FB606A31C;
+	Mon, 30 Nov 2026 12:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 918FB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F7q0Ee/c
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LX2w85Ulu1DfO1mXRjASV5h/8SFM8VaTSub5yQyjmdQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796043165; v=1; x=1796647965;
- b=F7q0Ee/cOcu82dFJUy+Jg7oz64i5AFxDI9bj42DA4QmQTvRyFmlOOk7UgZwCaem8l4eoRRr+
- k4UHcAowx80PiVbOQNKDjdrvofNucoi67DmmHVDifmYyLIc8pZkqMUthuXeMR+0ye+JnsvGlbBP
- wVp5pnEUEisy1dzMg1NGaVbk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4a23e36a2055bd6c;
-	Mon, 30 Nov 2026 12:52:45 +0000
-X-Mizu-Trace-ID: 4a23e36a2055bd6c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5e726ea9-fa74-4317-ada4-b8e4e6ca7801@linux.dev>
-Date: Mon, 30 Nov 2026 20:52:35 +0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=c/HJts55
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dP
+	m0SCIqFNboUbsOL2HpisAyjDbaSudhpqBpvz2pIvo=; b=c/HJts55ClLTNQ2Ltv
+	64vaknLPh/tSOJc00o7zjrmRx1gOhiNEUjsWm1oIEGbkzi4lOhYp8pmOE1DafDef
+	DCgHKbIvx2WJktftBQLTqcC0n8hHAtHrFqfybSTHyEs3HRIhSHiB4o9m7juagv5E
+	UrbueD05wDvaEySZ59ztTmGG0=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDXn0qHcQ1r07CvJA--.49811S2;
+	Mon, 30 Nov 2026 20:52:24 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: trannamatk@gmail.com
+Cc: lee@kernel.org,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	hppiscas@163.com
+Subject: [PATCH] leds: lp5860: select REGMAP_SPI for the SPI interface
+Date: Mon, 30 Nov 2026 20:52:21 +0800
+Message-ID: <20261130125221.76259-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,58 +63,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] Add RCU docs Chinese translation
-To: alexs@kernel.org, si.yanteng@linux.dev, dzm91@hust.edu.cn, wy@wyuan.org
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- paulmck@kernel.org, linux-doc@vger.kernel.org, rcu@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261126132802.6627-1-xiongwei.song@linux.dev>
-From: Bruce Song <xiongwei.song@linux.dev>
-In-Reply-To: <20261126132802.6627-1-xiongwei.song@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDXn0qHcQ1r07CvJA--.49811S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Xw15uFy3Kr1rZF4rXw47Jwb_yoWkuFbE9a
+	y8Zr17JF4ku39rAr15ZFs2vr92kws5XFyUJa1qqa4fX347uF1Sqrs09FnYvr1UGa17XFn8
+	Wr4SkF18Cr47JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sR_NVgDUUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QicZWsNcYjpaQAA3D
 
-Hi Experts,
+leds-lp5860-spi.c initializes an SPI regmap using
+devm_regmap_init_spi(), but LEDS_LP5860_SPI does not select
+REGMAP_SPI. The driver can therefore be enabled without the required
+register-transport implementation and fail to build.
 
-Could you please review v3? If everything is good for you, please 
-consider merging this series.
+Select REGMAP_SPI so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Regards,
-Xiongwei
+The issue was found by our static-analysis tool and manually reviewed.
 
-On 11/26/2026 9:27 PM, xiongwei.song@linux.dev wrote:
-> From: Xiongwei Song <xiongwei.song@linux.dev>
-> 
-> Changes in v3:
-> 	- Some translation improvements.
-> 	- Deleted unused label.
-> 	- Fixed indentation warnings.
-> 
-> Changes in v2:
-> 	- Fixed build warnings and errors for both RCU/index.rst and RCU/whatisRCU.rst.
-> 	https://lore.kernel.org/all/20261118131636.5131-1-xiongwei.song@linux.dev/
-> 
-> v1:
-> 	https://lore.kernel.org/linux-doc/20261113013054.5662-1-xiongwei.song@linux.dev/
-> 
-> The following 2 patches are adding RCU docs Chinese translation for the first
-> time.
-> 
-> Currently, RCU is not listed in TODOList in subsystem-apis.rst. I propose
-> adding it.
-> 
-> Thank you
-> 
-> Xiongwei Song (2):
->    docs/zh_CN: Add RCU/index.rst translation
->    docs/zh_CN: Add RCU/whatisRCU.rst Chinese translation
-> 
->   .../translations/zh_CN/RCU/index.rst          |   50 +
->   .../translations/zh_CN/RCU/whatisRCU.rst      | 1218 +++++++++++++++++
->   .../translations/zh_CN/subsystem-apis.rst     |    1 +
->   3 files changed, 1269 insertions(+)
->   create mode 100644 Documentation/translations/zh_CN/RCU/index.rst
->   create mode 100644 Documentation/translations/zh_CN/RCU/whatisRCU.rst
-> 
+Fixes: f0a66563aa2d ("leds: Add support for TI LP5860 LED driver chip")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+AI assistance: gpt 5 (patch preparation and review).
+
+ drivers/leds/rgb/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/leds/rgb/Kconfig b/drivers/leds/rgb/Kconfig
+index 6e9ab5f..5e72efc 100644
+--- a/drivers/leds/rgb/Kconfig
++++ b/drivers/leds/rgb/Kconfig
+@@ -58,6 +58,7 @@ config LEDS_LP5860_SPI
+ 	depends on SPI
+ 	depends on OF
+ 	select LEDS_LP5860_CORE
++	select REGMAP_SPI
+ 	help
+ 	  If you say yes here you get support for the Texas Instruments
+ 	  LP5860 LED driver for SPI bus connections.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
