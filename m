@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074201;
-	b=Yg6iG1ueXaLceMYPj3FMps5hhL7cIwGp4efgQXykkpQyox5IBa4Ym5XBZW9iRcSDk8bh
-	 XCpmYTWXN6X1oEnUNwvPd5yZAp3ar4AVWgDvVyIEgx0B02SZAMLw3yOKXa73SGc3X+rpy
-	 irTcKfL0l3QY+HxoaurWAaabKJO9GAKvXq2joG1qwi7sUtS/YbfZ75Ax7gSJkiIBYhZ/t
-	 r/gRuxv62GlNUYJgxVJOzH5e3mlsLqoa3ZY0+CTX2DUkIUA9jCDM7owoXzCu0MeKNqD/k
-	 GK/mADwscIjQWCBtW1BqCYmMFp2PHj3oYXKRib3ZPrrjzSGCIHu7gPHsYyziozoQoxQ==
+	t=1796074202;
+	b=WPd7ZK92V0OGkxRry+yhSDcdqHFK2G7HBZy/BnEMttPERkYV4o1v9ulqOv6x6KoZOXEa
+	 EhA997OLzx4AvYmjkejTsppmuyCX7w8deIv64oB7UBISwfYtvDr2mRxnYzN/TjzOILkpD
+	 OcalqQdLVuDEJJ2c4Mdi4ovMym9aRYQ5Mt9lD9P16R+5W3S1NKqMKpNcJO4xBAqduZrWF
+	 K6X+E/P8h1fJYNjg6C7VOYyLG471dt5LmAwkYgqFbvpVa2fUMXMzvxJ0fdqEihtBanBDN
+	 T+1AiF65zvroFepcUTQeH7zs9ODbPnUxpU/6BPv0x1HyTs9rslBssuEh5Gru4mJKbqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074202;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
 	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-MIME-Autoconverted:Content-Type;
-	bh=YaLWt27T2PgYVQ73cl6oNJ8uRpnErinjLGTzmtiQJpI=;
-	b=sWkumeNjzEeJ1RJVoird2rp4pmbQs7En08wcWmn+FmzQSh63tHrSUA2lwamjeCo7O5fF
-	 2z8ff8ks4IgkR0GH7VxD7I5e/tvGCLgbmOOvYXVyEcJKddQUwt2+EAkKqlt/QsL7+3WEC
-	 FiFT5zLY1RyAYLBzNTx+W8avAdHqYkUuXoZJb5hhbJ1GCfBQhy2Id/HRJRrJXpE02cdgu
-	 ePYZrgBqAIDUihDZMvaMwcCk8Fa/6vj5EHNNfEAAvVs43CRrx4fkzmZOo9Vy35BYWG9+S
-	 0dKQe/HmeebKIrFyND+jVorb/oOP1d3fSgfvIKWq+yxz7MKP2c86G1oLPXqhzEiaBUQ==
+	bh=TcwX17xcx2zQToRSO8pCV+rZ6D1udEaXYZqwRFr+W5I=;
+	b=MMVgLrxuTRGCbUNeshTKJwm5d3ws1lgUW2g4wWN5px4mJIyME/YvSyLKSMGQflh9CX4k
+	 wzdgxpLcrlwv6QtfQBWZvf32LKo2NDYEtbUp5uzbpaR7ym25sYR95ybhnRBk8jVbHEnfv
+	 /cZ6OQUHId3cgOPx7JwUeBUcaZ3/YcHm58PTWIlt0bCugeKOi2RXtjPmtfpKDWg7gVmbs
+	 a9/JBRPPvjmjpKFy1dSGkqY+MJxgskozZ02sHJKUd424wxtGz4M9coI0YdeEwNsz0ZOJy
+	 NACShHpX1wsOkHIIBTySn6R1pidEuwV4SS0UX/HH3lDN3F+qnEhvedbc+baPZKKc1Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=atomlin.com;
 	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b="B/N1aFs+";
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lzy3Kb4G;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=A2zPJTkI;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=wQxiFxgT;
 	arc=none smtp.remote-ip=34.202.193.197
 Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435DF606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A404606A695
 	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:30:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435DF606A684
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A404606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=B/N1aFs+;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=lzy3Kb4G
-DKIM-Signature: a=rsa-sha256; b=B/N1aFs+75N829/XzKqQruiT6sMcL7lLhqTgFdQsIXggoUWaehN1aXYIlZR4ymO8i8v/Nf0tRy+z3zNK02FDsqv5S3hfqaXnNHrWPRiLhYIwfiWzH8fYo/MWNuuLWmU0tqK5lgxYn2pRiNqG42vdLyg7x+JfzBWT8BYlykUSwDliNAlK3M0QObox99q2Ru7gUFtAwCe91fqEzLahzykkybzwukonK4qGEqR1DN9F6SzFv4uKvK393iyxhJPp0WVgVzqsXQDitEqK99SE3OHc6NR5p5fjbJGO0AFYKQ04LohF48jouaX5WrBeS71V5i0blBAVhdU2RqARP4GkH/YXpw==; s=purelymail3; d=atomlin.com; v=1; bh=A4Tzv7ACu47itgwHEmUbbrjsiZ4oZrrQHhmFMjgwjP0=; h=Received:From:To:Subject:Date:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=lzy3Kb4GPYOU1BSEy8DNzXCRUvQAoVGMtXN462SJlXMSVf7edUU9LRFcqa8hv68maTRqg2mrv2WpAgt1CCT0NCgzAnfP129uM+Q9ncZZD7j3F9XQTuElL8RJcWmZ09QY/HgLMj66mFKXULnN0HmVbUWK3V9jGyYhp47kvas3tyH9yGcEiitTz0zQPGMavPDKyNJpZ1MszVnW9oXaMe8I4AHEWXHdctnYflJDcWjZoE7WxRG61MDiVxz2Xw09Yl/gRd59tn+cf9GKlJw8KIqxGvI8rk8TALaxsuvHwz2KLkNxDNBdeH0TeuLl37cZo7EaLtDkct2N7KC1YNaGYFG2Lw==; s=purelymail3; d=purelymail.com; v=1; bh=A4Tzv7ACu47itgwHEmUbbrjsiZ4oZrrQHhmFMjgwjP0=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=A2zPJTkI;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=wQxiFxgT
+DKIM-Signature: a=rsa-sha256; b=A2zPJTkIGDlf068tB8j3VvHtfAUP40gVmrNCFIhvTc3Tc91g2ZoH4TWN5UHPza7f5Zndz4x/IBkvUscliK2pqFkprffSBG+lbRhCR+Ah3Ru7ErwGPe6BJ4+DSKL1zb3p3CPBOj0wRvoR+/JWTtS2+V1w/GdnfuEDy45V0oynT98TmW01NBBPzBxXZ4MgZ4auaRjCw0b6vqPygq5tLPvTATHcAQE4bC53E5fEeMTlW2VgW06Xw/CNAAziZdqu4VyGM4Buu5aguOK857GOym49KIWG5fLnrB4PteFCDXOjoTFkibnDLW2bb6CweCQqDx68NgwymhUz4eNpC7+7PO6KJg==; s=purelymail3; d=atomlin.com; v=1; bh=Yp4mYhn6NplfpeJZ7M5LwQZCul6h36dhtE73yshmq1Q=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=wQxiFxgTvYEhBtlxU55meOk2ShZUraCJDOkiyKAdEu3fN4OXreaeBDgb8Mxo7LNFu7aQpWvQQINOgkbqlbkNSXzp6Q9AV0JZlHIlB8LORTZ8m1MQqbGKaXlXSybw6AZ3vn4MIjZhbR/jRI0uCrkWNtEBxE9XivccX2BoPG4JSx1ZSRQqiWF8g22TWRqV7HE82Kp0nGDcdl6UDnKRkd8EkUk7fo/Xtv8Q8KmU4gV4B6MWgcTb80RmM3m7B+r9Qh5Pmz1nxRtJH7z+X0xFXscn1V5AKXJdjxxiqPpt4NUB3DKhtpdf/yGkivoxo8oumV+7mwh4EFwGlp33yw4DJ+jBfw==; s=purelymail3; d=purelymail.com; v=1; bh=Yp4mYhn6NplfpeJZ7M5LwQZCul6h36dhtE73yshmq1Q=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
 Feedback-ID: 1802931:67223:null:purelymail
 X-Pm-Original-To: linux-kernel@vger.kernel.org
 Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 364770897;
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -1042642541;
           (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 21:28:33 +0000 (UTC)
+          Mon, 30 Nov 2026 21:28:34 +0000 (UTC)
 From: Aaron Tomlin <atomlin@atomlin.com>
 To: axboe@kernel.dk,
 	tglx@kernel.org,
@@ -82,9 +82,9 @@ Cc: atomlin@atomlin.com,
 	linux-fsdevel@vger.kernel.org,
 	fuse-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v18 3/9] lib/group_cpus: Add group_mask_cpus_evenly()
-Date: Mon, 30 Nov 2026 16:28:06 -0500
-Message-ID: <20261130212830.373057-4-atomlin@atomlin.com>
+Subject: [PATCH v18 5/9] blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
+Date: Mon, 30 Nov 2026 16:28:08 -0500
+Message-ID: <20261130212830.373057-6-atomlin@atomlin.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130212830.373057-1-atomlin@atomlin.com>
 References: <20261130212830.373057-1-atomlin@atomlin.com>
@@ -103,212 +103,184 @@ Content-Type: text/plain; charset=UTF-8
 
 From: Daniel Wagner <wagi@kernel.org>
 
-This commit introduces group_mask_cpus_evenly(), which allows callers to
-distribute a specific CPU mask evenly across groups. It serves as a bounded
-version of group_cpus_evenly().
-
-While group_cpus_evenly() operates on the global cpu_possible_mask,
-group_mask_cpus_evenly() confines the distribution strictly within the
-boundaries of the caller-provided mask. It preserves the kernel's native
-two-stage spreading logic, first prioritising CPUs that are physically
-present (cpu_present_mask) to prevent I/O starvation, and then distributing
-any remaining vectors to non-present CPUs to maintain hotplug safety.
+When isolcpus=3Dmanaged_irq is enabled and the last housekeeping CPU for a
+given hctx goes offline, no CPU would be left to handle I/O. To prevent
+I/O stalls, disallow offlining housekeeping CPUs that are still serving
+online isolated CPUs, and conversely disallow bringing an isolated CPU
+online while its mapped hctx has no online housekeeping CPU.
 
 Signed-off-by: Daniel Wagner <wagi@kernel.org>
 Reviewed-by: Hannes Reinecke <hare@suse.de>
+Tested-by: Ionut Nechita <ionut.nechita@windriver.com>
 Acked-by: Frederic Weisbecker <frederic@kernel.org>
 Acked-by: Marco Crivellari <marco.crivellari@suse.com>
 Co-developed-by: Aaron Tomlin <atomlin@atomlin.com>
 Signed-off-by: Aaron Tomlin <atomlin@atomlin.com>
 ---
- include/linux/group_cpus.h |  3 ++
- lib/group_cpus.c           | 97 ++++++++++++++++++++++++++------------
- 2 files changed, 69 insertions(+), 31 deletions(-)
+ block/blk-mq.c | 118 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 116 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/group_cpus.h b/include/linux/group_cpus.h
-index 9d4e5ab6c314..defab4123a82 100644
---- a/include/linux/group_cpus.h
-+++ b/include/linux/group_cpus.h
-@@ -10,5 +10,8 @@
- #include <linux/cpu.h>
-=20
- struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
-asks);
-+struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
-+=09=09=09=09       const struct cpumask *mask,
-+=09=09=09=09       unsigned int *nummasks);
-=20
- #endif
-diff --git a/lib/group_cpus.c b/lib/group_cpus.c
-index b8d54398f88a..5f0d93a9e3c6 100644
---- a/lib/group_cpus.c
-+++ b/lib/group_cpus.c
-@@ -467,27 +467,30 @@ static int __group_cpus_evenly(unsigned int startgrp,=
- unsigned int numgrps,
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 54ccfc43c27c..3b48951d459f 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -3726,6 +3726,76 @@ static bool blk_mq_hctx_has_requests(struct blk_mq_h=
+w_ctx *hctx)
+ =09return data.has_rq;
  }
 =20
- /**
-- * group_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
-- * @numgrps: number of groups
-+ * group_mask_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
-+ * @numgrps: number of cpumasks to create
-+ * @mask: CPUs to consider for the grouping
-  * @nummasks: number of initialized cpumasks
-  *
-- * Return: cpumask array if successful, NULL otherwise. And each element
-- * includes CPUs assigned to this group. nummasks contains the number
-- * of initialized masks which can be less than numgrps.
-+ * Return: cpumask array if successful, NULL otherwise. Only the CPUs
-+ * marked in the mask will be considered for the grouping. And each
-+ * element includes CPUs assigned to this group. nummasks contains the
-+ * number of initialized masks which can be less than numgrps.
-  *
-  * Try to put close CPUs from viewpoint of CPU and NUMA locality into
-- * same group, and run two-stage grouping:
-- *=091) allocate present CPUs on these groups evenly first
-- *=092) allocate other possible CPUs on these groups evenly
-+ * the same group.
-  *
-- * We guarantee in the resulted grouping that all CPUs are covered, and
-- * no same CPU is assigned to multiple groups
-+ * We guarantee in the resulting grouping that all CPUs specified in the
-+ * provided mask are covered, and no same CPU is assigned to multiple
-+ * groups.
-  */
--struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
-asks)
-+struct cpumask *group_mask_cpus_evenly(unsigned int numgrps,
-+=09=09=09=09       const struct cpumask *mask,
-+=09=09=09=09       unsigned int *nummasks)
- {
- =09unsigned int curgrp =3D 0, nr_present =3D 0, nr_others =3D 0;
- =09cpumask_var_t *node_to_cpumask;
--=09cpumask_var_t nmsk, npresmsk;
-+=09cpumask_var_t nmsk, local_mask, npresmsk;
- =09int ret =3D -ENOMEM;
- =09struct cpumask *masks =3D NULL;
-=20
-@@ -497,9 +500,12 @@ struct cpumask *group_cpus_evenly(unsigned int numgrps=
-, unsigned int *nummasks)
- =09if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
- =09=09return NULL;
-=20
--=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
-+=09if (!zalloc_cpumask_var(&local_mask, GFP_KERNEL))
- =09=09goto fail_nmsk;
-=20
-+=09if (!zalloc_cpumask_var(&npresmsk, GFP_KERNEL))
-+=09=09goto fail_local_mask;
-+
- =09node_to_cpumask =3D alloc_node_to_cpumask();
- =09if (!node_to_cpumask)
- =09=09goto fail_npresmsk;
-@@ -511,20 +517,19 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
-s, unsigned int *nummasks)
- =09build_node_to_cpumask(node_to_cpumask);
-=20
- =09/*
--=09 * Make a local cache of 'cpu_present_mask', so the two stages
--=09 * spread can observe consistent 'cpu_present_mask' without holding
--=09 * cpu hotplug lock, then we can reduce deadlock risk with cpu
--=09 * hotplug code.
--=09 *
--=09 * Here CPU hotplug may happen when reading `cpu_present_mask`, and
--=09 * we can live with the case because it only affects that hotplug
--=09 * CPU is handled in the 1st or 2nd stage, and either way is correct
--=09 * from API user viewpoint since 2-stage spread is sort of
--=09 * optimization.
-+=09 * Create a stable snapshot of the mask. The grouping algorithm
-+=09 * requires the CPU count to remain constant across its multiple
-+=09 * passes. This prevents allocation failures if the caller passes a
-+=09 * dynamic mask (e.g., cpu_online_mask) that changes concurrently.
- =09 */
--=09cpumask_copy(npresmsk, data_race(cpu_present_mask));
-+=09cpumask_copy(local_mask, mask);
-=20
--=09/* grouping present CPUs first */
-+=09/*
-+=09 * Grouping present CPUs first. We intersect the provided mask with
-+=09 * cpu_present_mask to ensure that we prioritise physically
-+=09 * available CPUs for the initial distribution.
-+=09 */
-+=09cpumask_and(npresmsk, local_mask, cpu_present_mask);
- =09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
- =09=09=09=09  npresmsk, nmsk, masks);
- =09if (ret < 0)
-@@ -532,34 +537,64 @@ struct cpumask *group_cpus_evenly(unsigned int numgrp=
-s, unsigned int *nummasks)
- =09nr_present =3D ret;
-=20
- =09/*
--=09 * Allocate non present CPUs starting from the next group to be
-+=09 * Allocate non-present CPUs starting from the next group to be
- =09 * handled. If the grouping of present CPUs already exhausted the
--=09 * group space, assign the non present CPUs to the already
-+=09 * group space, assign the non-present CPUs to the already
- =09 * allocated out groups.
- =09 */
- =09if (nr_present >=3D numgrps)
- =09=09curgrp =3D 0;
- =09else
- =09=09curgrp =3D nr_present;
--=09cpumask_andnot(npresmsk, cpu_possible_mask, npresmsk);
-+=09cpumask_andnot(npresmsk, local_mask, npresmsk);
- =09ret =3D __group_cpus_evenly(curgrp, numgrps, node_to_cpumask,
- =09=09=09=09  npresmsk, nmsk, masks);
- =09if (ret >=3D 0)
- =09=09nr_others =3D ret;
-=20
-- fail_node_to_cpumask:
-+fail_node_to_cpumask:
- =09free_node_to_cpumask(node_to_cpumask);
-=20
-- fail_npresmsk:
-+fail_npresmsk:
- =09free_cpumask_var(npresmsk);
-=20
-- fail_nmsk:
-+fail_local_mask:
-+=09free_cpumask_var(local_mask);
-+
-+fail_nmsk:
- =09free_cpumask_var(nmsk);
- =09if (ret < 0) {
- =09=09kfree(masks);
- =09=09return NULL;
- =09}
- =09*nummasks =3D min(nr_present + nr_others, numgrps);
-+=09if (*nummasks =3D=3D 0) {
-+=09=09kfree(masks);
-+=09=09return NULL;
-+=09}
- =09return masks;
- }
-+EXPORT_SYMBOL_GPL(group_mask_cpus_evenly);
-+
 +/**
-+ * group_cpus_evenly - Group all CPUs evenly per NUMA/CPU locality
-+ * @numgrps: number of groups
-+ * @nummasks: number of initialized cpumasks
++ * blk_mq_hctx_can_offline_hk_cpu - Check if a housekeeping CPU may go off=
+line
++ * @hctx:=09Hardware queue context being evaluated
++ * @this_cpu:=09CPU going offline
 + *
-+ * Return: cpumask array if successful, NULL otherwise. And each element
-+ * includes CPUs assigned to this group. nummasks contains the number
-+ * of initialized masks which can be less than numgrps.
++ * Prevent offlining the last online housekeeping CPU mapped to @hctx whil=
+e
++ * any isolated CPU mapped to @hctx remains online, avoiding stranded I/O
++ * submissions. System suspend, hibernation, and shutdown/reboot are exemp=
+ted
++ * via cpuhp_tasks_frozen and system_state.
 + *
-+ * Try to put close CPUs from viewpoint of CPU and NUMA locality into
-+ * same group, and run two-stage grouping:
-+ *=091) allocate present CPUs on these groups evenly first
-+ *=092) allocate other possible CPUs on these groups evenly
-+ *
-+ * We guarantee in the resulted grouping that all CPUs are covered, and
-+ * no same CPU is assigned to multiple groups
++ * Return: true if @this_cpu may go offline, false otherwise.
 + */
-+struct cpumask *group_cpus_evenly(unsigned int numgrps, unsigned int *numm=
-asks)
++static bool blk_mq_hctx_can_offline_hk_cpu(struct blk_mq_hw_ctx *hctx,
++=09=09=09=09=09   unsigned int this_cpu)
 +{
-+=09return group_mask_cpus_evenly(numgrps, cpu_possible_mask, nummasks);
++=09const struct cpumask *hk_mask =3D housekeeping_cpumask(HK_TYPE_MANAGED_=
+IRQ);
++=09int cpu, fallback_isolated_cpu =3D -1;
++
++=09/*
++=09 * During system suspend, hibernation, or shutdown/reboot, all CPUs
++=09 * are being taken offline. Allow offlining to proceed so the
++=09 * transition is not aborted.
++=09 */
++=09if (cpuhp_tasks_frozen || system_state > SYSTEM_RUNNING)
++=09=09return true;
++
++=09/*
++=09 * If the CPU being offlined is not a housekeeping CPU,
++=09 * offlining it will not strand isolated CPUs. Allow it.
++=09 */
++=09if (!cpumask_test_cpu(this_cpu, hk_mask))
++=09=09return true;
++=09/*
++=09 * If this CPU is not mapped to this specific hardware context,
++=09 * offlining it will not affect the context's I/O routing. Allow it.
++=09 */
++=09if (blk_mq_map_queue_type(hctx->queue, hctx->type, this_cpu) !=3D hctx)
++=09=09return true;
++=09/*
++=09 * Iterate over all online CPUs and manually check their mapping.
++=09 * We cannot use hctx->cpumask here because blk_mq_map_swqueue()
++=09 * intentionally strips isolated CPUs from it to prevent kworker
++=09 * routing.
++=09 */
++=09for_each_online_cpu(cpu) {
++=09=09struct blk_mq_hw_ctx *h;
++
++=09=09if (cpu =3D=3D this_cpu)
++=09=09=09continue;
++
++=09=09h =3D blk_mq_map_queue_type(hctx->queue, hctx->type, cpu);
++=09=09if (h !=3D hctx)
++=09=09=09continue;
++
++=09=09if (cpumask_test_cpu(cpu, hk_mask))
++=09=09=09return true;
++
++=09=09if (fallback_isolated_cpu =3D=3D -1)
++=09=09=09fallback_isolated_cpu =3D cpu;
++=09}
++
++=09if (fallback_isolated_cpu !=3D -1) {
++=09=09pr_warn("blk-mq: cannot offline CPU %u: online isolated CPU %d is st=
+ill mapped to hctx%u\n",
++=09=09=09this_cpu, fallback_isolated_cpu, hctx->queue_num);
++=09=09return false;
++=09}
++
++=09return true;
 +}
- EXPORT_SYMBOL_GPL(group_cpus_evenly);
++
+ static bool blk_mq_hctx_has_online_cpu(struct blk_mq_hw_ctx *hctx,
+ =09=09unsigned int this_cpu)
+ {
+@@ -3758,6 +3828,11 @@ static int blk_mq_hctx_notify_offline(unsigned int c=
+pu, struct hlist_node *node)
+ =09=09=09struct blk_mq_hw_ctx, cpuhp_online);
+ =09int ret =3D 0;
+=20
++=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ)) {
++=09=09if (!blk_mq_hctx_can_offline_hk_cpu(hctx, cpu))
++=09=09=09return -EINVAL;
++=09}
++
+ =09if (!hctx->nr_ctx || blk_mq_hctx_has_online_cpu(hctx, cpu))
+ =09=09return 0;
+=20
+@@ -3813,13 +3888,52 @@ static bool blk_mq_cpu_mapped_to_hctx(unsigned int =
+cpu,
+ =09return mapped_hctx =3D=3D hctx;
+ }
+=20
++/**
++ * blk_mq_hctx_has_online_hk_cpu - Check if @hctx has an online housekeepi=
+ng CPU
++ * @hctx:=09Hardware queue context being evaluated
++ *
++ * Determine whether at least one online HK_TYPE_MANAGED_IRQ housekeeping =
+CPU
++ * is mapped to @hctx.
++ *
++ * Return: true if an online housekeeping CPU is mapped to @hctx, false
++ * otherwise.
++ */
++static bool blk_mq_hctx_has_online_hk_cpu(struct blk_mq_hw_ctx *hctx)
++{
++=09const struct cpumask *hk_mask =3D
++=09=09housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
++=09int cpu;
++
++=09for_each_cpu_and(cpu, cpu_online_mask, hk_mask) {
++=09=09if (blk_mq_cpu_mapped_to_hctx(cpu, hctx))
++=09=09=09return true;
++=09}
++
++=09return false;
++}
++
+ static int blk_mq_hctx_notify_online(unsigned int cpu, struct hlist_node *=
+node)
+ {
+ =09struct blk_mq_hw_ctx *hctx =3D hlist_entry_safe(node,
+ =09=09=09struct blk_mq_hw_ctx, cpuhp_online);
+=20
+-=09if (blk_mq_cpu_mapped_to_hctx(cpu, hctx))
+-=09=09clear_bit(BLK_MQ_S_INACTIVE, &hctx->state);
++=09if (!blk_mq_cpu_mapped_to_hctx(cpu, hctx))
++=09=09return 0;
++
++=09if (housekeeping_enabled(HK_TYPE_MANAGED_IRQ) &&
++=09    !cpumask_test_cpu(cpu, housekeeping_cpumask(HK_TYPE_MANAGED_IRQ))) =
+{
++=09=09if (cpuhp_tasks_frozen || system_state > SYSTEM_RUNNING)
++=09=09=09return 0;
++
++=09=09if (!blk_mq_hctx_has_online_hk_cpu(hctx)) {
++=09=09=09pr_warn("blk-mq: cannot online isolated CPU %u: hctx%u has no onl=
+ine housekeeping CPU\n",
++=09=09=09=09cpu, hctx->queue_num);
++=09=09=09return -EINVAL;
++=09=09}
++=09=09return 0;
++=09}
++
++=09clear_bit(BLK_MQ_S_INACTIVE, &hctx->state);
+ =09return 0;
+ }
+=20
 --=20
 2.55.0
 
