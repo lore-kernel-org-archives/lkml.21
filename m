@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042379;
-	b=gocx84PHyVvXfi7gtSOb8wjeFag8odiOpko7iMgLC0cgOiuHPqr5CGkhW++xfyxRJK+b
-	 hMunFeI/2qqkT1mfAEEnDkRg86V/iH3rqTHocjcs2xOvFfir8/QYFYtQ7YgOMXNJRKqCt
-	 5B7Sdct6lN9X3YGYAoffuamNjm2nnwIVh+HaRu13NmD/49nRrOt3tFNUUyykpOjBcxJvT
-	 +RLNEfAMZ2GXFO+sS3u1T97H1eqw7cftd8btLTVXA6XBFv+mesTzY7x35QLfAlI5UkjSQ
-	 fpAykT5zSXYJdnDRHEOLHzPAjumaMcCV57j3OpWEicV+434P85HQs6WfjjGZ8BtG5Tw==
+	t=1796042388;
+	b=3XZ4F5cfoFReWGF/pfo1C5qjUgtNju7oKrTX4+1zVN9Bfuex0rev/dXe4tpPRulPntZC
+	 o/jEipH/LmmggxpA77puGWyIpOyPuPDJByoKMB1HylPyzKz6f2xZupe2cpa4aMWkUwS8e
+	 u/qVgJO4dy9aQwxOMiA/3DAYaAOIz0cwdJx1eMQTwz2TB9ysRKlRd9NxXlNkwr1gffAi7
+	 soUH9wOp0RboKxDw1BGaZlrp37LLGfvoWzwr+5zgOAvHenfDQfBETL6Hc71/bPQiUE7Yc
+	 Y7EKD2gwHbVYQClOMOwOT+Zct/2Antgf6gdaNaMhIUAiF4Mjp0qGGVyBi0UJXHFQwSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042379;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=o1iSAkNUrN+lAbUI595/9rnDoFg+bUvVui5+Bgeioa8=;
-	b=BKsRe7Jg7Tw5JZb0Zx+aLogyUnKRHiacy3WBKmB9ets2PDw5DSWJOve8CIZZJ3Z1e5JS
-	 QYCkChvrf9o+vCYO+FCB68b9HYU/lQPSgTaGVsxU0V846tv6kwzLbQX7aI4ZZK6wLUfzO
-	 c1K5a7oJJxaGEgH+1wDaYxvoKzVERBM5zc4etWsRelvAQeauHpks/6+b5Uqm0Uzv0/eiv
-	 3yMAahkVs0pg0Q1LiBghfrR7iI52F9vOdPF0103dYozBLPyiuAITfONvVtp6VWo/EK/rO
-	 CwNn1KaHdpJXg5KZi3l4Nsl9TIa/YdCfoR+RBFdQe+GxvWdP4gmF0yUOGzCIFmNvyCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042388;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-SRS-Rewrite;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
+	b=OsiJb1EXy8vfKfk5dMJXmGwMgkz1iaTKSCEN8VM3xQFI+mbmw+SqRNtFY96ADiRBrfYz
+	 GEMhMHQZcIEJ0z50qhs2TdW4+6WzdhQtmo3MKxB+h7cufR5XXJRNaK9HbfpI8uwvvs8xy
+	 OHfVFI9nSg9ujwGvaJb28NC7ET+x/TJPrNNI1J5u0YY0sJMEOM71eVkmZpatXfrMiZqSG
+	 KXfPHJDzyA5oWRNJ6V/q9hltPvaW4uZ7O9mWgcLZtvJWqt0Ua9jOH46Xfqkk/GWmSh0i/
+	 UMSAntu12MLUQ5F2cF+OOVH9BWYBmkWqWQaLXhSYZpqJ1E083AVwPqEk/FZC6RRRP2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dJkp9nQI;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=infradead.org;
+	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnHBwWRc;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A59606A31C;
-	Mon, 30 Nov 2026 12:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A59606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18D1606A31C;
+	Mon, 30 Nov 2026 12:39:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18D1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dJkp9nQI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=o1
-	iSAkNUrN+lAbUI595/9rnDoFg+bUvVui5+Bgeioa8=; b=dJkp9nQISO/hKEKNfE
-	9Y/RlCiL6gRFtesD8M80NKV7D9lg5nwkxQnkEIQ+vLzaNSe6Y+h/BWBR0Dxb00Ao
-	nzmJBzsEya/3Aqp8aaV8VnlZl3DVtBcVr0bXJi303DRkyzR0VsTDnIDkp+CliTcv
-	Qg2bX4ICo0mRe6hoS+CJak+4w=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgDHfx5hbg1rw1EhIg--.35082S2;
-	Mon, 30 Nov 2026 20:38:58 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: jic23@kernel.org
-Cc: dlechner@baylibre.com,
-	nuno.sa@analog.com,
-	andy@kernel.org,
-	songqiang1304521@gmail.com,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] iio: proximity: vl53l0x: select triggered buffer support
-Date: Mon, 30 Nov 2026 20:38:55 +0800
-Message-ID: <20261130123855.73520-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnHBwWRc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=; b=nnHBwWRcECK/XAjLQDOe77+gCB
+	d11x1aQUk8xtHLyC/kPBK0ZYcRh89OJPGLkN4WTnCZKyVQ/Cc0XJMAfH17DTT4/+8aQ//rRHbWcQN
+	tyzB84LmkB8HLt07WBEVNIAtjxWT0zkAqiQUBpZhErtwBUdiOEJ1k+j/0Vr+HJ770LFMdzSiRuR5q
+	flnD8pdkCAr7LHDN6MFazVJvUrfnS34bf8KGBIM9Ft0Jknp0yVltGtNeRDJzooR7ZDEi94jBRQNS5
+	WpiZjwduuD1ZN5riQ5RB7+vHsvXqEyvUMnbsgYDi3ug5OnF9CFfhxlv15fr5mxIQvy2uOBdB6LnFu
+	qAJ3N8aQ==;
+Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xY0fY-00000004W6X-3Mw5;
+	Mon, 30 Nov 2026 12:39:44 +0000
+Date: Mon, 30 Nov 2026 04:39:44 -0800
+From: Christoph Hellwig <hch@infradead.org>
+To: zhangshida2026@163.com
+Cc: Carlos Maiolino <cem@kernel.org>,
+	"Darrick J . Wong" <djwong@kernel.org>, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Shida Zhang <zhangshida@kylinos.cn>
+Subject: Re: [PATCH v2 1/2] xfs: factor out a xfs_getfsmap_del_cursors helper
+Message-ID: <aw1ukE9nW0whLRQW@infradead.org>
+References: <20261123075048.3658960-1-zhangshida@kylinos.cn>
+ <20261126013009.533557-1-zhangshida2026@163.com>
+ <20261126013009.533557-2-zhangshida2026@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,46 +66,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgDHfx5hbg1rw1EhIg--.35082S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF17AFyfWw1rJw1ruw48WFg_yoW8Gr1rpa
-	90k345Jwnrur4Fyr47A3WruFyfu3sxJ3yj9F48J3s8Z3yYvFy29wn5tw43Wa4DArs7Gryj
-	qr48Way0kF48AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0z_byZ-UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QLRmmsNbmJn2AAA3x
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126013009.533557-2-zhangshida2026@163.com>
+X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
 
-The VL53L0X interrupt and continuous-mode paths register and poll an
-IIO trigger and set up a triggered buffer. VL53L0X_I2C does not
-select those facilities, so enabling this driver without another IIO
-buffer consumer can leave the trigger types and interfaces
-unavailable during compilation.
+Looks good:
 
-Select IIO_BUFFER and IIO_TRIGGERED_BUFFER to provide the complete
-buffer and trigger infrastructure used by the driver.
-
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 762186c6e7b1 ("iio: proximity: vl53l0x-i2c: Added continuous mode support")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
-
- drivers/iio/proximity/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/iio/proximity/Kconfig b/drivers/iio/proximity/Kconfig
-index bb77fad..0793a53 100644
---- a/drivers/iio/proximity/Kconfig
-+++ b/drivers/iio/proximity/Kconfig
-@@ -236,6 +236,8 @@ config VCNL3020
- config VL53L0X_I2C
- 	tristate "STMicroelectronics VL53L0X ToF ranger sensor (I2C)"
- 	depends on I2C
-+	select IIO_BUFFER
-+	select IIO_TRIGGERED_BUFFER
- 	help
- 	  Say Y here to build a driver for STMicroelectronics VL53L0X
- 	  ToF ranger sensors with i2c interface.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+Reviewed-by: Christoph Hellwig <hch@lst.de>
