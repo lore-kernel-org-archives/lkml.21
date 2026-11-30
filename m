@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796037728;
-	b=JThGJjs03vdR3y76Kvm75cPVcjX9ZoF6H8o3XRMmw0/OLvrT0df0T8vb3Nr5VzW51LWL
-	 oJOwb2qBXI238i10ai/dgz45vEneH/h93NUStiSWAEFZWDVi+U9rv1gMdD5yeQ44zYj06
-	 17bjcc+sFQYrIA7fMmcnRae71N34/Yp7AfVoT0MNrF0Znv5PkBUOjwPGeRMPkwiUIBdZ8
-	 OPHLDV4dnxYE9Tlu61ctJLhBeGpRm6H8gaXFDG9DmAJjdZYfd1KBpe2jqL/Y4jk2jHpwE
-	 2aGAMZVCKMfFhufkSMO3sPlx5JzNZIx6lBEnSAN7yhYCP/bObvgJsDHI0qrBdjSTMBQ==
+	t=1796037729;
+	b=eN6wN1H+Ymf1D96ab3cRXxa2csiarijrezF0gJzGEoj4vPYOAVVVMpp8UH9xFUVpVLxp
+	 aUtTGH6DQAkmB0Bwjvjd9OR/rR21VzOGbAxxAXp49oeefLzHlsZ1FFEVgviTCtrm1PTu/
+	 W2XCxOTCtXcSFdQN7OZJiWos3yuSRmlmC8p/W3OaPEeoRHiqJfMspqW9iBTFBGUS9SaSj
+	 xHDqcCGdIsUUO5Vo6/Vey7lgbuU+Uf2jmntZIbkbuHcUBfQv2+qKhk2NYZIIufyMC6Jjj
+	 CVb6XCiBvb224CSrKLriwnqwTXniOqH3WZfIwf9y4hfhjl9VACIRGf/iBT+7Tnz97cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037728;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Kk8OeprNegg++zdMhi0c9O16nNE6Bs8hq0vVZOH3Fx8=;
-	b=HM8Ys2UKoSN/jmI3v/Alc0p8IGSIvLlbNIjAWQmGVuUX1dYAeZOzM9MpuYiO+U56xRkJ
-	 ce7xQk3KRPSNlH0ZXfMfRB0omcEun5kt4enF7K9BAuaGPwpVnRtbJQNcvNpeGmsqglYtA
-	 vITMN8RdUCYEQhHQNkJKDd70SZTLtN5/EEnjFSKECtAeRB0XKxtNafxcez8d9UsTbNxNU
-	 iq+uOZEvQ2myMpXo2U6pRu/9Le24fRP3hWPgWWLUO9E/At0TnyPUSXYoqyb3vKCBapvqc
-	 WLefszOIctvYGQBSVQ6QniGIcATpIdDfa/WesRvWYQX50cQ7I3JYTo28hMHHliNwcyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1KE6EFvuc0uTwHVx4pU6CsfiClzeAkR5pLWXsi1CKqE=;
+	b=juuFxagVdF2X2sgsaLeb7DeCzGYSQj44m3pU+Iy4wBFlqlBHVGJcC8D/qe/4LZjO+mg6
+	 O3tcsp8JVOkJMAT6ehQx3KiUnJtPFBs8mwEDnv1DrsLLOkbTdPYvPTygdtP2hXN0CwB9r
+	 usrRe+rBqKZrbH5ycM1nFR+tU5PtXDih40nJjdgo5o+z4WV6MjGPhfS5EIQBpmvHwie/9
+	 qbjNjAqLm5VwMS+OZ7cNe1BVbmoiQfcdefxMbDSZvJsTU+LVeHM8007T+yzH4mBU/M924
+	 Shn7jB5GG0dhatfOx6fY8lGldy+sCibnzPEpp7sGQVdkhrYdQKxl39VYEzaVCSoSaOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X54iGbuT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46E0B606A31C;
-	Mon, 30 Nov 2026 11:22:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E0B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FgTROfW8;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C68E606A32D
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:22:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C68E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X54iGbuT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BB1AD1570;
-	Mon, 30 Nov 2026 03:22:04 -0800 (PST)
-Received: from [10.2.212.8] (e134344.arm.com [10.2.212.8])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8DFC03F86F;
-	Mon, 30 Nov 2026 03:22:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796037727; bh=Avw1C5I1RNIiemuyfRPtBk21BwOX2dvBBC/LN9XzEYc=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=X54iGbuT66MroN8qA6Gq5z8OuD9Nu2Cpx0ykoynumuKlESDlBQsMZx5G2o5lHPWxu
-	 osKvf5NU9NF6dsFmkmUD/FySD/gwUDh0n+N6BrD4TMQQErAN90o5DZ+Ptpvkp2Oo8E
-	 PYiZsJmVhbB9QptMd3A5QxruCVVMwLHlqtpVLFqE=
-Message-ID: <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
-Date: Mon, 30 Nov 2026 11:22:03 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FgTROfW8
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-49412eb1474so6883532f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 03:22:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796037727; x=1796642527; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1KE6EFvuc0uTwHVx4pU6CsfiClzeAkR5pLWXsi1CKqE=;
+        b=FgTROfW8Uu38apJga2Cunht+RzqcFZoPtFk9bIACSD9A+tY2RZHeh9t5fITyNVn8GX
+         83geCEEV1EEYa+pkjURjDP0Mol+jAuf5vADKWoxfPKKuQJZXilONFGLktKw87XNmelmB
+         e52aVbpYZSZ2OV2COGDxJM0uSDZ4ZyPmX09R3KxiRj0xtThGOKrnpU9WWPNg3UheSJnj
+         GZajdSsJx72QakelYm/Xdkj2brIVY1HOpeYHApa6pq/+m081Opb4Jvhj7XG1sGpV882P
+         A/GFdPQ2dbOdBFXY7Uq2Ynq1PqCFIAT9y4EdxtmGSqbkTSdpK2cjyMP+xdj6zz7MdO5m
+         i8fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796037727; x=1796642527;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1KE6EFvuc0uTwHVx4pU6CsfiClzeAkR5pLWXsi1CKqE=;
+        b=mAq+RXVYC6zsCAkaOt6TWkz3bR6nrp8zwd/o8YB55B643u373cJWwk8l9+s3L2GNwP
+         snGA3GptNPRQ6t5MjAhmVFhN+OKXFotpel2k3ZggAix003ms0pEkMfz1VeStzx0FxhkL
+         ltXi1jk9IrziTqTFEyigQoruMpsBPvbfPnwC3fy0Ap+weiLyPyuIxv2FUZsoKVbmZ4AR
+         xjwqbUZdzBfMr8RPHru9RMolZV0pv5BqJC3spCAxHIq9tLZqhi8Aoe/HPshyU7isVDA3
+         wByMmA1FSac+EDh0Wz6tnb0wyKZjmAeJvGB2msuRdKi54Eu92l06cyMT+2+H6j3q7G39
+         5SLw==
+X-Forwarded-Encrypted: i=1; AL+hErGqgAdZhGnE+TdndLOfYqaTbJtx2m0LPROaPgFiKWqcGy0L8Fp6BlPlwHBsiOfGSdrO0tAN/wjpxH/BxUo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jpdw4sQOC4karGqVx4oirw38ft0hcqvUuNvRNZb45bflmUF+i
+	7RgCD+klUYvcDlb8RLhQL/Cqh/AbTaaiBXo+feqD75LdufGUv8pnwYE6olzzAE3IftQ=
+X-Gm-Gg: AZFdTZcWdueEAzhALkbs1R7sbLT4wjlmQJ9xxaZQ4pP3eRM8QUP1o03kZhvraoAQKnl
+	6uVdvEPBoLr2xX5FeAwemUb03iXHpW3Bx/V/SuzK6L+rZHdrFijvpngAB1eFfvmeQlFlpmmMefe
+	6xZkLB1I/MTJzOM56r/Djl9fLWdR52fCXulDcbu+9sLb7GgRr+vHvMHKt7kHOAmvoEfxxDzhGls
+	micoJJOmxS9dNqN0pMFv7YuToPDv93yFsiEo2KEd71Vt57dx83ZGGVGT6MacvilMy2+2f0s2XQU
+	QY/RpepgX58Vq0HK2C1o8ZA7+bH/N/RqjsVsyYZlOL8xQqeoVY2w4NHC6RGDHEg1Lg+b8m1qCSX
+	jezb3Epmk6m41CwLdOzeuleA1Tw2trUNMGN0X/jln1iU5CeUolZQVqZZqNoUqPGaUqJW4y2GBTq
+	1huKoDfhv2RUubAVnG+s0/nkkcpm+RLR6+93QxanQAbm7MJI/ILzPUMhYCV2HmmiRYTYK7pk80m
+	4gOpCTg+k0MstqnINuamzcyjKwafwkvG6HhN63PHxCAeeKW/2EzHq85LNAOx+dirlD7lyOerNu0
+	3elfJvzAjUnmIR1xiMUOTQXs20zOo0U8jg==
+X-Received: by 2002:a05:6000:2602:b0:48d:f470:6b3e with SMTP id ffacd0b85a97d-4abb3b42d6amr64477268f8f.13.1796037727416;
+        Mon, 30 Nov 2026 03:22:07 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm67591479f8f.39.2026.11.30.03.22.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 03:22:07 -0800 (PST)
+Message-ID: <31d251e4-47d9-41ea-9e67-b75f38fa8ac7@linaro.org>
+Date: Mon, 30 Nov 2026 11:22:06 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,196 +93,65 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/13] resctrl: Introduce a framework for logical
- control IDs
-To: Jinjie Ruan <ruanjinjie@huawei.com>, Yunhui Cui
- <cuiyunhui@bytedance.com>, tony.luck@intel.com, reinette.chatre@intel.com,
- Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com,
- linux-doc@vger.kernel.org
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
+Subject: Re: [PATCH v2 00/10] perf jevents: Block-indexed string compression
+ and default JEVENTS_ARCH=all
+To: Ian Rogers <irogers@google.com>
+Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>
+References: <20261116070038.2968725-1-irogers@google.com>
 Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261116070038.2968725-1-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Jinjie, Yunhui,
 
-On 30/11/2026 06:15, Jinjie Ruan wrote:
+
+On 16/11/2026 07:00, Ian Rogers wrote:
+> Compiled-in PMU event and metric tables (pmu-events-in.o) currently
+> store ~6.9 MiB of uncompressed string data in .rodata on x86 alone,
+> causing JEVENTS_ARCH to default to $(SRCARCH) rather than all and
+> preventing out-of-the-box cross-architecture perf.data event/metric
+> resolution unless explicitly built with JEVENTS_ARCH=all.
 > 
+> Compressing big_c_string as a single whole-table stream would force perf
+> to allocate and decompress megabytes of unused CPU models' strings on
+> startup just to resolve a single event, whereas compressing individual
+> short strings suffers from poor compression ratios and per-string
+> framing overhead.
 > 
-> 在 2026/11/30 10:29, Yunhui Cui 写道:
->> Some resource controllers can accept a wider request-ID namespace than
->> the number of configuration entries they provide. Arm MPAM PARTID
->> narrowing is one example: requests carry a PARTID, while an MSC maps it
->> to a smaller internal PARTID table. A future RISC-V CBQRI backend is
+> Instead, this series introduces "block-indexed string compression":
+> sorted, suffix-folded event and metric byte records are packed into
+> ~8 KiB blocks without splitting records across block boundaries, each
+> block is compressed independently (sharing a single preset or trained
+> dictionary across blocks so ~8 KiB blocks retain high compression
+> ratios), and every uint32_t string offset is encoded as
+> (block_id << 16) | sub_offset. An ~8 KiB target block size sits at the
+> knee of the compression vs. random-access curve (smaller 1-4 KiB blocks
+> pay 22-128% more .rodata for per-block entropy headers and index
+> entries, while larger 16-64 KiB blocks yield <15% extra savings at 2-8x
+> higher decompression and page-fault cost per binary-search probe). At
+> runtime, pmu_events__get_string() uses a lock-free atomic block pointer
+> cache to decompress only the touched ~8 KiB blocks on demand, leaving
+> untouched CPU models' and non-host architectures' blocks compressed in
+> .rodata at zero runtime CPU or heap cost.
 > 
-> We have been working on narrow partid  for a long time. Could you please
-> drop the patches related to MPAM narrow partid?
-> > Link:
-> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-
-As I see it, there are 3 different options for the use of PARTID narrowing:
-
-Static mapping.
-
-A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID narrowing series [1], is the latest
-posting on this. This is an internal mechanism to the MPAM driver to provide more RMIDs to resctrl.
-The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLOSID. This works, without
-altering the user interface, resctrl itself or the interface between resctrl and the MPAM driver.
-James also has a prototype branch [2] which has some known problems but demonstrates that only the
-MPAM driver needs to change.
-
-At components without PARTID narrowing non-aliasing controls have to be hidden, e.g. any MIN or MAX
-controls. The number of controls needs to be sanitized to the smallest number of intPARTID in any MSC.
-
-The static mapping is useful for existing systems without many PMG in hardware and that don't have
-important non-aliasing controls on the MSC without PARTID narrowing. If monitors just match on PMG
-rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then the static mapping doesn't give
-us anything over the default MPAM driver policy of a 1-1 static mapping.
-
-Dynamic mapping.
-
-A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses (reqPARTID, PMG) for RMID and
-intPARTID for CLOSID but it changes the mapping at monitor group creation to allow more flexible
-placement of monitor groups.
-
-This was prototyped here [3]. Similar to the static mapping in that it provides PMG constrained
-MPAMv1 systems a way of having more monitor groups. resctrl would need to have an arch hook to call
-into the architecture on monitor group creating so that the MPAM driver can create the mapping.
-Similar to the static mapping, the non-aliasing controls at MSC without narrowing must be hidden,
-the same intPARTID sanitization is needed and is only relevant for MPAMv1.
-
-User-controlled mapping.
-
-The MPAM driver uses reqPARTID for CLOSID and lets resctrl control the mapping.
-
-To make full use of MPAM PARTID narrowing the mapping of the request control ID (reqPARTID) to the
-internal control configuration (intPARTID) would need to be made visible to the user. For each
-resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of internal configuration, e.g. for L2:
-red, green, yellow and for L3: owl, robin, nightingale and for MB_NODE: wolf, dog, fox... The
-internal configuration would determine the actual hardware values, e.g. red could be the cache
-bitmap L2=0xff00. And in the schemata file you would specify the internal configurations, e.g.
-L2:0=red;1=blue
-L3:0=owl;1=nightingale
-MB_NODE:32=wolf;64=fox
-
-*L3 and MB will need the same mapping if they are backed by the same MPAM class.
-
-With a user-controlled mapping there is no need to sanitize to the smallest number of intPARTID as
-each resource/mpam component can have a separate mapping. This allows having a heteregeneous number
-of controls at different points int the system. Non-aliasing controls, on MSC without PARTID
-narrowing, don't need to be hidden.
-
-The user-controlled mapping still makes sense when RMID is not scoped to CLOSID and so the only one
-of these proposals than is potentially useful across architectures. It is however a big change to
-the resctrl interface and would need some good justification.
-
-From an MPAM driver point of view the static mapping makes sense to concentrate on first. Any
-changes here can be fully within the MPAM driver. After this we can consider whether a dynamic
-mapping would be useful or if a user-controlled option supersedes this. The MPAM policy for when we
-make use of the static mapping and if we need any flags will need to be carefully considered so that
-we don't make future options harder.
-
-Yunhui, does your series fall into one of these categories? I haven't looked in any detail but it
-looks to me to be a constrained version of the user controlled mapping. What's are the motivating
-usecases for this series?
-
-[1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@huawei.com/
-(Same link as in Jinjie's message)
-[2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/log/?h=mpam/narrowing/v0
-[3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@huawei.com/
-
-Thanks,
-
-Ben
-
+> The series starts with a standalone BigCString raw-byte fix for
+> describe_metricgroup() binary-search ordering, prepares the string and
+> PMU table layout, adds the zlib, lzma, and zstd block compression
+> backends, and switches the default JEVENTS_ARCH to all:
 > 
-> 
->> expected to need a similar mapping from request RCIDs to controller-local
->> entries. Resctrl currently uses one ID both to identify a control group
->> and to select its hardware entry, so the smallest table limits the number
->> of groups exposed to user space.
->>
->> The framework uses a logical control ID in generic resctrl while each
->> architecture selects a hardware entry according to its own model:
->>
->>                          generic resctrl
->>                         logical control ID
->>                                 |
->>              +------------------+------------------+
->>              |                  |                  |
->>             x86             arm64 MPAM       RISC-V CBQRI
->>         direct index        MSC mapping     mapping (proposed)
->>              |                  |                  |
->>        hardware entry     internal PARTID    controller entry
->>
->> Without controller-local request-ID mapping, the same request ID directly
->> indexes every controller. If g1 configures only A and g2 only B, g1
->> cannot select its private entry in A and B's root entry while g2 makes
->> the opposite selection. Each group therefore consumes an entry in both
->> controllers. Controller-local mapping makes these selections independent,
->> so A needs entries only for the root group and g1 while B needs only the
->> root group and g2.
->>
->> This series gives control groups logical IDs. A new group initially
->> selects the root policy and consumes no private entry on a narrowing
->> controller. Its first explicit policy write allocates and programs an
->> entry only on the affected controllers, then publishes the
->> request-to-internal ID mapping. Controllers that have not been configured
->> continue to follow the root policy. A same-value write still creates a
->> private policy, so a later root update does not change it.
->>
->> Entry reservation is completed before a multi-controller policy update
->> and mapping changes are published only after the entries are programmed.
->> Group removal maps requests back to the root entry before an internal
->> entry or logical ID can be reused. CDP keeps separate data and code root
->> entries so the default policies remain distinct.
->>
->> Identity-mapped architectures retain their current behavior, and I/O
->> allocation continues to address a hardware entry directly. The generic
->> framework supports both direct-index and mapped controllers. The RISC-V
->> backend itself is outside this series.
->>
->> Base: next-20261127
->>
->> Yunhui Cui (13):
->>   resctrl: Introduce interfaces for logical control IDs
->>   resctrl: Add prepare, commit and abort hooks for control updates
->>   resctrl: Add a release hook before logical control ID reuse
->>   arm_mpam: Record PARTID narrowing capacity per MSC
->>   arm_mpam: Select PARTID narrowing per component
->>   arm_mpam: Add an internal PARTID allocator
->>   arm_mpam: Add request-to-internal PARTID mapping
->>   arm_mpam: Apply PARTID narrowing to resctrl control groups
->>   arm_mpam: Separate request and internal PARTID limits
->>   arm_mpam: Map CDP data and code defaults separately
->>   arm_mpam: Add kunit tests for PARTID narrowing
->>   selftests/resctrl: Add a test for control ID allocation and reuse
->>   docs/resctrl: Document logical control IDs and hardware entries
->>
->>  Documentation/filesystems/resctrl.rst         |  88 ++
->>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
->>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++++++-
->>  drivers/resctrl/mpam_internal.h               |  25 +-
->>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
->>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
->>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
->>  fs/resctrl/ctrlmondata.c                      |  28 +-
->>  fs/resctrl/rdtgroup.c                         |  18 +-
->>  include/linux/resctrl.h                       |  17 +-
->>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
->>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
->>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
->>  13 files changed, 2470 insertions(+), 62 deletions(-)
->>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
->>
-> 
+Compiling all events makes a stripped binary 6% bigger on Arm with zstd, 
+but I think it's worth it for easier testing of modifications to the 
+event generation scripts.
+
+Before: 5.8MB
+After:  6.2MB
+
+After with JEVENTS_ARCH=arm64: 5.2MB
+
+Reviewed-by: James Clark <james.clark@linaro.org>
 
