@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046247;
-	b=01Bf28SzScaxG09s1jVRRKeuMEw4VxHoPcNyqxV5mdJdQ97z+Lm1pX9uOKRwloDvSFjy
-	 ztIvZQ+lM24pXx1BCymuzamIzQ1/8SJ5Hd0ZY+xBZteHPu0swe3vn12EDJnTncJeaDmk8
-	 /bMHGM8LEW2mPMMbzGSLx/zar3EnaNfy3wKpk/dOQ9HR6yCYugDhER8W4hIUu+ZrAiiEG
-	 P+CEGiO2j8MZr1V//l/i2uvi7HB4XFvR29z6doLQgvSYMMi/VEP7PeigPbElU87DGJrZz
-	 kUlX6j7yJevLGWle54TmESSqkV1oHSZbGT16iAAlsJZQ5J70cmNlBI7zi0aeYHF+4Dw==
+	t=1796046250;
+	b=oL9oZYikeAmuceyhgcjz9DYzxWT50IDdTfOjEXwvrD9UQ8RJBKXH3EisF5FW0N+09ZI7
+	 cW7AWxWQ/ix60FFO1bGMystswcg6AzZarPo7t6FRoo0IA1T+AZjt/JIPk/TEonuSAb9xD
+	 CaOVVFNxn1gg5J8xbwWI3YuRT3mDoWtJbqeyoZJ3nfYmyS9yLTt9vlJJcBxD8j5GZZ+VB
+	 efIktXQt+pBPPHkX5oJ+BavtY7llmGZ3ZNdkVao4/4S4XihE4nV04NQezkLDVttLDQQ6B
+	 GAyJ6N0MJk6r588waU+lrletoF1nK+1gkCEnK2KY/PAYpaPtU2aQoD20BVinz2f93wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046247;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=0yFjaQG0ljcTbJvj44/XzUNTZm1ZinE3nuAy7aSlKdo=;
-	b=ObJYLCMffvn0/rG6DJoRxawhJyj2p+HgZTokQXxXxoIES1amNtw96igsJJ6F8mU70LMl
-	 NrMhTtwTDpRK3TEjXCpZO++mCDLt/d+zq3S9UjuiseajdxftkxS6NnU0WRdbfDTr4VpqA
-	 aEd+qltZYIrSbAiPpbx6u7gAaRSZIb/t+B7SBCwbmQ4ml0sM1IxDGol8/kIPXJ0QiyM86
-	 WK1neP35gY0hmeku3cdu5g3b7tQfuTFlbmx2msGswytNlan1jKrgRO0vBYXqHhtmFmEvf
-	 fLJbK7F+QO8x92M00mLti0BwyxvLOvtdEa93zlo6084KPS2Mz3aqAPAiae7lEb0R2Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046250;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=zRIcG1mzGzwoR01F8mrxU/WoS6PcLjmcfpEjbCN7PCg=;
+	b=XV+Aciwb/51BCk6t6eLQm1GLGPR/pitOKlLAKmP3i0l//kmDEEMBqzPCDPa9XKpXNL25
+	 0/GM4ekK1lXyQFs4pJQINYxRySQKWhYpGtOceKOyRN6Wz2hhnfJjhehh3sC8X0qi9DA9E
+	 aALbGBWdxvLfBf9thgdbMNXQrAMI8SeC/hHAAD06bPiZzl9hKBt7LXnVolWkleeirpkRL
+	 9uJNOf0cvqHrsJcacmcNu8kYkX/uHtKIXsrEFzxtW123YiW9QHDnxzqqSvd9QX+x2UOk8
+	 ncaisx38BqHYb48Vb4g5kYEFdJdU+Dq8v6SY7n2CMTW3vHOriprmduKLpRzHFykksdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WK3csnGx;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W6EFVjqu;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F692606A325;
-	Mon, 30 Nov 2026 13:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F692606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93CF606A334;
+	Mon, 30 Nov 2026 13:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93CF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=WK3csnGx
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 438474B0;
-	Mon, 30 Nov 2026 14:41:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796046088;
-	bh=kra3RosJp6zdjR4MBuHILu0aRfCBBW1SY7iXj0PFbzA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WK3csnGxfC4hNTom0uqt5y3Rmkm7j+8gUbDnJbpoXZYDgFtEg8Qa71Yea90lIx2bN
-	 +3oM96Q12fa3lyW2Sxcbpz596+MIi/+23q9POB1astDaRi7b+rCUa1o4Pix9uHZUAR
-	 mHLqVH18boI4aBWAsP7qsVlgMpwe/n29WumVCGRI=
-Date: Mon, 30 Nov 2026 22:43:59 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	linux-media@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v5 05/11] media: imx8-isi: Apply RAW output format
- workaround at runtime
-Message-ID: <20261130134359.GE24781@killaraus.ideasonboard.com>
-References: <20261116-isi_imx952-v5-0-46de1d24efd4@oss.nxp.com>
- <20261116-isi_imx952-v5-5-46de1d24efd4@oss.nxp.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=W6EFVjqu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zR
+	IcG1mzGzwoR01F8mrxU/WoS6PcLjmcfpEjbCN7PCg=; b=W6EFVjquUouLnebFhA
+	7bYe1D7ISQawdAgNtZshuksUoa1ch9JzuXsXm2VelsA5cYeAhx+02lb/CwF/OH9x
+	xTO0WokdC2cNRti9F1siCuMO/X59yPA9YFl6/VnpYoU5gRhjuoWonBvjk/Zujmd4
+	BtAA3b7XCO3zS2LDZkyAA5Egg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3H656fQ1rl6KSKw--.9880S2;
+	Mon, 30 Nov 2026 21:43:22 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] lockd: serialize server host->h_rpcclnt across rebind, async submit, and shutdown
+Date: Mon, 30 Nov 2026 21:43:20 +0800
+Message-ID: <20261130134320.1412254-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,205 +67,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261116-isi_imx952-v5-5-46de1d24efd4@oss.nxp.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3H656fQ1rl6KSKw--.9880S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GF1UZF15Jr4kAF4Utry8Grg_yoW3Gw17pr
+	9ayFsIkrnaqr4UX3y7tF45ZF4fKwn5Ca1UGa4kG3W3uFs7Gr4aqr1q9FWUuF1rCr47GFn0
+	gF15Wa1Ykry7Aw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSCJQUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rub62sNfXsESgAA3o
 
-Hi Zhou,
+lockd_down() -> lockd_down_net() calls nlm_shutdown_hosts_net(net) while
+the lockd kthread is still running. nlm_shutdown_hosts_net() shuts down
+and clears host->h_rpcclnt without holding host->h_mutex, racing with
+server-side callers:
+- nlmsvc_grant_blocked() calls nlm_rebind_host() without h_mutex, passing
+  a freed or cleared h_rpcclnt to rpc_force_rebind().
+- __nlm_async_call() drops h_mutex inside nlm_bind_host() before reading
+  clnt->cl_procinfo and calling rpc_run_task(), allowing a concurrent
+  shutdown to free clnt or allowing a new async task to be queued after
+  rpc_shutdown_client() has already drained cl_tasks.
 
-On Mon, Nov 16, 2026 at 11:28:23AM +0800, Guoniu Zhou wrote:
-> Refactor the RAW format handling by storing the actual hardware output
-> format (RAW10/RAW12) in the format table instead of the workaround value
+Add bool h_shutdown to struct nlm_host (initialized in nlm_alloc_host(),
+set under h_mutex in nlm_shutdown_hosts_net() while detaching h_rpcclnt
+before rpc_shutdown_client(), and cleared by nlm_reopen_hosts_net() in
+lockd_up_net() before opening new sockets so any surviving cached host
+can bind again after a service restart in the same netns). Factor out
+nlm_bind_host_locked() so __nlm_async_call() pins the server host and
+holds host->h_mutex across nlm_bind_host_locked() and the non-blocking
+async rpc_run_task() call, guaranteeing rpc_shutdown_client() sees and
+drains every submitted task. Also serialize nlm_rebind_host() in
+nlmsvc_grant_blocked() with h_mutex.
 
-It's not a workaround, it's just the correct way for all platforms
-supported so far to produce the RAW10/12/14 formats that V4L2 expect.
+Found by LLM-assisted static analysis; the original rebind/shutdown race
+was reproduced in QEMU+KASAN (slab-use-after-free in rpc_force_rebind())
+and v2 was compile-tested on x86_64.
 
-> RAW16. The RAW16 workaround is now applied at runtime in
-> mxc_isi_channel_set_output_format() via the new isi_out_raw_shifted()
-> helper in imx8-isi-regs.h.
-> 
-> This makes the format table accurately reflect the real hardware
-> capability.
+Fixes: 3b64739fb928 ("Lockd: shutdown NLM hosts in network namespace context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2 (addressing Sashiko AI review findings):
+- Do not skip host->h_shutdown entries in nlmsvc_lookup_host(), avoiding
+  allocating duplicate leaked nlm_host/nsm_handle entries for in-flight
+  requests arriving before svc_xprt_destroy_all() completes.
+- Add nlm_reopen_hosts_net() called from lockd_up_net() under nlmsvc_mutex
+  before make_socks() so any surviving cached host has h_shutdown cleared
+  when lockd restarts in the same netns.
+- Hold host->h_mutex (with host pinned via nlm_get_host/nlmsvc_release_host)
+  across nlm_bind_host_locked() and the non-blocking async rpc_run_task()
+  for server hosts so rpc_shutdown_client() cannot return before a newly
+  bound async task is registered on clnt->cl_tasks, avoiding exporting
+  rpc_hold_client().
+- Add Fixes: 3b64739fb928 and Cc: stable@vger.kernel.org.
 
-The commit message should explain why.
+diff --git a/fs/lockd/lockd.h b/fs/lockd/lockd.h
+--- a/fs/lockd/lockd.h
++++ b/fs/lockd/lockd.h
+@@ -93,6 +93,7 @@
+ 				h_server     : 1, /* server side, not client side */
+ 				h_noresvport : 1,
+ 				h_inuse      : 1;
++	bool			h_shutdown;
+ 	wait_queue_head_t	h_gracewait;	/* wait while reclaiming */
+ 	struct rw_semaphore	h_rwsem;	/* Reboot recovery lock */
+ 	u32			h_state;	/* pseudo-state counter */
+@@ -287,10 +288,12 @@
+ 					const char *hostname,
+ 					const size_t hostname_len);
+ void		  nlmsvc_release_host(struct nlm_host *);
++struct rpc_clnt *nlm_bind_host_locked(struct nlm_host *host);
+ struct rpc_clnt * nlm_bind_host(struct nlm_host *);
+ void		  nlm_rebind_host(struct nlm_host *);
+ struct nlm_host * nlm_get_host(struct nlm_host *);
+ void		  nlm_shutdown_hosts(void);
++void		  nlm_reopen_hosts_net(struct net *net);
+ void		  nlm_shutdown_hosts_net(struct net *net);
+ void		  nlm_host_rebooted(const struct net *net,
+ 					const struct lockd_reboot *);
+diff --git a/fs/lockd/host.c b/fs/lockd/host.c
+--- a/fs/lockd/host.c
++++ b/fs/lockd/host.c
+@@ -146,6 +146,7 @@
+ 	host->h_server     = ni->server;
+ 	host->h_noresvport = ni->noresvport;
+ 	host->h_inuse      = 0;
++	host->h_shutdown   = false;
+ 	init_waitqueue_head(&host->h_gracewait);
+ 	init_rwsem(&host->h_rwsem);
+ 	host->h_state      = 0;
+@@ -453,15 +454,17 @@
+  * Create the NLM RPC client for an NLM peer
+  */
+ struct rpc_clnt *
+-nlm_bind_host(struct nlm_host *host)
++nlm_bind_host_locked(struct nlm_host *host)
+ {
+ 	struct rpc_clnt	*clnt;
+ 
++	lockdep_assert_held(&host->h_mutex);
++
+ 	dprintk("lockd: nlm_bind_host %s (%s)\n",
+ 			host->h_name, host->h_addrbuf);
+ 
+-	/* Lock host handle */
+-	mutex_lock(&host->h_mutex);
++	if (host->h_shutdown)
++		return NULL;
+ 
+ 	/* If we've already created an RPC client, check whether
+ 	 * RPC rebind is required
+@@ -512,7 +515,17 @@
+ 			clnt = NULL;
+ 		}
+ 	}
++
++	return clnt;
++}
++
++struct rpc_clnt *
++nlm_bind_host(struct nlm_host *host)
++{
++	struct rpc_clnt	*clnt;
+ 
++	mutex_lock(&host->h_mutex);
++	clnt = nlm_bind_host_locked(host);
+ 	mutex_unlock(&host->h_mutex);
+ 	return clnt;
+ }
+@@ -639,6 +652,23 @@
+ }
+ 
+ void
++nlm_reopen_hosts_net(struct net *net)
++{
++	struct hlist_head *chain;
++	struct nlm_host *host;
++
++	mutex_lock(&nlm_host_mutex);
++	for_each_host(host, chain, nlm_server_hosts) {
++		if (net && host->net != net)
++			continue;
++		mutex_lock(&host->h_mutex);
++		host->h_shutdown = false;
++		mutex_unlock(&host->h_mutex);
++	}
++	mutex_unlock(&nlm_host_mutex);
++}
++
++void
+ nlm_shutdown_hosts_net(struct net *net)
+ {
+ 	struct hlist_head *chain;
+@@ -650,13 +680,18 @@
+ 	dprintk("lockd: nuking all hosts in net %x...\n",
+ 		net ? net->ns.inum : 0);
+ 	for_each_host(host, chain, nlm_server_hosts) {
++		struct rpc_clnt *clnt;
++
+ 		if (net && host->net != net)
+ 			continue;
+ 		host->h_expires = jiffies - 1;
+-		if (host->h_rpcclnt) {
+-			rpc_shutdown_client(host->h_rpcclnt);
+-			host->h_rpcclnt = NULL;
+-		}
++		mutex_lock(&host->h_mutex);
++		host->h_shutdown = true;
++		clnt = host->h_rpcclnt;
++		host->h_rpcclnt = NULL;
++		mutex_unlock(&host->h_mutex);
++		if (clnt)
++			rpc_shutdown_client(clnt);
+ 		nlmsvc_free_host_resources(host);
+ 	}
+ 
+diff --git a/fs/lockd/svc.c b/fs/lockd/svc.c
+--- a/fs/lockd/svc.c
++++ b/fs/lockd/svc.c
+@@ -231,13 +231,17 @@
+ 	if (error)
+ 		goto err_bind;
+ 
++	nlm_reopen_hosts_net(net);
++
+ 	error = make_socks(serv, net, cred);
+ 	if (error < 0)
+-		goto err_bind;
++		goto err_socks;
+ 	set_grace_period(net);
+ 	dprintk("%s: per-net data created; net=%x\n", __func__, net->ns.inum);
+ 	return 0;
+ 
++err_socks:
++	nlm_shutdown_hosts_net(net);
+ err_bind:
+ 	ln->nlmsvc_users--;
+ 	return error;
+diff --git a/fs/lockd/clntproc.c b/fs/lockd/clntproc.c
+--- a/fs/lockd/clntproc.c
++++ b/fs/lockd/clntproc.c
+@@ -354,6 +354,27 @@
+ 	dprintk("lockd: call procedure %d on %s (async)\n",
+ 			(int)proc, host->h_name);
+ 
++	if (host->h_server) {
++		struct rpc_task *task;
++
++		nlm_get_host(host);
++		mutex_lock(&host->h_mutex);
++		clnt = nlm_bind_host_locked(host);
++		if (!clnt) {
++			mutex_unlock(&host->h_mutex);
++			nlmsvc_release_host(host);
++			goto out_err;
++		}
++		msg->rpc_proc = &clnt->cl_procinfo[proc];
++		task_setup_data.rpc_client = clnt;
++
++		/* bootstrap and kick off the async RPC call */
++		task = rpc_run_task(&task_setup_data);
++		mutex_unlock(&host->h_mutex);
++		nlmsvc_release_host(host);
++		return task;
++	}
++
+ 	/* If we have no RPC client yet, create one. */
+ 	clnt = nlm_bind_host(host);
+ 	if (clnt == NULL)
+diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
+--- a/fs/lockd/svclock.c
++++ b/fs/lockd/svclock.c
+@@ -835,7 +835,9 @@
+ 	 * Just retry the grant callback, possibly refreshing the RPC
+ 	 * binding */
+ 	if (block->b_granted) {
++		mutex_lock(&block->b_host->h_mutex);
+ 		nlm_rebind_host(block->b_host);
++		mutex_unlock(&block->b_host->h_mutex);
+ 		goto callback;
+ 	}
+ 
 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-> ---
-> Changes in v4:
-> - New patch
-> ---
->  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  |  7 ++++-
->  .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    | 13 ++++++++++
->  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 30 ++++++++--------------
->  3 files changed, 30 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> index 6aa760ce3605..cc52a90c2477 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-> @@ -411,13 +411,18 @@ void mxc_isi_channel_set_output_format(struct mxc_isi_pipe *pipe,
->  				       struct v4l2_pix_format_mplane *format)
->  {
->  	u32 val;
-> +	u32 fmt;
->  
->  	/* set outbuf format */
->  	dev_dbg(pipe->isi->dev, "output format %p4cc", &format->pixelformat);
->  
-> +	fmt = isi_out_raw_shifted(info->isi_out_format)
-> +	    ? CHNL_IMG_CTRL_FORMAT_RAW16
-> +	    : info->isi_out_format;
-> +
->  	val = mxc_isi_read(pipe, CHNL_IMG_CTRL);
->  	val &= ~CHNL_IMG_CTRL_FORMAT_MASK;
-> -	val |= CHNL_IMG_CTRL_FORMAT(info->isi_out_format);
-> +	val |= CHNL_IMG_CTRL_FORMAT(fmt);
->  	mxc_isi_write(pipe, CHNL_IMG_CTRL, val);
->  
->  	/* line pitch */
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> index c704be882705..0f3ada30e71e 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-> @@ -421,4 +421,17 @@
->  /* Channel Input Buffer Extended Address Bits */
->  #define CHNL_IN_BUF_XTND_ADDR					0x00b8
->  
-> +/*
-> + * The ISI shifts the 10-bit and 12-bit RAW formats left by 6 and 4 bits when
-> + * using CHNL_IMG_CTRL_FORMAT_RAW10 or CHNL_IMG_CTRL_FORMAT_RAW12 respectively,
-> + * to align the bits to the left and pad with zeros in the LSBs. The
-> + * corresponding V4L2 formats are however right-aligned, so
-> + * CHNL_IMG_CTRL_FORMAT_RAW16 must be used to avoid the left shift.
-> + */
-> +static inline bool isi_out_raw_shifted(u32 format)
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
-Reading this function, and other similar helpers in subsequent patches,
-I think the APIs need to be improved. This series makes the code
-complicated to follow, with functions whose names are confusing. It
-gives me a feeling of LLM-generated code, that is not completely wrong,
-but also not quite right.
-
-> +{
-> +	return format == CHNL_IMG_CTRL_FORMAT_RAW10 ||
-> +	       format == CHNL_IMG_CTRL_FORMAT_RAW12;
-> +}
-> +
->  #endif /* __IMX8_ISI_REGS_H__ */
-> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> index af91bd65b2c1..978a637f539d 100644
-> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-> @@ -218,15 +218,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.depth		= { 32 },
->  		.encoding	= MXC_ISI_ENC_RGB,
->  	},
-> -	/*
-> -	 * RAW formats
-> -	 *
-> -	 * The ISI shifts the 10-bit and 12-bit formats left by 6 and 4 bits
-> -	 * when using CHNL_IMG_CTRL_FORMAT_RAW10 or MXC_ISI_OUT_FMT_RAW12
-> -	 * respectively, to align the bits to the left and pad with zeros in
-> -	 * the LSBs. The corresponding V4L2 formats are however right-aligned,
-> -	 * we have to use CHNL_IMG_CTRL_FORMAT_RAW16 to avoid the left shift.
-> -	 */
-> +	/* RAW formats */
->  	{
->  		.mbus_code	= MEDIA_BUS_FMT_Y8_1X8,
->  		.fourcc		= V4L2_PIX_FMT_GREY,
-> @@ -240,7 +232,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_Y10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_Y10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -249,7 +241,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_Y12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_Y12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -312,7 +304,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SBGGR10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SBGGR10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -321,7 +313,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGBRG10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SGBRG10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -330,7 +322,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGRBG10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SGRBG10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -339,7 +331,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SRGGB10_1X10,
->  		.fourcc		= V4L2_PIX_FMT_SRGGB10,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW10,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -348,7 +340,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SBGGR12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SBGGR12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -357,7 +349,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGBRG12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SGBRG12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -366,7 +358,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SGRBG12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SGRBG12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-> @@ -375,7 +367,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
->  		.mbus_code	= MEDIA_BUS_FMT_SRGGB12_1X12,
->  		.fourcc		= V4L2_PIX_FMT_SRGGB12,
->  		.type		= MXC_ISI_VIDEO_CAP,
-> -		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW16,
-> +		.isi_out_format	= CHNL_IMG_CTRL_FORMAT_RAW12,
->  		.mem_planes	= 1,
->  		.color_planes	= 1,
->  		.depth		= { 16 },
-
--- 
-Regards,
-
-Laurent Pinchart
