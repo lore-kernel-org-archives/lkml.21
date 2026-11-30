@@ -1,103 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796046151;
-	b=FT959H6IABAoN6XdVvjz5okpn8C0cxFWpbUV2I2RaquP7K9kQ2TLCX8gSSs3YUPxyrC6
-	 GT7p2WfmoMFYuba2DMKDnO1CmAPwDa8Ph6OiGBJhNANlZB7XHXllALMiX1Ok0HBeGa2Z8
-	 EZiAF491kH3kjgpv9VDISyiapll6MomsnomQvmrZKXc7ykcKr/wx7Crw6+yEHYQjEXZXi
-	 S6IofXYNJQqPjYhOxWTSY0+eJwGqajjAYT8309hRxsE/dT3L6zrj3NJF2nD6D3HK7gQmT
-	 ek+0jHPl/zAaHMpCdX11X/FNaqSNVoW7jcQWu6aDzHVA+lLe0r9iJTNKoHDM0WcCkFQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046151;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=vvOQFrTEP7JsSbeOOj8yDk9e3IwPgYLtkGGdjFlpNLw=;
-	b=ArNeLrxpNmlTiVrO6nO8/95F/LRpGOfvNeTtkwaYp5i3Dhy065zEjmz6SQqel25tp93J
-	 Jwpqkw5eLEyDj84dFxpkZTyC1WpdpooXUV/sZcKe6+hZ0CvNgKkjse3x2WZeus/d1s8hG
-	 TyQ/mL8rZAp7cq9xA+qWOLuXJYZNiJbvcQcx4eGnptu4fgx3BCLo2YS0G8slfyTQNefyD
-	 1DTRCrfCsMoeY1CLcuHQLL1LH66Btbl2Q+PZ213mEZqgXLjkLwNQn/g4KGUFrVWm0RjvM
-	 Yh2K0xYERPb93iZKPjZYCY0A1NzKIZEyXabkJ2E8hXmf2/eLdDiOyGwwqDPXqkzLxfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJPVXUN+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796046160;
+	b=1vxEt9O2lG3CN4To8JajY61mbNAIpGFRKC8DPgY81BqZalugkUzPX3XwgeSAfm6GrMpH
+	 8Uv7pdk1e3sFWUBzBgrIm+opFgvaTK6Ft/MLKvjyT8k6XihVJrc5QNvhjuXKVKlS9kKxy
+	 KNQfXi+zTQK6Yn2922F/IG2pdDwGVCXdK2p3zVqzTwk6jqvz5Ss4JQoBZPkwMLRfhla9+
+	 PFKcvAm1ZpVZGPHX26Yd4dATVlpnnSkwUKCxL9IPcSBbJktngOljGbJgVymyQlPeMSqbn
+	 nVz0jskul+s+Ka+IxvfmFRJNIHy+WWBWtU+TUnROJn033TIwYZnxHjvi/V0q9Vxd9IA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046160;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=AVI/To4Fcnd/3/rxaNlqJG9WWkJDvpMf1+lAgjRUvOYNnsxCnGMQleyTc0Hbrde6t8/c
+	 CzzEaDp/ykirhNDfpniiHqw5KRV1EM7jGJTahbKAESvWaSiRkL4M+BS4m2TmFQdMuMBln
+	 akA+qFPj2tw+sxmOA/yoZlIf6Nq5qGdP1YRwjWf198bdJniVL9IM0G2rHuGN2ZyB/btQo
+	 YAPLqlZhFje0eGmbnMn9fsceNoykYDhnDCuEd8IRXPiNJgP69L4NNR8Wi5lkA0JLXq/Y1
+	 Gc6NSh4ypH/joYOeJ2tsFUhD5q2+CZi3GwbdWy27lvw5EZuBBw0wcxeGoJzkzj4dwQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OKBHzW9v;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UGXosl4J;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Dm2lZ/uz";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6bNM1WBI;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69351606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:42:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69351606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F33606A325;
+	Mon, 30 Nov 2026 13:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F33606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PJPVXUN+
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71ad047710aso6552175eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:42:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796046150; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YxVn/E8qOIdozrk3ZNebXJKq4qCQf0xl+gZllhas/FKuiiPjgbjPlTs4saycep27Tq
-         4scCsBq68RibvR+lr3Gm92MCt9d0u06dutAFuGsorK3ELaVk/fbG8Su1YSG+RHFYeaYj
-         CiHOWm4QMk88zpZXGxh5rXQaMbF9JsiyQy0tpXEOHrHJcB0ual32uVLRvG1lEcQEhU8v
-         kyHYezYsq5tR7B8AAmBj0iM7hDl3opALOcwAvvy9Q/3XkAXG6lOiq2OtFxGDSXSWLRA/
-         4hOrHV4/LccFMx28HqJG0K9AkWofauiwne1047wBMAUujStgwLlVtZGxIweYZ7YBJlUr
-         Ygmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=vvOQFrTEP7JsSbeOOj8yDk9e3IwPgYLtkGGdjFlpNLw=;
-        fh=aDXtAOSwBUhVS1kxW4uXNBY5ureuS2WIKWmtP1GWqVM=;
-        b=TVcuWWnSxwIx/oKLKn757xswfS6W/JXaRrZCUUPw8lIX8sT0UkXA8JaSmpeXBCUDqe
-         B4pI239PuUW7bdyZl6zANw0aJThzv0jHq6WaWUvb4U9rd6Bi2jGyBv73Y9UY/9oOuXT9
-         PfFVKkN9X1welNoKVzzY1HsWpy6VKbQ0yCVIEBmVTAjCQCatQsMOXt+MvKjXhoqWvxud
-         e2xFdB09jCvdr6bX8BAeBu/Gmly0TFUzF4YPbuujQb1pplbAVtTJiKtREqfXabxuyt0W
-         AXf0PcU44h01gJhdyXb+UIzu+OEpmW92K4rJeT8N7ExGnkU8Zo/4WPnTUm2Ta3aC7WvP
-         OLQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046150; x=1796650950; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vvOQFrTEP7JsSbeOOj8yDk9e3IwPgYLtkGGdjFlpNLw=;
-        b=PJPVXUN+LYi8DFGkYAzPoyaPBSPoxREVoFnIyP+O271VkPukX2+I7zOItf83fNRmWU
-         AVfWvVoEaMwuL2hSeab2tW5NFOj+0dUZMWMQpuq0eQ7ErnFDy8XbE1L+dvatZwmYoNYi
-         213mYwgtKCeWPb1U0Nl8usqsMb+bMIukg5ApZRLmb6c+e4S6hLY+iHhdBhSD3nyTF7nf
-         UV+A0tdn2jhiWktavehHcb/gh2+ObePM6X/nzKStIULBT9/omgNUQq1ploikoj00Uc6s
-         U3Lrw4PBnf0y0rZgcY+OypRMS7Ny1zKCvJjlyuZl0XqEIwl3UShPlCZ03wUSrr/RaNHq
-         ui0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046150; x=1796650950;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vvOQFrTEP7JsSbeOOj8yDk9e3IwPgYLtkGGdjFlpNLw=;
-        b=I51DYBsVh1jEIkFCeaXJPd1sPeW7PGEyUpUSeIdQcrtpv5FMoS/WTZzYEd4LMbplwI
-         peSg8ndQeKPrM+JWmBCMhoXptOJ8udv4F1t7LAiDFgwn83+Mb9LMxaQYuswDDJQnL9Av
-         rUEwYuRBSq1Gg4Hbo0AG491KwJefZJoOQ0DUP2Zht2HVaoo9PW3TCUTWebeVmPUiI777
-         zm6N/o7Qf+3tqoGOYDh0ZNIqdkbbu50EJVdH5uyvVKDIkpQZS0mFyHoxE2z381k7G18G
-         D1lj7M1QoTFiRi8NExp1BrD9sgISJfgid31cCX3pryFHiP/iSGlZjJkhM5wz0VoV3krx
-         IKxw==
-X-Forwarded-Encrypted: i=1; AL+hErEN20KvMo3Os8V+ksiv+iSGjOydlqwCHcwFMcKOr/abGlj7U9NKcxVEcTI7wZA0h7TjRbfFbOcWVsFYJq0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8H2V74wsA1b0uhXG5eqOzGIkF8JLpo73OLUIPwcU1CYVRDJFgZ
-	BJrelujK3AW5Jm47YaZbOkDQ7v+HxFsuFAOpgdTpno6Aqqwwlz75v3LQwKhCLdC0uurzls03DIN
-	IOL9ybgUOUYlwMWwYjsI4mNeMHdGp7a4=
-X-Gm-Gg: AZFdTZfjE0GDyLISyPWim5qkBPw0R9KfB3E4fN+37CjougxJO/1GW9S+QeUdehdalIG
-	KEKbibHgywUE0T2KPas412aC5MpuP1uh98I2ocWuXyYfLYfGmWx+WIlQ1ydq1zWvyr1BcJLZpuh
-	n/aq/grtaPGCAGQQ0dOhYKvIZNaLQjUlYEvLTwG/Io7TYkUhcG5oLcG2CF2pgjlwJqWSaaYflxH
-	q5yGgS1JZ3ijptp9/xSYCQnIKPlB+kxDmRxWdDSlFmHV2afTxM0LmQzFVuQDdpWap/3k8dJgSYr
-	YJ8qGUvzyFCRj9U942KvrGGHW3KWDvXix+2i905aQBo3DbIrIRVwPB7lx8fOziqCqIUnK8HDyjW
-	FZAJiSBcMZ4PpPVxViAnQiehFW92kszDrA6P1yxUk7sSgBSfA9YQ7rBwf4tkTRgB7RA==
-X-Received: by 2002:a05:6820:2088:b0:703:10f3:89e4 with SMTP id
- 006d021491bc7-71b3950c467mr27018149eaf.42.1796046150257; Mon, 30 Nov 2026
- 05:42:30 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 30 Nov 2026 05:42:28 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 30 Nov 2026 05:42:12 -0800
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=OKBHzW9v;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UGXosl4J;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Dm2lZ/uz;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6bNM1WBI
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 3ABB11F458;
+	Mon, 30 Nov 2026 13:42:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046158; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=OKBHzW9vK+8h5d3gq2ydDvfZ/4RxRKr2LCSQiqSIE2+gCQEOdvPrhJ919lAE/S3t3zxyIE
+	I64s/99i7orjxPQIaQAdEXYXJ9e0WaKYS1cTeewDMJ7pBok56s0gTeCv5HP5UYsKlQVaxd
+	2hwscE83FZ7lgnZcAQD+b0D2BcO7xeg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046158;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=UGXosl4JH+7L4xQhapNXZ6xAP5SIcy2FmQIJJyCoAf3WK4FTTJhMy+dgHtAcqNBsPr1HDs
+	/SfIB6FcGFDK3/CQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796046157; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=Dm2lZ/uzAls7YAiYjyccdaconO+tRCeWHUg/4kZavb3JSjMvhJNEFpTOCTI0BnpH8eqMVB
+	FaUxkPYRo0yBadi7iKtQ1PHht/kNqH4jPBVLn5Xe+xR8VwT2YHLOUzpzDQJ7kPhqvz8OOj
+	VtARGk0V1Y0j8GtdK5T4JMhovhsQ+VI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796046157;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GWz73mdJcVLaFxWn9sZ6xDiviA/nQghnFlXZUtNBC1k=;
+	b=6bNM1WBIuGj8ZI+XfyrXLqoa9YEfFO098G01ShTF3PtH76Gy9oTbCJ+x5H+X454n8gy+rI
+	WIS7csyI10ZzC/AA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 97A8B13408;
+	Mon, 30 Nov 2026 13:42:36 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id u+NPGUx9DWv0YAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 13:42:36 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 57C5251383; Mon, 30 Nov 2026 14:42:34 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:42:34 +0100
+From: Jan Kara <jack@suse.cz>
+To: Wesley Atwell <atwellwea@gmail.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Jan Kara <jack@suse.cz>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH] ext4: force a full commit when quota data is modified
+Message-ID: <pfsq7staajdpgqgrta4dfbaw6qfqetzyoxhrq2gtmv7zd7xeey@ljmnolscjklw>
+References: <kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,217 +114,224 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: getfeus@gmail.com
-In-Reply-To: <CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com>
-References: <CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com>
-Date: Mon, 30 Nov 2026 05:42:28 -0800
-X-Gm-Features: Aa3M54pOPQGHSoLWs4yCMQdh7G4covKqg50jjNUM_hvMpVKm-Cz7PLsq9dA1Rsg
-Message-ID: <CA+m4KrC3o4oaxYxm_BAhBoRmb8n6bfaub7+W5stkYBX1-3N70g@mail.gmail.com>
-Subject: [PATCH v2 1/2] usb: typec: ucsi: gaokun: Distinguish empty updates
- from EC errors
-To: Pengyu Luo <mitltlatltl@gmail.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <kernel-7f509bcdfe16388c-v1.atwellwea@gmail.com>
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.ibm.com,huawei.com,suse.cz,gmail.com,goodmis.org,linux.alibaba.com,efficios.com,kernel.org,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
 
-A failed port-register read returns the same sentinel as an empty update
-mask. The USB notification handler then acknowledges an update even
-though it has no valid register contents. Refresh also overwrites the
-port count that bounds the array allocated at probe.
+On Sat 28-11-26 14:19:25, Wesley Atwell wrote:
+> Fast commits record regular inode and extent changes, but not the
+> contents of ext4's internal quota file. With journalled user quotas
+> and fast commits, an fsynced file can survive a crash while its quota
+> charge does not. Recovery can then let the user exceed a hard limit.
+> 
+> On the unmodified ext4 dev tree, a QEMU guest wrote and fsynced an 8 MiB
+> file as UID 1000 under a 16 MiB hard limit. After an abrupt stop,
+> recovery kept the file and its hash but reported zero quota usage; the
+> user then wrote another 10 MiB successfully. Full-commit controls kept
+> the charge and stopped that write at the limit.
 
-Check the initial port count against the register layout and retain that
-count for the lifetime of the device. Reject inconsistent counts and
-out-of-range mask bits before updating a port. Return a connector number
-for a valid update, zero for an empty mask, or a negative error.
+I agree there's a bug but your fix isn't really acceptable as it will
+effectively disable fastcommit with quotas enabled. A proper fix is to make
+ext4_mb_new_blocks_simple() account allocated blocks to the inode's owner
+as ext4_mb_new_blocks() does it. We might only need to mark the filesystem
+as fast-commit ineligible when allocating space for new quota structure in
+ext4_acquire_dquot().
 
-Keep the empty acknowledgment for a genuine USB event. When handling a
-connector timeout, consume an update only if it belongs to that connector.
+								Honza
 
-Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
----
-Changes in v2:
-- Add Cc: stable@vger.kernel.org, as requested by Heikki Krogerus.
-
- drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 55 +++++++++++++--------
- 1 file changed, 35 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-index 56f8bbab9..d4c66de48 100644
---- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-+++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
-@@ -273,23 +273,29 @@ static void gaokun_ucsi_port_update(struct
-gaokun_ucsi_port *port,
- 	spin_unlock_irqrestore(&port->lock, flags);
- }
-
--static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec)
-+/* Return a one-based connector number, zero for an empty mask, or an errno. */
-+static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec, int expected)
- {
--	struct gaokun_ucsi_reg ureg;
-+	struct gaokun_ucsi_reg reg;
- 	int ret, idx;
-
--	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-+	ret = gaokun_ec_ucsi_get_reg(uec->ec, &reg);
- 	if (ret)
--		return GAOKUN_UCSI_NO_PORT_UPDATE;
-+		return ret < 0 ? ret : -EIO;
-+	if (reg.num_ports != uec->num_ports)
-+		return -EIO;
-
--	uec->num_ports = ureg.num_ports;
--	idx = GET_IDX(ureg.port_updt);
-+	if (!reg.port_updt)
-+		return 0;
-+	if (reg.port_updt & ~(BIT(reg.num_ports) - 1))
-+		return -EPROTO;
-
--	if (idx < 0 || idx >= ureg.num_ports)
--		return GAOKUN_UCSI_NO_PORT_UPDATE;
-+	idx = expected >= 0 ? expected : GET_IDX(reg.port_updt);
-+	if (idx < 0 || idx >= uec->num_ports || !(reg.port_updt & BIT(idx)))
-+		return -ENODATA;
-
--	gaokun_ucsi_port_update(&uec->ports[idx], ureg.port_data);
--	return idx;
-+	gaokun_ucsi_port_update(&uec->ports[idx], reg.port_data);
-+	return idx + 1;
- }
-
- static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
-@@ -324,20 +330,20 @@ static void gaokun_ucsi_handle_usb_mode(struct
-gaokun_ucsi_port *port)
- 	gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
- }
-
--static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec)
-+static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expected)
- {
--	int idx;
-+	int num;
-
- 	if (!uec->ucsi->connector) { /* slow to register */
- 		dev_err_ratelimited(uec->dev, "ucsi connector is not initialized yet\n");
- 		return;
- 	}
-
--	idx = gaokun_ucsi_refresh(uec);
--	if (idx == GAOKUN_UCSI_NO_PORT_UPDATE)
--		gaokun_ec_ucsi_pan_ack(uec->ec, idx); /* ack directly if no update */
--	else
--		gaokun_ucsi_handle_usb_mode(&uec->ports[idx]);
-+	num = gaokun_ucsi_refresh(uec, expected);
-+	if (!num && expected == GAOKUN_UCSI_NO_PORT_UPDATE)
-+		gaokun_ec_ucsi_pan_ack(uec->ec, GAOKUN_UCSI_NO_PORT_UPDATE);
-+	else if (num > 0)
-+		gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
- }
-
- /*
-@@ -366,10 +372,13 @@ static void
-gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
- {
- 	struct gaokun_ucsi_port *port;
-
-+	if (idx < 0 || idx >= uec->num_ports)
-+		return;
-+
- 	port = &uec->ports[idx];
- 	if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
- 		dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT");
--		gaokun_ucsi_usb_notify_ind(uec);
-+		gaokun_ucsi_usb_notify_ind(uec, idx);
- 	}
- }
-
-@@ -383,7 +392,7 @@ static int gaokun_ucsi_notify(struct notifier_block *nb,
- 	switch (action) {
- 	case EC_EVENT_USB:
- 		gaokun_ucsi_complete_usb_ack(uec);
--		gaokun_ucsi_usb_notify_ind(uec);
-+		gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_NO_PORT_UPDATE);
- 		return NOTIFY_OK;
-
- 	case EC_EVENT_UCSI:
-@@ -411,8 +420,14 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi *uec)
- 	int i, ret, num_ports;
- 	u32 port;
-
--	gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-+	ret = gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
-+	if (ret)
-+		return ret < 0 ? ret : -EIO;
- 	num_ports = ureg.num_ports;
-+	if (!num_ports || num_ports > ARRAY_SIZE(ureg.port_data) / 2)
-+		return -EINVAL;
-+	uec->num_ports = num_ports;
-+
- 	uec->ports = devm_kzalloc_objs(dev, *uec->ports, num_ports);
- 	if (!uec->ports)
- 		return -ENOMEM;
-
-
-On Mon, 30 Nov 2026 07:41:58 -0600, getfeus@gmail.com wrote:
-> Hi,
->
-> Changes in v2:
-> - Add Cc: stable@vger.kernel.org to both patches, as requested by
->   Heikki Krogerus. No code changes.
->
->
-> On the Huawei MateBook E Go the EC reports UCSI connector changes (0x21)
-> and USB port updates (0x22) on the same threaded IRQ. The connector
-> callback currently waits up to two seconds for an event that this IRQ
-> thread would dispatch. Also, a failed port-register read is handled like
-> a valid empty mask and can generate a PAN acknowledgment.
->
-> Patch 1 validates the EC reply before selecting a port or sending an
-> acknowledgment. Patch 2 moves the missing-event recheck to per-connector
-> delayed work. A real USB update retires only the matching recheck. The
-> existing two-second interval and the first-set-bit policy for a real USB
-> event are preserved.
->
-> The IRQ wait and the mutable port-count bound were also raised in this
-> earlier review:
-> https://lore.kernel.org/r/20260607214621.9586A1F00893@smtp.kernel.org
->
-> Testing was done against usb-next, building an arm64 Image and modules
-> at each commit. To exercise the firmware-facing behavior without moving
-> cables, substitute the D3 register reply at gaokun_ec_ucsi_get_reg()
-> and capture the connector argument to gaokun_ec_ucsi_pan_ack(). For a
-> two-port reply, use update mask 01 and port data 04 00 02 00. Queue a
-> right-port connector change and let the timeout expire: there should be
-> one D3 read and no D2 write. Next deliver a real 0x22 with update mask
-> 02 and port data 04 00 09 19: the driver should process the right port
-> and request an ACK for port index 1. A valid zero mask on a real 0x22
-> retains the no-port ACK. These cases replay EC outputs on the host and
-> observe the resulting firmware inputs. They do not emulate the EC's
-> decision to generate a new interrupt.
->
-> The two patches use the existing EC API. The separate EC transport fix
-> is needed for the parent to report all short I2C transfers reliably.
-> This series does not add speculative firmware ACKs or change DP training.
-> The isolated series has been tested in host-side replay. System suspend
-> and resume on hardware remain unverified.
->
-> OpenAI Codex assisted with source inspection, the fixes, regression tests
-> and drafting this series.
->
-> Thanks,
-> Lee Youngjoon
->
-> Lee Youngjoon (2):
->   usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
->   usb: typec: ucsi: gaokun: Defer missing USB events per connector
->
->  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c | 138 ++++++++++++--------
->  1 file changed, 85 insertions(+), 53 deletions(-)
->
->
-> base-commit: 90d6263e867be7089b3d3323bef8d2accd327c77
+> 
+> Mark the current transaction fast-commit-ineligible when
+> ext4_quota_write() modifies a quota buffer. The first eligibility check
+> alone is insufficient: an active handle can write quota after that
+> check but before jbd2_journal_lock_updates() drains handles. Recheck
+> under the update barrier before writing the fast-commit log. Another
+> quota-changing handle can join after the barrier and share the running
+> transaction. If its fsync waits behind a fast commit, an advanced
+> fast-commit sub-TID does not make its quota update durable. Snapshot
+> ineligibility before reading the sub-TID and wait for a full JBD2 commit
+> when that fsync receives -EALREADY and its TID is still uncommitted.
+> Name the new QUOTA reason in the ext4 trace output as well.
+> 
+> With the fix, the crash/recovery workload retained 8,392,704 quota
+> bytes and two inodes, and the 10 MiB follow-up stopped with EDQUOT.
+> Test-only timing pauses also exercised normal UID 1000 fallocate and
+> fsync operations before and after the update barrier. The changed
+> kernel preserved a 12 MiB file with 12,587,008 charged bytes in the first
+> case; in the second, fsync waited for the full commit and recovery kept
+> the extended file and matching quota charge. The pauses only scheduled
+> those operations; they did not create quota writes. Quota-changing
+> transactions pay the full-commit cost. No latency benchmark was run.
+> 
+> OpenAI Codex identified the quota durability gap, drafted the fix and
+> changelog, and prepared the QEMU crash recovery and concurrency tests.
+> The changed kernel retained the quota charge after recovery, returned
+> EDQUOT on the over-limit write, and preserved quota accounting in both
+> controlled overlaps.
+> 
+> Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wesley Atwell <atwellwea@gmail.com>
+> ---
+>  fs/ext4/fast_commit.c       | 28 +++++++++++++++++++++++++++-
+>  fs/ext4/fast_commit.h       |  1 +
+>  fs/ext4/super.c             |  2 ++
+>  include/trace/events/ext4.h |  4 +++-
+>  4 files changed, 33 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+> index 9beb423b208f..5e7c9b4b0c2b 100644
+> --- a/fs/ext4/fast_commit.c
+> +++ b/fs/ext4/fast_commit.c
+> @@ -1414,6 +1414,16 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
+>  	 * doing logical-to-physical mapping.
+>  	 */
+>  	alloc_ctx = ext4_fc_lock(sb);
+> +	/*
+> +	 * An active handle may have marked this transaction ineligible
+> +	 * since the first check in ext4_fc_commit(). Recheck after draining
+> +	 * those handles and before writing a fast commit.
+> +	 */
+> +	if (ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE)) {
+> +		ext4_fc_unlock(sb, alloc_ctx);
+> +		ret = -EAGAIN;
+> +		goto out_unlock_updates;
+> +	}
+>  	list_for_each_entry(iter, &sbi->s_fc_q[FC_Q_MAIN], i_fc_list) {
+>  		ext4_set_inode_state(&iter->vfs_inode,
+>  				     EXT4_STATE_FC_COMMITTING);
+> @@ -1422,6 +1432,7 @@ static int ext4_fc_perform_commit(journal_t *journal, tid_t commit_tid)
+>  
+>  	ret = ext4_fc_snapshot_inodes(journal, inodes, inodes_size,
+>  				      &snap_inodes, &snap_ranges, &snap_err);
+> +out_unlock_updates:
+>  	jbd2_journal_unlock_updates(journal);
+>  	locked_ns = ktime_to_ns(ktime_sub(ktime_get(), lock_start));
+>  	atomic64_add(locked_ns, &snap_stats->lock_updates_ns_total);
+> @@ -1588,10 +1599,11 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+>  	struct super_block *sb = journal->j_private;
+>  	struct ext4_sb_info *sbi = EXT4_SB(sb);
+>  	int nblks = 0, ret, bsize = journal->j_blocksize;
+> -	int subtid = atomic_read(&sbi->s_fc_subtid);
+> +	int subtid, alloc_ctx;
+>  	int status = EXT4_FC_STATUS_OK, fc_bufs_before = 0;
+>  	ktime_t start_time, commit_time;
+>  	int old_ioprio, journal_ioprio;
+> +	bool ineligible_on_entry;
+>  
+>  	if (!test_opt2(sb, JOURNAL_FAST_COMMIT))
+>  		return jbd2_complete_transaction(journal, commit_tid);
+> @@ -1601,6 +1613,12 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+>  	start_time = ktime_get();
+>  	old_ioprio = get_current_ioprio();
+>  
+> +	/* Keep ineligibility observed before waiting for another fast commit. */
+> +	alloc_ctx = ext4_fc_lock(sb);
+> +	ineligible_on_entry = ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
+> +	subtid = atomic_read(&sbi->s_fc_subtid);
+> +	ext4_fc_unlock(sb, alloc_ctx);
+> +
+>  restart_fc:
+>  	ret = jbd2_fc_begin_commit(journal, commit_tid);
+>  	if (ret == -EALREADY) {
+> @@ -1608,6 +1626,13 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
+>  		if (atomic_read(&sbi->s_fc_subtid) <= subtid &&
+>  		    tid_gt(commit_tid, journal->j_commit_sequence))
+>  			goto restart_fc;
+> +		if (tid_gt(commit_tid, journal->j_commit_sequence) &&
+> +		    (ineligible_on_entry ||
+> +		     ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
+> +			ext4_fc_update_stats(sb, EXT4_FC_STATUS_INELIGIBLE,
+> +					0, 0, commit_tid);
+> +			return jbd2_complete_transaction(journal, commit_tid);
+> +		}
+>  		ext4_fc_update_stats(sb, EXT4_FC_STATUS_SKIPPED, 0, 0,
+>  				commit_tid);
+>  		return 0;
+> @@ -2726,6 +2751,7 @@ static const char * const fc_ineligible_reasons[] = {
+>  	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
+>  	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
+>  	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
+> +	[EXT4_FC_REASON_QUOTA] = "Quota data modified",
+>  };
+>  
+>  int ext4_fc_info_show(struct seq_file *seq, void *v)
+> diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
+> index 2f77a37fb101..1a3294fad6c6 100644
+> --- a/fs/ext4/fast_commit.h
+> +++ b/fs/ext4/fast_commit.h
+> @@ -100,6 +100,7 @@ enum {
+>  	EXT4_FC_REASON_MIGRATE,
+>  	EXT4_FC_REASON_VERITY,
+>  	EXT4_FC_REASON_MOVE_EXT,
+> +	EXT4_FC_REASON_QUOTA,
+>  	EXT4_FC_REASON_MAX
+>  };
+>  
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index 880f664d6c04..8f3c1de720be 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+> @@ -7560,6 +7560,8 @@ static ssize_t ext4_quota_write(struct super_block *sb, int type,
+>  	memcpy(bh->b_data+offset, data, len);
+>  	flush_dcache_folio(bh->b_folio);
+>  	unlock_buffer(bh);
+> +	/* Fast commit does not track quota file updates. */
+> +	ext4_fc_mark_ineligible(sb, EXT4_FC_REASON_QUOTA, handle);
+>  	err = ext4_handle_dirty_metadata(handle, NULL, bh);
+>  	brelse(bh);
+>  out:
+> diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
+> index 92048da9dae4..56edde70dbac 100644
+> --- a/include/trace/events/ext4.h
+> +++ b/include/trace/events/ext4.h
+> @@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
+> +TRACE_DEFINE_ENUM(EXT4_FC_REASON_QUOTA);
+>  TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
+>  
+>  #undef EM
+> @@ -141,7 +142,8 @@ TRACE_SNAP_ERR
+>  		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
+>  		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
+>  		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
+> -		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
+> +		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},	\
+> +		{ EXT4_FC_REASON_QUOTA,		"QUOTA"})
+>  
+>  TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
+>  TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
+> 
+> base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
