@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070087;
-	b=zbRcCoe+yHcCMbpo6gRBjbRcRuwBi1B6PLcW5IymknqHc/piLjZ/UeFOmyoC6JekH04J
-	 2O8jCIydCWZZEewjF1EQvKAa2I52vm1eww/eJhkmbFwKZWQnkVXuO3RiuBbBmnpNls1tj
-	 /mKoPH0GjrNMlqSCsDnvJCwOmh8UDZThg4hZb/mAQtAofNxuUMfH21oAeI95ap8lX3C8A
-	 P/A1/FNNbYVgBjNR89wdYcH3QkuzXSRRyHy3+AOP3R6mzwtb+Nt9pRs3yRtdNnmJ/fh0T
-	 0abCVFAjo40F5n6umwKuE6/VfardxYwJxf61vsK3EaudynS97RhUU2cMkP7ieeCoVqA==
+	t=1796070093;
+	b=5Kvnj41l0coDg9F5nrNK3X4Iskfet7kdl1cATg/plcRAFhiNMnMK8ARIstnAitGQwGFT
+	 YgJr//p8qrgJhwaLD0j2devh69mg8Qcl8KbD/LgtLM71FHnbBUqatxr4uGgDIbnIET79c
+	 ciWluakLSY7qvcaZmym/5l1HV8uvAqbg/prP+fOj+clFVBxQOwYHNabc02lADry4+0M9l
+	 ujefTNFyDdyZcW9dlopjSue71QYT90liSx56YaxL/r1gMFYIqIfWU62VfwKxSRzt0WMPP
+	 anodHicEZtXmgdCGi+E1BmUwhj/fLYZ+NGlECW9n43OSK8W2OfwM7A60nKTHf0SZ4JQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070087;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
-	b=MXGJAcJVkjq8dgHkbb0FyBnFp6XaCwKkDXhuJIv0G5oKvwZIDYN/tv0Vu1gFGBrVVGIZ
-	 9NDRa8uyLawE+1U7LlbybKPa3wUtWBqcSIiN/t/CrLoXBPB9sWEQiqNRgFT2L/c6pa1Jb
-	 ibw18sfYXy6KARPSlsxbP1Ve5eyHlJ1CE27Jk/pGWhgObLSTBcXY788SjoBVBmn9XGiim
-	 Q5nnmQeQxDPA4PdSyBUuzm8KKzwbEx1nI3sSxmDpPExb8bNwo1epH1CAvQntP8CIxRhHk
-	 7jdJLTmYISzdCQcRwA78i+uhAHNvGHvJYs747cS6vwwy3arneLhqsdpLATjuGu4dmRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070093;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VZC8xUsubn/eK7Ttn+LAhH43uPAjIrYy5hwjB6LPMao=;
+	b=DTahqQkyW2kG48GaQXqWz3dqtN5FM4oTyfHZ0KAEpPGWNIadfllFhcasrWfvHw2zw/7d
+	 gKaDSOs/QnXAyIt5gT7hW/ujoUUeIaZ7JbMvZiq6PlvDErPWbZnKPy9pLnPOCZ3ZS/QD3
+	 kHSKqePF5PnAY71QY3eSGBIQuAfcZLxeMS1mE9DjmW7Xec7bvnk8Zd4gkCxrMb//0L0HV
+	 jbbapR5aGX6ukQBZgwsMm9JdNHmUtK4+0eQgCDjQZoICa4fCSQUqsi44ZrRgLQtPbYAHC
+	 7QJNKNVutl5C8FRBPePduEWMtCKZ6VXWqwEetqh680OoDDPPV+R614fYbuVXltL3G1w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUBvdxJM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bryL8E+A;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17EE9606A32E;
-	Mon, 30 Nov 2026 20:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0750C606A320;
+	Mon, 30 Nov 2026 20:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUBvdxJM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bryL8E+A
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796070086;
-	b=vdCS9MIMPdC3yEZiqqxs4AISCzygtcMv3k1QctFHqcTP9+Kcqox5Vu227Ev/ZKhfWe9Z
-	 A184OtB23xgRrkd4GYiI1PUjA7lT4ejMus6bkjt3MifbCFyAF4dQSlnuBrVf2z1GDoZ5a
-	 WOyfUk1HJ2y/45R20QytMi+oL+4aQFYWbX20zt659gthKj4p4lvGDF/fXLonWbqJBQyW7
-	 g4wpDb63asNM+bcK3QJyq8HP3XYEcEfdWcNraNOSK7jNQaqCK1mg3ZQTfgtFdYtwWuRkz
-	 CtJCuXVRQqKPjRqd4bdjTKbw8lCoJkGER+o8QzphOSeSYszUiE2VoCB4Yf+5IsQxAzA==
+	t=1796070092;
+	b=Imhn6bU1vRyOCe8fYQU0+yO2M86tprxf2ue1JUQBGyB94z8P7JU2KtBZQszqh1QddZk0
+	 uHqrqTpYjovE4i7QRt/yeqd0KKfEQmpC0b92dAZ3Sqxboepdqm6DC++/mZGccnfYPONRG
+	 EhukGY8YCtPNO7Nq0G5fWRfHpAKvMcemNojVHL1H4TVcF+JpSy3ssj0sLWw6Yi7ZZZoCS
+	 Xq/M8vyop/dNlxOEtxnkrjMadeBEL6umpGt+dfL04SuH9FRCnzE0qNewi1JggVerING6Q
+	 M23DzYjut1FEeQdpG++bJYzqMzB3HAaqfY21Dyd71cyFfP1D/bCE+3b/AAgK7bXS2uQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796070086;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
-	b=X+C1oquLhSX5UrFwWgMPAX99FS7XQqPwCMCI7pLh9J3p2kIAQjGUY0gnnI/6pCzEuUdg
-	 lFXvpeiumwxMn7jiatyq4QilghhXJ3FtqUmF1RYGxq4VZsL1FCtfqYLgypKZji7HLZub2
-	 BX6zVwUCtp+XgykasdtH4PvTg5UzyMkyGNLftCLP+qe9um3YlHJH4p5o/JBITYKGmHFee
-	 B1JrdNHqJSzDQdKseig4ejSSjtn0tC2ulz+NNgfXCwon62QLOL0Njzu81/OLTydxknp2n
-	 W93XVQqgKHKzUUuem91U2DEc1Y0miDVX9p8u8hDcknUoqhTazoRtpvCpMPkP7XbOyWA==
+	c=relaxed/relaxed; t=1796070092;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VZC8xUsubn/eK7Ttn+LAhH43uPAjIrYy5hwjB6LPMao=;
+	b=JxBj6J34EcZKtYYfXMglA5kJLfVzekOoSnBfir3v/ElvYeUCDh0h0pvW+5FlykvdAqu9
+	 aCXULM1Cduj8n7DKGgFghy14AA/GEMYLtSkeF+v6ZeoXp4gIeIIKGbT8yr8HeuMdwSaDs
+	 l5mvqZ5hx+KNO7K9ZP62tJM2Q9GGwapXLKFS3tr3DzyRpnWx6k2wuK1s6YJT5FSjv/0o6
+	 tHl10kGF1q2ITxIZp+7Hxcjx7lECETgIh/eGNrDWYl1Gr12ot5s06wlKtPXf7IkzCC8Pf
+	 dVOLqXWk3aSmAt9ij1cfMOG5CwJfrmVRoN2xbPzUwLJjCYsD4w/pafQb8zrViqc1x7A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D41861F00899;
-	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 079AC1F0089A;
+	Mon, 30 Nov 2026 20:21:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070086;
-	bh=Spr69L4qMF+LlMXEqVA2V3u69/BsJoRbol8t/NrI0Qs=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=bUBvdxJMg7l7e1d1CPeJl7qedd0Xju8SrQgf7/zWCymioGwwpbnNBdTyS+34o4hZw
-	 F4QBiEjss8xZDdsFklH1qBFbncdTEoOf8afiencv/FQ5bDEletLD5P12FJyVbJKe4H
-	 YhQNE3Ep+4dg0T0H7vrbkb6NXyJ/Zt2hL1fbaSomCwjFRPcu29wFo2hf8WA2fC3G61
-	 eNExeiTWY9zl6sgQEFqLwWelnW12xdFDTbD0KgNVTyeWUxtBGbVNTQDkrg81UA3rcD
-	 ATwhsgrI5cSjXsn77QMyr32TKTqudhQRATpobvi3AtlCLZc3La5Zle1jLa7k5eh8cg
-	 iSV8ZuUxFmzXg==
+	s=k20260515; t=1796070092;
+	bh=VZC8xUsubn/eK7Ttn+LAhH43uPAjIrYy5hwjB6LPMao=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bryL8E+AjU2idY5BrM8kr6uOngSSAnU3GOICAQQHcxMFpUXpng5DNE3G1EuGiRX5g
+	 WpR5ujiJTZa0/eAXhUlcJOOdSvnas7HV4+GYbFi5JleTZS6QvOFH0h2mMfR5pjI9I+
+	 rTHFFvKzv1udkRAajl7He0rwsNdG01kse0dwjgokEk7ddowRL8cOrUeAPL5tHZXzcN
+	 CJtVkFg/IsZ5vmFWLR+Tn509YWcZVk/JhgUqP9nuzgnGU3vJBwTAaBVBEuzHWrQQsZ
+	 ueJ6aNpDhTWTReO989QMUwMdTLh3cPMlilS3MUGc9CIUqzFPJDHlW+Ht3NcUvIRU1M
+	 qTnirPcc60tVQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 65BD24E99F;
+	by lkml.kernel.org (Postfix) with ESMTP id 8DE654E9CA;
 	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH 0/2] regmap: Fix bus context frees on init failure
-Date: Mon, 30 Nov 2026 20:21:20 +0000
-Message-Id: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
+Date: Mon, 30 Nov 2026 20:21:21 +0000
+Subject: [PATCH 1/2] regmap: Don't free the bus context when devm init
+ fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,11 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE2ikyBcRSy0HTUSP2kRibi7Y
- vkt3rsgsBcOUCcXeD4kyDJHqDQBM3SzYxQbDZRRoRRV6NlN3YqWjwnNdiJVea41GZWVJcRq9dz
- L+R2b9nfY9chmezdw3w+gWYvtcwAAAA==
-X-Change-ID: 20261129-regmap-devm-ctx-2955bb2c1077
+Message-Id: <20261130-regmap-devm-ctx-v1-1-cfabbeaadee8@gmail.com>
+References: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
+In-Reply-To: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
@@ -98,43 +96,80 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
  Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
  Xu Yilun <yilun.xu@intel.com>, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070081; l=1029;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070081; l=1775;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=7IyTG9neOYjEwSRPDRGVYcf0HkHPqpiOzqe0u9jjxeg=;
- b=U9YaBrK9EWG0KFeh2j8Ge0vHDisAER/ZhudYiauCF1NZuRZB6D11paLn6tkAqvYOCl7NG0htP
- GAUtxex5KEeA6i3YWAGZfxMdfFI9jbER64yShtOu9JI+yxDTPk07D37
+ bh=O9k7AteiXyotmx4hkyuQ6mt4oU9HN6c9m4N6o6rT0uw=;
+ b=SmqbHBJIoOTKiaPzVgm6bTTszhiCEy9pZlndcMnPolMoZLfuWD1sT6jCBfaf2DcxyC7ltZQ67
+ 9gEgm23x2nUAde5eiwaTBvXxqB7waaJZYaVMtSb56lODQr9Ww9P3gE0
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Since b1ef855c6260, a failing __devm_regmap_init() can free the bus
-context, so spi-avmm and sch56xx free it twice. Patch 1 restores the
-old behaviour. Patch 2 fixes the mmio context leak on init failure.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Tested with failslab on an Orange Pi 5 (devm mmio regmap): kmemleak
-finds the mmio leak, and with patch 2 alone KASAN reports the double
-free. With both patches, no reports. spi-avmm and sch56xx were not run.
+Since the devres is added after __regmap_init(), a failure to add it
+runs regmap_exit(), which frees the bus context. Callers that free
+their context when __devm_regmap_init() fails (spi-avmm, sch56xx) then
+free it twice.
 
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
+Allocate the devres before __regmap_init() again.
 
+Fixes: b1ef855c6260 ("regmap: Simplify devres handling")
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Arun Iyengar (2):
-      regmap: Don't free the bus context when devm init fails
-      regmap: mmio: Free the context if regmap init fails
+ drivers/base/regmap/regmap.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
- drivers/base/regmap/regmap-mmio.c | 18 ++++++++++++++----
- drivers/base/regmap/regmap.c      | 20 ++++++++++++--------
- 2 files changed, 26 insertions(+), 12 deletions(-)
----
-base-commit: 222b61e9c570dac6c7a786d039e4c226624b426d
-change-id: 20261129-regmap-devm-ctx-2955bb2c1077
+diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+index 0ba82fcc55bf..b4e07f8d6e91 100644
+--- a/drivers/base/regmap/regmap.c
++++ b/drivers/base/regmap/regmap.c
+@@ -1212,9 +1212,9 @@ struct regmap *__regmap_init(struct device *dev,
+ }
+ EXPORT_SYMBOL_GPL(__regmap_init);
+ 
+-static void devm_regmap_release(void *regmap)
++static void devm_regmap_release(struct device *dev, void *res)
+ {
+-	regmap_exit(regmap);
++	regmap_exit(*(struct regmap **)res);
+ }
+ 
+ struct regmap *__devm_regmap_init(struct device *dev,
+@@ -1224,17 +1224,21 @@ struct regmap *__devm_regmap_init(struct device *dev,
+ 				  struct lock_class_key *lock_key,
+ 				  const char *lock_name)
+ {
+-	struct regmap *regmap;
+-	int ret;
++	struct regmap **ptr, *regmap;
++
++	ptr = devres_alloc(devm_regmap_release, sizeof(*ptr), GFP_KERNEL);
++	if (!ptr)
++		return ERR_PTR(-ENOMEM);
+ 
+ 	regmap = __regmap_init(dev, bus, bus_context, config,
+ 			       lock_key, lock_name);
+-	if (IS_ERR(regmap))
++	if (IS_ERR(regmap)) {
++		devres_free(ptr);
+ 		return regmap;
++	}
+ 
+-	ret = devm_add_action_or_reset(dev, devm_regmap_release, regmap);
+-	if (ret)
+-		return ERR_PTR(ret);
++	*ptr = regmap;
++	devres_add(dev, ptr);
+ 
+ 	return regmap;
+ }
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
