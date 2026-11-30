@@ -1,69 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013280;
-	b=dIdnEUUV8mb8dxmoXYLYkbqRoepL5Kuy88Fxp3HhZKGZLmlrqJ70S/YAdZMIR1pzsxo0
-	 uGYHRoUS+inkW7ODD6rOTKAH/9VOlv5Mti1gGKIHTIFtBML52+VB4/TRsIaPMUiT4s/z/
-	 DMauVO4b5/6HSSzM3cXaxWpfdTX8J1Lrj5agSXFlA/XkOBFoUl0bX4sqkOzBYhwoZ4fuk
-	 q3/9xAoRA7r9yFTOzKqF88Uz4S8Rjsir67aD1kP6qnxNc4MUiWeV2++nzAnyb2jfoLJRp
-	 4lwTbCFhUMsO0j5cuFCb74GjiyK9y17fF6rheYoECyrgBD2+fN2li8mF1Wx73b64hqA==
+	t=1796013360;
+	b=da7Xrk6Ju+SLAp428oXSIdFLtNlZjmPfoW0nf4/2/1QpE65kon4QjEVE3aCYOu5SKkse
+	 CIFCD7DVB3yeotyjwQPfGJ/mBKSxkygCuwuTGTJh5RoqMHZqHdkINZKIIrdH2uByhEeif
+	 DIUoA8d5pqUryCB0EAtP3cUK88YGpbf0qaZRNWP/84mYNFf9MaDvdiLTW+E1h3PyEfW0A
+	 vbH3gVS0C31+VHUWScZAmTXpLxEXpMP87Hx842+opSPE1IyvXyjXqLFaYTwhHqN/AvPBS
+	 gr6zpv+SfRyTZClze7D4Fe6CBMiPCX9wT9yCD3ZQMRdcoAyxp/IKfM52XwlkMq/fVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013280;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3UYm6L97WiG4/sOrCa38d1+XzZbLjtCMJh8nv2u4zeE=;
-	b=DDKuO4OKmpb4JrPr7XGipA76LUDupqtk2SOUGXxXBjOo1ZBbahxmD9dE4STE98o21K3g
-	 boo1c7nlPquzVKPx0M1MktpWFcJo54sGYNiPeRI3pSkKlbhXFdYSYNI0vECs+mdf7OJ+b
-	 k8WMJbrfIBsfnbIZ0v0tNVz2AumrIUWiK9lkADjcD0nEDd8K3xUK0D/Q+fXLu8W/5lvyf
-	 e3nMSt/lbEPwwcV3ZUz5BqWi12Qu6GUdmVXKDHlIXwM19wMQi4OohSR2/6yrR4mVtTVKE
-	 KheenJisJjhH4LYN5mIBjRpxZ/9N4xAO6t2xKj+cXcVBCi6SMcFjW5ORNg10judSN4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796013360;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KK2Pa7lAgIXm4G1UmrRyFYLG23lCWcrOnmvUplxGf9Q=;
+	b=hG0s8sNbkRh4+hzsuhSo0clY/GQ/R9y1DSK+Y2jkiXL7OELMCGY0UU1tqdiqWaJv8xQd
+	 kFpK4aPGf8XyHdHrrxAfCrzvKpborZgh2TA2GrdFWsC/cBnZqvIPmxVz2G4GYZwouydMP
+	 WWh/FK0ZzD2+O6ma4XS9ag4nOWHFG4e4Jldj5XLvewANDGM/Df0Mv7jKWWzjtm8x/5hjx
+	 /wzDkeNcBLOS+OhuG7jnFzZbjZEojHAYtmfWZRVC5R/yOnwe2mlHeOnnWa239vHLIGxh8
+	 qZe3JAdNaUVgBXVzdbfhitGrgo7xgfwzLvrlAehA+ZnY7seav78YAVbu3QF9rmCKsRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu;
-	arc=none smtp.remote-ip=91.218.175.15
-Received: from mta0.migadu.com (out-15.mta0.migadu.com [91.218.175.15])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9SK2Xvk;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA04606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:34:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFA04606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4B7606A325
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 04:35:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4B7606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mdoFcVRu
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BwwYiFebuwXuIZ/ovDQDKB4z/tfliAStAKvMVoKvF4Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796013276; v=1; x=1796618076;
- b=mdoFcVRu/j/8Wv38wbAu1So+Ovfhxre4QDXWIE2fMyQ7nhBkFklQO2uscpD2yDrXN3gjn649
- 7WJYTmV/oLeYuwjeACJX/rwYM8vr4Ld1NAAU7ect4DZc7WakxWhvN3ZoXN/rHBoF/RynT58aicH
- HGwg2f4YVrVbvupHJbRWcU0I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 3a63024b67896a95;
-	Mon, 30 Nov 2026 04:34:36 +0000
-X-Mizu-Trace-ID: 3a63024b67896a95
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 30 Nov 2026 12:34:27 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Nikolay Aleksandrov <razor@blackwall.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net-next v2] bonding: check XDP support before enslaving
- changes state
-Message-ID: <awz80xvZeZK1PQpN@fedora>
-References: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M9SK2Xvk
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso99525755e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 29 Nov 2026 20:35:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796013358; x=1796618158; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KK2Pa7lAgIXm4G1UmrRyFYLG23lCWcrOnmvUplxGf9Q=;
+        b=M9SK2Xvk88D0l8IOLg0m1BOaBmVL82Oaat5ouciWXeC7w49IBVYrmzEIgpN62DLkTL
+         F3iPVcVitJR1wNfp7amGn7lWNbwV9C+xX9I5xMRdw0OOrWYYm3pksyReiAwQDANR78Gg
+         yJJsRWq7XiO0cA/LSQwZDbiMDfYigWuzAsza3jjtsxkUQK7L4HSJPib1pGW58poxpEfI
+         995Kkffa30qp01Ry0v5mulW15lXkBeJnZfIE724iI4jDXZWqSed2LU/pHfaEP+HFpGvs
+         pNb0m2XNHGZerCuzyPSjnF5RVyzTQAZnh8EUYWr0BvGH52x7TU5KWJjg9qMdjKo+KRwE
+         AIIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796013358; x=1796618158;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KK2Pa7lAgIXm4G1UmrRyFYLG23lCWcrOnmvUplxGf9Q=;
+        b=Yy8Kge0w9aGaN4JvnoFEZF0f8nkqhdC71JqcbCqgfN8om7/L2l5QiYp39fPvmw9/WU
+         QuV952Xngb17Qu+pySTiESGknmmhb78GmWrZelyL06MsQIyiqtJkpC0vmx2AwKTDCtBE
+         mMgYlHWgyOYpjxacqKBm/GuiFq44HPt9kaqbHiq9SmUpxhkIg0Dqgeed/QrIWN0Zg6wK
+         INt/HOIvdIQen4wTg9CQKcYO1D9m1PSCA0zKpXObsjUQxQ59S0IekWx3c5jGpEfe56xf
+         SGQjH6Fw3QhcCbE5UkPEb+Qke8BU3KnGkRZuMT9EidMN0OWfCK4rxC+JMB2olVw5djd8
+         cbVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEf33JeCnL5rWyKRbAsV90o8fsRg45crX498f3BYWA1xhgt/r0vM7sRd2a57S57HVzDfKFVOa0gPe94Yh0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WEnc22ySVPsf6jFXpSVVYb0BTQFP3OOs6MDugpcB5ekcCu8UN
+	ks98xKv/BISWT5qTsy4QRIxZBpt3XqjHKqUrspbPCN+J9BRV4CDw5pop
+X-Gm-Gg: AZFdTZfEuR8UKJh6U9aDyaZxaB4CHrbpUvSWvLfbPrbrWiDlkuljup/m+FNrjrB9Gbl
+	k0LEJ65+e5HLWAi7yESfFSzXNWyd4V5Zyj0S45CZ1bqFuXOwHq2tXzoxGNKDPQcunN3YNvmSHns
+	xdEJAH0PFQpekb3OTZUpqGQjg2i8iD8GwL0SGRaNIJIpv8P8pb9JhETkP3CQXI2MN/uvqoJcgO0
+	fWQylk8ezHR0XkLBONjel6cRI5UhrouGiTwaJHoQRm2UVwnRfQWnTWpXWIbA3rNOXgD+nqN+Dp8
+	2Q0EWUwC9zqW7EO6GJj+rvfDp8FHf0dp+b0WL+pocgoYN05OZE6TUqnpLBSUHiBjJfuPH0IN+VD
+	+grDDSotSxChGifEzOO77I8fX8qOd5GC8VLmsXN2ISpP0utJivqcQyEbn4R1uQ0yZWeXGVADsnF
+	kAqDcTOdM7HVOhfmWf6Wc1WBCNa87P6itZNRzwl9VK7wM8l9Ngng02cxZPV1vsokhEg1QV6+UFN
+	qHkXX7rIr+OU2dAcPqf/4Rp4YDFNEz51x1mFxRM/G7t23NKbnfoQDkLU8niahGYJCXhCRagdM3Y
+	uwqGpmOTcyWfFBs/Qx/nEGJ9zNsDx9zriZ0BD5vosC5OTwoNLUpcBX+OnlvKLbOIB4sUtXQnBVM
+	B3BlJTbRHRrPbjtOq+6EAhWnlaQin9MmY6WDODK0ZEdk+5FfLOEqFXtcXOeI8NE/MahOatqw=
+X-Received: by 2002:a05:600c:46d0:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bb88817eb2mr663329125e9.19.1796013357722;
+        Sun, 29 Nov 2026 20:35:57 -0800 (PST)
+Received: from localhost.localdomain (dynamic-095-114-224-004.95.114.pool.telefonica.de. [95.114.224.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906cdcc1sm567065005e9.2.2026.11.29.20.35.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 20:35:57 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Wen Yang <wen.yang@linux.dev>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Gabriele Monaco <gmonaco@redhat.com>,
+	Nam Cao <namcao@linutronix.de>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 02/14] rv: Fix ha_monitor timer and invariant underflow
+Date: Mon, 30 Nov 2026 05:34:28 +0100
+Message-Id: <20261130043428.28631-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <f373c9fd1652b4c5789fddd83a18b9e6e350c588.1793900349.git.wen.yang@linux.dev>
+References: <cover.1793900349.git.wen.yang@linux.dev> <f373c9fd1652b4c5789fddd83a18b9e6e350c588.1793900349.git.wen.yang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,44 +101,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-bond_xdp_fix-v2-1-1e05818a41ef@kylinos.cn>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 02:37:28PM +0800, Hangbin Liu wrote:
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
-> 
-> The XDP capability checks in bond_enslave() - ndo_bpf/ndo_xdp_xmit
-> presence and whether the slave already runs an XDP program - run only
-> after the slave has been opened, linked and published to the
-> datapath. On failure the slave may already be bond->curr_active_slave
-> or reachable through bond->slave_cnt and the upper device list, so a
-> lot of state has to be undone, and bond_xdp_xmit() can observe the
-> slave before its capability was ever verified.
-> 
-> Move both checks into the validation section at the top of
-> bond_enslave(), before the first state change, so a rejected slave
-> returns directly with nothing mutated. bond_xdp_set() repeats the
-> same two checks for every slave, so factor them into a common
-> bond_slave_xdp_check() helper used by both paths.
-> 
-> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-> ---
-> For Sashiko:
-> 
-> please ignore the bond's promiscuity/allmulti/ns maddrs leak issue
-> when xdp setup failed. It will be addressed in another patch.
-> 
-> please ignore the no unwind for bond_3ad_bind_slave if
-> dev_xdp_propagate failed. It will be addressed in another patch.
-> ---
-> Changes in v2:
-> - move the duplicate checking in bond_xdp_set to the new check function.
-> - Move the bond_xdp_xmit() fix in another patch and target to net (sashiko)
-> - Link to v1: https://patch.msgid.link/20261124-bond_xdp_fix-v1-1-e67983924324@kylinos.cn
-> ---
+On Fri, 6 Nov 2026 01:49:02 +0800, Wen Yang wrote:
+> Fixes: f5587d1b6ec9 ("rv: Add Hybrid Automata monitor type")
+> Fixes: ab2900ae252b ("rv: Simplify hybrid automata monitors's clock variables")
+[...]
+> @@ -351,7 +351,11 @@ static inline void ha_reset_clk_ns(struct ha_monitor *ha_mon, enum envs env, u64
+>  static inline bool ha_check_invariant_ns(struct ha_monitor *ha_mon, enum envs env,
+>  					 u64 time_ns, u64 expire_ns)
+>  {
+> -	return READ_ONCE(ha_mon->env_store[env]) >= time_ns - expire_ns;
+> +	/*
+> +	 * Compare as store + expire >= time to avoid underflow when the
+> +	 * system uptime is still below expire_ns (early boot, large budget).
+> +	 */
+> +	return READ_ONCE(ha_mon->env_store[env]) + expire_ns >= time_ns;
+>  }
 
-Patch doesn't apply to latest net-next due to recent 802.3ad update.
-I will rebase the code and repost a new version.
----
-pw-bot: cr
+This depends on patch 1 replacing ENV_INVALID_VALUE (U64_MAX) with an initial
+reset. Without patch 1, an unset clock holds U64_MAX, so U64_MAX + expire_ns
+wraps to expire_ns - 1 and reports a false violation once time_ns >= expire_ns.
+
+Because patch 2 has Fixes: tags and patch 1 does not, stable could pick patch 2
+alone.
+
+Could we read the stored timestamp once, accept it if it's at or after the
+current time, and check elapsed time otherwise?
+
+That avoids wraparound and lets patch 2 go first so stable can backport it on
+its own.
+
+Thanks,
+Karl
