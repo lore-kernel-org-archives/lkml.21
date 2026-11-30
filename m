@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044817;
-	b=DKZMLNt6/0s9IKXqxb/+N0sIqXb/Z8+PB2ftbkH2Y2gBKSdaZnkZB7mUN/+Ik/W6JdYh
-	 xnQDa07NM5wuqB1Ad9E1WdJxi0ePGUfTHodim0qurEj5EnNERIwo4VH5MAO6LtsAJ7LbJ
-	 kwRwBbLPCZA0wArNnPP2/bDzqsTeYdkQWr/5+9fOtjdSikdhSZveMG4UFPDryfW6TmC8S
-	 lH7ehMF5f/JbhsZr6X9FlarKoIJqdxbAfvcV7sR3HiVkXoIG6+KVScXBRIiduJ6lylbNQ
-	 WLX3+dVUAA5385vIJlR6mO8tKy2TM7dWLilF9cPdKDRkdPIUS3ljL8kYfjoloCGZwJw==
+	t=1796044828;
+	b=U8AZaFNGaUjomJvKHpOfpAaixXjukp7lLPPbCcneXMRf+c8bRxMW3KeHeY4GSM6UdjJf
+	 5hIAIVFh5K7ZPuMAhV6yXdFR6z5kZ1J8v/S2XP55LsjVQ+3YiPl8EbfvAn7FZFiMZgD9q
+	 FwRQBdbmYrbRPz6Knq6wCfgkQVqtVLqOs7D7b93x8tSCZVxg5wYNC7tE2s+XEMq0FQtLd
+	 tTxHnkXADclDsFoFC5vzHV9a+tcHXi6zNIodxIWE1BvRyrp6HoXh8kxNu0dMLbW8MKuyE
+	 VUYn+aY1Npohe4dwJA1GY1mS0xHlQQrhQw5Ba6EgygXlF0Jh/VWsZjsoF/qbdqzuCvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044817;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HVdM1BEgCK//PkG/eHXlQFuoEZNe4FmTYc0ZU6GX75Y=;
-	b=Qdb8cGn3HMxn8gS0NUj+IN44w7DKC6A4wKIual4Rh+fRcW8JxoGTljgDZH0sQF2GzeTf
-	 qAR/xh0mlTom5Q41CkIF36/i/KtjMKI5SPjQBQlDJjooyGKsFAskGDJOW+4LZso6tBgDQ
-	 8lnv57P8gnS5i6S0oAin0l0RZQzyPNoxtlvWGDx7u/nepPXmjE+CiLBo0/6qQ+Pl9ZrhI
-	 R0mKp4AQoD4E+lAjqex2XFwGiqIMy3hAnNsAnNaKGuRxKNpyq8GJlDf2nlcNkX7gK+ppV
-	 YDdAiWDTXl7haKNY79dvDLvJ1nTykNjhDwts4h7V9dYfGng3kEhO7tV+fX0v9ibz3YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044828;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=1yyj1rDXyfprRwM10lykBit28gmkg+wPa48A93NQKO0=;
+	b=aUnRmcmkPIyLvj/BrBxjOV+TgwKlAWicMOc8B6Aq84mIdMZc8TX2QVeaHEiNPaFV4ZLq
+	 QHfuU3dkqQs2cGFrdGH9mJlww/ewbu1VI4DgVELK/SXW1zAkytYRzSlDIHjxHPEugltWI
+	 yUuNzojiv3WxYCcqA2MvKy3vOL78myXoZnW2Te6S8/z/RAahN5CpErESnnmazTqtP7sVH
+	 FMz98qDlE8/qSOo7W6yjPyCViPL0rLDfUIZRUD8Vp15bU4uNKmSaKdA0m9lHSgTJFFITF
+	 i3fEScCdTrFoBAFUvKZqTJAucpvX4InYjZKNTd7pKIMAC2KGVIhSg4YxHUo3STJaqXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oaWfj+Y7;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Sf/dpjBe";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F95F606A31C;
-	Mon, 30 Nov 2026 13:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F95F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11F7606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11F7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oaWfj+Y7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=HV
-	dM1BEgCK//PkG/eHXlQFuoEZNe4FmTYc0ZU6GX75Y=; b=oaWfj+Y7tEqdvQkmNC
-	e6RuK+QrDc3Xv0d1JVBIwYt0E+RJGOOOj60nlwwIUg1Tqw1ORWLdzNXcjuqyuDFA
-	Dh5M8PVfNJH5T7cURYTzrRXnwOwFrzf/dB9DebSuDdOZxM+TecOkkEoFUDz8yadE
-	Wbxd81LFuzGZ5Sck9ePwbAJew=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCXX88HeA1rToZoLA--.45017S2;
-	Mon, 30 Nov 2026 21:20:08 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: p.zabel@pengutronix.de
-Cc: linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] reset: qcom-pdc: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:20:05 +0800
-Message-ID: <20261130132005.82681-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Sf/dpjBe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796044826;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1yyj1rDXyfprRwM10lykBit28gmkg+wPa48A93NQKO0=;
+	b=Sf/dpjBeub9OCG3LK993+S9WmUx+/cOw2Mbc3Bmv260hyMzfK39UPUZoIwvVcYJEFkFbuE
+	BdMMfGpXr9DcSErsYYxb27aAC8d5Mw//rhUNBX5LeqqM3XNTFBgP6Jv9UAdV0B1JZBexDx
+	w5C9xhal6U7DtdxPAoLECMEvMWuM76w=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-590-7VdGvDIFO9S3rlkwv6FbFA-1; Mon,
+ 30 Nov 2026 13:20:23 +0000
+X-MC-Unique: 7VdGvDIFO9S3rlkwv6FbFA-1
+X-Mimecast-MFC-AGG-ID: 7VdGvDIFO9S3rlkwv6FbFA_1796044820
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CC61E195399F;
+	Mon, 30 Nov 2026 13:20:19 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 04C6E1956086;
+	Mon, 30 Nov 2026 13:20:11 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Simon Horman <horms@kernel.org>,
+	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
+	Grzegorz Nitka <grzegorz.nitka@intel.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Wojciech Drewek <wojciech.drewek@intel.com>,
+	Marcin Szycik <marcin.szycik@linux.intel.com>,
+	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Alice Michael <alice.michael@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jesse Brandeburg <jbrandeb@kernel.org>,
+	Patryk Holda <patryk.holda@intel.com>,
+	Rinitha S <sx.rinitha@intel.com>,
+	Aaron Ma <aaron.ma@canonical.com>,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v5 1/4] ice: stop the service task before the PF is unloaded
+Date: Mon, 30 Nov 2026 14:20:04 +0100
+Message-ID: <20261130132009.1176908-1-poros@redhat.com>
+In-Reply-To: <179585820637.3135.16053674648760900756@kernel.org>
+References: <20261127085714.1207361-2-poros@redhat.com> <179585820637.3135.16053674648760900756@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,45 +102,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXX88HeA1rToZoLA--.45017S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKr15ZFyfCw4xGFyrXw47urg_yoW8JrWfpF
-	Z3Ga48Ar1Iyay5ta17AFyI9FyrW3ZaqrW7Krn7KwnxWF9xXFy3u390qw40vas8Ars7Cry5
-	t34jgas7ua4UJwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUzc_sUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Qg+B2sNeAgL2QAA3Y
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
 
-reset-qcom-pdc.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but RESET_QCOM_PDC does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+On Sat, 28 Nov 2026 09:30:06 +0000, netdev-bot+sashiko@kernel.org wrote:
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+> - [High] The patch moves the early ice_service_task_stop() only in
+>   ice_remove().
 
-The issue was found by our static-analysis tool and manually reviewed.
+Right, ice_devlink_reinit_down() and the error path of ice_probe() also
+tear the PF down before their only stop. Both did so before commit
+8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit paths"),
+the reinit since commit
+41cc4e53934c ("ice: Remove and readd netdev during devlink reload").
+This patch only puts the stop back where ice_remove() had it, and the
+v6 message says so.
 
-Fixes: eea2926b0a39 ("reset: qcom: PDC Global (Power Domain Controller) reset controller")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+> - [High] The patch handles the "last run re-arms the service timer after
+>   the stop, and the timer fires after the PF is freed" race only in the…
 
- drivers/reset/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+Right, a path that stops only once can still be left with an armed
+timer, and those paths are older too. In ice_remove() the stop in
+ice_deinit_dev() deletes it. With the 12 s test delay from the commit
+message the E810-C without this patch faulted in call_timer_fn() after
+rmmod, and with it rmmod took 12.0 s and KASAN reported nothing.
 
-diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-index eda9c69..8b1582e 100644
---- a/drivers/reset/Kconfig
-+++ b/drivers/reset/Kconfig
-@@ -250,6 +250,7 @@ config RESET_QCOM_AOSS
- config RESET_QCOM_PDC
- 	tristate "Qualcomm PDC Reset Driver"
- 	depends on ARCH_QCOM || COMPILE_TEST
-+	select REGMAP_MMIO
- 	help
- 	  This enables the PDC (Power Domain Controller) reset driver
- 	  for Qualcomm Technologies Inc SDM845 SoCs. Say Y if you want
+> - [Medium] The early ice_service_task_stop() in ice_remove()
+>   (ice_main.c:5390) does not stop the service work from being queued…
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Right, and that window is as old as ICE_SERVICE_DIS, commit 8d81fa55bac0
+("ice: Introduce SERVICE_DIS flag and service routine functions").
+Before commit 8a37f9e2ff40 ice_remove() stopped at the same place with
+the same window. It is not changed here.
 
