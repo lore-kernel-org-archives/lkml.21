@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796060007;
-	b=vBt0zO74ob3f42SXtxlh4skPFAnPMz4oequYOF0O0MyzuEn22JbwS9UflK4BBgm38Xre
-	 ptuwjpLsm7mX0YAqw59OjB4rUWE9/CTM26v/orIMOdjHqx4ZKfEpBcMQI+V4P0Cuh3/n+
-	 oCSZ4rr3raLmjah4zXfF25BWb1eDRJznYYzY2ND2jkuWAE/OMhgNGh6ooQ553qU8pULx0
-	 OGaiwEhTFTRC9eipNxcaZ21qN/+2ZDf78f2eChczydm+fsX9eK1oVIFTLKOrKSIxsa2PB
-	 LI4NzRBxViz2VCLqFc9cMnWeiABubv3giLdEhCRKLDwv5K4nS6tX5SE9vt8GZiREbPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060007;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.67
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796060059;
+	b=3k6kuA4aodp9WBzrns7X8m56q2NouJ9o2hgyNclVqnIOK9ht722xF1JiW891fNmT+aKl
+	 awleRdR7juNLKP5b/HzbnC7LO0egkcmr0vOLgp+BvbYj9ZdTMGYnXBi2wA7PG+Q1HL2EM
+	 P6k00tCpNbZf8ldgCwES9OYpRK1iNRvjaPceb1XXa7j6J3mNQaga2ZV4hmOnPx8GnuaSL
+	 sxJMNlhbw2t+Jo6vxDze99pdzYF1k06pkk5ZVJ0Miu2XpZM/ewBrNh+KDMWF8YmIG9VzV
+	 4f6fMFdlGRXLVBqfIh/KjPnZiYv2RxRzMFe0AiotcPweFsB1kICh7Bl8h62M/Q9XrwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060059;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
-	b=zcDhOPxDJcd/ZeeEy5gvalv8NQyWkMyvVsOB4ZPTwxbeEicL4wINjezkagVTUH9OLs7k
-	 svQuxGkg7oZZg3fb3MTFUftkJXbd9Jyq9VDqUpFXSSZ8OoRLKjLcc62jioTRQxLDprDcz
-	 vmSyWv2FNm9neKyBFQ1mleus1wPAurDwZGKfTzJxKPcyHz1Qv+UBkb+BjDKKsw+HxdcqR
-	 jLbIz4CKEaNP93osw+r8O42+oHNXMcAOXAQBRo7ZFusYKUSCtxEz9q0wZJfgcGXA5yquB
-	 ucoxF1A88TszDfjEKBA87uptUI6d4SYCwBNCSFV4ZbUIjtr7NS5ER20d52cZXcc/V0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
+	b=J0ZMHwYuDd9+DzXaGkqNaKYFNf05KlEKsKXcu/bfsXVxrA3GeF7Hv0l0YU+yig16ekpl
+	 K8R2TJScQLGbIrzIcTCMQTA746l0e4ny64kSvLFDzsOfVOHtWi0uE44hdvTXilQfsALaZ
+	 S/n2RX7M9xgrZg0hdPh7WgvMOj/aPiE5iRe3otx7cEQwr7PTLC5i6tR0hA1xIf2M7cdOZ
+	 6T0Z08QOE9+Gw5M0hBdjKrEByuhbigoaUlJNsEpycf5W7Cn0GoSVkLAHd2YK//oN6J0ex
+	 IkSqgqcRBOrkS1sSVhbjmq3ZzEvR4BEGxDy6zdRQ7dpYzGmSHi6w2G0qyZmYI5W4XaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+UWBbqO;
-	arc=fail smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPDBJgs9;
+	arc=none smtp.remote-ip=209.85.210.67
+Received: from mail-ot1-f67.google.com (mail-ot1-f67.google.com [209.85.210.67])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA50606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DA50606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01614606A329
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:34:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01614606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+UWBbqO
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be9601f31so9174452d50.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:33:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796060006; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G7+dQ9x2+v91KcQS4/Ie2stpQU0cIkJiBFJND5CQWm6QI27pkN4huOT1XwMb6yf9Uw
-         qNhUHE8ufrARYzNcA2E8hzm+EsaJADdCnvEo078Hf2gAvc8BvLdZCYNydeoosFDFdjrp
-         DxSpePgxTv4bkzuV8xUwPAPwjZB0g3D08Ck6wpxs+oG75PqggrxNzOJutNT2a4HYk2U5
-         k9HR5Ld0Yi/4CI4V7sSjtDCjGWk3YcSOKcP0shtBxEqLuzjZuTqYreAX0x2hDr9K3UT7
-         0DlUFMkkPDTC1Xh2ds+zWr8JNrcFU27czWCA1FHZO2T5gwI7dFiiCADpOHFlxiwoXUQ+
-         vfJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
-        fh=JvGjAdk3CpayOoZCQpd0WJwHLdG5CMqhkPJvVBIVcr0=;
-        b=hoy8AJYJj8mxPV4t7vi5z3fYcJ7nRmRLhFDayoUaPDQiQDRIqp/uT+ya6d+Q3OX1De
-         IsB7vTSfOy2K33hv5szgTZE/laPOVTU+79B5HxBOhDzXhUvrYyA109alTklviSxnKfrD
-         T12ekgQ2Y7vyOwUdNdpP9G341/7LtnhOrehpzLslNRuOSP1dSRHkc26uBmsSqe/KWChz
-         bhaMeqhTbZ5DlYUXzFs57KcN+JUIJA50SUlgcHJ2GnJdaCyoCr2ZK95mOoYR7p48cXdx
-         zZzZnyOt4wY0/HRnkRZsrJIIiLpqhEP8Ji2Q+5kMQrfni7ZANuIpy01Hxg0P56lCm5RS
-         TOkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPDBJgs9
+Received: by mail-ot1-f67.google.com with SMTP id 46e09a7af769-86103aaac12so6170117a34.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:34:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060006; x=1796664806; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
-        b=d+UWBbqOswHKCehzjFamcwgD8EKSqb67UCmLM0gSDRe831vX4jz6yoUszyfTYH2IpS
-         rq2U1VxuuWnlUYBvEGw29Rq3C1dM9tfJnwX8cpRC0iKX+TSjJUpzoPtsV8Pcf0DuAQlU
-         s7FiXdMn3VJ2HAXlVbXSO56tGFFcSh+I1BVJSoc8RzXAyz1T5qs13ipAB8D27ozzR5gV
-         1GgZkMXb8a4fkPLLb2tAtxgdmer7APiAQcWOR43yp8CFLYhL95UdiWLnCp6RCzkKf20h
-         ti88UuEXdVcwSCfuOAsEFOnAM9tXXdt0pRnoTySJP+03DiDjSv51QpIjvvAVIqr23X0E
-         OQnw==
+        d=gmail.com; s=20260707; t=1796060058; x=1796664858; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
+        b=vPDBJgs9xQmSgxqBvwzz6TnJwX46/n105lLSMAgzRDGgEhJtZdUk7IVC2KEMqK4dF0
+         AvrRxcAsSWUMgNm4akRGBqcvM4ckaSHjDny7SD+bpmdFiOXBRktiuSRbu9bczBbrT0LY
+         Yt1o+qXXK2Fy4qADemX+Wr9XJfBNTR/JS0MOtxEf9dL5AXuOfjiwWSnx556X9AB2m3jX
+         zpd62JOyekLJ7fYwpVQY2JMvZFzuvMKXONAoey7wpNJyqoLLkUKWw3Al4j9kXhzocOmy
+         auxnz/0Zv63tOLr4ap2EvcHoVJYP2xQnaxJXfLhCtuaWGvRmFYBEfJOaX1jZTfi6rdBR
+         yHCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060006; x=1796664806;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B3YCWfxGlcvAX4d5ZXt+I9cwlm88eeuEMMajLfz76o8=;
-        b=ete75GoiboNC/6vZnOs1BcJwxFWpjxu7A9dFcEfODr5sLPMAEA9KaTRhC7xxTLbDOb
-         vBRD8zXStMuQkor3IgjWvqj3x3eLSyKGBMRybbC0CRmiC34LGJfgYnk+GsZ56XJmrKZO
-         BKju0E71BEZG/7B42dnf+MC50cJ/clp/09Sr+Z/mRX2qQfzl54Vh/ya9zX1/ZWb1TsTY
-         de4aL2x8CATmWyxkssHT1C2zCT1Vs1sewFe9IwukYse2AoLqZSqmM1HcrEtctBKRHqj8
-         Ji/1zoPUwdwiXYghW6q0U1gIdXwiJShEY+v1CDGk3VkHbMDAYRWYhwoA/ciJl3J+3lnM
-         PUeg==
-X-Forwarded-Encrypted: i=1; AL+hErEUQ+BWFHss0tPhsQ5saEvVH73LwKAqDumW5ZJ9LiEP8ZMgRycZbRRVAl+CcPPWwZ2EHOLNyIOBP0s6Wa8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HGk9cPifVOagJwmOU0BQzni2SN+/ECL16Tht7HZJ6k9fb7Nke
-	cSqv+7EnxYgsOgwuuuXliKdaf3c6eqXYMe7nxWdtkKDM8ku0obwtPBSnp+B3BjsupztX7tnIH8B
-	v2e8dUvxAMEA8L9fOs5lRGlVya86i63I=
-X-Gm-Gg: AZFdTZdkbHEH/z7HYOZVPN2Ls1BVEYaiX/CHWUSNIceH9kwcJei+PDFkjILbQQ6Aa1z
-	zGOb4jdP+NnFcSNoV9dytj9aHJvFYw/JWgdjen6CJ1jbUMcrBYeOJvZZ38fLLUd6ucm7Gfdn1CS
-	hXJZC1W/BxoRW4Ggn7xTHIMom8z1+06hRlvWUcNWIfbimQ5YCED6qqs2xxNhrTTnV3RFixC8hw5
-	Nk4O0EqluMVNUXNoUoY/ZcewPlEMIDzISSEFVK+6Nx0bnBDJ6OrwvW2MML9pzp0w2wjhP8uCBxS
-	L+hVTIqVR8VMNd6CHBKTUaGWPdi0ZVCg2E2X/qqz1tnK68fpxpM5j9VeW51XRJ6sU5uPp0C4ExD
-	e9C6dDJ3VVRToVWwybczGqXjPqy7EuI2CyxCXCaPOnA4UonfXGXEM81BU/kZczQJlFEDVCORMVk
-	vV9uuZPYwPy7OMBoCByl79kukvzeklv9btD4sIEO0wEUpRTO72NyfN2D+U5cY=
-X-Received: by 2002:a05:690e:144d:b0:67a:8c43:753 with SMTP id
- 956f58d0204a3-67df44fba7emr12265349d50.97.1796060006391; Mon, 30 Nov 2026
- 09:33:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796060058; x=1796664858;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
+        b=cQjYzzeERdtRPv3iEiGAUXFa4mOPl7nqV3I8f2BZ70pyGuzs+KmeX4icBReFnfkTmE
+         NNkhhB5XHNjsViuC6xUDImAD6qatXyTnALWYtSS+JqfBSRSsRgtbqCZsQzSN9EbKuSPf
+         uStG9IvKsd0ItUXSK2O6wncVepuvrSc0UY06dVHXsNQtMUB9iz8PajbQcMFxEdTDtt7o
+         7OJ+T7OLt+3VJcxgCm6OqGhUZHXhDu8rWLz7A0yAPEZW/4ve/0EwNRsi1reEF3sssLX7
+         X1Nh5owdonceeYfAheLp1JOrIMDD6tTKkf8Su3No9K4vFvfLfuSV48eC5Nz6FbIrhgrL
+         bjdA==
+X-Forwarded-Encrypted: i=1; AL+hErHwTuFgzAH3kcQu1wS5T4NCYliwVgyhJE9tYKBSMNzY59cBNqHOhgIkeB4E1TFQWQmkociIu/o/wo6m6Ps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+J3obzturqAujkxjnfTtywevx3KCx9Nv1Prj0rZkHit/3gohQV
+	VQaqYBhKDvTP1yMA+3lCEjdhWthXIt/AOc7LdFjkhyPO6ebPenMn3nBF
+X-Gm-Gg: AZFdTZefP9VRv1suinSeOmfJkrlrUIuRqVVkkK28p1Fqm+KOzfvDb4N7FlgmjqyADex
+	mJNa1z1t94TrAgMluU45x1aLEjqhAm+mXDWHZdYytJbD+g7L8pUgYFTJtubaAL7S8jvoumKh6mJ
+	h64HG/UBqKaSI1YHMI87h1AZopnzeTnRhE+AmbhspJ2uNRBRXyXO4wL+fGIrk/IWHA+sfEzz7B+
+	CkKMWMIMuiDiII7YYzQlyFnAr9i0jbGNpAQ65GxOd8GaQdfX2pJ0mEgoYJiBBejB6/LmVOmAziU
+	fD1LjH2NT/b45rOh89uwotL/OzsqFQdtGkeepuNmcoEBjag2Qn5d29sYWMkTYYyBZ94HHFD2FTt
+	yLh/dYAn5QqpWQSJnqNAqD6VNNNR48hbGGKMZUADoTi/u+OeqsquhOR9eWf0q+8BOFyOy1h7tVz
+	K6i9YatX9zBbyBwxWpUgbrLj5r88QtOvit/sXa83KzK2MaEKRf3pX1H+kDHot9LPagVi0YqUG5I
+	s4bHjPRNVEz/Mu14yl1AxZ/FyeOidPIfnrQGu1Dcc6eie9jZQhcSO4AbaBLo1KpJRL1EPTJcNyo
+	nWbTLhoA4W4UjGVDmdU+fBtjcoyK1OrElLMPrET65wWkcQrWoT/0/0zfEfGqE5omhHMhILxY0ZI
+	IiLVM3ps+TvujexzYHho=
+X-Received: by 2002:a05:6820:7083:10b0:71b:7a73:de5d with SMTP id 006d021491bc7-71b7a73e5d1mr8953048eaf.17.1796060057886;
+        Mon, 30 Nov 2026 09:34:17 -0800 (PST)
+Received: from [10.10.18.223] (wsip-64-207-253-118.tu.ok.cox.net. [64.207.253.118])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm26121126a34.8.2026.11.30.09.34.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:34:17 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Subject: [PATCH 0/4] wifi: mt76: mt7663s: less work on an idle link
+Date: Mon, 30 Nov 2026 11:34:12 -0600
+Message-Id: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,51 +93,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260820174633.1570398-1-alishmery18@gmail.com>
- <6aa2fe72.eac42b64.1fb192.4ea4@mx.google.com> <CA+YCZ+oe9gDvL1VeeXu-kCe-bZu3nbFUKv9JaUiq0BWvNLe_qw@mail.gmail.com>
-In-Reply-To: <CA+YCZ+oe9gDvL1VeeXu-kCe-bZu3nbFUKv9JaUiq0BWvNLe_qw@mail.gmail.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Mon, 30 Nov 2026 12:33:14 -0500
-X-Gm-Features: Aa3M54p1NsLHSk9l4GE6E_8zj4G6qrq4NVVBBaSOR6jloMxVQpL7OAXxEWNT19s
-Message-ID: <CABBYNZ+k3FxfbtbenAt6Nb5m375y0+vhYbZju9YO7kKbwbxC0A@mail.gmail.com>
-Subject: Re: Bluetooth: SCO: avoid deadlock in sco_conn_free()
-To: Ali Firas <alishmery18@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBtoO1DsVcSPzmQa0FYSlYF49
+ 8HeBd4NxipskNwNypeY1ALJhcbBtOQyMwpBchB9bEMIHepbT0ZbeKVa8NztUM6blBm3o2vRSCo
+ KrYwT++ipp1efMzQOduWPfP/VMD7PD4ocXDh6AAAA
+X-Change-ID: 20261117-rbrue-sheldon-upstreaming-mt76-sdio-idle-ce020d9d39aa
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060056; l=3185;
+ i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
+ bh=w6npckWZH/Sbhi9xll6eK9zEiyPAbiuyDPuj1udbaaI=;
+ b=87MZKPmR+WL8aqB+oXPIJiCcbvz9O3lOq8yEWRE4Ctki9JUQ8hDmpqY71ZXa9H5t/nd+93vF/
+ jRQUOADCf27AntA3VXJzY8tEvCjVrUWSS07QsvHloy6cauiAkQAldHR
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-Hi Ali,
+On an MT7663 SDIO module (mt7663s, an Amazon Fire TV Stick 3rd gen,
+MT8695) associated to a 2.4 GHz access point and otherwise idle, the
+SDIO host took about 6200 interrupts a second, and the CPU frequency
+changed about 90 times a second as the FIFO txrx worker kept waking.
+I found two causes, patches 2 and 3:
 
-On Sun, Nov 29, 2026 at 11:51=E2=80=AFAM Ali Firas <alishmery18@gmail.com> =
-wrote:
->
-> Hi Luiz, Marcel,
->
-> Gentle ping on this patch submitted on August 20.
->
-> The Bluetooth CI passed, but I haven't received any review feedback yet.
->
-> Is this patch still under consideration, or should I rebase and retest it=
- against the recent SCO lifetime changes?
->
-> Thanks,
-> Ali Firas
->
-> =D9=81=D9=8A =D8=A7=D9=84=D8=AE=D9=85=D9=8A=D8=B3=D8=8C =D9=A1=D9=A0 =D8=
-=B3=D8=A8=D8=AA=D9=85=D8=A8=D8=B1 =D9=A2=D9=A0=D9=A2=D9=A6=D8=8C =D9=A1=D9=
-=A0:=D9=A0=D9=A1 =D9=85 <bluez.test.bot@gmail.com> =D9=83=D8=AA=D8=A8:
->>
->> This is automated email and please do not reply to this email!
->>
->> Dear submitter,
->>
->> Thank you for submitting the patches to the linux bluetooth mailing list=
-.
->> This is a CI test results with your patch series:
->> PW Link:https://patchwork.kernel.org/series/1149255/
+2. The other-BSS beacon drop that mt7615_mac_set_beacon_filter() turns
+   on at association is undone by the next configure_filter call, so
+   every beacon on the channel reached mac80211 (about 300 a second
+   here). With the bit kept, it is now set only while associated and
+   cleared while mac80211 asks for other BSSs' frames (monitor). This
+   one affects the PCIe parts as well.
+3. The SDIO status worker was woken on every queue pass, with or
+   without completed entries. mt7921s shares this code; I could only
+   test it on mt7663s.
 
-Please resend, it is no longer listed in PW.
+With both, the interrupt rate falls to about 3600 a second (and the
+status worker's wakeups from about 1100 to 200); association, ping and
+a 40 MB download behave as before.
 
---=20
-Luiz Augusto von Dentz
+Patch 1 comes first because patch 2 makes the beacon drop stick: the
+count of AP/mesh/IBSS interfaces that should turn it off has stayed 0
+since 2021, so without patch 1 an AP brought up on the same phy would
+keep dropping other BSSs' beacons. Tested with a NetworkManager hotspot:
+MT_WF_RFCR bit 11 clear with the AP up, set again after reassociating as
+a station, and debugfs refuses runtime PM while the AP is up. I could
+not check the AP's beaconing from here (no 2.4 GHz receiver at hand,
+and the world regulatory domain doesn't allow a 5 GHz AP).
+
+Patch 4 came up while trying runtime PM: switching it off through
+debugfs left mac_work stopped. A related question, without a patch:
+with runtime PM on, mt76_connac_power_save_sched() cancels the pending
+mac_work on every activity while the chip is awake, and on this idle
+link mac_work then never ran (0 times in 20 s), so the survey, MIB
+counters, SCS and the tx status timeout stop. Is that intended, or
+should mac_work be cancelled only when the chip goes to sleep? mt7921
+and mt7925 have the same pattern as patch 4 in their pm_set debugfs
+handlers; I have no hardware to test them on, so I didn't edit them.
+
+These patches were written with the help of an LLM.
+
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+---
+Ryan Brue (4):
+      wifi: mt76: mt7615: count beaconing interfaces again
+      wifi: mt76: mt7615: keep the other-BSS beacon drop in rxfilter
+      wifi: mt76: sdio: wake the status worker only for completed entries
+      wifi: mt76: mt7615: restart mac_work when runtime PM is disabled
+
+ .../net/wireless/mediatek/mt76/mt7615/debugfs.c    |  7 +++++
+ drivers/net/wireless/mediatek/mt76/mt7615/mac.c    | 32 +++++++++-------------
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c   | 28 ++++++++++++++++++-
+ drivers/net/wireless/mediatek/mt76/sdio_txrx.c     | 14 ++++++----
+ 4 files changed, 56 insertions(+), 25 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261117-rbrue-sheldon-upstreaming-mt76-sdio-idle-ce020d9d39aa
+
+Best regards,
+-- 
+Ryan Brue <ryanbrue.dev@gmail.com>
+
