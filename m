@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036125;
-	b=GZ6JHVUo3avh0xqbBtOT9SnkHY4NWzeHQ4vlxHz2KDHo9Ts0vHM/RO/Ug2TYgy++pWet
-	 niDW9eCyiFcMNZ5cH1LM088oXORcRS9da1cffA4PLRqrU/czsRkVdBC7nnRyhAWgyi8kb
-	 ous7r82mYRMTDeZQg6VPmU70WOSkqTCortaSe3sLOEFeF0gknR2i3I+j8HGQSlec3Poel
-	 KQNEgY5C4ARUKPFMowVKaNesVCeNy8MfubwsM6AVU54xlcpzpoLZvl7VJgfCXafoLio2z
-	 VhrXWCP5Q1SlTvFent90M0kiGQJRBM5kAbaXWfu4t2CxbWpMWf58dQ8MdKh7cV4eAmw==
+	t=1796036176;
+	b=S4dZ30xybpIVah7g37YF0aiSBklmUZon7RpsSxm/nx3ilaihURfooNG4IxEmjL2yUb+5
+	 hzc/2SlLCKnNwL6tIWiggN2StoAnSKL9B152Pf4sO/3H47QQidqn9RoTTtD7qN7DYnCig
+	 SlOLElqbVcv0EIMuFRAQvBAEU7UYxECm4z0zrBJ+qAlN1VaecnYbmItDwcKqDaxm5cWEg
+	 iiOKs7owMMJWpt6rxJksihVtmChernESI0Zcnk49J+Dt2iPrCt9q/hqYovL1FVJTWsy+9
+	 MbmZl2mWNNWsA/q6viTnNljP1zAyzjJ2zGo4EV3wL/2RrcPUA9i5WiwoZyTQAhnIkkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036125;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yAMUI7RJjSftZlsnA5CcRqTEysy8bdtsXQM8XzTC3N0=;
-	b=GYcGlBaeJVgdHIXfxlVCdphYPXl52KuOqHdUTCwf5cFPswrfBkTkxbNq2pWlW2Vo2+uH
-	 1sVddp7/9dsVIRKS7k8NDx5E9C20Jn42qeEROL2fBg+61KDspztlIYQLL0On9lYgJ6Pbq
-	 c7NCpFGmFa0tAi2majvjUyyJlJ8Jn+uBezhTLAAPSRv5dwpjWyU+r6S+AN46C0UxNSLkI
-	 Ge/Ik/1lm0BmeTllGHQnHYow9qUPhoZwdpKPm73CpZD2pjy9UCM/81wkNl8bowLFrr6yx
-	 85cO0hMYBO7Tmb0ZrNrn8JjfkwS/ZPYy+gWiL0U58us4AqUpl1PaRmA4MG/HLUfigkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036176;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=T802uOvhUJiiddyWWOvCQLtPHSY3E7/pFrV3qefeez4=;
+	b=Nd9cJE3+YVahJV0VLIUj53M25QKBayN3g3Qc2qk0LJAEHEZOqAqg+1qcPBTDwbDKEN0c
+	 SfaTTyvFSdNQeyxn51mJo3IK7Ly8alTVj0tmyElzBj8MaEiiwMMz+TxcU27k0ludFaBvJ
+	 8ttCNbRMjpWQ/uc6Zwm/tnIOC2GHHnZcUr29g1Xe3FYQNELXJcYQe+ua8MEWYh1ZRCSBL
+	 IhW2ZJuZ2eX9m61cGT0S2wmIH1/42VHGUX9nK+JNrXyiNETkMApoMUZaze3cMWUxF3w4T
+	 DLsAu6vZha1WrXOXa/T66lOsb/ixsyx6kp5NUtMt4RLawTK4+jXw06khtH5TU2rPCBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b8RbNfcM;
-	arc=none smtp.remote-ip=115.124.30.119
-Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D13B606A31C;
-	Mon, 30 Nov 2026 10:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D13B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XU2XS+GT;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A7FF7606A33A;
+	Mon, 30 Nov 2026 10:56:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7FF7606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=b8RbNfcM
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796036119; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=yAMUI7RJjSftZlsnA5CcRqTEysy8bdtsXQM8XzTC3N0=;
-	b=b8RbNfcMb5XTgq/yvhM22u75BDkUUhfZswPHdi1GDYNHAtZ7m9YAQcsNZJHS+RHyBjnThKPrqGpRkCDu+DT7pbGa2ZayuM7o6zhkc8afpcBM6nUCApT9v/Qgpet8JIdfpU6VloxNzuwVIQkOdomtYaEycROlbdrMSuE3F72iWrM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R291e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=qinyuntan@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XFk0N6F_1796036118;
-Received: from 30.178.69.131(mailfrom:qinyuntan@linux.alibaba.com fp:SMTPD_---0XFk0N6F_1796036118 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 18:55:19 +0800
-Message-ID: <6b2e7e63-56a0-4bfe-a86c-67cbfd5f83b1@linux.alibaba.com>
-Date: Mon, 30 Nov 2026 18:55:16 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XU2XS+GT
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4630E1570;
+	Mon, 30 Nov 2026 02:56:12 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABDBC3F86F;
+	Mon, 30 Nov 2026 02:56:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796036175; bh=WUYUlS4AC5dQawdVfGd4+ziNIyQxnIIlY0NaxLGdOpo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=XU2XS+GTwQ4Nk0UjarCg6I6or9qVQEJXb6a5pu3fkqu+nT8w7nSLV1v3mfiK7UXaI
+	 c7t5Ydlpim3ndgllPjwCuGw5gCo7YqyERUMKs6sKXJoqzugFwkF2CqFHmCNPbUAoml
+	 gY4mvEQQ2rCbYLbn6jMQBxg69M0dYl0L4O2FxMJ4=
+Date: Mon, 30 Nov 2026 10:56:12 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: James Clark <james.clark@linaro.org>
+Cc: Ping Li <leeonion.muyu@gmail.com>, robh@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	will@kernel.org, mark.rutland@arm.com
+Subject: Re: [PATCH v2 1/2] perf: arm_spe: Validate the inverse event filter
+ against PMSNEVFR_EL1
+Message-ID: <20261130105612.GK861809@e132581.arm.com>
+References: <20261130061331.90095-1-leeonion.muyu@gmail.com>
+ <20261130061331.90095-2-leeonion.muyu@gmail.com>
+ <da259d87-6b50-4598-9c7b-8f2aa978d8a1@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,85 +64,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] tools/power turbostat: Fix average format for
- CPU/core perf counters
-To: "Zhang, Rui" <rui.zhang@intel.com>, "lenb@kernel.org" <lenb@kernel.org>
-Cc: "michael.hebenstreit@intel.com" <michael.hebenstreit@intel.com>,
- "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
- "xlpang@linux.alibaba.com" <xlpang@linux.alibaba.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261124032723.157254-1-qinyuntan@linux.alibaba.com>
- <20261124032723.157254-2-qinyuntan@linux.alibaba.com>
- <766176a7044fcb1886bf65b3a908c7f0a354fd6a.camel@intel.com>
-From: Qinyun Tan <qinyuntan@linux.alibaba.com>
-In-Reply-To: <766176a7044fcb1886bf65b3a908c7f0a354fd6a.camel@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <da259d87-6b50-4598-9c7b-8f2aa978d8a1@linaro.org>
 
+On Mon, Nov 30, 2026 at 10:42:48AM +0000, James Clark wrote:
+> On 30/11/2026 06:13, Ping Li wrote:
 
+> > config3 is validated against the mask probed from PMSEVFR_EL1, even
+> > though it is written verbatim to PMSNEVFR_EL1. Implementations are
+> > expected to use the same bit positions for the two registers, but the
+> > borrowed mask also lets an invalid config pass the early check when
+> > FEAT_INV_FILT_EVT is absent, deferring the error to the later
+> > PMSFCR_EL1.FnE feature check.
 
-On 11/27/26 1:53 PM, Zhang, Rui wrote:
-> On Tue, 2026-11-24 at 11:27 +0800, Qinyun Tan wrote:
->> Perf counters added with the average format report interval deltas at
->> CPU and core scope instead of the latest counter values. Their
->> summary
->> rows consequently average the deltas rather than the counter values.
->>
->> delta_thread() and delta_core() only preserve FORMAT_RAW perf
->> counters.
->> FORMAT_AVERAGE falls through to subtraction before the summary is
->> calculated.
->>
->> Preserve FORMAT_AVERAGE values in both perf counter loops, matching
->> the
->> existing handling in delta_package() and the MSR counter loops.
->>
->> Fixes: dcd1c379b0f1 ("tools/power turbostat: add format "average" for
->> external attributes")
->> Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
-> 
-> Then what about the PMT counters?
-> 
-> This is an interesting finding. It appears to reveal a broader
-> inconsistency in RAW/AVERAGE handling across the regular, perf and PMT
-> counter loops in delta_package(), delta_core() and delta_thread().
-> 
-> Len,
-> is there any intentional reason for FORMAT_AVERAGE perf or PMT counters
-> to undergo subtraction? or we didnt assume they exist?
-> 
-> If no source-specific handling is needed here, could we use a common
-> macro for the preserve-versus-subtract operation? That would simplify
-> these loops and keep their format handling consistent:
-> 
-> #define UPDATE_COUNTER(ptr, i, member)                          \
->     do {                                                       \
->         if ((ptr)->format == FORMAT_RAW ||                     \
->             (ptr)->format == FORMAT_AVERAGE)                    \
->             old->member[i] = new->member[i];                    \
->         else                                                   \
->             old->member[i] = new->member[i] - old->member[i];    \
->     } while (0)
-> 
-> The callers would use UPDATE_COUNTER(mp, i, counter),
-> UPDATE_COUNTER(pp, i, perf_counter) and UPDATE_COUNTER(ppmt, i,
-> pmt_counter), retaining any counter-specific processing around them.
-> 
+When read v1, I thought pmsnevfr_res0 could prevent the inverse
+event filter from being configured when FEAT_INV_FILT_EVT is not
+supported.
 
-Hi Rui, Len,
+However, the current driver already prevents this in event init:
 
-Thanks for pointing this out. I checked the PMT path: dcd1c379b0f1 added "average" to parse_add_command_pmt(), but the PMT loops in delta_thread(), delta_core() and delta_package() still only preserve FORMAT_RAW.
+  if ((FIELD_GET(PMSFCR_EL1_FnE, reg)) &&
+      !(spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT))
+        return -EOPNOTSUPP;
 
-pmt_read_counter() returns the current field value. This appears inconsistent with the intended meaning of "average", but I may be missing a PMT-specific reason.
+> > Probe the supported filter bits of PMSNEVFR_EL1 separately and
+> > validate config3 against its own mask. Keep a full mask when the
+> > feature is not implemented so that any attempt to use the inverse
+> > event filter is rejected at the earliest opportunity.
+> > 
+> > Fixes: 8d9190f00a975 ("perf: arm_spe: Add support for SPEv1.2 inverted event filtering")
+> 
+> I don't think this actually fixes anything or is required. The ARM states
+> that the availability of filters are based on the existence of the same
+> events and features for both inverted and non inverted filters. The pseudo
+> code also uses a single mask variable to define both filters.
+> 
+> Unless you can show some specific exception?
 
-Len, should FORMAT_AVERAGE preserve the latest reading for PMT as well? If so, I can extend the fix to cover these paths. We could also consolidate the preserve-versus-subtract logic as Rui suggested.
+Based on above, I agreed this patch is not quite useful.
 
 Thanks,
-Qinyun Tan
-
-
-> thanks,
-> rui
->
-
+Leo
