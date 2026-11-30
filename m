@@ -1,56 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057190;
-	b=dhM/mpcEFiaUXhdLgysTDayoPbACKY5EJ3rFk6tQAYUhrboJ2V3fqw6oLmNGaaQwNhtH
-	 EvYQay+Vxs7Vfk8i+3hUTCl7HN9gWWhFEwSJUaeLAkSV+RcWifWFzetr/e7x3rw2L2Ujg
-	 mG2zTkvztLwwqVgPjDyACKhVdAfpQtz1Ve6R2a1nsgtGVEcAlmSLn8YNwvxoswE50xw19
-	 Xm+ZhZ82lPQd6lwpiJbpGEHUjTNBhg1nF6a3VbakjOXfYssY0z2/02EQwrAnlZyXnDmvp
-	 Uh9JeividzigISpdcEhsbY2hxBLFPlW1Ceguloh0wjNVJBpE9lNYdiQrjzWqNcoiEVQ==
+	t=1796057234;
+	b=DU5+yTg24dKd2qnq1mzAlpo/98pCYdfXWMABFMutJNoWur/TFfqxl9dcEj+gBT9bxVfd
+	 EXSEP+VeWObqNbfVgESKs91vSsp7ggtgS/wUgvq/z9RXR0YS4lirGlwHu2Yg6hQbDSkbt
+	 enGfmCROFVbNtmCgI86yHJjRsAQQfxsJ3YASjqjV9LBu/mveQeXh9QVGFq5f0NfxiHLna
+	 Z9gDt1u0NN8DPzNDp0tAUgQ+UCRLGhQScFC2BfeERKKPmzDW9Cb2Xh3AJHVtubUYyuVom
+	 t2j2XZL4NDnqaUkn2W7C9hk57LvwAB34DdsHX3aDCBdkEYtrC7xPxV8GTeHCXQpCgPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057190;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VDZrCP2vWWGJmAJgf7R9jo9azHtFJOSrShSXl0XF60s=;
-	b=MKOMaEouVcx3fyK2pVr9dtMe+OO4jARLNdxSdWqpbERVdXlMowMKS0oNrfBRq+XzdOcO
-	 95VZQyrqbS/AQpNpJe1O4uimXd55WJDDH9huNwQwUkjDILz5rtgeuyBa3YZCFirkZlaHh
-	 2daop1wfOs1d4DEVNxk5iKPYi+JrFKiQ4/5HcUdmSTY8CxOL8A9aVZYKOSSiS1AeN55ET
-	 kClUBuTQhrTuQG+ZP8E2TJA4q67XkBkm98zzOsca2NAFX/H3AfhQNzap3FY8+hwtOgxR2
-	 Kb4B16ZjBKzHpOrZ/kR9EpAIjDTHUuZhWACooMpu4+EU9iZcWC0J6dhB7Ha4IPtrzwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057234;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+	b=nRqEAyAYBptmUXV2Z5YbM/MrXsvIZGxhdaDrk2AJVQ/NFiWR+QpxViguTLSmR1JvotY3
+	 J5ESdYiut61VxFHlJMc2cUyLu4otb9lb6NKZv1F2hGIQpdIIHbQzmbi+TvLFdOyCAmQAa
+	 k02gQhEy7NZ50dC3swPn0ZQe7hZVNU6zSkLFZKKTavZnfUCEk25ePYR4vVxr9U/W18pzJ
+	 IF7w5vFgxoeJFL27w9qSKpJfGgz+eyewzlfbSvDSyDWTZ8fPESusPW8K5yOq/aDhthpGt
+	 KC4zVTXvKVLCtp9xrDSpdGn+bCjR79sHxJ6bOYX25en9IMOV2fHFkSfWjEvp7e/zY6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMuL6pwn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ABVDwK1L;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Oo4syQQj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E19606A31C;
-	Mon, 30 Nov 2026 16:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E71606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E71606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMuL6pwn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553A91F000C1;
-	Mon, 30 Nov 2026 16:46:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057189;
-	bh=VDZrCP2vWWGJmAJgf7R9jo9azHtFJOSrShSXl0XF60s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jMuL6pwniHhWlE6c65UjYZsBqi5d5n5WNierfjsBjE7zbtiUsvUk/nNK4z+rxUits
-	 aV6kebjSJpCKsOhoCs8B0BMpz+C4NGJSnjqGPcZqhHp4H01ULDungt8j6p2TM6Ehif
-	 wgIOeyz2JUkXkMyH8pK0YbOAAfpm+cljzykvaw+nx9GopRUSKvGY/qFiLWrKapC5IL
-	 IdH5gRR4ED+/DTvtxkHgHZtU/Jvl6FKlSYWMIXjNRg0F/VxTszi+EIFQjPqV3B4sOR
-	 porlJBcvvoLRuPRgtRDs+FNsV0pfm5TQzIkVfN8GSD1NART6itL22YZilWvUoyDEu4
-	 PjbW2TA4W155g==
-Date: Mon, 30 Nov 2026 17:46:24 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Frank.Li@oss.nxp.com
-Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	"open list:NVM EXPRESS TARGET DRIVER" <linux-nvme@lists.infradead.org>,
-	open list <linux-kernel@vger.kernel.org>, imx@lists.linux.dev,
-	vkoul@kernel.org, Frank Li <Frank.Li@nxp.com>
-Subject: Re: [PATCH 1/1] nvme: replace chan->device->dev with
- dmaengine_get_provider_device()
-Message-ID: <aw2oYAi26Pc-jgAK@ryzen>
-References: <20261103212837.1777874-1-Frank.Li@oss.nxp.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ABVDwK1L;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Oo4syQQj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796057232;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+	b=ABVDwK1LAyWqSfz+7t+RguByHs547Xw6uFaufvp/M6oCxu4bomBg1IMx0VeX6/e6y5iHMx
+	RN1XZvurspIFFZYULieJ31C68p9tgWlkaGT53mzFZtpMPkWZZFUFXf7gQ8SV1H8qF2vL2Z
+	okL6oPEf4ABwbJjtv/ebh7sTCFzGfME=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-609-DoxfojjoPSGPUdxdA_idJA-1; Mon, 30 Nov 2026 16:47:10 +0000
+X-MC-Unique: DoxfojjoPSGPUdxdA_idJA-1
+X-Mimecast-MFC-AGG-ID: DoxfojjoPSGPUdxdA_idJA_1796057229
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a16dc2323cso67316085e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:47:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796057229; x=1796662029; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+        b=Oo4syQQjpXz0qYSgsiA3RljGPCZiTjjJTtGYkqzSssr3d/M3hsXrxL9SsghBY7wkS3
+         M8xX/VoS2nJtWTfWpFE65A21SLYAEMMEno/FJjmoH5aNjpsnorfZdZ5a/zTJlQEf8VcA
+         397JSzfMxCRmdfVCW97wPQB6s2f8mnYm03iJyUrqb5eUnFmnI4Yt4SsIRWPQ1wmvx1ma
+         vR9Sh3zb7McauXDaZdlshAE15z0QbM3AtF9rNp5C1tzFOso5XkAkSlGxdS4p0ufj33ji
+         QUXIvT2tjN7RzskG5zj3RAFBwDTRn0FyUgmc3YkjUSOa9BuEy2col6HIVLI37oz4v0f/
+         9kCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057229; x=1796662029;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
+        b=aZa2HNmFjIgZGe2HifBlW4OMDXodOIng4W7CUfbqV6LE7HCYj2zLx6GoZUYti8smDi
+         C8vvGOAqXZUvvqTFR9HVLTAjGqMZt97Y1V3RYW2hZ4lM0GA8pnH+TQ88QZq5GFwRnAaj
+         v325Q3uvEzZa4Ufdnl2o+Kd1XSWKQElFLAlR6p4Rp482lYQm0iO1gPPKThKCFyE1aARa
+         RNXuZ93KB9iyy5KnQFPMNM6ASOJ+QNBWxvOOnBOhasAiGNSuXzAjouhYvyBg+6N0q4Dt
+         b8jQA3iTk5ZN+sg2b4H7EuQnuZejTySxJMZ2WhS7aDQrm6jdTtdBj2/wTNfdjgsxOT55
+         Ak8Q==
+X-Forwarded-Encrypted: i=1; AL+hErE+RPOpKur6N2MZWZX/7xx13kNFK5GsP57JpBY3q/htBoIi/NYDM3LyFH4ve7xnisHPXwwB6mYEzwfeYqs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/n9gkMgCMKxDvpmzANIA2IyRg8CQusjKucupcGdU6O/wWhTQBV
+	VoBYeHhCcvNuiUMUfk+rPlq04gpcoana2cwBe44IbLbsTNFy1/2G6/s+6ciGUe9t91JyW5QM9l9
+	V3Jgz3J8pN3uCXPrYg3ATeRv8ge2bxcAJTSO1SH/peQ/4WjxS2oqwrvsvZoGgn2bm4Q==
+X-Gm-Gg: AZFdTZdCh7VkdQ9KJ1be1F1k7y/GJ+mBO6syNegrGQdrHCWdJwj1as/fkAVNXSzfdgL
+	nv3I7uxqm2IYgux+QwFKMZYJ38AxkJxtpRD33qsEg1DGART9dXauVjxQ6Ps+n8rgsSJvEz5KOZm
+	poWp+E5AGpGf8HZ8fHN4eg9Wr3c256ajdAVafG07h+SoJRJbGmA+z/NhwojKwBkLIu6MP4+mNOy
+	rJpIJ+3m3oarmXCCUIoF/MbEokUu0umfaVNtzKYIAVQs+MdlaXelixBGlSMRIcGBdRWJ9MAhDD+
+	glVv114yrqZwOiF4leqzEjDXX+YsTEk9HwOX5SshaTW7ZQ+xe2/iy6owEKSHzWIrcQDf2BdITv5
+	dpWBUpqMLgK1Sgy3LQYKJvAmoykCaB3goCBZ8V0dl4JJAesR/pjzLcalkOzIt8UVM1DOPtdhcqO
+	2W/zBk
+X-Received: by 2002:a05:600c:870b:b0:4bb:c3b3:13c3 with SMTP id 5b1f17b1804b1-4bbc3b31449mr84436415e9.32.1796057228835;
+        Mon, 30 Nov 2026 08:47:08 -0800 (PST)
+X-Received: by 2002:a05:600c:870b:b0:4bb:c3b3:13c3 with SMTP id 5b1f17b1804b1-4bbc3b31449mr84435985e9.32.1796057228439;
+        Mon, 30 Nov 2026 08:47:08 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm802328665e9.2.2026.11.30.08.47.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:47:07 -0800 (PST)
+Date: Mon, 30 Nov 2026 17:47:05 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v12 25/43] sched/deadline: Count the 0-lag time from the
+ next period
+Message-ID: <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+ <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,59 +130,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261103212837.1777874-1-Frank.Li@oss.nxp.com>
+In-Reply-To: <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
 
-Hello Frank,
+Hello,
 
-The subject for this driver usually has prefix:
-'nvmet: pci-epf:' rather than 'nvme:'.
+On 27/11/26 09:35, Mathieu Desnoyers wrote:
 
+...
 
-On Tue, Nov 03, 2026 at 04:28:37PM -0500, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
-> 
-> Use the dmaengine_get_provider_device() API instead of directly
-> accessing chan->device->dev to get the DMA provider device.
-> 
-> No functional change intended. Prepare make to struct dma_device private
+> Fix this by counting the 0-lag time from the next period, with
+> dl_next_period(). Update the formula in
+> Documentation/scheduler/sched-deadline.rst too.
 
-Nit:
-"Prepare to make struct dma_device private ..."
+...
 
-sounds strictly more correct.
-
-
-> to the DMA engine.
-> 
-> Assisted-by: LLM
-
-Commit 1e035297ffda ("docs: remove Assisted-by references") dropped this
-tag in v7.4-rc1, and checkpatch now reports:
-
-WARNING: Non-standard signature: Assisted-by:
-ERROR: Unrecognized email address: 'LLM'
-
-
-> Signed-off-by: Frank Li <Frank.Li@nxp.com>
-> ---
->  drivers/nvme/target/pci-epf.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/nvme/target/pci-epf.c b/drivers/nvme/target/pci-epf.c
-> index a8df176c1a574..4a2def0b7cc3a 100644
-> --- a/drivers/nvme/target/pci-epf.c
-> +++ b/drivers/nvme/target/pci-epf.c
-> @@ -281,7 +281,7 @@ static bool nvmet_pci_epf_dma_filter(struct dma_chan *chan, void *arg)
->  	memset(&caps, 0, sizeof(caps));
->  	dma_get_slave_caps(chan, &caps);
+> @@ -1756,7 +1764,7 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
+>  {
+>  	struct rq *rq = rq_of_dl_se(dl_se);
 >  
-> -	return chan->device->dev == filter->dev &&
-> +	return dmaengine_get_provider_device(chan) == filter->dev &&
->  		(filter->dma_mask & caps.directions);
+> -	if (dl_time_before(dl_se->deadline, rq_clock(rq)) &&
+> +	if (dl_se->deadline && dl_time_before(dl_se->deadline, rq_clock(rq)) &&
+>  	    dl_time_before(rq_clock(rq), dl_next_period(dl_se))) {
+>  		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se)))
+>  			return;
 
+Nit: the patch also makes dl_check_constrained_dl() skip a task with no
+period yet (deadline of 0), which could otherwise be taken for one in
+its constrained gap right after boot. That isn't obvious from the code,
+so maybe a comment before the check, something like
 
-Code change itself looks good to me though.
+	/*
+	 * A deadline of 0 means the task has no period yet: this enqueue
+	 * starts one. Skip it, or the check below would see a deadline in
+	 * the past and, while rq_clock is still below dl_period (right
+	 * after boot), throttle the task until a next period computed
+	 * from that 0.
+	 */
 
+and a sentence in the changelog?
 
-Kind regards,
-Niklas
+Apart from that, this fix maybe should go at the top of the series so
+that it can be picked up more easily?
+
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+
+Thanks,
+Juri
