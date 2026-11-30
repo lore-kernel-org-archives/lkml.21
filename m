@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044911;
-	b=CGyXdYQIi0NCdZCe+Mu7qvjOQEOvipSZsKkNXY4O2clHneP96sciIqH+JCcnV6vh6EAH
-	 PSUrlKx+Qr3K6EjcsBZW9woo0JygUf9aYwwjWXhJ3HmagBwJHAlCJQxetJpiqRUsTbb6G
-	 0OZQEBSnPoZtZLa6YE8ODQ5t+Z54PNHOKDx3hyoMxUuA3HVtschCxXMO5BS/2ZlxfjzWX
-	 lmba0u6R3aRdGIw3E2wzh2iUFgABLziIk+URdPVQysX0s1h4v+VmxB4i/oDQM2v0pGBlw
-	 dwO7wIuXeQAyd/CMuXh2QmsLnWIDJ0y+Ns2XjlZ7+nO0fadr9NVCIzo6D/TigV/tXmg==
+	t=1796044906;
+	b=uADIFDq0WzFTAQNjtN1axcpt9ddpLe3Pw1AE/g94GoUZuq4px49RCsZcM5nc7TdO9JB1
+	 7ZNEBY4dV4SWkneKNtP7Z05DCCNgh49j8oA4PT9ccANjU1aGavKixdSW1l7wnYG/IXq4e
+	 XElG9qMdlRQCmb4EKaw+tPVWUlk+XpFN8D6IgbUfWnUTbdP0WQX3sCYcFItXPZZo4uxdG
+	 pvrhQI7QU0YRY2hq6d+HrTVI+V5DSc434+eee1ztlQpR2CdCKOjyYEOm4xKnsPbBTu7Jm
+	 pujS+i1amqVIFnKMvKoEcfsvlrCh6Wvd8d+sLhtaP9Pj1cCg21wOMwCxGWthXg89MxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044906;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=98gzbUeo8vcQaD7nyJvjJoaYXb7ud2EdtFUfp4zBrxQ=;
-	b=Dr35sqtHi+4BJD16mNCeT+Th2WZtJCeSW6sV8/Hd7JuHMWZmOoPGhDXnVn/6lU9CMEAT
-	 XrWY8PujZQuqq16Tm0GRT3tNXEyI0yNxTmbuAcdxYUebxEBl7bmfx68e3O0v6eYRHeeIF
-	 f5c/931rXeFHazt087FgchpoUk1tODHHjmwJ2/EHKNVvofJhVi8E5SRKJRu1f8tvYvwcz
-	 ARu9Lraz6Qi4fZtETa3rcLw5mHXYXA7DxrfQP8Lw2bfnf6aM1q4jr7hmTYVU4kGAto7H9
-	 MgyMAg8tII0I8U9cagKVll0X0/Ucb6qORDHR5fzRIaV5EuOs0Wn9+bGui9m8IICIOCg==
+	bh=1vJ/nt3Td25XPqIvWiD3kApFXRx5NVLFKlzcb65mSSE=;
+	b=i1zMBjQPUn67LeYL/ToPL4XjyWCA6zxNe7he7IOkxL09A/huXCqDT8XbuX7ubjZwldrk
+	 MAtYFiMFFbdvcP8Y6GF2UKokXbUtUcPjWVx5RJTkpY3mK9GSKFk6IareyGT1mzu8EMCNS
+	 TmxUU53cDe9+GySfRtnDRBNnhmNIDbjJxx+LYfSFz+mg0MKtvBjBT6wQcUUlIz0Is0b6R
+	 dvrafrJaqVTaxvB7POIa1vmJ7FRpLJdU30PIA9UhmUKxqcbcY5RcEVTR3JUZs3IDjyify
+	 2pqtB1MzlllXtoviONkh/PEsWirxTfZAAWKNyoM+WX1N+KvuO/KAKgqreTv1cCc/a5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izyWdiEz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIYyzDO1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAB560A383C;
-	Mon, 30 Nov 2026 13:21:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A5F60A2607;
+	Mon, 30 Nov 2026 13:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izyWdiEz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D241F00A20;
-	Mon, 30 Nov 2026 13:21:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIYyzDO1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8C31F0092C;
+	Mon, 30 Nov 2026 13:21:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796044911;
-	bh=98gzbUeo8vcQaD7nyJvjJoaYXb7ud2EdtFUfp4zBrxQ=;
+	s=k20260515; t=1796044906;
+	bh=1vJ/nt3Td25XPqIvWiD3kApFXRx5NVLFKlzcb65mSSE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=izyWdiEzzshElTADM+P7B6ntL4dffuRu9ObuxKLUZXhVNr5AiiD9j2aaFtgCOaTlA
-	 DwBwc7x9Sy4aV1w348aJKAyMAg61RKnZf6vL2Ol/VCZ1t761Bp9QZJy6P/iKl7n5GU
-	 bERZRpNPfs1V5jZG8wZNWveRH68uDEnC2krpH0SqqzG4B4VV5iKdy3vlkH4VRVirh2
-	 eZ58eYDgMz3I91FrSuqZLm2uGAVDeyYuAKKc9DqZIOdMFEu0ZciCf6vNh+HRl98weh
-	 Vxe6OuA30WR9f6aVmsHL7Qxi49zmZ03JH5Uip0+WrvB6thOUrO1NlZzBK9rcP430uI
-	 HQX4XhWpL2iuw==
+	b=WIYyzDO1siJLfi+gCPhy3qfw+8RJUVBy9OpsTDu600U/oXaKygCX12zw8RCkQivAZ
+	 JZ4IYNH/8HAZc6Fb1jsEz5+eDFO+vSsxw6KLP6QvBPk4ciuSy3LDtJ60oxf25hB0ED
+	 WHmEwewVlUtCYW7yJOID/tidH7CuElek74SBdbHKo4bF7i4A+EzOtuHF0rEP+L3msL
+	 iU2NyJVjC3GsJVj+z1D4/odMmUxKfnMMtrcWnvOHgWZzUYIKpXcEEMF+pYcZWVKCXV
+	 vm7tHAbnzs/Qt8vuiWNamUzdjUm5swyHufO28HQ8+S+9/Oreu50a+BiLBvCxzbiTOM
+	 8N7VGONx2T8cg==
 From: Jeff Layton <jlayton@kernel.org>
-Date: Mon, 30 Nov 2026 08:21:11 -0500
-Subject: [PATCH v5 09/12] scsi: mpt3sas: Cache the missing delays the IOC
- actually uses
+Date: Mon, 30 Nov 2026 08:21:08 -0500
+Subject: [PATCH v5 06/12] scsi: mpt3sas: Restore unblock retry in
+ _scsih_ublock_io_device_wait()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-sas-abba-v5-9-487c39d1114f@kernel.org>
+Message-Id: <20261130-sas-abba-v5-6-487c39d1114f@kernel.org>
 References: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
 In-Reply-To: <20261130-sas-abba-v5-0-487c39d1114f@kernel.org>
 To: Sathya Prakash <sathya.prakash@broadcom.com>, 
@@ -71,111 +71,58 @@ Cc: Keith Busch <kbusch@kernel.org>,
  linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Jeff Layton <jlayton@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3608; i=jlayton@kernel.org;
- h=from:subject:message-id; bh=K0fdyMV98/3nylNqbCI1uwwpC7KswRXV/gdfvVRaUUY=;
- b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhcVAe3XUw7Mgbewl1Mh5kbA1S2t1CKixMAJ
- ecbj8Tm+K+JAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14XAAKCRAADmhBGVaC
- FdDuEAC3QFFDjb6mOjRcBgvs56lt3SHZaSvyyB0YxK/yh3hrg9U7XBNoQ2X7NE1WrQX+ycljUar
- xJoGf7soKKJnCS3Y6umeA0+sP2BNa5eJpUdVydrpdz8tQZTBKYkGEueWtpxgcL0doJeQJEA4TL3
- EpdXeoEceSxCTQmHEQA3wWY/zzteJguZ/dzo/Jtro9DM6NPetNlIwG3UDkatmcX+O0JYodAU1GQ
- 6uyboTb9wZsMGVwVkOYMqaUhZOo/nu5OpPIlRz1uCb95pR0V1ssjHs5cqOprrfE/NAdtI41kC2v
- LArzTj3AFhA3tUSYRd3E3syGIG0ESMY7N3EaPxp4HIrqfvgWb7BtaS22xktZDpEy0jgM2Uay5GS
- CpYsxRbEh2GLtUpPeAzz2bPmItfaPPSFjap/uxKdfT3q8EoSkOI5K37izqILkpwiY8QTTBe7vg1
- grO0PzE1XR8G9IJSCg9iuOaEjAPvpw8t8nqjsi1vvvSwFai0y5y96USpL5xSg2HkeOeAY5rlwVR
- LwUc5tNf/momuAs21aMaLNrjZkA4QMAXViv9BDs3O+D/+AVNJTE6Wj/6NUsGe30ntkGbT4YCrZw
- a0e6ChqZl0dMK2KDSDfhm+gM5sqPOv2gkRds8jbSYIx7KbRCfyQCjF+GQzrAhVwbCr5XV11/4j/
- i7bxm4B+pgBrhwA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1674; i=jlayton@kernel.org;
+ h=from:subject:message-id; bh=TCk9/SbBXaguUKPTD4zLDjh6sOl3rBHjlYjyVLkwOBM=;
+ b=owEBbQKS/ZANAwAKAQAOaEEZVoIVAcsmYgBrDXhcLYn8kXjkWMlJDgyry5MeSa53D+vZLFDbZ
+ RkUljnGsEaJAjMEAAEKAB0WIQRLwNeyRHGyoYTq9dMADmhBGVaCFQUCaw14XAAKCRAADmhBGVaC
+ FVeFEACcI13EPmeneQUDZM1r2lOsg9dRV7IfTRI9GhD/wFdNG7Lz66zNjuH6ZmlWR3b3ASeMmQ1
+ 32+75i7eCFPog6dPh0nJ4qDGl77lru2TEvd+jRRn1lXSq/dTTpZcdW7PfJyLZFq/KcfBjU51+CL
+ FhFfZhaLNw9YC7NJsuJbZRSfwwYkKgZaBuFD/4dqudoKkqW65uf6y4hL9xBDG1ppLctOciGVhpm
+ 8K/QjtgpMX/ZlTcuFxTJQkdiyKXA9XvpKY50VpxhIB4TAo6c4DDpE6HtqFO8/CD+4Dy7vrCCfrR
+ oAmxjFaIE8F/zCmz/cbCryOznEzK0bhI7c8jDQl/XQ/vAE+t+vREY+Esv0QEO/LRNWBgohuDD0G
+ q+ypusYEvXj9qGWJGLVBGrc1f62Mxs2SdoJlvwwpp0PQM0NFO+VANKIsYkeEa4uLJm5jS9w+nJ/
+ VuADE4/mwpo2CUOqRinAYiGYdtMLSnHOmzdVfyBXho+w4Ygzq39hy8S2yjgHAKh5sVYpipx9/0e
+ L7RvWkgZ08TSbjM7/r0Z9FQS5JghsKL17byiQUdJ8Zic/4NaC6J44ZiANQcnXZ4FXjZhLBQpFbV
+ 3IDGSfi/YOU7FDwT/UvzP2hJt4W2YJb0pSyToymzcCOf07SFnglPf/DZYK1hD8b7k5Ml8eFRcGc
+ oHYjro+zf5zoKug==
 X-Developer-Key: i=jlayton@kernel.org; a=openpgp;
  fpr=4BC0D7B24471B2A184EAF5D3000E684119568215
 
-When the missing_delay module parameter is set,
-mpt3sas_base_update_missing_delay() writes the new delays to SAS IO
-Unit Page 1. If the write succeeds, the function caches the requested
-values in ioc->device_missing_delay and ioc->io_missing_delay.
+When the firmware reports that a device responds again, the event
+worker unblocks the sdevs of the device. Previously, the worker used
+_scsih_ublock_io_device() for this, which uses
+_scsih_internal_device_unblock(). The unblock can fail with -EINVAL, if
+the SD layer set the device to SDEV_RUNNING while our block still
+stopped its queue. Then that helper blocks the device again and
+unblocks it, to restart the queue.
 
-mpt3sas_config_set_sas_iounit_pg1() ignores the result of the
-WRITE_CURRENT request. It returns the result of the subsequent
-WRITE_NVRAM request. If the WRITE_CURRENT request fails and the
-WRITE_NVRAM request succeeds, the cached delays do not match the delays
-that the IOC uses. The device_delay sysfs attribute then reports the
-wrong value.
+_scsih_ublock_io_device_wait(), which does a TUR check, replaced
+_scsih_ublock_io_device(). It open-codes the unblock without that
+retry, so such a device can stay stalled. Use
+_scsih_internal_device_unblock() in _scsih_ublock_io_device_wait() too.
 
-After the write, read the page again and cache the delays that it
-reports. If this read fails, cache the requested delays if the NVRAM
-update succeeded, as before.
-
-Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
+Fixes: aee682fad6cd ("scsi: mpt3sas: Improve device discovery and readiness handling for slow devices")
 Signed-off-by: Jeff Layton <jlayton@kernel.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_base.c | 46 +++++++++++++++++++++++++------------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+ drivers/scsi/mpt3sas/mpt3sas_scsih.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
-index 5c957044eded..07e16acc8abc 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -4923,6 +4923,7 @@ mpt3sas_base_update_missing_delay(struct MPT3SAS_ADAPTER *ioc,
- 	Mpi2ConfigReply_t mpi_reply;
- 	u8 num_phys = 0;
- 	u16 ioc_status;
-+	int rc;
+diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
+index b09dca981598..2e2e66ff0196 100644
+--- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
+@@ -4265,10 +4265,9 @@ _scsih_ublock_io_device_wait(struct MPT3SAS_ADAPTER *ioc, u64 sas_address,
+ 		    rc == DEVICE_STOP_UNIT || rc == DEVICE_RETRY_UA)
+ 			&& count++ <= command_retry_count);
  
- 	mpt3sas_config_get_number_hba_phys(ioc, &num_phys);
- 	if (!num_phys)
-@@ -4969,23 +4970,38 @@ mpt3sas_base_update_missing_delay(struct MPT3SAS_ADAPTER *ioc,
- 	io_missing_delay_original = sas_iounit_pg1->IODeviceMissingDelay;
- 	sas_iounit_pg1->IODeviceMissingDelay = io_missing_delay;
+-		sas_device_priv_data->block = 0;
+ 		if (rc != DEVICE_READY)
+ 			sas_device_priv_data->deleted = 1;
+-		scsi_internal_device_unblock_nowait(sdev, SDEV_RUNNING);
++		_scsih_internal_device_unblock(sdev, sas_device_priv_data);
  
--	if (!mpt3sas_config_set_sas_iounit_pg1(ioc, &mpi_reply, sas_iounit_pg1,
--	    sz)) {
--		if (dmd & MPI2_SASIOUNIT1_REPORT_MISSING_UNIT_16)
--			dmd_new = (dmd &
--			    MPI2_SASIOUNIT1_REPORT_MISSING_TIMEOUT_MASK) * 16;
--		else
--			dmd_new =
--		    dmd & MPI2_SASIOUNIT1_REPORT_MISSING_TIMEOUT_MASK;
--		ioc_info(ioc, "device_missing_delay: old(%d), new(%d)\n",
--			 dmd_orignal, dmd_new);
--		ioc_info(ioc, "ioc_missing_delay: old(%d), new(%d)\n",
--			 io_missing_delay_original,
--			 io_missing_delay);
--		ioc->device_missing_delay = dmd_new;
--		ioc->io_missing_delay = io_missing_delay;
-+	/*
-+	 * This returns the result of the NVRAM update, not of the update
-+	 * to the current page, so read back the delays the IOC now uses.
-+	 * If that fails, assume the requested delays are used if the NVRAM
-+	 * update succeeded.
-+	 */
-+	rc = mpt3sas_config_set_sas_iounit_pg1(ioc, &mpi_reply,
-+	    sas_iounit_pg1, sz);
-+	if (!mpt3sas_config_get_sas_iounit_pg1(ioc, &mpi_reply,
-+	    sas_iounit_pg1, sz) &&
-+	    (le16_to_cpu(mpi_reply.IOCStatus) & MPI2_IOCSTATUS_MASK) ==
-+	    MPI2_IOCSTATUS_SUCCESS) {
-+		dmd = sas_iounit_pg1->ReportDeviceMissingDelay;
-+		io_missing_delay = sas_iounit_pg1->IODeviceMissingDelay;
-+	} else {
-+		ioc_warn(ioc, "failed to read back the missing delays\n");
-+		if (rc)
-+			goto out;
- 	}
- 
-+	if (dmd & MPI2_SASIOUNIT1_REPORT_MISSING_UNIT_16)
-+		dmd_new = (dmd & MPI2_SASIOUNIT1_REPORT_MISSING_TIMEOUT_MASK) * 16;
-+	else
-+		dmd_new = dmd & MPI2_SASIOUNIT1_REPORT_MISSING_TIMEOUT_MASK;
-+	ioc_info(ioc, "device_missing_delay: old(%d), new(%d)\n",
-+		 dmd_orignal, dmd_new);
-+	ioc_info(ioc, "ioc_missing_delay: old(%d), new(%d)\n",
-+		 io_missing_delay_original,
-+		 io_missing_delay);
-+	ioc->device_missing_delay = dmd_new;
-+	ioc->io_missing_delay = io_missing_delay;
-+
- out:
- 	kfree(sas_iounit_pg1);
- }
+ 		if (rc != DEVICE_READY) {
+ 			sdev_printk(KERN_WARNING, sdev,
 
 -- 
 2.56.1
