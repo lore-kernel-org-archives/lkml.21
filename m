@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043824;
-	b=Mc0Ym07QG0GVIKwlkG7loMParxFfWlQWPMMUngY9rfUXUev+XV/Ue32nlusV5JhQpf2n
-	 /GKK0dodvVXbPomyxDolQQvbbHb/R6V+8AwHcBnKJgcxs6nc2sshOfg08GxFjXuSJVDpO
-	 d+qOnuZgbhnveRro2Nk1Zq0lrKC5XkgDU4sRiJJ91RJVO0rZfzXHRvGusAVStro1vFwZ0
-	 v6rDHxuQmVB4XknkeOMIdByzNVYByY+nmG8OAqkgWsDcxdeqWHM9tJ2M3I3phQA45CQH2
-	 Sd9dmRSaSpcjNxdoUn3BAF4haQmoaDivEMJzq+2lBDPWCleZew+Zd2gfGSNeZVzVfDw==
+	t=1796043861;
+	b=NeqKRxPjV0FaebpMc2Wzr/WU/caEGZXKlLlT3OFeStSZbOnrpmLzKBt3+BCfSimgt7pz
+	 ljFz29mjCEYOpuhuejuxwldl6l/59++kjVp41qVdRwRQQi/ZOSO0TTATvCeYNp4mO7QfI
+	 alPTz2celZSBiWY2twjHE2dV1uUglMCLjnzapO5JHhz5ppkvymN0qh3NDj8ss7tDPlPil
+	 Ipp3eslDkJDQ8rc26OE8KDJuOOgKgmZtwOHt6ZW30kpH6wrRuUL9wuME5SYj4ZWBb3cJq
+	 UYRQegLldC76HukBNAT/0yriVzFEktk5B4OOYTW9l59GHwPd1lPxM8ZxsNosk83abhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043824;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lVsyAif2mp/pML6kvMV4ufiqigGs925k0NjU+A36D7E=;
-	b=Wo+eSIs1ubCP76I5pzVGR0ERdKOHd9RBnfBvD60wREY3+eMPCPAP0VD+l3wzQZ9K2uoA
-	 3VkJy5sbrU9aCctwzjyAn/6uLYqXnj7d92cwHdHRBM2td8StovbtWplgGWV6aX50aYfp/
-	 tbN06J6mIKLhz8jBRUp2/QfKiH3cyHjfTPsq3on3PxCKEi6jZ8tWFU9uPeFzN+cryB+4O
-	 u9ZZF/ajqnC/aSmlLhORrgaOJwfDJkWBs3BFjqnumVV1O3qWgtIMbx0j1zx4bPLpLm5sq
-	 jLRWjq1mk8hO45bv4lBJei2es+bHRmOub1jdvlWIMkWB3/1MOMnrHO9Nlm8j7703oVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043861;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/9cbAbroiOzCCrzJpGQx/9KL9LGa+aBNtcyEtANe1uw=;
+	b=ota/o+DS6/L7Xj2qRihkRpwrzi9/ISnFxqhu9W2GqjYbVwYzEz5gOwHX3yC9EXcYt3Jh
+	 e20Nyhb5Sl2GvHOTU4UKw761YDypoelHDei80LzR7z6hIJBKIt50wocoJ5p/TetXehEyg
+	 IN7Z7UIR7TRfVKJ0l8dXdbAgncEToHvCN1jZhMrolL22KHO+X+S1K5iTAXrNEhsbP3Ez8
+	 cRLEMXd6izojzaw6wvqWkKTEwZ0GNZJl+01TZn/ZP977q4QJmeR+/mBWoFc3o0ayV3EAK
+	 4u+1aiot92ZWb7rieyNHUYEjeGKEIZGKAPo6bCpcMrLyADafw72YBGmzQpuSPQmohYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AXqIX7jX;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LcdyVkSR;
+	arc=none smtp.remote-ip=203.205.221.245
+Received: from out203-205-221-245.mail.qq.com (out203-205-221-245.mail.qq.com [203.205.221.245])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F620606A683;
-	Mon, 30 Nov 2026 13:03:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F620606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1C9606A31C;
+	Mon, 30 Nov 2026 13:04:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF1C9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AXqIX7jX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=lV
-	syAif2mp/pML6kvMV4ufiqigGs925k0NjU+A36D7E=; b=AXqIX7jXzq24uqStbG
-	mRNwHX3pI3JjVqV1Res12T1rYr3Ek3bO2G/PmuuBQifYLoC8ryRYg4vrXH7Aq2yn
-	LJVYZo+s9gSdMOooPQm6WXVbE/9VGOJRzO13v5lXZI+hSGXaZUmmm13cUAMFBuiP
-	McICFcUeTN+kJDbCta9sCh+EE=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3f+D0cw1rQBiMKw--.49574S2;
-	Mon, 30 Nov 2026 21:02:45 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: wim@linux-watchdog.org
-Cc: linux@roeck-us.net,
-	cl634@andestech.com,
-	linux-watchdog@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LcdyVkSR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796043850; bh=/9cbAbroiOzCCrzJpGQx/9KL9LGa+aBNtcyEtANe1uw=;
+	h=From:To:Cc:Subject:Date;
+	b=LcdyVkSRQHrxT7f7sfrZRPEKKj5XqpBNUZG019mVKoPxyf1aHdZEkMrW5WpNiriur
+	 DHON9Fa7DGyuAKjmAUdq3k6KhsPayjeSwprwG6UBiJfiyEhs4PjSPT2SnJsTs47lV4
+	 rgbH+zcUlJyC2Y812nyu8XThYO/HBSj40BUG107E=
+Received: from Liujunyuan.. ([183.94.22.46])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id F62D8A2; Mon, 30 Nov 2026 21:03:54 +0800
+X-QQ-mid: xmsmtpt1796043834tf6x1lvzg
+Message-ID: <tencent_A0751604ACAD2E3AE803C9A9CE8FB0E1BC06@qq.com>
+X-QQ-XMAILINFO: Nr8YfRCXK4tZheA1jJrNPq60hfjWU5+6sHWQ1DCPDc9oaIL57Pi1uP48p5YSlv
+	 RFPR2PWvxjB/GeXBFOQxBfLxMH+GSQrjzrDMGBY8MMRs82uRUuhfUpCqzEpzZTsUj37TKHSKCkOL
+	 /d3naepmdaNOLKtsMZJ4dbHP/3F1cD24sA0ZC5WaOle645Y0yzEPo5TwluoW9O3VS/qH7J0xsSpA
+	 KmZ9B8lgd6RR7zUOTA5J78+GrhLRJdIzg8BXJO9MCDV/eq+PyjpoqdVP5vi/7yQXJN8AAT/QBgNG
+	 h/smss8Ulz53MnGkQv4EBYQ0M18/XB6O9hVkQLOsQcYIzHIB8l/MWf1byan71DzrLXXt6pVGr0kG
+	 r+fO1zzP9KGHHkEAsX95Zh8JGl4L2vM2jUq6+741/aKXHe33XnG7iQdcVzChNlXOQUXR3He9HvBc
+	 sAAlXqIkHwrxwco6SVeUdib33kCxc2BnYf6V6C2o4piAE8ik135wYpZl+vOPoRQCFmcN0jDoGq54
+	 gVqkkV838wkvpXQPCiAz2FIaXhT8lblmSr84RzeROaC3ntykndks6I/+6GQfmY7/wvUYXiQEY9uj
+	 iTs+N4qSMZvobzY+oCAZgrp+0MehgAKyMq5u6zk5aKRjqy98Lsih3D/geZqFEkkW0bi5Oop3n9Iz
+	 dC56DkI84ScwPpJ9op5BGMdqmukb5q480ANg3y1rqIFkF3xTaQcpHvH1s65sFvZyQ25QOmNsfA1r
+	 JU/lom0AK2VuPs03/qbG3grdM9sn/mIuJvV0Ucx7gRrfDtMS0JyUc2IsU84k05mm9WQ5K+yZg9ZL
+	 sAdITZsN7/LTNesyoM6s5STtvx42hJAHv2eV5OnYuQASyJtw7+Hxy7KusofqYUGFCR0oL+fuEMxR
+	 ow/a3dY8dVBIALH3qULZ5VDMPLjDbU3Vv4VdsTd49mrZYcCpEvrs85po1FguCUGSzI1o86FRm3WJ
+	 b24Z2F3Ejw1cKT+pnH42GcUrz84b8+IHz3gsgXsleYdMpr7d9eTl7vklkUWeGNvBkkY6YP3hrOUj
+	 fsDq9nXC95rN4cU+U6TQBA9WjajRsdcPjdiXQ6gWtw+CL1i57CzrIMtzh36itObN4wD/fPGbLz2p
+	 v+PGF/
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Liu Junyuan <2058432396@qq.com>
+To: nkapron@google.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] watchdog: atcwdt200: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:02:43 +0800
-Message-ID: <20261130130243.78456-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com,
+	Liu Junyuan <2058432396@qq.com>
+Subject: [PATCH v2] usb: gadget: udc: handle NULL request in tracepoint
+Date: Mon, 30 Nov 2026 20:59:53 +0800
+X-OQ-MSGID: <20261130125953.15606-1-2058432396@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,44 +81,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3f+D0cw1rQBiMKw--.49574S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CryUZr4UGw1Utw4kXr45trb_yoW8JFWrpr
-	W7G34jyrn7KrWYyFW2y3s7uFy8Gas7tFW2ywn7tw1Y9F90kFyYga1rta17W3yDArs3Jr13
-	t3yvk34fJayUAr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyGQ3UUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hU4AWsNc-UfNQAA3I
 
-atcwdt200_wdt.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but ATCWDT200_WATCHDOG does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+usb_ep_alloc_request() passes a NULL request to
+trace_usb_ep_alloc_request() when ep->ops->alloc_request() fails.
+The udc_log_req tracepoint assumes req is non-NULL and dereferences
+req->length, causing a NULL pointer dereference.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+Make the tracepoint handle req == NULL so allocation failures can still
+be recorded safely.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: e4e0848ad046 ("watchdog: atcwdt200: Add driver for Andes ATCWDT200")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Reported-by: syzbot+2a7ce560c30c4ca3bc22@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2a7ce560c30c4ca3bc22
+Fixes: 5e42d710a108 ("usb: gadget: add tracepoints to the gadget API")
+Signed-off-by: Liu Junyuan <2058432396@qq.com>
 ---
-AI assistance: gpt 5 (patch preparation and review).
+Changes in v2:
+- Use a space-separated full name in From and Signed-off-by.
+- Keep tracing allocation failures and make the tracepoint NULL-safe
+  instead of returning early from usb_ep_alloc_request().
 
- drivers/watchdog/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/gadget/udc/trace.h | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index f7d0a0c..9123f72 100644
---- a/drivers/watchdog/Kconfig
-+++ b/drivers/watchdog/Kconfig
-@@ -2149,6 +2149,7 @@ config WATCHDOG_RTAS
- config ATCWDT200_WATCHDOG
- 	tristate "Andes ATCWDT200 Watchdog support"
- 	depends on ARCH_ANDES || COMPILE_TEST
-+	select REGMAP_MMIO
- 	help
- 	  Driver for the Andes ATCWDT200 watchdog timer. It provides access to
- 	  programmable reset and interrupt counters with clock-source dependent
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/usb/gadget/udc/trace.h b/drivers/usb/gadget/udc/trace.h
+index fa3e6ddf0a12..bcf89b5693db 100644
+--- a/drivers/usb/gadget/udc/trace.h
++++ b/drivers/usb/gadget/udc/trace.h
+@@ -239,15 +239,27 @@ DECLARE_EVENT_CLASS(udc_log_req,
+ 	),
+ 	TP_fast_assign(
+ 		__assign_str(name);
+-		__entry->length = req->length;
+-		__entry->actual = req->actual;
+-		__entry->num_sgs = req->num_sgs;
+-		__entry->num_mapped_sgs = req->num_mapped_sgs;
+-		__entry->stream_id = req->stream_id;
+-		__entry->no_interrupt = req->no_interrupt;
+-		__entry->zero = req->zero;
+-		__entry->short_not_ok = req->short_not_ok;
+-		__entry->status = req->status;
++		if (req) {
++			__entry->length = req->length;
++			__entry->actual = req->actual;
++			__entry->num_sgs = req->num_sgs;
++			__entry->num_mapped_sgs = req->num_mapped_sgs;
++			__entry->stream_id = req->stream_id;
++			__entry->no_interrupt = req->no_interrupt;
++			__entry->zero = req->zero;
++			__entry->short_not_ok = req->short_not_ok;
++			__entry->status = req->status;
++		} else {
++			__entry->length = 0;
++			__entry->actual = 0;
++			__entry->num_sgs = 0;
++			__entry->num_mapped_sgs = 0;
++			__entry->stream_id = 0;
++			__entry->no_interrupt = 0;
++			__entry->zero = 0;
++			__entry->short_not_ok = 0;
++			__entry->status = 0;
++		}
+ 		__entry->ret = ret;
+ 		__entry->req = req;
+ 	),
+-- 
+2.43.0
 
