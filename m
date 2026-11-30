@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796040362;
-	b=dMz6vWSMadPBiTvaCKZ4Gb6IQNYc2QfkNOY6LPx+roF4CWoYT+VsCG4/wzIZmdWW2vko
-	 uw9lG2OgfEQFrvsrR8ubfYnUC4CcZqcUytWSJh36iC8OOILyPewFk6oABW1sbkj/Hn5MX
-	 GxnmHRD6ZdRlxsPs7eBtwtgxC189zH/W5TdWP0LQtbTPsF3Zyy/g/PssQOr7p9XNQrdTE
-	 K7ropoYNpF9lm1X6est9Ovj0Eao0m03GmATvc1sPnsZLsPXAjO+VfrwaFrjpWLP54KUfN
-	 UV0s3iLBMKTisF57R0blV0lhtDygumw195Os87uBmBurimnYeV6S31DLgwiodzDtAPw==
+	t=1796040368;
+	b=Xg9xdoK5s+5EBHXEAw4wO3lLgExA4hE077mJ/fRSQJipWKObZyu+ewtmMdK4IeGVys/l
+	 cVPw8QuQH0ryZACQnzRjnW9/YH9MIV6t8YUoUhEHHs167lUuWNaXGniIk7AGASSirJqx2
+	 VLZucoOUd5XZPXTVWLYHvgVgD3X/GACFMBdc8VJYmatZ/tufYaK5HsIf8g0Dx/nTqYCo1
+	 MH5CHN57GkXdUIy6CRNqGfu5XnvSOWO2+T1Uweq52Fn+sBkzxpQRgNeU9qh0lmHt8gJOS
+	 DaO7OSbIGd3TpajbqxSV7ohMSEKiGRhKMK8y6V+rHBb74cc27NzVis66LbvoUDPpoTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040362;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=F56oDxFIKcxr8YwSjBhY5BYpcNuLalQJZXymN7qCwh8=;
-	b=RmxiZR0zPKvTEfKQTPEZqG1VT3a5T9UyG9Bx39yQefpztMIXu4P7i4Dnnq13XmqU45KL
-	 vUsNFKACZQDH8Km4C+oS/hze2sEeu3hq89AKr5SxUTNFwl2QXEwYOjYn0wng94GwE+ADT
-	 seeQPFIkkC7UaAFHzVq86Y3vatxcdvOg8TZTHieBnzDeOsvU4Oze4EZcD+PWO+n3BNxoI
-	 28RNmYhz0SlYGSAZbLVmNSCDOMWULohVTbvqDJ3wAsWPERSjfIr+3a9qDgteFa3tcEWsb
-	 cUqgPjZd5uhAJF4WzKBJqIfV0A3jN+tsI/u5JImRoL+FglOfLs+ModSrftNJ00E5H7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040368;
+	h=DMARC-Filter:DKIM-Signature:References:Content-Transfer-Encoding:
+	 Message-Id:Mime-Version:X-Mailer:Content-Type:X-Original-From:From:
+	 Subject:Date:In-Reply-To:To:Cc:X-Lms-Return-Path;
+	bh=V79sd4AbFxa97zuBDG1j63KPDdr1ftrF7MmiNENHfI8=;
+	b=uOPh9gJyjjOH0Yyy75ClieWkX293OJ6da6jA08zj/PsbIBMLUMkS8tHe5y/tvnthvsqD
+	 ijextSowv+UiDvIzWXL/9H/7cFswdmc+Wjm5ZoGp8z/u544fdZ97dDn9/xip107R5b3V5
+	 DPEYJBIAzazLkkEHb4f3vAwtwZ3tcDTfGHOv8JifD+2zPtrlJ/pXXJMEt6Lu7BVS1Ec8F
+	 mMhaY0i5pggrKg0Apearf+hdUCT9jcukghE3VXhvnMZ3rdcS7luNSYB/cWDiTrZlU4Wnt
+	 ZmRB1aBWS6L2iICKVBhpA32ssrRu0JfNN7HSMm6WVml6YV1PD6ONOZUq55/lyamrdrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB4CC606A320;
-	Mon, 30 Nov 2026 12:05:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB4CC606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=F56oDxFIKcxr8YwSjBhY5BYpcNuLalQJZX
-	ymN7qCwh8=; b=KfyWhgrkPlIm2qmmDENZaTWeY6DT72WZqlsvaaNjvCbbU+0Y7R
-	UvGcR0uBN7gmh8WTHtAGIKKCf5Xizp1/CX1vwKPitIeYlTv5lzdqkF7rMbhJQ9EC
-	XSkJVmTOifsvgkLv7a9HUceWNPK2vmOZiQsWXvv8TH0ea0rbGp5mETnVg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkCGzAGdZg1rcydpAg--.54897S3;
-	Mon, 30 Nov 2026 20:05:55 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v3 1/3] USB: serial: kobil_sct: fix URB submitted while active
-Date: Mon, 30 Nov 2026 20:05:46 +0800
-Message-Id: <20261130120548.8509-2-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130120548.8509-1-25031212351@stu.xidian.edu.cn>
-References: <20261130120548.8509-1-25031212351@stu.xidian.edu.cn>
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=k8BIWm41;
+	arc=none smtp.remote-ip=209.127.231.114
+Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3784C606A6A4
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 12:06:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3784C606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=k8BIWm41
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796040363; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=V79sd4AbFxa97zuBDG1j63KPDdr1ftrF7MmiNENHfI8=;
+ b=k8BIWm41yCuJlqs7MXkuMLwfRIYTOoYVGAF5OUFwo7IacgVlgAMslhpr7FJnaM8mZsMLlo
+ lnTGnMWvjSpoNjNTfvzJIKwMyhq4FAkF6K3A/0xujxt97xOTS00vPOXKUh7cckJ3wDMO14
+ e+WKsxCXxl4UHGJbwfgU5szz4fXhE8hUwOSlJX0PRgxEcLyfx1sAV+oz4MQwHUEU74LGFU
+ 2Rcz3SbC5gN8q5m+oFhOeKq2xs81jEm2WykEEUqLZx3txIANC+mq3ykz+/afm4SwMoDILz
+ rGDclGACftjhhuwCxKGvQGr/iBXB6Y9iPMw2We0JZZcqFG1VEZiy/F93wvw/7w==
+References: <cover.1796039668.git.zhouchuyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,149 +54,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkCGzAGdZg1rcydpAg--.54897S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoWrZFykpa
-	yY93y5tFWDXr42g3ZxJr40vr1Yvw4kAF9rGFyUK3yavr1aq34rKa4Ikwn0v34rK3srJ34S
-	vFZ0yrWUGw4UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmqb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
-	AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0E
-	x4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x
-	0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC
-	6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWw
-	C2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_
-	JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJV
-	WUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIY
-	CTnIWIevJa73UjIFyTuYvjxUIznmDUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sMQkyxGwAAsG
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+Subject: [PATCH v2 4/4] cgroup/cpuset: Skip sibling checks for v2 members without exclusive CPUs
+Date: Mon, 30 Nov 2026 20:04:51 +0800
+In-Reply-To: <cover.1796039668.git.zhouchuyi@bytedance.com>
+To: <longman@redhat.com>, <tj@kernel.org>, <hannes@cmpxchg.org>, 
+	<mkoutny@suse.com>, <ridong.chen@linux.dev>
+Cc: <linux-kernel@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b0d66a9+ccddb9+vger.kernel.org+zhouchuyi@bytedance.com>
 
-kobil_write() splits a command block into interrupt-out URBs of at most
-the endpoint packet size and submits the same port interrupt-out URB in
-a loop, sleeping 24 ms between submissions. The completion handler is
-empty, so nothing guarantees that the previous transfer has finished
-before the URB is reused.
+Changing cpuset.cpus on a cgroup v2 member calls validate_change(),
+which walks all siblings under cpuset_mutex to check CPU and memory
+exclusivity. The cost of changing one member's CPU mask grows with
+the number of children under its parent.
 
-A device may delay or NAK a packet, in which case the URB stays active
-and the next usb_submit_urb() call triggers a "URB submitted while
-active" warning, after which the packet is silently dropped. The driver
-also rewrites the transfer buffer and length of an URB that may still be
-in flight.
+Skip the walk when the member's cpuset.cpus.exclusive stays empty.
+An empty exclusive mask cannot intersect a sibling's exclusive mask.
+The check for a sibling whose allowed CPUs are all in the member's
+exclusive mask applies only when that mask changes. Only the top
+cpuset is memory-exclusive on v2, so the walk can also be skipped
+when changing cpuset.mems on these members.
 
-Wait for the URB to complete before submitting the next chunk, stop
-sending the block when the transfer fails or times out, and do not
-restart the interrupt-in URB unless the block has been sent. Bail out
-if the port was disconnected while waiting, since the private data may
-already have been freed.
+On a dual-socket Xeon Platinum 8582C with 240 online CPUs, the target
+cpuset contained one sleeping task. A writer pinned to CPU 1 alternated
+its cpuset.cpus between 2 and 2-3. Each table entry gives the median
+latency of 256 write() calls.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+    Children    Before (ns)    After (ns)
+           1            861           859
+          64           1425           856
+         512           5184           855
+        2048          24056           853
+
+Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
 ---
- drivers/usb/serial/kobil_sct.c | 44 +++++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 3 deletions(-)
+ kernel/cgroup/cpuset.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
-index 4a622cf8e6ae..f1c3b53c264f 100644
---- a/drivers/usb/serial/kobil_sct.c
-+++ b/drivers/usb/serial/kobil_sct.c
-@@ -105,6 +105,7 @@ struct kobil_private {
- 	int filled;  /* index of the last char in buf */
- 	int cur_pos; /* index of the next char to send in buf */
- 	__u16 device_type;
-+	struct completion write_done;
- };
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index fb2c08b31b53..fb6359d72b68 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -805,12 +805,21 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+ 	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
+ 		goto out;
  
- static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
-@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
- 	priv->filled = 0;
- 	priv->cur_pos = 0;
- 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
-+	init_completion(&priv->write_done);
- 
- 	switch (priv->device_type) {
- 	case KOBIL_ADAPTER_B_PRODUCT_ID:
-@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
- 
- static void kobil_write_int_callback(struct urb *urb)
- {
-+	struct usb_serial_port *port = urb->context;
-+	struct kobil_private *priv = usb_get_serial_port_data(port);
++	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
 +
-+	complete(&priv->write_done);
- }
- 
- 
-@@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 		}
- 
- 		todo = priv->filled - priv->cur_pos;
-+		result = 0;
- 
- 		while (todo > 0) {
- 			/* max 8 byte in one urb (endpoint size) */
-@@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 			port->interrupt_out_urb->transfer_buffer_length = length;
- 
- 			priv->cur_pos = priv->cur_pos + length;
-+			reinit_completion(&priv->write_done);
- 			result = usb_submit_urb(port->interrupt_out_urb,
- 					GFP_ATOMIC);
--			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
-+			if (result) {
-+				dev_err(&port->dev,
-+					"%s - failed to send write URB: %d\n",
-+					__func__, result);
-+				break;
-+			}
++	/*
++	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
++	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
++	 */
++	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
++	    cpumask_empty(trial->exclusive_cpus))
++		goto valid;
 +
-+			/* Do not reuse the URB before the transfer has completed. */
-+			if (!wait_for_completion_timeout(&priv->write_done,
-+					msecs_to_jiffies(KOBIL_TIMEOUT))) {
-+				usb_kill_urb(port->interrupt_out_urb);
-+				result = -ETIMEDOUT;
-+				break;
-+			}
-+
-+			/*
-+			 * The port may have been disconnected while waiting, in
-+			 * which case the private data may already have been freed.
-+			 */
-+			if (port->serial->disconnected)
-+				return count;
-+
-+			result = port->interrupt_out_urb->status;
-+			if (result) {
-+				dev_dbg(&port->dev,
-+					"%s - write URB status: %d\n",
-+					__func__, result);
-+				break;
-+			}
-+
- 			todo = priv->filled - priv->cur_pos;
+ 	/*
+ 	 * If either I or some sibling (!= me) is exclusive, we can't
+ 	 * overlap. exclusive_cpus cannot overlap with each other if set.
+ 	 */
+ 	ret = -EINVAL;
+-	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+ 	cpuset_for_each_child(c, css, par) {
+ 		if (c == cur)
+ 			continue;
+@@ -820,6 +829,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+ 			goto out;
+ 	}
  
- 			if (todo > 0)
-@@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 		priv->cur_pos = 0;
- 
- 		/* start reading (except TWIN and KAAN SIM) */
--		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
--				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
-+		if (!result &&
-+		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
-+		     priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID)) {
- 			result = usb_submit_urb(port->interrupt_in_urb,
- 					GFP_ATOMIC);
- 			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
++valid:
+ 	ret = 0;
+ out:
+ 	rcu_read_unlock();
 -- 
-2.34.1
-
+2.20.1
