@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073918;
-	b=20oTK2iFcl7sav4sON09KH45icIk+a6tMAnhvEjelOQFtVFX2Wbs1fu5oZM7c3Mt0hR7
-	 88nOxgX9WWH9hDjD28IqdrXHWL5Qz74vJgnGPQdmwJqsGleNpFBRf3EviNPBjiCJDClCJ
-	 XxQmrx9Weu1Uh7LdfvUKRfLN/bvwZeeJYp7JKyQ0VrYIq3bAIMT8N4LuafI15ov+59J5d
-	 sfFGm8WNAQ2FVjmS6IqB24ljO4Ros36D/RLC0WN1FLAFLq8niMKzALRJC52RFi0SLy62s
-	 rub9J3tOUSnst9gyQ0jwP+kh2DLaV7VOpHEYTx0rR8Bvu26LQJ6br39pMaVzR2TmJww==
+	t=1796074086;
+	b=rNLAPTyu/GKfQdhhHci5YOcJRJxCU5+QAI5w4Uh0cRzLpy83rG6U5y+4w/+Efg1Kl0kV
+	 TjIxSOeT5asFBSt1pJI1SpcigqnA3Rjk+JhHZ9svySK13ov64TMZM49YapvIcwzj4dfd2
+	 KQaS7D2NffjB20BzVMwTpEOh8Ax8yLkuIUvGyzMO253Cqhr0AwpQBuGaCocJyaN+XjX4x
+	 TpJ/x5L5+UnvFVWakDDqt2cTB2FP/6Q+7bTlMNcqOQwGdemyBgfoe038OiUO8csInglNy
+	 IODIKq1us1csPloTEcGnXkJnWg2iG9vUMdQtbkjYYskYnj+X1dnTvxRxTJAY6DsFXoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073918;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mj1oX/TiOobMNlNWdLlXyOZEdC0KbSHh3rEf/ghTiXU=;
-	b=O4D7wFI7V5fp+yPTEL8VbaMlcscbOu/BJKhwtmoirte4I7a24KLrghaFnjnC2zd87U1J
-	 Fazf4plTMQClUUfA3Yel+oj6bgtjZlRzo15musWC+94ellOFMJ3RqLzgPWN/ETiw8f4pa
-	 XUYbeGC419SI+6WY/5hvVlTwvMNBEyn/zzLyyamA+e1jnqzuoz2bJpCoomQ4AkGPZ3oVO
-	 lPIxZKtHjWxl7ssESE1squJlXOFTdm7z2ymp+js0T+H0HL/7z0DJ/PwmdyBjmDIOKDZrf
-	 tNcWP3zWwOrbnrmH6v+/sP1Sg0dWw02nNjqKuEJH49m+BnYf866OsftNoJ2zRMVStcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074086;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=BK08tdWRY9UY6oulfZggymqVbb38LNL76AQwwec1/o8=;
+	b=FqK1CRDMviJvhvcBQKF7xcLvgQSJpMeUnTHRnG6viuG/mS2efZ8xdQTbJVXZ5t8Im5Ue
+	 DIMoHNvGtZE8kD7CgyfnETjWLQyg58XPvq1Xo0J9GhTYwNNceLU45Rxx9BJwSLDGAWjxw
+	 wsrvzUBi0RtkIaa/YaVeZR33WjNeTWgc5Q92QZtwqMSshxW8GOeULtFL7o97lRTWpkEY6
+	 ED88vTVDwQ+P8qVJ58/kTkG4vU0lrkn9sEIX3E/0o+qY3ljOA6bgEC8EIRmlFzU0u1ODi
+	 aGzpBa4KirduMuW7GJUvYZxd2TW4OAY5svSMX74uIkt9LlDIBn3f8mIEvdjEQLqSn4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUO8Af+C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VteRWOhv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18262606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7774E606A31A;
+	Mon, 30 Nov 2026 21:28:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUO8Af+C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 498DA1F00932
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:25:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VteRWOhv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 831011F000C1;
+	Mon, 30 Nov 2026 21:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796073917;
-	bh=mj1oX/TiOobMNlNWdLlXyOZEdC0KbSHh3rEf/ghTiXU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YUO8Af+COyCa32Vf41efNg8wNIcoY9zy3yxbw10Khtzi9Zwt32ugHi62x4Ay/98Rz
-	 KrtAGy3xiGs6WBdaEXQlFvDNz6Dll1nGEUUAtBBIJd0HLwixFGTuZ9YqySTS+DJ52e
-	 txpRtu0qbSMSauLmwYUaZUaM3oGhSzQOvAxBMOihFnlVihB8+vbq8wPjNIqvtw5Ri2
-	 +koZ31a6xLrhZpALu5sKeYmjUU9sSuEDRThK4mUdgV71Wi08sv9EKJVrYN9AhYJ5ly
-	 6WlkKigmtvDa9pdBtOX7taZJmZrfLZ9NzAshsFqZKdVjv4BEwCFUE74uBScFCdpmBw
-	 YN1AzR6eTIcjg==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae0d0b9db2so103685961fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:25:17 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFad7iGUYj0jpiizect2RMBH5Wbfw0rTUFvq2CRwRC0ClmNcpsA7tnmN7pjhI4qejsxY4aDVVv7Ct1bV4A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lm631EGSJ/virPfjn1h6CCgoAEO1PUkJyvHpUR5tNhoLRLvPZ
-	6ovqTDRA8sVtaSvhPXT4cwoA8XdxCYPxM1g1TcGvc4zlLcYSbSIOfRc+6HNv7AJ2mZT62bZl+vv
-	ACNtrvX3gyY5X9V8IeYcTym70wQkvQFY=
-X-Received: by 2002:a05:6512:39cf:b0:5c0:1796:686 with SMTP id
- 2adb3069b0e04-5c1bc716f16mr11733216e87.4.1796073916049; Mon, 30 Nov 2026
- 13:25:16 -0800 (PST)
+	s=k20260515; t=1796074086;
+	bh=BK08tdWRY9UY6oulfZggymqVbb38LNL76AQwwec1/o8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VteRWOhvOTeKtPRwh69DEuf8tffUw1VEOYF0r66oGlKBsyL5u63EhJZGHCIE7WMnu
+	 45yWb9g0GooRRgP2412WdZJcnI3SviUcze5y2jWPxF6xtGKlkeexPz8rbmWV7Dxa94
+	 uHc2vMxgYJfUDJIhNm1RQ2toXRVUw1lAY4W3GQ1F0bLgIg/BLoL8jMd4KKR3xYsSKm
+	 wnxxyboQ3iq+guGtREPqHY3N/psOLIa6Ra4849/brV3YVlQ/koPHlS7RfueAiBKgCD
+	 Pu49huLd4b+Rp8CxY5F5yJiSIeFg5pO6oKDr4l6gcFst01K0D9TiSIgCbRk+Hqjxkh
+	 G55bbE50jzwWg==
+Date: Mon, 30 Nov 2026 18:28:02 -0300
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Athira Rajeev <atrajeev@linux.ibm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
+ fixes it found
+Message-ID: <aw3qYofgRgW9Pezk@phoenix2>
+References: <20261125192312.34134-1-acme@kernel.org>
+ <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
+ <awxey0an0NZxalnu@phoenix2>
+ <89EB6A5F-10E5-4F7C-8932-3125063480D8@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,38 +67,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023175710.19181-1-vikrantyadav4802@gmail.com>
-In-Reply-To: <20261023175710.19181-1-vikrantyadav4802@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:25:04 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkqg-Ac_Mdj4gz93he8rhVE71U_AA_6HQ_h7qxUa7jFpg@mail.gmail.com>
-X-Gm-Features: Aa3M54rb5gEvpxVZ4iT6I4Po-HIMIPK21CFT8anQR78Hc7rC-KFnMgrVLC6O7YU
-Message-ID: <CAD++jLkqg-Ac_Mdj4gz93he8rhVE71U_AA_6HQ_h7qxUa7jFpg@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: airoha: fix bias readback in airoha_pinconf_get()
-To: Vikrant Yadav <vikrantyadav4802@gmail.com>, John Crispin <john@phrozen.org>
-Cc: lorenzo@kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <89EB6A5F-10E5-4F7C-8932-3125063480D8@linux.ibm.com>
 
-Hi Vikrankt,
+On Mon, Nov 30, 2026 at 06:34:28PM +0530, Athira Rajeev wrote:
+> > On 29 Nov 2026, at 10:50 PM, Arnaldo Carvalho de Melo <acme@kernel.org> wrote:
+> > On Sun, Nov 29, 2026 at 04:32:33PM +0530, Athira Rajeev wrote:
+> >> Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+ 
+> > Thanks a lot!
 
-On Fri, Oct 23, 2026 at 7:57=E2=80=AFPM Vikrant Yadav
-<vikrantyadav4802@gmail.com> wrote:
+> > there's another series posted that add more perf test tests, new ones
+> > and additions to existing ones eggs will most likely bump the code
+> > that's tested/covered in ppc64.
+ 
+> Sure Arnaldo, I am trying this series next "perf tests: Add coverage for the untested perf subcommands”, and will share the feedback soon
 
-> In airoha_pinconf_get(), the last branch of bias check
-> "else if (pull_up || pull_down)", has no check on the requested
-> parameter. It was meant to reject PIN_CONFIG_BIAS_DISABLE when a pull
-> is enabled, but it also runs for PIN_CONFIG_BIAS_PULL_UP and
-> PIN_CONFIG_BIAS_PULL_DOWN. When the pin really has that pull set, the
-> earlier PULL_UP/PULL_DOWN checks do not reject it, so the execution
-> reaches this branch, which returns -EINVAL. Reading back a pull-up or
-> pull-down therefore always fails.
->
-> Signed-off-by: Vikrant Yadav <vikrantyadav4802@gmail.com>
+Thanks a lot for testing, really appreciated.
 
-Patch applied, also looped in John if he has time to take a glance
-at it if something would be off.
+We need to have good coverage in these days where implementing new
+features that end up changing existing infrastructure may instabilize
+the codebase, better allow for experimentation by having a good safety
+net in the form of regression tests and coverage analysis.
 
-Yours,
-Linus Walleij
+Working with this I found and fixed several patches, I'm trying to ease
+review by having fixes first, tests and then some changes in
+infrastructure that helps further testing.
+
+Reviewing is hard, we need to facilitate it as much as we can, otherwise
+things gets to a standstill and progress stalls.
+
+I'm working now in more regression tests that are independent of these
+two series that are, as well, independend of each other.
+
+- Arnaldo
