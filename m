@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058284;
-	b=OlOdy7z1P9Nwh7clVUWofLhDvM8RNeHvSySmh0amF/dnttWKULZIV6R37Gvbiwy/vxJ7
-	 DLWo1ZsZHArAZ6sN83ihzwJizrfVQxACprYM/ULVZevssrYdB5bcktkvMTjlnM7PGLmyR
-	 ONOmqEOCG4Oqc8nuXNTHLvJhVXdqHByvo5SIBYt9HZBJXr6rWczipMZ7uQWo20yotRuwb
-	 V5tMhWizezMDacOvrXxuiCs86nMu5580GsQRtHL+x83TAMz99QAX0kzQ5RTpfo8/xo99c
-	 HzUZk1YVi/8o/pSnmJXbm3pXK6yo3J63U+G0YX5xL85xnP40sKhNCXZZLtGzCYazMxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058284;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796058305;
+	b=37EA7uai8pduL8dd5WTbyxOtiApLf1OEoqiiL4HQDa7MKqP/K/ddjYbUCmAXHqh6DXMI
+	 urir2c/IOGsZkN+BnMpgzZJobqcCfQwQy5/J8Alonzj82C1r+sNx/TV8RQqwho2ZKVY3Q
+	 8/R7+T0NR3X4WrBO+XA0mc0zNvy0mX9BuoytCLTNbRYGuTEOzT2YsBxOS2nzyeV+2EQlk
+	 fjaPAKQYGjWYG9GEp2DMyvR39Gmwte20OHWO/VZ5lxOnlDEsWlwxUJVV54GLNFbUlvUvx
+	 mT8FCmavncAQoHsEMg0CPKqmU7Ms/hDs5DQgHLayuYmQKSmbCktSfKxHjps+wLVNrxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058305;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I8rUrF9gEwP6gmxpTjJFTxsTZcZ6uE+aXe52kra5xNs=;
-	b=1QMbPDN7yHnQ8UUKe5EicJL8b1uO12an1nU+Fxm6St7muaDdTCt28EQl8raio4K8N+fG
-	 MbxJRGH9UanJYtCA1Yqf1kOsD+g6EDfmBt2sTqdso8V5nLB92oconTt604jxgaQM3mJug
-	 Z/rP7yPJagqPhvkYzNopy8UmTdmXn8I64WIzmUPUmuGND4r/YtE1nCh6Xva1GKtUtuwgf
-	 NUe5ywe1dgsXMkXt5xCZXZkQ/Nn/htPnxhUFSJtAMaYY8n2FF8YLUUrNRHrCiLv/9KUu6
-	 QdGx7V6LjXbnDPOwx15CAXAHXJGfURGBC+r5T0NnF73fWukRKtIjwQKZbL9t0DJ2V2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Icbuq2Si;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
+	b=05iuMt4kJMqZpaoYZWWbPB4FnAef1YWafVOs1vXS9JRuvgitoTXudhrMcrkLMgeKM4WR
+	 +LT6JPC6apIJkd2dRnURU6JXzdZR/oqJpN4mBhQXl+aVNrVLLC+3x45DOuWmUEfvkLuIV
+	 glHQiiWRIu9MibJgKm7aIFRxLw0TQ8AgA4IJeAxAUMpxodbho2Y1E4R4+6bacH5RVI96V
+	 UatOKOZ7PP86qBKoWSdIN+RmFg0zc/gu8sQHtreMzEqHDgfBOIHVlTtf/LEkkVvdbg5Y2
+	 /FuRDiah402gmVYhITaLmPZ+IsYtinh7XS7WoeYEHKIgSsxpYuVgHxA5GTQuqGVBvHg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wc1Zqs+n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04BA3606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04BA3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1A3606A337
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E1A3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Icbuq2Si
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3237407c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:04:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Wc1Zqs+n
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4b467581b98so100553985e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:05:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796058303; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EU3w6vhU3tueRvGCnCIbhSwKH1ioyO0RmL7SlcjoY+dK4/K+5mPyGa/AN+Omw7cJku
+         hDSaj80I+DdXqU2ZMyI02Mf9eHqc2UEOJgGWsQFWMWvxPB66HlRmh5aMyxSbVv2ACrQP
+         1X/GNLNMngkUzVoCfkIGILKFrzfwAREmWfZZw5l/M1bnWOjxeVVgMzmZi4vjHQuqD9od
+         2iK/Cu8sOBkUOdUkKLxgjE6aZy/Mwq6fkeMtvYhQcOD9a2w7B2UwkjsK3LgOnz5wayxr
+         7bBL92z80KjTfBCkaFU11f1TVXnm7R0eLU8exInOirknRrgKKU4iOmfBCd32ulaAbGYr
+         oeEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
+        fh=IcLqxwB8PFBCfL11x0qp+ATre2Imwv//pzhyTBx1RMU=;
+        b=b4Do8VUj25FtMu8e8R81p2dtl2LG2a8AaVAcJ20rCDOH721NYA4jXX2GodzeaCUOhf
+         7s0KHu4J2sAmvtgFGA4LFWrHFmLcm4puTKxN0xkJGUImhnRUT6znXfUfDsGLfS7xc8Fi
+         p4Lnu2rIYf9i2Br0Nz2ivJEhQtVxmwAhZAvPV4ODMd6YiqdfbkbVK+6xb2dNRu0qpYft
+         H9zX6z0OrapvquvpySndNAyeB5BmMAdDw4T7/TdHBaNXVSss0A68+nUA1JEPHD0j22Z9
+         c+s5xnlAFPtOGWUZXoYNyBR1bfGXi1gCsVlKeHujNIF6cjpjl82g925PdDp44XnFXw73
+         /neg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796058283; x=1796663083; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=I8rUrF9gEwP6gmxpTjJFTxsTZcZ6uE+aXe52kra5xNs=;
-        b=Icbuq2Si07kORSZfVXY3sjXWijQhNWC476IgNC97CayAOz6WVoB5CXfEhnylnXvfs1
-         /YKneJWfqQNu1pOPjkaUjDzwnuVbS5VO3uicYtFv7wnkVITLMUUK58yqqk2Qm1B3AW4H
-         0AS0WeU/Knpa4JaWQXViACpxl0mr/KVJk9pVcl9n12U1npnZcKZEkhAZI3QY9YSdrbCh
-         shioBVJILlKnM3w1rEr9vF9/j7t9NWnUlZgL1Pxxo5/QDMOwvwkq99/Uw8irTHQrFoS3
-         5+h2yIoJkXiKDzda88qjRFn7P0FcTAZNnRRVr0J4iKvYHZgI7TbhfNxAoiKCli+7LQBI
-         eAMQ==
+        d=google.com; s=20260707; t=1796058303; x=1796663103; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
+        b=Wc1Zqs+nVOxk6e3uw4UPBBljUUwZlUXAY1of+oBgWnb58tnp/JI8VXaKFvT1x1ZwhC
+         iqmn97rFs6wN6q3WGcUWomDKyzhbP5zSTwgBhA3yBTRB5kn7ie6jSGQE9RyBZfi6IGIH
+         XAQKUYS+K943ueFE1GZfeUOxiQP2t3ODuit+KM6t0hVnL7hUgv6Z7dFAQJ7fO9fpQvC4
+         h2FJ+R9qxWUnFjO8qA4fP7AooQhkn4PCyH7SIl5OcOv+szQjnhIPrf8Lx2hztFC25Xrd
+         2pUTczX4JORpfNHZOvV1htvveddA2o4FmlQha1MECMxKQfEimpAvukjvE4G2h9hN9eGi
+         +a3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058283; x=1796663083;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796058303; x=1796663103;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=I8rUrF9gEwP6gmxpTjJFTxsTZcZ6uE+aXe52kra5xNs=;
-        b=ZVSQjxQ/wxGUNh4woC3+fyxdnpsFFT9z4c+b/0XBu+C6nD41RLKYdr4MpInH0WGefq
-         IA6YotJjlPwL+nviwqXMJWD3RV/PXKPqX3eBmbfyguB22S8WxPf+BkBF58IywxM9nWWc
-         pb/9NphdsGOfLOQElfpKvdt9Bu8EfCADVO6/i+loY+vsfgfgU972oL6qWANcqXBrcZMw
-         IFYbmh/Kg2YF3SDioBArcTjBgLLlQlRoMSf8siu30VJTP/UcZty6z92sRP3alWKXnErV
-         gyJt5Jek5yXDlzyg30jIiG790DzEfTmD3oV31ZcREF0ufA1/xhh87Tju5BRvkL8nCGsW
-         PHqg==
-X-Forwarded-Encrypted: i=1; AL+hErGCQgvKyTKTk14rVVxEthVOtV70ZpefPwpk5NgCOuUI64ijOSGlN2dkDoqlTiLoTFoPhvDdq+U0yEpaRRg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8oRUAhQR+nWyyAI3HPK36+kAALK5TUKgP0RC95vRLkekAT8R2E
-	NDekMeioi+3ImY80TqraCQ0LpX5m5QWqby0KTyBpsyOells8daQwdAbm
-X-Gm-Gg: AZFdTZf/h3KHv179JxuS1E9jWoVKKUGEvjSD7QMDJdKtWlIVeKnls7/MEvr12huKebl
-	YsUFzyXxTKLVa9sJp5MxgQRTQRdGiBQesXXS+sCTjtMdQtEPSmAMR3qxvGjskNEJ3Re9dwkSgeD
-	O1i2AVl/qrFuBL+oRZ0jgZnZhItzU7+8NgFQDALFF5iD5iim4rrtWwRgo47EVwyXfO/EjOKL3hY
-	PubrA4lv8i8/SP+wx8XCmTmkJGVT3n+mqPtEuSGBZ9zhe9hn/+SUvPknp6x9mxl9stfXWjEMlGt
-	1Zo4/uM7Zn5nx9DqD4cgOYH+25NrE2r/ntvksIiHIdVcAkEmS9APMCQH4pvnhRSyJRZaemB9RjE
-	8u1kAMcdumMUu/3IN3TbDJHxdLzrbuOFItgcLzYqfJIXtXsvMXoay0QvXZgn57kCZJzTiLMZTq5
-	uSfxm4K8BvkRMwrpNhr3w7bB4G2hEO0Ew0B21v1sZ+n9Dd0qBzQ9CIvDmngN23xrTkNOdrwyjuN
-	ikSwNXAcZwydMwd5v+z+JXQmS85I38Ea8PF4CiAPB+YL3oHgH09FPW+N4v09J5rdLp02tbHbnzv
-	8mlZbhZ9UHySC7e/9mivLcTbZA9gPPgNu6rTI0OXbUP1WxONwYo=
-X-Received: by 2002:a05:701a:c96a:b0:14a:8cff:fbb8 with SMTP id a92af1059eb24-1b5568c8dffmr27309608c88.28.1796058282989;
-        Mon, 30 Nov 2026 09:04:42 -0800 (PST)
-Received: from ehlo.thunderbird.net ([2401:4900:8fc5:92f8:cc3:d33e:6853:a9a7])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567e2bd1sm76601490c88.3.2026.11.30.09.04.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 09:04:42 -0800 (PST)
-Date: Mon, 30 Nov 2026 22:34:24 +0530
-From: Sanjay Chitroda <sanjayembeddedse@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-CC: Jiri Kosina <jikos@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
- David Lechner <dlechner@baylibre.com>,
- =?ISO-8859-1?Q?Nuno_S=E1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, linux-input@vger.kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2_3/7=5D_iio=3A_magnetometer=3A_hid-sens?=
- =?US-ASCII?Q?or-magn-3d=3A_drop_redundant_probe_error_messages?=
-User-Agent: Thunderbird for Android
-In-Reply-To: <awlkzVRCTNaA4-gJ@ashevche-desk.local>
-References: <20261127-19-oct-hid-iio-unified-print-framework-v2-0-3f476fe1a940@gmail.com> <20261127-19-oct-hid-iio-unified-print-framework-v2-3-3f476fe1a940@gmail.com> <awlkzVRCTNaA4-gJ@ashevche-desk.local>
-Message-ID: <6D3C4DCD-559F-4552-ABAB-C37BCB84F6AD@gmail.com>
+        bh=oYVM8Yy1e47McKB4PgDffoL03AzxFOTT+5zxNBwjJxw=;
+        b=i0eBY4uejUA3+zLtSW/P5mKmXojEYXg/Vi1+utXWJdn/hlV4B+Phep2eN3zUby/3I3
+         5rXaoulc3nH+fplvOx9eHVLbSaOP9+uQDhmQe5vO8kVRaxkmNKBqNQ887rUCCf5z/PGC
+         cUoOLBjEBnNty59Xm4DPrGuwxPTMS5cFEO9B0i5z50o5yKu6sRBl0ZT8RNj55EiweX/+
+         kiWGj5exh2m/HH4sFqARfxZY5H0gBx10CGT76pyY8Qx/46BrzhMF6RT2wuk3N/BnN41n
+         9l6q+ZW7wavqvjDyoBog69AhWoi/cABjVZzl/iwb/6vUyiTevAZHkBy5s+DdTSG8jltX
+         uYKg==
+X-Forwarded-Encrypted: i=1; AL+hErF/4bCgOQCJZvN+yFpy0B62ClZ98LvIbS7kHVfwtC/14XnDViQWupWNDetGZaqreuWPK0rXH2dfwNPuKaE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+vBZdbrGUGMCSgqWiPY9Wd/Nt+hskF361uBrYQztFx4xjI/+Td
+	cjKILlZdhuetSY/0Fa7vbDnHd9oISCjrVxUVFWVIRjSy+CEpx9OOOs5zpGayqGVIylNPi5y7mlA
+	z/Pt4N9oy7nsTD+JVsdgiO676p1JtAr6nsRXZx6Al
+X-Gm-Gg: AZFdTZf/TMkrhNdMgayityPa2q9N0k8ZWSrNHsYonkLhFEnyFFrZJsh+Nbaz/hO6jPa
+	QSYqRHxFhS5ILiOgpCwj8TiVqK1lZZngfXlaCxWfYbtOMdmD2tn3l2A6UJAE74GWJ/hYrCBign9
+	zPiZr9ha16s48E6fCeKTRlJVZFivwTfToiDxWd73tenu4sMsppC2LFqYVCOR6EfU0jqyg4ivMBb
+	a1e/6HPYPs2rGWPOaBSPsCjnACV7BROYr6CXxXkcDbcHXGYCjkH72dpdjbuHXeWlvbsL0JoIcHS
+	n9ui40JJVyAdJkBOEinh3T2Kj+uYx1hSV4UAMUxZaWxzSj9go3nlRF9Hws/XYz0DTUk8oXXTJmB
+	u5cj4QTuA62wKEtx3f3bTk8Q/3T3l7iqwBPnTyAKoFZTaeTaNLJ7Y4R3s4QLLuZp+rGCQ+tWZXQ
+	==
+X-Received: by 2002:a05:600c:6708:b0:4ba:7e6:53d6 with SMTP id
+ 5b1f17b1804b1-4bb88940848mr611335765e9.33.1796058302382; Mon, 30 Nov 2026
+ 09:05:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,55 +105,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+References: <20261119-rust-workqueue-v4-0-707c68994940@google.com>
+ <20261119-rust-workqueue-v4-5-707c68994940@google.com> <5eec17370f67438e43bb1c82b1d6a16b@kernel.org>
+ <20261125181752.2027207-1-aliceryhl@google.com> <f9d8ff6a6c4a4d098e0d461da4e40474@kernel.org>
+ <CAH5fLgjvFXX6oZRkH9OFCun4eNGWKkmoeCfVK3_16Yc75dfRkw@mail.gmail.com> <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
+In-Reply-To: <2ac377700fd9cd17c32aae2a9d3dbea7@kernel.org>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Mon, 30 Nov 2026 18:04:50 +0100
+X-Gm-Features: Aa3M54qUEsfFkpWdNjjBVrk-wSFwz2p7NQzGyv5ncBHPGPKLktqQxQ7qxZcXVGQ
+Message-ID: <CAH5fLgiHrwhyMRwTewySJM4yHyVer_bw2fjzu2RTG5o3jeuiMA@mail.gmail.com>
+Subject: Re: [PATCH v4 5/5] rust: workqueue: add ScopedWork for non-'static
+ work items
+To: Tejun Heo <tj@kernel.org>
+Cc: Lai Jiangshan <jiangshanlai@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-
-
-On 27 November 2026 4:39:01=E2=80=AFpm IST, Andy Shevchenko <andriy=2Eshev=
-chenko@intel=2Ecom> wrote:
->On Fri, Nov 27, 2026 at 04:03:58PM +0530, Sanjay Chitroda via B4 Relay wr=
-ote:
->>=20
->> The probe path emits error messages for conditions where the failure is
->> either already conveyed by the returned error code or can be identified
->> from the existing debug messages in the magn_3d_parse_report()=2E
->>=20
->> Remove the redundant error messages to reduce log noise and simplify th=
+On Fri, Nov 27, 2026 at 5:12=E2=80=AFPM Tejun Heo <tj@kernel.org> wrote:
+>
+> Hello, Alice.
+>
+> On Thu, Nov 26, 2026 at 12:43:07PM +0000, Alice Ryhl wrote:
+> > Of course, there may be other ways to enforce the non-reentrance
+> > conditions hold, which could let me get rid of the lifetime. But the
+> > lifetime is there to handle the cleanup before destroy_workqueue() is
+> > called case, so a percpu refcount does not come into play.
+>
+> I didn't explain myself well. I'm not saying that the current scheme
+> doesn't work. My concern is how easy the interface is to use, and I wonde=
+r
+> whether taking workqueue lifetime out of the compiler-managed lifetime
+> rules could make it simpler. Something like the following:
+>
+> - Every Rust work item and delayed work item is bound to one workqueue.
+>
+> - A Rust workqueue has a percpu refcnt and each work item bound to it
+>   holds a reference.
+>
+> - Destroying the workqueue waits for the refcnt to reach zero. A leaked
+>   work item then stalls workqueue destruction, which seems like an okay
+>   failure mode.
+>
+> Work items bound this way never move between workqueues, and neither
+> delayed work items nor ScopedWork would need the workqueue to be 'static
+> or carry its lifetime. This doesn't solve data or device lifetimes but it
+> decouples them from the workqueue's, and device accesses can use workqueu=
 e
->> error handling code=2E
+> destruction as the draining point.
 >
->=2E=2E=2E
+> We can add whatever is needed on the workqueue side to make draining work
+> well, e.g. an operation which expires a workqueue so that work items
+> queued on it afterwards are dropped without running, self-freeing ones
+> included.
 >
->> -	if (attr_count <=3D 0) {
->> -		dev_err(&pdev->dev,
->> -			"failed to find any supported usage attributes in report\n");
->> +	if (attr_count <=3D 0)
->>  		return  -EINVAL;
->> -	}
->
->What is the meaning of attr_count < 0 value? Does it hold the error code =
-already?
->
+> Workqueue looks the way it does because it's C and leaves all lifetime
+> management to its users. Carrying the same model over to Rust and then
+> wrapping it for each use case seems like a missed opportunity. I don't
+> know Rust well, so I could just be blowing hot air.
 
-attr_count is not the error code=2E it's incremented for each supported ma=
-gnetic channel usage found in the HID report=2E
+I guess we could always just store the address of the workqueue it's
+tied to, and require a reference to it on enqueue(), with an equality
+check. That way, it's not a problem if the workqueue gets freed before
+the work item, but we still enforce no workqueue migration.
 
->=2E=2E=2E
->
->> static int magn_3d_parse_report(struct platform_device *pdev,
->
->> -	if (*chan_count <=3D 0) {
->> -		dev_err(&pdev->dev,
->> -			"failed to find any magnetic channels setup\n");
->> +	if (*chan_count <=3D 0)
->>  		return -EINVAL;
->> -	}
->
->Same question here=2E
-
-*chan_count is the number of IIO channels successfully configured from the=
- discovered HID attributes=2E
-
->
+Alice
