@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004712;
-	b=E3EJ8j8hW9Hpvxd1wVnUi6edgpTCHt+WQ7W5Cb4HoQoZriYi9m0cgnfOaGvwa5+5m9yx
-	 NvIMNXrUlchV0VoKwWlz4hlpH1hku1EjDAQmT3eb3gH18Xs2IGJw53dLjHNBQLvCrvIdy
-	 g6VrtWV+KdDgrD0o8lt5U9EadphOsZi+L4j9n5hpW1FCVkh758myd90Kzbxh1xboLGapx
-	 USQUfbZm2bFnuIL9yDLqG9KnRRzMo9RUrpVldrFK+7+prQjir28l9Oodb/4s6h/Kyzkmt
-	 7wo5NaITpIn6T+3fOEAfushakWI7gPkXNyNHoOPvttdOlr2oJGFXoFjaxlmE3SzPJaA==
+	t=1796004713;
+	b=dO8igXeRLfJ73Oe+AhQNpen0waEJ/uIa9Uq6QftRuCP8a51JdoEAwSeHXeGHevFjnC6a
+	 0z9ZvtsvkHn4db4d5yeYpudCF7mGtlO7TjBfvZgmgwcMPH5aoa7yyhTLdvRX4WKUUCj+X
+	 afVmaXspHY+cinEEBZYqF/y5SsjMBB8PkzW3Mb1sYqnVTtsbM7u7t4wn8oFayJobCuihi
+	 2Mr+fR8WioX3KT5bM7scsjqzT5Y+/daiUDt/pJnN82XUOfNNuNjS1OuzQTZX4TdeyHQwo
+	 FL+2ElX8lCrbl6jhWo4cJz5ggdP3O6W00ubxQCWY/BDRuCQPn+p73P4NrCvWAPzEjVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004713;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Qajtql+73OlkKxUzfSnvGfGCajhJUnlovo316p1Uk+8=;
-	b=MRqiUQ7OW/O1cOb7MMDpjE4mgkLLxV0ETlwptwML29utojH3zHjFdIsGs5I2GWU0lb9V
-	 F+O/bNPUWMLtY5Bac/EOpQZss8ElgWNx8ekuh84bA8ddDdMb+DNf/5ikqOacsJYiPImFm
-	 LY9iMpZ6wWIuZig4kzwhL7PBr/JQM06HqqpV9ubUiw8A3ePYWclK8UtX4ry2gQxV6cMDI
-	 atdfNKgQwL2CfO2tQ5JgUmhLY3Oo+tpWkVwEIIEVjGsZi1Ll02pdAf0gYJBWmVCi2Cxvr
-	 NFdWHTYq0MUL+3iPRmoep/XM8V6CXoAT37uVtARK4kKmR107k58legUv/dX+ew8Pwyw==
+	bh=mqPFleq+WkgcykBfCvIn1CHsSzzl3xeMt9RsBFEWtes=;
+	b=CDavOYTgKSokmsCedSZ5Oxb/5y9vNaxb0b+ArQjb2gzq8AHDkGWv3OeN5qjEGZe4rNVd
+	 eHUpRPwe/kJxIIzDUrXzuTPfRyYg4BGE4Ix8r3SFc15VK4EnbWRJGBEMFOj/2OAJywBtI
+	 Fp6givXax4ekPo96OBJsrhVhtVC0eN/xArI41TaJPjFsG+X6jTu5qWEWzGKQpTsyvQp6P
+	 wXNsNg6Q9NgZBRYibG/QDcje/0BhW8NeUeRtnJX4KPtOTkGc2mkrG6tmQekFTv77OB0aA
+	 7y40+MRDCNPvlW/8wh5BtmGvM6LKopyGhObniKoE/14gEjCqg4TLriVYcicTaMz7HPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0dVb1I4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCshM2E8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A0E606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B7F606A68B;
 	Mon, 30 Nov 2026 02:11:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0dVb1I4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4521F00896;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCshM2E8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0CF41F00926;
 	Mon, 30 Nov 2026 02:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796004712;
-	bh=Qajtql+73OlkKxUzfSnvGfGCajhJUnlovo316p1Uk+8=;
+	bh=mqPFleq+WkgcykBfCvIn1CHsSzzl3xeMt9RsBFEWtes=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I0dVb1I4i8NXHPBW3oaScFjxk77pG8KwzuZ+vbmLGDP0v8qZH9cn6osw9PHkFOBos
-	 U2jMLypFItNuWoHS/+Lwn/TWWxA8p1UXqTa27PFSrHuPtzcYp/y48a0V5UB2i9aO6M
-	 1QxVylKuy0X77m/kC7VM90H+LvxXSYhYsueSZwIe/xiQKDsqBGSGcHVg+D0PqY7dIz
-	 7tujzquRADJFF1vc+o7MXK/QNckX6Slym5vTrhsx3rBK9dgRE6Y4wE4RAthErswOJ1
-	 iCDIDjfyKj5ZRP2Ull1JzlCovN1R9cgB6Ar9wR3RbBKhZ1Vhecq9mhbf4uPTBy52Zj
-	 RHGF1ocKtTFaw==
-Date: Mon, 30 Nov 2026 03:11:48 +0100
+	b=dCshM2E8qlFLhu01X3LedsT6I3omrm4SG/ih16arSi2E6oDUJMjWnG3vw/f59bL3V
+	 y4lwYWt42WpLWBKxQrXVPbBr8vAWAXCP5vZyGJieSOAXK/rf/TWURJX6SkTJH7pJ5l
+	 vRKFidt8uMTm2vTzh7Qjjz0CIVF+ACup4ixW5FqFpivy1mVqjqM0lnm9ndJAzR3Onk
+	 juPmzK+aWcE/gzmmbGUGWeHNKdxs3FQ2wrR/dS2e+pmXjdjra8MozorwFm5D0j7Rcs
+	 SlhB+AaiFAr0lfcGBAQm64oXnoVbhQo/Hq0QpeUCUs7pdl7lkR+XK78lHbNl0igmEJ
+	 UsNziLITNz1wg==
+Date: Mon, 30 Nov 2026 03:11:49 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiawen Liu <liu1298662399@gmail.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-serial@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH] serial: 8250_omap: Abort probe on runtime resume failure
-Message-ID: <20261130-stoic-golden-squirrel-dc7a9c@quoll>
-References: <179598033550.2.3869535799399729825.pattern-ext-056.4@gmail.com>
+Cc: linux-mediatek@lists.infradead.org, linux-pm@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Ulf Hansson <ulfh@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>
+Subject: Re: [PATCH] pmdomain: mediatek: mfg: Handle MT8196 EB clock enable
+ errors
+Message-ID: <20261130-glorious-lemur-of-resistance-2eabd1@quoll>
+References: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,31 +61,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179598033550.2.3869535799399729825.pattern-ext-056.4@gmail.com>
+In-Reply-To: <179598033854.2.10041105705350334400.pattern-ext-091.12@gmail.com>
 
 
 On Sun, 29 Nov 2026 19:25:33 +0000, Jiawen Liu wrote:
-> On AM335x, a TI sysc module clock timeout can leave the UART's
-> parent suspended and cause pm_runtime_get_sync() to fail during
-> probe. The driver ignores the error and reads UART_OMAP_MVER while
-> the UART is still suspended, which can lead to incorrect
-> revision-dependent setup.
+> The MT8196 variant can fail to prepare the EB clock if its provider is
+> removed after lookup and no managed device link serializes removal
+> with probe. mtk_mfg_mt8196_init() ignores the error and reads the
+> revision register without acquiring a clock reference. If the read
+> returns, the unmatched release can trigger the clock framework's
+> already-disabled and already-unprepared warnings when the respective
+> counts are zero. Variant initialization then reports success.
 > 
-> Return negative resume errors through the existing unwind, which
-> balances the usage reference acquired by pm_runtime_get_sync().
-> Disable runtime PM before flushing QoS work so PM callbacks cannot
-> queue more work after the flush. Undo wakeup setup on probe failure.
+> Return the clock error before reading the revision register. The
+> existing dev_err_probe() path reports and propagates the error. After
+> a successful clock enable, release the temporary clock reference after the
+> read.
 > 
-> Source review, x86-64 driver
-> object builds with CONFIG_PM enabled and disabled, checkpatch, and
->  git diff --check passed. No runtime or hardware reproduction was
-> performed.
+> Static review verified the error
+> and success paths, and the driver object built with arm64 defconfig.
+> git diff --check and checkpatch.pl passed. Runtime and hardware
+> reproduction were not performed.
 > 
-> Fixes: 61929cf0169d ("tty: serial: Add 8250-core based omap driver")
+> Fixes: f08e7a4e8d6a ("pmdomain: mediatek: Add support for MFlexGraphics")
 > Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 > ---
->  drivers/tty/serial/8250/8250_omap.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 > 
 
 You sent multiple independent patches, to multiple independent
