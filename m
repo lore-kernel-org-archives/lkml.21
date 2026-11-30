@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052821;
-	b=fhS82xedRA5JKYdL4AAdE+IJWT0h46U/TKfxgvn3+yIilEAr45uKEyH7zH5cMYhVvP6f
-	 rIpYOo+sdbrzuqtqcesYlTDmFIkjOApmAlJ8aVChYjBm6CBvQWvCUcX4MZYmK3+UPUIzo
-	 iRTTwKmCPh50l877DbqfDU1gv2Q/FPeAs6h0S/vDXlUwuCCwLR/oGSYXEiidUBzJS3/Xq
-	 cfA+P0FiowkxYaD7MVNCbskrja008+urBazY5gekixAi++WIe2mI1lXYAzR7nQuHV2kXp
-	 W7A5E+oWVMP8ONiy4McDy3oh0eO0FgO5hbqQBscMK0c26mliogZNqAiRnWwV/KWqrcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052821;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=edXd2X6Um7CMnBu5GwioJy1JSgLM7470nJhHxyCv+XY=;
-	b=o0djMQC8qazoWnUwmClml5JoJ7t4GlpT8fW1UF0n+/KwCBp6jdhFxviFOvs8IYlJ7o7N
-	 uXVMhbNtBPDmv4MXBNWjyvWjyfKd3OP/ZLVHhff3x2Oa0KFDo6APyq5WoJAfoBURnWTIt
-	 XrNhqy7h4DfBDyl8UnKGPUl3jTdnUC+dCuFT/94N/qdfqKQieK4pYsgKPmkTCZAzp2+sm
-	 VHaAXunqj47YSShRLCHpxvb8pyJujUVe04axr6IZLqoyFKEX0HzN4QfjZFiZdnpMMH7iM
-	 YXa99WNOA+ZJIL4w3Hb/++YS4kIBIK5xEXyIErMfW79aYzulx2HbtZiAtwDBoMIoNGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxGLgCtk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796052831;
+	b=go0FzLweufH3GXznr2aolc7Y1N+Nzos3Q0duwSECC+voLZraFY/6U4MYHY6NxymdZx35
+	 faTfUmV/ebGNqD9NszKlsW/lqS6TQVJUOD2nIQudANK+KCZO57IoKis25hgNsXF3KYhSk
+	 6hH+y4Dlsm4jj87uBOOAKfqCc9je42CtZkJ+F8VccJgirgAqD9Eonq1h6BV2aNHQdyMqq
+	 aWMM21DlsCuOuSv3iWIMMRO6XH7JMl4ZSIjGysPiCJRXIXxakxQYacR8uDPeBnACiXGUz
+	 /k39yGlhpmFkKKHkUTBoOrsqh9bVLYkFEWkU3WY0EWEYAlLwlNRtox0fDOaAmIjFK/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052831;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Zo/GKYiBnyd+3cwuyDiyvYsa2fQn8FmsdTjvj7pGwQo=;
+	b=tD44X1btiHQ9eVu/zL1nEHOuLgYLMOBa1hlD1YA4DigBALI6x47YKn2slyO6PsntXaaK
+	 U0dKfOMP0vqGpjKfGOII6Q0ormAfb/1UiN4HvuNZlIhX4oT8DAJ/xGEuLM2Ohhd2kHu3Z
+	 DqDmWn6390ri2dksv7cT3zBNLl2c6eVU2H1jmtzzEmv4hfjEfBNeMCFHdbGJOiRGUcdv+
+	 yKdJpgkmCvSTn04nfOXTjclEoC8/DI86RfcGtFW3okXG2xjrWguz1tc7kZKqhL7QaWqS+
+	 hhtFKMpdcfotuS4oyTQn5Arja0TPq5oAY783wF/WizwPFLXpoh/lZbBG1aXvh0BsvKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=raspberrypi.com;
+	spf=pass smtp.mailfrom=raspberrypi.com;
+	dkim=pass header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=K60VIBUi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.44
+Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE98606A31C;
-	Mon, 30 Nov 2026 15:33:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25A6606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 15:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D25A6606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=raspberrypi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raspberrypi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxGLgCtk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7428B1F00923;
-	Mon, 30 Nov 2026 15:33:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052820;
-	bh=edXd2X6Um7CMnBu5GwioJy1JSgLM7470nJhHxyCv+XY=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fxGLgCtklUY4g5F/elcZemt8YZ4JhLJboKEImb3YdUpx7SzyoksuuZeZvuql/B/eY
-	 JSFk/zeFLfZIAQzFiqrSx9jZkhk9JoKG80M+0fBnk0/j5dRxVCEoH7smM7a5CZfa6r
-	 Bn/g3VSBYMf42as/9GLrdarbfxG47ez8mwbitfr0msZI+TVw24rnw5s6eAMHLnJDa0
-	 qsNCw+XaDqHVheIAsB8EUn4q/BPoTTyruaDAFM4j5j/YN9adA9iAndhMNMzfUmNHpY
-	 VImLxeobrGF518SFm10FHEU1Jf/Zn2TlfImQgyWwcRnjBfEVmW8h3jefq6/bO25J/n
-	 VaUquimcUi0QA==
-Message-ID: <30dbe37c-005a-481c-aaef-90a7ee0a288e@kernel.org>
-Date: Mon, 30 Nov 2026 09:33:38 -0600
+	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=K60VIBUi
+Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4cde045b023so2068571fac.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 07:33:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796052829; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ABqe+xtLpjfaIwTRrcYowe2JIepuzUOvTZ1aUnynYWCMQuNuS7drcqEbOSNQ+ccX4c
+         iI+yjRtB/DZbukmltzCZGXTAF3bn9t1iImvso1RUt05BxZIiLYBb1cabnQQ3ruijxmwV
+         McqgRGsSQBnjdmPA+0ybTaSYPG7InEL4X0pKYAiI/XvpaSLwkAMRugP0CEGGTZkFF3zt
+         pHJj7n/QTCMcU41i33AFUQZ2IMhVrbHjblqbyblcRhuP4n/xClYXslyTdu3EEHYZYORe
+         YXAWOYFg7kw6XS4vmvo5AsqC6SUzv09sQA9Fg4m9xIKa8Wu+BmULqnz9sH1cau1AapIE
+         X9fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Zo/GKYiBnyd+3cwuyDiyvYsa2fQn8FmsdTjvj7pGwQo=;
+        fh=9ZbrmyGCvnfE3Fa/Zmj9ZQN5eR1oGCDSE+vNBW1fT4A=;
+        b=EPJVe3fWiP9rUAPEgqRdIsgPxiDZKabSUhSXKFMOuEHr6oNZQuRkWJL2yi9yv1OhxS
+         tWAZ5b4vlOSPkNxU3W9LAC2lWNgFMYB74e4Ke7EkFJKHbuyrx0+FIw9xd+cF6ZbfHxnr
+         4GtjkseEyd8hZsLR0cElBSr6tFODrgIA0dxggLUga+7PKorRY6Jc1HRYXuzFxaloubRM
+         Mh+GAzji7VtSzLGyO9Y24QDltJvgzoTVyK8bDubVzKIHIq4825bT+DCH5J3Nn221jMrL
+         MGuz6SNLSoX1ekRjbRUZu5AL6N2WFyQ08NSkGsZXPCcWK9IzqLhXCr8nW/3/bdN1Ngck
+         I2dA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=raspberrypi.com; s=google; t=1796052829; x=1796657629; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zo/GKYiBnyd+3cwuyDiyvYsa2fQn8FmsdTjvj7pGwQo=;
+        b=K60VIBUiHvlFXvO9T+8XNnplSLq5TTgENo0bSUiz1pxfuvDE5+jURSaQ/1X1eLqdtg
+         1W/yLlH14TlDOR8e9YkloF7xcSuHJn5zgVmAjF+F3IJAWpxo2MjNd2fwNuIu7ktnrSe4
+         a2Uvpyll+hZJk6kTo99jlbuhTEdRCsx/KkpGEpvV0btp7axbCaPKZ98v4LLNnjq6E5pp
+         /BEE205Z/M+vCLntnWfbPOoAZ1A3ul4aI9CZZy5KpQh/XZBZG8Gwaqu0zWdzfw708uVe
+         JVCXIYuT6afnJgtkAVD4tHOCsbB/9RFnYBinoyqBUp/y7xnx9McL4frXv77NFtG8YkQ2
+         B/Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052829; x=1796657629;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Zo/GKYiBnyd+3cwuyDiyvYsa2fQn8FmsdTjvj7pGwQo=;
+        b=I0DUJPN+0svH5kNMFuB1hXuON62HELfUguF2K9mlTymx2xeZODOfMOiSc4XE1G71mj
+         QOrRyK4by+w6mZIO5jZNutgOEO/tpYIzziJRUD19jxnzAf9Dv4GIR2GKMxfTP93CNxRM
+         GuFEKU37i5YdyWo8J5ewCb5JqXELtZbJPAKu3R9tF0RGlN35ZcvD3s5jj5rEOUsuqd9Y
+         BNzwujr4m5QZxvI7wRkzaEwJ+QmhtNfSX3EJTbK0FO4OUsGzpDCh36I3Xe+MWr126PRk
+         2uN+wOp+OuTikbpXWGuYFNRhbakAtGhMNNhC8MMtk70gF0aKWOXwE2s3xzXdWnzadt5h
+         TsIQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxka9j2HvoNGEEtMovT1pUWdPLeSX5xQGZD333SoXwbN800wP5fFH1trz62XPnMOP8EjiSddNFf8jUFoU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8D5sxu/VHmzMRrcnu5KU+wdIynzSe4dnzX1W59BJKWTU4QYZ+d
+	nuFIifG+uD5nUoYfmChYuXxKJc7LKrBU8EK3Zag8TN6Dr3JM/N7VgodLp9S1R1nUWZ2VgWEKrKe
+	TIktzUcem9tdmfMN9ryWKTOSgn7dZsg/WFs2dCBW/Qw==
+X-Gm-Gg: AZFdTZfDLhINfiXU42qwK8JKOm1FLQW8BqalVx4EfAepWFaR56ex8m54gFMSTUFzwdx
+	JpmXHAji3NOILj7oF0daEIPXhkQP8HY8o5IIXbMW1BoPQQnNFqcjxhXMUuibM7W814pDB/3QPCF
+	4I09LhZ/BivUZNWrEnrgNP7qsqJnNUjKghq6KttNjpO7z2uufmRY8ZZFP7eqMfmFEvK6jdbTEN0
+	HAdM4kh7H16r5KoWFRqzKLZh/dNMfAczs0yf+YSMfLmisYqR7X8mm8dE5KMrtcCjvdev8AC3qKP
+	xBpI45fbHb0cjcxXqqY12KxzH9VbsKcElKGu2fOglsrfV+Qth7Tlhyq6l6+vs52wlzQl9yFaHgX
+	3GhNpDftGFVhz0HlROq1PsyWLEEVc60qZefJTLXmolpkIKQMUbapcnHMZdAL5AFX3BNkEOmOaM9
+	fj7ie6QNUJRFg/7EBkv1vaL4TQpnMS1KqEpgjKrGcQwUfF912/P1GSkQ==
+X-Received: by 2002:a05:6871:5d18:b0:4d3:7b1a:88ce with SMTP id
+ 586e51a60fabf-4d37b1a9334mr6491258fac.54.1796052828547; Mon, 30 Nov 2026
+ 07:33:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,136 +104,574 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ASoC: amd: acp: add RT766 SoundWire machine entries for
- ACP7.F
-Content-Language: en-US
-To: npoojith@amd.com, broonie@kernel.org
-Cc: alsa-devel@alsa-project.org, lgirdwood@gmail.com, perex@perex.cz,
- tiwai@suse.com, pierre-louis.bossart@linux.dev,
- yung-chuan.liao@linux.intel.com, Basavaraj.Hiregoudar@amd.com,
- Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
- Syed.SabaKareem@amd.com, Richard.Gong@amd.com, Vijendar.Mukunda@amd.com,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- Poojitha N <Poojitha.N@amd.com>
-References: <20261130152104.3803413-1-npoojith@amd.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261130152104.3803413-1-npoojith@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261029-media-starvis2-v7-0-b33a1332fdfc@raspberrypi.com>
+ <20261029-media-starvis2-v7-4-b33a1332fdfc@raspberrypi.com>
+ <20261130031352.GE4286@killaraus.ideasonboard.com> <20261130040801.GA29477@killaraus.ideasonboard.com>
+In-Reply-To: <20261130040801.GA29477@killaraus.ideasonboard.com>
+From: Dave Stevenson <dave.stevenson@raspberrypi.com>
+Date: Mon, 30 Nov 2026 15:33:31 +0000
+X-Gm-Features: Aa3M54ooBH5Rb2ChOxHhQxakoUj3x-SzwTngCINBOFBXzxvPZXT4SW01vaozdzw
+Message-ID: <CAPY8ntA07Qt+Ee7KevB6AXOzX1WkVfv7iaXVdDDCdqY6+EWmFA@mail.gmail.com>
+Subject: Re: [PATCH v7 04/18] media: sony-starvis2: Parameterise the
+ configuration to allow for other models
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, Jai Luthra <jai.luthra@ideasonboard.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Alexander Shiyan <eagle.alexander923@gmail.com>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Laurent
 
+On Mon, 30 Nov 2026 at 04:08, Laurent Pinchart
+<laurent.pinchart@ideasonboard.com> wrote:
+>
+> One more comment.
+>
+> On Mon, Nov 30, 2026 at 12:14:01PM +0900, Laurent Pinchart wrote:
+> > Hi Dave,
+> >
+> > It appears Sakari has merged this series without any reviews. Could you
+> > please address the comments below as follow-up patches ? Same for
+> > comments to the other patches in the series, if any.
 
-On 11/30/26 09:19, npoojith@amd.com wrote:
-> From: Poojitha N <Poojitha.N@amd.com>
-> 
-> Add RT766 SDCA codec support to the ACP7.F SoundWire machine table.
-> The codec sits on link 0 and exposes jack, amp and DMIC endpoints.
-> Add adr_device and link_adr descriptors for the two supported RT766
-> revisions, which differ only in the version field of the SoundWire
-> device address:
-> 
->    rt766_VA0_l0 -> 0x000030025d076601 (version 3)
->    rt766_VA1_l0 -> 0x000040025d076601 (version 4)
-> 
-> Select SND_SOC_RT766_SDCA_SDW from the AMD SOF SoundWire machine
-> driver option when SND_SOC_SDCA_CLASS is enabled, since the codec
-> driver depends on it and a plain select would not satisfy that.
-> 
-> Signed-off-by: Poojitha N <Poojitha.N@amd.com>
+The series has been out for a month at this revision, and Jai as
+maintainer was well aware of it. Sakari's entitled to review it
+himself and pick it up.
 
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+> > On Thu, Oct 29, 2026 at 02:18:25PM +0000, Dave Stevenson wrote:
+> > > Several of the Sony Starvis 2 sensors are identical in the
+> > > majority of their programming, but differ largely only in the
+> > > size of pixel array and some timing parameters.
+> > >
+> > > Parameterise those parameters in preparation for supporting other
+> > > variants.
+> > >
+> > > Signed-off-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+> > > ---
+> > >  drivers/media/i2c/sony-starvis2.c | 178 ++++++++++++++++++++++++--------------
+> > >  1 file changed, 114 insertions(+), 64 deletions(-)
+> > >
+> > > diff --git a/drivers/media/i2c/sony-starvis2.c b/drivers/media/i2c/sony-starvis2.c
+> > > index 31aa1ec6ba40..b54e1c68afa0 100644
+> > > --- a/drivers/media/i2c/sony-starvis2.c
+> > > +++ b/drivers/media/i2c/sony-starvis2.c
+> > > @@ -52,17 +52,9 @@
+> > >  /* Lane Count */
+> > >  #define STARVIS2_REG_LANEMODE              CCI_REG8(0x3040)
+> > >
+> > > -/*
+> > > - * The internal readout clock runs at 74.25 MHz. In one cycle the AD reads 8
+> > > - * pixels, thus giving us a rate of 74.25 * 8 = 594 MPix/s
+> >
+> > This is an important comment, please restore it.
 
-> ---
->   sound/soc/amd/acp/Kconfig                |  1 +
->   sound/soc/amd/acp/amd-acp7x-acpi-match.c | 52 ++++++++++++++++++++++++
->   2 files changed, 53 insertions(+)
-> 
-> diff --git a/sound/soc/amd/acp/Kconfig b/sound/soc/amd/acp/Kconfig
-> index 1b492a9ab582..23ce610eabce 100644
-> --- a/sound/soc/amd/acp/Kconfig
-> +++ b/sound/soc/amd/acp/Kconfig
-> @@ -158,6 +158,7 @@ config SND_SOC_AMD_SOF_SDW_MACH
->   	select SND_SOC_RT715_SDW
->   	select SND_SOC_RT715_SDCA_SDW
->   	select SND_SOC_RT722_SDCA_SDW
-> +	select SND_SOC_RT766_SDCA_SDW if SND_SOC_SDCA_CLASS
->   	help
->   	  This option enables SOF sound card support for SoundWire enabled
->   	  AMD platforms along with ACP PDM controller.
-> diff --git a/sound/soc/amd/acp/amd-acp7x-acpi-match.c b/sound/soc/amd/acp/amd-acp7x-acpi-match.c
-> index b71060c9ecb0..a71f8a792996 100644
-> --- a/sound/soc/amd/acp/amd-acp7x-acpi-match.c
-> +++ b/sound/soc/amd/acp/amd-acp7x-acpi-match.c
-> @@ -131,6 +131,42 @@ static const struct snd_soc_acpi_link_adr acp7x_rt722_only[] = {
->   	{}
->   };
->   
-> +static const struct snd_soc_acpi_adr_device rt766_VA0_l0[] = {
-> +	{
-> +		.adr = 0x000030025d076601ull,
-> +		.num_endpoints = ARRAY_SIZE(jack_amp_dmic_endpoints),
-> +		.endpoints = jack_amp_dmic_endpoints,
-> +		.name_prefix = "rt766"
-> +	}
-> +};
-> +
-> +static const struct snd_soc_acpi_link_adr acp7x_rt766_VA0_l0[] = {
-> +	{
-> +		.mask = BIT(0),
-> +		.num_adr = ARRAY_SIZE(rt766_VA0_l0),
-> +		.adr_d = rt766_VA0_l0,
-> +	},
-> +	{}
-> +};
-> +
-> +static const struct snd_soc_acpi_adr_device rt766_VA1_l0[] = {
-> +	{
-> +		.adr = 0x000040025d076601ull,
-> +		.num_endpoints = ARRAY_SIZE(jack_amp_dmic_endpoints),
-> +		.endpoints = jack_amp_dmic_endpoints,
-> +		.name_prefix = "rt766"
-> +	}
-> +};
-> +
-> +static const struct snd_soc_acpi_link_adr acp7x_rt766_VA1_l0[] = {
-> +	{
-> +		.mask = BIT(0),
-> +		.num_adr = ARRAY_SIZE(rt766_VA1_l0),
-> +		.adr_d = rt766_VA1_l0,
-> +	},
-> +	{}
-> +};
-> +
->   static const struct snd_soc_acpi_adr_device rt1320_l1_single_adr[] = {
->   	{
->   		.adr = 0x000130025d132001ull,
-> @@ -553,6 +589,22 @@ struct snd_soc_acpi_mach snd_soc_acpi_amd_acp7f_sof_sdw_machines[] = {
->   		.fw_filename = "sof-acp7f.ri",
->   		.get_function_tplg_files = amd_sof_sdw_get_tplg_files,
->   	},
-> +	{
-> +		.link_mask = BIT(0),
-> +		.links = acp7x_rt766_VA0_l0,
-> +		.drv_name = "amd_sof_sdw",
-> +		.sof_tplg_filename = "sof-acp7f-rt766-l0.tplg",
+As written it's only relevant to IMX678, not any of the other Starvis
+2 sensors, and the define it's referring to is deleted.
+I'll add an extra comment to struct starvis2_variant pix_per_clk / pixel_clock.
 
-I'm sure you're already aware, but just to make sure it's noted to 
-anyone that comes across this patch this topology still needs to be 
-upstreamed too.
+> > > - */
+> > > -#define IMX678_PIXEL_RATE          594000000
+> > > -#define IMX678_PIX_PER_CLK         8
+> > > -
+> > >  /* VMAX - Frame Length in Lines */
+> > >  #define STARVIS2_REG_VMAX          CCI_REG24_LE(0x3028)
+> > >  #define STARVIS2_VMAX_MAX          0xfffff
+> > > -#define IMX678_VMAX_DEFAULT                2250
+> > >
+> > >  /* HMAX - Line Length in Cycles */
+> > >  #define STARVIS2_REG_HMAX          CCI_REG16_LE(0x302c)
+> > > @@ -103,8 +95,6 @@
+> > >  /* Sensor Identification */
+> > >  #define STARVIS2_REG_MONOCHROME            CCI_REG8(0x4d18)
+> > >  #define STARVIS2_TYPE                      BIT(0)
+> > > -#define IMX678_REG_MODULE_ID               CCI_REG16_LE(0x4d1c)
+> > > -#define IMX678_ID                  0x02a6
+> > >  #define STARVIS2_MODULE_ID_DELAY   80000
+> > >
+> > >  /* Common configuration registers */
+> > > @@ -137,7 +127,6 @@
+> > >  #define STARVIS2_TPG_COLORWIDTH_320PIX     2
+> > >  #define STARVIS2_TPG_COLORWIDTH_640PIX     3
+> > >
+> > > -#define STARVIS2_REG_INTERFACE_SEL CCI_REG8(0x4e3c)
+> > >  #define STARVIS2_INTERFACE_2L_4L   0x07
+> > >  #define STARVIS2_INTERFACE_8L_2x4L 0x7f
+> > >
+> > > @@ -154,32 +143,11 @@
+> > >  /* Subdev pads */
+> > >  #define STARVIS2_SOURCE_PAD                0
+> > >
+> > > -/* IMX678 native and active pixel array size. */
+> > > -static const struct v4l2_rect imx678_native_area = {
+> > > -   .top = 0,
+> > > -   .left = 0,
+> > > -   .width = 3857,
+> > > -   .height = 2201,
+> > > -};
+> > > -
+> > > -static const struct v4l2_rect imx678_active_area = {
+> > > -   .top = 20,
+> > > -   .left = 0,
+> > > -   .width = 3856,
+> > > -   .height = 2180,
+> > > -};
+> > > -
+> > >  enum starvis2_type {
+> > >     STARVIS2_COLOR = 0,
+> > >     STARVIS2_MONOCHROME = 1,
+> > >  };
+> > >
+> > > -struct starvis2_model_info {
+> > > -   enum starvis2_type type;
+> > > -   const u32 *codes;
+> > > -   unsigned int num_codes;
+> > > -};
+> > > -
+> > >  enum starvis2_lanemode {
+> > >     STARVIS2_LANEMODE_2L = 1,
+> > >     STARVIS2_LANEMODE_4L = 3,
+> > > @@ -208,7 +176,7 @@ static const u64 link_freqs[] = {
+> > >     [STARVIS2_LINK_FREQ_1188MHZ] = 1188000000,
+> > >  };
+> > >
+> > > -static const u16 min_hmax_4lane[] = {
+> > > +static const u16 imx678_min_hmax_4lane[] = {
+> > >     [STARVIS2_LINK_FREQ_297MHZ] = 1584,
+> > >     [STARVIS2_LINK_FREQ_360MHZ] = 1320,
+> > >     [STARVIS2_LINK_FREQ_445MHZ] = 1100,
+> > > @@ -268,7 +236,7 @@ static const int starvis2_tpg_val[] = {
+> > >  };
+> > >
+> > >  /* Common configuration */
+> > > -static const struct cci_reg_sequence common_regs[] = {
+> > > +static const struct cci_reg_sequence imx678_common_regs[] = {
+> > >     { STARVIS2_REG_THIN_V_EN, 0x00 },
+> > >     { STARVIS2_REG_VCMODE, 0x01 },
+> > >     { CCI_REG8(0x306b), 0x00 },
+> > > @@ -651,16 +619,76 @@ static const u32 codes_monochrome[] = {
+> > >     MEDIA_BUS_FMT_Y12_1X12,
+> > >  };
+> > >
+> > > +struct starvis2_variant {
+> > > +   const char *name;
+> > > +   u32 id_reg;
+> > > +   u32 id_mask;
+> > > +   u32 id_value;
+> > > +   u32 interface_sel_reg;
+> >
+> > I suppose two per-variant register addresses are not too bad, as long as
+> > we don't introduce more later.
 
-> +		.fw_filename = "sof-acp7f.ri",
-> +		.get_function_tplg_files = amd_sof_sdw_get_tplg_files,
-> +	},
-> +	{
-> +		.link_mask = BIT(0),
-> +		.links = acp7x_rt766_VA1_l0,
-> +		.drv_name = "amd_sof_sdw",
-> +		.sof_tplg_filename = "sof-acp7f-rt766-l0.tplg",
-> +		.fw_filename = "sof-acp7f.ri",
-> +		.get_function_tplg_files = amd_sof_sdw_get_tplg_files,
-> +	},
->   	{
->   		.link_mask = BIT(0) | BIT(1),
->   		.links = acp7x_cs42l43_l0u0_cs35l56x4_l1u3210,
+The alternative would be 6 identical boilerplate drivers which just
+vary by a few dozen registers and the output resolution. Which is more
+manageable?
 
+> > > +   struct v4l2_rect native_area;
+> > > +   struct v4l2_rect active_area;
+> > > +   u64 pixel_rate;
+> > > +   unsigned int pix_per_clk;
+> > > +   const struct cci_reg_sequence *common_regs;
+> > > +   unsigned int num_common_regs;
+> > > +   unsigned int vmax_default;
+> > > +   const u16 *hmax_min;
+> > > +};
+> > > +
+> > > +static const struct starvis2_variant imx678_variant_def = {
+> > > +   .name = "imx678",
+> > > +   .id_reg = CCI_REG16_LE(0x4d1c),
+> > > +   .id_mask = 0x3ff,
+> >
+> > There was no masking in the imx678 driver, why do you introduce one here
+> > ? This should have been a separate commit.
+
+Too late to fix as a separate commit.
+
+> > > +   .id_value = 0x2a6,
+> > > +   .interface_sel_reg = CCI_REG8(0x4e3c),
+> > > +   .native_area = {
+> > > +           .top = 0,
+> > > +           .left = 0,
+> > > +           .width = 3857,
+> > > +           .height = 2201,
+> > > +   },
+> > > +   .active_area = {
+> > > +           .top = 20,
+> > > +           .left = 0,
+> > > +           .width = 3856,
+> > > +           .height = 2180,
+> > > +   },
+> > > +   .pixel_rate = 594000000,
+> > > +   .pix_per_clk = 8,
+> > > +   .common_regs = imx678_common_regs,
+> > > +   .num_common_regs = ARRAY_SIZE(imx678_common_regs),
+> > > +   .vmax_default = 2250,
+> > > +   .hmax_min = imx678_min_hmax_4lane,
+> > > +};
+> > > +
+> > > +struct starvis2_model_info {
+> > > +   enum starvis2_type type;
+> > > +   const u32 *codes;
+> > > +   unsigned int num_codes;
+> > > +   const struct starvis2_variant *variant;
+> > > +
+> > > +   const struct starvis2_model_info *auto_detect_colour;
+> > > +   const struct starvis2_model_info *auto_detect_mono;
+> >
+> > I don't like this. There is a comment in the match table that states
+> >
+> >       /* for non-conforming DTs that rely on runtime check */
+> >
+> > We shouldn't extend non-conforming behaviour to new sensors in the
+> > driver.
+
+Policy needs to be decided: Does V4L2 wish to support autodetection of
+sensor type at probe as eg imx296 does, or only support hard-coding
+from DT/ACPI?
+You've got the secondary debate about not powering up at probe, but
+that's currently only an option under ACPI.
+
+It's Jai's comment about "non-conforming behaviour". The discussion
+was had when that original binding was merged [1] [2], so please say
+what in that original discussion doesn't apply to the new sensors.
+
+TBH I'd go further with a simple compatible of "sony,starvis2" that
+autodetects the sensor type too, but obviously that requires powering
+on at probe. Sakari implied he'd be behind this[3], but I only backed
+out as I'm currently not in a place to take up the discussion with DT
+maintainers, and nothing in what we currently have blocks it being
+added in future.
+
+[1] https://lore.kernel.org/linux-media/20260520-imx678-v3-1-8b5f9676486e@ideasonboard.com/
+[2] https://lore.kernel.org/linux-media/20260605-imx678-v4-1-58e57c67143d@ideasonboard.com/
+[3] https://lore.kernel.org/linux-media/atc9Uxt_hsyYu2o5@kekkonen.localdomain/
+
+> > > +};
+> > > +
+> > >  static const struct starvis2_model_info imx678_aaqr_info = {
+> > >     .type = STARVIS2_COLOR,
+> > >     .codes = codes_bayer,
+> > >     .num_codes = ARRAY_SIZE(codes_bayer),
+> > > +   .variant = &imx678_variant_def,
+> > >  };
+> > >
+> > >  static const struct starvis2_model_info imx678_aamr_info = {
+> > >     .type = STARVIS2_MONOCHROME,
+> > >     .codes = codes_monochrome,
+> > >     .num_codes = ARRAY_SIZE(codes_monochrome),
+> > > +   .variant = &imx678_variant_def,
+> > > +};
+> > > +
+> > > +static const struct starvis2_model_info imx678_autodetect_info = {
+> > > +   .variant = &imx678_variant_def,
+> > > +   .auto_detect_colour = &imx678_aaqr_info,
+> > > +   .auto_detect_mono = &imx678_aamr_info,
+> > >  };
+> > >
+> > >  static const char * const starvis2_supply_name[] = {
+> > > @@ -675,6 +703,7 @@ struct starvis2 {
+> > >     struct regmap *cci;
+> > >
+> > >     const struct starvis2_model_info *info;
+> > > +   const struct starvis2_variant *variant;
+> > >
+> > >     struct clk *xclk;
+> > >     u32 xclk_freq;
+> > > @@ -771,7 +800,8 @@ static int starvis2_set_ctrl(struct v4l2_ctrl *ctrl)
+> > >             cci_write(starvis2->cci, STARVIS2_REG_GAIN, ctrl->val, &ret);
+> > >             break;
+> > >     case V4L2_CID_HBLANK: {
+> > > -           u32 hmax = (format->width + ctrl->val) / IMX678_PIX_PER_CLK;
+> > > +           u32 hmax = (format->width + ctrl->val) /
+> > > +                                           starvis2->variant->pix_per_clk;
+> >
+> > Wrong indentation.
+> >
+> > >
+> > >             cci_write(starvis2->cci, STARVIS2_REG_HMAX, hmax, &ret);
+> > >             break;
+> > > @@ -852,18 +882,20 @@ static int starvis2_get_selection(struct v4l2_subdev *sd,
+> > >                               struct v4l2_subdev_state *sd_state,
+> > >                               struct v4l2_subdev_selection *sel)
+> > >  {
+> > > +   struct starvis2 *starvis2 = to_starvis2(sd);
+> > > +
+> > >     switch (sel->target) {
+> > >     case V4L2_SEL_TGT_CROP:
+> > >             sel->r = *v4l2_subdev_state_get_crop(sd_state, sel->pad);
+> > >             return 0;
+> > >
+> > >     case V4L2_SEL_TGT_NATIVE_SIZE:
+> > > -           sel->r = imx678_native_area;
+> > > +           sel->r = starvis2->variant->native_area;
+> > >             return 0;
+> > >
+> > >     case V4L2_SEL_TGT_CROP_DEFAULT:
+> > >     case V4L2_SEL_TGT_CROP_BOUNDS:
+> > > -           sel->r = imx678_active_area;
+> > > +           sel->r = starvis2->variant->active_area;
+> > >             return 0;
+> > >     }
+> > >
+> > > @@ -878,12 +910,12 @@ static int starvis2_init_state(struct v4l2_subdev *sd,
+> > >     struct v4l2_rect *crop;
+> > >
+> > >     crop = v4l2_subdev_state_get_crop(state, STARVIS2_SOURCE_PAD);
+> > > -   *crop = imx678_active_area;
+> > > +   *crop = starvis2->variant->active_area;
+> > >
+> > >     format = v4l2_subdev_state_get_format(state, STARVIS2_SOURCE_PAD);
+> > >     format->code = starvis2_default_mbus_code(starvis2);
+> > > -   format->width = imx678_active_area.width;
+> > > -   format->height = imx678_active_area.height;
+> > > +   format->width = starvis2->variant->active_area.width;
+> > > +   format->height = starvis2->variant->active_area.height;
+> > >     format->field = V4L2_FIELD_NONE;
+> > >     format->colorspace = V4L2_COLORSPACE_RAW;
+> > >     format->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+> > > @@ -897,8 +929,12 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+> > >  {
+> > >     int ret = 0;
+> > >
+> > > -   cci_multi_reg_write(starvis2->cci, common_regs, ARRAY_SIZE(common_regs),
+> > > -                       &ret);
+> > > +   if (!starvis2->variant)
+> > > +           /* Powered on during probe to do detection. Variant unknown. */
+> > > +           return 0;
+> >
+> > Is the common_regs_written logic introduced in patch 01/18 meant to go
+> > with this ? A separate patch would have been nice.
+> >
+> > > +
+> > > +   cci_multi_reg_write(starvis2->cci, starvis2->variant->common_regs,
+> > > +                       starvis2->variant->num_common_regs, &ret);
+> > >
+> > >     cci_write(starvis2->cci, STARVIS2_REG_INCK_SEL, starvis2->inck_sel_val,
+> > >               &ret);
+> > > @@ -908,8 +944,9 @@ static int starvis2_write_common(struct starvis2 *starvis2)
+> > >     cci_write(starvis2->cci, STARVIS2_REG_LANEMODE, starvis2->lane_mode,
+> > >               &ret);
+> > >
+> > > -   cci_write(starvis2->cci, STARVIS2_REG_INTERFACE_SEL,
+> > > -             STARVIS2_INTERFACE_2L_4L, &ret);
+> > > +   if (starvis2->variant->interface_sel_reg)
+> > > +           cci_write(starvis2->cci, starvis2->variant->interface_sel_reg,
+> > > +                     STARVIS2_INTERFACE_2L_4L, &ret);
+> > >
+> > >     if (!ret)
+> > >             starvis2->common_regs_written = true;
+> > > @@ -925,10 +962,10 @@ static int starvis2_program_window(struct starvis2 *starvis2,
+> > >     cci_write(starvis2->cci, STARVIS2_REG_ADDMODE, 0x00, &ret);
+> > >     cci_write(starvis2->cci, STARVIS2_REG_WINMODE, 0x04, &ret);
+> > >     cci_write(starvis2->cci, STARVIS2_REG_PIX_HST,
+> > > -             crop->left - imx678_active_area.left, &ret);
+> > > +             crop->left - starvis2->variant->active_area.left, &ret);
+> > >     cci_write(starvis2->cci, STARVIS2_REG_PIX_HWIDTH, crop->width, &ret);
+> > >     cci_write(starvis2->cci, STARVIS2_REG_PIX_VST,
+> > > -             crop->top - imx678_active_area.top, &ret);
+> > > +             crop->top - starvis2->variant->active_area.top, &ret);
+> > >     cci_write(starvis2->cci, STARVIS2_REG_PIX_VWIDTH, crop->height, &ret);
+> > >     cci_write(starvis2->cci, STARVIS2_REG_ADBIT, 0x01, &ret);
+> > >
+> > > @@ -1082,11 +1119,16 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> > >  {
+> > >     struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> > >     const struct starvis2_model_info *info;
+> > > +   const struct starvis2_variant *variant;
+> > >     enum starvis2_type detected;
+> > >     int ret = 0;
+> > >     u64 val = 0;
+> > >
+> > >     info = device_get_match_data(&client->dev);
+> > > +   if (!info)
+> > > +           return -EINVAL;
+> > > +
+> > > +   variant = info->variant;
+> > >
+> > >     /*
+> > >      * This sensor's ID registers become accessible 80ms after coming out
+> > > @@ -1095,7 +1137,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> > >     cci_write(starvis2->cci, STARVIS2_REG_MODE_SELECT, 0, &ret);
+> > >     fsleep(STARVIS2_MODULE_ID_DELAY);
+> > >
+> > > -   cci_read(starvis2->cci, IMX678_REG_MODULE_ID, &val, &ret);
+> > > +   cci_read(starvis2->cci, variant->id_reg, &val, &ret);
+> > >
+> > >     if (ret) {
+> > >             dev_err(&client->dev,
+> > > @@ -1103,9 +1145,10 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> > >             return ret;
+> > >     }
+> > >
+> > > -   if (val != IMX678_ID) {
+> > > -           dev_err(&client->dev,
+> > > -                   "Chip ID mismatch: %x!=%llx\n", IMX678_ID, val);
+> > > +   val &= variant->id_mask;
+> > > +   if (val != variant->id_value) {
+> > > +           dev_err(&client->dev, "Chip ID mismatch: %x!=%llx\n",
+> > > +                   variant->id_value, val);
+> > >             return -ENXIO;
+> > >     }
+> > >
+> > > @@ -1120,7 +1163,7 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> > >     detected = val & STARVIS2_TYPE;
+> > >
+> > >     /* Prefer to use sensor type specified in device tree */
+> > > -   if (info) {
+> > > +   if (info->codes) {
+>
+> It would be clearer to modify the type enum as
+>
+> enum starvis2_type {
+>         STARVIS2_TYPE_COLOR = 0,
+>         STARVIS2_TYPE_MONOCHROME = 1,
+>         STARVIS2_TYPE_UNKNOWN = 2,
+> };
+>
+> ('UNKNOWN' may not be the best name)
+>
+> and replace the above condition with
+>
+>         if (info->type != STARVIS2_TYPE_UNKNOWN) {
+
+STARVIS2_TYPE_AUTODETECT ?
+
+> > >             starvis2->info = info;
+> > >             if (detected != info->type)
+> > >                     dev_err(&client->dev,
+> > > @@ -1129,11 +1172,12 @@ static int starvis2_identify_model(struct starvis2 *starvis2)
+> > >                             info->type == STARVIS2_COLOR ? "color" : "mono");
+> > >     } else {
+> > >             starvis2->info = detected == STARVIS2_MONOCHROME ?
+> > > -                          &imx678_aamr_info : &imx678_aaqr_info;
+> > > +                       info->auto_detect_mono : info->auto_detect_colour;
+> > >             dev_info(&client->dev,
+> > >                      "sensor type missing in DT; detected %s sensor\n",
+> > >                      detected == STARVIS2_MONOCHROME ? "mono" : "color");
+> > >     }
+> > > +   starvis2->variant = starvis2->info->variant;
+> >
+> > If starvis2->variant is always equal to starvis2->info->variant you can
+> > drop the former.
+
+It just saves an extra dereference in a lot of places, but if you wish.
+
+Actually it's probably better to:
+- STARVIS2_COLOR always gets codes_bayer and the size of that, and
+STARVIS2_MONOCHROME always gets codes_monochrome and size.
+- remove codes and num_codes from model_info.
+- copy the type the main struct.
+- drop starvis2->info.
+Then starvis2_model_info is only referenced during probe, and it
+removes all the codes/num_codes duplication from the different
+model_info structs.
+
+> > >
+> > >     return 0;
+> > >  }
+> > > @@ -1164,7 +1208,7 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> > >  {
+> > >     struct v4l2_ctrl_handler *ctrl_hdlr;
+> > >     const u32 hmax_4lane =
+> > > -                   min_hmax_4lane[__fls(starvis2->link_freq_bitmap)];
+> > > +           starvis2->variant->hmax_min[__fls(starvis2->link_freq_bitmap)];
+> > >     const u32 lane_scale =
+> > >                     starvis2->lane_mode == STARVIS2_LANEMODE_2L ? 2 : 1;
+> > >     struct i2c_client *client = v4l2_get_subdevdata(&starvis2->sd);
+> > > @@ -1183,13 +1227,14 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> > >     if (ret)
+> > >             return ret;
+> > >
+> > > -   starvis2->vmax = IMX678_VMAX_DEFAULT;
+> > > +   starvis2->vmax = starvis2->variant->vmax_default;
+> > >     hmax = hmax_4lane * lane_scale;
+> > >
+> > >     /* PIXEL_RATE is fixed and read-only */
+> > >     v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops, V4L2_CID_PIXEL_RATE,
+> > > -                     IMX678_PIXEL_RATE, IMX678_PIXEL_RATE, 1,
+> > > -                     IMX678_PIXEL_RATE);
+> > > +                     starvis2->variant->pixel_rate,
+> > > +                     starvis2->variant->pixel_rate, 1,
+> > > +                     starvis2->variant->pixel_rate);
+> > >
+> > >     /* LINK_FREQ is also read only */
+> > >     link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr, &starvis2_ctrl_ops,
+> > > @@ -1201,23 +1246,25 @@ static int starvis2_init_controls(struct starvis2 *starvis2)
+> > >     if (link_freq)
+> > >             link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+> > >
+> > > -   vblank = starvis2->vmax - imx678_active_area.height;
+> > > -   max_vblank = STARVIS2_VMAX_MAX - imx678_active_area.height;
+> > > +   vblank = starvis2->vmax - starvis2->variant->active_area.height;
+> > > +   max_vblank = STARVIS2_VMAX_MAX - starvis2->variant->active_area.height;
+> > >     starvis2->vblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+> > >                                          V4L2_CID_VBLANK, vblank, max_vblank,
+> > >                                          2, vblank);
+> > >
+> > > -   hblank = hmax * IMX678_PIX_PER_CLK - imx678_active_area.width;
+> > > -   max_hblank = STARVIS2_HMAX_MAX * IMX678_PIX_PER_CLK -
+> > > -                imx678_active_area.width;
+> > > +   hblank = hmax * starvis2->variant->pix_per_clk -
+> > > +                                   starvis2->variant->active_area.width;
+> >
+> > Wrong indentation. I wonder where that comes from, as the next line is
+> > correct.
+
+I don't see a correct indentation being specified in the kernel coding
+style nor the media subsystem addendum[4] for this situation.
+Closest is [5]
+"Descendants are always substantially shorter than the parent and are
+placed substantially to the right.  A very commonly used style is to
+align descendants to a function open parenthesis."
+
+There isn't an open parenthesis to align to, and the line is
+substantially to the right. Is there some extra criteria you're
+requiring that isn't documented?
+Checkpatch doesn't check for anything specific here either.
+
+[4] https://github.com/torvalds/linux/blob/master/Documentation/driver-api/media/maintainer-entry-profile.rst#coding-style-addendum
+[5] https://www.kernel.org/doc/html/latest/process/coding-style.html#breaking-long-lines-and-strings
+
+  Dave
+
+> > > +   max_hblank = STARVIS2_HMAX_MAX * starvis2->variant->pix_per_clk -
+> > > +                starvis2->variant->active_area.width;
+> > >     starvis2->hblank = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+> > >                                          V4L2_CID_HBLANK, hblank, max_hblank,
+> > > -                                        IMX678_PIX_PER_CLK, hblank);
+> > > +                                        starvis2->variant->pix_per_clk,
+> > > +                                        hblank);
+> > >
+> > >     starvis2->exposure = v4l2_ctrl_new_std(ctrl_hdlr, &starvis2_ctrl_ops,
+> > >                                            V4L2_CID_EXPOSURE,
+> > >                                            STARVIS2_EXPOSURE_MIN,
+> > > -                                          IMX678_VMAX_DEFAULT -
+> > > +                                          starvis2->variant->vmax_default -
+> > >                                            STARVIS2_SHR_MIN,
+> > >                                            STARVIS2_EXPOSURE_STEP,
+> > >                                            STARVIS2_EXPOSURE_DEFAULT);
+> > > @@ -1358,6 +1405,9 @@ static int starvis2_probe(struct i2c_client *client)
+> > >     if (ret)
+> > >             goto error_power_off;
+> > >
+> > > +   v4l2_i2c_subdev_set_name(&starvis2->sd, client, starvis2->variant->name,
+> > > +                            NULL);
+> > > +
+> > >     pm_runtime_set_active(dev);
+> > >     pm_runtime_enable(dev);
+> > >
+> > > @@ -1438,7 +1488,7 @@ static const struct of_device_id starvis2_of_match[] = {
+> > >     { .compatible = "sony,imx678-aamr", .data = &imx678_aamr_info },
+> > >     { .compatible = "sony,imx678-aaqr", .data = &imx678_aaqr_info },
+> > >     /* for non-conforming DTs that rely on runtime check */
+> > > -   { .compatible = "sony,imx678" },
+> > > +   { .compatible = "sony,imx678", .data = &imx678_autodetect_info },
+> > >     { /* sentinel */ }
+> > >  };
+> > >
+>
+> --
+> Regards,
+>
+> Laurent Pinchart
