@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127100;
-	b=gO8PfKGXa1JlUn62ncYD2ixo8JfQSoOVCFDtTzBCP3uwKycszH+uFmXjUNCzN4Zh8ynN
-	 zOWWOiX6kGwWir1HjkNgPmtzy7IJN2bEgd3L6ZHqzoVCw0cCbpnBVBgvObXgKdwU7w+Ow
-	 1OKQYLOGDA2jZqGidXnrA4Wf4rUfwqzNl/U/2McDhiOpA+mqpo2pX2oXIdqx8mBVBZQo0
-	 VisLpaFjHQ7UevlouhRU+UYdub1Hoibv8B++zbAIo12x2r8afJ+uSZSSt/GWdYSrHqSgP
-	 x3Mb+F6wpkevbR5N7I5trb2Mv9WruvxlynCLO3awcQ39z2KRhcfqsYWujK70rMKphyw==
+	t=1796127103;
+	b=Mw/JyVXdaK36i07DKQZgCwG2PXXp+f8uZ+JCgvEvPd1CsaRO+av5Mh2GIW+NsB12eCx3
+	 EfxLRI+Jagdm1yLVGYX/pIg/c1uIVKfvGey02gRYcEHKmmyBdjmeiV85L610zui8+k6GC
+	 R34NcfzYeMmfXYDCUokHJHZpReq/vOtYoseMTHnaN4X1ivdUr/HZLThRd0SQi1xqTVCMW
+	 dN6148T9wJgNHxhs1uLRHyBXPdQFCsD4FSdWduIAe5jcgerdlP2psqOrvp/5rR8kXNxzh
+	 inwSy0+O1wjxbXqqURDOd1/ITBjP35rpeM/5ISQbUCHDrXwvGBIUf/E0j0L4j++fhPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127103;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vNsARH86IyPGNLNT7CVd0w+zN2xIVFWhQSAuIUM2D2w=;
-	b=euRRP73sCHPrjARbedUlx/A3y8RokeFMDaZUNL58H7h0SmnuCMcqRt1zUWXfzMj05tbO
-	 A8YOVPQ/pWmXeb/4xAA9bJ6xBykQzCFiS7eVTJNefV9NyUs33ueUAeZd1M4siBgrfxFXr
-	 kd2U74Nj4ihmDcJ60AHO5afjNqO08VGgs5h5Bc20scbxikNhBaxoIOg06B/zR8g/njc3h
-	 93VM1ZirUDBkwBOSejk+nyp0EbOSVEYaNcdkl00mKS1LjYPYjBkv1NeEYTvIN3EoSuk3H
-	 bwJPrXCSTiG4nNCa4nB9+YrKZFkhCFh7nUp8UEOrxMlfEV4canpBmXH435l46RYYiYA==
+	bh=wmuEfcwTrQQU/NES4QvOBKj2z6PMPx1Jy5uqfwMnfC0=;
+	b=W3rGVFCFBGFmcCL0Xtxg+tPl3n7E0UFxaMdu1IfgFryMAXtzdTCS+alahU1srF7DDHZ5
+	 MdlktbRWZEvAmKeXLZr2Ie3F06k2z1hKz1mSyU/KxGXmX3ZnxX3HjGNnrhrm71zv5rvOg
+	 XL8zJjWANtwhHd0v0xM2HpGWyngf0Sl8Ib4wLSBx8GsGYxiGGctz99sBNCWOEv+5pShbQ
+	 lCXxoUag4x1k+CA9mT/Mk5Matj2vAhup/RZ4uiroH7kH53N0Qd9XQrvlsyR80pEdjtBtt
+	 iwKZzW4uBONo2IpJIFwCwIFLBQkv4DU62QNklToVBIWT/B+8Bkko0AjHUHIUyL4bI3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3xCC7kG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDX0P68N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC21606A31A
-	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:11:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446BF606A31A
+	for <linux-kernel@vger.kernel.org>; Tue,  1 Dec 2026 12:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3xCC7kG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980571F000C1;
-	Tue,  1 Dec 2026 12:11:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDX0P68N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 373371F00919;
+	Tue,  1 Dec 2026 12:11:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127099;
-	bh=vNsARH86IyPGNLNT7CVd0w+zN2xIVFWhQSAuIUM2D2w=;
+	s=k20260515; t=1796127102;
+	bh=wmuEfcwTrQQU/NES4QvOBKj2z6PMPx1Jy5uqfwMnfC0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=d3xCC7kGqVhdrI2cKGut0+3Ll5dGe5ACMyZ7uGw4jFW/zT/KX8sXJyeB3MTgw8rGi
-	 b34aU/KNvcS82WDanAPPLJPd+iSGhn0kxcfLNrim8qnN9DtgrC3M2Y5fhxv5J1RdBg
-	 VrKIhxYoANZlHOKb2KNouXX3i7++wKT/hGSm2Z4pIsPShKieOCRON/SD9e9cVPEsVv
-	 3ato5fsTzIFUMLcAkzwtt1QqJLG6mbmZ0AbuHoQRPDK0ScDx5/M9cf8r+tWifGhEsw
-	 1PnbMieHHja1Lxx0FCL/opEBFvoFexjfCsn6qxccvl6wlca2MIIDJ8YZGxRqrWSKLV
-	 SIV/kVya2bemg==
+	b=jDX0P68NyT3oqi3Z5m00SFmkAGBRRrDOgAVm7qR27PrgGcyvIeGRAzOsH05zFXDMd
+	 VNXjZiwjvBTYKYEbXYUsD14h9is1Ko5+Od9QQUxkWWgVnUJAkqTS8y5RuUg9SsSjBz
+	 nyiwZH3yFlugtrFzkSCAQT3q10NFOGYJngxAZDptmxvhvt98rVILPOB53JLYgtSPYp
+	 GzXA/cwYAVS1U0eYOZq7KrgtjcJa3UyKVrssCYnCcl0lrF45SOZIdUV+v5iJ6o3pXC
+	 2Ld6KboZ0wJZr4UDbP3I9C1yPe8jDKUhtjLdGuec2hy3Rc2n8s/bUJYK36FwlA12wF
+	 yQ6465/L5X9EA==
 From: Mark Brown <broonie@kernel.org>
 To: Liam Girdwood <lgirdwood@gmail.com>, Jiawen Liu <1298662399@qq.com>
 Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <tencent_EB75439D96001D7F832A95EA118AF6214709@qq.com>
-References: <tencent_EB75439D96001D7F832A95EA118AF6214709@qq.com>
-Subject: Re: [PATCH] regulator: fp9931: fail probe if runtime PM setup
- fails
-Message-Id: <179606771191.2325516.8133551773060061266.b4-ty@b4>
-Date: Mon, 30 Nov 2026 19:41:51 +0000
+In-Reply-To: <tencent_96163941EEE8A6382901B2FEA2549AD41B0A@qq.com>
+References: <tencent_96163941EEE8A6382901B2FEA2549AD41B0A@qq.com>
+Subject: Re: [PATCH] regulator: fp9931: handle no-PM cleanup registration
+ failure
+Message-Id: <179606750280.2274389.10810669890670869235.b4-ty@b4>
+Date: Mon, 30 Nov 2026 19:38:22 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,17 +61,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1134; i=broonie@kernel.org;
- h=from:subject:message-id; bh=SrXG2Bwac0C1LkpflBDzsX5lUcSCedc+k9GXzkWFOpM=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dlY4TJT/PGOv3FMv3YtHJ5T4VqlJsC49qHFd/8qvb
- Rb/PSsOdpSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAii4UZGa4FK2XdnBCs1LZx
- nYra6bWKdxNCU0sK6oXfTLbdyDftVgcjwyPppdYiCVl7MjmS+zRdPEX3qvwJkntl1PYrql5qr0o
- gJwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1144; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=lQkBbBHwB0GSyvsNel9sIwm9o0XjMy0PhwbQ5Mn4QIU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dtas75NMPjT/sMPloPzsAvuZ00zvXJq1wbh1e8u2q
+ P+l2rwFHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZhIwBxGhjvSKxW2dMyeoTZ9
+ mu1vh4jCBf1uW5y+JkdsuZPSeE6lVonhf0TOhHVZ8264tsZuk8+POVPt9nWHc3qK4cTeH1HP7+/
+ X4gEA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 29 Nov 2026 17:44:31 +0400, Jiawen Liu wrote:
-> regulator: fp9931: fail probe if runtime PM setup fails
+On Sun, 29 Nov 2026 17:45:03 +0400, Jiawen Liu wrote:
+> regulator: fp9931: handle no-PM cleanup registration failure
 
 Applied to
 
@@ -79,8 +79,8 @@ Applied to
 
 Thanks!
 
-[1/1] regulator: fp9931: fail probe if runtime PM setup fails
-      https://git.kernel.org/broonie/regulator/c/4ab469e86ed8
+[1/1] regulator: fp9931: handle no-PM cleanup registration failure
+      https://git.kernel.org/broonie/regulator/c/08d8724ea91b
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
