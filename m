@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075582;
-	b=LZEl53rGFO0cB19fUMiUgj+gAlUq61UhdNDvIqX94wUVqxv5SgKPvy2W7GV1tManHwwP
-	 IthFLHs/BpBCXrlfsjcLMT7br+dzRFiT9slmUfwROmMP+oOmKOS0f/Tq+jirAMsM0meoM
-	 M/47Mpz8z9MJgVVg0UVJj0oClKzW2c/emM4YRKeCx2IEOrATKgqPBuYGJmqcq6qK27gax
-	 MD4Gju1iQVBaFyRzARibhZcj0AR0EYVmYFYYZcr6wHJ/bcK2ORZs5p3BX3ZS+JOyBS9xX
-	 8R+w4lgo3CgkVWzLQRSobOh19IVInIDxbGgLP3czUh22WDEhfOO0clgnivbQhi5TqNg==
+	t=1796075581;
+	b=z7GS0Mt513xCNeOpX10FaxD3/m2HVzd0TXPU+kLThMUi+12PMIRRrXVohgZAdPdZDkXw
+	 VOBMez19R1LtfSqTwjYPUftf246SjiVcwJ9C9Jp1qBTkCB42Sa+/OlTuCkpVAH730oir1
+	 YPrf1x7g/blRPAUVt2PfEmoGEt2210qYsJPsLOK1ElKQZNzN57PdkIbklOA+yIUQMBUF4
+	 ttcS5yxK9ra4ZA5Bdg5TRtfk7MCQqyOnHdwCcwgodh4X9tIBew8WvSOPwBhPq+dzC8EsC
+	 mCU/abAmC+Gm/YeOUa1E0DHLzHZdkwnMHhhyVsoTj2Fx6fRsvqAqniJdg8T8Ch4E38g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075581;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JX8POcBsagax5eeiRFmemyANi0pWF2BYsLGSFu8gGYk=;
-	b=sygoR1VTtF7aOVYH1SbLyOwsa7tPWjN9Afpsk+TekOKGhRsnWcdCo3KDz4FtzrpW3nen
-	 kxrWO6i6XmqTxQTaJGnX+q9uHAit+Eo5PBdqfYg3zQXw8lPGVP0iy1E/42AdnNYI3B1lX
-	 wQKe0MkzAvrs3lWL+2gEDZ8TkQPy70A8IesDcomIRORgt3ilMyT16Wtz0ROTCIttAgIhk
-	 4EJqJ8nC5+KXwn0a4geVcAMFbX6JVZ2tWvU1xsYPrkQDbYqP5V0dW/L0vLS4xhEcIdCxV
-	 BIYygaNl0GvtFc7KgOcpjQfk/Xbv65/ZUbm3Yfl274R7HGwJPa9JS8ntrlqsoN4rd4Q==
+	bh=cO8nZOdISzjhYBc/AO5vTJwTF/d9IbWx6mzJt4L5a20=;
+	b=LuwEl4PljYoRgnofSkVZBgMmV1PbmRaQ/L1S7m4bksmgeqYDpXycDMZwJ0n6XnfRh6c6
+	 w5qrhWfMSgQFJhQ0AhTkyDmoVebf0o7XjzNrJzAsEVWPKk+ZbljFdEvELj9a5iK3+nGjf
+	 M+uycNMxX8XrHQHDoOhClAzoWPkAbmeWqTnB96zU22ItOLGXsUYEO06J2LFyvKz/eii7/
+	 Jchp8E6nFoQiP3dUkAqssfE4L4B8MZkCMT2QUv9SLs+InkZAfdu4YuxMq/e6E7s+ykDGe
+	 X//a4P27GHPzIVRbQOto3sJe975DDJXXK7YPtXkUZrmefu0iGdUZBmSqc6NMHNrY38g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlQRaLU3;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUszC6HY;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611D9606A333
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611D9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3088E606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 21:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3088E606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JlQRaLU3
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-70b875f6f13so8312804eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:53:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUszC6HY
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-716b58a4365so6166411eaf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:53:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796075581; x=1796680381; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796075580; x=1796680380; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JX8POcBsagax5eeiRFmemyANi0pWF2BYsLGSFu8gGYk=;
-        b=JlQRaLU3KhnUQG1nQuYSQnUI/DXFqChJdmorW8ugwXgShEguAcDNFaykKdIjh1Mmwp
-         mNfCtLm4MqYpzhvageJOTyuQV023ycfzB9EUDChbhuDcPrXyil314v79f+I9rh4JCy/k
-         YlUAQoEB6MtBpX88L9NQduRLGrjJEkf08Jck3ZqIJbOXjLV/yUYqhKmG3MDfeW6ttjKd
-         fl7kd6ki8lN57YaEP+CKjB5t4QDQiMhdleaNtbGzdvxHiZKVfpZ0WPeZ00WdcoaEUzX6
-         WUA94319kvUVdU0/1cqRzYT9xpxX8MTpgDSWveSzqkGMA3ERfAroLRmOMnn9Ya7V78Xr
-         XkTA==
+        bh=cO8nZOdISzjhYBc/AO5vTJwTF/d9IbWx6mzJt4L5a20=;
+        b=yUszC6HYuqadfnvZPIdG+3nMO1iG9GE29XAdGk/A+OCeZgHobqZv8paBbcf7KWEMi0
+         F3RRkoOP5yi9rUaVl54EuH2BcEJBTpnK7/93IS6mLVsvWkOBkkGFAyoQtXGXKX2G1D8N
+         9Bl/9gcWfPF3mBZn68OesdMoe0MH1Tiu0DpOtpTn8BbNMZFxnhYXe6Oip+ITxVIoWtch
+         XBYfssWdUs3dndlRvvewBfbRim2v8hxvAsl37vxGVGqC1o+5S803PKNKUxYG9o8bus55
+         7USqIsfvB7jRchga598T3qhzrZwL5+VtqY4grxlpbcFwUr2BErIClUMSCyGY7XpYt4we
+         uIVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796075581; x=1796680381;
+        d=1e100.net; s=20260707; t=1796075580; x=1796680380;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JX8POcBsagax5eeiRFmemyANi0pWF2BYsLGSFu8gGYk=;
-        b=X/sOT4kViPWDr0nLlVxf+BBgPl6FXsfxJ7Iy0NR7SpA2XWXJZlgIt6RBFronmMlMb8
-         4tx5bK6qYsFy4RN6d8Y/M6m/E6D+2x4Gi8RSsuoD1TpRlqQPlMHaywXAY0I6aIO5jfMR
-         tn6aJL3OGOiWWL/KS1PvlSI7q2C4K+0M9uTqOUOCVXEH0rfW9RgWCW9wX2zNZuEaXWus
-         3D1yrPoVTMnJ1GVRtpXNMSfwjsNAG7BkFi7FF/bf4kgu5uihy0A28iltsqW6fQIDoUNd
-         CoY3ABYU8lMTk6AaPPX6eOoxwm1XqBJRCxLpKNwZVFvCEAwYOw8rQ8VcUopwJrkZakui
-         hliA==
-X-Forwarded-Encrypted: i=1; AL+hErEtZe0THsqF9vWh1jrlKDT4kn/UXFxDCmoJq5IkJnYqYdvBYtLFoIU7zthqFaFyUlWaea1B1Z4Lh9u5vXI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8y4fCcz+on/PPBJOT9iOwxm45hinqSUlw/RadESkDDZ68jkChZ
-	E3NkEuKWPGlxZdt2azrwPdiB+s2kNVpg1SiLiBI4lXGKlu/GlxQ01Art
-X-Gm-Gg: AZFdTZcCQ25ItV8zGQsjAnGrk5C7bd8IFq6MFffvJ0z69+30/6OmBXYPVdd8BRIaQxW
-	qvwTsZR13ecFfRthJeH3RAPdb8goJK0OU6uXwIyMotLoNpLQhkvHkDW+mL4ZWnnOrrHHCBiApr7
-	Jlivt11RFW/XNdmm5mwqviNvjJ72103cnJz/hmmC9KGnE9goL6ooqVfiqQeLXjRYR7Xgrg3dX0I
-	FqQgTJcKvF522RMCRNL1Rmm3doXkDLxTgbYrCIH+4VKapRSGzeOyk7Op+xlCJZ+vT2ddalNmsfI
-	47lVYNC574kU7Zwspc0WUybBrEP2SDcJBr3II0RqYS/+JqdjDRsQHXH/t2jeStdrYJi8iGt1hgR
-	5J5mLd67a8FVru1X/Y9ixO1ncZYBkY1skoHgeLDODs7CTDtswv2pg0WjzqI0kyYNx+BdHbEAtQD
-	Uh5JtAfJCFDqEwIzwQx3dP0p9/Y/W4vxEFoHTTtjRXeJ+rW08ivOPuWIM7e8b/Uud3yX+EI/mb+
-	6qIz0NeDaLFjsug4kSTllCCiYYEZMeL463LHOs27m8ia0jdEwuL1XLufpO81xKjxKE6XoTMdzRq
-	ximItnQveAonRANhZzIwb3bMK2EChLK9A6YxIUVZ72gLG5kGvuWIYm9zQRgPTQTl8BXFKlzWowb
-	5ctWzmg==
-X-Received: by 2002:a05:6820:619:b0:71b:7de2:cb98 with SMTP id 006d021491bc7-71b7de2cf33mr17582304eaf.82.1796075581306;
-        Mon, 30 Nov 2026 13:53:01 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:70::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b37ea818bsm24296695eaf.1.2026.11.30.13.53.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        bh=cO8nZOdISzjhYBc/AO5vTJwTF/d9IbWx6mzJt4L5a20=;
+        b=T0PsTn40oDvfeya+lOB1f40qZ5+T+hgGV11B/X+751xWpk+Piyx6nXzt9wl6+zxZNq
+         zB8HoKlO0X68q/naTrhX+ihTeLBpI838Ea1n70phwtfVNxAPRzS3qfJTrWK4y4EBGypA
+         SmNrZkoxE6+UwIpPotZxiAImFktVVEOyzVMKlmOQCpLGSs1AmBkGdit8hxNx2dMB+s+3
+         VRsi19HDs3gljRZrLueqC12UhmiTgqORKYl5dJIHhcyjFQQgIpV55NI4K2yohBBWdXBk
+         /7brDDcOnb3nX0XzmedDUEyPNNoRqKNTqahccdUva3c8OJtPvlUnb8rq+j4PJGTK+Uv2
+         64DA==
+X-Forwarded-Encrypted: i=1; AL+hErEiND/9sm5AMKetxcAf3VDrgUJPnsCEq7JlREQ2/W55nhhq7SjvgomsQayCPI0cE0eyL4bl6B184SIA6KE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HruWvL+mD26cO71Rx/3VnSeoQJlfUQRpX2ArPWejPL6CcBj6K
+	zWQO5fmKRq8/1GC2XOmsgWBzuloJk1l/8lwzZjYpAuDEoAy1rNNVchOI
+X-Gm-Gg: AZFdTZc4LhStsl8t2oknsJ+erpt341edLm2Zf484bszBGxteTOMhYmvqk1SSmCUZjWQ
+	7CtmZYJchEbeDbgbW0VR0S9c/YXEVlig0YOulvJl+G2fShpo9TnZbtMuqbSAPcVsJJPuYbwmGSL
+	IoBhWfDY4iPReSV2BPSkk5XMCbf7YPTVngN23PA6ym2LxaKvBqX0aT76aGW3E26cHi6OUC2AczB
+	XR5+lGuSeU2pgyFC64Ln3tCOqAIToijWoYaIcpAzs3ReUvLlpKZWT6i//gbada3yBGTqLnwTVYE
+	Vnw2cNEQU9IJU1zVJjrJPhTgYbi9wl6mRvngH6dvksgo8tJV9vOD8EzC3IhgAscuKTUh7zQj+Cp
+	E+I+ioIfwJmBfo/okLfir9zC3IjkMlREjFPdiV5FD8iWEQ1vQGjcnIqeAar4ONB3DmLMojtbqFN
+	z5BMwzOQKBvAFCFDZ69q9FoQnB3bNZMLJpx/ZIapyNG657ZqRKDX1I9wNP/KqZY4noo8ZtDNuaj
+	TN1hKmGGwRIApKT3hcjMVdAyjt7mIFitWkCFyDbv8HM0ozIEGqunRTNf3oc2wMABrs6939bzix1
+	gYQhok8nOCY9oomjRtCaIJafcGlyYXZDjPvIi17dnVBJFH4OF+IQZujLUQuw
+X-Received: by 2002:a05:6820:2208:b0:71b:bfdb:92e8 with SMTP id 006d021491bc7-71bbfdb933dmr2570400eaf.20.1796075580122;
         Mon, 30 Nov 2026 13:53:00 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:14::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b8590ba0fsm10953504eaf.2.2026.11.30.13.52.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 13:52:59 -0800 (PST)
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Dave Hansen <dave.hansen@linux.intel.com>,
@@ -101,9 +100,9 @@ Cc: Dave Hansen <dave.hansen@linux.intel.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kernel-team@meta.com
-Subject: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim while the node has room
-Date: Mon, 30 Nov 2026 13:52:57 -0800
-Message-ID: <20261130215258.2202513-3-joshua.hahnjy@gmail.com>
+Subject: [RFC PATCH 1/2] mm/memory-tiers: move pgdat_free_space_enough() out of the scheduler
+Date: Mon, 30 Nov 2026 13:52:56 -0800
+Message-ID: <20261130215258.2202513-2-joshua.hahnjy@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
 References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
@@ -118,73 +117,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a memcg hits a memory limit, reclaim demotes folios from toptier
-nodes and only swaps out the ones it fails to demote. Demoted folios
-stay charged, so it does not bring the memcg closer to the limit.
-It still counts towards reclaim progress though:
-- try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
-  pages are not swapped out.
-- try_charge_memcg(): Demoted pages count towards progress, so retries
-  are not used up.
+pgdat_free_space_enough() decides when a top tier node has enough free
+memory that NUMA balancing promotes slow memory pages without applying
+the hot threshold. It is a memory tiering policy, but it lives in
+kernel/sched/fair.c as a static helper, so mm cannot use it.
 
-When toptier nodes have room, this is the undercommit case that commit
-3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
-describes at the end. A memcg at its limit keeps demoting its own memory
-to the lower tier with no bound, as long as demotion target nodes have
-capacity to take the demotions. This leads to memcg-limit bound
-workloads on otherwise empty machines to run mostly out of the lower
-tier. If NUMA balancing tiering mode is on, the demotions constantly
-churn against promotion that then brings those pages back to DRAM.
+Move it to mm/memory-tiers.c and declare it in <linux/memory-tiers.h>,
+next to node_is_toptier(), with a stub that returns false when
+!CONFIG_NUMA_MIGRATION. NUMA balancing depends on CONFIG_NUMA_MIGRATION,
+so its caller always gets the real function.
 
-This has been observed in Meta production workloads, where we see
-pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
-continuously being hammered while DRAM still has 60% of its memory free.
+The next patch uses it in reclaim, so that memcg limit reclaim and
+promotion share one definition of a top tier node with room.
 
-In can_demote(), for non-proactive cgroup reclaim, don't demote from a
-node that pgdat_free_space_enough() considers to have enough room, as
-long as memcg can swap. This is the same check that promotion makes
-to determine when the toptier is full.
-
-This still leaves 3 participants in the cross-node aging process:
-proactive reclaim, kswapd / global direct reclaim, and memcgs that
-cannot swap out.
+No functional changes intended.
 
 Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 ---
- mm/memory-tiers.c | 3 +++
- mm/vmscan.c       | 5 +++++
- 2 files changed, 8 insertions(+)
+ include/linux/memory-tiers.h | 11 +++++++++++
+ kernel/sched/fair.c          | 28 ----------------------------
+ mm/memory-tiers.c            | 28 ++++++++++++++++++++++++++++
+ 3 files changed, 39 insertions(+), 28 deletions(-)
 
+diff --git a/include/linux/memory-tiers.h b/include/linux/memory-tiers.h
+index 7999c58629eeb..e32a02f85f517 100644
+--- a/include/linux/memory-tiers.h
++++ b/include/linux/memory-tiers.h
+@@ -56,6 +56,7 @@ void mt_put_memory_types(struct list_head *memory_types);
+ int next_demotion_node(int node, const nodemask_t *allowed_mask);
+ void node_get_allowed_targets(pg_data_t *pgdat, nodemask_t *targets);
+ bool node_is_toptier(int node);
++bool pgdat_free_space_enough(pg_data_t *pgdat);
+ #else
+ static inline int next_demotion_node(int node, const nodemask_t *allowed_mask)
+ {
+@@ -71,6 +72,11 @@ static inline bool node_is_toptier(int node)
+ {
+ 	return true;
+ }
++
++static inline bool pgdat_free_space_enough(pg_data_t *pgdat)
++{
++	return false;
++}
+ #endif
+ 
+ #else
+@@ -116,6 +122,11 @@ static inline bool node_is_toptier(int node)
+ 	return true;
+ }
+ 
++static inline bool pgdat_free_space_enough(pg_data_t *pgdat)
++{
++	return false;
++}
++
+ static inline int register_mt_adistance_algorithm(struct notifier_block *nb)
+ {
+ 	return 0;
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 0c8af1cac2d5b..aadb815960558 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -2764,34 +2764,6 @@ static inline bool cpupid_valid(int cpupid)
+ 	return cpupid_to_cpu(cpupid) < nr_cpu_ids;
+ }
+ 
+-/*
+- * For memory tiering mode, if there are enough free pages (more than
+- * enough watermark defined here) in fast memory node, to take full
+- * advantage of fast memory capacity, all recently accessed slow
+- * memory pages will be migrated to fast memory node without
+- * considering hot threshold.
+- */
+-static bool pgdat_free_space_enough(struct pglist_data *pgdat)
+-{
+-	int z;
+-	unsigned long enough_wmark;
+-
+-	enough_wmark = max(1UL * 1024 * 1024 * 1024 >> PAGE_SHIFT,
+-			   pgdat->node_present_pages >> 4);
+-	for (z = pgdat->nr_zones - 1; z >= 0; z--) {
+-		struct zone *zone = pgdat->node_zones + z;
+-
+-		if (!populated_zone(zone))
+-			continue;
+-
+-		if (zone_watermark_ok(zone, 0,
+-				      promo_wmark_pages(zone) + enough_wmark,
+-				      ZONE_MOVABLE, 0))
+-			return true;
+-	}
+-	return false;
+-}
+-
+ /*
+  * For memory tiering mode, when page tables are scanned, the scan
+  * time will be recorded in struct page in addition to make page
 diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
-index caf28ca662f75..57a25cbd7741f 100644
+index 7fc56a8c66518..caf28ca662f75 100644
 --- a/mm/memory-tiers.c
 +++ b/mm/memory-tiers.c
-@@ -305,6 +305,9 @@ bool node_is_toptier(int node)
-  * advantage of fast memory capacity, all recently accessed slow
-  * memory pages will be migrated to fast memory node without
-  * considering hot threshold.
-+ *
-+ * Memcg limit reclaim does not demote from such a node either; see
-+ * can_demote().
-  */
- bool pgdat_free_space_enough(pg_data_t *pgdat)
- {
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index bc7579d47f9b4..cfd40771b4bf3 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -250,6 +250,11 @@ static bool can_demote(int nid, struct scan_control *sc,
- 	if (nodes_empty(allowed_mask))
- 		return false;
+@@ -299,6 +299,34 @@ bool node_is_toptier(int node)
+ 	return toptier;
+ }
  
-+	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
-+	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
-+	    pgdat_free_space_enough(pgdat))
-+		return false;
++/*
++ * For memory tiering mode, if there are enough free pages (more than
++ * enough watermark defined here) in fast memory node, to take full
++ * advantage of fast memory capacity, all recently accessed slow
++ * memory pages will be migrated to fast memory node without
++ * considering hot threshold.
++ */
++bool pgdat_free_space_enough(pg_data_t *pgdat)
++{
++	int z;
++	unsigned long enough_wmark;
 +
- 	/* Filter out nodes that are not in cgroup's mems_allowed. */
- 	mem_cgroup_node_filter_allowed(memcg, &allowed_mask);
- 	return !nodes_empty(allowed_mask);
++	enough_wmark = max(1UL * 1024 * 1024 * 1024 >> PAGE_SHIFT,
++			   pgdat->node_present_pages >> 4);
++	for (z = pgdat->nr_zones - 1; z >= 0; z--) {
++		struct zone *zone = pgdat->node_zones + z;
++
++		if (!populated_zone(zone))
++			continue;
++
++		if (zone_watermark_ok(zone, 0,
++				      promo_wmark_pages(zone) + enough_wmark,
++				      ZONE_MOVABLE, 0))
++			return true;
++	}
++	return false;
++}
++
+ void node_get_allowed_targets(pg_data_t *pgdat, nodemask_t *targets)
+ {
+ 	struct memory_tier *memtier;
 -- 
 2.53.1-Meta
 
