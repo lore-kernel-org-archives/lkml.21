@@ -1,73 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070493;
-	b=huqwcsQXg0+KPYs06u0I8utQZLedfappptAbm3C0iK7Hx1rG42wH9d49CJ3C3STFMNKG
-	 XhKGvbMeAglJ3B4tz4sSC8e85nVXcIhqI23puZ2HXHz/VLcnUi2yUZlu2vxK0q3aAdGCB
-	 mu9BXIHCHZH4hRaBC2VYtQiL0Ab6FI7DWg6D91F5curDUGSNTeGB9AZEJzTm6bo/ocU7h
-	 1XKc/+lHP7oVMZTtTSHQ7F7MMXbnZmWWYnBZ3i0Wv/MTQHUDBZo0W9GvliHpg15RlspHO
-	 wAI/zrKlyasvTSpJVRot6J4fxJPEAd+CixqZ8xVdgPsTkch6GhhTpYsm/N189LRnjAg==
+	t=1796070494;
+	b=FStv3jVxQZsmSufqUPcmc3wduDjllkuINPr9I1/eTqg+/TkwWXCCp5Tsd+SPGZO8nQnU
+	 Y5FBiCMrpQCVRJ7A4ImugWP9Q2QQ7TnikZ17swG48i09zdV5+dnhZSVXGDe3eLY8gFUcf
+	 R0EIkCc82o3FW5kN77hCqCJOWw7GDkDMnmSTtrGqYrcSMOkKRIKuxeUj/Lxl35OfqhO+G
+	 9DpQNDWX2ER4sdjhavg1hX1vyo3T6KN/7RwpWW5yDiSBwrnbBJvnxoYuiuzzdn+j63zKY
+	 TotjZkLoSIIG4uM5DdYnsNFfexZR442jovZ3zzOtJaKAI+Z23wgcuKRscNlPWCA50pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070494;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=n1/w7Dx/IxbPkSA8PzxjH3IIdz8fgpP8rdzrt4Fy8y8=;
-	b=aKYG3l6+5gnCc9npdTYzXObVZbKWfj3bkydrKj5qTsBtRBysr3nfAGnJL83x33UuZL1N
-	 LrII+sMLL5tMc5bsbCpVs5hGWSpFt9vK1H8jQWlulYY6s+ngHY/I6dyCVU5Nwn8TzjiFg
-	 gXLUkCarNmoL+IuG/FfAl4It6sCeMjAn56DPSQPxW7yjagUafZc1C7asq0tmVT1AuInlv
-	 BLgGw2nc2K6kQL8lqM5M/N1Bi+QqMhbCCFR6AItKAWs8zVp60cfTlTZPuo01P+Su2KlCD
-	 iaU5Wv2l52RJ7F+Pg/VGmWW4Ru3jS/TGL0hruykRfzY/8KUEV0+tdVF/yn2w6QXp0VA==
+	bh=gl3oR54YcBbg3AevgUInh6eoKbyKL0XG0T7nVKOzRE8=;
+	b=gooBrGmrqIs2AT1sCcTcSvXTtr7W5sL7PlEL2PSB+/fN3SJmGvBW+Cngce3VnW+YBleO
+	 8weEn0lotKRwvESCrnowpj3OYTA6Fz1Obdx83MscPfET0npy4X9ENEx6swo9vmMGTBy7L
+	 GCtl9UkKn/LqNYvswJUPjY6jOjRygI/0hQglWWurgJ4hOIZZ9IdEOTR9xQ/eAEN7rbXlA
+	 fIz6qhuJdYCEk8L1WNCCZtYXTnB0WW3sdFEgGhOsec0KBEPfVzyIAVul6PbS2bqg/PsCw
+	 9zJiLOLU74ityZgY5kopCYwFt6/61oLcL4kBdWMTo77LDiqYAOqLsEe2AfNOTmRLs3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=G+v1j5uy;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GWdlDZ7j;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=b7ZN2FJB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0Z293kZj;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAB7606A32C;
-	Mon, 30 Nov 2026 20:28:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BAB7606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E9C606A685;
+	Mon, 30 Nov 2026 20:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E9C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=G+v1j5uy;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=GWdlDZ7j
-Date: Mon, 30 Nov 2026 20:28:09 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=b7ZN2FJB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0Z293kZj
+Date: Mon, 30 Nov 2026 20:28:10 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796070491;
+	s=2020; t=1796070492;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=n1/w7Dx/IxbPkSA8PzxjH3IIdz8fgpP8rdzrt4Fy8y8=;
-	b=G+v1j5uyKj59jLGif5tXCcTaw8+hSFbrUSI67yLrEuOlUmTvNfrZpxK21LtkcXcWTtbCaz
-	6uhgGYalxYYAvX12XvecUf449H99S/GvTrtBDaxmFGP5mDRZgIxXxxJ+DY+zfkF0FScAXf
-	bHP87Tn1cTliCoE0Z74FU//6D6PpoOPFZR7Z36ZJBvOxJSNzs+UF9BKeVcdZKeYBK62zdW
-	13NY7+JVFoE5SlbwoaHkfsObsGbcZr4yFzX3N+GQeAuitMqTXItLDdMfhZz82mfjKe7c0c
-	zYkFm3I5xwNhfrHiT7z9Y7Bh7Y2NpmmDHhfiBQneVSkbk9jGL0yhAgG9befh2Q==
+	bh=gl3oR54YcBbg3AevgUInh6eoKbyKL0XG0T7nVKOzRE8=;
+	b=b7ZN2FJB1gPez8lOrbHr56o1MNYrVOSSrgb4bzuWY1KxDrl3+ADlyHNwz1l5x+VaQ+jen7
+	Jf3A/84tazJIoJIqkr1a7biRDgtV/rH7P9QWrDYog8HjEnLkZ7lBkL84u/ABnzaNzaKNZA
+	YDRg/sSnp3nEwTiYDlVKdfZNWsIjsFpeLkgUnRXawLVaYMP3FdiNE2fe/RI0hpiQ8BZ5C7
+	w2RaN2aHB2RIB4nn3uE3vGlGPm7p4FgMOtAKbujBearhaf7mZMn1FAi3wqnRqca79icrMR
+	MmBX49Ix1q1f88tdWAqEn5TTlD+O1qbLQTOEBHZC9GXlgf0K25OaNDXx/c54PA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796070491;
+	s=2020e; t=1796070492;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=n1/w7Dx/IxbPkSA8PzxjH3IIdz8fgpP8rdzrt4Fy8y8=;
-	b=GWdlDZ7jtjclJ7yjuvI8Iz1SF6plO7UQqRtLZkkB9jYskmsv4gJSNuFPLMrogMIkmiROVx
-	IeOvWmG21TJaooAg==
+	bh=gl3oR54YcBbg3AevgUInh6eoKbyKL0XG0T7nVKOzRE8=;
+	b=0Z293kZjkNzYrHw3GcNi5k1JZOnuvSptFZbhPYko3YgSKaGowYL0E4VFmAdESOLg4s+Rns
+	rx7XfsFW9lhDEWDA==
 From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: timers/vdso] vdso: Add alarmclock support infrastructure
+Subject:
+ [tip: timers/vdso] selftests: vDSO: vdso_test_abi: Also test ALARM clocks
 Cc: linux@weissschuh.net, Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261110-vdso-alarm-clocks-v3-2-8f3c0c5b5a11@weissschuh.net>
-References: <20261110-vdso-alarm-clocks-v3-2-8f3c0c5b5a11@weissschuh.net>
+In-Reply-To: <20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@weissschuh.net>
+References: <20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@weissschuh.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,7 +78,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179607048936.1190409.7291117654674345466.tip-bot2@tip-bot2>
+Message-ID: <179607049085.1190409.126619379794532342.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -87,211 +88,82 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the timers/vdso branch of tip:
 
-Commit-ID:     308b373c295853b367a42b6f62df0ab2007065e2
-Gitweb:        https://git.kernel.org/tip/308b373c295853b367a42b6f62df0ab2007=
-065e2
+Commit-ID:     befb4225588c93796054be49dc589c20ad848ce5
+Gitweb:        https://git.kernel.org/tip/befb4225588c93796054be49dc589c20ad8=
+48ce5
 Author:        Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
-AuthorDate:    Tue, 10 Nov 2026 13:19:33=20
+AuthorDate:    Tue, 10 Nov 2026 13:19:32=20
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Mon, 30 Nov 2026 18:05:18 +01:00
 
-vdso: Add alarmclock support infrastructure
+selftests: vDSO: vdso_test_abi: Also test ALARM clocks
 
-Prepare the addition of alarmclock support to the vDSO.
-These behave exactly as their non-alarm counterparts,
-except that they can only be used when an RTC device is enabled.
+Extend the tests to also handle CLOCK_REALTIME_ALARM and
+CLOCK_BOOTTIME_ALARM. These are currently not handled by the vDSO,
+so will fall through to the system call and succeed.
 
-A registered RTC device can never be unregistered, so this does not need
-to be handled. The basetimes will be maintained through the regular
-update_vsyscall() path. As the basetime will have been set by the time
-vdso_time_enable_alarmclock() will be called no synchronization is
-necessary here. An unavailable alarmclock will fall through to the
-system call, similar to disabled auxiliary clocks.
+The tests will become useful when the vDSO will start handling these
+clocks in later patches.
 
-Subsequent changes will extend VDSO_ALARM with the relevant clocks.
-
-[ tglx: Make it work in namespaces on a best effort basis ]
+[ tglx: Skip the tests when the syscall fallback returns -EINVAL, which
+  	means that no RTC is available or posix timers are disabled in
+  	Kconfig ]
 
 Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/20261110-vdso-alarm-clocks-v3-2-8f3c0c5b5a11@w=
+Link: https://patch.msgid.link/20261110-vdso-alarm-clocks-v3-1-8f3c0c5b5a11@w=
 eissschuh.net
 ---
- include/vdso/datapage.h            |  5 +++--
- kernel/time/alarmtimer.c           |  2 ++
- kernel/time/namespace_vdso.c       | 15 +++++++++++++++
- kernel/time/timekeeping_internal.h |  4 ++++
- kernel/time/vsyscall.c             | 11 +++++++++++
- lib/vdso/gettimeofday.c            | 12 ++++++++++++
- 6 files changed, 47 insertions(+), 2 deletions(-)
+ tools/testing/selftests/vDSO/vdso_test_abi.c | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/include/vdso/datapage.h b/include/vdso/datapage.h
-index 49d5081..ac4172a 100644
---- a/include/vdso/datapage.h
-+++ b/include/vdso/datapage.h
-@@ -40,6 +40,7 @@ struct vdso_arch_data {
- 			 BIT(CLOCK_MONOTONIC_COARSE))
- #define VDSO_RAW	(BIT(CLOCK_MONOTONIC_RAW))
- #define VDSO_AUX	__GENMASK(CLOCK_AUX_LAST, CLOCK_AUX)
-+#define VDSO_ALARM	0
-=20
- /**
-  * struct vdso_timestamp - basetime per clock_id
-@@ -113,7 +114,7 @@ struct vdso_clock {
-  * @tz_minuteswest:	minutes west of Greenwich
-  * @tz_dsttime:		type of DST correction
-  * @hrtimer_res:	hrtimer resolution
-- * @__unused:		unused
-+ * @alarmclock_mask:	Mask to enable alarmclock readout at runtime
-  *
-  * vdso_time_data will be accessed by 64 bit and compat code at the same time
-  * so we should be careful before modifying this structure.
-@@ -132,7 +133,7 @@ struct vdso_time_data {
- 	s32				tz_minuteswest;
- 	s32				tz_dsttime;
- 	u32				hrtimer_res;
--	u32				__unused;
-+	u32				alarmclock_mask;
- } ____cacheline_aligned;
-=20
- /**
-diff --git a/kernel/time/alarmtimer.c b/kernel/time/alarmtimer.c
-index ea5be58..161a4b4 100644
---- a/kernel/time/alarmtimer.c
-+++ b/kernel/time/alarmtimer.c
-@@ -29,6 +29,7 @@
- #include <linux/time_namespace.h>
-=20
- #include "posix-timers.h"
-+#include "timekeeping_internal.h"
-=20
- #define CREATE_TRACE_POINTS
- #include <trace/events/alarmtimer.h>
-@@ -101,6 +102,7 @@ static int alarmtimer_rtc_add_device(struct device *dev)
- 	scoped_guard(spinlock_irqsave, &rtcdev_lock) {
- 		if (!IS_ERR(pdev) && !rtcdev && try_module_get(rtc->owner)) {
- 			rtcdev =3D rtc;
-+			vdso_time_enable_alarmclock();
- 			/* hold a reference so it doesn't go away */
- 			get_device(dev);
- 			pdev =3D NULL;
-diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
-index 42faeac..4880bfd 100644
---- a/kernel/time/namespace_vdso.c
-+++ b/kernel/time/namespace_vdso.c
-@@ -68,6 +68,20 @@ static void timens_setup_vdso_clock_data(struct vdso_clock=
- *vc,
- 	offset[CLOCK_BOOTTIME_ALARM]	=3D boottime;
- }
-=20
-+/*
-+ * Best effort attempt to provide VDSO support for CLOCK_ALARM_* for
-+ * namespaces. This can only be initialized when the namespace is set up. If
-+ * that happens before a RTC is registered with alarm timers, then this
-+ * namespace will fall back to the syscall even when a RTC becomes available
-+ * later.
-+ */
-+static void timens_setup_vdso_alarmmask(struct vdso_time_data *ns_vdata)
-+{
-+	struct vdso_time_data *vdata =3D vdso_k_time_data;
+diff --git a/tools/testing/selftests/vDSO/vdso_test_abi.c b/tools/testing/sel=
+ftests/vDSO/vdso_test_abi.c
+index b162a4b..b98ede0 100644
+--- a/tools/testing/selftests/vDSO/vdso_test_abi.c
++++ b/tools/testing/selftests/vDSO/vdso_test_abi.c
+@@ -126,7 +126,24 @@ static void vdso_test_clock_gettime(clockid_t clk_id)
+ 			       (long long)ts.tv_sec, (long long)ts.tv_nsec);
+ 		ksft_test_result_pass("%s %s\n", name[1],
+ 				      vdso_clock_name[clk_id]);
+-	} else {
++		return;
++	}
 +
-+	ns_vdata->alarmclock_mask =3D READ_ONCE(vdata->alarmclock_mask);
-+}
++	switch (clk_id) {
++	case CLOCK_REALTIME_ALARM:
++	case CLOCK_BOOTTIME_ALARM:
++		/*
++		 * If no RTC device available or disabled in Kconfig
++		 * the syscall fallback returns -EINVAL.
++		 */
++		if (ret =3D=3D -EINVAL) {
++			ksft_test_result_skip("%s %s\n", name[1],
++					      vdso_clock_name[clk_id]);
++			return;
++		}
 +
- struct page *find_timens_vvar_page(struct vm_area_struct *vma)
- {
- 	if (likely(vma->vm_mm =3D=3D current->mm))
-@@ -104,6 +118,7 @@ static void timens_set_vvar_page(struct task_struct *task,
- 	ns->frozen_offsets =3D true;
- 	vdata =3D page_address(ns->vvar_page);
-=20
-+	timens_setup_vdso_alarmmask(vdata);
- 	timens_setup_vdso_clock_data(&vdata->hres_coarse, ns);
- 	timens_setup_vdso_clock_data(&vdata->raw, ns);
-=20
-diff --git a/kernel/time/timekeeping_internal.h b/kernel/time/timekeeping_int=
-ernal.h
-index 6d719b8..3ffda8a 100644
---- a/kernel/time/timekeeping_internal.h
-+++ b/kernel/time/timekeeping_internal.h
-@@ -55,6 +55,7 @@ long ktime_get_ntp_seconds(unsigned int id);
- extern void update_vsyscall(struct timekeeper *tk);
- extern void update_vsyscall_tz(void);
- extern void vdso_time_update_aux(struct timekeeper *tk);
-+extern void vdso_time_enable_alarmclock(void);
-=20
- #else
-=20
-@@ -67,6 +68,9 @@ static inline void update_vsyscall_tz(void)
- static inline void vdso_time_update_aux(struct timekeeper *tk)
- {
- }
-+static inline void vdso_time_enable_alarmclock(void)
-+{
-+}
- #endif
-=20
- #endif /* _TIMEKEEPING_INTERNAL_H */
-diff --git a/kernel/time/vsyscall.c b/kernel/time/vsyscall.c
-index 12d3518..fc3313d 100644
---- a/kernel/time/vsyscall.c
-+++ b/kernel/time/vsyscall.c
-@@ -141,6 +141,17 @@ void update_vsyscall_tz(void)
- 	__arch_sync_vdso_time_data(vdata);
- }
-=20
-+#ifdef CONFIG_RTC_CLASS
-+void vdso_time_enable_alarmclock(void)
-+{
-+	struct vdso_time_data *vdata =3D vdso_k_time_data;
-+
-+	WRITE_ONCE(vdata->alarmclock_mask, VDSO_ALARM);
-+
-+	__arch_sync_vdso_time_data(vdata);
-+}
-+#endif
-+
- #ifdef CONFIG_POSIX_AUX_CLOCKS
- void vdso_time_update_aux(struct timekeeper *tk)
- {
-diff --git a/lib/vdso/gettimeofday.c b/lib/vdso/gettimeofday.c
-index 4d1d503..9fd9ac2 100644
---- a/lib/vdso/gettimeofday.c
-+++ b/lib/vdso/gettimeofday.c
-@@ -109,6 +109,14 @@ static __always_inline bool vdso_clockid_valid(clockid_t=
- clock)
- 	return likely((u32) clock <=3D CLOCK_AUX_LAST);
- }
-=20
-+static __always_inline u32 vdso_alarmclock_mask(const struct vdso_time_data =
-*vd)
-+{
-+	if (!IS_ENABLED(CONFIG_RTC_CLASS))
-+		return 0;
-+
-+	return READ_ONCE(vd->alarmclock_mask);
-+}
-+
- /*
-  * Must not be invoked within the sequence read section as a race inside
-  * that loop could result in __iter_div_u64_rem() being extremely slow.
-@@ -305,6 +313,8 @@ __cvdso_clock_gettime_common(const struct vdso_time_data =
-*vd, clockid_t clock,
- 		vc =3D &vd->raw;
- 	else if (msk & VDSO_AUX)
- 		return do_aux(vd, clock, ts);
-+	else if (msk & vdso_alarmclock_mask(vd))
-+		vc =3D &vd->hres_coarse;
- 	else
- 		return false;
-=20
-@@ -461,6 +471,8 @@ bool __cvdso_clock_getres_common(const struct vdso_time_d=
-ata *vd, clockid_t cloc
- 		ns =3D LOW_RES_NSEC;
- 	} else if (msk & VDSO_AUX) {
- 		ns =3D aux_clock_resolution_ns();
-+	} else if (msk & vdso_alarmclock_mask(vd)) {
-+		ns =3D READ_ONCE(vd->hrtimer_res);
- 	} else {
- 		return false;
++		/* fallthrough; */
++	default:
+ 		ksft_test_result_fail("%s %s\n", name[1],
+ 				      vdso_clock_name[clk_id]);
  	}
+@@ -261,7 +278,7 @@ static inline void vdso_test_clock(clockid_t clock_id)
+ 	vdso_test_clock_getres_time64(clock_id);
+ }
+=20
+-#define VDSO_TEST_PLAN	38
++#define VDSO_TEST_PLAN	46
+=20
+ int main(int argc, char **argv)
+ {
+@@ -284,7 +301,9 @@ int main(int argc, char **argv)
+ 	vdso_test_gettimeofday();
+=20
+ 	vdso_test_clock(CLOCK_REALTIME);
++	vdso_test_clock(CLOCK_REALTIME_ALARM);
+ 	vdso_test_clock(CLOCK_BOOTTIME);
++	vdso_test_clock(CLOCK_BOOTTIME_ALARM);
+ 	vdso_test_clock(CLOCK_TAI);
+ 	vdso_test_clock(CLOCK_REALTIME_COARSE);
+ 	vdso_test_clock(CLOCK_MONOTONIC);
