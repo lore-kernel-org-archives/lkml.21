@@ -1,79 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796079451;
-	b=22xVKosDBMVN/HrIRGZophlfP8FuwbBSmaro2fwVxdJ+fIvTB+sfJWsZTMenbsfyBtuy
-	 SwrRv102A9pZ1PO8TZEliDt4BfvfdFc9GxsGcefS53ftGpOHFceQfn1TeMrJsoTl+I7ZU
-	 PiLa/u9co6CM3Jv7Ibusxv4yXniJQ0f/88MW8SsXbaVqhLZXQf2DshuboLLhQTbFxL7MA
-	 996b2SyurHEQxzrdWISQEVVnjUkqEMhlx/s2JPCgvgYslxXKTx2xs9flad0FNK0MEMByN
-	 K3wT3I9WvmuWYfIybI3RnbreCxtvMyskednZ/+tsnCqcNDeB4U7LBr/zpPoGTsPvTvw==
+	t=1796079554;
+	b=M4kfe1NKTiLCujyQijMXCXk2n2++zHAf0kjAa/au5URlVSeXFX5JJgPPGBjDd1GvS4Bd
+	 0nHy2UQGESyIqdJFWgMBXFeynjSpw0R4WPbxiVchauAFIu6OMym3QzoO6iSBf7Gyaz9zk
+	 Z5AHVJBbs9XliMoAQClI+NfznaWxPmW7umoCsmmenA24ssckOQJAoXteVr8M88waLVRXx
+	 p33c/u9eN7+squKz2R+4kk9RK17Jp7TkEw3Q8kBA49ulxYvl4v/mgzj6z/MtQJWJT4kWr
+	 Ko6sOxUlSXml+5ONnU1AD4F+EHn2zWoO1RdKkRrsqk2w2CzL13iCR9uBh3bx5kZTguA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079451;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=sUJikSPpEhzA3Vrcty3kXgytMQvfzr1M/UjQjzKzXVk=;
-	b=V8zwqO/AwvpnEHXmdSw6YbusBmVyMpBSIM1GMCbBcZY8wXch2d6Mr1J9frSgUSz6pKTl
-	 Cjc/1aTyvZ5GNkQTf0lolIDSxsgtGZkds+f7mxchDAx64r4zfosBteoq5K4VPI25EPf81
-	 QI6QFITqcNlBU2nwQCfqKlUqSxtqaGmEhymgjkBxubbU9DAbPsZKTArMuob6Oy/VPz18U
-	 Q0+1JWUOQbuWyNoN/e7ADSmzbvr5djztkMsuj3/DqgT6qgrqCfhYSWdpJAXUJ9U+PUDcA
-	 8U57MNSbhN3lr//fQSyy+lO49JI2lnBNe4xH3u3lu7Dar782d2VNrnGKiNfewyux2mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079554;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6764k2BUqIGtll70/H2a5ZSq/7VwDCvCnNz6IuobTVg=;
+	b=VY5XN4jbPR8GWef6JiigWVM9QAvslzDciZphZNMC6mCvOtPwz4bfJQQGAeKlN8W6RdVz
+	 ADP5Om09HxJuu1UlJgh3Hnb9ePleHTCKtmbVRRikzp6EOAnChLP7GzLeSmjE/uU+swSqg
+	 bb4wO2FxFrrAwR9uUYeGjWNQyC/pDtYg7wjqRYm6PlOq8Cy1P00TSJZ5TqK5hpEbkyHZF
+	 NMID0gsvUnKOXlh+wcIlFzGCG4FCpGHjmE8IeoRtNZ1PHstmg24hKmq5p0dNF2lkBpZGB
+	 mMn98w5tyVI7qWGxflC3mAEZzuC9Y5CuRCSHUt3cgzZIMaZMdVwGzcRwgQaA3G5PHqA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BQd/XDYZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tSI1u5cs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.49
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013049.outbound.protection.outlook.com [40.93.196.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BCB606A31A;
-	Mon, 30 Nov 2026 22:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221F7606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221F7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQd/XDYZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796079450;
-	b=wD8jSIyYRzP4deTSxJCjzl65CluhSC5TZZbWTm944vyk79X9Nrir/qwCKey2ztp2theh
-	 0uzZBzX22CAn9nO2t+18Au6UnUpyiZ0lEY//Q9bkE1ZygnWteQAYRFrpYQVKi4XwKk1u3
-	 YZH6n5EcX3GfWANpIxV3x4Uhi8oerKthjvSLOQfo4G0F8qNIp1S7ljjoHlyACrg5dUSq5
-	 E+0nzjkiTTWkFwOGD1PYDTrCjanRD5Dr6UKpvBm3Pw9BkNwZuIoQlXxuxx8Zg/Un9ULqX
-	 hht7F+DiwgRmdn6Yr3SmjYS9V5RDqWs8+33ed/75h68Sl5aUC30gs2AFx4qJ2UI/xlw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796079450;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=sUJikSPpEhzA3Vrcty3kXgytMQvfzr1M/UjQjzKzXVk=;
-	b=JYyKaOjB0pSvk9WN6OBmEMi9R3+pKOrhP9vgPQC6yIewjsYAywH8sJ3XuOpLoyky0Sh/
-	 pfVW4Xhi7Gyd/hln2PIOHCk995aA9x8oYfbsglJfiDsWqrw4IMZTHYVq8DELYImKajxp9
-	 A8RLNCBwa8gYqYUqwRNvye6968VWcfCDiCAqjhxe4kbHStCxe3Xyl1C/0hOup+0eiZFf8
-	 ufzIHK5Ic89eYakWZ/eoXVIqtdeUlXUxRz/lRUSI8WroT9zhXRFSa9DPjThh+aD+sivr/
-	 ZGWzqTEUWoW1mDT4+Z8URog+fE9bGxhv69j2uilplCXGLgv/L38DqKqhxpUrFyQZIRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 99CF41F00919;
-	Mon, 30 Nov 2026 22:57:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796079450;
-	bh=sUJikSPpEhzA3Vrcty3kXgytMQvfzr1M/UjQjzKzXVk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BQd/XDYZTiq+/2uG1PmQzSOqYWMX3LbpijfdXWq/iS+0MPAHRk/dnxxX+f6C3bDKq
-	 DcYZBernlE3lFJahEYc6qmz0QFlm1TUh3KzdV0MpwVrKt/Gz+51gm7rtJOrbTBn/Jp
-	 9Uw6xN+9aQO963LXMTtH7psQ29ac+uBKMkGy3Ar3qIXuRdfDsNr0WQaEHV2xxTbmHY
-	 R/hv9Hx4GQqK02BFI2OYtPb8t8PtgqavJan3YB8EPmLptDl4k/3xOR8EBjMFIaRzIp
-	 hFP8OyCLI30PC3HGK5M9y5+U+Rfeq8SyZURdD4S+6Emub2lNJslJ2MwaaMX2b2TMlM
-	 HKLB6RUwdWi5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 25B9C4EAE3;
-	Mon, 30 Nov 2026 22:57:20 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Subject: [PATCH 0/2] serial: pic32_uart: fix two error and remove paths
-Date: Tue, 01 Dec 2026 02:57:16 +0400
-Message-Id: <20261201-s2p-v02-v1-0-3d50322ceb25@mbzuai.ac.ae>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tSI1u5cs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ITPxUrOYmmWcSQ9a53mYfCqm4Kuc8vhz5fizAo9b85RdaFXFXJ2X+dgscazgoJG4rTiJemXTH5KNx2/4ntHv9IYGFTHHFvnhYiWJs3XGEpdhRL6MqgRLKgdj7Tc2D+DOv5Oh+ctkSisvz/9ZkjjYN0Wh6Ld9RRHLSXwQ3zByceAnjPklt0NNCS46Yp4f/el7cWwKYluFhZ7rcURvunVyurePwPxW55mX5iTqHrILrHzUaPnll/IXu7OFLLVakpveqAjv+ZpHlfxuu9sIyWeHryKafifWLxM7/Z+h6WRl1Ac4Ai9X5F9W/Pya+MN+tFg504glR1jEsJJONHjwwaAeTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6764k2BUqIGtll70/H2a5ZSq/7VwDCvCnNz6IuobTVg=;
+ b=U90REPYNmIFiAnfuPzf3JcA2EAxfX3zIEw9NZgTYNbRSc0bdtCXnx6RQ5MOS+Rj9IEKmDlu+BQ4JaVOkKc8c57dFlfcP6JDMiNmjpCBNF0xfP74C09sOkY2GPoYca4rdKB17Ot0Sm8YkOMDfCsHw3xuhpHiMr+I/8WkAgW0DHzSGIjs6rCKaIga8Y6KcapHrMsxuSytZbwQLuj3wZwj5SaFBSVy3hMBqHuvvfBwM8GQ3A/Rp6YtWgOtUi6NPjIEr1elmiGcq7PRsMGfc+oQiQiVTELe6UU+HFxtBIWPaJfgO3VLU5VYZLJjRVECNX+FNig3JzbauPsJ1Bt8OpukMKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=quicinc.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6764k2BUqIGtll70/H2a5ZSq/7VwDCvCnNz6IuobTVg=;
+ b=tSI1u5cssqvSx1M4FaOrkV99c7JR/Ua6p10ljIGxXjuvJPe1UeQiCv/LUiDo2nJsmI25WgbFwuprq/kXvvWMML1Gg7fFCT37WSkAyKzWhWL42quUt2azB5mHfYkML/8y4a1X6A0cnxDbInskRBurp781+DC5qW5Sq7NFWRK9mNM=
+Received: from MW4P223CA0014.NAMP223.PROD.OUTLOOK.COM (2603:10b6:303:80::19)
+ by MN2PR12MB4255.namprd12.prod.outlook.com (2603:10b6:208:198::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 22:59:11 +0000
+Received: from MWH0EPF000D894F.namprd05.prod.outlook.com
+ (2603:10b6:303:80:cafe::a) by MW4P223CA0014.outlook.office365.com
+ (2603:10b6:303:80::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 22:59:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ MWH0EPF000D894F.mail.protection.outlook.com (10.167.249.215) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 22:59:10 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 16:59:07 -0600
+Received: from xsjdavidzha51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 16:59:06 -0600
+From: David Zhang <yidong.zhang@amd.com>
+To: <quic_jhugo@quicinc.com>, <karol.wachowski@linux.intel.com>,
+	<max.zhen@amd.com>, <lizhi.hou@amd.com>, <ogabbay@kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+CC: David Zhang <yidong.zhang@amd.com>, <sonal.santan@amd.com>,
+	<mario.limonciello@amd.com>
+Subject: [PATCH V2 0/5] accel/amdxdna: Add AIE4 async events and TDR
+Date: Mon, 30 Nov 2026 14:58:59 -0800
+Message-ID: <20261130225904.1103363-1-yidong.zhang@amd.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <yidong.zhang@amd.com>
+References: <yidong.zhang@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,53 +111,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AQAyF4atI1ybpdCHhKmKhFLVApohE5u4Gy
- y/537vBJKgYVNkNQU41XZcEn2fQTe0yitM+GQip8J5KZ7S5E8kxErOnlpERUr0FGfT6nurmtx0
- 8S7e/c4jxAfXErtZrAAAA
-X-Change-ID: 20261129-s2p-v02-b02bb12ab0b0
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Alan Cox <alan@linux.intel.com>, 
- Joshua Henderson <joshua.henderson@microchip.com>, 
- Ralf Baechle <ralf@linux-mips.org>, 
- Andrei Pistirica <andrei.pistirica@microchip.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079439; l=794;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=nLBFC3XTziVtYb/hC0MwWVv2mTG19DbS/N3ItHj3SxE=;
- b=Mh7UBMZ4J0tgwLF+ziPXCpShpA3D5hGXsLT7oRoobayu8eNT7fSN5bieLFGuZiEDHXBQeAF8P
- 7WWffk3+GjgB9hBmeaWgFPSe7MmLxlscCbTzdqwRs0AzKOzZxbF42mz
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D894F:EE_|MN2PR12MB4255:EE_
+X-MS-Office365-Filtering-Correlation-Id: 952fd7e4-3e41-447b-3746-08df4f358ba3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|376014|23010399003|1800799024|82310400026|56012099006|5023799004|11063799006|10067099003|261009223027099003|261021123027099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	AkJ9s6iz3PF1/TVPzPVZe1jhpQX7KYecUv68N19BLqudd9zxitps4KNtbtdu4LltrjcQTaMLT0rG3XDxfp0AkfzEoaUh3M3+wAWGyIimtoiE8jW9gZOjWo842s0EGTkdpGtV6DhGzJoixtbwxaUsXPd0f509H8yC+8TgQI+Mdvx0VgyFe0MgUCDhQRVvZqtGJSsr6SoB2ICawpDnNCV6D0AYOjgFnVag0USXvAJE0P5ucUDTyiXdfHGUdtKWJcYu2rsKKkizUWuSO1v/ROnNZqzqZOn/Z+z2tDqar5GgtBtn6u6I3Tn+leZ9ae3mMJWwDHXcjf/86SdmOMY4vD0CHGqtaDY7xPFOKw5Rs9rbWCXMRDqoj/cv23L61vqpyH80JE+OlDph6e30n/sX/+DAj/4gqpC+L9cXVXIJI7G0+DaModJX6P4T2Z8vF2mYLDhb4idWZwQcfx7QWz/T5G26QbNeZZomc4YIjoRTHDsHdrkBcdPTPsBvaABnIeU0ooaU8OIzWeKA2XwpoAR6EorUSKJKOsAjG0q0A9SOA/3SppeOwXJohARu9YzBWYtus3xsvv1+aZzfT8O0y4JGzeWOFkVnDQqNBGag6rAE+A2NxgTda95RfopW+Ozd2/9tWAVIMnmPG90X7IA9BZCrsE7jOrY7jg2Dft/ok+4bCojB8FwW6Z+iswsnThwOInxaLr89G+dsS9sMB7es7pzfOW93xA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(23010399003)(1800799024)(82310400026)(56012099006)(5023799004)(11063799006)(10067099003)(261009223027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	aHGfN6A6JMK5SI8zdx6YYyqMD7wDjCg3sTpKSwydV5ywht6QdGVVZIOrssbSafotuWxt7zUHewb4Tegldlf5FdmbuAjOJGYvPH7QdPpzKnZSDRgSGsgcaKbNRbVgjptVrV0k4WGT7KDtsQtVNbuiyZMKJOROZSISDSEHb/aqqCElMAcvM+NcakSxby5RtmrK2Qlo5dSjshEMLoZm9P8uDiAjQPlM7Ukbz2pfQxAwa5tGI9MGSPNDovA2vQuDBf5/cCyW+r5bJlnOti6kCV1c3B4Q36GhJSEyPZemkGYcmBxTmHeiJLHk+o7NpKjMyiUlXr6Pw/CeS41adnqefhDA1NmW02PEKy8RQrBHVjZuN56GMp2PW6pX2Ph0UF4PcnlA20ytM7VzMZw8WqRtAEjIhYn3Y/TYtS8hKhbOQYP4hQf1vuN4MyzOMwZ/3P/Qkefw
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:59:10.3136
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 952fd7e4-3e41-447b-3746-08df4f358ba3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MWH0EPF000D894F.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4255
 
-Two fixes for the PIC32 UART driver. The error path of
-pic32_uart_startup() frees the interrupt whose request has just failed,
-and pic32_uart_remove() disables a clock that the shutdown of the port
-has already disabled.
+This series adds AIE4 async event handling and timeout detection and
+recovery (TDR) for AIE4 hardware contexts.
 
-Found by the spec2patch formal prover, with the help of an AI coding
-assistant (Claude); I reviewed the analysis and the fix.
+- Register AIE4 async event buffers with firmware.
+- Check mailbox message overflow.
+- Reset an AIE4 context on a context error reported by firmware, and
+  keep the last one for the last async error query.
+- Handle AIE4 firmware notifications, which report the context errors
+  that have no async event buffer, including all errors on a VF.
+- Recover hung AIE4 contexts, detected the way AIE2 detects TDR;
+  raise the job timeout to 10s.
 
----
-Arina Kharlamova (2):
-      serial: pic32_uart: do not free an IRQ that failed to be requested
-      serial: pic32_uart: do not disable the clock in remove
+Changes in V2:
+- Add patch 3 to check mailbox message overflow.
+- Rebase on drm-misc-next.
 
- drivers/tty/serial/pic32_uart.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-v02-b02bb12ab0b0
+This series applies on top of drm-misc-next.
 
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+David Zhang (4):
+  accel/amdxdna: Add AIE4 async event buffers
+  accel/amdxdna: Add AIE4 context recovery
+  accel/amdxdna: Check mailbox message overflow
+  accel/amdxdna: Recover hung AIE4 contexts
 
+Nishad Saraf (1):
+  accel/amdxdna: Handle AIE4 firmware notifications
+
+ drivers/accel/amdxdna/Makefile          |   1 +
+ drivers/accel/amdxdna/aie4_ctx.c        | 310 ++++++++++---
+ drivers/accel/amdxdna/aie4_error.c      | 560 ++++++++++++++++++++++++
+ drivers/accel/amdxdna/aie4_message.c    |  59 ++-
+ drivers/accel/amdxdna/aie4_msg_priv.h   | 111 +++++
+ drivers/accel/amdxdna/aie4_pci.c        | 162 ++++---
+ drivers/accel/amdxdna/aie4_pci.h        |  69 ++-
+ drivers/accel/amdxdna/amdxdna_ctx.h     |   1 +
+ drivers/accel/amdxdna/amdxdna_error.h   |  10 +
+ drivers/accel/amdxdna/amdxdna_mailbox.c |  22 +-
+ drivers/accel/amdxdna/amdxdna_mailbox.h |  17 +
+ 11 files changed, 1183 insertions(+), 139 deletions(-)
+ create mode 100644 drivers/accel/amdxdna/aie4_error.c
+
+
+base-commit: 89e6c97edc99949b51aad91072caf61b07bfde66
+-- 
+2.34.1
 
