@@ -1,73 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056256;
-	b=Wnm8Eo34NYwAkTJC7YDq82XHxTov/MCmWfEjeqzkCyNxQfwuc+3fwMKqZm/Mz6rabQPI
-	 203mzJHYgdlB2YiFbAPCWeHh2BLtpnJwQX8jT0VVKyYtNHwGJsEtkS94k5eI4fEfFJEW0
-	 /Z4XoVyd5s5OIIA5pNvp69YNiJTh/bQXjbIdjb4lkPUx1a1T+jIRz6pMdAqXOwjq4sp12
-	 MuuzI+ulmoO3F+30AI+I18HlHgM3J7VX1qwOzTSMo+aqYpVhHyXNCMpqNavyEpEeW2C6h
-	 0UxmdMyHvqFR/3mw8OkB7tztnyDpIgIsCWUJibbRnmPz+wikJW2UQKs9qUGOBMQijpA==
+	t=1796056263;
+	b=IfMmQOVxp8TH9Ghr4C+biTRQEmUJk0pt/mBK1MhHFf8zjGAb18VBVGz2+uf7sI/Io95Y
+	 EzoQnKruN09bi3JI3H42z5yNhAgArvyeKo3L6fANy7DQvS2czoT1D+hzOaEo/OmrykC5D
+	 8qpOKJyK/8eKlHc08wbOqQU4/o910ErPfJVzWXK245wveDaYoqpYQHwbOMlj1TiZUpMgt
+	 mVcfVXMW+1D0ERJwXirP0N+QRTb0a+6D3R/d9ozpz5ACzkAOlaqAENtpW6zD0kxfX9aIw
+	 WnA5ZBn6Bg56m1c8wo5qmlBwQVmwfGm4zmDeXmsWr8mT9O+5FLdz1vcnlGPTPMQp+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056256;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6AKHEqfh3ChZT1Lqt/aKPbtghQCP7VKsYjNdPN7EQmw=;
-	b=4Y0XlW1hYLotsp0XRRSpC6t2gjvSWfc83ABy+oMdFRokdoJApAhC7u7jTTlu7uk5/yFI
-	 knFNcP6bdKZyCUXCNkcP2vMDM10ukqGIWwZWvnrE4GxDWVleYIOksuXeaVJxUOZLdxbOt
-	 w7KkLlFv2qIn1E7iUB2sF0u14jaqpGy778Iew+iInniz35G3fSKax3zNaOm7Tf9aGhTSH
-	 l6EHMbF/VxkvlvNdFI+Y+3g1BOQX6XbdG/xEA37OHxK6ZLTeeI66k8gGbRYVbzNPgxU8G
-	 /jsoRwyYZx8J7ehxjQ7deXDoazae1XgXJEZI9vgO+S+wEdvomtYNj9iBPVvqX3fcFmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056263;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=efmc/dzz1trM8GmVw3j2zraLXKwRFNz0duBOBRE3Yis=;
+	b=i51+tUzRK2+DhSt8fVS3yYMHPUWc+4g4LfnFTH1NHu83wuNkfoXVHPYyrxiVAVHBAAGp
+	 t3LF+f/Cfq0nvChvZqWfk1r8ZTIpuWt8btnv20jX38g9NObiivp+PHTZQ3nH7dRlvH7zN
+	 G0ZTGJE9K1Dscjlj9ZQYGrOFiHSctSzMA7uHXt2miDEifymNX65PudJH1z1zL2t2eb9Df
+	 gImwEoF7PNvGLei023bokklj1y0LntanDMFonnice99ekd4kYE0ZlQT9c5O+yhCwkPCVR
+	 HkiLXUdzU8UcUwmaLb0ZjvcqtqYIOeEtURw6eiLU9N/I0Zue17meMpLlRBiA2jR5B+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF6ulZ7r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481E5606A320;
-	Mon, 30 Nov 2026 16:30:56 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E105606A31C;
+	Mon, 30 Nov 2026 16:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E105606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JF6ulZ7r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DB91F00A2B;
-	Mon, 30 Nov 2026 16:30:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796056255;
-	bh=6AKHEqfh3ChZT1Lqt/aKPbtghQCP7VKsYjNdPN7EQmw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JF6ulZ7rN5CUwg/M2MxC8zHplBtFMAxoU+bmZNm532djpL79u1EnJESAYlv2gOwW9
-	 uQIudckySXr7or7Igp3+VUplvEbM8R/x+LQIdza08w8+O4QIs/8yqKo8v/b9ZmpXm5
-	 icYEmFcw+UQVvrxkrSRcCXtICDKSalNyr0FjMP0dL9HL3VjTeoW7piGnq4OvUQJkxs
-	 9wYtQBEh7IiBsaoYJcnir+iCK8waO58e2NVIeGTcijiUiTG6kMSUQz2/ztD5UCHecf
-	 BeaiM/DGqsFmG/AvWfkkAHkSjAkbKapr3TethVO+hAMSuruw7OrRUwCgCPNmrZtVbD
-	 Km/mPogjucY+w==
-Date: Mon, 30 Nov 2026 16:30:46 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, Willy Tarreau <w@1wt.eu>, Borislav Petkov <bp@alien8.de>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Leon Romanovsky <leon@kernel.org>, 
-	Mark Brown <broonie@kernel.org>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Marc Zyngier <maz@kernel.org>, Eric Dumazet <edumazet@google.com>, 
-	Hans de Goede <hansg@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
-	Jonathan Cameron <jic23@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Theodore Ts'o <tytso@mit.edu>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Subject: Re: [PATCH 1/2] docs: coding-assistants: ask for short changelogs
- and a cover letter
-Message-ID: <aw2ii6q7H51U75hU@gremlin>
-References: <awlR9pQUjodcLjZK@gremlin>
- <20261127133756.455469-1-sashal@kernel.org>
- <awmJ2c87NSDjtSwp@gremlin>
- <20261127143124.1039470-1-sashal@kernel.org>
- <33de19df-1729-4d1c-a6ce-e10e240e0c57@kernel.org>
- <20261127180325.2304501-1-sashal@kernel.org>
- <61b33977-7c05-4d30-9a78-8fc711bd95ef@kernel.org>
- <20261127182602.2521454-1-sashal@kernel.org>
- <iesgqewdy4dou4owj5lhgfq23jcydmvs32qdgil6cklt4br667@bfvlauc3jyen>
- <20261127232600.3012681-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 137931516;
+	Mon, 30 Nov 2026 08:30:59 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0309E3F7D8;
+	Mon, 30 Nov 2026 08:30:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796056261; bh=GWDjVxi9DQjwxv7A4B1l4VQ7wjB2wxKZtnPAD3X5Yzc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=skgNX5LtP8maIMUBwArBhHhmPngvE2Auxg96iym53/greHeEHWoxWnUPjHcdVgjOB
+	 LWwxsLuxW7gZpPTBTBsnKV8SWAcNXrmmb/zi+iirDpBg7A7Zh2pUu4cSj/itocpdZb
+	 Eh9OZxLS+ngLGiyO5QM+AA93E4VQtk/d+y6UBxxg=
+Message-ID: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
+Date: Mon, 30 Nov 2026 17:30:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,92 +53,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127232600.3012681-1-sashal@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
+ Allwinner A733
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: linux-serial@vger.kernel.org, gregkh@linuxfoundation.org,
+ jirislaby@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Conor Dooley <conor.dooley@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ ilpo.jarvinen@linux.intel.com, Enzo Adriano <enzo.adriano.code@gmail.com>
+References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+ <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+ <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com>
+ <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 06:26:00PM -0500, Sasha Levin wrote:
-> On Fri, Nov 27, 2026 at 02:30:23PM -0500, Liam R. Howlett wrote:
-> >Are you saying we need to invent a new placement because there was a
-> >dmesg wall of text with details buried in there that might have been
-> >overlooked?
-> >
-> >I don't think accepting a wall of text will solve that particular
-> >problem, but it is currently why more reviewers are quitting.
->
-> On Fri, Nov 27, 2026 at 11:08:51AM -0800, Andrew Morton wrote:
-> >I agree with everything Lorenzo has written!
-> >
-> >I dunno Sasha, everything here seems rather .... wordy.
->
-> It might not sound like it, but I agree with Lorenzo too.
+Hi,
 
-Err, no, you absolutely don't based on what you've said :)
+On 10/21/26 19:58, Vinicius Pedrosa wrote:
+> Hi Andre,
+> 
+> On Wed, 21 Oct 2026, Andre Przywara wrote:
+> 
+>> So if I understand correctly, this compatible is really there for the
+>> clock gating issue, right? As the DLF part is now somewhat correctly
+>> auto-detected?
+> 
+> Yes, the compatible is only for the clock issue (SKIP_SET_RATE). The
+> false DLF detection is handled generically by patch 2.
+> 
+>> Can you share what your termios test looks like? Because I assume this
+>> affects more Allwinner SoCs (the DLF change definitely does).
+>> Then we should add more compatible strings here. If there is a simple
+>> test, I am happy to run this on a bunch of boards, to give you a list.
+> 
+> I reduced the termios test to a small standalone reproducer and retested
+> it on the A733. While the serial console is continuously transmitting,
+> this program toggles CLOCAL and restores it:
 
->
-> 1. What we have right now isn't working. Look at all the complaints about AI
-> changelogs, and at Lorenzo having to drop reviewerships over it.
+Thanks for that, looks simple enough. Now I'd just be interested what's 
+your use case here? Are you driving something through the serial port 
+that needs some runtime adjustment? Because normally I'd expect the 
+serial setup to be done first, while no transfers occur, and then never 
+change later again?
 
-I didn't _have_ to do that, limited resources thing.
+Just want to assess the urgency of those fixes.
 
-And it's not commit messages, it's the _whole damn thing_.
+Once AI driven people stop spamming my inbox, I might find some time to 
+give this one a try on older boards.
 
-Idiot + LLM = nightmare.
+And for the records: the validity of this fix does not affect the 
+requirement to have a specific compatible string: we should do this anyway.
 
-Expert + LLM (usually) much better, as long as no koolaid drunk :)
+Cheers,
+Andre.
 
-A prompt change won't fix ANY of that.
+> 
+>      #include <fcntl.h>
+>      #include <stdio.h>
+>      #include <termios.h>
+>      #include <unistd.h>
+> 
+>      int main(int argc, char **argv)
+>      {
+>              const char *dev = argc > 1 ? argv[1] : "/dev/console";
+>              struct termios orig, changed;
+>              int fd = open(dev, O_RDWR | O_NOCTTY | O_NONBLOCK);
+> 
+>              if (fd < 0 || tcgetattr(fd, &orig)) {
+>                      perror(dev);
+>                      return 1;
+>              }
+> 
+>              changed = orig;
+>              changed.c_cflag ^= CLOCAL;
+> 
+>              if (tcsetattr(fd, TCSANOW, &changed) ||
+>                  tcsetattr(fd, TCSANOW, &orig)) {
+>                      perror("tcsetattr");
+>                      return 1;
+>              }
+> 
+>              return 0;
+>      }
+> 
+> I compile it with:
+> 
+>      cc -O2 -o clocal-toggle clocal-toggle.c
+> 
+> and run 300 iterations from a shell on the serial console, keeping the
+> console busy:
+> 
+>      dmesg -n 1
+>      (while :; do seq 1 1000; done) &
+>      gen=$!
+>      i=0
+>      while [ "$i" -lt 300 ]; do
+>              ./clocal-toggle || break
+>              i=$((i + 1))
+>      done
+>      kill $gen
+> 
+> CLOCAL doesn't change the framing, so the output should stay a clean
+> 1..1000 sequence. A bad run shows garbage characters and missing lines.
+> 
+> On the A733 I ran this test five times without SKIP_SET_RATE and all
+> five runs were corrupted. With the A733 compatible selecting
+> SKIP_SET_RATE, all five were clean.
+> 
+> Running the same test on your other Allwinner boards would be very
+> useful. I also have a small script that checks the capture, if that
+> helps.
 
-So you're conflating 2 things, I think.
 
-Commit messages again I think all we can reasonably achieve is to try to get
-them to generate less crap to have to shovel through.
+> 
+> Thanks,
+> Vinicius
 
->
-> 2. Trying to engineer a prompt that gets this right will be pretty complex.
-> There are per-subsystem differences, it's hard to find a good array of cases to
-> teach the AI to follow, and different models behave very differently and
-> produce different results.
-
-I said it elsewhere, but I think keeping it simple is the only way. But
-experimenting with what models ACTUALLY do with prompts is probably useful.
-
->
-> 3. Just prompting it to be more concise/less verbose/etc won't work either,
-> it's already way too subjective...
-
-I think this is just your view.
-
-I agree though that IMO it won't get them to generate _good_ commit msgs,
-nothing will actually (personal opinion).
-
-But you can get them to generate _less_ crap so _reduce_ my workload.
-
-(I also suspect you can probably _improve_ them with frontier models, they will
-still be crap but less crap, but an issue here is people use all sorts of
-models).
-
->
-> On top of that, even between subsystems we have different styles of writing
-> commit messages. There's no good or bad here, it's very much subjective, and
-> the AI acts like a toddler trying to copy everything we throw at it and
-> failing. Not only that, humans are not the greatest at writing commit messages
-> too, which doesn't help.
-
-I think this i missing the point really. It's a mass thing, all the
-per-subsystem stuff and what not is all niceties. We're so far from that.
-
-It's a _mass_ problem. There's far too much mass _to read_. Reduce it please.
-
->
-> I'm very open to suggestions here. There's no specific approach I think will
-> work best, but I very much believe that this is a problem we HAVE to solve.
-
-Again I feel you're conflating the general problem (idiots + LLMs) whose only
-solution IMO is ignoring, long-term [ with proper provisions for ensuring
-talented good faith newcomers can make it ], with the commit msg thing.
-
-Again I think the only reasonable approach is to reduce the volume.
-
---
-Cheers, Lorenzo
