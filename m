@@ -1,104 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063166;
-	b=Kl5EpyoGfXuCRTMg7nQIsiApIv6B/VfLXgzgah7gskJYu/1sMXVA5Q3XPp38wZFPcWnq
-	 AVq0kIEG2mdmBb/VSQOU7kEImr/3WJSOdGC1biJpyfAemGe0CbvEuZqvs71wncl1n4ZdS
-	 AzWhp6DsOE+ut1/wgYUSZCqH1jFsUxhGglLcJa+IBwB2TDa5P6Jmmm9i9PtvYERs/x+WP
-	 Iqjl88KL0RL7YzX08l12NgxIdUiB7So1ZpFcdWJmAbr5EuFKhgKmfXS7fWp/cNGXRu+Xd
-	 eDL/f4p7MUoTaqoeeiF5aQAuADarX2+JbkD7pEWFZu5LWsVamybYI+Q2IE44sSD2owQ==
+	t=1796063229;
+	b=rbpnAke4vyBImskQBlo0fpJbZLY43mbeZmne3ELXBO5VQPC2/rxdL6tm+p2P0ohcTn+A
+	 O1D2Q98YOMPpKv5DdsYOUustTt4Itlrcr9hrHVJ4940CicF9BVfaMjVXEjijxby0y2AY2
+	 SJ+fNf5uXMKV5lSRym+fK2a+WW445faoPz+rjzZl2MvV0SK/mZNkck/lkaL9JK1eqzw/I
+	 PL+z8dCudpwdva8+5zK22Es03n3pmsjRAEK9J8dnBqaEQ8IJb61bGbqihs78MjCZ6yLha
+	 9JGVXZjTrbekNVOdl7GvxQGCbcLAnrHc9U0SJ9d3TvEgoItox19UO7Xc+fRwvtEFBQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=6R6R6zekbe23E6uKZULVLeYcvWJKjGX9GiXxnkYTUvs=;
-	b=bUFOonuUUPclRqKbW88x/WvTIEJFgL1/+GyBT9mp7fzbct7Gb3JAyAmqKWTeUmb4TeHi
-	 K5HPr3XYN6ud/3ajU3h/meqQbbH5+E6HNoCmbUVTFdwXy2WZsEJunNZ3DbfLCBbMr1ISo
-	 Hfp17lnnnGpatMmSG3RHdnFrgMcNVDGcyj8Jr4ZYajWRq6Ua4oIcT4UqdJmycpGUqst3a
-	 B9oMCEkugQn0VSrG/7FBu1fQbotLoYud7ytU0q7YFufB1xBcP7wtkI69ICb8eTfCVlcFy
-	 X/wl/evDRpr1s8g1pdBGFdWm+bC5P7FN8gE25ITOBS/k4qpVdbhTSRJyJlG+izGrT4w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=S4vKhDuhbgs0WvJv7mAigCY+pIuY/3BFhoSVxHcgnMs=;
+	b=fVHYDb4wyqRCYzpQXZpersTUWm2gc1BnRsc5lq3BpaMkONUdF8rzEQrqT/THKiKH7H0J
+	 1qE1Q1KP3Wv7K6GcSiE0a8svbM8IMsvULd3YbxSkSSBaW7nU6Hm289Luc9gDgH3ugd5+y
+	 NpcYdHWl689Y7TY+cam5qfPYXeGkUCjcWCPOd05dkEGkB3epXmULdwqCBBg5kYU8lnmVT
+	 t6+Dr9MueK4G4t38IKngiEmgDyzFEhlFNp5ExBfJ+fLcV2H88krHa4Sk7w7do8RjLm8r7
+	 qNaSmZ5O+7lI41BiPzfTrRzvhyP3C2vs18aZAbEMVlbGWM8q4vRjy2wWERgfV83uMbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DjMXJwKB;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=openvz.org;
+	spf=pass smtp.mailfrom=openvz.org;
+	dkim=pass header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b="X/8JgMsd";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F5B606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F5B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54084606A330
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54084606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvz.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvz.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DjMXJwKB
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so105631195e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:26:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=X/8JgMsd
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4aa5833c263so10489257f8f.2
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:27:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796063164; x=1796667964; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6R6R6zekbe23E6uKZULVLeYcvWJKjGX9GiXxnkYTUvs=;
-        b=DjMXJwKBNa927azWb6ogpZ8L5T0/No9Ky5ARUvIqwVE/EzNIUduqQKpE+bR/SSaub6
-         CmSxKmNxbOIArZAJkqa9KUgoobLiTAigvxbzPd5/xaQ/aJ7adOgprY0SSduv4jMsGu//
-         YraKNgadbK3ypQtVL4uZLcJQFvlOMdALtKevxSZ2VuZlIKrixW/P64Fu4WohWuczvOPT
-         IBuGDob+0ExeKDLAlw09WioPWifx9p8Vou5rQ6C7t5LX8lfjndQ3biVmV23TKeM0Cdvd
-         V+VkJsuEZAN+Fn12RLjXwN4O2XMJGsoelfSdpzWzbuwzm1QGhNmt1TJxbKZujTSw2HME
-         wHgQ==
+        d=openvz.org; s=google; t=1796063228; x=1796668028; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S4vKhDuhbgs0WvJv7mAigCY+pIuY/3BFhoSVxHcgnMs=;
+        b=X/8JgMsdo2U1bNUC63Y1RxyIm+YJTLyYLevW0UMCtJvd6bQaZoPPbFnbuW3a6HG/p4
+         IRsVuJmSgI+TO8wgenMjO3Er7ZGfFqHr23SeI2gQFikO4+VMiSy6tE1dolCwdkEnMore
+         j8V92DDZv5NjdesptvnqPXXBLtyVyl+6mVaDwvkwv1C8qpvypy41JwzxFCa13Bjzoaot
+         QtwAU+IVBlM7DNmtCD9Xms4Ar1M0q9c2IhaC/O5QFaHwWsy5wLL86tu2M1J1tXPWKBnJ
+         bP56iybcVJ4mRkc/t9354b71ZlBU80S/ScBIIdqNGFTXq4vN4GRj9Xg9BHQb12KZd9nE
+         GSGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063164; x=1796667964;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6R6R6zekbe23E6uKZULVLeYcvWJKjGX9GiXxnkYTUvs=;
-        b=dJmvU3ICsC0LwSCPz7Y4GhM6Mn6jhpfo5x0AuKfyygA1bkHuLvRvVSRIVDvNIxVMU1
-         QybWfXRKxVyfMLuzNm7FpnvjezOVzSMct7C1UZH/CzjhMyAdcRsr/8EA90360pfFWIdj
-         1PQIA2mqJ9bc15N49utwVLZTczixiLdxwXWi6LWzQCuLd2y9VEXL5SGXD7Hxsj+EXlXZ
-         s7bZcw2yCBsqN+DEBFch6ItseqGK2Ubsoiv3Fk7nU5e7MmV56zSktT7+frk8J9UhZShj
-         ruCs709Bme2XDNvt5WVxMK6r+XVpFgWG1CSJOqOXvsepop54/4eJkoKp23SD18JtgJYX
-         qYFg==
-X-Forwarded-Encrypted: i=1; AL+hErHf/WdHJvF2JDlV8a8RasxD/ikqzPph5f7O99bfl876PoFYOSXcDeE9D68JzllR88BeOLZ33ywwuI91lX0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8zKqcf2FQpaA6NxNN8J6ThnBWBlRTEXOlA23bz8MQ/kUcTInIb
-	8rpdchoq4U8YFsg5seCtsfuDfMvkhYrfTQt65mCND/WlPok+FTf4YL6x
-X-Gm-Gg: AZFdTZen59thpsTdnODQABCmsA5jZRrQrc5kwuIi2m/2gnj391Jw3MJZd3hIvYXrP/j
-	/vUIh1uLbNhfJphWKDnM1n0STvJKpSsNA6Xq2mVSeWSJ4qwnKhmVbgZ4ajri/Op5BNuiS26qE7j
-	rElok5sS55D4R0W5v5IqVbd/G2yrR2f8jVFQfw2bm+un081bxZk1YYlJUQV68UlCrnvppWME+PR
-	eMuz6WEc73ldX/IXXtvDCh/VWT1qRURFAnmtB6Rq8tpqFOoWKiXLY8oJZ/OJYGUwG5VEKSY6h4C
-	48BasfYVvGBjHCMe48J8ZBDm5Iv7d5TJ37bcvweY15VeDdQehJxVmAuiWyTz/8go5L1qGV8tgW3
-	r9tWBKn/Gvr0J0lUgW99hQtmw1oKdzCBm8VCT4MdqqZF87XlE1K63SzSQRNS2jfX0bvmZIRjwQl
-	hSxh5kdWFGJktxEg0zZn+WRbY54jyrgEC8dxNBjPr6a4fjA0ziOSDauK8wGxIwoQGafZP/q8Vni
-	3lt+yYnb+wWXXAolGT15Cns9Zo0605RkVZwzM9yn+ytfkJuuYXWqwUFabKyKuWoLrW1uEkQmMe3
-	hj1nz2t+dFUfIUgc3mWvddyRel8+u8Eigl5++5ispORRLcEFRibf2Iz4IMhmFNIzDtNCZBSPhCp
-	YNFUX1NnHXqkGdswHLn4z6FE6tYSUESMnz1z83xd0XZv2mEU07z3jQj44l6uH226cJuwxN9Iejc
-	IdNgikhDG1zScq93wKS7QLpDGlJ/QBK/mGNQwLP5ag8kiux8qQbQA13qCUt5RfB7tLKTysHxOsE
-	LQEqCu6HRdBQun+Y4xtCWL9pqlNmJG3NITiC1q5VLzz8ICmqVYfsw==
-X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id 5b1f17b1804b1-4bb88938d38mr707215925e9.30.1796063164259;
-        Mon, 30 Nov 2026 10:26:04 -0800 (PST)
-Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm64685485f8f.30.2026.11.30.10.26.03
+        d=1e100.net; s=20260707; t=1796063228; x=1796668028;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S4vKhDuhbgs0WvJv7mAigCY+pIuY/3BFhoSVxHcgnMs=;
+        b=VxQ8adVDb6xvwFnx1LGdURvNNKAVJFZBewwqqc9sgv8YgjLgv6p7+Iita8hfOx38Le
+         Vra29vpttgrlaos8PnmWsVPnGx6JsfOZp8nN4RIE6fOMVotYLKZ/j0qopuvqI90wX71u
+         Yba2KWQOcnRIFIkgT40Uh3nl3qIVPt6hvLOfqUhxVgJdMLTvtWYgB7Mk79dn77H/qToZ
+         gNkDmcGkwze23EyuNEDg1gaVQasvDGrHL2ZrMnsRBjkRXcZB3Biblk8epGF9C+Jg+o+Y
+         lWNf5Ybdu3if2n/1ubI8SsMjlR6CxiAxW9/kV/IW99+UHLWxMYpojX8QPySBqlV8MfwD
+         VlMA==
+X-Forwarded-Encrypted: i=1; AL+hErEZ4cVgeVreksIEL/3H094fi3MSM3K8F4tUn3j5Cao+doRgFrh2BBSxKR6wV0rHdP+2TYekaPYOYviYly0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9z3HLfpgcV7w8aJtB9DNEC/T/lXMq4F+4oKxcuRuGE+sjjPqgC
+	2tlKPweE+PLREsZtztmZAKE99uR/69W5leeZq8lOrdDPrfEjDJK9AF0+UW4N9nQ6R+8=
+X-Gm-Gg: AZFdTZevmRCG3y20XlDz5jjuE2SXJY2kL71xv25xNtQm+aP7zSi+NCF3YtDoPtPlIlQ
+	AGn1GwKapJ+iryhHgohzvroLp6wYHY/Mzj0WMxd4CoObZexukcPzetzFvDGp02NSEXhE8ScBtib
+	Kz5B6pKALGUdziEVnpNCUsI6JWaPXNJnGr5cKKb79HovgYnAbvZ5p6WmmHsL6/QVV5DLX+NwSA4
+	NWqOWpIZYiq6MSMs4ac14d6svLBlbNQnkBbksLaNUybbE3PKD86Bk5yBtHM+KICkb6Gz/hkn8Wg
+	ODzLoCsupf/9JjUUU4xQIK+O6DlWfb+5K0TS0rg6EmQWWqNCbWv0nUdagfr3ZEo/122qcDD7C9B
+	gNuY2gwV9RAj49zS8cRpcU7ALj3bFgRlnN98iY4XVtiAQIxdncJ/oKXw00IBkuvfw1Ag7h4XTK2
+	gNzNERoOP7Qpkp0tSGfh0iKU7fYaUo2ffx7rbUsS5KkCkkiFLoH3mwos0lrkX5XdYZkFprupCM3
+	URZor8tD6qAHn9ltyXioWvBT01oUlZMr2xAXi19boVkp0Al90cJEe+9df2Rn04hUE63LgIsY47O
+	krBHmJTwjRnPmSj+hzI08Sbbdb0=
+X-Received: by 2002:a5d:65c8:0:b0:492:ac00:b3b7 with SMTP id ffacd0b85a97d-4abb2ecfbabmr54153575f8f.27.1796063227702;
+        Mon, 30 Nov 2026 10:27:07 -0800 (PST)
+Received: from artemis.sw.ru ([2a06:5b06:b600:300:5748:a9a4:9c41:84f3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm63908482f8f.7.2026.11.30.10.27.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:26:03 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Samuel Holland <samuel@sholland.org>, Jiawen Liu <1298662399@qq.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume
- failure
-Date: Mon, 30 Nov 2026 19:26:02 +0100
-Message-ID: <S2Q0E1SGRoeWU9AbICSpyA@gmail.com>
-In-Reply-To: <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
-References:
- <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
- <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
+        Mon, 30 Nov 2026 10:27:07 -0800 (PST)
+From: "Denis V. Lunev" <den@openvz.org>
+To: agk@redhat.com,
+	snitzer@kernel.org,
+	mpatocka@redhat.com,
+	dm-devel@lists.linux.dev
+Cc: bmarzins@redhat.com,
+	thornber@redhat.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	den@openvz.org
+Subject: [PATCH v3 1/3] dm persistent data: put back the reference a failed shadow dropped
+Date: Mon, 30 Nov 2026 19:27:01 +0100
+Message-ID: <20261130182704.2728591-2-den@openvz.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130182704.2728591-1-den@openvz.org>
+References: <20261130182704.2728591-1-den@openvz.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,76 +103,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Dne nedelja, 29. november 2026 ob 14:05:07 Srednjeevropski standardni =C4=
-=8Das je Jiawen Liu napisal(a):
-> sun4i_backend_layer_atomic_update() ignores a failed
-> sun4i_frontend_init() and still programs the frontend through MMIO. Now
-> that the runtime resume callback can report clock and reset failures,
-> stop the update before touching the frontend.
->=20
-> pm_runtime_get_sync() returns 1 when the device is already active, so
-> only a negative result is an error. On failure it retains the usage
-> reference, which the existing deferred-vblank path releases when the
-> plane is disabled.
->=20
-> Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
-> Signed-off-by: Jiawen Liu <1298662399@qq.com>
-> ---
->  drivers/gpu/drm/sun4i/sun4i_layer.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/=
-sun4i_layer.c
-> index cdfefbeee7b88..384e210d78503 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
-> @@ -84,11 +84,17 @@ static void sun4i_backend_layer_atomic_update(struct =
-drm_plane *plane,
->  	struct sun4i_layer *layer =3D plane_to_sun4i_layer(plane);
->  	struct sun4i_backend *backend =3D layer->backend;
->  	struct sun4i_frontend *frontend =3D backend->frontend;
-> +	int ret;
-> =20
->  	sun4i_backend_cleanup_layer(backend, layer->id);
-> =20
->  	if (layer_state->uses_frontend) {
-> -		sun4i_frontend_init(frontend);
-> +		ret =3D sun4i_frontend_init(frontend);
-> +		if (ret < 0) {
-> +			dev_err(frontend->dev, "failed to resume frontend: %d\n",
-> +				ret);
-> +			return;
-> +		}
+From: Denis V. Lunev <den@openvz.org>
 
-sun4i_backend_cleanup_layer() above has already cleared LAY_VDOEN, but
-returning here skips sun4i_backend_layer_enable(), so if the layer was
-enabled in the previous state it stays enabled and the backend starts
-fetching directly from whatever the layer framebuffer address registers
-still point at, which may be a buffer that's already been released.
-Please disable the layer explicitly on this path:
+__shadow_block() drops the original block's reference before it reads
+the block, and every error return after that leaves the caller pointing
+at a block the space map has given away. The block allocated for the
+copy is lost on those same paths.
 
-	sun4i_backend_layer_enable(backend, layer->id, false);
+metadata_ll_commit() shows what the dropped reference costs. It stores
+the new block in ll->bitmap_root only when the shadow succeeds, so a
+failed read leaves the space map's index root at a block whose count
+has already reached zero. Every commit after that shadows the same
+block, fails to decrement it, and fails:
 
-Also, atomic_update runs on every commit, and once runtime resume has
-failed, subsequent pm_runtime_get_sync() calls keep failing, so this
-will print on every frame. Please use dev_err_ratelimited() or
-dev_err_once().
+  device-mapper: space map common: unable to decrement block
+  device-mapper: era: metadata_commit: pre commit failed
 
-Side note, not for this patch: frontend runtime PM refcounting is
-unbalanced already (get on every update, put only once on disable), so
-the frontend never suspends once used. That deserves a separate fix.
+The metadata never recovers. dm-era reports "era Error" and fails the
+writes it was tracking, which takes the workload's filesystem
+read-only. A read of a metadata block can fail for a transient reason,
+and one failure is enough to get here.
 
-Best regards,
-Jernej
+Take the reference back where the shadow fails and release the copy's
+block, the way dm_tm_new_block() above already does.
 
->  		sun4i_frontend_update_coord(frontend, plane);
->  		sun4i_frontend_update_buffer(frontend, plane);
->  		sun4i_frontend_update_formats(frontend, plane,
->=20
+The decrement of the original stays where it was. Moving it past the
+copy would hold the copy's write lock across dm_sm_dec_block(), which
+starts by shadowing a bitmap block of its own and so takes two more
+locks, and the targets size their dm-bufio reserve for the peak
+without them: commit 490ae017f54e ("dm thin metadata:
+THIN_MAX_CONCURRENT_LOCKS should be 6") set thin's budget to exactly
+what rebalance3() reaches today.
 
+Fixes: 3241b1d3e0aa ("dm: add persistent data library")
+Cc: stable@vger.kernel.org
+Signed-off-by: Denis V. Lunev <den@openvz.org>
+---
+ drivers/md/persistent-data/dm-transaction-manager.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-
+diff --git a/drivers/md/persistent-data/dm-transaction-manager.c b/drivers/md/persistent-data/dm-transaction-manager.c
+index 7401add01d12..90d0a95d940c 100644
+--- a/drivers/md/persistent-data/dm-transaction-manager.c
++++ b/drivers/md/persistent-data/dm-transaction-manager.c
+@@ -299,11 +299,11 @@ static int __shadow_block(struct dm_transaction_manager *tm, dm_block_t orig,
+ 
+ 	r = dm_sm_dec_block(tm->sm, orig);
+ 	if (r < 0)
+-		return r;
++		goto out_free_new;
+ 
+ 	r = dm_bm_read_lock(tm->bm, orig, v, &orig_block);
+ 	if (r < 0)
+-		return r;
++		goto out_inc_orig;
+ 
+ 	/*
+ 	 * It would be tempting to use dm_bm_unlock_move here, but some
+@@ -315,13 +315,20 @@ static int __shadow_block(struct dm_transaction_manager *tm, dm_block_t orig,
+ 	r = dm_bm_write_lock_zero(tm->bm, new, v, result);
+ 	if (r) {
+ 		dm_bm_unlock(orig_block);
+-		return r;
++		goto out_inc_orig;
+ 	}
+ 
+ 	memcpy(dm_block_data(*result), dm_block_data(orig_block),
+ 	       dm_bm_block_size(tm->bm));
+ 
+ 	dm_bm_unlock(orig_block);
++	return 0;
++
++out_inc_orig:
++	/* The caller goes on using orig when the shadow fails. */
++	dm_sm_inc_block(tm->sm, orig);
++out_free_new:
++	dm_sm_dec_block(tm->sm, new);
+ 	return r;
+ }
+ 
+-- 
+2.55.0
 
