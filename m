@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010632;
-	b=FDeLugLFw1N5CL8rB0PpSNXPM2fC4GSKrYcVnJyyBBSHYwZLMQIwxAN1RsIrR9yLVJGE
-	 njR5pqFJVg8XKr7eofZNl15Kx6UR+kSQjW9ty6mZLBJxUFAjprFDXmJE/vI5Ffc7pq3QO
-	 R7m0wbhqEhjyOlBGjuWpO0O9FlK7uFR4caX5MF6hnov6AjSy+dvDvEhqHFvLyaLP+J7MM
-	 CO+LEupIOei3HHw1jCK6VxDmmEsFBSpFO33q11RJY6xKZNQ282VkAe04NsxcmuJivzQ8V
-	 eHgoAO8cpzR9PtB3V3LdMp0T6DsB4h5VKmn2jmK1QIPSVgdS8eMQhwoVBSqTq+CLHtQ==
+	t=1796010641;
+	b=j1NMRmzR0LMrO7hzboEBbPc7K8408XliH8lLWDsbD657zn+2VOC5520I7fKPOrVNhym+
+	 Gu5H1klHiNA4Dy9HN0V3+lWalx1cvTN4A3PTUaAigcd67/sAt0YBGdZtGWG8lZ5k3qJU5
+	 gRzIxQ004yNY58Y4Qtp2GZ5JGQZlhikMOpT4vEkdhi9PvJqClRyJyEkeZgrL2SXyU2iAe
+	 7I0A5I+6//lkZGEtPurl8jl9UWGsVeRBwGZTWd1PSsNyRk8g2lB6Fx1b6sf5ffYOciVli
+	 efgNXbZmm6LewbmDPfFXCXYzJZvrVFD63Qux0pGTy/ZPGbc5QzZ8BLa/sjaFV2qT7nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010641;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=YRT6JwYXTmnF4vOEcVQDh4BMUne4mgpJsLa6Xla3pBA=;
-	b=FEIvZxr915Nja3vkSZXFGTg6hTP55IEd6faXSW1offbfCEkvOC/UBqlyoqDzWypXASPk
-	 7h/hop6+wd65XKZpz1jk4cm1KggxIy9Gx8LAkHPsbL5LGmGbqgylYJdwqQRJwvZ4RZe+l
-	 VlZUl7pLexDcyLR15pJ2ecvnI8wGQDREhRwN0po9z4zy+rskwtAgTw0N9rXi8SLNmWI5L
-	 irFDvphRvXOgK8Uuhluc3+N6fpZkQL6abbVb/sNxaG0RVv5PIns15YvaR5LK3GZgLpcJ4
-	 NOEU33HKHc0DN8nq3KSyOcglNNk6HwCxk+IPhsicLvObcgJY7RsR2w5JQXG4CpIHrWQ==
+	bh=eukuLsdFjfJYDCtS2GXKAXiHi1dvoa5qIBsesPcCOZg=;
+	b=ejBBsCmbAqwdhYIQ3Bndy6P8GAftn8h0hIxpIQuKZzUAQw0X0Fu49lRIeFnN+lnCHpnJ
+	 4sWTybnjY3PzZDFo+/t+3k7qGc5Z/gfvczwPeTxJVUuVbdT4PF9z+at8FzQwS5T7nUujt
+	 12E95Uh5xF5SthOddM6wkZx3c+ihCka3WVtVl6BHqVo2UXZrlkjdjS87KVtjW7752q2rk
+	 QIq/AXrL4HkqF/v5UGDw9zSQYbl61QuEA9YJ5jEBe3ggNoR7evpDXw21FDlnQI3huPhkb
+	 S7eB8nevIUu6Uj//c0+7+tqAcOPxdvuKWqOLC9bEYQP8dlHixya9GVEoX+VBhQ0kXhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcvzBORo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBfHnSb7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65392606A335;
-	Mon, 30 Nov 2026 03:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75221606A68B;
+	Mon, 30 Nov 2026 03:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BcvzBORo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EFB11F0092C;
-	Mon, 30 Nov 2026 03:50:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CBfHnSb7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D0C1F00919;
+	Mon, 30 Nov 2026 03:50:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010632;
-	bh=YRT6JwYXTmnF4vOEcVQDh4BMUne4mgpJsLa6Xla3pBA=;
+	s=k20260515; t=1796010641;
+	bh=eukuLsdFjfJYDCtS2GXKAXiHi1dvoa5qIBsesPcCOZg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=BcvzBORoq37AkvfTKmx/NfEFgfaiMWJBHC5GmzvMjt20yKzYoKKEv6xhBlWviIIeB
-	 l5mv82n1djTsjeM7dS31tA70AoKmhe6ptbDHqZEUGV9OfMiLgbk6BJj9wxiVku4xeP
-	 uD5inJ+MrxDBzSz1K8rKKnUCr24GiSCrcXrQJKExHeRqLjbvyzIZjt3OfQPKHmcNke
-	 Y5Tmr5W11uR9E6arjPfcAaTbDzq7leXv+LnAa8m6XUNWikelps0Kuz6apKj1k7sxkS
-	 aTwoTRmo5yuzIxHTGdqZln0QmjvizaRQypshF3lVTfFwIeFlDvOmSTEGH8QriD8cT7
-	 aih1gKhKo4ecw==
+	b=CBfHnSb7Bniibp44IemJBwO7UrO3vkIkTYuG8BbTo4exapuTPaEZ8BiaLfDuXN5X3
+	 m0rYf5hNYk6dzlexR+UuCJrnG0zNaXghKqXc6JxBWvNorfgRJjIw31Mtso/ZQ0hcsp
+	 8J/A8aGO3pUWxvMTszeNVoM2vKIUvkAr8chw5H1u5TZgMI4rBd2JCEdzBcC4/MzNqj
+	 4kaU/n/lcQHRLQguaD4vw38ZWuApPC/F9uj9dppduiTzQG9BHROZYUF3eee8HcKGdo
+	 EEA+O/DcqWO851MgBwaZ4EwYJvKUg0w+XW8dGrlnyUMC28GyIQo4JB+sv0O26vR4Ek
+	 PH33/DLkZ161g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346CF392EA7F;
-	Mon, 30 Nov 2026 03:50:32 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34667392EA7F;
+	Mon, 30 Nov 2026 03:50:41 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,48 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v7 0/4] net: mdio: Clause 45 support for
- mdio-bcm-unimac
+Subject: Re: [PATCH net-next v4 0/1] bonding: keep non-Ethernet slaves out of
+ 802.3ad bonds
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179601063074.3033121.8819840161664322981.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:30 +0000
-References: <20261124185820.3954716-1-florian.fainelli@broadcom.com>
-In-Reply-To: <20261124185820.3954716-1-florian.fainelli@broadcom.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: netdev@vger.kernel.org, opendmb@gmail.com, nb@tipi-net.de,
- bcm-kernel-feedback-list@broadcom.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org,
- kudzo51@gmail.com
+ <179601063974.3033121.11029098632520014208.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 03:50:39 +0000
+References: <179549697473.218888.8044828119056769556@gmail.com>
+In-Reply-To: <179549697473.218888.8044828119056769556@gmail.com>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+Cc: netdev@vger.kernel.org, jv@jvosburgh.net, hangbin.liu@linux.dev,
+ razor@blackwall.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
-This series was applied to netdev/net-next.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 24 Nov 2026 10:58:16 -0800 you wrote:
-> This patch series adds support for Clause 45 MDIO operations within the
-> mdio-bcm-unimac driver. The series breaks things up in this way:
+On Tue, 24 Nov 2026 14:13:02 +0900 you wrote:
+> bond_open() adds the 8-byte lacpdu_mcast_addr to every slave of an
+> 802.3ad bond, so a slave whose addr_len is 16, such as an ip6tnl device,
+> makes dev_mc_add() read past it. The patch rejects such a slave at
+> enslave time in every case and stops a slave of an 802.3ad bond from
+> changing its type afterwards.
 > 
-> - make the C45 bus scan done by the MDIO core carry on when nothing
->   answers at an address, as the C22 scan already does
-> - scope the existing defines to make it clear what is C22 vs. C45
->   specific
-> - rework the polling completion loop to be a tighter loop
-> - add support for clause 45 operations
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v7,1/4] net: phy: Map C45 probe read errors to -ENODEV during bus scan
-    https://git.kernel.org/netdev/net-next/c/f333eb1ccd33
-  - [net-next,v7,2/4] net: mdio: mdio-bcm-unimac: Define MDIO_OP_SHIFT
-    https://git.kernel.org/netdev/net-next/c/b2543f9172f7
-  - [net-next,v7,3/4] net: mdio: mdio-bcm-unimac: Poll for completion at 1us granularity
-    https://git.kernel.org/netdev/net-next/c/583ab4717d9b
-  - [net-next,v7,4/4] net: mdio: mdio-bcm-unimac: Add Clause 45 support
-    https://git.kernel.org/netdev/net-next/c/c4c3f8251bb9
+  - [net-next,v4,1/1] bonding: keep non-Ethernet slaves out of 802.3ad bonds
+    https://git.kernel.org/netdev/net-next/c/c1e33e4b3afa
 
 You are awesome, thank you!
 -- 
