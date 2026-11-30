@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796062295;
-	b=KaZbHhpufOnSwQHlJWT3go6FRtLb/+531RcmgqxTwc3EXNh6KNDKHcGKiqYgWeqKlinQ
-	 0i3BsYsuo1/gpBueDza5YTfYl+RwfbWXSNaA/0CprCulIUNirP3FY46pq75siCMMUox8f
-	 ZxvvbVKa2LIGtwokaNYpihAlehdAnRUFxXbk8y0wEz/N6XLOR/7MEvfeEP6vL5KbJm7gj
-	 PN9Ttqx8zmemazQWoc/6pUmznabZdRQmmTO+UejGdHba7xSBEQR6k6+7qdnaXXq3+2e6p
-	 SKto/lvtpEFUej/GwH0+JhrTZ8Zo6pChp356JSL4ntQ1PDYn11O7Zm+uWGQPg4t4Sww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062295;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=dQQeSpw77lAWDv63EmTmjSAuudo9MgwHbuew/51aL+0=;
-	b=ScRibBn4TOxg8heVhkExmlrxpexsTcn6mW5CmwY6gHkTr4yu7e5udeXzWYepEuyZnFRK
-	 jDslYY6xdkgmDABbLlLfBn92GfHn0u31oFnT5fgYpBwp4Qm9rAK168/dHZ1+wihImOro7
-	 WO726LwB0NvYa3chzbdBtPZVHCxYVuD7C6tltR1q8boL3SgQbGfXSdS1R/PT1FY1Jehir
-	 CdOfWwAKBVyff7J2z+fx/KEMuoo9Vjetz1FFxFKX4jMs611YCqp0JN+U4q43mSVHDh86E
-	 S0SF0zLCfjoDqyvagmoFd3bxJywmcsil6+2PDWxUSa4vkXAYw6ArBKsdXtmtHz5VX4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Jdm8DE0Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796062303;
+	b=mA9g4P03UyB/5DvxrSzdseizqIxTOzeRWC6hTgplr8ksJM8YozhJEmj9RKXquqRbSlFQ
+	 gyB3cInO9vjt7KtrSXcicBxow0xlINt5RW2CLERYtAVh5sxJFsT1Cs0bh5smNljXHuUax
+	 Hxw44xs1gRjj3dmJRsnu1Q7VQX0p5BQHtY+k9W0eN3EzFA77YtfB6zY9uGLPLUOEm3LYw
+	 EN9Ze61erQvMZ0mWJhSBX9pV4Hq320BEwiAsQghhUG35WvD0tV7ypQdiW7SLp8CGSzy+2
+	 SqsiS3rHzRcqw07RxsvoQrCPENXjJBCjc1xGvO9r7M9NI54vPRRF8QVpyNqm0oDhAXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062303;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=cX0cK3QDdNbjukTAAoGnZ252cv88j4T0zP9IQcz950s=;
+	b=qX8Frbl0IDnHXcvGwy/Koow2cm3umeJ1HC7xuHSZdppV4ROB+4AkgI2JIeJfZ7YgvoAl
+	 erSBOXjaAlwzdg3r8i41U5vmxo8Ez7ks3W4S9sVVqNG535gg7QDAJSyY/fVQbrYVveBFD
+	 eyBK4HkJ6Zst/3xzbheylZDjZ1uSSGH1WdOO4+dUPNrhLd9ME2lWyl67K6RT9rw76SInB
+	 LG4b+uHkxW2G9yMfHARd0Di8P1aQOkn44g9YxoKMNNHvchbBrfSpnz9Hr8Dlw5AQI8VYP
+	 7aR5aDfHmXTF/vcIOohniaxDTGYuC/UatXGHtWibnr5kHkF1KP/2Xwdu7hUJYGcykUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED30606A31C;
-	Mon, 30 Nov 2026 18:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ED30606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Jdm8DE0Z
-ARC-Seal: i=1; a=rsa-sha256; t=1796062268; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NkFvHGyBDLasOynqtdGy7bLzp1UF0/RUbggP3Nt9+vGmw/3bTzuDcY+X4wQy3RQPTPVuYPltyTtkTURNgsDoSWgRw0ureG1VV5Mw86bIQDztAeNm1VmQ3tS5/V6rIEz5RWcjEGwA8AILemEsIaMHk1HLp3FMrswVRu2TqrbKvQA=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796062268; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=dQQeSpw77lAWDv63EmTmjSAuudo9MgwHbuew/51aL+0=; 
-	b=X8/eb3LQpxaePPVhjAmp58d3hV8fRAGuJdCNphBGG/TYI6gzyyARSoHMYGJYP9wtDvuAu3fcMEyxNJjlnby0sLhEUDu+LwVKCmGEREkydl75dKA3x53Oqq4bqS5KVpESAP24O0ktlWZBzZ4HFOmY4wFHSTt/JHm0ZAFWMiIFh+4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Jdm8DE0ZRlBvqfce7IDRaBC6Zq/N37YRsdcU4Ou/zjyRYZREEUrc4aC5Sol2ASvmtGxSA8pES3yghj1OPYgzLVq7F3el26eIWty8KIxb05gufq60xFYa7btMtLgrBcDhXkIsGLqBeu+GAtETz43hYurDN8pdCE2FK6stvFnoeqA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=dQQeSpw77lAWDv63EmTmjSAuudo9MgwHbuew/51aL+0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17960622660291012.8829855618134;
-	Mon, 30 Nov 2026 10:11:06 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id DCE25180BA6; Mon, 30 Nov 2026 19:11:01 +0100 (CET)
-Date: Mon, 30 Nov 2026 19:11:01 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, bifangknt@qq.com, 
-	nicokessler@icloud.com, linux-pm@vger.kernel.org, wse@tuxedocomputers.com
-Subject: Re: [PATCH v2 2/9] power: supply: Enable struct power_supply_ext to
- be construct dynamically
-Message-ID: <aw28F0OO4vtsDZzM@venus>
-References: <20261110165318.631010-1-W_Armin@gmx.de>
- <20261110165318.631010-3-W_Armin@gmx.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAF4606A32F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAF4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86320da67fdso11910630a34.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:11:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796062302; x=1796667102;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=cX0cK3QDdNbjukTAAoGnZ252cv88j4T0zP9IQcz950s=;
+        b=ofMLZ4J5lHNHhNxmG6igTatEzN/PdSkl0eROFHkTfayIoW189JGw3rVO+gEolEv4ax
+         Uhjp25XAwpK1O9x7TlAxUty2KGhfdfXkRDRftlLQ/lE4wLKMahZlI1AXJt0gWBofqemm
+         eBuckHcF4Pn03T6LBr5Xysos53siII+H6yNPwaxoVMor6u/ICZOjnKD8RJ+gKHiCuxWz
+         08S1Ao791oIyZV04KvvsWIlS0eB8C+lMY5x0HCjyQEFRjCHAbAkB+Urc3VfPzq8oRY/N
+         3sEqfFHQZTk/PclqV+MXXS1/MXkSDDPd4XpTTdXxECpS7r7VyDCEt1qmfTNAcZFd0pNg
+         HWrQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2kgeSNMFdyx4iyZxR/GNB2WbkimtgxSTkrDeHS/ELjBvL0hfFiB6oIKt0n2vyE6seHMMDw+GmWUVxU4M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2Q+HTRs2bvsDx5uDfIupB4oErzto/fJLqn5OYdhIFWpywNIf/
+	b7LezxF0kobCeJ/+j0+0CCDT8GoxVgsHddWZ649NECklKQZlE0epeMeIztCZThf9gW12xQjl0h4
+	BIfKb/MTB2aMxyD2wPMnIKcIe+2Tgi7VHPv0jgcz6W06svfPpYFvqu38Y0e8=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,82 +58,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="p3dq5uwwowzt43v4"
-Content-Disposition: inline
-In-Reply-To: <20261110165318.631010-3-W_Armin@gmx.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.42.99
-X-ZohoMailClient: External
+X-Received: by 2002:a05:6808:199b:b0:4f9:bc36:fc5d with SMTP id
+ 5614622812f47-57a0ab2f5eemr39891828b6e.35.1796062302017; Mon, 30 Nov 2026
+ 10:11:42 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:11:41 -0800
+In-Reply-To: <20261130180937.506544-1-deaner92@yahoo.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0dbc5d.8ccee5ca.1045fd.02ef.GAE@google.com>
+Subject: Re: [syzbot] [bluetooth?] WARNING in hci_conn_timeout (2)
+From: syzbot <syzbot+fc4b5b2477d4ca272907@syzkaller.appspotmail.com>
+To: deaner92@yahoo.com
+Cc: deaner92@yahoo.com, syzkaller-bugs@googlegroups.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git master
 
---p3dq5uwwowzt43v4
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2 2/9] power: supply: Enable struct power_supply_ext to
- be construct dynamically
-MIME-Version: 1.0
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
 
-Hi,
-
-On Tue, Nov 10, 2026 at 05:50:03PM +0100, Armin Wolf wrote:
-> Providers of power supply extensions currently cannot construct them
-> dynamically because the pointer to the name string is declared as
-> being const, even when the remaining members of
-> struct power_supply_ext are not declared as being const.
->=20
-> Remove this pointless restriction to allow providers to dynamically
-> construct power supply extensions.
->=20
-> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
-> ---
-
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-
-Greetings,
-
--- Sebastian
-
->  include/linux/power_supply.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
-> index 73bcb127d0fc..a0cabc139298 100644
-> --- a/include/linux/power_supply.h
-> +++ b/include/linux/power_supply.h
-> @@ -318,7 +318,7 @@ struct power_supply_desc {
->  };
-> =20
->  struct power_supply_ext {
-> -	const char *const name;
-> +	const char *name;
->  	u8 charge_behaviours;
->  	u32 charge_types;
->  	const enum power_supply_property *properties;
-> --=20
-> 2.56.0
->=20
->=20
-
---p3dq5uwwowzt43v4
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsNvDUACgkQ2O7X88g7
-+povgxAAoZhCd5OirFbXpXRvyhEIdmCPKHlC2FCOB47R3JiXaZ6Zmof8FkREL3Ro
-0sfZy5VhYs8ve2qkPd5GkvZdpX0GkEpA+lEthCFlSJs0jbCR18QzgrBP8WlVcwf2
-5wGME74wsrStbiMf2yQdJ6yXcq8xNVKygpMf0Xsxn1oLxMENZqX1J847eOJI4FFP
-niJzxjYF5y16y/8Fu2aJlMz0+bFGe3qmXdbcvm9dckMxdIzz6PEN7FSFH5kJEXIW
-NnHxv+AQtndIidl0TQw/iaxXtuQXS0b7gqhPfLe3Es/jAr4qK1JyyBBdiRQWHcUz
-+BVnitlHPAaDVb1TM2ohjNHyp/hRJP2cVwjAMbZvFQjRmJN0FRAQzWkq2c8I7x2h
-4tIyijwsYF0EarQ72oSQEnhPD2YJ7EdFYQxrRlaH0YKQwDDQld5Fbo2+n55bPSvJ
-6vK9y9YhrVjqK1T/fyhEXcc+krNQjYPyPzzL5HI9YJCR5xj5cflVa/w54qvvM/Qg
-6HtZ4EGejOIaUWdBP/Rc5Q8jy+IJKqkVXoGXDUwyC0x+7NvkU6QS8RQL6vhAff5w
-W3j7KsUvCU0fN/Cc4aZtdaECxvbslWSJ50IGUPCSZFKQ276PT+/4Ty9YDxKkjNQw
-e303PWUoVR0AC3pL7ImLcS9BObycTirgMmoficBy/m2fR9DnQs8=
-=NIHv
------END PGP SIGNATURE-----
-
---p3dq5uwwowzt43v4--
+>
+> diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+> index 419a7e6..11ea358 100644
+> --- a/net/bluetooth/hci_event.c
+> +++ b/net/bluetooth/hci_event.c
+> @@ -3682,6 +3682,17 @@ static void hci_auth_complete_evt(struct hci_dev *hdev, void *data,
+>  	if (!conn)
+>  		goto unlock;
+>  
+> +	/* Authentication Complete is only defined for BR/EDR links. An LE
+> +	 * link in BT_CONFIG has not taken the reference that the BT_CONFIG
+> +	 * branch below drops, so letting a misbehaving controller report it
+> +	 * for an LE handle makes conn->refcnt go negative.
+> +	 */
+> +	if (conn->type != ACL_LINK) {
+> +		bt_dev_err_ratelimited(hdev, "Ignoring Authentication Complete for non-ACL handle 0x%4.4x",
+> +				       __le16_to_cpu(ev->handle));
+> +		goto unlock;
+> +	}
+> +
+>  	if (!ev->status) {
+>  		clear_bit(HCI_CONN_AUTH_FAILURE, conn->flags);
+>  		set_bit(HCI_CONN_AUTH, conn->flags);
