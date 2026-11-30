@@ -1,48 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796003946;
-	b=p+oi01abTc9oDIhENWMysIljKG66Bq5u0YoR+hJ6Jh8aEqn9qs54b0pCCXhSu8MNpn5F
-	 ydXRRbKKLeTpjcHYazlGQJUr7PNRaj//kj5u3cEZjoBmg71vTslz4W2/FtlpG1LT5WbMP
-	 dIFF2BSmtaKBSY+eL13qH8MMPZY2n9QLlykiFrCzhNzuV3y3y4JAVciWACExZsFJpMCmY
-	 Wb/Ynp3B7T/MXthFi+CB9oESDsLnYzXCzHsygj/uzT8Ki/ceVTD+vFtFuqu6njPF+fd0x
-	 NsmyzvKUd4DF4iswapp8QooyDUgqnkq/D6KmFfO8eL4o//VlNtau+R5gfewO0aT4DkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003946;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=XyplFIzA94Ok6ECcxbxmFic3ugq7HUE84GG07IuddnI=;
-	b=JfLIi1mvsZcIzZE+aug4WoZP92NRhJiXQ+MScBHJl79Ck4vIuzQh7WMVmkANN8ukgEcN
-	 s7DvOPodTJFqScKAQhyojgfXhj7uAQoygjCuv+4iWZtGO4tuKT/oDtrTE0U/e5bFOxfmO
-	 3l2qWwlUW00uK43o8TJwNHllEbn3wFRlCHzXBG98I5jXcS1DZJQU2xV+z2RdNwO0jE50F
-	 V+6xxgNDi1iL6LcsEBKFdZtabnLsetFYuQwJiciJQg8GLM+YZFm9X0EMAFR2vth9C112q
-	 Ka/AMftEy3MxEAVjw+pYe29TOHemGKUdMjtTV0qclXT3bMSfoADcO/ZHk25P5d3tLsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjixdFnH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.109
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796004022;
+	b=jvffbgE64m+VHXAQJcVPo92I3oSabYdjJZ/TTrJ6dNM6KYgRMV7JD5YzcRl4eiwuf5Oa
+	 NvbSJC+0CCVN4Pk0ZKtR8yoWdi1z7LltKIrK5ltLf3gc9yZtuOq5lo682XKyzU5wzVD3j
+	 D9ReUxM5OfoEjfjAgVuuSx5vnkyOZ1u+9zyeAYeFToFz44bZr3mho/mgRsSVRLdD2zbaF
+	 f+jPf8rBca8VBDnhBuz8vt1QNf6QVazEpTYjH/0Cl6DDDnS93NLF6dHsvqQy9BWFTO2lX
+	 UPDe3Jxfk516N2VDuvJPctmeqTeOsSJk4i/u/+GW8IWH3ydjCeQrM2bxrx1Y27yp8Sw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004022;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2dhhtxJhBlQx8wE3c+YvQnKcApqwQbph3c61DCz64ak=;
+	b=sLP7WbTrdEn0tjJqK3m7QBioyaZGpbo69ISUkW6rJa0Xtdj02v85IqS5HMXMj/2V1Ker
+	 BMfghvQ4/Gkfjq0lhv2R7AtN6sSgfoNyd8buD6QyFoT0pJQa+oPB63132WBdjd/kC8HYG
+	 mIYnaIiPPPOD8oJuw/Y7BxJyPOb4L4OzKu1vTjf12XokkMbWaUZa4bM7CjC4AWDZrfRwp
+	 PSqCMq3qBNLvnpK+YiwlN6GyEVYhwCQxAuJ+uzFaB7IatqtQsJgBrX65D+jWm9oj7iXpk
+	 XU2VGRwyHGCoKLvGpVm/Wv4OsZVsEUOBu3JzuVOFENLGGqRmG45cqaOVLoBDNPcN0ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Bk9R1MJ6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.109
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023109.outbound.protection.outlook.com [52.101.127.109])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C8F2606A31C;
-	Mon, 30 Nov 2026 01:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72649606A31C;
+	Mon, 30 Nov 2026 02:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72649606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjixdFnH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C84531F00896;
-	Mon, 30 Nov 2026 01:59:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796003945;
-	bh=XyplFIzA94Ok6ECcxbxmFic3ugq7HUE84GG07IuddnI=;
-	h=From:Date:Subject:To:Cc;
-	b=BjixdFnHcdPgj5fQBYGDkOBxsiArSUMjmKDrUB8tmVZX7sarVTihyAwcN73vKkCDs
-	 IPQJR6L1D4tUPvbDdjrPF6VXy3UYvpPBO9F9DtlqOVuBjyHDZTeWJKOomOWdmEM75H
-	 4K3JySmaOD1qBMmqRMpW9RuVTHKudn30jCEZHGbhMml1pEZma2iYu/iwBW1y6NxDYW
-	 Ptl20rjDWQi4yhvAFt4tkAaeQQZCe+YTHpGQ8iShNMWFbg+7W6j19QHi8YPpMUfihb
-	 xo8FkxGgis0saQ97EqKwqyUrAlv+SbjmmEcA5QokBrc3kYSzNBP6OVUQZNhaCZWzxx
-	 yf4yJIoYpt3Bw==
-From: "GUO Ren (XuanTie)" <guoren@kernel.org>
-Date: Mon, 30 Nov 2026 01:58:35 +0000
-Subject: [PATCH v8] riscv: errata: Add C-SKY ERRATA WRITE_ONCE fixup
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Bk9R1MJ6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jyO8MZHq5qBskusBbwMsv8LMG89mAvOTGGK8Oplih25ncHeA+9liN3sEKAWgZ3tb2xG/coHer0fdvtBLXmwjNVPzC3dGjlghMqLWLWd/5XlRNAr8bUdnQ9mekfdxp2U32C8QIsSPcJqeNucfz5mVaClV3BLUfbtQah/Zh89VnUIsYa0iSiouQodUYhv4vvzIK0bANtSf5GkorPaUmf24TwqqIQP8BpB2spUsvSBeiuexsn7zHB7wp/G7ZdShaogVC0zTWODVL5BEpo7pP8GdZGnIX8rRd+FWbg+6CIJgIZTqSjqcO3Ve8oPHpFK4DSIXf2L0EpV79ka2wJ/6LttBKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2dhhtxJhBlQx8wE3c+YvQnKcApqwQbph3c61DCz64ak=;
+ b=TwLCF3MjkoktuZElrGvu7JFuBpaeXQnOTqTacQWcHJ3mltjqXklRV/+uHp6CO8F0CFM6aLBJZ9u1zOwb9t7k2tSpNriqQk/JFdMOppz6eK6PqlWB0ZcUll8xB+5fQLmqgNQBz6Ogu2n5cxY4g5u1WpuuZAnO1h7uG6OKlxOwrePnbbmoLQoH+8SDw5LK+mG303CNAa3v1jzxDOOHiNjA4nCzte5erLrZ4BuHUSv7bvFZSGMbTfsHDlPDcdkKPgvuQaEpcupmcbhCCpjFKSOsXQYk8/3F4cdy2OsTA/o2loEQXNnFkJqi9XVkiPh4ipks5O2ixnya7kdtOTwskOyWlA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2dhhtxJhBlQx8wE3c+YvQnKcApqwQbph3c61DCz64ak=;
+ b=Bk9R1MJ6pVcMJ4IHBYJpRB2Pv7FxVEkPujJmU8QbEzY600f1bGgVSBQ4BxMWrxCZ8RW8kMBag/G8ToO+4hrszeSV6yC2Sx4Tpy8NrbQfgX+A2oRds63+DTBz/c7XlDnY0yw9jflMuEMadjvczJBpSnSZUKt+CVv52GmLJMusjejmXOwfD1+S24a83j04mrE9/av3yU15cJDyUS+yosiTvvvobntyCjOB/g6tcvbXifQeXseFp790d6sDFdasTXTfALJGaiyBs7cMiAge/e0VhXp8Jpnk3cQUwYC/v0A8xLPf9Pz974Ej4zlgEwWqn4JRLqqwtDkVD0dlVG9Nfa5J2w==
+Received: from TYNPR03MB10226.apcprd03.prod.outlook.com
+ (2603:1096:405:3c1::21) by SEYPR03MB6507.apcprd03.prod.outlook.com with HTTP
+ via P2P; Mon, 30 Nov 2026 02:00:15 +0000
+Received: from TYNPR03MB10226.apcprd03.prod.outlook.com
+ ([fe80::ff5:e524:cf10:5d7]) by TYNPR03MB10226.apcprd03.prod.outlook.com
+ ([fe80::ff5:e524:cf10:5d7%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 02:00:15 +0000
+Message-ID: <427050aa-43f9-4113-8e84-cad6f3958300@amlogic.com>
+Date: Mon, 30 Nov 2026 10:00:10 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] Add Amlogic S4 audio clock controller support.
+To: Jerome Brunet <jbrunet@baylibre.com>,
+ Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Michael Turquette <mturquette@baylibre.com>, Stephen Boyd
+ <sboyd@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261127-clock_audio-v1-0-cf3ccf6b2bf0@amlogic.com>
+ <1jmrquwrco.fsf@starbuckisacylon.baylibre.com>
+From: Jiebing Chen <jiebing.chen@amlogic.com>
+In-Reply-To: <1jmrquwrco.fsf@starbuckisacylon.baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TP0P295CA0032.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:4::20) To TYNPR03MB10226.apcprd03.prod.outlook.com
+ (2603:1096:405:3c1::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,299 +101,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-write_once-v8-1-3e98413e2d4c@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAErYDGsC/22Oyw6CMBREf4V0bUlvBQqu/A9DTC0XqI/W3AJqC
- P8u4IaFy5PMnJmRBSSLgR2ikREONljvZsh3ETOtdg1yW83MpJAZgEz4i2yHZ+8M8kpLqBQobZR
- kc+FJWNv3KjuVPw795YqmWwxLoib/4F1LqLdSIUAqkDEUqUqzhANvek/ojjckh/fYU7OUWxs6T
- 5/16qCWkb+vBjULEkhzXeyF1rnYasppmr5PypCr9AAAAA==
-X-Change-ID: 20261124-write_once-da21d717ac72
-To: Drew Fustini <fustini@kernel.org>, Han Gao <gaohan@iscas.ac.cn>, 
- Inochi Amaoto <inochiama@gmail.com>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Arnd Bergmann <arnd@arndb.de>, 
- Chen Wang <chen.wang@linux.dev>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arch@vger.kernel.org, sophgo@lists.linux.dev, 
- Alexandre Ghiti <alexghiti@rivosinc.com>, 
- Leonardo Bras <leobras@redhat.com>, Yao Zi <me@ziyao.cc>, 
- Chen Wang <unicorn_wang@outlook.com>, 
- Xiaoguang Xing <xiaoguang.xing@sophgo.com>, 
- "GUO Ren (XuanTie)" <guoren@kernel.org>
-X-Mailer: b4 0.16.0
+X-MS-TrafficTypeDiagnostic: TYNPR03MB10226:EE_|SEYPR03MB6507:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: a0bb0859-ea8c-43ea-8841-26746a81801f
+request-id: eb2e16f9-3cfc-469a-d8a8-08df4e85ad17
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|921020|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022113327099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	6t2HlUfbowJ+bmOnGLupKoJZb8Cj6Gkc6eKhjPJYVVfRGeJRwrY4T4nFxYGfe7DJMsFozKFaH27hkshDRToGdxD4L6BQqCvWnXFMyFfTTOEsj/+1qo5st2JAdvfyszizI/c3s7mB860ZPKU8JcUUCxvRKPX5lP8aE5QRP/UmBtgrclcCZuSwAEq4WjlahXJixoy87b4oJN/Z3CefRyM47uTsKq+S+7pZ/i2EV4HmnkxKuzoTfV3RHvAork7eghM6tFwJmByXOvFLg5FoN60fz382whgfejKQosvdUxADxjdDZH5u7LmGq97Vh52El/FQSnpMMd6Fn0oPTKLoRAkrJC6/dBrLNr4Inmxsj5iKEI19I4A10sG71ODSW2xpUWVErZ3Npy4VpitereCPCTUIg8x7xGCftYZd8bARzK6hYQedfXCFrjnwqwCppiEAzB4Z9zDD8QTxlCsoFoMv1tGGzkQsyjYeMBiSDMnQecnJ793gPip/vR/59im9ly/zcJ0yXvNvVghfXH61X08qgGqCAOCWDUFsU76HIxf09/Wm7Ssos2L7bgfXgYHkufLHG1jTZTuXA25snPvnvee6EkpuMtlxHwBgct41jIMUBG43djhX9fDnAQI4hoWr7TdHnpmvTfhgssWePD2mVFUE9Gp6sgAFatlaOCDLIBoHFl4fNk09cCpSUtKlT02OpDCHFGpPiejhREe31MWcoxPccdD5oA==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aDdzZXR3Z1lDdk5ZOWUrK0ZUa0FRMDF4bERwL2RjNmlNajZWeXQ0aGo3UG9q?=
+ =?utf-8?B?NFcrYUx1NVluMitCMVp6OWMyN2ttWmpaNXBlS0FUV09mdGp4Q0RCUlV4bEZu?=
+ =?utf-8?B?Vk9OSEhTSTVJWlhIdzdoR2hPOThZZ3JsRk9IWkxFU3hyQ2tra3N5djdDUUlw?=
+ =?utf-8?B?eDlJKzFpdU5Cc1NLbUM1a053SUVXZk1pc0hVQk5KdDNuelFkS3U3UGdNcWNM?=
+ =?utf-8?B?VVU3bGI3T25YUnA1TC9qUStIeWthS1htQUJDTTJVRXFxMHBKWC9rSkkxV1Q3?=
+ =?utf-8?B?eGN1VzUrZ25jdWJyL21yZkJzUmp6QkpkVmcxWmpiMHNqQVF2TGtGRHU2SlZ1?=
+ =?utf-8?B?cWZyTHlKMkFjZ0w0VjcrVGdOcVR5d2R3TnZsYlU1VGRTeTgxcFpReTRPM2oy?=
+ =?utf-8?B?bE5lWElJNlpGYXEzT0NRMktuMmh3dzhtYWJuSUlxTmdNTkxMQS9rOURYVFdp?=
+ =?utf-8?B?MCtmVzBaaWRvM1BOWmY5cWt2S2Q1c2EranorS3ZHVzVzWFlmNzhNMVJyUlg2?=
+ =?utf-8?B?S0xCM21DV1JzcE9MaCt3dGJDaS9kek1hYjZNT0VCUmNSdGNGUHVhckN0bUFO?=
+ =?utf-8?B?QUExK0p3VE5sYXNrbjdoNHNVZG52V2pkeC8vaGJodWVoZUFmWTF4ZnZXaTNs?=
+ =?utf-8?B?cFZLUUV2UGVHb3dEcW4wNytxc1hzTnhPSE9YazBpdGlHemEvU2VCWlVNbTRs?=
+ =?utf-8?B?a0VHV0cxamFzZUdoUVZkQXhEMHQrWEpLRWJ4MWVPSXhmSDUvL2piWlAxMGJ2?=
+ =?utf-8?B?eTlpZVNZZzRHNW1JbjcxQ1FhNU5KRWFzbTR3NFB0QzJERGhFbkE1c0hPeUhI?=
+ =?utf-8?B?NVpWckVzR1RrZzA1ZHp0RWVKZkpGMzJnc1c2Y0s1R1J4dXI0eXpSTkNqRVBS?=
+ =?utf-8?B?SlE4RnBpNUlRd3NIVFZSK2ViYzdISHJZYlVKRnhGV1VncTRuVHQrRDhBREJV?=
+ =?utf-8?B?c2d3NGRuYk9tYUxUbWRrQWExajZObytUUlZnMnorc201TGRjSU9DbFh4Rk9p?=
+ =?utf-8?B?Yy9EOXpPbmVRL1VxY0tkVmN3YldqampERURDV2p6Slk0a1lKUDF6VVI4eG5M?=
+ =?utf-8?B?MUxUNnlSc05VblFGUGNsSk5HbUd1Q2JGaUsrSXhLMkg1ZlRjdFdvYWk0eGd2?=
+ =?utf-8?B?LzBQZmxpSkhIT2J5SjExU0tuUVc4Zm96UC9OY3QyMVNxVkxpaDJScUhqZlBl?=
+ =?utf-8?B?clB6TUpoYThLSWdNcy92S0xjYklOZDVNeGdOdmxOQlRmN0xDNisydkRDWXNB?=
+ =?utf-8?B?S1luZGdYQllxbnYyMWF3bWVvMlMzbENyanJFRk5mcWoxUnYzVkdwMm0zVkta?=
+ =?utf-8?B?MWNlbzBvNkE2aEJ1QStVOVkyVkxHRE5zN2IrRWNFRnR3OFkwaDFaRU9Fbk14?=
+ =?utf-8?B?MmRoTmhLMTBUS3hyRHZOeEZlV1ppbDF6VkwrU00vYkwxa1QvaC9reS9XU0pC?=
+ =?utf-8?B?Y283UXVSbzFFNXdrME56YUV0OHZFYVA1SG01dGR5bytOTlpWeFlJVW95ckNw?=
+ =?utf-8?B?d3FsaXJuV3F3YzVjL2xFRzRDREIzQnAwN21uNTk3aS9WdFE5cDlsT051Vm5j?=
+ =?utf-8?B?TnhMNDdmSUZmeGUwbmVWa0pFUzhwaEJxK0tUNGNnVnFiVVB5ZkU1RVY1aDAr?=
+ =?utf-8?B?cEd2aE1sYkQ5MldVS2tsK09ITkxGdkdiVGhQYVhWYTRJdXRPTEYyc25ucUs0?=
+ =?utf-8?B?ZHp2Vmk2QWlxUXFoZDNqMWNodDhoR3JYY2lSdnJLbC90NkpyTm1zelpodEp5?=
+ =?utf-8?B?TzhxQW94RXVNRGtPSXNxeTlyUTFuVkFIVU1UL1J6T2RDQnVFUURsRzdibnk1?=
+ =?utf-8?B?M0FuQnJNL09uNEU4R280bVJoWVc4UEdyVXNXYzVVZ1VXaG9NV2dYeVpaMi8w?=
+ =?utf-8?B?L0E5bVNJWEFNR0FtOHlyZUFReksxNlVzVVMxc3ZTTHByVkxhQXN1QWphNytH?=
+ =?utf-8?B?WG5ISEo3V3QzRzB4Zm80OGhLL2lpdk1RTjlxRzZJL3lNODlpekJrR0I3am1X?=
+ =?utf-8?B?TnNlVkF0QUxuWnRBYU1UeVA4UzhLSFgvaXYrY2oyeVBRWDVWbWt6UFpVZTI0?=
+ =?utf-8?B?ckJVcVYwNnAyU0VUazhEbERXVDVmUVVmYXFDdmlSOWZVVEphNERMQ2h4ZUZi?=
+ =?utf-8?B?MitCNklsV1ZPSzlkd3MvSURLd3E2VUtsMzVHNXpWNUFIMTZiQ1dvNkFWVDhV?=
+ =?utf-8?B?YVcybkZzd1RlSmF4NHcrUHZtUUloZWVSSWFFSW5ETkJROWtoL21KUElmdzYv?=
+ =?utf-8?B?QnB2ckpLaHZTZjBtUW5ydVVONGRjNnRYNHZmL0hScW9CbnhkWmIxeUZoLy8r?=
+ =?utf-8?B?V0kxOFpMRzdCemdUTzZuYUhwanJkcWd3RjY2N3lmVStRcmNyQk5BTHdOMFkr?=
+ =?utf-8?Q?5o3B3q79b+xjTEyQ=3D?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eb2e16f9-3cfc-469a-d8a8-08df4e85ad17
+X-MS-Exchange-CrossTenant-AuthSource: TYNPR03MB10226.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:00:15.2999
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yhkwsuf0CLgiSZ1vF4Q2pfnQlFy8VPh/HRFZWGcycZ++IRj0SLvGwFyURUlv9CqG1eiq1XdAgqT0yLj4Q7BD54pM2GIFUSiwNBVRGUdO2OQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB6507
 
-The early version of C-SKY C910 core has a store merge buffer
-delay problem. The store merge buffer could improve the store queue
-performance by merging multi-store requests, but when there are not
-continued store requests, the prior single store request would be
-waiting in the store queue for a long time. That would cause
-significant problems for communication between multi-cores. This
-problem was found on sg2042 platform with the qspinlock lock torture
-test.
 
-So appending a fence w.o could immediately flush the store merge
-buffer and let other cores see the write result.
+在 2026/11/27 17:33, Jerome Brunet 写道:
+> [ EXTERNAL EMAIL ]
+>
+> On ven. 27 nov. 2026 at 17:11, Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org> wrote:
+>
+>> S4 uses the existing AXG audio clock driver and reuses the SM1 and
+>> G12A clock hardware. Pad clock and data selection is done by pinmux,
+>> so those pad clocks are not registered. The controller has an internal
+>> reset line, like G12A and SM1, and an audio power domain that must be
+>> enabled before use. The new compatible is amlogic,s4-audio-clkc;
+>> power-domains is required for S4 and forbidden for the other
+>> compatibles.
+>>
+>> Signed-off-by: Jiebing Chen <jiebing.chen@amlogic.com>
+>> ---
+>> Jiebing Chen (2):
+>>        clk: meson: axg_audio: add S4 support
+>>        ASoC:dt-bindings:clock: Add audio power domain for S4 soc
+> This title is messed up - Remove ASoC and proper spacing please.
+> Also you did not collect the trailer given on the v8 by Krzysztof.
+>
+> Next time you send something like this, keep the series numbering
+> please. This could either be a v8 RESEND or v9. Like this, it looks
+> brand new, which it isn't.
 
-This will apply the WRITE_ONCE errata to handle the non-standard
-behavior via appending a fence w.o instruction for WRITE_ONCE().
+oh， sorry， I understand. I will separate out the clk changes based on 
+the branch used for the previous v8 submission and resend a standalone 
+patch containing only the clk modifications.
 
-This problem is only observed on the sg2042 hardware platform: it
-takes hours of locktorture stress testing to trigger the livelock
-once, and an interrupt can break the livelock. No user space
-application has been observed to hit this problem, so there is no
-need to modify user space WRITE_ONCE(). The vDSO code runs in user
-space context as well, so its WRITE_ONCE() does not need the errata
-fence either.
 
-Acked-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
-Reviewed-by: Leonardo Bras <leobras@redhat.com>
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-Tested-by: Han Gao <gaohan@iscas.ac.cn>
-Tested-by: Yao Zi <me@ziyao.cc>
-Cc: Chen Wang <unicorn_wang@outlook.com>
-Cc: Xiaoguang Xing <xiaoguang.xing@sophgo.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>
-Co-developed-by: Han Gao <gaohan@iscas.ac.cn>
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-Reviewed-by: Drew Fustini <fustini@kernel.org>
-Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
----
-Changelog
-
-v8:
- - Add Reviewed-by: Drew Fustini <fustini@kernel.org>, who tested v7
-   on QEMU -cpu thead-c906 with CONFIG_DEBUG_VIRTUAL=y: it boots fine
-   and the vDSO has no entries in .alternative.
- - Refine the tile.
-
-v7:
-https://lore.kernel.org/linux-riscv/20261124-write_once-v7-1-4158a930aa80@kernel.org/
- - Define BUILD_VDSO for the riscv vDSO build (as arm64, powerpc and
-   others do) and use it to keep the WRITE_ONCE errata alternative out
-   of the vDSO. The vdso getrandom code uses WRITE_ONCE(), so v6 added
-   .alternative entries to the vDSO and booting with
-   CONFIG_DEBUG_VIRTUAL=y hit VIRTUAL_BUG_ON() in vmalloc_to_page(),
-   as reported by Drew Fustini:
-   https://lore.kernel.org/linux-riscv/awPgjwuswbjeDftg@thelio/
-   Fold in Han Gao's "riscv: vdso: Define BUILD_VDSO" patch:
-   https://lore.kernel.org/linux-riscv/20261124-riscv-vdso-build-vdso-v1-1-c52b0b3592dc@iscas.ac.cn/
- - Clarify in the commit message why user space and the vDSO are not
-   affected by the livelock.
- - Rebase on v7.4-rc4.
-
-v6:
-https://lore.kernel.org/linux-riscv/20261120012712.1957564-1-guoren@kernel.org/
- - Refine the title
- - Focus on SG2042 fixup
- - Rebase on v7.4-rc3
-
-v5:
-https://lore.kernel.org/linux-riscv/20260421143154.1590156-1-guoren@kernel.org/
- - Add Acked-by: Arnd Bergmann <arnd@arndb.de> for asm/generic
- - Add Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
- - Rebase on v7.0
-
-v4:
-https://lore.kernel.org/linux-riscv/20260412143116.1445893-1-guoren@kernel.org/
- - Add Reviewed-by: Alexandre Ghiti <alexghiti@rivosinc.com>
-   (https://lore.kernel.org/linux-riscv/1cfdf6c1-a384-43ad-9588-284335d073f7@ghiti.fr/)
- - Add Tested-by: Yao Zi <me@ziyao.cc>
- - Rebase on v7.0-rc7
-
-v3:
-https://lore.kernel.org/linux-riscv/20260125063941.443777-1-guoren@kernel.org/
- - Rebase on 6.19-rc6.
- - Remove errata_list_vendors patch which has been merged.
- - Add Tested-by tag.
-
-v2:
-https://lore.kernel.org/linux-riscv/20250713155321.2064856-1-guoren@kernel.org/
- - Add new header file for errata_list_vendors.
- - Rebase newest kernel version.
-
-v1:
-https://lore.kernel.org/all/20241214143039.4139398-1-guoren@kernel.org/
----
-Changes in v8:
-- Add Reviewed-by: Drew Fustini <fustini@kernel.org>, who tested v7
-  on QEMU -cpu thead-c906 with CONFIG_DEBUG_VIRTUAL=y: it boots fine
-  and the vDSO has no entries in .alternative.
-- No functional change; code is identical to v7.
-- Link to v7: https://patch.msgid.link/20261124-write_once-v7-1-4158a930aa80@kernel.org
-
-To: Paul Walmsley <pjw@kernel.org>
-To: Palmer Dabbelt <palmer@dabbelt.com>
-To: Albert Ou <aou@eecs.berkeley.edu>
-To: Alexandre Ghiti <alex@ghiti.fr>
-To: Arnd Bergmann <arnd@arndb.de>
-To: Chen Wang <chen.wang@linux.dev>
-To: Inochi Amaoto <inochiama@gmail.com>
-Cc: linux-riscv@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arch@vger.kernel.org
-Cc: sophgo@lists.linux.dev
----
- arch/riscv/Kconfig.errata                    | 18 +++++++++++++++++
- arch/riscv/errata/thead/errata.c             | 20 +++++++++++++++++++
- arch/riscv/include/asm/errata_list_vendors.h |  3 ++-
- arch/riscv/include/asm/rwonce.h              | 30 ++++++++++++++++++++++++++++
- arch/riscv/kernel/vdso/Makefile              |  1 +
- include/asm-generic/rwonce.h                 |  2 ++
- 6 files changed, 73 insertions(+), 1 deletion(-)
-
-diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-index 4f77b3c6d7fd..dfa99f1cfd4e 100644
---- a/arch/riscv/Kconfig.errata
-+++ b/arch/riscv/Kconfig.errata
-@@ -179,4 +179,22 @@ config ERRATA_THEAD_GHOSTWRITE
- 
- 	  If you don't know what to do here, say "Y".
- 
-+config ERRATA_THEAD_WRITE_ONCE
-+	bool "Apply C-SKY WRITE_ONCE errata"
-+	depends on ERRATA_THEAD
-+	default y
-+	help
-+	  The early version of C-SKY C9xx cores of sg2042 & th1520 have a
-+	  store merge buffer delay problem. The store merge buffer could
-+	  improve the store queue performance by merging multi-store
-+	  requests, but when there are no continued store requests, the
-+	  prior single store request would be waiting in the store queue
-+	  for a long time. That would cause significant problems for
-+	  communication between multi-cores. Appending a fence w.o could
-+	  immediately flush the store merge buffer and let other cores
-+	  see the write result.
-+
-+	  This will apply the WRITE_ONCE errata to handle the non-standard
-+	  behavior via appending a fence w.o instruction for WRITE_ONCE().
-+
- endmenu # "CPU errata selection"
-diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/errata.c
-index 6f1c683f0ec0..64683882d50b 100644
---- a/arch/riscv/errata/thead/errata.c
-+++ b/arch/riscv/errata/thead/errata.c
-@@ -168,6 +168,23 @@ static bool errata_probe_ghostwrite(unsigned int stage,
- 	return true;
- }
- 
-+static bool errata_probe_write_once(unsigned int stage,
-+				    unsigned long arch_id, unsigned long impid)
-+{
-+	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_WRITE_ONCE))
-+		return false;
-+
-+	/* target-c9xx cores report arch_id and impid as 0 */
-+	if (arch_id != 0 || impid != 0)
-+		return false;
-+
-+	if (stage == RISCV_ALTERNATIVES_BOOT ||
-+	    stage == RISCV_ALTERNATIVES_MODULE)
-+		return true;
-+
-+	return false;
-+}
-+
- static u32 thead_errata_probe(unsigned int stage,
- 			      unsigned long archid, unsigned long impid)
- {
-@@ -183,6 +200,9 @@ static u32 thead_errata_probe(unsigned int stage,
- 
- 	errata_probe_ghostwrite(stage, archid, impid);
- 
-+	if (errata_probe_write_once(stage, archid, impid))
-+		cpu_req_errata |= BIT(ERRATA_THEAD_WRITE_ONCE);
-+
- 	return cpu_req_errata;
- }
- 
-diff --git a/arch/riscv/include/asm/errata_list_vendors.h b/arch/riscv/include/asm/errata_list_vendors.h
-index 02b5ab0d23a8..678cd0d42b42 100644
---- a/arch/riscv/include/asm/errata_list_vendors.h
-+++ b/arch/riscv/include/asm/errata_list_vendors.h
-@@ -19,7 +19,8 @@
- #define	ERRATA_THEAD_MAE 0
- #define	ERRATA_THEAD_PMU 1
- #define	ERRATA_THEAD_GHOSTWRITE 2
--#define	ERRATA_THEAD_NUMBER 3
-+#define	ERRATA_THEAD_WRITE_ONCE 3
-+#define	ERRATA_THEAD_NUMBER 4
- #endif
- 
- #ifdef CONFIG_ERRATA_MIPS
-diff --git a/arch/riscv/include/asm/rwonce.h b/arch/riscv/include/asm/rwonce.h
-new file mode 100644
-index 000000000000..327a663f90d2
---- /dev/null
-+++ b/arch/riscv/include/asm/rwonce.h
-@@ -0,0 +1,30 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+#ifndef __ASM_RWONCE_H
-+#define __ASM_RWONCE_H
-+
-+#include <linux/compiler_types.h>
-+#include <asm/alternative-macros.h>
-+#include <asm/vendorid_list.h>
-+#include <asm/errata_list_vendors.h>
-+
-+#if defined(CONFIG_ERRATA_THEAD_WRITE_ONCE) && !defined(NO_ALTERNATIVE) \
-+					    && !defined(BUILD_VDSO)
-+
-+#define __WRITE_ONCE(x, val)				\
-+do {							\
-+	*(__volatile__ typeof(x) *)&(x) = (val);	\
-+	asm volatile(ALTERNATIVE(			\
-+		"nop",					\
-+		"fence w, o",				\
-+		THEAD_VENDOR_ID,			\
-+		ERRATA_THEAD_WRITE_ONCE,		\
-+		CONFIG_ERRATA_THEAD_WRITE_ONCE)		\
-+		: : : "memory");			\
-+} while (0)
-+
-+#endif /* CONFIG_ERRATA_THEAD_WRITE_ONCE && !NO_ALTERNATIVE && !BUILD_VDSO */
-+
-+#include <asm-generic/rwonce.h>
-+
-+#endif	/* __ASM_RWONCE_H */
-diff --git a/arch/riscv/kernel/vdso/Makefile b/arch/riscv/kernel/vdso/Makefile
-index c023046a3fd7..b99645672634 100644
---- a/arch/riscv/kernel/vdso/Makefile
-+++ b/arch/riscv/kernel/vdso/Makefile
-@@ -35,6 +35,7 @@ endif
- 
- ccflags-y := -fno-stack-protector
- ccflags-y += -DDISABLE_BRANCH_PROFILING
-+ccflags-y += -DBUILD_VDSO
- ccflags-y += -fno-builtin
- ccflags-y += $(CONFIG_CC_OPT_INLINE_MEMSET)
- ccflags-y += $(KBUILD_BASE_ISA)$(CFI_MARCH)
-diff --git a/include/asm-generic/rwonce.h b/include/asm-generic/rwonce.h
-index 52b969c7cef9..4e2d941f15a1 100644
---- a/include/asm-generic/rwonce.h
-+++ b/include/asm-generic/rwonce.h
-@@ -50,10 +50,12 @@
- 	__READ_ONCE(x);							\
- })
- 
-+#ifndef __WRITE_ONCE
- #define __WRITE_ONCE(x, val)						\
- do {									\
- 	*(volatile typeof(x) *)&(x) = (val);				\
- } while (0)
-+#endif
- 
- #define WRITE_ONCE(x, val)						\
- do {									\
-
----
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-change-id: 20261124-write_once-da21d717ac72
-
-Best regards,
---  
-GUO Ren (XuanTie) <guoren@kernel.org>
-
+>
+>>   .../bindings/clock/amlogic,axg-audio-clkc.yaml     |  17 +++
+>>   drivers/clk/meson/axg-audio.c                      | 165 +++++++++++++++++++++
+>>   2 files changed, 182 insertions(+)
+>> ---
+>> base-commit: a0c666c25aeefd16f4b088c6549a6fb6b65a8a1d
+>> change-id: 20261127-clock_audio-76eed7ee7ca2
+>>
+>> Best regards,
+>> --
+>> Jiebing Chen <jiebing.chen@amlogic.com>
+>>
+>>
+>>
+>> _______________________________________________
+>> linux-amlogic mailing list
+>> linux-amlogic@lists.infradead.org
+>> http://lists.infradead.org/mailman/listinfo/linux-amlogic
+> --
+> Jerome
