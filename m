@@ -1,93 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796059218;
-	b=jORGBGj9u9iVmInUOAscnh7xBdrWD6kEK4lraxqz8K1yfOiSQy2iNMziUs3H4BvwBo8i
-	 2iJVhZv8eyUaRyuZCKe034ZZWsffb71s2s8pjnDvdARySknnBRe1w6AA9YAiB0lTkMEkk
-	 NN5C6w0Ig/PEMtj5GsKrdXRtPVekirx88B7PdYNZUK8MElYFIHG92p1n6kWe2Qr45CHhB
-	 vT1ojqxJGjd98DQeRpKXn93101sai0EOuhwx5HzRrbKHcd3oPiJcr3bfmVP6Cd4Sy0JuS
-	 /slr6N/GsEmFWcTFsSEYIO8AtINxw7BMADdTvl8qGa6XPasvrAsjvOGbKzjfMeAfFlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=+07WMgzIRjgqZ8OVFMmh9usQ0hcqLlGKE6FjxcjWefg=;
-	b=JxNtJsxNnU/1vlw4X51+xabQlD3mnAAXz1wLRVzuPj+MH5q+g5B40UYC7Bw0ubbZvF6T
-	 jTVXoLzIm+mez20c2aq+rMRZTuZlKhHBaFil4VIEiwD2o58tpR6CPkRPvjoQ+bYTuai0d
-	 gwK5XmsF+jViT78iosY914laYdVs41sZIJzU7DKtk2HDHnT5nuA8j/NtS4DCbS1cl2hm/
-	 ZUYvpyWwXsuVB7DgUdoUJru1kbsI4HZ+HLX6Kah6hxLpvYftDOLBQRS6qiqxVO+YRa31v
-	 bXMPAQZWDNWGanXiTltQURfyU/ldAlEMjvBVcYXmQqcIC06rs0WDeuDuMnK1ZghnlNQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QcT1y8rE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.53
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012053.outbound.protection.outlook.com [52.101.43.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47258606A33A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 17:20:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47258606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796059219;
+	b=bsGHNnc4YEU1+0tm4ft9OoULUUZncbunXfp8XCbUk+bKSguTHX3pIlhGCwOvrCsGMAZX
+	 sVkYiLVvcNdE/W9lXV4WJyUATBn7EhS4/fz+EIBTX2m+G0TppUtV2de0EU0HgMr9BmFIC
+	 +D0mPuKDHWdE3/k6+zN4QIlWomHT+2D3t7A9rjygs/VSv57rp0Eu6+tOCmJDErwLZE2p0
+	 jwaZc22dDAAxm+Yq/QVPGF0Y9fA0q+ct/6Dp9ztqxRKfjDwW/7cKNvyHlLtH4pLTv85kw
+	 bH/E6O5dWC6nhsQoathvPuMzKq8APNU1d+JZ5Y3WaQC+y/TuWA6TLEqVOCddNCodTrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059219;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=JqJcyBohCCmTzbrZNGYTNNTZHJuSiPVln17AJPhHdQk=;
+	b=V3Mp4N73AXVcUtfzqppF8UTbodjonsP1WqA7dGb65f3CqYJgtiPEdoth2JjhgtrEpLbS
+	 Ywi6u1a9vjs7Xa1I+DG1yfjMWVF+d4wutJCYfrDgzc98hNFGUsypmjgM5ccZGGQjicHNb
+	 PG6dTwvKxKzFv3aCauu5E0vzTYBcu3iAGKvTzh0NsT7LRa6motvalTb0S/tCYcF2Zr0zq
+	 uSwyiPA1mzH/D8Ircu3Gv3ECfTDqNdD3VtV3UPg4gQdis84r3XkHE62ZZux9bBmrfO+B4
+	 NFFPvtQij8she6bj06Hd2WpkuiJ0a7PzDkILKgOv1TJiXIKj0hHdphF/7PIlPPIi0Ew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SO7RFm4l;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DBECF606A684;
+	Mon, 30 Nov 2026 17:20:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBECF606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QcT1y8rE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sWdpsepEC6qEP5quOX7bjacar3UQGWw2gVSFXiG9dfOHHvyAZaAj3rfoHx5fzkmt+zenJ0B2gxnrLVZN6yBjYamihHQYH/5xsLxWajmhDoUR8YZ8uJDTmT3ImkvQSaRbT1VvvTgo+uz4aQTScrX1NaUagtq/SzKDoGGCOVnE40QyUXxKZAFtaClwth1AhZL7QNFbVk1sTjv5rwlIV9rtO/UAqFQHKuT8F+zdLjhZ7pwdtyLnjVU2UxlfLaJKVU7KOWxg6+RGOQauF0+e6iZW93mD0/OnngaJag7iAgi4UqN1bWJ3xg1wn6Ujkzmp5omZahopWV3mHmhDAVbqcT57LQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+07WMgzIRjgqZ8OVFMmh9usQ0hcqLlGKE6FjxcjWefg=;
- b=yLsBxazqoUaXkA67VerqSAnUNYBPR4L3281Q/rHlvfHHk9xyIeCTBqzuF7Ea59F9msWTtvUa11C40ccn3TcM5Anb9Tg00oYjHBq0fm4QiSeDDEfCTfB7QcNrQDLfafLKaFdTVWM/8O26NsYbrXDGw2rQw8AO6lg+lL7MtqO0MYXasF2HpoFqvBcuHhQPyC1wKYMl8F+ABNEjr3Zj0QezMdXl3k7KoxLBooMtDbYdY1sX4EIw2mA0WF5z/9wGWOeiDu5E3DfDADuiR5hhbzYbazK295Cnc8zfEmqjT5OD9ZPgXRQWSLDh6NLBfRuO8JB2jbHQJsPWDWdy8C4YWpO5qQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+07WMgzIRjgqZ8OVFMmh9usQ0hcqLlGKE6FjxcjWefg=;
- b=QcT1y8rEkJHJalinU499jMGHT1VSTFzdXhkIVtxRwuhA/OjFJ6pvr0l40jNLB+agL5Oa812kWdGOjRjQjDrM7+7BB9aHq3a3Rxk4VUFdpgLXrWNabEA99OAbjLyZBzTEhLWwiYe7CQbDckzqYv7qOazuXvh2Fz3zYomYdFYuVb9iyBfCjphwzNe0rsdtKBUt0S5YwipzTBB61/wKZhyaF96F4MFgpJGyoHBMaOLsfTi76QYg1a9OfdRZqpUXrTThWEEDU475RPE5ukdxSg6nHEeG4veKhXvxhXGfI9G5WyS/Qz1+hSlE9H/46+IFjmM9GkxvW4wuaL8ecxddflpw+w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS0PR12MB8786.namprd12.prod.outlook.com (2603:10b6:8:149::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 17:19:54 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 17:19:54 +0000
-From: Andrea Righi <arighi@nvidia.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Masoud Aghasi <maghasi@disroot.org>,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 sched_ext/for-7.4-fixes] sched_ext: Fix unbounded format string reads in the bstr kfuncs
-Date: Mon, 30 Nov 2026 18:19:47 +0100
-Message-ID: <20261130171947.1433169-1-arighi@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MI2PEPF00000B8C.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::41a) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SO7RFm4l
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6785B1650;
+	Mon, 30 Nov 2026 09:20:15 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 21E613F86F;
+	Mon, 30 Nov 2026 09:20:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796059217; bh=t0SkgFkvYDykWTdwPClx+wiQRsFxgewU3m4qBQArb9Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=SO7RFm4loR8o6XSGohLltwgblNR3XXXZvGTX9ki4h4khZHK/ddQfNpVItxzdwPhg4
+	 k8q8eNsrDTulcauXlTU88e/j/z2H8ItwTpQKU5MMymC+c1cnQbnf5s3wbFGSZiFLGF
+	 60VzkhAyWNEJVG48XrSnNP1ltOpvSEPBjZQydV40=
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+Date: Mon, 30 Nov 2026 17:18:39 +0000
+Subject: [PATCH v3 06/20] MIPS: mm: define pud_leaf() only when PUD exists
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,289 +55,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS0PR12MB8786:EE_
-X-MS-Office365-Filtering-Correlation-Id: b78e824c-3519-4a1e-8505-08df4f062636
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10067099003|56012099006|261022075727099003|261022115727099003|261028144727099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	/RhbRvwulgCjuhrmoEmvDakEry84eCdpOxEfBj0/Vj1juf7dt9ChOjGaQOjiRDoLRUAqp0tNKLpaUA8As4p+Km7GZq8lzxDjcnMKBaWAVu4vN0aflK8IBLB/sIG3nj5Oo4TShdIGMmBIeONBUEXlwC4enDcLZfF83LLeWOuMjOnYvO9Mb5whknFGVTGI6y4aWkQ2+Gps02iw5o4ppZQ9esyk2Mcr1VqRrz58+F1SFehdyMu9fPJpZS4Mpb6ZTAs8OcuSiiey/t11CQxQJHsus9XWfaTlgTIAMPI6r8TgCpHZX9a8Ruqel/CWSxtN/wn2MRVjQW+jG7ZW6tu2ZLpg4nfJDw924viT6w5lIAQzw+Inoe0DWHfuCbmuCLqjvDU45olPWddL0aepS0Qd4oTw6D61/hnCfef/L2eJFYZG1rzKRG74XuL/HrkakfCAxZ5pbjAXgOswd0w9Wyeve/ofzeXj3v6JIIKfKqABUrsz670VrPsFRingjTzuj1X6dWHqOEUZn/t9dtrqkfhwzhXEvaXaNkxyDdip9crqv9z8PsxsxBaiU7Ki69J9uJyQMmH4Y/yhqtNWwtVyNSF74wTlqOcL2GKx7/UQ8ut7igmIkE4kKWdB5hDrUzHj9WzLv8lVjgoHI3b0R5MR91UV0OpO05tkbWF2205tSrMvzJuJhAQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10067099003)(56012099006)(261022075727099003)(261022115727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?EIlFQB21xhpv8xi0KxoJDSykObnOhqXsthSAU516RaAOnx8J/KFnE3dCc4w3?=
- =?us-ascii?Q?uzIs9J9Hxsm7tqvTpGIXCrsXRz2kypQRXb51k0/EOullTjJYZdm89mmIeMX0?=
- =?us-ascii?Q?6ZF84ZnG6i+PEWAZvYIZdoEq9/XA3yNacRekvoKrKLzbkcDzSLUDcHdmgzwY?=
- =?us-ascii?Q?uC5nltASU8H25xbbnOQZOGpuKqPBxN/jfXgbSvXZIuM7q8VihLSBPeyETgZr?=
- =?us-ascii?Q?j82bj5yDILRu6/A0YeEyzEjaER92CNLKDJzqa9GguKbS/5juehRan2g+q6+k?=
- =?us-ascii?Q?JOSKVUdDaIZSEK6z31PthyuUayQWQB4fxooraiTthvzEo1arAfFQUk+4JoSD?=
- =?us-ascii?Q?hOlHfwm3bMXpV4M+GODEmsgiZr5tdP33i78XvVx4N8NDXeFI4K9wTjoDrE/a?=
- =?us-ascii?Q?Sqno0qgdsnCmreq1pS/CMaKJPwKCvtidYPm4SSMJIIY/r6+7BFV2V6yLPAju?=
- =?us-ascii?Q?wTYZBitpmR92q4Cj0GQ47FwskoFIs7EseMmlZTdfsE2LHHpzWgDVo/9hVjdN?=
- =?us-ascii?Q?8MvBfrDJtc4e5RbaRSElOkZLNWbiEysJVCKlj5w3CSbykkFLdsMke5mNVdrL?=
- =?us-ascii?Q?NTQ2TywsIu2tR3PkTcy6+JYaRLOTDdeKHkNLyBic3stVb9hBTJySAo1KvT2r?=
- =?us-ascii?Q?Q7RdamZYgmFB3iGAwIqnoCxJ0ZJct/pNptozezrg1bP3G+dSqrroi1KEQV5Q?=
- =?us-ascii?Q?nut7nL5FKZa+9DGZm7qyiQ4ds4PguqCsq73KffQYhb/+bp2gmW01sZzUSknT?=
- =?us-ascii?Q?9yOz0cHAxvndQ8kcnt7bomf/PaLvoH9gO/Xgy/W+RK44Iscg9kFbxUfhqifM?=
- =?us-ascii?Q?4RMUXotimhrLYe3Tt7ZVR+/hnwdVRDCsLynNit1m1u3WSsds1X1nCIhJct1j?=
- =?us-ascii?Q?9LUhv62f1Vp72363tDG7nafnQDlfisC0E8fc0+LsITJLIJzJTH6u/+XkQDXO?=
- =?us-ascii?Q?sHyKj2zHDPm9ju3m3QqH7Da+9TbVKl8r8BogmojqwRSqsbaE9WSNFv1j9Jcy?=
- =?us-ascii?Q?7kksjF+78S46C5VU2IwCjQh9b/nVU2FeffhNGdTr8ruUe5MJRUKxrhRsiWrm?=
- =?us-ascii?Q?z6H11DsFyOZnmmltXDGdHbducJ/J+luAY4Cuf7xXnzWC07gkr4I8UTNrch7U?=
- =?us-ascii?Q?XSx/OajHgzGiTbqPSYm2k9o3BQ0e3wL52Iup0COT2EN69Gyl1EnXGRPUJ8Lk?=
- =?us-ascii?Q?mSfNnwFZozcrpG8sg2mfdGiZLsydfb6WP3CiAbHigtCmz7j83rKvjYJsUdfe?=
- =?us-ascii?Q?M9O3FAiYmDrMRoGSCVmAHchgcVzUTz1CGUBDy/+PZSB9w4uj28s3jLI3Lbk6?=
- =?us-ascii?Q?ml7PCMX9klUzRIHKtkvawBpBci04XqNoGa8LjS+jyH0WunQjghE5KPY/vYXZ?=
- =?us-ascii?Q?eRvScX4miVcRSRdszcInBHFQMdQgMf8vAyIslXMJClp6nAMZqTg8NNAg6CtO?=
- =?us-ascii?Q?1YG5g3qYZF4LDn8FSZtrLK/x5cozR0ZW3+QP+5DngNqsN/XWrtXl0vw3vGyT?=
- =?us-ascii?Q?CPYp7FMPcCGnFIyl1Pe8V4wzwRDSl7di/0jAO4bxjG981KZEZD4e9wqTRHWw?=
- =?us-ascii?Q?wQLE2vMhuYXUMgo6L6rvtiQtowajqF9B8XYtyM5AIhu+TXZmDHR6jwVO817V?=
- =?us-ascii?Q?jAH+bM1YaenO1z0mq5HTPmM5uQHrTfHt+kZjeGoQVgtnwD1K0c10FJbwHVPO?=
- =?us-ascii?Q?g5cOoNADrcpSFPxgBgmt1vdFGcuslk/BfWbIYFPlv/sVfCkjR9iE0nOosYD1?=
- =?us-ascii?Q?PqxgJud0ug=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b78e824c-3519-4a1e-8505-08df4f062636
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:19:54.3854
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mGdbI0LBKtCmy+4IniGW0E2YS+fY9AnXccmZPPXPmXWjJg3Wi2I+JrQywyqxHl0FFv+/+DsOUK86cu3vO7ukGQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8786
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-dummy_ptxp3-v3-6-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+To: Russell King <linux@armlinux.org.uk>, 
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+ David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
+ Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
+ Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+ Jonas Bonn <jonas@southpole.se>, 
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ linux-openrisc@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=952; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=yLp6pLFkEq1XlBsrO8HJPn9OYitILCqfI5l0JaR3PzY=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/4LqXUc8/O0ehsC0qWe39ezReW1tBnrIIn5
+ c4pKI0APFqJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v+AAKCRBt1cPRWsUx
+ M+ukC/wLqGS83M/8WbqjyCyRpWk8JnO9XSn01JPRz183Crxx39B55/2D4W5E8RumJdhc5oXkE5b
+ h6nPJ8yjX2RyvdGTWYDQG4LNfL/yh6L06jt9qo/WVd5SNwHoxIH8rHUx6Cxdxwzy1t2WkmZXalI
+ VqroIWuA8A+SQbwAD89lK0sAZTEOFIPjmchDePOg2nlzO59RmB377xMta7jjzR2U9No6wTC7C/2
+ DDZ8us3+Y6iEbqwTN5wqnTiB83VSS+O0uZb/aLIFXKrInXWeIZdywHnfTGdbulem/WHMDSeOhtD
+ msSxzJFf5AZ6sVNkiLoSXMhSuGmQNLwkQ+gwdm3Yoh31Hp5uEFoqx576INYz7VrYxnQteB7+lKO
+ h/PKRbKsggsON2CDvAj1WDEZXnQkZN+MDhUyMx3PPlPgVXfzuf8oeLLiKpMaJX8PkrbbhJgIwup
+ AE+rJHdJLjhRgvRByLOXbGQddEowRb+0wYlc6BmNaQ4emGBO0bpxqE6dqCDW3/tXyBKvI=
+X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
+ fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-The bstr kfuncs pass their format string to bpf_bprintf_prepare() with a
-UINT_MAX length, but the verifier only checks that a single byte is
-readable. An unterminated format makes strnchr() scan past the end of
-the BPF object (overflowing the int parsing index past INT_MAX bytes),
-and a format in writable .data can change between bpf_bprintf_prepare()
-and bstr_printf(), which then interprets unvalidated arguments.
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Fix this by snapshotting the format into a private kernel buffer with a
-bounded, fault-safe read and using only the snapshot for both steps.
-Formats of SCX_BSTR_FMT_LEN (1024) bytes or more, including the NUL, are
-rejected with -E2BIG. The buffer lives next to the existing output
-buffers in scx_exit_info and scx_bstr_buf, which already have a single
-user at any time, and nested scx_bpf_dump_bstr() calls from tracing
-programs on the dumping CPU are ignored so they can't replace the
-snapshot of the outer call.
+In include/asm-generic/pgtable-nopmd.h, pud_leaf() has hardcoded
+to return false as inline function, but it misses the "define pud_leaf"
+part.
 
-The bounded read may still go up to SCX_BSTR_FMT_LEN bytes past the BPF
-object, which is fine since loading struct_ops requires CAP_PERFMON.
-The kfunc prototypes are unchanged, so existing and newly built BPF
-schedulers keep working on both old and fixed kernels.
+To prepare for fixing that, define pud_leaf() only when
+__PAGETABLE_PMD_FOLDED isn't defined.
 
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Reported-by: Masoud Aghasi <maghasi@disroot.org>
-Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-Changes in v3:
- - Drop the no_tracing patch and ignore nested scx_bpf_dump_bstr() calls on
-   the dumping CPU instead, so the fix is self-contained (Tejun)
- - Link to v2: https://lore.kernel.org/r/20261130161913.1379563-1-arighi@nvidia.com
+ arch/mips/include/asm/pgtable.h | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Changes in v2:
- - Add a patch to disallow scx_bpf_dump_bstr() from tracing programs,
-   preventing a nested call on the dumping CPU from overwriting the
-   format snapshot of the outer call (Sashiko)
- - Link to v1: https://lore.kernel.org/r/20261130075303.1261456-1-arighi@nvidia.com
+diff --git a/arch/mips/include/asm/pgtable.h b/arch/mips/include/asm/pgtable.h
+index fa7b935f947ca..151f4d15bd12b 100644
+--- a/arch/mips/include/asm/pgtable.h
++++ b/arch/mips/include/asm/pgtable.h
+@@ -745,8 +745,10 @@ static inline pmd_t pmdp_huge_get_and_clear(struct mm_struct *mm,
+ 
+ #ifdef _PAGE_HUGE
+ #define pmd_leaf(pmd)	((pmd_val(pmd) & _PAGE_HUGE) != 0)
++#ifndef __PAGETABLE_PMD_FOLDED
+ #define pud_leaf(pud)	((pud_val(pud) & _PAGE_HUGE) != 0)
+ #endif
++#endif
+ 
+ #define gup_fast_permitted(start, end)	(!cpu_has_dc_aliases)
+ 
 
- kernel/sched/ext/ext.c      | 68 ++++++++++++++++++++++++++++---------
- kernel/sched/ext/internal.h |  4 +++
- kernel/sched/ext/types.h    |  1 +
- 3 files changed, 57 insertions(+), 16 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index a4a93ed97f7b6..1f99b47feb7c6 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -272,6 +272,7 @@ static DEFINE_RAW_SPINLOCK(scx_dump_lock);
- struct scx_dump_data {
- 	s32			cpu;
- 	bool			first;
-+	bool			busy;
- 	s32			cursor;
- 	struct seq_buf		*s;
- 	const char		*prefix;
-@@ -7389,6 +7390,7 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
- static void free_exit_info(struct scx_exit_info *ei)
- {
- 	kvfree(ei->dump);
-+	kfree(ei->fmt);
- 	kfree(ei->msg);
- 	kfree(ei->bt);
- 	kfree(ei);
-@@ -7405,9 +7407,10 @@ static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
- 	ei->exit_cpu = -1;
- 	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
- 	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
-+	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
- 	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
- 
--	if (!ei->bt || !ei->msg || !ei->dump) {
-+	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
- 		free_exit_info(ei);
- 		return NULL;
- 	}
-@@ -11355,14 +11358,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local___v2(const struct bpf_prog_aux *aux)
- 
- __bpf_kfunc_end_defs();
- 
--__printf(5, 0)
--static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
--			 size_t line_size, char *fmt, unsigned long long *data,
--			 u32 data__sz)
-+/*
-+ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
-+ * @dst to prepare and format the string.
-+ */
-+static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
-+{
-+	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
-+
-+	if (ret < 0)
-+		return ret;
-+	/* @size means truncated or NUL in the last byte, reject both */
-+	if (ret == size)
-+		return -E2BIG;
-+	return 0;
-+}
-+
-+static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
-+			 char *line_buf, size_t line_size, const char *fmt,
-+			 unsigned long long *data, u32 data__sz)
- {
- 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
- 	s32 ret;
- 
-+	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
-+	if (ret < 0) {
-+		scx_error(sch, "failed to read format string (%d)", ret);
-+		return ret;
-+	}
-+
- 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
- 	    (data__sz && !data)) {
- 		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
-@@ -11375,18 +11399,17 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
- 		return ret;
- 	}
- 
--	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
--				  &bprintf_data);
-+	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
-+				  data__sz / 8, &bprintf_data);
- 	if (ret < 0) {
- 		scx_error(sch, "format preparation failed (%d)", ret);
- 		return ret;
- 	}
- 
--	ret = bstr_printf(line_buf, line_size, fmt,
--			  bprintf_data.bin_args);
-+	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
- 	bpf_bprintf_cleanup(&bprintf_data);
- 	if (ret < 0) {
--		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
-+		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
- 		return ret;
- 	}
- 
-@@ -11417,8 +11440,8 @@ bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
- 	if (!scx_claim_exit(sch, kind))
- 		return false;
- 
--	ret = __bstr_format(fmt_blame, data_buf, ei->msg, SCX_EXIT_MSG_LEN,
--			    fmt, data, data__sz);
-+	ret = __bstr_format(fmt_blame, data_buf, ei->fmt, ei->msg,
-+			    SCX_EXIT_MSG_LEN, fmt, data, data__sz);
- 	if (ret < 0)
- 		scnprintf(ei->msg, SCX_EXIT_MSG_LEN,
- 			  "exit message formatting failed (%d)", ret);
-@@ -11512,20 +11535,30 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 		return;
- 	}
- 
-+	/*
-+	 * A tracing program can call this on the dumping CPU in the middle of
-+	 * another invocation. Ignore nested calls, they would clobber the shared
-+	 * buffers of the outer one.
-+	 */
-+	if (READ_ONCE(dd->busy))
-+		return;
-+	WRITE_ONCE(dd->busy, true);
-+	barrier();
-+
- 	/* append the formatted string to the line buf */
--	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
-+	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
- 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
- 	if (ret < 0) {
- 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
--			      dd->prefix, fmt, data, data__sz, ret);
--		return;
-+			      dd->prefix, buf->fmt, data, data__sz, ret);
-+		goto out;
- 	}
- 
- 	dd->cursor += ret;
- 	dd->cursor = min_t(s32, dd->cursor, sizeof(buf->line));
- 
- 	if (!dd->cursor)
--		return;
-+		goto out;
- 
- 	/*
- 	 * If the line buf overflowed or ends in a newline, flush it into the
-@@ -11537,6 +11570,9 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 	 */
- 	if (dd->cursor >= sizeof(buf->line) || buf->line[dd->cursor - 1] == '\n')
- 		ops_dump_flush();
-+out:
-+	barrier();
-+	WRITE_ONCE(dd->busy, false);
- }
- 
- /**
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index c77f62cd7bc9a..9fa3bc0913beb 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -124,6 +124,9 @@ struct scx_exit_info {
- 	/* informational message */
- 	char			*msg;
- 
-+	/* snapshot of the BPF-supplied format string for @msg */
-+	char			*fmt;
-+
- 	/* debug dump */
- 	char			*dump;
- };
-@@ -2251,6 +2254,7 @@ struct scx_enable_cmd {
- /* string formatting from BPF */
- struct scx_bstr_buf {
- 	u64			data[MAX_BPRINTF_VARARGS];
-+	char			fmt[SCX_BSTR_FMT_LEN];
- 	char			line[SCX_EXIT_MSG_LEN];
- };
- 
-diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
-index 38514d6bf1495..6450e94cc8405 100644
---- a/kernel/sched/ext/types.h
-+++ b/kernel/sched/ext/types.h
-@@ -36,6 +36,7 @@ enum scx_consts {
- 
- 	SCX_EXIT_BT_LEN			= 64,
- 	SCX_EXIT_MSG_LEN		= 1024,
-+	SCX_BSTR_FMT_LEN		= 1024,
- 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
- 
- 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
 -- 
-2.56.1
+2.43.0
 
