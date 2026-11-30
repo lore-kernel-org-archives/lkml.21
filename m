@@ -1,74 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049738;
-	b=AwdbZrSlIwgtW6DJ/fjDzBGtINFvj3WArQjL6raVGRUqX4u7bF2/sji9kInSpddDwMdJ
-	 pFtNciO0LeI5aVgf7TbYnOfAiiFFV/hB77RnMeHK4rIh8PdzX9SIY2xoYyo3VtGodlB+F
-	 1LedlElPOZ6Y8e82IxTLs75bh/0hOX2gwHtLz4ae3+vj6TNtn1sS/41s7a+4lrQCYCkxr
-	 FRmTbphe+lwBbBRseKtClK3CT+x1eAxBHWdSshvmI06BVBuMekXdH4ssfaojJfyo9GX7y
-	 IKFR0jXTJlA8qsvcxAx2e2Umfb+DAZa7y80BOXtnRMZlV71ZTOtGVAI3p6ajcgQt2Yg==
+	t=1796049744;
+	b=Q3jN8c6VOHDIko42G7LD5tTOt/3TSpNTDZI3GvaBafCVhIT6PzWKi64Wm8TacAiParMI
+	 mXDmUSb2aOfgZk9ECBDmwfhoKIbZymr4A1XDHU7DpcMJneWG1Xm/d01iVXAC5raPY4n0P
+	 NnKQP9BlEVGol1AubZC/LDvqfXSCzn1W9zNrylUHoKcRRoTLpkxcopF+tIQGwkM7lUybF
+	 jbbXWLq9bjDvr4+bL5Ddks1L7ERJQJ8v85zqmSJo+RbIeeOcwSO7wmz58XQS9Aa9mbjlu
+	 QQQRfLu1Qjjp6Hzz8DlMxMMB3IUTacYT96PGtr4pKL/QTUqjKBNOjCx+u5B2GYzmU4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049738;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
-	b=u9ddOrYzdFD8ETn0KzwfMKTQGxIg8fGHHqvEFptniL96dTTfwc2SXjZmjx9bcjqquBVv
-	 kNY9/yfIWGA9DiKgOrTUROdc6Ov2OErz/mS1Pq/zvK2tpTMevIJS2yCXdqBUwq0DXCmP/
-	 1mJ6xxdKeekliLoMJKJXMOUOWx7F+uX5lue6mJKBSTslav+wWhSL5+/NYiAPF8o5cSa2X
-	 KbovuhZyI0ilk2K20Ut4krxJj+dFkM38Ld1qVmNkmzs+WBqtNotoRIYhaqsrbBtRv87Jo
-	 WtotUxh6elA3MdRpAkpbthzxWYTeh9YQ7vsiAnRDGgq8Ixj6e4ThgJDmh4IxkRme6fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049744;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam_score:X-Spam_bar;
+	bh=IRTDSYvS24msH9lMJEnaLuhxiQerhI9A80PyHC3Zlq8=;
+	b=4dikpHvwC9AUMX0DYu+gM/r+UrRHObA9sQMA42DimCXn2OuR4UY3RvhX4rMJRJ3wqWcT
+	 5S9ieORS8P6k2gMl9a7cRjosx8tn+nKAlJoVbmT4hzXIo5Peo6HNKQ486BEBc+huIElT3
+	 Usn1j0XyKhU08HizbuF/JYqG5Zj07I9mFxcLeL9yBEBmFU+9QzHqwc4wfcC5fA8BY5ezq
+	 CFvVT2Pma3Gp6J+gGx/kxrX5qaX5YvF4xXmfENZqxnnwDRzFI69KOqITXEFr7X4PgTQR7
+	 96e05zpn+NJ0M0ONijtkCi5Ka2mm+fxihYhirKOEGFC/gr26FKAmyiuFiCUYCvLgDqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="K/dESkz8";
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=hugovil.com;
+	spf=pass smtp.mailfrom=hugovil.com;
+	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=JKzgsSyI;
+	arc=none smtp.remote-ip=162.243.120.170
+Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F97606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51F97606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBD8606A325;
+	Mon, 30 Nov 2026 14:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CBD8606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K/dESkz8
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a37bdbae0so216982085a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 06:42:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796049737; x=1796654537; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
-        b=K/dESkz8m/4rUysFKeVY6Moohh1JKdkdKVAcwgUBnqUi5zvPwdKLHgGB+5OeoKQCA/
-         bzJqLqEtdITEkPF9dVPd+BOTmx178Pq1Y6zFKgu00ycj7exjUcmqqR717x/FFMf/m9Cy
-         q8R+oYRh/tpqSQOFHtb9n6fN2pCcNVAO63YynLOuFm3MX6fbzXb5OfyewnTF07MUwLXK
-         kTZslWh7KkqNaJw1Y4GLj+/YrzH+8roTlI9or6O2oHZ6Z7LxfA+IhzcsQz3RuhqGCNAS
-         9WlkL8FXUy2OxXe3YRKtzV6fDuo8+afzQ1NFxzpgZVx9SnYZ5ZxkcE9BifVdYwBXqf1E
-         CCNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049737; x=1796654537;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
-        b=DP/Ls6c0OV0F3ucEIg+0Wv7vHVITwr2MaTEscFvqs1AxSqGyhuZNE9y4cS4o+Qwcvd
-         HgZZTHWLjWt9wPqgzgHD6Sh+VbQivD2khCaoQFC/YN3ZRdo8kWq4ayaJQsjDw5wZGQGa
-         kRJIPLJG1MmzyFFYvjOMBwYUZKbw/Xd/vDM9RTFm04CzBfnD1rhAvOFME6gnx+xmBg+D
-         sWIFHv9PyVVDVB/S/5fJw+lBRSwI4OL1EJiK9M4TwmwZh1v3Z62pDLetHF4FShRKX7hS
-         NbGyO+ChxtejhYNutzWOF2m6P4B/8IEPeNjNyGfITeblWX/FO/Jd2ynZjkpOi+LZIq8e
-         n0dw==
-X-Forwarded-Encrypted: i=1; AL+hErGHGdBZK+7vl16Nr0xPgo+JMQkmHuQch1HnGfjjnwv+4y3eoMp0LPPN/j3aNySwI/n4ON9m9KR+GjrM/n0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8OwvJ/2HB9Gij4jprGTBbqQG72qSXbADhVIKL4I9AibeXHVPn/
-	GnzNaAV7DWKJrXN3tyfvYUzgLbQWw7PSzvll6+KR0tqmd0Bkzb6ytT0r0R8LYxHaAZyg843pFql
-	6motY/UXMpQ==
-X-Received: from qkcbk10-n1.prod.google.com ([2002:a05:620a:72ca:10b0:945:fedd:e5df])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4443:b0:949:7c8c:54c7
- with SMTP id af79cd13be357-949bab7e84dmr6299979085a.72.1796049735977; Mon, 30
- Nov 2026 06:42:15 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:42:15 -0500
-In-Reply-To: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
+	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=JKzgsSyI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
+	; s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject
+	:Cc:To:From:subject:date:message-id:reply-to;
+	bh=IRTDSYvS24msH9lMJEnaLuhxiQerhI9A80PyHC3Zlq8=; b=JKzgsSyIvNrokwGHoBxB4MU1Py
+	ndLM1lNI4h/V7SCBkJsg7uyt0ZB/aUFLOi0aDPfYtI7crGx1vkYAeWSHBpieXflHqWI0rZ22TH7Gu
+	y08pmel8mLXIX0rGNx9vmrfBtBB3zaKrP3inibIXcQT/dBb4gov0CMTTPoFXnG/PXPpU=;
+Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=pettiford.lan)
+	by mail.hugovil.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <hugo@hugovil.com>)
+	id 1xY2a9-000000006YC-3KcJ;
+	Mon, 30 Nov 2026 09:42:18 -0500
+From: Hugo Villeneuve <hugo@hugovil.com>
+To: Hugo Villeneuve <hugo@hugovil.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH] dt-bindings: update maintainer email address
+Date: Mon, 30 Nov 2026 09:42:06 -0500
+Message-ID: <20261130144215.1018106-1-hugo@hugovil.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,149 +74,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
-Message-ID: <willemb.135c84bda1f65@google.com>
-Subject: Re: [PATCH net v2 0/4] net: skbuff: limit pagecache folio refcount
-From: willemb@google.com
-To: "David Hildenbrand (Arm)" <david@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Stanislav Fomichev <sdf.kernel@gmail.com>, Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, Song Liu <songliubraving@fb.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Pedro Falcato <pfalcato@suse.de>, Chuck Lever <cel@kernel.org>, 
-	Jeff Layton <jlayton@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Spam_score: -1.0
+X-Spam_bar: -
 
-David Hildenbrand (Arm) wrote:
-> Hi,
+I no longer work for dimonoff, hvilleneuve@dimonoff.com corporate address
+will be deactivated on november 27, so switch to my private address.
 
-> This is v2 of the remaining folio refcount overflow fixes that should go
-> through the net tree, ideally soon. They address the known cases where
-> networking can still overflow the folio refcount by taking unbounded
-> references.
+Signed-off-by: Hugo Villeneuve <hugo@hugovil.com>
+---
+ Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml       | 2 +-
+ .../devicetree/bindings/input/gpio-charlieplex-keypad.yaml      | 2 +-
+ Documentation/devicetree/bindings/serial/maxim,max310x.yaml     | 2 +-
+ Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml     | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-> The series is based on Linus' tree, which includes the MM prerequisite
-> c6c9a4c1c9a16 ("mm: limit pagecache folio refcount when splicing into
-> pipes") that adds the refcount limit checks to try_get_page().
+diff --git a/Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml b/Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml
+index 0d8d06afed8b2..ee729a550ac3a 100644
+--- a/Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/ti,ads7924.yaml
+@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ title: TI ADS7924 4 channels 12 bits I2C analog to digital converter
+ 
+ maintainers:
+-  - Hugo Villeneuve <hvilleneuve@dimonoff.com>
++  - Hugo Villeneuve <hugo@hugovil.com>
+ 
+ description: |
+   Texas Instruments ADS7924 4 channels 12 bits I2C analog to digital converter
+diff --git a/Documentation/devicetree/bindings/input/gpio-charlieplex-keypad.yaml b/Documentation/devicetree/bindings/input/gpio-charlieplex-keypad.yaml
+index c6842c0179341..82efb3376683e 100644
+--- a/Documentation/devicetree/bindings/input/gpio-charlieplex-keypad.yaml
++++ b/Documentation/devicetree/bindings/input/gpio-charlieplex-keypad.yaml
+@@ -8,7 +8,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ title: GPIO charlieplex keypad
+ 
+ maintainers:
+-  - Hugo Villeneuve <hvilleneuve@dimonoff.com>
++  - Hugo Villeneuve <hugo@hugovil.com>
+ 
+ description: |
+   The charlieplex keypad supports (N^2)-N different key combinations (where N is
+diff --git a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
+index e598dda4d13f5..56a9e81ae1df7 100644
+--- a/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
++++ b/Documentation/devicetree/bindings/serial/maxim,max310x.yaml
+@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ title: Maxim MAX310X Advanced Universal Asynchronous Receiver-Transmitter (UART)
+ 
+ maintainers:
+-  - Hugo Villeneuve <hvilleneuve@dimonoff.com>
++  - Hugo Villeneuve <hugo@hugovil.com>
+ 
+ description:
+   The MAX310X is a family of SPI/I2C UARTs with one (max3107, max3108),
+diff --git a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
+index ab39b95dae402..76efd0ff3a967 100644
+--- a/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
++++ b/Documentation/devicetree/bindings/serial/nxp,sc16is7xx.yaml
+@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ title: NXP SC16IS7xx Advanced Universal Asynchronous Receiver-Transmitter (UART)
+ 
+ maintainers:
+-  - Hugo Villeneuve <hvilleneuve@dimonoff.com>
++  - Hugo Villeneuve <hugo@hugovil.com>
+ 
+ properties:
+   compatible:
 
-> More details in [1], but in essence:
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+prerequisite-patch-id: e7faf131a77e05eed578333bdcf52a4addb6f104
+-- 
+2.47.3
 
-> There are ways to overflow the folio refcount and cause trouble either
-> by letting it go negative or letting it go all the way back to 0.
-
-> This is particularly easy with large pagecache folios, where page table
-> mappings can "easily" create many references. The MM changes limit
-> references from page tables, GUP and pipes, and leave some headroom for
-> races, other bounded refcount users etc.
-
-> However, skbs can easily multiply folio references, so any such skb path
-> that can take unbounded folio references must also obey the new limits: we
-> must use try_get_page() to obtain an additional folio reference and handle
-> failures accordingly.
-
-> Patch #1 introduces skb_frag_try_ref() and skb_frags_try_ref() and uses
-> them when copying skb frag references. Patch #2 covers rearranging
-> frags. Patches #3 and #4 cover splicing pages into skbs and splicing data
-> from sockets into pipes.
-
-> We use existing failure paths where possible. Socket splicing returns
-> the bytes already spliced, or -EFAULT if no data could be spliced because
-> try_get_page() failed.
-
-> Net paths that take folio references that I don't touch because the
-> references are either bounded or the paths are not relevant in practice:
-
->   - skb_split(): each reference needs a new socket-charged skb.
->   - IP-TFS reassembly: each reference needs a new inner skb.
->   - io_uring zerocopy send: each piece is charged >= 4 KiB of TCP memory.
->   - kTLS software splicing: only transfers references from the pipe.
->   - kTLS device offload: pushing the record fails in skb_append_pagefrags()
->     (patch #3), so a socket can exceed the limit by about one record.
->   - AF_XDP zerocopy TX, nfsd splice reads, sockmap / sk_msg, espintcp:
->     bounded, or require privileges / special setups.
->   - Other driver-specific paths: not looked into for now, as I can neither
->     test them nor see if they actually trigger unbounded references.
->   - page_pool and net_iov frags: not pagecache pages.
-
-> The original refcount overflow problem was reported by Anthropic; we
-> knew that it was possible in theory, but didn't expect to have easy ways
-> to trigger it. After fixing the splice issue, I used AI to identify
-> other unbounded folio refcount users, and it flagged various skb-related
-> paths. I made it actually reproduce unbounded references. These patches
-> address the paths that were actually reproduced.
-
-> I ran tests before and after applying the changes, using a kernel with
-> reduced folio refcount limits. These tests focused on exercising the new
-> error paths and checking that the refcount limits were respected.
-
-> These tests covered AF_PACKET, nft dup, NFQUEUE, software GSO
-> segmentation, TCP receive coalescing with dropped ACKs, and socket
-> splicing.
-
-> I also ran the following networking selftests successfully:
-
->   - net:tls
->   - net:udp_splice_checksum
->   - net:udpgso.sh
->   - net:msg_zerocopy.sh
-
-> If there are any further tests I can run, please let me know; help with
-> testing would be appreciated as well, as I only have access to limited
-> hardware and have limited net experience in general.
-
-> [1]  
-> https://lore.kernel.org/linux-mm/20261112-refcount_overflow_stable-v4-0-ad3deef0bd23@kernel.org/
-
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-> Changes in v2:
-> - "net: skbuff: limit folio refcount when copying skb frag references"
->    - Fix skb_zerocopy() kernel-doc indentation
-> - "net: skbuff: limit folio refcount when splicing pages into skbs"
->    - Mention nfsd connection teardown in the description
-> - "net: skbuff: limit folio refcount when splicing from sockets"
->    - Propagate the error through an "err" pointer
->    - Document the skb_splice_bits() return value
->    - Update the description accordingly
->    - Drop Pedro's Ack
-> - Extend the cover letter
-> - The GVE issue sashiko reported has already been fixed in commit
->    3946899dbeac ("gve: fix RX page refcount overflow from INT_MAX
->    pagecnt_bias").
-> - Link to v1:  
-> https://patch.msgid.link/20261118-skb_refcount_overflow-v1-0-5551b4954c3f@kernel.org
-
-> ---
-> David Hildenbrand (Arm) (4):
->        net: skbuff: limit folio refcount when copying skb frag references
->        net: skbuff: limit folio refcount when rearranging skb frags
->        net: skbuff: limit folio refcount when splicing pages into skbs
->        net: skbuff: limit folio refcount when splicing from sockets
-
->   include/linux/skbuff_ref.h |  53 ++++++++++++++++++++
->   net/core/skbuff.c          | 117  
-> +++++++++++++++++++++++++++++----------------
->   net/ipv4/tcp_output.c      |   8 ++--
->   3 files changed, 134 insertions(+), 44 deletions(-)
-> ---
-> base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
-> change-id: 20261117-skb_refcount_overflow-75a0034e469e
-
-> Best regards,
-> --
-> David Hildenbrand (Arm) <david@kernel.org>
-
-For the series:
-
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-
-Thanks, David. Btw, definitely no expectation that all sashiko low
-severity comments get a response, let alone are addressed.
-
-The series has a merge conflict. Just figuring out how to best
-handle that, but an LGTM in the meantime.
