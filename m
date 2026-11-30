@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044778;
-	b=CTArtO9mRiaoMZ9rZ4lkG60XabX9ESUgvI+7xBFjIjrZ5PFMDV/T3UZn8iVQ9Mu99SrA
-	 pS+37MFspr52RPemEvauLiS00IIrTwclvFg5g93KlzO0GJydHPPJC5f6eq4TifLm6jixd
-	 4QIPN/v4ChpllOpTh7Fn/KWZ3qjKnJz94kgxRBjJLAmYS1mQUpwfS3NKEso3NQ3Zl/Y9V
-	 mtnSzZB0+bRbZvNgyhTl9FtYEp69RQ6yeFayUd8IFX7dTzpFJQDe3P8Z7eu441WI2dbPk
-	 X8fyvRiOy2Nfhg+WT6bBOFBwYKhhsljRRq7Zf4wpBL5d4xeCSPrWcMZqwivfHtZ3Z6g==
+	t=1796044781;
+	b=zZSx5WwOfER/AodCEAT/BB/hpjfqfkxvwfSFebdHJgTUJ/aLMy5I1ZCLzkNjC4XECHt2
+	 qcv/RVttdgHfNk3JuwwNAGdtsD9qPsXDhQdDQUhcBCIP3yIgl7MPsg2x5nX0MfpgGq3bS
+	 pDnq6MOh71NXpU8l0VlzHewIyhZPhyzvFtPzZBz/FWQqEsRB9CxV9DI+OlBY5KeK7le8K
+	 Ge7PA1APE7WdBEuzt3FMTTDVp9/SjfjGTGmmj0nFaHERz8KD9Xfc37ItBp5P4iOjSRFOl
+	 hkoO0PyVGisJ2HvWzPyIIHkQQIQewQGXaaO51SBP7jPkDiriHQeXBKXMzUA5GvqAHIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044778;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4v7jsDr8fTJd6IqJAh3hw6ztDeL1xrf3Xe7V5tDGYdI=;
-	b=COrFMv2K0+71kqUe4Z0So2UR5XiDVut3M7F6/uRC5cD1VCxikse+fH2l3gE860uoxd1u
-	 rYNxr/V38S0TaNEU5QRQFEoE9mHKGYI/ILBmLTioCcLUOqBTpxfLOeL+n9DrW464XAN7b
-	 bp64ebZ21tM7RXWpV6/vXEE5StOfd7L3ahK/EcGJWog+soaPftvb5vlcCIHy1p7bw5nK1
-	 qjvjgKXMD3IRs7PfmcX0ckrfVHUmhKUq+z5GXu80a4APECIwg6D3TIjjti/3NFan2npn3
-	 jEEQYfKwTTu1p/SYVsV9q5riSVJ7PLU22H/vCIE+G3qbfXzqb7FXxO22Sle/6jiphFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044781;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=QwdYAz6JkQZ6dIA16feKMkZDbNWg9wo02Rmv5zpYUnE=;
+	b=MRBEFcvLvdtBnAxaXjV1JxFvDCUZBwEScOqUxamn57ox8jeV2r67REDxiQbeCWammUcH
+	 yTa8Md7BNBTxKIyy//L9OXsncu0i4T7IFOiiECwGII6TI6EgMw7gPqrHSU1QE+9yusqvu
+	 jcy/pUzpRorBGzHCinJW1GbeZp890ec6BffoU0ETq0WswtE++bWj5awRvS2byXnsTWTgH
+	 F33nPA/PcNJPul7OAQOOMZmt1g6PcpoutEM8SS2FHQdu5PQDjr4zY1r2HaBO7eEZ3A6HL
+	 QI/gk0k/qxhuOWrieRaogpTaL1adfT4rceICmNTV4qPthkk6nNiTqFNJAFFjsIpHchA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="f5Gm/3a8";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=none header.from=huaweicloud.com;
+	spf=none smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB870606A31C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB870606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f5Gm/3a8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4v
-	7jsDr8fTJd6IqJAh3hw6ztDeL1xrf3Xe7V5tDGYdI=; b=f5Gm/3a8SgM48k/yzG
-	vzaUM3i5PkkDIN0s5fdEz5lHwRy9lIZ5kA4vSB1r3P8dqF4/EH077ogBq3BwGVHt
-	/yxVfqeoJOBZyVk9D5+ew6yRpk/sHaXYR+Q4/1fS5SR0nnArNM9SCkFR8iwsCpip
-	iVRAv5OhTZ/TlmKoVW09cDnmU=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD33yTLdw1rjPNqLQ--.61437S2;
-	Mon, 30 Nov 2026 21:19:08 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: p.zabel@pengutronix.de
-Cc: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com,
-	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	hppiscas@163.com
-Subject: [PATCH] reset: imx8mp-audiomix: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:19:06 +0800
-Message-ID: <20261130131906.82444-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6194E606A336;
+	Mon, 30 Nov 2026 13:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6194E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jdPkN3Nrwz1yTY;
+	Mon, 30 Nov 2026 21:19:24 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 1FBD340561;
+	Mon, 30 Nov 2026 21:19:37 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAnZPPndw1rbJCgGQ--.57122S3;
+	Mon, 30 Nov 2026 21:19:36 +0800 (CST)
+Message-ID: <86f04f98-36b4-48d3-9ee9-f4545c53bfd1@huaweicloud.com>
+Date: Mon, 30 Nov 2026 21:19:34 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,45 +51,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V2] xfs: remove duplicated lines
+To: Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>
+Cc: dgc@kernel.org, djwong@kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com,
+ wozizhi@huawei.com
+References: <20261126135947.2820748-1-wozizhi@huaweicloud.com>
+ <20261130125256.GA27971@lst.de>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <20261130125256.GA27971@lst.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33yTLdw1rjPNqLQ--.61437S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKw4DZFW8tFyDGrW8ZrWfuFg_yoWkuwb_Wa
-	yvvr1xJa1qgr98CFnFqFs3ZrZYya98Wr1xJan5tas3uay7ZF1F9rs0gr1Fvw17Ga18XF98
-	XwsYyFW29w17JjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRiv31JUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7gwv92sNd8zPYgAA3K
+X-CM-TRANSID:gCh0CgAnZPPndw1rbJCgGQ--.57122S3
+X-Coremail-Antispam: 1UD129KBjvJXoW7Aw4xXrWUWryUCr45JryrJFb_yoW8Xr15pr
+	4DWwn0kFsxKF1xGrZ7Zw4UuFy0yws5Xa97tFW5Wry8AFW3AryxCF48Gr17XFy7XrWkCr4f
+	XF1FvwnYy3yDAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUyvb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2
+	j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7x
+	kEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxG
+	rwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4
+	vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IY
+	x2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26c
+	xKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAF
+	wI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU17KsUUUUUU==
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-reset-imx8mp-audiomix.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but RESET_IMX8MP_AUDIOMIX does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+Hi,
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+在 2026/11/30 20:52, Christoph Hellwig 写道:
+> On Thu, Nov 26, 2026 at 09:59:47PM +0800, Zizhi Wo wrote:
+>> From: Zizhi Wo <wozizhi@huawei.com>
+>>
+>> Remove duplicated lines:
+>> - xfs_ondisk.h checks the size of struct xfs_attrlist twice.
+>> - xfs_rtgroup.h declares xfs_rtginode_irele() twice.
+> 
+> These look entirely unrelated, why combine them into a patch?
 
-The issue was found by our static-analysis tool and manually reviewed.
+I squashed them together because when I sent a similar dead-code cleanup
+series earlier this year [1], Carlos suggested that trivial removals
+like these don't really need to be split per-file and could live in one
+patch. I took that as the preferred style for this kind of change.
 
-Fixes: 6d6818abec26 ("reset: imx8mp-audiomix: Switch to using regmap API")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+Carlos, do you still feel the same way here, or would you rather I split
+this into two patches in v3? I'm fine either way.
 
- drivers/reset/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+[1] https://lore.kernel.org/all/aprh7OnJPCL-iIIK@andromeda.toxiclabs.cc/
 
-diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-index eda9c69..1fe8bde 100644
---- a/drivers/reset/Kconfig
-+++ b/drivers/reset/Kconfig
-@@ -156,6 +156,7 @@ config RESET_IMX8MP_AUDIOMIX
- 	depends on ARCH_MXC || COMPILE_TEST
- 	select AUXILIARY_BUS
- 	default CLK_IMX8MP
-+	select REGMAP_MMIO
- 	help
- 	  This enables the reset controller driver for i.MX8MP AudioMix
- 
+> 
+>> Fixes: 650b774cf944 ("xfs: add static size checks for ioctl UABI")
+>> Fixes: 6b08901a6e8f ("xfs: add realtime reverse map inode to metadata directory")
+> 
+> and no, removing dead lines is not a fix in the Fixes: tag sense.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Understood. I didn't add any fixtags in v1 since I considered this a
+pure cleanup, but Carlos asked me to add them during the v1 review [2],
+which is why they showed up in v2.
+
+Carlos, could you clarify how you'd like this handled going forward? I'm
+fine either way too...
+
+[2] https://lore.kernel.org/all/awgy2d_SbrvHtvkI@cronus.toxiclabs.cc/
+
+
+Thanks,
+Zizhi Wo
+
 
