@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.77.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043107;
-	b=Q9khvfytAa5GhWUyHyiY77nq9Qz2PPFm+sw9Ab61oGB18f7bB9WFfiT768GNrglLlnRH
-	 VnW8ir14GQ/0oFXGx2m0pYSLl3P+X6BbuRUIK92Rejb6BeFyT7e+nwxB8r0J7Xosad1Dc
-	 YJgGO1FxoDTPaNUAQcYc3GP0w4y/lQMvk9Yi7yvyetsPiSYl8qu3VPN39u4NXUHK+Jx1Z
-	 ziwJIhCbwDu3p1cRzAqbo5ElLuvt7tw3AkKCqa8tKwILLCGgCKcz/6cc5/9x0aQnc3s65
-	 t7fJEGPxHuBGSiapAff7OII5xvpdXOzE5elrgAk3a8Rt9zXzzWx5rf3hPJsBOb5YaPg==
+	t=1796043106;
+	b=sEdO7wSZQs4lQN9m67w9IZIFAIh1cTsA3nWCtmgwmzdahZCUlEZXx2fjTzI7pbomRjEF
+	 kr4l39lRbXcgpOdOcxRtFTvxeHKwFHP3rCzh174cM9L1WAlTZbOeQ1C3azVgqKgtAy5og
+	 JM0HvxG4q01qP8hn0oHj7YrrIFLVXXN7BxS4ib7n6Mf9ZkkZn8eq1kvL5AXLhMl0i7rbz
+	 isNqs6ELMqAMK2daHeAkAjMlJ/pWo29mLLAhec0862G+zXWB9i54UZeXmxYoHZ6OQHkPb
+	 aNMT+EuXLQPN+BU+uRXUh+x6YuHnN6peYREgqImXy4xc/H/vYKIHZnhda3aQTkmxaRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043107;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Tz8EmYMb2opXLWN/UNo6eMERcCgoPbSj9688SHHAceQ=;
-	b=daa8V6rQWSpRxg1ULcibVWmi94jzHEYnEY8m9PacSir4+56UIKfj56gijJ6G+jCpHfJ4
-	 rTuX+TfQVslGy4oGng6lUAvbjqXmHu0iuhTMxrsOYG9DdkxrHfWZmrh1UOo8Q7R/Af9LJ
-	 sx19czJ3qojPQrnwwmvaePX3JNAPfvmZjiLOVoyebJ7kCgRjTkowXBuyMbs+rEr+a/H5r
-	 oG5KxWd53vkDzr/WZEWk8rVJSW8G9nNDKVMVA0n7RB44HjPhWGECSa+HfF2GWWABKtb1q
-	 nV7PKc2v7bjtpOiJmsFaDhmZeqqiyTj/QZzp6Mqnt5hPV1riEYG7czYl8ciilLB2Bfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043106;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-Amp-Result:X-Amp-File-Uploaded:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=lz76Omp9GU5Tj7KjvnysHnZJJEq8eBMyRc33u3DOIZY=;
+	b=Rd3x73lfJfOvcIKWen3aVK3CsOslkwzEmYlJU/p8QaS+OpdLWs7Chp9ylzma9J28lnQB
+	 gJHr2ALh889BD+Ls88uc550/d/Agij84NSK66afK4MqfUuSko0aqCurNknUol566eIukp
+	 to3RLgBUYhqoVU54ZBdBN755OXHrJ5WsQlLDvpEr3ilhbKuMUJIhk5cwasZ/a5oU1AaRT
+	 0Xf0agtRoR8gpU+VHyU5YuSNtFPDuHby/HdETjhjIdX++SkzNRazg5LO9vf+8jKieY3UN
+	 jO3dwbncC3DLEnETXPiNsx8IlRhdtVd4EL3vhUE8+vCf+udyyp9d0mGFxuaCwD331Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UQmde1Tz;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED55606A320;
-	Mon, 30 Nov 2026 12:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED55606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=UQmde1Tz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Tz
-	8EmYMb2opXLWN/UNo6eMERcCgoPbSj9688SHHAceQ=; b=UQmde1TzGWkPOVzBCP
-	3bNi+GV93Q2zHilU1lxQjYxdugtr0yVJ/u70d6fe2vDu7n6OVodWtXQlHcY5LzBB
-	lA0jS1LBz+YmuPlRdQY8Fv1YWf6Iu98Qsy01tygp0W0GxFa9dfA1XR0Il/zMqffh
-	X2PpaoezRIBhlCbB7x2X+1xkk=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnr4ZKcQ1rok54IA--.56739S2;
-	Mon, 30 Nov 2026 20:51:22 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: lee@kernel.org
-Cc: pavel@kernel.org,
-	griffin@kroah.com,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] leds: lm3697: select REGMAP_I2C
-Date: Mon, 30 Nov 2026 20:51:20 +0800
-Message-ID: <20261130125120.76022-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dmarc=pass header.from=mobileye.com;
+	spf=pass smtp.mailfrom=mobileye.com;
+	arc=none smtp.remote-ip=207.54.77.50
+Received: from esa3.hc555-34.eu.iphmx.com (esa3.hc555-34.eu.iphmx.com [207.54.77.50])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44729606A335;
+	Mon, 30 Nov 2026 12:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44729606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=mobileye.com; i=@mobileye.com; q=dns/txt; s=MoEyIP;
+  t=1796043105; x=1827579105;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=/zcdcyXGEZ4UTJ77qZO6FchplSdWNDymLmZvjvd2RZI=;
+  b=Bo33nB599J3+v7PTreKPMCwYMVluBeooMAKmScLtNVVZeylcvzmljNyc
+   qwTb4S4dzZoHj2IDNM8tAu649S1oM5KZk7mnWOl+XCnhK/IIkaBcQRNMZ
+   VHGHq+MwiNPZK3nccNvf54Pac6hhDdYn1WGKQA3GCOaaO+KCCxfCT1z/2
+   2Wwo+XrjWkvzBOtvI0wFSOFBoGsnmmCQnSEP8wnmgeRx9iuFyg3D132T3
+   h8ewzmzhLWcOcQGgPU+aaMFQLXzogxnNHIrob2iR9M0dNO5RCwhdXLLph
+   nM+iLnykKr4vn2rbB7RU6OJEZ9QeB7K9xsvt7iduA1PETyIHe55f5IiSU
+   w==;
+X-CSE-ConnectionGUID: aNG6HT6VS+i8gCwUktftPg==
+X-CSE-MsgGUID: F4gkSDLSRquuFLM5GIjMtw==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from unknown (HELO ces01_data.me-corp.lan) ([146.255.191.134])
+  by esa3.hc555-34.eu.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 14:51:33 +0200
+X-CSE-ConnectionGUID: ExDpAV+9TYO4USJprKaXXQ==
+X-CSE-MsgGUID: HM0tQ8LyQouB9Ff52Zf8BQ==
+Received: from unknown (HELO epgd071.me-corp.lan) ([10.154.54.2])
+  by ces01_data.me-corp.lan with SMTP; 30 Nov 2026 15:00:07 +0200
+Received: by epgd071.me-corp.lan (sSMTP sendmail emulation); Mon, 30 Nov 2026 14:51:32 +0200
+From: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+Date: Mon, 30 Nov 2026 14:51:09 +0200
+Subject: [PATCH 1/6] dt-bindings: vendor-prefixes: Add arteris
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,45 +65,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDnr4ZKcQ1rok54IA--.56739S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrtr47ZryUZF47uF18ZF17trb_yoWkZFX_WF
-	4Fvr17ta1vgrW7GrnruF4xZry0ka98WryUAw4kt3s3X3y3ZF1Sq398Kas0v347Ga1xJF15
-	uF48Ar4jkw17GjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRETKZDUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QqMVWsNcUrfEQAA3t
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-flexnoc-pmu-v1-1-76c1ecf6f188@mobileye.com>
+References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
+In-Reply-To: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
+To: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-mips@vger.kernel.org, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+X-Mailer: b4 0.16.0
 
-leds-lm3697.c initializes an I2C regmap using
-devm_regmap_init_i2c(), but LEDS_LM3697 does not select REGMAP_I2C.
-The driver can therefore be enabled without the required
-register-transport implementation and fail to build.
+Add a vendor prefix entry for Arteris, Inc. (https://www.arteris.com/).
 
-Select REGMAP_I2C so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
-
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 5c1d824cda9f ("leds: lm3697: Introduce the lm3697 driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
 ---
-AI assistance: gpt 5 (patch preparation and review).
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
- drivers/leds/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index ba2002969373..70ec986b1aee 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -180,6 +180,8 @@ patternProperties:
+     description: ArmSoM Technology Co., Ltd.
+   "^arrow,.*":
+     description: Arrow Electronics
++  "^arteris,.*":
++    description: Arteris, Inc.
+   "^artesyn,.*":
+     description: Artesyn Embedded Technologies Inc.
+   "^asahi-kasei,.*":
 
-diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-index 7ec2c8d..488d941 100644
---- a/drivers/leds/Kconfig
-+++ b/drivers/leds/Kconfig
-@@ -978,6 +978,7 @@ config LEDS_LM3697
- 	tristate "LED driver for LM3697"
- 	depends on LEDS_CLASS && I2C && OF
- 	select LEDS_TI_LMU_COMMON
-+	select REGMAP_I2C
- 	help
- 	  Say Y to enable the LM3697 LED driver for TI LMU devices.
- 	  This supports the LED device LM3697.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.43.0
 
