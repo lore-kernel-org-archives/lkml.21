@@ -1,90 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076254;
-	b=CISZKMHomI7OroNEOT0Ss7VP7utrr2dj1M8NuSaMXYKPN1roJ1I6CL4cLwIGgyOCqZY5
-	 sFf76J7gyjmC0YjS7gBuYdfqsBsDsoBbSbPQkH5WX3G1c4oeVy5ZEqX2GjBcMSTrvWgsX
-	 +nWXykXgj59nD3Wx3qBLC3/tvKbio6MGfhSOc/lJ/yIPfPC1Yh8CWw3HY5sVdaUHsBus2
-	 fi+gXoV4+F4lX7CGzgQTZJSdxk8PWuA4L1u9aK4Ju/mC4E5ZJ5ucM4BamGNqtilPpPPia
-	 pJdIHxDW308+4PtMVGdwcyUbRaNOFt1+S/8JsYCeqhiKga36+7T9TvtkMKOQEJ6afIw==
+	t=1796076282;
+	b=j+mrhgFWQfMmiXKZ4q9ojdz0jB4REfOZpFme0HnFB74wNO6l0nzOVn2qwTqnmDJQecCV
+	 gFssmqcwR69h+RKS32Dpmuls4Qh+xuCrCgr9jFxZHxQFPb2l49Dxw6nhvMWeNlK8092sR
+	 2fACVIgsFw7eYC3qqnoWTf+UY31xxtpoSt1uhjOLuYbSf+DZMaIATI/Be35TnjHdGU6Ok
+	 X3tZq2osVuOmjaJoXQ0Z62r++poxYO5PsfNPQlKMP8oTc9pa84LD80nJX84pDKb0RAPZF
+	 rB5tq8wZMGcOrnr8/ebqJjYg9eN55RSVJwDoRp4vpc04ALYbvKbNS8hMwE2x75oSC1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076282;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LXud998Jn1V1d7I7cGW9Jv9k7OHeW9YnhgdgKMCKK1I=;
-	b=H97dXl2OmmtgNgbQBJGE7tJEw8D8kFyeoLwZtrFB++jZ1FCQBTMuMpN2pYbVTRNatXpv
-	 zkFiKOY0RmNq1Uj5UlWM8VrX3PV3OMEtN2VfIdezZjO9e6H6+x4OuJnekmRbCDvzvyF+G
-	 xifkJowPns2BC6S4yZDl9lX1plipCODBOVQo+HZaSxq3M+bmB89Vxp4n+QpDQXOnsJJf2
-	 GkTF6Oy1weRn9qEBI3GmD8yCYDJ+OF6y+36Nxr2wKP3zqLfwl+Ltp4rIeDCluUVyT/sOV
-	 JoXXt0lQWRYT555PFbzIjOjpqkVXZEh6OXt3cw6ootwrHJizxVWj6Nx717YUoTZwJGA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wsBsf1BBO9wYp3Myh4dxGMVL21hGYMFc5I/4HGO1D54=;
+	b=wzIPZ/U7G7Mw0LXZRGfXHHSs6hw/K8DquRgPs+gMYvqYYa6nXunZlWATNQHl6NhT8k5n
+	 3D5wPmdX01YOBi7u0EVgg9JNandT5fxdc6xLVA0yLFpqjJfmxSsRt98Mljupd8zZ4Kbbi
+	 pqhMv81M/HZD1BUiGrn9j7Hr7WEXWoD6vyKWCDLCOVBpkFG6PgjR1I+wV6MvgJmHFJvpH
+	 fXAq1bIcTMGqo+eR7Gdeb4Sr5kaRZzBI0myvhmuZIl0zIoC6nz2VzgIRuIPL8gT8lNZN5
+	 RvkAKu5MgJCSt0nULF9hG94cvIwIOuezQxDfuHzQWnIovAmX/uxFtdQ1/BvKvPVDCuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=J4j4vlAZ;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MRp1p3xm;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E537C606A31A
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E537C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26989606A31A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 22:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26989606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=J4j4vlAZ
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c513a854320so829251566b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:04:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MRp1p3xm
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3854627c1c8so14167724eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:04:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796076252; x=1796681052; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LXud998Jn1V1d7I7cGW9Jv9k7OHeW9YnhgdgKMCKK1I=;
-        b=J4j4vlAZF0R8yBIby0r5Nentv10xgWEaNWnv3lsgh2x57/ozyBZptSXQPnRSsX0qjV
-         0mn1dV/srPRX7XEjY4jCecwJKIPP2o64vQXkh0UGX34PdHKNTLwHEbOAq7YO4fKjp/jN
-         TMRe9Rk6ug04LmrEKGxipDz/zzsmi4ykNnkE4=
+        d=google.com; s=20260707; t=1796076280; x=1796681080; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wsBsf1BBO9wYp3Myh4dxGMVL21hGYMFc5I/4HGO1D54=;
+        b=MRp1p3xmH45ipbH334cqTCkAJH782l41vRFy1d1vZZVs6m4CO2jx1PMZpLZMjVvSYG
+         1b+oN/hDKkULAWqA/7OHRIbFix1jtE2p0CP2/sCyftLKICmHOuIWEQCNHsAWH/jjL533
+         okjScxicp8W0lkR3rynwbEq9Cjbb5VkoR7Gh1itX7WfSboA58Ky+Npt4LQwFXaiPcNtD
+         fMHyJqn1G1qLWC3eBmZB0WRijyVS2/ixKLvjeB72eD1D21/2lUqk9dk4IeerIEA7MqkP
+         dWjrx29DzOJuJ/F/Twc/rLV+3MQRm4T87UTrYy62sR0anAs8qAHF2oS0hEp94OVKggMV
+         o2jA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076252; x=1796681052;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796076280; x=1796681080;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LXud998Jn1V1d7I7cGW9Jv9k7OHeW9YnhgdgKMCKK1I=;
-        b=ahzYxhRnXX5mf1AVZ7KQZehYe9dFBhrpNIQRkkIOMmTHa8sg3VAf8zxeY6TPSFhx0H
-         MrstinhOmiYrWsFyVnKW0/MGDNONoauczNwgiu6RnrKxlvP85B+qaKqb5aOV3boc5c69
-         4cqs81nkjTLuojbBMIlKUWPkUizKTK4yJbcRP3WHic0qBgoKVGAE9e6IG7EQncGn2RB7
-         gRlU/Sk3JXyx9TVXcURqKlSKg/gtnODxx5koTSGpJLDWUFvF8WCshXqF2431+ckQitrV
-         AC8aDAS1zeqOUKY7saZzBw4hX253eFkcOgJweKQcM8zBL6lwMTHXX6EkhqWE7vJsr1X5
-         01ZA==
-X-Forwarded-Encrypted: i=1; AL+hErEd5JaH0Z0g4fjkXQAXAOliFFEy9ZxzQLEdE6MhYfgggs5xdkG6rIYVkbiuPKrXyHKFSJsceyAzqjxOU5E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/r3uC+ACMlyRph80ICqcvwr0Qq5+NiEJv+emP4OqxQ8yVzJEXg
-	Z1SOgNu0FcdXwchngsJVOTsfz2cHENr582Y6s6ez0CjiHCRYGP1pU2rweYhsXg0IPZAMUB/LzYu
-	w3ieewg==
-X-Gm-Gg: AZFdTZfsn8hXfMXkytalbUuM8VrsTPWo65q2oNsKEkTevucm3oORZpNA54GyQmHBfqv
-	KUqrbKKb+wAYkDvBtrUCf4mhMXquyFymwvgTIRKPfuQQUP5SDYaatTbW+jbd+yW/Ec8trJfuq9M
-	jkoazcUIUZIxTMbr2MaRSw3c9iLyFwMoRKnzozal2RWiiZmfkMgqHuL33cDNZuIpuh6NGuH2htp
-	U6KcmFzHTPuF2E/+LEn23Wxxq7VTPdo59SsAhGvD/8MgiwsTzFbWPgNx6ARZkxPyFx23jSUAfYd
-	7THWj9a5gxbVNqyluISSPpumKlWJ8UpS8R/HeY/Eglo302yXL/gg8c4qNLSaV167u+ZXx+bktjE
-	WS37Xk1oqcRjJIk43fJi20gqd8B+78l3pNO/HRw3EvW2c3fia/d0V5M2AMjMF8rv2FmtpCjGYEU
-	DwYqUF8NWOJIK6BIZkuUk1ro1pFN2rhcIefADC2Dm8E95uEw5g/EhflbNnwnXOuQsOVe/iOb3Yg
-	RDrad8/Erst3Vc5ZrgKYmBOvYNNjBauoGFquwPpq42okxwyI7heQD2LI+TkVqPIyfTB7/074/5U
-	gOglLaQMQt4xtM3f64lz0T41ePLe+P7F+4BETKMiZs46WaKATyOVI6B31K9KxP36f9cm
-X-Received: by 2002:a17:907:a90c:b0:c49:9231:5518 with SMTP id a640c23a62f3a-c513a884ddamr2705761466b.21.1796076252163;
-        Mon, 30 Nov 2026 14:04:12 -0800 (PST)
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com. [209.85.221.49])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aec3c60sm1161384266b.50.2026.11.30.14.04.10
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:04:11 -0800 (PST)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so5870349f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 14:04:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEPlAa+Lso147rlh7TgKX7rRZsxg71cIKnq56pPmsToNReiGPZJ8BvBP8rYi+r14yTah08mF+f095xc4GM=@vger.kernel.org
-X-Received: by 2002:adf:e009:0:10b0:4a9:2728:fdfc with SMTP id
- ffacd0b85a97d-4abb4c7af34mr47686794f8f.28.1796076249495; Mon, 30 Nov 2026
- 14:04:09 -0800 (PST)
+        bh=wsBsf1BBO9wYp3Myh4dxGMVL21hGYMFc5I/4HGO1D54=;
+        b=vZzJzwvt705239duSYKikFuJL+g1Cf6t9VAyztu5J3yYK1WQtfl8yTrnbH3e8O6DIN
+         fVN5Gd1MrKyDeUTulD6C422IPlQHM2TUGg+g4tWMmxD2AsRLtqj6CGDX1sDtiSjJk/xC
+         +THOo6Jvv2Tnst9zEShr8KC31Len3PiyjZHmLXz3GJMXJEcba2P0f73mCx7f2U0zZFDY
+         vVM8MFOPjTE+5iDaS8E4b7iZL0e01lHys/7lQnEOix3oE862k2BhwjO5RwUlTCXdedYt
+         CjkO6zsGcxWs90LOpvIjOuN06JruT2MIliPY/RWSOvWfgiZ6R+d6X2P/XuCQWMIrLUh+
+         aamA==
+X-Forwarded-Encrypted: i=1; AL+hErHtreOYsZCJY/D/qsLVpYGQAG9loqYf7OhBcU4dQMBdc0fI6D5FDWuo3HDSIV8VXHEOcd9I7HxnnjSdDVg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+YyNpVTMLBm9AgD+xgX3G1MCdK7faVP3zFhi2mUJld+hzHWFlc
+	/A+hbXkFXFhr0XcVdtK/rKabM1QLad/MNMs8XSunEgjkGiqo3MrjEt+gsWX4W614QeUBgN7K9UC
+	5zD3679c0GA==
+X-Received: from dyah27-n2.prod.google.com ([2002:a05:693c:83db:20b0:36a:209:32b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6187:10b0:386:a193:7eeb
+ with SMTP id 5a478bee46e88-386a1938b8dmr29683251eec.30.1796076280040; Mon, 30
+ Nov 2026 14:04:40 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:04:31 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,145 +75,156 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261130083913.3428723-1-zhouhaikun5@huaqin.corp-partner.google.com>
-In-Reply-To: <20261130083913.3428723-1-zhouhaikun5@huaqin.corp-partner.google.com>
-From: Doug Anderson <dianders@chromium.org>
-Date: Mon, 30 Nov 2026 14:03:57 -0800
-X-Gmail-Original-Message-ID: <CAD=FV=W0Ho5W=S60JMApwatsGAtYNjdJekHNMD9+BLn-tNEW9Q@mail.gmail.com>
-X-Gm-Features: Aa3M54owuVF3qQ4wMP6pabcw4MfolukovIq1frWFHigskQMiwFjU18zPjaZvOhE
-Message-ID: <CAD=FV=W0Ho5W=S60JMApwatsGAtYNjdJekHNMD9+BLn-tNEW9Q@mail.gmail.com>
-Subject: Re: [PATCH] drm/panel-edp: Add edp panels used by mt8189 Chromebooks
-To: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
-Cc: neil.armstrong@linaro.org, sam@ravnborg.org, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	daniel@ffwll.ch, airlied@gmail.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130220437.4099852-1-irogers@google.com>
+Subject: [PATCH v11 0/5] perf symbol: Fix alias end fixup and optimize sorted array
+From: Ian Rogers <irogers@google.com>
+To: Namhyung Kim <namhyung@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Alireza Haghdoost <haghdoost@uber.com>, Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi,
+This v11 series rebases onto perf-tools-next (4a7008f739a3, including
+Alireza's lazy symbol loading series) and splits out the 5 standalone
+struct symbols sorted-array bug fix, cleanup, and optimization patches
+from v10 so they can land cleanly on their own. The memory-shrinking
+patches (v10 patches 6-12) will follow in a separate series alongside
+their unlocked call sites and locking documentation, addressing
+Alireza's review feedback on v10.
 
-On Mon, Nov 30, 2026 at 12:40=E2=80=AFAM Haikun Zhou
-<zhouhaikun5@huaqin.corp-partner.google.com> wrote:
->
-> Add a few generic edp panels used by mt8189 chromebooks, For
-> BOE-NV122WU0-M40 the enable timing required 50ms and disable timing
-> required 100ms. For CMN-N122JCA-ENLC1 the enable timing required 80ms
-> and pre_unprepare timing 100ms. For CSW-MNC207QS3-2 the enable timing
-> required 50ms. For HKC-MB122DS01-1 the enable timing required 80ms.
-> For TMA-TM122VDXP01 the enable timing required 80ms and pre_unprepare
-> timing 100ms.
->
-> BOE NV122WU0-M40:
-> edid-decode (hex):
-> 00 ff ff ff ff ff ff 00 09 e5 02 39 00 00 00 00
-> 29 24 01 04 a5 1a 10 78 03 04 83 9b 5e 57 94 25
-> 1e 4f 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-> 01 01 01 01 01 01 9c 3e 80 c8 70 b0 3c 40 30 20
-> 36 00 07 a4 10 00 00 1a 00 00 00 fd 00 28 3c 4c
-> 4c 10 01 0a 20 20 20 20 20 20 00 00 00 fe 00 42
-> 4f 45 20 43 51 0a 20 20 20 20 20 20 00 00 00 fc
-> 00 4e 56 31 32 32 57 55 30 2d 4d 34 30 0a 01 a7
->
-> 70 20 79 02 00 20 00 0c 9a 0e 00 02 39 00 00 00
-> 00 29 1a 00 21 01 1d 44 0a 6a 06 80 07 b0 04 80
-> ae 79 5d 85 e5 91 5a e2 1b 02 35 54 00 80 00 80
-> 00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
-> 22 00 14 0f 72 02 85 7f 07 c7 00 2f 00 1f 00 af
-> 04 3b 00 02 00 05 00 81 00 15 74 1a 00 00 03 01
-> 28 3c 00 00 00 00 00 00 3c 00 00 00 00 ad 00 00
-> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 7c 90
->
-> CMN N122JCA-ENLC1:
-> edid-decode (hex):
-> 00 ff ff ff ff ff ff 00 0d ae 4d 12 00 00 00 00
-> 1a 24 01 04 a5 1a 10 78 03 0a f5 9e 5c 52 8b 24
-> 1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-> 01 01 01 01 01 01 42 3c 80 a0 70 b0 24 40 30 20
-> a6 00 06 a4 10 00 00 18 00 00 00 fd 00 28 3c 4b
-> 4b 10 01 0a 20 20 20 20 20 20 00 00 00 00 00 00
-> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
-> 00 4e 31 32 32 4a 43 41 2d 45 4e 4c 43 31 01 a9
->
-> 70 20 79 02 00 20 00 0c 44 93 8d 4d 12 00 00 00
-> 00 1a 1a 00 21 00 1d 44 0a 6a 06 80 07 b0 04 80
-> df e9 5b 26 85 8b 4d b2 1e 02 35 54 00 80 00 80
-> 00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
-> 22 00 14 94 5a 02 05 7f 07 9f 00 2f 00 1f 00 af
-> 04 23 00 09 00 05 00 81 00 15 74 1a 00 00 03 01
-> 28 3c 00 00 00 00 00 00 3c 00 00 00 00 8d 00 00
-> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 78 90
->
-> CSW MNC207QS3-2:
-> edid-decode (hex):
-> 00 ff ff ff ff ff ff 00 0e 77 06 12 00 00 00 00
-> 10 24 01 04 a5 1a 10 78 03 8a d5 9c 5e 59 90 25
-> 1b 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-> 01 01 01 01 01 01 ae 3f 80 18 71 b0 23 40 30 20
-> 36 00 07 a4 10 00 00 1a 00 00 00 fd 00 28 3c 4b
-> 4b 11 01 0a 20 20 20 20 20 20 00 00 00 fe 00 43
-> 53 4f 54 20 54 39 0a 20 20 20 20 20 00 00 00 fc
-> 00 4d 4e 43 32 30 37 51 53 33 2d 32 0a 20 01 17
->
-> 70 20 79 02 00 20 00 0c 40 8b f6 06 12 00 00 00
-> 00 10 1a 00 21 00 1d 44 0a 6a 06 80 07 b0 04 80
-> c7 f9 5d 9a 65 90 5a 22 1b 02 45 54 00 80 00 80
-> 00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
-> 22 00 14 cc 7c 02 05 7f 07 17 01 2f 80 1f 00 af
-> 04 22 00 02 00 05 00 81 00 15 74 1a 00 00 03 01
-> 28 3c 00 00 00 00 00 00 3c 00 00 00 00 80 00 00
-> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 51 90
->
-> HKC MB122DS01-1:
-> edid-decode (hex):
-> 00 ff ff ff ff ff ff 00 21 63 01 36 00 00 00 00
-> 00 24 01 04 a5 1b 11 78 03 20 85 9f 5c 59 93 26
-> 22 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
-> 01 01 01 01 01 01 42 3c 80 a0 70 b0 24 40 30 20
-> 46 00 0d ae 10 00 00 18 00 00 00 fd 00 28 3c 4a
-> 4a 0f 01 0a 20 20 20 20 20 20 00 00 00 fe 00 48
-> 4b 43 20 4d 59 0a 20 20 20 20 20 20 00 00 00 fc
-> 00 4d 42 31 32 32 44 53 30 31 2d 31 0a 20 01 df
->
-> 70 20 79 02 00 20 00 0c a1 37 f0 01 36 00 00 00
-> 00 00 1a 00 21 00 1d 82 0a cc 06 80 07 b0 04 00
-> f0 79 5c 91 f5 92 66 12 22 02 45 54 00 80 00 80
-> 00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
-> 22 00 14 8b 5a 02 e5 7f 07 9f 00 2f 00 1f 00 af
-> 04 23 00 03 00 05 00 81 00 15 74 1a 00 00 03 01
-> 28 3c 00 00 00 00 00 00 3c 00 00 00 00 ad 00 00
-> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 34 90
->
-> TMA TM122VDXP01:
-> edid-decode (hex):
-> 00 ff ff ff ff ff ff 00 51 a1 61 21 00 00 00 00
-> 1b 24 01 04 a5 1a 10 78 03 cd 4a 99 5b 55 94 27
-> 1f 50 55 00 00 00 01 01 01 01 01 01 01 01 01 01
-> 01 01 01 01 01 01 6d 3d 80 a0 70 b0 3c 40 30 20
-> 36 00 07 a4 10 00 00 1a 00 00 00 fd 00 28 3c 4c
-> 4c 10 01 0a 20 20 20 20 20 20 00 00 00 10 00 00
-> 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
-> 00 54 4d 31 32 32 56 44 58 50 30 31 0a 20 01 70
->
-> 70 20 79 02 00 20 00 0c dc 36 43 61 21 00 00 00
-> 00 00 1a 00 21 00 1d 44 0a 6a 06 80 07 b0 04 00
-> 9e e9 5a 5c 45 94 73 02 1f 06 85 55 00 80 00 80
-> 00 80 12 78 26 00 09 02 00 00 00 00 00 00 00 00
-> 22 00 14 41 66 02 85 7f 07 9f 00 2f 00 1f 00 af
-> 04 3b 00 02 00 05 00 2b 00 06 27 00 28 3b 00 00
-> 81 00 15 74 1a 00 00 03 01 28 3c 00 00 00 00 00
-> 00 3c 00 00 00 00 8d 00 00 00 00 00 00 00 70 90
->
-> Signed-off-by: Haikun Zhou <zhouhaikun5@huaqin.corp-partner.google.com>
-> ---
->  drivers/gpu/drm/panel/panel-edp.c | 5 +++++
->  1 file changed, 5 insertions(+)
+Summary of patches:
 
-Patch doesn't apply cleanly against drm-misc-next. I could probably
-resolve this myself, but it's better if you send a v2 where it's
-resolved.
+  1. Fix symbols__fixup_end() so all symbols in an all-zero-sized
+     equal-start group receive the synthesized end address rather than
+     only the last entry, allowing choose_best_symbol() to reach its
+     binding and name tie-breakers regardless of input order.
+  2. Remove redundant num_by_name and sorted_by_name fields from struct
+     symbols (replaced by @cnt and @symbols_by_name != NULL || @cnt == 0).
+  3. Replace the @sorted boolean in struct symbols with @sorted_cnt
+     prefix length tracking so post-sort appends only sort and merge the
+     newly appended tail (or binary-insert in place for small appends),
+     reducing 'perf bench internals symbols' append + lookup time by
+     90.3% (1551.533 usec -> 150.333 usec).
+  4. Add @sorted_tail_cnt tracking an optional secondary sorted run for
+     out-of-order dso__insert_symbol() insertions with an amortized
+     sqrt(N) merge threshold (keeping sizeof(struct symbols) unchanged
+     at 88 bytes), further reducing append + lookup time by 71.4%
+     (150.333 usec -> 43.000 usec; 3315.200 usec -> 294.000 usec at
+     100,000 symbols).
+  5. Unit tests for sorted insertion, unmerged-vs-merged two-run
+     lookups, and equal-start symbol aliases (including both
+     weak-then-global and global-then-weak kallsyms alias orderings).
 
-Also: please make the subject line a little less generic. The easiest
-way to do that might be to break up into separate patches.
+Dynamic Insertion Complexity & Trade-offs (Patch 4):
+  With a primary sorted run of N = sorted_cnt entries and a secondary
+  sorted run buffered up to B entries before merging:
+  - Shifting pointers inside the secondary run costs sum_{t=0..B-1} O(t)
+    = O(B^2) over B out-of-order inserts, or O(B) per insert.
+  - Merging the secondary run into the primary run costs O(N + B) once
+    every B inserts, or O(N / B) per insert.
+  Minimizing O(B + N / B) balances the two terms at B^2 = N (B = sqrt(N),
+  checked in integer arithmetic via sorted_tail_cnt^2 >= sorted_cnt with
+  a 256-entry / 2 KB L1d-sized floor), giving:
+  - Ascending insert: O(1) amortized (appends and advances sorted_cnt).
+  - Out-of-order dynamic insert: O(sqrt(N)) amortized, O(N) on merge.
+  - Bulk symbols__insert() + first lookup: O(1) per append + O(N) on
+    natural runs (or O(K log K + N) for K unsorted appends).
+  - Address lookup: O(log N) across at most two sorted runs.
 
--Doug
+  Alternative flat-array structures were also considered:
+  - Implicit array BST (2i + 1, 2i + 2): Zero pointer overhead, but
+    unbalanced sorted inserts blow up array capacity as O(2^k), and
+    in-place rotations move O(subtree) = O(N) entries.
+  - Index-based balanced BST (left/right indices): O(log N) worst-case
+    even on sorted inputs, but adds 8-12 bytes per symbol (giving back
+    up to half of the 24-byte rb_node savings) and loses contiguous
+    binary-search cache locality.
+  - Bentley-Saxe logarithmic runs (<= log2(N) power-of-2 sorted runs):
+    Reduces out-of-order dynamic insert to O(log N) amortized with 0
+    bytes/symbol and O(1) sorted append, but degrades unmerged lookups
+    from 2 binary searches to up to log2(N) binary searches (O(log^2 N)).
+  - Packed Memory Array (gapped sorted array): O(log^2 N) insert and
+    O(log N) lookup, but 2-4x pointer-array memory overhead, O(log^2 N)
+    density rebalances even on sorted appends, and NULL-gap skipping in
+    every linear pass.
+
+  Because perf workloads are overwhelmingly lookup-heavy, bulk loads go
+  through symbols__insert(), and upward-growing JIT/BPF allocations hit
+  the O(1) ascending fast path (while even at N = 1,000,000 symbols an
+  average sqrt(N)/2 tail shift moves 4 KB in L1d cache), two sorted runs
+  keep lookups at O(log N) with zero per-symbol space overhead and
+  minimal code complexity.
+
+v11:
+ - Rebase onto perf-tools-next (4a7008f739a3) after Alireza's lazy
+   symbol loading series merged.
+ - Split out patches 1-5 (symbols__fixup_end() fix, struct symbols
+   cleanup, sorted_cnt/sorted_tail_cnt optimizations, and unit tests)
+   from the memory-shrinking patches (v10 patches 6-12), which will be
+   posted separately with their unlocked call sites.
+ - Update Fixes: trailer in patch 1 to 432746f8e0b6 ("perf symbols:
+   Fixup symbol sizes before picking best ones") per Sashiko review.
+v10: https://lore.kernel.org/linux-perf-users/20261124223109.820609-1-irogers@google.com/
+ - Rebase onto perf-tools-next (148690b95cc4).
+ - Add patch 1 fixing symbols__fixup_end() to update all entries in an
+   all-zero-sized equal-start group so choose_best_symbol() reaches
+   STB_WEAK/STB_GLOBAL tie-breakers regardless of symbol order, and test
+   both weak-then-global and global-then-weak orderings in patch 5
+   (reported by Sashiko on v9 patch 4).
+v9: https://lore.kernel.org/linux-perf-users/20261124032902.3859564-1-irogers@google.com/
+ - Drop patches 1-6 from v8 (merged into perf-tools-next) and rebase
+   onto perf-tools-next (964e8b1c9c79).
+ - Remove redundant num_by_name, sorted_by_name, and sorted booleans
+   from struct symbols in favor of (cnt, sorted_cnt, sorted_tail_cnt)
+   and expand the struct symbols kernel-doc.
+ - Split v8 patch 7/10 into three patches (sorted prefix tracking,
+   secondary sorted run for dso__insert_symbol(), and unit tests) with
+   fresh -O2 'perf bench internals symbols' measurements.
+ - Split v8 patch 8/10 into four patches and v8 patch 10/10 into two
+   test patches.
+v8: https://lore.kernel.org/linux-perf-users/20261122050405.80335-1-irogers@google.com/
+ - Rebase onto perf-tools-next (eb79d2fbc230).
+ - Fix checkpatch.pl false-positive typo error in struct symbols field
+   ordering and context_unsafe test helper warnings.
+v7: https://lore.kernel.org/linux-perf-users/20261121071651.67118-1-irogers@google.com/
+ - Rebase onto perf-tools-next (017fcfa4a4ab), adding Clang
+   -Wthread-safety context analysis annotations (__guarded_by,
+   __acquires, __releases, __must_hold).
+v6: https://lore.kernel.org/linux-perf-users/20261117185305.108003-1-irogers@google.com/
+ - Split the monolithic symbols rb_tree-to-array conversion into smaller
+   patches for reviewability (requested by Namhyung).
+v5: https://lore.kernel.org/linux-perf-users/20261116063435.2817923-1-irogers@google.com/
+ - Replace heuristic periodic shrinking with explicit perf_session__*
+   allocation wrappers that shrink on allocation failure.
+v4: https://lore.kernel.org/linux-perf-users/20261113171734.2188066-1-irogers@google.com/
+ - Address review feedback on symbol sorting, alias handling, and
+   shrinking safety.
+v3: https://lore.kernel.org/linux-perf-users/20261110220803.2503416-1-irogers@google.com/
+ - Add symbol table array conversion and DSO/symbol shrinking.
+v2: https://lore.kernel.org/linux-perf-users/20261027231513.816148-1-irogers@google.com/
+ - Reference count DSOs in dso_symbol and fix map_symbol lifecycles.
+v1: https://lore.kernel.org/lkml/20260928075237.3055101-1-irogers@google.com/
+ - Initial RFC.
+
+Ian Rogers (5):
+  perf symbol: Fix symbols__fixup_end() for equal-start zero-sized
+    aliases
+  perf symbol: Drop num_by_name and sorted_by_name from struct symbols
+  perf symbol: Replace sorted boolean with sorted_cnt prefix length
+  perf symbol: Add secondary sorted run for dso__insert_symbol()
+  perf test symbols: Add sorted insertion and equal-start alias tests
+
+ tools/perf/tests/symbols.c | 273 +++++++++++++++++++++++++++--
+ tools/perf/util/dso.c      |   2 +-
+ tools/perf/util/symbol.c   | 340 ++++++++++++++++++++++++++-----------
+ tools/perf/util/symbol.h   |  55 ++++--
+ 4 files changed, 546 insertions(+), 124 deletions(-)
+
+
+base-commit: 4a7008f739a30ee4c22d9f21af362a5128f2628d
+-- 
+2.56.1.839.g22a8290db9-goog
+
