@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.34.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016537;
-	b=puMvBPD9BdM7NR8noNgLRk+Dp50kfEfeofk2soFf2/tFXu9xEMyRJezztk9A90ZSOQtk
-	 irSr4dJMocWrv1H0BzuTsYTrpsmkgNkfv2W46t7Qci8g/u4qJKpSM9JQA8m2eJOW4aihb
-	 y7BbQf3n1kjuUCmvD+oufUVx30Tqj61uEXI3Ddx/L1HTyISq6bT4POZYC62mga3KtYIYP
-	 KT3nfqcjnGII0dTw20gePwcfKYXCptoQNo6jPE13yXDBV4yb3dr6Q5fRnrfAp7/nZxRM6
-	 ybtz/UZK8hvC2+fesFSQTMvI49EzRFypTAb1n2s93ams2HCOV7/JhVqK5Ma1WHaUKsw==
+	t=1796016608;
+	b=q/Oh/luzn1Fw3B1NuQ4hfUvPFMQrod37FMSXz63KP43XG6zPmuryEdVaqHdoLFu8brH1
+	 PgyKIiXucs6Q4NMT6tyCvvKmR06sG12uB+M4i2ANMMmKuUIoYcc0FrtjXEQNDgN+/p9kl
+	 DqaH9q28/IbE5By1UiywqwB4EwBEHkb06nO9gSLz2KK+nu5DdTkhNiexz5Fc2HsWYDUQ6
+	 NZ8TDosMZCim1MIa5qo5Vt4iU6rz2B0rZbuIJfHZPFMgkKx29NNtIeLvXCuhAkPCN2VeS
+	 ZB9dummbCoVbZyQcUzmr2tqYA4t1ALmqnsk8KoH5uaMTqFOukTpPR5CpoSV39n/gkwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016537;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Virus-Scanned;
-	bh=lHtttvutLR3CzGtpbAOGsMAOZFENlpGaQ3/d4DQcPMI=;
-	b=LxcF+Ce3nai1A0HJ9L3A3w7Y4SUpHyDz/4j3XNUVbM7xPHDIG00Tv4cAFzaEKkt6SVpg
-	 th4wYAz52sJbmgiEDLYzqgz+5/zIqN1h4JCyZN1YPTTWwbe2rvpRMnUtP9w9k4Ucgke8d
-	 4z/tLBrxkYearn7aoAGsAuFqgo5VDfuNV807AFxekGnUiZRIML9IHH6VymfIumSVXDRAG
-	 3rN1u00CvuuBDu5RqFDuSzl1QAphT8TsRrycrQKq1YN8rrfvgOWqTGsq/xJQsiNHcMNvz
-	 hqUXTKaakNqGpjBo4cVEAC0SMO5zkwJgWB59Lbva72NY3BngKyFMpdyHodO750bVwdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016608;
+	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=h/BepKK/kysnqbl8TWQGR93FrLfKK8/rfyHrcQD4lSM=;
+	b=NQSp+98Lk48K2O6AbwV7PgpXyeZOa6MP1TbmdJl8gtnJjK/NtUqFVzzJ5kUFRhTDDexY
+	 gnHjsa6V5RcWJb7GIxs+2Gsarhb4qkWu1aSam6jkb3z3+f8N/Wb4mcGCnJrkIxuI8cmaR
+	 qdhH2Xx6eBjFzERhhiUkr6BG1QceKbau1gHpICwynLEB1zZcvf+RkX7hhrJN1FkKluxb2
+	 op8FlENA+LdeNT8tLpehAwFsZ9A1z20qxS0tF/XU5nfT0nIzLL3FpU+ElZEJrpg0PIL1V
+	 yMhuXWXpRXcP4lAcbHQ51+CuRXDNcimJjad22hh/TNbY+6e76ZxdWCXbLN4UHtEB/9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	arc=none smtp.remote-ip=92.121.34.13
-Received: from inva020.nxp.com (inva020.nxp.com [92.121.34.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k2jGOay7;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97129606A689;
-	Mon, 30 Nov 2026 05:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97129606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
-Received: from inva020.nxp.com (localhost [127.0.0.1])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id 1B4C01A0002;
-	Mon, 30 Nov 2026 06:28:55 +0100 (CET)
-Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva020.eu-rdc02.nxp.com (Postfix) with ESMTP id D96701A001A;
-	Mon, 30 Nov 2026 06:28:54 +0100 (CET)
-Received: from lsv031125.swis.in-blr01.nxp.com (lsv031125.swis.in-blr01.nxp.com [10.12.177.172])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8257518000B6;
-	Mon, 30 Nov 2026 13:28:51 +0800 (+08)
-From: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-To: linux-kernel@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76640606A329;
+	Mon, 30 Nov 2026 05:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76640606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k2jGOay7
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 32507411A9;
+	Mon, 30 Nov 2026 16:29:56 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796016596;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=h/BepKK/kysnqbl8TWQGR93FrLfKK8/rfyHrcQD4lSM=;
+	b=k2jGOay7AG0xyzcl6Vp2hAM3wroCVodj5a1BAfyCVT6Jib+E7C2fYEQyWckn8uldut3Gsy
+	W25rqmVj8bG4lV4lUpgyhDhLP+CvB6zN5NskMldSkH5OU4qtXRdgVNJyqJ5YQFqWblIa1P
+	HdZ2vezzombcI6jEgzRhBHqTEbkktvauK43xM47SIyYnVHJN45Og5O0CTxjcfg2KPh5D5B
+	yluceli7MfxINtaz3sLiLQK6rDmlgnRFH81qBQERICgsgy2hcRZds3nIPu2h4J64CvR9hV
+	+dHrCoTtVBSDTHQKmkoQIfxjV8s4N2f3/IAhrxovPlcwsT+9wnL5tYU0cxuNbw==
+X-GPT-Reason: legitimate_transactional_technical_patch_submission_The
+	email is a technical kernel patch submission that perfectly aligns
+	with the personal mailbox of alastair@d-silva.org, containing highly
+	specific devicetree configuration details for hardware support.
+	The From domain (d-silva.org) matches the intended recipient, and
+	the content utilizes professional Linux kernel mailing list conventions
+	(e.g., [PATCH v3] subject line, prerequisite-patch-id, and lore.kernel.org
+	links). There are no signs of phishing, urgency, or marketing; it
+	is a standard technical contribution to an open-source project.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Maxime Ripard <mripard@kernel.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
 	devicetree@vger.kernel.org,
-	alexandre.belloni@bootlin.com,
-	krzk+dt@kernel.org,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	linux@roeck-us.net,
-	wim@linux-watchdog.org
-Cc: vikash.bansal@nxp.com,
-	priyanka.jain@nxp.com,
-	lakshay.piplani@nxp.com,
-	Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Subject: [PATCH v7 4/4] rtc: pcf8525: Add temperature sensor support via hwmon
-Date: Mon, 30 Nov 2026 10:58:23 +0530
-Message-Id: <20261130052823.3758338-5-shivprakash.gupta@nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261130052823.3758338-1-shivprakash.gupta@nxp.com>
-References: <20261130052823.3758338-1-shivprakash.gupta@nxp.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v3 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
+Date: Mon, 30 Nov 2026 16:29:54 +1100
+Message-ID: <20261130052956.216825-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,240 +83,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: ClamAV using ClamSMTP
 
-Expose the PCF8525 on-chip temperature sensor through the hwmon
-subsystem as an optional feature controlled by
-CONFIG_RTC_DRV_PCF8525_HWMON.
+Add initial devicetree support for the Xunlong OrangePi 4 Pro board
+(Allwinner A733 / sun60i-a733).
 
-Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
----
- drivers/rtc/Kconfig       |  10 +++
- drivers/rtc/rtc-pcf8525.c | 149 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 158 insertions(+), 1 deletion(-)
+This series enables the UART0 serial console, SD card (MMC0), and the
+AXP318W PMIC on R-I2C0. Audio, WiFi, USB, and Ethernet are omitted for
+follow-on series.
 
-diff --git a/drivers/rtc/Kconfig b/drivers/rtc/Kconfig
-index 68b17ad29ed4..d5c3468e9867 100644
---- a/drivers/rtc/Kconfig
-+++ b/drivers/rtc/Kconfig
-@@ -537,6 +537,16 @@ config RTC_DRV_PCF8525
- 	  This driver can also be built as a module. If so, the module
- 	  will be called rtc-pcf8525.
- 
-+config RTC_DRV_PCF8525_HWMON
-+	bool "HWMON support for NXP PCF8525"
-+	depends on RTC_DRV_PCF8525 && HWMON && !(RTC_DRV_PCF8525=y && HWMON=m)
-+	default y
-+	help
-+	  Say Y here to expose the PCF8525 on-chip temperature sensor
-+	  through the hwmon interface (temp1_input in millidegrees Celsius).
-+	  The sensor resolution is 1 degree C.  The measurement interval is
-+	  programmable from 1 to 32 minutes via hwmon chip_update_interval.
-+
- config RTC_DRV_PCF85363
- 	tristate "NXP PCF85363"
- 	select REGMAP_I2C
-diff --git a/drivers/rtc/rtc-pcf8525.c b/drivers/rtc/rtc-pcf8525.c
-index f85103529c9c..48bb48c9e38f 100644
---- a/drivers/rtc/rtc-pcf8525.c
-+++ b/drivers/rtc/rtc-pcf8525.c
-@@ -1,10 +1,11 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * NXP PCF8525 RTC driver with alarm, timestamp and watchdog support.
-+ * NXP PCF8525 RTC driver with alarm, timestamp, watchdog and hwmon support.
-  *
-  * Datasheet: https://www.nxp.com/docs/en/data-sheet/PCF8525.pdf
-  */
- 
-+#include <linux/array_size.h>
- #include <linux/bcd.h>
- #include <linux/bitfield.h>
- #include <linux/bitops.h>
-@@ -14,6 +15,7 @@
- #include <linux/device.h>
- #include <linux/err.h>
- #include <linux/errno.h>
-+#include <linux/hwmon.h>
- #include <linux/i2c.h>
- #include <linux/interrupt.h>
- #include <linux/limits.h>
-@@ -30,6 +32,7 @@
- #include <linux/sysfs.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
-+#include <linux/util_macros.h>
- #include <linux/watchdog.h>
- 
- #define PCF8525_REG_CTRL1		0x00
-@@ -82,8 +85,10 @@
- #define PCF8525_CTRL4_TSF		BIT(7)
- 
- #define PCF8525_CTRL5_TSIE		BIT(7)
-+#define PCF8525_CTRL5_TEMP_RD_EN	BIT(2)
- #define PCF8525_CTRL5_XTL_TYP		BIT(0)
- 
-+#define PCF8525_CLKOUT_TCR_MASK		GENMASK(7, 5)
- #define PCF8525_CLKOUT_OTPR		BIT(4)
- #define PCF8525_CLKOUT_CLKOE		BIT(3)
- 
-@@ -241,6 +246,146 @@ static int pcf8525_rtc_set_offset(struct device *dev, long offset)
- 				 buf, sizeof(buf));
- }
- 
-+static const int pcf8525_hwmon_interval_ms[] = {
-+	32 * 60 * 1000,
-+	16 * 60 * 1000,
-+	8 * 60 * 1000,
-+	4 * 60 * 1000,
-+	2 * 60 * 1000,
-+	60 * 1000,
-+};
-+
-+static int pcf8525_hwmon_read_interval(struct pcf8525 *pcf8525, long *val)
-+{
-+	unsigned int regval;
-+	unsigned int tcr;
-+	int ret;
-+
-+	ret = regmap_read(pcf8525->regmap, PCF8525_REG_CLKOUT, &regval);
-+	if (ret)
-+		return ret;
-+
-+	/* TCR values 5 to 7 all select a period of one minute. */
-+	tcr = min_t(unsigned int, FIELD_GET(PCF8525_CLKOUT_TCR_MASK, regval),
-+		    ARRAY_SIZE(pcf8525_hwmon_interval_ms) - 1);
-+	*val = pcf8525_hwmon_interval_ms[tcr];
-+
-+	return 0;
-+}
-+
-+static int pcf8525_hwmon_write_interval(struct pcf8525 *pcf8525, long val)
-+{
-+	unsigned int tcr;
-+
-+	tcr = find_closest_descending(val, pcf8525_hwmon_interval_ms,
-+				      ARRAY_SIZE(pcf8525_hwmon_interval_ms));
-+
-+	return regmap_update_bits(pcf8525->regmap, PCF8525_REG_CLKOUT,
-+				  PCF8525_CLKOUT_TCR_MASK,
-+				  FIELD_PREP(PCF8525_CLKOUT_TCR_MASK, tcr));
-+}
-+
-+static umode_t pcf8525_hwmon_is_visible(const void *data,
-+					enum hwmon_sensor_types type,
-+					u32 attr, int channel)
-+{
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_update_interval)
-+			return 0644;
-+		break;
-+	case hwmon_temp:
-+		if (attr == hwmon_temp_input)
-+			return 0444;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int pcf8525_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-+			      u32 attr, int channel, long *val)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+	unsigned int regval;
-+	int ret;
-+
-+	switch (type) {
-+	case hwmon_chip:
-+		if (attr == hwmon_chip_update_interval)
-+			return pcf8525_hwmon_read_interval(pcf8525, val);
-+		break;
-+	case hwmon_temp:
-+		if (attr != hwmon_temp_input)
-+			break;
-+
-+		ret = regmap_read(pcf8525->regmap, PCF8525_REG_TEMP, &regval);
-+		if (ret)
-+			return ret;
-+
-+		*val = (s8)regval * 1000L;
-+		return 0;
-+	default:
-+		break;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int pcf8525_hwmon_write(struct device *dev, enum hwmon_sensor_types type,
-+			       u32 attr, int channel, long val)
-+{
-+	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-+
-+	if (type == hwmon_chip && attr == hwmon_chip_update_interval)
-+		return pcf8525_hwmon_write_interval(pcf8525, val);
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static const struct hwmon_channel_info * const pcf8525_hwmon_info[] = {
-+	HWMON_CHANNEL_INFO(chip, HWMON_C_UPDATE_INTERVAL),
-+	HWMON_CHANNEL_INFO(temp, HWMON_T_INPUT),
-+	NULL
-+};
-+
-+static const struct hwmon_ops pcf8525_hwmon_ops = {
-+	.is_visible = pcf8525_hwmon_is_visible,
-+	.read = pcf8525_hwmon_read,
-+	.write = pcf8525_hwmon_write,
-+};
-+
-+static const struct hwmon_chip_info pcf8525_hwmon_chip_info = {
-+	.ops = &pcf8525_hwmon_ops,
-+	.info = pcf8525_hwmon_info,
-+};
-+
-+static void pcf8525_hwmon_register(struct device *dev, struct pcf8525 *pcf8525)
-+{
-+	struct device *hwmon_dev;
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_RTC_DRV_PCF8525_HWMON))
-+		return;
-+
-+	/* A cleared TEMP_RD_EN enables the digital readout in register 0x2e. */
-+	ret = regmap_clear_bits(pcf8525->regmap, PCF8525_REG_CTRL5,
-+				PCF8525_CTRL5_TEMP_RD_EN);
-+	if (ret) {
-+		dev_warn(dev, "failed to enable temperature readout: %d\n", ret);
-+		return;
-+	}
-+
-+	hwmon_dev = devm_hwmon_device_register_with_info(dev, "pcf8525", pcf8525,
-+							 &pcf8525_hwmon_chip_info,
-+							 NULL);
-+	if (IS_ERR(hwmon_dev))
-+		dev_warn(dev, "failed to register hwmon device: %ld\n",
-+			 PTR_ERR(hwmon_dev));
-+}
-+
- static int pcf8525_read_time(struct device *dev, struct rtc_time *tm)
- {
- 	struct pcf8525 *pcf8525 = dev_get_drvdata(dev);
-@@ -1240,6 +1385,8 @@ static int pcf8525_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
-+	pcf8525_hwmon_register(dev, pcf8525);
-+
- 	return 0;
- }
- 
+This series is rebased on linux-next (next-20261127) and builds on the
+following unmerged prerequisite series:
+- [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+- [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+  https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
+- [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
+  https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+- [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com
+- [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+- [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+  https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+
+Tested on OrangePi 4 Pro V1.3.2:
+- make dt_binding_check and make CHECK_DTBS=y pass with zero warnings.
+- Boots cleanly to /bin/sh over UART0 (ttyS0 base_baud = 1500000) with
+  RTC, pinctrl, AXP318W PMIC, MMC0, and PMUs initialized; SDHC card
+  verified on MMC0.
+
+Changes in v3:
+- Rebase onto linux-next (next-20261127) and AXP318W v9.
+- Drop no-1-8-v on &mmc0 per Andre Przywara's review.
+- Switch &mmc0 vmmc-supply from reg_dldo1 (1.8 V eFuse supply) to
+  reg_swout2 (3.3 V VCC-CARD) per the V1.3.2 schematic.
+- Change &mmc0 cd-gpios from GPIO_ACTIVE_LOW to GPIO_ACTIVE_HIGH
+  (with GPIO_PULL_UP), verified on live hardware.
+- Link to v2: https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+
+Alastair D'Silva (2):
+  dt-bindings: arm: sunxi: Add Xunlong OrangePi 4 Pro
+  arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+
+ .../devicetree/bindings/arm/sunxi.yaml        |  5 ++
+ arch/arm64/boot/dts/allwinner/Makefile        |  1 +
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 72 +++++++++++++++++++
+ 3 files changed, 78 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+prerequisite-patch-id: cdfb39a40db2a16f92458a1b49ad6192e8aa69d6
+prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+prerequisite-patch-id: b5871e4b44b9b1eb7304601cf984a646bbdbbb86
+prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+prerequisite-patch-id: a733e6bbf6de77dd9f260e65912894fd4d97aa78
+prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
 -- 
-2.34.1
+2.53.0
 
