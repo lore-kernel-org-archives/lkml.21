@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055141;
-	b=RirHIOwn5ANS6SIBdUe81dH6ye9SHBGwrzvDkcDrWQkOly5V1NNSKLt6nSnwpKBFBqjR
-	 IQ19khJZa3ocxZgM2GYvID8PbFaDewUfJq8vl4dvdtKMy1F6rbqCEEvgXQXo5bL82/V8c
-	 UJHvd+ETw6WJHQelkup3yX92doNNmvoWPMaBVG7ZXHe9mvapGY8JShR0dDxqDGg6wqVlt
-	 SK6kmsUHdraDDx8Rk9VkhUarYyf6fVea5rNbcsyaBoNuP2XdPZ9euA0LLX9E6Y4sjnaTr
-	 ndzwQnaULSNFPevLOltWq/qsSOZJAIVy3fl6DFSZqAjr3ZokRLQ58vqVGc27laB3UmQ==
+	t=1796055144;
+	b=4N4JlyXoXQKbLHHCvwlQcJVWuQ3YDKU0WndTic6skunlawhNkq5RtDYdGjzoNQA/+Hdb
+	 lA+e0IO1SUVCTksXazdbhArj8fwOSxFBFip9WIQi6KSYhbUVDsmCX6p3byH+VUHaXlJUM
+	 qo4KvARStEhZoXDUl9fNkd+KpC4vEYIJI4BXgrtB2Ctj8X9NCOGzd5sA9bUyhgltA34vZ
+	 yipUBZYiukFWNm7ZbWHTNxvHvUf0i5zgh4tswJH0C/dJMRejjYIlQxc75vc5RGsR3+3Od
+	 Oqoeemq36WZ5RE5aaPBhmH0EpG0WchJJYHjEY61aTZsssXZzUoVPRhFoR0vqsdWHsDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055141;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=fZQ66PC0AOx7Tq9cDl5qsd/Duekz2r7TnxVxFw4o/zI=;
-	b=Ul9+nt1Iv77y7ErEOOi1d4kZQizlwvftF4a1IQBhQHQGmHDXDTL2J+NWw7GCA0KJwG9m
-	 MnxtSpcLcIZ4UhhwXlK2Rt2wCPXjKGQ9Sufn2Cx33kFUTATe7b8Pp8JIVjpdktNyhgQEs
-	 9Sw30J8ClrELWWGmO3kxJdx2fQYpvu9J0h8EYlT56/SD31ZdTGUz+6mbKTVRT39hYYB7p
-	 H0c4f2r5EV0varR2rsdIWEGs6tNUpkqJO1J21VwkYHl1vTrW4jxiQRsBOwatWOxnP9f05
-	 ucD5H75G/pYsOGb43FaJF3Kl3DS2b7dhcLr1WveoVPQdZmbeYydh4qfHuoV4EVql7Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055144;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
+	b=k4aYScI7GxWhGUwwLI2FCgDXJqo2TlReqmM79wEmcuwyOqcgTJCATBytMGn40N1okE35
+	 D2a31FDFA+0IUuj84Rz4foEEfD0Seu2sgwO8arXQXZrLZJ6AWdnjelqHtBVrzWdjAPPEQ
+	 PdlJkc7+qmBcYuPI9+HqcHKuutOYj2GW1DvVAu3KBJTMQW31+/ZYG1K2F6UVtNn2XIB1L
+	 36P9qdgTYY55M7UoY7OBb94PhAtaFR4pEH3DgxNiTZ7foybhl/wdO8KcUl/CMu5gEWLcR
+	 Uk7DMpLtHkbHZqhGsP8xJUcqzs0a67mMJuzy65OTNXmEoQgRsqCLhOi0VRMTXNxv1sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71317606A320;
-	Mon, 30 Nov 2026 16:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71317606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=fZQ66PC0AO
-	x7Tq9cDl5qsd/Duekz2r7TnxVxFw4o/zI=; b=ncGVL1qrxoXfN+GLuxFoFXY4Kb
-	eP4w8xgJQUKqK/giDFc1cbqHhyGMYdiUWN6Q4sSmp/S3NzxooLGfKtc6IH7sGBHF
-	5mHqCl7PoUTQlGehGNp7IPkBB1LXW36Dz9tkpLhHD26sQ8wAf6s/tE+/9HqOuLfx
-	gfp/sQJauMctmdflQ=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.11])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkCmygBUoA1r1JpqAg--.53298S2;
-	Tue, 01 Dec 2026 00:12:05 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Peter Hurley <peter@hurleysoftware.com>,
-	Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] tty: do not drop hangups during reopen
-Date: Tue,  1 Dec 2026 00:12:04 +0800
-Message-Id: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5880606A32C;
+	Mon, 30 Nov 2026 16:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5880606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=h8LnaNkG
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jdTYq3K6Mz8vHS;
+	Mon, 30 Nov 2026 17:12:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796055135; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MB5qQ20HttNQCwAdXTDOyNAodlglnUJGXERNwUVtknA=;
+	b=h8LnaNkG9LRaYxZww5v/P1BFvnCve7n02/+ul6Yl7zPROE1MhaeNlDptV8F2uMxJkpmdGU
+	T/hFUP3Spr93a31LtC4eA72udfSKNbPbhH0LHYDzLoE8ALuaMVvjohxFjWc4o4hqGYNT75
+	LKMksATl6d/zP6B83IZ7AYN3oFc6vCyn7vDbj/IHQ7RmXdqkLv0+ydBs3NkFMRv+M6XaCi
+	oESkatGpukZR679Ee6eSCofwIEvsrsbM/WdcUFClkhQ7Gq+rTA5acqJCZb7JvUbmLZEv+P
+	089iMb9HNAN2DEhyJE2GePih/ZKAQFhM9mGSlSysBqb3+RVbQIiu5yUaSXoknw==
+Message-ID: <fa66908a9fd571a6d59a1bc4a782705c9b14f861.camel@mailbox.org>
+Subject: Re: [PATCH 0/2] rust: dma_buf: add dma-fence signalling sections
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Daniel Almeida <daniel.almeida@collabora.com>, Sumit Semwal	
+ <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Danilo
+ Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
+ Ojeda <ojeda@kernel.org>,  Boqun Feng <boqun@kernel.org>, Gary Guo
+ <gary@garyguo.net>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
+ <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
+ Hindborg	 <a.hindborg@kernel.org>, Trevor Gross <tmgross@umich.edu>, Tamir
+ Duberstein	 <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>,
+ Onur =?ISO-8859-1?Q?=D6zkan?=	 <work@onurozkan.dev>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 17:12:12 +0100
+In-Reply-To: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
+References: <20261127-dma-fence-signalling-v1-0-c44e8f4910ca@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,85 +84,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkCmygBUoA1r1JpqAg--.53298S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5ArW3ZFWfWw1DtrWUurg_yoW8KF4xpa
-	y3GryjyFZ8Gr42kFsrAw4fuay5ua93ta43Cr1vk3srZFn8Aas29ryFqr9Igr1YkrWxAr15
-	Jr15AFWUuFy3Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
-	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
-	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
-	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
-	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
-	BIdaVFxhVjvjDU0xZFpf9x07j373kUUUUU=
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sNk8wJQQAAs0
+X-MBO-RS-ID: 45d77f21210a434612d
+X-MBO-RS-META: 6kqmgp8rt9wkafabesyhaw8weak4yf3s
 
-TTY_HUPPED is only cleared after ->open() has returned.  A tty that is
-reopened while still being referenced by another process therefore
-remains marked as hung up for the duration of the new open, including
-while a blocking open sleeps in tty_port_block_til_ready().
+On Fri, 2026-11-27 at 15:30 -0300, Daniel Almeida wrote:
+> dma_fence_begin_signalling() and dma_fence_end_signalling() mark the
+> code that the completion of a dma-fence depends on, so that lockdep can
+> check it against the dma-fence rules. However, up until now, it was not
+> possible to use the signalling tokens from Rust. Thus, add support for
+> it.
+>=20
+> Patch 1 adds SignallingSection, a guard that begins a section when it
+> is created and ends it when it is dropped. Patch 2 makes
+> DriverFence::signal() take a &SignallingSection, so that its callers
+> have to be in one.
+>=20
+> Patch 5 of the JobQueue series [1] changes the same signature to
+> signal(&self, res). I will rebase on top of it once it lands and add
+> the section to its callers then.
+>=20
+> A follow-up series adds a workqueue whose work items run in a
+> signalling section. Tyr will use both.
 
-__tty_hangup() ignores hangup requests while TTY_HUPPED is set, so a
-hangup (e.g. from USB disconnect) that races with such an open is
-dropped: the line discipline and the new file reference are not hung up,
-and the port remains initialised while the driver tears down its port
-data.  The blocked open then calls into the driver with the port data
-already gone.
-
-Clear TTY_HUPPED when reopening the tty, while holding the tty lock, so
-that a hangup racing with the open is not ignored and the line
-discipline and file references are hung up in one go.
-
-This was found while analysing a NULL-pointer dereference in
-pl2303_dtr_rts() on USB disconnect.  Only compile-tested on x86_64.
-
-Fixes: d4855e1fc03c ("tty: Reset hupped state on open")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
-Changes in v2:
-- Clear TTY_HUPPED in tty_reopen() instead of forcing a port hangup from
-  tty_port_tty_vhangup().  The latter left the reopening file reference
-  and line discipline un-hung-up and could desynchronise port->count for
-  console ports.
-Link: https://lore.kernel.org/r/20261130141413.10581-1-25031212351@stu.xidian.edu.cn
-
- drivers/tty/tty_io.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 150052f6d9db..c5bd7f965532 100644
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -1327,8 +1327,16 @@ static int tty_reopen(struct tty_struct *tty)
- 		tty_ldisc_unlock(tty);
- 	}
- 
--	if (retval == 0)
-+	if (retval == 0) {
- 		tty->count++;
-+		/*
-+		 * The tty is being reopened and TTY_HUPPED is only cleared
-+		 * after the driver's open() has returned.  Clear it here so
-+		 * that a hangup racing with a (blocking) open is not dropped
-+		 * by __tty_hangup().
-+		 */
-+		clear_bit(TTY_HUPPED, &tty->flags);
-+	}
- 
- 	return retval;
- }
--- 
-2.34.1
-
+Can you ellaborate a bit on what that workqueue will do?
