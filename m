@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048067;
-	b=bV+ibL/Bi4gmXX22mqDzI6QGmYMmtANOUvN5XC1vp5LKTG+XdhrX+th1ma3lyIFbpED6
-	 UjfTP+109xfP1fzY5WbC2HudufbQuyO9NHkvbiMQg1JnKwp9pzsVhDDP1a+ahyCJJF588
-	 Lnt7L1m4JGIzW8eVMIlUUAcI4zuicLuA8pv/406/kw+aL1aSLlqHCUADiwl8MnmYqfx+C
-	 EyTpV4K0YFNGPQgCqMDT2KAmIZZhB2ZnbrFRYZTBwWQVhamlgYmc9GzDLQVrOSEs7zq0a
-	 tdPy50AFLsx9kCo5Un1QX5DdRTCeQFEPRIHeuXw3UhMooeCvsZYWSfAZmdLLyibF+qg==
+	t=1796048078;
+	b=AM7fEYk1kcneDvATZrUzrTNE8Nea2blR3CwJGM5BvKOAXsmeNgvushbG1m/LX77UnWil
+	 /5ENeEZgAM9k+zxwZYztyjzQSyRwWURdoEN1QrsP9wS8/VN9YmQqtRcy+Vx4w9S2Gl+65
+	 dWJcb7DUXihtDFXxwcSBf/vmu+A3kfjGklprGzRaUb9CEcTP1V5ZbdV2q4CKkBzmbMRxP
+	 shSu5E1efF2lbhnTBZPzkypRSa9X82nDyiKWrSZhQjE2dLkxZ8d5fnGghtHCRZod3eWFg
+	 m0N8QIK+hFEyFnjuf8HF5gVzMQKvDPJykaZa4Ql6TJ3DrP0LbItLc9H7pcRbCX2ywTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048067;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qNdLpmp2nr+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=;
-	b=ba1uo23UaslcuXDkkkm/FS5Yvk+oZrXw8S6tnhQaimpp5D+9GXaDILqEMX7BAhIB07qE
-	 PCR5VPEH+PvS44pegGhkN5jG5mxB/SJWPRvx4ED0WUCm0bGlJ4/QaJGaY5KcO/KXNFYns
-	 NNVxgWXFSHWFwZO0nZ2oSvhtZtSnDEIieqNYCpxjZHOUTg8ZjyZ5OljyVkLC+xtuK3GRK
-	 CGgo3dFWlUMo1s9R7enXsj15H6J99iPhh0W51M8aF43vgHLmEwv3tSBZGz1VSW8kTeeIC
-	 0VtnyCrrFOgoQwAPj41NA6VcESudzHPBfZyhazZdFPF1H9HfeCQLFqd4Kjx/mhdu4bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048078;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Content-Type:Mime-Version:Subject:
+	 From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
+	 References:To:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=fkPiMjrTKGRRV4BP4hUiXaSSmP5wRSVLAmOtr33mujE=;
+	b=vfRIyDBDVxe2YgXnRO5pOFjovBtndPggN1DlZRidGxu9MlKzRb3vmiJwgtH/sdor93zV
+	 WJ3A06ZTbtzOIgEdTNEpBZfc4RaMnrbVRpVIh/y+IIjBXanlkbAiygdUzeBA71D5tyHRp
+	 wwDYDvnbsOTS2Gby1i/tA7sCPHnHMlW8hwslb2Iva9iwBj3+XwTlIMdGIrCqSY+64rimF
+	 qj3IGbOT5evqzmORYEyeedTYkIGmk0/Fctie9TPd487dOrZCjWdawAL2d5z7sfp/04s+g
+	 ALRapd9zL6sUquNDJr5/Z9qOsJKXZQKhoIsO6DsZtLVjt59S1ML6EmtnnmBITX59lPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99B4A606A31C;
-	Mon, 30 Nov 2026 14:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B4A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qNdLpmp2nr
-	+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=; b=401qPmHGC8bh/MORa22wS71XBf
-	izSl7VgHo429BS9nLjqrZ1A1X3wtWy8h90/nI9P51bD66AREMNSyY4SeTuOjEpRB
-	7oiieNjW+UbUK4g8aIYWXXABTGjnJVF/RaZ1TU0o/HkZXe6CjLPAekHRLzAmxx3W
-	e/PrG9JQhDEOWzzJg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGawG1hA1rNrFpAg--.52972S2;
-	Mon, 30 Nov 2026 22:14:14 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] tty: port: fix hangup of a reopened tty
-Date: Mon, 30 Nov 2026 22:14:13 +0800
-Message-Id: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Po+L+U2A;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD516606A331;
+	Mon, 30 Nov 2026 14:14:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD516606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Po+L+U2A
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDYl9G1645312;
+	Mon, 30 Nov 2026 14:14:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=fkPiMj
+	rTKGRRV4BP4hUiXaSSmP5wRSVLAmOtr33mujE=; b=Po+L+U2AAvfesW9gXe3gzH
+	FXp5l9NDkfunAMeVQbipales1yMbYi2HjGfcC1z0tyGEaTCcGaI1kBOZP75WPlMn
+	S1++OquTtr7uOgemNsqd7VcBwvUvRlqPcqdDQL71agQF5Z9cjeAfTzSpHteO+aB/
+	rz5Ja+xJxPu0lT5hudW0Hd3lzjEIippQLMW2zHfOMxfO301A3KRvujG4TIYT1LzG
+	M4pQhRchiNsUEB8LdZXSIfZ+9ptPoNgFX9laSGg4+/8TnZUOhKGgVgN2XkYR5bef
+	yqJn18OUhST9y1IPAGRrae8wBbVv//RDCZDj6hLq1r4BZkvwC+zcY29qe67X1p3A
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt04wv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 14:14:17 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUDJKcd090107;
+	Mon, 30 Nov 2026 14:14:17 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxvwxw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 14:14:17 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUEEFCj50463160
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 14:14:15 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4A32120043;
+	Mon, 30 Nov 2026 14:14:15 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CCA4320040;
+	Mon, 30 Nov 2026 14:14:12 +0000 (GMT)
+Received: from smtpclient.apple (unknown [9.124.208.233])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 14:14:12 +0000 (GMT)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,90 +84,318 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBGawG1hA1rNrFpAg--.52972S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CrW3uF1rZFyUGryrZw48Crg_yoW8trW5pa
-	98JrW5tFWkJFnrCa13Ja13uFW5C3Z2va4xGrZrA3yUArn8uwn0kr1F9r909r1rCrs2yFyF
-	yr45JFyUCFy3urJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
-	ylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxU42NtUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9rOpAAAsu
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.300.41.1.7\))
+Subject: Re: [PATCH v5 01/11] perf tools: Add HEADER_BOOT_ID feature
+From: Athira Rajeev <atrajeev@linux.ibm.com>
+In-Reply-To: <20261130002045.1964237-2-namhyung@kernel.org>
+Date: Mon, 30 Nov 2026 19:44:00 +0530
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Ian Rogers <irogers@google.com>, Jiri Olsa <jolsa@kernel.org>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        James Clark <james.clark@linaro.org>,
+        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@kernel.org>,
+        LKML <linux-kernel@vger.kernel.org>, linux-perf-users@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <3D7D6E78-CB9D-4DD8-8DFA-CA16C8DC4AB4@linux.ibm.com>
+References: <20261130002045.1964237-1-namhyung@kernel.org>
+ <20261130002045.1964237-2-namhyung@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+X-Mailer: Apple Mail (2.3864.300.41.1.7)
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: iCl5RalV1seh2LMOLrSA1z8vzX89SPB4
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1NiBTYWx0ZWRfXybQHWLD7om5m
+ 3qINqVrb5Z1Igxj2wG9z9qw4L0sFp+Ko2hza8+Q17Jzf/1fJmLb6teAKaZVF38Nn3FSXlohfAgy
+ DXaL1RlBTvIHYVVknNAn8th45mbqdRly/sINWKQuk8tkjUUbuB323OiYve/pn/n1CvIPKbHWv3a
+ pIAZqF/a1wMsycPItvFJj07Nazmjlol5WRm9boDfxvEdHa1gLSxvmHATLXkxK3dGOZib1NTC1Au
+ Xxu2wRqlto2ObGI1Diic3UarQwTIzxvqUE3QC5hGpqXsbj4yvv1V3vI1h2z6H+Kg6ei6XEjzz3j
+ ZgHa1PKzqTnSMPjfpgLkbBIEbAevriC8eGZ5+yAyoQ4OBPOWRk4pWie5PjVap+bLDG8EdEfYZUy
+ sBcPR7iiyqfP2QC6kVG1lOW994hid6nciIYDFCKs5Vh/nVKSJQd3HIh0ZT5g0SKqWuhD0OkYvvZ
+ lmGHv/k7QUYSpoVDdew==
+X-Proofpoint-GUID: g6hgX3Z7OD4Ch7XCt_BfF2lba21tbTxJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1NiBTYWx0ZWRfX+jleXQ1jvRFQ
+ M4Aj51JG0zy9VFYYlcu0q51SdRQPuEvfQL2YBQgO2Lc+A4GoThHJWkkmyX+wR1cds+wJKlu6YPM
+ RO+sxT/l6/aii5oDD3qID3tSPduB4Ow=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d84ba cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=FIPftEanFS3zMw4b7RcA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300056
 
-Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
-port before releasing port resources at deregistration (e.g. on physical
-disconnect).
 
-tty_vhangup() does nothing if the tty has already been hung up.  If the
-tty is reopened while still being referenced by another process, the new
-open may reactivate the port, but TTY_HUPPED is only cleared once the
-open has completed.  A hangup request during that window is therefore
-dropped and the port remains initialised while the driver tears down its
-port data.
 
-A blocking open then ends up calling into the driver (e.g. dtr_rts() or
-carrier_raised()) with the port data already gone.
+> On 30 Nov 2026, at 5:50=E2=80=AFAM, Namhyung Kim <namhyung@kernel.org> =
+wrote:
+>=20
+> Save /proc/sys/kernel/random/boot_id in the perf.data header and
+> struct perf_env so post-processing tools can identify if it's the
+> same kernel boot on which the data was recorded.
+>=20
+> Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+> Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 
-Make sure the port is shut down after tty_vhangup() also when the tty has
-already been hung up.
+Hi Namhyung,
 
-This was found while analysing a NULL-pointer dereference in
-pl2303_dtr_rts() on disconnect.
+Thanks for v5. As a follow-up to the setns() count I mentioned on v4, I
+compared v4 and v5 against the unpatched perf on the same recording
+(6863-sample system-wide perf record, with a busy process in its own
+mount namespace), tracing perf report with
+strace -f -e trace=3Dsetns,openat,stat,newfstatat:
 
-Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/tty/tty_port.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+                      setns()  enters  empty enters  traced calls inside
+  unpatched         6       3          -               -
+  v4                    16       8          1              15
+  v5                    14       7          0              15
 
-diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-index 4ca4796d1309..756a43e0b323 100644
---- a/drivers/tty/tty_port.c
-+++ b/drivers/tty/tty_port.c
-@@ -438,10 +438,23 @@ void tty_port_tty_vhangup(struct tty_port *port)
- 	tty = tty_port_tty_get(port);
- 	mutex_unlock(&port->mutex);
- 
--	if (tty) {
--		tty_vhangup(tty);
--		tty_kref_put(tty);
--	}
-+	if (!tty)
-+		return;
-+
-+	tty_vhangup(tty);
-+
-+	/*
-+	 * tty_vhangup() does nothing if the tty has already been hung up.
-+	 * A concurrent reopen may however have reactivated the port while
-+	 * TTY_HUPPED was still set (it is only cleared once the open has
-+	 * completed), so make sure the port is shut down here as well.
-+	 */
-+	tty_lock(tty);
-+	if (tty_port_initialized(port))
-+		tty_port_hangup(port);
-+	tty_unlock(tty);
-+
-+	tty_kref_put(tty);
- }
- EXPORT_SYMBOL_GPL(tty_port_tty_vhangup);
- 
--- 
-2.34.1
+The enter that did nothing in v4 is gone in v5, and the work done inside
+the namespaces is the same. The counts were stable over repeated runs, =
+no
+setns() failed, and the report output is identical to the unpatched =
+perf.
+
+Tested on powerpc (ppc64le).
+
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+
+> ---
+> .../Documentation/perf.data-file-format.txt   |  5 +++
+> tools/perf/builtin-inject.c                   |  1 +
+> tools/perf/util/env.c                         | 44 +++++++++++++++++++
+> tools/perf/util/env.h                         |  3 ++
+> tools/perf/util/header.c                      | 28 ++++++++++++
+> tools/perf/util/header.h                      |  1 +
+> tools/perf/util/session.c                     |  1 +
+> 7 files changed, 83 insertions(+)
+>=20
+> diff --git a/tools/perf/Documentation/perf.data-file-format.txt =
+b/tools/perf/Documentation/perf.data-file-format.txt
+> index 1f8e7d8e9ae21d73..359d6ef0c80aac26 100644
+> --- a/tools/perf/Documentation/perf.data-file-format.txt
+> +++ b/tools/perf/Documentation/perf.data-file-format.txt
+> @@ -491,6 +491,11 @@ struct memory_range {
+> u8 remote_region_id;
+> }; [nr_memory_ranges]
+>=20
+> + HEADER_BOOT_ID =3D 36,
+> +
+> + A perf_header_string with the kernel boot ID read from
+> + /proc/sys/kernel/random/boot_id.
+> +
+> other bits are reserved and should be ignored for now
+> HEADER_FEAT_BITS =3D 256,
+>=20
+> diff --git a/tools/perf/builtin-inject.c b/tools/perf/builtin-inject.c
+> index 3f3108fd39811017..0e01b14fa51676ab 100644
+> --- a/tools/perf/builtin-inject.c
+> +++ b/tools/perf/builtin-inject.c
+> @@ -2307,6 +2307,7 @@ static bool keep_feat(struct perf_inject =
+*inject, int feat)
+> case HEADER_CPU_DOMAIN_INFO:
+> case HEADER_CLN_SIZE:
+> case HEADER_MEMORY_RANGES:
+> + case HEADER_BOOT_ID:
+> return true;
+> /* Information that can be updated */
+> case HEADER_BUILD_ID:
+> diff --git a/tools/perf/util/env.c b/tools/perf/util/env.c
+> index 9e8e5d1d822a55a6..f624ba98e23c6a77 100644
+> --- a/tools/perf/util/env.c
+> +++ b/tools/perf/util/env.c
+> @@ -12,6 +12,7 @@
+> #include <linux/string.h>
+> #include <linux/zalloc.h>
+> #include "cgroup.h"
+> +#include <api/fs/fs.h>
+> #include <errno.h>
+> #include <sys/utsname.h>
+> #include <stdlib.h>
+> @@ -258,6 +259,7 @@ void perf_env__exit(struct perf_env *env)
+> zfree(&env->os_release);
+> zfree(&env->version);
+> zfree(&env->arch);
+> + zfree(&env->boot_id);
+> zfree(&env->cpu_desc);
+> zfree(&env->cpuid);
+> zfree(&env->cmdline);
+> @@ -401,6 +403,48 @@ const char *perf_env__os_release(struct perf_env =
+*env)
+> return release;
+> }
+>=20
+> +static char *read_host_boot_id(void)
+> +{
+> + char *buf =3D NULL;
+> + size_t sz;
+> +
+> + if (procfs__read_str("sys/kernel/random/boot_id", &buf, &sz) < 0)
+> + return NULL;
+> +
+> + strim(buf);
+> + return buf;
+> +}
+> +
+> +const char *perf_env__boot_id(struct perf_env *env)
+> +{
+> + const char *boot_id;
+> +
+> + if (!env)
+> + return NULL;
+> +
+> + mutex_lock(&env->lock);
+> + if (env->boot_id) {
+> + boot_id =3D env->boot_id;
+> + goto out;
+> + }
+> +
+> + /*
+> + * If this is an offline target environment (set by perf_session on
+> + * read or via HEADER_ARCH / HEADER_HOSTNAME), do not fall back to =
+the
+> + * host's boot_id when boot_id is not populated in the file.
+> + */
+> + if (env->offline || env->arch || env->hostname) {
+> + boot_id =3D NULL;
+> + goto out;
+> + }
+> +
+> + env->boot_id =3D read_host_boot_id();
+> + boot_id =3D env->boot_id;
+> +out:
+> + mutex_unlock(&env->lock);
+> + return boot_id;
+> +}
+> +
+> int perf_env__set_cmdline(struct perf_env *env, int argc, const char =
+*argv[])
+> {
+> int i;
+> diff --git a/tools/perf/util/env.h b/tools/perf/util/env.h
+> index 6b2083e3640c375e..4180380f4533790a 100644
+> --- a/tools/perf/util/env.h
+> +++ b/tools/perf/util/env.h
+> @@ -81,6 +81,7 @@ struct perf_env {
+> char *os_release;
+> char *version;
+> char *arch;
+> + char *boot_id;
+> /* e_machine expanded from 16 to 32-bits for alignment. */
+> u32 e_machine;
+> u32 e_flags;
+> @@ -154,6 +155,7 @@ struct perf_env {
+> /* For fast cpu to numa node lookup via perf_env__numa_node */
+> int *numa_map;
+> int nr_numa_map;
+> + bool offline;
+>=20
+> /* For real clock time reference. */
+> struct {
+> @@ -187,6 +189,7 @@ void perf_env__exit(struct perf_env *env);
+> int perf_env__kernel_is_64_bit(struct perf_env *env);
+> bool perf_arch_is_big_endian(const char *arch);
+> const char *perf_env__os_release(struct perf_env *env);
+> +const char *perf_env__boot_id(struct perf_env *env);
+>=20
+> int perf_env__set_cmdline(struct perf_env *env, int argc, const char =
+*argv[]);
+>=20
+> diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
+> index 9eec6deee190ff21..80fa9a896933a6ed 100644
+> --- a/tools/perf/util/header.c
+> +++ b/tools/perf/util/header.c
+> @@ -494,6 +494,27 @@ static int write_version(struct feat_fd *ff,
+> return do_write_string(ff, perf_version_string);
+> }
+>=20
+> +static int write_boot_id(struct feat_fd *ff, struct evlist *evlist)
+> +{
+> + const char *boot_id =3D NULL;
+> + char *buf =3D NULL;
+> + size_t sz;
+> + int ret;
+> +
+> + if (evlist && evlist__session(evlist))
+> + boot_id =3D =
+perf_env__boot_id(perf_session__env(evlist__session(evlist)));
+> +
+> + if (!boot_id) {
+> + if (procfs__read_str("sys/kernel/random/boot_id", &buf, &sz) < 0)
+> + return -1;
+> + boot_id =3D strim(buf);
+> + }
+> +
+> + ret =3D do_write_string(ff, boot_id);
+> + free(buf);
+> + return ret;
+> +}
+> +
+> static int __write_cpudesc(struct feat_fd *ff, const char =
+*cpuinfo_proc)
+> {
+> FILE *file;
+> @@ -2079,6 +2100,11 @@ static void print_version(struct feat_fd *ff, =
+FILE *fp)
+> fprintf(fp, "# perf version : %s\n", ff->ph->env.version);
+> }
+>=20
+> +static void print_boot_id(struct feat_fd *ff, FILE *fp)
+> +{
+> + fprintf(fp, "# boot id : %s\n", ff->ph->env.boot_id);
+> +}
+> +
+> static void print_cmdline(struct feat_fd *ff, FILE *fp)
+> {
+> int nr, i;
+> @@ -3022,6 +3048,7 @@ FEAT_PROCESS_STR_FUN(osrelease, os_release);
+> FEAT_PROCESS_STR_FUN(version, version);
+> FEAT_PROCESS_STR_FUN(cpudesc, cpu_desc);
+> FEAT_PROCESS_STR_FUN(cpuid, cpuid);
+> +FEAT_PROCESS_STR_FUN(boot_id, boot_id);
+>=20
+> static int process_arch(struct feat_fd *ff, void *data __maybe_unused)
+> {
+> @@ -4496,6 +4523,7 @@ const struct perf_header_feature_ops =
+feat_ops[HEADER_LAST_FEATURE] =3D {
+> FEAT_OPR(E_MACHINE, e_machine, false),
+> FEAT_OPR(CLN_SIZE, cln_size, false),
+> FEAT_OPR(MEMORY_RANGES, memory_ranges, false),
+> + FEAT_OPR(BOOT_ID, boot_id, false),
+> };
+>=20
+> struct header_print_data {
+> diff --git a/tools/perf/util/header.h b/tools/perf/util/header.h
+> index 765037762758ca11..5bbf16342b4d26d8 100644
+> --- a/tools/perf/util/header.h
+> +++ b/tools/perf/util/header.h
+> @@ -57,6 +57,7 @@ enum {
+> HEADER_E_MACHINE,
+> HEADER_CLN_SIZE,
+> HEADER_MEMORY_RANGES,
+> + HEADER_BOOT_ID,
+> HEADER_LAST_FEATURE,
+> HEADER_FEAT_BITS =3D 256,
+> };
+> diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
+> index 4e11eabbbe6fde1b..4d9450ef5df8e9ce 100644
+> --- a/tools/perf/util/session.c
+> +++ b/tools/perf/util/session.c
+> @@ -179,6 +179,7 @@ struct perf_session *__perf_session__new(struct =
+perf_data *data,
+> session->data =3D data;
+>=20
+> if (perf_data__is_read(data)) {
+> + session->header.env.offline =3D true;
+> ret =3D perf_session__open(session);
+> if (ret < 0)
+> goto out_delete;
+> --=20
+> 2.56.1.839.g22a8290db9-goog
+>=20
 
