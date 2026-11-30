@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063762;
-	b=eL3mdUHqw4sTpgpHqnx0nFLoUwyFTUWcwMWolj4hXad3b9igDe5KVk+kDZrYkkGy/Itr
-	 lNQoQ+AApIAKnybXJGhQKgLd5DUqYS0Pr9j/VsTl3Z/LDIUCuw/kW2mB6ehXkifaWW0mj
-	 WIuDtzzFVDi7bixZcSHey6MqUmBuHBOVoQrozZ5cvy6rMelvFmY4DRQObnuY7/2U5PIyE
-	 QbEbnMQV5gth6O9M/SQi1R/NrM4LutgCiQqG5ZjMHcG/tL6h0lq3EBeQBxdiIaoARTJVE
-	 KoOzHARPjtCBFuQLvWDJXbEWhtZ+hYgdwdN/pYaS13g6b8YslWhL6DbEgh/XE3gRyEQ==
+	t=1796063805;
+	b=iQT5hseLtySLZ5Wrn6frPsvgznfKlwmwE5Wwb6zMyexA7nkrvhp6QIWR9U2cFR1yHq2Y
+	 HANUp4j7EtanlxgrhGUnAs8iL3LyoMrgTWdvbpcsTV/0XMZ7papxhmXkiT0kpMW2UaQ6Y
+	 ibyI12nw+yQLNK70bywgwblZP2GaDY2udBw9qNpn09xxD2FE7/308LJGhLLf8p8hTMd7/
+	 d9F1KEa+4ppiRg5aXOzHIkFeaFKxoU1mrjqqE4JNFnysUTtkUOm+TuE9NzWnv3p8+LMIq
+	 07sd+TXu7MUtO+cim/2n7cDd3vVv990bR+rtEnV8oWrFuTPU0HZVFl9Rc/DEwfOLZMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063762;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8uxw8v1t85wKPbee8tWCXR0S1EquajcEwIriQtsDUlA=;
-	b=RgfBFTZVJCZWMd8CM2f1k+fnBmr/sUkI3oXPVC852IUm8PwEtIHH2i5mMNVD8Ywky1h5
-	 dbwvrFgyFUaTu+RhfX0qYZwS6TtJcYHRhAhEQ9iaS3C10y/4EaGJdRDR5OGJadLIorER3
-	 KlnPkh9giwsNffXARHn7dnuQCP1xzVkyNAPzQUNQ4rXFcGqZsjx0ZCTHIMgj/HQB23J7E
-	 dQPSlGa9HsVLW/W0YJrfcgCr1MCPP01oII78ZSyGafwfcbvTHRLJ99vXx06VL8NyUM6b+
-	 s63CScyEhng/cg1LM2dUPRZCCA/brHpKCYz5Hy/lv4HVmCZbIPV29vO03ye9wHHvemg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8a0gmYOJFJwxERemNIvjy28wDQTUxXViDetkXjYI7hc=;
+	b=HmBMrtFIAAKF8JQgARd+ezZ6z70Dd3Kn+mC204pCSHQwEPZlr+ZgiWQ5Bsr0s06rd4pw
+	 XFpLJeQpWUcomyVUnrhiMovl46BIuoi1I8ePbTW96V4HpUX5he4AIdqFDeJu1DeQIkTeG
+	 UDFiwywum3aCs5dbLQNJKY/MVc8EWJAHjyocmJUHE+6wnOmMqKtqgA98HPNQs7IZ1Ynud
+	 mMfkt/9gldzqwtD+b3dcFTIK31OmJ7adj5jraglLS/G+DjPJ7V9UmR2qaTV8rO6n8EHKN
+	 +sjyz9SyotNW2Z+DPgGtkUkEbB0lhIH4anzCZ8andt7vUlmO3FvuA/rA4rxrx00hHQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=maQJErrj;
-	arc=none smtp.remote-ip=95.215.58.18
-Received: from mta1.migadu.com (out-18.mta1.migadu.com [95.215.58.18])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViEKIYU1;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538C8606A320
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538C8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE634606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 18:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE634606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=maQJErrj
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=piWyADcg3TEHR1CPJrVHD91bKRrtrULi/DpczvVoaG8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796063759; v=1; x=1796668559;
- b=maQJErrjcM/ywr+CvBMT/V82nnfYh/rYAeIMjsIkUN/45Q6ZNQalINWMKYc/ViCwzpH8opee
- 3uGRG3WP4Ew8u56Bc3Qrko2LfhgGX4WyEOIxwbYQt/G5VvFvAq/hJQmbOdA0ERPw2Fl487wFCh9
- 2Qyziy6tLxtUtnd1bi7UoPJw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 76df11b2919f6106;
-	Mon, 30 Nov 2026 18:35:59 +0000
-X-Mizu-Trace-ID: 76df11b2919f6106
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d436123a-6071-456e-aad6-e919feec10ac@linux.dev>
-Date: Mon, 30 Nov 2026 18:35:55 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViEKIYU1
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-716c0217635so12858629eaf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:36:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796063804; x=1796668604; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8a0gmYOJFJwxERemNIvjy28wDQTUxXViDetkXjYI7hc=;
+        b=ViEKIYU1V8I2q2HPdouVyVbjQhv62PX9cqIgPd0XDG7mjyvIH3UOPqfDbJ9EcMq9us
+         g0uqVDq8lRgQkYqHCHiQ8+k04uC4aPXErvwPDAXs1qh3Z2IkI+JqFTXXv9OgrqkgXgR7
+         SiBrJZtpLpSCaONFTTDbisG0zqtQRL81HkCDzJ6F2+JWLf9BgCdV1NjL4KssVfC3TdZ+
+         IHO8JDf/Ze0AO4z4uqsIp2uBdoC3cg7YChji4SzcU/H4nofhpdh+SXrCgV4/Yhq4XdBm
+         sDwYrcQWwbUBGOasfRlrvnuwu/12Xy9tc8AMDTMIfwxyOIfMkVyb5/J9FXrD9mPCb4H+
+         5LxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796063804; x=1796668604;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=8a0gmYOJFJwxERemNIvjy28wDQTUxXViDetkXjYI7hc=;
+        b=u9ld/sKLwd28Xolw7k/bsa/zRqHlVVO8Sy3tVgwr7Z1xidqvGHQ3JEo9JaQvUmJe6s
+         TEPwQZajHYCU+F5gDZDpkZVZFsgEByJBmB+hxUsLM2UTTipjdEi2beAgqD59vmOusAc1
+         uZo5nYJwYzAKH17zj3gutrXOporhhnNQzUgUMoM9xRanmbevbqp2lAWfGyeDGB+p7tY8
+         +hFga3RsHNXx/m4xH14TUx9fz8FARUY6kXtsLOorBJVEKe7/v8r3mmOnPtAW8wekvm3H
+         /TWw/zwIFdIFtoSo5H72ftL84vqlZKnBDxiBDqwrodN2BLUUw49tfjg39kB88/DJBWAH
+         QHMg==
+X-Forwarded-Encrypted: i=1; AL+hErGXFkkDnCXVvJOEoLDGeZ+GBjcVLwWvxdTzocHsJcy17Dk78uCdtZkb3TVD4UpHvDZAjV0qPEEum67bsXA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Weyud2AKFgXRmNb6et87JX7E80vidMcotWRQXTVwD2RNJnV70
+	ooeXfd8cHBvOXqX9EnOgG+j3MkJtSHe60csIBjSwhAFCauwahkbI3UWr
+X-Gm-Gg: AZFdTZc51XKju6Iym2wBHKFmtOsQjW0yiWdhe2pOHkynOxTAkwGMWSvd1ghX3BXRny0
+	wVk9hjVU44DFQtmoz2QA7PwHsnmXfOmDcGQt1qll1bRW1z7kFLdedUHxfPwlTiCgMq/8sMGbhZT
+	iFUojHIcEgH2eXZxi6E7NgoVjeVOLQsOZBZHdMJSGB1GwzNBX1tlXt3WYxkaunWD604t+k+JZrg
+	nkRrogrLFYBJXGxIjzZ75ICMWFPY0J06vGZdAZyfJZuBD23mimZX5xhmiQ2jYN8wojDQoRisTcy
+	lxE9CoP3sY6VCrAzm66ZJNKY1I0ZF6HbEq/f6vEFXnRf0LFvz2sd04okWolXjbwq1hBciknJVfo
+	PXdUYTSOOkYaXgUtGZOJBLPe83A7/y0hNd0hJkUCQ7bB4MeQgRS0ZTMlpnhHFZvJ/QL3yM9ai+A
+	xYo+o8bwXzKavruRakH5NkbQ2Lfno/7xLaLlUZdxQs/SXZm2Vpk7S5yDWW0Dgf+D3F7Zqr6uUm2
+	tc28M+sydiciQQjy2UslPv5Ssh73x1jd5cMD9+uVf6CRlhUCoeV2cGkvYApvGRK0ROdL7qux5fd
+	COCHAsFwjKvJenqKmt5+vjkLt5o831w4ZWYXxIzSdNC/u6M+5UksYsEoGegz0Q==
+X-Received: by 2002:a05:6820:8583:20b0:71a:e761:698e with SMTP id 006d021491bc7-71b39468c2emr14204160eaf.12.1796063803583;
+        Mon, 30 Nov 2026 10:36:43 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:59::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b6b680b66sm16212773eaf.9.2026.11.30.10.36.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:36:43 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:36:42 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, Barry Song <baohua@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Kairui Song <kasong@tencent.com>, Chris Li <chrisl@kernel.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Baoquan He <baoquan.he@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Youngjun Park <youngjun.park@lge.com>, "Liam R . Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>
+Subject: Re: [PATCH v2] mm: free the swap slot of a dirty swapin folio
+Message-ID: <aw3AUYhqsYnYUejg@devbig011.atn3.facebook.com>
+Mail-Followup-To: Alexandre Ghiti <alex@ghiti.fr>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Barry Song <baohua@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Baoquan He <baoquan.he@linux.dev>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Youngjun Park <youngjun.park@lge.com>, 
+	"Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>
+References: <20261127142357.1112193-1-alex@ghiti.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,126 +113,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] scsi: scsi_debug: handle protection information for
- WRITE ATOMIC(16)
-To: Tal Zussman <tz2294@columbia.edu>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, "Darrick J. Wong"
- <djwong@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Douglas Gilbert <dgilbert@interlog.com>
-Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
- <20261110-scsi-debug-pi-v1-1-539829902b3a@columbia.edu>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <20261110-scsi-debug-pi-v1-1-539829902b3a@columbia.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127142357.1112193-1-alex@ghiti.fr>
 
-On 11/10/26 18:28, Tal Zussman wrote:
+On Fri, Nov 27, 2026 at 03:23:27PM +0100, Alexandre Ghiti wrote:
+> do_swap_page() frees the swap cache of an exclusive folio on a write
+> fault only. But when the folio is already dirty, the copy in its swap
+> slot is stale: the slot only reserves swap space until the folio is
+> reclaimed again or its owner exits, and the folio has to be written out
+> again anyway.
 
-Apologies for the slow response. I only noticed this patch from 
-Christoph's review today.
+[... snip ...]
 
-> resp_atomic_write() writes the data but ignores the protection
-> information sent with the command, so the blocks keep the tags of their
-> previous contents and reading them back fails the guard check.
+>                      base            patched
+>   exit time    989 +- 24 ms       502 +- 28 ms   (-49%)
 > 
-> With scsi_debug loaded with dif=1 dix=1 atomic_wr=1, every RWF_ATOMIC
-> write that overwrites a block makes it unreadable, so xfstests
-> generic/770 fails on XFS.
+> The cost is paid by folios that keep cycling between zswap and memory:
+> each reclaim allocates a new slot and adds the folio to the swap cache
+> again. On a kernel build in a 600 MiB memcg (-j4, defconfig), this is
+> not measurable (mean +- stddev of 5 runs on bare metal):
 > 
-> Make resp_atomic_write() write through __resp_write_dt0() like WRITE
-> does, passing a new atomic argument down to do_device_access(). The
-> protection information is then verified and stored under the meta write
-> lock before the data is copied, as it is for WRITE.
+>                        base            patched
+>   time (s)        592.4 +- 1.1      592.4 +- 0.9    (+0.0%)
+>   sys (s)         256.6 +- 1.5      257.5 +- 1.4    (+0.3%)
 > 
-> Fixes: 84f3a3c01d70 ("scsi: scsi_debug: Atomic write support")
-> Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+> In the worst case, random reads over 4 GiB of anonymous memory in a
+> 3 GiB memcg, so that about half the reads are zswap read faults and the
+> task spends all its time in the kernel, throughput drops by 1.1-1.4%
+> (mean +- stddev of 5 runs on bare metal):
+> 
+>                        base            patched
+>   reads/s, 1 thread   37310 +- 182     36889 +- 77     (-1.1%)
+>   reads/s, 8 threads 291937 +- 802    287954 +- 373    (-1.4%)
+> 
+> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+
+Hi Alex,
+
+Thank you for the patch! This patch makes sense and looks good to me.
+The numbers are also really great!
+
+Sorry to do this, but I just have one nit below...
+
 > ---
->   drivers/scsi/scsi_debug.c | 21 ++++++++++++---------
->   1 file changed, 12 insertions(+), 9 deletions(-)
 > 
-> diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-> index a922c8318a2f..7d5065039637 100644
-> --- a/drivers/scsi/scsi_debug.c
-> +++ b/drivers/scsi/scsi_debug.c
-> @@ -5175,7 +5175,8 @@ static int __resp_write_dt0_dix(struct scsi_cmnd *scp,
->   static int __resp_write_dt0(struct scsi_cmnd *scp,
->   			    struct sdebug_dev_info *devip,
->   			    struct sdeb_store_info *sip, u64 lba, u32 num,
-> -			    u32 ei_lba, u8 group, bool lbp, int *scsi_status)
-> +			    u32 ei_lba, u8 group, bool lbp, bool atomic,
-> +			    int *scsi_status)
-
-If you check do_device_access(), we write all the atomic atomically 
-under sdeb_data_lock(sip, atomic) - should we be writing the PI also 
-atomically (along with the data)? If so, I appreciate that it would be 
-messy to implement.
-
-Thanks,
-John
-
-
->   {
->   	int ret;
->   
-> @@ -5191,7 +5192,7 @@ static int __resp_write_dt0(struct scsi_cmnd *scp,
->   			return ret;
->   	}
->   
-> -	ret = do_device_access(sip, scp, 0, lba, num, group, true, false);
-> +	ret = do_device_access(sip, scp, 0, lba, num, group, true, atomic);
->   	if (ret < 0)
->   		*scsi_status = DID_ERROR << 16;
->   
-> @@ -5286,11 +5287,11 @@ static int resp_write_dt0(struct scsi_cmnd *scp, struct sdebug_dev_info *devip)
->   	    (sdebug_dix && scsi_prot_sg_count(scp)) || lbp) {
->   		sdeb_meta_write_lock(sip);
->   		ret = __resp_write_dt0(scp, devip, sip, lba, num, ei_lba, group,
-> -				       lbp, &scsi_status);
-> +				       lbp, false, &scsi_status);
->   		sdeb_meta_write_unlock(sip);
->   	} else {
->   		ret = __resp_write_dt0(scp, devip, sip, lba, num, ei_lba, group,
-> -				       lbp, &scsi_status);
-> +				       lbp, false, &scsi_status);
->   	}
->   
->   	if (unlikely(-1 == ret))
-> @@ -6328,6 +6329,7 @@ static int resp_atomic_write(struct scsi_cmnd *scp,
->   	u16 boundary, len;
->   	u64 lba, lba_tmp;
->   	bool lbp = scsi_debug_lbp();
-> +	int scsi_status = DID_ERROR << 16;
->   	int ret;
->   
->   	if (!scsi_debug_atomic_write()) {
-> @@ -6384,17 +6386,18 @@ static int resp_atomic_write(struct scsi_cmnd *scp,
->   	if (scsi_bufflen(scp) < len * sdebug_sector_size)
->   		return DID_ERROR << 16;
->   
-> -	if (lbp) {
-> +	if ((sdebug_dix && scsi_prot_sg_count(scp)) || lbp) {
->   		sdeb_meta_write_lock(sip);
-> -		ret = do_device_access(sip, scp, 0, lba, len, 0, true, true);
-> -		map_region(sip, lba, len);
-> +		ret = __resp_write_dt0(scp, devip, sip, lba, len, 0, 0, lbp,
-> +				       true, &scsi_status);
->   		sdeb_meta_write_unlock(sip);
->   	} else {
-> -		ret = do_device_access(sip, scp, 0, lba, len, 0, true, true);
-> +		ret = __resp_write_dt0(scp, devip, sip, lba, len, 0, 0, lbp,
-> +				       true, &scsi_status);
->   	}
->   
->   	if (unlikely(ret < 0))
-> -		return DID_ERROR << 16;
-> +		return scsi_status;
->   	if (unlikely(ret != len * sdebug_sector_size))
->   		return DID_ERROR << 16;
->   
+> Changes in v2:
+>     - Free the swap cache of a dirty folio even when not exclusive (David)
+>     - Make the comment and the changelog generic, zswap being the common
+>       case (David, Nhat)
+>     
+> v1: https://lore.kernel.org/all/20261126094318.244973-1-alex@ghiti.fr/
 > 
+>  mm/memory.c | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/memory.c b/mm/memory.c
+> index d477a4f986bc..c83c67cb759b 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -4711,9 +4711,12 @@ static inline bool should_try_to_free_swap(struct swap_info_struct *si,
+>  		return true;
+>  
+>  	/*
+> -	 * Free the swapcache only if we are the exclusive user and
+> -	 * this is a write fault.
+> +	 * Free the swapcache if the folio is already dirty, or if we will dirty it
+> +	 * immediately afterwards by writing to it.
+>  	 */
 
+I'm not sure this comment really helps explain why being dirty matters
+here, which I think is the interesting insight captured by your commit
+message. The idea is that dirty folio == swap slot is stale, right?
+
+What about:
+
+	/*
+	 * Free the swapcache if the folio is dirty (it has diverged from its
+	 * swap slot) or if an exclusive write will make it diverge.
+	 */
+
+Let me know what you think. Regardless I think the change is good, so
+please feel free to add:
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+
+Thanks again Alex! Have a great day,
+Joshua
+
+> +	if (folio_test_dirty(folio))
+> +		return true;
+> +
+>  	return (fault_flags & FAULT_FLAG_WRITE) && exclusive;
+>  }
+>  
+> -- 
+> 2.53.1-Meta
+> 
+> 
