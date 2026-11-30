@@ -1,52 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035497;
-	b=uNyd9GRckgj16cBLilJZVxQx0Q6GtXVUXAOJ/G+Vfs3RJdfvea2xkEPmiNdfJeGxeWgO
-	 SFRCVnP3wd4hOhQIUSVd0quNx7Hsq4UgoY04HAJPzQJwMzclAMoyMKFlM2XkUauJZnO+a
-	 9LaUVhMLfEOq4y+Xtts6oKhoMSyapwCPLppQx3Tlo4ZD/8sn4NjCU92dXvOifL89xhW8F
-	 hEHZsT2z1CLyglYtW4bq0Gn4002Thi191QaWwEn0ctlJXayeiC1MWyuKv9EEkyS9Kowv0
-	 WpBMvJqxwHCLGfrndKekIRI75HGgY9ZvogRgj6QueecZwv0I6U64Z6u7JfOmJKnefHw==
+	t=1796035512;
+	b=vg6Q1D+ZmWB9ip8m+werOr/1Wa2bNsRPvzkv9Ir0AlPWg3Z4t9k3CCE51k23IRkRT0OH
+	 /wkC0jsojpT7BvDIITKw9wDfbRWEcvQZ7cXn6htRplWACf6Lm8sLTcQOTyfqiWxyU0t7V
+	 Qk1BrT4kzdRUvqcfR9ysPnKJL0mDqstjaaaK5aC1j/iUqhCaNhInyuifENpYfoMDb380K
+	 VEkxGnnqyDtJh4scUj+9QzGpNZ+NeZSReyJjy7uOnGY97yxUvE4SFsBjOHoduMmTFtcaR
+	 6nHrU3pXtCO/QCf6tEqOuwK5GaMXAIz0pJOtNEzfsQSZ/cwdeyKPJWn+J0n6qepkJkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035497;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=P2psOKgkFpP7XxMkjn79XJbXtaxNSRLkzXqfe9lyUBU=;
-	b=o6wOBMqhyCrJcGMdcye0+2+Yiimy892JGYXhH4QlQTCtV0frZd936QYc51amHMAqF+3I
-	 jkhco5IkI7BOHVpCagaPGQspGiJSHIw7/CROKxAMDPIVfQpv1oFi0Eilbx3d8q/r4C8BX
-	 7bslHS8/xnkh0N99NJhO0/C9d8sKV3dHZ9TV5bKK6k90rtHDIWZpAVBjYb+VrLCexKw6F
-	 3y89pah3d5cGINn/a2U/py5oCA2z3g4l0g6XfZzco09nAtVbpDBgwJygdjYJw614EtY71
-	 wgJzVL9u0U33w/JtCBbBW+5m2sTVr5CUg1ws9yKBX8LvAYoDrbLzI2YeIUVsp0JaflA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035512;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=EArkhU4VUD7gPJVVSTeFRQ3hZ0Ki42vl58QNh2PZVaE=;
+	b=HWOIlFfPvl0iKUmQ0L8a2ahqYvkkF2rqOAl8mGXnVBInRaKRT8EZJhJv60qAfKrtlh/O
+	 RAAtWJeaRfXfujELghZ+EXjuxg8ocvoMD+UeMK1lRFyoOvEkerzo3s1c4kgmaq+jkIhfx
+	 iadEwoiU98Qvuc97FYwDSU7/4194YeOJKGjlsZga7YUbpH5n3Yf1F/0GyhqTq34C87LlE
+	 U4GxufZqoC4VoLOkf61d7Ap6XLcBW++20gN1DDTfBbrOhiy17n1H8z00BNDhAGEN6WTcm
+	 oMOfLsHuXYaJAE1l8kuHIrNt9j0/IYz+81ft2MO2u65xkqp4FQhLCMQBNI2mIAmdyfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.196
-Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O+sL8Oij;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF23F606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 10:44:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF23F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06735532|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0070992-0.00296372-0.989937;FP=10280724265169323497|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kDH3LFI_1796035486;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kDH3LFI_1796035486 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 18:44:47 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: tglx@kernel.org,
-	radu@rendec.net,
-	briannorris@chromium.org,
-	linux@roeck-us.net,
-	davidgow@google.com,
-	wangxiaolei01@kaihong.com
-Cc: linux-kernel@vger.kernel.org,
-	geert@linux-m68k.org,
-	kunit-dev@googlegroups.com
-Subject: [PATCH] genirq/test: Release fake irq descriptors after KUnit tests
-Date: Mon, 30 Nov 2026 10:44:26 +0000
-Message-Id: <20261130104426.1384855-1-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA5D606A32F;
+	Mon, 30 Nov 2026 10:45:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CA5D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O+sL8Oij
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796035513; x=1827571513;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=EArkhU4VUD7gPJVVSTeFRQ3hZ0Ki42vl58QNh2PZVaE=;
+  b=O+sL8OijGCU5BvUQ93oUkkBxpIOz0M46uP/wOaSJzkvGSWjrnhP0zdkh
+   hlaxhPoAQJ1obOSSICvae2HK8ptbzb9SHJDDZHhWd+Nad/+oJwamqc3hC
+   hpF9CbmbaZYNCJNxT3RT291g6+Hxr6JbzHDbKuB+NxKSYIA03SxmDrzBz
+   zmtDPNTt+8CPqfnFxADvTGjSawnbTI7HOroEBCHdnJPBBAvdCwfcHz0cZ
+   yCRDkaIdsxK+8TLjIUr6YOjLQHpKYxCxnVayrd4bC4gFGhfsc363LKsO/
+   5V7NJlYZwjpn2I6rF9Mb4RlqBRuj0BWi2d/J50WyBq9b7IFrc4N48oMW/
+   g==;
+X-CSE-ConnectionGUID: zBVrTj/GRzCuitk1g+nVRg==
+X-CSE-MsgGUID: QqcXWoZ4TXOzKEINraddSw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4748967"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4748967"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:45:12 -0800
+X-CSE-ConnectionGUID: +zlBDbJmSne7Y6QYoIpx0g==
+X-CSE-MsgGUID: QBVoaFf/RlaEO49YQjTjlw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12932513"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:45:10 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with ESMTP id 70B9911F92C;
+	Mon, 30 Nov 2026 12:45:17 +0200 (EET)
+Date: Mon, 30 Nov 2026 12:45:17 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Benjamin Mugnier <benjamin.mugnier@foss.st.com>
+Cc: Jizhou Tong <fqwqf@fqwqf.xyz>, sylvain.petinot@foss.st.com,
+	mchehab@kernel.org, hverkuil@kernel.org,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] media: i2c: vd55g1: stop streaming after an
+ exposure read error
+Message-ID: <aw1TvUO3tp3z2u96@kekkonen.localdomain>
+References: <010601a1332f1462-5fb80a97-80fa-4d49-bed0-555152da0354-000000@ap-northeast-1.amazonses.com>
+ <010601a1333dc788-a5673ae3-b4b1-44a3-b10e-9698fc58f2ea-000000@ap-northeast-1.amazonses.com>
+ <029be84f-fe2d-411c-87af-ce7de8af45ee@foss.st.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,67 +87,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <029be84f-fe2d-411c-87af-ce7de8af45ee@foss.st.com>
 
-Each of the four irq_test_cases cases allocates a virtual interrupt via
-irq_domain_alloc_descs() in irq_test_setup_fake_irq(), but only calls
-free_irq() at the end. free_irq() releases the irqaction, not the
-descriptor, so every run of the suite leaves 4 fake irq descriptors behind.
-Each leaked descriptor keeps its debugfs node alive at
-/sys/kernel/debug/irq/irqs/<N> ("chip: fake"), and the nodes accumulate
-across repeated runs.
+Hi Benjamin,
 
-kmemleak does not report this because irq descriptors have a kobject/rcu
-lifetime, but the descriptors are never returned to the irq_desc radix
-tree and the debugfs entries are never removed.
+On Tue, Oct 13, 2026 at 11:24:56AM +0200, Benjamin Mugnier wrote:
+> Hi,
+> 
+> Le 13/10/2026 à 05:10, Jizhou Tong a écrit :
+> > Stream-off saves exposure settings for the next automatic-exposure cold
+> > start. If that read fails, its error is passed to the subsequent CCI
+> > operations, which skip accesses when the error accumulator is nonzero.
+> > The sensor stop command is therefore never issued, although the runtime
+> > PM reference is released.
+> > 
+> > Log the exposure snapshot failure separately and clear the accumulator
+> > before stopping the sensor. Treat the optional snapshot failure as a
+> > warning: a successful stop returns success, while a stop failure is
+> > returned to the caller. Completing stream shutdown takes precedence
+> > over saving exposure settings for the next start.
+> > 
+> > Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+> 
+> Reviewed-By: Benjamin Mugnier <benjamin.mugnier@foss.st.com>
 
-Register a cleanup callback with kunit_add_action_or_reset() immediately
-after the descriptor is allocated. On test exit, including an early abort
-on a failed assertion, it frees any still-registered action and then
-calls irq_free_descs() to release the descriptor. The _or_reset() variant
-also cleans up when registering the action itself fails.
+Reviewed-*b*y: -- I only noticed when Media CI failed. Just FYI. :-)
 
-Fixes: 66067c3c8a1e ("genirq: Add kunit tests for depth counts")
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
----
- kernel/irq/irq_test.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
-index e2d31914b3c4..283fe32bf39a 100644
---- a/kernel/irq/irq_test.c
-+++ b/kernel/irq/irq_test.c
-@@ -41,14 +41,29 @@ static struct irq_chip fake_irq_chip = {
- 	.flags          = IRQCHIP_SKIP_SET_WAKE,
- };
- 
-+static void irq_test_free_fake_irq(void *data)
-+{
-+	unsigned int virq = (unsigned long)data;
-+	struct irq_desc *desc = irq_to_desc(virq);
-+
-+	if (desc->action)
-+		free_irq(virq, NULL);
-+
-+	irq_free_descs(virq, 1);
-+}
-+
- static int irq_test_setup_fake_irq(struct kunit *test, struct irq_affinity_desc *affd)
- {
- 	struct irq_desc *desc;
--	int virq;
-+	int virq, ret;
- 
- 	virq = irq_domain_alloc_descs(-1, 1, 0, NUMA_NO_NODE, affd);
- 	KUNIT_ASSERT_GE(test, virq, 0);
- 
-+	ret = kunit_add_action_or_reset(test, irq_test_free_fake_irq,
-+					(void *)(unsigned long)virq);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
- 	irq_set_chip_and_handler(virq, &fake_irq_chip, handle_simple_irq);
- 
- 	desc = irq_to_desc(virq);
 -- 
-2.34.1
+Regards,
 
+Sakari Ailus
