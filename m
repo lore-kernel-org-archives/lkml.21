@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998053;
-	b=u2EqGXL9X2V4rhe2SxRaSO+o74quOVl3g6yLff95vU2F4qJxD9y6Y8azHk7dJL8F4usp
-	 LsYeJQtd3HMwURlXRu2vu7rW37cghzCA9ItAfqBPdel+FJ6sSgE7NXTV6mytrqOAiqB7L
-	 mJY/kpJ+BQj81ke0G2deLDLHlbCMam9MBiw1fb6D0eggsufMDqt1I71noJC+cf4RtLt1B
-	 hNqaZMgGqZ40AUAmv35t/6sUoLpobEEjxNGe2An0k0tjlKv/9wlzeOb+0+q6+R7zBOYDD
-	 vbGYh5zdunGUgmGViK27GH0zPylUy9Un+YHNq3Or3N5kqwm3fgkUgBV4onc4A1JHU5g==
+	t=1795998054;
+	b=LbkWvwGXqVLZ1kog8epHGbsUtOlSuDpr8isDS0qEvEp3QaNnpyblRDjDxOzpBcfogVwy
+	 2hBVpVlzkA3E+f407hrXxfxm42D8KsyULi8TcheTgjSj8B9vipEEpVVwTRlKli3Thc8Pl
+	 StKx0efiCqPoY2eaE4L11J+6/TtghOzlenX1+sHX5bguenCH36uMEA0kNZbBttfARxXu9
+	 56c3nU2Rsw5oFulasaEv46FB+M82ZscxQ9pZ3qy+0L98TbUV0RAjSmwxtBpEBe4cw5rUy
+	 HKNdVeG9I34m/hZCZdzt5vO6+dRvEgd7rmm8vk5QA1lZLsSNTJUVvUIkQjzd2TCz4hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998054;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0rsKy6t0lJEUZEREKCOCJ0utcsZgyfY/0pN8lCabpaQ=;
-	b=LVslWfYGjvLgUGiTMKaw2ZEQzHvBSz1H12qoZZhlzGIgPc8yy7aJQ8lbgRcw/AICu241
-	 DHayHVM0ONaBoNmT48jhnrSEfjnZqOqUBAsxYL4Q86xVeiRqx0VOBsM5MtY+nrswkJKbt
-	 TjMah2J3+9EkKVnI3KkVGjfWqZnn/nSK5eW104DOaGpOMJYGTQa2pn/1uwzRcOsj3zLKE
-	 L2RTqgXmC7tCmMJIz1EV+yp+pFtuCstnAau2+zaw5a3HU9LqNh4PRdu7Znt4YWZqQ/DId
-	 XkdbomWPpxF/OtV0quZ4Er7EfrT2m3FhNx1cCNOUSy2JrB8+AqxUSSPBOwVgmDCnOVg==
+	bh=uQqBovoBedxB30qoqid/xah6yrPPTmQZFj4BIIfWWJs=;
+	b=GjusJNv5eczJsfwLwdsMFzVOqdsI1VG1d6W1zod8Jx00isUCKx2H5ng2WEHSEg+l0gqb
+	 3gU+moBB38E9vj9lEc7O8c9jmRso1hyTrrjjeftLdQHZb6UTQ1gSaCSqKE1ROeoBfiACO
+	 eUm+5jeuTpj5LhcDONdJcGfKKbUsH/fwuvJxxSZ9krSKJ24GQiiIxA74BF9VEz0GxpVpv
+	 F2G5Wi8t/cOCY8z5KSrvHI762gr+H4aBSEK7a65s7qlt1jeuk8XcpKUpqoyFV+ZCQu+3d
+	 LcM7wJD3yr5L2DiuquNwp9yzBGTP3P6iJdywOWVXWo0pm/qTtzovxtWsGYlBWrfaslg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+YtCyMD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJmiCCH1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71CE606A339;
-	Mon, 30 Nov 2026 00:20:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606E5606A6A3;
+	Mon, 30 Nov 2026 00:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+YtCyMD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2201F0092B;
-	Mon, 30 Nov 2026 00:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJmiCCH1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31941F00926;
+	Mon, 30 Nov 2026 00:20:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998052;
-	bh=0rsKy6t0lJEUZEREKCOCJ0utcsZgyfY/0pN8lCabpaQ=;
+	s=k20260515; t=1795998054;
+	bh=uQqBovoBedxB30qoqid/xah6yrPPTmQZFj4BIIfWWJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n+YtCyMDmca97l5P0jQSAiokdjakLGMr/HZLqQ7b05Wjuht66XfYaS1N6GfQUIMDn
-	 +lNW7zfTMp6iWfDb8u083/V0kFi08c7SR8SDzTPpfOfD5XqlNcYkILMIz2+tAgDDtN
-	 ecK4/shj3F3N4rwZPGIX71SQM+Nua/dwwGXd6IIxaoLWZ3Y/p1s1Vw02k4m/+87673
-	 +AtqbszFnHJNxWNUvE5ecWQ38iThDRs4QWPuu5NUr/UUyRNJNLymj1M/odo69Fzcoo
-	 2W2/MXOFNXgtI2l6pct1qkoIpJ6Cu+afs1HyfMGwFQAUVCt7Atkyy3Wz3enoYnRNw4
-	 vrKBiVu+0TT+A==
+	b=lJmiCCH1UDjaF8JJV8OUBl1d02wAciuU6xcgPv00ClkqHCh0EbMmek98xiGEY0a/a
+	 CzBkLB7R8X62fnDIQJ7B8EvWfl5LGjHFAUf0QTOX+QMOYWOinitXk96oSNas3/fo57
+	 G47GL9D4JUqqpmFu703FbqozQTLBbo+cSg2ce07Fq21iumnPTTzW7Eo6O9QSSVxcI2
+	 BbRm+jOIrSXAq0U69Q1PFGGA7Vpg4ZecPg8Y6ntJUiX5mGcXIjeFidDbI8/YPNJB9/
+	 EGpoQSGQAyeFoNfw1nxuzpDwAcDq/SrVPE1gFd/NY7SaPXEEGUF1l/MBpXEWmIJ3eQ
+	 zQCKnDs2iep7A==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Athira Rajeev <atrajeev@linux.ibm.com>
-Subject: [PATCH v5 04/11] perf tools: Add lock to struct nsinfo
-Date: Sun, 29 Nov 2026 16:20:38 -0800
-Message-ID: <20261130002045.1964237-5-namhyung@kernel.org>
+Subject: [PATCH v5 06/11] perf tools: Verify thread status and mount namespace inode
+Date: Sun, 29 Nov 2026 16:20:40 -0800
+Message-ID: <20261130002045.1964237-7-namhyung@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261130002045.1964237-1-namhyung@kernel.org>
 References: <20261130002045.1964237-1-namhyung@kernel.org>
@@ -67,316 +67,614 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A struct nsinfo instance can be shared across threads via
-thread->nsinfo and dso->nsinfo.  Add a mutex lock inside struct nsinfo
-to synchronize access to its fields, initialization, copying, and mount
-namespace path duplication in nsinfo__mountns_enter().
+Verify /proc/<pid>/task/<tid>/status exists and has Tgid == pid before
+reading or entering a thread's namespaces (using strstarts() so Name:
+lines cannot spoof Tgid:/NStgid:) to guard against PID/TID recycling.
+Pin a reference-counted host /proc file descriptor across
+nsinfo__mountns_enter()/exit() (bailing out if /proc cannot be opened),
+and access relative /proc paths through nsinfo__proc_open(),
+nsinfo__proc_stat(), and nsinfo__proc_readlink() using stack buffers
+instead of heap-allocating mntns_path or keeping a permanent /proc
+descriptor open.
+
+Also record the mount namespace inode (mntns_ino) during initialization,
+mark nsinfo exited if stating ns/mnt fails with ENOENT or ESRCH, and
+verify via fstat() that the opened namespace file descriptor still
+refers to the same mount namespace before calling setns().
 
 Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/namespaces.c | 135 ++++++++++++++++++++++++++++-------
- tools/perf/util/namespaces.h |  12 ++--
- 2 files changed, 115 insertions(+), 32 deletions(-)
+ tools/perf/util/namespaces.c | 348 +++++++++++++++++++++++++++--------
+ tools/perf/util/namespaces.h |   9 +-
+ 2 files changed, 283 insertions(+), 74 deletions(-)
 
 diff --git a/tools/perf/util/namespaces.c b/tools/perf/util/namespaces.c
-index f426eba04d6ef449..75c2b0ec778ab25b 100644
+index 940132d3458be4c7..c8a7436fb5d0bdc9 100644
 --- a/tools/perf/util/namespaces.c
 +++ b/tools/perf/util/namespaces.c
-@@ -94,7 +94,14 @@ static int nsinfo__get_nspid(pid_t *tgid, pid_t *nstgid, bool *in_pidns, const c
- 	return 0;
+@@ -6,6 +6,7 @@
+ 
+ #include "namespaces.h"
+ #include "event.h"
++#include <errno.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <fcntl.h>
+@@ -17,6 +18,7 @@
+ #include <unistd.h>
+ #include <asm/bug.h>
+ #include <linux/kernel.h>
++#include <linux/string.h>
+ #include <linux/zalloc.h>
+ 
+ static const char *perf_ns__names[] = {
+@@ -59,25 +61,115 @@ void namespaces__free(struct namespaces *namespaces)
+ 	free(namespaces);
  }
  
--int nsinfo__init(struct nsinfo *nsi)
-+static struct mutex *nsinfo__lock(const struct nsinfo *nsi)
-+	__returns_ctx_lock(&RC_CHK_ACCESS(nsi)->lock)
+-static int nsinfo__get_nspid(pid_t *tgid, pid_t *nstgid, bool *in_pidns, const char *path)
++static DEFINE_MUTEX(host_proc_lock);
++static int host_proc_fd __guarded_by(&host_proc_lock) = -1;
++static unsigned int host_proc_refcnt __guarded_by(&host_proc_lock);
++
++static int nsinfo__host_proc_get(void)
 +{
-+	return (struct mutex *)&RC_CHK_ACCESS(nsi)->lock;
++	int ret = 0;
++
++	mutex_lock(&host_proc_lock);
++	if (host_proc_refcnt == 0) {
++		host_proc_fd = open("/proc", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++		if (host_proc_fd < 0)
++			ret = -1;
++		else
++			host_proc_refcnt = 1;
++	} else {
++		host_proc_refcnt++;
++	}
++	mutex_unlock(&host_proc_lock);
++	return ret;
 +}
 +
-+static int nsinfo__init_locked(struct nsinfo *nsi)
-+	__must_hold(nsinfo__lock(nsi))
- {
- 	char oldns[PATH_MAX];
- 	char spath[PATH_MAX];
-@@ -140,14 +147,29 @@ int nsinfo__init(struct nsinfo *nsi)
- 	return rv;
- }
- 
-+int nsinfo__init(struct nsinfo *nsi)
++static void nsinfo__host_proc_put(void)
 +{
-+	int rv;
++	mutex_lock(&host_proc_lock);
++	if (host_proc_refcnt > 0 && --host_proc_refcnt == 0 &&
++	    host_proc_fd >= 0) {
++		close(host_proc_fd);
++		host_proc_fd = -1;
++	}
++	mutex_unlock(&host_proc_lock);
++}
 +
-+	if (!nsi)
++static int nsinfo__proc_open(const char *rel_path, int flags)
++{
++	char path[64];
++	int ret;
++
++	mutex_lock(&host_proc_lock);
++	if (host_proc_fd >= 0) {
++		ret = openat(host_proc_fd, rel_path, flags);
++	} else {
++		scnprintf(path, sizeof(path), "/proc/%s", rel_path);
++		ret = open(path, flags);
++	}
++	mutex_unlock(&host_proc_lock);
++	return ret;
++}
++
++static int nsinfo__proc_stat(const char *rel_path, struct stat *st)
++{
++	char path[64];
++	int ret;
++
++	mutex_lock(&host_proc_lock);
++	if (host_proc_fd >= 0) {
++		ret = fstatat(host_proc_fd, rel_path, st, 0);
++	} else {
++		scnprintf(path, sizeof(path), "/proc/%s", rel_path);
++		ret = stat(path, st);
++	}
++	mutex_unlock(&host_proc_lock);
++	return ret;
++}
++
++ssize_t nsinfo__proc_readlink(const char *rel_path, char *buf, size_t size)
++{
++	char path[64];
++	ssize_t ret;
++
++	mutex_lock(&host_proc_lock);
++	if (host_proc_fd >= 0) {
++		ret = readlinkat(host_proc_fd, rel_path, buf, size);
++	} else {
++		scnprintf(path, sizeof(path), "/proc/%s", rel_path);
++		ret = readlink(path, buf, size);
++	}
++	mutex_unlock(&host_proc_lock);
++	return ret;
++}
++
++static int nsinfo__get_nspid(pid_t *tgid, pid_t *nstgid, bool *in_pidns,
++			     const char *rel_path)
+ {
+ 	FILE *f = NULL;
+ 	char *statln = NULL;
+ 	size_t linesz = 0;
+ 	char *nspid;
++	int fd;
++	bool got_tgid = false;
+ 
+-	f = fopen(path, "r");
+-	if (f == NULL)
++	fd = nsinfo__proc_open(rel_path, O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
 +		return -1;
-+
-+	mutex_lock(nsinfo__lock(nsi));
-+	rv = nsinfo__init_locked(nsi);
-+	mutex_unlock(nsinfo__lock(nsi));
-+	return rv;
-+}
-+
- static struct nsinfo *nsinfo__alloc(void)
- {
- 	struct nsinfo *res;
- 	RC_STRUCT(nsinfo) *nsi;
- 
- 	nsi = calloc(1, sizeof(*nsi));
--	if (ADD_RC_CHK(res, nsi))
-+	if (ADD_RC_CHK(res, nsi)) {
- 		refcount_set(&nsi->refcnt, 1);
-+		mutex_init(&nsi->lock);
++	f = fdopen(fd, "r");
++	if (f == NULL) {
++		close(fd);
+ 		return -1;
 +	}
  
- 	return res;
- }
-@@ -165,10 +187,12 @@ struct nsinfo *nsinfo__new_thread(pid_t pid, pid_t tid)
+ 	while (getline(&statln, &linesz, f) != -1) {
+ 		/* Use tgid if CONFIG_PID_NS is not defined. */
+-		if (strstr(statln, "Tgid:") != NULL) {
++		if (strstarts(statln, "Tgid:\t")) {
+ 			*tgid = (pid_t)strtol(strrchr(statln, '\t'), NULL, 10);
+ 			*nstgid = *tgid;
++			got_tgid = true;
+ 		}
  
- 	RC_CHK_ACCESS(nsi)->pid = pid;
- 	RC_CHK_ACCESS(nsi)->tid = tid;
-+	mutex_lock(nsinfo__lock(nsi));
- 	RC_CHK_ACCESS(nsi)->tgid = pid;
- 	RC_CHK_ACCESS(nsi)->nstgid = pid;
--	nsinfo__clear_need_setns(nsi);
- 	RC_CHK_ACCESS(nsi)->in_pidns = false;
-+	mutex_unlock(nsinfo__lock(nsi));
-+	nsinfo__clear_need_setns(nsi);
- 	/* Init may fail if the process exits while we're trying to look at its
- 	 * proc information. In that case, save the pid but don't try to enter
- 	 * the namespace.
-@@ -184,14 +208,12 @@ struct nsinfo *nsinfo__new(pid_t pid)
- 	return nsinfo__new_thread(pid, pid);
+-		if (strstr(statln, "NStgid:") != NULL) {
++		if (strstarts(statln, "NStgid:\t")) {
+ 			nspid = strrchr(statln, '\t');
+ 			*nstgid = (pid_t)strtol(nspid, NULL, 10);
+ 			/*
+@@ -91,7 +183,17 @@ static int nsinfo__get_nspid(pid_t *tgid, pid_t *nstgid, bool *in_pidns, const c
+ 
+ 	fclose(f);
+ 	free(statln);
+-	return 0;
++	return got_tgid ? 0 : -1;
++}
++
++static int nsinfo__get_task_nspid(const struct nsinfo *nsi,
++				  pid_t *tgid, pid_t *nstgid, bool *in_pidns)
++{
++	char spath[64];
++
++	scnprintf(spath, sizeof(spath), "%d/task/%d/status",
++		  nsinfo__pid(nsi), nsinfo__tid(nsi));
++	return nsinfo__get_nspid(tgid, nstgid, in_pidns, spath);
  }
  
--static const char *nsinfo__mntns_path(const struct nsinfo *nsi)
--{
--	return RC_CHK_ACCESS(nsi)->mntns_path;
--}
+ static struct mutex *nsinfo__lock(const struct nsinfo *nsi)
+@@ -100,53 +202,69 @@ static struct mutex *nsinfo__lock(const struct nsinfo *nsi)
+ 	return (struct mutex *)&RC_CHK_ACCESS(nsi)->lock;
+ }
+ 
++static void nsinfo__clear_need_setns_locked(struct nsinfo *nsi)
++	__must_hold(nsinfo__lock(nsi))
++{
++	RC_CHK_ACCESS(nsi)->inited = true;
++	RC_CHK_ACCESS(nsi)->need_setns = false;
++}
++
++static void nsinfo__set_exited_locked(struct nsinfo *nsi)
++	__must_hold(nsinfo__lock(nsi))
++{
++	RC_CHK_ACCESS(nsi)->exited = true;
++	nsinfo__clear_need_setns_locked(nsi);
++}
++
+ static int nsinfo__init_locked(struct nsinfo *nsi)
+ 	__must_hold(nsinfo__lock(nsi))
+ {
+-	char oldns[PATH_MAX];
+-	char spath[PATH_MAX];
+-	char *newns = NULL;
++	char newns[64];
+ 	struct stat old_stat;
+ 	struct stat new_stat;
+-	int rv = -1;
++	pid_t tgid = 0, nstgid = 0;
++	bool in_pidns = false;
++
++	if (RC_CHK_ACCESS(nsi)->exited)
++		return -1;
+ 
+ 	RC_CHK_ACCESS(nsi)->inited = true;
+ 
+-	if (snprintf(oldns, PATH_MAX, "/proc/self/ns/mnt") >= PATH_MAX)
+-		return rv;
++	/*
++	 * Verify that the thread (pid, tid) still exists in /proc and its Tgid
++	 * matches pid (guarding against PID/TID recycling), while resolving the
++	 * innermost tgid if the process is in a different PID namespace.
++	 */
++	if (nsinfo__get_task_nspid(nsi, &tgid, &nstgid, &in_pidns) < 0 ||
++	    tgid != nsinfo__pid(nsi)) {
++		nsinfo__set_exited_locked(nsi);
++		return -1;
++	}
+ 
+-	if (asprintf(&newns, "/proc/%d/task/%d/ns/mnt",
+-		     nsinfo__pid(nsi), nsinfo__tid(nsi)) == -1)
+-		return rv;
++	RC_CHK_ACCESS(nsi)->tgid = tgid;
++	RC_CHK_ACCESS(nsi)->nstgid = nstgid;
++	RC_CHK_ACCESS(nsi)->in_pidns = in_pidns;
+ 
+-	if (stat(oldns, &old_stat) < 0)
+-		goto out;
++	if (nsinfo__proc_stat("self/ns/mnt", &old_stat) < 0)
++		return -1;
+ 
+-	if (stat(newns, &new_stat) < 0)
+-		goto out;
++	scnprintf(newns, sizeof(newns), "%d/task/%d/ns/mnt",
++		  nsinfo__pid(nsi), nsinfo__tid(nsi));
++	if (nsinfo__proc_stat(newns, &new_stat) < 0) {
++		if (errno == ENOENT || errno == ESRCH)
++			nsinfo__set_exited_locked(nsi);
++		return -1;
++	}
+ 
+ 	/* Check if the mount namespaces differ, if so then indicate that we
+ 	 * want to switch as part of looking up dso/map data.
+ 	 */
+ 	if (old_stat.st_ino != new_stat.st_ino) {
+ 		RC_CHK_ACCESS(nsi)->need_setns = true;
+-		RC_CHK_ACCESS(nsi)->mntns_path = newns;
+-		newns = NULL;
++		RC_CHK_ACCESS(nsi)->mntns_ino = new_stat.st_ino;
+ 	}
+ 
+-	/* If we're dealing with a process that is in a different PID namespace,
+-	 * attempt to work out the innermost tgid for the process.
+-	 */
+-	if (snprintf(spath, PATH_MAX, "/proc/%d/task/%d/status",
+-		     nsinfo__pid(nsi), nsinfo__tid(nsi)) >= PATH_MAX)
+-		goto out;
 -
- struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
+-	rv = nsinfo__get_nspid(&RC_CHK_ACCESS(nsi)->tgid, &RC_CHK_ACCESS(nsi)->nstgid,
+-			       &RC_CHK_ACCESS(nsi)->in_pidns, spath);
+-
+-out:
+-	free(newns);
+-	return rv;
++	return 0;
+ }
+ 
+ int nsinfo__init(struct nsinfo *nsi)
+@@ -165,7 +283,7 @@ int nsinfo__init(struct nsinfo *nsi)
+ static void nsinfo__ensure_init_locked(struct nsinfo *nsi)
+ 	__must_hold(nsinfo__lock(nsi))
+ {
+-	if (!RC_CHK_ACCESS(nsi)->inited)
++	if (!RC_CHK_ACCESS(nsi)->inited && !RC_CHK_ACCESS(nsi)->exited)
+ 		nsinfo__init_locked(nsi);
+ }
+ 
+@@ -212,8 +330,8 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
  {
  	struct nsinfo *nnsi;
-+	pid_t pid, tid, tgid, nstgid;
-+	bool need_setns, in_pidns;
-+	char *mntns_path = NULL;
+ 	pid_t pid, tid, tgid, nstgid;
+-	bool inited, need_setns, in_pidns;
+-	char *mntns_path = NULL;
++	ino_t mntns_ino;
++	bool inited, exited, need_setns, in_pidns;
  
  	if (nsi == NULL)
  		return NULL;
-@@ -200,19 +222,32 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
- 	if (!nnsi)
- 		return NULL;
+@@ -227,17 +345,11 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
+ 	tid = RC_CHK_ACCESS(nsi)->tid;
+ 	tgid = RC_CHK_ACCESS(nsi)->tgid;
+ 	nstgid = RC_CHK_ACCESS(nsi)->nstgid;
++	mntns_ino = RC_CHK_ACCESS(nsi)->mntns_ino;
+ 	inited = RC_CHK_ACCESS(nsi)->inited;
++	exited = RC_CHK_ACCESS(nsi)->exited;
+ 	need_setns = RC_CHK_ACCESS(nsi)->need_setns;
+ 	in_pidns = RC_CHK_ACCESS(nsi)->in_pidns;
+-	if (RC_CHK_ACCESS(nsi)->mntns_path) {
+-		mntns_path = strdup(RC_CHK_ACCESS(nsi)->mntns_path);
+-		if (!mntns_path) {
+-			mutex_unlock(nsinfo__lock(nsi));
+-			nsinfo__put(nnsi);
+-			return NULL;
+-		}
+-	}
+ 	mutex_unlock(nsinfo__lock(nsi));
  
--	RC_CHK_ACCESS(nnsi)->pid = nsinfo__pid(nsi);
--	RC_CHK_ACCESS(nnsi)->tid = nsinfo__tid(nsi);
--	RC_CHK_ACCESS(nnsi)->tgid = nsinfo__tgid(nsi);
--	RC_CHK_ACCESS(nnsi)->nstgid = nsinfo__nstgid(nsi);
--	RC_CHK_ACCESS(nnsi)->need_setns = nsinfo__need_setns(nsi);
--	RC_CHK_ACCESS(nnsi)->in_pidns = nsinfo__in_pidns(nsi);
--	if (nsinfo__mntns_path(nsi)) {
--		RC_CHK_ACCESS(nnsi)->mntns_path = strdup(nsinfo__mntns_path(nsi));
--		if (!RC_CHK_ACCESS(nnsi)->mntns_path) {
-+	mutex_lock(nsinfo__lock(nsi));
-+	pid = RC_CHK_ACCESS(nsi)->pid;
-+	tid = RC_CHK_ACCESS(nsi)->tid;
-+	tgid = RC_CHK_ACCESS(nsi)->tgid;
-+	nstgid = RC_CHK_ACCESS(nsi)->nstgid;
-+	need_setns = RC_CHK_ACCESS(nsi)->need_setns;
-+	in_pidns = RC_CHK_ACCESS(nsi)->in_pidns;
-+	if (RC_CHK_ACCESS(nsi)->mntns_path) {
-+		mntns_path = strdup(RC_CHK_ACCESS(nsi)->mntns_path);
-+		if (!mntns_path) {
-+			mutex_unlock(nsinfo__lock(nsi));
- 			nsinfo__put(nnsi);
- 			return NULL;
- 		}
- 	}
-+	mutex_unlock(nsinfo__lock(nsi));
-+
-+	RC_CHK_ACCESS(nnsi)->pid = pid;
-+	RC_CHK_ACCESS(nnsi)->tid = tid;
-+	mutex_lock(nsinfo__lock(nnsi));
-+	RC_CHK_ACCESS(nnsi)->tgid = tgid;
-+	RC_CHK_ACCESS(nnsi)->nstgid = nstgid;
-+	RC_CHK_ACCESS(nnsi)->need_setns = need_setns;
-+	RC_CHK_ACCESS(nnsi)->in_pidns = in_pidns;
-+	RC_CHK_ACCESS(nnsi)->mntns_path = mntns_path;
-+	mutex_unlock(nsinfo__lock(nnsi));
+ 	RC_CHK_ACCESS(nnsi)->pid = pid;
+@@ -245,10 +357,11 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
+ 	mutex_lock(nsinfo__lock(nnsi));
+ 	RC_CHK_ACCESS(nnsi)->tgid = tgid;
+ 	RC_CHK_ACCESS(nnsi)->nstgid = nstgid;
++	RC_CHK_ACCESS(nnsi)->mntns_ino = mntns_ino;
+ 	RC_CHK_ACCESS(nnsi)->inited = inited;
++	RC_CHK_ACCESS(nnsi)->exited = exited;
+ 	RC_CHK_ACCESS(nnsi)->need_setns = need_setns;
+ 	RC_CHK_ACCESS(nnsi)->in_pidns = in_pidns;
+-	RC_CHK_ACCESS(nnsi)->mntns_path = mntns_path;
+ 	mutex_unlock(nsinfo__lock(nnsi));
  
  	return nnsi;
- }
-@@ -226,7 +261,10 @@ static void nsinfo__delete(struct nsinfo *nsi)
+@@ -263,9 +376,6 @@ static void nsinfo__delete(struct nsinfo *nsi)
  {
  	if (nsi) {
  		WARN_ONCE(refcount_read(nsinfo__refcnt(nsi)) != 0, "nsinfo refcnt unbalanced\n");
-+		mutex_lock(nsinfo__lock(nsi));
- 		zfree(&RC_CHK_ACCESS(nsi)->mntns_path);
-+		mutex_unlock(nsinfo__lock(nsi));
-+		mutex_destroy(&RC_CHK_ACCESS(nsi)->lock);
+-		mutex_lock(nsinfo__lock(nsi));
+-		zfree(&RC_CHK_ACCESS(nsi)->mntns_path);
+-		mutex_unlock(nsinfo__lock(nsi));
+ 		mutex_destroy(&RC_CHK_ACCESS(nsi)->lock);
  		RC_CHK_FREE(nsi);
  	}
+@@ -289,6 +399,46 @@ void nsinfo__put(struct nsinfo *nsi)
+ 		RC_CHK_PUT(nsi);
  }
-@@ -251,22 +289,46 @@ void nsinfo__put(struct nsinfo *nsi)
  
- bool nsinfo__need_setns(const struct nsinfo *nsi)
- {
--	return RC_CHK_ACCESS(nsi)->need_setns;
++bool nsinfo__inited(const struct nsinfo *nsi)
++{
 +	bool ret;
 +
 +	if (!nsi)
 +		return false;
 +
 +	mutex_lock(nsinfo__lock(nsi));
-+	ret = RC_CHK_ACCESS(nsi)->need_setns;
++	ret = RC_CHK_ACCESS(nsi)->inited;
 +	mutex_unlock(nsinfo__lock(nsi));
 +	return ret;
- }
- 
- void nsinfo__clear_need_setns(struct nsinfo *nsi)
++}
++
++bool nsinfo__exited(const struct nsinfo *nsi)
++{
++	bool ret;
++
++	if (!nsi)
++		return false;
++
++	mutex_lock(nsinfo__lock(nsi));
++	ret = RC_CHK_ACCESS(nsi)->exited;
++	mutex_unlock(nsinfo__lock(nsi));
++	return ret;
++}
++
++ino_t nsinfo__mntns_ino(const struct nsinfo *nsi)
++{
++	ino_t ret;
++
++	if (!nsi)
++		return 0;
++
++	mutex_lock(nsinfo__lock(nsi));
++	nsinfo__ensure_init_locked((struct nsinfo *)nsi);
++	ret = RC_CHK_ACCESS(nsi)->mntns_ino;
++	mutex_unlock(nsinfo__lock(nsi));
++	return ret;
++}
++
+ bool nsinfo__need_setns(const struct nsinfo *nsi)
  {
+ 	bool ret;
+@@ -298,7 +448,7 @@ bool nsinfo__need_setns(const struct nsinfo *nsi)
+ 
+ 	mutex_lock(nsinfo__lock(nsi));
+ 	nsinfo__ensure_init_locked((struct nsinfo *)nsi);
+-	ret = RC_CHK_ACCESS(nsi)->need_setns;
++	ret = !RC_CHK_ACCESS(nsi)->exited && RC_CHK_ACCESS(nsi)->need_setns;
+ 	mutex_unlock(nsinfo__lock(nsi));
+ 	return ret;
+ }
+@@ -309,12 +459,44 @@ void nsinfo__clear_need_setns(struct nsinfo *nsi)
+ 		return;
+ 
+ 	mutex_lock(nsinfo__lock(nsi));
+-	RC_CHK_ACCESS(nsi)->inited = true;
+-	RC_CHK_ACCESS(nsi)->need_setns = false;
+-	zfree(&RC_CHK_ACCESS(nsi)->mntns_path);
++	nsinfo__clear_need_setns_locked(nsi);
++	mutex_unlock(nsinfo__lock(nsi));
++}
++
++void nsinfo__set_exited(struct nsinfo *nsi)
++{
 +	if (!nsi)
 +		return;
 +
 +	mutex_lock(nsinfo__lock(nsi));
- 	RC_CHK_ACCESS(nsi)->need_setns = false;
-+	zfree(&RC_CHK_ACCESS(nsi)->mntns_path);
-+	mutex_unlock(nsinfo__lock(nsi));
++	nsinfo__set_exited_locked(nsi);
+ 	mutex_unlock(nsinfo__lock(nsi));
  }
  
--pid_t nsinfo__tgid(const struct nsinfo  *nsi)
-+pid_t nsinfo__tgid(const struct nsinfo *nsi)
- {
--	return RC_CHK_ACCESS(nsi)->tgid;
-+	pid_t ret;
++bool nsinfo__check_proc(struct nsinfo *nsi)
++{
++	pid_t tgid = 0, nstgid = 0;
++	bool in_pidns = false;
++	bool exited;
++
++	if (!nsi)
++		return false;
 +
 +	mutex_lock(nsinfo__lock(nsi));
-+	ret = RC_CHK_ACCESS(nsi)->tgid;
++	exited = RC_CHK_ACCESS(nsi)->exited;
 +	mutex_unlock(nsinfo__lock(nsi));
-+	return ret;
- }
- 
--pid_t nsinfo__nstgid(const struct nsinfo  *nsi)
-+pid_t nsinfo__nstgid(const struct nsinfo *nsi)
- {
--	return RC_CHK_ACCESS(nsi)->nstgid;
-+	pid_t ret;
++	if (exited)
++		return false;
 +
-+	mutex_lock(nsinfo__lock(nsi));
-+	ret = RC_CHK_ACCESS(nsi)->nstgid;
-+	mutex_unlock(nsinfo__lock(nsi));
-+	return ret;
- }
- 
- pid_t nsinfo__pid(const struct nsinfo  *nsi)
-@@ -281,18 +343,26 @@ pid_t nsinfo__tid(const struct nsinfo  *nsi)
- 
- bool nsinfo__in_pidns(const struct nsinfo *nsi)
- {
--	return RC_CHK_ACCESS(nsi)->in_pidns;
-+	bool ret;
++	if (nsinfo__get_task_nspid(nsi, &tgid, &nstgid, &in_pidns) < 0 ||
++	    tgid != nsinfo__pid(nsi)) {
++		nsinfo__set_exited(nsi);
++		return false;
++	}
 +
-+	mutex_lock(nsinfo__lock(nsi));
-+	ret = RC_CHK_ACCESS(nsi)->in_pidns;
-+	mutex_unlock(nsinfo__lock(nsi));
-+	return ret;
- }
- 
- void nsinfo__set_in_pidns(struct nsinfo *nsi)
++	return true;
++}
++
+ pid_t nsinfo__tgid(const struct nsinfo *nsi)
  {
-+	mutex_lock(nsinfo__lock(nsi));
- 	RC_CHK_ACCESS(nsi)->in_pidns = true;
-+	mutex_unlock(nsinfo__lock(nsi));
- }
- 
- void nsinfo__mountns_enter(struct nsinfo *nsi,
+ 	pid_t ret;
+@@ -369,7 +551,10 @@ void nsinfo__mountns_enter(struct nsinfo *nsi,
  				  struct nscookie *nc)
  {
  	char curpath[PATH_MAX];
-+	char *mntns_path = NULL;
+-	char *mntns_path = NULL;
++	char mntns_path[64];
++	ino_t mntns_ino = 0;
++	bool need_setns = false;
++	struct stat st;
  	int oldns = -1;
  	int newns = -1;
  	char *oldcwd = NULL;
-@@ -303,27 +373,36 @@ void nsinfo__mountns_enter(struct nsinfo *nsi,
+@@ -379,66 +564,77 @@ void nsinfo__mountns_enter(struct nsinfo *nsi,
+ 
  	nc->oldns = -1;
  	nc->newns = -1;
++	nc->oldcwd = NULL;
  
--	if (!nsi || !nsinfo__need_setns(nsi))
-+	if (!nsi)
+ 	if (!nsi)
  		return;
  
--	if (!getcwd(curpath, sizeof(curpath)))
-+	mutex_lock(nsinfo__lock(nsi));
-+	if (RC_CHK_ACCESS(nsi)->need_setns && RC_CHK_ACCESS(nsi)->mntns_path)
-+		mntns_path = strdup(RC_CHK_ACCESS(nsi)->mntns_path);
-+	mutex_unlock(nsinfo__lock(nsi));
+ 	mutex_lock(nsinfo__lock(nsi));
+ 	nsinfo__ensure_init_locked(nsi);
+-	if (RC_CHK_ACCESS(nsi)->need_setns && RC_CHK_ACCESS(nsi)->mntns_path)
+-		mntns_path = strdup(RC_CHK_ACCESS(nsi)->mntns_path);
++	if (!RC_CHK_ACCESS(nsi)->exited && RC_CHK_ACCESS(nsi)->need_setns) {
++		need_setns = true;
++		mntns_ino = RC_CHK_ACCESS(nsi)->mntns_ino;
++	}
+ 	mutex_unlock(nsinfo__lock(nsi));
+ 
+-	if (!mntns_path)
++	if (!need_setns)
++		return;
 +
-+	if (!mntns_path)
++	if (!nsinfo__check_proc(nsi))
  		return;
  
-+	if (!getcwd(curpath, sizeof(curpath)))
-+		goto out;
-+
+ 	if (!getcwd(curpath, sizeof(curpath)))
+-		goto out;
++		return;
+ 
  	oldcwd = strdup(curpath);
  	if (!oldcwd)
--		return;
-+		goto out;
+-		goto out;
++		return;
  
- 	oldns = open("/proc/self/ns/mnt", O_RDONLY);
+-	oldns = open("/proc/self/ns/mnt", O_RDONLY);
++	/* Pin host /proc before entering any target mount namespace. */
++	if (nsinfo__host_proc_get() < 0) {
++		free(oldcwd);
++		return;
++	}
++
++	oldns = nsinfo__proc_open("self/ns/mnt", O_RDONLY | O_CLOEXEC);
  	if (oldns < 0)
  		goto errout;
  
--	newns = open(nsinfo__mntns_path(nsi), O_RDONLY);
-+	newns = open(mntns_path, O_RDONLY);
+-	newns = open(mntns_path, O_RDONLY);
++	scnprintf(mntns_path, sizeof(mntns_path), "%d/task/%d/ns/mnt",
++		  nsinfo__pid(nsi), nsinfo__tid(nsi));
++	newns = nsinfo__proc_open(mntns_path, O_RDONLY | O_CLOEXEC);
  	if (newns < 0)
  		goto errout;
  
++	if (fstat(newns, &st) < 0 || st.st_ino != mntns_ino) {
++		nsinfo__clear_need_setns(nsi);
++		goto errout;
++	}
++
  	if (setns(newns, CLONE_NEWNS) < 0)
  		goto errout;
  
-+	free(mntns_path);
+-	free(mntns_path);
  	nc->oldcwd = oldcwd;
  	nc->oldns = oldns;
  	nc->newns = newns;
-@@ -335,6 +414,8 @@ void nsinfo__mountns_enter(struct nsinfo *nsi,
+ 	return;
+ 
+ errout:
++	nsinfo__host_proc_put();
+ 	free(oldcwd);
+ 	if (oldns > -1)
  		close(oldns);
  	if (newns > -1)
  		close(newns);
-+out:
-+	free(mntns_path);
+-out:
+-	free(mntns_path);
  }
  
  void nsinfo__mountns_exit(struct nscookie *nc)
+ {
+-	if (nc == NULL || nc->oldns == -1 || nc->newns == -1 || !nc->oldcwd)
++	if (nc == NULL || !nc->oldcwd)
+ 		return;
+ 
+-	setns(nc->oldns, CLONE_NEWNS);
+-
+-	if (nc->oldcwd) {
+-		WARN_ON_ONCE(chdir(nc->oldcwd));
+-		zfree(&nc->oldcwd);
+-	}
+-
+ 	if (nc->oldns > -1) {
++		setns(nc->oldns, CLONE_NEWNS);
+ 		close(nc->oldns);
+ 		nc->oldns = -1;
+ 	}
+@@ -447,6 +643,12 @@ void nsinfo__mountns_exit(struct nscookie *nc)
+ 		close(nc->newns);
+ 		nc->newns = -1;
+ 	}
++
++	if (nc->oldcwd) {
++		WARN_ON_ONCE(chdir(nc->oldcwd));
++		zfree(&nc->oldcwd);
++	}
++	nsinfo__host_proc_put();
+ }
+ 
+ char *nsinfo__realpath(const char *path, struct nsinfo *nsi)
+@@ -478,6 +680,6 @@ bool nsinfo__is_in_root_namespace(void)
+ 	pid_t tgid = 0, nstgid = 0;
+ 	bool in_pidns = false;
+ 
+-	nsinfo__get_nspid(&tgid, &nstgid, &in_pidns, "/proc/self/status");
++	nsinfo__get_nspid(&tgid, &nstgid, &in_pidns, "self/status");
+ 	return !in_pidns;
+ }
 diff --git a/tools/perf/util/namespaces.h b/tools/perf/util/namespaces.h
-index ea645954944de4be..c76090f54a819284 100644
+index 4e30b015db40caf5..441cab597ae45e80 100644
 --- a/tools/perf/util/namespaces.h
 +++ b/tools/perf/util/namespaces.h
-@@ -14,6 +14,7 @@
- #include <linux/refcount.h>
- #include <linux/types.h>
- #include <internal/rc_check.h>
-+#include "mutex.h"
- 
- #ifndef HAVE_SETNS_SUPPORT
- int setns(int fd, int nstype);
-@@ -31,13 +32,14 @@ struct namespaces *namespaces__new(struct perf_record_namespaces *event);
- void namespaces__free(struct namespaces *namespaces);
- 
- DECLARE_RC_STRUCT(nsinfo) {
-+	struct mutex		lock;
- 	pid_t			pid;
+@@ -37,10 +37,11 @@ DECLARE_RC_STRUCT(nsinfo) {
  	pid_t			tid;
--	pid_t			tgid;
--	pid_t			nstgid;
--	bool			need_setns;
--	bool			in_pidns;
--	char			*mntns_path;
-+	pid_t			tgid __guarded_by(&lock);
-+	pid_t			nstgid __guarded_by(&lock);
-+	bool			need_setns __guarded_by(&lock);
-+	bool			in_pidns __guarded_by(&lock);
-+	char			*mntns_path __guarded_by(&lock);
+ 	pid_t			tgid __guarded_by(&lock);
+ 	pid_t			nstgid __guarded_by(&lock);
++	ino_t			mntns_ino __guarded_by(&lock);
+ 	bool			inited __guarded_by(&lock);
++	bool			exited __guarded_by(&lock);
+ 	bool			need_setns __guarded_by(&lock);
+ 	bool			in_pidns __guarded_by(&lock);
+-	char			*mntns_path __guarded_by(&lock);
  	refcount_t		refcnt;
  };
  
+@@ -58,8 +59,14 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi);
+ struct nsinfo *nsinfo__get(struct nsinfo *nsi);
+ void nsinfo__put(struct nsinfo *nsi);
+ 
++bool nsinfo__inited(const struct nsinfo *nsi);
++bool nsinfo__exited(const struct nsinfo *nsi);
++ino_t nsinfo__mntns_ino(const struct nsinfo *nsi);
+ bool nsinfo__need_setns(const struct nsinfo *nsi);
+ void nsinfo__clear_need_setns(struct nsinfo *nsi);
++void nsinfo__set_exited(struct nsinfo *nsi);
++bool nsinfo__check_proc(struct nsinfo *nsi);
++ssize_t nsinfo__proc_readlink(const char *rel_path, char *buf, size_t size);
+ pid_t nsinfo__tgid(const struct nsinfo  *nsi);
+ pid_t nsinfo__nstgid(const struct nsinfo  *nsi);
+ pid_t nsinfo__pid(const struct nsinfo  *nsi);
 -- 
 2.56.1.839.g22a8290db9-goog
 
