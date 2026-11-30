@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.54.11.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001440;
-	b=wyU7OZfUFh2+rZGBKIx3WqGXvcgl4NKG5TWA83MzlAGJ6lN+9xUg0/KizczBvzirA3OW
-	 cWzeZCG5Bw4CClL7bNJrfNexL5KYJyEnDPZs2+Hu8ROlEDwSnBTY/B5ti6WyYlEiv+RZ7
-	 oRS7XLEAX8nelKfBbw2V9q5aT1+nBzhiId1DZXVBvIZxZbPFC3nqGxIVButO77YkxNAjn
-	 eAgBrbRCLWPI3wLI2K/Uw4Utwa93hERRcAC/OI2zfizaqffFXEv8datLcPs5XMVIL3J+C
-	 kNM9oFNAcb/+Id0l9rNGWC5R96Lf8TqZn7d5+9X0MCWegrCJFTbb4zmrI2HFLjVp7ug==
+	t=1796001450;
+	b=zMnxFLw1cppbIqAc4KRx1Jnzf9qSGllHJ8alolUXrFry2MGPVw2bUFPcC0F23haC845F
+	 1Ro82zQ2truI5U07nTMvyuzyV7rIap+s/2aZ1ZULTSx74SvrY0c+3o9kKWAKGCo2Ut1zZ
+	 Erl17XwfUEMq0/TOgWYxb2omnSBjNJ401bqTPh70ESvcuhOzKbn9YifdrXlxNw8n6UqL6
+	 8f/CaOBTGZF7BHxPUxN2iG69JLghMuCTvU4LsgjTXQJeDxI+eR9L3vjWlhD8ZZRiTDZXt
+	 0t1rsXyOcJprfZzdxZFtg93PFKLJ+hw3TVVRia+7XFKTFJ7wAVLUjfKYOcFJO2vVxbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7rpsN2Fu3CrDDsUokQzujsp7sFisfObYrklDpJYxqu4=;
-	b=oDXVBabwx1/yUD3h/ZLWexrR2p04GAslEfCVoprsmvLIT3rYl00KaeBrXB1RIygMKPDY
-	 dhCFBS36f0yRJnBbAgPEEs0U8hdIkUHQMNZd7uYNJyH5Rpk0bboXPOQe7nIKXPmUFCo8x
-	 bZTtT3On2KBXWFQi9j9AM4aQy1NHfMz0FDzh23TgQGKG3MeqnUgtCQen0EH1ff+qe1luE
-	 qrPqOSizhkFlpc04bVfHwcFNZazYKUh362ThVb333TsElxgmCdf0CrZwybZ39h6uaXbPt
-	 sM+Gi74/qnbEHoR2uJowEDu6ZjO93gnTh+crmKHQnC8oQjc6XsAts2hLiw1cfW4qlow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001450;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=DX9Pz0EChdbGQnPcf5Di0GgD9UXLjaEm1itRbGoZGb8=;
+	b=5OYrGggaRojeVaUce2jdWQWKorDXgYUauOROJTwdjGLvBn0IWg8pTIOhy6rgOYvY6tZP
+	 un2lZTj+WPxjrkpyTxWGCS3VFmgGE3OJuwGTX42yi5uOWHXUlncJhxUu+l2A1kuEbfKNm
+	 pU/dYY5i5uQ8gbVmj2UKDAK71o0oU7ehQ+fvxDx6tInBS0GCHk6VaRXbYzcW+kcLsS2XX
+	 ho25NuRHHYr8AzjeQvruV+Dn2NZL1VXX0k1hZXNV8MRMSGx13emw45T76s8Xw40jFyJCC
+	 2e2JHE7/izQ3m4OxB6/aTeRCK3XKXLVAXgPRd9KRqNkGmfE2XxrM9eO2z5vKxvncyuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="hE/yOU59";
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inf.ufrgs.br;
+	spf=pass smtp.mailfrom=inf.ufrgs.br;
+	dkim=pass header.d=inf.ufrgs.br header.i=@inf.ufrgs.br header.a=rsa-sha256 header.s=dkim2026 header.b=ai5svrFS;
+	arc=none smtp.remote-ip=143.54.11.23
+Received: from smtp.inf.ufrgs.br (smtp.inf.ufrgs.br [143.54.11.23])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCCC606A31C;
-	Mon, 30 Nov 2026 01:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCCC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7F3606A325;
+	Mon, 30 Nov 2026 01:17:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7F3606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inf.ufrgs.br
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inf.ufrgs.br
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=hE/yOU59
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id AF69245857;
-	Mon, 30 Nov 2026 12:17:12 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001432;
+	dkim=pass (2048-bit key, unprotected) header.d=inf.ufrgs.br header.i=@inf.ufrgs.br header.a=rsa-sha256 header.s=dkim2026 header.b=ai5svrFS
+Received: from DESKTOP-PJTTJ93.localdomain (unknown [189.6.233.4])
+	by smtp.inf.ufrgs.br (Postfix) with ESMTPSA id 551AD12030F;
+	Sun, 29 Nov 2026 22:17:26 -0300 (-03)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inf.ufrgs.br;
+	s=dkim2026; t=1796001446;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7rpsN2Fu3CrDDsUokQzujsp7sFisfObYrklDpJYxqu4=;
-	b=hE/yOU59zIcTZ0mHuqvjxKVABbC1K6i54Z0HjsBUS3y6VnObupT/OmR9x527QCPRVf0eb3
-	WMYo1wk8Y7EPWZH86BWT+vn4l3NEYwAp//TB+ERqyCCqLgp4KSPvGutPv+g+p+vMQjQlWS
-	T3XpM21XOu72WzS+XLvpk6NYEdEls8njPft8peSE2Fli7QX0BvFmP+80m/fYcAojI3ljWh
-	lzyU+ia9CBra8epZRykPqeGkfy6DRA9q612JQ0c78vXA5wSrfAnVOAs0SIgOdv7aP03TL3
-	mVvvSOS3HUOcD3Pk/jK9Qa9EJEMIKHcqb8yL1ZVLyAY879A+4xrQHcXPsR+ksw==
-X-GPT-Reason: This is a legitimate personal/technical communication.
-	The message is a standard Linux kernel patch submission from a
-	known personal domain (alastair@d-silva.org) to a mailbox
-	(alastair@d-silva.org) that matches the sender's identity. The
-	content is highly specific to technical hardware configuration
-	(Allwinner sun60i-a733-cubie-a7a) and lacks any marketing, urgency,
-	or suspicious external links.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 7/9] arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable USB 2.0 host
-Date: Mon, 30 Nov 2026 12:16:21 +1100
-Message-ID: <20261130011623.3475209-8-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
+	bh=DX9Pz0EChdbGQnPcf5Di0GgD9UXLjaEm1itRbGoZGb8=;
+	b=ai5svrFShj0GOHueVtyFFApspRr71R6ohDxhXzCOH98qtaSVK0Qp/0GdtGxO6UfXuoItIc
+	zcYo0qRy2Gc+g3JefOyp3vuDMGK3FXhLNOQdpnxt7VUNzmB8DD148nigw6pw2h87ZcBX8F
+	Mtt11p6YvGRBdmsKVAD1bFikLQRefJRQDZPXPysOnp/438+gnfizcB6H3QqJssWrowzFE/
+	nLOc+o24CF/CWiyKJ+PNskO5Slrs9WeVf4KFU0LEwHsG3zUAqB4RXbgyF+AnMeKElHjm1H
+	htaNhRBgXUQA2jEdTUNbGaomNi2rlPcgz3wrj2PvO3FeV8L2u3eTZkTXZTVREQ==
+Date: Sun, 29 Nov 2026 22:17:22 -0300
+From: Matheus Alves de Almeida <matheus.aalmeida@inf.ufrgs.br>
+To: Christoph Hellwig <hch@lst.de>
+Cc: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>, 
+	linux-fsdevel@vger.kernel.org, brauner@kernel.org, djwong@kernel.org, 
+	linux-kernel@vger.kernel.org, Viacheslav Dubeyko <slava@dubeyko.com>
+Subject: Re: [RFC PATCH v2 3/8] fat: add iomap direct I/O support
+Message-ID: <awzJv9ywOazyCk5w@DESKTOP-PJTTJ93.localdomain>
+References: <20261118020150.1023865-1-matheus.aalmeida@inf.ufrgs.br>
+ <20261118020150.1023865-4-matheus.aalmeida@inf.ufrgs.br>
+ <20261120182947.GA2339@lst.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,69 +66,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120182947.GA2339@lst.de>
 
-Add the USB1 VBUS regulator (PL2) and enable usbphy, ehci1, and ohci1 on
-the Radxa Cubie A7A.
+On Fri, Nov 20, 2026 at 07:29:47PM +0100, Christoph Hellwig wrote:
+>On Tue, Nov 17, 2026 at 11:01:43PM -0300, Matheus Alves de Almeida wrote:
+>> +{
+>> +	struct inode *inode = file_inode(iocb->ki_filp);
+>> +	ssize_t ret;
+>> +
+>> +	if ((iocb->ki_flags & IOCB_DIRECT) == 0)
+>> +		return generic_file_read_iter(iocb, iter);
+>
+>Does fat never cause a fallback to buffered I/O?
+>
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+Reads don't need one, as everything below i_size is mapped.
+Writes do fall back using direct_write_fallback(), though.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-index 9017cadf6c6a..c10fe2014e76 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
-@@ -69,6 +69,17 @@ reg_vcc5v: regulator-5v {
- 		regulator-max-microvolt = <5000000>;
- 		regulator-always-on;
- 	};
-+
-+	/* SGM2576 current-limited VBUS switch for the USB-A 3.0 port */
-+	reg_usb1_vbus: regulator-usb1-vbus {
-+		compatible = "regulator-fixed";
-+		regulator-name = "usb1-vbus";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&reg_vcc5v>;
-+		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
-+		enable-active-high;
-+	};
- };
- 
- &cpu0 {
-@@ -103,6 +114,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &i2c0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&i2c0_pg_pins>;
-@@ -132,6 +147,10 @@ &hosc {
- 	clock-frequency = <26000000>;
- };
- 
-+&ohci1 {
-+	status = "okay";
-+};
-+
- &pio {
- 	vcc-pb-supply = <&reg_swout2>;	// via VCC-IO
- 	vcc-pc-supply = <&reg_cldo5>;
-@@ -383,3 +402,8 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
-+
-+&usbphy {
-+	usb1_vbus-supply = <&reg_usb1_vbus>;
-+	status = "okay";
-+};
--- 
-2.53.0
+>> +	/* Wait under the inode lock for size updates and partial-block zeroing. */
+>
+>Overly long line.
+>
 
+Will fix, thanks.
+
+>> +	if (iocb->ki_pos + iov_iter_count(iter) > i_size_read(inode) ||
+>> +	    !IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(iter),
+>> +			i_blocksize(inode)))
+>> +		dio_flags |= IOMAP_DIO_FORCE_WAIT;
+>
+>Explain why the wait is fored please.
+>
+
+Extending writes have to finish under the inode lock, because
+->end_io() updates i_size without taking any lock. Unaligned writes
+ending at or past EOF also need to wait, so iomap's zeroing of the rest
+of the EOF block can't race with a later write.
+
+Looking at it again, changing the first check to >= covers both cases,
+so I'll drop the alignment check in the next version.
+
+>> +static int fat_dio_write_end_io(struct kiocb *iocb, ssize_t size, int error,
+>> +				unsigned int flags)
+>> +{
+>> +	struct inode *inode = file_inode(iocb->ki_filp);
+>> +
+>> +	if (error)
+>> +		return error;
+>> +
+>> +	if (size && i_size_read(inode) < iocb->ki_pos + size) {
+>> +		i_size_write(inode, iocb->ki_pos + size);
+>> +		mark_inode_dirty(inode);
+>> +	}
+>> +
+>> +	return 0;
+>
+>And just as a I comment on the hfsplus thread, this really should be
+>the default in iomap if no need_io is provided.  Please coordinate
+>with Slava so that we get this into iomap first and then rebase both
+>series on top.
+>
+
+This callback is temporary and gets removed later alongside
+->mmu_private.
+
+I will drop the use of ->end_io() from this patch and make it fall back
+to buffered I/O in the case the callback would handle. 
+
+Thanks,
+Matheus
