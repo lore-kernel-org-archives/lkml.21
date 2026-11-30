@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045268;
-	b=ywUiAX/XhPcQN6JkBuLQjI32tBzjxEwxByHiAM4cn3Xyx5LK0n1U2Dpk6YTU9dUya2XV
-	 1/fnblo9hXA3asDu3lfMvAis7ldSAUfngridxEDW+gdooEfsF4mOLmRsUx7fzj5ZHWOSg
-	 nZb2jhB66R6zdLfiXcbImthXfGb2dX7BGRkcv40SULg3hkonlJbsCkTjNUz/PK2QFmMSQ
-	 IHfdrIorjE2ehoUQBEDl04349LBbTycMp5j+BdW/OHYCxhKgIljhKrnEw0Yby95LlgOO8
-	 bYG0X9hExdEkkRYGY4fOFxsUlWiXsD+xxTScfGPjQmFY1nytxzarQDq3nZuKXEfVyAQ==
+	t=1796045283;
+	b=OcTQjK3H1omANWIqY46Sr+kVFVNFHctkzHD8vYgmN5ZIEl07zrg4o3SNS9PfTneCDRek
+	 PkHF2tlRWawMIiH3ode6rQ7fgDyta7LLR+yKLBg0ttx/n6j9BsFJdGYzzk4XrlgHCB3e7
+	 IWiiui24B5egVfN8aHCIAKO7A9fGZfbN1oo48YmlAzn/f9WBp7Tdy2dK1DBHRdcXQPs0N
+	 dXKUOOm6k+EMB4LOSp69u2VsAQ9dB743UpSYfx4guRZLgXH5VmzEYCoCIuOBBdSkLBsuV
+	 xdoOgggW3ZmdaWMii3IHgdH5TQspMpFDX2lvAkdl/GWmo1oS+CfUcWUqf21ovdBdHwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045268;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vOMyoBk0+Zy4c1b33BL55sKyRUX1R+NcvbpYsBi39Fk=;
-	b=Ul+/Ju2BHAjeNwvOSVHhC97UpCkfPP2rp21sXmheTnz+SqpRcTWtOJnlprimuEm89bJY
-	 mKqn2HDfUooUM+UBODi4/QjmEwcnIRIpSPwUI3tjtndPn6aLd8BYOVc25CC1PVfohaU59
-	 Ubrl3onbdXzBCAeXs5DijZ9U5qP9J2czsxXnWiQ87EzWzl0ncwJAwqpdBg5xM8H0Q77cd
-	 0Y9Z0sPPhFUDPbL4HNkI1Z3j4XXFD1JclHdj/ZXhGkocb8QVbOZVpZTXjlVtdlxSF/Q5S
-	 lOW2uECmGdXuOi5QaB40r3DuoTvhV9FPg/8+nvM7NG/qwhsngADROtacgXk8g6XugCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
+	b=ClgpBB6I6mEvx+sUK2JyNLxrDylVmEcODzY7PUB4NTa+31AyXAyzPRlkqsiVSBnnELqu
+	 70cXhfB4MEYnp6k2x77Q0T5+9Wivw8+AnpFJJThEFh75F7YSlPKBaoDhH80jQJKf3ARq3
+	 U9y9RK+qRrABBnHMWrA+uvCTVGr0W0Dd9KpFEM3cKKOOa05X12vaPb1g+oHXGDPvEHGNC
+	 4IcoQOofBYTQZHl5zp0c4Emp8nf4vPbRNZRmZKkFaSkzaijgTEvzWiinqtyP3SMMOdRqS
+	 3ykp7p0HOOPBbLMWEezjG3CBVseJ6lsXxJKAW4AYB+2tcTrKRYtOgpmWYsceM0JFb+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyqd9s6m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKq3cTfl;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07924606A33B;
-	Mon, 30 Nov 2026 13:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A44606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A44606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyqd9s6m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0A711F00927;
-	Mon, 30 Nov 2026 13:27:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796045267;
-	bh=vOMyoBk0+Zy4c1b33BL55sKyRUX1R+NcvbpYsBi39Fk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Vyqd9s6mYdFqT5AXAKL9WRKl0fCX15d49vfnEekcorWOfZP09cBOokrr6MPz4Bb9f
-	 1Av2Dbk0aNwn8gmOFQ+d5/shzMCHyzaFdrUTz5MNkQuOVjtpOf3KOqbzfHsCOamHxg
-	 ye4wxpIklT0+J2+3WPhHfUQbQjtedCAOVUuojZxvv7zGTg5Xxyv9gDX7ZjX6Uv+rhy
-	 uYTWc+uNjQr5f1tQOYRfnyIF2abenLw8n1+F2nuwv3AWOzxFKtUD3/UtBwR66zQXpw
-	 Xo/O09ZQuBe8BkSIwV2aFwwwg9B8Cd1PiWi5XhCj2qlVtO/Vc5fUER/lvh9ol07Wko
-	 DaKHeOCaxuwMA==
-Message-ID: <279a9a88-91ba-41d7-8ac7-d5efec3561a0@kernel.org>
-Date: Mon, 30 Nov 2026 14:27:40 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HKq3cTfl
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-385d8a00598so18061710eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:28:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796045283; x=1796650083; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
+        b=HKq3cTflogcY5dm0ynr0mY1Kz0h/sNyunWahp4tgw16gqz0yMwEuFAqz4mMT25p6mr
+         /jNFGabjoqWwXpVdY1Y+9jJIrtM0B/1Ih9/j5wCuZk/pBkbLA+hRo2GFIRxDctzoM/JR
+         vCYuaNdW7eBFa+rXZMGZSHMpjiffPrZigRaaczyNn4mCObN/xdyG7VTt65Mqu2JSuAco
+         XGX1Pq8NGQL8VMv9uV3j5lM+iDSaNglukgV/0Z6B+249SnFwsf7jVIY/bUWD6yAlGsPQ
+         GDXM3mmZ47XBz8ZmPtevjEei4ci8In0c617kZqshN0uul1jhuALk2iKHWSHy2hECqG3Z
+         ECfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796045283; x=1796650083;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wiR8DqGP/gvn4Go2Frygx06eRfZeAeOzPbtYfH1i3P4=;
+        b=xs7VP5KZa9GUchKLqNdjoplJA/0YQ2GTEcKgmt+5DNH4fNui2KgadNEY2lVfS2J8QQ
+         pYX5m4/AjTqOnAeXhAifU81U9LkrFXDK5i6pUZ4OTtGe+a5z6EieczQdECS9ZBfx4Klf
+         oxx7qt7mwTHP7sNxtp1Nlq7rrmAU29LsoGTWkO1AyXrTmpABC5ga4foW276paGeTARMg
+         KTVkaODJOSkZpMylK/2A6V7qyywxHMwQo0XijERffrTvEq5HYKhvZK24x6nucC5uHZBB
+         Q5PV55r7lDPqzvE3aT2baB/4Srynu6l+B7N4BjUMjFHWzvhuG6g6Rqc8DCsVvPKi2nsW
+         CHjw==
+X-Forwarded-Encrypted: i=1; AL+hErGDszFnEDn22izq+/vftSTtJJsqLrds0lTingvBCBUNZJILi8G9pmtS9ZzKs9MPJFtRjWuIAaHd2j8aryY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96CVHjHeeBXgBbvALjbmDQHlBcPbxeOQLgXHhcILb06S9oa2R5
+	1ZtRogLPszpBA1TJuVeNtLVn190bhYn63gQtm4rwdzvqxTwu8k5g4vg0
+X-Gm-Gg: AZFdTZd7s1H8BQEgjAYtu4S+s+rNAojYt9PNZ27B+1TaIddpy9uKyko0usmnQcI/ucP
+	96/Fbm3PSb6i6MK/Afg5304vBfZyAYIj0HWWoIk16dL1KBqYtppiF6XxB3WPPdy3sWjX7E3Tv2d
+	E+5SDT8RBAiLDOuLSJW/l02VtxQGjc7MSxRkh7MzI9bxcbdtVVS54k01bQYbuuoF5D5rvdvQ9Fh
+	pYNrt92Qn2vsy0/t+bMeTECJi6MBCDGhOJqTm8J0Q7e8+5Qy1jNKVjfrH/jlF5LsFVspbTMGHkZ
+	t1z+TLr9Nm4i1RA/Xu75Bz+poZ6HdC0QDNnhx01JadR9K3oE7z7aWjlw/TbbQ4YZ8Zpw3fw1Th0
+	YYjmIFXDNc33udU3tOqS5osHQa/jABJz3ISofcceyYz4XaoTsaS7FLZf9DeGhZlOnvu831RiFvt
+	mWE3/7bEZhn35/M9dalem57hL6zyh2ETtC43IrdVqhCVHYndx9ug2tujl5efOAlNWcXQyjVqjm4
+	Cb062/P/7qJR8r2RraaCP4QDooh8Q/eRsYImSjzhzqaUmAL0/BSSiX+0qVoO619YtY8yyt3QYM/
+	xqfU46n293osHAa/LHXFyt3nNlUKeF6Te/BM4DXUzi9p/COOJUxetvrsgX+c5e7baQpxKDjzwtL
+	zYP7/tplJZ9XiazyFs7qXXvytAQ==
+X-Received: by 2002:a05:7301:f02:b0:378:7434:a526 with SMTP id 5a478bee46e88-3856f8519d9mr32616498eec.14.1796045282568;
+        Mon, 30 Nov 2026 05:28:02 -0800 (PST)
+Received: from [127.0.1.1] ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm67187812eec.18.2026.11.30.05.27.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:28:02 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Bart Van Assche <bvanassche@acm.org>, Martin K. Petersen <mkp@kernel.org>,
+ James E.J. Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>,
+ Alim Akhtar <alim.akhtar@samsung.com>, Stanley Jhu <stanleyjhu@google.com>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v2] scsi: ufs: core: disable exception work before removing hwmon
+Date: Mon, 30 Nov 2026 21:27:57 +0800
+Message-ID: <179604527753.2078146.17078942026387111471@gmail.com>
+In-Reply-To: <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
+References: <20261126111400.2828356-1-shunsheng1218@gmail.com>
+ <20261127072503.3922964-1-shunsheng1218@gmail.com>
+ <da3cf284-a0af-4dd0-a320-1fe259a39225@acm.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,88 +105,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
-To: Christoph Hellwig <hch@lst.de>
-Cc: Naman Jain <namjain@linux.microsoft.com>, Jens Axboe <axboe@kernel.dk>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Oscar Salvador
- <osalvador@suse.de>, Logan Gunthorpe <logang@deltatee.com>,
- Leon Romanovsky <leon@kernel.org>, Keith Busch <kbusch@kernel.org>,
- linux-block@vger.kernel.org, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261126053433.88531-1-namjain@linux.microsoft.com>
- <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
- <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
- <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
- <20261130131814.GD29203@lst.de>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261130131814.GD29203@lst.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 11/30/26 14:18, Christoph Hellwig wrote:
-> On Sun, Nov 29, 2026 at 11:32:20AM +0100, David Hildenbrand (Arm) wrote:
->> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
->> quite clear. In memremap.h it's a bit weird.
->>
->> If this is all about bios, I'd squeeze that into the filename and make it
->> clearer for *what* they are compatible.
-> 
-> This is not about bios at all.  And despite the extremely misleading
-> subject it also has nothing to do with direct I/O at all.  Fundamentally
-> is is about dma mapping, as each incompatible pgmap or pgmap vs non-pgmap
-> pages can't be mapped in the same IOMMU transaction.
+Hi Bart,
 
-Okay, then let's capture that in the comment and ideally the the function name.
+Thanks to both you and Bean for the reviews.
 
--- 
-Cheers,
+You're right -- e88e2d32200a only added ufs_hwmon_probe()/remove(), and
+322c4b29ee1f is what actually wired ufs_hwmon_notify_event() into
+eeh_work (with the broader missing eeh_work teardown going back to
+66ec6d59407b).  Since the changelog focuses on the hwmon UAF,
+322c4b29ee1f is the right Fixes tag.
 
-David
+Martin, would you mind updating the Fixes tag to:
+
+  Fixes: 322c4b29ee1f ("scsi: ufs: core: Add temperature notification exception handling")
+
+when applying, or would you prefer a v3 with that and the Reviewed-by
+tags?
+
+Thanks,
+Yaohan
