@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070093;
-	b=5Kvnj41l0coDg9F5nrNK3X4Iskfet7kdl1cATg/plcRAFhiNMnMK8ARIstnAitGQwGFT
-	 YgJr//p8qrgJhwaLD0j2devh69mg8Qcl8KbD/LgtLM71FHnbBUqatxr4uGgDIbnIET79c
-	 ciWluakLSY7qvcaZmym/5l1HV8uvAqbg/prP+fOj+clFVBxQOwYHNabc02lADry4+0M9l
-	 ujefTNFyDdyZcW9dlopjSue71QYT90liSx56YaxL/r1gMFYIqIfWU62VfwKxSRzt0WMPP
-	 anodHicEZtXmgdCGi+E1BmUwhj/fLYZ+NGlECW9n43OSK8W2OfwM7A60nKTHf0SZ4JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070093;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VZC8xUsubn/eK7Ttn+LAhH43uPAjIrYy5hwjB6LPMao=;
-	b=DTahqQkyW2kG48GaQXqWz3dqtN5FM4oTyfHZ0KAEpPGWNIadfllFhcasrWfvHw2zw/7d
-	 gKaDSOs/QnXAyIt5gT7hW/ujoUUeIaZ7JbMvZiq6PlvDErPWbZnKPy9pLnPOCZ3ZS/QD3
-	 kHSKqePF5PnAY71QY3eSGBIQuAfcZLxeMS1mE9DjmW7Xec7bvnk8Zd4gkCxrMb//0L0HV
-	 jbbapR5aGX6ukQBZgwsMm9JdNHmUtK4+0eQgCDjQZoICa4fCSQUqsi44ZrRgLQtPbYAHC
-	 7QJNKNVutl5C8FRBPePduEWMtCKZ6VXWqwEetqh680OoDDPPV+R614fYbuVXltL3G1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bryL8E+A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0750C606A320;
-	Mon, 30 Nov 2026 20:21:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bryL8E+A
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796070092;
-	b=Imhn6bU1vRyOCe8fYQU0+yO2M86tprxf2ue1JUQBGyB94z8P7JU2KtBZQszqh1QddZk0
-	 uHqrqTpYjovE4i7QRt/yeqd0KKfEQmpC0b92dAZ3Sqxboepdqm6DC++/mZGccnfYPONRG
-	 EhukGY8YCtPNO7Nq0G5fWRfHpAKvMcemNojVHL1H4TVcF+JpSy3ssj0sLWw6Yi7ZZZoCS
-	 Xq/M8vyop/dNlxOEtxnkrjMadeBEL6umpGt+dfL04SuH9FRCnzE0qNewi1JggVerING6Q
-	 M23DzYjut1FEeQdpG++bJYzqMzB3HAaqfY21Dyd71cyFfP1D/bCE+3b/AAgK7bXS2uQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796070092;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VZC8xUsubn/eK7Ttn+LAhH43uPAjIrYy5hwjB6LPMao=;
-	b=JxBj6J34EcZKtYYfXMglA5kJLfVzekOoSnBfir3v/ElvYeUCDh0h0pvW+5FlykvdAqu9
-	 aCXULM1Cduj8n7DKGgFghy14AA/GEMYLtSkeF+v6ZeoXp4gIeIIKGbT8yr8HeuMdwSaDs
-	 l5mvqZ5hx+KNO7K9ZP62tJM2Q9GGwapXLKFS3tr3DzyRpnWx6k2wuK1s6YJT5FSjv/0o6
-	 tHl10kGF1q2ITxIZp+7Hxcjx7lECETgIh/eGNrDWYl1Gr12ot5s06wlKtPXf7IkzCC8Pf
-	 dVOLqXWk3aSmAt9ij1cfMOG5CwJfrmVRoN2xbPzUwLJjCYsD4w/pafQb8zrViqc1x7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796070163;
+	b=TOmjyq8oj6kdd3voO+ZST88xfpPGXPDz1L1/OBQHhCHXBxW93znCvWfO7eRS5oVywlJL
+	 ZRWH4WXlrXJNsVkRVdnJzJsCwCbZayTLNpQOWxfMtWzujVG7R9O7m1dPXwCp/g1W502Nt
+	 o2Xz3NVoDFU4vRtR9Xrpvoa1brQwlTJtRwtWG5J6RQitFyDxzQKRg3RpF5jl7IRf5E6yL
+	 hYVUtjfu1jtCuPvK8E/GWQEYNYjvhiEOYjNUxh3X/oaaJpQCVu/VQug24TiWCVH7cVC42
+	 RIxB/717fjEIIpW6A7n+4cv/jZIn+ID6UqJ5m+VMFMOoDNrGNd/WUIu2n+HkA1xGObw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070163;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=zFIQCNT+HwBJA9n24wEldQK5QmzlQpjECLq4xzLpGdY=;
+	b=u3jOFbRxdzPSyljk3R0tZjpYzM/nsSM+sU1D8JRYVeHPJRAWlXqBSQg0hDzYxy0HGa3w
+	 qc9E1dndbbUCIajAaCq8Hz3s9c/zGLI2ntcpYiRrKURLdOK8zOi2MFdbhMxNmDMe5YeFh
+	 YVXAviCXfKL5WFGaoJpN4ZDFBfRkniR/+RyXTSdgUJOg5Wy3wc9s4augCQH3VOv3hjoyD
+	 enad+rIDH6f60/7lKtP7/wx0rOEDRgywriAF6dFBWGQAqaghjtYvx23zIhVPbwIBBalGK
+	 BHA+pRVCrBX85ggp1NB60C7GXjnMKdDxXw7LAlbN7KXjdQTB1aoiHNLNRnImZGGtwLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rNziFPFi;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 079AC1F0089A;
-	Mon, 30 Nov 2026 20:21:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070092;
-	bh=VZC8xUsubn/eK7Ttn+LAhH43uPAjIrYy5hwjB6LPMao=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bryL8E+AjU2idY5BrM8kr6uOngSSAnU3GOICAQQHcxMFpUXpng5DNE3G1EuGiRX5g
-	 WpR5ujiJTZa0/eAXhUlcJOOdSvnas7HV4+GYbFi5JleTZS6QvOFH0h2mMfR5pjI9I+
-	 rTHFFvKzv1udkRAajl7He0rwsNdG01kse0dwjgokEk7ddowRL8cOrUeAPL5tHZXzcN
-	 CJtVkFg/IsZ5vmFWLR+Tn509YWcZVk/JhgUqP9nuzgnGU3vJBwTAaBVBEuzHWrQQsZ
-	 ueJ6aNpDhTWTReO989QMUwMdTLh3cPMlilS3MUGc9CIUqzFPJDHlW+Ht3NcUvIRU1M
-	 qTnirPcc60tVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8DE654E9CA;
-	Mon, 30 Nov 2026 20:21:21 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 20:21:21 +0000
-Subject: [PATCH 1/2] regmap: Don't free the bus context when devm init
- fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBD7606A320
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 20:22:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBD7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rNziFPFi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1E651C2AC72;
+	Mon, 30 Nov 2026 20:22:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AEAE96007C;
+	Mon, 30 Nov 2026 20:22:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0EF2C11EA05DD;
+	Mon, 30 Nov 2026 21:22:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796070154; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=zFIQCNT+HwBJA9n24wEldQK5QmzlQpjECLq4xzLpGdY=;
+	b=rNziFPFiHwkoPZ/Q7dXhI9A+dB7q4pg7nqN0qIplkL5NOqxUraB4Z08tN86FhBmBahshzh
+	kt12ZG/302Vos0GIsrX9RhIORRBnY7MSsqwGbBM29zFce78DDRYAMjQImfAcAgZSYlk64I
+	VxvOEGHOJ99wKBR+it0IMlTt1RcFsLJh97BM8iGAf1p5ajypYbCyT1X9QDck4vR0RWdj/G
+	6zHS7cyv3DfQPh0mADYJPV/AaYxwO+LCRgEEfTKMuTwxWKYcKEjhA/QWNYSADBtrx6kIzb
+	k0LTPf2eFFBjbQ4LTnn8vMTo4fqtmDco/FRNYtLnEeMkP+38jDXBvKsuQaAGCg==
+Date: Mon, 30 Nov 2026 21:22:32 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>,
+	Cassio Neri <cassio.neri@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-rtc@vger.kernel.org
+Subject: Re: [PATCH v3 3/4] rtc: lib: Implement rtc_time64_to_tm() in terms
+ of time64_to_tm()
+Message-ID: <20261130202232ce193cec@mail.local>
+References: <20261130-time-time64-to-tm-v3-0-f68748ad4118@linutronix.de>
+ <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,93 +73,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-regmap-devm-ctx-v1-1-cfabbeaadee8@gmail.com>
-References: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
-In-Reply-To: <20261130-regmap-devm-ctx-v1-0-cfabbeaadee8@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- Guenter Roeck <linux@roeck-us.net>, linux-hwmon@vger.kernel.org, 
- Xu Yilun <yilun.xu@intel.com>, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796070081; l=1775;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=O9k7AteiXyotmx4hkyuQ6mt4oU9HN6c9m4N6o6rT0uw=;
- b=SmqbHBJIoOTKiaPzVgm6bTTszhiCEy9pZlndcMnPolMoZLfuWD1sT6jCBfaf2DcxyC7ltZQ67
- 9gEgm23x2nUAde5eiwaTBvXxqB7waaJZYaVMtSb56lODQr9Ww9P3gE0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130-time-time64-to-tm-v3-3-f68748ad4118@linutronix.de>
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 30/11/2026 15:20:49+0100, Thomas Weiﬂschuh (Schneider Electric) wrote:
+> The core timekeeping code already provides a function to convert seconds
+> since the epoch to a 'struct tm'. This can be reused for a the
+> 'struct rtc_time' conversion.
+> 
+> time64_to_tm() can handle a larger range of dates. It is also
+> 20% slower, but this function is not a hot-path anyways.
+> On the other hand this saves ~600 bytes of .text.
+> 
 
-Since the devres is added after __regmap_init(), a failure to add it
-runs regmap_exit(), which frees the bus context. Callers that free
-their context when __devm_regmap_init() fails (spi-avmm, sch56xx) then
-free it twice.
+While not in the hot path, this is actually time sensitive which is why
+I always hesitated doing this change. I guess I'll apply both RTC
+patches in my tree.
 
-Allocate the devres before __regmap_init() again.
-
-Fixes: b1ef855c6260 ("regmap: Simplify devres handling")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
- drivers/base/regmap/regmap.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
-index 0ba82fcc55bf..b4e07f8d6e91 100644
---- a/drivers/base/regmap/regmap.c
-+++ b/drivers/base/regmap/regmap.c
-@@ -1212,9 +1212,9 @@ struct regmap *__regmap_init(struct device *dev,
- }
- EXPORT_SYMBOL_GPL(__regmap_init);
- 
--static void devm_regmap_release(void *regmap)
-+static void devm_regmap_release(struct device *dev, void *res)
- {
--	regmap_exit(regmap);
-+	regmap_exit(*(struct regmap **)res);
- }
- 
- struct regmap *__devm_regmap_init(struct device *dev,
-@@ -1224,17 +1224,21 @@ struct regmap *__devm_regmap_init(struct device *dev,
- 				  struct lock_class_key *lock_key,
- 				  const char *lock_name)
- {
--	struct regmap *regmap;
--	int ret;
-+	struct regmap **ptr, *regmap;
-+
-+	ptr = devres_alloc(devm_regmap_release, sizeof(*ptr), GFP_KERNEL);
-+	if (!ptr)
-+		return ERR_PTR(-ENOMEM);
- 
- 	regmap = __regmap_init(dev, bus, bus_context, config,
- 			       lock_key, lock_name);
--	if (IS_ERR(regmap))
-+	if (IS_ERR(regmap)) {
-+		devres_free(ptr);
- 		return regmap;
-+	}
- 
--	ret = devm_add_action_or_reset(dev, devm_regmap_release, regmap);
--	if (ret)
--		return ERR_PTR(ret);
-+	*ptr = regmap;
-+	devres_add(dev, ptr);
- 
- 	return regmap;
- }
+> Signed-off-by: Thomas Weiﬂschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+> Reviewed-by: Cassio Neri <cassio.neri@gmail.com>
+> ---
+>  drivers/rtc/lib.c | 117 +++++++-----------------------------------------------
+>  1 file changed, 15 insertions(+), 102 deletions(-)
+> 
+> diff --git a/drivers/rtc/lib.c b/drivers/rtc/lib.c
+> index f7051592a6e3..ce7dec160bd9 100644
+> --- a/drivers/rtc/lib.c
+> +++ b/drivers/rtc/lib.c
+> @@ -46,110 +46,23 @@ EXPORT_SYMBOL(rtc_year_days);
+>   * rtc_time64_to_tm - converts time64_t to rtc_time.
+>   *
+>   * @time:	The number of seconds since 01-01-1970 00:00:00.
+> - *		Works for values since at least 1900
+> - * @tm:		Pointer to the struct rtc_time.
+> + * @rtc_tm:	Pointer to the struct rtc_time.
+>   */
+> -void rtc_time64_to_tm(time64_t time, struct rtc_time *tm)
+> +void rtc_time64_to_tm(time64_t time, struct rtc_time *rtc_tm)
+>  {
+> -	int secs;
+> -
+> -	u64 u64tmp;
+> -	u32 u32tmp, udays, century, day_of_century, year_of_century, year,
+> -		day_of_year, month, day;
+> -	bool is_Jan_or_Feb, is_leap_year;
+> -
+> -	/*
+> -	 * The time represented by `time` is given in seconds since 1970-01-01
+> -	 * (UTC). As the division done below might misbehave for negative
+> -	 * values, we convert it to seconds since 0000-03-01 and then assume it
+> -	 * will be non-negative.
+> -	 * Below we do 4 * udays + 3 which should fit into a 32 bit unsigned
+> -	 * variable. So the latest date this algorithm works for is 1073741823
+> -	 * days after 0000-03-01 which is in the year 2939805.
+> -	 */
+> -	time += (u64)719468 * 86400;
+> -
+> -	udays = div_s64_rem(time, 86400, &secs);
+> -
+> -	/*
+> -	 * day of the week, 0000-03-01 was a Wednesday (in the proleptic
+> -	 * Gregorian calendar)
+> -	 */
+> -	tm->tm_wday = (udays + 3) % 7;
+> -
+> -	/*
+> -	 * The following algorithm is, basically, Figure 12 of Neri
+> -	 * and Schneider [1]. In a few words: it works on the computational
+> -	 * (fictitious) calendar where the year starts in March, month = 2
+> -	 * (*), and finishes in February, month = 13. This calendar is
+> -	 * mathematically convenient because the day of the year does not
+> -	 * depend on whether the year is leap or not. For instance:
+> -	 *
+> -	 * March 1st		0-th day of the year;
+> -	 * ...
+> -	 * April 1st		31-st day of the year;
+> -	 * ...
+> -	 * January 1st		306-th day of the year; (Important!)
+> -	 * ...
+> -	 * February 28th	364-th day of the year;
+> -	 * February 29th	365-th day of the year (if it exists).
+> -	 *
+> -	 * After having worked out the date in the computational calendar
+> -	 * (using just arithmetics) it's easy to convert it to the
+> -	 * corresponding date in the Gregorian calendar.
+> -	 *
+> -	 * [1] Neri C, Schneider L. Euclidean affine functions and their
+> -	 *     application to calendar algorithms. Softw Pract Exper.
+> -	 *     2023;53(4):937-970. doi: 10.1002/spe.3172
+> -	 *     https://doi.org/10.1002/spe.3172
+> -	 *
+> -	 * (*) The numbering of months follows rtc_time more closely and
+> -	 * thus, is slightly different from [1].
+> -	 */
+> -
+> -	u32tmp		= 4 * udays + 3;
+> -	century		= u32tmp / 146097;
+> -	day_of_century	= u32tmp % 146097 / 4;
+> -
+> -	u32tmp		= 4 * day_of_century + 3;
+> -	u64tmp		= 2939745ULL * u32tmp;
+> -	year_of_century	= upper_32_bits(u64tmp);
+> -	day_of_year	= lower_32_bits(u64tmp) / 2939745 / 4;
+> -
+> -	year		= 100 * century + year_of_century;
+> -	is_leap_year	= year_of_century != 0 ?
+> -		year_of_century % 4 == 0 : century % 4 == 0;
+> -
+> -	u32tmp		= 2141 * day_of_year + 132377;
+> -	month		= u32tmp >> 16;
+> -	day		= ((u16) u32tmp) / 2141;
+> -
+> -	/*
+> -	 * Recall that January 01 is the 306-th day of the year in the
+> -	 * computational (not Gregorian) calendar.
+> -	 */
+> -	is_Jan_or_Feb	= day_of_year >= 306;
+> -
+> -	/* Converts to the Gregorian calendar. */
+> -	year		= year + is_Jan_or_Feb;
+> -	month		= is_Jan_or_Feb ? month - 12 : month;
+> -	day		= day + 1;
+> -
+> -	day_of_year	= is_Jan_or_Feb ?
+> -		day_of_year - 306 : day_of_year + 31 + 28 + is_leap_year;
+> -
+> -	/* Converts to rtc_time's format. */
+> -	tm->tm_year	= (int) (year - 1900);
+> -	tm->tm_mon	= (int) month;
+> -	tm->tm_mday	= (int) day;
+> -	tm->tm_yday	= (int) day_of_year + 1;
+> -
+> -	tm->tm_hour = secs / 3600;
+> -	secs -= tm->tm_hour * 3600;
+> -	tm->tm_min = secs / 60;
+> -	tm->tm_sec = secs - tm->tm_min * 60;
+> -
+> -	tm->tm_isdst = 0;
+> +	struct tm tm;
+> +
+> +	time64_to_tm(time, 0, &tm);
+> +
+> +	rtc_tm->tm_wday		= tm.tm_wday;
+> +	rtc_tm->tm_year		= tm.tm_year;
+> +	rtc_tm->tm_mon		= tm.tm_mon;
+> +	rtc_tm->tm_mday		= tm.tm_mday;
+> +	rtc_tm->tm_yday		= tm.tm_yday + 1;
+> +	rtc_tm->tm_hour		= tm.tm_hour;
+> +	rtc_tm->tm_min		= tm.tm_min;
+> +	rtc_tm->tm_sec		= tm.tm_sec;
+> +	rtc_tm->tm_isdst	= 0;
+>  }
+>  EXPORT_SYMBOL(rtc_time64_to_tm);
+>  
+> 
+> -- 
+> 2.56.1
+> 
 
 -- 
-2.55.0
-
-
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
