@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055482;
-	b=n8wVSpNmQifRGGHMP5YbMuDpV5KrnQP7HXDM0iZNiwRR1wjuxGtjU1GkcD+92vudB3Qc
-	 XT7BpXCNblcMPcAnnaHFpPNy+dwD8KGiSS2z33oFTSQt0khfMBfyBwBHN3T4gSu68+/DZ
-	 1NQplanN/PB9cqUkzagehDR+vI7psHLm2yH+dFTX80bqN+ULXoX6A44GncoSBVyaPeOU7
-	 16/VpFwAdBDvs4jg3bZ0zqtiQmmPgpoUY+KBn5Cda+x7+GWg09cNVW4/LZ2P8wJv4/Q4d
-	 ul8KkaO3ihls3chZwaV/S/73ehVD7hO5h4tc1Lw4//1ezRyTSA5hgxU1OtljXM91lbA==
+	t=1796055559;
+	b=ON6S2yyp67US18KuC0mTFCe6uZYuFq7XVdNo9N+M84hOvReUIslaRJC4g43+qV8qmHi5
+	 otybD5UdoylV6FSW3v7dg/sldRfoTNFKM1OAXUtCfxJD7Bms5sAijF1QQJtB4PcTy1MiK
+	 uvXmaIMjhAAb1n60GP5DUFb5SJ1YA5qR/RMzJN48LRN4m2cXiKfLzDQQboiSDmAfuqXn8
+	 pfoxd6ZUH6AqBXasDih729fPj/qwQtq428Wv6UZu2lb9LpvtRMGGSo2JyDCgiM/eNNg5X
+	 hJ32DuDoFVNVyXwjD7WQ21ECqO+eNd2oQRyj8QYcfA86P7EnwuKC7h7tnXUDOzhYC/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055482;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=SQLonTyVZPpYg25WZILYzs5OeWOj/oifS9EZcgAWt1k=;
-	b=LgNuQVvIVUGoNTeOncJ0oDlXs6E7V7xXgthu3/Rn2XVbd8GMdLOoYuUIJumRA5yE7D5Z
-	 ob9ZOvRj5rsIWBUD4/vc/nT4WaH1Z8Yv6GqZJZEVW15RZRHQb3ttCutYRh9g1oXhklWHv
-	 tWPw/JApciiCdEUbelepYU/F3/z+sdOUOqnpVxpHza+i6AFcY9nN9hvigbgecRjec44Fn
-	 mv4Gs4eL8a7u+hcQO82CYexFn1sGkng7l6GBGugLWN5US++zC6kivEQnFOxGs6tWgcNdC
-	 R8c7/N7PrgfHWnIBAPh/3iZkraawo7D67ShFCRTsBlRWH7FGgw6C2S7JYzgFU6KABoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055559;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
+	b=n71KU6CvkhoONQSkxrVZ6mO5J+aCz3oV5ievuModUY9tkDagagm9iq6VIl8SV92xcVub
+	 sjjgqc/hz/0Gdx6Ng4xdspNm2IoU4u8sCH54fxbrO+LxTnDW8zPc/ZfsmnEy1kkfBsMlh
+	 byhj9udWhIW6LkC2LzVUVx+ZaEdguQyjC3jq+cYLQjkPKVq+M/t6JaUaOmm2fS90QV6cc
+	 q20Fi5kMLKLsiuqoeFWgqkqJF4NlZifN4KdOQEH7Cp2VqywW4Q6hWJ9RzKqgzG0kHWpj5
+	 4tgWrA6YNeduke4klT4U1wkd3LDOfB9LxKXaC+0pnPuLFKgLklmyLyfILhfPmSeyJeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gHc4hb+X;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F44F606A31C;
-	Mon, 30 Nov 2026 16:18:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F44F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABAEF606A32E
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gHc4hb+X
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A462E1477;
-	Mon, 30 Nov 2026 08:17:58 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E52873F7D8;
-	Mon, 30 Nov 2026 08:17:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796055481; bh=0rObJMyb/L9/xzuUdTEL5Pf+qOPs7GBgOFjbNgItEYI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=gHc4hb+X9jfcCJY37jwkoLGg8Si2mohEtFD3JaolnjH9Gf5dK7mrbfU2UiztRfDFO
-	 SBecV84uLyduiLEAVWj1JH1w+3caFaaN3GisjSI+BGQqBASgvnTkjECXosE2l7Olgo
-	 gYHRGuxlhIVZaHBx+CPyRKMOHqxt9ILFErSse2M0=
-Message-ID: <a101d9e1-2844-4a6c-9acf-0ed622b7170e@arm.com>
-Date: Mon, 30 Nov 2026 17:17:57 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035511F00929
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 16:19:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796055559;
+	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FX6NoRjCu8knfkEPUFvnuRAYlwswNOWt9lefRzNTmXIFycJUgI4oScoRBysl6EB43
+	 ELMivDrtXQCbDXW0YZrIVkl+GfrqfMiQRrRU6ghRMOG13tOeyEEQeqjLblCNI/VmIv
+	 AcxvYNffAcsgJmePsW+qT8wxWW831bmiIVWq/4VmYasfaECPHpZeXpshHUnEV1z1e3
+	 rgRzkE4cG2kVemUq9+08GwSofFdGLCFe6kjxTmdKjY0MYpPnsAUcB58f3Y4EYLAk9c
+	 b36inOKRQQtup7dksZRiD9RVnGBXh03x7zmgmAmcVhqUQrRfSssFI88mZEgSjYKDnx
+	 E/TnLnO5iZ29w==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c521de65d01so71746566b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 08:19:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEDvzVK9DWwkBhC4s+qDA32yF4Uu6UhdJVL5iWqQq1WegjZqZNWHFg50d1eURCqgsxXuWBDeQJWt20yNkQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/pJ7XBYZN5BgIzCDEokOPJ1LZX9DA+nJMdLYA0cW4tSV2nfVy
+	t9mrDyx3Ur9Kzz78vauK5l+TURAyAAkxJ8CWXmHoqvOhGdVbi9p/YyfIPtmP+dFYHPoBqgu7STp
+	WpK0hnEfQj/PBll1S15Bp8P626D6iILSFrbfyLmjBig==
+X-Received: by 2002:a17:907:3ccb:b0:c3f:84aa:af0d with SMTP id
+ a640c23a62f3a-c513a811d6amr2716967166b.18.1796055557860; Mon, 30 Nov 2026
+ 08:19:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,73 +59,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
- Allwinner A733
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
- linux-serial@vger.kernel.org
-Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, andriy.shevchenko@linux.intel.com,
- ilpo.jarvinen@linux.intel.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Enzo Adriano <enzo.adriano.code@gmail.com>,
- Conor Dooley <conor.dooley@microchip.com>
-References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <cover.1795439990.git.lianux.mm@gmail.com> <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
+In-Reply-To: <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Mon, 30 Nov 2026 08:19:06 -0800
+X-Gmail-Original-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oFTd2cRGihV-t9MqGfphLEIdV6YNn267Oy7IdoCD-vd6ROJtHbbzh0FGg
+Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
+Subject: Re: [PATCH v5 17/19] mm/swap: advance the global queue cursor
+ directly between priority rings
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
+	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Mon, Nov 23, 2026 at 6:20=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
+te:
+>
+> The allocation walk previously passed a total retry index to the selector=
+.
+> Each retry translated it back to a priority ring by scanning from the
+> beginning of swap_queue. Keep the ring index and the number of attempted
+> peers in the task-local cursor instead.
+>
+> Snapshot the starting device only on the first visit to each ring and
+> advance each peer exactly once, including masked entries. Preserve the
+> large-folio same-ring boundary and the stale reader-offset correction.
+> The selector's complete walk is linear in the devices and priority groups=
+;
+> device cluster scanning and availability updates have their own costs.
+>
+> Keep the topology read lock and CPU migration protection across the walk.
+> The global selector uses only existing priorities and adds no per-memcg
+> device-selection state or ABI. Existing swap charging and limits remain
+> in folio_alloc_swap(), whose failure path classifies allocation errors.
+>
+> The walk no longer returns an ignored internal error to that caller.
 
-On 10/19/26 22:06, Vinicius Pedrosa wrote:
-> The Allwinner A733 UART is a DesignWare APB UART, but it needs
-> SoC-specific handling so the driver can avoid stopping its clock during
-> termios changes.
+Again I did not review much of the rest of the change considering the
+alternative idea might impact it.
 
-As mentioned before:
-Regardless of any issues that we may need to address in the Linux 
-driver, we should have SoC specific compatible strings for each SoC 
-anyway, to prepare for any quirks or bugs that might need fixing in the 
-future.
+I will comment on the idea in reply to the cover letter.
 
-So my only reservation was to use the opportunity to add more strings, 
-but in the interest of time, to not block the A733 DT upstreaming, let's 
-just go with this one first.
-
-> 
-> Add an A733-specific compatible, with "snps,dw-apb-uart" as the
-> fallback.
-> 
-
-So regardless of the rest of this series, I think we should take this patch:
-
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
-Thanks,
-Andre
-
+Chris
+>
+> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
 > ---
->   Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
->   1 file changed, 1 insertion(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> index e2ca126d58ba..532392dd54cf 100644
-> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> @@ -60,6 +60,7 @@ properties:
->             - const: renesas,rzn1-uart
->         - items:
->             - enum:
-> +              - allwinner,sun60i-a733-uart
->                 - anlogic,dr1v90-uart
->                 - brcm,bcm11351-dw-apb-uart
->                 - brcm,bcm21664-dw-apb-uart
-
+>  mm/swapfile.c | 51 ++++++++++++++++++++++++---------------------------
+>  1 file changed, 24 insertions(+), 27 deletions(-)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 0c4452fa53ae..5a8663e9f954 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -194,10 +194,10 @@ struct swap_queue_reader {
+>  };
+>
+>  struct swap_queue_cursor {
+> -       bool valid;
+>         bool no_fallback; /* Do not descend to a lower priority ring. */
+>         unsigned int ring_idx;
+>         unsigned int offset;
+> +       unsigned int nr_iter;
+>  };
+>
+>  static __percpu struct swap_queue_reader *swap_queue_readers;
+> @@ -307,37 +307,39 @@ static void swap_queue_install_readers(struct swap_=
+queue_reader __percpu *reader
+>         swap_queue_reset_readers();
+>  }
+>
+> -static struct swap_info_struct *swap_queue_get_device(long nr_alloc, int=
+ nr_iter,
+> -                                                     struct swap_queue_c=
+ursor *cursor)
+> +static struct swap_info_struct *
+> +swap_queue_get_device(long nr_alloc, struct swap_queue_cursor *cursor)
+>  {
+>         bool rotate =3D false;
+>         struct swap_info_struct *si;
+>         struct swap_queue_reader_head *head;
+>         struct swap_prio_ring *ring;
+> -       unsigned int dev_idx, queue_idx;
+> +       unsigned int dev_idx, queue_idx, nr_iter;
+>
+> -       if (!swap_queue_len)
+> +       queue_idx =3D cursor->ring_idx;
+> +       if (queue_idx >=3D swap_queue_len)
+>                 return ERR_PTR(-ENOENT);
+>
+> -       queue_idx =3D 0;
+> -       while (nr_iter >=3D swap_queue[queue_idx]->size) {
+> -               nr_iter -=3D swap_queue[queue_idx]->size;
+> -               if (++queue_idx >=3D swap_queue_len)
+> -                       return ERR_PTR(cursor->no_fallback ? -E2BIG : -EN=
+OENT);
+> -       }
+> -       if (cursor->no_fallback && cursor->ring_idx !=3D queue_idx)
+> -               return ERR_PTR(-E2BIG);
+> -
+>         ring =3D swap_queue[queue_idx];
+> +       if (cursor->nr_iter >=3D ring->size) {
+> +               if (cursor->no_fallback)
+> +                       return ERR_PTR(-E2BIG);
+> +               queue_idx =3D ++cursor->ring_idx;
+> +               if (queue_idx >=3D swap_queue_len)
+> +                       return ERR_PTR(-ENOENT);
+> +               cursor->nr_iter =3D 0;
+> +               ring =3D swap_queue[queue_idx];
+> +       }
+> +
+> +       /* Consume masked peers too, so every walk remains bounded. */
+> +       nr_iter =3D cursor->nr_iter++;
+>         local_lock(&swap_queue_readers->lock);
+>         head =3D this_cpu_ptr(&swap_queue_readers->heads[queue_idx]);
+>         /*
+>          * Snapshot the starting offset for this walk. Other allocations =
+on
+>          * this CPU can move the shared head between retries.
+>          */
+> -       if (!cursor->valid || cursor->ring_idx !=3D queue_idx) {
+> -               cursor->valid =3D true;
+> -               cursor->ring_idx =3D queue_idx;
+> +       if (!nr_iter) {
+>                 if (head->rr_counter < nr_alloc)
+>                         rotate =3D true;
+>                 else if (head->offset >=3D ring->size)
+> @@ -1845,29 +1847,25 @@ static bool get_swap_device_info(struct swap_info=
+_struct *si)
+>         return true;
+>  }
+>
+> -static int swap_alloc_entry(struct folio *folio)
+> +static void swap_alloc_entry(struct folio *folio)
+>  {
+>         struct swap_queue_cursor cursor =3D {};
+>         long nr_pages =3D folio_nr_pages(folio);
+>         struct swap_info_struct *si;
+> -       int nr_iter, ret;
+>
+>         percpu_down_read(&swapon_rwsem);
+>         migrate_disable();
+> -       for (nr_iter =3D 0;; nr_iter++) {
+> -               si =3D swap_queue_get_device(nr_pages, nr_iter, &cursor);
+> +       for (;;) {
+> +               si =3D swap_queue_get_device(nr_pages, &cursor);
+>                 if (IS_ERR(si)) {
+> -                       ret =3D PTR_ERR(si);
+> -                       if (ret =3D=3D -EBUSY)
+> +                       if (PTR_ERR(si) =3D=3D -EBUSY)
+>                                 continue;
+>                         break;
+>                 }
+>                 cluster_alloc_swap_entry(si, folio);
+>
+> -               if (folio_test_swapcache(folio)) {
+> -                       ret =3D 0;
+> +               if (folio_test_swapcache(folio))
+>                         break;
+> -               }
+>
+>                 /*
+>                  * For large allocations, try every device at the same pr=
+iority,
+> @@ -1882,7 +1880,6 @@ static int swap_alloc_entry(struct folio *folio)
+>
+>         migrate_enable();
+>         percpu_up_read(&swapon_rwsem);
+> -       return ret;
+>  }
+>
+>  /*
