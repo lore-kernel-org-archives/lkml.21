@@ -1,99 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067681;
-	b=tC4msSTFno0gT2IUelWFGRFAhqLMwHFsYtNnZFm/kl2Zl8lheID/4s1Rlol30UIZmqpU
-	 S1dxdiHUtSKSIStoMLA+0r6L2tfMXgA3mSO+iN/vKtiVOwSLQCmYk77K1xlI7R/foPevx
-	 /k3FdWwFJFrzI4IZ3P2OYBjZwXX37qoTLOYMNCV3JGh1pBWHQqpuyIR/pHEpCWLcmzXet
-	 /S1Z6QbD5QPDJajLXUl0gY9vW/AjDdX98KR2ks0Puyqn4HyJH0P984A7ICxC9EQesIQCO
-	 xQlum9/xTgl17cZZ+kd+WFav6/OkROQUEGzgm6zd5ug/d81Ve9QTOX2rRi0AVmWrRcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067681;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=VwLjkTwdOfLgUu62GciaJXgIR8vswrYaHjSieQsJkno=;
-	b=D2/8LPVsNbV23YPdv9mf8Uil76qUNTS4cgzJw4RXohykEPW1VVU1uEGA1VKW3jNCME3S
-	 cXXPZ+F/h3fBPW6qaSvf8qrczKyTEOWfzdZI+wdILpywOPsFl0TH8687eO3DQSUaCuiFk
-	 iAEKaGlEYIK8jQXX7pCtoJuziNUAUy5jzH5ZO230V6vaGLvKEipUrNhoqRx9IxsTSRSQd
-	 /Vfd12wPPf3mrYsoC93rG3Obw3jodxTmr0vxtb9AUoYd2PhqDb9tI5f88Lnt0n4MZhRDr
-	 I7t+BB49bDaYyMv0gqIpQrhz80asAfSOsvrGUal/ryluxeUJlj0SFLKiT//+LGCj6ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn+l5BNa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067707;
+	b=D4Hb0mzbSUioBPHb61HQ/FFirarHFamEiGkY+uEymiZBwXGTDupI9XSv0v5VEWAUqz6t
+	 d9e/V0ONxqBb9GQvxScxM2Nr19qDqn4+BtpIzUjJ8owqLU0pP2+c0w9IRPRlgauhBJCf7
+	 7uXfMl5xLOVopiHhvBHtN/ttGwvoR/nkmjGSenz9qBxWhdqEGYZ1G3hTk3gbmFBqwvSmL
+	 7OoYAEu8wje7TOXklevwd/apAA9TDhcholvKAtnMd2DyJRBVEbRakNM2cJxsA8bFe0aQ2
+	 dhYp+91o/fnpDYSl4GC+vYeiY4HSHniyQKFp9jxU3KqwAkZM/74LLmvjBHyK1QFVHuQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067707;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=M6fn88J43TXAswLQHxSNUqdCfzr+7E2Q5jVvQzp/oNc=;
+	b=rPosLIsu53jyEj2ZUIcetE19JPcuu1+NO6o8uTI1J8xloUdI16mPHrKhIY47L3rtIVBO
+	 EGYFO/LjKvageYM11svkBufqs9Xfvi9on/yeahHgsuK6wFinCYl5ayJGpqf1sViPQUUP4
+	 b7+a89iuEtztFL0HZeQHHJdE4p/D2jICztzFFvC6NbOAWBeiSisWB+RaAQB1p3ai9bySi
+	 CgQ4ALB5rBl2hc2tS/VwrhPiwRUkil83n5Yodk1XnylT2IN1FVd8ZHYt9AYf8pZog3iEi
+	 dZrWffZp0+mxx/8X1Iiv9XH3RoYHVLEZ85zYACs8dpKG/ocA8ONwNzOt2rUJHE+N0vw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=V2ZmrO1H;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9225E606A325
-	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 19:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9225E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D261B606A325;
+	Mon, 30 Nov 2026 19:41:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D261B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn+l5BNa
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so112568285e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 11:41:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796067680; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I1eJRiLpnwG8A7ww4q+x2K5eaGkmubU3s/DNgtfShiUvCyJRc/t6bcbDeOgke/O5ki
-         CXxFj9MTimYZvcPH4K7VxPO1xYpJkg0tWdWreOiuQFABbWYX6DhvONeBFymNRudTgunh
-         7+3YEVjS2Q5pxUcXdlGQVUPRZ1YE3RcRBHeheodanNd3cMYGLYPnbizgixS92dFBxag9
-         lDAbDyUJ6XrvEfRrPHIp91WWPVxgQEAuXJiw/qikfS5aEs0QmeeiAL8ZAAQKSxyteuz7
-         eQKOC/C0AeZY8SVcXI3hsKhzefmWWzJNzwEcQ0gnPKo5K2CjvHkBkINZ1gFRY+8DQISo
-         RJcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=VwLjkTwdOfLgUu62GciaJXgIR8vswrYaHjSieQsJkno=;
-        fh=3ZTMuYKoiRliti6GeVxBwHnIXcfalNJdu5T3xeMjdzE=;
-        b=PAUqPyyYsVHpspLdQXf4w9HEKSfTF6dipIgLzV21m8aJb7Vp0Y5cTBFPhze+XxSYCe
-         26J8X0ucveGgB6/TOCSVIvb1TAnUDtA3mNM0aCEYSyBAUjAIS8aoxAFxilk8XT7rOdvL
-         Nnk4qA4ZdvQfZkmGh5grbekdrLGUVqYJvQG9MAUJ1hEyLiiTc6rqFVscOhBIC/be0LRG
-         WBzjGsmT/9WTQzP/wDXJDOxvcVk5DgRWZL8rPB6nqEtnK7Gkh80IoryaF72VLZMlFry3
-         SU9cgZypBQ9xmidudr1NHl9bSceOdkJDAqEZuctG0msSm8edygO7TY+Wo0n+PnjJwlZM
-         ItHA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796067680; x=1796672480; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VwLjkTwdOfLgUu62GciaJXgIR8vswrYaHjSieQsJkno=;
-        b=Dn+l5BNaF67/ragAPuP2FOuxigfGlXMrTeE+CYy194ukuG+ojdPfnTHz/c+nydIa6J
-         31oB3Sgzb19kfo5Zc3AOeMitve4mtJ99V3dXt3ZDuUFsSyO1pyLVHJJRVhEjJvxk3nFY
-         ZTOoHSKdbfSzGT8eKNi4/+lG4V9cQHCoWO7jXDoyHUgAISYtbunW3Eg9YezQsmq7ic57
-         vPdY9Ck+WZwFGuVuFi560xVHsV7zYTC2TsPf4GuUPb8ubPAwfsugyVlBUbEMekt0J2zF
-         9VMEQe2NaQGDKNuKkrmIq6geTKPPUVhOVAXjbWecZ90q7fgb3rcCvgW+SePnSNdbWECO
-         v9Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796067680; x=1796672480;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VwLjkTwdOfLgUu62GciaJXgIR8vswrYaHjSieQsJkno=;
-        b=vsDUh3QuIegvL9epFrncwHB4y+IAxUWha9yJSPAzeLmdnciT7yGqVgDIw+K4tY48Aj
-         eBYp/yU12aKDKlcQ+asiAoPL/zmjVh3yz9GavtA2/+5WCWSCjDeflxNnm3RwAsFFLCYD
-         FHI2sm+W8E6LDyZmj/7ezfngiKT0BM8De1ex0yi4ZnjPMRz1PANBWV8BR3IZVis7jHpg
-         eZ3AWaWhN4rR5x9EA7reFxtDqetOoBrAmB8fWKRBaOdXhkDfF7KBQw5OMJNrzLWYeqYC
-         adVMS11RSaFTbpNyY5n2uBqhv5K8ofN9InXn51RItHIk1IXvCXj6E2/joxa6nfv5yMlX
-         Pf+A==
-X-Forwarded-Encrypted: i=1; AL+hErF5SpMCb39QkK09P3O/zxY7wA9xhRtS4A2I93C4taKwZwGk/oiHAI9m4rot3YnPS6zL6dM/UDJqEWPwWpQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gl/+/67CNSkDEk1AQYTHbPzcSV3RmFpni+BwxxILGUFukApH2
-	RuqiQrfbcJywO0v/2WvyoibCHTmH6SWOnqqvT7sQ/7uUG+JoUXgYKFoQXzfNNHHvC1QFhik7u0o
-	DC82bucczvMRwhXbCLESv7tWZC9XAvv4=
-X-Gm-Gg: AZFdTZe8kVa7Vm+p7Sjr3JfxLbXpPvJhg9hMSMORwdFCIR8y5Lq0S0cr5mIMiC8971u
-	tzLrd9zyIuqXR0jWcX4Gk27qLDrmL5CL/7BNgoePYeVbDgllWYOvVN5sm4dk7/8/1PAdso8chmB
-	y7h/0XDAhnv6MB6cAfRdxNdBEyPr56JE/QaybPRf1sU/S+RCXT7ZLshFRD5nmzRjEdLMPPLtht5
-	uJAUNLB+khNgpYQJDH6MyEUYazAmxPR3U3SdXzSHKAdj+mnHEhzFWRZZGgrNFSPU0cNqsdCm7me
-	7caQ/UcM1GyVNKirZVHmxGiUuJJ6JYJDXCvyW151RGVNTnL7SKwfeQCk+Z6WqPDenD+qAzPDW+V
-	/xoG6nFMxase28+gwJ58HOJQnsyZmHHTorpKX
-X-Received: by 2002:a05:600c:1d8c:b0:4a1:c5eb:b445 with SMTP id
- 5b1f17b1804b1-4bb88820436mr711631665e9.35.1796067679885; Mon, 30 Nov 2026
- 11:41:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=V2ZmrO1H
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=M6fn88J43TXAswLQHxSNUqdCfzr+7E2Q5jVvQzp/oNc=; b=V2ZmrO
+	1HuSwWjt8EQRqHuKYZu6haw7rJzoJoOGBcekUq3Ul0Zh47Rg3/UwjQ9rAt+qZYRYR2cM1yitaIEcR
+	uGLOiSRBl5zveMojnPgDVUi4LWVewMzb+pKYKPgwGwrwuDH8arzqQHvghQlkTlpdrjmlyHaHjXmH5
+	l4dLi8vtjQ1D8ZsXoZgqRneky7f4EyRBLjgschO73EmE78Q/cQZSNPIpfYg6btTCgXTBBrgLMWDh1
+	C+ZRRyoxrFCcaq6QAkyhbyjY3PMRWy7OzN0/j9O6JP6+8Ze15OKx1uAhZyFR3aBY88yrJI4DWDMPM
+	tkt16e3XkI72TmqQBd1s/E/+UyBA==;
+Received: from sslproxy02.your-server.de ([78.47.166.47])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xY7Fr-0003Vm-1Z;
+	Mon, 30 Nov 2026 20:41:39 +0100
+Received: from [192.168.0.31] (helo=mail.your-server.de)
+	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xY7Fr-000KES-0N;
+	Mon, 30 Nov 2026 20:41:39 +0100
+Date: Mon, 30 Nov 2026 20:41:38 +0100
+Message-ID: <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
+From: martin@rfdeck.de
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Ahmet Zeren <niko3x@proton.me>, linux-wireless@vger.kernel.org, Luka
+ Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries
+ and bandwidth of injected frames
+References: <20261127161943.Horde.JkGhYA0aQ3kFZkRWztLNi5H@mail.your-server.de>
+ <semDCz-DacL4vKeB_8iKu6ZwI8pQDusEK2fvgerTJWRkQ1MAxvs0nX-lSJviX_LDplBuBKniLMaMy9FtGH2_EkckFD-LR2YY6pPSPwrTCk0=@proton.me>
+ <20261128113304.Horde.AlVGhIssVk0T26G9XwXTpD-@mail.your-server.de>
+ <VlXplLX5apZBM3LPGxqkM1o7u2AvhUYD8YHGKQVhZo2aZhE5oLqDDEAP1nheF3fmtNHE3TCLvFSMhnFddrGV7PBF2z9h_kXHMHxX0BlLyBA=@proton.me>
+ <ad2dab1f2ce44ffcabf9d5e831d47d73@realtek.com>
+In-Reply-To: <ad2dab1f2ce44ffcabf9d5e831d47d73@realtek.com>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,27 +81,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
- <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
-In-Reply-To: <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
-From: Alex <alex.andries.aa@gmail.com>
-Date: Mon, 30 Nov 2026 20:41:08 +0100
-X-Gm-Features: Aa3M54rTurDsdjRE3Yuv0BgnMSiNnlQPr8yRsj8qV8Iiz5hJU47yb4bb0hR_wiE
-Message-ID: <CAJ=fs+THbsY=0V7MKhathsOhnncA0YZ6qw25Y0tujH08MzCKyA@mail.gmail.com>
-Subject: Re: [PATCH] drm/msm/dpu: use single DSC encoder when slice_count is 1
-To: Marijn Suijten <marijn.suijten@somainline.org>
-Cc: =?UTF-8?Q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>, 
-	Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Abhinav Kumar <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	Sean Paul <sean@poorly.run>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Disposition: inline
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28197/Mon Nov 30 07:27:54 2026)
 
-Thanks for catching that, Marijn, and sorry for wrongfully attributing
-the "Fixes" tag. I mailed a v2 of the patch, pointing to 7e9cc175b159
-("drm/msm/disp/dpu1: Add support for DSC in topology") where
-num_dsc = 2 was originally hardcoded regardless of slice_count.
+Ping-Ke Shih <pkshih@realtek.com> wrote:
+> I think so. Don't these work?
+>
+> 	DESC_RATEVHT1SS_MCS8	= 0x34,
+> 	DESC_RATEVHT1SS_MCS9	= 0x35,
+>
+> 	DESC_RATEVHT2SS_MCS8	= 0x3e,
+> 	DESC_RATEVHT2SS_MCS9	= 0x3f,
+>
+> By the way, you can try 'fix_rate' entry in debugfs to check if it works.
 
-https://lore.kernel.org/all/20261130-upstream-drm-msm-dpu-dsc-single-slice-v1-v2-1-0df82a030ab8@gmail.com/
+Thanks. I tried fix_rate on the RTL8812AU (rtw88_8812au, firmware
+52.14.0, Ubuntu 7.0.0-43) as a station on a VHT80 AP on channel 36,
+TCP upload, with an RTL8814AU sniffer and the AP's rx bitrate:
+
+- 0x33 (1SS MCS7) and 0x34 (1SS MCS8) go out as requested; the sniffer
+   and the AP see MCS7 and MCS8 NSS1 at 80 MHz, but most frames carry
+   the retry bit and throughput is low (7 and 47 Mbit/s).
+- 0x35 (1SS MCS9) puts nothing on the air. In one run the adapter
+   dropped off USB ("read/write register 0x4c failed with -71",
+   disconnect and re-enumeration). In another, "firmware failed to
+   leave lps state" came about 10 s later, then -110 on register
+   accesses of several USB devices on the host, which needed a reboot.
+- 0x3d, 0x3e and 0x3f (2SS MCS7, 8 and 9) put no data frames on the
+   air, not even 2SS MCS7. The link stays up and recovers as soon as
+   fix_rate is set back to 255.
+
+So 0x34 works with fix_rate, 0x35 and the 2SS rates don't on this
+chip. With fix_rate the frames keep the station's VHT rate ID. The
+injection patches don't set a rate ID, and there an injected VHT MCS8
+frame never reached the air, so the rate ID may matter there, as Ahmet
+asked.
+
+Without fix_rate, rate adaptation mostly stays at MCS3-7 NSS1. In one
+run after these tests it reached MCS8 NSS1 and a few MCS9 NSS1 frames,
+which we had not seen before; I measured that only once.
+
+Martin
+
+
