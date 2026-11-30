@@ -1,50 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796038084;
-	b=r3SHvgOQ+Ld4C3GHB9QOso/Kxjdi/SyV6nZQMIcrqsK3RGEjOAUWssu76WZbIZtFHZLT
-	 zI+ofVhElnu5hqq0Gazrk/xL9c3QNbYmbgI8KCiRfpX6UGS2Wj/lGJCynTbbQ+8ZK90PE
-	 bSg5TVBzy04mSfZ9oQU6UJhCwH0tfjaL2szA+XDeHvYHIPTJt3IWyvxiNLtOM7+FiZOe0
-	 XrQDuEYMadNzpnGQA7EEisQLqPTP2xa0m9XIBZmpYU2HNiiYXwgZcKHwXgXvABlsjRnY0
-	 Q6vgZXZNZU/E7osnOXhPIyt+rlMildxU+kUyjbtyUSjLLpeZ3tDHNpebVUs2BVYtHwA==
+	t=1796038092;
+	b=mlMVHG5jKnaGA+Ae38aER9vMil0CWOWzEMU/XVI0jExMSThJqHptjxv9RtsKEsnDcsSp
+	 bXTMviMA/CniTnxMkc+dV5K6reSQtcCa9kC7A3dHn4WFjl1WhMP4f/aSAKYg6/uIJEFzC
+	 64hA7sR1qyPnkDF2Ps6/ou6DyxXF5+aoZyNVUXKYtZAehv/s7xLgOdmJICu1TUWjKRabG
+	 wt4h+6FzHTQqkUbJnHv+mCRo8n9YOem357cpJUdHLY2X8BAh5Owb9gjoblFwJIDuzQdt9
+	 PBZO2biOWqOLgM4tB3qIZNBhd4cB7TjrcmR1XcHXaiaWkJtNOrQaTTb9Zvy5T2kZxEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796038084;
-	h=DMARC-Filter:Received:Received:Subject:To:Cc:References:From:
-	 Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
-	 Content-Language:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=LQQiapfj1xRCZTZPGltGUJanOrK6qiABJ2Dp7EHBfPg=;
-	b=Hf7dXI+QZsXs2E1IUFjHruSZtoMwMHugEfH+OwSmATptZCJKOtIOCu/HhOGfhRlpHGX7
-	 OaOkoMRxgd35Dt9r393/SX2KHo5xvUogZmiIEKrsvzZg6HuI4IR+bRgaUyWePtDI060n/
-	 texLlrOTqWn1+PEOtwQfxS7bliVGI7RckmQ8haemw8p9qT+iynyQ5jB9wXlC2bjnBcgei
-	 V6ShKYwLDrHAHDpc+TxVtyccz/zoEVtzexPbnXh3jepIRwf0Eq0UYVxflw3T9cN1zyVua
-	 gqwlgJ6GIB9wuJKt18mPUcIem2+Vi5iEPDSPHEETK978XcoCihrAOffHGiVSds65vvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038092;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZunpGNOnDapif7OjNwjQBsVejK3qORGIgTHDO2oGSug=;
+	b=XRJUmJLoE/DMbjzGT9/ukH5brqtrVrRmmmaQvJz2YzevrKXgbBHaiDKXabWVaYVAoOn+
+	 J3xQzRt5arcTMFBf7hF0btxFXvyYf92JYKC5gjCFyo9YJWKqsam19Lt7ZK0FzZY1mR1Fu
+	 teVUxC90DT+1nRIv355FJmoHsuj0UDIIYDQns4YTsChN76JSHXQvdKBg3UlqMrN0CmT5l
+	 3hzFaUVA86+UfUKY484Xu1VaJ1ejqQt8iOrSuv3ZYiGOR7yWJ13gZd6bjrv+eZmgrN0We
+	 YigqUhHUPhxnRsYMLklfjc9faHrhXe3JWe4ChECaTyIIXfL8HE7l6v5CD/zv+x5y6og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9C924606A320;
-	Mon, 30 Nov 2026 11:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C924606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8CxPNC_XQ1r90QkAA--.8758S3;
-	Mon, 30 Nov 2026 19:27:59 +0800 (CST)
-Received: from [127.0.0.1] (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJCx9cy5XQ1rWkM4AA--.18133S2;
-	Mon, 30 Nov 2026 19:27:55 +0800 (CST)
-Subject: Re: [PATCH v3 2/5] LoongArch: BPF: Add support for exceptions
-To: George Guo <dongtai.guo@linux.dev>, chenhuacai@kernel.org
-Cc: hengqi.chen@gmail.com, guodongtai@kylinos.cn, bpf@vger.kernel.org,
- loongarch@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261126034048.7370-1-dongtai.guo@linux.dev>
- <20261126034048.7370-3-dongtai.guo@linux.dev>
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-Message-ID: <b4b1b7d5-4c9b-3772-b616-110f74d1f303@loongson.cn>
-Date: Mon, 30 Nov 2026 19:27:53 +0800
-User-Agent: Mozilla/5.0 (X11; Linux loongarch64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="Kp/fWFjW";
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38361606A32A;
+	Mon, 30 Nov 2026 11:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38361606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Kp/fWFjW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796038091; x=1827574091;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=pAaNp/U77BVAQerIBuXuGNaG8oTUoiHP78OGcO6zJfA=;
+  b=Kp/fWFjW3/odhUBYrk+0ngXgkA008dlEkm55UWkgFluxgeMUiZ1Pkrhe
+   eqFZA2jVdev34q7l1HGR2XmPDV7ZPovwUXa7NFqj9uCcJxAHIygC0aYCY
+   J1nHCjcWaEe96xqJlVXij/xw9cMOBiHHodIrEjjnGT8m2z7t/1Yd3NdPE
+   /PURpyj7srs1b3z1rPhLGUQJkXbZjuh8jQwQz/Pti14kc3R9wWHfmTuWf
+   4NKnTFLkBeD6e771Uxd1uUowdCBoleA8bof105UgLauqXnbRdhl1ssrAL
+   k2MUjmZ5XM+kzhWr0wiKkamPX5DpjwJk+QSWtvfhd23Ro41zWjGn0YjUW
+   g==;
+X-CSE-ConnectionGUID: vTw33avbSs25/tJeqmcTwQ==
+X-CSE-MsgGUID: M0XrJX4DQH69BKVyRJ0tAQ==
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="66233869"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 30 Nov 2026 04:28:11 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 30 Nov 2026 04:28:10 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Mon, 30 Nov 2026 04:28:09 -0700
+Date: Mon, 30 Nov 2026 12:28:08 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+CC: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next] bonding: roll back fail_over_mac if enslave
+ fails
+Message-ID: <20261130112808.bjqcnlma3opf7ckq@DEN-DL-M70577.microsemi.net>
+References: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,39 +81,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261126034048.7370-3-dongtai.guo@linux.dev>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:qMiowJCx9cy5XQ1rWkM4AA--.18133S2
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
-	ZEXasCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29K
-	BjDU0xBIdaVrnRJUUUBmb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26c
-	xKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vE
-	j48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxV
-	AFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x02
-	67AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6x
-	ACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E
-	87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7I2V7IY0V
-	AS07AlzVAYIcxG8wCF04k20xvY0x0EwIxGrwCF54CYxVAaw2AFwI0_Jrv_JF1l4I8I3I0E
-	4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGw
-	C20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48J
-	MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMI
-	IF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E
-	87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcDDGUUUUU
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
 
-On 11/26/26 11:40 AM, George Guo wrote:
-> From: George Guo <guodongtai@kylinos.cn>
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
 > 
-> In order to implement JIT support for BPF exceptions, bpf_throw() needs
-> to find the frame of the exception boundary program by walking the
-> stack, and then call the exception callback with the stack pointer and
-> frame pointer of that frame.
+> bond_enslave() can change bond->params.fail_over_mac as a side
+> effect: when the first slave cannot set its own MAC address and the
+> bond is in active-backup mode, fail_over_mac is forced to "active" so
+> bonding never writes the slave MAC. If enslave fails later, the
+> forced value stays behind, silently changing a user-configured
+> option after a failed operation and affecting subsequent failover
+> behaviour.
+> 
+> Snapshot fail_over_mac on entry and restore it on the error path.
+> 
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Please reply to the Sashiko AI review comments:
-https://lore.kernel.org/bpf/sashiko-outbox-234712@kernel.org/
-
-Thanks,
-Tiezhu
-
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
