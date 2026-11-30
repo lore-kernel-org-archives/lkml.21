@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045165;
-	b=JwoRIci22tFzr67Bp9hMWwuMfeVKgJcieWdQBxgjELkMmq/SJXt4npBKrP/5/MfjpYbQ
-	 g/3FkBbtvvs0rh/8lTPX6ljDnmNhhqU3HZH0guXX2HDARw69iCa9jQml8lddMz9cCFl3t
-	 CzBUHWSLeLk4ko6+OGoqFYYwDG9tBJfm+UGnUFhHBUHi8FLxNcDv05t6bO0/oIgNQtejc
-	 nwHAIUw8WI2qi1OSn8hQggPerdQeu+w+Rzw8RLY47xn5x9cMZ3khEYuA3kGG/AUq5atk6
-	 chAxj0FMpKz5QwaaXfY/uXOTl+jkft9LmkGeJn0CbLNSVFUiAmFvLx0nthO4vA/ryLA==
+	t=1796045178;
+	b=NKwlAhFbEgBJhNsLZUutZGt/9Lt943ygYtC7KeH+1Huin5d3usdv662GYW61gjcNxMG6
+	 HCDApekDNvdRu3uSWR/UkjBwXzSQfj4iHhIgHqUE4pcL+4zvrNj99raBf7PB7ZaKAwAxt
+	 FSOU5KkkgaCgOvEqJoZc3hx2h53+ZKiAzIFqtaQb1e6daCSkpsQv0ElvTBjoWxI4yvGb+
+	 V1lbx2okrhXDtWLHbGLIh+d65TspUyFOO2J8rzBmt7m570fzS1hZ3XmGDyW7HpmRGTOBI
+	 yyZD6ZQSydEyWta4e2MPLg7osFlp1ptPIIPbXVpFwsIqyIG5QiACeQJ2RDWE5PH469w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045165;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=e6pMyyYxiHb/R/M0xl3sHp2CIuK6/Om5dCm5USqlbmo=;
-	b=J7xH8Wx1a6IgO4fM/AD8heP5Pk6WfG8H+9Lkch1mkVDFVCw3MTiF3DSvjB91469ha53b
-	 oLgHkmtwXh6FMndPxbax3Opm9qESlZ4355Zk8NEokjsKnGvRQrBsdelcsH+8h18ua/tre
-	 7oqUhU1IfzL3aZoTrCiynNfj2pHbVuZWcoPOaasBDrnf4ZO4rw9Spw9obKgU5lsjq0YnA
-	 PdwU0+mVRq0fuNgegNMA9HMqELLxgK8PQwSF5EIc3v8ypbVWMAhFpxKB/XKvWKEuOICP0
-	 uYuhbIRIJPozrjLL1o+4jAOSp2JN8Gw2J1oS534fO/3Va0QhCtDI2YZx24cCOFywh9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045178;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=DP8mc7PRLjK7LUEUzr0M9dLupexAZ3ZD2t++y5Tmbkw=;
+	b=JQcSmj+q3XCs4+Bn/EdpNH8WhmsJBT2UpkgGHA6bWVa7veqROBD7Jj161n1gly9ifotK
+	 To8/qZ+Q6FBEXiayDGNTDM5R+NpH7OGDVQvCpaPyGml4VxmS0TZ5zLpIA6xyNVBceLFHM
+	 CXDDw4qlt7uAhotv53vZnu+NmpXTvnBckk8uYwbwhz/ZJZ394Ky/4NyQ2yCXsu/l4w+aq
+	 dc24k9QNA1aC9MrQoZTfpLIX8AKGHZ+aJ4Mbe8nJA8Zo/RCpoeXX5N3MZs3qJh1cGz2zN
+	 CfN8/Z0uzv0AS5kQZgLRGH4IU6VBSVx4XD0zgSAsTYvFN5BJSC2zn3sP+HDgMAsqm2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=pJKj3EZM;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39BE6606A320;
-	Mon, 30 Nov 2026 13:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39BE6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDLivPQ3;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F150606A31C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 13:26:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F150606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=pJKj3EZM
-Received: from killaraus.ideasonboard.com (p773008-ipoe.ipoe.ocn.ne.jp [153.242.130.7])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 806704B0;
-	Mon, 30 Nov 2026 14:23:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796045006;
-	bh=W7pf3OBkc6q0KPuSWMd6NlK2hjdyV5RC48aD7mRpIJA=;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tDLivPQ3
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9C3821575
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:26:14 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 422C43F86F
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 05:26:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796045177; bh=xDr0SkUqKYWcSxDyoZ71yL63cH6CV+CzW5nQyoG2qrI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=pJKj3EZMrDTX1o92aHApZQjBQ8IQpL9lyzjjsGkFmvbuybKv6rYLeb1s1haNEx++R
-	 sZYcFcyhkVprp38euS3sMPqEB+qLg836UxgjHjBrVg7aLQSStSrKPVTTlKczdqFsTU
-	 7D7tev6+WMsmGNyRYxdYwZOCDoVv1z8j8tkc7jLA=
-Date: Mon, 30 Nov 2026 22:25:58 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Ricardo Ribalda <ribalda@chromium.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] media: uvcvideo: Sort all the uvc_ids quirks
-Message-ID: <20261130132558.GB91231@killaraus.ideasonboard.com>
-References: <20261002-uvc-sorted-v1-0-65f52e4d7e16@chromium.org>
- <20261002-uvc-sorted-v1-3-65f52e4d7e16@chromium.org>
+	b=tDLivPQ3zqDkZUghR1UJvcqvqMgSvmkqg2Fc/vJvxOt0YYpYusnrZLKTcZP9u4idR
+	 +XOdCmki9ZBTYPWgtvpkZ+ArXZ94wylsgZXu9k6H1DL6AvmIdW3ufgY59qRntRXnJP
+	 YMd1L7SbYbRd8+v8/x03+pOAe0vv6qLk0y/4s+F8=
+Date: Mon, 30 Nov 2026 13:25:57 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Luo Liu <Luo.Liu@cixtech.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Russell King <linux@armlinux.org.uk>,
+	dri-devel@lists.freedesktop.org, Ayan Halder <Ayan.Halder@arm.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	Wuyi.Shen@cixtech.com
+Subject: Re: [PATCH v4 2/4] drm/komeda: Use drmm_mode_config_init()
+Message-ID: <aw15ZbvV3RbShWA4@e142607>
+References: <20261130025520.766762-1-Luo.Liu@cixtech.com>
+ <20261130025520.766762-2-Luo.Liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,93 +76,206 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261002-uvc-sorted-v1-3-65f52e4d7e16@chromium.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130025520.766762-2-Luo.Liu@cixtech.com>
 
-On Fri, Oct 02, 2026 at 03:29:07PM +0000, Ricardo Ribalda wrote:
-> We seemed to have some devices out of order. Fix them.
+On Mon, Nov 30, 2026 at 10:55:18AM +0800, Luo Liu wrote:
+> drm_bridge_connector_init() creates the connector with
+> drmm_connector_init(), which does not allow a ->destroy hook and registers
+> its own cleanup action instead. Calling drm_mode_config_cleanup()
+> explicitly drops the connector's last reference, so drm_connector_free()
+> ends up calling a NULL ->destroy pointer. That happens on the
+> komeda_kms_attach() error paths, and on unbind as soon as no other
+> component holds a connector reference.
 > 
-> Also, add a couple of auto comments to help the CI identify what parts
-> needs to be sorted.
+> Let DRM release the mode configuration: switch to drmm_mode_config_init()
+> and drop the explicit drm_mode_config_cleanup() calls. The managed cleanup
+> is registered before the connectors are created, so it runs after the
+> connector cleanup actions and finds an empty connector list.
 > 
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+> The mode configuration teardown now happens after komeda_kms_detach() has
+> returned, so komeda can no longer rely on drm_mode_config_cleanup()
+> detaching the encoders' bridges before komeda_kms_cleanup_private_objs()
+> walks mode_config.privobj_list - the bridges are private objects there as
+> well, and finalizing them a second time when the encoders are cleaned up
+> would corrupt the list and free their state twice. Since the komeda
+> private objects belong to the pipeline components, finalize them by
+> walking the pipelines instead of the shared list.
+> 
+> Signed-off-by: Luo Liu <Luo.Liu@cixtech.com>
+
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+
+Best regards,
+Liviu
+
 > ---
->  drivers/media/usb/uvc/uvc_driver.c | 35 +++++++++++++++++++----------------
->  1 file changed, 19 insertions(+), 16 deletions(-)
+>  .../gpu/drm/arm/display/komeda/komeda_kms.c   | 36 +++++++++++--------
+>  .../gpu/drm/arm/display/komeda/komeda_kms.h   |  2 +-
+>  .../arm/display/komeda/komeda_private_obj.c   | 23 +++++++++---
+>  3 files changed, 40 insertions(+), 21 deletions(-)
 > 
-> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-> index 049566a4e5f7..45267a59003a 100644
-> --- a/drivers/media/usb/uvc/uvc_driver.c
-> +++ b/drivers/media/usb/uvc/uvc_driver.c
-> @@ -2550,6 +2550,7 @@ static const struct uvc_device_info uvc_quirk_force_y8 = {
->   * Sort these by vendor/product ID.
->   */
->  static const struct usb_device_id uvc_ids[] = {
-> +	/* keep-sorted start block=yes */
-
-I'm really not a fan of this, but I won't oppose it either.
-
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-
->  	/* HP Webcam HD 2300 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x03f0, 0xe207, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= (kernel_ulong_t)&uvc_quirk_stream_no_fid },
-> @@ -2582,6 +2583,22 @@ static const struct usb_device_id uvc_ids[] = {
->  	/* Logitech, Webcam B910 */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x0823, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_WAKE_AUTOSUSPEND) },
-> +	/* Logitech HD Pro Webcam C920 */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
-> +					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +	/* Logitech HD Pro Webcam C925e */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +	/* Logitech HD Pro Webcam C922 */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> +	/* Logitech Rally Bar Huddle */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-> +	/* Logitech Rally Bar */
-> +	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
-> +	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Logitech Quickcam Fusion */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c1, USB_CLASS_VENDOR_SPEC,
->  					1, 0) },
-> @@ -2600,22 +2617,6 @@ static const struct usb_device_id uvc_ids[] = {
->  	/* Logitech Quickcam OEM Cisco VT Camera II */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08c7, USB_CLASS_VENDOR_SPEC,
->  					1, 0) },
-> -	/* Logitech HD Pro Webcam C920 */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x082d, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_RESTORE_CTRLS_ON_INIT
-> -					       | UVC_QUIRK_INVALID_DEVICE_SOF) },
-> -	/* Logitech HD Pro Webcam C925e */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085b, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> -	/* Logitech HD Pro Webcam C922 */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x085c, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_INVALID_DEVICE_SOF) },
-> -	/* Logitech Rally Bar Huddle */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x087c, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-> -	/* Logitech Rally Bar */
-> -	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x089b, USB_CLASS_VIDEO, 1, 0),
-> -	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
->  	/* Logitech Rally Bar Mini */
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x046d, 0x08d3, USB_CLASS_VIDEO, 1, 0),
->  	  .driver_info		= UVC_INFO_QUIRK(UVC_QUIRK_NO_RESET_RESUME) },
-> @@ -2810,6 +2811,8 @@ static const struct usb_device_id uvc_ids[] = {
->  	{ USB_DEVICE_AND_INTERFACE_INFO(0x8086, 0x1156, USB_CLASS_VIDEO, 1,
->  					UVC_PC_PROTOCOL_UNDEFINED),
->  	  .driver_info		= UVC_INFO_META(V4L2_META_FMT_D4XX) },
-> +	/* keep-sorted end */
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+> index faa8b041373a..37388d45b31f 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.c
+> @@ -253,12 +253,15 @@ static const struct drm_mode_config_funcs komeda_mode_config_funcs = {
+>  	.atomic_commit		= drm_atomic_helper_commit,
+>  };
+>  
+> -static void komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
+> -					struct komeda_dev *mdev)
+> +static int komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
+> +				       struct komeda_dev *mdev)
+>  {
+>  	struct drm_mode_config *config = &kms->base.mode_config;
+> +	int err;
+>  
+> -	drm_mode_config_init(&kms->base);
+> +	err = drmm_mode_config_init(&kms->base);
+> +	if (err)
+> +		return err;
+>  
+>  	komeda_kms_setup_crtcs(kms, mdev);
+>  
+> @@ -270,6 +273,8 @@ static void komeda_kms_mode_config_init(struct komeda_kms_dev *kms,
+>  
+>  	config->funcs = &komeda_mode_config_funcs;
+>  	config->helper_private = &komeda_mode_config_helpers;
 > +
->  	/* Generic USB Video Class */
->  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_UNDEFINED) },
->  	{ USB_INTERFACE_INFO(USB_CLASS_VIDEO, 1, UVC_PC_PROTOCOL_15) },
+> +	return 0;
+>  }
+>  
+>  struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+> @@ -287,27 +292,29 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  
+>  	drm->dev_private = mdev;
+>  
+> -	komeda_kms_mode_config_init(kms, mdev);
+> +	err = komeda_kms_mode_config_init(kms, mdev);
+> +	if (err)
+> +		return ERR_PTR(err);
+>  
+>  	err = komeda_kms_add_private_objs(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = komeda_kms_add_planes(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = drm_vblank_init(drm, kms->n_crtcs);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = komeda_kms_add_crtcs(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	err = komeda_kms_add_wb_connectors(kms, mdev);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	drm_mode_config_reset(drm);
+>  
+> @@ -315,7 +322,7 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  			       komeda_kms_irq_handler, IRQF_SHARED,
+>  			       drm->driver->name, drm);
+>  	if (err)
+> -		goto cleanup_mode_config;
+> +		goto cleanup_private_objs;
+>  
+>  	drm_kms_helper_poll_init(drm);
+>  
+> @@ -327,9 +334,8 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  
+>  free_interrupts:
+>  	drm_kms_helper_poll_fini(drm);
+> -cleanup_mode_config:
+> -	drm_mode_config_cleanup(drm);
+> -	komeda_kms_cleanup_private_objs(kms);
+> +cleanup_private_objs:
+> +	komeda_kms_cleanup_private_objs(mdev);
+>  	drm->dev_private = NULL;
+>  	return ERR_PTR(err);
+>  }
+> @@ -337,12 +343,12 @@ struct komeda_kms_dev *komeda_kms_attach(struct komeda_dev *mdev)
+>  void komeda_kms_detach(struct komeda_kms_dev *kms)
+>  {
+>  	struct drm_device *drm = &kms->base;
+> +	struct komeda_dev *mdev = drm->dev_private;
+>  
+>  	drm_dev_unregister(drm);
+>  	drm_kms_helper_poll_fini(drm);
+>  	drm_atomic_helper_shutdown(drm);
+> -	drm_mode_config_cleanup(drm);
+> -	komeda_kms_cleanup_private_objs(kms);
+> +	komeda_kms_cleanup_private_objs(mdev);
+>  	drm->dev_private = NULL;
+>  }
+>  
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_kms.h b/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
+> index 83e61c4080c2..6f1e6c1773f0 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_kms.h
+> @@ -181,7 +181,7 @@ int komeda_kms_add_private_objs(struct komeda_kms_dev *kms,
+>  				struct komeda_dev *mdev);
+>  int komeda_kms_add_wb_connectors(struct komeda_kms_dev *kms,
+>  				 struct komeda_dev *mdev);
+> -void komeda_kms_cleanup_private_objs(struct komeda_kms_dev *kms);
+> +void komeda_kms_cleanup_private_objs(struct komeda_dev *mdev);
+>  
+>  void komeda_crtc_handle_event(struct komeda_crtc   *kcrtc,
+>  			      struct komeda_events *evts);
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c b/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
+> index 77b3f361091f..51be98ab570e 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_private_obj.c
+> @@ -502,11 +502,24 @@ int komeda_kms_add_private_objs(struct komeda_kms_dev *kms,
+>  	return 0;
+>  }
+>  
+> -void komeda_kms_cleanup_private_objs(struct komeda_kms_dev *kms)
+> +void komeda_kms_cleanup_private_objs(struct komeda_dev *mdev)
+>  {
+> -	struct drm_mode_config *config = &kms->base.mode_config;
+> -	struct drm_private_obj *obj, *next;
+> +	struct komeda_component *c;
+> +	struct komeda_pipeline *pipe;
+> +	unsigned long avail_comps;
+> +	int i, id;
+> +
+> +	for (i = 0; i < mdev->n_pipelines; i++) {
+> +		pipe = mdev->pipelines[i];
+>  
+> -	list_for_each_entry_safe(obj, next, &config->privobj_list, head)
+> -		drm_atomic_private_obj_fini(obj);
+> +		if (pipe->obj.funcs)
+> +			drm_atomic_private_obj_fini(&pipe->obj);
+> +
+> +		avail_comps = pipe->avail_comps;
+> +		for_each_set_bit(id, &avail_comps, 32) {
+> +			c = komeda_pipeline_get_component(pipe, id);
+> +			if (c && c->obj.funcs)
+> +				drm_atomic_private_obj_fini(&c->obj);
+> +		}
+> +	}
+>  }
+> -- 
+> 2.25.1
+> 
 
 -- 
-Regards,
-
-Laurent Pinchart
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
