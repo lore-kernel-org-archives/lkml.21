@@ -1,141 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.63
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796031066;
-	b=w5kXO7SYOLUebm7mHd9isNHgij1uGuMUE+c1b59xmvQlxyQ9HhC7pjtMtur4zgl+/+VC
-	 mckqjaLNK0HJiwX9ymx4o5N2zCyDfutkEzTvy82AfJhUDsI+xzdCyzgX2D2yUvbCWtjFu
-	 fB4HDG1QtTKsUK0n9zlTfRe1o0TcymV3EO479Hhu9scCSF9ZsOKM9kRwYdATw8A4+HYGi
-	 hVQVNtnQSYzIpsQVJo0rSfPRfdjL0GVB54VmDS3NT6cYflQDwY5NFFxBUZuRUO15lk6wd
-	 kxIhoDPDrWSdJbuc+00SN/NmjIzvmVrdgFgKv4x8UksY9pysbVE5jt2nNKHlNfqUieA==
+	t=1796031069;
+	b=sXZZyl1+YE2QX/MK9NZ0APav1vu0bvTw4Q3ItdDpTgH44AKimlfxsNyrpDyzu92nGtkW
+	 wtd01rbgrFyZewyOWWVY13n+VOJyRy0aazufmjqWgzpSCpDQE6dQkwPsMqQG8QPZg6rbk
+	 6KK8TSedFjrlu1AZDngdLRHX1XaTEuX97txzN04++yFC8W1D3OqQgnPwFRrXqhaw/IyO3
+	 Zr0SWAVzxmvr0jlFfGjYy8eMOSLeNmhW3bDwElum4bpqjv8ThIM7xEsAKXJerVgN6QIOu
+	 +SZLHTxJjn+bZMgDaZYTo2C7qoncDnxBRy0hxQSrwFc0Q26h3tqRw+UiUtnh/82qdSg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031066;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031069;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=WQZHOOUvO+U+8EGM3KicuH+CAYeyV7jd2+VoPpe+6Xw=;
-	b=bU+OstWZRyC6kcwsXmMiqCTwNBdNMPbpmdY9HqHCFpMweMhzsLOz1DQcIzsp1Fei9yBJ
-	 T1tZOlLH/2h5VCJztxrwRiCh+Io1gi7o2ZPgaaVAxw7b/cQgn6Urzu0f3c4Rltt/Ku7+F
-	 82L2yLkIZQUf1WM8DbCe6idwGZUaQ5ISbf1eMhtizKpw+B1HV7PuECeoX/EXq4AD6xpxz
-	 mNG6pKeD98V6/ylTD+hrLP52rzJGY3JIXxni1eOiO0HXgBePLfCm4L/JyLeFbDsljzJKx
-	 ZKU3h1JQnuwctp+ssttOMr0K6D5ykBHOc+qwYQIuoDbngIvOx0m0USsFSGl1uw4j9xA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=W+JTV716Ki6eCc1Ii5r1v6dpl+awF+m1qVCTmP5rBi4=;
+	b=jAghKlWStv6ac2QAhsgNvfgaoXtQ/PmkWADw3kGw3w6jMG+g1vzTwtFDNdFP8bw9FCw4
+	 PZyBacplJvc3J0zjspUQm1iQEMz9QatvknSdf6t+SiFNKE7N6VMyrU+Z1Cr1HKt4PCEOB
+	 QHeVZJUlmCRAyL318MQbABsEs3+D2Ml3IDnj9Yjo79UHlyNdEo/z7N8xYytKgre8xv9IL
+	 2P3Hczzwe9zrCjh+9Kk8XWCAAJC3cy0P9vh803unJKo1zEWbNQRKPzbVoymOVuQlGnJ1V
+	 HdoWPPw+SXXyZG1YI0MYSmY68ZCcuSCzSPF999TrSvncYKt/45iwigN3ccaE7dDVV8w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mNd49qmM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="WEFM6/x5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.63
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013063.outbound.protection.outlook.com [40.93.196.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DE1606A68B;
-	Mon, 30 Nov 2026 09:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15DE1606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E917E606A33C
+	for <linux-kernel@vger.kernel.org>; Mon, 30 Nov 2026 09:31:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E917E606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mNd49qmM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796031065; x=1827567065;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=WQZHOOUvO+U+8EGM3KicuH+CAYeyV7jd2+VoPpe+6Xw=;
-  b=mNd49qmM0kH/560im30SB7q7gZeEw6JM91gzNk2grhgzBIVxjma5I7DZ
-   z7TQFDKCUWFykasJp/3Gdhy0rhrlXpS6EOJQnXv5B+0Xt2Y6rIA8n0xn3
-   XvPEsKQjFTZyrLmNiwTthi1FWx8Uy3+7uJFq4uIyHGAbQ2XaGez77vTt6
-   s3eezJFT15WOkhbf1FqYGclZMoKnyI9aDuS156q8f6+h+FlKxBjo++yAJ
-   QJL49GRxCqs2gN8zVF32r7uaYFyG/nIeieuaYjV0pyRzwc39j1nluDquC
-   ZDq/nN9L0FMsaYITv+Dx5zZvTnaQjmE5kFF6YvyWUmLBsd1T3/uKHX05Z
-   Q==;
-X-CSE-ConnectionGUID: ZLnAY0IsRLmFSxnzMPpjUA==
-X-CSE-MsgGUID: 0FnV3ssJQxqASZcoAociwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4851982"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4851982"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:31:04 -0800
-X-CSE-ConnectionGUID: KxqpryGXRv6M91vQrKGJ9w==
-X-CSE-MsgGUID: s4hLF8BORiCLMS+6oDloGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="14643108"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:31:04 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 01:31:04 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 01:31:04 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.50)
- by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 01:31:03 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WEFM6/x5
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YMULjsURgOWxhNZfQI2qQBPM88al9Es/FPpsFegmMo+VIDSu+5bwv11eAqZR3fdWAcU+lou0VnehGy20KLasoZx4B+p2QxxUAUruBEhnMFTKdiuEZsUPWtOYr8WqyfzP6J28sVE/8vM4dBKbtensPBRnzamaNHKM2hyW6e0oX2Prq1WNBvU0EwECJl/EUJmULn1NM3rN/pCt/G0CiZdb1I0MRGeWIoVABvE+knUkJXE+l6Vyg40QGzZTEfZp1ZtngvPUX/3stHutfTlAKe+v5Zd/kdT+P5GJMQ4QK4c5rdwe45FW61KuYYCZ/uwL39keZ4tvotCNM4URT3UrioE+KQ==
+ b=qjNno/0iUNuTIuh3BJJY3sCIsNEaM/5lmLXrIwTVkGtKjUs5XlSIiBSyKsFymo/P2OGnUSItlRkTTD20ll9DWjNWv6g6/Y5Kal8t1hqAmv44Dutsf/4Y2dBfrnsu7SYsst1rVjnjin4JSTV6of/rF3jdgUfaOSVyIpquOIrpeE/s6C5VmEDvFgo8XfTLUtuH22AREII2lmI6nF6k0gXDEQO8XYIe5pa65buheR+G0jy62dut0nJzAkAbk81YkFKgVU/BnoLivfnEl5GuBO2qppQ7AhAbYDAIsnNU3TTp4QHLJiwqmpgSjwQUnCWZ+sGF7w8aOHRG5j3a3voIO3XA+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WQZHOOUvO+U+8EGM3KicuH+CAYeyV7jd2+VoPpe+6Xw=;
- b=t2PHJDzu3y92LJtDEQiyALr54yovbW9XwlaKxE9gk+ZS+njMdURqp92W1i79VtZFyV3JDG26yYRpQusjVt7ho3U/m67oKl3vHa0kwwJzPED+BE3ZItQfA9xbbO3Vx/0FoPrM3q6fc2W8vPLHY3lt8pvCSUx+LafYu7bEZSbiCLFaILx1+AeIplI7LCGDHFrSSRAJ5U4lg3c27gCM6PMA/6h6kLsnZvNUXpKWMGchjd1d7isTLVdBUdPTiCV1wWrhTrt74nVDnKiWb6etP2+xd89C5HlNeKXbPolEzlzrsaLOtEheqTfGKyimSnR9h58YTh96XHDNfUCW3jiVBeXV6Q==
+ bh=W+JTV716Ki6eCc1Ii5r1v6dpl+awF+m1qVCTmP5rBi4=;
+ b=kdDBAOs1+jH4ha11kf4rranUlFPNIuDFJpQhblhLtTmEmGSTMswKNVglhOCLqwjRUZAz+bek5lpwKaiYwTSolShB6b1dogJN/POtMkGTrj/zyX0z2cz9xthtSyTI7+TaxeSP74n87Dei+jFMAO1N72GY16kaRqLgrRTAZOVdbIJsT9nJWIsGCOLFUGUmigdwH/V6CkEWsZWgpYgc6+gmtBfXBAOCHpJnXu0mJVrrlhzzsCgJBVzEat7CFWq8ds6a91pwPePJK+xE0BV1LA3hLkpxiQ6n+Wn/2js03/dn1IdI2cqWN//tW2b+wFHRMddRqEOJMQpHXgVat4KEqpj0UQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W+JTV716Ki6eCc1Ii5r1v6dpl+awF+m1qVCTmP5rBi4=;
+ b=WEFM6/x5DpFhuZ5WibTphyI4ox8REbBiPUR7VYf64fb35+MTiIucIVgxn+2N0Gban+XnzvcvDptna01AMqsce3XYo1seS9CnubM3JYPG4Ju41znuaPb3zdG47GqbJozIKqqaAWJwnXE3r5zGkC1PuU3RGGh0QQ6khBrqR9aE1AjmP25Bv7a1q+B8mEqzY3kaF8LzRC5dwcbR3W27KkV0mjSlTxQtgaq1jp9Pev4VQSLVVrP+K+nvtX+m8/VjvpHg3BigH9pssdy65eV2h9be8LZHrmFwVY/PBHjxry3u05CVMosMWNB/khyGmvu5+L+fS7Jj7GBcZvmi5JtGWxFIXg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by SN7PR11MB7668.namprd11.prod.outlook.com (2603:10b6:806:341::21) with
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ PH0PR12MB999113.namprd12.prod.outlook.com (2603:10b6:510:38f::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 09:31:01 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 09:31:00 +0000
-Message-ID: <659248ef-d0b5-414e-9f77-4f9eff3e4622@intel.com>
-Date: Mon, 30 Nov 2026 11:30:55 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and restore
- hw settings on resume
-To: =?UTF-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?= <Ben.Chuang@genesyslogic.com.tw>,
-	"palliprath@chromium.org" <palliprath@chromium.org>
-CC: "linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook
-	<svenva@chromium.org>, Tomasz Figa <tfiga@chromium.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter
-	<seth.coulter5@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	=?UTF-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>
-References: <20261126-gl9763e-lpm-ordering-v1-1-71ce1b4edb89@chromium.org>
- <e48e5228-2aac-43a9-ae55-a53d0d7f2807@intel.com>
- <TYZPR01MB42603774188A7659735525F1D74E2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <TYZPR01MB42603774188A7659735525F1D74E2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DU2PR04CA0259.eurprd04.prod.outlook.com
- (2603:10a6:10:28e::24) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+ 2026 09:29:00 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 09:29:00 +0000
+From: Eliot Courtney <ecourtney@nvidia.com>
+Date: Mon, 30 Nov 2026 18:28:29 +0900
+Subject: [PATCH 05/14] gpu: nova-core: falcon: add `FalconImage` for
+ `FalconFirmware` trait
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-falcon-v1-5-cb94f87b5674@nvidia.com>
+References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+In-Reply-To: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
+ Alexandre Courbot <acourbot@nvidia.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: John Hubbard <jhubbard@nvidia.com>, 
+ Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>, 
+ Zhi Wang <zhiw@nvidia.com>, nova-gpu@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Eliot Courtney <ecourtney@nvidia.com>
+X-Mailer: b4 0.15.2
+X-ClientProxiedBy: TY4P286CA0130.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:37f::8) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -146,95 +104,968 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|SN7PR11MB7668:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d2c0828-b991-4f4f-bb52-08df4ec4a54d
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|PH0PR12MB999113:EE_
+X-MS-Office365-Filtering-Correlation-Id: ff6ef9f5-bec0-4e81-144a-08df4ec45d10
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: U1bJ/PEdAn8eWKuFTHarJshwWvZyoAqBuvitNZ8O6QIhtNXfVjo8IlBL2KhVFBxt3wPC6R1wKe4M9EbcoC6XUAZf7bLDd4f9wNEMx/IonOE63U0xDDDqU3oivp2BMQzPG9AbTSoNENDwPM27FEUlSRTi/MXdLqU/4I/a/IXKfapYaj+wb6wPk5eE4emMzB4uE9uWwTUZzPR+CBrQLRNMIuJa0HbcxdnFy1AyrKrtKKeWNwKrwdpdjzO7wuUEtoHAKvcfuef73NBaZ89rUrjhoMT4JmTC+vk8P/uYwa/eojj0TsnPkukg/UKByxSCESavjtXHHVIHn/a6gnXACbVPKP4YgLx26qcznRSgV8o/Rfao8XoqkhcfQ5xOAUmLfPcCk4Tlk3iQi9bp+uka2tXj7VxMDC/zlGpAMfOsmtHN+TisWxv+v7Cv+BzwwLYyvAvBhiOghnHOBkOSZwizNXDkuc1E6+xLkWab50wlawbD3RFYNVSrvJI/0RdrrJnsiETNZaODdzBxWHBpWShhNWYfQKZUb0uz+x2FGI+9vjoKePDqGPKxTbIUY1nxNtLaqwayfZ2V5VUWDwpzroEe4IhWz/KfUmssL72L9X7Z7Je6Hr4OXWw/h/NEnlwpvxid82Cm09Z6Pm8b/ibSdjgtHZW03vVSE0N3lEEiM1sKXBNzdyI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MHlickhMN2FFZURMdHJUc0E3ZFBwVWljZ3RQVjUvVTB0ZURBSmtJelozeW41?=
- =?utf-8?B?bDNmYm5QZFhXbm1oZmhuQVRBUnVzdnJzL2tUMmgzb1BNVzRud255bE1YNVho?=
- =?utf-8?B?QlpZVHpKN3Nob24rTmtxRGphMGhTbHE3TzQ1eWdBV2JBc0taSU5mY2c4NVVm?=
- =?utf-8?B?dzk0ZU9RT0VOUVZhR0x2d2d5Q3EzeE5RNTJUdEpvL1dhYm83T2tZM0dyL0hp?=
- =?utf-8?B?SGE3UC9WdkgzSlZLdm82QzZDUTZFOFdHRnRDUFk4ZGVJMm1iVjh6VXgxQUJl?=
- =?utf-8?B?amRJcTlDL2xKdGMzQVlWWGNWSm1VYk5kVVhxZlVMQzNaM3FSZDNPRG94cXVk?=
- =?utf-8?B?RkN2UXF5NVQ3OTA5R0ZBamlmczlZMC9ZMEhKS2ViS2NWRjFEN3JKK2pra0xj?=
- =?utf-8?B?azNSQUJvY3puRmtWTU9NSXluSXlvMWNtVGV4bFFUenIrT2lXdlJMNG9hT0Ur?=
- =?utf-8?B?MitKTG1kYkhoYi9FdkpRM3hsSkxrdDdpWDEvUU93Y3o5UFFIQ2ZxQ0lhdHc0?=
- =?utf-8?B?NjBnM3VoSHBJdWRiOXhMTEpKcXBIejJ5NWdtR1A1dTFTTno4WUdBT3BWOE1i?=
- =?utf-8?B?eHoyRUtMWHlNbHlWTUdtZFNmaldGNFJaemxtSldqNmF0WkxVemhyVy94bWVp?=
- =?utf-8?B?cDZxZFBjWVA4ZWExZzJHV2xtUW5RV04xT2RkMkpWMFh3b0FYaDRHcm5uNzRx?=
- =?utf-8?B?ZnQrNE5wNDBXV0cvU3JYTk5mT2ZTb292RGYwMitKOFhHS2xsZGRXVnNzOWlC?=
- =?utf-8?B?YkdlTXBEMCtqSkd2enJBRHVhYVJtUVBSaGNsUE5rZE9XNjdva2lsNkROK2tD?=
- =?utf-8?B?UFdycFZDV3EwbTdLcDBRRHBXZHJSSmkyOTIxcXZQMFpLaVA2bGFKRjlNTVhG?=
- =?utf-8?B?Q2Q2Yzd5akxCQ0RzaVhIVElnZE9lNnhuRGo2dEk5ZkV6UnNkSFJBdHcvcWRQ?=
- =?utf-8?B?WDhUT2F3Q0x2TThSZmpxNmptQ01STEJYbEJQSU9TU0UyMUp4Mk5iT25za25X?=
- =?utf-8?B?VUtDcXNtTEIvckxoTFFFQnpFY3ZZd3RyMXZFSDRXTFJTcnpseDk3OVEzT3gz?=
- =?utf-8?B?VElIelN2aUsyZ0ljQVdHazNreUpnU1pVVUNYSjhzSnhPall6R3grTGEzamRt?=
- =?utf-8?B?ZnoyS2RTbkVYUmNnV1dNcVFZb1UxRUdDZ21TWWExSTQxSVgxaGMwWjdUbW5O?=
- =?utf-8?B?cmlIdFkzTkdhL0VySlEvOEx3b2F3WjNXZU11UDVPMW9lS3FybHE3UmplMUFQ?=
- =?utf-8?B?T2JYNWwwcTR6aldURDZqME1udlh1bHFYWDM4QmcyZEVkNW9aU0F2bUQ3MWcy?=
- =?utf-8?B?TGtnbG96OVRTLzRXYVFOT2FzQnJrZEVScmdQU3ZnY212UTdkbFlBazZBd1Bm?=
- =?utf-8?B?K2pKTFpvcXVsYXU0eDk0aFBPTTB3Q1djZ2x6UEl6YzdBVWZmU3VuVmtXbGw5?=
- =?utf-8?B?WTE1VnJuYlVoOWFSTlVzcHUyaS9hWC9XS20xZ2xMekUxQjkzOVlZQlQ2cDFu?=
- =?utf-8?B?YXFIYWJEUUhJdTVmZUtNN2JlYk9yVEhLcEUrZzZqNldCZmdoWjh1aFR1dHlj?=
- =?utf-8?B?aHZnNzdaYjl2V0ZqN2JuVVVSbHplNlFjcE5Zbk1QRmZxQ3RHZnFwc1FwUDI5?=
- =?utf-8?B?clEvZmtmZTJETEFuZkdJMUNNdFE4ZEpzVTZFMGUrSXNacjg3ZExhSy9CTUoy?=
- =?utf-8?B?aEpUM3pXY0JNclhZQmFsQ3gvb0ViQTZ3WVduV1JTbVk0U3lhSlV0QkVzM0JG?=
- =?utf-8?B?UDNubXd0SDQ3cGdtbmtwNmd2V3NXRWJXcDRqay9iUGdTUmpsc3pnbWJxVlRL?=
- =?utf-8?B?L3dlRHh0cFhKTHVSSGloM0dqNCt6UGNBbHpaMmhYNzA0UzNYa2d0OTdNaDZW?=
- =?utf-8?B?Tkx3M0tUczJLb1FqSGNPSFEySWNNWlprVHNFUmtwMVh3b0xKRzlhK1M5Nzgy?=
- =?utf-8?B?dDFlV0RCTUFGeHJMdkYzVDJIbm5EYkluTXRpYUhWaHNDSjgvSnpDeUFXMzdF?=
- =?utf-8?B?T2dNY2FxY214NHhOcm5OYWlTbEJHRzBLS3I5OHhNcGxBZ3RXcks1UlBzd0li?=
- =?utf-8?B?N29xM0I1QlZ3OHRxWmFVNno0WUVGdVZEL3NmMXRtMUoweVR4d3BJcTdxdUpX?=
- =?utf-8?B?N1BiRkdvSTJmalJ4WDNvaVd6UkdtRkNiY245MHlSVk1NWXNjU2s2K1dnekxr?=
- =?utf-8?B?bXNqTlp0Q0ZvOU1lbTRlSXp0R1BZZy9NOFFXVkJhVkYyMGo0czVyQmcrQUpy?=
- =?utf-8?B?WDk3RG52dG9YbVVhYmFOdFpEWlNtYWIvZVNpbXdndCtsUTM2VzJzTUJhcS9t?=
- =?utf-8?B?eDNWbHZrZnJBU21ZYjdWaE14Wlg0aXB6SjlSTmhoeGM2bTAvV3dRdGk5czRE?=
- =?utf-8?Q?6MZJd5Vm1Mbf9eZY=3D?=
-X-Exchange-RoutingPolicyChecked: A48WbMG2Wz5a8+w9fgUnZURt1TAPDQGL2ud2wGsK7hXkBtW4FWY582SKvc45TV3wdggYAq5NM9NIBBOauKg0TwTEC0BFirWL8URZfPCt1417HVfzdD0rNO7DkVw7juAigvkriZ3Fiu8+QhArbbSSbLrU0gRgLRjoeQMnDW+5MJDsYzotZDtys9FzOo/tDQxE9RitGa06CwYaCBqQ5WX47bddf57WU+GM5wwpu5Fpg2nwUcssY2Gf5G3iL5aozIQ48GsVW7xVBp6mJqOnJ8eWoy51bqLfgHhHB/yIT3AcExkJgG2oqB+rsiBTPecCSVKmxzHEiOJxTU1HIjay5ujoKw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d2c0828-b991-4f4f-bb52-08df4ec4a54d
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022115727099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	u7LqsIo6fH9v7u3UklZJGoWO+i79VvA4mipGZWc0rGgYW5UoifRrAXup+aVM3iucby1o2nBV4l8LiWuvVXyhGaNvzIIRhSG1CvZlgLdcrBAtQeWgGZ8T5RZn5rXWQ8eQgqDjf+gUlJmCxB+9DVt2mJlkqSAM1jZTnoggEvX8KfSTjZUSJUjNMvAO2ATsvge7CRc1rRXtua+K62nddPl5dhJG5Hs6j3ElQ+3TyzVpqpH6ddHE6lTO0U4RdP/ir2df8IBap/qccj//kVKrGRR2iBbW6o9tjkl7zQjL8cioum1QbMobIeNnncLALSyP17mEKcIQzjJNswILrTV9Jo5RPHE+reiS3jHt8uF0j1OfW/pWbMhN+4X1muFYZI2xjV144lxcM5bekUO2Y6+/9xNla7snR0UabTaREMgHheoEtmuxh7tDPSIABQEcpTJmWRACzW5g8o5l+QaQO/sMEacEbeWFUPAYYkQraSSfm4tjoF379VHJeJKHoJ6CvmSRjSRlFyAf9dJqyGjqmMbJWgturQYzWrGx7OQOz+99VOZ3kL+b2i7A2Yujqklpf2vellePFgEPfDB5BCa7i70kv8xTmzvKjNzY62C5Jq16VKYjSL8PUJ31cz1AdwjvSdc2SqtALERBz8NNxyLtW7eIsmD1zUYxOixGZsPHZ5g5DNLK3Ag=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022115727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SUNPbjJVMXBJV0tpOUluaTVHa2VERHl5SzJXY3lxUjhUbno4OGo4TFVpaFpr?=
+ =?utf-8?B?WlMyRitIc3lDRWV0RktBQUtUVWdFWFVSUmhmT3hPUHJ2STR3TWJmUWh5V0VS?=
+ =?utf-8?B?blV5cS9EejRwdnpJVkZlYUhWSkJqZWVNV3ZpOFhuYUFVSU5Xc25nZ2tFNVBP?=
+ =?utf-8?B?akJDc0pobEtPUzFISzNoYmxOWGNLcCtQSEIzcVdHTmQyOXBlRG9mRVJKUzhj?=
+ =?utf-8?B?YzNOVzBkQUJuZEJwWklpaUllRHliRWxxY1FlSGc0bThqWVQxMkJKN3ZhY3BX?=
+ =?utf-8?B?QWc5UGdWbnRZNjF4dnJoK1R5ODN3R1AxdnVBZ2hwL0tPdy9RUGFZTDk4cUxv?=
+ =?utf-8?B?ek1QY2llRlZWOHJUQi9yUnd3VWd0cVBwRG1nWWM4Zm1IcGpEMnRmMlRRa1F1?=
+ =?utf-8?B?WE03eEVXN080TjhMSmRySnRGYWlSUVNNREt3ekthYk5GcFJYbnd3QU81SDdi?=
+ =?utf-8?B?Z0g5N2JqM2pISmViemxFNnV3Y2tPRldRV2FFRzNIT2p0aGZLb2dEWDBBVHNC?=
+ =?utf-8?B?bDRFTXF0aU04dGZ3VWpKUnJtNkMwTUJXODVHeUJHL3RHMVZBTlI0MktWUjVL?=
+ =?utf-8?B?ZXJoQmZFMmFHT1VDYWdkZW00SEtVeEhWTnAzUmRqK001NXhpcTM0RmQwTUZY?=
+ =?utf-8?B?TzlkZXduMkU1VmZ4NXFCY1Ywd0xwdEZOVVVIMWVMVURHdkR0OVB6SUVqUktK?=
+ =?utf-8?B?cUxLTnA0WXp5OWlPSzk3ODBzVjAycy9BMm0zWXU3UTNSM3BWNnNKdkJKTzgx?=
+ =?utf-8?B?V2JhdFBDTnk2bDVmdXh3RzdjNzZpakRYdS9IQWhhd0NvYmZyeFB4eU9nU2ho?=
+ =?utf-8?B?UzVPVWw3TXJsa2dpdml4ZWhTajIwNktQVFFqbVBkNjBHeDFaTUw1VEhUclJq?=
+ =?utf-8?B?M3FBTmFuNCtpV2IyK0w2Wk9aNjJiYkpQV1FXb1VNTlZQanZtbCt3cHVvMno3?=
+ =?utf-8?B?cC81SFFsaHlxTStQcWVZQmFXWEZRRVBKdzlHOVFGSktDY0R5bjh2d3JZOTVC?=
+ =?utf-8?B?QzdIT08rWXd2R1N6QzZabnBZRWFEc3lBazQ4RzlteHRrM0tjWmllVXlPL3h5?=
+ =?utf-8?B?dGFYNnZySHJ5ejBhZ2pENklOOVNkenRwcis0aHpmb0dBenlsNjgwTS9JcjlH?=
+ =?utf-8?B?NHB6V216QWJwYW1IQ3dudlhjUTgwcjQzV0c0cGVhL3EyeVdUK1JqT3ZBU1Ev?=
+ =?utf-8?B?OU9RbGk2clVBbnM0TXhUbFVwWGNKc0RXTlpYM0xxaVB3WDdaSHFTVGJQU0s4?=
+ =?utf-8?B?TERPeTdnOHVZamlQY2ZPOFRBMEpHQlN1elJPejROaXhtQVBkVWExb2dMRUFX?=
+ =?utf-8?B?emlLRXZVMmIwOEtmdjR0bWFRUGdDWHR5c3E2VWFJV0ZPSHArOTdwZ0luRUhj?=
+ =?utf-8?B?SWJvMkJaNGRSc0ZZVE1UWml4K1dEVnNjVksyM0lnZXdCc3JBdXozdERKMHBC?=
+ =?utf-8?B?MEFvbkh1OWVPeC84OFFCZDdJSktZekdKbDE3K2FFUXpscE1CYUJFK3BPOWpO?=
+ =?utf-8?B?RTIyRC83VkRQUnFyTW9zOW5JbHdyc0NaSEd3VUVlZk1wd1ArY3B3RWU1M1E3?=
+ =?utf-8?B?MUFYT1lJWUkxNGE5NnkrVnhIZXBrK29WTE14WHpJb2liTklhcFNzaDdweCtR?=
+ =?utf-8?B?Vm5SWjU5cEVibVMzUU54ZkJCWjlaQStnVmhucW5zSFBmVG14UEozalJ0MGgy?=
+ =?utf-8?B?YmRnM21sUW1GekFYdEZBekRuQ3E4N3ZXWlZmd3o5Z1ZXVENOcGJobzFxT1VK?=
+ =?utf-8?B?SG9OZVdlRlhEYzNFNzdmMzdJTDd0NEF3cXJaVjg3VzJwV2FNaGoxOWx5Mldq?=
+ =?utf-8?B?OEJmNEJVSmdabm1IeGxKZTRzeEhFOHFyRW5RZitDQURneEMwMlVXSUIxaW1T?=
+ =?utf-8?B?bFBUTnVJdHJJcGFzWXBvcUc4QVRtenBWUU1PZmxrT2l4R1NZclZlbUdtdjdV?=
+ =?utf-8?B?STB1ZjBDR1ZMU0N5UHRJM2FENTdhTlUwTTF6ZUN4V3FzVEUwd1lyS29iWVJJ?=
+ =?utf-8?B?LzdjVytpMHgzenNzQjRxNVhZYnE2RjBiSjkvK3JhOVpWT0daZytxdlltbk1r?=
+ =?utf-8?B?cEd3dUVyYUU5TUt6ZVgxMkFMY0p5dGNoSEpKUmZzb0pjUmx3UFJvTDZsZW1x?=
+ =?utf-8?B?SGY5RjZ4SDdyNlVlU2VVUi9maHBCTGViOGV1YjNwMk5xUzQrRm9lVGRwcGMx?=
+ =?utf-8?B?Qi9JNVdMS0dKNGxmNUxHUnFhM255YkNmQVZiZElZMXBBVGIya1JSV0s1dER1?=
+ =?utf-8?B?RUU4WE5Sank0Um5BYmo0S0FiRy92aWxsaXhKM0JlTHA3b0FZYjdjRXVKQm5v?=
+ =?utf-8?B?dG5waXM0SFJRa2tMbk1PeXFBemVpVDNleFpyVVBLc0w5eHlMMlptVjh3TmRv?=
+ =?utf-8?Q?d0Elg+unJmtiNDcyEzcHv7DpEqQKlw11b6DmYuHeH8UwD?=
+X-MS-Exchange-AntiSpam-MessageData-1: pDwL+oQl1O0zjQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ff6ef9f5-bec0-4e81-144a-08df4ec45d10
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:31:00.5976
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 09:28:59.5160
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6XgzwhItEZwsi3I+mIXVC2yIZu+aXl3e6MMXfRwafroCFiNHyM7jAeEp7a1KIlc/PB0Vqm4tUWvXcMdVW1s+AA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB7668
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: pliPrsN0CUZCIAMTic/z5LxJFOQN2Nt+/s9LP1HXBRzX9OcvqkXzaD9RmMuIPSLK6cYk05d4EOAx7KmFHndP9Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999113
 
-On 30/11/2026 05:10, BenChuang[莊智量] wrote:
-> 
->> -----Original Message-----
->> From: Adrian Hunter <adrian.hunter@intel.com>
->> Sent: Monday, November 30, 2026 12:36 AM
->> To: BenChuang[莊智量] <Ben.Chuang@genesyslogic.com.tw>; Victor Shih <victor.shih@genesyslogic.com.tw>
->> Cc: linux-mmc@vger.kernel.org; Sven van Ashbrook <svenva@chromium.org>; Tomasz Figa <tfiga@chromium.org>;
->> linux-kernel@vger.kernel.org; stable@vger.kernel.org; Seth Coulter <seth.coulter5@gmail.com>; palliprath@chromium.org;
->> Ulf Hansson <ulfh@kernel.org>
->> Subject: Re: [PATCH] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and restore hw settings on resume
->>
->> Hi Ben,
->>
->> Any comments on this?
->>
-> 
-> Hi Adrian and Athira,
-> 
-> GL9763E has been in EOL status for quite some time.
+Introduce a new struct `FalconImage` which holds each segment (secure
+imem, non-secure imem, dmem) that needs to be uploaded to a falcon.
 
-Manufacturer EOL does not mean anything to the kernel.
+This replaces `FalconDmaLoadable` which mixed the locations/source of
+each segment with how it is given to a falcon. This makes it easier to
+add falcon firmware loaded from framebuffer memory, which is needed for
+r000.
 
-> From a code logic perspective, this seems acceptable,
+Since this decouples storage of segments from the way to send them, we
+can also remove the PIO adapter, separate PIO specific machinery, and
+`FalconDmaLoadTarget`.
 
-No.
+Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+---
+ drivers/gpu/nova-core/falcon.rs                  | 317 ++++++++---------------
+ drivers/gpu/nova-core/firmware.rs                |  74 +-----
+ drivers/gpu/nova-core/firmware/booter.rs         | 118 +++++----
+ drivers/gpu/nova-core/firmware/fwsec.rs          |  52 ++--
+ drivers/gpu/nova-core/firmware/gen_bootloader.rs |  57 ++--
+ 5 files changed, 233 insertions(+), 385 deletions(-)
 
-> although that does not address any potential power consumption implications.
+diff --git a/drivers/gpu/nova-core/falcon.rs b/drivers/gpu/nova-core/falcon.rs
+index f5696b48df74..c2fdb9e0f123 100644
+--- a/drivers/gpu/nova-core/falcon.rs
++++ b/drivers/gpu/nova-core/falcon.rs
+@@ -17,10 +17,6 @@
+         Io,
+         Mmio, //
+     },
+-    num::{
+-        Bounded,
+-        TryIntoBounded, //
+-    },
+     prelude::*,
+     sizes::SZ_4K,
+     time::Delta,
+@@ -132,7 +128,6 @@ pub(crate) enum FalconMem {
+     /// Secure Instruction Memory.
+     ImemSecure,
+     /// Non-Secure Instruction Memory.
+-    #[expect(unused)]
+     ImemNonSecure,
+     /// Data Memory. If `tag` is set, a transfer into DMEM also tags each block with its source
+     /// offset, which is then the DMEM virtual address of the image.
+@@ -186,28 +181,6 @@ pub(crate) trait FalconEngine: Send + Sync + Sized {
+     fn pfalcon2(io: Bar0<'_>) -> Mmio<'_, PFalcon2Registers>;
+ }
+ 
+-/// Represents a portion of the firmware to be loaded into a particular memory (e.g. IMEM or DMEM)
+-/// using DMA.
+-#[derive(Debug, Clone)]
+-pub(crate) struct FalconDmaLoadTarget {
+-    /// Offset from the start of the source object to copy from.
+-    pub(crate) src_start: u32,
+-    /// Offset from the start of the destination memory to copy into.
+-    pub(crate) dst_start: u32,
+-    /// Number of bytes to copy.
+-    pub(crate) len: u32,
+-}
+-
+-impl FalconDmaLoadTarget {
+-    /// Returns the data that should be copied to the falcon from `blob`.
+-    fn data<'a>(&self, blob: &'a [u8]) -> Result<&'a [u8]> {
+-        let start = usize::from_safe_cast(self.src_start);
+-        let end = start + usize::from_safe_cast(self.len);
+-
+-        blob.get(start..end).ok_or(EINVAL)
+-    }
+-}
+-
+ /// Parameters for the falcon boot ROM.
+ #[derive(Debug, Clone)]
+ pub(crate) struct FalconBromParams {
+@@ -236,141 +209,36 @@ pub(crate) enum FalconSegmentSource<'a> {
+     },
+ }
+ 
+-/// Trait implemented by falcon firmwares that can be loaded using DMA.
+-pub(crate) trait FalconDmaLoadable {
+-    /// Returns the firmware data as a slice of bytes.
+-    fn as_slice(&self) -> &[u8];
+-
+-    /// Returns the load parameters for Secure `IMEM`.
+-    fn imem_sec_load_params(&self) -> FalconDmaLoadTarget;
+-
+-    /// Returns the load parameters for Non-Secure `IMEM`,
+-    /// used only on Turing and GA100.
+-    fn imem_ns_load_params(&self) -> Option<FalconDmaLoadTarget>;
+-
+-    /// Returns the load parameters for `DMEM`.
+-    fn dmem_load_params(&self) -> FalconDmaLoadTarget;
+-
+-    /// Returns an adapter that provides the required parameter to load this firmware using PIO.
+-    ///
+-    /// This can only fail if some `u32` fields cannot be converted to `u16`, or if the indices in
+-    /// the headers are invalid.
+-    fn try_as_pio_loadable(&self) -> Result<FalconDmaFirmwarePioAdapter<'_, Self>> {
+-        let new_pio_imem = |params: FalconDmaLoadTarget, secure| {
+-            let start = usize::from_safe_cast(params.src_start);
+-            let end = start + usize::from_safe_cast(params.len);
+-            let data = self.as_slice().get(start..end).ok_or(EINVAL)?;
+-
+-            let dst_start = params.dst_start.try_into_bounded().ok_or(EINVAL)?;
+-
+-            Ok::<_, Error>(FalconPioImemLoadTarget {
+-                data,
+-                dst_start,
+-                secure,
+-                start_tag: dst_start.shr::<8, 16>().into(),
+-            })
+-        };
+-
+-        let imem_sec = new_pio_imem(self.imem_sec_load_params(), true)?;
+-
+-        let imem_ns = if let Some(params) = self.imem_ns_load_params() {
+-            Some(new_pio_imem(params, false)?)
+-        } else {
+-            None
+-        };
+-
+-        let dmem = {
+-            let params = self.dmem_load_params();
+-            let start = usize::from_safe_cast(params.src_start);
+-            let end = start + usize::from_safe_cast(params.len);
+-            let data = self.as_slice().get(start..end).ok_or(EINVAL)?;
+-
+-            let dst_start = u16::try_from(params.dst_start).map_err(|_| EINVAL)?;
+-
+-            FalconPioDmemLoadTarget { data, dst_start }
+-        };
+-
+-        Ok(FalconDmaFirmwarePioAdapter {
+-            fw: self,
+-            imem_sec,
+-            imem_ns,
+-            dmem,
+-        })
+-    }
+-}
+-
+-/// Represents a portion of the firmware to be loaded into IMEM using PIO.
++/// Code to load into `IMEM`.
+ #[derive(Clone)]
+-pub(crate) struct FalconPioImemLoadTarget<'a> {
+-    pub(crate) data: &'a [u8],
+-    pub(crate) dst_start: Bounded<u32, 24>,
+-    pub(crate) secure: bool,
+-    pub(crate) start_tag: u16,
++pub(crate) struct FalconImemSegment<'a> {
++    /// Where the code is.
++    pub(crate) source: FalconSegmentSource<'a>,
++    /// Offset in `IMEM` at which to load the code.
++    pub(crate) dst_start: u32,
++    /// Virtual address of the code, used for tagging.
++    pub(crate) va: u32,
+ }
+ 
+-/// Represents a portion of the firmware to be loaded into DMEM using PIO.
++/// Data to load into falcon's `DMEM`.
+ #[derive(Clone)]
+-pub(crate) struct FalconPioDmemLoadTarget<'a> {
+-    pub(crate) data: &'a [u8],
+-    pub(crate) dst_start: u16,
++pub(crate) struct FalconDmemSegment<'a> {
++    /// Where the data is.
++    pub(crate) source: FalconSegmentSource<'a>,
++    /// Offset in falcon's `DMEM` at which to load the data.
++    pub(crate) dst_start: u32,
++    /// Virtual address of the data, used for tagging, or `None` to leave untagged.
++    pub(crate) va: Option<u32>,
+ }
+ 
+-/// Trait for providing PIO load parameters of falcon firmwares.
+-pub(crate) trait FalconPioLoadable {
+-    /// Returns the load parameters for Secure `IMEM`, if any.
+-    fn imem_sec_load_params(&self) -> Option<FalconPioImemLoadTarget<'_>>;
+-
+-    /// Returns the load parameters for Non-Secure `IMEM`, if any.
+-    fn imem_ns_load_params(&self) -> Option<FalconPioImemLoadTarget<'_>>;
+-
+-    /// Returns the load parameters for `DMEM`.
+-    fn dmem_load_params(&self) -> FalconPioDmemLoadTarget<'_>;
+-}
+-
+-/// Adapter type that makes any DMA-loadable firmware also loadable via PIO.
+-///
+-/// Created using [`FalconDmaLoadable::try_as_pio_loadable`].
+-pub(crate) struct FalconDmaFirmwarePioAdapter<'a, T: FalconDmaLoadable + ?Sized> {
+-    /// Reference to the DMA firmware.
+-    fw: &'a T,
+-    /// Validated secure IMEM parameters.
+-    imem_sec: FalconPioImemLoadTarget<'a>,
+-    /// Validated non-secure IMEM parameters.
+-    imem_ns: Option<FalconPioImemLoadTarget<'a>>,
+-    /// Validated DMEM parameters.
+-    dmem: FalconPioDmemLoadTarget<'a>,
+-}
+-
+-impl<'a, T> FalconPioLoadable for FalconDmaFirmwarePioAdapter<'a, T>
+-where
+-    T: FalconDmaLoadable + ?Sized,
+-{
+-    fn imem_sec_load_params(&self) -> Option<FalconPioImemLoadTarget<'_>> {
+-        Some(self.imem_sec.clone())
+-    }
+-
+-    fn imem_ns_load_params(&self) -> Option<FalconPioImemLoadTarget<'_>> {
+-        self.imem_ns.clone()
+-    }
+-
+-    fn dmem_load_params(&self) -> FalconPioDmemLoadTarget<'_> {
+-        self.dmem.clone()
+-    }
+-}
+-
+-impl<'a, T> FalconFirmware for FalconDmaFirmwarePioAdapter<'a, T>
+-where
+-    T: FalconDmaLoadable + FalconFirmware + ?Sized,
+-{
+-    type Target = <T as FalconFirmware>::Target;
+-
+-    fn brom_params(&self) -> FalconBromParams {
+-        self.fw.brom_params()
+-    }
+-
+-    fn boot_addr(&self) -> u32 {
+-        self.fw.boot_addr()
+-    }
++/// Firmware image to load into a falcon.
++pub(crate) struct FalconImage<'a> {
++    /// Non-secure code.
++    pub(crate) imem_ns: Option<FalconImemSegment<'a>>,
++    /// Secure code.
++    pub(crate) imem_sec: Option<FalconImemSegment<'a>>,
++    /// Data of the image.
++    pub(crate) dmem: FalconDmemSegment<'a>,
+ }
+ 
+ /// Trait for a falcon firmware.
+@@ -380,6 +248,9 @@ pub(crate) trait FalconFirmware {
+     /// Engine on which this firmware is to be loaded.
+     type Target: FalconEngine;
+ 
++    /// Returns the image to load into the falcon.
++    fn image(&self) -> Result<FalconImage<'_>>;
++
+     /// Returns the parameters to write into the BROM registers.
+     fn brom_params(&self) -> FalconBromParams;
+ 
+@@ -448,25 +319,32 @@ pub(crate) fn reset(&self) -> Result {
+ 
+     /// Write a slice to Falcon IMEM memory using programmed I/O (PIO).
+     ///
+-    /// Returns `EINVAL` if `img.len()` is not a multiple of 4.
+-    fn pio_wr_imem_slice(&self, load_offsets: FalconPioImemLoadTarget<'_>) -> Result {
++    /// Returns `EINVAL` if `data.len()` is not a multiple of 4, and `EOVERFLOW` if
++    /// `dst_start` does not fit in the `offs` field of `IMEMC`.
++    fn pio_wr_imem_slice(
++        &self,
++        data: &[u8],
++        dst_start: u32,
++        secure: bool,
++        start_tag: u16,
++    ) -> Result {
+         // Rejecting misaligned images here allows us to avoid checking
+         // inside the loops.
+-        if load_offsets.data.len() % 4 != 0 {
++        if data.len() % 4 != 0 {
+             return Err(EINVAL);
+         }
+ 
+         self.pfalcon.write(
+             Array::at(Self::PIO_PORT),
+             regs::NV_PFALCON_FALCON_IMEMC::zeroed()
+-                .with_secure(load_offsets.secure)
++                .with_secure(secure)
+                 .with_aincw(true)
+-                .with_offs(load_offsets.dst_start),
++                .try_with_offs(dst_start)?,
+         );
+ 
+-        for (n, block) in load_offsets.data.chunks(MEM_BLOCK_ALIGNMENT).enumerate() {
++        for (n, block) in data.chunks(MEM_BLOCK_ALIGNMENT).enumerate() {
+             let n = u16::try_from(n)?;
+-            let tag: u16 = load_offsets.start_tag.checked_add(n).ok_or(ERANGE)?;
++            let tag: u16 = start_tag.checked_add(n).ok_or(ERANGE)?;
+             self.pfalcon.write(
+                 Array::at(Self::PIO_PORT),
+                 regs::NV_PFALCON_FALCON_IMEMT::zeroed().with_tag(tag),
+@@ -485,11 +363,12 @@ fn pio_wr_imem_slice(&self, load_offsets: FalconPioImemLoadTarget<'_>) -> Result
+ 
+     /// Write a slice to Falcon DMEM memory using programmed I/O (PIO).
+     ///
+-    /// Returns `EINVAL` if `img.len()` is not a multiple of 4.
+-    fn pio_wr_dmem_slice(&self, load_offsets: FalconPioDmemLoadTarget<'_>) -> Result {
++    /// Returns `EINVAL` if `data.len()` is not a multiple of 4, and `EOVERFLOW` if
++    /// `dst_start` does not fit in the `offs` field of `DMEMC`.
++    fn pio_wr_dmem_slice(&self, data: &[u8], dst_start: u32) -> Result {
+         // Rejecting misaligned images here allows us to avoid checking
+         // inside the loops.
+-        if load_offsets.data.len() % 4 != 0 {
++        if data.len() % 4 != 0 {
+             return Err(EINVAL);
+         }
+ 
+@@ -497,10 +376,10 @@ fn pio_wr_dmem_slice(&self, load_offsets: FalconPioDmemLoadTarget<'_>) -> Result
+             Array::at(Self::PIO_PORT),
+             regs::NV_PFALCON_FALCON_DMEMC::zeroed()
+                 .with_aincw(true)
+-                .with_offs(load_offsets.dst_start),
++                .try_with_offs(dst_start)?,
+         );
+ 
+-        for word in load_offsets.data.chunks_exact(4) {
++        for word in data.chunks_exact(4) {
+             let w = [word[0], word[1], word[2], word[3]];
+             self.pfalcon.write(
+                 Array::at(Self::PIO_PORT),
+@@ -511,27 +390,6 @@ fn pio_wr_dmem_slice(&self, load_offsets: FalconPioDmemLoadTarget<'_>) -> Result
+         Ok(())
+     }
+ 
+-    /// Perform a PIO copy into `IMEM` and `DMEM` of `fw`.
+-    pub(crate) fn pio_load<F: FalconFirmware<Target = E> + FalconPioLoadable>(
+-        &self,
+-        fw: &F,
+-    ) -> Result {
+-        self.pfalcon.update(regs::NV_PFALCON_FBIF_CTL, |v| {
+-            v.with_allow_phys_no_ctx(true)
+-        });
+-
+-        self.pfalcon
+-            .write_reg(regs::NV_PFALCON_FALCON_DMACTL::zeroed());
+-
+-        if let Some(imem_ns) = fw.imem_ns_load_params() {
+-            self.pio_wr_imem_slice(imem_ns)?;
+-        }
+-        if let Some(imem_sec) = fw.imem_sec_load_params() {
+-            self.pio_wr_imem_slice(imem_sec)?;
+-        }
+-        self.pio_wr_dmem_slice(fw.dmem_load_params())
+-    }
+-
+     /// Programs FBIF context DMA slot `ctx_dma` with the value that `configure` returns, runs `f`,
+     /// and restores the slot once `f` has returned `Ok`.
+     ///
+@@ -673,26 +531,64 @@ fn dma_stage(&self, data: &[u8], offset: u32) -> Result<Coherent<'a, [u8]>> {
+         Ok(dma_obj.into())
+     }
+ 
+-    /// Perform a DMA load into `IMEM` and `DMEM` of `fw`.
+-    fn dma_load<F: FalconFirmware<Target = E> + FalconDmaLoadable>(&self, fw: &F) -> Result {
+-        let blob = fw.as_slice();
+-        let imem_sec = fw.imem_sec_load_params();
+-        let dmem = fw.dmem_load_params();
++    /// Load `segment` into `IMEM`, as secure code if `secure` is set.
++    fn load_imem(&self, segment: &FalconImemSegment<'_>, secure: bool) -> Result {
++        match (segment.source, self.hal.load_method()) {
++            (FalconSegmentSource::Sysmem(data), LoadMethod::Pio) => self.pio_wr_imem_slice(
++                data,
++                segment.dst_start,
++                secure,
++                u16::try_from(segment.va >> 8)?,
++            ),
++            (source, _) => self.dma_wr(
++                source,
++                if secure {
++                    FalconMem::ImemSecure
++                } else {
++                    FalconMem::ImemNonSecure
++                },
++                segment.va,
++                segment.dst_start,
++            ),
++        }
++    }
++
++    /// Load `segment` into falcon's `DMEM`.
++    fn load_dmem(&self, segment: &FalconDmemSegment<'_>) -> Result {
++        match (segment.source, self.hal.load_method()) {
++            (FalconSegmentSource::Sysmem(data), LoadMethod::Pio) => {
++                // Tagging not possible if using PIO.
++                if segment.va.is_some() {
++                    return Err(EINVAL);
++                }
++
++                self.pio_wr_dmem_slice(data, segment.dst_start)
++            }
++            (source, _) => self.dma_wr(
++                source,
++                FalconMem::Dmem {
++                    tag: segment.va.is_some(),
++                },
++                segment.va.unwrap_or(0),
++                segment.dst_start,
++            ),
++        }
++    }
++
++    /// Load a firmware image into Falcon memory, using the preferred method for the current
++    /// chipset.
++    pub(crate) fn load<F: FalconFirmware<Target = E>>(&self, fw: &F) -> Result {
++        let image = fw.image()?;
+ 
+         self.dma_reset();
+ 
+-        self.dma_wr(
+-            FalconSegmentSource::Sysmem(imem_sec.data(blob)?),
+-            FalconMem::ImemSecure,
+-            imem_sec.src_start,
+-            imem_sec.dst_start,
+-        )?;
+-        self.dma_wr(
+-            FalconSegmentSource::Sysmem(dmem.data(blob)?),
+-            FalconMem::Dmem { tag: false },
+-            0,
+-            dmem.dst_start,
+-        )
++        if let Some(segment) = &image.imem_ns {
++            self.load_imem(segment, false)?;
++        }
++        if let Some(segment) = &image.imem_sec {
++            self.load_imem(segment, true)?;
++        }
++        self.load_dmem(&image.dmem)
+     }
+ 
+     /// Wait until the falcon CPU is halted.
+@@ -804,15 +700,6 @@ pub(crate) fn is_riscv_halted(&self) -> Result<bool> {
+         self.hal.is_riscv_halted(self)
+     }
+ 
+-    /// Load a firmware image into Falcon memory, using the preferred method for the current
+-    /// chipset.
+-    pub(crate) fn load<F: FalconFirmware<Target = E> + FalconDmaLoadable>(&self, fw: &F) -> Result {
+-        match self.hal.load_method() {
+-            LoadMethod::Dma => self.dma_load(fw),
+-            LoadMethod::Pio => self.pio_load(&fw.try_as_pio_loadable()?),
+-        }
+-    }
+-
+     /// Write the application version to the OS register.
+     pub(crate) fn write_os_version(&self, app_version: u32) {
+         self.pfalcon
+diff --git a/drivers/gpu/nova-core/firmware.rs b/drivers/gpu/nova-core/firmware.rs
+index 358c9b8db0b8..97d6b1d83967 100644
+--- a/drivers/gpu/nova-core/firmware.rs
++++ b/drivers/gpu/nova-core/firmware.rs
+@@ -13,10 +13,7 @@
+ };
+ 
+ use crate::{
+-    falcon::{
+-        FalconDmaLoadTarget,
+-        FalconFirmware, //
+-    },
++    falcon::FalconFirmware,
+     gpu,
+     gsp::boot_firmware_files,
+     num::IntoSafeCast, //
+@@ -148,10 +145,6 @@ fn size(&self) -> usize {
+         const HDR_SIZE_MASK: u32 = 0xffff0000;
+         ((hdr & HDR_SIZE_MASK) >> HDR_SIZE_SHIFT).into_safe_cast()
+     }
+-
+-    fn imem_sec_load_params(&self) -> FalconDmaLoadTarget;
+-    fn imem_ns_load_params(&self) -> Option<FalconDmaLoadTarget>;
+-    fn dmem_load_params(&self) -> FalconDmaLoadTarget;
+ }
+ 
+ impl FalconUCodeDescriptor for FalconUCodeDescV2 {
+@@ -182,37 +175,6 @@ fn signature_count(&self) -> u8 {
+     fn signature_versions(&self) -> u16 {
+         0
+     }
+-
+-    fn imem_sec_load_params(&self) -> FalconDmaLoadTarget {
+-        // `imem_sec_base` is the *virtual* start address of the secure IMEM segment, so subtract
+-        // `imem_virt_base` to get its physical offset.
+-        let imem_sec_start = self.imem_sec_base.saturating_sub(self.imem_virt_base);
+-
+-        FalconDmaLoadTarget {
+-            src_start: imem_sec_start,
+-            dst_start: self.imem_phys_base.saturating_add(imem_sec_start),
+-            len: self.imem_sec_size,
+-        }
+-    }
+-
+-    fn imem_ns_load_params(&self) -> Option<FalconDmaLoadTarget> {
+-        Some(FalconDmaLoadTarget {
+-            // Non-secure code always starts at offset 0.
+-            src_start: 0,
+-            dst_start: self.imem_phys_base,
+-            // `imem_load_size` includes the size of the secure segment, so subtract it to
+-            // get the correct amount of data to copy.
+-            len: self.imem_load_size.saturating_sub(self.imem_sec_size),
+-        })
+-    }
+-
+-    fn dmem_load_params(&self) -> FalconDmaLoadTarget {
+-        FalconDmaLoadTarget {
+-            src_start: self.dmem_offset,
+-            dst_start: self.dmem_phys_base,
+-            len: self.dmem_load_size,
+-        }
+-    }
+ }
+ 
+ impl FalconUCodeDescriptor for FalconUCodeDescV3 {
+@@ -243,29 +205,6 @@ fn signature_count(&self) -> u8 {
+     fn signature_versions(&self) -> u16 {
+         self.signature_versions
+     }
+-
+-    fn imem_sec_load_params(&self) -> FalconDmaLoadTarget {
+-        FalconDmaLoadTarget {
+-            // IMEM segment always starts at offset 0.
+-            src_start: 0,
+-            dst_start: self.imem_phys_base,
+-            len: self.imem_load_size,
+-        }
+-    }
+-
+-    fn imem_ns_load_params(&self) -> Option<FalconDmaLoadTarget> {
+-        // Not used on V3 platforms
+-        None
+-    }
+-
+-    fn dmem_load_params(&self) -> FalconDmaLoadTarget {
+-        FalconDmaLoadTarget {
+-            // DMEM segment starts right after the IMEM one.
+-            src_start: self.imem_load_size,
+-            dst_start: self.dmem_phys_base,
+-            len: self.dmem_load_size,
+-        }
+-    }
+ }
+ 
+ /// Trait implemented by types defining the signed state of a firmware.
+@@ -328,6 +267,17 @@ fn no_patch_signature(self) -> FirmwareObject<F, Signed> {
+     }
+ }
+ 
++impl<F: FalconFirmware> FirmwareObject<F, Signed> {
++    /// Returns the `len` bytes of the firmware that start at offset `start`, or
++    /// `EINVAL` if they are not all within the firmware.
++    fn bytes(&self, start: u32, len: u32) -> Result<&[u8]> {
++        let start: usize = start.into_safe_cast();
++        let len: usize = len.into_safe_cast();
++
++        self.0.get(start..start + len).ok_or(EINVAL)
++    }
++}
++
+ pub(crate) struct ModInfoBuilder<const N: usize>(firmware::ModInfoBuilder<N>);
+ 
+ impl<const N: usize> ModInfoBuilder<N> {
+diff --git a/drivers/gpu/nova-core/firmware/booter.rs b/drivers/gpu/nova-core/firmware/booter.rs
+index 7a0163a00285..159d647e4293 100644
+--- a/drivers/gpu/nova-core/firmware/booter.rs
++++ b/drivers/gpu/nova-core/firmware/booter.rs
+@@ -18,9 +18,11 @@
+         sec2::Sec2,
+         Falcon,
+         FalconBromParams,
+-        FalconDmaLoadTarget,
+-        FalconDmaLoadable,
+-        FalconFirmware, //
++        FalconDmemSegment,
++        FalconFirmware,
++        FalconImage,
++        FalconImemSegment,
++        FalconSegmentSource, //
+     },
+     firmware::{
+         tlv::{
+@@ -48,15 +50,21 @@ fn as_ref(&self) -> &[u8] {
+ 
+ impl<'a> FirmwareSignature<BooterFirmware> for BooterSignature<'a> {}
+ 
++/// Offset and size in bytes of a section of the Booter image.
++struct BooterSection {
++    offset: u32,
++    size: u32,
++}
++
+ /// The `Booter` loader firmware, responsible for loading the GSP.
+ pub(crate) struct BooterFirmware {
+-    // Load parameters for Secure `IMEM` falcon memory.
+-    imem_sec_load_target: FalconDmaLoadTarget,
+-    // Load parameters for Non-Secure `IMEM` falcon memory,
++    // Section of the image to load into secure `IMEM` falcon memory.
++    imem_sec: BooterSection,
++    // Section of the image to load into non-secure `IMEM` falcon memory,
+     // used only on Turing and GA100
+-    imem_ns_load_target: Option<FalconDmaLoadTarget>,
+-    // Load parameters for `DMEM` falcon memory.
+-    dmem_load_target: FalconDmaLoadTarget,
++    imem_ns: Option<BooterSection>,
++    // Section of the image to load into `DMEM` falcon memory.
++    dmem: BooterSection,
+     // BROM falcon parameters.
+     brom_params: FalconBromParams,
+     // Device-mapped firmware image.
+@@ -148,30 +156,20 @@ pub(crate) fn new(
+         // GA102+.  The extraction of the IMEM sections differs between the two
+         // versions.  Unfortunately, the file names are the same, and the headers
+         // don't indicate the versions.  The only way to differentiate is by the Chipset.
+-        let (imem_sec_dst_start, imem_ns_load_target) = if chipset <= Chipset::GA100 {
+-            (
+-                app0_code_offset,
+-                Some(FalconDmaLoadTarget {
+-                    src_start: os_code_offset,
+-                    dst_start: os_code_offset,
+-                    len: os_code_size,
+-                }),
+-            )
+-        } else {
+-            (0, None)
+-        };
++        let imem_ns = (chipset <= Chipset::GA100).then_some(BooterSection {
++            offset: os_code_offset,
++            size: os_code_size,
++        });
+ 
+         Ok(Self {
+-            imem_sec_load_target: FalconDmaLoadTarget {
+-                src_start: app0_code_offset,
+-                dst_start: imem_sec_dst_start,
+-                len: app0_code_size,
++            imem_sec: BooterSection {
++                offset: app0_code_offset,
++                size: app0_code_size,
+             },
+-            imem_ns_load_target,
+-            dmem_load_target: FalconDmaLoadTarget {
+-                src_start: os_data_offset,
+-                dst_start: 0,
+-                len: os_data_size,
++            imem_ns,
++            dmem: BooterSection {
++                offset: os_data_offset,
++                size: os_data_size,
+             },
+             brom_params,
+             ucode: ucode_signed,
+@@ -207,36 +205,50 @@ pub(crate) fn run<T>(
+     }
+ }
+ 
+-impl FalconDmaLoadable for BooterFirmware {
+-    fn as_slice(&self) -> &[u8] {
+-        self.ucode.0.as_slice()
+-    }
+-
+-    fn imem_sec_load_params(&self) -> FalconDmaLoadTarget {
+-        self.imem_sec_load_target.clone()
+-    }
+-
+-    fn imem_ns_load_params(&self) -> Option<FalconDmaLoadTarget> {
+-        self.imem_ns_load_target.clone()
+-    }
+-
+-    fn dmem_load_params(&self) -> FalconDmaLoadTarget {
+-        self.dmem_load_target.clone()
+-    }
+-}
+-
+ impl FalconFirmware for BooterFirmware {
+     type Target = Sec2;
+ 
++    fn image(&self) -> Result<FalconImage<'_>> {
++        // Booter code runs at the virtual address equal to its offset in the
++        // image.
++        let imem = |section: &BooterSection, dst_start| {
++            Ok::<_, Error>(FalconImemSegment {
++                source: FalconSegmentSource::Sysmem(
++                    self.ucode.bytes(section.offset, section.size)?,
++                ),
++                dst_start,
++                va: section.offset,
++            })
++        };
++
++        // With the non-secure code, both code sections are loaded at their
++        // offsets in the image. Without it, the secure code is loaded at the
++        // start of `IMEM`.
++        let (imem_ns, imem_sec_dst_start) = match &self.imem_ns {
++            Some(ns) => (Some(imem(ns, ns.offset)?), self.imem_sec.offset),
++            None => (None, 0),
++        };
++
++        Ok(FalconImage {
++            imem_ns,
++            imem_sec: Some(imem(&self.imem_sec, imem_sec_dst_start)?),
++            dmem: FalconDmemSegment {
++                source: FalconSegmentSource::Sysmem(
++                    self.ucode.bytes(self.dmem.offset, self.dmem.size)?,
++                ),
++                dst_start: 0,
++                va: None,
++            },
++        })
++    }
++
+     fn brom_params(&self) -> FalconBromParams {
+         self.brom_params.clone()
+     }
+ 
+     fn boot_addr(&self) -> u32 {
+-        if let Some(ns_target) = &self.imem_ns_load_target {
+-            ns_target.dst_start
+-        } else {
+-            self.imem_sec_load_target.src_start
+-        }
++        // Execution starts in the non-secure code if it is loaded, else in the
++        // secure code.
++        self.imem_ns.as_ref().unwrap_or(&self.imem_sec).offset
+     }
+ }
+diff --git a/drivers/gpu/nova-core/firmware/fwsec.rs b/drivers/gpu/nova-core/firmware/fwsec.rs
+index 45b088f30b76..143f79a559ee 100644
+--- a/drivers/gpu/nova-core/firmware/fwsec.rs
++++ b/drivers/gpu/nova-core/firmware/fwsec.rs
+@@ -31,9 +31,11 @@
+         gsp::Gsp,
+         Falcon,
+         FalconBromParams,
+-        FalconDmaLoadTarget,
+-        FalconDmaLoadable,
+-        FalconFirmware, //
++        FalconDmemSegment,
++        FalconFirmware,
++        FalconImage,
++        FalconImemSegment,
++        FalconSegmentSource, //
+     },
+     firmware::{
+         FalconUCodeDesc,
+@@ -180,27 +182,35 @@ pub(crate) struct FwsecFirmware {
+     ucode: FirmwareObject<Self, Signed>,
+ }
+ 
+-impl FalconDmaLoadable for FwsecFirmware {
+-    fn as_slice(&self) -> &[u8] {
+-        self.ucode.0.as_slice()
+-    }
+-
+-    fn imem_sec_load_params(&self) -> FalconDmaLoadTarget {
+-        self.desc.imem_sec_load_params()
+-    }
+-
+-    fn imem_ns_load_params(&self) -> Option<FalconDmaLoadTarget> {
+-        self.desc.imem_ns_load_params()
+-    }
+-
+-    fn dmem_load_params(&self) -> FalconDmaLoadTarget {
+-        self.desc.dmem_load_params()
+-    }
+-}
+-
+ impl FalconFirmware for FwsecFirmware {
+     type Target = Gsp;
+ 
++    fn image(&self) -> Result<FalconImage<'_>> {
++        let desc = match &self.desc {
++            // V2 FWSEC only boots through the generic bootloader.
++            FalconUCodeDesc::V2(_) => return Err(EINVAL),
++            FalconUCodeDesc::V3(desc) => desc,
++        };
++
++        Ok(FalconImage {
++            imem_ns: None,
++            imem_sec: Some(FalconImemSegment {
++                // IMEM segment always starts at offset 0.
++                source: FalconSegmentSource::Sysmem(self.ucode.bytes(0, desc.imem_load_size)?),
++                dst_start: desc.imem_phys_base,
++                va: self.boot_addr(),
++            }),
++            dmem: FalconDmemSegment {
++                // DMEM segment starts right after the IMEM one.
++                source: FalconSegmentSource::Sysmem(
++                    self.ucode.bytes(desc.imem_load_size, desc.dmem_load_size)?,
++                ),
++                dst_start: desc.dmem_phys_base,
++                va: None,
++            },
++        })
++    }
++
+     fn brom_params(&self) -> FalconBromParams {
+         FalconBromParams {
+             pkc_data_offset: self.desc.pkc_data_offset(),
+diff --git a/drivers/gpu/nova-core/firmware/gen_bootloader.rs b/drivers/gpu/nova-core/firmware/gen_bootloader.rs
+index 5dea98220e9d..1095b8acfa78 100644
+--- a/drivers/gpu/nova-core/firmware/gen_bootloader.rs
++++ b/drivers/gpu/nova-core/firmware/gen_bootloader.rs
+@@ -22,12 +22,13 @@
+         gsp::Gsp,
+         Falcon,
+         FalconBromParams,
++        FalconDmemSegment,
+         FalconFbifMemType,
+         FalconFbifTarget,
+         FalconFirmware,
+-        FalconPioDmemLoadTarget,
+-        FalconPioImemLoadTarget,
+-        FalconPioLoadable, //
++        FalconImage,
++        FalconImemSegment,
++        FalconSegmentSource, //
+     },
+     firmware::{
+         tlv::{
+@@ -176,17 +177,6 @@ fn boot_addr(&self) -> u32 {
+         u32::from(self.start_tag) << 8
+     }
+ 
+-    /// Returns the PIO parameters that place this bootloader in non-secure IMEM, at byte offset
+-    /// `dst_start`.
+-    fn imem_load_params(&self, dst_start: Bounded<u32, 24>) -> FalconPioImemLoadTarget<'_> {
+-        FalconPioImemLoadTarget {
+-            data: self.ucode.as_ref(),
+-            dst_start,
+-            secure: false,
+-            start_tag: self.start_tag,
+-        }
+-    }
+-
+     /// Runs the bootloader on `falcon` to load and start the image that `dmem_desc` names.
+     ///
+     /// The bootloader and the descriptor are loaded by PIO, the bootloader in the last blocks of
+@@ -231,15 +221,15 @@ pub(crate) fn run(
+                     dmem_desc,
+                 };
+ 
+-                falcon.pio_load(&fw)?;
++                falcon.load(&fw)?;
+                 falcon.boot(&fw, Some(mbox0), None)
+             },
+         )
+     }
+ }
+ 
+-/// The generic bootloader together with the descriptor that it reads from DMEM offset 0, as one
+-/// firmware that [`Falcon::pio_load`] accepts.
++/// The generic bootloader together with the descriptor that it reads from DMEM
++/// offset 0, as one [`FalconFirmware`].
+ struct GenericBootloaderLoad<'a> {
+     bootloader: &'a GenericBootloader,
+     /// Byte offset in IMEM at which the bootloader's code is loaded.
+@@ -250,6 +240,22 @@ struct GenericBootloaderLoad<'a> {
+ impl FalconFirmware for GenericBootloaderLoad<'_> {
+     type Target = Gsp;
+ 
++    fn image(&self) -> Result<FalconImage<'_>> {
++        Ok(FalconImage {
++            imem_ns: Some(FalconImemSegment {
++                source: FalconSegmentSource::Sysmem(self.bootloader.ucode.as_ref()),
++                dst_start: self.imem_dst_start.get(),
++                va: self.bootloader.boot_addr(),
++            }),
++            imem_sec: None,
++            dmem: FalconDmemSegment {
++                source: FalconSegmentSource::Sysmem(self.dmem_desc.as_bytes()),
++                dst_start: 0,
++                va: None,
++            },
++        })
++    }
++
+     fn brom_params(&self) -> FalconBromParams {
+         // The bootloader is unsigned, and the falcon HALs of the chipsets that load it this way
+         // write no BROM registers, so these values never reach hardware.
+@@ -264,20 +270,3 @@ fn boot_addr(&self) -> u32 {
+         self.bootloader.boot_addr()
+     }
+ }
+-
+-impl FalconPioLoadable for GenericBootloaderLoad<'_> {
+-    fn imem_sec_load_params(&self) -> Option<FalconPioImemLoadTarget<'_>> {
+-        None
+-    }
+-
+-    fn imem_ns_load_params(&self) -> Option<FalconPioImemLoadTarget<'_>> {
+-        Some(self.bootloader.imem_load_params(self.imem_dst_start))
+-    }
+-
+-    fn dmem_load_params(&self) -> FalconPioDmemLoadTarget<'_> {
+-        FalconPioDmemLoadTarget {
+-            data: self.dmem_desc.as_bytes(),
+-            dst_start: 0,
+-        }
+-    }
+-}
 
-Please consider reviewing the patch.
+-- 
+2.56.1
 
